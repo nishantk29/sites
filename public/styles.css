@@ -1,5 +1,6 @@
 /* Game Night home. Fonts are SIL OFL (see public/fonts/LICENSE-*.txt).
-   Each card (.g-*) and the shared pop-out modal (.m-*) read the same per-game tokens; tap animations are transform/opacity only. */
+   Each card (.g-*) and the shared pop-out modal (.m-*) read the same per-game tokens.
+   Motion is transform and opacity only. Liquid Glass is backdrop-filter on a few elements, never animated. */
 
 @font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/big-shoulders-display-var.woff2) format("woff2")}
 @font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/alegreya-sans-500.woff2) format("woff2")}
@@ -12,14 +13,26 @@
   --candle:#F1E6D2;
   --smoke:#D6CBB6;
   --ease:cubic-bezier(.2,.7,.1,1);
+  --glass-blur:blur(16px) saturate(160%);
+  --glass-edge:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.14); /* thin light inner border */
+  --spec:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 18%); /* specular highlight along the top edge */
+  --lift:0 2px 2px rgba(0,0,0,.2),0 12px 24px rgba(0,0,0,.3),0 40px 80px -24px rgba(0,0,0,.75); /* layered shadows */
 }
 
 *{box-sizing:border-box}
-html{background:var(--room);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{
+  /* static colour blobs behind the page, so the glass has something to refract */
+  background:
+    radial-gradient(40vmax 40vmax at 10% 16%,rgba(134,109,82,.34),transparent 70%),
+    radial-gradient(44vmax 44vmax at 90% 28%,rgba(46,88,150,.3),transparent 70%),
+    radial-gradient(38vmax 38vmax at 46% 94%,rgba(174,56,24,.26),transparent 70%),
+    var(--room);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
 html.modal-open{overflow:hidden}
 body{
   margin:0;min-height:100vh;min-height:100dvh;
-  background:var(--room);color:var(--candle);
+  color:var(--candle);
   font-family:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:clamp(1rem,.95rem + .3vw,1.25rem);line-height:1.4;
 }
@@ -45,12 +58,14 @@ body{
 }
 
 .game{position:relative;transform-style:preserve-3d;border-radius:16px;cursor:pointer}
+.game.is-popping{will-change:transform}
 .face{
   position:relative;overflow:hidden;height:100%;
   display:flex;flex-direction:column;gap:clamp(12px,1.6vw,18px);
   min-height:260px;padding:clamp(20px,3vw,32px);border-radius:16px;
-  background:var(--glass);border:1px solid var(--edge);
-  box-shadow:0 18px 40px -16px rgba(0,0,0,.9);
+  background:var(--spec),var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--frame,inset 0 0 #0000),var(--glass-edge),var(--lift);
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
 }
 .face > *{position:relative;z-index:1}
@@ -60,9 +75,11 @@ body{
 }
 .pitch{margin:0;flex:1;color:var(--pitch-ink);font-size:clamp(1.05rem,1rem + .3vw,1.3rem)}
 .play{
-  align-self:stretch;display:inline-flex;align-items:center;justify-content:center;
+  position:relative;align-self:stretch;display:inline-flex;align-items:center;justify-content:center;
   min-height:56px;padding:0 28px;border-radius:10px;
-  background:var(--btn);color:var(--btn-ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 52%),var(--btn);color:var(--btn-ink);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-edge),0 8px 18px -10px rgba(0,0,0,.7);
   font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;font-size:clamp(1.15rem,1.05rem + .4vw,1.4rem);
   text-decoration:none;-webkit-tap-highlight-color:transparent;
 }
@@ -79,26 +96,38 @@ body{
   position:relative;overflow:hidden;width:min(560px,100%);
   display:flex;flex-direction:column;gap:clamp(12px,1.6vw,18px);
   padding:clamp(28px,4vw,40px);border-radius:20px;
-  background:var(--glass);border:1px solid var(--edge);
-  box-shadow:0 18px 40px -16px rgba(0,0,0,.9);
+  background:var(--spec),var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-edge),var(--lift);
+  transform:perspective(1100px) translateZ(12px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
 }
 .sheet > *{position:relative;z-index:1}
+.sheet::after{ /* sheen: slides with the tilt */
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,var(--sheen) 50%,transparent 65%);
+  transform:translateX(var(--sheen-x,0%));
+}
+.sheet.is-entering{will-change:transform,opacity}
 .sheet .name{font-size:clamp(2.2rem,1.6rem + 2.5vw,3.6rem);padding-right:48px}
 .sheet .players{margin:0;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--name-ink)}
 .sheet .about{margin:0;color:var(--pitch-ink);font-size:clamp(1.05rem,1rem + .3vw,1.25rem)}
 .close{
   position:absolute;top:14px;right:14px;z-index:2;display:grid;place-items:center;
   width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;
-  background:var(--glass);color:var(--name-ink);-webkit-tap-highlight-color:transparent;
+  background:var(--spec),var(--glass);color:var(--name-ink);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-edge),0 6px 14px -6px rgba(0,0,0,.7);
+  -webkit-tap-highlight-color:transparent;
 }
 .close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .close:focus-visible{outline:3px solid var(--btn-ring);outline-offset:3px}
 
-/* Per-game tokens. .g-* is the card, .m-* is the modal. */
+/* Per-game tokens. .g-* is the card, .m-* is the modal. --glass is the tint; --solid is the low-end fallback. */
 
 /* Mafia Night: dark room card, brass button. The card flips over like a role reveal. */
 .g-mafia,.m-mafia{
-  --glass:#251C16;--edge:#866D52;
+  --glass:rgba(37,28,22,.82);--solid:rgba(37,28,22,.96);--edge:#866D52;--sheen:rgba(255,255,255,.14);
   --name-ink:#F1E6D2;--pitch-ink:#DDD1BC;--btn:#E0AE52;--btn-ink:#1B1410;--btn-ring:#F7D58A;
   --name-font:"Big Shoulders Display",system-ui,sans-serif;--name-wt:800;--name-ls:.03em;--name-tt:uppercase;
 }
@@ -111,9 +140,9 @@ body{
 .g-mafia.is-going{animation:mafia-flip 460ms var(--ease) forwards}
 @keyframes mafia-flip{to{transform:rotateY(180deg)}}
 
-/* Quest Night: navy and gold, parchment type. The card lifts and a gold shimmer sweeps across. */
+/* Quest Night: navy and gold, parchment type. The card lifts toward you and a gold shimmer sweeps across. */
 .g-quest,.m-quest{
-  --glass:#13213A;--edge:#E4B94E;
+  --glass:rgba(19,33,58,.84);--solid:rgba(19,33,58,.96);--edge:#E4B94E;--sheen:rgba(244,214,130,.32);
   --name-ink:#F2E6C8;--pitch-ink:#C9D2E0;--btn:#E4B94E;--btn-ink:#0C1626;--btn-ring:#F6D98A;
   --name-font:"Cinzel",Georgia,serif;--name-wt:800;--name-ls:.04em;--name-tt:none;
 }
@@ -124,16 +153,16 @@ body{
 }
 .g-quest.is-going{animation:quest-lift 400ms var(--ease) forwards}
 .g-quest.is-going .face::after{animation:quest-shimmer 440ms ease-in-out both}
-@keyframes quest-lift{to{transform:translateY(-10px)}}
+@keyframes quest-lift{to{transform:translate3d(0,-10px,40px)}}
 @keyframes quest-shimmer{from{transform:translateX(-100%);opacity:1}to{transform:translateX(100%);opacity:1}}
 
-/* The Gilded Chamber: cream card, black type, red-orange button. Gold deco lines fan out and the card zooms forward. */
+/* The Gilded Chamber: cream card, black type, red-orange button. Gold deco lines fan out and the card zooms forward in 3D. */
 .g-gilded,.m-gilded{
-  --glass:#ECE1C8;--edge:#ECE1C8;--frame:inset 0 0 0 6px #ECE1C8,inset 0 0 0 7px #B78F2E;
+  --glass:rgba(236,225,200,.88);--solid:rgba(236,225,200,.97);--edge:#ECE1C8;--sheen:rgba(255,255,255,.4);
+  --frame:inset 0 0 0 6px #ECE1C8,inset 0 0 0 7px #B78F2E;
   --name-ink:#1F1B16;--pitch-ink:#4F473B;--btn:#AE3818;--btn-ink:#FFF8EC;--btn-ring:#B78F2E;
   --name-font:"Limelight",Georgia,serif;--name-wt:400;--name-ls:.02em;--name-tt:none;
 }
-.g-gilded .face{box-shadow:var(--frame),0 18px 40px -16px rgba(0,0,0,.9)}
 .g-gilded .face::before{
   content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;opacity:0;
   background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(183,143,46,.6) 0 1.5deg, transparent 1.5deg 9deg);
@@ -141,22 +170,46 @@ body{
 }
 .g-gilded.is-going{animation:gilded-zoom 500ms var(--ease) forwards}
 .g-gilded.is-going .face::before{animation:gilded-fan 480ms var(--ease) forwards}
-@keyframes gilded-zoom{to{transform:scale(1.12)}}
+@keyframes gilded-zoom{to{transform:translate3d(0,0,120px)}}
 @keyframes gilded-fan{from{opacity:0;transform:scale(.2) rotate(-18deg)}to{opacity:.5;transform:scale(1) rotate(0)}}
 
-/* Modal entrance, one per game. Only transform and opacity; the class goes away when it ends. */
+/* Modal entrance, one per game, in 3D. The class is removed when it ends, so the tilt takes over again. */
 .sheet.is-entering{animation:modal-in 360ms var(--ease) backwards}
 .m-mafia .sheet.is-entering{animation-name:mafia-reveal;animation-duration:460ms}
 .m-quest .sheet.is-entering{animation-name:quest-rise}
 .m-gilded .sheet.is-entering{animation-name:gilded-push}
 .modal:not([hidden]){animation:fade-in 200ms ease-out backwards}
 @keyframes fade-in{from{opacity:0}}
-@keyframes modal-in{from{opacity:0;transform:scale(.94)}}
-@keyframes mafia-reveal{from{opacity:0;transform:rotateY(180deg)}}
-@keyframes quest-rise{from{opacity:0;transform:translateY(24px)}}
-@keyframes gilded-push{from{opacity:0;transform:scale(.9)}}
+@keyframes modal-in{from{opacity:0;transform:perspective(1100px) translateZ(-160px) scale(.94)}}
+@keyframes mafia-reveal{from{opacity:0;transform:perspective(1100px) rotateY(180deg)}}
+@keyframes quest-rise{from{opacity:0;transform:perspective(1100px) translate3d(0,28px,-80px)}}
+@keyframes gilded-push{from{opacity:0;transform:perspective(1100px) translate3d(0,0,-260px)}}
 
-/* Reduced motion: no animation at all. The modal just appears. */
+/* Grid cards drop the blur while the modal is open: only the panel and its buttons are filtered then. */
+html.modal-open .games .face,
+html.modal-open .games .play{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* Low-end devices (see app.js): flat pop, no tilt, solid semi-opaque glass, no blur. */
+.low-end .face,
+.low-end .sheet,
+.low-end .close{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+.low-end .play{-webkit-backdrop-filter:none;backdrop-filter:none}
+.low-end .sheet{transform:none}
+.low-end .game.is-going{animation:flat-pop 320ms var(--ease) forwards}
+.low-end .game.is-going .face::before,
+.low-end .game.is-going .face::after{animation:none}
+.low-end .sheet.is-entering{animation-name:flat-in;animation-duration:280ms}
+.low-end .sheet::after{display:none}
+@keyframes flat-pop{to{transform:scale(1.03);opacity:.6}}
+@keyframes flat-in{from{opacity:0;transform:scale(.94)}}
+
+/* Browsers without backdrop-filter get the same solid semi-opaque glass as low-end devices. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .face,.sheet,.close{background:var(--solid)}
+  .play{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* Reduced motion: no animation at all. The modal just appears (app.js skips the tilt too). */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }

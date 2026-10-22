@@ -22,6 +22,9 @@ Each card copies its game's palette and type (read from the game repos, not shar
 A tap runs the card's animation for about 500 ms, then opens one shared modal with the
 game's name, player count and a short description, a Play button and a close button.
 The modal closes with the close button, Esc, or a tap outside it; focus returns to the card.
+The modal panel tilts a little with the pointer and has a Liquid Glass finish. Devices with
+4 or fewer cores or memory (`navigator.hardwareConcurrency` or `navigator.deviceMemory`), and
+browsers without `backdrop-filter`, get a flat pop, no tilt and solid panels.
 With `prefers-reduced-motion` there is no animation: the modal just appears. Without
 JavaScript, the Play links are plain links and go straight to the game.
 
