@@ -18,7 +18,7 @@
   </header>
 
   <ul class="games">
-    <li class="game g-mafia">
+    <li class="game g-mafia" data-game="mafia" data-players="5 or more players" data-about="Each player gets a secret role for Mafia or Werewolf, dealt to phones or to a regular deck of playing cards. The storyteller runs the night from a console: who acts, who dies, and what the town learns at dawn.">
       <div class="face">
         <h2 class="name">Mafia Night</h2>
         <p class="pitch">Deal secret roles for Mafia and Werewolf, then run the night as storyteller.</p>
@@ -26,7 +26,7 @@
       </div>
     </li>
 
-    <li class="game g-quest">
+    <li class="game g-quest" data-game="quest" data-players="5 to 10 players" data-about="Each quest, the party is picked and the table votes on it. Hidden traitors try to slip a saboteur onto the party, so watch who votes for what. Find the saboteur before the traitors win the quests.">
       <div class="face">
         <h2 class="name">Quest Night</h2>
         <p class="pitch">A hidden-traitor quest for 5 to 10 players. Pick a party, vote, and find the saboteur.</p>
@@ -34,7 +34,7 @@
       </div>
     </li>
 
-    <li class="game g-gilded">
+    <li class="game g-gilded" data-game="gilded" data-players="5 to 10 players" data-about="The Loyalists and the Syndicate fight over the Chamber. Elect a government, pass Reforms and Decrees, and use the powers each Decree unlocks. The Syndicate hides its Boss until the end.">
       <div class="face">
         <h2 class="name">The Gilded Chamber</h2>
         <p class="pitch">Loyalists vs the Syndicate. Elect a government, pass Reforms, unmask the Boss.</p>
@@ -43,6 +43,19 @@
     </li>
   </ul>
 </main>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <button class="close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 class="name" id="modal-name"></h2>
+    <p class="pitch"></p>
+    <p class="players"></p>
+    <p class="about"></p>
+    <a class="play" href="/"></a>
+  </div>
+</div>
 <script src="/app.js" defer></script>
 </body>
 </html>
