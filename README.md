@@ -15,14 +15,15 @@ No libraries, no analytics. Fonts are SIL OFL (license texts in `public/fonts/`)
 
 Each card copies its game's palette and type (read from the game repos, not shared code):
 
-- **Mafia Night**: dark room, brass button. Tap flips the card like a role reveal.
-- **Quest Night**: navy and gold. Tap lifts the card with a gold shimmer.
-- **The Gilded Chamber**: cream card, red-orange button. Tap fans out gold deco lines and zooms the card.
+- **Mafia Night**: blood-red card, brass pill. Tap flips the card like a role reveal.
+- **Quest Night**: royal navy card, gold pill. Tap lifts the card with a gold shimmer.
+- **The Gilded Chamber**: gold card, red-orange pill. Tap fans out deco lines and zooms the card.
 
 A tap runs the card's animation for about 500 ms, then opens one shared modal with the
 game's name, player count and a short description, a Play button and a close button.
 The modal closes with the close button, Esc, or a tap outside it; focus returns to the card.
-The modal panel tilts a little with the pointer and has a Liquid Glass finish. Devices with
+Cards are flat colour blocks with no glass. Presses spring on transform only. The modal panel is the
+only Liquid Glass: it tilts a little with the pointer, and its Play pill is full width at the bottom. Devices with
 4 or fewer cores or memory (`navigator.hardwareConcurrency` or `navigator.deviceMemory`), and
 browsers without `backdrop-filter`, get a flat pop, no tilt and solid panels.
 With `prefers-reduced-motion` there is no animation: the modal just appears. Without
