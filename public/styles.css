@@ -1,0 +1,109 @@
+/* Game Night home. Fonts are SIL OFL (see public/fonts/LICENSE-*.txt).
+   Each card borrows its game's palette and type; tap animations are transform/opacity only. */
+
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/big-shoulders-display-var.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/alegreya-sans-500.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/alegreya-sans-700.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/cinzel-800.woff2) format("woff2")}
+@font-face{font-family:"Limelight";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/limelight-400.woff2) format("woff2")}
+
+:root{
+  --room:#100C0A;
+  --candle:#F1E6D2;
+  --smoke:#D6CBB6;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+
+*{box-sizing:border-box}
+html{background:var(--room);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;
+  background:var(--room);color:var(--candle);
+  font-family:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:clamp(1rem,.95rem + .3vw,1.25rem);line-height:1.4;
+}
+
+.home{
+  max-width:1200px;margin:0 auto;
+  padding:max(clamp(24px,6vh,64px),env(safe-area-inset-top)) max(clamp(16px,4vw,40px),env(safe-area-inset-right)) max(clamp(24px,6vh,64px),env(safe-area-inset-bottom)) max(clamp(16px,4vw,40px),env(safe-area-inset-left));
+}
+.home-head h1{
+  margin:0;font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:800;
+  font-size:clamp(2.6rem,1.6rem + 5vw,6rem);line-height:1;letter-spacing:.04em;text-transform:uppercase;
+}
+.home-head p{margin:.4em 0 0;font-size:clamp(1.1rem,1rem + .4vw,1.5rem);color:var(--smoke)}
+
+/* phone: stacked. wide screens and TVs: a row of three. */
+.games{
+  list-style:none;margin:clamp(24px,5vh,48px) 0 0;padding:0;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.5vw,28px);
+  perspective:1200px;
+}
+@media (min-width:860px){
+  .games{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+.game{position:relative;transform-style:preserve-3d;border-radius:16px}
+.face{
+  position:relative;overflow:hidden;height:100%;
+  display:flex;flex-direction:column;gap:clamp(12px,1.6vw,18px);
+  min-height:260px;padding:clamp(20px,3vw,32px);border-radius:16px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.face > *{position:relative;z-index:1}
+.name{margin:0;font-weight:800;line-height:1.05;font-size:clamp(1.9rem,1.4rem + 2vw,3.2rem)}
+.pitch{margin:0;flex:1;font-size:clamp(1.05rem,1rem + .3vw,1.3rem)}
+.play{
+  align-self:stretch;display:inline-flex;align-items:center;justify-content:center;
+  min-height:56px;padding:0 28px;border-radius:10px;
+  font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;font-size:clamp(1.15rem,1.05rem + .4vw,1.4rem);
+  text-decoration:none;-webkit-tap-highlight-color:transparent;
+}
+.play:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* Mafia Night: dark room card, brass button. The card flips over like a role reveal. */
+.g-mafia .face{background:#251C16;border:1px solid #866D52;box-shadow:0 18px 40px -16px rgba(0,0,0,.95)}
+.g-mafia .name{font-family:"Big Shoulders Display",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.g-mafia .pitch{color:#DDD1BC}
+.g-mafia .play{background:#E0AE52;color:#1B1410}
+.g-mafia .play:focus-visible{outline-color:#F7D58A}
+.g-mafia::after{
+  content:"";position:absolute;inset:0;border-radius:16px;
+  transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:repeating-conic-gradient(from 0deg at 50% 46%, rgba(196,66,31,.22) 0 7.5deg, transparent 7.5deg 15deg),radial-gradient(circle at 50% 46%,#2E2A23,#12100D);
+  box-shadow:inset 0 0 0 6px #150F0C,inset 0 0 0 7px rgba(224,174,82,.6);
+}
+.g-mafia.is-going{animation:mafia-flip 460ms var(--ease) forwards}
+@keyframes mafia-flip{to{transform:rotateY(180deg)}}
+
+/* Quest Night: navy and gold, parchment type. The card lifts and a gold shimmer sweeps across. */
+.g-quest .face{background:#13213A;border:1px solid #E4B94E;box-shadow:0 18px 40px -16px rgba(0,0,0,.9)}
+.g-quest .name{font-family:"Cinzel",Georgia,serif;letter-spacing:.04em;color:#F2E6C8}
+.g-quest .pitch{color:#C9D2E0}
+.g-quest .play{background:#E4B94E;color:#0C1626}
+.g-quest .play:focus-visible{outline-color:#F6D98A}
+.g-quest .face::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(244,214,130,.5) 50%,transparent 60%);
+  transform:translateX(-100%);opacity:0;
+}
+.g-quest.is-going{animation:quest-lift 400ms var(--ease) forwards}
+.g-quest.is-going .face::after{animation:quest-shimmer 440ms ease-in-out both}
+@keyframes quest-lift{to{transform:translateY(-10px)}}
+@keyframes quest-shimmer{from{transform:translateX(-100%);opacity:1}to{transform:translateX(100%);opacity:1}}
+
+/* The Gilded Chamber: cream card, black type, red-orange button. Gold deco lines fan out and the card zooms forward. */
+.g-gilded .face{background:#ECE1C8;box-shadow:inset 0 0 0 6px #ECE1C8,inset 0 0 0 7px #B78F2E,0 18px 40px -16px rgba(0,0,0,.9)}
+.g-gilded .name{font-family:"Limelight",Georgia,serif;font-weight:400;letter-spacing:.02em;color:#1F1B16}
+.g-gilded .pitch{color:#4F473B}
+.g-gilded .play{background:#AE3818;color:#FFF8EC}
+.g-gilded .play:focus-visible{outline-color:#B78F2E}
+.g-gilded .face::before{
+  content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(183,143,46,.6) 0 1.5deg, transparent 1.5deg 9deg);
+  transform:scale(.2) rotate(-18deg);
+}
+.g-gilded.is-going{animation:gilded-zoom 500ms var(--ease) forwards}
+.g-gilded.is-going .face::before{animation:gilded-fan 480ms var(--ease) forwards}
+@keyframes gilded-zoom{to{transform:scale(1.12)}}
+@keyframes gilded-fan{from{opacity:0;transform:scale(.2) rotate(-18deg)}to{opacity:.5;transform:scale(1) rotate(0)}}
