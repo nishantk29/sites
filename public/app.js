@@ -3,8 +3,11 @@
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const low = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  const flat = reduce || low;
+  // flat = reduced motion only. (Low-core/low-memory used to switch every effect off, and iOS Safari reports few
+  // cores, which is why iPhones saw no motion at all. Low-end now only drops the backdrop blur.)
+  const flat = reduce;
   root.classList.toggle('flat', flat);
+  root.classList.toggle('lite', low);
 
   const home = document.getElementById('home');
   const scrim = document.getElementById('scrim');
@@ -26,6 +29,7 @@
         <span class="name">${esc(g.name)}</span>
         <span class="tag">${esc(g.tag)}</span>
         <span class="num"><b>${esc(g.count)}</b><i>players</i></span>
+        <span class="cta" aria-hidden="true">Tap to play</span>
       </a>
     </li>`;
   const soonHtml = `<li class="game g-soon">
@@ -38,6 +42,37 @@
     </li>`;
   games.innerHTML = list.map(cardHtml).join('') + (hasHidden ? soonHtml : '');
   const cards = [...games.querySelectorAll('a.card')];
+  const items = [...games.children];
+
+  // ---- vertical feed: progress dots + IntersectionObserver fallback for the scroll effect ----
+  const rail = document.getElementById('rail');
+  const label = (li) => (li.querySelector('.name') || {}).textContent || 'Game';
+  rail.innerHTML = items.map((li, i) => `<button type="button" aria-label="${esc(label(li))}"${i ? '' : ' aria-current="true"'}><span></span></button>`).join('');
+  const dots = [...rail.children];
+  const goTo = (i) => games.scrollTo({ top: items[i].offsetTop, behavior: flat ? 'auto' : 'smooth' });
+  dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+  if ('IntersectionObserver' in window) {
+    const dotIO = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) {
+        const i = items.indexOf(e.target);
+        dots.forEach((d, j) => d.setAttribute('aria-current', String(i === j)));
+      }
+    }, { root: games, threshold: 0.6 });
+    items.forEach((li) => dotIO.observe(li));
+    const sda = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+    if (!flat && !sda) {
+      root.classList.add('io');
+      const th = Array.from({ length: 41 }, (_, i) => i / 40);
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) {
+          const li = e.target, rb = e.rootBounds;
+          li.style.setProperty('--v', e.intersectionRatio.toFixed(3));
+          li.style.setProperty('--dir', rb && e.boundingClientRect.top < rb.top ? '-1' : '1');
+        }
+      }, { root: games, threshold: th });
+      items.forEach((li) => io.observe(li));
+    }
+  }
 
   const vtOK = !flat && typeof document.startViewTransition === 'function';
 

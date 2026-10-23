@@ -22,15 +22,18 @@
 <script type="module" src="/pwa-install.js"></script>
 <script>if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})});</script>
 <!-- pwa:end -->
+<script>/* a new service worker takes over (skipWaiting + clients.claim): reload once so stale cached CSS/JS from the old one is replaced */
+if('serviceWorker'in navigator){var hadSW=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadSW||swReloaded)return;swReloaded=true;location.reload()});addEventListener('load',function(){navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})})}</script>
 </head>
 <body>
 <main class="home" id="home">
   <header class="head">
     <h1>Game Night</h1>
-    <p class="sub">Tap a game for the player count and how it plays.</p>
+    <p class="sub">Swipe up for the next game</p>
   </header>
 
-  <ul class="games" id="games"></ul>
+  <ul class="games" id="games" aria-label="Games"></ul>
+  <nav class="rail" id="rail" aria-label="Jump to a game"></nav>
 </main>
 
 <div class="scrim" id="scrim" hidden></div>
