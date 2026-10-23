@@ -1,0 +1,8 @@
+{
+  "name": "black-aces",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Black Aces: a werewolf-style social deduction game for a regular 52-card deck, with the app as storyteller.",
+  "scripts": { "test": "node --test test/" }
+}
