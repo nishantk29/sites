@@ -39,27 +39,7 @@
   games.innerHTML = list.map(cardHtml).join('') + (hasHidden ? soonHtml : '');
   const cards = [...games.querySelectorAll('a.card')];
 
-  // ---- featured strip: swipeable, snaps, shows every visible game; chips open the same sheet ----
-  const strip = document.getElementById('strip');
-  const dots = document.getElementById('dots');
   const vtOK = !flat && typeof document.startViewTransition === 'function';
-  strip.innerHTML = cards.map((c, i) => `<li class="chip" data-i="${i}"><button type="button" aria-label="Open ${esc(c.dataset.name)}"><span class="cb" aria-hidden="true">${c.querySelector('.badge').innerHTML}</span><span class="ct"><b>${esc(c.dataset.name)}</b><i>${esc(list[i].count)} players</i></span></button></li>`).join('');
-  dots.innerHTML = cards.map(() => '<span></span>').join('');
-  strip.querySelectorAll('.chip').forEach((li, i) => {
-    li.className += ' g-' + list[i].cls;
-    li.querySelector('button').addEventListener('click', () => activate(cards[i], true));
-  });
-  document.getElementById('strip-wrap').hidden = cards.length < 2;
-  let dotRaf = 0;
-  const paintDots = () => {
-    dotRaf = 0;
-    const chips = strip.children;
-    const w = chips.length > 1 ? chips[1].offsetLeft - chips[0].offsetLeft : 1;
-    const at = window.ScrollFx.activeIndex(strip.scrollLeft, w, chips.length, strip.scrollWidth - strip.clientWidth);
-    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at));
-  };
-  strip.addEventListener('scroll', () => { if (!dotRaf) dotRaf = requestAnimationFrame(paintDots); }, { passive: true });
-  paintDots();
 
   // ---- spring engine: one rAF loop, runs only while something is moving ----
   const springs = new Set();
@@ -231,7 +211,7 @@
     if (on) { s.rx.t = 0; s.ry.t = 0; s.z.t = 90; s.sc.t = 1.07; wake(); } else aim(s);
   }
 
-  function activate(card, fromStrip) {
+  function activate(card) {
     if (vtOK && !isOpen) {
       const cb = card.querySelector('.badge'), sb = document.getElementById('sheet-badge');
       cb.style.viewTransitionName = 'gbadge';

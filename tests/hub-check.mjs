@@ -32,9 +32,8 @@ try {
   check(n.soon === 1 && n.last, 'exactly 1 coming-soon card, last, aria-disabled');
   check(!n.soonLink, 'coming-soon card has no link');
   check(!/odd ?card|black ?aces|oddcard|blackaces|storyteller/i.test(n.html), 'no Odd Card / Black Aces / storyteller text in DOM');
-  const st = await page.evaluate(() => ({ chips: document.querySelectorAll('#strip .chip').length, dots: document.querySelectorAll('#dots span').length, ov: getComputedStyle(document.getElementById('strip')).overscrollBehaviorX }));
-  check(st.chips === 3 && st.dots === 3, `strip has all 3 games and 3 dots (${st.chips}/${st.dots})`);
-  check(st.ov === 'contain', 'strip has overscroll-behavior-x: contain');
+  const st = await page.evaluate(() => ({ strip: !!document.querySelector('#strip, #strip-wrap, #dots, .chip') }));
+  check(!st.strip, 'no featured strip or dots on the page');
   check(n.overflow <= 0, `no horizontal overflow (${n.overflow}px)`);
 
   const want = { 'Mafia Night': 'https://mafia.hatethespurs.com', 'Quest Night': 'https://avalon.hatethespurs.com', 'The Gilded Chamber': 'https://secrethitler.hatethespurs.com' };

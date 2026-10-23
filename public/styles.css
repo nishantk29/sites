@@ -116,25 +116,9 @@ html.flat .go{transition:none}
 .g-soon .name{font-size:clamp(20px,6vw,24px);color:#B9B9C6}
 .g-soon .tag{font-weight:500}
 
-/* featured strip: swipe, snap, peek the next chip; every visible game is in it */
-.strip-wrap{margin:0 calc(-1 * max(16px,env(safe-area-inset-right))) 20px 0}
-.strip-wrap[hidden]{display:none}
-.strip{list-style:none;padding:0 16px 4px 0;display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
-.strip::-webkit-scrollbar{display:none}
-.chip{flex:0 0 74%;max-width:260px;scroll-snap-align:start;min-width:0}
-.chip button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border:0;border-radius:18px;background:var(--c);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:64px}
-.chip button:focus-visible{outline:4px solid #fff;outline-offset:3px}
-.cb{flex:none;width:44px;height:44px;border-radius:12px;background:var(--b);display:grid;place-items:center}
-.cb svg{width:34px;height:34px}
-.ct{min-width:0;display:grid;gap:2px}
-.ct b{font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ct i{font-style:normal;font-weight:600;font-size:14px;opacity:.85}
 .g-mafia{--c:#A3101D;--ink:#FFF4E6;--b:#F2C14E}
 .g-quest{--c:#17317E;--ink:#FFFFFF;--b:#FFD25A}
 .g-gilded{--c:#F07A22;--ink:#2A0606;--b:#7A1410}
-.dots{display:flex;gap:6px;justify-content:center;padding:10px 16px 0 0}
-.dots span{width:6px;height:6px;border-radius:9px;background:#3A3A46;transition:width .25s,background-color .25s}
-.dots span.on{width:18px;background:#fff}
 
 /* view transitions: badge morphs between card and sheet; the sheet slides; root stays put */
 @supports (view-transition-name:none){
@@ -155,7 +139,6 @@ html.flat .go{transition:none}
     html:not(.flat) .game:not(.g-soon){animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%;transform-origin:50% 100%}
     html:not(.flat) .game.g-soon{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
     html:not(.flat) .layer.art svg{animation:drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%;scale:1.14}
-    html:not(.flat) .chip{animation:none}
   }
 }
 @keyframes rise{from{opacity:.25;translate:0 56px;scale:.92;rotate:x 14deg}to{opacity:1;translate:0 0;scale:1;rotate:x 0deg}}
@@ -171,4 +154,3 @@ html.flat .go{transition:none}
 }
 @keyframes condense{to{transform:translateY(88px) scale(.62)}}
 @keyframes fadeout{to{opacity:0}}
-html.flat .strip{scroll-behavior:auto}
