@@ -75,7 +75,7 @@ button.card:active{transform:scale(.97)}
 
 /* script lines: Say is the read-aloud focus, Gesture sits back */
 .lines{display:grid;gap:var(--s2);margin-top:var(--s5)}
-.line{padding:14px 16px;border-radius:12px;font-size:20px;line-height:1.4;background:rgba(0,0,0,.28);color:#fff;font-weight:500}
+.line{overflow-wrap:anywhere;padding:14px 16px;border-radius:12px;font-size:20px;line-height:1.4;background:rgba(0,0,0,.28);color:#fff;font-weight:500}
 .line b{font-weight:800}
 .line.say{font-size:22px}
 .line .k{display:block;margin-bottom:2px;font-size:14px;font-weight:800;opacity:.85}
@@ -84,7 +84,7 @@ button.card:active{transform:scale(.97)}
 .c-healer .line,.c-day .line,.c-village .line,.c-silver .line{background:rgba(19,35,91,.12);color:#0C0C10}
 .c-healer .line.gesture,.c-day .line.gesture{background:none;border-color:rgba(12,12,16,.5)}
 .c-healer .line.note,.c-day .line.note{background:none}
-.lines.after .line{animation:popin .5s var(--pop) both}
+.lines.after:not(.still) .line{animation:popin .5s var(--pop) both}
 .label{margin:var(--s5) 0 var(--s3);font-size:18px;font-weight:800;letter-spacing:-.01em;color:var(--dim)}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
 .pbtn{min-height:60px;padding:8px 12px;border-radius:14px;background:#0C0C10;color:#fff;border:2px solid rgba(255,255,255,.4);font-size:19px;font-weight:800;text-align:center;overflow-wrap:anywhere;transition:transform .3s var(--pop)}
@@ -141,11 +141,11 @@ input.txt{flex:1;min-width:0;height:56px;border-radius:18px;border:2px solid #2B
 .search button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.25);font-weight:900}
 .faq{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.12)}
 .faq h3{font-size:19px;letter-spacing:-.01em;line-height:1.25}
-.faq p{margin-top:var(--s2);font-size:16px;line-height:1.5;white-space:pre-line}
+.faq p{overflow-wrap:anywhere;margin-top:var(--s2);font-size:16px;line-height:1.5;white-space:pre-line}
 mark{background:#fff;color:#0C0C10;border-radius:4px;padding:0 2px}
 .empty{padding:var(--s5) 0;color:var(--dim);font-weight:700}
 .tl{display:grid;gap:var(--s2)}
-.tl div{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.12);font-size:16px;line-height:1.4}
+.tl div{overflow-wrap:anywhere;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.12);font-size:16px;line-height:1.4}
 .tl .death{background:rgba(214,40,58,.55)}
 .tl .win{background:rgba(232,236,247,.28)}
 .confirm{text-align:left}

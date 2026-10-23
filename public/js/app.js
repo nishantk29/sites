@@ -92,6 +92,8 @@ function game() {
   if (g.step.k === 'over') return `<main class="wrap nobar"><div class="top"><span class="chip">Game over</span></div></main>`;
   const tone = v.tone, icon = v.role || (tone === 'day' ? (v.id === 'day-vote' ? 'vote' : 'sun') : tone === 'dawn' ? 'dawn' : 'moon');
   const key = `${g.night}:${v.id}`;
+  const fresh = U.card !== key; U.card = key;
+  const afterKey = `${key}:${(g.step.choice || []).join()}`, freshAfter = U.afterKey !== afterKey; U.afterKey = afterKey;
   let body = `<div class="lines">${v.lines.map(lineHtml).join('')}</div>`;
   let bar = '';
   if (v.id === 'day-discuss') {
@@ -107,13 +109,13 @@ function game() {
     bar = `<div class="two"><button class="pill red" data-act="elim" ${short ? 'disabled' : ''}>Eliminate</button><button class="pill ghost" data-act="spare">Spare</button></div><button class="link" data-act="endday">End day, no elimination</button>`;
   } else {
     body += picker(v, g);
-    if (v.after.length && v.ready) body += `<div class="lines after" style="margin-top:14px">${v.after.map(lineHtml).join('')}</div>`;
+    if (v.after.length && v.ready) body += `<div class="lines after${freshAfter ? '' : ' still'}" style="margin-top:14px">${v.after.map(lineHtml).join('')}</div>`;
     bar = `<button class="pill" data-act="next" ${v.ready ? '' : 'disabled'}>${esc(v.nextLabel)}</button>`;
     if (g.step.k === 'day' && g.step.sub === 'nominate') bar += `<button class="link" data-act="endday">End day, no elimination</button>`;
   }
   const alive = g.players.filter((p) => p.alive).length;
   return `<main class="wrap"><div class="top"><button class="iconbtn" data-act="menu" aria-label="Menu">${MENU}</button><span class="chip grow">${esc(v.kicker)}</span><span class="chip" style="margin:0">${alive} alive</span></div>
-  <div class="stack"><section class="card pop c-${tone}" key="${key}">
+  <div class="stack"><section class="card${fresh ? ' pop' : ''} c-${tone}" key="${key}">
     <div class="row">${badge(icon)}<h2>${esc(v.title)}</h2></div>${body}</section></div></main>
   <div class="bar"><div>${bar}</div></div>`;
 }
@@ -182,9 +184,10 @@ function renderWin() {
 function startTimerLoop() {
   setInterval(() => {
     if (!U.t.running) return;
+    if (!(S.screen === 'game' && S.game && E.describeStep(S.game).id === 'day-discuss')) { U.t.running = false; return; }
     U.t.left = Math.max(0, (U.t.end - Date.now()) / 1000);
     const el = $('tleft'); if (el) el.textContent = U.t.left > 0 ? fmt(U.t.left) : "Time's up";
-    if (U.t.left <= 0) { U.t.running = false; try { navigator.vibrate?.([300, 120, 300]); } catch {} render(); }
+    if (U.t.left <= 0) { U.t.running = false; try { navigator.vibrate?.([300, 120, 300]); } catch {} if (!U.sheet) render(); }
   }, 250);
 }
 const close = () => { U.sheet = null; render(); };
@@ -193,7 +196,7 @@ const handlers = {
   resume() { S.screen = 'game'; save(); render(); },
   home() { U.sheet = null; S.screen = 'home'; save(); render(); },
   setup() { S.screen = 'setup'; save(); render(); },
-  add() { if (S.names.length < E.MAX_PLAYERS) { S.names.push(`Seat ${S.names.length + 1}`); save(); render(); } },
+  add() { if (S.names.length < E.MAX_PLAYERS) { S.names.push(E.nextSeatName(S.names)); save(); render(); } },
   rm(el) { if (S.names.length > E.MIN_PLAYERS) { S.names.splice(+el.dataset.i, 1); save(); render(); } },
   deal() { if (S.names.length >= E.MIN_PLAYERS) { S.screen = 'deal'; save(); render(); } },
   start() { S.game = E.createGame({ names: S.names, timer: S.timer }); S.screen = 'game'; U.t.key = ''; U.votes = 0; save(); render(); },

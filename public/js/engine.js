@@ -22,6 +22,13 @@ export function wolfCount(n) {
   if (!Number.isInteger(n) || n < MIN_PLAYERS || n > MAX_PLAYERS) throw new Error(`Black Aces needs ${MIN_PLAYERS}-${MAX_PLAYERS} players`);
   return n <= 6 ? 1 : n <= 9 ? 2 : 3;
 }
+/** Lowest unused default "Seat N" name (avoids duplicates after removing a seat). */
+export function nextSeatName(names) {
+  const used = new Set(names.map((x) => String(x).trim()));
+  let i = names.length + 1;
+  while (used.has(`Seat ${i}`)) i++;
+  return `Seat ${i}`;
+}
 export const hasHunter = (n) => n >= 7;
 const card = (rank, suit, role) => ({ rank, suit, role, red: suit === '♥' || suit === '♦', label: rank + suit });
 
