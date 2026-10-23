@@ -108,3 +108,10 @@ html.flat .go{transition:none}
   .go{transition:none}
 }
 @media (min-width:600px){.game:first-child .card{min-height:320px}}
+
+/* coming-soon placeholder: same card shell, muted and not interactive */
+.g-soon .card{--c:#17171C;--ink:#8C8C9A;--b:#24242C;cursor:default;pointer-events:none;border:1.5px dashed #34343E;min-height:112px;align-content:center}
+.g-soon .layer.base{background:var(--c)}
+.g-soon .badge{color:#5A5A68}
+.g-soon .name{font-size:clamp(20px,6vw,24px);color:#B9B9C6}
+.g-soon .tag{font-weight:500}

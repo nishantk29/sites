@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Game Night (the games hub)",
   "short_name": "Game Night",
-  "description": "Pick a game night game: Mafia Night, Quest Night, The Gilded Chamber, Black Aces or The Odd Card.",
+  "description": "Pick a game night game: Mafia Night, Quest Night or The Gilded Chamber.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

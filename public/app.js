@@ -11,7 +11,33 @@
   const sheet = document.getElementById('sheet');
   const grab = document.getElementById('grab');
   const go = document.getElementById('go');
-  const cards = [...document.querySelectorAll('.card')];
+  const games = document.getElementById('games');
+
+  // ---- render the game list from games.js (visible flag decides what shows) ----
+  const list = (window.GAMES || []).filter((g) => g.visible);
+  const hasHidden = (window.GAMES || []).some((g) => !g.visible);
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const layerCls = ['layer art l1', 'layer art l2', 'layer art l3'];
+  const cardHtml = (g) => `<li class="game g-${esc(g.cls)}">
+      <a class="card" href="${esc(g.href)}" data-name="${esc(g.name)}" data-players="${esc(g.players)}" data-tag="${esc(g.tag)}" data-about="${esc(g.about)}">
+        <span class="layer base"></span>
+        ${layerCls.map((c, i) => `<span class="${c}" aria-hidden="true">${g.art[i]}</span>`).join('')}
+        <span class="badge" aria-hidden="true">${g.art[3]}</span>
+        <span class="name">${esc(g.name)}</span>
+        <span class="tag">${esc(g.tag)}</span>
+        <span class="num"><b>${esc(g.count)}</b><i>players</i></span>
+      </a>
+    </li>`;
+  const soonHtml = `<li class="game g-soon">
+      <div class="card soon" aria-disabled="true">
+        <span class="layer base"></span>
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="14" y="28" width="36" height="26" rx="6" fill="currentColor"/><path d="M22 28v-8a10 10 0 0120 0v8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="39" r="4" fill="#1A1A20"/><rect x="30" y="41" width="4" height="8" rx="2" fill="#1A1A20"/></svg></span>
+        <span class="name">New Games Coming Soon</span>
+        <span class="tag">A new game unlocks every day.</span>
+      </div>
+    </li>`;
+  games.innerHTML = list.map(cardHtml).join('') + (hasHidden ? soonHtml : '');
+  const cards = [...games.querySelectorAll('a.card')];
 
   // ---- spring engine: one rAF loop, runs only while something is moving ----
   const springs = new Set();
@@ -150,7 +176,6 @@
       springs.add(sy); frames.add(sheetFrame); sheetFrame(); wake();
     }
     sheet.focus({ preventScroll: true });
-    sheet.setAttribute('tabindex', '-1');
   }
   function closeSheet() {
     if (!isOpen || closing) return;
@@ -165,6 +190,7 @@
     sheet.hidden = true; scrim.hidden = true;
     home.inert = false; document.body.classList.remove('open');
     isOpen = false; closing = false;
+    popCard(current, false);
     if (opener) opener.focus({ preventScroll: true });
   }
   function popCard(card, on) {
@@ -185,7 +211,15 @@
   });
   grab.addEventListener('click', closeSheet);
   scrim.addEventListener('click', closeSheet);
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSheet();
+    if (e.key !== 'Tab' || !isOpen) return;
+    const f = [...sheet.querySelectorAll('a[href], button:not([disabled])')].filter((n) => !n.hidden && n.offsetParent !== null);
+    if (!f.length) { e.preventDefault(); return; }
+    const first = f[0], lastEl = f[f.length - 1], a = document.activeElement;
+    if (e.shiftKey && (a === first || a === sheet || !sheet.contains(a))) { e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && (a === lastEl || !sheet.contains(a))) { e.preventDefault(); first.focus(); }
+  });
 
   // drag the sheet down to close
   let drag = null;
@@ -204,11 +238,16 @@
     sy.x = dy < 0 ? dy * 0.18 : dy; sy.v = 0;
     sheetFrame();
   });
+  // a drag ends in a click on whatever is under the finger; swallow it, but never past this tick or the next press
+  const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+  const disarm = () => sheet.removeEventListener('click', swallow, true);
+  sheet.addEventListener('pointerdown', disarm, true);
   const endDrag = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag; drag = null;
     if (!d.moved) return;
-    sheet.addEventListener('click', (ev) => ev.preventDefault(), { once: true, capture: true });
+    sheet.addEventListener('click', swallow, true);
+    setTimeout(disarm, 0);
     if (sy.x > H * 0.3 || d.vel > 0.7) { sy.v = d.vel * 1000; closeSheet(); }
     else { sy.t = 0; sy.k = 280; sy.c = 20; sy.v = d.vel * 1000; springs.add(sy); wake(); }
   };
@@ -217,6 +256,8 @@
 
   // restore a popped card when the page returns from a game (bfcache)
   addEventListener('pageshow', (e) => {
-    if (e.persisted && isOpen) finishClose();
+    if (!e.persisted) return;
+    if (isOpen) finishClose();
+    popCard(current, false);
   });
 })();
