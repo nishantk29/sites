@@ -45,6 +45,7 @@ body.open{overflow:hidden}
   position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:92dvh;display:flex;flex-direction:column;z-index:11;color:var(--ink);
   padding:6px 22px calc(20px + env(safe-area-inset-bottom));box-shadow:0 120px 0 var(--solid);border-radius:34px 34px 0 0;
   background:var(--solid);touch-action:none;will-change:transform;outline:none}
+.sheet[hidden],.scrim[hidden]{display:none}
 .sheet::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 90px),radial-gradient(90% 60% at 100% 0,var(--glow),transparent 70%)}
 .sheet>*{position:relative}
