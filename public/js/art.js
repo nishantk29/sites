@@ -12,7 +12,7 @@ export const titleArt = `<svg viewBox="0 0 240 280" role="img" aria-label="Black
 const icon = (body) => `<svg viewBox="0 0 64 64" aria-hidden="true">${body}</svg>`;
 export const ICONS = {
   wolf: icon('<path fill="#0C0C10" d="M10 8l14 12h16L54 8l4 26c0 14-12 22-26 24C18 56 6 48 6 34z"/><path fill="#E8ECF7" d="M24 38l8 6 8-6-3 10h-10z"/><ellipse cx="22" cy="31" rx="4.5" ry="3" fill="#D6283A" transform="rotate(16 22 31)"/><ellipse cx="42" cy="31" rx="4.5" ry="3" fill="#D6283A" transform="rotate(-16 42 31)"/>'),
-  seer: icon('<path fill="#fff" d="M2 32C12 14 52 14 62 32 52 50 12 50 2 32z"/><circle cx="32" cy="32" r="12" fill="#7C4DFF"/><circle cx="32" cy="32" r="5.5" fill="#0C0C10"/><circle cx="36" cy="28" r="2.4" fill="#fff"/>'),
+  seer: icon('<path fill="#fff" d="M2 32C12 14 52 14 62 32 52 50 12 50 2 32z"/><circle cx="32" cy="32" r="12" fill="#2A46B0"/><circle cx="32" cy="32" r="5.5" fill="#0C0C10"/><circle cx="36" cy="28" r="2.4" fill="#fff"/>'),
   healer: icon('<path fill="#fff" d="M24 6h16v18h18v16H40v18H24V40H6V24h18z"/><path fill="#19A974" d="M29 17h6v12h12v6H35v12h-6V35H17v-6h12z"/>'),
   hunter: icon('<g fill="none" stroke="#0C0C10" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="32" r="19"/><path d="M32 4v14M32 46v14M4 32h14M46 32h14"/></g><circle cx="32" cy="32" r="5" fill="#D6283A"/>'),
   villager: icon('<circle cx="32" cy="20" r="11" fill="#E8ECF7"/><path fill="#E8ECF7" d="M8 58c0-14 10-22 24-22s24 8 24 22z"/>'),

@@ -6,7 +6,11 @@ const KEY = 'blackaces.v1';
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const defaultNames = (n) => Array.from({ length: n }, (_, i) => `Seat ${i + 1}`);
-const ROLE_COLOR = { wolf: '#D6283A', seer: '#7C4DFF', healer: '#19A974', hunter: '#F2A93B', villager: '#13235B' };
+const ROLE_COLOR = { wolf: '#D6283A', seer: '#2A46B0', healer: '#19A974', hunter: '#F2A93B', villager: '#13235B' };
+const TILE = { wolf: '#E8ECF7', hunter: '#E8ECF7', sun: '#13235B', vote: '#13235B' };
+const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const BACK = svg('<path d="M15 5l-7 7 7 7"/>'), MENU = svg('<path d="M4 7h16M4 12h16M4 17h16"/>');
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C12 2 3 9 3 14a4.5 4.5 0 0 0 8 2.5c-.2 2-.8 3.5-2 5h6c-1.2-1.5-1.8-3-2-5a4.5 4.5 0 0 0 8-2.5C21 9 12 2 12 2z"/></svg>';
 
 // ---------- state ----------
 let S = { screen: 'home', names: defaultNames(6), anim: true, timer: E.DEFAULT_TIMER, game: null };
@@ -25,35 +29,39 @@ function act(a) {
 }
 
 // ---------- pieces ----------
-const lineHtml = (l) => l.type === 'say' ? `<p class="line say">Say: <b>${esc(l.text)}</b></p>`
-  : l.type === 'gesture' ? `<p class="line gesture">Gesture: <b>${esc(l.text)}</b></p>` : `<p class="line note">${esc(l.text)}</p>`;
+const lineHtml = (l) => l.type === 'say' ? `<p class="line say"><span class="k">Say:</span> <b>${esc(l.text)}</b></p>`
+  : l.type === 'gesture' ? `<p class="line gesture"><span class="k">Gesture:</span> <b>${esc(l.text)}</b></p>` : `<p class="line note">${esc(l.text)}</p>`;
 const chip = (c, sm) => `<div class="pc ${c.red ? 'red' : ''} ${sm ? 'sm' : ''}" aria-label="${c.rank} of ${{ '♠': 'Spades', '♥': 'Hearts', '♦': 'Diamonds', '♣': 'Clubs' }[c.suit]}"><i>${c.rank}<br>${c.suit}</i>${c.suit}</div>`;
-const badge = (role) => `<span class="badge" aria-hidden="true">${ICONS[role]}</span>`;
+const badge = (role) => `<span class="badge" style="--b:${TILE[role] || '#07080D'}" aria-hidden="true">${ICONS[role]}</span>`;
 
 function home() {
   const resume = S.game && S.game.step.k !== 'over';
-  return `<main class="wrap nobar"><header style="text-align:center">
-    <div class="hero">${titleArt}</div><h1>Black Aces</h1><p class="sub">Werewolf for a deck of cards</p></header>
-    <div class="stack" style="margin-top:22px">
-    ${resume ? `<button class="card pop c-red" data-act="resume"><div class="row">${badge('moon')}<h2>Resume game</h2></div><p>Night ${S.game.night} · ${S.game.players.length} players</p></button>` : ''}
-    <button class="card pop c-blue" data-act="play"><div class="row"><span class="badge" style="--b:#D6283A">${ICONS.wolf}</span><h2 class="z2">${resume ? 'New game' : 'Play'}</h2></div><p class="z1">You host. Everyone else plays with real cards.</p><div class="num z2" style="text-align:right;margin-top:6px">5–14</div></button>
-    <button class="card pop c-seer" data-act="faq"><div class="row">${badge('seer')}<h2>Rules &amp; FAQ</h2></div><p>Every card, setup, edge cases. Searchable.</p></button>
+  const span = `${E.MIN_PLAYERS}–${E.MAX_PLAYERS} players`, pitch = 'You host. Everyone else plays with real cards.';
+  const lead = resume
+    ? `<button class="card lead pop c-red" data-act="resume"><h2>Resume game</h2><p>Night ${S.game.night} · ${S.game.players.length} players</p></button>`
+    : `<button class="card lead pop c-red" data-act="play"><h2>Play</h2><p>${pitch}</p><span class="meta">${span}</span></button>`;
+  const side = (act, t, d, alt) => `<button class="side${alt ? ' alt' : ''}" data-act="${act}"><span><b>${t}</b><small>${d}</small></span>${CHEV}</button>`;
+  return `<main class="wrap nobar"><header class="mast"><div><h1>Black Aces</h1><p class="tag">Werewolf, dealt from a normal deck. Black aces are the wolves.</p></div>
+    <div class="hero">${titleArt}</div></header>
+    <div class="stack">${lead}
+    ${resume ? side('play', 'New game', `${pitch} ${span}.`) : ''}
+    ${side('faq', 'Rules &amp; FAQ', 'Which card is which role, and what to do when it gets weird.', true)}
     </div>
-    <h2 class="label" style="font-size:15px">How to play</h2>
-    <div class="how">
-      <div class="card c-wolf"><h3>Deal</h3><p>Pull the cards the app lists, shuffle, deal one face down to each player. You (the storyteller) don't play.</p></div>
-      <div class="card c-seer"><h3>Night</h3><p>Everyone closes their eyes. Wolves, Healer and Seer wake in turn and point silently. You tap their choices.</p></div>
-      <div class="card c-day"><h3>Day</h3><p>Dawn reveals who died. Talk, accuse, vote. A majority eliminates one player.</p></div>
-      <div class="card c-healer"><h3>Win</h3><p>Village: all wolves dead. Wolves: they equal or outnumber everyone else.</p></div>
-    </div></main>`;
+    <h2 class="sec">How to play</h2>
+    <ol class="how">
+      <li><h3>Deal</h3><p>Pull the cards the app lists, shuffle, deal one face down to each player. You (the storyteller) don't play.</p></li>
+      <li><h3>Night</h3><p>Everyone closes their eyes. Wolves, Healer and Seer wake in turn and point silently. You tap their choices.</p></li>
+      <li><h3>Day</h3><p>Dawn reveals who died. Talk, accuse, vote. A majority eliminates one player.</p></li>
+      <li><h3>Win</h3><p>Village: all wolves dead. Wolves: they equal or outnumber everyone else.</p></li>
+    </ol></main>`;
 }
 
 function setup() {
   const n = S.names.length, ok = n >= E.MIN_PLAYERS && n <= E.MAX_PLAYERS;
-  return `<main class="wrap"><div class="top"><button class="iconbtn" data-act="home" aria-label="Back">‹</button><span class="chip">${n} players · ${ok ? E.wolfCount(n) : '?'} wolf${ok && E.wolfCount(n) > 1 ? 'ves' : ''}</span></div>
-  <h1 style="font-size:clamp(36px,11vw,52px)">Who's playing?</h1><p class="steps-note" style="color:#B8C0DC">Names in seat order. You, the storyteller, are not on the list. ${E.MIN_PLAYERS}–${E.MAX_PLAYERS} players.</p>
+  return `<main class="wrap"><div class="top"><button class="iconbtn" data-act="home" aria-label="Back">${BACK}</button><span class="chip">${n} players · ${ok ? E.wolfCount(n) : '?'} wolf${ok && E.wolfCount(n) > 1 ? 'ves' : ''}</span></div>
+  <h1 style="font-size:clamp(36px,11vw,52px)">Who's playing?</h1><p class="steps-note" style="color:var(--dim)">Names in seat order. You, the storyteller, are not on the list. ${E.MIN_PLAYERS}–${E.MAX_PLAYERS} players.</p>
   <div class="names">${S.names.map((x, i) => `<div class="nrow"><span>${i + 1}</span><input class="txt" data-name="${i}" value="${esc(x)}" maxlength="20" aria-label="Seat ${i + 1} name" placeholder="Seat ${i + 1}" autocomplete="off"><button class="rm" data-act="rm" data-i="${i}" aria-label="Remove seat ${i + 1}" ${n <= E.MIN_PLAYERS ? 'disabled style="opacity:.3"' : ''}>×</button></div>`).join('')}</div>
-  <button class="pill ghost" data-act="add" ${n >= E.MAX_PLAYERS ? 'disabled' : ''}>+ Add player</button></main>
+  <button class="pill ghost" data-act="add" ${n >= E.MAX_PLAYERS ? 'disabled' : ''}>Add player</button></main>
   <div class="bar"><div><button class="pill" data-act="deal" ${ok ? '' : 'disabled'}>Deal the cards</button></div></div>`;
 }
 
@@ -62,12 +70,12 @@ function deal() {
   const legend = [['wolf', 'Black Ace / King', `Wolf. ${E.ROLE_INFO.wolf.blurb}`], ['seer', 'Q♥', E.ROLE_INFO.seer.blurb], ['healer', 'K♥', E.ROLE_INFO.healer.blurb]];
   if (E.hasHunter(n)) legend.push(['hunter', 'J♦', E.ROLE_INFO.hunter.blurb]);
   legend.push(['villager', '2–10', E.ROLE_INFO.villager.blurb]);
-  return `<main class="wrap"><div class="top"><button class="iconbtn" data-act="setup" aria-label="Back">‹</button><span class="chip">${n} players</span></div>
+  return `<main class="wrap"><div class="top"><button class="iconbtn" data-act="setup" aria-label="Back">${BACK}</button><span class="chip">${n} players</span></div>
   <h1 style="font-size:clamp(36px,11vw,52px)">Pull these ${n} cards</h1>
   <div class="cards">${cards.map((c) => chip(c)).join('')}</div>
   <p class="steps-note"><b>Shuffle these face down and deal one to each player.</b> Look at your card, keep it secret, put it face down in front of you.</p>
   <h2 class="label">What each card means</h2>
-  <div class="legend">${legend.map(([r, c, t]) => `<div class="card c-${r === 'villager' ? 'blue' : r}" style="padding:14px 16px"><div class="row" style="gap:12px"><span class="badge" style="width:54px;height:54px;border-radius:18px">${ICONS[r]}</span><div><h3 style="font-size:22px">${E.ROLE_INFO[r].name} · ${c}</h3><p style="margin-top:4px;font-size:15px">${esc(t)}</p></div></div></div>`).join('')}</div></main>
+  <div class="legend">${legend.map(([r, c, t]) => `<div class="it"><span class="badge" style="--b:${TILE[r] || '#13235B'}" aria-hidden="true">${ICONS[r]}</span><div><h3>${E.ROLE_INFO[r].name} · ${c}</h3><p>${esc(t)}</p></div></div>`).join('')}</div></main>
   <div class="bar"><div><button class="pill red" data-act="start">Start night 1</button></div></div>`;
 }
 
@@ -92,11 +100,11 @@ function game() {
   }
   if (v.id === 'day-vote') {
     const vt = U.votes || 0;
-    body = `<div class="lines">${v.lines.map(lineHtml).join('')}</div><div class="row" style="justify-content:space-between;margin-top:16px"><div><div class="num">${v.majority}</div><b>of ${v.living} living needed (majority)</b></div></div>
-    <div class="stepper"><button data-act="vm" aria-label="One fewer vote">−</button><div style="text-align:center"><b style="font-size:40px;font-weight:900">${vt || '–'}</b><br><span style="font-size:14px;font-weight:700">votes to eliminate (optional)</span></div><button data-act="vp" aria-label="One more vote">+</button></div>
+    body = `<div class="lines">${v.lines.map(lineHtml).join('')}</div><div class="row" style="margin-top:24px"><div><div class="num">${v.majority}</div><b>of ${v.living} living needed (majority)</b></div></div>
+    <div class="stepper"><button data-act="vm" aria-label="One fewer vote">−</button><div><b style="font-size:40px;font-weight:900">${vt || '–'}</b><br><span style="font-size:14px;font-weight:700">votes to eliminate (optional)</span></div><button data-act="vp" aria-label="One more vote">+</button></div>
     <p class="hint">${vt && vt < v.majority ? (vt * 2 === v.living ? 'Tie: not a majority. Spare them.' : `Short of a majority. Spare them.`) : 'Simple majority of living players eliminates.'}</p>`;
     const short = vt > 0 && vt < v.majority;
-    bar = `<div class="two"><button class="pill red" data-act="elim" ${short ? 'disabled' : ''}>Eliminate</button><button class="pill" data-act="spare">Spare</button></div><button class="link" data-act="endday">End day, no elimination</button>`;
+    bar = `<div class="two"><button class="pill red" data-act="elim" ${short ? 'disabled' : ''}>Eliminate</button><button class="pill ghost" data-act="spare">Spare</button></div><button class="link" data-act="endday">End day, no elimination</button>`;
   } else {
     body += picker(v, g);
     if (v.after.length && v.ready) body += `<div class="lines after" style="margin-top:14px">${v.after.map(lineHtml).join('')}</div>`;
@@ -104,9 +112,9 @@ function game() {
     if (g.step.k === 'day' && g.step.sub === 'nominate') bar += `<button class="link" data-act="endday">End day, no elimination</button>`;
   }
   const alive = g.players.filter((p) => p.alive).length;
-  return `<main class="wrap"><div class="top"><button class="iconbtn" data-act="menu" aria-label="Menu">☰</button><span class="chip">${esc(v.kicker)}</span><span class="chip">${alive} alive</span></div>
-  <div class="stack"><section class="card pop c-${tone === 'night' ? 'night' : tone}" key="${key}">
-    <div class="row">${badge(icon)}<h2 class="z2">${esc(v.title)}</h2></div>${body}</section></div></main>
+  return `<main class="wrap"><div class="top"><button class="iconbtn" data-act="menu" aria-label="Menu">${MENU}</button><span class="chip grow">${esc(v.kicker)}</span><span class="chip" style="margin:0">${alive} alive</span></div>
+  <div class="stack"><section class="card pop c-${tone}" key="${key}">
+    <div class="row">${badge(icon)}<h2>${esc(v.title)}</h2></div>${body}</section></div></main>
   <div class="bar"><div>${bar}</div></div>`;
 }
 
@@ -137,8 +145,8 @@ function sheetHtml() {
   const head = (t) => `<button class="grab" data-act="close" aria-label="Close"><span></span></button><h2>${t}</h2>`;
   switch (U.sheet) {
     case 'menu': return head('Menu') + `<div class="body">
-      <button class="mi" data-act="log">Timeline<span>›</span></button>
-      <button class="mi" data-act="faq">Rules &amp; FAQ<span>›</span></button>
+      <button class="mi" data-act="log">Timeline${CHEV}</button>
+      <button class="mi" data-act="faq">Rules &amp; FAQ${CHEV}</button>
       <button class="mi" data-act="anim">Animations<span class="tog">${S.anim ? 'On' : 'Off'}</span></button>
       <button class="mi" data-act="undo" ${g?.prev ? '' : 'disabled style="opacity:.4"'}>Undo last step</button>
       <button class="mi" data-act="home">Home</button>
@@ -163,9 +171,9 @@ function renderWin() {
   const last = g.dawn?.died != null && g.log[g.log.length - 2]?.t === 'death' ? '' : '';
   const rows = E.reveal(g).map((r) => `<div class="rv ${r.alive ? '' : 'dead'}"><div><b>${esc(r.name)}</b><small>${r.roleName} · ${esc(r.card)}${r.alive ? '' : ' · ' + esc(r.cause)}</small></div><span class="ri" style="--rc:${ROLE_COLOR[r.role]};${r.role === 'villager' ? 'outline:2px solid #E8ECF7' : ''}">${ICONS[r.role]}</span></div>`).join('');
   const conf = S.anim && !document.documentElement.classList.contains('flat')
-    ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${v ? ['#E8ECF7', '#19A974', '#F2A93B', '#7C4DFF'][i % 4] : ['#0C0C10', '#E8ECF7', '#F2A93B', '#7A0A14'][i % 4]};--dx:${(i % 7 - 3) * 22}px;animation-duration:${2.4 + (i % 5) * .5}s;animation-delay:${(i % 9) * .25}s"></i>`).join('')}</div>` : '';
+    ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${v ? ['#13235B', '#D6283A', '#0C0C10', '#2A46B0'][i % 4] : ['#0C0C10', '#E8ECF7', '#F2A93B', '#7A0A14'][i % 4]};--dx:${(i % 7 - 3) * 22}px;animation-duration:${2.4 + (i % 5) * .5}s;animation-delay:${(i % 9) * .25}s"></i>`).join('')}</div>` : '';
   el.innerHTML = `<div class="winpop ${v ? 'village' : 'wolves'}" role="dialog" aria-modal="true" aria-labelledby="wh">${conf}<div class="in">
-    <h2 id="wh">${v ? 'The village wins!' : 'The wolves win!'}</h2><p class="why">${esc(g.winReason)}${last}</p>
+    <h2 id="wh">${v ? 'The village wins' : 'The wolves win'}</h2><p class="why">${esc(g.winReason)}${last}</p>
     <div class="rev">${rows}</div>
     <div class="winbtns"><button class="pill" data-act="again">Play again (same players)</button><button class="pill ghost" data-act="undo">Undo last step</button><button class="pill ghost" data-act="home">Home</button></div></div></div>`;
 }
