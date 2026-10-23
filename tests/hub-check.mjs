@@ -103,6 +103,7 @@ try {
   const sw = fs.readFileSync('public/sw.js', 'utf8'), idx = fs.readFileSync('public/index.html', 'utf8');
   check(/skipWaiting\(\)/.test(sw) && /clients\.claim\(\)/.test(sw), 'sw.js calls skipWaiting + clients.claim');
   check(/controllerchange[\s\S]*location\.reload/.test(idx), 'index.html reloads once on controllerchange');
+  check(/updated[\s\S]*navigate\(c\.url\)/.test(sw), 'sw.js reloads already-open pages on update');
 } finally {
   await browser.close();
   srv.kill();
