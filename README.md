@@ -11,23 +11,28 @@ A small static home page that links to the Game Night games. It is served at
 
 No libraries, no analytics. Fonts are SIL OFL (license texts in `public/fonts/`).
 
-## Each card
+## Look
 
-Each card copies its game's palette and type (read from the game repos, not shared code):
+Copies the iPhone Transit app's visual language (no assets copied): near-black base, big stacked
+rounded cards, each a saturated solid colour block with a chunky SVG icon badge, a huge Rubik 900
+title and big player numerals.
 
-- **Mafia Night**: blood-red card, brass pill. Tap flips the card like a role reveal.
-- **Quest Night**: royal navy card, gold pill. Tap lifts the card with a gold shimmer.
-- **The Gilded Chamber**: gold card, red-orange pill. Tap fans out deco lines and zooms the card.
+- **Mafia Night**: noir red and gold.
+- **Quest Night**: royal navy and gold.
+- **The Gilded Chamber**: warm orange deco with deep red and muted blue.
 
-A tap runs the card's animation for about 500 ms, then opens one shared modal with the
-game's name, player count and a short description, a Play button and a close button.
-The modal closes with the close button, Esc, or a tap outside it; focus returns to the card.
-Cards are flat colour blocks with no glass. Presses spring on transform only. The modal panel is the
-only Liquid Glass: it tilts a little with the pointer, and its Play pill is full width at the bottom. Devices with
-4 or fewer cores or memory (`navigator.hardwareConcurrency` or `navigator.deviceMemory`), and
-browsers without `backdrop-filter`, get a flat pop, no tilt and solid panels.
-With `prefers-reduced-motion` there is no animation: the modal just appears. Without
-JavaScript, the Play links are plain links and go straight to the game.
+Each card is built from SVG layers at different `translateZ` values inside a perspective list. Cards
+tilt with the pointer or touch (and `deviceorientation` where allowed) through one rAF-driven spring
+loop (transform and opacity only), and press down then spring back with overshoot. A tap pops the card
+toward the viewer, then a Liquid Glass bottom sheet springs up (grab handle, drag down, backdrop tap
+or Esc to close; focus returns to the card) with a pill Play button. Each card is a plain link, so
+without JavaScript it goes straight to the game.
+
+Reduced motion, 4 or fewer cores or 4 GB or less memory (`hardwareConcurrency`, `deviceMemory`)
+get the flat mode (`html.flat`): no tilt, no springs, no blur, solid sheet. Browsers without
+`backdrop-filter` also get a solid sheet.
+
+Font: Rubik variable (SIL OFL, license in `public/fonts/`), self-hosted.
 
 ## Local preview
 

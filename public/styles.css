@@ -1,221 +1,85 @@
-/* Game Night home. Fonts are SIL OFL (see public/fonts/LICENSE-*.txt).
-   Grid cards (.g-*) are flat colour blocks in each game's palette. The opened modal (.m-*) is the only Liquid Glass.
-   Motion is transform and opacity only. Press springs use a cubic-bezier overshoot on transform. */
+@font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:500 900;font-style:normal;font-display:swap}
 
-@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/big-shoulders-display-var.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/alegreya-sans-500.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/alegreya-sans-700.woff2) format("woff2")}
-@font-face{font-family:"Cinzel";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/cinzel-800.woff2) format("woff2")}
-@font-face{font-family:"Limelight";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/limelight-400.woff2) format("woff2")}
+:root{--bg:#0B0B0D;--ease-pop:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);color:#fff;font-family:"Rubik",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;background:radial-gradient(120% 60% at 50% -10%,#1d1d24 0,var(--bg) 70%) no-repeat,var(--bg);overflow-x:hidden}
+body.open{overflow:hidden}
 
-:root{
-  --room:#100C0A;
-  --candle:#F1E6D2;
-  --smoke:#D6CBB6;
-  --ease:cubic-bezier(.2,.7,.1,1);
-  --spring:cubic-bezier(.34,1.56,.64,1); /* overshoot: press and release bounce */
-  --glass-blur:blur(16px) saturate(160%);
-  --glass-edge:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.14); /* thin light inner border */
-  --spec:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 18%); /* specular highlight along the top edge */
-  --lift:0 2px 2px rgba(0,0,0,.2),0 12px 24px rgba(0,0,0,.3),0 40px 80px -24px rgba(0,0,0,.75); /* layered shadows */
-}
+.home{max-width:560px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px max(48px,env(safe-area-inset-bottom))}
+.head{padding:12px 8px 22px}
+.head h1{font-size:clamp(44px,13vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.sub{margin-top:10px;display:inline-block;padding:6px 14px;border-radius:99px;background:#26262E;color:#D9D9E3;font-weight:700;font-size:15px}
 
-*{box-sizing:border-box}
-html{
-  background:var(--room);
-  -webkit-text-size-adjust:100%;text-size-adjust:100%;
-}
-html.modal-open{overflow:hidden}
-body{
-  margin:0;min-height:100vh;min-height:100dvh;
-  color:var(--candle);
-  font-family:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:clamp(1rem,.95rem + .3vw,1.25rem);line-height:1.4;
-}
+.games{list-style:none;padding:0;display:grid;gap:18px;perspective:1100px;perspective-origin:50% 30%}
+.game{display:block}
 
-.home{
-  max-width:1200px;margin:0 auto;
-  padding:max(clamp(28px,7vh,72px),env(safe-area-inset-top)) max(clamp(16px,4vw,40px),env(safe-area-inset-right)) max(clamp(28px,7vh,72px),env(safe-area-inset-bottom)) max(clamp(16px,4vw,40px),env(safe-area-inset-left));
-}
-.home-head h1{
-  margin:0;font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:800;
-  font-size:clamp(2.6rem,1.6rem + 5vw,6rem);line-height:1;letter-spacing:.04em;text-transform:uppercase;
-}
-.home-head p{margin:.4em 0 0;font-size:clamp(1.1rem,1rem + .4vw,1.5rem);color:var(--smoke)}
+/* the card: preserve-3d parent, flat clipped layers inside */
+.card{--zp:900;position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:6px 16px;
+  min-height:250px;padding:22px 22px 34px;border-radius:28px;text-decoration:none;color:var(--ink);
+  transform-style:preserve-3d;transform:perspective(900px);touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  box-shadow:0 22px 34px -16px rgba(0,0,0,.75);outline:none}
+.card:focus-visible{outline:4px solid #fff;outline-offset:5px}
+.layer{position:absolute;inset:0;border-radius:28px;clip-path:inset(0 round 28px);pointer-events:none;
+  transform:translateZ(calc(var(--z,0)*1px)) scale(calc(1 - var(--z,0)/900))}
+.layer.base{background:var(--c)}
+.layer svg{display:block;width:100%;height:100%}
+.l1{--z:8}.l2{--z:20}.l3{--z:34}
+.badge,.name,.tag,.num{position:relative;transform:translateZ(calc(var(--z,0)*1px)) scale(calc(1 - var(--z,0)/900))}
+.badge{--z:46;grid-row:1/3;width:76px;height:76px;border-radius:24px;background:var(--b);display:grid;place-items:center;
+  box-shadow:0 7px 0 var(--bedge),0 14px 18px rgba(0,0,0,.35)}
+.badge svg{width:62px;height:62px}
+.name{--z:60;grid-column:2;align-self:start;font-size:clamp(30px,9vw,40px);font-weight:900;line-height:1.02;letter-spacing:-.025em;padding-top:2px}
+.tag{--z:40;position:absolute;left:22px;bottom:38px;max-width:44%;font-weight:600;font-size:16px;line-height:1.25;opacity:.96}
+.num{--z:72;grid-column:1/3;justify-self:end;align-self:end;text-align:right;position:absolute;right:22px;bottom:30px}
+.num b{display:block;font-size:clamp(56px,17vw,84px);font-weight:900;line-height:.9;letter-spacing:-.04em;color:var(--num)}
+.num i{display:block;font-style:normal;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
 
-/* phone: stacked. wide screens and TVs: a row of three. */
-.games{
-  list-style:none;margin:clamp(28px,6vh,56px) 0 0;padding:0;
-  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);
-  perspective:1200px;
-}
-@media (min-width:860px){
-  .games{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+.g-mafia .card{--c:#A3101D;--ink:#FFF4E6;--b:#F2C14E;--bedge:#B58A22;--num:#FFD36B}
+.g-quest .card{--c:#17317E;--ink:#FFFFFF;--b:#FFD25A;--bedge:#B58E1E;--num:#FFD25A}
+.g-gilded .card{--c:#F07A22;--ink:#2A0606;--b:#7A1410;--bedge:#4A0A08;--num:#2A0606}
 
-.game{position:relative;transform-style:preserve-3d;border-radius:32px;cursor:pointer}
-.game.is-popping{will-change:transform}
-.face{
-  position:relative;overflow:hidden;height:100%;
-  display:flex;flex-direction:column;gap:clamp(16px,2vw,24px);
-  min-height:300px;padding:clamp(28px,4vw,40px);border-radius:32px;
-  background:var(--bg);color:var(--pitch-ink);
-  transition:transform 520ms var(--spring);
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;z-index:10}
+.sheet{--sc:#7A0A14;--solid:#7A0A14;--ink:#fff;--goBg:#F2C14E;--goInk:#2A0508;--glow:rgba(255,200,90,.35);
+  position:fixed;left:0;right:0;bottom:-140px;margin:0 auto;max-width:560px;z-index:11;color:var(--ink);
+  padding:6px 22px calc(160px + env(safe-area-inset-bottom));border-radius:34px 34px 0 0;
+  background:var(--solid);touch-action:none;will-change:transform;outline:none}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 90px),radial-gradient(90% 60% at 100% 0,var(--glow),transparent 70%)}
+.sheet>*{position:relative}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html:not(.flat) .sheet{background:var(--sc);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8)}
 }
-.game:active > .face{transform:scale(.96)}
-.face > *{position:relative;z-index:1}
-.name{
-  margin:0;font-family:var(--name-font);font-weight:var(--name-wt);letter-spacing:var(--name-ls);
-  text-transform:var(--name-tt);color:var(--name-ink);line-height:1.02;font-size:clamp(2.2rem,1.5rem + 2.4vw,3.6rem);
-}
-.pitch{margin:0;flex:1;color:var(--pitch-ink);font-size:clamp(1.12rem,1.02rem + .4vw,1.4rem);font-weight:500}
+.sheet[data-game=mafia]{--sc:rgba(150,12,26,.86);--solid:#8A0C18}
+.sheet[data-game=quest]{--sc:rgba(22,48,130,.86);--solid:#17317E;--goBg:#FFD25A;--goInk:#0E1F5C;--glow:rgba(120,150,255,.4)}
+.sheet[data-game=gilded]{--sc:rgba(186,70,14,.88);--solid:#A8420F;--goBg:#FFE9C7;--goInk:#3A0A0A;--glow:rgba(255,190,110,.45)}
+.grab{display:block;width:100%;height:34px;padding:0;border:0;background:none;cursor:grab;color:inherit}
+.grab span{display:block;width:54px;height:7px;border-radius:9px;margin:10px auto 0;background:rgba(255,255,255,.7)}
+.grab:focus-visible{outline:4px solid #fff;outline-offset:-4px;border-radius:20px}
+.sheet-head{display:flex;align-items:center;gap:16px;margin-top:6px}
+.sheet .badge{--z:0;flex:none;transform:none;grid-row:auto;width:68px;height:68px;border-radius:22px}
+.sheet .badge svg{width:54px;height:54px}
+.sheet[data-game=mafia] .badge{--b:#F2C14E;--bedge:#B58A22}
+.sheet[data-game=quest] .badge{--b:#FFD25A;--bedge:#B58E1E}
+.sheet[data-game=gilded] .badge{--b:#7A1410;--bedge:#4A0A08}
+.sheet h2{font-size:clamp(30px,9vw,40px);font-weight:900;line-height:1.02;letter-spacing:-.025em}
+.sheet-players{margin-top:20px;font-size:clamp(34px,10vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.sheet-about{margin-top:14px;font-size:18px;line-height:1.5;font-weight:500}
+.go{display:flex;align-items:center;justify-content:center;margin-top:26px;min-height:76px;border-radius:99px;
+  background:var(--goBg);color:var(--goInk);font-size:34px;font-weight:900;letter-spacing:.01em;text-decoration:none;
+  box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .35s var(--ease-pop)}
+.go:active{transform:translateY(5px) scale(.98);box-shadow:0 3px 0 rgba(0,0,0,.28)}
+.go:focus-visible{outline:4px solid #fff;outline-offset:4px}
 
-/* Pill buttons. Flat colour, no glass. Press springs down and bounces back. */
-.play{
-  position:relative;align-self:stretch;display:inline-flex;align-items:center;justify-content:center;
-  min-height:64px;padding:0 32px;border-radius:999px;border:0;
-  background:var(--btn);color:var(--btn-ink);
-  transition:transform 520ms var(--spring);
-  font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);
-  text-decoration:none;-webkit-tap-highlight-color:transparent;
+/* flat: reduced motion, low-end */
+html.flat .card,html.flat .layer,html.flat .badge,html.flat .name,html.flat .tag,html.flat .num{transform:none!important}
+html.flat .card{transform-style:flat;box-shadow:none}
+html.flat .games{perspective:none}
+html.flat .sheet{will-change:auto}
+html.flat .go{transition:none}
+@media (prefers-reduced-motion:reduce){
+  .card,.layer,.badge,.name,.tag,.num{transform:none!important}
+  .go{transition:none}
 }
-.play:active{transform:scale(.92)}
-.play:focus-visible{outline:3px solid var(--btn-ring);outline-offset:3px}
-
-/* The pop-out modal: one shared panel, styled per game by its .m-* class. */
-.modal{
-  position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
-  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
-  background:rgba(8,5,4,.66);
-}
-.modal[hidden]{display:none}
-.sheet{
-  position:relative;overflow:hidden;width:min(560px,100%);
-  display:flex;flex-direction:column;gap:clamp(14px,1.8vw,20px);
-  padding:clamp(28px,4vw,40px);border-radius:32px;
-  background:var(--spec),var(--glass);border:1px solid var(--edge);
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  box-shadow:var(--glass-edge),var(--lift);
-  transform:perspective(1100px) translateZ(12px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
-}
-.sheet > *{position:relative;z-index:1}
-.sheet::after{ /* sheen: slides with the tilt */
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:linear-gradient(105deg,transparent 35%,var(--sheen) 50%,transparent 65%);
-  transform:translateX(var(--sheen-x,0%));
-}
-.sheet.is-entering{will-change:transform,opacity}
-.sheet .name{font-size:clamp(2.2rem,1.6rem + 2.5vw,3.6rem);padding-right:56px}
-.sheet .players{margin:0;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--name-ink)}
-.sheet .about{margin:0;color:var(--pitch-ink);font-size:clamp(1.05rem,1rem + .3vw,1.25rem)}
-/* Play sits at the bottom of the panel, full width, big enough for a thumb. */
-.sheet .play{
-  align-self:stretch;margin-top:clamp(8px,2vw,16px);min-height:72px;
-  font-size:clamp(1.4rem,1.2rem + .6vw,1.7rem);
-}
-.close{
-  position:absolute;top:16px;right:16px;z-index:2;display:grid;place-items:center;
-  width:48px;height:48px;padding:0;border:0;border-radius:50%;cursor:pointer;
-  background:var(--spec),var(--glass);color:var(--name-ink);
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  box-shadow:var(--glass-edge),0 6px 14px -6px rgba(0,0,0,.7);
-  -webkit-tap-highlight-color:transparent;
-  transition:transform 520ms var(--spring);
-}
-.close:active{transform:scale(.88)}
-.close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.close:focus-visible{outline:3px solid var(--btn-ring);outline-offset:3px}
-
-/* Per-game tokens. .g-* is the flat card (--bg is its colour), .m-* is the modal (--glass is its tint).
-   Both read --name-ink, --pitch-ink, --btn, --btn-ink and --btn-ring. Every text pair is at least 4.5:1. */
-
-/* Mafia Night: blood red card, brass pill. The card flips over like a role reveal. */
-.g-mafia,.m-mafia{
-  --glass:rgba(37,28,22,.82);--solid:rgba(37,28,22,.96);--edge:#866D52;--sheen:rgba(255,255,255,.14);
-  --name-ink:#FFF6E6;--pitch-ink:#FFE6D0;--btn:#E0AE52;--btn-ink:#1B1410;--btn-ring:#F7D58A;
-  --name-font:"Big Shoulders Display",system-ui,sans-serif;--name-wt:800;--name-ls:.03em;--name-tt:uppercase;
-}
-.g-mafia{--bg:#9B2214}
-.g-mafia::after{
-  content:"";position:absolute;inset:0;border-radius:32px;
-  transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  background:#1B1410;box-shadow:inset 0 0 0 10px #1B1410,inset 0 0 0 12px #E0AE52;
-}
-.g-mafia.is-going{animation:mafia-flip 460ms var(--ease) forwards}
-@keyframes mafia-flip{to{transform:rotateY(180deg)}}
-
-/* Quest Night: royal navy card, gold pill, parchment type. The card lifts toward you and a gold shimmer sweeps across. */
-.g-quest,.m-quest{
-  --glass:rgba(19,33,58,.84);--solid:rgba(19,33,58,.96);--edge:#E4B94E;--sheen:rgba(244,214,130,.32);
-  --name-ink:#FFF4D6;--pitch-ink:#E6ECF7;--btn:#E4B94E;--btn-ink:#0C1626;--btn-ring:#F6D98A;
-  --name-font:"Cinzel",Georgia,serif;--name-wt:800;--name-ls:.04em;--name-tt:none;
-}
-.g-quest{--bg:#1D3F8F}
-.g-quest .face::after{
-  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:linear-gradient(105deg,transparent 40%,rgba(244,214,130,.5) 50%,transparent 60%);
-  transform:translateX(-100%);opacity:0;
-}
-.g-quest.is-going{animation:quest-lift 400ms var(--ease) forwards}
-.g-quest.is-going .face::after{animation:quest-shimmer 440ms ease-in-out both}
-@keyframes quest-lift{to{transform:translate3d(0,-10px,40px)}}
-@keyframes quest-shimmer{from{transform:translateX(-100%);opacity:1}to{transform:translateX(100%);opacity:1}}
-
-/* The Gilded Chamber: gold card, black type, red-orange pill. Deco lines fan out and the card zooms forward in 3D. */
-.g-gilded,.m-gilded{
-  --glass:rgba(236,225,200,.88);--solid:rgba(236,225,200,.97);--edge:#ECE1C8;--sheen:rgba(255,255,255,.4);
-  --name-ink:#1F1B16;--pitch-ink:#2B2419;--btn:#AE3818;--btn-ink:#FFF8EC;--btn-ring:#B78F2E;
-  --name-font:"Limelight",Georgia,serif;--name-wt:400;--name-ls:.02em;--name-tt:none;
-}
-.g-gilded{--bg:#F2C44E}
-.g-gilded .face::before{
-  content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;opacity:0;
-  background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(174,56,24,.5) 0 1.5deg, transparent 1.5deg 9deg);
-  transform:scale(.2) rotate(-18deg);
-}
-.g-gilded.is-going{animation:gilded-zoom 500ms var(--ease) forwards}
-.g-gilded.is-going .face::before{animation:gilded-fan 480ms var(--ease) forwards}
-@keyframes gilded-zoom{to{transform:translate3d(0,0,120px)}}
-@keyframes gilded-fan{from{opacity:0;transform:scale(.2) rotate(-18deg)}to{opacity:.5;transform:scale(1) rotate(0)}}
-
-/* Modal entrance, one per game, in 3D. The class is removed when it ends, so the tilt takes over again. */
-.sheet.is-entering{animation:modal-in 360ms var(--ease) backwards}
-.m-mafia .sheet.is-entering{animation-name:mafia-reveal;animation-duration:460ms}
-.m-quest .sheet.is-entering{animation-name:quest-rise}
-.m-gilded .sheet.is-entering{animation-name:gilded-push}
-.modal:not([hidden]){animation:fade-in 200ms ease-out backwards}
-@keyframes fade-in{from{opacity:0}}
-@keyframes modal-in{from{opacity:0;transform:perspective(1100px) translateZ(-160px) scale(.94)}}
-@keyframes mafia-reveal{from{opacity:0;transform:perspective(1100px) rotateY(180deg)}}
-@keyframes quest-rise{from{opacity:0;transform:perspective(1100px) translate3d(0,28px,-80px)}}
-@keyframes gilded-push{from{opacity:0;transform:perspective(1100px) translate3d(0,0,-260px)}}
-
-/* Phones: the panel sits at the bottom edge, where a thumb reaches the Play pill. */
-@media (max-width:559px){
-  .modal{align-items:flex-end}
-  .sheet{width:100%;border-radius:32px 32px 24px 24px}
-}
-
-/* Low-end devices (see app.js): flat pop, no tilt, solid semi-opaque glass, no blur. */
-.low-end .sheet,
-.low-end .close{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}
-.low-end .sheet{transform:none}
-.low-end .game.is-going{animation:flat-pop 320ms var(--ease) forwards}
-.low-end .game.is-going .face::before,
-.low-end .game.is-going .face::after{animation:none}
-.low-end .sheet.is-entering{animation-name:flat-in;animation-duration:280ms}
-.low-end .sheet::after{display:none}
-@keyframes flat-pop{to{transform:scale(1.03);opacity:.6}}
-@keyframes flat-in{from{opacity:0;transform:scale(.94)}}
-
-/* Browsers without backdrop-filter get the same solid semi-opaque glass as low-end devices. */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .sheet,.close{background:var(--solid)}
-}
-
-/* Reduced motion: no animation at all. The modal just appears (app.js skips the tilt too). Press springs are off too. */
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
+@media (min-width:600px){.card{min-height:270px}}

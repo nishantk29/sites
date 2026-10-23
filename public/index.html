@@ -5,56 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Game Night</title>
 <meta name="description" content="Pick a game night game: Mafia Night, Quest Night, or The Gilded Chamber.">
-<meta name="theme-color" content="#100C0A">
+<meta name="theme-color" content="#0B0B0D">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/rubik-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<main class="home">
-  <header class="home-head">
+<main class="home" id="home">
+  <header class="head">
     <h1>Game Night</h1>
-    <p>Pick a game.</p>
+    <p class="sub">Pick a game</p>
   </header>
 
   <ul class="games">
-    <li class="game g-mafia" data-game="mafia" data-players="5 or more players" data-about="Each player gets a secret role for Mafia or Werewolf, dealt to phones or to a regular deck of playing cards. The storyteller runs the night from a console: who acts, who dies, and what the town learns at dawn.">
-      <div class="face">
-        <h2 class="name">Mafia Night</h2>
-        <p class="pitch">Deal secret roles for Mafia and Werewolf, then run the night as storyteller.</p>
-        <a class="play" href="https://mafia-app.hatethespurs.workers.dev">Play</a>
-      </div>
+    <li class="game g-mafia">
+      <a class="card" href="https://mafia-app.hatethespurs.workers.dev" data-name="Mafia Night" data-players="5 or more players" data-tag="Secret roles. One long night." data-about="Each player gets a secret role for Mafia or Werewolf, dealt to phones or to a regular deck of playing cards. The storyteller runs the night from a console: who acts, who dies, and what the town learns at dawn.">
+        <span class="layer base"></span>
+        <span class="layer art l1" aria-hidden="true">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><circle cx="310" cy="60" r="150" fill="#FFC85A" opacity=".13"/><path d="M-20 40L120-20H190L-20 120Z M-20 150L260-20H330L-20 230Z M120 260L420 60V150L240 260Z" fill="#000" opacity=".2"/></svg>
+        </span>
+        <span class="layer art l2" aria-hidden="true">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path fill="#000" opacity=".3" d="M214 112c0-14 30-22 98-16s98 2 98 16c0 62-40 104-80 100-20 0-26-34-34-34s-14 34-34 34c-40 4-48-38-48-100z"/><ellipse cx="274" cy="128" rx="20" ry="9" fill="#A3101D" transform="rotate(14 274 128)"/><ellipse cx="354" cy="128" rx="20" ry="9" fill="#A3101D" transform="rotate(-14 354 128)"/></svg>
+        </span>
+        <span class="layer art l3" aria-hidden="true">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><g fill="#F2C14E" transform="translate(30 -6)"><path d="M338 26l12 16-12 16-12-16z"/><path d="M372 62l8 11-8 11-8-11z" opacity=".8"/><path d="M296 18l6 8-6 8-6-8z" opacity=".7"/></g></svg>
+        </span>
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path fill="#7A0A14" d="M6 20c0-5 8-7 26-5 18-2 26 0 26 5 0 15-9 26-18 24-4-1-6-6-8-6s-4 5-8 6C15 46 6 35 6 20z"/><ellipse cx="21" cy="26" rx="7" ry="4" fill="#F2C14E" transform="rotate(14 21 26)"/><ellipse cx="43" cy="26" rx="7" ry="4" fill="#F2C14E" transform="rotate(-14 43 26)"/><g transform="rotate(38 32 34)"><path fill="#FFF4E6" d="M32 12l5 6v26h-10V18z"/><rect x="26" y="44" width="12" height="4" rx="2" fill="#7A0A14"/><rect x="29" y="48" width="6" height="12" rx="3" fill="#3A0509"/></g></svg>
+        </span>
+        <span class="name">Mafia Night</span>
+        <span class="tag">Secret roles. One long night.</span>
+        <span class="num"><b>5+</b><i>players</i></span>
+      </a>
     </li>
 
-    <li class="game g-quest" data-game="quest" data-players="5 to 10 players" data-about="Each quest, the party is picked and the table votes on it. Hidden traitors try to slip a saboteur onto the party, so watch who votes for what. Find the saboteur before the traitors win the quests.">
-      <div class="face">
-        <h2 class="name">Quest Night</h2>
-        <p class="pitch">A hidden-traitor quest for 5 to 10 players. Pick a party, vote, and find the saboteur.</p>
-        <a class="play" href="https://quest-night.hatethespurs.workers.dev">Play</a>
-      </div>
+    <li class="game g-quest">
+      <a class="card" href="https://quest-night.hatethespurs.workers.dev" data-name="Quest Night" data-players="5 to 10 players" data-tag="Find the saboteur." data-about="Each quest, the party is picked and the table votes on it. Hidden traitors try to slip a saboteur onto the party, so watch who votes for what. Find the saboteur before the traitors win the quests.">
+        <span class="layer base"></span>
+        <span class="layer art l1" aria-hidden="true">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="40" r="170" fill="#4D6CE0" opacity=".28"/><g fill="#FFE08A"><circle cx="40" cy="190" r="2.5"/><circle cx="150" cy="210" r="2"/><circle cx="230" cy="120" r="2"/><circle cx="380" cy="150" r="2.5"/><circle cx="120" cy="150" r="1.8"/></g></svg>
+        </span>
+        <span class="layer art l2" aria-hidden="true">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path fill="#0E1F5C" d="M0 240V190h24v-16h20v16h20v-30h24v-18h20v18h24v30h20v-14h20v14h16V240zM250 240v-60h22v-14h18v14h14v-34h26v-18h22v18h24v34h14v-14h16v14h14V240z"/><path fill="#FFD25A" d="M99 142v-26l18 8-18 8z"/></svg>
+        </span>
+        <span class="layer art l3" aria-hidden="true">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><g fill="#FFD25A" transform="translate(30 -4)"><path d="M344 22l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M380 74l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".8"/><path d="M300 12l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".7"/></g></svg>
+        </span>
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><g transform="rotate(42 32 32)" fill="#E9EEFF"><path d="M32 0l5 6v34H27V6z"/><rect x="20" y="40" width="24" height="5" rx="2.5" fill="#17317E"/><rect x="29" y="45" width="6" height="12" rx="3" fill="#17317E"/></g><path fill="#17317E" d="M8 46L5 20l15 12 12-18 12 18 15-12-3 26z"/><rect x="8" y="49" width="48" height="8" rx="3" fill="#17317E"/><circle cx="32" cy="38" r="3.5" fill="#FFD25A"/></svg>
+        </span>
+        <span class="name">Quest Night</span>
+        <span class="tag">Find the saboteur.</span>
+        <span class="num"><b>5–10</b><i>players</i></span>
+      </a>
     </li>
 
-    <li class="game g-gilded" data-game="gilded" data-players="5 to 10 players" data-about="The Loyalists and the Syndicate fight over the Chamber. Elect a government, pass Reforms and Decrees, and use the powers each Decree unlocks. The Syndicate hides its Boss until the end.">
-      <div class="face">
-        <h2 class="name">The Gilded Chamber</h2>
-        <p class="pitch">Loyalists vs the Syndicate. Elect a government, pass Reforms, unmask the Boss.</p>
-        <a class="play" href="https://council-night.hatethespurs.workers.dev">Play</a>
-      </div>
+    <li class="game g-gilded">
+      <a class="card" href="https://council-night.hatethespurs.workers.dev" data-name="The Gilded Chamber" data-players="5 to 10 players" data-tag="Unmask the Boss." data-about="The Loyalists and the Syndicate fight over the Chamber. Elect a government, pass Reforms and Decrees, and use the powers each Decree unlocks. The Syndicate hides its Boss until the end.">
+        <span class="layer base"></span>
+        <span class="layer art l1" aria-hidden="true">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><g fill="#FF9A45" opacity=".75"><path d="M200 300L-60 40 20-20z M200 300L60-40 160-60z M200 300L220-70 320-50z M200 300L360-20 460 60z M200 300L460 150V250z M200 300L-60 150V250z"/></g></svg>
+        </span>
+        <span class="layer art l2" aria-hidden="true">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path fill="#4A6A94" d="M352 0h48v84c-14-6-24-22-24-50-0 0 0 0-24 50z"/><path fill="#8E1B14" d="M0 240v-22h400v22z"/><path fill="#8E1B14" d="M0 218v-8h400v8z" opacity=".6"/></svg>
+        </span>
+        <span class="layer art l3" aria-hidden="true">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path fill="#8E1B14" d="M335 12l10 14-10 14-10-14z"/><path fill="#FFE2B8" d="M372 52l7 10-7 10-7-10z"/></svg>
+        </span>
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><g stroke="#FFE2B8" stroke-width="5" stroke-linecap="round"><path d="M32 40V8M32 40L12 14M32 40L52 14M32 40L5 28M32 40L59 28"/></g><path fill="#FFE2B8" d="M16 40a16 16 0 0132 0z"/><path fill="#FFE2B8" d="M6 44h52v5H6zM10 51h44v5H10z"/><path fill="#4A6A94" d="M24 40a8 8 0 0116 0z"/></svg>
+        </span>
+        <span class="name">The Gilded Chamber</span>
+        <span class="tag">Unmask the Boss.</span>
+        <span class="num"><b>5–10</b><i>players</i></span>
+      </a>
     </li>
   </ul>
 </main>
 
-<div class="modal" id="modal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-name">
-    <button class="close" type="button" aria-label="Close">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <h2 class="name" id="modal-name"></h2>
-    <p class="pitch"></p>
-    <p class="players"></p>
-    <p class="about"></p>
-    <a class="play" href="/"></a>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name" hidden>
+  <button class="grab" id="grab" type="button" aria-label="Close"><span></span></button>
+  <div class="sheet-head">
+    <span class="badge" id="sheet-badge" aria-hidden="true"></span>
+    <h2 id="sheet-name"></h2>
   </div>
+  <p class="sheet-players" id="sheet-players"></p>
+  <p class="sheet-about" id="sheet-about"></p>
+  <a class="go" id="go" href="/">Play</a>
 </div>
 <script src="/app.js" defer></script>
 </body>
