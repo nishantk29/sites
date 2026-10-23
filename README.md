@@ -46,13 +46,17 @@ npx wrangler dev
 npx wrangler deploy
 ```
 
-## After the DNS move
+## Play links
 
-The games are moving to their own domains. When that happens, update the three
-Play links in `public/index.html`:
+The Play links in `public/index.html` point at each game's own domain:
 
-| Game | Current link | New link |
-| --- | --- | --- |
-| Mafia Night | `https://mafia-app.hatethespurs.workers.dev` | `https://mafia.hatethespurs.com` |
-| Quest Night | `https://quest-night.hatethespurs.workers.dev` | `https://avalon.hatethespurs.com` |
-| The Gilded Chamber | `https://council-night.hatethespurs.workers.dev` | `https://secrethitler.hatethespurs.com` |
+| Game | Play link |
+| --- | --- |
+| Mafia Night | `https://mafia.hatethespurs.com` |
+| Quest Night | `https://avalon.hatethespurs.com` |
+| The Gilded Chamber | `https://secrethitler.hatethespurs.com` |
+| Black Aces | `https://blackaces.hatethespurs.com` |
+| The Odd Card | `https://oddcard.hatethespurs.com` |
+
+The home page is served at `https://gamenight.hatethespurs.com` (its canonical URL), and
+`games.hatethespurs.com` redirects there with a 301 in `src/worker.js`.
