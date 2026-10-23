@@ -38,6 +38,8 @@ body.open{overflow:hidden}
 .g-mafia .card{--c:#A3101D;--ink:#FFF4E6;--b:#F2C14E;--bedge:#B58A22;--num:#FFD36B}
 .g-quest .card{--c:#17317E;--ink:#FFFFFF;--b:#FFD25A;--bedge:#B58E1E;--num:#FFD25A}
 .g-gilded .card{--c:#F07A22;--ink:#2A0606;--b:#7A1410;--bedge:#4A0A08;--num:#2A0606}
+.g-aces .card{--c:#13235B;--ink:#FFFFFF;--b:#E8ECF7;--bedge:#8C97B8;--num:#E8ECF7}
+.g-odd .card{--c:#0E7A4B;--ink:#FFF7E6;--b:#F5C542;--bedge:#B58E1E;--num:#FFF7E6}
 
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;z-index:10}
@@ -55,6 +57,8 @@ body.open{overflow:hidden}
 .sheet[data-game=mafia]{--sc:rgba(150,12,26,.86);--solid:#8A0C18}
 .sheet[data-game=quest]{--sc:rgba(22,48,130,.86);--solid:#17317E;--goBg:#FFD25A;--goInk:#0E1F5C;--glow:rgba(120,150,255,.4)}
 .sheet[data-game=gilded]{--sc:rgba(186,70,14,.88);--solid:#A8420F;--goBg:#FFE9C7;--goInk:#3A0A0A;--glow:rgba(255,190,110,.45)}
+.sheet[data-game=aces]{--sc:rgba(19,35,91,.88);--solid:#13235B;--goBg:#E8ECF7;--goInk:#0C0C10;--glow:rgba(214,40,58,.35)}
+.sheet[data-game=odd]{--sc:rgba(14,122,75,.88);--solid:#0B6640;--goBg:#F5C542;--goInk:#111114;--glow:rgba(245,197,66,.4)}
 .grab{display:block;width:100%;height:34px;padding:0;border:0;background:none;cursor:grab;color:inherit}
 .grab span{display:block;width:54px;height:7px;border-radius:9px;margin:10px auto 0;background:rgba(255,255,255,.7)}
 .grab:focus-visible{outline:4px solid #fff;outline-offset:-4px;border-radius:20px}
@@ -64,6 +68,8 @@ body.open{overflow:hidden}
 .sheet[data-game=mafia] .badge{--b:#F2C14E;--bedge:#B58A22}
 .sheet[data-game=quest] .badge{--b:#FFD25A;--bedge:#B58E1E}
 .sheet[data-game=gilded] .badge{--b:#7A1410;--bedge:#4A0A08}
+.sheet[data-game=aces] .badge{--b:#E8ECF7;--bedge:#8C97B8}
+.sheet[data-game=odd] .badge{--b:#F5C542;--bedge:#B58E1E}
 .sheet h2{font-size:clamp(30px,9vw,40px);font-weight:900;line-height:1.02;letter-spacing:-.025em}
 .sheet-players{margin-top:20px;font-size:clamp(34px,10vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1}
 .sheet-about{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;margin-top:14px;font-size:18px;line-height:1.5;font-weight:500}
