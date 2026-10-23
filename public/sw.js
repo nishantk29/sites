@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '9eb326ec5e';
+const VERSION = '4c4e550b87';
 const PREFIX = 'game-night-home-';
 const CACHE = PREFIX + VERSION;
 
@@ -22,6 +22,7 @@ const PRECACHE = [
   '/icons/icon-maskable-512.png',
   '/manifest.webmanifest',
   '/pwa-install.js',
+  '/scrollfx.js',
   '/styles.css',
 ];
 

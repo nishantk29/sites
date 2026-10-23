@@ -39,6 +39,28 @@
   games.innerHTML = list.map(cardHtml).join('') + (hasHidden ? soonHtml : '');
   const cards = [...games.querySelectorAll('a.card')];
 
+  // ---- featured strip: swipeable, snaps, shows every visible game; chips open the same sheet ----
+  const strip = document.getElementById('strip');
+  const dots = document.getElementById('dots');
+  const vtOK = !flat && typeof document.startViewTransition === 'function';
+  strip.innerHTML = cards.map((c, i) => `<li class="chip" data-i="${i}"><button type="button" aria-label="Open ${esc(c.dataset.name)}"><span class="cb" aria-hidden="true">${c.querySelector('.badge').innerHTML}</span><span class="ct"><b>${esc(c.dataset.name)}</b><i>${esc(list[i].count)} players</i></span></button></li>`).join('');
+  dots.innerHTML = cards.map(() => '<span></span>').join('');
+  strip.querySelectorAll('.chip').forEach((li, i) => {
+    li.className += ' g-' + list[i].cls;
+    li.querySelector('button').addEventListener('click', () => activate(cards[i], true));
+  });
+  document.getElementById('strip-wrap').hidden = cards.length < 2;
+  let dotRaf = 0;
+  const paintDots = () => {
+    dotRaf = 0;
+    const chips = strip.children;
+    const w = chips.length > 1 ? chips[1].offsetLeft - chips[0].offsetLeft : 1;
+    const at = window.ScrollFx.activeIndex(strip.scrollLeft, w, chips.length, strip.scrollWidth - strip.clientWidth);
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at));
+  };
+  strip.addEventListener('scroll', () => { if (!dotRaf) dotRaf = requestAnimationFrame(paintDots); }, { passive: true });
+  paintDots();
+
   // ---- spring engine: one rAF loop, runs only while something is moving ----
   const springs = new Set();
   let last = 0, raf = 0;
@@ -155,7 +177,8 @@
     scrim.style.opacity = Math.max(0, Math.min(1, 1 - y / H)).toFixed(3);
     if (closing && y >= H - 1) finishClose();
   };
-  function openSheet(card) {
+  const swapBadge = (from, to) => { from.style.viewTransitionName = ''; to.style.viewTransitionName = 'gbadge'; };
+  function openSheet(card, viaVT) {
     if (isOpen) return;
     isOpen = true; closing = false; opener = card; current = card;
     const g = card.closest('.game').className.match(/g-(\w+)/)[1];
@@ -169,7 +192,9 @@
     sheet.hidden = false; scrim.hidden = false;
     home.inert = true; document.body.classList.add('open');
     H = sheet.offsetHeight + 40;
-    if (flat) {
+    if (viaVT) {
+      sy.x = 0; sheetFrame();
+    } else if (flat) {
       sy.x = 0; sheetFrame();
     } else {
       sy.x = H; sy.v = 0; sy.t = 0; sy.k = 280; sy.c = 20;
@@ -177,9 +202,16 @@
     }
     sheet.focus({ preventScroll: true });
   }
-  function closeSheet() {
+  function closeSheet(fromDrag) {
     if (!isOpen || closing) return;
     closing = true;
+    if (vtOK && fromDrag !== true) {
+      const cb = current.querySelector('.badge'), sb = document.getElementById('sheet-badge');
+      sb.style.viewTransitionName = 'gbadge';
+      document.startViewTransition(() => { swapBadge(sb, cb); finishClose(); })
+        .finished.finally(() => { cb.style.viewTransitionName = ''; });
+      return;
+    }
     popCard(current, false);
     if (flat) { finishClose(); return; }
     sy.t = H + 20; sy.k = 220; sy.c = 30;
@@ -199,7 +231,14 @@
     if (on) { s.rx.t = 0; s.ry.t = 0; s.z.t = 90; s.sc.t = 1.07; wake(); } else aim(s);
   }
 
-  function activate(card) {
+  function activate(card, fromStrip) {
+    if (vtOK && !isOpen) {
+      const cb = card.querySelector('.badge'), sb = document.getElementById('sheet-badge');
+      cb.style.viewTransitionName = 'gbadge';
+      document.startViewTransition(() => { openSheet(card, true); swapBadge(cb, sb); })
+        .finished.finally(() => { sb.style.viewTransitionName = ''; });
+      return;
+    }
     if (flat) { openSheet(card); return; }
     popCard(card, true);
     setTimeout(() => openSheet(card), 200);
@@ -248,7 +287,7 @@
     if (!d.moved) return;
     sheet.addEventListener('click', swallow, true);
     setTimeout(disarm, 0);
-    if (sy.x > H * 0.3 || d.vel > 0.7) { sy.v = d.vel * 1000; closeSheet(); }
+    if (sy.x > H * 0.3 || d.vel > 0.7) { sy.v = d.vel * 1000; closeSheet(true); }
     else { sy.t = 0; sy.k = 280; sy.c = 20; sy.v = d.vel * 1000; springs.add(sy); wake(); }
   };
   sheet.addEventListener('pointerup', endDrag);
