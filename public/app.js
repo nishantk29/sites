@@ -64,13 +64,31 @@
     if (pending >= 0) { if (i !== pending) return; pending = -1; clearTimeout(pendingTimer); }
     setCur(i);
   };
+  // active card: .on moves once per settle (scrollend, or a short quiet period); content eases in via a CSS transition on .on (games.ready gates the dimmed resting state)
+  let onIdx = -1, settleTimer = 0;
+  const settle = () => {
+    clearTimeout(settleTimer);
+    const i = readIndex();
+    if (i === onIdx || (pending >= 0 && i !== pending)) return;
+    if (onIdx >= 0) items[onIdx].classList.remove('on');
+    onIdx = i;
+    items[i].classList.add('on');
+  };
+  const hasScrollEnd = 'onscrollend' in window;
   const queueSync = () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
-  games.addEventListener('scroll', queueSync, { passive: true });
+  games.addEventListener('scroll', () => {
+    queueSync();
+    if (!hasScrollEnd) { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); }
+  }, { passive: true });
+  if (hasScrollEnd) games.addEventListener('scrollend', settle);
+  settle();
+  games.classList.add('ready');
   const goTo = (i, smooth) => {
     pending = i; clearTimeout(pendingTimer);
-    pendingTimer = setTimeout(() => { pending = -1; queueSync(); }, 1200);
+    pendingTimer = setTimeout(() => { pending = -1; queueSync(); settle(); }, 1200);
     setCur(i);
     games.scrollTo({ top: items[i].offsetTop, behavior: smooth && !flat ? 'smooth' : 'auto' });
+    if (!smooth || flat) setTimeout(settle, 60);
   };
   dots.forEach((d, i) => d.addEventListener('click', () => goTo(i, true)));
   // keep the snap aligned if the viewport changes (rotation); no dvh, so the address bar never gets here

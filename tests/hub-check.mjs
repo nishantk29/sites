@@ -19,7 +19,7 @@ try {
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(URL, { waitUntil: 'networkidle0' });
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  await sleep(300);
+  await sleep(900);
 
   const n = await page.evaluate(() => ({
     games: document.querySelectorAll('a.card').length,
@@ -43,14 +43,14 @@ try {
   check(!/classList\.add\('io'\)|new IntersectionObserver|deviceorientation/.test(js), 'app.js: no IO fallback / tilt / deviceorientation');
   const flat = await page.evaluate(() => ({
     io: document.documentElement.classList.contains('io'),
-    tf: [...document.querySelectorAll('.card, .layer, .name, .badge')].map((e) => getComputedStyle(e).transform).filter((t) => t !== 'none' && !/matrix\(-1, 0, 0, 1/.test(t)),
+    tf: [...document.querySelectorAll('.card, .layer, .game.on .name, .game.on .badge')].map((e) => getComputedStyle(e).transform).filter((t) => t !== 'none' && !/matrix\(-1, 0, 0, 1/.test(t)),
     anim: [...document.querySelectorAll('.game>.card')].map((e) => getComputedStyle(e).animationName),
     op: [...document.querySelectorAll('.game>.card')].map((e) => getComputedStyle(e).opacity),
     htmlScroll: [document.documentElement.scrollHeight - innerHeight, document.body.scrollHeight - innerHeight],
     zoomFont: getComputedStyle(document.getElementById('q')).fontSize,
   }));
   check(!flat.io && flat.anim.every((a) => a === 'none'), 'no html.io class, no card animation');
-  check(flat.tf.length === 0, `card/layer transforms are none at rest (${flat.tf.join(';')})`);
+  check(flat.tf.length === 0, `card shell/layer + active card content transforms are none at rest (${flat.tf.join(';')})`);
   check(flat.op.every((o) => o === '1'), 'cards fully opaque at rest');
   check(flat.htmlScroll.every((d) => d <= 0), 'page/body cannot scroll');
   check(parseFloat(flat.zoomFont) >= 16, `search input font-size >= 16px (${flat.zoomFont})`);
@@ -95,11 +95,16 @@ try {
   // smooth snap 0 -> 1: record every frame; positions must be monotonic and card height constant
   const rec = await page.evaluate(() => new Promise((res) => {
     const g = document.getElementById('games'), li = g.children[1], out = [];
+    window.__on = []; window.__mo = new MutationObserver((ms) => ms.forEach((m) => { const e = m.target; if (e.classList.contains('on') && !(m.oldValue || '').split(' ').includes('on')) window.__on.push([...g.children].indexOf(e)); }));
+    window.__mo.observe(g, { attributes: true, attributeFilter: ['class'], subtree: true, attributeOldValue: true });
+    const shell = () => [...g.querySelectorAll('.game,.card')].map((e) => { const c = getComputedStyle(e); return [c.transform, c.opacity]; });
+    const body = (e) => Math.min(...[...e.querySelectorAll('.badge,.name,.tag,.num,.cta')].map((x) => +getComputedStyle(x).opacity));
     g.scrollTo({ top: li.offsetTop, behavior: 'smooth' });
     let still = 0, prev = -1;
     const step = () => {
       const t = li.getBoundingClientRect().top - g.getBoundingClientRect().top;
-      out.push({ t, h: li.getBoundingClientRect().height, c: g.children[0].getBoundingClientRect().top - g.getBoundingClientRect().top });
+      const moving = t !== prev;
+      out.push({ moving, shellBad: shell().filter(([tr, o]) => tr !== 'none' || o !== '1').length, nb: Math.min(body(g.children[0]), body(g.children[1])), t, h: li.getBoundingClientRect().height, c: g.children[0].getBoundingClientRect().top - g.getBoundingClientRect().top });
       still = t === prev ? still + 1 : 0; prev = t;
       if (still > 12 || out.length > 300) res(out); else requestAnimationFrame(step);
     };
@@ -111,6 +116,14 @@ try {
   check(rec.length >= 20, `recorded ${rec.length} frames during the smooth snap`);
   check(backward === 0, `card top never moves backward during snap (${backward} reversals)`);
   check(hs.size === 1, `card height constant during snap (${[...hs].map((h) => h / 10)})`);
+  check(rec.every((r) => r.shellBad === 0), 'card shells (.game/.card): transform none, opacity 1 in every frame of the snap');
+  const mid = rec.filter((r) => r.moving && r.t > 1);
+  check(mid.length > 5 && mid.every((r) => r.nb >= 0.5), `neighbour content stays visible (>=0.5, dimmed not blank) mid-swipe (${mid.length} frames, min ${Math.min(...mid.map((r) => r.nb)).toFixed(2)})`);
+  await sleep(700);
+  const onAdds = await page.evaluate(() => { window.__mo.disconnect(); return { adds: window.__on, on: [...document.getElementById('games').children].map((li) => li.classList.contains('on')) }; });
+  check(onAdds.adds.length === 1 && onAdds.adds[0] === 1 && onAdds.on.join() === 'false,true,false,false', `active li gets .on exactly once after the snap (adds ${onAdds.adds}, state ${onAdds.on})`);
+  const inner = await page.evaluate(() => [...document.querySelectorAll('.game.on :is(.badge,.name,.tag,.num,.cta)')].map((e) => { const c = getComputedStyle(e); return [c.opacity, c.transform]; }));
+  check(inner.length === 5 && inner.every(([o, t]) => o === '1' && t === 'none'), 'inner content ends at opacity 1 / transform none');
   check(Math.abs(rec[rec.length - 1].t) <= 1, `snap ends flush at the top (${rec[rec.length - 1].t})`);
 
   // rail follows scroll, for every card; dots jump
@@ -203,6 +216,8 @@ try {
   await rm.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await rm.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await rm.goto(URL, { waitUntil: 'networkidle0' });
+  const rmAnims = await rm.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
+  check(rmAnims === 0, `reduced motion: no animations running (${rmAnims})`);
   const r = await rm.evaluate(() => ({ flat: document.documentElement.classList.contains('flat'), snap: getComputedStyle(document.getElementById('games')).scrollSnapType }));
   check(r.flat && /^y mandatory/.test(r.snap), `reduced motion: flat, still snaps (${r.snap})`);
 
