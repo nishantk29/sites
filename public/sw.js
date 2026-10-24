@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '473182a16e';
+const VERSION = 'c9009293b9';
 const PREFIX = 'game-night-home-';
 const CACHE = PREFIX + VERSION;
 
@@ -69,7 +69,7 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const res = await fetch(req, { cache: 'no-cache' });
+        const res = await fetch(req, { cache: 'no-cache' }); // HTML always revalidated, never a stale HTTP-cache copy
         if (url.pathname === SHELL && storable(res)) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(SHELL, copy));

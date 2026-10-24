@@ -18,7 +18,8 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(URL, { waitUntil: 'networkidle0' });
-  await new Promise((r) => setTimeout(r, 1500)); // card entrance springs
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  await sleep(300);
 
   const n = await page.evaluate(() => ({
     games: document.querySelectorAll('a.card').length,
@@ -28,45 +29,152 @@ try {
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     last: document.querySelector('.games').lastElementChild.classList.contains('g-soon'),
   }));
+  const hiddenRe = /odd ?card|black ?aces|oddcard|blackaces|storyteller|werewolf|the resistance/i;
   check(n.games === 3, `3 game cards (got ${n.games})`);
   check(n.soon === 1 && n.last, 'exactly 1 coming-soon card, last, aria-disabled');
   check(!n.soonLink, 'coming-soon card has no link');
   check(!/odd ?card|black ?aces|oddcard|blackaces|storyteller/i.test(n.html), 'no Odd Card / Black Aces / storyteller text in DOM');
-  const st = await page.evaluate(() => ({ strip: !!document.querySelector('#strip, #strip-wrap, .chip') }));
-  check(!st.strip, 'no horizontal featured strip on the page');
   check(n.overflow <= 0, `no horizontal overflow (${n.overflow}px)`);
+
+  // no scroll-driven effects, no IO fallback, flat cards
+  const css = (await import('fs')).readFileSync('public/styles.css', 'utf8');
+  const js = (await import('fs')).readFileSync('public/app.js', 'utf8');
+  check(!/animation-timeline|view-timeline|preserve-3d|translateZ|perspective\(/.test(css), 'styles.css: no animation-timeline / 3D');
+  check(!/classList\.add\('io'\)|new IntersectionObserver|deviceorientation/.test(js), 'app.js: no IO fallback / tilt / deviceorientation');
+  const flat = await page.evaluate(() => ({
+    io: document.documentElement.classList.contains('io'),
+    tf: [...document.querySelectorAll('.card, .layer, .name, .badge')].map((e) => getComputedStyle(e).transform).filter((t) => t !== 'none' && !/matrix\(-1, 0, 0, 1/.test(t)),
+    anim: [...document.querySelectorAll('.game>.card')].map((e) => getComputedStyle(e).animationName),
+    op: [...document.querySelectorAll('.game>.card')].map((e) => getComputedStyle(e).opacity),
+    htmlScroll: [document.documentElement.scrollHeight - innerHeight, document.body.scrollHeight - innerHeight],
+    zoomFont: getComputedStyle(document.getElementById('q')).fontSize,
+  }));
+  check(!flat.io && flat.anim.every((a) => a === 'none'), 'no html.io class, no card animation');
+  check(flat.tf.length === 0, `card/layer transforms are none at rest (${flat.tf.join(';')})`);
+  check(flat.op.every((o) => o === '1'), 'cards fully opaque at rest');
+  check(flat.htmlScroll.every((d) => d <= 0), 'page/body cannot scroll');
+  check(parseFloat(flat.zoomFont) >= 16, `search input font-size >= 16px (${flat.zoomFont})`);
 
   // vertical one-card feed
   const f = await page.evaluate(() => {
     const g = document.getElementById('games'), cs = getComputedStyle(g);
     const lis = [...g.children];
     return {
-      snap: cs.scrollSnapType, oy: cs.overflowY, ox: cs.overflowX, H: g.clientHeight, vh: innerHeight,
+      snap: cs.scrollSnapType, oy: cs.overflowY, ox: cs.overflowX, ob: cs.overscrollBehaviorY, H: g.clientHeight, vh: innerHeight,
       sw: g.scrollWidth - g.clientWidth,
-      heights: lis.map((li) => li.offsetHeight), align: lis.map((li) => getComputedStyle(li).scrollSnapAlign),
+      heights: lis.map((li) => li.offsetHeight), align: lis.map((li) => getComputedStyle(li).scrollSnapAlign), stop: lis.map((li) => getComputedStyle(li).scrollSnapStop),
       order: lis.map((li) => li.querySelector('.name').textContent),
       dots: document.querySelectorAll('#rail button').length,
       cur: [...document.querySelectorAll('#rail button')].map((b) => b.getAttribute('aria-current')),
-      anim: getComputedStyle(lis[0].querySelector('.card')).animationName,
+      labels: [...document.querySelectorAll('#rail button')].map((b) => b.getAttribute('aria-label')),
     };
   });
-  check(/^y mandatory/.test(f.snap) && f.oy === 'auto', `#games is a vertical mandatory snap scroller (${f.snap}, overflow-y ${f.oy})`);
+  check(/^y mandatory/.test(f.snap) && f.oy === 'auto' && f.ob === 'contain', `#games is a vertical mandatory snap scroller (${f.snap}, overflow-y ${f.oy}, overscroll ${f.ob})`);
   check(f.sw <= 0 && f.ox === 'hidden', `feed never scrolls sideways (${f.sw}px)`);
-  check(f.H > f.vh * 0.85 && f.heights.every((h) => Math.abs(h - f.H) <= 1), `each card fills the feed (${f.heights.join(',')} vs ${f.H}, viewport ${f.vh})`);
-  check(f.align.every((a) => /start/.test(a)), 'every card snaps to start');
+  check(f.H > f.vh * 0.8 && f.heights.every((h) => Math.abs(h - f.H) <= 1), `each card fills the feed (${f.heights.join(',')} vs ${f.H}, viewport ${f.vh})`);
+  check(f.align.every((a) => /start/.test(a)) && f.stop.every((a) => a === 'always'), 'every card snaps to start, snap-stop always');
   check(f.order.join('|') === 'Mafia Night|Quest Night|The Gilded Chamber|New Games Coming Soon', `order: ${f.order.join(' / ')}`);
-  check(f.dots === 4 && f.cur[0] === 'true', `4 vertical progress dots, first active (${f.cur})`);
-  check(f.anim === 'feed', `scroll-driven feed animation on cards (${f.anim})`);
-  await page.evaluate(() => { const g = document.getElementById('games'); g.scrollTop = g.clientHeight; });
-  await new Promise((r) => setTimeout(r, 700));
-  const s2 = await page.evaluate(() => {
-    const g = document.getElementById('games'), li = g.children[1];
-    return { off: Math.round(li.getBoundingClientRect().top - g.getBoundingClientRect().top), cur: [...document.querySelectorAll('#rail button')].map((b) => b.getAttribute('aria-current')) };
-  });
-  check(Math.abs(s2.off) <= 1 && s2.cur[1] === 'true', `scrolling down snaps card 2 to the top and moves the dot (offset ${s2.off}, ${s2.cur})`);
-  await page.click('#rail button:nth-child(1)');
-  await new Promise((r) => setTimeout(r, 900));
-  check(await page.evaluate(() => document.getElementById('games').scrollTop) === 0, 'tapping dot 1 scrolls back to the first game');
+  check(f.dots === 4 && f.cur[0] === 'true' && f.cur.slice(1).every((c) => c === null), `4 rail dots, only first aria-current (${f.cur})`);
+  check(f.labels.join('|') === 'Go to Mafia Night|Go to Quest Night|Go to The Gilded Chamber|Go to New Games Coming Soon', `rail labels: ${f.labels[0]}…`);
+
+  // snap lands exactly on card multiples after programmatic scroll and wheel
+  const snapOff = () => page.evaluate(() => { const g = document.getElementById('games'); return { top: g.scrollTop, H: g.clientHeight }; });
+  await page.evaluate(() => { const g = document.getElementById('games'); g.scrollTop = g.clientHeight * 1.4; });
+  await sleep(700);
+  let so = await snapOff();
+  check(Math.abs(so.top % so.H) <= 1 || Math.abs((so.top % so.H) - so.H) <= 1, `programmatic scroll to 1.4 cards snaps to a multiple (${so.top}/${so.H})`);
+  await page.mouse.move(195, 400);
+  await page.mouse.wheel({ deltaY: 260 });
+  await sleep(900);
+  so = await snapOff();
+  const mult = so.top / so.H;
+  check(Math.abs(mult - Math.round(mult)) < 0.01, `wheel scroll lands on a card boundary (${so.top}/${so.H})`);
+  await page.evaluate(() => document.getElementById('games').scrollTo({ top: 0, behavior: 'auto' }));
+  await sleep(400);
+
+  // smooth snap 0 -> 1: record every frame; positions must be monotonic and card height constant
+  const rec = await page.evaluate(() => new Promise((res) => {
+    const g = document.getElementById('games'), li = g.children[1], out = [];
+    g.scrollTo({ top: li.offsetTop, behavior: 'smooth' });
+    let still = 0, prev = -1;
+    const step = () => {
+      const t = li.getBoundingClientRect().top - g.getBoundingClientRect().top;
+      out.push({ t, h: li.getBoundingClientRect().height, c: g.children[0].getBoundingClientRect().top - g.getBoundingClientRect().top });
+      still = t === prev ? still + 1 : 0; prev = t;
+      if (still > 12 || out.length > 300) res(out); else requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }));
+  let backward = 0;
+  for (let i = 1; i < rec.length; i++) if (rec[i].t > rec[i - 1].t + 0.01) backward++;
+  const hs = new Set(rec.map((r) => Math.round(r.h * 10)));
+  check(rec.length >= 20, `recorded ${rec.length} frames during the smooth snap`);
+  check(backward === 0, `card top never moves backward during snap (${backward} reversals)`);
+  check(hs.size === 1, `card height constant during snap (${[...hs].map((h) => h / 10)})`);
+  check(Math.abs(rec[rec.length - 1].t) <= 1, `snap ends flush at the top (${rec[rec.length - 1].t})`);
+
+  // rail follows scroll, for every card; dots jump
+  for (let i = 0; i < 4; i++) {
+    await page.evaluate((i) => { const g = document.getElementById('games'); g.scrollTop = g.clientHeight * i; }, i);
+    await sleep(350);
+    const cur = await page.evaluate(() => [...document.querySelectorAll('#rail button')].findIndex((b) => b.getAttribute('aria-current') === 'true'));
+    check(cur === i, `after scrolling to card ${i} rail aria-current is ${i} (got ${cur})`);
+  }
+  await page.evaluate(() => document.getElementById('games').scrollTo({ top: 0, behavior: 'auto' }));
+  await sleep(300);
+  for (const i of [2, 3, 1, 0]) {
+    await page.tap(`#rail button:nth-child(${i + 1})`);
+    await sleep(1100);
+    const r = await page.evaluate(() => { const g = document.getElementById('games'); return { top: g.scrollTop, H: g.clientHeight, cur: [...document.querySelectorAll('#rail button')].findIndex((b) => b.getAttribute('aria-current') === 'true') }; });
+    check(Math.abs(r.top - r.H * i) <= 1 && r.cur === i, `tapping dot ${i + 1} jumps to card ${i} and marks it (${r.top}/${r.H}, cur ${r.cur})`);
+  }
+  const tt = await page.evaluate(() => ({
+    dots: [...document.querySelectorAll('#rail button')].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), Math.round(r.right)]; }),
+    search: (() => { const r = document.getElementById('sbtn').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })(),
+    railMid: (() => { const r = document.getElementById('rail').getBoundingClientRect(), g = document.getElementById('games').getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - (g.top + g.bottom) / 2); })(),
+    railRight: innerWidth - document.getElementById('rail').getBoundingClientRect().right,
+  }));
+  check(tt.dots.every(([w, h]) => w >= 44 && h >= 44), `rail dots are >=44px tap targets (${tt.dots.map((d) => d.slice(0, 2).join('x'))})`);
+  check(tt.search[0] >= 44 && tt.search[1] >= 44, `search button >=44px (${tt.search})`);
+  check(tt.railMid <= 2 && tt.railRight <= 12, `rail is vertically centred on the right edge (off ${tt.railMid}px, ${tt.railRight}px from edge)`);
+
+  // search
+  const sres = async (text) => {
+    if (await page.evaluate(() => document.getElementById('results').hidden)) await page.tap('#sbtn');
+    await page.evaluate(() => { const q = document.getElementById('q'); q.value = ''; });
+    if (text) await page.type('#q', text); else await page.evaluate(() => document.getElementById('q').dispatchEvent(new Event('input')));
+    return page.evaluate(() => [...document.querySelectorAll('#results li[data-i]')].map((l) => l.getAttribute('aria-label')));
+  };
+  check(await page.evaluate(() => document.getElementById('sbtn').getAttribute('aria-label')) === 'Search games', 'search button labelled "Search games"');
+  check((await sres('')).length === 4 && await page.evaluate(() => !document.getElementById('results').hidden), 'search opens; empty query lists 3 games + Coming Soon');
+  check((await sres('avalon')).join() === 'Quest Night', 'search "avalon" -> Quest Night only');
+  check((await sres('Secret Hitler')).join() === 'The Gilded Chamber', 'search "secret hitler" -> Gilded');
+  check((await sres('black aces')).join() === 'Mafia Night', 'search "black aces" -> Mafia Night');
+  check((await sres('Werewolf')).join() === 'Mafia Night', 'search "werewolf" -> Mafia Night');
+  check((await sres('odd')).length === 0 && (await sres('odd card')).length === 0, 'search "odd" / "odd card" finds nothing');
+  check((await sres('soon')).join() === 'New Games Coming Soon' && (await sres('new')).join() === 'New Games Coming Soon', 'search "soon"/"new" -> Coming Soon card');
+  check(!hiddenRe.test(await page.evaluate(() => document.getElementById('results').innerHTML + document.getElementById('games').innerHTML)), 'results/feed DOM has no hidden or alt names');
+  await page.keyboard.press('Escape');
+  check(await page.evaluate(() => document.getElementById('results').hidden && !document.querySelector('.head').classList.contains('searching')), 'Esc closes search');
+  await sres('resistance');
+  await page.keyboard.press('Enter');
+  await sleep(500);
+  let jr = await page.evaluate(() => { const g = document.getElementById('games'); return { top: g.scrollTop, H: g.clientHeight, closed: document.getElementById('results').hidden, cur: [...document.querySelectorAll('#rail button')].findIndex((b) => b.getAttribute('aria-current') === 'true') }; });
+  check(jr.closed && Math.abs(jr.top - jr.H) <= 1 && jr.cur === 1, `Enter selects the first result, closes search and jumps to it (${jr.top}/${jr.H})`);
+  await sres('gilded');
+  await page.tap('#results li[data-i]');
+  await sleep(500);
+  jr = await page.evaluate(() => { const g = document.getElementById('games'); return { top: g.scrollTop, H: g.clientHeight, closed: document.getElementById('results').hidden }; });
+  check(jr.closed && Math.abs(jr.top - jr.H * 2) <= 1, 'tapping a result jumps to that card');
+  await sres('');
+  await page.tap('#sscrim');
+  check(await page.evaluate(() => document.getElementById('results').hidden), 'tap outside closes search');
+  await page.tap('#sbtn');
+  await page.tap('#sbtn');
+  check(await page.evaluate(() => document.getElementById('results').hidden), 'close button closes search');
+  await page.evaluate(() => document.getElementById('games').scrollTo({ top: 0, behavior: 'auto' }));
+  await sleep(300);
+  check(!hiddenRe.test(await page.evaluate(() => document.documentElement.outerHTML)), 'hidden game / alt names still absent from DOM after searching');
 
   const want = { 'Mafia Night': 'https://mafia.hatethespurs.com', 'Quest Night': 'https://avalon.hatethespurs.com', 'The Gilded Chamber': 'https://secrethitler.hatethespurs.com' };
   for (const [name, href] of Object.entries(want)) {
@@ -90,13 +198,13 @@ try {
   check(errors.length === 0, `no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
   await page.screenshot({ path: '/tmp/hub-390.png' });
 
-  // reduced motion: plain snap, no scroll animation
+  // reduced motion: plain snap
   const rm = await browser.newPage();
   await rm.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await rm.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await rm.goto(URL, { waitUntil: 'networkidle0' });
-  const r = await rm.evaluate(() => ({ flat: document.documentElement.classList.contains('flat'), anim: getComputedStyle(document.querySelector('.game>.card')).animationName, snap: getComputedStyle(document.getElementById('games')).scrollSnapType }));
-  check(r.flat && r.anim === 'none' && /^y mandatory/.test(r.snap), `reduced motion: flat, no animation, still snaps (${r.anim}, ${r.snap})`);
+  const r = await rm.evaluate(() => ({ flat: document.documentElement.classList.contains('flat'), snap: getComputedStyle(document.getElementById('games')).scrollSnapType }));
+  check(r.flat && /^y mandatory/.test(r.snap), `reduced motion: flat, still snaps (${r.snap})`);
 
   // stale PWA caches get replaced: new SW skips waiting, claims, page reloads on controllerchange
   const fs = await import('fs');

@@ -3,8 +3,7 @@
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const low = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  // flat = reduced motion only. (Low-core/low-memory used to switch every effect off, and iOS Safari reports few
-  // cores, which is why iPhones saw no motion at all. Low-end now only drops the backdrop blur.)
+  // flat = reduced motion only; low-end only drops the sheet's backdrop blur
   const flat = reduce;
   root.classList.toggle('flat', flat);
   root.classList.toggle('lite', low);
@@ -16,7 +15,7 @@
   const go = document.getElementById('go');
   const games = document.getElementById('games');
 
-  // ---- render the game list from games.js (visible flag decides what shows) ----
+  // ---- render the game list from games.js (visible flag decides what shows; hidden games never reach the DOM) ----
   const list = (window.GAMES || []).filter((g) => g.visible);
   const hasHidden = (window.GAMES || []).some((g) => !g.visible);
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -43,50 +42,117 @@
   games.innerHTML = list.map(cardHtml).join('') + (hasHidden ? soonHtml : '');
   const cards = [...games.querySelectorAll('a.card')];
   const items = [...games.children];
-
-  // ---- vertical feed: progress dots + IntersectionObserver fallback for the scroll effect ----
-  const rail = document.getElementById('rail');
   const label = (li) => (li.querySelector('.name') || {}).textContent || 'Game';
-  rail.innerHTML = items.map((li, i) => `<button type="button" aria-label="${esc(label(li))}"${i ? '' : ' aria-current="true"'}><span></span></button>`).join('');
+
+  // ---- progress rail: active index comes from the scroller itself (scroll event + rAF), never from IO ----
+  const rail = document.getElementById('rail');
+  rail.innerHTML = items.map((li, i) => `<button type="button" aria-label="Go to ${esc(label(li))}"${i ? '' : ' aria-current="true"'}><span></span></button>`).join('');
   const dots = [...rail.children];
-  const goTo = (i) => games.scrollTo({ top: items[i].offsetTop, behavior: flat ? 'auto' : 'smooth' });
-  dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
-  if ('IntersectionObserver' in window) {
-    const dotIO = new IntersectionObserver((es) => {
-      for (const e of es) if (e.isIntersecting) {
-        const i = items.indexOf(e.target);
-        dots.forEach((d, j) => d.setAttribute('aria-current', String(i === j)));
-      }
-    }, { root: games, threshold: 0.6 });
-    items.forEach((li) => dotIO.observe(li));
-    const sda = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-    if (!flat && !sda) {
-      root.classList.add('io');
-      const th = Array.from({ length: 41 }, (_, i) => i / 40);
-      const io = new IntersectionObserver((es) => {
-        for (const e of es) {
-          const li = e.target, rb = e.rootBounds;
-          li.style.setProperty('--v', e.intersectionRatio.toFixed(3));
-          li.style.setProperty('--dir', rb && e.boundingClientRect.top < rb.top ? '-1' : '1');
-        }
-      }, { root: games, threshold: th });
-      items.forEach((li) => io.observe(li));
-    }
+  let cur = 0, pending = -1, pendingTimer = 0, ticking = false;
+  const setCur = (i) => {
+    if (i === cur && dots[i].getAttribute('aria-current') === 'true') return;
+    cur = i;
+    dots.forEach((d, j) => { if (j === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+  };
+  const readIndex = () => {
+    const h = games.clientHeight || 1;
+    return Math.max(0, Math.min(items.length - 1, Math.round(games.scrollTop / h)));
+  };
+  const sync = () => {
+    ticking = false;
+    const i = readIndex();
+    if (pending >= 0) { if (i !== pending) return; pending = -1; clearTimeout(pendingTimer); }
+    setCur(i);
+  };
+  const queueSync = () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
+  games.addEventListener('scroll', queueSync, { passive: true });
+  const goTo = (i, smooth) => {
+    pending = i; clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(() => { pending = -1; queueSync(); }, 1200);
+    setCur(i);
+    games.scrollTo({ top: items[i].offsetTop, behavior: smooth && !flat ? 'smooth' : 'auto' });
+  };
+  dots.forEach((d, i) => d.addEventListener('click', () => goTo(i, true)));
+  // keep the snap aligned if the viewport changes (rotation); no dvh, so the address bar never gets here
+  let rz = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { games.scrollTop = cur * games.clientHeight; queueSync(); }); });
+
+  // ---- search ----
+  const ALT = {
+    mafia: ['Mafia', 'Werewolf', 'Black Aces', 'Simple', 'Black Aces simple mode'],
+    quest: ['Avalon', 'The Resistance'],
+    gilded: ['Secret Hitler', 'Gilded']
+  };
+  const entries = items.map((li, i) => {
+    const soon = li.classList.contains('g-soon');
+    const g = soon ? null : list[i];
+    const terms = soon ? ['Coming Soon', 'New', 'Soon'] : [g.name, ...(g.alt || []), ...(ALT[g.id] || [])];
+    return { i, name: label(li), sub: soon ? '' : li.querySelector('.num b').textContent + ' players', terms: terms.concat(label(li)).map((t) => t.toLowerCase()) };
+  });
+  const head = document.querySelector('.head');
+  const sbtn = document.getElementById('sbtn');
+  const q = document.getElementById('q');
+  const results = document.getElementById('results');
+  const sscrim = document.getElementById('sscrim');
+  let shown = [], act = -1, searching = false;
+  const matches = (s) => {
+    const k = s.trim().toLowerCase();
+    return k ? entries.filter((e) => e.terms.some((t) => t.includes(k))) : entries;
+  };
+  const markActive = () => {
+    [...results.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === act)));
+    if (act >= 0) q.setAttribute('aria-activedescendant', 'res-' + act); else q.removeAttribute('aria-activedescendant');
+  };
+  function render() {
+    shown = matches(q.value);
+    act = shown.length ? 0 : -1;
+    results.innerHTML = shown.length
+      ? shown.map((e, j) => `<li role="option" id="res-${j}" aria-selected="${j === act}" aria-label="${esc(e.name)}" data-i="${e.i}">${esc(e.name)}${e.sub ? `<small>${esc(e.sub)}</small>` : ''}</li>`).join('')
+      : '<li class="none" role="presentation">No games found</li>';
+    markActive();
   }
+  function openSearch() {
+    if (searching) return;
+    searching = true;
+    head.classList.add('searching');
+    sbtn.setAttribute('aria-label', 'Close search'); sbtn.setAttribute('aria-expanded', 'true'); q.setAttribute('aria-expanded', 'true');
+    results.hidden = false; sscrim.hidden = false;
+    q.value = ''; render();
+    q.focus();
+  }
+  function closeSearch(refocus) {
+    if (!searching) return;
+    searching = false;
+    head.classList.remove('searching');
+    sbtn.setAttribute('aria-label', 'Search games'); sbtn.setAttribute('aria-expanded', 'false'); q.setAttribute('aria-expanded', 'false');
+    results.hidden = true; sscrim.hidden = true;
+    q.value = ''; q.blur(); q.removeAttribute('aria-activedescendant');
+    if (refocus) sbtn.focus({ preventScroll: true });
+  }
+  const choose = (i) => { closeSearch(false); goTo(i, false); };
+  sbtn.addEventListener('click', () => (searching ? closeSearch(true) : openSearch()));
+  sscrim.addEventListener('click', () => closeSearch(false));
+  q.addEventListener('input', render);
+  results.addEventListener('click', (e) => { const li = e.target.closest('li[data-i]'); if (li) choose(+li.dataset.i); });
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); if (shown.length) choose(shown[Math.max(act, 0)].i); }
+    else if (e.key === 'ArrowDown' && shown.length) { e.preventDefault(); act = (act + 1) % shown.length; markActive(); }
+    else if (e.key === 'ArrowUp' && shown.length) { e.preventDefault(); act = (act - 1 + shown.length) % shown.length; markActive(); }
+  });
 
   const vtOK = !flat && typeof document.startViewTransition === 'function';
 
-  // ---- spring engine: one rAF loop, runs only while something is moving ----
+  // ---- spring engine, used by the sheet only: one rAF loop, runs only while the sheet moves ----
   const springs = new Set();
+  const frames = new Set();
   let last = 0, raf = 0;
-  function spring(v, k, c) { return { x: v, v: 0, t: v, k, c }; }
   function tick(now) {
     raf = 0;
     const dt = Math.min((now - last) / 1000, 1 / 30);
     last = now;
     let busy = false;
     for (const s of springs) {
-      const n = s.k > 0 ? Math.ceil(dt / 0.008) || 1 : 1;
+      const n = Math.ceil(dt / 0.008) || 1;
       const h = dt / n;
       for (let i = 0; i < n; i++) {
         s.v += (s.k * (s.t - s.x) - s.c * s.v) * h;
@@ -98,89 +164,8 @@
     if (busy) raf = requestAnimationFrame(tick);
     else last = 0;
   }
-  const frames = new Set();
   function wake() {
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
-  }
-
-  // ---- cards ----
-  const dev = { x: 0, y: 0, on: false };
-  cards.forEach((el, i) => {
-    const s = {
-      el, rx: spring(0, 220, 14), ry: spring(0, 220, 14), sc: spring(0.92, 260, 11),
-      z: spring(0, 260, 13), y: spring(70, 150, 13), hover: false, press: false, pop: false,
-      px: 0, py: 0, aim: false, born: false
-    };
-    el._s = s;
-    if (flat) return;
-    el.style.opacity = '0';
-    s.sc.x = 0.92; s.sc.t = 0.92;
-    springs.add(s.rx); springs.add(s.ry); springs.add(s.sc); springs.add(s.z); springs.add(s.y);
-    setTimeout(() => { s.born = true; s.y.t = 0; s.sc.t = 1; wake(); }, 90 + i * 110);
-  });
-
-  function aim(s) {
-    if (s.pop) { s.rx.t = 0; s.ry.t = 0; s.z.t = 90; s.sc.t = 1.07; return; }
-    if (s.aim) { s.rx.t = (0.5 - s.py) * 24; s.ry.t = (s.px - 0.5) * 24; }
-    else if (dev.on) { s.rx.t = dev.y; s.ry.t = dev.x; }
-    else { s.rx.t = 0; s.ry.t = 0; }
-    s.z.t = s.press ? -14 : (s.hover || s.aim ? 24 : 0);
-    s.sc.t = s.press ? 0.955 : (s.hover || s.aim ? 1.025 : 1);
-    wake();
-  }
-  function paint() {
-    for (const el of cards) {
-      const s = el._s;
-      if (!s.born && !s.pop) continue;
-      const o = Math.min(1, Math.max(0, 1 - s.y.x / 50));
-      el.style.opacity = o;
-      el.style.transform = `perspective(900px) translate3d(0,${s.y.x.toFixed(2)}px,${s.z.x.toFixed(2)}px) rotateX(${s.rx.x.toFixed(2)}deg) rotateY(${s.ry.x.toFixed(2)}deg) scale(${s.sc.x.toFixed(4)})`;
-    }
-  }
-  if (!flat) {
-    frames.add(paint);
-    // pointer tilt, rAF-throttled: events only store coordinates
-    let queued = false;
-    const pending = new Set();
-    const flush = () => { queued = false; pending.forEach(aim); pending.clear(); };
-    const sched = (s) => { pending.add(s); if (!queued) { queued = true; requestAnimationFrame(flush); } };
-    cards.forEach((el) => {
-      const s = el._s;
-      const set = (e) => {
-        const r = el.getBoundingClientRect();
-        s.px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-        s.py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-      };
-      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { s.hover = true; s.aim = true; set(e); sched(s); } });
-      el.addEventListener('pointermove', (e) => { s.aim = true; set(e); sched(s); });
-      el.addEventListener('pointerdown', (e) => { s.press = true; s.aim = true; set(e); sched(s); requestOrientation(); });
-      const up = () => { s.press = false; sched(s); };
-      el.addEventListener('pointerup', up);
-      el.addEventListener('pointercancel', () => { s.press = false; s.aim = false; sched(s); });
-      el.addEventListener('pointerleave', (e) => { s.hover = false; s.aim = false; s.press = false; sched(s); });
-    });
-
-    // device tilt where allowed (iOS needs a gesture-time permission request)
-    let asked = false, base = null;
-    function onOri(e) {
-      if (e.gamma == null) return;
-      if (!base) base = { b: e.beta, g: e.gamma };
-      dev.on = true;
-      dev.x = Math.max(-10, Math.min(10, (e.gamma - base.g) * 0.5));
-      dev.y = Math.max(-10, Math.min(10, -(e.beta - base.b) * 0.5));
-      for (const el of cards) if (!el._s.aim && !el._s.pop) sched(el._s);
-    }
-    function requestOrientation() {
-      if (asked || !('DeviceOrientationEvent' in window)) return;
-      asked = true;
-      const D = window.DeviceOrientationEvent;
-      if (typeof D.requestPermission === 'function') {
-        D.requestPermission().then((r) => { if (r === 'granted') addEventListener('deviceorientation', onOri); }).catch(() => {});
-      } else addEventListener('deviceorientation', onOri);
-    }
-    if (!(window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function')) {
-      requestOrientation();
-    } else asked = false;
   }
 
   // ---- sheet ----
@@ -195,6 +180,7 @@
   const swapBadge = (from, to) => { from.style.viewTransitionName = ''; to.style.viewTransitionName = 'gbadge'; };
   function openSheet(card, viaVT) {
     if (isOpen) return;
+    closeSearch(false);
     isOpen = true; closing = false; opener = card; current = card;
     const g = card.closest('.game').className.match(/g-(\w+)/)[1];
     sheet.dataset.game = g;
@@ -207,13 +193,14 @@
     sheet.hidden = false; scrim.hidden = false;
     home.inert = true; document.body.classList.add('open');
     H = sheet.offsetHeight + 40;
+    frames.add(sheetFrame);
     if (viaVT) {
       sy.x = 0; sheetFrame();
     } else if (flat) {
       sy.x = 0; sheetFrame();
     } else {
       sy.x = H; sy.v = 0; sy.t = 0; sy.k = 280; sy.c = 20;
-      springs.add(sy); frames.add(sheetFrame); sheetFrame(); wake();
+      springs.add(sy); sheetFrame(); wake();
     }
     sheet.focus({ preventScroll: true });
   }
@@ -227,7 +214,6 @@
         .finished.finally(() => { cb.style.viewTransitionName = ''; });
       return;
     }
-    popCard(current, false);
     if (flat) { finishClose(); return; }
     sy.t = H + 20; sy.k = 220; sy.c = 30;
     springs.add(sy); wake();
@@ -237,13 +223,7 @@
     sheet.hidden = true; scrim.hidden = true;
     home.inert = false; document.body.classList.remove('open');
     isOpen = false; closing = false;
-    popCard(current, false);
     if (opener) opener.focus({ preventScroll: true });
-  }
-  function popCard(card, on) {
-    if (flat || !card) return;
-    const s = card._s; s.pop = on; s.press = false; s.aim = false; s.hover = false;
-    if (on) { s.rx.t = 0; s.ry.t = 0; s.z.t = 90; s.sc.t = 1.07; wake(); } else aim(s);
   }
 
   function activate(card) {
@@ -254,9 +234,7 @@
         .finished.finally(() => { sb.style.viewTransitionName = ''; });
       return;
     }
-    if (flat) { openSheet(card); return; }
-    popCard(card, true);
-    setTimeout(() => openSheet(card), 200);
+    openSheet(card);
   }
   cards.forEach((el) => {
     el.setAttribute('role', 'button');
@@ -266,7 +244,7 @@
   grab.addEventListener('click', closeSheet);
   scrim.addEventListener('click', closeSheet);
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSheet();
+    if (e.key === 'Escape') { closeSearch(true); closeSheet(); }
     if (e.key !== 'Tab' || !isOpen) return;
     const f = [...sheet.querySelectorAll('a[href], button:not([disabled])')].filter((n) => !n.hidden && n.offsetParent !== null);
     if (!f.length) { e.preventDefault(); return; }
@@ -312,6 +290,7 @@
   addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
     if (isOpen) finishClose();
-    popCard(current, false);
+    closeSearch(false);
+    queueSync();
   });
 })();

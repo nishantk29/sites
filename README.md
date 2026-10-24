@@ -21,16 +21,17 @@ title and big player numerals.
 - **Quest Night**: royal navy and gold.
 - **The Gilded Chamber**: warm orange deco with deep red and muted blue.
 
-Each card is built from SVG layers at different `translateZ` values inside a perspective list. Cards
-tilt with the pointer or touch (and `deviceorientation` where allowed) through one rAF-driven spring
-loop (transform and opacity only), and press down then spring back with overshoot. A tap pops the card
-toward the viewer, then a Liquid Glass bottom sheet springs up (grab handle, drag down, backdrop tap
-or Esc to close; focus returns to the card) with a pill Play button. Each card is a plain link, so
-without JavaScript it goes straight to the game.
+Each card is flat SVG layers on a plain CSS scroll-snap feed (`y mandatory`, `snap-stop: always`, cards exactly
+the scroller's height, `100svh`). Nothing is transformed or animated on scroll, and there is no tilt, no
+`deviceorientation` and no IntersectionObserver: stability over effects. Only `#games` scrolls; html/body
+are fixed. A slim dot rail on the right edge (44px tap targets, `aria-current`) tracks `scrollTop` and jumps
+on tap. A search pill in the header (match game name plus alt names, kept in `ALT` in `app.js` or an optional
+`alt: []` in `games.js`; hidden games never appear) jumps to a card. Tapping a card opens a bottom
+sheet (grab handle, drag down, backdrop tap or Esc to close; focus returns to the card) with a pill Play
+button. Each card is a plain link, so without JavaScript it goes straight to the game.
 
-Reduced motion, 4 or fewer cores or 4 GB or less memory (`hardwareConcurrency`, `deviceMemory`)
-get the flat mode (`html.flat`): no tilt, no springs, no blur, solid sheet. Browsers without
-`backdrop-filter` also get a solid sheet.
+Reduced motion gets `html.flat` (no sheet spring); low-end devices and browsers without `backdrop-filter`
+get a solid sheet.
 
 Font: Rubik variable (SIL OFL, license in `public/fonts/`), self-hosted.
 

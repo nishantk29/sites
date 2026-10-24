@@ -20,20 +20,23 @@
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <script type="module" src="/pwa-install.js"></script>
-<script>if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})});</script>
+<script>if('serviceWorker'in navigator){var hadSW=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadSW||swReloaded)return;swReloaded=true;location.reload()});addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}</script>
 <!-- pwa:end -->
-<script>/* a new service worker takes over (skipWaiting + clients.claim): reload once so stale cached CSS/JS from the old one is replaced */
-if('serviceWorker'in navigator){var hadSW=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadSW||swReloaded)return;swReloaded=true;location.reload()});addEventListener('load',function(){navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})})}</script>
 </head>
 <body>
 <main class="home" id="home">
   <header class="head">
     <h1>Game Night</h1>
-    <p class="sub">Swipe up for the next game</p>
+    <div class="search" id="search" role="search">
+      <input id="q" type="search" role="combobox" aria-label="Search games" aria-expanded="false" aria-controls="results" aria-autocomplete="list" placeholder="Search games" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <button id="sbtn" type="button" aria-label="Search games" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+    </div>
+    <ul class="results" id="results" role="listbox" aria-label="Search results" hidden></ul>
   </header>
 
   <ul class="games" id="games" aria-label="Games"></ul>
   <nav class="rail" id="rail" aria-label="Jump to a game"></nav>
+  <div class="sscrim" id="sscrim" hidden></div>
 </main>
 
 <div class="scrim" id="scrim" hidden></div>
