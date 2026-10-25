@@ -65,6 +65,15 @@
     if (pending >= 0) { if (i !== pending) return; pending = -1; clearTimeout(pendingTimer); }
     setCur(i);
   };
+  // Mafia knife: strikes once per session (final pose afterwards, and always under reduced motion)
+  const knife = (li) => {
+    let done = false;
+    try { done = !!sessionStorage.getItem('gn-knife'); } catch (e) {}
+    if (flat || done) { li.classList.add('struck'); return; }
+    try { sessionStorage.setItem('gn-knife', '1'); } catch (e) {}
+    li.classList.add('strike');
+    li.querySelector('.knife').addEventListener('animationend', () => li.classList.add('struck'), { once: true });
+  };
   // active card: .on moves once per settle (scrollend, or a short quiet period); content eases in via a CSS transition on .on (games.ready gates the dimmed resting state)
   let onIdx = -1, settleTimer = 0;
   const settle = () => {
@@ -74,6 +83,7 @@
     if (onIdx >= 0) items[onIdx].classList.remove('on');
     onIdx = i;
     items[i].classList.add('on', 'seen');
+    if (items[i].classList.contains('g-mafia')) knife(items[i]);
   };
   const hasScrollEnd = 'onscrollend' in window;
   const queueSync = () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
@@ -329,15 +339,57 @@
     });
   }
 
-  // ---- leaving for a game: the sheet eases out (transform/opacity only) before the page changes ----
+  // ---- Play handoff (hub end of HANDOFF-SPEC.md): a game-coloured overlay fades in while the sheet badge FLIPs to the handoff pose, then we navigate ----
+  const EASE = 'cubic-bezier(.2,.8,.2,1)';
+  const bgOf = {};
+  (window.GAMES || []).forEach((g) => { bgOf[g.id] = g.bg; });
+  const prefetched = new Set();
+  const prefetch = (href) => {
+    if (!href || prefetched.has(href)) return;
+    prefetched.add(href);
+    const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; l.as = 'document'; document.head.appendChild(l);
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+      const sr = document.createElement('script'); sr.type = 'speculationrules';
+      sr.textContent = JSON.stringify({ prefetch: [{ source: 'list', urls: [href] }] });
+      document.head.appendChild(sr);
+    }
+  };
+  cards.forEach((c) => ['pointerenter', 'touchstart', 'focus'].forEach((t) => c.addEventListener(t, () => prefetch(c.href), { passive: true })));
+  ['pointerenter', 'touchstart', 'focus'].forEach((t) => go.addEventListener(t, () => prefetch(go.href), { passive: true }));
+  let leaving = false, hand = null;
+  const clearHand = () => { leaving = false; document.body.classList.remove('leaving'); if (hand) { hand.remove(); hand = null; } };
   go.addEventListener('click', (e) => {
-    if (flat || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (flat) return;
     e.preventDefault();
+    if (leaving) return;
+    leaving = true;
     const href = go.href;
+    prefetch(href);
+    const sheet = document.getElementById('sheet');
+    const bg = bgOf[sheet.dataset.game] || '#0b0a0c';
+    const src = document.getElementById('sheet-badge');
+    const r = src.getBoundingClientRect();
+    hand = document.createElement('div');
+    hand.setAttribute('aria-hidden', 'true');
+    hand.style.cssText = 'position:fixed;inset:0;z-index:30;pointer-events:all;opacity:0;will-change:opacity;background:' + bg;
+    const logo = src.cloneNode(true);
+    logo.removeAttribute('id');
+    logo.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:31;transform-origin:0 0;will-change:transform;backface-visibility:hidden';
+    const cs = getComputedStyle(src), sv = src.querySelector('svg').getBoundingClientRect();
+    logo.style.background = cs.backgroundColor; logo.style.borderRadius = cs.borderRadius; logo.style.display = 'grid'; logo.style.placeItems = 'center';
+    const lsv = logo.querySelector('svg'); lsv.style.width = sv.width + 'px'; lsv.style.height = sv.height + 'px';
+    hand.appendChild(logo);
+    document.body.appendChild(hand);
     document.body.classList.add('leaving');
-    setTimeout(() => { location.href = href; }, 260);
+    const k = 112 / r.height, w = r.width * k;
+    const tx = innerWidth / 2 - w / 2 - r.left, ty = innerHeight * 0.45 - 56 - r.top;
+    const T = 420;
+    hand.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: EASE, fill: 'forwards' });
+    logo.animate([{ transform: 'translate3d(0,0,0) scale(1)' }, { transform: 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + k + ')' }], { duration: T, easing: EASE, fill: 'forwards' });
+    setTimeout(() => { location.href = href; }, T + 10);
   });
-  addEventListener('pageshow', () => document.body.classList.remove('leaving'));
+  addEventListener('pageshow', clearHand);
 
   // restore a popped card when the page returns from a game (bfcache)
   addEventListener('pageshow', (e) => {

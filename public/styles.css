@@ -79,21 +79,34 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .layer.l1{overflow:hidden}
 .layer.l1 svg{translate:calc(var(--px,0px)*-.4) calc(var(--py,0px)*-.4);scale:1.08}
 
-/* Mafia: the knife strikes in the first time the card shows */
-.g-mafia .knife{transform-box:fill-box;opacity:0;transform:translate(70px,-110px) rotate(14deg)}
-.g-mafia .slash path{transform-box:fill-box;transform-origin:0 50%;opacity:0;transform:scaleX(0)}
-.games.ready .g-mafia.seen .knife{animation:knife-in .5s cubic-bezier(.5,0,.9,.4) .45s both}
-.games.ready .g-mafia.seen .slash path{animation:slash .45s var(--ease) .8s both}
-@keyframes knife-in{0%{opacity:0;transform:translate(70px,-110px) rotate(14deg)}25%{opacity:1}78%{opacity:1;transform:translate(-3px,3px) rotate(-1deg)}100%{opacity:1;transform:none}}
-@keyframes slash{0%{opacity:.95;transform:scaleX(0)}55%{opacity:.9;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+/* Mafia: one knife strike, once per session. The knife is its own composited HTML layer (transform/opacity only, no repaint); its hidden start pose lives in CSS so the first paint never flickers */
+.g-mafia .knife{position:absolute;inset:0;opacity:0;transform:translate3d(17.5%,-46%,0) rotate(14deg);transform-origin:88% 23%;will-change:transform,opacity;backface-visibility:hidden}
+.g-mafia .slash{position:absolute;left:59%;top:57.5%;width:25.7%;aspect-ratio:103/3;margin-top:-.4%;border-radius:9px;background:#FFF4E6;opacity:0;transform-origin:0 50%;rotate:-26.565deg;scale:0 1;will-change:scale,opacity}
+.g-mafia.struck .knife{opacity:1;transform:none}
+.games.ready .g-mafia.strike .knife{animation:knife-in .56s linear .45s both}
+.games.ready .g-mafia.strike .slash{animation:slash .45s cubic-bezier(.2,.8,.2,1) .85s both}
+@keyframes knife-in{
+ 0%{opacity:0;transform:translate3d(17.5%,-46%,0) rotate(14deg);animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+ 18%{opacity:1}
+ 58%{opacity:1;transform:translate3d(-1.4%,1.6%,0) rotate(-2.2deg);animation-timing-function:cubic-bezier(.3,0,.2,1)}
+ 80%{opacity:1;transform:translate3d(.5%,-.5%,0) rotate(.7deg);animation-timing-function:cubic-bezier(.3,0,.2,1)}
+ 100%{opacity:1;transform:none}}
+@keyframes slash{0%{opacity:.95;scale:0 1}55%{opacity:.9;scale:1 1}100%{opacity:0;scale:1 1}}
 /* Gilded Chamber: the sun rays spiral in on first reveal */
 .g-gilded:not(.seen) .l1 svg{opacity:0}
 .games.ready .g-gilded.seen .l1 svg{transform-origin:50% 125%;animation:spiral 1.6s var(--ease) both}
 @keyframes spiral{from{opacity:0;transform:scaleX(-1) rotate(120deg) scale(.3)}to{opacity:1;transform:scaleX(-1)}}
-/* Quest Night: the castle flag flutters every few seconds while its card is in view */
-.g-quest .flag{transform-box:fill-box;transform-origin:0 50%}
-.g-quest.on .flag{animation:flutter 5.5s ease-in-out 1.2s infinite}
-@keyframes flutter{0%,72%,100%{transform:none}78%{transform:skewY(-12deg) scaleX(.82)}84%{transform:skewY(9deg) scaleX(1.08)}90%{transform:skewY(-6deg) scaleX(.93)}95%{transform:skewY(3deg)}}
+/* Quest Night: a pennant on the tower ripples every 5s while its card is in view (its own layer, transform only, pivoting at the pole) */
+.g-quest .flag{position:absolute;left:25.15%;top:40.8%;width:10%;aspect-ratio:40/28;transform-origin:0 50%;will-change:transform;backface-visibility:hidden}
+.g-quest.on .flag{animation:flutter 5s linear 1s infinite}
+@keyframes flutter{
+ 0%,12%{transform:none;animation-timing-function:ease-out}
+ 17%{transform:skewY(-15deg) scaleX(.78)}
+ 25%{transform:skewY(11deg) scaleX(1.1)}
+ 33%{transform:skewY(-8deg) scaleX(.88)}
+ 41%{transform:skewY(5deg) scaleX(1.04)}
+ 49%{transform:skewY(-2deg) scaleX(.98)}
+ 58%,100%{transform:none}}
 
 /* page in/out: the hub rises in; leaving a game eases the sheet away */
 .home{animation:home-in .7s var(--ease) both}
@@ -182,7 +195,7 @@ a.card:active .cta{opacity:.7}
   .go,.rail button span,.results,.sscrim{transition:none}
   .games.ready .game :is(.badge,.name,.tag,.num,.cta){opacity:1!important;transform:none!important;transition:none!important}
   .head.searching .search input{animation:none}
-  .home,.games.ready .g-mafia.seen .knife,.games.ready .g-mafia.seen .slash path,.games.ready .g-gilded.seen .l1 svg,.g-quest.on .flag{animation:none}
+  .home,.games.ready .g-mafia.strike .knife,.games.ready .g-mafia.strike .slash,.games.ready .g-gilded.seen .l1 svg,.g-quest.on .flag{animation:none}
   .g-mafia .knife{opacity:1;transform:none}
   .g-gilded:not(.seen) .l1 svg{opacity:1}
   .card{transform:none!important;transition:none}
@@ -193,7 +206,7 @@ html.flat .go,html.flat .rail button span{transition:none}
 html.flat .results,html.flat .sscrim{transition:none}
 html.flat .games.ready .game :is(.badge,.name,.tag,.num,.cta){opacity:1!important;transform:none!important;transition:none!important}
 html.flat .head.searching .search input{animation:none}
-html.flat .home,html.flat .g-mafia .knife,html.flat .g-mafia .slash path,html.flat .g-gilded .l1 svg,html.flat .g-quest .flag{animation:none!important}
+html.flat .home,html.flat .g-mafia .knife,html.flat .g-mafia .slash,html.flat .g-gilded .l1 svg,html.flat .g-quest .flag{animation:none!important}
 html.flat .g-mafia .knife{opacity:1;transform:none}
 html.flat .g-gilded .l1 svg{opacity:1}
 html.flat .card{transform:none!important;transition:none}

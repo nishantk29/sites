@@ -2,14 +2,14 @@
 // art = [layer 1, layer 2, layer 3, badge] SVG markup.
 window.GAMES = [
   {
-    id: "mafia", cls: "mafia", visible: true,
+    id: "mafia", cls: "mafia", visible: true, bg: "#0b0a0c",
     name: "Mafia Night",
     href: "https://mafia.hatethespurs.com",
     players: "5 or more players",
     tag: "Secret roles. One long night.",
     about: "Each player gets a secret role, dealt to phones or to a regular deck of playing cards. The Host runs the night from a console: who acts, who dies, and what the town learns at dawn.",
     count: "5+",
-    fx: `<svg viewBox="0 0 400 240" preserveAspectRatio="xMaxYMid meet"><g class="knife"><g transform="translate(352 55) rotate(-128)"><path fill="#FFF4E6" d="M-5-86l9 11v70h-14v-70z" opacity=".96"/><path fill="#C9B9A4" d="M0-86l4 11v70h-5z"/><rect x="-14" y="-6" width="28" height="7" rx="3.5" fill="#F2C14E"/><rect x="-6" y="1" width="12" height="40" rx="6" fill="#3A0509"/></g></g><g class="slash"><path d="M236 138l92-46" stroke="#FFF4E6" stroke-width="3" stroke-linecap="round"/></g></svg>`,
+    fx: `<i class="knife"><svg viewBox="0 0 400 240" preserveAspectRatio="xMaxYMid meet"><g transform="translate(352 55) rotate(-128)"><path fill="#FFF4E6" d="M-5-86l9 11v70h-14v-70z" opacity=".96"/><path fill="#C9B9A4" d="M0-86l4 11v70h-5z"/><rect x="-14" y="-6" width="28" height="7" rx="3.5" fill="#F2C14E"/><rect x="-6" y="1" width="12" height="40" rx="6" fill="#3A0509"/></g></svg></i><i class="slash"></i>`,
     art: [
       `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><circle cx="310" cy="60" r="150" fill="#FFC85A" opacity=".13"/><path d="M-20 40L120-20H190L-20 120Z M-20 150L260-20H330L-20 230Z M120 260L420 60V150L240 260Z" fill="#000" opacity=".2"/></svg>`,
       `<svg viewBox="0 0 400 240" preserveAspectRatio="xMaxYMax meet"><g transform="translate(-30 -20)"><path fill="#000" opacity=".3" d="M214 112c0-14 30-22 98-16s98 2 98 16c0 62-40 104-80 100-20 0-26-34-34-34s-14 34-34 34c-40 4-48-38-48-100z"/><ellipse cx="274" cy="128" rx="20" ry="9" fill="#A3101D" transform="rotate(14 274 128)"/><ellipse cx="354" cy="128" rx="20" ry="9" fill="#A3101D" transform="rotate(-14 354 128)"/></g></svg>`,
@@ -18,22 +18,23 @@ window.GAMES = [
     ]
   },
   {
-    id: "quest", cls: "quest", visible: true,
+    id: "quest", cls: "quest", visible: true, bg: "#17317E",
     name: "Quest Night",
     href: "https://avalon.hatethespurs.com",
     players: "5 to 10 players",
     tag: "Find the saboteur.",
     about: "Each quest, the party is picked and the table votes on it. Hidden traitors try to slip a saboteur onto the party, so watch who votes for what. Find the saboteur before the traitors win the quests.",
     count: "5–10",
+    fx: `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><rect x="98" y="95" width="2.8" height="48" rx="1.4" fill="#FFD25A"/><circle cx="99.4" cy="94" r="2.6" fill="#FFD25A"/></svg><i class="flag"><svg viewBox="0 0 40 28"><path fill="#FFD25A" d="M0 0H40L29 14L40 28H0Z"/></svg></i>`,
     art: [
       `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="40" r="170" fill="#4D6CE0" opacity=".28"/></svg>`,
-      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path fill="#0E1F5C" d="M0 240V190h24v-16h20v16h20v-30h24v-18h20v18h24v30h20v-14h20v14h16V240zM250 240v-60h22v-14h18v14h14v-34h26v-18h22v18h24v34h14v-14h16v14h14V240z"/><rect x="98" y="112" width="2.6" height="31" rx="1.3" fill="#FFD25A"/><path class="flag" fill="#FFD25A" d="M100.6 116v16l17-8z"/></svg>`,
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path fill="#0E1F5C" d="M0 240V190h24v-16h20v16h20v-30h24v-18h20v18h24v30h20v-14h20v14h16V240zM250 240v-60h22v-14h18v14h14v-34h26v-18h22v18h24v34h14v-14h16v14h14V240z"/></svg>`,
       `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><g fill="#FFD25A" transform="translate(0 -4)"><path d="M344 22l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M380 74l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".8"/><path d="M300 12l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".7"/></g></svg>`,
       `<svg viewBox="0 0 64 64"><g transform="rotate(42 32 32)" fill="#E9EEFF"><path d="M32 0l5 6v34H27V6z"/><rect x="20" y="40" width="24" height="5" rx="2.5" fill="#17317E"/><rect x="29" y="45" width="6" height="12" rx="3" fill="#17317E"/></g><path fill="#17317E" d="M8 46L5 20l15 12 12-18 12 18 15-12-3 26z"/><rect x="8" y="49" width="48" height="8" rx="3" fill="#17317E"/><circle cx="32" cy="38" r="3.5" fill="#FFD25A"/></svg>`
     ]
   },
   {
-    id: "gilded", cls: "gilded", visible: true,
+    id: "gilded", cls: "gilded", visible: true, bg: "#F07A22",
     name: "The Gilded Chamber",
     href: "https://secrethitler.hatethespurs.com",
     players: "5 to 10 players",
