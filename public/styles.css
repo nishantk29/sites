@@ -1,6 +1,6 @@
 @font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:500 900;font-style:normal;font-display:swap}
 
-:root{--bg:#0B0B0D;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r-card:28px;--r-pill:999px;--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease:var(--ease-out);--ease-pop:cubic-bezier(.34,1.56,.64,1);--hh:56px;--top:calc(var(--hh) + env(safe-area-inset-top))}
+:root{--dur-scale:2;--bg:#0B0B0D;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r-card:28px;--r-pill:999px;--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease:var(--ease-out);--ease-pop:cubic-bezier(.34,1.56,.64,1);--hh:56px;--top:calc(var(--hh) + env(safe-area-inset-top))}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 /* the page itself never scrolls or bounces: the game list is the only scroller */
 html{height:100%;background:var(--bg);color:#fff;font-family:"Rubik",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
@@ -28,10 +28,10 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
   list-style:none;padding:6px;border-radius:22px;background:#15151A;border:1px solid #2C2C36;box-shadow:0 18px 40px rgba(0,0,0,.55)}
 .results[hidden],.sscrim[hidden]{display:none;opacity:0;pointer-events:none}
 .results[hidden]{transform:translateY(-6px) scale(.98)}
-.results,.sscrim{transition:opacity .22s var(--ease),transform .22s var(--ease),display .22s allow-discrete;transform-origin:top right}
+.results,.sscrim{transition:opacity calc(.22s * var(--dur-scale)) var(--ease),transform calc(.22s * var(--dur-scale)) var(--ease),display calc(.22s * var(--dur-scale)) allow-discrete;transform-origin:top right}
 .sscrim{transition-property:opacity,display}
 @starting-style{.results{opacity:0;transform:translateY(-6px) scale(.98)}.sscrim{opacity:0}}
-.head.searching .search input{animation:gn-fade .22s var(--ease) both}
+.head.searching .search input{animation:gn-fade calc(.22s * var(--dur-scale)) var(--ease) both}
 .results li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;border-radius:16px;font-size:18px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
 .results li small{color:#8C8C9A;font-size:14px;font-weight:600;white-space:nowrap}
 .results li[aria-selected="true"],.results li:active{background:#26262E}
@@ -70,9 +70,9 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .g-gilded .l2 path:nth-child(n+2){display:none}
 
 /* depth: art drifts against the tilt, the card leans (set from app.js; transform/translate only) */
-.card{transition:transform .7s var(--ease)}
+.card{transition:transform calc(.7s * var(--dur-scale)) var(--ease)}
 .card.tilting,.card.settling{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))}
-.card.tilting{will-change:transform;transition:transform .18s ease-out}
+.card.tilting{will-change:transform;transition:transform calc(.18s * var(--dur-scale)) ease-out}
 .card.press{--sc:.985}
 .layer.l2,.layer.l3,.layer.fx{translate:var(--px,0) var(--py,0)}
 .game{overflow:clip}
@@ -83,8 +83,8 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .g-mafia .knife{position:absolute;inset:0;opacity:0;transform:translate3d(17.5%,-46%,0) rotate(14deg);transform-origin:88% 23%;will-change:transform,opacity;backface-visibility:hidden}
 .g-mafia .slash{position:absolute;left:59%;top:57.5%;width:25.7%;aspect-ratio:103/3;margin-top:-.4%;border-radius:9px;background:#FFF4E6;opacity:0;transform-origin:0 50%;rotate:-26.565deg;scale:0 1;will-change:scale,opacity}
 .g-mafia.struck .knife{opacity:1;transform:none}
-.games.ready .g-mafia.strike .knife{animation:knife-in .56s linear .45s both}
-.games.ready .g-mafia.strike .slash{animation:slash .45s cubic-bezier(.2,.8,.2,1) .85s both}
+.games.ready .g-mafia.strike .knife{animation:knife-in calc(.56s * var(--dur-scale)) linear calc(.45s * var(--dur-scale)) both}
+.games.ready .g-mafia.strike .slash{animation:slash calc(.45s * var(--dur-scale)) cubic-bezier(.2,.8,.2,1) calc(.85s * var(--dur-scale)) both}
 @keyframes knife-in{
  0%{opacity:0;transform:translate3d(17.5%,-46%,0) rotate(14deg);animation-timing-function:cubic-bezier(.2,.8,.2,1)}
  18%{opacity:1}
@@ -94,27 +94,27 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 @keyframes slash{0%{opacity:.95;scale:0 1}55%{opacity:.9;scale:1 1}100%{opacity:0;scale:1 1}}
 /* Gilded Chamber: the sun rays spiral in on first reveal */
 .g-gilded:not(.seen) .l1 svg{opacity:0}
-.games.ready .g-gilded.seen .l1 svg{transform-origin:50% 125%;animation:spiral 1.6s var(--ease) both}
+.games.ready .g-gilded.seen .l1 svg{transform-origin:50% 125%;animation:spiral calc(1.6s * var(--dur-scale)) var(--ease) both}
 @keyframes spiral{from{opacity:0;transform:scaleX(-1) rotate(120deg) scale(.3)}to{opacity:1;transform:scaleX(-1)}}
-/* Quest Night: a pennant on the tower ripples every 5s while its card is in view (its own layer, transform only, pivoting at the pole) */
+/* Quest Night: a pennant on the tower ripples every 5s (period fixed; ripple slice is 2x longer, 2%-94% of the loop) while its card is in view (its own layer, transform only, pivoting at the pole) */
 .g-quest .flag{position:absolute;left:25.15%;top:40.8%;width:10%;aspect-ratio:40/28;transform-origin:0 50%;will-change:transform;backface-visibility:hidden}
-.g-quest.on .flag{animation:flutter 5s linear 1s infinite}
+.g-quest.on .flag{animation:flutter 5s linear calc(1s * var(--dur-scale)) infinite}
 @keyframes flutter{
- 0%,12%{transform:none;animation-timing-function:ease-out}
- 17%{transform:skewY(-15deg) scaleX(.78)}
- 25%{transform:skewY(11deg) scaleX(1.1)}
- 33%{transform:skewY(-8deg) scaleX(.88)}
- 41%{transform:skewY(5deg) scaleX(1.04)}
- 49%{transform:skewY(-2deg) scaleX(.98)}
- 58%,100%{transform:none}}
+ 0%,2%{transform:none;animation-timing-function:ease-out}
+ 12%{transform:skewY(-15deg) scaleX(.78)}
+ 28%{transform:skewY(11deg) scaleX(1.1)}
+ 44%{transform:skewY(-8deg) scaleX(.88)}
+ 60%{transform:skewY(5deg) scaleX(1.04)}
+ 76%{transform:skewY(-2deg) scaleX(.98)}
+ 94%,100%{transform:none}}
 
 /* page in/out: the hub rises in; leaving a game eases the sheet away */
-.home{animation:home-in .7s var(--ease) both}
+.home{animation:home-in calc(.7s * var(--dur-scale)) var(--ease) both}
 @keyframes home-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .leaving .sheet,.leaving .scrim{pointer-events:none}
-.leaving .sheet{scale:.96;opacity:0;transition:scale .26s var(--ease),opacity .26s var(--ease)}
+.leaving .sheet{scale:.96;opacity:0;transition:scale calc(.26s * var(--dur-scale)) var(--ease),opacity calc(.26s * var(--dur-scale)) var(--ease)}
 /* first reveal only: each card's content floats up into place the first time the card settles; afterwards it simply stays put */
-.games.ready .game :is(.badge,.name,.tag,.num,.cta){transition:opacity .5s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.games.ready .game :is(.badge,.name,.tag,.num,.cta){transition:opacity calc(.5s * var(--dur-scale)) var(--ease),transform calc(.7s * var(--dur-scale)) var(--ease);transition-delay:calc(var(--i,0)*70ms*var(--dur-scale))}
 .games.ready .game:not(.seen) :is(.badge,.name,.tag,.num,.cta){opacity:0;transform:translateY(30px)}
 .games.ready .game:not(.seen) .name{transform:translateY(46px)}
 .games.ready .game.seen :is(.badge,.name,.tag,.num,.cta){opacity:1;transform:none}
@@ -133,7 +133,7 @@ a.card:active .cta{opacity:.7}
 .rail{position:absolute;right:max(6px,env(safe-area-inset-right));top:calc(50% + var(--top)/2);transform:translateY(-50%);z-index:4;display:flex;flex-direction:column}
 .rail::before{content:"";position:absolute;top:6px;bottom:6px;left:13px;width:18px;border-radius:9px;background:rgba(11,11,13,.62);pointer-events:none}
 .rail button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
-.rail button span{display:block;width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.55);transition:height .25s var(--ease),background-color .25s var(--ease)}
+.rail button span{display:block;width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.55);transition:height calc(.25s * var(--dur-scale)) var(--ease),background-color calc(.25s * var(--dur-scale)) var(--ease)}
 .rail button[aria-current="true"] span{height:22px;background:#fff}
 .rail button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:12px}
 
@@ -167,7 +167,7 @@ a.card:active .cta{opacity:.7}
 .sheet-about{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;margin-top:24px;font-size:18px;line-height:1.5;font-weight:500;max-width:60ch}
 .go{flex:none;display:flex;align-items:center;justify-content:center;margin-top:24px;min-height:76px;border-radius:99px;
   background:var(--goBg);color:var(--goInk);font-size:34px;font-weight:900;letter-spacing:.01em;text-decoration:none;
-  box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .35s var(--ease-pop)}
+  box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform calc(.35s * var(--dur-scale)) var(--ease-pop)}
 .go:active{transform:translateY(5px) scale(.98);box-shadow:0 3px 0 rgba(0,0,0,.28)}
 .go:focus-visible{outline:4px solid #fff;outline-offset:4px}
 
@@ -180,12 +180,12 @@ a.card:active .cta{opacity:.7}
 /* view transitions: badge morphs between card and sheet; the sheet slides; root stays put */
 @supports (view-transition-name:none){
   .sheet{view-transition-name:gsheet}
-  ::view-transition-group(gbadge){animation-duration:.36s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-group(gbadge){animation-duration:calc(.36s * var(--dur-scale));animation-timing-function:cubic-bezier(.2,.8,.2,1)}
   ::view-transition-old(gbadge),::view-transition-new(gbadge){height:100%;object-fit:contain}
   ::view-transition-old(gsheet),::view-transition-new(gsheet){animation:none;mix-blend-mode:normal}
-  ::view-transition-new(gsheet):only-child{animation:gn-up .36s cubic-bezier(.2,.8,.2,1) both}
-  ::view-transition-old(gsheet):only-child{animation:gn-down .3s ease-in both}
-  ::view-transition-group(root){animation-duration:.3s}
+  ::view-transition-new(gsheet):only-child{animation:gn-up calc(.36s * var(--dur-scale)) cubic-bezier(.2,.8,.2,1) both}
+  ::view-transition-old(gsheet):only-child{animation:gn-down calc(.3s * var(--dur-scale)) ease-in both}
+  ::view-transition-group(root){animation-duration:calc(.3s * var(--dur-scale))}
 }
 @keyframes gn-up{from{transform:translateY(100%)}to{transform:none}}
 @keyframes gn-down{from{transform:none}to{transform:translateY(100%)}}

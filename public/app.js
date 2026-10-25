@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  const dur = (ms) => ms * (parseFloat(getComputedStyle(root).getPropertyValue('--dur-scale')) || 1);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const low = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
   // flat = reduced motion only; low-end only drops the sheet's backdrop blur
@@ -330,7 +331,7 @@
         if (!raf) raf = requestAnimationFrame(apply);
       };
       let settleT = 0;
-      const rest = () => { nx = ny = 0; el.classList.remove('tilting'); el.classList.add('settling'); clearTimeout(settleT); settleT = setTimeout(() => el.classList.remove('settling'), 750); if (!raf) raf = requestAnimationFrame(apply); };
+      const rest = () => { nx = ny = 0; el.classList.remove('tilting'); el.classList.add('settling'); clearTimeout(settleT); settleT = setTimeout(() => el.classList.remove('settling'), dur(750)); if (!raf) raf = requestAnimationFrame(apply); };
       el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(settleT); el.classList.remove('settling'); el.classList.add('tilting'); } });
       el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') aim(e); });
       el.addEventListener('pointerleave', rest);
@@ -384,8 +385,8 @@
     document.body.classList.add('leaving');
     const k = 112 / r.height, w = r.width * k;
     const tx = innerWidth / 2 - w / 2 - r.left, ty = innerHeight * 0.45 - 56 - r.top;
-    const T = 420;
-    hand.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: EASE, fill: 'forwards' });
+    const T = dur(430);
+    hand.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur(300), easing: EASE, fill: 'forwards' });
     logo.animate([{ transform: 'translate3d(0,0,0) scale(1)' }, { transform: 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + k + ')' }], { duration: T, easing: EASE, fill: 'forwards' });
     setTimeout(() => { location.href = href; }, T + 10);
   });

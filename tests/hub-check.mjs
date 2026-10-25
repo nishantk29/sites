@@ -227,6 +227,36 @@ try {
   check(/skipWaiting\(\)/.test(sw) && /clients\.claim\(\)/.test(sw), 'sw.js calls skipWaiting + clients.claim');
   check(/controllerchange[\s\S]*location\.reload/.test(idx), 'index.html reloads once on controllerchange');
   check(/updated[\s\S]*navigate\(c\.url\)/.test(sw), 'sw.js reloads already-open pages on update');
+
+  // --dur-scale: every transition/animation duration + delay must be scaled
+  {
+    const rd = (f) => fs.readFileSync(f, 'utf8');
+    const T = /(?<![\w.\-])\d*\.?\d+m?s\b/g;
+    const unscaled = (src, name) => {
+      const bad = [];
+      let inReduce = false;
+      src.split('\n').forEach((ln, i) => {
+        if (/@media\s*\(prefers-reduced-motion/.test(ln)) inReduce = true;
+        const skip = inReduce || /^\s*html\.flat\b/.test(ln) || /\/\/ ?(dur-ok)/.test(ln) || /flutter 5s/.test(ln);
+        if (inReduce && /^\}/.test(ln)) inReduce = false;
+        if (skip || !/(transition|animation)/.test(ln)) return;
+        const rest = ln.replace(/calc\((?:[^()]|\([^()]*\))*var\(--dur-scale(,\s*1)?\)\)/g, '').replace(/cubic-bezier\([^)]*\)/g, '');
+        const m = rest.replace(/\b0m?s\b/g, '').match(T);
+        if (m) bad.push(`${name}:${i + 1} ${m.join(',')}`);
+      });
+      return bad;
+    };
+    const idx2 = rd('public/index.html');
+    const styles = [...idx2.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((x) => x[1]).join('\n');
+    const bad = [...unscaled(rd('public/styles.css'), 'styles.css'), ...unscaled(styles, 'index.html')];
+    for (const f of ['games.js', 'pwa-install.js']) {
+      for (const [i, ln] of rd('public/' + f).split('\n').entries()) {
+        if (/(transition|animation)[^;'"`]*(?<![\w.\-])\d*\.?\d+m?s\b/.test(ln.replace(/calc\((?:[^()]|\([^()]*\))*var\(--dur-scale(,\s*1)?\)\)/g, '').replace(/\b0m?s\b/g, ''))) bad.push(`${f}:${i + 1}`);
+      }
+    }
+    check(bad.length === 0, 'no unscaled transition/animation durations or delays' + (bad.length ? ' ' + bad.join(' | ') : ''));
+    check(/:root\{--dur-scale:2[;}]/.test(rd('public/styles.css')), ':root --dur-scale is 2');
+  }
 } finally {
   await browser.close();
   srv.kill();
