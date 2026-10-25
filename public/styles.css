@@ -153,3 +153,23 @@ html.flat .go,html.flat .rail button span{transition:none}
 html.flat .results,html.flat .sscrim{transition:none}
 html.flat .games.ready .game :is(.badge,.name,.tag,.num,.cta){opacity:1!important;transform:none!important;transition:none!important}
 html.flat .head.searching .search input{animation:none}
+
+/* desktop / large screens: the hub fills the window; phones (<900px wide) are untouched */
+@media (min-width:900px){
+  .home{max-width:none}
+  .head{padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right))}
+  .head h1{font-size:30px}
+  .game{padding:4px 28px 28px 28px}
+  .card{--r:40px;padding:56px 120px 56px 72px;gap:16px}
+  .layer.l2,.layer.l3{left:auto;right:8%;top:8%;height:72%;width:auto;aspect-ratio:400/240}
+  .badge{top:48px;left:72px;width:120px;height:120px;border-radius:36px}
+  .badge svg{width:96px;height:96px}
+  .name{font-size:clamp(72px,8vw,128px)}
+  .tag{font-size:clamp(24px,2vw,32px);max-width:30ch}
+  .num b{font-size:clamp(120px,13vw,200px)}
+  .num i{font-size:28px}
+  .cta{padding:18px 28px;font-size:20px}
+  .rail{right:max(24px,env(safe-area-inset-right))}
+  .sheet{max-width:720px}
+  .g-soon .name{font-size:clamp(56px,6vw,96px)}
+}
