@@ -24,6 +24,7 @@
       <a class="card" href="${esc(g.href)}" data-name="${esc(g.name)}" data-players="${esc(g.players)}" data-tag="${esc(g.tag)}" data-about="${esc(g.about)}">
         <span class="layer base"></span>
         ${layerCls.map((c, i) => `<span class="${c}" aria-hidden="true">${g.art[i]}</span>`).join('')}
+        ${g.fx ? `<span class="layer fx" aria-hidden="true">${g.fx}</span>` : ''}
         <span class="badge" aria-hidden="true">${g.art[3]}</span>
         <span class="name">${esc(g.name)}</span>
         <span class="tag">${esc(g.tag)}</span>
@@ -36,7 +37,7 @@
         <span class="layer base"></span>
         <span class="badge" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="14" y="28" width="36" height="26" rx="6" fill="currentColor"/><path d="M22 28v-8a10 10 0 0120 0v8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="39" r="4" fill="#1A1A20"/><rect x="30" y="41" width="4" height="8" rx="2" fill="#1A1A20"/></svg></span>
         <span class="name">New Games Coming Soon</span>
-        <span class="tag">A new game unlocks every day.</span>
+        <span class="tag">A new game unlocks every month.</span>
       </div>
     </li>`;
   games.innerHTML = list.map(cardHtml).join('') + (hasHidden ? soonHtml : '');
@@ -72,7 +73,7 @@
     if (i === onIdx || (pending >= 0 && i !== pending)) return;
     if (onIdx >= 0) items[onIdx].classList.remove('on');
     onIdx = i;
-    items[i].classList.add('on');
+    items[i].classList.add('on', 'seen');
   };
   const hasScrollEnd = 'onscrollend' in window;
   const queueSync = () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
@@ -81,8 +82,9 @@
     if (!hasScrollEnd) { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); }
   }, { passive: true });
   if (hasScrollEnd) games.addEventListener('scrollend', settle);
-  settle();
   games.classList.add('ready');
+  void games.offsetHeight; // commit the resting state first, so the first card's reveal animates too
+  settle();
   const goTo = (i, smooth) => {
     pending = i; clearTimeout(pendingTimer);
     pendingTimer = setTimeout(() => { pending = -1; queueSync(); settle(); }, 1200);
@@ -303,6 +305,39 @@
   };
   sheet.addEventListener('pointerup', endDrag);
   sheet.addEventListener('pointercancel', endDrag);
+
+  // ---- tilt: cards lean toward the pointer (mouse), or give a gentle ~3deg press tilt on touch; art layers drift a little deeper ----
+  if (!flat) {
+    const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const MAX = fine ? 5 : 3;
+    cards.forEach((el) => {
+      let raf = 0, nx = 0, ny = 0;
+      const apply = () => { raf = 0; el.style.setProperty('--rx', (-ny * MAX).toFixed(2) + 'deg'); el.style.setProperty('--ry', (nx * MAX).toFixed(2) + 'deg'); el.style.setProperty('--px', (nx * 10).toFixed(1) + 'px'); el.style.setProperty('--py', (ny * 6).toFixed(1) + 'px'); };
+      const aim = (e) => {
+        const r = el.getBoundingClientRect();
+        nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2));
+        ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - .5) * 2));
+        if (!raf) raf = requestAnimationFrame(apply);
+      };
+      let settleT = 0;
+      const rest = () => { nx = ny = 0; el.classList.remove('tilting'); el.classList.add('settling'); clearTimeout(settleT); settleT = setTimeout(() => el.classList.remove('settling'), 750); if (!raf) raf = requestAnimationFrame(apply); };
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(settleT); el.classList.remove('settling'); el.classList.add('tilting'); } });
+      el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') aim(e); });
+      el.addEventListener('pointerleave', rest);
+      el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { clearTimeout(settleT); el.classList.remove('settling'); el.classList.add('tilting', 'press'); aim(e); } });
+      ['pointerup', 'pointercancel'].forEach((t) => el.addEventListener(t, (e) => { if (e.pointerType === 'mouse') return; el.classList.remove('press'); rest(); }));
+    });
+  }
+
+  // ---- leaving for a game: the sheet eases out (transform/opacity only) before the page changes ----
+  go.addEventListener('click', (e) => {
+    if (flat || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const href = go.href;
+    document.body.classList.add('leaving');
+    setTimeout(() => { location.href = href; }, 260);
+  });
+  addEventListener('pageshow', () => document.body.classList.remove('leaving'));
 
   // restore a popped card when the page returns from a game (bfcache)
   addEventListener('pageshow', (e) => {

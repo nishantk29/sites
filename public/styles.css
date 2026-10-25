@@ -10,7 +10,8 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .home{position:relative;width:100%;max-width:560px;margin:0 auto;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
 .head{position:relative;z-index:6;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
   height:var(--top);padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-.head h1{font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.head h1{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.mark{flex:none;width:30px;height:30px}
 
 /* search: a compact pill that expands into an input; results overlay sits below the header */
 .search{display:flex;align-items:center;height:44px;min-width:56px;border-radius:99px;background:#1A1A20;border:1px solid #2C2C36}
@@ -54,7 +55,7 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .layer.base{background:var(--c)}
 .layer svg{display:block;width:100%;height:100%}
 /* art band: the landscape scene sits whole in the upper middle of the tall card */
-.layer.l2,.layer.l3{inset:auto 0 auto 0;top:14%;height:auto;aspect-ratio:400/240;border-radius:0;clip-path:none}
+.layer.l2,.layer.l3,.layer.fx{inset:auto 0 auto 0;top:14%;height:auto;aspect-ratio:400/240;border-radius:0;clip-path:none}
 .badge,.name,.tag,.num,.cta{position:relative}
 .badge{position:absolute;top:24px;left:24px;width:84px;height:84px;border-radius:26px;background:var(--b);display:grid;place-items:center}
 .badge svg{width:68px;height:68px}
@@ -66,10 +67,44 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .cta{align-self:flex-start;margin-top:10px;padding:13px 18px;border-radius:99px;background:rgba(0,0,0,.24);font-weight:700;font-size:16px;line-height:1}
 .g-gilded .cta{background:rgba(42,6,6,.14)}
 .g-gilded .l1 svg{transform:scaleX(-1)}
-/* active card: content rises in once when the card settles; the card shell itself never moves */
-/* inactive cards rest slightly dimmed and lowered; the settled card eases up (a transition, so nothing ever blinks) */
-.games.ready .game :is(.badge,.name,.tag,.num,.cta){opacity:.55;transform:translateY(10px);transition:opacity .3s var(--ease),transform .3s var(--ease);transition-delay:calc(var(--i,0)*40ms)}
-.games.ready .game.on :is(.badge,.name,.tag,.num,.cta){opacity:1;transform:none}
+.g-gilded .l2 path:nth-child(n+2){display:none}
+
+/* depth: art drifts against the tilt, the card leans (set from app.js; transform/translate only) */
+.card{transition:transform .7s var(--ease)}
+.card.tilting,.card.settling{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))}
+.card.tilting{will-change:transform;transition:transform .18s ease-out}
+.card.press{--sc:.985}
+.layer.l2,.layer.l3,.layer.fx{translate:var(--px,0) var(--py,0)}
+.game{overflow:clip}
+.layer.l1{overflow:hidden}
+.layer.l1 svg{translate:calc(var(--px,0px)*-.4) calc(var(--py,0px)*-.4);scale:1.08}
+
+/* Mafia: the knife strikes in the first time the card shows */
+.g-mafia .knife{transform-box:fill-box;opacity:0;transform:translate(70px,-110px) rotate(14deg)}
+.g-mafia .slash path{transform-box:fill-box;transform-origin:0 50%;opacity:0;transform:scaleX(0)}
+.games.ready .g-mafia.seen .knife{animation:knife-in .5s cubic-bezier(.5,0,.9,.4) .45s both}
+.games.ready .g-mafia.seen .slash path{animation:slash .45s var(--ease) .8s both}
+@keyframes knife-in{0%{opacity:0;transform:translate(70px,-110px) rotate(14deg)}25%{opacity:1}78%{opacity:1;transform:translate(-3px,3px) rotate(-1deg)}100%{opacity:1;transform:none}}
+@keyframes slash{0%{opacity:.95;transform:scaleX(0)}55%{opacity:.9;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+/* Gilded Chamber: the sun rays spiral in on first reveal */
+.g-gilded:not(.seen) .l1 svg{opacity:0}
+.games.ready .g-gilded.seen .l1 svg{transform-origin:50% 125%;animation:spiral 1.6s var(--ease) both}
+@keyframes spiral{from{opacity:0;transform:scaleX(-1) rotate(120deg) scale(.3)}to{opacity:1;transform:scaleX(-1)}}
+/* Quest Night: the castle flag flutters every few seconds while its card is in view */
+.g-quest .flag{transform-box:fill-box;transform-origin:0 50%}
+.g-quest.on .flag{animation:flutter 5.5s ease-in-out 1.2s infinite}
+@keyframes flutter{0%,72%,100%{transform:none}78%{transform:skewY(-12deg) scaleX(.82)}84%{transform:skewY(9deg) scaleX(1.08)}90%{transform:skewY(-6deg) scaleX(.93)}95%{transform:skewY(3deg)}}
+
+/* page in/out: the hub rises in; leaving a game eases the sheet away */
+.home{animation:home-in .7s var(--ease) both}
+@keyframes home-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.leaving .sheet,.leaving .scrim{pointer-events:none}
+.leaving .sheet{scale:.96;opacity:0;transition:scale .26s var(--ease),opacity .26s var(--ease)}
+/* first reveal only: each card's content floats up into place the first time the card settles; afterwards it simply stays put */
+.games.ready .game :is(.badge,.name,.tag,.num,.cta){transition:opacity .5s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.games.ready .game:not(.seen) :is(.badge,.name,.tag,.num,.cta){opacity:0;transform:translateY(30px)}
+.games.ready .game:not(.seen) .name{transform:translateY(46px)}
+.games.ready .game.seen :is(.badge,.name,.tag,.num,.cta){opacity:1;transform:none}
 .game .name{--i:1}.game .tag{--i:2}.game .num{--i:3}.game .cta{--i:4}
 @keyframes gn-fade{from{opacity:0}to{opacity:1}}
 /* press feedback: tiny, on the button chip only, never moves anything */
@@ -147,12 +182,22 @@ a.card:active .cta{opacity:.7}
   .go,.rail button span,.results,.sscrim{transition:none}
   .games.ready .game :is(.badge,.name,.tag,.num,.cta){opacity:1!important;transform:none!important;transition:none!important}
   .head.searching .search input{animation:none}
+  .home,.games.ready .g-mafia.seen .knife,.games.ready .g-mafia.seen .slash path,.games.ready .g-gilded.seen .l1 svg,.g-quest.on .flag{animation:none}
+  .g-mafia .knife{opacity:1;transform:none}
+  .g-gilded:not(.seen) .l1 svg{opacity:1}
+  .card{transform:none!important;transition:none}
+  .layer.l2,.layer.l3,.layer.fx,.layer.l1 svg{translate:none;scale:none}
 }
 html.flat .sheet{will-change:auto}
 html.flat .go,html.flat .rail button span{transition:none}
 html.flat .results,html.flat .sscrim{transition:none}
 html.flat .games.ready .game :is(.badge,.name,.tag,.num,.cta){opacity:1!important;transform:none!important;transition:none!important}
 html.flat .head.searching .search input{animation:none}
+html.flat .home,html.flat .g-mafia .knife,html.flat .g-mafia .slash path,html.flat .g-gilded .l1 svg,html.flat .g-quest .flag{animation:none!important}
+html.flat .g-mafia .knife{opacity:1;transform:none}
+html.flat .g-gilded .l1 svg{opacity:1}
+html.flat .card{transform:none!important;transition:none}
+html.flat .layer.l2,html.flat .layer.l3,html.flat .layer.fx,html.flat .layer.l1 svg{translate:none;scale:none}
 
 /* desktop / large screens: the hub fills the window; phones (<900px wide) are untouched */
 @media (min-width:900px){
@@ -161,10 +206,11 @@ html.flat .head.searching .search input{animation:none}
   .head h1{font-size:30px}
   .game{padding:4px 28px 28px 28px}
   .card{--r:40px;padding:56px 120px 56px 72px;gap:16px}
-  .layer.l2,.layer.l3{left:auto;right:8%;top:8%;height:72%;width:auto;aspect-ratio:400/240}
+  .layer.l2,.layer.l3,.layer.fx{left:auto;right:3%;top:9%;height:auto;width:42%;aspect-ratio:400/240}
+  .game .name,.game .tag{max-width:54%}
   .badge{top:48px;left:72px;width:120px;height:120px;border-radius:36px}
   .badge svg{width:96px;height:96px}
-  .name{font-size:clamp(72px,8vw,128px)}
+  .name{font-size:clamp(64px,7vw,112px)}
   .tag{font-size:clamp(24px,2vw,32px);max-width:30ch}
   .num b{font-size:clamp(120px,13vw,200px)}
   .num i{font-size:28px}

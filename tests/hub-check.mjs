@@ -39,8 +39,8 @@ try {
   // no scroll-driven effects, no IO fallback, flat cards
   const css = (await import('fs')).readFileSync('public/styles.css', 'utf8');
   const js = (await import('fs')).readFileSync('public/app.js', 'utf8');
-  check(!/animation-timeline|view-timeline|preserve-3d|translateZ|perspective\(/.test(css), 'styles.css: no animation-timeline / 3D');
-  check(!/classList\.add\('io'\)|new IntersectionObserver|deviceorientation/.test(js), 'app.js: no IO fallback / tilt / deviceorientation');
+  check(!/animation-timeline|view-timeline|preserve-3d|translateZ/.test(css), 'styles.css: no animation-timeline / preserve-3d (tilt uses perspective() only while a card is hovered or pressed)');
+  check(!/classList\.add\('io'\)|new IntersectionObserver|deviceorientation/.test(js), 'app.js: no IO fallback / deviceorientation');
   const flat = await page.evaluate(() => ({
     io: document.documentElement.classList.contains('io'),
     tf: [...document.querySelectorAll('.card, .layer, .game.on .name, .game.on .badge')].map((e) => getComputedStyle(e).transform).filter((t) => t !== 'none' && !/matrix\(-1, 0, 0, 1/.test(t)),
@@ -97,7 +97,7 @@ try {
     const g = document.getElementById('games'), li = g.children[1], out = [];
     window.__on = []; window.__mo = new MutationObserver((ms) => ms.forEach((m) => { const e = m.target; if (e.classList.contains('on') && !(m.oldValue || '').split(' ').includes('on')) window.__on.push([...g.children].indexOf(e)); }));
     window.__mo.observe(g, { attributes: true, attributeFilter: ['class'], subtree: true, attributeOldValue: true });
-    const shell = () => [...g.querySelectorAll('.game,.card')].map((e) => { const c = getComputedStyle(e); return [c.transform, c.opacity]; });
+    const shell = () => [...g.querySelectorAll('.game,.card:not(.tilting):not(.settling)')].map((e) => { const c = getComputedStyle(e); return [c.transform, c.opacity]; });
     const body = (e) => Math.min(...[...e.querySelectorAll('.badge,.name,.tag,.num,.cta')].map((x) => +getComputedStyle(x).opacity));
     g.scrollTo({ top: li.offsetTop, behavior: 'smooth' });
     let still = 0, prev = -1;
