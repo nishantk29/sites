@@ -33,17 +33,28 @@
         <span class="cta" aria-hidden="true">Tap to play</span>
       </a>
     </li>`;
+  // coming-soon: the same card frame and text block as a game, in its own art (a closed box with a question mark); not a link
+  const soonArt = [
+    '<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="70" r="160" fill="#8C8C9A" opacity=".1"/><path d="M-20 60L120-20H170L-20 150Z M-20 190L230-20H280L-20 240Z" fill="#000" opacity=".25"/></svg>',
+    '<svg viewBox="0 0 400 240" preserveAspectRatio="xMaxYMax meet"><g transform="translate(-30 -20)"><rect x="240" y="96" width="150" height="128" rx="14" fill="#000" opacity=".32"/><rect x="228" y="80" width="174" height="34" rx="12" fill="#000" opacity=".4"/><path d="M296 150c0-14 10-22 22-22s22 8 22 20c0 18-22 18-22 34" fill="none" stroke="#8C8C9A" stroke-width="8" stroke-linecap="round" opacity=".7"/><circle cx="318" cy="196" r="5" fill="#8C8C9A" opacity=".7"/></g></svg>',
+    '<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><g fill="#8C8C9A" opacity=".7" transform="translate(0 -4)"><path d="M338 26l12 16-12 16-12-16z"/><path d="M372 62l8 11-8 11-8-11z" opacity=".8"/><path d="M296 18l6 8-6 8-6-8z" opacity=".7"/></g></svg>',
+  ];
   const soonHtml = `<li class="game g-soon">
       <div class="card soon" aria-disabled="true">
         <span class="layer base"></span>
+        ${layerCls.map((c, i) => `<span class="${c}" aria-hidden="true">${soonArt[i]}</span>`).join('')}
         <span class="badge" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="14" y="28" width="36" height="26" rx="6" fill="currentColor"/><path d="M22 28v-8a10 10 0 0120 0v8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="39" r="4" fill="#1A1A20"/><rect x="30" y="41" width="4" height="8" rx="2" fill="#1A1A20"/></svg></span>
-        <span class="name">New Games Coming Soon</span>
+        <span class="name">New games coming soon</span>
         <span class="tag">A new game unlocks every month.</span>
+        <span class="num" aria-hidden="true"><b>?</b><i>players</i></span>
+        <span class="cta" aria-hidden="true">Coming soon</span>
       </div>
     </li>`;
-  games.innerHTML = list.map(cardHtml).join('') + (hasHidden ? soonHtml : '');
+  // the footer is the last snap stop below the shelf; it is not a game, so it stays out of the rail and the search
+  const footHtml = `<li class="foot" role="none">${window.gnFooter ? window.gnFooter(list) : ''}</li>`;
+  games.innerHTML = list.map(cardHtml).join('') + (hasHidden ? soonHtml : '') + footHtml;
   const cards = [...games.querySelectorAll('a.card')];
-  const items = [...games.children];
+  const items = [...games.querySelectorAll(':scope > .game')];
   const label = (li) => (li.querySelector('.name') || {}).textContent || 'Game';
 
   // ---- progress rail: active index comes from the scroller itself (scroll event + rAF), never from IO ----
@@ -57,7 +68,7 @@
     dots.forEach((d, j) => { if (j === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
   };
   const readIndex = () => {
-    const h = games.clientHeight || 1;
+    const h = games.clientHeight || 1; // the footer below the last card is shorter than a card, so it rounds to the last game
     return Math.max(0, Math.min(items.length - 1, Math.round(games.scrollTop / h)));
   };
   const sync = () => {
@@ -222,6 +233,7 @@
     go.href = card.getAttribute('href');
     go.setAttribute('aria-label', 'Play ' + card.dataset.name);
     sheet.hidden = false; scrim.hidden = false;
+    root.dataset.pwaQuiet = '1'; // the install banner waits: Play is the one gold button
     home.inert = true; document.body.classList.add('open');
     H = sheet.offsetHeight + 40;
     frames.add(sheetFrame);
@@ -253,6 +265,7 @@
     springs.delete(sy); frames.delete(sheetFrame);
     sheet.hidden = true; scrim.hidden = true;
     home.inert = false; document.body.classList.remove('open');
+    delete root.dataset.pwaQuiet;
     isOpen = false; closing = false;
     if (opener) opener.focus({ preventScroll: true });
   }

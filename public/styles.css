@@ -1,24 +1,28 @@
-@font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:500 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 
-:root{--dur-scale:2;--bg:#0B0B0D;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r-card:28px;--r-pill:999px;--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease:var(--ease-out);--ease-pop:cubic-bezier(.34,1.56,.64,1);--hh:56px;--top:calc(var(--hh) + env(safe-area-inset-top))}
+/* family.css is linked first; these are the hub's per-site values. Gold is the one accent: only the Play button (and the install banner's primary) is filled with it. */
+:root{--dur-scale:2;--f-accent:#F2C14E;--f-on-accent:#2A0508;--f-display-font:"Rubik",system-ui,sans-serif;--f-bg:#0B0B0D;--f-ink:#fff;--bg:var(--f-bg);--r-pill:var(--f-r-pill);--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease:var(--ease-out);--ease-pop:cubic-bezier(.34,1.56,.64,1);--hh:var(--f-header-h);--top:calc(var(--hh) + env(safe-area-inset-top))}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 /* the page itself never scrolls or bounces: the game list is the only scroller */
-html{height:100%;background:var(--bg);color:#fff;font-family:"Rubik",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+/* every control inherits Rubik: the browser default for buttons/inputs is the system font (Arial on many devices) */
+button,input,select,textarea,summary{font-family:inherit}
+html{height:100%;background:var(--bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
 body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none;-webkit-touch-callout:none}
 
 /* stable height (no dvh: the address bar must never resize the cards and re-snap them) */
 .home{position:relative;width:100%;max-width:560px;margin:0 auto;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.head{position:relative;z-index:6;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  height:var(--top);padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-.head h1{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+/* header: the family .f-header, with the notch inset added on top */
+.head{position:relative;z-index:6;flex:none;justify-content:space-between;gap:var(--f-s3);background:none;
+  height:var(--top);padding:env(safe-area-inset-top) max(var(--f-s4),env(safe-area-inset-right)) 0 max(var(--f-s4),env(safe-area-inset-left))}
+.head h1{display:flex;align-items:center;gap:var(--f-s2);font-family:var(--f-display-font);font-size:var(--f-fs-lg);font-weight:900;letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .mark{flex:none;width:30px;height:30px}
 
 /* search: a compact pill that expands into an input; results overlay sits below the header */
-.search{display:flex;align-items:center;height:44px;min-width:56px;border-radius:99px;background:#1A1A20;border:1px solid #2C2C36}
-.search input{display:none;flex:1 1 auto;min-width:0;height:42px;padding:0 4px 0 16px;border:0;background:none;color:#fff;font:inherit;font-size:16px;font-weight:500;outline:none;border-radius:99px;-webkit-appearance:none;appearance:none}
+.search{display:flex;align-items:center;height:var(--f-tap);min-width:56px;border-radius:var(--f-r-pill);background:#1A1A20;border:1px solid #2C2C36}
+.search input{display:none;flex:1 1 auto;min-width:0;height:42px;padding:0 var(--f-s1) 0 var(--f-s4);border:0;background:none;color:var(--f-ink);font:inherit;font-size:var(--f-fs-md);font-weight:500;outline:none;border-radius:99px;-webkit-appearance:none;appearance:none}
 .search input::placeholder{color:#8C8C9A}
 .search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
-.search button{flex:none;display:grid;place-items:center;width:54px;height:44px;margin:-1px;padding:0;border:0;border-radius:99px;background:none;color:#fff;cursor:pointer}
+.search button{flex:none;display:grid;place-items:center;width:54px;height:var(--f-tap);margin:-1px;padding:0;border:0;border-radius:99px;background:none;color:#fff;cursor:pointer}
 .search button svg{width:22px;height:22px}
 .search button:focus-visible,.search input:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .head.searching h1{display:none}
@@ -32,8 +36,8 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .sscrim{transition-property:opacity,display}
 @starting-style{.results{opacity:0;transform:translateY(-6px) scale(.98)}.sscrim{opacity:0}}
 .head.searching .search input{animation:gn-fade calc(.22s * var(--dur-scale)) var(--ease) both}
-.results li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;border-radius:16px;font-size:18px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
-.results li small{color:#8C8C9A;font-size:14px;font-weight:600;white-space:nowrap}
+.results li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:var(--f-s2) 14px;border-radius:var(--f-r-md);font-size:var(--f-fs-md);font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.results li small{color:#8C8C9A;font-size:var(--f-fs-xs);font-weight:600;white-space:nowrap}
 .results li[aria-selected="true"],.results li:active{background:#26262E}
 .results .none{color:#8C8C9A;font-weight:500;cursor:default}
 .sscrim{position:absolute;inset:0;z-index:5;touch-action:none;background:rgba(0,0,0,.45)}
@@ -139,22 +143,22 @@ a.card:active .cta{opacity:.7}
 
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;z-index:10}
-.sheet{--sc:#7A0A14;--solid:#7A0A14;--ink:#fff;--goBg:#F2C14E;--goInk:#2A0508;
+.sheet{--sc:#7A0A14;--solid:#7A0A14;--ink:#fff;
   position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:92vh;max-height:92svh;display:flex;flex-direction:column;z-index:11;color:var(--ink);
-  padding:6px 22px calc(20px + env(safe-area-inset-bottom));box-shadow:0 120px 0 var(--solid);border-radius:34px 34px 0 0;
+  padding:6px var(--f-s5) calc(var(--f-s4) + var(--f-s2) + env(safe-area-inset-bottom));box-shadow:0 120px 0 var(--solid);border-radius:34px 34px 0 0;
   background:var(--solid);touch-action:none;will-change:transform;outline:none}
 .sheet[hidden],.scrim[hidden]{display:none}
 .sheet>*{position:relative}
 /* no backdrop blur on the sheet: a full-width blurred surface stutters on iOS while it slides */
 .sheet[data-game=mafia]{--sc:rgba(150,12,26,.86);--solid:#8A0C18}
-.sheet[data-game=quest]{--sc:rgba(22,48,130,.86);--solid:#17317E;--goBg:#FFD25A;--goInk:#0E1F5C}
-.sheet[data-game=gilded]{--sc:rgba(186,70,14,.88);--solid:#A8420F;--goBg:#FFE9C7;--goInk:#3A0A0A}
-.sheet[data-game=aces]{--sc:rgba(19,35,91,.88);--solid:#13235B;--goBg:#E8ECF7;--goInk:#0C0C10}
-.sheet[data-game=odd]{--sc:rgba(14,122,75,.88);--solid:#0B6640;--goBg:#F5C542;--goInk:#111114}
+.sheet[data-game=quest]{--sc:rgba(22,48,130,.86);--solid:#17317E}
+.sheet[data-game=gilded]{--sc:rgba(186,70,14,.88);--solid:#A8420F}
+.sheet[data-game=aces]{--sc:rgba(19,35,91,.88);--solid:#13235B}
+.sheet[data-game=odd]{--sc:rgba(14,122,75,.88);--solid:#0B6640}
 .grab{display:block;width:100%;height:34px;padding:0;border:0;background:none;cursor:grab;color:inherit}
 .grab span{display:block;width:54px;height:7px;border-radius:9px;margin:10px auto 0;background:rgba(255,255,255,.7)}
 .grab:focus-visible{outline:4px solid #fff;outline-offset:-4px;border-radius:20px}
-.sheet-head{display:flex;align-items:center;gap:16px;margin-top:8px}
+.sheet-head{display:flex;align-items:center;gap:var(--f-s4);margin-top:var(--f-s2)}
 .sheet .badge{flex:none;position:relative;top:auto;left:auto;width:68px;height:68px;border-radius:22px}
 .sheet .badge svg{width:54px;height:54px}
 .sheet[data-game=mafia] .badge{--b:#F2C14E;--bedge:#B58A22}
@@ -162,20 +166,24 @@ a.card:active .cta{opacity:.7}
 .sheet[data-game=gilded] .badge{--b:#7A1410;--bedge:#4A0A08}
 .sheet[data-game=aces] .badge{--b:#E8ECF7;--bedge:#8C97B8}
 .sheet[data-game=odd] .badge{--b:#F5C542;--bedge:#B58E1E}
-.sheet h2{font-size:clamp(30px,9vw,40px);font-weight:900;line-height:1.02;letter-spacing:-.025em}
-.sheet-players{margin-top:12px;font-size:19px;font-weight:700;line-height:1.2}
-.sheet-about{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;margin-top:24px;font-size:18px;line-height:1.5;font-weight:500;max-width:60ch}
-.go{flex:none;display:flex;align-items:center;justify-content:center;margin-top:24px;min-height:76px;border-radius:99px;
-  background:var(--goBg);color:var(--goInk);font-size:34px;font-weight:900;letter-spacing:.01em;text-decoration:none;
+.sheet h2{font-family:var(--f-display-font);font-size:var(--f-fs-2xl);font-weight:900;line-height:1.02;letter-spacing:-.025em}
+.sheet-players{margin-top:var(--f-s3);font-size:var(--f-fs-md);font-weight:700;line-height:1.2}
+.sheet-about{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;margin-top:var(--f-s5);font-size:var(--f-fs-md);line-height:1.5;font-weight:500;max-width:60ch}
+/* Play: the family primary (the one filled button on this screen), full width. Height, label size/weight, shadow and press are as on main (67e6115). */
+.go{flex:none;width:100%;margin-top:var(--f-s5);min-height:76px;font-size:34px;font-weight:900;letter-spacing:.01em;
   box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform calc(.35s * var(--dur-scale)) var(--ease-pop)}
 .go:active{transform:translateY(5px) scale(.98);box-shadow:0 3px 0 rgba(0,0,0,.28)}
 .go:focus-visible{outline:4px solid #fff;outline-offset:4px}
+/* The Gilded sheet is part of the Gilded look: its Play stays cream exactly as on main (it is that screen's one primary, in place of gold) */
+.sheet[data-game=gilded] .go{background:#FFE9C7;border-color:#FFE9C7;color:#3A0A0A}
 
-/* coming-soon placeholder: same card shell, muted and not interactive */
-.g-soon .card{--c:#17171C;--ink:#8C8C9A;--b:#24242C;cursor:default;pointer-events:none;border:2px dashed #34343E;padding:26px 24px;justify-content:center;align-items:center;text-align:center}
-.g-soon .badge{position:relative;top:auto;left:auto;color:#5A5A68;margin-bottom:12px}
-.g-soon .name{font-size:clamp(32px,10vw,44px);color:#B9B9C6;max-width:12ch}
-.g-soon .tag{font-weight:500;max-width:none}
+/* coming-soon: the same card frame, layers and text block as every game (only colours differ); not interactive */
+.g-soon .card{--c:#17171C;--ink:#D6D6E0;--b:#2A2A33;--num:#8C8C9A;color:var(--ink);cursor:default;pointer-events:none}
+.g-soon .layer.base{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.g-soon .badge{color:#8C8C9A}
+.g-soon .cta{background:rgba(255,255,255,.1)}
+/* the player count is unknown, so the line is hidden; it keeps its space so the text block lines up with every game */
+.g-soon .num{visibility:hidden}
 
 /* view transitions: badge morphs between card and sheet; the sheet slides; root stays put */
 @supports (view-transition-name:none){
@@ -189,6 +197,26 @@ a.card:active .cta{opacity:.7}
 }
 @keyframes gn-up{from{transform:translateY(100%)}to{transform:none}}
 @keyframes gn-down{from{transform:none}to{transform:translateY(100%)}}
+
+/* footer: the last snap stop under the shelf (family .f-footer); sits clear of the rail and, when it shows, the install banner */
+.foot{flex:none;list-style:none;scroll-snap-align:end}
+.foot .f-footer{border-top:0;padding-right:max(var(--f-s4),calc(var(--f-s8) - var(--f-s2) + env(safe-area-inset-right)));padding-bottom:calc(var(--f-s6) + env(safe-area-inset-bottom))}
+html:has(.pwa-bar) .foot .f-footer{padding-bottom:calc(var(--f-s8) + var(--f-s6) + var(--f-s2) + env(safe-area-inset-bottom))}
+.foot-games a{min-height:var(--f-tap);white-space:nowrap;font-weight:500}
+.foot-credits{width:100%}
+.foot-credits summary{display:flex;align-items:center;min-height:var(--f-tap);width:max-content;cursor:pointer;font-weight:500;text-underline-offset:3px}
+.foot-credits summary:focus-visible,.f-footer a:focus-visible{outline:2px solid var(--f-ink);outline-offset:2px;border-radius:var(--f-r-sm)}
+.foot-credits p{margin:0;padding-bottom:var(--f-s2);color:#B9B9C6;font-size:var(--f-fs-xs)}
+
+/* install banner (pwa-install.js injects its own style; these win on specificity): family look, Rubik, one gold primary, a secondary outline */
+:root{--pwa-bg:#17171C;--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
+.pwa-bar{flex-wrap:wrap;border-radius:var(--f-r-md)}
+.pwa-bar span{flex:1 1 12rem}
+.pwa-bar button{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:600;white-space:nowrap;border-radius:var(--f-r-pill)}
+.pwa-bar button.pwa-go{background:var(--f-accent);color:var(--f-on-accent);border:2px solid var(--f-accent)}
+.pwa-bar button.pwa-x{background:transparent;color:var(--f-ink);border:2px solid var(--f-line)}
+/* while a sheet is open its Play button is the one gold button: the banner waits */
+:root[data-pwa-quiet] .pwa-bar{visibility:hidden}
 
 /* reduced motion: the transitions go too */
 @media (prefers-reduced-motion:reduce){
@@ -230,5 +258,4 @@ html.flat .layer.l2,html.flat .layer.l3,html.flat .layer.fx,html.flat .layer.l1 
   .cta{padding:18px 28px;font-size:20px}
   .rail{right:max(24px,env(safe-area-inset-right))}
   .sheet{max-width:720px}
-  .g-soon .name{font-size:clamp(56px,6vw,96px)}
 }

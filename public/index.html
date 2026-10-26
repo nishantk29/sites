@@ -7,6 +7,8 @@
 <meta name="description" content="Pick a game night game: Mafia Night, Quest Night or The Gilded Chamber.">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://gamenight.hatethespurs.com/">
+<style>html{background:#0B0B0D;color-scheme:dark}</style>
+<link rel="stylesheet" href="/family.css">
 <link rel="preload" href="/fonts/rubik-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <!-- pwa:start -->
@@ -25,7 +27,7 @@
 </head>
 <body>
 <main class="home" id="home">
-  <header class="head">
+  <header class="head f-header">
     <h1><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="8" width="13" height="19" rx="3" fill="#A3101D" transform="rotate(-14 9 17)"/><rect x="16.5" y="8" width="13" height="19" rx="3" fill="#17317E" transform="rotate(14 23 17)"/><rect x="9.5" y="5" width="13" height="19" rx="3" fill="#F07A22"/><path d="M16 10l3 4.5-3 4.5-3-4.5z" fill="#7A1410"/></svg>Game Night</h1>
     <div class="search" id="search" role="search">
       <input id="q" type="search" role="combobox" aria-label="Search games" aria-expanded="false" aria-controls="results" aria-autocomplete="list" placeholder="Search games" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
@@ -48,9 +50,10 @@
   </div>
   <p class="sheet-players" id="sheet-players"></p>
   <p class="sheet-about" id="sheet-about"></p>
-  <a class="go" id="go" href="/">Play</a>
+  <a class="go f-btn f-btn--primary" id="go" href="/">Play</a>
 </div>
 <script src="/games.js" defer></script>
+<script src="/footer.js" defer></script>
 <script src="/app.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+/* 404 / error pages: noir, Rubik, one gold primary. family.css is linked before this file. */
+@font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+:root{--dur-scale:2;--f-accent:#F2C14E;--f-on-accent:#2A0508;--f-display-font:"Rubik",system-ui,sans-serif;--f-bg:#0B0B0D;--f-ink:#fff}
+*{box-sizing:border-box;margin:0}
+button,input,select,textarea{font-family:inherit}
+html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(var(--f-s5),env(safe-area-inset-top)) max(var(--f-s4),env(safe-area-inset-right)) max(var(--f-s5),env(safe-area-inset-bottom)) max(var(--f-s4),env(safe-area-inset-left));
+  background:radial-gradient(120% 70% at 50% 0%,#1B1218 0%,var(--f-bg) 62%)}
+.err{width:100%;max-width:26rem;display:grid;gap:var(--f-s4);justify-items:center;text-align:center}
+.err-mark{width:72px;height:72px}
+.err h1{font-family:var(--f-display-font);font-size:var(--f-fs-xl);font-weight:900;line-height:1.1;letter-spacing:-.02em;text-transform:none;text-wrap:balance;hyphens:none;overflow-wrap:normal;word-break:normal}
+.err p{color:#C9C9D6;font-size:var(--f-fs-md);font-weight:500;line-height:1.5;text-wrap:balance;hyphens:none}
+.err-actions{display:grid;gap:var(--f-s3);width:100%;margin-top:var(--f-s3)}
+.err-actions .f-btn{width:100%}
+.err>*{animation:err-rise calc(500ms * var(--dur-scale)) var(--f-ease) both}
+.err>:nth-child(2){animation-delay:calc(60ms * var(--dur-scale))}
+.err>:nth-child(3){animation-delay:calc(120ms * var(--dur-scale))}
+.err>:nth-child(4){animation-delay:calc(180ms * var(--dur-scale))}
+@keyframes err-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.err>*{animation:none}}

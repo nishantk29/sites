@@ -27,7 +27,7 @@ try {
     soonLink: !!document.querySelector('.card.soon a, a.soon'),
     html: document.documentElement.outerHTML,
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    last: document.querySelector('.games').lastElementChild.classList.contains('g-soon'),
+    last: [...document.querySelectorAll('.games > .game')].pop().classList.contains('g-soon'),
   }));
   const hiddenRe = /odd ?card|black ?aces|oddcard|blackaces|storyteller|werewolf|the resistance/i;
   check(n.games === 3, `3 game cards (got ${n.games})`);
@@ -58,7 +58,7 @@ try {
   // vertical one-card feed
   const f = await page.evaluate(() => {
     const g = document.getElementById('games'), cs = getComputedStyle(g);
-    const lis = [...g.children];
+    const lis = [...g.querySelectorAll(':scope > .game')];
     return {
       snap: cs.scrollSnapType, oy: cs.overflowY, ox: cs.overflowX, ob: cs.overscrollBehaviorY, H: g.clientHeight, vh: innerHeight,
       sw: g.scrollWidth - g.clientWidth,
@@ -73,9 +73,9 @@ try {
   check(f.sw <= 0 && f.ox === 'hidden', `feed never scrolls sideways (${f.sw}px)`);
   check(f.H > f.vh * 0.8 && f.heights.every((h) => Math.abs(h - f.H) <= 1), `each card fills the feed (${f.heights.join(',')} vs ${f.H}, viewport ${f.vh})`);
   check(f.align.every((a) => /start/.test(a)) && f.stop.every((a) => a === 'always'), 'every card snaps to start, snap-stop always');
-  check(f.order.join('|') === 'Mafia Night|Quest Night|The Gilded Chamber|New Games Coming Soon', `order: ${f.order.join(' / ')}`);
+  check(f.order.join('|') === 'Mafia Night|Quest Night|The Gilded Chamber|New games coming soon', `order: ${f.order.join(' / ')}`);
   check(f.dots === 4 && f.cur[0] === 'true' && f.cur.slice(1).every((c) => c === null), `4 rail dots, only first aria-current (${f.cur})`);
-  check(f.labels.join('|') === 'Go to Mafia Night|Go to Quest Night|Go to The Gilded Chamber|Go to New Games Coming Soon', `rail labels: ${f.labels[0]}…`);
+  check(f.labels.join('|') === 'Go to Mafia Night|Go to Quest Night|Go to The Gilded Chamber|Go to New games coming soon', `rail labels: ${f.labels[0]}…`);
 
   // snap lands exactly on card multiples after programmatic scroll and wheel
   const snapOff = () => page.evaluate(() => { const g = document.getElementById('games'); return { top: g.scrollTop, H: g.clientHeight }; });
@@ -95,7 +95,7 @@ try {
   // smooth snap 0 -> 1: record every frame; positions must be monotonic and card height constant
   const rec = await page.evaluate(() => new Promise((res) => {
     const g = document.getElementById('games'), li = g.children[1], out = [];
-    window.__on = []; window.__mo = new MutationObserver((ms) => ms.forEach((m) => { const e = m.target; if (e.classList.contains('on') && !(m.oldValue || '').split(' ').includes('on')) window.__on.push([...g.children].indexOf(e)); }));
+    window.__on = []; window.__mo = new MutationObserver((ms) => ms.forEach((m) => { const e = m.target; if (e.classList.contains('on') && !(m.oldValue || '').split(' ').includes('on')) window.__on.push([...g.querySelectorAll(':scope > .game')].indexOf(e)); }));
     window.__mo.observe(g, { attributes: true, attributeFilter: ['class'], subtree: true, attributeOldValue: true });
     const shell = () => [...g.querySelectorAll('.game,.card:not(.tilting):not(.settling)')].map((e) => { const c = getComputedStyle(e); return [c.transform, c.opacity]; });
     const body = (e) => Math.min(...[...e.querySelectorAll('.badge,.name,.tag,.num,.cta')].map((x) => +getComputedStyle(x).opacity));
@@ -120,7 +120,7 @@ try {
   const mid = rec.filter((r) => r.moving && r.t > 1);
   check(mid.length > 5 && mid.every((r) => r.nb >= 0.5), `neighbour content stays visible (>=0.5, dimmed not blank) mid-swipe (${mid.length} frames, min ${Math.min(...mid.map((r) => r.nb)).toFixed(2)})`);
   await sleep(700);
-  const onAdds = await page.evaluate(() => { window.__mo.disconnect(); return { adds: window.__on, on: [...document.getElementById('games').children].map((li) => li.classList.contains('on')) }; });
+  const onAdds = await page.evaluate(() => { window.__mo.disconnect(); return { adds: window.__on, on: [...document.querySelectorAll('#games > .game')].map((li) => li.classList.contains('on')) }; });
   check(onAdds.adds.length === 1 && onAdds.adds[0] === 1 && onAdds.on.join() === 'false,true,false,false', `active li gets .on exactly once after the snap (adds ${onAdds.adds}, state ${onAdds.on})`);
   const inner = await page.evaluate(() => [...document.querySelectorAll('.game.on :is(.badge,.name,.tag,.num,.cta)')].map((e) => { const c = getComputedStyle(e); return [c.opacity, c.transform]; }));
   check(inner.length === 5 && inner.every(([o, t]) => o === '1' && t === 'none'), 'inner content ends at opacity 1 / transform none');
@@ -165,7 +165,7 @@ try {
   check((await sres('black aces')).join() === 'Mafia Night', 'search "black aces" -> Mafia Night');
   check((await sres('Werewolf')).join() === 'Mafia Night', 'search "werewolf" -> Mafia Night');
   check((await sres('odd')).length === 0 && (await sres('odd card')).length === 0, 'search "odd" / "odd card" finds nothing');
-  check((await sres('soon')).join() === 'New Games Coming Soon' && (await sres('new')).join() === 'New Games Coming Soon', 'search "soon"/"new" -> Coming Soon card');
+  check((await sres('soon')).join() === 'New games coming soon' && (await sres('new')).join() === 'New games coming soon', 'search "soon"/"new" -> Coming Soon card');
   check(!hiddenRe.test(await page.evaluate(() => document.getElementById('results').innerHTML + document.getElementById('games').innerHTML)), 'results/feed DOM has no hidden or alt names');
   await page.keyboard.press('Escape');
   check(await page.evaluate(() => document.getElementById('results').hidden && !document.querySelector('.head').classList.contains('searching')), 'Esc closes search');
@@ -208,6 +208,35 @@ try {
   await page.tap('.card.soon');
   await new Promise((r) => setTimeout(r, 600));
   check(await page.evaluate(() => document.getElementById('sheet').hidden), 'coming-soon tap does nothing');
+  // every text node renders in Rubik (CDP reports the platform font actually used), on the shelf, search results and the footer
+  {
+    const cdp = await page.createCDPSession();
+    await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+    const nonRubik = async () => {
+      const { root } = await cdp.send('DOM.getDocument', { depth: -1 });
+      const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '*' });
+      const bad = [];
+      for (const nodeId of nodeIds) { try { const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId }); fonts.filter((f) => !f.isCustomFont).forEach((f) => bad.push(f.familyName)); } catch (e) {} }
+      return [...new Set(bad)];
+    };
+    check((await nonRubik()).length === 0, 'home: every text node renders in the Rubik webfont (no system/Arial fallback)');
+    await page.tap('#sbtn'); await sleep(400);
+    check((await nonRubik()).length === 0, 'search open: every text node renders in Rubik');
+    await page.tap('#sbtn'); await sleep(300);
+    // the footer is the last snap stop: reachable, 44px links, clear of the rail
+    await page.evaluate(() => { const g = document.getElementById('games'); g.scrollTop = g.scrollHeight; });
+    await sleep(600);
+    const ft = await page.evaluate(() => {
+      const links = [...document.querySelectorAll('.foot-games a, .foot summary')].map((a) => { const r = a.getBoundingClientRect(); return [a.textContent.trim(), Math.round(r.height), Math.round(r.right)]; });
+      const rail = document.getElementById('rail').getBoundingClientRect(), foot = document.querySelector('.foot').getBoundingClientRect();
+      return { links, railTop: rail.top, railBottom: rail.bottom, footTop: foot.top, vis: foot.bottom <= innerHeight + 1 && foot.top < innerHeight, rights: links.map((l) => l[2]), railLeft: rail.left };
+    });
+    check(ft.vis && ft.links.length === 4 && ft.links.every(([, h]) => h >= 44), `footer reachable; 3 game links + Credits, all >=44px tall (${ft.links.map((l) => l.slice(0, 2).join(':'))})`);
+    check(ft.rights.every((r) => r <= ft.railLeft || ft.footTop >= ft.railBottom), 'footer links clear of the rail');
+    check((await nonRubik()).length === 0, 'footer: every text node renders in Rubik');
+    await page.evaluate(() => { document.getElementById('games').scrollTo({ top: 0, behavior: 'auto' }); });
+    await sleep(500);
+  }
   check(errors.length === 0, `no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
   await page.screenshot({ path: '/tmp/hub-390.png' });
 
