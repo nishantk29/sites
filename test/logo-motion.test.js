@@ -17,13 +17,13 @@ test('no badge morph between card and sheet (the logo flew under the sheet, vani
   assert.doesNotMatch(css, /gbadge/);
   assert.doesNotMatch(js, /\.badge'\)[^;\n]*\.style\.viewTransitionName/);
 });
-test('the Play handoff moves nothing: one opacity fade of 150ms base (300ms at --dur-scale 2), the logo never animates', () => {
+test('the Play handoff moves nothing: one opacity fade of 300ms (--dur-scale 1 since 2026-10-29), the logo never animates', () => {
   const play = js.slice(js.indexOf("go.addEventListener('click'"), js.indexOf("addEventListener('pageshow', clearHand)"));
   const anims = [...play.matchAll(/(\w+)\.animate\(\[([^\]]*)\]/g)];
   assert.equal(anims.length, 1);
   assert.equal(anims[0][1], 'hand');
   assert.doesNotMatch(anims[0][2], /transform|left|top|width|height/);
-  assert.match(play, /const T = dur\(150\)/);
+  assert.match(play, /const T = dur\(300\)/);
   assert.doesNotMatch(play, /transform/);
 });
 test('reduced motion: Play navigates at once, there are no view transitions, and the CSS switches the rest off', () => {

@@ -54,6 +54,6 @@ test('Play keeps its size from main on every sheet: 76px tall, 34px label, weigh
   assert.match(go, /font-weight:900/);
   assert.match(go, /letter-spacing:\.01em/);
   assert.match(go, /box-shadow:0 8px 0 rgba\(0,0,0,\.28\)/);
-  assert.match(rulesFor(css, /^\.go:active$/)[0].body, /translateY\(5px\) scale\(\.98\)/);
+  assert.match(rulesFor(css, /^\.go:active$/)[0].body, /transform:scale\(var\(--f-press-scale\)\)/); // .97 press (Nishant, 2026-10-29)
   for (const r of rulesFor(css, /\.go\b/)) if (r.sel !== '.go') assert.doesNotMatch(r.body, /min-height|font-size|font-weight/, r.sel);
 });

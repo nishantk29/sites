@@ -1,7 +1,7 @@
-// Motion: every CSS duration/delay is scaled by --dur-scale (2 on :root), JS uses dur(), reduced motion and flat mode switch it off.
+// Motion: every CSS duration/delay is scaled by --dur-scale (1 on :root since 2026-10-29; press feedback is the one unscaled token), JS uses dur(), reduced motion and flat mode switch it off.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rd, ALL_CSS, inlineStyles } from './lib.mjs';
+import { rd, ALL_CSS, OWN_CSS, inlineStyles } from './lib.mjs';
 
 const T = /(?<![\w.\-])\d*\.?\d+m?s\b/g;
 const SCALED = /calc\((?:[^()]|\([^()]*\))*var\(--dur-scale(,\s*1)?\)\)/g;
@@ -27,8 +27,9 @@ test('no unscaled transition/animation duration or delay in any stylesheet, inli
   for (const f of ['games.js', 'pwa-install.js', 'footer.js', 'app.js']) bad.push(...unscaled(rd('public/' + f), f));
   assert.deepEqual(bad, []);
 });
-test(':root sets --dur-scale:2 (hub, error pages and family tokens agree)', () => {
-  for (const f of ALL_CSS) assert.match(rd(f), /:root\{[^}]*--dur-scale:2[;}]/, f);
+test(':root sets --dur-scale:1 (hub, error pages and family tokens agree; the 2x slow-motion ask was replaced 2026-10-29)', () => {
+  for (const f of OWN_CSS) assert.match(rd(f), /:root\{[^}]*--dur-scale:1[;}]/, f);
+  assert.match(rd('public/family.css'), /\n\s*--dur-scale:1;/);
 });
 test('the family durations are multiples of --dur-scale', () => {
   assert.match(rd('public/family.css'), /--f-dur-fast:calc\(160ms \* var\(--dur-scale\)\)/);
@@ -37,7 +38,7 @@ test('app.js reads --dur-scale through dur() and every Web Animation duration go
   const js = rd('public/app.js');
   assert.match(js, /const dur = \(ms\) => ms \* \(parseFloat\(getComputedStyle\(root\)\.getPropertyValue\('--dur-scale'\)\) \|\| 1\)/);
   for (const m of js.matchAll(/duration:\s*([^,}]+)/g)) assert.match(m[1], /^(dur\(|T\b)/, m[0]);
-  assert.match(js, /const T = dur\(150\)/);
+  assert.match(js, /const T = dur\(300\)/);
 });
 test('reduced motion: styles.css and error.css carry a prefers-reduced-motion block and the flat class', () => {
   const s = rd('public/styles.css');

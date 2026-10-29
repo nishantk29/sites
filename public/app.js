@@ -332,7 +332,7 @@
         if (!raf) raf = requestAnimationFrame(apply);
       };
       let settleT = 0;
-      const rest = () => { nx = ny = 0; el.classList.remove('tilting'); el.classList.add('settling'); clearTimeout(settleT); settleT = setTimeout(() => el.classList.remove('settling'), dur(750)); if (!raf) raf = requestAnimationFrame(apply); };
+      const rest = () => { nx = ny = 0; el.classList.remove('tilting'); el.classList.add('settling'); clearTimeout(settleT); settleT = setTimeout(() => el.classList.remove('settling'), dur(400)); if (!raf) raf = requestAnimationFrame(apply); };
       el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(settleT); el.classList.remove('settling'); el.classList.add('tilting'); } });
       el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') aim(e); });
       el.addEventListener('pointerleave', rest);
@@ -387,7 +387,7 @@
     document.body.appendChild(hand);
     document.body.classList.add('leaving');
     // One short fade, opacity only: the logo does not move (it used to fly 2.8x scaled for 860 ms and then sit).
-    const T = dur(150);
+    const T = dur(300);
     hand.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T, easing: EASE, fill: 'forwards' });
     setTimeout(() => { location.href = href; }, T + 10);
   });
