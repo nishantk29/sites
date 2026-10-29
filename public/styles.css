@@ -187,11 +187,9 @@ a.card:active .cta{opacity:.7}
 /* the player count is unknown, so the line is hidden; it keeps its space so the text block lines up with every game */
 .g-soon .num{visibility:hidden}
 
-/* view transitions: badge morphs between card and sheet; the sheet slides; root stays put */
+/* view transitions: the sheet slides (the game logo rides with it, no badge morph); root stays put */
 @supports (view-transition-name:none){
   .sheet{view-transition-name:gsheet}
-  ::view-transition-group(gbadge){animation-duration:calc(.36s * var(--dur-scale));animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-  ::view-transition-old(gbadge),::view-transition-new(gbadge){height:100%;object-fit:contain}
   ::view-transition-old(gsheet),::view-transition-new(gsheet){animation:none;mix-blend-mode:normal}
   ::view-transition-new(gsheet):only-child{animation:gn-up calc(.36s * var(--dur-scale)) cubic-bezier(.2,.8,.2,1) both}
   ::view-transition-old(gsheet):only-child{animation:gn-down calc(.3s * var(--dur-scale)) ease-in both}

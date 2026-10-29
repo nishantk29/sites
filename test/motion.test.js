@@ -37,7 +37,7 @@ test('app.js reads --dur-scale through dur() and every Web Animation duration go
   const js = rd('public/app.js');
   assert.match(js, /const dur = \(ms\) => ms \* \(parseFloat\(getComputedStyle\(root\)\.getPropertyValue\('--dur-scale'\)\) \|\| 1\)/);
   for (const m of js.matchAll(/duration:\s*([^,}]+)/g)) assert.match(m[1], /^(dur\(|T\b)/, m[0]);
-  assert.match(js, /const T = dur\(430\)/);
+  assert.match(js, /const T = dur\(150\)/);
 });
 test('reduced motion: styles.css and error.css carry a prefers-reduced-motion block and the flat class', () => {
   const s = rd('public/styles.css');

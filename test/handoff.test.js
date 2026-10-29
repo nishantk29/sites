@@ -5,19 +5,19 @@ import { rd, stripCss, loadGames } from './lib.mjs';
 
 const js = rd('public/app.js'), css = stripCss(rd('public/styles.css'));
 
-test('overlay in the game colour fades in while a clone of the logo FLIPs to the pose, then location changes after the scaled time', () => {
+test('overlay in the game colour fades in with the logo already at the pose (opacity only, the logo does not move), then location changes', () => {
+  // Nishant, Oct 28 9:08 PM: "That logo moving on game night is kinda janky". The logo used to FLIP 2.8x scaled for 860 ms.
   assert.match(js, /hand\.style\.cssText = 'position:fixed;inset:0;z-index:30;[^']*background:' \+ bg/);
   assert.match(js, /const bg = bgOf\[sheet\.dataset\.game\]/);
   assert.match(js, /const logo = src\.cloneNode\(true\)/);
-  assert.match(js, /hand\.animate\(\[\{ opacity: 0 \}, \{ opacity: 1 \}\], \{ duration: dur\(300\), easing: EASE/);
-  assert.match(js, /logo\.animate\(\[\{ transform: 'translate3d\(0,0,0\) scale\(1\)' \}, \{ transform: 'translate3d\('/);
-  assert.match(js, /const T = dur\(430\)/);
+  assert.match(js, /const T = dur\(150\);\n\s+hand\.animate\(\[\{ opacity: 0 \}, \{ opacity: 1 \}\], \{ duration: T, easing: EASE, fill: 'forwards' \}\)/);
+  assert.doesNotMatch(js, /logo\.animate\(/, 'the logo itself never animates');
   assert.match(js, /setTimeout\(\(\) => \{ location\.href = href; \}, T \+ 10\)/);
   assert.match(js, /const EASE = 'cubic-bezier\(\.2,\.8,\.2,1\)'/);
 });
-test('pose: 112px logo box, centre at 45% of the viewport height, centred horizontally', () => {
+test('pose: 112px logo box drawn at its real size, centre at 45% of the viewport height, centred horizontally', () => {
   assert.match(js, /const k = 112 \/ r\.height, w = r\.width \* k/);
-  assert.match(js, /tx = innerWidth \/ 2 - w \/ 2 - r\.left, ty = innerHeight \* 0\.45 - 56 - r\.top/);
+  assert.match(js, /left:' \+ \(innerWidth \/ 2 - w \/ 2\) \+ 'px;top:' \+ \(innerHeight \* 0\.45 - 56\) \+ 'px;width:' \+ w \+ 'px;height:112px/);
 });
 test('overlay colour per game matches the game page background', () => {
   const bg = Object.fromEntries(loadGames().map((g) => [g.id, g.bg]));

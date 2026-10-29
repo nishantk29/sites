@@ -219,7 +219,6 @@
     scrim.style.opacity = Math.max(0, Math.min(1, 1 - y / H)).toFixed(3);
     if (closing && y >= H - 1) finishClose();
   };
-  const swapBadge = (from, to) => { from.style.viewTransitionName = ''; to.style.viewTransitionName = 'gbadge'; };
   function openSheet(card, viaVT) {
     if (isOpen) return;
     closeSearch(false);
@@ -250,13 +249,8 @@
   function closeSheet(fromDrag) {
     if (!isOpen || closing) return;
     closing = true;
-    if (vtOK && fromDrag !== true) {
-      const cb = current.querySelector('.badge'), sb = document.getElementById('sheet-badge');
-      sb.style.viewTransitionName = 'gbadge';
-      document.startViewTransition(() => { swapBadge(sb, cb); finishClose(); })
-        .finished.finally(() => { cb.style.viewTransitionName = ''; });
-      return;
-    }
+    // The logo stays put: it rides with the sheet (no badge morph; it used to fly under the sheet, vanish and pop in).
+    if (vtOK && fromDrag !== true) { document.startViewTransition(() => { finishClose(); }); return; }
     if (flat) { finishClose(); return; }
     sy.t = H + 20; sy.k = 220; sy.c = 30;
     springs.add(sy); wake();
@@ -271,13 +265,7 @@
   }
 
   function activate(card) {
-    if (vtOK && !isOpen) {
-      const cb = card.querySelector('.badge'), sb = document.getElementById('sheet-badge');
-      cb.style.viewTransitionName = 'gbadge';
-      document.startViewTransition(() => { openSheet(card, true); swapBadge(cb, sb); })
-        .finished.finally(() => { sb.style.viewTransitionName = ''; });
-      return;
-    }
+    if (vtOK && !isOpen) { document.startViewTransition(() => { openSheet(card, true); }); return; }
     openSheet(card);
   }
   cards.forEach((el) => {
@@ -389,18 +377,18 @@
     hand.style.cssText = 'position:fixed;inset:0;z-index:30;pointer-events:all;opacity:0;will-change:opacity;background:' + bg;
     const logo = src.cloneNode(true);
     logo.removeAttribute('id');
-    logo.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:31;transform-origin:0 0;will-change:transform;backface-visibility:hidden';
+    // HANDOFF POSE, drawn at its real size (no scaled-up bitmap): 112px tall, centred, centre at 45% of the height.
+    const k = 112 / r.height, w = r.width * k;
     const cs = getComputedStyle(src), sv = src.querySelector('svg').getBoundingClientRect();
-    logo.style.background = cs.backgroundColor; logo.style.borderRadius = cs.borderRadius; logo.style.display = 'grid'; logo.style.placeItems = 'center';
-    const lsv = logo.querySelector('svg'); lsv.style.width = sv.width + 'px'; lsv.style.height = sv.height + 'px';
+    logo.style.cssText = 'position:absolute;left:' + (innerWidth / 2 - w / 2) + 'px;top:' + (innerHeight * 0.45 - 56) + 'px;width:' + w + 'px;height:112px;margin:0;display:grid;place-items:center';
+    logo.style.background = cs.backgroundColor; logo.style.borderRadius = (parseFloat(cs.borderRadius) * k) + 'px';
+    const lsv = logo.querySelector('svg'); lsv.style.width = sv.width * k + 'px'; lsv.style.height = sv.height * k + 'px';
     hand.appendChild(logo);
     document.body.appendChild(hand);
     document.body.classList.add('leaving');
-    const k = 112 / r.height, w = r.width * k;
-    const tx = innerWidth / 2 - w / 2 - r.left, ty = innerHeight * 0.45 - 56 - r.top;
-    const T = dur(430);
-    hand.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur(300), easing: EASE, fill: 'forwards' });
-    logo.animate([{ transform: 'translate3d(0,0,0) scale(1)' }, { transform: 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + k + ')' }], { duration: T, easing: EASE, fill: 'forwards' });
+    // One short fade, opacity only: the logo does not move (it used to fly 2.8x scaled for 860 ms and then sit).
+    const T = dur(150);
+    hand.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T, easing: EASE, fill: 'forwards' });
     setTimeout(() => { location.href = href; }, T + 10);
   });
   addEventListener('pageshow', clearHand);
