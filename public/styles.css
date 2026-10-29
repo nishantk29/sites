@@ -19,24 +19,24 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 
 /* search: a compact pill that expands into an input; results overlay sits below the header */
 .search{display:flex;align-items:center;height:var(--f-tap);min-width:56px;border-radius:var(--f-r-pill);background:#1A1A20;border:1px solid var(--divider)}
-.search input{display:none;flex:1 1 auto;min-width:0;height:42px;padding:0 var(--f-s1) 0 var(--f-s4);border:0;background:none;color:var(--f-ink);font:inherit;font-size:var(--f-fs-md);font-weight:500;outline:none;border-radius:99px;-webkit-appearance:none;appearance:none}
+.search input{display:none;flex:1 1 auto;min-width:0;height:42px;padding:0 var(--f-s1) 0 var(--f-s4);border:0;background:none;color:var(--f-ink);font:inherit;font-size:var(--f-fs-md);font-weight:500;outline:none;border-radius:var(--f-r-pill);-webkit-appearance:none;appearance:none}
 .search input::placeholder{color:#8C8C9A}
 .search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
-.search button{flex:none;display:grid;place-items:center;width:54px;height:var(--f-tap);margin:-1px;padding:0;border:0;border-radius:99px;background:none;color:#fff;cursor:pointer}
+.search button{flex:none;display:grid;place-items:center;width:54px;height:var(--f-tap);margin:-1px;padding:0;border:0;border-radius:var(--f-r-pill);background:none;color:#fff;cursor:pointer}
 .search button svg{width:22px;height:22px}
 .search button:focus-visible,.search input:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .head.searching h1{display:none}
 .head.searching .search{flex:1 1 auto}
 .head.searching .search input{display:block}
 .results{position:absolute;z-index:7;top:calc(100% - 4px);left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));max-height:min(50svh,340px);overflow-y:auto;overscroll-behavior:contain;
-  list-style:none;padding:6px;border-radius:22px;background:#15151A;border:1px solid var(--divider);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+  list-style:none;padding:6px;border-radius:var(--f-r-card);background:#15151A;border:1px solid var(--divider);box-shadow:0 18px 40px rgba(0,0,0,.55)}
 .results[hidden],.sscrim[hidden]{display:none;opacity:0;pointer-events:none}
 .results[hidden]{transform:translateY(-6px) scale(.98)}
 .results,.sscrim{transition:opacity calc(.22s * var(--dur-scale)) var(--ease),transform calc(.22s * var(--dur-scale)) var(--ease),display calc(.22s * var(--dur-scale)) allow-discrete;transform-origin:top right}
 .sscrim{transition-property:opacity,display}
 @starting-style{.results{opacity:0;transform:translateY(-6px) scale(.98)}.sscrim{opacity:0}}
 .head.searching .search input{animation:gn-fade calc(90ms * var(--dur-scale)) var(--ease) both}
-.results li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:var(--f-s2) 14px;border-radius:var(--f-r-md);font-size:var(--f-fs-md);font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.results li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:var(--f-s2) 14px;border-radius:var(--f-r-field);font-size:var(--f-fs-md);font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
 .results li small{color:#8C8C9A;font-size:var(--f-fs-xs);font-weight:600;white-space:nowrap}
 .results li[aria-selected="true"],.results li:active{background:#26262E}
 .results .none{color:#8C8C9A;font-weight:500;cursor:default}
@@ -61,14 +61,14 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 /* art band: the landscape scene sits whole in the upper middle of the tall card */
 .layer.l2,.layer.l3,.layer.fx{inset:auto 0 auto 0;top:14%;height:auto;aspect-ratio:400/240;border-radius:0;clip-path:none}
 .badge,.name,.tag,.num,.cta{position:relative}
-.badge{position:absolute;top:24px;left:24px;width:84px;height:84px;border-radius:26px;background:var(--b);display:grid;place-items:center}
+.badge{position:absolute;top:24px;left:24px;width:84px;height:84px;border-radius:var(--f-r-card);background:var(--b);display:grid;place-items:center}
 .badge svg{width:68px;height:68px}
 .name{font-size:clamp(40px,12vw,56px);font-weight:900;line-height:.98;letter-spacing:-.03em;text-wrap:balance}
 .tag{font-weight:600;font-size:20px;line-height:1.3;max-width:24ch}
 .num{margin-top:6px;display:flex;align-items:baseline;gap:10px}
 .num b{font-size:clamp(72px,22vw,104px);font-weight:900;line-height:.86;letter-spacing:-.045em;color:var(--num)}
 .num i{font-style:normal;font-weight:700;font-size:20px}
-.cta{align-self:flex-start;margin-top:10px;padding:13px 18px;border-radius:99px;background:rgba(0,0,0,.24);font-weight:700;font-size:16px;line-height:1}
+.cta{align-self:flex-start;margin-top:10px;padding:13px 18px;border-radius:var(--f-r-pill);background:rgba(0,0,0,.24);font-weight:700;font-size:16px;line-height:1}
 .g-gilded .cta{background:rgba(42,6,6,.14)}
 .g-gilded .l1 svg{transform:scaleX(-1)}
 .g-gilded .l2 path:nth-child(n+2){display:none}
@@ -85,7 +85,7 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 
 /* Mafia: one knife strike, once per session. The knife is its own composited HTML layer (transform/opacity only, no repaint); its hidden start pose lives in CSS so the first paint never flickers */
 .g-mafia .knife{position:absolute;inset:0;opacity:0;transform:translate3d(17.5%,-46%,0) rotate(14deg);transform-origin:88% 23%;will-change:transform,opacity;backface-visibility:hidden}
-.g-mafia .slash{position:absolute;left:59%;top:57.5%;width:25.7%;aspect-ratio:103/3;margin-top:-.4%;border-radius:9px;background:#FFF4E6;opacity:0;transform-origin:0 50%;rotate:-26.565deg;scale:0 1;will-change:scale,opacity}
+.g-mafia .slash{position:absolute;left:59%;top:57.5%;width:25.7%;aspect-ratio:103/3;margin-top:-.4%;border-radius:var(--f-r-field);background:#FFF4E6;opacity:0;transform-origin:0 50%;rotate:-26.565deg;scale:0 1;will-change:scale,opacity}
 .g-mafia.struck .knife{opacity:1;transform:none}
 .games.ready .g-mafia.strike .knife{animation:knife-in calc(.56s * var(--dur-scale)) linear calc(.45s * var(--dur-scale)) both}
 .games.ready .g-mafia.strike .slash{animation:slash calc(.45s * var(--dur-scale)) cubic-bezier(.2,.8,.2,1) calc(.85s * var(--dur-scale)) both}
@@ -127,19 +127,19 @@ a.card:active .cta{opacity:.7}
 
 /* progress rail: slim vertical dots on the right edge, 44px tap targets, dark backing so it reads on every card colour */
 .rail{position:absolute;right:max(6px,env(safe-area-inset-right));top:calc(50% + var(--top)/2);transform:translateY(-50%);z-index:4;display:flex;flex-direction:column}
-.rail::before{content:"";position:absolute;top:6px;bottom:6px;left:13px;width:18px;border-radius:9px;background:rgba(11,11,13,.62);pointer-events:none}
+.rail::before{content:"";position:absolute;top:6px;bottom:6px;left:13px;width:18px;border-radius:var(--f-r-field);background:rgba(11,11,13,.62);pointer-events:none}
 .rail button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
 /* the current dot grows into a pill: a 22px pill on ::after fades and scales in (transform and opacity only, no height animation) */
-.rail button span{position:relative;display:block;width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.55)}
-.rail button span::after{content:"";position:absolute;left:0;top:-8px;width:6px;height:22px;border-radius:9px;background:#fff;opacity:0;transform:scaleY(.28);transition:opacity calc(90ms * var(--dur-scale)) var(--ease),transform calc(90ms * var(--dur-scale)) var(--ease)}
+.rail button span{position:relative;display:block;width:6px;height:6px;border-radius:var(--f-r-field);background:rgba(255,255,255,.55)}
+.rail button span::after{content:"";position:absolute;left:0;top:-8px;width:6px;height:22px;border-radius:var(--f-r-field);background:#fff;opacity:0;transform:scaleY(.28);transition:opacity calc(90ms * var(--dur-scale)) var(--ease),transform calc(90ms * var(--dur-scale)) var(--ease)}
 .rail button[aria-current="true"] span::after{opacity:1;transform:none}
-.rail button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:12px}
+.rail button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:var(--f-r-field)}
 
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;z-index:10}
 .sheet{--sc:#7A0A14;--solid:#7A0A14;--ink:#fff;
   position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:92vh;max-height:92svh;display:flex;flex-direction:column;z-index:11;color:var(--ink);
-  padding:6px var(--f-s5) calc(var(--f-s4) + var(--f-s2) + env(safe-area-inset-bottom));box-shadow:0 120px 0 var(--solid);border-radius:34px 34px 0 0;
+  padding:6px var(--f-s5) calc(var(--f-s4) + var(--f-s2) + env(safe-area-inset-bottom));box-shadow:0 120px 0 var(--solid);border-radius:var(--f-r-sheet) var(--f-r-sheet) 0 0;
   background:var(--solid);touch-action:none;will-change:transform;outline:none}
 .sheet[hidden],.scrim[hidden]{display:none}
 .sheet>*{position:relative}
@@ -153,10 +153,10 @@ a.card:active .cta{opacity:.7}
 .grab{position:relative;display:block;width:100%;height:34px;padding:0;border:0;background:none;cursor:grab;color:inherit}
 /* 44px tap area for the close handle without moving the sheet: the hit box reaches 10px below the visible bar (polish 2026-10-28) */
 .grab::after{content:"";position:absolute;inset:0 0 -10px}
-.grab span{display:block;width:54px;height:7px;border-radius:9px;margin:10px auto 0;background:rgba(255,255,255,.7)}
-.grab:focus-visible{outline:4px solid #fff;outline-offset:-4px;border-radius:20px}
+.grab span{display:block;width:54px;height:7px;border-radius:var(--f-r-field);margin:10px auto 0;background:rgba(255,255,255,.7)}
+.grab:focus-visible{outline:4px solid #fff;outline-offset:-4px;border-radius:var(--f-r-card)}
 .sheet-head{display:flex;align-items:center;gap:var(--f-s4);margin-top:var(--f-s2)}
-.sheet .badge{flex:none;position:relative;top:auto;left:auto;width:68px;height:68px;border-radius:22px}
+.sheet .badge{flex:none;position:relative;top:auto;left:auto;width:68px;height:68px;border-radius:var(--f-r-card)}
 .sheet .badge svg{width:54px;height:54px}
 .sheet[data-game=mafia] .badge{--b:#F2C14E;--bedge:#B58A22}
 .sheet[data-game=quest] .badge{--b:#FFD25A;--bedge:#B58E1E}
@@ -201,12 +201,12 @@ html:has(.pwa-bar) .foot .f-footer{padding-bottom:calc(var(--f-s8) + var(--f-s6)
 .foot-games a{min-height:var(--f-tap);white-space:nowrap;font-weight:500}
 .foot-credits{width:100%}
 .foot-credits summary{display:flex;align-items:center;min-height:var(--f-tap);width:max-content;cursor:pointer;font-weight:500;text-underline-offset:3px}
-.foot-credits summary:focus-visible,.f-footer a:focus-visible{outline:2px solid var(--f-ink);outline-offset:2px;border-radius:var(--f-r-sm)}
+.foot-credits summary:focus-visible,.f-footer a:focus-visible{outline:2px solid var(--f-ink);outline-offset:2px;border-radius:var(--f-r-field)}
 .foot-credits p{margin:0;padding-bottom:var(--f-s2);color:#B9B9C6;font-size:var(--f-fs-xs)}
 
 /* install banner (pwa-install.js injects its own style; these win on specificity): family look, Rubik, one gold primary, a secondary outline */
 :root{--pwa-bg:#17171C;--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
-.pwa-bar{flex-wrap:wrap;border-radius:var(--f-r-md)}
+.pwa-bar{flex-wrap:wrap;border-radius:var(--f-r-field)}
 .pwa-bar span{flex:1 1 12rem}
 .pwa-bar button{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:600;white-space:nowrap;border-radius:var(--f-r-pill)}
 .pwa-bar button.pwa-go{background:var(--f-accent);color:var(--f-on-accent);border:2px solid var(--f-accent)}
@@ -245,7 +245,7 @@ html.flat .layer.l2,html.flat .layer.l3,html.flat .layer.fx,html.flat .layer.l1 
   .card{--r:40px;padding:56px 120px 56px 72px;gap:16px}
   .layer.l2,.layer.l3,.layer.fx{left:auto;right:3%;top:9%;height:auto;width:42%;aspect-ratio:400/240}
   .game .name,.game .tag{max-width:54%}
-  .badge{top:48px;left:72px;width:120px;height:120px;border-radius:36px}
+  .badge{top:48px;left:72px;width:120px;height:120px;border-radius:var(--f-r-sheet)}
   .badge svg{width:96px;height:96px}
   .name{font-size:clamp(64px,7vw,112px)}
   .tag{font-size:clamp(24px,2vw,32px);max-width:30ch}
