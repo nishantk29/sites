@@ -7,8 +7,9 @@ const HOME = 'https://gamenight.hatethespurs.com/';
 for (const page of ['404.html', 'error.html']) {
   const html = rd('public/' + page);
   test(`${page}: heading, gold full-width home link, secondary games link`, () => {
-    assert.match(html, /<h1>This page slipped into the shadows<\/h1>/);
-    assert.match(html, /<title>This page slipped into the shadows · Game Night<\/title>/);
+    const h1 = page === '404.html' ? 'Page not found' : 'Something went wrong';
+    assert.match(html, new RegExp(`<h1>${h1}</h1>`));
+    assert.match(html, new RegExp(`<title>${h1} \\| Game Night</title>`));
     assert.match(html, new RegExp(`<a class="f-btn f-btn--primary" href="${HOME.replace(/[./]/g, '\\$&')}"[^>]*>Go to Game Night home</a>`));
     assert.match(html, /<a class="f-btn f-btn--secondary" href="\/"[^>]*>See all games<\/a>/);
     assert.equal((html.match(/f-btn--primary/g) || []).length, 1, 'one gold primary per screen');

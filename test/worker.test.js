@@ -34,7 +34,7 @@ for (const [name, run] of Object.entries(call)) {
       assert.equal(res.headers.get('cache-control'), 'no-cache');
       const body = await res.text();
       assert.equal(body, pub('404.html').toString('utf8'));
-      assert.match(body, /This page slipped into the shadows/);
+      assert.match(body, /Page not found/);
     }
   });
   test(`${name}: the home page and assets pass through with status 200`, async () => {
@@ -54,7 +54,7 @@ test('src/worker.js: a throwing assets binding answers the error page with statu
   const res = await src.fetch(req('https://gamenight.hatethespurs.com/'), { ASSETS: { fetch: async (r) => { if (new URL(r.url).pathname === '/error.html') return new Response(pub('error.html'), { headers: { 'content-type': 'text/html' } }); throw new Error('SECRET boom'); } } });
   assert.equal(res.status, 500);
   const body = await res.text();
-  assert.match(body, /This page slipped into the shadows/);
+  assert.match(body, /Something went wrong/);
   assert.doesNotMatch(body, /SECRET|boom/);
   assert.equal(res.headers.get('cache-control'), 'no-cache');
 });

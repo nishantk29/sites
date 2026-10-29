@@ -64,8 +64,8 @@ test('every character the visible UI can print has a glyph in Rubik (no per-glyp
   const text = [
     ...gs.flatMap((g) => [g.name, g.players, g.tag, g.about, g.count, 'players', 'Tap to play', 'Play', 'Play ' + g.name]),
     'New games coming soon', 'A new game unlocks every month.', 'Coming soon', '?', 'Search games', 'No games found', 'Game Night', 'Credits', 'Go to Game Night home', 'See all games',
-    'This page slipped into the shadows', 'The page you wanted isn’t here. Head back to the games.', 'Something went wrong on our side. Try again in a moment, or head back to the games.',
-    'Install app', 'Not Now', 'Play full screen, even offline.', 'To install, tap Share, then Add to Home Screen.',
+    'Page not found', 'Something went wrong', 'The page you wanted isn’t here. Head back to the games.', 'Something went wrong on our side. Try again in a moment, or head back to the games.',
+    'Install app', 'Not now', 'Play full screen, even offline.', 'To install, tap Share, then Add to Home Screen.',
     loadFooter()(gs).replace(/<[^>]*>/g, ' '),
     rd('public/404.html').match(/<p>([^<]*)<\/p>/)[1], rd('public/error.html').match(/<p>([^<]*)<\/p>/)[1],
   ].join(' ');

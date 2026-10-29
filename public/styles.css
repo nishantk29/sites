@@ -1,7 +1,7 @@
 @font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 
 /* family.css is linked first; these are the hub's per-site values. Gold is the one accent: only the Play button (and the install banner's primary) is filled with it. */
-:root{--dur-scale:2;--f-accent:#F2C14E;--f-on-accent:#2A0508;--f-display-font:"Rubik",system-ui,sans-serif;--f-bg:#0B0B0D;--f-ink:#fff;--bg:var(--f-bg);--r-pill:var(--f-r-pill);--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease:var(--ease-out);--ease-pop:cubic-bezier(.34,1.56,.64,1);--hh:var(--f-header-h);--top:calc(var(--hh) + env(safe-area-inset-top))}
+:root{--dur-scale:2;--f-accent:#F2C14E;--f-on-accent:#2A0508;--f-display-font:"Rubik",system-ui,sans-serif;--f-bg:#0B0B0D;--f-ink:#fff;--bg:var(--f-bg);--r-pill:var(--f-r-pill);--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.2,.8,.2,1);--ease:var(--ease-out);--ease-pop:cubic-bezier(.2,.8,.2,1);--hh:var(--f-header-h);--top:calc(var(--hh) + env(safe-area-inset-top))}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 /* the page itself never scrolls or bounces: the game list is the only scroller */
 /* every control inherits Rubik: the browser default for buttons/inputs is the system font (Arial on many devices) */
