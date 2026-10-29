@@ -1,7 +1,7 @@
 @font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 
 /* family.css is linked first; these are the hub's per-site values. Gold is the one accent: only the Play button (and the install banner's primary) is filled with it. */
-:root{--dur-scale:2;--f-accent:#F2C14E;--f-on-accent:#2A0508;--f-display-font:"Rubik",system-ui,sans-serif;--f-bg:#0B0B0D;--f-ink:#fff;--bg:var(--f-bg);--r-pill:var(--f-r-pill);--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.2,.8,.2,1);--ease:var(--ease-out);--ease-pop:cubic-bezier(.2,.8,.2,1);--hh:var(--f-header-h);--top:calc(var(--hh) + env(safe-area-inset-top))}
+:root{--dur-scale:2;--f-accent:#F2C14E;--f-on-accent:#2A0508;--f-display-font:"Rubik",system-ui,sans-serif;--f-bg:#0B0B0D;--f-ink:#fff;--divider:#2C2C36;--divider-strong:#4A4A58;--bg:var(--f-bg);--r-pill:var(--f-r-pill);--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.2,.8,.2,1);--ease:var(--ease-out);--ease-pop:cubic-bezier(.2,.8,.2,1);--hh:var(--f-header-h);--top:calc(var(--hh) + env(safe-area-inset-top))}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 /* the page itself never scrolls or bounces: the game list is the only scroller */
 /* every control inherits Rubik: the browser default for buttons/inputs is the system font (Arial on many devices) */
@@ -18,7 +18,7 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .mark{flex:none;width:30px;height:30px}
 
 /* search: a compact pill that expands into an input; results overlay sits below the header */
-.search{display:flex;align-items:center;height:var(--f-tap);min-width:56px;border-radius:var(--f-r-pill);background:#1A1A20;border:1px solid #2C2C36}
+.search{display:flex;align-items:center;height:var(--f-tap);min-width:56px;border-radius:var(--f-r-pill);background:#1A1A20;border:1px solid var(--divider)}
 .search input{display:none;flex:1 1 auto;min-width:0;height:42px;padding:0 var(--f-s1) 0 var(--f-s4);border:0;background:none;color:var(--f-ink);font:inherit;font-size:var(--f-fs-md);font-weight:500;outline:none;border-radius:99px;-webkit-appearance:none;appearance:none}
 .search input::placeholder{color:#8C8C9A}
 .search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
@@ -29,13 +29,13 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .head.searching .search{flex:1 1 auto}
 .head.searching .search input{display:block}
 .results{position:absolute;z-index:7;top:calc(100% - 4px);left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));max-height:min(50svh,340px);overflow-y:auto;overscroll-behavior:contain;
-  list-style:none;padding:6px;border-radius:22px;background:#15151A;border:1px solid #2C2C36;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+  list-style:none;padding:6px;border-radius:22px;background:#15151A;border:1px solid var(--divider);box-shadow:0 18px 40px rgba(0,0,0,.55)}
 .results[hidden],.sscrim[hidden]{display:none;opacity:0;pointer-events:none}
 .results[hidden]{transform:translateY(-6px) scale(.98)}
 .results,.sscrim{transition:opacity calc(.22s * var(--dur-scale)) var(--ease),transform calc(.22s * var(--dur-scale)) var(--ease),display calc(.22s * var(--dur-scale)) allow-discrete;transform-origin:top right}
 .sscrim{transition-property:opacity,display}
 @starting-style{.results{opacity:0;transform:translateY(-6px) scale(.98)}.sscrim{opacity:0}}
-.head.searching .search input{animation:gn-fade calc(.22s * var(--dur-scale)) var(--ease) both}
+.head.searching .search input{animation:gn-fade calc(90ms * var(--dur-scale)) var(--ease) both}
 .results li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:var(--f-s2) 14px;border-radius:var(--f-r-md);font-size:var(--f-fs-md);font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
 .results li small{color:#8C8C9A;font-size:var(--f-fs-xs);font-weight:600;white-space:nowrap}
 .results li[aria-selected="true"],.results li:active{background:#26262E}
@@ -104,8 +104,8 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .g-quest .flag{position:absolute;left:25.15%;top:40.8%;width:10%;aspect-ratio:40/28}
 
 /* page in/out: the hub rises in; leaving a game eases the sheet away */
-.home{animation:home-in calc(.7s * var(--dur-scale)) var(--ease) both}
-@keyframes home-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.home{animation:home-in calc(90ms * var(--dur-scale)) var(--ease) both}
+@keyframes home-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .leaving .sheet,.leaving .scrim{pointer-events:none}
 .leaving .sheet{scale:.96;opacity:0;transition:scale calc(.26s * var(--dur-scale)) var(--ease),opacity calc(.26s * var(--dur-scale)) var(--ease)}
 /* first reveal only: each card's content floats up into place the first time the card settles; afterwards it simply stays put */
@@ -129,8 +129,10 @@ a.card:active .cta{opacity:.7}
 .rail{position:absolute;right:max(6px,env(safe-area-inset-right));top:calc(50% + var(--top)/2);transform:translateY(-50%);z-index:4;display:flex;flex-direction:column}
 .rail::before{content:"";position:absolute;top:6px;bottom:6px;left:13px;width:18px;border-radius:9px;background:rgba(11,11,13,.62);pointer-events:none}
 .rail button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
-.rail button span{display:block;width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.55);transition:height calc(.25s * var(--dur-scale)) var(--ease),background-color calc(.25s * var(--dur-scale)) var(--ease)}
-.rail button[aria-current="true"] span{height:22px;background:#fff}
+/* the current dot grows into a pill: a 22px pill on ::after fades and scales in (transform and opacity only, no height animation) */
+.rail button span{position:relative;display:block;width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.55)}
+.rail button span::after{content:"";position:absolute;left:0;top:-8px;width:6px;height:22px;border-radius:9px;background:#fff;opacity:0;transform:scaleY(.28);transition:opacity calc(90ms * var(--dur-scale)) var(--ease),transform calc(90ms * var(--dur-scale)) var(--ease)}
+.rail button[aria-current="true"] span::after{opacity:1;transform:none}
 .rail button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:12px}
 
 /* sheet */
@@ -185,8 +187,8 @@ a.card:active .cta{opacity:.7}
 @supports (view-transition-name:none){
   .sheet{view-transition-name:gsheet}
   ::view-transition-old(gsheet),::view-transition-new(gsheet){animation:none;mix-blend-mode:normal}
-  ::view-transition-new(gsheet):only-child{animation:gn-up calc(.36s * var(--dur-scale)) cubic-bezier(.2,.8,.2,1) both}
-  ::view-transition-old(gsheet):only-child{animation:gn-down calc(.3s * var(--dur-scale)) ease-in both}
+  ::view-transition-new(gsheet):only-child{animation:gn-up calc(110ms * var(--dur-scale)) cubic-bezier(.2,.8,.2,1) both}
+  ::view-transition-old(gsheet):only-child{animation:gn-down calc(80ms * var(--dur-scale)) ease-in both}
   ::view-transition-group(root){animation-duration:calc(.3s * var(--dur-scale))}
 }
 @keyframes gn-up{from{transform:translateY(100%)}to{transform:none}}
@@ -214,7 +216,7 @@ html:has(.pwa-bar) .foot .f-footer{padding-bottom:calc(var(--f-s8) + var(--f-s6)
 
 /* reduced motion: the transitions go too */
 @media (prefers-reduced-motion:reduce){
-  .go,.rail button span,.results,.sscrim{transition:none}
+  .go,.rail button span,.rail button span::after,.results,.sscrim{transition:none}
   .games.ready .game :is(.badge,.name,.tag,.num,.cta){opacity:1!important;transform:none!important;transition:none!important}
   .head.searching .search input{animation:none}
   .home,.games.ready .g-mafia.strike .knife,.games.ready .g-mafia.strike .slash,.games.ready .g-gilded.seen .l1 svg,.g-quest.on .flag{animation:none}
