@@ -100,17 +100,8 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .g-gilded:not(.seen) .l1 svg{opacity:0}
 .games.ready .g-gilded.seen .l1 svg{transform-origin:50% 125%;animation:spiral calc(1.6s * var(--dur-scale)) var(--ease) both}
 @keyframes spiral{from{opacity:0;transform:scaleX(-1) rotate(120deg) scale(.3)}to{opacity:1;transform:scaleX(-1)}}
-/* Quest Night: a pennant on the tower ripples every 5s (period fixed; ripple slice is 2x longer, 2%-94% of the loop) while its card is in view (its own layer, transform only, pivoting at the pole) */
-.g-quest .flag{position:absolute;left:25.15%;top:40.8%;width:10%;aspect-ratio:40/28;transform-origin:0 50%;will-change:transform;backface-visibility:hidden}
-.g-quest.on .flag{animation:flutter 5s linear calc(1s * var(--dur-scale)) infinite}
-@keyframes flutter{
- 0%,2%{transform:none;animation-timing-function:ease-out}
- 12%{transform:skewY(-15deg) scaleX(.78)}
- 28%{transform:skewY(11deg) scaleX(1.1)}
- 44%{transform:skewY(-8deg) scaleX(.88)}
- 60%{transform:skewY(5deg) scaleX(1.04)}
- 76%{transform:skewY(-2deg) scaleX(.98)}
- 94%,100%{transform:none}}
+/* Quest Night: the pennant on the tower holds still in its drawn resting pose (Nishant, Oct 28: no looping motion on the hub) */
+.g-quest .flag{position:absolute;left:25.15%;top:40.8%;width:10%;aspect-ratio:40/28}
 
 /* page in/out: the hub rises in; leaving a game eases the sheet away */
 .home{animation:home-in calc(.7s * var(--dur-scale)) var(--ease) both}

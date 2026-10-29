@@ -10,7 +10,7 @@ function unscaled(src, name) {
   let inReduce = false;
   src.split('\n').forEach((ln, i) => {
     if (/@media\s*\(prefers-reduced-motion/.test(ln)) inReduce = true;
-    const skip = inReduce || /^\s*html\.flat\b/.test(ln) || /flutter 5s/.test(ln); // the pennant period is a fixed 5s loop; its ripple delay is scaled
+    const skip = inReduce || /^\s*html\.flat\b/.test(ln);
     if (inReduce && /^\}/.test(ln)) inReduce = false;
     if (skip || !/(transition|animation)/.test(ln)) return;
     const rest = ln.replace(SCALED, '').replace(/cubic-bezier\([^)]*\)/g, '');
@@ -47,9 +47,10 @@ test('reduced motion: styles.css and error.css carry a prefers-reduced-motion bl
   assert.match(rd('public/error.css'), /@media \(prefers-reduced-motion:reduce\)\{\.err>\*\{animation:none\}\}/);
   assert.match(rd('public/family.css'), /@media \(prefers-reduced-motion:reduce\)\{\.f-btn\{transition:none\}/);
 });
-test('the knife strike, Quest pennant, spiral rays and tilt are still there', () => {
+test('the knife strike, spiral rays and tilt are still there; the Quest pennant is still drawn but holds still', () => {
   const s = rd('public/styles.css'), js = rd('public/app.js');
-  for (const k of ['@keyframes knife-in', '@keyframes slash', '@keyframes flutter', '@keyframes spiral', '.card.tilting']) assert.ok(s.includes(k), k);
+  for (const k of ['@keyframes knife-in', '@keyframes slash', '@keyframes spiral', '.card.tilting', '.g-quest .flag{']) assert.ok(s.includes(k), k);
+  assert.ok(!s.includes('@keyframes flutter'), 'the pennant no longer flutters');
   assert.match(js, /gn-knife/);
   assert.match(js, /const MAX = fine \? 5 : 3;/);
 });
