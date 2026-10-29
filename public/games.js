@@ -49,6 +49,21 @@ window.GAMES = [
     ]
   },
   {
+    id: "brass", cls: "brass", visible: true, bg: "#1C1A17",
+    name: "Brass Wallet",
+    href: "https://brass.hatethespurs.com",
+    players: "2 to 4 players",
+    tag: "The bank for Brass: Birmingham.",
+    about: "A wallet for a game of Brass: Birmingham on your own table. Each player keeps money, loans, income and VP on a phone, or the host keeps them all on one. At the end of each round it sets the next turn order and pays income.",
+    count: "2–4",
+    art: [
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="70" r="160" fill="#C8873A" opacity=".16"/></svg>`,
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path fill="#0F0E0C" opacity=".55" d="M0 240V196h30v-40h16v40h24v-22l40-18v18l40-18v18l40-18v40h18V120h20v76h26v-58h14v58h30v-30h22v30h20v-50h18v50h22V240z"/></svg>`,
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><g transform="translate(250 40)"><circle cx="60" cy="60" r="44" fill="#8A5A22"/><circle cx="60" cy="56" r="44" fill="#D9A441"/><circle cx="60" cy="56" r="34" fill="none" stroke="#8A5A22" stroke-width="3" stroke-dasharray="2 4"/><circle cx="22" cy="104" r="30" fill="#7A4A1A"/><circle cx="22" cy="100" r="30" fill="#C8873A"/><circle cx="22" cy="100" r="22" fill="none" stroke="#7A4A1A" stroke-width="2.5" stroke-dasharray="2 4"/></g></svg>`,
+      `<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="24" fill="#8A5A22"/><circle cx="32" cy="31" r="24" fill="#D9A441"/><circle cx="32" cy="31" r="18" fill="none" stroke="#8A5A22" stroke-width="2.5" stroke-dasharray="2 3"/><path fill="#1C1A17" d="M38 22c-2-2-5-3-8-2-3 1-4 4-4 7v3h-3v4h3v5h-4v4h17v-4h-9v-5h6v-4h-6v-3c0-2 1-3 2-3 2-.5 3 0 4 1z"/></svg>`
+    ]
+  },
+  {
     id: "aces", cls: "aces", visible: false,
     name: "Black Aces",
     href: "https://blackaces.hatethespurs.com",
