@@ -22,8 +22,8 @@ window.GAMES = [
     name: "Quest Night",
     href: "https://avalon.hatethespurs.com",
     players: "5 to 10 players",
-    tag: "Find the saboteur.",
-    about: "Each quest, the party is picked and the table votes on it. Hidden traitors try to slip a saboteur onto the party, so watch who votes for what. Find the saboteur before the traitors win the quests.",
+    tag: "Unmask the traitors.",
+    about: "Each round a leader picks a party and the whole table votes on it. Traitors who make the party can secretly sabotage the quest. Three clean quests win it for Good, unless the Assassin then names Merlin.",
     count: "5–10",
     fx: `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><rect x="98" y="95" width="2.8" height="48" rx="1.4" fill="#FFD25A"/><circle cx="99.4" cy="94" r="2.6" fill="#FFD25A"/></svg><i class="flag"><svg viewBox="0 0 40 28"><path fill="#FFD25A" d="M0 0H40L29 14L40 28H0Z"/></svg></i>`,
     art: [
