@@ -60,7 +60,9 @@ test('Gilded: the games.js entry (art layers, colours, badge, text) is unchanged
 });
 test('Gilded: every .g-gilded CSS rule is unchanged from origin/main', (t) => {
   let main;
-  try { main = execFileSync('git', ['show', 'origin/main:public/styles.css'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return t.skip('origin/main not available'); }
+  // pinned to the last commit before the family pass (#16): once #16 merged, origin/main itself carries the new rule, so comparing
+  // against it would fail forever; the Gilded look is locked to what it was before the family pass
+  try { main = execFileSync('git', ['show', '67e6115:public/styles.css'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return t.skip('origin/main not available'); }
   const pick = (c) => stripCss(c).split('\n').filter((l) => /g-gilded|spiral/.test(l)).map((l) => l.trim()).sort();
   assert.deepEqual(pick(rd('public/styles.css')), pick(main));
 });
@@ -73,7 +75,9 @@ test('Gilded: the sheet is part of the Gilded look, so its Play button keeps mai
   assert.match(now[0], /background:#FFE9C7/);
   assert.match(now[0], /color:#3A0A0A/);
   let main;
-  try { main = execFileSync('git', ['show', 'origin/main:public/styles.css'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return t.skip('origin/main not available'); }
+  // pinned to the last commit before the family pass (#16): once #16 merged, origin/main itself carries the new rule, so comparing
+  // against it would fail forever; the Gilded look is locked to what it was before the family pass
+  try { main = execFileSync('git', ['show', '67e6115:public/styles.css'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return t.skip('origin/main not available'); }
   const was = rulesFor(stripCss(main), /^\.sheet\[data-game=gilded\]$/)[0].body;
   assert.equal(now[0].match(/background:([^;]+)/)[1], was.match(/--goBg:([^;]+)/)[1]);
   assert.equal(now[0].match(/(?:^|;)color:([^;]+)/)[1], was.match(/--goInk:([^;]+)/)[1]);

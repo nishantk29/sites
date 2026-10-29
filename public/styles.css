@@ -155,7 +155,9 @@ a.card:active .cta{opacity:.7}
 .sheet[data-game=gilded]{--sc:rgba(186,70,14,.88);--solid:#A8420F}
 .sheet[data-game=aces]{--sc:rgba(19,35,91,.88);--solid:#13235B}
 .sheet[data-game=odd]{--sc:rgba(14,122,75,.88);--solid:#0B6640}
-.grab{display:block;width:100%;height:34px;padding:0;border:0;background:none;cursor:grab;color:inherit}
+.grab{position:relative;display:block;width:100%;height:34px;padding:0;border:0;background:none;cursor:grab;color:inherit}
+/* 44px tap area for the close handle without moving the sheet: the hit box reaches 10px below the visible bar (polish 2026-10-28) */
+.grab::after{content:"";position:absolute;inset:0 0 -10px}
 .grab span{display:block;width:54px;height:7px;border-radius:9px;margin:10px auto 0;background:rgba(255,255,255,.7)}
 .grab:focus-visible{outline:4px solid #fff;outline-offset:-4px;border-radius:20px}
 .sheet-head{display:flex;align-items:center;gap:var(--f-s4);margin-top:var(--f-s2)}
