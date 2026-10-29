@@ -64,7 +64,7 @@ test('Gilded: every .g-gilded CSS rule is unchanged from origin/main', (t) => {
   // against it would fail forever; the Gilded look is locked to what it was before the family pass
   try { main = execFileSync('git', ['show', '67e6115:public/styles.css'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return t.skip('origin/main not available'); }
   // timing may change (Nishant's 400ms motion budget, 2026-10-29); nothing else may
-  const untimed = (l) => l.replace(/calc\(\s*[\d.]+m?s\s*\*\s*var\(--dur-scale\)\s*\)/g, '<t>');
+  const untimed = (l) => l.replace(/calc\(\s*[\d.]+m?s\s*\*\s*var\(--dur-scale\)\s*\)|(?<![\w.#-])[\d.]+m?s\b/g, '<t>');
   const pick = (c) => stripCss(c).split('\n').filter((l) => /g-gilded|spiral/.test(l)).map((l) => untimed(l.trim())).sort();
   assert.deepEqual(pick(rd('public/styles.css')), pick(main));
 });

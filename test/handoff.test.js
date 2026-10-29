@@ -33,7 +33,7 @@ test('prefetch on pointerenter, touchstart and focus (link rel=prefetch + specul
 });
 test('reduced motion / flat mode navigates immediately; the sheet exit is 280ms (scaled, within the 400ms budget); handoff clears on pageshow', () => {
   assert.match(js, /if \(flat\) return;\n\s+e\.preventDefault\(\)/);
-  assert.match(css, /\.leaving \.sheet\{[^}]*transition:scale calc\(280ms \* var\(--dur-scale\)\)/);
+  assert.match(css, /\.leaving \.sheet\{[^}]*transition:scale 280ms/);
   assert.match(js, /addEventListener\('pageshow', clearHand\)/);
 });
 test('the Play link still carries the game href and an aria-label', () => {

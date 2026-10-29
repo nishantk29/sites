@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const dur = (ms) => ms * (parseFloat(getComputedStyle(root).getPropertyValue('--dur-scale')) || 1);
+  const dur = (ms) => ms; // JS waits tied to CSS motion; the gate checks each stays within 400ms
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const low = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
   // flat = reduced motion only; low-end only drops the sheet's backdrop blur

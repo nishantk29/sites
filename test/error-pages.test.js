@@ -41,9 +41,9 @@ test('error.css: Rubik font-face, hyphens off on the copy, nothing uppercase, go
   assert.doesNotMatch(css, /text-transform:uppercase|letter-spacing:\.0[1-9]em/);
   assert.equal((css.match(/#F2C14E/gi) || []).length, 1, 'gold appears once, as the :root accent token');
 });
-test('error.css: any animation is scaled by --dur-scale and switched off under reduced motion', () => {
+test('error.css: any animation is 400ms or less and switched off under reduced motion', () => {
   const css = stripCss(rd('public/error.css'));
-  for (const m of css.matchAll(/animation(?:-delay)?:([^;}]+)/g)) if (m[1] !== 'none') assert.match(m[1], /var\(--dur-scale\)/, m[0]);
+  for (const m of css.matchAll(/animation(?:-delay)?:([^;}]+)/g)) if (m[1] !== 'none') for (const t of m[1].matchAll(/(?<![\w.-])(\d*\.?\d+)(ms|s)\b/g)) assert.ok(+t[1] * (t[2] === 's' ? 1000 : 1) <= 400, m[0]);
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.err>\*\{animation:none\}\}/);
 });
 test('both pages are in the service worker precache', () => {
