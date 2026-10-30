@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const css = fs.readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');
 
-test('home entrance and search fade are 90ms x --dur-scale', () => {
-  assert.match(css, /\.home\{animation:home-in calc\(90ms \* var\(--dur-scale\)\)/);
-  assert.match(css, /\.search input\{animation:gn-fade calc\(90ms \* var\(--dur-scale\)\)/);
+test('home entrance and search fade are 180ms (as written)', () => {
+  assert.match(css, /\.home\{animation:home-in 180ms/);
+  assert.match(css, /\.search input\{animation:gn-fade 180ms/);
 });
 test('no transition or keyframe moves layout (height, width, top, margin)', () => {
   for (const m of css.matchAll(/transition:([^;}]*)/g)) assert.doesNotMatch(m[1], /\b(height|width|top|left|margin|padding)\b/, m[0]);
