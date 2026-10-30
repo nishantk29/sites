@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, rd } from './lib.mjs';
 import src from '../src/worker.js';
-import { workerCode, deployFunction, wranglerConfig, listFiles } from '../scripts/embed.mjs';
+import { workerCode, deployFunction, wranglerConfig, workersDevConfig, listFiles } from '../scripts/embed.mjs';
 
 const embedded = (await import('data:text/javascript;base64,' + Buffer.from(workerCode(path.join(ROOT, 'public'))).toString('base64'))).default;
 const pub = (p) => fs.readFileSync(path.join(ROOT, 'public', p));
@@ -102,7 +102,7 @@ test('wrangler.jsonc: games-home, assets binding with run_worker_first, no bindi
 });
 
 // ---- the deploy function file: same shape as deploy-game-night-home-3.js ----
-const fn = deployFunction(workerCode(path.join(ROOT, 'public')), wranglerConfig().compatibility_date);
+const fn = deployFunction(workerCode(path.join(ROOT, 'public')), wranglerConfig().compatibility_date, workersDevConfig(wranglerConfig()));
 test('deploy function: one async function, code string, meta main_module worker.js, PUT games-home then subdomain POST', async () => {
   assert.ok(fn.startsWith('async () => { const code = "const F={'));
   assert.ok(fn.includes("const meta={main_module:'worker.js',compatibility_date:'2026-10-01'};"));
@@ -124,7 +124,7 @@ test('deploy function: one async function, code string, meta main_module worker.
   assert.match(calls[0].body, /export default\{async fetch\(req\)\{try\{/);
   assert.equal(calls[1].method, 'POST');
   assert.equal(calls[1].path, '/accounts/ACC/workers/scripts/games-home/subdomain');
-  assert.deepEqual(calls[1].body, { enabled: true });
+  assert.deepEqual(calls[1].body, { enabled: true, previews_enabled: true }); // live games-home, Oct 30 2026
 });
 test('deploy function: no tokens or secrets in it', () => {
   assert.doesNotMatch(fn.replace(/[A-Za-z0-9+/=]{200,}/g, ''), /Bearer |api[_-]?key|secret[_-]?key|CLOUDFLARE_API|[0-9a-f]{32}/i);

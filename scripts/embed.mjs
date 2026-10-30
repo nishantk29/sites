@@ -30,8 +30,17 @@ export function workerCode(pub = 'public') {
 }
 
 // Identical in shape to deploy-game-night-home-3.js: one async function, the worker as a string, PUT to games-home, then the subdomain POST.
-export function deployFunction(code, compat) {
-  return 'async () => { const code = ' + JSON.stringify(code) + "; const meta={main_module:'worker.js',compatibility_date:'" + compat + "'}; const b='F'+Date.now(); const body=['--'+b,'Content-Disposition: form-data; name=\"metadata\"','Content-Type: application/json','',JSON.stringify(meta),'--'+b,'Content-Disposition: form-data; name=\"worker.js\"; filename=\"worker.js\"','Content-Type: application/javascript+module','',code,'--'+b+'--'].join('\\r\\n'); const r=await cloudflare.request({method:'PUT',path:`/accounts/${accountId}/workers/scripts/games-home`,body,contentType:'multipart/form-data; boundary='+b,rawBody:true}); const s=await cloudflare.request({method:'POST',path:`/accounts/${accountId}/workers/scripts/games-home/subdomain`,body:{enabled:true}}); return [r.success,s.success,r.result&&r.result.etag]; }";
+// workersDev is { enabled, previews_enabled } from workersDevConfig(): posted exactly, never defaulted to on.
+export function deployFunction(code, compat, workersDev) {
+  if (!workersDev || typeof workersDev.enabled !== 'boolean' || typeof workersDev.previews_enabled !== 'boolean') throw new Error('deployFunction needs workersDev { enabled, previews_enabled } from workersDevConfig()');
+  const sub = JSON.stringify({ enabled: workersDev.enabled, previews_enabled: workersDev.previews_enabled });
+  return 'async () => { const code = ' + JSON.stringify(code) + "; const meta={main_module:'worker.js',compatibility_date:'" + compat + "'}; const b='F'+Date.now(); const body=['--'+b,'Content-Disposition: form-data; name=\"metadata\"','Content-Type: application/json','',JSON.stringify(meta),'--'+b,'Content-Disposition: form-data; name=\"worker.js\"; filename=\"worker.js\"','Content-Type: application/javascript+module','',code,'--'+b+'--'].join('\\r\\n'); const r=await cloudflare.request({method:'PUT',path:`/accounts/${accountId}/workers/scripts/games-home`,body,contentType:'multipart/form-data; boundary='+b,rawBody:true}); const s=await cloudflare.request({method:'POST',path:`/accounts/${accountId}/workers/scripts/games-home/subdomain`,body:" + sub + "}); return [r.success,s.success,r.result&&r.result.etag]; }";
+}
+
+// The workers.dev route and preview URLs as wrangler.jsonc declares them ("workers_dev", "preview_urls"); both must be set.
+export function workersDevConfig(cfg) {
+  for (const k of ['workers_dev', 'preview_urls']) if (typeof cfg[k] !== 'boolean') throw new Error(`wrangler.jsonc must set "${k}" to true or false (match the live worker); the deploy never guesses it`);
+  return { enabled: cfg.workers_dev, previews_enabled: cfg.preview_urls };
 }
 
 export function wranglerConfig(file = 'wrangler.jsonc') { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\s*\/\/.*$/gm, '')); }

@@ -1,7 +1,7 @@
 // usage: node scripts/build-deploy.mjs <outFile>
 // Writes the Cloudflare-API deploy function file for the games-home worker (every file of public/ embedded). No bindings, no migrations, no tokens.
 import fs from 'node:fs';
-import { workerCode, deployFunction, wranglerConfig } from './embed.mjs';
+import { workerCode, deployFunction, wranglerConfig, workersDevConfig } from './embed.mjs';
 import { computeVersion, swVersion, FIX_HINT } from './sw-version.mjs';
 import { runGate } from './test-gate.mjs';
 
@@ -15,6 +15,7 @@ if (!gate.ok) {
 if (swVersion() !== computeVersion()) { console.error('public/sw.js VERSION is stale (public/ changed since make-pwa); installed PWAs would keep old files.\n' + FIX_HINT); process.exit(1); }
 const cfg = wranglerConfig();
 if (cfg.name !== 'games-home') { console.error('wrangler.jsonc name must be games-home'); process.exit(1); }
-const fn = deployFunction(workerCode(), cfg.compatibility_date);
+const workersDev = workersDevConfig(cfg);
+const fn = deployFunction(workerCode(), cfg.compatibility_date, workersDev);
 try { fs.writeFileSync(out, fn); } catch (e) { fs.rmSync(out, { force: true }); throw e; } // never leave a half-written deploy file
-console.log(out, fn.length, 'worker=' + cfg.name);
+console.log(out, fn.length, 'worker=' + cfg.name, 'workers.dev=' + JSON.stringify(workersDev));

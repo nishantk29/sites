@@ -2,6 +2,10 @@
   "name": "games-home",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
+  // workers.dev route and preview URLs, as live (GET .../workers/scripts/games-home/subdomain, Oct 30 2026: enabled, previews on).
+  // scripts/build-deploy.mjs posts exactly these two values; test/deploy-workersdev.test.js pins them to live.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
