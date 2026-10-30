@@ -82,7 +82,7 @@ window.GAMES = [
     id: "odd", cls: "odd", visible: false,
     name: "The Odd Card",
     href: "https://oddcard.hatethespurs.com",
-    players: "4 to 12 players + a Host",
+    players: "4 to 12 players",
     tag: "One black card. One spy.",
     about: "A quick spy game for a regular deck. Everyone gets a red card except the spy, who gets a black one. Red cards see the secret word, the spy only sees the category. Give one-word clues, point at the spy on three, and score points over quick rounds. The app reads every step aloud with you and keeps score.",
     count: "4–12",
