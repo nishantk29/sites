@@ -219,6 +219,10 @@
     scrim.style.opacity = Math.max(0, Math.min(1, 1 - y / H)).toFixed(3);
     if (closing && y >= H - 1) finishClose();
   };
+  // Back closes the open sheet first, then leaves (back-sheet.js); the scrim, handle and Escape paths are unchanged.
+  const backNav = typeof backClosesSheets === 'function'
+    ? backClosesSheets(() => (isOpen && !closing ? { key: sheet.dataset.game || '', close: () => closeSheet() } : null))
+    : { sync() {} };
   function openSheet(card, viaVT) {
     if (isOpen) return;
     closeSearch(false);
@@ -245,10 +249,12 @@
       springs.add(sy); sheetFrame(); wake();
     }
     sheet.focus({ preventScroll: true });
+    backNav.sync();
   }
   function closeSheet(fromDrag) {
     if (!isOpen || closing) return;
     closing = true;
+    backNav.sync();
     // The logo stays put: it rides with the sheet (no badge morph; it used to fly under the sheet, vanish and pop in).
     if (vtOK && fromDrag !== true) { document.startViewTransition(() => { finishClose(); }); return; }
     if (flat) { finishClose(); return; }
@@ -262,6 +268,7 @@
     delete root.dataset.pwaQuiet;
     isOpen = false; closing = false;
     if (opener) opener.focus({ preventScroll: true });
+    backNav.sync();
   }
 
   function activate(card) {
