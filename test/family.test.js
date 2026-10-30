@@ -12,7 +12,7 @@ test('public/family.css is byte-identical to the shared source of truth', (t) =>
 });
 test('family.css defines the shared tokens and the three button looks', () => {
   const f = rd('public/family.css');
-  for (const t of ['--f-accent', '--f-display-font', '--f-bg', '--f-ink', '--f-s4', '--f-fs-md', '--f-btn-h', '--f-tap', '--f-header-h', '--dur-scale']) assert.ok(f.includes(t + ':'), t);
+  for (const t of ['--f-accent', '--f-display-font', '--f-bg', '--f-ink', '--f-s4', '--f-fs-md', '--f-btn-h', '--f-tap', '--f-header-h', '--f-press']) assert.ok(f.includes(t + ':'), t);
   for (const c of ['.f-btn--primary', '.f-btn--secondary', '.f-btn--danger', '.f-header', '.f-footer']) assert.ok(f.includes(c), c);
 });
 for (const page of ['index.html', '404.html', 'error.html']) {

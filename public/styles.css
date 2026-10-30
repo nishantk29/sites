@@ -1,7 +1,7 @@
 @font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 
 /* family.css is linked first; these are the hub's per-site values. Gold is the one accent: only the Play button (and the install banner's primary) is filled with it. */
-:root{--dur-scale:2;--f-accent:#F2C14E;--f-on-accent:#2A0508;--f-display-font:"Rubik",system-ui,sans-serif;--f-bg:#0B0B0D;--f-ink:#fff;--divider:#2C2C36;--divider-strong:#4A4A58;--bg:var(--f-bg);--r-pill:var(--f-r-pill);--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.2,.8,.2,1);--ease:var(--ease-out);--ease-pop:cubic-bezier(.2,.8,.2,1);--hh:var(--f-header-h);--top:calc(var(--hh) + env(safe-area-inset-top))}
+:root{--f-accent:#F2C14E;--f-on-accent:#2A0508;--f-display-font:"Rubik",system-ui,sans-serif;--f-bg:#0B0B0D;--f-ink:#fff;--divider:#2C2C36;--divider-strong:#4A4A58;--bg:var(--f-bg);--r-pill:var(--f-r-pill);--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.2,.8,.2,1);--ease:var(--ease-out);--ease-pop:cubic-bezier(.2,.8,.2,1);--hh:var(--f-header-h);--top:calc(var(--hh) + env(safe-area-inset-top))}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 /* the page itself never scrolls or bounces: the game list is the only scroller */
 /* every control inherits Rubik: the browser default for buttons/inputs is the system font (Arial on many devices) */
@@ -32,10 +32,10 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
   list-style:none;padding:6px;border-radius:var(--f-r-card);background:#15151A;border:1px solid var(--divider);box-shadow:0 18px 40px rgba(0,0,0,.55)}
 .results[hidden],.sscrim[hidden]{display:none;opacity:0;pointer-events:none}
 .results[hidden]{transform:translateY(-6px) scale(.98)}
-.results,.sscrim{transition:opacity calc(.22s * var(--dur-scale)) var(--ease),transform calc(.22s * var(--dur-scale)) var(--ease),display calc(.22s * var(--dur-scale)) allow-discrete;transform-origin:top right}
+.results,.sscrim{transition:opacity 280ms var(--ease),transform 280ms var(--ease),display 280ms allow-discrete;transform-origin:top right}
 .sscrim{transition-property:opacity,display}
 @starting-style{.results{opacity:0;transform:translateY(-6px) scale(.98)}.sscrim{opacity:0}}
-.head.searching .search input{animation:gn-fade calc(90ms * var(--dur-scale)) var(--ease) both}
+.head.searching .search input{animation:gn-fade 180ms var(--ease) both}
 .results li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:var(--f-s2) 14px;border-radius:var(--f-r-field);font-size:var(--f-fs-md);font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
 .results li small{color:#8C8C9A;font-size:var(--f-fs-xs);font-weight:600;white-space:nowrap}
 .results li[aria-selected="true"],.results li:active{background:#26262E}
@@ -74,10 +74,10 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .g-gilded .l2 path:nth-child(n+2){display:none}
 
 /* depth: art drifts against the tilt, the card leans (set from app.js; transform/translate only) */
-.card{transition:transform calc(.7s * var(--dur-scale)) var(--ease)}
+.card{transition:transform 400ms var(--ease)}
 .card.tilting,.card.settling{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))}
-.card.tilting{will-change:transform;transition:transform calc(.18s * var(--dur-scale)) ease-out}
-.card.press{--sc:.985}
+.card.tilting{will-change:transform;transition:transform 360ms ease-out}
+.card.press{--sc:var(--f-press-scale)}
 .layer.l2,.layer.l3,.layer.fx{translate:var(--px,0) var(--py,0)}
 .game{overflow:clip}
 .layer.l1{overflow:hidden}
@@ -87,8 +87,8 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .g-mafia .knife{position:absolute;inset:0;opacity:0;transform:translate3d(17.5%,-46%,0) rotate(14deg);transform-origin:88% 23%;will-change:transform,opacity;backface-visibility:hidden}
 .g-mafia .slash{position:absolute;left:59%;top:57.5%;width:25.7%;aspect-ratio:103/3;margin-top:-.4%;border-radius:var(--f-r-field);background:#FFF4E6;opacity:0;transform-origin:0 50%;rotate:-26.565deg;scale:0 1;will-change:scale,opacity}
 .g-mafia.struck .knife{opacity:1;transform:none}
-.games.ready .g-mafia.strike .knife{animation:knife-in calc(.56s * var(--dur-scale)) linear calc(.45s * var(--dur-scale)) both}
-.games.ready .g-mafia.strike .slash{animation:slash calc(.45s * var(--dur-scale)) cubic-bezier(.2,.8,.2,1) calc(.85s * var(--dur-scale)) both}
+.games.ready .g-mafia.strike .knife{animation:knife-in 240ms linear 40ms both}
+.games.ready .g-mafia.strike .slash{animation:slash 120ms cubic-bezier(.2,.8,.2,1) 280ms both}
 @keyframes knife-in{
  0%{opacity:0;transform:translate3d(17.5%,-46%,0) rotate(14deg);animation-timing-function:cubic-bezier(.2,.8,.2,1)}
  18%{opacity:1}
@@ -98,18 +98,18 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 @keyframes slash{0%{opacity:.95;scale:0 1}55%{opacity:.9;scale:1 1}100%{opacity:0;scale:1 1}}
 /* Gilded Chamber: the sun rays spiral in on first reveal */
 .g-gilded:not(.seen) .l1 svg{opacity:0}
-.games.ready .g-gilded.seen .l1 svg{transform-origin:50% 125%;animation:spiral calc(1.6s * var(--dur-scale)) var(--ease) both}
+.games.ready .g-gilded.seen .l1 svg{transform-origin:50% 125%;animation:spiral 400ms var(--ease) both}
 @keyframes spiral{from{opacity:0;transform:scaleX(-1) rotate(120deg) scale(.3)}to{opacity:1;transform:scaleX(-1)}}
 /* Quest Night: the pennant on the tower holds still in its drawn resting pose (Nishant, Oct 28: no looping motion on the hub) */
 .g-quest .flag{position:absolute;left:25.15%;top:40.8%;width:10%;aspect-ratio:40/28}
 
 /* page in/out: the hub rises in; leaving a game eases the sheet away */
-.home{animation:home-in calc(90ms * var(--dur-scale)) var(--ease) both}
+.home{animation:home-in 180ms var(--ease) both}
 @keyframes home-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .leaving .sheet,.leaving .scrim{pointer-events:none}
-.leaving .sheet{scale:.96;opacity:0;transition:scale calc(.26s * var(--dur-scale)) var(--ease),opacity calc(.26s * var(--dur-scale)) var(--ease)}
+.leaving .sheet{scale:.96;opacity:0;transition:scale 280ms var(--ease),opacity 280ms var(--ease)}
 /* first reveal only: each card's content floats up into place the first time the card settles; afterwards it simply stays put */
-.games.ready .game :is(.badge,.name,.tag,.num,.cta){transition:opacity calc(.5s * var(--dur-scale)) var(--ease),transform calc(.7s * var(--dur-scale)) var(--ease);transition-delay:calc(var(--i,0)*70ms*var(--dur-scale))}
+.games.ready .game :is(.badge,.name,.tag,.num,.cta){transition:opacity 240ms var(--ease),transform 300ms var(--ease);transition-delay:calc(var(--i,0)*25ms)}
 .games.ready .game:not(.seen) :is(.badge,.name,.tag,.num,.cta){opacity:0;transform:translateY(30px)}
 .games.ready .game:not(.seen) .name{transform:translateY(46px)}
 .games.ready .game.seen :is(.badge,.name,.tag,.num,.cta){opacity:1;transform:none}
@@ -131,7 +131,7 @@ a.card:active .cta{opacity:.7}
 .rail button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
 /* the current dot grows into a pill: a 22px pill on ::after fades and scales in (transform and opacity only, no height animation) */
 .rail button span{position:relative;display:block;width:6px;height:6px;border-radius:var(--f-r-field);background:rgba(255,255,255,.55)}
-.rail button span::after{content:"";position:absolute;left:0;top:-8px;width:6px;height:22px;border-radius:var(--f-r-field);background:#fff;opacity:0;transform:scaleY(.28);transition:opacity calc(90ms * var(--dur-scale)) var(--ease),transform calc(90ms * var(--dur-scale)) var(--ease)}
+.rail button span::after{content:"";position:absolute;left:0;top:-8px;width:6px;height:22px;border-radius:var(--f-r-field);background:#fff;opacity:0;transform:scaleY(.28);transition:opacity 180ms var(--ease),transform 180ms var(--ease)}
 .rail button[aria-current="true"] span::after{opacity:1;transform:none}
 .rail button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:var(--f-r-field)}
 
@@ -169,8 +169,8 @@ a.card:active .cta{opacity:.7}
 .sheet-about{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;margin-top:var(--f-s5);font-size:var(--f-fs-md);line-height:1.5;font-weight:500;max-width:60ch}
 /* Play: the family primary (the one filled button on this screen), full width. Height, label size/weight, shadow and press are as on main (67e6115). */
 .go{flex:none;width:100%;margin-top:var(--f-s5);min-height:76px;font-size:34px;font-weight:900;letter-spacing:.01em;
-  box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform calc(.35s * var(--dur-scale)) var(--ease-pop)}
-.go:active{transform:translateY(5px) scale(.98);box-shadow:0 3px 0 rgba(0,0,0,.28)}
+  box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform var(--f-release) var(--ease-pop)}
+.go:active{transform:scale(var(--f-press-scale));box-shadow:0 3px 0 rgba(0,0,0,.28)}
 .go:focus-visible{outline:4px solid #fff;outline-offset:4px}
 /* The Gilded sheet is part of the Gilded look: its Play stays cream exactly as on main (it is that screen's one primary, in place of gold) */
 .sheet[data-game=gilded] .go{background:#FFE9C7;border-color:#FFE9C7;color:#3A0A0A}
@@ -187,9 +187,9 @@ a.card:active .cta{opacity:.7}
 @supports (view-transition-name:none){
   .sheet{view-transition-name:gsheet}
   ::view-transition-old(gsheet),::view-transition-new(gsheet){animation:none;mix-blend-mode:normal}
-  ::view-transition-new(gsheet):only-child{animation:gn-up calc(110ms * var(--dur-scale)) cubic-bezier(.2,.8,.2,1) both}
-  ::view-transition-old(gsheet):only-child{animation:gn-down calc(80ms * var(--dur-scale)) ease-in both}
-  ::view-transition-group(root){animation-duration:calc(.3s * var(--dur-scale))}
+  ::view-transition-new(gsheet):only-child{animation:gn-up 220ms cubic-bezier(.2,.8,.2,1) both}
+  ::view-transition-old(gsheet):only-child{animation:gn-down 160ms ease-in both}
+  ::view-transition-group(root){animation-duration:220ms}
 }
 @keyframes gn-up{from{transform:translateY(100%)}to{transform:none}}
 @keyframes gn-down{from{transform:none}to{transform:translateY(100%)}}
@@ -255,3 +255,7 @@ html.flat .layer.l2,html.flat .layer.l3,html.flat .layer.fx,html.flat .layer.l1 
   .rail{right:max(24px,env(safe-area-inset-right))}
   .sheet{max-width:720px}
 }
+
+/* press feedback (Nishant, 2026-10-29): lands on press-in in --f-press (120ms, never scaled); release in --f-release.
+   Cards and Play scale to .97; search result rows highlight instead. */
+@media (prefers-reduced-motion:no-preference){html:not(.flat) :is(.go:active,.card.tilting.press){transition-duration:var(--f-press)}}

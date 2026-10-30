@@ -10,7 +10,7 @@ test('overlay in the game colour fades in with the logo already at the pose (opa
   assert.match(js, /hand\.style\.cssText = 'position:fixed;inset:0;z-index:30;[^']*background:' \+ bg/);
   assert.match(js, /const bg = bgOf\[sheet\.dataset\.game\]/);
   assert.match(js, /const logo = src\.cloneNode\(true\)/);
-  assert.match(js, /const T = dur\(150\);\n\s+hand\.animate\(\[\{ opacity: 0 \}, \{ opacity: 1 \}\], \{ duration: T, easing: EASE, fill: 'forwards' \}\)/);
+  assert.match(js, /const T = dur\(300\);\n\s+hand\.animate\(\[\{ opacity: 0 \}, \{ opacity: 1 \}\], \{ duration: T, easing: EASE, fill: 'forwards' \}\)/);
   assert.doesNotMatch(js, /logo\.animate\(/, 'the logo itself never animates');
   assert.match(js, /setTimeout\(\(\) => \{ location\.href = href; \}, T \+ 10\)/);
   assert.match(js, /const EASE = 'cubic-bezier\(\.2,\.8,\.2,1\)'/);
@@ -31,9 +31,9 @@ test('prefetch on pointerenter, touchstart and focus (link rel=prefetch + specul
   assert.match(js, /l\.rel = 'prefetch'/);
   assert.match(js, /type = 'speculationrules'/);
 });
-test('reduced motion / flat mode navigates immediately; the sheet exit is the scaled 260ms; handoff clears on pageshow', () => {
+test('reduced motion / flat mode navigates immediately; the sheet exit is 280ms (scaled, within the 400ms budget); handoff clears on pageshow', () => {
   assert.match(js, /if \(flat\) return;\n\s+e\.preventDefault\(\)/);
-  assert.match(css, /\.leaving \.sheet\{[^}]*transition:scale calc\(\.26s \* var\(--dur-scale\)\)/);
+  assert.match(css, /\.leaving \.sheet\{[^}]*transition:scale 280ms/);
   assert.match(js, /addEventListener\('pageshow', clearHand\)/);
 });
 test('the Play link still carries the game href and an aria-label', () => {
