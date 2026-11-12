@@ -18,7 +18,7 @@ Game Night is the home page for a set of party and board-game companion apps tha
 - Installable PWA: a web app manifest, an install hint (an "Install app" button on Chromium, short how-to steps on iOS) and a service worker that keeps the page usable offline.
 - Respects `prefers-reduced-motion`. Low-end devices and browsers without `backdrop-filter` get a solid sheet instead of a blurred one.
 - Custom 404 and error pages. The old `games.hatethespurs.com` host 301-redirects to the canonical domain.
-- Games can be hidden behind a `visible` flag in `public/games.js`. The Odd Card and Black Aces are listed there but hidden for now.
+- Games can be hidden behind a `visible` flag in `public/games.js`. Black Aces is listed there but hidden; it now lives on as a mode of Mafia Night.
 
 ## Stack
 

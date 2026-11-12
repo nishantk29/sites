@@ -36,7 +36,7 @@ window.GAMES = [
   {
     id: "gilded", cls: "gilded", visible: true, bg: "#F07A22",
     name: "The Gilded Chamber",
-    href: "https://secrethitler.hatethespurs.com",
+    href: "https://gilded.hatethespurs.com",
     players: "5 to 10 players",
     tag: "Unmask the Boss.",
     about: "The Loyalists and the Syndicate fight over the Chamber. Elect a government, pass Reforms and Decrees, and use the powers each Decree unlocks. The Syndicate hides its Boss until the end.",
@@ -79,12 +79,12 @@ window.GAMES = [
     ]
   },
   {
-    id: "odd", cls: "odd", visible: false,
+    id: "odd", cls: "odd", visible: true,
     name: "The Odd Card",
     href: "https://oddcard.hatethespurs.com",
     players: "4 to 12 players",
-    tag: "One black card. One spy.",
-    about: "A quick spy game for a regular deck. Everyone gets a red card except the spy, who gets a black one. Red cards see the secret word, the spy only sees the category. Give one-word clues, point at the spy on three, and score points over quick rounds. The app reads every step aloud with you and keeps score.",
+    tag: "Everyone knows the word but one.",
+    about: "A word game for the same room. Everyone gets the secret word except the Odd Card, who only sees the category and has to bluff through a round of one-word clues. Then the table votes. Play on one phone passed around, or on everyone's own phone with a room code. The app keeps score.",
     count: "4–12",
     art: [
       `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="120" r="170" fill="#1FB6B0" opacity=".22"/><path d="M-20 200L120 60H170L10 240Z" fill="#000" opacity=".15"/></svg>`,

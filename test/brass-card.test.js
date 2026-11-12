@@ -11,7 +11,7 @@ test('Brass Wallet card: visible, links to brass.hatethespurs.com, sits after th
   assert.equal(b.name, 'Brass Wallet');
   assert.equal(b.players, '2 to 4 players');
   const ids = games.filter((g) => g.visible).map((g) => g.id);
-  assert.deepEqual(ids, ['mafia', 'quest', 'gilded', 'brass']);
+  assert.deepEqual(ids, ['mafia', 'quest', 'gilded', 'brass', 'odd']);
 });
 
 test('Brass Wallet card is static: no fx layer, no animation in its art, no Limelight', () => {

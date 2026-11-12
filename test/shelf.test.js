@@ -49,14 +49,16 @@ test('rail keeps one dot per shelf item (games + coming soon) and the snap scrol
   assert.match(app, /rail\.innerHTML = items\.map/);
 });
 test('Gilded: the games.js entry (art layers, colours, badge, text) is unchanged from origin/main', () => {
-  const hash = (g) => crypto.createHash('sha256').update(JSON.stringify(g)).digest('hex');
+  // The look is locked; only the link moved (secrethitler -> gilded.hatethespurs.com, Nov 2026), so href is checked on its own.
+  const hash = (g) => crypto.createHash('sha256').update(JSON.stringify({ ...g, href: undefined })).digest('hex');
   const gilded = loadGames().find((g) => g.id === 'gilded');
-  assert.equal(hash(gilded), '9aa99fb8cb11dbd9b5a116e1c0b70d72da57f9dc6a2275f842f4d1e4d3e78cc4');
+  assert.equal(gilded.href, 'https://gilded.hatethespurs.com');
+  assert.equal(hash(gilded), '85b9612fb4438a1172c6947a05830cb45836e49eda5e614378ca28cd2c5c10ec');
   let main;
   try { main = execFileSync('git', ['show', 'origin/main:public/games.js'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return; }
   const win = {}; vm.runInNewContext(main, { window: win });
   const was = JSON.parse(JSON.stringify(win.GAMES)).find((g) => g.id === 'gilded');
-  for (const k of ['art', 'fx', 'bg', 'name', 'tag', 'players', 'about', 'count', 'cls', 'href', 'visible']) assert.deepEqual(gilded[k], was[k], k);
+  for (const k of ['art', 'fx', 'bg', 'name', 'tag', 'players', 'about', 'count', 'cls', 'visible']) assert.deepEqual(gilded[k], was[k], k);
 });
 test('Gilded: every .g-gilded CSS rule is unchanged from origin/main', (t) => {
   let main;

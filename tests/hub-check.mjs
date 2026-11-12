@@ -189,7 +189,7 @@ try {
   await sleep(300);
   check(!hiddenRe.test(await page.evaluate(() => document.documentElement.outerHTML)), 'hidden game / alt names still absent from DOM after searching');
 
-  const want = { 'Mafia Night': 'https://mafia.hatethespurs.com', 'Quest Night': 'https://avalon.hatethespurs.com', 'The Gilded Chamber': 'https://secrethitler.hatethespurs.com' };
+  const want = { 'Mafia Night': 'https://mafia.hatethespurs.com', 'Quest Night': 'https://avalon.hatethespurs.com', 'The Gilded Chamber': 'https://gilded.hatethespurs.com' };
   for (const [name, href] of Object.entries(want)) {
     const card = (await page.$$('a.card'))[Object.keys(want).indexOf(name)];
     await card.tap();
