@@ -1,5 +1,7 @@
 # Black Aces
 
+> **Status:** superseded. Playing with a regular deck is now a mode of [Mafia Night](https://mafia.hatethespurs.com/?mode=cards), and blackaces.hatethespurs.com redirects there. This repo keeps the original standalone version.
+
 An original werewolf-style social deduction game for **5-14 players plus a storyteller**, played with a regular 52-card deck. The app is the storyteller: one person (the host) runs it on their phone, does not play, and reads out exactly the lines and gestures it shows. No accounts, no server state, no network calls after load. Progress is saved to `localStorage`, so a refresh resumes.
 
 ## How to play
