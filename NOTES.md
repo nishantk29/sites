@@ -28,7 +28,14 @@ Local, Node 22 on the dev box (`node scripts/bench-cpu.mjs`), field-picking deco
 Board assembly for 8 stations once feeds are decoded: p50 0.24 ms, p90 0.73 ms.
 The full generated decoder was about 2x slower (1-7 feed: 19 ms first, 2.0 ms p50), which is why the Worker uses the field-picking one; a unit test checks both give identical output.
 
-Live numbers come from Workers analytics (`workersInvocationsAdaptive` cpuTime quantiles); see the PR for the latest reading.
+Live, from Workers analytics (`workersInvocationsAdaptive`, 2:20-2:50 PM ET on 2026-11-19, test traffic: Playwright runs plus scripted API calls; all requests, static and API):
+| Version | Requests | CPU p50 | p75 | p90 | p99 | max | Errors |
+|---|---|---|---|---|---|---|---|
+| c3c921e5 (full decoder, base64 assets) | 165 | 1.0 ms | 1.6 ms | 8.7 ms | 22.3 ms | 44.8 ms | 0 |
+| 188ff004 (same code, CSS change) | 400 | 0.8 ms | 1.4 ms | 4.3 ms | 26.5 ms | 67.1 ms | 0 |
+| d4f2ed9d (field-picking decoder, string assets) | 173 | 0.35 ms | 0.54 ms | 0.91 ms | 36.6 ms | 40.2 ms | 0 |
+
+The p99 tail is the first request in a new isolate doing a cache-miss decode while V8 is still cold. No request has failed with exceededCpu. If that ever shows up in analytics, the next step is a Cron-free fix: lower the 1-7 feed work further by splitting its cache entry per stop group, not a paid plan.
 
 Design for the budget: only the feeds needed by the requested stations are fetched and decoded; decoded feeds are cached 20 s in the edge Cache API and in isolate memory, whole responses 10 s. A cache miss on the 1-7 feed in a brand-new isolate is the one path that can go past 10 ms; Cloudflare allows occasional overruns per isolate, and it happens at most once per feed per 20 s per data centre.
 
