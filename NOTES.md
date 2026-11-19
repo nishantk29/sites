@@ -1,0 +1,45 @@
+# NOTES
+
+## Deploy history (times ET)
+| When (2026-11-19) | Version id | Deployment id | What |
+|---|---|---|---|
+| 2:22 PM | c3c921e5-91fb-4ac4-9ab7-f57b7264c4ec | fe822ea3-d045-41c7-8732-69e43b23ef3f | First deploy |
+| 2:22 PM | 188ff004-e34f-41eb-b7ba-a8e36198e229 | ee6111e0-a34a-4cd5-a5ac-8cc4798e8e14 | Two wider columns on desktop |
+| 2:25 PM | d4f2ed9d-4485-4415-a399-7cb3dc90b25b | d17ae796-3bb0-48e3-963e-01d01c427f7a | Field-picking decoder, assets as plain strings |
+
+Custom domain: `trains.hatethespurs.com` (Workers custom domain id af76a1adac0d2e7f0f194044a6569d158106b1f0). workers.dev and preview URLs are off.
+
+**Rollback:** redeploy the previous version id, e.g. `wrangler rollback 188ff004-e34f-41eb-b7ba-a8e36198e229` or the dashboard (Worker > Deployments > Rollback). To take the site down entirely, remove the custom domain; nothing else depends on this Worker.
+
+### How it was deployed
+The production upload went through the Cloudflare API with an OAuth session that can't send the static-assets upload token, so the deploy wraps the bundled Worker (`wrangler deploy --dry-run --outdir dist`) in a small entry module that embeds the files from `public/` as strings and provides `env.ASSETS`. The Worker code is the same. A normal `wrangler deploy` (with an API token) uses real Workers Static Assets from `wrangler.jsonc` instead; both paths pass the same Playwright suite.
+
+## CPU (Workers Free: 10 ms per request)
+Local, Node 22 on the dev box (`node scripts/bench-cpu.mjs`), field-picking decoder:
+| Feed | Size | First decode in a fresh process | Warm p50 | Warm p90 | Cached JSON parse p50 |
+|---|---|---|---|---|---|
+| 1-7 (largest) | 179 KB | 9.4 ms | 1.5 ms | 4.9 ms | 0.6 ms |
+| ACE | 112 KB | 1.5 ms | 0.5 ms | 1.2 ms | 0.3 ms |
+| BDFM | 177 KB | 1.0 ms | 0.7 ms | 1.1 ms | 0.5 ms |
+| NQRW | 131 KB | 0.6 ms | 0.5 ms | 1.0 ms | 0.4 ms |
+| LIRR | 74 KB | 0.3 ms | 0.3 ms | 0.3 ms | 0.2 ms |
+| G, JZ, L, SI | 7-25 KB | under 0.7 ms | under 0.2 ms | under 1 ms | under 0.1 ms |
+
+Board assembly for 8 stations once feeds are decoded: p50 0.24 ms, p90 0.73 ms.
+The full generated decoder was about 2x slower (1-7 feed: 19 ms first, 2.0 ms p50), which is why the Worker uses the field-picking one; a unit test checks both give identical output.
+
+Live, from Workers analytics (`workersInvocationsAdaptive`, 2:20-2:50 PM ET on 2026-11-19, test traffic: Playwright runs plus scripted API calls; all requests, static and API):
+| Version | Requests | CPU p50 | p75 | p90 | p99 | max | Errors |
+|---|---|---|---|---|---|---|---|
+| c3c921e5 (full decoder, base64 assets) | 165 | 1.0 ms | 1.6 ms | 8.7 ms | 22.3 ms | 44.8 ms | 0 |
+| 188ff004 (same code, CSS change) | 400 | 0.8 ms | 1.4 ms | 4.3 ms | 26.5 ms | 67.1 ms | 0 |
+| d4f2ed9d (field-picking decoder, string assets) | 173 | 0.35 ms | 0.54 ms | 0.91 ms | 36.6 ms | 40.2 ms | 0 |
+
+The p99 tail is the first request in a new isolate doing a cache-miss decode while V8 is still cold. No request has failed with exceededCpu. If that ever shows up in analytics, the next step is a Cron-free fix: lower the 1-7 feed work further by splitting its cache entry per stop group, not a paid plan.
+
+Design for the budget: only the feeds needed by the requested stations are fetched and decoded; decoded feeds are cached 20 s in the edge Cache API and in isolate memory, whole responses 10 s. A cache miss on the 1-7 feed in a brand-new isolate is the one path that can go past 10 ms; Cloudflare allows occasional overruns per isolate, and it happens at most once per feed per 20 s per data centre.
+
+## Data
+- `npm run data` rebuilds `public/data/` and `src/data/stop-names.json` from the static GTFS zips (subway 2026-07-31 build, LIRR 2026-11-16 build, PATH mdb-517 feed version "UTC: 22-May-2025", valid to 2026-06-01).
+- The PATH timetable is expired, so scheduled PATH cards say "older PATH timetable". Refresh it when the Port Authority publishes a new GTFS (the producer URL returned HTTP 500 on 2026-11-19; the Mobility Database mirror worked).
+- Station complexes: same-name subway stations within 250 m are merged (Times Sq-42 St covers 1/2/3, 7, S and N/Q/R/W). 42 St-Port Authority (A/C/E) has a different name and stays separate.

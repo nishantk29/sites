@@ -1,0 +1,136 @@
+// nyc-trains Worker: static assets + one JSON endpoint.
+// Free-plan budget (10 ms CPU/request): decode only the feeds the requested stations need,
+// and cache decoded feeds (~20 s) and whole responses (~10 s) in the edge Cache API.
+import { decodeFeed } from './lib/decode.js';
+import { parseRidepath } from './lib/path.js';
+import { buildBoard } from './lib/board.js';
+import { FEEDS } from './lib/feeds.js';
+import stationsFile from '../public/data/stations.json';
+import names from './data/stop-names.json';
+
+const STATIONS = new Map(stationsFile.stations.map((s) => [s.id, s]));
+const FEED_TTL_S = 20;
+const BOARD_TTL_S = 10;
+const MAX_IDS = 8;
+const UPSTREAM_TIMEOUT_MS = 5000;
+const CACHE_ORIGIN = 'https://cache.nyc-trains.internal';
+const nameOf = (id) => names[id] || '';
+
+// Per-isolate memory cache sits in front of the Cache API to skip even the JSON parse.
+const mem = new Map();
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/board') return board(request, url, env, ctx);
+    if (url.pathname === '/api/health') return json({ ok: true, now: Math.floor(Date.now() / 1000) }, 0);
+    if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 0, 404);
+    return env.ASSETS.fetch(request);
+  },
+};
+
+async function board(request, url, env, ctx) {
+  const ids = [...new Set((url.searchParams.get('ids') || '').split(',').filter(Boolean))].sort();
+  if (!ids.length) return json({ error: 'ids required' }, 0, 400);
+  if (ids.length > MAX_IDS) return json({ error: `at most ${MAX_IDS} stations` }, 0, 400);
+  const stations = ids.map((id) => STATIONS.get(id));
+  if (stations.some((s) => !s)) return json({ error: 'unknown station id' }, 0, 400);
+
+  const cache = caches.default;
+  const key = new Request(`${CACHE_ORIGIN}/board?ids=${encodeURIComponent(ids.join(','))}`);
+  const hit = await cache.match(key);
+  if (hit) return withHeader(hit, 'x-board-cache', 'hit');
+
+  const now = Math.floor(Date.now() / 1000);
+  const feedKeys = [...new Set(stations.filter((s) => s.sys !== 'path').flatMap((s) => s.feeds))];
+  const pathCodes = stations.filter((s) => s.sys === 'path').map((s) => s.code);
+
+  const [feedResults, pathLive] = await Promise.all([
+    Promise.all(feedKeys.map((k) => settle(getFeed(k, cache, ctx)))),
+    pathCodes.length ? settle(getPathLive(cache, ctx, now)) : undefined,
+  ]);
+  const feeds = Object.fromEntries(feedKeys.map((k, i) => [k, feedResults[i]]));
+
+  // Scheduled PATH times are only loaded for stations live data can't cover.
+  const pathSchedule = {};
+  const needSched = pathCodes.filter((c) => !(pathLive?.ok && pathLive.data[c] && now - pathLive.data[c].updated <= 600));
+  await Promise.all(needSched.map(async (code) => {
+    const r = await settle(loadSchedule(env, url, code));
+    if (r.ok) pathSchedule[code] = r.data;
+  }));
+
+  const body = { now, stations: buildBoard(stations, { feeds, pathLive, pathSchedule }, now, nameOf) };
+  const res = json(body, BOARD_TTL_S);
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return withHeader(res, 'x-board-cache', 'miss');
+}
+
+async function getFeed(feedKey, cache, ctx) {
+  const m = mem.get(feedKey);
+  const nowMs = Date.now();
+  if (m && nowMs - m.at < FEED_TTL_S * 1000) return m.data;
+  const key = new Request(`${CACHE_ORIGIN}/feed/${feedKey}`);
+  const hit = await cache.match(key);
+  if (hit) {
+    const at = Number(hit.headers.get('x-fetched-at')) || nowMs;
+    const data = await hit.json();
+    mem.set(feedKey, { at, data });
+    return data;
+  }
+  const r = await fetch(FEEDS[feedKey], { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
+  if (!r.ok) throw new Error(`${feedKey}: HTTP ${r.status}`);
+  const data = decodeFeed(new Uint8Array(await r.arrayBuffer()));
+  mem.set(feedKey, { at: nowMs, data });
+  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(data), {
+    headers: { 'content-type': 'application/json', 'cache-control': `s-maxage=${FEED_TTL_S}`, 'x-fetched-at': String(nowMs) },
+  })));
+  return data;
+}
+
+async function getPathLive(cache, ctx, now) {
+  const m = mem.get('path');
+  if (m && Date.now() - m.at < FEED_TTL_S * 1000) return m.data;
+  const key = new Request(`${CACHE_ORIGIN}/feed/path`);
+  const hit = await cache.match(key);
+  const raw = hit ? await hit.json() : await fetchRidepath();
+  if (!hit) {
+    ctx.waitUntil(cache.put(key, new Response(JSON.stringify(raw), {
+      headers: { 'content-type': 'application/json', 'cache-control': `s-maxage=${FEED_TTL_S}` },
+    })));
+  }
+  const data = parseRidepath(raw, now);
+  mem.set('path', { at: Date.now(), data });
+  return data;
+}
+
+async function fetchRidepath() {
+  const r = await fetch(FEEDS.path, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS), headers: { accept: 'application/json' } });
+  if (!r.ok) throw new Error(`path: HTTP ${r.status}`);
+  return r.json();
+}
+
+async function loadSchedule(env, url, code) {
+  const r = await env.ASSETS.fetch(new URL(`/data/path-schedule/${code}.json`, url));
+  if (!r.ok) throw new Error(`schedule ${code}: HTTP ${r.status}`);
+  return r.json();
+}
+
+async function settle(p) {
+  try { return { ok: true, data: await p }; } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+}
+
+function json(body, maxAge, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': maxAge ? `public, max-age=${maxAge}` : 'no-store',
+    },
+  });
+}
+
+function withHeader(res, k, v) {
+  const r = new Response(res.body, res);
+  r.headers.set(k, v);
+  return r;
+}

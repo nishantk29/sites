@@ -1,0 +1,22 @@
+{
+  "name": "nyc-trains",
+  "version": "1.0.0",
+  "description": "Live NYC subway, LIRR and PATH arrivals",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "wrangler dev --port 8787",
+    "data": "node scripts/build-data.mjs",
+    "e2e": "playwright test"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "pbf": "^5.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "fflate": "^0.8.3",
+    "vitest": "^5.1.1",
+    "wrangler": "^4.165.0"
+  }
+}
