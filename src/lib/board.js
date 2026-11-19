@@ -1,7 +1,7 @@
 // Assemble the per-station board from whatever sources loaded. Pure.
 // Partial failure: a failed source marks only the stations that need it as unavailable.
 import { arrivalsFor } from './arrivals.js';
-import { staleness } from './staleness.js';
+import { staleness, PATH_STALE_AFTER_S } from './staleness.js';
 import { scheduledPath } from './path.js';
 
 /**
@@ -38,7 +38,7 @@ function pathCard(st, src, now) {
   const live = src.pathLive;
   const row = live && live.ok && live.data ? live.data[st.code] : undefined;
   if (row) {
-    const fresh = staleness(row.updated, now);
+    const fresh = staleness(row.updated, now, PATH_STALE_AFTER_S);
     if (fresh.state !== 'dead') return { id: st.id, status: 'ok', source: 'live', updated: row.updated, fresh, groups: row.groups };
   }
   const sched = src.pathSchedule && src.pathSchedule[st.code];

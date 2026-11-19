@@ -85,6 +85,10 @@ describe('staleness (MTA: say so when > 60 s behind)', () => {
     expect(staleness(1000, 1000 + 601).state).toBe('dead');
     expect(staleness(0, 1000).state).toBe('unknown');
   });
+  it('PATH cards use the 2-minute threshold and say so', () => {
+    const b = buildBoard([hob], { feeds: {}, pathLive: { ok: true, data: { HOB: { updated: 900, groups: [] } } } }, 1000, nameOf);
+    expect(b[0].fresh).toMatchObject({ state: 'fresh', staleAfterS: 120 });
+  });
 });
 
 describe('PATH', () => {

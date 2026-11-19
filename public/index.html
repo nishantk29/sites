@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NYC Trains</title>
+<meta name="description" content="Next subway, LIRR and PATH trains for your saved stops.">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="topbar" data-testid="topbar">
+  <div class="bar-inner">
+    <p class="title">NYC Trains</p>
+    <div class="bar-actions">
+      <button type="button" class="btn btn-primary" id="add-btn" aria-label="Add a stop">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Add stop</span>
+      </button>
+      <button type="button" class="btn btn-icon" id="settings-btn" aria-label="Settings">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <h1 class="sr-only">Next trains at your saved stops</h1>
+  <div id="callout" class="callout" role="status" hidden>Can't reach the server. Retrying.</div>
+  <div id="cards" class="cards"></div>
+  <div id="empty" class="empty" hidden>
+    <p>Add a stop to see its next trains.</p>
+    <button type="button" class="btn btn-primary" id="empty-add">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Add stop</span>
+    </button>
+  </div>
+</main>
+
+<footer class="footer">
+  <p data-testid="attribution">Subway and LIRR data from MTA. PATH data from the Port Authority of NY &amp; NJ (unofficial live feed; scheduled times when it is down). Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ.</p>
+</footer>
+
+<dialog id="picker" class="sheet" data-testid="picker" aria-labelledby="picker-title">
+  <div class="sheet-head">
+    <h2 id="picker-title">Add a stop</h2>
+    <button type="button" class="btn btn-icon" id="picker-close" aria-label="Close">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="search">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="search" type="search" aria-label="Search stations" placeholder="Station name" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+  </div>
+  <p id="picker-note" class="note" hidden></p>
+  <ul id="results" class="results"></ul>
+</dialog>
+
+<dialog id="settings" class="sheet" aria-labelledby="settings-title">
+  <div class="sheet-head">
+    <h2 id="settings-title">Settings</h2>
+    <button type="button" class="btn btn-icon" id="settings-close" aria-label="Close">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <fieldset class="setting">
+    <legend>Theme</legend>
+    <div class="seg">
+      <label><input type="radio" name="theme" value="system"><span>System</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+    </div>
+  </fieldset>
+  <div class="setting row-setting">
+    <div>
+      <label for="solid">Solid bars</label>
+      <p class="note">Use opaque bars instead of frosted glass.</p>
+    </div>
+    <input type="checkbox" role="switch" id="solid" class="switch">
+  </div>
+</dialog>
+</body>
+</html>
