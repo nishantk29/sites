@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { decodeFeed, compactFeed } from '../../src/lib/decode.js';
+import { PbfReader } from 'pbf';
+import { readFeedMessage } from '../../src/lib/gtfs-realtime.gen.js';
 import { arrivalsFor } from '../../src/lib/arrivals.js';
 import { staleness } from '../../src/lib/staleness.js';
 import { parseRidepath, scheduledPath, nyClock } from '../../src/lib/path.js';
@@ -22,6 +24,12 @@ describe('decodeFeed (real captured feeds)', () => {
     expect(['N', 'Q', 'R', 'W']).toContain(route);
     expect(t).toBeGreaterThan(1.7e9);
     expect(last).toMatch(/^[A-Z0-9]+[NS]$/);
+  });
+  it('the fast field-picking decoder matches the full generated decoder exactly', () => {
+    for (const f of ['nqrw.pbf', 'lirr.pbf']) {
+      const bytes = fx(f);
+      expect(decodeFeed(bytes)).toEqual(compactFeed(readFeedMessage(new PbfReader(bytes))));
+    }
   });
   it('decodes the LIRR feed', () => {
     const f = decodeFeed(fx('lirr.pbf'));
