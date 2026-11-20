@@ -32,8 +32,9 @@ Game Night is the home page for a set of party and board-game companion apps tha
 
 ```
 src/worker.js          Worker: 301 for the old host, else serve public/; unknown paths get 404.html, errors get error.html
-public/index.html      page shell
+public/index.html      page shell; visible game cards are pre-rendered so the links work without JavaScript
 public/games.js        the game list (name, link, players, copy, SVG art, visible flag)
+scripts/prerender-games.mjs  writes those cards into index.html (run after editing games.js)
 public/app.js          renders the cards, dot rail, search and bottom sheet
 public/back-sheet.js   makes Back close an open sheet instead of leaving the page
 public/sw.js           service worker: network-first pages and code, cache-first fonts and icons
