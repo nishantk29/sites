@@ -12,7 +12,7 @@ Live arrivals for NYC subway, LIRR and PATH stations, phone first. Served by one
 
 ## Data and terms
 - Subway and LIRR: MTA GTFS and GTFS-realtime (https://api.mta.info). No API key is needed. Data is redistributed as obtained; the app does not claim MTA endorsement and says so in its footer.
-- PATH: Port Authority of NY & NJ. Live times from the unofficial `ridepath.json`; schedules from the PATH GTFS published via the Mobility Database (feed mdb-517). The bundled PATH timetable is valid 2025-05-22 to 2026-06-01 and is labelled as an older timetable when shown.
+- PATH: Port Authority of NY & NJ. Live times from the unofficial `ridepath.json`; schedules from the PATH GTFS published via the Mobility Database (feed mdb-517). The bundled PATH timetable is valid 2025-05-22 to 2026-06-01 (still the latest Mobility Database mdb-517 feed as of 2026-11-20) and is labelled as an older timetable when shown.
 
 ## Develop
 ```
