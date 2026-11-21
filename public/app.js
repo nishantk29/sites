@@ -14,6 +14,7 @@
   const sheet = document.getElementById('sheet');
   const grab = document.getElementById('grab');
   const go = document.getElementById('go');
+  const tip = document.getElementById('tip');
   const games = document.getElementById('games');
 
   // ---- render the game list from games.js (visible flag decides what shows; hidden games never reach the DOM) ----
@@ -235,6 +236,7 @@
     document.getElementById('sheet-badge').innerHTML = card.querySelector('.badge').innerHTML;
     go.href = card.getAttribute('href');
     go.setAttribute('aria-label', 'Play ' + card.dataset.name);
+    tip.textContent = go.getAttribute('aria-label');
     sheet.hidden = false; scrim.hidden = false;
     root.dataset.pwaQuiet = '1'; // the install banner waits: Play is the one gold button
     home.inert = true; document.body.classList.add('open');
@@ -399,6 +401,26 @@
     setTimeout(() => { location.href = href; }, T + 10);
   });
   addEventListener('pageshow', clearHand);
+
+  // ---- Play tooltip: the shared #tip says what aria-label says, on mouse hover (fine pointers) and keyboard focus ----
+  // Touch never shows it, a press hides it at once (nothing waits on it), Escape hides it before it closes the sheet.
+  const hoverOK = matchMedia('(hover:hover) and (pointer:fine)');
+  const showTip = () => {
+    if (!isOpen || closing || leaving) return;
+    const r = go.getBoundingClientRect();
+    tip.style.setProperty('--x', (r.left + r.width / 2).toFixed(1) + 'px');
+    tip.style.setProperty('--y', r.top.toFixed(1) + 'px');
+    tip.classList.add('on');
+  };
+  const hideTip = () => tip.classList.remove('on');
+  go.setAttribute('aria-describedby', 'tip');
+  go.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && hoverOK.matches) showTip(); });
+  go.addEventListener('pointerleave', () => { if (!go.matches(':focus-visible')) hideTip(); });
+  go.addEventListener('focus', () => { if (go.matches(':focus-visible')) showTip(); });
+  ['blur', 'pointerdown', 'click'].forEach((t) => go.addEventListener(t, hideTip));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && tip.classList.contains('on')) { e.stopPropagation(); hideTip(); }
+  }, true);
 
   // restore a popped card when the page returns from a game (bfcache)
   addEventListener('pageshow', (e) => {
