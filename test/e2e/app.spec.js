@@ -96,3 +96,40 @@ test('glass only on chrome, solid fallback, theme, targets', async ({ page }, in
     expect(await b.evaluate((el) => (el.getAttribute('aria-label') || el.textContent).trim().length)).toBeGreaterThan(0);
   }
 });
+
+test('remove button tooltip: keyboard focus, Escape, re-render, reduced motion, tap', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const card = page.locator('[data-testid="card"][data-station-id="sub:127"]');
+  await expect(card).toBeVisible();
+  const remove = card.getByRole('button', { name: 'Remove Times Sq-42 St' });
+  for (let i = 0; i < 8 && !(await remove.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('Tab');
+  await expect(remove).toBeFocused();
+
+  const tip = page.getByRole('tooltip');
+  await expect(tip).toBeVisible();
+  await expect(tip).toHaveText('Remove Times Sq-42 St');
+  await expect(remove).toHaveAttribute('aria-describedby', 'tip');
+  expect(await tip.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s');
+  expect(await tip.evaluate((el) => !!el.closest('#cards'))).toBe(false);
+  const box = await remove.boundingBox();
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+
+  // A poll replaces every card; the tooltip follows focus to the new button.
+  const polled = page.waitForResponse('**/api/board**');
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await polled;
+  await expect(remove).toBeFocused();
+  await expect(tip).toBeVisible();
+  await expect(tip).toHaveText('Remove Times Sq-42 St');
+  await expect(remove).toHaveAttribute('aria-describedby', 'tip');
+
+  await page.keyboard.press('Escape');
+  await expect(tip).toBeHidden();
+  await expect(remove).not.toHaveAttribute('aria-describedby', 'tip');
+
+  if (info.project.name.startsWith('phone')) await remove.tap(); else await remove.click();
+  await expect(card).toHaveCount(0);
+  await expect(tip).toBeHidden();
+});
