@@ -54,7 +54,7 @@ body{position:fixed;inset:0;width:100%;height:100%;background:var(--bg);overflow
 .card{--r:30px;position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;
   width:100%;min-width:0;padding:26px 40px 28px 24px;border-radius:var(--r);text-decoration:none;color:var(--ink);
   touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}
-.card:focus-visible{outline:4px solid #fff;outline-offset:-6px}
+.card:focus-visible{outline:4px solid var(--f-ink);outline-offset:-6px}
 .layer{position:absolute;inset:0;border-radius:var(--r);clip-path:inset(0 round var(--r));pointer-events:none}
 .layer.base{background:var(--c)}
 .layer svg{display:block;width:100%;height:100%}
@@ -170,8 +170,17 @@ a.card:active .cta{opacity:.7}
 /* Play: the family primary (the one filled button on this screen), full width. Height, label size/weight, shadow and press are as on main (67e6115). */
 .go{flex:none;width:100%;margin-top:var(--f-s5);min-height:76px;font-size:34px;font-weight:900;letter-spacing:.01em;
   box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform var(--f-release) var(--ease-pop)}
+/* hover (mouse only): a 2px lift on a deeper shadow, transform only, so the fill (gold, or the Gilded cream) never changes.
+   Same specificity as .go:active and written before it, so the press always wins. (flat = reduced motion, so this covers both) */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.go:hover{transform:translateY(-2px);box-shadow:0 10px 0 rgba(0,0,0,.28)}}
 .go:active{transform:scale(var(--f-press-scale));box-shadow:0 3px 0 rgba(0,0,0,.28)}
-.go:focus-visible{outline:4px solid #fff;outline-offset:4px}
+/* the family ring (3px, 3px gap) in the hub ink: a gold ring would melt into the gold button */
+.go:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+/* Play tooltip: one shared #tip outside the sheet, placed by app.js via --x/--y; fades in (opacity only), hides at once */
+.tip{position:fixed;left:var(--x,0);top:var(--y,0);z-index:12;transform:translate(-50%,calc(-100% - var(--f-s3)));
+  padding:var(--f-s2) var(--f-s3);border-radius:var(--f-r-field);background:var(--f-bg);border:1px solid var(--divider-strong);color:var(--f-ink);
+  font-size:var(--f-fs-sm);font-weight:600;line-height:1.2;white-space:nowrap;pointer-events:none;visibility:hidden;opacity:0}
+.tip.on{visibility:visible;opacity:1;transition:opacity var(--f-dur-fast) var(--ease)}
 /* The Gilded sheet is part of the Gilded look: its Play stays cream exactly as on main (it is that screen's one primary, in place of gold) */
 .sheet[data-game=gilded] .go{background:#FFE9C7;border-color:#FFE9C7;color:#3A0A0A}
 
@@ -216,7 +225,7 @@ html:has(.pwa-bar) .foot .f-footer{padding-bottom:calc(var(--f-s8) + var(--f-s6)
 
 /* reduced motion: the transitions go too */
 @media (prefers-reduced-motion:reduce){
-  .go,.rail button span,.rail button span::after,.results,.sscrim{transition:none}
+  .go,.tip.on,.rail button span,.rail button span::after,.results,.sscrim{transition:none}
   .games.ready .game :is(.badge,.name,.tag,.num,.cta){opacity:1!important;transform:none!important;transition:none!important}
   .head.searching .search input{animation:none}
   .home,.games.ready .g-mafia.strike .knife,.games.ready .g-mafia.strike .slash,.games.ready .g-gilded.seen .l1 svg,.g-quest.on .flag{animation:none}
@@ -226,7 +235,7 @@ html:has(.pwa-bar) .foot .f-footer{padding-bottom:calc(var(--f-s8) + var(--f-s6)
   .layer.l2,.layer.l3,.layer.fx,.layer.l1 svg{translate:none;scale:none}
 }
 html.flat .sheet{will-change:auto}
-html.flat .go,html.flat .rail button span{transition:none}
+html.flat .go,html.flat .tip.on,html.flat .rail button span{transition:none}
 html.flat .results,html.flat .sscrim{transition:none}
 html.flat .games.ready .game :is(.badge,.name,.tag,.num,.cta){opacity:1!important;transform:none!important;transition:none!important}
 html.flat .head.searching .search input{animation:none}
