@@ -1,4 +1,6 @@
 // NYC Trains front end. No dependencies, no build step.
+import { initTips } from './tip.js';
+
 const KEYS = { stops: 'nyc-trains:stops', theme: 'nyc-trains:theme', solid: 'nyc-trains:solid' };
 const DEFAULT_STOPS = ['sub:127', 'lirr:237', 'path:HOB'];
 const MAX_STOPS = 8;
@@ -167,7 +169,7 @@ function cardHtml(id) {
   const sys = station?.sys || id.split(':')[0];
   const st = state.payload?.stations?.find((s) => s.id === id);
   const head = (extra = '') => `<div class="card-head"><h2>${esc(name)}</h2>
-      <button type="button" class="btn btn-icon remove" data-remove="${esc(id)}" aria-label="${esc('Remove ' + name)}">${ICON.trash}</button></div>${extra}`;
+      <button type="button" class="btn btn-icon remove" data-remove="${esc(id)}" aria-label="${esc('Remove ' + name)}" data-tip>${ICON.trash}</button></div>${extra}`;
   const open = (status, source) => `<section class="card" data-testid="card" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
 
   if (!st) {
@@ -333,6 +335,7 @@ function wire() {
 
 async function init() {
   initSettings();
+  initTips($('tip'));
   wire();
   render();
   schedule();

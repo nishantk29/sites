@@ -20,7 +20,7 @@
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span>Add stop</span>
       </button>
-      <button type="button" class="btn btn-icon" id="settings-btn" aria-label="Settings">
+      <button type="button" class="btn btn-icon" id="settings-btn" aria-label="Settings" data-tip>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
       </button>
     </div>
@@ -47,7 +47,7 @@
 <dialog id="picker" class="sheet" data-testid="picker" aria-labelledby="picker-title">
   <div class="sheet-head">
     <h2 id="picker-title">Add a stop</h2>
-    <button type="button" class="btn btn-icon" id="picker-close" aria-label="Close">
+    <button type="button" class="btn btn-icon" id="picker-close" aria-label="Close" data-tip>
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
@@ -62,7 +62,7 @@
 <dialog id="settings" class="sheet" aria-labelledby="settings-title">
   <div class="sheet-head">
     <h2 id="settings-title">Settings</h2>
-    <button type="button" class="btn btn-icon" id="settings-close" aria-label="Close">
+    <button type="button" class="btn btn-icon" id="settings-close" aria-label="Close" data-tip>
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
@@ -82,5 +82,7 @@
     <input type="checkbox" role="switch" id="solid" class="switch">
   </div>
 </dialog>
+
+<div id="tip" class="tip" role="tooltip" popover="manual"></div>
 </body>
 </html>
