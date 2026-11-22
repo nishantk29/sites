@@ -3,7 +3,7 @@
 Every item below was read directly (post text via the X API, pages via WebFetch, videos as 1-frame-per-3s contact sheets in refs/*-sheet.jpg). I can't watch video with sound or motion; I looked at extracted frames only.
 
 ## 1. Kev Kopp (@koppkev), "13 rules to unslop vibecoded websites" — https://x.com/koppkev/status/2124238399192060138
-Post text (quoted exactly in the Forge design notes §3.3): 1 small consistent type scale; 2 card titles smaller than section headings; 3 400 body, 400 or 500 headings; 4 headings upright, no italics; 5 card text 1px smaller than outside; 6 button text 1px smaller than nearby text; 7 tighten tracking as type grows; 8 tight line height on large headings; 9 breathing room between sections; 10 balanced headings, no lone last word; 11 cut decorative labels, badges, redundant buttons; 12 one sans for body, one family for all headings; 13 high-quality real photos.
+Post text (quoted exactly in the house design notes §3.3): 1 small consistent type scale; 2 card titles smaller than section headings; 3 400 body, 400 or 500 headings; 4 headings upright, no italics; 5 card text 1px smaller than outside; 6 button text 1px smaller than nearby text; 7 tighten tracking as type grows; 8 tight line height on large headings; 9 breathing room between sections; 10 balanced headings, no lone last word; 11 cut decorative labels, badges, redundant buttons; 12 one sans for body, one family for all headings; 13 high-quality real photos.
 Video frames ((frame sheet kept outside the repo)): a hotel landing page ("Slow days by the sea, above the pines.") stepped through each rule. Start: bold serif heading with an italic phrase, a pill eyebrow tag, a generated sunset/palm image, three equal cards. Each step strips one tell: weight drops to regular, italic goes, eyebrow pill and badges go, spacing opens up, and the last frame swaps the generated image for a real full-bleed photo (curtain + sea).
 APPLY: all 13, literally. Headings 400/500 weight, upright; body in a sans; no pill badges; real photo.
 
@@ -27,9 +27,9 @@ APPLY: left-aligned headings, one primary action, lots of white, illustration/ph
 ## 5. Liquid Glass Figma "Community X" (Divan Raj, @desdivj) — https://www.figma.com/design/BSDh5hOKuN9qnhm00WLiAQ/Community-X
 Figma connector: "you don't have edit access to this file" (view-only community file), so not read. Context from DESIGN.md §325: "Liquid glass isn't one effect". APPLY: not used. An editorial tracker has no floating chrome that needs glass; Nishant's rule is glass only on floating bars, never content.
 
-## 6. Lore + Forge notes
-- Lore "Politician Promise Tracker Site": must not look AI-made; The Mamdani Meter is the benchmark.
-- Lore "Daily Design Research Round": no AI-looking design; consistency; spacing first; glass only as chrome; animations once, <400 ms; fluid type; side-by-side phone-first visuals.
+## 6. House notes and past design reviews
+- Notes "Politician Promise Tracker Site": must not look AI-made; The Mamdani Meter is the benchmark.
+- Notes "Daily Design Research Round": no AI-looking design; consistency; spacing first; glass only as chrome; animations once, <400 ms; fluid type; side-by-side phone-first visuals.
 - DESIGN.md §1 / knowledge/design.md §7: glass banned on content; Nishant dislikes busy art/photo backdrops; flat content on a plain page.
 - DESIGN.md §10 (games polish, "how mockups read as AI"): uniform outlined boxes, equal stat tiles, pill badges, same weight everywhere, no material. Fixes: rows with hairlines, one big number, status folded into the object, weight only where you read first.
-- hand-made-front-end-design skill: no gradient cards, no centred hero + 3 cards, no emoji, no badges, 2 text weights, palette defined up front, tabular numbers, 13px floor, :focus-visible ring, banned-copy lint.
+- hand-made front-end checklist: no gradient cards, no centred hero + 3 cards, no emoji, no badges, 2 text weights, palette defined up front, tabular numbers, 13px floor, :focus-visible ring, banned-copy lint.
