@@ -48,7 +48,7 @@ describe('layout', () => {
       expect([...order].sort((a, b) => a - b)).toEqual(order);
       expect(html).toContain('<header class="nk-nav">');
       expect(html).toContain('data-theme-toggle');
-      expect(html).toMatch(/<footer class="nk-footer">[\s\S]*Made by Nishant\./);
+      expect(html).toMatch(/<footer class="nk-footer">[\s\S]*Made by Hate the Spurs\./);
       expect(html).toContain('<a class="skip" href="#main">');
       expect(html).not.toMatch(/newsreader|public-sans/i);
     }

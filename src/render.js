@@ -108,7 +108,7 @@ ${body}
 </main>
 <footer class="nk-footer">
   <div class="wrap nk-footer__in">
-    <p class="nk-footer__sig">Made by Nishant.</p>
+    <p class="nk-footer__sig">Made by Hate the Spurs.</p>
     <ul class="nk-footer__links"><li><a href="/">People</a></li><li><a href="/about-the-score/">How the score works</a></li><li><a href="/methodology/">Method and sources</a></li></ul>
     <p class="nk-footer__fine">Independent. Not affiliated with any government, campaign or party. Every entry links to its source.${updated ? ` Last updated ${time(updated)}.` : ''}</p>
   </div>
