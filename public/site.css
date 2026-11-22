@@ -1,0 +1,18 @@
+/* Hub layout. Uses design-system tokens only. */
+.skip{position:absolute;left:-9999px}.skip:focus{left:var(--s4);top:var(--s4);z-index:10;background:var(--bg);padding:var(--s2) var(--s3)}
+.muted{color:var(--ink-2)}
+.hero{padding:var(--s8) 0 var(--s7)}
+.hero__in{display:grid;gap:var(--s5);max-width:880px}
+.hero .lead{font-size:var(--fs-title3);line-height:1.38;color:var(--ink-2);max-width:34rem;letter-spacing:var(--tr-title3)}
+.feature{display:grid;gap:var(--s5)}
+.feature__shot{display:block;aspect-ratio:16/10;border:1px solid var(--hairline)}
+.feature__shot img,.nk-tile img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.feature__text{display:grid;gap:var(--s4);align-content:center}
+.tiles{list-style:none;margin:0;padding:0;display:grid;gap:var(--s7) var(--s6)}
+.nk-tile .nk-media{aspect-ratio:16/10;border:1px solid var(--hairline)}
+.tile-text{display:grid;gap:4px}
+@media (min-width:900px){
+  .hero{padding:var(--s9) 0 var(--s8)}
+  .feature{grid-template-columns:7fr 5fr;align-items:center;gap:var(--s7)}
+  .tiles{grid-template-columns:1fr 1fr}
+}
