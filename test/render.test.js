@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createApp } from '../src/app.js';
-import { NOT_GATHERED, headline } from '../src/render.js';
+import { NOT_GATHERED, headline, votesDetails, billsDetails, officeLine } from '../src/render.js';
 import { politicians as realPoliticians, seats } from '../src/generated/registry.js';
 import { seedPoliticians } from './helpers.js';
 
@@ -27,7 +27,7 @@ describe('content-security-policy', () => {
     const dir = (name) => csp.split(';').map((s) => s.trim()).find((s) => s.startsWith(`${name} `));
     expect(dir('script-src')).toBe("script-src 'self' https://static.cloudflareinsights.com");
     expect(dir('connect-src')).toBe("connect-src 'self' https://cloudflareinsights.com");
-    expect(dir('img-src')).toBe("img-src 'self' data:");
+    expect(dir('img-src')).toBe("img-src 'self' data: https://unitedstates.github.io");
     expect(dir('style-src')).toBe("style-src 'self'");
     for (const path of ['/', '/zohran-mamdani/', '/methodology/', '/about-the-score/']) {
       const html = await getReal(path);
@@ -319,5 +319,39 @@ describe('section counts and robots.txt', () => {
     const txt = readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8');
     expect(txt).toMatch(/^Disallow: \/review$/m);
     expect(txt.match(/^Disallow:/gm)).toHaveLength(1);
+  });
+});
+
+describe('roster votes and bills behind See the details', () => {
+  it('copies official vote questions, positions, results, dates and source URLs', () => {
+    const html = votesDetails([{
+      voteId: 'house-119-1-2',
+      position: 'Aye',
+      question: 'On Passage',
+      result: 'Passed',
+      date: '2025-01-03',
+      sourceUrl: 'https://clerk.house.gov/evs/2025/roll002.xml',
+    }]);
+    expect(html).toContain('<summary>See the details</summary>');
+    expect(html).toContain('Aye');
+    expect(html).toContain('On Passage');
+    expect(html).toContain('Passed');
+    expect(html).toContain('https://clerk.house.gov/evs/2025/roll002.xml');
+  });
+
+  it('copies official bill titles and CRS summaries, and invents nothing when a summary is missing', () => {
+    const html = billsDetails({
+      sponsor: [{ id: '119-hr-1', title: 'Example Jobs Act', url: 'https://www.congress.gov/bill/119th-congress/house-bill/1', latestActionDate: '2025-02-01', latestAction: 'Became Public Law', summary: 'CRS text', summarySource: 'CRS' }],
+      cosponsor: [],
+    });
+    expect(html).toContain('Example Jobs Act');
+    expect(html).toContain('CRS text');
+    expect(html).toContain('https://www.congress.gov/bill/119th-congress/house-bill/1');
+    expect(billsDetails({ sponsor: [], cosponsor: [] })).toBe('');
+  });
+
+  it('prints a House district in the office line without a raw chamber slug', () => {
+    expect(officeLine({ office: 'U.S. Representative', chamber: 'house', state: 'AL', district: '4' })).toBe('U.S. Representative, AL-4');
+    expect(officeLine({ office: 'Mayor of New York City' })).toBe('Mayor of New York City');
   });
 });

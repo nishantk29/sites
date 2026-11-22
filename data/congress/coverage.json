@@ -1,0 +1,34 @@
+{
+  "retrieved": "2026-11-22",
+  "votes": 1627,
+  "houseVotes": 689,
+  "senateVotes": 938,
+  "bills": 20152,
+  "billsWithCrsSummary": 6379,
+  "billsWithShortTitle": 0,
+  "membersWithVotes": 555,
+  "stubbed": [],
+  "billsWithVotes": 759,
+  "positions": {
+    "Present": 1085,
+    "Not Voting": 12628,
+    "Jeffries": 215,
+    "Johnson (LA)": 218,
+    "Emmer": 1,
+    "Nay": 114984,
+    "Yea": 196298,
+    "No": 37098,
+    "Aye": 29137
+  },
+  "billsWithTitle": 20152,
+  "membersWithBills": 539,
+  "catalogSize": 20203,
+  "summariesCollection": 6559,
+  "amendmentRefsExcluded": 11228,
+  "billRefs": 205233,
+  "summaryShards": 1,
+  "cache": {
+    "hits": 2287,
+    "misses": 0
+  }
+}

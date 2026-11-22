@@ -5,10 +5,14 @@
   "type": "module",
   "description": "Non-partisan tracker of a politician's campaign platform, promises in office and actions taken, with cited sources.",
   "scripts": {
-    "build": "node scripts/build-registry.mjs && node scripts/build-sources-log.mjs && node scripts/build-og.mjs",
+    "build": "node scripts/build-registry.mjs && node scripts/build-sources-log.mjs && node scripts/build-og.mjs && node scripts/build-member-assets.mjs",
     "test": "npm run build && vitest run",
     "dev": "npm run build && wrangler dev --port 8787",
-    "e2e": "node e2e/run.mjs"
+    "e2e": "node e2e/run.mjs",
+    "build:roster": "node scripts/roster/build-roster.mjs",
+    "build:legislation": "node scripts/congress/build-legislation.mjs",
+    "ingest:post": "node scripts/ingest/post-ingest.mjs",
+    "check:cpu": "node scripts/check-cpu.mjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

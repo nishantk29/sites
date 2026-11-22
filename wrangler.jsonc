@@ -31,5 +31,5 @@
   },
   "observability": { "enabled": true }
   // Secrets (set with `wrangler secret put NAME`, never committed):
-  //   LEGISTAR_TOKEN, CONGRESS_GOV_API_KEY, OPENSTATES_API_KEY
+  //   LEGISTAR_TOKEN, CONGRESS_GOV_API_KEY, OPENSTATES_API_KEY, INGEST_TOKEN
 }

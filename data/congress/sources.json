@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://clerk.house.gov/evs/",
+    "publisher": "Clerk of the U.S. House of Representatives",
+    "title": "House roll-call XML (evs/{year}/roll{n}.xml)"
+  },
+  {
+    "url": "https://www.senate.gov/legislative/LIS/roll_call_lists/",
+    "publisher": "U.S. Senate",
+    "title": "Senate LIS roll-call menus and vote XML"
+  },
+  {
+    "url": "https://api.congress.gov/v3",
+    "publisher": "Library of Congress / Congress.gov",
+    "title": "Congress.gov API v3 (bill catalog, CRS summaries collection, sponsored and cosponsored legislation)"
+  },
+  {
+    "url": "https://www.congress.gov",
+    "publisher": "Library of Congress / Congress.gov",
+    "title": "Public bill pages cited as source URLs"
+  }
+]
