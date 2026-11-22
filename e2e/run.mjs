@@ -32,7 +32,7 @@ const sections = ['platform', 'promise', 'action'];
 const statuses = ['kept', 'in_progress', 'stalled', 'broken', 'not_started'];
 const topics = data.topics.map((t) => t.id);
 
-const visibleRowIds = (page) => page.$$eval('[data-item]', (rows) => rows.filter((r) => !r.hidden).map((r) => r.id));
+const visibleRowIds = (page) => page.$$eval('[data-item]', (rows) => rows.filter((r) => !r.hidden && r.offsetParent !== null).map((r) => r.id));
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] });
 try {
