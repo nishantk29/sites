@@ -73,7 +73,7 @@ describe('second politician by data only', () => {
     expect(html).not.toContain('<img');
     expect(html).not.toContain('nk-links');
     expect(html).toContain('Day 326 of 1,461'.replace('Day', 'day'));
-    expect(html).toMatch(/<footer class="nk-footer">[\s\S]*Made by Nishant\./);
+    expect(html).toMatch(/<footer class="nk-footer">[\s\S]*Made by Hate the Spurs\./);
 
     // same seat, with a seat record: compare section shows both without numbers
     const withSeat = await (await createApp([{ ...member, seat: 'council-99' }], { seats: [seat] }).fetch(new Request('https://x.example/minimal-member/'))).text();
