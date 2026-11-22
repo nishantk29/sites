@@ -461,7 +461,7 @@
       "section": "platform",
       "title": "Build 200,000 affordable homes over 10 years",
       "plainTitle": "Build 200,000 affordable homes in 10 years",
-      "forYou": "The city financed 12,491 affordable homes from January to June 2026, counting repairs to existing ones. There’s no running total toward 200,000 yet.",
+      "forYou": "The city financed 12,491 affordable homes from January to June 2026, a count that includes preserving existing homes. There’s no running total toward 200,000 yet.",
       "summary": "The platform pledged to triple production and build 200,000 new units over 10 years. The Block by Block plan (May 2026) sets that path. The city reported 12,491 affordable homes financed in January to June 2026, which includes preservation; no running total against 200,000 is reported.",
       "topics": [
         "housing"
@@ -548,7 +548,9 @@
           "ELURP",
           "100% affordable"
         ]
-      }
+      },
+      "plainTitle": "Fast-track approval for 100% affordable housing",
+      "forYou": "So far one project has used the faster review, and a Fast Track for 12 districts is set to take effect in January 2027, but it doesn’t yet cover all fully affordable projects."
     },
     {
       "id": "comprehensive-plan",
@@ -585,7 +587,9 @@
           "racially discriminatory zoning",
           "Block by Block"
         ]
-      }
+      },
+      "plainTitle": "Start a citywide plan for affordability and growth",
+      "forYou": "No citywide Comprehensive Plan has been found; the May 2026 plan covers housing only."
     },
     {
       "id": "overhaul-tenant-office",
@@ -635,7 +639,9 @@
           "Legislative Task Force",
           "Cea Weaver"
         ]
-      }
+      },
+      "plainTitle": "Overhaul the mayor’s tenant protection office",
+      "forYou": "The tenant protection office was re-established in January 2026 and agencies must cooperate with it, but no single consolidated code enforcement structure is reported."
     },
     {
       "id": "revamp-311-inspections",
@@ -679,7 +685,9 @@
           "Rental Ripoff Report",
           "HPD inspections"
         ]
-      }
+      },
+      "plainTitle": "Let tenants schedule and track inspections through 311",
+      "forYou": "Letting tenants schedule some inspections is listed as planned, but tracking through 311 and a launched service are not reported."
     },
     {
       "id": "city-repairs-bill-landlords",
@@ -723,7 +731,9 @@
           "bill landlords",
           "Fix the City"
         ]
-      }
+      },
+      "plainTitle": "City makes repairs landlords refuse and bills them",
+      "forYou": "A city program already makes and bills for repairs in listed buildings, with 250 buildings named in February 2026, but coverage of every refusal isn’t shown."
     },
     {
       "id": "take-over-worst-buildings",
@@ -773,7 +783,9 @@
           "worst landlords",
           "Fix the City"
         ]
-      }
+      },
+      "plainTitle": "Take control of the worst-neglected buildings",
+      "forYou": "The city has secured a court-appointed officer for Bronx properties and moved three Crown Heights buildings to a new owner with tenant oversight, but no city takeover of ownership is reported."
     },
     {
       "id": "office-deed-theft-prevention",
@@ -816,7 +828,9 @@
           "Executive Order 16",
           "homeowner scams"
         ]
-      }
+      },
+      "plainTitle": "Create an office to stop deed theft",
+      "forYou": "A mayor’s office to prevent deed theft was created in April 2026 and a director was appointed, though enforcement results are not yet reported."
     },
     {
       "id": "property-tax-reform",
@@ -854,7 +868,9 @@
           "property tax rate",
           "executive budget FY 2027"
         ]
-      }
+      },
+      "plainTitle": "Fix property tax so the wealthiest areas pay their share",
+      "forYou": "No property tax reform has been found, and the May 2026 budget was described as not raising property taxes."
     },
     {
       "id": "end-tax-lien-sale",
@@ -904,7 +920,9 @@
           "lien sale",
           "homeowner foreclosure"
         ]
-      }
+      },
+      "plainTitle": "End the tax lien sale",
+      "forYou": "The tax lien sale was paused for six months from April 2026 while a study was done, but it has not been reported as ended."
     },
     {
       "id": "fare-free-buses",
@@ -997,7 +1015,9 @@
           "bus rapid transit",
           "Fast Buses"
         ]
-      }
+      },
+      "plainTitle": "Faster buses with priority lanes and signals",
+      "forYou": "A plan covers 50 bus corridors and several bus lane projects are complete or under way, but the plan is not yet fully delivered."
     },
     {
       "id": "renewables-on-public-land",
@@ -1046,7 +1066,9 @@
           "public lands renewable",
           "solar installation"
         ]
-      }
+      },
+      "plainTitle": "Build renewable energy on public land",
+      "forYou": "Solar installation is under way on city-owned buildings, but no completed public-land solar total is stated."
     },
     {
       "id": "local-law-97-enforcement-assistance",
@@ -1090,7 +1112,9 @@
           "decarbonization",
           "Affordable Housing Reinvestment Fund"
         ]
-      }
+      },
+      "plainTitle": "Enforce a city building law and help middle-income homeowners",
+      "forYou": "The city reports about 95% of covered private properties filed compliance reports and a free service has supported nearly 700 properties, but no program for middle-income homeowners is described."
     },
     {
       "id": "climate-resiliency-flood-protection",
@@ -1145,7 +1169,9 @@
           "flood protection",
           "Battery Coastal Resilience"
         ]
-      }
+      },
+      "plainTitle": "Flood protection and disaster preparedness",
+      "forYou": "Several flood projects have been funded or completed, including the first phase of the Battery project, but the program is not yet complete."
     },
     {
       "id": "extreme-heat-plan",
@@ -1195,7 +1221,9 @@
           "cooling",
           "heat safety"
         ]
-      }
+      },
+      "plainTitle": "A citywide plan for extreme heat",
+      "forYou": "The city activated an expanded Heat Emergency Plan, signed an order on worker heat protection and piloted cooling bus shelters, but the plan is not described as complete."
     },
     {
       "id": "oppose-con-ed-rate-hikes",
@@ -1233,7 +1261,9 @@
           "Annel Hernandez",
           "utility bills"
         ]
-      }
+      },
+      "plainTitle": "Oppose Con Edison rate hikes",
+      "forYou": "A Public Utility Advocate was appointed in July 2026 to push back on rate hikes, but no formal opposition to a Con Edison increase was found."
     },
     {
       "id": "green-schools-500",
@@ -1265,7 +1295,9 @@
           "resilience hubs",
           "asphalt schoolyards"
         ]
-      }
+      },
+      "plainTitle": "Upgrade 500 schools and transform 500 asphalt schoolyards",
+      "forYou": "No program action on the 500 school renovations, 500 schoolyards or 50 resilience hubs was found."
     },
     {
       "id": "department-of-community-safety",
@@ -1321,7 +1353,9 @@
           "Delany-Brumsey",
           "Summer Safety Plan"
         ]
-      }
+      },
+      "plainTitle": "Create a Department of Community Safety",
+      "forYou": "A Mayor’s Office of Community Safety was created in March 2026 and a commissioner was named in May, but it is an office, not a department."
     },
     {
       "id": "subway-station-outreach",
@@ -1353,7 +1387,9 @@
           "Transit Ambassadors",
           "subway mental health outreach"
         ]
-      }
+      },
+      "plainTitle": "Outreach workers in 100 subway stations",
+      "forYou": "No launch, staffing or funding announcement for outreach workers in subway stations was found."
     },
     {
       "id": "expand-gun-violence-prevention",
@@ -1402,7 +1438,9 @@
           "gun violence prevention",
           "Anti-Gun Violence Employment Program"
         ]
-      }
+      },
+      "plainTitle": "Expand programs that prevent gun violence",
+      "forYou": "Bushwick, Harlem and Washington Heights/Inwood each got a new Crisis Management System area with $1.6 million in 2026, so expansion is partial."
     },
     {
       "id": "hate-violence-prevention-funding",
@@ -1445,7 +1483,9 @@
           "hate violence prevention",
           "Strategy to Combat Antisemitism"
         ]
-      }
+      },
+      "plainTitle": "Raise hate violence prevention funding by 800%",
+      "forYou": "The mayor says the adopted budget raised hate crime prevention funding by more than 800%, but the official releases reviewed give no line-item figures to verify it."
     },
     {
       "id": "ice-out-of-city-facilities",
@@ -1494,7 +1534,9 @@
           "judicial warrant city property",
           "ICE staging parking garages"
         ]
-      }
+      },
+      "plainTitle": "Keep federal immigration agents out of city property",
+      "forYou": "An order bars federal entry to city property without a judicial warrant, but in November 2026 the mayor said federal immigration agents were still using city lots."
     },
     {
       "id": "immigrant-legal-support",
@@ -1537,7 +1579,9 @@
           "MOIA legal support",
           "unaccompanied children legal services"
         ]
-      }
+      },
+      "plainTitle": "More legal help for immigrants",
+      "forYou": "The immigration legal support hotline began seven-day service in November 2026 with about $1.5 million in new funding."
     },
     {
       "id": "protect-immigrant-data",
@@ -1580,7 +1624,9 @@
           "sanctuary data protection",
           "city agency privacy officer"
         ]
-      }
+      },
+      "plainTitle": "Protect personal data, including immigrants’ data",
+      "forYou": "An order says information city agencies collect must stay protected and can’t be shared with federal immigration authorities except as required by law, though audit-based changes were still to follow."
     },
     {
       "id": "universal-free-childcare",
@@ -1670,7 +1716,9 @@
           "teacher pay",
           "provider wages"
         ]
-      }
+      },
+      "plainTitle": "Pay child care workers the same as public school teachers",
+      "forYou": "No step setting child care worker pay at parity with teachers was found; the budget proposed about $40 million more for child care providers."
     },
     {
       "id": "baby-baskets",
@@ -1702,7 +1750,9 @@
           "diapers and books",
           "new parents resource"
         ]
-      }
+      },
+      "plainTitle": "Baby baskets for newborns",
+      "forYou": "No baby basket program or official step was found."
     },
     {
       "id": "community-to-classroom",
@@ -1733,7 +1783,9 @@
           "tuition support teachers",
           "teacher shortage"
         ]
-      }
+      },
+      "plainTitle": "Train and hire teachers through Community to Classroom",
+      "forYou": "No Community to Classroom program was found."
     },
     {
       "id": "class-size-compliance",
@@ -1770,7 +1822,9 @@
           "smaller class sizes",
           "class size mandate"
         ]
-      }
+      },
+      "plainTitle": "Get classes in line with the state class size law",
+      "forYou": "As of November 13, 2026, 73.4% of city public school classes met the state class size law, above the state’s 70% target but short of full compliance."
     },
     {
       "id": "school-streets",
@@ -1809,7 +1863,9 @@
           "gated Open Street",
           "school traffic safety"
         ]
-      }
+      },
+      "plainTitle": "Car-free streets outside every school",
+      "forYou": "The city is expanding school street redesigns, 15 MPH school slow zones and a first gated school Open Street, but car-free School Streets at every school are not yet in place."
     },
     {
       "id": "end-mayoral-control",
@@ -1880,7 +1936,9 @@
           "Bronx pilot",
           "homeless students"
         ]
-      }
+      },
+      "plainTitle": "Take the Bronx Every Child and Family Is Known pilot citywide",
+      "forYou": "No expansion of the Bronx pilot has been found."
     },
     {
       "id": "cuny-investment",
@@ -1918,7 +1976,9 @@
           "CUNY operating budget",
           "CUNY capital"
         ]
-      }
+      },
+      "plainTitle": "Invest in CUNY and make it tuition-free",
+      "forYou": "No tuition-free CUNY or free OMNY card step for students has been found, only a general mention of new CUNY funding in the May 2026 budget."
     },
     {
       "id": "libraries-half-percent-budget",
@@ -1956,7 +2016,9 @@
           "library baseline",
           "permanent library funding"
         ]
-      }
+      },
+      "plainTitle": "Put half a percent of the city budget into libraries",
+      "forYou": "The May 2026 budget permanently includes $31.7 million for the three library systems, which is just under 0.5% of the budget, so the benchmark is not yet reached."
     },
     {
       "id": "health-outreach-corps",
@@ -1987,7 +2049,9 @@
           "uninsured New Yorkers",
           "health benefits enrollment"
         ]
-      }
+      },
+      "plainTitle": "Send health care navigators to help New Yorkers get care",
+      "forYou": "No health care navigator or outreach corps has been found."
     },
     {
       "id": "fund-hh-end-hospital-closures",
@@ -2025,7 +2089,9 @@
           "community hospital closures",
           "public hospital funding"
         ]
-      }
+      },
+      "plainTitle": "More hospital funding and no more hospital closures",
+      "forYou": "No hospital funding increase or reversal of hospital closures has been found."
     },
     {
       "id": "reject-medicare-advantage",
@@ -2056,7 +2122,9 @@
           "retiree health",
           "for-profit health insurance"
         ]
-      }
+      },
+      "plainTitle": "Reject Medicare Advantage for retirees",
+      "forYou": "No city action on Medicare Advantage has been found."
     },
     {
       "id": "reproductive-care-access",
@@ -2093,7 +2161,9 @@
           "abortion providers hotline",
           "reproductive health care"
         ]
-      }
+      },
+      "plainTitle": "Connect every New Yorker to affordable reproductive care",
+      "forYou": "Nearly $500,000 is going to expand a referral network for abortion access, but connecting everyone in need through outreach workers is not yet in place."
     },
     {
       "id": "office-lgbtqia-affairs",
@@ -2130,7 +2200,9 @@
           "LGBTQ+ office",
           "Mayor's Office of LGBTQIA+"
         ]
-      }
+      },
+      "plainTitle": "Create a mayor’s office for LGBTQIA+ New Yorkers",
+      "forYou": "The mayor signed an order on March 13, 2026 creating the Mayor’s Office of LGBTQIA+ Affairs and appointed a director."
     },
     {
       "id": "gender-affirming-care",
@@ -2168,7 +2240,9 @@
           "trans care call line",
           "Trans Rights are Human Rights"
         ]
-      }
+      },
+      "plainTitle": "Expand and protect gender-affirming care",
+      "forYou": "A $15 million plan announced June 26, 2026 includes a direct care access fund, a call and text line, and research, but it is under way, not complete."
     },
     {
       "id": "lgbtqia-sanctuary-city",
@@ -2206,7 +2280,9 @@
           "legal resources LGBTQIA+",
           "sanctuary status"
         ]
-      }
+      },
+      "plainTitle": "Make New York City an LGBTQIA+ sanctuary city",
+      "forYou": "The new LGBTQIA+ office is tasked with developing legal resources to uphold sanctuary protections, but no separate sanctuary designation has been found."
     },
     {
       "id": "minimum-wage-30-by-2030",
@@ -2274,7 +2350,9 @@
           "Commission on Human Rights",
           "Department of Consumer and Worker Protection staffing"
         ]
-      }
+      },
+      "plainTitle": "Fully staff consumer and worker protection and human rights offices",
+      "forYou": "No staffing or budget increase for either office has been found."
     },
     {
       "id": "high-road-labor-standards",
@@ -2304,7 +2382,9 @@
           "prevailing wage",
           "City contractors"
         ]
-      }
+      },
+      "plainTitle": "Set fair labor standards for city contractors",
+      "forYou": "No rule, order or bill setting new labor standards for city contractors has been found."
     },
     {
       "id": "delivery-app-licensing",
@@ -2334,7 +2414,9 @@
           "delivery app licensing",
           "third-party delivery license"
         ]
-      }
+      },
+      "plainTitle": "Tougher licensing for delivery apps",
+      "forYou": "No change to delivery app licensing has been found, though the city has sued and settled with delivery apps."
     },
     {
       "id": "deliverista-support",
@@ -2383,7 +2465,9 @@
           "deliveristas",
           "e-bike charging"
         ]
-      }
+      },
+      "plainTitle": "More support and hubs for delivery workers",
+      "forYou": "A first hub for delivery workers was installed at City Hall Park in April 2026, but one hub is not a network."
     },
     {
       "id": "ban-hidden-fees",
@@ -2432,7 +2516,9 @@
           "click to cancel",
           "subscription traps"
         ]
-      }
+      },
+      "plainTitle": "Ban hidden fees and misleading pricing",
+      "forYou": "Hotel junk fees are banned and a click-to-cancel rule took effect October 1, 2026, but a citywide all-in pricing rule is only proposed."
     },
     {
       "id": "ban-non-competes",
@@ -2462,7 +2548,9 @@
           "noncompete",
           "non-compete clauses"
         ]
-      }
+      },
+      "plainTitle": "Ban non-compete clauses",
+      "forYou": "No action on non-compete clauses has been found."
     },
     {
       "id": "end-secret-corporate-subsidies",
@@ -2493,7 +2581,9 @@
           "NDAs",
           "tax breaks"
         ]
-      }
+      },
+      "plainTitle": "End secret subsidy deals for corporations",
+      "forYou": "No policy on non-disclosure agreements in city subsidy deals has been found."
     },
     {
       "id": "cut-small-business-fines",
@@ -2541,7 +2631,9 @@
           "civil penalties",
           "OPEN for Small Business"
         ]
-      }
+      },
+      "plainTitle": "Cut small business fines in half",
+      "forYou": "An order in January 2026 started a review of fines and fees, but no cut in fines has been reported."
     },
     {
       "id": "faster-permitting-online",
@@ -2589,7 +2681,9 @@
           "red tape",
           "OPEN for Small Business"
         ]
-      }
+      },
+      "plainTitle": "Faster permits and simpler online applications for small businesses",
+      "forYou": "A package of more than 50 reforms and an executive order began cutting permits and paperwork, and the city reports helping more than 3,000 businesses with licenses and permits."
     },
     {
       "id": "small-business-support-500",
@@ -2631,7 +2725,9 @@
           "one-on-one support",
           "Small Business Services"
         ]
-      }
+      },
+      "plainTitle": "Boost one-on-one small business support by 500%",
+      "forYou": "The city has more than doubled its team of small business advisors, but no 500% funding increase is reported."
     },
     {
       "id": "mom-and-pop-czar",
@@ -2666,7 +2762,9 @@
           "mom-and-pop",
           "Delia Awusi"
         ]
-      }
+      },
+      "plainTitle": "Appoint a Mom-and-Pop Czar for small business",
+      "forYou": "A Mom-and-Pop Czar was appointed in April 2026 to drive small business reforms."
     },
     {
       "id": "city-owned-grocery-stores",
@@ -2763,7 +2861,9 @@
           "corporate tax rate",
           "profitable corporations"
         ]
-      }
+      },
+      "plainTitle": "Raise the corporate tax rate to 11.5%",
+      "forYou": "No corporate tax increase has been found; the budget closed the gap with state aid and a pied-a-terre tax instead."
     },
     {
       "id": "millionaire-tax-2-percent",
@@ -2850,7 +2950,9 @@
           "tax auditors",
           "procurement reform"
         ]
-      }
+      },
+      "plainTitle": "Reform city contracting, end no-bid deals, hire more tax auditors",
+      "forYou": "The school system’s purchasing was overhauled in September 2026, but no citywide change on no-bid contracts or tax auditors has been found."
     },
     {
       "id": "block-by-block-200k-homes",
@@ -2891,7 +2993,9 @@
           "$22 billion housing",
           "housing production target"
         ]
-      }
+      },
+      "plainTitle": "Build 200,000 new and preserve 200,000 more affordable homes",
+      "forYou": "The housing plan sets targets of 200,000 new and 200,000 preserved affordable homes over the next decade, and the only progress count found is 12,491 homes financed in January to June 2026."
     },
     {
       "id": "tax-lien-study-pause",
@@ -2939,7 +3043,9 @@
           "tax lien equity study",
           "homeowner stability"
         ]
-      }
+      },
+      "plainTitle": "Pause the tax lien sale and study fairer options",
+      "forYou": "The city said in April 2026 it would pause the tax lien sale for six months and study how to keep homeowners in their homes, but no study result has been found."
     },
     {
       "id": "rental-ripoff-23-actions",
@@ -2976,7 +3082,9 @@
           "AI-altered rental listings",
           "tenant unions"
         ]
-      }
+      },
+      "plainTitle": "Carry out the 23 actions in the Rental Ripoff Report",
+      "forYou": "No implementation of the 23 listed actions is reported yet."
     },
     {
       "id": "city-backed-housing-insurance",
@@ -3018,7 +3126,9 @@
           "insurance premiums affordable housing",
           "RFEI insurance"
         ]
-      }
+      },
+      "plainTitle": "City-backed insurance for 100,000 homes by 2030",
+      "forYou": "The city says coverage will begin in 2027, and a request to help design the program was issued in June 2026."
     },
     {
       "id": "next-stop-50-corridors-20-percent",
@@ -3058,7 +3168,9 @@
           "speed up buses by 20%",
           "Bus Action Plan"
         ]
-      }
+      },
+      "plainTitle": "Faster buses on 50 corridors, aiming for 20% faster",
+      "forYou": "Some named bus lane projects are finished, including Flatbush and Madison/Lexington, but the 20% speed target has not been measured yet."
     },
     {
       "id": "flatbush-brt-by-2030",
@@ -3098,7 +3210,9 @@
           "Flatbush BRT",
           "world-class rapid bus route"
         ]
-      }
+      },
+      "plainTitle": "Rapid bus route on Flatbush Avenue by 2030",
+      "forYou": "The November 2026 Flatbush Avenue redesign is described as the first step, but the full rapid bus service is not yet built."
     },
     {
       "id": "nycha-30mw-rooftop-solar",
@@ -3139,7 +3253,9 @@
           "rooftop solar NYCHA",
           "30 megawatts"
         ]
-      }
+      },
+      "plainTitle": "Rooftop solar goal of 30 megawatts over five years",
+      "forYou": "The agenda sets a target of 30 megawatts of rooftop solar over five years, but no installed amount is reported."
     },
     {
       "id": "coastline-roadmap-520-miles",
@@ -3173,7 +3289,9 @@
           "Bureau of Coastal Resilience",
           "coastline protection"
         ]
-      }
+      },
+      "plainTitle": "Plan to protect all 520 miles of the city’s coastline",
+      "forYou": "Funding for studies that include a roadmap for the 520 miles of coastline was announced in July 2026, but no roadmap has been published in the releases reviewed."
     },
     {
       "id": "heat-worker-eo-deadlines",
@@ -3208,7 +3326,9 @@
           "heat illness prevention plans",
           "indoor workers heat guidance"
         ]
-      }
+      },
+      "plainTitle": "Deadlines for protecting workers from heat",
+      "forYou": "An order sets deadlines for guidance, heat illness prevention plans and construction-site heat rules, with several due by March 1, 2027."
     },
     {
       "id": "eo13-audit-and-protocols",
@@ -3256,7 +3376,9 @@
           "non-local law enforcement protocols",
           "sanctuary audit findings"
         ]
-      }
+      },
+      "plainTitle": "Audit how city agencies deal with federal immigration authorities",
+      "forYou": "Audit findings were released May 22, 2026, with changes to be implemented in the coming months."
     },
     {
       "id": "close-rikers-by-2032",
@@ -3300,7 +3422,9 @@
           "Brooklyn jail 2029",
           "Close Rikers czar"
         ]
-      }
+      },
+      "plainTitle": "Four borough jails by 2032 to close Rikers",
+      "forYou": "The plan commits to four borough-based jails by the end of 2032, starting with Brooklyn in 2029, but Rikers is not yet closed."
     },
     {
       "id": "jail-shift-and-commingling-plan",
@@ -3332,7 +3456,9 @@
           "Nunez monitor action plan",
           "Department of Correction implementation plan"
         ]
-      }
+      },
+      "plainTitle": "End 12-hour shifts for jail staff",
+      "forYou": "The plan committed to ending 12-hour shifts for correctional staff by spring 2026, but no evidence shows that change was completed."
     },
     {
       "id": "use-of-force-review",
@@ -3365,7 +3491,9 @@
           "NYPD accountability reforms",
           "OIG-NYPD funding"
         ]
-      }
+      },
+      "plainTitle": "Review how police use force",
+      "forYou": "The mayor directed the police to review their use-of-force policies, with community engagement over the coming months, and no completed review has been found."
     },
     {
       "id": "outposted-therapeutic-beds-236",
@@ -3404,7 +3532,9 @@
           "NYC Health + Hospitals Woodhull",
           "North Central Bronx therapeutic housing"
         ]
-      }
+      },
+      "plainTitle": "Add 236 more therapeutic housing beds in Brooklyn and the Bronx",
+      "forYou": "The first 104-bed unit opened at Bellevue in April 2026 and 236 more beds are committed in Brooklyn and the Bronx, but no further units are confirmed open."
     },
     {
       "id": "promise-2k-citywide-by-year-four",
@@ -3445,7 +3575,9 @@
           "full-day full-year 2-K",
           "2-K seats"
         ]
-      }
+      },
+      "plainTitle": "Offer 2-K to all interested families by year four",
+      "forYou": "First 2-K offers went out in August 2026, but citywide access is not yet reached."
     },
     {
       "id": "promise-libraries-0-5-percent",
@@ -3480,7 +3612,9 @@
           "$31.7 million libraries",
           "library funding commitment"
         ]
-      }
+      },
+      "plainTitle": "Reach half a percent of the budget for libraries",
+      "forYou": "Library funding is just under 0.5% of the budget, so the benchmark is not reached yet."
     },
     {
       "id": "promise-15-mph-school-zones",
@@ -3522,7 +3656,9 @@
           "15 MPH speed limit schools",
           "school zone speed"
         ]
-      }
+      },
+      "plainTitle": "15 MPH limits at every eligible school by end of first term",
+      "forYou": "Hundreds of new school slow zones were announced by September 9, 2026, but not all eligible schools are covered yet."
     },
     {
       "id": "promise-hire-1000-teachers",
@@ -3564,7 +3700,9 @@
           "$244 million teacher hiring",
           "teacher hiring investment"
         ]
-      }
+      },
+      "plainTitle": "Hire 1,000 more teachers to meet class size rules",
+      "forYou": "The budget includes a $244 million teacher hiring investment, but no hiring headcount has been confirmed."
     },
     {
       "id": "promise-3k-more-districts",
@@ -3600,7 +3738,9 @@
           "universal 3-K",
           "1,000 new 3-K seats"
         ]
-      }
+      },
+      "plainTitle": "More 3-K seats in over half of school districts",
+      "forYou": "Over 1,000 3-K seats were announced to open in the fall, but they are not yet confirmed as open."
     },
     {
       "id": "grocery-store-every-borough",
@@ -3645,7 +3785,9 @@
           "grocery store site",
           "public grocery stores"
         ]
-      }
+      },
+      "plainTitle": "Open a city grocery store in every borough by end of first term",
+      "forYou": "Two of five sites have been named and a request for an operator has been issued, but no store is open yet and the first is set to open in late 2027."
     },
     {
       "id": "grocery-30-percent-discount",
@@ -3678,7 +3820,9 @@
           "grocery discount",
           "municipal grocery"
         ]
-      }
+      },
+      "plainTitle": "30% lower prices on basic groceries at city stores",
+      "forYou": "The city says a basket of fresh produce, meat, seafood and about 20 staple categories will cost 30% less at its stores for all shoppers, but the stores are not open yet."
     },
     {
       "id": "all-in-pricing-rule",
@@ -3711,7 +3855,9 @@
           "junk fee rule",
           "hidden junk fees"
         ]
-      }
+      },
+      "plainTitle": "Rule requiring all-in prices with no hidden fees",
+      "forYou": "A rule requiring all-in prices and banning hidden junk fees was proposed in July 2026, but no final adoption has been found."
     },
     {
       "id": "power-act",
@@ -3745,7 +3891,9 @@
           "unfair business practices",
           "private right of action"
         ]
-      }
+      },
+      "plainTitle": "Let New Yorkers sue companies for unfair practices",
+      "forYou": "The mayor announced plans for a bill letting workers, consumers, small businesses and nonprofits sue companies for unfair practices, but no bill has been introduced yet."
     },
     {
       "id": "open-small-business-reforms",
@@ -3791,7 +3939,9 @@
           "small business reforms",
           "red tape"
         ]
-      }
+      },
+      "plainTitle": "Carry out 50+ reforms to cut small business red tape",
+      "forYou": "More than 50 reforms to cut outdated permits, paperwork and fines for small businesses were announced, and an executive order put some in place at once."
     },
     {
       "id": "executive-order-03-tenant-office",
@@ -3833,7 +3983,9 @@
           "tenant protection",
           "revitalizing the Mayor's Office"
         ]
-      }
+      },
+      "plainTitle": "Re-establish the mayor’s office that protects tenants",
+      "forYou": "An order dated January 1, 2026 re-established the tenant protection office and directs city agencies to cooperate with it."
     },
     {
       "id": "ae-real-estate-2-1m-settlement",
@@ -3869,7 +4021,9 @@
           "tenant harassment injunction",
           "14 buildings"
         ]
-      }
+      },
+      "plainTitle": "City wins $2.1 million settlement over 14 buildings",
+      "forYou": "The settlement requires correction of more than 4,000 building violations across 14 buildings and bars tenant harassment."
     },
     {
       "id": "aep-250-buildings-2026",
@@ -3905,7 +4059,9 @@
           "Orders to Correct",
           "Dina Levy"
         ]
-      }
+      },
+      "plainTitle": "City names 250 buildings for closer monitoring and repairs",
+      "forYou": "The city named 250 buildings, covering 7,038 homes, where it monitors owners, inspects more often and makes repairs when owners fail to act."
     },
     {
       "id": "elurp-351-powers-ave",
@@ -3940,7 +4096,9 @@
           "expedited review",
           "Mott Haven"
         ]
-      }
+      },
+      "plainTitle": "First fast land review launched for a city-owned Bronx lot",
+      "forYou": "A city-owned lot in the Bronx is expected to create about 84 affordable homes, and the review was set to finish within 90 days, but no outcome is reported."
     },
     {
       "id": "neighborhood-builders-fast-track",
@@ -3982,7 +4140,9 @@
           "Request for Qualifications",
           "affordable homes City land"
         ]
-      }
+      },
+      "plainTitle": "Faster path to build on city-owned housing sites",
+      "forYou": "A fast track now covers three city-owned sites that could deliver as many as 300 affordable homes."
     },
     {
       "id": "executive-order-16-deed-theft-office",
@@ -4023,7 +4183,9 @@
           "deed theft",
           "Department of Finance"
         ]
-      }
+      },
+      "plainTitle": "Create a mayor’s office to stop deed theft",
+      "forYou": "The Mayor’s Office of Deed Theft Prevention was set up within the Department of Finance in April 2026 with a director."
     },
     {
       "id": "tax-lien-sale-paused-six-months",
@@ -4065,7 +4227,9 @@
           "homeowner stability study",
           "Tax Lien Sale list"
         ]
-      }
+      },
+      "plainTitle": "Pause the tax lien sale for six months for a study",
+      "forYou": "The tax lien sale was paused for six months from April 2026 for a study of how to keep homeowners in their homes, and no study result has been found."
     },
     {
       "id": "speed-reforms-report",
@@ -4107,7 +4271,9 @@
           "pre-certification",
           "Housing Connect lottery"
         ]
-      }
+      },
+      "plainTitle": "Cut affordable housing timelines by eight months",
+      "forYou": "The administration says the proposed reforms will cut timelines for affordable housing projects by eight months, but they are not yet in effect."
     },
     {
       "id": "block-by-block-housing-plan",
@@ -4143,7 +4309,9 @@
           "code enforcement overhaul",
           "Our Home co-ops"
         ]
-      }
+      },
+      "plainTitle": "Housing plan to build 200,000 and preserve 200,000 homes",
+      "forYou": "The plan sets targets to build 200,000 affordable homes and preserve another 200,000 over a decade, but delivery is not yet reported."
     },
     {
       "id": "rental-ripoff-report",
@@ -4180,7 +4348,9 @@
           "AI-altered rental listings",
           "repeat-offender landlords"
         ]
-      }
+      },
+      "plainTitle": "Report with 23 actions to help tenants",
+      "forYou": "The report lists 23 actions, including tenant-scheduled inspections and recognition of tenant unions, but their implementation is not yet reported."
     },
     {
       "id": "three-crown-heights-buildings-transfer",
@@ -4216,7 +4386,9 @@
           "Crown Heights buildings transfer",
           "resident ownership"
         ]
-      }
+      },
+      "plainTitle": "Three Crown Heights buildings sold to a new owner",
+      "forYou": "Three buildings with 88 homes were sold to a new owner who agreed with the tenant union to rehabilitate them with tenant oversight, and repairs are still ahead."
     },
     {
       "id": "affordable-homes-financed-h1-2026",
@@ -4251,7 +4423,9 @@
           "formerly homeless homes financed",
           "PACT preservation"
         ]
-      }
+      },
+      "plainTitle": "City financed 12,491 affordable homes in early 2026",
+      "forYou": "The city reports financing the creation and preservation of 12,491 affordable homes in the first half of 2026, including more than 2,000 for formerly homeless New Yorkers."
     },
     {
       "id": "housing-court-fast-track",
@@ -4287,7 +4461,9 @@
           "third-party building management",
           "Fix the City"
         ]
-      }
+      },
+      "plainTitle": "Faster Housing Court cases for dangerous buildings and neglect",
+      "forYou": "Housing Court judges will speed up cases about vacate orders, immediately hazardous conditions and requests for third-party building management because of landlord neglect."
     },
     {
       "id": "affordable-housing-fast-track-12-districts",
@@ -4322,7 +4498,9 @@
           "City Planning Commission",
           "affordable housing production by district"
         ]
-      }
+      },
+      "plainTitle": "12 neighborhoods named for faster affordable housing approval",
+      "forYou": "The 12 districts with the lowest affordable housing production were named, and the faster process takes effect in January 2027, so it is not operating yet."
     },
     {
       "id": "singer-false-claims-lawsuit",
@@ -4358,7 +4536,9 @@
           "Law Department lawsuit",
           "Housing Rights Initiative"
         ]
-      }
+      },
+      "plainTitle": "City sues landlord of 11 buildings for over $10 million",
+      "forYou": "The city is suing the owner of 11 Bronx and Brooklyn buildings for repairs and more than $10 million."
     },
     {
       "id": "rgb-votes-zero-percent-2026",
@@ -4406,7 +4586,9 @@
           "0% lease adjustment",
           "one-year and two-year leases"
         ]
-      }
+      },
+      "plainTitle": "Rents frozen on one- and two-year stabilized leases",
+      "forYou": "Rent-stabilized apartment and loft leases of one or two years that begin between October 1, 2026 and September 30, 2027 get a 0% increase."
     },
     {
       "id": "robert-fulton-fordham-31m-penalty",
@@ -4442,7 +4624,9 @@
           "$31 million penalty",
           "HPD Anti-Harassment Unit"
         ]
-      }
+      },
+      "plainTitle": "Record $31 million penalty against owners of Bronx buildings",
+      "forYou": "Courts secured a record $31 million in penalties, an independent officer and a frozen fund for repairs across nearly 500 apartments, but repair completion is not reported."
     },
     {
       "id": "elizabeth-adams-senior-advisor-fast-free-buses",
@@ -4476,7 +4660,9 @@
           "Elizabeth Adams",
           "fast and free buses"
         ]
-      }
+      },
+      "plainTitle": "Name an advisor for fast and free buses",
+      "forYou": "The mayor appointed Elizabeth Adams in April 2026 to lead work on the fare-free and faster bus commitments."
     },
     {
       "id": "restart-four-halted-bus-bike-projects",
@@ -4511,7 +4697,9 @@
           "halted street redesign",
           "Ashland Place bike lane"
         ]
-      }
+      },
+      "plainTitle": "Restart four halted bus and bike lane projects",
+      "forYou": "Four halted street redesigns in the Bronx and Brooklyn, including Fordham Road bus lanes, were set to restart in spring 2026, and completion is not stated."
     },
     {
       "id": "next-stop-fast-buses-plan-released",
@@ -4547,7 +4735,9 @@
           "50 priority bus corridors",
           "$628 million capital"
         ]
-      }
+      },
+      "plainTitle": "Joint city and state plan for faster buses",
+      "forYou": "The plan covers 50 priority corridors and five rapid bus routes, with city funding of $254 million for expenses and $628 million for capital over five fiscal years, and delivery is not complete."
     },
     {
       "id": "madison-lexington-bus-lanes-completed",
@@ -4581,7 +4771,9 @@
           "double bus lanes",
           "offset bus lanes"
         ]
-      }
+      },
+      "plainTitle": "Bus lanes finished on Madison and Lexington Avenues",
+      "forYou": "Double bus lanes on Madison Avenue and upgraded bus lanes on Lexington Avenue are complete, and the city says they serve 92,000 and 71,000 daily riders."
     },
     {
       "id": "tremont-avenue-busway-completed",
@@ -4616,7 +4808,9 @@
           "Bx36 busway",
           "bus rapid transit Bronx"
         ]
-      }
+      },
+      "plainTitle": "First Bronx busway finished on Tremont Avenue",
+      "forYou": "A busway on Tremont Avenue is complete and operating seven days a week, and the city says it serves 39,000 daily Bx36 riders."
     },
     {
       "id": "flatbush-avenue-bus-lanes-completed",
@@ -4652,7 +4846,9 @@
           "bus boarding islands",
           "Flatbush Avenue bus"
         ]
-      }
+      },
+      "plainTitle": "Flatbush Avenue bus lanes finished",
+      "forYou": "Flatbush Avenue now has 1.9 miles of protected center-running bus lanes and bus boarding islands, which the city says serve 120,000 daily riders."
     },
     {
       "id": "building-emissions-compliance-accelerator",
@@ -4686,7 +4882,9 @@
           "Affordable Housing Reinvestment Fund",
           "building emissions limits"
         ]
-      }
+      },
+      "plainTitle": "Update on building law compliance and free help for owners",
+      "forYou": "About 95% of covered private buildings filed compliance reports and nearly 700 properties have received help from a free service, but help for middle-income homeowners is not described."
     },
     {
       "id": "public-utility-advocate-appointed",
@@ -4721,7 +4919,9 @@
           "utility rate proceedings",
           "utility affordability"
         ]
-      }
+      },
+      "plainTitle": "Name a Public Utility Advocate to push back on rate hikes",
+      "forYou": "A Public Utility Advocate was appointed in July 2026 to protect utility customers and push back on rate increases."
     },
     {
       "id": "bureau-of-coastal-resilience-expansion",
@@ -4756,7 +4956,9 @@
           "East Side Coastal Resiliency",
           "69 staff"
         ]
-      }
+      },
+      "plainTitle": "Add 69 staff to protect the coast from flooding",
+      "forYou": "The city invested $43.2 million to add 69 staff to the bureau that plans and maintains coastal flood-protection projects, but hiring is still to be delivered."
     },
     {
       "id": "battery-coastal-resilience-phase-one-complete",
@@ -4790,7 +4992,9 @@
           "The Battery wharf promenade",
           "Lower Manhattan coastal"
         ]
-      }
+      },
+      "plainTitle": "First phase of Battery flood protection finished",
+      "forYou": "Phase one of the $200 million Battery project is complete, rebuilding and elevating part of the wharf promenade, and later phases are not yet complete."
     },
     {
       "id": "worker-extreme-heat-executive-order",
@@ -4827,7 +5031,9 @@
           "heat illness prevention plans",
           "outdoor workers heat safety"
         ]
-      }
+      },
+      "plainTitle": "Order to protect outdoor workers from extreme heat",
+      "forYou": "An order requires agency heat illness prevention plans and new guidance and rule reviews, with deadlines in 2026 and 2027."
     },
     {
       "id": "act-eo15-office-community-safety",
@@ -4868,7 +5074,9 @@
           "Renita Francois",
           "Office for the Prevention of Hate Crimes"
         ]
-      }
+      },
+      "plainTitle": "Create a mayor’s office for community safety",
+      "forYou": "An order set up the Mayor’s Office of Community Safety in March 2026 under a new Deputy Mayor for Community Safety, to coordinate gun violence, hate crime, victim services and mental health crisis offices."
     },
     {
       "id": "act-summer-safety-plan-2026",
@@ -4904,7 +5112,9 @@
           "72-hour shooting response protocol",
           "Youth Listening Tour"
         ]
-      }
+      },
+      "plainTitle": "Summer safety plan for 2026",
+      "forYou": "The plan has three priorities: safe gatherings, summer opportunities for young people and violence prevention, and it is described as a summer-long rollout."
     },
     {
       "id": "act-cms-expansion-three-neighborhoods",
@@ -4939,7 +5149,9 @@
           "community-based violence prevention",
           "Office of Neighborhood Safety"
         ]
-      }
+      },
+      "plainTitle": "Gun violence prevention expands to three neighborhoods",
+      "forYou": "Bushwick, Harlem and Washington Heights/Inwood each get $1.6 million in city funding for a full area, with outreach and conflict mediation, and the rollout is ongoing."
     },
     {
       "id": "act-srg-disbanded",
@@ -4973,7 +5185,9 @@
           "Patrol Support Division",
           "NYPD protest response"
         ]
-      }
+      },
+      "plainTitle": "Police protest unit disbanded, civilian dialogue team created",
+      "forYou": "The police Strategic Response Group was disbanded in November 2026, and kettling, tear gas and long guns were restricted for crowd management."
     },
     {
       "id": "act-use-of-force-review-directed",
@@ -5007,7 +5221,9 @@
           "Force Investigation Division reports",
           "STAT Act compliance"
         ]
-      }
+      },
+      "plainTitle": "Mayor orders a police use-of-force review",
+      "forYou": "The review is ongoing with no findings in the releases reviewed, and $2.6 million more was added for the police inspector general."
     },
     {
       "id": "act-cyclist-criminal-summons-ended",
@@ -5041,7 +5257,9 @@
           "low-level traffic offenses cyclists",
           "Citi Bike safety features"
         ]
-      }
+      },
+      "plainTitle": "End criminal summonses for low-level cyclist violations",
+      "forYou": "Since March 27, 2026, cyclists and e-bike riders get civil summonses, like motorists, instead of criminal summonses for low-level traffic offenses."
     },
     {
       "id": "act-jail-action-plan-feb-2026",
@@ -5074,7 +5292,9 @@
           "Nunez case plan",
           "Emergency Executive Order 1.9"
         ]
-      }
+      },
+      "plainTitle": "Action plan to fix conditions in city jails",
+      "forYou": "A plan was issued to meet Board of Correction standards, with deadlines through 2027, and implementation is ongoing."
     },
     {
       "id": "act-bellevue-othu-opened",
@@ -5108,7 +5328,9 @@
           "NYC Health + Hospitals Bellevue Rikers",
           "Correctional Health Services Bellevue"
         ]
-      }
+      },
+      "plainTitle": "First therapeutic housing unit opens at Bellevue",
+      "forYou": "A 104-bed unit opened at Bellevue in April 2026 for people in custody with complex medical needs, the first of three planned units."
     },
     {
       "id": "act-north-infirmary-closed",
@@ -5141,7 +5363,9 @@
           "Anna M. Kross Center transfer",
           "Rikers facility closure"
         ]
-      }
+      },
+      "plainTitle": "Close a Rikers infirmary and hand facilities to another agency",
+      "forYou": "The North Infirmary Command on Rikers Island was permanently closed, and neither transferred facility currently houses people in custody."
     },
     {
       "id": "act-hate-crime-funding-budget",
@@ -5177,7 +5401,9 @@
           "adopted budget hate crime",
           "hate violence prevention budget"
         ]
-      }
+      },
+      "plainTitle": "Mayor says hate crime prevention funding rose over 800%",
+      "forYou": "The mayor says the passed budget raised hate crime prevention funding by more than 800%, but that figure is his own statement and was not confirmed in the releases reviewed."
     },
     {
       "id": "act-eo13-signed",
@@ -5219,7 +5445,9 @@
           "Interagency Response Committee",
           "City property judicial warrant"
         ]
-      }
+      },
+      "plainTitle": "Order limiting immigration enforcement on city property",
+      "forYou": "An order signed February 6, 2026 reaffirmed sanctuary protections and limits federal immigration enforcement on city property without a judicial warrant."
     },
     {
       "id": "act-eo13-audit-findings-released",
@@ -5255,7 +5483,9 @@
           "DSS City property protocol",
           "sanctuary audit recommendations"
         ]
-      }
+      },
+      "plainTitle": "Audit of city agencies’ immigration dealings released",
+      "forYou": "Agency-specific changes were adopted, including a police protocol for 911 calls about federal immigration presence, and they are to be implemented in the coming months."
     },
     {
       "id": "act-sanctuary-lawsuit-dismissed",
@@ -5290,7 +5520,9 @@
           "federal standing sanctuary",
           "sanctuary city litigation"
         ]
-      }
+      },
+      "plainTitle": "Federal lawsuit against NYC sanctuary laws dismissed",
+      "forYou": "A federal judge dismissed the federal government’s lawsuit against the city’s sanctuary laws, and the mayor says the court found the government lacked standing."
     },
     {
       "id": "act-public-charge-lawsuit",
@@ -5325,7 +5557,9 @@
           "federal public charge rule",
           "immigrant benefits lawsuit"
         ]
-      }
+      },
+      "plainTitle": "City joins lawsuit against federal public charge rule",
+      "forYou": "The city filed a lawsuit in September 2026 challenging the federal public charge rule, and no ruling has been reported."
     },
     {
       "id": "act-ice-city-lots-letter",
@@ -5366,7 +5600,9 @@
           "ICE Van Cortlandt Park lot",
           "ICE staging city property legal action"
         ]
-      }
+      },
+      "plainTitle": "Mayor demands federal immigration agents stop using city lots",
+      "forYou": "The mayor threatened legal action if federal agents keep staging operations on city-owned lots, but no legal action has been filed."
     },
     {
       "id": "act-city-budget-immigration-legal",
@@ -5402,7 +5638,9 @@
           "enacted city budget immigration",
           "immigration legal services investment"
         ]
-      }
+      },
+      "plainTitle": "City budget adds money for immigration legal help",
+      "forYou": "The mayor says the enacted budget set aside $16.9 million for legal help for unaccompanied children and raised immigration legal services investment by more than $30 million this year."
     },
     {
       "id": "act-immigration-hotline-seven-days",
@@ -5437,7 +5675,9 @@
           "MOIA hotline expansion",
           "Immigration Legal Support Hotline weekends"
         ]
-      }
+      },
+      "plainTitle": "Immigration legal hotline now open seven days a week",
+      "forYou": "The hotline expanded to seven days a week with nearly $1.5 million in funding, more counselors for Arabic, Mandarin and Haitian Creole, and WhatsApp communication."
     },
     {
       "id": "action-2k-first-offers",
@@ -5473,7 +5713,9 @@
           "free 2-K seats",
           "2-K class"
         ]
-      }
+      },
+      "plainTitle": "More than 2,000 children offered free 2-K seats",
+      "forYou": "More than 2,000 children received 2-K offers after more than 5,700 applications for about 2,000 seats."
     },
     {
       "id": "action-little-apple-opens",
@@ -5509,7 +5751,9 @@
           "1 Centre Street child care",
           "DCAS child care center"
         ]
-      }
+      },
+      "plainTitle": "Free child care center opens for city workers",
+      "forYou": "The city announced on September 8, 2026 the opening of The Little Apple, its first free child care center for municipal employees."
     },
     {
       "id": "action-subsidy-families-free-care",
@@ -5545,7 +5789,9 @@
           "Child Care Assistance Program fees",
           "22,000 families child care"
         ]
-      }
+      },
+      "plainTitle": "City covers out-of-pocket child care fees for subsidized families",
+      "forYou": "The city said in August 2026 it would cover out-of-pocket child care costs for about 22,000 subsidized families beginning in September, and no later confirmation was found."
     },
     {
       "id": "action-ccap-waitlist-vouchers",
@@ -5581,7 +5827,9 @@
           "Child Care Assistance Program",
           "child care vouchers expansion"
         ]
-      }
+      },
+      "plainTitle": "10,000 children moving off the child care voucher waitlist",
+      "forYou": "About 10,000 children are to be moved off the waitlist on a rolling basis over the coming months, with families invited as it goes."
     },
     {
       "id": "action-child-care-payments-overhaul",
@@ -5617,7 +5865,9 @@
           "child care provider bridge loans",
           "child care contract registration"
         ]
-      }
+      },
+      "plainTitle": "Fix child care contracting and payment delays",
+      "forYou": "A $43 million overhaul with bridge loans and faster contract registration was announced to prevent future payment delays, and reforms are under way."
     },
     {
       "id": "action-library-baseline-31-7m",
@@ -5654,7 +5904,9 @@
           "budget dance libraries",
           "three library systems funding"
         ]
-      }
+      },
+      "plainTitle": "Make $31.7 million in library funding permanent",
+      "forYou": "The proposed executive budget makes $31.7 million for the three library systems permanent, but adoption of the final budget is not confirmed in the releases reviewed."
     },
     {
       "id": "action-lgbtqia-office-eo",
@@ -5690,7 +5942,9 @@
           "Mayor's Office of LGBTQIA+ Affairs",
           "LGBTQ+ office executive order"
         ]
-      }
+      },
+      "plainTitle": "Create a mayor’s office for LGBTQIA+ New Yorkers",
+      "forYou": "The mayor signed an order on March 13, 2026 creating the office and appointed Taylor Brown as director."
     },
     {
       "id": "action-gender-affirming-15m-plan",
@@ -5726,7 +5980,9 @@
           "gender-affirming care research",
           "Trans Rights are Human Rights"
         ]
-      }
+      },
+      "plainTitle": "$15 million plan for gender-affirming care",
+      "forYou": "The plan includes a fund for youth care providers, a call and text line and research funding, but its parts are not confirmed as launched."
     },
     {
       "id": "action-abortion-access-hub-expansion",
@@ -5761,7 +6017,9 @@
           "reproductive health hotline",
           "NYC abortion hub expansion"
         ]
-      }
+      },
+      "plainTitle": "Expand abortion access referrals with $495,000",
+      "forYou": "$495,000 was announced to expand the referral network beyond the five boroughs, but implementation is not confirmed."
     },
     {
       "id": "action-elevate-you-youth-clinics",
@@ -5796,7 +6054,9 @@
           "ages 16 to 25 clinics",
           "MetroPlusHealth youth clinics"
         ]
-      }
+      },
+      "plainTitle": "Two youth health clinics open for ages 16 to 25",
+      "forYou": "Two clinics at Woodhull and Queens offer behavioral, primary and reproductive care for ages 16 to 25."
     },
     {
       "id": "action-school-streets-slow-zones",
@@ -5834,7 +6094,9 @@
           "Clarkson Street Open Street",
           "school traffic calming"
         ]
-      }
+      },
+      "plainTitle": "Hundreds of new 15 MPH school slow zones",
+      "forYou": "Hundreds of new 15 MPH school slow zones, school street redesigns and the first gated school Open Street were announced, and the rollout is continuing."
     },
     {
       "id": "eo-09-junk-fee-task-force",
@@ -5873,7 +6135,9 @@
           "Executive Order 9",
           "junk fees"
         ]
-      }
+      },
+      "plainTitle": "Task force to fight hidden junk fees",
+      "forYou": "An order created a task force across city agencies to coordinate rules, enforcement and contracting against hidden junk fees."
     },
     {
       "id": "eo-10-subscription-traps",
@@ -5912,7 +6176,9 @@
           "Executive Order 10",
           "subscription tricks"
         ]
-      }
+      },
+      "plainTitle": "Order to stop subscription tricks and traps",
+      "forYou": "An order directed the consumer and worker protection department to act against deceptive subscription sign-ups and hard-to-cancel practices."
     },
     {
       "id": "eo-08-rental-ripoff-hearings",
@@ -5946,7 +6212,9 @@
           "Executive Order 8",
           "abusive landlord practices"
         ]
-      }
+      },
+      "plainTitle": "Public hearings on abusive landlord practices",
+      "forYou": "An order directed city agencies to hold public hearings on abusive landlord practices such as hidden fees and neglected repairs."
     },
     {
       "id": "hotel-junk-fee-rule",
@@ -5979,7 +6247,9 @@
           "resort fees",
           "hotel fees"
         ]
-      }
+      },
+      "plainTitle": "Ban hidden hotel fees and surprise card holds",
+      "forYou": "Since February 21, 2026, a rule bans hidden hotel fees such as resort or destination fees, and unexpected credit card holds."
     },
     {
       "id": "click-to-cancel-rule",
@@ -6024,7 +6294,9 @@
           "click-to-cancel",
           "subscription traps"
         ]
-      }
+      },
+      "plainTitle": "Make subscriptions as easy to cancel as to start",
+      "forYou": "Since October 1, 2026, subscriptions must be as easy to cancel as to start, with fines from $525 per violation."
     },
     {
       "id": "extra-space-lawsuit-settlement",
@@ -6063,7 +6335,9 @@
           "self-storage",
           "bait-and-switch"
         ]
-      }
+      },
+      "plainTitle": "Self-storage company pays $1.7 million over misleading pricing",
+      "forYou": "Extra Space agreed to pay $1 million in restitution and over $700,000 in penalties over bait-and-switch pricing and junk fees."
     },
     {
       "id": "hungrypanda-restaurant-fee-settlement",
@@ -6097,7 +6371,9 @@
           "fee cap",
           "delivery app fees"
         ]
-      }
+      },
+      "plainTitle": "Delivery app pays back restaurants it overcharged",
+      "forYou": "HungryPanda settled and is returning money to more than 380 restaurants it overcharged."
     },
     {
       "id": "motoclick-lawsuit",
@@ -6130,7 +6406,9 @@
           "delivery worker laws",
           "minimum pay rate"
         ]
-      }
+      },
+      "plainTitle": "City sues delivery company over unpaid wages",
+      "forYou": "The city sued Motoclick for ignoring the delivery worker minimum pay rate and illegally deducting from workers’ pay, and no outcome has been found."
     },
     {
       "id": "delivery-app-5m-settlement",
@@ -6163,7 +6441,9 @@
           "deactivated delivery workers",
           "minimum pay rate"
         ]
-      }
+      },
+      "plainTitle": "Delivery apps pay $5 million to workers",
+      "forYou": "Three delivery apps agreed to pay about $5.2 million to more than 49,000 workers for minimum pay violations, and Uber agreed to reinstate wrongly deactivated workers."
     },
     {
       "id": "doordash-131m-settlement",
@@ -6196,7 +6476,9 @@
           "delivery workers",
           "worker settlement"
         ]
-      }
+      },
+      "plainTitle": "DoorDash pays $131.5 million for underpaying delivery workers",
+      "forYou": "DoorDash agreed to a $131.5 million settlement, with more than $115 million going to over 260,000 workers."
     },
     {
       "id": "deliverista-hub-city-hall-park",
@@ -6230,7 +6512,9 @@
           "e-bike charging",
           "delivery workers"
         ]
-      }
+      },
+      "plainTitle": "First hub for delivery workers installed in City Hall Park",
+      "forYou": "A worker-designed hub with rest space, bike repair, support services and e-bike battery charging was installed in City Hall Park."
     },
     {
       "id": "office-of-worker-power",
@@ -6261,7 +6545,9 @@
           "labor organizing",
           "Tony Perlstein"
         ]
-      }
+      },
+      "plainTitle": "Create a mayor’s office to help workers organize",
+      "forYou": "The mayor signed an order in September 2026 creating an office to help workers organize."
     },
     {
       "id": "eo-11-small-business-fines",
@@ -6300,7 +6586,9 @@
           "small business fines",
           "fees and civil penalties"
         ]
-      }
+      },
+      "plainTitle": "Order to list small business fines and fees",
+      "forYou": "An order directed seven agencies to list the fees and civil penalties small businesses face by March 2, 2026 and to find ways to reduce them."
     },
     {
       "id": "mom-and-pop-czar-appointed",
@@ -6332,7 +6620,9 @@
           "Mom-and-Pop Czar",
           "Delia Awusi"
         ]
-      }
+      },
+      "plainTitle": "Name a Mom-and-Pop Czar for small businesses",
+      "forYou": "The mayor named Delia Awusi to a new City Hall role advocating for the smallest neighborhood businesses."
     },
     {
       "id": "open-for-small-business-eo-18",
@@ -6373,7 +6663,9 @@
           "Executive Order 18",
           "red tape"
         ]
-      }
+      },
+      "plainTitle": "50+ reforms to cut small business permits and paperwork",
+      "forYou": "More than 50 reforms to remove outdated permits, paperwork and fines were announced and an order put several in place at once, but many are proposals still to be carried out."
     },
     {
       "id": "nyc-best-team-doubled",
@@ -6407,7 +6699,9 @@
           "Small Business Advocates",
           "Small Business Services"
         ]
-      }
+      },
+      "plainTitle": "More advisors for small businesses, 3,000+ helped",
+      "forYou": "The city’s small business agency more than doubled its advisor team with 17 new advocates and helped over 3,000 businesses with licenses and permits."
     },
     {
       "id": "grocery-site-la-marqueta",
@@ -6440,7 +6734,9 @@
           "La Marqueta",
           "municipal grocery store"
         ]
-      }
+      },
+      "plainTitle": "First city-owned grocery site picked in East Harlem",
+      "forYou": "La Marqueta in East Harlem was picked for a 9,000-square-foot municipal grocery store expected to open by 2029."
     },
     {
       "id": "grocery-site-hunts-point",
@@ -6474,7 +6770,9 @@
           "The Peninsula",
           "municipal grocery store"
         ]
-      }
+      },
+      "plainTitle": "Hunts Point picked for second city grocery store",
+      "forYou": "The Peninsula in Hunts Point, the Bronx, was selected for a 20,000-square-foot municipal grocery store expected to open in 2027."
     },
     {
       "id": "grocery-operator-rfp",
@@ -6509,7 +6807,9 @@
           "municipal grocery stores",
           "request for proposals"
         ]
-      }
+      },
+      "plainTitle": "City asks grocers to run its five planned stores",
+      "forYou": "The city sought proposals from grocers and set a 30% discount on a core basket of groceries, but operators have not yet been selected."
     },
     {
       "id": "fy27-preliminary-budget",
@@ -6544,7 +6844,9 @@
           "Fiscal Year 2027",
           "budget gap"
         ]
-      }
+      },
+      "plainTitle": "Early budget plan proposes taxing top earners and corporations",
+      "forYou": "The preliminary budget named higher income taxes on million-dollar earners and higher corporate taxes as the preferred fix for a roughly $12 billion two-year gap."
     },
     {
       "id": "fy27-executive-budget",
@@ -6582,7 +6884,9 @@
           "Fiscal Year 2027",
           "balanced budget"
         ]
-      }
+      },
+      "plainTitle": "Executive budget balanced without a property tax hike",
+      "forYou": "The executive budget closed the gap without raising property taxes or tapping long-term reserves."
     },
     {
       "id": "fy27-budget-agreement",
@@ -6613,7 +6917,9 @@
           "handshake agreement",
           "Fiscal Year 2027 budget"
         ]
-      }
+      },
+      "plainTitle": "Mayor and Council agree on a $125.8 billion budget",
+      "forYou": "The mayor and the Council Speaker reached a handshake agreement on a balanced budget that adds $350 million to the general reserve."
     },
     {
       "id": "pied-a-terre-tax",
@@ -6651,7 +6957,9 @@
           "pied-à-terre",
           "non-primary residence surcharge"
         ]
-      }
+      },
+      "plainTitle": "Tax on luxury homes owned by non-residents",
+      "forYou": "A surcharge applies to one- to three-family homes, condos and co-ops worth over $5 million whose owners live outside the city, and owners began receiving notices in July 2026."
     },
     {
       "id": "nycps-procurement-overhaul",
@@ -6685,7 +6993,9 @@
           "NYC Public Schools procurement",
           "contracting"
         ]
-      }
+      },
+      "plainTitle": "Overhaul of public schools purchasing",
+      "forYou": "An overhaul of public school purchasing was announced and is projected to save more than $100 million over two fiscal years, but the savings are projections."
     }
   ]
 }
