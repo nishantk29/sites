@@ -6,11 +6,10 @@ import { politicians, seats } from './generated/registry.js';
 import { rosterPeople } from './generated/roster-people.js';
 import { rosterSeats } from './generated/roster-seats.js';
 import zctaCd from './generated/nyc-zcta-cd.json';
-import boroughs from '../data/geo/nyc-boroughs.json';
 import zips from '../data/geo/nyc-zips.json';
 import { createApp } from './app.js';
 
-const app = createApp(politicians, { seats, zips, boroughs, rosterPeople, rosterSeats, zctaCd });
+const app = createApp(politicians, { seats, zips, rosterPeople, rosterSeats, zctaCd });
 
 export default {
   fetch: (request, env, ctx) => app.fetch(request, env, ctx),

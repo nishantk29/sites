@@ -119,21 +119,72 @@ try {
         assert(t.includes('= 4.7 out of 10'), 'worked example');
       });
 
-      await check('home: name search narrows the list as you type, ZIP lookup works, borough links go to the mayor', async () => {
+      await check('home: name search filters the people grid, ZIP lookup works, pager pages through the roster', async () => {
         await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-        await page.fill('#name-q', 'zzzz');
-        assert(await page.locator('[data-people-none]').isVisible(), 'no-match message');
-        await page.fill('#name-q', 'mamd');
-        assert(await page.locator('[data-person]').first().isVisible(), 'person row visible');
+        await page.fill('#name-q', 'mamdani');
+        await Promise.all([page.waitForNavigation(), page.press('#name-q', 'Enter')]);
+        assert((await page.textContent('#people')).includes('One person matches “mamdani”'), 'name search result');
+        assert((await page.$$eval('.people__grid > li', (l) => l.length)) === 1, 'one card');
         await page.fill('#zip', '11372');
         await Promise.all([page.waitForNavigation(), page.press('#zip', 'Enter')]);
-        assert((await page.textContent('#find')).includes('11372 is in New York City'), 'zip result');
+        assert((await page.textContent('.hero--home')).includes('11372 is in New York City'), 'zip result');
         await page.fill('#zip', '90210');
         await Promise.all([page.waitForNavigation(), page.press('#zip', 'Enter')]);
-        assert((await page.textContent('#find')).includes('We only cover New York City so far.'), 'outside zip');
-        const hrefs = await page.$$eval('.map a', (as) => as.map((a) => [a.getAttribute('href'), a.getAttribute('aria-label')]));
-        assert(hrefs.length === 5 && hrefs.every(([h, l]) => h === '/zohran-mamdani/' && l), `map links ${JSON.stringify(hrefs)}`);
+        assert((await page.textContent('.hero--home')).includes('We only cover New York City so far.'), 'outside zip');
+        await page.goto(`${BASE}/?office=senate`, { waitUntil: 'networkidle' });
+        const showing = (await page.textContent('[data-people-count]')).replace(/\s+/g, ' ').trim();
+        assert(showing === 'Showing 1–12 of 100', `senate count "${showing}"`);
+        await Promise.all([page.waitForNavigation(), page.click('.people__pager a[rel="next"]')]);
+        assert(page.url().includes('office=senate') && page.url().includes('page=2'), `next keeps the filter: ${page.url()}`);
+        const p2 = (await page.textContent('[data-people-count]')).replace(/\s+/g, ' ').trim();
+        assert(p2 === 'Showing 13–24 of 100', `page 2 count "${p2}"`);
       });
+
+      if (colorScheme === 'light') {
+        for (const path of ['/', '/zohran-mamdani/', '/methodology/', '/about-the-score/']) {
+          await check(`${path} one shared left edge (${viewport.width === 390 ? 20 : 40}px) and 17px body`, async () => {
+            await page.goto(BASE + path, { waitUntil: 'networkidle' });
+            const m = await page.evaluate(() => ({
+              lefts: [...document.querySelectorAll('.wrap')].map((w) => w.getBoundingClientRect().left),
+              body: parseFloat(getComputedStyle(document.body).fontSize),
+            }));
+            const want = viewport.width === 390 ? 20 : 40;
+            assert(m.lefts.length >= 3, `only ${m.lefts.length} .wrap elements`);
+            assert(m.lefts.every((l) => Math.abs(l - want) <= 1), `wrap lefts ${m.lefts.map(Math.round)} (want ${want})`);
+            assert(m.body >= 17, `body font-size ${m.body}`);
+          });
+        }
+
+        await check('home HTML: no disabled form fields, no "not built" copy', async () => {
+          for (const path of ['/', '/?zip=11372', '/?zip=11201', '/?zip=90210', '/?q=mamdani']) {
+            const html = await (await page.request.get(BASE + path)).text();
+            assert(!/not built|isn't built|isn’t built|aren['’]t built/i.test(html), `${path}: "not built" copy`);
+            await page.goto(BASE + path, { waitUntil: 'networkidle' });
+            const dis = await page.$$eval('input, select, textarea, button', (els) => els.filter((e) => e.disabled).map((e) => e.outerHTML.slice(0, 80)));
+            assert(dis.length === 0, `${path}: disabled fields ${dis}`);
+          }
+        });
+
+        await check('home: filters and pager are keyboard reachable with a visible focus ring', async () => {
+          await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+          await page.focus('#people-q');
+          const want = new Set(['filter', 'pager']);
+          for (let i = 0; i < 40 && want.size; i++) {
+            await page.keyboard.press('Tab');
+            const f = await page.evaluate(() => {
+              const el = document.activeElement;
+              const cs = getComputedStyle(el);
+              const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2) || (cs.boxShadow && cs.boxShadow !== 'none');
+              return { kind: el.closest('.people__filters') ? 'filter' : el.closest('.people__pager') ? 'pager' : '', ring, fv: el.matches(':focus-visible'), text: el.textContent.trim().slice(0, 20) };
+            });
+            if (f.kind) {
+              assert(f.fv && f.ring, `no visible focus ring on ${f.kind} "${f.text}"`);
+              want.delete(f.kind);
+            }
+          }
+          assert(want.size === 0, `not reached by Tab: ${[...want]}`);
+        });
+      }
 
       await check('filters: search, topic, status, section are data-driven and update rows, count and URL', async () => {
         await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
@@ -255,7 +306,7 @@ try {
         const ctx2 = await browser.newContext({ viewport, colorScheme, reducedMotion: 'reduce' });
         const p2 = await ctx2.newPage();
         await p2.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-        const d = await p2.evaluate(() => getComputedStyle(document.querySelector('.map path')).transitionDuration);
+        const d = await p2.evaluate(() => getComputedStyle(document.querySelector('.nk-btn')).transitionDuration);
         await ctx2.close();
         assert(parseFloat(d) <= 0.001, `transition ${d}`);
       });

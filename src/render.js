@@ -127,140 +127,16 @@ export function officeLine(p) {
     bits.push(p.district === 'AL' ? `${p.state} at large` : `${p.state}-${p.district}`);
   } else if (p.district && p.state) {
     bits.push(p.district, p.state);
-  } else if (p.state && !(p.office || '').includes(p.state)) bits.push(p.state);
+  } else if (p.state && !slug.startsWith('nyc-') && p.seat !== 'nyc-mayor' && !(p.office || '').includes(p.state)) bits.push(p.state);
   else if (slug && !/^(senate|house|nyc-)/.test(slug) && !(p.office || '').includes(slug)) bits.push(p.chamber);
   return bits.filter(Boolean).join(', ');
 }
 
 const scoreText = (s) => (s.score == null ? 'Not enough data yet' : s.score.toFixed(1));
 
-// ---------- home ----------
+// ---------- home (src/home.js) ----------
 
-const fold = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-
-/** People whose name or office matches every word of the query. */
-export function searchPeople(politicians, q) {
-  const terms = fold(q).split(/\s+/).filter(Boolean);
-  if (!terms.length) return [];
-  return politicians.filter((p) => { const hay = fold(`${p.name} ${officeLine(p)} ${p.jurisdiction}`); return terms.every((t) => hay.includes(t)); });
-}
-
-/**
- * ZIP lookup. Only citywide offices are known: an NYC ZIP points to the
- * people holding a citywide seat (the mayor). Never guesses beyond that.
- */
-export function lookupZip(zip, { zips, politicians, citywideSeats = ['nyc-mayor'], zctaCd = null } = {}) {
-  const z = String(zip || '').trim();
-  if (!/^\d{5}$/.test(z)) return { kind: 'invalid', zip: z };
-  if (!zips.includes(z)) return { kind: 'outside', zip: z };
-  const people = politicians.filter((p) => citywideSeats.includes(p.seat));
-  const districts = zctaCd?.[z] || [];
-  const house = [];
-  for (const d of districts) {
-    const m = politicians.find((p) => p.chamber === 'house' && p.state === d.state && String(p.district) === String(d.district));
-    if (m && !people.some((x) => x.id === m.id) && !house.some((x) => x.id === m.id)) house.push(m);
-  }
-  return { kind: 'nyc', zip: z, people, house, districts };
-}
-
-function personRow(p) {
-  const s = promiseScore(p);
-  const items = p.items || [];
-  const promises = items.filter((i) => PROMISE_SECTIONS.has(i.section)).length;
-  const thumb = p.photo?.thumb;
-  const meta = [officeLine(p), items.length ? `${promises} promises` : 'Promises not sourced yet', p.reviewedThrough ? `checked through ${formatShortDate(p.reviewedThrough)}` : ''].filter(Boolean).join(' · ');
-  return `<li class="nk-row person" data-person data-name="${esc(fold(`${p.name} ${officeLine(p)}`))}">
-    ${thumb ? `<div class="thumb"><img src="${esc(thumb.src)}" width="${thumb.width}" height="${thumb.height}" alt="" loading="lazy"></div>` : '<div class="thumb thumb--none" aria-hidden="true"></div>'}
-    <div><h3 class="nk-row__title"><a class="person__link" href="/${esc(p.id)}/">${esc(p.name)}</a></h3><p class="nk-row__meta">${esc(meta)}</p></div>
-    ${items.length ? `<div class="nk-stat person__score"><b>${esc(scoreText(s))}</b><span>Promise score</span></div>` : '<div></div>'}
-  </li>`;
-}
-
-function boroughMap(boroughs, mayor) {
-  if (!boroughs) return '';
-  const paths = Object.entries(boroughs.boroughs).map(([name, d]) => {
-    const path = `<path d="${esc(d)}"><title>${esc(name)}</title></path>`;
-    return mayor
-      ? `<a href="/${esc(mayor.id)}/" aria-label="${esc(`${name}: see ${mayor.name}, ${mayor.office}, who represents all five boroughs`)}">${path}</a>`
-      : path;
-  }).join('');
-  return `<div class="map"><svg viewBox="0 0 ${boroughs.w} ${boroughs.h}" role="group" aria-label="Map of New York City’s five boroughs">${paths}</svg></div>`;
-}
-
-export function renderIndex(politicians, { q = '', zip = '', address = '', zips = [], boroughs = null, zctaCd = null, homePeople = null } = {}) {
-  const query = String(q).trim().slice(0, 80);
-  const mayor = politicians.find((p) => p.seat === 'nyc-mayor');
-  let searchResult = '';
-  if (query) {
-    const found = searchPeople(politicians, query);
-    searchResult = `<div class="find-result" role="status">${found.length
-      ? `<p class="sub">${found.length === 1 ? 'One person matches' : `${found.length} people match`} “${esc(query)}”:</p><ul class="plain-list">${found.map((p) => `<li><a href="/${esc(p.id)}/">${esc(p.name)}</a>, ${esc(officeLine(p))}</li>`).join('')}</ul>`
-      : `<p>No one we track matches “${esc(query)}”. So far we track ${politicians.length} current official${politicians.length === 1 ? '' : 's'}.</p>`}</div>`;
-  }
-
-  let zipResult = '';
-  if (zip) {
-    const r = lookupZip(zip, { zips, politicians, zctaCd });
-    zipResult = r.kind === 'invalid'
-      ? '<p class="find-result" role="status">Type a 5-digit ZIP code, like 11372.</p>'
-      : r.kind === 'outside'
-        ? `<p class="find-result" role="status">${esc(r.zip)} isn’t a New York City ZIP code. We only cover New York City so far.</p>`
-        : `<div class="find-result" role="status"><p class="sub">${esc(r.zip)} is in New York City. The mayor represents the whole city:</p>${r.people.length || r.house?.length ? `<ul class="plain-list">${[...r.people, ...(r.house || [])].map((p) => `<li><a href="/${esc(p.id)}/">${esc(p.name)}</a>, ${esc(p.office)}</li>`).join('')}</ul>` : '<p>No citywide office is tracked yet.</p>'}<p class="foot">${r.house?.length ? 'The House member is from the Census ZCTA with this number, which often but does not always match a USPS ZIP code. City Council lookup by ZIP is not built yet.' : 'City Council, state and federal lookups by ZIP aren’t built yet.'}</p></div>`;
-  } else if (address) {
-    zipResult = '<p class="find-result" role="status">Looking up a street address isn’t built yet. Please type your ZIP code instead.</p>';
-  }
-
-  const listed = homePeople ?? politicians;
-
-  const body = `<section class="hero"><div class="wrap hero__home">
-  <h1 class="display">What did they promise? What got done?</h1>
-  <p class="lead">Look up an elected official and see each promise in plain words, where it stands, and the record behind it.</p>
-  <form class="name-search" role="search" method="get" action="/" data-name-search>
-    <label class="nk-search"><span class="visually-hidden">Search by name</span>${SEARCH_ICON}<input type="search" name="q" id="name-q" value="${esc(query)}" placeholder="Search by name, like Zohran Mamdani" autocomplete="off" spellcheck="false"></label>
-    <button type="submit" class="visually-hidden">Search</button>
-  </form>
-  ${searchResult}
-</div></section>
-<section class="section alt" id="find"><div class="wrap entry">
-  <div class="stack">
-    <h2 class="title2">Find yours by ZIP code</h2>
-    <p class="sub">Type a New York City ZIP code to see who represents you.</p>
-    <form class="zip-form" method="get" action="/#find">
-      <div class="nk-field"><label for="zip">ZIP code</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" value="${esc(zip)}"></div>
-      <button class="nk-btn nk-btn--primary" type="submit">Look up</button>
-    </form>
-    ${zipResult}
-    <form class="zip-form" method="get" action="/#find">
-      <div class="nk-field"><label for="address">Street address</label><input id="address" name="address" autocomplete="street-address" aria-describedby="address-note" value="${esc(String(address).slice(0, 120))}"></div>
-      <button class="nk-btn nk-btn--secondary" type="submit">Look up</button>
-    </form>
-    <p class="foot" id="address-note">Address lookup isn’t built yet, so please use your ZIP code. For now, lookups cover citywide offices only.</p>
-  </div>
-  <div class="stack">
-    <h2 class="title2">Or pick a borough</h2>
-    ${boroughMap(boroughs, mayor)}
-    <p class="foot">Every borough has the same mayor. Map: NYC Open Data, Borough Boundaries.</p>
-  </div>
-</div></section>
-<section class="section people"><div class="wrap">
-  <div class="nk-head"><h2 class="title1">People we track</h2><p>${listed.length === 1 && politicians.length === 1 ? 'One official so far.' : politicians.length > listed.length ? `We track ${politicians.length} current officials: every U.S. senator, House member and delegate, plus New York City’s mayor, citywide officials, borough presidents and Council. Search by name above. Officials whose promises have been sourced are listed here.` : `${listed.length} official${listed.length === 1 ? '' : 's'} so far.`}</p></div>
-  <ul class="nk-rows" data-people>${listed.map(personRow).join('')}</ul>
-  <p class="foot people__none" data-people-none hidden>No one we track matches that name.</p>
-  ${listed.filter((p) => p.photo?.thumb?.credit && p.photo?.thumb?.sourceUrl).map((p) => `<p class="nk-credit">Photo of ${esc(p.name)}: <a href="${esc(p.photo.thumb.sourceUrl)}" rel="noopener">${esc(p.photo.thumb.credit)}</a>.</p>`).join('')}
-</div></section>
-<section class="section alt"><div class="wrap two">
-  <h2 class="title1">How it works</h2>
-  <ol class="steps"><li><span>We list what they ran on and what they promised in office, with the source for each.</span></li><li><span>A person checks official records each week and sets a status: Done, Working on it, Stuck, Broken or Not started.</span></li><li><span>The score adds it up the same way for everyone. <a href="/about-the-score/">See how it works</a>.</span></li></ol>
-</div></section>`;
-  return layout({
-    title: `${SITE_NAME}: what they promised and what got done`,
-    description: 'Look up an elected official and see each promise in plain words, where it stands, and the sources behind it.',
-    body,
-    updated: maxDate(politicians.map(lastUpdated)),
-    current: '/',
-    canonical: `${SITE_ORIGIN}/`,
-  });
-}
+export { renderIndex, searchPeople, lookupZip, parseHomeQuery, HOME_PAGE_SIZE } from './home.js';
 
 // ---------- tracker ----------
 

@@ -9,7 +9,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { renderTracker, renderIndex } from '../src/render.js';
-import { rosterToPerson } from '../src/member-page.js';
+import { mergePeople, rosterToPerson } from '../src/member-page.js';
 import { votesForMember } from '../src/roster-data.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -76,7 +76,9 @@ export function run() {
     const extra = pageData(person.id);
     renderTracker(person, { q: '', status: '', topic: '', section: '' }, { politicians: people, votes: extra.votes, bills: extra.bills });
   }
-  renderIndex(people, { zips: ['11372'] });
+  // Home renders one page of 12 cards from the full roster (598 people).
+  const roster = mergePeople([mayorPol], load(join(ROOT, 'data', 'roster', 'members.json')));
+  renderIndex(roster, { zips: ['11372'] });
 
   for (const [label, person] of cases) {
     const extra = pageData(person.id);
@@ -88,9 +90,14 @@ export function run() {
     results.push({ label, id: person.id, votes: (extra.votes || []).length, bills: (extra.bills?.sponsor?.length || 0) + (extra.bills?.cosponsor?.length || 0), ms: Number(median.toFixed(2)), ok: median <= BUDGET_MS });
   }
   const home = [];
-  for (let i = 0; i < 5; i++) home.push(timeMs(() => renderIndex(people, { zips: ['11372'] })));
+  // Cold: a fresh array each time, so the per-isolate score/sort cache is rebuilt (first request).
+  for (let i = 0; i < 5; i++) { const fresh = [...roster]; home.push(timeMs(() => renderIndex(fresh, { zips: ['11372'], q: 'new york', office: 'house', page: 2 }))); }
   const homeMs = [...home].sort((a, b) => a - b)[2];
-  results.push({ label: 'home (sample of 5 people)', id: '/', votes: 0, bills: 0, ms: Number(homeMs.toFixed(2)), ok: homeMs <= BUDGET_MS });
+  results.push({ label: `home, cold (${roster.length} people, search + filter + page 2)`, id: '/', votes: 0, bills: 0, ms: Number(homeMs.toFixed(2)), ok: homeMs <= BUDGET_MS });
+  const warm = [];
+  for (let i = 0; i < 5; i++) warm.push(timeMs(() => renderIndex(roster, { zips: ['11372'], page: 3 })));
+  const warmMs = [...warm].sort((a, b) => a - b)[2];
+  results.push({ label: `home, warm (${roster.length} people)`, id: '/', votes: 0, bills: 0, ms: Number(warmMs.toFixed(2)), ok: warmMs <= BUDGET_MS });
 
   const failed = results.filter((r) => !r.ok);
   return { budgetMs: BUDGET_MS, results, failed };
