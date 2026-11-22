@@ -41,9 +41,11 @@ describe('weekly job (scheduled handler)', () => {
     expect(rikers.topics).toContain('public-safety');
     expect(rikers.suggestedSection).toBe('promise');
 
-    // Writes: one per new candidate + one state per adapter that ran + one run log.
+    // Writes: one per new candidate + one state per adapter that ran + one run log,
+    // plus the link check's cursor and run log (no dead links with this fetch).
     const firstWrites = kv.writes.length;
-    expect(firstWrites).toBe(run.candidatesWritten + 1 + 1);
+    expect(first.linkCheck.queued).toBe(0);
+    expect(firstWrites).toBe(run.candidatesWritten + 1 + 1 + 2);
     expect(kv.writes.every((k) => /^(cand|state|run):/.test(k))).toBe(true);
 
     // Second run: the state window and URL dedupe mean no new candidates.

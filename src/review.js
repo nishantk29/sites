@@ -6,6 +6,7 @@ import { esc, formatDate, sha256Hex } from './lib.js';
 import { layout } from './render.js';
 import { runJob } from './job.js';
 import { verifyAccessJwt } from './access-jwt.js';
+import { LAST_KEY } from './linkcheck.js';
 
 const MAX_LIST = 500;
 const NO_STORE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
@@ -68,43 +69,62 @@ export function sourceSnippet(c) {
   return JSON.stringify(entry, null, 2);
 }
 
-function renderQueue(groups, politicians, runs, showAll) {
+const dismissForm = (c) => (c.status !== 'dismissed'
+  ? `<form method="post" action="/review/dismiss" class="inline-form"><input type="hidden" name="key" value="${esc(c.key)}"><button type="submit" class="nk-btn nk-btn--secondary">Dismiss</button></form>`
+  : '');
+
+function deadLinkRow(c) {
+  return `<li class="nk-row review-row" id="${esc(c.key)}" data-kind="dead-link">
+      <p class="nk-row__meta">Dead link · checked ${esc(c.checkedAt ? formatDate(c.checkedAt.slice(0, 10)) : 'unknown')} · ${c.httpStatus ? `HTTP ${esc(c.httpStatus)}` : esc(c.error === 'dns' ? 'DNS lookup failed' : c.error || 'no response')}${c.status === 'dismissed' ? ' · Dismissed' : ''}</p>
+      <h3 class="nk-row__title"><a href="${esc(c.url)}" rel="noopener">${esc(c.url)}</a></h3>
+      <p>Used in: ${esc((c.where || []).join('; ') || 'unknown')}.</p>
+      <p class="foot">Nothing was changed. If the link really is gone, replace or remove it in the data file in a pull request.</p>
+      ${dismissForm(c)}
+    </li>`;
+}
+
+function renderQueue(groups, politicians, runs, showAll, linkRun) {
   const byPid = new Map(politicians.map((p) => [p.id, p]));
   const sections = politicians.map((p) => {
     const list = groups.get(p.id) || [];
+    const dead = list.filter((c) => c.kind === 'dead-link');
+    const docs = list.filter((c) => c.kind !== 'dead-link');
     const run = runs.get(p.id);
     const titleOf = (id) => p.items.find((i) => i.id === id)?.title || id;
-    const rows = list.map((c) => `<li class="item review-row" id="${esc(c.key)}">
-      <div class="item-body">
-        <p class="meta">${esc(c.date ? formatDate(c.date) : 'Undated')}<span class="sep" aria-hidden="true"> · </span>${esc(c.kind || c.adapter)}<span class="sep" aria-hidden="true"> · </span>Suggested section: ${esc(c.suggestedSection)}${c.status === 'dismissed' ? '<span class="sep" aria-hidden="true"> · </span>Dismissed' : ''}</p>
-        <h3 class="item-title"><a href="${esc(c.url)}" rel="noopener">${esc(c.title)}</a></h3>
-        ${c.matches?.length
-          ? `<p class="relations"><span class="label">Possible matches:</span> ${c.matches.map((m) => `<a href="/${esc(p.id)}/#${esc(m.itemId)}">${esc(titleOf(m.itemId))}</a> (score ${m.score}: ${esc(m.matchedTerms.join(', '))})`).join('; ')}</p>`
-          : `<p class="relations"><span class="label">No item matched.</span> Topic keywords hit: ${esc((c.topics || []).join(', '))}. Consider a new item.</p>`}
-        <details class="snippet"><summary>Source entry (JSON)</summary><pre><code>${esc(sourceSnippet(c))}</code></pre></details>
-        ${c.status !== 'dismissed' ? `<form method="post" action="/review/dismiss" class="inline-form"><input type="hidden" name="key" value="${esc(c.key)}"><button type="submit" class="button button-quiet">Dismiss</button></form>` : ''}
-      </div>
+    const rows = docs.map((c) => `<li class="nk-row review-row" id="${esc(c.key)}">
+      <p class="nk-row__meta">${esc(c.date ? formatDate(c.date) : 'Undated')} · ${esc(c.kind || c.adapter)} · Suggested section: ${esc(c.suggestedSection)}${c.status === 'dismissed' ? ' · Dismissed' : ''}</p>
+      <h3 class="nk-row__title"><a href="${esc(c.url)}" rel="noopener">${esc(c.title)}</a></h3>
+      ${c.matches?.length
+        ? `<p>Possible matches: ${c.matches.map((m) => `<a href="/${esc(p.id)}/#${esc(m.itemId)}">${esc(titleOf(m.itemId))}</a> (score ${m.score}: ${esc(m.matchedTerms.join(', '))})`).join('; ')}</p>`
+        : `<p>No item matched. Topic keywords hit: ${esc((c.topics || []).join(', '))}. Consider a new item.</p>`}
+      <details class="nk-more snippet"><summary>Source entry (JSON)</summary><pre><code>${esc(sourceSnippet(c))}</code></pre></details>
+      ${dismissForm(c)}
     </li>`).join('\n');
     const runNote = run
       ? `Last run ${esc(run.startedAt)}: ${Object.entries(run.adapters).map(([k, a]) => `${esc(k)} fetched ${a.fetched}, wrote ${a.written}${a.skipped ? ` (${esc(a.skipped)})` : ''}${a.error ? ` (error: ${esc(a.error)})` : ''}`).join('; ')}.`
       : 'No run recorded yet.';
-    return `<section class="tracker-section" aria-labelledby="rq-${esc(p.id)}">
-      <h2 class="section-h" id="rq-${esc(p.id)}">${esc(byPid.get(p.id).name)} <span class="count tabular">(${list.length})</span></h2>
-      <p class="meta">${runNote}</p>
-      ${list.length ? `<ol class="items">${rows}</ol>` : '<p class="empty">No candidates waiting.</p>'}
-    </section>`;
+    return `<section class="section" aria-labelledby="rq-${esc(p.id)}"><div class="wrap stack">
+      <h2 class="title2" id="rq-${esc(p.id)}">${esc(byPid.get(p.id).name)} <span class="sub num">(${list.length})</span></h2>
+      <p class="foot">${runNote}</p>
+      <h3 class="title3">Dead links <span class="sub num">(${dead.length})</span></h3>
+      ${dead.length ? `<ul class="nk-rows">${dead.map(deadLinkRow).join('\n')}</ul>` : '<p class="muted">No dead links waiting.</p>'}
+      <h3 class="title3">New documents <span class="sub num">(${docs.length})</span></h3>
+      ${docs.length ? `<ul class="nk-rows">${rows}</ul>` : '<p class="muted">No candidates waiting.</p>'}
+    </div></section>`;
   }).join('\n');
 
-  const body = `<div class="wrap narrow">
-  <header class="masthead">
-    <p class="kicker">Private</p>
-    <h1>Review queue</h1>
-    <p class="standfirst">Documents the weekly job matched to tracked items. Nothing here changes the public pages. To apply one, edit the politician's data file in a pull request.</p>
-  </header>
-  <p class="meta">${showAll ? '<a href="/review">Hide dismissed</a>' : '<a href="/review?show=all">Show dismissed too</a>'}</p>
-  <form method="post" action="/review/run" class="inline-form"><button type="submit" class="button">Run the weekly job now</button></form>
-  ${sections}
-</div>`;
+  const linkNote = linkRun
+    ? `Last link check ${esc(linkRun.startedAt)}: checked ${linkRun.checked?.length || 0} of ${linkRun.total || 0} links, ${linkRun.queued || 0} newly flagged.`
+    : 'No link check recorded yet.';
+  const body = `<section class="hero hero--page"><div class="wrap prose">
+  <p class="hero__kicker">Private</p>
+  <h1 class="title1">Review queue</h1>
+  <p class="lead">Documents the weekly job matched to tracked items, and links that stopped working. Nothing here changes the public pages. To apply one, edit the politician's data file in a pull request.</p>
+  <p class="foot">${linkNote}</p>
+  <div class="review-actions"><a href="${showAll ? '/review' : '/review?show=all'}">${showAll ? 'Hide dismissed' : 'Show dismissed too'}</a>
+  <form method="post" action="/review/run" class="inline-form"><button type="submit" class="nk-btn nk-btn--primary">Run the weekly job now</button></form></div>
+</div></section>
+  ${sections}`;
   return layout({ title: 'Review queue', body, noindex: true });
 }
 
@@ -153,5 +173,6 @@ export async function handleReview(request, env, politicians, url) {
   }
   const groups = new Map();
   for (const c of candidates) groups.set(c.politicianId, [...(groups.get(c.politicianId) || []), c]);
-  return new Response(renderQueue(groups, politicians, runs, showAll), { headers: { ...NO_STORE, 'content-type': 'text/html; charset=utf-8' } });
+  const linkRun = await kv.get(LAST_KEY, 'json');
+  return new Response(renderQueue(groups, politicians, runs, showAll, linkRun), { headers: { ...NO_STORE, 'content-type': 'text/html; charset=utf-8' } });
 }
