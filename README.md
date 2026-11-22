@@ -7,26 +7,31 @@ The code is generic. Adding a politician means adding one JSON file (see [How to
 ## Stack
 
 - One Cloudflare Worker (`src/worker.js`, ES modules, no framework) that renders HTML on the server from bundled JSON.
-- Static assets in `public/` (CSS, two small scripts, a favicon SVG, two latin-subset woff2 fonts with their OFL licences) served through the `ASSETS` binding with `run_worker_first: true`. Because the Worker only calls `env.ASSETS.fetch(request)`, a thin entry wrapper can replace that binding later (for example with assets embedded as strings).
+- Static assets in `public/`: the shared design system copy in `public/ds/` (tokens, base and component CSS plus the Inter font; do not edit, it is synced from the shared package, see `public/ds/ds.lock`), the site stylesheet `styles.css` (tokens only), two small scripts, photos in `img/`, generated share cards in `og/` and a favicon, served through the `ASSETS` binding with `run_worker_first: true`. Because the Worker only calls `env.ASSETS.fetch(request)`, a thin entry wrapper can replace that binding later (for example with assets embedded as strings).
 - Workers KV (`QUEUE` binding) holds the review queue and the weekly job's state.
 - A Cron Trigger (`0 13 * * 1`, Mondays 13:00 UTC) runs the weekly job.
-- No runtime dependencies. Dev dependencies: wrangler, vitest, ajv, playwright-core and the two `@fontsource-variable` font packages.
+- No runtime dependencies. Dev dependencies: wrangler, vitest, ajv, playwright-core, `@resvg/resvg-js` and `wawoff2` (share cards).
 
 ```
 data/politicians/<id>.json   one file per politician (the only thing you edit to add one)
 data/sources-log.json        generated: every cited URL with its fetch time and HTTP status
-schema/politician.schema.json
-scripts/                     build-registry, build-sources-log, validate, copy-fonts, helpers
+data/seats/<seat>.json        who held each office, newest first (for the comparison)
+data/geo/                    NYC borough outlines and ZIP codes (NYC Open Data)
+schema/politician.schema.json, schema/seat.schema.json
+scripts/                     build-registry, build-sources-log, build-og, validate, helpers
 src/worker.js                Worker entry (fetch + scheduled)
 src/app.js                   routing
 src/render.js                HTML pages
+src/score.js                 promise score and status-as-of-date
+src/charts.js                inline SVG charts (server-side, no client JS)
+src/linkcheck.js             weekly dead-link check (adds review entries only)
 src/filters.js               search/filter logic (mirrored by public/app.js)
 src/job.js                   weekly job
 src/matcher.js               deterministic keyword matcher
 src/review.js                private review queue
 src/adapters/*.js            source adapters
 src/generated/registry.js    generated: imports every data file
-public/                      styles.css, app.js, theme.js, favicon.svg, fonts/
+public/                      ds/ (design system), styles.css, app.js, theme.js, img/, og/, favicon.svg
 test/                        vitest suites + fixtures
 e2e/                         Playwright checks against wrangler dev
 ```
@@ -35,11 +40,11 @@ e2e/                         Playwright checks against wrangler dev
 
 ```sh
 npm install
-npm run build      # validates data, regenerates src/generated/registry.js and data/sources-log.json
+npm run build      # validates data and seats, regenerates src/generated/registry.js and data/sources-log.json, renders public/og/<id>.png
 npm run dev        # wrangler dev on http://localhost:8787 (local KV is simulated)
 ```
 
-Routes: `/` (index), `/<id>/` (tracker), `/<id>/data.json`, `/methodology/`, `/review` and `/review.json` (private), and a 404 page.
+Routes: `/` (home: name search `?q=`, ZIP lookup `?zip=`, borough map), `/<id>/` (tracker), `/<id>/data.json`, `/methodology/`, `/about-the-score/`, `/review` and `/review.json` (private), and a 404 page.
 
 To trigger the cron locally against the real nyc.gov API:
 
@@ -49,8 +54,6 @@ node e2e/cron-local.mjs   # hits /__scheduled, then saves the run log to CRON-LO
 ```
 
 The live review queue is behind Cloudflare Access. Local `wrangler dev` uses the same `ACCESS_*` vars from `wrangler.jsonc`, so `/review` returns 401 without a valid Access JWT. Unit tests cover authenticated queue behavior with a generated RSA key.
-
-`npm run fonts` re-copies the font files from `node_modules` into `public/fonts/`. You only need it when upgrading the font packages.
 
 ## Tests
 
@@ -71,6 +74,7 @@ Politician fields:
 - `name`, `office`, `jurisdiction`.
 - `termStart`: an ISO date. `termStartSource`: an https URL.
 - `party`: optional.
+- Optional: `chamber`, `state`, `district`, `termEnd`, `seat` (id of a `data/seats/` file), `photo` `{ src, alt, caption?, credit, license, sourceUrl, width?, height?, thumb? }`, `channels` `[{ kind, label, url, group?, archived?, verifiedBy }]`, `featured` (item ids shown under "The big promises").
 - `reviewedThrough`: the date of the last human review.
 - `topics`: a list of `{ id, label, keywords[] }`.
 - `sourceAdapters`: a list of `{ type, ...config }`.
@@ -91,24 +95,31 @@ Item fields:
 | `advances` | actions only (required, may be empty): ids of platform/promise items they move forward |
 | `relatedTo` | promises only, optional: ids of platform items |
 | `match` | optional `{ keywords[] }` for the weekly matcher |
+| `plainTitle` | optional plain-English headline (bill and order numbers stay in `title`, shown under "See the details") |
+| `forYou` | optional one sentence, "What this means for you", written only from the item's own sources |
+| `history` | optional `[{ date, status, source? }]` in date order; the last status must equal `status`. Used for the score and progress chart as of a date |
 
 `data/sources-log.json` is generated by `scripts/build-sources-log.mjs` from the research fetch log (`.research/fetch-log.json` or `$FETCH_LOG`, never committed). It keeps only cited URLs: `{ url: { title, fetched_at, http_status } }`. If a cited URL is missing from it, the build and the tests fail. That serves as proof that every source was actually fetched. In a clean checkout without the fetch log, the script only checks the committed file.
 
 ## Statuses and methodology (summary)
 
-| status | platform / promise label | action label | meaning |
-|---|---|---|---|
-| `kept` | Kept | Done | evidence the promise is **fully** delivered |
-| `in_progress` | In progress | Under way | real but partial progress |
-| `stalled` | Stalled | Stalled | started, then stopped |
-| `broken` | Broken | Reversed | only with an explicit reversal or abandonment on record |
-| `not_started` | Not started | Announced | no evidence yet (the default) |
+| stored status | label shown everywhere | meaning |
+|---|---|---|
+| `kept` | Done | evidence the promise is **fully** delivered |
+| `in_progress` | Working on it | real but partial progress |
+| `stalled` | Stuck | started, then stopped |
+| `broken` | Broken | only with an explicit reversal or abandonment on record |
+| `not_started` | Not started | no evidence yet (the default) |
 
-When the evidence is partial, use the lower status. The full text is on `/methodology/`.
+When the evidence is partial, use the lower status. The full text is on `/methodology/`. `data.json` keeps the stored values.
+
+Promise score (`src/score.js`, explained on `/about-the-score/`): platform + promise items only, as of `reviewedThrough`. Done 1, Working on it 0.5, Stuck and Broken 0; Not started weighted by w = min(1, day of term / term length). score = 10 x (D + 0.5W) / (D + W + S + B + w x NS), one decimal. No score when fewer than 5 promises have a status other than Not started.
 
 ## Weekly job and review queue
 
-The weekly job runs every Monday at 13:00 UTC, through the `scheduled` handler. For each politician it does the following:
+The weekly job runs every Monday at 13:00 UTC, through the `scheduled` handler. After the steps below it also runs a link check (`src/linkcheck.js`): 12 channel and source links per run, rotating through all of them (cursor in KV at `state:linkcheck:cursor`), HEAD then GET with a timeout. A 404, 410 or DNS failure adds a `dead-link` entry to the review queue (once per URL). It never edits or removes a link.
+
+For each politician it does the following:
 
 1. It runs each entry in `sourceAdapters` and fetches documents published since the last run. That date is stored in KV as `state:<id>:<adapterKey>`. The first run looks back `initialLookbackDays` (default 14).
 2. It matches each document against the politician's items with `src/matcher.js`. The matcher is deterministic: case-insensitive, whole-word, light plural stemming, item keywords weighted above topic keywords, a score threshold of 3, and at most 3 matches per document.

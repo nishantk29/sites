@@ -1,6 +1,6 @@
 // Request handling, built from a list of politicians so tests can supply
 // their own registry. src/worker.js wires in the generated registry.
-import { renderIndex, renderMethodology, renderNotFound, renderTracker } from './render.js';
+import { renderAboutScore, renderIndex, renderMethodology, renderNotFound, renderTracker } from './render.js';
 import { readFilters } from './filters.js';
 import { handleReview } from './review.js';
 import { runJob } from './job.js';
@@ -15,7 +15,11 @@ const SECURITY_HEADERS = {
 const html = (body, status = 200, extra = {}) =>
   new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', ...SECURITY_HEADERS, ...extra } });
 
-export function createApp(politicians) {
+/**
+ * politicians: data files. seats: data/seats files (for the comparison).
+ * zips + boroughs: NYC geo data for the home page lookup and map.
+ */
+export function createApp(politicians, { seats = [], zips = [], boroughs = null } = {}) {
   const byId = new Map(politicians.map((p) => [p.id, p]));
   const notFound = () => html(renderNotFound(politicians), 404, { 'cache-control': 'no-cache' });
 
@@ -31,7 +35,12 @@ export function createApp(politicians) {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     }
-    if (path === '/') return html(renderIndex(politicians));
+    if (path === '/') {
+      const sp = url.searchParams;
+      return html(renderIndex(politicians, { q: sp.get('q') || '', zip: sp.get('zip') || '', address: sp.get('address') || '', zips, boroughs }));
+    }
+    if (path === '/about-the-score/') return html(renderAboutScore(politicians));
+    if (path === '/about-the-score') return Response.redirect(new URL('/about-the-score/', url).toString(), 301);
     if (path === '/methodology/') return html(renderMethodology(politicians));
     if (path === '/methodology') return Response.redirect(new URL('/methodology/', url).toString(), 301);
 
@@ -42,7 +51,7 @@ export function createApp(politicians) {
       if (m[2] === '/data.json') {
         return new Response(JSON.stringify(p, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*', ...SECURITY_HEADERS } });
       }
-      return html(renderTracker(p, readFilters(url.searchParams, p)));
+      return html(renderTracker(p, readFilters(url.searchParams, p), { seats, politicians }));
     }
 
     if (env.ASSETS && /\.[a-z0-9]+$/i.test(path)) {
