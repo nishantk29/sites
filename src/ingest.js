@@ -60,6 +60,7 @@ export function packCongressWrites(payload) {
   if (payload.votesByMember) writes.push({ key: 'congress:votes-by-member', value: payload.votesByMember });
   if (payload.bills) writes.push({ key: 'congress:bills', value: payload.bills });
   if (payload.billsByMember) writes.push({ key: 'congress:bills-by-member', value: payload.billsByMember });
+  if (payload.votesByBill) writes.push({ key: 'congress:votes-by-bill', value: payload.votesByBill });
   // Allow pre-chunked writes from the build script if a blob is too large.
   if (Array.isArray(payload.writes)) writes.push(...payload.writes);
   return writes;

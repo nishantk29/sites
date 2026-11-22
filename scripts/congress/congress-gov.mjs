@@ -119,3 +119,39 @@ export function normalizeBill(bill, { role, memberBioguide } = {}) {
     sources: [url, 'https://api.congress.gov/v3'],
   };
 }
+
+
+export function htmlToText(html) {
+  if (!html) return null;
+  let s = String(html);
+  s = s.replace(/<br\s*\/?>/gi, '\n');
+  s = s.replace(/<\/p>/gi, '\n');
+  s = s.replace(/<\/div>/gi, '\n');
+  s = s.replace(/<[^>]+>/g, '');
+  s = s.replace(/&nbsp;/gi, ' ');
+  s = s.replace(/&amp;/g, '&');
+  s = s.replace(/&lt;/g, '<');
+  s = s.replace(/&gt;/g, '>');
+  s = s.replace(/&quot;/g, '"');
+  s = s.replace(/&#39;|&apos;/g, "'");
+  s = s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+  s = s.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)));
+  s = s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]{2,}/g, ' ').trim();
+  return s || null;
+}
+
+export function isBillItem(item) {
+  if (!item) return false;
+  const url = String(item.url || item.URL || '');
+  if (/\/amendment\//i.test(url)) return false;
+  if (item.type && item.number != null && item.congress != null) return true;
+  return /\/bill\//i.test(url);
+}
+
+export function billIdFromItem(item, congress = item?.congress) {
+  if (!item) return null;
+  const type = String(item.type || '').replace(/[.\s]/g, '').toLowerCase();
+  const number = String(item.number ?? '').replace(/^[A-Za-z.\s]+/, '');
+  if (!type || !number || congress == null) return null;
+  return `${congress}-${type}-${number}`;
+}

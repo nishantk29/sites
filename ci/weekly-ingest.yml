@@ -38,6 +38,8 @@ jobs:
         run: node scripts/congress/build-legislation.mjs --fetch
         env:
           CONGRESS_GOV_API_KEY: ${{ secrets.CONGRESS_GOV_API_KEY }}
+          CONGRESS_CACHE_DIR: ${{ runner.temp }}/congress-gov
+          ROLLCALL_CACHE_DIR: ${{ runner.temp }}/rollcalls
       - name: POST data to the Worker ingest endpoint
         run: node scripts/ingest/post-ingest.mjs --roster --congress
         env:

@@ -38,9 +38,14 @@ ZIP to congressional district:
 
 Votes and bills:
 
-- House Clerk roll-call XML: `https://clerk.house.gov/evs/{year}/roll{n}.xml` (GET; missing rolls may return HTTP 200 with an error stub, which is ignored)
-- Senate LIS menus and vote XML under `https://www.senate.gov/legislative/LIS/`
-- Congress.gov API v3 for sponsored and cosponsored bills, official short titles, and CRS summaries, when `CONGRESS_GOV_API_KEY` is set as an environment / repo secret. The key is never written to the repo. If it is absent, bills are omitted and the coverage file records that they are stubbed.
+- House Clerk roll-call XML: `https://clerk.house.gov/evs/{year}/roll{n}.xml` (GET; missing rolls may return HTTP 200 with an error stub, which is ignored). The 119th Congress snapshot used here covers 689 House rolls (2025: 1–362, 2026: 1–327).
+- Senate LIS menus and vote XML under `https://www.senate.gov/legislative/LIS/` (938 votes: session 1 has 659, session 2 has 279, as of 2026-11-22).
+- Member vote positions use the official recorded text (`Yea`/`Nay`/`Aye`/`No`/`Present`/`Not Voting`, or a named choice such as a Speaker vote). The vote question and result are copied from the official files, not rewritten. Each record cites its clerk.house.gov or senate.gov XML URL.
+- Senate LIS ids in the official vote XML sometimes differ from `id.lis` in the unitedstates/congress-legislators dump (and some historical LIS ids appear to have been reused). Mapping prefers last name + state for 119th-Congress Senate terms, checked against the Senate `senators_cfm.xml` bioguide list.
+- Congress.gov API v3 for the 119th bill catalog, the CRS summaries collection (`/summaries/119?fromDateTime=2025-01-01T00:00:00Z`), and each sitting member’s sponsored and cosponsored lists. Amendments in those lists are counted and dropped; only bills and resolutions are stored. Titles are the official Congress.gov display titles (the short title when the API has assigned one). CRS summaries are copied when present, with HTML tags stripped; no summary is invented. Each bill is cited to its congress.gov URL.
+- `CONGRESS_GOV_API_KEY` is read from the environment (and is a repo secret). It is never logged, written to the cache, or committed. API responses are cached under `CONGRESS_CACHE_DIR` (default `/workspace/cache/congress-gov`), which is outside the git repo. Roll-call XML is cached under `ROLLCALL_CACHE_DIR` (default `/workspace/cache/rollcalls`). The client stays under 4,500 requests/hour (limit is 5,000).
+- Output is compact JSON under `data/congress/`: `votes.json`, `votes-by-bill.json`, per-member `votes-by-member/{bioguide}.json`, `bills.json` (metadata only), sharded `bills-summaries/part-*.json`, and `bills-by-member/{bioguide}.json`. Files are kept under the Workers static-asset 25 MiB per-file limit. The 555 per-member vote shards are committed; a combined votes-by-member blob is assembled at ingest time (about 9 MiB) so a deploy uses a few large KV writes rather than one write per member. If a future snapshot exceeds 24 MiB, shard it under `congress:summaries:{n}` / `congress:votes-by-member:{n}` (the ingest cap is 40 writes and 24 MiB per value).
+- Templates should use `src/roster-data.js` (`votesForMember`, `billsForMember`, `votesForBill`, `loadCongressFromKv`) to join a member’s position with the official question, result, date, and source URL.
 
 ## Notable data choices
 
@@ -63,4 +68,4 @@ INGEST_URL=https://promises.hatethespurs.com/ingest INGEST_TOKEN=... node script
 
 The Worker stores the payload in a few large KV keys (`roster:*`, `congress:*`), well under the free-plan 1,000 writes/day limit. `INGEST_TOKEN` is compared in constant time. If the secret is unset, `/ingest` returns 503.
 
-Templates should use `src/roster-data.js` (`getMember`, `getSeat`, `searchIndex`, `lookupZip`, `loadRosterFromKv`, `loadCongressFromKv`).
+Templates should use `src/roster-data.js` (`getMember`, `getSeat`, `searchIndex`, `lookupZip`, `loadRosterFromKv`, `loadCongressFromKv`, `votesForMember`, `billsForMember`, `votesForBill`).

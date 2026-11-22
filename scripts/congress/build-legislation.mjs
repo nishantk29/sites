@@ -9,12 +9,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   HOUSE_URL, SENATE_MENU, SENATE_VOTE,
   parseHouseRoll, parseSenateMenu, parseSenateRoll,
-  isValidHouseRollXml, lisToBioguideMap, indexVotesByMember, stripPositions,
+  isValidHouseRollXml, lisToBioguideMap, nameStateToBioguideMap, indexVotesByMember, stripPositions,
 } from './rollcalls.mjs';
 import { memberSponsored, memberCosponsored, billDetail, normalizeBill } from './congress-gov.mjs';
+import { loadCachedVotes, loadLegislators, loadSenatorsXml, packVotes, OUT_DIR as VOTES_OUT } from './pack-votes.mjs';
+import { loadFromCache, packBills, main as packBillsMain } from './pack-bills.mjs';
+import { defaultCacheDir } from './api-cache.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const CACHE_DIR = join(ROOT, '.cache', 'congress');
+export const CACHE_DIR = process.env.ROLLCALL_CACHE_DIR || '/workspace/cache/rollcalls';
 export const OUT_DIR = join(ROOT, 'data', 'congress');
 export const CONGRESS = 119;
 export const HOUSE_LATEST = { 2025: 362, 2026: 327 };
@@ -93,10 +96,18 @@ function stripList(votes) {
   return votes.map(stripPositions);
 }
 
-export async function buildBills({ members, apiKey, fetchFn, congress = CONGRESS } = {}) {
+export async function buildBills({ members, apiKey, fetchFn, congress = CONGRESS, cacheDir } = {}) {
   if (!apiKey) {
     return { bills: [], billsByMember: {}, stubbed: ['congress.gov sponsored and cosponsored bills (CONGRESS_GOV_API_KEY not set)'] };
   }
+  // Production path: bill catalog + CRS summaries collection + member lists.
+  // Do not fetch per-bill detail (that would exceed the 5,000 req/hr cap).
+  if (!fetchFn) {
+    const loaded = await loadFromCache({ apiKey, cacheDir: cacheDir || defaultCacheDir(), members });
+    const packed = packBills(loaded);
+    return { bills: packed.bills, billsByMember: packed.billsByMember, stubbed: [], coverage: packed.coverage };
+  }
+  // Test hook: use the injected fetchFn on member lists only, no detail calls.
   const houseOrSenate = (members || []).filter((m) => m.chamber === 'senate' || m.chamber === 'house');
   const billsById = new Map();
   const billsByMember = {};
@@ -115,16 +126,10 @@ export async function buildBills({ members, apiKey, fetchFn, congress = CONGRESS
       for (const raw of list) {
         const type = raw.type;
         const number = raw.number;
-        const key = `${raw.congress}-${type}-${number}`;
+        if (!type || number == null) continue;
+        const key = `${raw.congress}-${String(type).replace(/[.\\s]/g, '').toLowerCase()}-${number}`;
         if (!billsById.has(key)) {
-          let detail = raw;
-          try {
-            detail = { ...raw, ...(await billDetail(raw.congress, type, number, { apiKey, fetchFn })) };
-          } catch {
-            // Keep the list entry (title, date, url) if the detail call fails;
-            // do not invent a summary.
-          }
-          billsById.set(key, normalizeBill(detail, { role, memberBioguide: bio }));
+          billsById.set(key, normalizeBill(raw, { role, memberBioguide: bio }));
         }
         refs.push({ billId: billsById.get(key).id, role });
       }
@@ -161,44 +166,36 @@ export function writeLegislation({ votes, votesByMember, bills, billsByMember, s
   return coverage;
 }
 
-function loadLegislators() {
-  const p = join(ROOT, '.cache', 'roster-src', 'legislators-current.json');
-  return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : [];
-}
-
 function loadRosterMembers() {
   const p = join(ROOT, 'data', 'roster', 'members.json');
   return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : [];
 }
 
 export async function main(argv = process.argv.slice(2)) {
-  const force = argv.includes('--fetch');
   const skipVotes = argv.includes('--bills-only');
   const skipBills = argv.includes('--votes-only');
-  const legislators = loadLegislators();
-  let votes = [];
-  let votesByMember = {};
+  // Pack from the external caches (House/Senate XML and Congress.gov JSON).
+  // --fetch is accepted for compatibility; roll-call and API clients already
+  // reuse on-disk cache entries and only hit the network on a miss.
   if (!skipVotes) {
-    const built = await buildVotes({ cacheDir: CACHE_DIR, legislators, force });
-    votes = built.votes;
-    votesByMember = built.votesByMember;
+    const legislators = loadLegislators();
+    const votes = loadCachedVotes({ legislators, senatorsXml: loadSenatorsXml() });
+    packVotes(votes);
   }
-  let bills = [];
-  let billsByMember = {};
-  let stubbed = [];
   if (!skipBills) {
-    const built = await buildBills({
-      members: loadRosterMembers(),
-      apiKey: process.env.CONGRESS_GOV_API_KEY || '',
-    });
-    bills = built.bills;
-    billsByMember = built.billsByMember;
-    stubbed = built.stubbed;
-  } else {
-    stubbed = ['bills skipped (--votes-only)'];
+    const apiKey = process.env.CONGRESS_GOV_API_KEY || '';
+    if (!apiKey) {
+      const covPath = join(OUT_DIR, 'coverage.json');
+      const prev = existsSync(covPath) ? JSON.parse(readFileSync(covPath, 'utf8')) : {};
+      const stub = 'congress.gov sponsored and cosponsored bills (CONGRESS_GOV_API_KEY not set)';
+      const stubbed = [...new Set([...(prev.stubbed || []), stub])];
+      writeFileSync(covPath, JSON.stringify({ ...prev, bills: prev.bills || 0, stubbed }, null, 2) + '\n');
+    } else {
+      await packBillsMain();
+    }
   }
-  const coverage = writeLegislation({ votes, votesByMember, bills, billsByMember, stubbed });
-  return coverage;
+  const covPath = join(OUT_DIR, 'coverage.json');
+  return existsSync(covPath) ? JSON.parse(readFileSync(covPath, 'utf8')) : {};
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -5,7 +5,7 @@
 //   INGEST_TOKEN=... INGEST_URL=https://promises.hatethespurs.com/ingest \
 //     node scripts/ingest/post-ingest.mjs [--roster] [--congress]
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -30,22 +30,52 @@ export function rosterPayload(dir = join(ROOT, 'data', 'roster')) {
   };
 }
 
+export function mergeShardDir(dir) {
+  if (!existsSync(dir)) return undefined;
+  const out = {};
+  for (const name of readdirSync(dir).sort()) {
+    if (!name.endsWith('.json')) continue;
+    out[name.replace(/\.json$/, '')] = loadJson(join(dir, name));
+  }
+  return out;
+}
+
 export function congressPayload(dir = join(ROOT, 'data', 'congress')) {
   const read = (name, fallback) => {
     const p = join(dir, name);
     return existsSync(p) ? loadJson(p) : fallback;
   };
-  return {
+  const votesByMember = existsSync(join(dir, 'votes-by-member.json'))
+    ? read('votes-by-member.json')
+    : mergeShardDir(join(dir, 'votes-by-member'));
+  const billsByMember = existsSync(join(dir, 'bills-by-member.json'))
+    ? read('bills-by-member.json')
+    : mergeShardDir(join(dir, 'bills-by-member'));
+  const payload = {
     kind: 'congress',
     builtAt: new Date().toISOString(),
     coverage: read('coverage.json', null),
     sources: read('sources.json', []),
     stubbed: read('coverage.json', {}).stubbed || [],
     votes: read('votes.json', undefined),
-    votesByMember: read('votes-by-member.json', undefined),
+    votesByMember,
     bills: read('bills.json', undefined),
-    billsByMember: read('bills-by-member.json', undefined),
+    billsByMember,
+    votesByBill: read('votes-by-bill.json', undefined),
+    writes: [],
   };
+  const sumDir = join(dir, 'bills-summaries');
+  if (existsSync(sumDir)) {
+    const names = readdirSync(sumDir).filter((n) => n.endsWith('.json')).sort();
+    if (names.length === 1) {
+      payload.writes.push({ key: 'congress:summaries', value: loadJson(join(sumDir, names[0])) });
+    } else {
+      names.forEach((name, i) => {
+        payload.writes.push({ key: `congress:summaries:${i}`, value: loadJson(join(sumDir, name)) });
+      });
+    }
+  }
+  return payload;
 }
 
 export async function postIngest({ url, token, payload, fetchFn = fetch }) {

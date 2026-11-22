@@ -10,7 +10,8 @@ const SENATE_VOTE = (congress, session, roll) => {
 };
 
 function tag(xml, name) {
-  const m = String(xml).match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
+  // Require a real tag boundary so <vote_result> does not match <vote_result_text>.
+  const m = String(xml).match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`));
   return m ? m[1].replace(/\s+/g, ' ').trim() : '';
 }
 function attr(xml, name, attrName) {
@@ -100,19 +101,25 @@ export function parseSenateMenu(xml) {
   return { congress, session, year, votes };
 }
 
-export function parseSenateRoll(xml, { sourceUrl, lisToBioguide = new Map() } = {}) {
+export function parseSenateRoll(xml, { sourceUrl, lisToBioguide = new Map(), nameStateToBioguide = new Map() } = {}) {
   if (!xml || !xml.includes('<roll_call_vote>')) return null;
   const congress = Number(tag(xml, 'congress'));
   const session = Number(tag(xml, 'session'));
   const roll = Number(tag(xml, 'vote_number'));
   const shortTitle = tag(xml, 'document_short_title') || null;
-  const officialTitle = tag(xml, 'document_title') || tag(xml, 'vote_title') || null;
+  const officialTitle = tag(xml, 'document_title') || tag(xml, 'vote_document_text') || null;
   const positions = [];
   const blocks = String(xml).split(/<member>/).slice(1);
   for (const block of blocks) {
     const body = block.split('</member>')[0];
     const lis = tag(body, 'lis_member_id');
-    const bioguide = lisToBioguide.get(lis) || null;
+    const last = tag(body, 'last_name');
+    const state = tag(body, 'state');
+    const nameKey = `${last.toUpperCase()}|${state.toUpperCase()}`;
+    // Prefer last name + state from the official 119th vote file. Historical
+    // `id.lis` values in legislators data are sometimes reused or stale.
+    let bioguide = nameStateToBioguide.get(nameKey) || (lis && lisToBioguide.get(lis)) || null;
+    if (lis && bioguide) lisToBioguide.set(lis, bioguide);
     positions.push({
       lis,
       bioguide,
@@ -127,15 +134,47 @@ export function parseSenateRoll(xml, { sourceUrl, lisToBioguide = new Map() } = 
     session,
     roll,
     date: parseSenateDate(tag(xml, 'vote_date')),
-    question: tag(xml, 'question') || tag(xml, 'vote_question_text') || null,
+    question: tag(xml, 'vote_question_text') || tag(xml, 'question') || null,
     title: shortTitle || officialTitle || tag(xml, 'vote_title') || null,
     officialTitle,
     shortTitle: shortTitle || null,
-    result: tag(xml, 'vote_result') || null,
+    result: tag(xml, 'vote_result_text') || tag(xml, 'vote_result') || null,
     legisNum: tag(xml, 'document_name') || tag(xml, 'issue') || null,
     sourceUrl: sourceUrl || SENATE_VOTE(congress, session, roll),
     positions,
   };
+}
+
+export function nameStateToBioguideMap(legislators, senatorsXml, { congressStart = '2025-01-03', congressEnd = '2027-01-03' } = {}) {
+  const map = new Map();
+  const add = (last, state, bio, { overwrite = false } = {}) => {
+    if (!last || !state || !bio) return;
+    const k = `${String(last).toUpperCase().trim()}|${String(state).toUpperCase().trim()}`;
+    const prev = map.get(k);
+    if (!prev) map.set(k, bio);
+    else if (prev !== bio && !overwrite) map.set(k, 'AMBIGUOUS');
+    else if (overwrite) map.set(k, bio);
+  };
+  for (const p of legislators || []) {
+    const bio = p.id?.bioguide;
+    const last = p.name?.last;
+    for (const term of p.terms || []) {
+      if (term.type !== 'sen' || !term.state) continue;
+      const start = term.start || '';
+      const end = term.end || '9999-12-31';
+      if (start < congressEnd && end > congressStart) add(last, term.state, bio);
+    }
+  }
+  if (senatorsXml) {
+    for (const block of String(senatorsXml).split(/<member>/).slice(1)) {
+      const body = block.split('</member>')[0];
+      add(tag(body, 'last_name'), tag(body, 'state'), tag(body, 'bioguide_id'), { overwrite: true });
+    }
+  }
+  for (const [k, v] of [...map.entries()]) {
+    if (v === 'AMBIGUOUS') map.delete(k);
+  }
+  return map;
 }
 
 export function lisToBioguideMap(legislators) {
