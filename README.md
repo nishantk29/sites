@@ -1,6 +1,6 @@
 # sites-hub
 
-A one-page directory of Nishant's small sites, served at https://sites.hatethespurs.com by a Cloudflare Worker with static assets.
+A one-page directory of small sites by Hate the Spurs, served at https://sites.hatethespurs.com by a Cloudflare Worker with static assets.
 
 - `data/sites.json`: the sites, in order. The first one is featured as "Newest".
 - `npm run build`: writes `public/index.html` from the data.

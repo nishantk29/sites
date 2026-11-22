@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Directory of Nishant's small sites, on the shared nk design system.",
+  "description": "Directory of small sites by Hate the Spurs, on the shared nk design system.",
   "scripts": { "build": "node scripts/build.mjs", "shots": "node scripts/shoot.mjs && node scripts/build.mjs" }
 }
