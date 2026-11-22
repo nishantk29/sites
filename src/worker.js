@@ -19,15 +19,31 @@ const nameOf = (id) => names[id] || '';
 // Per-isolate memory cache sits in front of the Cache API to skip even the JSON parse.
 const mem = new Map();
 
+// Added to every response the Worker returns, assets included: the deploy's embedded entry
+// module answers env.ASSETS.fetch itself, so this is the one place both deploy paths share.
+const SECURITY_HEADERS = {
+  'strict-transport-security': 'max-age=31536000',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'content-security-policy': "frame-ancestors 'none'",
+};
+
 export default {
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    if (url.pathname === '/api/board') return board(request, url, env, ctx);
-    if (url.pathname === '/api/health') return json({ ok: true, now: Math.floor(Date.now() / 1000) }, 0);
-    if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 0, 404);
-    return env.ASSETS.fetch(request);
+    const res = await route(request, env, ctx);
+    const out = new Response(res.body, res);
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);
+    return out;
   },
 };
+
+function route(request, env, ctx) {
+  const url = new URL(request.url);
+  if (url.pathname === '/api/board') return board(request, url, env, ctx);
+  if (url.pathname === '/api/health') return json({ ok: true, now: Math.floor(Date.now() / 1000) }, 0);
+  if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 0, 404);
+  return env.ASSETS.fetch(request);
+}
 
 async function board(request, url, env, ctx) {
   const ids = [...new Set((url.searchParams.get('ids') || '').split(',').filter(Boolean))].sort();

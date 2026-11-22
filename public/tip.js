@@ -1,9 +1,18 @@
-// One shared tooltip for icon buttons marked [data-tip]. The text is the button's aria-label,
-// so the tooltip never carries the only copy of a name. Shown on fine-pointer hover and on
-// keyboard focus (:focus-visible); never on touch, and it never takes pointer events.
+// One shared tooltip for icon buttons marked [data-tip]. The text is the button's aria-label
+// (or a non-empty data-tip), so the tooltip never carries the only copy of a name. Shown on
+// fine-pointer hover and on keyboard focus (:focus-visible); never on touch, and it never
+// takes pointer events.
 const HOVER_MS = 400;
 const GAP = 10;      // clears the 3px focus ring at 3px offset
 const EDGE = 8;
+
+// When the text only repeats the accessible name, the tooltip stays aria-hidden and is not
+// wired with aria-describedby, so screen readers don't announce the name twice.
+export function tipText(el) {
+  const name = el?.getAttribute('aria-label') || '';
+  const text = el?.getAttribute('data-tip') || name;
+  return { text, describe: text !== name };
+}
 
 export function initTips(tip) {
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -13,7 +22,7 @@ export function initTips(tip) {
   let hoverTimer = 0;
   if (!popover) tip.hidden = true;
 
-  const label = (el) => el?.getAttribute('aria-label') || '';
+  const label = (el) => tipText(el).text;
   const tipFor = (node) => node instanceof Element ? node.closest('[data-tip]') : null;
 
   function place() {
@@ -29,12 +38,14 @@ export function initTips(tip) {
 
   function show(el) {
     clearTimeout(hoverTimer);
-    const text = label(el);
+    const { text, describe } = tipText(el);
     if (!text || text === muted) return;
     if (target && target !== el) target.removeAttribute('aria-describedby');
     target = el;
     tip.textContent = text;
-    el.setAttribute('aria-describedby', tip.id);
+    tip.toggleAttribute('aria-hidden', !describe);
+    if (describe) el.setAttribute('aria-describedby', tip.id);
+    else el.removeAttribute('aria-describedby');
     // Re-show so the tooltip sits above any modal sheet opened since it was last shown.
     if (popover) { if (tip.matches(':popover-open')) tip.hidePopover(); tip.showPopover(); }
     else tip.hidden = false;

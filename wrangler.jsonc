@@ -6,7 +6,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": true
   },
   "routes": [{ "pattern": "trains.hatethespurs.com", "custom_domain": true }],
   "workers_dev": false,

@@ -106,11 +106,15 @@ test('remove button tooltip: keyboard focus, Escape, re-render, reduced motion, 
   for (let i = 0; i < 8 && !(await remove.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('Tab');
   await expect(remove).toBeFocused();
 
-  const tip = page.getByRole('tooltip');
+  // The text repeats the button's name, so the tooltip is aria-hidden rather than a description.
+  const tip = page.locator('#tip[role="tooltip"]');
   await expect(tip).toBeVisible();
   await expect(tip).toHaveText('Remove Times Sq-42 St');
-  await expect(remove).toHaveAttribute('aria-describedby', 'tip');
+  await expect(tip).toHaveAttribute('aria-hidden', 'true');
+  await expect(remove).not.toHaveAttribute('aria-describedby', /./);
   expect(await tip.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s');
+  expect(await tip.evaluate((el) => { const s = getComputedStyle(el); return [s.borderRadius, s.padding, s.fontWeight]; }))
+    .toEqual(['8px', '6px 10px', '600']);
   expect(await tip.evaluate((el) => !!el.closest('#cards'))).toBe(false);
   const box = await remove.boundingBox();
   expect(box.width).toBeGreaterThanOrEqual(44);
@@ -123,13 +127,22 @@ test('remove button tooltip: keyboard focus, Escape, re-render, reduced motion, 
   await expect(remove).toBeFocused();
   await expect(tip).toBeVisible();
   await expect(tip).toHaveText('Remove Times Sq-42 St');
-  await expect(remove).toHaveAttribute('aria-describedby', 'tip');
+  await expect(remove).not.toHaveAttribute('aria-describedby', /./);
 
   await page.keyboard.press('Escape');
   await expect(tip).toBeHidden();
-  await expect(remove).not.toHaveAttribute('aria-describedby', 'tip');
 
   if (info.project.name.startsWith('phone')) await remove.tap(); else await remove.click();
   await expect(card).toHaveCount(0);
   await expect(tip).toBeHidden();
+});
+
+test('security headers on HTML, static assets and the API', async ({ request }) => {
+  for (const path of ['/', '/app.js', '/styles.css', '/data/stations.json', '/api/health']) {
+    const h = (await request.get(path)).headers();
+    expect(h['strict-transport-security'], path).toBe('max-age=31536000');
+    expect(h['x-content-type-options'], path).toBe('nosniff');
+    expect(h['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
+    expect(h['content-security-policy'], path).toBe("frame-ancestors 'none'");
+  }
 });
