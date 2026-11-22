@@ -6,7 +6,7 @@ import { rd, stripCss, loadGames } from './lib.mjs';
 const js = rd('public/app.js'), css = stripCss(rd('public/styles.css'));
 
 test('overlay in the game colour fades in with the logo already at the pose (opacity only, the logo does not move), then location changes', () => {
-  // Nishant, Oct 28 9:08 PM: "That logo moving on game night is kinda janky". The logo used to FLIP 2.8x scaled for 860 ms.
+  // Oct 28 9:08 PM: "That logo moving on game night is kinda janky". The logo used to FLIP 2.8x scaled for 860 ms.
   assert.match(js, /hand\.style\.cssText = 'position:fixed;inset:0;z-index:30;[^']*background:' \+ bg/);
   assert.match(js, /const bg = bgOf\[sheet\.dataset\.game\]/);
   assert.match(js, /const logo = src\.cloneNode\(true\)/);

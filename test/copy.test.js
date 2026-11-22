@@ -1,4 +1,4 @@
-// Hub card copy (Nishant 2026-10-28: "Make sure the text is checked to avoid AI wording"). Shared lint vendored in test/kit/copy-lint.mjs.
+// Hub card copy (2026-10-28: "Make sure the text is checked to avoid AI wording"). Shared lint vendored in test/kit/copy-lint.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lintCopy } from './kit/copy-lint.mjs';
