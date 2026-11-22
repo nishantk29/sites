@@ -13,6 +13,16 @@ function visibleRows(html) {
   return [...html.matchAll(/<li class="item" id="([^"]+)" data-item[^>]*?(\shidden)?>/g)].filter((m) => !m[2]).map((m) => m[1]);
 }
 
+describe('content-security-policy', () => {
+  it('allows only the Cloudflare Web Analytics beacon and keeps scripts strict', async () => {
+    const csp = (await get('/')).headers.get('content-security-policy');
+    const dir = (name) => csp.split(';').map((s) => s.trim()).find((s) => s.startsWith(`${name} `));
+    expect(dir('script-src')).toBe("script-src 'self' https://static.cloudflareinsights.com");
+    expect(dir('connect-src')).toBe("connect-src 'self' https://cloudflareinsights.com");
+    expect(dir('script-src')).not.toContain('unsafe-inline');
+  });
+});
+
 describe('pages', () => {
   it('/ lists politicians with a footer disclaimer', async () => {
     const res = await get('/');
