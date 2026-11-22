@@ -1,0 +1,37 @@
+# Changelog
+
+## 2.0.0 — 2026-11-22
+
+Full visual reset, from the v2 specimen. Sites must re-vendor and check pages that used the old type, space, or ink-2 roles.
+
+### Added
+- One shared container: `--maxw: 1200px`, `--margin` 20/40, `--cols` 4/12, `--gutter` 16/24, plus `.grid`.
+- Lead type style (`--fs-lead` 19–21, `.lead`).
+- Space steps `--s8: 64px`, `--s9: 96px`, `--s10: 128px`.
+- `--r-panel` (28px) for featured cards and carousel slides.
+- `--accent-tint` for diagrams only.
+- `--ink-3` is now muted meta text (`#6e6e73` light, `#a1a1a6` dark).
+- Components: `.nk-ring`, `.nk-official`, `.nk-pager`, `.nk-filters`, `.nk-field-row`, `.nk-cz-*` carousel controls (no autoplay; 44px targets).
+
+### Changed
+- Type scale: display 44–84, title 1 34–56, title 2 26–36, title 3 21–24, score 64–96. Body stays 17.
+- Only two weights: 400 and 500 (`--w-strong` is now 500). Numbers are tabular 500.
+- `--ink-2` is lead/secondary text (`#424245` light, `#d2d2d7` dark). Muted copy moves to `--ink-3`.
+- Status fills: Done `#1d7a3a`, Working on it `#2f6fcf`, Stuck `#b25e00`, Broken `#7a0f1f`, Not started `#aeaeb2` (fill only). Label tokens (`--st-*-text`) stay at least 4.5:1 on `--bg` and `--bg-alt`.
+- `.wrap` is `min(--maxw, 100% - 2 * --margin)` with no side padding, so every section shares one left edge.
+- `.section` spacing is 96px (64px below 740px). Footer padding is 64px.
+- Nav: 10px accent dot on the brand, body-size wordmark, 15px links.
+- Buttons are 48px capsules at weight 500. Search fields are 56px at body size.
+- Radii: control 12px, media 20px.
+
+### Removed
+- Space steps 72 and 120 (old `--s8` / `--s9`).
+- The fluid `--gutter: clamp(20px, 4vw, 48px)` and `--maxw: 1120px` container.
+
+## 1.0.1 — 2026-11-22
+
+`[hidden] { display: none !important; }` in `base.css`, so components that set `display` still honour the hidden attribute.
+
+## 1.0.0 — 2026-11-22
+
+Initial tokens, base, components, and Inter.
