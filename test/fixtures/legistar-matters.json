@@ -1,0 +1,25 @@
+[
+  {
+    "MatterId": 900001,
+    "MatterGuid": "AAAAAAAA-0000-0000-0000-000000000001",
+    "MatterFile": "Int 0001-2026",
+    "MatterName": "Rent-stabilized tenant protections",
+    "MatterTitle": "A Local Law to amend the administrative code of the city of New York, in relation to protections for tenants in rent-stabilized housing",
+    "MatterTypeName": "Introduction",
+    "MatterStatusName": "Committee",
+    "MatterIntroDate": "2026-11-12T00:00:00",
+    "MatterLastModifiedUtc": "2026-11-13T15:04:05.12"
+  },
+  {
+    "MatterId": 900002,
+    "MatterGuid": "AAAAAAAA-0000-0000-0000-000000000002",
+    "MatterFile": "Res 0002-2026",
+    "MatterName": "Street naming",
+    "MatterTitle": "Resolution co-naming a street",
+    "MatterTypeName": "Resolution",
+    "MatterStatusName": "Adopted",
+    "MatterIntroDate": "2026-11-10T00:00:00",
+    "MatterLastModifiedUtc": "2026-11-11T10:00:00"
+  },
+  { "MatterId": null, "MatterName": "Malformed row is ignored" }
+]

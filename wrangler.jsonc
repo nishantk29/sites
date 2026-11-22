@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "promise-tracker",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-15",
+  // Regenerates src/generated/registry.js from data/politicians/*.json and checks sources.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "kv_namespaces": [
+    // Review queue + job state. Replace the id after creating the namespace.
+    // Local dev (wrangler dev) uses a local simulated namespace automatically.
+    { "binding": "QUEUE", "id": "REPLACE_WITH_KV_ID" }
+  ],
+  "triggers": {
+    // Mondays 13:00 UTC
+    "crons": ["0 13 * * 1"]
+  },
+  "routes": [
+    { "pattern": "promises.hatethespurs.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+  // Secrets (set with `wrangler secret put NAME`, never committed):
+  //   REVIEW_TOKEN (required for /review), LEGISTAR_TOKEN, CONGRESS_GOV_API_KEY, OPENSTATES_API_KEY
+}

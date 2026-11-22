@@ -1,0 +1,54 @@
+{
+  "id": "dummy-official",
+  "name": "Dummy Official (test fixture)",
+  "office": "Fictional Mayor of Testville",
+  "jurisdiction": "Testville (fictional)",
+  "termStart": "2025-01-01",
+  "termStartSource": "https://example.org/testville/oath",
+  "reviewedThrough": "2026-01-15",
+  "topics": [
+    { "id": "parks", "label": "Parks", "keywords": ["park", "playground"] },
+    { "id": "roads", "label": "Roads", "keywords": ["pothole", "road"] }
+  ],
+  "sourceAdapters": [
+    { "type": "rss", "id": "testville-feed", "url": "https://example.org/testville/feed.xml", "publisher": "Testville City Hall" }
+  ],
+  "items": [
+    {
+      "id": "plant-trees",
+      "section": "platform",
+      "title": "Plant a tree in every fictional park",
+      "summary": "Test fixture: a made-up pledge used only by the test suite.",
+      "topics": ["parks"],
+      "status": "in_progress",
+      "dates": { "lastUpdated": "2026-01-10" },
+      "rationale": "Test fixture rationale.",
+      "sources": [{ "url": "https://example.org/testville/platform", "title": "Fictional platform", "publisher": "Example" }],
+      "match": { "keywords": ["tree planting"] }
+    },
+    {
+      "id": "fill-potholes",
+      "section": "promise",
+      "title": "Fill every pothole on Main Street",
+      "summary": "Test fixture: a made-up promise in office.",
+      "topics": ["roads"],
+      "status": "not_started",
+      "dates": { "promised": "2025-03-01", "lastUpdated": "2025-03-01" },
+      "rationale": "Test fixture rationale.",
+      "sources": [{ "url": "https://example.org/testville/potholes", "title": "Fictional speech", "publisher": "Example", "date": "2025-03-01" }],
+      "relatedTo": ["plant-trees"]
+    },
+    {
+      "id": "first-tree-planted",
+      "section": "action",
+      "title": "First fictional tree planted in Test Park",
+      "summary": "Test fixture: a made-up action.",
+      "topics": ["parks"],
+      "status": "kept",
+      "dates": { "taken": "2026-01-10", "lastUpdated": "2026-01-10" },
+      "rationale": "Test fixture rationale.",
+      "sources": [{ "url": "https://example.org/testville/tree", "title": "Fictional press release", "publisher": "Example", "date": "2026-01-10" }],
+      "advances": ["plant-trees"]
+    }
+  ]
+}

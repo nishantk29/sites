@@ -1,0 +1,27 @@
+{
+  "https://rentguidelinesboard.cityofnewyork.us/adopted-summary-of-guidelines-2026-27/": {
+    "title": "Adopted Summary Of Guidelines (2026-27)",
+    "fetched_at": "2026-11-22T12:02:47-0500",
+    "http_status": 200
+  },
+  "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform": {
+    "title": "Platform | Zohran for NYC (archived 2025-11-01)",
+    "fetched_at": "2026-11-22T11:58:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-03": {
+    "title": "Executive Order 03",
+    "fetched_at": "2026-11-22T12:01:53-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/01/mayor-zohran-mamdani-inaugural-address": {
+    "title": "Mayor Zohran Mamdani Inaugural Address",
+    "fetched_at": "2026-11-22T12:02:13-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-s-statement-on-the-rent-guidelines-board-s-final-v": {
+    "title": "Mayor Mamdani’s Statement on the Rent Guidelines Board’s Final Vote",
+    "fetched_at": "2026-11-22T12:01:14-0500",
+    "http_status": 200
+  }
+}

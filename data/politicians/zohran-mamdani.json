@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "zohran-mamdani",
+  "name": "Zohran Mamdani",
+  "office": "Mayor of New York City",
+  "jurisdiction": "New York City",
+  "termStart": "2026-01-01",
+  "termStartSource": "https://www.nyc.gov/mayors-office/news/2026/01/mayor-zohran-mamdani-inaugural-address",
+  "reviewedThrough": "2026-11-22",
+  "topics": [
+    { "id": "housing", "label": "Housing", "keywords": ["housing", "tenant", "rent", "landlord", "rent-stabilized", "rent guidelines board", "affordable housing", "eviction", "homeless", "shelter", "NYCHA", "apartment"] },
+    { "id": "transit", "label": "Transit", "keywords": ["bus", "transit", "MTA", "subway", "fare", "bike lane", "street safety"] },
+    { "id": "childcare", "label": "Childcare", "keywords": ["childcare", "child care", "3-K", "pre-K", "early childhood", "baby"] },
+    { "id": "cost-of-living", "label": "Cost of living", "keywords": ["affordability", "grocery", "groceries", "junk fee", "hidden fee", "minimum wage", "cost of living"] },
+    { "id": "public-safety", "label": "Public safety", "keywords": ["NYPD", "police", "public safety", "mental health", "crisis response", "Rikers", "violence"] },
+    { "id": "health", "label": "Health", "keywords": ["health care", "hospital", "clinic", "public health", "gender-affirming"] },
+    { "id": "workers", "label": "Workers", "keywords": ["worker", "workers", "labor", "union", "delivery worker", "wage"] },
+    { "id": "budget-and-taxes", "label": "Budget and taxes", "keywords": ["budget", "tax", "taxes", "property tax", "revenue", "tax lien"] },
+    { "id": "education", "label": "Education", "keywords": ["school", "schools", "students", "education", "library", "libraries"] },
+    { "id": "immigration", "label": "Immigration", "keywords": ["immigrant", "immigration", "Immigration and Customs Enforcement", "sanctuary", "asylum"] },
+    { "id": "climate", "label": "Climate", "keywords": ["climate", "emissions", "green", "solar", "resiliency", "flood"] },
+    { "id": "small-business", "label": "Small business", "keywords": ["small business", "small businesses", "street vendor", "permit", "fines"] }
+  ],
+  "sourceAdapters": [
+    {
+      "type": "nycgov-news",
+      "id": "nycgov-mayor",
+      "publisher": "Office of the Mayor of New York City",
+      "types": ["press-releases", "executive-orders", "statements"],
+      "pageSize": 50,
+      "maxPagesPerType": 4,
+      "initialLookbackDays": 14,
+      "skipTitlePatterns": ["^El alcalde\\b", "^La alcaldía\\b", "^Alcalde\\b", "^Declaraci[oó]n\\b", "^Orden ejecutiva\\b", "^Transcripci[oó]n\\b", "^Transcript:","^Emergency Executive Order\\b"]
+    },
+    {
+      "type": "legistar",
+      "id": "nyc-council-legistar",
+      "publisher": "New York City Council",
+      "client": "nyc",
+      "tokenSecret": "LEGISTAR_TOKEN",
+      "initialLookbackDays": 14,
+      "top": 200
+    }
+  ],
+  "items": [
+    {
+      "id": "freeze-the-rent",
+      "section": "platform",
+      "title": "Freeze the rent for rent-stabilized tenants",
+      "summary": "The campaign pledged to freeze rents for all tenants in rent-stabilized apartments.",
+      "topics": ["housing"],
+      "status": "kept",
+      "dates": { "lastUpdated": "2026-06-25" },
+      "rationale": "On June 25, 2026 the Rent Guidelines Board adopted 0% increases for one- and two-year stabilized leases starting October 1, 2026 through September 30, 2027.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform",
+          "title": "Platform: Freeze the rent (campaign site, archived November 1, 2025)",
+          "publisher": "Zohran for NYC, via Internet Archive",
+          "date": "2025-11-01"
+        },
+        {
+          "url": "https://rentguidelinesboard.cityofnewyork.us/adopted-summary-of-guidelines-2026-27/",
+          "title": "Adopted Summary of Guidelines (2026-27)",
+          "publisher": "NYC Rent Guidelines Board",
+          "date": "2026-06-25"
+        }
+      ],
+      "match": { "keywords": ["rent freeze", "freeze the rent", "rent guidelines board", "RGB", "rent-stabilized", "stabilized lease"] }
+    },
+    {
+      "id": "rgb-votes-zero-percent-2026",
+      "section": "action",
+      "title": "Rent Guidelines Board votes 0% on one- and two-year stabilized leases",
+      "summary": "The Rent Guidelines Board set a 0% adjustment for one- and two-year rent-stabilized apartment leases beginning between October 1, 2026 and September 30, 2027.",
+      "topics": ["housing"],
+      "status": "kept",
+      "dates": { "taken": "2026-06-25", "lastUpdated": "2026-06-25" },
+      "rationale": "The board's adopted summary lists 0% for both lease terms, and the Mayor's statement the same night describes the vote as a freeze.",
+      "sources": [
+        {
+          "url": "https://rentguidelinesboard.cityofnewyork.us/adopted-summary-of-guidelines-2026-27/",
+          "title": "Adopted Summary of Guidelines (2026-27)",
+          "publisher": "NYC Rent Guidelines Board",
+          "date": "2026-06-25"
+        },
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-s-statement-on-the-rent-guidelines-board-s-final-v",
+          "title": "Mayor Mamdani's Statement on the Rent Guidelines Board's Final Vote",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2026-06-25"
+        }
+      ],
+      "advances": ["freeze-the-rent"],
+      "match": { "keywords": ["rent guidelines board", "rent freeze"] }
+    },
+    {
+      "id": "executive-order-03-tenant-office",
+      "section": "action",
+      "title": "Executive Order 03 re-establishes the Mayor's Office to Protect Tenants",
+      "summary": "The order re-establishes the Mayor's Office to Protect Tenants under an Executive Director and directs city agencies to cooperate with it.",
+      "topics": ["housing"],
+      "status": "kept",
+      "dates": { "taken": "2026-01-01", "lastUpdated": "2026-01-01" },
+      "rationale": "Executive Order 03, dated January 1, 2026, took effect immediately and revoked the 2019 order that first created the office.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-03",
+          "title": "Executive Order 03",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2026-01-01"
+        }
+      ],
+      "advances": [],
+      "match": { "keywords": ["Office to Protect Tenants", "tenant protection"] }
+    }
+  ]
+}
