@@ -14,3 +14,6 @@ e2e/screenshots/
 *-REPORT.md
 CRON-LOCAL-RUN.json
 e2e/screenshots/
+
+# Downloaded source caches for roster/legislation builds.
+.cache/

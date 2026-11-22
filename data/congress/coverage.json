@@ -1,0 +1,14 @@
+{
+  "retrieved": "2026-11-22",
+  "votes": 0,
+  "houseVotes": 0,
+  "senateVotes": 0,
+  "bills": 0,
+  "billsWithCrsSummary": 0,
+  "billsWithShortTitle": 0,
+  "membersWithVotes": 0,
+  "stubbed": [
+    "House Clerk and Senate LIS roll-call votes are fetched by scripts/congress/build-legislation.mjs (119th Congress: House evs/2025 rolls 1–362 and evs/2026 rolls 1–327; Senate sessions 1–2, 659 and 279 votes). They were not snapshotted into this PR, to keep the repo small; the weekly job (ci/weekly-ingest.yml) runs the fetch and POSTs the result.",
+    "congress.gov sponsored and cosponsored bills (CONGRESS_GOV_API_KEY not set in this environment; when present, official short titles and CRS summaries are copied and nothing is invented)"
+  ]
+}

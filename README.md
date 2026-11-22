@@ -17,8 +17,12 @@ data/politicians/<id>.json   one file per politician (the only thing you edit to
 data/sources-log.json        generated: every cited URL with its fetch time and HTTP status
 data/seats/<seat>.json        who held each office, newest first (for the comparison)
 data/geo/                    NYC borough outlines and ZIP codes (NYC Open Data)
+data/roster/                  generated snapshot of sitting officials and seat history
+data/congress/                generated votes and bills (see coverage.json)
 schema/politician.schema.json, schema/seat.schema.json
 scripts/                     build-registry, build-sources-log, build-og, validate, helpers
+scripts/roster/               build the official roster, seat history, channels and indexes
+scripts/congress/             build House/Senate roll calls and Congress.gov bills
 src/worker.js                Worker entry (fetch + scheduled)
 src/app.js                   routing
 src/render.js                HTML pages
@@ -29,6 +33,8 @@ src/filters.js               search/filter logic (mirrored by public/app.js)
 src/job.js                   weekly job
 src/matcher.js               deterministic keyword matcher
 src/review.js                private review queue
+src/ingest.js                authenticated POST /ingest (roster + legislation into KV)
+src/roster-data.js           data interface for the roster and legislation layer
 src/adapters/*.js            source adapters
 src/generated/registry.js    generated: imports every data file
 public/                      ds/ (design system), styles.css, app.js, theme.js, img/, og/, favicon.svg
@@ -44,7 +50,7 @@ npm run build      # validates data and seats, regenerates src/generated/registr
 npm run dev        # wrangler dev on http://localhost:8787 (local KV is simulated)
 ```
 
-Routes: `/` (home: name search `?q=`, ZIP lookup `?zip=`, borough map), `/<id>/` (tracker), `/<id>/data.json`, `/methodology/`, `/about-the-score/`, `/review` and `/review.json` (private), and a 404 page.
+Routes: `/` (home: name search `?q=`, ZIP lookup `?zip=`, borough map), `/<id>/` (tracker, including roster members), `/<id>/data.json`, `/methodology/`, `/about-the-score/`, `/review` and `/review.json` (private), `POST /ingest` (authenticated data ingest), and a 404 page.
 
 To trigger the cron locally against the real nyc.gov API:
 
@@ -58,7 +64,7 @@ The live review queue is behind Cloudflare Access. Local `wrangler dev` uses the
 ## Tests
 
 ```sh
-npm test       # build + vitest: data/schema, matcher, adapters, weekly job, review auth, rendering, second politician, design guards
+npm test       # build + vitest: data/schema, matcher, adapters, weekly job, review auth, rendering, second politician, design guards, roster, ingest, legislation
 npm run e2e    # Playwright (playwright-core + Chrome at /usr/bin/google-chrome) against a running `wrangler dev --port 8787`
 ```
 
@@ -229,6 +235,13 @@ Worked example. **This is fictional.** The person, the city and the URLs below d
 ```
 
 `test/fixtures/politicians/dummy-official.json` is a second fake file used only by the tests. The test builds a registry that includes it and checks that `/dummy-official/` renders and that the index lists both politicians. That proves no code change is needed. The fixture is not shipped.
+
+
+## Roster and legislation data
+
+A separate data layer lists every current U.S. senator, House member and delegate, plus NYC citywide officials, borough presidents and Council members, with verified official channels, seat history, search indexes, and a Census ZCTA-to-congressional-district lookup. Votes and bills are built from House Clerk and Senate roll-call XML and, when `CONGRESS_GOV_API_KEY` is set, the Congress.gov API. Pages should read this data through `src/roster-data.js`. This layer does not add politician promise files; members without sourced promises are flagged.
+
+Build with `npm run build:roster` and `npm run build:legislation`. A weekly GitHub Action (see `ci/weekly-ingest.yml`) is meant to rebuild the data and `POST` it to `/ingest`. Details, sources, coverage counts and known gaps are in [docs/data-layer.md](docs/data-layer.md).
 
 ## Sourcing rules
 

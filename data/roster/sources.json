@@ -1,0 +1,118 @@
+[
+  {
+    "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+    "publisher": "unitedstates/congress-legislators",
+    "title": "Current members of Congress (legislators-current.json)",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://unitedstates.github.io/congress-legislators/legislators-historical.json",
+    "publisher": "unitedstates/congress-legislators",
+    "title": "Historical members of Congress (legislators-historical.json)",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://unitedstates.github.io/congress-legislators/legislators-social-media.json",
+    "publisher": "unitedstates/congress-legislators",
+    "title": "Congressional social media accounts (legislators-social-media.json)",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://www.senate.gov/general/contact_information/senators_cfm.xml",
+    "publisher": "U.S. Senate",
+    "title": "Senate official senator contact list (XML)",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://clerk.house.gov/xml/lists/MemberData.xml",
+    "publisher": "Clerk of the U.S. House of Representatives",
+    "title": "House MemberData.xml (119th Congress)",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://github.com/unitedstates/images/blob/gh-pages/README.md",
+    "publisher": "unitedstates/images",
+    "title": "Public-domain member photos (GPO Member Guide); URL pattern congress/450x550/{bioguide}.jpg",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://api.github.com/repos/unitedstates/images/git/trees/gh-pages?recursive=1",
+    "publisher": "unitedstates/images",
+    "title": "Git tree of available congress photo files",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/cd-sld/tab20_cd11920_zcta520_natl.txt",
+    "publisher": "U.S. Census Bureau",
+    "title": "National 119th Congressional District to 2020 ZCTA relationship file",
+    "documentation": "https://www.census.gov/geographies/reference-files/2020/geo/relationship-files.html",
+    "layout": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/2020-CD-SLD-record-layout.html",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://www.nyc.gov/main/your-government",
+    "publisher": "City of New York",
+    "title": "Understanding local government in NYC",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://www.nyc.gov/mayors-office",
+    "publisher": "Office of the Mayor of New York City",
+    "title": "Official site of NYC Mayor Zohran Mamdani",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://www.nyc.gov/mayors-office/contact-the-mayor",
+    "publisher": "Office of the Mayor of New York City",
+    "title": "Contact the Mayor",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://www.nyc.gov/mayors-office/news/2026/01/mayor-zohran-mamdani-inaugural-address",
+    "publisher": "Office of the Mayor of New York City",
+    "title": "Mayor Zohran Mamdani inaugural address",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://advocate.nyc.gov/",
+    "publisher": "Office of the New York City Public Advocate",
+    "title": "Office of the New York City Public Advocate",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://comptroller.nyc.gov/",
+    "publisher": "Office of the New York City Comptroller",
+    "title": "Office of the New York City Comptroller",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://comptroller.nyc.gov/about/about-mark-levine/",
+    "publisher": "Office of the New York City Comptroller",
+    "title": "About Mark Levine",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://comptroller.nyc.gov/about/contact-our-office/",
+    "publisher": "Office of the New York City Comptroller",
+    "title": "Contact our office",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://council.nyc.gov/districts/",
+    "publisher": "New York City Council",
+    "title": "Council Members & Districts (as listed 2026-11-22; print page dated November 21, 2026)",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://council.nyc.gov/districts/print/",
+    "publisher": "New York City Council",
+    "title": "Print Council Members & Districts, Council Members as of November 21, 2026",
+    "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://a856-gbol.nyc.gov/GBOLWebsite/GreenBook/Details?orgId=2897",
+    "publisher": "City of New York Green Book",
+    "title": "Staten Island Borough President directory entry (official URL www.statenislandusa.com)",
+    "retrieved": "2026-11-22"
+  }
+]

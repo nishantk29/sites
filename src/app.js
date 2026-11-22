@@ -4,6 +4,7 @@ import { renderAboutScore, renderIndex, renderMethodology, renderNotFound, rende
 import { readFilters } from './filters.js';
 import { handleReview } from './review.js';
 import { runJob } from './job.js';
+import { handleIngest } from './ingest.js';
 
 const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
@@ -29,6 +30,11 @@ export function createApp(politicians, { seats = [], zips = [], boroughs = null 
 
     if (path === '/review' || path === '/review.json' || path.startsWith('/review/')) {
       const res = await handleReview(request, env, politicians, url);
+      for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
+      return res;
+    }
+    if (path === '/ingest' || path.startsWith('/ingest/')) {
+      const res = await handleIngest(request, env);
       for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
       return res;
     }
