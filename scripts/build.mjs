@@ -11,7 +11,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Small sites by Nishant</title>
+<title>Small sites by Hate the Spurs</title>
 <meta name="description" content="Game nights, getting around New York, and keeping track of City Hall. Free, no sign-up.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -23,7 +23,7 @@ const html = `<!doctype html>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nk-nav"><div class="wrap nk-nav__in"><a class="nk-nav__brand" href="/">Nishant</a></div></header>
+<header class="nk-nav"><div class="wrap nk-nav__in"><a class="nk-nav__brand" href="/">Hate the Spurs</a></div></header>
 <main id="main">
 <section class="hero"><div class="wrap"><div class="hero__in">
   <h1 class="display">Small sites I made and use.</h1>
@@ -35,7 +35,7 @@ const html = `<!doctype html>
 </div></section>
 <section class="section" aria-labelledby="else"><div class="wrap"><div class="nk-head"><h2 class="title1" id="else">Everything else</h2></div><ul class="tiles">${rest.map(tile).join('')}</ul></div></section>
 </main>
-<footer class="nk-footer"><div class="wrap nk-footer__in"><p class="nk-footer__sig">Made by Nishant.</p><p class="nk-footer__fine">Built and hosted on Cloudflare. Screenshots are taken from each live site.</p></div></footer>
+<footer class="nk-footer"><div class="wrap nk-footer__in"><p class="nk-footer__sig">Made by Hate the Spurs.</p><p class="nk-footer__fine">Built and hosted on Cloudflare. Screenshots are taken from each live site.</p></div></footer>
 </body>
 </html>
 `;
