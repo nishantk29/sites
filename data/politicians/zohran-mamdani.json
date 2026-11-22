@@ -6,7 +6,121 @@
   "jurisdiction": "New York City",
   "termStart": "2026-01-01",
   "termStartSource": "https://www.nyc.gov/mayors-office/news/2026/01/mayor-zohran-mamdani-inaugural-address",
+  "termEnd": "2029-12-31",
+  "seat": "nyc-mayor",
   "reviewedThrough": "2026-11-22",
+  "photo": {
+    "src": "/img/mamdani-inauguration.jpg",
+    "width": 960,
+    "height": 1200,
+    "alt": "Zohran Mamdani speaks at his inauguration at City Hall, January 1, 2026, under the US and New York City flags.",
+    "caption": "Inauguration at City Hall, January 1, 2026.",
+    "credit": "Nrbelex, CC BY 4.0, via Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zohran_Mamdani_Inauguration.jpg",
+    "thumb": {
+      "src": "/img/mamdani-portrait.jpg",
+      "width": 640,
+      "height": 800,
+      "credit": "NYC Mayor’s Office, CC BY 4.0, via Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mayor_Zohran_Mamdani_October_2026.jpg"
+    }
+  },
+  "channels": [
+    {
+      "kind": "Official website",
+      "label": "nyc.gov/mayors-office",
+      "url": "https://www.nyc.gov/mayors-office",
+      "group": "office",
+      "verifiedBy": "https://www.nyc.gov/mayors-office"
+    },
+    {
+      "kind": "Contact",
+      "label": "Contact form on nyc.gov",
+      "url": "https://www.nyc.gov/mayors-office/contact-the-mayor",
+      "group": "office",
+      "verifiedBy": "https://www.nyc.gov/mayors-office"
+    },
+    {
+      "kind": "X, office",
+      "label": "@NYCMayor",
+      "url": "https://x.com/NYCMayor",
+      "group": "office",
+      "verifiedBy": "https://www.nyc.gov/mayors-office"
+    },
+    {
+      "kind": "Instagram, office",
+      "label": "@nycmayor",
+      "url": "https://www.instagram.com/nycmayor/",
+      "group": "office",
+      "verifiedBy": "https://www.nyc.gov/mayors-office"
+    },
+    {
+      "kind": "Facebook, office",
+      "label": "NYCMayor",
+      "url": "https://www.facebook.com/NYCMayor/",
+      "group": "office",
+      "verifiedBy": "https://www.nyc.gov/mayors-office"
+    },
+    {
+      "kind": "YouTube, office",
+      "label": "nycmayorsoffice",
+      "url": "https://www.youtube.com/nycmayorsoffice",
+      "group": "office",
+      "verifiedBy": "https://www.nyc.gov/mayors-office"
+    },
+    {
+      "kind": "X, campaign",
+      "label": "@ZohranKMamdani",
+      "url": "https://x.com/zohrankmamdani",
+      "group": "campaign",
+      "archived": true,
+      "verifiedBy": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform"
+    },
+    {
+      "kind": "Instagram, campaign",
+      "label": "@zohrankmamdani",
+      "url": "https://www.instagram.com/zohrankmamdani/",
+      "group": "campaign",
+      "archived": true,
+      "verifiedBy": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform"
+    },
+    {
+      "kind": "Facebook, campaign",
+      "label": "ZohranKMamdani",
+      "url": "https://www.facebook.com/ZohranKMamdani",
+      "group": "campaign",
+      "archived": true,
+      "verifiedBy": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform"
+    },
+    {
+      "kind": "TikTok, campaign",
+      "label": "@zohran_k_mamdani",
+      "url": "https://www.tiktok.com/@zohran_k_mamdani",
+      "group": "campaign",
+      "archived": true,
+      "verifiedBy": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform"
+    },
+    {
+      "kind": "YouTube, campaign",
+      "label": "@ZohranforNYC",
+      "url": "https://www.youtube.com/@ZohranforNYC",
+      "group": "campaign",
+      "archived": true,
+      "verifiedBy": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform"
+    }
+  ],
+  "featured": [
+    "freeze-the-rent",
+    "fare-free-buses",
+    "universal-free-childcare",
+    "city-owned-grocery-stores",
+    "build-200k-affordable-homes",
+    "minimum-wage-30-by-2030",
+    "millionaire-tax-2-percent",
+    "end-mayoral-control"
+  ],
   "topics": [
     {
       "id": "housing",
@@ -294,6 +408,8 @@
       "id": "freeze-the-rent",
       "section": "platform",
       "title": "Freeze the rent for rent-stabilized tenants",
+      "plainTitle": "Freeze the rent on rent-stabilized apartments",
+      "forYou": "If you rent a stabilized apartment, a one- or two-year lease starting between October 1, 2026 and September 30, 2027 has no rent increase.",
       "summary": "The campaign pledged to freeze rents for all rent-stabilized tenants. The Rent Guidelines Board set 0% for one- and two-year stabilized apartment and loft leases starting October 1, 2026 through September 30, 2027.",
       "topics": [
         "housing",
@@ -344,6 +460,8 @@
       "id": "build-200k-affordable-homes",
       "section": "platform",
       "title": "Build 200,000 affordable homes over 10 years",
+      "plainTitle": "Build 200,000 affordable homes in 10 years",
+      "forYou": "The city financed 12,491 affordable homes from January to June 2026, counting repairs to existing ones. There’s no running total toward 200,000 yet.",
       "summary": "The platform pledged to triple production and build 200,000 new units over 10 years. The Block by Block plan (May 2026) sets that path. The city reported 12,491 affordable homes financed in January to June 2026, which includes preservation; no running total against 200,000 is reported.",
       "topics": [
         "housing"
@@ -792,6 +910,8 @@
       "id": "fare-free-buses",
       "section": "platform",
       "title": "Fast, fare free buses",
+      "plainTitle": "Make city buses free",
+      "forYou": "Bus fares haven’t changed yet. A senior advisor for fast and free buses was named in April 2026.",
       "summary": "Commits to permanently ending the fare on every city bus. The administration named a Senior Advisor for Fast and Free Buses in April 2026; no fare-elimination step or stated obstacle was found.",
       "topics": [
         "transit"
@@ -1466,6 +1586,8 @@
       "id": "universal-free-childcare",
       "section": "platform",
       "title": "Free child care for every New Yorker aged 6 weeks to 5 years",
+      "plainTitle": "Free child care from 6 weeks to age 5",
+      "forYou": "Some families can get free care now: about 2,000 children got first 2-K offers and about 10,000 came off the voucher waitlist. It isn’t open to everyone yet.",
       "summary": "The city has launched free 2-K with first offers to about 2,000 children, expanded 3-K seats, and moved about 10,000 children off the voucher waitlist. Coverage is not yet universal.",
       "topics": [
         "childcare"
@@ -1693,6 +1815,8 @@
       "id": "end-mayoral-control",
       "section": "platform",
       "title": "End mayoral control of the public schools",
+      "plainTitle": "End mayoral control of the public schools",
+      "forYou": "The mayor now supports keeping mayoral control of schools, the opposite of his campaign position.",
       "summary": "On Mar 10, 2026 the mayor said mayoral control was key to the affordability agenda and that he looked forward to securing its extension in Albany. This reverses the campaign position.",
       "topics": [
         "education"
@@ -2088,6 +2212,8 @@
       "id": "minimum-wage-30-by-2030",
       "section": "platform",
       "title": "Raise the NYC minimum wage to $30 an hour by 2030",
+      "plainTitle": "Raise the minimum wage to $30 an hour by 2030",
+      "forYou": "The minimum wage hasn’t changed. A City Council bill for $30 by 2030 was introduced in March 2026 and is waiting in committee.",
       "summary": "The campaign pledged to champion a local law lifting the city wage floor to $30 an hour by 2030, then indexing it to living costs and productivity. A Council bill along those lines was introduced in March 2026 and is in committee.",
       "topics": [
         "labor"
@@ -2546,6 +2672,8 @@
       "id": "city-owned-grocery-stores",
       "section": "platform",
       "title": "Create a network of city-owned grocery stores",
+      "plainTitle": "Open city-owned grocery stores",
+      "forYou": "There’s no city grocery store to shop at yet. Two sites are picked, and the first store is expected in late 2027.",
       "summary": "The campaign pledged city-owned grocery stores run to keep prices low. Two sites are chosen, an operator RFP is out, and the first store is expected in late 2027; none is open yet.",
       "topics": [
         "groceries"
@@ -2641,6 +2769,8 @@
       "id": "millionaire-tax-2-percent",
       "section": "platform",
       "title": "A 2% city income tax on earnings above $1 million",
+      "plainTitle": "A 2% city tax on income over $1 million",
+      "forYou": "It would only apply to earnings over $1 million a year. It needs state approval and was left out of the May 2026 budget deal.",
       "summary": "The campaign pledged a flat 2% tax on New Yorkers earning over $1 million a year. The mayor called it the preferred fix in the preliminary budget, but it needs state approval and was not part of the May budget deal.",
       "topics": [
         "taxes"

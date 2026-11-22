@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/seat.schema.json",
+  "id": "nyc-mayor",
+  "name": "Mayor of New York City",
+  "pastLabel": "past mayors",
+  "holders": [
+    {
+      "name": "Zohran Mamdani",
+      "politicianId": "zohran-mamdani",
+      "termStart": "2026-01-01",
+      "termEnd": "2029-12-31",
+      "termSource": "https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City"
+    },
+    {
+      "name": "Eric Adams",
+      "termStart": "2022-01-01",
+      "termEnd": "2025-12-31",
+      "termSource": "https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City"
+    },
+    {
+      "name": "Bill de Blasio",
+      "termStart": "2014-01-01",
+      "termEnd": "2021-12-31",
+      "termSource": "https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City"
+    }
+  ]
+}
