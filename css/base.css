@@ -1,4 +1,5 @@
 /* nk design system: base. Requires tokens.css. */
+[hidden] { display: none !important; } /* components set display; keep the hidden attribute working */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
