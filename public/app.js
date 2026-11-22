@@ -31,16 +31,32 @@
     if (media && media.addEventListener) media.addEventListener('change', syncToggle);
   }
 
+  // ---- home: narrow the tracked-people list as you type (the form still submits) ----
+  var nameForm = document.querySelector('[data-name-search]');
+  if (nameForm) {
+    var people = Array.prototype.slice.call(document.querySelectorAll('[data-person]'));
+    var none = document.querySelector('[data-people-none]');
+    var fold = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+    nameForm.elements.q.addEventListener('input', function () {
+      var terms = fold(nameForm.elements.q.value).split(/\s+/).filter(Boolean);
+      var shown = 0;
+      people.forEach(function (row) {
+        var hay = row.getAttribute('data-name') || '';
+        var ok = terms.every(function (t) { return hay.indexOf(t) >= 0; });
+        row.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (none) none.hidden = shown > 0;
+    });
+  }
+
   // ---- filters ----
   var form = document.querySelector('[data-filter-form]');
   if (!form) return;
-  var details = document.querySelector('[data-filters]');
   var rows = Array.prototype.slice.call(document.querySelectorAll('[data-item]'));
   var blocks = Array.prototype.slice.call(document.querySelectorAll('[data-section-block]'));
   var counter = document.querySelector('[data-result-count]');
   var clear = form.querySelector('[data-clear]');
-  var wide = window.matchMedia ? window.matchMedia('(min-width: 60rem)') : null;
-  if (details && wide && wide.matches) details.open = true;
 
   function values() {
     return {

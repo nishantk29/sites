@@ -1,30 +1,21 @@
 // Shared helpers: escaping, dates, status vocabulary. No dependencies.
 
+import { STATUS_LABEL, STATUS_ORDER } from './score.js';
+
 export const SECTIONS = [
-  { id: 'platform', label: 'Campaign platform', short: 'Platform', kicker: 'Before taking office' },
-  { id: 'promise', label: 'Promises in office', short: 'Promises', kicker: 'Since taking office' },
-  { id: 'action', label: 'Actions taken', short: 'Actions', kicker: 'On the record' },
+  { id: 'platform', label: 'From the campaign', short: 'from the campaign', kicker: 'Before taking office' },
+  { id: 'promise', label: 'Promised in office', short: 'made in office', kicker: 'Since taking office' },
+  { id: 'action', label: 'Actions on record', short: 'actions on record', kicker: 'On the record' },
 ];
 
-export const STATUSES = ['kept', 'in_progress', 'stalled', 'broken', 'not_started'];
+/** Stored status values (data.json keeps these). */
+export const STATUSES = STATUS_ORDER;
 
-const LABELS = {
-  pledge: { kept: 'Kept', in_progress: 'In progress', stalled: 'Stalled', broken: 'Broken', not_started: 'Not started' },
-  action: { kept: 'Done', in_progress: 'Under way', stalled: 'Stalled', broken: 'Reversed', not_started: 'Announced' },
-};
-
-/** Status label for display; actions use their own vocabulary. */
-export function statusLabel(status, section) {
-  return (section === 'action' ? LABELS.action : LABELS.pledge)[status] || status;
+/** Plain status label, the same for every kind of item: Done, Working on it, Stuck, Broken, Not started. */
+export function statusLabel(status) {
+  return STATUS_LABEL[status] || status;
 }
-
-export function statusFilterLabel(status) {
-  return status === 'kept' ? 'Kept / Done'
-    : status === 'in_progress' ? 'In progress / Under way'
-    : status === 'broken' ? 'Broken / Reversed'
-    : status === 'not_started' ? 'Not started / Announced'
-    : LABELS.pledge[status];
-}
+export const statusFilterLabel = statusLabel;
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
@@ -36,6 +27,13 @@ export function formatDate(iso) {
   if (!iso) return '';
   const [y, m, d] = iso.split('-').map(Number);
   return `${MONTHS[m - 1]} ${d}, ${y}`;
+}
+
+/** "2026-06-25" -> "Jun 25, 2026". */
+export function formatShortDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${MONTHS[m - 1].slice(0, 3)} ${d}, ${y}`;
 }
 
 /** "November 18, 2026" -> "2026-11-18" or null. */

@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadPoliticianFiles, loadSeatFiles, validatePolitician, validateSeat } from '../scripts/validate.mjs';
+import { OG_H, OG_W, ogSvg, renderOgPng } from '../scripts/build-og.mjs';
+import { ensureTtf } from '../scripts/woff2-to-ttf.mjs';
+import { ROOT } from './helpers.js';
+
+const politicians = loadPoliticianFiles();
+const ids = new Set(politicians.map((p) => p.data.id));
+const seats = loadSeatFiles();
+
+describe('seat files', () => {
+  it('nyc-mayor lists Mamdani, Adams and de Blasio newest first with cited terms', () => {
+    const seat = seats.find((s) => s.data.id === 'nyc-mayor');
+    expect(validateSeat(seat.data, seat.file, ids)).toEqual([]);
+    expect(seat.data.holders.map((h) => [h.name, h.politicianId, h.termStart, h.termEnd])).toEqual([
+      ['Zohran Mamdani', 'zohran-mamdani', '2026-01-01', '2029-12-31'],
+      ['Eric Adams', undefined, '2022-01-01', '2025-12-31'],
+      ['Bill de Blasio', undefined, '2014-01-01', '2021-12-31'],
+    ]);
+    for (const h of seat.data.holders) expect(h.termSource).toBe('https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City');
+  });
+
+  it('rejects out-of-order holders, bad dates and unknown politician ids', () => {
+    const seat = structuredClone(seats.find((s) => s.data.id === 'nyc-mayor').data);
+    seat.holders.reverse();
+    expect(validateSeat(seat, 'nyc-mayor.json', ids).some((e) => e.includes('newest first'))).toBe(true);
+    const bad = structuredClone(seats[0].data);
+    bad.holders[1].politicianId = 'eric-adams';
+    bad.holders[2].termEnd = '2013-02-30';
+    const errors = validateSeat(bad, 'nyc-mayor.json', ids);
+    expect(errors.some((e) => e.includes('no politician file eric-adams'))).toBe(true);
+    expect(errors.some((e) => e.includes('invalid date 2013-02-30'))).toBe(true);
+    expect(validateSeat({ id: 'x', name: 'X', holders: [] }, 'x.json').length).toBeGreaterThan(0);
+  });
+});
+
+describe('politician additions', () => {
+  const { data, file } = politicians.find((p) => p.data.id === 'zohran-mamdani');
+  it('Mamdani has termEnd, seat, photo with credit, verified channels and 8 featured promises with plain titles', () => {
+    expect(data.termEnd).toBe('2029-12-31');
+    expect(data.seat).toBe('nyc-mayor');
+    expect(data.photo.credit).toBe('Nrbelex, CC BY 4.0, via Wikimedia Commons');
+    expect(data.photo.thumb.credit).toBe('NYC Mayor’s Office, CC BY 4.0, via Wikimedia Commons');
+    expect(data.channels.filter((c) => c.group === 'office').every((c) => c.verifiedBy === 'https://www.nyc.gov/mayors-office')).toBe(true);
+    expect(data.channels.filter((c) => c.group === 'campaign').every((c) => c.verifiedBy === 'https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform')).toBe(true);
+    expect(data.featured).toHaveLength(8);
+    for (const id of data.featured) {
+      const it = data.items.find((i) => i.id === id);
+      expect(it.plainTitle).toBeTruthy();
+      expect(it.forYou).toBeTruthy();
+    }
+  });
+
+  it('rejects featured actions, unknown featured ids, a missing photo file and history out of order', () => {
+    const bad = structuredClone(data);
+    bad.featured = ['nope', bad.items.find((i) => i.section === 'action').id];
+    bad.photo.src = '/img/missing.jpg';
+    bad.items[0].history = [{ date: '2026-05-01', status: 'kept' }, { date: '2026-02-01', status: 'in_progress' }];
+    const errors = validatePolitician(bad, file);
+    expect(errors.some((e) => e.includes('featured: unknown item nope'))).toBe(true);
+    expect(errors.some((e) => e.includes('is an action'))).toBe(true);
+    expect(errors.some((e) => e.includes('photo file missing'))).toBe(true);
+    expect(errors.some((e) => e.includes('history must be in date order'))).toBe(true);
+  });
+});
+
+describe('share card', () => {
+  it('SVG names the person, the score and the counts; renders a 1200x630 PNG with Inter', async () => {
+    const { data } = politicians.find((p) => p.data.id === 'zohran-mamdani');
+    const svg = ogSvg(data);
+    expect(svg).toContain('Zohran Mamdani');
+    expect(svg).toContain('4.7');
+    expect(svg).toContain('83 promises');
+    expect(svg).not.toMatch(/Gradient/);
+    const png = renderOgPng(svg, await ensureTtf(join(ROOT, 'public', 'ds', 'fonts', 'inter-latin-wght-normal.woff2')));
+    expect(png.subarray(1, 4).toString()).toBe('PNG');
+    expect(png.readUInt32BE(16)).toBe(OG_W);
+    expect(png.readUInt32BE(20)).toBe(OG_H);
+    expect(existsSync(join(ROOT, 'public', 'og', 'zohran-mamdani.png'))).toBe(true);
+    expect(readFileSync(join(ROOT, 'public', 'og', 'zohran-mamdani.png')).readUInt32BE(16)).toBe(1200);
+  });
+  it('a person with no items gets a card without a score', () => {
+    const svg = ogSvg({ name: 'Minimal Member', office: 'Council', reviewedThrough: '2026-11-22', termStart: '2026-01-01', items: [] });
+    expect(svg).toContain('Promises not sourced yet');
+  });
+});

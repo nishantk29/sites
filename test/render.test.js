@@ -1,60 +1,115 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { createApp } from '../src/app.js';
-import { politicians as realPoliticians } from '../src/generated/registry.js';
+import { NOT_GATHERED, headline } from '../src/render.js';
+import { politicians as realPoliticians, seats } from '../src/generated/registry.js';
 import { seedPoliticians } from './helpers.js';
+
+const boroughs = JSON.parse(readFileSync(new URL('../data/geo/nyc-boroughs.json', import.meta.url), 'utf8'));
+const zips = JSON.parse(readFileSync(new URL('../data/geo/nyc-zips.json', import.meta.url), 'utf8'));
 
 // Exact-row assertions run against the frozen seed file, not the growing real data.
 const politicians = seedPoliticians();
-const app = createApp(politicians);
+const app = createApp(politicians, { zips, boroughs });
 const get = (path, env = {}) => app.fetch(new Request(`https://promises.example${path}`), env);
+const real = createApp(realPoliticians, { seats, zips, boroughs });
+const getReal = async (path) => (await real.fetch(new Request(`https://promises.example${path}`))).text();
 
 /** ids of rows that are rendered visible (no hidden attribute). */
 function visibleRows(html) {
-  return [...html.matchAll(/<li class="item" id="([^"]+)" data-item[^>]*?(\shidden)?>/g)].filter((m) => !m[2]).map((m) => m[1]);
+  return [...html.matchAll(/<li class="item[^"]*" id="([^"]+)" data-item[^>]*?(\shidden)?>/g)].filter((m) => !m[2]).map((m) => m[1]);
 }
 
 describe('content-security-policy', () => {
-  it('allows only the Cloudflare Web Analytics beacon and keeps scripts strict', async () => {
-    const csp = (await get('/')).headers.get('content-security-policy');
+  it('is unchanged: strict scripts, local images, no inline styles needed', async () => {
+    const res = await get('/');
+    const csp = res.headers.get('content-security-policy');
     const dir = (name) => csp.split(';').map((s) => s.trim()).find((s) => s.startsWith(`${name} `));
     expect(dir('script-src')).toBe("script-src 'self' https://static.cloudflareinsights.com");
     expect(dir('connect-src')).toBe("connect-src 'self' https://cloudflareinsights.com");
-    expect(dir('script-src')).not.toContain('unsafe-inline');
+    expect(dir('img-src')).toBe("img-src 'self' data:");
+    expect(dir('style-src')).toBe("style-src 'self'");
+    for (const path of ['/', '/zohran-mamdani/', '/methodology/', '/about-the-score/']) {
+      const html = await getReal(path);
+      expect(html, path).not.toMatch(/\sstyle="/);
+      expect(html, path).not.toMatch(/<style/);
+      expect(html, path).not.toMatch(/<script>(?!<)/);
+    }
   });
 });
 
-describe('pages', () => {
-  it('/ lists politicians with a footer disclaimer', async () => {
+describe('layout', () => {
+  it('every page links the design system first, then the site stylesheet, with a glass nav, theme toggle and signature footer', async () => {
+    for (const path of ['/', '/zohran-mamdani/', '/methodology/', '/about-the-score/', '/nobody/']) {
+      const html = await getReal(path);
+      const order = ['/ds/css/tokens.css', '/ds/css/base.css', '/ds/css/components.css', '/styles.css'].map((h) => html.indexOf(`href="${h}"`));
+      expect(order.every((i) => i > 0), path).toBe(true);
+      expect([...order].sort((a, b) => a - b)).toEqual(order);
+      expect(html).toContain('<header class="nk-nav">');
+      expect(html).toContain('data-theme-toggle');
+      expect(html).toMatch(/<footer class="nk-footer">[\s\S]*Made by Nishant\./);
+      expect(html).toContain('<a class="skip" href="#main">');
+      expect(html).not.toMatch(/newsreader|public-sans/i);
+    }
+  });
+});
+
+describe('home page', () => {
+  it('/ has the headline, a GET name search, ZIP and address fields, the borough map and the people list', async () => {
     const res = await get('/');
     expect(res.status).toBe(200);
-    expect(res.headers.get('content-type')).toMatch(/text\/html/);
     const html = await res.text();
-    expect(html).toContain('<a href="/zohran-mamdani/">Zohran Mamdani</a>');
-    expect(html).toContain('Independent project. Not affiliated with any government, campaign, or party.');
-    expect(html).toMatch(/Last updated <time datetime="\d{4}-\d{2}-\d{2}">/);
+    expect(html).toContain('What did they promise? What got done?');
+    expect(html).toMatch(/<form class="name-search" role="search" method="get" action="\/"/);
+    expect(html).toContain('name="q"');
+    expect(html).toMatch(/<label for="zip">ZIP code<\/label><input id="zip" name="zip"/);
+    expect(html).toContain('Address lookup isn’t built yet');
+    expect(html).toContain('<a class="person__link" href="/zohran-mamdani/">Zohran Mamdani</a>');
     expect(html).not.toContain('noindex');
-    expect(html).toContain('<a class="skip-link" href="#main">');
   });
 
-  it('/zohran-mamdani/ renders masthead, tally, sections and rows with sources and links', async () => {
+  it('borough map: five boroughs, each a link to the mayor with an aria-label', async () => {
+    const html = await getReal('/');
+    const links = [...html.matchAll(/<a href="\/zohran-mamdani\/" aria-label="([^"]+)"><path/g)].map((m) => m[1]);
+    expect(links).toHaveLength(5);
+    for (const b of ['Manhattan', 'Brooklyn', 'Queens', 'The Bronx|Bronx', 'Staten Island']) expect(links.some((l) => new RegExp(`^(${b}):`).test(l)), b).toBe(true);
+  });
+
+  it('name search works without JS', async () => {
+    expect(await getReal('/?q=mamdani')).toContain('One person matches “mamdani”');
+    const none = await getReal('/?q=nobody+here');
+    expect(none).toContain('No one we track matches “nobody here”');
+  });
+
+  it('ZIP lookup is honest: NYC ZIP -> mayor, others -> not covered, address -> not built', async () => {
+    const nyc = await getReal('/?zip=11372');
+    expect(nyc).toContain('11372 is in New York City. The mayor represents the whole city:');
+    expect(nyc).toMatch(/<li><a href="\/zohran-mamdani\/">Zohran Mamdani<\/a>, Mayor of New York City<\/li>/);
+    expect(nyc).toContain('City Council, state and federal lookups by ZIP aren’t built yet.');
+    expect(await getReal('/?zip=90210')).toContain('We only cover New York City so far.');
+    expect(await getReal('/?zip=abc')).toContain('Type a 5-digit ZIP code');
+    expect(await getReal('/?address=1+Centre+St')).toContain('Looking up a street address isn’t built yet. Please type your ZIP code instead.');
+    expect(await getReal('/?q=%3Cscript%3E')).not.toContain('<script>alert');
+  });
+});
+
+describe('politician page (seed data)', () => {
+  it('renders the header, plain status labels and rows with details', async () => {
     const res = await get('/zohran-mamdani/');
     expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain('<h1>Zohran Mamdani</h1>');
+    expect(html).toContain('<h1 class="display">Zohran Mamdani</h1>');
     expect(html).toContain('Mayor of New York City');
-    expect(html).toContain('Term began');
-    expect(html).toContain('Last reviewed <time datetime="2026-11-22">November 22, 2026</time>');
-    for (const h of ['Campaign platform', 'Promises in office', 'Actions taken']) expect(html).toContain(h);
-    expect(html).toContain('<table class="tally">');
+    expect(html).toContain('In office since January 1, 2026.');
+    expect(html).toContain('Checked through November 22, 2026.');
+    for (const h of ['From the campaign', 'Promised in office', 'Actions on record']) expect(html).toContain(h);
     expect(visibleRows(html).sort()).toEqual(['executive-order-03-tenant-office', 'freeze-the-rent', 'rgb-votes-zero-percent-2026']);
-    // status labels: platform "Kept", action "Done"
-    expect(html).toMatch(/id="freeze-the-rent"[\s\S]*?Status: <\/span>Kept</);
+    expect(html).toMatch(/id="freeze-the-rent"[\s\S]*?Status: <\/span>Done</);
     expect(html).toMatch(/id="rgb-votes-zero-percent-2026"[\s\S]*?Status: <\/span>Done</);
-    // relations both ways
-    expect(html).toContain('<span class="label">Advances:</span> <a href="#freeze-the-rent">Freeze the rent for rent-stabilized tenants</a>');
-    expect(html).toContain('<span class="label">Advanced by:</span> <a href="#rgb-votes-zero-percent-2026">');
-    // numbered source list with publisher + date
-    expect(html).toContain('<ol class="sources"><li><a href="https://rentguidelinesboard.cityofnewyork.us/adopted-summary-of-guidelines-2026-27/" rel="noopener">NYC Rent Guidelines Board</a>, <time datetime="2026-06-25">June 25, 2026</time>.');
+    expect(html).not.toMatch(/Status: <\/span>(Kept|In progress|Stalled|Under way|Reversed|Announced)</);
+    expect(html).toContain('<summary>See the details</summary>');
+    expect(html).toContain('<dt>Moved forward by</dt><dd><a href="#rgb-votes-zero-percent-2026">');
+    expect(html).toContain('<a href="https://rentguidelinesboard.cityofnewyork.us/adopted-summary-of-guidelines-2026-27/" rel="noopener">');
     expect(html).toContain('Showing all 3 items.');
     expect(html).toContain('aria-live="polite"');
     expect(html).not.toContain('noindex');
@@ -63,8 +118,15 @@ describe('pages', () => {
   it('every form control has a label', async () => {
     const html = await (await get('/zohran-mamdani/')).text();
     const ids = [...html.matchAll(/<(?:input|select)[^>]*\sid="([^"]+)"/g)].map((m) => m[1]);
-    expect(ids.length).toBe(4);
-    for (const id of ids) expect(html).toContain(`<label for="${id}">`);
+    expect(ids).toEqual(['f-q', 'f-status', 'f-topic', 'f-section']);
+    for (const id of ids) expect(html).toMatch(new RegExp(`<label[^>]*for="${id}"`));
+  });
+
+  it('filter options use the plain labels and keep the stored values', async () => {
+    const html = await (await get('/zohran-mamdani/')).text();
+    for (const [v, l] of [['kept', 'Done'], ['in_progress', 'Working on it'], ['stalled', 'Stuck'], ['broken', 'Broken'], ['not_started', 'Not started']]) {
+      expect(html).toContain(`<option value="${v}">${l}</option>`);
+    }
   });
 
   it('/zohran-mamdani redirects to the trailing-slash URL', async () => {
@@ -73,22 +135,22 @@ describe('pages', () => {
     expect(res.headers.get('location')).toBe('https://promises.example/zohran-mamdani/?status=kept');
   });
 
-  it('/zohran-mamdani/data.json returns the data file', async () => {
+  it('/zohran-mamdani/data.json returns the raw data file (raw statuses)', async () => {
     const res = await get('/zohran-mamdani/data.json');
     expect(res.status).toBe(200);
     const data = await res.json();
     expect(data.id).toBe('zohran-mamdani');
     expect(data.items).toHaveLength(3);
+    expect(data.items[0].status).toBe('kept');
   });
 
   it('/methodology/ explains statuses, the weekly job and corrections', async () => {
-    const res = await get('/methodology/');
-    expect(res.status).toBe(200);
-    const html = await res.text();
-    expect(html).toContain('<h1>Methodology</h1>');
+    const html = await (await get('/methodology/')).text();
+    expect(html).toContain('<h1 class="title1">Method and sources</h1>');
     expect(html).toContain('only <em>suggests</em>');
     expect(html).toContain('explicit reversal or abandonment');
     expect(html).toContain('Corrections: see the source links; this page is updated weekly.');
+    expect(html).toContain('href="/about-the-score/"');
     expect(html).not.toContain('noindex');
   });
 
@@ -96,14 +158,14 @@ describe('pages', () => {
     for (const p of ['/nobody/', '/zohran-mamdani/extra', '/nope.css']) {
       const res = await get(p);
       expect(res.status).toBe(404);
-      expect(await res.text()).toContain('<h1>Page not found</h1>');
+      expect(await res.text()).toContain('<h1 class="title1">Page not found</h1>');
     }
   });
 
   it('static paths are served from env.ASSETS', async () => {
     const ASSETS = { fetch: async (r) => new Response(`asset:${new URL(r.url).pathname}`) };
-    const res = await get('/styles.css', { ASSETS });
-    expect(await res.text()).toBe('asset:/styles.css');
+    expect(await (await get('/styles.css', { ASSETS })).text()).toBe('asset:/styles.css');
+    expect(await (await get('/og/zohran-mamdani.png', { ASSETS })).text()).toBe('asset:/og/zohran-mamdani.png');
   });
 });
 
@@ -115,7 +177,6 @@ describe('server-side filters (no JS)', () => {
     const html = await (await get('/zohran-mamdani/?section=action')).text();
     expect(html).toMatch(/data-section-block="platform"[^>]*hidden/);
     expect(html).toContain('Showing 2 of 3 items.');
-    expect(html).toMatch(/<details class="rail-block filters" data-filters open>/);
     expect(html).toContain('<option value="action" selected>');
   });
 
@@ -129,8 +190,7 @@ describe('server-side filters (no JS)', () => {
     expect(await rows('?status=broken')).toEqual([]);
     expect((await rows('?status=kept&topic=housing')).length).toBe(3);
     expect((await rows('?topic=transit')).length).toBe(0);
-    const html = await (await get('/zohran-mamdani/?topic=transit')).text();
-    expect(html).toContain('No items in this section match the current filters.');
+    expect(await (await get('/zohran-mamdani/?topic=transit')).text()).toContain('Nothing here matches. Try fewer filters.');
   });
 
   it('ignores unknown filter values and escapes the query', async () => {
@@ -141,16 +201,106 @@ describe('server-side filters (no JS)', () => {
   });
 });
 
-describe('real data file', () => {
-  it('renders every item of the shipped registry', async () => {
-    const real = createApp(realPoliticians);
-    for (const p of realPoliticians) {
-      const res = await real.fetch(new Request(`https://promises.example/${p.id}/`));
-      expect(res.status).toBe(200);
-      const html = await res.text();
-      expect(visibleRows(html).length).toBe(p.items.length);
-      expect(html).toContain(`Showing all ${p.items.length} items.`);
-    }
+describe('politician page (real data)', () => {
+  const p = realPoliticians.find((x) => x.id === 'zohran-mamdani');
+
+  it('renders every item, with headlines that never start with a bill or order number', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    expect(visibleRows(html).length).toBe(p.items.length);
+    expect(html).toContain(`Showing all ${p.items.length} items.`);
+    const heads = [...html.matchAll(/<h4 class="nk-row__title"><a class="row-link" href="#[^"]+">([^<]+)<\/a>/g)].map((m) => m[1]);
+    expect(heads).toHaveLength(p.items.length);
+    for (const h of heads) expect(h).not.toMatch(/^(Executive Order|EO|Int|Intro|Local Law|Res|Resolution|Bill)\.?\s*(No\.?\s*)?\d/i);
+  });
+
+  it('keeps the page order: header, summary, big promises, charts, compare, channels, full list, method', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    const marks = ['<h1 class="display">', 'id="summary-h"', 'id="big-h"', 'Progress so far', 'id="cmp-h"', 'id="ch-h"', 'id="all-h"', 'href="/methodology/">read the method'];
+    const idx = marks.map((m) => html.indexOf(m));
+    expect(idx.every((i) => i > 0), JSON.stringify(idx)).toBe(true);
+    expect([...idx].sort((a, b) => a - b)).toEqual(idx);
+  });
+
+  it('header shows day N of M, reviewed date, photo with size and credit', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    expect(html).toContain('In office since January 1, 2026. Today is day 326 of 1,461 in this term. Checked through November 22, 2026.');
+    expect(html).toMatch(/<img src="\/img\/mamdani-inauguration\.jpg" width="960" height="1200" alt="Zohran Mamdani speaks/);
+    expect(html).toContain('Nrbelex, CC BY 4.0, via Wikimedia Commons');
+  });
+
+  it('summary: score 4.7 / 10 with a gauge and a link to how the score works', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    expect(html).toContain('<p class="nk-score__value">4.7<small>/ 10</small></p>');
+    expect(html).toContain('Promise score: 4.7 out of 10');
+    expect(html).toContain('83 promises. 4 done, 55 being worked on.');
+    expect(html).toContain('<a class="nk-link-more" href="/about-the-score/">How the score works</a>');
+  });
+
+  it('big promises use plain titles and "What this means for you" only where forYou exists', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    expect(html).toContain('>Freeze the rent on rent-stabilized apartments</a>');
+    expect(html).toContain('<dt>Official title</dt><dd>Freeze the rent for rent-stabilized tenants</dd>');
+    const withForYou = p.items.filter((i) => i.forYou).length;
+    const featured = p.featured.length;
+    expect((html.match(/What this means for you:/g) || []).length).toBe(withForYou + featured);
+  });
+
+  it('compare section: scores only holders with data, cites term dates, never invents numbers', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    expect(html).toContain('Compared with past mayors');
+    expect(html).toContain('Each score is from day 326 of that person’s term');
+    expect((html.match(new RegExp(NOT_GATHERED, 'g')) || []).length).toBe(2);
+    expect(html).toContain('Jan 1, 2022 – Dec 31, 2025');
+    expect(html).toContain('Jan 1, 2014 – Dec 31, 2021');
+    expect(html).toContain('href="https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City"');
+  });
+
+  it('official channels as a plain labelled list, with no Bluesky', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    expect(html).toContain('<ul class="nk-links"><li><span>Official website</span><a href="https://www.nyc.gov/mayors-office" rel="noopener">nyc.gov/mayors-office</a></li>');
+    for (const u of ['https://x.com/NYCMayor', 'https://www.instagram.com/nycmayor/', 'https://www.facebook.com/NYCMayor/', 'https://www.youtube.com/nycmayorsoffice', 'https://www.tiktok.com/@zohran_k_mamdani', 'https://www.youtube.com/@ZohranforNYC']) expect(html).toContain(`href="${u}"`);
+    expect(html).not.toMatch(/bsky|bluesky/i);
+  });
+
+  it('charts are inline SVG with titles and fallbacks, in wide and narrow variants, and say the history is thin', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    expect((html.match(/<div class="chart__narrow">/g) || []).length).toBe(3);
+    expect(html).toContain('The history here is thin.');
+    expect(html).toContain('<summary>Show the numbers</summary>');
+    for (const m of html.matchAll(/<svg[^>]*role="img"[^>]*>/g)) expect(m[0]).toMatch(/aria-labelledby="[^"]+"/);
+  });
+
+  it('share card meta tags use absolute URLs', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    expect(html).toContain('<meta property="og:image" content="https://promises.hatethespurs.com/og/zohran-mamdani.png">');
+    expect(html).toContain('<meta property="og:image:width" content="1200">');
+    expect(html).toContain('<meta property="og:image:height" content="630">');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(html).toContain('<meta name="twitter:image" content="https://promises.hatethespurs.com/og/zohran-mamdani.png">');
+  });
+});
+
+describe('/about-the-score/', () => {
+  it('explains the score in plain words with a worked example from the live numbers', async () => {
+    const res = await real.fetch(new Request('https://promises.example/about-the-score/'));
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('On November 22, 2026, Zohran Mamdani had 4 done, 55 being worked on, 2 stuck, 1 broken and 21 not started.');
+    expect(html).toContain('326 ÷ 1,461 = 0.223');
+    expect(html).toContain('Score: 10 × 31.5 ÷ 66.7 = 4.7 out of 10.');
+    expect(html).toContain('Not enough data yet');
+    const redirect = await real.fetch(new Request('https://promises.example/about-the-score'));
+    expect(redirect.status).toBe(301);
+  });
+});
+
+describe('headline()', () => {
+  it('prefers plainTitle, strips leading bill / order numbers, falls back to the summary', () => {
+    expect(headline({ title: 'Official', plainTitle: 'Plain' })).toBe('Plain');
+    expect(headline({ title: 'EO 13 citywide audit and agency protocol updates' })).toBe('Citywide audit and agency protocol updates');
+    expect(headline({ title: 'Int 0757-2026 — A Local Law about wages' })).toBe('A Local Law about wages');
+    expect(headline({ title: 'Executive Order No. 16', summary: 'Creates an office for tenants. More text.' })).toBe('Creates an office for tenants.');
+    expect(headline({ title: 'A 2% city income tax on earnings above $1 million' })).toBe('A 2% city income tax on earnings above $1 million');
   });
 });
 
@@ -165,8 +315,7 @@ describe('section counts and robots.txt', () => {
     expect(filtered).toMatch(/id="h-platform"[^>]*>.*?data-section-count>0 of \d+ items?</);
   });
 
-  it('public/robots.txt disallows /review only', async () => {
-    const { readFileSync } = await import('node:fs');
+  it('public/robots.txt disallows /review only', () => {
     const txt = readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8');
     expect(txt).toMatch(/^Disallow: \/review$/m);
     expect(txt.match(/^Disallow:/gm)).toHaveLength(1);

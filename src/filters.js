@@ -5,7 +5,7 @@ import { SECTIONS, STATUSES } from './lib.js';
 /** Lower-cased text a search query is matched against. */
 export function searchText(item, politician) {
   const topicLabels = item.topics.map((t) => politician.topics.find((x) => x.id === t)?.label || t);
-  return [item.title, item.summary, item.rationale, ...topicLabels, ...item.sources.map((s) => `${s.publisher} ${s.title}`)]
+  return [item.plainTitle || '', item.title, item.forYou || '', item.summary, item.rationale, ...topicLabels, ...item.sources.map((s) => `${s.publisher} ${s.title}`)]
     .join(' ')
     .toLowerCase()
     .replace(/\s+/g, ' ');

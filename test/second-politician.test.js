@@ -4,8 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildRegistry } from '../scripts/build-registry.mjs';
-import { DATA_DIR } from '../scripts/validate.mjs';
+import { DATA_DIR, validatePolitician } from '../scripts/validate.mjs';
 import { createApp } from '../src/app.js';
+import { NOT_GATHERED, NOT_SOURCED } from '../src/render.js';
 import { ROOT } from './helpers.js';
 
 describe('second politician by data only', () => {
@@ -13,24 +14,75 @@ describe('second politician by data only', () => {
     const outFile = join(ROOT, 'test', '.tmp', 'registry-with-dummy.js');
     const { ids } = buildRegistry({ dirs: [DATA_DIR, join(ROOT, 'test', 'fixtures', 'politicians')], outFile });
     expect(ids).toEqual(['zohran-mamdani', 'dummy-official']);
-    const { politicians } = await import(pathToFileURL(outFile).href);
-    const app = createApp(politicians);
+    const { politicians, seats } = await import(pathToFileURL(outFile).href);
+    const app = createApp(politicians, { seats });
 
     const index = await (await app.fetch(new Request('https://x.example/'))).text();
-    expect(index).toContain('<a href="/zohran-mamdani/">Zohran Mamdani</a>');
-    expect(index).toContain('<a href="/dummy-official/">Dummy Official (test fixture)</a>');
+    expect(index).toContain('<a class="person__link" href="/zohran-mamdani/">Zohran Mamdani</a>');
+    expect(index).toContain('<a class="person__link" href="/dummy-official/">Dummy Official (test fixture)</a>');
 
     const res = await app.fetch(new Request('https://x.example/dummy-official/'));
     expect(res.status).toBe(200);
     const html = await res.text();
     for (const id of ['plant-trees', 'fill-potholes', 'first-tree-planted']) expect(html).toContain(`id="${id}"`);
-    expect(html).toContain('Status: </span>In progress<');
+    expect(html).toContain('Status: </span>Working on it<');
     expect(html).toContain('Status: </span>Not started<');
-    expect(html).toContain('<span class="label">Promises in office:</span> <a href="#fill-potholes">');
+    expect(html).toContain('<dt>Promises in office</dt><dd><a href="#fill-potholes">');
     expect(html).toContain('<option value="roads">Roads</option>');
+    // 2 promise-type items reviewed < 5: no number
+    expect(html).toContain('<p class="nk-score__none">Not enough data yet</p>');
+    // no seat, no channels, no photo: those sections are simply absent
+    expect(html).not.toContain('id="cmp-h"');
+    expect(html).not.toContain('id="ch-h"');
+    expect(html).not.toContain('class="hero__photo"');
 
     const filtered = await (await app.fetch(new Request('https://x.example/dummy-official/?topic=roads'))).text();
     expect(filtered).toContain('Showing 1 of 3 items.');
+  });
+
+  it('a minimal member with no items, photo or channels gets the "not sourced yet" state, no score, no charts', async () => {
+    const member = {
+      id: 'minimal-member',
+      name: 'Minimal Member',
+      office: 'Member of the City Council',
+      chamber: 'City Council',
+      district: 'District 99',
+      state: 'New York',
+      jurisdiction: 'New York City',
+      termStart: '2026-01-01',
+      termEnd: '2029-12-31',
+      termStartSource: 'https://example.org/oath',
+      reviewedThrough: '2026-11-22',
+      topics: [{ id: 'general', label: 'General', keywords: ['city'] }],
+      sourceAdapters: [],
+      items: [],
+    };
+    expect(validatePolitician(member, 'minimal-member.json')).toEqual([]);
+    const seat = { id: 'council-99', name: 'Council District 99', holders: [
+      { name: 'Minimal Member', politicianId: 'minimal-member', termStart: '2026-01-01', termEnd: '2029-12-31', termSource: 'https://example.org/terms' },
+      { name: 'Earlier Member', termStart: '2022-01-01', termEnd: '2025-12-31', termSource: 'https://example.org/terms' },
+    ] };
+    const app = createApp([member], { seats: [seat] });
+    const html = await (await app.fetch(new Request('https://x.example/minimal-member/'))).text();
+    expect(html).toContain('<h1 class="display">Minimal Member</h1>');
+    expect(html).toContain('Member of the City Council, District 99, New York');
+    expect(html).toContain(NOT_SOURCED);
+    expect(html).not.toContain('Promise score');
+    expect(html).not.toContain('role="img"');
+    expect(html).not.toContain('data-filter-form');
+    expect(html).not.toContain('<img');
+    expect(html).not.toContain('nk-links');
+    expect(html).toContain('Day 326 of 1,461'.replace('Day', 'day'));
+    expect(html).toMatch(/<footer class="nk-footer">[\s\S]*Made by Nishant\./);
+
+    // same seat, with a seat record: compare section shows both without numbers
+    const withSeat = await (await createApp([{ ...member, seat: 'council-99' }], { seats: [seat] }).fetch(new Request('https://x.example/minimal-member/'))).text();
+    expect(withSeat).toContain('Compared with earlier holders of this office');
+    expect((withSeat.match(new RegExp(NOT_GATHERED, 'g')) || []).length).toBe(2);
+
+    const index = await (await app.fetch(new Request('https://x.example/'))).text();
+    expect(index).toContain('Promises not sourced yet');
+    expect(index).toContain('thumb--none');
   });
 
   it('the shipped registry does not include the fixture', async () => {

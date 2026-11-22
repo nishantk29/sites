@@ -6,9 +6,11 @@
 //   state:<politicianId>:<adapterKey>  { since, lastRunAt }  one write per adapter per run
 //   cand:<politicianId>:<sha16(url)>    candidate record      one write per NEW candidate, capped
 //   run:<politicianId>:last             run log               one write per politician per run
+//   plus the link check (src/linkcheck.js): at most 12 dead-link entries + 2 writes per run
 import { adapters as defaultAdapters } from './adapters/index.js';
 import { compilePolitician, matchDocument, suggestSection } from './matcher.js';
 import { isoDay, sha256Hex } from './lib.js';
+import { runLinkCheck } from './linkcheck.js';
 
 export const MAX_CANDIDATE_WRITES_PER_RUN = 200;
 const DAY = 86400000;
@@ -16,7 +18,7 @@ const DAY = 86400000;
 export const adapterKey = (config, i) => config.id || `${config.type}-${i}`;
 export const candidateKey = async (politicianId, url) => `cand:${politicianId}:${(await sha256Hex(url)).slice(0, 16)}`;
 
-export async function runJob({ env, politicians, fetch = globalThis.fetch, now = new Date(), adapters = defaultAdapters, maxWrites = MAX_CANDIDATE_WRITES_PER_RUN }) {
+export async function runJob({ env, politicians, fetch = globalThis.fetch, now = new Date(), adapters = defaultAdapters, maxWrites = MAX_CANDIDATE_WRITES_PER_RUN, linkCheck: linkCheckOptions = {} }) {
   const kv = env.QUEUE;
   if (!kv) throw new Error('QUEUE KV binding missing');
   const startedAt = now.toISOString();
@@ -101,5 +103,15 @@ export async function runJob({ env, politicians, fetch = globalThis.fetch, now =
     await kv.put(`run:${politician.id}:last`, JSON.stringify(run));
     runs.push(run);
   }
-  return { startedAt, runs };
+
+  // Weekly link check: a small rotating slice; only ever adds review entries.
+  let linkCheck = null;
+  if (linkCheckOptions !== false) {
+    try {
+      linkCheck = await runLinkCheck({ env, politicians, fetch, now, ...(linkCheckOptions || {}) });
+    } catch (e) {
+      linkCheck = { error: String(e?.message || e).slice(0, 300) };
+    }
+  }
+  return { startedAt, runs, linkCheck };
 }

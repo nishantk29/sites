@@ -32,7 +32,7 @@ const sections = ['platform', 'promise', 'action'];
 const statuses = ['kept', 'in_progress', 'stalled', 'broken', 'not_started'];
 const topics = data.topics.map((t) => t.id);
 
-const visibleRowIds = (page) => page.$$eval('[data-item]', (rows) => rows.filter((r) => !r.hidden).map((r) => r.id));
+const visibleRowIds = (page) => page.$$eval('[data-item]', (rows) => rows.filter((r) => !r.hidden && r.offsetParent !== null).map((r) => r.id));
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] });
 try {
@@ -46,15 +46,21 @@ try {
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
       page.on('pageerror', (e) => errors.push(String(e)));
 
-      for (const path of ['/', '/zohran-mamdani/', '/methodology/']) {
-        await check(`${path} 200, no console errors, no horizontal overflow`, async () => {
+      for (const path of ['/', '/zohran-mamdani/', '/methodology/', '/about-the-score/', '/?zip=11372', '/?q=mamdani']) {
+        await check(`${path} 200, no console errors, no horizontal overflow, images sized`, async () => {
           errors.length = 0;
           const res = await page.goto(BASE + path, { waitUntil: 'networkidle' });
           assert(res.status() === 200, `status ${res.status()}`);
           assert(errors.length === 0, `console errors: ${errors.join(' | ')}`);
-          const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+          const { sw, cw, unsized } = await page.evaluate(() => ({
+            sw: document.documentElement.scrollWidth,
+            cw: document.documentElement.clientWidth,
+            unsized: [...document.images].filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).map((i) => i.src),
+          }));
           assert(sw <= cw, `horizontal overflow ${sw} > ${cw}`);
-          await page.screenshot({ path: join(SHOTS, `${tag}${path === '/' ? '-index' : path.replace(/\//g, '-').replace(/-$/, '')}.png`), fullPage: true });
+          assert(unsized.length === 0, `images without width/height: ${unsized}`);
+          const name = path === '/' ? 'index' : path.startsWith('/?') ? `index-${path.slice(2).replace(/[^a-z0-9]+/gi, '-')}` : path.replace(/\//g, '-').replace(/^-|-$/g, '');
+          await page.screenshot({ path: join(SHOTS, `${tag}-${name}.png`), fullPage: true });
         });
       }
 
@@ -66,21 +72,21 @@ try {
         assert(dark === (colorScheme === 'dark'), `background ${bg} for ${colorScheme}`);
       });
 
-      await check('fonts load (Newsreader + Public Sans)', async () => {
-        const ok = await page.evaluate(async () => { await document.fonts.ready; return [document.fonts.check('500 20px Newsreader'), document.fonts.check('400 16px "Public Sans"')]; });
-        assert(ok.every(Boolean), `fonts.check ${ok}`);
+      await check('Inter loads from the design system', async () => {
+        const ok = await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('500 20px Inter'); });
+        assert(ok, 'fonts.check Inter');
       });
 
-      await check('header fits on one line, toggle visible', async () => {
+      await check('glass nav fits on one line, toggle visible, 44px target', async () => {
         await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
         const m = await page.evaluate(() => {
-          const head = document.querySelector('.site-head').getBoundingClientRect();
+          const head = document.querySelector('.nk-nav').getBoundingClientRect();
           const t = document.querySelector('[data-theme-toggle]').getBoundingClientRect();
-          const n = document.querySelector('.site-name a').getBoundingClientRect();
-          return { head: head.height, tTop: t.top, tRight: t.right, nTop: n.top, w: document.documentElement.clientWidth, th: t.height, tw: t.width };
+          const n = document.querySelector('.nk-nav__brand').getBoundingClientRect();
+          return { head: head.height, tTop: t.top, tRight: t.right, nTop: n.top, nH: n.height, tH: t.height, w: document.documentElement.clientWidth, th: t.height, tw: t.width };
         });
-        assert(m.head <= 64, `header wraps: height ${m.head}`);
-        assert(Math.abs(m.tTop - m.nTop) < 16, `toggle on a different line: ${m.tTop} vs ${m.nTop}`);
+        assert(m.head <= 64, `nav wraps: height ${m.head}`);
+        assert(Math.abs((m.tTop + m.tH / 2) - (m.nTop + m.nH / 2)) < 16, `toggle on a different line: ${m.tTop} vs ${m.nTop}`);
         assert(m.tRight <= m.w, `toggle clipped: right ${m.tRight} > ${m.w}`);
         assert(m.th >= 44 && m.tw >= 44, `toggle target ${m.tw}x${m.th}`);
       });
@@ -94,28 +100,44 @@ try {
         }
       });
 
-      if (viewport.width < 960) {
-        await check('phone: filters disclosure sits near the top, before the tally and items', async () => {
-          await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
-          const m = await page.evaluate(() => ({
-            sum: document.querySelector('[data-filters] > summary').getBoundingClientRect().top,
-            tally: document.querySelector('.tally').getBoundingClientRect().top,
-            first: document.querySelector('[data-item]').getBoundingClientRect().top,
-            vh: innerHeight,
-          }));
-          assert(m.sum < m.vh, `filters summary below the first screen (${m.sum} vs ${m.vh})`);
-          assert(m.sum < m.tally && m.sum < m.first, `filters not before tally/items ${JSON.stringify(m)}`);
-        });
-      }
+      await check('page order and plain labels: summary, big promises, charts, compare, channels, list', async () => {
+        await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
+        const tops = await page.evaluate(() => ['#summary-h', '#big-h', '.chart', '#cmp-h', '#ch-h', '#all-h'].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY));
+        for (let i = 1; i < tops.length; i++) assert(tops[i] > tops[i - 1], `order ${tops}`);
+        const labels = await page.$$eval('#f-status option', (o) => o.map((x) => x.textContent));
+        assert(JSON.stringify(labels) === JSON.stringify(['Any status', 'Done', 'Working on it', 'Stuck', 'Broken', 'Not started']), `labels ${labels}`);
+        const score = (await page.textContent('.nk-score__value')).replace(/\s+/g, ' ').trim();
+        assert(score === '4.7/ 10' || score === '4.7 / 10', `score "${score}"`);
+        // exactly one chart variant is visible per chart
+        const vis = await page.$$eval('.chart', (cs) => cs.map((c) => [...c.children].filter((x) => getComputedStyle(x).display !== 'none').length));
+        assert(vis.every((n) => n === 1), `chart variants visible ${vis}`);
+      });
+
+      await check('/about-the-score/ shows the worked example', async () => {
+        await page.goto(`${BASE}/about-the-score/`, { waitUntil: 'networkidle' });
+        const t = await page.textContent('main');
+        assert(t.includes('= 4.7 out of 10'), 'worked example');
+      });
+
+      await check('home: name search narrows the list as you type, ZIP lookup works, borough links go to the mayor', async () => {
+        await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+        await page.fill('#name-q', 'zzzz');
+        assert(await page.locator('[data-people-none]').isVisible(), 'no-match message');
+        await page.fill('#name-q', 'mamd');
+        assert(await page.locator('[data-person]').first().isVisible(), 'person row visible');
+        await page.fill('#zip', '11372');
+        await Promise.all([page.waitForNavigation(), page.press('#zip', 'Enter')]);
+        assert((await page.textContent('#find')).includes('11372 is in New York City'), 'zip result');
+        await page.fill('#zip', '90210');
+        await Promise.all([page.waitForNavigation(), page.press('#zip', 'Enter')]);
+        assert((await page.textContent('#find')).includes('We only cover New York City so far.'), 'outside zip');
+        const hrefs = await page.$$eval('.map a', (as) => as.map((a) => [a.getAttribute('href'), a.getAttribute('aria-label')]));
+        assert(hrefs.length === 5 && hrefs.every(([h, l]) => h === '/zohran-mamdani/' && l), `map links ${JSON.stringify(hrefs)}`);
+      });
 
       await check('filters: search, topic, status, section are data-driven and update rows, count and URL', async () => {
         await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
         const total = items.length;
-        const details = page.locator('[data-filters]');
-        const isOpen = await details.evaluate((d) => d.open);
-        if (viewport.width < 960) assert(!isOpen, 'filters should start collapsed on phones');
-        else assert(isOpen, 'filters should be open on wide screens');
-        if (!isOpen) await page.click('[data-filters] > summary');
         assert((await visibleRowIds(page)).length === total, `all ${total} rows visible initially`);
         const countText = async () => (await page.textContent('[data-result-count]')).trim();
         const pick = (values, test) => values.map((x) => [x, items.filter((i) => test(i, x)).length]).filter(([, n]) => n > 0 && n < total).sort((x, y) => y[1] - x[1])[0];
@@ -198,29 +220,44 @@ try {
         }
       });
 
-      await check('keyboard: skip link and controls show a visible focus ring', async () => {
+      await check('keyboard: skip link first, filter controls and disclosures show a visible focus ring, 44px targets', async () => {
         await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
         await page.keyboard.press('Tab');
         const first = await page.evaluate(() => ({ cls: document.activeElement.className, top: document.activeElement.getBoundingClientRect().top }));
-        assert(first.cls === 'skip-link' && first.top >= 0, `first tab stop ${JSON.stringify(first)}`);
+        assert(first.cls === 'skip' && first.top >= 0, `first tab stop ${JSON.stringify(first)}`);
+        const ring = () => page.evaluate(() => {
+          const el = document.activeElement;
+          const cs = getComputedStyle(el);
+          const r = el.getBoundingClientRect();
+          return { tag: el.tagName, id: el.id, outline: cs.outlineStyle, ow: parseFloat(cs.outlineWidth), h: r.height, w: r.width };
+        });
+        await page.focus('#f-q');
+        await page.keyboard.press('Shift+Tab');
         const seen = new Set();
-        for (let i = 0; i < 40; i++) {
+        for (let i = 0; i < 6; i++) {
           await page.keyboard.press('Tab');
-          const info = await page.evaluate(() => {
-            const el = document.activeElement;
-            const cs = getComputedStyle(el);
-            const r = el.getBoundingClientRect();
-            return { tag: el.tagName, id: el.id, cls: el.className, outline: cs.outlineStyle, ow: parseFloat(cs.outlineWidth), h: r.height, w: r.width };
-          });
+          const info = await ring();
           if (['INPUT', 'SELECT', 'BUTTON', 'SUMMARY'].includes(info.tag)) {
             assert(info.outline !== 'none' && info.ow >= 2, `no focus ring on ${info.tag}#${info.id}`);
             assert(info.h >= 44 && info.w >= 44, `target too small ${info.tag}#${info.id} ${info.w}x${info.h}`);
             seen.add(info.tag);
           }
-          if (info.id === 'f-section') break;
-          if (info.tag === 'SUMMARY' && !(await page.evaluate(() => document.querySelector('[data-filters]').open))) await page.keyboard.press('Enter');
         }
         assert(seen.has('INPUT') && seen.has('SELECT') && seen.has('BUTTON'), `focused controls: ${[...seen]}`);
+        await page.focus('#all .nk-more > summary');
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        const s = await ring();
+        assert(s.tag === 'SUMMARY' && s.outline !== 'none' && s.ow >= 2 && s.h >= 44, `summary focus ${JSON.stringify(s)}`);
+      });
+
+      await check('reduced motion is honoured', async () => {
+        const ctx2 = await browser.newContext({ viewport, colorScheme, reducedMotion: 'reduce' });
+        const p2 = await ctx2.newPage();
+        await p2.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+        const d = await p2.evaluate(() => getComputedStyle(document.querySelector('.map path')).transitionDuration);
+        await ctx2.close();
+        assert(parseFloat(d) <= 0.001, `transition ${d}`);
       });
 
       await check('theme toggle switches and persists without flash', async () => {
