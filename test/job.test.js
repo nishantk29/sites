@@ -3,8 +3,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runJob, candidateKey } from '../src/job.js';
 import { createApp } from '../src/app.js';
-import { politicians } from '../src/generated/registry.js';
-import { FakeKV, ROOT, nycgovFetch } from './helpers.js';
+import { FakeKV, ROOT, nycgovFetch, seedPoliticians } from './helpers.js';
+
+// Exact candidate assertions run against the frozen seed file, not the growing real data.
+const politicians = seedPoliticians();
 
 const NOW = new Date('2026-11-23T13:00:00Z');
 const dataFile = join(ROOT, 'data', 'politicians', 'zohran-mamdani.json');

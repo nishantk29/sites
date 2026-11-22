@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { compilePolitician, matchDocument, stem, suggestSection, tokenize } from '../src/matcher.js';
-import { politicians } from '../src/generated/registry.js';
+import { seedPoliticians } from './helpers.js';
+
+// Exact-match assertions run against the frozen seed file, not the growing real data.
+const politicians = seedPoliticians();
 
 const mamdani = politicians.find((p) => p.id === 'zohran-mamdani');
 const compiled = compilePolitician(mamdani);

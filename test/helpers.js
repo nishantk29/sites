@@ -6,6 +6,13 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const fixture = (name) => readFileSync(join(ROOT, 'test', 'fixtures', name), 'utf8');
 export const fixtureJson = (name) => JSON.parse(fixture(name));
 
+/**
+ * Frozen copy of the original three-item Mamdani file. The render, matcher and
+ * job tests assert exact rows against it, so they stay stable while the real
+ * data file in data/politicians/ grows.
+ */
+export const seedPoliticians = () => [fixtureJson('seed/zohran-mamdani.json')];
+
 /** In-memory stand-in for a Workers KV namespace, recording every write. */
 export class FakeKV {
   constructor() {

@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
-import { politicians } from '../src/generated/registry.js';
+import { politicians as realPoliticians } from '../src/generated/registry.js';
+import { seedPoliticians } from './helpers.js';
 
+// Exact-row assertions run against the frozen seed file, not the growing real data.
+const politicians = seedPoliticians();
 const app = createApp(politicians);
 const get = (path, env = {}) => app.fetch(new Request(`https://promises.example${path}`), env);
 
@@ -125,5 +128,18 @@ describe('server-side filters (no JS)', () => {
     const html = await (await get('/zohran-mamdani/?q=%3Cscript%3E')).text();
     expect(html).not.toContain('<script>');
     expect(html).toContain('value="&lt;script&gt;"');
+  });
+});
+
+describe('real data file', () => {
+  it('renders every item of the shipped registry', async () => {
+    const real = createApp(realPoliticians);
+    for (const p of realPoliticians) {
+      const res = await real.fetch(new Request(`https://promises.example/${p.id}/`));
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      expect(visibleRows(html).length).toBe(p.items.length);
+      expect(html).toContain(`Showing all ${p.items.length} items.`);
+    }
   });
 });
