@@ -404,17 +404,28 @@
 
   // ---- Play tooltip: the shared #tip says what aria-label says, on mouse hover (fine pointers) and keyboard focus ----
   // Touch never shows it, a press hides it at once (nothing waits on it), Escape hides it before it closes the sheet.
+  // The tip repeats Play's aria-label, so it stays aria-hidden (no aria-describedby): screen readers hear the name once.
+  // Mouse hover waits 400ms (fine pointers only); keyboard focus shows it at once. It is kept inside the window and
+  // flips below Play when there is no room above.
   const hoverOK = matchMedia('(hover:hover) and (pointer:fine)');
+  const HOVER_DELAY = 400, EDGE = 8, GAP = 12;
+  let tipTimer = 0;
   const showTip = () => {
+    clearTimeout(tipTimer);
     if (!isOpen || closing || leaving) return;
     const r = go.getBoundingClientRect();
-    tip.style.setProperty('--x', (r.left + r.width / 2).toFixed(1) + 'px');
-    tip.style.setProperty('--y', r.top.toFixed(1) + 'px');
+    const w = tip.offsetWidth, h = tip.offsetHeight, vw = innerWidth, vh = innerHeight;
+    const x = Math.min(Math.max(r.left + r.width / 2, EDGE + w / 2), vw - EDGE - w / 2);
+    const below = r.top - GAP - h < EDGE && r.bottom + GAP + h <= vh - EDGE;
+    tip.classList.toggle('below', below);
+    tip.style.setProperty('--x', x.toFixed(1) + 'px');
+    tip.style.setProperty('--y', (below ? r.bottom : r.top).toFixed(1) + 'px');
     tip.classList.add('on');
   };
-  const hideTip = () => tip.classList.remove('on');
-  go.setAttribute('aria-describedby', 'tip');
-  go.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && hoverOK.matches) showTip(); });
+  const hideTip = () => { clearTimeout(tipTimer); tip.classList.remove('on'); };
+  go.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse' && hoverOK.matches) { clearTimeout(tipTimer); tipTimer = setTimeout(showTip, HOVER_DELAY); }
+  });
   go.addEventListener('pointerleave', () => { if (!go.matches(':focus-visible')) hideTip(); });
   go.addEventListener('focus', () => { if (go.matches(':focus-visible')) showTip(); });
   ['blur', 'pointerdown', 'click'].forEach((t) => go.addEventListener(t, hideTip));

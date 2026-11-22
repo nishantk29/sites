@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, rd } from './lib.mjs';
 import src from '../src/worker.js';
-import { workerCode, deployFunction, wranglerConfig, workersDevConfig, listFiles } from '../scripts/embed.mjs';
+import { workerCode, deployFunction, wranglerConfig, workersDevConfig, listFiles, SECURITY_HEADERS } from '../scripts/embed.mjs';
 
 const embedded = (await import('data:text/javascript;base64,' + Buffer.from(workerCode(path.join(ROOT, 'public'))).toString('base64'))).default;
 const pub = (p) => fs.readFileSync(path.join(ROOT, 'public', p));
@@ -83,6 +83,61 @@ test('embedded worker: found files keep the old headers (html/sw/manifest no-cac
   assert.equal((await h('/styles.css')).get('content-type'), 'text/css; charset=utf-8');
   assert.equal((await h('/fonts/rubik-var.woff2')).get('content-type'), 'font/woff2');
   assert.equal((await h('/styles.css')).get('x-content-type-options'), 'nosniff');
+  // fonts and icons are not content-versioned names, so they are never long-cached or immutable
+  for (const p of ['/fonts/rubik-var.woff2', '/icons/icon-512.png']) assert.equal((await h(p)).get('cache-control'), 'public, max-age=300', p);
+});
+const SEC = {
+  'strict-transport-security': 'max-age=31536000',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'content-security-policy': "frame-ancestors 'none'",
+};
+test('both builds send the same security headers', () => assert.deepEqual(SECURITY_HEADERS, SEC));
+for (const [name, run] of Object.entries(call)) {
+  test(`${name}: pages, files, the 404 page and the error page carry the security headers`, async () => {
+    const res = [];
+    for (const p of ['/', '/index.html', '/styles.css', '/fonts/rubik-var.woff2', '/icons/icon-512.png', '/sw.js', '/nope']) res.push([p, await run(req('https://gamenight.hatethespurs.com' + p))]);
+    for (const [p, r] of res) for (const [k, v] of Object.entries(SEC)) assert.equal(r.headers.get(k), v, `${p} ${k}`);
+  });
+}
+test('src/worker.js: the error page carries the security headers too', async () => {
+  const res = await src.fetch(req('https://gamenight.hatethespurs.com/'), { ASSETS: { fetch: async (r) => { if (new URL(r.url).pathname === '/error.html') return new Response(pub('error.html')); throw new Error('boom'); } } });
+  assert.equal(res.status, 500);
+  for (const [k, v] of Object.entries(SEC)) assert.equal(res.headers.get(k), v, k);
+});
+test('src/worker.js: a 304 from the assets binding passes through with its ETag', async () => {
+  const res = await src.fetch(req('https://gamenight.hatethespurs.com/styles.css'), { ASSETS: assets({ fetch: async () => new Response(null, { status: 304, headers: { etag: '"x"' } }) }) });
+  assert.equal(res.status, 304);
+  assert.equal(res.headers.get('etag'), '"x"');
+});
+test('embedded worker: found files carry a content-hash ETag; If-None-Match answers 304 with no body', async () => {
+  const get = (p, h) => embedded.fetch(req('https://gamenight.hatethespurs.com' + p, { headers: h }));
+  const tags = new Set();
+  for (const p of ['/', '/styles.css', '/fonts/rubik-var.woff2', '/icons/icon-512.png', '/sw.js']) {
+    const a = await get(p);
+    const tag = a.headers.get('etag');
+    assert.match(tag, /^"[0-9a-f]{16}"$/, p);
+    tags.add(tag);
+    assert.equal((await get(p)).headers.get('etag'), tag, p + ' stable');
+    for (const inm of [tag, 'W/' + tag, '"zzz", ' + tag, '*']) {
+      const b = await get(p, { 'if-none-match': inm });
+      assert.equal(b.status, 304, `${p} ${inm}`);
+      assert.equal(b.headers.get('etag'), tag);
+      assert.equal(b.headers.get('cache-control'), a.headers.get('cache-control'), p + ' same cache-control on 304');
+      assert.equal(b.headers.get('x-content-type-options'), 'nosniff');
+      assert.equal((await b.arrayBuffer()).byteLength, 0);
+    }
+    const c = await get(p, { 'if-none-match': '"0000000000000000"' });
+    assert.equal(c.status, 200, p + ' stale tag gets the file');
+    assert.ok(Buffer.from(await c.arrayBuffer()).equals(pub(p === '/' ? 'index.html' : p.slice(1))), p);
+  }
+  assert.equal(tags.size, 5, 'every file has its own tag');
+  assert.equal((await get('/index.html')).headers.get('etag'), (await get('/')).headers.get('etag'), '/ and /index.html are one file');
+});
+test('embedded worker: the 404 page never answers 304 and carries no ETag', async () => {
+  const res = await embedded.fetch(req('https://gamenight.hatethespurs.com/nope', { headers: { 'if-none-match': '*' } }));
+  assert.equal(res.status, 404);
+  assert.equal(res.headers.get('etag'), null);
 });
 test('embedded worker carries every file of public/ byte for byte, including family.css and both error pages', async () => {
   const files = listFiles(path.join(ROOT, 'public'));

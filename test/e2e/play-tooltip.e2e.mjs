@@ -32,13 +32,15 @@ try {
     const st = await pg.evaluate(() => {
       const go = document.getElementById('go'), t = document.getElementById('tip');
       return { focused: document.activeElement === go, fv: go.matches(':focus-visible'), label: go.getAttribute('aria-label'),
-        desc: go.getAttribute('aria-describedby'), text: t.textContent, role: t.getAttribute('role'),
+        desc: go.getAttribute('aria-describedby'), hidden: t.getAttribute('aria-hidden'), text: t.textContent, role: t.getAttribute('role'),
         tips: document.querySelectorAll('[role=tooltip]').length, inSheet: !!t.closest('#sheet') };
     });
     L.check(`${id}: Tab reaches Play with a visible focus ring`, st.focused && st.fv, JSON.stringify(st));
     L.check(`${id}: keyboard focus shows the tooltip`, await tipOn());
     L.check(`${id}: the tooltip says what aria-label says ("${st.label}")`, /^Play \S/.test(st.label) && st.text === st.label, st.text);
-    L.check(`${id}: one shared role=tooltip outside the sheet, wired by aria-describedby`, st.role === 'tooltip' && st.tips === 1 && !st.inSheet && st.desc === 'tip', JSON.stringify(st));
+    L.check(`${id}: one shared role=tooltip outside the sheet, aria-hidden (it repeats the name, so no aria-describedby)`, st.role === 'tooltip' && st.tips === 1 && !st.inSheet && st.desc === null && st.hidden === 'true', JSON.stringify(st));
+    const shape = await tip.evaluate((el) => { const cs = getComputedStyle(el); return [cs.borderTopLeftRadius, cs.paddingTop, cs.paddingLeft, cs.fontWeight].join(' '); });
+    L.check(`${id}: family tooltip shape (8px corners, 6px 10px padding, weight 600)`, shape === '8px 6px 10px 600', shape);
     const tb = await tip.boundingBox(), gb = await pg.locator('#go').boundingBox();
     L.check(`${id}: the tooltip sits above Play, inside the window`, tb && gb && tb.y + tb.height <= gb.y && tb.x >= 0 && tb.x + tb.width <= p.page.viewportSize().width, JSON.stringify({ tb, gb }));
     L.check(`${id}: Play is at least 44x44`, gb.width >= 44 && gb.height >= 44, JSON.stringify(gb));
@@ -60,10 +62,21 @@ try {
     if (device === 'd1280') {
       await pg.locator('#grab').focus();
       await pg.locator('#go').hover();
+      await pg.waitForTimeout(150);
+      L.check(`${id}: mouse hover waits before showing the tooltip (400ms)`, !(await tipOn()));
+      await pg.waitForTimeout(400);
       L.check(`${id}: mouse hover shows the tooltip on a fine pointer`, await tipOn());
       if (motion === 'no-preference') L.check(`${id}: hover lifts Play (transform only)`, await pg.locator('#go').evaluate((el) => getComputedStyle(el).transform !== 'none'));
       await pg.mouse.move(5, 5);
       L.check(`${id}: moving the mouse away hides it`, !(await tipOn()));
+      // no room above Play (moved to the top-left corner for this check): the tip flips below and stays inside the window
+      await pg.evaluate(() => { const g = document.getElementById('go'), r = g.getBoundingClientRect(); g.style.translate = `${-r.left - r.width / 2}px ${4 - r.top}px`; });
+      await pg.locator('#grab').focus();
+      await pg.keyboard.press('Tab');
+      const fb = await tip.boundingBox(), fg = await pg.locator('#go').boundingBox();
+      L.check(`${id}: with no room above, the tooltip flips below Play and is clamped to the window`, await tipOn() && fb.y >= fg.y + fg.height && fb.x >= 0 && fb.x + fb.width <= p.page.viewportSize().width, JSON.stringify({ fb, fg }));
+      await pg.keyboard.press('Escape');
+      await pg.evaluate(() => { document.getElementById('go').style.translate = ''; });
       await pg.keyboard.press('Escape');
       L.check(`${id}: with no tooltip up, Escape still closes the sheet`, await pg.locator('#sheet').waitFor({ state: 'hidden', ...T }).then(() => true, () => false));
     } else {
