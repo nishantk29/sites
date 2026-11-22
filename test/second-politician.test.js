@@ -18,8 +18,8 @@ describe('second politician by data only', () => {
     const app = createApp(politicians, { seats });
 
     const index = await (await app.fetch(new Request('https://x.example/'))).text();
-    expect(index).toContain('<a class="person__link" href="/zohran-mamdani/">Zohran Mamdani</a>');
-    expect(index).toContain('<a class="person__link" href="/dummy-official/">Dummy Official (test fixture)</a>');
+    expect(index).toMatch(/<a class="nk-official official official--scored" href="\/zohran-mamdani\/">[\s\S]*?<span class="nk-official__name">Zohran Mamdani<\/span>/);
+    expect(index).toMatch(/<a class="nk-official official" href="\/dummy-official\/">[\s\S]*?<span class="nk-official__name">Dummy Official \(test fixture\)<\/span>/);
 
     const res = await app.fetch(new Request('https://x.example/dummy-official/'));
     expect(res.status).toBe(200);
@@ -81,8 +81,8 @@ describe('second politician by data only', () => {
     expect((withSeat.match(new RegExp(NOT_GATHERED, 'g')) || []).length).toBe(2);
 
     const index = await (await app.fetch(new Request('https://x.example/'))).text();
-    expect(index).toContain('Promises not sourced yet');
-    expect(index).toContain('thumb--none');
+    expect(index).toContain('Not scored yet');
+    expect(index).toContain('<span class="nk-official__initials" aria-hidden="true">MM</span>');
   });
 
   it('the shipped registry does not include the fixture', async () => {

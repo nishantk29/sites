@@ -4,15 +4,16 @@ import { createApp } from '../src/app.js';
 import { NOT_GATHERED, headline, votesDetails, billsDetails, officeLine } from '../src/render.js';
 import { politicians as realPoliticians, seats } from '../src/generated/registry.js';
 import { seedPoliticians } from './helpers.js';
+import { promiseScore, STATUS_LABEL } from '../src/score.js';
+import { mergePeople } from '../src/member-page.js';
 
-const boroughs = JSON.parse(readFileSync(new URL('../data/geo/nyc-boroughs.json', import.meta.url), 'utf8'));
 const zips = JSON.parse(readFileSync(new URL('../data/geo/nyc-zips.json', import.meta.url), 'utf8'));
 
 // Exact-row assertions run against the frozen seed file, not the growing real data.
 const politicians = seedPoliticians();
-const app = createApp(politicians, { zips, boroughs });
+const app = createApp(politicians, { zips });
 const get = (path, env = {}) => app.fetch(new Request(`https://promises.example${path}`), env);
-const real = createApp(realPoliticians, { seats, zips, boroughs });
+const real = createApp(realPoliticians, { seats, zips });
 const getReal = async (path) => (await real.fetch(new Request(`https://promises.example${path}`))).text();
 
 /** ids of rows that are rendered visible (no hidden attribute). */
@@ -55,24 +56,52 @@ describe('layout', () => {
 });
 
 describe('home page', () => {
-  it('/ has the headline, a GET name search, ZIP and address fields, the borough map and the people list', async () => {
+  const NOT_BUILT = /not built|isn['’]t built|aren['’]t built/i;
+
+  it('/ has the hero (accent line, name search, ZIP lookup), the scorecard, the people grid and how it works', async () => {
     const res = await get('/');
     expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain('What did they promise? What got done?');
-    expect(html).toMatch(/<form class="name-search" role="search" method="get" action="\/"/);
-    expect(html).toContain('name="q"');
-    expect(html).toMatch(/<label for="zip">ZIP code<\/label><input id="zip" name="zip"/);
-    expect(html).toContain('Address lookup isn’t built yet');
-    expect(html).toContain('<a class="person__link" href="/zohran-mamdani/">Zohran Mamdani</a>');
+    expect(html).toMatch(/<h1 class="display">What did they promise\? <span class="hero__accent">What got done\?<\/span><\/h1>/);
+    expect(html).toMatch(/<form class="hero__search" role="search" method="get" action="\/#people"/);
+    expect(html).toMatch(/<label for="zip">Or your NYC ZIP code<\/label><input id="zip" name="zip"/);
+    expect(html).toContain('The first full scorecard');
+    expect(html).toContain('People we track');
+    expect(html).toContain('How it works');
+    expect(html).toContain('href="/zohran-mamdani/"');
     expect(html).not.toContain('noindex');
   });
 
-  it('borough map: five boroughs, each a link to the mayor with an aria-label', async () => {
+  it('has no borough map, no street-address field, no disabled fields and no "not built" copy', async () => {
+    for (const path of ['/', '/?zip=11372', '/?zip=11201', '/?zip=90210', '/?q=mamdani', '/?address=1+Centre+St']) {
+      const html = await getReal(path);
+      expect(html, path).not.toMatch(NOT_BUILT);
+      expect(html, path).not.toMatch(/name="address"|Street address|class="map"/);
+      expect(html, path).not.toMatch(/<(input|select|textarea|button)[^>]*\sdisabled/);
+    }
+  });
+
+  it('hero uses the inauguration photo with the exact Wikimedia credit link', async () => {
     const html = await getReal('/');
-    const links = [...html.matchAll(/<a href="\/zohran-mamdani\/" aria-label="([^"]+)"><path/g)].map((m) => m[1]);
-    expect(links).toHaveLength(5);
-    for (const b of ['Manhattan', 'Brooklyn', 'Queens', 'The Bronx|Bronx', 'Staten Island']) expect(links.some((l) => new RegExp(`^(${b}):`).test(l)), b).toBe(true);
+    expect(html).toMatch(/<img src="\/img\/mamdani-inauguration\.jpg" width="960" height="1200"/);
+    expect(html).toContain('<a href="https://commons.wikimedia.org/wiki/File:Zohran_Mamdani_Inauguration.jpg" rel="noopener">Nrbelex, CC BY 4.0, via Wikimedia Commons</a>');
+  });
+
+  it('featured scorecard: ring at the live score, promise counts from the data, real days in office, no invented party', async () => {
+    const mamdani = realPoliticians.find((p) => p.id === 'zohran-mamdani');
+    const s = promiseScore(mamdani);
+    const html = await getReal('/');
+    const feat = html.slice(html.indexOf('id="feat-h"'), html.indexOf('id="people"'));
+    expect(feat).toContain(`aria-label="Promise score ${s.score.toFixed(1)} out of 10"`);
+    expect(feat).toContain('class="nk-ring ring--lg"');
+    for (const [k, label] of Object.entries(STATUS_LABEL)) {
+      expect(feat).toMatch(new RegExp(`<span class="bars__l">${label}</span>.*?<span class="bars__n num">${s.counts[k]}</span>`));
+    }
+    expect(s.total).toBe(s.counts.kept + s.counts.in_progress + s.counts.stalled + s.counts.broken + s.counts.not_started);
+    expect(feat).toContain(`<span class="num">${s.day.toLocaleString('en-US')}</span> of <span class="num">${s.full.toLocaleString('en-US')}</span> days so far`);
+    expect(feat).toContain(`See all ${s.total} promises`);
+    expect(feat).not.toMatch(/Democratic|Democrat/);
+    expect(feat).toContain('src="/img/mamdani-portrait.jpg"');
   });
 
   it('name search works without JS', async () => {
@@ -81,15 +110,79 @@ describe('home page', () => {
     expect(none).toContain('No one we track matches “nobody here”');
   });
 
-  it('ZIP lookup is honest: NYC ZIP -> mayor, others -> not covered, address -> not built', async () => {
+  it('ZIP lookup: NYC ZIP -> mayor, others -> not covered, invalid -> asks for 5 digits', async () => {
     const nyc = await getReal('/?zip=11372');
-    expect(nyc).toContain('11372 is in New York City. The mayor represents the whole city:');
+    expect(nyc).toContain('11372 is in New York City. The mayor represents the whole city');
     expect(nyc).toMatch(/<li><a href="\/zohran-mamdani\/">Zohran Mamdani<\/a>, Mayor of New York City<\/li>/);
-    expect(nyc).toContain('City Council, state and federal lookups by ZIP aren’t built yet.');
     expect(await getReal('/?zip=90210')).toContain('We only cover New York City so far.');
     expect(await getReal('/?zip=abc')).toContain('Type a 5-digit ZIP code');
-    expect(await getReal('/?address=1+Centre+St')).toContain('Looking up a street address isn’t built yet. Please type your ZIP code instead.');
     expect(await getReal('/?q=%3Cscript%3E')).not.toContain('<script>alert');
+  });
+});
+
+describe('home page: people grid over the full roster', () => {
+  const roster = mergePeople(realPoliticians, JSON.parse(readFileSync(new URL('../data/roster/members.json', import.meta.url), 'utf8')));
+  const zctaCd = JSON.parse(readFileSync(new URL('../data/roster/zip-to-district.json', import.meta.url), 'utf8')).lookup;
+  const full = createApp(realPoliticians, { seats, zips, rosterPeople: roster, zctaCd });
+  const getFull = async (path) => (await full.fetch(new Request(`https://promises.example${path}`))).text();
+  const cards = (html) => [...html.matchAll(/<li><a class="nk-official official[^"]*" href="\/([^/]+)\/">/g)].map((m) => m[1]);
+
+  it('renders one page of 12 cards out of the whole roster, Mamdani first as the only scored official', async () => {
+    const html = await getFull('/');
+    const ids = cards(html);
+    expect(ids).toHaveLength(12);
+    expect(ids[0]).toBe('zohran-mamdani');
+    expect(html).toContain(`Showing <span class="num">1–12</span> of <span class="num">${roster.length.toLocaleString('en-US')}</span>`);
+    expect(html.match(/official--scored/g)).toHaveLength(1);
+    expect(html).toContain('Not scored yet');
+  });
+
+  it('cards: GPO portrait with size and lazy loading, or initials; party only when present', async () => {
+    const html = await getFull('/?office=senate');
+    expect(html).toMatch(/<img src="https:\/\/unitedstates\.github\.io\/images\/congress\/450x550\/[A-Z0-9]+\.jpg" width="450" height="550" alt="" loading="lazy"/);
+    expect(html).toMatch(/official__party">(Democrat|Republican|Independent)</);
+    const council = await getFull('/?office=council');
+    expect(council).toContain('class="nk-official__initials"');
+    const mayor = await getFull('/?office=citywide');
+    const m = mayor.slice(mayor.indexOf('<a class="nk-official official official--scored" href="/zohran-mamdani/"'));
+    expect(m.slice(0, m.indexOf('</a>'))).not.toContain('official__party');
+    expect(m.slice(0, m.indexOf('</a>'))).toContain('src="/img/mamdani-portrait.jpg"');
+  });
+
+  it('office filters, search and pager work together from query params', async () => {
+    const senate = await getFull('/?office=senate');
+    expect(senate).toContain('Showing <span class="num">1–12</span> of <span class="num">100</span>');
+    expect(senate).toMatch(/<a href="\/\?office=senate#people" aria-current="true">Senate<\/a>/);
+    const p2 = await getFull('/?office=senate&page=2');
+    expect(p2).toContain('Showing <span class="num">13–24</span> of <span class="num">100</span>');
+    expect(p2).toContain('href="/?office=senate&amp;page=3#people" rel="next"');
+    expect(p2).toContain('href="/?office=senate#people" rel="prev"');
+    const last = await getFull('/?office=senate&page=999');
+    expect(last).toContain('Showing <span class="num">97–100</span> of <span class="num">100</span>');
+    expect(last).not.toContain('rel="next"');
+    const ny = await getFull('/?office=house&q=new+york');
+    expect(ny).toMatch(/people match “new york”/);
+    expect(ny).toContain('<input type="hidden" name="office" value="house">');
+    expect(ny).toContain('href="/?q=new+york&amp;office=house&amp;page=2#people"');
+    const council = await getFull('/?office=council');
+    expect(council).toContain('of <span class="num">51</span>');
+    const scored = await getFull('/?scored=1');
+    expect(cards(scored)).toEqual(['zohran-mamdani']);
+    expect(await getFull('/?office=bogus')).toMatch(/<a href="\/#people" aria-current="true">All<\/a>/);
+  });
+
+  it('ZIP lookup adds the House member from the ZCTA when that data exists', async () => {
+    const html = await getFull('/?zip=11201');
+    expect(html).toContain('11201 is in New York City.');
+    expect(html).toMatch(/House member/);
+    expect(html).toContain('Census ZCTA');
+    expect(html).not.toMatch(/not built|isn['’]t built|aren['’]t built/i);
+  });
+
+  it('home render stays small: only 12 cards even for the full roster', async () => {
+    const html = await getFull('/?office=house');
+    expect(cards(html)).toHaveLength(12);
+    expect(html.length).toBeLessThan(80_000);
   });
 });
 

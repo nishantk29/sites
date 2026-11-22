@@ -31,23 +31,11 @@
     if (media && media.addEventListener) media.addEventListener('change', syncToggle);
   }
 
-  // ---- home: narrow the tracked-people list as you type (the form still submits) ----
-  var nameForm = document.querySelector('[data-name-search]');
-  if (nameForm) {
-    var people = Array.prototype.slice.call(document.querySelectorAll('[data-person]'));
-    var none = document.querySelector('[data-people-none]');
-    var fold = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
-    nameForm.elements.q.addEventListener('input', function () {
-      var terms = fold(nameForm.elements.q.value).split(/\s+/).filter(Boolean);
-      var shown = 0;
-      people.forEach(function (row) {
-        var hay = row.getAttribute('data-name') || '';
-        var ok = terms.every(function (t) { return hay.indexOf(t) >= 0; });
-        row.hidden = !ok;
-        if (ok) shown++;
-      });
-      if (none) none.hidden = shown > 0;
-    });
+  // ---- home: "Scored only" applies at once (without JS, the Filter button submits it) ----
+  var peopleForm = document.querySelector('[data-people-form]');
+  if (peopleForm) {
+    var auto = peopleForm.querySelector('[data-autosubmit]');
+    if (auto) auto.addEventListener('change', function () { peopleForm.submit(); });
   }
 
   // ---- filters ----

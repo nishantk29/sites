@@ -1,6 +1,6 @@
 // Request handling, built from a list of politicians so tests can supply
 // their own registry. src/worker.js wires in the generated registry.
-import { renderAboutScore, renderIndex, renderMethodology, renderNotFound, renderTracker } from './render.js';
+import { parseHomeQuery, renderAboutScore, renderIndex, renderMethodology, renderNotFound, renderTracker } from './render.js';
 import { canonicalPersonId } from './member-page.js';
 import { votesForMember } from './roster-data.js';
 import { readFilters } from './filters.js';
@@ -20,9 +20,9 @@ const html = (body, status = 200, extra = {}) =>
 
 /**
  * politicians: data files. seats: data/seats files (for the comparison).
- * zips + boroughs: NYC geo data for the home page lookup and map.
+ * zips + zctaCd: NYC ZIP list and ZCTA -> House district for the home ZIP lookup.
  */
-export function createApp(politicians, { seats = [], zips = [], boroughs = null, rosterPeople = [], rosterSeats = [], zctaCd = null, pageData = null } = {}) {
+export function createApp(politicians, { seats = [], zips = [], rosterPeople = [], rosterSeats = [], zctaCd = null, pageData = null } = {}) {
   const people = rosterPeople.length ? rosterPeople : politicians;
   const byId = new Map(people.map((p) => [p.id, p]));
   const seatsById = new Map();
@@ -71,8 +71,7 @@ export function createApp(politicians, { seats = [], zips = [], boroughs = null,
       return new Response('method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     }
     if (path === '/') {
-      const sp = url.searchParams;
-      return html(renderIndex(people, { q: sp.get('q') || '', zip: sp.get('zip') || '', address: sp.get('address') || '', zips, boroughs, zctaCd, homePeople: politicians }));
+      return html(renderIndex(people, { ...parseHomeQuery(url.searchParams), zips, zctaCd, isRoster: rosterPeople.length > 0 }));
     }
     if (path === '/about-the-score/') return html(renderAboutScore(people));
     if (path === '/about-the-score') return Response.redirect(new URL('/about-the-score/', url).toString(), 301);

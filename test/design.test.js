@@ -56,7 +56,7 @@ describe('house style', () => {
   });
 
   it('does not edit the vendored design system', () => {
-    expect(readFileSync(join(ROOT, 'public', 'ds', 'ds.lock'), 'utf8')).toMatch(/^nk-design-system v1\.0\.1 [0-9a-f]{40}/);
+    expect(readFileSync(join(ROOT, 'public', 'ds', 'ds.lock'), 'utf8')).toMatch(/^nk-design-system v2\.0\.0 [0-9a-f]{40}/);
   });
 
   it('keeps public/ small: fonts, licences, css, js, svg, and a few images', () => {
