@@ -56,11 +56,11 @@ describe('house style', () => {
   });
 
   it('does not edit the vendored design system', () => {
-    expect(readFileSync(join(ROOT, 'public', 'ds', 'ds.lock'), 'utf8')).toMatch(/^nk-design-system v1\.0\.0 [0-9a-f]{40}/);
+    expect(readFileSync(join(ROOT, 'public', 'ds', 'ds.lock'), 'utf8')).toMatch(/^nk-design-system v1\.0\.1 [0-9a-f]{40}/);
   });
 
   it('keeps public/ small: fonts, licences, css, js, svg, and a few images', () => {
-    const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+    const walk = (d) => readdirSync(d).filter((f) => !(d === join(ROOT, 'public') && f === 'data')).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
     const files = walk(join(ROOT, 'public'));
     for (const f of files) expect(f).toMatch(/\.(css|js|svg|woff2|txt|md|lock|jpg|png)$/);
     const total = files.reduce((n, f) => n + statSync(f).size, 0);

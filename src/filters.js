@@ -19,7 +19,7 @@ export function readFilters(searchParams, politician) {
   const section = searchParams.get('section') || '';
   return {
     q,
-    topic: politician.topics.some((t) => t.id === topic) ? topic : '',
+    topic: (politician.topics || []).some((t) => t.id === topic) ? topic : '',
     status: STATUSES.includes(status) ? status : '',
     section: SECTIONS.some((s) => s.id === section) ? section : '',
   };

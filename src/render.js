@@ -48,21 +48,33 @@ export function headline(item) {
   return item.title;
 }
 
-const ogTags = (og) => !og ? '' : [
-  `<meta property="og:type" content="profile">`,
-  `<meta property="og:site_name" content="${SITE_NAME}">`,
-  `<meta property="og:title" content="${esc(og.title)}">`,
-  `<meta property="og:description" content="${esc(og.description)}">`,
-  `<meta property="og:url" content="${esc(og.url)}">`,
-  `<meta property="og:image" content="${esc(og.image)}">`,
-  `<meta property="og:image:width" content="1200">`,
-  `<meta property="og:image:height" content="630">`,
-  `<meta property="og:image:alt" content="${esc(og.alt)}">`,
-  `<meta name="twitter:card" content="summary_large_image">`,
-  `<meta name="twitter:title" content="${esc(og.title)}">`,
-  `<meta name="twitter:description" content="${esc(og.description)}">`,
-  `<meta name="twitter:image" content="${esc(og.image)}">`,
-].join('\n') + '\n';
+const ogTags = (og) => {
+  if (!og) return '';
+  const tags = [
+    `<meta property="og:type" content="profile">`,
+    `<meta property="og:site_name" content="${SITE_NAME}">`,
+    `<meta property="og:title" content="${esc(og.title)}">`,
+    `<meta property="og:description" content="${esc(og.description)}">`,
+    `<meta property="og:url" content="${esc(og.url)}">`,
+  ];
+  if (og.image) {
+    tags.push(
+      `<meta property="og:image" content="${esc(og.image)}">`,
+      `<meta property="og:image:width" content="1200">`,
+      `<meta property="og:image:height" content="630">`,
+      `<meta property="og:image:alt" content="${esc(og.alt || '')}">`,
+      `<meta name="twitter:card" content="summary_large_image">`,
+      `<meta name="twitter:image" content="${esc(og.image)}">`,
+    );
+  } else {
+    tags.push(`<meta name="twitter:card" content="summary">`);
+  }
+  tags.push(
+    `<meta name="twitter:title" content="${esc(og.title)}">`,
+    `<meta name="twitter:description" content="${esc(og.description)}">`,
+  );
+  return tags.join('\n') + '\n';
+};
 
 export function layout({ title, description = '', body, updated, noindex = false, current = '', og = null, canonical = '' }) {
   const links = [['/', 'People', ''], ['/about-the-score/', 'How the score works', ' class="hide-s"'], ['/methodology/', 'Method', ' class="hide-s"']]
@@ -108,7 +120,16 @@ ${body}
 
 /** "Mayor of New York City" plus chamber / district / state when given. */
 export function officeLine(p) {
-  return [p.office, p.chamber && !p.office.includes(p.chamber) ? p.chamber : '', p.district, p.state].filter(Boolean).join(', ');
+  const bits = [p.office];
+  const slug = String(p.chamber || '');
+  if (p.borough) bits.push(p.borough);
+  else if (p.district && p.state && (p.district === 'AL' || /^\d+$/.test(String(p.district)))) {
+    bits.push(p.district === 'AL' ? `${p.state} at large` : `${p.state}-${p.district}`);
+  } else if (p.district && p.state) {
+    bits.push(p.district, p.state);
+  } else if (p.state && !(p.office || '').includes(p.state)) bits.push(p.state);
+  else if (slug && !/^(senate|house|nyc-)/.test(slug) && !(p.office || '').includes(slug)) bits.push(p.chamber);
+  return bits.filter(Boolean).join(', ');
 }
 
 const scoreText = (s) => (s.score == null ? 'Not enough data yet' : s.score.toFixed(1));
@@ -128,22 +149,30 @@ export function searchPeople(politicians, q) {
  * ZIP lookup. Only citywide offices are known: an NYC ZIP points to the
  * people holding a citywide seat (the mayor). Never guesses beyond that.
  */
-export function lookupZip(zip, { zips, politicians, citywideSeats = ['nyc-mayor'] }) {
+export function lookupZip(zip, { zips, politicians, citywideSeats = ['nyc-mayor'], zctaCd = null } = {}) {
   const z = String(zip || '').trim();
   if (!/^\d{5}$/.test(z)) return { kind: 'invalid', zip: z };
   if (!zips.includes(z)) return { kind: 'outside', zip: z };
-  return { kind: 'nyc', zip: z, people: politicians.filter((p) => citywideSeats.includes(p.seat)) };
+  const people = politicians.filter((p) => citywideSeats.includes(p.seat));
+  const districts = zctaCd?.[z] || [];
+  const house = [];
+  for (const d of districts) {
+    const m = politicians.find((p) => p.chamber === 'house' && p.state === d.state && String(p.district) === String(d.district));
+    if (m && !people.some((x) => x.id === m.id) && !house.some((x) => x.id === m.id)) house.push(m);
+  }
+  return { kind: 'nyc', zip: z, people, house, districts };
 }
 
 function personRow(p) {
   const s = promiseScore(p);
-  const promises = p.items.filter((i) => PROMISE_SECTIONS.has(i.section)).length;
+  const items = p.items || [];
+  const promises = items.filter((i) => PROMISE_SECTIONS.has(i.section)).length;
   const thumb = p.photo?.thumb;
-  const meta = [officeLine(p), p.items.length ? `${promises} promises` : 'Promises not sourced yet', `checked through ${formatShortDate(p.reviewedThrough)}`].join(' · ');
+  const meta = [officeLine(p), items.length ? `${promises} promises` : 'Promises not sourced yet', p.reviewedThrough ? `checked through ${formatShortDate(p.reviewedThrough)}` : ''].filter(Boolean).join(' · ');
   return `<li class="nk-row person" data-person data-name="${esc(fold(`${p.name} ${officeLine(p)}`))}">
     ${thumb ? `<div class="thumb"><img src="${esc(thumb.src)}" width="${thumb.width}" height="${thumb.height}" alt="" loading="lazy"></div>` : '<div class="thumb thumb--none" aria-hidden="true"></div>'}
     <div><h3 class="nk-row__title"><a class="person__link" href="/${esc(p.id)}/">${esc(p.name)}</a></h3><p class="nk-row__meta">${esc(meta)}</p></div>
-    ${p.items.length ? `<div class="nk-stat person__score"><b>${esc(scoreText(s))}</b><span>Promise score</span></div>` : '<div></div>'}
+    ${items.length ? `<div class="nk-stat person__score"><b>${esc(scoreText(s))}</b><span>Promise score</span></div>` : '<div></div>'}
   </li>`;
 }
 
@@ -158,7 +187,7 @@ function boroughMap(boroughs, mayor) {
   return `<div class="map"><svg viewBox="0 0 ${boroughs.w} ${boroughs.h}" role="group" aria-label="Map of New York City’s five boroughs">${paths}</svg></div>`;
 }
 
-export function renderIndex(politicians, { q = '', zip = '', address = '', zips = [], boroughs = null } = {}) {
+export function renderIndex(politicians, { q = '', zip = '', address = '', zips = [], boroughs = null, zctaCd = null, homePeople = null } = {}) {
   const query = String(q).trim().slice(0, 80);
   const mayor = politicians.find((p) => p.seat === 'nyc-mayor');
   let searchResult = '';
@@ -166,20 +195,22 @@ export function renderIndex(politicians, { q = '', zip = '', address = '', zips 
     const found = searchPeople(politicians, query);
     searchResult = `<div class="find-result" role="status">${found.length
       ? `<p class="sub">${found.length === 1 ? 'One person matches' : `${found.length} people match`} “${esc(query)}”:</p><ul class="plain-list">${found.map((p) => `<li><a href="/${esc(p.id)}/">${esc(p.name)}</a>, ${esc(officeLine(p))}</li>`).join('')}</ul>`
-      : `<p>No one we track matches “${esc(query)}”. So far we track ${politicians.map((p) => esc(p.name)).join(', ')}.</p>`}</div>`;
+      : `<p>No one we track matches “${esc(query)}”. So far we track ${politicians.length} current official${politicians.length === 1 ? '' : 's'}.</p>`}</div>`;
   }
 
   let zipResult = '';
   if (zip) {
-    const r = lookupZip(zip, { zips, politicians });
+    const r = lookupZip(zip, { zips, politicians, zctaCd });
     zipResult = r.kind === 'invalid'
       ? '<p class="find-result" role="status">Type a 5-digit ZIP code, like 11372.</p>'
       : r.kind === 'outside'
         ? `<p class="find-result" role="status">${esc(r.zip)} isn’t a New York City ZIP code. We only cover New York City so far.</p>`
-        : `<div class="find-result" role="status"><p class="sub">${esc(r.zip)} is in New York City. The mayor represents the whole city:</p>${r.people.length ? `<ul class="plain-list">${r.people.map((p) => `<li><a href="/${esc(p.id)}/">${esc(p.name)}</a>, ${esc(p.office)}</li>`).join('')}</ul>` : '<p>No citywide office is tracked yet.</p>'}<p class="foot">City Council, state and federal lookups by ZIP aren’t built yet.</p></div>`;
+        : `<div class="find-result" role="status"><p class="sub">${esc(r.zip)} is in New York City. The mayor represents the whole city:</p>${r.people.length || r.house?.length ? `<ul class="plain-list">${[...r.people, ...(r.house || [])].map((p) => `<li><a href="/${esc(p.id)}/">${esc(p.name)}</a>, ${esc(p.office)}</li>`).join('')}</ul>` : '<p>No citywide office is tracked yet.</p>'}<p class="foot">${r.house?.length ? 'The House member is from the Census ZCTA with this number, which often but does not always match a USPS ZIP code. City Council lookup by ZIP is not built yet.' : 'City Council, state and federal lookups by ZIP aren’t built yet.'}</p></div>`;
   } else if (address) {
     zipResult = '<p class="find-result" role="status">Looking up a street address isn’t built yet. Please type your ZIP code instead.</p>';
   }
+
+  const listed = homePeople ?? politicians;
 
   const body = `<section class="hero"><div class="wrap hero__home">
   <h1 class="display">What did they promise? What got done?</h1>
@@ -212,10 +243,10 @@ export function renderIndex(politicians, { q = '', zip = '', address = '', zips 
   </div>
 </div></section>
 <section class="section people"><div class="wrap">
-  <div class="nk-head"><h2 class="title1">People we track</h2><p>More New York officials and members of Congress are being added.</p></div>
-  <ul class="nk-rows" data-people>${politicians.map(personRow).join('')}</ul>
+  <div class="nk-head"><h2 class="title1">People we track</h2><p>${listed.length === 1 && politicians.length === 1 ? 'One official so far.' : politicians.length > listed.length ? `We track ${politicians.length} current officials: every U.S. senator, House member and delegate, plus New York City’s mayor, citywide officials, borough presidents and Council. Search by name above. Officials whose promises have been sourced are listed here.` : `${listed.length} official${listed.length === 1 ? '' : 's'} so far.`}</p></div>
+  <ul class="nk-rows" data-people>${listed.map(personRow).join('')}</ul>
   <p class="foot people__none" data-people-none hidden>No one we track matches that name.</p>
-  ${politicians.filter((p) => p.photo?.thumb).map((p) => `<p class="nk-credit">Photo of ${esc(p.name)}: <a href="${esc(p.photo.thumb.sourceUrl)}" rel="noopener">${esc(p.photo.thumb.credit)}</a>.</p>`).join('')}
+  ${listed.filter((p) => p.photo?.thumb?.credit && p.photo?.thumb?.sourceUrl).map((p) => `<p class="nk-credit">Photo of ${esc(p.name)}: <a href="${esc(p.photo.thumb.sourceUrl)}" rel="noopener">${esc(p.photo.thumb.credit)}</a>.</p>`).join('')}
 </div></section>
 <section class="section alt"><div class="wrap two">
   <h2 class="title1">How it works</h2>
@@ -295,7 +326,7 @@ function termLine(p, s) {
     else if (p.termEnd && s.day > s.full) bits.push(`In office from ${formatDate(p.termStart)} to ${formatDate(p.termEnd)}.`);
     else bits.push(`In office since ${formatDate(p.termStart)}.${p.termEnd ? ` Today is day ${num(s.day)} of ${num(s.full)} in this term.` : ''}`);
   }
-  bits.push(`Checked through ${formatDate(p.reviewedThrough)}.`);
+  if (p.reviewedThrough) bits.push(`Checked through ${formatDate(p.reviewedThrough)}.`);
   return bits.join(' ');
 }
 
@@ -308,7 +339,7 @@ function header(p, s) {
     <p class="lead">${esc(termLine(p, s))}</p>
     ${p.termStartSource ? `<p class="foot">Term start: <a href="${esc(p.termStartSource)}" rel="noopener">source</a>.</p>` : ''}
   </div>
-  ${photo ? `<figure class="hero__photo"><div class="nk-media"><img src="${esc(photo.src)}"${photo.width ? ` width="${photo.width}" height="${photo.height}"` : ''} alt="${esc(photo.alt)}" fetchpriority="high"></div><figcaption class="nk-credit">${photo.caption ? `${esc(photo.caption)} ` : ''}Photo: <a href="${esc(photo.sourceUrl)}" rel="noopener">${esc(photo.credit)}</a>.</figcaption></figure>` : ''}
+  ${photo ? `<figure class="hero__photo"><div class="nk-media"><img src="${esc(photo.src)}"${photo.width ? ` width="${photo.width}" height="${photo.height}"` : ''} alt="${esc(photo.alt || p.name)}" fetchpriority="high"></div>${photo.sourceUrl || photo.credit || photo.caption ? `<figcaption class="nk-credit">${photo.caption ? `${esc(photo.caption)} ` : ''}Photo${photo.sourceUrl ? `: <a href="${esc(photo.sourceUrl)}" rel="noopener">${esc(photo.credit || 'source')}</a>` : photo.credit ? `: ${esc(photo.credit)}` : ''}.</figcaption>` : ''}</figure>` : ''}
 </div></section>`;
 }
 
@@ -442,7 +473,29 @@ function fullList(p, f, ctx) {
 </div></section>`;
 }
 
-export function renderTracker(p, f, { seats = [], politicians = [p] } = {}) {
+export function votesDetails(votes) {
+  if (!votes?.length) return '';
+  const rows = votes.map((v) => `<li><time datetime="${esc(v.date || '')}">${esc(v.date || '')}</time> — ${esc(v.position)}. ${v.question ? `On “${esc(v.question)}.” ` : ''}${v.result ? `${esc(v.result)}. ` : ''}${v.sourceUrl ? `<a href="${esc(v.sourceUrl)}" rel="noopener">Official roll call</a>` : ''}</li>`).join('');
+  return `<section class="section" aria-labelledby="votes-h"><div class="wrap">
+  <div class="nk-head"><h2 class="title2" id="votes-h">Votes in the 119th Congress</h2><p>How they voted, using the official wording of each roll call.</p></div>
+  <details class="nk-more"><summary>See the details</summary><div class="nk-more__body"><ol class="plain-list record-list">${rows}</ol></div></details>
+</div></section>`;
+}
+
+export function billsDetails(bills) {
+  const sponsor = bills?.sponsor || [];
+  const cosponsor = bills?.cosponsor || [];
+  if (!sponsor.length && !cosponsor.length) return '';
+  const row = (b) => `<li><a href="${esc(b.url)}" rel="noopener">${esc(b.title || b.id)}</a>${b.latestActionDate ? ` — latest action ${esc(b.latestActionDate)}` : ''}${b.latestAction ? `: ${esc(b.latestAction)}` : ''}${b.summary ? `<details class="nk-more"><summary>See the details</summary><div class="nk-more__body"><p>${esc(b.summary)}</p><p class="foot">CRS summary${b.summarySource ? `, ${esc(b.summarySource)}` : ''}.</p></div></details>` : ''}</li>`;
+  const block = (title, list) => list.length ? `<h3 class="title3">${esc(title)}</h3><ol class="plain-list record-list">${list.map(row).join('')}</ol>` : '';
+  return `<section class="section" aria-labelledby="bills-h"><div class="wrap">
+  <div class="nk-head"><h2 class="title2" id="bills-h">Bills in the 119th Congress</h2><p>Sponsored and cosponsored legislation, with official titles and CRS summaries when one exists. Nothing is invented.</p></div>
+  <details class="nk-more"><summary>See the details</summary><div class="nk-more__body">${block('Sponsored', sponsor)}${block('Cosponsored', cosponsor)}</div></details>
+</div></section>`;
+}
+
+export function renderTracker(p, f, { seats = [], politicians = [p], votes = [], bills = null } = {}) {
+  if (!Array.isArray(p.items)) p = { ...p, items: [] };
   const byId = new Map(p.items.map((i) => [i.id, i]));
   const advancedBy = new Map();
   for (const i of p.items) for (const t of i.advances || []) advancedBy.set(t, [...(advancedBy.get(t) || []), i.id]);
@@ -461,8 +514,10 @@ export function renderTracker(p, f, { seats = [], politicians = [p] } = {}) {
     hasItems ? chartsBlock(p, s) : '',
     compareBlock(p, seat, all),
     channelsBlock(p),
+    votesDetails(votes),
+    billsDetails(bills),
     hasItems ? fullList(p, f, ctx) : '',
-    `<section class="section"><div class="wrap"><p>How statuses are decided and where the sources come from: <a href="/methodology/">read the method</a>. How the score is worked out: <a href="/about-the-score/">how the score works</a>. ${hasItems ? `<a href="/${esc(p.id)}/data.json">Download this page’s data (JSON)</a>.` : ''}</p></div></section>`,
+    `<section class="section"><div class="wrap"><p>How statuses are decided and where the sources come from: <a href="/methodology/">read the method</a>. How the score is worked out: <a href="/about-the-score/">how the score works</a>. <a href="/${esc(p.id)}/data.json">Download this page’s data (JSON)</a>.</p></div></section>`,
   ].join('\n');
 
   const desc = hasItems
@@ -474,7 +529,7 @@ export function renderTracker(p, f, { seats = [], politicians = [p] } = {}) {
     body,
     updated: lastUpdated(p),
     canonical: `${SITE_ORIGIN}/${p.id}/`,
-    og: { title: `${p.name}: what was promised, what got done`, description: desc, url: `${SITE_ORIGIN}/${p.id}/`, image: `${SITE_ORIGIN}/og/${p.id}.png`, alt: `${p.name}, ${p.office}. ${hasItems ? `Promise score ${scoreText(s)}.` : NOT_SOURCED}` },
+    og: { title: `${p.name}: what was promised, what got done`, description: desc, url: `${SITE_ORIGIN}/${p.id}/`, ...(hasItems ? { image: `${SITE_ORIGIN}/og/${p.id}.png`, alt: `${p.name}, ${p.office}. Promise score ${scoreText(s)}.` } : { alt: `${p.name}, ${p.office}. ${NOT_SOURCED}` }) },
   });
 }
 

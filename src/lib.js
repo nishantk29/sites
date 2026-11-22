@@ -55,7 +55,7 @@ export function maxDate(dates) {
 
 /** Latest date anything on a politician's page changed or was reviewed. */
 export function lastUpdated(p) {
-  return maxDate([p.reviewedThrough, ...p.items.map((i) => i.dates.lastUpdated)]);
+  return maxDate([p.reviewedThrough, ...(p.items || []).map((i) => i.dates.lastUpdated)]);
 }
 
 export async function sha256Hex(text) {
