@@ -1,9 +1,11 @@
 // Private review queue: /review, /review.json, POST /review/dismiss,
-// POST /review/run. HTTP Basic auth; the password must equal the Worker
-// secret REVIEW_TOKEN. If the secret is unset the queue is closed (503).
+// POST /review/run. Cloudflare Access JWTs (Cf-Access-Jwt-Assertion).
+// ACCESS_TEAM, ACCESS_AUD and ACCESS_EMAILS are required plain vars;
+// if any is missing the queue is closed (503).
 import { esc, formatDate, sha256Hex } from './lib.js';
 import { layout } from './render.js';
 import { runJob } from './job.js';
+import { verifyAccessJwt } from './access-jwt.js';
 
 const MAX_LIST = 500;
 const NO_STORE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
@@ -16,30 +18,31 @@ export async function safeEqual(a, b) {
   return diff === 0;
 }
 
-function basicPassword(request) {
-  const h = request.headers.get('authorization') || '';
-  const m = /^Basic\s+([A-Za-z0-9+/=]+)$/i.exec(h.trim());
-  if (!m) return null;
-  try {
-    const decoded = atob(m[1]);
-    const idx = decoded.indexOf(':');
-    return idx < 0 ? null : decoded.slice(idx + 1);
-  } catch {
-    return null;
-  }
+function allowedEmails(raw) {
+  return String(raw || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
 }
 
 /** Returns a Response when the request must be refused, otherwise null. */
 export async function checkAuth(request, env) {
-  if (!env.REVIEW_TOKEN) {
+  const team = env.ACCESS_TEAM;
+  const aud = env.ACCESS_AUD;
+  const emails = allowedEmails(env.ACCESS_EMAILS);
+  if (!team || !aud || emails.length === 0) {
     return new Response('review queue not configured', { status: 503, headers: { ...NO_STORE, 'content-type': 'text/plain; charset=utf-8' } });
   }
-  const pw = basicPassword(request);
-  if (pw === null || !(await safeEqual(pw, env.REVIEW_TOKEN))) {
-    return new Response('authentication required', {
-      status: 401,
-      headers: { ...NO_STORE, 'content-type': 'text/plain; charset=utf-8', 'www-authenticate': 'Basic realm="review", charset="UTF-8"' },
-    });
+  const token = request.headers.get('Cf-Access-Jwt-Assertion');
+  if (!token) {
+    return new Response('authentication required', { status: 401, headers: { ...NO_STORE, 'content-type': 'text/plain; charset=utf-8' } });
+  }
+  let claims;
+  try {
+    claims = await verifyAccessJwt(token, { team, aud, jwks: env.__testJwks, fetch: env.__testFetch });
+  } catch {
+    return new Response('authentication required', { status: 401, headers: { ...NO_STORE, 'content-type': 'text/plain; charset=utf-8' } });
+  }
+  const email = String(claims.email || '').trim().toLowerCase();
+  if (!email || !emails.includes(email)) {
+    return new Response('forbidden', { status: 403, headers: { ...NO_STORE, 'content-type': 'text/plain; charset=utf-8' } });
   }
   return null;
 }

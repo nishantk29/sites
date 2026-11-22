@@ -23,7 +23,13 @@
   ],
   "workers_dev": false,
   "preview_urls": false,
+  "vars": {
+    // Access JWT checks for /review. These are not secrets (AUD is a public audience tag).
+    "ACCESS_TEAM": "street-flooding-pages.cloudflareaccess.com",
+    "ACCESS_AUD": "14a70910cbcd5a0d83de6c8ce02639999fa7e29a99227faee89656103a1faf67",
+    "ACCESS_EMAILS": "nishant2911@gmail.com,nishantpk29@gmail.com"
+  },
   "observability": { "enabled": true }
   // Secrets (set with `wrangler secret put NAME`, never committed):
-  //   REVIEW_TOKEN (required for /review), LEGISTAR_TOKEN, CONGRESS_GOV_API_KEY, OPENSTATES_API_KEY
+  //   LEGISTAR_TOKEN, CONGRESS_GOV_API_KEY, OPENSTATES_API_KEY
 }
