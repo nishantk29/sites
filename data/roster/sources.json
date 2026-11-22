@@ -114,5 +114,11 @@
     "publisher": "City of New York Green Book",
     "title": "Staten Island Borough President directory entry (official URL www.statenislandusa.com)",
     "retrieved": "2026-11-22"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City",
+    "publisher": "Wikipedia",
+    "title": "List of mayors of New York City (term dates for Bill de Blasio, as already cited in data/seats/nyc-mayor.json)",
+    "retrieved": "2026-11-22"
   }
 ]

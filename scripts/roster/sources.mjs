@@ -67,6 +67,11 @@ export const SOURCES = {
     publisher: 'Office of the Mayor of New York City',
     title: 'Mayor Zohran Mamdani inaugural address',
   },
+  nycMayorsWikipedia: {
+    url: 'https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City',
+    publisher: 'Wikipedia',
+    title: 'List of mayors of New York City (term dates for Bill de Blasio, as already cited in data/seats/nyc-mayor.json)',
+  },
   nycAdvocate: {
     url: 'https://advocate.nyc.gov/',
     publisher: 'Office of the New York City Public Advocate',

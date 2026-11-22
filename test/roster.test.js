@@ -190,6 +190,17 @@ describe('built roster snapshot (committed data)', () => {
     }
     const mayorSeat = seats.find((s) => s.seatId === 'nyc-mayor');
     expect(mayorSeat.predecessors.map((p) => p.name)).toEqual(['Eric Adams', 'Bill de Blasio']);
+    const deBlasio = mayorSeat.predecessors.find((p) => p.id === 'bill-de-blasio');
+    const mayorTerms = JSON.parse(readFileSync(join(ROOT, 'data', 'seats', 'nyc-mayor.json'), 'utf8'));
+    const cited = mayorTerms.holders.find((h) => h.name === 'Bill de Blasio');
+    expect(deBlasio.termStart).toBe(cited.termStart);
+    expect(deBlasio.termEnd).toBe(cited.termEnd);
+    expect(deBlasio.termStart).toBe('2014-01-01');
+    expect(deBlasio.termEnd).toBe('2021-12-31');
+    expect(deBlasio.termStartSource).toBe(cited.termSource);
+    expect(deBlasio.termEndSource).toBe(cited.termSource);
+    expect(deBlasio.sources).toEqual([cited.termSource]);
+    expect(deBlasio.datesNote).toBeUndefined();
     expect(coverage.members).toBe(members.length);
     void seatIdForCongressTerm;
   });

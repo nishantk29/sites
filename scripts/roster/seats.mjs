@@ -169,12 +169,13 @@ export function buildNycSeats({ nycMembers }) {
         {
           id: 'bill-de-blasio',
           name: 'Bill de Blasio',
-          termStart: null,
-          termEnd: null,
+          termStart: '2014-01-01',
+          termEnd: '2021-12-31',
+          termStartSource: SOURCES.nycMayorsWikipedia.url,
+          termEndSource: SOURCES.nycMayorsWikipedia.url,
           promisesSourced: false,
           promisesNote: 'Promises have not been gathered yet.',
-          datesNote: 'Named as the mayor immediately before Eric Adams. Official term dates were not attached to a primary source in this build and are omitted rather than guessed.',
-          sources: [],
+          sources: [SOURCES.nycMayorsWikipedia.url],
         },
       ];
     } else {
