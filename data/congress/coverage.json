@@ -3,13 +3,11 @@
   "votes": 1627,
   "houseVotes": 689,
   "senateVotes": 938,
-  "bills": 0,
-  "billsWithCrsSummary": 0,
+  "bills": 20152,
+  "billsWithCrsSummary": 6379,
   "billsWithShortTitle": 0,
   "membersWithVotes": 555,
-  "stubbed": [
-    "119th Congress sponsored and cosponsored bills not yet packed; Congress.gov catalog, CRS summaries, and member lists are being cached outside the repo for a follow-up commit"
-  ],
+  "stubbed": [],
   "billsWithVotes": 759,
   "positions": {
     "Present": 1085,
@@ -21,5 +19,16 @@
     "Yea": 196298,
     "No": 37098,
     "Aye": 29137
+  },
+  "billsWithTitle": 20152,
+  "membersWithBills": 539,
+  "catalogSize": 20203,
+  "summariesCollection": 6559,
+  "amendmentRefsExcluded": 11228,
+  "billRefs": 205233,
+  "summaryShards": 1,
+  "cache": {
+    "hits": 2287,
+    "misses": 0
   }
 }

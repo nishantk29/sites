@@ -12,6 +12,11 @@
   {
     "url": "https://api.congress.gov/v3",
     "publisher": "Library of Congress / Congress.gov",
-    "title": "Congress.gov API v3 (sponsored and cosponsored legislation, official short titles, CRS summaries)"
+    "title": "Congress.gov API v3 (bill catalog, CRS summaries collection, sponsored and cosponsored legislation)"
+  },
+  {
+    "url": "https://www.congress.gov",
+    "publisher": "Library of Congress / Congress.gov",
+    "title": "Public bill pages cited as source URLs"
   }
 ]
