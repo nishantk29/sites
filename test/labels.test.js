@@ -1,4 +1,4 @@
-// One label per intent (Nishant approved 2026-10-29 6:03 PM ET; run/copy/label-list.md; DESIGN-SKILL §10).
+// One label per intent (approved 2026-10-29 6:03 PM ET; run/copy/label-list.md; DESIGN-SKILL §10).
 // kit/labels.mjs is a copy of /workspace/code-team/shared/copy-lint/labels.mjs (copy it, don't fork it).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ const PUB = fileURLToPath(new URL('../public/', import.meta.url));
 // Words that may be capitalised inside a label: game, place and role names.
 const PROPER = ["Game", "Night", "Mafia", "Quest", "Gilded", "Chamber", "Odd", "Card"];
 // Strings that are not plain labels: keyboard keys, data values, prose, and named house rules.
-// 404/error "See all games" is held back: the approved "Go to Game Night home" would make it a twin of the primary button (open question for Nishant).
+// 404/error "See all games" is held back: the approved "Go to Game Night home" would make it a twin of the primary button (open question).
 const NOT_LABELS = new Set(["404.html|See all games", "error.html|See all games"]);
 const SKIP_DIRS = new Set(['vendor', 'fonts', 'icons', 'art', 'img']);
 function shipped(dir = PUB) {

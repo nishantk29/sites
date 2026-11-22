@@ -1,4 +1,4 @@
-// Nishant, Oct 28 9:08 PM ET: "That logo moving on game night is kinda janky". DESIGN-SKILL: no looping or decorative motion.
+// Oct 28 9:08 PM ET: "That logo moving on game night is kinda janky". DESIGN-SKILL: no looping or decorative motion.
 // The hub logos (header mark, card badges, sheet badge, Play handoff logo) never loop, never morph, and with reduced
 // motion nothing moves at all.
 import { test } from 'node:test';
