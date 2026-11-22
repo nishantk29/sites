@@ -1,0 +1,57 @@
+{
+  "pageSize": 6,
+  "currentPage": 1,
+  "totalResults": 1125,
+  "totalPages": 188,
+  "results": [
+    {
+      "link": "/mayors-office/news/2026/11/executive-order-no--25.html",
+      "title": "Executive Order No. 25",
+      "articleDate": "November 18, 2026",
+      "articleImage": null,
+      "articleImageAlt": null,
+      "articleDesc": null
+    },
+    {
+      "link": "/mayors-office/news/2026/11/emergency-executive-order-no--1-63.html",
+      "title": "Emergency Executive Order No. 1.63",
+      "articleDate": "November 16, 2026",
+      "articleImage": null,
+      "articleImageAlt": null,
+      "articleDesc": null
+    },
+    {
+      "link": "/mayors-office/news/2026/11/emergency-executive-order-no--2-63.html",
+      "title": "Emergency Executive Order No. 2.63",
+      "articleDate": "November 16, 2026",
+      "articleImage": null,
+      "articleImageAlt": null,
+      "articleDesc": null
+    },
+    {
+      "link": "/mayors-office/news/2026/11/emergency-executive-order-no--1-62.html",
+      "title": "Emergency Executive Order No. 1.62",
+      "articleDate": "November 11, 2026",
+      "articleImage": null,
+      "articleImageAlt": null,
+      "articleDesc": null
+    },
+    {
+      "link": "/mayors-office/news/2026/11/emergency-executive-order-no--2-62.html",
+      "title": "Emergency Executive Order No. 2.62",
+      "articleDate": "November 11, 2026",
+      "articleImage": null,
+      "articleImageAlt": null,
+      "articleDesc": null
+    },
+    {
+      "link": "/mayors-office/news/2026/11/emergency-executive-order-no--2-61.html",
+      "title": "Emergency Executive Order No. 2.61",
+      "articleDate": "November 06, 2026",
+      "articleImage": null,
+      "articleImageAlt": null,
+      "articleDesc": null
+    }
+  ],
+  "events": null
+}
