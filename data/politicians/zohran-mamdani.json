@@ -742,7 +742,7 @@
       "id": "end-tax-lien-sale",
       "section": "platform",
       "title": "End the tax lien sale",
-      "summary": "The platform pledged to end the tax lien sale. In April 2026 the mayor said the city would pause the sale for six months while a study was done. The sale has not been reported as ended, and no study result was found in the corpus.",
+      "summary": "The platform pledged to end the tax lien sale. In April 2026 the mayor said the city would pause the sale for six months while a study was done. The sale has not been reported as ended, and no study result was found in the official releases reviewed.",
       "topics": [
         "homeowners",
         "taxes"
@@ -1081,7 +1081,7 @@
       "id": "oppose-con-ed-rate-hikes",
       "section": "platform",
       "title": "Oppose Con Edison utility rate hikes",
-      "summary": "Commits to firmly opposing Con Edison rate increases. A Public Utility Advocate was appointed in July 2026 with a mandate to push back on rate hikes; no specific rate-case filing or formal opposition was found in the corpus.",
+      "summary": "Commits to firmly opposing Con Edison rate increases. A Public Utility Advocate was appointed in July 2026 with a mandate to push back on rate hikes; no specific rate-case filing or formal opposition was found in the official releases reviewed.",
       "topics": [
         "climate",
         "consumer-protection"
@@ -1090,7 +1090,7 @@
       "dates": {
         "lastUpdated": "2026-07-15"
       },
-      "rationale": "Public Utility Advocate appointed Jul 15, 2026; no rate-case filing or formal opposition to a Con Edison increase found in corpus through Nov 2026.",
+      "rationale": "Public Utility Advocate appointed Jul 15, 2026; no rate-case filing or formal opposition to a Con Edison increase found in the official releases reviewed through Nov 2026.",
       "sources": [
         {
           "url": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform",
@@ -1119,7 +1119,7 @@
       "id": "green-schools-500",
       "section": "platform",
       "title": "Green Schools: 500 renovations and 500 schoolyards",
-      "summary": "Commits to renovating 500 public schools with renewable energy and HVAC upgrades, transforming 500 asphalt schoolyards, and building 50 resilience hubs. No program action on these targets was found in the corpus.",
+      "summary": "Commits to renovating 500 public schools with renewable energy and HVAC upgrades, transforming 500 asphalt schoolyards, and building 50 resilience hubs. No program action on these targets was found in the official releases reviewed.",
       "topics": [
         "climate",
         "education"
@@ -1128,7 +1128,7 @@
       "dates": {
         "lastUpdated": "2026-11-22"
       },
-      "rationale": "Searched corpus for Green Schools, school HVAC/renovation, schoolyard and resilience hub terms through Nov 2026; no official program step found.",
+      "rationale": "Searched official releases for Green Schools, school HVAC/renovation, schoolyard and resilience hub terms through Nov 2026; no official program step found.",
       "sources": [
         {
           "url": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform",
@@ -1207,7 +1207,7 @@
       "id": "subway-station-outreach",
       "section": "platform",
       "title": "Outreach workers in 100 subway stations",
-      "summary": "The platform called for dedicated outreach workers in 100 subway stations as part of the Department of Community Safety. No launch, staffing or funding announcement for this program was found in the corpus.",
+      "summary": "The platform called for dedicated outreach workers in 100 subway stations as part of the Department of Community Safety. No launch, staffing or funding announcement for this program was found in the official releases reviewed.",
       "topics": [
         "safety",
         "transit"
@@ -1296,7 +1296,7 @@
       "dates": {
         "lastUpdated": "2026-09-29"
       },
-      "rationale": "Mayor reports an increase of more than 800% in the adopted budget (July 2, 2026); no line-item figures in the corpus to verify it.",
+      "rationale": "Mayor reports an increase of more than 800% in the adopted budget (July 2, 2026); no line-item figures in the official releases reviewed to verify it.",
       "sources": [
         {
           "url": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform",
@@ -1554,7 +1554,7 @@
       "id": "baby-baskets",
       "section": "platform",
       "title": "Baby baskets for New York's newborns",
-      "summary": "No baby basket program or official step was found in the corpus through November 2026.",
+      "summary": "No baby basket program or official step was found in the official releases reviewed through November 2026.",
       "topics": [
         "childcare",
         "health"
@@ -1563,7 +1563,7 @@
       "dates": {
         "lastUpdated": "2026-11-22"
       },
-      "rationale": "Searched for baby basket and newborn program terms in all texts; no city action found.",
+      "rationale": "No city action on baby baskets or newborn programs found in official releases reviewed through Nov 22, 2026.",
       "sources": [
         {
           "url": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform",
@@ -1586,7 +1586,7 @@
       "id": "community-to-classroom",
       "section": "platform",
       "title": "Community to Classroom teacher training and hiring initiative",
-      "summary": "No Community to Classroom program or tuition-for-service initiative was found in the corpus through November 2026.",
+      "summary": "No Community to Classroom program or tuition-for-service initiative was found in the official releases reviewed through November 2026.",
       "topics": [
         "education"
       ],
@@ -1730,7 +1730,7 @@
       "id": "student-homelessness",
       "section": "platform",
       "title": "Expand the Bronx Every Child and Family Is Known pilot citywide",
-      "summary": "No expansion of the Bronx Every Child and Family Is Known pilot was found in the corpus through November 2026.",
+      "summary": "No expansion of the Bronx Every Child and Family Is Known pilot was found in the official releases reviewed through November 2026.",
       "topics": [
         "education",
         "housing"
@@ -1838,7 +1838,7 @@
       "id": "health-outreach-corps",
       "section": "platform",
       "title": "Health care outreach corps (navigators) for New Yorkers",
-      "summary": "No health care navigator or outreach corps was found in the corpus through November 2026. Street outreach workers for homeless New Yorkers are a different program.",
+      "summary": "No health care navigator or outreach corps was found in the official releases reviewed through November 2026. Street outreach workers for homeless New Yorkers are a different program.",
       "topics": [
         "health"
       ],
@@ -1907,7 +1907,7 @@
       "id": "reject-medicare-advantage",
       "section": "platform",
       "title": "Reject Medicare Advantage for retirees",
-      "summary": "No city action on Medicare Advantage was found in the corpus through November 2026.",
+      "summary": "No city action on Medicare Advantage was found in the official releases reviewed through November 2026.",
       "topics": [
         "health"
       ],
@@ -2767,7 +2767,7 @@
       "id": "tax-lien-study-pause",
       "section": "promise",
       "title": "Pause the tax lien sale and study equitable alternatives",
-      "summary": "The mayor said the city would pause the tax lien sale for six months and pursue a full study of how to keep homeowners in their homes while collecting what they owe. No study result or follow-up decision appears in the corpus.",
+      "summary": "The mayor said the city would pause the tax lien sale for six months and pursue a full study of how to keep homeowners in their homes while collecting what they owe. No study result or follow-up decision appears in the official releases reviewed.",
       "topics": [
         "homeowners",
         "taxes"
@@ -2984,7 +2984,7 @@
         "promised": "2026-04-22",
         "lastUpdated": "2026-04-22"
       },
-      "rationale": "Apr 22, 2026 agenda sets 30 MW rooftop solar goal over five years; no installed-capacity figure in corpus.",
+      "rationale": "Apr 22, 2026 agenda sets 30 MW rooftop solar goal over five years; no installed-capacity figure in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/04/transcript--on-earth-day--mamdani-administration-releases-nycha-",
@@ -3015,7 +3015,7 @@
       "id": "coastline-roadmap-520-miles",
       "section": "promise",
       "title": "Roadmap to protect all 520 miles of NYC coastline",
-      "summary": "The July 24, 2026 expansion of the Bureau of Coastal Resilience funds studies that include a roadmap for protecting the city's 520 miles of coastline. No roadmap publication is cited in the corpus.",
+      "summary": "The July 24, 2026 expansion of the Bureau of Coastal Resilience funds studies that include a roadmap for protecting the city's 520 miles of coastline. No roadmap publication is cited in the official releases reviewed.",
       "topics": [
         "climate"
       ],
@@ -3024,7 +3024,7 @@
         "promised": "2026-07-24",
         "lastUpdated": "2026-07-24"
       },
-      "rationale": "Jul 24, 2026 release says funding supports studies including a 520-mile roadmap; no published roadmap found in corpus.",
+      "rationale": "Jul 24, 2026 release says funding supports studies including a 520-mile roadmap; no published roadmap found in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-announces-major-expansion-of-the-bureau-of-coastal",
@@ -3093,7 +3093,7 @@
         "promised": "2026-02-06",
         "lastUpdated": "2026-05-22"
       },
-      "rationale": "EO 13 set a May 7, 2026 report deadline; findings released May 22 with adopted recommendations; implementation timing not confirmed in corpus.",
+      "rationale": "EO 13 set a May 7, 2026 report deadline; findings released May 22 with adopted recommendations; implementation timing not confirmed in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/02/executive-order-13",
@@ -3176,7 +3176,7 @@
       "id": "jail-shift-and-commingling-plan",
       "section": "promise",
       "title": "End 12-hour jail shifts and plan to end commingling",
-      "summary": "The February 2026 jail action plan committed to ending 12-hour shifts for correctional staff by spring 2026 and returning to eight-hour tours, with a plan by summer 2027 to end commingling of people of all ages. No evidence in the corpus shows the spring 2026 shift change was completed.",
+      "summary": "The February 2026 jail action plan committed to ending 12-hour shifts for correctional staff by spring 2026 and returning to eight-hour tours, with a plan by summer 2027 to end commingling of people of all ages. No evidence in the official releases reviewed shows the spring 2026 shift change was completed.",
       "topics": [
         "justice"
       ],
@@ -3185,7 +3185,7 @@
         "promised": "2026-02-19",
         "lastUpdated": "2026-02-19"
       },
-      "rationale": "Plan issued Feb. 19, 2026 with spring 2026 shift deadline; no completion evidence found in the corpus.",
+      "rationale": "Plan issued Feb. 19, 2026 with spring 2026 shift deadline; no completion evidence found in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/02/mayor-mamdani-provides-update-on-action-plan-for-jails--migrant-",
@@ -3208,7 +3208,7 @@
       "id": "use-of-force-review",
       "section": "promise",
       "title": "Comprehensive NYPD use-of-force policy review",
-      "summary": "The mayor directed the NYPD to review its use-of-force policies and practices, described as the first comprehensive review in a decade, with community engagement over the coming months. No completed review was found in the corpus.",
+      "summary": "The mayor directed the NYPD to review its use-of-force policies and practices, described as the first comprehensive review in a decade, with community engagement over the coming months. No completed review was found in the official releases reviewed.",
       "topics": [
         "safety",
         "justice"
@@ -3563,7 +3563,7 @@
         "promised": "2026-07-10",
         "lastUpdated": "2026-07-10"
       },
-      "rationale": "Rule proposed Jul 10, 2026; no final adoption found in the corpus.",
+      "rationale": "Rule proposed Jul 10, 2026; no final adoption found in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-announces-landmark--click-to-cancel--consumer-prot",
@@ -3597,7 +3597,7 @@
         "promised": "2026-10-06",
         "lastUpdated": "2026-10-06"
       },
-      "rationale": "Planned introduction announced Oct 6, 2026; no introduced bill found in the corpus.",
+      "rationale": "Planned introduction announced Oct 6, 2026; no introduced bill found in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-to-introduce-power-act-allowing-new-yorkers-to-sue",
@@ -3790,7 +3790,7 @@
         "taken": "2026-02-20",
         "lastUpdated": "2026-02-20"
       },
-      "rationale": "ELURP launched February 20, 2026 for one site; the review was set to conclude within 90 days, and no outcome is reported in the corpus.",
+      "rationale": "ELURP launched February 20, 2026 for one site; the review was set to conclude within 90 days, and no outcome is reported in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/02/mamdani-administration-begins-first-ever-expedited-review-of-aff",
@@ -3909,7 +3909,7 @@
         "taken": "2026-04-08",
         "lastUpdated": "2026-05-01"
       },
-      "rationale": "Pause announced April 2026 for six months with a study; the study result and any decision after the pause are not found in the corpus.",
+      "rationale": "Pause announced April 2026 for six months with a study; the study result and any decision after the pause are not found in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/04/transcript--mayor-mamdani-joins-rev--sharpton-to-deliver-remarks",
@@ -4859,7 +4859,7 @@
         "taken": "2026-10-12",
         "lastUpdated": "2026-10-12"
       },
-      "rationale": "Review directed Oct. 12, 2026 and reforms announced; the review is ongoing and no findings are in the corpus.",
+      "rationale": "Review directed Oct. 12, 2026 and reforms announced; the review is ongoing and no findings are in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-directs-first-comprehensive-review-of-nypd-use-of-",
@@ -5027,7 +5027,7 @@
         "taken": "2026-07-02",
         "lastUpdated": "2026-07-02"
       },
-      "rationale": "Mayor's July 2, 2026 remarks state the adopted budget raised hate crime prevention funding by more than 800%; no line-item confirmation in the corpus.",
+      "rationale": "Mayor's July 2, 2026 remarks state the adopted budget raised hate crime prevention funding by more than 800%; no line-item confirmation in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/07/transcript--mayor-mamdani-joins-nypd-commissioner-jessica-s--tis0",
@@ -5140,7 +5140,7 @@
         "taken": "2026-10-15",
         "lastUpdated": "2026-10-15"
       },
-      "rationale": "Dismissal reported Oct. 15, 2026 per the mayor's statement; whether the federal government appealed is not in the corpus.",
+      "rationale": "Dismissal reported Oct. 15, 2026 per the mayor's statement; whether the federal government appealed is not in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/10/statement-from-mayor-mamdani-on-federal-court-dismissal-of-lawsu",
@@ -5175,7 +5175,7 @@
         "taken": "2026-09-14",
         "lastUpdated": "2026-09-14"
       },
-      "rationale": "Lawsuit filed Sept. 14, 2026; no ruling reported in the corpus.",
+      "rationale": "Lawsuit filed Sept. 14, 2026; no ruling reported in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/09/new-york-city-leads-cities-and-counties-in-lawsuit-challenging-f",
@@ -5252,7 +5252,7 @@
         "taken": "2026-08-12",
         "lastUpdated": "2026-08-12"
       },
-      "rationale": "Mayor's Aug. 12, 2026 remarks cite the enacted budget line and total investment above $150M; the adoption date is not stated in the corpus.",
+      "rationale": "Mayor's Aug. 12, 2026 remarks cite the enacted budget line and total investment above $150M; the adoption date is not stated in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/08/remarks-as-prepared--mayor-mamdani-makes-an-announcement-on-stan",
@@ -5503,7 +5503,7 @@
         "taken": "2026-05-15",
         "lastUpdated": "2026-05-15"
       },
-      "rationale": "May 15, 2026 executive budget proposal baselines $31.7M; adoption of the final budget not confirmed in the corpus.",
+      "rationale": "May 15, 2026 executive budget proposal baselines $31.7M; adoption of the final budget not confirmed in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-baselines--31-7-million-for-new-york-city-s-public",
@@ -5982,7 +5982,7 @@
         "taken": "2026-01-15",
         "lastUpdated": "2026-01-15"
       },
-      "rationale": "Case filed in State Supreme Court Jan 15, 2026; no outcome found in the corpus.",
+      "rationale": "Case filed in State Supreme Court Jan 15, 2026; no outcome found in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/01/new-era-of-accountability--mamdani-administration-s-dcwp-sues-mo",
@@ -6359,7 +6359,7 @@
         "taken": "2026-07-27",
         "lastUpdated": "2026-07-27"
       },
-      "rationale": "RFP and discount plan announced Jul 27, 2026; operators not yet selected in the corpus.",
+      "rationale": "RFP and discount plan announced Jul 27, 2026; operators not yet selected in the official releases reviewed.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-unveils-30--discount---including-all-produce--all-",
