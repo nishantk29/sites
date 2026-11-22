@@ -62,3 +62,62 @@ export function nycgovFetch() {
 }
 
 export const basic = (password, user = 'reviewer') => `Basic ${btoa(`${user}:${password}`)}`;
+
+export const ACCESS = {
+  team: 'access.test.cloudflareaccess.com',
+  aud: 'test-aud-promise-tracker-review',
+  emails: 'nishant2911@gmail.com,nishantpk29@gmail.com',
+};
+
+export function accessEnv(extra = {}) {
+  return {
+    ACCESS_TEAM: ACCESS.team,
+    ACCESS_AUD: ACCESS.aud,
+    ACCESS_EMAILS: ACCESS.emails,
+    ...extra,
+  };
+}
+
+export async function makeTestAccessKey(kid = 'test-key-1') {
+  const pair = await crypto.subtle.generateKey(
+    { name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' },
+    true,
+    ['sign', 'verify'],
+  );
+  const publicJwk = await crypto.subtle.exportKey('jwk', pair.publicKey);
+  publicJwk.kid = kid;
+  publicJwk.alg = 'RS256';
+  publicJwk.use = 'sig';
+  return { kid, privateKey: pair.privateKey, jwks: { keys: [publicJwk] } };
+}
+
+function b64url(bytes) {
+  let s = '';
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+export async function signAccessJwt(key, claims = {}, headerExtra = {}) {
+  const now = Math.floor(Date.now() / 1000);
+  const payload = {
+    aud: [ACCESS.aud],
+    email: 'nishant2911@gmail.com',
+    exp: now + 3600,
+    nbf: now - 10,
+    iat: now - 10,
+    iss: `https://${ACCESS.team}`,
+    type: 'app',
+    sub: 'nishant2911@gmail.com',
+    ...claims,
+  };
+  const header = { alg: 'RS256', typ: 'JWT', kid: key.kid, ...headerExtra };
+  const enc = (obj) => b64url(new TextEncoder().encode(JSON.stringify(obj)));
+  const signingInput = `${enc(header)}.${enc(payload)}`;
+  const sig = new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key.privateKey, new TextEncoder().encode(signingInput)));
+  return `${signingInput}.${b64url(sig)}`;
+}
+
+export function accessHeaders(jwt, extra = {}) {
+  return { 'Cf-Access-Jwt-Assertion': jwt, ...extra };
+}
+

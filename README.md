@@ -41,12 +41,14 @@ npm run dev        # wrangler dev on http://localhost:8787 (local KV is simulate
 
 Routes: `/` (index), `/<id>/` (tracker), `/<id>/data.json`, `/methodology/`, `/review` and `/review.json` (private), and a 404 page.
 
-To use the review queue locally, run `node scripts/make-dev-vars.mjs`. It writes an uncommitted `.dev.vars` file with a random `REVIEW_TOKEN`. To trigger the cron locally against the real nyc.gov API:
+To trigger the cron locally against the real nyc.gov API:
 
 ```sh
 npx wrangler dev --port 8787 --test-scheduled
-node e2e/cron-local.mjs   # hits /__scheduled, then saves /review.json to CRON-LOCAL-RUN.json (untracked)
+node e2e/cron-local.mjs   # hits /__scheduled, then saves the run log to CRON-LOCAL-RUN.json (untracked)
 ```
+
+The live review queue is behind Cloudflare Access. Local `wrangler dev` uses the same `ACCESS_*` vars from `wrangler.jsonc`, so `/review` returns 401 without a valid Access JWT. Unit tests cover authenticated queue behavior with a generated RSA key.
 
 `npm run fonts` re-copies the font files from `node_modules` into `public/fonts/`. You only need it when upgrading the font packages.
 
@@ -115,12 +117,12 @@ The weekly job runs every Monday at 13:00 UTC, through the `scheduled` handler. 
 
 The job never edits items, statuses or data files. KV writes stay small: at most one write per new candidate (capped at 200 per run), one state write per adapter and one run log per politician.
 
-**Viewing the queue.** `/review` (HTML) and `/review.json` use HTTP Basic auth. Any username works, and the password must equal the `REVIEW_TOKEN` secret. If the secret is not set, the queue answers 503 rather than opening up. Responses are `noindex` and `no-store`. Candidates are grouped by politician, newest first. Each one shows its matched items, the suggested section (action or promise, a heuristic) and a copy-ready JSON source entry.
+**Viewing the queue.** `/review` (HTML) and `/review.json` are protected by Cloudflare Access (one-time PIN to an allowlisted email) and a Worker check of the `Cf-Access-Jwt-Assertion` header. The Worker verifies the RS256 signature against the team's JWKS, and checks `aud`, `iss`, `exp`/`nbf` and that the email claim is in `ACCESS_EMAILS`. `ACCESS_TEAM`, `ACCESS_AUD` and `ACCESS_EMAILS` are plain Worker vars (the AUD tag is not a secret). If any is missing, the queue answers 503 rather than opening up. Responses are `noindex` and `no-store`. Candidates are grouped by politician, newest first. Each one shows its matched items, the suggested section (action or promise, a heuristic) and a copy-ready JSON source entry.
 
 **Dismissing.** Each candidate has a Dismiss button, which sends `POST /review/dismiss` with form field `key` or JSON `{ "key": ... }`. Dismissing only marks the candidate. Use `/review?show=all` to see dismissed ones.
 
-**Running now.** `POST /review/run` runs the same job as the cron and returns the run log, so you can check the live cron on demand:
-`curl -u reviewer:$REVIEW_TOKEN -X POST https://<host>/review/run`
+**Running now.** `POST /review/run` runs the same job as the cron and returns the run log, so you can check the live cron on demand after signing in through Access:
+`curl --location-trusted -X POST https://<host>/review/run`
 
 **Applying a change.** The site changes only through a pull request that edits the data file:
 
@@ -147,7 +149,6 @@ When a key is missing, the adapter returns no documents and the run log records 
 Secrets are set on the Worker and never committed. Set them with:
 
 ```sh
-wrangler secret put REVIEW_TOKEN
 wrangler secret put LEGISTAR_TOKEN
 wrangler secret put CONGRESS_GOV_API_KEY
 wrangler secret put OPENSTATES_API_KEY

@@ -1,7 +1,8 @@
-// Creates an uncommitted .dev.vars with a random local REVIEW_TOKEN for
-// `wrangler dev`, unless one already exists. Never used in production.
-import { existsSync, writeFileSync } from 'node:fs';
-import { randomBytes } from 'node:crypto';
+// Access vars for /review live in wrangler.jsonc (ACCESS_TEAM, ACCESS_AUD,
+// ACCESS_EMAILS). They are not secrets. This script used to write a local
+// REVIEW_TOKEN; that path is gone. It now leaves .dev.vars alone if present
+// and otherwise does nothing.
+import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +10,5 @@ const file = join(dirname(fileURLToPath(import.meta.url)), '..', '.dev.vars');
 if (existsSync(file)) {
   console.log('.dev.vars already exists; leaving it alone');
 } else {
-  writeFileSync(file, `REVIEW_TOKEN="${randomBytes(16).toString('hex')}"\n`, { mode: 0o600 });
-  console.log('wrote .dev.vars with a random local REVIEW_TOKEN');
+  console.log('No .dev.vars needed for review auth; ACCESS_* vars come from wrangler.jsonc');
 }

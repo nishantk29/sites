@@ -1,8 +1,8 @@
 // End-to-end checks against a running `wrangler dev` (default http://localhost:8787).
 // Usage: start `npx wrangler dev --port 8787` in another shell, then `npm run e2e`.
-// Env: BASE_URL, CHROME_PATH (default /usr/bin/google-chrome), REVIEW_TOKEN (optional, else read from .dev.vars).
+// Env: BASE_URL, CHROME_PATH (default /usr/bin/google-chrome), ACCESS_JWT (optional, for an authenticated /review check).
 import { chromium } from 'playwright-core';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,13 +11,6 @@ const BASE = process.env.BASE_URL || 'http://localhost:8787';
 const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const SHOTS = join(ROOT, 'e2e', 'screenshots');
 mkdirSync(SHOTS, { recursive: true });
-
-function reviewToken() {
-  if (process.env.REVIEW_TOKEN) return process.env.REVIEW_TOKEN;
-  const f = join(ROOT, '.dev.vars');
-  if (!existsSync(f)) return null;
-  return /^REVIEW_TOKEN\s*=\s*"?([^"\n]+)"?/m.exec(readFileSync(f, 'utf8'))?.[1] || null;
-}
 
 let passed = 0;
 const failures = [];
@@ -252,14 +245,18 @@ try {
 
   console.log('\n[review]');
   const ctx = await browser.newContext();
-  await check('/review requires auth (401 or 503 when unconfigured)', async () => {
-    const res = await ctx.request.get(`${BASE}/review`);
-    assert([401, 503].includes(res.status()), `status ${res.status()}`);
+  await check('/review requires auth (401, 503, or 302 via Access)', async () => {
+    const res = await ctx.request.get(`${BASE}/review`, { maxRedirects: 0 });
+    assert([401, 403, 503, 302].includes(res.status()), `status ${res.status()}`);
+    if (res.status() === 302) {
+      const loc = res.headers()['location'] || '';
+      assert(loc.includes('cloudflareaccess.com'), `redirect ${loc}`);
+    }
   });
-  const token = reviewToken();
-  if (token) {
-    await check('/review with auth is 200, noindex, no-store', async () => {
-      const res = await ctx.request.get(`${BASE}/review`, { headers: { authorization: `Basic ${Buffer.from(`e2e:${token}`).toString('base64')}` } });
+  const jwt = process.env.ACCESS_JWT;
+  if (jwt) {
+    await check('/review with Access JWT is 200, noindex, no-store', async () => {
+      const res = await ctx.request.get(`${BASE}/review`, { headers: { 'Cf-Access-Jwt-Assertion': jwt }, maxRedirects: 0 });
       assert(res.status() === 200, `status ${res.status()}`);
       assert(res.headers()['cache-control'] === 'no-store', 'cache-control');
       assert((await res.text()).includes('<meta name="robots" content="noindex">'), 'noindex');
