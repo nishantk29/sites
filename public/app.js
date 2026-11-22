@@ -17,7 +17,7 @@
     if (!toggle) return;
     var dark = effectiveTheme() === 'dark';
     toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    toggle.textContent = 'Dark theme';
+    toggle.textContent = 'Dark';
   }
   if (toggle) {
     toggle.hidden = false;
@@ -79,6 +79,12 @@
       var visible = block.querySelectorAll('[data-item]:not([hidden])').length;
       var empty = block.querySelector('[data-empty]');
       if (empty && items.length) empty.hidden = visible > 0;
+      var sc = block.querySelector('[data-section-count]');
+      if (sc) {
+        var total = items.length;
+        var noun = total === 1 ? 'item' : 'items';
+        sc.textContent = visible === total ? total + ' ' + noun : visible + ' of ' + total + ' ' + noun;
+      }
     });
     var text = shown === rows.length ? 'Showing all ' + rows.length + ' items.' : 'Showing ' + shown + ' of ' + rows.length + ' items.';
     if (counter && text !== lastText) { counter.textContent = text; lastText = text; }

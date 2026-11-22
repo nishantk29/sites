@@ -153,7 +153,7 @@ wrangler secret put CONGRESS_GOV_API_KEY
 wrangler secret put OPENSTATES_API_KEY
 ```
 
-Before the first deploy, create a KV namespace and replace `REPLACE_WITH_KV_ID` in `wrangler.jsonc` with its id.
+The review queue namespace id is set in `wrangler.jsonc`; local dev uses a simulated namespace.
 
 ## How to add a politician
 

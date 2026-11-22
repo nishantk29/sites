@@ -30,7 +30,7 @@ ${FONTS.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" 
   <div class="wrap site-head-inner">
     <p class="site-name"><a href="/">${SITE_NAME}</a></p>
     <nav class="site-nav" aria-label="Site">${nav}</nav>
-    <button type="button" class="theme-toggle" data-theme-toggle hidden aria-pressed="false">Dark theme</button>
+    <button type="button" class="theme-toggle" data-theme-toggle hidden aria-pressed="false" aria-label="Dark theme">Dark</button>
   </div>
 </header>
 <main id="main" tabindex="-1">
@@ -182,6 +182,11 @@ export function countText(shown, total) {
   return shown === total ? `Showing all ${total} items.` : `Showing ${shown} of ${total} items.`;
 }
 
+export function sectionCountText(shown, total) {
+  const noun = total === 1 ? 'item' : 'items';
+  return shown === total ? `${total} ${noun}` : `${shown} of ${total} ${noun}`;
+}
+
 export function renderTracker(p, f) {
   const byId = new Map(p.items.map((i) => [i.id, i]));
   const advancedBy = new Map();
@@ -199,7 +204,7 @@ export function renderTracker(p, f) {
     const anyVisible = items.some((i) => itemMatches(i, p, f));
     const hideBlock = f.section && f.section !== s.id;
     return `<section class="tracker-section" id="section-${s.id}" data-section-block="${s.id}" aria-labelledby="h-${s.id}"${hideBlock ? ' hidden' : ''}>
-      <h2 id="h-${s.id}" class="section-h"><span class="kicker">${esc(s.kicker)}</span> ${esc(s.label)}</h2>
+      <h2 id="h-${s.id}" class="section-h"><span class="kicker">${esc(s.kicker)}</span> ${esc(s.label)} <span class="section-count tabular" data-section-count>${sectionCountText(items.filter((i) => itemMatches(i, p, f)).length, items.length)}</span></h2>
       ${items.length ? `<ol class="items">${items.map((i) => renderItem(i, p, byId, advancedBy, f)).join('\n')}</ol>` : ''}
       <p class="empty" data-empty${items.length && anyVisible ? ' hidden' : ''}>${items.length ? 'No items in this section match the current filters.' : 'Nothing recorded in this section yet.'}</p>
     </section>`;

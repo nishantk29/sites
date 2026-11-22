@@ -11,3 +11,6 @@ CRON-LOCAL-RUN.json
 BUILD-REPORT.md
 test/.tmp/
 e2e/screenshots/
+*-REPORT.md
+CRON-LOCAL-RUN.json
+e2e/screenshots/

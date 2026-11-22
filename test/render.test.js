@@ -143,3 +143,22 @@ describe('real data file', () => {
     }
   });
 });
+
+describe('section counts and robots.txt', () => {
+  it('each section heading shows its item count, narrowed by filters', async () => {
+    const html = await (await get('/zohran-mamdani/')).text();
+    for (const id of ['platform', 'promise', 'action']) {
+      const n = politicians[0].items.filter((i) => i.section === id).length;
+      expect(html).toMatch(new RegExp(`id="h-${id}"[^>]*>.*?data-section-count>${n} ${n === 1 ? 'item' : 'items'}<`));
+    }
+    const filtered = await (await get('/zohran-mamdani/?section=action')).text();
+    expect(filtered).toMatch(/id="h-platform"[^>]*>.*?data-section-count>0 of \d+ items?</);
+  });
+
+  it('public/robots.txt disallows /review only', async () => {
+    const { readFileSync } = await import('node:fs');
+    const txt = readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8');
+    expect(txt).toMatch(/^Disallow: \/review$/m);
+    expect(txt.match(/^Disallow:/gm)).toHaveLength(1);
+  });
+});

@@ -172,6 +172,7 @@ main:focus { outline: none; }
 /* ---------- section headings ---------- */
 .section-h { font-size: var(--fs-xl); line-height: 1.15; letter-spacing: -0.01em; margin: var(--s6) 0 var(--s3); }
 .section-h .kicker { display: block; margin-bottom: var(--s1); }
+.section-count { font-family: var(--sans); font-size: var(--fs-sm); font-weight: 400; color: var(--ink-2); letter-spacing: 0; white-space: nowrap; }
 .tracker-section:first-of-type .section-h { margin-top: var(--s4); }
 
 /* ---------- tracker layout ---------- */
@@ -281,6 +282,18 @@ select { cursor: pointer; }
 /* ---------- footer ---------- */
 .site-foot { border-top: 3px double var(--rule-strong); padding: var(--s4) 0 var(--s6); font-size: var(--fs-xs); color: var(--ink-2); }
 .site-foot p { margin: 0 0 var(--s1); }
+
+/* ---------- phones: one-line header, filters near the top ---------- */
+@media (max-width: 59.99rem) {
+  .rail { display: flex; flex-direction: column; }
+  .rail .filters { order: -1; }
+}
+@media (max-width: 29.99rem) {
+  .site-head-inner { flex-wrap: nowrap; gap: 0 var(--s3); }
+  .site-name { font-size: var(--fs-md); white-space: nowrap; }
+  .site-nav { gap: var(--s3); font-size: var(--fs-xs); }
+  .theme-toggle { padding: 0 var(--s2); }
+}
 
 /* ---------- wide screens: rail + main column ---------- */
 @media (min-width: 60rem) {
