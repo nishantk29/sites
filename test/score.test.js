@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { dateOfDay, dayOfTerm, formatScore, promiseScore, statusAsOf, termLength } from '../src/score.js';
+import { ACTION_WEIGHT_SHARE_CAP, dateOfDay, dayOfTerm, formatScore, inferredScope, inferredStage, promiseScore, SCOPE_WEIGHT, STAGE_CREDIT, stagedScore, statusAsOf, termLength } from '../src/score.js';
 import { ROOT } from './helpers.js';
 
 const mamdani = JSON.parse(readFileSync(join(ROOT, 'data', 'politicians', 'zohran-mamdani.json'), 'utf8'));
@@ -63,14 +63,15 @@ describe('promiseScore', () => {
     expect(promiseScore(pol(items, { reviewedThrough: '2030-06-01' })).w).toBe(1);
   });
 
-  it('reproduces the published Mamdani numbers (4.7 on day 326 of 1,461)', () => {
+  it('reproduces the published Mamdani numbers (4.7 on day 327 of 1,461); actions still do not count', () => {
     const s = promiseScore(mamdani);
     expect(s.counts).toEqual({ kept: 4, in_progress: 55, stalled: 2, broken: 1, not_started: 21 });
-    expect(s.day).toBe(326);
+    expect(s.day).toBe(327);
     expect(s.full).toBe(1461);
-    expect(s.w).toBeCloseTo(0.223, 3);
+    expect(s.w).toBeCloseTo(327 / 1461, 6);
     expect(s.score).toBe(4.7);
     expect(formatScore(s)).toBe('4.7');
+    expect(mamdani.items.filter((i) => i.id === 'act-citi-bike-member-cap' || i.id === 'act-empire-bin-rollout')).toHaveLength(2);
   });
 
   it('reads status as of a date from history', () => {
@@ -93,5 +94,82 @@ describe('promiseScore', () => {
     expect(march.score).toBe(Math.round((10 * 5.5) / (6 + w) * 10) / 10);
     const now = promiseScore(pol(items));
     expect(now.counts).toEqual({ kept: 6, in_progress: 2, stalled: 0, broken: 0, not_started: 0 });
+  });
+});
+
+describe('stagedScore', () => {
+  it('maps stages and scope defaults', () => {
+    expect(inferredStage('kept')).toBe('in_effect');
+    expect(inferredStage('in_progress')).toBe('rolling_out');
+    expect(inferredStage('stalled')).toBe('announced');
+    expect(inferredStage('not_started')).toBe('none');
+    expect(inferredStage('broken')).toBe('none');
+    expect(STAGE_CREDIT.announced).toBe(0.15);
+    expect(STAGE_CREDIT.funded).toBe(0.4);
+    expect(STAGE_CREDIT.rolling_out).toBe(0.7);
+    expect(STAGE_CREDIT.in_effect).toBe(1);
+    expect(SCOPE_WEIGHT.narrow).toBe(1);
+    expect(SCOPE_WEIGHT.major).toBe(2);
+    expect(SCOPE_WEIGHT.citywide).toBe(3);
+    expect(inferredScope({ id: 'a', section: 'platform' }, { featured: ['a'] })).toBe('citywide');
+    expect(inferredScope({ id: 'b', section: 'action' })).toBe('narrow');
+    expect(inferredScope({ id: 'c', section: 'platform' })).toBe('major');
+    expect(inferredScope({ id: 'd', section: 'action', scope: 'citywide' })).toBe('citywide');
+  });
+
+  it('kept citywide = 10, announced citywide = 1.5, none = 0, broken stays in the denominator at 0 credit', () => {
+    const items = [
+      item('kept', 'platform', { id: 'a', scope: 'citywide' }),
+      item('kept', 'platform', { id: 'b', scope: 'citywide' }),
+      item('kept', 'platform', { id: 'c', scope: 'citywide' }),
+      item('kept', 'platform', { id: 'd', scope: 'citywide' }),
+      item('kept', 'platform', { id: 'e', scope: 'citywide' }),
+    ];
+    expect(stagedScore(pol(items)).score).toBe(10);
+    const announced = items.map((it, i) => ({ ...it, status: i === 0 ? 'kept' : 'in_progress', stage: i === 0 ? 'in_effect' : 'announced', scope: 'citywide' }));
+    // 3 + 4*3*0.15 = 3 + 1.8 = 4.8, den 15, 10*4.8/15 = 3.2
+    expect(stagedScore(pol(announced)).score).toBe(3.2);
+    const withBroken = [...items, item('broken', 'platform', { id: 'f', scope: 'citywide' })];
+    // num 15, den 18, 10*15/18 = 8.333 → 8.3
+    expect(stagedScore(pol(withBroken)).score).toBe(8.3);
+  });
+
+  it('caps action weight at 25% of promise weight so announcements cannot inflate the score unboundedly', () => {
+    const promises = Array.from({ length: 5 }, () => item('kept', 'platform', { scope: 'citywide' })); // Wp = 15
+    const actions = Array.from({ length: 40 }, () => item('kept', 'action', { scope: 'citywide' })); // Wa = 120, cap = 3.75
+    const s = stagedScore(pol([...promises, ...actions]));
+    expect(s.actionCap).toBeCloseTo(15 * ACTION_WEIGHT_SHARE_CAP, 6);
+    expect(s.actionScale).toBeCloseTo((15 * ACTION_WEIGHT_SHARE_CAP) / 120, 6);
+    expect(s.score).toBe(10); // all in effect, cap does not change a unanimous 10
+    // Five announced citywide promises (reviewed, 15% credit) plus many done
+    // actions would be ~9.1 without the cap and 3.2 with it.
+    const announced = Array.from({ length: 5 }, () => item('in_progress', 'platform', { scope: 'citywide', stage: 'announced' }));
+    const padded = stagedScore(pol([...announced, ...actions]));
+    expect(padded.reviewed).toBe(5);
+    expect(padded.score).toBe(3.2);
+    expect(padded.score).toBeLessThan(5);
+  });
+
+  it('actions alone, or fewer than 5 reviewed promises, are not enough data', () => {
+    expect(stagedScore(pol(Array.from({ length: 20 }, () => item('kept', 'action')))).score).toBeNull();
+    const four = [item('kept'), item('kept'), item('kept'), item('kept')];
+    expect(stagedScore(pol(four)).reason).toBe('not-enough-data');
+  });
+
+  it('uses the same rules for every politician and keeps the old Mamdani score computable', () => {
+    expect(promiseScore(mamdani).score).toBe(4.7);
+    const a = stagedScore(mamdani);
+    const clone = { ...mamdani, id: 'someone-else', name: 'Other Official' };
+    expect(stagedScore(clone).score).toBe(a.score);
+    expect(a.score).not.toBeNull();
+    expect(a.reviewed).toBeGreaterThanOrEqual(5);
+    const citi = a.rows.find((r) => r.id === 'act-citi-bike-member-cap');
+    const bins = a.rows.find((r) => r.id === 'act-empire-bin-rollout');
+    expect(citi.stage).toBe('announced');
+    expect(citi.credit).toBe(0.15);
+    expect(citi.scope).toBe('major');
+    expect(bins.stage).toBe('rolling_out');
+    expect(bins.credit).toBe(0.7);
+    expect(bins.scope).toBe('citywide');
   });
 });

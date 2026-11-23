@@ -64,7 +64,7 @@ describe('politician data files', () => {
   });
 
   it('rejects broken referential integrity', () => {
-    const { data, file } = files[0];
+    const { data, file } = files.find((f) => f.data.items.some((i) => i.section === 'action'));
     const bad = structuredClone(data);
     bad.items.push({ ...structuredClone(bad.items.find((i) => i.section === 'action')), id: 'bad-action', advances: ['does-not-exist'], topics: ['no-such-topic'] });
     const errors = validatePolitician(bad, file);

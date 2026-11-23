@@ -4,7 +4,7 @@
 // lives in public/styles.css. No inline styles (the CSP forbids them).
 import { SECTIONS, STATUSES, esc, formatDate, formatShortDate, lastUpdated, maxDate, statusLabel } from './lib.js';
 import { hasFilters, itemMatches, searchText } from './filters.js';
-import { PROMISE_SECTIONS, dateOfDay, promiseScore } from './score.js';
+import { ACTION_WEIGHT_SHARE_CAP, PROMISE_SECTIONS, dateOfDay, dayOfTerm, promiseScore, stagedScore } from './score.js';
 import { compareChart, gauge, historyIsThin, monthlyProgress, progressOverTime, statusBar, topicBreakdown, topicRows } from './charts.js';
 
 export const SITE_NAME = 'Promise Tracker';
@@ -48,7 +48,7 @@ export function headline(item) {
   return item.title;
 }
 
-const ogTags = (og) => {
+export function ogTags(og) {
   if (!og) return '';
   const tags = [
     `<meta property="og:type" content="profile">`,
@@ -92,7 +92,6 @@ ${ogTags(og)}<link rel="preload" href="/ds/fonts/inter-latin-wght-normal.woff2" 
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script src="/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -100,7 +99,6 @@ ${ogTags(og)}<link rel="preload" href="/ds/fonts/inter-latin-wght-normal.woff2" 
   <nav class="wrap nk-nav__in" aria-label="Site">
     <a class="nk-nav__brand" href="/">${SITE_NAME}</a>
     <ul class="nk-nav__links">${links}</ul>
-    <button type="button" class="nk-nav__theme" data-theme-toggle hidden aria-pressed="false" aria-label="Dark theme">Dark</button>
   </nav>
 </header>
 <main id="main" tabindex="-1">
@@ -273,15 +271,20 @@ const termDates = (h) => `${formatShortDate(h.termStart)} – ${formatShortDate(
 
 /** Score each holder of the seat at the same day of their term; only holders with data get a number. */
 export function compareHolders(p, seat, politicians) {
-  const day = promiseScore(p).day;
+  const day = stagedScore(p).asOf && p.termStart ? dayOfTerm(p.termStart, stagedScore(p).asOf) : promiseScore(p).day;
   const byId = new Map(politicians.map((x) => [x.id, x]));
   return seat.holders.map((h) => {
     const pol = h.politicianId ? byId.get(h.politicianId) : null;
     const isSelf = h.politicianId === p.id;
-    if (!pol || !pol.items.length) return { holder: h, isSelf, result: null };
+    if (!pol || !pol.items.length) return { holder: h, isSelf, result: null, full: null };
     const asOf = isSelf ? p.reviewedThrough : dateOfDay(h.termStart, day);
-    if (!isSelf && asOf > pol.reviewedThrough) return { holder: h, isSelf, result: null, note: `Only checked through ${formatDate(pol.reviewedThrough)}.` };
-    return { holder: h, isSelf, result: promiseScore(pol, { asOf }) };
+    if (!isSelf && asOf > pol.reviewedThrough) return { holder: h, isSelf, result: null, full: stagedScore(pol, { asOf: pol.reviewedThrough }), note: `Only checked through ${formatDate(pol.reviewedThrough)}.` };
+    return {
+      holder: h,
+      isSelf,
+      result: stagedScore(pol, { asOf }),
+      full: isSelf ? stagedScore(pol, { asOf: pol.reviewedThrough }) : stagedScore(pol, { asOf: pol.reviewedThrough }),
+    };
   });
 }
 
@@ -293,9 +296,10 @@ function compareBlock(p, seat, politicians) {
   const cell = (r) => {
     const h = r.holder;
     const res = r.result;
+    const fullNote = r.full && r.full.score != null && !(r.isSelf) ? `Full term: ${r.full.score.toFixed(1)} / 10` : (res && res.reviewed != null ? `${res.reviewed} reviewed campaign or in-office promises` : '');
     const body = !res
       ? `<p class="muted">${esc(r.note || NOT_GATHERED)}</p>`
-      : `<b class="num cmp__score">${esc(scoreText(res))}${res.score != null ? ' <span class="sub">/ 10</span>' : ''}</b><p class="foot">${res.counts.kept} done, ${res.counts.in_progress} being worked on, ${res.counts.not_started} not started</p>`;
+      : `<b class="num cmp__score">${esc(scoreText(res))}${res.score != null ? ' <span class="sub">/ 10</span>' : ''}</b><p class="foot">${esc(fullNote)}</p>`;
     return `<div><p class="sub">${r.isSelf ? 'Now' : 'Before'}</p><h3 class="title3">${esc(h.name)}</h3><p class="foot">${esc(termDates(h))}</p>${body}</div>`;
   };
   const chartRows = rows.map((r) => ({ name: r.holder.name, score: r.result?.score ?? null, note: r.result ? 'Not enough data yet' : 'Not gathered yet' }));
@@ -303,7 +307,7 @@ function compareBlock(p, seat, politicians) {
   <div class="nk-head"><h2 class="title1" id="cmp-h">Compared with ${esc(seat.pastLabel || 'earlier holders of this office')}</h2><p>Each score is from day ${num(day)} of that person’s term, counting only promises we’ve checked against sources.</p></div>
   <div class="cmp">${rows.map(cell).join('')}</div>
   <div class="cmp__chart">${responsive(compareChart(chartRows), compareChart(chartRows, { narrow: true }))}</div>
-  <p class="chart-note">Term dates: ${sources.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(u.includes('wikipedia.org/wiki/') ? decodeURIComponent(u.split('/wiki/')[1]).replace(/_/g, ' ') + ', Wikipedia' : u)}</a>`).join(', ')}.</p>
+  <p class="chart-note">Term dates: ${sources.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(u.includes('green-book-mayors') ? 'NYC Green Book, Mayors of the City of New York' : u.includes('wikipedia.org/wiki/') ? decodeURIComponent(u.split('/wiki/')[1]).replace(/_/g, ' ') + ', Wikipedia' : u)}</a>`).join(', ')}.</p>
 </div></section>`;
 }
 
@@ -424,6 +428,10 @@ export function workedExample(p) {
   lines.push(`Points: ${c.kept} × 1 + ${c.in_progress} × ½ = ${fix(s.num)}.`);
   lines.push(`Out of: ${c.kept} + ${c.in_progress} + ${c.stalled} + ${c.broken} + ${fix(s.w, 3)} × ${c.not_started} = ${fix(s.den)}.`);
   lines.push(s.score == null ? 'That is not enough checked promises to give a score yet.' : `Score: 10 × ${fix(s.num)} ÷ ${fix(s.den)} = ${s.score.toFixed(1)} out of 10.`);
+  const neu = stagedScore(p);
+  if (neu.score != null) {
+    lines.push(`The staged-credit score for the same day is ${neu.score.toFixed(1)} out of 10. Actions are included, but their weight is capped at ${Math.round(ACTION_WEIGHT_SHARE_CAP * 100)}% of the promise weight.`);
+  }
   return { s, lines };
 }
 
@@ -432,13 +440,29 @@ export function renderAboutScore(politicians) {
   const examples = withData.map((p) => { const { lines } = workedExample(p); return `<div class="example"><h3 class="title3"><a href="/${esc(p.id)}/">${esc(p.name)}</a></h3><ol class="example__steps">${lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></div>`; }).join('');
   const body = `<section class="hero hero--page"><div class="wrap prose">
   <p class="hero__kicker">How the score works</p>
-  <h1 class="title1">One number for how many promises got done</h1>
-  <p class="lead">The promise score runs from 0 to 10. It is worked out the same way for everyone, from the statuses shown on each page.</p>
+  <h1 class="title1">One number for how far promises have got</h1>
+  <p class="lead">The score runs from 0 to 10. It is worked out the same way for everyone, from official sources linked on each page. Credit is given in stages, not only when something is finished.</p>
 </div></section>
 <section class="section"><div class="wrap prose">
+  <h2 class="title2" id="stages">Staged credit</h2>
+  <p>Each promise gets credit only for the latest stage an official source supports:</p>
+  <ul class="nk-links score-table">
+    <li><span>No action</span><p>0%</p></li>
+    <li><span>Announced</span><p>15%</p></li>
+    <li><span>Funded or legislated</span><p>40%</p></li>
+    <li><span>Rolling out</span><p>70%</p></li>
+    <li><span>In effect and measured</span><p>100%</p></li>
+  </ul>
+  <p>A promise that is broken, reversed or dropped gets 0% and still counts in the denominator, so it brings the score down. Every stage needs an official source.</p>
+  <h2 class="title2" id="weights">Weights</h2>
+  <p>Not every item is the same size. A citywide or core campaign pledge is weighted 3, a major program 2, and a narrow or local item 1. The weight is written down from that rubric, not from a hunch.</p>
+  <p>Standalone actions count too, but their total weight is capped at 25% of the promise weight, so a run of announcements cannot inflate the score without bound.</p>
+  <h2 class="title2" id="comparison">Comparing people</h2>
+  <p>The same rules apply to every official. A score is published only when at least five campaign or in-office promises have an official-source status other than “Not started.” If a record is too thin, the page says “Not enough record yet” rather than guessing. When two terms are compared, each person is scored at the same day of their term, so a first-year record is not judged against a full term.</p>
   <h2 class="title2">What counts</h2>
-  <p>Only promises count: what they ran on, and what they promised once in office. Actions, like a signed order or a new program, don’t count on their own. They already move forward the promise they belong to.</p>
-  <h2 class="title2">Points for each promise</h2>
+  <p>Campaign pledges and promises made in office always count. Standalone actions are included under the cap above. The previous formula, which counted only promises and gave a full point for Done and half a point for Working on it, is still computed and shown for comparison.</p>
+  <h2 class="title2">The previous formula</h2>
+  <p>The older promise score, still shown next to the staged-credit score, works like this.</p>
   <ul class="nk-links score-table">
     <li><span>${statusMark('kept')}</span><p>1 point</p></li>
     <li><span>${statusMark('in_progress')}</span><p>½ point</p></li>
@@ -450,7 +474,7 @@ export function renderAboutScore(politicians) {
   <h2 class="title2">Worked example, with today’s numbers</h2>
   ${examples || '<p>No one has enough checked promises for an example yet.</p>'}
   <h2 class="title2">When there’s no score</h2>
-  <p>If fewer than 5 promises have a status other than Not started, the page says “Not enough data yet” instead of a number.</p>
+  <p>If fewer than 5 promises have a status other than Not started, the page says “Not enough data yet” or “Not enough record yet” instead of a number.</p>
   <h2 class="title2">Where the statuses come from</h2>
   <p>Only from the published statuses on each page, as of the date the page was last checked. A person sets every status from the sources linked under it. Nothing from the private review queue is counted. The score only changes when the page is checked again. <a href="/methodology/">Read the method</a>.</p>
   <details class="nk-more"><summary>The formula</summary><div class="nk-more__body"><p class="num">score = 10 × (Done + ½ × Working on it) ÷ (Done + Working on it + Stuck + Broken + w × Not started), where w = days in office so far ÷ days in the full term, at most 1. Rounded to one decimal.</p></div></details>
@@ -493,13 +517,22 @@ export function renderMethodology(politicians) {
   <h2 class="title2">The weekly check</h2>
   <p>Once a week an automated job reads official sources (for example the Mayor’s press releases and executive orders, and City Council records) and matches new documents against the items on each page by keyword. It only <em>suggests</em>: its findings go to a private review queue. It also checks a few of the links on each page and flags any that have stopped working. It never changes a status, an item or a link. A person reads each suggestion, follows the source, and decides whether anything should change.</p>
 
-  <h2 class="title2">How sources are chosen</h2>
-  <p>Official sources come first: government sites, press releases, executive orders, and legislative records such as Legistar, Congress.gov and Open States. Campaign platforms are cited from archived copies so the text can’t change later. Major news outlets are used when there is no official source, or to add context. Every source linked here was fetched and read before it was cited.</p>
+  <h2 class="title2" id="sources">How sources are chosen</h2>
+  <p>Official sources come first: government sites, press releases, executive orders, and legislative records such as Legistar, Congress.gov and Open States. Campaign platforms are cited from archived copies so the text can’t change later. Major news outlets are used when there is no official source, or to add context. They are not enough, on their own, to mark something as in effect. Every source linked here was fetched and read before it was cited.</p>
 
-  <h2 class="title2">Corrections</h2>
+  <h2 class="title2" id="score">Staged-credit method</h2>
+  <p>The published score gives partial credit as a promise moves from announcement to funding, rollout and being in effect, and only when an official source supports that stage. Broken or dropped promises get no credit and still count against the score. <a href="/about-the-score/">How the score works</a>, including the weights, the cap on standalone actions, and the previous formula which is still computed.</p>
+
+  <h2 class="title2" id="weights">Weights and deductions</h2>
+  <p>Citywide or core campaign pledges are weighted 3, major programs 2, and narrow items 1. Standalone actions share a cap of 25% of the promise weight. A deduction for a broken or reversed promise is made only with an official source or a clear record of the reversal.</p>
+
+  <h2 class="title2" id="comparison">Comparison across mayors</h2>
+  <p>Everyone is scored with the same model. A comparison also lines people up at the same day of their term. If a predecessor’s official-source record is too thin, the page says “Not enough record yet.” It does not invent a score.</p>
+
+  <h2 class="title2" id="corrections">Corrections</h2>
   <p>Corrections: see the source links; this page is updated weekly.</p>
 
-  <h2 class="title2">Independence</h2>
+  <h2 class="title2" id="about">Independence</h2>
   <p>This is an independent project. It is not affiliated with any government, campaign or party, and it applies the same rules to everyone it tracks.</p>
 </div></section>`;
   return layout({

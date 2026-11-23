@@ -1,0 +1,724 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "bill-de-blasio",
+  "name": "Bill de Blasio",
+  "office": "Mayor of New York City",
+  "jurisdiction": "New York City",
+  "termStart": "2014-01-01",
+  "termStartSource": "https://www.nyc.gov/assets/home/downloads/pdf/schedules/mayors_monthly_schedule_201401.pdf",
+  "termEnd": "2021-12-31",
+  "seat": "nyc-mayor",
+  "reviewedThrough": "2021-12-31",
+  "featured": [
+    "universal-pre-k",
+    "housing-new-york-200k",
+    "vision-zero-street-safety",
+    "idnyc-municipal-id",
+    "paid-sick-leave"
+  ],
+  "topics": [
+    {
+      "id": "housing",
+      "label": "Housing",
+      "keywords": [
+        "housing",
+        "affordable housing",
+        "affordable homes",
+        "NYCHA",
+        "homeless",
+        "shelter",
+        "supportive housing",
+        "zoning"
+      ]
+    },
+    {
+      "id": "rent",
+      "label": "Rent and tenants",
+      "keywords": [
+        "rent",
+        "tenant",
+        "tenants",
+        "landlord",
+        "rent-stabilized",
+        "rent guidelines board",
+        "eviction",
+        "repairs"
+      ]
+    },
+    {
+      "id": "homeowners",
+      "label": "Homeowners",
+      "keywords": [
+        "homeowner",
+        "homeowners",
+        "deed theft",
+        "tax lien",
+        "foreclosure",
+        "home insurance"
+      ]
+    },
+    {
+      "id": "transit",
+      "label": "Transit and streets",
+      "keywords": [
+        "bus",
+        "buses",
+        "busway",
+        "bus lane",
+        "transit",
+        "MTA",
+        "subway",
+        "fare",
+        "bike lane",
+        "street safety"
+      ]
+    },
+    {
+      "id": "childcare",
+      "label": "Childcare",
+      "keywords": [
+        "childcare",
+        "child care",
+        "2-K",
+        "3-K",
+        "pre-K",
+        "early childhood",
+        "baby"
+      ]
+    },
+    {
+      "id": "groceries",
+      "label": "Groceries and food",
+      "keywords": [
+        "grocery",
+        "groceries",
+        "grocery store",
+        "SNAP",
+        "food assistance",
+        "produce"
+      ]
+    },
+    {
+      "id": "consumer-protection",
+      "label": "Consumer protection",
+      "keywords": [
+        "junk fee",
+        "junk fees",
+        "hidden fee",
+        "hidden fees",
+        "click to cancel",
+        "subscription",
+        "DCWP",
+        "consumer"
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Community safety",
+      "keywords": [
+        "NYPD",
+        "police",
+        "public safety",
+        "community safety",
+        "crisis response",
+        "gun violence",
+        "violence prevention"
+      ]
+    },
+    {
+      "id": "justice",
+      "label": "Justice and jails",
+      "keywords": [
+        "Rikers",
+        "jail",
+        "jails",
+        "correction",
+        "probation",
+        "CCRB",
+        "judges"
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "keywords": [
+        "health care",
+        "hospital",
+        "clinic",
+        "public health",
+        "mental health",
+        "Medicaid",
+        "Health + Hospitals"
+      ]
+    },
+    {
+      "id": "lgbtq",
+      "label": "LGBTQIA+",
+      "keywords": [
+        "LGBTQIA+",
+        "LGBTQ",
+        "transgender",
+        "trans",
+        "gender-affirming",
+        "queer"
+      ]
+    },
+    {
+      "id": "labor",
+      "label": "Labor and wages",
+      "keywords": [
+        "worker",
+        "workers",
+        "labor",
+        "union",
+        "delivery worker",
+        "deliverista",
+        "wage",
+        "minimum wage"
+      ]
+    },
+    {
+      "id": "taxes",
+      "label": "Taxes and revenue",
+      "keywords": [
+        "tax",
+        "taxes",
+        "property tax",
+        "income tax",
+        "corporate tax",
+        "revenue"
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "keywords": [
+        "budget",
+        "financial plan",
+        "savings plan",
+        "budget gap",
+        "fiscal year"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "keywords": [
+        "school",
+        "schools",
+        "students",
+        "education",
+        "teacher",
+        "teachers",
+        "CUNY",
+        "class size"
+      ]
+    },
+    {
+      "id": "libraries",
+      "label": "Libraries",
+      "keywords": [
+        "library",
+        "libraries",
+        "public library"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration",
+      "keywords": [
+        "immigrant",
+        "immigrants",
+        "immigration",
+        "Immigration and Customs Enforcement",
+        "sanctuary",
+        "asylum",
+        "TPS"
+      ]
+    },
+    {
+      "id": "climate",
+      "label": "Climate and resilience",
+      "keywords": [
+        "climate",
+        "emissions",
+        "solar",
+        "resiliency",
+        "resilience",
+        "flood",
+        "flooding",
+        "extreme heat",
+        "Local Law 97"
+      ]
+    },
+    {
+      "id": "small-business",
+      "label": "Small business",
+      "keywords": [
+        "small business",
+        "small businesses",
+        "street vendor",
+        "permit",
+        "permitting",
+        "fines"
+      ]
+    },
+    {
+      "id": "sanitation",
+      "label": "Sanitation and cleanliness",
+      "keywords": [
+        "sanitation",
+        "trash",
+        "garbage",
+        "containerization",
+        "Empire Bin",
+        "DSNY",
+        "wheelie",
+        "clean streets"
+      ]
+    }
+  ],
+  "sourceAdapters": [
+    {
+      "type": "nycgov-news",
+      "id": "nycgov-mayor",
+      "publisher": "Office of the Mayor of New York City",
+      "types": [
+        "press-releases",
+        "executive-orders",
+        "statements"
+      ],
+      "pageSize": 50,
+      "maxPagesPerType": 4,
+      "initialLookbackDays": 14
+    }
+  ],
+  "photo": {
+    "src": "/img/deblasio-portrait.jpg",
+    "width": 800,
+    "height": 1057,
+    "alt": "Bill de Blasio speaking at an event, 2019.",
+    "credit": "Gage Skidmore, CC BY-SA 3.0, via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bill_de_Blasio_by_Gage_Skidmore.jpg"
+  },
+  "items": [
+    {
+      "id": "universal-pre-k",
+      "section": "platform",
+      "title": "Create truly universal full-day pre-kindergarten",
+      "plainTitle": "Universal full-day pre-K for 4-year-olds",
+      "forYou": "Free, full-day pre-kindergarten for every 4-year-old in New York City.",
+      "summary": "The 2013 campaign pledged to create truly universal pre-K, funded in the platform by a tax on incomes of $500,000 or more. The 2015 Mayor's Management Report, an official operations report, says more than 53,000 4-year-olds enrolled in Pre-K for All in fall 2014 and that in 2015\u201316 the City would make a seat available to every 4-year-old.",
+      "topics": [
+        "education",
+        "childcare"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2015-09-01"
+      },
+      "history": [
+        {
+          "date": "2014-09-01",
+          "status": "in_progress",
+          "source": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2015/2015_mmr.pdf"
+        },
+        {
+          "date": "2015-09-01",
+          "status": "kept",
+          "source": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2015/2015_mmr.pdf"
+        }
+      ],
+      "rationale": "Official MMR 2015 records the fall 2014 expansion and states that 2015\u201316 would offer a seat to every 4-year-old. That is official evidence the universal-access pledge was delivered. The separate tax-funding pledge is tracked on its own row.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/education",
+          "title": "Preparing Every Student for Success \u2014 campaign issues (archived September 4, 2013)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-04"
+        },
+        {
+          "url": "https://web.archive.org/web/20130906081833/http://dnwssx4l7gl7s.cloudfront.net/deblasio/default/page/-/Preparing_Every_Student_for_Success_in_College_and_Career.pdf",
+          "title": "Preparing Every Student for Success in College and Career (campaign PDF, archived)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-06"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2015/2015_mmr.pdf",
+          "title": "Mayor's Management Report, Fiscal 2015 \u2014 Pre-K for All",
+          "publisher": "NYC Mayor's Office of Operations",
+          "date": "2015-09-01"
+        }
+      ]
+    },
+    {
+      "id": "prek-tax-on-500k",
+      "section": "platform",
+      "title": "Raise taxes on incomes of $500,000 or more to fund pre-K and after-school",
+      "plainTitle": "Tax incomes over $500,000 to fund pre-K",
+      "summary": "The 2013 education platform called for raising taxes on New Yorkers earning $500,000 or more to pay for universal pre-K and after-school programs for all middle-school students. No official city or state source found for enactment of that surcharge. Pre-K was expanded with other funding, recorded separately.",
+      "topics": [
+        "education",
+        "taxes",
+        "childcare"
+      ],
+      "status": "stalled",
+      "stage": "announced",
+      "scope": "major",
+      "dates": {
+        "lastUpdated": "2021-12-31"
+      },
+      "rationale": "The tax required Albany approval. Official records show Pre-K for All was delivered, but no official source was found that the $500,000 income-tax surcharge was enacted. Status is stalled, not broken: no official statement dropping the tax was cited.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/education",
+          "title": "Preparing Every Student for Success \u2014 campaign issues (archived September 4, 2013)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-04"
+        },
+        {
+          "url": "https://web.archive.org/web/20130906081833/http://dnwssx4l7gl7s.cloudfront.net/deblasio/default/page/-/Preparing_Every_Student_for_Success_in_College_and_Career.pdf",
+          "title": "Preparing Every Student for Success in College and Career (campaign PDF, archived)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-06"
+        }
+      ]
+    },
+    {
+      "id": "paid-sick-leave",
+      "section": "platform",
+      "title": "Expand paid sick leave to every working New Yorker",
+      "plainTitle": "Paid sick leave for more workers",
+      "forYou": "If you worked at a business with five or more employees, official sources say the expanded paid sick leave law took effect on April 1, 2014.",
+      "topics": [
+        "labor"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2014-04-01"
+      },
+      "history": [
+        {
+          "date": "2014-04-01",
+          "status": "kept",
+          "source": "https://www.nyc.gov/site/dca/news/005-14/mayor-de-blasio-signs-paid-sick-leave-bill-law-new-york-city"
+        }
+      ],
+      "summary": "The 2013 campaign pledged paid sick leave for every New Yorker, including workers left out of the earlier Council bill. On March 20, 2014 the mayor signed a law extending paid sick leave to about 500,000 more New Yorkers. Official city notice says the law took effect on April 1, 2014, covering workers at businesses with five or more employees.",
+      "rationale": "The official Department of Consumer Affairs news release of March 20, 2014 records the signing and the April 1, 2014 effective date. That is official in-effect evidence from the first months of the term.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20130903092228/http://www.billdeblasio.com/issues/standing-with-women",
+          "title": "Standing with the Women of New York City \u2014 campaign issues (archived September 3, 2013)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-03"
+        },
+        {
+          "url": "https://www.nyc.gov/site/dca/news/005-14/mayor-de-blasio-signs-paid-sick-leave-bill-law-new-york-city",
+          "title": "Mayor de Blasio Signs Paid Sick Leave Bill into Law in New York City",
+          "publisher": "NYC Department of Consumer Affairs",
+          "date": "2014-03-20"
+        }
+      ]
+    },
+    {
+      "id": "middle-school-after-school",
+      "section": "platform",
+      "title": "After-school programs for all middle-school students",
+      "plainTitle": "After-school for every middle-school student",
+      "summary": "The 2013 education platform paired universal pre-K with a pledge to dramatically expand after-school programs so they would be available for all middle-school students, funded by the same proposed tax on high incomes. No official source was found in this pass that documents citywide delivery to every middle-school student.",
+      "topics": [
+        "education"
+      ],
+      "status": "not_started",
+      "stage": "none",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2021-12-31"
+      },
+      "rationale": "The campaign pledge is clear. This review did not attach an official operations or press source showing that after-school was made available to all middle-school students. Status stays Not started until that official evidence is cited.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/education",
+          "title": "Preparing Every Student for Success \u2014 campaign issues (archived September 4, 2013)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-04"
+        },
+        {
+          "url": "https://web.archive.org/web/20130906081833/http://dnwssx4l7gl7s.cloudfront.net/deblasio/default/page/-/Preparing_Every_Student_for_Success_in_College_and_Career.pdf",
+          "title": "Preparing Every Student for Success in College and Career (campaign PDF, archived)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-06"
+        }
+      ]
+    },
+    {
+      "id": "vision-zero-street-safety",
+      "section": "platform",
+      "title": "No fatalities or serious injuries on New York City streets",
+      "plainTitle": "Eliminate traffic deaths and serious injuries",
+      "forYou": "A city policy that treats traffic deaths as preventable and aims to bring them to zero.",
+      "summary": "The 2013 campaign set a visionary street-safety goal: no fatalities or serious injuries on city streets. In 2014 the administration published the official Vision Zero Action Plan. Official reports show the program was implemented; they do not show that traffic deaths were eliminated. Credit is for rollout of the official strategy, not for reaching zero.",
+      "topics": [
+        "transit",
+        "safety"
+      ],
+      "status": "in_progress",
+      "stage": "rolling_out",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2021-12-31"
+      },
+      "history": [
+        {
+          "date": "2014-02-01",
+          "status": "in_progress",
+          "source": "https://www.nyc.gov/html/visionzero/pdf/nyc-vision-zero-action-plan.pdf"
+        }
+      ],
+      "rationale": "The official 2014 Vision Zero Action Plan launched a citywide strategy. Because the campaign goal was zero deaths and serious injuries, and official sources do not show that goal was met, the status stays Working on it / rolling out, not Done.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/street-safety",
+          "title": "Visionary Street Safety Goal \u2014 campaign issues (archived September 4, 2013)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-04"
+        },
+        {
+          "url": "https://www.nyc.gov/html/visionzero/pdf/nyc-vision-zero-action-plan.pdf",
+          "title": "Vision Zero Action Plan, City of New York, 2014",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2014-02-01"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2015/2015_mmr.pdf",
+          "title": "Mayor's Management Report, Fiscal 2015 \u2014 references Vision Zero as a signature initiative",
+          "publisher": "NYC Mayor's Office of Operations",
+          "date": "2015-09-01"
+        }
+      ]
+    },
+    {
+      "id": "stop-and-frisk-reform",
+      "section": "platform",
+      "title": "Meaningful stop-and-frisk reform",
+      "plainTitle": "Reform stop-and-frisk",
+      "summary": "The 2013 public-safety platform called for meaningful reform of stop-and-frisk while keeping the city safe. The campaign cited racial disparities in stops. This review did not attach an official mayoral or NYPD source documenting how far the pledge was carried out, so no delivery credit is given yet.",
+      "topics": [
+        "safety",
+        "justice"
+      ],
+      "status": "not_started",
+      "stage": "none",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2021-12-31"
+      },
+      "rationale": "The pledge is on the official campaign site. Without an official administration source in this record, the status is Not started rather than inferred from unofficial accounts.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/crime-fighting-public-safety",
+          "title": "Safe Streets, Safe Neighborhoods \u2014 campaign issues (archived September 4, 2013)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-04"
+        },
+        {
+          "url": "https://web.archive.org/web/20130922012013/http://dnwssx4l7gl7s.cloudfront.net/deblasio/default/page/-/One%20New%20York%2C%20Rising%20Together%20-%20Safe%20Streets.pdf",
+          "title": "Safe Streets, Safe Neighborhoods Across New York City (campaign PDF, archived)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-22"
+        }
+      ]
+    },
+    {
+      "id": "housing-new-york-200k",
+      "section": "promise",
+      "title": "Build or preserve 200,000 affordable homes by 2024",
+      "plainTitle": "200,000 affordable homes",
+      "forYou": "A city plan to create or keep affordable apartments in every borough.",
+      "summary": "In May 2014 the mayor unveiled Housing New York, an official ten-year plan to create and preserve 200,000 affordable homes by 2024. The official Housing New York Final Report, in the mayor's letter, says the City created or preserved 200,000+ affordable homes ahead of schedule, during the eight years of the administration.",
+      "topics": [
+        "housing"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "promised": "2014-05-01",
+        "lastUpdated": "2021-12-31"
+      },
+      "history": [
+        {
+          "date": "2014-05-01",
+          "status": "in_progress",
+          "source": "https://www.nyc.gov/site/housing/about/our-plan.page"
+        },
+        {
+          "date": "2021-12-31",
+          "status": "kept",
+          "source": "https://www.nyc.gov/assets/hpd/downloads/pdfs/about/hny-final-report.pdf"
+        }
+      ],
+      "rationale": "The official plan page dates the 200,000-home goal to May 2014. The official final report, written as a letter from the mayor, states the 200,000+ homes were delivered ahead of schedule over the eight-year term. That is official completion evidence.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/site/housing/about/our-plan.page",
+          "title": "Our Plan \u2014 Housing New York: A Five-Borough, Ten-Year Plan",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "date": "2014-05-01"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/hpd/downloads/pdfs/about/hny-final-report.pdf",
+          "title": "Housing New York Final Report \u2014 Letter from the Mayor",
+          "publisher": "NYC Department of Housing Preservation and Development",
+          "date": "2021-12-31"
+        }
+      ]
+    },
+    {
+      "id": "onenyc-plan",
+      "section": "promise",
+      "title": "Adopt a long-term OneNYC plan for a strong and just city",
+      "plainTitle": "Publish the OneNYC citywide plan",
+      "summary": "The campaign issued a sustainability framework and a 'One New York, Rising Together' agenda. In 2015 the administration published OneNYC, the official long-term strategic plan, still posted by the Mayor's Office of Sustainability. Publishing the official plan is recorded as delivered; individual OneNYC targets are not each marked done on this row.",
+      "topics": [
+        "climate"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "promised": "2015-04-01",
+        "lastUpdated": "2015-04-30"
+      },
+      "history": [
+        {
+          "date": "2015-04-01",
+          "status": "kept",
+          "source": "https://www.nyc.gov/html/onenyc/downloads/pdf/publications/OneNYC.pdf"
+        }
+      ],
+      "rationale": "The official OneNYC plan PDF and the Mayor's Office of Sustainability page are official evidence the long-term plan was adopted and published. This row credits the plan itself, not every numbered goal inside it.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/sustainability-environment",
+          "title": "A Framework for a Sustainable City \u2014 campaign issues (archived September 4, 2013)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-04"
+        },
+        {
+          "url": "https://www.nyc.gov/html/onenyc/downloads/pdf/publications/OneNYC.pdf",
+          "title": "OneNYC: The Plan for a Strong and Just City",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2015-04-01"
+        },
+        {
+          "url": "https://www.nyc.gov/site/sustainability/onenyc/onenyc.page",
+          "title": "OneNYC \u2014 Mayor's Office of Sustainability",
+          "publisher": "Office of the Mayor of New York City"
+        }
+      ]
+    },
+    {
+      "id": "idnyc-municipal-id",
+      "section": "promise",
+      "title": "Launch a municipal identification card for all New Yorkers",
+      "plainTitle": "IDNYC municipal ID",
+      "forYou": "If you live in New York City, official sources say a free municipal ID card became available in 2015. The law creating it was signed on July 10, 2014.",
+      "summary": "In July 2014 the mayor signed Local Law 35, creating a municipal ID for New York City residents. Official legal records date the signing to July 10, 2014. The official IDNYC site states the program launched in 2015 and remains in operation as a free municipal ID, including for residents who may lack other government photo identification.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "promised": "2014-07-10",
+        "taken": "2015-01-01",
+        "lastUpdated": "2015-01-01"
+      },
+      "history": [
+        {
+          "date": "2014-07-10",
+          "status": "in_progress",
+          "source": "https://www.nyc.gov/site/idnyc/about/legal-library.page"
+        },
+        {
+          "date": "2015-01-01",
+          "status": "kept",
+          "source": "https://www.nyc.gov/site/idnyc/about/about.page"
+        }
+      ],
+      "rationale": "The official IDNYC legal library records the July 10, 2014 signing. The official About page states the program launched in 2015. On day 327 of the term the law had been signed but the official launch year had not yet begun.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/site/idnyc/about/legal-library.page",
+          "title": "IDNYC Legal Library \u2014 Local Law No. 35, July 10, 2014",
+          "publisher": "NYC Human Resources Administration",
+          "date": "2014-07-10"
+        },
+        {
+          "url": "https://www.nyc.gov/site/idnyc/about/about.page",
+          "title": "About IDNYC \u2014 launched in 2015",
+          "publisher": "NYC Human Resources Administration",
+          "date": "2015-01-01"
+        }
+      ]
+    },
+    {
+      "id": "campaign-affordable-homes-agenda",
+      "section": "platform",
+      "title": "Safe, affordable homes for all New Yorkers",
+      "plainTitle": "A broader affordable-housing agenda",
+      "summary": "The 2013 housing platform, 'Safe, Affordable Homes for All New Yorkers,' called for tighter affordability standards, help for small landlords, and a stronger federal housing agenda, in addition to new and preserved homes. The official 200,000-home plan is scored on its own row. Other platform particulars were not each matched to an official delivery source in this pass.",
+      "topics": [
+        "housing"
+      ],
+      "status": "not_started",
+      "stage": "none",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2021-12-31"
+      },
+      "rationale": "To avoid double-counting the 200,000-home plan, this row covers the rest of the 2013 housing platform. Those remaining planks are left Not started until official delivery sources are attached.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/affordable-housing",
+          "title": "Safe, Affordable Homes for All New Yorkers \u2014 campaign issues (archived September 4, 2013)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-04"
+        }
+      ]
+    },
+    {
+      "id": "sandy-recovery-resilience",
+      "section": "platform",
+      "title": "Rebuild a stronger and more resilient city after Sandy",
+      "plainTitle": "Sandy recovery and resiliency",
+      "summary": "The 2013 campaign included a standing issue page on rebuilding a stronger, more resilient city after Hurricane Sandy. Official resiliency work later appeared in OneNYC. This pass does not treat the OneNYC publication alone as proof that every Sandy-recovery pledge was finished, so the row stays without delivery credit pending a dedicated official source.",
+      "topics": [
+        "climate"
+      ],
+      "status": "not_started",
+      "stage": "none",
+      "scope": "major",
+      "dates": {
+        "lastUpdated": "2021-12-31"
+      },
+      "rationale": "The campaign pledge is documented. A specific official recovery or resiliency completion source was not attached in this record.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/sandy",
+          "title": "Rebuilding A Stronger And More Resilient City After Sandy \u2014 campaign issues (archived September 4, 2013)",
+          "publisher": "New Yorkers for de Blasio, via Internet Archive",
+          "date": "2013-09-04"
+        }
+      ]
+    }
+  ]
+}

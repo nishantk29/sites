@@ -1,6 +1,7 @@
 // Request handling, built from a list of politicians so tests can supply
 // their own registry. src/worker.js wires in the generated registry.
 import { parseHomeQuery, renderAboutScore, renderIndex, renderMethodology, renderNotFound, renderTracker } from './render.js';
+import { renderCredits, renderIosItem, renderIosTracker, usesIosChrome } from './render-ios.js';
 import { canonicalPersonId } from './member-page.js';
 import { votesForMember } from './roster-data.js';
 import { readFilters } from './filters.js';
@@ -77,6 +78,8 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
     if (path === '/about-the-score') return Response.redirect(new URL('/about-the-score/', url).toString(), 301);
     if (path === '/methodology/') return html(renderMethodology(people));
     if (path === '/methodology') return Response.redirect(new URL('/methodology/', url).toString(), 301);
+    if (path === '/credits/') return html(renderCredits(people));
+    if (path === '/credits') return Response.redirect(new URL('/credits/', url).toString(), 301);
 
     const m = /^\/([A-Za-z0-9-]+)(\/(?:data\.json)?)?$/.exec(path);
     const canonical = m ? canonicalPersonId(people, m[1]) : null;
@@ -88,7 +91,23 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
         const body = { ...person, votes: extra.votes || [], bills: extra.bills || null };
         return new Response(JSON.stringify(body, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*', ...SECURITY_HEADERS } });
       }
+      if (usesIosChrome(person)) return html(renderIosTracker(person, { seats: allSeats, politicians: people }));
       return html(renderTracker(person, readFilters(url.searchParams, person), { seats: allSeats, politicians: people, votes: extra.votes || [], bills: extra.bills || null }));
+    }
+
+    const itemPath = /^\/([A-Za-z0-9-]+)\/([A-Za-z0-9-]+)\/?$/.exec(path);
+    if (itemPath) {
+      const canonicalItem = canonicalPersonId(people, itemPath[1]);
+      if (canonicalItem) {
+        const person = byId.get(canonicalItem);
+        const item = (person.items || []).find((i) => i.id === itemPath[2]);
+        if (item) {
+          if (itemPath[1] !== canonicalItem || !path.endsWith('/')) {
+            return Response.redirect(new URL(`/${person.id}/${item.id}/`, url).toString(), 301);
+          }
+          return html(renderIosItem(person, item));
+        }
+      }
     }
 
     if (env.ASSETS && /\.[a-z0-9]+$/i.test(path)) {

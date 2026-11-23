@@ -1,0 +1,677 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "eric-adams",
+  "name": "Eric Adams",
+  "office": "Mayor of New York City",
+  "jurisdiction": "New York City",
+  "termStart": "2022-01-01",
+  "termStartSource": "https://www.nyc.gov/mayors-office/news/2022/01/eric-l-adams-sworn-as-110th-mayor-new-york-city",
+  "termEnd": "2025-12-31",
+  "seat": "nyc-mayor",
+  "reviewedThrough": "2025-12-31",
+  "featured": [
+    "blueprint-end-gun-violence",
+    "aggressive-affordable-housing",
+    "mycity-benefits-portal",
+    "subway-safety-plan"
+  ],
+  "topics": [
+    {
+      "id": "housing",
+      "label": "Housing",
+      "keywords": [
+        "housing",
+        "affordable housing",
+        "affordable homes",
+        "NYCHA",
+        "homeless",
+        "shelter",
+        "supportive housing",
+        "zoning"
+      ]
+    },
+    {
+      "id": "rent",
+      "label": "Rent and tenants",
+      "keywords": [
+        "rent",
+        "tenant",
+        "tenants",
+        "landlord",
+        "rent-stabilized",
+        "rent guidelines board",
+        "eviction",
+        "repairs"
+      ]
+    },
+    {
+      "id": "homeowners",
+      "label": "Homeowners",
+      "keywords": [
+        "homeowner",
+        "homeowners",
+        "deed theft",
+        "tax lien",
+        "foreclosure",
+        "home insurance"
+      ]
+    },
+    {
+      "id": "transit",
+      "label": "Transit and streets",
+      "keywords": [
+        "bus",
+        "buses",
+        "busway",
+        "bus lane",
+        "transit",
+        "MTA",
+        "subway",
+        "fare",
+        "bike lane",
+        "street safety"
+      ]
+    },
+    {
+      "id": "childcare",
+      "label": "Childcare",
+      "keywords": [
+        "childcare",
+        "child care",
+        "2-K",
+        "3-K",
+        "pre-K",
+        "early childhood",
+        "baby"
+      ]
+    },
+    {
+      "id": "groceries",
+      "label": "Groceries and food",
+      "keywords": [
+        "grocery",
+        "groceries",
+        "grocery store",
+        "SNAP",
+        "food assistance",
+        "produce"
+      ]
+    },
+    {
+      "id": "consumer-protection",
+      "label": "Consumer protection",
+      "keywords": [
+        "junk fee",
+        "junk fees",
+        "hidden fee",
+        "hidden fees",
+        "click to cancel",
+        "subscription",
+        "DCWP",
+        "consumer"
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Community safety",
+      "keywords": [
+        "NYPD",
+        "police",
+        "public safety",
+        "community safety",
+        "crisis response",
+        "gun violence",
+        "violence prevention"
+      ]
+    },
+    {
+      "id": "justice",
+      "label": "Justice and jails",
+      "keywords": [
+        "Rikers",
+        "jail",
+        "jails",
+        "correction",
+        "probation",
+        "CCRB",
+        "judges"
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "keywords": [
+        "health care",
+        "hospital",
+        "clinic",
+        "public health",
+        "mental health",
+        "Medicaid",
+        "Health + Hospitals"
+      ]
+    },
+    {
+      "id": "lgbtq",
+      "label": "LGBTQIA+",
+      "keywords": [
+        "LGBTQIA+",
+        "LGBTQ",
+        "transgender",
+        "trans",
+        "gender-affirming",
+        "queer"
+      ]
+    },
+    {
+      "id": "labor",
+      "label": "Labor and wages",
+      "keywords": [
+        "worker",
+        "workers",
+        "labor",
+        "union",
+        "delivery worker",
+        "deliverista",
+        "wage",
+        "minimum wage"
+      ]
+    },
+    {
+      "id": "taxes",
+      "label": "Taxes and revenue",
+      "keywords": [
+        "tax",
+        "taxes",
+        "property tax",
+        "income tax",
+        "corporate tax",
+        "revenue"
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "keywords": [
+        "budget",
+        "financial plan",
+        "savings plan",
+        "budget gap",
+        "fiscal year"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "keywords": [
+        "school",
+        "schools",
+        "students",
+        "education",
+        "teacher",
+        "teachers",
+        "CUNY",
+        "class size"
+      ]
+    },
+    {
+      "id": "libraries",
+      "label": "Libraries",
+      "keywords": [
+        "library",
+        "libraries",
+        "public library"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration",
+      "keywords": [
+        "immigrant",
+        "immigrants",
+        "immigration",
+        "Immigration and Customs Enforcement",
+        "sanctuary",
+        "asylum",
+        "TPS"
+      ]
+    },
+    {
+      "id": "climate",
+      "label": "Climate and resilience",
+      "keywords": [
+        "climate",
+        "emissions",
+        "solar",
+        "resiliency",
+        "resilience",
+        "flood",
+        "flooding",
+        "extreme heat",
+        "Local Law 97"
+      ]
+    },
+    {
+      "id": "small-business",
+      "label": "Small business",
+      "keywords": [
+        "small business",
+        "small businesses",
+        "street vendor",
+        "permit",
+        "permitting",
+        "fines"
+      ]
+    },
+    {
+      "id": "sanitation",
+      "label": "Sanitation and cleanliness",
+      "keywords": [
+        "sanitation",
+        "trash",
+        "garbage",
+        "containerization",
+        "Empire Bin",
+        "DSNY",
+        "wheelie",
+        "clean streets"
+      ]
+    }
+  ],
+  "sourceAdapters": [
+    {
+      "type": "nycgov-news",
+      "id": "nycgov-mayor",
+      "publisher": "Office of the Mayor of New York City",
+      "types": [
+        "press-releases",
+        "executive-orders",
+        "statements"
+      ],
+      "pageSize": 50,
+      "maxPagesPerType": 4,
+      "initialLookbackDays": 14
+    }
+  ],
+  "photo": {
+    "src": "/img/adams-portrait.jpg",
+    "width": 800,
+    "height": 1066,
+    "alt": "Eric Adams at City Hall in 2023.",
+    "credit": "Kirsty O\u2019Connor / Cabinet Office (UK Government), CC BY 2.0, via Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eric_Adams_at_City_Hall_2023_(3x4_cropped).jpg"
+  },
+  "items": [
+    {
+      "id": "blueprint-end-gun-violence",
+      "section": "platform",
+      "title": "A plan to end gun violence",
+      "plainTitle": "Blueprint to End Gun Violence",
+      "forYou": "A citywide strategy that pairs enforcement against illegal guns with prevention and intervention.",
+      "summary": "The 2021 campaign made public safety and reducing gun violence a core pledge, including a posted plan to address gun violence. On January 24, 2022 the mayor released the official Blueprint to End Gun Violence. The official plan launched a citywide program; official sources cited here do not show that gun violence was ended, so credit is for rollout, not completion.",
+      "topics": [
+        "safety"
+      ],
+      "status": "in_progress",
+      "stage": "rolling_out",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2025-12-31"
+      },
+      "history": [
+        {
+          "date": "2022-01-24",
+          "status": "in_progress",
+          "source": "https://www.nyc.gov/mayors-office/news/2022/01/mayor-adams-releases-blueprint-end-gun-violence-new-york-city"
+        }
+      ],
+      "rationale": "The official January 2022 press release and blueprint PDF are official evidence the strategy was adopted and begun. The campaign wording was to end gun violence; without official evidence that this was achieved, the status stays Working on it.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20210402085700/https://www.ericadams2021.com/safety",
+          "title": "Campaign safety vision page (archived April 2, 2021)",
+          "publisher": "Eric Adams 2021, via Internet Archive",
+          "date": "2021-04-02"
+        },
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2022/01/mayor-adams-releases-blueprint-end-gun-violence-new-york-city",
+          "title": "Mayor Adams Releases Blueprint to End Gun Violence in New York City",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2022-01-24"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/home/downloads/pdf/press-releases/2022/the-blueprint-to-end-gun-violence.pdf",
+          "title": "The Blueprint to End Gun Violence",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2022-01-24"
+        },
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2022/03/transcript-mayor-eric-adams-thanks-nypd-neighborhood-safety-teams-makes-announcement",
+          "title": "Transcript: Mayor Eric Adams Thanks NYPD Neighborhood Safety Teams and Makes Announcement",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2022-03-21"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2022/gun_violence.pdf",
+          "title": "Mayor\u2019s Management Report indicator document \u2014 The Blueprint to End Gun Violence, Fiscal 2022",
+          "publisher": "NYC Mayor's Office of Operations",
+          "date": "2022-09-01"
+        }
+      ]
+    },
+    {
+      "id": "safe-and-fair-policing",
+      "section": "platform",
+      "title": "Safe streets with a more trusted NYPD",
+      "plainTitle": "Safety and police reform together",
+      "summary": "The 2021 campaign safety page rejected a choice between supporting the police and reforming them, and promised both lower crime and greater trust, with a detailed plan to follow. The official gun-violence blueprint is scored separately. No additional official source in this record documents a completed, measured overhaul of trust and crime together.",
+      "topics": [
+        "safety"
+      ],
+      "status": "not_started",
+      "stage": "none",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2025-12-31"
+      },
+      "rationale": "The campaign vision is documented. To avoid double-counting the official gun-violence blueprint, this broader pledge stays Not started until a distinct official delivery source is cited.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20210402085700/https://www.ericadams2021.com/safety",
+          "title": "Campaign safety vision page (archived April 2, 2021)",
+          "publisher": "Eric Adams 2021, via Internet Archive",
+          "date": "2021-04-02"
+        }
+      ]
+    },
+    {
+      "id": "aggressive-affordable-housing",
+      "section": "platform",
+      "title": "Rapidly build new affordable housing and protect existing apartments",
+      "plainTitle": "An aggressive affordable-housing plan",
+      "summary": "The 2021 campaign housing page called for rapidly building new affordable housing and protecting existing apartments anywhere they can go. In June 2022 the mayor released the official Housing Our Neighbors blueprint and a City of Yes zoning vision. Those official plans are evidence of rollout, not of a finished housing target.",
+      "topics": [
+        "housing"
+      ],
+      "status": "in_progress",
+      "stage": "rolling_out",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2025-12-31"
+      },
+      "history": [
+        {
+          "date": "2022-06-01",
+          "status": "in_progress",
+          "source": "https://www.nyc.gov/mayors-office/news/2022/06/mayor-adams-outlines-blueprint-housing-our-neighbors-plan-get-new-yorkers-safe"
+        }
+      ],
+      "rationale": "Official June 2022 mayoral releases launched Housing Our Neighbors and City of Yes. That is official progress. This record does not treat those announcements as proof a numeric housing target was fully met.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20210402085700/https://www.ericadams2021.com/housing",
+          "title": "Campaign housing vision page (archived April 2, 2021)",
+          "publisher": "Eric Adams 2021, via Internet Archive",
+          "date": "2021-04-02"
+        },
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2022/06/mayor-adams-outlines-blueprint-housing-our-neighbors-plan-get-new-yorkers-safe",
+          "title": "Mayor Adams Outlines Blueprint for 'Housing our Neighbors'",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2022-06-01"
+        },
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2022/06/mayor-adams-outlines-vision-city-yes-plan-citywide-zoning-initiatives-support",
+          "title": "Mayor Adams Outlines Vision for 'City of Yes'",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2022-06-01"
+        },
+        {
+          "url": "https://www.nyc.gov/content/planning/pages/our-work/plans/citywide/city-of-yes-housing-opportunity",
+          "title": "City of Yes for Housing Opportunity \u2014 Department of City Planning",
+          "publisher": "NYC Department of City Planning"
+        }
+      ]
+    },
+    {
+      "id": "subway-safety-plan",
+      "section": "promise",
+      "title": "Release and begin the Subway Safety Plan",
+      "plainTitle": "Subway Safety Plan",
+      "forYou": "In February 2022 the mayor released an official plan for subway safety, outreach, and enforcement. This record does not treat the plan\u2019s publication as proof that every measure is in effect.",
+      "topics": [
+        "safety",
+        "transit",
+        "health"
+      ],
+      "status": "in_progress",
+      "stage": "announced",
+      "scope": "citywide",
+      "dates": {
+        "promised": "2022-02-18",
+        "lastUpdated": "2022-02-18"
+      },
+      "history": [
+        {
+          "date": "2022-02-18",
+          "status": "in_progress",
+          "source": "https://www.nyc.gov/mayors-office/news/2022/02/mayor-adams-releases-subway-safety-plan-says-safe-subway-prerequisite-new-york-city-s"
+        }
+      ],
+      "summary": "On February 18, 2022 the mayor released the official Subway Safety Plan. The announcement called for expanded clinician-led response teams, enforcement of MTA rules, more short-term beds and drop-in centers, and a wider B-HEARD program. Official sources from this review document the plan\u2019s release, not a later measurement that every element was in effect.",
+      "rationale": "The official February 18, 2022 mayoral news release is the source for the plan\u2019s publication. That is official announcement evidence. This pass did not attach a later official completion report, so the item stays announced, not in effect.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2022/02/mayor-adams-releases-subway-safety-plan-says-safe-subway-prerequisite-new-york-city-s",
+          "title": "Mayor Adams Releases Subway Safety Plan, Says Safe Subway is Prerequisite for New York City's Recovery",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2022-02-18"
+        }
+      ]
+    },
+    {
+      "id": "summer-rising",
+      "section": "promise",
+      "title": "Expand Summer Rising for 110,000 K\u20138 students",
+      "plainTitle": "Expand the Summer Rising program",
+      "forYou": "In March 2022 the mayor announced an expanded free summer program for 110,000 elementary and middle school students. Official sources from this review document the announcement, not a later headcount of who was served.",
+      "topics": [
+        "education",
+        "childcare"
+      ],
+      "status": "in_progress",
+      "stage": "announced",
+      "scope": "citywide",
+      "dates": {
+        "promised": "2022-03-11",
+        "lastUpdated": "2022-03-11"
+      },
+      "history": [
+        {
+          "date": "2022-03-11",
+          "status": "in_progress",
+          "source": "https://www.nyc.gov/mayors-office/news/2022/03/mayor-adams-summer-learning-enrichment-program-k-8-youth"
+        }
+      ],
+      "summary": "On March 11, 2022 the mayor announced Summer Rising, a free K\u20138 summer program run by DYCD and the Department of Education, saying it would serve 110,000 students. The official release describes an expansion of the prior year\u2019s program. This review treats that as an official announcement. It does not cite a later official report confirming the 110,000 seats were filled.",
+      "rationale": "The official March 11, 2022 mayoral news release is announcement evidence. Without a later official after-action or MMR figure attached here, the item is not marked in effect.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2022/03/mayor-adams-summer-learning-enrichment-program-k-8-youth",
+          "title": "Mayor Adams Announces Summer Learning and Enrichment Program for K-8 Youth",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2022-03-11"
+        }
+      ]
+    },
+    {
+      "id": "affordable-child-care-expansion",
+      "section": "promise",
+      "title": "Expand affordable child care and cut subsidized-care fees",
+      "plainTitle": "Make subsidized child care more affordable",
+      "forYou": "In the April 26, 2022 State of the City address the mayor announced lower fees for subsidized child care starting in June and a unified child-care application. This record does not yet show official confirmation that those fees took effect.",
+      "topics": [
+        "childcare"
+      ],
+      "status": "in_progress",
+      "stage": "funded",
+      "scope": "citywide",
+      "dates": {
+        "promised": "2022-04-26",
+        "lastUpdated": "2022-04-26"
+      },
+      "history": [
+        {
+          "date": "2022-04-26",
+          "status": "in_progress",
+          "source": "https://www.nyc.gov/mayors-office/news/2022/04/mayor-adams-outlines-bold-vision-new-york-city-s-recovery-first-state-the-city-address"
+        }
+      ],
+      "summary": "On April 26, 2022 the official State of the City announcement said the state had committed $4 billion for New York City child care over four years, authorized tax incentives for up to 17,000 new seats, and that lower subsidized-care fees would start in June. Official funding is documented; this pass does not confirm that the June fee cut took effect.",
+      "rationale": "The official April 26, 2022 State of the City news release is the source for the funding commitment and planned June fee reduction. That is official funded-or-legislated evidence, not official in-effect evidence.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2022/04/mayor-adams-outlines-bold-vision-new-york-city-s-recovery-first-state-the-city-address",
+          "title": "Mayor Adams Outlines Bold Vision for New York City's Recovery in First State of the City Address",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2022-04-26"
+        }
+      ]
+    },
+    {
+      "id": "nycha-repairs-investment",
+      "section": "platform",
+      "title": "Raise and use the funds NYCHA tenants need for repairs",
+      "plainTitle": "Invest in NYCHA repairs",
+      "summary": "The 2021 campaign housing page said tens of billions of dollars were needed for basic NYCHA improvements and called for an all-in approach to raise and spend that money. No official source documenting delivery of that investment pledge was attached in this pass.",
+      "topics": [
+        "housing"
+      ],
+      "status": "not_started",
+      "stage": "none",
+      "scope": "major",
+      "dates": {
+        "lastUpdated": "2025-12-31"
+      },
+      "rationale": "The campaign pledge is documented. Official evidence of the funding and repair program at the scale described was not cited here, so the status is Not started.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20210402085700/https://www.ericadams2021.com/housing",
+          "title": "Campaign housing vision page (archived April 2, 2021)",
+          "publisher": "Eric Adams 2021, via Internet Archive",
+          "date": "2021-04-02"
+        }
+      ]
+    },
+    {
+      "id": "mycity-benefits-portal",
+      "section": "promise",
+      "title": "A single portal to check eligibility and apply for city benefits",
+      "plainTitle": "Launch the MyCity portal",
+      "forYou": "One official website to see if you qualify for city help and to apply and track it.",
+      "summary": "On March 15, 2023 the mayor announced the official launch of the first phase of the MyCity portal, so New Yorkers could check eligibility, apply for, and track city services and benefits. This in-office action matches a benefits-access idea from the 2021 campaign season and is scored from the official launch release.",
+      "topics": [
+        "consumer-protection"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "promised": "2023-03-15",
+        "taken": "2023-03-15",
+        "lastUpdated": "2023-03-15"
+      },
+      "history": [
+        {
+          "date": "2023-03-15",
+          "status": "kept",
+          "source": "https://www.nyc.gov/mayors-office/news/2023/03/mayor-adams-launches-first-phase-mycity-portal-easily-help-new-yorkers-check-eligibility"
+        }
+      ],
+      "rationale": "The official March 2023 release is evidence the first phase of the portal launched. Later phases are not required for this row. Because the official promise/launch date is March 2023, the item is not counted on day 327 of the term (November 23, 2022).",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2023/03/mayor-adams-launches-first-phase-mycity-portal-easily-help-new-yorkers-check-eligibility",
+          "title": "Mayor Adams Launches First Phase of MyCity Portal",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2023-03-15"
+        }
+      ]
+    },
+    {
+      "id": "hotels-to-supportive-housing",
+      "section": "platform",
+      "title": "Convert struggling hotels into supportive housing",
+      "plainTitle": "Hotels into supportive housing",
+      "summary": "In September 2021 the campaign published a proposal to convert struggling hotels into supportive housing. No official administration source documenting a completed conversion program was attached in this pass.",
+      "topics": [
+        "housing"
+      ],
+      "status": "not_started",
+      "stage": "none",
+      "scope": "major",
+      "dates": {
+        "lastUpdated": "2025-12-31"
+      },
+      "rationale": "The archived campaign post is the pledge source. Official delivery evidence was not cited here.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20211006140154/https://ericadams2021.com/2021/09/22/eric-adams-proposes-converting-struggling-hotels-into-supportive-housing/",
+          "title": "Eric Adams Proposes Converting Struggling Hotels Into Supportive Housing (archived September 22, 2021)",
+          "publisher": "Eric Adams 2021, via Internet Archive",
+          "date": "2021-09-22"
+        }
+      ]
+    },
+    {
+      "id": "flood-preparedness-plan",
+      "section": "platform",
+      "title": "Prepare the city for future flooding",
+      "plainTitle": "A flood-preparedness plan",
+      "summary": "In September 2021 the campaign published a plan to gird the city for future flooding. No official administration plan or completion source was attached in this pass.",
+      "topics": [
+        "climate"
+      ],
+      "status": "not_started",
+      "stage": "none",
+      "scope": "major",
+      "dates": {
+        "lastUpdated": "2025-12-31"
+      },
+      "rationale": "The archived campaign post is the pledge source. Official delivery evidence was not cited here.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20211006140140/https://ericadams2021.com/2021/09/25/mayoral-candidate-eric-adams-outlines-plan-to-gird-nyc-for-future-flooding/",
+          "title": "Eric Adams Outlines Plan to Gird NYC for Future Flooding (archived September 25, 2021)",
+          "publisher": "Eric Adams 2021, via Internet Archive",
+          "date": "2021-09-25"
+        }
+      ]
+    },
+    {
+      "id": "immigrant-communities-plan",
+      "section": "platform",
+      "title": "A plan to protect immigrant communities",
+      "plainTitle": "Protect immigrant communities",
+      "summary": "In June 2021 the campaign released a plan to protect immigrant communities. No official administration source documenting delivery of that plan was attached in this pass.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "not_started",
+      "stage": "none",
+      "scope": "major",
+      "dates": {
+        "lastUpdated": "2025-12-31"
+      },
+      "rationale": "The archived campaign post is the pledge source. Official delivery evidence was not cited here.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20210609095757/https://ericadams2021.com/2021/06/04/adams-releases-plan-to-protect-immigrant-communities/",
+          "title": "Adams Releases Plan to Protect Immigrant Communities (archived June 4, 2021)",
+          "publisher": "Eric Adams 2021, via Internet Archive",
+          "date": "2021-06-04"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 // browsable roster of everyone we track, and how it works. Server-renders one
 // page of cards from query params so the Worker never renders all 598.
 import { esc, formatDate, lastUpdated, maxDate } from './lib.js';
-import { STATUS_LABEL, STATUS_ORDER, promiseScore } from './score.js';
+import { STATUS_LABEL, STATUS_ORDER, promiseScore, stagedScore } from './score.js';
 import { STATUS_CLASS, statusBar } from './charts.js';
 import { SITE_NAME, SITE_ORIGIN, layout, officeLine } from './render.js';
 
@@ -50,7 +50,7 @@ function indexed(people) {
   if (rows) return rows;
   rows = people.map((p) => {
     const hasItems = Boolean(p.items && p.items.length);
-    const s = hasItems ? promiseScore(p) : null;
+    const s = hasItems ? stagedScore(p) : null;
     return { p, s, score: s?.score ?? null, hay: fold(`${p.name} ${officeLine(p)} ${p.jurisdiction || ''} ${STATE_NAMES[p.state] || ''} ${p.party || ''}`), key: fold(p.name) };
   });
   rows.sort((a, b) => {
@@ -180,7 +180,7 @@ function hero(featured, fs, { q, zip, zipOpts }) {
 </div></section>`;
 }
 
-function featuredBlock(p, s) {
+function featuredBlock(p, s, neu = s) {
   if (!p) return '';
   const c = s.counts;
   const max = Math.max(1, ...STATUS_ORDER.map((k) => c[k]));
@@ -194,7 +194,7 @@ function featuredBlock(p, s) {
   <article class="fcard">
     <div class="fcard__who">
       <div class="fcard__id">${thumb ? `<img src="${esc(thumb.src)}" width="${Number(thumb.width)}" height="${Number(thumb.height)}" alt="" loading="lazy">` : ''}<div><h3 class="title3">${esc(p.name)}</h3><p class="sub">${esc(officeLine(p))}${p.party ? ` · ${esc(p.party)}` : ''}</p></div></div>
-      ${ring(s.score, 'lg')}
+      ${ring(neu.score, 'lg')}
       <p class="fcard__note">${p.reviewedThrough ? `Reviewed through ${esc(formatDate(p.reviewedThrough))}.` : ''}${weight}</p>
       <a class="nk-btn nk-btn--primary" href="/${esc(p.id)}/">See all ${s.total} promises ${ARROW}</a>
     </div>
@@ -275,12 +275,14 @@ function howBlock() {
 export function renderIndex(people, { q = '', zip = '', office = 'all', scored = false, page = 1, zips = [], zctaCd = null, isRoster = null } = {}) {
   const state = { q: String(q).trim().slice(0, 80), office: GROUP.has(office) ? office : 'all', scored: Boolean(scored), page: Math.max(1, Number(page) || 1) };
   const sourced = people.filter((p) => p.items && p.items.length);
-  const featured = sourced.find((p) => p.seat === 'nyc-mayor') || sourced[0] || null;
+  const mayors = sourced.filter((p) => p.seat === 'nyc-mayor');
+  const featured = mayors.sort((a, b) => (b.termStart || '').localeCompare(a.termStart || ''))[0] || sourced[0] || null;
   const fs = featured ? promiseScore(featured) : null;
+  const neu = featured ? stagedScore(featured) : null;
   const roster = isRoster ?? people.some((p) => p.chamber === 'senate' || p.chamber === 'house');
   const body = [
-    hero(featured, fs, { q: state.q, zip: String(zip).slice(0, 10), zipOpts: { zips, politicians: people, zctaCd } }),
-    featuredBlock(featured, fs),
+    hero(featured, neu, { q: state.q, zip: String(zip).slice(0, 10), zipOpts: { zips, politicians: people, zctaCd } }),
+    featuredBlock(featured, fs, neu),
     peopleBlock(people, state, roster),
     howBlock(),
   ].join('\n');

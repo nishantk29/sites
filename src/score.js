@@ -70,3 +70,91 @@ export function promiseScore(p, { asOf = p.reviewedThrough, items = p.items } = 
 }
 
 export const formatScore = (r) => (r.score == null ? 'Not enough data yet' : r.score.toFixed(1));
+
+/** Staged-credit score. The previous promiseScore() formula is unchanged and remains the default comparison baseline. */
+
+export const STAGE_ORDER = ['none', 'announced', 'funded', 'rolling_out', 'in_effect'];
+export const STAGE_CREDIT = { none: 0, announced: 0.15, funded: 0.4, rolling_out: 0.7, in_effect: 1 };
+export const STAGE_LABEL = {
+  none: 'No action',
+  announced: 'Announced',
+  funded: 'Funded or legislated',
+  rolling_out: 'Rolling out',
+  in_effect: 'In effect and measured',
+};
+/** Scope weights: citywide or core campaign pledge = 3, major program = 2, narrow or local = 1. */
+export const SCOPE_WEIGHT = { narrow: 1, major: 2, citywide: 3 };
+/** Actions may not contribute more than this share of campaign/in-office promise weight. */
+export const ACTION_WEIGHT_SHARE_CAP = 0.25;
+
+/**
+ * Stage used when the item does not set one. Kept = in effect; working on it =
+ * rolling out (the existing rule is that in_progress means real partial progress);
+ * stalled = announced; not started or broken = no action (broken still deducts:
+ * zero credit, full weight in the denominator).
+ */
+export function inferredStage(status) {
+  if (status === 'kept') return 'in_effect';
+  if (status === 'in_progress') return 'rolling_out';
+  if (status === 'stalled') return 'announced';
+  return 'none';
+}
+
+/** Explicit item.scope, else citywide for featured pledges, narrow for actions, major otherwise. */
+export function inferredScope(item, { featured = [] } = {}) {
+  if (item.scope === 'narrow' || item.scope === 'major' || item.scope === 'citywide') return item.scope;
+  if ((featured || []).includes(item.id)) return 'citywide';
+  if (item.section === 'action') return 'narrow';
+  return 'major';
+}
+
+/**
+ * Stage and credit as of a date. An explicit item.stage applies on or after
+ * dates.lastUpdated; earlier dates use the status history. Broken always scores 0.
+ */
+export function stageAsOf(item, date) {
+  const status = statusAsOf(item, date);
+  if (status == null) return null;
+  const explicit = item.stage && STAGE_CREDIT[item.stage] != null && item.dates?.lastUpdated && item.dates.lastUpdated <= date;
+  const stage = status === 'broken' ? 'none' : (explicit ? item.stage : inferredStage(status));
+  const credit = status === 'broken' ? 0 : STAGE_CREDIT[stage];
+  return { status, stage, credit };
+}
+
+/**
+ * Staged-credit score, 0–10, one decimal.
+ * credit = 0 / 0.15 / 0.40 / 0.70 / 1.00 by official stage; broken or dropped = 0.
+ * weight = 1, 2 or 3 by scope. Platform and promise items always count.
+ * Action items count too, but their total weight is capped at 25% of the
+ * platform+promise weight so standalone announcements cannot inflate the score
+ * without bound. The five-item threshold still applies to platform+promise
+ * items that are not "Not started". Same function for every politician.
+ */
+export function stagedScore(p, { asOf = p.reviewedThrough, items = p.items } = {}) {
+  const featured = p.featured || [];
+  const promiseRows = [];
+  const actionRows = [];
+  for (const it of items || []) {
+    const ev = stageAsOf(it, asOf);
+    if (!ev) continue;
+    const scope = inferredScope(it, { featured });
+    const weight = SCOPE_WEIGHT[scope];
+    const row = { id: it.id, section: it.section, title: it.title, ...ev, scope, weight, num: weight * ev.credit, den: weight };
+    if (PROMISE_SECTIONS.has(it.section)) promiseRows.push(row);
+    else if (it.section === 'action') actionRows.push(row);
+  }
+  const Wp = promiseRows.reduce((a, r) => a + r.weight, 0);
+  const Wa = actionRows.reduce((a, r) => a + r.weight, 0);
+  const cap = Wp * ACTION_WEIGHT_SHARE_CAP;
+  const scale = (promiseRows.length && Wa > cap) ? cap / Wa : (promiseRows.length ? 1 : 0);
+  const actionsScaled = actionRows.map((r) => ({ ...r, scale, weight: r.weight * scale, num: r.num * scale, den: r.den * scale }));
+  const rows = [...promiseRows, ...actionsScaled];
+  const num = rows.reduce((a, r) => a + r.num, 0);
+  const den = rows.reduce((a, r) => a + r.den, 0);
+  const reviewed = promiseRows.filter((r) => r.status !== 'not_started').length;
+  const base = { rows, promiseRows, actionRows: actionsScaled, actionScale: scale, num, den, reviewed, promiseWeight: Wp, actionWeight: Wa, actionCap: cap, asOf };
+  if (!(den > 0)) return { ...base, score: null, reason: 'no-denominator' };
+  if (!promiseRows.length || reviewed < MIN_REVIEWED) return { ...base, score: null, reason: 'not-enough-data' };
+  return { ...base, score: Math.round((10 * num / den) * 10) / 10, reason: null };
+}
+
