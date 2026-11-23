@@ -315,6 +315,7 @@ describe('politician page (real data)', () => {
     expect(html).toContain('id="promises"');
     expect(html).toContain('staged-credit');
     expect(html).toContain('5.8');
+    expect(html).toMatch(/<h2 class="ios-legend-title">Share of score credit<\/h2>\s*<ul class="ios-legend">/);
     expect(html).toContain('Previous formula');
     expect(html).toContain('4.7');
     expect(html).toContain('href="/methodology/">read the method');

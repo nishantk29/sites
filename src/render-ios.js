@@ -198,7 +198,10 @@ function scoreRing(neu) {
       <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="50"/><g transform="rotate(-90 60 60)">${segs}</g></svg>
       <figcaption><b class="ios-ring-num">${esc(formatScore(neu))}</b><span>${neu.score == null ? 'staged score' : 'out of 10'}</span></figcaption>
     </figure>
-    <ul class="ios-legend">${legend}</ul>
+    <div class="ios-legend-block">
+      <h2 class="ios-legend-title">Share of score credit</h2>
+      <ul class="ios-legend">${legend}</ul>
+    </div>
   </div>`;
 }
 

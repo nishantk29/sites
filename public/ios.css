@@ -240,6 +240,7 @@ body.ios {
 .ios-ring figcaption { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
 .ios-ring-num { font-size: 2.25rem; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ios-ink); }
 .ios-ring figcaption span { font-size: 0.6875rem; color: var(--ios-sub); margin-top: 2px; }
+.ios-legend-title { font-size: 0.75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ios-sub); margin: 0 0 6px; }
 .ios-legend { list-style: none; padding: 0; display: grid; gap: 4px; font-size: 0.8125rem; }
 .ios-legend li { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; }
 .ios-legend b { font-variant-numeric: tabular-nums; font-weight: 600; }
