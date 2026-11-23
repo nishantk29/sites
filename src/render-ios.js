@@ -1,6 +1,6 @@
 // iOS-native official overview and promise pages. No inline styles (CSP).
 import { SECTIONS, esc, formatDate, formatShortDate, lastUpdated, maxDate, statusLabel } from './lib.js';
-import { ACTION_WEIGHT_SHARE_CAP, SCOPE_WEIGHT, STAGE_LABEL, STAGE_ORDER, formatScore, dayOfTerm, dateOfDay, promiseScore, stagedScore } from './score.js';
+import { ACTION_WEIGHT_SHARE_CAP, SCOPE_WEIGHT, STAGE_LABEL, STAGE_ORDER, formatScore, dayOfTerm, dateOfDay, promiseScore, stagedScore, termLength } from './score.js';
 import { headline, ogTags, SITE_NAME, SITE_ORIGIN } from './render.js';
 
 const chevron = '<svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -127,11 +127,25 @@ function row(item, p) {
   return `<li><a class="ios-card-row" id="${esc(item.id)}" href="/${esc(p.id)}/${esc(item.id)}/"><h3>${esc(headline(item))}</h3><span class="ios-stage">${esc(stageText(item))}</span></a></li>`;
 }
 
-function masonry(p) {
+// Stage of each item as the score sees it (stageAsOf via stagedScore rows).
+function stageMap(p, neu) {
+  const m = new Map(neu.rows.map((r) => [r.id, r]));
+  return (it) => m.get(it.id) || { stage: stageOf(it), status: it.status };
+}
+
+// Text rows are grouped by score stage, newest progress first. Each group is a
+// <details>: collapsed by default (390), opened by ios.js at desktop widths.
+const GROUP_ORDER = ['in_effect', 'rolling_out', 'funded', 'announced', 'none'];
+
+function groupRow(item, p, ev) {
+  const label = ev.stage === 'none' ? statusLabel(ev.status || item.status) : (STAGE_LABEL[ev.stage] || statusLabel(item.status));
+  return `<li><a class="ios-card-row" id="${esc(item.id)}" href="/${esc(p.id)}/${esc(item.id)}/"><h3>${esc(headline(item))}</h3><span class="ios-stage">${esc(label)}</span></a></li>`;
+}
+
+function masonry(p, neu) {
   const photo = p.items.filter((i) => itemImage(i));
   const photoIds = new Set(photo.map((i) => i.id));
-  const featured = (p.featured || []).map((id) => p.items.find((i) => i.id === id)).filter((i) => i && !photoIds.has(i.id));
-  const used = new Set([...photoIds, ...featured.map((i) => i.id)]);
+  const evOf = stageMap(p, neu);
   let html = '';
   if (photo.length) {
     html += '<div class="ios-masonry">';
@@ -142,18 +156,65 @@ function masonry(p) {
     }
     html += '</div>';
   }
-  if (featured.length) {
-    html += `<section class="ios-group" aria-labelledby="g-featured"><h2 id="g-featured">Featured promises</h2><ul class="ios-rows">${featured.map((it) => row(it, p)).join('')}</ul></section>`;
-  }
-  for (const sec of SECTIONS) {
-    const list = p.items.filter((i) => i.section === sec.id && !used.has(i.id));
+  const rest = p.items.filter((i) => !photoIds.has(i.id));
+  html += '<h2 class="ios-groups-title">All promises and actions by stage</h2><div class="ios-groups">';
+  for (const st of GROUP_ORDER) {
+    const list = rest.filter((i) => evOf(i).stage === st);
     if (!list.length) continue;
-    html += `<section class="ios-group" aria-labelledby="g-${esc(sec.id)}"><h2 id="g-${esc(sec.id)}">${esc(sec.label)} <span class="ios-count">${list.length}</span></h2><ul class="ios-rows">${list.map((it) => row(it, p)).join('')}</ul></section>`;
-    list.forEach((i) => used.add(i.id));
+    const broken = st === 'none' ? list.filter((i) => evOf(i).status === 'broken').length : 0;
+    html += `<details class="ios-group" data-group="${esc(st)}"><summary><h2 id="g-${esc(st)}">${esc(STAGE_LABEL[st])} <span class="ios-count">${list.length}</span></h2>${broken ? `<span class="ios-group-note">${broken} broken</span>` : ''}</summary><ul class="ios-rows">${list.map((it) => groupRow(it, p, evOf(it))).join('')}</ul></details>`;
   }
-  const left = p.items.filter((i) => !used.has(i.id));
-  if (left.length) html += `<section class="ios-group"><h2>Other items</h2><ul class="ios-rows">${left.map((it) => row(it, p)).join('')}</ul></section>`;
+  html += '</div>';
   return html;
+}
+
+// Weight in each stage, counted exactly as the score counts it (rows incl. capped actions).
+function stageWeights(neu) {
+  const w = { none: 0, announced: 0, funded: 0, rolling_out: 0, in_effect: 0 };
+  let tot = 0;
+  for (const r of neu.rows) { w[r.stage] = (w[r.stage] || 0) + r.weight; tot += r.weight; }
+  return { w, tot };
+}
+
+// Ring: one SVG circle per stage, drawn with stroke-dasharray attributes (no inline style).
+function scoreRing(neu) {
+  const { w, tot } = stageWeights(neu);
+  const C = 100; // pathLength
+  let off = 0;
+  const order = ['in_effect', 'rolling_out', 'funded', 'announced', 'none'];
+  const segs = order.map((st) => {
+    const len = tot ? (w[st] / tot) * C : 0;
+    const seg = len > 0 ? `<circle class="ring-seg k-${st}" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>` : '';
+    off += len;
+    return seg;
+  }).join('');
+  const legend = order.map((st) => {
+    const pct = tot ? Math.round((w[st] / tot) * 100) : 0;
+    return `<li><i class="ios-dot k-${st}" aria-hidden="true"></i><span>${esc(STAGE_LABEL[st])}</span><b>${pct}%</b></li>`;
+  }).join('');
+  const sr = order.map((st) => `${STAGE_LABEL[st]} ${tot ? Math.round((w[st] / tot) * 100) : 0}%`).join(', ');
+  return `<div class="ios-score">
+    <figure class="ios-ring" role="img" aria-label="Score ${esc(formatScore(neu))} out of 10. Share of weight by stage: ${esc(sr)}.">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="50"/><g transform="rotate(-90 60 60)">${segs}</g></svg>
+      <figcaption><b class="ios-ring-num">${esc(formatScore(neu))}</b><span>${neu.score == null ? 'staged score' : 'out of 10'}</span></figcaption>
+    </figure>
+    <ul class="ios-legend">${legend}</ul>
+  </div>`;
+}
+
+function keyStats(p, neu, day) {
+  const inEffect = neu.rows.filter((r) => r.stage === 'in_effect').length;
+  const rolling = neu.rows.filter((r) => r.stage === 'rolling_out').length;
+  const broken = neu.rows.filter((r) => r.status === 'broken').length;
+  const len = p.termStart && p.termEnd ? termLength(p.termStart, p.termEnd) : null;
+  const stats = [
+    [p.items.length, 'items tracked'],
+    [inEffect, 'in effect'],
+    [rolling, 'rolling out'],
+    [broken, 'broken'],
+  ];
+  const dayStat = day ? `<li class="ios-stat-day"><b>Day ${esc(day.toLocaleString('en-US'))}</b><span>${len ? `of ${esc(len.toLocaleString('en-US'))}` : 'in office'}</span></li>` : '';
+  return `<ul class="ios-stats">${stats.map(([n, l]) => `<li><b>${esc(String(n))}</b><span>${esc(l)}</span></li>`).join('')}${dayStat}</ul>`;
 }
 
 function seatFor(p, seats) {
@@ -340,7 +401,9 @@ export function renderIosTracker(p, { seats = [], politicians = [] } = {}) {
   <div class="ios-hero-text">
     <h1 class="official-title-hero">${esc(p.name)}</h1>
     <p class="sub">${esc(sub)}</p>
-    <p class="sub">${esc(inOffice)}</p>
+    ${scoreRing(neu)}
+    ${keyStats(p, neu, day)}
+    <p class="sub ios-inoffice">${esc(inOffice)}</p>
     ${creditLine(hero, heroCredit)}
   </div>
 </section>
@@ -348,13 +411,12 @@ export function renderIosTracker(p, { seats = [], politicians = [] } = {}) {
   <div class="ios-row2 ios-lead">
     <div class="ios-slot official-photo-slot"><img class="official-photo" src="${esc(hero)}" alt="${esc(heroAlt)}" width="480" height="600"></div>
     <div class="ios-scorecard">
-      <p class="ios-score-big">${esc(formatScore(neu))}</p>
-      <p class="sub">${neu.score == null ? 'staged-credit score' : `out of 10 · staged-credit score at day ${day ?? '—'}`}</p>
-      <p class="sub">${p.items.length} promises and actions, each with an official source.</p>
+      ${scoreRing(neu)}
+      <p class="sub">${neu.score == null ? 'Staged-credit score' : `Staged-credit score at day ${day ?? '—'}`}. ${p.items.length} promises and actions, each with an official source.</p>
     </div>
   </div>
   <div class="ios-grid-body">
-    ${masonry(p)}
+    ${masonry(p, neu)}
     ${credits}
     <div class="ios-panels">
       ${comparisonPanel(p, neu, seats, politicians)}

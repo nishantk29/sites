@@ -40,6 +40,12 @@
   });
   if (main && location.hash === '#promises') main.setAttribute('data-view', 'grid');
 
+  // Stage groups are collapsed <details> (390). At desktop widths they start open
+  // so the page stays filled; a summary tap still toggles each one.
+  if (window.matchMedia && window.matchMedia('(min-width: 1024px)').matches) {
+    document.querySelectorAll('details.ios-group').forEach(function (d) { d.open = true; });
+  }
+
   // Popover: anchored above its single trigger (the pill), scale .9→1 from the
   // caret, 200ms ease-out. Closed state is `hidden`, so its links leave the tab order.
   var openPop = null, openBtn = null;

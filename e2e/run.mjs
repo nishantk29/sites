@@ -87,6 +87,20 @@ try {
         assert((await page.locator(itemSel).count()) === items.length, `expected ${items.length} promise links`);
         const ids = await visibleItemIds(page);
         assert(ids.includes('act-citi-bike-member-cap'), 'Citi Bike item missing');
+        assert(await page.locator('.ios-shell .ios-ring').count() >= 1, 'score ring');
+        const groups = page.locator('#promises details.ios-group');
+        assert(await groups.count() >= 1, 'stage groups');
+        if (viewport.width === 390) {
+          assert(await page.locator('#promises details.ios-group[open]').count() === 0, 'groups collapsed at 390');
+          const g = groups.first();
+          const before = (await visibleItemIds(page)).length;
+          await g.locator('summary').click();
+          assert(await g.evaluate((d) => d.open), 'group opens on tap');
+          assert((await visibleItemIds(page)).length > before, 'expanding a group reveals items');
+          assert(await g.locator('a.ios-card-row[href^="/zohran-mamdani/"]').count() >= 1, 'expanded rows keep item links');
+        } else {
+          assert(await page.locator('#promises details.ios-group:not([open])').count() === 0, 'groups open at desktop');
+        }
         assert(await page.locator('#compare').count() === 1, 'comparison');
         const cmp = await page.locator('#compare').textContent();
         assert(cmp.includes('Eric Adams'), 'Adams in comparison');
