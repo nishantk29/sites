@@ -32,7 +32,7 @@ describe('monthlyProgress', () => {
   it('has one row per month from term start to the review date, ending at the current counts', () => {
     const rows = monthlyProgress(mamdani);
     expect(rows.map((r) => r.label)).toEqual(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']);
-    expect(rows.at(-1).asOf).toBe('2026-11-22');
+    expect(rows.at(-1).asOf).toBe('2026-11-23');
     const { counts } = promiseScore(mamdani);
     const last = rows.at(-1);
     expect([last.kept, last.in_progress, last.stalled, last.broken]).toEqual([counts.kept, counts.in_progress, counts.stalled, counts.broken]);

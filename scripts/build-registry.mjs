@@ -2,7 +2,7 @@
 // file and every seat file so the Worker bundles them. Validates every file
 // first and fails the build on any error. Adding a politician = adding a JSON
 // file, nothing else.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DATA_DIR, ROOT, SEATS_DIR, loadPoliticianFiles, loadSeatFiles, validatePolitician, validateSeat } from './validate.mjs';
@@ -46,7 +46,10 @@ export function buildRegistry({ dirs = [DATA_DIR], seatDirs = [SEATS_DIR], outFi
     `export const seats = [${seatFiles.map((_, i) => `s${i}`).join(', ')}];`,
     '',
   );
-  writeFileSync(outFile, lines.join('\n'));
+  const next = lines.join('\n');
+  // Write only when contents change so wrangler's [build] hook does not
+  // rewrite src/generated/registry.js on every dev rebuild and retrigger itself.
+  if (!existsSync(outFile) || readFileSync(outFile, 'utf8') !== next) writeFileSync(outFile, next);
   return { outFile, ids: files.map((f) => f.data.id), seatIds: [...seatIds] };
 }
 

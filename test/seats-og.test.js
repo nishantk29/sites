@@ -16,10 +16,10 @@ describe('seat files', () => {
     expect(validateSeat(seat.data, seat.file, ids)).toEqual([]);
     expect(seat.data.holders.map((h) => [h.name, h.politicianId, h.termStart, h.termEnd])).toEqual([
       ['Zohran Mamdani', 'zohran-mamdani', '2026-01-01', '2029-12-31'],
-      ['Eric Adams', undefined, '2022-01-01', '2025-12-31'],
-      ['Bill de Blasio', undefined, '2014-01-01', '2021-12-31'],
+      ['Eric Adams', 'eric-adams', '2022-01-01', '2025-12-31'],
+      ['Bill de Blasio', 'bill-de-blasio', '2014-01-01', '2021-12-31'],
     ]);
-    for (const h of seat.data.holders) expect(h.termSource).toBe('https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City');
+    for (const h of seat.data.holders) expect(h.termSource).toBe('https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page');
   });
 
   it('rejects out-of-order holders, bad dates and unknown politician ids', () => {
@@ -27,10 +27,10 @@ describe('seat files', () => {
     seat.holders.reverse();
     expect(validateSeat(seat, 'nyc-mayor.json', ids).some((e) => e.includes('newest first'))).toBe(true);
     const bad = structuredClone(seats[0].data);
-    bad.holders[1].politicianId = 'eric-adams';
+    bad.holders[1].politicianId = 'no-such-mayor';
     bad.holders[2].termEnd = '2013-02-30';
     const errors = validateSeat(bad, 'nyc-mayor.json', ids);
-    expect(errors.some((e) => e.includes('no politician file eric-adams'))).toBe(true);
+    expect(errors.some((e) => e.includes('no politician file no-such-mayor'))).toBe(true);
     expect(errors.some((e) => e.includes('invalid date 2013-02-30'))).toBe(true);
     expect(validateSeat({ id: 'x', name: 'X', holders: [] }, 'x.json').length).toBeGreaterThan(0);
   });

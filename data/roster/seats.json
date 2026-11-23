@@ -22453,14 +22453,13 @@
       {
         "id": "eric-adams",
         "name": "Eric Adams",
-        "termStart": null,
+        "termStart": "2022-01-01",
         "termEnd": "2025-12-31",
-        "termEndSource": "https://www.nyc.gov/mayors-office/news/2026/01/mayor-zohran-mamdani-inaugural-address",
-        "termEndNote": "Successor Zohran Mamdani was sworn in on January 1, 2026 (official inaugural address). This file treats the previous term as ending December 31, 2025. A primary official source for the term start was not attached in this build.",
-        "promisesSourced": false,
-        "promisesNote": "Promises have not been gathered yet.",
+        "termStartSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+        "termEndSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+        "promisesSourced": true,
         "sources": [
-          "https://www.nyc.gov/mayors-office/news/2026/01/mayor-zohran-mamdani-inaugural-address"
+          "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page"
         ]
       },
       {
@@ -22468,13 +22467,12 @@
         "name": "Bill de Blasio",
         "termStart": "2014-01-01",
         "termEnd": "2021-12-31",
-        "promisesSourced": false,
-        "promisesNote": "Promises have not been gathered yet.",
+        "termStartSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+        "termEndSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+        "promisesSourced": true,
         "sources": [
-          "https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City"
-        ],
-        "termStartSource": "https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City",
-        "termEndSource": "https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City"
+          "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page"
+        ]
       }
     ],
     "redistricting": null

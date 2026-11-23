@@ -3,6 +3,7 @@
 // static asset; pages point og:image / twitter:image at it).
 // Runs as part of `npm run build`, so cards refresh on every deploy.
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -81,7 +82,8 @@ export async function buildOg({ dirs = [DATA_DIR], outDir = OUT_DIR } = {}) {
     const photoDataUri = photoPath && existsSync(photoPath) ? `data:image/jpeg;base64,${readFileSync(photoPath).toString('base64')}` : null;
     const png = renderOgPng(ogSvg(p, { photoDataUri }), fontFile);
     const out = join(outDir, `${p.id}.png`);
-    writeFileSync(out, png);
+    const compact = await sharp(png).png({ palette: true, quality: 80, compressionLevel: 9 }).toBuffer();
+    writeFileSync(out, compact);
     written.push(out);
   }
   return written;

@@ -8,7 +8,7 @@
   "termStartSource": "https://www.nyc.gov/mayors-office/news/2026/01/mayor-zohran-mamdani-inaugural-address",
   "termEnd": "2029-12-31",
   "seat": "nyc-mayor",
-  "reviewedThrough": "2026-11-22",
+  "reviewedThrough": "2026-11-23",
   "photo": {
     "src": "/img/mamdani-inauguration.jpg",
     "width": 960,
@@ -366,6 +366,20 @@
         "permit",
         "permitting",
         "fines"
+      ]
+    },
+    {
+      "id": "sanitation",
+      "label": "Sanitation and cleanliness",
+      "keywords": [
+        "sanitation",
+        "trash",
+        "garbage",
+        "containerization",
+        "Empire Bin",
+        "DSNY",
+        "wheelie",
+        "clean streets"
       ]
     }
   ],
@@ -6996,6 +7010,104 @@
       },
       "plainTitle": "Overhaul of public schools purchasing",
       "forYou": "An overhaul of public school purchasing was announced and is projected to save more than $100 million over two fiscal years, but the savings are projections."
+    },
+    {
+      "id": "act-citi-bike-member-cap",
+      "section": "action",
+      "title": "Cap 45-minute Citi Bike rides at $3.65",
+      "plainTitle": "Cap 45-minute Citi Bike rides at $3.65",
+      "forYou": "If you have a Citi Bike membership, the mayor has announced a $3.65 cap on 45-minute rides. Official sources do not yet show that the cap is in effect.",
+      "summary": "On November 23, 2026, Mayor Mamdani announced that 45-minute Citi Bike rides would be capped at $3.65, 365 days a year. The announcement was posted on the official @NYCMayor account. No nyc.gov, DOT, Lyft or Citi Bike page found that day said the cap was already in effect.",
+      "topics": [
+        "transit"
+      ],
+      "status": "in_progress",
+      "stage": "announced",
+      "scope": "major",
+      "dates": {
+        "taken": "2026-11-23",
+        "lastUpdated": "2026-11-23"
+      },
+      "rationale": "Official @NYCMayor post, Nov 23, 2026. No nyc.gov, DOT, Lyft or citibikenyc.com page found that day with an effective date or proof the cap is in force. Recorded as an announcement, not delivery.",
+      "sources": [
+        {
+          "url": "https://x.com/NYCMayor/status/2124864353702998131",
+          "title": "We're capping 45-minute Citi Bike rides at $3.65. 365 days a year.",
+          "publisher": "Office of the Mayor of New York City, via X",
+          "date": "2026-11-23"
+        }
+      ],
+      "advances": [],
+      "match": {
+        "keywords": [
+          "Citi Bike",
+          "e-bike",
+          "price cap",
+          "$3.65",
+          "Lyft"
+        ]
+      }
+    },
+    {
+      "id": "act-empire-bin-rollout",
+      "section": "action",
+      "title": "Expand on-street Empire Bin trash containerization",
+      "plainTitle": "Roll out on-street Empire Bins across the city",
+      "forYou": "If you live in Brooklyn Community District 2, Empire Bin installation started on October 29, 2026 and is not yet officially complete. Citywide containerization is promised by the end of 2031. West Harlem’s bins date to June 2025, under the prior administration.",
+      "summary": "In April 2026 the mayor committed to citywide containerization by the end of 2031 and six more Empire Bin districts by the end of 2027. On October 29, 2026 he and DSNY began installing Brooklyn CD2’s first residential bins — more than 700, due by the end of fall. Manhattan CD9 was finished in June 2025 under the prior administration. Official sources do not yet show BK2 or the city as complete.",
+      "topics": [
+        "sanitation"
+      ],
+      "status": "in_progress",
+      "stage": "rolling_out",
+      "scope": "citywide",
+      "dates": {
+        "taken": "2026-04-17",
+        "lastUpdated": "2026-10-29"
+      },
+      "rationale": "M9 (West Harlem) finished June 2025, before this term. April 17, 2026 announcement set a 2031 citywide path and six 2027 districts. October 29, 2026: BK2 installation started, 700+ bins, due by the end of fall; not confirmed complete.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-takes-major-step-toward-citywide-trash-containeriz",
+          "title": "Mayor Mamdani Takes Major Step Toward Citywide Trash Containerization, Announces Six New Districts",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2026-04-17"
+        },
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-installs-brooklyn-s-first-residential-empire-bins-",
+          "title": "Mayor Mamdani Installs Brooklyn’s First Residential Empire Bins, Bringing City Closer to Trash-Free Sidewalks",
+          "publisher": "Office of the Mayor of New York City",
+          "date": "2026-10-29"
+        },
+        {
+          "url": "https://www.nyc.gov/site/dsny/news/26-101/mayor-mamdani-installs-brooklyn-s-first-residential-empire-bins-bringing-city-closer-trash-free",
+          "title": "Mayor Installs First BK Residential Empire Bins, Bringing City Closer to Trash-Free Sidewalks",
+          "publisher": "NYC Department of Sanitation",
+          "date": "2026-10-29"
+        },
+        {
+          "url": "https://www.nyc.gov/site/dsny/collection/containerization/empire-bins.page",
+          "title": "Empire Bins",
+          "publisher": "NYC Department of Sanitation",
+          "date": "2026-10-29"
+        },
+        {
+          "url": "https://www.nyc.gov/site/dsny/collection/containerization/bk2-bins.page",
+          "title": "BK2 Containerization",
+          "publisher": "NYC Department of Sanitation",
+          "date": "2026-10-29"
+        }
+      ],
+      "advances": [],
+      "match": {
+        "keywords": [
+          "Empire Bin",
+          "containerization",
+          "Brooklyn Community District 2",
+          "wheelie bin",
+          "DSNY"
+        ]
+      }
     }
   ]
 }

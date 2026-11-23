@@ -13,7 +13,7 @@ describe('second politician by data only', () => {
   it('renders /dummy-official/ and lists both on the index', async () => {
     const outFile = join(ROOT, 'test', '.tmp', 'registry-with-dummy.js');
     const { ids } = buildRegistry({ dirs: [DATA_DIR, join(ROOT, 'test', 'fixtures', 'politicians')], outFile });
-    expect(ids).toEqual(['zohran-mamdani', 'dummy-official']);
+    expect(ids).toEqual(['bill-de-blasio', 'eric-adams', 'zohran-mamdani', 'dummy-official']);
     const { politicians, seats } = await import(pathToFileURL(outFile).href);
     const app = createApp(politicians, { seats });
 

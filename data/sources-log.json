@@ -1,612 +1,822 @@
 {
   "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=7944787&GUID=8A9D75D7-55AE-4F9A-B411-69904826532F&Options=ID|Text|&Search=": {
-    "title": "Int 0757-2026 — A Local Law to amend the administrative code of the city of New York, in relation to the establishment of the minimum wage",
     "fetched_at": "2026-11-22T12:02:13-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Int 0757-2026 \u2014 A Local Law to amend the administrative code of the city of New York, in relation to the establishment of the minimum wage"
   },
   "https://rentguidelinesboard.cityofnewyork.us/2026-27-apartment-loft-order-58/": {
-    "title": "2026-27 Apartment/Loft Order #58",
     "fetched_at": "2026-11-22T12:02:47-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "2026-27 Apartment/Loft Order #58"
   },
   "https://rentguidelinesboard.cityofnewyork.us/adopted-summary-of-guidelines-2026-27/": {
-    "title": "Adopted Summary Of Guidelines (2026-27)",
     "fetched_at": "2026-11-22T12:02:47-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Adopted Summary Of Guidelines (2026-27)"
+  },
+  "https://web.archive.org/web/20130903092228/http://www.billdeblasio.com/issues/standing-with-women": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "Standing with the Women of New York City \u2014 campaign issues (archived September 3, 2013)"
+  },
+  "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/affordable-housing": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Affordable Housing \u2014 campaign issues (archived September 4, 2013)"
+  },
+  "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/crime-fighting-public-safety": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Crime Fighting and Public Safety \u2014 campaign issues (archived September 4, 2013)"
+  },
+  "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/education": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Preparing Every Student for Success \u2014 campaign issues (archived September 4, 2013)"
+  },
+  "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/sandy": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Hurricane Sandy Recovery \u2014 campaign issues (archived September 4, 2013)"
+  },
+  "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/street-safety": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Street Safety \u2014 campaign issues (archived September 4, 2013)"
+  },
+  "https://web.archive.org/web/20130904071332/http://www.billdeblasio.com/issues/sustainability-environment": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Sustainability and the Environment \u2014 campaign issues (archived September 4, 2013)"
+  },
+  "https://web.archive.org/web/20130906081833/http://dnwssx4l7gl7s.cloudfront.net/deblasio/default/page/-/Preparing_Every_Student_for_Success_in_College_and_Career.pdf": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Preparing Every Student for Success in College and Career (campaign PDF, archived)"
+  },
+  "https://web.archive.org/web/20130922012013/http://dnwssx4l7gl7s.cloudfront.net/deblasio/default/page/-/One%20New%20York%2C%20Rising%20Together%20-%20Safe%20Streets.pdf": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "One New York, Rising Together \u2014 Safe Streets (campaign PDF, archived)"
+  },
+  "https://web.archive.org/web/20210402085700/https://www.ericadams2021.com/housing": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Housing \u2014 Eric Adams 2021 campaign (archived April 2, 2021)"
+  },
+  "https://web.archive.org/web/20210402085700/https://www.ericadams2021.com/safety": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Safety \u2014 Eric Adams 2021 campaign (archived April 2, 2021)"
+  },
+  "https://web.archive.org/web/20210609095757/https://ericadams2021.com/2021/06/04/adams-releases-plan-to-protect-immigrant-communities/": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Adams Releases Plan to Protect Immigrant Communities (archived)"
+  },
+  "https://web.archive.org/web/20211006140140/https://ericadams2021.com/2021/09/25/mayoral-candidate-eric-adams-outlines-plan-to-gird-nyc-for-future-flooding/": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Mayoral Candidate Eric Adams Outlines Plan to Gird NYC for Future Flooding (archived)"
+  },
+  "https://web.archive.org/web/20211006140154/https://ericadams2021.com/2021/09/22/eric-adams-proposes-converting-struggling-hotels-into-supportive-housing/": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Eric Adams Proposes Converting Struggling Hotels into Supportive Housing (archived)"
   },
   "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform": {
-    "title": "Platform | Zohran for NYC (archived 2025-11-01)",
     "fetched_at": "2026-11-22T11:58:00-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Platform | Zohran for NYC (archived 2025-11-01)"
   },
   "https://www.cbsnews.com/newyork/news/zohran-mamdani-free-child-care-3k-nyc/": {
-    "title": "More than 1,000 new 3-K seats opening for NYC residents, Mayor Mamdani announces",
     "fetched_at": "2026-11-22T12:02:14-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "More than 1,000 new 3-K seats opening for NYC residents, Mayor Mamdani announces"
+  },
+  "https://www.nyc.gov/assets/home/downloads/pdf/press-releases/2022/the-blueprint-to-end-gun-violence.pdf": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "The Blueprint to End Gun Violence (official PDF)"
+  },
+  "https://www.nyc.gov/assets/home/downloads/pdf/schedules/mayors_monthly_schedule_201401.pdf": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "Mayor\u2019s Monthly Schedule, January 2014"
+  },
+  "https://www.nyc.gov/assets/hpd/downloads/pdfs/about/hny-final-report.pdf": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Housing New York Final Report \u2014 Letter from the Mayor"
+  },
+  "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2015/2015_mmr.pdf": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Mayor's Management Report, Fiscal 2015"
+  },
+  "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2022/gun_violence.pdf": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "Mayor\u2019s Management Report indicator document \u2014 The Blueprint to End Gun Violence, Fiscal 2022"
+  },
+  "https://www.nyc.gov/content/planning/pages/our-work/plans/citywide/city-of-yes-housing-opportunity": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "City of Yes for Housing Opportunity"
+  },
+  "https://www.nyc.gov/html/onenyc/downloads/pdf/publications/OneNYC.pdf": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "OneNYC: The Plan for a Strong and Just City"
+  },
+  "https://www.nyc.gov/html/visionzero/pdf/nyc-vision-zero-action-plan.pdf": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "NYC Vision Zero Action Plan"
+  },
+  "https://www.nyc.gov/mayors-office/news/2022/01/eric-l-adams-sworn-as-110th-mayor-new-york-city": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "Eric L. Adams Sworn in as 110th Mayor of New York City"
+  },
+  "https://www.nyc.gov/mayors-office/news/2022/01/mayor-adams-releases-blueprint-end-gun-violence-new-york-city": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Mayor Adams Releases Blueprint to End Gun Violence in New York City"
+  },
+  "https://www.nyc.gov/mayors-office/news/2022/02/mayor-adams-releases-subway-safety-plan-says-safe-subway-prerequisite-new-york-city-s": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "Mayor Adams Releases Subway Safety Plan, Says Safe Subway is Prerequisite for New York City's Recovery"
+  },
+  "https://www.nyc.gov/mayors-office/news/2022/03/mayor-adams-summer-learning-enrichment-program-k-8-youth": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "Mayor Adams Announces Summer Learning and Enrichment Program for K-8 Youth"
+  },
+  "https://www.nyc.gov/mayors-office/news/2022/03/transcript-mayor-eric-adams-thanks-nypd-neighborhood-safety-teams-makes-announcement": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "Transcript: Mayor Eric Adams Thanks NYPD Neighborhood Safety Teams and Makes Announcement"
+  },
+  "https://www.nyc.gov/mayors-office/news/2022/04/mayor-adams-outlines-bold-vision-new-york-city-s-recovery-first-state-the-city-address": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "Mayor Adams Outlines Bold Vision for New York City's Recovery in First State of the City Address"
+  },
+  "https://www.nyc.gov/mayors-office/news/2022/06/mayor-adams-outlines-blueprint-housing-our-neighbors-plan-get-new-yorkers-safe": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Mayor Adams Outlines Blueprint of Housing Our Neighbors Plan"
+  },
+  "https://www.nyc.gov/mayors-office/news/2022/06/mayor-adams-outlines-vision-city-yes-plan-citywide-zoning-initiatives-support": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Mayor Adams Outlines Vision of City of Yes Plan"
+  },
+  "https://www.nyc.gov/mayors-office/news/2023/03/mayor-adams-launches-first-phase-mycity-portal-easily-help-new-yorkers-check-eligibility": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Mayor Adams Launches First Phase of MyCity Portal"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-03": {
-    "title": "Executive Order 03",
     "fetched_at": "2026-11-22T12:01:53-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Executive Order 03"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-08": {
-    "title": "Executive Order 08",
     "fetched_at": "2026-11-22T12:01:52-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Executive Order 08"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-09": {
-    "title": "Executive Order 09",
     "fetched_at": "2026-11-22T12:01:52-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Executive Order 09"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-10": {
-    "title": "Executive Order 10",
     "fetched_at": "2026-11-22T12:01:52-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Executive Order 10"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-11": {
-    "title": "Executive Order 11",
     "fetched_at": "2026-11-22T12:01:52-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Executive Order 11"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/mamdani-administration-announces-historic--2-1-million-settlemen": {
-    "title": "Mamdani Administration Announces Historic $2.1 Million Settlement to Address Hazardous Conditions and Tenant Harassment Across 14 Buildings",
     "fetched_at": "2026-11-22T12:01:48-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Announces Historic $2.1 Million Settlement to Address Hazardous Conditions and Tenant Harassment Across 14 Buildings"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/mamdani-administration-announces-new-youth-clinics-at-nyc-health": {
-    "title": "Mamdani Administration Announces New Youth Clinics at NYC Health + Hospitals/Woodhull and Queens",
     "fetched_at": "2026-11-22T12:01:47-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Announces New Youth Clinics at NYC Health + Hospitals/Woodhull and Queens"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/mamdani-administration-bans-hotel-hidden-fees-and-unexpected-cre": {
-    "title": "Mamdani Administration Bans Hotel Hidden Fees and Unexpected Credit Card Holds",
     "fetched_at": "2026-11-22T12:01:47-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Bans Hotel Hidden Fees and Unexpected Credit Card Holds"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/mayor-mamdani-announces--5-million-settlement--reinstatement-of-": {
-    "title": "Mayor Mamdani Announces $5 Million Settlement, Reinstatement of as Many as 10,000 Wrongfully Deactivated Food Delivery Workers",
     "fetched_at": "2026-11-22T12:01:45-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces $5 Million Settlement, Reinstatement of as Many as 10,000 Wrongfully Deactivated Food Delivery Workers"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/mayor-mamdani-signs-eo-to-revitalize-mayor-s-office-to-protect-t": {
-    "title": "Mayor Mamdani Signs EO to Revitalize Mayor’s Office to Protect Tenants and Appoints Cea Weaver as Director",
     "fetched_at": "2026-11-22T12:01:51-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Signs EO to Revitalize Mayor\u2019s Office to Protect Tenants and Appoints Cea Weaver as Director"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/mayor-mamdani-signs-executive-order-to-inventory-and-cut-fines-a": {
-    "title": "Mayor Mamdani Signs Executive Order to Inventory and Cut Fines and Fees for Small Businesses",
     "fetched_at": "2026-11-22T12:01:49-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Signs Executive Order to Inventory and Cut Fines and Fees for Small Businesses"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/mayor-mamdani-signs-executive-orders-to-crack-down-on-junk-fees-": {
-    "title": "Mayor Mamdani Signs Executive Orders to Crack Down on Junk Fees, Subscription Tricks and Traps and Save New Yorkers Money",
     "fetched_at": "2026-11-22T12:01:50-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Signs Executive Orders to Crack Down on Junk Fees, Subscription Tricks and Traps and Save New Yorkers Money"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/mayor-zohran-mamdani-inaugural-address": {
-    "title": "Mayor Zohran Mamdani Inaugural Address",
     "fetched_at": "2026-11-22T12:02:13-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Zohran Mamdani Inaugural Address"
   },
   "https://www.nyc.gov/mayors-office/news/2026/01/new-era-of-accountability--mamdani-administration-s-dcwp-sues-mo": {
-    "title": "New Era of Accountability: Mamdani Administration’s DCWP Sues Motoclick and CEO, Warns Delivery Apps to Comply With Worker Protections",
     "fetched_at": "2026-11-22T12:01:48-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "New Era of Accountability: Mamdani Administration\u2019s DCWP Sues Motoclick and CEO, Warns Delivery Apps to Comply With Worker Protections"
   },
   "https://www.nyc.gov/mayors-office/news/2026/02/at-annual-interfaith-breakfast--mayor-mamdani-reaffirms-city-s-s": {
-    "title": "At Annual Interfaith Breakfast, Mayor Mamdani Reaffirms City’s Sanctuary Status, Launches Expansive “Know Your Rights” Push to Protect Immigrant New Yorkers From Federal Overreach",
     "fetched_at": "2026-11-22T12:01:44-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "At Annual Interfaith Breakfast, Mayor Mamdani Reaffirms City\u2019s Sanctuary Status, Launches Expansive \u201cKnow Your Rights\u201d Push to Protect Immigrant New Yorkers From Federal Overreach"
   },
   "https://www.nyc.gov/mayors-office/news/2026/02/executive-order-13": {
-    "title": "Executive Order No. 13",
     "fetched_at": "2026-11-22T12:01:52-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Executive Order No. 13"
   },
   "https://www.nyc.gov/mayors-office/news/2026/02/mamdani-administration-announces-stricter-enforcement-for-city-s": {
-    "title": "Mamdani Administration Announces Stricter Enforcement for City’s 250 Most Distressed Apartment Buildings",
     "fetched_at": "2026-11-22T12:01:43-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Announces Stricter Enforcement for City\u2019s 250 Most Distressed Apartment Buildings"
   },
   "https://www.nyc.gov/mayors-office/news/2026/02/mamdani-administration-begins-first-ever-expedited-review-of-aff": {
-    "title": "Mamdani Administration Begins First-Ever Expedited Review of Affordable Housing and Resiliency Projects",
     "fetched_at": "2026-11-22T12:01:41-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Begins First-Ever Expedited Review of Affordable Housing and Resiliency Projects"
   },
   "https://www.nyc.gov/mayors-office/news/2026/02/mayor-mamdani-announces-city-will-restart-construction-of-four-h": {
-    "title": "Mayor Mamdani Announces City Will Restart Construction of Four Halted Bus and Bike Lane Projects in the Bronx and Brooklyn",
     "fetched_at": "2026-11-22T12:01:42-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces City Will Restart Construction of Four Halted Bus and Bike Lane Projects in the Bronx and Brooklyn"
   },
   "https://www.nyc.gov/mayors-office/news/2026/02/mayor-mamdani-launches-2-k-and-3-k-request-for-information---fir": {
-    "title": "Mayor Mamdani Launches 2-K and 3-K Request for Information — First Step Towards Universal Child Care",
     "fetched_at": "2026-11-22T12:01:44-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Launches 2-K and 3-K Request for Information \u2014 First Step Towards Universal Child Care"
   },
   "https://www.nyc.gov/mayors-office/news/2026/02/mayor-mamdani-provides-update-on-action-plan-for-jails--migrant-": {
-    "title": "Mayor Mamdani Provides Update on Action Plan for Jails, Migrant Shelters",
     "fetched_at": "2026-11-22T12:01:42-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Provides Update on Action Plan for Jails, Migrant Shelters"
   },
   "https://www.nyc.gov/mayors-office/news/2026/02/mayor-mamdani-releases-balanced-fiscal-year-2027-preliminary-bud": {
-    "title": "Mayor Mamdani Releases Balanced Fiscal Year 2027 Preliminary Budget",
     "fetched_at": "2026-11-22T12:01:42-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Releases Balanced Fiscal Year 2027 Preliminary Budget"
   },
   "https://www.nyc.gov/mayors-office/news/2026/03/executive-order-no--15": {
-    "title": "Executive Order No. 15",
     "fetched_at": "2026-11-22T12:01:37-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Executive Order No. 15"
   },
   "https://www.nyc.gov/mayors-office/news/2026/03/mamdani-administration-launches-new-program-to-deliver-affordabl": {
-    "title": "Mamdani Administration Launches New Program to Deliver Affordable Housing on City-Owned Land Faster",
     "fetched_at": "2026-11-22T12:01:36-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Launches New Program to Deliver Affordable Housing on City-Owned Land Faster"
   },
   "https://www.nyc.gov/mayors-office/news/2026/03/mayor-mamdani-announces-15-mph-slow-zones-at-all-eligible-nyc-sc": {
-    "title": "Mayor Mamdani Announces 15 MPH Slow Zones at All Eligible NYC Schools by End of First Term in Largest Sammy’s Law Expansion",
     "fetched_at": "2026-11-22T12:01:38-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces 15 MPH Slow Zones at All Eligible NYC Schools by End of First Term in Largest Sammy\u2019s Law Expansion"
   },
   "https://www.nyc.gov/mayors-office/news/2026/03/mayor-mamdani-announces-end-to-criminal-enforcement-for-minor-tr": {
-    "title": "Mayor Mamdani Announces End to Criminal Enforcement for Minor Traffic Offenses for Cyclists and E-Bike Riders; Will Develop Legislation to Improve Street Safety",
     "fetched_at": "2026-11-22T12:01:37-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces End to Criminal Enforcement for Minor Traffic Offenses for Cyclists and E-Bike Riders; Will Develop Legislation to Improve Street Safety"
   },
   "https://www.nyc.gov/mayors-office/news/2026/03/mayor-mamdani-appoints-renita-francois-as-deputy-mayor-for-commu": {
-    "title": "Mayor Mamdani Appoints Renita Francois as Deputy Mayor for Community Safety",
     "fetched_at": "2026-11-22T12:01:37-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Appoints Renita Francois as Deputy Mayor for Community Safety"
   },
   "https://www.nyc.gov/mayors-office/news/2026/03/mayor-mamdani-signs-executive-order-establishing-the-mayor-s-off": {
-    "title": "Mayor Mamdani Signs Executive Order Establishing the Mayor’s Office of LGBTQIA+ Affairs; Appoints Taylor Brown as Director",
     "fetched_at": "2026-11-22T12:01:38-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Signs Executive Order Establishing the Mayor\u2019s Office of LGBTQIA+ Affairs; Appoints Taylor Brown as Director"
   },
   "https://www.nyc.gov/mayors-office/news/2026/03/statement-from-mayor-zohran-kwame-mamdani-on-one-house-budget-re": {
-    "title": "Statement From Mayor Zohran Kwame Mamdani on One-House Budget Resolutions",
     "fetched_at": "2026-11-22T12:01:54-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Statement From Mayor Zohran Kwame Mamdani on One-House Budget Resolutions"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/executive-order-no--16": {
-    "title": "Executive Order No. 16",
     "fetched_at": "2026-11-22T12:01:52-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Executive Order No. 16"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mamdani-administration-acts-to-protect-immigrant-restaurant-owne": {
-    "title": "Mamdani Administration Acts to Protect Immigrant Restaurant Owners From Delivery App Junk Fees",
     "fetched_at": "2026-11-22T12:01:33-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Acts to Protect Immigrant Restaurant Owners From Delivery App Junk Fees"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mamdani-administration-unveils-first-of-its-kind-insurance-progr": {
-    "title": "Mamdani Administration Unveils First-of-its-Kind Insurance Program to Reduce Operating Cost of Housing Across New York City",
     "fetched_at": "2026-11-22T12:01:30-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Unveils First-of-its-Kind Insurance Program to Reduce Operating Cost of Housing Across New York City"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani--commissioner-levine-announce-first-in-the-nation-": {
-    "title": "Mayor Mamdani, Commissioner Levine Announce First-In-The-Nation Municipal “Click to Cancel” Rule to End Subscription Traps",
     "fetched_at": "2026-11-22T12:01:32-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani, Commissioner Levine Announce First-In-The-Nation Municipal \u201cClick to Cancel\u201d Rule to End Subscription Traps"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani--governor-hochul-announce-state-s-first-pied-a-ter": {
-    "title": "Mayor Mamdani, Governor Hochul Announce State’s First Pied-à-Terre Tax, Requiring Ultrawealthy and Global Elites to Pay Their Fair Share",
     "fetched_at": "2026-11-22T12:01:31-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani, Governor Hochul Announce State\u2019s First Pied-\u00e0-Terre Tax, Requiring Ultrawealthy and Global Elites to Pay Their Fair Share"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani--senator-schumer--worker-s-justice-project-announc": {
-    "title": "Mayor Mamdani, Senator Schumer, Worker's Justice Project Announce Nation's First Deliverista Hub",
     "fetched_at": "2026-11-22T12:01:33-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani, Senator Schumer, Worker's Justice Project Announce Nation's First Deliverista Hub"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-announces--95-million-cloudburst-project-to-manage": {
-    "title": "Mayor Mamdani Announces $95 Million Cloudburst Project to Manage Flooding in Homecrest, Brooklyn",
     "fetched_at": "2026-11-22T12:01:28-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces $95 Million Cloudburst Project to Manage Flooding in Homecrest, Brooklyn"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-announces-la-marqueta-as-first-site-identified-for": {
-    "title": "Mayor Mamdani Announces La Marqueta as First Site Identified for City’s Public Grocery Stores",
     "fetched_at": "2026-11-22T12:01:31-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces La Marqueta as First Site Identified for City\u2019s Public Grocery Stores"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-announces-opening-of-first-of-its-kind-outposted-t": {
-    "title": "Mayor Mamdani Announces Opening of First-of-Its-Kind Outposted Therapeutic Housing Unit as Part of Plan to Close Rikers Island",
     "fetched_at": "2026-11-22T12:01:33-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces Opening of First-of-Its-Kind Outposted Therapeutic Housing Unit as Part of Plan to Close Rikers Island"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-appoints-delia-awusi-as-mom-and-pop-czar": {
-    "title": "Mayor Mamdani Appoints Delia Awusi as Mom-and-Pop Czar",
     "fetched_at": "2026-11-22T12:01:33-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Appoints Delia Awusi as Mom-and-Pop Czar"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-establishes-mayor-s-office-of-deed-theft-preventio": {
-    "title": "Mayor Mamdani Establishes Mayor’s Office of Deed Theft Prevention, Appoints Peter White as Director",
     "fetched_at": "2026-11-22T12:01:29-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Establishes Mayor\u2019s Office of Deed Theft Prevention, Appoints Peter White as Director"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-names-dana-kaplan-city-s-close-rikers-czar--in-lat": {
-    "title": "Mayor Mamdani Names Dana Kaplan City’s Close Rikers Czar, In Latest Step Toward Shutting Down Rikers Island",
     "fetched_at": "2026-11-22T12:01:28-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Names Dana Kaplan City\u2019s Close Rikers Czar, In Latest Step Toward Shutting Down Rikers Island"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-names-elizabeth-adams-senior-advisor-for-fast-and-": {
-    "title": "Mayor Mamdani Names Elizabeth Adams Senior Advisor for Fast and Free Buses",
     "fetched_at": "2026-11-22T12:01:28-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Names Elizabeth Adams Senior Advisor for Fast and Free Buses"
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-takes-major-step-toward-citywide-trash-containeriz": {
+    "fetched_at": "2026-11-23T10:23:58-0500",
+    "http_status": 200,
+    "title": "Mayor Mamdani Takes Major Step Toward Citywide Trash Containerization, Announces Six New Districts - NYC Mayor's Office"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/on-earth-day--mamdani-administration-releases-nycha-sustainabili": {
-    "title": "On Earth Day, Mamdani Administration Releases NYCHA Sustainability Agenda and Marks Environmental Progress Across City Government",
     "fetched_at": "2026-11-22T12:01:29-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "On Earth Day, Mamdani Administration Releases NYCHA Sustainability Agenda and Marks Environmental Progress Across City Government"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/transcript--mayor-mamdani-joins-rev--sharpton-to-deliver-remarks": {
-    "title": "Transcript: Mayor Mamdani Joins Rev. Sharpton to Deliver Remarks for Nan’s 35th Annual Convention Ribbon-Cutting Ceremony",
     "fetched_at": "2026-11-22T12:01:33-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Transcript: Mayor Mamdani Joins Rev. Sharpton to Deliver Remarks for Nan\u2019s 35th Annual Convention Ribbon-Cutting Ceremony"
   },
   "https://www.nyc.gov/mayors-office/news/2026/04/transcript--on-earth-day--mamdani-administration-releases-nycha-": {
-    "title": "Transcript: On Earth Day, Mamdani Administration Releases NYCHA Sustainability Agenda and Marks Environmental Progress Across City Government",
     "fetched_at": "2026-11-22T12:01:29-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Transcript: On Earth Day, Mamdani Administration Releases NYCHA Sustainability Agenda and Marks Environmental Progress Across City Government"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/governor-hochul-and-mayor-mamdani-announce-additional-aid-and-st": {
-    "title": "Governor Hochul and Mayor Mamdani Announce Additional Aid and State Actions to Stabilize New York City’s Budget",
     "fetched_at": "2026-11-22T12:01:26-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Governor Hochul and Mayor Mamdani Announce Additional Aid and State Actions to Stabilize New York City\u2019s Budget"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/mamdani-administration-releases--speed--reforms-to-deliver-affor": {
-    "title": "Mamdani Administration Releases “SPEED” Reforms to Deliver Affordable Housing Faster",
     "fetched_at": "2026-11-22T12:01:26-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Releases \u201cSPEED\u201d Reforms to Deliver Affordable Housing Faster"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani--hpd-announce-largest-ever-penalty-against-neglige": {
-    "title": "Mayor Mamdani, HPD Announce Largest-Ever Penalty Against Negligent Bronx Landlords",
     "fetched_at": "2026-11-22T12:01:27-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani, HPD Announce Largest-Ever Penalty Against Negligent Bronx Landlords"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-announces-the-peninsula-in-the-bronx-as-the-second": {
-    "title": "Mayor Mamdani Announces the Peninsula in the Bronx as the Second Site for City’s Public Grocery Stores",
     "fetched_at": "2026-11-22T12:01:24-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces the Peninsula in the Bronx as the Second Site for City\u2019s Public Grocery Stores"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-appoints-dr--ayesha-delany-brumsey-as-commissioner": {
-    "title": "Mayor Mamdani Appoints Dr. Ayesha Delany-Brumsey as Commissioner of Office of Community Safety",
     "fetched_at": "2026-11-22T12:01:27-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Appoints Dr. Ayesha Delany-Brumsey as Commissioner of Office of Community Safety"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-baselines--31-7-million-for-new-york-city-s-public": {
-    "title": "Mayor Mamdani Baselines $31.7 Million for New York City's Public Libraries",
     "fetched_at": "2026-11-22T12:01:25-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Baselines $31.7 Million for New York City's Public Libraries"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-celebrates-small-business-month-as-nyc-best-saves-": {
-    "title": "Mayor Mamdani Celebrates Small Business Month as NYC BEST Saves Small Businesses More Than $6 Million Since Taking Office",
     "fetched_at": "2026-11-22T12:01:25-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Celebrates Small Business Month as NYC BEST Saves Small Businesses More Than $6 Million Since Taking Office"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-releases--block-by-block--the-housing-plan-for-a-n": {
-    "title": "Mayor Mamdani Releases “Block by Block: The Housing Plan for A New Era”",
     "fetched_at": "2026-11-22T12:01:23-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Releases \u201cBlock by Block: The Housing Plan for A New Era\u201d"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-releases-executive-order-13-report-of-audit-findin": {
-    "title": "Mayor Mamdani Releases Executive Order 13 Report of Audit Findings and Recommendations",
     "fetched_at": "2026-11-22T12:01:23-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Releases Executive Order 13 Report of Audit Findings and Recommendations"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/mayor-zohran-mamdani-releases--124-7-billion-executive-budget-fo": {
-    "title": "Mayor Zohran Mamdani Releases $124.7 Billion Executive Budget for Fiscal Year 2027",
     "fetched_at": "2026-11-22T12:01:26-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Zohran Mamdani Releases $124.7 Billion Executive Budget for Fiscal Year 2027"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/remarks-as-prepared--mayor-mamdani-delivers-remarks-at-african-a": {
-    "title": "Remarks as Prepared: Mayor Mamdani Delivers Remarks at African American Clergy and Elected Officials (AACEO) Gathering",
     "fetched_at": "2026-11-22T12:01:28-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Remarks as Prepared: Mayor Mamdani Delivers Remarks at African American Clergy and Elected Officials (AACEO) Gathering"
   },
   "https://www.nyc.gov/mayors-office/news/2026/05/transcript--mayor-mamdani-appears-on-wbls": {
-    "title": "Transcript: Mayor Mamdani Appears on WBLS",
     "fetched_at": "2026-11-22T12:01:25-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Transcript: Mayor Mamdani Appears on WBLS"
   },
   "https://www.nyc.gov/mayors-office/news/2026/06/mamdani-administration-takes-on-skyrocketing-insurance-costs-wit": {
-    "title": "Mamdani Administration Takes on Skyrocketing Insurance Costs with First-of-its-Kind City-Backed Housing Insurance Program",
     "fetched_at": "2026-11-22T12:01:14-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Takes on Skyrocketing Insurance Costs with First-of-its-Kind City-Backed Housing Insurance Program"
   },
   "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani--speaker-menin-reach-handshake-agreement-on-balanc": {
-    "title": "Mayor Mamdani, Speaker Menin Reach Handshake Agreement on Balanced Fiscal Year 2027 Budget",
     "fetched_at": "2026-11-22T12:01:12-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani, Speaker Menin Reach Handshake Agreement on Balanced Fiscal Year 2027 Budget"
   },
   "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-activates-unprecedented-heat-emergency-plan": {
-    "title": "Mayor Mamdani Activates Unprecedented Heat Emergency Plan as Dangerously High Heat Approaches This Week",
     "fetched_at": "2026-11-22T12:01:12-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Activates Unprecedented Heat Emergency Plan as Dangerously High Heat Approaches This Week"
   },
   "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-completes-first-phase-of-battery-coastal-resilienc": {
-    "title": "Mayor Mamdani Completes First Phase of Battery Coastal Resilience Project",
     "fetched_at": "2026-11-22T12:01:19-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Completes First Phase of Battery Coastal Resilience Project"
   },
   "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-permanently-closes-a-rikers-facility--marking-a-ma": {
-    "title": "Mayor Mamdani Permanently Closes a Rikers Facility, Marking a Major Milestone Toward Closing the Jail Complex",
     "fetched_at": "2026-11-22T12:01:12-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Permanently Closes a Rikers Facility, Marking a Major Milestone Toward Closing the Jail Complex"
   },
   "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-s-statement-on-the-rent-guidelines-board-s-final-v": {
-    "title": "Mayor Mamdani’s Statement on the Rent Guidelines Board’s Final Vote",
     "fetched_at": "2026-11-22T12:01:14-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani\u2019s Statement on the Rent Guidelines Board\u2019s Final Vote"
   },
   "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-signs-executive-order-protecting-workers-from-extr": {
-    "title": "Mayor Mamdani Signs Executive Order Protecting Workers from Extreme Heat",
     "fetched_at": "2026-11-22T12:01:15-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Signs Executive Order Protecting Workers from Extreme Heat"
   },
   "https://www.nyc.gov/mayors-office/news/2026/06/on-anniversary-of-dobbs--mayor-mamdani-and-governor-hochul-annou": {
-    "title": "On Anniversary of Dobbs, Mayor Mamdani and Governor Hochul Announce Major Expansion of Abortion Access Hub",
     "fetched_at": "2026-11-22T12:01:53-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "On Anniversary of Dobbs, Mayor Mamdani and Governor Hochul Announce Major Expansion of Abortion Access Hub"
   },
   "https://www.nyc.gov/mayors-office/news/2026/06/standing-up-for-trans-new-yorkers--mayor-mamdani-launches--15-mi": {
-    "title": "Standing Up for Trans New Yorkers: Mayor Mamdani Launches $15 Million Plan to Expand Access to Gender-Affirming Care",
     "fetched_at": "2026-11-22T12:01:13-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Standing Up for Trans New Yorkers: Mayor Mamdani Launches $15 Million Plan to Expand Access to Gender-Affirming Care"
   },
   "https://www.nyc.gov/mayors-office/news/2026/06/transcript--mayor-mamdani-appears-on-ms-now-s-the-weekend": {
-    "title": "Transcript: Mayor Mamdani Appears on MS NOW’s the Weekend",
     "fetched_at": "2026-11-22T12:01:20-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Transcript: Mayor Mamdani Appears on MS NOW\u2019s the Weekend"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/executive-order-no--18": {
-    "title": "Executive Order No. 18",
     "fetched_at": "2026-11-22T12:01:51-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Executive Order No. 18"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/fast-buses--faster-commutes--mayor-mamdani-completes-madison-and": {
-    "title": "Fast Buses, Faster Commutes: Mayor Mamdani Completes Madison and Lexington Avenue Bus Lane Projects Serving More Than 150,000 Daily Riders",
     "fetched_at": "2026-11-22T12:01:09-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Fast Buses, Faster Commutes: Mayor Mamdani Completes Madison and Lexington Avenue Bus Lane Projects Serving More Than 150,000 Daily Riders"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mamdani-administration-releases-summer-safety-plan--highlighting": {
-    "title": "Mamdani Administration Releases Summer Safety Plan, Highlighting Whole-of-Government Approach to Community Safety",
     "fetched_at": "2026-11-22T12:01:08-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Releases Summer Safety Plan, Highlighting Whole-of-Government Approach to Community Safety"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani--chief-climate-officer-yeung-announce-appointment-": {
-    "title": "Mayor Mamdani, Chief Climate Officer Yeung Announce Appointment of Annel Hernandez as Public Utility Advocate",
     "fetched_at": "2026-11-22T12:01:07-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani, Chief Climate Officer Yeung Announce Appointment of Annel Hernandez as Public Utility Advocate"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-and-governor-hochul-unveil-historic-plan-to-build-": {
-    "title": "Mayor Mamdani and Governor Hochul Unveil Historic Plan to Build the Fastest, Best Bus System in New York City History",
     "fetched_at": "2026-11-22T12:01:09-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani and Governor Hochul Unveil Historic Plan to Build the Fastest, Best Bus System in New York City History"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-announces--open-for-small-business---over-50-refor": {
-    "title": "Mayor Mamdani Announces \"OPEN for Small Business,\" Over 50 Reforms to Slash Red Tape and Increase Support for Small Businesses",
     "fetched_at": "2026-11-22T12:01:06-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces \"OPEN for Small Business,\" Over 50 Reforms to Slash Red Tape and Increase Support for Small Businesses"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-announces-landmark--click-to-cancel--consumer-prot": {
-    "title": "Mayor Mamdani Announces Landmark \"Click-To-Cancel\" Consumer Protection Rules to Ban Subscription Traps and Junk Fees",
     "fetched_at": "2026-11-22T12:01:08-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces Landmark \"Click-To-Cancel\" Consumer Protection Rules to Ban Subscription Traps and Junk Fees"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-announces-major-expansion-of-the-bureau-of-coastal": {
-    "title": "Mayor Mamdani Announces Major Expansion of the Bureau of Coastal Resilience to Protect City from Future Storm Surges and Coastal Flooding Events",
     "fetched_at": "2026-11-22T12:01:04-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces Major Expansion of the Bureau of Coastal Resilience to Protect City from Future Storm Surges and Coastal Flooding Events"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-launches-lift-tracker-to-build-affordable-housing-": {
-    "title": "Mayor Mamdani Launches LIFT Tracker to Build Affordable Housing on City-owned Land",
     "fetched_at": "2026-11-22T12:01:03-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Launches LIFT Tracker to Build Affordable Housing on City-owned Land"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-notifies-property-owners-of-new-pied-a-terre-tax": {
-    "title": "Mayor Mamdani Notifies Property Owners of New Pied-à-Terre Tax",
     "fetched_at": "2026-11-22T12:01:05-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Notifies Property Owners of New Pied-\u00e0-Terre Tax"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-releases--rental-ripoff-report---outlining-new-act": {
-    "title": "Mayor Mamdani Releases \"Rental Ripoff Report,\" Outlining New Actions to Crack Down on Hazardous Housing Violations and Deceptive Landlord Practices",
     "fetched_at": "2026-11-22T12:01:06-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Releases \"Rental Ripoff Report,\" Outlining New Actions to Crack Down on Hazardous Housing Violations and Deceptive Landlord Practices"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-secures--1-7-million-from-extra-space-for-new-york": {
-    "title": "Mayor Mamdani Secures $1.7 Million from Extra Space for New York City Consumers",
     "fetched_at": "2026-11-22T12:01:08-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Secures $1.7 Million from Extra Space for New York City Consumers"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-unveils-30--discount---including-all-produce--all-": {
-    "title": "Mayor Mamdani Unveils 30% Discount — Including All Produce, All Meat and Key Pantry Staples — at New Municipal Grocery Stores",
     "fetched_at": "2026-11-22T12:01:04-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Unveils 30% Discount \u2014 Including All Produce, All Meat and Key Pantry Staples \u2014 at New Municipal Grocery Stores"
   },
   "https://www.nyc.gov/mayors-office/news/2026/07/transcript--mayor-mamdani-joins-nypd-commissioner-jessica-s--tis0": {
-    "title": "Transcript: Mayor Mamdani Joins NYPD Commissioner Jessica S. Tisch for a Quarterly Crime Statistics Briefing",
     "fetched_at": "2026-11-22T12:01:10-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Transcript: Mayor Mamdani Joins NYPD Commissioner Jessica S. Tisch for a Quarterly Crime Statistics Briefing"
   },
   "https://www.nyc.gov/mayors-office/news/2026/08/mamdani-administration-applauds-launch-of-housing-court-fast-tra": {
-    "title": "Mamdani Administration Applauds Launch of Housing Court Fast Track to Get Tenants Urgent Relief Faster",
     "fetched_at": "2026-11-22T12:00:59-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Applauds Launch of Housing Court Fast Track to Get Tenants Urgent Relief Faster"
   },
   "https://www.nyc.gov/mayors-office/news/2026/08/mamdani-administration-financed-more-than-12-000-affordable-home": {
-    "title": "Mamdani Administration Financed More Than 12,000 Affordable Homes in First Six Months in Office",
     "fetched_at": "2026-11-22T12:01:01-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Financed More Than 12,000 Affordable Homes in First Six Months in Office"
   },
   "https://www.nyc.gov/mayors-office/news/2026/08/mayor-mamdani-and-chancellor-kamar-samuels-launch-sweeping-overh": {
-    "title": "Mayor Mamdani and Chancellor Kamar Samuels Launch Sweeping Overhaul to Fix Child Care Payment Delays",
     "fetched_at": "2026-11-22T12:00:58-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani and Chancellor Kamar Samuels Launch Sweeping Overhaul to Fix Child Care Payment Delays"
   },
   "https://www.nyc.gov/mayors-office/news/2026/08/mayor-mamdani-and-governor-hochul-extend-2-k-offers-to-more-than": {
-    "title": "Mayor Mamdani and Governor Hochul Extend 2-K Offers to More Than 2,000 Children, Announce More Than 5,700 Applications Submitted",
     "fetched_at": "2026-11-22T12:01:02-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani and Governor Hochul Extend 2-K Offers to More Than 2,000 Children, Announce More Than 5,700 Applications Submitted"
   },
   "https://www.nyc.gov/mayors-office/news/2026/08/mayor-mamdani-announces-city-will-cover-all-out-of-pocket-child-": {
-    "title": "Mayor Mamdani Announces City Will Cover All Out-of-Pocket Child Care Costs for Families Receiving Child Care Subsidies",
     "fetched_at": "2026-11-22T12:01:00-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces City Will Cover All Out-of-Pocket Child Care Costs for Families Receiving Child Care Subsidies"
   },
   "https://www.nyc.gov/mayors-office/news/2026/08/remarks-as-prepared--mayor-mamdani-makes-an-announcement-on-stan": {
-    "title": "Remarks as Prepared: Mayor Mamdani Makes an Announcement on Standing Up to Ice Overreach With Governor Hochul and Attorney General James",
     "fetched_at": "2026-11-22T12:01:01-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Remarks as Prepared: Mayor Mamdani Makes an Announcement on Standing Up to Ice Overreach With Governor Hochul and Attorney General James"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/95--of-large-buildings-meet-climate-emissions-limits-as-mamdani-": {
-    "title": "95% of Large Buildings Meet Climate Emissions Limits as Mamdani Accelerates Climate Action",
     "fetched_at": "2026-11-22T12:00:52-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "95% of Large Buildings Meet Climate Emissions Limits as Mamdani Accelerates Climate Action"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/fast-buses--mayor-mamdani-completes-the-bronx-s-first-busway-on-": {
-    "title": "Fast Buses: Mayor Mamdani Completes the Bronx’s First Busway on Tremont Avenue",
     "fetched_at": "2026-11-22T12:00:52-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Fast Buses: Mayor Mamdani Completes the Bronx\u2019s First Busway on Tremont Avenue"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/mamdani-administration-celebrates-transfer-of-three-crown-height": {
-    "title": "Mamdani Administration Celebrates Transfer of Three Crown Heights Buildings Away from Negligent Owners",
     "fetched_at": "2026-11-22T12:00:57-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Celebrates Transfer of Three Crown Heights Buildings Away from Negligent Owners"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-announces-new-york-city-s-first-bus-shelter-with-a": {
-    "title": "Mayor Mamdani Announces New York City’s First Bus Shelter With a Cooling Green Roof in Brownsville",
     "fetched_at": "2026-11-22T12:00:54-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces New York City\u2019s First Bus Shelter With a Cooling Green Roof in Brownsville"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-brings-nyc-public-schools-procurement-into-the-21s": {
-    "title": "Mayor Mamdani Brings NYC Public Schools Procurement into the 21st Century, Saving More than $100 Million",
     "fetched_at": "2026-11-22T12:00:55-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Brings NYC Public Schools Procurement into the 21st Century, Saving More than $100 Million"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-launches-first-in-the-nation-office-of-worker-powe": {
-    "title": "Mayor Mamdani Launches First-in-the-Nation Office of Worker Power to Support Labor Organizing",
     "fetched_at": "2026-11-22T12:00:57-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Launches First-in-the-Nation Office of Worker Power to Support Labor Organizing"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-opens-the-little-apple--delivering-free-child-care": {
-    "title": "Mayor Mamdani Opens The Little Apple, Delivering Free Child Care to City Workers",
     "fetched_at": "2026-11-22T12:00:56-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Opens The Little Apple, Delivering Free Child Care to City Workers"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-puts-kids-first-with-hundreds-of-new-15-mph-slow-z": {
-    "title": "Mayor Mamdani Puts Kids First with Hundreds of New 15 MPH Slow Zones, Safer Streets Across NYC",
     "fetched_at": "2026-11-22T12:00:55-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Puts Kids First with Hundreds of New 15 MPH Slow Zones, Safer Streets Across NYC"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-unveils-new-york-city-s-first-strategy-to-combat-a": {
-    "title": "Mayor Mamdani Unveils New York City’s First Strategy to Combat Antisemitism",
     "fetched_at": "2026-11-22T12:00:51-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Unveils New York City\u2019s First Strategy to Combat Antisemitism"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-wins-record--131-5-million-from-doordash-for-deliv": {
-    "title": "Mayor Mamdani Wins Record $131.5 Million From DoorDash for Delivery Workers",
     "fetched_at": "2026-11-22T12:00:53-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Wins Record $131.5 Million From DoorDash for Delivery Workers"
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/new-york-city-leads-cities-and-counties-in-lawsuit-challenging-f": {
-    "title": "New York City Leads Cities and Counties in Lawsuit Challenging Federal Government’s New Public Charge Rule",
     "fetched_at": "2026-11-22T12:00:55-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "New York City Leads Cities and Counties in Lawsuit Challenging Federal Government\u2019s New Public Charge Rule"
   },
   "https://www.nyc.gov/mayors-office/news/2026/10/mamdani-administration-puts-12-neighborhoods-on-fast-track-for-a": {
-    "title": "Mamdani Administration Puts 12 Neighborhoods on Fast Track for Affordable Housing",
     "fetched_at": "2026-11-22T12:00:50-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Puts 12 Neighborhoods on Fast Track for Affordable Housing"
   },
   "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-and-governor-hochul-announce-groundbreaking-of--35": {
-    "title": "Mayor Mamdani and Governor Hochul Announce Groundbreaking of $35.7 Million Project to Fight Flooding in Harlem and East Harlem and Save Drinking Water in Central Park",
     "fetched_at": "2026-11-22T12:00:45-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani and Governor Hochul Announce Groundbreaking of $35.7 Million Project to Fight Flooding in Harlem and East Harlem and Save Drinking Water in Central Park"
   },
   "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-directs-first-comprehensive-review-of-nypd-use-of-": {
-    "title": "Mayor Mamdani Directs First Comprehensive Review of NYPD Use of Force in a Decade, Announces New Accountability Reforms",
     "fetched_at": "2026-11-22T12:00:48-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Directs First Comprehensive Review of NYPD Use of Force in a Decade, Announces New Accountability Reforms"
   },
   "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-expands-community-based-violence-prevention-to-bus": {
-    "title": "Mayor Mamdani Expands Community-Based Violence Prevention to Bushwick, Harlem, and Washington Heights/Inwood",
     "fetched_at": "2026-11-22T12:00:46-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Expands Community-Based Violence Prevention to Bushwick, Harlem, and Washington Heights/Inwood"
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-installs-brooklyn-s-first-residential-empire-bins-": {
+    "fetched_at": "2026-11-23T10:23:58-0500",
+    "http_status": 200,
+    "title": "Mayor Mamdani Installs Brooklyn's First Residential Empire Bins, Bringing City Closer to Trash-Free Sidewalks - NYC Mayor's Office"
   },
   "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-leads-more-than-100-elected-officials-in-calling-o": {
-    "title": "Mayor Mamdani Leads More Than 100 Elected Officials in Calling on Parking Garage Owners and Operators to Keep ICE Off Their Property",
     "fetched_at": "2026-11-22T12:00:47-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Leads More Than 100 Elected Officials in Calling on Parking Garage Owners and Operators to Keep ICE Off Their Property"
   },
   "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-tells-subscription-traps--click-to-cancel---or-pay": {
-    "title": "Mayor Mamdani Tells Subscription Traps: Click-to-Cancel — or Pay Up",
     "fetched_at": "2026-11-22T12:00:50-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Tells Subscription Traps: Click-to-Cancel \u2014 or Pay Up"
   },
   "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-to-deliver-free-child-care-to-more-than-10-000-low": {
-    "title": "Mayor Mamdani to Deliver Free Child Care to More Than 10,000 Low-Income Children",
     "fetched_at": "2026-11-22T12:00:49-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani to Deliver Free Child Care to More Than 10,000 Low-Income Children"
   },
   "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-to-introduce-power-act-allowing-new-yorkers-to-sue": {
-    "title": "Mayor Mamdani to Introduce POWER Act Allowing New Yorkers to Sue Predatory Corporations for Unfair Business Practices",
     "fetched_at": "2026-11-22T12:00:49-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani to Introduce POWER Act Allowing New Yorkers to Sue Predatory Corporations for Unfair Business Practices"
   },
   "https://www.nyc.gov/mayors-office/news/2026/10/statement-from-mayor-mamdani-on-federal-court-dismissal-of-lawsu": {
-    "title": "Statement From Mayor Mamdani on Federal Court Dismissal of Lawsuit Against New York City’s Sanctuary Laws",
     "fetched_at": "2026-11-22T12:00:47-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Statement From Mayor Mamdani on Federal Court Dismissal of Lawsuit Against New York City\u2019s Sanctuary Laws"
   },
   "https://www.nyc.gov/mayors-office/news/2026/11/mamdani-administration-takes-notoriously-noncompliant-landlord-t": {
-    "title": "Mamdani Administration Takes Notoriously Noncompliant Landlord to Court in First-of-Its-Kind Lawsuit, Seeks More Than $10 Million",
     "fetched_at": "2026-11-22T12:00:40-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mamdani Administration Takes Notoriously Noncompliant Landlord to Court in First-of-Its-Kind Lawsuit, Seeks More Than $10 Million"
   },
   "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-announces-nyc-public-schools-surpass-state-class-s": {
-    "title": "Mayor Mamdani Announces NYC Public Schools Surpass State Class Size Compliance Target",
     "fetched_at": "2026-11-22T12:00:41-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Announces NYC Public Schools Surpass State Class Size Compliance Target"
   },
   "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-delivers-faster-buses-on-flatbush-avenue--laying-g": {
-    "title": "Mayor Mamdani Delivers Faster Buses on Flatbush Avenue, Laying Groundwork for City’s First Bus Rapid Transit Corridor",
     "fetched_at": "2026-11-22T12:00:40-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Delivers Faster Buses on Flatbush Avenue, Laying Groundwork for City\u2019s First Bus Rapid Transit Corridor"
   },
   "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-demands-ice-stop-unauthorized-use-of-city-lots--th": {
-    "title": "Mayor Mamdani Demands ICE Stop Unauthorized Use of City Lots, Threatens Legal Action",
     "fetched_at": "2026-11-22T12:00:43-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Demands ICE Stop Unauthorized Use of City Lots, Threatens Legal Action"
   },
   "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-expands-access-to-free-immigration-legal-help--ope": {
-    "title": "Mayor Mamdani Expands Access to Free Immigration Legal Help, Opens City Hotline Seven Days a Week",
     "fetched_at": "2026-11-22T12:00:40-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Expands Access to Free Immigration Legal Help, Opens City Hotline Seven Days a Week"
   },
   "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-launches-new-partnership-to-put-new-yorkers-to-wor": {
-    "title": "Mayor Mamdani Launches New Partnership to Put New Yorkers to Work and Strengthen Community Safety",
     "fetched_at": "2026-11-22T12:00:40-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Launches New Partnership to Put New Yorkers to Work and Strengthen Community Safety"
   },
   "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-releases-city-s-first-comprehensive-plan-to-close-": {
-    "title": "Mayor Mamdani Releases City’s First Comprehensive Plan to Close Rikers Island",
     "fetched_at": "2026-11-22T12:00:39-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Releases City\u2019s First Comprehensive Plan to Close Rikers Island"
   },
   "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-takes-aim-at-red-tape--delivers-one-on-one-support": {
-    "title": "Mayor Mamdani Takes Aim at Red Tape, Delivers One-on-One Support for More Than 3,000 Small Businesses",
     "fetched_at": "2026-11-22T12:00:43-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani Takes Aim at Red Tape, Delivers One-on-One Support for More Than 3,000 Small Businesses"
   },
   "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani_and-police-commissionertischdisbandnypd-s-strategi": {
-    "title": "Mayor Mamdani and Police Commissioner Tisch Disband NYPD’s Strategic Response Group",
     "fetched_at": "2026-11-22T12:00:41-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "Mayor Mamdani\u202fand Police Commissioner\u202fTisch\u202fDisband\u202fNYPD\u2019s Strategic Response Group"
+  },
+  "https://www.nyc.gov/site/dca/news/005-14/mayor-de-blasio-signs-paid-sick-leave-bill-law-new-york-city": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "Mayor de Blasio Signs Paid Sick Leave Bill into Law in New York City"
   },
   "https://www.nyc.gov/site/dca/news/016-26/dcwp-sues-extra-space-bait-and-switch-pricing-vermin-infested-units-junk-fees-other": {
-    "title": "DCWP Sues Extra Space for Bait-and-Switch Pricing, Junk Fees, and Other Predatory Practices",
     "fetched_at": "2026-11-22T12:02:15-0500",
-    "http_status": 200
+    "http_status": 200,
+    "title": "DCWP Sues Extra Space for Bait-and-Switch Pricing, Junk Fees, and Other Predatory Practices"
+  },
+  "https://www.nyc.gov/site/dsny/collection/containerization/bk2-bins.page": {
+    "fetched_at": "2026-11-23T10:23:58-0500",
+    "http_status": 200,
+    "title": "BK2 Containerization - DSNY"
+  },
+  "https://www.nyc.gov/site/dsny/collection/containerization/empire-bins.page": {
+    "fetched_at": "2026-11-23T10:23:58-0500",
+    "http_status": 200,
+    "title": "Empire Bins - DSNY"
+  },
+  "https://www.nyc.gov/site/dsny/news/26-101/mayor-mamdani-installs-brooklyn-s-first-residential-empire-bins-bringing-city-closer-trash-free": {
+    "fetched_at": "2026-11-23T10:23:58-0500",
+    "http_status": 200,
+    "title": "Mayor Installs First BK Residential Empire Bins, Bringing City Closer to Trash-Free Sidewalks | City of New York"
+  },
+  "https://www.nyc.gov/site/housing/about/our-plan.page": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "Our Plan \u2014 Housing New York: A Five-Borough, Ten-Year Plan"
+  },
+  "https://www.nyc.gov/site/idnyc/about/about.page": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "About IDNYC \u2014 launched in 2015"
+  },
+  "https://www.nyc.gov/site/idnyc/about/legal-library.page": {
+    "fetched_at": "2026-11-23T10:43:28-0500",
+    "http_status": 200,
+    "title": "IDNYC Legal Library \u2014 Local Law No. 35, July 10, 2014"
+  },
+  "https://www.nyc.gov/site/sustainability/onenyc/onenyc.page": {
+    "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200,
+    "title": "OneNYC"
+  },
+  "https://x.com/NYCMayor/status/2124864353702998131": {
+    "fetched_at": "2026-11-23T10:23:58-0500",
+    "http_status": 200,
+    "title": "We're capping 45-minute Citi Bike rides at $3.65. 365 days a year."
   }
 }

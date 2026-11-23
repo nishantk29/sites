@@ -67,11 +67,23 @@ export const SOURCES = {
     publisher: 'Office of the Mayor of New York City',
     title: 'Mayor Zohran Mamdani inaugural address',
   },
-  nycMayorsWikipedia: {
-    url: 'https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City',
-    publisher: 'Wikipedia',
-    title: 'List of mayors of New York City (term dates for Bill de Blasio, as already cited in data/seats/nyc-mayor.json)',
+  nycMayorsGreenBook: {
+    url: 'https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page',
+    publisher: 'NYC Department of Citywide Administrative Services',
+    title: 'Green Book — Mayors of the City of New York',
   },
+  nycAdamsSworn: {
+    url: 'https://www.nyc.gov/mayors-office/news/2022/01/eric-l-adams-sworn-as-110th-mayor-new-york-city',
+    publisher: 'Office of the Mayor of New York City',
+    title: 'Eric L. Adams Sworn in as 110th Mayor of New York City',
+  },
+  nycDeBlasioJanuary2014Schedule: {
+    url: 'https://www.nyc.gov/assets/home/downloads/pdf/schedules/mayors_monthly_schedule_201401.pdf',
+    publisher: 'Office of the Mayor of New York City',
+    title: 'Mayor’s Monthly Schedule, January 2014',
+  },
+  // Official term-date source (replaces the earlier Wikipedia citation).
+
   nycAdvocate: {
     url: 'https://advocate.nyc.gov/',
     publisher: 'Office of the New York City Public Advocate',

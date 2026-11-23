@@ -152,8 +152,9 @@ describe('review actions', () => {
       const res = await app.fetch(req('/review/run', { method: 'POST', headers }), env);
       expect(res.status).toBe(200);
       const body = await res.json();
-      expect(body.runs[0].politicianId).toBe('zohran-mamdani');
-      expect(body.runs[0].candidatesWritten).toBeGreaterThan(0);
+      const ids = body.runs.map((r) => r.politicianId);
+      expect(ids).toEqual(expect.arrayContaining(['zohran-mamdani', 'eric-adams', 'bill-de-blasio']));
+      expect(body.runs.find((r) => r.politicianId === 'zohran-mamdani').candidatesWritten).toBeGreaterThan(0);
     } finally {
       globalThis.fetch = realFetch;
     }

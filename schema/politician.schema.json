@@ -451,6 +451,24 @@
               }
             }
           }
+        },
+        "stage": {
+          "enum": [
+            "none",
+            "announced",
+            "funded",
+            "rolling_out",
+            "in_effect"
+          ],
+          "description": "Official-source stage for the staged-credit score. If omitted, inferred from status."
+        },
+        "scope": {
+          "enum": [
+            "narrow",
+            "major",
+            "citywide"
+          ],
+          "description": "Impact weight: narrow=1, major=2, citywide or core campaign pledge=3. If omitted, inferred (featured=citywide, action=narrow, else major)."
         }
       },
       "allOf": [

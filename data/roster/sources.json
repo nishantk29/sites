@@ -116,9 +116,9 @@
     "retrieved": "2026-11-22"
   },
   {
-    "url": "https://en.wikipedia.org/wiki/List_of_mayors_of_New_York_City",
-    "publisher": "Wikipedia",
-    "title": "List of mayors of New York City (term dates for Bill de Blasio, as already cited in data/seats/nyc-mayor.json)",
-    "retrieved": "2026-11-22"
+    "url": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+    "publisher": "NYC Department of Citywide Administrative Services",
+    "title": "Green Book \u2014 Mayors of the City of New York",
+    "retrieved": "2026-11-23"
   }
 ]
