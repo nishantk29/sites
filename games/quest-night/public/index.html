@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quest Night</title>
+<meta name="description" content="A hidden-minion quest game for 5 to 10 players on their phones. Pick a party, vote, and find out who sabotaged the quest.">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="Quest Night">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="/fonts/rubik-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cinzel-800-core.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Quest Night">
+<meta property="og:description" content="A hidden-minion quest game for 5 to 10 players on their phones. Pick a party, vote, and find out who sabotaged the quest.">
+<meta property="og:image" content="https://avalon.hatethespurs.com/icons/icon-512.png">
+<!-- every module app.js imports, fetched in parallel instead of one level at a time (test/modulepreload.test.js keeps this list complete) -->
+<link rel="modulepreload" href="/js/app.js">
+<link rel="modulepreload" href="/js/ui_icons.js">
+<link rel="modulepreload" href="/js/host-nav.js">
+<link rel="modulepreload" href="/js/glyphs.js">
+<link rel="modulepreload" href="/js/art.js">
+<link rel="modulepreload" href="/js/rules.js">
+<link rel="modulepreload" href="/js/table_ui.js">
+<link rel="modulepreload" href="/js/cards.js">
+<link rel="modulepreload" href="/js/faq.js">
+<link rel="modulepreload" href="/js/table.js">
+<link rel="modulepreload" href="/js/fx.js">
+<link rel="modulepreload" href="/js/reveal.js">
+<link rel="modulepreload" href="/js/wake.js">
+<link rel="modulepreload" href="/js/device.js">
+<link rel="modulepreload" href="/js/motion.js">
+<link rel="modulepreload" href="/js/qr.js">
+<link rel="modulepreload" href="/js/flair.js">
+<link rel="modulepreload" href="/js/roles_sheet.js">
+<link rel="modulepreload" href="/js/steppers.js">
+<link rel="modulepreload" href="/js/sheets.js">
+<link rel="modulepreload" href="/js/setup_ui.js">
+<link rel="modulepreload" href="/js/config-defaults.js">
+<link rel="modulepreload" href="/js/setup.js">
+<link rel="modulepreload" href="/js/presets.js">
+<link rel="modulepreload" href="/js/error-screen.js">
+<link rel="modulepreload" href="/js/back-sheet.js">
+<link rel="modulepreload" href="/js/morph.js">
+<link rel="modulepreload" href="/js/more-pill.js">
+<style>html{background:#0B0B0D;color-scheme:dark}</style>
+<script>(function(){var d=document.documentElement,q=location.search.indexOf("from=hub")>-1,r=false;try{r=new URL(document.referrer).hostname==="gamenight.hatethespurs.com"}catch(e){}if((q||r)&&(!location.hash||location.hash==="#/")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("hand")})()</script>
+<script>document.documentElement.classList.add('boot');setTimeout(function(){document.documentElement.classList.remove('boot')},1600)</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/fx.css">
+<link rel="stylesheet" href="/motion.css">
+<link rel="stylesheet" href="/redesign.css">
+<link rel="stylesheet" href="/setup.css">
+<!-- pwa:start -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B0B0D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quest Night">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<script type="module" src="/pwa-install.js"></script>
+<script>if('serviceWorker'in navigator){var hadSW=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadSW||swReloaded)return;swReloaded=true;location.reload()});addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}</script>
+<!-- pwa:end -->
+</head>
+<body>
+<div class="bg-art" aria-hidden="true">
+  <svg class="bg-sky" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax slice" focusable="false">
+    <g class="bg-stars" fill="#F6E7B0"><circle cx="90" cy="60" r="1.6"/><circle cx="230" cy="120" r="1.2"/><circle cx="360" cy="48" r="1.8"/><circle cx="520" cy="96" r="1.3"/><circle cx="640" cy="40" r="1.6"/><circle cx="740" cy="140" r="1.2"/><circle cx="150" cy="210" r="1.1"/><circle cx="470" cy="190" r="1.4"/></g>
+    <g class="bg-stars bg-stars-b" fill="#FFFFFF"><circle cx="60" cy="150" r="1.2"/><circle cx="310" cy="190" r="1.5"/><circle cx="580" cy="30" r="1.1"/><circle cx="700" cy="230" r="1.6"/><circle cx="420" cy="110" r="1.2"/></g>
+    <g fill="#1D1D68" opacity=".9">
+      <path d="M0 500V400l30-14v-34h14v34l26 12 20-8v-24h14v24l18 6 24-20v-30h16v30l22 16 26-10v-52l-6-8 6-8v-26h14v26l6 8-6 8v52l24 8 30-14v-34h14v34l24 10 26-8V500z" transform="translate(300 -40)"/>
+      <path d="M0 500V430l60-24 40 10 50-40 40 6 30-30 40 20 70-18 60 26 120-20 60 30 80-10V500z" opacity=".7"/>
+    </g>
+    <g class="bg-flag" transform="translate(515 252)"><path d="M0 0h2.4v-46H0z" fill="#B7A66C"/><path class="flag-cloth" d="M2.4-46c12 4 20-4 34 2v20c-14-6-22 2-34-2z" fill="#E0AE52"/></g>
+    <g class="bg-win" fill="#F6D98A"><rect x="486" y="344" width="5" height="9" rx="2"/><rect x="528" y="374" width="5" height="9" rx="2"/><rect x="590" y="356" width="5" height="9" rx="2"/></g>
+  </svg>
+</div>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="step-live" class="sr-only" aria-live="polite"></div>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

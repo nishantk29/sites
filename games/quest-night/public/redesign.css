@@ -1,0 +1,277 @@
+/* Quest Night redesign layer. Loaded last. Same structure as Mafia Night (actions left, title right on desktop, logo mark,
+   step transitions, footer), in Quest Night's own navy + gold and its own Cinzel type.
+   Motion: transform and opacity only, one easing, no layout shift. Off for reduced motion and html.fx-off. */
+@font-face{font-family:"Cinzel";font-weight:800;font-display:swap;src:url(/fonts/cinzel-800-core.woff2) format("woff2");unicode-range:U+20-7E,U+A0,U+B7,U+D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026}@font-face{font-family:"Cinzel";font-weight:800;font-display:swap;src:url(/fonts/cinzel-800-ext.woff2) format("woff2");unicode-range:U+A1-B6,U+B8-D6,U+D8-FF,U+102,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+201A,U+201E,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+:root{--qn-ease:cubic-bezier(.2,.8,.2,1);--display-serif:"Cinzel","Rubik Fallback",Georgia,serif;
+  --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+
+/* ---- type: Cinzel (plain, no swash Decorative cut; design review 2026-10-28: "overdoing" the decorative display) for the title and headings, Rubik stays for reading */
+.wordmark{font-family:var(--display-serif);font-weight:800;letter-spacing:.01em;text-transform:none;line-height:1.02;hyphens:none;text-wrap:balance}
+h1,h2,.phase-title,.block-title,.path-title,.sheet-title{font-family:var(--display-serif);font-weight:800;letter-spacing:.015em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
+.phase-title{font-size:clamp(1.7rem,1.3rem + 2.4vw,2.7rem)}
+.path-title{font-size:clamp(1.5rem,1.2rem + 1.2vw,1.9rem);line-height:1.1}
+.block-title{font-size:clamp(1.15rem,1rem + .7vw,1.45rem)}
+.home .wordmark{font-size:clamp(2.6rem,11vw,4.6rem);letter-spacing:.005em;line-height:1.02}
+.home .wordmark span{display:inline-block}
+.tagline{font-weight:700}
+
+/* ---- background art: a night sky and castle behind everything, fills the desktop gaps */
+#app{position:relative;z-index:1}
+.bg-art{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 80% at 80% 100%,rgba(47,107,214,.20),transparent 60%),radial-gradient(90% 60% at 10% 0%,rgba(224,174,82,.07),transparent 60%)}
+.bg-sky{position:absolute;right:0;bottom:0;width:min(100vw,900px);height:min(44vh,430px);opacity:.78}
+.bg-stars{animation:qn-twinkle 400ms var(--qn-ease) 1 both}
+.bg-stars-b{animation-duration:400ms;animation-delay:-130ms}
+.bg-win{animation:qn-twinkle 400ms ease-in-out 1 both;animation-delay:-110ms}
+@keyframes qn-twinkle{from{opacity:.35}to{opacity:1}}
+/* the flag hangs still, flutters once about four seconds in, then rests (no looping motion: design review, Oct 28) */
+.bg-flag{transform-box:fill-box}
+.flag-cloth{transform-origin:2.4px -36px;transform-box:view-box;animation:none} /* holds its resting pose: a flutter squeezed into 400ms reads as a twitch (2026-10-29) */
+@keyframes qn-flutter{0%,56%,100%{transform:none}64%{transform:skewY(-9deg) scaleX(.93)}72%{transform:skewY(7deg) scaleX(1.04)}80%{transform:skewY(-5deg) scaleX(.97)}88%{transform:skewY(3deg)}}
+@media (max-width:640px){.bg-sky{width:130vw;height:34vh;opacity:.5}}
+
+/* ---- home: Mafia structure. Actions on the left, title and logo on the right, then suggestions and footer */
+.home-brand{display:grid;gap:var(--s3);justify-items:start}
+.logo-mark{display:grid;place-items:center;width:72px;height:72px;border-radius:var(--f-r-card);background:var(--brass);color:var(--on-brass);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);transform:rotate(-4deg)}
+.logo-mark .ico,.logo-mark svg{width:46px;height:46px}
+.home-hero{gap:var(--s3)}
+.home-art{width:auto;max-width:100%;padding:var(--s3);margin:var(--s2) 0 0;flex-wrap:nowrap;background:rgba(42,42,134,.72);border-radius:var(--f-r-card)}
+.home-art .hseal{flex:0 0 auto;width:calc((100% - 4 * var(--s2)) / 5);height:auto;aspect-ratio:1;max-width:76px;font-size:clamp(1rem,5vw,1.6rem)}
+.home-art .hseal svg,.home-art .hseal .ico{width:56%;height:56%}
+@media (min-width:900px){
+  .wrap.home{grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:var(--s9,72px);align-items:start;max-width:1180px}
+  .wrap.home .home-paths{order:1;margin:0}
+  .wrap.home .home-hero{order:2;max-width:none;margin:0;padding-top:var(--s5)}
+  .home-brand{grid-template-columns:auto 1fr;align-items:center;gap:var(--s5)}
+  .home .wordmark{font-size:clamp(3.4rem,5.4vw,5.6rem)}
+  .home .tagline{font-size:1.4rem}
+  .home .lede{font-size:1.15rem;max-width:36ch}
+  .home-art{padding:var(--s4);gap:var(--s3)}
+  .wrap.home .home-nav{order:-1}
+  .more-games{grid-column:1/-1;order:3}.site-foot{grid-column:1/-1;order:4}
+}
+
+/* ---- more games */
+.more-games{display:grid;gap:var(--s3);max-width:100%}
+.more-grid{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.more-card{display:flex;align-items:center;gap:var(--s4);min-height:96px;padding:var(--s4);border-radius:var(--f-r-card);background:#1B1B22;color:#fff;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.35);hyphens:none;overflow-wrap:normal}
+.more-logo{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:var(--f-r-round);background:var(--tok,#2F6BD6);color:#fff}
+.more-logo svg{width:32px;height:32px}
+.more-mafia{--tok:#8E1620}.more-gilded{--tok:#B9770E}.more-hub{--tok:#2F6BD6}
+.more-text{display:grid;gap:2px;min-width:0}
+.more-text b{font:800 1.1rem/1.15 var(--display-serif);letter-spacing:.01em;text-wrap:balance}
+.more-text small{font-size:.85rem;line-height:1.35;color:rgba(255,255,255,.78)}
+.more-card:focus-visible{outline:3px solid var(--focus,#fff);outline-offset:3px}
+
+/* ---- footer: game links, then a quiet Credits expander */
+.site-foot{width:min(100%,46rem);margin-inline:auto;padding-inline:var(--gutter-l,16px);display:grid;gap:var(--s3);padding-block:var(--s5) var(--s6);margin-top:var(--s4);border-top:1px solid var(--divider);max-width:100%}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
+.site-foot nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none}
+.site-foot nav a[aria-current]{color:var(--brass)}
+@media (hover:hover){.site-foot nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
+.credits-box{color:var(--smoke);font-size:.85rem}
+.credits-box summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--smoke);font-weight:600}
+.credits-box p{max-width:70ch;line-height:1.55;margin:var(--s2) 0 0}
+.credits-box a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.home-faq{margin-top:var(--s2)}
+
+@media (min-width:900px){.site-foot{width:min(100%,1180px)}}
+.wrap.home .site-foot{width:auto;padding-inline:0;margin-inline:0}
+
+/* ---- cards: tilt with the mouse (gentle on touch), crafted surface, no side stripes anywhere */
+[data-card],.path,.side-card,.more-card,.role-token,.how-sec li{--crx:0deg;--cry:0deg;transform:perspective(900px) rotateX(var(--crx)) rotateY(var(--cry));transition:transform 400ms var(--qn-ease);transform-style:flat;backface-visibility:hidden}
+[data-tilting]{transition:transform 180ms linear!important}
+@media (hover:hover) and (pointer:fine){.more-card:hover,.side-card:hover,.path:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 14px 30px rgba(0,0,0,.45)}}
+.path,.side-card,.more-card{position:relative}
+.path::after,.side-card::after,.more-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--paper);background-size:160px;opacity:.05;mix-blend-mode:overlay;pointer-events:none}
+.how-sec li{border-radius:var(--f-r-card)}
+.history li,.history li.ok,.history li.bad{border-left:0}
+
+/* ---- role picker: icon-led tokens, two across on a phone, faction as a ring and a pill, selected = gold frame + banner notch */
+.settings:has(> .role-token){display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.role-token{position:relative;display:grid;grid-template-rows:auto 1fr;justify-items:center;align-content:start;gap:var(--s2);min-height:150px;padding:18px 12px 14px;text-align:center;border-radius:var(--f-r-field);background:#1B1B1F;color:#fff;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.1),0 6px 14px rgba(0,0,0,.35);cursor:pointer;hyphens:none;overflow-wrap:normal}
+.role-token .token{display:grid;place-items:center;width:60px;height:60px;border-radius:var(--f-r-round);background:#26262E;box-shadow:0 0 0 3px var(--ring,#2F6BD6),inset 0 0 0 2px rgba(255,255,255,.14)}
+.role-token.a-good{--ring:#4C86F0}.role-token.a-evil{--ring:#D8404C}
+.role-token .token .ico{width:34px;height:34px;color:#fff}
+.role-token .rt-text{display:grid;justify-items:center;gap:4px;min-width:0}
+.role-token b{font:800 1rem/1.2 var(--display-serif);letter-spacing:.01em;text-wrap:balance;hyphens:none;overflow-wrap:normal}
+.role-token .pill{padding:1px 8px;border-radius:var(--f-r-pill);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.1);color:#fff}
+.role-token.a-good .pill{background:rgba(76,134,240,.28)}.role-token.a-evil .pill{background:rgba(216,64,76,.3)}
+.role-token .muted{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.8rem;line-height:1.35;color:rgba(255,255,255,.74);margin:0}
+.role-token input{position:absolute;top:8px;right:8px;appearance:none;-webkit-appearance:none;margin:0;width:24px;height:24px;border-radius:var(--f-r-round);background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);display:grid;place-items:center}
+.role-token input:checked{background:var(--brass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231B1410' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:none}
+.role-token input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.role-token.is-on{background:#1F2036;box-shadow:inset 0 0 0 2px var(--brass),0 8px 18px rgba(0,0,0,.4)}
+.role-token.is-on::before{content:"";position:absolute;top:0;left:50%;width:22px;height:14px;margin-left:-11px;background:var(--brass);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+.role-token:active{transform:perspective(900px) scale(var(--f-press-scale))}
+.role-token:has(input:disabled){opacity:1;cursor:default}
+@media (max-width:430px){.settings:has(> .role-token){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- FAQ: scannable answers */
+.faq-a{line-height:1.6}
+.faq-a h4{margin:var(--s4) 0 var(--s1);font:800 .78rem/1.2 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.faq-a h4:first-child{margin-top:var(--s1)}
+.faq-a ul,.faq-a ol{display:grid;gap:var(--s2);padding-left:1.25em;margin:var(--s2) 0}
+.faq-a li{line-height:1.5}
+.faq-a .muted{color:var(--smoke)}
+.faq-a p{margin:var(--s2) 0}
+.faq-group{hyphens:none}
+.faq-q summary{hyphens:none;text-wrap:balance}
+
+/* ---- game log: the header and filter stay put while the entries scroll, entries are spaced and scannable */
+.pane-sec[aria-label="Game log"]{position:relative}
+.pane-sec[aria-label="Game log"] > .block-title,.pane-sec[aria-label="Game log"] > .seg{position:sticky;z-index:3}
+.pane-sec[aria-label="Game log"] > .block-title{top:var(--stk-top,0px);margin:0;padding:var(--s3) 0 var(--s2);background:#17317E}
+.pane-sec[aria-label="Game log"] > .seg{top:calc(var(--stk-top,0px) + 3.1rem);padding-bottom:var(--s2);background:#17317E;border-radius:0}
+@media (max-width:1099px){.pane-sec[aria-label="Game log"]{--stk-top:var(--appbar-h,56px)}}
+.msgs.log{display:grid;gap:var(--s2)}
+.msgs.log > li{line-height:1.5;padding:var(--s2) var(--s3);border-radius:0;background:rgba(255,255,255,.05)}
+.msgs.log b,.msgs.log .who{color:var(--brass);font-weight:700}
+
+/* ---- host close-room */
+.btn.danger{min-height:48px}
+.resume-row{display:flex;align-items:center;gap:var(--s2)}
+.resume-row .resume{flex:1;min-width:0}
+.resume-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--f-r-round);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.resume-x .ui-ico{width:18px;height:18px}
+@media (hover:hover){.resume-x:hover{background:rgba(255,255,255,.24)}}
+.ended{text-align:center;justify-items:center}
+.ended .ico{width:72px;height:72px;color:var(--brass)}
+
+/* ---- page transitions (Mafia's slide, in Quest Night's easing): the old screen slips left, the new one glides in */
+@supports (view-transition-name:none){
+  #app > main.wrap{view-transition-name:step}
+  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-old(step){animation:qn-step-out 100ms var(--qn-ease) both}
+  ::view-transition-new(step){animation:qn-step-in var(--t-enter) var(--qn-ease) both}
+}
+@keyframes qn-step-out{to{opacity:0;transform:translateX(-8px)}}
+@keyframes qn-step-in{from{opacity:0;transform:translateX(16px)}}
+/* the FAQ page opens on opacity + transform only, 220 ms, no view transition (app.js render) */
+.faq-in{animation:qn-step-in 220ms var(--qn-ease) both}
+.fx-off .faq-in{animation:none}
+@media (prefers-reduced-motion:reduce){.faq-in{animation:none}}
+
+/* ---- first-load entrance on the home screen only (html.boot is removed 1.6s after load) */
+.boot .home-hero > *,.boot .home-paths > *,.boot .more-games{animation:qn-rise var(--t-enter) var(--qn-ease) both}
+.boot .home-hero > :nth-child(2){animation-delay:30ms}.boot .home-hero > :nth-child(3){animation-delay:60ms}.boot .home-hero > :nth-child(4){animation-delay:90ms}
+.boot .home-paths > :nth-child(1){animation-delay:40ms}.boot .home-paths > :nth-child(2){animation-delay:74ms}.boot .home-paths > :nth-child(3){animation-delay:110ms}.boot .more-games{animation-delay:150ms}
+@keyframes qn-rise{from{opacity:0;transform:translateY(8px)}}
+
+/* ---- reduced motion and the Animations switch */
+@media (prefers-reduced-motion:reduce){
+  .bg-stars,.bg-win,.flag-cloth,.boot .home-hero > *,.boot .home-paths > *,.boot .more-games{animation:none!important}
+  [data-card],.path,.side-card,.more-card,.role-token,.how-sec li{transform:none!important;transition:none}
+  ::view-transition-old(step),::view-transition-new(step){animation:none!important}
+}
+.fx-off .bg-stars,.fx-off .bg-win,.fx-off .flag-cloth,.fx-off.boot .home-hero > *,.fx-off.boot .home-paths > *,.fx-off.boot .more-games{animation:none!important}
+.fx-off [data-card],.fx-off .path,.fx-off .side-card,.fx-off .more-card,.fx-off .role-token,.fx-off .how-sec li{transform:none!important}
+.fx-off ::view-transition-old(step),.fx-off ::view-transition-new(step){animation:none!important}
+
+/* ---- hero castle tower with a pennant that ripples every 5s (transform only), idle between */
+.home-brand{position:relative}
+.tower{position:absolute;top:-6px;left:104px;width:56px;height:84px;pointer-events:none}
+.pennant{transform-box:view-box;transform-origin:27px 10px;animation:none} /* holds its resting pose (400ms motion budget, 2026-10-29) */
+@keyframes qn-pennant{0%,30%,100%{transform:none}42%{transform:skewY(-12deg) scaleX(.8)}54%{transform:skewY(9deg) scaleX(1.12)}66%{transform:skewY(-8deg) scaleX(.88)}78%{transform:skewY(5deg) scaleX(1.05)}90%{transform:skewY(-2deg) scaleX(.98)}}
+@media (min-width:900px){.tower{left:auto;right:0;top:-24px;width:72px;height:108px}}
+@media (prefers-reduced-motion:reduce){.pennant{animation:none!important}}
+.fx-off .pennant{animation:none!important}
+
+/* ---- arriving from the hub (game end of the handoff): ONE opacity fade of the page, 300ms.
+   Nothing moves: no logo overlay flying in from the handoff pose (playtest feedback, Oct 28: "That logo moving on game night is kinda
+   janky") and the first-load rise is skipped. html.hand is set by the inline <head> script, never under reduced motion, and
+   stays for the page's life, so nothing replays when html.boot goes. */
+.hand{background:#0B0B0D}
+.hand #app,.hand .bg-art{animation:qn-hub-fade 300ms var(--qn-ease) both}
+.hand.boot .home-hero > *,.hand.boot .home-paths > *,.hand.boot .more-games{animation:none}
+@keyframes qn-hub-fade{from{opacity:0}to{opacity:1}}
+
+/* ---- error screens: one layout for 404, bad code, ended rooms, crashes and long disconnects */
+.err-actions{display:grid;gap:var(--s3);width:100%;max-width:20rem;margin-top:var(--s3);justify-items:center}
+.err-actions .btn{min-height:52px;width:100%;white-space:nowrap;font-size:var(--fs-md)}
+.err-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font:500 var(--fs-md)/1.2 var(--font-ui);color:var(--candle);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+.err-title{font-family:var(--display-serif);font-weight:800;font-size:clamp(1.5rem,1.2rem + 1.4vw,1.75rem);line-height:1.2;letter-spacing:.01em;text-transform:none;text-wrap:balance;hyphens:none}
+.err-page .muted{font-family:var(--font-ui);font-size:var(--fs-md);text-transform:none;letter-spacing:0;max-width:26rem}
+.banner.banner-lost{flex-wrap:wrap}
+.banner.banner-lost .err-actions{grid-template-columns:1fr;justify-items:stretch;align-items:center;gap:0;max-width:none;margin-top:0;flex-basis:100%}
+.banner.banner-lost .err-actions .btn{min-height:48px;padding:0 12px;font-size:var(--fs-sm)}
+.banner.banner-lost .err-link{min-height:44px;padding:0 var(--s1);font-size:var(--fs-sm)}
+.banner.banner-lost .err-link{justify-self:center}
+
+/* The dock: the big button names the missing choice (greyed until it is made); the Host's skip chip sits under it. */
+.dock{display:grid;gap:var(--s2)}
+.dock .btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dock .chip{min-height:44px;width:100%;box-shadow:var(--lift-2)}
+/* theme.css's .stage>*{position:relative} beat the fixed dock, so it floated over the text above it: keep it pinned above the tab bar. */
+.stage>.sticky-act{position:fixed}
+@media (min-width:1100px){.stage>.sticky-act{position:sticky}}
+/* Reconnect notice as a compact callout (playtest feedback, 2026-10-28: "This warning can have a call out box and can be in smaller font"). */
+.banner{font-size:var(--fs-xs);font-weight:600;line-height:1.35;color:color-mix(in srgb,var(--ink) 80%,transparent);background:color-mix(in srgb,var(--panel-2) 84%,var(--red-block));border:0;border-bottom:1px solid color-mix(in srgb,var(--red-block) 55%,transparent);padding:var(--s1) var(--gutter)}
+.banner > .ui-ico{color:color-mix(in srgb,var(--red-block) 45%,#fff);flex:none}
+/* Polish sweep (Oct 28). App bar: the room code keeps its width; a long phase label shortens instead of running under the settings button. */
+.appbar-title{flex:0 0 auto;margin-right:auto}
+.phase-badge{flex:1 1 0;min-width:0;max-width:max-content;overflow:hidden}
+.phase-badge>.pb-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Outline buttons in the fixed action bar get a solid fill, so the page under them can't show through. */
+.sticky-act .btn.ghost{background:var(--room)}
+/* Segmented switches, log filters, dice sides and the small links are 44px targets. */
+.seg button,.seg.mini button{min-height:44px;min-width:44px}
+.link.tiny{min-height:44px}
+/* Phones: the tab bar and the game screen's fixed action button step aside while a field has focus, so they can't cover it above the
+   keyboard. A form's own submit button (Take Seat) stays. */
+@media (pointer:coarse) and (max-width:1099px){
+  html:has(input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,textarea:focus) :is(.tabbar,.layout .sticky-act){display:none!important}
+  html:has(input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,textarea:focus) .chat-form{bottom:env(safe-area-inset-bottom)}
+}
+
+/* deslop 2026-10-29: link rows are spaced by layout, not middle dots */
+.linkrow{display:flex;flex-wrap:wrap;gap:var(--s2,8px) var(--s4,16px);align-items:center}
+
+/* ---- home, desktop: one centred container in two uneven columns (7fr / 5fr). The masthead leads on the left with the Host
+   table (the one primary) beside it; How to play sits under the masthead, Join, Rules and More from Game Night under Host;
+   the footer runs the full container. .home-paths dissolves so its children take grid areas; DOM and phone stay as they are.
+   The castle backdrop steps out on the desktop home: the tower in the masthead carries the castle there. */
+@media (min-width:900px){
+  .wrap.home{max-width:1120px;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--s7);row-gap:var(--s4);
+    align-items:start;align-content:start;padding-top:var(--s4);
+    grid-template-areas:"back back" "hero host" "how join" "how rules" "how more" "faq more" "foot foot";
+    grid-template-rows:repeat(5,auto) 1fr auto}
+  .wrap.home > .home-nav{grid-area:back;margin:0}
+  .wrap.home > .home-hero{grid-area:hero;align-self:center;padding-top:0}
+  .wrap.home .home-brand{grid-template-columns:auto auto;justify-content:start;width:max-content;padding-right:var(--s8)}
+  .wrap.home .home-brand .wordmark{width:min-content}.wrap.home .home-brand .wordmark span{white-space:nowrap}
+  .wrap.home > .home-paths{display:contents}
+  .wrap.home .home-paths > .path:first-child{grid-area:host}
+  .wrap.home .home-paths > .path + .path{grid-area:join}
+  .wrap.home .home-paths > .side-card{grid-area:rules}
+  .wrap.home .how-sec{grid-area:how;margin-top:var(--s5)}
+  .wrap.home .home-faq{grid-area:faq;margin:0}
+  .wrap.home .how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s6);padding:var(--s4) var(--s5)}
+  .wrap.home .how li{border-top:0;align-content:start}
+  .wrap.home > .more-games{grid-area:more;margin-top:var(--s5)}
+  .wrap.home .more-grid{grid-template-columns:minmax(0,1fr)}
+  .wrap.home > .site-foot{grid-area:foot;margin-top:var(--s6)}
+  body:has(.wrap.home) .bg-art{background:none}
+  body:has(.wrap.home) .bg-sky{display:none}
+}
+@media (min-width:1100px){.wrap.home{column-gap:var(--s8)}}
+
+/* more-pill: on phones Tools is a pill in the tab bar (not a tab); Table Tools opens in a sheet that grows out of it
+   (js/more-pill.js, FLIP on transform + opacity). Opaque, no backdrop-filter. The sheet has no CSS entrance, so a live
+   update never replays one. `.tabbar .more-pill` because `.tabbar button` outranks a bare class. While a field has focus
+   the pill hides with the tab bar (the rule above). Wide screens keep Tools as a side tab. */
+.tabbar .more-pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);align-self:center;justify-self:center;min-width:44px;min-height:48px;max-width:100%;padding:0 var(--s3);
+  border-radius:var(--f-r-pill);background:#26262E;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-weight:700;white-space:nowrap;
+  transition:transform var(--f-release) var(--ease-out)}
+.tabbar .more-pill .ui-ico{width:18px;height:18px;flex:none}
+@media (prefers-reduced-motion:no-preference){.tabbar .more-pill:active{transform:scale(var(--f-press-scale));transition-duration:var(--f-press)}}
+.tabbar .more-pill[aria-expanded="true"]{opacity:0}
+html.fx-off .tabbar .more-pill{transform:none!important}
+@media (max-width:359px){.tabbar .more-pill .ui-ico{display:none}}
+.tools-scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6)}
+.tools-sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;max-height:calc(100dvh - var(--appbar-h));margin-inline:auto;overflow:auto;overscroll-behavior:contain;
+  padding:var(--s3) var(--gutter-r) calc(var(--s4) + env(safe-area-inset-bottom)) var(--gutter-l);background:#17317E;color:#fff;border-radius:var(--f-r-sheet) var(--f-r-sheet) 0 0;box-shadow:var(--lift-2)}
+.tools-sheet:focus{outline:none}
+.tools-sheet-top{position:sticky;top:calc(-1 * var(--s3));z-index:4;display:flex;justify-content:flex-end;margin:calc(-1 * var(--s3)) 0 0;padding:var(--s3) 0 var(--s2);background:#17317E}
+.tools-sheet > .pane-sec{padding:0 var(--s1)}
+.more-ghost{pointer-events:none}
+@media (min-width:1100px){.tools-sheet,.tools-scrim{display:none!important}}

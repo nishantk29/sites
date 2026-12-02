@@ -1,0 +1,19 @@
+{
+  "name": "quest-night",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "test": "node --test test/*.test.js",
+    "stamp": "node scripts/stamp-sw.mjs",
+    "deploy": "wrangler deploy",
+    "e2e": "node test/e2e/multi-phone.e2e.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.151.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261019.1": true
+  }
+}
