@@ -1,0 +1,1 @@
+{"name":"game-night-home","private":true,"type":"module","scripts":{"test":"node --test test/*.test.js","build-deploy":"node scripts/build-deploy.mjs","e2e":"node test/e2e/phones.e2e.mjs"}}
