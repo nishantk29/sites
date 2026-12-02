@@ -1,0 +1,9 @@
+{
+  "name": "sites-hub",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "sites.hatethespurs.com", "custom_domain": true }]
+}
