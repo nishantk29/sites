@@ -1,0 +1,6 @@
+{
+  "name": "sites",
+  "private": true,
+  "description": "All of Nishant's websites and party games, one repo.",
+  "workspaces": ["games/*", "sites/*", "packages/*"]
+}
