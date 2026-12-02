@@ -1,0 +1,396 @@
+{
+ "routes": [
+  {
+   "sys": "subway",
+   "id": "A",
+   "short": "A",
+   "name": "8 Avenue Express",
+   "color": "0062CF",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "C",
+   "short": "C",
+   "name": "8 Avenue Local",
+   "color": "0062CF",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "E",
+   "short": "E",
+   "name": "8 Avenue Local",
+   "color": "0062CF",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "B",
+   "short": "B",
+   "name": "6 Avenue Express",
+   "color": "EB6800",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "D",
+   "short": "D",
+   "name": "6 Avenue Express",
+   "color": "EB6800",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "F",
+   "short": "F",
+   "name": "Queens Blvd Express/6 Av Local",
+   "color": "EB6800",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "FX",
+   "short": "FX",
+   "name": "Brooklyn F Express",
+   "color": "EB6800",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "M",
+   "short": "M",
+   "name": "Queens Blvd Local/6 Av Local",
+   "color": "EB6800",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "G",
+   "short": "G",
+   "name": "Brooklyn-Queens Crosstown",
+   "color": "799534",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "J",
+   "short": "J",
+   "name": "Nassau St Local",
+   "color": "8E5C33",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "Z",
+   "short": "Z",
+   "name": "Nassau St Express",
+   "color": "8E5C33",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "L",
+   "short": "L",
+   "name": "14 St-Canarsie Local",
+   "color": "7C858C",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "N",
+   "short": "N",
+   "name": "Broadway Local",
+   "color": "F6BC26",
+   "text": "000000"
+  },
+  {
+   "sys": "subway",
+   "id": "Q",
+   "short": "Q",
+   "name": "Broadway Express",
+   "color": "F6BC26",
+   "text": "000000"
+  },
+  {
+   "sys": "subway",
+   "id": "R",
+   "short": "R",
+   "name": "Broadway Local",
+   "color": "F6BC26",
+   "text": "000000"
+  },
+  {
+   "sys": "subway",
+   "id": "W",
+   "short": "W",
+   "name": "Broadway Local",
+   "color": "F6BC26",
+   "text": "000000"
+  },
+  {
+   "sys": "subway",
+   "id": "GS",
+   "short": "S",
+   "name": "42 St Shuttle",
+   "color": "7C858C",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "FS",
+   "short": "S",
+   "name": "Franklin Avenue Shuttle",
+   "color": "7C858C",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "H",
+   "short": "S",
+   "name": "Rockaway Park Shuttle",
+   "color": "7C858C",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "1",
+   "short": "1",
+   "name": "Broadway - 7 Avenue Local",
+   "color": "D82233",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "2",
+   "short": "2",
+   "name": "7 Avenue Express",
+   "color": "D82233",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "3",
+   "short": "3",
+   "name": "7 Avenue Express",
+   "color": "D82233",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "4",
+   "short": "4",
+   "name": "Lexington Avenue Express",
+   "color": "009952",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "5",
+   "short": "5",
+   "name": "Lexington Avenue Express",
+   "color": "009952",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "6",
+   "short": "6",
+   "name": "Lexington Avenue Local",
+   "color": "009952",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "6X",
+   "short": "6X",
+   "name": "Pelham Bay Park Express",
+   "color": "009952",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "7",
+   "short": "7",
+   "name": "Flushing Local",
+   "color": "9A38A1",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "7X",
+   "short": "7X",
+   "name": "Flushing Express",
+   "color": "9A38A1",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "subway",
+   "id": "SI",
+   "short": "SIR",
+   "name": "Staten Island Railway",
+   "color": "08179C",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "lirr",
+   "id": "1",
+   "short": "Babylon",
+   "name": "Babylon Branch",
+   "color": "00985F",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "lirr",
+   "id": "2",
+   "short": "Hempstead",
+   "name": "Hempstead Branch",
+   "color": "CE8E00",
+   "text": "121212"
+  },
+  {
+   "sys": "lirr",
+   "id": "3",
+   "short": "Oyster Bay",
+   "name": "Oyster Bay Branch",
+   "color": "00AF3F",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "lirr",
+   "id": "4",
+   "short": "Ronkonkoma",
+   "name": "Ronkonkoma Branch",
+   "color": "A626AA",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "lirr",
+   "id": "5",
+   "short": "Montauk",
+   "name": "Montauk Branch",
+   "color": "00B2A9",
+   "text": "121212"
+  },
+  {
+   "sys": "lirr",
+   "id": "6",
+   "short": "Long Beach",
+   "name": "Long Beach Branch",
+   "color": "FF6319",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "lirr",
+   "id": "7",
+   "short": "Far Rockaway",
+   "name": "Far Rockaway Branch",
+   "color": "6E3219",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "lirr",
+   "id": "8",
+   "short": "West Hempstead",
+   "name": "West Hempstead Branch",
+   "color": "00A1DE",
+   "text": "121212"
+  },
+  {
+   "sys": "lirr",
+   "id": "9",
+   "short": "Port Washington",
+   "name": "Port Washington Branch",
+   "color": "C60C30",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "lirr",
+   "id": "10",
+   "short": "Port Jefferson",
+   "name": "Port Jefferson Branch",
+   "color": "006EC7",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "lirr",
+   "id": "11",
+   "short": "Belmont Park",
+   "name": "Belmont Park",
+   "color": "60269E",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "lirr",
+   "id": "12",
+   "short": "City Terminal Zone",
+   "name": "City Terminal Zone",
+   "color": "4D5357",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "lirr",
+   "id": "13",
+   "short": "Greenport Service",
+   "name": "Greenport Service",
+   "color": "A626AA",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "path",
+   "id": "859",
+   "short": "PATH",
+   "name": "Hoboken - 33rd Street",
+   "color": "4D92FB",
+   "text": "000000"
+  },
+  {
+   "sys": "path",
+   "id": "860",
+   "short": "PATH",
+   "name": "Hoboken - World Trade Center",
+   "color": "65C100",
+   "text": "000000"
+  },
+  {
+   "sys": "path",
+   "id": "862",
+   "short": "PATH",
+   "name": "Newark - World Trade Center",
+   "color": "D93A30",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "path",
+   "id": "861",
+   "short": "PATH",
+   "name": "Journal Square - 33rd Street",
+   "color": "FF9900",
+   "text": "000000"
+  },
+  {
+   "sys": "path",
+   "id": "1024",
+   "short": "PATH",
+   "name": "Journal Square - 33rd Street (via Hoboken)",
+   "color": "FF9900",
+   "text": "000000"
+  },
+  {
+   "sys": "path",
+   "id": "74320",
+   "short": "PATH",
+   "name": "Newark - Harrison Shuttle Train",
+   "color": "8C3C96",
+   "text": "FFFFFF"
+  },
+  {
+   "sys": "path",
+   "id": "77285",
+   "short": "PATH",
+   "name": "World Trade Center - 33rd Street",
+   "color": "65C100",
+   "text": "FFFFFF"
+  }
+ ]
+}

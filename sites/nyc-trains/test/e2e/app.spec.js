@@ -1,0 +1,148 @@
+import { test, expect } from '@playwright/test';
+
+const DEFAULTS = [
+  ['sub:127', 'Times Sq-42 St'],
+  ['lirr:237', 'Penn Station'],
+  ['path:HOB', 'Hoboken'],
+];
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); sessionStorage.setItem('seeded', '1'); } });
+});
+
+test('shows real arrivals for the default stops', async ({ page }) => {
+  await page.goto('/');
+  for (const [id, name] of DEFAULTS) {
+    const card = page.locator(`[data-testid="card"][data-station-id="${id}"]`);
+    await expect(card.getByRole('heading', { level: 2 })).toHaveText(name);
+    await expect(card).toHaveAttribute('data-status', /ok|partial/, { timeout: 15_000 });
+    await expect(card.locator('[data-testid="source"]')).toHaveText(/Live|Scheduled/);
+  }
+  await expect(page.locator('[data-station-id="sub:127"] [data-testid="arrival"]').first()).toBeVisible();
+  await expect(page.locator('[data-station-id="sub:127"] [data-testid="updated"]')).toHaveText(/Updated \d+(s|m) ago/);
+  await expect(page.locator('[data-testid="attribution"]')).toContainText('Not affiliated with or endorsed by MTA');
+});
+
+test('picker searches, adds and the stop can be removed', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Add a stop' }).click();
+  const picker = page.getByTestId('picker');
+  await expect(picker).toBeVisible();
+  await picker.getByRole('searchbox', { name: 'Search stations' }).or(picker.getByLabel('Search stations')).first().fill('grand central');
+  await picker.getByRole('button', { name: /Grand Central-42 St/ }).first().click();
+  await expect(picker).toBeHidden();
+  const card = page.locator('[data-testid="card"][data-station-id="sub:631"]');
+  await expect(card).toBeVisible();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('nyc-trains:stops')));
+  expect(saved).toContain('sub:631');
+  await page.reload();
+  await expect(card).toBeVisible();
+  await card.getByRole('button', { name: 'Remove Grand Central-42 St' }).click();
+  await expect(card).toHaveCount(0);
+});
+
+test('partial failure, staleness and PATH fallback are labelled per card', async ({ page }) => {
+  const now = Math.floor(Date.now() / 1000);
+  await page.route('**/api/board**', (route) => route.fulfill({ json: { now, stations: [
+    { id: 'sub:127', status: 'unavailable', reason: 'feed', groups: [] },
+    { id: 'lirr:237', status: 'ok', source: 'live', updated: now - 150, fresh: { ageS: 150, state: 'stale', label: 'Updated 2m ago' },
+      groups: [{ route: '1', dir: '', dirLabel: '', headsign: 'Babylon', times: [300] }] },
+    { id: 'path:HOB', status: 'ok', source: 'scheduled', updated: 0, fresh: { ageS: -1, state: 'scheduled', label: 'Scheduled times' },
+      timetable: { validFrom: '20250522', validTo: '20260601' },
+      groups: [{ route: 'PATH', color: '4D92FB', dir: 'ToNY', dirLabel: 'To New York', headsign: '33rd Street', times: [240] }] },
+  ] } }));
+  await page.goto('/');
+  const ts = page.locator('[data-station-id="sub:127"]');
+  const penn = page.locator('[data-station-id="lirr:237"]');
+  const hob = page.locator('[data-station-id="path:HOB"]');
+  await expect(ts.getByTestId('unavailable')).toBeVisible();
+  await expect(page.getByTestId('unavailable')).toHaveCount(1);
+  await expect(penn.getByTestId('arrival')).toHaveCount(1);
+  await expect(penn.getByTestId('stale')).toContainText('May not be real time');
+  await expect(page.getByTestId('stale')).toHaveCount(1);
+  await expect(hob).toHaveAttribute('data-source', 'scheduled');
+  await expect(hob.getByTestId('source')).toHaveText(/Scheduled/);
+  await expect(hob).toContainText('older PATH timetable');
+});
+
+test('whole-request failure keeps the page and says it is retrying', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-testid="card"]').first()).toBeVisible();
+  await page.route('**/api/board**', (r) => r.abort());
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(page.getByText("Can't reach the server. Retrying.")).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('[data-testid="card"]')).toHaveCount(3);
+});
+
+test('glass only on chrome, solid fallback, theme, targets', async ({ page }, info) => {
+  await page.goto('/');
+  await expect(page.locator('[data-testid="card"]').first()).toBeVisible();
+  const bar = page.getByTestId('topbar');
+  const filter = (loc) => loc.evaluate((el) => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter || 'none');
+  expect(await filter(bar)).not.toBe('none');
+  expect(await filter(page.locator('[data-testid="card"]').first())).toBe('none');
+  await page.evaluate(() => document.documentElement.setAttribute('data-solid', ''));
+  expect(await filter(bar)).toBe('none');
+
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const lum = bg.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).reduce((a, b) => a + b, 0) / 3;
+  if (info.project.name.endsWith('dark')) expect(lum).toBeLessThan(80); else expect(lum).toBeGreaterThan(180);
+
+  for (const b of await page.locator('header button, [data-testid="card"] button').all()) {
+    const box = await b.boundingBox();
+    if (!box) continue;
+    expect(box.width, await b.getAttribute('aria-label')).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(await b.evaluate((el) => (el.getAttribute('aria-label') || el.textContent).trim().length)).toBeGreaterThan(0);
+  }
+});
+
+test('remove button tooltip: keyboard focus, Escape, re-render, reduced motion, tap', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const card = page.locator('[data-testid="card"][data-station-id="sub:127"]');
+  await expect(card).toBeVisible();
+  const remove = card.getByRole('button', { name: 'Remove Times Sq-42 St' });
+  for (let i = 0; i < 8 && !(await remove.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('Tab');
+  await expect(remove).toBeFocused();
+
+  // The text repeats the button's name, so the tooltip is aria-hidden rather than a description.
+  const tip = page.locator('#tip[role="tooltip"]');
+  await expect(tip).toBeVisible();
+  await expect(tip).toHaveText('Remove Times Sq-42 St');
+  await expect(tip).toHaveAttribute('aria-hidden', 'true');
+  await expect(remove).not.toHaveAttribute('aria-describedby', /./);
+  expect(await tip.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s');
+  expect(await tip.evaluate((el) => { const s = getComputedStyle(el); return [s.borderRadius, s.padding, s.fontWeight]; }))
+    .toEqual(['8px', '6px 10px', '600']);
+  expect(await tip.evaluate((el) => !!el.closest('#cards'))).toBe(false);
+  const box = await remove.boundingBox();
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+
+  // A poll replaces every card; the tooltip follows focus to the new button.
+  const polled = page.waitForResponse('**/api/board**');
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await polled;
+  await expect(remove).toBeFocused();
+  await expect(tip).toBeVisible();
+  await expect(tip).toHaveText('Remove Times Sq-42 St');
+  await expect(remove).not.toHaveAttribute('aria-describedby', /./);
+
+  await page.keyboard.press('Escape');
+  await expect(tip).toBeHidden();
+
+  if (info.project.name.startsWith('phone')) await remove.tap(); else await remove.click();
+  await expect(card).toHaveCount(0);
+  await expect(tip).toBeHidden();
+});
+
+test('security headers on HTML, static assets and the API', async ({ request }) => {
+  for (const path of ['/', '/app.js', '/styles.css', '/data/stations.json', '/api/health']) {
+    const h = (await request.get(path)).headers();
+    expect(h['strict-transport-security'], path).toBe('max-age=31536000');
+    expect(h['x-content-type-options'], path).toBe('nosniff');
+    expect(h['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
+    expect(h['content-security-policy'], path).toBe("frame-ancestors 'none'");
+  }
+});

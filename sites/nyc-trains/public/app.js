@@ -1,0 +1,354 @@
+// NYC Trains front end. No dependencies, no build step.
+import { initTips } from './tip.js';
+
+const KEYS = { stops: 'nyc-trains:stops', theme: 'nyc-trains:theme', solid: 'nyc-trains:solid' };
+const DEFAULT_STOPS = ['sub:127', 'lirr:237', 'path:HOB'];
+const MAX_STOPS = 8;
+const FETCH_MS = 20000;
+const TICK_MS = 5000;
+const STALE_S = 60;
+const DIR_ORDER = ['N', 'ToNY', 'S', 'ToNJ', ''];
+const SYS_WORD = { subway: 'Subway', lirr: 'LIRR', path: 'PATH' };
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  cards: $('cards'), empty: $('empty'), callout: $('callout'),
+  picker: $('picker'), search: $('search'), results: $('results'), pickerNote: $('picker-note'),
+  settings: $('settings'), solid: $('solid'),
+};
+
+const state = {
+  stops: loadStops(),
+  stations: new Map(),
+  routes: new Map(),      // "sys:id" -> route
+  payload: null,          // last good /api/board response
+  receivedAt: 0,          // client clock (s) when payload arrived
+  failed: false,
+  seq: 0,
+  timer: null,
+};
+
+// ---------- helpers ----------
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nowS = () => Date.now() / 1000;
+const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+function store(key, fallback) {
+  try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
+}
+function save(key, value) {
+  try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch { /* private mode */ }
+}
+function loadStops() {
+  try {
+    const raw = localStorage.getItem(KEYS.stops);
+    if (raw !== null) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) return [...new Set(arr.filter((x) => typeof x === 'string'))].slice(0, MAX_STOPS);
+    }
+  } catch { /* fall through to defaults */ }
+  return [...DEFAULT_STOPS];
+}
+const saveStops = () => save(KEYS.stops, JSON.stringify(state.stops));
+
+function fmtDate(yyyymmdd) {
+  const m = /^(\d{4})(\d{2})(\d{2})$/.exec(yyyymmdd || '');
+  if (!m) return '';
+  return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+function todayYmd() {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  return p.replaceAll('-', '');
+}
+function ageText(s) {
+  if (s < 60) return `${Math.max(0, Math.round(s))}s`;
+  return `${Math.floor(s / 60)}m`;
+}
+
+// ---------- icons ----------
+const ICON = {
+  trash: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg>',
+};
+
+// ---------- route bullets ----------
+function routeFor(sys, id) { return state.routes.get(`${sys}:${id}`); }
+
+function bullet(sys, id, colorOverride) {
+  const r = routeFor(sys, id);
+  const bg = colorOverride || r?.color || '5a6b80';
+  const fg = r?.text || (colorOverride ? '000000' : 'FFFFFF');
+  let cls = 'circle', label = r?.short || id;
+  if (sys === 'lirr') { cls = 'pill'; label = r?.short || r?.name || 'LIRR'; }
+  else if (sys === 'path') { cls = 'pill'; label = 'PATH'; }
+  else if (/X$/.test(id)) cls = 'diamond';
+  return `<span class="bullet ${cls}" aria-hidden="true" data-bg="${esc(bg)}" data-fg="${esc(fg)}">${esc(label)}</span>`;
+}
+
+// Colours are applied through the CSSOM so no inline style attributes are needed (CSP friendly).
+function paint(root) {
+  root.querySelectorAll('[data-bg]').forEach((el) => {
+    el.style.setProperty('--bg-c', '#' + el.dataset.bg);
+    el.style.setProperty('--fg-c', '#' + el.dataset.fg);
+  });
+}
+
+// ---------- arrivals ----------
+function liveTimes(g, base) {
+  // Absolute epoch seconds, recomputed against the client clock.
+  const t = nowS();
+  return (g.times || []).map((s) => base + s).filter((abs) => abs - t > -30).sort((a, b) => a - b).slice(0, 3).map((abs) => abs - t);
+}
+const timeLabel = (rem) => (rem < 60 ? 'Now' : `${Math.floor(rem / 60)} min`);
+
+function ariaFor(g, sys, rem) {
+  const r = routeFor(sys, g.route);
+  const who = sys === 'subway' ? `${r?.short || g.route} train` : sys === 'path' ? 'PATH train' : `${r?.short || ''} train`.trim();
+  const dir = g.dirLabel ? `, ${g.dirLabel.toLowerCase()}` : '';
+  const mins = rem.map((s) => Math.floor(s / 60));
+  const nowFirst = mins[0] < 1;
+  const rest = (nowFirst ? mins.slice(1) : mins).map(String);
+  const list = rest.length > 1 ? `${rest.slice(0, -1).join(', ')} and ${rest.at(-1)}` : rest[0];
+  const unit = rest.length === 1 && rest[0] === '1' ? 'minute' : 'minutes';
+  const when = nowFirst ? 'now' + (rest.length ? `, then in ${list} ${unit}` : '') : `in ${list} ${unit}`;
+  return `${who} to ${g.headsign}${dir}, ${when}`;
+}
+
+function rowHtml(g, sys, rem) {
+  const times = rem.map((s, i) => `<span class="${i === 0 ? 'first' : ''}">${timeLabel(s)}</span>`).join('');
+  // LIRR: a slim branch-colour bar keeps the row narrow; the branch name sits under the destination.
+  const r = sys === 'lirr' ? routeFor(sys, g.route) : null;
+  const branch = r ? (r.short || r.name || '').replace(/ Branch$/, '') : '';
+  const mark = r ? `<span class="bullet rail" aria-hidden="true" data-bg="${esc(r.color || '5a6b80')}" data-fg="${esc(r.text || 'FFFFFF')}"></span>`
+    : bullet(sys, g.route, sys === 'path' ? g.color : undefined);
+  const sub = branch && branch !== g.headsign ? `<span class="branch">${esc(branch)} Branch</span>` : '';
+  return `<li class="row" data-testid="arrival" aria-label="${esc(ariaFor(g, sys, rem))}">
+    ${mark}
+    <span class="dest">${esc(g.headsign)}${sub}</span>
+    <span class="times" aria-hidden="true">${times}</span>
+  </li>`;
+}
+
+function groupsHtml(st, sys, base) {
+  const order = [];
+  const byDir = new Map();
+  for (const g of st.groups || []) {
+    const rem = liveTimes(g, base);
+    if (!rem.length) continue;
+    if (!byDir.has(g.dir)) { byDir.set(g.dir, { label: g.dirLabel, rows: [] }); order.push(g.dir); }
+    byDir.get(g.dir).rows.push({ g, rem });
+  }
+  if (!order.length) return '<p class="unavailable">No upcoming trains right now.</p>';
+  order.sort((a, b) => DIR_ORDER.indexOf(a) - DIR_ORDER.indexOf(b));
+  return order.map((d) => {
+    const { label, rows } = byDir.get(d);
+    rows.sort((a, b) => a.rem[0] - b.rem[0]);
+    const head = sys === 'lirr' || !label ? '' : `<h3 class="dir">${esc(label)}</h3>`;
+    return head + `<ul class="rows">${rows.map((r) => rowHtml(r.g, sys, r.rem)).join('')}</ul>`;
+  }).join('');
+}
+
+// ---------- cards ----------
+function sourceHtml(st, sys) {
+  const live = st.source === 'live';
+  const word = live ? 'Live' : sys === 'path' ? 'Scheduled times' : 'Scheduled';
+  let sub = '';
+  if (!live && sys === 'path') {
+    const to = fmtDate(st.timetable?.validTo);
+    const old = st.timetable?.validTo && st.timetable.validTo < todayYmd();
+    if (to) sub = old
+      ? `From an older PATH timetable (valid to ${to}). Live times unavailable.`
+      : `From the PATH timetable valid to ${to}. Live times unavailable.`;
+    else sub = 'From the PATH timetable. Live times unavailable.';
+  }
+  return { word, sub };
+}
+
+function cardHtml(id) {
+  const station = state.stations.get(id);
+  const name = station?.name || id;
+  const sys = station?.sys || id.split(':')[0];
+  const st = state.payload?.stations?.find((s) => s.id === id);
+  const head = (extra = '') => `<div class="card-head"><h2>${esc(name)}</h2>
+      <button type="button" class="btn btn-icon remove" data-remove="${esc(id)}" aria-label="${esc('Remove ' + name)}" data-tip>${ICON.trash}</button></div>${extra}`;
+  const open = (status, source) => `<section class="card" data-testid="card" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
+
+  if (!st) {
+    if (state.payload && !state.failed) return open('unavailable', 'none') + head() + '<p class="unavailable" data-testid="unavailable">Times unavailable right now. Retrying.</p></section>';
+    return open('loading', 'none') + head() + '<p class="loading">Loading times</p></section>';
+  }
+  if (st.status === 'unavailable') {
+    return open('unavailable', st.source || 'none') + head() + '<p class="unavailable" data-testid="unavailable">Times unavailable right now. Retrying.</p></section>';
+  }
+
+  const { word, sub } = sourceHtml(st, sys);
+  const live = st.source === 'live';
+  let meta = `<span class="source" data-testid="source">${word}</span>`;
+  let banner = '';
+  if (live && st.updated > 0) {
+    const age = Math.max(0, nowS() - st.updated);
+    meta += `<span data-testid="updated">Updated ${ageText(age)} ago</span>`;
+    if (age > (st.fresh?.staleAfterS || STALE_S)) banner = `<p class="banner" data-testid="stale">May not be real time. Last update ${Math.max(1, Math.floor(age / 60))}m ago.</p>`;
+  }
+  const note = st.status === 'partial' ? '<p class="note-line">Some lines unavailable</p>' : '';
+  const body = groupsHtml(st, sys, state.payload.now);
+  return open(st.status, st.source) + head(`<p class="meta">${meta}</p>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}`) + banner + note + body + '</section>';
+}
+
+function render() {
+  const active = document.activeElement?.dataset?.remove;
+  els.empty.hidden = state.stops.length > 0;
+  els.callout.hidden = !state.failed;
+  els.cards.innerHTML = state.stops.map(cardHtml).join('');
+  paint(els.cards);
+  if (active) els.cards.querySelector(`[data-remove="${CSS.escape(active)}"]`)?.focus({ preventScroll: true });
+}
+
+// ---------- fetching ----------
+async function refresh() {
+  if (!state.stops.length) { state.payload = null; state.failed = false; render(); return; }
+  const seq = ++state.seq;
+  try {
+    const res = await fetch('/api/board?ids=' + encodeURIComponent(state.stops.join(',')), { headers: { accept: 'application/json' } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (seq !== state.seq) return;
+    if (!data || !Array.isArray(data.stations)) throw new Error('bad payload');
+    state.payload = data;
+    state.receivedAt = nowS();
+    state.failed = false;
+  } catch {
+    if (seq !== state.seq) return;
+    state.failed = true;   // keep the last payload on screen
+  }
+  render();
+}
+
+function schedule() {
+  clearInterval(state.timer);
+  state.timer = setInterval(() => { if (!document.hidden) refresh(); }, FETCH_MS);
+}
+
+// ---------- picker ----------
+function openPicker() {
+  els.search.value = '';
+  renderResults();
+  els.picker.showModal();
+  els.search.focus();
+}
+
+function renderResults() {
+  const full = state.stops.length >= MAX_STOPS;
+  els.pickerNote.hidden = !full;
+  els.pickerNote.textContent = full ? 'Remove a stop to add another (8 max).' : '';
+  const q = norm(els.search.value);
+  const words = q.split(' ').filter(Boolean);
+  let list = [...state.stations.values()];
+  if (words.length) list = list.filter((s) => { const n = norm(s.name); return words.every((w) => n.includes(w)); });
+  list.sort((a, b) => {
+    if (words.length) {
+      const sa = norm(a.name).startsWith(q) ? 0 : 1, sb = norm(b.name).startsWith(q) ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+    }
+    return a.name.localeCompare(b.name, 'en', { numeric: true }) || a.id.localeCompare(b.id);
+  });
+  list = list.slice(0, 30);
+  if (!state.stations.size) { els.results.innerHTML = '<li class="none">Loading stations</li>'; return; }
+  if (!list.length) { els.results.innerHTML = '<li class="none">No stations match. Try a shorter name.</li>'; return; }
+  els.results.innerHTML = list.map((s) => {
+    const saved = state.stops.includes(s.id);
+    const bullets = (s.routes || []).map((r) => bullet(s.sys, r)).join('');
+    return `<li><button type="button" class="pick" data-add="${esc(s.id)}" ${saved || full ? 'disabled' : ''}>
+      <span><span class="pick-name">${esc(s.name)}</span> <span class="pick-sys">${SYS_WORD[s.sys] || ''}</span></span>
+      <span class="pick-bullets">${bullets}</span>
+      ${saved ? '<span class="pick-state">Saved</span>' : ''}
+    </button></li>`;
+  }).join('');
+  paint(els.results);
+}
+
+function addStop(id) {
+  if (state.stops.includes(id) || state.stops.length >= MAX_STOPS) return;
+  state.stops.push(id);
+  saveStops();
+  els.picker.close();
+  render();
+  refresh();
+}
+
+function removeStop(id) {
+  state.stops = state.stops.filter((s) => s !== id);
+  saveStops();
+  render();
+  refresh();
+}
+
+// ---------- settings ----------
+function applyTheme(t) {
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  else delete document.documentElement.dataset.theme;
+}
+function applySolid(on) {
+  if (on) document.documentElement.dataset.solid = '';
+  else delete document.documentElement.dataset.solid;
+}
+function initSettings() {
+  const theme = ['light', 'dark'].includes(store(KEYS.theme, 'system')) ? store(KEYS.theme, 'system') : 'system';
+  const solid = store(KEYS.solid, '0') === '1';
+  applyTheme(theme); applySolid(solid);
+  document.querySelector(`input[name="theme"][value="${theme}"]`).checked = true;
+  els.solid.checked = solid;
+  document.querySelectorAll('input[name="theme"]').forEach((r) => r.addEventListener('change', () => {
+    save(KEYS.theme, r.value); applyTheme(r.value);
+  }));
+  els.solid.addEventListener('change', () => { save(KEYS.solid, els.solid.checked ? '1' : '0'); applySolid(els.solid.checked); });
+}
+
+// ---------- boot ----------
+async function loadJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(url);
+  return res.json();
+}
+
+function wire() {
+  $('add-btn').addEventListener('click', openPicker);
+  $('empty-add').addEventListener('click', openPicker);
+  $('picker-close').addEventListener('click', () => els.picker.close());
+  $('settings-btn').addEventListener('click', () => els.settings.showModal());
+  $('settings-close').addEventListener('click', () => els.settings.close());
+  els.search.addEventListener('input', renderResults);
+  els.results.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-add]');
+    if (b && !b.disabled) addStop(b.dataset.add);
+  });
+  els.cards.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-remove]');
+    if (b) removeStop(b.dataset.remove);
+  });
+  // Tapping the dim backdrop closes a sheet.
+  for (const d of [els.picker, els.settings]) {
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  setInterval(() => { if (!document.hidden && state.payload) render(); }, TICK_MS);
+}
+
+async function init() {
+  initSettings();
+  initTips($('tip'));
+  wire();
+  render();
+  schedule();
+  refresh();
+  try {
+    const [st, rt] = await Promise.all([loadJson('/data/stations.json'), loadJson('/data/routes.json')]);
+    for (const r of rt.routes) state.routes.set(`${r.sys}:${r.id}`, r);
+    for (const s of st.stations) state.stations.set(s.id, s);
+  } catch {
+    state.failed = true;
+  }
+  render();
+  if (els.picker.open) renderResults();
+}
+
+init();
