@@ -1,0 +1,26 @@
+{
+  "name": "promise-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Non-partisan tracker of a politician's campaign platform, promises in office and actions taken, with cited sources.",
+  "scripts": {
+    "build": "node scripts/build-registry.mjs && node scripts/build-sources-log.mjs && node scripts/build-og.mjs && node scripts/build-member-assets.mjs",
+    "test": "npm run build && vitest run",
+    "dev": "npm run build && wrangler dev --port 8787",
+    "e2e": "node e2e/run.mjs",
+    "build:roster": "node scripts/roster/build-roster.mjs",
+    "build:legislation": "node scripts/congress/build-legislation.mjs",
+    "ingest:post": "node scripts/ingest/post-ingest.mjs",
+    "check:cpu": "node scripts/check-cpu.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "playwright-core": "^1.48.0",
+    "vitest": "^2.1.0",
+    "wawoff2": "^2.0.1",
+    "wrangler": "^4.0.0"
+  }
+}

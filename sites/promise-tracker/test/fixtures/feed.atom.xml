@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Atom test</title>
+  <entry>
+    <title type="html">Council passes bus lane bill</title>
+    <link rel="alternate" href="https://example.org/atom/bus-lanes"/>
+    <link rel="self" href="https://example.org/atom/bus-lanes.atom"/>
+    <updated>2026-11-18T08:00:00Z</updated>
+    <summary>Bus lanes on 14th Street.</summary>
+  </entry>
+</feed>

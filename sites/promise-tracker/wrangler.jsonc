@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "promise-tracker",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-15",
+  // Regenerates src/generated/registry.js from data/politicians/*.json and checks sources.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "kv_namespaces": [
+    // Review queue + job state. Local dev uses a simulated namespace automatically.
+    { "binding": "QUEUE", "id": "e3ebc541618145db98df3dcc8a70fc5f" }
+  ],
+  "triggers": {
+    // Mondays 13:00 UTC
+    "crons": ["0 13 * * 1"]
+  },
+  "routes": [
+    { "pattern": "promises.hatethespurs.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    // Access JWT checks for /review. These are not secrets (AUD is a public audience tag).
+    "ACCESS_TEAM": "street-flooding-pages.cloudflareaccess.com",
+    "ACCESS_AUD": "14a70910cbcd5a0d83de6c8ce02639999fa7e29a99227faee89656103a1faf67",
+    "ACCESS_EMAILS": "nishant2911@gmail.com,nishantpk29@gmail.com"
+  },
+  "observability": { "enabled": true }
+  // Secrets (set with `wrangler secret put NAME`, never committed):
+  //   LEGISTAR_TOKEN, CONGRESS_GOV_API_KEY, OPENSTATES_API_KEY, INGEST_TOKEN
+}

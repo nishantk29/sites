@@ -1,0 +1,31 @@
+{
+  "bill": {
+    "congress": 119,
+    "type": "HR",
+    "number": "1",
+    "title": "An official long title of a bill",
+    "titles": [
+      {
+        "titleType": "Display Title",
+        "title": "An official long title of a bill"
+      },
+      {
+        "titleType": "Short Title as Introduced",
+        "title": "Example Jobs Act"
+      }
+    ],
+    "summaries": [
+      {
+        "source": "CRS",
+        "text": "This bill would do a specific thing described by CRS.",
+        "updateDate": "2025-02-01"
+      }
+    ],
+    "introducedDate": "2025-01-03",
+    "latestAction": {
+      "actionDate": "2025-01-20",
+      "text": "Referred to the committee."
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+  }
+}

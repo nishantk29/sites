@@ -1,0 +1,25 @@
+.research/
+node_modules/
+.wrangler/
+dist/
+.dev.vars
+*.log
+test-results/
+playwright-report/
+.dev.vars.*
+CRON-LOCAL-RUN.json
+BUILD-REPORT.md
+test/.tmp/
+e2e/screenshots/
+*-REPORT.md
+CRON-LOCAL-RUN.json
+e2e/screenshots/
+
+# Downloaded source caches for roster/legislation builds.
+.cache/
+
+# Generated member pages and slim indexes (npm run build).
+public/data/
+src/generated/roster-people.js
+src/generated/roster-seats.js
+src/generated/nyc-zcta-cd.json

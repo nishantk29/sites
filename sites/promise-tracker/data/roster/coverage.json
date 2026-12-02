@@ -1,0 +1,47 @@
+{
+  "retrieved": "2026-11-22",
+  "members": 598,
+  "byChamber": {
+    "senate": 100,
+    "house": 439,
+    "nyc-mayor": 1,
+    "nyc-public-advocate": 1,
+    "nyc-comptroller": 1,
+    "nyc-borough-president": 5,
+    "nyc-city-council": 51
+  },
+  "senate": 100,
+  "houseSitting": 433,
+  "houseDelegates": 6,
+  "houseVacancies": 2,
+  "nyc": 59,
+  "photos": 524,
+  "membersWithAVerifiedChannel": 598,
+  "verifiedChannels": 2561,
+  "channelTypes": {
+    "official_site": 598,
+    "contact": 157,
+    "x": 531,
+    "facebook": 511,
+    "youtube": 326,
+    "instagram": 431,
+    "tiktok": 1,
+    "bluesky": 6
+  },
+  "seats": 600,
+  "congressSeatsWithTwoPredecessors": 526,
+  "congressSeatsWithOnePredecessor": 9,
+  "congressSeatsWithNoPredecessor": 6,
+  "redistrictingFlags": 420,
+  "promisesSourced": 1,
+  "promisesNotYetSourced": 597,
+  "zctaCount": 33791,
+  "official": {
+    "senateCount": 100,
+    "houseSitting": 439,
+    "houseVacancies": 2,
+    "housePublishDate": "November 3, 2026",
+    "houseCongress": "119"
+  },
+  "notes": []
+}
