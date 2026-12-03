@@ -61,3 +61,13 @@ test('the home header keeps the All games back link', () => {
   assert.match(rd('public/index.html'), /class="hub-link" href="https:\/\/gamenight\.hatethespurs\.com\/"/);
   assert.match(rd('public/redesign.css'), /\.hub-link\{display:inline-flex[^}]*text-decoration:underline/);
 });
+
+test('home actions, Rules and How to play are flat hub boxes; no solid red panel; the primary is not a sticky band', () => {
+  const raw = rd('public/redesign.css');
+  const layer = raw.slice(raw.indexOf('hub components on the home'));
+  assert.match(layer, /\.path,\.block,\.whisper,\.guide,\.wrap\.faq > \.faq-group,\.home-rules,\.home-how\{[^}]*border:3px solid var\(--f-ink\)[^}]*box-shadow:5px 5px 0 var\(--f-ink\)/);
+  assert.match(layer, /\.how\{background:transparent/);
+  assert.match(layer, /\.wrap\.home > \.home-cta,\.home-cta\{position:static/);
+  assert.doesNotMatch(strip(layer), /position:sticky|position:fixed/);
+  assert.match(rd('public/js/app.js'), /<div class="home-cta"><button type="button" class="btn big" data-a="hostLive">Host a game<\/button><\/div>/);
+});

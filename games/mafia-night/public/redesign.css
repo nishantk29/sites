@@ -490,3 +490,27 @@ h3,h4,.guide-title,.balance-title,.group-title,.faq-q summary,.home-how h3,.role
 .role-tile.is-picked,.role-group.is-picked{background:var(--panel-2);border:3px solid var(--f-ink)}
 
 @media (prefers-reduced-motion:reduce){.btn:not(#v2){transition:none}}
+
+/* ---- hub components on the home, Rules, Host and Join pages (follow-up 2): one flat box per block, one per action.
+   Dark palette kept; no solid red panels; the primary action sits in the page flow, not over the text. ---- */
+.path,.block,.whisper,.guide,.wrap.faq > .faq-group,.home-rules,.home-how{
+  background:var(--panel);color:var(--candle);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.wrap.faq > .faq-group{margin-top:var(--s6)}
+.path + .path{border-top:3px solid var(--f-ink);margin-top:0;padding-top:0}
+.path-list{gap:var(--s4)}
+.path .path-title,.home-rules b{font-weight:800;font-size:var(--fs-lg);letter-spacing:-.02em}
+.path-go{display:none}
+.home-rules{margin-top:var(--s4);padding:var(--s4);min-height:72px;border-radius:var(--f-r-inset)}
+.home-how{margin-top:var(--s6);padding:var(--s4);gap:var(--s3)}
+.home-how .home-how-title{font-weight:900;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);letter-spacing:-.03em}
+.how{background:transparent;padding:0 0 0;border-radius:0}
+.how li+li{border-top:2px solid var(--f-ink)}
+/* the primary action is in the page flow: never a sticky band over the text */
+.wrap.home > .home-cta,.home-cta{position:static;bottom:auto;z-index:auto;background:none;padding:var(--s4) 0 var(--s2)}
+.home-cta .btn.big{width:100%}
+/* the sticky dock on other screens: solid room colour, no fade over the content */
+.action-dock{background:var(--room);border-top:3px solid var(--f-ink)}
+/* the three ways to play on the home screen: one flat box each (the home scope beats the older path rules) */
+.wrap.home .path{background:var(--panel);border:3px solid var(--f-ink)!important;border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);padding:var(--s3) var(--s4);overflow:visible}
+.wrap.home .path + .path{margin-top:0;padding-top:var(--s3)}
+.wrap.home .path-list{margin:var(--s4) 0 var(--s2);gap:var(--s4)}
