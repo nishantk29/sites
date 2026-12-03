@@ -167,7 +167,7 @@ test('Table Tools: coin, dice, picker and tallies are logged for all; timers pau
   must(act(t.room, t.host, { type: 'poll', q: 'Who?', players: true }));
   must(act(t.room, t.ids[1], { type: 'pollVote', i: 0 })); must(act(t.room, t.ids[2], { type: 'pollVote', i: 1 }));
   must(act(t.room, t.host, { type: 'pollClose', tiebreak: true }, t.rng));
-  assert.match(t.room.log.at(-1).text, /Tie broken at random/);
+  assert.match(t.room.log.at(-1).text, /The tie went to P\d, picked at random/);
   must(act(t.room, t.host, { type: 'counter', op: 'add', label: 'Round' }));
   must(act(t.room, t.host, { type: 'counter', op: 'inc', id: t.room.counters[0].id }));
   assert.equal(t.room.counters[0].value, 1);
