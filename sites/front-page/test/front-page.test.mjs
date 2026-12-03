@@ -9,13 +9,13 @@ import { render } from '../scripts/render.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, '..');
 const data = JSON.parse(fs.readFileSync(path.join(app, 'data/groups.json'), 'utf8'));
-const all = [...data.games, ...data.sites];
+const all = [...data.games, ...data.helpers, ...data.sites];
 
-test('both groups exist and every host is unique and a plain subdomain label', () => {
-  assert.ok(data.games.length > 0 && data.sites.length > 0);
-  const hosts = all.map((s) => s.host);
-  assert.equal(new Set(hosts).size, hosts.length, 'duplicate host');
-  for (const h of hosts) assert.match(h, /^[a-z][a-z0-9-]*$/, `bad host label: ${h}`);
+test('every group has entries, every name is unique, and every host is a plain subdomain label', () => {
+  assert.ok(data.games.length > 0 && data.helpers.length > 0 && data.sites.length > 0);
+  const names = all.map((s) => s.name);
+  assert.equal(new Set(names).size, names.length, 'duplicate name');
+  for (const s of all) assert.match(s.host, /^[a-z][a-z0-9-]*$/, `bad host label: ${s.host}`);
 });
 
 test('the page links every host in both groups, in order, and nothing else', () => {
@@ -24,9 +24,10 @@ test('the page links every host in both groups, in order, and nothing else', () 
   assert.deepEqual(links, all.map((s) => s.host));
 });
 
-test('the page has two headed sections, Games and Sites, and a single h1', () => {
+test('the page has three headed sections, Games, Helper tools and Sites, and a single h1', () => {
   const html = render(data);
   assert.match(html, /<h2 class="title2" id="games">Games<\/h2>/);
+  assert.match(html, /<h2 class="title2" id="helpers">Helper tools<\/h2>/);
   assert.match(html, /<h2 class="title2" id="sites">Sites<\/h2>/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
 });
