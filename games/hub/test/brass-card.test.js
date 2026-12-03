@@ -1,9 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { loadGames } from './lib.mjs';
 
-test('Brass Wallet card: visible, links to brass.hatethespurs.com, sits after the Gilded Chamber', () => {
+test('Brass Wallet card: visible, links to brass.hatethespurs.com, and the visible order is the shelf order', () => {
   const games = loadGames();
   const b = games.find((g) => g.id === 'brass');
   assert.ok(b && b.visible, 'brass card is visible');
@@ -14,10 +13,10 @@ test('Brass Wallet card: visible, links to brass.hatethespurs.com, sits after th
   assert.deepEqual(ids, ['mafia', 'quest', 'gilded', 'brass', 'odd']);
 });
 
-test('Brass Wallet card is static: no fx layer, no animation in its art, no Limelight', () => {
+test('Brass Wallet card is static: its mark has no animation and the styles do not animate it', async () => {
+  const fs = await import('node:fs');
   const b = loadGames().find((g) => g.id === 'brass');
-  assert.equal(b.fx, undefined);
-  for (const a of b.art) assert.doesNotMatch(a, /<animate|@keyframes|animation/);
+  assert.doesNotMatch(b.mark, /<animate|@keyframes|animation/);
   const css = fs.readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');
-  for (const l of css.split('\n').filter((l) => /brass/.test(l))) assert.doesNotMatch(l, /animation|transition|Limelight/i, l);
+  assert.doesNotMatch(css, /brass/i, 'no per-game rule for Brass: its colour arrives from games.js');
 });

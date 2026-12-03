@@ -11,23 +11,14 @@ const pub = fileURLToPath(new URL('../public', import.meta.url));
 test('no animation or transition resolves above 400ms (duration, and delay + duration)', () => {
   assert.deepEqual(mb.overBudget(pub), []);
   const { rows } = mb.timings(mb.cssSources(pub));
-  assert.ok(rows.length > 20, 'the scan found the stylesheets');
+  assert.ok(rows.length >= 3, 'the scan found the stylesheets (the box transition and the install banner timings)');
   const unknown = rows.filter((r) => r.ms == null).map((r) => r.value);
   assert.deepEqual(unknown, [], 'every timing resolves (the card stagger is checked below for the last card)');
 });
 
-test('the card stagger ends by 400ms for every card on the shelf', () => {
-  const css = rd('public/styles.css');
-  const m = /:is\(\.badge,\.name,\.tag,\.num,\.cta\)\{transition:opacity (\d+)ms[^,]*,transform (\d+)ms[^;]*;transition-delay:calc\(var\(--i,0\)\*(\d+)ms/.exec(css);
-  assert.ok(m);
-  const cards = (rd('public/games.js').match(/visible:\s*true/g) || []).length;
-  assert.ok(cards >= 4);
-  assert.ok(Math.max(+m[1], +m[2]) + (cards - 1) * +m[3] <= mb.CAP, `last card ends at ${Math.max(+m[1], +m[2]) + (cards - 1) * +m[3]}ms`);
-});
-
-test('press feedback is 100-150ms, not scaled, scale .97; search rows highlight instead of scaling', () => {
-  assert.deepEqual(mb.pressProblems(mb.cssSources(pub), { rowSelectors: ['.results li'] }), []);
-  assert.match(rd('public/styles.css'), /\.card\.press\{--sc:var\(--f-press-scale\)\}/);
+test('press feedback is 100-150ms and scales to .97 (the family press), on the boxes too', () => {
+  assert.deepEqual(mb.pressProblems(mb.cssSources(pub), { rowSelectors: ['.search input'] }), []);
+  assert.match(rd('public/styles.css'), /\.box:active\{transition-duration:var\(--f-press\);transform:scale\(var\(--f-press-scale\)\)\}/);
 });
 
 test('JS motion stays within 400ms', () => {

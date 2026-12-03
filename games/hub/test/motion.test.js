@@ -1,34 +1,35 @@
-// Motion: durations are written as seen (--dur-scale removed 2026-10-29), JS uses dur(), reduced motion and flat mode switch it off.
+// Motion on the flat shelf: durations are plain values, nothing loops, the only motion is the short box lift and press,
+// and reduced motion switches all of it off.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rd, ALL_CSS, OWN_CSS, inlineStyles } from './lib.mjs';
+import { rd, stripCss, ALL_CSS, inlineStyles } from './lib.mjs';
 
-test('no stylesheet, inline style or injected banner CSS mentions --dur-scale (removed 2026-10-29)', () => {
+test('no stylesheet, inline style or script mentions --dur-scale (removed 2026-10-29)', () => {
   for (const f of ALL_CSS) assert.doesNotMatch(rd(f), /--dur-scale/, f);
   assert.doesNotMatch(inlineStyles(rd('public/index.html')), /--dur-scale/);
-  for (const f of ['games.js', 'pwa-install.js', 'footer.js', 'app.js']) assert.doesNotMatch(rd('public/' + f), /--dur-scale/, f);
+  for (const f of ['games.js', 'shelf.js', 'pwa-install.js', 'footer.js', 'app.js']) assert.doesNotMatch(rd('public/' + f), /--dur-scale/, f);
 });
 test('the family durations are plain values', () => {
   assert.match(rd('public/family.css'), /--f-dur-fast:160ms/);
 });
-test('app.js routes every Web Animation duration through dur()', () => {
+test('app.js starts no Web Animation and runs no timers for motion (the page is static apart from CSS hover and press)', () => {
   const js = rd('public/app.js');
-  assert.match(js, /const dur = \(ms\) => ms;/);
-  for (const m of js.matchAll(/duration:\s*([^,}]+)/g)) assert.match(m[1], /^(dur\(|T\b)/, m[0]);
-  assert.match(js, /const T = dur\(300\)/);
+  assert.doesNotMatch(js, /\.animate\(/);
+  assert.doesNotMatch(js, /requestAnimationFrame/);
 });
-test('reduced motion: styles.css and error.css carry a prefers-reduced-motion block and the flat class', () => {
+test('the box motion is a short lift on hover and a press, both behind reduced motion', () => {
+  const s = stripCss(rd('public/styles.css'));
+  assert.match(s, /@media \(prefers-reduced-motion:no-preference\)\{\s*\.box\{transition:/);
+  assert.match(s, /@media \(prefers-reduced-motion:no-preference\) and \(hover:hover\)\{\.box:hover\{transform:translate\(-2px,-2px\)/);
+});
+test('reduced motion: styles.css and error.css carry a prefers-reduced-motion block; family turns button motion off', () => {
   const s = rd('public/styles.css');
-  assert.match(s, /@media \(prefers-reduced-motion:reduce\)\{[\s\S]*\.card\{transform:none!important/);
-  assert.match(s, /html\.flat \.home/);
-  assert.match(rd('public/app.js'), /const flat = reduce;/);
+  assert.match(s, /@media \(prefers-reduced-motion:reduce\)/);
   assert.match(rd('public/error.css'), /@media \(prefers-reduced-motion:reduce\)\{\.err>\*\{animation:none\}\}/);
   assert.match(rd('public/family.css'), /@media \(prefers-reduced-motion:reduce\)\{\.f-btn\{transition:none\}/);
 });
-test('the knife strike, spiral rays and tilt are still there; the Quest pennant is still drawn but holds still', () => {
-  const s = rd('public/styles.css'), js = rd('public/app.js');
-  for (const k of ['@keyframes knife-in', '@keyframes slash', '@keyframes spiral', '.card.tilting', '.g-quest .flag{']) assert.ok(s.includes(k), k);
-  assert.ok(!s.includes('@keyframes flutter'), 'the pennant no longer flutters');
-  assert.match(js, /gn-knife/);
-  assert.match(js, /const MAX = fine \? 5 : 3;/);
+test('the shelf has no knife, spiral, tilt or pennant animation (flat marks, still boxes)', () => {
+  const s = stripCss(rd('public/styles.css'));
+  for (const k of ['@keyframes knife-in', '@keyframes slash', '@keyframes spiral', '@keyframes flutter', '.tilting', '.knife', '.flag']) assert.ok(!s.includes(k), k);
+  assert.doesNotMatch(rd('public/app.js'), /--rx|--ry|gn-knife/);
 });

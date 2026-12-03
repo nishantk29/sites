@@ -40,12 +40,10 @@ test('the credits link to the Rubik licence file that ships with the site', () =
   assert.match(html, /href="\/fonts\/LICENSE-rubik\.txt"/);
   assert.ok(rd('public/fonts/LICENSE-rubik.txt').length > 100);
 });
-test('the footer sits in its own final snap stop, clear of the rail and the install banner', () => {
-  const app = rd('public/app.js');
-  assert.match(app, /<li class="foot" role="none">/);
-  assert.match(app, /const items = \[\.\.\.games\.querySelectorAll\(':scope > \.game'\)\]/, 'rail, search and snap indexes ignore the footer');
-  assert.match(rulesFor(own, /^\.foot$/)[0].body, /scroll-snap-align:end/);
-  const pad = rulesFor(own, /^\.foot \.f-footer$/)[0].body;
-  assert.match(pad, /padding-right:[^;]*--f-s8/, 'right padding keeps the links out from under the rail');
-  assert.ok(rulesFor(own, /^html:has\(\.pwa-bar\) \.foot \.f-footer$/).length, 'extra bottom room while the install banner shows');
+test('the footer sits under the shelf in the main column (not in the rail) and keeps the install banner room', () => {
+  const idx = rd('public/index.html');
+  assert.ok(idx.indexOf('<div class="foot" id="foot">') > idx.indexOf('<ul class="shelf"'), 'footer after the shelf');
+  assert.ok(idx.indexOf('<div class="foot" id="foot">') < idx.indexOf('</main>'), 'footer inside main');
+  assert.match(rd('public/app.js'), /foot\.innerHTML = window\.gnFooter\(games\)/);
+  assert.match(rd('public/styles.css'), /\.foot \.f-footer\{border-top:2px solid var\(--f-ink\)/);
 });
