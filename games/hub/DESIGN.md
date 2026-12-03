@@ -1,6 +1,6 @@
 # Game Night hub: design
 
-The hub is the family's front door: a **flat game shelf** on warm paper. Each game is a coloured box with a 3px ink outline and a hard offset shadow, in one uniform grid. A left rail holds the headline, search and filters ("Pick one for us" and "Filter"). Rubik for everything. The games keep their own accent colour; the hub's own action colour is ink.
+The hub is the family's front door: a **flat game shelf** on warm paper. Each game is a coloured box with a 3px ink outline and a hard offset shadow, in one uniform grid. A left rail holds the headline, search and filters ("Pick one for us" and "Filter"). Geist for everything. The games keep their own accent colour; the hub's own action colour is ink.
 
 ## Hub has no game rules
 
@@ -68,11 +68,11 @@ The Gilded Chamber has no special look any more: it is a box like every game, in
 
 ## Footer
 
-`public/footer.js` (`window.gnFooter`) builds a family `.f-footer` under the shelf: one row of visible game links by name, each with a descriptive `title`, and a small Credits expander for the Rubik licence. It is prerendered too, so the links work without JavaScript. Every tap target is at least 44px.
+`public/footer.js` (`window.gnFooter`) builds a family `.f-footer` under the shelf: one row of visible game links by name, each with a descriptive `title`, and a small Credits expander for the Geist licence. It is prerendered too, so the links work without JavaScript. Every tap target is at least 44px.
 
 ## 404 and error pages
 
-`public/404.html` and `public/error.html`, styled by `public/error.css`: paper ground (inlined before the stylesheet), the three-card mark, a heading, one short Rubik sentence, a primary "Go to Game Night home" and a secondary "See all games". No gradients, no scripts, `hyphens:none`. The worker (`src/worker.js`) serves `/404.html` with status 404 and `/error.html` with 500.
+`public/404.html` and `public/error.html`, styled by `public/error.css`: paper ground (inlined before the stylesheet), the three-card mark, a heading, one short Geist sentence, a primary "Go to Game Night home" and a secondary "See all games". No gradients, no scripts, `hyphens:none`. The worker (`src/worker.js`) serves `/404.html` with status 404 and `/error.html` with 500.
 
 ## Build and tests
 
