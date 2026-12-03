@@ -543,3 +543,23 @@ main.wrap.home .how li{padding:var(--f-s3) 0}
 main.wrap.home > .home-cta{position:static;bottom:auto;margin:0 0 var(--f-s4);padding:0;background:none;width:100%}
 main.wrap.home > .home-cta .btn.big{width:100%}
 main.wrap.home > .site-foot{margin:0;padding:var(--f-s4) 0 var(--f-s5);border-top:2px solid var(--f-ink);width:100%}
+
+/* ---- home, wide screens (Dec 2026, widen-to-fill): from 900px the home is one wide container in two columns, like
+   The Gilded Chamber's home. Left: the masthead, the one primary, How to play. Right: the three ways in, then Rules & FAQ.
+   The footer runs the full width. Phones keep the single column above; nothing here applies below 900px. */
+@media (min-width:900px){
+  #app main.wrap.home{max-width:1120px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--f-s7);
+    row-gap:var(--f-s5);align-items:start;align-content:start;padding-top:var(--f-s5);
+    grid-template-areas:"back back" "hero list" "cta list" "how rules" "foot foot";grid-template-rows:auto auto auto 1fr auto}
+  #app main.wrap.home > .hub-link{grid-area:back;margin:0 0 var(--f-s2)}
+  #app main.wrap.home > .home-hero{grid-area:hero;margin:0 0 var(--f-s2)}
+  #app main.wrap.home > .home-paths{display:contents}
+  #app main.wrap.home > .home-paths > .path-list{grid-area:list;margin:0;gap:var(--f-s3)}
+  #app main.wrap.home > .home-paths > .home-rules{grid-area:rules;align-self:start}
+  #app main.wrap.home > .home-paths > .home-how{grid-area:how;margin:var(--f-s2) 0 0}
+  #app main.wrap.home > .home-cta{grid-area:cta;margin:0}
+  #app main.wrap.home > .home-cta .btn.big{width:auto;min-width:16rem}
+  #app main.wrap.home .how{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-s5)}
+  #app main.wrap.home > .site-foot{grid-area:foot;margin-top:var(--f-s4)}
+}
+@media (min-width:1200px){#app main.wrap.home{column-gap:var(--f-s8)}}
