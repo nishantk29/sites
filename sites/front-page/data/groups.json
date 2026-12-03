@@ -1,0 +1,16 @@
+{
+  "games": [
+    { "host": "gamenight", "name": "Game Night", "desc": "Party games for one room, on everyone's phone. Pick a game here or from the hub." },
+    { "host": "mafia", "name": "Mafia Night", "desc": "Deal secret roles for Mafia and Werewolf, and run the night as the host." },
+    { "host": "avalon", "name": "Quest Night", "desc": "A hidden-role quest game for 5 to 10 players." },
+    { "host": "gilded", "name": "The Gilded Chamber", "desc": "A hidden-role policy game for 5 to 10 players." },
+    { "host": "oddcard", "name": "The Odd Card", "desc": "A word game for 4 to 12 players with one phone." },
+    { "host": "brass", "name": "Brass Wallet", "desc": "Money, loans, income and turn order for Brass: Birmingham." }
+  ],
+  "sites": [
+    { "host": "promises", "name": "Promise Tracker", "desc": "What NYC's mayor promised, what got done, and the record behind it." },
+    { "host": "trains", "name": "NYC Trains", "desc": "Next subway, LIRR and PATH trains for your saved stops." },
+    { "host": "watch", "name": "Reelmap", "desc": "Search a movie or show and see which countries and services stream it." },
+    { "host": "sites", "name": "All small sites", "desc": "The full directory of small sites, with screenshots." }
+  ]
+}
