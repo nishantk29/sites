@@ -1,0 +1,175 @@
+// Approved changes as KV overlays. An approval is written by the owner on /review
+// and merged into the bundled politician data when a page loads, so a status
+// change goes live without a redeploy. Nothing here runs without an approval.
+//
+// KV keys:
+//   overlay:<politicianId>   JSON array of approval records (one read per page load)
+//   audit:<iso>:<candidate>  one record per approval (who/when/what/source)
+//   flag:overlays-off        "1" stops approvals from being applied (kill switch)
+import { STAGE_ORDER, STATUS_ORDER, historyOf, inferredStage } from './score.js';
+import { isoDay } from './lib.js';
+
+/** Only these politicians take overlays in v1. Start: the current mayor only. */
+export const OVERLAY_POLITICIANS = ['zohran-mamdani'];
+/** Sources an approval may cite. Plain https on these hosts only. */
+export const ALLOWED_SOURCE_HOSTS = ['www.nyc.gov', 'nyc.gov'];
+export const OVERLAY_FLAG = 'flag:overlays-off';
+const CACHE_MS = 60_000;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export const overlayKey = (politicianId) => `overlay:${politicianId}`;
+
+/**
+ * Checks one approval before it is stored. Returns { ok, value } or { ok: false, error }.
+ * `candidate` is the review-queue record the approval comes from.
+ */
+export function validateApproval(input, { person, candidate, today }) {
+  const fail = (error) => ({ ok: false, error });
+  if (!person || !OVERLAY_POLITICIANS.includes(person.id)) return fail('approvals are not enabled for this politician');
+  if (!candidate || candidate.politicianId !== person.id) return fail('candidate does not belong to this politician');
+  const item = (person.items || []).find((i) => i.id === input.itemId);
+  if (!item) return fail('unknown item');
+  if (!STATUS_ORDER.includes(input.status)) return fail('status must be one of the five allowed values');
+  const stage = input.stage || inferredStage(input.status);
+  if (!STAGE_ORDER.includes(stage)) return fail('stage must be one of the five allowed values');
+  // Round-trip check: Date quietly rolls 2026-02-31 over to March, so the date must read back unchanged.
+  const parsed = DATE_RE.test(input.date || '') ? new Date(`${input.date}T00:00:00Z`) : null;
+  if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== input.date) return fail('date must be a real YYYY-MM-DD');
+  if (input.date > today) return fail('date cannot be in the future');
+  const rationale = String(input.rationale || '').trim();
+  if (rationale.length < 1 || rationale.length > 280) return fail('rationale must be 1 to 280 characters');
+  let url;
+  try { url = new URL(candidate.url); } catch { return fail('candidate URL is not valid'); }
+  if (url.protocol !== 'https:' || !ALLOWED_SOURCE_HOSTS.includes(url.hostname)) return fail('source host is not on the approved list');
+  const quote = String(candidate.title || '').trim();
+  if (!quote || quote.length > 300) return fail('candidate has no quotable title');
+  return {
+    ok: true,
+    value: {
+      politicianId: person.id,
+      itemId: item.id,
+      status: input.status,
+      stage,
+      date: input.date,
+      rationale,
+      quote,
+      source: { url: candidate.url, title: candidate.title, publisher: candidate.publisher || url.hostname },
+    },
+  };
+}
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', mdash: '—', ndash: '–' };
+
+/** Visible text of an HTML page: no scripts or styles, no tags, entities decoded. */
+export function htmlToText(html) {
+  return String(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+      if (e[0] === '#') {
+        const code = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+        return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+      }
+      return ENTITIES[e.toLowerCase()] ?? m;
+    });
+}
+
+/** Same words and punctuation, with curly quotes, dashes and whitespace normalised; case ignored. */
+export function normaliseForQuote(text) {
+  return String(text)
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[–—]/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+/**
+ * Fetches the cited page and checks that the quote appears in its visible text.
+ * Returns { ok: true } or { ok: false, reason }. Never throws.
+ */
+export async function verifyQuote(url, quote, fetchFn = globalThis.fetch) {
+  try {
+    const res = await fetchFn(url, { headers: { accept: 'text/html' }, redirect: 'follow', signal: AbortSignal.timeout(10_000) });
+    if (!res.ok) return { ok: false, reason: `source returned HTTP ${res.status}` };
+    const text = htmlToText(await res.text());
+    return normaliseForQuote(text).includes(normaliseForQuote(quote))
+      ? { ok: true }
+      : { ok: false, reason: 'quote not found word for word on the source page' };
+  } catch (e) {
+    return { ok: false, reason: `source could not be read: ${String(e?.message || e).slice(0, 120)}` };
+  }
+}
+
+/**
+ * Pure. Returns a new politician with the approvals applied in date order.
+ * The input object is never changed.
+ */
+export function applyOverlays(person, approvals = []) {
+  if (!approvals.length) return person;
+  const items = (person.items || []).map((it) => ({ ...it, sources: [...(it.sources || [])] }));
+  const byId = new Map(items.map((it) => [it.id, it]));
+  let reviewedThrough = person.reviewedThrough;
+  const ordered = [...approvals].sort((a, b) => a.date.localeCompare(b.date) || String(a.approvedAt).localeCompare(String(b.approvedAt)));
+  for (const a of ordered) {
+    const item = byId.get(a.itemId);
+    if (!item) continue;
+    const history = [...historyOf(item), { date: a.date, status: a.status, source: a.source.url }];
+    item.history = history.sort((x, y) => x.date.localeCompare(y.date));
+    item.status = a.status;
+    item.stage = a.stage;
+    item.rationale = a.rationale;
+    item.dates = { ...(item.dates || {}), lastUpdated: a.date };
+    if (!item.sources.some((s) => s.url === a.source.url)) item.sources.push({ ...a.source });
+    if (!reviewedThrough || a.date > reviewedThrough) reviewedThrough = a.date;
+  }
+  return { ...person, reviewedThrough, items };
+}
+
+const cache = new WeakMap();
+
+/** One KV read per politician per minute per isolate. The kill switch is read in the same call. */
+async function loadState(kv) {
+  const hit = cache.get(kv);
+  if (hit && Date.now() - hit.at < CACHE_MS) return hit.state;
+  let state = { off: false, overlays: {} };
+  try {
+    state.off = (await kv.get(OVERLAY_FLAG)) === '1';
+    for (const id of OVERLAY_POLITICIANS) {
+      const list = await kv.get(overlayKey(id), 'json');
+      state.overlays[id] = Array.isArray(list) ? list : [];
+    }
+  } catch {
+    // A failed read shows the bundled data, never a half-applied overlay.
+    state = { off: true, overlays: {} };
+  }
+  cache.set(kv, { at: Date.now(), state });
+  return state;
+}
+
+export function forgetOverlayCache(kv) {
+  cache.delete(kv);
+}
+
+/** Returns the politician list with approved overlays applied. No KV, or switch on: unchanged. */
+export async function withOverlays(people, env) {
+  const kv = env?.QUEUE;
+  if (!kv) return people;
+  const state = await loadState(kv);
+  if (state.off) return people;
+  return people.map((p) => (state.overlays[p.id]?.length ? applyOverlays(p, state.overlays[p.id]) : p));
+}
+
+/** Appends an approval and writes its audit record. Read-modify-write on one key per politician. */
+export async function saveApproval(kv, record, candidateKey, approvedAt = new Date()) {
+  const existing = (await kv.get(overlayKey(record.politicianId), 'json')) || [];
+  const stored = { ...record, approvedAt: approvedAt.toISOString(), candidateKey };
+  await kv.put(overlayKey(record.politicianId), JSON.stringify([...existing, stored]));
+  await kv.put(`audit:${approvedAt.toISOString()}:${candidateKey}`, JSON.stringify({ ...stored, action: 'approve' }));
+  forgetOverlayCache(kv);
+  return stored;
+}
+
+export const todayIso = (now = new Date()) => isoDay(now);
