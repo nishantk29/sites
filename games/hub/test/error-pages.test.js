@@ -1,4 +1,4 @@
-// 404.html and error.html: paper ground, Rubik, one ink primary, no hyphen breaks, reduced motion respected.
+// 404.html and error.html: paper ground, Geist, one ink primary, no hyphen breaks, reduced motion respected.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rd, stripCss, rulesFor } from './lib.mjs';
@@ -16,9 +16,9 @@ for (const page of ['404.html', 'error.html']) {
     assert.doesNotMatch(html, /f-btn--danger/);
     assert.match(html, /<meta name="robots" content="noindex">/);
   });
-  test(`${page}: self-contained (works with JS off), Rubik, paper background inlined`, () => {
+  test(`${page}: self-contained (works with JS off), Geist, paper background and dark mode inlined`, () => {
     assert.doesNotMatch(html, /<script/);
-    assert.match(html, /<style>html\{background:#F4EFE6;color:#1B1A17;color-scheme:light\}<\/style>/);
+    assert.match(html, /<style>html\{background:#F4EFE6;color:#1B1A17;color-scheme:light\}@media \(prefers-color-scheme:dark\)\{html:not\(\[data-theme=\"light\"\]\)\{background:#171613;color:#F1EBDF;color-scheme:dark\}\}<\/style>/);
     assert.match(html, /<link rel="stylesheet" href="\/error\.css">/);
     assert.doesNotMatch(html, /style="[^"]*font-family/);
   });
@@ -32,14 +32,16 @@ for (const page of ['404.html', 'error.html']) {
     }
   });
 }
-test('error.css: Rubik font-face, hyphens off on the copy, nothing uppercase, the accent is set once on :root', () => {
+test('error.css: Geist font-face, hyphens off on the copy, nothing uppercase, the accent is set once on :root', () => {
   const css = stripCss(rd('public/error.css'));
-  assert.match(css, /@font-face\{font-family:"Rubik"/);
+  // The Geist @font-face lives in family.css, which error.html loads first.
+  assert.match(rd('public/family.css'), /@font-face\{font-family:"Geist"/);
+  assert.match(rd('public/error.html'), /href="\/family\.css"/);
   assert.match(rulesFor(css, /^\.err h1$/)[0].body, /hyphens:none/);
   assert.match(rulesFor(css, /^\.err p$/)[0].body, /hyphens:none/);
   assert.match(rulesFor(css, /^\.err h1$/)[0].body, /text-transform:none/);
   assert.doesNotMatch(css, /text-transform:uppercase|letter-spacing:\.0[1-9]em/);
-  assert.equal((css.match(/--f-accent:/g) || []).length, 1, 'the accent token is defined once, on :root');
+  assert.equal((css.match(/:root\{[^}]*--f-accent:/g) || []).length, 1, 'the light accent is defined once, on :root; dark-mode overrides come after');
   assert.doesNotMatch(css, /radial-gradient|linear-gradient/, 'no gradients on the error pages');
 });
 test('error.css: any animation is 400ms or less and switched off under reduced motion', () => {

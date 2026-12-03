@@ -14,7 +14,7 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 | --- | --- |
 | `--f-accent` | `#1B1A17` (ink: the primary button, a pressed filter, the install banner's primary) |
 | `--f-on-accent` | `#F4EFE6` |
-| `--f-display-font` | `"Rubik"` |
+| `--f-display-font` | `"Geist"` |
 | `--f-bg` | `#F4EFE6` (warm paper) |
 | `--f-ink` | `#1B1A17` |
 
@@ -22,9 +22,9 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 
 ## Fonts
 
-- **Rubik only.** The `@font-face` declares 300 to 900, the real range of `rubik-var.woff2`. Nothing else is named in a font stack.
+- **Geist only.** The `@font-face` (in the kit's `family.css`) declares 100 to 900, the real range of `geist-var.woff2`. Nothing else is named in a font stack.
 - Every control inherits the page font (`button,input,select,textarea,summary{font-family:inherit}`), and `html` turns font synthesis off.
-- The test suite checks that every character the UI can print has a glyph in Rubik, so no arrow or tick falls back per glyph.
+- The test suite checks that every character the UI can print has a glyph in Geist, so no arrow or tick falls back per glyph.
 
 ## Buttons
 
@@ -34,7 +34,7 @@ Exactly the family's three looks: the filled primary, the outlined secondary and
 - **Filter** opens the panel (secondary, `aria-expanded`).
 - Filter choices are secondary buttons with `aria-pressed`. A pressed choice takes the primary look, so the panel shows which filters are on without a new style.
 - **Clear filters** (secondary) sits in the empty state.
-- Labels are sentence case, Rubik, `white-space:nowrap`.
+- Labels are sentence case, Geist, `white-space:nowrap`.
 - The install banner (`pwa-install.js`, a shared script we do not edit) is restyled in `styles.css`: a paper card with the ink outline and hard shadow, ink primary, outlined secondary.
 
 ## The shelf

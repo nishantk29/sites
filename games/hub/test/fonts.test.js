@@ -1,35 +1,36 @@
-// Rubik everywhere: no Arial/system fallback can render a text node.
+// Geist everywhere: no Arial/system fallback can render a text node.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPage, rd, ALL_CSS, stripCss, inlineStyles, visibleGames, loadFooter, rulesFor } from './lib.mjs';
 import { fvarAxes, cmapCodepoints } from './woff2-lib.mjs';
 
-const FONT = new URL('../public/fonts/rubik-var.woff2', import.meta.url).pathname;
+const FONT = new URL('../public/fonts/geist-var.woff2', import.meta.url).pathname;
 const css = (f) => stripCss(rd(f));
 const everyCss = () => [...ALL_CSS.map((f) => [f, css(f)]), ['index.html <style>', inlineStyles(rd('public/index.html'))], ['pwa-install.js', rd('public/pwa-install.js')]];
 
-test('@font-face declares the full weight range the woff2 really supports (no clamping of 300/400 to 500)', () => {
+test('@font-face declares the full weight range the woff2 really supports (no clamping of 100 or 300 to a narrower range)', () => {
   const [axis] = fvarAxes(FONT).filter((a) => a.tag === 'wght');
-  assert.deepEqual([axis.min, axis.max], [300, 900]);
-  for (const f of ['public/styles.css', 'public/error.css']) {
-    const m = css(f).match(/@font-face\{font-family:"Rubik";[^}]*font-weight:(\d+) (\d+)/);
-    assert.ok(m, f + ' declares Rubik');
+  assert.deepEqual([axis.min, axis.max], [100, 900]);
+  // The Geist @font-face is declared once in the kit's family.css (the hub copy must match it).
+  for (const f of ['public/family.css']) {
+    const m = css(f).match(/@font-face\{font-family:"Geist";[^}]*font-weight:(\d+) (\d+)/);
+    assert.ok(m, f + ' declares Geist');
     assert.deepEqual([+m[1], +m[2]], [axis.min, axis.max], f);
   }
 });
 test('every numeric font-weight in the CSS sits inside the declared range', () => {
-  for (const [name, src] of everyCss()) for (const m of src.matchAll(/font-weight:\s*(\d+)/g)) assert.ok(+m[1] >= 300 && +m[1] <= 900, `${name}: ${m[0]}`);
-  for (const [name, src] of everyCss()) for (const m of src.matchAll(/font:\s*(\d{3})\s/g)) assert.ok(+m[1] >= 300 && +m[1] <= 900, `${name}: ${m[0]}`);
+  for (const [name, src] of everyCss()) for (const m of src.matchAll(/font-weight:\s*(\d+)/g)) assert.ok(+m[1] >= 100 && +m[1] <= 900, `${name}: ${m[0]}`);
+  for (const [name, src] of everyCss()) for (const m of src.matchAll(/font:\s*(\d{3})\s/g)) assert.ok(+m[1] >= 100 && +m[1] <= 900, `${name}: ${m[0]}`);
 });
-test('font stacks: Rubik first (or inherit / a token), no Arial, Helvetica, serif, monospace or display faces', () => {
+test('font stacks: Geist first (or inherit / a token), no Arial, Helvetica, serif, monospace or display faces', () => {
   for (const [name, raw] of everyCss()) {
     const src = raw.replace(/--f-display-font:[^;]*;/, ''); // family.css's own default display face (Limelight) is overridden by the hub; every other mention is banned
     assert.doesNotMatch(src, /\b(Arial|Helvetica|Times|Georgia|Courier|Verdana|Tahoma|Limelight|Cinzel|Alegreya)\b/i, name);
     assert.doesNotMatch(src, /[^-\w]serif\b|monospace/, name + ' has a bare serif/monospace');
     for (const m of src.matchAll(/font-family:\s*([^;}]+)/g)) {
       const v = m[1].trim();
-      assert.match(v, /^("Rubik"|var\(--f-[a-z-]+\)|inherit)/, `${name}: font-family ${v}`);
-      for (const part of v.split(',').map((x) => x.trim().replace(/^"|"$/g, ''))) assert.match(part, /^(Rubik|system-ui|-apple-system|Segoe UI|sans-serif|inherit|var\(--f-[a-z-]+\))$/, `${name}: ${part}`);
+      assert.match(v, /^("Geist"|var\(--f-[a-z-]+\)|inherit)/, `${name}: font-family ${v}`);
+      for (const part of v.split(',').map((x) => x.trim().replace(/^"|"$/g, ''))) assert.match(part, /^(Geist|system-ui|-apple-system|Segoe UI|sans-serif|inherit|var\(--f-[a-z-]+\))$/, `${name}: ${part}`);
     }
   }
 });
@@ -45,20 +46,20 @@ test('all form controls inherit the page font (the browser default for buttons/i
   assert.match(rd('public/pwa-install.js'), /\.pwa-bar\{[^}]*font:inherit/);
   assert.match(stylesCss, /\.pwa-bar button\{[^}]*font-family:var\(--f-ui-font\)/);
 });
-test('html sets Rubik via the family UI font token and turns font synthesis off', () => {
+test('html sets Geist via the family UI font token and turns font synthesis off', () => {
   const html = rulesFor(css('public/styles.css'), /^html$/)[0].body;
   assert.match(html, /font-family:var\(--f-ui-font\)/);
   assert.match(html, /font-synthesis:none/);
-  assert.match(rd('public/family.css'), /--f-ui-font:"Rubik"/);
+  assert.match(rd('public/family.css'), /--f-ui-font:"Geist"/);
 });
-test('the hub display font is Rubik (the family display-font hook points at it)', () => {
-  assert.match(css('public/styles.css'), /--f-display-font:"Rubik"/);
+test('the hub display font is Geist (the family display-font hook points at it)', () => {
+  assert.match(css('public/styles.css'), /--f-display-font:"Geist"/);
 });
-test('SVG art text, if any, names Rubik first', () => {
+test('SVG art text, if any, names Geist first', () => {
   const src = rd('public/games.js') + rd('public/app.js') + rd('public/index.html');
-  for (const m of src.matchAll(/font-family="([^"]+)"/g)) assert.match(m[1], /^Rubik/);
+  for (const m of src.matchAll(/font-family="([^"]+)"/g)) assert.match(m[1], /^Geist/);
 });
-test('every character the visible UI can print has a glyph in Rubik (no per-glyph system fallback)', () => {
+test('every character the visible UI can print has a glyph in Geist (no per-glyph system fallback)', () => {
   const have = cmapCodepoints(FONT);
   const gs = visibleGames();
   const plain = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, ' ');
