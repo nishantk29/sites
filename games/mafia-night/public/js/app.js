@@ -198,9 +198,7 @@ function home() {
       <div class="card-fan" aria-hidden="true"><span class="rcard-back"><span class="rcard-back-mark">${ui('brand')}</span></span></div>
       <h1 class="wordmark">${wordmark()}</h1>
       <p class="lede">Choose how you want to play.</p>
-      
-      <p class="home-count">Five to 50 players, around one table</p>
-    </div>
+          </div>
     <div class="home-paths">
       <ul class="path-list" aria-label="How do you want to play?">
         <li class="path path-host"><button type="button" class="path-row" data-a="hostRow">${ui('phone', 'path-ico')}<span class="path-text"><b class="path-title">Host on phones</b><span class="muted">Players join with a code, and you run the night.</span></span>${ui('caret-down', 'path-go')}</button>

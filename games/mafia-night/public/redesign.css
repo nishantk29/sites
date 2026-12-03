@@ -514,3 +514,32 @@ h3,h4,.guide-title,.balance-title,.group-title,.faq-q summary,.home-how h3,.role
 .wrap.home .path{background:var(--panel);border:3px solid var(--f-ink)!important;border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);padding:var(--s3) var(--s4);overflow:visible}
 .wrap.home .path + .path{margin-top:0;padding-top:var(--s3)}
 .wrap.home .path-list{margin:var(--s4) 0 var(--s2);gap:var(--s4)}
+
+/* ---- home spacing (Dec 2026 follow-up): one column at every width, one left edge, the hub's spacing tokens only ----
+   main.wrap.home is the selector weight that beats setup.css's desktop grid. Option boxes share one height and one
+   inner padding. The section gap is --f-s6 (32px), the hub's section gap. The footer sits right under the content. */
+main.wrap.home{display:block;min-height:0;max-width:40rem;margin:0 auto;padding:var(--f-s5) var(--f-s4) 0;gap:0;row-gap:0;column-gap:0;
+  grid-template-columns:none;align-items:stretch;align-content:start}
+@media (min-width:900px){main.wrap.home{max-width:40rem;padding-top:var(--f-s6)}}
+main.wrap.home > *{grid-area:auto;width:auto;min-width:0;margin-left:0;margin-right:0;align-self:stretch}
+main.wrap.home > .hub-link{display:inline-flex;align-self:flex-start;margin:0 0 var(--f-s5);padding-left:0}
+main.wrap.home > .home-hero{position:relative;display:block;margin:0 0 var(--f-s6);text-align:left;justify-items:stretch}
+main.wrap.home .home-hero .card-fan{position:absolute;top:0;right:0;width:auto;height:auto;margin:0;order:0}
+main.wrap.home .home-hero .card-fan .rcard-back{width:4.5rem;transform:rotate(7deg)}
+main.wrap.home .home-hero .wordmark{margin:0 0 var(--f-s3);padding-right:5.5rem;width:auto}
+main.wrap.home .home-hero .lede{margin:0;max-width:none;font-size:var(--f-fs-md);line-height:1.5}
+main.wrap.home > .home-paths{display:block}
+main.wrap.home .path-list{display:grid;gap:var(--f-s3);margin:0 0 var(--f-s6);padding:0;list-style:none}
+main.wrap.home .path{display:flex;align-items:center;min-height:8rem;margin:0;padding:var(--f-s4) var(--f-s5);box-sizing:border-box;
+  border:3px solid var(--f-ink)!important;border-top-width:3px!important}
+main.wrap.home .path + .path{margin:0;padding:var(--f-s4) var(--f-s5)}
+main.wrap.home .path-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--f-s3);width:100%;min-height:0;padding:0;cursor:pointer}
+main.wrap.home .path-text{display:grid;gap:var(--f-s1)}
+main.wrap.home .home-rules{margin:0 0 var(--f-s6);min-height:0;padding:var(--f-s4) var(--f-s5)}
+main.wrap.home .home-how{margin:0 0 var(--f-s6);padding:var(--f-s4) var(--f-s5);gap:var(--f-s3)}
+main.wrap.home .home-how-title{margin:0}
+main.wrap.home .how{display:grid;grid-template-columns:minmax(0,1fr);padding:0;margin:0}
+main.wrap.home .how li{padding:var(--f-s3) 0}
+main.wrap.home > .home-cta{position:static;bottom:auto;margin:0 0 var(--f-s4);padding:0;background:none;width:100%}
+main.wrap.home > .home-cta .btn.big{width:100%}
+main.wrap.home > .site-foot{margin:0;padding:var(--f-s4) 0 var(--f-s5);border-top:2px solid var(--f-ink);width:100%}

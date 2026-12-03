@@ -46,5 +46,5 @@ test('footer lists Credits only, with no games list', () => {
 test('the front page has the All games back link and a player count under the tagline', () => {
   const app = read('public/js/app.js');
   assert.match(app, /class="hub-link" href="https:\/\/gamenight\.hatethespurs\.com\/"/);
-  assert.match(app, /<p class="home-count">Five to 50 players, around one table<\/p>/);
+  assert.doesNotMatch(app, /Five to 50 players|home-count/, 'the player-count line is gone: the option boxes say what to do');
 });

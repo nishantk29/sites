@@ -1,0 +1,226 @@
+[
+  {
+    "w": 390,
+    "scheme": "light",
+    "sw": 390,
+    "iw": 390,
+    "title": {
+      "x": 16,
+      "w": 358,
+      "h": 78
+    },
+    "lede": {
+      "x": 16,
+      "w": 358,
+      "h": 26
+    },
+    "paths": [
+      {
+        "x": 16,
+        "w": 358,
+        "h": 128
+      },
+      {
+        "x": 16,
+        "w": 358,
+        "h": 128
+      },
+      {
+        "x": 16,
+        "w": 358,
+        "h": 128
+      }
+    ],
+    "rules": {
+      "x": 16,
+      "w": 358,
+      "h": 110
+    },
+    "how": {
+      "x": 16,
+      "w": 358,
+      "h": 594
+    },
+    "cta": {
+      "x": 16,
+      "w": 358,
+      "h": 52
+    },
+    "foot": {
+      "x": 16,
+      "w": 358,
+      "h": 86
+    },
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/home-390-light-v3.png"
+  },
+  {
+    "w": 390,
+    "scheme": "dark",
+    "sw": 390,
+    "iw": 390,
+    "title": {
+      "x": 16,
+      "w": 358,
+      "h": 78
+    },
+    "lede": {
+      "x": 16,
+      "w": 358,
+      "h": 26
+    },
+    "paths": [
+      {
+        "x": 16,
+        "w": 358,
+        "h": 128
+      },
+      {
+        "x": 16,
+        "w": 358,
+        "h": 128
+      },
+      {
+        "x": 16,
+        "w": 358,
+        "h": 128
+      }
+    ],
+    "rules": {
+      "x": 16,
+      "w": 358,
+      "h": 110
+    },
+    "how": {
+      "x": 16,
+      "w": 358,
+      "h": 594
+    },
+    "cta": {
+      "x": 16,
+      "w": 358,
+      "h": 52
+    },
+    "foot": {
+      "x": 16,
+      "w": 358,
+      "h": 86
+    },
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/home-390-dark-v3.png"
+  },
+  {
+    "w": 1280,
+    "scheme": "light",
+    "sw": 1280,
+    "iw": 1280,
+    "title": {
+      "x": 336,
+      "w": 608,
+      "h": 219
+    },
+    "lede": {
+      "x": 336,
+      "w": 608,
+      "h": 27
+    },
+    "paths": [
+      {
+        "x": 336,
+        "w": 608,
+        "h": 128
+      },
+      {
+        "x": 336,
+        "w": 608,
+        "h": 128
+      },
+      {
+        "x": 336,
+        "w": 608,
+        "h": 128
+      }
+    ],
+    "rules": {
+      "x": 336,
+      "w": 608,
+      "h": 96
+    },
+    "how": {
+      "x": 336,
+      "w": 608,
+      "h": 510
+    },
+    "cta": {
+      "x": 336,
+      "w": 608,
+      "h": 52
+    },
+    "foot": {
+      "x": 336,
+      "w": 608,
+      "h": 86
+    },
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/home-1280-light-v3.png"
+  },
+  {
+    "w": 1280,
+    "scheme": "dark",
+    "sw": 1280,
+    "iw": 1280,
+    "title": {
+      "x": 336,
+      "w": 608,
+      "h": 219
+    },
+    "lede": {
+      "x": 336,
+      "w": 608,
+      "h": 27
+    },
+    "paths": [
+      {
+        "x": 336,
+        "w": 608,
+        "h": 128
+      },
+      {
+        "x": 336,
+        "w": 608,
+        "h": 128
+      },
+      {
+        "x": 336,
+        "w": 608,
+        "h": 128
+      }
+    ],
+    "rules": {
+      "x": 336,
+      "w": 608,
+      "h": 96
+    },
+    "how": {
+      "x": 336,
+      "w": 608,
+      "h": 510
+    },
+    "cta": {
+      "x": 336,
+      "w": 608,
+      "h": 52
+    },
+    "foot": {
+      "x": 336,
+      "w": 608,
+      "h": 86
+    },
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/home-1280-dark-v3.png"
+  }
+]
