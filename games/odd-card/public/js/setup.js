@@ -12,7 +12,7 @@ const STEPS = ['Players', 'Round', SEATING_STEP_LABEL, 'Start'];
 const SEATINGS = {
   one: { name: 'One phone', desc: 'Pass this phone around the table.', icon: 'phone' },
   phones: { name: 'Own phones', desc: 'Everyone joins on their own phone.', icon: 'phone' },
-  mixed: { name: 'Mixed', desc: 'Some on their phones, the rest on this phone.', icon: 'phone' },
+  mixed: { name: 'Mixed', desc: 'Some play on their own phones, and the rest share this one.', icon: 'phone' },
 };
 const initial = (name) => `${(name || '').trim().charAt(0).toUpperCase() || '?'}`;
 const plural = (n, one, many) => (n === 1 ? one : many);
@@ -62,7 +62,7 @@ function facts() {
 function problem(f) {
   if (f.total < E.MIN_PLAYERS) return [`Add ${E.MIN_PLAYERS - f.total} more ${plural(E.MIN_PLAYERS - f.total, 'player', 'players')} to start (${E.MIN_PLAYERS} minimum).`, 0, 'Add a name'];
   if (!PR.fits(f.preset, f.total)) return [`${f.preset.name} ${f.total < f.preset.min ? `needs ${f.preset.min}+ players` : `fits up to ${f.preset.max} players`}.`, 1, 'Change preset'];
-  if (f.seating !== 'one' && !f.online) return ['Own phones needs a connection to the room.', 2, 'Pick One phone'];
+  if (f.seating !== 'one' && !f.online) return ['Own phones need a connection to the room.', 2, 'Pick One phone'];
   if (f.seating === 'phones' && f.locals.length) return [`${f.locals[0]} plays on this phone. Own phones needs everyone on their own phone.`, 2, 'Pick Mixed'];
   return null;
 }
@@ -206,7 +206,7 @@ export function sheetHTML() {
       <p class="vibe">${esc(p.vibe)}</p><p class="meta"><span>${p.min}–${p.max} players</span><span class="diff">${esc(p.difficulty)} ${pips(p.difficulty)}</span></p>
       <ul class="sets"><li><b>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</b><span>${p.settings.mode === 'grid' ? '16 words on a public grid. The Odd Card taps one.' : 'One secret word. The Odd Card sees only the category.'}</span></li>
       <li><b>First to ${p.settings.target}</b><span>Points to win the game.</span></li>
-      <li><b>${fit ? `${k} Odd ${plural(k, 'Card', 'Cards')}` : `${n} players`}</b><span>${fit ? `At ${n} players. The engine sets this, not the preset.` : esc(PR.needs(p, n))}</span></li></ul>
+      <li><b>${fit ? `${k} Odd ${plural(k, 'Card', 'Cards')}` : `${n} players`}</b><span>${fit ? `The game sets this for ${n} players, not the preset.` : esc(PR.needs(p, n))}</span></li></ul>
       ${fit ? `<button class="btn pri" data-su="usepreset" data-id="${esc(p.id)}">Use this</button><button class="link" data-su="customize" data-id="${esc(p.id)}">Customize from here</button>`
         : `<button class="btn pri" data-su="addplayers">Add players</button><button class="link" data-su="closesheet">Pick another</button>`}`);
   }

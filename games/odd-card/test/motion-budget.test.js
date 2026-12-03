@@ -17,7 +17,8 @@ test('no animation or transition resolves above 400ms (duration, and delay + dur
 
 test('press feedback is 100-150ms, not scaled, scale .97; menu rows highlight instead of scaling', () => {
   assert.deepEqual(mb.pressProblems(mb.cssSources(pub), { rowSelectors: ['.mbtn'] }), []);
-  assert.match(read('styles.css'), /\.mbtn:active\{background-image:linear-gradient\(var\(--f-press-row\),var\(--f-press-row\)\)\}/);
+  // a flat tint, not a gradient (the press row highlight is a fill in the page's own colour)
+  assert.match(read('styles.css'), /\.mbtn:active\{box-shadow:inset 0 0 0 999px var\(--f-press-row\)\}/);
 });
 
 test('JS-driven motion stays within 400ms (confetti, score count-up)', () => {

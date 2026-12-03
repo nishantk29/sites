@@ -178,7 +178,7 @@ function lobbyBody(v) {
   const need = MIN_PLAYERS - n;
   const rows = v.players.map(p => `<div class="prow"><span class="dot${p.online ? ' on' : ''}" title="${p.online ? 'Online' : 'Offline'}"></span><span class="nt">${esc(p.name)}</span>${p.host ? '<span class="tag black">Host</span>' : ''}${p.id === v.me.id ? '<span class="tag red">You</span>' : ''}${host && !p.host ? `<button class="x" data-pa="kick" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${icons.close()}</button>` : ''}</div>`).join('');
   const seg = (m, t, d) => `<button class="segb${v.settings.mode === m ? ' on' : ''}" data-pa="mode" data-mode="${m}" role="radio" aria-checked="${v.settings.mode === m}" ${host ? '' : 'disabled'}><b>${t}</b><small>${d}</small></button>`;
-  const setup = host ? `<h2 class="mid">Mode</h2><div class="seg" role="radiogroup" aria-label="Mode">${seg('classic', 'Classic', 'One secret word. The Odd Card sees only the category.')}${seg('grid', 'Grid', '16 words on a public grid. The secret word is one of them.')}</div>
+  const setup = host ? `<h2 class="mid">Mode</h2><div class="seg" role="radiogroup" aria-label="Mode">${seg('classic', 'Classic', 'The Odd Card sees only the category, and everyone else sees the word.')}${seg('grid', 'Grid', 'Everyone sees the same 16 words, and the secret word is one of them.')}</div>
     <h2 class="mid">Play to</h2><div class="stepper"><button data-pa="tminus" aria-label="Lower target" ${v.settings.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output>${v.settings.target}</output><button data-pa="tplus" aria-label="Raise target" ${v.settings.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button><span class="pill">points</span></div>`
     : `<p class="note">${v.settings.mode === 'grid' ? 'Grid' : 'Classic'} mode, first to ${v.settings.target} points. Waiting for the Host to start.</p>`;
   return `${stage('felt', `<span class="eyebrow">Room code</span><div class="roomcode">${esc(v.code)}</div>
@@ -199,7 +199,7 @@ function cluesBody(v) {
   const g = v.game, mine = g.speaker === v.me.id;
   return cardSlot(v) + stage('teal', `<span class="eyebrow">Clues, lap ${g.lap} of 2</span><div class="big">${mine ? 'You’re up' : nm(v, g.speaker)}</div>
     <div class="lines"><p class="line"><b>${mine ? 'Say one word that hints at the secret word.' : `${nm(v, g.speaker)}, your clue.`}</b></p></div>
-    <p class="note">Turn ${g.turn + 1} of ${g.turns}. Started with ${nm(v, g.start)}, going ${g.dir}${g.next ? `. Up next: ${nm(v, g.next)}` : '. Last clue, then the vote'}.</p>`)
+    <p class="note">Turn ${g.turn + 1} of ${g.turns}. Started with ${nm(v, g.start)}, going ${g.dir}${g.next ? `. Next up is ${nm(v, g.next)}` : '. The last clue, then the vote'}.</p>`)
     + gridBox(g, false);
 }
 
@@ -215,7 +215,7 @@ function voteBody(v) {
 
 function revealBody(v) {
   const g = v.game, tally = Object.entries(g.tally || {}).sort((a, b) => b[1] - a[1]).map(([id, c]) => `${nm(v, id)} ${c}`).join(', ');
-  const votes = tally ? `<p class="note"><b>Votes:</b> ${tally}.</p>` : '';
+  const votes = tally ? `<p class="note"><b>The votes</b> ${tally}.</p>` : '';
   if (g.accused === null) return stage('teal', `<span class="eyebrow">Reveal</span><div class="big">Tie</div><div class="lines"><p class="line"><b>No one is accused. Every Odd Card escapes.</b></p></div>${votes}`);
   return stage(g.accusedOdd ? 'felt' : 'red', `<span class="eyebrow">Reveal</span><div class="big">${nm(v, g.accused)}</div><p class="mid">${g.accusedOdd ? 'Odd Card' : 'Word Holder'}</p>${votes}`);
 }
@@ -229,7 +229,7 @@ function guessBody(v) {
   else if (mine) inner = `<div class="lines"><p class="line"><b>What is the secret word? You get one guess.</b></p></div>
     <label class="fld"><span>Your guess</span><input data-pin="guess" value="${esc(P.guess || g.guessText || '')}" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     <button class="addbtn" data-pa="guess">${g.guessText ? 'Change Guess' : 'Submit Guess'}</button><p class="note">${g.guessText ? `You guessed <b>${esc(g.guessText)}</b>. The Host confirms it.` : 'The Host confirms it.'}</p>`;
-  else inner = `<div class="lines"><p class="line"><b>${nm(v, g.accused)} is guessing the word.</b></p></div>${g.grid ? `${gridOf(g)}` : ''}<p class="note">${g.guessText ? `Guess: <b>${esc(g.guessText)}</b>. ${isHost(v) ? 'Tap Right or Wrong.' : 'The Host confirms it.'}` : isHost(v) ? 'Waiting for the guess. You can also judge a spoken guess.' : ''}</p>`;
+  else inner = `<div class="lines"><p class="line"><b>${nm(v, g.accused)} is guessing the word.</b></p></div>${g.grid ? `${gridOf(g)}` : ''}<p class="note">${g.guessText ? `Guess: <b>${esc(g.guessText)}</b>. ${isHost(v) ? 'Tap Right or Wrong.' : 'The Host confirms it.'}` : isHost(v) ? 'Waiting for the guess. The Host can also judge a spoken one.' : ''}</p>`;
   return stage('spy', `<span class="eyebrow">Guess</span><div class="big">${mine ? 'You' : nm(v, g.accused)}</div>${inner}`);
 }
 
@@ -249,7 +249,7 @@ function scoreBody(v) {
     <span class="pts"><span class="cnt">${g.scores[p.id]}</span>${r.delta[p.id] ? `<span class="gain">+${r.delta[p.id]}</span>` : ''}</span>
     <span class="track"><span class="fill" style="transform:scaleX(${g.scores[p.id] / top})"></span></span></div>`).join('');
   const tb = g.tiebreak ? `<p class="note"><b>Tiebreak round.</b> ${g.tiebreak.map(id => nm(v, id)).join(' and ')} are tied on top. Everyone still plays.</p>` : '';
-  return stage('felt', `<span class="eyebrow">Scores after round ${g.round}</span><p class="mid">${esc(r.text)}</p><p class="note">First to ${g.target} wins. Odd ${plural(r.odd.length, 'Card', 'Cards')}: <b>${r.odd.map(id => nm(v, id)).join(' and ')}</b>.</p>${tb}<div class="score">${rows}</div>`);
+  return stage('felt', `<span class="eyebrow">Scores after round ${g.round}</span><p class="mid">${esc(r.text)}</p><p class="note">First to ${g.target} wins. The Odd ${plural(r.odd.length, 'Card is', 'Cards are')} <b>${r.odd.map(id => nm(v, id)).join(' and ')}</b>.</p>${tb}<div class="score">${rows}</div>`);
 }
 
 function endedBody() { return stage('spy', `<span class="eyebrow">Room closed</span><h1 class="mid">The Host ended the game</h1><p class="note">Thanks for playing. Tap The Odd Card home to leave.</p>`); }

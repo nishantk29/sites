@@ -127,7 +127,7 @@ test('vote, reveal and guess lines', () => {
   let v = s;
   for (let i = 0; i < 1 + 6 + 12; i++) v = A(v, 'NEXT');
   assert.equal(v.phase, 'vote');
-  assert.match(cueFor(v)[0].text, /point at who you think is the Odd Card/);
+  assert.match(cueFor(v)[0].text, /points at who they think is the Odd Card/);
   const o = odd(v), h = holder(v);
   assert.deepEqual(cueFor(A(v, 'VOTE', { seat: h })).map(l => l.text), [`${v.names[h]} is not an Odd Card.`]);
   const caught = A(v, 'VOTE', { seat: o });
