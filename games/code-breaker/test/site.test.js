@@ -6,7 +6,7 @@ import { ROOT, read, stripComments } from './helpers.js';
 import { FAQ_GROUPS, FAQ_QA, renderFaq } from '../public/js/faq.js';
 import { DIFFICULTIES, DIFFICULTY_ORDER, MAX_HINTS } from '../public/js/engine.js';
 
-const FAMILY_SHA = '419095a4bc01910ef73350ec4b56bda14e85f5d381035b503e0095f5c9c69415';
+const FAMILY_SHA = 'b99e8bd4b2a2a952fc6a1caa72ad2ec1cf61b1466094e572166bb81c5aacf8c7';
 const index = read('public/index.html'), notFound = read('public/404.html'), css = read('public/styles.css'), app = read('public/js/app.js');
 
 test('family.css is the shared copy, byte for byte, and linked first', () => {

@@ -2,5 +2,15 @@
   "name": "sites",
   "private": true,
   "description": "All of Nishant's websites and party games, one repo.",
-  "workspaces": ["games/*", "sites/*", "packages/*"]
+  "workspaces": [
+    "games/*",
+    "sites/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "sync-kit": "node scripts/sync-kit.mjs",
+    "check-kit": "node scripts/sync-kit.mjs --check",
+    "new-game": "node scripts/new-game.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  }
 }

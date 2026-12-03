@@ -1,8 +1,8 @@
 /* ======================================================================================
-   Game Night family tokens: shared by the hub, Mafia Night, Quest Night, The Gilded Chamber and The Odd Card.
+   Game Night family tokens: shared by every game that links this file.
    Link this file FIRST, before the site's own CSS. Then set the four per-site variables on :root:
    --f-accent, --f-display-font, --f-bg, --f-ink. Everything else here is identical on every site.
-   Source of truth: /workspace/code-team/shared/family/family.css (copy it, do not fork it).
+   Source of truth: packages/game-kit/family.css. Run `npm run sync-kit` to copy it into each game. Never edit a copy.
    ====================================================================================== */
 :root{
   /* per-site hooks (override in the site's own CSS) */
