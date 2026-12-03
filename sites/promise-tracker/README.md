@@ -36,6 +36,7 @@ src/review.js                private review queue
 src/overlays.js              approved changes as KV overlays (all politicians), quote check
 src/photos.js                politician photos: Wikimedia Commons candidates, copied into KV on approval
 src/adapters/firecrawl-search.js  optional web search (Firecrawl), off without its key
+src/adapters/parallel-search.js  optional web search (Parallel), off without its key
 src/ingest.js                authenticated POST /ingest (roster + legislation into KV)
 src/roster-data.js           data interface for the roster and legislation layer
 src/adapters/*.js            source adapters
@@ -144,6 +145,8 @@ The job never edits items, statuses or data files. KV writes stay small: at most
 **Photos.** A weekly step looks for a photo on Wikimedia Commons for each politician who has none (the three current politicians all have one). It keeps only CC0, public-domain, CC BY and CC BY-SA files, JPEG or PNG, at least 400 pixels wide, and stores one candidate under `photocand:<id>`. On `/review`, **Use this photo** copies the image into KV (at most 2 MB) and serves it from `/photo/<id>` with its credit and licence. **Skip this photo** ends searching for that politician until the candidate key is deleted by hand.
 
 **Optional web search (Firecrawl).** Mamdani's data has a `firecrawl-search` source. It runs only when the Worker secret `FIRECRAWL_API_KEY` is set. Each result is only a candidate, and the approval headline check still applies. Setup, once, from `sites/promise-tracker` (paste the key when asked; never paste it in chat or commit it): `npx wrangler secret put FIRECRAWL_API_KEY`. Cost: one search a week at 10 results is 2 credits, about 9 credits a month, inside the free plan's 1,000 credits a month. Commons photos cost nothing.
+
+**Optional web search (Parallel).** Mamdani's data also has a `parallel-search` source. It runs only when the Worker secret `PARALLEL_API_KEY` is set. It keeps only results from nyc.gov and legistar.council.nyc.gov, and each one is a candidate that still needs the headline check. Setup, once, from `sites/promise-tracker`: `npx wrangler secret put PARALLEL_API_KEY`. Free tier (Parallel's pricing page): a $5 monthly allowance with a card on file, and up to $80 of credit at signup on the Launch tier. Launch rate limits are variable, described as enough for personal use. Search costs $5 per 1,000 requests in the default mode, or $1 per 1,000 in `fast` mode. This job makes about three calls a month, so the cost is a few cents at most. Use is subject to Parallel's customer terms.
 
 **Dismissing.** Each candidate has a Dismiss button, which sends `POST /review/dismiss` with form field `key` or JSON `{ "key": ... }`. Dismissing only marks the candidate. Use `/review?show=all` to see dismissed ones.
 
