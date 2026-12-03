@@ -7,10 +7,10 @@ Game Night is the home page for a set of party and board-game companion apps tha
 ## Features
 
 - One box per game (Mafia Night, Quest Night, The Gilded Chamber, The Odd Card). Each box has the game's colour, a flat SVG mark, its name, tagline, player count and situations. All boxes are the same size at any given width.
-- A second shelf, **Helper tools**, sits under the games. Brass Wallet is there: a helper for the board game Brass: Birmingham, not a game. Helper tools are not filtered and are not picked by "Pick one for us"; the shelf shows every visible one. See "Helper tools" below.
+- A second shelf, **Helper tools**, sits under the games. Brass Wallet is there: a helper for the board game Brass: Birmingham, not a game. Helper tools are not filtered and are not picked by "Pick a game"; the shelf shows every visible one. See "Helper tools" below.
 - **Filters:** situation (living room, road trip, dinner, big group), how many people (2 to 12+) and play style (one phone, everyone's own phone, secret roles, no setup). They combine. A live count line reads "6 games fit 5 people", and an empty state offers "Clear filters".
 - **Search** matches a game's name or an alternate name, as you type.
-- **Pick one for us** marks and focuses a random visible game.
+- **Pick a game** marks and focuses a random visible game.
 - Every box is a plain link to the game's own site, so the page works without JavaScript: the shelf and footer are pre-rendered into `public/index.html`. Search, filters and the pick button need JavaScript and are hidden without it.
 - Installable PWA: a web app manifest, an install banner (an "Install app" button on Chromium, short how-to steps on iOS) and a service worker that keeps the page usable offline.
 - Respects `prefers-reduced-motion`. Keyboard works throughout: real buttons, real links, visible 3px focus rings.
@@ -19,7 +19,7 @@ Game Night is the home page for a set of party and board-game companion apps tha
 
 ## Helper tools
 
-Each entry in `public/games.js` has a `kind`: `"game"` puts it on the games shelf (and in the filters, the count line and "Pick one for us"), and `"helper"` puts it on the Helper tools shelf under the games. A helper may also set `kicker`, a short line such as "Helper tool for Brass: Birmingham" that shows on its box. Both shelves use the same box template (`box()` in `public/shelf.js`), so a new helper tool needs only one new entry with `kind: "helper"`, then the prerender step (`node scripts/prerender-games.mjs`) and a restamp of `public/sw.js`. Helper tools stay out of the filters, the count and the pick, and hidden entries stay off both shelves.
+Each entry in `public/games.js` has a `kind`: `"game"` puts it on the games shelf (and in the filters, the count line and "Pick a game"), and `"helper"` puts it on the Helper tools shelf under the games. A helper may also set `kicker`, a short line such as "Helper tool for Brass: Birmingham" that shows on its box. Both shelves use the same box template (`box()` in `public/shelf.js`), so a new helper tool needs only one new entry with `kind: "helper"`, then the prerender step (`node scripts/prerender-games.mjs`) and a restamp of `public/sw.js`. Helper tools stay out of the filters, the count and the pick, and hidden entries stay off both shelves.
 
 ## Unlocking hidden games
 
