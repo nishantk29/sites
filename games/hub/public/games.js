@@ -92,5 +92,50 @@ window.GAMES = [
       `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><g fill="#F5C542" opacity=".6" transform="translate(170 150)"><path d="M200 34l8 11-8 11-8-11z"/><path d="M226 92l5 7-5 7-5-7z" opacity=".75"/></g></svg>`,
       `<svg viewBox="0 0 64 64"><rect x="8" y="12" width="28" height="40" rx="5" fill="#FFF7E6" stroke="#E5383B" stroke-width="2.5" transform="rotate(-12 22 32)"/><path fill="#E5383B" d="M20 28l5 6-5 6-5-6z" transform="rotate(-12 22 32)"/><rect x="28" y="10" width="28" height="40" rx="5" fill="#111114" transform="rotate(10 42 30)"/><path fill="#F5C542" d="M42 22c-3 4-7 6-7 9 0 2 1.5 3.5 3.5 3.5 1 0 2-.5 2.7-1.3-.3 1.5-1 3-2.2 4.3h6c-1.2-1.3-1.9-2.8-2.2-4.3.7.8 1.7 1.3 2.7 1.3 2 0 3.5-1.5 3.5-3.5 0-3-4-5-7-9z" transform="rotate(10 42 30)"/></svg>`
     ]
+  },
+  {
+    id: "lastletter", cls: "lastletter", visible: false, bg: "#F5F1EA",
+    name: "Last Letter",
+    href: "https://lastletter.hatethespurs.com",
+    players: "2 to 8 players",
+    tag: "A word chain for the car, said out loud.",
+    about: "Players take turns saying a word out loud, each one starting with the letter the last word ended on. One passenger's phone is the referee: it shows the letter and the timer, and it judges each word. Every player has three lives, and the last player with lives wins.",
+    count: "2–8",
+    art: [
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="70" r="160" fill="#5BD6C0" opacity=".16"/></svg>`,
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path fill="#5BD6C0" d="M236 26h36v150h70v34h-106z"/></svg>`,
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path fill="#000" opacity=".28" d="M200 240L286 150H314L400 240Z"/><path fill="#F5F1EA" opacity=".8" d="M298 158h4l.5 10h-5zM296.5 180h7l1.5 16h-10zM293 206h14l3 20h-20z"/></svg>`,
+      `<svg viewBox="0 0 64 64"><path fill="#0D3B36" d="M18 12h9v28h17v9H18z"/><path fill="#0D3B36" opacity=".5" d="M12 52h40v3H12z"/></svg>`
+    ]
+  },
+  {
+    id: "truths", cls: "truths", visible: false, bg: "#F5F1EA",
+    name: "Two Truths",
+    href: "https://truths.hatethespurs.com",
+    players: "3 to 10 players",
+    tag: "Two truths and a lie, run by one phone.",
+    about: "The phone shows a prompt card, and the storyteller says three statements out loud, one of them a lie. The table asks questions, then guesses which one is the lie. Each right guesser scores a point, and the storyteller scores a point for each wrong guess.",
+    count: "3–10",
+    art: [
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="90" r="160" fill="#9BD67A" opacity=".18"/></svg>`,
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><g opacity=".35" fill="#F0FBE8"><rect x="196" y="34" width="124" height="82" rx="22"/><path d="M212 114l-6 26 34-26z"/></g><g opacity=".7" fill="#F0FBE8"><rect x="246" y="74" width="124" height="82" rx="22"/><path d="M262 154l-6 26 34-26z"/></g><g transform="rotate(-10 345 158)"><rect x="284" y="118" width="110" height="76" rx="22" fill="#9BD67A"/><path d="M300 194l-6 26 34-26z" fill="#9BD67A"/><rect x="302" y="140" width="72" height="8" rx="4" fill="#13290B" opacity=".55"/><rect x="302" y="158" width="48" height="8" rx="4" fill="#13290B" opacity=".55"/></g></svg>`,
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><g fill="#9BD67A" opacity=".75"><path d="M356 18l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/><path d="M382 60l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" opacity=".8"/></g></svg>`,
+      `<svg viewBox="0 0 64 64"><rect x="8" y="12" width="34" height="26" rx="8" fill="#13290B"/><path d="M16 36l-4 9 12-9z" fill="#13290B"/><rect x="24" y="24" width="32" height="26" rx="8" fill="#F0FBE8"/><path d="M34 48l-3 7 10-7z" fill="#F0FBE8"/><rect x="32" y="33" width="16" height="4" rx="2" fill="#13290B"/></svg>`
+    ]
+  },
+  {
+    id: "table", cls: "table", visible: false, bg: "#F5F1EA",
+    name: "Table Questions",
+    href: "https://table.hatethespurs.com",
+    players: "2 to 12 players",
+    tag: "Conversation cards for dinner.",
+    about: "One phone sits in the middle of the table and shows one question at a time. Pick Family or Friends, then a level, or Mix them all. Nobody scores or wins, and Keep saves a question you like to this phone.",
+    count: "2–12",
+    art: [
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="90" r="150" fill="#F59E6C" opacity=".16"/></svg>`,
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><rect x="230" y="60" width="92" height="132" rx="14" fill="#F59E6C" opacity=".45" transform="rotate(-14 276 126)"/><rect x="250" y="50" width="92" height="132" rx="14" fill="#FFE9DA" opacity=".7" transform="rotate(-4 296 116)"/><g transform="rotate(8 316 116)"><rect x="270" y="50" width="92" height="132" rx="14" fill="#FFF4EC"/><path d="M302 100a14 14 0 1 1 22 11c-5 3-8 7-8 13v4" fill="none" stroke="#3B2A4A" stroke-width="8" stroke-linecap="round"/><circle cx="316" cy="144" r="4.5" fill="#3B2A4A"/></g></svg>`,
+      `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><g fill="#F59E6C" opacity=".8"><path d="M338 24l6 12 12 6-12 6-6 12-6-12-12-6 12-6z"/></g></svg>`,
+      `<svg viewBox="0 0 64 64"><rect x="10" y="14" width="30" height="38" rx="5" fill="#3B2A4A" transform="rotate(-10 25 33)"/><rect x="20" y="12" width="30" height="38" rx="5" fill="#FFF4EC" transform="rotate(8 35 31)"/><path d="M29 22a5.5 5.5 0 1 1 7.5 5.1c-1.5.6-2.5 2-2.5 3.6V33" fill="none" stroke="#3B2A4A" stroke-width="3" stroke-linecap="round" transform="rotate(8 35 31)"/><circle cx="35" cy="40" r="2" fill="#3B2A4A" transform="rotate(8 35 31)"/></svg>`
+    ]
   }
 ];

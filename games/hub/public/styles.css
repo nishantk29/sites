@@ -124,6 +124,9 @@ a.card:active .cta{opacity:.7}
 .g-aces .card{--c:#13235B;--ink:#FFFFFF;--b:#E8ECF7;--bedge:#8C97B8;--num:#E8ECF7}
 .g-odd .card{--c:#0E7A4B;--ink:#FFF7E6;--b:#F5C542;--bedge:#B58E1E;--num:#FFF7E6}
 .g-brass .card{--c:#2A2620;--ink:#F3E9D8;--b:#D9A441;--bedge:#8A5A22;--num:#F3E9D8}
+.g-lastletter .card{--c:#0D3B36;--ink:#E9FFFA;--b:#5BD6C0;--bedge:#3BAE9C;--num:#E9FFFA}
+.g-truths .card{--c:#2E4A22;--ink:#F0FBE8;--b:#9BD67A;--bedge:#6FA653;--num:#F0FBE8}
+.g-table .card{--c:#3B2A4A;--ink:#FFE9DA;--b:#F59E6C;--bedge:#C9743E;--num:#FFE9DA}
 
 /* progress rail: slim vertical dots on the right edge, 44px tap targets, dark backing so it reads on every card colour */
 .rail{position:absolute;right:max(6px,env(safe-area-inset-right));top:calc(50% + var(--top)/2);transform:translateY(-50%);z-index:4;display:flex;flex-direction:column}
@@ -150,6 +153,9 @@ a.card:active .cta{opacity:.7}
 .sheet[data-game=aces]{--sc:rgba(19,35,91,.88);--solid:#13235B}
 .sheet[data-game=odd]{--sc:rgba(14,122,75,.88);--solid:#0B6640}
 .sheet[data-game=brass]{--sc:rgba(34,31,26,.9);--solid:#2A2620}
+.sheet[data-game=lastletter]{--sc:rgba(13,59,54,.88);--solid:#0D3B36}
+.sheet[data-game=truths]{--sc:rgba(46,74,34,.88);--solid:#2E4A22}
+.sheet[data-game=table]{--sc:rgba(59,42,74,.88);--solid:#3B2A4A}
 .grab{position:relative;display:block;width:100%;height:34px;padding:0;border:0;background:none;cursor:grab;color:inherit}
 /* 44px tap area for the close handle without moving the sheet: the hit box reaches 10px below the visible bar (polish 2026-10-28) */
 .grab::after{content:"";position:absolute;inset:0 0 -10px}
@@ -164,6 +170,9 @@ a.card:active .cta{opacity:.7}
 .sheet[data-game=aces] .badge{--b:#E8ECF7;--bedge:#8C97B8}
 .sheet[data-game=odd] .badge{--b:#F5C542;--bedge:#B58E1E}
 .sheet[data-game=brass] .badge{--b:#D9A441;--bedge:#8A5A22}
+.sheet[data-game=lastletter] .badge{--b:#5BD6C0;--bedge:#3BAE9C}
+.sheet[data-game=truths] .badge{--b:#9BD67A;--bedge:#6FA653}
+.sheet[data-game=table] .badge{--b:#F59E6C;--bedge:#C9743E}
 .sheet h2{font-family:var(--f-display-font);font-size:var(--f-fs-2xl);font-weight:900;line-height:1.02;letter-spacing:-.025em}
 .sheet-players{margin-top:var(--f-s3);font-size:var(--f-fs-md);font-weight:700;line-height:1.2}
 .sheet-about{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;margin-top:var(--f-s5);font-size:var(--f-fs-md);line-height:1.5;font-weight:500;max-width:60ch}
