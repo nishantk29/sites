@@ -62,7 +62,7 @@ function facts() {
 function problem(f) {
   if (f.total < E.MIN_PLAYERS) return [`Add ${E.MIN_PLAYERS - f.total} more ${plural(E.MIN_PLAYERS - f.total, 'player', 'players')} to start (${E.MIN_PLAYERS} minimum).`, 0, 'Add a name'];
   if (!PR.fits(f.preset, f.total)) return [`${f.preset.name} ${f.total < f.preset.min ? `needs ${f.preset.min}+ players` : `fits up to ${f.preset.max} players`}.`, 1, 'Change preset'];
-  if (f.seating !== 'one' && !f.online) return ['Own phones needs a connection to the room.', 2, 'Pick One phone'];
+  if (f.seating !== 'one' && !f.online) return ['Own phones need a connection to the room.', 2, 'Pick One phone'];
   if (f.seating === 'phones' && f.locals.length) return [`${f.locals[0]} plays on this phone. Own phones needs everyone on their own phone.`, 2, 'Pick Mixed'];
   return null;
 }

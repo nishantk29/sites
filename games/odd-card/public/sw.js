@@ -3,15 +3,16 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'a26adcdbe9';
+const VERSION = 'b8bb39e535';
 const PREFIX = 'odd-card-';
 const CACHE = PREFIX + VERSION;
 
 const SHELL = '/';
 const PRECACHE = [
   '/',
-  '/fonts/LICENSE-rubik.txt',
-  '/fonts/rubik-var.woff2',
+  '/family.css',
+  '/fonts/LICENSE-geist.txt',
+  '/fonts/geist-var.woff2',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',
   '/icons/favicon.svg',

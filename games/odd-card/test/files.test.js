@@ -137,9 +137,13 @@ test('animations toggle lives in Settings, not the Host menu', () => {
   assert.match(appSrc.slice(appSrc.indexOf('function settingsSheet')), /sw\('anim'/);
 });
 
-test('home has Rules & FAQ card and a 4-step How to Play list', () => {
-  const home = appSrc.slice(appSrc.indexOf('function homeHTML'), appSrc.indexOf('function setupHTML'));
-  assert.match(home, /class="rulescard" data-act="faq"/);
+test('home has Host, Join, Rules & FAQ and Settings as kit buttons, and a 4-step How to Play list', () => {
+  const home = appSrc.slice(appSrc.indexOf('function homeHTML'), appSrc.indexOf('function dealBody'));
+  assert.match(appSrc, /const action = \(act, label, cap, look = 'secondary'\) => `<div class="action"><button class="f-btn f-btn--\$\{look\}" data-act="\$\{act\}">\$\{label\}<\/button>/);
+  assert.match(home, /action\('play', 'Host a game', [^)]*, 'primary'\)/);
+  assert.match(home, /action\('phones', 'Join a game'/);
+  assert.match(home, /action\('faq', 'Rules &amp; FAQ'/);
+  assert.match(home, /action\('settings', 'Settings'/);
   assert.equal((home.match(/<li><b>/g) || []).length, 4);
 });
 

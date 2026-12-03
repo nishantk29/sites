@@ -52,7 +52,7 @@ export function cueFor(state) {
       const seat = clueSeat(r, state.names.length, r.turn);
       return [say(`${nm(seat)}, your clue.`)];
     }
-    case 'vote': return [say('On three, everyone point at who you think is the Odd Card. One, two, three.')];
+    case 'vote': return [say('On three, everyone points at who they think is the Odd Card. One, two, three.')];
     case 'reveal':
       if (r.accused === null) return [say('Tie. No one is accused. Every Odd Card escapes.')];
       return [say(r.spies.includes(r.accused) ? `${nm(r.accused)} is an Odd Card.` : `${nm(r.accused)} is not an Odd Card.`)];

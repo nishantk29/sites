@@ -7,11 +7,11 @@ export const DIFFICULTY = ['Beginner', 'Classic', 'Veteran'];
 
 export const PRESETS = [
   { id: 'opening-hand', name: 'Opening Hand', vibe: 'The standard game. First to 6 points.', min: 4, max: 12, difficulty: 'Beginner', settings: { mode: 'classic', target: 6 } },
-  { id: 'quick-hand', name: 'Quick Hand', vibe: 'Over in a few rounds. First to 4.', min: 4, max: 12, difficulty: 'Beginner', settings: { mode: 'classic', target: 4 } },
+  { id: 'quick-hand', name: 'Quick Hand', vibe: 'A quick game. First to 4.', min: 4, max: 12, difficulty: 'Beginner', settings: { mode: 'classic', target: 4 } },
   { id: 'the-grid', name: 'The Grid', vibe: 'The Odd Card guesses from 16 words on screen.', min: 4, max: 12, difficulty: 'Classic', settings: { mode: 'grid', target: 6 } },
   { id: 'long-game', name: 'Long Game', vibe: 'A full evening. First to 10.', min: 4, max: 12, difficulty: 'Classic', settings: { mode: 'classic', target: 10 } },
-  { id: 'crowded-table', name: 'Crowded Table', vibe: 'Two Odd Cards hide in a big group.', min: 8, max: 12, difficulty: 'Classic', settings: { mode: 'classic', target: 8 } },
-  { id: 'full-grid', name: 'Full Grid', vibe: 'Grid mode, long race. First to 10.', min: 4, max: 12, difficulty: 'Veteran', settings: { mode: 'grid', target: 10 } },
+  { id: 'crowded-table', name: 'Crowded Table', vibe: 'Two Odd Cards, for a big group.', min: 8, max: 12, difficulty: 'Classic', settings: { mode: 'classic', target: 8 } },
+  { id: 'full-grid', name: 'Full Grid', vibe: 'Grid mode, a long game. First to 10.', min: 4, max: 12, difficulty: 'Veteran', settings: { mode: 'grid', target: 10 } },
 ];
 
 export const fits = (p, n) => n >= p.min && n <= p.max;
