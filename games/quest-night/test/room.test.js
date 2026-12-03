@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { newRoom, reduce, viewForPlayer } from '../public/js/room.js';
-import { ROLES, QUEST_SIZES } from '../public/js/rules.js';
+import { ROLES, QUEST_SIZES, MAX_PLAYERS } from '../public/js/rules.js';
 
 const seeded = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 
@@ -233,4 +233,16 @@ test('pick with on:true still respects the quest size', () => {
   for (const p of ids.slice(0, size)) must(act(room, L, { type: 'pick', id: p, on: true }));
   assert.ok(act(room, L, { type: 'pick', id: ids.at(-1), on: true }).error, 'a full party refuses another on:true');
   assert.equal(room.game.team.length, size);
+});
+
+test('play again: the table never seats more than MAX_PLAYERS; the rest keep watching', () => {
+  // Found by the 2026-12-03 audit: every watcher became a seat, so the next Start failed on the player cap.
+  const room = newRoom('ABCDEF', 'hk');
+  const ids = Array.from({ length: 5 }, (_, i) => reduce(room, {}, { type: 'join', name: 'P' + i, hostKey: i ? undefined : 'hk' }).data.playerId);
+  assert.ok(reduce(room, { playerId: ids[0] }, { type: 'start' }).ok);
+  for (let i = 0; i < 9; i++) reduce(room, {}, { type: 'join', name: 'Late' + i });
+  room.phase = 'over';
+  assert.ok(reduce(room, { playerId: ids[0] }, { type: 'again' }).ok);
+  assert.equal(room.players.filter((p) => !p.watch).length, MAX_PLAYERS);
+  assert.equal(room.players.filter((p) => p.watch).length, room.players.length - MAX_PLAYERS);
 });
