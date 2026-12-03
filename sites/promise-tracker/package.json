@@ -12,7 +12,11 @@
     "build:roster": "node scripts/roster/build-roster.mjs",
     "build:legislation": "node scripts/congress/build-legislation.mjs",
     "ingest:post": "node scripts/ingest/post-ingest.mjs",
-    "check:cpu": "node scripts/check-cpu.mjs"
+    "check:cpu": "node scripts/check-cpu.mjs",
+    "test:quick": "npm run build && vitest run",
+    "test:e2e": "node e2e/run.mjs",
+    "check": "node scripts/guard.mjs",
+    "fuzz": "npm run build && vitest run --sequence.shuffle"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

@@ -1,0 +1,11 @@
+{
+  "public": false,
+  "data": [
+    "public/data",
+    "src/generated",
+    "data"
+  ],
+  "gitignore": [
+    ".extract-work/"
+  ]
+}

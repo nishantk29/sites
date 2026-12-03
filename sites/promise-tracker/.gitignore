@@ -23,3 +23,6 @@ public/data/
 src/generated/roster-people.js
 src/generated/roster-seats.js
 src/generated/nyc-zcta-cd.json
+
+# Local extraction work folder (never commit).
+.extract-work/
