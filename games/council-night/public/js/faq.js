@@ -42,14 +42,14 @@ export const FAQ = [
     ['Which house rules are there?', 'All are off unless the host turns them on: <b>Rebalanced Tables</b> (community variant for 6, 7 and 9 players), <b>Exile Instead of Execution</b>, <b>Anonymous Votes</b>, <b>No-Claims Mode</b>, <b>Host Sits Out</b>, a <b>Phase Timer</b>, a <b>Vote Reveal Delay</b>, and the <b>First Speaker</b> (random, or the host).'],
     ['What does “Rebalanced Tables” change?', 'At 6 players the game starts with one Decree on the board (it gives no power). At 7 players one Decree is left out of the policy pile; at 9 players two are. Other sizes are unchanged.'],
     ['Does the phase timer do anything at zero?', 'No. It beeps, vibrates and turns red. The host decides what to do: nudge, skip, or let them finish.'],
-    ['Anonymous votes?', 'Only the count of Ayes and Nays is shown, never who voted which way, during the game or after.'],
+    ['Are votes anonymous?', 'Only the count of Ayes and Nays is shown, never who voted which way, during the game or after.'],
   ]],
-  ['Phones Mode', [
+  ['Play modes', [
     ['What are the three play modes?', '<b>Phones mode</b>: roles, votes and policies all in the app (online play works too). <b>Hybrid</b>: choose for each piece (roles, votes, policy tiles) whether the table handles it out loud or the app does. <b>Host-only mode</b>: the table handles everything and the host’s phone is the board and the tracker.'],
     ['How do I look at my role without others seeing?', 'Press and hold your card to look, then let go to hide it again. A quick tap shows it for 5 seconds. Your role, your policies and any Inquiry result stay blurred until you reveal them, and every role looks the same while hidden.'],
     ['Does the Host see secrets in Hybrid or Host-only mode?', 'No. The host only enters what the whole table sees: who was nominated, who voted Aye, which policy was turned face up, and the answer to “are you the Boss?”. Seats without phones are allowed only when every piece is handled at the table. The one exception is <b>Host Sits Out</b> with roles dealt in the app: then the host sees the whole deal, as that house rule says.'],
   ]],
-  ['Playing Offline', [
+  ['Playing offline', [
     ['Can I play without internet?', '<ol><li>Open The Gilded Chamber once while you’re online, or install it: on iPhone tap Share, then Add to Home Screen; on Android tap Install app.</li><li>After that it opens without internet.</li><li>Playing a game needs internet for now, because every mode connects through the room. Offline, you can still open the app and read the rules and FAQ.</li></ol><p>On iPhone, the Home Screen app and Safari keep separate copies, so open the one you’ll use while you’re online.</p><span hidden>offline wifi wi-fi install</span>'],
   ]],
   ['Host tools and Table Tools', [
@@ -63,8 +63,8 @@ export const FAQ = [
   ]],
   ['Joining and reconnecting', [
     ['How do people join?', 'Share the 6-letter code or the invite link. Anyone who joins after the deal watches, unless the host opens a seat for them.'],
-    ['My phone locked or the page closed.', 'Open the same link again on the same phone and you’re back in your seat with your role. Rooms last 12 hours.'],
-    ['Someone has to leave mid-game.', 'The host taps “Replace” next to their name. The next person who joins takes over the same seat and secret role.'],
+    ['What if my phone locks or the page closes?', 'Open the same link again on the same phone and you’re back in your seat with your role. Rooms last 12 hours.'],
+    ['What if someone has to leave mid-game?', 'The host taps “Replace” next to their name. The next person who joins takes over the same seat and secret role.'],
   ]],
   ['Chat and privacy', [
     ['Is there a team chat for the Syndicate?', 'No. The only chat is the public table chat, so everyone plays on the same footing. Post a <b>claim</b> (“I got two Decrees”) to put it in the claims log.'],

@@ -116,7 +116,7 @@ function render() {
     $app.addEventListener('animationend', () => $app.classList.remove('screen-in'), { once: true });
   }
 }
-const TITLES = { home: 'The Gilded Chamber', rules: 'How to play | The Gilded Chamber', faq: 'Rules & FAQ | The Gilded Chamber', screen: 'Table Screen | The Gilded Chamber' };
+const TITLES = { home: 'The Gilded Chamber', rules: 'How to play | The Gilded Chamber', faq: 'Rules and FAQ | The Gilded Chamber', screen: 'Table Screen | The Gilded Chamber' };
 function paint() {
   document.title = S.ended ? 'Game ended | The Gilded Chamber' : S.mode === 'play' && S.code ? `Chamber ${S.code} | The Gilded Chamber` : TITLES[S.mode] || 'The Gilded Chamber';
   const y = window.scrollY;
@@ -180,7 +180,7 @@ function screen() {
   if (S.fatal) return errorScreen(S.fatal);
   if (S.mode === 'home') return home();
   if (S.mode === 'rules') return rulesPage() + siteFooter();
-  if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Rules & FAQ') + siteFooter();
+  if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Rules and FAQ') + siteFooter();
   const banner = !S.conn ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status">${ui('wifi-off')} Reconnecting… Your seat and role are kept.${S.connLong ? errorButtons() : ''}</div>` : '';
   const v = S.view;
   if (!v) {
@@ -199,18 +199,10 @@ const dimBtn = (label = '') => `<button type="button" class="icon-btn dim-btn${l
 
 const HUB = 'https://gamenight.hatethespurs.com/';
 const hubLink = `<a class="hub-link" href="${HUB}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>All games</a>`;
-const MORE_GAMES = [
-  { cls: 'more-mafia', name: 'Mafia Night', href: 'https://mafia.hatethespurs.com', blurb: 'Secret roles for Mafia and Werewolf, dealt to every phone.',
-    logo: '<svg viewBox="0 0 48 48"><path d="M8 20c4-8 11-10 16-6 5-4 12-2 16 6-3 12-9 19-16 19S11 32 8 20z" fill="currentColor"/><ellipse cx="17" cy="22" rx="4.4" ry="2.6" fill="#1B1410"/><ellipse cx="31" cy="22" rx="4.4" ry="2.6" fill="#1B1410"/></svg>' },
-  { cls: 'more-quest', name: 'Quest Night', href: 'https://avalon.hatethespurs.com', blurb: 'Send parties on quests. Find who sabotaged them.',
-    logo: '<svg viewBox="0 0 48 48"><path d="M8 38l4-20 8 8 4-12 4 12 8-8 4 20z" fill="currentColor"/><rect x="8" y="39" width="32" height="4" rx="1.5" fill="currentColor"/></svg>' },
-];
-const HUB_LOGO = '<svg viewBox="0 0 48 48"><rect x="7" y="7" width="15" height="15" rx="4" fill="currentColor"/><rect x="26" y="7" width="15" height="15" rx="4" fill="currentColor"/><rect x="7" y="26" width="15" height="15" rx="4" fill="currentColor"/><rect x="26" y="26" width="15" height="15" rx="4" fill="currentColor" opacity=".5"/></svg>';
 
-// One footer for every page: the game links, the low-light switch, then the licences tucked behind "Credits".
+// One footer for every page: the low-light switch, then the licences behind a Credits link. The game list lives on the hub.
 function siteFooter() {
-  return `<footer class="site-foot"><nav aria-label="Game Night games"><a href="${HUB}">All games</a><a href="https://mafia.hatethespurs.com">Mafia Night</a><a href="https://gilded.hatethespurs.com" aria-current="page">The Gilded Chamber</a><a href="https://avalon.hatethespurs.com">Quest Night</a><a href="https://brass.hatethespurs.com">Brass Wallet</a><a href="https://oddcard.hatethespurs.com">The Odd Card</a></nav>
-    <div class="foot-row">${dimBtn('Low Light')}<details class="credits-box"><summary>Credits</summary><p>Torch, chain, mask, dagger and every board icon drawn for The Gilded Chamber. Interface icons from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). Fonts Rubik and Big Shoulders Display (SIL OFL 1.1).</p></details></div></footer>`;
+  return `<footer class="site-foot"><div class="foot-row">${dimBtn("Low light")}<details class="credits-box"><summary>Credits</summary><p>Every board icon in this game was drawn for it. Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></div></footer>`;
 }
 function home() {
   const mine = Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}.player.`)).map((k) => k.slice(KEY.length + 8));
@@ -218,8 +210,8 @@ function home() {
     <nav class="home-nav" aria-label="Game Night">${hubLink}</nav>
     <header class="home-head"><div class="home-brand"><span class="logo-mark" aria-hidden="true">${art('sun')}</span>
       <div><p class="home-meta">5–10 players, one phone each</p><h1 class="wordmark">The Gilded Chamber</h1></div></div></header>
-    <section class="home-hero"><p class="lede">The Loyalists hold the majority, but the Syndicate sits among them, and one of them is the Boss.</p>
-      <p class="lede-sub">Elect governments, pass policies, and unmask the Boss before they take power.</p>
+    <section class="home-hero"><p class="lede">Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss.</p>
+      <p class="lede-sub">Vote in governments and pass policies. Find the Boss before they take over.</p>
       <div class="pile" role="img" aria-label="The policy pile holds 6 Reforms and 11 Decrees"><span class="pile-r"><b>6</b>Reforms</span><span class="pile-d"><b>11</b>Decrees</span></div>
     </section>
     <div class="home-paths">
@@ -231,7 +223,7 @@ function home() {
       <section class="path c-blue"><h2 class="path-title">Join</h2>
         <div class="join-row"><label class="field"><span>Room code</span><input class="code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="ABCDEF" value="${esc(S.ui.draft.joinCode || '')}"></label>
         <button type="button" class="btn ghost" data-a="goJoin">Join a game</button></div></section>
-      <a class="side" href="#/faq"><span><b>Rules &amp; FAQ</b><small>Roles, powers, house rules and edge cases.</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="side" href="#/faq"><span><b>Rules and FAQ</b><small>How each role works, plus the edge cases.</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></a>
       <h2 class="path-title how-title">How to play</h2>
       <ol class="how" aria-label="How to play, 4 steps">${[
         '<h3>Roles</h3><p>Everyone gets a secret role. Most are Loyalists; the rest are the Syndicate, and one of them is the Boss.</p>',
@@ -239,9 +231,6 @@ function home() {
         '<h3>Pass</h3><p>The Speaker passes two policies to the Chancellor, who enacts one. Some Decrees give a power.</p>',
         '<h3>Win</h3><p>Loyalists win with five Reforms or by executing the Boss. The Syndicate win with six Decrees, or by electing the Boss after three Decrees.</p>'].map((x) => `<li>${x}</li>`).join('')}</ol>
     </div>
-    <section class="more-games" aria-labelledby="more-h"><h2 class="block-title" id="more-h">More from Game Night</h2>
-      <div class="more-grid">${MORE_GAMES.map((g) => `<a class="more-card ${g.cls}" data-card href="${g.href}"><span class="more-logo" aria-hidden="true">${g.logo}</span><span class="more-text"><b>${g.name}</b><small>${g.blurb}</small></span></a>`).join('')}
-        <a class="more-card more-hub" data-card href="${HUB}"><span class="more-logo" aria-hidden="true">${HUB_LOGO}</span><span class="more-text"><b>Game Library</b><small>Every game in one place.</small></span></a></div></section>
     ${siteFooter()}
   </main>`;
 }
@@ -341,10 +330,10 @@ function board(v) {
   return `<section class="boards" aria-label="The board">
     <div class="board a-reform"><h2 class="board-h">${art('torch')} Reforms <b data-roll="reform">${g.reform}/${REFORM_TO_WIN}</b></h2><div class="slots five">${rs}</div></div>
     <div class="board a-cabal"><h2 class="board-h">${art('chain')} Decrees <b data-roll="decree">${g.decree}/${DECREE_TO_WIN}</b></h2><div class="slots six">${ds}</div>
-      <p class="board-note">${g.decree >= PRETENDER_DANGER ? 'Three Decrees: electing the Boss as Chancellor wins for the Syndicate.' : 'From the third Decree, the Boss must not be elected Chancellor.'}${g.vetoOn ? ' Veto is unlocked.' : ''}</p></div>
-    <div class="board-foot"><div class="stat"><span class="lbl" title="Unrest">${art('unrest')} Unrest</span><b class="num" data-roll="tracker">${g.tracker}/${TRACKER_MAX}</b><span class="rejects">${pips}</span></div>
-      <div class="stat"><span class="lbl">Draw Pile</span><b class="num" data-roll="pile">${g.pile}</b></div>
-      <div class="stat"><span class="lbl">Discards</span><b class="num" data-roll="discards">${g.discards}</b></div></div>
+      <p class="board-note">${g.decree >= PRETENDER_DANGER ? 'With three Decrees on the board, electing the Boss as Chancellor wins for the Syndicate.' : 'From the third Decree, the Boss must not be elected Chancellor.'}${g.vetoOn ? ' Veto is unlocked.' : ''}</p></div>
+    <ul class="board-foot board-counts" aria-label="Board counts"><li><span class="lbl" title="Unrest">${art('unrest')} Unrest</span> <b class="num" data-roll="tracker">${g.tracker}/${TRACKER_MAX}</b> <span class="rejects">${pips}</span></li>
+      <li><span class="lbl">Draw pile</span> <b class="num" data-roll="pile">${g.pile}</b></li>
+      <li><span class="lbl">Discards</span> <b class="num" data-roll="discards">${g.discards}</b></li></ul>
     ${g.reshuffleNow && !g.cardsApp ? `<p class="note is-warn">${ui('shuffle')} Fewer than three policies left: shuffle the discards into the draw pile.</p>` : ''}
   </section>`;
 }
@@ -645,7 +634,7 @@ function hostPane(v) {
 function tableScreen(v) {
   const g = v.game;
   const head = `<header class="appbar"><span class="appbar-mark">${art('sun')}</span><div class="appbar-title">The Gilded Chamber <span class="code">${esc(v.code)}</span></div>${T.timerChip(v)}${dimBtn()}<span class="phase-badge">${ui(PHASE[v.phase]?.[1] || 'game')}${PHASE[v.phase]?.[0] || ''}</span></header>`;
-  if (!g) return `${head}<main class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><div class="qr-tap is-static">${qrSvg(`${location.origin}/#/play/${v.code}`, `QR code to join room ${v.code}`)}</div><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(' · ') || 'Nobody yet.'}</p></main>`;
+  if (!g) return `${head}<main class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><div class="qr-tap is-static">${qrSvg(`${location.origin}/#/play/${v.code}`, `QR code to join room ${v.code}`)}</div><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(' · ') || 'No one has joined yet.'}</p></main>`;
   const lines = phaseScript(v).slice(0, 2);
   return `${head}<div class="layout is-screen"><main class="col col-main wrap game">${board(v)}${roundTable({ ...v, me: null })}${v.phase === 'over' ? over(v) : `<section class="stage"><p class="say">${esc(lines.join(' '))}</p><div class="btn-row"><button type="button" class="btn ghost" data-a="roles">Roles in this game</button></div></section>`}${lastReveals(v)}</main>
     <aside class="col col-log">${T.logPane(v, chronicle(v))}</aside><aside class="col col-side">${T.chatPane(v, true)}</aside></div>`;
