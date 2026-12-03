@@ -182,18 +182,11 @@ function screen() {
 }
 
 const HUB = 'https://gamenight.hatethespurs.com/';
-const MORE_GAMES = [
-  { cls: 'more-mafia', name: 'Mafia Night', href: 'https://mafia.hatethespurs.com', blurb: 'Secret roles for Mafia and Werewolf, dealt to every phone.',
-    logo: '<svg viewBox="0 0 48 48"><path d="M8 20c4-8 11-10 16-6 5-4 12-2 16 6-3 12-9 19-16 19S11 32 8 20z" fill="currentColor"/><ellipse cx="17" cy="22" rx="4.4" ry="2.6" fill="#1B1410"/><ellipse cx="31" cy="22" rx="4.4" ry="2.6" fill="#1B1410"/></svg>' },
-  { cls: 'more-gilded', name: 'The Gilded Chamber', href: 'https://gilded.hatethespurs.com', blurb: 'Elect a Chancellor. Pass laws. Find the traitor.',
-    logo: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8" fill="currentColor"/><g stroke="currentColor" stroke-width="3" stroke-linecap="round">' + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<path d="M${(24 + 13 * Math.cos(a)).toFixed(1)} ${(24 + 13 * Math.sin(a)).toFixed(1)}L${(24 + 20 * Math.cos(a)).toFixed(1)} ${(24 + 20 * Math.sin(a)).toFixed(1)}"/>`; }).join('') + '</g></svg>' },
-];
-const HUB_LOGO = '<svg viewBox="0 0 48 48"><rect x="7" y="7" width="15" height="15" rx="4" fill="currentColor"/><rect x="26" y="7" width="15" height="15" rx="4" fill="currentColor"/><rect x="7" y="26" width="15" height="15" rx="4" fill="currentColor"/><rect x="26" y="26" width="15" height="15" rx="4" fill="currentColor" opacity=".5"/></svg>';
 
 // One footer for every page: the game links, then the licences tucked behind "Credits".
 function siteFooter() {
-  return `<footer class="site-foot"><nav aria-label="Game Night games"><a href="${HUB}">All games</a><a href="https://mafia.hatethespurs.com">Mafia Night</a><a href="https://gilded.hatethespurs.com">The Gilded Chamber</a><a href="https://brass.hatethespurs.com">Brass Wallet</a><a href="https://oddcard.hatethespurs.com">The Odd Card</a><a href="https://avalon.hatethespurs.com" aria-current="page">Quest Night</a></nav>
-    <details class="credits-box"><summary>Credits</summary><p>Crown, chalice, lantern and crest icons drawn for Quest Night. Role icons from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> by Lorc, Delapouite and contributors (CC BY 3.0). Interface icons from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). Fonts Rubik and Cinzel (SIL OFL 1.1).</p></details></footer>`;
+  return `<footer class="site-foot">
+    <details class="credits-box"><summary>Credits</summary><p>We drew the crown, chalice, lantern and crest icons. Role icons are from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, by Lorc, Delapouite and others (CC BY 3.0). Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></footer>`;
 }
 const CHEV_L = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -207,31 +200,29 @@ function home() {
     <div class="home-hero">
       <div class="home-brand"><span class="logo-mark" aria-hidden="true">${art('crown')}</span>
         <h1 class="wordmark"><span>Quest</span> <span>Night</span></h1><svg class="tower" viewBox="0 0 56 84" aria-hidden="true" focusable="false"><path d="M13 84V34h-3v-8h5v-4h4v4h4v-4h4v4h4v-4h4v4h4v8h-3v50z" fill="#1D1D68"/><path d="M19 84V58a6 6 0 0 1 12 0v26z" fill="#0B0B3A"/><rect x="21.5" y="38" width="4" height="9" rx="2" fill="#F6D98A"/><rect x="24.8" y="2" width="2.2" height="22" rx="1" fill="#B7A66C"/><path class="pennant" d="M27 3c8 3 13-3 22 1.5L44.5 11 49 18c-9-4-14 2-22-1z" fill="#E0AE52"/></svg></div>
-      <p class="lede">Pick a party for each quest, vote it through, and find out who sabotaged it. For 5–10 players. Play on phones, with real cards, or both.</p>
+      <p class="lede">A hidden-loyalty party game, played on phones.</p>
+      <p class="home-count">5 to 10 players</p>
       <div class="home-art" aria-hidden="true">${seals}</div>
     </div>
     <div class="home-paths">
-      <section class="path"><h2 class="path-title">Host a table</h2>
-        <p class="muted">You’re the Host. Play too, or sit out. Everyone else joins with a 6-letter room code.</p>
+      <section class="path"><h2 class="path-title">Host</h2>
+        <p class="muted">You’re the Host. You can play or sit out. Everyone else joins with a 6-letter room code.</p>
         <label class="field"><span>Your name</span><input data-i="hostName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.hostName || store.get(`${KEY}.name`) || '')}"></label>
-        <button type="button" class="btn big" data-a="host">Host a game</button>
+        <button type="button" class="btn big" data-a="host">Host</button>
         ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Back to table <b class="code">${esc(c)}</b></a><button type="button" class="resume-x" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget table ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}</section>
-      <section class="path"><h2 class="path-title">Join a table</h2>
+      <section class="path"><h2 class="path-title">Join</h2>
         <div class="join-row"><label class="field"><span>Room code</span><input class="code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></label>
-        <button type="button" class="btn" data-a="goJoin">Join a game</button></div></section>
-      <a class="side-card" href="#/faq"><span><b>Rules &amp; FAQ</b><small>Roles, table sizes, and what to do when it gets weird.</small></span>${CHEV}</a>
+        <button type="button" class="btn" data-a="goJoin">Join</button></div></section>
+      <a class="side-card" href="#/faq"><span><b>Rules and FAQ</b><small>What each role does, and what to do when things go strange.</small></span>${CHEV}</a>
       <section class="how-sec"><h2 class="block-title">How to play</h2>
         <ol class="how">
-          <li><h3>Join</h3><p>Everyone joins with the 6-letter code. Each player gets a secret card: Loyal Servant or Minion of Mordred.</p></li>
+          <li><h3>Join</h3><p>Everyone joins with the 6-letter code. Each player gets a secret card, either Loyal Servant or Minion of Mordred.</p></li>
           <li><h3>Choose</h3><p>The leader (the crown) picks a party. Everyone votes, and a strict majority sends it out.</p></li>
           <li><h3>Quest</h3><p>Party members play Success or Sabotage face down. One Sabotage fails the quest, or two on quest 4 with 7+ players.</p></li>
-          <li><h3>Win</h3><p>Three successful quests win for the Loyal Servants, unless the Assassin names Merlin. Three failed quests, or five rejected parties in a row, win for the Minions.</p></li>
+          <li><h3>Win</h3><p>Three successful quests win for the Loyal Servants, unless the Assassin names Merlin. Three failed quests win for the Minions, and so do five rejected parties in a row.</p></li>
         </ol></section>
       <p class="home-faq"><a class="link tiny" href="/print.html" target="_blank" rel="noopener">Print the card sheet</a></p>
     </div>
-    <section class="more-games" aria-labelledby="more-h"><h2 class="block-title" id="more-h">More from Game Night</h2>
-      <div class="more-grid">${MORE_GAMES.map((g) => `<a class="more-card ${g.cls}" data-card href="${g.href}"><span class="more-logo" aria-hidden="true">${g.logo}</span><span class="more-text"><b>${g.name}</b><small>${g.blurb}</small></span></a>`).join('')}
-        <a class="more-card more-hub" data-card href="${HUB}"><span class="more-logo" aria-hidden="true">${HUB_LOGO}</span><span class="more-text"><b>Game Library</b><small>Every game in one place.</small></span></a></div></section>
     ${siteFooter()}
   </main>`;
 }
@@ -243,9 +234,9 @@ function rulesPage() {
     <p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/faq">Rules &amp; FAQ</a></p>
     <section class="stage"><h1 class="phase-title">How to play</h1>
       <p>Everyone gets a secret card. Most of you are <b class="t-good">the Loyal Servants</b>. A few are <b class="t-evil">the Minions of Mordred</b>, and they know each other.</p>
-      <p>Each round a <b>leader</b> (the crown) picks a party for the quest. Everyone votes to approve or reject it, and the votes are shown together. A strict majority sends the party out; otherwise the crown passes left. <b>Five rejected parties in a row and the Minions of Mordred win.</b></p>
+      <p>Each round a <b>leader</b> (the crown) picks a party for the quest. Everyone votes to approve or reject it, and every vote is shown. A strict majority sends the party out. Otherwise the crown passes left. <b>Five rejected parties in a row and the Minions of Mordred win.</b></p>
       <p>On a quest each member plays a card face down: Loyal must play <b>Success</b>, Evil may play <b>Sabotage</b>. One sabotage breaks the quest, except quest 4 at 7+ players, which needs two (marked *).</p>
-      <p>Three successful quests and the Loyal Servants of Arthur win, unless Merlin is in play: then the Assassin gets one last strike, and naming Merlin steals the game.</p>
+      <p>Three successful quests win for the Loyal Servants of Arthur. If Merlin is in play, the Assassin gets one last guess, and naming Merlin wins it for Evil.</p>
       <p><b>The Lantern</b> (optional): after quests 2, 3 and 4 its holder secretly learns one player’s side, and the Lantern passes to them. Nobody who has held it can be looked at.</p>
     </section>
     <section class="stage"><h2 class="block-title">Table sizes</h2>
@@ -309,13 +300,13 @@ function gameMain(v) {
 
 // ---------------------------------------------------------------- lobby (the setup part of the Host dashboard)
 const MODES = [['phone', 'Phones Mode', 'Every player uses their own phone. Your role and cards stay hidden until you hold to reveal. Works online too.'],
-  ['hybrid', 'Hybrid', 'Mix real cards and phones. Choose each piece below.'],
+  ['hybrid', 'Hybrid', 'Use real cards for some parts and phones for the rest. Choose each piece below.'],
   ['physical', 'Host-Only Mode', 'Real cards on the table. This phone is the board and tracker.']];
 const PIECE_TEXT = { roles: ['Secret Cards', 'role'], votes: ['Approve / Reject Votes', 'vote'], cards: ['Success / Sabotage Cards', 'quest card'] };
 const HOUSE = [
-  ['lantern', 'The Lantern', 'Official optional rule. After quests 2, 3, and 4, the holder learns one player’s side. Best at 7+.'],
+  ['lantern', 'The Lantern', 'An optional rule. After quests 2, 3 and 4, the holder learns one player’s side. Best at 7 or more.'],
   ['anonVotes', 'Anonymous Votes', 'Show only the count of approves and rejects, not who voted how.'],
-  ['noClaims', 'No-Claims Mode', 'Turns off posting claims in the chat. Claims are made out loud.'],
+  ['noClaims', 'No-Claims Mode', 'No claims in the chat. Claims are made out loud.'],
   ['sitOut', 'Host sits out', 'The Host doesn’t get a card and sees the whole deal on their own phone.'],
 ];
 function lobbyPlain(v) {
@@ -393,7 +384,7 @@ function advancedBlock(v, n) {
   const house = HOUSE.map(([k, t, d]) => `<label class="toggle ${v.house[k] ? 'is-on' : ''}"><input type="checkbox" data-a="houseSet" data-k="${k}" ${v.house[k] ? 'checked' : ''}><span><b>${t}</b><span class="muted">${d}</span></span></label>`).join('');
   const sel = (k, o) => `<select data-a="houseSel" data-k="${k}">${o.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const guide = m.roles === 'physical' && n >= 5 && !list.error ? cardGuideBlock(n, v.settings, v.house) : '';
-  return `<h3 class="cs-adv-h">House rules</h3><p class="muted">All off unless you turn them on. Otherwise the rules are the classic game. These are pinned for this room when you deal.</p>
+  return `<h3 class="cs-adv-h">House rules</h3><p class="muted">All off unless you turn them on. Otherwise the rules are the classic game. They lock in for this room when you deal.</p>
     <div class="settings">${house}
     <label class="toggle"><span><b>Phase Timer</b><span class="muted">A countdown starts each phase. Nothing happens at zero. The Host decides.</span></span>${sel('turnTimer', [[0, 'Off'], [60, '1 min'], [90, '1:30'], [120, '2 min'], [180, '3 min'], [300, '5 min']])}</label>
     <label class="toggle"><span><b>Vote Reveal Delay</b><span class="muted">A short drumroll before votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 s'], [5, '5 s']])}</label>
@@ -508,7 +499,7 @@ function steppersHtml(n, settings, host) {
 
 function balanceTips(n, s) {
   const tips = [];
-  if (!s.merlin) tips.push('Without Merlin the Loyal Servants have no information: Evil usually does well.');
+  if (!s.merlin) tips.push('Without Merlin, the Loyal Servants have no information, and Evil usually does well.');
   if (s.percival && !s.morgana) tips.push('Percival without Morgana finds Merlin for sure, which helps the Loyal Servants a lot.');
   if (s.morgana && !s.percival) tips.push('Morgana only matters if Percival is in play.');
   if (n <= 6 && (s.mordred || s.oberon)) tips.push('Mordred and Oberon are strong at small tables.');
@@ -520,7 +511,7 @@ function cardGuideBlock(n, settings, house) {
   const rc = roleCards(n, settings);
   if (rc.error) return '';
   return `<section class="stage"><h2 class="block-title">Card Setup for ${n}</h2>
-    <p class="muted">Shuffle these ${n} cards and deal one face down to each player. Red is Loyal, black is Evil.</p>
+    <p class="muted">Shuffle these ${n} cards and deal one face down to each player. Red means Loyal and black means Evil.</p>
     <ul class="card-key">${rc.cards.map((c) => `<li class="a-${ROLES[c.role].side}"><b class="pc ${/[♥♦]/.test(c.card) ? 'is-red' : ''}">${c.card}</b> ${esc(ROLES[c.role].name)}</li>`).join('')}</ul>
     <ul class="tips">${[CARD_PIECES.approve, CARD_PIECES.reject, CARD_PIECES.success, CARD_PIECES.sabotage, CARD_PIECES.crown, ...(house.lantern ? [CARD_PIECES.lantern, CARD_PIECES.loyalty] : [])].map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>`;
 }
@@ -619,7 +610,7 @@ function stage(v) {
       ${D}</section>`;
     const ready = g.ready.includes(me.id);
     return `<section class="stage reveal-stage"><h1 class="phase-title">Your Secret Card</h1>
-      ${say('Shield your screen. Hold the card to see it, then let go.')}
+      ${say('Shield your screen before you hold the card to see it.')}
       ${cardView(v, true)}
       ${ready ? '<p class="muted center">Waiting for the others to read their cards…</p>' : '<button class="btn big" data-a="ready">I’m ready</button>'}
       ${D}</section>`;
@@ -809,7 +800,7 @@ function hostControls(v) {
     ${idle.length ? `<ul class="dash-list">${idle.map((p) => `<li><span class="who">${esc(p.name)} <small class="muted">waiting</small></span><span class="btn-row"><button class="btn ghost sm" data-a="nudge" data-id="${p.id}">Nudge</button><button class="btn ghost sm" data-a="skip" data-id="${p.id}">${skipText}</button></span></li>`).join('')}</ul>` : ''}
     <div class="btn-row wrap">${v.phase === 'reveal' ? '<button class="btn ghost" data-a="skipReveal">Start the first quest</button>' : ''}
     ${v.phase === 'propose' ? '<button class="btn ghost" data-a="skip">Pass the crown</button>' : ''}${v.phase === 'lantern' ? '<button class="btn ghost" data-a="skip">Skip the lantern</button>' : ''}</div>
-    <p class="muted">A skipped vote counts as Reject and a skipped card as Success. Skips are written in the log for everyone, and every phone is told when you undo.</p>
+    <p class="muted">A skipped vote counts as Reject, and a skipped card counts as Success. The log records every skip. Every phone hears about an undo.</p>
     ${v.moderator ? `<h3 class="sub">The Deal (Host Only)</h3><ul class="roles-list">${seats.map((p) => { const r = v.moderator.roles[p.id]; return r ? `<li class="a-${r.side}">${glyph(r.icon)}<span><b>${esc(p.name)}</b><small>${esc(r.name)}</small></span></li>` : ''; }).join('')}</ul>` : ''}`;
 }
 
@@ -817,7 +808,7 @@ function hostPane(v) {
   const g = v.game;
   const script = g ? `${scriptHtml(phaseScript(v))}<details class="faq-q"><summary>Opening Script (Eyes Closed)</summary>${scriptHtml(openingScript(g.roleSet, !!g.lantern))}</details>`
     : `<p class="muted">Once you start, the lines to read aloud for each phase appear here.</p>`;
-  const toggle = `<label class="toggle fx-opt ${fx.isUserOn() ? 'is-on' : ''}"><input type="checkbox" data-a="fxSet" ${fx.isUserOn() ? 'checked' : ''}><span><b>Animations</b><span class="muted">Reveals, bursts, scroll effects, and the victory card on this device. Always off if your device asks for reduced motion.</span></span></label>`;
+  const toggle = `<label class="toggle fx-opt ${fx.isUserOn() ? 'is-on' : ''}"><input type="checkbox" data-a="fxSet" ${fx.isUserOn() ? 'checked' : ''}><span><b>Animations</b><span class="muted">Reveal and victory animations on this device. Always off if your device asks for reduced motion.</span></span></label>`;
   const tools = `<div class="btn-row wrap"><button type="button" class="btn ghost" data-a="roles">Roles in this game</button>${v.phase !== 'lobby' ? '<button type="button" class="btn ghost" data-a="restartAsk">Restart game</button>' : ''}</div>`;
   return T.hostPane(v, toggle + tools + hostControls(v), script);
 }

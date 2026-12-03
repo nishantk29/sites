@@ -25,8 +25,8 @@ const preset = (id, name, vibe, min, max, difficulty, good, evil) => {
 
 export const PRESETS = [
   preset('round-table', 'The Round Table', 'The standard game. Merlin knows, the Assassin hunts.', 5, 10, 'Beginner', ['merlin'], ['assassin']),
-  preset('plain-steel', 'Plain Steel', 'No powers. Just votes, quests and faces.', 5, 10, 'Beginner', [], []),
-  preset('seer-shield', 'Seer and Shield', 'Percival guards Merlin. Morgana muddies it.', 5, 10, 'Classic', ['merlin', 'percival'], ['assassin', 'morgana']),
+  preset('plain-steel', 'Plain Steel', 'No special roles. Only votes and quests.', 5, 10, 'Beginner', [], []),
+  preset('seer-shield', 'Seer and Shield', 'Percival guards Merlin, and Morgana muddies the water.', 5, 10, 'Classic', ['merlin', 'percival'], ['assassin', 'morgana']),
   preset('outcast', 'The Outcast', 'One Minion works alone, and nobody knows who.', 7, 10, 'Classic', ['merlin'], ['assassin', 'oberon']),
   preset('mordreds-veil', 'Mordred’s Veil', 'Even Merlin can’t see the leader.', 7, 10, 'Veteran', ['merlin', 'percival'], ['assassin', 'morgana', 'mordred']),
   preset('full-court', 'Full Court', 'Every role at once.', 10, 10, 'Veteran', ['merlin', 'percival'], ['assassin', 'morgana', 'mordred', 'oberon']),
@@ -79,7 +79,7 @@ export { GOOD_SPECIAL, EVIL_SPECIAL };
 export const ROLE_LINE = {
   merlin: 'Sees Evil. Must stay hidden.', servant: 'Knows only their own heart.', percival: 'Knows who might be Merlin.',
   assassin: 'One strike at Merlin at the end.', minion: 'Knows the other minions.', morgana: 'Looks like Merlin to Percival.',
-  mordred: 'Evil, and hidden even from Merlin.', oberon: 'Evil, and works alone.',
+  mordred: 'Evil, and hidden from Merlin too.', oberon: 'Evil, and works alone.',
 };
 export const ROLE_ORDER = ['merlin', 'percival', 'servant', 'assassin', 'morgana', 'mordred', 'oberon', 'minion'];
 export const DIFFICULTY_PIPS = { Beginner: 1, Classic: 2, Veteran: 3 };

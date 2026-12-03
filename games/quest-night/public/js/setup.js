@@ -9,7 +9,7 @@ import { findPreset, presetForSettings, presetSettings, sameSettings, misfit, fi
 // because a seat with no phone already requires roles, votes and cards to be physical (modeProblem in table.js).
 export const SEATING = {
   own: { id: 'own', label: 'Own phones', blurb: 'Everyone has joined on their own phone.', mode: { play: 'phone' } },
-  one: { id: 'one', label: 'One phone', blurb: 'Pass this phone around. Real cards, or the app deals.', mode: { play: 'physical' } },
+  one: { id: 'one', label: 'One phone', blurb: 'Pass this phone around. Use real cards, or let the app deal.', mode: { play: 'physical' } },
   mixed: { id: 'mixed', label: 'Mixed', blurb: 'Some on their own phones, the rest on this one.', mode: { play: 'hybrid', roles: 'physical', votes: 'physical', cards: 'physical' } },
 };
 export const SEATING_IDS = ['own', 'one', 'mixed'];
@@ -52,8 +52,8 @@ export function setupState(v, saved = [], local = {}) {
   const list = roleList(Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, n)), room);
   const problems = {
     0: n < MIN_PLAYERS ? { text: `Add ${MIN_PLAYERS - n} more ${MIN_PLAYERS - n === 1 ? 'player' : 'players'} to start (${MIN_PLAYERS} minimum).`, fix: { label: 'Add a name', go: 0, focus: 'name' } }
-      : n > MAX_PLAYERS ? { text: `Quest Night seats ${MAX_PLAYERS}. Remove ${n - MAX_PLAYERS}.`, fix: { label: 'Remove a player', go: 0 } } : null,
-    1: n < MIN_PLAYERS ? { text: `Add players first. Quest Night needs ${MIN_PLAYERS}.`, fix: { label: 'Back to players', go: 0 } }
+      : n > MAX_PLAYERS ? { text: `Quest Night seats ${MAX_PLAYERS} at most. Remove ${n - MAX_PLAYERS} to start.`, fix: { label: 'Remove a player', go: 0 } } : null,
+    1: n < MIN_PLAYERS ? { text: `Add more players first. Quest Night needs at least ${MIN_PLAYERS}.`, fix: { label: 'Back to players', go: 0 } }
       : preset && !fits(preset, n) ? { text: `${preset.name}: ${misfit(preset, n).replace(/\.$/, '')}. Change preset or add players.`, fix: { label: 'Change preset', go: 'presets' } }
         : list.error ? { text: list.error, fix: { label: 'Change preset', go: 'presets' } } : null,
     2: null,

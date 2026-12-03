@@ -17,31 +17,5 @@
   "rvrn",
   "tnum"
  ],
- "fonts": [
-  {
-   "src": "scripts/fonts/src/cinzel-800.woff2",
-   "out": "cinzel-800",
-   "split": true
-  },
-  {
-   "src": "scripts/fonts/src/cinzel-600.woff2",
-   "out": "cinzel-600-print",
-   "split": false
-  },
-  {
-   "src": "scripts/fonts/src/alegreya-italic-var.woff2",
-   "out": "alegreya-italic-print",
-   "split": false
-  },
-  {
-   "src": "scripts/fonts/src/alegreya-sans-400.woff2",
-   "out": "alegreya-sans-400-print",
-   "split": false
-  },
-  {
-   "src": "scripts/fonts/src/alegreya-sans-700.woff2",
-   "out": "alegreya-sans-700-print",
-   "split": false
-  }
- ]
+ "fonts": []
 }

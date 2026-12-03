@@ -145,7 +145,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
       const a = [...room.players];
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
       room.players = a;
-      log(room, 'tool', `Seats shuffled: ${seated(room).map((p) => p.name).join(', ')}.`, name, now);
+      log(room, 'tool', `Seats were shuffled. The order is ${seated(room).map((p) => p.name).join(', ')}.`, name, now);
       return ok();
     }
     case 'mode': {
@@ -220,7 +220,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
     case 'chat': case 'claim': {
       if (!me) return err('Join the table first.');
       if (me.muted) return err('The host muted you in the chat.');
-      if (T === 'claim' && room.house.noClaims) return err('No-claims mode is on: say it out loud instead.');
+      if (T === 'claim' && room.house.noClaims) return err('No-claims mode is on. Say it out loud instead.');
       const text = cleanText(msg.text);
       if (!text) return err('Type a message first.');
       log(room, T, text, me.name, now, { pid: me.id });
@@ -263,7 +263,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
       if (!order.length) return err('Nobody to talk.');
       let start = order.indexOf(msg.from); if (start < 0) start = 0;
       room.talk = { order: [...order.slice(start), ...order.slice(0, start)], i: 0, secs, endsAt: room.paused ? null : now + secs * 1000, left: room.paused ? secs * 1000 : null };
-      log(room, 'tool', `Talk turns started: ${mmss(secs)} each, ${byId(room, room.talk.order[0]).name} first.`, null, now);
+      log(room, 'tool', `Talk turns started. Each gets ${mmss(secs)}, and ${byId(room, room.talk.order[0]).name} goes first.`, null, now);
       return ok();
     }
     case 'talkNext': {
@@ -282,7 +282,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
       if (msg.players) options = (hooks.alive ? hooks.alive(room) : seatIds(room)).map((id) => byId(room, id).name);
       if (options.length < 2) options = ['Yes', 'No'];
       room.poll = { q, options, votes: {}, extra: options.map(() => 0), open: true };
-      log(room, 'tool', `The host opened a tally: ${q} (${options.join(' / ')}).`, null, now);
+      log(room, 'tool', `The host opened a tally on ${q} (${options.join(' / ')}).`, null, now);
       return ok();
     }
     case 'pollVote': {
@@ -304,7 +304,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
       const top = Math.max(...counts);
       const lead = counts.map((c, i) => (c === top ? i : -1)).filter((i) => i >= 0);
       let res = `${room.poll.q}: ${room.poll.options.map((o, i) => `${o} ${counts[i]}`).join(', ')}.`;
-      if (lead.length > 1 && msg.tiebreak) res += ` Tie broken at random: ${room.poll.options[lead[Math.floor(rng() * lead.length)]]}.`;
+      if (lead.length > 1 && msg.tiebreak) res += ` The tie went to ${room.poll.options[lead[Math.floor(rng() * lead.length)]]}, picked at random.`;
       else if (lead.length > 1) res += ' A tie.';
       else res += ` Most hands: ${room.poll.options[lead[0]]}.`;
       log(room, 'tool', res, null, now);

@@ -1,0 +1,44 @@
+{
+  "home-light": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflow": false,
+    "contrastFails": [],
+    "errors": []
+  },
+  "rules-light": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflow": false,
+    "contrastFails": [],
+    "errors": []
+  },
+  "faq-light": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflow": false,
+    "contrastFails": [],
+    "errors": []
+  },
+  "home-dark": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflow": false,
+    "contrastFails": [],
+    "errors": []
+  },
+  "rules-dark": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflow": false,
+    "contrastFails": [],
+    "errors": []
+  },
+  "faq-dark": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflow": false,
+    "contrastFails": [],
+    "errors": []
+  }
+}
