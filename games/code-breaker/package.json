@@ -1,0 +1,19 @@
+{
+  "name": "code-breaker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Code Breaker: a solo Mastermind puzzle for Game Night. Play anytime, pick a difficulty, crack a fresh code every game.",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "test": "node --test test/*.test.js",
+    "sw": "node scripts/stamp-sw.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "build": "node scripts/build-embedded.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.7",
+    "wrangler": "^4.169.0"
+  }
+}
