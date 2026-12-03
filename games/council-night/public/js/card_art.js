@@ -4,7 +4,7 @@
 // No ids are used inside the SVGs, so any number can sit on one page. Playing-card mapping stays in cards.js.
 import { artInner } from './art.js';
 
-const FONT = 'Rubik,system-ui,-apple-system,"Segoe UI",sans-serif';
+const FONT = 'Geist,system-ui,-apple-system,"Segoe UI",sans-serif';
 const C = {
   blue: 'var(--reform-fill,#2F5A8A)', red: 'var(--cabal-fill,#8A1913)', orange: 'var(--orange,#F07A22)',
   cream: 'var(--on-fill,#FFF8EC)', gold: 'var(--gold,#E2B04A)', ink: '#2A0606', night: '#1B1410',

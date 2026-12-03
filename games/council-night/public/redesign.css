@@ -1,11 +1,10 @@
 /* The Gilded Chamber redesign layer. Loaded last. Same structure as Mafia Night (actions left, logo and title right on desktop,
-   step transitions, footer), in the Chamber's own orange/ink colours and its own Big Shoulders Display type (the art deco face stays in Mafia only).
+   step transitions, footer), in the Chamber's own orange/ink colours and its own Geist type.
    Motion: transform and opacity only, one easing, no layout shift. Off for reduced motion and html.fx-off. */
-@font-face{font-family:"Big Shoulders Display";font-weight:100 900;font-style:normal;font-display:swap;src:url(/fonts/big-shoulders-display-core.woff2) format("woff2");unicode-range:U+20-7E,U+A0,U+B7,U+D7,U+200B,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026}@font-face{font-family:"Big Shoulders Display";font-weight:100 900;font-style:normal;font-display:swap;src:url(/fonts/big-shoulders-display-ext.woff2) format("woff2");unicode-range:U+A1-B6,U+B8-D6,U+D8-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+201A,U+201E,U+2032-2033,U+2039-203A,U+2044,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
-:root{--gc-ease:cubic-bezier(.2,.8,.2,1);--display-gilded:"Big Shoulders Display","Rubik","Rubik Fallback",system-ui,sans-serif;
+:root{--gc-ease:cubic-bezier(.2,.8,.2,1);--display-gilded:"Geist",system-ui,sans-serif;
   --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 
-/* ---- type: Big Shoulders Display (condensed 1920s Chicago poster face) for the title and headings, Rubik stays for reading */
+/* ---- type: Geist for the title, the headings and the reading text */
 .wordmark,.phase-title,.block-title,.path-title{font-family:var(--display-gilded);font-weight:800;letter-spacing:.01em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
 .wordmark{line-height:1.04;text-transform:none}
 .home .wordmark{font-size:clamp(2.3rem,10.5vw,4rem)}
@@ -14,7 +13,7 @@
 
 /* ---- background art: a slowly turning sun and gilded columns, fills the desktop gaps */
 #app{position:relative;z-index:1}
-.bg-art{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(90% 60% at 85% 0%,rgba(240,122,34,.10),transparent 60%),radial-gradient(70% 50% at 0% 100%,rgba(226,176,74,.06),transparent 60%)}
+.bg-art{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:none}
 .bg-sun{position:absolute;right:-18vmin;top:-14vmin;width:min(90vmin,820px);height:auto;opacity:.16;transform-origin:50% 50%}
 /* the sun behind the page turns one full revolution, easing to a stop where it started (no looping motion: design review, Oct 28);
    the final frame is the resting pose, which is also what reduced motion and effects-off show */
@@ -53,46 +52,29 @@ html[data-screen="1"] .bg-art{display:none}
 .wrap.home{padding-bottom:var(--s6)}
 .wrap:has(.sticky-act) .sticky-act::before{border-top:0}
 
-/* ---- more games */
-.more-games{display:grid;gap:var(--s3);max-width:100%}
-.more-grid{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.more-card{display:flex;align-items:center;gap:var(--s4);min-height:96px;padding:var(--s4);border-radius:var(--f-r-sheet);background:#1B1B22;color:#fff;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.35);hyphens:none;overflow-wrap:normal}
-.more-logo{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:var(--f-r-round);background:var(--tok,#2F6BD6);color:#fff}
-.more-logo svg{width:32px;height:32px}
-.more-mafia{--tok:#8E1620}.more-quest{--tok:#2C3B8F}.more-hub{--tok:#2F6BD6}
-.more-text{display:grid;gap:2px;min-width:0}
-.more-text b{font:800 1.1rem/1.15 var(--font-display);text-wrap:balance}
-.more-text small{font-size:.85rem;line-height:1.35;color:rgba(255,255,255,.78)}
-.more-card:focus-visible{outline:3px solid var(--focus,#fff);outline-offset:3px}
-
 /* ---- footer: game links, then the low-light switch and a quiet Credits expander */
 .site-foot{width:min(100%,46rem);margin-inline:auto;padding-inline:var(--gutter,16px);display:grid;gap:var(--s3);padding-block:var(--s5) var(--s6);margin-top:var(--s4);border-top:1px solid var(--divider);max-width:100%}
-.site-foot nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
-.site-foot nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none}
-.site-foot nav a[aria-current]{color:var(--brass)}
-@media (hover:hover){.site-foot nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
 .foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
 .credits-box{color:var(--smoke);font-size:.85rem}
-.credits-box summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--smoke);font-weight:600}
+.credits-box summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--brass);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .credits-box p{max-width:70ch;line-height:1.55;margin:var(--s2) 0 0}
 .credits-box a{color:inherit}
 .wrap.home .site-foot{width:auto;padding-inline:0;margin-inline:0}
 
 /* ---- cards: tilt with the mouse (gentle on touch), crafted surface, no side stripes anywhere */
-[data-card],.path,.side,.more-card,.stat,.how li,.gal-card,.pile > span{--crx:0deg;--cry:0deg;transform:perspective(900px) rotateX(var(--crx)) rotateY(var(--cry));transition:transform 400ms var(--gc-ease);transform-style:flat;backface-visibility:hidden}
+[data-card],.path,.side,.how li,.gal-card,.pile > span{--crx:0deg;--cry:0deg;transform:perspective(900px) rotateX(var(--crx)) rotateY(var(--cry));transition:transform 400ms var(--gc-ease);transform-style:flat;backface-visibility:hidden}
 [data-tilting]{transition:transform 180ms linear!important}
-@media (hover:hover) and (pointer:fine){.more-card:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 14px 30px rgba(0,0,0,.45)}}
-.path,.more-card{position:relative}
-.path::after,.more-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--paper);background-size:160px;opacity:.06;mix-blend-mode:overlay;pointer-events:none}
+.path{position:relative}
+.path::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--paper);background-size:160px;opacity:.06;mix-blend-mode:overlay;pointer-events:none}
 .msg.k-claim,.msg.k-tool,.msg.k-host{box-shadow:none}
 .history li,.history li.ok,.history li.bad{border-left:0;border-radius:0;background:rgba(255,255,255,.05)}
-.slot small,.gal-card figcaption,.stat,.side small,.how p,.faq-q summary{hyphens:none;overflow-wrap:normal;text-wrap:balance}
+.slot small,.gal-card figcaption,.side small,.how p,.faq-q summary{hyphens:none;overflow-wrap:normal;text-wrap:balance}
 .how p,.side small{text-wrap:pretty}
-.stat,.gal-card{border-radius:var(--f-r-field)}
+.gal-card{border-radius:var(--f-r-field)}
 
 /* ---- FAQ: scannable answers, role entries read as short cards */
 .faq-a{line-height:1.6}
-.faq-a h4{margin:var(--s4) 0 var(--s1);font:800 .78rem/1.2 var(--font-ui,var(--font-display));letter-spacing:.1em;text-transform:uppercase}
+.faq-a h4{margin:var(--s4) 0 var(--s1);font:800 .78rem/1.2 var(--font-ui,var(--font-display));letter-spacing:.1em;text-transform:none}
 .faq-a h4:first-child{margin-top:var(--s1)}
 .faq-a ul,.faq-a ol{display:grid;gap:var(--s2);padding-left:1.25em;margin:var(--s2) 0}
 .faq-a li{line-height:1.5}
@@ -146,11 +128,11 @@ html[data-screen="1"] .bg-art{display:none}
 /* ---- reduced motion and the Animations switch */
 @media (prefers-reduced-motion:reduce){
   .sun-spin,.boot .sun-rays,.boot .logo-mark .ico,.boot .home-head,.boot .home-hero,.boot .home-paths > *,.boot .more-games{animation:none!important}
-  [data-card],.path,.side,.more-card,.stat,.how li,.gal-card,.pile > span{transform:none!important;transition:none}
+  [data-card],.path,.side,.how li,.gal-card,.pile > span{transform:none!important;transition:none}
   ::view-transition-old(step),::view-transition-new(step){animation:none!important}
 }
 .fx-off .sun-spin,.fx-off.boot .sun-rays,.fx-off.boot .logo-mark .ico,.fx-off.boot .home-head,.fx-off.boot .home-hero,.fx-off.boot .home-paths > *,.fx-off.boot .more-games{animation:none!important}
-.fx-off [data-card],.fx-off .path,.fx-off .side,.fx-off .more-card,.fx-off .stat,.fx-off .how li,.fx-off .gal-card,.fx-off .pile > span{transform:none!important}
+.fx-off [data-card],.fx-off .path,.fx-off .side,.fx-off .how li,.fx-off .gal-card,.fx-off .pile > span{transform:none!important}
 .fx-off ::view-transition-old(step),.fx-off ::view-transition-new(step){animation:none!important}
 
 /* ---- arriving from the hub (game end of the handoff): ONE opacity fade of the page, 300ms.
@@ -161,10 +143,10 @@ html.handoff #app,html.handoff .bg-art{animation:gc-hub-fade 300ms var(--gc-ease
 html.handoff.boot .sun-rays,html.handoff.boot .home-head,html.handoff.boot .home-hero,html.handoff.boot .home-paths > *,html.handoff.boot .more-games,html.handoff.boot .logo-mark .ico{animation:none}
 @keyframes gc-hub-fade{from{opacity:0}to{opacity:1}}
 
-/* ---- error pages (shared with src/error-page.js): Big Shoulders title under a gold deco rule, Rubik sentence-case body, two ways out */
-.err-orn{display:block;position:relative;width:min(14rem,60%);height:2px;margin-block:var(--s2);background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent)}
+/* ---- error pages (shared with src/error-page.js): Geist title under a gold rule, Geist sentence-case body, two ways out */
+.err-orn{display:block;position:relative;width:min(14rem,60%);height:2px;margin-block:var(--s2);background:var(--gold)}
 .err-orn i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--gold);transform:rotate(45deg)}
-.err-title{font-family:var(--display-gilded);font-weight:800;font-size:clamp(1.7rem,1.3rem + 1.8vw,2.2rem);line-height:1.15;letter-spacing:.01em;text-transform:none;text-wrap:balance;hyphens:none;color:var(--orange)}
+.err-title{font-family:var(--display-gilded);font-weight:800;font-size:clamp(1.7rem,1.3rem + 1.8vw,2.2rem);line-height:1.15;letter-spacing:.01em;text-transform:none;text-wrap:balance;hyphens:none;color:var(--brass)}
 .err-page .muted{font-family:var(--font-ui);font-size:var(--fs-md);text-transform:none;letter-spacing:0;max-width:26rem}
 .err-actions{display:grid;gap:var(--s3);width:100%;max-width:20rem;margin-top:var(--s3);justify-items:center}
 .err-actions .btn{min-height:52px;width:100%;white-space:nowrap;font-size:var(--fs-md);background:var(--gold);border-color:var(--gold);color:var(--on-brass);box-shadow:none}
@@ -214,7 +196,7 @@ a.link{min-width:44px;justify-content:center}
    (transit.css) applies. While a field has focus the pill hides with the tab bar (the rule above). Wide screens keep
    Tools as a side tab. */
 .tabbar .more-pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);align-self:center;justify-self:center;min-width:44px;min-height:48px;max-width:100%;padding:0 var(--s2);
-  border-radius:var(--f-r-pill);background:var(--panel-2);color:var(--candle);font-weight:700;box-shadow:inset 0 0 0 1px var(--rule-strong);white-space:nowrap}
+  border-radius:var(--f-r-field);background:var(--panel-2);color:var(--candle);font-weight:700;box-shadow:inset 0 0 0 1px var(--rule-strong);white-space:nowrap}
 .tabbar .more-pill .ui-ico{width:18px;height:18px;flex:none}
 .tabbar .more-pill[aria-expanded="true"]{opacity:0}
 html.fx-off .tabbar .more-pill{transform:none!important}

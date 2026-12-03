@@ -217,7 +217,7 @@ function gameReduce(room, actor, msg, rng, now) {
     case 'veto': { // the Chancellor proposes a veto (only once 5 Decrees are on the board)
       if (room.phase !== 'legislate' || g.leg !== 'chancellor' || !g.cardsApp) return err('Not now.');
       if (!me || me.id !== g.nominee) return err('Only the Chancellor can propose a veto.');
-      if (g.decree < VETO_AT) return err('Veto unlocks after five Decrees.');
+      if (g.decree < VETO_AT) return err('Veto opens after five Decrees.');
       if (g.vetoRefused) return err('The Speaker already refused a veto this session.');
       g.leg = 'veto'; log(room, 'game', `${nm(room, g.nominee)} proposed a veto.`, null, now);
       return ok();
@@ -237,7 +237,7 @@ function gameReduce(room, actor, msg, rng, now) {
     }
     case 'hostVeto': {
       if (!isHost || room.phase !== 'legislate' || g.cardsApp) return err('Not now.');
-      if (g.decree < VETO_AT) return err('Veto unlocks after five Decrees.');
+      if (g.decree < VETO_AT) return err('Veto opens after five Decrees.');
       g.discards += 3; // the Speaker's discard plus both vetoed tiles
       failGovernment(room, rng, now, 'The Speaker agreed to the veto: both policies were discarded.'); return ok();
     }

@@ -1,4 +1,4 @@
-// Type rules (design review, 2026-10-28: "We should keep it [the art deco font] in Mafia only").
+// Type rules: one display and UI face on screen (Geist), and the art deco face stays out of the site.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,18 +15,24 @@ test('no art deco face (Limelight, Poiret One) anywhere in the site; it belongs 
   assert.deepEqual(fs.readdirSync(path.join(pub, 'fonts')).filter((f) => /limelight|poiret/i.test(f)), []);
 });
 
-test('the display face is Big Shoulders Display, self-hosted, font-display swap, and preloaded', () => {
-  const css = fs.readFileSync(path.join(pub, 'redesign.css'), 'utf8');
-  assert.match(css, /@font-face\{font-family:"Big Shoulders Display";font-weight:100 900;[^}]*font-display:swap;src:url\(\/fonts\/big-shoulders-display-core\.woff2\)/);
-  assert.match(css, /\.wordmark,\.phase-title,\.block-title,\.path-title\{font-family:var\(--display-gilded\)/);
+test('the one display and UI face is Geist, self-hosted with font-display swap, and it is the one face preloaded', () => {
+  const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
+  assert.match(css, /@font-face\{font-family:"Geist";src:url\("\/fonts\/geist-var\.woff2"\) format\("woff2"\);font-weight:100 900;font-style:normal;font-display:swap\}/);
+  assert.match(fs.readFileSync(path.join(pub, 'redesign.css'), 'utf8'), /--display-gilded:"Geist",system-ui,sans-serif;/);
+  assert.match(css, /--f-display-font:"Geist",system-ui,sans-serif;/);
   const html = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
-  assert.match(html, /<link rel="preload" href="\/fonts\/big-shoulders-display-core\.woff2" as="font" type="font\/woff2" crossorigin>/);
-  // only the two fonts first paint needs are preloaded
-  assert.equal((html.match(/rel="preload"[^>]+as="font"/g) || []).length, 2);
+  assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font" type="font\/woff2" crossorigin>/);
+  assert.equal((html.match(/rel="preload"[^>]+as="font"/g) || []).length, 1);
 });
 
-test('the preloaded Big Shoulders Display core file has a glyph for every printable ASCII character and the punctuation the titles use', () => {
-  const cps = new Set(cmapCodepoints(path.join(pub, 'fonts/big-shoulders-display-core.woff2')));
+test('no web page loads Rubik or Big Shoulders Display any more; print.css keeps Big Shoulders for the printed cards only', () => {
+  const web = ['styles.css', 'transit.css', 'redesign.css', 'fx.css', 'motion.css', 'setup.css', 'index.html', '404.html'];
+  for (const f of web) assert.doesNotMatch(fs.readFileSync(path.join(pub, f), 'utf8'), /Rubik|Big Shoulders/, f);
+  assert.equal(fs.existsSync(path.join(pub, 'fonts/rubik-var.woff2')), false);
+});
+
+test('the Geist file has a glyph for every printable ASCII character and the punctuation the screens use', () => {
+  const cps = new Set(cmapCodepoints(path.join(pub, 'fonts/geist-var.woff2')));
   const need = [...Array(95)].map((_, i) => String.fromCharCode(32 + i)).join('') + '’‘“”–—…·';
   assert.deepEqual([...need].filter((c) => !cps.has(c.codePointAt(0))), []);
 });
