@@ -334,7 +334,7 @@ function board(v) {
     <ul class="board-foot board-counts" aria-label="Board counts"><li><span class="lbl" title="Unrest">${art('unrest')} Unrest</span> <b class="num" data-roll="tracker">${g.tracker}/${TRACKER_MAX}</b> <span class="rejects">${pips}</span></li>
       <li><span class="lbl">Draw pile</span> <b class="num" data-roll="pile">${g.pile}</b></li>
       <li><span class="lbl">Discards</span> <b class="num" data-roll="discards">${g.discards}</b></li></ul>
-    ${g.reshuffleNow && !g.cardsApp ? `<p class="note is-warn">${ui('shuffle')} Fewer than three policies left: shuffle the discards into the draw pile.</p>` : ''}
+    ${g.reshuffleNow && !g.cardsApp ? `<p class="note is-warn">${ui('shuffle')} Fewer than three policies are left. Shuffle the discards into the draw pile.</p>` : ''}
   </section>`;
 }
 
@@ -463,7 +463,7 @@ function stage(v) {
     if (!mine && !forS) return `<section class="stage"><h1 class="phase-title">${S2} Is Nominating</h1>${say('Make your case out loud. Term-limited players are marked at the table.')}${unrestWarn}</section>`;
     return `<section class="stage"><h1 class="phase-title">${forS ? `Enter ${S2}’s Nominee` : 'You Hold the Gavel'}</h1>
       ${say(forS ? `Tap the player ${S2} nominates as Chancellor.` : 'Tap a player at the table to nominate them as Chancellor. Term-limited players can’t be chosen.')}${unrestWarn}
-      ${g.decree >= PRETENDER_DANGER ? `<p class="note is-out">${art('mask')} Three Decrees are down: if the Boss is elected Chancellor, the Syndicate wins.</p>` : ''}</section>`;
+      ${g.decree >= PRETENDER_DANGER ? `<p class="note is-out">${art('mask')} Three Decrees are down. If the Boss is elected Chancellor, the Syndicate wins.</p>` : ''}</section>`;
   }
   if (v.phase === 'vote') {
     const head = `<h1 class="phase-title">Elect This Government?</h1>${say(`Speaker <b>${S2}</b>, Chancellor <b>${C2}</b>.`)}${placards(S2, C2)}${unrestWarn}`;
@@ -480,7 +480,7 @@ function stage(v) {
   }
   if (v.phase === 'check') {
     const c = g.check;
-    const q = c.kind === 'chancellor' ? `Three Decrees are down. ${esc(nameOf(v, c.id))}, are you the Boss? Answer truthfully: say “Yes” only if you are; otherwise say “No”.` : `${esc(nameOf(v, c.id))} is ${v.house.exile ? 'exiled' : 'executed'}. Were they the Boss? Only say whether they were.`;
+    const q = c.kind === 'chancellor' ? `Three Decrees are down. ${esc(nameOf(v, c.id))}, are you the Boss? Answer truthfully. Say “Yes” only if you are. Otherwise say “No”.` : `${esc(nameOf(v, c.id))} is ${v.house.exile ? 'exiled' : 'executed'}. Were they the Boss? Only say whether they were.`;
     return `<section class="stage"><h1 class="phase-title">The Question</h1>${say(q)}
       ${host ? `<div class="choice-pair"><button class="choice no ${S.ui.answer === true ? 'is-picked' : ''}" data-a="pickAnswer" data-v="1" aria-pressed="${S.ui.answer === true}">It was the Boss</button><button class="choice yes ${S.ui.answer === false ? 'is-picked' : ''}" data-a="pickAnswer" data-v="0" aria-pressed="${S.ui.answer === false}">Not the Boss</button></div>` : ''}</section>`;
   }
@@ -544,7 +544,7 @@ function lastReveals(v) {
     if (S.ui.holdVote && Date.now() < S.ui.holdVote) out.unshift(`<section class="reveal"><h2 class="reveal-h">The votes are in…</h2><p class="say center">Revealing in a moment.</p></section>`);
     else out.unshift(`<section class="reveal ${S.ui.fresh.vote || S.ui.holdVote ? 'is-new' : ''}"><h2 class="reveal-h ${lv.passed ? 'ok' : 'bad'}">Government ${lv.passed ? 'elected' : 'turned down'} ${lv.yes}–${lv.no}</h2>
       <p class="muted">Speaker ${esc(nameOf(v, lv.speaker))}, Chancellor ${esc(nameOf(v, lv.chancellor))}.</p>
-      ${v.house.anonVotes ? '<p class="muted">Anonymous votes: only the count is shown.</p>' : `<div class="vote-cols"><div class="yes"><h4>Aye</h4><ul>${lv.ayes.map((id) => `<li>${esc(nameOf(v, id))}</li>`).join('') || '<li>nobody</li>'}</ul></div>
+      ${v.house.anonVotes ? '<p class="muted">Votes are anonymous. Only the count is shown.</p>' : `<div class="vote-cols"><div class="yes"><h4>Aye</h4><ul>${lv.ayes.map((id) => `<li>${esc(nameOf(v, id))}</li>`).join('') || '<li>nobody</li>'}</ul></div>
       <div class="no"><h4>Nay</h4><ul>${lv.nays.map((id) => `<li>${esc(nameOf(v, id))}</li>`).join('') || '<li>nobody</li>'}</ul></div></div>`}</section>`);
     if (S.ui.holdVote && Date.now() >= S.ui.holdVote) S.ui.holdVote = 0;
   }

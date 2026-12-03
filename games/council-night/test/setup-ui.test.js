@@ -34,7 +34,7 @@ test('every step, at every table size: one primary, 4 dots, heading focusable, a
     assert.equal((html.match(/class="gs-pri"/g) || []).length, 1, `n=${n} step=${step}: one primary`);
     assert.equal((html.match(/class="gs-dot /g) || []).length, 4);
     assert.match(html, /<h1 class="gs-h" tabindex="-1">/);
-    assert.ok(html.includes(`Step ${step + 1} of 4: ${SETUP_STEPS[step].label}`));
+    assert.ok(html.includes(`Step ${step + 1} of 4, ${SETUP_STEPS[step].label}`));
     assert.equal((html.match(/aria-current="step"/g) || []).length, 1);
     const blocked = /class="gs-pri"[^>]*aria-disabled="true"/.test(html);
     if (blocked) {
