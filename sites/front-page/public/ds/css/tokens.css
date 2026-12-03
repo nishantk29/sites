@@ -1,17 +1,17 @@
 /* nk design system v2.0.0: tokens. One accent, quiet neutrals, light and dark.
-   Type renders as SF Pro on Apple devices and Inter elsewhere.
+   Type renders as Geist (self-hosted) on every device; SF Pro is the fallback on Apple devices.
    One container (1200px, 20/40 margin) is shared by every section. */
 @font-face {
-  font-family: "Inter";
+  font-family: "Geist";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  src: url("../fonts/geist-var.woff2") format("woff2");
 }
 :root {
   color-scheme: light dark;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
 
   /* Type scale. Two weights only: 400 and 500. Numbers are tabular 500. */
   --fs-display: clamp(2.75rem, 1.4rem + 5.4vw, 5.25rem); /* 44 -> 84 */

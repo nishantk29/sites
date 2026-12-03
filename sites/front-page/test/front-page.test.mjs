@@ -38,7 +38,7 @@ test('the Worker has no route, so it cannot take over the bare domain', () => {
 
 test('the design-system copy matches the source package', () => {
   const source = path.resolve(app, '../../packages/nk-design-system');
-  for (const rel of ['css/tokens.css', 'css/base.css', 'css/components.css', 'fonts/inter-latin-wght-normal.woff2']) {
+  for (const rel of ['css/tokens.css', 'css/base.css', 'css/components.css', 'fonts/geist-var.woff2']) {
     assert.deepEqual(
       fs.readFileSync(path.join(app, 'public/ds', rel)),
       fs.readFileSync(path.join(source, rel)),
