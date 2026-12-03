@@ -8,6 +8,7 @@ import { readFilters } from './filters.js';
 import { handleReview } from './review.js';
 import { runJob } from './job.js';
 import { handleIngest } from './ingest.js';
+import { withOverlays } from './overlays.js';
 
 const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
@@ -24,7 +25,8 @@ const html = (body, status = 200, extra = {}) =>
  * zips + zctaCd: NYC ZIP list and ZCTA -> House district for the home ZIP lookup.
  */
 export function createApp(politicians, { seats = [], zips = [], rosterPeople = [], rosterSeats = [], zctaCd = null, pageData = null } = {}) {
-  const people = rosterPeople.length ? rosterPeople : politicians;
+  const basePeople = rosterPeople.length ? rosterPeople : politicians;
+  const people = basePeople;
   const byId = new Map(people.map((p) => [p.id, p]));
   const seatsById = new Map();
   for (const s of rosterSeats) if (s?.id) seatsById.set(s.id, s);
@@ -71,6 +73,9 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     }
+    // Approved overlays (src/overlays.js) are merged per request, so every page reflects them.
+    const people = await withOverlays(basePeople, env);
+    const byId = new Map(people.map((p) => [p.id, p]));
     if (path === '/') {
       return html(renderIndex(people, { ...parseHomeQuery(url.searchParams), zips, zctaCd, isRoster: rosterPeople.length > 0 }));
     }

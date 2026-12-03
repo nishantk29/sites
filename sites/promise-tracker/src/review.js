@@ -1,12 +1,14 @@
 // Private review queue: /review, /review.json, POST /review/dismiss,
-// POST /review/run. Cloudflare Access JWTs (Cf-Access-Jwt-Assertion).
-// ACCESS_TEAM, ACCESS_AUD and ACCESS_EMAILS are required plain vars;
-// if any is missing the queue is closed (503).
+// POST /review/approve, POST /review/run. Cloudflare Access JWTs
+// (Cf-Access-Jwt-Assertion). ACCESS_TEAM, ACCESS_AUD and ACCESS_EMAILS are
+// required plain vars; if any is missing the queue is closed (503).
 import { esc, formatDate, sha256Hex } from './lib.js';
 import { layout } from './render.js';
 import { runJob } from './job.js';
 import { verifyAccessJwt } from './access-jwt.js';
 import { LAST_KEY } from './linkcheck.js';
+import { STAGE_LABEL, STAGE_ORDER, STATUS_LABEL, STATUS_ORDER } from './score.js';
+import { OVERLAY_POLITICIANS, saveApproval, todayIso, validateApproval, verifyQuote } from './overlays.js';
 
 const MAX_LIST = 500;
 const NO_STORE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
@@ -56,7 +58,7 @@ export async function listCandidates(kv, { includeDismissed = false } = {}) {
     for (const k of page.keys) {
       if (out.length >= MAX_LIST) break;
       const v = await kv.get(k.name, 'json');
-      if (v && (includeDismissed || v.status !== 'dismissed')) out.push({ key: k.name, ...v });
+      if (v && v.status !== 'approved' && (includeDismissed || v.status !== 'dismissed')) out.push({ key: k.name, ...v });
     }
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor && out.length < MAX_LIST);
@@ -72,6 +74,27 @@ export function sourceSnippet(c) {
 const dismissForm = (c) => (c.status !== 'dismissed'
   ? `<form method="post" action="/review/dismiss" class="inline-form"><input type="hidden" name="key" value="${esc(c.key)}"><button type="submit" class="nk-btn nk-btn--secondary">Dismiss</button></form>`
   : '');
+
+/** Approval form for the politicians with overlays on. Nothing is published until this is submitted. */
+function approvalForm(c, p, today = todayIso()) {
+  if (!OVERLAY_POLITICIANS.includes(p.id) || c.status === 'dismissed') return '';
+  const suggested = c.matches?.[0]?.itemId;
+  const itemOptions = p.items.map((i) => `<option value="${esc(i.id)}"${i.id === suggested ? ' selected' : ''}>${esc(i.title)}</option>`).join('');
+  const statusOptions = STATUS_ORDER.map((s) => `<option value="${s}">${esc(STATUS_LABEL[s])}</option>`).join('');
+  const stageOptions = STAGE_ORDER.map((s) => `<option value="${s}">${esc(STAGE_LABEL[s])}</option>`).join('');
+  return `<details class="nk-more"><summary>Approve for the public page</summary>
+      <form method="post" action="/review/approve" class="review-approve">
+        <input type="hidden" name="key" value="${esc(c.key)}">
+        <label>Item <select name="itemId" required>${itemOptions}</select></label>
+        <label>New status <select name="status" required>${statusOptions}</select></label>
+        <label>Stage <select name="stage" required>${stageOptions}</select></label>
+        <label>Date of the official action <input type="date" name="date" value="${esc(today)}" max="${esc(today)}" required></label>
+        <label>One-line rationale <textarea name="rationale" maxlength="280" rows="2" required></textarea></label>
+        <p class="foot">The headline "${esc(c.title)}" must appear word for word on the source page, or the approval is refused. When evidence is partial, pick the lower status.</p>
+        <button type="submit" class="nk-btn nk-btn--secondary">Approve and publish</button>
+      </form>
+    </details>`;
+}
 
 function deadLinkRow(c) {
   return `<li class="nk-row review-row" id="${esc(c.key)}" data-kind="dead-link">
@@ -98,6 +121,7 @@ function renderQueue(groups, politicians, runs, showAll, linkRun) {
         ? `<p>Possible matches: ${c.matches.map((m) => `<a href="/${esc(p.id)}/#${esc(m.itemId)}">${esc(titleOf(m.itemId))}</a> (score ${m.score}: ${esc(m.matchedTerms.join(', '))})`).join('; ')}</p>`
         : `<p>No item matched. Topic keywords hit: ${esc((c.topics || []).join(', '))}. Consider a new item.</p>`}
       <details class="nk-more snippet"><summary>Source entry (JSON)</summary><pre><code>${esc(sourceSnippet(c))}</code></pre></details>
+      ${approvalForm(c, p)}
       ${dismissForm(c)}
     </li>`).join('\n');
     const runNote = run
@@ -119,7 +143,7 @@ function renderQueue(groups, politicians, runs, showAll, linkRun) {
   const body = `<section class="hero hero--page"><div class="wrap prose">
   <p class="hero__kicker">Private</p>
   <h1 class="title1">Review queue</h1>
-  <p class="lead">Documents the weekly job matched to tracked items, and links that stopped working. Nothing here changes the public pages. To apply one, edit the politician's data file in a pull request.</p>
+  <p class="lead">Documents the weekly job matched to tracked items, and links that stopped working. For Zohran Mamdani, approving a document publishes it at once through an overlay, with no redeploy. For other politicians, edit the data file in a pull request.</p>
   <p class="foot">${linkNote}</p>
   <div class="review-actions"><a href="${showAll ? '/review' : '/review?show=all'}">${showAll ? 'Hide dismissed' : 'Show dismissed too'}</a>
   <form method="post" action="/review/run" class="inline-form"><button type="submit" class="nk-btn nk-btn--primary">Run the weekly job now</button></form></div>
@@ -145,6 +169,30 @@ export async function handleReview(request, env, politicians, url) {
     if (path === '/review/run') {
       const result = await runJob({ env, politicians });
       return Response.json(result, { headers: NO_STORE });
+    }
+    if (path === '/review/approve') {
+      const form = await request.formData().catch(() => null);
+      if (!form) return new Response('bad request', { status: 400, headers: NO_STORE });
+      const key = form.get('key');
+      if (!key || !/^cand:[a-z0-9-]+:[0-9a-f]{16}$/.test(key)) return new Response('bad key', { status: 400, headers: NO_STORE });
+      const cand = await kv.get(key, 'json');
+      if (!cand) return new Response('not found', { status: 404, headers: NO_STORE });
+      if (cand.status === 'approved' || cand.status === 'dismissed') return new Response(`already ${cand.status}`, { status: 409, headers: NO_STORE });
+      const person = politicians.find((p) => p.id === cand.politicianId);
+      const now = new Date();
+      const checked = validateApproval({
+        itemId: String(form.get('itemId') || ''),
+        status: String(form.get('status') || ''),
+        stage: String(form.get('stage') || ''),
+        date: String(form.get('date') || ''),
+        rationale: String(form.get('rationale') || ''),
+      }, { person, candidate: cand, today: todayIso(now) });
+      if (!checked.ok) return new Response(checked.error, { status: 422, headers: NO_STORE });
+      const quote = await verifyQuote(cand.url, checked.value.quote, env.__overlayFetch || globalThis.fetch);
+      if (!quote.ok) return new Response(quote.reason, { status: 422, headers: NO_STORE });
+      await saveApproval(kv, checked.value, key, now);
+      await kv.put(key, JSON.stringify({ ...cand, status: 'approved', approvedAt: now.toISOString() }));
+      return new Response(null, { status: 303, headers: { ...NO_STORE, location: '/review' } });
     }
     if (path === '/review/dismiss') {
       const ct = request.headers.get('content-type') || '';

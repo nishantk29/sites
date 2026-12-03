@@ -85,6 +85,7 @@ export async function runJob({ env, politicians, fetch = globalThis.fetch, now =
           topics: topicHits,
           unmatched: matches.length === 0,
           suggestedSection: suggestSection(doc.title),
+          quote: doc.title,
           status: 'new',
           createdAt: startedAt,
         };
