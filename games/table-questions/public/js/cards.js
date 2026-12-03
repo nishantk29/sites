@@ -102,7 +102,7 @@ export const QUESTIONS = {
       "If the family had its own TV channel, what would the first programme be?",
       "If you could only talk to one kind of animal, which would be the most disappointing to chat with?",
       "What is a useless talent you are secretly quite proud of?",
-      "Which famous person would you least want to share a car journey with?",
+      "Which famous person would you least want to share a car with for four hours?",
       "If you had to wear one outfit to every party for the rest of your life, what would it be?",
       "What would your walk-in music be if you were arriving at a wedding?",
       "If a robot could do one household chore, which would you hand over and what would it probably ruin?",
