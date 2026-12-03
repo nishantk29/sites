@@ -1,0 +1,52 @@
+# Deploying a game
+
+This page explains how to put a game live on Cloudflare using the shared deploy workflow.
+
+## Words used here
+
+- **GitHub Actions**: GitHub's built-in robot. It runs scripts for this repo on GitHub's computers when you ask it to.
+- **Secret**: a private value (like a password) stored in GitHub. The workflow can use it, but nobody can read it back on the website.
+- **Workflow**: a script file in `.github/workflows/` that tells GitHub Actions what to do.
+- **Wrangler**: Cloudflare's command-line tool. "Deploy" means uploading a game's files to Cloudflare so the public address serves the new version.
+
+## Start a deploy
+
+1. Open the repo on GitHub and click the **Actions** tab.
+2. In the list on the left, click **Deploy game**.
+3. Click **Run workflow**, pick the game from the **game** list, and click the green **Run workflow** button.
+
+The deploy only runs when you do this. Nothing deploys on a push, a pull request or a timer.
+
+## What the workflow does
+
+1. Downloads the repo.
+2. Installs the game's packages, if the game has a `package-lock.json`.
+3. Runs the game's tests, if the game has a `test` script. **A failing test stops the deploy.**
+4. Runs `wrangler deploy` in that game's folder.
+
+It does not run a live smoke test (a check of the public site after the deploy). Check the live site yourself after a deploy.
+
+Two deploys of the same game never run at once. A second one waits for the first to finish.
+
+## Secrets
+
+The workflow needs two repo secrets:
+
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+
+Set them in the repo on GitHub under **Settings > Secrets and variables > Actions**. Only people with admin access to the repo can add or change them. Never paste their values into a file, a commit or a chat.
+
+## Games not in the list
+
+- **Hub (`games/hub`)** is not in the list. Its live deploy uses `scripts/build-deploy.mjs`, which uploads through the Cloudflare API, not `wrangler deploy`. Follow the hub's README for that.
+- **Mafia Night** is not in the list. It has its own workflow, `.github/workflows/deploy-mafia-night.yml`, which runs the same steps and then a live smoke test. Start it from its own entry in the Actions tab. The file `games/mafia-night/.github/workflows/deploy.yml` is an old, inactive copy.
+- Folders with only a README (no `wrangler.jsonc`) have nothing to deploy and are not in the list.
+
+## Before you deploy a change to a game's `public/` folder
+
+Rebuild that game's service-worker stamp first. Follow the game's README for the exact command. If the stamp is stale, the deploy gate fails, and installed apps would keep old files.
+
+## Keeping this page in step
+
+`docs/deploying.md` describes `.github/workflows/deploy-game.yml`. When you change the workflow (its choice list, its steps or its secrets), update this page in the same change. The test in `scripts/deploy-game-workflow.test.mjs` checks the trigger, the concurrency block and that the choice list matches the games that have a `wrangler.jsonc`.

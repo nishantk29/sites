@@ -1,0 +1,91 @@
+# Deploy one game to Cloudflare. Manual only: start it from the Actions tab
+# (Deploy game, Run workflow, pick the game), or with
+# `gh workflow run deploy-game.yml --repo nishantk29/sites -f game=<folder>`.
+# It never runs on push, on a pull request or on a schedule.
+# Tests run first; a failing test stops the deploy. No live smoke test runs here.
+# Repo secrets it needs: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# The hub (games/hub) is not listed: its live deploy uses scripts/build-deploy.mjs
+# (a Cloudflare API upload), not `wrangler deploy`. Deploy it by hand as its README says.
+# Mafia Night is not listed: it keeps its own workflow, deploy-mafia-night.yml, which runs a live smoke test.
+# See docs/deploying.md. Keep the choice list in step with the games that have a wrangler.jsonc.
+name: Deploy game
+
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: Game folder under games/ to deploy
+        type: choice
+        required: true
+        options:
+          - bluff-dice
+          - brass-wallet
+          - code-breaker
+          - council-night
+          - last-letter
+          - odd-card
+          - quest-night
+          - table-questions
+          - two-truths
+
+# Two deploys of the same game never overlap. A queued deploy waits instead of cancelling a running one.
+concurrency:
+  group: deploy-game-${{ inputs.game }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GAME: ${{ inputs.game }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # setup-node fails if its cache file is missing, so cache only when the game has a lockfile.
+      - name: Set up Node (with npm cache)
+        if: ${{ hashFiles(format('games/{0}/package-lock.json', inputs.game)) != '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: games/${{ inputs.game }}/package-lock.json
+
+      - name: Set up Node (no lockfile, no cache)
+        if: ${{ hashFiles(format('games/{0}/package-lock.json', inputs.game)) == '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # --no-workspaces: the root is an npm workspace with no root lockfile, so a plain `npm ci`
+      # in a game folder would fail. Only install when the game has its own lockfile.
+      - name: Install dependencies
+        run: |
+          cd "games/$GAME"
+          if [ -f package-lock.json ]; then
+            npm ci --no-workspaces
+          else
+            echo "No package-lock.json in games/$GAME; skipping npm ci."
+          fi
+
+      - name: Test
+        run: |
+          cd "games/$GAME"
+          if node -e 'process.exit(require("./package.json").scripts?.test ? 0 : 1)'; then
+            npm test
+          else
+            echo "No test script in games/$GAME; skipping tests."
+          fi
+
+      # Wrangler is not in every game's dependencies, so it is fetched at a pinned version.
+      # 4.151.2 is the version resolved in games/mafia-night/package-lock.json.
+      - name: Deploy (wrangler deploy)
+        run: |
+          cd "games/$GAME"
+          npx --yes wrangler@4.151.2 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
