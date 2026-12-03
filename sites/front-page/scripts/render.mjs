@@ -30,6 +30,7 @@ export function render(data) {
 <main id="main">
 <section class="hero"><div class="wrap"><h1 class="display">Games and small sites.</h1><p class="lead">Party games for one room, and a few sites I use. All free, no sign-up.</p></div></section>
 ${group('games', 'Games', data.games)}
+${group('helpers', 'Helper tools', data.helpers)}
 ${group('sites', 'Sites', data.sites)}
 </main>
 <footer class="nk-footer"><div class="wrap nk-footer__in"><p class="nk-footer__sig">Made by Hate the Spurs</p><p class="nk-footer__fine">Hosted on Cloudflare.</p></div></footer>
