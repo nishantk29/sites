@@ -2,7 +2,7 @@
 
 ## Usual path: GitHub Actions
 
-`.github/workflows/deploy.yml` runs only when started by hand (the Actions tab, or `gh workflow run deploy.yml`). It never runs on push, so every deploy is deliberate. Steps: `npm ci`, `npm test`, `npm run deploy` (`wrangler deploy`), then `scripts/live-smoke.mjs` against the live Worker.
+`.github/workflows/deploy-mafia-night.yml` (repo root) runs only when started by hand: the Actions tab, or `gh workflow run deploy-mafia-night.yml --repo nishantk29/sites`. It never runs on push, so every deploy is deliberate. Steps: `npm ci --no-workspaces` in `games/mafia-night`, `npm test`, `npm run deploy` (`wrangler deploy`), then `scripts/live-smoke.mjs` against the live Worker. The copy at `games/mafia-night/.github/workflows/deploy.yml` is inactive; GitHub only reads the repo root.
 
 Repo secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Never commit them.
 
