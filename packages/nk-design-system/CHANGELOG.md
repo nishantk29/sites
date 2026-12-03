@@ -1,3 +1,11 @@
+## 2.1.0 — 2026-12-03
+
+Type face changes from Inter to Geist (variable, self-hosted, SIL OFL), matching the Game Night kit. Sites must re-vendor. The Inter files are removed.
+
+### Changed
+- `--font` and `--font-display` start with "Geist". SF Pro stays as the fallback on Apple devices.
+- `fonts/` holds `geist-var.woff2` and `geist-OFL.txt`. `inter-latin-wght-normal.woff2` and `inter-OFL.txt` are removed.
+
 # Changelog
 
 ## 2.0.0 — 2026-11-22
