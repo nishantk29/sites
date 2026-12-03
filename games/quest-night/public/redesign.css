@@ -280,3 +280,7 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 /* ---- Game Night family header line and Credits: Credits reads as a link, with a 44px tap target */
 .home-count{margin:0;font-weight:600;color:var(--smoke)}
 .credits-box summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--candle);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* the hub's box look on the home panels: a heavy ink edge and a hard shadow, the same as Mafia Night. Quest keeps its navy and gold. */
+.wrap.home .path{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.wrap.home .path .path-title{font-weight:800;letter-spacing:-.02em}
