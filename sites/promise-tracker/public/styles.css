@@ -189,7 +189,8 @@ th { font-weight: var(--w-medium); }
 
 /* Text pages: the wrap keeps the shared edge; only the text column is narrowed. */
 .prose > * + * { margin-top: var(--s4); }
-.prose > :not(.example):not(.nk-links) { max-width: var(--measure); }
+.prose > :not(.example):not(.nk-links) { max-width: 52rem; }
+.hero--page + .section { padding-top: var(--s5); }
 .prose > h1 { max-width: 20ch; }
 .prose > h2 { margin-top: var(--s7); }
 .prose ul:not(.nk-links), .prose ol:not(.example__steps) { padding-left: 1.2em; }
