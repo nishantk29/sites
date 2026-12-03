@@ -7,7 +7,7 @@ import { hasFilters, itemMatches, searchText } from './filters.js';
 import { ACTION_WEIGHT_SHARE_CAP, PROMISE_SECTIONS, dateOfDay, dayOfTerm, promiseScore, stagedScore } from './score.js';
 import { compareChart, gauge, historyIsThin, monthlyProgress, progressOverTime, statusBar, topicBreakdown, topicRows } from './charts.js';
 
-export const SITE_NAME = 'Promise Tracker';
+export const SITE_NAME = 'Policy Receipts';
 export const SITE_ORIGIN = 'https://promises.hatethespurs.com';
 export const NOT_GATHERED = 'We haven’t gathered and checked this person’s promises yet.';
 export const NOT_SOURCED = 'We haven’t sourced this person’s promises yet.';

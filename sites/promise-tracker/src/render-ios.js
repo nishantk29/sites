@@ -523,7 +523,7 @@ export function renderCredits(politicians = []) {
 </div>`;
   return iosLayout({
     title: `Photo credits | ${SITE_NAME}`,
-    description: 'Licences and attribution for photographs used on Promise Tracker.',
+    description: 'Licences and attribution for photographs used on Policy Receipts.',
     body,
     updated: maxDate(politicians.map(lastUpdated)),
     canonical: `${SITE_ORIGIN}/credits/`,

@@ -30,7 +30,7 @@ export function ogSvg(p, { photoDataUri = null } = {}) {
   let y = 0;
   const parts = [];
   parts.push(`<rect width="${OG_W}" height="${OG_H}" fill="${C.bg}"/>`);
-  parts.push(`<text x="80" y="104" font-size="30" font-weight="600" fill="${C.ink}">Promise Tracker</text>`);
+  parts.push(`<text x="80" y="104" font-size="30" font-weight="600" fill="${C.ink}">Policy Receipts</text>`);
   parts.push(`<text x="80" y="200" font-size="32" fill="${C.ink2}">${esc(p.office)}</text>`);
   parts.push(`<text x="80" y="${200 + nameSize + 12}" font-size="${nameSize}" font-weight="500" letter-spacing="-2" fill="${C.ink}">${esc(p.name)}</text>`);
   y = 200 + nameSize + 12;

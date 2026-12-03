@@ -1,4 +1,4 @@
-# Promise Tracker: feature map
+# Policy Receipts: feature map
 
 Read this before a change, then open only the files listed for the feature.
 
