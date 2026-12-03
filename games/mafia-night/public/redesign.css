@@ -563,3 +563,8 @@ main.wrap.home > .site-foot{margin:0;padding:var(--f-s4) 0 var(--f-s5);border-to
   #app main.wrap.home > .site-foot{grid-area:foot;margin-top:var(--f-s4)}
 }
 @media (min-width:1200px){#app main.wrap.home{column-gap:var(--f-s8)}}
+/* the home menu uses the hub's bold boxes in Mafia's own colours: red for Host and Join, gold for Play offline */
+main.wrap.home .path-list .path{background:#8E1F24;color:#F1E6D2}
+main.wrap.home .path-list .path .path-title,main.wrap.home .path-list .path .muted,main.wrap.home .path-list .path .path-ico,main.wrap.home .path-list .path .path-go{color:#F1E6D2}
+main.wrap.home .path-list .path-local{background:var(--brass)}
+main.wrap.home .path-list .path-local .path-title,main.wrap.home .path-list .path-local .muted,main.wrap.home .path-list .path-local .path-ico,main.wrap.home .path-list .path-local .path-go{color:#1B1410}

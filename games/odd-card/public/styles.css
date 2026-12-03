@@ -73,7 +73,14 @@ noscript p{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--pad-r
 .allgames svg{width:20px;height:20px;flex:none}
 @media (min-width:900px){
   :root{--page-max:960px}
-  .home-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  /* the Gilded layout: title and How to play on the left, the three actions on the right */
+  main.wrap.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);align-items:start}
+  main.wrap.home > .home-grid{display:contents}
+  main.wrap.home > .allgames{grid-column:1 / -1;grid-row:1}
+  main.wrap.home > header{grid-column:1;grid-row:2}
+  main.wrap.home > .home-grid > .actions{grid-column:2;grid-row:2;margin-top:var(--s5)}
+  main.wrap.home > .home-grid > .how{grid-column:1;grid-row:3;margin-top:var(--s5)}
+  main.wrap.home > .credits{grid-column:1 / -1;grid-row:4}
 }
 
 /* stage cards: each keeps its own colour in both modes */

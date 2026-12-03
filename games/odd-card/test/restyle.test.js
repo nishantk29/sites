@@ -123,7 +123,8 @@ test('the front page: three main actions in order, one primary, and the footer i
 
 test('desktop: one centred column on tablets and laptops, a two-column home from 900px', () => {
   assert.match(CSS, /@media \(min-width:760px\)\{:root\{--page-max:720px\}\}/);
-  assert.match(CSS, /@media \(min-width:900px\)\{\s*:root\{--page-max:960px\}\s*\.home-grid\{grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/);
+  assert.match(CSS, /@media \(min-width:900px\)\{\s*:root\{--page-max:960px\}\s*\/\*[^*]*\*\/\s*main\.wrap\.home\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/);
+  assert.match(CSS, /main\.wrap\.home > \.home-grid\{display:contents\}/);
 });
 
 test('service worker: the precache lists the kit font and stylesheet, and its VERSION matches the files', () => {
