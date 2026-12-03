@@ -4,7 +4,7 @@
    Motion: transform and opacity only, ease cubic-bezier(.2,.8,.2,1). All of it is off with reduced motion / data-fx="off".
    ====================================================================================== */
 @font-face{font-family:"Mafia Deco";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/mafia-deco-400-core.woff2) format("woff2");unicode-range:U+20-7E,U+A0,U+B7,U+D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+2212}@font-face{font-family:"Mafia Deco";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/mafia-deco-400-ext.woff2) format("woff2");unicode-range:U+1,U+A1-B6,U+B8-D6,U+D8-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+201A,U+201E,U+2039-203A,U+2044,U+20AC,U+2122}
-:root{--font-display:"Mafia Deco","Rubik",system-ui,sans-serif;--ease-butter:cubic-bezier(.2,.8,.2,1);--blood:#B3121F;--blood-deep:#6E0A14}
+:root{--font-display:"Mafia Deco","Geist",system-ui,sans-serif;--ease-butter:cubic-bezier(.2,.8,.2,1);--blood:#B3121F;--blood-deep:#6E0A14}
 html{background:#0B0B0D;hyphens:manual}
 *{hyphens:none}
 
@@ -77,7 +77,7 @@ html[data-shell="host"] .bg-art .moon,html[data-shell="player"] .bg-art .moon{op
   font-family:var(--font-display);font-weight:800;font-size:1.3rem;line-height:1.02;letter-spacing:.03em;text-transform:uppercase;color:var(--tn)}
 .role-also,.variant-team{max-width:100%;font-family:var(--font-ui);font-weight:500;font-size:12.5px;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--ta);opacity:.9;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
-.alias-more{display:inline-block;margin-left:6px;padding:0 7px;border-radius:var(--f-r-pill);background:rgba(255,255,255,.14);color:var(--tn);font-weight:700;font-size:11.5px}
+.alias-more{display:inline-block;margin-left:6px;padding:0 7px;border-radius:var(--f-r-field);background:rgba(255,255,255,.14);color:var(--tn);font-weight:700;font-size:11.5px}
 .role-count{position:absolute;top:8px;right:8px;display:grid;place-items:center;min-width:26px;height:26px;border-radius:var(--f-r-round);background:var(--blood);color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 2px #1B1B1F}
 .role-info{position:absolute;top:2px;left:2px;width:44px;height:44px;color:var(--ta);opacity:.8}
 .role-info .ui-ico{width:18px;height:18px}
@@ -250,7 +250,7 @@ html.hub-in .home-intro .home-paths > *{animation:none}
    `:not(#v2)` lifts the selectors above the older button layers in styles.css without !important.
    Display = Limelight (wordmark, titles, role names, check results, win headings). Everything else = Rubik.
    ====================================================================================== */
-:root{--font-ui:var(--f-ui-font,"Rubik",system-ui,sans-serif);--font-voice:var(--font-ui)}
+:root{--font-ui:var(--f-ui-font,"Geist",system-ui,sans-serif);--font-voice:var(--font-ui)}
 
 /* ---- Rubik: labels, tabs, small headings, codes, errors, sentences ---- */
 h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.appbar-title,.faq-q summary,.home-how h3,.log-round,.tally,.code,.room-code,.code-show-code,
@@ -267,7 +267,7 @@ h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.appbar-title,.faq-q
   font-family:var(--f-display-font);font-synthesis:none;font-weight:400}
 
 /* ---- buttons: gold primary / outlined secondary / red-outlined danger ---- */
-.btn:not(#v2){min-height:var(--f-btn-h);padding:0 var(--s5);border:2px solid var(--brass);border-radius:var(--f-r-pill);background:var(--brass);color:var(--on-brass);
+.btn:not(#v2){min-height:var(--f-btn-h);padding:0 var(--s5);border:2px solid var(--brass);border-radius:var(--f-r-field);background:var(--brass);color:var(--on-brass);
   font:600 var(--fs-md)/1.2 var(--font-ui);letter-spacing:0;text-transform:none;white-space:nowrap;text-overflow:clip;box-shadow:none;filter:none;
   transition:transform var(--f-release) var(--f-ease)}
 .btn.big:not(#v2){display:flex;width:100%;min-height:var(--f-btn-h);font-size:var(--fs-md);letter-spacing:0}
@@ -323,7 +323,7 @@ h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.appbar-title,.faq-q
 .appbar{position:sticky}
 .appbar-mark-label{display:none}
 .appbar .appbar-title{flex:1 1 auto;min-width:0;overflow:visible}
-.appbar-code{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;margin:0;padding:0 var(--s3);border:1px solid var(--rule-strong,var(--rule));border-radius:var(--f-r-pill);background:var(--panel-2);color:var(--candle);font-family:var(--font-ui);font-size:var(--fs-sm);white-space:nowrap}
+.appbar-code{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;margin:0;padding:0 var(--s3);border:1px solid var(--rule-strong,var(--rule));border-radius:var(--f-r-field);background:var(--panel-2);color:var(--candle);font-family:var(--font-ui);font-size:var(--fs-sm);white-space:nowrap}
 .appbar-code .code{font-size:1.05rem;font-weight:700;letter-spacing:.08em}
 .appbar-code svg{width:16px;height:16px;opacity:.7}
 @media (hover:hover){.appbar-code:hover{border-color:var(--brass)}}
@@ -351,7 +351,7 @@ html[data-fx="off"] .night-progress i{transition:none}
 .cue-body .tell-say{display:block}
 .story-tag{font-family:var(--font-ui);font-size:var(--fs-sm);font-weight:700;color:var(--brass)}
 .story-notes,.story-prep,.cue-body .note.is-private{font-family:var(--font-ui);font-size:var(--fs-sm);color:var(--smoke)}
-.private-tag{margin-left:var(--s2);padding:1px var(--s2);border:1px solid var(--rule-strong,var(--rule));border-radius:var(--f-r-pill);font-size:var(--fs-xs);font-weight:600;color:var(--smoke)}
+.private-tag{margin-left:var(--s2);padding:1px var(--s2);border:1px solid var(--rule-strong,var(--rule));border-radius:var(--f-r-field);font-size:var(--fs-xs);font-weight:600;color:var(--smoke)}
 .next-line{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:44px;padding:0 var(--s3);margin:0 0 var(--s3);background:none;border:1px dashed var(--rule-strong,var(--rule));border-radius:var(--f-r-field);color:var(--smoke);font-family:var(--font-ui);font-size:var(--fs-sm);text-align:left}
 .next-line .next-tag{font-weight:700;color:var(--brass)}
 .earlier{margin:0 0 var(--s4);border:1px solid var(--rule);border-radius:var(--f-r-card);background:var(--panel)}
@@ -427,14 +427,14 @@ html[data-fx="off"] .check-card{animation:none}
 /* ======================================================================================
    Type tone-down (design review 2026-10-28: "you might be overdoing the artdeco font"). Limelight stays in Mafia, for headings
    and titles only: the wordmark, page and section titles, the role card's name, win headings and the big-caps check card.
-   Body text, Say lines, buttons, labels, role names in lists, FAQ and rules text use Rubik.
+   Body text, Say lines, buttons, labels, role names in lists, FAQ and rules text use Geist.
    Mafia owns its display font here, so a change to the shared family.css can't take it away.
    Metric-matched fallbacks keep lines from jumping when the web fonts arrive (font-display:swap).
    ====================================================================================== */
 @font-face{font-family:"Limelight Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:118%;ascent-override:77%;descent-override:26%;line-gap-override:0%}
-@font-face{font-family:"Rubik Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:103.5%;ascent-override:90%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"Geist Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:103.5%;ascent-override:90%;descent-override:24%;line-gap-override:0%}
 :root{--mafia-display:"Mafia Deco","Limelight Fallback",serif;--f-display-font:var(--mafia-display);--font-display:var(--mafia-display);
-  --font-ui:"Rubik","Rubik Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--font-voice:var(--font-ui)}
+  --font-ui:"Geist","Geist Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--font-voice:var(--font-ui)}
 .wordmark,h1,h2,.phase-title,.block-title,.path-title,.table-phase,.home-how-title,.rcard-name,.fx-pop-name,.fx-v-team,.fx-stamp,.check-text,.suggest-title,.hw-title{font-family:var(--mafia-display)}
 .role-name,.rrow-role,.suggest-name,.home-rules b,.faq-roles b,.faq-q summary,.faq-a,.btn,.tabbar button,.role-filter button,.code,.room-code{font-family:var(--font-ui);text-transform:none;letter-spacing:0}
 .role-name,.rrow-role,.suggest-name,.home-rules b{font-weight:700}
@@ -489,3 +489,6 @@ html[data-shell="host"]{scroll-padding-bottom:calc(var(--tabbar-h) + 104px + env
 .check-card.is-mafia .check-text{color:oklch(70% 0.15 25)}
 .check-card .check-text{color:oklch(94% 0.03 80)}
 .check-card.is-role .check-text{color:var(--brass)}
+
+/* ---- flat Geist pass (2026-12-03): header player count; footer is Credits only ---- */
+.home-count{margin:var(--s2) 0 0;font-size:var(--fs-sm);color:var(--smoke)}

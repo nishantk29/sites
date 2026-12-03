@@ -197,7 +197,9 @@ function home() {
     <div class="home-hero">
       <div class="card-fan" aria-hidden="true"><span class="rcard-back"><span class="rcard-back-mark">${ui('brand')}</span></span></div>
       <h1 class="wordmark">${wordmark()}</h1>
-      <p class="lede">Night falls. Pick how your table plays.</p>
+      <p class="lede">Pick how your table plays.</p>
+      
+      <p class="home-count">5 to 50 players, one table</p>
     </div>
     <div class="home-paths">
       <ul class="path-list" aria-label="How do you want to play?">
@@ -211,7 +213,7 @@ function home() {
       </ul>
       <a class="home-rules" href="#/faq"><span><b>Rules &amp; FAQ</b><small>Roles, play modes and tricky calls.</small></span>${ui('caret-down')}</a>
       ${suggestions()}
-      <section class="home-how"><h2 class="home-how-title">How to Play</h2>
+      <section class="home-how"><h2 class="home-how-title">How to play</h2>
         <ol class="how">
           <li><h3>Deal</h3><p>Host a game on this screen. Players join with the room code, and each gets a secret role.</p></li>
           <li><h3>Night</h3><p>Everyone closes their eyes. The Host wakes each role in turn and taps their pick.</p></li>
