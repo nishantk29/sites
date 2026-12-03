@@ -28,7 +28,8 @@ const sw = fs.readFileSync(swPath, 'utf8');
 const block = sw.match(/const PRECACHE = \[([\s\S]*?)\n\]/);
 if (!block) { console.error('stamp-sw: no PRECACHE list in sw.js'); process.exit(1); }
 const listed = [...block[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
-const want = ['/', ...files.filter((f) => f !== '/index.html')];
+// PDFs are fetched on demand and cached on first use (test/pdf-lazy.test.js), so they are never precached.
+const want = ['/', ...files.filter((f) => f !== '/index.html' && !/^\/print\/.*\.pdf$/i.test(f))];
 if (listed.join('\n') !== want.join('\n')) {
   const miss = want.filter((f) => !listed.includes(f)), extra = listed.filter((f) => !want.includes(f));
   console.error(`stamp-sw: PRECACHE is out of date (missing ${miss.join(', ') || 'none'}; extra ${extra.join(', ') || 'none'}). Run make-pwa locally and commit.`);

@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '5e5fea7ee4';
+const VERSION = '639e8cb135';
 const PREFIX = 'quest-';
 const CACHE = PREFIX + VERSION;
 
@@ -11,15 +11,9 @@ const SHELL = '/';
 const PRECACHE = [
   '/',
   '/404.html',
-  '/fonts/LICENSE-cinzel.txt',
-  '/fonts/LICENSE-rubik.txt',
-  '/fonts/alegreya-italic-print.woff2',
-  '/fonts/alegreya-sans-400-print.woff2',
-  '/fonts/alegreya-sans-700-print.woff2',
-  '/fonts/cinzel-600-print.woff2',
-  '/fonts/cinzel-800-core.woff2',
-  '/fonts/cinzel-800-ext.woff2',
-  '/fonts/rubik-var.woff2',
+  '/family.css',
+  '/fonts/LICENSE-geist.txt',
+  '/fonts/geist-var.woff2',
   '/fx.css',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',
@@ -68,7 +62,7 @@ const PRECACHE = [
   '/redesign.css',
   '/setup.css',
   '/styles.css',
-  '/theme.css'
+  '/theme.css',
 ];
 
 const isLive = (url) => url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/');

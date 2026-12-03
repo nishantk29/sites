@@ -310,13 +310,13 @@ function gameMain(v) {
 
 // ---------------------------------------------------------------- lobby (the setup part of the Host dashboard)
 const MODES = [['phone', 'Phones Mode', 'Every player uses their own phone. Your role and cards stay hidden until you hold to reveal. Works online too.'],
-  ['hybrid', 'Hybrid', 'Mix real cards and phones. Choose each piece below.'],
+  ['hybrid', 'Hybrid', 'Use real cards for some parts and phones for the rest. Choose each piece below.'],
   ['physical', 'Host-Only Mode', 'Real cards on the table. This phone is the board and tracker.']];
 const PIECE_TEXT = { roles: ['Secret Cards', 'role'], votes: ['Approve / Reject Votes', 'vote'], cards: ['Success / Sabotage Cards', 'quest card'] };
 const HOUSE = [
-  ['lantern', 'The Lantern', 'Official optional rule. After quests 2, 3, and 4, the holder learns one player’s side. Best at 7+.'],
+  ['lantern', 'The Lantern', 'An optional rule. After quests 2, 3 and 4, the holder learns one player’s side. Best at 7 or more.'],
   ['anonVotes', 'Anonymous Votes', 'Show only the count of approves and rejects, not who voted how.'],
-  ['noClaims', 'No-Claims Mode', 'Turns off posting claims in the chat. Claims are made out loud.'],
+  ['noClaims', 'No-Claims Mode', 'No claims in the chat. Claims are made out loud.'],
   ['sitOut', 'Host sits out', 'The Host doesn’t get a card and sees the whole deal on their own phone.'],
 ];
 function lobbyPlain(v) {
@@ -509,7 +509,7 @@ function steppersHtml(n, settings, host) {
 
 function balanceTips(n, s) {
   const tips = [];
-  if (!s.merlin) tips.push('Without Merlin the Loyal Servants have no information: Evil usually does well.');
+  if (!s.merlin) tips.push('Without Merlin, the Loyal Servants have no information, and Evil usually does well.');
   if (s.percival && !s.morgana) tips.push('Percival without Morgana finds Merlin for sure, which helps the Loyal Servants a lot.');
   if (s.morgana && !s.percival) tips.push('Morgana only matters if Percival is in play.');
   if (n <= 6 && (s.mordred || s.oberon)) tips.push('Mordred and Oberon are strong at small tables.');
@@ -521,7 +521,7 @@ function cardGuideBlock(n, settings, house) {
   const rc = roleCards(n, settings);
   if (rc.error) return '';
   return `<section class="stage"><h2 class="block-title">Card Setup for ${n}</h2>
-    <p class="muted">Shuffle these ${n} cards and deal one face down to each player. Red is Loyal, black is Evil.</p>
+    <p class="muted">Shuffle these ${n} cards and deal one face down to each player. Red means Loyal and black means Evil.</p>
     <ul class="card-key">${rc.cards.map((c) => `<li class="a-${ROLES[c.role].side}"><b class="pc ${/[♥♦]/.test(c.card) ? 'is-red' : ''}">${c.card}</b> ${esc(ROLES[c.role].name)}</li>`).join('')}</ul>
     <ul class="tips">${[CARD_PIECES.approve, CARD_PIECES.reject, CARD_PIECES.success, CARD_PIECES.sabotage, CARD_PIECES.crown, ...(house.lantern ? [CARD_PIECES.lantern, CARD_PIECES.loyalty] : [])].map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>`;
 }
@@ -620,7 +620,7 @@ function stage(v) {
       ${D}</section>`;
     const ready = g.ready.includes(me.id);
     return `<section class="stage reveal-stage"><h1 class="phase-title">Your Secret Card</h1>
-      ${say('Shield your screen. Hold the card to see it, then let go.')}
+      ${say('Shield your screen before you hold the card to see it.')}
       ${cardView(v, true)}
       ${ready ? '<p class="muted center">Waiting for the others to read their cards…</p>' : '<button class="btn big" data-a="ready">I’m ready</button>'}
       ${D}</section>`;
