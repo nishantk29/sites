@@ -73,7 +73,7 @@ export function renderOgPng(svg, fontFile) {
 }
 
 export async function buildOg({ dirs = [DATA_DIR], outDir = OUT_DIR } = {}) {
-  const fontFile = await ensureTtf(join(ROOT, 'public', 'ds', 'fonts', 'inter-latin-wght-normal.woff2'));
+  const fontFile = await ensureTtf(join(ROOT, 'public', 'ds', 'fonts', 'geist-var.woff2'));
   mkdirSync(outDir, { recursive: true });
   const written = [];
   for (const { data: p } of dirs.flatMap((d) => loadPoliticianFiles(d))) {

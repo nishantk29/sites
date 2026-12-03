@@ -74,7 +74,7 @@ describe('share card', () => {
     expect(svg).toContain('4.7');
     expect(svg).toContain('83 promises');
     expect(svg).not.toMatch(/Gradient/);
-    const png = renderOgPng(svg, await ensureTtf(join(ROOT, 'public', 'ds', 'fonts', 'inter-latin-wght-normal.woff2')));
+    const png = renderOgPng(svg, await ensureTtf(join(ROOT, 'public', 'ds', 'fonts', 'geist-var.woff2')));
     expect(png.subarray(1, 4).toString()).toBe('PNG');
     expect(png.readUInt32BE(16)).toBe(OG_W);
     expect(png.readUInt32BE(20)).toBe(OG_H);
