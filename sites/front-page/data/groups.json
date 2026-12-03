@@ -1,11 +1,51 @@
 {
   "games": [
-    { "name": "Game Night", "href": "https://gamenight.hatethespurs.com/", "host": "gamenight.hatethespurs.com", "desc": "Party games for one room, played on everyone’s phone.", "mark": "dice", "fill": "#0E7A4B", "text": "#FFF7E6" },
-    { "name": "Helper tools", "href": "https://gamenight.hatethespurs.com/#helpers", "host": "gamenight.hatethespurs.com", "desc": "Small tools for the games, like Brass Wallet for Brass: Birmingham.", "mark": "wallet", "fill": "#2A2620", "text": "#F3E9D8" }
+    {
+      "name": "Game Night",
+      "href": "https://gamenight.hatethespurs.com/",
+      "host": "gamenight.hatethespurs.com",
+      "desc": "Party games for one room. Everyone plays on their own phone.",
+      "mark": "dice",
+      "fill": "#0E7A4B",
+      "text": "#FFF7E6"
+    },
+    {
+      "name": "Helper tools",
+      "href": "https://gamenight.hatethespurs.com/#helpers",
+      "host": "Shelf in Game Night",
+      "desc": "Small tools for game night. Today that is Brass Wallet, which keeps the money and turn order for Brass: Birmingham.",
+      "mark": "wallet",
+      "fill": "#2A2620",
+      "text": "#F3E9D8"
+    }
   ],
   "sites": [
-    { "name": "Policy Receipts", "href": "https://promises.hatethespurs.com/", "host": "promises.hatethespurs.com", "desc": "Each promise the mayor made, and whether it was kept.", "mark": "stamp", "fill": "#C8102E", "text": "#FFFFFF" },
-    { "name": "NYC Trains", "href": "https://trains.hatethespurs.com/", "host": "trains.hatethespurs.com", "desc": "When the next train reaches the stops you save.", "mark": "train", "fill": "#2F6FCF", "text": "#FFFFFF" },
-    { "name": "Reelmap", "href": "https://watch.hatethespurs.com/", "host": "watch.hatethespurs.com", "desc": "Search a movie or show and see where it streams.", "mark": "film", "fill": "#17317E", "text": "#FFFFFF" }
+    {
+      "name": "Policy Receipts",
+      "href": "https://promises.hatethespurs.com/",
+      "host": "promises.hatethespurs.com",
+      "desc": "A record of what politicians promised and did, with a source for each item.",
+      "mark": "stamp",
+      "fill": "#C8102E",
+      "text": "#FFFFFF"
+    },
+    {
+      "name": "NYC Trains",
+      "href": "https://trains.hatethespurs.com/",
+      "host": "trains.hatethespurs.com",
+      "desc": "Live arrivals for NYC subway, LIRR and PATH stations you save.",
+      "mark": "train",
+      "fill": "#2F6FCF",
+      "text": "#FFFFFF"
+    },
+    {
+      "name": "Reelmap",
+      "href": "https://watch.hatethespurs.com/",
+      "host": "watch.hatethespurs.com",
+      "desc": "Search a movie or show to see which countries and streaming services carry it.",
+      "mark": "film",
+      "fill": "#17317E",
+      "text": "#FFFFFF"
+    }
   ]
 }
