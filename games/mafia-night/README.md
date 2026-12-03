@@ -94,5 +94,5 @@ A manual GitHub Actions workflow (`.github/workflows/deploy-mafia-night.yml` at 
 
 - Role icons: [game-icons.net](https://game-icons.net) by Lorc, Delapouite and contributors, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Interface icons: [Phosphor](https://phosphoricons.com), MIT.
-- Fonts: Rubik and Limelight (shipped as a subset named "Mafia Deco"), plus Alegreya Sans for print, all SIL Open Font License. See [scripts/fonts/README.md](scripts/fonts/README.md).
+- Fonts: Geist, and Limelight (shipped as a subset named "Mafia Deco") for display, plus Alegreya Sans for print, all SIL Open Font License. See [scripts/fonts/README.md](scripts/fonts/README.md).
 - Some roles take ideas from the wider Mafia and EpicMafia community, written in our own words.

@@ -86,7 +86,7 @@ function roleCard(v) {
         <div class="rcard-face rcard-back" aria-hidden="true"><span class="rcard-back-mark">${ui('brand')}</span></div>
       </div>
     </div>
-    <button type="button" class="secret-hold" data-hold aria-label="Hold to reveal your role. Press and hold, or hold Space or Enter. It hides again after 3 seconds."><span class="secret-veil" aria-hidden="true">${ui('eye')}<span>Swipe up to reveal</span><small>Make sure nobody is looking</small></span></button></div>
+    <button type="button" class="secret-hold" data-hold aria-label="Hold to reveal your role. Press and hold, or hold Space or Enter. It hides again after 3 seconds."><span class="secret-veil" aria-hidden="true">${ui('eye')}<span>Hold to reveal</span><small>Make sure nobody is looking</small></span></button></div>
     <div class="secret-rest" ${hid}>${me.target || team || me.knows.length ? `<div class="dossier">
       ${me.target ? `<p class="note">Your target: <b>${esc(me.target)}</b></p>` : ''}${team}
       ${me.knows.length ? `<p class="note">The Mafia are: ${me.knows.map((t) => `<b>${esc(t.name)}</b>`).join(', ')}</p>` : ''}</div>` : ''}
@@ -108,7 +108,7 @@ function notes(v) {
     <button type="button" class="disclosure" aria-expanded="${open}" aria-controls="my-notes" data-a="toggleUi" data-k="notesOpen">
       ${ui('caret-down', open ? 'is-open' : '')} ${ui('note')} My notes <span class="disclosure-value">${text ? 'Saved on this phone' : 'Only you can see them'}</span></button>
     <div class="disclosure-body" id="my-notes" ${open ? '' : 'hidden'}>
-      <div class="field"><textarea data-i="myNotes" rows="6" maxlength="4000" placeholder="Who claimed what, who you trust, who voted for whom. Saved on this phone only." aria-label="My notes">${esc(text)}</textarea></div>
+      <div class="field"><textarea data-i="myNotes" rows="6" maxlength="4000" placeholder="Notes for you alone. Saved on this phone only." aria-label="My notes">${esc(text)}</textarea></div>
     </div></section>`;
 }
 
