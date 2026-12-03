@@ -12,4 +12,5 @@ Every Game Night game lives here, one folder each. Live apps keep their own `wra
 | `odd-card` | Live |
 | `bluff-dice` | In progress |
 | `imposter-night` | Placeholder (README only) |
-| `spark`, `code-breaker`, `code-duel`, `deduce`, `last-letter`, `odd-one-out` | Placeholders (README only) |
+| `code-breaker` | Built (solo Mastermind), not live yet |
+| `spark`, `code-duel`, `deduce`, `last-letter`, `odd-one-out` | Placeholders (README only) |

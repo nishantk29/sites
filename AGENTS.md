@@ -2,6 +2,13 @@
 
 One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Build, anything added later). `CLAUDE.md` just points here, so there is one copy to maintain. If a rule is wrong, fix it here in a PR rather than working around it.
 
+## Where the other rules and records live
+
+- Notion is the shared memory for every agent. Start at the Agent guide: https://app.notion.com/p/40fc298520838131b9f7de4381336f41
+- The "Websites" and "Game Night" memories in Notion record each site's domain, Worker and status, and the standing decisions (who may deploy, what is frozen). Read them before touching a live site.
+- This file is the code and design rulebook. If Notion and this file disagree on code or design, this file wins; on deploys, money and approvals, Notion wins. Fix whichever is stale.
+- Docs, Sheets and Slides go in Google Drive, not in this repo.
+
 ## Layout
 
 - `games/<name>/`: party games. Each has its own `wrangler.jsonc` and deploys from its own folder with `npx wrangler deploy`. `games/hub` is the Game Night front page. Folders with only a README are placeholders.
