@@ -95,7 +95,7 @@ function reduceOnce(t, actor, msg, rng, now) {
     }
     if (t.phase !== 'setup') return err('That game has started. Ask the host for an open seat.');
     if (t.seats.length >= R.MAX_PLAYERS) return err(`The table is full (${R.MAX_PLAYERS} players).`);
-    if (nameTaken(t, name)) return err('That name is taken. Pick another.');
+    if (nameTaken(t, name)) return err('That name’s taken. Try another.');
     const s = newSeat(t, name, 'remote', rng); t.seats.push(s);
     return ok({ seatId: s.id, token: s.token });
   }
@@ -110,7 +110,7 @@ function reduceOnce(t, actor, msg, rng, now) {
       if (t.seats.length >= R.MAX_PLAYERS) return err(`The table is full (${R.MAX_PLAYERS} players).`);
       let name = cleanName(msg.name);
       if (!name) { let n = t.seats.length + 1; while (nameTaken(t, `Player ${n}`)) n++; name = `Player ${n}`; }
-      if (nameTaken(t, name)) return err('That name is taken. Pick another.');
+      if (nameTaken(t, name)) return err('That name’s taken. Try another.');
       const s = newSeat(t, name, 'local', rng, msg.isHost ? { host: true } : {}); t.seats.push(s);
       return ok({ seatId: s.id });
     }
@@ -119,7 +119,7 @@ function reduceOnce(t, actor, msg, rng, now) {
       const name = cleanName(msg.name);
       if (!seat) return err('Pick a seat.');
       if (!name) return err('Type a name first.');
-      if (nameTaken(t, name, seat.id)) return err('That name is taken. Pick another.');
+      if (nameTaken(t, name, seat.id)) return err('That name’s taken. Try another.');
       const old = seat.name; seat.name = name;
       if (t.phase !== 'setup') log(t, now, seat, `Host renamed ${old} to ${name}.`);
       return ok();

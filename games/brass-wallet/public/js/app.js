@@ -117,7 +117,7 @@ async function startTable() {
     store.set(K.host(code), hostKey);
     try { history.replaceState(null, '', `/?room=${code}`); } catch { /* sandboxed */ }
     A.busy = false; openRoom(code);
-  } catch { A.busy = false; A.err = 'Can’t reach the server. Check your connection, or play on this phone only.'; render(); }
+  } catch { A.busy = false; A.err = 'Can’t reach the server. Check your connection, or play on this phone.'; render(); }
 }
 function startLocal(resume) {
   if (resume) { try { T = JSON.parse(store.get(K.local)); } catch { T = null; } }
@@ -131,7 +131,7 @@ async function joinCode(raw) {
   try {
     const res = await fetch(`/api/room/${code}`);
     A.busy = false;
-    if (!res.ok) { A.err = 'No table has that code. Check it with the host.'; return render(); }
+    if (!res.ok) { A.err = 'No table has that code. Ask the host to check it.'; return render(); }
   } catch { A.busy = false; A.err = 'Can’t reach the server. Check your connection.'; return render(); }
   openRoom(code);
 }
@@ -147,8 +147,8 @@ function startScreen() {
   const saved = store.get(K.local);
   return `<nav class="top" aria-label="Game Night"><a class="link" href="https://gamenight.hatethespurs.com">All games</a></nav>
 <main style="padding-top:var(--s7);gap:var(--s6)">
- <div><h1 class="disp" style="font-size:3.4rem;line-height:.95">Brass <br>Wallet</h1><p class="tint" style="margin-top:var(--s3)">Money, loans, income and turn order for Brass: Birmingham. The board stays on the table.</p></div>
- <div style="display:flex;gap:var(--s3)"><span class="coin" style="width:72px;height:72px"><span>£${R.START_MONEY}</span></span><p class="sm tint" style="flex:1;align-self:center">Everyone starts with £${R.START_MONEY} and £0 income.</p></div>
+ <div><h1 class="disp" style="font-size:3.4rem;line-height:.95">Brass <br>Wallet</h1><p class="tint" style="margin-top:var(--s3)">Keeps the money straight for your Brass: Birmingham game. The board can stay on the table.</p></div>
+ <div style="display:flex;gap:var(--s3)"><span class="coin" style="width:72px;height:72px"><span>£${R.START_MONEY}</span></span><p class="sm tint" style="flex:1;align-self:center">Everyone starts with £${R.START_MONEY} and no income.</p></div>
  <section style="display:grid;gap:var(--s2)"><p class="grp">Join a table</p><form class="field${A.err && A.page === 'start' ? ' err' : ''}" data-form="join"><input id="code" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Room code" aria-label="Room code" value="${esc(A.draft.code || '')}" data-in="code"><button class="add" type="submit"${A.busy ? ' disabled' : ''}>Join</button></form>
  ${A.err ? `<p class="why" role="alert" style="text-align:left;color:oklch(80% 0.1 50)">${esc(A.err)}</p>` : ''}</section>
  <p class="sm tint">No internet? <button class="link" data-act="local">Play on this phone only</button>${saved ? ` <button class="link" data-act="resume">Pick up the saved table</button>` : ''}</p>
@@ -156,7 +156,7 @@ function startScreen() {
 }
 // Credits only: the one footer on the home screen. Credits is a disclosure styled as a link, so it works without JavaScript.
 const creditsFooter = () => `<footer class="credits"><details><summary>Credits</summary>
- <p class="sm">Brass: Birmingham is published by Roxley. This is an unofficial companion app. It has no Roxley art and copies no rules text. The numbers come from the Roxley rulebook, version 2018.11. The font is Geist, under the SIL Open Font License 1.1.</p></details></footer>`;
+ <p class="sm">Brass: Birmingham is published by Roxley. This is an unofficial companion app. The app doesn’t use Roxley’s art or copy its rules text. The numbers come from the 2018 Roxley rulebook. The font is Geist, under the SIL Open Font License 1.1.</p></details></footer>`;
 
 function joinScreen() {
   const l = A.lobby || {};
@@ -174,7 +174,7 @@ function joinScreen() {
 function setupScreen(v) {
   const m = me(); const n = v.seats.length;
   if (!m.host) {
-    return `${barHtml('Table ' + v.code, 'Waiting for the host to start')}<main style="padding-top:var(--s5);gap:var(--s4)"><p class="sm tint">You’re in. The host starts the game once everyone has a seat.</p>
+    return `${barHtml('Table ' + v.code, 'Waiting for the host to start')}<main style="padding-top:var(--s5);gap:var(--s4)"><p class="sm tint">You’re in. The host will start once everyone has a seat.</p>
  <ul class="rows">${v.seats.map((s) => `<li>${tok(s, 's')}<span class="t"><b>${esc(s.name)}${s.id === m.seatId ? ' (you)' : ''}</b><span>${seatWhere(s)}</span></span></li>`).join('')}</ul></main>${tableDock()}`;
   }
   const open = v.seats.find((s) => s.open);
@@ -185,14 +185,14 @@ function setupScreen(v) {
   return `${barHtml('Your table', `${R.MIN_PLAYERS} to ${R.MAX_PLAYERS} players`)}
 <main style="padding-top:var(--s5);gap:var(--s4)">
  ${v.code ? `<p class="sm tint" style="display:flex;align-items:center;gap:8px">${icon('qr-f', 'sm')}Players join with code <b style="color:var(--ink);letter-spacing:.08em">${esc(v.code)}</b><button class="link" style="margin-left:auto" data-act="qr">${A.qr ? 'Hide QR' : 'Show QR'}</button></p>${qr}`
-   : `<p class="sm tint" style="display:flex;align-items:center;gap:8px">${icon('phone', 'sm')}This table is on this phone only. There is no room code.</p>`}
+   : `<p class="sm tint" style="display:flex;align-items:center;gap:8px">${icon('phone', 'sm')}This table lives on this phone. No code needed.</p>`}
  <ul class="rows">${v.seats.map((s) => `<li>${tok(s, 's')}<span class="t"><b>${esc(s.name)}</b><span>${seatWhere(s)}</span></span><button class="more" data-act="menu" data-seat="${s.id}" aria-label="Seat options for ${esc(s.name)}">${icon('more')}</button></li>`).join('')}</ul>
  ${n < R.MAX_PLAYERS ? `<p><button class="link" data-act="addSeat">${icon('users', 'sm')}Add a seat on this phone</button></p>` : ''}
- <p class="xs tint">Pick each player’s colour. The first turn order is random.</p>
+ <p class="xs tint">Pick colours if you like. The first turn order is random.</p>
 </main>${tableDock(`${why ? `<p class="why" id="why">${esc(why)} ${fix}</p>` : ''}<button class="btn pri" data-act="start"${why ? ' disabled aria-describedby="why"' : ''}>Start the canal era</button>`)}`;
 }
 function seatWhere(s) {
-  if (s.open) return 'Open seat, waiting for a player';
+  if (s.open) return 'Open seat. Waiting for someone to join.';
   if (s.where === 'local') return s.host ? 'This phone, host' : 'This phone';
   return s.online ? 'Their own phone' : 'Their own phone, reconnecting…';
 }
@@ -255,7 +255,7 @@ function roundScreen(v) {
   const cta = lastGame ? 'Score the game' : last ? `Pay income, score the ${v.era} era` : `Pay income, start round ${v.round + 1}`;
   return `${barHtml(`End of round ${v.round}`, `${eraName(v)}, ${v.rounds - v.round} round${v.rounds - v.round === 1 ? '' : 's'} left`)}
 <main style="padding-top:var(--s5);gap:var(--s6)">
- <section><h2 class="disp" style="font-size:var(--xl)">Next round’s order</h2><p class="sm tint" style="margin:6px 0 var(--s3)">The least spent goes first. Ties keep their current order.</p>
+ <section><h2 class="disp" style="font-size:var(--xl)">Next round’s order</h2><p class="sm tint" style="margin:6px 0 var(--s3)">Least spent goes first. Ties keep the current order.</p>
  <ol class="rows">${order.map((s, i) => `<li><span class="disp num" style="font-size:var(--xl);width:28px">${i + 1}</span>${tok(s)}<span class="t"><b>${esc(s.name)}</b></span><span class="tint sm">${note(s, i)}</span></li>`).join('')}</ol></section>
  <section class="ledger" style="padding:var(--s2) 0"><p class="lg-row" style="font-weight:600">Income</p>${v.seats.map((s) => `<p class="lg-row" style="justify-content:space-between"><span>${esc(s.name)}</span><b style="font-variant-numeric:tabular-nums">${cell(s)}</b></p>`).join('')}
  <p class="lg-row" style="font-size:var(--xs);color:oklch(40% 0.02 75)">${lastGame ? 'This was the last round, so no income is paid. ' : ''}Can’t pay? Sell an industry tile for half its cost, rounded down. Still short: lose 1 VP per £1.</p></section>
@@ -272,7 +272,7 @@ function scoringScreen(v) {
 <main style="padding-top:var(--s5);gap:var(--s5)">
  <div class="ledger" style="padding:var(--s2) var(--s3)"><table class="sc"><tr><th>Player</th><th>Links</th><th>Tiles</th><th>Total VP</th></tr>${rows}</table></div>
  ${canal ? `<section><h2 class="disp" style="font-size:var(--lg)">Before the rail era</h2><ol style="margin-top:var(--s2);display:grid;gap:6px" class="sm tint"><li>1. Score each link, then flipped tiles.</li><li>2. Take level 1 tiles off the board.</li><li>3. Refill merchant beer, reshuffle, draw 8 each.</li></ol></section>`
-   : `<p class="sm tint">After this, the game is over. Most VP wins. Ties go to the highest income, then the most money.</p>`}
+   : `<p class="sm tint">After this, the game is over. Most VP wins. Ties go to income first, then money.</p>`}
 </main>${tableDock(m.host ? `${why ? `<p class="why" id="why">${why} <button class="link" data-act="fillZero">Count blanks as 0</button></p>` : ''}<button class="btn pri" data-act="continue"${why ? ' disabled aria-describedby="why"' : ''}>${canal ? 'Start the rail era' : 'Finish the game'}</button>`
   : `<p class="why" id="why">The host types the totals.</p><button class="btn pri" disabled aria-describedby="why">${canal ? 'Start the rail era' : 'Finish the game'}</button>`)}`;
 }
@@ -301,7 +301,7 @@ function sheetHtml(v) {
   const s = sh.seat ? seatOf(sh.seat) : null;
   const fresh = !sh.shown; sh.shown = true;
   const wrap = (label, body, cls = '') => `<div class="${[fresh ? 'anim' : '', cls].join(' ').trim()}"><div class="scrim" data-act="closeSheet"></div><dialog open class="sheet" style="border:0;color:var(--ink);width:auto;margin:0" aria-modal="true" aria-label="${esc(label)}" tabindex="-1">${body}</dialog></div>`;
-  if (sh.kind === 'other') return wrap('Other cost', `<h2 class="disp" style="font-size:var(--xl)">${esc(s.name)} spends</h2><p class="sm tint">Enter the cost in £. The money goes back to the bank.</p>
+  if (sh.kind === 'other') return wrap('Other cost', `<h2 class="disp" style="font-size:var(--xl)">${esc(s.name)} spends</h2><p class="sm tint">Type the cost in £. It goes back to the bank.</p>
    <form data-form="other" style="display:grid;gap:var(--s3)"><input id="amt" class="well big-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Cost in pounds" placeholder="£0" value="${esc(sh.amount ?? '')}" data-in="amount"><button class="btn pri" type="submit">Spend</button></form>`);
   if (sh.kind === 'income') {
     const to = R.clampSpace(s.space + sh.n);
@@ -315,7 +315,7 @@ function sheetHtml(v) {
    <ul class="rows">${stepper('money', sh.money, money, 'money')}${stepper('level', sh.level, money, 'income')}${stepper('vp', sh.vp, String, 'VP')}</ul>
    <input class="well" maxlength="80" placeholder="Reason for the log (optional)" aria-label="Reason" value="${esc(sh.reason || '')}" data-in="reason">
    <div style="display:grid;gap:2px"><button class="btn pri" data-act="saveFix">Save fix</button>${s.canUndo ? `<button class="link" style="justify-self:center" data-act="undoHost" data-seat="${s.id}">Undo ${esc(s.name)}’s last change</button>` : ''}</div>`);
-  if (sh.kind === 'take') return wrap('Move seat', `<h2 class="disp" style="font-size:var(--xl)">Move ${esc(s.name)} to this phone?</h2><p class="sm tint">Use this if ${esc(s.name)}’s phone dropped. Their wallet and log stay the same. Their old phone loses this seat.</p>
+  if (sh.kind === 'take') return wrap('Move seat', `<h2 class="disp" style="font-size:var(--xl)">Move ${esc(s.name)} to this phone?</h2><p class="sm tint">Use this if ${esc(s.name)}’s phone dropped. Their wallet and log stay as they are, and the old phone loses this seat.</p>
    <div style="display:grid;gap:var(--s2)"><button class="btn pri" data-act="takeConfirm" data-seat="${s.id}">Move ${esc(s.name)} here</button><button class="btn sec" data-act="closeSheet">Cancel</button></div>`);
   if (sh.kind === 'more') {
     // The Menu (from the pill): only actions Brass already has. Show QR / Hide QR is host, room mode, after setup.
