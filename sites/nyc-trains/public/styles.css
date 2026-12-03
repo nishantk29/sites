@@ -1,18 +1,25 @@
-@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/geist-var.woff2") format("woff2"); }
-/* NYC Trains. Flat opaque cards, glass only on the top bar. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-400-v5.woff2') format('woff2');
+}
+/* NYC Trains. Reelmap look: warm paper, flat cards with a hairline edge, Instrument Serif for titles. Accent is NYC Trains blue. */
 :root {
   color-scheme: light dark;
 
   /* Neutral steps, cool blue-grey hue. light-dark(light, dark) */
-  --n0: light-dark(#f7f9fc, #0a1017);
-  --bg: light-dark(#eef1f6, #0e141b);
-  --card: light-dark(#ffffff, #18212c);
-  --inset: light-dark(#e4e9f0, #212c39);
-  --line: light-dark(#cfd7e2, #2f3c4c);
-  --muted: light-dark(#566579, #9aa9bb);
-  --secondary: light-dark(#40505f, #b8c4d2);
-  --text: light-dark(#131c28, #eaeff5);
-  --text-strong: light-dark(#0a111a, #f6f9fc);
+  --n0: light-dark(#fcfaf5, #0a1017);
+  --bg: light-dark(#f4f0e7, #0e141b);
+  --card: light-dark(#fcfaf5, #18212c);
+  --inset: light-dark(#ebe5d8, #212c39);
+  --line: light-dark(#ddd5c4, #2f3c4c);
+  --rule: light-dark(#c4b9a3, #3d4b5c);
+  --muted: light-dark(#675f52, #9aa9bb);
+  --secondary: light-dark(#4a443a, #b8c4d2);
+  --text: light-dark(#2a2620, #eaeff5);
+  --text-strong: light-dark(#17140f, #f6f9fc);
 
   --accent: light-dark(#0b5fd1, #7ab8ff);
   --on-accent: light-dark(#ffffff, #06203f);
@@ -21,14 +28,15 @@
   --err-bg: light-dark(#fde4e1, #3d1f1d);
   --err-text: light-dark(#7a1a10, #ffc9c2);
 
-  --bar: light-dark(#f4f6fa, #131a23);
+  --bar: light-dark(#fcfaf5, #131a23);
   --bar-alpha: 82%;
-  --shadow: 0 4px 12px rgb(10 20 35 / .14);
+  --shadow: 0 1px 2px rgb(23 20 15 / .08), 0 12px 32px rgb(23 20 15 / .16);
+  --display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 
-  --radius: 14px;
+  --radius: 10px;
   --side: 16px;
   --bar-h: 56px;
-  --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -71,13 +79,13 @@ button, input { font: inherit; color: inherit; }
   padding: 6px var(--side);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-.title { margin: 0; font-size: 1.625rem; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.title { margin: 0; font-family: var(--display); font-size: 1.75rem; line-height: 1.1; font-weight: 400; letter-spacing: -.01em; }
 .bar-actions { display: flex; gap: 8px; align-items: center; }
 
 .btn {
   min-height: 44px; min-width: 44px; padding: 0 16px;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border: 0; border-radius: 999px; background: var(--inset); cursor: pointer;
+  border: 0; border-radius: var(--radius); background: var(--inset); cursor: pointer;
   font-size: .9375rem; font-weight: 650;
 }
 .btn-icon { padding: 0; }
@@ -98,13 +106,13 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px va
 .loading { margin: 0; color: var(--muted); font-size: .9375rem; }
 
 /* Card: flat and opaque */
-.card { background: var(--card); border-radius: var(--radius); padding: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin: -4px -8px 0 0; }
-.card h2 { margin: 4px 0 0; font-size: 1.25rem; line-height: 1.25; font-weight: 650; overflow-wrap: anywhere; }
+.card h2 { margin: 4px 0 0; font-family: var(--display); font-size: 1.5rem; line-height: 1.15; font-weight: 400; overflow-wrap: anywhere; }
 .remove { background: transparent; color: var(--secondary); flex: none; margin-top: -6px; }
 .remove:hover { background: var(--inset); }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 4px 0 0; font-size: .8125rem; color: var(--muted); }
-.source { font-weight: 650; color: var(--secondary); padding: 0 8px; border-radius: 999px; background: var(--inset); line-height: 1.6; }
+.source { font-weight: 650; color: var(--secondary); padding: 0 8px; border-radius: 4px; background: var(--inset); line-height: 1.6; }
 .sub { margin: 4px 0 0; font-size: .8125rem; color: var(--muted); }
 .banner, .note-line {
   margin: 12px 0 0; padding: 8px 12px; border-radius: 10px; font-size: .9375rem; font-weight: 500;
@@ -132,7 +140,7 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px va
 }
 .bullet.circle { width: 28px; height: 28px; border-radius: 50%; font-size: .9375rem; }
 .bullet.diamond { width: 32px; height: 32px; font-size: .8125rem; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.bullet.pill { min-height: 24px; padding: 0 10px; border-radius: 999px; font-size: .8125rem; }
+.bullet.pill { min-height: 24px; padding: 0 10px; border-radius: 4px; font-size: .8125rem; }
 .row .bullet.pill { min-width: 28px; }
 .row .bullet.pill, .row .bullet.circle, .row .bullet.diamond { justify-self: center; }
 
@@ -158,12 +166,12 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px va
   @starting-style { .sheet[open] { transform: none; } }
 }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 8px 4px 16px; position: sticky; top: 0; background: var(--card); z-index: 1; }
-.sheet-head h2 { margin: 0; font-size: 1.25rem; font-weight: 650; }
+.sheet-head h2 { margin: 0; font-family: var(--display); font-size: 1.5rem; font-weight: 400; }
 .search { position: relative; margin: 8px 16px 8px; }
 .search .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 .search input {
   width: 100%; min-height: 48px; padding: 0 12px 0 44px; font-size: 17px;
-  background: var(--inset); border: 0; border-radius: 12px; color: var(--text);
+  background: var(--inset); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text);
 }
 .search input::placeholder { color: var(--muted); opacity: 1; }
 .note { margin: 0 16px 8px; font-size: .9375rem; color: var(--secondary); }
@@ -189,10 +197,10 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px va
 .row-setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--inset); }
 .row-setting label { font-weight: 650; display: block; }
 .row-setting .note { margin: 0; }
-.seg { display: flex; gap: 4px; background: var(--inset); border-radius: 999px; padding: 4px; }
+.seg { display: flex; gap: 4px; background: var(--inset); border-radius: var(--radius); padding: 4px; }
 .seg label { flex: 1; position: relative; }
 .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.seg span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; font-size: .9375rem; font-weight: 500; color: var(--secondary); }
+.seg span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 6px; font-size: .9375rem; font-weight: 500; color: var(--secondary); }
 .seg input:checked + span { background: var(--accent); color: var(--on-accent); font-weight: 650; }
 .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
 .switch {
