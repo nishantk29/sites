@@ -65,5 +65,5 @@ npm test   # node --test test/*.test.js
 
 ## Known gotchas
 
-- `games/mafia-night/.github/workflows/deploy.yml` came from the old standalone repo. GitHub only reads workflows at the repo root `.github/`, so it does not run here. Ask before moving or enabling it.
+- Mafia Night deploys from the manual workflow .github/workflows/deploy-mafia-night.yml (Actions tab, Run workflow). Only Nishant starts it. It needs the repo secrets named in that file. games/mafia-night/.github/workflows/deploy.yml is an inactive old copy.
 - Some `DESIGN.md` files mention `/workspace/code-team/shared/...` paths from the old setup. Those paths don't exist here; use the copies inside the repo.

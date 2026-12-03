@@ -80,7 +80,7 @@ The same `engine.js` and `room.js` run in the Durable Object, in the browser for
 
 ## Deploying
 
-A manual GitHub Actions workflow (`.github/workflows/deploy.yml`) runs the tests, deploys with Wrangler and runs a live smoke test. It needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repo secrets. See [docs/deploying.md](docs/deploying.md).
+A manual GitHub Actions workflow (`.github/workflows/deploy-mafia-night.yml` at the repo root) runs the tests, deploys with Wrangler and runs a live smoke test. Start it with `gh workflow run deploy-mafia-night.yml --repo nishantk29/sites`, or from the Actions tab. It needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repo secrets. See [docs/deploying.md](docs/deploying.md).
 
 ## More screenshots
 

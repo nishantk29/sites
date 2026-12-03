@@ -1,3 +1,4 @@
+# Inactive copy: GitHub only runs workflows from the repo root. The live one is .github/workflows/deploy-mafia-night.yml.
 # Deploy to Cloudflare from GitHub, so nobody needs 1Password on a laptop.
 # Runs only when started by hand (Actions tab, or `gh workflow run deploy.yml`), never on every push:
 # deploys stay deliberate. Tests must pass first; the live smoke test runs after.
