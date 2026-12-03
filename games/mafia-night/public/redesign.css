@@ -1,62 +1,12 @@
 /* ======================================================================================
-   Redesign layer (loaded after styles.css): Limelight art-deco display type, blood logo, knife strike, role tokens,
-   formatted log, game suggestions, background art, kill splatter.
+   Mafia Night, restyled to the Game Night hub: Geist, flat boxes with a 3px ink outline and a hard offset shadow,
+   the hub's header, back link and footer. Colour is the only thing that varies per game: Mafia keeps its dark
+   palette with red and gold. Loaded after styles.css. The hub layer at the end of this file sets the look.
    Motion: transform and opacity only, ease cubic-bezier(.2,.8,.2,1). All of it is off with reduced motion / data-fx="off".
    ====================================================================================== */
-@font-face{font-family:"Mafia Deco";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/mafia-deco-400-core.woff2) format("woff2");unicode-range:U+20-7E,U+A0,U+B7,U+D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+2212}@font-face{font-family:"Mafia Deco";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/mafia-deco-400-ext.woff2) format("woff2");unicode-range:U+1,U+A1-B6,U+B8-D6,U+D8-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+201A,U+201E,U+2039-203A,U+2044,U+20AC,U+2122}
-:root{--font-display:"Mafia Deco","Geist",system-ui,sans-serif;--ease-butter:cubic-bezier(.2,.8,.2,1);--blood:#B3121F;--blood-deep:#6E0A14}
-html{background:#0B0B0D;hyphens:manual}
+:root{--ease-butter:cubic-bezier(.2,.8,.2,1);--blood:#B3121F;--blood-deep:#6E0A14}
+html{background:var(--room);hyphens:manual}
 *{hyphens:none}
-
-/* ---- display type: Limelight for headings, names, buttons, codes (UI body stays Rubik) ---- */
-.wordmark,h1,h2,.phase-title,.block-title,.path-title,.sheet-title,.guide-title,.balance-title,.home-how-title,.group-title,.table-phase,
-.home-rules b,.rcard-name,.fx-pop-name,.fx-v-team,.fx-stamp,.btn,.tabbar button,.role-filter button,.rrow-role,.code,.room-code,.tally,.suggest-title,.log-round{
-  font-family:var(--font-display);text-wrap:balance}
-.wordmark,h1,h2,.phase-title,.block-title,.path-title,.sheet-title,.guide-title,.balance-title,.home-how-title,.fx-pop-name,.fx-v-team{font-weight:800;letter-spacing:.015em;text-transform:uppercase}
-.wordmark{font-weight:900;font-size:clamp(4.25rem,23vw,7rem);line-height:.86;letter-spacing:.005em}
-.btn,.tabbar button,.role-filter button,.tally{font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.btn{font-size:1em}
-.action-dock .btn.big,.wrap.join .btn.big,.card-picker .btn.big{font-size:clamp(1.25rem,5.5vw,1.6rem);letter-spacing:.05em}
-.block-title,.path-title{font-size:clamp(1.6rem,7vw,2rem);line-height:1}
-.path-host .path-title{font-size:clamp(1.9rem,8.5vw,2.6rem);max-width:70%}
-.home-rules b,.rcard-name{font-weight:800;letter-spacing:.03em;text-transform:uppercase;font-size:1.3em}
-@media (min-width:768px){.home-hero .wordmark{font-size:clamp(5.5rem,11vw,9rem)}}
-
-/* ---- logo: outlined Limelight letters, blood running off their bottoms; the drips grow once and hold (400ms budget, 2026-10-29) ---- */
-.home-hero{position:relative}
-.wordmark{position:relative;display:block;width:min(100%,430px);margin:0 0 var(--s3)}
-.wordmark-svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
-.wm-drips{position:absolute;inset:0;pointer-events:none}
-.dr-svg{position:absolute;display:block;overflow:visible;transform-origin:50% 0;will-change:transform}
-.wm-blood .dr{fill:var(--blood,#B3121F)}
-html[data-fx="on"] .dr-svg{animation:drip 320ms var(--ease-butter) both}
-html[data-fx="on"] .dr-svg:nth-child(3n){animation-delay:80ms}
-@keyframes drip{from{transform:scaleY(0);opacity:0}25%{opacity:1}}
-@media (min-width:768px){.wordmark{width:min(100%,520px)}}
-
-/* ---- knife strike, once, when the Host card first shows ---- */
-.path-host{overflow:clip;overflow-clip-margin:12px}
-.knife{position:absolute;right:-10px;top:-34px;width:min(46%,210px);z-index:2;pointer-events:none;transform:rotate(18deg);transform-origin:90% 90%}
-.knife svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 6px rgba(0,0,0,.55))}
-/* One strike: transform + opacity on the .knife layer only. The 0% pose is the starting state (backwards fill), so the
-   final pose never shows before it. Ease-out into the card, a small overshoot, then it settles at 18deg. */
-html[data-fx="on"] .knife.is-new{will-change:transform;animation:knife-in 320ms cubic-bezier(.2,.8,.2,1) 80ms both}
-@keyframes knife-in{
-  0%{opacity:0;transform:translate3d(64px,-84px,0) rotate(54deg)}
-  22%{opacity:1}
-  62%{transform:translate3d(-5px,6px,0) rotate(13.5deg);animation-timing-function:cubic-bezier(.3,.7,.3,1)}
-  82%{transform:translate3d(1.5px,-1px,0) rotate(19.2deg);animation-timing-function:cubic-bezier(.3,.7,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0) rotate(18deg)}}
-.path-host .path-title,.path-host > .muted{position:relative;z-index:1}
-
-/* ---- background art: skyline and slow smoke, behind the colour blocks (desktop gaps, phone edges) ---- */
-.bg-art{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(120% 70% at 78% 8%,rgba(179,18,31,.2),transparent 60%),#0B0B0D}
-.bg-art .smoke{position:absolute;left:-30%;top:10%;width:160%;height:70%;opacity:.55;background:radial-gradient(40% 50% at 30% 50%,rgba(255,244,230,.07),transparent 70%),radial-gradient(34% 44% at 70% 40%,rgba(179,18,31,.12),transparent 70%)}
-.bg-art .skyline{position:absolute;left:0;right:0;bottom:0;height:clamp(150px,34vh,340px);background:repeat-x bottom/auto 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cg fill='%23141217'%3E%3Cpath d='M0 200V120h30V90h24v40h20V70h36v60h18V100h30V60l14-10 14 10v70h26V110h34V80h22v50h28V95h30v40h20V75h36v125z'/%3E%3C/g%3E%3Cg fill='%23ffd36b' opacity='.55'%3E%3Crect x='38' y='100' width='4' height='6'/%3E%3Crect x='94' y='86' width='4' height='6'/%3E%3Crect x='104' y='96' width='4' height='6'/%3E%3Crect x='214' y='78' width='4' height='6'/%3E%3Crect x='304' y='92' width='4' height='6'/%3E%3Crect x='392' y='102' width='4' height='6'/%3E%3Crect x='470' y='86' width='4' height='6'/%3E%3Crect x='540' y='84' width='4' height='6'/%3E%3C/g%3E%3C/svg%3E");opacity:.9}
-.bg-art .moon{position:absolute;right:9%;top:9%;width:clamp(70px,9vw,130px);aspect-ratio:1;border-radius:var(--f-r-round);background:radial-gradient(circle at 38% 38%,#fff1d8,#d8c6a6 62%,#a8977a);box-shadow:0 0 60px 10px rgba(255,236,200,.12);opacity:.85}
-/* the smoke holds its resting place (a 46s drift does not fit the 400ms budget, 2026-10-29); reduced motion and effects off show the same */
-html[data-shell="host"] .bg-art .moon,html[data-shell="player"] .bg-art .moon{opacity:.4}
-@media (max-width:767px){.bg-art .moon{opacity:.55}}
 
 /* ---- role picker: tokens, not stripes ---- */
 .role-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -113,24 +63,6 @@ html[data-shell="host"] .bg-art .moon,html[data-shell="player"] .bg-art .moon{op
 .logl.k-save > .ui-ico{background:#1F5C3A}
 .logl-text mark{background:rgba(255,211,107,.18);color:#FFE19A;font-weight:700;padding:0 4px;border-radius:var(--f-r-inset)}
 
-/* ---- more from Game Night ---- */
-.suggest{display:grid;gap:12px;margin-top:var(--s2)}
-.suggest-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)}
-.suggest-title{font-weight:800;font-size:1.7rem;letter-spacing:.03em;text-transform:uppercase;color:#FFF4E6;margin:0}
-.suggest-all{color:#FFD36B;font-weight:700;text-decoration:none;font-size:var(--fs-sm);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
-.suggest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.suggest-card{--lift:0px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:172px;padding:18px 14px 16px;border-radius:var(--f-r-field);text-align:center;text-decoration:none;color:#FFF4E6;background:#1B1B1F;
-  border:1px solid var(--divider);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 18px -10px rgba(0,0,0,.7);
-  transform:perspective(800px) translateY(var(--lift)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 400ms var(--ease-butter)}
-.suggest-card[data-tilting]{transition:transform 180ms linear}
-.suggest-token{display:grid;place-items:center;width:64px;height:64px;border-radius:var(--f-r-round);background:var(--acc-bg);box-shadow:inset 0 0 0 2px var(--acc)}
-.suggest-token svg{width:34px;height:34px;color:var(--acc)}
-.suggest-name{font-family:var(--font-display);font-weight:800;font-size:1.5rem;line-height:1;letter-spacing:.03em;text-transform:uppercase}
-.suggest-line{font-size:13px;line-height:1.35;color:#C9C9D6;text-wrap:balance}
-.suggest-card.is-quest{--acc:#E9C46A;--acc-bg:rgba(233,196,106,.1)}
-.suggest-card.is-gilded{--acc:#FF9A3D;--acc-bg:rgba(255,154,61,.1)}
-@media (min-width:768px){.suggest{max-width:42rem}}
-
 /* ---- kill splatter (ends by 400ms, transform and opacity) ---- */
 .fx-blood{position:absolute;inset:-18% -12%;pointer-events:none;z-index:2;overflow:visible}
 .fx-blood svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -143,11 +75,10 @@ html[data-shell="host"] .bg-art .moon,html[data-shell="player"] .bg-art .moon{op
 .fx-out.is-night .fx-card{position:relative;overflow:visible}
 
 /* ---- calm modes ---- */
-html[data-fx="off"] .role-tile,html[data-fx="off"] .role-group,html[data-fx="off"] .suggest-card{transform:none!important}
-html[data-fx="off"] .dr-svg,html[data-fx="off"] .knife,html[data-fx="off"] .bg-art .smoke{animation:none!important}
+html[data-fx="off"] .role-tile,html[data-fx="off"] .role-group{transform:none!important}
 @media (prefers-reduced-motion:reduce){
-  .role-tile,.role-group,.suggest-card{transform:none!important}
-  .dr-svg,.knife,.bg-art .smoke,.fx-blood *{animation:none!important}
+  .role-tile,.role-group{transform:none!important}
+  .fx-blood *{animation:none!important}
 }
 
 /* ---- first-load rise on the home screen ---- */
@@ -160,13 +91,12 @@ html[data-fx="on"] .home-intro .home-paths > :nth-child(n+5){animation-delay:120
 .home-intro .path-host{animation-name:rise}
 
 /* fixes from the first look */
-.knife{top:14px;right:14px;width:min(40%,170px);transform-origin:80% 60%}
 .fx-blood{z-index:0;inset:-10% -8%;opacity:.8}
 .fx-out.is-night .fx-card > :not(.fx-blood):not(.fx-stamp){position:relative;z-index:1}
 .fx-out.is-night .fx-stamp{z-index:2}
 
-/* ---- Limelight is single-weight: never fake a bold; use it for more of the interface ---- */
-.wordmark,h1,h2,h3,.phase-title,.block-title,.path-title,.sheet-title,.btn,.tabbar button,.role-filter button,.appbar-title,.hub-link,.faq-q summary,.home-how h3,.suggest-name,.rrow-role,.role-name,.log-round,.tally,.code,.room-code,.rcard-name,.fx-pop-name{font-synthesis:none;font-weight:400}
+/* ---- Geist is single-weight: never fake a bold; use it for more of the interface ---- */
+.wordmark,h1,h2,h3,.phase-title,.block-title,.path-title,.sheet-title,.btn,.tabbar button,.role-filter button,.appbar-title,.hub-link,.faq-q summary,.home-how h3,.rrow-role,.role-name,.log-round,.tally,.code,.room-code,.rcard-name,.fx-pop-name{font-synthesis:none;font-weight:400}
 h3,.appbar-title,.faq-q summary,.home-how h3,.role-name{font-family:var(--font-display)}
 .faq-q summary{font-size:1.08rem;letter-spacing:.02em}
 .btn,.tabbar button,.role-filter button{letter-spacing:.06em}
@@ -193,7 +123,7 @@ h3,.appbar-title,.faq-q summary,.home-how h3,.role-name{font-family:var(--font-d
 .faq-roles{list-style:none;padding-left:0!important;gap:0!important}
 .faq-roles li{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--divider)}
 .faq-roles li:first-child{border-top:0}
-.faq-roles b{font-family:var(--font-display);font-weight:400;letter-spacing:.03em;font-size:1.05rem}
+.faq-roles b{font-family:var(--font-ui);font-weight:700;letter-spacing:.03em;font-size:1.05rem}
 .faq-roles span{font-size:.95rem}
 
 /* ---- footer: a clean row of game links, credits tucked away ---- */
@@ -217,7 +147,7 @@ h3,.appbar-title,.faq-q summary,.home-how h3,.role-name{font-family:var(--font-d
    Nothing moves: the wordmark no longer flies in from the handoff pose (design review, Oct 28: "That logo moving on game night is
    kinda janky"), and the first-load rise of the home cards is skipped so the fade is the only motion. html.hub-in is set by
    the inline script in <head>, never under reduced motion or with effects off, and stays for the page's life so nothing replays. */
-html.hub-in #app,html.hub-in .bg-art{animation:hub-fade 300ms var(--ease-butter) both}
+html.hub-in #app{animation:hub-fade 300ms var(--ease-butter) both}
 html.hub-in .home-intro .home-paths > *{animation:none}
 @keyframes hub-fade{from{opacity:0}to{opacity:1}}
 
@@ -248,7 +178,7 @@ html.hub-in .home-intro .home-paths > *{animation:none}
 /* ======================================================================================
    Design v2 (DESIGN.md): two fonts, three buttons, family tokens. This layer comes last and wins on purpose:
    `:not(#v2)` lifts the selectors above the older button layers in styles.css without !important.
-   Display = Limelight (wordmark, titles, role names, check results, win headings). Everything else = Rubik.
+   Display = Geist (wordmark, titles, role names, check results, win headings). Everything else = Rubik.
    ====================================================================================== */
 :root{--font-ui:var(--f-ui-font,"Geist",system-ui,sans-serif);--font-voice:var(--font-ui)}
 
@@ -262,8 +192,8 @@ h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.appbar-title,.faq-q
 .faq-sub{font-weight:600;font-size:var(--fs-sm)}
 .say,.rcard-blurb,.tell-say b,.followup-q{font-family:var(--font-ui);font-style:normal}
 
-/* ---- Limelight: display only ---- */
-.wordmark,h1,h2,.phase-title,.block-title,.path-title,.table-phase,.rcard-name,.role-name,.rrow-role,.fx-pop-name,.fx-v-team,.fx-stamp,.check-text,.suggest-title,.suggest-name,.home-rules b,.home-how-title{
+/* ---- Geist: display only ---- */
+.wordmark,h1,h2,.phase-title,.block-title,.path-title,.table-phase,.rcard-name,.role-name,.rrow-role,.fx-pop-name,.fx-v-team,.fx-stamp,.check-text,.home-rules b,.home-how-title{
   font-family:var(--f-display-font);font-synthesis:none;font-weight:400}
 
 /* ---- buttons: gold primary / outlined secondary / red-outlined danger ---- */
@@ -311,7 +241,7 @@ h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.appbar-title,.faq-q
 .hw-card{min-height:11em;animation:hw-in var(--t-enter) ease-out both}
 .hw-card[data-dir="back"]{--hw-from:-12px}
 .hw-step{margin:0 0 .4em;font-size:.8em;opacity:.7}
-.hw-title{margin:0 0 .5em;font-family:var(--f-display-font,inherit);font-weight:400;font-size:1.6em;line-height:1.15}
+.hw-title{margin:0 0 .5em;font-family:var(--font-ui);font-weight:400;font-size:1.6em;line-height:1.15}
 .hw-line{margin:.4em 0;line-height:1.45}
 .hw-dots{display:flex;justify-content:center;gap:8px;margin:var(--f-space-3,12px) 0}
 .hw-dots i{width:8px;height:8px;border-radius:var(--f-r-round);background:currentColor;opacity:.3;transition:opacity 320ms,transform 320ms}
@@ -344,8 +274,8 @@ html[data-fx="off"] .night-progress i{transition:none}
 .call-label{font-family:var(--font-ui);font-size:var(--fs-lg);font-weight:700}
 .step-links{display:flex;gap:var(--s4);flex-wrap:wrap}
 .step-links .link,.cue-after .link,.earlier .link{min-height:44px;display:inline-flex;align-items:center}
-/* Say: large Limelight, high contrast, no hyphens. */
-.cue-body .story-line q,.cue-body .story-then q,.cue-body .tell-say b,.story-say .story-line q{font-family:"Mafia Deco",var(--font-display);font-weight:400;font-size:clamp(1.6rem,1.2rem + 2vw,2rem);line-height:1.45;color:#fff;hyphens:none;overflow-wrap:break-word}
+/* Say: large Geist, high contrast, no hyphens. */
+.cue-body .story-line q,.cue-body .story-then q,.cue-body .tell-say b,.story-say .story-line q{font-family:var(--font-display);font-weight:400;font-size:clamp(1.6rem,1.2rem + 2vw,2rem);line-height:1.45;color:#fff;hyphens:none;overflow-wrap:break-word}
 .cue-body .story-then q{font-size:clamp(1.3rem,1.1rem + 1.4vw,1.6rem)}
 .cue-body .tell-say b{display:block}
 .cue-body .tell-say{display:block}
@@ -425,19 +355,18 @@ html[data-fx="off"] .check-card{animation:none}
 .action-dock .btn.big[data-a="nextStep"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:max(15px,min(var(--fs-lg),5vw))}
 
 /* ======================================================================================
-   Type tone-down (design review 2026-10-28: "you might be overdoing the artdeco font"). Limelight stays in Mafia, for headings
+   Type tone-down (design review 2026-10-28: "you might be overdoing the artdeco font"). Geist stays in Mafia, for headings
    and titles only: the wordmark, page and section titles, the role card's name, win headings and the big-caps check card.
    Body text, Say lines, buttons, labels, role names in lists, FAQ and rules text use Geist.
    Mafia owns its display font here, so a change to the shared family.css can't take it away.
    Metric-matched fallbacks keep lines from jumping when the web fonts arrive (font-display:swap).
    ====================================================================================== */
-@font-face{font-family:"Limelight Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:118%;ascent-override:77%;descent-override:26%;line-gap-override:0%}
 @font-face{font-family:"Geist Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:103.5%;ascent-override:90%;descent-override:24%;line-gap-override:0%}
-:root{--mafia-display:"Mafia Deco","Limelight Fallback",serif;--f-display-font:var(--mafia-display);--font-display:var(--mafia-display);
+:root{--f-display-font:"Geist","Geist Fallback",system-ui,sans-serif;--font-display:var(--f-display-font);
   --font-ui:"Geist","Geist Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--font-voice:var(--font-ui)}
-.wordmark,h1,h2,.phase-title,.block-title,.path-title,.table-phase,.home-how-title,.rcard-name,.fx-pop-name,.fx-v-team,.fx-stamp,.check-text,.suggest-title,.hw-title{font-family:var(--mafia-display)}
-.role-name,.rrow-role,.suggest-name,.home-rules b,.faq-roles b,.faq-q summary,.faq-a,.btn,.tabbar button,.role-filter button,.code,.room-code{font-family:var(--font-ui);text-transform:none;letter-spacing:0}
-.role-name,.rrow-role,.suggest-name,.home-rules b{font-weight:700}
+.wordmark,h1,h2,.phase-title,.block-title,.path-title,.table-phase,.home-how-title,.rcard-name,.fx-pop-name,.fx-v-team,.fx-stamp,.check-text,.hw-title{font-family:var(--font-ui)}
+.role-name,.rrow-role,.home-rules b,.faq-roles b,.faq-q summary,.faq-a,.btn,.tabbar button,.role-filter button,.code,.room-code{font-family:var(--font-ui);text-transform:none;letter-spacing:0}
+.role-name,.rrow-role,.home-rules b{font-weight:700}
 .cue-body .story-line q,.cue-body .story-then q,.cue-body .tell-say b,.story-say .story-line q{font-family:var(--font-ui);font-weight:700;font-size:clamp(1.35rem,1.1rem + 1.4vw,1.6rem);line-height:1.35}
 
 /* ---- callout: a small boxed notice (info or warning). One or two short lines, muted, never a wall of yellow text. ---- */
@@ -465,7 +394,7 @@ html[data-shell="host"]{scroll-padding-bottom:calc(var(--tabbar-h) + 104px + env
 /* A step scrolled to its top lands below the sticky app bar. */
 .cues .cue{scroll-margin-top:calc(var(--appbar-h) + env(safe-area-inset-top) + var(--s2))}
 
-/* Role card: card stock, ink, a team-coloured icon, the name in Limelight at the foot (Detective merge, item 2).
+/* Role card: card stock, ink, a team-coloured icon, the name in Geist at the foot (Detective merge, item 2).
    Town blue, Mafia red and Neutral purple are the card's ink; the page behind stays noir. */
 .rcard{--stock:oklch(91.5% 0.035 80);--stock-ink:oklch(20% 0.02 50);--stock-tint:oklch(38% 0.02 60);--card-team:oklch(42% 0.09 250)}
 .rcard.a-mafia{--card-team:oklch(46% 0.16 25)}
@@ -485,10 +414,79 @@ html[data-shell="host"]{scroll-padding-bottom:calc(var(--tabbar-h) + 104px + env
 .rcard-blurb{color:var(--stock-tint);font-size:var(--fs-sm);line-height:1.4;max-width:none;margin:0}
 .rcard-front .rcard-body .team-tag{color:var(--card-team)}
 
-/* Check result stamp: Limelight, MAFIA in the Mafia red, NOT MAFIA in card cream. */
+/* Check result stamp: Geist, MAFIA in the Mafia red, NOT MAFIA in card cream. */
 .check-card.is-mafia .check-text{color:oklch(70% 0.15 25)}
 .check-card .check-text{color:oklch(94% 0.03 80)}
 .check-card.is-role .check-text{color:var(--brass)}
 
 /* ---- flat Geist pass (2026-12-03): header player count; footer is Credits only ---- */
 .home-count{margin:var(--s2) 0 0;font-size:var(--fs-sm);color:var(--smoke)}
+
+/* ======================================================================================
+   Hub layer (last in this file). The Game Night hub's look: Geist, flat boxes with a 3px ink outline and the hard
+   offset shadow, 4px corners, the hub's header and back link, the Credits-only footer. Mafia keeps its own dark
+   palette (red and gold); colour is the only thing that varies per game. No display face, no drips, no animation on the mark.
+   ====================================================================================== */
+:root{--f-ink:#F1E6D2;--f-line:#F1E6D2;--f-bg:#1B1410;--f-accent:#E0AE52;--f-on-accent:#1B1410;
+  --f-display-font:"Geist",system-ui,sans-serif;--f-ui-font:"Geist",system-ui,sans-serif;
+  --font-ui:"Geist","Geist Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--font-display:var(--font-ui)}
+body{background:var(--room);color:var(--candle);font-family:var(--font-ui)}
+
+/* type: Geist, sentence case, no tracking on labels; headings heavy and tight, as on the hub */
+h1,h2,h3,h4,.wordmark,.phase-title,.block-title,.path-title,.sheet-title,.table-phase,.home-how-title,.rcard-name,.fx-pop-name,.fx-v-team,.fx-stamp,
+.hw-title,.guide-title,.balance-title,.group-title,.log-round,.tally,.appbar-title,.faq-q summary,.home-rules b,.role-name,.rrow-role,.faq-roles b,
+.btn,.tabbar button,.role-filter button,.code,.room-code,.code-show-code,.tool-big,.appbar-timer,.table-alive,.vote-n,.pc,.pcb,.faq-sub,.hub-link{
+  font-family:var(--font-ui);text-transform:none;letter-spacing:-.01em;font-synthesis:none}
+h1,.wordmark{font-weight:900;letter-spacing:-.045em;line-height:.95}
+h2,.phase-title,.block-title,.path-title,.sheet-title,.table-phase,.home-how-title{font-weight:800;letter-spacing:-.03em;line-height:1.05}
+h3,h4,.guide-title,.balance-title,.group-title,.faq-q summary,.home-how h3,.role-name,.rrow-role,.home-rules b,.faq-roles b{font-weight:700}
+
+/* buttons: the hub's three looks. Filled gold is the one primary; outlined is secondary; red-outlined is danger. */
+.btn:not(#v2){min-height:var(--f-btn-h-sm);padding:0 var(--s5);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);
+  background:var(--brass);color:var(--on-brass);font-weight:700;font-size:var(--fs-md);letter-spacing:0;text-transform:none;box-shadow:none}
+.btn.big:not(#v2),.action-dock .btn.big:not(#v2),.wrap.join .btn.big:not(#v2),.card-picker .btn.big:not(#v2){
+  min-height:var(--f-btn-h);font-size:var(--fs-md);font-weight:700;letter-spacing:0;border:3px solid var(--f-ink);box-shadow:none}
+.btn.ghost:not(#v2),.btn.secondary:not(#v2),.btn.disabled:not(#v2),.btn[aria-disabled="true"]:not(#v2),
+.block .btn:not(.big):not(.danger):not(#v2),.whisper .btn:not(.big):not(.danger):not(#v2),.guide .btn:not(.big):not(.danger):not(#v2),
+.cue-body .btn:not(.danger):not(#v2),.action-dock .btn.big.secondary:not(#v2){background:transparent;color:var(--f-ink);border:3px solid var(--f-ink)}
+.btn.danger:not(#v2),.btn.ghost.danger:not(#v2),.btn.big.danger:not(#v2){background:transparent;color:var(--mafia);border:3px solid var(--mafia)}
+.btn.disabled:not(#v2),.btn[aria-disabled="true"]:not(#v2){opacity:.5}
+.btn:not(#v2):focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+@media (hover:hover){
+  .btn.ghost:not(#v2):hover,.btn.secondary:not(#v2):hover,.block .btn:not(.big):not(.danger):not(#v2):hover,
+  .whisper .btn:not(.big):not(.danger):not(#v2):hover,.guide .btn:not(.big):not(.danger):not(#v2):hover{background:rgba(241,230,210,.08)}
+}
+
+/* boxes: flat, 3px ink outline, 4px corners, the hard offset shadow (the hub's game box) */
+.whisper,.guide,.role-tile,.role-group,.followup,.note.is-private,.sheet,.callout{
+  border-color:var(--f-ink);border-width:3px;border-style:solid;border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.role-tile.a-mafia{border-left:4px double var(--mafia)}
+.role-tile.a-third{border-left:3px dashed var(--third)}
+
+/* header: the app bar is the hub's header (ink rule under a solid band); the home mark is the one red accent box */
+.appbar{background:var(--room);color:var(--candle);border-bottom:3px solid var(--f-ink)}
+.appbar-mark{min-width:44px;height:44px;margin:0;padding:0;justify-content:center;background:var(--blood);color:var(--f-ink);
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:3px 3px 0 var(--f-ink)}
+.appbar-mark-label{display:none}
+.mafia-mark{display:block;fill:currentColor}
+.appbar-mark .mafia-mark{width:24px;height:24px}
+.mark-box{display:inline-grid;place-items:center;flex:none;width:64px;height:64px;background:var(--blood);
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.mark-box .mafia-mark{width:38px;height:38px;color:var(--f-ink)}
+.wordmark{display:flex;align-items:center;gap:var(--s4);width:auto;margin:0 0 var(--s3);font-size:clamp(2.5rem,1.6rem + 4vw,4.5rem)}
+.wordmark-text{display:block}
+.hub-link{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--f-tap);color:var(--f-ink);font-weight:700;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* footer: the hub's footer, Credits only, under a 2px ink rule */
+.site-foot{border-top:2px solid var(--f-ink);background:var(--room);padding:var(--s5) 0 var(--s6);margin-top:var(--s7)}
+.foot-credits summary{color:var(--f-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.foot-credits{color:var(--smoke)}
+
+/* no gradients on content or buttons: the solid room colour and panel colour instead */
+.action-dock,.wrap.home .home-cta{background:var(--room)}
+.gy{background:var(--panel)}
+.roles-gate{background:var(--room)}
+.role-tile.is-picked,.role-group.is-picked{background:var(--panel-2);border:3px solid var(--f-ink)}
+
+@media (prefers-reduced-motion:reduce){.btn:not(#v2){transition:none}}

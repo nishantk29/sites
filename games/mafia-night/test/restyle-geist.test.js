@@ -1,5 +1,5 @@
 // Design pass 2026-12-03 (flat Geist look, shared layout). Static checks on the CSS, markup and footer.
-// The display face stays Mafia Deco (a Limelight subset) by DESIGN.md; the interface text is Geist.
+// Hub match (Dec 2026): the display face is Geist too. Mafia Deco ships only for print (see fonts.test.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -19,11 +19,11 @@ test('interface text is Geist: no Rubik font is loaded, preloaded or cached', ()
   assert.ok(!existsSync(new URL('../public/fonts/rubik-var.woff2', import.meta.url)), 'the unused Rubik file is gone');
 });
 
-test('the UI font variable resolves to Geist, and the display face stays Mafia Deco', () => {
+test('the UI font variable resolves to Geist, and the display face is Geist too', () => {
   const r = stripComments(read('public/redesign.css'));
   assert.match(r, /--font-ui:"Geist","Geist Fallback"/);
-  assert.match(r, /--font-display:"Mafia Deco","Geist"/);
-  assert.match(r, /--f-display-font:var\(--mafia-display\)/);
+  assert.match(r, /--f-display-font:"Geist","Geist Fallback"/);
+  assert.match(r, /--font-display:var\(--f-display-font\)/);
   assert.match(read('public/styles.css'), /--font-ui:"Geist"/);
 });
 
@@ -39,8 +39,8 @@ test('footer lists Credits only, with no games list', () => {
   const foot = siteFooter();
   assert.match(foot, /<summary>Credits<\/summary>/);
   assert.doesNotMatch(foot, /<nav|foot-games/);
-  assert.match(foot, /Fonts: Geist and Mafia Deco/);
-  assert.doesNotMatch(foot, /Rubik/);
+  assert.match(foot, /Font: Geist, SIL Open Font License\./);
+  assert.doesNotMatch(foot, /Rubik|Mafia Deco|Limelight/);
 });
 
 test('the front page has the All games back link and a player count under the tagline', () => {

@@ -4,6 +4,7 @@ import { ROLES, INVESTIGATOR_NAME } from './roles.js';
 import { PLAY_MODES, OFFLINE_DEALS } from './modes.js';
 import { esc } from './state.js';
 import { siteFooter } from './footer.js';
+import { mafiaMarkSvg } from './flair.js';
 
 const SITE = 'mafia.hatethespurs.com';
 
@@ -145,7 +146,7 @@ export function faqScreen() {
   const groups = allGroups.map(([title, qs], i) => `<section class="faq-group"><h2 class="block-title">${title}</h2>
     ${qs.map(([q, a]) => `<details class="faq-q"><summary>${q}${ui('caret-down')}</summary><div class="faq-a">${a}</div></details>`).join('')}</section>`).join('');
   return `<header class="appbar">
-    <a class="appbar-mark" href="#/" aria-label="Home page">${ui('brand')}<span class="appbar-mark-label">Home</span></a>
+    <a class="appbar-mark" href="#/" aria-label="Home page">${mafiaMarkSvg()}<span class="appbar-mark-label">Home</span></a>
     <div class="appbar-title">How it works</div>
   </header>
   <main class="wrap faq">
