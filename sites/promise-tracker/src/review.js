@@ -8,7 +8,8 @@ import { runJob } from './job.js';
 import { verifyAccessJwt } from './access-jwt.js';
 import { LAST_KEY } from './linkcheck.js';
 import { STAGE_LABEL, STAGE_ORDER, STATUS_LABEL, STATUS_ORDER } from './score.js';
-import { saveApproval, todayIso, validateApproval, verifyQuote } from './overlays.js';
+import { forgetOverlayCache, saveApproval, todayIso, validateApproval, verifyQuote } from './overlays.js';
+import { acceptPhoto, photoCandidateKey } from './photos.js';
 
 const MAX_LIST = 500;
 const NO_STORE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
@@ -106,7 +107,16 @@ function deadLinkRow(c) {
     </li>`;
 }
 
-function renderQueue(groups, politicians, runs, showAll, linkRun) {
+/** A pending photo from Wikimedia Commons: credit and source shown, nothing published until "Use this photo". */
+function photoBlock(cand) {
+  if (!cand || cand.status !== 'new') return '';
+  return `<h3 class="title3">Photo</h3>
+      <p>Suggested from Wikimedia Commons: <a href="${esc(cand.sourceUrl)}" rel="noopener">${esc(cand.title)}</a>. ${esc(cand.credit)}. ${esc(cand.width)} by ${esc(cand.height)} pixels.</p>
+      <form method="post" action="/review/photo" class="inline-form"><input type="hidden" name="key" value="${esc(photoCandidateKey(cand.politicianId))}"><button type="submit" class="nk-btn nk-btn--secondary">Use this photo</button></form>
+      <form method="post" action="/review/photo/skip" class="inline-form"><input type="hidden" name="key" value="${esc(photoCandidateKey(cand.politicianId))}"><button type="submit" class="nk-btn nk-btn--secondary">Skip this photo</button></form>`;
+}
+
+function renderQueue(groups, politicians, runs, showAll, linkRun, photoCands = new Map()) {
   const byPid = new Map(politicians.map((p) => [p.id, p]));
   const sections = politicians.map((p) => {
     const list = groups.get(p.id) || [];
@@ -130,6 +140,7 @@ function renderQueue(groups, politicians, runs, showAll, linkRun) {
     return `<section class="section" aria-labelledby="rq-${esc(p.id)}"><div class="wrap stack">
       <h2 class="title2" id="rq-${esc(p.id)}">${esc(byPid.get(p.id).name)} <span class="sub num">(${list.length})</span></h2>
       <p class="foot">${runNote}</p>
+      ${photoBlock(photoCands.get(p.id))}
       <h3 class="title3">Dead links <span class="sub num">(${dead.length})</span></h3>
       ${dead.length ? `<ul class="nk-rows">${dead.map(deadLinkRow).join('\n')}</ul>` : '<p class="muted">No dead links waiting.</p>'}
       <h3 class="title3">New documents <span class="sub num">(${docs.length})</span></h3>
@@ -194,6 +205,32 @@ export async function handleReview(request, env, politicians, url) {
       await kv.put(key, JSON.stringify({ ...cand, status: 'approved', approvedAt: now.toISOString() }));
       return new Response(null, { status: 303, headers: { ...NO_STORE, location: '/review' } });
     }
+    if (path === '/review/photo/skip') {
+      const form = await request.formData().catch(() => null);
+      const key = String(form?.get('key') || '');
+      const m = /^photocand:([a-z0-9-]+)$/.exec(key);
+      if (!m || !politicians.some((p) => p.id === m[1])) return new Response('bad key', { status: 400, headers: NO_STORE });
+      const cand = await kv.get(key, 'json');
+      if (!cand) return new Response('not found', { status: 404, headers: NO_STORE });
+      if (cand.status === 'new') await kv.put(key, JSON.stringify({ ...cand, status: 'dismissed', dismissedAt: new Date().toISOString() }));
+      return new Response(null, { status: 303, headers: { ...NO_STORE, location: '/review' } });
+    }
+    if (path === '/review/photo') {
+      const form = await request.formData().catch(() => null);
+      const key = String(form?.get('key') || '');
+      const m = /^photocand:([a-z0-9-]+)$/.exec(key);
+      if (!m || !politicians.some((p) => p.id === m[1])) return new Response('bad key', { status: 400, headers: NO_STORE });
+      const cand = await kv.get(key, 'json');
+      if (!cand) return new Response('not found', { status: 404, headers: NO_STORE });
+      if (cand.status !== 'new') return new Response(`already ${cand.status}`, { status: 409, headers: NO_STORE });
+      const now = new Date();
+      const res = await acceptPhoto(kv, cand, env.__photoFetch || globalThis.fetch, now.toISOString());
+      if (!res.ok) return new Response(res.error, { status: 422, headers: NO_STORE });
+      await kv.put(key, JSON.stringify({ ...cand, status: 'approved', approvedAt: now.toISOString() }));
+      await kv.put(`audit:${now.toISOString()}:${key}`, JSON.stringify({ action: 'approve-photo', politicianId: m[1], sourceUrl: cand.sourceUrl, credit: cand.credit, approvedAt: now.toISOString() }));
+      forgetOverlayCache(kv);
+      return new Response(null, { status: 303, headers: { ...NO_STORE, location: '/review' } });
+    }
     if (path === '/review/dismiss') {
       const ct = request.headers.get('content-type') || '';
       const key = ct.includes('application/json') ? (await request.json().catch(() => ({}))).key : (await request.formData()).get('key');
@@ -222,5 +259,10 @@ export async function handleReview(request, env, politicians, url) {
   const groups = new Map();
   for (const c of candidates) groups.set(c.politicianId, [...(groups.get(c.politicianId) || []), c]);
   const linkRun = await kv.get(LAST_KEY, 'json');
-  return new Response(renderQueue(groups, politicians, runs, showAll, linkRun), { headers: { ...NO_STORE, 'content-type': 'text/html; charset=utf-8' } });
+  const photoCands = new Map();
+  for (const p of politicians) {
+    const pc = await kv.get(photoCandidateKey(p.id), 'json');
+    if (pc) photoCands.set(p.id, pc);
+  }
+  return new Response(renderQueue(groups, politicians, runs, showAll, linkRun, photoCands),{ headers: { ...NO_STORE, 'content-type': 'text/html; charset=utf-8' } });
 }

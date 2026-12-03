@@ -34,6 +34,8 @@ src/job.js                   weekly job
 src/matcher.js               deterministic keyword matcher
 src/review.js                private review queue
 src/overlays.js              approved changes as KV overlays (all politicians), quote check
+src/photos.js                politician photos: Wikimedia Commons candidates, copied into KV on approval
+src/adapters/firecrawl-search.js  optional web search (Firecrawl), off without its key
 src/ingest.js                authenticated POST /ingest (roster + legislation into KV)
 src/roster-data.js           data interface for the roster and legislation layer
 src/adapters/*.js            source adapters
@@ -51,7 +53,7 @@ npm run build      # validates data and seats, regenerates src/generated/registr
 npm run dev        # wrangler dev on http://localhost:8787 (local KV is simulated)
 ```
 
-Routes: `/` (home: name search `?q=`, ZIP lookup `?zip=`, borough map), `/<id>/` (tracker, including roster members), `/<id>/data.json`, `/methodology/`, `/about-the-score/`, `/review` and `/review.json` (private), `POST /review/approve` (private), `POST /ingest` (authenticated data ingest), and a 404 page.
+Routes: `/` (home: name search `?q=`, ZIP lookup `?zip=`, borough map), `/<id>/` (tracker, including roster members), `/<id>/data.json`, `/photo/<id>` (approved photos), `/methodology/`, `/about-the-score/`, `/review` and `/review.json` (private), `POST /review/approve` (private), `POST /ingest` (authenticated data ingest), and a 404 page.
 
 To trigger the cron locally against the real nyc.gov API:
 
@@ -138,6 +140,10 @@ The job never edits items, statuses or data files. KV writes stay small: at most
 **Viewing the queue.** `/review` (HTML) and `/review.json` are protected by Cloudflare Access (one-time PIN to an allowlisted email) and a Worker check of the `Cf-Access-Jwt-Assertion` header. The Worker verifies the RS256 signature against the team's JWKS, and checks `aud`, `iss`, `exp`/`nbf` and that the email claim is in `ACCESS_EMAILS`. `ACCESS_TEAM`, `ACCESS_AUD` and `ACCESS_EMAILS` are plain Worker vars (the AUD tag is not a secret). If any is missing, the queue answers 503 rather than opening up. Responses are `noindex` and `no-store`. Candidates are grouped by politician, newest first. Each one shows its matched items, the suggested section (action or promise, a heuristic) and a copy-ready JSON source entry.
 
 **Approving.** Each candidate has an Approve form: the item, the new status and stage, the date of the official action and a one-line rationale. `POST /review/approve` refuses the approval unless the headline appears word for word on the cited nyc.gov page, the status and stage are allowed values, and the date is real, not in the future, and inside the politician's term. Allowed source hosts are nyc.gov and legistar.council.nyc.gov. An approval is kept in the KV key `overlay:<politician id>` and an audit record is written to `audit:<time>:<candidate>`. Set the KV key `flag:overlays-off` to `1` to stop approvals from being shown (the approvals are kept). Reverting one is not built yet: delete its entry from the overlay array by hand.
+
+**Photos.** A weekly step looks for a photo on Wikimedia Commons for each politician who has none (the three current politicians all have one). It keeps only CC0, public-domain, CC BY and CC BY-SA files, JPEG or PNG, at least 400 pixels wide, and stores one candidate under `photocand:<id>`. On `/review`, **Use this photo** copies the image into KV (at most 2 MB) and serves it from `/photo/<id>` with its credit and licence. **Skip this photo** ends searching for that politician until the candidate key is deleted by hand.
+
+**Optional web search (Firecrawl).** Mamdani's data has a `firecrawl-search` source. It runs only when the Worker secret `FIRECRAWL_API_KEY` is set. Each result is only a candidate, and the approval headline check still applies. Setup, once, from `sites/promise-tracker` (paste the key when asked; never paste it in chat or commit it): `npx wrangler secret put FIRECRAWL_API_KEY`. Cost: one search a week at 10 results is 2 credits, about 9 credits a month, inside the free plan's 1,000 credits a month. Commons photos cost nothing.
 
 **Dismissing.** Each candidate has a Dismiss button, which sends `POST /review/dismiss` with form field `key` or JSON `{ "key": ... }`. Dismissing only marks the candidate. Use `/review?show=all` to see dismissed ones.
 

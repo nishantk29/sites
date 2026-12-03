@@ -7,6 +7,7 @@ import legistar from './legistar.js';
 import rss from './rss.js';
 import congressGov from './congress-gov.js';
 import openstates from './openstates.js';
+import firecrawlSearch from './firecrawl-search.js';
 
 export const adapters = {
   'nycgov-news': nycgovNews,
@@ -14,4 +15,5 @@ export const adapters = {
   rss,
   'congress-gov': congressGov,
   openstates,
+  'firecrawl-search': firecrawlSearch,
 };

@@ -9,6 +9,7 @@ import { handleReview } from './review.js';
 import { runJob } from './job.js';
 import { handleIngest } from './ingest.js';
 import { withOverlays } from './overlays.js';
+import { servePhoto } from './photos.js';
 
 const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
@@ -77,6 +78,12 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
     // Approved overlays (src/overlays.js) are merged per request, so every page reflects them.
     const people = await withOverlays(basePeople, env, overlayIds);
     const byId = new Map(people.map((p) => [p.id, p]));
+    const photoMatch = /^\/photo\/([a-z0-9-]+)$/.exec(path);
+    if (photoMatch) {
+      const photo = await servePhoto(env.QUEUE, photoMatch[1]);
+      if (photo) return photo;
+      return notFound();
+    }
     if (path === '/') {
       return html(renderIndex(people, { ...parseHomeQuery(url.searchParams), zips, zctaCd, isRoster: rosterPeople.length > 0 }));
     }

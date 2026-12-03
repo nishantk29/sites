@@ -11,6 +11,7 @@ import { adapters as defaultAdapters } from './adapters/index.js';
 import { compilePolitician, matchDocument, suggestSection } from './matcher.js';
 import { isoDay, sha256Hex } from './lib.js';
 import { runLinkCheck } from './linkcheck.js';
+import { runPhotoSearch } from './photos.js';
 
 export const MAX_CANDIDATE_WRITES_PER_RUN = 200;
 const DAY = 86400000;
@@ -18,7 +19,7 @@ const DAY = 86400000;
 export const adapterKey = (config, i) => config.id || `${config.type}-${i}`;
 export const candidateKey = async (politicianId, url) => `cand:${politicianId}:${(await sha256Hex(url)).slice(0, 16)}`;
 
-export async function runJob({ env, politicians, fetch = globalThis.fetch, now = new Date(), adapters = defaultAdapters, maxWrites = MAX_CANDIDATE_WRITES_PER_RUN, linkCheck: linkCheckOptions = {} }) {
+export async function runJob({ env, politicians, fetch = globalThis.fetch, now = new Date(), adapters = defaultAdapters, maxWrites = MAX_CANDIDATE_WRITES_PER_RUN, linkCheck: linkCheckOptions = {}, photoSearch = true }) {
   const kv = env.QUEUE;
   if (!kv) throw new Error('QUEUE KV binding missing');
   const startedAt = now.toISOString();
@@ -114,5 +115,14 @@ export async function runJob({ env, politicians, fetch = globalThis.fetch, now =
       linkCheck = { error: String(e?.message || e).slice(0, 300) };
     }
   }
-  return { startedAt, runs, linkCheck };
+  // Photo candidates from Wikimedia Commons, only for politicians with no photo yet. Writes photocand keys only.
+  let photos = null;
+  if (photoSearch) {
+    try {
+      photos = await runPhotoSearch({ kv, politicians, fetch, startedAt });
+    } catch (e) {
+      photos = { error: String(e?.message || e).slice(0, 300) };
+    }
+  }
+  return { startedAt, runs, linkCheck, photos };
 }
