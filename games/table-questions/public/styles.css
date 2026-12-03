@@ -29,15 +29,53 @@
 
 html{background:var(--f-bg);font-synthesis:none}
 body{margin:0;background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
-button,input,select,textarea,summary{font-family:inherit}
+button,input,select,textarea,fieldset{font-family:inherit}
+/* Focus rings use ink, not the accent: the accent is too close to the page colour in light mode. */
+.f-btn:focus-visible{outline-color:var(--f-ink)}
+.f-header-title{font-size:var(--f-fs-md)}
+
 .wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4);box-sizing:border-box;min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
+.wrap.play{min-height:calc(100svh - var(--f-header-h))}
 .wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;line-height:1.1;margin:0;overflow-wrap:anywhere}
+h1:focus,h2:focus{outline:none}
 .wordmark{font-size:var(--f-fs-2xl)}
 .screen-title{font-size:var(--f-fs-xl)}
 .lede{font-size:var(--f-fs-md);line-height:1.4;margin:0}
-.note{font-size:var(--f-fs-sm);color:var(--muted);margin:0}
-.stack{display:grid;gap:var(--f-s3)}
+.note{font-size:var(--f-fs-sm);color:var(--muted);margin:0;line-height:1.4}
 .spacer{flex:1}
-.big{font-family:var(--f-display-font);font-weight:900;font-size:clamp(2.2rem,11vw,4rem);line-height:1.05;text-align:center;overflow-wrap:anywhere}
-.card{border:2px solid var(--f-line);border-radius:var(--f-r-lg,16px);padding:var(--f-s4)}
-a{color:inherit;text-underline-offset:3px}
+.stack{display:grid;gap:var(--f-s3)}
+.row{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Start screen: radio inputs stay in the tab order; the label is the 44px+ target. */
+.choice{border:0;margin:0;padding:0;display:grid;gap:var(--f-s2);min-width:0}
+.choice legend{padding:0;margin-bottom:var(--f-s2)}
+.choices{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.opt{flex:1 1 auto;position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opt:has(input:checked){border-color:var(--f-ink);font-weight:800}
+.opt:has(input:focus-visible){outline:3px solid var(--f-ink);outline-offset:3px}
+[aria-pressed="true"].f-btn--secondary{border-color:var(--f-ink);font-weight:800}
+
+.field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-sm)}
+.field-input{box-sizing:border-box;width:100%;min-height:var(--f-btn-h-sm);padding:var(--f-s3) var(--f-s4);border:1px solid var(--f-line);border-radius:var(--f-r-field);background:transparent;color:var(--f-ink);font:400 var(--f-fs-md)/1.3 var(--f-ui-font)}
+textarea.field-input{resize:vertical}
+.field-input:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+
+/* Play screen: the question is the standout. */
+.qcard{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:12rem;padding:var(--f-s5);box-sizing:border-box;border:1px solid var(--f-line);border-radius:var(--f-r-card)}
+.question{margin:0;font-family:var(--f-display-font);font-weight:800;font-size:var(--f-fs-3xl);line-height:1.08;text-align:center;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
+.question[data-size="long"]{font-size:var(--f-fs-2xl)}
+.question.enter{animation:card-in var(--f-dur-fast) var(--f-ease) both}
+@keyframes card-in{from{opacity:0;transform:translateX(var(--f-s5))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.question.enter{animation:none}}
+
+.pick{font-family:var(--f-display-font);font-size:var(--f-fs-lg);font-weight:800;margin:0;min-height:1.5em;text-align:center;overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s2)}
+.pair .f-btn,.thumb{width:100%;padding:0 var(--f-s4)}
+
+.saved-list{list-style:none;margin:0;padding:0;display:grid}
+.saved-item{padding:var(--f-s4) 0;border-top:1px solid var(--f-line);display:grid;gap:var(--f-s2)}
+.saved-item:last-child{border-bottom:1px solid var(--f-line)}
+.saved-text{font-family:var(--f-display-font);font-weight:700;font-size:var(--f-fs-md);line-height:1.3;margin:0}
+.saved-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);flex-wrap:wrap}

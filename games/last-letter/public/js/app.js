@@ -1,6 +1,11 @@
-// Starter shell: a home screen, a how-to-play screen and a play screen.
-// Replace `play()` with the game. Keep: sentence-case labels, one primary button per screen.
+// Last Letter screens. Game rules live in engine.js; this file only draws and wires them.
+// Keep: sentence-case labels, one primary button per screen, primary action at the bottom.
+import * as E from './engine.js';
+
 const app = document.getElementById('app');
+const TICK_MS = 100;
+const SPEECH_OK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const WAKE_OK = 'wakeLock' in navigator;
 
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -8,34 +13,372 @@ const h = (tag, attrs = {}, ...kids) => {
     if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
     else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
   }
-  el.append(...kids.flat().filter((x) => x != null));
+  el.append(...kids.flat().filter((x) => x != null && x !== false));
   return el;
 };
 
-const screens = {
-  home: () => h('main', { class: 'wrap' },
-    h('h1', { class: 'wordmark' }, 'Last Letter'),
-    h('p', { class: 'lede' }, 'A word chain for the car. Say it out loud.'),
-    h('div', { class: 'spacer' }),
-    h('div', { class: 'stack' },
-      h('button', { class: 'f-btn f-btn--primary', onclick: () => go('play') }, 'Start'),
-      h('button', { class: 'f-btn f-btn--secondary', onclick: () => go('how') }, 'How to play'),
-      h('a', { class: 'f-btn f-btn--secondary', href: 'https://gamenight.hatethespurs.com/' }, 'All games'))),
-  how: () => h('main', { class: 'wrap' },
-    h('h2', { class: 'screen-title' }, 'How to play'),
-    h('p', { class: 'lede' }, 'Replace this with the rules, in plain sentences.'),
-    h('div', { class: 'spacer' }),
-    h('button', { class: 'f-btn f-btn--primary', onclick: () => go('home') }, 'Back')),
-  play: () => h('main', { class: 'wrap' },
-    h('p', { class: 'big' }, 'Game goes here'),
-    h('div', { class: 'spacer' }),
-    h('button', { class: 'f-btn f-btn--secondary', onclick: () => go('home') }, 'Quit')),
+// Names and settings are a convenience for the next trip. Storage can be blocked, so every access is guarded.
+const KEY_NAMES = 'last-letter:names';
+const KEY_SETTINGS = 'last-letter:settings';
+const remember = {
+  get(key, fallback) {
+    try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private window: fine without it */ }
+  },
 };
 
+const saved = remember.get(KEY_SETTINGS, {});
+const savedNames = remember.get(KEY_NAMES, null);
+const setup = {
+  names: Array.isArray(savedNames) && savedNames.length >= E.MIN_PLAYERS && savedNames.length <= E.MAX_PLAYERS
+    ? savedNames.map(String) : ['', ''],
+  category: E.normaliseCategory(saved.category),
+  timer: E.normaliseTimer(saved.timer),
+  readAloud: SPEECH_OK && saved.readAloud === true,
+  error: '',
+};
+
+let screen = 'home';   // home | how | play | over
+let game = null;       // engine state while a game is on
+let step = 'listen';   // listen: timer running; pick: referee picks the last letter
+let clock = null;      // { elapsed, runningSince } for the current turn
+let ticker = null;
+let wakeLock = null;
+let shownLetter = null; // to animate the letter only when it changes
+let notice = '';        // one line about the last thing that happened
+let view = {};          // live nodes the timer paints every tick
+
+const plural = (n) => (n === 1 ? '' : 's');
+
+// ---- timer: counts only while listening, so the referee can judge without losing time ----
+const elapsedNow = () => clock.elapsed + (clock.runningSince == null ? 0 : performance.now() - clock.runningSince);
+
+function startTurnClock() {
+  clock = { elapsed: 0, runningSince: performance.now() };
+  if (!ticker) ticker = setInterval(tick, TICK_MS);
+}
+const pauseClock = () => {
+  if (clock.runningSince != null) { clock.elapsed = elapsedNow(); clock.runningSince = null; }
+};
+const resumeClock = () => { if (clock.runningSince == null) clock.runningSince = performance.now(); };
+
+function stopTicker() {
+  if (ticker) clearInterval(ticker);
+  ticker = null;
+}
+
+function tick() {
+  if (!game || game.status !== 'playing' || screen !== 'play') return stopTicker();
+  const left = E.turnTimeLeft(game.timer, elapsedNow());
+  if (clock.runningSince != null && left === 0) return lifeLost('timeout');
+  paintTimer(left);
+}
+
+function paintTimer(leftMs) {
+  if (!view.fill) return;
+  view.fill.style.transform = `scaleX(${Math.max(0, leftMs / (game.timer * 1000))})`;
+  const secs = Math.ceil(leftMs / 1000);
+  view.num.textContent = String(secs);
+  view.bar.setAttribute('aria-valuenow', String(secs));
+}
+
+// ---- actions ----
+function judgeGood() {
+  pauseClock();
+  step = 'pick';
+  render('.pad .f-btn');
+}
+
+function backToListen() {
+  step = 'listen';
+  resumeClock();
+  render('.turn-line');
+}
+
+function pickLetter(letter) {
+  game = E.acceptWord(game, letter);
+  afterTurn();
+}
+
+function lifeLost(reason) {
+  game = E.loseLife(game, reason);
+  afterTurn();
+}
+
+function afterTurn() {
+  step = 'listen';
+  notice = eventText(game.last);
+  if (game.status === 'over') {
+    stopTicker();
+    releaseWakeLock();
+    cancelSpeech();
+    screen = 'over';
+    return render('[data-focus]');
+  }
+  startTurnClock();
+  speak(E.speechLine(game));
+  render('.turn-line');
+}
+
+function eventText(last) {
+  if (!last) return '';
+  if (last.type === 'accepted') return `Letter is now ${last.letter}.`;
+  const why = { timeout: "Time's up", 'not-a-word': 'Not a word', 'already-said': 'Already said' }[last.type];
+  return `${why}. ${last.eliminated ? `${last.player} is out.` : `${last.player} loses a life.`}`;
+}
+
+function startGame() {
+  const cleaned = E.cleanNames(setup.names);
+  if (cleaned.error) {
+    setup.error = cleaned.error;
+    return render('.error');
+  }
+  setup.error = '';
+  setup.names = cleaned.names;
+  remember.set(KEY_NAMES, cleaned.names);
+  game = E.newGame({ names: cleaned.names, category: setup.category, timer: setup.timer });
+  screen = 'play';
+  step = 'listen';
+  notice = '';
+  shownLetter = null;
+  startTurnClock();
+  acquireWakeLock();
+  speak(E.speechLine(game));
+  render('.turn-line');
+}
+
+function playAgain() {
+  game = E.playAgain(game);
+  screen = 'play';
+  step = 'listen';
+  notice = '';
+  shownLetter = null;
+  startTurnClock();
+  acquireWakeLock();
+  speak(E.speechLine(game));
+  render('.turn-line');
+}
+
+function quit() {
+  if (!confirm('End this game?')) return;
+  stopTicker();
+  releaseWakeLock();
+  cancelSpeech();
+  game = null;
+  go('home');
+}
+
 function go(name) {
-  app.replaceChildren(screens[name]());
+  screen = name;
+  render();
   window.scrollTo(0, 0);
 }
-go('home');
+
+// ---- speech and screen wake lock: both optional, both guarded ----
+function speak(text) {
+  if (!SPEECH_OK || !setup.readAloud) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 1;
+    speechSynthesis.speak(u);
+  } catch { /* speech can fail quietly; the screen still shows the letter */ }
+}
+
+function cancelSpeech() {
+  try { if (SPEECH_OK) speechSynthesis.cancel(); } catch { /* nothing to cancel */ }
+}
+
+async function acquireWakeLock() {
+  if (!WAKE_OK || wakeLock) return;
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+  } catch { wakeLock = null; }
+}
+
+function releaseWakeLock() {
+  try { if (wakeLock) wakeLock.release(); } catch { /* already gone */ }
+  wakeLock = null;
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && screen === 'play' && game && game.status === 'playing') acquireWakeLock();
+});
+
+// ---- screens ----
+function setName(i, value) { setup.names[i] = value; }
+
+function addName() {
+  if (setup.names.length >= E.MAX_PLAYERS) return;
+  setup.names.push('');
+  render(`#p${setup.names.length - 1}`);
+}
+
+function removeName(i) {
+  if (setup.names.length <= E.MIN_PLAYERS) return;
+  setup.names.splice(i, 1);
+  render(`#p${Math.max(0, i - 1)}`);
+}
+
+function saveSettings() {
+  remember.set(KEY_SETTINGS, { category: setup.category, timer: setup.timer, readAloud: setup.readAloud });
+}
+
+function homePage() {
+  return h('main', { class: 'wrap' },
+    h('h1', { class: 'wordmark' }, 'Last Letter'),
+    h('p', { class: 'lede' }, 'A word chain for the car. Say it out loud.'),
+    h('form', { class: 'stack', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
+      h('div', { class: 'stack' },
+        h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
+        setup.names.map((name, i) => h('div', { class: 'name-row' },
+          h('label', { class: 'sr-only', for: `p${i}` }, `Player ${i + 1} name`),
+          h('input', {
+            id: `p${i}`, class: 'field', value: name, placeholder: `Player ${i + 1}`,
+            maxlength: E.NAME_MAX, autocomplete: 'off', autocapitalize: 'words',
+            oninput: (e) => setName(i, e.target.value),
+          }),
+          setup.names.length > E.MIN_PLAYERS
+            ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => removeName(i) }, 'Remove')
+            : null)),
+        setup.names.length < E.MAX_PLAYERS
+          ? h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: addName }, 'Add player')
+          : null),
+      h('div', { class: 'setting' },
+        h('label', { class: 'field-label', for: 'category' }, 'Category'),
+        h('select', {
+          id: 'category', class: 'field', onchange: (e) => { setup.category = e.target.value; saveSettings(); },
+        }, E.CATEGORIES.map((c) => h('option', { value: c, selected: c === setup.category }, c)))),
+      h('div', { class: 'setting' },
+        h('label', { class: 'field-label', for: 'timer' }, 'Seconds per turn'),
+        h('select', {
+          id: 'timer', class: 'field', onchange: (e) => { setup.timer = E.normaliseTimer(e.target.value); saveSettings(); },
+        }, E.TIMER_CHOICES.map((t) => h('option', { value: t, selected: t === setup.timer }, `${t} seconds`)))),
+      SPEECH_OK
+        ? h('label', { class: 'check-row' },
+          h('input', {
+            type: 'checkbox', checked: setup.readAloud,
+            onchange: (e) => { setup.readAloud = e.target.checked; saveSettings(); },
+          }),
+          h('span', {}, 'Read aloud'))
+        : null,
+      setup.error ? h('p', { class: 'error', role: 'alert' }, setup.error) : null,
+      h('div', { class: 'spacer' }),
+      h('div', { class: 'actions' },
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('how') }, 'How to play'),
+        h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Start game'),
+        h('a', { class: 'f-btn f-btn--secondary f-btn--block', href: 'https://gamenight.hatethespurs.com/' }, 'All games'))));
+}
+
+function howPage() {
+  return h('main', { class: 'wrap' },
+    h('h2', { class: 'screen-title' }, 'How to play'),
+    h('p', { class: 'lede' }, 'Two to eight players, each with three lives. Players take turns in order.'),
+    h('p', { class: 'lede' }, 'The current letter is shown large. Say a word out loud that starts with it, in the category chosen.'),
+    h('p', { class: 'lede' }, 'The referee taps Good word, then the last letter of that word. That letter is the next one.'),
+    h('p', { class: 'lede' }, 'Time running out, Not a word, or Already said costs a life. The letter stays the same.'),
+    h('p', { class: 'lede' }, 'The last player with lives wins. The full rules are in RULES.md in this game folder.'),
+    h('div', { class: 'spacer' }),
+    h('button', { class: 'f-btn f-btn--primary f-btn--block', onclick: () => go('home') }, 'Back'));
+}
+
+function livesList() {
+  return h('ul', { class: 'lives', 'aria-label': 'Lives' },
+    game.players.map((p, i) => {
+      const out = p.lives === 0;
+      return h('li', { class: `life-row${out ? ' is-out' : ''}${i === game.turn && !out ? ' is-turn' : ''}` },
+        h('span', { class: 'life-name' }, p.name),
+        out
+          ? h('span', { class: 'note' }, 'Out')
+          : h('span', { class: 'pips' },
+            h('span', { class: 'sr-only' }, `${p.lives} of ${E.LIVES} lives`),
+            Array.from({ length: E.LIVES }, (_, k) => h('span', { class: `pip${k < p.lives ? ' on' : ''}`, 'aria-hidden': 'true' }))));
+    }));
+}
+
+function playPage() {
+  const p = E.currentPlayer(game);
+  const changed = shownLetter !== null && shownLetter !== game.letter;
+  shownLetter = game.letter;
+  view = {};
+
+  const letter = h('p', { class: `big-letter${changed ? ' letter-in' : ''}` },
+    h('span', { class: 'sr-only' }, 'Letter '), game.letter);
+
+  let timerBlock;
+  if (step === 'listen') {
+    view.fill = h('div', { class: 'timer-fill' });
+    view.bar = h('div', {
+      class: 'timer', role: 'progressbar', 'aria-label': 'Time left in this turn',
+      'aria-valuemin': '0', 'aria-valuemax': String(game.timer), 'aria-valuenow': String(game.timer),
+    }, view.fill);
+    view.num = h('p', { class: 'timer-num', 'aria-hidden': 'true' }, String(game.timer));
+    timerBlock = h('div', { class: 'timer-wrap' }, view.bar, view.num);
+  } else {
+    timerBlock = h('p', { class: 'note' }, 'Timer paused. Tap the last letter of the word.');
+  }
+
+  const actions = step === 'listen'
+    ? h('div', { class: 'actions' },
+      h('div', { class: 'f-btn-row' },
+        h('button', { type: 'button', class: 'f-btn f-btn--danger', onclick: () => lifeLost('not-a-word') }, 'Not a word'),
+        h('button', { type: 'button', class: 'f-btn f-btn--danger', onclick: () => lifeLost('already-said') }, 'Already said')),
+      SPEECH_OK && setup.readAloud
+        ? h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => speak(E.speechLine(game)) }, 'Say it again')
+        : null,
+      h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: judgeGood }, 'Good word'))
+    : h('div', { class: 'actions' },
+      h('div', { class: 'pad', role: 'group', 'aria-label': 'Last letter of the word' },
+        E.LETTERS.split('').map((L) => h('button', {
+          type: 'button', class: 'f-btn f-btn--secondary', 'aria-label': `Last letter ${L}`,
+          onclick: () => pickLetter(L),
+        }, L))),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: backToListen }, 'Back'));
+
+  return h('div', { class: 'play-wrap' },
+    h('header', { class: 'f-header play-head' },
+      h('p', { class: 'f-header-title' }, 'Last Letter'),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'Quit')),
+    h('main', { class: 'wrap play' },
+      h('p', { class: 'note' }, `${game.category} · ${game.timer} seconds a turn`),
+      h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': '' }, `${p.name}'s turn`),
+      h('div', { class: 'letter-stage' }, letter),
+      h('p', { class: 'lede' }, `${game.category}: say a word that starts with ${game.letter}.`),
+      timerBlock,
+      h('p', { class: 'note', role: 'status', 'aria-live': 'polite' }, notice),
+      h('p', { class: 'note' }, 'Letters so far: ', h('span', { class: 'chain' }, game.chain.join(' '))),
+      livesList(),
+      h('div', { class: 'spacer' }),
+      actions));
+}
+
+function overPage() {
+  const winner = E.winnerName(game);
+  return h('main', { class: 'wrap' },
+    h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins.` : 'No one wins.'),
+    h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.'),
+    livesList(),
+    h('div', { class: 'spacer' }),
+    h('div', { class: 'actions' },
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('home') }, 'Change players'),
+      h('a', { class: 'f-btn f-btn--secondary f-btn--block', href: 'https://gamenight.hatethespurs.com/' }, 'All games'),
+      h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again')));
+}
+
+function render(focus) {
+  const page = screen === 'play' ? playPage()
+    : screen === 'over' ? overPage()
+      : screen === 'how' ? howPage()
+        : homePage();
+  if (screen !== 'play') view = {};
+  app.replaceChildren(page);
+  if (focus) app.querySelector(focus)?.focus();
+}
+
+render();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

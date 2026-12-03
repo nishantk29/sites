@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+
+const sw = readFileSync('public/sw.js', 'utf8');
+const listed = new Set([...sw.matchAll(/'(\/[^']*)'/g)].map((m) => m[1]));
+
+function walk(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+}
+
+test('the service worker caches every file the game serves, except the page shell', () => {
+  const served = walk('public')
+    .map((p) => p.slice('public'.length))
+    // The page shell is cached as '/', and the font licence is not needed to play.
+    .filter((p) => !/\.html$/.test(p) && p !== '/sw.js' && !/LICENSE/.test(p));
+  for (const path of served) assert.ok(listed.has(path), `${path} is not in sw.js FILES`);
+});
+
+test('every cached file exists', () => {
+  for (const path of listed) {
+    if (path === '/') continue;
+    assert.ok(existsSync(join('public', path)), `${path} is listed but missing`);
+  }
+});
+
+test('the cache version is set', () => {
+  assert.match(sw, /const VERSION = 'table-questions-v\d+'/);
+});

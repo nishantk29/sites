@@ -1,6 +1,6 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'two-truths-v1';
-const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/fonts/rubik-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
+const VERSION = 'two-truths-v2';
+const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/prompts.js', '/fonts/rubik-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
