@@ -55,6 +55,9 @@ noscript p{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--pad-r
 .actions{display:grid;gap:var(--s4)}
 .action{display:grid;gap:var(--s2)}
 .action .f-btn{width:100%}
+/* the hub's box look on the home buttons: a heavy ink edge and a hard shadow, still one of the three button looks */
+.home .action .f-btn{min-height:56px;font-weight:700;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.home .action .f-btn:active{box-shadow:2px 2px 0 var(--f-ink)}
 .action .cap{margin:0;font-size:15px;line-height:1.35;color:var(--dim)}
 .how{padding:var(--s5);border-radius:var(--f-r-card);background:var(--spy);color:var(--ivory)}
 .how h2{font-size:26px;font-weight:700;letter-spacing:-.02em}
