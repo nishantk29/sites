@@ -246,3 +246,8 @@ p{text-wrap:pretty}
 .credits summary{display:inline-flex;align-items:center;min-height:44px;color:var(--acc-text);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;list-style:none}
 .credits summary::-webkit-details-marker{display:none}
 .credits p{padding:var(--s1) 0 var(--s2);max-width:40rem}
+
+/* the hub's box look: a heavy ink edge and a hard shadow on the buttons and fields, as on Mafia Night and the hub */
+.btn:not([disabled]){border-width:3px;border-color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn.pri{border-color:var(--ink)}
+.field{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}

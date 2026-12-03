@@ -209,3 +209,7 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 .tools-sheet-top{position:sticky;top:calc(-1 * var(--s3));z-index:4;display:flex;justify-content:flex-end;margin:calc(-1 * var(--s3)) 0 0;padding:var(--s3) 0 var(--s2);background:var(--panel)}
 .more-ghost{pointer-events:none}
 @media (min-width:1100px){.tools-sheet,.tools-scrim{display:none!important}}
+
+/* the hub's box look on the home panels: a heavy ink edge and a hard shadow, the same as Mafia Night. Gilded keeps its own colours. */
+.wrap.home .path{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.wrap.home .path .path-title{font-weight:800;letter-spacing:-.02em}
