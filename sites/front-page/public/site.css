@@ -1,8 +1,6 @@
 /* Front page: flat coloured boxes, as on the Game Night hub. Uses design-system tokens and per-box colours only. */
 .skip{position:absolute;left:-9999px}.skip:focus{left:var(--s4);top:var(--s4);z-index:10;background:var(--bg);padding:var(--s2) var(--s3)}
-.hero{padding:var(--s8) 0 var(--s6)}
-.hero .lead{font-size:var(--fs-title3);line-height:1.38;color:var(--ink-2);max-width:34rem;letter-spacing:var(--tr-title3);margin-top:var(--s4)}
-.home{padding:var(--s6) 0 var(--s7)}
+.home{padding:var(--s7) 0 var(--s7)}
 .home .title2{margin-bottom:var(--s5)}
 .boxes{list-style:none;margin:0;padding:0;display:grid;gap:var(--s5)}
 .box{display:grid;align-content:start;gap:var(--s3);min-height:200px;padding:var(--s5);background:var(--c);color:var(--t);border:var(--line) solid var(--ink);border-radius:var(--r-panel);box-shadow:var(--shadow);text-decoration:none;transition:transform var(--dur-press) var(--ease),box-shadow var(--dur-press) var(--ease)}
