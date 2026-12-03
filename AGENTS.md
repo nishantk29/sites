@@ -1,22 +1,51 @@
 # Agent instructions
 
-Applies to any coding agent (Grok Build, Claude Code, others) working in this repo. Grok Build also reads `CLAUDE.md`; this file is the single source, so there is no second copy.
+One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Build, anything added later). `CLAUDE.md` just points here, so there is one copy to maintain. If a rule is wrong, fix it here in a PR rather than working around it.
 
 ## Layout
 
 - `games/<name>/`: party games. Each has its own `wrangler.jsonc` and deploys from its own folder with `npx wrangler deploy`. `games/hub` is the Game Night front page. Folders with only a README are placeholders.
 - `sites/<name>/`: other websites (reelmap, nyc-trains, promise-tracker, sites-hub).
-- `packages/nk-design-system`: the shared design language. Reuse it; don't copy tokens into an app.
+- `packages/nk-design-system`: the shared design language for the sites.
 - Root `package.json` is an npm workspace over `games/*`, `sites/*` and `packages/*`.
+
+## Philosophy
+
+- Small, plain and phone-first. Vanilla HTML, CSS and JS; ES modules on the server; no framework, and mostly no build step.
+- Few dependencies. Add one only when you can say why in the PR. Games are Cloudflare Workers with static assets, and Durable Objects where a game needs a room.
+- Works offline as an installable PWA, and without JavaScript where the page is just links.
+- Accessible by default: keyboard and focus work, text contrast of at least 4.5:1 in light and dark, 44px touch targets, and everything respects `prefers-reduced-motion`.
+- Finish what you touch. A change comes with its tests, and the docs it makes wrong get fixed in the same PR.
+
+## Design rules
+
+- Games use the family tokens in each game's `public/family.css` (`--f-*` variables: accent, display font, spacing, radii, tap size). Each game sets only its own accent, background and display font on `:root`. Copy `family.css` unchanged; don't fork it per game.
+- Sites use `packages/nk-design-system` tokens (`var(--ink)`, `var(--s6)` and so on), not raw values.
+- Each page has one accent and one primary button. Buttons come in three looks only: filled primary, outlined secondary, red-outlined danger. Labels are sentence case, never all caps.
+- Type: games use Rubik; sites use the design system's Inter or system type. Don't mix in a third face. Every control inherits the page font.
+- No gradients on content, no pill badges, no emoji as UI, no equal card grids for stats.
+- One standout moment per page (one animated hero or one interactive background), not several.
+- Motion is short, uses one ease, and turns off under reduced motion.
+- Don't ship a library's default look. Set the radius, colors and type to match the product.
+- Don't hand-roll tricky behavior (toasts, drawers, command menus, focus traps) if it will break keyboard use. Use a small proven library, name it in the PR, and install it so the code lives in the repo.
+- Read the app's own `DESIGN.md` before changing its UI. It records exceptions on purpose (for example, The Gilded Chamber keeps its own look), and tests may enforce them.
+
+## Coding rules
+
+- Match the style of the file you're in. Keep functions small and names plain. Comments explain why, not what.
+- Test with Node's built-in runner (`node --test`). No network or browser in the unit suite; browser checks live in `test/e2e/` and are separate.
+- Don't weaken, skip or delete a test to get green. Fix the cause.
+- Game rules live in each game's `RULES.md` and its engine, and tests cover them. Change both together.
+- After any change in a game's `public/` folder, rebuild its service-worker stamp the way that app's README describes. A stale `sw.js` fails the deploy gate.
 
 ## Working rules
 
 - Work on a branch and open a pull request. Never push to `main`, and never force-push or rewrite history.
 - Keep a change inside one app folder where you can. Say so in the PR if it touches several.
 - Don't change `wrangler.jsonc` names, routes, domains or Durable Object bindings unless asked. Changing them can break live domains and saved game state.
-- Don't deploy, publish or run `wrangler deploy` unless asked.
-- Never commit secrets: `.env`, `.dev.vars`, tokens or keys. They are in `.gitignore`; keep it that way.
-- Don't add dependencies without explaining why. The apps are vanilla JS with no framework and, mostly, no build step.
+- Don't deploy or run `wrangler deploy` unless asked.
+- Never commit secrets: `.env`, `.dev.vars`, tokens or keys. Keep them in `.gitignore`.
+- In the PR, say which tests you ran.
 
 ## Run and test
 
@@ -26,8 +55,7 @@ Each app has its own scripts. Read that app's `package.json` and README first. F
 npm test   # node --test test/*.test.js
 ```
 
-Run the tests for the app you changed before you open a PR, and say which ones you ran.
-
 ## Known gotchas
 
 - `games/mafia-night/.github/workflows/deploy.yml` came from the old standalone repo. GitHub only reads workflows at the repo root `.github/`, so it does not run here. Ask before moving or enabling it.
+- Some `DESIGN.md` files mention `/workspace/code-team/shared/...` paths from the old setup. Those paths don't exist here; use the copies inside the repo.
