@@ -579,14 +579,14 @@ export function resolveNight(room, actions, opts = {}) {
   for (const a of acts) if (Number.isFinite(a.s.uses) && a.s.type !== 'clean') for (const id of a.s.actors) room.usage[id] = usedCount(room, id) + 1;
 
   // 1) jail / block / door-guards (iterate: a blocker can itself be blocked)
-  const jailed = new Set(acts.filter((a) => a.s.type === 'jail').map((a) => a.targets[0]));
-  let blockedPlayers = new Set(jailed);
+  // A jail only counts if the Jailer is free tonight: a blocked Jailer jails nobody.
+  let blockedPlayers = new Set();
   let blockedActs = new Set();
   // v7: a team call (the Mafia kill) is stopped when every LIVING member is blocked; dead teammates are only there so the call looks the same.
   const isBlocked = (a) => blockedActs.has(a) || (hasNumberedCalls(room) ? a.s.actors.filter((id) => playerById(room, id)?.alive || a.s.key === opts.ghost) : a.s.actors).every((id) => blockedPlayers.has(id));
   for (let i = 0; i < 4; i++) {
     const active = acts.filter((a) => !isBlocked(a));
-    const nbp = new Set(jailed);
+    const nbp = new Set(active.filter((a) => a.s.type === 'jail').map((a) => a.targets[0]));
     for (const a of active) if (a.s.type === 'block') nbp.add(a.targets[0]);
     const guards = active.filter((a) => a.s.type === 'blockVisitors');
     const nba = new Set();
@@ -597,6 +597,7 @@ export function resolveNight(room, actions, opts = {}) {
     blockedPlayers = nbp; blockedActs = nba;
   }
   const active = acts.filter((a) => !isBlocked(a));
+  const jailed = new Set(active.filter((a) => a.s.type === 'jail').map((a) => a.targets[0]));
   for (const a of acts) if (!active.includes(a)) {
     rep.notes.push(`${a.s.actors.map((id) => nameOf(room, id)).join(', ')} (${ROLE_BY_ID[a.s.roleId].name}) was blocked. Tell them nothing happened, or that they were distracted.`);
   }

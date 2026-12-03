@@ -284,3 +284,21 @@ test('a move storage would not keep is taken back: the room goes back to the sav
   assert.equal(json(room.room), saved); assert.equal(view(a).timer, null);
   assert.equal(json(replay(room.log.base, room.log.events.slice(0, room.log.cursor))), json(room.room));
 });
+
+test('every host entry carries the rev it was made on: a stale one is refused, one with no rev from a player still lands', async () => {
+  const { room, host, a, rev } = await phones();
+  const ids = room.room.players.filter((p) => !p.watch).map((p) => p.id);
+  const stale = rev();
+  await send(room, host, { type: 'timer', secs: 60 }); // the game moves on
+  const r1 = rev();
+  for (const msg of [{ type: 'skip', id: ids[1] }, { type: 'restart' }, { type: 'pick', id: ids[1], on: true }, { type: 'propose', team: [] }]) {
+    await send(room, host, { ...msg, rev: stale });
+    assert.match(last(host, 'error').error, /moved on/, `${msg.type} with a stale rev is refused`);
+    assert.equal(rev(), r1, `${msg.type} changed nothing`);
+  }
+  await send(room, host, { type: 'skip', id: ids[1], rev: r1 });
+  assert.notEqual(rev(), r1, 'the same skip at the current rev is applied');
+  const r2 = rev();
+  await send(room, a, { type: 'coin' });
+  assert.notEqual(rev(), r2, 'a player message without rev is not rev-checked');
+});

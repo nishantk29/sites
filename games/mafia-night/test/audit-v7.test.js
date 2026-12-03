@@ -61,6 +61,18 @@ describe('a team call is stopped when every LIVING member is blocked (v7)', () =
       assert.deepEqual(resolveNight(room, acts(room, [role, 'Mob'], ['mafia', 'V1'])).deaths.map((d) => d.id), ['pV1']);
     });
   }
+  test('a Drunk blocking the Jailer stops the jail: the Mafia kill still hits the jail target', () => {
+    const room = mk([['Mob', 'mafia'], ['Jl', 'jailer'], ['Dr', 'drunk'], ...town(3)]);
+    const rep = resolveNight(room, acts(room, ['jailer', 'V3'], ['drunk', 'Jl'], ['mafia', 'V3']));
+    assert.deepEqual(rep.deaths.map((d) => d.id), ['pV3']);
+    assert.ok(rep.notes.some((n) => n.startsWith('Jl (Jailer) was blocked')));
+  });
+  test('an unblocked Jailer still saves the jail target from the Mafia kill', () => {
+    const room = mk([['Mob', 'mafia'], ['Jl', 'jailer'], ...town(3)]);
+    const rep = resolveNight(room, acts(room, ['jailer', 'V3'], ['mafia', 'V3']));
+    assert.deepEqual(rep.deaths, []);
+    assert.ok(rep.saves.some((s) => s.target === 'pV3' && s.text === 'V3 survived the attack.'));
+  });
   test('one free living member still carries out the kill; a dead teammate is never the visitor', () => {
     const room = mk([['A', 'mafia'], ['B', 'mafia'], ['Dead', 'mafia', false], ['Dr', 'drunk'], ...town(3)]);
     const rep = resolveNight(room, acts(room, ['drunk', 'A'], ['mafia', 'V1']));

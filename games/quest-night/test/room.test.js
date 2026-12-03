@@ -211,3 +211,26 @@ test('close: only the host can close the room, and it flags the room for the Wor
   must(reduce(room, host, { type: 'close' }));
   assert.equal(room.closed, true);
 });
+
+test('pick with on: a duplicate tap leaves the player picked; off removes; the old toggle still works without on', () => {
+  const { room, ids } = table(5);
+  const L = leader(room); const p = ids.find((x) => x !== L);
+  must(act(room, L, { type: 'pick', id: p, on: true }));
+  must(act(room, L, { type: 'pick', id: p, on: true }));
+  assert.deepEqual(room.game.team, [p], 'a second on:true does not undo the first');
+  must(act(room, L, { type: 'pick', id: p, on: false }));
+  must(act(room, L, { type: 'pick', id: p, on: false }));
+  assert.deepEqual(room.game.team, [], 'off twice is still off');
+  must(act(room, L, { type: 'pick', id: p }));
+  assert.deepEqual(room.game.team, [p], 'no on: picks');
+  must(act(room, L, { type: 'pick', id: p }));
+  assert.deepEqual(room.game.team, [], 'no on: toggles back off');
+});
+
+test('pick with on:true still respects the quest size', () => {
+  const { room, ids } = table(5);
+  const L = leader(room); const size = room.game.sizes[room.game.quest];
+  for (const p of ids.slice(0, size)) must(act(room, L, { type: 'pick', id: p, on: true }));
+  assert.ok(act(room, L, { type: 'pick', id: ids.at(-1), on: true }).error, 'a full party refuses another on:true');
+  assert.equal(room.game.team.length, size);
+});
