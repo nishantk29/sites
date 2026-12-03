@@ -57,10 +57,18 @@ describe('validateApproval', () => {
     expect(validateApproval(goodInput(), { ...ctx, candidate: candidate({ url: 'https://example.com/x' }) }).error).toMatch(/approved list/);
   });
 
-  it('refuses politicians without overlays turned on', () => {
-    const other = politicians.find((p) => p.id !== 'zohran-mamdani');
-    const res = validateApproval(goodInput({ itemId: other.items[0].id }), { person: other, candidate: candidate({ politicianId: other.id }), today: TODAY });
-    expect(res.error).toMatch(/not enabled/);
+  it('accepts approvals for former officials, but only inside their term', () => {
+    const dB = politicians.find((p) => p.id === 'bill-de-blasio');
+    const ok = { person: dB, candidate: candidate({ politicianId: dB.id }), today: TODAY };
+    const inside = validateApproval({ ...goodInput({ itemId: dB.items[0].id }), date: '2019-05-01' }, ok);
+    expect(inside.ok).toBe(true);
+    expect(validateApproval({ ...goodInput({ itemId: dB.items[0].id }), date: '2013-06-01' }, ok).error).toMatch(/before the term/);
+    expect(validateApproval({ ...goodInput({ itemId: dB.items[0].id }), date: '2022-03-01' }, ok).error).toMatch(/after the term/);
+  });
+
+  it('refuses a politician who is not in the registry', () => {
+    const res = validateApproval(goodInput(), { person: { id: 'nobody' }, candidate: candidate({ politicianId: 'nobody' }), today: TODAY });
+    expect(res.error).toBe('unknown politician');
   });
 });
 
@@ -209,6 +217,18 @@ describe('approval flow through the app', () => {
     const res = await app.fetch(req('/review/approve', { method: 'POST', body }), envFor(kv));
     expect(res.status).toBe(401);
     expect(kv.store.has('overlay:zohran-mamdani')).toBe(false);
+  });
+
+  it('publishes approvals for a former official on that official\'s page', async () => {
+    const kv = await seededKv();
+    const dB = politicians.find((p) => p.id === 'bill-de-blasio');
+    const title = 'Mayor de Blasio announces a test release';
+    const key = 'cand:bill-de-blasio:0123456789abcdef';
+    kv.store.set(key, JSON.stringify({ politicianId: 'bill-de-blasio', url: 'https://www.nyc.gov/mayors-office/news/2019/05/test-release', title, publisher: 'NYC', status: 'new' }));
+    const res = await approve(kv, { key, itemId: dB.items[0].id, status: 'kept', stage: 'in_effect', date: '2019-05-01', rationale: 'Official release confirms it.' }, { fetchFn: pageFor(title) });
+    expect(res.status).toBe(303);
+    const data = await (await app.fetch(req('/bill-de-blasio/data.json'), { QUEUE: kv })).json();
+    expect(data.items.find((i) => i.id === dB.items[0].id).status).toBe('kept');
   });
 
   it('leaves pages unchanged when no KV is bound', async () => {

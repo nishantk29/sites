@@ -1,6 +1,6 @@
 # Policy Receipts
 
-A public, non-partisan site that tracks a politician's **campaign platform**, **promises made in office** and **actions taken**. Every item has a status and links to the real sources behind it. Statuses are set by a person and reviewed weekly. An automated weekly job only *suggests* new evidence for review. It never changes a status. For Zohran Mamdani, a person approves a candidate on `/review`, which stores an overlay in KV, and the page shows it on the next load (about five minutes at most, from the page cache). No redeploy.
+A public, non-partisan site that tracks a politician's **campaign platform**, **promises made in office** and **actions taken**. Every item has a status and links to the real sources behind it. Statuses are set by a person and reviewed weekly. An automated weekly job only *suggests* new evidence for review. It never changes a status. For each politician, a person approves a candidate on `/review`, which stores an overlay in KV, and the page shows it on the next load (about five minutes at most, from the page cache). No redeploy.
 
 The code is generic. Adding a politician means adding one JSON file (see [How to add a politician](#how-to-add-a-politician)). There are no per-politician code paths. It launches with New York City Mayor Zohran Mamdani.
 
@@ -33,7 +33,7 @@ src/filters.js               search/filter logic (mirrored by public/app.js)
 src/job.js                   weekly job
 src/matcher.js               deterministic keyword matcher
 src/review.js                private review queue
-src/overlays.js              approved changes as KV overlays (mayor only), quote check
+src/overlays.js              approved changes as KV overlays (all politicians), quote check
 src/ingest.js                authenticated POST /ingest (roster + legislation into KV)
 src/roster-data.js           data interface for the roster and legislation layer
 src/adapters/*.js            source adapters
@@ -137,7 +137,7 @@ The job never edits items, statuses or data files. KV writes stay small: at most
 
 **Viewing the queue.** `/review` (HTML) and `/review.json` are protected by Cloudflare Access (one-time PIN to an allowlisted email) and a Worker check of the `Cf-Access-Jwt-Assertion` header. The Worker verifies the RS256 signature against the team's JWKS, and checks `aud`, `iss`, `exp`/`nbf` and that the email claim is in `ACCESS_EMAILS`. `ACCESS_TEAM`, `ACCESS_AUD` and `ACCESS_EMAILS` are plain Worker vars (the AUD tag is not a secret). If any is missing, the queue answers 503 rather than opening up. Responses are `noindex` and `no-store`. Candidates are grouped by politician, newest first. Each one shows its matched items, the suggested section (action or promise, a heuristic) and a copy-ready JSON source entry.
 
-**Approving (mayor only).** Each candidate for Zohran Mamdani has an Approve form: the item, the new status and stage, the date of the official action and a one-line rationale. `POST /review/approve` refuses the approval unless the headline appears word for word on the cited nyc.gov page, the status and stage are allowed values, and the date is real and not in the future. An approval is kept in the KV key `overlay:zohran-mamdani` and an audit record is written to `audit:<time>:<candidate>`. Set the KV key `flag:overlays-off` to `1` to stop approvals from being shown (the approvals are kept). Reverting one is not built yet: delete its entry from the overlay array by hand.
+**Approving.** Each candidate has an Approve form: the item, the new status and stage, the date of the official action and a one-line rationale. `POST /review/approve` refuses the approval unless the headline appears word for word on the cited nyc.gov page, the status and stage are allowed values, and the date is real, not in the future, and inside the politician's term. Allowed source hosts are nyc.gov and legistar.council.nyc.gov. An approval is kept in the KV key `overlay:<politician id>` and an audit record is written to `audit:<time>:<candidate>`. Set the KV key `flag:overlays-off` to `1` to stop approvals from being shown (the approvals are kept). Reverting one is not built yet: delete its entry from the overlay array by hand.
 
 **Dismissing.** Each candidate has a Dismiss button, which sends `POST /review/dismiss` with form field `key` or JSON `{ "key": ... }`. Dismissing only marks the candidate. Use `/review?show=all` to see dismissed ones.
 
