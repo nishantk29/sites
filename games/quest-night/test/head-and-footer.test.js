@@ -36,10 +36,12 @@ test('share preview: og:title, og:description and og:image (the 512 icon, absolu
   assert.ok(fs.existsSync(new URL('../public/icons/icon-512.png', import.meta.url)));
 });
 
-test('footer links every Game Night game, Brass Wallet and The Odd Card included', () => {
+test('footer shows only Credits: no list of games, and the Geist licence is named', () => {
   const foot = /function siteFooter\(\) \{[\s\S]*?\n\}/.exec(rd('js/app.js'))[0];
-  for (const [href, name] of [['https://mafia.hatethespurs.com', 'Mafia Night'], ['https://gilded.hatethespurs.com', 'The Gilded Chamber'],
-    ['https://brass.hatethespurs.com', 'Brass Wallet'], ['https://oddcard.hatethespurs.com', 'The Odd Card']]) assert.ok(foot.includes(`<a href="${href}">${name}</a>`), name);
+  assert.doesNotMatch(foot, /<nav/, 'no game list in the footer');
+  for (const href of ['https://mafia.hatethespurs.com', 'https://gilded.hatethespurs.com', 'https://brass.hatethespurs.com', 'https://oddcard.hatethespurs.com']) assert.ok(!foot.includes(href), href);
+  assert.match(foot, /<summary>Credits<\/summary>/);
+  assert.match(foot, /The font is Geist \(SIL OFL 1\.1\)/);
 });
 
 test('Tools pill: 48px tall, weight 700, press scale only without reduced motion', () => {

@@ -13,11 +13,12 @@ test('no decorative or art deco display face (Cinzel Decorative, Limelight, Poir
   assert.deepEqual(fs.readdirSync(path.join(pub, 'fonts')).filter((f) => /decorative|limelight|poiret/i.test(f)), []);
 });
 
-test('wordmark and headings use Cinzel 800 (self-hosted, swap, preloaded); only Rubik and Cinzel 800 are preloaded', () => {
+test('wordmark and headings use Geist (the kit face, self-hosted, swap); only Geist is preloaded', () => {
   const css = fs.readFileSync(path.join(pub, 'redesign.css'), 'utf8');
-  assert.match(css, /@font-face\{font-family:"Cinzel";font-weight:800;font-display:swap;src:url\(\/fonts\/cinzel-800-core\.woff2\)/);
+  assert.doesNotMatch(css, /font-family:"Cinzel"/, 'the Cinzel face is gone');
   assert.match(css, /\.wordmark\{font-family:var\(--display-serif\);font-weight:800/);
+  assert.match(css, /--display-serif:"Geist"/);
   const html = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
   const pre = [...html.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map((m) => m[1]);
-  assert.deepEqual(pre, ['/fonts/rubik-var.woff2', '/fonts/cinzel-800-core.woff2']);
+  assert.deepEqual(pre, ['/fonts/geist-var.woff2']);
 });

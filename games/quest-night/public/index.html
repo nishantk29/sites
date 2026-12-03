@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quest Night</title>
-<meta name="description" content="A hidden-minion quest game for 5 to 10 players on their phones. Pick a party, vote, and find out who sabotaged the quest.">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="A hidden-minion game for 5 to 10 players, each on their own phone. Can the good side finish three quests?">
+<meta name="color-scheme" content="light dark">
 <meta name="application-name" content="Quest Night">
 <meta name="format-detection" content="telephone=no">
-<link rel="preload" href="/fonts/rubik-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/cinzel-800-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="Quest Night">
-<meta property="og:description" content="A hidden-minion quest game for 5 to 10 players on their phones. Pick a party, vote, and find out who sabotaged the quest.">
+<meta property="og:description" content="A hidden-minion game for 5 to 10 players, each on their own phone. Can the good side finish three quests?">
 <meta property="og:image" content="https://avalon.hatethespurs.com/icons/icon-512.png">
 <!-- every module app.js imports, fetched in parallel instead of one level at a time (test/modulepreload.test.js keeps this list complete) -->
 <link rel="modulepreload" href="/js/app.js">
@@ -42,9 +41,10 @@
 <link rel="modulepreload" href="/js/back-sheet.js">
 <link rel="modulepreload" href="/js/morph.js">
 <link rel="modulepreload" href="/js/more-pill.js">
-<style>html{background:#0B0B0D;color-scheme:dark}</style>
+<style>html{background:#17317E;color-scheme:light dark}@media (prefers-color-scheme:light){html{background:#E9EEF9}}</style>
 <script>(function(){var d=document.documentElement,q=location.search.indexOf("from=hub")>-1,r=false;try{r=new URL(document.referrer).hostname==="gamenight.hatethespurs.com"}catch(e){}if((q||r)&&(!location.hash||location.hash==="#/")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("hand")})()</script>
 <script>document.documentElement.classList.add('boot');setTimeout(function(){document.documentElement.classList.remove('boot')},1600)</script>
+<link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/fx.css">
@@ -53,7 +53,8 @@
 <link rel="stylesheet" href="/setup.css">
 <!-- pwa:start -->
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0B0B0D">
+<meta name="theme-color" content="#17317E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E9EEF9" media="(prefers-color-scheme: light)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Quest Night">

@@ -192,8 +192,8 @@ const HUB_LOGO = '<svg viewBox="0 0 48 48"><rect x="7" y="7" width="15" height="
 
 // One footer for every page: the game links, then the licences tucked behind "Credits".
 function siteFooter() {
-  return `<footer class="site-foot"><nav aria-label="Game Night games"><a href="${HUB}">All games</a><a href="https://mafia.hatethespurs.com">Mafia Night</a><a href="https://gilded.hatethespurs.com">The Gilded Chamber</a><a href="https://brass.hatethespurs.com">Brass Wallet</a><a href="https://oddcard.hatethespurs.com">The Odd Card</a><a href="https://avalon.hatethespurs.com" aria-current="page">Quest Night</a></nav>
-    <details class="credits-box"><summary>Credits</summary><p>Crown, chalice, lantern and crest icons drawn for Quest Night. Role icons from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> by Lorc, Delapouite and contributors (CC BY 3.0). Interface icons from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). Fonts Rubik and Cinzel (SIL OFL 1.1).</p></details></footer>`;
+  return `<footer class="site-foot">
+    <details class="credits-box"><summary>Credits</summary><p>We drew the crown, chalice, lantern and crest icons. Role icons are from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, by Lorc, Delapouite and others (CC BY 3.0). Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></footer>`;
 }
 const CHEV_L = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -207,25 +207,26 @@ function home() {
     <div class="home-hero">
       <div class="home-brand"><span class="logo-mark" aria-hidden="true">${art('crown')}</span>
         <h1 class="wordmark"><span>Quest</span> <span>Night</span></h1><svg class="tower" viewBox="0 0 56 84" aria-hidden="true" focusable="false"><path d="M13 84V34h-3v-8h5v-4h4v4h4v-4h4v4h4v-4h4v4h4v8h-3v50z" fill="#1D1D68"/><path d="M19 84V58a6 6 0 0 1 12 0v26z" fill="#0B0B3A"/><rect x="21.5" y="38" width="4" height="9" rx="2" fill="#F6D98A"/><rect x="24.8" y="2" width="2.2" height="22" rx="1" fill="#B7A66C"/><path class="pennant" d="M27 3c8 3 13-3 22 1.5L44.5 11 49 18c-9-4-14 2-22-1z" fill="#E0AE52"/></svg></div>
-      <p class="lede">Pick a party for each quest, vote it through, and find out who sabotaged it. For 5–10 players. Play on phones, with real cards, or both.</p>
+      <p class="lede">A hidden-loyalty party game, played on phones.</p>
+      <p class="home-count">5 to 10 players</p>
       <div class="home-art" aria-hidden="true">${seals}</div>
     </div>
     <div class="home-paths">
-      <section class="path"><h2 class="path-title">Host a table</h2>
-        <p class="muted">You’re the Host. Play too, or sit out. Everyone else joins with a 6-letter room code.</p>
+      <section class="path"><h2 class="path-title">Host</h2>
+        <p class="muted">You’re the Host. You can play or sit out. Everyone else joins with a 6-letter room code.</p>
         <label class="field"><span>Your name</span><input data-i="hostName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.hostName || store.get(`${KEY}.name`) || '')}"></label>
-        <button type="button" class="btn big" data-a="host">Host a game</button>
+        <button type="button" class="btn big" data-a="host">Host</button>
         ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Back to table <b class="code">${esc(c)}</b></a><button type="button" class="resume-x" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget table ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}</section>
-      <section class="path"><h2 class="path-title">Join a table</h2>
+      <section class="path"><h2 class="path-title">Join</h2>
         <div class="join-row"><label class="field"><span>Room code</span><input class="code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></label>
-        <button type="button" class="btn" data-a="goJoin">Join a game</button></div></section>
-      <a class="side-card" href="#/faq"><span><b>Rules &amp; FAQ</b><small>Roles, table sizes, and what to do when it gets weird.</small></span>${CHEV}</a>
+        <button type="button" class="btn" data-a="goJoin">Join</button></div></section>
+      <a class="side-card" href="#/faq"><span><b>Rules and FAQ</b><small>What each role does, and what to do when things go strange.</small></span>${CHEV}</a>
       <section class="how-sec"><h2 class="block-title">How to play</h2>
         <ol class="how">
-          <li><h3>Join</h3><p>Everyone joins with the 6-letter code. Each player gets a secret card: Loyal Servant or Minion of Mordred.</p></li>
+          <li><h3>Join</h3><p>Everyone joins with the 6-letter code. Each player gets a secret card, either Loyal Servant or Minion of Mordred.</p></li>
           <li><h3>Choose</h3><p>The leader (the crown) picks a party. Everyone votes, and a strict majority sends it out.</p></li>
           <li><h3>Quest</h3><p>Party members play Success or Sabotage face down. One Sabotage fails the quest, or two on quest 4 with 7+ players.</p></li>
-          <li><h3>Win</h3><p>Three successful quests win for the Loyal Servants, unless the Assassin names Merlin. Three failed quests, or five rejected parties in a row, win for the Minions.</p></li>
+          <li><h3>Win</h3><p>Three successful quests win for the Loyal Servants, unless the Assassin names Merlin. Three failed quests win for the Minions, and so do five rejected parties in a row.</p></li>
         </ol></section>
       <p class="home-faq"><a class="link tiny" href="/print.html" target="_blank" rel="noopener">Print the card sheet</a></p>
     </div>
@@ -245,7 +246,7 @@ function rulesPage() {
       <p>Everyone gets a secret card. Most of you are <b class="t-good">the Loyal Servants</b>. A few are <b class="t-evil">the Minions of Mordred</b>, and they know each other.</p>
       <p>Each round a <b>leader</b> (the crown) picks a party for the quest. Everyone votes to approve or reject it, and the votes are shown together. A strict majority sends the party out; otherwise the crown passes left. <b>Five rejected parties in a row and the Minions of Mordred win.</b></p>
       <p>On a quest each member plays a card face down: Loyal must play <b>Success</b>, Evil may play <b>Sabotage</b>. One sabotage breaks the quest, except quest 4 at 7+ players, which needs two (marked *).</p>
-      <p>Three successful quests and the Loyal Servants of Arthur win, unless Merlin is in play: then the Assassin gets one last strike, and naming Merlin steals the game.</p>
+      <p>Three successful quests win for the Loyal Servants of Arthur. If Merlin is in play, the Assassin gets one last guess, and naming Merlin wins it for Evil.</p>
       <p><b>The Lantern</b> (optional): after quests 2, 3 and 4 its holder secretly learns one player’s side, and the Lantern passes to them. Nobody who has held it can be looked at.</p>
     </section>
     <section class="stage"><h2 class="block-title">Table sizes</h2>
@@ -393,7 +394,7 @@ function advancedBlock(v, n) {
   const house = HOUSE.map(([k, t, d]) => `<label class="toggle ${v.house[k] ? 'is-on' : ''}"><input type="checkbox" data-a="houseSet" data-k="${k}" ${v.house[k] ? 'checked' : ''}><span><b>${t}</b><span class="muted">${d}</span></span></label>`).join('');
   const sel = (k, o) => `<select data-a="houseSel" data-k="${k}">${o.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const guide = m.roles === 'physical' && n >= 5 && !list.error ? cardGuideBlock(n, v.settings, v.house) : '';
-  return `<h3 class="cs-adv-h">House rules</h3><p class="muted">All off unless you turn them on. Otherwise the rules are the classic game. These are pinned for this room when you deal.</p>
+  return `<h3 class="cs-adv-h">House rules</h3><p class="muted">All off unless you turn them on. Otherwise the rules are the classic game. They lock in for this room when you deal.</p>
     <div class="settings">${house}
     <label class="toggle"><span><b>Phase Timer</b><span class="muted">A countdown starts each phase. Nothing happens at zero. The Host decides.</span></span>${sel('turnTimer', [[0, 'Off'], [60, '1 min'], [90, '1:30'], [120, '2 min'], [180, '3 min'], [300, '5 min']])}</label>
     <label class="toggle"><span><b>Vote Reveal Delay</b><span class="muted">A short drumroll before votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 s'], [5, '5 s']])}</label>

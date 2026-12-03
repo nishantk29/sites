@@ -7,7 +7,7 @@
 .side-tag.a-hidden{background:#3A3A4C;color:#fff}
 .rcard.is-hidden .rcard-face{opacity:.6}
 .rcard.is-hidden .rcard-inner{position:relative}
-.reveal-cue{grid-area:1 / 1;align-self:center;justify-self:center;z-index:2;padding:var(--s3) var(--s5);border-radius:var(--f-r-pill);background:#fff;color:var(--on-brass);font-weight:900;letter-spacing:-.01em;pointer-events:none}
+.reveal-cue{grid-area:1 / 1;align-self:center;justify-self:center;z-index:2;padding:var(--s3) var(--s5);border-radius:var(--f-r-field);background:#fff;color:var(--on-brass);font-weight:900;letter-spacing:-.01em;pointer-events:none}
 .rcard.is-unveil .rcard-face{animation:qn-unveil var(--t-open) var(--ease-out) both} /* class set for the press that showed the card only */
 @keyframes qn-unveil{from{opacity:.2;transform:scale(.985)}to{opacity:1;transform:none}}
 .sees-box{width:min(100%,360px);min-height:15.5rem;display:grid;align-content:start;gap:var(--s2)}

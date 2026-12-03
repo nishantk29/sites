@@ -15,10 +15,10 @@ import { COMMON_HOUSE, MODE_PRESETS } from './table.js';
 // What each role sees or does. Keyed by the role ids in rules.js (the game's own role data): a test fails if a role is
 // added to, or removed from, the game without this list changing with it, and the Roles section below is built from ROLES.
 const ROLE_FAQ = {
-  merlin: 'Sees every Evil player <b>except Mordred</b> (Oberon is seen). Guide the table quietly: if the Assassin names you at the end, Evil wins.',
+  merlin: 'Sees every Evil player <b>except Mordred</b>. Oberon is still seen. Guide the table quietly. If the Assassin names you at the end, Evil wins.',
   percival: 'Sees Merlin and Morgana without knowing which is which. With no Morgana in the game, sees Merlin alone.',
   servant: 'Sees nothing. Watch the votes and the quests.',
-  assassin: 'Evil. If three quests succeed, gets one strike at the end: name Merlin and the Minions of Mordred win. Sees the other Evil players (not Oberon).',
+  assassin: 'Evil. If three quests succeed, they get one strike at the end. Naming Merlin wins it for the Minions of Mordred. Sees the other Evil players (not Oberon).',
   morgana: 'Evil. Appears as Merlin to Percival. Sees the other Evil players (not Oberon).',
   mordred: 'Evil. Merlin cannot see Mordred. Sees the other Evil players (not Oberon).',
   oberon: 'Evil, but alone: sees no one, and no other Evil player sees Oberon. Merlin does see Oberon.',
@@ -65,7 +65,7 @@ export const FAQ = [
     ['What are the three ways to play?', '<ul><li><b>Phones Mode</b>: every player uses their own phone. Your card and who you see stay blurred until you hold the card. Works over a video call too.</li><li><b>Hybrid</b>: choose, piece by piece, whether role cards, votes and quest cards are real cards or in the app. The app always runs the board, the crown, the log, timers and the Host script.</li><li><b>Host-Only Mode</b>: real cards on the table, and just the Host’s phone as the board and tracker. Add players without phones as seats.</li></ul>'],
     ['Can I play with a normal deck of cards?', '<p>Yes. Red cards are Loyal and black cards are Evil: K♥ Merlin, Q♥ Percival, other red faces Loyal Servants of Arthur, K♠ Assassin, Q♠ Morgana, J♠ Mordred, K♣ Oberon, other black faces Minion of Mordred. Votes: hearts approve, spades reject. Quest cards: diamonds success, clubs sabotage. The lobby lists the exact cards for your table, and <a href="/print.html" target="_blank" rel="noopener">the printable card guide</a> has every table size and the eyes-closed script.</p>'],
     ['Does the Host see secrets in hybrid mode?', '<p>No. The Host only enters things the whole table sees anyway (who approved, how many sabotage cards were turned up, who the Assassin named). The table screen never shows anything secret. Only a Host who sits out, with roles in the app, sees the deal.</p>'],
-    ['Printable cards?', '<p>Yes: <a href="/print.html" target="_blank" rel="noopener">The printable card guide</a> has a card guide and a sheet of Quest Night cards (original art) to print and cut.</p>'],
+    ['Can I print the cards?', '<p>Yes. The <a href="/print.html" target="_blank" rel="noopener">printable card guide</a> has a guide and a sheet of Quest Night cards, with original art, to print and cut.</p>'],
   ]],
   ['Playing Offline', [
     ['Can I play without internet?', '<ol><li>Open Quest Night once while you’re online, or install it: on iPhone tap Share, then Add to Home Screen; on Android tap Install app.</li><li>After that it opens without internet, so you can read the rules and this FAQ.</li><li>Playing a game needs internet for now, because every phone connects to the room. There is no offline mode yet.</li></ol><p>On iPhone, the Home Screen app and Safari keep separate copies, so open the one you’ll use while you’re online.<span hidden> wifi Wi-Fi</span></p>'],
