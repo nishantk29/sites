@@ -559,3 +559,32 @@ details.ios-group:not([open]) > *:not(summary) { display: none; }
 .ios-credit-list li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
 .ios-credit-list img { width: 120px; height: 80px; object-fit: cover; border-radius: 12px; }
 .ios-credit-list a { color: var(--ios-blue); }
+
+/* Hub look (Nishant, 2026-12-03): paper and ink, heavy outlines on the stat tiles and panels.
+   Outlines and shadows only, no border or size change, so the photos, the score ring and the
+   bottom button keep their exact positions. The chart blue and the button are not touched. */
+:root {
+  --ios-bg: #f4efe6;
+  --ios-chrome: #fbf8f2;
+  --ios-elevated: #fbf8f2;
+  --ios-ink: #1b1a17;
+  --ios-sub: #4d4a42;
+  --ios-hair: #cdc4b1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ios-bg: #1b1a17;
+    --ios-chrome: #2a2720;
+    --ios-elevated: #2a2720;
+    --ios-ink: #f4efe6;
+    --ios-sub: #bdb5a1;
+    --ios-hair: #4a463d;
+  }
+}
+.ios-stats li,
+.ios-panel {
+  border-radius: 4px;
+  outline: 3px solid var(--ios-ink);
+  outline-offset: -3px;
+  box-shadow: 4px 4px 0 var(--ios-ink);
+}
