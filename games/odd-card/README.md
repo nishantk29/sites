@@ -87,5 +87,5 @@ Each room is one Durable Object. It runs every message through the pure reducer 
 
 ## Credits
 
-- Font: [Rubik](https://github.com/googlefonts/rubik), bundled in `public/fonts/` under the SIL Open Font License 1.1 ([license](public/fonts/LICENSE-rubik.txt)).
+- Font: Geist, from the shared game kit (`packages/game-kit/fonts/`, copied to `public/fonts/`) under the SIL Open Font License 1.1 ([license](public/fonts/LICENSE-geist.txt)).
 - Card art is original inline SVG in `public/js/art.js`.

@@ -21,10 +21,10 @@ test('nothing loops (confetti falls once)', () => {
   for (const f of ['styles.css', 'setup.css']) assert.doesNotMatch(read(f), /animation:[^;}]*\binfinite\b/, f);
 });
 
-test('partitions use the opaque divider token, resolved per surface', () => {
+test('partitions use the opaque divider token, resolved per surface (page ink in light and dark)', () => {
   const s = read('setup.css');
-  assert.match(s, /--divider:color-mix\(in oklab,rgb\(255,247,230\) 16%,var\(--bg\)\)/);
-  assert.match(s, /\.su-sheet\{--divider:color-mix\(in oklab,rgb\(255,247,230\) 16%,var\(--sheet\)\)/);
+  assert.match(s, /--divider:color-mix\(in oklab,var\(--f-ink\) 16%,var\(--bg\)\)/);
+  assert.match(s, /\.su-sheet\{--ink:#FFF7E6;[^}]*--divider:color-mix\(in oklab,#FFF7E6 16%,var\(--sheet\)\)/);
   assert.doesNotMatch(s, /border[\w-]*:[^;}]*var\(--hair\)/);
 });
 

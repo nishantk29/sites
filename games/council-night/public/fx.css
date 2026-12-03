@@ -7,7 +7,7 @@
 /* Solid, tinted panels for pop-outs and overlays (.glass, .gl-card): never page cards or the bottom pill. */
 :is(.glass,.gl-card){
   position:relative;color:var(--on-glass);
-  background:linear-gradient(140deg,color-mix(in srgb,var(--btn) 14%,transparent),transparent 62%),var(--glass);
+  background:var(--glass);
   border:1px solid rgba(255,255,255,.35);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.12),0 2px 0 rgba(0,0,0,.4),0 14px 28px -14px rgba(0,0,0,.7)}
 /* the chat feed and the log are long lists: solid, never glass */
@@ -27,7 +27,7 @@
 .is-reform{--fill:var(--reform-fill)} .is-decree{--fill:var(--cabal-fill)}
 
 /* art-deco gold lines that sweep out behind a card */
-.fx-line{position:absolute;left:50%;width:100vw;margin-left:-50vw;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent);
+.fx-line{position:absolute;left:50%;width:100vw;margin-left:-50vw;height:2px;background:var(--gold);
   transform:scaleX(0);opacity:0;animation:fx-line 320ms var(--ease-out) both}
 .fx-line-t{top:-18px} .fx-line-b{bottom:-18px;animation-delay:40ms}
 .fx-diamond{position:absolute;top:-26px;left:50%;width:16px;height:16px;margin-left:-8px;background:var(--gold);transform:rotate(45deg) scale(0);animation:fx-diamond 240ms var(--ease-out) 40ms both}
@@ -35,23 +35,23 @@
 /* an enactment slams onto the board */
 .fx-slam{position:relative;display:grid;place-items:center;width:min(44vw,190px);aspect-ratio:3/4;animation:fx-slam 187ms var(--ease-out) both}
 .fx-slam-face{display:grid;place-items:center;align-content:center;gap:6px;width:100%;height:100%;border-radius:var(--f-r-card);background:var(--fill);color:var(--on-fill);
-  font:900 1.5rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.06em;
+  font:900 1.5rem/1 var(--font-display);text-transform:none;letter-spacing:.06em;
   box-shadow:inset 0 0 0 4px var(--fill),inset 0 0 0 6px var(--on-fill),inset 0 0 0 8px var(--fill),inset 0 0 0 9px var(--gold),0 2px 0 rgba(26,20,16,.4),0 9px 0 -1px rgba(26,20,16,.3),0 26px 36px -18px rgba(26,20,16,.7)}
 .fx-slam-face .ico{width:52%;height:auto;aspect-ratio:1}
 .fx-stamp{position:absolute;left:50%;bottom:12%;padding:2px 12px;border:3px solid var(--on-fill);border-radius:var(--f-r-field);background:var(--fill);color:var(--on-fill);
-  font:900 1rem/1.3 var(--font-display);letter-spacing:.14em;text-transform:uppercase;font-style:normal;transform:translateX(-50%) rotate(-9deg) scale(0);animation:fx-stamp 187ms var(--ease-out) 107ms both}
+  font:900 1rem/1.3 var(--font-display);letter-spacing:.14em;text-transform:none;font-style:normal;transform:translateX(-50%) rotate(-9deg) scale(0);animation:fx-stamp 187ms var(--ease-out) 107ms both}
 
 /* cards drawn from the pile slide out, face down */
 .fx-hand{position:relative;width:260px;height:150px}
 .fx-back{position:absolute;left:50%;top:0;display:grid;place-items:center;width:88px;margin-left:-44px;aspect-ratio:3/4;border-radius:var(--f-r-field);color:var(--gold);
-  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(226,176,74,.2) 0 7.5deg,transparent 7.5deg 15deg),radial-gradient(circle,#3A2410,#140A03);
+  background:#140A03;
   box-shadow:inset 0 0 0 3px #140A03,inset 0 0 0 4.5px var(--gold),0 2px 0 rgba(26,20,16,.4),0 14px 22px -12px rgba(26,20,16,.7);
   animation:fx-draw 213ms var(--ease-out) calc(var(--i) * 22ms) both}
 .fx-back .ico{width:55%;height:auto;aspect-ratio:1}
 
 /* the third failed government: the tracker clicks forward */
-.fx-pill{display:flex;align-items:center;gap:14px;padding:14px 26px;border-radius:var(--f-r-pill);animation:fx-pop 187ms var(--ease-out) both}
-.fx-pill b{font:900 1.3rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.08em}
+.fx-pill{display:flex;align-items:center;gap:14px;padding:14px 26px;border-radius:var(--f-r-field);animation:fx-pop 187ms var(--ease-out) both}
+.fx-pill b{font:900 1.3rem/1 var(--font-display);text-transform:none;letter-spacing:.08em}
 .fx-pill .fx-3of3{font-size:2.4rem}
 .fx-pips{display:flex;gap:8px}
 .fx-pips i{position:relative;width:26px;height:26px;border-radius:var(--f-r-round);border:3px solid var(--candle)}
@@ -61,7 +61,7 @@
 /* an execution: the table dims, the player's card fades out */
 .fx-scrim{position:absolute;inset:0;background:rgba(12,5,0,.6);animation:fx-scrim-in 147ms var(--ease-out) both}
 .fx-victim{position:relative;display:grid;justify-items:center;gap:4px;padding:22px 34px;border-radius:var(--f-r-card);overflow:hidden;animation:fx-victim 200ms var(--ease-out) both}
-.fx-victim b{font:900 1.6rem/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.05em}
+.fx-victim b{font:900 1.6rem/1.1 var(--font-display);text-transform:none;letter-spacing:.05em}
 .fx-victim small{font-weight:700;font-size:1rem}
 .fx-disc{display:grid;place-items:center;width:68px;aspect-ratio:1;border-radius:var(--f-r-round);background:var(--cabal-fill);color:var(--on-fill);border:3px solid var(--candle);font:900 2rem/1 var(--font-display)}
 .fx-gone{position:absolute;inset:0;background:rgba(26,20,16,.6);opacity:0;animation:fx-gone 187ms var(--ease-out) 187ms both}
@@ -85,10 +85,10 @@
 .fx-card{overflow:hidden;border-radius:var(--f-r-sheet);padding:0 0 18px}
 .fx-fan{position:absolute;left:50%;bottom:calc(100% - 46px);width:min(135%,560px);transform:translateX(-50%);transform-origin:50% 100%;pointer-events:none;animation:fx-fan 240ms var(--ease-out) 53ms both}
 .fx-band{display:grid;justify-items:center;gap:4px;padding:18px 16px 14px;background:var(--fill);color:var(--on-fill);text-align:center}
-.fx-band h2{font:900 clamp(2rem,8vw,2.8rem)/1 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
+.fx-band h2{font:900 clamp(2rem,8vw,2.8rem)/1 var(--font-display);text-transform:none;letter-spacing:.03em}
 .fx-mascot{width:84px;height:84px;animation:fx-hop 200ms var(--ease-out) 80ms both}
 .fx-reason{padding:14px 18px 0;text-align:center;font:800 1.15rem/1.3 var(--font-ui)}
-.fx-you{padding:6px 18px 0;text-align:center;font:900 2.4rem/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.04em;animation:fx-stamp-in 200ms var(--ease-out) 107ms both}
+.fx-you{padding:6px 18px 0;text-align:center;font:900 2.4rem/1.1 var(--font-display);text-transform:none;letter-spacing:.04em;animation:fx-stamp-in 200ms var(--ease-out) 107ms both}
 .fx-you.is-won{color:var(--gold-ink)}
 .fx-you.is-lost{color:var(--on-glass)}
 .fx-roles-wrap{max-height:30vh;overflow:auto;padding:10px 16px 0}

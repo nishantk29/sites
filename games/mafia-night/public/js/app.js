@@ -197,26 +197,28 @@ function home() {
     <div class="home-hero">
       <div class="card-fan" aria-hidden="true"><span class="rcard-back"><span class="rcard-back-mark">${ui('brand')}</span></span></div>
       <h1 class="wordmark">${wordmark()}</h1>
-      <p class="lede">Night falls. Pick how your table plays.</p>
+      <p class="lede">Choose how you want to play.</p>
+      
+      <p class="home-count">Five to 50 players, around one table</p>
     </div>
     <div class="home-paths">
       <ul class="path-list" aria-label="How do you want to play?">
-        <li class="path path-host"><button type="button" class="path-row" data-a="hostRow">${ui('phone', 'path-ico')}<span class="path-text"><b class="path-title">Host on phones</b><span class="muted">Everyone joins with a code. You run the night.</span></span>${ui('caret-down', 'path-go')}</button>
+        <li class="path path-host"><button type="button" class="path-row" data-a="hostRow">${ui('phone', 'path-ico')}<span class="path-text"><b class="path-title">Host on phones</b><span class="muted">Players join with a code, and you run the night.</span></span>${ui('caret-down', 'path-go')}</button>
           ${hostCodes.map((c) => `<p class="resume-row"><a class="resume" href="#/host/${esc(c)}">Resume room <b class="code">${esc(c)}</b></a><button type="button" class="resume-x" data-a="forgetRoom" data-k="mafia.host.${esc(c)}" aria-label="Forget room ${esc(c)}">${ui('x')}</button></p>`).join('')}</li>
         <li class="path path-join"><details ${S.ui.draft.joinCode || playCodes.length ? 'open' : ''}><summary class="path-row">${ui('expand', 'path-ico')}<span class="path-text"><b class="path-title">Join a game</b><span class="muted">Got a code from the host?</span></span>${ui('caret-down', 'path-go')}</summary>
           <div class="join-row"><label class="field"><span>Code from the host</span><input class="code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></label>
           <button type="button" class="btn ghost" data-a="goJoin">Join</button></div>
           ${playCodes.map((c) => `<p class="resume-row"><a class="resume" href="#/play/${esc(c)}">Rejoin <b class="code">${esc(c)}</b></a><button type="button" class="resume-x" data-a="forgetRoom" data-k="mafia.player.${esc(c)}" aria-label="Forget room ${esc(c)}">${ui('x')}</button></p>`).join('')}</details></li>
-        <li class="path path-local"><a class="path-row" href="#/local">${ui('cards', 'path-ico')}<span class="path-text"><b class="path-title">Play offline</b><span class="muted">One phone. Our cards, your own deck, or no cards.</span></span>${ui('caret-down', 'path-go')}</a></li>
+        <li class="path path-local"><a class="path-row" href="#/local">${ui('cards', 'path-ico')}<span class="path-text"><b class="path-title">Play offline</b><span class="muted">One phone, with or without cards.</span></span>${ui('caret-down', 'path-go')}</a></li>
       </ul>
-      <a class="home-rules" href="#/faq"><span><b>Rules &amp; FAQ</b><small>Roles, play modes and tricky calls.</small></span>${ui('caret-down')}</a>
+      <a class="home-rules" href="#/faq"><span><b>Rules &amp; FAQ</b><small>The roles, and how the tricky calls work.</small></span>${ui('caret-down')}</a>
       ${suggestions()}
-      <section class="home-how"><h2 class="home-how-title">How to Play</h2>
+      <section class="home-how"><h2 class="home-how-title">How to play</h2>
         <ol class="how">
           <li><h3>Deal</h3><p>Host a game on this screen. Players join with the room code, and each gets a secret role.</p></li>
           <li><h3>Night</h3><p>Everyone closes their eyes. The Host wakes each role in turn and taps their pick.</p></li>
           <li><h3>Day</h3><p>At dawn the app shows who died. The table talks, then votes someone out with a majority.</p></li>
-          <li><h3>Win</h3><p>Town wins when every Mafia member and every other killer is gone. Mafia win when they match or outnumber everyone else.</p></li>
+          <li><h3>Win</h3><p>Town wins once every Mafia member and every other killer is gone. If the Mafia match or outnumber the rest, they win.</p></li>
         </ol></section>
     </div>
     <div class="home-cta"><button type="button" class="btn big" data-a="hostLive">Host a game</button></div>

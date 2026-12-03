@@ -28,7 +28,7 @@ function topBar(st, ctx) {
     return `<li><button type="button" class="gs-dot ${i === st.step ? 'now' : i < st.step ? 'done' : ''}" data-a="gsGo" data-i="${i}" data-dot="${i}" ${i === st.step ? 'aria-current="step"' : ''} ${can ? '' : 'aria-disabled="true"'} aria-label="Step ${i + 1}, ${s.label}${i < st.step ? ', done' : ''}"><span aria-hidden="true">${i + 1}</span></button></li>`;
   }).join('');
   return `<div class="gs-top">${st.step > 0 ? `<button type="button" class="gs-back" data-a="gsBack">${ui('back')}Back</button>` : '<span class="gs-sp"></span>'}
-    <ol class="gs-dots" role="group" aria-label="Setup steps">${dots}</ol><span class="gs-stepof">Step ${st.step + 1} of ${SETUP_STEPS.length}: ${SETUP_STEPS[st.step].label}</span></div>`;
+    <ol class="gs-dots" role="group" aria-label="Setup steps">${dots}</ol><span class="gs-stepof">Step ${st.step + 1} of ${SETUP_STEPS.length}, ${SETUP_STEPS[st.step].label}</span></div>`;
 }
 
 function dock(st, ctx, dealLabel) {
@@ -102,7 +102,7 @@ function advanced(ctx) {
   const sel = (k, opts) => `<select data-a="houseSel" data-k="${k}" aria-label="${k}">${opts.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const seats = v.players.map((p, i) => `<li><span class="gs-nm">${i + 1}. ${esc(p.name)}</span><button type="button" class="gs-ib" data-a="move" data-id="${p.id}" data-dir="up" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>${ui('caret-down', 'flip-up')}</button><button type="button" class="gs-ib" data-a="move" data-id="${p.id}" data-dir="down" aria-label="Move ${esc(p.name)} down" ${i === v.players.length - 1 ? 'disabled' : ''}>${ui('caret-down')}</button></li>`).join('');
   return `<div class="gs-tgs">${sw}
-    <label class="gs-tg"><span><b>Phase Timer</b><span>A countdown starts each phase. Nothing happens at zero; the host decides.</span></span>${sel('turnTimer', TIMER_OPTS)}</label>
+    <label class="gs-tg"><span><b>Phase Timer</b><span>A countdown runs in each phase. Nothing happens at zero. The host decides.</span></span>${sel('turnTimer', TIMER_OPTS)}</label>
     <label class="gs-tg"><span><b>Vote Reveal Delay</b><span>A short drumroll before the votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 sec'], [5, '5 sec']])}</label>
     <label class="gs-tg"><span><b>First Speaker</b><span>Who holds the gavel first.</span></span>${sel('firstLeader', [['random', 'Random'], ['host', 'The host']])}</label></div>
     <p class="gs-grp">Seat order</p><p class="gs-note">The order the Speaker role travels. Match it to how you are sitting.</p><ul class="gs-seatord">${seats}</ul>

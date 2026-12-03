@@ -16,7 +16,7 @@ test('Mafia loads its Limelight-based display face itself: @font-face with swap,
 });
 test('metric-matched fallbacks for both fonts (no layout jump when the web fonts arrive)', () => {
   const r = css('redesign.css');
-  for (const f of ['Limelight Fallback', 'Rubik Fallback']) assert.match(r, new RegExp(`@font-face\\{font-family:"${f}";[^}]*size-adjust:[^}]*ascent-override:`));
+  for (const f of ['Limelight Fallback', 'Geist Fallback']) assert.match(r, new RegExp(`@font-face\\{font-family:"${f}";[^}]*size-adjust:[^}]*ascent-override:`));
 });
 test('the last word on fonts: Limelight only on headings and titles; Say lines, buttons, role names and FAQ use Rubik', () => {
   const r = css('redesign.css');

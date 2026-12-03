@@ -173,7 +173,7 @@ try {
   L.check('pass-and-play works offline', await balIs(solo, '£14'));
   await solo.ctx.setOffline(false);
   await solo.page.reload({ waitUntil: 'domcontentloaded' });
-  await solo.page.getByRole('button', { name: 'Resume the saved table' }).click();
+  await solo.page.getByRole('button', { name: 'Pick up the saved table' }).click();
   L.check('pass-and-play resumes after a reload', await balIs(solo, '£14'));
   await checkPhones(L, [solo], 'pass-and-play');
 } catch (e) {

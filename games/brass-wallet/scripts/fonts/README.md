@@ -25,5 +25,5 @@ the service worker precache list and restamp it.
 - Pixel diffs at 390 px (Chromium and WebKit) on every screen in the PR were 0.
 
 ## Licences
-- Bitter (The Bitter Project Authors): SIL OFL 1.1, no Reserved Font Name (`public/fonts/LICENSE-bitter.txt`). Name kept.
-- Rubik is not touched here (separate change).
+- Bitter and Rubik were removed from the game in the Geist restyle (2026-12-03). Their files and manifest entries are gone, so
+  `fonts.json` lists no fonts. The Bitter source stays in `scripts/fonts/src/` for history only. Geist comes from the kit.

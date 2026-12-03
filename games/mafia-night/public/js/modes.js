@@ -13,7 +13,7 @@ export const PLAY_MODES = [
     how: 'The key (which code is which role) is shown to the whole table. On night 1, as you call each role, the players with that code raise a hand and you tap them. The app builds the cast as you go.',
     pick: 'Players have no phones. Nobody looks at who holds what.' },
   { id: 'local', name: 'Run on this device',
-    how: 'No phones at all: the Host’s one screen. Choose Play offline on the home page.',
+    how: 'No phones at all. Everything runs on the Host’s one screen. Choose Play offline on the home page.',
     pick: 'No internet and no phones. It also works offline once the app is installed.' },
 ];
 
