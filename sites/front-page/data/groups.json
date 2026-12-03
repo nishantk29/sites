@@ -1,38 +1,11 @@
 {
   "games": [
-    {
-      "host": "gamenight",
-      "name": "Game Night",
-      "desc": "Party games for one room, played on everyone’s phone. Pick one from the hub."
-    }
-  ],
-  "helpers": [
-    {
-      "host": "gamenight",
-      "name": "Helper tools",
-      "desc": "Small tools for the games. Brass Wallet keeps track of the money in a game of Brass: Birmingham."
-    }
+    { "name": "Game Night", "href": "https://gamenight.hatethespurs.com/", "host": "gamenight.hatethespurs.com", "desc": "Party games for one room, played on everyone’s phone.", "mark": "dice", "fill": "#0E7A4B", "text": "#FFF7E6" },
+    { "name": "Helper tools", "href": "https://gamenight.hatethespurs.com/#helpers", "host": "gamenight.hatethespurs.com", "desc": "Small tools for the games, like Brass Wallet for Brass: Birmingham.", "mark": "wallet", "fill": "#2A2620", "text": "#F3E9D8" }
   ],
   "sites": [
-    {
-      "host": "promises",
-      "name": "Policy Receipts",
-      "desc": "Each promise the mayor made, and whether it was kept."
-    },
-    {
-      "host": "trains",
-      "name": "NYC Trains",
-      "desc": "Shows when the next train reaches the stops you save."
-    },
-    {
-      "host": "watch",
-      "name": "Reelmap",
-      "desc": "Search a movie or show and see which countries and services stream it."
-    },
-    {
-      "host": "sites",
-      "name": "All small sites",
-      "desc": "The full directory, with a screenshot of each site."
-    }
+    { "name": "Policy Receipts", "href": "https://promises.hatethespurs.com/", "host": "promises.hatethespurs.com", "desc": "Each promise the mayor made, and whether it was kept.", "mark": "stamp", "fill": "#C8102E", "text": "#FFFFFF" },
+    { "name": "NYC Trains", "href": "https://trains.hatethespurs.com/", "host": "trains.hatethespurs.com", "desc": "When the next train reaches the stops you save.", "mark": "train", "fill": "#2F6FCF", "text": "#FFFFFF" },
+    { "name": "Reelmap", "href": "https://watch.hatethespurs.com/", "host": "watch.hatethespurs.com", "desc": "Search a movie or show and see where it streams.", "mark": "film", "fill": "#17317E", "text": "#FFFFFF" }
   ]
 }

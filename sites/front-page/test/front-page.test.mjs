@@ -9,27 +9,36 @@ import { render } from '../scripts/render.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, '..');
 const data = JSON.parse(fs.readFileSync(path.join(app, 'data/groups.json'), 'utf8'));
-const all = [...data.games, ...data.helpers, ...data.sites];
+const all = [...data.games, ...data.sites];
 
-test('every group has entries, every name is unique, and every host is a plain subdomain label', () => {
-  assert.ok(data.games.length > 0 && data.helpers.length > 0 && data.sites.length > 0);
-  const names = all.map((s) => s.name);
-  assert.equal(new Set(names).size, names.length, 'duplicate name');
-  for (const s of all) assert.match(s.host, /^[a-z][a-z0-9-]*$/, `bad host label: ${s.host}`);
+test('every box has a name, a description, a link on the hatethespurs domain, and a valid colour pair', () => {
+  assert.ok(data.games.length > 0 && data.sites.length > 0);
+  for (const s of all) {
+    assert.ok(s.name && s.desc, `missing text for ${s.name}`);
+    assert.match(s.href, /^https:\/\/[a-z][a-z0-9-]*\.hatethespurs\.com\/(#[a-z-]+)?$/, `bad link: ${s.href}`);
+    assert.match(s.fill, /^#[0-9A-F]{6}$/i);
+    assert.match(s.text, /^#[0-9A-F]{6}$/i);
+  }
 });
 
-test('the page links every host in both groups, in order, and nothing else', () => {
-  const html = render(data);
-  const links = [...html.matchAll(/href="https:\/\/([a-z0-9-]+)\.hatethespurs\.com\/"/g)].map((m) => m[1]);
-  assert.deepEqual(links, all.map((s) => s.host));
+test('no two boxes link to the same place, and no box links to the retired sites hub', () => {
+  const hrefs = all.map((s) => s.href);
+  assert.equal(new Set(hrefs).size, hrefs.length, 'duplicate link');
+  assert.ok(!hrefs.some((h) => h.includes('sites.hatethespurs.com')));
 });
 
-test('the page has three headed sections, Games, Helper tools and Sites, and a single h1', () => {
+test('the page links every box in order, and nothing else', () => {
   const html = render(data);
-  assert.match(html, /<h2 class="title2" id="games">Games<\/h2>/);
-  assert.match(html, /<h2 class="title2" id="helpers">Helper tools<\/h2>/);
-  assert.match(html, /<h2 class="title2" id="sites">Sites<\/h2>/);
+  const links = [...html.matchAll(/class="box" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, all.map((s) => s.href));
+});
+
+test('the page has one h1, a Games and a Sites section, and no text-only lists of links', () => {
+  const html = render(data);
   assert.equal((html.match(/<h1/g) || []).length, 1);
+  assert.match(html, /<h2 class="title2" id="games">Games<\/h2>/);
+  assert.match(html, /<h2 class="title2" id="sites">Sites<\/h2>/);
+  assert.doesNotMatch(html, /All small sites/);
 });
 
 test('the Worker has no route, so it cannot take over the bare domain', () => {
