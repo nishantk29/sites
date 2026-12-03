@@ -1,0 +1,82 @@
+# Deploy one site to Cloudflare. Manual only: start it from the Actions tab
+# (Deploy site, Run workflow, pick the site), or with
+# `gh workflow run deploy-site.yml --repo nishantk29/sites -f site=<folder>`.
+# It never runs on push, on a pull request or on a schedule.
+# Tests run first when the site has a test script; a failing test stops the deploy.
+# Repo secrets it needs: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# Only sites with a wrangler.jsonc are listed. See docs/deploying.md.
+name: Deploy site
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Site folder under sites/ to deploy
+        type: choice
+        required: true
+        options:
+          - nyc-trains
+          - promise-tracker
+          - sites-hub
+
+# Two deploys of the same site never overlap. A queued deploy waits instead of cancelling a running one.
+concurrency:
+  group: deploy-site-${{ inputs.site }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE: ${{ inputs.site }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # setup-node fails if its cache file is missing, so cache only when the site has a lockfile.
+      - name: Set up Node (with npm cache)
+        if: ${{ hashFiles(format('sites/{0}/package-lock.json', inputs.site)) != '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: sites/${{ inputs.site }}/package-lock.json
+
+      - name: Set up Node (no lockfile, no cache)
+        if: ${{ hashFiles(format('sites/{0}/package-lock.json', inputs.site)) == '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # --no-workspaces: the root is an npm workspace with no root lockfile, so a plain `npm ci`
+      # in a site folder would fail. Only install when the site has its own lockfile.
+      - name: Install dependencies
+        run: |
+          cd "sites/$SITE"
+          if [ -f package-lock.json ]; then
+            npm ci --no-workspaces
+          else
+            echo "No package-lock.json in sites/$SITE; skipping npm ci."
+          fi
+
+      - name: Test
+        run: |
+          cd "sites/$SITE"
+          if node -e 'process.exit(require("./package.json").scripts?.test ? 0 : 1)'; then
+            npm test
+          else
+            echo "No test script in sites/$SITE; skipping tests."
+          fi
+
+      # Wrangler is pinned to the version resolved in games/mafia-night/package-lock.json,
+      # the same pin the game and hub workflows use.
+      - name: Deploy (wrangler deploy)
+        run: |
+          cd "sites/$SITE"
+          npx --yes wrangler@4.151.2 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
