@@ -7,4 +7,4 @@ The planned front page for hatethespurs.com: three lists, Games, Helper tools an
 - `npm test`: checks the links, the headings, that the Worker has no route, and that the design-system copy matches packages/nk-design-system.
 - `public/ds/`: a pinned copy of the shared design system (see `public/ds/ds.lock`). Don't edit it here.
 
-**Preview only.** `wrangler.jsonc` has no route, so deploying it would not change hatethespurs.com. Taking over the bare domain is a live change and needs Nishant's explicit yes.
+**Preview only.** `wrangler.jsonc` has no route and serves only at its workers.dev address (`workers_dev: true`), so deploying it would not change hatethespurs.com. Taking over the bare domain is a live change and needs Nishant's explicit yes.

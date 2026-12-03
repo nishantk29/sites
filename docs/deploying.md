@@ -47,12 +47,12 @@ Set them in the repo on GitHub under **Settings > Secrets and variables > Action
 
 Workflow file: `.github/workflows/deploy-site.yml`, named **Deploy site** in the Actions tab. It works like **Deploy game**: start it by hand, pick the site, and it runs the site's tests if it has any, installs packages if it has a lockfile, then runs `wrangler deploy` from that site's folder. It uses the same two secrets.
 
-Sites in the list: `nyc-trains`, `promise-tracker`, `sites-hub`.
+Sites in the list: `front-page`, `nyc-trains`, `promise-tracker`, `sites-hub`.
 
-- `front-page` is left out. Its `wrangler.jsonc` sets `workers_dev: false`, so it would have no `workers.dev` address to preview on. Adding one, or adding a route to the root domain, changes that file and needs Nishant's yes first.
-- `reelmap` is left out because it has no `wrangler.jsonc`.
+- `front-page` is preview only. Its `wrangler.jsonc` has no route and `workers_dev: true`, so it deploys to its `workers.dev` address and does not touch hatethespurs.com. Taking over the bare domain needs Nishant's explicit yes and a route change.
+- `reelmap` is not in the list. Its config is `wrangler.toml` (not `wrangler.jsonc`), and it already routes to the live `watch.hatethespurs.com` domain, so it needs its own decision before this workflow can deploy it.
 
-The test `scripts/deploy-site-workflow.test.mjs` checks the trigger is manual only and that the list matches the sites with a `wrangler.jsonc`, minus `front-page`.
+The test `scripts/deploy-site-workflow.test.mjs` checks the trigger is manual only and that the list matches the sites with a `wrangler.jsonc`.
 
 ## Before you deploy a change to a game's `public/` folder
 
