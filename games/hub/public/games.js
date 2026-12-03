@@ -1,10 +1,11 @@
 // Game list for the hub: the single source of truth. To unlock a game, flip its `visible` to true, then run
 // `node scripts/prerender-games.mjs` (see README). Hidden games never reach the page.
-// min/max: players the game runs with (max null = no upper limit). situations and styles feed the filters
+// kind: "game" (on the games shelf, filters and Pick) or "helper" (on the helper shelf only, never filtered or picked).
+// kicker: an optional short line shown on a helper box. min/max: players the game runs with (max null = no upper limit). situations and styles feed the filters
 // (ids from public/shelf.js). color/ink: the box fill and its text. mark: flat SVG paths drawn on a 48x48 grid.
 window.GAMES = [
   {
-    id: "mafia", visible: true,
+    id: "mafia", visible: true, kind: "game",
     name: "Mafia Night",
     href: "https://mafia.hatethespurs.com",
     players: "5 or more players", min: 5, max: null,
@@ -16,7 +17,7 @@ window.GAMES = [
     mark: '<path d="M24 3L29 27H19Z"/><rect x="14" y="27" width="20" height="4" rx="2"/><rect x="21" y="31" width="6" height="14" rx="3"/>'
   },
   {
-    id: "quest", visible: true,
+    id: "quest", visible: true, kind: "game",
     name: "Quest Night",
     href: "https://avalon.hatethespurs.com",
     players: "5 to 10 players", min: 5, max: 10,
@@ -28,7 +29,7 @@ window.GAMES = [
     mark: '<rect x="9" y="5" width="4" height="38" rx="2"/><path d="M13 7H38L31 16L38 25H13Z"/>'
   },
   {
-    id: "gilded", visible: true,
+    id: "gilded", visible: true, kind: "game",
     name: "The Gilded Chamber",
     href: "https://gilded.hatethespurs.com",
     players: "5 to 10 players", min: 5, max: 10,
@@ -40,18 +41,19 @@ window.GAMES = [
     mark: '<path d="M24 4L44 16H4Z"/><rect x="8" y="19" width="6" height="19"/><rect x="21" y="19" width="6" height="19"/><rect x="34" y="19" width="6" height="19"/><rect x="4" y="40" width="40" height="4"/>'
   },
   {
-    id: "brass", visible: true,
+    id: "brass", visible: true, kind: "helper",
     name: "Brass Wallet",
     href: "https://brass.hatethespurs.com",
     players: "2 to 4 players", min: 2, max: 4,
     situations: ["living-room"], styles: ["one-phone", "own-phones"],
     tag: "The bank for Brass: Birmingham.",
+    kicker: "Helper tool for Brass: Birmingham",
     about: "A wallet for a game of Brass: Birmingham on your own table. Each player keeps money, loans, income and VP on a phone, or the host keeps them all on one. At the end of each round it sets the next turn order and pays income.",
     color: "#2A2620", ink: "#F3E9D8",
     mark: '<circle cx="18" cy="30" r="12"/><circle cx="32" cy="17" r="12" style="fill:#D9A441"/>'
   },
   {
-    id: "aces", visible: false,
+    id: "aces", visible: false, kind: "game",
     name: "Black Aces",
     href: "https://blackaces.hatethespurs.com",
     players: "5 to 14 players + a Host", min: 5, max: 14,
@@ -62,7 +64,7 @@ window.GAMES = [
     mark: '<rect x="12" y="6" width="40" height="52" rx="6"/>'
   },
   {
-    id: "odd", visible: true,
+    id: "odd", visible: true, kind: "game",
     name: "The Odd Card",
     href: "https://oddcard.hatethespurs.com",
     players: "4 to 12 players", min: 4, max: 12,
@@ -73,7 +75,7 @@ window.GAMES = [
     mark: '<rect x="6" y="11" width="22" height="30" rx="3" opacity=".55"/><rect x="18" y="6" width="22" height="32" rx="3"/><circle cx="29" cy="15" r="2.6" style="fill:var(--c)"/>'
   },
   {
-    id: "bluff", visible: false,
+    id: "bluff", visible: false, kind: "game",
     name: "Bluff Dice",
     href: "https://bluff.hatethespurs.com",
     players: "2 to 4 players", min: 2, max: 4,
@@ -84,7 +86,7 @@ window.GAMES = [
     mark: '<rect x="7" y="7" width="34" height="34" rx="7"/><g style="fill:var(--c)"><circle cx="17" cy="17" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="31" cy="31" r="3"/></g>'
   },
   {
-    id: "lastletter", visible: false,
+    id: "lastletter", visible: false, kind: "game",
     name: "Last Letter",
     href: "https://lastletter.hatethespurs.com",
     players: "2 to 8 players", min: 2, max: 8,
@@ -95,7 +97,7 @@ window.GAMES = [
     mark: '<path d="M6 8H42V32H22L12 41V32H6Z"/>'
   },
   {
-    id: "truths", visible: false,
+    id: "truths", visible: false, kind: "game",
     name: "Two Truths",
     href: "https://truths.hatethespurs.com",
     players: "3 to 10 players", min: 3, max: 10,
@@ -106,7 +108,7 @@ window.GAMES = [
     mark: '<rect x="4" y="6" width="26" height="18" rx="5"/><rect x="18" y="24" width="26" height="18" rx="5" opacity=".55"/>'
   },
   {
-    id: "table", visible: false,
+    id: "table", visible: false, kind: "game",
     name: "Table Questions",
     href: "https://table.hatethespurs.com",
     players: "2 to 12 players", min: 2, max: 12,

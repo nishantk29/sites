@@ -6,7 +6,8 @@ Game Night is the home page for a set of party and board-game companion apps tha
 
 ## Features
 
-- One box per game (Mafia Night, Quest Night, The Gilded Chamber, Brass Wallet, The Odd Card). Each box has the game's colour, a flat SVG mark, its name, tagline, player count and situations. All boxes are the same size at any given width.
+- One box per game (Mafia Night, Quest Night, The Gilded Chamber, The Odd Card). Each box has the game's colour, a flat SVG mark, its name, tagline, player count and situations. All boxes are the same size at any given width.
+- A second shelf, **Helper tools**, sits under the games. Brass Wallet is there: a helper for the board game Brass: Birmingham, not a game. Helper tools are not filtered and are not picked by "Pick one for us"; the shelf shows every visible one. See "Helper tools" below.
 - **Filters:** situation (living room, road trip, dinner, big group), how many people (2 to 12+) and play style (one phone, everyone's own phone, secret roles, no setup). They combine. A live count line reads "6 games fit 5 people", and an empty state offers "Clear filters".
 - **Search** matches a game's name or an alternate name, as you type.
 - **Pick one for us** marks and focuses a random visible game.
@@ -15,6 +16,10 @@ Game Night is the home page for a set of party and board-game companion apps tha
 - Respects `prefers-reduced-motion`. Keyboard works throughout: real buttons, real links, visible 3px focus rings.
 - Custom 404 and error pages. The old `games.hatethespurs.com` host 301-redirects to the canonical domain.
 - Games can be hidden behind a `visible` flag in `public/games.js`. Black Aces and Bluff Dice are listed there but hidden, and Last Letter, Two Truths and Table Questions too until their sites are live.
+
+## Helper tools
+
+Each entry in `public/games.js` has a `kind`: `"game"` puts it on the games shelf (and in the filters, the count line and "Pick one for us"), and `"helper"` puts it on the Helper tools shelf under the games. A helper may also set `kicker`, a short line such as "Helper tool for Brass: Birmingham" that shows on its box. Both shelves use the same box template (`box()` in `public/shelf.js`), so a new helper tool needs only one new entry with `kind: "helper"`, then the prerender step (`node scripts/prerender-games.mjs`) and a restamp of `public/sw.js`. Helper tools stay out of the filters, the count and the pick, and hidden entries stay off both shelves.
 
 ## Unlocking hidden games
 
@@ -65,7 +70,7 @@ Then open http://localhost:8787. Nothing else needs installing: the repo has no 
 ## Tests
 
 ```sh
-npm test        # 138 tests, node --test test/*.test.js, well under a second
+npm test        # 150 tests, node --test test/*.test.js, well under a second
 ```
 
 The unit suite checks the Worker's routing, the game list, the shelf and its uniform box size, the filter logic and count sentence, the pre-rendered markup, copy, button looks, the radius tokens, font coverage, motion limits, the service worker and the deploy builder. It needs no network and no browser.

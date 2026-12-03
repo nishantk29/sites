@@ -9,8 +9,11 @@ test('Brass Wallet card: visible, links to brass.hatethespurs.com, and the visib
   assert.equal(b.href, 'https://brass.hatethespurs.com');
   assert.equal(b.name, 'Brass Wallet');
   assert.equal(b.players, '2 to 4 players');
-  const ids = games.filter((g) => g.visible).map((g) => g.id);
-  assert.deepEqual(ids, ['mafia', 'quest', 'gilded', 'brass', 'odd']);
+  assert.equal(b.kind, 'helper', 'Brass Wallet is a helper tool, not a game');
+  assert.equal(b.kicker, 'Helper tool for Brass: Birmingham');
+  const games2 = games.filter((g) => g.visible && g.kind === 'game').map((g) => g.id);
+  assert.deepEqual(games2, ['mafia', 'quest', 'gilded', 'odd'], 'the games shelf order; Brass is not on it');
+  assert.deepEqual(games.filter((g) => g.visible && g.kind === 'helper').map((g) => g.id), ['brass'], 'the helper shelf');
 });
 
 test('Brass Wallet card is static: its mark has no animation and the styles do not animate it', async () => {

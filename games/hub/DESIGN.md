@@ -62,13 +62,17 @@ Exactly the family's three looks: the filled primary, the outlined secondary and
 - Motion: a box lifts 2px on hover (hover-capable pointers only) and presses to `.97` (`--f-press`, 120ms). One ease. All motion is off under `prefers-reduced-motion`. Nothing loops; nothing animates layout.
 - Shadows are hard offsets with no blur, and the box moves on transform only, so the shadow stays put.
 
+## Helper tools shelf
+
+Each entry in `public/games.js` has a `kind`. `"game"` puts the box on the games shelf, where the filters, the count line and "Pick one for us" act. `"helper"` puts it on a second shelf, under a "Helper tools" heading, which shows every visible helper and is never filtered or picked. A helper may set `kicker`, a short line shown on its box ("Helper tool for Brass: Birmingham"). Both shelves render through one template (`box()` in `public/shelf.js`), so the boxes match. The shelf filter in `shelf.js` (`matches`, `pick`) only accepts `kind: "game"`. Brass Wallet is the first helper.
+
 ## Gilded Chamber
 
 The Gilded Chamber has no special look any more: it is a box like every game, in its own colours (`#F07A22` fill, `#2A0606` text) and its own copy. Its colours and copy are tested against `origin/main`.
 
 ## Footer
 
-`public/footer.js` (`window.gnFooter`) builds a family `.f-footer` under the shelf: one row of visible game links by name, each with a descriptive `title`, and a small Credits expander for the Geist licence. It is prerendered too, so the links work without JavaScript. Every tap target is at least 44px.
+`public/footer.js` (`window.gnFooter`) builds a family `.f-footer` under the shelves: a Credits expander for the Geist licence only. The boxes are the links to every game and helper tool, so the footer does not repeat them. Credits is underlined like a link, and its tap target is at least 44px. It is prerendered too.
 
 ## 404 and error pages
 

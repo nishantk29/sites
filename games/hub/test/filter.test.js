@@ -23,7 +23,7 @@ test('Road trip with 4 people: the two road-trip games that take 4 (both hidden)
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'road-trip', n: 4 })))), []);
 });
 test('situation x player count x style combinations narrow the shelf together', () => {
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 4 })))), ['brass', 'odd']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 4 })))), ['odd'], 'Brass Wallet is a helper tool, not a game: it never shows in the filters');
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'big-group', n: 5 })))), ['gilded', 'mafia', 'odd', 'quest']);
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'dinner', style: 'own-phones' })))), ['odd']);
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ style: 'secret-roles', n: 6 })))), ['gilded', 'mafia', 'quest']);
@@ -34,7 +34,7 @@ test('the search matches the name and the alternate names, case-insensitively, a
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'AVALON' })))), ['quest']);
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'werewolf' })))), ['mafia']);
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'night', n: 4 })))), [], 'Mafia and Quest are Night games but do not fit 4');
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: '   ' })))).length, visibleGames().length, 'a blank search is no search');
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: '   ' })))).length, visibleGames().filter((g) => g.kind === 'game').length, 'a blank search is no search');
 });
 test('the live count reads as a sentence: plural, singular, the group size, the situation, the style and the search', () => {
   assert.equal(S.describe(6, st({ n: 5 })), '6 games fit 5 people');
@@ -60,4 +60,20 @@ test('the box markup escapes game text and links the game href', () => {
   const html = S.box({ ...byId('odd'), name: 'A & <B>' });
   assert.match(html, /A &amp; &lt;B>/);
   assert.match(html, /href="https:\/\/oddcard\.hatethespurs\.com"/);
+});
+test('every entry has a kind: games are kind game, helper tools are kind helper, nothing else', () => {
+  for (const g of all) assert.ok(g.kind === 'game' || g.kind === 'helper', `${g.id}: ${g.kind}`);
+  assert.equal(byId('brass').kind, 'helper');
+});
+test('filters only ever match games: a helper tool is never shown by a filter or a search', () => {
+  const brass = byId('brass');
+  assert.equal(S.matches(brass, st()), false, 'no filter at all');
+  assert.equal(S.matches(brass, st({ q: 'brass' })), false, 'search for its own name');
+  assert.equal(S.matches(brass, st({ n: 2 })), false, 'a player count it fits');
+  assert.ok(S.filterGames(all, st()).every((g) => g.kind === 'game'), 'the filtered list is games only');
+});
+test('pick one for us only picks games: it never returns a helper tool, even from a list that holds one', () => {
+  const list = visibleGames();
+  for (const r of [0, 0.25, 0.5, 0.75, 0.999]) assert.equal(S.pick(list, () => r).kind, 'game', `pick at ${r}`);
+  assert.equal(S.pick([byId('brass')], () => 0), null, 'a list of only a helper picks nothing');
 });
