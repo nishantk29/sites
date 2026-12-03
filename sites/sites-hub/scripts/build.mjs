@@ -12,7 +12,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small sites by Hate the Spurs</title>
-<meta name="description" content="Game nights, getting around New York, and keeping track of City Hall. Free, no sign-up.">
+<meta name="description" content="Free, no sign-up. Each one is a small tool I use myself.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,7 +27,7 @@ const html = `<!doctype html>
 <main id="main">
 <section class="hero"><div class="wrap"><div class="hero__in">
   <h1 class="display">Small sites I made and use.</h1>
-  <p class="lead">Game nights, getting around New York, and keeping track of City Hall. All free, no sign-up.</p>
+  <p class="lead">Free, no sign-up. Each one is a small tool I use myself.</p>
 </div></div></section>
 <section class="section alt" aria-labelledby="newest"><div class="wrap feature">
   <a class="nk-media feature__shot" href="${url(f.host)}" tabindex="-1" aria-hidden="true">${img(f)}</a>

@@ -8,6 +8,21 @@ Type face changes from Inter to Geist (variable, self-hosted, SIL OFL), matching
 
 # Changelog
 
+## 3.0.0 — 2026-12-03
+
+Visual move to the Game Night hub's look: warm paper, ink outlines, flat shapes. Sites must re-vendor. Each site keeps its own accent colour (set it in its site.css).
+
+### Changed
+- Palette: warm paper `--bg`, ink `--ink` (#1B1A17), and a warm dark mode for both `prefers-color-scheme` and `[data-theme="dark"]`.
+- `--hairline` is now ink, for box outlines. `--rule` is the soft divider for list rows.
+- Corners are 4px (`--r-control`, `--r-media`, `--r-button`). Pills are gone.
+- Boxes, buttons, fields and tiles get a 3px ink outline (`--line`) and a hard shadow (`--shadow`). Buttons lift on hover and sink on press.
+- Headings use `--w-heavy` (700). Labels and body stay at 500 and 400.
+- The nav is solid paper with a heavy rule. Glass is gone.
+
+### Added
+- `.nk-btn--danger` (red-outlined), the third button look.
+
 ## 2.0.0 — 2026-11-22
 
 Full visual reset, from the v2 specimen. Sites must re-vendor and check pages that used the old type, space, or ink-2 roles.
