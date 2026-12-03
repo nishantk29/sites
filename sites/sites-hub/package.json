@@ -4,5 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Directory of small sites by Hate the Spurs, on the shared nk design system.",
-  "scripts": { "build": "node scripts/build.mjs", "shots": "node scripts/shoot.mjs && node scripts/build.mjs" }
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "shots": "node scripts/shoot.mjs && node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
 }
