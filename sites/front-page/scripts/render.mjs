@@ -41,7 +41,7 @@ export function render(data) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="nk-nav"><div class="wrap nk-nav__in"><a class="nk-nav__brand" href="/">Hate the Spurs</a></div></header>
 <main id="main">
-<section class="hero"><div class="wrap"><h1 class="display">Games and small sites.</h1><p class="lead">Free, no sign-up. Each one is a small tool I use myself.</p></div></section>
+<section class="hero"><div class="wrap"><h1 class="display">Party games and a few sites.</h1><p class="lead">Games for one room, and sites about New York. Free, no sign-up.</p></div></section>
 ${group('games', 'Games', data.games)}
 ${group('sites', 'Sites', data.sites, ' boxes--three')}
 </main>
