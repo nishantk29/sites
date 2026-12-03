@@ -140,3 +140,16 @@ for (const [label, block] of [['light', lightBlock], ['dark', darkBlock]]) {
     assert.ok(onWell >= 4.5, `${label} placeholder text in fields is ${onWell.toFixed(2)}`);
   });
 }
+
+// Copy pass (2026-12-03): plain wording in the app's own voice. Old phrases must not come back.
+test('copy: plain wording on the home screen, sheets and errors; the replaced phrases are gone', () => {
+  const tbl = fs.readFileSync('public/js/table.js', 'utf8');
+  const html2 = fs.readFileSync('public/index.html', 'utf8');
+  const all = [app, tbl, html2];
+  for (const s of ['Money, loans, income and turn order for Brass: Birmingham. The board stays on the table.', 'Everyone starts with', 'Pick up the saved table', 'The host starts the game once everyone has a seat.', 'There is no room code.', 'Pick each player’s colour.', 'No changes yet.', 'The money goes back to the bank.', 'Can’t reach the server.', 'That name is taken.', 'You can’t do that right now.', 'The last round pays no income.', 'Brass Wallet needs JavaScript. Turn it on, then reload.']) {
+    assert.ok(all.some((t) => t.includes(s)), 'missing: ' + s);
+  }
+  for (const old of ['Money, loans, income and turn order for your', 'Each player starts with', 'Resume the saved table', 'Someone already has that name', 'Not now.', 'Nothing yet.', 'Couldn’t reach the server', 'Actions done', 'Pick the colour of your player mat', 'It uses no Roxley art', 'Ties keep this round', 'Check the letters with the host']) {
+    assert.ok(!all.some((t) => t.includes(old)), 'old copy still shipped: ' + old);
+  }
+});

@@ -95,7 +95,7 @@ function reduceOnce(t, actor, msg, rng, now) {
     }
     if (t.phase !== 'setup') return err('That game has started. Ask the host for an open seat.');
     if (t.seats.length >= R.MAX_PLAYERS) return err(`The table is full (${R.MAX_PLAYERS} players).`);
-    if (nameTaken(t, name)) return err('Someone already has that name. Pick another.');
+    if (nameTaken(t, name)) return err('That name is taken. Pick another.');
     const s = newSeat(t, name, 'remote', rng); t.seats.push(s);
     return ok({ seatId: s.id, token: s.token });
   }
@@ -110,7 +110,7 @@ function reduceOnce(t, actor, msg, rng, now) {
       if (t.seats.length >= R.MAX_PLAYERS) return err(`The table is full (${R.MAX_PLAYERS} players).`);
       let name = cleanName(msg.name);
       if (!name) { let n = t.seats.length + 1; while (nameTaken(t, `Player ${n}`)) n++; name = `Player ${n}`; }
-      if (nameTaken(t, name)) return err('Someone already has that name. Pick another.');
+      if (nameTaken(t, name)) return err('That name is taken. Pick another.');
       const s = newSeat(t, name, 'local', rng, msg.isHost ? { host: true } : {}); t.seats.push(s);
       return ok({ seatId: s.id });
     }
@@ -119,7 +119,7 @@ function reduceOnce(t, actor, msg, rng, now) {
       const name = cleanName(msg.name);
       if (!seat) return err('Pick a seat.');
       if (!name) return err('Type a name first.');
-      if (nameTaken(t, name, seat.id)) return err('Someone already has that name. Pick another.');
+      if (nameTaken(t, name, seat.id)) return err('That name is taken. Pick another.');
       const old = seat.name; seat.name = name;
       if (t.phase !== 'setup') log(t, now, seat, `Host renamed ${old} to ${name}.`);
       return ok();
@@ -241,7 +241,7 @@ function reduceOnce(t, actor, msg, rng, now) {
     }
     case 'endRound': { // host skip: closes the round when someone forgot to end their turn
       const e = hostOnly(); if (e) return e;
-      if (t.phase !== 'turns') return err('Not now.');
+      if (t.phase !== 'turns') return err('You can’t do that right now.');
       for (const s of t.seats) { s.done = true; s.actions = 0; }
       t.phase = 'endround';
       log(t, now, null, `Host ended round ${t.round}.`);
@@ -249,11 +249,11 @@ function reduceOnce(t, actor, msg, rng, now) {
     }
     case 'collect': { // end of round: new turn order, income, next round (or era scoring)
       const e = hostOnly(); if (e) return e;
-      if (t.phase !== 'endround') return err('Not now.');
+      if (t.phase !== 'endround') return err('You can’t do that right now.');
       const spentNow = Object.fromEntries(t.seats.map((s) => [s.id, s.spent]));
       t.order = R.nextOrder(t.order, spentNow);
       const lastGame = lastRoundOfGame(t);
-      if (lastGame) log(t, now, null, `Round ${t.round} done. No income after the last round of the game.`);
+      if (lastGame) log(t, now, null, `Round ${t.round} done. The last round pays no income.`);
       else {
         for (const p of incomePlan(t)) {
           const s = seatById(t, p.id);
@@ -271,7 +271,7 @@ function reduceOnce(t, actor, msg, rng, now) {
     }
     case 'score': { // type one player's link VP and tile VP from the board
       const e = hostOnly(); if (e) return e;
-      if (t.phase !== 'scoring') return err('Not now.');
+      if (t.phase !== 'scoring') return err('You can’t do that right now.');
       if (!seat) return err('Pick a seat.');
       const cur = t.scores[seat.id];
       for (const k of ['links', 'tiles']) {
@@ -284,7 +284,7 @@ function reduceOnce(t, actor, msg, rng, now) {
     }
     case 'scoreZero': { // fix for a blank row: count it as 0
       const e = hostOnly(); if (e) return e;
-      if (t.phase !== 'scoring' || !seat) return err('Not now.');
+      if (t.phase !== 'scoring' || !seat) return err('You can’t do that right now.');
       const cur = t.scores[seat.id];
       if (cur.links === null) cur.links = 0;
       if (cur.tiles === null) cur.tiles = 0;
@@ -292,7 +292,7 @@ function reduceOnce(t, actor, msg, rng, now) {
     }
     case 'continue': { // after era scoring: rail era, or the end of the game
       const e = hostOnly(); if (e) return e;
-      if (t.phase !== 'scoring') return err('Not now.');
+      if (t.phase !== 'scoring') return err('You can’t do that right now.');
       if (msg.fill) for (const s of t.seats) { const c = t.scores[s.id]; if (c.links === null) c.links = 0; if (c.tiles === null) c.tiles = 0; } // host skip: blanks count as 0
       if (!scoringComplete(t)) { const s = t.seats.find((x) => scoreTotal(t.scores[x.id]) === null); return err(`Type ${s.name}’s totals to continue.`); }
       for (const s of t.seats) {
@@ -308,7 +308,7 @@ function reduceOnce(t, actor, msg, rng, now) {
     case 'fix': {
       const e = hostOnly(); if (e) return e;
       if (!seat) return err('Pick a seat.');
-      if (!IN_PLAY.includes(t.phase) && t.phase !== 'scoring') return err('Not now.');
+      if (!IN_PLAY.includes(t.phase) && t.phase !== 'scoring') return err('You can’t do that right now.');
       const reason = String(msg.reason ?? '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'No reason given';
       const parts = [];
       const next = {};
