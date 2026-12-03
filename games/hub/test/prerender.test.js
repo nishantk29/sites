@@ -2,27 +2,31 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rd, loadGames } from './lib.mjs';
-import { render } from '../scripts/prerender-games.mjs';
+import { render, START, END, FOOT_START, FOOT_END } from '../scripts/prerender-games.mjs';
 
 const html = rd('public/index.html');
 const games = loadGames();
-const start = html.indexOf('<ul class="games"');
-const block = html.slice(start, html.indexOf('</ul>', start));
+const shelf = html.slice(html.indexOf(START), html.indexOf(END));
+const foot = html.slice(html.indexOf(FOOT_START), html.indexOf(FOOT_END));
 
-test('index.html has a real link and name for every visible game', () => {
+test('with JavaScript off, every visible game is a real link with its name in the static shelf', () => {
   const vis = games.filter((g) => g.visible);
   assert.ok(vis.length >= 5);
   for (const g of vis) {
-    assert.ok(block.includes(`<a class="card" href="${g.href}"`), `${g.name}: link missing (run: node scripts/prerender-games.mjs)`);
-    assert.ok(block.includes(`<span class="name">${g.name}</span>`), `${g.name}: name missing`);
+    assert.ok(shelf.includes(`<a class="box" href="${g.href}"`), `${g.name}: link missing (run: node scripts/prerender-games.mjs)`);
+    assert.ok(shelf.includes(`<span class="name">${g.name}</span>`), `${g.name}: name missing`);
   }
+  assert.equal((shelf.match(/<li class="item">/g) || []).length, vis.length, 'one list item per visible game, no more');
+});
+test('with JavaScript off, the footer also links every visible game by name', () => {
+  for (const g of games.filter((x) => x.visible)) assert.ok(foot.includes(`>${g.name}</a>`), g.name);
 });
 test('hidden games are not in the static markup', () => {
   for (const g of games.filter((x) => !x.visible)) {
     assert.ok(!html.includes(g.href) && !html.includes(g.name), g.name);
   }
 });
-test('the pre-rendered block is exactly what the generator produces', () => {
+test('the pre-rendered blocks are exactly what the generator produces', () => {
   assert.equal(html, render(html), 'index.html is stale: run node scripts/prerender-games.mjs');
 });
 test('the meta description names every visible game', () => {

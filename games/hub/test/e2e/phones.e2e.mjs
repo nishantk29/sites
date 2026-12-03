@@ -1,5 +1,5 @@
 // E2E (browser, Chromium): the hub on three screens (390 and 375 phones, 1280 desktop) on the shared harness (phones.mjs).
-// Covers: every visible game card renders, tapping a card opens its sheet and Play points at that game, the 404 page,
+// Covers: every visible game box renders and links to its game, a tap follows that link (no sheet), the 404 page,
 // the installed copy opens offline (service worker on), and no console errors or sideways scroll anywhere.
 // Run: node test/e2e/phones.e2e.mjs                 (starts wrangler dev from this repo)
 //      BASE=https://gamenight.hatethespurs.com node test/e2e/phones.e2e.mjs   (live smoke, read-only)
@@ -17,21 +17,18 @@ try {
   for (const dev of /** @type {(keyof typeof DEVICES)[]} */ (['p390', 'p375', 'd1280'])) {
     const p = await phone(browser, srv.base, dev, dev); all.push(p);
     await p.goto('/');
-    await p.page.locator('#games a.card').first().waitFor({ timeout: 10000 });
+    await p.page.locator('#shelf a.box').first().waitFor({ timeout: 10000 });
     const want = await p.page.evaluate(() => /** @type {any} */ (window).GAMES.filter((g) => g.visible).map((g) => g.href));
-    const got = await p.page.locator('#games a.card').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    L.check(`${dev}: one card per visible game, each linking to its game`, want.length > 0 && want.every((h) => got.includes(h)), `${got.length} cards`);
+    const got = await p.page.locator('#shelf a.box').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    L.check(`${dev}: one box per visible game, each linking to its game`, want.length > 0 && want.every((h) => got.includes(h)), `${got.length} boxes`);
     if (SHOTS) await p.shot(SHOTS, `hub-${dev}`);
   }
-  // Tap a card: the sheet opens and Play goes to that game.
+  // A box is a plain link: no sheet, and its href is the game's own site (the tap itself is not followed off-site here).
   const p = all[0];
-  const card = p.page.locator('#games a.card').first();
-  const href = await card.getAttribute('href');
-  await card.click();
-  await p.page.locator('#sheet').waitFor({ state: 'visible', timeout: 5000 });
-  L.check('tapping a card opens its sheet', await p.page.locator('#sheet').isVisible());
-  L.check('Play in the sheet points at that game', (await p.page.locator('#go').getAttribute('href')) === href, href);
-  if (SHOTS) await p.shot(SHOTS, 'hub-sheet');
+  const box = p.page.locator('#shelf a.box').first();
+  const href = await box.getAttribute('href');
+  L.check('a box links straight to its game (no sheet in the page)', href.startsWith('https://') && (await p.page.locator('#sheet').count()) === 0, href);
+  if (SHOTS) await p.shot(SHOTS, 'hub-shelf');
   await checkPhones(L, all, 'home');
 
   // A missing page gets the 404 page, with a way home.
@@ -49,8 +46,8 @@ try {
   await off.waitForTimeout(1500);
   await ctx.setOffline(true);
   await off.reload({ waitUntil: 'load' }).catch(() => {});
-  const offCards = await off.locator('#games a.card').count().catch(() => 0);
-  L.check('offline, the installed hub still opens with its game cards', offCards > 0, `${offCards} cards`);
+  const offCards = await off.locator('#shelf a.box').count().catch(() => 0);
+  L.check('offline, the installed hub still opens with its game boxes', offCards > 0, `${offCards} boxes`);
   L.check('offline: no page errors', offErr.length === 0, offErr.slice(0, 2).join(' | '));
   await ctx.close();
 } catch (e) {

@@ -1,0 +1,76 @@
+// Shelf logic, shared by the page (app.js) and the no-JavaScript prerender (scripts/prerender-games.mjs).
+// Pure functions only: no DOM, no network. Classic script; tests load it with node:vm.
+(() => {
+  'use strict';
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+  // Filter choices. Ids are what games.js uses; labels are what people read.
+  const SITUATIONS = [
+    { id: 'all', label: 'All' },
+    { id: 'living-room', label: 'Living room' },
+    { id: 'road-trip', label: 'Road trip' },
+    { id: 'dinner', label: 'Dinner' },
+    { id: 'big-group', label: 'Big group' },
+  ];
+  // null is "Any". The last choice (12) means 12 or more: a game fits when 12 is inside its range.
+  const COUNTS = [null, 2, 3, 4, 5, 6, 8, 10, 12];
+  const STYLES = [
+    { id: 'all', label: 'All' },
+    { id: 'one-phone', label: 'One phone' },
+    { id: 'own-phones', label: "Everyone's own phone" },
+    { id: 'secret-roles', label: 'Secret roles' },
+    { id: 'no-setup', label: 'No setup' },
+  ];
+  const LABEL = {};
+  for (const c of [...SITUATIONS, ...STYLES]) LABEL[c.id] = c.label;
+
+  const ANY = Object.freeze({ sit: 'all', n: null, style: 'all', q: '' });
+
+  // A game fits a group of n when n is inside its player range (max null means no upper limit).
+  function fitsPlayers(g, n) {
+    if (n == null) return true;
+    return n >= g.min && (g.max == null || n <= g.max);
+  }
+
+  // All filters must pass. The search matches the name or an alternate name, case-insensitively.
+  function matches(g, s) {
+    if (s.sit && s.sit !== 'all' && !g.situations.includes(s.sit)) return false;
+    if (s.style && s.style !== 'all' && !g.styles.includes(s.style)) return false;
+    if (!fitsPlayers(g, s.n)) return false;
+    const q = String(s.q || '').trim().toLowerCase();
+    if (q && ![g.name, ...(g.alt || [])].some((t) => t.toLowerCase().includes(q))) return false;
+    return true;
+  }
+
+  const filterGames = (games, s) => games.filter((g) => matches(g, s));
+
+  const pick = (list, random = Math.random) => (list.length ? list[Math.floor(random() * list.length)] : null);
+
+  // The live count line. Reads as a sentence: "6 games fit 5 people", "2 games for dinner with one phone".
+  function describe(shown, s) {
+    let out = shown === 0 ? 'No games' : `${shown} ${shown === 1 ? 'game' : 'games'}`;
+    if (s.n != null) {
+      const who = s.n === 12 ? '12 or more' : String(s.n);
+      out += `${shown === 1 ? ' fits' : ' fit'} ${who} people`;
+    }
+    if (s.sit && s.sit !== 'all') out += ` for ${LABEL[s.sit].toLowerCase()}`;
+    if (s.style && s.style !== 'all') out += ` with ${LABEL[s.style].toLowerCase()}`;
+    const q = String(s.q || '').trim();
+    if (q) out += ` matching "${q}"`;
+    return out;
+  }
+
+  // One shelf box. Every box has the same markup and the same CSS size; colour arrives as two custom properties.
+  // The game's about line is the link's title, so the pitch is one hover away on a desktop.
+  function box(g) {
+    return `<li class="item"><a class="box" href="${esc(g.href)}" data-id="${esc(g.id)}" title="${esc(g.about)}" style="--c:${esc(g.color)};--t:${esc(g.ink)}">` +
+      `<svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${g.mark}</svg>` +
+      `<span class="name">${esc(g.name)}</span>` +
+      `<span class="tag-line">${esc(g.tag)}</span>` +
+      `<span class="meta"><span>${esc(g.players)}</span><span>${esc(g.situations.map((s) => LABEL[s]).join(', '))}</span></span>` +
+      '</a></li>';
+  }
+
+  const api = { SITUATIONS, COUNTS, STYLES, ANY, LABEL, fitsPlayers, matches, filterGames, pick, describe, box, esc };
+  if (typeof window !== 'undefined') window.gnShelf = api;
+})();

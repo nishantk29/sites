@@ -32,3 +32,11 @@ export function tokenValue(css, name) {
   const m = stripCss(css).match(new RegExp('(?:^|[;{\\s])' + name.replace(/[-]/g, '\\-') + ':\\s*([^;}]+)'));
   return m && m[1].trim();
 }
+
+// The page's classic scripts in one sandbox, as the browser runs them: games.js, shelf.js (filter, count and box markup) and footer.js.
+export function loadPage() {
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  for (const f of ['public/games.js', 'public/shelf.js', 'public/footer.js']) vm.runInContext(rd(f), ctx, { filename: f });
+  return ctx.window;
+}

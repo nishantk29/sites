@@ -1,0 +1,63 @@
+// Filter logic, the live count sentence and the pick: pure functions in public/shelf.js, tested with node --test (no DOM).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadGames, loadPage, visibleGames } from './lib.mjs';
+
+const { gnShelf: S } = loadPage();
+const all = loadGames();
+const byId = (id) => all.find((g) => g.id === id);
+const st = (o = {}) => ({ ...S.ANY, ...o });
+const ids = (list) => list.map((g) => g.id).sort();
+
+test('a game fits a group when the group size is inside its range; max null means no upper limit', () => {
+  const mafia = byId('mafia'), odd = byId('odd');
+  assert.equal(S.fitsPlayers(mafia, 4), false, 'Mafia needs 5');
+  assert.equal(S.fitsPlayers(mafia, 5), true);
+  assert.equal(S.fitsPlayers(mafia, 99), true, 'max null: no upper limit');
+  assert.equal(S.fitsPlayers(odd, 12), true, 'Odd Card goes up to 12');
+  assert.equal(S.fitsPlayers(byId('quest'), 12), false, 'Quest Night stops at 10');
+  assert.equal(S.fitsPlayers(byId('brass'), null), true, 'Any');
+});
+test('Road trip with 4 people: the two road-trip games that take 4 (both hidden), and no visible game', () => {
+  assert.deepEqual(ids(all.filter((g) => S.matches(g, st({ sit: 'road-trip', n: 4 })))), ['bluff', 'lastletter']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'road-trip', n: 4 })))), []);
+});
+test('situation x player count x style combinations narrow the shelf together', () => {
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 4 })))), ['brass', 'odd']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'big-group', n: 5 })))), ['gilded', 'mafia', 'odd', 'quest']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'dinner', style: 'own-phones' })))), ['odd']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ style: 'secret-roles', n: 6 })))), ['gilded', 'mafia', 'quest']);
+  assert.deepEqual(ids(all.filter((g) => S.matches(g, st({ style: 'no-setup', n: 12 })))), ['table'], 'No setup for 12: Table Questions (2-12), Two Truths stops at 10');
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 12 })))), ['mafia', 'odd'], '12 or more: Mafia has no upper limit, The Odd Card goes up to 12');
+});
+test('the search matches the name and the alternate names, case-insensitively, and combines with the filters', () => {
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'AVALON' })))), ['quest']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'werewolf' })))), ['mafia']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'night', n: 4 })))), [], 'Mafia and Quest are Night games but do not fit 4');
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: '   ' })))).length, visibleGames().length, 'a blank search is no search');
+});
+test('the live count reads as a sentence: plural, singular, the group size, the situation, the style and the search', () => {
+  assert.equal(S.describe(6, st({ n: 5 })), '6 games fit 5 people');
+  assert.equal(S.describe(1, st({ n: 5 })), '1 game fits 5 people');
+  assert.equal(S.describe(0, st({ n: 4, sit: 'road-trip' })), 'No games fit 4 people for road trip');
+  assert.equal(S.describe(2, st({ sit: 'dinner', style: 'one-phone' })), '2 games for dinner with one phone');
+  assert.equal(S.describe(5, st()), '5 games');
+  assert.equal(S.describe(0, st()), 'No games');
+  assert.equal(S.describe(1, st({ n: 12 })), '1 game fits 12 or more people');
+  assert.equal(S.describe(2, st({ q: 'night' })), '2 games matching "night"');
+});
+test('pick one for us chooses a visible game at random and returns nothing from an empty list', () => {
+  const list = visibleGames();
+  assert.equal(S.pick(list, () => 0), list[0]);
+  assert.equal(S.pick(list, () => 0.999), list[list.length - 1]);
+  assert.equal(S.pick([], () => 0.5), null);
+});
+test('the picker only sees the games the filters show: pick over the filtered list stays inside it', () => {
+  const shown = visibleGames().filter((g) => S.matches(g, st({ n: 4 })));
+  for (const r of [0, 0.3, 0.7, 0.99]) assert.ok(shown.includes(S.pick(shown, () => r)));
+});
+test('the box markup escapes game text and links the game href', () => {
+  const html = S.box({ ...byId('odd'), name: 'A & <B>' });
+  assert.match(html, /A &amp; &lt;B>/);
+  assert.match(html, /href="https:\/\/oddcard\.hatethespurs\.com"/);
+});
