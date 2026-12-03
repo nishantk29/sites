@@ -10,6 +10,10 @@ Every Game Night game lives here, one folder each. Live apps keep their own `wra
 | `council-night` | Live (The Gilded Chamber) |
 | `brass-wallet` | Live |
 | `odd-card` | Live |
-| `bluff-dice` | In progress |
+| `bluff-dice` | Built, not live yet |
+| `last-letter` | Built (road trips), not live yet |
+| `two-truths` | Built (dinner), not live yet |
+| `table-questions` | Built (dinner conversation cards), not live yet |
 | `imposter-night` | Placeholder (README only) |
-| `spark`, `code-breaker`, `code-duel`, `deduce`, `last-letter`, `odd-one-out` | Placeholders (README only) |
+| `code-breaker` | Built (solo Mastermind), not live yet |
+| `spark`, `code-duel`, `deduce`, `odd-one-out` | Placeholders (README only) |
