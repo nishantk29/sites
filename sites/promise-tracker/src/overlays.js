@@ -8,6 +8,7 @@
 //   flag:overlays-off        "1" stops approvals from being applied (kill switch)
 import { STAGE_ORDER, STATUS_ORDER, historyOf, inferredStage } from './score.js';
 import { isoDay } from './lib.js';
+import { photoMetaKey } from './photos.js';
 
 /** Sources an approval may cite. Plain https on these hosts only: the NYC Mayor's Office and the NYC Council (Legistar). */
 export const ALLOWED_SOURCE_HOSTS = ['www.nyc.gov', 'nyc.gov', 'legistar.council.nyc.gov'];
@@ -141,16 +142,17 @@ async function loadState(kv, ids) {
   const byIds = cache.get(kv) || new Map();
   const hit = byIds.get(cacheKey);
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.state;
-  let state = { off: false, overlays: {} };
+  let state = { off: false, overlays: {}, photos: {} };
   try {
     state.off = (await kv.get(OVERLAY_FLAG)) === '1';
     for (const id of ids) {
       const list = await kv.get(overlayKey(id), 'json');
       state.overlays[id] = Array.isArray(list) ? list : [];
+      state.photos[id] = (await kv.get(photoMetaKey(id), 'json')) || null;
     }
   } catch {
     // A failed read shows the bundled data, never a half-applied overlay.
-    state = { off: true, overlays: {} };
+    state = { off: true, overlays: {}, photos: {} };
   }
   byIds.set(cacheKey, { at: Date.now(), state });
   cache.set(kv, byIds);
@@ -170,7 +172,11 @@ export async function withOverlays(people, env, ids = []) {
   if (!kv || !ids.length) return people;
   const state = await loadState(kv, ids);
   if (state.off) return people;
-  return people.map((p) => (state.overlays[p.id]?.length ? applyOverlays(p, state.overlays[p.id]) : p));
+  return people.map((p) => {
+    let q = state.overlays[p.id]?.length ? applyOverlays(p, state.overlays[p.id]) : p;
+    if (state.photos[p.id]) q = { ...q, photo: state.photos[p.id] };
+    return q;
+  });
 }
 
 /** Appends an approval and writes its audit record. Read-modify-write on one key per politician. */

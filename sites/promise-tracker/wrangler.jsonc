@@ -32,4 +32,5 @@
   "observability": { "enabled": true }
   // Secrets (set with `wrangler secret put NAME`, never committed):
   //   LEGISTAR_TOKEN, CONGRESS_GOV_API_KEY, OPENSTATES_API_KEY, INGEST_TOKEN
+  //   FIRECRAWL_API_KEY (optional: turns on the firecrawl-search source)
 }

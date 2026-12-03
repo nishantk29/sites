@@ -278,21 +278,7 @@
       ]
     }
   ],
-  "sourceAdapters": [
-    {
-      "type": "nycgov-news",
-      "id": "nycgov-mayor",
-      "publisher": "Office of the Mayor of New York City",
-      "types": [
-        "press-releases",
-        "executive-orders",
-        "statements"
-      ],
-      "pageSize": 50,
-      "maxPagesPerType": 4,
-      "initialLookbackDays": 14
-    }
-  ],
+  "sourceAdapters": [],
   "photo": {
     "src": "/img/deblasio-portrait.jpg",
     "width": 800,

@@ -415,6 +415,14 @@
       "tokenSecret": "LEGISTAR_TOKEN",
       "initialLookbackDays": 14,
       "top": 200
+    },
+    {
+      "type": "firecrawl-search",
+      "id": "firecrawl-nyc-web",
+      "publisher": "Web search (NYC official sites only)",
+      "query": "\"Zohran Mamdani\" mayor",
+      "limit": 10,
+      "initialLookbackDays": 7
     }
   ],
   "items": [

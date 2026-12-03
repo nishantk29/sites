@@ -92,7 +92,8 @@
               "legistar",
               "rss",
               "congress-gov",
-              "openstates"
+              "openstates",
+              "firecrawl-search"
             ]
           },
           "id": {
