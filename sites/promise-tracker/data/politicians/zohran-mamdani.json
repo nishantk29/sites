@@ -423,6 +423,17 @@
       "query": "\"Zohran Mamdani\" mayor",
       "limit": 10,
       "initialLookbackDays": 7
+    },
+    {
+      "type": "parallel-search",
+      "id": "parallel-nyc-web",
+      "publisher": "Web search (NYC official sites only)",
+      "objective": "Official actions and announcements by Zohran Mamdani as Mayor of New York City",
+      "queries": [
+        "Mamdani mayor announces",
+        "Mamdani executive order press release"
+      ],
+      "initialLookbackDays": 7
     }
   ],
   "items": [
