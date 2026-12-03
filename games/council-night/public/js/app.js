@@ -847,8 +847,9 @@ async function act(a, el) {
       if (nav.send.type === 'enact') { S.ui.enactIdx = nav.send.i; haptic([20, 40, 20]); }
       const m = nav.send; clearPicks(); hostSend(m); return;
     }
-    // One skip per tap. In the vote phase the chip skips one idle voter; tap again for the next.
-    case 'dockSkip': { const nav = hostNav(S.view, pickUi()); const sk = nav?.skip; if (!sk || hostHeld()) return; clearPicks(); hostSend(sk.msgs[0]); return; }
+    // "Skip the rest" sends one message per idle voter. Only the first carries rev (each skip bumps rev, so later ones would be
+    // refused as stale); the dock is held until the next view, so a second tap cannot send a second burst.
+    case 'dockSkip': { const nav = hostNav(S.view, pickUi()); const sk = nav?.skip; if (!sk || hostHeld()) return; clearPicks(); hostSend(sk.msgs[0]); for (const m of sk.msgs.slice(1)) send(m); return; }
     case 'vote': haptic(20); send({ type: 'vote', aye: d.v === '1' }); return;
     case 'veto': send({ type: 'veto' }); return;
     case 'hostVeto': if (await askConfirm('Both policies are discarded and Unrest moves one step. Veto these policies?', 'Veto')) send({ type: 'hostVeto' }); return;

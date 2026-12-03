@@ -94,7 +94,7 @@ test('the Host client stamps every dock tap with the view rev and sends a skip c
   const src = fs.readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
   assert.match(src, /send\(\{ \.\.\.a, rev: S\.view\?\.rev \}\)/, 'hostSend stamps the rev of the view');
   assert.match(src, /case 'dockSend'[\s\S]*?hostSend\(m\)/);
-  assert.match(src, /case 'dockSkip'[\s\S]*?hostSend\(sk\.msgs\[0\]\)/, 'one skip per chip tap');
+  assert.match(src, /case 'dockSkip'[\s\S]*?hostSend\(sk\.msgs\[0\]\)/, 'the first skip of a chip tap carries rev');
   assert.match(src, /case 'restart': hostSend\(/);
   assert.match(src, /hostHeldUntil = 0;[^\n]*\n[\s\S]*?const p = S\.view;/, 'a new view re-enables the dock');
   assert.match(src, /HOST_HOLD_MS = 1500/);
