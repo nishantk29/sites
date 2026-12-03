@@ -60,7 +60,10 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* blocked */ } },
   del(k) { try { localStorage.removeItem(k); } catch { /* blocked */ } },
 };
-const send = (a) => S.transport?.send(a);
+// A host action that changes the game carries the view's rev. The room refuses it when the game has moved on, so a
+// late or duplicate tap never lands on the next step. Players' own messages are not checked, so they go unchanged.
+const HOST_REV = new Set(['start', 'restart', 'again', 'skip', 'skipReveal', 'pick', 'move', 'shuffleSeats', 'propose', 'tally', 'questResult', 'strikeResult', 'examine']);
+const send = (a) => S.transport?.send(HOST_REV.has(a.type) && typeof S.view?.rev === 'number' ? { ...a, rev: S.view.rev } : a);
 let toastT;
 function toast(m) { $toast.textContent = String(m); $toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $toast.classList.remove('on'), 3200); }
 
@@ -1045,9 +1048,16 @@ async function act(a, el) {
     case 'strikeHit': S.ui.hit = d.v === '1'; render(); return;
     case 'pickLocal': S.ui.team = S.ui.team.includes(d.id) ? S.ui.team.filter((x) => x !== d.id) : [...S.ui.team, d.id]; render(); return;
     case 'dockGo': { const nav = hostNav(S.view, S.ui); if (nav && !nav.disabled) { send(nav.send); resetChoices(); } return; }
-    case 'dockSkip': { const nav = hostNav(S.view, S.ui); if (nav?.skip) { nav.skip.msgs.forEach(send); resetChoices(); } return; }
+    // "Skip the rest" is several skips from one tap. Each one moves the rev, so only the first carries it; a second tap
+    // on the same view is dropped here instead of skipping the next step's players.
+    case 'dockSkip': {
+      const nav = hostNav(S.view, S.ui); if (!nav?.skip || S.ui.skipRev === S.view?.rev) return;
+      S.ui.skipRev = S.view?.rev; nav.skip.msgs.forEach((m, i) => (i ? rawSend(m) : send(m))); resetChoices(); return;
+    }
     case 'skip': send({ type: 'skip', id: d.id }); return;
-    case 'pick': case 'move': case 'ready': case 'skipReveal': case 'again': case 'shuffleSeats':
+    // A pick says the state it wants, so a duplicate tap cannot undo the first one.
+    case 'pick': send({ type: 'pick', id: d.id, on: !S.view?.game?.team?.includes(d.id) }); return;
+    case 'move': case 'ready': case 'skipReveal': case 'again': case 'shuffleSeats':
       send({ type: a, id: d.id, dir: d.dir }); return;
     default:
   }

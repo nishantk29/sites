@@ -138,7 +138,12 @@ function gameReduce(room, actor, msg, rng, now) {
       if (!me || (lead !== me.id && !(isHost && byId(room, lead).phoneless))) return err('Only the leader chooses the team.');
       if (!seat(room).includes(msg.id)) return err('No such player.');
       const size = g.sizes[g.quest];
-      if (g.team.includes(msg.id)) g.team = g.team.filter((x) => x !== msg.id);
+      const has = g.team.includes(msg.id);
+      // A client that says the state it wants (on: true|false) gets the same result for a duplicate tap. Without `on`
+      // the pick toggles, as older clients expect.
+      const want = typeof msg.on === 'boolean' ? msg.on : !has;
+      if (want === has) return ok();
+      if (!want) g.team = g.team.filter((x) => x !== msg.id);
       else if (g.team.length >= size) return err(`This quest takes ${size}. Take someone off first.`);
       else g.team = [...g.team, msg.id];
       return ok();

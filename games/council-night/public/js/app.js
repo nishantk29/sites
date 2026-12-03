@@ -47,6 +47,16 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch { /* blocked */ } },
 };
 const send = (a) => S.transport?.send(a);
+// A Host tap is sent once. Until the next view arrives (or 1.5 s, so a lost message cannot freeze the Host) the dock and
+// Restart stay off. Every Host message says which view it was tapped on (rev), so a second tap against the old view is
+// refused by the room instead of acting on the next step.
+const HOST_HOLD_MS = 1500;
+let hostHeldUntil = 0;
+const hostHeld = () => Date.now() < hostHeldUntil;
+function hostSend(a) {
+  if (hostHeld()) return;
+  hostHeldUntil = Date.now() + HOST_HOLD_MS; send({ ...a, rev: S.view?.rev }); setTimeout(render, HOST_HOLD_MS + 20);
+}
 let toastT;
 function toast(m) { $toast.textContent = String(m); $toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $toast.classList.remove('on'), 3200); }
 // Low-light mode: the same palette on charcoal instead of cream, for dim rooms. Remembered on this device.
@@ -432,8 +442,9 @@ const clearPicks = () => { for (const k of ['nominee', 'target', 'card', 'policy
 function dock(v) {
   if (v.phase === 'reveal' || !v.game || !v.me) return '';
   const nav = hostNav(v, pickUi()); if (!nav) return '';
-  return `<div class="sticky-act dock"><button type="button" class="btn big" data-a="dockSend" ${nav.disabled ? 'aria-disabled="true"' : ''}>${esc(nav.label)}</button>
-    ${nav.skip ? `<button type="button" class="btn ghost dock-skip" data-a="dockSkip">${esc(nav.skip.label)}</button>` : ''}</div>`;
+  const held = hostHeld();
+  return `<div class="sticky-act dock"><button type="button" class="btn big" data-a="dockSend" ${nav.disabled ? 'aria-disabled="true"' : ''} ${held ? 'disabled' : ''}>${esc(nav.label)}</button>
+    ${nav.skip ? `<button type="button" class="btn ghost dock-skip" data-a="dockSkip" ${held ? 'disabled' : ''}>${esc(nav.skip.label)}</button>` : ''}</div>`;
 }
 // "Roles in this game": the same list on every phone, before anyone sees their own role. Static setup only, never who holds what.
 function rolesPanel(v, withButton = true) {
@@ -703,10 +714,11 @@ function showRoles() {
 function restartAsk() {
   openSheet({ title: 'Restart the game?', cls: 'restart-sheet',
     bodyHtml: '<p>Everyone stays seated and gets a fresh deal with the same setup, straight to the secret cards. The chat, log, board and policies so far are cleared.</p>',
-    buttons: [{ label: 'Keep playing', cls: 'ghost' }, { label: 'Change setup first', cls: 'ghost', onClick: () => send({ type: 'again' }) }, { label: 'Restart game', onClick: () => send({ type: 'restart' }) }] });
+    buttons: [{ label: 'Keep playing', cls: 'ghost' }, { label: 'Change setup first', cls: 'ghost', onClick: () => send({ type: 'again' }) }, { label: 'Restart game', onClick: () => hostSend({ type: 'restart' }) }] });
 }
 
 function onView(v) {
+  hostHeldUntil = 0; // a new view is the answer to the last Host tap: the dock is live again
   const p = S.view;
   if (p && v.code === p.code && (p.gameNo || 1) !== (v.gameNo || 1)) newGameReset();
   if (p?.game && v.game) {
@@ -830,12 +842,13 @@ async function act(a, el) {
     case 'pickAnswer': S.ui.answer = d.v === '1'; render(); return;
     case 'pickVeto': S.ui.veto = d.v === '1'; render(); return;
     case 'dockSend': {
-      const nav = hostNav(S.view, pickUi()); if (!nav || nav.disabled) return;
+      const nav = hostNav(S.view, pickUi()); if (!nav || nav.disabled || hostHeld()) return;
       if (nav.send.type === 'discard') haptic(20);
       if (nav.send.type === 'enact') { S.ui.enactIdx = nav.send.i; haptic([20, 40, 20]); }
-      const m = nav.send; clearPicks(); send(m); return;
+      const m = nav.send; clearPicks(); hostSend(m); return;
     }
-    case 'dockSkip': { const nav = hostNav(S.view, pickUi()); const sk = nav?.skip; if (!sk) return; clearPicks(); for (const m of sk.msgs) send(m); return; }
+    // One skip per tap. In the vote phase the chip skips one idle voter; tap again for the next.
+    case 'dockSkip': { const nav = hostNav(S.view, pickUi()); const sk = nav?.skip; if (!sk || hostHeld()) return; clearPicks(); hostSend(sk.msgs[0]); return; }
     case 'vote': haptic(20); send({ type: 'vote', aye: d.v === '1' }); return;
     case 'veto': send({ type: 'veto' }); return;
     case 'hostVeto': if (await askConfirm('Both policies are discarded and Unrest moves one step. Veto these policies?', 'Veto')) send({ type: 'hostVeto' }); return;
@@ -845,7 +858,7 @@ async function act(a, el) {
     case 'skip': send({ type: 'skip', id: d.id }); return;
     case 'roles': showRoles(); return;
     case 'rolesSeen': S.ui.rolesSeen[S.view?.gameNo || 1] = true; render(); window.scrollTo(0, 0); return;
-    case 'restart': send({ type: 'restart' }); return;
+    case 'restart': hostSend({ type: 'restart' }); return;
     case 'restartAsk': restartAsk(); return;
     case 'move': case 'ready': case 'skipReveal': case 'again': case 'shuffleSeats':
       send({ type: a, id: d.id, dir: d.dir }); return;
