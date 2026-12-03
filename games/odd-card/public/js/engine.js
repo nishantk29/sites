@@ -52,7 +52,7 @@ export function cueFor(state) {
       const seat = clueSeat(r, state.names.length, r.turn);
       return [say(`${nm(seat)}, your clue.`)];
     }
-    case 'vote': return [say('On three, everyone points at who they think is the Odd Card. One, two, three.')];
+    case 'vote': return [say('Count to three, then everyone points at who they think is the Odd Card.')];
     case 'reveal':
       if (r.accused === null) return [say('Tie. No one is accused. Every Odd Card escapes.')];
       return [say(r.spies.includes(r.accused) ? `${nm(r.accused)} is an Odd Card.` : `${nm(r.accused)} is not an Odd Card.`)];
@@ -93,10 +93,10 @@ export function scoreRound(n, spies, accused, guessRight) {
 }
 
 export const OUTCOME_TEXT = {
-  escape: 'Tie vote: every Odd Card escaped.',
-  agentAccused: 'A Word Holder was accused: the Odd Cards win the round.',
+  escape: 'Nobody was accused, so every Odd Card escaped.',
+  agentAccused: 'A Word Holder was accused, so the Odd Cards win the round.',
   spyRight: 'The accused Odd Card guessed the word.',
-  spyWrong: 'The accused Odd Card guessed wrong: the Word Holders win the round.',
+  spyWrong: 'The accused Odd Card guessed wrong, so the Word Holders win the round.',
 };
 
 // 'none' | 'win' (one leader) | 'tie' (several leaders on the top score at/over target)
