@@ -211,14 +211,14 @@ function home() {
           ${playCodes.map((c) => `<p class="resume-row"><a class="resume" href="#/play/${esc(c)}">Rejoin <b class="code">${esc(c)}</b></a><button type="button" class="resume-x" data-a="forgetRoom" data-k="mafia.player.${esc(c)}" aria-label="Forget room ${esc(c)}">${ui('x')}</button></p>`).join('')}</details></li>
         <li class="path path-local"><a class="path-row" href="#/local">${ui('cards', 'path-ico')}<span class="path-text"><b class="path-title">Play offline</b><span class="muted">One phone, with or without cards.</span></span>${ui('caret-down', 'path-go')}</a></li>
       </ul>
-      <a class="home-rules" href="#/faq"><span><b>Rules &amp; FAQ</b><small>Roles, modes, and how the tricky calls work.</small></span>${ui('caret-down')}</a>
+      <a class="home-rules" href="#/faq"><span><b>Rules &amp; FAQ</b><small>The roles, and how the tricky calls work.</small></span>${ui('caret-down')}</a>
       ${suggestions()}
       <section class="home-how"><h2 class="home-how-title">How to play</h2>
         <ol class="how">
           <li><h3>Deal</h3><p>Host a game on this screen. Players join with the room code, and each gets a secret role.</p></li>
           <li><h3>Night</h3><p>Everyone closes their eyes. The Host wakes each role in turn and taps their pick.</p></li>
           <li><h3>Day</h3><p>At dawn the app shows who died. The table talks, then votes someone out with a majority.</p></li>
-          <li><h3>Win</h3><p>Town wins once every Mafia member and every other killer is gone. Mafia win once they match everyone else in number.</p></li>
+          <li><h3>Win</h3><p>Town wins once every Mafia member and every other killer is gone. If the Mafia match or outnumber the rest, they win.</p></li>
         </ol></section>
     </div>
     <div class="home-cta"><button type="button" class="btn big" data-a="hostLive">Host a game</button></div>
