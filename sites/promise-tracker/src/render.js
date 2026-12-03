@@ -86,7 +86,7 @@ export function layout({ title, description = '', body, updated, noindex = false
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}${noindex ? '<meta name="robots" content="noindex">\n' : ''}${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<meta name="color-scheme" content="light dark">
-${ogTags(og)}<link rel="preload" href="/ds/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${ogTags(og)}<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">

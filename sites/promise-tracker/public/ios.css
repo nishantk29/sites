@@ -1,3 +1,4 @@
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/ds/fonts/geist-var.woff2") format("woff2"); }
 /* iOS-native chrome for official and promise pages. Glass is used on the sticky header only. */
 :root {
   color-scheme: light dark;
@@ -21,7 +22,7 @@
   --ios-radius: 18px;
   --ios-pill-h: 56px;
   --ios-pill-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {

@@ -1,14 +1,14 @@
 # nk design system
 
-One small, shared look for sites by Hate the Spurs: system type (SF Pro on Apple devices, Inter elsewhere), quiet neutrals, one accent, light and dark, glass only on the floating nav, and a "Made by Hate the Spurs" footer.
+One small, shared look for Nishant's sites: Geist type (self-hosted, SF Pro as the Apple fallback), quiet neutrals, one accent, light and dark, glass only on the floating nav, and a "Made by Nishant" footer.
 
 Plain CSS. No build step, no JavaScript. Current version: **2.0.0**. See `CHANGELOG.md`.
 
 ## Files
-- `css/tokens.css`: every token. Type scale, neutrals, the accent, status colours, spacing, the one grid, radii, motion. Light and dark through `prefers-color-scheme`, with `[data-theme="light"|"dark"]` overrides for a manual toggle. Loads Inter from `../fonts/`.
+- `css/tokens.css`: every token. Type scale, neutrals, the accent, status colours, spacing, the one grid, radii, motion. Light and dark through `prefers-color-scheme`, with `[data-theme="light"|"dark"]` overrides for a manual toggle. Loads Geist from `../fonts/`.
 - `css/base.css`: reset, type classes (`.display`, `.title1`–`.title3`, `.lead`, `.sub`, `.foot`, `.num`), `.wrap`, `.grid`, `.section` / `.section.alt`, focus ring, `.reveal`, reduced motion.
 - `css/components.css`: `.nk-nav` (glass, accent brand dot), `.nk-footer` (signature), `.nk-btn--primary|--secondary`, `.nk-search`, `.nk-field`, `.nk-field-row`, `.nk-head`, `.nk-score`, `.nk-ring`, `.nk-stat`, `.nk-status[data-s]`, `.nk-bar`, `.nk-legend`, `.nk-rows`/`.nk-row`, `.nk-official`, `.nk-pager`, `.nk-filters`, `.nk-cz-*` (carousel controls; no autoplay), `.nk-more` (details disclosure), `.nk-media`/`.nk-credit`, `.nk-tile`, `.nk-links`.
-- `fonts/`: Inter variable (latin), SIL Open Font License in `inter-OFL.txt`.
+- `fonts/`: Geist variable (latin), SIL Open Font License in `geist-OFL.txt`.
 
 ## Use it in a site
 Copy the package into the site's static folder at a pinned tag, then link the three files in order:
@@ -31,3 +31,4 @@ Each site keeps a `ds.lock` (tag + commit) next to its copy and a small sync scr
 - Motion 120/240/400 ms, one ease; everything is off under `prefers-reduced-motion`.
 - Text contrast at least 4.5:1 in both themes; 44px touch targets.
 
+Figma source: "Promise Tracker redesign" file. v2 mocks live in the run folder (`forge/runs/promises-1122/mock-v2` and `figma/v2`); placing frames in the Figma file is pending MCP quota.
