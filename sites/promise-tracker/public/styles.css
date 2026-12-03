@@ -192,8 +192,15 @@ th { font-weight: var(--w-medium); }
 .prose > :not(.example):not(.nk-links) { max-width: var(--measure); }
 .prose > h1 { max-width: 20ch; }
 .prose > h2 { margin-top: var(--s7); }
+.prose > h2:first-child { margin-top: 0; }
+/* The intro ends and the first section starts with one gap, not two. */
+.hero--page + .section { padding-top: var(--s6); }
 .prose ul:not(.nk-links), .prose ol:not(.example__steps) { padding-left: 1.2em; }
-.prose .nk-links { max-width: 48rem; }
+/* Tables and examples share the text column's measure, so every block lines up on one edge. */
+.prose .nk-links, .prose .example { max-width: var(--measure); }
+@media (min-width: 900px) {
+  .prose { --measure: 46em; }
+}
 .score-table li { align-items: center; }
 .score-table li > span { color: inherit; }
 .example { display: grid; gap: var(--s3); padding: var(--s5) 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); max-width: 48rem; }
