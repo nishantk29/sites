@@ -19,7 +19,8 @@ function listedSites() {
 function sitesWithWrangler() {
   const dir = join(root, 'sites');
   return readdirSync(dir)
-    .filter((name) => existsSync(join(dir, name, 'wrangler.jsonc')))
+    // front-page is preview only (workers_dev: false), so it is left out on purpose.
+    .filter((name) => name !== 'front-page' && existsSync(join(dir, name, 'wrangler.jsonc')))
     .sort();
 }
 
@@ -28,7 +29,7 @@ test('deploy-site.yml is manual only', () => {
   assert.doesNotMatch(workflow, /^\s+(push|pull_request|schedule):/m);
 });
 
-test('the site choice list matches the sites that have a wrangler.jsonc', () => {
+test('the site choice list matches the sites that have a wrangler.jsonc, minus front-page', () => {
   assert.deepEqual(listedSites(), sitesWithWrangler());
 });
 

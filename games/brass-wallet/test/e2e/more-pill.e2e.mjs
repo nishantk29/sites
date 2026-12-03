@@ -75,7 +75,7 @@ try {
   await pillLayout(host, 'host', 390, 844);
   L.check('host header no longer has the Log link', (await host.page.locator('.bar [data-act="page"]').count()) === 0);
   await host.page.locator('.acts[data-act="action"]').click();
-  await host.page.waitForFunction(() => /Actions done/.test(document.querySelector('.acts')?.textContent || ''), null, { timeout: 5000 });
+  await host.page.waitForFunction(() => /actions used/.test(document.querySelector('.acts')?.textContent || ''), null, { timeout: 5000 });
   const state = () => host.page.evaluate(() => ({ bal: document.querySelector('.bal')?.textContent.trim(), acts: document.querySelector('.acts')?.textContent.trim(), log: document.querySelectorAll('.ledger .lg-row').length }));
   const before = await state();
   await shot(host, 'more-pill-host-closed-390');

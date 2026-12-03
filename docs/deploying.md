@@ -1,47 +1,63 @@
-# Deploying the sites and games
+# Deploying a game
 
-Deploys go to Cloudflare Workers. Two ways to start one:
+This page explains how to put a game live on Cloudflare using the shared deploy workflow.
 
-1. **From GitHub (no laptop needed).** Open the repo's Actions tab, pick the workflow, press Run workflow and choose the site or game. Nothing deploys on a push, a pull request or a schedule.
-2. **From a terminal.** `cd` into the app folder and run `npx wrangler deploy`. Use this only for the hub, which deploys by its own README path.
+## Words used here
 
-## Sites from GitHub: "Deploy site"
+- **GitHub Actions**: GitHub's built-in robot. It runs scripts for this repo on GitHub's computers when you ask it to.
+- **Secret**: a private value (like a password) stored in GitHub. The workflow can use it, but nobody can read it back on the website.
+- **Workflow**: a script file in `.github/workflows/` that tells GitHub Actions what to do.
+- **Wrangler**: Cloudflare's command-line tool. "Deploy" means uploading a game's files to Cloudflare so the public address serves the new version.
 
-Workflow file: `.github/workflows/deploy-site.yml`.
+## Start a deploy
 
-- Choose one site: `nyc-trains`, `promise-tracker` or `sites-hub`. Only sites with a `wrangler.jsonc` appear in the list.
-- The workflow installs dependencies if the site has a lockfile, runs its `npm test` if it has one, then runs `wrangler deploy` from that site's folder.
-- A failing test stops the deploy before anything is uploaded.
-- Two deploys of the same site never run at once; a second one waits.
+1. Open the repo on GitHub and click the **Actions** tab.
+2. In the list on the left, click **Deploy game**.
+3. Click **Run workflow**, pick the game from the **game** list, and click the green **Run workflow** button.
 
-From the command line:
+The deploy only runs when you do this. Nothing deploys on a push, a pull request or a timer.
 
-```sh
-gh workflow run deploy-site.yml --repo nishantk29/sites -f site=sites-hub
-```
+## What the workflow does
 
-Not in the list yet:
+1. Downloads the repo.
+2. Installs the game's packages, if the game has a `package-lock.json`.
+3. Runs the game's tests, if the game has a `test` script. **A failing test stops the deploy.**
+4. Runs `wrangler deploy` in that game's folder.
 
-- `reelmap` has no `wrangler.jsonc` on `main`, so it cannot be deployed this way.
-- `front-page` is not on `main` yet. When its PR merges, it can be added to the list. Its preview must go to its `workers.dev` address only, not the root domain.
+It does not run a live smoke test (a check of the public site after the deploy). Check the live site yourself after a deploy.
 
-## Games
-
-Mafia Night deploys from its own manual workflow, `.github/workflows/deploy-mafia-night.yml`. It also runs a live smoke test afterwards. Other games are still deployed from their own folder with `npx wrangler deploy`. A "Deploy game" workflow is in an open PR (#27 branch) and is not on `main` yet.
+Two deploys of the same game never run at once. A second one waits for the first to finish.
 
 ## Secrets
 
-Both workflows need two repository secrets, set under Settings, then Secrets and variables, then Actions:
+The workflow needs two repo secrets:
 
-- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token that can edit Workers on the account.
-- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account id.
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
 
-Never put either value in a file or in a chat.
+Set them in the repo on GitHub under **Settings > Secrets and variables > Actions**. Only people with admin access to the repo can add or change them. Never paste their values into a file, a commit or a chat.
 
-## Who starts a deploy
+## Games not in the list
 
-Only Nishant starts a deploy. Merging a pull request does not deploy anything. A workflow file that changes is not a deploy.
+- **Hub (`games/hub`)** is not in this list. It has its own workflow, `.github/workflows/deploy-hub.yml`, named **Deploy hub** in the Actions tab. It runs the hub's tests, a build check, and then `wrangler deploy`. It uses the same two secrets. `scripts/build-deploy.mjs` only writes an upload file as a check; the workflow never uploads that file.
+- **Mafia Night** is not in the list. It has its own workflow, `.github/workflows/deploy-mafia-night.yml`, which runs the same steps and then a live smoke test. Start it from its own entry in the Actions tab. The file `games/mafia-night/.github/workflows/deploy.yml` is an old, inactive copy.
+- Folders with only a README (no `wrangler.jsonc`) have nothing to deploy and are not in the list.
 
-## Checks
+## Sites from GitHub: "Deploy site"
 
-Before a deploy, the repo's tests run: `npm test` at the root checks the workflow files, and each site's own `npm test` runs when it has one. The live site is not checked after a deploy by these workflows; check the URL in a browser afterwards.
+Workflow file: `.github/workflows/deploy-site.yml`, named **Deploy site** in the Actions tab. It works like **Deploy game**: start it by hand, pick the site, and it runs the site's tests if it has any, installs packages if it has a lockfile, then runs `wrangler deploy` from that site's folder. It uses the same two secrets.
+
+Sites in the list: `nyc-trains`, `promise-tracker`, `sites-hub`.
+
+- `front-page` is left out. Its `wrangler.jsonc` sets `workers_dev: false`, so it would have no `workers.dev` address to preview on. Adding one, or adding a route to the root domain, changes that file and needs Nishant's yes first.
+- `reelmap` is left out because it has no `wrangler.jsonc`.
+
+The test `scripts/deploy-site-workflow.test.mjs` checks the trigger is manual only and that the list matches the sites with a `wrangler.jsonc`, minus `front-page`.
+
+## Before you deploy a change to a game's `public/` folder
+
+Rebuild that game's service-worker stamp first. Follow the game's README for the exact command. If the stamp is stale, the deploy gate fails, and installed apps would keep old files.
+
+## Keeping this page in step
+
+`docs/deploying.md` describes `.github/workflows/deploy-game.yml`. When you change the workflow (its choice list, its steps or its secrets), update this page in the same change. The test in `scripts/deploy-game-workflow.test.mjs` checks the trigger, the concurrency block and that the choice list matches the games that have a `wrangler.jsonc`.

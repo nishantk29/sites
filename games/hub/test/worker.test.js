@@ -38,7 +38,7 @@ for (const [name, run] of Object.entries(call)) {
     }
   });
   test(`${name}: the home page and assets pass through with status 200`, async () => {
-    for (const p of ['/', '/styles.css', '/family.css', '/fonts/rubik-var.woff2']) {
+    for (const p of ['/', '/styles.css', '/family.css', '/fonts/geist-var.woff2']) {
       const res = await run(req('https://gamenight.hatethespurs.com' + p));
       assert.equal(res.status, 200, p);
     }
@@ -81,10 +81,10 @@ test('embedded worker: found files keep the old headers (html/sw/manifest no-cac
   assert.equal((await h('/manifest.webmanifest')).get('cache-control'), 'no-cache');
   assert.equal((await h('/styles.css')).get('cache-control'), 'public, max-age=300');
   assert.equal((await h('/styles.css')).get('content-type'), 'text/css; charset=utf-8');
-  assert.equal((await h('/fonts/rubik-var.woff2')).get('content-type'), 'font/woff2');
+  assert.equal((await h('/fonts/geist-var.woff2')).get('content-type'), 'font/woff2');
   assert.equal((await h('/styles.css')).get('x-content-type-options'), 'nosniff');
   // fonts and icons are not content-versioned names, so they are never long-cached or immutable
-  for (const p of ['/fonts/rubik-var.woff2', '/icons/icon-512.png']) assert.equal((await h(p)).get('cache-control'), 'public, max-age=300', p);
+  for (const p of ['/fonts/geist-var.woff2', '/icons/icon-512.png']) assert.equal((await h(p)).get('cache-control'), 'public, max-age=300', p);
 });
 const SEC = {
   'strict-transport-security': 'max-age=31536000',
@@ -96,7 +96,7 @@ test('both builds send the same security headers', () => assert.deepEqual(SECURI
 for (const [name, run] of Object.entries(call)) {
   test(`${name}: pages, files, the 404 page and the error page carry the security headers`, async () => {
     const res = [];
-    for (const p of ['/', '/index.html', '/styles.css', '/fonts/rubik-var.woff2', '/icons/icon-512.png', '/sw.js', '/nope']) res.push([p, await run(req('https://gamenight.hatethespurs.com' + p))]);
+    for (const p of ['/', '/index.html', '/styles.css', '/fonts/geist-var.woff2', '/icons/icon-512.png', '/sw.js', '/nope']) res.push([p, await run(req('https://gamenight.hatethespurs.com' + p))]);
     for (const [p, r] of res) for (const [k, v] of Object.entries(SEC)) assert.equal(r.headers.get(k), v, `${p} ${k}`);
   });
 }
@@ -113,7 +113,7 @@ test('src/worker.js: a 304 from the assets binding passes through with its ETag'
 test('embedded worker: found files carry a content-hash ETag; If-None-Match answers 304 with no body', async () => {
   const get = (p, h) => embedded.fetch(req('https://gamenight.hatethespurs.com' + p, { headers: h }));
   const tags = new Set();
-  for (const p of ['/', '/styles.css', '/fonts/rubik-var.woff2', '/icons/icon-512.png', '/sw.js']) {
+  for (const p of ['/', '/styles.css', '/fonts/geist-var.woff2', '/icons/icon-512.png', '/sw.js']) {
     const a = await get(p);
     const tag = a.headers.get('etag');
     assert.match(tag, /^"[0-9a-f]{16}"$/, p);

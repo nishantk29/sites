@@ -1,5 +1,5 @@
 /* The Gilded Chamber: the host's four-step setup, the Presets page and the Roles panel (loaded after redesign.css).
-   Identity: dark wood, ballot paper, Big Shoulders Display, orange, 0 radius on buttons. Tokens are scoped to .gs / html[data-gs]
+   Identity: dark wood, ballot paper, Geist, orange, 0 radius on buttons. Tokens are scoped to .gs / html[data-gs]
    so nothing else in the app (the hub's Gilded card, the Gilded sheet, the game screens) changes. Motion: transform and opacity only. */
 /* tokens live on :root (nothing outside .gs, the sheets and the roles panel reads them) */
 :root{
@@ -8,7 +8,7 @@
   --gs-reform:oklch(70% 0.1 253); --gs-rust:oklch(70% 0.15 35); --gs-tok:oklch(28.1% 0.017 75);
   --gs-paper:#EFE3CB; --gs-paper-ink:#1B1410; --gs-paper-tint:#5A4A3A;
 }
-html[data-gs] body,body:has(.roles-panel){background:radial-gradient(120% 70% at 50% -10%,oklch(30% 0.02 70) 0,var(--gs-bg) 60%) fixed,var(--gs-bg)}
+html[data-gs] body,body:has(.roles-panel){background:var(--gs-bg)}
 html[data-gs] .bg-art,body:has(.roles-panel) .bg-art{display:none}
 html[data-gs] .layout .col-main{color:var(--gs-ink)}
 
@@ -16,7 +16,7 @@ html[data-gs] .layout .col-main{color:var(--gs-ink)}
 .gs h1,.gs h2,.gs p,.gs ul,.gs ol{margin:0}
 .gs ul,.gs ol{list-style:none;padding:0}
 :where(.gs) button{font:inherit;color:inherit}
-.gs-disp,.gs-h{font-family:var(--display-gilded);font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;text-wrap:balance}
+.gs-disp,.gs-h{font-family:var(--display-gilded);font-weight:800;text-transform:none;letter-spacing:.01em;line-height:1.05;text-wrap:balance}
 .gs-h{font-size:clamp(1.9rem,8.4vw,2.4rem);outline:none}
 .gs-sub{color:var(--gs-tint);margin-top:calc(-1 * var(--s2))}
 .gs-grp{font-size:1rem;font-weight:600;color:var(--gs-tint);margin-bottom:var(--s2)}
@@ -46,7 +46,7 @@ html[data-gs] .layout .col-main{color:var(--gs-ink)}
 .gs-code b{color:var(--gs-ink);letter-spacing:.08em}
 .gs-code .gs-link{margin-left:auto}
 .gs-chips{display:flex;flex-wrap:wrap;gap:var(--s2);max-height:clamp(96px,26dvh,36dvh);overflow-y:auto;overscroll-behavior:contain;padding:2px}
-.gs-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 0 6px 5px;border-radius:999px;background:color-mix(in srgb,var(--gs-ink) 9%,transparent)}
+.gs-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 0 6px 5px;border-radius:0;background:none}
 .gs-chip:not(:has(.gs-x)){padding-right:14px}
 .gs-ini{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gs-tok);box-shadow:inset 0 0 0 2px oklch(43% 0.03 78),inset 0 -2px 0 rgba(0,0,0,.3);font-size:.8125rem;font-weight:600}
 .gs-nm small{color:var(--gs-tint);font-size:.8125rem}
@@ -113,7 +113,7 @@ html[data-gs] .layout .col-main{color:var(--gs-ink)}
 .gs-advact{display:flex;flex-wrap:wrap;gap:var(--s2)}
 
 /* the one primary, in a dock above the tab bar */
-.gs-dock{position:sticky;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom));z-index:12;display:grid;gap:var(--s2);margin-inline:calc(-1 * var(--gutter-r));padding:var(--s3) var(--gutter-r) var(--s3) var(--gutter-l);background:linear-gradient(to bottom,transparent,var(--gs-bg) 24%)}
+.gs-dock{position:sticky;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom));z-index:12;display:grid;gap:var(--s2);margin-inline:calc(-1 * var(--gutter-r));padding:var(--s3) var(--gutter-r) var(--s3) var(--gutter-l);background:var(--gs-bg)}
 @media (min-width:1100px){.gs-dock{bottom:0}}
 .gs-why{font-size:.9375rem;color:var(--gs-ink);line-height:1.35}
 .gs-why .gs-link{min-height:44px;vertical-align:middle}
@@ -144,7 +144,7 @@ html[data-gs] .layout .col-main{padding-bottom:calc(var(--tabbar-h) + 24px + env
 /* sheets (preview, rename, saved-preset menu): the ballot look on the existing dialog */
 dialog.gs-sheet{background:var(--gs-sheet,oklch(26.5% 0.015 71));color:var(--gs-ink,#F1E6D2);border:0;border-radius:18px 18px 0 0;font-size:1rem}
 dialog.gs-sheet .x-btn{color:var(--gs-ink,#F1E6D2)}
-dialog.gs-sheet .sheet-title{font-family:var(--display-gilded);font-weight:800;text-transform:uppercase;font-size:1.75rem;letter-spacing:.01em}
+dialog.gs-sheet .sheet-title{font-family:var(--display-gilded);font-weight:800;text-transform:none;font-size:1.75rem;letter-spacing:.01em}
 dialog.gs-sheet p{margin:0 0 var(--s3)} dialog.gs-sheet ul{list-style:none;padding:0;margin:0 0 var(--s3)}
 dialog.gs-sheet .gs-grp{font-size:1rem;font-weight:600;color:var(--gs-tint,#BFAE95);margin:var(--s3) 0 var(--s2)}
 dialog.gs-sheet .gs-small{font-size:.9375rem;color:var(--gs-tint,#BFAE95)} dialog.gs-sheet .gs-small.is-warn{color:var(--gs-acc,#F2B46A)}
@@ -159,10 +159,10 @@ dialog.gs-sheet .gs-name{width:100%;min-height:52px;padding:0 var(--s3);border:0
 dialog.gs-sheet .gs-tok{--rim:var(--gs-reform,#7FA6E0);background:var(--gs-tok,#2D251C);color:var(--rim)} dialog.gs-sheet .a-cabal .gs-tok{--rim:var(--gs-rust,#E0694A)}
 
 /* Roles in this game: header chip and the panel shown before "See my role" (same list on every phone) */
-.roles-chip{flex:none;min-height:44px;min-width:44px;padding:0 var(--s3);border:0;border-radius:var(--f-r-pill);background:var(--panel-2);color:var(--candle);font:inherit;font-size:.9375rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.roles-chip{flex:none;min-height:44px;min-width:44px;padding:0 var(--s3);border:0;border-radius:var(--f-r-field);background:var(--panel-2);color:var(--candle);font:inherit;font-size:.9375rem;font-weight:700;white-space:nowrap;cursor:pointer}
 .layout .col-main > .stage.roles-panel{background:none;box-shadow:none;border-radius:0;padding:var(--s2) 0 0;color:var(--gs-ink);gap:var(--s2)}
 .layout .col-main > .stage.roles-panel::before,.layout .col-main > .stage.roles-panel::after{display:none}
-.roles-panel .phase-title{font-family:var(--display-gilded);font-weight:800;text-transform:uppercase;font-size:clamp(1.9rem,8.4vw,2.4rem);color:var(--gs-ink);outline:none}
+.roles-panel .phase-title{font-family:var(--display-gilded);font-weight:800;text-transform:none;font-size:clamp(1.9rem,8.4vw,2.4rem);color:var(--gs-ink);outline:none}
 .roles-panel .say,.roles-panel .muted{color:var(--gs-tint);font-weight:400;font-size:1rem}
 .roles-panel .rs-group{margin:var(--s3) 0 0}
 .roles-panel .rs-side{font-family:var(--font-ui);font-size:1rem;font-weight:600;color:var(--gs-tint)}

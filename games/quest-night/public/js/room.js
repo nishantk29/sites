@@ -271,7 +271,9 @@ function gameReduce(room, actor, msg, rng, now) {
     case 'again': case 'abandon': {
       if (!isHost) return err('Only the host can do that.');
       if (msg.type === 'again' && room.phase !== 'over') return err('Finish this game first.');
-      for (const p of room.players) p.watch = !!(p.host && room.house.sitOut); // late watchers get a seat in the next game
+      // Late watchers get a seat in the next game, but never past the table limit: the first in line are seated, the rest keep watching.
+      let seats = 0;
+      for (const p of room.players) { p.watch = !!(p.host && room.house.sitOut) || seats >= MAX_PLAYERS; if (!p.watch) seats++; }
       room.game = null; room.phase = 'lobby'; room.undo = []; room.timer = null; room.talk = null; room.paused = null;
       if (msg.type === 'abandon') log(room, 'host', 'The host ended the game.', null, now);
       return ok();

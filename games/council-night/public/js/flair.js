@@ -1,6 +1,6 @@
 // The Gilded Chamber flair: gentle card tilt (mouse on hover pointers, a light press-tilt on touch) and the saved-table check.
 // Transform only, rAF-throttled, no idle loop. Skipped for reduced motion and when the Animations switch is off.
-const CARD = '[data-card],.path,.side,.more-card,.stat,.how li,.gal-card,.pile > span';
+const CARD = '[data-card],.path,.side,.how li,.gal-card,.pile > span';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const off = () => reduced.matches || document.documentElement.classList.contains('fx-off');
 let el = null; let raf = 0; let xy = [0, 0]; let touchMode = false;

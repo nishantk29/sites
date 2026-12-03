@@ -5,9 +5,9 @@ import { rd, stripCss, rulesFor } from './lib.mjs';
 
 const css = stripCss(rd('public/styles.css')), idx = rd('public/index.html');
 
-test('the hub screen has one family primary: Pick one for us, and no danger button', () => {
+test('the hub screen has one family primary: Pick a game, and no danger button', () => {
   assert.equal((idx.match(/f-btn--primary/g) || []).length, 1);
-  assert.match(idx, /<button class="f-btn f-btn--primary" id="pick" type="button" hidden>Pick one for us<\/button>/);
+  assert.match(idx, /<button class="f-btn f-btn--primary" id="pick" type="button" hidden>Pick a game<\/button>/);
   assert.doesNotMatch(idx, /f-btn--danger/);
 });
 test('only the family looks are used: every .f-btn-- variant named in the hub CSS is primary, secondary or danger', () => {
@@ -25,7 +25,7 @@ test('pressed filter buttons show the primary look and unpressed ones the second
   assert.match(rulesFor(css, /^\.f-btn\[aria-pressed="true"\]$/)[0].body, /background:var\(--f-accent\)/);
   assert.match(rd('public/index.html'), /<button class="f-btn f-btn--secondary" type="button" aria-pressed="false" data-value="living-room">Living room<\/button>/);
 });
-test('install banner buttons map to the family looks: ink primary + outlined secondary, Rubik, never wrapping', () => {
+test('install banner buttons map to the family looks: ink primary + outlined secondary, Geist, never wrapping', () => {
   const go = rulesFor(css, /^\.pwa-bar button\.pwa-go$/)[0].body, x = rulesFor(css, /^\.pwa-bar button\.pwa-x$/)[0].body;
   assert.match(go, /background:var\(--f-accent\)/);
   assert.match(x, /background:transparent/);

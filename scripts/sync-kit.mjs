@@ -21,12 +21,12 @@ export function targets() {
 }
 
 export function plan(pub) {
-  const files = [['family.css', 'family.css']];
-  // Rubik is copied wherever a game already ships it, so a game's font never drifts.
-  if (existsSync(join(pub, 'fonts/rubik-var.woff2'))) {
-    files.push(['fonts/rubik-var.woff2', 'fonts/rubik-var.woff2']);
-    files.push(['fonts/LICENSE-rubik.txt', 'fonts/LICENSE-rubik.txt']);
-  }
+  // family.css's UI font is Geist, so every copy ships the Geist file and its licence.
+  const files = [
+    ['family.css', 'family.css'],
+    ['fonts/geist-var.woff2', 'fonts/geist-var.woff2'],
+    ['fonts/LICENSE-geist.txt', 'fonts/LICENSE-geist.txt'],
+  ];
   return files.map(([from, to]) => [join(kit, from), join(pub, to)]);
 }
 

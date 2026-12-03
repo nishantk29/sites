@@ -1,13 +1,13 @@
 /* Mafia Night: "The card room after midnight", restyled in a bold transit-app language (DESIGN.md section 18).
    Spec: DESIGN.md (sections 4-10, 15, 16, 18).
-   Fonts (all SIL OFL 1.1, self-hosted): Limelight for display, Rubik for everything else. */
+   Fonts (all SIL OFL 1.1, self-hosted): Mafia Deco (a Limelight subset) for display, Geist for everything else. */
 
 /* ==================================================================== fonts */
 
 /* =================================================================== tokens */
 :root{
   /* family hooks (family.css) */
-  --f-accent:#E0AE52; --f-display-font:"Mafia Deco","Rubik",system-ui,sans-serif; --f-bg:#0B0B0D; --f-ink:#F1E6D2;
+  --f-accent:#E0AE52; --f-display-font:"Mafia Deco","Geist",system-ui,sans-serif; --f-bg:#0B0B0D; --f-ink:#F1E6D2;
   /* surfaces */
   --room:#1B1410;
   --room-night:#150F0C;
@@ -36,9 +36,9 @@
   --d-blue:#5AA9FF; --d-purple:#B48CFF; --d-pink:#FF85C8; --d-white:#F4F1EA;
 
   /* type */
-  --font-display:"Rubik",system-ui,sans-serif;
-  --font-ui:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-voice:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Geist",system-ui,sans-serif;
+  --font-ui:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-voice:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
   --fs-xs:.875rem;
   --fs-sm:clamp(.9375rem, .9rem + .15vw, 1rem);
   --fs-md:clamp(1.0625rem, 1rem + .25vw, 1.125rem);
@@ -129,7 +129,7 @@ b,strong{font-weight:700}
 .appbar-mark-label{font-size:10px;font-weight:700;line-height:1;letter-spacing:.02em}
 .appbar-title{flex:1;min-width:0;font-weight:700;font-size:var(--fs-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appbar-title .code{font-size:1.15em;letter-spacing:.1em;margin-left:.15em}
-.phase-badge{display:inline-flex;align-items:center;gap:var(--s1);flex:none;min-height:32px;padding:2px 10px 2px 8px;border-radius:var(--f-r-pill);
+.phase-badge{display:inline-flex;align-items:center;gap:var(--s1);flex:none;min-height:32px;padding:2px 10px 2px 8px;border-radius:var(--f-r-field);
   background:var(--panel);border:1px solid var(--rule);font-weight:700;font-size:var(--fs-sm);color:var(--candle);white-space:nowrap}
 .phase-badge .ui-ico{width:18px;height:18px;vertical-align:0;color:var(--smoke)}
 html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
@@ -206,7 +206,7 @@ html[data-shell="host"] .console{padding-bottom:calc(var(--tabbar-h) + var(--doc
 
 /* ================================================================= buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 20px;
-  border-radius:var(--f-r-pill);border:2px solid var(--brass);background:var(--brass);color:var(--on-brass);
+  border-radius:var(--f-r-field);border:2px solid var(--brass);background:var(--brass);color:var(--on-brass);
   font:700 var(--fs-md)/1.2 var(--font-ui);text-align:center;text-decoration:none;cursor:pointer;
   transition:transform var(--t-press)}
 .btn .ui-ico{width:20px;height:20px;vertical-align:0}
@@ -269,7 +269,7 @@ html[data-shell="host"] .console{padding-bottom:calc(var(--tabbar-h) + var(--doc
 .checks input{width:20px;height:20px;accent-color:var(--brass);margin:0}
 
 /* ================================================================== status */
-.pill{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 12px;border-radius:var(--f-r-pill);background:var(--panel);
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 12px;border-radius:var(--f-r-field);background:var(--panel);
   border:1px solid var(--rule);font-weight:700;font-size:var(--fs-xs);color:var(--candle);white-space:nowrap;vertical-align:middle}
 .pill .ui-ico{width:14px;height:14px;vertical-align:0}
 .pill.ok{color:var(--town)}
@@ -371,7 +371,7 @@ html[data-shell="host"] .console{padding-bottom:calc(var(--tabbar-h) + var(--doc
 .choice-text{display:grid;gap:2px;min-width:0}
 .choice-title{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s2);row-gap:var(--s1);font-weight:700;font-size:var(--fs-md);line-height:1.3;color:var(--candle)}
 .choice-desc{font-weight:400;font-size:var(--fs-sm);line-height:1.4;color:var(--smoke);max-width:52ch}
-.choice-tag{display:inline-block;padding:1px 8px;border-radius:var(--f-r-pill);border:1px solid var(--brass-lo);
+.choice-tag{display:inline-block;padding:1px 8px;border-radius:var(--f-r-field);border:1px solid var(--brass-lo);
   color:var(--brass);font-size:var(--fs-xs);font-weight:500;line-height:1.4;vertical-align:.1em;white-space:nowrap}
 .choice[aria-checked="true"]{background:var(--panel-2);border:2px solid var(--brass);padding:15px}
 .choice[aria-checked="true"] .choice-mark{border-color:var(--brass);background:var(--brass);box-shadow:inset 0 0 0 4px var(--panel-2)}
@@ -1132,14 +1132,14 @@ html.is-seat-dragging,html.is-seat-dragging *{cursor:grabbing!important}
    Transit-style default look (DESIGN.md section 18): flat saturated colour blocks, big rounded cards, pill
    buttons, heavy type, springy presses. Liquid Glass only on overlays, sheets and the main action.
    ====================================================================================== */
-.btn{min-height:56px;padding:0 26px;border-radius:var(--f-r-pill);font-weight:800;box-shadow:0 4px 0 var(--brass-lo);
+.btn{min-height:56px;padding:0 26px;border-radius:var(--f-r-field);font-weight:800;box-shadow:0 4px 0 var(--brass-lo);
   transition:transform var(--f-release) var(--ease-spring)}
 .btn:active{transform:scale(var(--f-press-scale))}
 .btn.ghost{box-shadow:none;border-width:2px}
 .btn.danger{box-shadow:0 4px 0 var(--card-red)}
 .btn.ghost.danger,.btn.disabled,.btn[aria-disabled="true"]{box-shadow:none}
 .btn.big{min-height:64px;font-size:var(--fs-lg)}
-.pk{min-height:52px;border-radius:var(--f-r-pill);border-width:2px;font-weight:700;transition:transform var(--f-release) var(--ease-spring)}
+.pk{min-height:52px;border-radius:var(--f-r-field);border-width:2px;font-weight:700;transition:transform var(--f-release) var(--ease-spring)}
 .pk:active{transform:scale(var(--f-press-scale))}
 .pk[aria-pressed="true"]{transform:scale(1.04)}
 .mini,.pill,.phase-badge{font-weight:800}
@@ -1242,7 +1242,7 @@ html[data-noblur="1"] .glass::after{display:none}
 .fx-pop-ico .ui-ico{width:56px;height:56px;vertical-align:0;color:var(--candle)}
 .fx-pop-name{font:800 clamp(2.25rem,12vw,3.5rem)/1 var(--font-display);overflow-wrap:anywhere}
 .fx-pop-why{font-size:var(--fs-lg);font-weight:700;color:var(--candle)}
-.fx-pop-role{margin-top:var(--s1);padding:4px 16px;border-radius:var(--f-r-pill);background:var(--candle);color:var(--card-ink);font-weight:800;font-size:var(--fs-md)}
+.fx-pop-role{margin-top:var(--s1);padding:4px 16px;border-radius:var(--f-r-field);background:var(--candle);color:var(--card-ink);font-weight:800;font-size:var(--fs-md)}
 .fx-stamp{position:absolute;top:14px;right:10px;padding:2px 10px;border:3px solid var(--mafia);border-radius:var(--f-r-field);color:var(--mafia);background:rgba(27,20,16,.55);
   font:800 var(--fs-md)/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.06em;transform:rotate(-8deg);animation:fx-slam 229ms var(--ease-out) 171ms both;will-change:transform,opacity}
 @keyframes fx-slam{0%{transform:rotate(-8deg) scale(2.8);opacity:0}60%{transform:rotate(-8deg) scale(.9);opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:1}}
@@ -1302,8 +1302,7 @@ html[data-fx="off"] .fx-scene:not(.fx-out){display:none}
    Rubik titles, big numbers, one full-width pill at the bottom. Tilt/lift is transform only (fx.js, rAF).
    Glass stays on sheets, pop-outs and overlays. Flat fallbacks: html[data-fx="off"], html[data-noblur="1"].
    ====================================================================================== */
-@font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:500 900;font-style:normal;font-display:swap}
-:root{--font-display:"Rubik",system-ui,sans-serif;--font-ui:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+:root{--font-display:"Geist",system-ui,sans-serif;--font-ui:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
   --room:#0B0B0D;--room-night:#07070A;--panel:#1A1A20;--panel-2:#26262E;--rule:#3A3A46;--rule-strong:#8A8A9A;--divider:var(--rule);--divider-strong:var(--rule-strong);--faint:#A9A9B8;
   --smoke:#C9C9D6;--candle:#FFF4E6;--brass:#F2C14E;--brass-hi:#FFD36B;--brass-lo:#B58A22;--on-brass:#2A0508;--red-deep:#A3101D}
 html{background:var(--room)}
@@ -1346,7 +1345,7 @@ html[data-phase="night"] .pane-game .phase-head{background:#17317E}
 
 /* the main action: a big full-width pill, fixed at the bottom. No glass here. */
 .action-dock{background:linear-gradient(to bottom,transparent,var(--room) 42%);padding:var(--s5) 16px var(--s3)}
-.action-dock .btn.big{min-height:72px;border-radius:var(--f-r-pill);font-size:clamp(1.4rem,6vw,1.85rem);font-weight:900;background:var(--brass);color:var(--on-brass);
+.action-dock .btn.big{min-height:72px;border-radius:var(--f-r-field);font-size:clamp(1.4rem,6vw,1.85rem);font-weight:900;background:var(--brass);color:var(--on-brass);
   border:0;box-shadow:0 8px 0 var(--brass-lo),0 18px 24px -10px rgba(0,0,0,.7)}
 .action-dock .btn.big:active{transform:scale(var(--f-press-scale));box-shadow:0 3px 0 var(--brass-lo)}
 .action-dock .btn.big.disabled,.action-dock .btn.big[aria-disabled="true"]{background:var(--panel-2);color:var(--smoke);border:2px dashed var(--rule-strong);box-shadow:none}

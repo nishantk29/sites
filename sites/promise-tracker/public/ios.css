@@ -1,3 +1,4 @@
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/ds/fonts/geist-var.woff2") format("woff2"); }
 /* iOS-native chrome for official and promise pages. Glass is used on the sticky header only. */
 :root {
   color-scheme: light dark;
@@ -21,7 +22,7 @@
   --ios-radius: 18px;
   --ios-pill-h: 56px;
   --ios-pill-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -240,7 +241,7 @@ body.ios {
 .ios-ring figcaption { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
 .ios-ring-num { font-size: 2.25rem; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ios-ink); }
 .ios-ring figcaption span { font-size: 0.6875rem; color: var(--ios-sub); margin-top: 2px; }
-.ios-legend-title { font-size: 0.75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ios-sub); margin: 0 0 6px; }
+.ios-legend-title { font-size: 0.75rem; font-weight: 600; letter-spacing: .04em; color: var(--ios-sub); margin: 0 0 6px; }
 .ios-legend { list-style: none; padding: 0; display: grid; gap: 4px; font-size: 0.8125rem; }
 .ios-legend li { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; }
 .ios-legend b { font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -364,7 +365,7 @@ details.ios-group:not([open]) > *:not(summary) { display: none; }
   font-size: 0.75rem;
   padding: 24px 20px calc(env(safe-area-inset-bottom, 0px) + 32px);
 }
-.ios-footer h2 { font-size: 0.75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ios-sub); margin: 0 0 4px; }
+.ios-footer h2 { font-size: 0.75rem; font-weight: 600; letter-spacing: .04em; color: var(--ios-sub); margin: 0 0 4px; }
 .ios-footer-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
 .ios-footer a { display: block; color: var(--ios-ink); font-size: 0.8125rem; padding: 10px 0; line-height: 1.3; }
 .ios-footer .sig { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--ios-hair); }

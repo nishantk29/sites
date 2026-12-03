@@ -25,7 +25,7 @@
 .tally-row{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s2);color:var(--smoke);font-size:.9375rem}
 .tally-row b{color:var(--candle);font-size:1rem}.legend-phone{display:inline-flex;gap:var(--s1);align-items:center}.legend-phone svg{width:16px;height:16px}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s3);max-height:34dvh;overflow:auto;padding:2px}
-.chip{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 0 0 6px;border-radius:var(--f-r-pill);background:var(--panel-2)}
+.chip{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 0 0 6px;border-radius:var(--f-r-field);background:var(--panel-2)}
 .chip-i{width:32px;height:32px;border-radius:var(--f-r-round);display:grid;place-items:center;border:2px solid var(--brass-lo);background:var(--room);font-weight:700;font-size:.875rem}
 .chip-name{font-size:1.0625rem}.chip-phone svg{width:18px;height:18px;color:var(--smoke);display:block}
 .chip-x{min-width:44px;min-height:44px;background:none;border:0;color:var(--smoke);display:grid;place-items:center;cursor:pointer}.chip-x svg{width:16px;height:16px}
@@ -33,7 +33,7 @@
 .add-input{flex:1;min-width:0;min-height:44px;font-size:1rem;background:transparent;border:0;color:var(--candle);padding:0 var(--s3)}
 .add-input:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--f-r-field)}
 .setup-empty{padding:var(--s4) 0}
-.badge{display:inline-block;padding:2px 10px;border-radius:var(--f-r-pill);background:var(--panel-2);color:var(--brass-hi);font-size:.8125rem;font-weight:600}
+.badge{display:inline-block;padding:2px 10px;border-radius:var(--f-r-field);background:var(--panel-2);color:var(--brass-hi);font-size:.8125rem;font-weight:600}
 .diff{display:inline-flex;gap:3px;vertical-align:middle;margin-left:var(--s1)}.diff i{width:7px;height:7px;border-radius:var(--f-r-round);background:var(--rule-strong);opacity:.5}.diff i.on{background:var(--candle);opacity:1}
 .pi-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:var(--s2) 0}
 .pi{display:inline-flex;align-items:center;gap:2px;color:var(--candle);font-size:.875rem}
@@ -106,7 +106,7 @@
   html.printing-key .setup-card>*:not(.key-sheet):not(.own-deck){display:none!important}
   html.printing-key .own-deck>*{display:none!important}
   html.printing-key .setup-progress{display:none!important}
-  html.printing-key .key-sheet{display:block!important;color:#000;background:#fff;font:12pt/1.35 Rubik,system-ui,sans-serif}
+  html.printing-key .key-sheet{display:block!important;color:#000;background:#fff;font:12pt/1.35 Geist,system-ui,sans-serif}
   html.printing-key{background:#fff}html.printing-key body{background:#fff}
   .key-sheet h1{font-size:16pt;margin:0 0 4mm}.key-sheet h2{font-size:12pt;margin:4mm 0 2mm}.key-sheet table{border-collapse:collapse;width:100%}.key-sheet th,.key-sheet td{border-bottom:1px solid #999;padding:1mm 2mm;text-align:left;font-size:11pt}
 }

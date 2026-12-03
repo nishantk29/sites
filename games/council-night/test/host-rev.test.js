@@ -99,3 +99,8 @@ test('the Host client stamps every dock tap with the view rev and sends a skip c
   assert.match(src, /hostHeldUntil = 0;[^\n]*\n[\s\S]*?const p = S\.view;/, 'a new view re-enables the dock');
   assert.match(src, /HOST_HOLD_MS = 1500/);
 });
+
+test('the phase-wide Skip chip is stamped with rev and held, so a double tap sends one random skip', () => {
+  const src = fs.readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
+  assert.match(src, /case 'skip': if \(!d\.id\) \{ hostSend\(\{ type: 'skip' \}\); return; \}/);
+});

@@ -1,0 +1,86 @@
+// Flat Geist look (2026-12-03): one font, the kit's three button looks, sentence case, no pills, no gradients on
+// content, one board tally line, and the error title at 4.5:1 or better.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const read = (f) => fs.readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
+const WEB_CSS = ['styles.css', 'transit.css', 'redesign.css', 'fx.css', 'motion.css', 'setup.css'];
+const rules = (css, selector) => [...css.matchAll(new RegExp(`(^|[}\\s])${selector.replace(/[.[\]()]/g, '\\$&')}\\{([^}]*)\\}`, 'g'))].map((m) => m[2]);
+
+function lum(hex) {
+  const c = hex.replace('#', '').match(/../g).map((h) => parseInt(h, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+
+test('the five per-game variables are set on :root, with the Gilded Chamber colours', () => {
+  const css = read('styles.css');
+  assert.match(css, /--f-accent:#F07A22; --f-on-accent:#2A0606; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#0B0B0D; --f-ink:#F6F2EA;/);
+});
+
+test('the display font is Geist everywhere; no page names a third face', () => {
+  for (const f of WEB_CSS) {
+    const css = read(f);
+    assert.doesNotMatch(css, /Big Shoulders|Rubik|Limelight|Poiret|Alegreya|Special Elite/, f);
+  }
+});
+
+test('no all-caps text on the web screens (sentence case labels)', () => {
+  for (const f of WEB_CSS) assert.doesNotMatch(read(f), /text-transform:\s*uppercase/, f);
+});
+
+test('no pill radius (999px or the pill token) on any web surface', () => {
+  for (const f of WEB_CSS) {
+    const css = read(f);
+    assert.doesNotMatch(css, /999px|var\(--f-r-pill\)/, f);
+  }
+});
+
+test('buttons come in the kit\'s three looks: filled primary, outlined secondary, red-outlined danger', () => {
+  const css = read('transit.css');
+  const danger = rules(css, '.btn.danger').at(-1);
+  assert.match(danger, /background:transparent/);
+  assert.match(danger, /color:var\(--mafia\)/);
+  assert.match(danger, /border:2px solid var\(--mafia\)/);
+  const base = rules(css, '.btn')[0];
+  assert.match(base, /border-radius:var\(--f-r-field\)/);
+  assert.match(rules(css, '.btn.ghost')[0], /background:transparent/);
+});
+
+test('no gradients on content or buttons (the only gradient left is the select chevron icon)', () => {
+  for (const f of WEB_CSS) {
+    const hits = (read(f).match(/(repeating-)?(linear|radial|conic)-gradient\(/g) || []).length;
+    if (f === 'styles.css') assert.equal(hits, 2, 'only the select chevron (two gradients in one rule) may use a gradient');
+    else assert.equal(hits, 0, f);
+  }
+});
+
+test('the board shows its counts as one line, not three stat boxes', () => {
+  const js = read('js/app.js');
+  assert.doesNotMatch(js, /class="stat"/);
+  assert.match(js, /<ul class="board-foot board-counts"/);
+  assert.equal((js.match(/<li><span class="lbl"/g) || []).length + (js.match(/<li><span class="lbl" title/g) || []).length >= 3, true);
+  assert.doesNotMatch(read('transit.css'), /\.stat\s*\{/);
+});
+
+test('the footer holds only the low-light switch and Credits, no list of games', () => {
+  const js = read('js/app.js');
+  const fn = js.match(/function siteFooter\(\) \{[\s\S]*?\n\}/)?.[0];
+  assert.ok(fn, 'siteFooter not found');
+  assert.doesNotMatch(fn, /<nav|hatethespurs\.com/);
+  assert.match(fn, /<summary>Credits<\/summary>/);
+  assert.match(fn, /dimBtn\(/);
+});
+
+test('the error title is at least 4.5:1 on both the normal and the low-light page', () => {
+  const css = read('redesign.css');
+  const title = rules(css, '.err-title').at(-1);
+  assert.match(title, /color:var\(--brass\)/);
+  const normal = read('styles.css').match(/:root\{\s*--room:(#[0-9A-Fa-f]{6}); [\s\S]*?--brass:(#[0-9A-Fa-f]{6});/);
+  assert.ok(normal, 'base tokens not found');
+  assert.ok(ratio(normal[2], normal[1]) >= 4.5, `brass on room is ${ratio(normal[2], normal[1]).toFixed(2)}:1`);
+  const dim = read('styles.css').match(/html\[data-dim="1"\]\{\s*--room:(#[0-9A-Fa-f]{6});/);
+  assert.ok(dim, 'dim tokens not found');
+  assert.ok(ratio(normal[2], dim[1]) >= 4.5, `brass on dim room is ${ratio(normal[2], dim[1]).toFixed(2)}:1`);
+});

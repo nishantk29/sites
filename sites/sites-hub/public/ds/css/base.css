@@ -10,26 +10,31 @@ body {
 }
 button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
 img, svg { display: block; max-width: 100%; }
-h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: var(--w-medium); font-style: normal; text-wrap: balance; }
+h1, h2 { margin: 0; font-family: var(--font-display); font-weight: var(--w-heavy); font-style: normal; text-wrap: balance; }
+h3, h4 { margin: 0; font-family: var(--font-display); font-weight: var(--w-medium); font-style: normal; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .display { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); }
-.title1 { font-size: var(--fs-title1); line-height: var(--lh-title); letter-spacing: var(--tr-title1); }
-.title2 { font-size: var(--fs-title2); line-height: var(--lh-title); letter-spacing: var(--tr-title2); }
-.title3 { font-size: var(--fs-title3); line-height: 1.25; letter-spacing: var(--tr-title3); }
-.sub { font-size: var(--fs-sub); color: var(--ink-2); }
-.foot { font-size: var(--fs-foot); color: var(--ink-2); line-height: 1.4; }
-.num { font-variant-numeric: tabular-nums; }
-.wrap { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
-.section { padding: var(--s8) 0; }
-.section + .section { border-top: 1px solid var(--hairline); }
+.title1 { font-size: var(--fs-title1); line-height: var(--lh-title1); letter-spacing: var(--tr-title1); }
+.title2 { font-size: var(--fs-title2); line-height: var(--lh-title2); letter-spacing: var(--tr-title2); }
+.title3 { font-size: var(--fs-title3); line-height: var(--lh-title3); letter-spacing: var(--tr-title3); }
+.lead { font-size: var(--fs-lead); line-height: var(--lh-lead); letter-spacing: var(--tr-lead); color: var(--ink-2); }
+.sub { font-size: var(--fs-sub); color: var(--ink-3); }
+.foot { font-size: var(--fs-foot); color: var(--ink-3); line-height: 1.4; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; font-weight: var(--w-medium); }
+/* One container. Left edge is --margin at every breakpoint (20px / 40px). */
+.wrap { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+.grid > * { min-width: 0; }
+.section { padding: var(--s9) 0; }
+.section + .section { border-top: var(--line) solid var(--hairline); }
 .section.alt { background: var(--bg-alt); border-top: 0; }
+@media (max-width: 739px) { .section { padding: var(--s8) 0; } }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: var(--r-control); }
 .skip:focus { left: 8px; }
-/* Motion: one gentle reveal; none when reduced motion is set. */
 .reveal { animation: nk-reveal var(--dur-reveal) var(--ease) both; }
 @keyframes nk-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {

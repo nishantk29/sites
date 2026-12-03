@@ -3,17 +3,20 @@
    Link this file FIRST, before the site's own CSS. Then set the four per-site variables on :root:
    --f-accent, --f-display-font, --f-bg, --f-ink. Everything else here is identical on every site.
    Source of truth: packages/game-kit/family.css. Run `npm run sync-kit` to copy it into each game. Never edit a copy.
+   The UI font is Geist (fonts/geist-var.woff2, SIL OFL). A site may set --f-display-font to its own face.
    ====================================================================================== */
+@font-face{font-family:"Geist";src:url("/fonts/geist-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
 :root{
   /* per-site hooks (override in the site's own CSS) */
   --f-accent:#E0AE52;            /* the one primary action colour */
-  --f-display-font:"Limelight",system-ui,sans-serif;
+  --f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-bg:#0B0B0D;
   --f-ink:#F1E6D2;
   --f-on-accent:#1B1410;
   --f-danger:#F26B66;
   --f-line:rgba(255,255,255,.36);
-  --f-ui-font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ui-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
 
   /* spacing, 4px base */
   --f-s1:4px; --f-s2:8px; --f-s3:12px; --f-s4:16px; --f-s5:24px; --f-s6:32px; --f-s7:48px; --f-s8:72px;
@@ -50,7 +53,7 @@
 
 /* ---- buttons: exactly three looks. One primary per screen. Labels never wrap. ---- */
 .f-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--f-s2);box-sizing:border-box;
-  min-height:var(--f-btn-h-sm);padding:0 var(--f-s5);border:2px solid var(--f-line);border-radius:var(--f-r-pill);
+  min-height:var(--f-btn-h-sm);padding:0 var(--f-s5);border:2px solid var(--f-line);border-radius:var(--f-r-field);
   background:transparent;color:var(--f-ink);font:600 var(--f-fs-md)/1.2 var(--f-ui-font);letter-spacing:0;text-transform:none;
   text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;
   transition:transform var(--f-release) var(--f-ease)}

@@ -1,0 +1,38 @@
+{
+  "games": [
+    {
+      "host": "gamenight",
+      "name": "Game Night",
+      "desc": "Party games for one room, played on everyone’s phone. Pick one from the hub."
+    }
+  ],
+  "helpers": [
+    {
+      "host": "gamenight",
+      "name": "Helper tools",
+      "desc": "Small tools for the games. Brass Wallet keeps track of the money in a game of Brass: Birmingham."
+    }
+  ],
+  "sites": [
+    {
+      "host": "promises",
+      "name": "Policy Receipts",
+      "desc": "Each promise the mayor made, and whether it was kept."
+    },
+    {
+      "host": "trains",
+      "name": "NYC Trains",
+      "desc": "Shows when the next train reaches the stops you save."
+    },
+    {
+      "host": "watch",
+      "name": "Reelmap",
+      "desc": "Search a movie or show and see which countries and services stream it."
+    },
+    {
+      "host": "sites",
+      "name": "All small sites",
+      "desc": "The full directory, with a screenshot of each site."
+    }
+  ]
+}

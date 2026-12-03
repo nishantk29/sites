@@ -1,6 +1,6 @@
 // The Odd Card: host UI. All rules live in engine.js; this file renders state and dispatches actions.
 import * as E from './engine.js';
-import { esc, titleArt, oddIcon, icons } from './art.js';
+import { esc, titleArt, icons } from './art.js';
 import { faqResults } from './faq.js';
 import { holdCard, holdEnd, initHold, ODD_TEXT } from './holdcard.js';
 import * as P from './phones.js';
@@ -8,7 +8,7 @@ import * as Su from './setup.js';
 import { backClosesSheets } from './back-sheet.js';
 import { parseDeepLink } from './deep-link.js';
 import { morePillHtml, morphFrom, morphBack } from './more-pill.js';
-import { allGamesLink, gamesFooter } from './games.js';
+import { allGamesLink, creditsFooter } from './games.js';
 // Back (Android Back, the iOS edge swipe) closes the top sheet first, the same as a tap on its backdrop. The win and
 // round-over screens have no backdrop action, so Back leaves them alone.
 const backNav = backClosesSheets(() => {
@@ -72,23 +72,27 @@ const wordGrid = (g, tap = false) => `<ul class="wgrid" aria-label="16 words">${
 const gridBox = g => (g.round.mode === 'grid' ? `<details class="gridbox" data-grid${T.gridOpen ? ' open' : ''}><summary>Word grid</summary>${wordGrid(g)}</details>` : '');
 
 // ---- screens -----------------------------------------------------------
+// One home action: a kit button with one line saying what it does. The primary is the one filled button on the page.
+const action = (act, label, cap, look = 'secondary') => `<div class="action"><button class="f-btn f-btn--${look}" data-act="${act}">${label}</button><p class="cap">${cap}</p></div>`;
+
 function homeHTML() {
   const g = G();
   const lastRoom = P.lastRoom();
-  const rejoin = lastRoom ? `<button class="tile t-spy" data-act="rejoin"><h2>Rejoin</h2><p>Room ${esc(lastRoom)}</p>${icons.go()}</button>` : '';
-  const resume = g && g.phase !== 'over' ? `<button class="tile t-spy" data-act="resume"><h2>Resume game</h2><p>Round ${g.round.no}, ${g.names.length} players</p>${icons.go()}</button>` : '';
-  return `<main class="wrap home">${allGamesLink(icons.back())}<header>${titleArt()}<h1>The Odd Card</h1><p class="sub">A word game with one player out of the loop.</p></header>
-  <div class="stack">
-    <button class="tile t-gold" data-act="play"><h2>Host a game</h2><p>Own phones, one phone passed around, or both</p>${icons.go()}</button>
-    <button class="tile t-teal" data-act="phones"><h2>Join a game</h2><p>Type a room code or scan the QR</p>${icons.go()}</button>${rejoin}${resume}
-    <button class="rulescard" data-act="faq"><span class="rc-t"><b>Rules &amp; FAQ</b><small>Setup, modes, Phones mode and scoring.</small></span>${oddIcon()}</button>
-    <section class="how"><h2>How to play</h2><ol aria-label="How to play, 4 steps">
-      <li><b>Deal.</b> Each player secretly looks at their card, on one passed phone or on their own.</li>
-      <li><b>Clues.</b> Two laps: one hint word each. Don’t give the word away.</li>
-      <li><b>Vote.</b> On three, point at the Odd Card. The accused Odd Card gets one guess at the word.</li>
-      <li><b>Score.</b> Odd Cards score by hiding, Word Holders by catching. First to the target wins.</li></ol></section>
-    <button class="faqlink" data-act="settings"><span><b>Settings</b> Animations, vibration, screen</span>${icons.go()}</button>
-  </div>${gamesFooter()}</main>`;
+  const rejoin = lastRoom ? action('rejoin', 'Rejoin', `Room ${esc(lastRoom)}`) : '';
+  const resume = g && g.phase !== 'over' ? action('resume', 'Resume game', `Round ${g.round.no}, ${g.names.length} players`) : '';
+  return `<main class="wrap home">${allGamesLink(icons.back())}<header>${titleArt()}<h1>The Odd Card</h1><p class="sub">Everyone knows the secret word except one player. Find them.</p><p class="count">For 4 to 12 players</p></header>
+  <div class="home-grid"><div class="actions">
+    ${action('play', 'Host a game', 'Everyone on their own phone, or one phone passed around', 'primary')}
+    ${action('phones', 'Join a game', 'Type the room code or scan the QR code')}${rejoin}${resume}
+    ${action('faq', 'Rules &amp; FAQ', 'How to set up, and how points work')}
+    ${action('settings', 'Settings', 'Motion and vibration, and whether the screen stays on')}
+  </div>
+  <section class="how"><h2>How to play</h2><ol aria-label="How to play, 4 steps">
+      <li><b>Deal.</b> Each player looks at their card in secret, on one passed phone or their own.</li>
+      <li><b>Clues.</b> Two laps. Each player says one hint word. Don’t say the secret word.</li>
+      <li><b>Vote.</b> On three, everyone points at the Odd Card. The accused player gets one guess at the word.</li>
+      <li><b>Score.</b> Odd Cards score for hiding, and Word Holders for catching them. First to the target wins.</li></ol></section>
+  </div>${creditsFooter()}</main>`;
 }
 
 function dealBody(g) {
@@ -194,7 +198,7 @@ function menuSheet() {
 function settingsSheet() {
   const sw = (act, label, on) => `<button class="mbtn" data-act="${act}" role="switch" aria-checked="${on}">${label}<span class="switch${on ? ' on' : ''}"></span></button>`;
   return `<h2>Settings</h2><div class="menu">${sw('anim', 'Animations', S.anim)}${sw('haptics', 'Vibration', S.haptics)}${sw('wake', 'Keep screen on', S.wake)}</div>
-    <p class="note">Animations also follow your phone’s reduced-motion setting. Vibration and Keep Screen On only work where your browser supports them.</p>
+    <p class="note">Animations follow your phone’s reduced motion setting too. Vibration and keeping the screen on only work in some browsers.</p>
     <button class="mbtn" style="margin-top:14px;justify-content:center" data-act="close">Close</button>`;
 }
 

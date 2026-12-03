@@ -70,7 +70,7 @@ export function makeTable(ctx) {
     const can = v.me && !v.me.muted && !screen;
     const claims = !v.house.noClaims;
     return `<section class="pane-sec chat" aria-label="Table chat"><h2 class="block-title">Table chat</h2>
-      <p class="muted">Everyone at the table sees this. There is no private channel: secrets stay secret.${claims ? ' Post a claim to put it on the record.' : ' No-claims mode: make claims out loud.'}</p>
+      <p class="muted">Everyone at the table sees this. There is no private channel, so secrets stay secret.${claims ? ' Post a claim to put it on the record.' : ' No-claims mode: make claims out loud.'}</p>
       <ol class="msgs" data-scroll="chat">${msgs.map((m) => entry(v, m, isHost(v))).join('') || '<li class="muted">No messages yet.</li>'}</ol>
       ${can ? `<form class="chat-form" data-f="chat"><label class="sr-only" for="chat-in">Message</label><input id="chat-in" data-i="chat" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="${claims ? 'Say something, or post a claim' : 'Say something'}" value="${esc(S.ui.draft.chat || '')}">
         <button type="button" class="btn" data-a="chat">Send</button>${claims ? '<button type="button" class="btn ghost" data-a="claim" title="Put it in the claims log">Claim</button>' : ''}</form>`
@@ -100,7 +100,7 @@ export function makeTable(ctx) {
           <span class="seg mini">${[6, 20].map((s) => `<button type="button" data-a="dSides" data-v="${s}" aria-pressed="${d.sides === s}">d${s}</button>`).join('')}</span></div>
           <button type="button" class="btn" data-a="dice">Roll ${d.count}d${d.sides}</button></div>
         <button type="button" class="tool-btn" data-a="pickPlayer">${ui('pick')}<span>Random player</span></button>
-        <div class="tool-btn as-box">${ui('eye-off')}<span>Private (only you see)</span><div class="btn-row"><button class="btn ghost" data-a="privCoin">Coin</button><button class="btn ghost" data-a="privDice">${d.count}d${d.sides}</button></div>${priv ? `<p class="priv-out" role="status">${esc(priv)}</p>` : ''}</div>
+        <div class="tool-btn as-box">${ui('eye-off')}<span>Private, only you see it</span><div class="btn-row"><button class="btn ghost" data-a="privCoin">Coin</button><button class="btn ghost" data-a="privDice">${d.count}d${d.sides}</button></div>${priv ? `<p class="priv-out" role="status">${esc(priv)}</p>` : ''}</div>
       </div>
       ${host ? `<h3 class="sub">Timers</h3>
         ${t ? `<div class="timer-big ${left(t) <= 0 ? 'is-out' : ''}"><span>${esc(t.label)}</span><b data-ends="${t.endsAt || ''}" data-left="${t.left ?? ''}">${mmss(left(t))}</b><button class="btn ghost" data-a="timerStop">Stop</button></div>` : ''}

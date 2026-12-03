@@ -32,8 +32,14 @@
     return n >= g.min && (g.max == null || n <= g.max);
   }
 
+  // Only games (kind 'game') are ever filtered or picked; helper tools (kind 'helper') sit on their own shelf.
+  const isGame = (g) => g.kind === 'game';
+  const gamesOf = (list) => list.filter(isGame);
+  const helpersOf = (list) => list.filter((g) => g.kind === 'helper');
+
   // All filters must pass. The search matches the name or an alternate name, case-insensitively.
   function matches(g, s) {
+    if (!isGame(g)) return false;
     if (s.sit && s.sit !== 'all' && !g.situations.includes(s.sit)) return false;
     if (s.style && s.style !== 'all' && !g.styles.includes(s.style)) return false;
     if (!fitsPlayers(g, s.n)) return false;
@@ -44,7 +50,10 @@
 
   const filterGames = (games, s) => games.filter((g) => matches(g, s));
 
-  const pick = (list, random = Math.random) => (list.length ? list[Math.floor(random() * list.length)] : null);
+  const pick = (list, random = Math.random) => {
+    const games = gamesOf(list);
+    return games.length ? games[Math.floor(random() * games.length)] : null;
+  };
 
   // The live count line. Reads as a sentence: "6 games fit 5 people", "2 games for dinner with one phone".
   function describe(shown, s) {
@@ -60,17 +69,18 @@
     return out;
   }
 
-  // One shelf box. Every box has the same markup and the same CSS size; colour arrives as two custom properties.
-  // The game's about line is the link's title, so the pitch is one hover away on a desktop.
+  // One shelf box, for games and helper tools alike. Every box has the same markup and the same CSS size; colour
+  // arrives as two custom properties. The about line is the link's title. A helper's kicker line says what it is for.
   function box(g) {
+    const kicker = g.kicker ? `<span class="kicker">${esc(g.kicker)}</span>` : '';
     return `<li class="item"><a class="box" href="${esc(g.href)}" data-id="${esc(g.id)}" title="${esc(g.about)}" style="--c:${esc(g.color)};--t:${esc(g.ink)}">` +
       `<svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${g.mark}</svg>` +
       `<span class="name">${esc(g.name)}</span>` +
       `<span class="tag-line">${esc(g.tag)}</span>` +
-      `<span class="meta"><span>${esc(g.players)}</span><span>${esc(g.situations.map((s) => LABEL[s]).join(', '))}</span></span>` +
+      `<span class="meta">${kicker}<span>${esc(g.players)}</span><span>${esc(g.situations.map((s) => LABEL[s]).join(', '))}</span></span>` +
       '</a></li>';
   }
 
-  const api = { SITUATIONS, COUNTS, STYLES, ANY, LABEL, fitsPlayers, matches, filterGames, pick, describe, box, esc };
+  const api = { SITUATIONS, COUNTS, STYLES, ANY, LABEL, isGame, gamesOf, helpersOf, fitsPlayers, matches, filterGames, pick, describe, box, esc };
   if (typeof window !== 'undefined') window.gnShelf = api;
 })();

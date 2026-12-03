@@ -8,14 +8,14 @@ const b64 = (s) => Buffer.from(s).toString('base64');
 const FILES = {
   '/index.html': { t: 'text/html; charset=utf-8', b: b64('<!doctype html>'), e: '"aaa111"' },
   '/sw.js': { t: 'application/javascript; charset=utf-8', b: b64('// sw'), e: '"bbb222"' },
-  '/fonts/rubik-var.woff2': { t: 'font/woff2', b: b64('font'), e: '"ccc333"' },
+  '/fonts/geist-var.woff2': { t: 'font/woff2', b: b64('font'), e: '"ccc333"' },
   '/icons/icon-512.png': { t: 'image/png', b: b64('png'), e: '"ddd444"' },
   '/styles.css': { t: 'text/css; charset=utf-8', b: b64('a{}'), e: '"eee555"' },
 };
 const get = (p, h = {}) => serveAsset(new Request('https://x.test' + p, { headers: h }), FILES);
 
 test('security headers on HTML, assets and 404s', async () => {
-  for (const p of ['/', '/styles.css', '/fonts/rubik-var.woff2', '/nope']) {
+  for (const p of ['/', '/styles.css', '/fonts/geist-var.woff2', '/nope']) {
     const r = await get(p);
     assert.equal(r.headers.get('strict-transport-security'), 'max-age=31536000', p);
     assert.equal(r.headers.get('x-content-type-options'), 'nosniff', p);
@@ -28,7 +28,7 @@ test('security headers on HTML, assets and 404s', async () => {
 test('cache lifetimes: no-cache on HTML and /sw.js; fonts a year immutable; icons a year; the rest an hour', async () => {
   assert.equal(cacheControl('/index.html'), 'no-cache');
   assert.equal(cacheControl('/sw.js'), 'no-cache');
-  assert.equal(cacheControl('/fonts/rubik-var.woff2'), 'public, max-age=31536000, immutable');
+  assert.equal(cacheControl('/fonts/geist-var.woff2'), 'public, max-age=31536000, immutable');
   assert.equal(cacheControl('/icons/icon-512.png'), 'public, max-age=31536000');
   assert.equal(cacheControl('/js/app.js'), 'public, max-age=3600');
   assert.equal((await get('/')).headers.get('cache-control'), 'no-cache');

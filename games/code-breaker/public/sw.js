@@ -2,14 +2,16 @@
 // - Static files: cache-first from a versioned cache.
 // - Navigations: network-first, falling back to the cached app shell, so the game works offline.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '1cb4746bc8';
+const VERSION = '38209441e7';
 const PREFIX = 'code-breaker-';
 const CACHE = PREFIX + VERSION;
 
 const SHELL = '/';
 const PRECACHE = [
   '/family.css',
+  '/fonts/LICENSE-geist.txt',
   '/fonts/LICENSE-rubik.txt',
+  '/fonts/geist-var.woff2',
   '/fonts/mafia-deco-400-core.woff2',
   '/fonts/mafia-deco-400-ext.woff2',
   '/fonts/rubik-var.woff2',

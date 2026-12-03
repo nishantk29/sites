@@ -1,77 +1,98 @@
-/* nk design system: tokens. One accent, quiet neutrals, light and dark.
-   Type renders as SF Pro on Apple devices and Inter elsewhere. */
+/* nk design system v3.0.0: tokens. Warm paper, ink outlines, flat shapes, one accent per site.
+   The look matches the Game Night hub: Geist everywhere, 3px ink outlines, 4px corners, hard offset shadows.
+   Light and dark both keep the paper feel. One container (1200px, 20/40 margin) is shared by every section. */
 @font-face {
-  font-family: "Inter";
+  font-family: "Geist";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  src: url("../fonts/geist-var.woff2") format("woff2");
 }
 :root {
   color-scheme: light dark;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
 
-  /* Type scale (rem; 1rem = 16px). Headings use weight 500; body 400. */
-  --fs-display: clamp(3rem, 1.6rem + 5.6vw, 5rem);    /* 48 -> 80 */
-  --fs-title1: clamp(2.125rem, 1.6rem + 2.2vw, 3rem); /* 34 -> 48 */
-  --fs-title2: clamp(1.625rem, 1.35rem + 1.1vw, 2rem); /* 26 -> 32 */
-  --fs-title3: 1.3125rem;  /* 21 */
+  /* Type scale. Regular for text, medium for labels, heavy for headings. Numbers are tabular. */
+  --fs-display: clamp(2.75rem, 1.4rem + 5.4vw, 5.25rem); /* 44 -> 84 */
+  --fs-title1: clamp(2.125rem, 1.35rem + 3.1vw, 3.5rem);  /* 34 -> 56 */
+  --fs-title2: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem); /* 26 -> 36 */
+  --fs-title3: clamp(1.3125rem, 1.2rem + 0.45vw, 1.5rem); /* 21 -> 24 */
+  --fs-lead: clamp(1.1875rem, 1.12rem + 0.3vw, 1.3125rem); /* 19 -> 21 */
   --fs-body: 1.0625rem;    /* 17 */
-  --fs-callout: 1rem;      /* 16: buttons and inputs, 1px under body (rule 6), never under 16 */
+  --fs-callout: 1rem;      /* 16: buttons and inputs, 1px under body */
   --fs-sub: 0.9375rem;     /* 15 */
-  --fs-foot: 0.8125rem;    /* 13: floor */
-  --fs-score: clamp(4.5rem, 3rem + 6vw, 7.5rem);
-  --lh-display: 1.05;
-  --lh-title: 1.12;
-  --lh-body: 1.47;
-  --tr-display: -0.025em;  /* tighter as type grows (rule 7) */
-  --tr-title1: -0.02em;
-  --tr-title2: -0.012em;
-  --tr-title3: -0.006em;
+  --fs-foot: 0.8125rem;    /* 13: credits and legal only, never body */
+  --fs-score: clamp(4rem, 2.8rem + 5vw, 6rem); /* 64 -> 96 */
+  --lh-display: 1.0;
+  --lh-title1: 1.04;
+  --lh-title2: 1.1;
+  --lh-title3: 1.2;
+  --lh-lead: 1.45;
+  --lh-body: 1.5;
+  --lh-title: 1.1; /* alias used by existing type classes */
+  --tr-display: -0.04em;
+  --tr-title1: -0.035em;
+  --tr-title2: -0.025em;
+  --tr-title3: -0.014em;
+  --tr-lead: -0.008em;
   --tr-body: -0.003em;
   --w-regular: 400;
   --w-medium: 500;
-  --w-strong: 600; /* numbers and the one primary label only */
+  --w-strong: 500;
+  --w-heavy: 700; /* headings and big labels, as on the hub */
 
-  /* Neutrals (light) */
-  --bg: #ffffff;
-  --bg-alt: #f5f5f7;
-  --surface: #ffffff;
-  --ink: #1d1d1f;
-  --ink-2: #6e6e73;   /* 5.1:1 on white */
-  --ink-3: #8e8e93;   /* non-text only */
-  --hairline: #d2d2d7;
-  --fill: #e8e8ed;
-  /* The one accent */
+  /* Neutrals (light, warm paper). ink-2 is lead / secondary; ink-3 is muted meta (7.7:1 on paper). */
+  --bg: #f4efe6;
+  --bg-alt: #eae3d4;
+  --surface: #fbf8f2;
+  --ink: #1b1a17;
+  --ink-2: #3a372f;
+  --ink-3: #4d4a42;
+  --hairline: #1b1a17;  /* outlines: boxes, buttons, fields. Ink, not grey. */
+  --rule: #cdc4b1;      /* soft dividers between list rows only */
+  --fill: #e4dccb;
+  /* The one accent. Each site overrides it in its own site.css. */
   --accent: #c8102e;
-  --accent-ink: #ffffff;
-  --link: #b0102a;    /* 6.4:1 on white */
-  /* Status (charts, glyphs, short labels only) */
-  --st-done: #1a7f37;
-  --st-working: #5fae6e;
-  --st-stuck: #b7791f;
-  --st-broken: #c8102e;
-  --st-none: #c7c7cc;
-  --st-done-text: #1a7f37;
-  --st-working-text: #2f7a3e;
-  --st-stuck-text: #8a5a12;
-  --st-broken-text: #b0102a;
-  --st-none-text: #6e6e73;
-  /* Glass (floating nav only) */
-  --glass: rgb(255 255 255 / 0.86);
-  --glass-line: rgb(0 0 0 / 0.08);
-  --blur: 20px;
+  --accent-ink: #f4efe6;
+  --accent-tint: #f6dede; /* diagrams only, not large fills */
+  --link: #a80d27;
+  /* Status: fills may be used in charts; *-text is for labels (4.5:1 on bg and bg-alt). */
+  --st-done: #1d7a3a;
+  --st-working: #2f6fcf;
+  --st-stuck: #b25e00;
+  --st-broken: #7a0f1f;
+  --st-none: #a39c8c; /* fill only, never text */
+  --st-done-text: #1d7a3a;
+  --st-working-text: #1857a8;
+  --st-stuck-text: #8a4a00;
+  --st-broken-text: #7a0f1f;
+  --st-none-text: #4d4a42;
+  /* Chrome. The nav is solid paper now; glass is kept only as a name for older pages. */
+  --glass: rgb(244 239 230 / 1);
+  --glass-line: rgb(27 26 23 / 1);
+  --blur: 0px;
 
-  /* Space (4/8 base) */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 120px;
-  --gutter: clamp(20px, 4vw, 48px);
-  --maxw: 1120px;
+  /* Outline and shadow: the hub's look. Boxes get a 3px ink outline and a hard offset shadow. */
+  --line: 3px;
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-lift: 6px 6px 0 var(--ink);
+  --shadow-press: 2px 2px 0 var(--ink);
+
+  /* Space (4/8 base). v2 adds 64, 96, 128 and drops 72 and 120. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  /* One grid: every section uses the same wrap. */
+  --maxw: 1200px;
+  --margin: 20px;
+  --cols: 4;
+  --gutter: 16px;
   --measure: 38em;
-  /* Radii: one per object type */
-  --r-control: 10px;   /* inputs, segmented controls */
-  --r-media: 18px;     /* photos, screenshots, charts panel */
-  --r-button: 980px;   /* buttons */
+  /* Radii: square-ish, as on the hub. Pills are gone. */
+  --r-control: 4px;
+  --r-media: 4px;
+  --r-panel: 6px;
+  --r-button: 4px;
   /* Motion */
   --ease: cubic-bezier(.2, .8, .2, 1);
   --ease-exit: cubic-bezier(.3, 0, .8, .15);
@@ -79,21 +100,26 @@
   --dur-ui: 240ms;
   --dur-reveal: 400ms;
 }
+@media (min-width: 740px) {
+  :root { --margin: 40px; --cols: 12; --gutter: 24px; }
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #000000; --bg-alt: #161617; --surface: #1c1c1e;
-    --ink: #f5f5f7; --ink-2: #a1a1a6; --ink-3: #6e6e73; --hairline: #38383a; --fill: #2c2c2e;
-    --accent: #ff453a; --accent-ink: #000000; --link: #ff6961;
-    --st-done: #30d158; --st-working: #1f8a3a; --st-stuck: #ffb340; --st-broken: #ff453a; --st-none: #48484a;
-    --st-done-text: #30d158; --st-working-text: #7bd88f; --st-stuck-text: #ffb340; --st-broken-text: #ff6961; --st-none-text: #a1a1a6;
-    --glass: rgb(22 22 23 / 0.86); --glass-line: rgb(255 255 255 / 0.1);
+    --bg: #1b1a17; --bg-alt: #24221d; --surface: #2a2720;
+    --ink: #f4efe6; --ink-2: #ddd6c6; --ink-3: #bdb5a1; --hairline: #f4efe6; --rule: #4a463d; --fill: #3a372f;
+    --accent: #ff574b; --accent-ink: #1b1a17; --accent-tint: #3a1410; --link: #ff8a80;
+    --st-done: #30d158; --st-working: #409cff; --st-stuck: #ffb340; --st-broken: #ff453a; --st-none: #6b665a;
+    --st-done-text: #30d158; --st-working-text: #7ab8ff; --st-stuck-text: #ffb340; --st-broken-text: #ff8a80; --st-none-text: #bdb5a1;
+    --glass: rgb(27 26 23 / 1); --glass-line: rgb(244 239 230 / 1);
+    --shadow: 4px 4px 0 #000;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #000000; --bg-alt: #161617; --surface: #1c1c1e;
-  --ink: #f5f5f7; --ink-2: #a1a1a6; --ink-3: #6e6e73; --hairline: #38383a; --fill: #2c2c2e;
-  --accent: #ff453a; --accent-ink: #000000; --link: #ff6961;
-  --st-done: #30d158; --st-working: #1f8a3a; --st-stuck: #ffb340; --st-broken: #ff453a; --st-none: #48484a;
-  --st-done-text: #30d158; --st-working-text: #7bd88f; --st-stuck-text: #ffb340; --st-broken-text: #ff6961; --st-none-text: #a1a1a6;
-  --glass: rgb(22 22 23 / 0.86); --glass-line: rgb(255 255 255 / 0.1);
+  --bg: #1b1a17; --bg-alt: #24221d; --surface: #2a2720;
+  --ink: #f4efe6; --ink-2: #ddd6c6; --ink-3: #bdb5a1; --hairline: #f4efe6; --rule: #4a463d; --fill: #3a372f;
+  --accent: #ff574b; --accent-ink: #1b1a17; --accent-tint: #3a1410; --link: #ff8a80;
+  --st-done: #30d158; --st-working: #409cff; --st-stuck: #ffb340; --st-broken: #ff453a; --st-none: #6b665a;
+  --st-done-text: #30d158; --st-working-text: #7ab8ff; --st-stuck-text: #ffb340; --st-broken-text: #ff8a80; --st-none-text: #bdb5a1;
+  --glass: rgb(27 26 23 / 1); --glass-line: rgb(244 239 230 / 1);
+  --shadow: 4px 4px 0 #000;
 }

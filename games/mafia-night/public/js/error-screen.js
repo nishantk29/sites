@@ -8,7 +8,7 @@ export const errorButtons = () => `<div class="err-actions"><a class="btn big" h
 // `icon` is optional pre-rendered markup (the app passes its own icon; the static page has none).
 export const errorBody = ({ title, line, icon = '' }) => `<main class="wrap fatal ended err-page"><div class="empty">${icon}<h1 class="err-title">${esc(title)}</h1><p class="muted">${esc(line)}</p>${errorButtons()}</div></main>`;
 
-export const CRASH = { title: 'Something broke', line: 'The night took an unexpected turn. Head back and try again.' };
+export const CRASH = { title: 'Something broke', line: 'The app hit a problem and stopped. Head back and try again.' };
 // Last resort when the app itself can't draw: fixed words only, never the error's own message or stack.
 export const crashHtml = () => errorBody(CRASH);
 export const FATAL = {

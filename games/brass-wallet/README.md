@@ -7,7 +7,7 @@ A phone wallet for the board game Brass: Birmingham. It replaces the paper money
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable%20Objects-SQLite-f38020?style=flat)
 ![PWA](https://img.shields.io/badge/PWA-offline-5a0fc8?style=flat)
-![Tests](https://img.shields.io/badge/tests-54%20passing-2ea44f?style=flat)
+![Tests](https://img.shields.io/badge/tests-73%20passing-2ea44f?style=flat)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-f7df1e?style=flat&logo=javascript&logoColor=black)
 
 <p align="center">
@@ -28,7 +28,7 @@ A phone wallet for the board game Brass: Birmingham. It replaces the paper money
 - JavaScript (ES modules), vanilla HTML and CSS, no framework and no client build step.
 - Cloudflare Worker with SQLite-backed Durable Objects and the WebSocket Hibernation API. Workers Static Assets serves the client.
 - PWA: web app manifest and a service worker (cache-first static files, network-first pages, `/api` and `/ws` never cached).
-- Self-hosted, subset fonts (Bitter and Rubik). Built-in QR encoder.
+- Self-hosted Geist, the one font for the whole page (from the shared game kit). Built-in QR encoder.
 - Tooling: Wrangler 4, Node's built-in test runner, Playwright with Chromium for the browser e2e.
 
 ## Run locally
@@ -40,7 +40,7 @@ npm run dev        # wrangler dev on http://localhost:8787
 
 ## Tests
 ```sh
-npm test           # 54 tests across 9 files
+npm test           # 73 tests across 11 files
 ```
 `npm test` runs `node --test` over `test/*.test.js`. It covers the rules and reducer, simulated 2, 3 and 4 player games, shared game invariants, duplicate messages, reconnect, safe areas, font subsets, required files and a copy lint.
 
@@ -80,4 +80,4 @@ The mapping from income spaces to income levels (`INCOME_TRACK` in `public/js/ru
 
 ## Credits
 - Brass: Birmingham is published by Roxley. This is an unofficial companion app. It uses no Roxley art and copies no rules text. Numbers come from the Roxley rulebook v2018.11.
-- Fonts: [Bitter](https://github.com/solmatas/BitterPro) and [Rubik](https://github.com/googlefonts/rubik), under the SIL Open Font License 1.1 (see `public/fonts/`).
+- Font: Geist by Vercel, under the SIL Open Font License 1.1 (see `public/fonts/LICENSE-geist.txt`).

@@ -42,7 +42,7 @@ function scriptLines(g) {
 }
 
 const narration = (g) => `<ol class="script">
-  <li class="say">Night falls. Everyone, close your eyes and keep them closed.</li>
+  <li class="say">Everyone, close your eyes and keep them closed.</li>
   ${scriptLines(g).map((l) => `<li class="${l.note ? 'note' : 'say'}">${l.note ? '<span class="tag">Quietly</span> ' : ''}${say(l.text)}${l.cards ? ` <span class="cards">${esc(l.cards)}</span>` : ''}</li>`).join('')}
   <li class="say">Everyone, open your eyes. It is morning. Tell the table who did not wake up.</li>
 </ol>`;
@@ -67,7 +67,7 @@ export function guidePage(n) {
     <h3>Card key</h3>${keyTable(g)}
     <h3>Setting up</h3>${setup(g)}
     <h3>Eyes-closed script, night 1</h3>${narration(g)}
-    <p class="fine">Later nights use the same order. Keep calling roles whose player has died, so nobody can tell who is gone. The Mafia win when they match everyone else; the town wins when every Mafia member and every other killer is out.</p>
+    <p class="fine">Later nights use the same order. Keep calling roles whose player has died, so nobody can tell who is gone. The Mafia win once they match or outnumber everyone else. Town wins once every Mafia member and every other killer is out.</p>
   </section>`;
 }
 
@@ -141,7 +141,7 @@ export function simplePage() {
       <div><h3>Setting up</h3>${simpleSetup()}</div>
       <div><h3>Each night</h3>${simpleNight()}</div>
     </div>
-    <p class="fine">Later nights use the same order. Keep calling roles whose player has died, so nobody can tell who is gone. The Mafia win when they match the rest; the town wins when every Mafia member is out.</p>
+    <p class="fine">Later nights use the same order. Keep calling roles whose player has died, so nobody can tell who is gone. The Mafia win once they match or outnumber the rest. Town wins once every Mafia member is out.</p>
   </section>`;
 }
 
