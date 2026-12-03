@@ -1,16 +1,23 @@
-/* Front page layout. Uses design-system tokens only. */
+/* Front page: flat coloured boxes, as on the Game Night hub. Uses design-system tokens and per-box colours only. */
 .skip{position:absolute;left:-9999px}.skip:focus{left:var(--s4);top:var(--s4);z-index:10;background:var(--bg);padding:var(--s2) var(--s3)}
 .hero{padding:var(--s8) 0 var(--s6)}
 .hero .lead{font-size:var(--fs-title3);line-height:1.38;color:var(--ink-2);max-width:34rem;letter-spacing:var(--tr-title3);margin-top:var(--s4)}
-.cards{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;gap:var(--s5)}
-.card{display:grid;gap:4px;padding:var(--s5);border:var(--line) solid var(--hairline);border-radius:var(--r-panel);background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;min-height:44px;transition:transform var(--dur-press) var(--ease),box-shadow var(--dur-press) var(--ease)}
-.card:hover{text-decoration:none}
-@media (hover:hover){ .card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lift)} }
-.card:active{transform:translate(2px,2px);box-shadow:var(--shadow-press)}
-.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.card__name{font-size:var(--fs-title3);font-weight:var(--w-heavy);letter-spacing:var(--tr-title3)}
-.card__desc{color:var(--ink-2)}
-.card__host{color:var(--ink-3);font-size:var(--fs-foot)}
-.section + .section{padding-top:0}
-@media (min-width:740px){ .cards{grid-template-columns:1fr 1fr} }
-@media (prefers-reduced-motion:reduce){ .card{transition:none;transform:none} }
+.home{padding:var(--s6) 0 var(--s7)}
+.home .title2{margin-bottom:var(--s5)}
+.boxes{list-style:none;margin:0;padding:0;display:grid;gap:var(--s5)}
+.box{display:grid;align-content:start;gap:var(--s3);min-height:200px;padding:var(--s5);background:var(--c);color:var(--t);border:var(--line) solid var(--ink);border-radius:var(--r-panel);box-shadow:var(--shadow);text-decoration:none;transition:transform var(--dur-press) var(--ease),box-shadow var(--dur-press) var(--ease)}
+.box:hover{text-decoration:none}
+.box:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media (hover:hover){ .box:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lift)} }
+.box:active{transform:translate(2px,2px);box-shadow:var(--shadow-press)}
+.mark{width:48px;height:48px;fill:currentColor}
+.mark .cut{fill:var(--c)}
+.box__name{font-size:var(--fs-title2);font-weight:var(--w-heavy);letter-spacing:var(--tr-title2);line-height:1.05}
+.box__desc{font-size:var(--fs-body);line-height:1.4}
+.box__host{font-size:var(--fs-foot);margin-top:auto}
+@media (min-width:740px){
+  .boxes{grid-template-columns:1fr 1fr}
+  .boxes--three{grid-template-columns:1fr 1fr 1fr}
+}
+@media (min-width:740px) and (max-width:979px){ .boxes--three{grid-template-columns:1fr 1fr} }
+@media (prefers-reduced-motion:reduce){ .box{transition:none;transform:none} }
