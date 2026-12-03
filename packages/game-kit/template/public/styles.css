@@ -1,7 +1,7 @@
 @font-face{
-  font-family:Rubik;
-  src:url("/fonts/rubik-var.woff2") format("woff2");
-  font-weight:300 900;
+  font-family:Geist;
+  src:url("/fonts/geist-var.woff2") format("woff2");
+  font-weight:100 900;
   font-style:normal;
   font-display:swap;
 }
@@ -10,7 +10,7 @@
 :root{
   --f-accent:__ACCENT__;
   --f-on-accent:#0B0B0D;
-  --f-display-font:"Rubik",system-ui,sans-serif;
+  --f-display-font:"Geist",system-ui,sans-serif;
   --f-bg:#F5F1EA;
   --f-ink:#16130F;
   --f-line:rgba(22,19,15,.28);

@@ -18,9 +18,9 @@ test('follows the system colour scheme with no toggle', () => {
   assert.doesNotMatch(all, /dark mode|theme toggle|data-theme/i);
 });
 
-test('uses the family kit and ships Rubik', () => {
+test('uses the family kit and ships Geist', () => {
   assert.match(read('public/index.html'), /href="\/family\.css"/);
-  assert.ok(existsSync('public/fonts/rubik-var.woff2'));
+  assert.ok(existsSync('public/fonts/geist-var.woff2'));
 });
 
 test('works offline: manifest and service worker exist', () => {
