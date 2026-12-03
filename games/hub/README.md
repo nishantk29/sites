@@ -20,6 +20,16 @@ Game Night is the home page for a set of party and board-game companion apps tha
 - Custom 404 and error pages. The old `games.hatethespurs.com` host 301-redirects to the canonical domain.
 - Games can be hidden behind a `visible` flag in `public/games.js`. Black Aces is listed there but hidden; it now lives on as a mode of Mafia Night.
 
+## Unlocking the new games
+
+Last Letter, Two Truths and Table Questions are listed in `public/games.js` with `visible: false`, because their domains (`lastletter`, `truths` and `table` `.hatethespurs.com`) do not resolve until each game is deployed. To show one on the shelf after its deploy:
+
+1. Set that game's `visible` to `true` in `public/games.js`.
+2. Run `node scripts/prerender-games.mjs` to refresh the card markup in `public/index.html`.
+3. Update the description meta tag in `public/index.html` so it names every visible game (`test/prerender.test.js` checks this).
+4. Update the `VERSION` in `public/sw.js` to the hash that `scripts/sw-version.mjs` computes (`computeVersion()`).
+5. Run `npm test`. Two tests will fail until they are updated on purpose: `test/brass-card.test.js` pins the exact visible list, and `test/motion-budget.test.js` caps the shelf stagger. Five games already use the whole 400ms budget (4 steps of 25ms plus 300ms), so a sixth card needs the per-card stagger in `public/styles.css` (`transition-delay:calc(var(--i,0)*25ms)`) made shorter first. Decide that before unlocking.
+
 ## Stack
 
 - **Language:** JavaScript (ES modules on the server, plain scripts in the browser). No TypeScript, no build step.
