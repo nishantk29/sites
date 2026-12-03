@@ -25,7 +25,7 @@ test('pressed filter buttons show the primary look and unpressed ones the second
   assert.match(rulesFor(css, /^\.f-btn\[aria-pressed="true"\]$/)[0].body, /background:var\(--f-accent\)/);
   assert.match(rd('public/index.html'), /<button class="f-btn f-btn--secondary" type="button" aria-pressed="false" data-value="living-room">Living room<\/button>/);
 });
-test('install banner buttons map to the family looks: ink primary + outlined secondary, Rubik, never wrapping', () => {
+test('install banner buttons map to the family looks: ink primary + outlined secondary, Geist, never wrapping', () => {
   const go = rulesFor(css, /^\.pwa-bar button\.pwa-go$/)[0].body, x = rulesFor(css, /^\.pwa-bar button\.pwa-x$/)[0].body;
   assert.match(go, /background:var\(--f-accent\)/);
   assert.match(x, /background:transparent/);

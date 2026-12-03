@@ -1,6 +1,6 @@
 # Game Night hub: design
 
-The hub is the family's front door: a **flat game shelf** on warm paper. Each game is a coloured box with a 3px ink outline and a hard offset shadow, in one uniform grid. A left rail holds the headline, search and filters ("Pick one for us" and "Filter"). Rubik for everything. The games keep their own accent colour; the hub's own action colour is ink.
+The hub is the family's front door: a **flat game shelf** on warm paper. Each game is a coloured box with a 3px ink outline and a hard offset shadow, in one uniform grid. A left rail holds the headline, search and filters ("Pick one for us" and "Filter"). Geist for everything. The games keep their own accent colour; the hub's own action colour is ink.
 
 ## Hub has no game rules
 
@@ -14,7 +14,7 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 | --- | --- |
 | `--f-accent` | `#1B1A17` (ink: the primary button, a pressed filter, the install banner's primary) |
 | `--f-on-accent` | `#F4EFE6` |
-| `--f-display-font` | `"Rubik"` |
+| `--f-display-font` | `"Geist"` |
 | `--f-bg` | `#F4EFE6` (warm paper) |
 | `--f-ink` | `#1B1A17` |
 
@@ -22,9 +22,9 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 
 ## Fonts
 
-- **Rubik only.** The `@font-face` declares 300 to 900, the real range of `rubik-var.woff2`. Nothing else is named in a font stack.
+- **Geist only.** The `@font-face` (in the kit's `family.css`) declares 100 to 900, the real range of `geist-var.woff2`. Nothing else is named in a font stack.
 - Every control inherits the page font (`button,input,select,textarea,summary{font-family:inherit}`), and `html` turns font synthesis off.
-- The test suite checks that every character the UI can print has a glyph in Rubik, so no arrow or tick falls back per glyph.
+- The test suite checks that every character the UI can print has a glyph in Geist, so no arrow or tick falls back per glyph.
 
 ## Buttons
 
@@ -34,7 +34,7 @@ Exactly the family's three looks: the filled primary, the outlined secondary and
 - **Filter** opens the panel (secondary, `aria-expanded`).
 - Filter choices are secondary buttons with `aria-pressed`. A pressed choice takes the primary look, so the panel shows which filters are on without a new style.
 - **Clear filters** (secondary) sits in the empty state.
-- Labels are sentence case, Rubik, `white-space:nowrap`.
+- Labels are sentence case, Geist, `white-space:nowrap`.
 - The install banner (`pwa-install.js`, a shared script we do not edit) is restyled in `styles.css`: a paper card with the ink outline and hard shadow, ink primary, outlined secondary.
 
 ## The shelf
@@ -68,11 +68,11 @@ The Gilded Chamber has no special look any more: it is a box like every game, in
 
 ## Footer
 
-`public/footer.js` (`window.gnFooter`) builds a family `.f-footer` under the shelf: one row of visible game links by name, each with a descriptive `title`, and a small Credits expander for the Rubik licence. It is prerendered too, so the links work without JavaScript. Every tap target is at least 44px.
+`public/footer.js` (`window.gnFooter`) builds a family `.f-footer` under the shelf: one row of visible game links by name, each with a descriptive `title`, and a small Credits expander for the Geist licence. It is prerendered too, so the links work without JavaScript. Every tap target is at least 44px.
 
 ## 404 and error pages
 
-`public/404.html` and `public/error.html`, styled by `public/error.css`: paper ground (inlined before the stylesheet), the three-card mark, a heading, one short Rubik sentence, a primary "Go to Game Night home" and a secondary "See all games". No gradients, no scripts, `hyphens:none`. The worker (`src/worker.js`) serves `/404.html` with status 404 and `/error.html` with 500.
+`public/404.html` and `public/error.html`, styled by `public/error.css`: paper ground (inlined before the stylesheet), the three-card mark, a heading, one short Geist sentence, a primary "Go to Game Night home" and a secondary "See all games". No gradients, no scripts, `hyphens:none`. The worker (`src/worker.js`) serves `/404.html` with status 404 and `/error.html` with 500.
 
 ## Build and tests
 

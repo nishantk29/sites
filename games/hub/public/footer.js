@@ -5,7 +5,7 @@ window.gnFooter = (games) => {
   return `<footer class="f-footer">
     <nav aria-label="All games"><ul class="foot-games">${links}</ul></nav>
     <details class="foot-credits"><summary title="Font licence and credits">Credits</summary>
-      <p>Fonts: <a href="/fonts/LICENSE-rubik.txt" title="Rubik font licence (SIL Open Font License)">Rubik</a>, SIL Open Font License. Game art is original to Game Night.</p>
+      <p>Fonts: <a href="/fonts/LICENSE-geist.txt" title="Geist font licence (SIL Open Font License)">Geist</a>, SIL Open Font License. Game art is original to Game Night.</p>
     </details>
   </footer>`;
 };

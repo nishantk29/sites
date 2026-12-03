@@ -36,9 +36,9 @@ test('footer tap targets are at least 44px tall in CSS', () => {
   }
   assert.ok(/min-height:var\(--f-tap\)/.test(rulesFor(fam, /^\.f-header a,\.f-header button$/)[0].body));
 });
-test('the credits link to the Rubik licence file that ships with the site', () => {
-  assert.match(html, /href="\/fonts\/LICENSE-rubik\.txt"/);
-  assert.ok(rd('public/fonts/LICENSE-rubik.txt').length > 100);
+test('the credits link to the Geist licence file that ships with the site', () => {
+  assert.match(html, /href="\/fonts\/LICENSE-geist\.txt"/);
+  assert.ok(rd('public/fonts/LICENSE-geist.txt').length > 100);
 });
 test('the footer sits under the shelf in the main column (not in the rail) and keeps the install banner room', () => {
   const idx = rd('public/index.html');

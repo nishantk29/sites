@@ -23,7 +23,8 @@ test('no emoji in anything the page prints or ships (the shelf is flat marks, no
   }
 });
 test('one accent: the per-site accent token is defined once per stylesheet, as the ink colour', () => {
-  for (const f of OWN) assert.equal((stripCss(rd(f)).match(/--f-accent:/g) || []).length, 1, f);
+  // The light :root sets the accent once; dark-mode overrides (prefers-color-scheme and data-theme) set it again on purpose.
+  for (const f of OWN) assert.equal((stripCss(rd(f)).match(/:root\{[^}]*--f-accent:/g) || []).length, 1, f);
   assert.match(rd('public/styles.css'), /--f-accent:#1B1A17/);
 });
 test('hidden games never reach the page: the runtime filters on visible and the prerender skips hidden games', () => {
