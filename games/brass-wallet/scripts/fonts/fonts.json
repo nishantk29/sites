@@ -17,11 +17,5 @@
   "rvrn",
   "tnum"
  ],
- "fonts": [
-  {
-   "src": "scripts/fonts/src/bitter-700.woff2",
-   "out": "bitter-700",
-   "split": true
-  }
- ]
+ "fonts": []
 }

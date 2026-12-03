@@ -1,5 +1,5 @@
-// Brass Wallet e2e: the home screen's games footer and modal sheets. Home: "All games" and the five games are links of
-// 44px or more (Brass Wallet is named, not linked), the h1 reads "Brass Wallet" as two words, Join is 44px tall, nothing
+// Brass Wallet e2e: the home screen's top link, Credits footer and modal sheets. Home: "All games" is the top-left link
+// (44px or more), the footer holds Credits only, the h1 reads "Brass Wallet" as two words, Join is 44px tall, nothing
 // overflows at 390 or 1280. Sheets (Seat options, opened from the keyboard on a phone-only table, and the Menu pill):
 // the screen behind is inert, focus moves into the sheet and Tab stays there, Escape closes and a second Escape does
 // nothing, the scrim closes, and with reduced motion the sheet does not move.
@@ -24,15 +24,16 @@ try {
     const w = dev === 'p390' ? 390 : 1280;
     await p.goto('/');
     await p.page.getByText('Join a table').waitFor();
-    const all = p.page.locator('.games a', { hasText: 'All games' });
-    L.check(`${w}: All games links to the hub`, (await all.getAttribute('href')) === 'https://gamenight.hatethespurs.com');
-    const names = (await p.page.locator('.games li').allInnerTexts()).map((t) => t.trim());
-    L.check(`${w}: footer lists all five games`, JSON.stringify(names) === JSON.stringify(['Mafia Night', 'Quest Night', 'The Gilded Chamber', 'Brass Wallet', 'The Odd Card']), names);
-    L.check(`${w}: Brass Wallet is the current page, not a link`, (await p.page.locator('.games [aria-current="page"]').innerText()).trim() === 'Brass Wallet' && (await p.page.locator('.games a', { hasText: 'Brass Wallet' }).count()) === 0);
-    const small = await p.page.locator('.games a').evaluateAll((as) => as.filter((a) => { const r = a.getBoundingClientRect(); return r.height < 44; }).map((a) => a.textContent));
-    L.check(`${w}: every footer link is at least 44px tall`, small.length === 0, small);
-    await p.page.locator('.games').scrollIntoViewIfNeeded();
-    L.check(`${w}: footer is visible`, await p.page.locator('.games').isVisible());
+    const all = p.page.locator('nav.top a', { hasText: 'All games' });
+    L.check(`${w}: All games links to the hub, top-left`, (await all.getAttribute('href')) === 'https://gamenight.hatethespurs.com' && (await all.boundingBox()).x < 100);
+    const links = await p.page.locator('footer.credits a').count();
+    L.check(`${w}: footer has no links, only Credits`, links === 0 && (await p.page.locator('footer.credits summary').innerText()).trim() === 'Credits');
+    const sumH = (await p.page.locator('footer.credits summary').boundingBox()).height;
+    L.check(`${w}: Credits is at least 44px tall`, sumH >= 44, sumH);
+    await p.page.locator('footer.credits').scrollIntoViewIfNeeded();
+    L.check(`${w}: footer is visible`, await p.page.locator('footer.credits').isVisible());
+    await p.page.locator('footer.credits summary').click();
+    L.check(`${w}: Credits opens the note`, await p.page.getByText('Brass: Birmingham is published by Roxley').isVisible());
     L.check(`${w}: h1 reads as two words`, (await p.page.locator('h1').textContent()) === 'Brass Wallet');
     const join = await p.page.getByRole('button', { name: 'Join', exact: true }).boundingBox();
     L.check(`${w}: Join is at least 44px tall`, join.height >= 44, join.height);
