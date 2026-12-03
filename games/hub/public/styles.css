@@ -87,9 +87,8 @@ h1{font-weight:900;font-size:clamp(3rem,1.6rem + 6vw,5.5rem);line-height:.92;let
 /* footer: the family .f-footer under the shelf, ink rule on paper */
 .foot{margin-top:clamp(1.5rem,3vw,2.5rem)}
 .foot .f-footer{border-top:2px solid var(--f-ink);background:var(--f-bg);color:var(--f-ink);padding-left:0;padding-right:0}
-.foot-games a{min-height:var(--f-tap);white-space:nowrap;font-weight:500}
 .foot-credits{width:100%}
-.foot-credits summary{display:flex;align-items:center;min-height:var(--f-tap);width:max-content;cursor:pointer;font-weight:500;text-underline-offset:3px}
+.foot-credits summary{display:flex;align-items:center;min-height:var(--f-tap);width:max-content;cursor:pointer;font-weight:500;color:var(--f-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
 .foot-credits summary:focus-visible,.f-footer a:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px;border-radius:var(--f-r-inset)}
 .foot-credits p{margin:0;padding-bottom:var(--f-s2);color:var(--muted);font-size:var(--f-fs-xs)}
 

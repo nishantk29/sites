@@ -7,11 +7,10 @@ const fam = rd('public/family.css'), own = stripCss(rd('public/styles.css'));
 const px = (v) => { const t = String(v).trim(); const m = t.match(/^var\((--[\w-]+)\)$/); return m ? px(tokenValue(fam, m[1])) : parseFloat(t); };
 const html = loadFooter()(visibleGames());
 
-test('footer is the family .f-footer: a row of game links by name plus a Credits expander', () => {
+test('footer is the family .f-footer with only a Credits expander (the shelf already links every game)', () => {
   assert.match(html, /^<footer class="f-footer">/);
-  const links = [...html.matchAll(/<li><a href="([^"]+)" title="([^"]+)">([^<]+)<\/a><\/li>/g)];
-  assert.deepEqual(links.map((m) => m[3]), visibleGames().map((g) => g.name));
-  assert.deepEqual(links.map((m) => m[1]), visibleGames().map((g) => g.href));
+  assert.equal([...html.matchAll(/<a\b[^>]*href="\/?[^"]*"[^>]*>/g)].filter((m) => !m[0].includes('LICENSE-geist')).length, 0, 'no game links');
+  for (const g of visibleGames()) assert.ok(!html.includes(g.href), g.name);
   assert.match(html, /<details class="foot-credits"><summary title="[^"]+">Credits<\/summary>/);
 });
 test('every footer link and the credits summary has a descriptive title (not just the visible word)', () => {
@@ -20,7 +19,6 @@ test('every footer link and the credits summary has a descriptive title (not jus
     assert.ok(m[1].toLowerCase().includes(m[2].toLowerCase()) || /licence|credits/i.test(m[1]), m[1]);
   }
   assert.equal([...html.matchAll(/<a\b(?![^>]*title=)/g)].length, 0, 'no link without a title');
-  for (const g of visibleGames()) assert.match(html, new RegExp(`title="Play ${g.name}: ${g.players}`));
 });
 test('hidden games never reach the footer', () => {
   for (const g of loadGames().filter((x) => !x.visible)) assert.ok(!html.includes(g.name) && !html.includes(g.href), g.name);
@@ -29,7 +27,7 @@ test('footer tap targets are at least 44px tall in CSS', () => {
   assert.ok(px(tokenValue(fam, '--f-tap')) >= 44);
   const fa = rulesFor(fam, /^\.f-footer a$/)[0].body.match(/min-height:([^;]+)/)[1];
   assert.ok(px(fa) >= 44, 'family .f-footer a');
-  for (const sel of [/^\.foot-games a$/, /^\.foot-credits summary$/]) {
+  for (const sel of [/^\.foot-credits summary$/]) {
     const r = rulesFor(own, sel)[0];
     assert.ok(r, String(sel));
     assert.ok(px(r.body.match(/min-height:([^;]+)/)[1]) >= 44, String(sel));
@@ -44,6 +42,6 @@ test('the footer sits under the shelf in the main column (not in the rail) and k
   const idx = rd('public/index.html');
   assert.ok(idx.indexOf('<div class="foot" id="foot">') > idx.indexOf('<ul class="shelf"'), 'footer after the shelf');
   assert.ok(idx.indexOf('<div class="foot" id="foot">') < idx.indexOf('</main>'), 'footer inside main');
-  assert.match(rd('public/app.js'), /foot\.innerHTML = window\.gnFooter\(games\)/);
+  assert.match(rd('public/app.js'), /foot\.innerHTML = window\.gnFooter\(\)/);
   assert.match(rd('public/styles.css'), /\.foot \.f-footer\{border-top:2px solid var\(--f-ink\)/);
 });

@@ -18,8 +18,9 @@ test('with JavaScript off, every visible game is a real link with its name in th
   }
   assert.equal((shelf.match(/<li class="item">/g) || []).length, vis.length, 'one list item per visible game, no more');
 });
-test('with JavaScript off, the footer also links every visible game by name', () => {
-  for (const g of games.filter((x) => x.visible)) assert.ok(foot.includes(`>${g.name}</a>`), g.name);
+test('the footer repeats no game links: the shelf is the one list of games, and Credits stays', () => {
+  for (const g of games.filter((x) => x.visible)) assert.ok(!foot.includes(g.href), g.name);
+  assert.match(foot, /<summary[^>]*>Credits<\/summary>/);
 });
 test('hidden games are not in the static markup', () => {
   for (const g of games.filter((x) => !x.visible)) {

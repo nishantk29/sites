@@ -8,7 +8,7 @@
   const shelf = document.getElementById('shelf');
   shelf.innerHTML = games.map(S.box).join('');
   const foot = document.getElementById('foot');
-  if (window.gnFooter) foot.innerHTML = window.gnFooter(games);
+  if (window.gnFooter) foot.innerHTML = window.gnFooter();
 
   const items = [...shelf.querySelectorAll('.item')];
   const boxes = items.map((li) => li.querySelector('.box'));

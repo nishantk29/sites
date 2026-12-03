@@ -30,7 +30,7 @@ export function renderShelf() {
 
 export function renderFoot() {
   const win = loadPage();
-  return `<div class="foot" id="foot">${win.gnFooter(win.GAMES.filter((g) => g.visible))}</div>`;
+  return `<div class="foot" id="foot">${win.gnFooter()}</div>`;
 }
 
 function splice(html, open, close, body) {
