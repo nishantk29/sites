@@ -66,6 +66,10 @@ h1{font-weight:900;font-size:clamp(3rem,1.6rem + 6vw,5.5rem);line-height:.92;let
 @container (min-width:34rem){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));--box-h:15rem}}
 @container (min-width:48rem){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));--box-h:16.5rem}}
 .item{min-width:0}
+/* the helper tools shelf: its own heading, then the same boxes and the same box size as the games */
+.helpers{margin-top:clamp(2rem,4vw,3rem)}
+.helpers-title{font-weight:900;font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
+.box .kicker{font-weight:700;font-size:.8125rem;line-height:1.35}
 .box{position:relative;display:flex;flex-direction:column;gap:.625rem;height:var(--box-h);padding:1rem 1.125rem 1rem 1rem;min-width:0;
   background:var(--c);color:var(--t);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);
   text-decoration:none;touch-action:manipulation}
@@ -87,9 +91,8 @@ h1{font-weight:900;font-size:clamp(3rem,1.6rem + 6vw,5.5rem);line-height:.92;let
 /* footer: the family .f-footer under the shelf, ink rule on paper */
 .foot{margin-top:clamp(1.5rem,3vw,2.5rem)}
 .foot .f-footer{border-top:2px solid var(--f-ink);background:var(--f-bg);color:var(--f-ink);padding-left:0;padding-right:0}
-.foot-games a{min-height:var(--f-tap);white-space:nowrap;font-weight:500}
 .foot-credits{width:100%}
-.foot-credits summary{display:flex;align-items:center;min-height:var(--f-tap);width:max-content;cursor:pointer;font-weight:500;text-underline-offset:3px}
+.foot-credits summary{display:flex;align-items:center;min-height:var(--f-tap);width:max-content;cursor:pointer;font-weight:600;color:var(--f-ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .foot-credits summary:focus-visible,.f-footer a:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px;border-radius:var(--f-r-inset)}
 .foot-credits p{margin:0;padding-bottom:var(--f-s2);color:var(--muted);font-size:var(--f-fs-xs)}
 

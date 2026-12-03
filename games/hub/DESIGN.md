@@ -1,6 +1,6 @@
 # Game Night hub: design
 
-The hub is the family's front door: a **flat game shelf** on warm paper. Each game is a coloured box with a 3px ink outline and a hard offset shadow, in one uniform grid. A left rail holds the headline, search and filters ("Pick one for us" and "Filter"). Geist for everything. The games keep their own accent colour; the hub's own action colour is ink.
+The hub is the family's front door: a **flat game shelf** on warm paper. Each game is a coloured box with a 3px ink outline and a hard offset shadow, in one uniform grid. A left rail holds the headline, search and filters ("Pick a game" and "Filter"). Geist for everything. The games keep their own accent colour; the hub's own action colour is ink.
 
 ## Hub has no game rules
 
@@ -30,7 +30,7 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 
 Exactly the family's three looks: the filled primary, the outlined secondary and the red-outlined danger (the hub has no danger action). The hub gives them a 3px ink outline and a 4px corner (`--f-r-inset`), never a pill.
 
-- **Pick one for us** is the one filled primary on the page. It marks, focuses and scrolls to a random visible box; it does not navigate away, so a tap on the box itself does the opening.
+- **Pick a game** is the one filled primary on the page. It marks, focuses and scrolls to a random visible box; it does not navigate away, so a tap on the box itself does the opening.
 - **Filter** opens the panel (secondary, `aria-expanded`).
 - Filter choices are secondary buttons with `aria-pressed`. A pressed choice takes the primary look, so the panel shows which filters are on without a new style.
 - **Clear filters** (secondary) sits in the empty state.
@@ -48,7 +48,7 @@ Exactly the family's three looks: the filled primary, the outlined secondary and
 
 ## Filters
 
-- Three groups: **Situation** (All, Living room, Road trip, Dinner, Big group), **How many people?** (Any, 2, 3, 4, 5, 6, 8, 10, 12+) and **Play style** (All, One phone, Everyone's own phone, Secret roles, No setup). The search is a text box that matches names and alternate names. All filters combine.
+- Three groups: **Where** (All, Living room, Road trip, Dinner, Big group), **How many people?** (Any, 2, 3, 4, 5, 6, 8, 10, 12+) and **How it's played** (All, One phone, Everyone's own phone, Secret roles, No setup). The search is a text box that matches names and alternate names. All filters combine.
 - A game fits a group size when that size is inside its `min`..`max` (`max: null` means no upper limit). "12+" means a game fits when 12 is inside its range.
 - The **count line** is `aria-live="polite"` and reads as a sentence: "6 games fit 5 people", "2 games for dinner with one phone", "No games fit 4 people for road trip".
 - With no matches the empty state says so and offers **Clear filters**.
@@ -62,13 +62,17 @@ Exactly the family's three looks: the filled primary, the outlined secondary and
 - Motion: a box lifts 2px on hover (hover-capable pointers only) and presses to `.97` (`--f-press`, 120ms). One ease. All motion is off under `prefers-reduced-motion`. Nothing loops; nothing animates layout.
 - Shadows are hard offsets with no blur, and the box moves on transform only, so the shadow stays put.
 
+## Helper tools shelf
+
+Each entry in `public/games.js` has a `kind`. `"game"` puts the box on the games shelf, where the filters, the count line and "Pick a game" act. `"helper"` puts it on a second shelf, under a "Helper tools" heading, which shows every visible helper and is never filtered or picked. A helper may set `kicker`, a short line shown on its box ("Helper tool for Brass: Birmingham"). Both shelves render through one template (`box()` in `public/shelf.js`), so the boxes match. The shelf filter in `shelf.js` (`matches`, `pick`) only accepts `kind: "game"`. Brass Wallet is the first helper.
+
 ## Gilded Chamber
 
 The Gilded Chamber has no special look any more: it is a box like every game, in its own colours (`#F07A22` fill, `#2A0606` text) and its own copy. Its colours and copy are tested against `origin/main`.
 
 ## Footer
 
-`public/footer.js` (`window.gnFooter`) builds a family `.f-footer` under the shelf: one row of visible game links by name, each with a descriptive `title`, and a small Credits expander for the Geist licence. It is prerendered too, so the links work without JavaScript. Every tap target is at least 44px.
+`public/footer.js` (`window.gnFooter`) builds a family `.f-footer` under the shelves: a Credits expander for the Geist licence only. The boxes are the links to every game and helper tool, so the footer does not repeat them. Credits is underlined like a link, and its tap target is at least 44px. It is prerendered too.
 
 ## 404 and error pages
 

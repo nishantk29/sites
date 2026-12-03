@@ -5,9 +5,9 @@ import { rd, stripCss, rulesFor } from './lib.mjs';
 
 const css = stripCss(rd('public/styles.css')), idx = rd('public/index.html');
 
-test('the hub screen has one family primary: Pick one for us, and no danger button', () => {
+test('the hub screen has one family primary: Pick a game, and no danger button', () => {
   assert.equal((idx.match(/f-btn--primary/g) || []).length, 1);
-  assert.match(idx, /<button class="f-btn f-btn--primary" id="pick" type="button" hidden>Pick one for us<\/button>/);
+  assert.match(idx, /<button class="f-btn f-btn--primary" id="pick" type="button" hidden>Pick a game<\/button>/);
   assert.doesNotMatch(idx, /f-btn--danger/);
 });
 test('only the family looks are used: every .f-btn-- variant named in the hub CSS is primary, secondary or danger', () => {

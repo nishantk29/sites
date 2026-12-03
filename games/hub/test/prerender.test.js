@@ -2,24 +2,39 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rd, loadGames } from './lib.mjs';
-import { render, START, END, FOOT_START, FOOT_END } from '../scripts/prerender-games.mjs';
+import { render, START, END, HELP_START, HELP_END, FOOT_START, FOOT_END } from '../scripts/prerender-games.mjs';
 
 const html = rd('public/index.html');
 const games = loadGames();
 const shelf = html.slice(html.indexOf(START), html.indexOf(END));
+const helpers = html.slice(html.indexOf(HELP_START), html.indexOf(HELP_END));
 const foot = html.slice(html.indexOf(FOOT_START), html.indexOf(FOOT_END));
+const visGames = games.filter((g) => g.visible && g.kind === 'game');
+const visHelpers = games.filter((g) => g.visible && g.kind === 'helper');
 
-test('with JavaScript off, every visible game is a real link with its name in the static shelf', () => {
-  const vis = games.filter((g) => g.visible);
-  assert.ok(vis.length >= 5);
-  for (const g of vis) {
+test('with JavaScript off, every visible game is a real link with its name in the games shelf', () => {
+  assert.ok(visGames.length >= 4);
+  for (const g of visGames) {
     assert.ok(shelf.includes(`<a class="box" href="${g.href}"`), `${g.name}: link missing (run: node scripts/prerender-games.mjs)`);
     assert.ok(shelf.includes(`<span class="name">${g.name}</span>`), `${g.name}: name missing`);
   }
-  assert.equal((shelf.match(/<li class="item">/g) || []).length, vis.length, 'one list item per visible game, no more');
+  assert.equal((shelf.match(/<li class="item">/g) || []).length, visGames.length, 'one list item per visible game, no more');
 });
-test('with JavaScript off, the footer also links every visible game by name', () => {
-  for (const g of games.filter((x) => x.visible)) assert.ok(foot.includes(`>${g.name}</a>`), g.name);
+test('with JavaScript off, every visible helper tool is a real link in the helper tools shelf, under its own heading', () => {
+  assert.ok(visHelpers.length >= 1);
+  assert.match(helpers, /<h2 class="helpers-title" id="helpers-title">Helper tools<\/h2>/);
+  assert.match(helpers, /<ul class="shelf" id="helpers" aria-label="Helper tools">/);
+  for (const g of visHelpers) {
+    assert.ok(helpers.includes(`<a class="box" href="${g.href}"`), `${g.name}: link missing`);
+    assert.ok(helpers.includes(`<span class="name">${g.name}</span>`), `${g.name}: name missing`);
+    assert.ok(helpers.includes(`<span class="kicker">${g.kicker}</span>`), `${g.name}: kicker missing`);
+  }
+  assert.equal((helpers.match(/<li class="item">/g) || []).length, visHelpers.length, 'one list item per visible helper, no more');
+  for (const g of visHelpers) assert.ok(!shelf.includes(g.href), `${g.name} must not be on the games shelf`);
+});
+test('the footer carries Credits only: no game links', () => {
+  assert.match(foot, /Credits/);
+  for (const g of games.filter((x) => x.visible)) assert.ok(!foot.includes(`>${g.name}</a>`), g.name);
 });
 test('hidden games are not in the static markup', () => {
   for (const g of games.filter((x) => !x.visible)) {

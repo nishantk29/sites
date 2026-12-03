@@ -67,7 +67,7 @@ test('every character the visible UI can print has a glyph in Geist (no per-glyp
   const text = [
     plain(rd('public/index.html')),
     ...gs.flatMap((g) => [g.name, g.players, g.tag, g.about, ...g.situations.map((s) => shelf.LABEL[s])]),
-    'Search games', 'Pick one for us', 'Filter', 'Clear filters', 'Credits', 'Game Night', 'Go to Game Night home', 'See all games',
+    'Search games', 'Pick a game', 'Filter', 'Clear filters', 'Credits', 'Game Night', 'Go to Game Night home', 'See all games',
     shelf.describe(6, { ...shelf.ANY, n: 5, sit: 'dinner', style: 'one-phone', q: 'night' }), shelf.describe(0, { ...shelf.ANY, n: 12 }), shelf.describe(1, { ...shelf.ANY, n: 12 }),
     shelf.describe(2, { ...shelf.ANY, n: 4, sit: 'road-trip' }),
     ...shelf.STYLES.map((s) => s.label), ...shelf.COUNTS.map((c) => (c == null ? 'Any' : c === 12 ? '12+' : String(c))),
