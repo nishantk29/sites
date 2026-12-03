@@ -39,7 +39,7 @@ Set them in the repo on GitHub under **Settings > Secrets and variables > Action
 
 ## Games not in the list
 
-- **Hub (`games/hub`)** is not in the list. Its live deploy uses `scripts/build-deploy.mjs`, which uploads through the Cloudflare API, not `wrangler deploy`. Follow the hub's README for that.
+- **Hub (`games/hub`)** is not in this list. It has its own workflow, `.github/workflows/deploy-hub.yml`, named **Deploy hub** in the Actions tab. It runs the hub's tests, a build check, and then `wrangler deploy`. It uses the same two secrets. `scripts/build-deploy.mjs` only writes an upload file as a check; the workflow never uploads that file.
 - **Mafia Night** is not in the list. It has its own workflow, `.github/workflows/deploy-mafia-night.yml`, which runs the same steps and then a live smoke test. Start it from its own entry in the Actions tab. The file `games/mafia-night/.github/workflows/deploy.yml` is an old, inactive copy.
 - Folders with only a README (no `wrangler.jsonc`) have nothing to deploy and are not in the list.
 
