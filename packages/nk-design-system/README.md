@@ -1,6 +1,6 @@
 # nk design system
 
-One small, shared look for Nishant's sites: Geist type (self-hosted, SF Pro as the Apple fallback), quiet neutrals, one accent, light and dark, glass only on the floating nav, and a "Made by Nishant" footer.
+One small, shared look for the Hate the Spurs sites: Geist type (self-hosted, SF Pro as the Apple fallback), quiet neutrals, one accent, light and dark, glass only on the floating nav, and a "Made by Hate the Spurs" footer.
 
 Plain CSS. No build step, no JavaScript. Current version: **2.0.0**. See `CHANGELOG.md`.
 
