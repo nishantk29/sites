@@ -6,10 +6,10 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#F59E6C` (the one primary action colour, used only on the primary button) |
+| `--f-accent` | `#F59E6C` (the one primary action color, used only on the primary button) |
 | `--f-on-accent` | `#0B0B0D` |
 | `--f-display-font` | `"Rubik"` (the only typeface) |
-| `--f-bg` / `--f-ink` | light `#F5F1EA` / `#16130F`, dark `#0B0B0D` / `#F5F1EA`, from `public/styles.css`; follows the system colour scheme, no toggle |
+| `--f-bg` / `--f-ink` | light `#F5F1EA` / `#16130F`, dark `#0B0B0D` / `#F5F1EA`, from `public/styles.css`; follows the system color scheme, no toggle |
 
 ## Layout rules
 
@@ -24,9 +24,9 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 
 ## The standout moment
 
-The question card. The question is the largest text on screen (`--f-fs-3xl` for short questions, `--f-fs-2xl` for long ones), centred in a hairline-bordered card. When the card changes, the question slides in 24px and fades over `--f-dur-fast` (160ms) on `--f-ease`. Under `prefers-reduced-motion` it changes instantly.
+The question card. The question is the largest text on screen (`--f-fs-3xl` for short questions, `--f-fs-2xl` for long ones), centered in a hairline-bordered card. When the card changes, the question slides in 24px and fades over `--f-dur-fast` (160ms) on `--f-ease`. Under `prefers-reduced-motion` it changes instantly.
 
 ## Exceptions
 
-- Focus rings are ink, not the accent. The accent is too close to the light page colour to meet the 3:1 focus contrast.
+- Focus rings are ink, not the accent. The accent is too close to the light page color to meet the 3:1 focus contrast.
 - The "Kept" state on Keep uses a heavier ink border and bold type, not the accent, so the accent stays on one button.

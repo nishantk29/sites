@@ -13,7 +13,7 @@ export const MIN_PEOPLE = 2;
 export const MAX_PEOPLE = 12;
 export const MAX_NAMES = 12;
 export const MAX_NAME_LENGTH = 24;
-export const FAVOURITES_KEY = 'table-questions.favourites';
+export const FAVOURITES_KEY = 'table-questions.favorites';
 export const NAMES_KEY = 'table-questions.names';
 
 // Seeded generator (mulberry32) so tests get the same shuffle every run.
@@ -38,7 +38,7 @@ export function shuffle(items, rng = Math.random) {
 }
 
 // Every card, built once from the bank. The id is crowd, level and position, which is what
-// saved favourites store, so the bank must only ever grow at the end of a list.
+// saved favorites store, so the bank must only ever grow at the end of a list.
 export const ALL_CARDS = Object.freeze(
   CROWDS.flatMap((crowd) => LEVELS.flatMap((level) =>
     QUESTIONS[crowd][level].map((text, i) => ({
@@ -121,9 +121,9 @@ export function passQuestion(session) {
   return cardById(deck.current);
 }
 
-// Favourites and names live in localStorage. Every read and write is guarded, so a blocked
+// Favorites and names live in localStorage. Every read and write is guarded, so a blocked
 // or missing storage just means nothing is remembered.
-export function readFavourites(storage) {
+export function readFavorites(storage) {
   try {
     const list = JSON.parse(storage.getItem(FAVOURITES_KEY) ?? '[]');
     if (!Array.isArray(list)) return [];
@@ -133,7 +133,7 @@ export function readFavourites(storage) {
   }
 }
 
-function writeFavourites(storage, ids) {
+function writeFavorites(storage, ids) {
   try {
     storage.setItem(FAVOURITES_KEY, JSON.stringify(ids));
     return true;
@@ -143,13 +143,13 @@ function writeFavourites(storage, ids) {
 }
 
 export function keepCard(storage, id) {
-  const ids = readFavourites(storage);
+  const ids = readFavorites(storage);
   if (!ids.includes(id)) ids.push(id);
-  return writeFavourites(storage, ids);
+  return writeFavorites(storage, ids);
 }
 
 export function unkeepCard(storage, id) {
-  return writeFavourites(storage, readFavourites(storage).filter((x) => x !== id));
+  return writeFavorites(storage, readFavorites(storage).filter((x) => x !== id));
 }
 
 export function parseNames(text) {

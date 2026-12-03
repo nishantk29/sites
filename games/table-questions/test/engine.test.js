@@ -6,7 +6,7 @@ import {
   ALL_CARDS, cardsFor, cardById, mulberry32, shuffle,
   createDeck, drawFromDeck, skipInDeck,
   createSession, setLevel, currentCard, nextQuestion, passQuestion,
-  readFavourites, keepCard, unkeepCard, readNames, writeNames, parseNames,
+  readFavorites, keepCard, unkeepCard, readNames, writeNames, parseNames,
   pickPlayer, clampPeople,
 } from '../public/js/engine.js';
 import { QUESTIONS } from '../public/js/cards.js';
@@ -163,28 +163,28 @@ test('card ids are unique and resolve to their card', () => {
   assert.equal(cardById('nope'), null);
 });
 
-test('favourites add, do not duplicate, and remove, with a fake storage', () => {
+test('favorites add, do not duplicate, and remove, with a fake storage', () => {
   const storage = fakeStorage();
-  assert.deepEqual(readFavourites(storage), []);
+  assert.deepEqual(readFavorites(storage), []);
   assert.equal(keepCard(storage, 'family-warmup-01'), true);
   assert.equal(keepCard(storage, 'family-warmup-01'), true);
   assert.equal(keepCard(storage, 'friends-silly-03'), true);
-  assert.deepEqual(readFavourites(storage), ['family-warmup-01', 'friends-silly-03']);
+  assert.deepEqual(readFavorites(storage), ['family-warmup-01', 'friends-silly-03']);
   assert.ok(storage.data.has(FAVOURITES_KEY));
 
   assert.equal(unkeepCard(storage, 'family-warmup-01'), true);
-  assert.deepEqual(readFavourites(storage), ['friends-silly-03']);
+  assert.deepEqual(readFavorites(storage), ['friends-silly-03']);
 });
 
-test('favourites survive bad stored data', () => {
-  assert.deepEqual(readFavourites(fakeStorage({ [FAVOURITES_KEY]: '{not json' })), []);
-  assert.deepEqual(readFavourites(fakeStorage({ [FAVOURITES_KEY]: '{"a":1}' })), []);
-  assert.deepEqual(readFavourites(fakeStorage({ [FAVOURITES_KEY]: '["x", 4, "x"]' })), ['x']);
+test('favorites survive bad stored data', () => {
+  assert.deepEqual(readFavorites(fakeStorage({ [FAVOURITES_KEY]: '{not json' })), []);
+  assert.deepEqual(readFavorites(fakeStorage({ [FAVOURITES_KEY]: '{"a":1}' })), []);
+  assert.deepEqual(readFavorites(fakeStorage({ [FAVOURITES_KEY]: '["x", 4, "x"]' })), ['x']);
 });
 
 test('the game still runs when storage is blocked or missing', () => {
   for (const storage of [brokenStorage, null]) {
-    assert.deepEqual(readFavourites(storage), []);
+    assert.deepEqual(readFavorites(storage), []);
     assert.equal(keepCard(storage, 'family-warmup-01'), false);
     assert.equal(unkeepCard(storage, 'family-warmup-01'), false);
     assert.deepEqual(readNames(storage), []);

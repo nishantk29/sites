@@ -30,7 +30,7 @@
 html{background:var(--f-bg);font-synthesis:none}
 body{margin:0;background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
 button,input,select,textarea,fieldset{font-family:inherit}
-/* Focus rings use ink, not the accent: the accent is too close to the page colour in light mode. */
+/* Focus rings use ink, not the accent: the accent is too close to the page color in light mode. */
 .f-btn:focus-visible{outline-color:var(--f-ink)}
 .f-header-title{font-size:var(--f-fs-md)}
 

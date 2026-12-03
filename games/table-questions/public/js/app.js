@@ -3,7 +3,7 @@
 import {
   CROWDS, LEVEL_OPTIONS, CROWD_LABELS, LEVEL_LABELS, MIN_PEOPLE, MAX_PEOPLE,
   createSession, setLevel, currentCard, nextQuestion, passQuestion, cardById,
-  readFavourites, keepCard, unkeepCard, readNames, writeNames, parseNames,
+  readFavorites, keepCard, unkeepCard, readNames, writeNames, parseNames,
   pickPlayer, clampPeople,
 } from './engine.js';
 
@@ -124,13 +124,13 @@ function showCard() {
 }
 
 function paintKeep() {
-  const kept = readFavourites(storage).includes(currentCard(state.session).id);
+  const kept = readFavorites(storage).includes(currentCard(state.session).id);
   els.keep.textContent = kept ? 'Kept' : 'Keep';
   els.keep.setAttribute('aria-pressed', String(kept));
 }
 
 function paintSaved() {
-  els.saved.textContent = `Saved (${readFavourites(storage).length})`;
+  els.saved.textContent = `Saved (${readFavorites(storage).length})`;
 }
 
 function onNext() {
@@ -145,9 +145,9 @@ function onPass() {
 
 function onKeep() {
   const id = currentCard(state.session).id;
-  const kept = readFavourites(storage).includes(id);
+  const kept = readFavorites(storage).includes(id);
   const ok = kept ? unkeepCard(storage, id) : keepCard(storage, id);
-  els.pick.textContent = ok ? '' : 'This phone cannot save favourites right now.';
+  els.pick.textContent = ok ? '' : 'This phone cannot save favorites right now.';
   paintKeep();
   paintSaved();
 }
@@ -173,7 +173,7 @@ function levelScreen() {
 }
 
 function savedScreen(back, note = '') {
-  const cards = readFavourites(storage).map(cardById).filter(Boolean);
+  const cards = readFavorites(storage).map(cardById).filter(Boolean);
   const list = cards.length
     ? h('ul', { class: 'saved-list' }, cards.map((card) =>
       h('li', { class: 'saved-item' },
@@ -182,7 +182,7 @@ function savedScreen(back, note = '') {
           h('p', { class: 'note' }, `${CROWD_LABELS[card.crowd]} · ${LEVEL_LABELS[card.level]}`),
           h('button', {
             class: 'f-btn f-btn--danger', type: 'button',
-            onclick: () => go('saved', back, unkeepCard(storage, card.id) ? '' : 'This phone cannot change favourites right now.'),
+            onclick: () => go('saved', back, unkeepCard(storage, card.id) ? '' : 'This phone cannot change favorites right now.'),
           }, 'Remove', h('span', { class: 'sr' }, `: ${card.text}`))))))
     : h('p', { class: 'lede' }, 'Nothing saved yet. Tap Keep on a question you want to come back to.');
   return [

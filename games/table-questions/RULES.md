@@ -40,11 +40,11 @@ Decks last for the current game. Starting a new game from the start screen shuff
 
 ## Keep and saved questions
 
-Keep marks the card on screen as a favourite. Tap Kept again to take it off the list.
+Keep marks the card on screen as a favorite. Tap Kept again to take it off the list.
 
 Saved questions lists every kept question with its crowd and level. Remove takes one off the list.
 
-Favourites are stored in this phone's local storage. If storage is blocked or missing, the game still works, and Keep says that favourites cannot be saved right now.
+Favorites are stored in this phone's local storage. If storage is blocked or missing, the game still works, and Keep says that favorites cannot be saved right now.
 
 ## Pick someone
 
@@ -56,4 +56,4 @@ Once the game has loaded, it works with no signal.
 
 ## Editing the questions
 
-Questions live in `public/js/cards.js`. A saved favourite points to a question by its crowd, level and position in that level's list. So add new questions at the end of a list, and never reorder or remove a question in the middle of one. Removing one would make a saved favourite point at a different question. If a question must go, replace its text in place.
+Questions live in `public/js/cards.js`. A saved favorite points to a question by its crowd, level and position in that level's list. So add new questions at the end of a list, and never reorder or remove a question in the middle of one. Removing one would make a saved favorite point at a different question. If a question must go, replace its text in place.

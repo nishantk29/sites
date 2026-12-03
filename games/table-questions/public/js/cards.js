@@ -1,5 +1,5 @@
 // The question bank. Each list is one level for one crowd, in a fixed order.
-// Saved favourites refer to a question by its crowd, level and position, so never reorder or
+// Saved favorites refer to a question by its crowd, level and position, so never reorder or
 // remove a question. Add new ones at the end of a list. See RULES.md.
 // Family: safe for children and grandparents. Friends: a bit cheeky, never explicit.
 export const QUESTIONS = {
@@ -21,9 +21,9 @@ export const QUESTIONS = {
       "What would the first recipe in a book about your childhood be?",
       "Which board game or card game do you still know the rules to?",
       "Which sound do you find oddly calming?",
-      "What was your first paid job, even if it was only minding a neighbour's cat?",
+      "What was your first paid job, even if it was only minding a neighbor's cat?",
       "Which word do you use that nobody else in your family uses?",
-      "What is the longest queue you have ever stood in, and what did you do while you waited?",
+      "What is the longest line you have ever stood in, and what did you do while you waited?",
       "If a pet had to fit in a handbag, which one would you choose?",
       "What is the best thing you own that cost less than five pounds?",
       "What did you buy with your first money that you still think about?",
@@ -99,7 +99,7 @@ export const QUESTIONS = {
       "What would your superpower be if it were only mildly useful?",
       "What would you put in a brand new breakfast cereal?",
       "What is the most dramatic thing you have ever done over something small?",
-      "If the family had its own TV channel, what would the first programme be?",
+      "If the family had its own TV channel, what would the first show be?",
       "If you could only talk to one kind of animal, which would be the most disappointing to chat with?",
       "What is a useless talent you are secretly quite proud of?",
       "Which famous person would you least want to share a car with for four hours?",
@@ -121,7 +121,7 @@ export const QUESTIONS = {
       "What snack would you defend in public, even after someone judged you for it?",
       "What is the most useless thing you own that you refuse to throw away?",
       "What is the last thing you bought online that you regretted within the hour?",
-      "What did you spend your first pay cheque on?",
+      "What did you spend your first paycheck on?",
       "Which of us has the worst taste in films, and what is the proof?",
       "What is the worst haircut you have ever had, and who was to blame?",
       "What bad habit are you secretly proud of?",
@@ -159,7 +159,7 @@ export const QUESTIONS = {
       "When did you last try a new sport, and how did it go?",
       "What happened the night you said you would only stay for one drink?",
       "Which holiday would you happily relive, and which would you cross off the list?",
-      "What is a rumour about you that is only partly true?",
+      "What is a rumor about you that is only partly true?",
       "What is the worst present you have ever given someone, and how did they react?",
       "What is the worst meal you have ever cooked for guests?",
       "When did you first notice you were getting older?",
@@ -174,7 +174,7 @@ export const QUESTIONS = {
       "What is something you did for the first time as an adult that surprised you?",
       "Which of your friends has changed the most since you met, and in what way?",
       "What do you wish people were more honest about?",
-      "When did you realise a friend was really there for you?",
+      "When did you realize a friend was really there for you?",
       "What have you forgiven yourself for recently?",
       "What do you need from your friends that you rarely ask for?",
       "What change were you scared of that you are now glad about?",

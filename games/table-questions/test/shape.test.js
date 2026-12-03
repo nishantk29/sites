@@ -10,7 +10,7 @@ test('the 404 sends people home', () => {
   assert.match(page, /Go to Game Night home/);
 });
 
-test('follows the system colour scheme with no toggle', () => {
+test('follows the system color scheme with no toggle', () => {
   const css = read('public/styles.css');
   const all = `${read('public/index.html')}\n${read('public/js/app.js')}\n${css}`;
   assert.match(css, /prefers-color-scheme:\s*dark/);
