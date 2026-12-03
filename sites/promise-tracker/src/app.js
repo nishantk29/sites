@@ -26,6 +26,7 @@ const html = (body, status = 200, extra = {}) =>
  */
 export function createApp(politicians, { seats = [], zips = [], rosterPeople = [], rosterSeats = [], zctaCd = null, pageData = null } = {}) {
   const basePeople = rosterPeople.length ? rosterPeople : politicians;
+  const overlayIds = politicians.map((p) => p.id);
   const people = basePeople;
   const byId = new Map(people.map((p) => [p.id, p]));
   const seatsById = new Map();
@@ -74,7 +75,7 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
       return new Response('method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     }
     // Approved overlays (src/overlays.js) are merged per request, so every page reflects them.
-    const people = await withOverlays(basePeople, env);
+    const people = await withOverlays(basePeople, env, overlayIds);
     const byId = new Map(people.map((p) => [p.id, p]));
     if (path === '/') {
       return html(renderIndex(people, { ...parseHomeQuery(url.searchParams), zips, zctaCd, isRoster: rosterPeople.length > 0 }));

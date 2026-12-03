@@ -8,7 +8,7 @@ import { runJob } from './job.js';
 import { verifyAccessJwt } from './access-jwt.js';
 import { LAST_KEY } from './linkcheck.js';
 import { STAGE_LABEL, STAGE_ORDER, STATUS_LABEL, STATUS_ORDER } from './score.js';
-import { OVERLAY_POLITICIANS, saveApproval, todayIso, validateApproval, verifyQuote } from './overlays.js';
+import { saveApproval, todayIso, validateApproval, verifyQuote } from './overlays.js';
 
 const MAX_LIST = 500;
 const NO_STORE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
@@ -77,7 +77,7 @@ const dismissForm = (c) => (c.status !== 'dismissed'
 
 /** Approval form for the politicians with overlays on. Nothing is published until this is submitted. */
 function approvalForm(c, p, today = todayIso()) {
-  if (!OVERLAY_POLITICIANS.includes(p.id) || c.status === 'dismissed') return '';
+  if (c.status === 'dismissed') return '';
   const suggested = c.matches?.[0]?.itemId;
   const itemOptions = p.items.map((i) => `<option value="${esc(i.id)}"${i.id === suggested ? ' selected' : ''}>${esc(i.title)}</option>`).join('');
   const statusOptions = STATUS_ORDER.map((s) => `<option value="${s}">${esc(STATUS_LABEL[s])}</option>`).join('');
@@ -143,7 +143,7 @@ function renderQueue(groups, politicians, runs, showAll, linkRun) {
   const body = `<section class="hero hero--page"><div class="wrap prose">
   <p class="hero__kicker">Private</p>
   <h1 class="title1">Review queue</h1>
-  <p class="lead">Documents the weekly job matched to tracked items, and links that stopped working. For Zohran Mamdani, approving a document publishes it at once through an overlay, with no redeploy. For other politicians, edit the data file in a pull request.</p>
+  <p class="lead">Documents the weekly job matched to tracked items, and links that stopped working. Approving a document publishes the change at once through an overlay, with no redeploy, for every politician with promise items. The date must fall inside that politician's term.</p>
   <p class="foot">${linkNote}</p>
   <div class="review-actions"><a href="${showAll ? '/review' : '/review?show=all'}">${showAll ? 'Hide dismissed' : 'Show dismissed too'}</a>
   <form method="post" action="/review/run" class="inline-form"><button type="submit" class="nk-btn nk-btn--primary">Run the weekly job now</button></form></div>

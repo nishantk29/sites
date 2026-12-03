@@ -9,10 +9,8 @@
 import { STAGE_ORDER, STATUS_ORDER, historyOf, inferredStage } from './score.js';
 import { isoDay } from './lib.js';
 
-/** Only these politicians take overlays in v1. Start: the current mayor only. */
-export const OVERLAY_POLITICIANS = ['zohran-mamdani'];
-/** Sources an approval may cite. Plain https on these hosts only. */
-export const ALLOWED_SOURCE_HOSTS = ['www.nyc.gov', 'nyc.gov'];
+/** Sources an approval may cite. Plain https on these hosts only: the NYC Mayor's Office and the NYC Council (Legistar). */
+export const ALLOWED_SOURCE_HOSTS = ['www.nyc.gov', 'nyc.gov', 'legistar.council.nyc.gov'];
 export const OVERLAY_FLAG = 'flag:overlays-off';
 const CACHE_MS = 60_000;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -25,7 +23,7 @@ export const overlayKey = (politicianId) => `overlay:${politicianId}`;
  */
 export function validateApproval(input, { person, candidate, today }) {
   const fail = (error) => ({ ok: false, error });
-  if (!person || !OVERLAY_POLITICIANS.includes(person.id)) return fail('approvals are not enabled for this politician');
+  if (!person || !Array.isArray(person.items)) return fail('unknown politician');
   if (!candidate || candidate.politicianId !== person.id) return fail('candidate does not belong to this politician');
   const item = (person.items || []).find((i) => i.id === input.itemId);
   if (!item) return fail('unknown item');
@@ -36,6 +34,9 @@ export function validateApproval(input, { person, candidate, today }) {
   const parsed = DATE_RE.test(input.date || '') ? new Date(`${input.date}T00:00:00Z`) : null;
   if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== input.date) return fail('date must be a real YYYY-MM-DD');
   if (input.date > today) return fail('date cannot be in the future');
+  // Former officials: the NYC feed carries the current administration's news, so an approval outside the term is refused.
+  if (person.termStart && input.date < person.termStart) return fail('date is before the term started');
+  if (person.termEnd && input.date > person.termEnd) return fail('date is after the term ended');
   const rationale = String(input.rationale || '').trim();
   if (rationale.length < 1 || rationale.length > 280) return fail('rationale must be 1 to 280 characters');
   let url;
@@ -130,14 +131,20 @@ export function applyOverlays(person, approvals = []) {
 
 const cache = new WeakMap();
 
-/** One KV read per politician per minute per isolate. The kill switch is read in the same call. */
-async function loadState(kv) {
-  const hit = cache.get(kv);
+/**
+ * One KV read per politician per minute per isolate. The kill switch is read in the same call.
+ * `ids` are the promise politicians (the registry), not the roster, so a page load reads
+ * a fixed, small number of keys.
+ */
+async function loadState(kv, ids) {
+  const cacheKey = ids.join(',');
+  const byIds = cache.get(kv) || new Map();
+  const hit = byIds.get(cacheKey);
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.state;
   let state = { off: false, overlays: {} };
   try {
     state.off = (await kv.get(OVERLAY_FLAG)) === '1';
-    for (const id of OVERLAY_POLITICIANS) {
+    for (const id of ids) {
       const list = await kv.get(overlayKey(id), 'json');
       state.overlays[id] = Array.isArray(list) ? list : [];
     }
@@ -145,7 +152,8 @@ async function loadState(kv) {
     // A failed read shows the bundled data, never a half-applied overlay.
     state = { off: true, overlays: {} };
   }
-  cache.set(kv, { at: Date.now(), state });
+  byIds.set(cacheKey, { at: Date.now(), state });
+  cache.set(kv, byIds);
   return state;
 }
 
@@ -153,11 +161,14 @@ export function forgetOverlayCache(kv) {
   cache.delete(kv);
 }
 
-/** Returns the politician list with approved overlays applied. No KV, or switch on: unchanged. */
-export async function withOverlays(people, env) {
+/**
+ * Returns the people list with approved overlays applied. `ids` names the promise
+ * politicians whose overlays to read. No KV, or switch on: unchanged.
+ */
+export async function withOverlays(people, env, ids = []) {
   const kv = env?.QUEUE;
-  if (!kv) return people;
-  const state = await loadState(kv);
+  if (!kv || !ids.length) return people;
+  const state = await loadState(kv, ids);
   if (state.off) return people;
   return people.map((p) => (state.overlays[p.id]?.length ? applyOverlays(p, state.overlays[p.id]) : p));
 }

@@ -22,7 +22,7 @@ Read this before a change, then open only the files listed for the feature.
 | About the score, methodology, credits | `/about-the-score/`, `/methodology/`, `/credits/` | `src/render.js` | `render.test.js` |
 | Share cards (OG images) | `/og/*` | `scripts/build-og.mjs` | `seats-og.test.js` |
 | Private review queue | `/review`, `/review.json` | `src/review.js`, `src/access-jwt.js` | `review.test.js` |
-| Approved changes go live (KV overlays, mayor only) | `POST /review/approve`; every politician page | `src/overlays.js`, `src/review.js`, `src/app.js` | `overlays.test.js` |
+| Approved changes go live (KV overlays, all politicians) | `POST /review/approve`; every politician page | `src/overlays.js`, `src/review.js`, `src/app.js` | `overlays.test.js` |
 | Authenticated ingest (weekly Action) | `POST /ingest` | `src/ingest.js` | `ingest.test.js` |
 | Weekly job: adapters, matcher, link check | cron | `src/job.js`, `src/adapters/*.js`, `src/matcher.js`, `src/linkcheck.js` | `job.test.js`, `adapters.test.js`, `matcher.test.js`, `linkcheck.test.js` |
 | Data and schema (one JSON per politician) | n/a | `data/politicians/*.json`, `schema/*.json`, `scripts/validate.mjs`, `scripts/build-registry.mjs` | `data.test.js`, `second-politician.test.js` |
