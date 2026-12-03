@@ -1,0 +1,15 @@
+# games
+
+Every Game Night game lives here, one folder each. Live apps keep their own `wrangler.jsonc` and deploy from their folder.
+
+| Folder | Status |
+| --- | --- |
+| `hub` | Live: Game Night front page |
+| `mafia-night` | Live |
+| `quest-night` | Live |
+| `council-night` | Live (The Gilded Chamber) |
+| `brass-wallet` | Live |
+| `odd-card` | Live |
+| `bluff-dice` | In progress |
+| `imposter-night` | Placeholder (README only) |
+| `spark`, `code-breaker`, `code-duel`, `deduce`, `last-letter`, `odd-one-out` | Placeholders (README only) |
