@@ -1,6 +1,6 @@
 # Image credits
 
-Licensed photographs used on Promise Tracker. Required attribution is also shown on the /credits/ page and next to the images on the site. Share-alike licences apply to adaptations of that photograph, not to the rest of the site.
+Licensed photographs used on Policy Receipts. Required attribution is also shown on the /credits/ page and next to the images on the site. Share-alike licences apply to adaptations of that photograph, not to the rest of the site.
 
 ## Portraits
 

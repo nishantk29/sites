@@ -8,6 +8,11 @@ Type face changes from Inter to Geist (variable, self-hosted, SIL OFL), matching
 
 # Changelog
 
+## 3.0.1 — 2026-12-03
+
+### Fixed
+- `--st-done-text` on light paper is now #18692f (5.3:1 on the alt background; it was 4.2:1).
+
 ## 3.0.0 — 2026-12-03
 
 Visual move to the Game Night hub's look: warm paper, ink outlines, flat shapes. Sites must re-vendor. Each site keeps its own accent colour (set it in its site.css).

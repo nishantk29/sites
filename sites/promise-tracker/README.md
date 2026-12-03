@@ -1,4 +1,4 @@
-# Promise Tracker
+# Policy Receipts
 
 A public, non-partisan site that tracks a politician's **campaign platform**, **promises made in office** and **actions taken**. Every item has a status and links to the real sources behind it. Statuses are set by a person and reviewed weekly. An automated weekly job only *suggests* new evidence for review. It never changes a status.
 
