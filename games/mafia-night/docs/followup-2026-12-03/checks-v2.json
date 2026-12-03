@@ -1,0 +1,122 @@
+[
+  {
+    "name": "hub",
+    "scheme": "light",
+    "sw": 390,
+    "iw": 390,
+    "title": "Game Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/hub-light-390-v2.png"
+  },
+  {
+    "name": "mafia-home",
+    "scheme": "light",
+    "sw": 390,
+    "iw": 390,
+    "title": "Mafia Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/mafia-home-light-390-v2.png"
+  },
+  {
+    "name": "mafia-rules",
+    "scheme": "light",
+    "sw": 390,
+    "iw": 390,
+    "title": "Mafia Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/mafia-rules-light-390-v2.png"
+  },
+  {
+    "name": "mafia-host",
+    "scheme": "light",
+    "sw": 390,
+    "iw": 390,
+    "title": "Mafia Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/mafia-host-light-390-v2.png"
+  },
+  {
+    "name": "mafia-join",
+    "scheme": "light",
+    "sw": 390,
+    "iw": 390,
+    "title": "Mafia Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/mafia-join-light-390-v2.png"
+  },
+  {
+    "name": "mafia-local",
+    "scheme": "light",
+    "sw": 390,
+    "iw": 390,
+    "title": "Mafia Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/mafia-local-light-390-v2.png"
+  },
+  {
+    "name": "hub",
+    "scheme": "dark",
+    "sw": 390,
+    "iw": 390,
+    "title": "Game Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/hub-dark-390-v2.png"
+  },
+  {
+    "name": "mafia-home",
+    "scheme": "dark",
+    "sw": 390,
+    "iw": 390,
+    "title": "Mafia Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/mafia-home-dark-390-v2.png"
+  },
+  {
+    "name": "mafia-rules",
+    "scheme": "dark",
+    "sw": 390,
+    "iw": 390,
+    "title": "Mafia Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/mafia-rules-dark-390-v2.png"
+  },
+  {
+    "name": "mafia-host",
+    "scheme": "dark",
+    "sw": 390,
+    "iw": 390,
+    "title": "Mafia Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/mafia-host-dark-390-v2.png"
+  },
+  {
+    "name": "mafia-join",
+    "scheme": "dark",
+    "sw": 390,
+    "iw": 390,
+    "title": "Mafia Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/mafia-join-dark-390-v2.png"
+  },
+  {
+    "name": "mafia-local",
+    "scheme": "dark",
+    "sw": 390,
+    "iw": 390,
+    "title": "Mafia Night",
+    "overflow": false,
+    "errors": [],
+    "file": "/home/user/sites/.claude/worktrees/agent-a2d3ab89ea41947c1/games/mafia-night/docs/followup-2026-12-03/mafia-local-dark-390-v2.png"
+  }
+]

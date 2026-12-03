@@ -11,13 +11,14 @@ import { rolesModel, rolesChip, rolesLayer } from './roles_sheet.js';
 import { graveyardPanel } from './graveyard.js';
 import { castList } from './world.js';
 import { toolsButton, toolsPanel, phaseBadge } from './tools.js';
+import { mafiaMarkSvg } from './flair.js';
 
 const PHASE = { lobby: ['cards', 'Setting up'], dealt: ['cards', 'Roles dealt'], over: ['crown', 'Game over'] };
 const appbar = (title, badge = '') => `<header class="appbar">
-    <a class="appbar-mark" href="#/" aria-label="Home page">${ui('brand')}<span class="appbar-mark-label">Home</span></a>
+    <a class="appbar-mark" href="#/" aria-label="Home page">${mafiaMarkSvg()}<span class="appbar-mark-label">Home</span></a>
     <div class="appbar-title">${title}</div>${badge}
   </header>`;
-const back = (cls = '') => `<span class="rcard-back ${cls}" aria-hidden="true"><span class="rcard-back-mark">${ui('brand')}</span></span>`;
+const back = (cls = '') => `<span class="rcard-back ${cls}" aria-hidden="true"><span class="rcard-back-mark">${mafiaMarkSvg()}</span></span>`;
 
 export function joinForm(code) {
   return `${appbar('Join a game')}
@@ -83,7 +84,7 @@ function roleCard(v) {
           </div>
           <span class="rcard-index rcard-index-br" aria-hidden="true">${ico(r)}</span>
         </div>
-        <div class="rcard-face rcard-back" aria-hidden="true"><span class="rcard-back-mark">${ui('brand')}</span></div>
+        <div class="rcard-face rcard-back" aria-hidden="true"><span class="rcard-back-mark">${mafiaMarkSvg()}</span></div>
       </div>
     </div>
     <button type="button" class="secret-hold" data-hold aria-label="Hold to reveal your role. Press and hold, or hold Space or Enter. It hides again after 3 seconds."><span class="secret-veil" aria-hidden="true">${ui('eye')}<span>Hold to reveal</span><small>Make sure nobody is looking</small></span></button></div>

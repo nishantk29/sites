@@ -31,7 +31,7 @@ import { createHold } from './hold.js';
 import { siteFooter } from './footer.js';
 import { HOST_HELP_ACTIONS, hostHelpOpen } from './host_help.js';
 import { errorBody, errorButtons, crashHtml, FATAL, ENDED } from './error-screen.js';
-import { wordmark, knifeSvg, suggestions } from './flair.js';
+import { wordmark } from './flair.js';
 import { wakeReconnect } from './wake.js';
 import { backClosesSheets } from './back-sheet.js';
 
@@ -114,7 +114,7 @@ function paintScreen() {
   $html.dataset.shell = shell;
   $html.dataset.world = shell === 'player' ? worldOf(phase) : 'neutral'; // follows the broadcast phase, dead players included
   const opened = S.ui.anim;
-  const keepMark = $app.querySelector('.splash .wordmark'); // the static splash logo stays (its drips and hub handoff keep playing)
+  const keepMark = $app.querySelector('.splash .wordmark'); // the static splash logo stays (the hub handoff keeps playing)
   const shown = enterKeys($app); // entrances already on screen do not replay on this repaint
   $app.innerHTML = screen();
   settle($app, shown);
@@ -212,7 +212,6 @@ function home() {
         <li class="path path-local"><a class="path-row" href="#/local">${ui('cards', 'path-ico')}<span class="path-text"><b class="path-title">Play offline</b><span class="muted">One phone, with or without cards.</span></span>${ui('caret-down', 'path-go')}</a></li>
       </ul>
       <a class="home-rules" href="#/faq"><span><b>Rules &amp; FAQ</b><small>The roles, and how the tricky calls work.</small></span>${ui('caret-down')}</a>
-      ${suggestions()}
       <section class="home-how"><h2 class="home-how-title">How to play</h2>
         <ol class="how">
           <li><h3>Deal</h3><p>Host a game on this screen. Players join with the room code, and each gets a secret role.</p></li>

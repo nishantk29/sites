@@ -1,28 +1,23 @@
-// Design review 2026-10-28: "you might be overdoing the artdeco font" / "We should keep it in Mafia only".
-// Limelight stays in Mafia, for headings and titles only, and Mafia loads it on its own (not through the shared family.css).
+// Follow-up restyle (Dec 2026): Mafia Night matches the Game Night hub, so the web UI is Geist only. The old Limelight
+// display face (shipped as "Mafia Deco") is kept only for the printed role cards in print.css / print.html.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const css = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
 
-// The subset Limelight is a Modified Version under the SIL OFL and Limelight is a Reserved Font Name, so it ships as
-// "Mafia Deco" (scripts/fonts/subset.py). Same outlines, same metrics.
-test('Mafia loads its Limelight-based display face itself: @font-face with swap, preload, and its own display variable', () => {
-  const r = css('redesign.css');
-  assert.match(r, /@font-face\{font-family:"Mafia Deco";[^}]*font-display:swap[^}]*mafia-deco-400-core\.woff2/);
-  assert.match(r, /--mafia-display:"Mafia Deco","Limelight Fallback"/);
-  assert.match(r, /--f-display-font:var\(--mafia-display\)/, 'family.css can drop Limelight without changing Mafia');
-  assert.match(css('index.html'), /rel="preload" href="\/fonts\/mafia-deco-400-core\.woff2"/);
+test('the web UI has no Mafia Deco or Limelight face: no @font-face for it, no display token that names it', () => {
+  for (const f of ['styles.css', 'redesign.css', 'setup.css', 'story.css', 'family.css']) {
+    assert.doesNotMatch(css(f), /Mafia Deco|Limelight/, `${f} still names the old display face`);
+  }
+  assert.doesNotMatch(css('index.html'), /mafia-deco|Mafia Deco/);
 });
-test('metric-matched fallbacks for both fonts (no layout jump when the web fonts arrive)', () => {
+test('the display token resolves to Geist, with a metric-matched fallback (no layout jump when the web font arrives)', () => {
   const r = css('redesign.css');
-  for (const f of ['Limelight Fallback', 'Geist Fallback']) assert.match(r, new RegExp(`@font-face\\{font-family:"${f}";[^}]*size-adjust:[^}]*ascent-override:`));
+  assert.match(r, /:root\{--f-display-font:"Geist","Geist Fallback",system-ui,sans-serif;--font-display:var\(--f-display-font\)/);
+  assert.match(r, /@font-face\{font-family:"Geist Fallback";[^}]*size-adjust:[^}]*ascent-override:/);
+  assert.match(css('styles.css'), /--f-display-font:"Geist",system-ui,sans-serif/);
 });
-test('the last word on fonts: Limelight only on headings and titles; Say lines, buttons, role names and FAQ use Rubik', () => {
-  const r = css('redesign.css');
-  const tail = r.slice(r.lastIndexOf('Type tone-down'));
-  const display = /\n(\.wordmark[^{]+)\{font-family:var\(--mafia-display\)\}/.exec(tail)[1].split(',').map((s) => s.trim());
-  for (const s of display) assert.match(s, /wordmark|^h1$|^h2$|title|table-phase|rcard-name|fx-|check-text/, `${s} is a heading or title`);
-  for (const s of ['.btn', '.role-name', '.faq-q summary', '.faq-a', '.suggest-name', '.home-rules b']) assert.ok(tail.includes(s), s);
-  assert.match(tail, /\.story-say \.story-line q\{font-family:var\(--font-ui\)/);
+test('the printed role cards keep Mafia Deco, and only print uses it', () => {
+  assert.match(css('print.css'), /@font-face\{font-family:"Mafia Deco";/);
+  assert.match(css('print.css'), /mafia-deco-400-core\.woff2/);
 });

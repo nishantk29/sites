@@ -17,12 +17,13 @@ test('no infinite or repeating animation anywhere (CSS, inline styles, JS)', () 
     assert.doesNotMatch(src, /iterations\s*:\s*(Infinity|[2-9]|\d{2,})/, f);
   }
 });
-test('the wordmark drips grow once and hold; the smoke holds its resting place (400ms budget, 2026-10-29)', () => {
-  assert.match(css, /html\[data-fx="on"\] \.dr-svg\{animation:drip 320ms var\(--ease-butter\) both\}/);
+test('the logo has no drips and no animation (hub match, Dec 2026); the smoke stays gone', () => {
+  assert.doesNotMatch(css, /\.dr-svg|\.wm-drips|@keyframes drip/);
   assert.doesNotMatch(css, /\booze\b/);
-  assert.doesNotMatch(css, /animation:smoke\b/); // the smoke sits where the drift used to end (transform:none)
+  assert.doesNotMatch(css, /animation:smoke\b/);
+  assert.doesNotMatch(css, /\.wordmark[^{]*\{[^}]*animation:/);
 });
-test('reduced motion and effects off show that final frame with no motion', () => {
-  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{[^@]*\.dr-svg,\.knife,\.bg-art \.smoke,[^{]*\{animation:none!important\}/);
-  assert.match(css, /html\[data-fx="off"\] \.dr-svg,html\[data-fx="off"\] \.knife,html\[data-fx="off"\] \.bg-art \.smoke\{animation:none!important\}/);
+test('reduced motion and effects off still stop the kill splatter, the only effect left', () => {
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{[^@]*\.fx-blood \*\{animation:none!important\}/);
+  assert.match(css, /\.fx-blood \.splat,\.fx-blood \.spot\{[^}]*animation:splat/);
 });

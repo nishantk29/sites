@@ -1,39 +1,11 @@
-// Themed flourishes: blood running off the logo letters, the knife strike on the Host card, game suggestions, kill splatter.
-// Markup only; the motion lives in redesign.css (transform and opacity, off with reduced motion).
-import { esc } from './state.js';
-import { WORDMARK_SVG, WORDMARK_DRIPS } from './wordmark.js';
+// Themed flourishes: the Mafia mark and the kill splatter. Markup only; the motion lives in redesign.css.
 
-// The wordmark is outlined Limelight with the blood drips running off the letter bottoms (see tools/build-wordmark.py).
-export const wordmark = () => `<span class="sr-only">Mafia Night</span>${WORDMARK_SVG}${WORDMARK_DRIPS}`;
+// The Mafia mark is the knife and the mafia shape from the Game Night hub's Mafia box (games/hub/public/games.js).
+// It sits in one red box with the hub's 3px ink outline and hard shadow: the single accent shape in the header.
+export const mafiaMarkSvg = (cls = 'mafia-mark') => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3L29 27H19Z"/><rect x="14" y="27" width="20" height="4" rx="2"/><rect x="21" y="31" width="6" height="14" rx="3"/></svg>`;
 
-// The knife plays its strike once per browser session; later home renders show it already stuck.
-const KNIFE_KEY = 'mafia.knife';
-let knifeSeen = false;
-try { knifeSeen = sessionStorage.getItem(KNIFE_KEY) === '1'; } catch { /* private mode */ }
-export function knifeSvg() {
-  const fresh = !knifeSeen;
-  if (fresh) { knifeSeen = true; try { sessionStorage.setItem(KNIFE_KEY, '1'); } catch { /* ignore */ } }
-  return `<div class="knife${fresh ? ' is-new' : ''}" aria-hidden="true"><svg viewBox="0 0 200 70" focusable="false">
-    <path d="M6 35C40 8 96 6 134 28l20 7-20 7C96 64 40 62 6 35z" fill="#D9DEE6"/>
-    <path d="M6 35C40 8 96 6 134 28l20 7z" fill="#F3F6FA"/>
-    <path d="M30 35h104" stroke="#9AA3B0" stroke-width="2"/>
-    <path d="M30 35C60 24 96 24 128 33" fill="none" stroke="#B3121F" stroke-width="3" stroke-linecap="round" opacity=".85"/>
-    <rect x="152" y="28" width="9" height="14" rx="2" fill="#5A4636"/>
-    <rect x="161" y="30" width="38" height="10" rx="5" fill="#2A1A14"/><rect x="170" y="31" width="3" height="8" fill="#6E4A34"/><rect x="180" y="31" width="3" height="8" fill="#6E4A34"/></svg></div>`;
-}
-
-const GAMES = [
-  { href: 'https://avalon.hatethespurs.com/', cls: 'is-quest', name: 'Quest Night', line: 'Knights and traitors. A hidden-team quest for 5 to 10.',
-    icon: '<path fill="currentColor" d="M4 18h16l1-9-5 3-4-6-4 6-5-3zM5 20h14v2H5z"/>' },
-  { href: 'https://gilded.hatethespurs.com/', cls: 'is-gilded', name: 'The Gilded Chamber', line: 'Pass laws, hunt the impostor. A secret-role game for 5 to 10.',
-    icon: '<g fill="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 1l1.4 4h-2.8zM12 23l-1.4-4h2.8zM1 12l4-1.4v2.8zM23 12l-4 1.4v-2.8zM4.2 4.2l4 1.6-1.9 1.9zM19.8 19.8l-4-1.6 1.9-1.9zM19.8 4.2l-1.6 4-1.9-1.9zM4.2 19.8l1.6-4 1.9 1.9z"/></g>' },
-];
-export function suggestions() {
-  return `<section class="suggest" aria-labelledby="suggest-h"><div class="suggest-head"><h2 class="suggest-title" id="suggest-h">More from Game Night</h2>
-    <a class="suggest-all" href="https://gamenight.hatethespurs.com/">Game library</a></div>
-    <div class="suggest-grid">${GAMES.map((g) => `<a class="suggest-card ${g.cls}" href="${g.href}"><span class="suggest-token"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${g.icon}</svg></span>
-      <span class="suggest-name">${esc(g.name)}</span><span class="suggest-line">${esc(g.line)}</span></a>`).join('')}</div></section>`;
-}
+// The home header: the mark box, then the name in Geist. No display face, no drips, no animation.
+export const wordmark = () => `<span class="mark-box" aria-hidden="true">${mafiaMarkSvg()}</span><span class="wordmark-text">Mafia Night</span>`;
 
 // A short splatter behind the "Killed" card: a burst, a few spots and two runs. ~1s, transform and opacity.
 export function bloodSplat() {

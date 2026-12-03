@@ -26,6 +26,7 @@ import { callNum, checkCaption, balanceSplit, declareSides, SIDE_GROUPS } from '
 import { byTeamType } from './role-types.js';
 import { qrSvg, joinUrl } from './qr.js';
 import { hostHelpButton, hostHelpOverlay, hostHelpSettingsRow } from './host_help.js';
+import { mafiaMarkSvg } from './flair.js';
 
 const qrCache = new Map();
 const qrFor = (url) => { if (!qrCache.has(url)) qrCache.set(url, qrSvg(url, `QR code for ${url}`)); return qrCache.get(url); };
@@ -55,7 +56,7 @@ export function hostScreen(v, local) {
   const tabs = [['game', 'Game'], ['table', 'Table'], ['log', 'Log']];
   const hist = historyButtons(v); // during a game Undo and Redo take the Help spot (Help stays in the menu: How hosting works)
   return `<header class="appbar${hist ? ' has-history' : ''}${S.hist?.canRedo && hist ? ' has-redo' : ''}">
-    <a class="appbar-mark" href="#/" aria-label="Home page">${ui('brand')}<span class="appbar-mark-label">Home</span></a>
+    <a class="appbar-mark" href="#/" aria-label="Home page">${mafiaMarkSvg()}<span class="appbar-mark-label">Home</span></a>
     <div class="appbar-title">${title}</div>
     ${['night', 'day'].includes(v.phase) ? '' : phaseBadge(picon, plabel, '')}${v.phase !== 'lobby' && (timerRunning() || turnRunning()) ? toolsButton() : ''}
     ${v.phase !== 'lobby' ? rolesChip(rolesModel(v)) : ''}${hist || hostHelpButton()}<button type="button" class="icon-btn" data-a="openSettings" aria-label="Menu" title="Menu">${ui('gear')}</button>${bar}
