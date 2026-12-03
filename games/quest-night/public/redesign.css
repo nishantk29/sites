@@ -72,6 +72,8 @@ h1,h2,.phase-title,.block-title,.path-title,.sheet-title{font-family:var(--displ
 .credits-box p{max-width:70ch;line-height:1.55;margin:var(--s2) 0 0}
 .credits-box a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
 .home-faq{margin-top:var(--s2)}
+/* the footer sits 24px under the last section on phones (the home grid gap is 48px); desktop sets its own below */
+.wrap.home > .site-foot{margin-top:calc(-1 * var(--s2))}
 
 @media (min-width:900px){.site-foot{width:min(100%,1180px)}}
 .wrap.home .site-foot{width:auto;padding-inline:0;margin-inline:0}
@@ -232,8 +234,8 @@ h1,h2,.phase-title,.block-title,.path-title,.sheet-title{font-family:var(--displ
 @media (min-width:900px){
   .wrap.home{max-width:1120px;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--s7);row-gap:var(--s4);
     align-items:start;align-content:start;padding-top:var(--s4);
-    grid-template-areas:"back back" "hero host" "how join" "how rules" "how more" "faq more" "foot foot";
-    grid-template-rows:repeat(5,auto) 1fr auto}
+    grid-template-areas:"back back" "hero host" "how join" "how rules" "faq rules" "foot foot";
+    grid-template-rows:repeat(5,auto) auto}
   .wrap.home > .home-nav{grid-area:back;margin:0}
   .wrap.home > .home-hero{grid-area:hero;align-self:center;padding-top:0}
   .wrap.home .home-brand{grid-template-columns:auto auto;justify-content:start;width:max-content;padding-right:var(--s8)}
@@ -248,7 +250,7 @@ h1,h2,.phase-title,.block-title,.path-title,.sheet-title{font-family:var(--displ
   .wrap.home .how li{border-top:0;align-content:start}
   .wrap.home > .more-games{grid-area:more;margin-top:var(--s5)}
   .wrap.home .more-grid{grid-template-columns:minmax(0,1fr)}
-  .wrap.home > .site-foot{grid-area:foot;margin-top:var(--s6)}
+  .wrap.home > .site-foot{grid-area:foot;margin-top:var(--s4)}
   body:has(.wrap.home) .bg-art{background:none}
   body:has(.wrap.home) .bg-sky{display:none}
 }

@@ -145,7 +145,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
       const a = [...room.players];
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
       room.players = a;
-      log(room, 'tool', `Seats shuffled: ${seated(room).map((p) => p.name).join(', ')}.`, name, now);
+      log(room, 'tool', `Seats were shuffled. The order is ${seated(room).map((p) => p.name).join(', ')}.`, name, now);
       return ok();
     }
     case 'mode': {
@@ -282,7 +282,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
       if (msg.players) options = (hooks.alive ? hooks.alive(room) : seatIds(room)).map((id) => byId(room, id).name);
       if (options.length < 2) options = ['Yes', 'No'];
       room.poll = { q, options, votes: {}, extra: options.map(() => 0), open: true };
-      log(room, 'tool', `The host opened a tally: ${q} (${options.join(' / ')}).`, null, now);
+      log(room, 'tool', `The host opened a tally on ${q} (${options.join(' / ')}).`, null, now);
       return ok();
     }
     case 'pollVote': {

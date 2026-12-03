@@ -39,7 +39,7 @@
   --measure:66ch;
 
   /* space */
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+  --s1:var(--f-s1); --s2:var(--f-s2); --s3:var(--f-s3); --s4:var(--f-s4); --s5:var(--f-s5); --s6:var(--f-s6); --s7:var(--f-s7); --s8:var(--f-s8);
   --gutter:clamp(16px, 4vw, 40px);
   --gutter-l:max(var(--gutter), env(safe-area-inset-left));
   --gutter-r:max(var(--gutter), env(safe-area-inset-right));
