@@ -856,7 +856,9 @@ async function act(a, el) {
     case 'power': S.ui.target = d.id; render(); return;
     case 'piece': send({ type: 'mode', mode: { play: 'hybrid', [d.k]: d.v } }); return;
     case 'tallyToggle': S.ui.tally[d.id] = !S.ui.tally[d.id]; render(); return;
-    case 'skip': send({ type: 'skip', id: d.id }); return;
+    // A phase-wide skip (no player id) is the host's Random Discard or Random Enact. It takes the same rev-and-hold path as the
+    // dock, so a double tap cannot skip the Chancellor's step twice. Per-player skips stay plain: the room refuses a repeat anyway.
+    case 'skip': if (!d.id) { hostSend({ type: 'skip' }); return; } send({ type: 'skip', id: d.id }); return;
     case 'roles': showRoles(); return;
     case 'rolesSeen': S.ui.rolesSeen[S.view?.gameNo || 1] = true; render(); window.scrollTo(0, 0); return;
     case 'restart': hostSend({ type: 'restart' }); return;
