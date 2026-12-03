@@ -141,22 +141,22 @@ const dock = (inner) => `<div class="dock">${inner}</div>`;
 // Table screens (setup, wallet, end of round, scoring, game over): the Menu pill sits at the top of the dock.
 const tableDock = (inner = '') => dock(morePillHtml({ label: 'Menu', act: 'more', open: A.sheet?.kind === 'more' }) + inner);
 const qrBox = (code) => `<div class="qrbox">${qrSvg(joinUrl(location.origin, code), 'QR code to join table ' + code)}</div>`;
-const barHtml = (title, sub, right = '') => `<header class="bar rivets"><div style="flex:1"><h1 class="disp">${esc(title)}</h1><p>${esc(sub)}</p></div>${right}</header>`;
+const barHtml = (title, sub, right = '') => `<header class="bar"><div style="flex:1"><h1 class="disp">${esc(title)}</h1><p>${esc(sub)}</p></div>${right}</header>`;
 
 function startScreen() {
   const saved = store.get(K.local);
-  return `<main style="padding-top:var(--s7);gap:var(--s6)">
+  return `<nav class="top" aria-label="Game Night"><a class="link" href="https://gamenight.hatethespurs.com">All games</a></nav>
+<main style="padding-top:var(--s7);gap:var(--s6)">
  <div><h1 class="disp" style="font-size:3.4rem;line-height:.95">Brass <br>Wallet</h1><p class="tint" style="margin-top:var(--s3)">Money, loans, income and turn order for your Brass: Birmingham table. The board stays on the table.</p></div>
  <div style="display:flex;gap:var(--s3)"><span class="coin" style="width:72px;height:72px"><span>£${R.START_MONEY}</span></span><p class="sm tint" style="flex:1;align-self:center">Each player starts with £${R.START_MONEY} and income £0.</p></div>
  <section style="display:grid;gap:var(--s2)"><p class="grp">Join a table</p><form class="field${A.err && A.page === 'start' ? ' err' : ''}" data-form="join"><input id="code" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Room code" aria-label="Room code" value="${esc(A.draft.code || '')}" data-in="code"><button class="add" type="submit"${A.busy ? ' disabled' : ''}>Join</button></form>
  ${A.err ? `<p class="why" role="alert" style="text-align:left;color:oklch(80% 0.1 50)">${esc(A.err)}</p>` : ''}</section>
  <p class="sm tint">No internet? <button class="link" data-act="local">Play on this phone only</button>${saved ? ` <button class="link" data-act="resume">Resume the saved table</button>` : ''}</p>
-</main>${dock(`<button class="btn pri" data-act="create"${A.busy ? ' disabled' : ''}>Start a table</button>`)}${gamesFooter()}`;
+</main>${dock(`<button class="btn pri" data-act="create"${A.busy ? ' disabled' : ''}>Start a table</button>`)}${creditsFooter()}`;
 }
-// The family of games, on the home screen only. Brass Wallet is this page, so it is named but not linked.
-const GAMES = [['Mafia Night', 'https://mafia.hatethespurs.com'], ['Quest Night', 'https://avalon.hatethespurs.com'], ['The Gilded Chamber', 'https://gilded.hatethespurs.com'], ['Brass Wallet', ''], ['The Odd Card', 'https://oddcard.hatethespurs.com']];
-const gamesFooter = () => `<footer class="games"><a class="link" href="https://gamenight.hatethespurs.com">All games</a>
- <ul>${GAMES.map(([n, u]) => `<li>${u ? `<a class="link" href="${u}">${n}</a>` : `<span aria-current="page">${n}</span>`}</li>`).join('')}</ul></footer>`;
+// Credits only: the one footer on the home screen. Credits is a disclosure styled as a link, so it works without JavaScript.
+const creditsFooter = () => `<footer class="credits"><details><summary>Credits</summary>
+ <p class="sm">Brass: Birmingham is published by Roxley. This is an unofficial companion app. It uses no Roxley art and copies no rules text. Numbers come from the Roxley rulebook v2018.11. The type is Geist, under the SIL Open Font License 1.1.</p></details></footer>`;
 
 function joinScreen() {
   const l = A.lobby || {};
@@ -357,7 +357,7 @@ function render() {
   // while it is open (room update, Show QR) swaps the nodes with no motion and keeps focus on the same row.
   const oldMenu = $app.querySelector('.menu-sh');
   const menuFocus = oldMenu && oldMenu.contains(active) ? [...oldMenu.querySelectorAll('button')].indexOf(active) : -1;
-  $app.innerHTML = `${A.mode === 'room' && !A.conn ? `<p class="banner" role="status" id="reconnecting">Reconnecting…</p>` : ''}<div class="screen grain"${v && A.sheet ? ' inert' : ''}>${body()}</div>${v ? sheetHtml(v) : ''}${A.flash ? `<p class="flash" role="status">${esc(A.flash)}</p>` : ''}`;
+  $app.innerHTML = `${A.mode === 'room' && !A.conn ? `<p class="banner" role="status" id="reconnecting">Reconnecting…</p>` : ''}<div class="screen"${v && A.sheet ? ' inert' : ''}>${body()}</div>${v ? sheetHtml(v) : ''}${A.flash ? `<p class="flash" role="status">${esc(A.flash)}</p>` : ''}`;
   if (keep) { const el = document.getElementById(keep.id); if (el) { el.value = keep.val; el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch { /* not text */ } } }
   else if (A.sheet?.focus) { const el = document.getElementById(A.sheet.focus); A.sheet.focus = null; el?.focus(); }
   const menu = $app.querySelector('.menu-sh'), pill = $app.querySelector('.more-pill');
