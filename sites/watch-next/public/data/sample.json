@@ -1,0 +1,430 @@
+[
+  {
+    "id": "sample:movie:inception",
+    "type": "movie",
+    "title": "Inception",
+    "year": 2010,
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Adventure"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:the-dark-knight",
+    "type": "movie",
+    "title": "The Dark Knight",
+    "year": 2008,
+    "genres": [
+      "Drama",
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:spirited-away",
+    "type": "movie",
+    "title": "Spirited Away",
+    "year": 2001,
+    "genres": [
+      "Animation",
+      "Family",
+      "Fantasy"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:paddington-2",
+    "type": "movie",
+    "title": "Paddington 2",
+    "year": 2017,
+    "genres": [
+      "Comedy",
+      "Family",
+      "Adventure"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:heat",
+    "type": "movie",
+    "title": "Heat",
+    "year": 1995,
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:knives-out",
+    "type": "movie",
+    "title": "Knives Out",
+    "year": 2019,
+    "genres": [
+      "Mystery",
+      "Comedy",
+      "Crime"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:arrival",
+    "type": "movie",
+    "title": "Arrival",
+    "year": 2016,
+    "genres": [
+      "Science Fiction",
+      "Drama",
+      "Mystery"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:hunt-for-the-wilderpeople",
+    "type": "movie",
+    "title": "Hunt for the Wilderpeople",
+    "year": 2016,
+    "genres": [
+      "Comedy",
+      "Adventure",
+      "Drama"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:mad-max-fury-road",
+    "type": "movie",
+    "title": "Mad Max: Fury Road",
+    "year": 2015,
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Adventure"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:whiplash",
+    "type": "movie",
+    "title": "Whiplash",
+    "year": 2014,
+    "genres": [
+      "Drama",
+      "Music"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:get-out",
+    "type": "movie",
+    "title": "Get Out",
+    "year": 2017,
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:before-sunrise",
+    "type": "movie",
+    "title": "Before Sunrise",
+    "year": 1995,
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:the-grand-budapest-hotel",
+    "type": "movie",
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Adventure"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:the-fellowship-of-the-ring",
+    "type": "movie",
+    "title": "The Fellowship of the Ring",
+    "year": 2001,
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Action"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:coco",
+    "type": "movie",
+    "title": "Coco",
+    "year": 2017,
+    "genres": [
+      "Animation",
+      "Family",
+      "Music",
+      "Fantasy"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:chef",
+    "type": "movie",
+    "title": "Chef",
+    "year": 2014,
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:the-matrix",
+    "type": "movie",
+    "title": "The Matrix",
+    "year": 1999,
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:jaws",
+    "type": "movie",
+    "title": "Jaws",
+    "year": 1975,
+    "genres": [
+      "Thriller",
+      "Horror",
+      "Adventure"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:movie:hidden-figures",
+    "type": "movie",
+    "title": "Hidden Figures",
+    "year": 2016,
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:breaking-bad",
+    "type": "tv",
+    "title": "Breaking Bad",
+    "year": 2008,
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:the-bear",
+    "type": "tv",
+    "title": "The Bear",
+    "year": 2022,
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:severance",
+    "type": "tv",
+    "title": "Severance",
+    "year": 2022,
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi & Fantasy"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:ted-lasso",
+    "type": "tv",
+    "title": "Ted Lasso",
+    "year": 2020,
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:dark",
+    "type": "tv",
+    "title": "Dark",
+    "year": 2017,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:fleabag",
+    "type": "tv",
+    "title": "Fleabag",
+    "year": 2016,
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:avatar-the-last-airbender",
+    "type": "tv",
+    "title": "Avatar: The Last Airbender",
+    "year": 2005,
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:only-murders-in-the-building",
+    "type": "tv",
+    "title": "Only Murders in the Building",
+    "year": 2021,
+    "genres": [
+      "Comedy",
+      "Mystery"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:succession",
+    "type": "tv",
+    "title": "Succession",
+    "year": 2018,
+    "genres": [
+      "Drama"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:attack-on-titan",
+    "type": "tv",
+    "title": "Attack on Titan",
+    "year": 2013,
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:parks-and-recreation",
+    "type": "tv",
+    "title": "Parks and Recreation",
+    "year": 2009,
+    "genres": [
+      "Comedy"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:chernobyl",
+    "type": "tv",
+    "title": "Chernobyl",
+    "year": 2019,
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:mare-of-easttown",
+    "type": "tv",
+    "title": "Mare of Easttown",
+    "year": 2021,
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:schitt-s-creek",
+    "type": "tv",
+    "title": "Schitt's Creek",
+    "year": 2015,
+    "genres": [
+      "Comedy"
+    ],
+    "rating": null,
+    "poster": null
+  },
+  {
+    "id": "sample:tv:stranger-things",
+    "type": "tv",
+    "title": "Stranger Things",
+    "year": 2016,
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi & Fantasy"
+    ],
+    "rating": null,
+    "poster": null
+  }
+]

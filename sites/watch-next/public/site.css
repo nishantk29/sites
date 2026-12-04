@@ -1,0 +1,36 @@
+/* Watch Next layout. Uses design-system tokens only; the one accent is set here. */
+:root { --accent: #1d5f8a; --accent-ink: #f4efe6; }
+.skip{position:absolute;left:-9999px}.skip:focus{left:var(--s4);top:var(--s4);z-index:10;background:var(--bg);padding:var(--s2) var(--s3)}
+.muted{color:var(--ink-2)}
+.hero{padding:var(--s8) 0 var(--s7)}
+.hero__in{display:grid;gap:var(--s5);max-width:880px}
+.hero .lead{font-size:var(--fs-title3);line-height:1.38;color:var(--ink-2);max-width:34rem;letter-spacing:var(--tr-title3)}
+.notice{margin:0;padding:var(--s3) var(--s4);border:var(--line) solid var(--ink);color:var(--ink);max-width:40rem}
+.split{display:grid;gap:var(--s7)}
+.field-label{display:block;font-weight:var(--w-medium);margin-bottom:var(--s2)}
+.field-row{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.field-row input{flex:1 1 220px;min-height:44px;padding:var(--s2) var(--s3);border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--bg);color:var(--ink);font:inherit}
+.rows,.picks{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;gap:var(--s4)}
+.row{display:flex;gap:var(--s4);align-items:center;padding:var(--s3);border:var(--line) solid var(--ink);border-radius:var(--r-panel);box-shadow:var(--shadow)}
+.row-text{flex:1 1 auto;display:grid;gap:var(--s2);min-width:0}
+.title-line{margin:0;overflow-wrap:anywhere}
+.empty{color:var(--ink-2)}
+.poster{width:92px;height:138px;object-fit:cover;border:var(--line) solid var(--ink);flex:none}
+.reasons{margin:0;padding-left:1.2em;color:var(--ink-2)}
+.controls{display:grid;gap:var(--s5);margin-top:var(--s5)}
+.moods{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.moods legend{padding:0}
+.moods label{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s3);border:var(--line) solid var(--ink);border-radius:var(--r-control);cursor:pointer}
+.moods label:has(input:checked){background:var(--accent);color:var(--accent-ink)}
+.moods input{width:18px;height:18px;accent-color:var(--accent)}
+.kind select{min-height:44px;padding:0 var(--s3);border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--bg);color:var(--ink);font:inherit}
+.pick{align-items:flex-start}
+.tmdb-logo{display:block}
+.nk-btn{min-height:44px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (min-width:900px){
+  .hero{padding:var(--s9) 0 var(--s8)}
+  .split{grid-template-columns:1fr 1fr;align-items:start}
+  .controls{grid-template-columns:auto auto auto;align-items:end;justify-content:start}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
