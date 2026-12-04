@@ -560,7 +560,7 @@ details.ios-group:not([open]) > *:not(summary) { display: none; }
 .ios-credit-list img { width: 120px; height: 80px; object-fit: cover; border-radius: 12px; }
 .ios-credit-list a { color: var(--ios-blue); }
 
-/* Hub look (Nishant, 2026-12-03): paper and ink, heavy outlines on the stat tiles and panels.
+/* Hub look (2026-12-03): paper and ink, heavy outlines on the stat tiles and panels.
    Outlines and shadows only, no border or size change, so the photos, the score ring and the
    bottom button keep their exact positions. The chart blue and the button are not touched. */
 :root {

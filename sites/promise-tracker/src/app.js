@@ -8,6 +8,7 @@ import { readFilters } from './filters.js';
 import { handleReview } from './review.js';
 import { runJob } from './job.js';
 import { handleIngest } from './ingest.js';
+import { handleTestRun } from './test-run.js';
 import { withOverlays } from './overlays.js';
 import { servePhoto } from './photos.js';
 
@@ -64,6 +65,11 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
 
     if (path === '/review' || path === '/review.json' || path.startsWith('/review/')) {
       const res = await handleReview(request, env, politicians, url);
+      for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
+      return res;
+    }
+    if (path === '/ingest/test-run') {
+      const res = await handleTestRun(request, env, politicians);
       for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
       return res;
     }
