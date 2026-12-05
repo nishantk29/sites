@@ -9,7 +9,8 @@ export const CAP = 400;
 export const PRESS_MIN = 100;
 export const PRESS_MAX = 150;
 
-const SKIP_CTX = /prefers-reduced-motion:\s*reduce|data-fx="off"|html\.flat(?![\w-])|\.is-settled/;
+// .bg-scene: decorative scenery behind the page may loop slowly (decided 2026-12-05, see AGENTS.md)
+const SKIP_CTX = /prefers-reduced-motion:\s*reduce|data-fx="off"|html\.flat(?![\w-])|\.is-settled|\.bg-scene\b/;
 const PROPS = /(?<![\w-])(animation|animation-duration|animation-delay|transition|transition-duration|transition-delay)\s*:([^;{}]*)/g;
 
 export function listFiles(pub) {
@@ -211,6 +212,7 @@ export function loops(sources, pub) {
   const bad = [];
   for (const { file, css } of sources) {
     for (const m of css.matchAll(/(?<![\w-])animation(-iteration-count)?\s*:([^;{}]*)/g)) {
+      if (/\.bg-scene\b/.test(ctxAt(css, m.index))) continue; // ambient scenery may loop
       if (/\binfinite\b/.test(m[2])) bad.push(`${file}: animation${m[1] || ''}:${m[2].trim()}`);
       else if (m[1]) { const n = parseFloat(m[2]); if (!(n <= 1)) bad.push(`${file}: animation-iteration-count:${m[2].trim()}`); }
     }

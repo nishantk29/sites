@@ -284,3 +284,19 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 /* the hub's box look on the home panels: a heavy ink edge and a hard shadow, the same as Mafia Night. Quest keeps its navy and gold. */
 .wrap.home .path{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
 .wrap.home .path .path-title{font-weight:800;letter-spacing:-.02em}
+
+/* ---- Quest scenery and the shield mascot. The compass turns slowly behind the page (an exempt ambient loop, AGENTS.md). ---- */
+.wrap{position:relative;z-index:1}
+.bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:var(--f-ink);opacity:.06}
+.bg-scene .bg-compass{position:absolute;top:-6%;left:-14%;width:min(60vw,20rem);height:auto;animation:compass-sway 18s ease-in-out infinite alternate}
+@keyframes compass-sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.shield{display:block;width:min(5.5rem,22vw);height:auto;margin:0 auto var(--s3);cursor:pointer;touch-action:manipulation}
+.sh-body{fill:var(--gold,#E0AE52);stroke:var(--f-ink);stroke-width:3;stroke-linejoin:round}
+.sh-band{fill:var(--blood,#1D1D68)}
+.sh-eye{fill:var(--f-ink);transform-box:fill-box;transform-origin:center}
+.sh-mouth{stroke:var(--f-ink);stroke-width:3}
+.shield.wiggle{animation:shield-wiggle 380ms var(--ease-out,cubic-bezier(.2,.8,.2,1)) 1 both;transform-origin:50% 90%}
+.shield.blink .sh-eye{animation:shield-blink 260ms var(--ease-out,cubic-bezier(.2,.8,.2,1)) 1 both}
+@keyframes shield-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(5deg)}}
+@keyframes shield-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.bg-scene .bg-compass,.shield.wiggle,.shield.blink .sh-eye{animation:none !important}}
