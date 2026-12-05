@@ -189,6 +189,20 @@ html[data-theme="dark"] .result--lost .result-title{color:#F26B66}
   transition:opacity calc(160ms * var(--dur-scale)) var(--f-ease),transform calc(160ms * var(--dur-scale)) var(--f-ease)}
 .cb-toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---- vault scene: a faint dial and four tumblers behind the game. Decorative, so it never gets in the way of text or taps. ---- */
+.cb-main{position:relative;z-index:1}
+.cb-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:var(--f-ink);opacity:.085}
+.cb-dial{position:absolute;top:-7rem;right:-11rem;width:min(40rem,130vw);height:auto}
+.cb-tumblers{position:absolute;left:4%;bottom:6%;width:min(9rem,30vw);height:auto}
+html[data-fx="on"] .cb-dial-ring{transform-box:fill-box;transform-origin:center;animation:cb-dial-try calc(9000ms * var(--dur-scale)) var(--f-ease) infinite alternate}
+html[data-fx="on"] .cb-tumbler{animation:cb-tumble calc(4500ms * var(--dur-scale)) var(--f-ease) infinite alternate}
+html[data-fx="on"] .cb-tumbler:nth-child(2){animation-duration:calc(5500ms * var(--dur-scale));animation-delay:calc(-1500ms * var(--dur-scale))}
+html[data-fx="on"] .cb-tumbler:nth-child(3){animation-duration:calc(3500ms * var(--dur-scale));animation-delay:calc(-2500ms * var(--dur-scale))}
+html[data-fx="on"] .cb-tumbler:nth-child(4){animation-duration:calc(6500ms * var(--dur-scale));animation-delay:calc(-4000ms * var(--dur-scale))}
+@keyframes cb-dial-try{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes cb-tumble{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.cb-dial-ring,.cb-tumbler{animation:none !important}}
+
 /* ---- motion: transform and opacity only, all at --dur-scale ---- */
 @media (prefers-reduced-motion:no-preference){
   html[data-fx="on"] .hero-peg{animation:cb-drop calc(320ms * var(--dur-scale)) var(--f-ease) both;animation-delay:calc(var(--i) * 90ms * var(--dur-scale))}
