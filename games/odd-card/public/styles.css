@@ -313,3 +313,28 @@ button.gw:active{background:var(--gold)}
 .more-pill[aria-expanded="true"]{opacity:0}
 .more-ghost{pointer-events:none}
 html.flat .more-pill{transform:none!important}
+
+/* ---- Odd, the card mascot, and the speech-bubble scenery ---- */
+.wrap{position:relative;z-index:1}
+.bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:var(--f-ink);opacity:.07}
+.bg-scene .od-bubble{position:absolute;width:8rem;height:auto;animation:od-drift 12s ease-in-out infinite alternate}
+.bg-scene .od-bubble.b1{top:8%;left:-3%;width:9rem}
+.bg-scene .od-bubble.b2{top:30%;right:-2%;width:7rem;animation-duration:15s}
+.bg-scene .od-bubble.b3{bottom:14%;left:6%;width:8rem;animation-duration:10s}
+.bg-scene .od-bubble.b4{bottom:-2%;right:10%;width:10rem;animation-duration:17s}
+.bg-scene .od-bubble.b5{top:58%;left:72%;width:6rem;animation-duration:13s}
+@keyframes od-drift{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
+.od-mascot{display:block;width:min(6.5rem,26vw);height:auto;margin:0 auto;cursor:pointer;touch-action:manipulation}
+.od-mascot .od-card{transform-box:fill-box;transform-origin:center}
+.od-face{fill:var(--ivory);stroke:#111114;stroke-width:3}
+.od-leg{fill:var(--gold);stroke:#111114;stroke-width:2}
+.od-eye{fill:#111114;transform-box:fill-box;transform-origin:center}
+.od-q,.od-x{font:700 34px/1 var(--f-display-font);fill:var(--felt)}
+.od-x{display:none;fill:var(--red)}
+.od-mascot[data-mood="reveal"] .od-q{display:none}
+.od-mascot[data-mood="reveal"] .od-x{display:inline}
+.od-mascot.poke .od-card{animation:od-wiggle 380ms var(--ease-pop) 1 both}
+.od-mascot.blink .od-eye{animation:od-blink 260ms var(--ease-pop) 1 both}
+@keyframes od-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}70%{transform:rotate(5deg)}}
+@keyframes od-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.od-bubble,.od-mascot .od-card,.od-eye{animation:none !important}}

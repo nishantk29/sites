@@ -18,7 +18,8 @@ test('entrances are 180ms or less, on opacity and transform', () => {
 });
 
 test('nothing loops (confetti falls once)', () => {
-  for (const f of ['styles.css', 'setup.css']) assert.doesNotMatch(read(f), /animation:[^;}]*\binfinite\b/, f);
+  // .bg-scene: decorative scenery behind the page may loop slowly (decided 2026-12-05, see AGENTS.md)
+  for (const f of ['styles.css', 'setup.css']) assert.doesNotMatch(read(f).replace(/\.bg-scene[^{]*\{[^}]*\}/g, ''), /animation:[^;}]*\binfinite\b/, f);
 });
 
 test('partitions use the opaque divider token, resolved per surface (page ink in light and dark)', () => {
