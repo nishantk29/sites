@@ -35,6 +35,11 @@ if(hub&&!r&&!off&&(location.hash===''||location.hash==='#/'))d.className+=' hub-
 <!-- pwa:end -->
 </head>
 <body>
+<div class="bg-scene" aria-hidden="true">
+  <svg class="bg-moon" viewBox="0 0 200 200" focusable="false"><circle cx="100" cy="100" r="84" fill="currentColor"/></svg>
+  <svg class="bg-fog f1" viewBox="0 0 400 120" focusable="false"><ellipse cx="200" cy="60" rx="190" ry="34" fill="currentColor"/></svg>
+  <svg class="bg-fog f2" viewBox="0 0 400 120" focusable="false"><ellipse cx="200" cy="60" rx="180" ry="30" fill="currentColor"/></svg>
+</div>
 <div id="app"><main class="wrap home splash" aria-busy="true"><a class="hub-link" href="https://gamenight.hatethespurs.com/"><span>All games</span></a><div class="home-hero"><h1 class="wordmark"><span class="mark-box" aria-hidden="true"><svg class="mafia-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3L29 27H19Z"/><rect x="14" y="27" width="20" height="4" rx="2"/><rect x="21" y="31" width="6" height="14" rx="3"/></svg></span><span class="wordmark-text">Mafia Night</span></h1></div></main></div>
 <script>(function(d){if(!/\bhub-in\b/.test(d.className))return;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}})(document.documentElement)</script>
 <div id="fx" aria-live="off"></div>

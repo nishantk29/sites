@@ -188,6 +188,21 @@ function pausedBanner() {
 let introDone = false;
 // The first home paint rises in section by section (transform + opacity); every later render is plain.
 const introOnce = () => { if (introDone) return ''; introDone = true; return ' home-intro'; };
+// Fedora, the detective mascot on the home screen. One eye, a hat that tips on a tap. Motion is one-shot (blink and
+// tip are classes that come off when they end), so nothing loops.
+function fedora() {
+  return `<svg class="fedora" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <g class="fedora-hat"><path class="fh-brim" d="M14 62 Q60 74 106 62 Q60 50 14 62Z"/><path class="fh-crown" d="M34 60 Q34 24 60 24 Q86 24 86 60 Q60 66 34 60Z"/><rect class="fh-band" x="34" y="54" width="52" height="6" rx="2"/></g>
+    <ellipse class="fh-eye" cx="60" cy="86" rx="7" ry="8"/>
+    <path class="fh-coat" d="M24 118 Q24 96 60 96 Q96 96 96 118Z"/></svg>`;
+}
+const pulse = (el, cls) => {
+  el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls);
+  el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
+};
+setInterval(() => document.querySelectorAll('.fedora:not(.blink)').forEach((m) => pulse(m, 'blink')), 4800);
+document.addEventListener('click', (ev) => { const m = ev.target.closest?.('.fedora'); if (m) pulse(m, 'tip'); });
+
 function home() {
   const hostCodes = Object.keys(localStorage).filter((k) => k.startsWith('mafia.host.')).map((k) => k.slice(11));
   const playCodes = Object.keys(localStorage).filter((k) => k.startsWith('mafia.player.')).map((k) => k.slice(13));
@@ -195,6 +210,7 @@ function home() {
   return `<main class="wrap home${intro}">
     <a class="hub-link" href="https://gamenight.hatethespurs.com/">${ui('caret-down')}<span>All games</span></a>
     <div class="home-hero">
+      ${fedora()}
       <div class="card-fan" aria-hidden="true"><span class="rcard-back"><span class="rcard-back-mark">${ui('brand')}</span></span></div>
       <h1 class="wordmark">${wordmark()}</h1>
       <p class="lede">Choose how you want to play.</p>
