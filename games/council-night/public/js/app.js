@@ -204,10 +204,25 @@ const hubLink = `<a class="hub-link" href="${HUB}"><svg viewBox="0 0 24 24" aria
 function siteFooter() {
   return `<footer class="site-foot"><div class="foot-row">${dimBtn("Low light")}<details class="credits-box"><summary>Credits</summary><p>Every board icon in this game was drawn for it. Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></div></footer>`;
 }
+// Boss, the gilded mask on the home screen: the Boss hides behind it. A tap tilts it; the blink is one-shot, so nothing loops.
+function bossMask() {
+  return `<svg class="gc-mask" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <path class="gm-face" d="M18 46Q60 18 102 46Q102 84 60 108Q18 84 18 46Z"/>
+    <path class="gm-eye" d="M32 58Q42 50 52 58Q42 66 32 58Z"/><path class="gm-eye" d="M68 58Q78 50 88 58Q78 66 68 58Z"/>
+    <path class="gm-smile" d="M46 84Q60 92 74 84" fill="none" stroke-linecap="round"/></svg>`;
+}
+const maskPulse = (el, cls) => {
+  el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls);
+  el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
+};
+setInterval(() => document.querySelectorAll('.gc-mask:not(.blink)').forEach((m) => maskPulse(m, 'blink')), 5600);
+document.addEventListener('click', (e) => { const m = e.target.closest?.('.gc-mask'); if (m) maskPulse(m, 'tilt'); });
+
 function home() {
   const mine = Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}.player.`)).map((k) => k.slice(KEY.length + 8));
   return `<main class="wrap home">
     <nav class="home-nav" aria-label="Game Night">${hubLink}</nav>
+    ${bossMask()}
     <header class="home-head"><div class="home-brand"><span class="logo-mark" aria-hidden="true">${art('sun')}</span>
       <div><p class="home-meta">5–10 players, one phone each</p><h1 class="wordmark">The Gilded Chamber</h1></div></div></header>
     <section class="home-hero"><p class="lede">Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss.</p>
