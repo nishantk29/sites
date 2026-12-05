@@ -40,3 +40,17 @@ export const icons = {
 
 // Small Odd Card mark (SVG, 64x64) for link cards.
 export const oddIcon = () => `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="52" rx="7" fill="#111114" stroke="#F5C542" stroke-width="3"/><path fill="#FFF7E6" d="M14 26c4-3 8-4 18-4s14 1 18 4l-3 4c-4-2-9-3-15-3s-11 1-15 3zM22 22c0-8 4-13 10-13s10 5 10 13c-4-2-7-3-10-3s-6 1-10 3z"/><circle cx="32" cy="43" r="8" fill="none" stroke="#1FB6B0" stroke-width="4"/><circle cx="32" cy="43" r="2.5" fill="#1FB6B0"/></svg>`;
+
+// Odd, the playing-card mascot. A question mark on the home screen; an exclamation mark on the reveal.
+// The pose comes from data-mood. Blink and tap wiggle are one-shot classes, not loops (the play-once rule).
+export const oddMascot = (mood = 'idle') => `<svg class="od-mascot" data-mood="${mood}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+  <g class="od-card"><rect class="od-face" x="26" y="10" width="68" height="92" rx="14"/>
+  <ellipse class="od-eye" cx="50" cy="44" rx="4" ry="4.8"/><ellipse class="od-eye" cx="70" cy="44" rx="4" ry="4.8"/>
+  <text class="od-q" x="60" y="86" text-anchor="middle">?</text><text class="od-x" x="60" y="86" text-anchor="middle">!</text></g>
+  <rect class="od-leg" x="38" y="100" width="10" height="13" rx="5"/><rect class="od-leg" x="72" y="100" width="10" height="13" rx="5"/></svg>`;
+
+// Speech-bubble scenery for behind the page (decorative; see the ambient-background rule in AGENTS.md).
+export const oddBubbles = () => {
+  const b = '<path d="M8 4h64a4 4 0 0 1 4 4v40a4 4 0 0 1-4 4H30L16 62V52H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="28" r="4" fill="currentColor"/><circle cx="40" cy="28" r="4" fill="currentColor"/><circle cx="56" cy="28" r="4" fill="currentColor"/>';
+  return ['b1','b2','b3','b4','b5'].map((k) => `<svg class="od-bubble ${k}" viewBox="0 0 80 64" focusable="false">${b}</svg>`).join('');
+};
