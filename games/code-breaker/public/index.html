@@ -26,6 +26,23 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the game</a>
+<!-- Decorative vault scene behind the game (noir: a dial and four tumblers). Hidden from assistive tech; motion only when data-fx="on". -->
+<div class="cb-scene" aria-hidden="true">
+  <svg class="cb-dial" viewBox="0 0 400 400" focusable="false">
+    <g class="cb-dial-ring">
+      <circle cx="200" cy="200" r="178" fill="none" stroke="currentColor" stroke-width="16" stroke-dasharray="2 12"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="200" cy="200" r="96" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M200 26v22" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <svg class="cb-tumblers" viewBox="0 0 120 200" focusable="false">
+    <rect class="cb-tumbler" x="6" y="30" width="20" height="140" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+    <rect class="cb-tumbler" x="36" y="30" width="20" height="140" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+    <rect class="cb-tumbler" x="66" y="30" width="20" height="140" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+    <rect class="cb-tumbler" x="96" y="30" width="20" height="140" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+  </svg>
+</div>
 <header class="f-header cb-header" id="site-header">
   <a class="cb-brand" id="home-link" href="/" data-home aria-label="Code Breaker home">
     <svg class="cb-brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#1B1410"/><circle cx="10" cy="10" r="4.4" fill="#F2605F"/><rect x="17.6" y="5.6" width="8.8" height="8.8" rx="2" fill="#5B97FF"/><path d="M10 17.4 14.6 26H5.4z" fill="#43C783"/><circle cx="22" cy="22" r="4.4" fill="none" stroke="#E0AE52" stroke-width="2.4"/></svg>
