@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 const pub = new URL('../public/', import.meta.url);
 const rd = (f) => readFileSync(new URL(f, pub), 'utf8');
-const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
+// .bg-scene: decorative scenery behind the page may loop slowly (decided 2026-12-05, see AGENTS.md)
+const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\.bg-scene[^{]*\{[^}]*\}/g, '');
 const css = readdirSync(pub).filter((f) => f.endsWith('.css')).map((f) => [f, strip(rd(f))]);
 const js = readdirSync(new URL('js/', pub)).filter((f) => f.endsWith('.js')).map((f) => [`js/${f}`, rd(`js/${f}`)]);
 const all = [...css, ['index.html', rd('index.html')], ...js, ...readdirSync(pub).filter((f) => f.endsWith('.js')).map((f) => [f, rd(f)])];

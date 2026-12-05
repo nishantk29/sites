@@ -191,6 +191,21 @@ function siteFooter() {
 const CHEV_L = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 
+// Shield, the knight mascot on the home screen: a shield with a face. A tap wiggles it; the blink is one-shot, so nothing loops.
+function shieldMascot() {
+  return `<svg class="shield" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <path class="sh-body" d="M26 20 60 10 94 20V62Q94 96 60 110Q26 96 26 62Z"/>
+    <path class="sh-band" d="M34 46H86V54H34Z"/>
+    <ellipse class="sh-eye" cx="48" cy="50" rx="4" ry="4.6"/><ellipse class="sh-eye" cx="72" cy="50" rx="4" ry="4.6"/>
+    <path class="sh-mouth" d="M48 74Q60 84 72 74" fill="none" stroke-linecap="round"/></svg>`;
+}
+const shieldPulse = (el, cls) => {
+  el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls);
+  el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
+};
+setInterval(() => document.querySelectorAll('.shield:not(.blink)').forEach((m) => shieldPulse(m, 'blink')), 5200);
+document.addEventListener('click', (e) => { const m = e.target.closest?.('.shield'); if (m) shieldPulse(m, 'wiggle'); });
+
 function home() {
   const mine = Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}.player.`)).map((k) => k.slice(KEY.length + 8));
   // a sample quest track at 5 players: seal size follows party size, the last two show their quest's party size
@@ -198,6 +213,7 @@ function home() {
   return `<main class="wrap home">
     <nav class="home-nav" aria-label="Game Night"><a class="hub-link" href="${HUB}">${CHEV_L}All games</a></nav>
     <div class="home-hero">
+      ${shieldMascot()}
       <div class="home-brand"><span class="logo-mark" aria-hidden="true">${art('crown')}</span>
         <h1 class="wordmark"><span>Quest</span> <span>Night</span></h1><svg class="tower" viewBox="0 0 56 84" aria-hidden="true" focusable="false"><path d="M13 84V34h-3v-8h5v-4h4v4h4v-4h4v4h4v-4h4v4h4v8h-3v50z" fill="#1D1D68"/><path d="M19 84V58a6 6 0 0 1 12 0v26z" fill="#0B0B3A"/><rect x="21.5" y="38" width="4" height="9" rx="2" fill="#F6D98A"/><rect x="24.8" y="2" width="2.2" height="22" rx="1" fill="#B7A66C"/><path class="pennant" d="M27 3c8 3 13-3 22 1.5L44.5 11 49 18c-9-4-14 2-22-1z" fill="#E0AE52"/></svg></div>
       <p class="lede">A hidden-loyalty party game, played on phones.</p>
