@@ -1674,3 +1674,23 @@ html[data-fx="off"] .reveal-rows .cast-row{animation:none}
 .fx-victory-burst{position:fixed;inset:0;pointer-events:none;z-index:50}
 .end-actions{display:grid;gap:var(--s2);width:100%}
 .end-actions .btn{width:100%;white-space:nowrap}
+
+/* ---- night scenery (moon, fog banks) behind the page: slow, low contrast; exempt from the loop rule (AGENTS.md) ---- */
+.bg-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;color:var(--f-ink);opacity:.06}
+.bg-scene .bg-moon{position:absolute;top:6%;right:-6%;width:min(70vw,22rem);height:auto}
+.bg-scene .bg-fog{position:absolute;left:-20%;width:140%;height:auto;animation:fog-drift 18s ease-in-out infinite alternate}
+.bg-scene .bg-fog.f1{top:38%}
+.bg-scene .bg-fog.f2{top:70%;animation-duration:24s;animation-delay:-6s}
+@keyframes fog-drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+/* ---- fedora mascot on the home hero ---- */
+.fedora{display:block;width:min(5.5rem,22vw);height:auto;margin:0 auto;cursor:pointer;touch-action:manipulation}
+.fedora .fedora-hat{transform-box:fill-box;transform-origin:center bottom}
+.fh-brim,.fh-crown{fill:#17171C;stroke:var(--f-ink);stroke-width:2.5;stroke-linejoin:round}
+.fh-band{fill:var(--blood)}
+.fh-coat{fill:none;stroke:var(--f-ink);stroke-width:2.5}
+.fh-eye{fill:var(--gold,#F5C542);transform-box:fill-box;transform-origin:center}
+.fedora.tip .fedora-hat{animation:fedora-tip 380ms var(--ease-out,cubic-bezier(.2,.8,.2,1)) 1 both}
+.fedora.blink .fh-eye{animation:fedora-blink 260ms var(--ease-out,cubic-bezier(.2,.8,.2,1)) 1 both}
+@keyframes fedora-tip{0%,100%{transform:rotate(0)}40%{transform:rotate(-12deg) translateY(-2px)}}
+@keyframes fedora-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.bg-scene .bg-fog,.fedora.tip .fedora-hat,.fedora.blink .fh-eye{animation:none !important}}

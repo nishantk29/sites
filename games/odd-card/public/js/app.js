@@ -1,6 +1,6 @@
 // The Odd Card: host UI. All rules live in engine.js; this file renders state and dispatches actions.
 import * as E from './engine.js';
-import { esc, titleArt, icons } from './art.js';
+import { esc, titleArt, icons, oddMascot, oddBubbles } from './art.js';
 import { faqResults } from './faq.js';
 import { holdCard, holdEnd, initHold, ODD_TEXT } from './holdcard.js';
 import * as P from './phones.js';
@@ -80,7 +80,7 @@ function homeHTML() {
   const lastRoom = P.lastRoom();
   const rejoin = lastRoom ? action('rejoin', 'Rejoin', `Room ${esc(lastRoom)}`) : '';
   const resume = g && g.phase !== 'over' ? action('resume', 'Resume game', `Round ${g.round.no}, ${g.names.length} players`) : '';
-  return `<main class="wrap home">${allGamesLink(icons.back())}<header>${titleArt()}<h1>The Odd Card</h1><p class="sub">Everyone knows the secret word except one player. Find them.</p><p class="count">For 4 to 12 players</p></header>
+  return `<main class="wrap home">${allGamesLink(icons.back())}<header>${oddMascot()}${titleArt()}<h1>The Odd Card</h1><p class="sub">Everyone knows the secret word except one player. Find them.</p><p class="count">For 4 to 12 players</p></header>
   <div class="home-grid"><div class="actions">
     ${action('play', 'Host a game', 'Everyone on their own phone, or one phone passed around', 'primary')}
     ${action('phones', 'Join a game', 'Type the room code or scan the QR code')}${rejoin}${resume}
@@ -166,7 +166,7 @@ function scoreBody(g) {
 
 function gameHTML() {
   const g = G(), r = g.round, p = g.phase;
-  const body = { deal: dealBody, pass: passBody, grid: gridBody, clues: cluesBody, vote: voteBody, reveal: revealBody, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody }[p](g);
+  const body = { deal: dealBody, pass: passBody, grid: gridBody, clues: cluesBody, vote: voteBody, reveal: (g) => `${oddMascot(g.round.accused !== null && g.round.spies.includes(g.round.accused) ? 'reveal' : 'idle')}${revealBody(g)}`, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody }[p](g);
   let dock = '';
   const next = (label, cls = '', dis = false) => `<button class="next ${cls}" data-act="next" ${dis ? 'disabled' : ''}>${label}</button>`;
   if (p === 'deal') dock = next('Start passing');
@@ -362,7 +362,18 @@ const actions = {
   guess(el) { dispatch({ type: 'GUESS', right: el.dataset.right === '1' }); return 'done'; },
 };
 
+// one-shot mascot motion: add a class, remove it when the animation ends, so it never loops
+function pulse(el, cls) {
+  el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls);
+  el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
+}
+// the scenery behind the page: speech bubbles, the one-word clues (decorative, hidden from assistive tech)
+document.body.insertAdjacentHTML('afterbegin', `<div class="bg-scene" aria-hidden="true">${oddBubbles()}</div>`);
+setInterval(() => document.querySelectorAll('.od-mascot:not(.blink)').forEach((m) => pulse(m, 'blink')), 4200);
+
 document.addEventListener('click', e => {
+  const m = e.target.closest('.od-mascot');
+  if (m) { pulse(m, 'poke'); return; }
   const el = e.target.closest('[data-act]');
   if (!el || !actions[el.dataset.act]) return;
   if (actions[el.dataset.act](el) !== 'done') { save(); render(); }

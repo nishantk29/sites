@@ -213,3 +213,17 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 /* the hub's box look on the home panels: a heavy ink edge and a hard shadow, the same as Mafia Night. Gilded keeps its own colours. */
 .wrap.home .path{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
 .wrap.home .path .path-title{font-weight:800;letter-spacing:-.02em}
+
+/* ---- Gilded scenery: the sun sways slowly behind the page (an exempt ambient loop, AGENTS.md). Holds still under the effects-off switch. ---- */
+html:not(.fx-off) .bg-scene .sun-spin{animation:gc-sun-sway 16s ease-in-out infinite alternate}
+@keyframes gc-sun-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+/* ---- Boss, the gilded mask ---- */
+.gc-mask{display:block;width:min(5rem,20vw);height:auto;margin:0 auto var(--s2);cursor:pointer;touch-action:manipulation}
+.gm-face{fill:var(--gold,#E2B04A);stroke:var(--f-ink);stroke-width:3;stroke-linejoin:round}
+.gm-eye{fill:var(--f-ink);transform-box:fill-box;transform-origin:center}
+.gm-smile{stroke:var(--f-ink);stroke-width:3}
+.gc-mask.tilt{animation:gc-tilt 380ms var(--ease-out,cubic-bezier(.2,.8,.2,1)) 1 both;transform-origin:50% 80%}
+.gc-mask.blink .gm-eye{animation:gc-blink 260ms var(--ease-out,cubic-bezier(.2,.8,.2,1)) 1 both}
+@keyframes gc-tilt{0%,100%{transform:rotate(0)}40%{transform:rotate(-8deg)}}
+@keyframes gc-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.bg-scene .sun-spin,.gc-mask.tilt,.gc-mask.blink .gm-eye{animation:none !important}}
