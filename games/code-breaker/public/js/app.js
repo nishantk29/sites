@@ -88,7 +88,17 @@ function renderHome() {
   const sc = saved && config(saved.difficulty);
   const heroPegs = [0, 1, 2, 3].map((id, i) => `<span class="hero-peg" style="--i:${i}">${pegSvg(id, { size: 52 })}</span>`).join('');
   main.innerHTML = `<section class="home" aria-labelledby="home-title">
-    <div class="hero"><div class="hero-pegs" aria-hidden="true">${heroPegs}</div>
+    <div class="hero"><svg class="cb-mascot" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <rect class="cb-body" x="18" y="14" width="84" height="92" rx="20"/>
+        <rect class="cb-door" x="30" y="26" width="60" height="68" rx="12"/>
+        <circle class="cb-dial" cx="60" cy="54" r="15"/>
+        <path class="cb-needle" d="M60 54V42" stroke-linecap="round"/>
+        <ellipse class="cb-eye" cx="48" cy="82" rx="4.2" ry="5"/>
+        <ellipse class="cb-eye" cx="72" cy="82" rx="4.2" ry="5"/>
+        <rect class="cb-foot" x="26" y="104" width="16" height="8" rx="4"/>
+        <rect class="cb-foot" x="78" y="104" width="16" height="8" rx="4"/>
+      </svg>
+      <div class="hero-pegs" aria-hidden="true">${heroPegs}</div>
       <h1 id="home-title" class="hero-title">Code Breaker</h1>
       <p class="lede">Crack the vault code from the clues. Pick a rank, start a case. Every case is a fresh code.</p></div>
     <fieldset class="levels"><legend>Choose your rank</legend>${DIFFICULTY_ORDER.map(levelCard).join('')}</fieldset>

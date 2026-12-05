@@ -203,6 +203,20 @@ html[data-fx="on"] .cb-tumbler:nth-child(4){animation-duration:calc(6500ms * var
 @keyframes cb-tumble{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.cb-dial-ring,.cb-tumbler{animation:none !important}}
 
+/* ---- Dial, the safe mascot on the home page. Lines and fills use the page ink; motion is blink and a slow needle sway. ---- */
+.cb-mascot{width:min(7.5rem,28vw);height:auto;color:var(--f-ink)}
+.cb-mascot .cb-body{fill:var(--panel-2);stroke:currentColor;stroke-width:4}
+.cb-mascot .cb-door{fill:none;stroke:currentColor;stroke-width:2;opacity:.45}
+.cb-mascot .cb-dial{fill:var(--f-accent);stroke:currentColor;stroke-width:2}
+.cb-mascot .cb-needle{fill:none;stroke:var(--f-on-accent);stroke-width:3;transform-box:view-box;transform-origin:60px 54px}
+.cb-mascot .cb-eye,.cb-mascot .cb-foot{fill:currentColor}
+.cb-mascot .cb-eye{transform-box:fill-box;transform-origin:center}
+html[data-fx="on"] .cb-mascot .cb-eye{animation:cb-blink calc(6000ms * var(--dur-scale)) var(--f-ease) infinite}
+html[data-fx="on"] .cb-mascot .cb-needle{animation:cb-sway calc(5000ms * var(--dur-scale)) var(--f-ease) infinite alternate}
+@keyframes cb-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes cb-sway{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+@media (prefers-reduced-motion:reduce){.cb-mascot .cb-eye,.cb-mascot .cb-needle{animation:none !important}}
+
 /* ---- motion: transform and opacity only, all at --dur-scale ---- */
 @media (prefers-reduced-motion:no-preference){
   html[data-fx="on"] .hero-peg{animation:cb-drop calc(320ms * var(--dur-scale)) var(--f-ease) both;animation-delay:calc(var(--i) * 90ms * var(--dur-scale))}
