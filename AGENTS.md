@@ -34,6 +34,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - No gradients on content, no pill badges, no emoji as UI, no equal card grids for stats.
 - One standout moment per page (one animated hero or one interactive background), not several.
 - Motion is short, uses one ease, and turns off under reduced motion.
+- Ambient backgrounds may loop slowly (decided by Nishant, 2026-12-05). A background is decorative scenery behind the game, not UI feedback, so it may loop. It uses transform and opacity only, stays at low opacity so text and buttons keep their contrast, and turns off under reduced motion and when `data-fx` is not `on`. Each game's background follows that game's theme. Motion tests that cap a run at 400ms or forbid loops still apply to UI motion; a background must be exempted in them explicitly, with a comment that says why.
 - Don't ship a library's default look. Set the radius, colors and type to match the product.
 - Don't hand-roll tricky behavior (toasts, drawers, command menus, focus traps) if it will break keyboard use. Use a small proven library, name it in the PR, and install it so the code lives in the repo.
 - Read the app's own `DESIGN.md` before changing its UI. It records exceptions on purpose (for example, The Gilded Chamber keeps its own look), and tests may enforce them.
