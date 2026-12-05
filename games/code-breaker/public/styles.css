@@ -204,18 +204,25 @@ html[data-fx="on"] .cb-tumbler:nth-child(4){animation-duration:calc(6500ms * var
 @media (prefers-reduced-motion:reduce){.cb-dial-ring,.cb-tumbler{animation:none !important}}
 
 /* ---- Dial, the safe mascot on the home page. Lines and fills use the page ink; motion is blink and a slow needle sway. ---- */
-.cb-mascot{width:min(7.5rem,28vw);height:auto;color:var(--f-ink)}
+.cb-mascot{width:min(7.5rem,28vw);height:auto;color:var(--f-ink);cursor:pointer;touch-action:manipulation}
 .cb-mascot .cb-body{fill:var(--panel-2);stroke:currentColor;stroke-width:4}
 .cb-mascot .cb-door{fill:none;stroke:currentColor;stroke-width:2;opacity:.45}
 .cb-mascot .cb-dial{fill:var(--f-accent);stroke:currentColor;stroke-width:2}
 .cb-mascot .cb-needle{fill:none;stroke:var(--f-on-accent);stroke-width:3;transform-box:view-box;transform-origin:60px 54px}
 .cb-mascot .cb-eye,.cb-mascot .cb-foot{fill:currentColor}
 .cb-mascot .cb-eye{transform-box:fill-box;transform-origin:center}
-html[data-fx="on"] .cb-mascot .cb-eye{animation:cb-blink calc(6000ms * var(--dur-scale)) var(--f-ease) infinite}
-html[data-fx="on"] .cb-mascot .cb-needle{animation:cb-sway calc(5000ms * var(--dur-scale)) var(--f-ease) infinite alternate}
+html[data-fx="on"] .cb-mascot[data-mood="idle"] .cb-eye{animation:cb-blink calc(6000ms * var(--dur-scale)) var(--f-ease) infinite}
+html[data-fx="on"] .cb-mascot[data-mood="idle"] .cb-needle{animation:cb-sway calc(5000ms * var(--dur-scale)) var(--f-ease) infinite alternate}
+.cb-mascot .cb-body{transform-box:fill-box;transform-origin:center}
+/* poses: happy squints on a win, oops opens wide on a loss; a tap wiggles the body once */
+.cb-mascot[data-mood="happy"] .cb-eye{transform:scaleY(.25)}
+.cb-mascot[data-mood="oops"] .cb-eye{transform:scaleY(1.35)}
+.cb-mascot[data-mood="happy"] .cb-needle{transform:rotate(0deg)}
+html[data-fx="on"] .cb-mascot[data-mood="poke"] .cb-body{animation:cb-wiggle calc(380ms * var(--dur-scale)) var(--f-ease)}
+@keyframes cb-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
 @keyframes cb-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
 @keyframes cb-sway{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
-@media (prefers-reduced-motion:reduce){.cb-mascot .cb-eye,.cb-mascot .cb-needle{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.cb-mascot .cb-eye,.cb-mascot .cb-needle,.cb-mascot .cb-body{animation:none !important}}
 
 /* ---- motion: transform and opacity only, all at --dur-scale ---- */
 @media (prefers-reduced-motion:no-preference){

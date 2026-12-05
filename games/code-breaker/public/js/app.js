@@ -83,12 +83,9 @@ function levelCard(id) {
     <span class="level-body"><span class="level-name">${c.name}<small>${c.label}</small></span><span class="level-meta">${difficultyLine(c)}</span></span></label>`;
 }
 
-function renderHome() {
-  const saved = loadGame(storage);
-  const sc = saved && config(saved.difficulty);
-  const heroPegs = [0, 1, 2, 3].map((id, i) => `<span class="hero-peg" style="--i:${i}">${pegSvg(id, { size: 52 })}</span>`).join('');
-  main.innerHTML = `<section class="home" aria-labelledby="home-title">
-    <div class="hero"><svg class="cb-mascot" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+/* Dial, the safe mascot. Its pose follows the game: idle, happy on a win, oops on a loss. A tap makes it wiggle. */
+function dial(mood = 'idle') {
+  return `<svg class="cb-mascot" data-mood="${mood}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
         <rect class="cb-body" x="18" y="14" width="84" height="92" rx="20"/>
         <rect class="cb-door" x="30" y="26" width="60" height="68" rx="12"/>
         <circle class="cb-dial" cx="60" cy="54" r="15"/>
@@ -97,7 +94,23 @@ function renderHome() {
         <ellipse class="cb-eye" cx="72" cy="82" rx="4.2" ry="5"/>
         <rect class="cb-foot" x="26" y="104" width="16" height="8" rx="4"/>
         <rect class="cb-foot" x="78" y="104" width="16" height="8" rx="4"/>
-      </svg>
+      </svg>`;
+}
+
+function poke(el) {
+  const rest = el.dataset.rest || el.dataset.mood;
+  el.dataset.rest = rest;
+  el.dataset.mood = 'poke';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.dataset.mood = rest; }, dur(380));
+}
+
+function renderHome() {
+  const saved = loadGame(storage);
+  const sc = saved && config(saved.difficulty);
+  const heroPegs = [0, 1, 2, 3].map((id, i) => `<span class="hero-peg" style="--i:${i}">${pegSvg(id, { size: 52 })}</span>`).join('');
+  main.innerHTML = `<section class="home" aria-labelledby="home-title">
+    <div class="hero">${dial()}
       <div class="hero-pegs" aria-hidden="true">${heroPegs}</div>
       <h1 id="home-title" class="hero-title">Code Breaker</h1>
       <p class="lede">Crack the vault code from the clues. Pick a rank, start a case. Every case is a fresh code.</p></div>
@@ -185,6 +198,7 @@ function renderResult() {
   const g = state.game, c = config(g.difficulty), won = g.status === 'won';
   const reveal = g.secret.map((s, i) => `<span class="reveal-peg" style="--i:${i}">${pegSvg(s, { size: 56 })}</span>`).join('');
   main.innerHTML = `<section class="result result--${g.status}" aria-labelledby="result-title">
+    ${dial(won ? 'happy' : 'oops')}
     <p class="eyebrow">${c.label} · ${c.name}</p>
     <h1 id="result-title" class="result-title">${won ? 'Case closed' : 'The vault held'}</h1>
     <p class="lede">${won ? `You cracked it in ${g.guesses.length} of ${c.guesses} guesses.` : `Out of guesses. Here is the code.`} ${g.hints.length ? `${plural(g.hints.length, 'hint')} used.` : 'No hints used.'}</p>
@@ -307,6 +321,8 @@ function hint() {
 }
 
 main.addEventListener('click', (e) => {
+  const dialEl = e.target.closest('.cb-mascot');
+  if (dialEl) { poke(dialEl); return; }
   const el = e.target.closest('[data-act]');
   if (!el) return;
   switch (el.dataset.act) {
