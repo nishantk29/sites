@@ -75,7 +75,7 @@ window.GAMES = [
     mark: '<rect x="6" y="11" width="22" height="30" rx="3" opacity=".55"/><rect x="18" y="6" width="22" height="32" rx="3"/><circle cx="29" cy="15" r="2.6" style="fill:var(--c)"/>'
   },
   {
-    id: "clue", visible: false, kind: "game",
+    id: "clue", visible: true, kind: "game",
     name: "Clue Board",
     href: "https://clueboard.hatethespurs.com",
     players: "2 to 10 players + a Host", min: 2, max: 10,

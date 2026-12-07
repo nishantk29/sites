@@ -23,8 +23,8 @@ test('Road trip with 4 people: the two road-trip games that take 4 (both hidden)
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'road-trip', n: 4 })))), []);
 });
 test('situation x player count x style combinations narrow the shelf together', () => {
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 4 })))), ['odd'], 'Brass Wallet is a helper tool, not a game: it never shows in the filters');
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'big-group', n: 5 })))), ['gilded', 'mafia', 'odd', 'quest']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 4 })))), ['clue', 'odd'], 'Brass Wallet is a helper tool, not a game: it never shows in the filters');
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'big-group', n: 5 })))), ['clue', 'gilded', 'mafia', 'odd', 'quest']);
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'dinner', style: 'own-phones' })))), ['odd']);
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ style: 'secret-roles', n: 6 })))), ['gilded', 'mafia', 'quest']);
   assert.deepEqual(ids(all.filter((g) => S.matches(g, st({ style: 'no-setup', n: 12 })))), ['table'], 'No setup for 12: Table Questions (2-12), Two Truths stops at 10');
