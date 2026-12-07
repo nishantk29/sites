@@ -1,19 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import crypto from 'node:crypto';
 import { ROOT, read, stripComments } from './helpers.js';
 import { FAQ_GROUPS, FAQ_QA, renderFaq } from '../public/js/faq.js';
 import { DIFFICULTIES, DIFFICULTY_ORDER, MAX_HINTS } from '../public/js/engine.js';
 
-const FAMILY_SHA = 'b99e8bd4b2a2a952fc6a1caa72ad2ec1cf61b1466094e572166bb81c5aacf8c7';
 const index = read('public/index.html'), notFound = read('public/404.html'), css = read('public/styles.css'), app = read('public/js/app.js');
 
 test('family.css is the shared copy, byte for byte, and linked first', () => {
   const buf = fs.readFileSync(`${ROOT}/public/family.css`);
-  assert.equal(crypto.createHash('sha256').update(buf).digest('hex'), FAMILY_SHA);
-  const sibling = '/agent/repos/mafia-night/public/family.css';
-  if (fs.existsSync(sibling)) assert.ok(buf.equals(fs.readFileSync(sibling)), 'identical to mafia-night');
+  // Never pin a hash here: the kit is the source of truth (`npm run sync-kit` at the repo root copies it). When the kit is
+  // next to this game (the monorepo), the copies must match it byte for byte; shipped alone, the file must still be the family file.
+  const kit = `${ROOT}/../../packages/game-kit`;
+  if (fs.existsSync(`${kit}/family.css`)) {
+    assert.ok(buf.equals(fs.readFileSync(`${kit}/family.css`)), 'family.css identical to packages/game-kit');
+    assert.ok(fs.readFileSync(`${ROOT}/public/fonts/geist-var.woff2`).equals(fs.readFileSync(`${kit}/fonts/geist-var.woff2`)), 'geist-var.woff2 identical to the kit');
+  } else assert.match(buf.toString(), /Source of truth: packages\/game-kit\/family\.css/);
   for (const [name, html] of [['index', index], ['404', notFound]]) {
     const links = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].map((m) => m[0]);
     assert.match(links[0], /href="\/family\.css"/, `${name}: family.css first`);
@@ -21,14 +23,18 @@ test('family.css is the shared copy, byte for byte, and linked first', () => {
   }
 });
 
-test('family fonts are shipped and wired: Limelight display, Rubik UI', () => {
-  for (const f of ['rubik-var', 'mafia-deco-400-core', 'mafia-deco-400-ext']) assert.ok(fs.statSync(`${ROOT}/public/fonts/${f}.woff2`).size > 1000, f);
-  assert.match(css, /font-family:"Limelight"[^}]*mafia-deco-400-core\.woff2/);
-  assert.match(css, /font-family:"Limelight"[^}]*mafia-deco-400-ext\.woff2/);
-  assert.match(css, /font-family:"Rubik"[^}]*rubik-var\.woff2/);
-  for (const hook of ['--f-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.match(css, new RegExp(`:root\\{[^}]*${hook}:`), hook);
-  assert.match(css, /--f-display-font:"Limelight"/);
-  assert.ok(!/Alegreya|Arial,|font-family:\s*Arial/i.test(css.replace(/local\("Arial"\)/g, '')), 'only Limelight and Rubik');
+test('Geist only: the kit ships the font, no other face is shipped or named, the five hooks sit on :root', () => {
+  assert.ok(fs.statSync(`${ROOT}/public/fonts/geist-var.woff2`).size > 1000);
+  assert.deepEqual(fs.readdirSync(`${ROOT}/public/fonts`).sort(), ['LICENSE-geist.txt', 'geist-var.woff2']);
+  const root = /:root\{([^}]*)\}/.exec(css)[1];
+  for (const hook of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.match(root, new RegExp(`${hook}:`), hook);
+  assert.match(root, /--f-display-font:"Geist"/);
+  assert.ok(!/@font-face/.test(css), 'the Geist @font-face lives in family.css only');
+  for (const [name, src] of [['styles.css', stripComments(css)], ['index.html', index], ['404.html', notFound], ['pegs.js', read('public/js/pegs.js')]]) {
+    assert.ok(!/Limelight|Rubik|Cinzel|Arial|Helvetica|Alegreya|mafia-deco|serif\b(?!\))|monospace/i.test(src.replace(/system-ui,sans-serif/g, '').replace(/sans-serif/g, '')), `${name} names only Geist`);
+  }
+  assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/, 'every control inherits the page font');
+  assert.match(css, /html\{[^}]*font-family:var\(--f-ui-font\)[^}]*font-synthesis:none/);
 });
 
 test('home is always reachable: brand link in the header on every screen, plus All games', () => {
@@ -54,66 +60,43 @@ test('going home is clean: leaves the game, closes the sheet, resets the URL, ke
   assert.match(app, /Resume case/);
 });
 
-test('light mode: data-theme dark and light, a toggle, persisted, no flash on load', () => {
-  assert.match(index, /<html[^>]*data-theme="dark"/);
-  assert.match(css, /html\[data-theme="light"\]\{[^}]*--f-bg:/);
-  assert.match(css, /html\[data-theme="light"\]\{[^}]*--f-ink:/);
-  assert.match(css, /html\[data-theme="light"\]\{[^}]*--f-accent:/);
-  assert.match(index, /id="theme-toggle"[^>]*aria-pressed/);
-  assert.match(app, /setAttribute\('data-theme', t\)/);
-  assert.match(app, /storage\.setItem\('cb:theme', next\)/);
-  assert.match(index, /localStorage\.getItem\('cb:theme'\)[\s\S]*setAttribute\('data-theme'/, 'theme is applied before first paint');
-  assert.match(notFound, /localStorage\.getItem\('cb:theme'\)/, '404 follows the saved theme');
-  assert.match(index, /html\[data-theme="light"\]\{background:#F3EADA/);
-  assert.match(app, /theme-color/);
+test('dark mode follows the system: prefers-color-scheme, no toggle, no saved theme, no flash on load', () => {
+  assert.match(css, /@media \(prefers-color-scheme:dark\)\{\s*:root\{[^}]*--f-bg:[^}]*--f-ink:/);
+  assert.ok(!/data-theme/.test(css + index + notFound + app), 'no data-theme anywhere');
+  assert.ok(!/theme-toggle|cb:theme/.test(index + notFound + app), 'no theme toggle');
+  assert.match(index, /<meta name="color-scheme" content="light dark">/);
+  assert.match(index, /<style>html\{background:#F4EFE6\}@media \(prefers-color-scheme:dark\)\{html\{background:#171613\}\}<\/style>/);
+  assert.match(notFound, /prefers-color-scheme:dark/);
 });
 
-test('light mode keeps contrast: gold accent text and ink pass 4.5:1 on their backgrounds', () => {
-  const lum = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
-  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-  const pick = (re) => re.exec(css)[1];
-  const light = /html\[data-theme="light"\]\{([^}]*)\}/.exec(css)[1];
-  const v = (name, s) => new RegExp(`${name}:(#[0-9A-Fa-f]{6})`).exec(s)[1];
-  assert.ok(ratio(v('--f-accent', light), v('--f-on-accent', light)) >= 4.5, 'primary button label');
-  assert.ok(ratio(v('--f-ink', light), v('--f-bg', light)) >= 7, 'body text');
-  assert.ok(ratio(v('--muted', light), v('--f-bg', light)) >= 4.5, 'muted text');
-  assert.ok(ratio(v('--muted', light), v('--panel', light)) >= 4.5, 'muted text on panels');
-  const dark = /:root\{([^}]*)\}/.exec(css)[1];
-  assert.ok(ratio(v('--muted', dark), v('--f-bg', dark)) >= 4.5);
-  assert.ok(ratio(v('--muted', dark), v('--panel', dark)) >= 4.5);
-  assert.ok(pick(/--f-accent:(#[0-9A-F]{6})/) && ratio(v('--f-accent', dark), '#1B1410') >= 4.5, 'dark primary label');
-});
-
-test('motion is 2x slower: --dur-scale 2 and every duration goes through it', () => {
-  assert.match(css, /--dur-scale:\s*2\b/);
+test('motion is short: nothing over 400ms except the Dial mascot loops, one ease, no dur-scale knob', () => {
   const src = stripComments(css);
-  const durations = [...src.matchAll(/(?:animation|transition)(?:-duration|-delay)?:([^;}]*)/g)].map((m) => m[1]);
-  assert.ok(durations.length >= 8, 'the app animates');
-  for (const d of durations) {
-    for (const t of d.match(/\b\d+(?:\.\d+)?m?s\b/g) || []) {
-      const ok = d.includes('var(--dur-scale)') || /^0s?$/.test(t);
-      assert.ok(ok, `unscaled duration ${t} in "${d.trim()}"`);
-    }
-    const times = (d.match(/\b\d+(?:\.\d+)?ms\b/g) || []).length;
-    assert.equal((d.match(/\b\d+(?:\.\d+)?ms \* /g) || []).length, times, `every duration is multiplied: ${d.trim()}`);
+  assert.ok(!/--dur-scale|dur-scale/.test(src + app), 'durations are written as seen');
+  const decls = [...src.matchAll(/(?:animation|transition)(?:-duration|-delay)?:([^;}]*)/g)].map((m) => m[1]);
+  assert.ok(decls.length >= 8, 'the app animates');
+  for (const d of decls) {
+    if (/infinite/.test(d)) { assert.match(d, /^cb-(blink|sway)\b/, `only the mascot loops: ${d}`); continue; } // the page's one animated hero (AGENTS.md)
+    for (const t of d.match(/\b\d+(?:\.\d+)?ms\b/g) || []) if (!/calc\(var\(--[ik]\) \* \d+ms\)/.test(d) && !/calc\(var\(--(i|k)\)/.test(d)) assert.ok(parseFloat(t) <= 400, `${t} is over 400ms in "${d.trim()}"`);
   }
-  assert.match(app, /--dur-scale/);
-  assert.match(app, /const dur = \(ms\)/);
+  for (const loop of src.match(/html\[data-fx="on"\][^{]*\{[^}]*infinite[^}]*\}/g) || []) assert.match(loop, /\.cb-mascot/, `a loop outside the mascot: ${loop}`);
   assert.ok(!/animation[^;{}]*linear|transition[^;{}]*linear/.test(src), 'no linear easing');
-  assert.ok(!/cubic-bezier\([^)]*,\s*(?:1\.[1-9]|[2-9])/.test(src), 'no bouncy easing');
+  assert.ok(!/cubic-bezier\(/.test(src), 'the kit ease only (var(--f-ease))');
+  assert.match(app, /const dur = \(ms\)/);
 });
 
 test('motion only moves transform and opacity, and reduced motion turns it off', () => {
   const src = stripComments(css);
-  for (const m of src.matchAll(/transition:([^;}]*)/g)) for (const part of m[1].split(/,(?![^(]*\))/).filter((x) => !/^\s*none\b/.test(x))) assert.match(part.trim(), /^(transform|opacity|border-color)\b/, `transition on ${part.trim()}`);
+  for (const m of src.matchAll(/transition:([^;}]*)/g)) for (const part of m[1].split(/,(?![^(]*\))/).filter((x) => !/^\s*none\b/.test(x))) assert.match(part.trim(), /^(transform|opacity)\b/, `transition on ${part.trim()}`);
   for (const m of src.matchAll(/@keyframes[^{]+\{([\s\S]*?\})\s*\}/g)) assert.ok(!/(?:^|[{;\s])(left|top|width|height|margin|padding)\s*:/.test(m[1]), 'keyframes only move transform and opacity');
-  assert.match(src, /@media \(prefers-reduced-motion:reduce\)\{[^@]*animation:none !important;transition:none !important/);
-  assert.match(src, /html\[data-fx="off"\] \*[^{]*\{animation:none !important;transition:none !important\}/);
+  assert.match(src, /@media \(prefers-reduced-motion:reduce\)\{[^@]*animation:none!important;transition:none!important/);
+  assert.match(src, /html\[data-fx="off"\] \*[^{]*\{animation:none!important;transition:none!important\}/);
   assert.match(index, /prefers-reduced-motion: reduce[\s\S]*data-fx', 'off'/);
+  assert.match(notFound, /prefers-reduced-motion: reduce[\s\S]*data-fx', 'off'/);
   assert.match(app, /root\.dataset\.fx === 'off' \? 0/);
+  assert.ok(!/cb-scene|cb-dial-ring|cb-tumbler/.test(src + index), 'no ambient background: the Dial is the one animated hero');
 });
 
-test('phone first: 44px tap targets everywhere, 52px primary, one gold primary per screen', () => {
+test('phone first: 44px tap targets everywhere, 52px primary, one primary per screen', () => {
   const fam = read('public/family.css');
   assert.match(fam, /--f-btn-h:52px/);
   assert.match(fam, /--f-tap:44px/);
@@ -130,7 +113,7 @@ test('phone first: 44px tap targets everywhere, 52px primary, one gold primary p
     } else assert.equal((body.match(/f-btn--primary/g) || []).length, 1, `${name}: exactly one primary`);
     assert.ok(!/f-btn--danger/.test(body), `${name}: no danger button`);
   }
-  assert.ok(!/text-transform:\s*uppercase|letter-spacing:\s*[1-9.]/.test(stripComments(css)), 'sentence case, no tracking');
+  assert.ok(!/text-transform:\s*uppercase|letter-spacing:\s*[0-9.]/.test(stripComments(css)), 'sentence case, no positive tracking');
 });
 
 test('390px: nothing can force horizontal overflow', () => {
@@ -139,13 +122,6 @@ test('390px: nothing can force horizontal overflow', () => {
   assert.match(index, /width=device-width, initial-scale=1, viewport-fit=cover/);
   assert.match(css, /\.tray\{[^}]*margin:0 calc\(-1 \* var\(--f-s4\)\)/);
   assert.match(css, /\.cb-wordmark\{[^}]*white-space:nowrap/);
-});
-
-test('Limelight is display only: wordmark, titles, result headings', () => {
-  const src = stripComments(css);
-  const users = [...src.matchAll(/([^{}]+)\{[^}]*font-family:var\(--f-display-font\)/g)].map((m) => m[1].trim());
-  for (const sel of users) assert.match(sel, /wordmark|title|casefile h2|dossier-name|h1|h2/, `display font on ${sel}`);
-  assert.ok(users.length >= 6);
 });
 
 test('Rules and FAQ sheet is reachable from the header and footer, with grouped short lists', () => {
@@ -169,7 +145,7 @@ test('FAQ numbers come from the engine and match the spec', () => {
   assert.equal(DIFFICULTY_ORDER.length, Object.keys(DIFFICULTIES).length);
 });
 
-test('the 404 page is noir and offers both ways out', () => {
+test('the 404 page is in the hub look and offers both ways out', () => {
   assert.match(notFound, /This page slipped into the shadows/);
   assert.match(notFound, /<a class="f-btn f-btn--primary" href="https:\/\/gamenight\.hatethespurs\.com\/">Go to Game Night home<\/a>/);
   assert.match(notFound, /<a class="f-btn f-btn--secondary" href="\/">Back to Code Breaker home<\/a>/);

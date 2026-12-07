@@ -1,39 +1,39 @@
 # Two Truths design
 
-Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Rubik font here; run `npm run sync-kit` from the repo root.
+Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px corners, hard offset shadows, Geist for everything. The game keeps its own green as its identity. Uses the family kit (`packages/game-kit`); do not edit `public/family.css` or `public/fonts/geist-var.woff2` here, run `npm run sync-kit` from the repo root.
 
 ## What this game sets
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#9BD67A` (the one accent; the primary button, the timer fill and selected marks) |
-| `--f-on-accent` | `#0B0B0D` |
-| `--f-display-font` | `"Rubik"` |
-| `--f-bg` / `--f-ink` | light `#F5F1EA` / `#16130F`; dark `#0B0B0D` / `#F5F1EA`; follows the system colour scheme, no toggle |
-| `--f-line` | light `rgba(22,19,15,.55)`; dark `rgba(245,241,234,.5)`; tuned so borders reach 3:1 |
-| `--f-danger` | light `#B3261E`; dark `#F26B66`; tuned so danger text reaches 4.5:1 |
-| `--card`, `--muted` | the prompt card surface and secondary text, both schemes in `public/styles.css` |
+| `--f-accent` | `#9BD67A` (the game's green: the one primary button, the hero/prompt surface, a picked name; never text) |
+| `--f-on-accent` | light `#1B1A17`; dark `#171613` (text on the green) |
+| `--f-display-font` | `"Geist"` |
+| `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`; follows the system colour scheme, no toggle |
+| `--f-line` | the ink (the family outlined button uses it) |
+| `--muted`, `--paper-2`, `--wash` | secondary text, a selected-row ground, a hover wash; both schemes in `public/styles.css` |
+| `--f-danger` | light `#A8221A`; dark `#F26B66` |
 
-Text contrast is at least 4.5:1 in both schemes. The accent is never used as text.
+`test/design.test.js` computes the contrast from the CSS: text at least 4.5:1 and outlines at least 3:1 in light and dark.
 
 ## Buttons and controls
 
-- One primary button per screen, always in the bottom bar within thumb reach. Secondary buttons are outlined; Remove and End game are red-outlined danger.
-- Choices (radio options and name chips) are labels with a hidden native input, so the keyboard and screen readers still work. A chip's selected state is a filled accent box with a tick, not a fourth button look.
-- Every tap target is at least 44px. Focus is a 3px ink outline.
-- Labels are sentence case and no copy uses an exclamation mark.
+- Three looks only: filled primary (accent, ink outline), outlined secondary, red-outlined danger (Remove, End game). 3px border, 4px corners, weight 700, sentence case, no pills.
+- One primary per screen, always in the bottom bar within thumb reach; 52px high. Everything else is at least 44px.
+- Choices (radio options and name chips) are labels with a hidden native input. A picked name takes the primary look (accent fill with a tick), like the hub's pressed filter, not a fourth button style.
+- Focus is a 3px ink outline offset 3px.
+- No exclamation marks. No emoji; the home mark is a flat inline SVG (two solid bars, one outlined bar for the lie).
 
-## Spacing, radius and type
+## Surfaces and type
 
-- Spacing, radii, type scale and motion come only from `family.css` tokens.
-- Rubik only, from the kit. No second face.
+- Surfaces: 3px ink border, 4px radius, hard `5px 5px 0` ink shadow, no blur, no gradients.
+- Geist only: 900 tight headings, 700 labels. Every control inherits the font.
+- Spacing, type scale and motion tokens come from `family.css`.
 
 ## The one standout moment
 
-The prompt card is the only animated thing on a screen. It is a flat hairline card with a short offset edge, and it slides in and settles once at the start of each round (280ms, the kit's ease). Skipping a prompt swaps the text with no animation. Under `prefers-reduced-motion` it appears instantly.
-
-The timer's fill shrinks in place with no animation of its own.
+The prompt card is the hero surface on the play screens and the only animated thing. It slides up and in once per round (280ms, the kit ease, transform and opacity only). Skipping a prompt swaps the text with no animation. Under `prefers-reduced-motion` it appears instantly and buttons do not ease. The timer fill shrinks in place with no animation of its own. No ambient background.
 
 ## Exceptions
 
-None. The game uses the kit's pill-shaped buttons as the kit defines them.
+None.

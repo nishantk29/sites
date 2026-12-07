@@ -33,5 +33,6 @@ node scripts/build-embedded.mjs && node scripts/build-deploy.mjs /tmp/deploy-cod
 - `public/js/engine.js`: pure game logic (no DOM): scoring, difficulty table, fresh code generator, hints, case file.
 - `public/js/dossiers.js`: 65 noir vault dossiers.
 - `public/js/app.js`, `pegs.js`, `faq.js`: UI.
+- `RULES.md`: the rules; `DESIGN.md`: the look (Game Night hub look, Geist, gold accent).
 - `src/worker.js`: serves static assets plus security headers. No Durable Object.
 - `scripts/`: embedded build, deploy-config, deploy file writer, test gate, sw stamper, icon drawer.

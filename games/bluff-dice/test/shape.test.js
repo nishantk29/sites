@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const read = (path) => readFileSync(path, 'utf8');
 
-test('the noir 404 sends people home', () => {
+test('the 404 sends people home', () => {
   const page = read('public/404.html');
   assert.match(page, /This page slipped into the shadows/);
   assert.match(page, /href="https:\/\/gamenight\.hatethespurs\.com\/"/);

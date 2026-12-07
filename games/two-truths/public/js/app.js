@@ -43,6 +43,22 @@ const secondary = (label, onclick) => h('button', { type: 'button', class: 'f-bt
 const danger = (label, onclick, extra = {}) => h('button', { type: 'button', class: 'f-btn f-btn--danger', onclick, ...extra }, label);
 const title = (text) => h('h2', { class: 'screen-title', tabindex: '-1', 'data-title': '' }, text);
 
+// Flat mark: two solid bars (truths) and one outlined bar (the lie). Inline SVG, no emoji.
+function mark() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 48 48');
+  svg.setAttribute('class', 'mark-art');
+  svg.setAttribute('aria-hidden', 'true');
+  [[6, true], [20, true], [34, false]].forEach(([y, solid]) => {
+    const r = document.createElementNS(ns, 'rect');
+    for (const [k, v] of Object.entries({ x: solid ? 3 : 4.5, y: solid ? y : y + 1.5, width: solid ? 42 : 39, height: solid ? 8 : 5, rx: 2 })) r.setAttribute(k, v);
+    if (!solid) { r.setAttribute('fill', 'none'); r.setAttribute('stroke', 'currentColor'); r.setAttribute('stroke-width', '3'); }
+    svg.append(r);
+  });
+  return svg;
+}
+
 function stopClock() {
   if (clock) clearInterval(clock);
   clock = null;
@@ -95,8 +111,11 @@ function setStep(step, opts) {
 
 const views = {
   home: () => screen(
-    h('h1', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, 'Two Truths'),
-    h('p', { class: 'lede' }, 'Two truths and a lie, run by the phone. One phone, 3 to 10 people, no score sheet.'),
+    h('section', { class: 'hero' },
+      mark(),
+      h('h1', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, 'Two Truths'),
+      h('p', { class: 'lede' }, 'Two truths and a lie, run by the phone. One phone, 3 to 10 people, no score sheet.'),
+    ),
     h('div', { class: 'spacer' }),
     bottom(
       primary('Start a game', () => show('setup')),

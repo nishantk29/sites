@@ -1,0 +1,137 @@
+// Enforces the hub look (AGENTS.md design rules) for this game: tokens, Geist only, three button looks,
+// no pills/gradients/blur, contrast in light and dark, motion, 44px taps, and a fresh offline cache.
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import test from 'node:test';
+
+const read = (p) => readFileSync(p, 'utf8');
+const css = read('public/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
+const html = ['public/index.html', 'public/404.html'].map(read).join('\n');
+const app = read('public/js/app.js');
+const everyCss = `${css}\n${[...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')}`;
+
+function block(re) {
+  const m = css.match(re);
+  assert.ok(m, `missing block ${re}`);
+  return m[1];
+}
+const vars = (body) => Object.fromEntries([...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+const light = vars(block(/^:root\{([^}]*)\}/m));
+const dark = { ...light, ...vars(block(/prefers-color-scheme:dark\)\{\s*:root\{([^}]*)\}/)) };
+
+const lum = (hex) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const ratio = (a, b) => {
+  const [x, y] = [lum(a), lum(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+};
+
+test(':root sets the five per-game variables, plus only the hub extras', () => {
+  for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
+  const allowed = new Set(['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink', '--f-line', '--muted', '--paper-2', '--wash', '--f-danger']);
+  for (const k of Object.keys(light)) assert.ok(allowed.has(k), `unexpected ${k}`);
+  assert.equal(light['--f-line'], light['--f-ink'], 'outline colour is the ink');
+  assert.match(light['--f-display-font'], /^"Geist"/);
+  assert.equal(light['--f-bg'], '#F4EFE6');
+  assert.equal(dark['--f-bg'], '#171613');
+});
+
+test('Geist only: no other face named, controls inherit the font', () => {
+  assert.doesNotMatch(everyCss + app, /Rubik|Cinzel|Limelight|Alegreya|Arial|Helvetica|Georgia|monospace|@font-face/i);
+  assert.doesNotMatch(read('public/sw.js'), /rubik/i);
+  assert.match(css, /button,input,select,textarea,fieldset,summary\{font-family:inherit\}/);
+  assert.match(css, /\.field-input\{[^}]*var\(--f-ui-font\)/);
+  assert.match(css, /html\{[^}]*font-synthesis:none/);
+});
+
+test('UI strings use plain ASCII (every glyph exists in Geist) and no emoji', () => {
+  const ui = `${html}\n${app}`;
+  const odd = [...ui].filter((ch) => ch.charCodeAt(0) > 126 && ch !== '’');
+  assert.deepEqual(odd, []);
+});
+
+test('buttons: three looks, 3px ink outline, 4px corners, no pills, sentence case', () => {
+  assert.match(css, /\.f-btn\{[^}]*border-width:3px;[^}]*border-radius:var\(--f-r-inset\)/);
+  assert.match(css, /\.f-btn--danger\{[^}]*border-color:var\(--f-danger\)/);
+  const classes = new Set([...app.matchAll(/class: '([^']*f-btn[^']*)'/g)].flatMap((m) => m[1].split(' ')).filter((c) => c.startsWith('f-btn')));
+  assert.deepEqual([...classes].sort(), ['f-btn', 'f-btn--danger', 'f-btn--primary', 'f-btn--secondary']);
+  assert.doesNotMatch(everyCss, /999px|--f-r-pill|border-radius:\s*50%|border-radius:\s*(?!var\(--f-r-inset\))[^;}]*/, 'only the 4px inset radius');
+  assert.doesNotMatch(everyCss, /text-transform:\s*(uppercase|capitalize)/);
+  for (const m of app.matchAll(/'(Start|Saved|Keep|Kept|Pass|Remove|Next question|Pick someone|Change level|Back to cards|Back to start|Saved questions|How to play)'/g)) assert.doesNotMatch(m[1], /^[A-Z ]+$/);
+});
+
+test('one primary button per screen', () => {
+  const body = app.slice(app.indexOf('function startScreen'));
+  for (const fn of ['startScreen', 'playScreen', 'levelScreen', 'savedScreen', 'howScreen']) {
+    const start = body.indexOf(`function ${fn}`);
+    const end = body.indexOf('\nfunction ', start + 5);
+    const src = body.slice(start, end < 0 ? undefined : end);
+    assert.equal((src.match(/f-btn--primary/g) || []).length, 1, fn);
+  }
+});
+
+test('no gradients, no blur, shadows are hard ink offsets', () => {
+  assert.doesNotMatch(everyCss, /gradient|backdrop-filter|filter:\s*blur|text-shadow/);
+  const shadows = [...everyCss.matchAll(/box-shadow:([^;}]+)/g)].map((m) => m[1].trim());
+  assert.ok(shadows.length >= 2);
+  for (const s of shadows) assert.match(s, /^\d+px \d+px 0 var\(--f-ink\)$/, s);
+  assert.match(css, /\.hero,\.qcard,\.saved-item\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:5px 5px 0 var\(--f-ink\)\}/);
+});
+
+test('text contrast is at least 4.5:1 in light and dark; outlines 3:1', () => {
+  for (const [name, t] of [['light', light], ['dark', dark]]) {
+    const pairs = [
+      ['ink on paper', t['--f-ink'], t['--f-bg']],
+      ['muted on paper', t['--muted'], t['--f-bg']],
+      ['muted on paper-2', t['--muted'], t['--paper-2']],
+      ['ink on paper-2', t['--f-ink'], t['--paper-2']],
+      ['on-accent on accent (primary button, hero, question card)', t['--f-on-accent'], t['--f-accent']],
+      ['danger on paper', t['--f-danger'], t['--f-bg']],
+      ['danger on paper-2', t['--f-danger'], t['--paper-2']],
+      ['chosen option: paper on ink', t['--f-bg'], t['--f-ink']],
+    ];
+    for (const [label, a, b] of pairs) assert.ok(ratio(a, b) >= 4.5, `${name} ${label}: ${ratio(a, b).toFixed(2)}`);
+    assert.ok(ratio(t['--f-ink'], t['--f-bg']) >= 3, `${name} outline`);
+    assert.ok(ratio(t['--f-danger'], t['--f-bg']) >= 3, `${name} danger outline`);
+  }
+});
+
+test('44px taps, 52px primary, visible focus ring', () => {
+  const kit = read('public/family.css');
+  assert.match(kit, /--f-btn-h:52px/);
+  assert.match(kit, /--f-btn-h-sm:44px/);
+  assert.match(css, /\.f-btn:focus-visible\{outline:3px solid var\(--f-ink\);outline-offset:3px\}/);
+  assert.match(css, /\.field-input:focus-visible\{outline:3px solid var\(--f-ink\)/);
+  assert.match(css, /\.opt:has\(input:focus-visible\)\{outline:3px solid var\(--f-ink\)/);
+  assert.match(css, /\.field-input\{[^}]*min-height:var\(--f-btn-h\)/);
+});
+
+test('motion is short, uses the kit ease, and turns off under reduced motion; nothing loops', () => {
+  assert.doesNotMatch(css, /infinite/);
+  assert.match(css, /animation:card-in var\(--f-dur-fast\) var\(--f-ease\)/);
+  assert.match(css, /prefers-reduced-motion:reduce\)\{[^}]*\.question\.enter\{animation:none\}/);
+  for (const m of everyCss.matchAll(/(\d+)ms/g)) assert.ok(+m[1] <= 400);
+});
+
+test('404 uses the same look: paper, Geist, hard shadow, three button looks', () => {
+  const page = read('public/404.html');
+  assert.match(page, /--f-bg:#F4EFE6/);
+  assert.match(page, /prefers-color-scheme:dark/);
+  assert.match(page, /box-shadow:5px 5px 0 var\(--f-ink\)/);
+  assert.match(page, /f-btn--primary/);
+  assert.match(page, /f-btn--secondary/);
+});
+
+test('theme-color and manifest use the paper colours', () => {
+  assert.match(read('public/index.html'), /theme-color" content="#F4EFE6"/);
+  assert.match(read('public/manifest.webmanifest'), /"background_color": "#F4EFE6"/);
+});
+
+test('sw.js cache name is stamped for this build and names the Geist font', () => {
+  const sw = read('public/sw.js');
+  assert.match(sw, /table-questions-v([4-9]|\d{2,})'/);
+  assert.match(sw, /'\/fonts\/geist-var\.woff2'/);
+  assert.ok(readdirSync('public/fonts').includes('geist-var.woff2'));
+});

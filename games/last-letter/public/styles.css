@@ -1,100 +1,120 @@
-@font-face{
-  font-family:Rubik;
-  src:url("/fonts/rubik-var.woff2") format("woff2");
-  font-weight:300 900;
-  font-style:normal;
-  font-display:swap;
-}
-
-/* The per-game variables. Everything else comes from family.css.
-   Light-mode danger and hairlines are darker than the kit default so text and
-   outlines stay at 4.5:1 and 3:1 on the cream background (see DESIGN.md). */
+/* Last Letter, in the Game Night hub look: warm paper, ink outlines, hard offset shadows, Geist 900 headings.
+   family.css is linked first and brings Geist, spacing, type and motion tokens. These are this game's values.
+   --f-accent is the game's own colour (teal): the fill of the one primary button and the one hero surface, always
+   with a 3px ink outline. --f-line is ink (the family default is white at 36%). Dark follows the system scheme.
+   Every text pair is at 4.5:1 or better and every outline at 3:1 in both modes (test/design.test.js computes them). */
 :root{
   --f-accent:#5BD6C0;
-  --f-on-accent:#0B0B0D;
-  --f-display-font:"Rubik",system-ui,sans-serif;
-  --f-bg:#F5F1EA;
-  --f-ink:#16130F;
-  --f-line:#857C70;
+  --f-on-accent:#1B1A17;
+  --f-display-font:"Geist",system-ui,sans-serif;
+  --f-bg:#F4EFE6;
+  --f-ink:#1B1A17;
+  --f-line:#1B1A17;
   --f-danger:#B42318;
-  --muted:#5A534A;
+  --paper-2:#EAE4D7;
+  --muted:#4D4A42;
+  --wash:rgba(27,26,23,.08);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --f-bg:#0B0B0D;
-    --f-ink:#F5F1EA;
-    --f-line:#8A8378;
+    --f-bg:#171613;
+    --f-ink:#F1EBDF;
+    --f-line:#F1EBDF;
     --f-danger:#F26B66;
-    --muted:#BDB4A8;
+    --paper-2:#24221D;
+    --muted:#B9B2A4;
+    --wash:rgba(241,235,223,.1);
     color-scheme:dark;
   }
 }
 
-html{background:var(--f-bg);font-synthesis:none}
-body{margin:0;background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 button,input,select,textarea,summary{font-family:inherit}
-.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4);box-sizing:border-box;min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
-.wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;line-height:1.1;margin:0;overflow-wrap:anywhere}
-.wordmark{font-size:var(--f-fs-2xl)}
-.screen-title{font-size:var(--f-fs-xl)}
-.lede{font-size:var(--f-fs-md);line-height:1.4;margin:0}
-.note{font-size:var(--f-fs-sm);line-height:1.4;color:var(--muted);margin:0}
+html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a{color:inherit;text-underline-offset:3px}
+.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) var(--f-s4) var(--f-s5);min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
 .stack{display:grid;gap:var(--f-s3)}
 .spacer{flex:1}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-[tabindex="-1"]:focus{outline:none}
-a{color:inherit;text-underline-offset:3px}
-.f-btn--block{width:100%}
 
-/* focus is always visible in ink, which holds 3:1 on both backgrounds */
+/* type: Geist everywhere, 900 tight headings */
+.wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.045em;line-height:.95;margin:0;overflow-wrap:break-word;hyphens:none}
+.wordmark{font-size:clamp(3rem,1.6rem + 6vw,5rem)}
+.screen-title{font-size:var(--f-fs-2xl)}
+.lede{font-size:var(--f-fs-md);font-weight:500;line-height:1.45;margin:0}
+.note{font-size:var(--f-fs-sm);line-height:1.4;color:var(--muted);margin:0}
+
+/* hero: the one accent surface on a page. Ink outline, hard offset shadow, no blur. */
+.hero{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);background:var(--f-accent);color:var(--f-on-accent);
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin-right:5px;margin-bottom:5px}
+.hero .lede{font-weight:600}
+
+/* buttons: the family's three looks with the hub's 3px ink outline and 4px corners; never a pill */
+.f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
+.f-btn--primary{border-color:var(--f-ink)}
+.f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
+.f-btn--secondary:hover{background:var(--wash)}
+.f-btn--danger:hover{background:var(--wash)}
+.f-btn[disabled],.f-btn[aria-disabled="true"]{border-width:3px;border-color:var(--f-ink)}
+.f-btn--block{width:100%}
 .f-btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 
 /* ---- setup ---- */
-.field-label{font-size:var(--f-fs-sm);font-weight:600;margin:0}
+.field-label{font-size:var(--f-fs-sm);font-weight:700;margin:0}
 .name-row{display:flex;gap:var(--f-s2);align-items:center}
-.field{box-sizing:border-box;width:100%;min-width:0;min-height:var(--f-btn-h-sm);padding:0 var(--f-s4);
-  border:1px solid var(--f-line);border-radius:var(--f-r-field);background:transparent;color:var(--f-ink);
-  font-size:var(--f-fs-md)}
+.field{display:block;width:100%;min-width:0;min-height:var(--f-btn-h);padding:0 var(--f-s4);
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);
+  font:500 var(--f-fs-md)/1.2 var(--f-ui-font)}
 .field::placeholder{color:var(--muted);opacity:1}
 .name-row .field{flex:1 1 auto}
 .name-row .f-btn{flex:0 0 auto}
 .setting{display:grid;gap:var(--f-s2)}
-.check-row{display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-tap);font-size:var(--f-fs-md);cursor:pointer}
+.check-row{display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-tap);font-size:var(--f-fs-md);font-weight:600;cursor:pointer}
 .check-row input{width:var(--f-s5);height:var(--f-s5);margin:0;accent-color:var(--f-ink)}
-.error{color:var(--f-danger);font-size:var(--f-fs-sm);font-weight:600;margin:0}
+.error{color:var(--f-danger);font-size:var(--f-fs-sm);font-weight:700;margin:0}
 
 /* ---- play ---- */
 .play-head{justify-content:space-between;padding-left:var(--f-s4);padding-right:var(--f-s4)}
+.f-header-title{font-weight:900;letter-spacing:-.03em}
 .play{min-height:0}
-.turn-line{font-size:var(--f-fs-lg);font-weight:800}
-.letter-stage{display:grid;place-items:center;min-height:28svh}
-.big-letter{font-family:var(--f-display-font);font-weight:900;font-size:clamp(9rem,46vw,14rem);line-height:1;margin:0;text-align:center}
+.turn-line{font-size:var(--f-fs-xl);font-weight:900;letter-spacing:-.03em;line-height:1}
+/* the letter card is the page's hero surface: the accent, an ink outline and a hard shadow */
+.letter-stage{display:grid;place-items:center;min-height:28svh;background:var(--f-accent);color:var(--f-on-accent);
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin-right:5px;margin-bottom:5px}
+.big-letter{font-family:var(--f-display-font);font-weight:900;font-size:clamp(9rem,46vw,14rem);line-height:1;letter-spacing:-.045em;margin:0;text-align:center}
 /* the one standout moment: the letter rises in, once per change, instant under reduced motion */
 .letter-in{animation:letter-in var(--f-dur-med) var(--f-ease) both}
 @keyframes letter-in{from{opacity:0;transform:translateY(var(--f-s3))}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.letter-in{animation:none}}
 
 .timer-wrap{display:grid;gap:var(--f-s2)}
-.timer{height:var(--f-s3);border:1px solid var(--f-line);border-radius:var(--f-r-inset);overflow:hidden;background:transparent}
+.timer{height:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);overflow:hidden;background:var(--f-bg)}
 .timer-fill{height:100%;background:var(--f-ink);transform-origin:left center;transform:scaleX(1)}
-.timer-num{font-family:var(--f-display-font);font-weight:700;font-size:var(--f-fs-lg);font-variant-numeric:tabular-nums;margin:0;text-align:right}
+.timer-num{font-weight:900;font-size:var(--f-fs-lg);font-variant-numeric:tabular-nums;margin:0;text-align:right}
 
-.chain{font-family:var(--f-display-font);font-weight:700;color:var(--f-ink);letter-spacing:var(--f-s1)}
-.lives{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-s4)}
-.life-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s2);min-height:var(--f-btn-h-sm);
-  border-bottom:1px solid var(--f-line);min-width:0}
-.life-name{overflow-wrap:anywhere;min-width:0;font-size:var(--f-fs-sm)}
-.life-row.is-turn .life-name{font-weight:800}
+.chain{font-weight:900;color:var(--f-ink);letter-spacing:var(--f-s1)}
+.lives{list-style:none;margin:0 5px 5px 0;padding:var(--f-s2) var(--f-s3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-s4);
+  background:var(--paper-2);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.life-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s2);min-height:var(--f-btn-h-sm);min-width:0}
+.life-name{overflow-wrap:anywhere;min-width:0;font-size:var(--f-fs-sm);font-weight:600}
+.life-row.is-turn{background:var(--wash);box-shadow:-8px 0 0 var(--wash),8px 0 0 var(--wash);border-radius:var(--f-r-inset)}
+.life-row.is-turn .life-name{font-weight:900}
 .life-row.is-out .life-name{color:var(--muted);text-decoration:line-through}
 .pips{display:flex;gap:var(--f-s2);flex:0 0 auto}
-.pip{width:var(--f-s3);height:var(--f-s3);border-radius:var(--f-r-round);border:1px solid var(--f-ink)}
+/* true dots: the only place a round shape is used */
+.pip{width:var(--f-s3);height:var(--f-s3);border-radius:var(--f-r-round);border:2px solid var(--f-ink)}
 .pip.on{background:var(--f-ink)}
 
 .actions{display:grid;gap:var(--f-s2)}
+.actions .f-btn--primary{min-height:var(--f-btn-h)}
 .pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--f-s2)}
-.pad .f-btn{min-height:var(--f-btn-h-sm);padding:0;font-family:var(--f-display-font);font-weight:700;font-size:var(--f-fs-md)}
+.pad .f-btn{min-height:var(--f-btn-h-sm);padding:0;font-weight:700;font-size:var(--f-fs-md)}
 
+/* motion: short, one ease, and none at all under reduced motion */
 @media (prefers-reduced-motion:reduce){
   .f-btn{transition:none}
+  .f-btn:active{transform:none}
+  .letter-in{animation:none}
 }

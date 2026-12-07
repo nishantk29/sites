@@ -99,9 +99,11 @@ function footer() {
 
 function homeScreen() {
   return `<main class="wrap">
-    <p class="kicker">Game Night</p>
-    <h1 class="wordmark">Bluff Dice</h1>
-    <p class="lede">Liar’s dice for one table. Two to four players. Pass one phone, or let the current player scan a code that shows only their dice.</p>
+    <section class="hero">
+      <p class="kicker">Game Night</p>
+      <h1 class="wordmark">Bluff Dice</h1>
+      <p class="lede">Liar’s dice for one table. Two to four players. Pass one phone, or let the current player scan a code that shows only their dice.</p>
+    </section>
     <ul class="rules">
       <li>Each cup starts with five dice. Ones are wild.</li>
       <li>Raise the bid, or call liar.</li>
@@ -131,7 +133,7 @@ function setupScreen() {
 }
 
 function namesStep(setup) {
-  const guests = setup.guests.map((guest) => `<li class="seat pair"><span class="seat-name">${esc(guest.name)}</span><button type="button" class="mini" data-act="remove" data-id="${esc(guest.id)}" aria-label="Remove ${esc(guest.name)}">Remove</button></li>`).join('');
+  const guests = setup.guests.map((guest) => `<li class="seat pair"><span class="seat-name">${esc(guest.name)}</span><button type="button" class="f-btn f-btn--secondary mini" data-act="remove" data-id="${esc(guest.id)}" aria-label="Remove ${esc(guest.name)}">Remove</button></li>`).join('');
   const hostField = setup.hostPlays
     ? `<label class="field" for="host-name">Your name<input id="host-name" data-field="host" maxlength="20" autocomplete="off" enterkeyhint="done" value="${esc(setup.hostName)}"></label>`
     : '';
@@ -152,8 +154,8 @@ function orderStep(setup) {
   const last = setup.seats.length - 1;
   const rows = setup.seats.map((seat, index) => `<li class="seat">
       <span class="seat-name"><b>Seat ${index + 1}.</b> ${esc(seat.name)}${seat.host ? ' <small>Host</small>' : ''}</span>
-      <button type="button" class="mini" data-act="move" data-index="${index}" data-delta="-1" ${index === 0 ? 'disabled' : ''} aria-label="Move ${esc(seat.name)} up">Up</button>
-      <button type="button" class="mini" data-act="move" data-index="${index}" data-delta="1" ${index === last ? 'disabled' : ''} aria-label="Move ${esc(seat.name)} down">Down</button>
+      <button type="button" class="f-btn f-btn--secondary mini" data-act="move" data-index="${index}" data-delta="-1" ${index === 0 ? 'disabled' : ''} aria-label="Move ${esc(seat.name)} up">Up</button>
+      <button type="button" class="f-btn f-btn--secondary mini" data-act="move" data-index="${index}" data-delta="1" ${index === last ? 'disabled' : ''} aria-label="Move ${esc(seat.name)} down">Down</button>
     </li>`).join('');
   return `<section>
     <h1 class="screen-title">Set the table</h1>
@@ -254,10 +256,10 @@ function playScreen() {
     <header class="f-header">
       <p class="f-header-title">Bluff Dice</p>
       <span class="round">Round ${game.round}</span>
-      <button type="button" class="mini menu-btn" data-act="menu" aria-expanded="${view.menu ? 'true' : 'false'}">${view.menu ? 'Close' : 'Menu'}</button>
+      <button type="button" class="f-btn f-btn--secondary mini menu-btn" data-act="menu" aria-expanded="${view.menu ? 'true' : 'false'}">${view.menu ? 'Close' : 'Menu'}</button>
     </header>
     ${countsHtml(game)}
-    <p class="say">${esc(line.say)}</p>
+    <section class="hero"><p class="say">${esc(line.say)}</p></section>
     <p class="note">Just for you: ${esc(line.note)}</p>
     ${dice}
     ${extra}
@@ -273,13 +275,13 @@ function bidControls(game) {
   const bid = game.bid
     ? `The bid is ${game.bid.qty} ${faceWord(game.bid.qty, game.bid.face)}, from ${nameOf(game.bid.playerId)}.`
     : 'No bid yet. Open with any face.';
-  const faces = [1, 2, 3, 4, 5, 6].map((face) => `<button type="button" class="face${pick.face === face ? ' on' : ''}" data-act="face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}">${esc(faceWord(2, face))}</button>`).join('');
+  const faces = [1, 2, 3, 4, 5, 6].map((face) => `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}">${esc(faceWord(2, face))}</button>`).join('');
   return `<div class="bidder">
     <p class="bid-now">${esc(bid)}</p>
     <div class="stepper">
-      <button type="button" class="mini" data-act="qty" data-delta="-1" ${pick.qty <= 1 ? 'disabled' : ''} aria-label="Fewer dice">Fewer</button>
+      <button type="button" class="f-btn f-btn--secondary mini" data-act="qty" data-delta="-1" ${pick.qty <= 1 ? 'disabled' : ''} aria-label="Fewer dice">Fewer</button>
       <b>${pick.qty}</b>
-      <button type="button" class="mini" data-act="qty" data-delta="1" ${pick.qty >= total ? 'disabled' : ''} aria-label="More dice">More</button>
+      <button type="button" class="f-btn f-btn--secondary mini" data-act="qty" data-delta="1" ${pick.qty >= total ? 'disabled' : ''} aria-label="More dice">More</button>
     </div>
     <div class="faces" role="group" aria-label="Face">${faces}</div>
   </div>`;
@@ -290,9 +292,11 @@ function overScreen() {
   const winner = nameOf(game.winnerId);
   const cups = `<ul class="cups">${game.players.map((player) => `<li><span>${esc(player.name)}</span>${game.dice[player.id].length ? diceHtml(game.dice[player.id]) : '<span class="out">Out</span>'}</li>`).join('')}</ul>`;
   return `<main class="wrap">
-    <p class="kicker">The table</p>
-    <h1 class="wordmark">${esc(winner)} wins</h1>
-    <p class="lede">Last cup still standing.</p>
+    <section class="hero">
+      <p class="kicker">The table</p>
+      <h1 class="wordmark">${esc(winner)} wins</h1>
+      <p class="lede">Last cup still standing.</p>
+    </section>
     ${cups}
     <div class="dock">
       <button type="button" class="f-btn f-btn--primary" data-act="again">Play again</button>
@@ -303,15 +307,17 @@ function overScreen() {
 
 function cupScreen(cup) {
   if (cup.error) {
-    return `<main class="wrap"><h1 class="wordmark">Bluff Dice</h1><p class="lede">This code is not a cup.</p><div class="dock"><a class="f-btn f-btn--primary" href="/">Back to Bluff Dice</a></div></main>${footer()}`;
+    return `<main class="wrap"><section class="hero"><h1 class="wordmark">Bluff Dice</h1><p class="lede">This code is not a cup.</p></section><div class="dock"><a class="f-btn f-btn--primary" href="/">Back to Bluff Dice</a></div></main>${footer()}`;
   }
   if (cup.hidden) {
-    return `<main class="wrap"><h1 class="wordmark">Hidden</h1><p class="lede">Hand the phone back. Your dice are covered.</p><div class="dock"><a class="f-btn f-btn--primary" href="/">Back to Bluff Dice</a></div></main>${footer()}`;
+    return `<main class="wrap"><section class="hero"><h1 class="wordmark">Hidden</h1><p class="lede">Hand the phone back. Your dice are covered.</p></section><div class="dock"><a class="f-btn f-btn--primary" href="/">Back to Bluff Dice</a></div></main>${footer()}`;
   }
   return `<main class="wrap">
-    <p class="kicker">Your cup only</p>
-    <h1 class="wordmark">${esc(cup.name)}</h1>
-    <p class="lede">Round ${cup.round}. Don’t show the table.</p>
+    <section class="hero">
+      <p class="kicker">Your cup only</p>
+      <h1 class="wordmark">${esc(cup.name)}</h1>
+      <p class="lede">Round ${cup.round}. Don’t show the table.</p>
+    </section>
     ${diceHtml(cup.dice)}
     <div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="hide-cup">Hide</button></div>
   </main>${footer()}`;
@@ -321,7 +327,7 @@ function render() {
   const root = document.querySelector('#app');
   root.innerHTML = cupOnly ? cupScreen(cupOnly) : `${screenHtml()}${footer()}`;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = matchMedia('(prefers-color-scheme: dark)').matches ? '#0B0B0D' : '#F4EFE4';
+  if (meta) meta.content = matchMedia('(prefers-color-scheme: dark)').matches ? '#171613' : '#F4EFE6';
 }
 
 function screenHtml() {
@@ -496,3 +502,5 @@ document.addEventListener('keydown', (event) => {
 });
 
 render();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

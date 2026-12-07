@@ -5,29 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found | Bluff Dice</title>
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0B0D">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4EFE6">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/family.css">
+<link rel="stylesheet" href="/styles.css">
 <style>
-  @font-face{font-family:Cinzel;src:url("/fonts/cinzel-800-core.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
-  @font-face{font-family:Rubik;src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
-  :root{--f-accent:#E0AE52;--f-on-accent:#1B1410;--f-display-font:"Cinzel",serif;--f-bg:#0B0B0D;--f-ink:#F1E6D2;color-scheme:dark}
-  html{background:#0B0B0D}
-  body{margin:0;min-height:100svh;background:#0B0B0D;color:#F1E6D2;font-family:Rubik,system-ui,sans-serif;font-synthesis:none}
-  button,input,a{font-family:inherit}
-  .err{min-height:100svh;display:grid;align-content:center;justify-items:center;box-sizing:border-box;width:min(100%,32rem);margin:0 auto;padding:24px;text-align:center;gap:16px}
-  .mark{font-family:Cinzel,serif;font-size:1.5rem;margin:0}
-  h1{font-family:Cinzel,serif;font-size:clamp(2rem,8vw,3rem);line-height:1.1;margin:0;font-weight:800}
-  p{margin:0;font-size:1.05rem}
-  .actions{display:grid;gap:12px;width:100%}
-  .actions .f-btn{width:100%}
+  .err{min-height:100svh;display:grid;align-content:center;justify-items:stretch;width:min(100%,32rem);margin:0 auto;padding:var(--f-s5) var(--f-s4);gap:var(--f-s4)}
+  .err .hero{margin:0}
+  .err .wordmark{margin:var(--f-s2) 0 0;font-size:clamp(2rem,8vw,3rem)}
+  .err p{margin:0;font-size:var(--f-fs-md);line-height:1.4}
+  .err .kicker{font-size:var(--f-fs-sm)}
+  .actions{display:grid;gap:var(--f-s3);width:100%}
 </style>
 </head>
 <body>
 <main class="err">
-  <p class="mark">Bluff Dice</p>
-  <h1>This page slipped into the shadows</h1>
+  <section class="hero">
+    <p class="kicker">Bluff Dice</p>
+    <h1 class="wordmark">This page slipped into the shadows</h1>
+  </section>
   <p>The page you wanted isn’t here. Head back to the games.</p>
   <div class="actions">
     <a class="f-btn f-btn--primary" href="https://gamenight.hatethespurs.com/">Go to Game Night home</a>

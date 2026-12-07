@@ -1,81 +1,100 @@
-@font-face{
-  font-family:Rubik;
-  src:url("/fonts/rubik-var.woff2") format("woff2");
-  font-weight:300 900;
-  font-style:normal;
-  font-display:swap;
-}
-
-/* The five per-game variables. Everything else comes from family.css. */
+/* Table Questions wears the Game Night hub look: warm paper, ink outlines, hard shadows, Geist 900 headings.
+   The game keeps its own peach accent as its identity: the one primary button and one hero surface (the start
+   screen's header card, the question card on the play screen) are filled with it, always with the 3px ink outline.
+   --f-on-accent is ink so the text on the peach hits 8.3:1. The dark palette follows the system setting.
+   Every text pair is checked by test/design.test.js (4.5:1 in light and dark). */
 :root{
   --f-accent:#F59E6C;
-  --f-on-accent:#0B0B0D;
-  --f-display-font:"Rubik",system-ui,sans-serif;
-  --f-bg:#F5F1EA;
-  --f-ink:#16130F;
-  --f-line:rgba(22,19,15,.28);
-  --muted:#5A534A;
+  --f-on-accent:#1B1A17;
+  --f-display-font:"Geist",system-ui,sans-serif;
+  --f-bg:#F4EFE6;
+  --f-ink:#1B1A17;
+  --f-line:#1B1A17;
+  --paper-2:#EAE4D7;
+  --muted:#4D4A42;
+  --wash:rgba(27,26,23,.08);
+  --f-danger:#B3261E;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --f-bg:#0B0B0D;
-    --f-ink:#F5F1EA;
-    --f-line:rgba(255,255,255,.36);
-    --muted:#BDB4A8;
+    --f-bg:#171613;
+    --f-ink:#F1EBDF;
+    --f-line:#F1EBDF;
+    --paper-2:#24221D;
+    --muted:#B9B2A4;
+    --wash:rgba(241,235,223,.1);
+    --f-danger:#F26B66;
     color-scheme:dark;
   }
 }
+/* The peach cards keep dark ink text on the dark palette too (--f-on-accent is not overridden there); their outline follows the page ink. */
+.hero,.qcard{color:var(--f-on-accent)}
 
-html{background:var(--f-bg);font-synthesis:none}
-body{margin:0;background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
-button,input,select,textarea,fieldset{font-family:inherit}
-/* Focus rings use ink, not the accent: the accent is too close to the page color in light mode. */
-.f-btn:focus-visible{outline-color:var(--f-ink)}
-.f-header-title{font-size:var(--f-fs-md)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%}
+body{min-height:100svh;background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea,fieldset,summary{font-family:inherit}
 
-.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4);box-sizing:border-box;min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
-.wrap.play{min-height:calc(100svh - var(--f-header-h))}
-.wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;line-height:1.1;margin:0;overflow-wrap:anywhere}
+/* buttons: the three family looks (filled primary, outlined secondary, red-outlined danger) with the hub's 3px ink outline and 4px corners */
+.f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
+.f-btn--primary{border-color:var(--f-ink)}
+.f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
+.f-btn--secondary:hover{background:var(--wash)}
+.f-btn--danger{border-color:var(--f-danger);color:var(--f-danger)}
+.f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+
+.f-header{border-bottom:3px solid var(--f-ink)}
+.f-header-title{font-size:var(--f-fs-md);font-weight:900;letter-spacing:-.03em;line-height:1}
+
+.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) var(--f-s4) var(--f-s5);min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
+.wrap.play{min-height:calc(100svh - var(--f-header-h) - 3px)}
+.wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:anywhere}
 h1:focus,h2:focus{outline:none}
-.wordmark{font-size:var(--f-fs-2xl)}
-.screen-title{font-size:var(--f-fs-xl)}
-.lede{font-size:var(--f-fs-md);line-height:1.4;margin:0}
-.note{font-size:var(--f-fs-sm);color:var(--muted);margin:0;line-height:1.4}
+.wordmark{font-size:clamp(2.75rem,1.6rem + 5.5vw,4.25rem);line-height:.92;letter-spacing:-.045em}
+.screen-title{font-size:var(--f-fs-xl);line-height:1;letter-spacing:-.035em}
+.lede{font-size:var(--f-fs-md);line-height:1.45}
+.note{font-size:var(--f-fs-sm);color:var(--muted);line-height:1.4}
 .spacer{flex:1}
-.stack{display:grid;gap:var(--f-s3)}
+.stack{display:grid;gap:var(--f-s4)}
 .row{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.row .f-btn{flex:1 1 auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* hard-offset ink shadow, no blur: the hub's card look */
+.hero,.qcard,.saved-item{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.hero{display:grid;gap:var(--f-s3);padding:var(--f-s5);background:var(--f-accent);margin-right:5px}
 
 /* Start screen: radio inputs stay in the tab order; the label is the 44px+ target. */
 .choice{border:0;margin:0;padding:0;display:grid;gap:var(--f-s2);min-width:0}
-.choice legend{padding:0;margin-bottom:var(--f-s2)}
+.choice legend{padding:0;margin-bottom:var(--f-s2);font-weight:700;color:var(--f-ink)}
 .choices{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .opt{flex:1 1 auto;position:relative;cursor:pointer}
 .opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.opt:has(input:checked){border-color:var(--f-ink);font-weight:800}
+/* A chosen option is filled with ink, not the accent, so the accent stays on the one primary button. */
+.opt:has(input:checked),[aria-pressed="true"].f-btn--secondary{background:var(--f-ink);color:var(--f-bg)}
 .opt:has(input:focus-visible){outline:3px solid var(--f-ink);outline-offset:3px}
-[aria-pressed="true"].f-btn--secondary{border-color:var(--f-ink);font-weight:800}
 
-.field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-sm)}
-.field-input{box-sizing:border-box;width:100%;min-height:var(--f-btn-h-sm);padding:var(--f-s3) var(--f-s4);border:1px solid var(--f-line);border-radius:var(--f-r-field);background:transparent;color:var(--f-ink);font:400 var(--f-fs-md)/1.3 var(--f-ui-font)}
+.field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:700}
+.field-input{width:100%;min-height:var(--f-btn-h);padding:var(--f-s3) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:500 var(--f-fs-md)/1.3 var(--f-ui-font);-webkit-appearance:none;appearance:none}
 textarea.field-input{resize:vertical}
-.field-input:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+.field-input:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 
 /* Play screen: the question is the standout. */
-.qcard{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:12rem;padding:var(--f-s5);box-sizing:border-box;border:1px solid var(--f-line);border-radius:var(--f-r-card)}
-.question{margin:0;font-family:var(--f-display-font);font-weight:800;font-size:var(--f-fs-3xl);line-height:1.08;text-align:center;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
-.question[data-size="long"]{font-size:var(--f-fs-2xl)}
+.qcard{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:12rem;padding:var(--f-s5) var(--f-s4);background:var(--f-accent);margin-right:5px}
+.question{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-2xl);line-height:1;letter-spacing:-.035em;text-align:center;text-wrap:balance;overflow-wrap:anywhere;hyphens:none;max-width:100%}
+.question[data-size="short"]{font-size:var(--f-fs-3xl);line-height:.95}
 .question.enter{animation:card-in var(--f-dur-fast) var(--f-ease) both}
 @keyframes card-in{from{opacity:0;transform:translateX(var(--f-s5))}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.question.enter{animation:none}}
+@media (prefers-reduced-motion:reduce){.question.enter{animation:none}.f-btn{transition:none}.f-btn:active{transform:none}}
 
-.pick{font-family:var(--f-display-font);font-size:var(--f-fs-lg);font-weight:800;margin:0;min-height:1.5em;text-align:center;overflow-wrap:anywhere}
+.pick{font-family:var(--f-display-font);font-size:var(--f-fs-lg);font-weight:900;letter-spacing:-.02em;margin:0;min-height:1.5em;text-align:center;overflow-wrap:anywhere}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s2)}
 .pair .f-btn,.thumb{width:100%;padding:0 var(--f-s4)}
 
-.saved-list{list-style:none;margin:0;padding:0;display:grid}
-.saved-item{padding:var(--f-s4) 0;border-top:1px solid var(--f-line);display:grid;gap:var(--f-s2)}
-.saved-item:last-child{border-bottom:1px solid var(--f-line)}
+.saved-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s4);margin-right:5px}
+.saved-item{padding:var(--f-s4);display:grid;gap:var(--f-s3);background:var(--paper-2)}
 .saved-text{font-family:var(--f-display-font);font-weight:700;font-size:var(--f-fs-md);line-height:1.3;margin:0}
 .saved-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);flex-wrap:wrap}
