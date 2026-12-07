@@ -1,0 +1,15 @@
+{
+  "name": "clue-board",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "test": "node --test test/*.test.js",
+    "stamp": "node scripts/stamp-sw.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "e2e": "node test/e2e/room.e2e.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.0"
+  }
+}

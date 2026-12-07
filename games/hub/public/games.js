@@ -75,6 +75,18 @@ window.GAMES = [
     mark: '<rect x="6" y="11" width="22" height="30" rx="3" opacity=".55"/><rect x="18" y="6" width="22" height="32" rx="3"/><circle cx="29" cy="15" r="2.6" style="fill:var(--c)"/>'
   },
   {
+    id: "clue", visible: false, kind: "game",
+    name: "Clue Board",
+    href: "https://clueboard.hatethespurs.com",
+    players: "2 to 10 players + a Host", min: 2, max: 10,
+    situations: ["big-group", "living-room"], styles: ["one-phone", "own-phones"],
+    tag: "Trivia on a big board. Buzz in from your phone.",
+    about: "A trivia board with six categories and five clues each. Pick a clue, buzz in on your own phone with a room code, and let the Host judge. There are wager clues, a second round with bigger values and a secret-wager final. Play solo or in teams, on one phone or on a TV.",
+    alt: ["Trivia", "Quiz", "Quiz show", "Trivia board", "Buzzer"],
+    color: "#6B3FA0", ink: "#FFFFFF",
+    mark: '<rect x="4" y="6" width="12" height="10" rx="2"/><rect x="18" y="6" width="12" height="10" rx="2"/><rect x="32" y="6" width="12" height="10" rx="2"/><rect x="4" y="19" width="12" height="10" rx="2" opacity=".55"/><rect x="18" y="19" width="12" height="10" rx="2"/><rect x="32" y="19" width="12" height="10" rx="2" opacity=".55"/><rect x="4" y="32" width="12" height="10" rx="2"/><rect x="18" y="32" width="12" height="10" rx="2" opacity=".55"/><rect x="32" y="32" width="12" height="10" rx="2"/>'
+  },
+  {
     id: "bluff", visible: false, kind: "game",
     name: "Bluff Dice",
     href: "https://bluff.hatethespurs.com",

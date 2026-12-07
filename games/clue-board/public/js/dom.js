@@ -1,0 +1,41 @@
+// Tiny DOM helpers. Text always goes in as text, never as HTML, so a player's name cannot inject markup.
+export const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(Infinity).filter((x) => x != null && x !== false));
+  return el;
+};
+
+// Scores read as money with a plain hyphen for losses: -$400.
+export const money = (n) => `${n < 0 ? '-' : ''}$${Math.abs(n).toLocaleString('en-US')}`;
+
+const SVG = 'http://www.w3.org/2000/svg';
+// The flat mark: a 3 x 3 board of tiles, one lit. Drawn on a 48 x 48 grid like the hub's marks.
+export function mark(cls = 'mark') {
+  const s = document.createElementNS(SVG, 'svg');
+  s.setAttribute('viewBox', '0 0 48 48'); s.setAttribute('class', cls); s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = '<rect x="4" y="6" width="12" height="10" rx="2"/><rect x="18" y="6" width="12" height="10" rx="2"/><rect x="32" y="6" width="12" height="10" rx="2"/><rect x="4" y="19" width="12" height="10" rx="2" opacity=".55"/><rect x="18" y="19" width="12" height="10" rx="2"/><rect x="32" y="19" width="12" height="10" rx="2" opacity=".55"/><rect x="4" y="32" width="12" height="10" rx="2"/><rect x="18" y="32" width="12" height="10" rx="2" opacity=".55"/><rect x="32" y="32" width="12" height="10" rx="2"/>';
+  return s;
+}
+
+// Drafts keep what someone is typing alive when a new state redraws the screen.
+export const drafts = {};
+export function field(id, attrs = {}) {
+  const el = h('input', { id, ...attrs });
+  if (id in drafts) el.value = drafts[id];
+  el.addEventListener('input', () => { drafts[id] = el.value; });
+  return el;
+}
+export function keepFocus(render) {
+  const a = document.activeElement;
+  const id = a && a.id && a.tagName === 'INPUT' ? a.id : null;
+  const pos = id ? [a.selectionStart, a.selectionEnd] : null;
+  render();
+  if (id) {
+    const el = document.getElementById(id);
+    if (el) { el.focus(); try { el.setSelectionRange(...pos); } catch { /* number inputs have no selection */ } }
+  }
+}

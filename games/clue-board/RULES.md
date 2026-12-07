@@ -1,0 +1,46 @@
+# Clue Board rules
+
+The code in `public/js/engine.js` follows this file, and `test/engine.test.js` covers each rule. Change them together.
+
+## The board
+
+- A round is a board of **6 categories with 5 clues each**. A game has **two rounds** (or one, a short game).
+- Round 1 clues are worth 200, 400, 600, 800 and 1000. Round 2 doubles them: 400 to 2000. The easiest clue is on top.
+- Hidden among the clues are **wager clues**: one in round 1, two in round 2 (in different categories, never on the top row). Nobody knows where.
+- Players are scored one by one, or in **teams**. A team shares one score and one buzzer: anyone on the team may buzz, and a miss locks the whole team out of that clue.
+
+## A normal clue
+
+1. The player **in control** picks a tile. Whoever has control first is chosen at random. The Host may pick for them.
+2. The clue shows on every screen. The Host reads it aloud. **Buzzers stay closed** while the Host reads.
+3. The Host taps **Open buzzers**. The **first buzz wins**; later buzzes are ignored. Nobody can buzz twice on the same clue after a miss.
+4. The buzzer answers out loud. The **Host judges**: right or wrong. There are no typed answers.
+5. **Right**: the clue value is added, the answer is shown to everyone, and that player (or team) takes control.
+6. **Wrong**: the clue value is taken away (scores may go negative), that player is locked out of this clue, and the **buzzers reopen** for everyone else. If every player has missed, the answer is shown and control stays where it was.
+7. The Host may also **reveal the answer** when nobody buzzes. Nobody scores.
+
+## A wager clue
+
+Only the player in control plays it, alone. They see the category, then **wager from 5 up to their score, or the highest clue value on the board (1000 in round 1, 2000 in round 2) if that is more**. After the wager the clue shows, nobody else may buzz, and the Host judges. Right adds the wager, wrong subtracts it.
+
+## Between rounds
+
+When every tile is played, round 2 starts with the **lowest score in control**. After round 2 the final begins.
+
+## The final clue
+
+- Only players with a **positive score** play. Everyone else sits out.
+- Each player makes a **secret wager from 0 up to their whole score**. A wager is locked once made, and nobody (not even the Host's screen, and not the TV) sees it until it is judged. If a player is slow, the Host can start without them: that wager is 0.
+- The Host reads the category, then the clue. Players write their answer on paper.
+- The Host judges players from the **lowest score up**. As each is judged their wager is revealed and added (right) or taken away (wrong).
+- The highest score wins. A tie is a shared win.
+
+## The Host
+
+The Host runs the game and does not play. The Host can **undo** the last move, **fix a score** after a dispute, or **end the game**. In one-phone mode the phone is the Host and the Host taps which player buzzed.
+
+## What each screen may see
+
+- The **Host's console** sees the answer to the clue on screen only, and only after tapping **Peek at answer** (hidden by default so a TV never shows it by accident).
+- **Player phones** and the optional **TV screen** never receive an answer until it is revealed. They never receive the question of a wager clue before the wager, or another player's final wager before it is judged.
+- The starter clue file is public (only a Host's device fetches it). The server keeps the whole board of a running room. Its payloads are tested for leaks.

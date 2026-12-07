@@ -23,7 +23,7 @@ Each entry in `public/games.js` has a `kind`: `"game"` puts it on the games shel
 
 ## Unlocking hidden games
 
-Last Letter, Two Truths, Table Questions and Bluff Dice are listed in `public/games.js` with `visible: false`. Their domains (`lastletter`, `truths`, `table` and `bluff` `.hatethespurs.com`) do not resolve until each game is deployed. To show one on the shelf after its deploy:
+Last Letter, Two Truths, Table Questions, Bluff Dice and Clue Board are listed in `public/games.js` with `visible: false`. Their domains (`lastletter`, `truths`, `table`, `bluff` and `clueboard` `.hatethespurs.com`) do not resolve until each game is deployed. To show one on the shelf after its deploy:
 
 1. Set that game's `visible` to `true` in `public/games.js`.
 2. Run `node scripts/prerender-games.mjs` to refresh the shelf and footer markup in `public/index.html`.

@@ -1,0 +1,387 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "name": "Space",
+   "clues": [
+    {
+     "q": "This planet is the closest to the Sun.",
+     "a": "Mercury"
+    },
+    {
+     "q": "Galileo spotted four big moons circling this gas giant.",
+     "a": "Jupiter"
+    },
+    {
+     "q": "On this planet a day lasts longer than its year.",
+     "a": "Venus"
+    },
+    {
+     "q": "In 1969 Apollo 11 landed in this Moon region, the Sea of ___.",
+     "a": "Tranquility"
+    },
+    {
+     "q": "This dwarf planet has a heart-shaped glacier and was visited by New Horizons in 2015.",
+     "a": "Pluto"
+    }
+   ]
+  },
+  {
+   "name": "World capitals",
+   "clues": [
+    {
+     "q": "The capital of Canada, home to Parliament Hill.",
+     "a": "Ottawa"
+    },
+    {
+     "q": "Not Sydney or Melbourne: this city is the capital of Australia.",
+     "a": "Canberra"
+    },
+    {
+     "q": "This city, not Istanbul, is the capital of Turkey.",
+     "a": "Ankara"
+    },
+    {
+     "q": "Built from scratch and opened as Brazil's capital in 1960.",
+     "a": "Brasília"
+    },
+    {
+     "q": "The African Union has its headquarters in this Ethiopian capital.",
+     "a": "Addis Ababa"
+    }
+   ]
+  },
+  {
+   "name": "Kitchen science",
+   "clues": [
+    {
+     "q": "Water boils at this temperature in degrees Celsius at sea level.",
+     "a": "100"
+    },
+    {
+     "q": "Baking soda plus vinegar fizzes because it releases this gas.",
+     "a": "Carbon dioxide"
+    },
+    {
+     "q": "Kneading dough builds stretchy networks of this wheat protein.",
+     "a": "Gluten"
+    },
+    {
+     "q": "This browning reaction between sugars and amino acids makes seared steak taste rich.",
+     "a": "The Maillard reaction"
+    },
+    {
+     "q": "This substance in egg yolks lets mayonnaise hold oil and water together.",
+     "a": "Lecithin"
+    }
+   ]
+  },
+  {
+   "name": "Big geography",
+   "clues": [
+    {
+     "q": "The coldest continent, almost entirely covered in ice.",
+     "a": "Antarctica"
+    },
+    {
+     "q": "The largest ocean on Earth by area.",
+     "a": "The Pacific"
+    },
+    {
+     "q": "The largest hot desert in the world, in northern Africa.",
+     "a": "The Sahara"
+    },
+    {
+     "q": "This Siberian lake is the deepest on Earth.",
+     "a": "Lake Baikal"
+    },
+    {
+     "q": "Counting its overseas territories, this country spans the most time zones.",
+     "a": "France"
+    }
+   ]
+  },
+  {
+   "name": "The human body",
+   "clues": [
+    {
+     "q": "The heart has this many chambers.",
+     "a": "Four"
+    },
+    {
+     "q": "The smallest bone in the body, the stapes, is found in this part.",
+     "a": "The ear"
+    },
+    {
+     "q": "The largest organ of the human body.",
+     "a": "The skin"
+    },
+    {
+     "q": "This butterfly-shaped gland in the neck regulates metabolism.",
+     "a": "The thyroid"
+    },
+    {
+     "q": "Red blood cells carry oxygen using this iron-rich protein.",
+     "a": "Hemoglobin"
+    }
+   ]
+  },
+  {
+   "name": "Music basics",
+   "clues": [
+    {
+     "q": "A standard violin has this many strings.",
+     "a": "Four"
+    },
+    {
+     "q": "The Italian musical term for loud.",
+     "a": "Forte"
+    },
+    {
+     "q": "Trumpets, trombones and tubas belong to this instrument family.",
+     "a": "Brass"
+    },
+    {
+     "q": "This Italian composer wrote The Four Seasons.",
+     "a": "Vivaldi"
+    },
+    {
+     "q": "Beethoven's Ninth Symphony ends with a choral setting of Schiller's Ode to this.",
+     "a": "Joy"
+    }
+   ]
+  },
+  {
+   "name": "Words and language",
+   "clues": [
+    {
+     "q": "A word like level or radar that reads the same backward and forward.",
+     "a": "A palindrome"
+    },
+    {
+     "q": "A word that sounds like its meaning, such as buzz or sizzle.",
+     "a": "Onomatopoeia"
+    },
+    {
+     "q": "This language has the most native speakers in the world.",
+     "a": "Mandarin Chinese"
+    },
+    {
+     "q": "The Rosetta Stone helped scholars decode this ancient Egyptian writing.",
+     "a": "Hieroglyphs"
+    },
+    {
+     "q": "The study of where words come from.",
+     "a": "Etymology"
+    }
+   ]
+  },
+  {
+   "name": "Sports",
+   "clues": [
+    {
+     "q": "A soccer team has this many players on the field.",
+     "a": "Eleven"
+    },
+    {
+     "q": "The tournament at Wimbledon is played on this surface.",
+     "a": "Grass"
+    },
+    {
+     "q": "In golf, finishing a hole one stroke under par is called this.",
+     "a": "A birdie"
+    },
+    {
+     "q": "A marathon is about this many kilometers.",
+     "a": "42"
+    },
+    {
+     "q": "The first modern Olympic Games, in 1896, were held in this city.",
+     "a": "Athens"
+    }
+   ]
+  },
+  {
+   "name": "Inventions",
+   "clues": [
+    {
+     "q": "Alexander Graham Bell is credited with inventing this device.",
+     "a": "The telephone"
+    },
+    {
+     "q": "Gutenberg's 15th-century machine mass-produced books with movable type.",
+     "a": "The printing press"
+    },
+    {
+     "q": "Tim Berners-Lee proposed this in 1989, now used by billions.",
+     "a": "The World Wide Web"
+    },
+    {
+     "q": "Volta's stack of metal discs in 1800 was an early form of this.",
+     "a": "The battery"
+    },
+    {
+     "q": "The Wright brothers flew the first airplane near Kitty Hawk in this US state.",
+     "a": "North Carolina"
+    }
+   ]
+  },
+  {
+   "name": "Animals",
+   "clues": [
+    {
+     "q": "This is the fastest land animal.",
+     "a": "The cheetah"
+    },
+    {
+     "q": "The only mammal capable of true, powered flight.",
+     "a": "The bat"
+    },
+    {
+     "q": "A group of crows is called by this ominous name.",
+     "a": "A murder"
+    },
+    {
+     "q": "An octopus has this many hearts.",
+     "a": "Three"
+    },
+    {
+     "q": "The platypus and echidna are unusual mammals because they do this.",
+     "a": "Lay eggs"
+    }
+   ]
+  },
+  {
+   "name": "Myths and legends",
+   "clues": [
+    {
+     "q": "The king of the Greek gods.",
+     "a": "Zeus"
+    },
+    {
+     "q": "The Norse god of thunder who wields the hammer Mjolnir.",
+     "a": "Thor"
+    },
+    {
+     "q": "This planet shares its name with the Roman counterpart of Hermes.",
+     "a": "Mercury"
+    },
+    {
+     "q": "This hero killed the Minotaur in the Labyrinth.",
+     "a": "Theseus"
+    },
+    {
+     "q": "In Egyptian myth, this jackal-headed god guides the dead.",
+     "a": "Anubis"
+    }
+   ]
+  },
+  {
+   "name": "Across the USA",
+   "clues": [
+    {
+     "q": "The nation's capital city.",
+     "a": "Washington, D.C."
+    },
+    {
+     "q": "The largest US state by area.",
+     "a": "Alaska"
+    },
+    {
+     "q": "This is the only Great Lake located entirely within the United States.",
+     "a": "Lake Michigan"
+    },
+    {
+     "q": "The Grand Canyon was carved by this river.",
+     "a": "The Colorado River"
+    },
+    {
+     "q": "In 1803 the US bought the Louisiana Territory from this country.",
+     "a": "France"
+    }
+   ]
+  },
+  {
+   "name": "Turning points",
+   "clues": [
+    {
+     "q": "The first president of the United States.",
+     "a": "George Washington"
+    },
+    {
+     "q": "This ship carried the Pilgrims to America in 1620.",
+     "a": "The Mayflower"
+    },
+    {
+     "q": "The Berlin Wall fell in this year.",
+     "a": "1989"
+    },
+    {
+     "q": "Of the ancient Seven Wonders, this tomb in Egypt is the only one still standing.",
+     "a": "The Great Pyramid of Giza"
+    },
+    {
+     "q": "This 1215 charter limited the power of the English king.",
+     "a": "Magna Carta"
+    }
+   ]
+  },
+  {
+   "name": "Numbers",
+   "clues": [
+    {
+     "q": "A hexagon has this many sides.",
+     "a": "Six"
+    },
+    {
+     "q": "Pi, rounded to two decimal places.",
+     "a": "3.14"
+    },
+    {
+     "q": "A number with exactly two factors, one and itself, is called this.",
+     "a": "A prime number"
+    },
+    {
+     "q": "The angles inside any triangle add up to this many degrees.",
+     "a": "180"
+    },
+    {
+     "q": "The Roman numeral MCMXC stands for this year.",
+     "a": "1990"
+    }
+   ]
+  }
+ ],
+ "finals": [
+  {
+   "category": "Rivers",
+   "q": "This is the longest river in Europe, flowing through Russia into the Caspian Sea.",
+   "a": "The Volga"
+  },
+  {
+   "category": "Elements",
+   "q": "This is the metal that stays liquid at ordinary room temperature, once common in thermometers.",
+   "a": "Mercury"
+  },
+  {
+   "category": "Painters",
+   "q": "This Dutch artist painted The Starry Night in 1889 while staying at an asylum in Saint-Rémy.",
+   "a": "Vincent van Gogh"
+  },
+  {
+   "category": "Novels",
+   "q": "Mary Shelley's 1818 novel is named for the scientist who builds a creature. His first name is Victor.",
+   "a": "Frankenstein"
+  },
+  {
+   "category": "Calendars",
+   "q": "Introduced in 1582, this calendar is now the most widely used in the world.",
+   "a": "The Gregorian calendar"
+  },
+  {
+   "category": "The deep sea",
+   "q": "The deepest known point in the oceans lies in this Pacific trench.",
+   "a": "The Mariana Trench"
+  }
+ ]
+}
