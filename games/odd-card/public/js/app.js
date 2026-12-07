@@ -24,7 +24,7 @@ const $sheets = document.getElementById('sheets');
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
 const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 const seats = n => Array.from({ length: n }, (_, i) => `Seat ${i + 1}`);
-const PHASES = ['deal', 'pass', 'grid', 'clues', 'vote', 'reveal', 'guess', 'flip', 'score', 'over'];
+const PHASES = ['deal', 'pass', 'grid', 'table', 'clues', 'vote', 'reveal', 'guess', 'flip', 'score', 'over'];
 
 const validNames = v => Array.isArray(v) && v.length >= E.MIN_PLAYERS && v.length <= E.MAX_PLAYERS && v.every(x => typeof x === 'string');
 const validGame = g => !!g && validNames(g.names) && PHASES.includes(g.phase) && !!g.round && E.MODES.includes(g.round.mode) && Array.isArray(g.round.spies)
@@ -89,7 +89,7 @@ function homeHTML() {
   </div>
   <section class="how"><h2>How to play</h2><ol aria-label="How to play, 4 steps">
       <li><b>Deal.</b> Each player looks at their card in secret, on one passed phone or their own.</li>
-      <li><b>Clues.</b> Two laps. Each player says one hint word. Don’t say the secret word.</li>
+      <li><b>Clues.</b> One or two laps, your choice. Each player says one hint word. Don’t say the secret word.</li>
       <li><b>Vote.</b> On three, everyone points at the Odd Card. The accused player gets one guess at the word.</li>
       <li><b>Score.</b> Odd Cards score for hiding, and Word Holders for catching them. First to the target wins.</li></ol></section>
   </div>${creditsFooter()}</main>`;
@@ -103,7 +103,7 @@ function dealBody(g) {
     <h1 class="mid">Pass the phone around the table</h1>
     <ol class="steps"><li>Each player gets a secret card. The phone says who is next.</li>
     <li>Press and hold the card to look. Let go to hide it.</li>
-    <li>${g.names.length} players, ${k} Odd ${plural(k, 'Card', 'Cards')}. ${r.mode === 'grid' ? 'After the last player, the 16-word grid appears for everyone.' : 'The Odd Card sees only the category.'}</li></ol>`);
+    <li>${g.names.length} players, ${k} Odd ${plural(k, 'Card', 'Cards')}. ${r.mode === 'grid' ? (E.playOf(g) === 'deal' ? 'After the last player, the 16-word grid shows on the table screen.' : 'After the last player, the 16-word grid appears for everyone.') : 'The Odd Card sees only the category.'}</li></ol>`);
 }
 
 function passBody(g) {
@@ -118,11 +118,19 @@ function gridBody(g) {
     <p class="note">Everyone can see the grid. Word Holders know which word it is. The Odd Card doesn’t.</p>`);
 }
 
+function tableBody(g) {
+  const r = g.round;
+  const tb = `<span class="eyebrow">Round ${r.no}, deal only</span>`;
+  if (!r.tableRevealed) return stage('felt', `${tb}<h1 class="mid">Play it out at the table</h1>${lines(E.cueFor(g))}
+    <p class="note">The cards are dealt. Give clues, vote and score the way you like. The app keeps no score.</p>${r.mode === 'grid' ? `<p class="note">Everyone can see the grid. Word Holders know which word it is. The Odd Card doesn’t.</p>${wordGrid(g)}` : ''}`);
+  return stage('teal', `${tb}<h1 class="mid">The cards</h1><p class="note">The Odd ${plural(r.spies.length, 'Card was', 'Cards were')} <b>${spiesText(g)}</b>. The word was <b>${esc(r.word)}</b> (${esc(r.category)}).</p>`);
+}
+
 function cluesBody(g) {
   const r = g.round, n = g.names.length, seat = E.clueSeat(r, n, r.turn);
-  const lap = r.turn < n ? 1 : 2;
-  return stage('teal', `<span class="eyebrow">Clues, lap ${lap} of 2</span><div class="big">${nameOf(seat)}</div>${lines(E.cueFor(g))}
-    <p class="note">One word that hints at the secret word, without giving it away. Turn ${r.turn + 1} of ${2 * n}. Started with ${nameOf(r.start)}, going ${E.dirName(r.dir)}${r.turn < 2 * n - 1 ? `. Up next: ${nameOf(E.clueSeat(r, n, r.turn + 1))}` : '. Last clue, then the vote'}.</p>${gridBox(g)}`);
+  const laps = E.lapsOf(g), turns = E.clueTurns(g), lap = Math.floor(r.turn / n) + 1;
+  return stage('teal', `<span class="eyebrow">${laps === 1 ? 'Clues' : `Clues, lap ${lap} of ${laps}`}</span><div class="big">${nameOf(seat)}</div>${lines(E.cueFor(g))}
+    <p class="note">One word that hints at the secret word, without giving it away. Turn ${r.turn + 1} of ${turns}. Started with ${nameOf(r.start)}, going ${E.dirName(r.dir)}${r.turn < turns - 1 ? `. Up next: ${nameOf(E.clueSeat(r, n, r.turn + 1))}` : '. Last clue, then the vote'}.</p>${gridBox(g)}`);
 }
 
 function voteBody(g) {
@@ -166,19 +174,20 @@ function scoreBody(g) {
 
 function gameHTML() {
   const g = G(), r = g.round, p = g.phase;
-  const body = { deal: dealBody, pass: passBody, grid: gridBody, clues: cluesBody, vote: voteBody, reveal: (g) => `${oddMascot(g.round.accused !== null && g.round.spies.includes(g.round.accused) ? 'reveal' : 'idle')}${revealBody(g)}`, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody }[p](g);
+  const body = { deal: dealBody, pass: passBody, grid: gridBody, clues: cluesBody, table: tableBody, vote: voteBody, reveal: (g) => `${oddMascot(g.round.accused !== null && g.round.spies.includes(g.round.accused) ? 'reveal' : 'idle')}${revealBody(g)}`, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody }[p](g);
   let dock = '';
   const next = (label, cls = '', dis = false) => `<button class="next ${cls}" data-act="next" ${dis ? 'disabled' : ''}>${label}</button>`;
   if (p === 'deal') dock = next('Start passing');
-  else if (p === 'pass') dock = next(r.pass === g.names.length - 1 ? (r.mode === 'grid' ? 'Next: Word grid' : 'Start clues') : `Next: ${esc(g.names[r.pass + 1])}`, '', !T.revealed);
+  else if (p === 'pass') dock = next(r.pass === g.names.length - 1 ? (E.playOf(g) === 'deal' ? 'Go to the table' : r.mode === 'grid' ? 'Next: Word grid' : 'Start clues') : `Next: ${esc(g.names[r.pass + 1])}`, '', !T.revealed);
   else if (p === 'grid') dock = next('Start clues');
-  else if (p === 'clues') dock = next(r.turn === 2 * g.names.length - 1 ? 'Go to vote' : `Next: ${esc(g.names[E.clueSeat(r, g.names.length, r.turn + 1)])}`);
+  else if (p === 'table') dock = next(r.tableRevealed ? `Next: Round ${r.no + 1}` : 'Reveal the cards');
+  else if (p === 'clues') dock = next(r.turn === E.clueTurns(g) - 1 ? 'Go to vote' : `Next: ${esc(g.names[E.clueSeat(r, g.names.length, r.turn + 1)])}`);
   else if (p === 'reveal') dock = next(r.accused !== null && r.spies.includes(r.accused) ? 'Next: Odd Card guess' : 'Next');
   else if (p === 'guess' && r.mode === 'classic') dock = `<div class="row2"><button class="next teal" data-act="guess" data-right="1">Right</button><button class="next red" data-act="guess" data-right="0">Wrong</button></div>`;
   else if (p === 'flip') dock = next('Show scores');
   else if (p === 'score') dock = next(g.win.status === 'win' ? 'Show the winner' : g.win.status === 'tie' ? 'Next: Tiebreak round' : `Next: Round ${r.no + 1}`);
   dock = morePillHtml({ label: 'Host menu', act: 'menu', open: T.sheet === 'menu' }) + dock; // the menu pill rides above Next
-  return `<main class="wrap"><div class="bar"><span class="pill gold">Round ${r.no}</span><span class="pill">First to ${g.target}</span></div><div class="screen">${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
+  return `<main class="wrap"><div class="bar"><span class="pill gold">Round ${r.no}</span>${E.playOf(g) === 'deal' ? '<span class="pill">Deal only</span>' : `<span class="pill">First to ${g.target}</span>`}</div><div class="screen">${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
 }
 
 // ---- sheets ------------------------------------------------------------
@@ -187,7 +196,7 @@ function menuSheet() {
   const conf = T.confirm ? `<div class="confirm"><p>Start a new game? The current game and its scores will be lost.</p><div class="row2"><button class="mbtn danger" data-act="newYes">Restart game</button><button class="mbtn" data-act="newNo">Keep playing</button></div></div>` : '';
   return `<h2>Host Menu</h2><div class="menu">
     <button class="mbtn" data-act="undo" ${g && E.canUndo(g) ? '' : 'disabled'}>Undo</button>
-    <button class="mbtn" data-act="history">Round history</button>
+    ${g && E.playOf(g) === 'deal' ? '' : '<button class="mbtn" data-act="history">Round history</button>'}
     <button class="mbtn" data-act="faq">Rules &amp; FAQ</button>
     <button class="mbtn" data-act="settings">Settings</button>
     <button class="mbtn" data-act="home">The Odd Card home</button>
@@ -327,8 +336,8 @@ function animateScore() {
 }
 
 // ---- events ------------------------------------------------------------
-const startGame = (names, { mode, target }) => {
-  S.game = E.createGame({ names, target, mode });
+const startGame = (names, { mode, target, laps, play }) => {
+  S.game = E.createGame({ names, target, mode, laps, play });
   S.view = 'game';
   T.sheet = null; T.revealed = false; T.animKey = ''; T.gridOpen = false;
 };
@@ -353,7 +362,7 @@ const actions = {
   newGame() { T.confirm = true; },
   newNo() { T.confirm = false; },
   newYes() { S.game = null; S.view = 'setup'; T.sheet = null; T.confirm = false; Su.enter(); },
-  again() { startGame(G().names, { mode: G().mode, target: G().target }); },
+  again() { startGame(G().names, { mode: G().mode, target: G().target, laps: E.lapsOf(G()), play: E.playOf(G()) }); },
   winhome() { S.game = null; S.view = 'home'; },
   clearq() { T.q = ''; const i = document.getElementById('faqq'); i.value = ''; document.getElementById('faqres').innerHTML = faqResults(''); i.focus(); document.querySelector('.search .clear').hidden = true; return 'done'; },
   next() { dispatch({ type: 'NEXT' }); return 'done'; },

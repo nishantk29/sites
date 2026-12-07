@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FAQ } from '../public/js/faq.js';
 import * as E from '../public/js/engine.js';
+import { readFileSync } from 'node:fs';
 
 const f = (re) => FAQ.find((x) => re.test(x.q)) || {};
 const a = (re) => f(re).a || '';
@@ -27,4 +28,17 @@ test('FAQ Odd Card counts match spyCount for every table size', () => {
 test('FAQ scoring matches scoreRound', () => {
   const s = all(/How is a round scored/);
   for (const bit of ['not accused scores 2 points', 'guesses the word scores 1 point', 'guesses wrong gives every Word Holder 1 point', 'Each Odd Card scores 2 points']) assert.ok(s.includes(bit), bit);
+});
+
+test('FAQ lap and deal-only copy follows the engine settings, and no screen hard-codes two laps', () => {
+  assert.deepEqual(E.LAPS, [1, 2]);
+  assert.ok(a(/clue laps/i).includes('Two laps is the default') && E.DEFAULT_LAPS === 2);
+  assert.ok(all(/How does a round work/).includes('One lap or two'));
+  assert.ok(all(/How does the vote work/).includes('After the last lap'));
+  assert.ok(all(/What are presets/).includes('Quick Lap is Classic, first to 4, with one lap'));
+  assert.ok(all(/Deal only/).includes('no vote and no score'));
+  for (const f of ['app.js', 'phones.js']) {
+    const src = readFileSync(new URL(`../public/js/${f}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(src, /lap \$\{[^}]+\} of 2|2 \* n - 1|2 \* g\.names|Two laps\./, f);
+  }
 });
