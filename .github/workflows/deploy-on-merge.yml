@@ -1,8 +1,8 @@
 # Deploy on merge: when a change lands on main, deploy each game whose folder changed (and the hub),
 # with no laptop involved. Merging a pull request is the approval. Tests run first and a red suite
 # stops that app's deploy; a live check follows each deploy. The manual workflows (Deploy game, Deploy hub)
-# still work for redeploys. Not covered here, on purpose: Mafia Night (its own manual workflow with a
-# live smoke test), and everything under sites/.
+# still work for redeploys. Not covered here, on purpose: Mafia Night (its own workflow, deploy-mafia-night.yml, with a
+# live smoke test; it also runs on merge), and everything under sites/.
 # Repo secrets it needs: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 name: Deploy on merge
 
