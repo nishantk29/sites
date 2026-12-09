@@ -54,3 +54,9 @@ export const oddBubbles = () => {
   const b = '<path d="M8 4h64a4 4 0 0 1 4 4v40a4 4 0 0 1-4 4H30L16 62V52H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="28" r="4" fill="currentColor"/><circle cx="40" cy="28" r="4" fill="currentColor"/><circle cx="56" cy="28" r="4" fill="currentColor"/>';
   return ['b1','b2','b3','b4','b5'].map((k) => `<svg class="od-bubble ${k}" viewBox="0 0 80 64" focusable="false">${b}</svg>`).join('');
 };
+
+// Shared copy and markup used by both Pass the Phone and Phones mode, so the two cannot drift apart.
+export const GRID_NOTE = 'Everyone can see the grid. Word Holders know which word is secret. The Odd Card doesn’t.';
+export const oddRoleLine = (n, names, word, category) => `The Odd ${n === 1 ? 'Card was' : 'Cards were'} <b>${names}</b>. The word was <b>${esc(word)}</b> (${esc(category)}).`;
+// Falling paper on the winner screen. Decorative; callers pass '' when motion is off.
+export const confetti = () => `<div class="confetti" aria-hidden="true">${Array.from({ length: 44 }, (_, i) => `<i style="--x:${Math.round(Math.random() * 100)}%;--col:${['#F5C542', '#E5383B', '#1FB6B0', '#FFF7E6'][i % 4]};--d:${(0.3 + Math.random() * 0.06).toFixed(2)}s;--dl:${(Math.random() * 0.04).toFixed(2)}s;--dx:${Math.round(Math.random() * 120 - 60)}px;--r:${Math.round(360 + Math.random() * 540)}deg"></i>`).join('')}</div>`;
