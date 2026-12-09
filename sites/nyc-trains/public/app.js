@@ -60,8 +60,8 @@ function todayYmd() {
   return p.replaceAll('-', '');
 }
 function ageText(s) {
-  if (s < 60) return `${Math.max(0, Math.round(s))}s`;
-  return `${Math.floor(s / 60)}m`;
+  if (s < 60) return `${Math.max(0, Math.round(s))} sec`;
+  return `${Math.floor(s / 60)} min`;
 }
 
 // ---------- icons ----------
@@ -97,6 +97,7 @@ function liveTimes(g, base) {
   const t = nowS();
   return (g.times || []).map((s) => base + s).filter((abs) => abs - t > -30).sort((a, b) => a - b).slice(0, 3).map((abs) => abs - t);
 }
+const NO_TIMES = 'Couldn’t get times for this stop. Trying again.';
 const timeLabel = (rem) => (rem < 60 ? 'Now' : `${Math.floor(rem / 60)} min`);
 
 function ariaFor(g, sys, rem) {
@@ -155,9 +156,9 @@ function sourceHtml(st, sys) {
     const to = fmtDate(st.timetable?.validTo);
     const old = st.timetable?.validTo && st.timetable.validTo < todayYmd();
     if (to) sub = old
-      ? `From an older PATH timetable (valid to ${to}). Live times unavailable.`
-      : `From the PATH timetable valid to ${to}. Live times unavailable.`;
-    else sub = 'From the PATH timetable. Live times unavailable.';
+      ? `Live times aren’t available, so these come from an older PATH timetable (valid to ${to}).`
+      : `Live times aren’t available, so these come from the PATH timetable (valid to ${to}).`;
+    else sub = 'Live times aren’t available, so these come from the PATH timetable.';
   }
   return { word, sub };
 }
@@ -172,11 +173,11 @@ function cardHtml(id) {
   const open = (status, source) => `<section class="card" data-testid="card" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
 
   if (!st) {
-    if (state.payload && !state.failed) return open('unavailable', 'none') + head() + '<p class="unavailable" data-testid="unavailable">Times unavailable right now. Retrying.</p></section>';
-    return open('loading', 'none') + head() + '<p class="loading">Loading times</p></section>';
+    if (state.payload && !state.failed) return open('unavailable', 'none') + head() + `<p class="unavailable" data-testid="unavailable">${NO_TIMES}</p></section>`;
+    return open('loading', 'none') + head() + '<p class="loading">Loading arrivals…</p></section>';
   }
   if (st.status === 'unavailable') {
-    return open('unavailable', st.source || 'none') + head() + '<p class="unavailable" data-testid="unavailable">Times unavailable right now. Retrying.</p></section>';
+    return open('unavailable', st.source || 'none') + head() + `<p class="unavailable" data-testid="unavailable">${NO_TIMES}</p></section>`;
   }
 
   const { word, sub } = sourceHtml(st, sys);
@@ -186,9 +187,9 @@ function cardHtml(id) {
   if (live && st.updated > 0) {
     const age = Math.max(0, nowS() - st.updated);
     meta += `<span data-testid="updated">Updated ${ageText(age)} ago</span>`;
-    if (age > (st.fresh?.staleAfterS || STALE_S)) banner = `<p class="banner" data-testid="stale">May not be real time. Last update ${Math.max(1, Math.floor(age / 60))}m ago.</p>`;
+    if (age > (st.fresh?.staleAfterS || STALE_S)) banner = `<p class="banner" data-testid="stale">May not be real time. The last update was ${Math.max(1, Math.floor(age / 60))} min ago.</p>`;
   }
-  const note = st.status === 'partial' ? '<p class="note-line">Some lines unavailable</p>' : '';
+  const note = st.status === 'partial' ? '<p class="note-line">Some lines at this stop have no times right now.</p>' : '';
   const body = groupsHtml(st, sys, state.payload.now);
   return open(st.status, st.source) + head(`<p class="meta">${meta}</p>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}`) + banner + note + body + '</section>';
 }
@@ -197,6 +198,9 @@ function render() {
   const active = document.activeElement?.dataset?.remove;
   els.empty.hidden = state.stops.length > 0;
   els.callout.hidden = !state.failed;
+  els.callout.textContent = state.payload
+    ? 'Couldn’t update arrivals, so these times may be out of date. Check your connection. Trying again every 20 seconds.'
+    : 'Couldn’t load arrivals. Check your connection. Trying again every 20 seconds.';
   els.cards.innerHTML = state.stops.map(cardHtml).join('');
   paint(els.cards);
   if (active) els.cards.querySelector(`[data-remove="${CSS.escape(active)}"]`)?.focus({ preventScroll: true });
@@ -238,7 +242,7 @@ function openPicker() {
 function renderResults() {
   const full = state.stops.length >= MAX_STOPS;
   els.pickerNote.hidden = !full;
-  els.pickerNote.textContent = full ? 'Remove a stop to add another (8 max).' : '';
+  els.pickerNote.textContent = full ? `You can save up to ${MAX_STOPS} stops. Remove one to add another.` : '';
   const q = norm(els.search.value);
   const words = q.split(' ').filter(Boolean);
   let list = [...state.stations.values()];
@@ -251,8 +255,8 @@ function renderResults() {
     return a.name.localeCompare(b.name, 'en', { numeric: true }) || a.id.localeCompare(b.id);
   });
   list = list.slice(0, 30);
-  if (!state.stations.size) { els.results.innerHTML = '<li class="none">Loading stations</li>'; return; }
-  if (!list.length) { els.results.innerHTML = '<li class="none">No stations match. Try a shorter name.</li>'; return; }
+  if (!state.stations.size) { els.results.innerHTML = '<li class="none">Loading stations…</li>'; return; }
+  if (!list.length) { els.results.innerHTML = '<li class="none">No stations match that name. Check the spelling, or type just part of it.</li>'; return; }
   els.results.innerHTML = list.map((s) => {
     const saved = state.stops.includes(s.id);
     const bullets = (s.routes || []).map((r) => bullet(s.sys, r)).join('');
