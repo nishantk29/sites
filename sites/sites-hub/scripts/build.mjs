@@ -10,15 +10,14 @@ const names = sites.map((s) => s.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('');
 const html = `<!doctype html>
 <html lang="en">
-<!-- impeccable-disable cream-palette: warm paper is the shared family ground (Last Letter, Game Night), on purpose -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hate the Spurs</title>
 <meta name="description" content="${esc(`Small free sites by Hate the Spurs: ${list}.`)}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4efe6">
-<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f4f6">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
