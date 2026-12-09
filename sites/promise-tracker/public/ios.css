@@ -240,7 +240,7 @@ body.ios {
 .ring-seg.k-none { stroke: var(--ios-fill-strong); }
 .ios-ring figcaption { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
 .ios-ring-num { font-size: 2.25rem; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ios-ink); }
-.ios-ring figcaption span { font-size: 0.6875rem; color: var(--ios-sub); margin-top: 2px; }
+.ios-ring figcaption span { font-size: 0.75rem; color: var(--ios-sub); margin-top: 2px; }
 .ios-legend-title { font-size: 0.75rem; font-weight: 600; letter-spacing: .04em; color: var(--ios-sub); margin: 0 0 6px; }
 .ios-legend { list-style: none; padding: 0; display: grid; gap: 4px; font-size: 0.8125rem; }
 .ios-legend li { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; }
@@ -253,7 +253,7 @@ body.ios {
 .ios-stats { list-style: none; padding: 0; margin-top: 16px; width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: left; }
 .ios-stats li { background: var(--ios-chrome); border-radius: 12px; padding: 8px 8px 9px; display: grid; gap: 2px; min-width: 0; }
 .ios-stats b { font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ios-ink); white-space: nowrap; }
-.ios-stats span { font-size: 0.6875rem; color: var(--ios-sub); line-height: 1.2; }
+.ios-stats span { font-size: 0.75rem; color: var(--ios-sub); line-height: 1.2; }
 .ios-stats .ios-stat-day b { font-size: 0.9375rem; }
 .ios-hero .ios-inoffice { margin-top: 12px; }
 .ios-hero .ios-score, .ios-hero .ios-stats { max-width: 400px; }
@@ -301,18 +301,18 @@ details.ios-group:not([open]) > *:not(summary) { display: none; }
 .ios-panel .ios-cmp-score { margin: 0; text-align: right; display: grid; justify-items: end; }
 .ios-cmp-score .num { font-size: 1.75rem; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--ios-ink); font-variant-numeric: tabular-nums; }
 .ios-cmp-score span { font-size: 0.75rem; color: var(--ios-sub); margin-top: 2px; }
-.ios-link { color: var(--ios-blue); font-size: 0.8125rem; font-weight: 500; }
+.ios-link { color: var(--ios-blue-text); font-size: 0.8125rem; font-weight: 500; }
 .ios-link:after { content: " ›"; }
-.ios-inline-link { color: var(--ios-blue); }
+.ios-inline-link { color: var(--ios-blue-text); }
 .ios-channels { list-style: none; padding: 0; margin: 12px 0 0; }
 .ios-channels li { display: flex; gap: 8px; justify-content: space-between; align-items: center; min-height: 44px; font-size: 0.875rem; border-top: 1px solid var(--ios-hair); }
 .ios-channels span { color: var(--ios-sub); }
-.ios-channels a { color: var(--ios-blue); padding: 10px 0; }
+.ios-channels a { color: var(--ios-blue-text); padding: 10px 0; }
 
 /* Popover. Without scripting it is a plain "Official sources" block at the end
    of the article; with scripting it floats above the pill, its one trigger. */
 .ios-pop { margin-top: 32px; font-size: 0.875rem; }
-.ios-pop a { color: var(--ios-blue); }
+.ios-pop a { color: var(--ios-blue-text); }
 .ios-pop h4 { font-size: 0.875rem; font-weight: 600; margin-bottom: 8px; }
 .ios-pop ol { padding: 0 0 0 18px; margin: 0; }
 .ios-pop li { margin: 0 0 6px; }
@@ -376,7 +376,7 @@ details.ios-group:not([open]) > *:not(summary) { display: none; }
 .ios-item .ios-credit { margin-top: 8px; }
 .ios-item h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin-top: 18px; text-align: left; }
 .ios-item .sub { margin-top: 6px; text-align: left; }
-.ios-item .prose { margin-top: 16px; font-size: 1rem; line-height: 1.45; }
+.ios-item .prose { margin-top: 16px; font-size: 1rem; line-height: 1.45; max-width: 56ch; }
 .ios-item .prose + .prose { margin-top: 12px; color: var(--ios-sub); font-size: 0.875rem; }
 
 /* View transitions: hero ↔ grid */
@@ -558,7 +558,8 @@ details.ios-group:not([open]) > *:not(summary) { display: none; }
 .ios-credit-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 16px; }
 .ios-credit-list li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
 .ios-credit-list img { width: 120px; height: 80px; object-fit: cover; border-radius: 12px; }
-.ios-credit-list a { color: var(--ios-blue); }
+.ios-credit-list a { color: var(--ios-blue-text); }
+.ios-credit-list p { text-wrap: pretty; }
 
 /* Hub look (2026-12-03): paper and ink, heavy outlines on the stat tiles and panels.
    Outlines and shadows only, no border or size change, so the photos, the score ring and the
@@ -570,6 +571,8 @@ details.ios-group:not([open]) > *:not(summary) { display: none; }
   --ios-ink: #1b1a17;
   --ios-sub: #4d4a42;
   --ios-hair: #cdc4b1;
+  /* Link text: the chart blue is 3.5:1 on paper, so text links use a deeper blue (5.7:1). */
+  --ios-blue-text: #0058c4;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -579,6 +582,7 @@ details.ios-group:not([open]) > *:not(summary) { display: none; }
     --ios-ink: #f4efe6;
     --ios-sub: #bdb5a1;
     --ios-hair: #4a463d;
+    --ios-blue-text: #409cff;
   }
 }
 .ios-stats li,

@@ -46,7 +46,11 @@ main:focus { outline: none; }
 .c-fill { fill: var(--fill); }
 .c-hair { stroke: var(--hairline); }
 .c-dash { fill: none; stroke: var(--hairline); stroke-dasharray: 4 4; }
+/* Short lines (captions, list items) wrap without leaving one word alone. */
+figcaption, li { text-wrap: pretty; }
 .chart svg { width: 100%; height: auto; }
+/* Chart labels read as text, so they sit at the 14px floor. */
+.chart text.c-ink { font-size: 14px; }
 .chart__narrow { display: none; }
 .chart-note { font-size: var(--fs-sub); color: var(--ink-2); margin-top: var(--s3); max-width: var(--measure); }
 .nk-head--tight { margin-bottom: var(--s5); }
@@ -100,6 +104,8 @@ th { font-weight: var(--w-medium); }
 .hero__zip { margin-top: var(--s5); display: flex; gap: var(--s3); align-items: flex-end; max-width: 560px; }
 .hero__zip .nk-field { flex: 1; min-width: 0; }
 .hero__zip .nk-field input { width: 100%; min-height: 56px; padding: 0 18px; }
+/* The browser default placeholder grey is 4.3:1 on the field; match the search field instead. */
+.nk-field input::placeholder { color: var(--ink-3); }
 .hero__zip .nk-btn { height: 56px; }
 .hero__shot { margin: 0; min-width: 0; }
 .hero__media { position: relative; aspect-ratio: 1; }
@@ -185,6 +191,8 @@ th { font-weight: var(--w-medium); }
 .how__n { font-size: var(--fs-title2); line-height: 1; color: var(--accent); }
 .how__steps h3 { margin-bottom: var(--s2); }
 .how__steps p { color: var(--ink-2); max-width: 48ch; }
+/* "What this means for you" runs the full row width; keep it to a readable line. */
+.nk-row__you { max-width: var(--measure); }
 .how .nk-legend { margin-top: var(--s4); color: var(--ink-2); }
 
 /* Text pages: the wrap keeps the shared edge; only the text column is narrowed. */
@@ -196,10 +204,11 @@ th { font-weight: var(--w-medium); }
 /* The intro ends and the first section starts with one gap, not two. */
 .hero--page + .section { padding-top: var(--s6); }
 .prose ul:not(.nk-links), .prose ol:not(.example__steps) { padding-left: 1.2em; }
-/* Tables and examples share the text column's measure, so every block lines up on one edge. */
+/* On phones, tables and examples share the text column's measure, so every block lines up on one edge. */
 .prose .nk-links, .prose .example { max-width: var(--measure); }
+/* On desktop the table and examples widen; paragraphs keep a readable measure (about 70 characters). */
 @media (min-width: 900px) {
-  .prose { --measure: 46em; }
+  .prose .nk-links, .prose .example { max-width: 46em; }
 }
 .score-table li { align-items: center; }
 .score-table li > span { color: inherit; }
