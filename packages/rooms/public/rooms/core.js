@@ -12,6 +12,7 @@
 //   spec.lateJoin                 'next' (default: sit out until the next round) or
 //                                 (state, player, { now, rng }) -> { state } | { error } to seat them now
 //   spec.leave(state, playerId)   -> { state } | { error }; lets a player leave or be removed mid-round
+//   spec.roundWord                what one go is called on screen: 'round' (default) or, say, 'game'
 //
 // Secrecy: room.game lives only on the server. A phone only ever gets spec.view(game, itsOwnId).
 // Packages: this file is copied into every game from packages/rooms. Edit it there and run `npm run sync-kit`.
@@ -26,7 +27,7 @@ export const cryptoRng = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4
 const randToken = (rng) => Array.from({ length: 16 }, () => Math.floor(rng() * 256).toString(16).padStart(2, '0')).join('');
 
 export function makeRoom(spec) {
-  const min = spec.min ?? 2, max = spec.max ?? 12;
+  const min = spec.min ?? 2, max = spec.max ?? 12, word = spec.roundWord || 'round';
   const isOver = (g) => (spec.isOver ? !!spec.isOver(g) : false);
   const byId = (room, id) => room.players.find((p) => p.id === id);
   const host = (room) => room.players.find((p) => p.host);
@@ -56,7 +57,7 @@ export function makeRoom(spec) {
     if (i < 0) return err('No such player.');
     const p = room.players[i];
     if (room.phase === 'play' && room.game && !p.waiting) {
-      if (!spec.leave) return err('Players can leave between rounds.');
+      if (!spec.leave) return err(`Players can leave between ${word}s.`);
       const r = spec.leave(room.game, id, { now, rng });
       if (r.error) return err(r.error);
       room.game = r.state;
@@ -101,7 +102,7 @@ export function makeRoom(spec) {
     switch (msg.type) {
       case 'settings': {
         const no = hostOnly(); if (no) return no;
-        if (room.phase !== 'lobby') return err('Change settings between rounds.');
+        if (room.phase !== 'lobby') return err(`Change settings between ${word}s.`);
         if (!spec.settings) return ok();
         const next = spec.settings({ ...room.settings }, msg.settings || {});
         if (next?.error) return err(next.error);
@@ -132,7 +133,7 @@ export function makeRoom(spec) {
       }
       case 'start': {
         const no = hostOnly(); if (no) return no;
-        if (room.phase === 'play' && room.game && !isOver(room.game)) return err('Finish this round first.');
+        if (room.phase === 'play' && room.game && !isOver(room.game)) return err(`Finish this ${word} first.`);
         for (const p of room.players) delete p.waiting;
         if (room.players.length < min) return err(`You need at least ${min} players.`);
         const r = spec.start({ players: room.players.map((p) => ({ id: p.id, name: p.name })), settings: room.settings, rng, now });
@@ -150,7 +151,7 @@ export function makeRoom(spec) {
     }
 
     if (room.phase !== 'play' || !room.game) return err('The game has not started.');
-    if (me.waiting) return err('You join in at the next round.');
+    if (me.waiting) return err(`You join in at the next ${word}.`);
     const { type, ...rest } = msg;
     const r = spec.act(room.game, { ...rest, type, by: me.id, host: !!me.host }, { now, rng });
     if (r.error) return err(r.error);
@@ -168,7 +169,7 @@ export function makeRoom(spec) {
     return {
       type: 'state', now, phase: room.phase, round: room.round,
       lobby: {
-        code: room.code, settings: { ...room.settings }, min, max,
+        code: room.code, settings: { ...room.settings }, min, max, roundWord: word,
         players: room.players.map((p) => ({ id: p.id, name: p.name, host: !!p.host, waiting: !!p.waiting, connected: connected.has(p.id), score: room.scores[p.id] || 0 })),
         hostAway: !!h && !connected.has(h.id) ? Math.max(0, TAKEOVER_MS - (now - (room.seen[h.id] || 0))) : null,
       },

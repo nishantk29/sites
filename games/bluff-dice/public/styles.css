@@ -162,3 +162,5 @@ button,input,select,textarea,summary{font-family:inherit}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* Rooms (online.js): the make-or-join forms stack inside the side pane, which is already the narrow column. */
+.pane .rm-entry{grid-template-columns:1fr}

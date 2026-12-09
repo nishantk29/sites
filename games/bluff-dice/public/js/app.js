@@ -1,27 +1,13 @@
 import { qrSvg } from './qr.js';
-import { bidLegal, challenge, continueRound, createGame, faceWord, placeBid, suggestedBid, totalDice } from './rules.js';
+import { bidLegal, challenge, continueRound, createGame, placeBid, suggestedBid, totalDice } from './rules.js';
+import { bidWords, diceHtml, dieHtml, esc, faceName } from './dice.js';
+import { online } from './online.js';
 import { addGuest, blankSetup, cupParam, handsToShow, moveSeat, parseCup, problemFor, removeGuest, seatsForTable } from './table.js';
 
 // Every screen is a lead pane (the hero, or the line of play) and a side pane (everything you act on).
 // They stack on phones and sit side by side on wide screens; styles.css has the layout.
 const HUB = 'https://gamenight.hatethespurs.com/';
 const STEPS = ['Names', 'Set the table', 'Deal'];
-
-const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (char) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
-}[char]));
-
-// A die is a picture with a name. Inside a button that already says the face, pass hidden so it is not read twice.
-function dieHtml(face, { small = false, hidden = false } = {}) {
-  const dots = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[face] || [];
-  const pips = Array.from({ length: 9 }, (_, index) => `<i class="${dots.includes(index) ? 'on' : ''}"></i>`).join('');
-  const label = hidden ? 'aria-hidden="true"' : `role="img" aria-label="${esc(faceWord(1, face))}"`;
-  return `<span class="die${small ? ' small' : ''}" ${label}><span class="pips">${pips}</span></span>`;
-}
-
-function diceHtml(faces) {
-  return `<span class="dice">${faces.map((face) => dieHtml(face)).join('')}</span>`;
-}
 
 function loadView() {
   try {
@@ -88,15 +74,6 @@ function nameOf(id) {
   return view.game?.players.find((player) => player.id === id)?.name || 'Player';
 }
 
-// rules.js spells the plural of six as sixs; the screen says sixes.
-function faceName(qty, face) {
-  return qty !== 1 && face === 6 ? 'sixes' : faceWord(qty, face);
-}
-
-function bidWords(bid) {
-  return `${bid.qty} ${faceName(bid.qty, bid.face)}`;
-}
-
 // The header bar sits above <main> on the setup and play screens.
 function headerBar(extra = '') {
   return `<header class="f-header"><p class="f-header-title">Bluff Dice</p>${extra}</header>`;
@@ -120,6 +97,7 @@ function homeScreen() {
       <div class="spacer"></div>
       <div class="dock">
         <button type="button" class="f-btn f-btn--primary" data-act="start">New game</button>
+        <button type="button" class="f-btn f-btn--secondary" data-act="online">Play on everyone’s phones</button>
         <a class="f-btn f-btn--secondary" href="${HUB}">All games</a>
       </div>
     </div>
@@ -372,10 +350,15 @@ function render(focus) {
   const root = document.querySelector('#app');
   const key = focusKey(document.activeElement);
   const before = shownPage;
-  root.innerHTML = cupOnly ? cupScreen(cupOnly) : screenHtml();
-  shownPage = pageKey();
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = matchMedia('(prefers-color-scheme: dark)').matches ? '#171613' : '#F4EFE6';
+  if (!cupOnly && online.showing) {
+    online.draw(root);
+    shownPage = 'online';
+    return;
+  }
+  root.innerHTML = cupOnly ? cupScreen(cupOnly) : screenHtml();
+  shownPage = pageKey();
   if (focus === 'none') return;
   const target = (focus && root.querySelector(focus)) || (key && before === shownPage && root.querySelector(key));
   if (target && !target.disabled) target.focus({ preventScroll: true });
@@ -411,6 +394,10 @@ function onClick(event) {
   if (act === 'hide-cup') {
     cupOnly = { hidden: true, name: cupOnly.name };
     render();
+    return;
+  }
+  if (act === 'online') {
+    online.open();
     return;
   }
   if (act === 'start') {
@@ -561,6 +548,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+if (!cupOnly) online.init(() => render());
 render('none');
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

@@ -90,7 +90,7 @@ export function playerList(client, { scores = false } = {}) {
   const v = client.S.view;
   const meHost = v.me?.host;
   return h('ul', { class: 'rm-players', 'aria-label': 'Players' }, v.lobby.players.map((p) => {
-    const bits = [p.host ? 'Host' : null, p.id === v.me?.id ? 'you' : null, p.waiting ? 'plays next round' : null, p.connected ? null : 'phone away'].filter(Boolean);
+    const bits = [p.host ? 'Host' : null, p.id === v.me?.id ? 'you' : null, p.waiting ? `plays next ${v.lobby.roundWord || 'round'}` : null, p.connected ? null : 'phone away'].filter(Boolean);
     return h('li', { class: `rm-player${p.connected ? '' : ' is-away'}` },
       h('span', { class: 'rm-dot', 'aria-hidden': 'true' }),
       h('span', { class: 'rm-name' }, p.name),
@@ -144,13 +144,14 @@ export function roomBar(client) {
 
 // Shown to someone who joined mid-round: they watch and come in at the next round.
 export function waitingNote(client) {
-  return client.S.view?.me?.waiting ? h('p', { class: 'rm-status rm-waiting', role: 'status' }, 'You are in. You join the game at the next round.') : null;
+  const v = client.S.view;
+  return v?.me?.waiting ? h('p', { class: 'rm-status rm-waiting', role: 'status' }, `You are in. You play from the next ${v.lobby.roundWord || 'round'}.`) : null;
 }
 
 // End of a round. The Host can play again or go back to the lobby; everyone else waits for the Host.
 export function againRow(client, { againLabel = 'Play again', canAgain = true } = {}) {
   const v = client.S.view;
-  if (!v.me?.host) return h('p', { class: 'rm-status', role: 'status' }, 'Waiting for the Host to start the next round.');
+  if (!v.me?.host) return h('p', { class: 'rm-status', role: 'status' }, `Waiting for the Host to start the next ${v.lobby.roundWord || 'round'}.`);
   return h('div', { class: 'rm-actions' },
     canAgain ? btn(againLabel, () => client.send({ type: 'start' }), 'primary') : null,
     btn('Back to the lobby', () => client.send({ type: 'lobby' })));
@@ -161,14 +162,15 @@ export function roomMenu(client, { onLeave } = {}) {
   const v = client.S.view;
   if (!v) return null;
   return h('div', { class: 'rm-actions rm-menu' },
-    v.me?.host && v.phase === 'play' ? btn('End this round', () => { if (confirm('End this round for everyone and go back to the lobby?')) client.send({ type: 'lobby' }); }) : null,
+    v.me?.host && v.phase === 'play' && !v.over ? btn(`End this ${v.lobby.roundWord || 'round'}`, () => { if (confirm(`End this ${v.lobby.roundWord || 'round'} for everyone and go back to the lobby?`)) client.send({ type: 'lobby' }); }) : null,
     btn('Leave the room', () => { if (confirm('Leave this room?')) { client.leave(); onLeave?.(); } }));
 }
 
 // This phone's settings: animations, vibration, sound, keep screen on. Changes apply at once.
-export function settingsPanel() {
+// `only` lists the keys a game uses (a game with no timer leaves out sound).
+export function settingsPanel({ only = null } = {}) {
   return h('fieldset', { class: 'rm-prefs' }, h('legend', {}, 'On this phone'),
-    SETTINGS.filter((s) => !s.when || s.when()).map((s) => {
+    SETTINGS.filter((s) => (!only || only.includes(s.key)) && (!s.when || s.when())).map((s) => {
       const id = `rm-pref-${s.key}`;
       return h('div', { class: 'rm-pref' },
         h('input', { type: 'checkbox', id, role: 'switch', checked: !!getPref(s.key), 'aria-describedby': `${id}-n`, onchange: (e) => setPref(s.key, e.target.checked) }),
