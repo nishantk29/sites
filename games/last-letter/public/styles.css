@@ -112,6 +112,35 @@ a{color:inherit;text-underline-offset:3px}
 .pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--f-s2)}
 .pad .f-btn{min-height:var(--f-btn-h-sm);padding:0;font-weight:700;font-size:var(--f-fs-md)}
 
+/* ---- every screen: one column on phones; two panes on laptops and on a phone held sideways ----
+   A page is a lead pane (the hero, or the letter on the play screen) and a side pane (everything you act on).
+   On a phone the panes stack in reading order; on a wide screen they sit side by side and fill the height. */
+.pane{display:flex;flex-direction:column;gap:var(--f-s4);min-width:0}
+.pane.side{flex:1 1 auto}
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .wrap{width:min(100%,76rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s7);align-items:start}
+  .wrap.play{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:stretch}
+  .play-head{padding-left:max(var(--f-s4),calc((100% - 76rem) / 2 + var(--f-s4)));padding-right:max(var(--f-s4),calc((100% - 76rem) / 2 + var(--f-s4)))}
+  .pane.lead{position:sticky;top:var(--f-s4)}
+  .wrap.play .pane.lead{position:static}
+  .pane.side{min-height:100%}
+}
+@media (min-width:60rem){
+  .wrap{padding:var(--f-s6)}
+  .pane.lead .hero{min-height:calc(100svh - var(--f-s6) * 2 - 5px);align-content:end;padding:var(--f-s6)}
+  .pane.lead .wordmark{font-size:clamp(4rem,1rem + 5vw,6.5rem)}
+  .wrap.play{min-height:calc(100svh - var(--f-header-h))}
+  .wrap.play .letter-stage{flex:1 1 auto;min-height:24rem}
+  .big-letter{font-size:clamp(14rem,24vw,22rem)}
+}
+/* a phone on its side: short screen, so the letter shrinks to fit beside the controls */
+@media (orientation:landscape) and (max-height:36rem){
+  .wrap{padding:var(--f-s3) var(--f-s4)}
+  .letter-stage{min-height:10rem}
+  .big-letter{font-size:clamp(6rem,38svh,9rem)}
+  .wordmark{font-size:clamp(2.5rem,1.5rem + 3vw,3.5rem)}
+}
+
 /* motion: short, one ease, and none at all under reduced motion */
 @media (prefers-reduced-motion:reduce){
   .f-btn{transition:none}

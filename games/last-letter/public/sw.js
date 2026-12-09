@@ -1,5 +1,5 @@
 // Offline cache so the game works with no signal (road trips). VERSION is stamped by scripts/stamp-sw.mjs; rerun it after any change in public/.
-const VERSION = 'last-letter-beedc0b782';
+const VERSION = 'last-letter-97dcaad557';
 const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/fonts/geist-var.woff2', '/404.html', '/icons/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
