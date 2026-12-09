@@ -12,7 +12,7 @@ test('FAQ explains exactly the roles, settings, house rules and modes the game h
 
 test('every game role appears in the Roles sections, grouped by side, and nothing else does', () => {
   const sec = (name) => (FAQ.find(([g]) => g === name) || [, []])[1].map(([q]) => q);
-  const good = sec('Roles: Loyal Side'); const evil = sec('Roles: Evil Side').filter((q) => !q.endsWith('?'));
+  const good = sec('Loyal roles'); const evil = sec('Evil roles').filter((q) => !q.endsWith('?'));
   assert.deepEqual(sorted(good), sorted(Object.values(ROLES).filter((r) => r.side === 'good').map((r) => r.name)));
   assert.deepEqual(sorted(evil), sorted(Object.values(ROLES).filter((r) => r.side === 'evil').map((r) => r.name)));
   for (const r of Object.values(ROLES)) assert.ok(text.includes(r.name), `${r.name} missing from FAQ`);

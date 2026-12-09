@@ -55,16 +55,16 @@ export function presetCard(p, n, c, current) {
   const mix = p.mix(n) || p.mix(p.min) || [];
   return `<article class="cs-vellum"><div class="cs-vhead"><h2>${esc(p.name)}</h2><span class="cs-diff">${p.difficulty} ${pips(p.difficulty)}</span></div>
     <p>${esc(p.vibe)}</p>${tokens(mix, glyph)}
-    <p class="cs-small">${current.list?.error ? esc(current.list.error) : `${n - EVIL_COUNT[n]} Loyal and ${EVIL_COUNT[n]} Evil, as the rules set for ${n}.`}</p></article>`;
+    <p class="cs-small">${current.list?.error ? esc(current.list.error) : `${n - EVIL_COUNT[n]} Loyal and ${EVIL_COUNT[n]} Evil, as the rules set for ${n} players.`}</p></article>`;
 }
 function stepPreset(c) {
   const { esc, glyph, st, n } = c;
   const p = st.preset; const nn = Math.max(MIN_PLAYERS, Math.min(10, n));
   let card;
   if (p) card = presetCard(p, nn, c, st);
-  else card = `<article class="cs-vellum"><div class="cs-vhead"><h2>Custom setup</h2></div><p>Your own mix of characters.</p>${tokens(st.list.roles || [], glyph)}<p class="cs-small">${st.list.error ? esc(st.list.error) : `${nn - EVIL_COUNT[nn]} Loyal and ${EVIL_COUNT[nn]} Evil, as the rules set for ${nn}.`}</p></article>`;
+  else card = `<article class="cs-vellum"><div class="cs-vhead"><h2>Custom setup</h2></div><p>Your own mix of roles.</p>${tokens(st.list.roles || [], glyph)}<p class="cs-small">${st.list.error ? esc(st.list.error) : `${nn - EVIL_COUNT[nn]} Loyal and ${EVIL_COUNT[nn]} Evil, as the rules set for ${nn} players.`}</p></article>`;
   const roles = st.list.roles || [];
-  return `${hd('Choose the court', `For ${n} ${plural(n, 'player', 'players')}`, esc)}${card}
+  return `${hd('Pick the roles', `For ${n} ${plural(n, 'player', 'players')}`, esc)}${card}
     <div class="cs-links"><button type="button" class="cs-link big" data-a="presetsOpen">Change preset ${CHEV}</button><button type="button" class="cs-link big" data-a="customize">Customize ${CHEV}</button></div>
     ${roles.length ? roleRows(roles, glyph, esc) : ''}`;
 }
@@ -107,7 +107,7 @@ function presetRow(p, n, c, picked) {
   return `<li class="pr ${ok ? '' : 'off'} ${picked ? 'cur' : ''}"><button type="button" class="pr-main" data-a="presetPreview" data-id="${esc(p.id)}" aria-label="${esc(p.name)}, ${ok ? rangeText(p) : misfit(p, n)}">
       <span class="pr-top"><h3>${esc(p.name)}</h3>${picked ? `<span class="pr-sel">${c.ui('check')} Picked</span>` : ''}</span>
       <span class="pr-vibe">${esc(p.vibe)}</span>
-      <span class="pr-meta">${ok ? rangeText(p) : `Needs ${p.min}+ players`}<span>${p.difficulty} ${pips(p.difficulty)}</span>${p.saved ? '<span class="pr-saved">★ Saved</span>' : ''}</span>
+      <span class="pr-meta">${ok ? rangeText(p) : `Needs ${p.min} or more players`}<span>${p.difficulty} ${pips(p.difficulty)}</span>${p.saved ? '<span class="pr-saved">Saved</span>' : ''}</span>
       ${tokens(mix, glyph)}</button>${p.saved ? `<button type="button" class="pr-more" data-a="savedMenu" data-id="${esc(p.id)}" aria-label="Rename or delete ${esc(p.name)}">${c.ui('pencil')}</button>` : ''}</li>`;
 }
 export function presetsPage(c) {
@@ -126,14 +126,14 @@ export function previewBody(p, n, { esc, glyph }) {
   const mix = p.mix(n);
   const why = mix ? '' : `<p class="note is-warn">${esc(misfit(p, n))}</p>`;
   const rows = mix ? `<h3 class="pv-h">Roles for ${n} players</h3>${roleRows(mix, glyph, esc)}` : '';
-  return `<p class="muted">${esc(p.vibe)} ${p.difficulty}, ${rangeText(p)}.${p.saved ? ' ★ Saved on this phone.' : ''}</p>${why}${rows}`;
+  return `<p class="muted">${esc(p.vibe)} ${p.difficulty}, ${rangeText(p)}.${p.saved ? ' Saved on this phone.' : ''}</p>${why}${rows}`;
 }
 
 // ---- customize page
 export function customizePage(c) {
   const { esc, n, steppers, draft, st } = c;
   return `<section class="cs cs-page" aria-label="Customize"><div class="cs-top"><button type="button" class="cs-back" data-a="presetsBack">${CHEV_L}Back</button></div>
-    <div class="cs-view"><div class="cs-card">${hd('Customize', `For ${n} ${plural(n, 'player', 'players')}. Switch characters on or off.`, esc)}
+    <div class="cs-view"><div class="cs-card">${hd('Customize', `For ${n} ${plural(n, 'player', 'players')}. Turn roles on or off.`, esc)}
     <div class="cs-add cs-save"><input data-i="presetName" maxlength="24" placeholder="Name this setup" aria-label="Name this setup" autocomplete="off" value="${esc(draft.presetName || '')}"><button type="button" class="cs-sec" data-a="savePreset" ${st.list.error ? 'aria-disabled="true"' : ''}>Save preset</button></div>
     ${steppers}
     <p class="cs-callout">Saved presets stay on this phone only.</p></div></div>

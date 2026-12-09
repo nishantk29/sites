@@ -28,7 +28,7 @@ export const PRESETS = [
   preset('plain-steel', 'Plain Steel', 'No special roles. Only votes and quests.', 5, 10, 'Beginner', [], []),
   preset('seer-shield', 'Seer and Shield', 'Percival guards Merlin, and Morgana muddies the water.', 5, 10, 'Classic', ['merlin', 'percival'], ['assassin', 'morgana']),
   preset('outcast', 'The Outcast', 'One Minion works alone, and nobody knows who.', 7, 10, 'Classic', ['merlin'], ['assassin', 'oberon']),
-  preset('mordreds-veil', 'Mordred’s Veil', 'Even Merlin can’t see the leader.', 7, 10, 'Veteran', ['merlin', 'percival'], ['assassin', 'morgana', 'mordred']),
+  preset('mordreds-veil', 'Mordred’s Veil', 'Even Merlin can’t see Mordred.', 7, 10, 'Veteran', ['merlin', 'percival'], ['assassin', 'morgana', 'mordred']),
   preset('full-court', 'Full Court', 'Every role at once.', 10, 10, 'Veteran', ['merlin', 'percival'], ['assassin', 'morgana', 'mordred', 'oberon']),
 ];
 
@@ -77,8 +77,8 @@ export { GOOD_SPECIAL, EVIL_SPECIAL };
 
 // One plain line per role for the preset cards and the setup list (the long blurbs stay in the roles sheet).
 export const ROLE_LINE = {
-  merlin: 'Sees Evil. Must stay hidden.', servant: 'Knows only their own heart.', percival: 'Knows who might be Merlin.',
-  assassin: 'One strike at Merlin at the end.', minion: 'Knows the other minions.', morgana: 'Looks like Merlin to Percival.',
+  merlin: 'Sees Evil. Must stay hidden.', servant: 'Sees no one.', percival: 'Knows who might be Merlin.',
+  assassin: 'One strike at Merlin at the end.', minion: 'Knows the other Minions.', morgana: 'Looks like Merlin to Percival.',
   mordred: 'Evil, and hidden from Merlin too.', oberon: 'Evil, and works alone.',
 };
 export const ROLE_ORDER = ['merlin', 'percival', 'servant', 'assassin', 'morgana', 'mordred', 'oberon', 'minion'];

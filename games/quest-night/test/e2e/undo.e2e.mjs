@@ -71,7 +71,7 @@ try {
   await host.page.locator('[data-a="tab"][data-v="game"]').click();
   for (let round = 0; round < 5; round++) {
     let leader = null;
-    for (let k = 0; k < 40 && !leader; k++) { for (const p of all) if ((await p.text()).includes('You Wear the Crown')) leader = p; if (!leader) await sleep(250); }
+    for (let k = 0; k < 40 && !leader; k++) { for (const p of all) if ((await p.text()).includes('You wear the crown')) leader = p; if (!leader) await sleep(250); }
     if (!leader) throw new Error(`round ${round + 1}: no phone wears the crown`);
     for (let k = 0; k < 6; k++) {
       const go = leader.page.locator('[data-a="dockGo"]:not([disabled])');

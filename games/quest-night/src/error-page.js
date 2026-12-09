@@ -10,8 +10,8 @@ const CSS = `.err-page{min-height:100svh;display:grid;align-content:center}
 
 export const ERRORS = {
   404: { title: 'Page not found', line: 'The page you wanted isn’t here. Head back to the games.' },
-  426: { title: 'Wrong door', line: 'That address is for the game itself. Open the game from the home page.' },
-  500: { title: 'Something broke', line: 'The quest took an unexpected turn. Try again in a moment.' },
+  426: { title: 'This address is for the game', line: 'Open Quest Night from its home page to play.' },
+  500: { title: 'Something went wrong', line: 'The server hit an error. Try again in a moment.' },
 };
 
 export const errorPage = ({ status = 404, title, line } = {}) => {
