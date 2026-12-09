@@ -17,10 +17,12 @@ test('rejects a screen without a name, a name with odd characters, and a missing
   assert.throws(() => parseArgs(['--out', 'y', 'home=/']));
 });
 
-test('capture-screens.yml is started by hand, deploys nothing and reads its inputs through env', () => {
+test('capture-screens.yml is started by hand, deploys nothing, reads its inputs through env and never pushes to main', () => {
   const wf = fs.readFileSync(new URL('../.github/workflows/capture-screens.yml', import.meta.url), 'utf8');
   assert.match(wf, /^on:\n\s+workflow_dispatch:/m);
   assert.doesNotMatch(wf, /^\s*(push|pull_request|schedule):/m);
   assert.doesNotMatch(wf, /wrangler deploy|CLOUDFLARE|secrets\./);
-  for (const line of wf.split('\n').filter((l) => /\$\{\{ inputs\./.test(l))) assert.match(line, /^\s+[A-Z]+: \$\{\{ inputs\.\w+ \}\}$/, line);
+  const pushes = wf.match(/git push [^\n]*/g) || [];
+  assert.deepEqual(pushes, ['git push origin "claude/screens-$RUN"']);
+  for (const line of wf.split('\n').filter((l) => /\$\{\{ inputs\./.test(l) && !/^\s+if: /.test(l))) assert.match(line, /^\s+[A-Z]+: \$\{\{ inputs\.\w+ \}\}$/, line);
 });
