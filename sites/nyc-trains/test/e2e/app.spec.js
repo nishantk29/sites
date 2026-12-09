@@ -19,7 +19,7 @@ test('shows real arrivals for the default stops', async ({ page }) => {
     await expect(card.locator('[data-testid="source"]')).toHaveText(/Live|Scheduled/);
   }
   await expect(page.locator('[data-station-id="sub:127"] [data-testid="arrival"]').first()).toBeVisible();
-  await expect(page.locator('[data-station-id="sub:127"] [data-testid="updated"]')).toHaveText(/Updated \d+(s|m) ago/);
+  await expect(page.locator('[data-station-id="sub:127"] [data-testid="updated"]')).toHaveText(/Updated \d+ (sec|min) ago/);
   await expect(page.locator('[data-testid="attribution"]')).toContainText('Not affiliated with or endorsed by MTA');
 });
 
@@ -70,7 +70,7 @@ test('whole-request failure keeps the page and says it is retrying', async ({ pa
   await expect(page.locator('[data-testid="card"]').first()).toBeVisible();
   await page.route('**/api/board**', (r) => r.abort());
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-  await expect(page.getByText("Can't reach the server. Retrying.")).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText('Couldn’t update arrivals, so these times may be out of date. Check your connection. Trying again every 20 seconds.')).toBeVisible({ timeout: 10_000 });
   await expect(page.locator('[data-testid="card"]')).toHaveCount(3);
 });
 
