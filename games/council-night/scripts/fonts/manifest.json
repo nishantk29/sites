@@ -57,7 +57,7 @@
    ]
   },
   {
-   "src": "scripts/fonts/src/alegreya-italic-var.woff2",
+   "src": "../../packages/game-kit/fonts/src/alegreya-italic-var.woff2",
    "src_bytes": 44456,
    "features": [
     "ccmp",
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "src": "scripts/fonts/src/alegreya-sans-400.woff2",
+   "src": "../../packages/game-kit/fonts/src/alegreya-sans-400.woff2",
    "src_bytes": 23708,
    "features": [
     "ccmp",
@@ -110,7 +110,7 @@
    ]
   },
   {
-   "src": "scripts/fonts/src/alegreya-sans-700.woff2",
+   "src": "../../packages/game-kit/fonts/src/alegreya-sans-700.woff2",
    "src_bytes": 23976,
    "features": [
     "ccmp",

@@ -28,9 +28,10 @@ test('every subset file in the manifest is committed, current (size + sha256) an
   }
 });
 
+// Sources live in this game's scripts/fonts/src/, or in the shared game kit when more than one game uses them.
 test('font sources stay out of public/ (they are inputs to the subsetter, not deployed)', () => {
   for (const f of man.fonts) {
-    assert.ok(f.src.startsWith('scripts/fonts/src/') && existsSync(path.join(root, f.src)), f.src);
+    assert.ok(/^(scripts\/fonts\/src\/|\.\.\/\.\.\/packages\/game-kit\/fonts\/src\/)/.test(f.src) && existsSync(path.join(root, f.src)), f.src);
     assert.ok(!existsSync(path.join(root, 'public/fonts', path.basename(f.src))), `${path.basename(f.src)} is still in public/fonts`);
   }
 });
