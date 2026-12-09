@@ -6,7 +6,7 @@ import { ui } from './ui_icons.js';
 const list = (me) => (S.graveyard || []).map((m) => {
   const mine = m.from === me;
   return `<li class="gy-msg${mine ? ' is-mine' : ''}${m.from === 'host' ? ' is-host' : ''}${m.id > (S.gyShown || 0) ? ' gy-in' : ''}"><b class="gy-name">${mine ? 'You' : esc(m.name)}</b><span class="gy-text">${esc(m.text)}</span></li>`;
-}).join('') || '<li class="gy-empty">Quiet down here. Say something.</li>';
+}).join('') || '<li class="gy-empty">No messages yet. Say hello to the other dead players.</li>';
 
 const mark = () => { S.gyShown = S.graveyard?.at(-1)?.id || 0; };
 

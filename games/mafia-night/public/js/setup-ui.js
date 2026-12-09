@@ -25,7 +25,7 @@ const iconRow = (roles, max = 6) => {
   const g = counts(roles); const shown = g.slice(0, max); const rest = g.slice(max).reduce((t, [, c]) => t + c, 0);
   return `<span class="pi-row" role="img" aria-label="${esc(g.map(([id, c]) => `${c} ${ROLE_BY_ID[id]?.name || id}`).join(', '))}">${shown.map(([id, c]) => `<span class="pi a-${ROLE_BY_ID[id]?.alignment || 'town'}">${ico(ROLE_BY_ID[id])}${c > 1 ? `<small>×${c}</small>` : ''}</span>`).join('')}${rest ? `<span class="pi-more">+${rest}</span>` : ''}</span>`;
 };
-const rangeText = (p, n) => (inRange(p, n) ? (p.saved ? `${p.min} players` : `${p.min}–${p.max} players`) : n < p.min ? `Needs ${p.min}+ players` : `Needs ${p.max} or fewer`);
+const rangeText = (p, n) => (inRange(p, n) ? (p.saved ? `${p.min} players` : `${p.min} to ${p.max} players`) : n < p.min ? `Needs ${p.min}+ players` : `Needs ${p.max} or fewer`);
 // The mix a card shows: for a count in range the real one; out of range, the nearest count the preset is made for.
 const shownMix = (p, n) => p.mix(Math.max(p.min, Math.min(p.max, n)));
 const balanceBar = (roles) => {

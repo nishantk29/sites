@@ -305,7 +305,7 @@ function night(v) {
   let current = '';
   if (m.intro) current = card({ kicker: 'Everyone', key: '@open', say: m.card.say, todo: m.card.todo });
   else if (m.card) current = stepCard(v, m.card, alive);
-  else if (total) current = card({ kicker: 'Everyone', key: '@close', say: v.story?.close || END_CUE, todo: 'Wait until every eye is open. Tap Wake everyone up.' });
+  else if (total) current = card({ kicker: 'Everyone', key: '@close', say: v.story?.close || END_CUE, todo: 'Wait until every eye is open, then tap Next.' });
   const prep = first && v.story?.prep?.length ? `<button type="button" class="linkish st-peek" data-a="toggleUi" data-k="prepOpen" aria-expanded="${!!S.ui.prepOpen}">${ui('ear')} Private notes for tonight</button>${S.ui.prepOpen ? `<section class="story-prep"><ul>${v.story.prep.map((p) => `<li>${esc(p.text)}</li>`).join('')}</ul></section>` : ''}` : '';
   const body = `<header class="phase-head"><h2 class="phase-title">Night ${v.night}</h2>
       ${v.shield ? `<p class="note is-warn">${ui('shield')} Virgin shield: nobody can be killed tonight.</p>` : ''}</header>
@@ -394,7 +394,7 @@ function coinEl(set) {
   const heads = set.flip === 'heads'; const age = coinAge(set); const live = age < FLIP_MS;
   return `<div class="coin-stage"><div class="coin3d${live ? ' is-flipping' : ''}" data-face="${heads ? 'heads' : 'tails'}" style="--coin-end:${heads ? 360 : 540}deg;${live ? `animation-delay:-${Math.round(age)}ms` : ''}" aria-hidden="true">
     <span class="coin-face coin-heads">H</span><span class="coin-face coin-tails">T</span></div>
-    <p class="coin-label${live ? ' is-waiting' : ''}"${live ? ` style="animation-delay:${FLIP_MS - Math.round(age)}ms"` : ''} role="status">${heads ? 'Heads: TRUE answer' : 'Tails: FLIPPED answer'}</p></div>`;
+    <p class="coin-label${live ? ' is-waiting' : ''}"${live ? ` style="animation-delay:${FLIP_MS - Math.round(age)}ms"` : ''} role="status">${heads ? 'Heads: true answer' : 'Tails: flipped answer'}</p></div>`;
 }
 function afterCoin(s, set, html) {
   if (s.check !== 'random' || s.silentFlip || !html) return html;
@@ -422,8 +422,8 @@ function tellNow(v, s, set) {
 function upgradeCard(v) {
   if (v.nightVersion >= upgradeTarget(v) || v.phase === 'lobby') return '';
   const queued = !!v.upgradeNext;
-  return `<section class="block upgrade-night"><h2 class="block-title">Use the new night script from next night</h2>
-    <p class="callout" role="note">${ui('info')} <span>${v.nightVersion >= 2 ? 'Adds the v9 order: the Mafia pick before the Doctor and Bodyguard. A blocked player still wakes and picks. Two players with the same role each get a number. Also the v8 rules: a Doctor and Bodyguard on one target save both, used-up roles are still called, the Coroner and Psychic get less certain, and an Executioner whose target dies becomes a Jester.' : 'Dead roles are still called at night, so nobody can tell who died.'} Takes effect when the next night starts; nothing changes mid-step.</span></p>
+  return `<section class="block upgrade-night"><h2 class="block-title">New night script</h2>
+    <p class="callout" role="note">${ui('info')} <span>${v.nightVersion >= 2 ? 'The Mafia pick before the Doctor and Bodyguard. A blocked player still wakes and picks. Two players with the same role each get a number. A Doctor and Bodyguard on the same player save both, used-up roles are still called, the Coroner and Psychic learn less, and an Executioner whose target dies becomes a Jester.' : 'Dead roles are still called at night, so nobody can tell who died.'} It starts with the next night, never partway through one.</span></p>
     ${queued ? `<p class="note is-private">Switches on at the start of night ${v.night + 1}.</p><button type="button" class="btn ghost" data-a="upgradeNight" data-off="1">Undo</button>`
       : `<button type="button" class="btn" data-a="upgradeNight">Use the new night script</button>`}</section>`;
 }
@@ -518,7 +518,7 @@ function logPane(v) {
     return `${head}<li class="logl${kind ? ` k-${kind[1]}` : ''}">${icon}<span class="logl-text">${hl(text, names)}</span></li>`;
   }).join('');
   return `<h2 class="block-title">Log</h2>
-    ${lines ? `<div class="log-head" aria-hidden="true"><span></span><span>Round · What happened</span></div><ol class="log">${lines}</ol>` : empty('log', 'The log fills up once night 1 starts.')}
+    ${lines ? `<div class="log-head" aria-hidden="true"><span></span><span>What happened</span></div><ol class="log">${lines}</ol>` : empty('log', 'The log fills up once night 1 starts.')}
     ${v.sideWins.length ? `<section class="block"><h2 class="block-title">Side wins</h2>${v.sideWins.map((s) => `<p class="note">${ui('trophy')} ${esc(s.reason)}</p>`).join('')}</section>` : ''}
     ${v.phase !== 'lobby' && v.phase !== 'over' ? `<section class="block tools"><h2 class="block-title">Host tools</h2>
       <div class="btn-row"><button type="button" class="btn ghost" data-a="declare">${ui('crown')} Declare a winner</button><button type="button" class="btn ghost" data-a="restartAsk">Restart game</button></div></section>` : ''}`;

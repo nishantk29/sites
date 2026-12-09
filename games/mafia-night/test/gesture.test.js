@@ -40,7 +40,7 @@ describe('night gestures', () => {
       if (LIVE.includes(s.type) && (!result || result.blocked)) assert.equal(g, null);
       else if (s.type === 'investigate' && !['role', 'parity'].includes(s.check)) {
         assert.equal(g.kind, 'yesno');
-        assert.match(g.text, /^(Nod your head \/ Thumbs up — .+ is Mafia|Shake your head \/ Thumbs down — .+ is not Mafia)$/);
+        assert.match(g.text, /^(Nod or give a thumbs up \(.+ is Mafia\)|Shake your head or give a thumbs down \(.+ is not Mafia\))$/);
         assert.equal(g.text.startsWith('Nod'), /is MAFIA\./.test(result.text));
       } else assert.deepEqual(g, { kind: 'ack', text: 'Give them a nod: choice recorded' });
 
@@ -63,8 +63,8 @@ describe('night gestures', () => {
   });
   test('Detective: Mafia nods, not Mafia shakes', () => {
     const s = cases.find((c) => c.role.id === 'detective').s;
-    assert.equal(stepGesture(s, { text: 'Mo is MAFIA.' }).text, 'Nod your head / Thumbs up — Mo is Mafia');
-    assert.equal(stepGesture(s, { text: 'Vic is NOT Mafia.' }).text, 'Shake your head / Thumbs down — Vic is not Mafia');
+    assert.equal(stepGesture(s, { text: 'Mo is MAFIA.' }).text, 'Nod or give a thumbs up (Mo is Mafia)');
+    assert.equal(stepGesture(s, { text: 'Vic is NOT Mafia.' }).text, 'Shake your head or give a thumbs down (Vic is not Mafia)');
   });
   test('role -> gesture kind table', () => {
     const t = {};
