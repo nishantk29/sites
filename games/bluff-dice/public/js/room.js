@@ -3,7 +3,7 @@
 import { makeRoom } from '../rooms/core.js';
 import { MAX_PLAYERS, MIN_PLAYERS, challenge, continueRound, createGame, nextLivingId, placeBid } from './rules.js';
 
-const fail = (r) => ({ error: r.error || 'That move did not work.' });
+const fail = (r) => ({ error: r.error || 'That move didn’t go through. Try again.' });
 
 // One phone's view of the table. Other cups show only how many dice they hold, until a call shows them all.
 export function viewGame(state, playerId) {

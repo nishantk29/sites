@@ -7,7 +7,7 @@ import { addGuest, blankSetup, cupParam, handsToShow, moveSeat, parseCup, proble
 // Every screen is a lead pane (the hero, or the line of play) and a side pane (everything you act on).
 // They stack on phones and sit side by side on wide screens; styles.css has the layout.
 const HUB = 'https://gamenight.hatethespurs.com/';
-const STEPS = ['Names', 'Set the table', 'Deal'];
+const STEPS = ['Players', 'Seats', 'Deal'];
 
 function loadView() {
   try {
@@ -87,14 +87,14 @@ function homeScreen() {
     <div class="pane lead">
       <section class="hero tall">
         <h1 class="wordmark" tabindex="-1">Bluff Dice</h1>
-        <p class="lede">Liar’s dice for one table, two to four players. Pass one phone around, or let each player scan a code that shows only their own dice.</p>
+        <p class="lede">Liar’s dice for 2 to 4 players. Pass one phone around, or play on everyone’s phones.</p>
       </section>
     </div>
     <div class="pane side">
       <ul class="rules">
-        <li>Each cup starts with five dice. Ones are wild.</li>
-        <li>Guess how many dice on the whole table show one face. Go higher than the last guess, or call liar.</li>
-        <li>If the bid was too high, the bidder loses a die. If it was true, the caller loses one.</li>
+        <li>Everyone starts with 5 dice. Ones are wild.</li>
+        <li>Take turns bidding how many dice on the whole table show one face. Bid higher than the last player, or call liar.</li>
+        <li>If the bid was too high, the bidder loses a die. If not, the caller loses one.</li>
         <li>The last player with dice wins.</li>
       </ul>
       <div class="spacer"></div>
@@ -109,9 +109,9 @@ function homeScreen() {
 }
 
 const STEP_TEXT = [
-  { title: 'Who’s playing?', lede: 'Add everyone at the table. Turn on I’m playing too if you’re taking a seat.' },
-  { title: 'Set the table', lede: 'Match the seats around the real table. This order is the turn order. The first bidder is drawn at random, then play follows the seats.' },
-  { title: 'Ready to deal?', lede: 'Pass this phone around, and each player taps before their dice show. Or show a QR code on a player’s turn so they see their dice on their own phone.' },
+  { title: 'Who’s playing?', lede: 'Add 2 to 4 players. If you’re holding the phone but not playing, turn off <strong>I’m playing too</strong>.' },
+  { title: 'Seat order', lede: 'Use <strong>Up</strong> and <strong>Down</strong> to match where everyone sits. Turns go in this order, starting with a random player.' },
+  { title: 'Ready to deal?', lede: 'Pass this phone to whoever’s turn it is. Their dice stay hidden until they tap <strong>Show my dice</strong>. Or tap <strong>Show a QR code</strong> so they see their dice on their own phone.' },
 ];
 
 function setupScreen() {
@@ -121,7 +121,7 @@ function setupScreen() {
   const why = setup.error || problem;
   const back = step > 0 ? '<button type="button" class="f-btn f-btn--secondary" data-act="back">Back</button>' : '';
   const next = step < 2
-    ? `<button type="button" class="f-btn f-btn--primary" data-act="setup-next" ${problem ? 'disabled' : ''}>${step === 0 ? 'Next: Set the table' : 'Next: Deal'}</button>`
+    ? `<button type="button" class="f-btn f-btn--primary" data-act="setup-next" ${problem ? 'disabled' : ''}>${step === 0 ? 'Next: Seats' : 'Next: Deal'}</button>`
     : `<button type="button" class="f-btn f-btn--primary" data-act="deal" ${problem ? 'disabled' : ''}>Deal the dice</button>`;
   const text = STEP_TEXT[step];
   return `${headerBar()}
@@ -156,7 +156,7 @@ function namesStep(setup) {
 function orderStep(setup) {
   const last = setup.seats.length - 1;
   const rows = setup.seats.map((seat, index) => `<li class="seat">
-      <span class="seat-name"><b>Seat ${index + 1}.</b> ${esc(seat.name)}${seat.host ? ' <small>Host</small>' : ''}</span>
+      <span class="seat-name"><b>Seat ${index + 1}.</b> ${esc(seat.name)}${seat.host ? ' <small>You</small>' : ''}</span>
       <button type="button" class="f-btn f-btn--secondary mini" data-act="move" data-index="${index}" data-delta="-1" ${index === 0 ? 'disabled' : ''} aria-label="Move ${esc(seat.name)} up">Up</button>
       <button type="button" class="f-btn f-btn--secondary mini" data-act="move" data-index="${index}" data-delta="1" ${index === last ? 'disabled' : ''} aria-label="Move ${esc(seat.name)} down">Down</button>
     </li>`).join('');
@@ -164,7 +164,7 @@ function orderStep(setup) {
 }
 
 function reviewStep(setup) {
-  const names = setup.seats.map((seat, index) => `<li>Seat ${index + 1}: ${esc(seat.name)}${seat.host ? ' (host)' : ''}</li>`).join('');
+  const names = setup.seats.map((seat, index) => `<li>Seat ${index + 1}: ${esc(seat.name)}${seat.host ? ' (you)' : ''}</li>`).join('');
   return `<ol class="review" aria-label="Seats">${names}</ol>`;
 }
 
@@ -180,22 +180,22 @@ function script() {
   const game = view.game;
   const who = nameOf(game.turn);
   if (view.beat === 'handoff') {
-    return { say: `Pass the phone to ${who}.`, note: 'Their dice stay hidden until they tap.', primary: 'Show my dice', act: 'have', secondary: 'Show a QR code', secondaryAct: 'show-qr' };
+    return { say: `Pass the phone to ${who}.`, note: 'Their dice stay hidden until they tap Show my dice.', primary: 'Show my dice', act: 'have', secondary: 'Show a QR code', secondaryAct: 'show-qr' };
   }
   if (view.beat === 'qr') {
-    return { say: `${who}, scan this code to see your dice.`, note: 'Cover the code once they have scanned it.', primary: 'Enter their bid', act: 'to-bid' };
+    return { say: `${who}, scan this code to see your dice.`, note: 'Once they’ve scanned it, cover the code and tap Enter their bid.', primary: 'Enter their bid', act: 'to-bid' };
   }
   if (view.beat === 'turn') {
     const blind = view.look === 'qr';
     return {
-      say: blind ? `Enter the bid ${who} calls.` : `${who}, raise the bid or call liar.`,
-      note: blind ? 'This phone doesn’t show their dice.' : 'Only your dice are on screen.',
+      say: blind ? `Enter ${who}’s bid, or call liar for them.` : game.bid ? `${who}, bid higher or call liar.` : `${who}, make the first bid.`,
+      note: blind ? 'This phone doesn’t show their dice.' : 'Only your dice are showing.',
       primary: 'Raise',
       act: 'raise',
     };
   }
   if (view.beat === 'cover') {
-    return { say: 'Your bid is in. Pass the phone on.', note: 'The next player taps when they have it.', primary: 'Next player', act: 'next-player' };
+    return { say: 'Your bid is in. Pass the phone on.', note: 'Tap Next player once they have it.', primary: 'Next player', act: 'next-player' };
   }
   const reveal = game.reveal;
   const bidder = nameOf(reveal.bid.playerId);
@@ -205,9 +205,9 @@ function script() {
   const loss = left <= 0 ? `${loser} is out.` : `${loser} loses a die.`;
   const counted = `${reveal.actual} ${faceName(reveal.actual, reveal.bid.face)}${reveal.bid.face === 1 ? '' : ', counting ones'}`;
   return {
-    say: reveal.bidTrue ? `${caller} called liar, and the bid stands.` : `${caller} called liar, and the bid was short.`,
+    say: reveal.bidTrue ? `${caller} called liar. The bid was right.` : `${caller} called liar. The bid was too high.`,
     note: `${bidder} bid ${bidWords(reveal.bid)}. The table has ${counted}. ${loss}`,
-    primary: 'Continue',
+    primary: 'Next round',
     act: 'continue',
   };
 }
@@ -229,7 +229,7 @@ function playScreen() {
   if (view.beat === 'qr') {
     const who = nameOf(game.turn);
     const url = `${location.origin}/?cup=${cupParam(who, game.dice[game.turn], game.round)}`;
-    qr = `<div class="qr-wrap">${qrSvg(url, 'QR code for this cup')}<button type="button" class="f-btn f-btn--secondary" data-act="copy" data-url="${esc(url)}">Copy link</button><p class="note" id="copy-note" aria-live="polite"></p></div>`;
+    qr = `<div class="qr-wrap">${qrSvg(url, `QR code with ${esc(who)}’s dice`)}<button type="button" class="f-btn f-btn--secondary" data-act="copy" data-url="${esc(url)}">Copy link</button><p class="note" id="copy-note" aria-live="polite"></p></div>`;
   }
   const bidLine = game.bid && view.beat !== 'result'
     ? `<p class="lede">${esc(nameOf(game.bid.playerId))} bid ${bidWords(game.bid)}.</p>`
@@ -277,7 +277,7 @@ function bidControls(game) {
   const pick = view.pick || suggestedBid(game) || { qty: 1, face: 2 };
   view.pick = pick;
   const total = totalDice(game);
-  const opening = game.bid ? '' : '<p class="bid-now">No bid yet. Open with any face.</p>';
+  const opening = game.bid ? '' : '<p class="bid-now">No bid yet. Start with any number and face.</p>';
   const faces = [1, 2, 3, 4, 5, 6].map((face) => `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}">${dieHtml(face, { small: true, hidden: true })}${esc(faceName(2, face))}</button>`).join('');
   return `<div class="bidder">
     ${opening}
@@ -322,9 +322,9 @@ function cupScreen(cup) {
   </main>`;
   const home = '<div class="spacer"></div><div class="dock"><a class="f-btn f-btn--primary" href="/">Back to Bluff Dice</a></div>';
   if (cup.error) return page('Bluff Dice', 'This link has no dice in it. Ask for a new code.', home);
-  if (cup.hidden) return page('Hidden', 'Your dice are hidden.', home);
-  return page(esc(cup.name), `Round ${cup.round}. Only you should see these dice.`,
-    `${diceHtml(cup.dice)}<div class="spacer"></div><div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="hide-cup">Hide</button></div>`);
+  if (cup.hidden) return page('Dice hidden', 'Scan a new code on your next turn.', home);
+  return page(esc(cup.name), `Round ${cup.round}. Keep these to yourself.`,
+    `${diceHtml(cup.dice)}<div class="spacer"></div><div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="hide-cup">Hide my dice</button></div>`);
 }
 
 // Which page is showing. Focus goes back to the pressed control only while this stays the same.
@@ -364,15 +364,16 @@ function render(focus) {
   else root.querySelector('h1')?.focus();
 }
 
-// The full rules, one step per line. Home shows the short version; this page is reachable from home and the game menu.
+// The rules to read out before the first round, one step per line. Home shows the short version; this page is
+// reachable from home and the game menu. The lines are fixed text with button names in <strong>.
 const HOW_STEPS = [
-  'Each player starts with five dice in a cup. Everyone looks at their own dice and keeps them hidden.',
-  'On your turn, bid how many dice on the whole table show one face, counting every cup. For example, four fives.',
-  'Ones are wild: they count as any face, unless the bid is ones.',
-  'The next player either raises or calls liar. To raise, bid more dice, or the same number of a higher face.',
-  'When someone calls liar, everyone shows their dice. If the bid was too high, the bidder loses a die. If it was true, the caller loses one.',
-  'The next round starts with the player after the one who lost a die. A player with no dice left is out.',
-  'The last player with dice wins.',
+  'Everyone starts with 5 dice. Only you can see yours.',
+  'On your turn, guess how many dice on the whole table show one face. Ones are wild, so they count as that face too.',
+  'Pick a number with <strong>Fewer</strong> and <strong>More</strong>, tap a face, then tap the bid button, such as <strong>Bid 4 fives</strong>.',
+  'Each bid must go higher: more dice, or the same number of a higher face.',
+  'If you think the last bid is too high, tap <strong>Call liar</strong> instead. Every cup is shown.',
+  'If the table has fewer than the bid, the bidder loses a die. If not, the caller loses one.',
+  'Tap <strong>Next round</strong>. Everyone rolls again, and the player after the one who lost a die bids first.',
 ];
 
 function howScreen() {
@@ -381,10 +382,17 @@ function howScreen() {
   <main class="wrap under-head">
     <div class="pane lead">
       <h1 class="screen-title" tabindex="-1">How to play</h1>
-      <p class="lede">Liar’s dice for two to four players. Bid on what’s hidden in everyone’s cups, and catch the bluff.</p>
+      <p class="lede">Be the last player with dice left.</p>
     </div>
     <div class="pane side">
-      <ol class="rules how-steps">${HOW_STEPS.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>
+      <ul class="rules">
+        <li>On one phone, hand it to the player whose turn it is. They tap <strong>Show my dice</strong>, bid, then pass it on. Or tap <strong>Show a QR code</strong> so they see their dice on their own phone and tell you their bid.</li>
+        <li>On everyone’s phones, tap <strong>Play on everyone’s phones</strong>, make a room and share the code. Each phone shows only its own dice.</li>
+      </ul>
+      <ol class="rules how-steps">${HOW_STEPS.map((step) => `<li>${step}</li>`).join('')}</ol>
+      <p class="note">For example, Sam bids 4 fives. You have two fives and a one, so you bid 5 fives. Ana calls liar. The table has 6 fives counting ones, so Ana loses a die.</p>
+      <p class="note">Bids on ones work differently, because ones aren’t wild then. To switch to ones, bid at least half as many dice, rounded up. To switch back, bid more than twice as many.</p>
+      <p class="lede">Lose your last die and you’re out. The last player with dice wins.</p>
       <div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="how-back">${back}</button></div>
     </div>
   </main>`;
@@ -548,7 +556,7 @@ function onClick(event) {
     navigator.clipboard?.writeText(url).then(() => {
       button.textContent = 'Copied';
     }).catch(() => {
-      if (note) note.textContent = 'Couldn’t copy. Let them scan the code instead.';
+      if (note) note.textContent = 'Couldn’t copy the link. They can scan the code instead.';
     });
     return;
   } else {

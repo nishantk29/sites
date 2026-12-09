@@ -48,7 +48,7 @@ Each page is a lead pane and a side pane inside `.wrap`, the same structure as L
 | Setup steps | Progress line, heading, lede | The step's fields or list, the live problem line, Back and Next |
 | Play | Hero with the say line (`h1`) and the current bid; then the dice on show (own cup or every cup) and the QR code | Menu sheet when open (at the top), dice left, note, bid controls, spacer, actions |
 | Game over | Winner hero | Final cups, Play again, Change players, All games |
-| Cup page (`?cup=`) | Name hero | The player's dice at 72px, Hide |
+| Cup page (`?cup=`) | Name hero | The player's dice at 72px, Hide my dice |
 
 ## Exceptions
 
