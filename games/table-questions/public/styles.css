@@ -100,6 +100,8 @@ textarea.field-input{resize:vertical}
 .quiet .f-btn{min-height:var(--f-btn-h-sm);font-size:var(--f-fs-sm);padding:0 var(--f-s3)}
 .steps{margin:0;padding-left:1.4em;display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.45;max-width:38rem}
 .steps li::marker{font-weight:900}
+.steps strong{font-weight:800}
+.goal{font-weight:700}
 
 .saved-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s4);margin-right:5px}
 .saved-item{padding:var(--f-s4);display:grid;gap:var(--f-s3);background:var(--paper-2)}
