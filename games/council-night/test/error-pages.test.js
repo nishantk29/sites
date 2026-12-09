@@ -72,7 +72,7 @@ test('404.html is self-contained: works with JS off', () => { const h = errorPag
 test('client error screens: bad code, expired, ended, closed all carry both buttons', () => {
   const all = [FATAL.noRoom('ZZZZZZ'), FATAL.closed, FATAL.gone, ENDED.host];
   for (const e of all) { const h = errorBody(e); twoLinks(h); clean(h); assert.match(h, /btn big/); assert.match(h, /err-link/); assert.match(h, /<h1 class="err-title">/); assert.doesNotMatch(h, /phase-title|btn ghost/); }
-  assert.match(errorBody(FATAL.noRoom('ZZZZZZ')), /no chamber with the code ZZZZZZ/);
+  assert.match(errorBody(FATAL.noRoom('ZZZZZZ')), /no room with the code ZZZZZZ/); // plain words: a room, not a chamber (2026-12-09)
 });
 test('error text is escaped', () => assert.doesNotMatch(errorBody({ title: '<img onerror=1>', line: '<b>' }), /<img|<b>/));
 test('crash handler output never includes the error message or stack', () => {

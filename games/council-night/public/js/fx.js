@@ -95,7 +95,7 @@ export function makeFx({ S, send, esc }) {
     // A policy slams onto the board: Loyalist blue or Syndicate red-orange.
     slam: ({ policy }) => `<div class="fx-3d ${policy === 'R' ? 'is-reform' : 'is-decree'}">${lines}<div class="fx-slam"><span class="fx-slam-face">${art(policy === 'R' ? 'torch' : 'chain')}<b>${policy === 'R' ? 'Reform' : 'Decree'}</b></span><em class="fx-stamp">Enacted</em></div></div>`,
     // Cards drawn from the pile slide out, face down: only that they were drawn is public.
-    deal: ({ count }) => `<div class="fx-3d">${lines}<div class="fx-hand">${Array.from({ length: count }, (_, i) => `<span class="fx-back" style="--i:${i};--o:${i - (count - 1) / 2}">${art('sun')}</span>`).join('')}</div></div>`,
+    deal: ({ count }) => `<div class="fx-3d">${lines}<div class="fx-hand">${Array.from({ length: count }, (_, i) => `<span class="fx-back" style="--i:${i};--o:${i - (count - 1) / 2}">${art('ballot')}</span>`).join('')}</div></div>`,
     // Third failed government: the tracker clicks forward.
     unrest: () => `<div class="fx-3d"><div class="fx-pill gl-card"><b>Unrest</b><span class="fx-pips">${[0, 1, 2].map((i) => `<i class="${i < TRACKER_MAX - 1 ? 'on' : 'last'}"></i>`).join('')}</span><b class="fx-3of3">3/3</b></div></div>`,
     // An execution: the table dims and the player's card fades out.
@@ -143,12 +143,7 @@ export function makeFx({ S, send, esc }) {
 
   // ------------------------------------------------------------ the victory pop-up
   let over = null; let prevFocus = null;
-  const fan = () => { // an art-deco gold fan: alternating gold rays with fine concentric arcs
-    const R = 150; const n = 13; let d = '';
-    for (let i = 0; i < n; i += 2) { const a0 = Math.PI + (i * Math.PI) / n; const a1 = Math.PI + ((i + 1) * Math.PI) / n; d += `<path d="M160 160L${(160 + R * Math.cos(a0)).toFixed(1)} ${(160 + R * Math.sin(a0)).toFixed(1)}A${R} ${R} 0 0 1 ${(160 + R * Math.cos(a1)).toFixed(1)} ${(160 + R * Math.sin(a1)).toFixed(1)}z"/>`; }
-    return `<svg class="fx-fan" viewBox="0 0 320 170" aria-hidden="true"><g fill="var(--gold)">${d}</g><g fill="none" stroke="var(--gold)" stroke-width="2"><path d="M10 160a150 150 0 0 1 300 0"/><path d="M40 160a120 120 0 0 1 240 0"/><path d="M70 160a90 90 0 0 1 180 0"/></g></svg>`;
-  };
-  const mascot = (side) => `<svg class="fx-mascot" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="28" fill="var(--${side === 'reform' ? 'reform' : 'cabal'}-fill)" stroke="var(--gold)" stroke-width="3"/><path d="M22 20l7-10 6 8 5-11 5 11 6-8 7 10z" fill="var(--gold)"/><circle cx="31" cy="42" r="4" fill="#FFF8EC"/><circle cx="49" cy="42" r="4" fill="#FFF8EC"/><circle cx="32" cy="43" r="2" fill="#1A1410"/><circle cx="50" cy="43" r="2" fill="#1A1410"/><path d="M29 54q11 11 22 0" fill="none" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="52" r="3.5" fill="#FFF8EC" opacity=".35"/><circle cx="56" cy="52" r="3.5" fill="#FFF8EC" opacity=".35"/></svg>`;
+  const mascot = (side) => `<svg class="fx-mascot" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="28" fill="var(--${side === 'reform' ? 'reform' : 'cabal'}-fill)" stroke="var(--f-ink)" stroke-width="3"/><path d="M22 20l7-10 6 8 5-11 5 11 6-8 7 10z" fill="var(--gold)"/><circle cx="31" cy="42" r="4" fill="var(--on-fill)"/><circle cx="49" cy="42" r="4" fill="var(--on-fill)"/><circle cx="32" cy="43" r="2" fill="#1A1410"/><circle cx="50" cy="43" r="2" fill="#1A1410"/><path d="M29 54q11 11 22 0" fill="none" stroke="var(--on-fill)" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="52" r="3.5" fill="var(--on-fill)" opacity=".35"/><circle cx="56" cy="52" r="3.5" fill="var(--on-fill)" opacity=".35"/></svg>`;
 
   function rolesHtml(v) {
     const roles = v.game?.roles; if (!roles) return '<p class="fx-turn">Everyone, reveal your roles.</p>';
@@ -163,10 +158,10 @@ export function makeFx({ S, send, esc }) {
     const el = document.createElement('div');
     el.id = 'fx-over'; el.className = `fx-over a-${side} ${motion ? '' : 'is-static'}`;
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'fx-over-h');
-    const you = ev.you === 'won' ? '<p class="fx-you is-won">You won!</p>' : ev.you === 'lost' ? '<p class="fx-you is-lost">You lost</p>' : '';
+    const you = ev.you === 'won' ? '<p class="fx-you is-won">You won</p>' : ev.you === 'lost' ? '<p class="fx-you is-lost">You lost</p>' : '';
     el.innerHTML = `<div class="fx-scrim" data-o="close"></div>
-      <div class="fx-pop">${fan()}<div class="fx-card gl-card">
-        <div class="fx-band">${mascot(side)}<h2 id="fx-over-h">${WIN_NAME[side]} win!</h2></div>
+      <div class="fx-pop"><div class="fx-card gl-card">
+        <div class="fx-band">${mascot(side)}<h2 id="fx-over-h">${WIN_NAME[side]} win</h2></div>
         <p class="fx-reason">${esc(ev.text)}</p>${you}
         <div class="fx-roles-wrap">${rolesHtml(v)}</div>
         <div class="fx-btns">${v.kind === 'screen' ? '' : v.me?.host ? '<button type="button" class="btn big" data-o="restart">Play again</button><button type="button" class="btn ghost" data-o="again">Change setup first</button>' : '<p class="fx-wait">Waiting for the host</p>'}<button type="button" class="btn ghost" data-o="close">Close</button></div>
