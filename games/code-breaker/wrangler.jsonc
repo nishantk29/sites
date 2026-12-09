@@ -5,6 +5,9 @@
   // scripts/build-deploy.mjs posts exactly these two values to the workers.dev subdomain endpoint; test/deploy.test.js pins them.
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "codebreaker.hatethespurs.com", "custom_domain": true }
+  ],
   // Solo game: static files only, no Durable Object, no database.
   "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page" }
 }

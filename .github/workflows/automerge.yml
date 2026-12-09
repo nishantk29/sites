@@ -35,5 +35,8 @@ jobs:
           [ "$(echo "$info" | jq -r .isDraft)" = false ] || { echo "PR is a draft."; exit 0; }
           [ "$(echo "$info" | jq -r .headRefOid)" = "$HEAD_SHA" ] || { echo "PR changed after CI ran; waiting for the next run."; exit 0; }
           before=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          mafia=$(gh pr diff "$PR" --repo "$REPO" --name-only | grep -c '^games/mafia-night/' || true)
           gh pr merge "$PR" --repo "$REPO" --squash
           gh workflow run deploy-on-merge.yml --repo "$REPO" --ref main -f before="$before"
+          # Mafia Night has its own workflow (live smoke test), so start it when this PR touched the game.
+          [ "$mafia" -eq 0 ] || gh workflow run deploy-mafia-night.yml --repo "$REPO" --ref main

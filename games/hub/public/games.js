@@ -87,6 +87,18 @@ window.GAMES = [
     mark: '<rect x="4" y="6" width="12" height="10" rx="2"/><rect x="18" y="6" width="12" height="10" rx="2"/><rect x="32" y="6" width="12" height="10" rx="2"/><rect x="4" y="19" width="12" height="10" rx="2" opacity=".55"/><rect x="18" y="19" width="12" height="10" rx="2"/><rect x="32" y="19" width="12" height="10" rx="2" opacity=".55"/><rect x="4" y="32" width="12" height="10" rx="2"/><rect x="18" y="32" width="12" height="10" rx="2" opacity=".55"/><rect x="32" y="32" width="12" height="10" rx="2"/>'
   },
   {
+    id: "breaker", visible: true, kind: "game",
+    name: "Code Breaker",
+    href: "https://codebreaker.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
+    tag: "Crack the vault code in a few guesses.",
+    about: "A solo code-breaking puzzle on your own phone. Guess the secret row of pegs, read the feedback on each guess, and work out the code before you run out of tries. Pick a rank from Rookie to Mastermind, ask for a hint if you get stuck, and read the case file at the end. No account, no timer, and it works offline.",
+    alt: ["Mastermind", "Puzzle", "Solo", "Code", "Logic"],
+    color: "#E0AE52", ink: "#1B1A17",
+    mark: '<circle cx="12" cy="13" r="7"/><rect x="26" y="6" width="14" height="14" rx="3" opacity=".55"/><path d="M12 28L21 43H3Z"/><circle cx="33" cy="35" r="8" opacity=".55"/><circle cx="33" cy="35" r="3" style="fill:var(--c)"/>'
+  },
+  {
     id: "bluff", visible: true, kind: "game",
     name: "Bluff Dice",
     href: "https://bluff.hatethespurs.com",

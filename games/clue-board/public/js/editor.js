@@ -10,13 +10,14 @@ export async function loadStarter() {
 }
 
 // The pool a game is dealt from: starter + custom, minus anything switched off.
-export function pool(starter) {
+export function pool(starter, fresh = []) {
   const mine = custom.load(); const skip = off.load();
-  const all = clean({ categories: [...starter.categories, ...mine.categories], finals: [...starter.finals, ...mine.finals] });
+  const all = clean({ categories: [...starter.categories, ...fresh, ...mine.categories], finals: [...starter.finals, ...mine.finals] });
+  const seen = new Set(); all.categories = all.categories.filter((c) => !seen.has(c.name) && seen.add(c.name));
   return { categories: all.categories.filter((c) => !skip.has(c.name)), finals: all.finals.filter((f) => !skip.has(`final:${f.category}`)) };
 }
 
-export function editorScreen(starter, { back, redraw }) {
+export function editorScreen(starter, { back, redraw, fresh = [] }) {
   const mine = custom.load(); const skip = off.load();
   const save = () => { custom.save(mine); redraw(); };
   const toggle = (key) => (e) => { e.target.checked ? skip.delete(key) : skip.add(key); off.save(skip); };
@@ -61,7 +62,7 @@ export function editorScreen(starter, { back, redraw }) {
   const el = h('main', { class: 'wrap' }, h('h2', { class: 'screen-title' }, 'Board editor'),
     h('p', { class: 'lede' }, 'A game uses 6 categories per round, easiest clue first, plus one final clue. Tick what goes in the pool. Your clues stay in this browser.'),
     h('h3', { class: 'sub' }, 'Categories'),
-    h('ul', { class: 'elist' }, starter.categories.map((c) => row(c.name, c.name, 'Starter')),
+    h('ul', { class: 'elist' }, starter.categories.map((c) => row(c.name, c.name, 'Starter')), fresh.map((c) => row(c.name, c.name, 'Fresh')),
       mine.categories.map((c) => row(c.name, c.name, 'Yours', () => { mine.categories.splice(mine.categories.indexOf(c), 1); save(); }, () => { editing = { kind: 'category', c }; redraw(); }))),
     editing?.kind === 'category' ? form(editing.c, 'category') : h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => { editing = { kind: 'category' }; redraw(); } }, 'Add a category'),
     h('h3', { class: 'sub' }, 'Final clues'),

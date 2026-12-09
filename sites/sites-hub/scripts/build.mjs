@@ -31,7 +31,7 @@ const html = `<!doctype html>
 </div></div></section>
 <section class="section alt" aria-labelledby="newest"><div class="wrap feature">
   <a class="nk-media feature__shot" href="${url(f.host)}" tabindex="-1" aria-hidden="true">${img(f)}</a>
-  <div class="feature__text"><p class="sub">Newest</p><h2 class="title1" id="newest">${esc(f.name)}</h2><p class="muted">${esc(f.desc)}</p><p><a class="nk-btn nk-btn--primary" href="${url(f.host)}">Open ${esc(f.name)}</a></p></div>
+  <div class="feature__text"><p class="sub">Newest</p><h2 class="title1" id="newest">${esc(f.name)}</h2><p class="muted">${esc(f.desc)}</p><p><a class="btn nk-btn nk-btn--primary" href="${url(f.host)}">Open ${esc(f.name)}</a></p></div>
 </div></section>
 <section class="section" aria-labelledby="else"><div class="wrap"><div class="nk-head"><h2 class="title1" id="else">Everything else</h2></div><ul class="tiles">${rest.map(tile).join('')}</ul></div></section>
 </main>

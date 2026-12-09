@@ -40,7 +40,7 @@ Set them in the repo on GitHub under **Settings > Secrets and variables > Action
 ## Games not in the list
 
 - **Hub (`games/hub`)** is not in this list. It has its own workflow, `.github/workflows/deploy-hub.yml`, named **Deploy hub** in the Actions tab. It runs the hub's tests, a build check, and then `wrangler deploy`. It uses the same two secrets. `scripts/build-deploy.mjs` only writes an upload file as a check; the workflow never uploads that file.
-- **Mafia Night** is not in the list. It has its own workflow, `.github/workflows/deploy-mafia-night.yml`, which runs the same steps and then a live smoke test. Start it from its own entry in the Actions tab. The file `games/mafia-night/.github/workflows/deploy.yml` is an old, inactive copy.
+- **Mafia Night** is not in the list. It has its own workflow, `.github/workflows/deploy-mafia-night.yml`, which runs the same steps and then a live smoke test. It runs by itself when a change under `games/mafia-night` merges to main, and can also be started from its own entry in the Actions tab. The file `games/mafia-night/.github/workflows/deploy.yml` is an old, inactive copy.
 - Folders with only a README (no `wrangler.jsonc`) have nothing to deploy and are not in the list.
 
 ## Sites from GitHub: "Deploy site"
@@ -68,7 +68,7 @@ Two workflows run entirely on GitHub, so nothing depends on anyone's computer.
 
 - **CI** (`.github/workflows/ci.yml`): every pull request gets a real check. It runs the repo tests, then the tests of each app the PR changes. It deploys nothing.
 - **Deploy on merge** (`.github/workflows/deploy-on-merge.yml`): when a change lands on `main`, each game folder it changed (and the hub) is tested, deployed and checked live at its own address. Merging the pull request is the approval. Games run in parallel and one app's failure does not stop the others.
-- Sites with a `wrangler.jsonc` deploy on merge too (front-page, nyc-trains, promise-tracker, sites-hub). Not covered on purpose: Mafia Night (its own workflow with a live smoke test) and reelmap (`wrangler.toml`, needs its own decision). The manual **Deploy game**, **Deploy hub** and **Deploy site** workflows still work for a redeploy.
+- Sites with a `wrangler.jsonc` deploy on merge too (front-page, nyc-trains, promise-tracker, sites-hub). Not covered on purpose: Mafia Night (its own workflow with a live smoke test, which also runs on merge) and reelmap (`wrangler.toml`, needs its own decision). The manual **Deploy game**, **Deploy hub** and **Deploy site** workflows still work for a redeploy.
 - A failed live check turns the run red. It does not roll back; redeploy the last good commit from the Actions tab.
 
 To work from a phone: have Claude open a pull request (Claude Code on the web does this without the laptop), wait for the green CI check, and merge it in the GitHub mobile app. The deploy starts by itself. Turning on auto-merge for pull requests (Settings > General, "Allow auto-merge") lets a green PR merge without even that tap, but it is Nishant's call.
