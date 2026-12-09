@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "hard-offset-shadow"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "reason": "Family font for every app, chosen by Nishant on 2026-12-03 and kept on 2026-12-09"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "games/**"
+        ],
+        "reason": "Warm paper ground is the Game Night family look, kept by Nishant on 2026-12-09"
+      }
+    ]
+  }
+}

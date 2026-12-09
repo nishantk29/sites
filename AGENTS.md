@@ -37,6 +37,8 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Ambient backgrounds may loop slowly (decided by Nishant, 2026-12-05). A background is decorative scenery behind the game, not UI feedback, so it may loop. It uses transform and opacity only, stays at low opacity so text and buttons keep their contrast, and turns off under reduced motion and when `data-fx` is not `on`. Each game's background follows that game's theme. Motion tests that cap a run at 400ms or forbid loops still apply to UI motion; a background must be exempted in them explicitly, with a comment that says why.
 - Don't ship a library's default look. Set the radius, colors and type to match the product.
 - Don't hand-roll tricky behavior (toasts, drawers, command menus, focus traps) if it will break keyboard use. Use a small proven library, name it in the PR, and install it so the code lives in the repo.
+- Design detector (Impeccable, `scripts/check-impeccable.mjs`): every app you change should come out with zero findings, in how it looks and in what it says. `.impeccable/config.json` waives only the family look Nishant chose on purpose (Geist, the warm paper ground of the games, hard offset shadows); anything else it flags gets fixed, not waived.
+- Every screen size: phones from 360px, a phone on its side, tablets and laptops. On a laptop, use the width (two panes, a wider board, a side panel for scores or rules) rather than a phone-width strip in the middle. The browser smoke test screenshots 360, 390, landscape, 768 and 1280.
 - Read the app's own `DESIGN.md` before changing its UI. It records exceptions on purpose (for example, The Gilded Chamber keeps its own look), and tests may enforce them.
 
 ## Coding rules
