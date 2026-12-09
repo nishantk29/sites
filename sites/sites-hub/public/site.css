@@ -1,4 +1,12 @@
-/* Hub layout. Uses design-system tokens only. */
+/* Hub layout and the Game Night ground. Uses design-system tokens; the only raw values are the hub's
+   cool neutrals (ground, ink), which replace the system's warm paper on this page. */
+:root{--bg:#f3f4f6;--bg-alt:#f3f4f6;--surface:#fff;--fill:#e5e7eb;--rule:#c9ccd1;
+  --ink:#111113;--ink-2:#2b2c30;--ink-3:#45464b;--hairline:#111113;--glass-line:#111113;--glass:#f3f4f6;
+  --accent-ink:#fff;--accent-tint:#f6dede;
+  --shadow:5px 5px 0 var(--ink);--shadow-lift:7px 7px 0 var(--ink);--shadow-press:2px 2px 0 var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111113;--bg-alt:#111113;--surface:#1c1c1f;--fill:#26262a;--rule:#3a3b40;
+  --ink:#f3f4f6;--ink-2:#dcdde1;--ink-3:#b9bbc1;--hairline:#f3f4f6;--glass-line:#f3f4f6;--glass:#111113;
+  --accent-ink:#111113;--accent-tint:#3a1410;--shadow:5px 5px 0 var(--ink);--shadow-lift:7px 7px 0 var(--ink);--shadow-press:2px 2px 0 var(--ink)}}
 .skip{position:absolute;left:-9999px}.skip:focus{left:var(--s4);top:var(--s4);z-index:10;background:var(--bg);padding:var(--s2) var(--s3)}
 .muted{color:var(--ink-2)}
 .hero{padding:var(--s8) 0 var(--s7)}
@@ -16,3 +24,19 @@
   .feature{grid-template-columns:7fr 5fr;align-items:center;gap:var(--s7)}
   .tiles{grid-template-columns:1fr 1fr}
 }
+/* Sections: the 3px ink rule and white surfaces, no tinted band. */
+.section.alt{background:var(--surface);border-top:var(--line) solid var(--hairline);border-bottom:var(--line) solid var(--hairline)}
+.section.alt + .section{border-top:0}
+.feature__text .nk-btn{box-shadow:var(--shadow)}
+/* Tiles: equal-height cards, one grid, spacing from the tokens. */
+.tiles{grid-auto-rows:1fr;gap:var(--s6)}
+.tiles li{display:flex}
+.nk-tile{flex:1;gap:0;background:var(--surface);border:var(--line) solid var(--hairline);border-radius:var(--r-media);box-shadow:var(--shadow);
+  transition:transform var(--dur-press) var(--ease),box-shadow var(--dur-press) var(--ease)}
+.nk-tile .nk-media{border:0;border-bottom:var(--line) solid var(--hairline);border-radius:0;box-shadow:none;transition:none}
+.nk-tile:hover .nk-media{box-shadow:none;transform:none}
+@media (hover:hover){.nk-tile:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lift)}}
+.nk-tile:active{transform:translate(2px,2px);box-shadow:var(--shadow-press)}
+.tile-text{padding:var(--s4);align-content:start}
+.nk-tile{min-height:44px}
+@media (prefers-reduced-motion:reduce){.nk-tile{transition:none;transform:none!important}}
