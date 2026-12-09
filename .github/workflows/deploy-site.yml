@@ -18,6 +18,7 @@ on:
           - front-page
           - nyc-trains
           - promise-tracker
+          - reelmap
           - sites-hub
 
 # Two deploys of the same site never overlap. A queued deploy waits instead of cancelling a running one.

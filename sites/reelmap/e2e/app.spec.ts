@@ -16,7 +16,7 @@ test('home shows the preview banner, samples and attribution', async ({ page }) 
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where is it streaming?');
   if (preview) {
-    await expect(page.getByTestId('preview-banner')).toContainText("Live data isn't connected yet. You're looking at sample titles.");
+    await expect(page.getByTestId('preview-banner')).toContainText('Preview mode: these are sample titles until live data is connected.');
     await expect(page.getByTestId('featured-grid').locator('li')).toHaveCount(8);
   }
   const notice = page.getByText('This product uses the TMDB API but is not endorsed or certified by TMDB.');
@@ -202,17 +202,24 @@ test.describe('title page', () => {
   });
 });
 
-test('theme toggle switches and persists', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/');
-  const toggle = page.locator('#theme-toggle');
-  await expect(toggle).toHaveAttribute('aria-label', 'Switch to dark theme');
-  await toggle.click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(21, 19, 16)');
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(toggle).toHaveAttribute('aria-label', 'Switch to light theme');
+test('no theme switch: the page follows the system color scheme and ignores an old saved theme', async ({ page }) => {
+  // Older versions saved a manual choice under this key.
+  await page.evaluate(() => localStorage.setItem('reelmap:v1:theme', '"dark"'));
+  for (const [scheme, bg] of [
+    ['light', 'rgb(244, 239, 230)'],
+    ['dark', 'rgb(27, 26, 23)'],
+  ] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('#theme-toggle')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /theme|dark|light/i })).toHaveCount(0);
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(bg);
+  }
+  expect(await page.evaluate(() => localStorage.getItem('reelmap:v1:theme'))).toBeNull();
+  await page.getByTestId('open-settings').click();
+  await expect(page.getByTestId('settings-sheet').getByRole('radio', { name: /^(Dark|Light|Match system)$/ })).toHaveCount(0);
 });
 
 test.describe('masthead and tooltips', () => {
@@ -222,53 +229,22 @@ test.describe('masthead and tooltips', () => {
       return { position: cs.position, top: cs.top, filter: cs.backdropFilter, bg: cs.backgroundColor };
     });
 
-  test('glass on plain pages in both themes, solid over the title hero', async ({ page }) => {
-    for (const [scheme, glass] of [
-      ['light', 'rgba(244, 240, 231, 0.76)'],
-      ['dark', 'rgba(21, 19, 16, 0.76)'],
+  test('solid paper masthead with no blur in both themes, on every page', async ({ page }) => {
+    for (const [scheme, bg] of [
+      ['light', 'rgb(244, 239, 230)'],
+      ['dark', 'rgb(27, 26, 23)'],
     ] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto('/');
       await expect(page.locator('#masthead')).toBeVisible();
-      expect(await bar(page)).toEqual({ position: 'sticky', top: '0px', filter: expect.stringContaining('blur(16px)'), bg: glass });
+      expect(await bar(page)).toEqual({ position: 'sticky', top: '0px', filter: 'none', bg });
       await page.mouse.wheel(0, 600);
       await expect.poll(async () => (await page.locator('#masthead').boundingBox())?.y).toBe(0);
     }
     test.skip(!preview, 'uses sample titles');
     await page.goto('/title/movie/900110');
     await expect(page.getByTestId('title-heading')).toBeVisible();
-    expect(await bar(page)).toEqual({ position: 'sticky', top: '0px', filter: 'none', bg: 'rgb(21, 19, 16)' });
-  });
-
-  test('pill follows hover and focus, stays on the open sheet, and does not slide with reduced motion', async ({ page }) => {
-    await page.goto('/');
-    const pill = page.locator('.nav-pill');
-    const services = page.getByTestId('open-services');
-    await expect(pill).not.toHaveClass(/is-on/);
-    await page.locator('.brand').focus();
-    await page.keyboard.press('Tab');
-    await expect(services).toBeFocused();
-    await expect(pill).toHaveClass(/is-on/);
-    for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
-    await expect(pill).not.toHaveClass(/is-on/);
-    await services.hover();
-    await expect(pill).toHaveClass(/is-on/);
-    const box = await services.boundingBox();
-    await expect.poll(async () => Math.round((await pill.boundingBox())?.x ?? 0)).toBe(Math.round(box?.x ?? -1));
-    await page.mouse.move(5, 400);
-    await expect(pill).not.toHaveClass(/is-on/);
-
-    await services.click();
-    await expect(services).toHaveAttribute('aria-expanded', 'true');
-    await page.mouse.move(5, 5);
-    await expect(pill).toHaveClass(/is-on/);
-    await expect(pill).toHaveClass(/is-active/);
-    await page.keyboard.press('Escape');
-    await expect(services).toHaveAttribute('aria-expanded', 'false');
-    await expect(pill).not.toHaveClass(/is-active/);
-
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect(parseFloat(await pill.evaluate((el) => getComputedStyle(el).transitionDuration))).toBeLessThan(0.001);
+    expect(await bar(page)).toEqual({ position: 'sticky', top: '0px', filter: 'none', bg: 'rgb(27, 26, 23)' });
   });
 
   test('icon buttons: tooltip on keyboard focus, Escape hides it, Copy link copies and announces', async ({ page }) => {
@@ -276,7 +252,7 @@ test.describe('masthead and tooltips', () => {
     await page.goto('/title/movie/900110');
     const copy = page.getByTestId('copy-link');
     await expect(copy).toBeVisible();
-    for (const b of [copy, page.locator('#theme-toggle'), page.getByTestId('open-services'), page.getByTestId('open-settings')]) {
+    for (const b of [copy, page.locator('.back'), page.getByTestId('open-services'), page.getByTestId('open-settings')]) {
       const r = await b.boundingBox();
       expect(r!.width).toBeGreaterThanOrEqual(44);
       expect(r!.height).toBeGreaterThanOrEqual(44);
@@ -296,10 +272,10 @@ test.describe('masthead and tooltips', () => {
     await expect(copy).not.toHaveAttribute('aria-describedby');
     await expect(copy).toHaveAccessibleName('Copy link');
     expect(await tip.evaluate((el) => (({ borderRadius, paddingTop, paddingLeft, fontWeight }) => ({ borderRadius, paddingTop, paddingLeft, fontWeight }))(getComputedStyle(el)))).toEqual({
-      borderRadius: '8px',
+      borderRadius: '4px',
       paddingTop: '6px',
       paddingLeft: '10px',
-      fontWeight: '600',
+      fontWeight: '500',
     });
     expect(await copy.evaluate((el) => getComputedStyle(el).outlineWidth)).toBe('3px');
 
@@ -330,8 +306,7 @@ test.describe('masthead and tooltips', () => {
     await page.getByTestId('title-heading').focus();
     await page.mouse.move(5, 400);
     await expect(tip).toBeHidden();
-    const theme = page.locator('#theme-toggle');
-    await theme.hover();
+    await copy.hover();
     const shownAfter = await page.evaluate(
       () =>
         new Promise<number>((resolve) => {
@@ -341,7 +316,7 @@ test.describe('masthead and tooltips', () => {
         }),
     );
     expect(shownAfter).toBeGreaterThan(250);
-    await expect(tip).toHaveText(/theme/);
+    await expect(tip).toHaveText(/Cop/);
   });
 
   test('footer links are at least 44px tall', async ({ page }) => {
@@ -358,7 +333,64 @@ test.describe('not found', () => {
   test('unknown path renders the not found page with 404', async ({ page }) => {
   const res = await page.goto('/nowhere');
   expect(res?.status()).toBe(404);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page is not on the programme');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+  await expect(page.getByRole('link', { name: 'Go to search' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('combobox')).toBeVisible();
+  });
+});
+
+test.describe('layout', () => {
+  test.skip(!preview, 'uses sample titles');
+  const sizes = [
+    { width: 360, height: 740, wide: false },
+    { width: 844, height: 390, wide: true },
+    { width: 1280, height: 800, wide: true },
+  ];
+
+  test('lead and side panes sit side by side when there is width, stack on a phone, and never scroll sideways', async ({ page }) => {
+    for (const size of sizes) {
+      await page.setViewportSize({ width: size.width, height: size.height });
+      for (const path of ['/', '/search?q=the', '/title/movie/900110']) {
+        await page.goto(path);
+        await expect(page.locator('.pane.side .block, .pane.side .availability').first()).toBeVisible();
+        const lead = (await page.locator('.pane.lead').boundingBox())!;
+        const side = (await page.locator('.pane.side').boundingBox())!;
+        if (size.wide) expect(side.x, `${path} at ${size.width}px`).toBeGreaterThan(lead.x + lead.width - 1);
+        else expect(side.y, `${path} at ${size.width}px`).toBeGreaterThan(lead.y + lead.height - 1);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), `${path} at ${size.width}px`).toBeLessThanOrEqual(size.width);
+      }
+    }
+  });
+
+  test('country chips and the back link are 44px targets at every size', async ({ page }) => {
+    for (const size of sizes) {
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await page.goto('/title/movie/900110');
+      await expect(page.locator('.cc').first()).toBeVisible();
+      for (const b of [page.locator('.back'), page.locator('.cc').first(), page.getByRole('button', { name: /^Stream \d+$/ })]) {
+        const r = (await b.boundingBox())!;
+        expect(r.width).toBeGreaterThanOrEqual(44);
+        expect(r.height).toBeGreaterThanOrEqual(44);
+      }
+    }
+  });
+
+  test('the Watch it sheet uses two columns on a laptop and one on a phone', async ({ page }) => {
+    for (const size of [sizes[0]!, sizes[2]!]) {
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await page.goto('/title/movie/900110?in=US');
+      await page.getByTestId('watch-primary').click();
+      const sheet = page.getByTestId('watch-sheet');
+      await expect(sheet).toBeVisible();
+      const fields = (await sheet.locator('.field-row').boundingBox())!;
+      const how = (await sheet.locator('.watch-how').boundingBox())!;
+      if (size.wide) expect(how.x).toBeGreaterThan(fields.x + fields.width - 1);
+      else expect(how.y).toBeGreaterThan(fields.y + fields.height - 1);
+      await expect(sheet.getByRole('heading', { name: 'Shortcut (iPhone, iPad or Mac)' })).toBeVisible();
+      await expect(sheet.getByRole('heading', { name: 'Command line' })).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(sheet).toBeHidden();
+    }
   });
 });
 

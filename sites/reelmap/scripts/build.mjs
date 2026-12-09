@@ -11,9 +11,16 @@ await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(path.join(root, 'public'), out, { recursive: true });
 
+// The shared design system comes straight from the monorepo package at build time, so there is no copy to drift.
+// Only its css and fonts folders ship (the package's "files" list), served under /ds.
+const ds = path.resolve(root, '../../packages/nk-design-system');
+for (const dir of JSON.parse(await readFile(path.join(ds, 'package.json'), 'utf8')).files) {
+  await cp(path.join(ds, dir), path.join(out, 'ds', dir), { recursive: true });
+}
+
 const result = await build({
   absWorkingDir: root,
-  entryPoints: { app: 'src/client/main.ts', theme: 'src/client/theme-init.ts' },
+  entryPoints: { app: 'src/client/main.ts' },
   bundle: true,
   splitting: true,
   format: 'esm',
@@ -24,7 +31,7 @@ const result = await build({
   entryNames: '[name]-[hash]',
   chunkNames: 'chunk-[hash]',
   assetNames: '[name]-[hash]',
-  external: ['/fonts/*', '/img/*'],
+  external: ['/img/*'],
   metafile: true,
   legalComments: 'none',
   logLevel: 'warning',
@@ -37,15 +44,11 @@ const find = (entry, ext) => {
   return '/' + path.relative(out, path.resolve(root, hit[0])).split(path.sep).join('/');
 };
 const app = find('src/client/main.ts', '.js');
-const theme = find('src/client/theme-init.ts', '.js');
 const appMeta = outputs.find(([f, o]) => o.entryPoint === 'src/client/main.ts' && f.endsWith('.js'))[1];
 const css = '/' + path.relative(out, path.resolve(root, appMeta.cssBundle)).split(path.sep).join('/');
 
-// theme-init must run before paint, so it is a classic script; esbuild emits ESM
-// with no imports/exports for it, which is valid as a classic script too.
 const html = (await readFile(path.join(root, 'src/client/index.html'), 'utf8'))
   .replace('%CSS%', css)
-  .replace('%THEME%', theme)
   .replace('%APP%', app);
 await writeFile(path.join(out, 'index.html'), html);
 

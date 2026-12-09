@@ -1,4 +1,4 @@
-/** Pure layout maths for the masthead pill and the shared tooltip (kept DOM-free so it is unit tested). */
+/** Pure layout maths for the shared tooltip (kept DOM-free so it is unit tested). */
 
 export interface Box {
   left: number;
@@ -19,16 +19,6 @@ export function placeTip(anchor: Box, tip: { width: number; height: number }, vw
   return { x, y: Math.round(above ? anchor.top - GAP - tip.height : below), above };
 }
 
-export interface PillFrame {
-  x: number;
-  w: number;
-}
-
-/** Where the pill sits for a target, relative to its nav. */
-export function pillFrame(nav: { left: number }, target: { left: number; width: number }): PillFrame {
-  return { x: Math.round(target.left - nav.left), w: Math.round(target.width) };
-}
-
 /** Mouse hover waits this long before the tooltip shows; keyboard focus shows it at once. */
 export const TIP_DELAY_MS = 400;
 
@@ -39,9 +29,4 @@ export const TIP_DELAY_MS = 400;
 export function tipDescribes(text: string, name: string | null): boolean {
   const norm = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase();
   return norm(text) !== '' && norm(text) !== norm(name ?? '');
-}
-
-/** The scaleX that makes a pill of the next width look like the previous frame (FLIP invert). */
-export function flipScale(prev: PillFrame | null, next: PillFrame): number {
-  return prev && prev.w > 0 && next.w > 0 ? prev.w / next.w : 1;
 }
