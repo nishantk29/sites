@@ -1,5 +1,5 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'two-truths-v3';
+const VERSION = 'two-truths-v4';
 const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/prompts.js', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
