@@ -139,3 +139,15 @@
 @media (prefers-reduced-motion:no-preference){
   :is(.btn,.choice,.cs-btn,.role-token,.side-card,.servant.can-pick .servant-disc):active,.servant.can-pick:active .servant-disc{transition-duration:var(--f-press)}
 }
+
+/* ---- Game Night hub look for buttons: a 3px ink outline and the kit's 4px corner on every button, never a pill.
+   Ink is --f-ink (white in the dark scheme, navy in the light one). Danger keeps its red outline; a disabled button keeps its dashed 2px edge. */
+.btn,.preset-sheet .btn,.saved-sheet .btn{border-width:3px;border-radius:var(--f-r-inset);border-color:var(--f-ink)}
+.btn.big,.btn.big:hover,.preset-sheet .sheet-actions .btn:not(.ghost):not(.link):not(.danger),.saved-sheet .sheet-actions .btn:not(.ghost):not(.link):not(.danger){border-color:var(--f-ink)}
+.btn.danger,.btn.ghost.danger,.btn.danger:hover,.btn.ghost.danger:hover{border-color:var(--mafia)}
+.btn.disabled,.btn[aria-disabled="true"]{border-width:2px}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* ---- Rules & FAQ and How to play are long reading pages: the castle and compass scenery would sit behind headings and rows, so
+   it is not drawn there. The page ground stays the plain room colour. */
+body:has(main.faq,main.rules-page) :is(.bg-art,.bg-scene){display:none}

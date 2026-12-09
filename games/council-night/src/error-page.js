@@ -24,9 +24,10 @@ export const errorPage = ({ status = 404, title, line } = {}) => {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title || d.title} | The Gilded Chamber</title>
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0B0D">
-<style>html{background:#0B0B0D;color-scheme:dark}</style>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
+<style>html{background:#0B0B0D;color-scheme:light dark}@media (prefers-color-scheme:light){html{background:#F3F4F6}}</style>
 <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">

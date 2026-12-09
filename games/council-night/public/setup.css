@@ -220,3 +220,36 @@ dialog.gs-sheet .gs-tok{--rim:var(--gs-reform,#7FA6E0);background:var(--gs-tok,#
   body:has(> #app > .wrap.home) .bg-sun{right:auto;top:-140px;left:calc(max(0px,(100% - 1120px) / 2) + var(--gutter) - 230px);width:560px;opacity:.07}
 }
 @media (min-width:1024px){.wrap.home{column-gap:var(--s8)}}
+
+/* ======================================================================== light scheme
+   The page follows the system: dark stays as above, light is the Game Night hub's cool grey-white with near-black ink.
+   Only the page-level surface and text tokens change; the orange cards keep their own ink (they re-map --candle to --ink),
+   and the orange, team and gold accents stay. The low-light switch (data-dim) is a dark-only mode, so it does not apply here. */
+@media (prefers-color-scheme:light){
+  :root,html[data-dim="1"]{
+    --room:#F3F4F6; --room-night:#E8EAEE; --head:#F3F4F6; --panel:#FFFFFF; --panel-2:#E8EAEE; --rule:#C9CCD4; --rule-strong:#585A68;
+    --candle:#111113; --smoke:#3A3C48; --faint:#50525F;
+    --brass:#B34E0A; --brass-hi:#9A420A; --brass-lo:#7A3407; --on-brass:#FFFFFF; --focus:#111113;
+    --btn:#F07A22; --on-btn:#2A0606;
+    --gold-ink:#7A5400; --accent:#9A420A; --warn:#8A4B00;
+    --town:#1F4F86; --mafia:#B3261E; --town-dim:#DCE6F4; --mafia-dim:#F6DAD6;
+    --f-bg:#F3F4F6; --f-ink:#111113;
+    --lift-1:0 1px 0 rgba(17,17,19,.12), 0 6px 14px -8px rgba(17,17,19,.3);
+    --lift-2:0 2px 0 rgba(17,17,19,.12), 0 18px 40px -16px rgba(17,17,19,.35);
+    --gs-bg:#F3F4F6; --gs-ink:#111113; --gs-tint:#3A3C48; --gs-hair:rgba(17,17,19,.16); --gs-hair2:rgba(17,17,19,.34);
+    --gs-acc:#9A420A; --gs-acc-edge:#6E2F06; --gs-on:#FFFFFF; --gs-well:#FFFFFF; --gs-sheet:#FFFFFF;
+    --gs-reform:#1F4F86; --gs-rust:#B3261E; --gs-tok:#E8EAEE;
+    color-scheme:light;
+  }
+  html{background:var(--room)}
+}
+
+/* ======================================================================== buttons: the hub's outline
+   Every button has a 3px outline in the page ink (inside an orange card that ink is the card's dark ink) and the kit's 4px corner, never a pill.
+   Danger keeps its red outline and a disabled button its dashed edge. */
+.btn,.btn.ghost{border-width:3px;border-style:solid;border-color:var(--candle);border-radius:var(--f-r-inset)}
+.btn.danger,.btn.ghost.danger{border-color:var(--mafia)}
+.btn.disabled,.btn[aria-disabled="true"]{border:2px dashed var(--rule-strong)}
+.gs-pri,.gs-sec{border:3px solid var(--gs-ink)}
+/* the ghost chip in the bottom dock (Pass the Gavel and the like): it was dark ink on the near-black page in the dark scheme */
+.sticky-act .btn.ghost{background:var(--room);color:var(--candle)}
