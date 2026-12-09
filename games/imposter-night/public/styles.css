@@ -1,0 +1,115 @@
+/* Imposter Night: the Game Night flat paper look (see ../DESIGN.md). family.css is linked first and brings Geist and the three
+   button looks. The five per-game variables are on :root; --f-line is set to ink because the outlined button uses it.
+   Dark follows the phone. Every text pair is 4.5:1 or better. The canvas stays light paper in both schemes, like real paper. */
+:root{--f-accent:#F0488C;--f-on-accent:#1B1A17;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17;
+  --f-line:#1B1A17;--f-danger:#A4161A;--paper-2:#EAE4D7;--muted:#4D4A42;--wash:rgba(27,26,23,.08);color-scheme:light}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--f-danger:#FF8F88;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
+}
+:root[data-theme="dark"]{--f-danger:#FF8F88;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,input,select,textarea,summary{font-family:inherit}
+html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding:0 0 env(safe-area-inset-bottom)}
+a{color:inherit;text-underline-offset:3px}
+
+/* buttons: the three family looks with the hub's 3px ink outline and 4px corners */
+.f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
+.f-btn--primary{border-color:var(--f-ink)}
+.f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
+.f-btn--secondary:hover{background:var(--wash)}
+.f-btn--danger{border-width:3px}
+.f-btn:focus-visible,summary:focus-visible,.canvas:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+.f-btn[aria-pressed="true"]{background:var(--f-accent);border-color:var(--f-ink);color:var(--f-on-accent)}
+.f-btn[disabled]{opacity:.5}
+
+.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s4) max(var(--f-s4),env(safe-area-inset-left));min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
+.wordmark,.screen-title,h1,h2,h3{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:break-word;hyphens:none}
+.wordmark{font-size:clamp(2.75rem,1.4rem + 6vw,5rem);line-height:.92;letter-spacing:-.045em}
+.screen-title{font-size:var(--f-fs-xl);line-height:1.05;letter-spacing:-.03em}
+.lede{font-size:var(--f-fs-md);line-height:1.5;margin:0;max-width:36ch}
+.muted{color:var(--muted);font-size:var(--f-fs-sm);line-height:1.45;margin:0;font-weight:500}
+.error{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);font-weight:700}
+.stack{display:grid;gap:var(--f-s3);align-content:start}
+.spacer{flex:1}
+.label{margin:0;font-size:var(--f-fs-xs);font-weight:700;letter-spacing:0}
+.status{margin:0;font-weight:700;font-size:var(--f-fs-md)}
+.big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:clamp(2.2rem,11vw,4rem);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
+.roombar{margin:0;font-size:var(--f-fs-sm);font-weight:700;color:var(--muted)}
+.plain{margin:0;padding-left:1.25rem;display:grid;gap:var(--f-s2);line-height:1.45}
+.steps{font-size:var(--f-fs-md)}
+
+.hero{display:grid;gap:var(--f-s4);justify-items:start}
+.hero-mark{width:5rem;height:5rem;padding:.5rem;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);box-shadow:5px 5px 0 var(--f-ink);fill:var(--f-ink);stroke:none}
+.hero-mark .mk-paper{fill:#FFFDF7;stroke:var(--f-ink);stroke-width:2.5}
+.hero-mark .mk-line{fill:none;stroke:var(--f-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* inputs: the hub's search box look */
+input,select,textarea{min-height:52px;padding:0 var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font-size:var(--f-fs-md);font-weight:500;width:100%}
+select{min-height:52px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+label{font-weight:700;font-size:var(--f-fs-sm)}
+.pair{display:grid;gap:var(--f-s1)}
+
+/* lobby */
+.codebox{padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);box-shadow:5px 5px 0 var(--f-ink);display:grid;gap:var(--f-s2)}
+.code{margin:0;font-weight:900;font-size:clamp(2.5rem,12vw,4.5rem);letter-spacing:.12em;line-height:1}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.prow{display:flex;align-items:center;gap:var(--f-s2);flex-wrap:wrap;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink)}
+.pname{flex:1 1 8rem;font-weight:700;overflow-wrap:anywhere}
+
+/* role and result cards: hub boxes. The imposter's and the winner's card takes the accent, and says so in words. */
+.card{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink)}
+.card.imposter{background:var(--f-accent);color:var(--f-on-accent)}
+.role-big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:clamp(2rem,1.2rem + 4vw,3.25rem);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:var(--f-s1) var(--f-s4);margin:0}
+.facts dt{font-weight:700;color:var(--muted);font-size:var(--f-fs-sm)}
+.facts dd{margin:0;font-weight:900;font-size:var(--f-fs-lg);overflow-wrap:anywhere}
+
+/* the canvas: paper with the hub's outline and shadow. It is light in both schemes, so mark colours stay readable. */
+.canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);background:#FFFDF7;user-select:none;-webkit-user-select:none}
+.canvas.live{touch-action:none;cursor:crosshair}
+.canvas .paper{fill:#FFFDF7}
+.canvas .line{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.canvas .sticker{stroke-width:8;stroke-linejoin:round;fill-opacity:.2}
+.canvas .sticker.draft{stroke-dasharray:18 12}
+.canvas .badge text{font:900 26px var(--f-ui-font)}
+.turnhead{display:grid;gap:var(--f-s1)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2) var(--f-s4)}
+.legend li{display:flex;align-items:center;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:600}
+.legend li.now{font-weight:900}
+.swatch{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.75rem;height:1.75rem;border:3px solid var(--f-ink);border-radius:var(--f-r-round);color:#FFFFFF;font-size:var(--f-fs-xs);font-weight:900}
+.timebox{display:grid;gap:var(--f-s2)}
+.timer{margin:0;font-weight:900;font-size:var(--f-fs-lg)}
+.timebar{height:.75rem;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);overflow:hidden}
+.timefill{height:100%;background:var(--f-accent);transform-origin:left center}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
+.shape,.vote{white-space:normal}
+.shape{flex-direction:column;gap:var(--f-s1);padding:var(--f-s2);min-height:var(--f-btn-h)}
+.shape-icon{width:1.75rem;height:1.75rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+
+/* voting */
+.votes{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.vote{width:100%;justify-content:flex-start;text-align:left;gap:var(--f-s3);padding:var(--f-s2) var(--f-s3);min-height:3.5rem}
+.vname{display:grid;gap:2px;font-size:var(--f-fs-md);overflow-wrap:anywhere}
+.vname small{font-size:var(--f-fs-xs);font-weight:500}
+
+/* scores */
+.scores{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.score{display:grid;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);min-width:6.5rem;box-shadow:3px 3px 0 var(--f-ink)}
+.score-name{font-weight:700;font-size:var(--f-fs-sm);overflow-wrap:anywhere}
+.score-val{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.02em}
+.score-tag{font-size:var(--f-fs-xs);font-weight:700;min-height:1em}
+
+.tools{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);padding:0 var(--f-s3);margin-top:auto}
+.tools summary{min-height:var(--f-tap);display:flex;align-items:center;font-weight:700;cursor:pointer}
+.tools .stack,.tools .plain{padding-bottom:var(--f-s3)}
+.tools.confirm{padding:var(--f-s3);display:grid;gap:var(--f-s3)}
+
+/* motion: presses only, one short ease, all off under reduced motion. The timer bar is set by script every 200ms, not animated. */
+@media (prefers-reduced-motion:no-preference){
+  .f-btn{transition:transform var(--f-release) var(--f-ease)}
+}
+@media (prefers-reduced-motion:reduce){.f-btn{transition:none}}
