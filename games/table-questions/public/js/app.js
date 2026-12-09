@@ -54,22 +54,27 @@ function startScreen() {
   const form = h('form', { class: 'stack', onsubmit: onStart },
     choiceGroup('Crowd', 'crowd', CROWDS.map((c) => [c, CROWD_LABELS[c]]), state.crowd),
     choiceGroup('Level', 'level', LEVEL_OPTIONS.map((l) => [l, LEVEL_LABELS[l]]), state.level),
+    h('p', { class: 'note' }, 'Mix draws from all four levels.'),
     h('label', { class: 'field' },
-      h('span', {}, 'How many people are at the table'),
-      h('input', { class: 'field-input', type: 'number', name: 'people', inputmode: 'numeric', min: MIN_PEOPLE, max: MAX_PEOPLE, value: state.people })),
+      h('span', {}, 'People at the table'),
+      h('input', { class: 'field-input', type: 'number', name: 'people', inputmode: 'numeric', min: MIN_PEOPLE, max: MAX_PEOPLE, value: state.people }),
+      h('span', { class: 'note' }, `From ${MIN_PEOPLE} to ${MAX_PEOPLE}.`)),
     h('label', { class: 'field' },
-      h('span', {}, 'Names, one per line (optional, for Pick someone)'),
-      h('textarea', { class: 'field-input', name: 'names', rows: '4' }, state.names.join('\n'))),
+      h('span', {}, 'Names (optional)'),
+      h('textarea', { class: 'field-input', name: 'names', rows: '4' }, state.names.join('\n')),
+      h('span', { class: 'note' }, 'One per line. Pick someone chooses from these.')),
     h('button', { class: 'f-btn f-btn--primary', type: 'submit' }, 'Start'));
   return [
     h('main', { class: 'wrap' },
-      h('header', { class: 'hero' },
-        h('h1', { class: 'wordmark', tabindex: '-1' }, 'Table Questions'),
-        h('p', { class: 'lede' }, 'Conversation cards for dinner. One phone in the middle of the table, and nobody scores.')),
-      form,
-      h('div', { class: 'row' },
-        h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('saved', 'start') }, 'Saved questions'),
-        h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('how', 'start') }, 'How to play'))),
+      h('div', { class: 'pane lead' },
+        h('header', { class: 'hero' },
+          h('h1', { class: 'wordmark', tabindex: '-1' }, 'Table Questions'),
+          h('p', { class: 'lede' }, 'Questions to talk about over dinner. Put one phone in the middle of the table. Nobody keeps score.'))),
+      h('div', { class: 'pane side' },
+        form,
+        h('div', { class: 'row' },
+          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('saved', 'start') }, 'Saved questions'),
+          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('how', 'start') }, 'How to play')))),
   ];
 }
 
@@ -89,8 +94,9 @@ function onStart(e) {
 function playScreen() {
   els.saved = h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('saved', 'play') }, 'Saved');
   els.meta = h('p', { class: 'note', id: 'meta' });
-  els.question = h('p', { class: 'question', id: 'question' });
+  els.question = h('p', { class: 'question', id: 'question', 'aria-live': 'polite' });
   els.pick = h('p', { class: 'pick', role: 'status' });
+  els.status = h('p', { class: 'note', role: 'status' });
   els.keep = h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: onKeep }, 'Keep');
   return [
     h('header', { class: 'f-header' },
@@ -98,15 +104,23 @@ function playScreen() {
       h('span', { class: 'spacer' }),
       els.saved),
     h('main', { class: 'wrap play' },
-      els.meta,
-      h('article', { class: 'qcard' }, els.question),
-      els.pick,
-      h('div', { class: 'pair' },
-        els.keep,
-        h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: onPass }, 'Pass'),
-        h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: onPick }, 'Pick someone'),
-        h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('level', 'play') }, 'Change level')),
-      h('button', { class: 'f-btn f-btn--primary thumb', type: 'button', onclick: onNext }, 'Next question')),
+      h('div', { class: 'pane lead' },
+        els.meta,
+        h('article', { class: 'qcard' }, els.question)),
+      h('div', { class: 'pane side' },
+        els.pick,
+        h('div', { class: 'pair' },
+          els.keep,
+          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: onPick }, 'Pick someone')),
+        els.status,
+        h('div', { class: 'spacer' }),
+        h('div', { class: 'pair' },
+          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: onPass }, 'Pass'),
+          h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: onNext }, 'Next question')),
+        h('div', { class: 'row quiet' },
+          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('level', 'play') }, 'Change level'),
+          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('how', 'play') }, 'How to play'),
+          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('start') }, 'New game')))),
   ];
 }
 
@@ -116,6 +130,7 @@ function showCard() {
   els.question.dataset.size = card.text.length > 70 ? 'long' : 'short';
   els.meta.textContent = `${CROWD_LABELS[card.crowd]} / ${LEVEL_LABELS[state.session.level]}`;
   els.pick.textContent = '';
+  els.status.textContent = '';
   paintKeep();
   paintSaved();
   // Restart the slide-in on the same element; reduced motion turns it off in CSS.
@@ -148,7 +163,7 @@ function onKeep() {
   const id = currentCard(state.session).id;
   const kept = readFavorites(storage).includes(id);
   const ok = kept ? unkeepCard(storage, id) : keepCard(storage, id);
-  els.pick.textContent = ok ? '' : 'This phone cannot save favorites right now.';
+  els.status.textContent = ok ? '' : 'This phone can\'t save questions right now.';
   paintKeep();
   paintSaved();
 }
@@ -161,15 +176,17 @@ function levelScreen() {
   const current = state.session.level;
   return [
     h('main', { class: 'wrap' },
-      h('h2', { class: 'screen-title', tabindex: '-1' }, 'Change level'),
-      h('p', { class: 'lede' }, 'Each level keeps its own place in the deck, so switching back picks up where you left off.'),
-      h('div', { class: 'stack' }, LEVEL_OPTIONS.map((l) =>
-        h('button', {
-          class: 'f-btn f-btn--secondary', type: 'button', 'aria-pressed': String(l === current),
-          onclick: () => { setLevel(state.session, l); go('play'); },
-        }, LEVEL_LABELS[l]))),
-      h('div', { class: 'spacer' }),
-      h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go('play') }, 'Back to cards')),
+      h('div', { class: 'pane lead' },
+        h('h2', { class: 'screen-title', tabindex: '-1' }, 'Change level'),
+        h('p', { class: 'lede' }, 'Switch any time. Each level picks up where you left off.')),
+      h('div', { class: 'pane side' },
+        h('div', { class: 'stack' }, LEVEL_OPTIONS.map((l) =>
+          h('button', {
+            class: 'f-btn f-btn--secondary', type: 'button', 'aria-pressed': String(l === current),
+            onclick: () => { setLevel(state.session, l); go('play'); },
+          }, LEVEL_LABELS[l]))),
+        h('div', { class: 'spacer' }),
+        h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go('play') }, 'Back to cards'))),
   ];
 }
 
@@ -183,33 +200,38 @@ function savedScreen(back, note = '') {
           h('p', { class: 'note' }, `${CROWD_LABELS[card.crowd]} / ${LEVEL_LABELS[card.level]}`),
           h('button', {
             class: 'f-btn f-btn--danger', type: 'button',
-            onclick: () => go('saved', back, unkeepCard(storage, card.id) ? '' : 'This phone cannot change favorites right now.'),
+            onclick: () => go('saved', back, unkeepCard(storage, card.id) ? '' : 'This phone can\'t change saved questions right now.'),
           }, 'Remove', h('span', { class: 'sr' }, `: ${card.text}`))))))
     : h('p', { class: 'lede' }, 'Nothing saved yet. Tap Keep on a question you want to come back to.');
   return [
     h('main', { class: 'wrap' },
-      h('h2', { class: 'screen-title', tabindex: '-1' }, 'Saved questions'),
-      h('p', { class: 'note' }, 'Saved on this phone only.'),
-      note ? h('p', { class: 'note', role: 'status' }, note) : null,
-      list,
-      h('div', { class: 'spacer' }),
-      h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go(back) },
-        back === 'play' ? 'Back to cards' : 'Back to start')),
+      h('div', { class: 'pane lead' },
+        h('h2', { class: 'screen-title', tabindex: '-1' }, 'Saved questions'),
+        h('p', { class: 'note' }, 'Saved on this phone only.'),
+        note ? h('p', { class: 'note', role: 'status' }, note) : null),
+      h('div', { class: 'pane side' },
+        list,
+        h('div', { class: 'spacer' }),
+        h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go(back) },
+          back === 'play' ? 'Back to cards' : 'Back to start'))),
   ];
 }
 
 function howScreen(back) {
   return [
     h('main', { class: 'wrap' },
-      h('h2', { class: 'screen-title', tabindex: '-1' }, 'How to play'),
-      h('p', { class: 'lede' }, 'Put the phone in the middle of the table and pick a crowd and a level.'),
-      h('p', { class: 'lede' }, 'Read the question out loud. Everyone answers, in any order.'),
-      h('p', { class: 'lede' }, 'Next question shows the next card. Pass skips a card and puts it at the bottom of the deck.'),
-      h('p', { class: 'lede' }, 'Keep saves a question to your list. Pick someone chooses a person at random.'),
-      h('p', { class: 'lede' }, 'Nobody scores and nobody wins.'),
-      h('div', { class: 'spacer' }),
-      h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go(back) },
-        back === 'play' ? 'Back to cards' : 'Back to start')),
+      h('div', { class: 'pane lead' },
+        h('h2', { class: 'screen-title', tabindex: '-1' }, 'How to play'),
+        h('p', { class: 'lede' }, 'Nobody scores and nobody wins.')),
+      h('div', { class: 'pane side' },
+        h('ol', { class: 'steps' },
+          h('li', {}, 'Put one phone in the middle of the table. Pick a crowd and a level.'),
+          h('li', {}, 'Read the question out loud. Everyone answers, in any order.'),
+          h('li', {}, 'Next question shows the next card. Pass puts this card at the bottom of the deck.'),
+          h('li', {}, 'Keep saves a question to your list. Pick someone chooses a person at random.')),
+        h('div', { class: 'spacer' }),
+        h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go(back) },
+          back === 'play' ? 'Back to cards' : 'Back to start'))),
   ];
 }
 

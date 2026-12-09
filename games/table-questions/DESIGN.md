@@ -25,7 +25,17 @@ Hub extras, also set on `:root`: `--f-line` (the ink), `--muted` (`#4D4A42` / `#
 
 ## The standout moment
 
-The question card: peach, ink outline, hard shadow, and the question in Geist 900 (`--f-fs-3xl` for short questions, `--f-fs-2xl` for long). When the card changes the question slides in 24px and fades over 160ms on `--f-ease`. Under `prefers-reduced-motion` it changes instantly. Nothing loops.
+The question card: peach, ink outline, hard shadow, and the question in Geist 900. The size comes from the card's own width (container query units), not the window: short questions (70 characters or fewer) up to 5rem, long ones up to 3.5rem, and on a short screen the height caps it too. The cap keeps the longest word in the bank on one line, so words wrap whole. When the card changes the question slides in 24px and fades over 160ms on `--f-ease`. Under `prefers-reduced-motion` it changes instantly. Nothing loops.
+
+## Every screen
+
+Each screen is a lead pane and a side pane, the same structure as Last Letter:
+
+- Start: the peach title card leads; the crowd, level, people and names form sits beside it.
+- Play: the question card leads; Keep and Pick someone, then Pass and Next question at the bottom, then a quieter row with Change level, How to play and New game.
+- Change level, Saved questions and How to play: the heading and its note lead; the options, list or steps sit beside them.
+
+On phones the panes stack. From 60rem wide, and on a phone held sideways, they sit side by side inside a 76rem frame, the header bar lines up with that frame, and the title card fills the height of the screen.
 
 ## Exceptions
 
