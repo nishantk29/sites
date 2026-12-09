@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Game Night (the games hub)",
   "short_name": "Game Night",
-  "description": "Games for the same room: Mafia Night, Quest Night, The Gilded Chamber, Brass Wallet and The Odd Card.",
+  "description": "Party games to play together in the same room, most on one phone, plus a helper for Brass: Birmingham.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
