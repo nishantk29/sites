@@ -4,7 +4,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "table.hatethespurs.com", "custom_domain": true }
+    { "pattern": "table.hatethespurs.com", "custom_domain": true },
+    { "pattern": "tablequestions.hatethespurs.com", "custom_domain": true }
   ],
   "assets": {
     "directory": "./public",

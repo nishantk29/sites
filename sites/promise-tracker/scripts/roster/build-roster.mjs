@@ -44,7 +44,7 @@ const FILES = {
 export async function download(url, dest, { force = false, headers = {} } = {}) {
   if (!force && existsSync(dest)) return dest;
   mkdirSync(dirname(dest), { recursive: true });
-  const res = await fetch(url, { headers: { 'user-agent': 'PromiseTracker/0.1 (+https://promises.hatethespurs.com)', ...headers } });
+  const res = await fetch(url, { headers: { 'user-agent': 'PromiseTracker/0.1 (+https://policyreceipts.hatethespurs.com)', ...headers } });
   if (!res.ok) throw new Error(`GET ${url} -> HTTP ${res.status}`);
   const buf = Buffer.from(await res.arrayBuffer());
   writeFileSync(dest, buf);

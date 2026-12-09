@@ -4,7 +4,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "truths.hatethespurs.com", "custom_domain": true }
+    { "pattern": "truths.hatethespurs.com", "custom_domain": true },
+    { "pattern": "twotruths.hatethespurs.com", "custom_domain": true }
   ],
   "assets": {
     "directory": "./public",

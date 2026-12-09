@@ -104,7 +104,7 @@ Actions workflow is in `docs/github-workflows/deploy.yml`. See [docs/deploying.m
 - An original game in the hidden-role policy family. The names, wording and art are its own.
 - Fonts: Big Shoulders Display, Alegreya, Alegreya Sans and Rubik (SIL OFL 1.1); Special Elite (Apache 2.0).
 - Interface icons: [Phosphor](https://phosphoricons.com) (MIT).
-- Sister apps: [Mafia Night](https://mafia.hatethespurs.com) and [Quest Night](https://avalon.hatethespurs.com).
+- Sister apps: [Mafia Night](https://mafia.hatethespurs.com) and [Quest Night](https://questnight.hatethespurs.com).
 
 ## More screenshots
 

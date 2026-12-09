@@ -63,7 +63,7 @@ Votes and bills:
 node scripts/roster/build-roster.mjs --fetch
 node scripts/congress/build-legislation.mjs --fetch   # bills need CONGRESS_GOV_API_KEY
 # After Worker secret + repo secret INGEST_TOKEN are set (not in this PR):
-INGEST_URL=https://promises.hatethespurs.com/ingest INGEST_TOKEN=... node scripts/ingest/post-ingest.mjs --roster --congress
+INGEST_URL=https://policyreceipts.hatethespurs.com/ingest INGEST_TOKEN=... node scripts/ingest/post-ingest.mjs --roster --congress
 ```
 
 The Worker stores the payload in a few large KV keys (`roster:*`, `congress:*`), well under the free-plan 1,000 writes/day limit. `INGEST_TOKEN` is compared in constant time. If the secret is unset, `/ingest` returns 503.
