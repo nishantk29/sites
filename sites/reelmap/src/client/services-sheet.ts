@@ -14,11 +14,11 @@ export function openServicesSheet(extra: Provider[] = []): Sheet {
       const count = h('p', { class: 'small tnum', role: 'status' });
       const list = h('ul', { class: 'pick-list', 'aria-label': 'Services' }, h('li', { class: 'empty' }, 'Loading services…'));
       body.append(
-        h('p', { class: 'small' }, 'Pick the services you pay for. They appear first and get a "Yours" tag. Saved in this browser only.'),
+        h('p', { class: 'small' }, 'Pick the services you pay for. They show first, marked Yours. Saved in this browser only.'),
         h('label', { class: 'search-field search-small' }, icon('search', 'icon search-icon'), input),
         count,
         list,
-        h('div', { class: 'sheet-actions' }, h('button', { class: 'btn btn-accent', type: 'button', onclick: () => sheet.close() }, 'Done')),
+        h('div', { class: 'sheet-actions' }, h('button', { class: 'nk-btn nk-btn--primary', type: 'button', onclick: () => sheet.close() }, 'Done')),
       );
 
       let all: Provider[] = [];
@@ -55,8 +55,8 @@ export function openServicesSheet(extra: Provider[] = []): Sheet {
           updateCount();
           input.focus();
         })
-        .catch(() => clear(list, h('li', { class: 'empty' }, 'The service list did not load. Close this and try again.')));
+        .catch(() => clear(list, h('li', { class: 'empty' }, "Services didn't load. Close this and try again.")));
     },
-    { testid: 'services-sheet' },
+    { testid: 'services-sheet', size: 'medium' },
   );
 }

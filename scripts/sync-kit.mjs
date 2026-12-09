@@ -1,4 +1,5 @@
-// Copies the shared game kit into every game that links /family.css.
+// Copies the shared game kit into every game that links /family.css, and the shared rooms (packages/rooms) into
+// every game that has a public/rooms/ folder (a game opts in by creating it, or with `--rooms <game folder>`).
 // `node scripts/sync-kit.mjs`          write the copies
 // `node scripts/sync-kit.mjs --check`  exit 1 if any copy has drifted
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
@@ -9,6 +10,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const kit = join(root, 'packages/game-kit');
+const rooms = join(root, 'packages/rooms');
+export const ROOM_FILES = ['public/rooms/core.js', 'public/rooms/net.js', 'public/rooms/client.js', 'public/rooms/lobby.js',
+  'public/rooms/device.js', 'public/rooms/qr.js', 'public/rooms/rooms.css', 'src/rooms/worker.js'];
 const check = process.argv.includes('--check');
 
 const same = (a, b) => existsSync(b) && Buffer.compare(readFileSync(a), readFileSync(b)) === 0;
@@ -27,7 +31,10 @@ export function plan(pub) {
     ['fonts/geist-var.woff2', 'fonts/geist-var.woff2'],
     ['fonts/LICENSE-geist.txt', 'fonts/LICENSE-geist.txt'],
   ];
-  return files.map(([from, to]) => [join(kit, from), join(pub, to)]);
+  const out = files.map(([from, to]) => [join(kit, from), join(pub, to)]);
+  const game = dirname(pub);
+  if (existsSync(join(pub, 'rooms'))) for (const f of ROOM_FILES) out.push([join(rooms, f), join(game, f)]);
+  return out;
 }
 
 // A changed public/ makes each game's service-worker stamp stale. Restamp it the way that game does.
@@ -66,6 +73,8 @@ export async function run({ write }) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const opt = process.argv.indexOf('--rooms');
+  if (opt > 0 && process.argv[opt + 1]) mkdirSync(join(root, process.argv[opt + 1], 'public/rooms'), { recursive: true });
   const drift = await run({ write: !check });
   if (check && drift.length) {
     console.error('Game kit copies are out of date. Run `npm run sync-kit`:\n' + drift.map((f) => '  ' + f).join('\n'));

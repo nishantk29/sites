@@ -63,3 +63,10 @@ Each page is a lead pane and a side pane inside `.wrap`, the same structure as L
 ## Tests
 
 `test/design.test.js` computes contrast from the hex values in `styles.css` (4.5:1 text and primary button, 3:1 outlines, light and dark), checks Geist glyph coverage, no other fonts, 4px radii, hard shadows, no gradients, button looks, focus, reduced motion, and the offline files.
+
+## Rooms
+
+- Play on everyone's phones is a secondary button on the home screen, under New game. It keeps the one primary button on that screen.
+- Room screens use the shared look in `public/rooms/rooms.css` (from `packages/rooms`) inside this game's two panes: the code card with the QR on the lead pane, players and actions on the side pane. The make-or-join forms stack in one column in the side pane.
+- The table on a phone in a room is the pass-the-phone play screen with this phone's own dice shown under "Your dice". Raise and Call liar appear only on the phone whose turn it is. After a call every phone shows every cup, and any seated player can press Next round.
+- The phone settings in a room are animations, vibration and keep the screen on. There is no timer, so there is no sound setting.

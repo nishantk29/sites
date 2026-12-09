@@ -63,7 +63,8 @@ test('Geist only: no other face is named or shipped, and controls inherit the fo
 
 test('every character the UI can print has a glyph in Geist (no per-glyph fallback)', () => {
   const have = cmapCodepoints('public/fonts/geist-var.woff2');
-  const text = [app, html, notFound, read('public/js/rules.js'), read('public/js/table.js')].join(' ');
+  const text = [app, html, notFound, read('public/js/rules.js'), read('public/js/table.js'), read('public/js/online.js'), read('public/js/dice.js'),
+    read('public/rooms/lobby.js'), read('public/rooms/client.js'), read('public/rooms/core.js'), read('public/rooms/device.js')].join(' ');
   const missing = [...new Set([...text])].filter((c) => !/\s/.test(c) && !have.has(c.codePointAt(0)));
   assert.deepEqual(missing, []);
 });
