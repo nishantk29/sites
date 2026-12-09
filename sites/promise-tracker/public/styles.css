@@ -215,7 +215,7 @@ th { font-weight: var(--w-medium); }
 .how__steps h3 { margin-bottom: var(--s2); }
 .how__steps p { color: var(--ink-2); max-width: 48ch; }
 /* "What this means for you" runs the full row width; keep it to a readable line. */
-.nk-row__you { max-width: var(--measure); }
+.nk-row__you { max-width: 34em; }
 .how .nk-legend { margin-top: var(--s4); color: var(--ink-2); }
 
 /* Text pages: the wrap keeps the shared edge; only the text column is narrowed. */
