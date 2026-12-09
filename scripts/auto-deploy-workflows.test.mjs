@@ -34,3 +34,11 @@ test('automerge.yml waits for CI, needs the automerge label, skips drafts, and s
   assert.match(am, /gh workflow run deploy-on-merge\.yml/);
   assert.doesNotMatch(am, /CLOUDFLARE|wrangler/);
 });
+
+test('deploy-on-merge.yml live check retries an address that does not resolve yet instead of failing at once', () => {
+  // GitHub runs steps with bash -e, so a bare curl that exits non-zero (6: host not found) would end the step on
+  // the first try, before a newly attached address has had time to resolve.
+  const curls = dom.match(/code=\$\(curl [^\n]*\)/g) || [];
+  assert.ok(curls.length > 0, 'live check curl not found');
+  for (const c of curls) assert.match(c, /\|\| true\)$/, c);
+});

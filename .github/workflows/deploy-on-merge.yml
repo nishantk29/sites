@@ -95,7 +95,8 @@ jobs:
           for host in $hosts; do
             if [ $first = 1 ]; then want='^200$'; else want='^(200|301)$'; fi
             for i in $(seq 1 30); do
-              code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Sec-Fetch-Mode: navigate' "https://$host/")
+              # curl exits non-zero while a new address doesn't resolve yet; that is a retry, not the end of the step.
+              code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Sec-Fetch-Mode: navigate' "https://$host/" || true)
               echo "$code" | grep -Eq "$want" && break
               sleep 10
             done
