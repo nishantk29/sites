@@ -9,7 +9,7 @@ test('the host can take a seat, and sitting out leaves them off the deal', () =>
   assert.deepEqual(seatsForTable(setup).map((seat) => seat.name), ['Ada', 'Bo']);
   assert.equal(seatsForTable(setup)[0].host, true);
   assert.deepEqual(seatsForTable({ ...setup, hostPlays: false }).map((seat) => seat.id), ['g1']);
-  assert.equal(problemFor({ ...setup, hostName: '  ' }, 0), 'Add your name, or turn off Host plays.');
+  assert.equal(problemFor({ ...setup, hostName: '  ' }, 0), 'Add your name, or turn off I’m playing too.');
   assert.equal(problemFor({ ...setup, guests: [] }, 0), 'Add a name so at least two people are seated.');
 });
 

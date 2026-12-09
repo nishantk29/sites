@@ -45,42 +45,46 @@ button,input,select,textarea,summary{font-family:inherit}
 /* a pressed choice takes the primary look, so a selected face reads without a fourth button style */
 .f-btn[aria-pressed="true"].face{background:var(--f-accent);border-color:var(--f-ink);color:var(--f-on-accent)}
 
-.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) var(--f-s4) 0}
-.kicker{margin:0;font-size:var(--f-fs-sm);font-weight:700}
-.wordmark,.screen-title,.say,h1,h2{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.035em;line-height:1;overflow-wrap:anywhere;margin:0}
-.wordmark{font-size:clamp(2.5rem,1.6rem + 6vw,4.5rem);margin:var(--f-s2) 0 var(--f-s3)}
-.screen-title{font-size:var(--f-fs-xl);margin:0 0 var(--f-s3)}
-.lede,.note,.bid-now,.why{font-size:var(--f-fs-md);line-height:1.4}
-.lede{margin:0 0 var(--f-s4)}
-.note,.bid-now{color:var(--muted);margin:var(--f-s2) 0 var(--f-s4)}
-.say{font-size:var(--f-fs-xl);margin:0}
-.rules,.review{margin:0 0 var(--f-s5);padding-left:1.2rem;display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.4}
-.progress{margin:0 0 var(--f-s4);color:var(--muted);font-weight:600}
-.why{min-height:1.4em;margin:0}
-.why:empty{display:none}
+.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) var(--f-s4) 0;min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
+.wrap.under-head{min-height:calc(100svh - var(--f-header-h) - 3px)}
+.spacer{flex:1}
+.wordmark,.screen-title,.say,h1,h2{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.035em;line-height:1;overflow-wrap:break-word;hyphens:none;margin:0}
+/* headings take focus after each screen change so a screen reader starts there; the move itself needs no ring */
+[tabindex="-1"]:focus{outline:none}
+.wordmark{font-size:clamp(2.5rem,1.6rem + 6vw,4.5rem)}
+.screen-title{font-size:var(--f-fs-xl)}
+.lede,.note,.bid-now,.why{font-size:var(--f-fs-md);line-height:1.4;margin:0}
+.note,.bid-now{color:var(--muted)}
+.say{font-size:var(--f-fs-xl)}
+.rules,.review{margin:0;padding-left:1.2rem;display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.4;max-width:65ch}
+.progress{margin:0;color:var(--muted);font-weight:600}
+.why{min-height:1.4em;font-weight:600}
+.why:empty{min-height:0}
 
 /* the one accent surface per screen: gold fill, ink outline, hard offset shadow, dark text */
-.hero{margin:0 0 var(--f-s5);padding:var(--f-s5) var(--f-s4) var(--f-s4);background:var(--f-accent);color:var(--f-on-accent);
-  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
-.hero .lede{margin-bottom:var(--f-s3)}
-.hero .rules{margin-bottom:0}
-.hero .say{margin:0}
+.hero{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);background:var(--f-accent);color:var(--f-on-accent);
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
+.hero .lede{font-weight:600}
 
-.f-header{padding-left:0;padding-right:0;background:transparent}
-.f-header-title{flex:1;font-weight:900;letter-spacing:-.02em}
+/* the header bar sits above <main> on setup and play, with an ink rule under it */
+.f-header{border-bottom:3px solid var(--f-ink)}
+.f-header-title{flex:1;font-size:var(--f-fs-md);font-weight:900;letter-spacing:-.03em;line-height:1}
 .round{font-size:var(--f-fs-sm);font-weight:700}
 
+/* on a phone the actions stay in reach at the bottom of the screen */
 .dock{position:sticky;bottom:0;display:grid;gap:var(--f-s2);padding:var(--f-s3) 0 calc(var(--f-s5) + env(safe-area-inset-bottom));background:var(--f-bg)}
 .dock .f-btn,a.f-btn{width:100%}
-.host-toggle{width:100%;margin-bottom:var(--f-s4)}
+.host-toggle{width:100%;justify-content:flex-start;gap:var(--f-s3)}
+/* the toggle's state: an empty box when off, filled with ink when on */
+.box{flex:0 0 auto;width:20px;height:20px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}
+.host-toggle[aria-pressed="true"] .box{background:var(--f-ink)}
 
-.field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:700;margin-bottom:var(--f-s3)}
+.field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:700}
 .field input{font:inherit;font-weight:500;font-size:var(--f-fs-md);color:var(--f-ink);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);min-height:var(--f-btn-h);padding:0 var(--f-s4);width:100%;-webkit-appearance:none;appearance:none}
 .add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--f-s2);align-items:end}
-.add-row .field{margin:0}
 .grow{min-width:0}
 
-.seats,.cups{list-style:none;margin:0 0 var(--f-s4);padding:0;display:grid;gap:var(--f-s2)}
+.seats,.cups{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
 .seat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--f-s2);align-items:center;padding:var(--f-s2) 0;border-bottom:2px solid var(--f-ink)}
 .seat.pair{grid-template-columns:minmax(0,1fr) auto}
 .seat-name{min-width:0;overflow-wrap:anywhere}
@@ -88,40 +92,73 @@ button,input,select,textarea,summary{font-family:inherit}
 .mini{min-width:var(--f-tap);min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-sm)}
 .menu-btn{margin-left:auto}
 
-.counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:var(--f-s3) 0;padding:0}
+.counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;padding:0}
 .counts li{min-height:var(--f-tap);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);padding:0 var(--f-s3);
   border:3px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:600;overflow-wrap:anywhere}
 .counts .now{background:var(--paper-2);font-weight:900}
 
 /* dice keep a paper face and ink pips in both schemes; the pips are true dots */
 .dice{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
-.die{width:52px;height:52px;border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);display:inline-grid;border:3px solid var(--f-ink);box-shadow:3px 3px 0 var(--f-ink)}
+.die{width:52px;height:52px;border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);display:inline-grid;flex:0 0 auto;border:3px solid var(--f-ink);box-shadow:3px 3px 0 var(--f-ink)}
 .pips{display:grid;grid-template-columns:repeat(3,1fr);padding:5px;height:100%}
 .pips i{width:7px;height:7px;border-radius:var(--f-r-round);background:transparent;justify-self:center;align-self:center}
 .pips i.on{background:var(--f-ink)}
-.cup-only{margin-bottom:var(--f-s4)}
+/* the small die beside a face word on the bid buttons */
+.die.small{width:22px;height:22px;border-width:2px;box-shadow:2px 2px 0 var(--f-ink)}
+.die.small .pips{padding:2px}
+.die.small .pips i{width:4px;height:4px}
+/* a player's own phone shows their cup larger */
+.cup-page .die{width:72px;height:72px}
+.cup-page .pips{padding:8px}
+.cup-page .pips i{width:10px;height:10px}
 .cups li{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0;border-bottom:2px solid var(--f-ink);font-weight:700}
 .out{color:var(--muted);font-weight:600}
 
-.bidder{display:grid;gap:var(--f-s3);margin-bottom:var(--f-s3)}
+.bidder{display:grid;gap:var(--f-s3)}
 .stepper{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--f-s3)}
 .stepper b{text-align:center;font-size:var(--f-fs-xl);font-family:var(--f-display-font);font-weight:900}
 .faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
-.face{min-width:0;padding:0 var(--f-s2);font-size:var(--f-fs-sm)}
+.face{min-width:0;gap:var(--f-s2);padding:0 var(--f-s1);font-size:var(--f-fs-sm)}
 
-.qr-wrap{display:grid;justify-items:center;gap:var(--f-s3);margin:var(--f-s4) 0}
+.qr-wrap{display:grid;justify-items:center;gap:var(--f-s3)}
 /* the code stays black on white so scanners read it; the ink outline and shadow match the other surfaces */
 .qr{width:min(100%,220px);height:auto;padding:var(--f-s2);background:#fff;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.qr-wrap .f-btn{width:min(100%,20rem)}
 
-.sheet{display:grid;gap:var(--f-s3);margin:var(--f-s4) 0;padding:var(--f-s4);background:var(--paper-2);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.sheet{display:grid;gap:var(--f-s3);padding:var(--f-s4);background:var(--paper-2);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
 .sheet h2{font-size:var(--f-fs-lg)}
-.sheet .rules{margin:0}
 
-.f-footer{border-top:2px solid var(--f-ink)}
+/* ---- every screen: one column on phones; two panes on laptops and on a phone held sideways ----
+   A page is a lead pane (the hero, or the line of play and the dice) and a side pane (everything you act on).
+   On a phone the panes stack in reading order; on a wide screen they sit side by side in a 76rem frame,
+   the same structure as Last Letter and Table Questions. */
+.pane{display:flex;flex-direction:column;gap:var(--f-s4);min-width:0}
+.pane.side{flex:1 1 auto}
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .wrap{width:min(100%,76rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s7);align-items:start;padding-bottom:var(--f-s4)}
+  .wrap.play{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:stretch}
+  .f-header{padding-left:max(var(--f-s4),calc((100% - 76rem) / 2 + var(--f-s4)));padding-right:max(var(--f-s4),calc((100% - 76rem) / 2 + var(--f-s4)))}
+  .pane.lead{position:sticky;top:var(--f-s4)}
+  .wrap.play .pane.lead{position:static}
+  .pane.side{min-height:100%}
+  .dock{position:static;padding:0}
+}
+@media (min-width:60rem){
+  .wrap{padding:var(--f-s6)}
+  .f-header{padding-left:max(var(--f-s6),calc((100% - 76rem) / 2 + var(--f-s6)));padding-right:max(var(--f-s6),calc((100% - 76rem) / 2 + var(--f-s6)))}
+  .pane.lead .hero.tall{min-height:calc(100svh - var(--f-s6) * 2 - 5px);align-content:end;padding:var(--f-s6)}
+  .pane.lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
+  .screen-title{font-size:var(--f-fs-2xl)}
+  .wrap.play .hero{min-height:14rem;align-content:end;padding:var(--f-s6)}
+  .say{font-size:var(--f-fs-2xl)}
+}
+/* a phone on its side: short screen, so the titles shrink to fit beside the controls */
+@media (orientation:landscape) and (max-height:36rem){
+  .wrap{padding:var(--f-s3) var(--f-s4)}
+  .hero{padding:var(--f-s4)}
+  .wordmark{font-size:clamp(2.5rem,1.5rem + 3vw,3.5rem)}
+}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-}
-@media (min-width:800px){
-  .wrap{padding-top:var(--f-s6)}
 }

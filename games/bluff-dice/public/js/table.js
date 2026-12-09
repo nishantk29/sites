@@ -27,7 +27,7 @@ export function seatsForTable(setup) {
 }
 
 export function seatProblem(seats, { hostPlays = false, hostName = '' } = {}) {
-  if (hostPlays && !String(hostName).trim()) return 'Add your name, or turn off Host plays.';
+  if (hostPlays && !String(hostName).trim()) return 'Add your name, or turn off I’m playing too.';
   if (seats.length < MIN_PLAYERS) return 'Add a name so at least two people are seated.';
   if (seats.length > MAX_PLAYERS) return 'This table seats 4 at most.';
   if (seats.some((seat) => !seat.name)) return 'Every seat needs a name.';
