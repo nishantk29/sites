@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createApp } from '../src/app.js';
 import { runJob } from '../src/job.js';
 import { safeEqual } from '../src/review.js';
@@ -144,6 +144,8 @@ describe('review actions', () => {
   });
 
   it('POST /review/run runs the job and returns the run log', async () => {
+    // The route uses the real clock; pin it to the fixture's week so its documents fall inside the lookback.
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-11-23T13:00:00Z') });
     const kv = new FakeKV();
     const { env, headers } = await authed(kv);
     const realFetch = globalThis.fetch;
@@ -156,6 +158,7 @@ describe('review actions', () => {
       expect(ids).toEqual(expect.arrayContaining(['zohran-mamdani', 'eric-adams', 'bill-de-blasio']));
       expect(body.runs.find((r) => r.politicianId === 'zohran-mamdani').candidatesWritten).toBeGreaterThan(0);
     } finally {
+      vi.useRealTimers();
       globalThis.fetch = realFetch;
     }
   });
