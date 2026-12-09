@@ -124,7 +124,7 @@ function afterTurn() {
 
 function eventText(last) {
   if (!last) return '';
-  if (last.type === 'accepted') return `Letter is now ${last.letter}.`;
+  if (last.type === 'accepted') return `Good word. The next letter is ${last.letter}.`;
   const why = { timeout: "Time's up", 'not-a-word': 'Not a word', 'already-said': 'Already said' }[last.type];
   return `${why}. ${last.eliminated ? `${last.player} is out.` : `${last.player} loses a life.`}`;
 }
@@ -233,7 +233,7 @@ function homePage() {
     h('div', { class: 'pane lead' },
       h('header', { class: 'hero' },
         h('h1', { class: 'wordmark' }, 'Last Letter'),
-        h('p', { class: 'lede' }, 'A word chain for the car. Say it out loud.'))),
+        h('p', { class: 'lede' }, 'A word game for the car. Each word starts with the last letter of the one before.'))),
     h('form', { class: 'pane side', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
       h('div', { class: 'stack' },
         h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
@@ -281,11 +281,15 @@ function howPage() {
     h('div', { class: 'pane lead' },
       h('h2', { class: 'screen-title' }, 'How to play')),
     h('div', { class: 'pane side' },
-      h('p', { class: 'lede' }, 'Two to eight players, three lives each. Players take turns in order.'),
-      h('p', { class: 'lede' }, 'The letter is shown large. On your turn, say a word out loud that starts with it, in the chosen category.'),
-      h('p', { class: 'lede' }, 'The referee taps Good word, then the last letter of your word. That letter is the next one.'),
-      h('p', { class: 'lede' }, 'Running out of time, Not a word or Already said costs a life, and the letter stays the same.'),
-      h('p', { class: 'lede' }, 'The last player with lives left wins.'),
+      h('p', { class: 'lede goal' }, 'Be the last player with a life left.'),
+      h('ol', { class: 'steps' },
+        h('li', {}, 'Add two to eight players and pick a category. Everyone starts with three lives.'),
+        h('li', {}, 'Whoever holds the phone is the referee. They can play too.'),
+        h('li', {}, 'The phone shows a letter. On your turn, say a word out loud that fits the category and starts with that letter, before time runs out.'),
+        h('li', {}, 'If the word counts, the referee taps ', h('strong', {}, 'Good word'), ', then taps its last letter. That is the next player\'s letter.'),
+        h('li', {}, 'If time runs out, or the referee taps ', h('strong', {}, 'Not a word'), ' or ', h('strong', {}, 'Already said'), ', you lose a life. The next player gets the same letter.'),
+        h('li', {}, 'Lose all three lives and you are out.')),
+      h('p', { class: 'note example' }, 'For example, the category is Animals and the letter is T. You say \u201ctiger\u201d, so the next player needs an animal that starts with R.'),
       h('div', { class: 'spacer' }),
       h('button', { class: 'f-btn f-btn--primary f-btn--block', onclick: () => go('home') }, 'Back')));
 }
@@ -323,7 +327,7 @@ function playPage() {
     view.num = h('p', { class: 'timer-num', 'aria-hidden': 'true' }, String(game.timer));
     timerBlock = h('div', { class: 'timer-wrap' }, view.bar, view.num);
   } else {
-    timerBlock = h('p', { class: 'note' }, 'Timer paused. Tap the last letter of the word.');
+    timerBlock = h('p', { class: 'note' }, 'Timer paused. Tap the last letter of their word.');
   }
 
   const actions = step === 'listen'
