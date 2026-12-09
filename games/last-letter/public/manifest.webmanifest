@@ -1,7 +1,7 @@
 {
   "name": "Last Letter",
   "short_name": "Last Letter",
-  "description": "A word chain for the car. Say it out loud.",
+  "description": "A word game for the car. Each word starts with the last letter of the one before.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4EFE6",
