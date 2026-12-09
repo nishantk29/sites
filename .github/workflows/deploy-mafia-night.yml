@@ -45,10 +45,13 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Each check inside has its own timeout; the step limit only stops a run that hangs from holding the job.
       - name: Live smoke test
+        timeout-minutes: 5
         run: node scripts/live-smoke.mjs
         env:
           BASE: https://mafia-app.hatethespurs.workers.dev
       # The same room check every game gets (scripts/room-smoke.mjs), on mafianight and the old mafia address.
       - name: Room check
+        timeout-minutes: 5
         run: node ../../scripts/room-smoke.mjs --game mafia-night --wait 120
