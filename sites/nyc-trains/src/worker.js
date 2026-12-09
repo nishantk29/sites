@@ -15,7 +15,7 @@ const BOARD_TTL_S = 10;
 const MAX_IDS = 8;
 const UPSTREAM_TIMEOUT_MS = 5000;
 const CACHE_ORIGIN = 'https://cache.nyc-trains.internal';
-const nameOf = (id) => names[id] || '';
+const nameOf = (id, sys) => names[sys]?.[id] || '';
 
 // Per-isolate memory cache sits in front of the Cache API to skip even the JSON parse.
 const mem = new Map();

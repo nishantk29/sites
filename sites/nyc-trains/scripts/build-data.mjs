@@ -175,9 +175,11 @@ async function pathData() {
 const [s, l, p] = [await subway(), await lirr(), await pathData()];
 const stations = [...s.stations, ...l.stations, ...p.stations].sort((a, b) => a.name.localeCompare(b.name));
 fs.writeFileSync(path.join(outDir, 'stations.json'), JSON.stringify({ generated: new Date().toISOString().slice(0, 10), sources: SOURCES, stations }));
-// stop_id -> name, bundled into the Worker so it can name a train's last stop (its headsign).
-const names = {};
-for (const st of [...s.stations, ...l.stations]) for (const id of st.stopIds) names[id] = st.name;
+// system -> stop_id -> name, bundled into the Worker so it can name a train's last stop (its headsign).
+// Keyed by system because subway and LIRR reuse the same ids (subway 101 is Van Cortlandt Park, LIRR 101 is Inwood).
+const names = { subway: {}, lirr: {} };
+for (const st of s.stations) for (const id of st.stopIds) names.subway[id] = st.name;
+for (const st of l.stations) for (const id of st.stopIds) names.lirr[id] = st.name;
 fs.mkdirSync(path.join(process.cwd(), 'src', 'data'), { recursive: true });
 fs.writeFileSync(path.join(process.cwd(), 'src', 'data', 'stop-names.json'), JSON.stringify(names));
 fs.writeFileSync(path.join(outDir, 'routes.json'), JSON.stringify({ routes: [...s.routes, ...l.routes, ...p.routes] }, null, 1));

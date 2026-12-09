@@ -101,7 +101,7 @@ function levelSheet(g, host) {
     h('p', { class: 'note' }, host ? 'Every phone switches. Each level picks up where you left off.' : 'Only the Host can change the level.'),
     host ? h('div', { class: 'stack' }, LEVEL_OPTIONS.map((l) => btn(LEVEL_LABELS[l], 'on-level', 'secondary', { 'data-level': l, 'aria-pressed': String(l === g.level) }))) : null,
     h('div', { class: 'spacer' }),
-    btn('Back to cards', 'on-cards', 'primary'),
+    btn('Back to questions', 'on-cards', 'primary'),
   ];
 }
 
@@ -114,7 +114,7 @@ function roomSheet() {
       roomMenu(client, { onLeave: close }),
       settingsPanel({ only: SETTINGS })),
     h('div', { class: 'spacer' }),
-    btn('Back to cards', 'on-cards', 'primary'),
+    btn('Back to questions', 'on-cards', 'primary'),
   ];
 }
 

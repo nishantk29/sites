@@ -61,6 +61,8 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .stack{display:grid;gap:var(--f-s3)}
 .spacer{flex:1}
 .steps{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.45}
+.steps strong{font-weight:800}
+.goal{font-weight:700}
 
 /* the one hero surface on the home screen: the game's accent, ink outline, hard shadow */
 .hero{display:grid;gap:var(--f-s4);padding:var(--f-s5);background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}

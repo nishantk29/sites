@@ -60,7 +60,7 @@ test('buttons: three looks, 3px ink outline, 4px corners, no pills, sentence cas
   assert.deepEqual([...classes].sort(), ['f-btn', 'f-btn--danger', 'f-btn--primary', 'f-btn--secondary']);
   assert.doesNotMatch(everyCss, /999px|--f-r-pill|border-radius:\s*50%|border-radius:\s*(?!var\(--f-r-inset\))[^;}]*/, 'only the 4px inset radius');
   assert.doesNotMatch(everyCss, /text-transform:\s*(uppercase|capitalize)/);
-  for (const m of app.matchAll(/'(Start|Saved|Keep|Kept|Pass|Remove|Next question|Pick someone|Change level|Back to cards|Back to start|Saved questions|How to play)'/g)) assert.doesNotMatch(m[1], /^[A-Z ]+$/);
+  for (const m of app.matchAll(/'(Start|Saved|Keep|Kept|Pass|Remove|Next question|Pick someone|Change level|Back to cards|Back to questions|Back to start|Saved questions|How to play)'/g)) assert.doesNotMatch(m[1], /^[A-Z ]+$/);
 });
 
 test('one primary button per screen', () => {

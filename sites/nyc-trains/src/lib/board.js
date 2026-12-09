@@ -10,7 +10,7 @@ import { scheduledPath } from './path.js';
  *           pathLive?: { ok: boolean, data?: any, error?: string },
  *           pathSchedule?: Record<string, any> }} src
  * @param {number} now epoch seconds
- * @param {(id: string) => string} nameOf
+ * @param {(id: string, sys: 'subway'|'lirr') => string} nameOf
  */
 export function buildBoard(stations, src, now, nameOf) {
   return stations.map((st) => {

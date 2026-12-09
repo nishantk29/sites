@@ -18,7 +18,7 @@ Everyone sees the same category. All players except one also see the same secret
 2. **Drawing.** Players take turns in a random order. On your turn you add exactly one mark to the shared canvas, within the time limit:
    - one continuous line (lift your finger and the line is done; touching again starts the line over), or
    - one sticker shape (circle, square, triangle, star, heart or cross, in three sizes), placed with a tap or the arrow keys.
-   Press Done to commit. If time runs out, a line in progress is kept (nothing drawn means the turn is skipped). Each player gets 1, 2 or 3 turns (2 is the default); the order is reshuffled each lap and nobody draws twice in a row.
+   Tap **Done** to add it. If time runs out, a line in progress is kept (nothing drawn means the turn is skipped). Each player gets 1, 2 or 3 turns (2 is the default); the order is reshuffled each lap and nobody draws twice in a row.
 3. **Vote.** Everyone votes for one other player, in secret. You cannot vote for yourself and cannot change a vote. The player with the most votes is the suspect. If two or more players tie for the most, nobody is caught.
 4. **Guess.** If the suspect is the imposter, the imposter gets one guess at the secret word. Case, spaces, punctuation, a plural s and one typo in a long word are ignored. The imposter can also skip the guess.
 5. **Result.** The word and the imposter are revealed.
