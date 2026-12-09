@@ -230,10 +230,11 @@ function saveSettings() {
 
 function homePage() {
   return h('main', { class: 'wrap' },
-    h('header', { class: 'hero' },
-      h('h1', { class: 'wordmark' }, 'Last Letter'),
-      h('p', { class: 'lede' }, 'A word chain for the car. Say it out loud.')),
-    h('form', { class: 'stack', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
+    h('div', { class: 'pane lead' },
+      h('header', { class: 'hero' },
+        h('h1', { class: 'wordmark' }, 'Last Letter'),
+        h('p', { class: 'lede' }, 'A word chain for the car. Say it out loud.'))),
+    h('form', { class: 'pane side', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
       h('div', { class: 'stack' },
         h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
         setup.names.map((name, i) => h('div', { class: 'name-row' },
@@ -277,14 +278,16 @@ function homePage() {
 
 function howPage() {
   return h('main', { class: 'wrap' },
-    h('h2', { class: 'screen-title' }, 'How to play'),
-    h('p', { class: 'lede' }, 'Two to eight players, each with three lives. Players take turns in order.'),
-    h('p', { class: 'lede' }, 'The current letter is shown large. Say a word out loud that starts with it, in the category chosen.'),
-    h('p', { class: 'lede' }, 'The referee taps Good word, then the last letter of that word. That letter is the next one.'),
-    h('p', { class: 'lede' }, 'Time running out, Not a word, or Already said costs a life. The letter stays the same.'),
-    h('p', { class: 'lede' }, 'The last player with lives wins. The full rules are in RULES.md in this game folder.'),
-    h('div', { class: 'spacer' }),
-    h('button', { class: 'f-btn f-btn--primary f-btn--block', onclick: () => go('home') }, 'Back'));
+    h('div', { class: 'pane lead' },
+      h('h2', { class: 'screen-title' }, 'How to play')),
+    h('div', { class: 'pane side' },
+      h('p', { class: 'lede' }, 'Two to eight players, three lives each. Players take turns in order.'),
+      h('p', { class: 'lede' }, 'The letter is shown large. On your turn, say a word out loud that starts with it, in the chosen category.'),
+      h('p', { class: 'lede' }, 'The referee taps Good word, then the last letter of your word. That letter is the next one.'),
+      h('p', { class: 'lede' }, 'Running out of time, Not a word or Already said costs a life, and the letter stays the same.'),
+      h('p', { class: 'lede' }, 'The last player with lives left wins.'),
+      h('div', { class: 'spacer' }),
+      h('button', { class: 'f-btn f-btn--primary f-btn--block', onclick: () => go('home') }, 'Back')));
 }
 
 function livesList() {
@@ -345,30 +348,34 @@ function playPage() {
       h('p', { class: 'f-header-title' }, 'Last Letter'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'Quit')),
     h('main', { class: 'wrap play' },
-      h('p', { class: 'note' }, `${game.category}, ${game.timer} seconds a turn`),
-      h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': '' }, `${p.name}'s turn`),
-      h('div', { class: 'letter-stage' }, letter),
-      h('p', { class: 'lede' }, `${game.category}: say a word that starts with ${game.letter}.`),
-      timerBlock,
-      h('p', { class: 'note', role: 'status', 'aria-live': 'polite' }, notice),
-      h('p', { class: 'note' }, 'Letters so far: ', h('span', { class: 'chain' }, game.chain.join(' '))),
-      livesList(),
-      h('div', { class: 'spacer' }),
-      actions));
+      h('div', { class: 'pane lead' },
+        h('p', { class: 'note' }, `${game.category}, ${game.timer} seconds a turn`),
+        h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': '' }, `${p.name}'s turn`),
+        h('div', { class: 'letter-stage' }, letter)),
+      h('div', { class: 'pane side' },
+        h('p', { class: 'lede' }, `${game.category}: say a word that starts with ${game.letter}.`),
+        timerBlock,
+        h('p', { class: 'note', role: 'status', 'aria-live': 'polite' }, notice),
+        h('p', { class: 'note' }, 'Letters so far: ', h('span', { class: 'chain' }, game.chain.join(' '))),
+        livesList(),
+        h('div', { class: 'spacer' }),
+        actions)));
 }
 
 function overPage() {
   const winner = E.winnerName(game);
   return h('main', { class: 'wrap' },
-    h('header', { class: 'hero' },
-      h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins.` : 'No one wins.'),
-      h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.')),
-    livesList(),
-    h('div', { class: 'spacer' }),
-    h('div', { class: 'actions' },
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('home') }, 'Change players'),
-      h('a', { class: 'f-btn f-btn--secondary f-btn--block', href: 'https://gamenight.hatethespurs.com/' }, 'All games'),
-      h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again')));
+    h('div', { class: 'pane lead' },
+      h('header', { class: 'hero' },
+        h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins.` : 'No one wins.'),
+        h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.'))),
+    h('div', { class: 'pane side' },
+      livesList(),
+      h('div', { class: 'spacer' }),
+      h('div', { class: 'actions' },
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('home') }, 'Change players'),
+        h('a', { class: 'f-btn f-btn--secondary f-btn--block', href: 'https://gamenight.hatethespurs.com/' }, 'All games'),
+        h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again'))));
 }
 
 function render(focus) {
