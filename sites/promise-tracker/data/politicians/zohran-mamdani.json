@@ -4018,7 +4018,17 @@
         ]
       },
       "plainTitle": "Re-establish the mayor’s office that protects tenants",
-      "forYou": "An order dated January 1, 2026 re-established the tenant protection office and directs city agencies to cooperate with it."
+      "forYou": "An order dated January 1, 2026 re-established the tenant protection office and directs city agencies to cooperate with it.",
+      "criteria": {
+        "metric": "order-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Executive Order 03"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-03",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "ae-real-estate-2-1m-settlement",
@@ -4218,7 +4228,17 @@
         ]
       },
       "plainTitle": "Create a mayor’s office to stop deed theft",
-      "forYou": "The Mayor’s Office of Deed Theft Prevention was set up within the Department of Finance in April 2026 with a director."
+      "forYou": "The Mayor’s Office of Deed Theft Prevention was set up within the Department of Finance in April 2026 with a director.",
+      "criteria": {
+        "metric": "order-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Executive Order No. 16"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/04/executive-order-no--16",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "tax-lien-sale-paused-six-months",
@@ -5109,7 +5129,17 @@
         ]
       },
       "plainTitle": "Create a mayor’s office for community safety",
-      "forYou": "An order set up the Mayor’s Office of Community Safety in March 2026 under a new Deputy Mayor for Community Safety, to coordinate gun violence, hate crime, victim services and mental health crisis offices."
+      "forYou": "An order set up the Mayor’s Office of Community Safety in March 2026 under a new Deputy Mayor for Community Safety, to coordinate gun violence, hate crime, victim services and mental health crisis offices.",
+      "criteria": {
+        "metric": "order-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Executive Order No. 15"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/03/executive-order-no--15",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "act-summer-safety-plan-2026",
@@ -5480,7 +5510,17 @@
         ]
       },
       "plainTitle": "Order limiting immigration enforcement on city property",
-      "forYou": "An order signed February 6, 2026 reaffirmed sanctuary protections and limits federal immigration enforcement on city property without a judicial warrant."
+      "forYou": "An order signed February 6, 2026 reaffirmed sanctuary protections and limits federal immigration enforcement on city property without a judicial warrant.",
+      "criteria": {
+        "metric": "order-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Executive Order No. 13"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/02/executive-order-13",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "act-eo13-audit-findings-released",
@@ -6170,7 +6210,17 @@
         ]
       },
       "plainTitle": "Task force to fight hidden junk fees",
-      "forYou": "An order created a task force across city agencies to coordinate rules, enforcement and contracting against hidden junk fees."
+      "forYou": "An order created a task force across city agencies to coordinate rules, enforcement and contracting against hidden junk fees.",
+      "criteria": {
+        "metric": "order-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Executive Order 09"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-09",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "eo-10-subscription-traps",
@@ -6211,7 +6261,17 @@
         ]
       },
       "plainTitle": "Order to stop subscription tricks and traps",
-      "forYou": "An order directed the consumer and worker protection department to act against deceptive subscription sign-ups and hard-to-cancel practices."
+      "forYou": "An order directed the consumer and worker protection department to act against deceptive subscription sign-ups and hard-to-cancel practices.",
+      "criteria": {
+        "metric": "order-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Executive Order 10"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-10",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "eo-08-rental-ripoff-hearings",
@@ -6247,7 +6307,17 @@
         ]
       },
       "plainTitle": "Public hearings on abusive landlord practices",
-      "forYou": "An order directed city agencies to hold public hearings on abusive landlord practices such as hidden fees and neglected repairs."
+      "forYou": "An order directed city agencies to hold public hearings on abusive landlord practices such as hidden fees and neglected repairs.",
+      "criteria": {
+        "metric": "order-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Executive Order 08"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-08",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "hotel-junk-fee-rule",
@@ -6621,7 +6691,17 @@
         ]
       },
       "plainTitle": "Order to list small business fines and fees",
-      "forYou": "An order directed seven agencies to list the fees and civil penalties small businesses face by March 2, 2026 and to find ways to reduce them."
+      "forYou": "An order directed seven agencies to list the fees and civil penalties small businesses face by March 2, 2026 and to find ways to reduce them.",
+      "criteria": {
+        "metric": "order-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Executive Order 11"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-11",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "mom-and-pop-czar-appointed",

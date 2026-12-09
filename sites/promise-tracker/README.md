@@ -161,6 +161,14 @@ The job never edits items, statuses or data files. KV writes stay small: at most
 4. Make sure the URL is in the fetch log, then run `npm run build` and `npm test`.
 5. Open a PR. After it is merged, deploy.
 
+## Auto-rating
+
+A daily check (11:30 UTC) reads official data for the items that have a `criteria` block and suggests a status on `/review`. Today that is eight Mamdani executive orders, checked against their own nyc.gov pages. Sources wired: nyc.gov pages, NYC and NY Open Data, Checkbook NYC and Congress.gov bills. Legistar, GDELT, Google Fact Check and GovTrack are switched off.
+
+Only one case publishes without a person: an order found on the official record, at high confidence, for an item that is Not started or Working on it and that no person has rated. Broken, Stuck and every number-based result wait for approval. The check never overwrites a person's approval or edits a data file. Set the KV key `flag:autorate-off` to `1` to stop it; `flag:overlays-off` still stops anything from showing.
+
+Criteria format, the status rules, sources, limits and what is not verified yet: [docs/auto-rating.md](docs/auto-rating.md).
+
 ## Source adapters
 
 Each adapter is a pure function `(config, fetch, since, ctx) => [{ url, title, date, kind, adapter }]`, registered in `src/adapters/index.js`. Its config is data in the politician file.

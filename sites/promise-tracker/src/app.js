@@ -7,6 +7,7 @@ import { votesForMember } from './roster-data.js';
 import { readFilters } from './filters.js';
 import { handleReview } from './review.js';
 import { runJob } from './job.js';
+import { AUTORATE_CRON, runAutoRate } from './autorate.js';
 import { handleIngest } from './ingest.js';
 import { handleTestRun } from './test-run.js';
 import { withOverlays } from './overlays.js';
@@ -136,8 +137,9 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
     return notFound();
   }
 
-  async function scheduled(_event, env, ctx) {
-    const job = runJob({ env, politicians });
+  // Two crons (wrangler.jsonc): the daily one runs the auto-rating check, any other runs the weekly job.
+  async function scheduled(event, env, ctx) {
+    const job = event?.cron === AUTORATE_CRON ? runAutoRate({ env, politicians }) : runJob({ env, politicians });
     if (ctx?.waitUntil) ctx.waitUntil(job);
     return job;
   }

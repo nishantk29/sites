@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <status><result>success</result></status>
+  <request_criteria><type_of_data>Spending</type_of_data></request_criteria>
+  <result_records>
+    <record_count>2</record_count>
+    <transactions>
+      <transaction><check_amount>1,000.50</check_amount></transaction>
+      <transaction><check_amount>249.50</check_amount></transaction>
+    </transactions>
+  </result_records>
+</response>
