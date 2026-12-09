@@ -39,6 +39,15 @@ When every tile is played, round 2 starts with the **lowest score in control**. 
 
 The Host runs the game and does not play. The Host can **undo** the last move, **fix a score** after a dispute, or **end the game**. In one-phone mode the phone is the Host and the Host taps which player buzzed.
 
+## Rooms
+
+- Players join by scanning the QR code in the lobby, opening the shared link, or typing the 6-letter code. A room holds 10 players besides the Host.
+- Someone who joins after the game starts **watches**: they see the board but have no buzzer and no unit. They play from the next game.
+- If the Host's phone has been away for **15 seconds**, any player can tap **Take over as Host**. The new Host judges from then on and stops playing; their score (or their team's) stays on the board. The old Host watches until the next game.
+- The phone that made the room always gets its own seat back. The Host can hand the role back to anyone.
+- In the lobby, anyone can leave and the Host can remove players. Mid-game, the Host can remove someone who is watching, and a player can leave once the game ends, so scores never vanish mid-game. If the Host leaves the lobby, a connected player becomes Host.
+- Each phone has its own settings: animations, vibration (a buzz when the buzzers open for you or you get control of the board) and keeping the screen on.
+
 ## What each screen may see
 
 - The **Host's console** sees the answer to the clue on screen only, and only after tapping **Peek at answer** (hidden by default so a TV never shows it by accident).

@@ -52,9 +52,6 @@ input[type="checkbox"]{width:1.5rem;min-height:1.5rem;height:1.5rem;accent-color
 label{font-weight:700;font-size:var(--f-fs-sm)}
 
 /* lobby */
-.codebox{padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);box-shadow:5px 5px 0 var(--f-ink);display:grid;gap:var(--f-s2)}
-.codebox .muted{color:var(--f-on-accent)}
-.code{margin:0;font-weight:900;font-size:clamp(2.5rem,12vw,4.5rem);letter-spacing:.12em;line-height:1}
 .plist,.elist,.results,.ranks{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
 .prow,.erow{display:flex;align-items:center;gap:var(--f-s2);flex-wrap:wrap;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink)}
 .pname{flex:1 1 8rem;font-weight:700;overflow-wrap:anywhere}
@@ -124,6 +121,9 @@ div.tile{cursor:default}
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover){button.tile:hover{transform:translate(-2px,-2px)}}
 @media (prefers-reduced-motion:reduce){.tile,.f-btn{transition:none}}
+/* Animations off on this phone (Phone settings) */
+[data-fx="off"] .tile,[data-fx="off"] .f-btn{transition:none}
+[data-fx="off"] button.tile:hover,[data-fx="off"] button.tile:active{transform:none}
 
 /* the TV screen: bigger type, nothing to tap */
 .role-screen .scores{gap:var(--f-s3)}

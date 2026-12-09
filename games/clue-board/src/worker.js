@@ -98,19 +98,20 @@ export class Room extends DurableObject {
   }
 
   sockets() { return this.ctx.getWebSockets().map((ws) => ({ ws, ...ws.deserializeAttachment() })); }
-  connectedIds() { return new Set(this.sockets().filter((s) => s.playerId).map((s) => s.playerId)); }
+  connectedIds(except = null) { return new Set(this.sockets().filter((s) => s.playerId && s.ws !== except).map((s) => s.playerId)); }
   send(ws, obj) { try { ws.send(JSON.stringify(obj)); } catch { /* socket gone */ } }
 
-  drop(playerId, exceptWs = null) {
-    for (const ws of socketsToDrop(this.sockets(), playerId, exceptWs)) {
+  drop(playerId, error = 'The Host removed you from the room.') {
+    for (const ws of socketsToDrop(this.sockets(), playerId)) {
       ws.serializeAttachment({ who: null });
-      this.send(ws, { type: 'fatal', error: 'The Host removed you from the room.', clear: true });
+      this.send(ws, { type: 'fatal', error, clear: true });
       try { ws.close(1008, 'seat gone'); } catch { /* already closed */ }
     }
   }
 
-  broadcast() {
-    for (const { ws, msgs } of broadcastPlan(this.room, this.sockets(), this.connectedIds())) for (const m of msgs) this.send(ws, m);
+  broadcast(except = null) {
+    const live = this.sockets().filter((s) => s.ws !== except);
+    for (const { ws, msgs } of broadcastPlan(this.room, live, this.connectedIds(except), Date.now())) for (const m of msgs) this.send(ws, m);
   }
 
   async webSocketMessage(ws, raw) {
@@ -128,7 +129,7 @@ export class Room extends DurableObject {
         if (!p || p.token !== msg.token) { this.send(ws, { type: 'fatal', error: 'Couldn’t rejoin the room. Join again with your name.', clear: true }); ws.close(1008, 'bad token'); return; }
         ws.serializeAttachment({ who: 'player', playerId: p.id });
       } else if (msg.join) {
-        const res = reduce(this.room, {}, { type: 'join', name: msg.join, hostKey: msg.hostKey });
+        const res = reduce(this.room, { connected: this.connectedIds(), now: Date.now() }, { type: 'join', name: msg.join, hostKey: msg.hostKey });
         if (res.error) { this.send(ws, { type: 'error', error: res.error }); return; }
         await this.save();
         ws.serializeAttachment({ who: 'player', playerId: res.data.playerId });
@@ -139,13 +140,21 @@ export class Room extends DurableObject {
     }
     if (att.who !== 'player') return;
 
-    const res = reduce(this.room, { playerId: att.playerId }, msg);
+    const res = reduce(this.room, { playerId: att.playerId, connected: this.connectedIds(), now: Date.now() }, msg);
     if (res.error) { this.send(ws, { type: 'error', error: res.error }); return; }
     await this.save();
-    if (msg.type === 'kick') this.drop(msg.id);
+    if (res.data?.removed) this.drop(res.data.removed, msg.type === 'leave' ? 'You left the room.' : undefined);
     this.broadcast();
   }
 
-  async webSocketClose(ws) { try { ws.close(); } catch { /* already closed */ } await this.ready; this.broadcast(); }
-  async webSocketError() { await this.ready; this.broadcast(); }
+  // A phone went away: note when, so a player can take over as Host after a short wait, and tell everyone.
+  async webSocketClose(ws) {
+    try { ws.close(); } catch { /* already closed */ }
+    await this.ready;
+    if (!this.room) return;
+    const { playerId } = ws.deserializeAttachment() || {};
+    if (playerId && !this.connectedIds(ws).has(playerId)) { (this.room.seen ||= {})[playerId] = Date.now(); await this.save(); }
+    this.broadcast(ws);
+  }
+  async webSocketError(ws) { await this.webSocketClose(ws); }
 }

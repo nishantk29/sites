@@ -6,7 +6,7 @@ A trivia board game for the living room. Six categories, five clues each, two ro
 
 ## Ways to play
 
-- **Host a game**: the Host's device runs a room. Players tap Join a game and type the code, or open `/#join=CODE`. For a TV, open `/#tv=CODE` on a laptop: a read-only screen that shows the board and never an answer.
+- **Host a game**: the Host's device runs a room. Players scan the QR code in the lobby, open the shared link (`/?room=CODE`; the older `/#join=CODE` still works), or tap Join a game and type the code. For a TV, open `/#tv=CODE` on a laptop: a read-only screen that shows the board, the QR code in the lobby, and never an answer. Someone who joins mid-game watches and plays from the next game. If the Host's phone is away for 15 seconds, a player can take over as Host.
 - **Play on one phone**: one device, no network. The Host taps who buzzed. Installs as a PWA and works offline; a game in progress is saved and can be resumed.
 - **Teams**, **one or two rounds**, and **Edit clues** (your own categories and finals, stored in the Host's browser; **Copy my clues** and **Add pasted clues** move them between devices as JSON).
 
@@ -22,11 +22,15 @@ public/
   js/fresh.js                 loads fresh categories from /api/fresh (3 s timeout, localStorage copy, never blocks a game)
   js/content.js               validation and dealing a pool of categories into boards
   js/app.js, game-ui.js       screens;  editor.js  board editor;  net.js  WebSocket;  store.js  localStorage
+  rooms/                      shared from packages/rooms (npm run sync-kit): the code card with its QR code, the room bar
+                              with Take over as Host, the late-joiner note and the phone settings. The room rules stay
+                              in js/room.js, because here the Host judges and doesn't play, and there are teams and a TV.
   data/categories.json        14 original starter categories and 6 final clues
   sw.js                       offline cache (stamp with npm run stamp)
 src/fresh.js                  live trivia from Open Trivia DB: convert, validate, cache (Worker only)
 src/worker.js                 routes and the SQLite-backed Room Durable Object (WebSocket Hibernation)
-test/                         unit tests (node:test);  test/e2e/room.e2e.mjs  plays a room over real sockets
+test/                         unit tests (node:test);  test/e2e/room.e2e.mjs  plays a room over real sockets, with a late
+                              joiner, a takeover after the Host's phone goes away, and the room maker getting their seat back
 ```
 
 Each room is one Durable Object holding the whole board. A phone is sent `viewOf(game, 'player')`: board values only, the current clue's text, and no answer until it is revealed. The Host gets the current answer only.

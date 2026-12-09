@@ -108,6 +108,8 @@ test('offline and install: manifest, icon, service worker stamp matches public/,
   for (const f of ['/js/app.js', '/js/engine.js', '/js/room.js', '/js/content.js', '/fonts/geist-var.woff2']) assert.ok(sw.includes(`'${f}'`), f);
   assert.ok(!sw.includes('categories.json'), 'answers are not pushed to every visitor');
   for (const f of readdirSync(join(PUB, 'js'))) assert.ok(sw.includes(`'/js/${f}'`), `${f} is precached so one-phone mode works offline`);
+  // The shared room pieces the page loads (core.js runs only on the server here, so it isn't).
+  for (const f of readdirSync(join(PUB, 'rooms')).filter((x) => x !== 'core.js')) assert.ok(sw.includes(`'/rooms/${f}'`), `rooms/${f} is precached`);
   assert.match(read('index.html'), /rel="manifest"/);
 });
 test('Worker config: a SQLite Durable Object room, the clueboard domain, no workers.dev, and the 404 is served by the Worker', () => {

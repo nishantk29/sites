@@ -1,6 +1,7 @@
 // The play screens, drawn from a view (engine.viewOf via room.viewFor). The same code draws the Host's console, a player's
 // phone, the TV screen and the one-phone game. api = { send(msg), local, buzzAs(unitId) }.
 import { h, money, field, drafts } from './dom.js';
+import { buzz } from '../rooms/device.js';
 
 const nameOf = (g, id) => g.units.find((u) => u.id === id)?.name ?? '';
 const btn = (label, onclick, look = 'secondary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${look}`, onclick, ...extra }, label);
@@ -61,9 +62,9 @@ function buzzControls(g, st, api) {
   const out = [h('p', { class: 'status', role: 'status' }, status)];
   if (cur.locked.length) out.push(h('p', { class: 'muted' }, `Got it wrong: ${cur.locked.map((u) => nameOf(g, u)).join(', ')}`));
   if (st.role === 'player' || st.role === 'screen') {
-    if (st.role === 'player') {
-      const mine = me && !cur.locked.includes(me) && cur.open;
-      out.push(h('button', { type: 'button', class: 'f-btn f-btn--primary buzz', disabled: !mine, onclick: () => { navigator.vibrate?.(30); api.send({ type: 'buzz' }); } },
+    if (st.role === 'player' && me) { // someone watching until the next game has no buzzer
+      const mine = !cur.locked.includes(me) && cur.open;
+      out.push(h('button', { type: 'button', class: 'f-btn f-btn--primary buzz', disabled: !mine, onclick: () => { buzz(30); api.send({ type: 'buzz' }); } },
         cur.locked.includes(me) ? 'You missed this one' : cur.buzzed === me ? 'Answer out loud' : cur.open ? 'Buzz in' : 'Wait for the Host'));
     }
     return out;
