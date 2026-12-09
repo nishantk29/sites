@@ -1,0 +1,10 @@
+{
+  "name": "Odd One Out",
+  "short_name": "Odd One Out",
+  "description": "Four items. One doesn't belong. Argue why.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4EFE6",
+  "theme_color": "#F4EFE6",
+  "icons": [{ "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

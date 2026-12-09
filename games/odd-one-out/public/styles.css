@@ -1,0 +1,98 @@
+/* Odd One Out: the Game Night flat paper look (see ../DESIGN.md). family.css is linked first and brings Geist and the three
+   button looks. The five per-game variables are on :root; --f-line is set to ink because the outlined button uses it.
+   Dark follows the phone. Every text pair is 4.5:1 or better. */
+:root{--f-accent:#D6336C;--f-on-accent:#FFFFFF;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17;
+  --f-line:#1B1A17;--f-danger:#A4161A;--paper-2:#EAE4D7;--muted:#4D4A42;--wash:rgba(27,26,23,.08);color-scheme:light}
+@media (prefers-color-scheme: dark){
+  :root{--f-danger:#FF8F88;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,input,select,textarea,summary{font-family:inherit}
+html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding:0 0 env(safe-area-inset-bottom)}
+a{color:inherit;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons: the three family looks with the hub's 3px ink outline and 4px corners */
+.f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
+.f-btn--primary{border-color:var(--f-ink)}
+.f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
+.f-btn--secondary:hover{background:var(--wash)}
+.f-btn--danger{border-width:3px}
+.f-btn:focus-visible,.opt:focus-visible,summary:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+.f-btn[aria-pressed="true"]{background:var(--f-accent);border-color:var(--f-ink);color:var(--f-on-accent)}
+.f-btn[disabled]{opacity:.5}
+
+.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s4) max(var(--f-s4),env(safe-area-inset-left));min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
+.wrap.center{text-align:center;align-items:stretch;justify-content:center}
+.wordmark,.screen-title,h1,h2,h3{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:break-word;hyphens:none}
+.wordmark{font-size:clamp(3rem,1.6rem + 6vw,5.5rem);line-height:.92;letter-spacing:-.045em}
+.screen-title{font-size:var(--f-fs-xl);line-height:1.05;letter-spacing:-.03em}
+.big{font-size:clamp(2rem,1.2rem + 5vw,3.5rem);line-height:1;letter-spacing:-.04em}
+.sub{font-size:var(--f-fs-lg);letter-spacing:-.02em}
+.lede{font-size:var(--f-fs-md);line-height:1.5;margin:0;max-width:34ch}
+.muted{color:var(--muted);font-size:var(--f-fs-sm);line-height:1.45;margin:0;font-weight:500}
+.error{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);font-weight:700}
+.stack{display:grid;gap:var(--f-s3);align-content:start}
+.spacer{flex:1}
+.hero-mark{width:4.5rem;height:4.5rem;padding:.5rem;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink);fill:var(--f-ink)}
+.hero-mark .mark-odd{fill:var(--f-accent);stroke:var(--f-ink);stroke-width:2.5}
+.mark{fill:currentColor}
+
+/* inputs: the hub's search box look */
+input,select,textarea{min-height:52px;padding:0 var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font-size:var(--f-fs-md);font-weight:500;width:100%}
+select{width:auto;min-height:var(--f-tap);padding:0 var(--f-s3)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+input[readonly]{background:var(--paper-2)}
+label{font-weight:700;font-size:var(--f-fs-sm)}
+.pair{display:grid;gap:var(--f-s2)}
+.pair input[type="number"]{max-width:8rem}
+.addrow{display:flex;gap:var(--f-s2)}
+.addrow input{flex:1;min-width:0}
+
+/* lobby and lists */
+.codebox{padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);box-shadow:5px 5px 0 var(--f-ink);display:grid;gap:var(--f-s2)}
+.codebox .muted{color:var(--f-on-accent)}
+.code{margin:0;font-weight:900;font-size:clamp(2.5rem,12vw,4.5rem);letter-spacing:.12em;line-height:1}
+.plist,.results,.ranks,.choices{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.prow{display:flex;align-items:center;gap:var(--f-s2);flex-wrap:wrap;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink);min-height:var(--f-tap)}
+.prow.is-best{background:var(--f-accent);color:var(--f-on-accent)}
+.pname{flex:1 1 7rem;font-weight:700;overflow-wrap:anywhere}
+.pdetail{font-size:var(--f-fs-sm);font-weight:500}
+.ptext{flex:1 1 100%;margin:0;font-size:var(--f-fs-sm);font-weight:700;overflow-wrap:anywhere}
+.ppts{font-weight:900;font-size:var(--f-fs-lg)}
+.choices .f-btn{width:100%;white-space:normal;text-align:left;justify-content:flex-start;padding-block:var(--f-s2)}
+.choices{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
+ul.choices{grid-template-columns:1fr}
+.mine{padding:var(--f-s3);border:3px dashed var(--f-ink);border-radius:var(--f-r-inset)}
+.rank{display:flex;gap:var(--f-s3);align-items:baseline;padding:var(--f-s2) var(--f-s3);border-bottom:3px solid var(--f-ink)}
+.rank-n{font-weight:900;min-width:2ch}
+.rank-score{font-weight:900}
+
+/* the round */
+.round{margin:0;font-size:var(--f-fs-sm);font-weight:700;color:var(--muted)}
+.topline{display:flex;justify-content:space-between;align-items:baseline;gap:var(--f-s3)}
+.timer{margin:0;font-weight:900;font-size:var(--f-fs-xl);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.status{margin:0;font-weight:700;font-size:var(--f-fs-md)}
+.why{margin:0;padding:var(--f-s3) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink);font-size:var(--f-fs-md);font-weight:700;line-height:1.4}
+
+/* the four items: the hub's boxes. Two by two on a phone; each is at least 7rem tall so it is easy to hit. */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3)}
+.opt{display:grid;grid-template-rows:auto 1fr auto;gap:var(--f-s1);min-height:7.5rem;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);color:var(--f-ink);box-shadow:5px 5px 0 var(--f-ink);text-align:left;font:inherit;cursor:default;min-width:0}
+button.opt{cursor:pointer}
+.opt-letter{font-size:var(--f-fs-xs);font-weight:900}
+.opt-text{align-self:center;font-family:var(--f-display-font);font-weight:900;font-size:clamp(1.25rem,1rem + 2.4vw,2rem);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
+.opt-tag{font-size:var(--f-fs-xs);font-weight:900;min-height:1.1em}
+.opt.is-odd{background:var(--f-accent);color:var(--f-on-accent)}
+.opt.is-picked{outline:3px dashed var(--f-ink);outline-offset:3px}
+@media (min-width:48rem){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{width:min(100%,56rem)}}
+
+/* motion: one short ease; presses and hover lift only, all off under reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  .opt{transition:transform 160ms var(--f-ease)}
+  button.opt:active{transition-duration:var(--f-press);transform:scale(var(--f-press-scale))}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){button.opt:hover{transform:translate(-2px,-2px)}}
+@media (prefers-reduced-motion:reduce){.opt,.f-btn{transition:none}}
