@@ -99,7 +99,7 @@ window.GAMES = [
     mark: '<circle cx="12" cy="13" r="7"/><rect x="26" y="6" width="14" height="14" rx="3" opacity=".55"/><path d="M12 28L21 43H3Z"/><circle cx="33" cy="35" r="8" opacity=".55"/><circle cx="33" cy="35" r="3" style="fill:var(--c)"/>'
   },
   {
-    id: "bluff", visible: false, kind: "game",
+    id: "bluff", visible: true, kind: "game",
     name: "Bluff Dice",
     href: "https://bluff.hatethespurs.com",
     players: "2 to 4 players", min: 2, max: 4,
@@ -110,7 +110,7 @@ window.GAMES = [
     mark: '<rect x="7" y="7" width="34" height="34" rx="7"/><g style="fill:var(--c)"><circle cx="17" cy="17" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="31" cy="31" r="3"/></g>'
   },
   {
-    id: "lastletter", visible: false, kind: "game",
+    id: "lastletter", visible: true, kind: "game",
     name: "Last Letter",
     href: "https://lastletter.hatethespurs.com",
     players: "2 to 8 players", min: 2, max: 8,
@@ -121,7 +121,7 @@ window.GAMES = [
     mark: '<path d="M6 8H42V32H22L12 41V32H6Z"/>'
   },
   {
-    id: "truths", visible: false, kind: "game",
+    id: "truths", visible: true, kind: "game",
     name: "Two Truths",
     href: "https://truths.hatethespurs.com",
     players: "3 to 10 players", min: 3, max: 10,
@@ -132,7 +132,7 @@ window.GAMES = [
     mark: '<rect x="4" y="6" width="26" height="18" rx="5"/><rect x="18" y="24" width="26" height="18" rx="5" opacity=".55"/>'
   },
   {
-    id: "table", visible: false, kind: "game",
+    id: "table", visible: true, kind: "game",
     name: "Table Questions",
     href: "https://table.hatethespurs.com",
     players: "2 to 12 players", min: 2, max: 12,

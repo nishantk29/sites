@@ -15,7 +15,7 @@ Game Night is the home page for a set of party and board-game companion apps tha
 - Installable PWA: a web app manifest, an install banner (an "Install app" button on Chromium, short how-to steps on iOS) and a service worker that keeps the page usable offline.
 - Respects `prefers-reduced-motion`. Keyboard works throughout: real buttons, real links, visible 3px focus rings.
 - Custom 404 and error pages. The old `games.hatethespurs.com` host 301-redirects to the canonical domain.
-- Games can be hidden behind a `visible` flag in `public/games.js`. Black Aces and Bluff Dice are listed there but hidden, and Last Letter, Two Truths and Table Questions too until their sites are live.
+- Games can be hidden behind a `visible` flag in `public/games.js`. Black Aces is listed there but hidden.
 
 ## Helper tools
 
