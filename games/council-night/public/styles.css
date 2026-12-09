@@ -378,7 +378,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
   background:#2a2018;border:2px solid rgba(241,230,210,.25);color:var(--felt-muted)}
 .seal b{font-family:var(--font-display);font-weight:800;font-size:clamp(1.4rem,6vw,2.4rem);line-height:1;color:var(--candle)}
 .seal small{position:absolute;bottom:-1.6em;left:0;right:0;font-size:var(--fs-xs);color:var(--felt-muted);white-space:nowrap}
-.seal.is-now{border-color:var(--brass);box-shadow:0 0 0 3px rgba(224,174,82,.25), 0 0 22px rgba(224,174,82,.35)}
+.seal.is-now{border-color:var(--brass);box-shadow:0 0 0 3px rgba(224,174,82,.25)}
 .seal.is-success{background:#a9c9f0;border:3px solid #d7e6fa;color:#0c121d}
 .seal.is-fail{background:#ff9a95;border:3px double #ffd0ce;color:#12040a}
 .seal.is-success .ico,.seal.is-fail .ico{width:58%;height:58%;color:inherit}
@@ -405,7 +405,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 .knight-name{max-width:100%;font-weight:700;font-size:var(--fs-xs);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .knight.is-me .knight-name{color:var(--brass)}
 .knight.is-off .knight-disc{opacity:.45}
-.knight.on-team .knight-disc{background:var(--card);color:var(--card-ink);border-color:var(--card);box-shadow:0 0 0 3px rgba(244,233,211,.25), 0 0 18px rgba(244,233,211,.35)}
+.knight.on-team .knight-disc{background:var(--card);color:var(--card-ink);border-color:var(--card);box-shadow:0 0 0 3px rgba(244,233,211,.25)}
 .knight.can-pick{cursor:pointer}
 .knight.can-pick:active .knight-disc{transform:scale(var(--f-press-scale))}
 .knight.can-pick:focus-visible{outline:none}
@@ -565,9 +565,9 @@ html[data-screen="1"] .round{width:min(100%,620px)}
 .msg .txt{flex:1 1 12ch;color:var(--candle)}
 .msg time{color:var(--faint);font-size:.8em;font-variant-numeric:tabular-nums}
 .msg .tag{font-size:.75em;font-weight:700;letter-spacing:0;text-transform:none;padding:0;border:0;color:var(--smoke)}
-.msg.k-claim{box-shadow:inset 3px 0 0 var(--brass)} .msg.k-claim .tag{color:var(--brass)}
-.msg.k-tool{box-shadow:inset 3px 0 0 var(--town)} .msg.k-tool .tag{color:var(--town)}
-.msg.k-host{box-shadow:inset 3px 0 0 var(--rule-strong);font-style:italic}
+.msg.k-claim{box-shadow:inset 0 0 0 2px var(--brass)} .msg.k-claim .tag{color:var(--brass)}
+.msg.k-tool{box-shadow:inset 0 0 0 2px var(--town)} .msg.k-tool .tag{color:var(--town)}
+.msg.k-host{box-shadow:inset 0 0 0 2px var(--rule-strong);font-style:italic}
 .msg.k-game .txt{font-weight:500}
 .msg.is-hidden .txt{color:var(--faint);font-style:italic}
 .link.tiny{min-height:28px;font-size:var(--fs-xs)}
@@ -842,7 +842,7 @@ html.fx-off .dc.flip,html[data-fxlite] .dc.flip{animation:none}
 .dock{display:flex;flex-direction:column;gap:var(--s2)}
 .dock .btn{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:44px;font-size:min(1rem,3.6vw)}
 .dock .dock-skip{box-shadow:none}
-.knight.is-picked .knight-disc{background:var(--card);color:var(--card-ink);border-color:var(--card);box-shadow:0 0 0 3px rgba(244,233,211,.25), 0 0 18px rgba(244,233,211,.35)}
+.knight.is-picked .knight-disc{background:var(--card);color:var(--card-ink);border-color:var(--card);box-shadow:0 0 0 3px rgba(244,233,211,.25)}
 .choice.is-picked,.tile-btn.is-picked{box-shadow:0 0 0 3px var(--focus, #E0AE52);transform:translateY(-2px)}
 @media (prefers-reduced-motion:reduce){.choice.is-picked,.tile-btn.is-picked{transform:none}}
 

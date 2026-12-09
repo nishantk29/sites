@@ -11,7 +11,7 @@
 .fx-p.chip{width:8px;height:12px;border-radius:2px}
 .fx-stamp{position:absolute;left:50%;top:38%;padding:.1em .45em;border:.14em double currentColor;border-radius:var(--f-r-inset);font:800 clamp(2rem,9vw,4rem)/1 var(--font-display);letter-spacing:.08em;text-transform:none;white-space:nowrap;opacity:0}
 .fx-stamp.is-red{color:#FFD6CF;background:rgba(168,49,43,.92)}
-.fx-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 40%,rgba(246,217,138,.42),rgba(228,185,78,.16) 40%,transparent 70%)}
+.fx-glow{position:absolute;inset:0;opacity:0;background:rgba(228,185,78,.22)}
 
 /* ---------------------------------------------------------------- shared in-page animation hooks */
 .fx-a{will-change:transform,opacity}
@@ -31,7 +31,7 @@
 .vt-face b{font:900 clamp(4rem,20vw,6.5rem)/1 var(--font-display);letter-spacing:-.04em;display:block}
 .vt-face small{font:800 var(--fs-md) var(--font-ui);letter-spacing:.02em;text-transform:none}
 .vtile.yes .vt-face{background:#2F6BD6} .vtile.no .vt-face{background:#B3131F}
-.vt-back{position:absolute;inset:0;border-radius:inherit;transform:rotateY(180deg);backface-visibility:hidden;background:repeating-linear-gradient(45deg,rgba(228,185,78,.16) 0 1px,transparent 1px 9px),#13213A;box-shadow:inset 0 0 0 3px #0A1322,inset 0 0 0 4px rgba(228,185,78,.6)}
+.vt-back{position:absolute;inset:0;border-radius:inherit;transform:rotateY(180deg);backface-visibility:hidden;background: #13213A;box-shadow:inset 0 0 0 3px #0A1322,inset 0 0 0 4px rgba(228,185,78,.6)}
 .vtile.fx-a{animation:vt-flip var(--t-reveal) var(--ease-out) both}
 @keyframes vt-flip{from{transform:rotateY(180deg)}to{transform:none}}
 
@@ -39,14 +39,14 @@
 .qcards{--w:56px;--gap:8px;perspective:900px}
 .qcards .flip{position:relative;--off:calc(((var(--n) - 1) / 2 - var(--i)) * (var(--w) + var(--gap)))}
 .qcards.fx-q .flip{animation:qc-pop 300ms var(--ease-out) calc(var(--i) * var(--step)) both}
-.qcards.fx-q .flip::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(45deg,rgba(228,185,78,.2) 0 1px,transparent 1px 7px),#13213A;box-shadow:inset 0 0 0 2px rgba(228,185,78,.7);animation:qc-back 2ms linear calc(var(--i) * var(--step) + 150ms) both}
+.qcards.fx-q .flip::after{content:"";position:absolute;inset:0;border-radius:inherit;background: #13213A;box-shadow:inset 0 0 0 2px rgba(228,185,78,.7);animation:qc-back 2ms linear calc(var(--i) * var(--step) + 150ms) both}
 .qcards.fx-q .flip .ico{animation:qc-ico 2ms linear calc(var(--i) * var(--step) + 150ms) both}
 @keyframes qc-pop{from{transform:translateY(8px) rotateY(180deg)}to{transform:none}}
 @keyframes qc-back{from{opacity:1}to{opacity:0}}
 @keyframes qc-ico{from{opacity:0}to{opacity:1}}
 
 /* the Lantern */
-.lantern-glow{position:absolute;inset:-20px;border-radius:var(--f-r-round);pointer-events:none;background:radial-gradient(circle,rgba(246,217,138,.9),rgba(228,185,78,.35) 45%,transparent 70%);animation:lg 400ms var(--ease-out) both;will-change:transform,opacity}
+.lantern-glow{position:absolute;inset:-20px;border-radius:var(--f-r-round);pointer-events:none;background:rgba(228,185,78,.5);animation:lg 400ms var(--ease-out) both;will-change:transform,opacity}
 .servant-lantern.is-glow .ico{animation:lg-icon 400ms var(--ease-out) both}
 @keyframes lg{0%{transform:scale(.3);opacity:0}25%{opacity:1}100%{transform:scale(1.9);opacity:0}}
 @keyframes lg-icon{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}

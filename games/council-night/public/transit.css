@@ -88,7 +88,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.025em}
 @media (max-width:1099px){.layout:not(.is-screen) .sticky-act{bottom:calc(var(--tabbar-h) + var(--s3) + env(safe-area-inset-bottom))}}
 .sticky-act .btn{width:100%;min-height:68px;background:var(--go);color:var(--on-go);font-size:1.4rem;box-shadow:none}
 /* a solid dock band with a hard top edge: content scrolls under it, never half-covered by the pill alone */
-.sticky-act::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;top:calc(-1 * var(--s4));bottom:calc(-1 * var(--s3));background:var(--room);border-top:3px solid var(--orange)}
+.sticky-act::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;top:calc(-1 * var(--s4));bottom:calc(-1 * var(--s3));background:var(--room);box-shadow:0 -3px 0 var(--orange)}
 .wrap.home .sticky-act::before{bottom:calc(-1 * (var(--s3) + env(safe-area-inset-bottom)))}
 .sticky-act .btn.disabled{background:var(--panel-2);color:var(--smoke);box-shadow:none}
 .wrap:has(.sticky-act){padding-bottom:calc(136px + env(safe-area-inset-bottom))}

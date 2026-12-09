@@ -153,7 +153,7 @@ a{text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:2px;text-
 .cardart .ico.big{filter:drop-shadow(0 4px 6px rgba(8,5,3,.7))}
 .rcard.a-good,.cardart.a-good{--c1:#2F6BD6;--c2:#17317E;--c3:#0B1A55;--ink:#fff}
 .rcard.a-evil,.cardart.a-evil{--c1:#B3131F;--c2:#6E0A12;--c3:#2A0408;--ink:#fff}
-.rcard-back{background:repeating-linear-gradient(45deg,rgba(255,210,90,.14) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgba(255,210,90,.14) 0 1px,transparent 1px 9px),#0E1F5C}
+.rcard-back{background:  #0E1F5C}
 .rcard-name{font-weight:900;letter-spacing:-.02em}
 .empty{justify-items:start;text-align:left;padding:var(--s5) 0}
 .empty .ico{color:var(--smoke)}

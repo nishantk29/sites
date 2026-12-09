@@ -71,7 +71,7 @@ function stamp(text, tone = 'red') {
   if (!enabled()) return;
   const s = Object.assign(document.createElement('div'), { className: `fx-stamp is-${tone}`, textContent: text });
   s.setAttribute('aria-hidden', 'true'); $layer().appendChild(s);
-  play(s, [{ transform: 'translate(-50%,-50%) rotate(-9deg) scale(2.6)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-9deg) scale(.9)', opacity: 1, offset: 0.2, easing: 'cubic-bezier(.3,1.6,.5,1)' },
+  play(s, [{ transform: 'translate(-50%,-50%) rotate(-9deg) scale(2.6)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-9deg) scale(.9)', opacity: 1, offset: 0.2, easing: 'cubic-bezier(.22,1,.36,1)' },
       { transform: 'translate(-50%,-50%) rotate(-9deg) scale(1)', opacity: 1, offset: 0.3 }, { transform: 'translate(-50%,-50%) rotate(-9deg) scale(1)', opacity: 1, offset: 0.8 }, { transform: 'translate(-50%,-50%) rotate(-9deg) scale(1.04)', opacity: 0 }],
   { duration: dur(400), easing: 'cubic-bezier(.22,1,.36,1)' }).then(() => s.remove());
 }

@@ -496,7 +496,7 @@ h3,h4,.guide-title,.balance-title,.group-title,.faq-q summary,.home-how h3,.role
 .path,.block,.whisper,.guide,.wrap.faq > .faq-group,.home-rules,.home-how{
   background:var(--panel);color:var(--candle);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
 .wrap.faq > .faq-group{margin-top:var(--s6)}
-.path + .path{border-top:3px solid var(--f-ink);margin-top:0;padding-top:0}
+.path + .path{border-top-color:transparent;margin-top:0;padding-top:0}
 .path-list{gap:var(--s4)}
 .path .path-title,.home-rules b{font-weight:800;font-size:var(--fs-lg);letter-spacing:-.02em}
 .path-go{display:none}
