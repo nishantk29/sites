@@ -10,11 +10,19 @@ import { loadStarter, pool, editorScreen } from './editor.js';
 import { gameScreen } from './game-ui.js';
 import { COLS } from './engine.js';
 import { deal } from './content.js';
+import { loadFresh, freshLine } from './fresh.js';
 
 const app = document.getElementById('app');
-const S = { screen: 'home', starter: { categories: [], finals: [] }, st: null, conn: null, localRoom: null, hostId: null, kind: null, error: '', net: 'online', joinCode: '', starterLoaded: false };
+const S = { screen: 'home', starter: { categories: [], finals: [] }, st: null, conn: null, localRoom: null, hostId: null, kind: null, error: '', net: 'online', joinCode: '', starterLoaded: false, fresh: [], freshState: 'idle' };
 // The starter clues hold answers, so only the Host's paths fetch them. A player's phone or the TV never does.
-const needStarter = async () => { if (!S.starterLoaded) { S.starter = await loadStarter(); S.starterLoaded = true; } };
+const needStarter = async () => { needFresh(); if (!S.starterLoaded) { S.starter = await loadStarter(); S.starterLoaded = true; } };
+// Fresh categories are a bonus: started in the background, never awaited, and the built-in set is what a game uses until they arrive.
+function needFresh() {
+  if (S.freshState !== 'idle') return;
+  S.freshState = 'loading';
+  let storage = null; try { storage = localStorage; } catch { /* blocked */ }
+  loadFresh({ storage }).then((r) => { S.fresh = r.categories; S.freshState = r.status; if (S.screen === 'lobby' || S.screen === 'editor') render(); });
+}
 
 const btn = (label, onclick, look = 'secondary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${look}`, onclick, ...extra }, label);
 const link = (label, href, look = 'secondary') => h('a', { class: `f-btn f-btn--${look}`, href }, label);
@@ -141,7 +149,7 @@ function lobby() {
   const L = st.lobby; const host = st.role === 'host'; const teams = L.settings.mode === 'teams';
   const api = S.kind === 'local' ? localApi() : roomApi();
   const seated = L.players.filter((p) => !p.host);
-  const poolNow = pool(S.starter);
+  const poolNow = pool(S.starter, S.fresh);
   const rounds = S.rounds ?? (L.settings.rounds === 1 ? 1 : 2);
   const code = L.code;
   const url = `${location.origin}/#join=${code}`;
@@ -169,6 +177,7 @@ function lobby() {
       teams ? h('div', { class: 'f-btn-row' }, [2, 3, 4].filter((n) => n <= MAX_TEAMS).map((n) => opt(`${n} teams`, L.settings.teams === n, () => api.send({ type: 'settings', teams: n })))) : null,
       h('div', { class: 'f-btn-row' }, opt('Two rounds', rounds === 2, () => { S.rounds = 2; localSettingRounds(2); }), opt('One round', rounds === 1, () => { S.rounds = 1; localSettingRounds(1); })),
       h('p', { class: 'muted' }, `${poolNow.categories.length} categories and ${poolNow.finals.length} final clues in your pool. Two rounds need ${COLS * 2} categories, one round ${COLS}.`),
+      h('p', { class: 'muted', role: 'status' }, freshLine(S.freshState)),
       btn('Board editor', () => { S.screen = 'editor'; render(); }));
     if (S.error) out.push(h('p', { class: 'error', role: 'alert' }, S.error));
     out.push(h('div', { class: 'spacer' }), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: () => startGame(api, poolNow, rounds) }, 'Start game'));
@@ -197,7 +206,7 @@ function waiting() {
 function build() {
   const sc = S.screen;
   if (sc === 'how') return how();
-  if (sc === 'editor') return editorScreen(S.starter, { back: () => { S.screen = S.kind && (S.localRoom || S.st) ? 'lobby' : 'home'; render(); }, redraw: render });
+  if (sc === 'editor') return editorScreen(S.starter, { back: () => { S.screen = S.kind && (S.localRoom || S.st) ? 'lobby' : 'home'; render(); }, redraw: render, fresh: S.fresh });
   if (sc === 'join') return joinScreen();
   if (sc === 'wait') return waiting();
   if (sc === 'lobby') return lobby();

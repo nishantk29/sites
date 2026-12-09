@@ -3,6 +3,7 @@
 // pure reducer in public/js/room.js; each socket gets only the view it may see.
 import { DurableObject } from 'cloudflare:workers';
 import { newRoom, reduce, broadcastPlan, socketsToDrop } from '../public/js/room.js';
+import { serveFresh } from './fresh.js';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I/O look-alikes
 const ROOM_TTL_MS = 12 * 60 * 60 * 1000;
@@ -13,8 +14,18 @@ const randKey = () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) =>
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // Fresh trivia from a live source, cached in the Cache API. Always answers 200 (an empty list means "use the built-in set").
+    if (url.pathname === '/api/fresh' && request.method === 'GET') {
+      const key = new Request('https://fresh.invalid/clue-board/pool');
+      const store = {
+        get: async () => { const hit = await caches.default.match(key); return hit ? hit.json() : null; },
+        put: (obj) => caches.default.put(key, new Response(JSON.stringify(obj), { headers: { 'cache-control': 'max-age=86400' } })),
+      };
+      try { return json(await serveFresh({ store, waitUntil: (p) => ctx.waitUntil(p) })); } catch { return json({ categories: [], source: 'none' }); }
+    }
 
     if (url.pathname === '/api/create' && request.method === 'POST') {
       for (let i = 0; i < 5; i++) {

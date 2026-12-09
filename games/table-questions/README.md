@@ -29,3 +29,7 @@ The tests use Node's built-in runner and need no network. `test/engine.test.js` 
 ## Offline cache
 
 After any change under `public/`, bump `VERSION` in `public/sw.js` (`table-questions-vN`) and keep `FILES` in step with the files served.
+
+## Live questions
+
+Checked 2026-12-09 and not added. The only no-key sources of conversation prompts found (truth-or-dare bots, advice APIs) have no family-safe guarantee, no stated rate limit or uptime, and do not map onto the crowd and level decks that saved favorites point into by position. The bundled bank stays the only source.

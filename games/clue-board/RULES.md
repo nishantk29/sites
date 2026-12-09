@@ -44,3 +44,7 @@ The Host runs the game and does not play. The Host can **undo** the last move, *
 - The **Host's console** sees the answer to the clue on screen only, and only after tapping **Peek at answer** (hidden by default so a TV never shows it by accident).
 - **Player phones** and the optional **TV screen** never receive an answer until it is revealed. They never receive the question of a wager clue before the wager, or another player's final wager before it is judged.
 - The starter clue file is public (only a Host's device fetches it). The server keeps the whole board of a running room. Its payloads are tested for leaks.
+
+## Fresh questions
+
+The Host's pool may include extra `Fresh:` categories loaded from a live source (see README). They play exactly like starter categories (5 clues, easiest first) and can be switched off in the board editor. They are optional: with no connection, or if the source is slow or down, the game uses the built-in set and plays the same. They hold answers, so only the Host's device and the server see them before a clue is revealed.
