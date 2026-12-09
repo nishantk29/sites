@@ -17,7 +17,7 @@ The code in `public/js/engine.js` follows this file, and `test/engine.test.js` c
 4. The buzzer answers out loud. The **Host judges**: right or wrong. There are no typed answers.
 5. **Right**: the clue value is added, the answer is shown to everyone, and that player (or team) takes control.
 6. **Wrong**: the clue value is taken away (scores may go negative), that player is locked out of this clue, and the **buzzers reopen** for everyone else. If every player has missed, the answer is shown and control stays where it was.
-7. The Host may also **reveal the answer** when nobody buzzes. Nobody scores.
+7. When nobody buzzes, the Host may tap **Reveal answer**. Nobody scores.
 
 ## A wager clue
 
@@ -47,4 +47,4 @@ The Host runs the game and does not play. The Host can **undo** the last move, *
 
 ## Fresh questions
 
-The Host's pool may include extra `Fresh:` categories loaded from a live source (see README). They play exactly like starter categories (5 clues, easiest first) and can be switched off in the board editor. They are optional: with no connection, or if the source is slow or down, the game uses the built-in set and plays the same. They hold answers, so only the Host's device and the server see them before a clue is revealed.
+The Host's pool may include extra `Fresh:` categories loaded from a live source (see README). They play exactly like starter categories (5 clues, easiest first) and can be switched off on the **Edit clues** screen. They are optional: with no connection, or if the source is slow or down, the game uses the built-in set and plays the same. They hold answers, so only the Host's device and the server see them before a clue is revealed.

@@ -29,8 +29,8 @@ const wagerForm = (id, range, note, onLock) => {
   const input = field(id, { type: 'number', inputmode: 'numeric', min: range.min, max: range.max, step: 5, value: range.min, 'aria-label': 'Wager' });
   return h('form', { class: 'wager', onsubmit: (e) => { e.preventDefault(); const n = Number(input.value); delete drafts[id]; onLock(n); } },
     h('label', { for: id }, note), input,
-    h('div', { class: 'f-btn-row' }, btn('Smallest', () => { input.value = range.min; drafts[id] = String(range.min); }),
-      btn('Biggest', () => { input.value = range.max; drafts[id] = String(range.max); }),
+    h('div', { class: 'f-btn-row' }, btn(`Set to ${money(range.min)}`, () => { input.value = range.min; drafts[id] = String(range.min); }),
+      btn(`Set to ${money(range.max)}`, () => { input.value = range.max; drafts[id] = String(range.max); }),
       h('button', { type: 'submit', class: 'f-btn f-btn--primary' }, 'Lock in wager')));
 };
 
@@ -38,7 +38,7 @@ function answerBox(cur) {
   if (cur.revealed) return h('div', { class: 'answer shown' }, h('span', { class: 'label' }, 'Answer'), h('p', {}, cur.a));
   if (cur.a == null) return null;
   return h('div', { class: `answer${peek ? ' shown' : ''}` }, h('span', { class: 'label' }, 'Answer (Host only)'),
-    h('p', {}, peek ? cur.a : 'Hidden until you peek.'));
+    h('p', {}, peek ? cur.a : ['Hidden. Tap ', h('strong', {}, 'Peek at answer'), ' to see it.']));
 }
 
 const clueCard = (cur, extra) => h('article', { class: 'clue' },
@@ -52,26 +52,26 @@ function hostTools(g, api) {
       g.canUndo ? btn('Undo last move', () => api.send({ type: 'undo' })) : null,
       h('form', { class: 'adjust', onsubmit: (e) => { e.preventDefault(); const d = Number(amt.value); if (d) { delete drafts['adj-amt']; api.send({ type: 'adjust', unit: sel.value, delta: d }); } } },
         sel, amt, h('button', { type: 'submit', class: 'f-btn f-btn--secondary' }, 'Fix score')),
-      g.phase === 'over' ? null : btn('End game', () => { if (confirm('End the game now and show the final scores?')) api.send({ type: 'end' }); }, 'danger')));
+      g.phase === 'over' ? null : btn('End game', () => { if (confirm('End this game now? Everyone goes straight to the final scores.')) api.send({ type: 'end' }); }, 'danger')));
 }
 
 function buzzControls(g, st, api) {
   const cur = g.cur; const host = st.role === 'host'; const me = st.me?.unit;
-  const status = cur.buzzed ? `${nameOf(g, cur.buzzed)} buzzed in` : cur.open ? 'Buzzers are open' : 'Buzzers are closed while the Host reads';
+  const status = cur.buzzed ? `${nameOf(g, cur.buzzed)} buzzed in first` : cur.open ? 'Buzzers are open' : 'Buzzers open after the Host reads the clue';
   const out = [h('p', { class: 'status', role: 'status' }, status)];
-  if (cur.locked.length) out.push(h('p', { class: 'muted' }, `Missed: ${cur.locked.map((u) => nameOf(g, u)).join(', ')}`));
+  if (cur.locked.length) out.push(h('p', { class: 'muted' }, `Got it wrong: ${cur.locked.map((u) => nameOf(g, u)).join(', ')}`));
   if (st.role === 'player' || st.role === 'screen') {
     if (st.role === 'player') {
       const mine = me && !cur.locked.includes(me) && cur.open;
       out.push(h('button', { type: 'button', class: 'f-btn f-btn--primary buzz', disabled: !mine, onclick: () => { navigator.vibrate?.(30); api.send({ type: 'buzz' }); } },
-        cur.locked.includes(me) ? 'You missed this one' : cur.buzzed === me ? 'You are in' : cur.open ? 'Buzz in' : 'Wait to buzz'));
+        cur.locked.includes(me) ? 'You missed this one' : cur.buzzed === me ? 'Answer out loud' : cur.open ? 'Buzz in' : 'Wait for the Host'));
     }
     return out;
   }
   // the Host's controls
   if (!cur.open && !cur.buzzed) out.push(btn('Open buzzers', () => api.send({ type: 'open' }), 'primary'));
   if (cur.buzzed) out.push(h('div', { class: 'f-btn-row' }, btn('Right', () => api.send({ type: 'judge', correct: true }), 'primary'), btn('Wrong', () => api.send({ type: 'judge', correct: false }), 'danger')));
-  if (api.local && cur.open) out.push(h('div', { class: 'buzzers' }, g.units.filter((u) => !cur.locked.includes(u.id)).map((u) => btn(`${u.name} buzzed`, () => api.buzzAs(u.id)))));
+  if (api.local && cur.open) out.push(h('p', { class: 'muted' }, 'Tap the name of whoever called out first.'), h('div', { class: 'buzzers' }, g.units.filter((u) => !cur.locked.includes(u.id)).map((u) => btn(`${u.name} buzzed`, () => api.buzzAs(u.id)))));
   if (!cur.buzzed) out.push(btn('Reveal answer', () => api.send({ type: 'reveal' })));
   return out;
 }
@@ -99,11 +99,13 @@ function answerPeek() {
 
 function revealScreen(g, st, api) {
   const cur = g.cur; const host = st.role === 'host';
-  const lines = cur.history.map((x) => `${nameOf(g, x.unit)} ${x.correct ? 'was right' : 'was wrong'}: ${x.delta > 0 ? '+' : ''}${money(x.delta)}`);
+  const lines = cur.history.map((x) => `${nameOf(g, x.unit)} ${x.correct ? 'was right and wins' : 'was wrong and loses'} ${money(Math.abs(x.delta))}`);
   const last = g.board.every((c) => c.cells.every((x) => x.used));
+  // What NEXT leads to: the board, round 2, the final (only players above $0 play it), or straight to the scores.
+  const next = !last ? 'Back to board' : g.round + 1 < g.rounds ? 'Next: Round 2' : g.units.some((u) => u.score > 0) ? 'Next: Final clue' : 'Next: Final scores';
   return h('div', { class: 'stack' }, clueCard(cur, null), answerBox({ ...cur, revealed: true }),
-    h('p', { class: 'status', role: 'status' }, lines.length ? lines.join('. ') : 'Nobody got it.'),
-    host ? btn(last ? 'Continue' : 'Back to board', () => api.send({ type: 'next' }), 'primary') : h('p', { class: 'muted' }, 'Waiting for the Host.'));
+    h('p', { class: 'status', role: 'status' }, lines.length ? `${lines.join('. ')}.` : 'Nobody got it.'),
+    host ? btn(next, () => api.send({ type: 'next' }), 'primary') : h('p', { class: 'muted' }, 'Waiting for the Host.'));
 }
 
 function finalScreen(g, st, api) {
@@ -112,31 +114,31 @@ function finalScreen(g, st, api) {
     const mine = me && f.eligible.includes(me);
     const firstWaiting = f.waiting[0];
     const body = [h('p', { class: 'clue-meta' }, 'Final clue'), h('p', { class: 'clue-text' }, f.category),
-      h('p', { class: 'status', role: 'status' }, f.waiting.length ? `Waiting for ${f.waiting.map((u) => nameOf(g, u)).join(', ')}` : 'All wagers are in')];
+      h('p', { class: 'status', role: 'status' }, f.waiting.length ? `Waiting for a wager from ${f.waiting.map((u) => nameOf(g, u)).join(', ')}` : 'All wagers are in')];
     if (api.local && firstWaiting) {
       const u = g.units.find((x) => x.id === firstWaiting);
-      body.push(h('p', { class: 'muted' }, `Pass the phone to ${u.name}. Nobody else looks.`),
-        wagerForm(`fw-${u.id}`, { min: 0, max: u.score }, `${u.name}, secret wager up to ${money(u.score)}`, (n) => api.send({ type: 'final_wager', unit: u.id, wager: n })));
+      body.push(h('p', { class: 'muted' }, `Pass the phone to ${u.name}. Everyone else, look away.`),
+        wagerForm(`fw-${u.id}`, { min: 0, max: u.score }, `${u.name}, your secret wager, from $0 to ${money(u.score)}`, (n) => api.send({ type: 'final_wager', unit: u.id, wager: n })));
     } else if (st.role === 'player') {
-      if (!mine) body.push(h('p', { class: 'muted' }, 'You sat this one out: only players with a positive score wager.'));
-      else if (f.mine !== null) body.push(h('p', { class: 'muted' }, 'Your wager is locked in. Nobody can see it until it is judged.'));
-      else body.push(wagerForm('fw', { min: 0, max: f.max }, `Secret wager up to ${money(f.max)}`, (n) => api.send({ type: 'final_wager', wager: n })));
+      if (!mine) body.push(h('p', { class: 'muted' }, 'You’re sitting out the final. Only players with more than $0 play it.'));
+      else if (f.mine !== null) body.push(h('p', { class: 'muted' }, 'Your wager is locked in. Nobody sees it until the Host judges your answer.'));
+      else body.push(wagerForm('fw', { min: 0, max: f.max }, `Your secret wager, from $0 to ${money(f.max)}`, (n) => api.send({ type: 'final_wager', wager: n })));
     }
-    if (host && !api.local && f.waiting.length) body.push(btn('Start without them', () => api.send({ type: 'final_force' })));
+    if (host && !api.local && f.waiting.length) body.push(h('p', { class: 'muted' }, 'If you start without them, anyone still waiting wagers $0.'), btn('Start without them', () => api.send({ type: 'final_force' })));
     return h('article', { class: 'clue stack' }, body);
   }
   if (g.phase === 'final-clue') {
     const cur = { a: f.a, revealed: false };
     return h('div', { class: 'stack' }, h('article', { class: 'clue' }, h('p', { class: 'clue-meta' }, `Final clue: ${f.category}`), h('p', { class: 'clue-text' }, f.q),
       h('p', { class: 'status', role: 'status' }, 'Write your answer on paper. Show it when the Host asks.')),
-      host ? [answerPeek(), answerBox(cur), btn('Time is up: judge answers', () => api.send({ type: 'final_judging' }), 'primary')] : null);
+      host ? [answerPeek(), answerBox(cur), btn('Judge answers', () => api.send({ type: 'final_judging' }), 'primary')] : null);
   }
   // final-judge
   const who = f.next ? nameOf(g, f.next) : null;
   return h('div', { class: 'stack' }, h('article', { class: 'clue' }, h('p', { class: 'clue-meta' }, `Final clue: ${f.category}`), h('p', { class: 'clue-text' }, f.q)),
     answerBox({ a: f.a, revealed: true }),
     f.results.length ? h('ul', { class: 'results' }, f.results.map((r) => h('li', {}, `${nameOf(g, r.unit)} wagered ${money(r.wager)} and was ${r.correct ? 'right' : 'wrong'}`))) : null,
-    who ? h('p', { class: 'status', role: 'status' }, `${who} wagered ${money(f.nextWager)}`) : null,
+    who ? h('p', { class: 'status', role: 'status' }, `${who} wagered ${money(f.nextWager)}.${host ? ' Is their answer right?' : ''}`) : null,
     host && who ? h('div', { class: 'f-btn-row' }, btn('Right', () => api.send({ type: 'final_judge', correct: true }), 'primary'), btn('Wrong', () => api.send({ type: 'final_judge', correct: false }), 'danger'))
       : h('p', { class: 'muted' }, 'The Host is judging.'));
 }
@@ -146,8 +148,8 @@ function overScreen(g, st, api) {
   const win = ranked.filter((u) => g.winners.includes(u.id)).map((u) => u.name).join(' and ');
   return h('div', { class: 'stack' }, h('article', { class: 'clue' }, h('p', { class: 'clue-meta' }, 'Game over'), h('p', { class: 'clue-text' }, `${win} ${g.winners.length > 1 ? 'tie' : 'wins'}`)),
     h('ol', { class: 'ranks' }, ranked.map((u) => h('li', {}, h('span', {}, u.name), h('strong', {}, money(u.score))))),
-    st.role === 'host' ? btn(api.local ? 'New game' : 'Play again', () => api.send({ type: 'again' }), 'primary') : h('p', { class: 'muted' }, 'Waiting for the Host.'),
-    api.home ? btn('Back to start', api.home) : null);
+    st.role === 'host' ? btn('Play again', () => api.send({ type: 'again' }), 'primary') : h('p', { class: 'muted' }, 'Waiting for the Host.'),
+    api.home ? btn('Clue Board home', api.home) : null);
 }
 
 export function gameScreen(st, api) {
@@ -158,7 +160,7 @@ export function gameScreen(st, api) {
   let body;
   if (g.phase === 'board') {
     const who = nameOf(g, g.control);
-    body = h('div', { class: 'stack' }, h('p', { class: 'status', role: 'status' }, canPick && !host ? 'You are in control. Pick a clue.' : `${who} picks a clue`),
+    body = h('div', { class: 'stack' }, h('p', { class: 'status', role: 'status' }, canPick && !host ? 'You’re in control. Pick a clue.' : host ? `${who} picks a clue. ${api.local ? 'Tap the one they choose.' : 'You can tap it for them.'}` : `${who} picks a clue`),
       board(g, canPick, api));
   } else if (g.phase === 'dd-wager' || g.phase === 'clue') body = clueScreen(g, st, api);
   else if (g.phase === 'reveal') body = revealScreen(g, st, api);
