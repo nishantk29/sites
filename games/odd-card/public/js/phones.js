@@ -301,10 +301,10 @@ export function html() {
 
 export function menuSheet() {
   const v = P?.view, host = v && isHost(v) && v.phase !== 'ended';
-  const conf = P.confirmEnd ? `<div class="confirm"><p>End the game for everyone? Scores will be lost.</p><div class="row2"><button class="mbtn danger" data-pa="endYes">End game</button><button class="mbtn" data-pa="endNo">Keep playing</button></div></div>` : '';
+  const conf = P.confirmRestart ? `<div class="confirm"><p>Restart the game for everyone? You all go back to the lobby with the same players and settings. Scores will be lost.</p><div class="row2"><button class="mbtn danger" data-pa="restartYes">Restart game</button><button class="mbtn" data-pa="restartNo">Keep playing</button></div></div>` : P.confirmEnd ? `<div class="confirm"><p>End the game for everyone? Scores will be lost.</p><div class="row2"><button class="mbtn danger" data-pa="endYes">End game</button><button class="mbtn" data-pa="endNo">Keep playing</button></div></div>` : '';
   return `<h2>Menu</h2><div class="menu"><button class="mbtn" data-act="faq">Rules &amp; FAQ</button><button class="mbtn" data-act="settings">Settings</button>
     ${allGamesMenuItem()}
-    ${host ? '<button class="mbtn danger" data-pa="endAsk">End game</button>' : ''}<button class="mbtn" data-pa="leave">Leave game</button></div>${conf}
+    ${host ? '<button class="mbtn" data-pa="restartAsk">Restart game</button><button class="mbtn danger" data-pa="endAsk">End game</button>' : ''}<button class="mbtn" data-pa="leave">Leave game</button></div>${conf}
     <button class="mbtn" style="margin-top:14px;justify-content:center" data-act="close">Close</button>`;
 }
 
@@ -371,6 +371,9 @@ const A = {
   gridguess: el => send({ type: 'guess', word: el.dataset.word }),
   judge: el => send({ type: 'judge', right: el.dataset.right === '1' }),
   again: () => send({ type: 'again' }),
+  restartAsk: () => { P.confirmRestart = true; deps.render(); },
+  restartNo: () => { P.confirmRestart = false; deps.render(); },
+  restartYes: () => { P.confirmRestart = false; send({ type: 'restart' }); deps.closeSheet(); },
   endAsk: () => { P.confirmEnd = true; deps.render(); },
   endNo: () => { P.confirmEnd = false; deps.render(); },
   endYes: () => { P.confirmEnd = false; send({ type: 'end' }); deps.closeSheet(); },
@@ -396,7 +399,7 @@ document.addEventListener('keydown', e => {
 });
 // A screen update that arrived while a card was held waits for the finger to lift.
 ['pointerup', 'pointercancel', 'keyup'].forEach(t => addEventListener(t, () => { if (P?.deferred) { P.deferred = false; setTimeout(deps.render, 0); } }));
-export const resetMenu = () => { if (P) P.confirmEnd = false; };
+export const resetMenu = () => { if (P) { P.confirmEnd = false; P.confirmRestart = false; } };
 export function markRevealed(key) {
   if (!P) return;
   if (key === 'local') { P.revealedLocal = true; document.querySelectorAll('.dock [data-pa="localReady"]').forEach(b => { b.disabled = false; }); return; }
