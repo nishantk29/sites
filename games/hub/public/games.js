@@ -34,8 +34,8 @@ window.GAMES = [
     href: "https://gildedchamber.hatethespurs.com",
     players: "5 to 10 players", min: 5, max: 10,
     situations: ["big-group", "living-room"], styles: ["secret-roles"],
-    tag: "The Syndicate hides its Boss.",
-    about: "The Loyalists and the Syndicate fight over the Chamber. Elect a government, pass Reforms and Decrees, and use the powers each Decree unlocks. The Syndicate hides its Boss until the end.",
+    tag: "Pass policies and find the hidden Boss.",
+    about: "Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss. Vote in governments, pass Reforms or Decrees, and use the powers some Decrees give. The Loyalists win with five Reforms or by executing the Boss.",
     alt: ["Secret Hitler", "Gilded"],
     color: "#F07A22", ink: "#2A0606",
     mark: '<path d="M24 4L44 16H4Z"/><rect x="8" y="19" width="6" height="19"/><rect x="21" y="19" width="6" height="19"/><rect x="34" y="19" width="6" height="19"/><rect x="4" y="40" width="40" height="4"/>'

@@ -68,7 +68,7 @@ Each entry in `public/games.js` has a `kind`. `"game"` puts the box on the games
 
 ## Gilded Chamber
 
-The Gilded Chamber has no special look any more: it is a box like every game, in its own colours (`#F07A22` fill, `#2A0606` text) and its own copy. Its colours and copy are tested against `origin/main`.
+The Gilded Chamber has no special look any more: it is a box like every game, in its own colours (`#F07A22` fill, `#2A0606` text) and its own copy. Its colours and copy are pinned word for word in `test/shelf.test.js`.
 
 ## Footer
 
