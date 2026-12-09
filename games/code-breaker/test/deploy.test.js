@@ -42,7 +42,7 @@ const FILES = {
   '/index.html': { t: 'text/html; charset=utf-8', b: Buffer.from('<h1>home</h1>').toString('base64'), e: '"abc"' },
   '/404.html': { t: 'text/html; charset=utf-8', b: Buffer.from('<h1>shadows</h1>').toString('base64'), e: '"nf"' },
   '/sw.js': { t: 'application/javascript; charset=utf-8', b: Buffer.from('//').toString('base64'), e: '"sw"' },
-  '/fonts/rubik-var.woff2': { t: 'font/woff2', b: Buffer.from('x').toString('base64'), e: '"f"' },
+  '/fonts/geist-var.woff2': { t: 'font/woff2', b: Buffer.from('x').toString('base64'), e: '"f"' },
 };
 const req = (p, h = {}) => new Request('https://x.test' + p, { headers: h });
 
@@ -57,7 +57,7 @@ test('embedded assets: home, caching, 304s and the 404 page', async () => {
   assert.equal(await gone.text(), '<h1>shadows</h1>');
   assert.match(gone.headers.get('content-type'), /text\/html/);
   assert.equal(cacheControl('/sw.js'), 'no-cache');
-  assert.match(cacheControl('/fonts/rubik-var.woff2'), /immutable/);
+  assert.match(cacheControl('/fonts/geist-var.woff2'), /immutable/);
   assert.ok(etagMatches('W/"abc"', '"abc"') && !etagMatches('"x"', '"abc"'));
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) assert.equal(home.headers.get(k), v);
 });

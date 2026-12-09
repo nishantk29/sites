@@ -19,26 +19,10 @@ const storage = (() => {
   }
 })();
 
-// ---- motion: every duration is authored at 1x and multiplied by --dur-scale (2) ----
-const dur = (ms) => (root.dataset.fx === 'off' ? 0 : ms * (parseFloat(getComputedStyle(root).getPropertyValue('--dur-scale')) || 2));
+// ---- motion: durations are as authored; data-fx="off" (set before first paint under reduced motion) makes them 0 ----
+const dur = (ms) => (root.dataset.fx === 'off' ? 0 : ms);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-
-// ---- theme ----
-const themeBtn = document.getElementById('theme-toggle');
-function applyTheme(t) {
-  root.setAttribute('data-theme', t);
-  themeBtn.setAttribute('aria-pressed', String(t === 'light'));
-  themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', t === 'light' ? '#F3EADA' : '#0B0B0D');
-}
-applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-themeBtn.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  applyTheme(next);
-  try { storage.setItem('cb:theme', next); } catch { /* ignore */ }
-});
 
 // ---- state ----
 const state = {
@@ -110,8 +94,8 @@ function renderHome() {
   const sc = saved && config(saved.difficulty);
   const heroPegs = [0, 1, 2, 3].map((id, i) => `<span class="hero-peg" style="--i:${i}">${pegSvg(id, { size: 52 })}</span>`).join('');
   main.innerHTML = `<section class="home" aria-labelledby="home-title">
-    <div class="hero">${dial()}
-      <div class="hero-pegs" aria-hidden="true">${heroPegs}</div>
+    <div class="hero"><div class="hero-top">${dial()}
+      <div class="hero-pegs" aria-hidden="true">${heroPegs}</div></div>
       <h1 id="home-title" class="hero-title">Code Breaker</h1>
       <p class="lede">Crack the vault code from the clues. Pick a rank, start a case. Every case is a fresh code.</p></div>
     <fieldset class="levels"><legend>Choose your rank</legend>${DIFFICULTY_ORDER.map(levelCard).join('')}</fieldset>
@@ -152,7 +136,7 @@ function trayHtml() {
   const palette = symbolsFor(g.difficulty).map((s) => {
     const blocked = !c.duplicates && used.has(s.id);
     return `<button type="button" class="peg-btn${out.has(s.id) ? ' is-out' : ''}" data-act="peg" data-sym="${s.id}"${blocked ? ' aria-disabled="true"' : ''}
-      aria-label="${s.name}, letter ${s.letter}, ${s.shape}${out.has(s.id) ? ', ruled out' : ''}${blocked ? ', already in this row' : ''}" title="${s.name} (${s.letter}) · key ${s.id + 1}">${pegSvg(s.id, { size: 44 })}<span class="peg-key" aria-hidden="true">${s.id + 1}</span></button>`;
+      aria-label="${s.name}, letter ${s.letter}, ${s.shape}${out.has(s.id) ? ', ruled out' : ''}${blocked ? ', already in this row' : ''}" title="${s.name} (${s.letter}), key ${s.id + 1}">${pegSvg(s.id, { size: 44 })}<span class="peg-key" aria-hidden="true">${s.id + 1}</span></button>`;
   }).join('');
   const empty = state.draft.filter((s) => s === null).length;
   const msg = empty ? `Fill ${plural(empty, 'more slot')}.` : 'Ready. Submit your guess.';
@@ -185,12 +169,12 @@ export function logHtml(game, { newestFirst = false } = {}) {
 function renderPlay() {
   const g = state.game, c = config(g.difficulty);
   main.innerHTML = `<section class="play" aria-labelledby="case-title">
-    <div class="case-head"><p class="eyebrow">${c.label} · ${c.name}</p><h1 id="case-title" class="case-title">${esc(g.dossier.codename)}</h1>
+    <div class="case-head"><p class="eyebrow">${c.label}: ${c.name}</p><h1 id="case-title" class="case-title">${esc(g.dossier.codename)}</h1>
       <p class="vault">${esc(g.dossier.vault)}. <span>${esc(g.dossier.brief)}</span></p>
       <p class="case-stats"><span>Guess <b id="stat-guess">${Math.min(g.guesses.length + 1, c.guesses)}</b> of ${c.guesses}</span><span>Hints used <b id="stat-hints">${g.hints.length}</b> of ${MAX_HINTS}</span></p></div>
     <ol class="board" id="board" aria-label="Your guesses">${boardHtml()}</ol>
     <div id="casefile-wrap">${logHtml(g, { newestFirst: true })}</div>
-    ${g.status === 'playing' ? `<div class="tray" id="tray">${trayHtml()}</div>` : '<p class="tray-msg tray-end" role="status">Checking the lock…</p>'}
+    ${g.status === 'playing' ? `<div class="tray" id="tray">${trayHtml()}</div>` : '<p class="tray-msg tray-end" role="status">Checking the lock.</p>'}
   </section>`;
 }
 
@@ -198,10 +182,10 @@ function renderResult() {
   const g = state.game, c = config(g.difficulty), won = g.status === 'won';
   const reveal = g.secret.map((s, i) => `<span class="reveal-peg" style="--i:${i}">${pegSvg(s, { size: 56 })}</span>`).join('');
   main.innerHTML = `<section class="result result--${g.status}" aria-labelledby="result-title">
-    ${dial(won ? 'happy' : 'oops')}
-    <p class="eyebrow">${c.label} · ${c.name}</p>
+    <div class="result-hero">${dial(won ? 'happy' : 'oops')}
+    <p class="eyebrow">${c.label}: ${c.name}</p>
     <h1 id="result-title" class="result-title">${won ? 'Case closed' : 'The vault held'}</h1>
-    <p class="lede">${won ? `You cracked it in ${g.guesses.length} of ${c.guesses} guesses.` : `Out of guesses. Here is the code.`} ${g.hints.length ? `${plural(g.hints.length, 'hint')} used.` : 'No hints used.'}</p>
+    <p class="lede">${won ? `You cracked it in ${g.guesses.length} of ${c.guesses} guesses.` : `Out of guesses. Here is the code.`} ${g.hints.length ? `${plural(g.hints.length, 'hint')} used.` : 'No hints used.'}</p></div>
     <div class="reveal" role="img" aria-label="The code: ${g.secret.map((s) => SYMBOLS[s].name).join(', ')}">${reveal}</div>
     <div class="dossier"><p class="dossier-name">${esc(g.dossier.codename)}</p><p class="vault">${esc(g.dossier.vault)}. ${esc(g.dossier.brief)}</p></div>
     <div class="result-actions"><button class="f-btn f-btn--primary cb-wide" type="button" data-act="again">New ${c.name} case</button>
@@ -297,7 +281,7 @@ function submit() {
   render({ focus: false });
   if (over) {
     const game = state.game;
-    state.timer = setTimeout(() => { if (state.view === 'play' && state.game === game) { state.view = 'result'; render(); } }, dur(900) + 200);
+    state.timer = setTimeout(() => { if (state.view === 'play' && state.game === game) { state.view = 'result'; render(); } }, dur(700) + 100);
   }
   state.freshRow = false;
 }

@@ -12,7 +12,7 @@ test('manifest is installable', () => {
   assert.equal(m.name, 'Code Breaker');
   assert.equal(m.display, 'standalone');
   assert.equal(m.start_url, '/');
-  assert.equal(m.theme_color, '#0B0B0D');
+  assert.equal(m.theme_color, '#F4EFE6'); // paper; the page's own theme-color meta follows the system
   const sizes = m.icons.map((i) => `${i.sizes}:${i.purpose}`);
   for (const want of ['192x192:any', '512x512:any', '512x512:maskable']) assert.ok(sizes.includes(want), want);
   for (const i of m.icons) assert.ok(fs.existsSync(`${ROOT}/public${i.src}`), i.src);

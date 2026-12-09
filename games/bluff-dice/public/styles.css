@@ -1,108 +1,126 @@
-@font-face{
-  font-family:Cinzel;
-  src:url("/fonts/cinzel-800-core.woff2") format("woff2");
-  font-weight:800;
-  font-style:normal;
-  font-display:swap;
-}
-@font-face{
-  font-family:Rubik;
-  src:url("/fonts/rubik-var.woff2") format("woff2");
-  font-weight:300 900;
-  font-style:normal;
-  font-display:swap;
-}
-
+/* family.css is linked first and brings the Geist face and the three button looks. These are Bluff Dice's own values:
+   the hub's warm paper and ink with the game's gold as its one accent. --f-line is ink (the family default is white on black).
+   The page follows the system colour scheme; there is no switch. Every pair here is checked at 4.5:1 or better in test/design.test.js. */
 :root{
   --f-accent:#E0AE52;
   --f-on-accent:#1B1410;
-  --f-display-font:"Cinzel",serif;
-  --f-bg:#F4EFE4;
-  --f-ink:#1B1410;
-  --f-line:rgba(27,20,16,.28);
-  --muted:#5C5146;
+  --f-display-font:"Geist",system-ui,sans-serif;
+  --f-bg:#F4EFE6;
+  --f-ink:#1B1A17;
+  --f-line:#1B1A17;
+  --muted:#4D4A42;
+  --paper-2:#EAE4D7;
+  --wash:rgba(27,26,23,.08);
+  --f-danger:#B3261E;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --f-accent:#E0AE52;
-    --f-on-accent:#1B1410;
-    --f-bg:#0B0B0D;
-    --f-ink:#F1E6D2;
-    --f-line:rgba(255,255,255,.36);
-    --muted:#C8B8A4;
+    --f-bg:#171613;
+    --f-ink:#F1EBDF;
+    --f-line:#F1EBDF;
+    --muted:#B9B2A4;
+    --paper-2:#24221D;
+    --wash:rgba(241,235,223,.1);
+    --f-danger:#F26B66;
     color-scheme:dark;
   }
 }
 
-html{background:var(--f-bg);font-synthesis:none}
-body{margin:0;background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none}
+*{box-sizing:border-box}
+html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
 button,input,select,textarea,summary{font-family:inherit}
-.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) var(--f-s4) 0;box-sizing:border-box}
-.kicker{margin:var(--f-s4) 0 0;font-size:var(--f-fs-sm);color:var(--muted)}
-.wordmark,.screen-title,.say,h1,h2{font-family:var(--f-display-font);font-weight:800;letter-spacing:0;line-height:1.12;overflow-wrap:anywhere}
-.wordmark{font-size:var(--f-fs-2xl);margin:var(--f-s2) 0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+
+/* buttons: the family's three looks with the hub's 3px ink outline and 4px corner */
+.f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
+.f-btn--primary{border-color:var(--f-ink)}
+.f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
+.f-btn--secondary:hover{background:var(--wash)}
+.f-btn--danger{border-color:var(--f-danger);color:var(--f-danger)}
+.f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+.f-btn[disabled],.f-btn[aria-disabled="true"]{border:3px solid var(--f-ink);color:var(--f-ink)}
+/* a pressed choice takes the primary look, so a selected face reads without a fourth button style */
+.f-btn[aria-pressed="true"].face{background:var(--f-accent);border-color:var(--f-ink);color:var(--f-on-accent)}
+
+.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) var(--f-s4) 0}
+.kicker{margin:0;font-size:var(--f-fs-sm);font-weight:700}
+.wordmark,.screen-title,.say,h1,h2{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.035em;line-height:1;overflow-wrap:anywhere;margin:0}
+.wordmark{font-size:clamp(2.5rem,1.6rem + 6vw,4.5rem);margin:var(--f-s2) 0 var(--f-s3)}
 .screen-title{font-size:var(--f-fs-xl);margin:0 0 var(--f-s3)}
 .lede,.note,.bid-now,.why{font-size:var(--f-fs-md);line-height:1.4}
 .lede{margin:0 0 var(--f-s4)}
 .note,.bid-now{color:var(--muted);margin:var(--f-s2) 0 var(--f-s4)}
-.say{font-size:var(--f-fs-xl);margin:var(--f-s4) 0 var(--f-s2)}
-.rules,.review{margin:0 0 var(--f-s5);padding-left:1.2rem;display:grid;gap:var(--f-s3);font-size:var(--f-fs-md)}
-.progress{margin:0 0 var(--f-s4);color:var(--muted)}
+.say{font-size:var(--f-fs-xl);margin:0}
+.rules,.review{margin:0 0 var(--f-s5);padding-left:1.2rem;display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.4}
+.progress{margin:0 0 var(--f-s4);color:var(--muted);font-weight:600}
 .why{min-height:1.4em;margin:0}
 .why:empty{display:none}
 
+/* the one accent surface per screen: gold fill, ink outline, hard offset shadow, dark text */
+.hero{margin:0 0 var(--f-s5);padding:var(--f-s5) var(--f-s4) var(--f-s4);background:var(--f-accent);color:var(--f-on-accent);
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.hero .lede{margin-bottom:var(--f-s3)}
+.hero .rules{margin-bottom:0}
+.hero .say{margin:0}
+
 .f-header{padding-left:0;padding-right:0;background:transparent}
-.f-header-title{flex:1}
-.round{color:var(--muted);font-size:var(--f-fs-sm)}
+.f-header-title{flex:1;font-weight:900;letter-spacing:-.02em}
+.round{font-size:var(--f-fs-sm);font-weight:700}
 
 .dock{position:sticky;bottom:0;display:grid;gap:var(--f-s2);padding:var(--f-s3) 0 calc(var(--f-s5) + env(safe-area-inset-bottom));background:var(--f-bg)}
 .dock .f-btn,a.f-btn{width:100%}
 .host-toggle{width:100%;margin-bottom:var(--f-s4)}
 
-.field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-sm);margin-bottom:var(--f-s3)}
-.field input{font:inherit;color:var(--f-ink);background:transparent;border:2px solid var(--f-line);border-radius:var(--f-r-field);min-height:var(--f-btn-h);padding:0 var(--f-s4);width:100%;box-sizing:border-box}
+.field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:700;margin-bottom:var(--f-s3)}
+.field input{font:inherit;font-weight:500;font-size:var(--f-fs-md);color:var(--f-ink);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);min-height:var(--f-btn-h);padding:0 var(--f-s4);width:100%;-webkit-appearance:none;appearance:none}
 .add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--f-s2);align-items:end}
 .add-row .field{margin:0}
 .grow{min-width:0}
 
 .seats,.cups{list-style:none;margin:0 0 var(--f-s4);padding:0;display:grid;gap:var(--f-s2)}
-.seat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--f-s2);align-items:center;padding:var(--f-s2) 0;border-bottom:1px solid var(--f-line)}
+.seat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--f-s2);align-items:center;padding:var(--f-s2) 0;border-bottom:2px solid var(--f-ink)}
 .seat.pair{grid-template-columns:minmax(0,1fr) auto}
 .seat-name{min-width:0;overflow-wrap:anywhere}
-.seat-name small{display:block;color:var(--muted);font-size:var(--f-fs-xs)}
-.mini{min-width:var(--f-tap);min-height:var(--f-tap);padding:0 var(--f-s3);border:2px solid var(--f-line);border-radius:var(--f-r-pill);background:transparent;color:var(--f-ink);font:600 var(--f-fs-sm)/1 var(--f-ui-font);white-space:nowrap}
-.mini[disabled]{opacity:.5}
+.seat-name small{display:block;color:var(--muted);font-size:var(--f-fs-xs);font-weight:600}
+.mini{min-width:var(--f-tap);min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-sm)}
 .menu-btn{margin-left:auto}
 
-.counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s2) var(--f-s4);margin:var(--f-s3) 0;padding:0}
-.counts li{min-height:var(--f-tap);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);color:var(--muted);overflow-wrap:anywhere}
-.counts .now{color:var(--f-ink);font-weight:700}
+.counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:var(--f-s3) 0;padding:0}
+.counts li{min-height:var(--f-tap);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);padding:0 var(--f-s3);
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:600;overflow-wrap:anywhere}
+.counts .now{background:var(--paper-2);font-weight:900}
 
-.dice{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.die{width:52px;height:52px;border-radius:var(--f-r-field);background:#F7F1E4;color:#1B1410;display:inline-grid;box-shadow:inset 0 0 0 2px rgba(27,20,16,.25)}
-.pips{display:grid;grid-template-columns:repeat(3,1fr);padding:8px;height:100%;box-sizing:border-box}
-.pips i{width:8px;height:8px;border-radius:var(--f-r-round);background:transparent;justify-self:center;align-self:center}
-.pips i.on{background:#1B1410}
+/* dice keep a paper face and ink pips in both schemes; the pips are true dots */
+.dice{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
+.die{width:52px;height:52px;border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);display:inline-grid;border:3px solid var(--f-ink);box-shadow:3px 3px 0 var(--f-ink)}
+.pips{display:grid;grid-template-columns:repeat(3,1fr);padding:5px;height:100%}
+.pips i{width:7px;height:7px;border-radius:var(--f-r-round);background:transparent;justify-self:center;align-self:center}
+.pips i.on{background:var(--f-ink)}
 .cup-only{margin-bottom:var(--f-s4)}
-.cups li{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0;border-bottom:1px solid var(--f-line)}
-.out{color:var(--muted)}
+.cups li{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0;border-bottom:2px solid var(--f-ink);font-weight:700}
+.out{color:var(--muted);font-weight:600}
 
 .bidder{display:grid;gap:var(--f-s3);margin-bottom:var(--f-s3)}
 .stepper{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--f-s3)}
-.stepper b{text-align:center;font-size:var(--f-fs-xl);font-family:var(--f-display-font)}
+.stepper b{text-align:center;font-size:var(--f-fs-xl);font-family:var(--f-display-font);font-weight:900}
 .faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
-.face{min-height:var(--f-tap);border:2px solid var(--f-line);border-radius:var(--f-r-field);background:transparent;color:var(--f-ink);font:600 var(--f-fs-sm)/1 var(--f-ui-font)}
-.face.on{background:var(--f-accent);border-color:var(--f-accent);color:var(--f-on-accent)}
+.face{min-width:0;padding:0 var(--f-s2);font-size:var(--f-fs-sm)}
 
-.qr-wrap{display:grid;justify-items:center;gap:var(--f-s3);margin-bottom:var(--f-s4)}
-.qr{width:min(100%,220px);height:auto;background:#fff}
+.qr-wrap{display:grid;justify-items:center;gap:var(--f-s3);margin:var(--f-s4) 0}
+/* the code stays black on white so scanners read it; the ink outline and shadow match the other surfaces */
+.qr{width:min(100%,220px);height:auto;padding:var(--f-s2);background:#fff;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
 
-.sheet{display:grid;gap:var(--f-s3);margin:var(--f-s4) 0;padding:var(--f-s4);border:2px solid var(--f-line);border-radius:var(--f-r-card)}
-.sheet h2{font-size:var(--f-fs-lg);margin:0}
+.sheet{display:grid;gap:var(--f-s3);margin:var(--f-s4) 0;padding:var(--f-s4);background:var(--paper-2);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.sheet h2{font-size:var(--f-fs-lg)}
+.sheet .rules{margin:0}
 
-@media (prefers-color-scheme:light){
-  .f-footer{border-top-color:rgba(27,20,16,.12)}
+.f-footer{border-top:2px solid var(--f-ink)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 @media (min-width:800px){
   .wrap{padding-top:var(--f-s6)}

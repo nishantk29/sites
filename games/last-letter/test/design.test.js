@@ -1,0 +1,181 @@
+// The hub look, enforced: tokens, Geist only, three button looks, no pills/gradients/emoji, hard shadows,
+// contrast computed in light and dark, 44px taps, reduced motion, fresh service worker, 404 in the same look.
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import test from 'node:test';
+import { cmapCodepoints } from './woff2-lib.mjs';
+import { computeVersion } from '../scripts/stamp-sw.mjs';
+
+const read = (p) => readFileSync(p, 'utf8');
+const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
+const css = strip(read('public/styles.css'));
+const SHIPPED = ['public/index.html', 'public/404.html', 'public/js/app.js', 'public/styles.css', 'public/manifest.webmanifest', 'public/icons/favicon.svg'];
+
+const rootBlocks = () => [...css.matchAll(/:root\s*\{([^}]*)\}/g)].map((m) => m[1]);
+const decls = (body) => Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+const light = decls(rootBlocks()[0]);
+const dark = { ...light, ...decls(rootBlocks()[1]) };
+
+test('the family kit copies match the kit (family.css and Geist)', () => {
+  const root = path.resolve('../..');
+  for (const f of ['family.css', 'fonts/geist-var.woff2', 'fonts/LICENSE-geist.txt']) {
+    assert.ok(readFileSync(path.join(root, 'packages/game-kit', f)).equals(readFileSync(path.join('public', f))), f);
+  }
+  const r = spawnSync(process.execPath, ['scripts/sync-kit.mjs', '--check'], { cwd: path.resolve('../..') });
+  assert.equal(r.status, 0, String(r.stdout));
+});
+
+test('the five game variables are on :root, plus only the hub extras', () => {
+  const allowed = ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink', '--f-line', '--f-danger', '--paper-2', '--muted', '--wash'];
+  for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
+  assert.deepEqual(Object.keys(light).filter((k) => !allowed.includes(k)), []);
+  assert.equal(light['--f-bg'], '#F4EFE6');
+  assert.equal(light['--f-ink'], '#1B1A17');
+  assert.equal(dark['--f-bg'], '#171613');
+  assert.equal(dark['--f-ink'], '#F1EBDF');
+  assert.equal(light['--f-line'], light['--f-ink']);
+  assert.match(light['--f-display-font'], /^"Geist"/);
+});
+
+test('Geist only: no other face in any shipped file, controls inherit the page font', () => {
+  for (const f of SHIPPED) assert.doesNotMatch(read(f), /Rubik|Cinzel|Limelight|Arial|Helvetica|Georgia|monospace/i, f);
+  assert.deepEqual(readdirSync('public/fonts').sort(), ['LICENSE-geist.txt', 'geist-var.woff2']);
+  assert.doesNotMatch(css, /@font-face/);
+  for (const m of css.matchAll(/font-family:\s*([^;}]+)/g)) assert.match(m[1].trim(), /^(var\(--f-[a-z-]+\)|inherit)$/);
+  assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/);
+  assert.match(css, /\.field\{[^}]*font:500 var\(--f-fs-md\)\/1\.2 var\(--f-ui-font\)/);
+  assert.match(css, /font-synthesis:none/);
+});
+
+test('every character the UI prints has a glyph in Geist', () => {
+  const have = cmapCodepoints('public/fonts/geist-var.woff2');
+  const text = ['public/js/app.js', 'public/index.html', 'public/404.html'].map(read).join('');
+  const missing = [...new Set([...text])].filter((c) => !/\s/.test(c) && !have.has(c.codePointAt(0)));
+  assert.deepEqual(missing, []);
+});
+
+test('three button looks, 3px ink outline, 4px corners, weight 700, no pills', () => {
+  assert.match(css, /\.f-btn\{border-width:3px;border-radius:var\(--f-r-inset\);font-weight:700\}/);
+  assert.match(css, /\.f-btn--primary\{border-color:var\(--f-ink\)\}/);
+  assert.match(css, /\.f-btn--secondary\{border-color:var\(--f-ink\)/);
+  const app = read('public/js/app.js') + read('public/404.html');
+  for (const m of app.matchAll(/class[:=]\s*['"]([^'"]*(?<![-\w])f-btn(?![-\w])[^'"]*)['"]/g)) { // f-btn-row is a layout wrapper, not a button
+    assert.match(m[1], /f-btn--(primary|secondary|danger)\b/, m[1]);
+  }
+  assert.doesNotMatch(css, /999px|--f-r-pill|--f-r-card|--f-r-sheet|--f-r-field/);
+  // 50% / round is allowed only for the lives pips (true dots), never for buttons, badges or chips
+  const round = [...css.matchAll(/([^{}]+)\{[^}]*border-radius:(?:50%|var\(--f-r-round\))[^}]*\}/g)].map((m) => m[1].trim());
+  assert.deepEqual(round, ['.pip']);
+});
+
+test('sentence case: no all-caps styling, no shouted labels', () => {
+  assert.doesNotMatch(css, /text-transform:\s*uppercase|font-variant-caps/);
+  for (const m of read('public/js/app.js').matchAll(/'([A-Z][A-Za-z' ]{3,})'/g)) assert.notEqual(m[1], m[1].toUpperCase(), m[1]);
+});
+
+test('no emoji or symbol glyphs as UI; no gradients; only hard offset shadows', () => {
+  for (const f of SHIPPED) {
+    assert.deepEqual(read(f).match(/\p{Extended_Pictographic}|[←-⇿☀-➿·•]/gu) || [], [], f);
+    assert.doesNotMatch(read(f), /(linear|radial|conic)-gradient\(/, f);
+  }
+  const shadows = [...css.matchAll(/box-shadow:([^;}]+)/g)].map((m) => m[1]);
+  assert.ok(shadows.length >= 3);
+  for (const s of shadows) assert.match(s, /^-?\d+px 0 0 var\(--(f-ink|wash)\)|^(-?\d+px 0 0 var\(--wash\)(,|$))|^5px 5px 0 var\(--f-ink\)/, s);
+  assert.doesNotMatch(css, /filter:\s*blur|drop-shadow|text-shadow/);
+});
+
+// ---- contrast, computed ----
+const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+const rgb = (c) => {
+  const m = c.match(/^#([0-9a-f]{6})$/i);
+  if (m) return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
+  const r = c.match(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/);
+  return [+r[1], +r[2], +r[3], +r[4]];
+};
+const over = (top, under) => { const [r, g, b, a] = rgb(top); const u = rgb(under); return [r, g, b].map((v, i) => v * a + u[i] * (1 - a)); };
+const L = (c) => { const [r, g, b] = Array.isArray(c) ? c : rgb(c); return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b); };
+const ratio = (a, b) => { const [x, y] = [L(a), L(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+for (const [mode, t] of [['light', light], ['dark', dark]]) {
+  test(`contrast in ${mode}: text 4.5:1, outlines 3:1, primary button 4.5:1`, () => {
+    const text = [
+      ['ink on bg', t['--f-ink'], t['--f-bg']],
+      ['ink on paper-2', t['--f-ink'], t['--paper-2']],
+      ['muted on bg', t['--muted'], t['--f-bg']],
+      ['muted on paper-2', t['--muted'], t['--paper-2']],
+      ['danger on bg', t['--f-danger'], t['--f-bg']],
+      ['on-accent on accent (primary button, hero, letter card)', t['--f-on-accent'], t['--f-accent']],
+      ['ink on the turn highlight', t['--f-ink'], over(t['--wash'], t['--paper-2'])],
+      ['ink on the button hover wash', t['--f-ink'], over(t['--wash'], t['--f-bg'])],
+      ['danger on the button hover wash', t['--f-danger'], over(t['--wash'], t['--f-bg'])],
+    ];
+    for (const [n, fg, bg] of text) assert.ok(ratio(fg, bg) >= 4.5, `${mode} ${n}: ${ratio(fg, bg).toFixed(2)}`);
+    for (const [n, a, b] of [['ink outline on bg', t['--f-ink'], t['--f-bg']], ['danger outline on bg', t['--f-danger'], t['--f-bg']]]) {
+      assert.ok(ratio(a, b) >= 3, `${mode} ${n}: ${ratio(a, b).toFixed(2)}`);
+    }
+  });
+}
+
+test('44px taps, 52px primary, visible 3px ink focus ring', () => {
+  const k = read('public/family.css');
+  assert.match(k, /--f-btn-h:52px/);
+  assert.match(k, /--f-btn-h-sm:44px/);
+  assert.match(k, /--f-tap:44px/);
+  assert.match(css, /\.field\{[^}]*min-height:var\(--f-btn-h\)/);
+  assert.match(css, /\.pad \.f-btn\{[^}]*min-height:var\(--f-btn-h-sm\)/);
+  assert.match(css, /\.check-row\{[^}]*min-height:var\(--f-tap\)/);
+  assert.match(css, /\.life-row\{[^}]*min-height:var\(--f-btn-h-sm\)/);
+  assert.match(css, /\.f-btn:focus-visible,input:focus-visible,select:focus-visible\{outline:3px solid var\(--f-ink\);outline-offset:3px\}/);
+  assert.doesNotMatch(css, /outline:\s*none/);
+});
+
+test('reduced motion turns off every animation; nothing loops; one ease', () => {
+  const block = css.match(/@media \(prefers-reduced-motion:reduce\)\{([\s\S]*?)\n\}/)[1];
+  assert.match(block, /\.letter-in\{animation:none\}/);
+  assert.match(block, /\.f-btn\{transition:none\}/);
+  assert.doesNotMatch(css, /infinite/);
+  for (const m of css.matchAll(/animation:([^;}]+)/g)) if (!/none/.test(m[1])) assert.match(m[1], /var\(--f-dur-med\) var\(--f-ease\)/);
+});
+
+test('service worker: stamp fresh, FILES lists every served file, manifest present', () => {
+  const sw = read('public/sw.js');
+  assert.equal(sw.match(/const VERSION = '([^']*)'/)[1], `last-letter-${computeVersion('public')}`, 'run: node scripts/stamp-sw.mjs');
+  const files = [...sw.match(/const FILES = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const served = [];
+  (function walk(d) {
+    for (const e of readdirSync(d)) {
+      const f = path.join(d, e);
+      if (statSync(f).isDirectory()) walk(f);
+      else served.push('/' + path.relative('public', f));
+    }
+  })('public');
+  const skip = new Set(['/sw.js', '/fonts/LICENSE-geist.txt']);
+  for (const f of served.filter((x) => !skip.has(x))) assert.ok(files.includes(f === '/index.html' ? '/' : f), `${f} missing from sw FILES`);
+  for (const f of files) assert.ok(f === '/' || existsSync('public' + f), `${f} listed but not served`);
+  const man = JSON.parse(read('public/manifest.webmanifest'));
+  assert.equal(man.background_color, '#F4EFE6');
+  assert.equal(man.theme_color, '#F4EFE6');
+});
+
+test('404 uses the same stylesheet, ink-outlined hero and the two button looks', () => {
+  const page = read('public/404.html');
+  assert.match(page, /href="\/family\.css"[\s\S]*href="\/styles\.css"/);
+  assert.match(page, /class="hero"/);
+  assert.equal((page.match(/f-btn--primary/g) || []).length, 1);
+  assert.doesNotMatch(page, /<style>[^<]*font-family/);
+});
+
+test('DESIGN.md and RULES.md exist and describe the hub look', () => {
+  assert.ok(existsSync('RULES.md'));
+  const d = read('DESIGN.md');
+  assert.match(d, /paper/i);
+  assert.match(d, /3px/);
+  assert.doesNotMatch(d, /Rubik|hairline|pill radius|kit's pill/i);
+});
+
+test('phone first: no fixed widths that can overflow 390px', () => {
+  assert.doesNotMatch(css, /(^|[;{\s])(width|min-width):\s*\d{3,}px/);
+  assert.match(css, /\.wrap\{width:min\(100%,40rem\)/);
+});

@@ -14,4 +14,6 @@ See [RULES.md](RULES.md). Ones are wild. A short bid costs the bidder a die. A t
 npm test
 ```
 
+After any change under `public/`, restamp the service worker: `node scripts/stamp-sw.mjs`. The suite fails on a stale stamp.
+
 `npm run deploy` runs that suite first and will not call Wrangler if a test fails. Deploy also needs `CLOUDFLARE_API_TOKEN` in the environment. The custom domain is `bluff.hatethespurs.com`.

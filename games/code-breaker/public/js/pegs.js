@@ -19,17 +19,17 @@ export function pegSvg(id, { size = 44, label = true } = {}) {
   const title = `${s.name}, letter ${s.letter}, ${s.shape}`;
   return `<svg class="peg-art" viewBox="0 0 24 24" width="${size}" height="${size}" role="img" aria-label="${title}" focusable="false">`
     + `<g fill="${s.color}" stroke="#0B0B0D" stroke-width="1.4" paint-order="stroke">${SHAPES[s.shape]}</g>`
-    + (label ? `<text x="12" y="${LETTER_Y[s.shape]}" text-anchor="middle" font-family="Rubik,system-ui,sans-serif" font-weight="800" font-size="11.5" fill="#0B0B0D">${s.letter}</text>` : '')
+    + (label ? `<text x="12" y="${LETTER_Y[s.shape]}" text-anchor="middle" font-family="Geist,system-ui,sans-serif" font-weight="800" font-size="11.5" fill="#0B0B0D">${s.letter}</text>` : '')
     + '</svg>';
 }
 
 export const emptyPegSvg = (size = 44) => `<svg class="peg-art peg-empty" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 3"/></svg>`;
 
-// Feedback pegs: exact = solid gold disc, misplaced = ivory ring, none = faint dot. Shape and fill both differ.
+// Feedback pegs: exact = solid ink disc, misplaced = paper ring with a dot, none = small dot. Shape and fill both differ (colours come from styles.css).
 export const feedbackSvg = (kind, size = 16) => {
-  const body = kind === 'exact' ? '<circle cx="8" cy="8" r="6.2" fill="var(--fb-exact)" stroke="var(--fb-edge)" stroke-width="1.4"/>'
-    : kind === 'misplaced' ? '<circle cx="8" cy="8" r="5.2" fill="var(--fb-misplaced)" stroke="var(--fb-edge)" stroke-width="1.4"/><circle cx="8" cy="8" r="1.6" fill="var(--fb-edge)"/>'
-      : '<circle cx="8" cy="8" r="2.2" fill="var(--fb-none)"/>';
+  const body = kind === 'exact' ? '<circle cx="8" cy="8" r="6.2"/>'
+    : kind === 'misplaced' ? '<circle cx="8" cy="8" r="5.2"/><circle cx="8" cy="8" r="1.6"/>'
+      : '<circle cx="8" cy="8" r="2.2"/>';
   return `<svg class="fb-art fb-${kind}" viewBox="0 0 16 16" width="${size}" height="${size}" aria-hidden="true" focusable="false">${body}</svg>`;
 };
 

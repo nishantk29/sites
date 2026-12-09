@@ -230,8 +230,9 @@ function saveSettings() {
 
 function homePage() {
   return h('main', { class: 'wrap' },
-    h('h1', { class: 'wordmark' }, 'Last Letter'),
-    h('p', { class: 'lede' }, 'A word chain for the car. Say it out loud.'),
+    h('header', { class: 'hero' },
+      h('h1', { class: 'wordmark' }, 'Last Letter'),
+      h('p', { class: 'lede' }, 'A word chain for the car. Say it out loud.')),
     h('form', { class: 'stack', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
       h('div', { class: 'stack' },
         h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
@@ -344,7 +345,7 @@ function playPage() {
       h('p', { class: 'f-header-title' }, 'Last Letter'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'Quit')),
     h('main', { class: 'wrap play' },
-      h('p', { class: 'note' }, `${game.category} · ${game.timer} seconds a turn`),
+      h('p', { class: 'note' }, `${game.category}, ${game.timer} seconds a turn`),
       h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': '' }, `${p.name}'s turn`),
       h('div', { class: 'letter-stage' }, letter),
       h('p', { class: 'lede' }, `${game.category}: say a word that starts with ${game.letter}.`),
@@ -359,8 +360,9 @@ function playPage() {
 function overPage() {
   const winner = E.winnerName(game);
   return h('main', { class: 'wrap' },
-    h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins.` : 'No one wins.'),
-    h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.'),
+    h('header', { class: 'hero' },
+      h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins.` : 'No one wins.'),
+      h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.')),
     livesList(),
     h('div', { class: 'spacer' }),
     h('div', { class: 'actions' },

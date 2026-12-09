@@ -1,46 +1,52 @@
 # Last Letter design
 
-Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Rubik font here; run `npm run sync-kit` from the repo root.
+Last Letter wears the Game Night hub look: warm paper, ink outlines, hard offset shadows, Geist in 900 weight for headings. It keeps one colour of its own, a teal accent. Uses the family kit (`packages/game-kit`): do not edit `public/family.css` or the Geist copy here; run `npm run sync-kit` from the repo root. `test/design.test.js` enforces everything below.
 
-## What this game sets
+## Tokens
 
-| Variable | Value |
-| --- | --- |
-| `--f-accent` | `#5BD6C0`, the one accent. Used only for the primary button fill on a screen. |
-| `--f-on-accent` | `#0B0B0D` |
-| `--f-display-font` | `"Rubik"` (the kit's Rubik; no other font file) |
-| `--f-bg` / `--f-ink` | cream `#F5F1EA` on ink `#16130F` in light; `#0B0B0D` and `#F5F1EA` in dark. Follows the system colour scheme, no toggle. |
+Five variables on `:root` in `public/styles.css`, plus the hub's extras. Dark follows the system scheme (`prefers-color-scheme`), no toggle.
 
-Two tokens are overridden on purpose in `public/styles.css`:
-
-| Variable | Light | Dark | Why |
+| Variable | Light | Dark | Notes |
 | --- | --- | --- | --- |
-| `--f-danger` | `#B42318` (5.8:1 on the cream) | kit `#F26B66` (6.6:1) | The kit red is 2.6:1 on cream, which fails for red-outlined text. |
-| `--f-line` | `#857C70` (3.7:1 on the cream) | `#8A8378` (5.2:1) | Hairlines and field borders need 3:1 as non-text contrast. The kit's line is white at 36%, which disappears on cream. |
+| `--f-accent` | `#5BD6C0` | same | The game's colour. Fill of the one primary button and the one hero surface, always with a 3px ink outline. |
+| `--f-on-accent` | `#1B1A17` | same | Text on the accent. About 9.6:1 on the teal; the accent itself never changes. |
+| `--f-display-font` | `"Geist"` | same | Geist for display and UI. No other face. |
+| `--f-bg` | `#F4EFE6` | `#171613` | Paper. |
+| `--f-ink` | `#1B1A17` | `#F1EBDF` | Text, outlines, shadows, focus ring. |
+| `--f-line` | ink | ink | The kit's outline colour, set to ink. |
+| `--f-danger` | `#B42318` | `#F26B66` | Darkened in light: the kit red is 2.6:1 on paper. |
+| `--paper-2` | `#EAE4D7` | `#24221D` | Lives panel. |
+| `--muted` | `#4D4A42` | `#B9B2A4` | Secondary text. |
+| `--wash` | ink at 8% | ink at 10% | Hover and the current player's row. |
 
-Focus rings are ink, not the accent: the accent is 1.6:1 on cream, so a teal ring would be invisible in light mode.
+`test/design.test.js` computes the ratios: every text pair is at least 4.5:1 and every outline at least 3:1, in both modes.
 
 ## Look
 
-- Flat surfaces with 1px hairlines. No cards, no nested boxes, no gradients, no glows, no emoji, no pill badges.
-- One radius scale from the kit (`--f-r-field`, `--f-r-inset`, `--f-r-round`). Buttons use the kit's pill radius; they are buttons, not badges.
-- Spacing from `--f-s1` to `--f-s8` only. Type from `--f-fs-*` only.
-- Three button looks only: filled primary (one per screen, at the bottom), outlined secondary, red-outlined danger. Letter keys on the pad are outlined secondary.
-- Labels and copy are sentence case, with no exclamation marks. The voice is plain: "Time's up. Sam loses a life."
-- Phone-first at 390px: the pad is seven columns, the lives list is two columns, nothing scrolls sideways.
+- Surfaces (the hero, the letter card, the lives panel) have a 3px ink border, 4px corners (`--f-r-inset`) and a hard `5px 5px 0` ink shadow. No blur anywhere. No gradients, no glows.
+- Headings are Geist 900 with tight tracking. The home and game-over screens put the headline on one teal hero card.
+- Buttons are the family's three looks only: filled primary (one per screen, at the bottom, 52px), outlined secondary, red-outlined danger. 3px outline, 4px corners, weight 700, never a pill. Letter keys on the pad are secondary at 44px.
+- Fields (names, selects) have a 3px ink border, 4px corners and a 52px height. Controls inherit the page font.
+- The only round shapes are the lives pips, which are true dots.
+- Labels are sentence case, no exclamation marks. No emoji and no symbol glyphs as UI; every printed character exists in Geist (tested).
+- Focus ring: 3px ink, offset 3px. Taps are at least 44px.
+- Phone first at 390px: the pad is seven columns, the lives list is two, nothing scrolls sideways.
 
 ## The one standout moment: the letter change
 
-The current letter is shown huge in the display face. When the letter changes, the new letter rises 12px and fades in over 280ms on the kit's ease. It runs once per change, not on the other re-renders. Under `prefers-reduced-motion` it is instant. Nothing else on the play screen animates, apart from the timer bar, which is a plain width change written every 100ms.
+The current letter is huge (Geist 900) on the teal card. When it changes, the new letter rises 12px and fades in over 280ms on the kit's ease, once per change. Under `prefers-reduced-motion` it is instant, as are button presses. Nothing else animates apart from the timer bar, a plain width change written every 100ms (a value readout, not decoration). Nothing loops and there is no ambient background.
 
 ## Accessibility
 
-- Text contrast is at least 4.5:1 in both modes; touch targets are at least 44px (`--f-tap`, `--f-btn-h-sm`).
-- The timer is a progressbar with the seconds as its value. The numbers beside it are hidden from screen readers so they are not read every second.
-- The status line is a polite live region. Focus moves to the turn heading after each turn, so keyboard users land on the new turn.
+- The timer is a progressbar with the seconds as its value; the visible numbers are hidden from screen readers so they are not read every second.
+- The status line is a polite live region. Focus moves to the turn heading after each turn.
 - Read aloud is a feature: the toggle is hidden where speech synthesis is missing.
+
+## Offline
+
+`public/sw.js` precaches every served file. `VERSION` is a content hash: run `node scripts/stamp-sw.mjs` from this folder after any change under `public/`. The test fails when it is stale or a served file is missing from `FILES`. The 404 page uses the same stylesheet and hero.
 
 ## Exceptions
 
-- Light-mode `--f-danger` and `--f-line` are darker than the kit default (see above).
-- No theme toggle: the shape test forbids it, and the design follows the system scheme.
+- The accent stays teal in dark mode (the hub itself switches its ink accent to cream) because teal is this game's identity.
+- Light-mode `--f-danger` is darker than the kit default.

@@ -63,8 +63,9 @@ function startScreen() {
     h('button', { class: 'f-btn f-btn--primary', type: 'submit' }, 'Start'));
   return [
     h('main', { class: 'wrap' },
-      h('h1', { class: 'wordmark', tabindex: '-1' }, 'Table Questions'),
-      h('p', { class: 'lede' }, 'Conversation cards for dinner. One phone in the middle of the table, and nobody scores.'),
+      h('header', { class: 'hero' },
+        h('h1', { class: 'wordmark', tabindex: '-1' }, 'Table Questions'),
+        h('p', { class: 'lede' }, 'Conversation cards for dinner. One phone in the middle of the table, and nobody scores.')),
       form,
       h('div', { class: 'row' },
         h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('saved', 'start') }, 'Saved questions'),
@@ -113,7 +114,7 @@ function showCard() {
   const card = currentCard(state.session);
   els.question.textContent = card.text;
   els.question.dataset.size = card.text.length > 70 ? 'long' : 'short';
-  els.meta.textContent = `${CROWD_LABELS[card.crowd]} · ${LEVEL_LABELS[state.session.level]}`;
+  els.meta.textContent = `${CROWD_LABELS[card.crowd]} / ${LEVEL_LABELS[state.session.level]}`;
   els.pick.textContent = '';
   paintKeep();
   paintSaved();
@@ -179,7 +180,7 @@ function savedScreen(back, note = '') {
       h('li', { class: 'saved-item' },
         h('p', { class: 'saved-text' }, card.text),
         h('div', { class: 'saved-row' },
-          h('p', { class: 'note' }, `${CROWD_LABELS[card.crowd]} · ${LEVEL_LABELS[card.level]}`),
+          h('p', { class: 'note' }, `${CROWD_LABELS[card.crowd]} / ${LEVEL_LABELS[card.level]}`),
           h('button', {
             class: 'f-btn f-btn--danger', type: 'button',
             onclick: () => go('saved', back, unkeepCard(storage, card.id) ? '' : 'This phone cannot change favorites right now.'),

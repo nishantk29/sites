@@ -1,6 +1,6 @@
-// Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'last-letter-v3';
-const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/fonts/rubik-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
+// Offline cache so the game works with no signal (road trips). VERSION is stamped by scripts/stamp-sw.mjs; rerun it after any change in public/.
+const VERSION = 'last-letter-beedc0b782';
+const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/fonts/geist-var.woff2', '/404.html', '/icons/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
