@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { APPS, redirectOldHost } from '../hosts.js';
 
@@ -45,4 +45,18 @@ test('a page load on gilded or the dashboard-redirected secrethitler host lands 
 
 test('each canonical host is named after its app', () => {
   for (const { canonical } of Object.values(APPS)) assert.match(canonical, /^[a-z]+\.hatethespurs\.com$/);
+});
+
+// A run_worker_first list is the only way a request reaches the Worker: anything it doesn't name is served
+// from public/ or gets the 404 page, so a room game that lists only "/" loses /api/create and its WebSockets.
+test('every room game that lists Worker-first paths includes its API and WebSocket paths', () => {
+  const games = `${root}games/`;
+  for (const dir of readdirSync(games)) {
+    const file = `${games}${dir}/wrangler.jsonc`;
+    if (!existsSync(file)) continue;
+    const cfg = JSON.parse(readFileSync(file, 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+    const first = cfg.assets?.run_worker_first;
+    if (!cfg.durable_objects || !Array.isArray(first)) continue;
+    for (const path of ['/api/*', '/ws/*']) assert.ok(first.includes(path), `${dir}: run_worker_first needs ${path}`);
+  }
 });
