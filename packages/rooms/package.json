@@ -1,0 +1,7 @@
+{
+  "name": "rooms",
+  "private": true,
+  "type": "module",
+  "description": "Shared Game Night rooms: everyone plays from their own phone. Copied into each game by `npm run sync-kit`.",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
