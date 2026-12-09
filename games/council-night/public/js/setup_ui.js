@@ -8,11 +8,11 @@ import { ROLE_ART } from './art.js';
 
 // The advanced switches (moved here from the old long setup screen). Same keys and words as before.
 export const HOUSE_ROWS = [
-  ['rebalance', 'Rebalanced Tables', 'Community variant: at 6 players one Decree starts on the board; at 7 one Decree, and at 9 two Decrees, are left out of the policy pile.'],
-  ['exile', 'Exile Instead of Execution', 'Removed players stay at the table and still vote, but can’t hold office or be nominated. Exiling the Boss still wins for the Loyalists.'],
-  ['anonVotes', 'Anonymous Votes', 'Show only the count of Ayes and Nays, not who voted how.'],
-  ['noClaims', 'No-Claims Mode', 'Turns off posting claims in the chat. Claims are made out loud.'],
-  ['sitOut', 'Host Sits Out', 'The host doesn’t get a role and sees the whole deal on their own phone.'],
+  ['rebalance', 'Rebalanced tables', 'A community variant. At 6 players one Decree starts on the board. At 7 one Decree, and at 9 two Decrees, are left out of the policy pile.'],
+  ['exile', 'Exile instead of execution', 'Removed players stay at the table and still vote, but can’t hold office or be nominated. Exiling the Boss still wins for the Loyalists.'],
+  ['anonVotes', 'Anonymous votes', 'Show only the count of Ayes and Nays, not who voted how.'],
+  ['noClaims', 'No-claims mode', 'Players can’t post claims in the chat. They make claims out loud.'],
+  ['sitOut', 'Host sits out', 'The host doesn’t get a role and sees the whole deal on their own phone.'],
 ];
 export const PIECE_TEXT = { roles: 'Secret roles', votes: 'Aye and Nay votes', cards: 'Policy tiles' };
 const TIMER_OPTS = [[0, 'Off'], [60, '1 min'], [90, '1:30'], [120, '2 min'], [180, '3 min'], [300, '5 min']];
@@ -65,7 +65,7 @@ function stepRules(st, ctx) {
   const rows = comp.rows.map((r) => `<li class="gs-role a-${r.side}"><span class="gs-tok">${art(r.icon)}</span><span class="gs-rt"><b>${esc(r.label)}</b><small>${esc(r.blurb)}</small></span><b class="gs-ct">${r.count}</b></li>`).join('');
   return `<h1 class="gs-h" tabindex="-1">Choose the table rules</h1><p class="gs-sub">For ${plural(n, 'member', 'members')}.</p>
     <article class="gs-stock"><div class="gs-stock-top"><h2 class="gs-disp">${esc(preset.name)}</h2><span class="gs-diff">${esc(preset.difficulty)} ${pips(preset.difficulty)}</span></div>
-      <p>${esc(preset.vibe)}</p><p class="gs-small">${rec ? `Recommended for ${n}. ` : ''}${esc(setsLine(preset))}${edited ? '. Edited on the next step.' : '.'}</p>${fits ? '' : `<p class="gs-small is-warn">${esc(needsText(preset, n))}</p>`}</article>
+      <p>${esc(preset.vibe)}</p><p class="gs-small">${rec ? `Recommended for ${n}. ` : ''}${esc(setsLine(preset))}${edited ? '. Changed under Advanced.' : '.'}</p>${fits ? '' : `<p class="gs-small is-warn">${esc(needsText(preset, n))}</p>`}</article>
     <button type="button" class="gs-link" data-a="gsPresets">Change preset ${ui('caret-down', 'gs-caret')}</button>
     <section class="gs-block"><p class="gs-grp">Roles, fixed by table size</p><ul class="gs-roles">${rows}</ul></section>`;
 }
@@ -102,10 +102,10 @@ function advanced(ctx) {
   const sel = (k, opts) => `<select data-a="houseSel" data-k="${k}" aria-label="${k}">${opts.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const seats = v.players.map((p, i) => `<li><span class="gs-nm">${i + 1}. ${esc(p.name)}</span><button type="button" class="gs-ib" data-a="move" data-id="${p.id}" data-dir="up" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>${ui('caret-down', 'flip-up')}</button><button type="button" class="gs-ib" data-a="move" data-id="${p.id}" data-dir="down" aria-label="Move ${esc(p.name)} down" ${i === v.players.length - 1 ? 'disabled' : ''}>${ui('caret-down')}</button></li>`).join('');
   return `<div class="gs-tgs">${sw}
-    <label class="gs-tg"><span><b>Phase Timer</b><span>A countdown runs in each phase. Nothing happens at zero. The host decides.</span></span>${sel('turnTimer', TIMER_OPTS)}</label>
-    <label class="gs-tg"><span><b>Vote Reveal Delay</b><span>A short drumroll before the votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 sec'], [5, '5 sec']])}</label>
+    <label class="gs-tg"><span><b>Phase timer</b><span>A countdown runs in each phase. Nothing happens at zero. The host decides what to do.</span></span>${sel('turnTimer', TIMER_OPTS)}</label>
+    <label class="gs-tg"><span><b>Vote reveal delay</b><span>A short pause before the votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 sec'], [5, '5 sec']])}</label>
     <label class="gs-tg"><span><b>First Speaker</b><span>Who holds the gavel first.</span></span>${sel('firstLeader', [['random', 'Random'], ['host', 'The host']])}</label></div>
-    <p class="gs-grp">Seat order</p><p class="gs-note">The order the Speaker role travels. Match it to how you are sitting.</p><ul class="gs-seatord">${seats}</ul>
+    <p class="gs-grp">Seat order</p><p class="gs-note">The Speaker role passes in this order. Match it to how you are sitting.</p><ul class="gs-seatord">${seats}</ul>
     <div class="gs-advact"><button type="button" class="gs-sec" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button><button type="button" class="gs-sec" data-a="gsSave">${ui('save')} Save preset</button></div>`;
 }
 

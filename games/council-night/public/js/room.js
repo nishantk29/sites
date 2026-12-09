@@ -30,7 +30,7 @@ export const WIN_TEXT = { reforms: '5 Reforms passed', decrees: '6 Decrees passe
 
 function finish(room, winner, reason, now) {
   const g = room.game; g.winner = winner; g.reason = reason; room.phase = 'over'; room.overN = (room.overN || 0) + 1;
-  log(room, 'game', winner === 'reform' ? 'The Loyalists win.' : 'The Syndicate wins.', null, now);
+  log(room, 'game', winner === 'reform' ? 'The Loyalists win.' : 'The Syndicate win.', null, now);
 }
 
 // Draw pile bookkeeping. With physical policies the app tracks only the counts (the real tiles are on the table).
@@ -111,7 +111,7 @@ function resolveVote(room, rng, now) {
   const passed = electionPasses(ayes.length, vs.length);
   const rec = { speaker: g.speaker, chancellor: g.nominee, ayes, nays, passed, tracker: g.tracker };
   g.history.push(rec); g.lastVote = rec; g.votes = {};
-  log(room, 'game', `Election: ${nm(room, g.speaker)} and ${nm(room, g.nominee)} ${passed ? 'elected' : 'turned down'} ${ayes.length}–${nays.length}${room.house.anonVotes ? '' : ` (aye: ${ayes.map((id) => nm(room, id)).join(', ') || 'nobody'})`}.`, null, now);
+  log(room, 'game', `Election: ${nm(room, g.speaker)} and ${nm(room, g.nominee)} ${passed ? 'elected' : 'turned down'} ${ayes.length} to ${nays.length}${room.house.anonVotes ? '' : ` (aye: ${ayes.map((id) => nm(room, id)).join(', ') || 'nobody'})`}.`, null, now);
   if (!passed) return failGovernment(room, rng, now, 'The government was turned down.');
   g.lastGov = { speaker: g.speaker, chancellor: g.nominee };
   if (g.decree >= PRETENDER_DANGER) {
@@ -158,12 +158,12 @@ function gameReduce(room, actor, msg, rng, now) {
       return res;
     }
     case 'ready': {
-      if (room.phase !== 'reveal' || !seated) return err('Not now.');
+      if (room.phase !== 'reveal' || !seated) return err('It isn’t time for that.');
       g.ready[me.id] = true;
       if (g.order.every((id) => g.ready[id] || byId(room, id).phoneless)) nextSpeakerFirst(room);
       return ok();
     }
-    case 'skipReveal': { if (!isHost || room.phase !== 'reveal') return err('Not now.'); nextSpeakerFirst(room); return ok(); }
+    case 'skipReveal': { if (!isHost || room.phase !== 'reveal') return err('It isn’t time for that.'); nextSpeakerFirst(room); return ok(); }
     case 'nominate': {
       if (room.phase !== 'nominate') return err('It isn’t time to nominate.');
       if (!asSeat(g.speaker)) return err('Only the Speaker nominates.');
@@ -176,7 +176,7 @@ function gameReduce(room, actor, msg, rng, now) {
       if (room.phase !== 'vote') return err('There is no election right now.');
       if (room.mode.votes !== 'app') return err('Votes are cast at the table in this game.');
       if (!me || !voters(room).includes(me.id)) return err('Only players still in the game vote.');
-      if (typeof msg.aye !== 'boolean') return err('Vote aye or nay.');
+      if (typeof msg.aye !== 'boolean') return err('Vote Aye or Nay.');
       if (me.id in g.votes) return err('You have already voted.');
       g.votes[me.id] = msg.aye;
       if (Object.keys(g.votes).length >= voters(room).length) resolveVote(room, rng, now);
@@ -189,7 +189,7 @@ function gameReduce(room, actor, msg, rng, now) {
       resolveVote(room, rng, now); return ok();
     }
     case 'check': { // physical roles: the table answers "is the new Chancellor the Boss?" / "was the executed player?"
-      if (!isHost || room.phase !== 'check') return err('Not now.');
+      if (!isHost || room.phase !== 'check') return err('It isn’t time for that.');
       const c = g.check; g.check = null;
       if (c.kind === 'chancellor') {
         if (msg.yes) return (finish(room, 'cabal', 'pretender', now), ok());
@@ -201,21 +201,21 @@ function gameReduce(room, actor, msg, rng, now) {
       nextSpeaker(room); return ok();
     }
     case 'discard': { // the Speaker discards one of three, passing two to the Chancellor
-      if (room.phase !== 'legislate' || g.leg !== 'speaker' || !g.cardsApp) return err('Not now.');
+      if (room.phase !== 'legislate' || g.leg !== 'speaker' || !g.cardsApp) return err('It isn’t time for that.');
       if (!asSeat(g.speaker) || (isHost && me.id !== g.speaker && !isPhys(g.speaker))) return err('Only the Speaker holds these policies.');
       const i = msg.i; if (!(i >= 0 && i < 3)) return err('Choose one policy to discard.');
       g.discard.push(g.hand.splice(i, 1)[0]); g.leg = 'chancellor';
       return ok();
     }
     case 'enact': {
-      if (room.phase !== 'legislate' || g.leg !== 'chancellor' || !g.cardsApp) return err('Not now.');
+      if (room.phase !== 'legislate' || g.leg !== 'chancellor' || !g.cardsApp) return err('It isn’t time for that.');
       if (!me || me.id !== g.nominee) return err('Only the Chancellor enacts.');
       const i = msg.i; if (!(i >= 0 && i < 2)) return err('Choose one policy to enact.');
       const p = g.hand.splice(i, 1)[0]; g.discard.push(...g.hand); g.hand = [];
       enactPolicy(room, p, true, rng, now); return ok();
     }
     case 'veto': { // the Chancellor proposes a veto (only once 5 Decrees are on the board)
-      if (room.phase !== 'legislate' || g.leg !== 'chancellor' || !g.cardsApp) return err('Not now.');
+      if (room.phase !== 'legislate' || g.leg !== 'chancellor' || !g.cardsApp) return err('It isn’t time for that.');
       if (!me || me.id !== g.nominee) return err('Only the Chancellor can propose a veto.');
       if (g.decree < VETO_AT) return err('Veto opens after five Decrees.');
       if (g.vetoRefused) return err('The Speaker already refused a veto this session.');
@@ -223,20 +223,20 @@ function gameReduce(room, actor, msg, rng, now) {
       return ok();
     }
     case 'vetoReply': {
-      if (room.phase !== 'legislate' || g.leg !== 'veto') return err('Not now.');
+      if (room.phase !== 'legislate' || g.leg !== 'veto') return err('It isn’t time for that.');
       if (!me || me.id !== g.speaker) return err('Only the Speaker answers a veto.');
       if (!msg.accept) { g.leg = 'chancellor'; g.vetoRefused = true; log(room, 'game', `${nm(room, g.speaker)} refused the veto.`, null, now); return ok(); }
       g.discard.push(...g.hand); g.hand = [];
       failGovernment(room, rng, now, 'The Speaker agreed to the veto: both policies were discarded.'); return ok();
     }
     case 'hostEnact': { // physical policies: the host enters what the Chancellor turned up
-      if (!isHost || !['legislate', 'chaos'].includes(room.phase) || g.cardsApp) return err('Not now.');
-      if (msg.policy !== 'R' && msg.policy !== 'D') return err('Reform or Decree?');
+      if (!isHost || !['legislate', 'chaos'].includes(room.phase) || g.cardsApp) return err('It isn’t time for that.');
+      if (msg.policy !== 'R' && msg.policy !== 'D') return err('Pick Reform or Decree.');
       if (room.phase === 'chaos') { enactPolicy(room, msg.policy, false, rng, now); return ok(); }
       g.discards += 2; enactPolicy(room, msg.policy, true, rng, now); return ok();
     }
     case 'hostVeto': {
-      if (!isHost || room.phase !== 'legislate' || g.cardsApp) return err('Not now.');
+      if (!isHost || room.phase !== 'legislate' || g.cardsApp) return err('It isn’t time for that.');
       if (g.decree < VETO_AT) return err('Veto opens after five Decrees.');
       g.discards += 3; // the Speaker's discard plus both vetoed tiles
       failGovernment(room, rng, now, 'The Speaker agreed to the veto: both policies were discarded.'); return ok();
@@ -245,7 +245,7 @@ function gameReduce(room, actor, msg, rng, now) {
       if (room.phase !== 'power') return err('No power to use now.');
       if (!asSeat(g.speaker) || (isHost && me.id !== g.speaker && !isPhys(g.speaker))) return err('Only the Speaker uses the power.');
       const t = msg.id; const pw = g.power;
-      if (pw === 'peek') return err('Look at the docket, then tap Done.');
+      if (pw === 'peek') return err('Look at the docket, then tap Done looking.');
       if (!alive(room).includes(t) || t === g.speaker) return err('Choose another player still in the game.');
       if (pw === 'special' && !office(room).includes(t)) return err('An exiled player can’t be Speaker.');
       if (pw === 'investigate') {
@@ -269,8 +269,8 @@ function gameReduce(room, actor, msg, rng, now) {
       return err('Unknown power.');
     }
     case 'peekDone': {
-      if (room.phase !== 'power' || g.power !== 'peek') return err('Not now.');
-      if (!asSeat(g.speaker) && !isHost) return err('Only the Speaker.');
+      if (room.phase !== 'power' || g.power !== 'peek') return err('It isn’t time for that.');
+      if (!asSeat(g.speaker) && !isHost) return err('Only the Speaker can do that.');
       if (g.cardsApp && me.id === g.speaker) g.peek[g.speaker] = [...g.deck.slice(0, 3)]; // keep what they saw on their own phone
       log(room, 'game', `${nm(room, g.speaker)} looked at the top three policies.`, null, now);
       nextSpeaker(room); return ok();
@@ -336,7 +336,7 @@ export function secretStep(room, msg) {
 }
 
 export function reduce(room, actor, msg, rng = Math.random, now = Date.now()) {
-  if (!msg || typeof msg.type !== 'string') return err('Bad message.');
+  if (!msg || typeof msg.type !== 'string') return err('That didn’t work. Reload the page and try again.');
   const before = room.phase;
   const t = reduceTable(room, actor, msg, rng, now, HOOKS);
   if (t) return t;
