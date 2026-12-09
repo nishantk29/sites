@@ -1,0 +1,95 @@
+# Deploy on merge: when a change lands on main, deploy each game whose folder changed (and the hub),
+# with no laptop involved. Merging a pull request is the approval. Tests run first and a red suite
+# stops that app's deploy; a live check follows each deploy. The manual workflows (Deploy game, Deploy hub)
+# still work for redeploys. Not covered here, on purpose: Mafia Night (its own manual workflow with a
+# live smoke test), and everything under sites/.
+# Repo secrets it needs: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+name: Deploy on merge
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'games/**'
+      - '!games/mafia-night/**'
+  # Started by the Automerge workflow, because a merge made with the workflow token does not trigger the push above.
+  workflow_dispatch:
+    inputs:
+      before:
+        description: Commit main was on before the merge; changed games are found from there
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.pick.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: pick
+        name: Changed games that have a wrangler.jsonc
+        run: |
+          before="${{ inputs.before || github.event.before }}"
+          if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before" 2>/dev/null; then before=HEAD~1; fi
+          apps=$(git diff --name-only "$before" HEAD -- games | awk -F/ 'NF>2{print $2}' | sort -u | while read -r a; do
+            [ "$a" = mafia-night ] && continue
+            [ -f "games/$a/wrangler.jsonc" ] && echo "$a"
+          done | jq -R . | jq -sc .)
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+          echo "Deploying: $apps"
+
+  deploy:
+    needs: plan
+    if: ${{ needs.plan.outputs.apps != '[]' && needs.plan.outputs.apps != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.plan.outputs.apps) }}
+    concurrency:
+      group: deploy-${{ matrix.app }}
+      cancel-in-progress: false
+    env:
+      APP: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: |
+          cd "games/$APP"
+          if [ -f package-lock.json ]; then npm ci --no-workspaces; else echo "No package-lock.json; skipping npm ci."; fi
+      - name: Test
+        run: |
+          cd "games/$APP"
+          if node -e 'process.exit(require("./package.json").scripts?.test ? 0 : 1)'; then npm test; else echo "No test script; skipping."; fi
+      - name: "Build check (hub only, test gate and stale service-worker check)"
+        if: ${{ matrix.app == 'hub' }}
+        run: cd games/hub && node scripts/build-deploy.mjs "$RUNNER_TEMP/games-home-deploy.js"
+      - name: Deploy (wrangler deploy)
+        run: |
+          cd "games/$APP"
+          npx --yes wrangler@4.151.2 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Live check: the first custom-domain route in wrangler.jsonc (the hub's address is fixed). Apps with
+      # only a workers.dev address are skipped. A failure turns the run red; it does not roll back.
+      - name: Live check
+        run: |
+          if [ "$APP" = hub ]; then host=gamenight.hatethespurs.com
+          else host=$(grep -o '"pattern": *"[^"]*"' "games/$APP/wrangler.jsonc" | head -1 | sed 's/.*: *"\(.*\)"/\1/'); fi
+          if [ -z "$host" ]; then echo "No custom domain for $APP; skipping live check."; exit 0; fi
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$host/")
+            [ "$code" = 200 ] && { echo "https://$host/ answered 200"; exit 0; }
+            sleep 10
+          done
+          echo "https://$host/ answered $code"; exit 1

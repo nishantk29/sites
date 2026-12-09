@@ -1,0 +1,4 @@
+[
+  {"app": "games/bluff-dice", "check": "manifest", "reason": "fixed by PR 58, not yet merged"},
+  {"app": "games/bluff-dice", "check": "sw", "reason": "fixed by PR 58, not yet merged"}
+]
