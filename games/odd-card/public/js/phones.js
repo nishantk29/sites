@@ -2,7 +2,7 @@
 // who may do what; each message here is a request and the next "view" it sends back is the truth. app.js owns the page
 // shell, settings and sheets; while a room is open this module supplies #app's HTML and handles its own [data-pa] clicks.
 import * as E from './engine.js';
-import { esc, oddIcon, icons } from './art.js';
+import { esc, oddIcon, icons, GRID_NOTE, oddRoleLine, confetti } from './art.js';
 import { holdCard, buzz, ODD_TEXT } from './holdcard.js';
 import { qrSvg, joinUrl } from './qr.js';
 import { MIN_PLAYERS } from './room.js';
@@ -197,23 +197,23 @@ function lobbyBody(v) {
 function passBody(v) {
   const g = v.game, readyN = g.ready.length, me = g.ready.includes(v.me.id);
   return (v.localPass ? localCard(v.localPass) : '') + cardSlot(v, v.localPass ? 'Your own card' : 'Your card')
-    + stage('spy', `<span class="eyebrow">Round ${g.round}, ${g.mode === 'grid' ? 'grid' : 'classic'} mode</span><p class="note">Press and hold the card, then let go to hide it. ${g.oddCount} Odd ${plural(g.oddCount, 'Card', 'Cards')} this round. ${readyN} of ${g.total} ready.</p>`) + (g.grid ? stage('felt', `<span class="eyebrow">${esc(g.category)}</span>${gridOf(g)}<p class="note">Everyone sees the grid. Word Holders know which word it is. The Odd Card doesn’t.</p>`) : '');
+    + stage('spy', `<span class="eyebrow">Round ${g.round}, ${g.mode === 'grid' ? 'grid' : 'classic'} mode</span><p class="note">Press and hold the card, then let go to hide it. Then tap I’m ready. ${g.oddCount} Odd ${plural(g.oddCount, 'Card', 'Cards')} this round. ${readyN} of ${g.total} ready.</p>`) + (g.grid ? stage('felt', `<span class="eyebrow">${esc(g.category)}</span>${gridOf(g)}<p class="note">${GRID_NOTE}</p>`) : '');
 }
 
 function cluesBody(v) {
   const g = v.game, mine = g.speaker === v.me.id;
   return cardSlot(v) + stage('teal', `<span class="eyebrow">${g.laps === 1 ? 'Clues' : `Clues, lap ${g.lap} of ${g.laps}`}</span><div class="big">${mine ? 'You’re up' : nm(v, g.speaker)}</div>
-    <div class="lines"><p class="line"><b>${mine ? 'Say one word that hints at the secret word.' : `${nm(v, g.speaker)}, your clue.`}</b></p></div>
-    <p class="note">Turn ${g.turn + 1} of ${g.turns}. Started with ${nm(v, g.start)}, going ${g.dir}${g.next ? `. Next up is ${nm(v, g.next)}` : '. The last clue, then the vote'}.</p>`)
+    <div class="lines"><p class="line"><b>${mine ? 'Say one word that hints at the secret word. Don’t say the word itself.' : `${nm(v, g.speaker)}, your clue.`}</b></p></div>
+    <p class="note">Clue ${g.turn + 1} of ${g.turns}, going ${g.dir} from ${nm(v, g.start)}${g.next ? `. Up next: ${nm(v, g.next)}` : '. This is the last clue, then the vote'}.</p>`)
     + gridBox(g, false);
 }
 
 function tableBody(v) {
   const g = v.game;
-  if (!g.tableRevealed) return cardSlot(v) + stage('felt', `<span class="eyebrow">Round ${g.round}, deal only</span><h1 class="mid">Play it out at the table</h1><div class="lines"><p class="line"><b>Play it out at the table.</b></p></div>
-    <p class="note">The cards are dealt. Give clues, vote and score the way you like. The app keeps no score.</p>${g.grid ? `<p class="note">Everyone sees the grid. Word Holders know which word it is. The Odd Card doesn’t.</p>${gridOf(g)}` : ''}`);
+  if (!g.tableRevealed) return cardSlot(v) + stage('felt', `<span class="eyebrow">Round ${g.round}, deal only</span><h1 class="mid">Play it out at the table</h1>
+    <p class="note">The cards are dealt. Give clues and vote at the table. The app keeps no score. The Host taps Reveal the cards when you are done.</p>${g.grid ? `<p class="note">${GRID_NOTE}</p>${gridOf(g)}` : ''}`);
   const r = g.revealed;
-  return stage('teal', `<span class="eyebrow">Round ${g.round}, deal only</span><h1 class="mid">The cards</h1><p class="note">The Odd ${plural(r.odd.length, 'Card was', 'Cards were')} <b>${r.odd.map(id => nm(v, id)).join(' and ')}</b>. The word was <b>${esc(r.word)}</b> (${esc(g.category)}).</p>`);
+  return stage('teal', `<span class="eyebrow">Round ${g.round}, deal only</span><h1 class="mid">The cards</h1><p class="note">${oddRoleLine(r.odd.length, r.odd.map(id => nm(v, id)).join(' and '), r.word, g.category)}</p>`);
 }
 
 function voteBody(v) {
@@ -241,7 +241,7 @@ function guessBody(v) {
   else if (mine && g.grid) inner = `<div class="lines"><p class="line"><b>Tap the secret word on the grid. You get one guess.</b></p></div>${gridOf(g, true)}<p class="note">One tap. The app checks it.</p>`;
   else if (mine) inner = `<div class="lines"><p class="line"><b>What is the secret word? You get one guess.</b></p></div>
     <label class="fld"><span>Your guess</span><input data-pin="guess" value="${esc(P.guess || g.guessText || '')}" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <button class="addbtn" data-pa="guess">${g.guessText ? 'Change Guess' : 'Submit Guess'}</button><p class="note">${g.guessText ? `You guessed <b>${esc(g.guessText)}</b>. The Host confirms it.` : 'The Host confirms it.'}</p>`;
+    <button class="addbtn" data-pa="guess">${g.guessText ? 'Change guess' : 'Submit guess'}</button><p class="note">${g.guessText ? `You guessed <b>${esc(g.guessText)}</b>. The Host confirms it.` : 'The Host confirms it.'}</p>`;
   else inner = `<div class="lines"><p class="line"><b>${nm(v, g.accused)} is guessing the word.</b></p></div>${g.grid ? `${gridOf(g)}` : ''}<p class="note">${g.guessText ? `Guess: <b>${esc(g.guessText)}</b>. ${isHost(v) ? 'Tap Right or Wrong.' : 'The Host confirms it.'}` : isHost(v) ? 'Waiting for the guess. The Host can also judge a spoken one.' : ''}</p>`;
   return stage('spy', `<span class="eyebrow">Guess</span><div class="big">${mine ? 'You' : nm(v, g.accused)}</div>${inner}`);
 }
@@ -251,7 +251,7 @@ function flipBody(v) {
   const odd = r.odd.map(id => nm(v, id)).join(' and ');
   const guess = r.guess ? ` ${nm(v, g.accused)} tapped <b>${esc(r.guess)}</b>.` : '';
   return stage('felt', `<span class="eyebrow">Round ${g.round} result</span><div class="lines"><p class="line"><b>${esc(r.text)}</b></p></div>
-    <p class="note">The Odd ${plural(r.odd.length, 'Card was', 'Cards were')} <b>${odd}</b>. The word was <b>${esc(r.word)}</b> (${esc(g.category)}).${guess}</p>`);
+    <p class="note">${oddRoleLine(r.odd.length, odd, r.word, g.category)}${guess}</p>`);
 }
 
 function scoreBody(v) {
@@ -267,6 +267,7 @@ function scoreBody(v) {
 
 function endedBody() { return stage('spy', `<span class="eyebrow">Room closed</span><h1 class="mid">The Host ended the game</h1><p class="note">Thanks for playing. Tap The Odd Card home to leave.</p>`); }
 
+const waitHost = '<p class="note">Waiting for the Host.</p>';
 function dockFor(v) {
   const g = v.game, host = isHost(v), id = v.me.id;
   switch (v.phase) {
@@ -277,13 +278,13 @@ function dockFor(v) {
       if (host) return next(g.play === 'deal' ? 'Go to the table' : 'Start clues', 'begin', { dis: !P.revealed && !ready });
       return next(ready ? 'Waiting for others' : 'I’m ready', 'ready', { dis: ready || !P.revealed });
     }
-    case 'table': return host ? next(g.tableRevealed ? `Next: Round ${g.round + 1}` : 'Reveal the cards', 'next') : '';
+    case 'table': return host ? next(g.tableRevealed ? `Next: Round ${g.round + 1}` : 'Reveal the cards', 'next') : waitHost;
     case 'clues': return g.speaker === id || host ? next(g.turn === g.turns - 1 ? 'Go to vote' : g.speaker === id ? 'I’m done' : 'Next', 'clueDone') : '';
     case 'vote': return host ? next('Close vote', 'closeVote', { cls: 'teal', dis: g.voted.length === 0 }) : '';
-    case 'reveal': return host ? next(g.accusedOdd ? 'Next: Odd Card guess' : 'Next', 'next') : '';
+    case 'reveal': return host ? next(g.accusedOdd ? 'Next: Odd Card guess' : 'Show the result', 'next') : waitHost;
     case 'guess': return host ? (g.grid ? `<button class="next red" data-pa="judge" data-right="0">Skip the guess</button><p class="note">A skipped guess counts as wrong.</p>` : `<div class="row2"><button class="next teal" data-pa="judge" data-right="1">Right</button><button class="next red" data-pa="judge" data-right="0">Wrong</button></div>`) : '';
-    case 'flip': return host ? next('Show scores', 'next') : '';
-    case 'score': return host ? next(g.win.status === 'win' ? 'Show the winner' : g.win.status === 'tie' ? 'Next: Tiebreak round' : `Next: Round ${g.round + 1}`, 'next') : '';
+    case 'flip': return host ? next('Show scores', 'next') : waitHost;
+    case 'score': return host ? next(g.win.status === 'win' ? 'Show the winner' : g.win.status === 'tie' ? 'Next: Tiebreak round' : `Next: Round ${g.round + 1}`, 'next') : waitHost;
     default: return '';
   }
 }
@@ -315,8 +316,8 @@ export function overHTML(isFlat) {
   const names = leaders.map(id => nm(v, id)).join(' &amp; ');
   const rows = v.players.filter(p => p.seat >= 0).map(p => { const odd = r.odd.includes(p.id);
     return `<div class="rv${leaders.includes(p.id) ? ' me' : ''}"><span class="nm">${esc(p.name)}</span><span class="tag ${odd ? 'black' : 'red'}">${odd ? 'Odd Card' : 'Word Holder'}${r.delta[p.id] ? ` +${r.delta[p.id]}` : ''}</span><span class="tot">${g.scores[p.id]}</span></div>`; }).join('');
-  const confetti = isFlat ? '' : `<div class="confetti" aria-hidden="true">${Array.from({ length: 44 }, (_, i) => `<i style="--x:${Math.round(Math.random() * 100)}%;--col:${['#F5C542', '#E5383B', '#1FB6B0', '#FFF7E6'][i % 4]};--d:${(0.3 + Math.random() * 0.06).toFixed(2)}s;--dl:${(Math.random() * 0.04).toFixed(2)}s;--dx:${Math.round(Math.random() * 120 - 60)}px;--r:${Math.round(360 + Math.random() * 540)}deg"></i>`).join('')}</div>`;
-  return `<div class="win ${oddWon ? 'spy' : 'agent'}" role="dialog" aria-modal="true" aria-label="Game over">${confetti}<div class="win-in">
+  const paper = isFlat ? '' : confetti();
+  return `<div class="win ${oddWon ? 'spy' : 'agent'}" role="dialog" aria-modal="true" aria-label="Game over">${paper}<div class="win-in">
     <span class="eyebrow">Game over after round ${g.round}</span><h1 class="headline">${names} win${leaders.length > 1 ? '' : 's'}!</h1>
     <p class="reason">${nm(v, leaders[0])} reached ${g.scores[leaders[0]]} points (target ${g.target}). ${esc(r.text)} The word was <b>${esc(r.word)}</b>.</p><div class="reveal">${rows}</div>
     ${isHost(v) ? '<button class="next" data-pa="again" style="margin-top:8px">Play again</button>' : '<p class="note">Waiting for the Host to start another game.</p>'}
