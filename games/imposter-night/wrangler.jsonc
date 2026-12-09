@@ -10,8 +10,9 @@
   ],
   // No not_found_handling: the Worker must see /api and /ws, and serves 404.html itself.
   // The Worker sees the front page first, so a page load on the old address can be sent to the new one
-  // (packages/hosts). Every other file still comes straight from public/ without running the Worker.
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"] },
+  // (packages/hosts). Every other file still comes straight from public/ without running the Worker; /api and /ws run it.
+  // run_worker_first must name /api/* and /ws/*: with a list, a request reaches the Worker only on a path it names.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/index.html", "/api/*", "/ws/*"] },
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
 }
