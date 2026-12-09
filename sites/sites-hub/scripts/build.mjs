@@ -1,18 +1,16 @@
-// Builds public/index.html from data/sites.json. The first site is the featured one.
+// Builds public/index.html from data/sites.json: one list, every site the same size, in the order of the file.
 import fs from 'node:fs';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
-const img = (s) => `<img src="/shots/${s.host}.jpg" width="960" height="600" alt="${esc(s.name)} home page">`;
-const [f, ...rest] = sites;
-const tile = (s) => `<li><a class="nk-tile" href="${url(s.host)}"><div class="nk-media">${img(s)}</div><div class="tile-text"><p class="nk-tile__name">${esc(s.name)}</p><p class="nk-tile__desc">${esc(s.desc)}</p><p class="nk-tile__host">${s.host}.hatethespurs.com</p></div></a></li>`;
+const tile = (s) => `<li><a class="row" href="${url(s.host)}"><span class="row__text"><span class="row__name">${esc(s.name)}</span><span class="row__desc">${esc(s.desc)}</span></span><span class="row__host">${s.host}.hatethespurs.com</span><svg class="row__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>`;
 const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small sites by Hate the Spurs</title>
-<meta name="description" content="Free, no sign-up. Each one is a small tool I use myself.">
+<meta name="description" content="Free, no sign-up.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,17 +23,13 @@ const html = `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nk-nav"><div class="wrap nk-nav__in"><a class="nk-nav__brand" href="/">Hate the Spurs</a></div></header>
 <main id="main">
-<section class="hero"><div class="wrap"><div class="hero__in">
-  <h1 class="display">Small sites I made and use.</h1>
-  <p class="lead">Free, no sign-up. Each one is a small tool I use myself.</p>
-</div></div></section>
-<section class="section alt" aria-labelledby="newest"><div class="wrap feature">
-  <a class="nk-media feature__shot" href="${url(f.host)}" tabindex="-1" aria-hidden="true">${img(f)}</a>
-  <div class="feature__text"><p class="sub">Newest</p><h2 class="title1" id="newest">${esc(f.name)}</h2><p class="muted">${esc(f.desc)}</p><p><a class="btn nk-btn nk-btn--primary" href="${url(f.host)}">Open ${esc(f.name)}</a></p></div>
+<section class="hero"><div class="wrap">
+  <h1 class="title1">Small sites I made and use.</h1>
+  <p class="lead">Free, no sign-up.</p>
 </div></section>
-<section class="section" aria-labelledby="else"><div class="wrap"><div class="nk-head"><h2 class="title1" id="else">Everything else</h2></div><ul class="tiles">${rest.map(tile).join('')}</ul></div></section>
+<section class="list" aria-label="All sites"><div class="wrap"><ul class="rows">${sites.map(tile).join('')}</ul></div></section>
 </main>
-<footer class="nk-footer"><div class="wrap nk-footer__in"><p class="nk-footer__sig">Made by Hate the Spurs.</p><p class="nk-footer__fine">Built and hosted on Cloudflare. Screenshots are taken from each live site.</p></div></footer>
+<footer class="nk-footer"><div class="wrap nk-footer__in"><p class="nk-footer__sig">Made by Hate the Spurs.</p><p class="nk-footer__fine">Built and hosted on Cloudflare.</p></div></footer>
 </body>
 </html>
 `;

@@ -14,8 +14,7 @@ Read this before a change, then open only the files listed for the feature.
 
 | Feature (user's view) | Files | Tests |
 |---|---|---|
-| Site list, "Newest" featured card | `data/sites.json` (order), `scripts/build.mjs` → `public/index.html` | `test/build.test.js` |
-| Screenshots of each site | `public/shots/*.jpg`, `scripts/shoot.mjs` (manual, needs Chromium) | `test/build.test.js` |
+| Site list (one grid of equal tiles) | `data/sites.json` (order), `scripts/build.mjs` → `public/index.html` | `test/build.test.js` |
 | Look and fonts | `public/site.css`, `public/ds/` (pinned design-system copy, don't edit) | n/a |
 | 404, robots, favicon | `public/404.html`, `public/robots.txt`, `public/favicon.svg` | n/a |
 | Security headers (strict CSP) | `src/worker.js` | n/a |
