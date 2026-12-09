@@ -28,9 +28,9 @@ export function reduce(room, actor, msg, now = Date.now(), rng = cryptoRng) {
       const existing = room.players.find((p) => p.host);
       if (existing) { existing.token = randToken(rng); return ok({ playerId: existing.id, token: existing.token, host: true }); }
     }
-    if (room.phase !== 'lobby') return err('This game already started.');
-    if (room.players.length >= MAX_PLAYERS) return err('This room is full.');
-    if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name.');
+    if (room.phase !== 'lobby') return err('This game already started. You can join when this round ends.');
+    if (room.players.length >= MAX_PLAYERS) return err(`This room is full. A game takes up to ${MAX_PLAYERS} players.`);
+    if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Pick a different one.');
     const p = { id: `p${room.nextId++}`, name, token: randToken(rng), host: !!msg.hostKey };
     room.players.push(p);
     room.scores[p.id] = 0;
