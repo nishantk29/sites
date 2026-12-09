@@ -5,6 +5,7 @@ import {
   checkNames, createGame, nextPrompt, currentRound, scoreRound, isFinished, standings,
   winnerLine, checkCount, timeLeft, formatClock,
 } from './engine.js';
+import { online } from './online.js';
 
 const app = document.getElementById('app');
 
@@ -86,6 +87,11 @@ function tick() {
 // One render path: rebuilds the screen, restarts the clock if the round is timing, and restores focus.
 function render({ focus = '[data-title]' } = {}) {
   stopClock();
+  if (state.view === 'online') {
+    online.draw(app, { fresh: true });
+    window.scrollTo(0, 0);
+    return;
+  }
   const inPlay = state.view === 'play';
   const body = inPlay ? playView() : views[state.view]();
   const nodes = inPlay && state.game && !isFinished(state.game) ? [header(), body] : [body];
@@ -119,6 +125,7 @@ const views = {
     h('div', { class: 'spacer' }),
     bottom(
       primary('Start a game', () => show('setup')),
+      secondary('Play on everyone’s phones', () => online.open()),
       secondary('How to play', () => show('how')),
       h('a', { class: 'f-btn f-btn--secondary', href: 'https://gamenight.hatethespurs.com/' }, 'All games'),
     ),
@@ -133,6 +140,7 @@ const views = {
       h('li', {}, 'Everyone else says out loud which statement they think is the lie.'),
       h('li', {}, 'Tap how many guessed right, then who. Each right guesser gets 1 point. The storyteller gets 1 point for each wrong guess.'),
       h('li', {}, 'Each person tells once per rotation. The final standings name the winner.'),
+      h('li', {}, 'To play on everyone’s phones, make a room and share the code. The storyteller marks the lie on their phone, and everyone votes on their own.'),
     ),
     h('div', { class: 'spacer' }),
     bottom(primary('Back', () => show('home'))),
@@ -411,6 +419,12 @@ function finalView() {
 }
 
 if (app) {
+  online.init({
+    show: () => show('online'),
+    redraw: () => { if (state.view === 'online') online.draw(app); },
+    home: () => show('home'),
+  });
+  state.view = online.showing ? 'online' : 'home';
   render({ focus: null });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 }

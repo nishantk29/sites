@@ -28,6 +28,22 @@ These rules are the single source of truth. `public/js/engine.js` and `test/engi
 2. When every prompt has been used, the deck reshuffles. The first prompt after a reshuffle is never the one that was just on screen.
 3. Skipping is only available while the storyteller is reading the prompt.
 
+## Playing on everyone's phones
+
+Play on everyone’s phones makes a room. Everyone else joins with its six-letter code, the QR code or the link, and types a name of up to 16 characters. The Host picks the discussion time and the rotations in the room. A room needs 3 to 10 people, and turns go in the order people joined.
+
+1. The storyteller sees the prompt and marks which statement is the lie on their own phone. Only that phone knows the lie until the answer shows. Typing the three statements is optional, up to 100 characters each; typed statements show on every phone.
+2. The storyteller taps Start the timer. Every phone shows the same clock, kept by the server, so a phone that sleeps shows the right time when it wakes.
+3. Voting opens when the timer reaches zero or anyone taps Ready to vote. Each guesser votes on their own phone and can change their vote until the answer shows. Each phone sees only its own vote and who has voted.
+4. The answer shows by itself once every guesser has voted. The storyteller or the Host can show it sooner; anyone who has not voted gets no point that round.
+5. Scoring is the same as on one phone: each right guess gets 1 point, and the storyteller gets 1 point for each wrong guess. A guesser who did not vote does not count as a wrong guess.
+6. If two phones tap Next round at once, the game moves on by one round, not two.
+7. People can join during a game. They vote from the next vote and get one turn to tell before the game ends. Someone who joins after the last round watches the standings until the Host starts again.
+8. Anyone can leave, and the Host can remove someone. A player who leaves loses their turns and their vote; if they were telling, the next storyteller starts. If fewer than 2 people are left, the game ends with the standings. If the Host's phone is away for 15 seconds, someone else can take over as Host.
+9. Ending the game (Host only) takes everyone back to the room, where the Host can change the time or the rotations.
+
+Rooms need an internet connection. The single-phone game works offline.
+
 ## Final standings
 
 1. The players are listed from the highest score down.
