@@ -1,8 +1,8 @@
-# Deploy on merge: when a change lands on main, deploy each game whose folder changed (and the hub),
+# Deploy on merge: when a change lands on main, deploy each game and site whose folder changed (and the hub),
 # with no laptop involved. Merging a pull request is the approval. Tests run first and a red suite
 # stops that app's deploy; a live check follows each deploy. The manual workflows (Deploy game, Deploy hub)
-# still work for redeploys. Not covered here, on purpose: Mafia Night (its own workflow, deploy-mafia-night.yml, with a
-# live smoke test; it also runs on merge), and everything under sites/.
+# still work for redeploys. Sites with a wrangler.jsonc are covered. Not covered, on purpose: Mafia Night (its own
+# workflow, deploy-mafia-night.yml, with a live smoke test; it also runs on merge) and reelmap (wrangler.toml).
 # Repo secrets it needs: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 name: Deploy on merge
 
@@ -12,6 +12,7 @@ on:
     paths:
       - 'games/**'
       - '!games/mafia-night/**'
+      - 'sites/**'
   # Started by the Automerge workflow, because a merge made with the workflow token does not trigger the push above.
   workflow_dispatch:
     inputs:
@@ -36,9 +37,11 @@ jobs:
         run: |
           before="${{ inputs.before || github.event.before }}"
           if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before" 2>/dev/null; then before=HEAD~1; fi
-          apps=$(git diff --name-only "$before" HEAD -- games | awk -F/ 'NF>2{print $2}' | sort -u | while read -r a; do
-            [ "$a" = mafia-night ] && continue
-            [ -f "games/$a/wrangler.jsonc" ] && echo "$a"
+          # Entries are folder paths (games/hub, sites/nyc-trains). Sites count too when they have a wrangler.jsonc;
+          # reelmap (wrangler.toml) is left out on purpose.
+          apps=$(git diff --name-only "$before" HEAD -- games sites | awk -F/ 'NF>2{print $1"/"$2}' | sort -u | while read -r d; do
+            [ "$d" = games/mafia-night ] && continue
+            [ -f "$d/wrangler.jsonc" ] && echo "$d"
           done | jq -R . | jq -sc .)
           echo "apps=$apps" >> "$GITHUB_OUTPUT"
           echo "Deploying: $apps"
@@ -64,18 +67,18 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: |
-          cd "games/$APP"
+          cd "$APP"
           if [ -f package-lock.json ]; then npm ci --no-workspaces; else echo "No package-lock.json; skipping npm ci."; fi
       - name: Test
         run: |
-          cd "games/$APP"
+          cd "$APP"
           if node -e 'process.exit(require("./package.json").scripts?.test ? 0 : 1)'; then npm test; else echo "No test script; skipping."; fi
       - name: "Build check (hub only, test gate and stale service-worker check)"
-        if: ${{ matrix.app == 'hub' }}
+        if: ${{ matrix.app == 'games/hub' }}
         run: cd games/hub && node scripts/build-deploy.mjs "$RUNNER_TEMP/games-home-deploy.js"
       - name: Deploy (wrangler deploy)
         run: |
-          cd "games/$APP"
+          cd "$APP"
           npx --yes wrangler@4.151.2 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -84,8 +87,8 @@ jobs:
       # only a workers.dev address are skipped. A failure turns the run red; it does not roll back.
       - name: Live check
         run: |
-          if [ "$APP" = hub ]; then host=gamenight.hatethespurs.com
-          else host=$(grep -o '"pattern": *"[^"]*"' "games/$APP/wrangler.jsonc" | head -1 | sed 's/.*: *"\(.*\)"/\1/'); fi
+          if [ "$APP" = games/hub ]; then host=gamenight.hatethespurs.com
+          else host=$(grep -o '"pattern": *"[^"]*"' "$APP/wrangler.jsonc" | head -1 | sed 's/.*: *"\(.*\)"/\1/'); fi
           if [ -z "$host" ]; then echo "No custom domain for $APP; skipping live check."; exit 0; fi
           for i in 1 2 3 4 5 6; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://$host/")
