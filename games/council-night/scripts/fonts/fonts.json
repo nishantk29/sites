@@ -29,17 +29,17 @@
    "split": false
   },
   {
-   "src": "scripts/fonts/src/alegreya-italic-var.woff2",
+   "src": "../../packages/game-kit/fonts/src/alegreya-italic-var.woff2",
    "out": "alegreya-italic-print",
    "split": false
   },
   {
-   "src": "scripts/fonts/src/alegreya-sans-400.woff2",
+   "src": "../../packages/game-kit/fonts/src/alegreya-sans-400.woff2",
    "out": "alegreya-sans-400-print",
    "split": false
   },
   {
-   "src": "scripts/fonts/src/alegreya-sans-700.woff2",
+   "src": "../../packages/game-kit/fonts/src/alegreya-sans-700.woff2",
    "out": "alegreya-sans-700-print",
    "split": false
   }

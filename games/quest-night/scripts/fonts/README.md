@@ -1,5 +1,8 @@
 # Web fonts: sources, subsetting and licences (FONTLOG)
 
+Quest Night no longer subsets any font (`fonts.json` lists none). Its old Alegreya sources were removed; the same
+files are in `packages/game-kit/fonts/src/` if it needs them again.
+
 `public/fonts/` holds subset copies of the fonts in `scripts/fonts/src/` (the unmodified upstream files, not deployed).
 They are made by hand with `scripts/fonts/subset.py` (fontTools 4.68.0 + brotli 1.2.1), not by a build step; the
 output and `manifest.json` are committed. `test/font-subset.test.js` fails if the output, the CSS or the service worker
