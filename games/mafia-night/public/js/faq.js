@@ -147,15 +147,15 @@ export function faqScreen() {
     ${qs.map(([q, a]) => `<details class="faq-q"><summary>${q}${ui('caret-down')}</summary><div class="faq-a">${a}</div></details>`).join('')}</section>`).join('');
   return `<header class="appbar">
     <a class="appbar-mark" href="#/" aria-label="Home page">${mafiaMarkSvg()}<span class="appbar-mark-label">Home</span></a>
-    <div class="appbar-title">How it works</div>
+    <div class="appbar-title">Rules and FAQ</div>
   </header>
   <main class="wrap faq">
-    <h1 class="phase-title">How it works and FAQ</h1>
-    <p class="lede">Short answers for Hosts and players.</p>
+    <h1 class="phase-title">Rules and FAQ</h1>
+    <p class="lede">Short answers for the Host and players.</p>
     <label class="field"><span>Search</span><input type="search" data-faq="search" placeholder="Try “tie”, “night”, “timer”" autocomplete="off"></label>
     <p class="muted" data-faq="none" hidden>Nothing matches. Try a different word.</p>
     ${groups}
-    <p class="faq-back"><a class="link" href="#/">Back to the home page</a></p>
+    <p class="faq-back"><a class="link" href="#/">Back to Mafia Night</a></p>
     ${siteFooter()}
   </main>`;
 }

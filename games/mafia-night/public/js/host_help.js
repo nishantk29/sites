@@ -39,9 +39,9 @@ function stepHelp(step) {
   const call = say ? [`Say: “${say}”`] : [];
   if (step.kind === 'identify') return { title: `${who}: who are they?`, lines: [`Wake nobody yet. Ask who the ${who} is.`, `Tap ${step.count > 1 ? 'each player' : 'the player'} in the app.`] };
   if (step.kind === 'info') {
-    return { title: `${who}: no choice to make`, lines: [...(call.length ? call : [`${who} wakes only if the script says so.`]), 'Nothing to tap but the Done button. Read the lines on screen.'] };
+    return { title: `${who}: no choice to make`, lines: [...(call.length ? call : [`${who} wakes only if the script says so.`]), 'Nothing to pick. Read the lines on screen, then tap Next.'] };
   }
-  if (step.type === 'execCheck') return { title: `${who}: show the card`, lines: [...call, 'Tap Show card, then show them the card.', 'Close the card and tap Done.'] };
+  if (step.type === 'execCheck') return { title: `${who}: show the card`, lines: [...call, 'Tap Reveal, then show them the card.', 'Tap the card to close it, then tap Next.'] };
   if (step.type === 'investigate') return { title: `${who}: show the card`, lines: [...call, 'Tap the player they point to.', 'Then show them the result card. Do not say it aloud.'] };
   if (step.spent) return { title: `${who}: used up`, lines: [`${who} has no uses left.`, 'Tap Skip, and read the close-your-eyes line.'] };
   if (step.targets === 0) return { title: `${who}: yes or no`, lines: [...call, 'Tap their yes or no answer.'] };

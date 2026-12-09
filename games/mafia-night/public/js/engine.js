@@ -384,9 +384,9 @@ export function stepScript(step, room) {
   if (step.hint) notes.push(step.hint);
   else if (step.kind === 'action' && step.actors.length === 1 && !step.key.startsWith('meeting:')) notes.push(`Tap ${nameOf(room, step.actors[0])} on the shoulder so only they wake.`);
   if (step.spent) notes.push('Used up: tap Skip.');
-  if (step.type === 'execCheck') notes.push('Tap Show card in the app, then show them the card.');
+  if (step.type === 'execCheck') notes.push('Tap Reveal in the app, then show them the card.');
   else if (step.kind === 'action' && !step.spent) {
-    notes.push(step.targets === 0 ? 'Tap their yes / no answer in the app.' : `Tap the ${step.targets > 1 ? `${step.targets} players` : 'player'} they point to.`);
+    notes.push(step.targets === 0 ? 'Tap their yes or no answer in the app.' : `Tap the ${step.targets > 1 ? `${step.targets} players` : 'player'} they point to.`);
     if (step.type === 'investigate') notes.push('Then show them the result card.');
   }
   return { say, then: cues.close, notes };
@@ -427,8 +427,8 @@ export function stepGesture(step, result) {
     const m = /^(.+) is (MAFIA|NOT Mafia)\.$/.exec(result.text || '');
     if (step.type === 'investigate' && m) {
       return m[2] === 'MAFIA'
-        ? { kind: 'yesno', text: `Nod your head / Thumbs up — ${m[1]} is Mafia` }
-        : { kind: 'yesno', text: `Shake your head / Thumbs down — ${m[1]} is not Mafia` };
+        ? { kind: 'yesno', text: `Nod or give a thumbs up (${m[1]} is Mafia)` }
+        : { kind: 'yesno', text: `Shake your head or give a thumbs down (${m[1]} is not Mafia)` };
     }
   }
   return { kind: 'ack', text: 'Give them a nod: choice recorded' };
