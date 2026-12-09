@@ -10,7 +10,7 @@ import { buildBoard } from '../../src/lib/board.js';
 import names from '../../src/data/stop-names.json' with { type: 'json' };
 
 const fx = (f) => fs.readFileSync(new URL(`../fixtures/${f}`, import.meta.url));
-const nameOf = (id) => names[id] || '';
+const nameOf = (id, sys) => names[sys]?.[id] || '';
 const timesSq = { id: 'sub:127', sys: 'subway', stopIds: ['127', '725', '902', 'R16'], feeds: ['nqrw', '1234567'] };
 const penn = { id: 'lirr:237', sys: 'lirr', stopIds: ['237'], feeds: ['lirr'] };
 const hob = { id: 'path:HOB', sys: 'path', code: 'HOB', feeds: ['path'] };
@@ -74,6 +74,14 @@ describe('arrivalsFor', () => {
     const g = arrivalsFor([f], timesSq, f.ts, nameOf);
     expect(g.length).toBeGreaterThan(0);
     for (const x of g) { expect(x.times.length).toBeLessThanOrEqual(3); expect(x.headsign).not.toBe(''); }
+  });
+  it('names a subway terminal by its subway stop, not the LIRR stop with the same id', () => {
+    const s242 = { sys: 'subway', stopIds: ['103'] };
+    const one = { ts: 1000, arrivals: { '103N': [['1', 1100, '101N']], '103S': [['1', 1200, '142S']] } };
+    const g = arrivalsFor([one], s242, 1000, nameOf);
+    expect(g.find((x) => x.dir === 'N').headsign).toBe('Van Cortlandt Park-242 St');
+    expect(g.find((x) => x.dir === 'S').headsign).toBe('South Ferry');
+    expect(nameOf('101', 'lirr')).toBe('Inwood');
   });
   it('works on the real LIRR feed for Penn Station', () => {
     const f = decodeFeed(fx('lirr.pbf'));

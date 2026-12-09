@@ -9,7 +9,7 @@ const DIR_LABEL = { N: 'Uptown', S: 'Downtown' };
  * @param {Array<import('./decode.js').CompactFeed>} feeds compact feeds that may serve this station
  * @param {{ sys: 'subway'|'lirr', stopIds: string[] }} station
  * @param {number} now epoch seconds
- * @param {(stopId: string) => string} nameOf stop_id -> station name ('' if unknown)
+ * @param {(stopId: string, sys: 'subway'|'lirr') => string} nameOf stop_id in that system -> station name ('' if unknown)
  * @returns {Array<{ route: string, dir: string, dirLabel: string, headsign: string, times: number[] }>}
  */
 export function arrivalsFor(feeds, station, now, nameOf) {
@@ -24,7 +24,7 @@ export function arrivalsFor(feeds, station, now, nameOf) {
         const secs = t - now;
         if (secs < -GRACE_S || secs > MAX_AHEAD_S) continue;
         const dir = station.sys === 'subway' ? stopId.slice(-1) : '';
-        const headsign = nameOf(station.sys === 'subway' ? last.replace(/[NS]$/, '') : last) || last;
+        const headsign = nameOf(station.sys === 'subway' ? last.replace(/[NS]$/, '') : last, station.sys) || last;
         const key = `${route}|${dir}|${headsign}`;
         if (!groups.has(key)) groups.set(key, { route, dir, dirLabel: DIR_LABEL[dir] || '', headsign, times: [] });
         groups.get(key).times.push(Math.max(0, secs));
