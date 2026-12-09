@@ -26,12 +26,12 @@ export function cleanNames(list) {
     .map((n) => String(n ?? '').replace(/\s+/g, ' ').trim())
     .filter((n) => n.length > 0);
   if (names.length < MIN_PLAYERS) return { error: `Add at least ${MIN_PLAYERS} players.` };
-  if (names.length > MAX_PLAYERS) return { error: `Up to ${MAX_PLAYERS} players.` };
+  if (names.length > MAX_PLAYERS) return { error: `Up to ${MAX_PLAYERS} players can play.` };
   if (names.some((n) => n.length > NAME_MAX)) return { error: `Names can be ${NAME_MAX} letters or fewer.` };
   const seen = new Set();
   for (const n of names) {
     const key = n.toLowerCase();
-    if (seen.has(key)) return { error: 'Two players share a name.' };
+    if (seen.has(key)) return { error: 'Two players share a name. Change one of them.' };
     seen.add(key);
   }
   return { names };
