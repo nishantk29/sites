@@ -11,6 +11,6 @@
     "sync-kit": "node scripts/sync-kit.mjs",
     "check-kit": "node scripts/sync-kit.mjs --check",
     "new-game": "node scripts/new-game.mjs",
-    "test": "node --test scripts/*.test.mjs packages/rooms/test/*.test.mjs"
+    "test": "node --test scripts/*.test.mjs packages/rooms/test/*.test.mjs packages/nk-design-system/test/*.test.mjs"
   }
 }
