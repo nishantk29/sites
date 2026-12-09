@@ -12,26 +12,28 @@ Search any movie or show and see which countries and streaming services carry it
 |---|---|
 | <img src="docs/screenshots/home-desktop-light.png" alt="Home page on desktop, light theme"> | <img src="docs/screenshots/title-desktop-dark.png" alt="Title page on desktop, dark theme"> |
 
-All screenshots are in [docs/screenshots](docs/screenshots). They were taken on the live site with real TMDB data.
+All screenshots are in [docs/screenshots](docs/screenshots). They show the look before the move to the shared design system; regenerate them with `npm run screenshots` (360 and 390 px phones, a phone on its side at 844x390, a 768 px tablet and a 1280 px laptop, light and dark).
 
 ## Features
 
 - **Instant search.** Debounced (200 ms) as you type, stale requests aborted, posters, year and type in the list. Full keyboard support: `/` focuses search, arrow keys move, Enter opens, Escape closes. Built on the ARIA combobox pattern.
 - **Availability by service.** Each service lists the countries that carry the title as flag and code chips, split into stream, free, with ads, rent and buy. Services are sorted by country count, with your services first.
 - **Filters.** Multi-select type chips with live counts, "Only my services", and a country filter that matches codes or names.
-- **Where can I watch from a country.** Pick a country to see every service that has the title there, with the TMDB watch link as "More options".
+- **Watch from a country.** Pick a country to see every service that has the title there, with the TMDB watch link as "More options".
 - **My services.** Searchable provider picker. Saved in localStorage, highlighted and sorted first.
-- **My VPN.** Saved in localStorage, ExpressVPN by default. Watch it tailors its steps to it.
-- **Watch it.** One sheet per service and country: a Shortcuts link, the official CLI command with a copy button, plain manual steps, and a link to the service. See [Watch it](#watch-it).
+- **My VPN.** Saved in localStorage, ExpressVPN by default. Watch it uses that VPN's own help pages for its steps.
+- **Watch it.** One sheet per service and country: a Shortcuts link, the official CLI command with a copy button, plain manual steps, and a link to the service. On a laptop the sheet has two columns: country, VPN and the service link on the left, the ways to switch on the right. See [Watch it](#watch-it).
 - **Preview mode.** With no TMDB token the API returns `503 {"error":"not_configured"}` and the app says so plainly, then serves fictional sample titles with generated typographic posters. Every feature works in preview.
-- **Themes.** Light and dark follow the system, with a toggle that persists. AA contrast, visible focus rings, 44 px targets, reduced motion respected.
-- **Small.** Vanilla TypeScript and esbuild, no framework. About 45 kB of JS and 24 kB of CSS before compression, plus one 21 kB display face.
+- **Family look.** Built on the shared nk design system (taken from `packages/nk-design-system` in this repo at build time and served under `/ds`): warm paper, Geist, 3 px ink outlines, 4 px corners, hard offset shadows, and Reelmap's brick red as the one accent.
+- **Two panes.** Every page is a lead pane (the search, or the title with its picture and region choice) and a side pane (recent and sample titles, results, or the services). They stack on phones and sit side by side from 60rem and on a phone held sideways; a title's lead stays in view while the services scroll.
+- **Themes.** Light and dark follow the system setting only; there is no switch, and a theme saved by an older version is ignored. AA contrast, accent focus rings, 44 px targets, and all motion off under reduced motion.
+- **Small.** Vanilla TypeScript and esbuild, no framework. About 58 kB of JS and 20 kB of app CSS before compression, plus the design system's CSS and the Geist variable font.
 
 ## Stack
 
 - Cloudflare Worker (TypeScript) serving static assets and a validated TMDB proxy under `/api/*`
 - Client: vanilla TypeScript, bundled with esbuild, code-split preview data
-- Tests: Vitest for logic and the Worker, Playwright for end-to-end flows at 390 and 1280 px
+- Tests: Vitest for logic, the Worker and the design system copy; Playwright for end-to-end flows at 390 and 1280 px, plus layout checks at 360, 844x390 and 1280 px
 
 ## Architecture
 
@@ -72,13 +74,14 @@ For `wrangler dev`, put it in `.dev.vars` (git-ignored) as `TMDB_READ_ACCESS_TOK
 
 ### Deploy layouts
 
-- `wrangler.toml` deploys the Worker `reelmap` with the `dist/public` assets directory on the custom domain `watch.hatethespurs.com`.
+- `wrangler.jsonc` deploys the Worker `reelmap` with the `dist/public` assets directory on the custom domain `watch.hatethespurs.com`.
+- It deploys on merge to `main`, like every other app (`.github/workflows/deploy-on-merge.yml`): tests, `wrangler deploy` (which runs `npm run build` first), then a live check. The TMDB secret lives on the Worker, so deploys keep it.
 - `npm run build:embedded` writes `dist-embedded/worker.js`: one ES module with every static file inlined as base64 plus a content-type map. Upload it through the Cloudflare API as a single module, no assets upload step.
 
 ## Tests
 
 ```sh
-npm test            # Vitest: grouping, filters, validation, Watch it builders, Worker proxy
+npm test            # Vitest: grouping, filters, validation, Watch it builders, Worker proxy, design system import
 npm run e2e         # Playwright, Chromium at 390x844 and 1280x800
 BASE_URL=https://watch.hatethespurs.com npm run e2e   # same suite against a live site
 PREVIEW=1 BASE_URL=https://watch.hatethespurs.com npm run e2e   # live site still in preview mode (no token)
@@ -93,8 +96,8 @@ The e2e run starts two local servers: one in preview mode and one in live mode a
 
 A website cannot connect or switch a VPN, and Reelmap says so in the sheet. What it does:
 
-1. **iPhone, iPad or Mac.** You build one shortcut called "Reelmap Watch" once, following the numbered recipe in the sheet. The Run button opens `shortcuts://run-shortcut?name=Reelmap%20Watch&input=text&text=<CC>|<url>`. The shortcut splits the input, switches the VPN (Proton VPN's "Connect to region" action takes a country; for the others it uses Apple's Set VPN with per-country configurations you installed, or asks you to pick the country), waits, and opens the link. Reelmap does not ship a `.shortcut` file, because Apple only signs them with `shortcuts sign` on macOS.
-2. **Computer.** The official CLI command for your VPN and the country, with a copy button: `expressvpnctl` (Linux), `nordvpn` (Linux), `protonvpn connect --country` (Linux), `mullvad relay set location` (Linux, macOS, Windows). Surfshark and Norton VPN document no scriptable country option, so the sheet says so.
+1. **Shortcut (iPhone, iPad or Mac).** You build one shortcut called "Reelmap Watch" once, following the numbered recipe in the sheet. The Run button opens `shortcuts://run-shortcut?name=Reelmap%20Watch&input=text&text=<CC>|<url>`. The shortcut splits the input, switches the VPN (Proton VPN's "Connect to region" action takes a country; for the others it uses Apple's Set VPN with per-country configurations you installed, or asks you to pick the country), waits, and opens the link. Reelmap does not ship a `.shortcut` file, because Apple only signs them with `shortcuts sign` on macOS.
+2. **Command line.** The official CLI command for your VPN and the country, with a copy button: `expressvpnctl` (Linux), `nordvpn` (Linux), `protonvpn connect --country` (Linux), `mullvad relay set location` (Linux, macOS, Windows). Surfshark and Norton VPN document no scriptable country option, so the sheet says so.
 3. **Step by step.** Plain manual steps for any VPN, always including "Fully close and reopen the streaming app so it re-detects your region."
 4. **Open the service.** TMDB gives no per-service title ids, so the link opens the service's own search for the title, or the TMDB watch page when there is no known search URL. The label says which.
 
@@ -108,7 +111,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 Streaming availability data is provided by [JustWatch](https://www.justwatch.com).
 
-The display face is Instrument Serif, under the SIL Open Font License (see `public/fonts/OFL-instrument-serif.txt`).
+The typeface is Geist, under the SIL Open Font License (see `packages/nk-design-system/fonts/geist-OFL.txt`).
 
 ## License
 
