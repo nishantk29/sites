@@ -112,7 +112,7 @@ test('loadFresh: success stores a copy and reports fresh', async () => {
   const r = await loadFresh({ fetchImpl: jsonRes(good()), storage, now: 1000 });
   assert.equal(r.status, 'fresh'); assert.equal(r.categories.length, 1);
   assert.equal(JSON.parse(storage.m[FRESH_KEY]).at, 1000);
-  assert.equal(freshLine('fresh'), 'Fresh questions loaded.'); assert.equal(freshLine('builtin'), 'Using the built-in set.');
+  assert.equal(freshLine('fresh'), 'Fresh questions loaded.'); assert.equal(freshLine('builtin'), 'Fresh questions didn’t load, so you’ll play with the built-in clues.');
 });
 test('loadFresh: a recent saved copy is used without a request', async () => {
   const storage = mem(); await loadFresh({ fetchImpl: jsonRes(good()), storage, now: 1000 });

@@ -2,21 +2,21 @@
   {
     "host": "receipts",
     "name": "Policy Receipts",
-    "desc": "What New York politicians promised, and whether they kept it."
+    "desc": "What New York politicians promised and what they actually did, with a source for every item."
   },
   {
     "host": "nyctrains",
     "name": "NYC Trains",
-    "desc": "The next subway, LIRR and PATH trains at the stops you save."
+    "desc": "Live arrival times for the subway, LIRR and PATH stations you save."
   },
   {
     "host": "reelmap",
     "name": "Reelmap",
-    "desc": "Where a movie or show is streaming, by country and service."
+    "desc": "Search for a movie or show to see which streaming services carry it in each country."
   },
   {
     "host": "gamenight",
     "name": "Game Night",
-    "desc": "Party games for one room, played on everyone’s phone."
+    "desc": "Party games to play together in the same room. Most need only one phone."
   }
 ]

@@ -7,8 +7,8 @@ A trivia board game for the living room. Six categories, five clues each, two ro
 ## Ways to play
 
 - **Host a game**: the Host's device runs a room. Players tap Join a game and type the code, or open `/#join=CODE`. For a TV, open `/#tv=CODE` on a laptop: a read-only screen that shows the board and never an answer.
-- **One phone, no room**: one device, no network. The Host taps who buzzed. Installs as a PWA and works offline; a game in progress is saved and can be resumed.
-- **Teams**, **one or two rounds**, and a **board editor** (your own categories and finals, stored in the Host's browser, with JSON export and import).
+- **Play on one phone**: one device, no network. The Host taps who buzzed. Installs as a PWA and works offline; a game in progress is saved and can be resumed.
+- **Teams**, **one or two rounds**, and **Edit clues** (your own categories and finals, stored in the Host's browser; **Copy my clues** and **Add pasted clues** move them between devices as JSON).
 
 Rules: [RULES.md](RULES.md). Look: [DESIGN.md](DESIGN.md).
 
@@ -33,7 +33,7 @@ Each room is one Durable Object holding the whole board. A phone is sent `viewOf
 
 ## Fresh questions
 
-The Host's lobby asks `GET /api/fresh` in the background and adds up to 10 extra categories named `Fresh: <subject>` to the pool. The built-in set is always there and is what a game uses if the fetch is slow (3 seconds), fails or returns nothing; starting a game never waits for it. The lobby says "Fresh questions loaded." or "Using the built-in set."
+The Host's lobby asks `GET /api/fresh` in the background and adds up to 10 extra categories named `Fresh: <subject>` to the pool. The built-in set is always there and is what a game uses if the fetch is slow (3 seconds), fails or returns nothing; starting a game never waits for it. The lobby says "Fresh questions loaded." or "Fresh questions didn’t load, so you’ll play with the built-in clues."
 
 - **Source:** [Open Trivia DB](https://opentdb.com), free, no key. Only the Worker calls it, with a category id and nothing else, so no user data leaves. It allows 1 request per 5 seconds per IP, so the Worker fetches one subject at a time, at most once every 6 seconds, backs off for a minute on a rate-limit answer, and keeps results in the Cache API for 12 hours. The browser keeps its copy in localStorage for 6 hours (`cb.fresh`). Session tokens are not used: the Worker is stateless and the cache already avoids repeats within a day.
 - **Safety:** only 10 family-safe subjects (general knowledge, science and nature, geography, history, art, film, music, sports, animals, mythology), a word block list, and only questions that still make sense without their answer choices. HTML entities are decoded, anything with markup characters is dropped, text is capped (clue 280, answer 90, name 40), and the browser re-validates it all and renders text only.

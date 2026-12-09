@@ -33,7 +33,7 @@ test('every preloaded module is in the service worker PRECACHE', () => {
   for (const u of importGraph()) assert.ok(sw.includes(`'${u}'`), `${u} missing from sw.js PRECACHE`);
 });
 
-test('head: og tags with the 512 icon, and black-translucent status bar like the other games', () => {
+test('head: og tags with the 512 icon, and the default status bar over the light paper page', () => {
   const idx = read('index.html'); const head = idx.slice(0, idx.indexOf('</head>'));
   const og = (p) => head.match(new RegExp(`<meta property="og:${p}" content="([^"]+)">`))?.[1];
   assert.equal(og('title'), 'The Gilded Chamber');
@@ -41,5 +41,6 @@ test('head: og tags with the 512 icon, and black-translucent status bar like the
   assert.equal(og('type'), 'website');
   assert.match(og('image') || '', /^https:\/\/gildedchamber\.hatethespurs\.com\/icons\/icon-512\.png$/);
   assert.ok(fs.existsSync(new URL('icons/icon-512.png', pub)), 'icon-512.png is missing');
-  assert.match(head, /<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">/);
+  // paper look (2026-12-09): the page is light, so the status bar keeps its default dark text (as Last Letter)
+  assert.match(head, /<meta name="apple-mobile-web-app-status-bar-style" content="default">/);
 });

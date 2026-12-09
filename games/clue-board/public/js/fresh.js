@@ -38,4 +38,4 @@ export async function loadFresh({ fetchImpl = globalThis.fetch, storage = null, 
   } catch { return fallback; } finally { clearTimeout(timer); }
 }
 
-export const freshLine = (status) => (status === 'fresh' ? 'Fresh questions loaded.' : status === 'loading' ? 'Checking for fresh questions…' : 'Using the built-in set.');
+export const freshLine = (status) => (status === 'fresh' ? 'Fresh questions loaded.' : status === 'loading' ? 'Looking for fresh questions…' : 'Fresh questions didn’t load, so you’ll play with the built-in clues.');

@@ -37,9 +37,9 @@ try {
   await host.page.getByRole('button', { name: /Seat options for Player 2/ }).click();
   await host.page.locator('#rn').fill('Ben'); await host.page.getByRole('button', { name: 'Save name' }).click();
   L.check('start is enabled with two seats', !(await host.page.getByRole('button', { name: 'Start the canal era' }).isDisabled()));
-  await click(host, 'Show QR');
+  await click(host, 'Show QR code');
   L.check('QR shows', await host.page.locator('.qrbox svg').isVisible());
-  await click(host, 'Hide QR');
+  await click(host, 'Hide QR code');
 
   for (const [p, nm] of [[cal, 'Cal'], [dee, 'Dee']]) {
     await p.goto('/');
@@ -63,8 +63,8 @@ try {
   L.check('round 1 has 1 action', await visible(host, 'Action 1 of 1'));
   await click(host, 'Canal link'); L.check('canal link costs £3', await balIs(host, '£14'), await bal(host));
   await click(host, 'Take a loan'); L.check('loan adds £30', await balIs(host, '£44'), await bal(host));
-  await click(host, 'Merchant'); L.check('merchant adds £5', await balIs(host, '£49'));
-  await host.page.getByRole('button', { name: /Income spaces/ }).click();
+  await click(host, 'Merchant bonus'); L.check('merchant adds £5', await balIs(host, '£49'));
+  await host.page.getByRole('button', { name: /Change income/ }).click();
   await host.page.getByRole('button', { name: 'More spaces' }).click(); await click(host, 'Move income');
   await host.page.getByRole('button', { name: /Add VP/ }).click(); await host.page.getByRole('button', { name: 'More VP' }).click(); await click(host, 'Save VP');
   await click(host, 'Other cost'); await host.page.locator('#amt').fill('4'); await host.page.getByRole('button', { name: 'Spend', exact: true }).click();
