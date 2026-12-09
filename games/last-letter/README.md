@@ -1,6 +1,6 @@
 # Last Letter
 
-A word chain for the car. Say it out loud.
+A word game for the car. Each word starts with the last letter of the one before.
 
 Two to eight players. Players say words out loud, one at a time; the driver can play by ear, and one passenger's phone is the referee. Each player has three lives. The last player with lives wins.
 
