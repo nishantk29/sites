@@ -96,6 +96,20 @@ for (const app of process.argv.slice(2)) {
     if (m.text < 5) bad(`${label}: the page is blank`);
     await ctx.close();
   }
+  // Every screen size, not just a phone: a small phone, a phone on its side, a tablet and a laptop. A page that
+  // scrolls sideways at any of them is a warning (an error for strict apps); a screenshot of each is kept.
+  for (const [label, width, height] of [['360', 360, 740], ['landscape', 844, 390], ['768', 768, 1024], ['1280', 1280, 800]]) {
+    const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: 'light', deviceScaleFactor: 1 });
+    const page = await ctx.newPage();
+    await page.goto(base + '/', { waitUntil: 'networkidle' }).catch(() => {});
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth).catch(() => 0);
+    if (over > 1) {
+      const f = `the page scrolls sideways by ${over}px at ${width}x${height}`;
+      if (STRICT.has(app)) bad(f); else console.log(`::warning title=${app} (${label})::${f}`);
+    }
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${path.basename(app)}-${label}.png`), fullPage: false }).catch(() => {});
+    await ctx.close();
+  }
   srv.close();
 }
 await browser.close();
