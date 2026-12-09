@@ -342,6 +342,20 @@ function reduceOnce(t, actor, msg, rng, now) {
   }
 }
 
+// ---- host role ------------------------------------------------------------------------------------------------------
+// Moves the host role to a seat that plays on its own phone: that phone gets the new host key and every seat on the old
+// host phone. Called by the Room only (a take over after the host phone dropped, or the host handing over), never from a
+// phone's message, because it needs the new key. how: 'claim' | 'handover'.
+export function makeHost(t, seatId, key, now, how) {
+  const seat = seatById(t, seatId);
+  if (!seat || seat.where !== 'remote' || seat.open) return err('Pick a player who is on their own phone.');
+  for (const s of t.seats) s.host = false;
+  seat.host = true; seat.where = 'local'; seat.token = undefined;
+  t.hostKey = key; t.hostLeft = undefined;
+  log(t, now, seat, how === 'claim' ? `${seat.name} took over as host after the host phone dropped.` : `The host handed the table to ${seat.name}.`);
+  return ok({ seatId: seat.id, name: seat.name });
+}
+
 // ---- views -----------------------------------------------------------------------------------------------------------
 // What one phone gets. Money and VP are public at a Brass table (spends are made openly), so the only secrets are the
 // rejoin tokens and the host key: they never appear in any view.
