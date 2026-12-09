@@ -16,7 +16,7 @@ const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x
 
 test('the five per-game variables are set on :root, with the Gilded Chamber colours', () => {
   const css = read('styles.css');
-  assert.match(css, /--f-accent:#F07A22; --f-on-accent:#2A0606; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#0B0B0D; --f-ink:#F6F2EA;/);
+  assert.match(css, /--f-accent:#F07A22; --f-on-accent:#2A0606; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#F4EFE6; --f-ink:#1B1A17;/); // paper and ink (2026-12-09)
 });
 
 test('the display font is Geist everywhere; no page names a third face', () => {
@@ -42,9 +42,10 @@ test('buttons come in the kit\'s three looks: filled primary, outlined secondary
   const danger = rules(css, '.btn.danger').at(-1);
   assert.match(danger, /background:transparent/);
   assert.match(danger, /color:var\(--mafia\)/);
-  assert.match(danger, /border:2px solid var\(--mafia\)/);
+  assert.match(danger, /border:3px solid var\(--mafia\)/); // the family's 3px outline (2026-12-09)
   const base = rules(css, '.btn')[0];
-  assert.match(base, /border-radius:var\(--f-r-field\)/);
+  assert.match(base, /border-radius:var\(--f-r-inset\)/); // 4px corners, never a pill
+  assert.match(base, /border:3px solid var\(--f-ink\)/);
   assert.match(rules(css, '.btn.ghost')[0], /background:transparent/);
 });
 
@@ -73,14 +74,19 @@ test('the footer holds only the low-light switch and Credits, no list of games',
   assert.match(fn, /dimBtn\(/);
 });
 
-test('the error title is at least 4.5:1 on both the normal and the low-light page', () => {
+test('the error title is at least 4.5:1 on the light, dark and low-light page', () => {
   const css = read('redesign.css');
   const title = rules(css, '.err-title').at(-1);
-  assert.match(title, /color:var\(--brass\)/);
-  const normal = read('styles.css').match(/:root\{\s*--room:(#[0-9A-Fa-f]{6}); [\s\S]*?--brass:(#[0-9A-Fa-f]{6});/);
-  assert.ok(normal, 'base tokens not found');
-  assert.ok(ratio(normal[2], normal[1]) >= 4.5, `brass on room is ${ratio(normal[2], normal[1]).toFixed(2)}:1`);
-  const dim = read('styles.css').match(/html\[data-dim="1"\]\{\s*--room:(#[0-9A-Fa-f]{6});/);
-  assert.ok(dim, 'dim tokens not found');
-  assert.ok(ratio(normal[2], dim[1]) >= 4.5, `brass on dim room is ${ratio(normal[2], dim[1]).toFixed(2)}:1`);
+  assert.match(title, /color:var\(--f-ink\)/); // ink on paper (2026-12-09)
+  const s = read('styles.css');
+  const pick = (block, name) => block.match(new RegExp(`--${name}:(#[0-9A-Fa-f]{6})`))?.[1];
+  const light = s.match(/:root\{\s*\/\* the family's five per-game variables[\s\S]*?\n\}/)?.[0];
+  const dark = s.match(/@media \(prefers-color-scheme:dark\)\{\s*:root\{[\s\S]*?\}\s*\}/)?.[0];
+  const dim = s.match(/html\[data-dim="1"\]\{[\s\S]*?\}/)?.[0];
+  for (const [name, block] of [['light', light], ['dark', dark], ['low light', dim]]) {
+    assert.ok(block, `${name} tokens not found`);
+    const ink = pick(block, 'f-ink'), bg = pick(block, 'f-bg');
+    assert.ok(ink && bg, name);
+    assert.ok(ratio(ink, bg) >= 4.5, `${name}: ink on paper is ${ratio(ink, bg).toFixed(2)}:1`);
+  }
 });

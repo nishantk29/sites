@@ -95,10 +95,11 @@ test('all setup copy passes the copy lint, has no em dashes, and nothing is Lime
   for (const f of ['public/setup.css', 'public/js/setup_ui.js', 'public/js/setup_flow.js', 'public/js/presets.js']) assert.ok(!/limelight/i.test(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')), f);
 });
 
-test('CSS: 44px dots and targets, Big Shoulders for headings, 0 radius buttons, no loops, reduced motion honoured', () => {
+test('CSS: 44px dots and targets, the display face for headings, family buttons (4px corners, 3px ink outline), no loops, reduced motion honoured', () => {
   const css = fs.readFileSync(new URL('../public/setup.css', import.meta.url), 'utf8');
   assert.match(css, /\.gs-dot\{width:38px;height:44px/); assert.match(css, /--display-gilded/);
-  assert.match(css, /\.gs-pri\{[^}]*border-radius:0/); assert.match(css, /\.gs-sec\{[^}]*border-radius:0/);
+  // paper look (2026-12-09): the primary and secondary use the family's 4px corner and 3px ink outline, never a pill or square
+  for (const b of ['gs-pri', 'gs-sec']) { assert.match(css, new RegExp(`\\.${b}\\{[^}]*border:3px solid var\\(--f-ink\\)`)); assert.match(css, new RegExp(`\\.${b}\\{[^}]*border-radius:var\\(--f-r-inset\\)`)); }
   assert.ok(!/animation[^;{]*infinite/.test(css)); assert.ok(!/font-size:\.[0-7]\d*rem/.test(css.replace(/\.8125rem/g, '')), 'nothing under 13px');
   const flow = fs.readFileSync(new URL('../public/js/setup_flow.js', import.meta.url), 'utf8');
   assert.match(flow, /reduced/); assert.ok(!/\bleft:|\btop:|\bwidth:/.test(flow.slice(flow.indexOf('slide.animate'))), 'slide animates transform and opacity only');

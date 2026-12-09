@@ -147,7 +147,7 @@ export function makeTable(ctx) {
         <button class="btn ghost" data-a="restartAsk">Restart game</button>
         <button class="btn ghost" data-a="abandon">End game</button></div>` : ''}
       ${gameControls || ''}
-      ${script ? `<h3 class="sub">Host Script</h3><div class="script">${script}</div>` : ''}
+      ${script ? `<h3 class="sub">Host script</h3><div class="script">${script}</div>` : ''}
       <h3 class="sub">Players</h3><ul class="dash-list">${players || '<li class="muted">Nobody else yet.</li>'}</ul>
       <p class="muted">“Replace” opens a seat mid-game: the next person who joins takes it over with the same secret card. “Make host” hands you off.</p>
       <h3 class="sub">Table screen</h3><p class="muted">Open this on a TV or laptop everyone can see. It never shows anything secret.</p>
@@ -238,13 +238,16 @@ export function makeTable(ctx) {
 }
 
 // ------------------------------------------------------------ FAQ (collapsible, with a quick search)
-export function faqPage(groups, esc, ui, title = 'Questions and answers') {
-  return `<main class="wrap game faq"><p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/rules">How to play</a></p>
-    <section class="stage"><h1 class="phase-title">${esc(title)}</h1>
+// Two panes like every page: the title and the search lead, the answers sit beside them. `head` is the page's header block,
+// `foot` its footer (both from app.js).
+export function faqPage(groups, esc, ui, title = 'Questions and answers', head = '', foot = '') {
+  return `<main class="wrap game faq duo">${head}
+    <div class="pane lead"><section class="hero"><h1 class="wordmark" tabindex="-1">${esc(title)}</h1>
     <label class="field"><span>Search</span><input type="search" data-faq="search" placeholder="Try “tie”, “veto”, “roles”, “timer”" autocomplete="off"></label>
-    <p class="muted" data-faq="none" hidden>Nothing matches. Try a different word.</p></section>
-    ${groups.map(([g, qs]) => `<section class="stage faq-group"><h2 class="block-title">${esc(g)}</h2>${qs.map(([q, a]) => `<details class="faq-q"><summary>${esc(q)}</summary><div class="faq-a">${a}</div></details>`).join('')}</section>`).join('')}
-  </main>`;
+    <p data-faq="none" hidden>Nothing matches. Try a different word.</p></section>
+    <p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/rules">How to play</a></p></div>
+    <div class="pane side">${groups.map(([g, qs]) => `<section class="stage faq-group"><h2 class="block-title">${esc(g)}</h2>${qs.map(([q, a]) => `<details class="faq-q"><summary>${esc(q)}</summary><div class="faq-a">${a}</div></details>`).join('')}</section>`).join('')}
+    ${foot}</div></main>`;
 }
 export function wireFaqSearch(root) {
   root.addEventListener('input', (e) => {

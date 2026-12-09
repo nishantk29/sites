@@ -3,11 +3,11 @@
 A hidden-role voting game for 5 to 10 people in the same room, played on their own phones in the browser.
 
 **Play it: [gilded.hatethespurs.com](https://gilded.hatethespurs.com)**
-[![Live site](https://img.shields.io/badge/live-gilded.hatethespurs.com-e8792b?style=flat)](https://gilded.hatethespurs.com)
+[![Live site](https://img.shields.io/badge/live-gilded.hatethespurs.com-f07a22?style=flat)](https://gilded.hatethespurs.com)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable_Objects-SQLite-f38020?style=flat)
 ![PWA](https://img.shields.io/badge/PWA-offline_ready-5a0fc8?style=flat)
-![Tests](https://img.shields.io/badge/tests-368_passing-2ea44f?style=flat)
+![Tests](https://img.shields.io/badge/tests-406_passing-2ea44f?style=flat)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-f7df1e?style=flat&logo=javascript&logoColor=black)
 
 <p align="center">
@@ -28,6 +28,8 @@ A hidden-role voting game for 5 to 10 people in the same room, played on their o
   steps back over a secret look.
 - House rules and table presets, a public chat with a claims log, a TV table screen, low-light mode and an FAQ.
 - Installable PWA that works offline, plus printable cards for groups that want physical play.
+- The Game Night family look: warm paper, ink outlines and one orange accent, light or dark with the system, and two
+  panes side by side on tablets, laptops and phones held sideways. See [DESIGN.md](DESIGN.md).
 
 ## Stack
 
@@ -51,7 +53,7 @@ local Durable Object.
 ## Tests
 
 ```sh
-npm test        # 369 unit and integration tests (node:test), about 35 s
+npm test        # 406 unit and integration tests (node:test), about 35 s
 ```
 
 The suite covers the rules at every table size, every win path, the play modes, host tools, undo and redo, and
@@ -102,7 +104,8 @@ Actions workflow is in `docs/github-workflows/deploy.yml`. See [docs/deploying.m
 ## Credits
 
 - An original game in the hidden-role policy family. The names, wording and art are its own.
-- Fonts: Big Shoulders Display, Alegreya, Alegreya Sans and Rubik (SIL OFL 1.1); Special Elite (Apache 2.0).
+- Fonts: the web pages use Geist (SIL OFL 1.1) from the Game Night kit. The printable cards keep Big Shoulders Display,
+  Alegreya and Alegreya Sans (SIL OFL 1.1) and Special Elite (Apache 2.0).
 - Interface icons: [Phosphor](https://phosphoricons.com) (MIT).
 - Sister apps: [Mafia Night](https://mafia.hatethespurs.com) and [Quest Night](https://avalon.hatethespurs.com).
 

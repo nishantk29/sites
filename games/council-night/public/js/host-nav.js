@@ -29,7 +29,7 @@ export function hostNav(view, uiIn = {}) {
 
   if (view.phase === 'nominate') {
     const mine = g.speaker === me.id; const forS = host && !mine && isPhys(g.speaker);
-    const pass = chip('Pass the Gavel', [skipMsg()]);
+    const pass = chip('Pass the gavel', [skipMsg()]);
     if (!mine && !forS) return host ? need(`Waiting for ${nameOf(view, g.speaker)} to nominate`, 'speaker', pass) : null;
     const t = ui.nominee && g.alive.includes(ui.nominee) && ui.nominee !== g.speaker && !g.ineligible.includes(ui.nominee) ? ui.nominee : null;
     if (!t) return need('Choose a Chancellor', 'nominee', pass);
@@ -46,7 +46,7 @@ export function hostNav(view, uiIn = {}) {
     }
     const idle = voters.filter((id) => !g.voted.includes(id));
     if (!host || !idle.length) return null;
-    return need(`Waiting for ${idle.length} ${plural(idle.length, 'vote', 'votes')}`, 'votes', chip('Skip the Rest (Nay)', idle.map(skipMsg)));
+    return need(`Waiting for ${idle.length} ${plural(idle.length, 'vote', 'votes')}`, 'votes', chip('Count the rest as Nay', idle.map(skipMsg)));
   }
 
   if (view.phase === 'legislate') {
@@ -58,18 +58,18 @@ export function hostNav(view, uiIn = {}) {
     }
     const sp = g.speaker === me.id; const ch = g.nominee === me.id;
     if (g.leg === 'speaker') {
-      const rand = chip('Random Discard', [skipMsg()]);
+      const rand = chip('Random discard', [skipMsg()]);
       if (!sp) return host ? need(`Waiting for ${nameOf(view, g.speaker)} to discard`, 'speaker', rand) : null;
       if (!Number.isInteger(ui.card) || ui.card < 0 || ui.card > 2) return need('Pick a policy to discard', 'card', rand);
       return ready('Discard this policy', { type: 'discard', i: ui.card });
     }
     if (g.leg === 'veto') {
-      const refuse = chip('Refuse the Veto', [skipMsg()]);
+      const refuse = chip('Refuse the veto', [skipMsg()]);
       if (!sp) return host ? need(`Waiting for ${nameOf(view, g.speaker)} to answer the veto`, 'speaker', refuse) : null;
       if (ui.veto == null) return need('Agree to the veto, or refuse it', 'veto', refuse);
       return ready(ui.veto ? 'Agree to the veto' : 'Refuse the veto', { type: 'vetoReply', accept: !!ui.veto });
     }
-    const rand = chip('Random Enact', [skipMsg()]);
+    const rand = chip('Random enact', [skipMsg()]);
     if (!ch) return host ? need(`Waiting for ${nameOf(view, g.nominee)} to enact`, 'speaker', rand) : null;
     if (!Number.isInteger(ui.card) || ui.card < 0 || ui.card > 1) return need('Pick a policy to enact', 'card', rand);
     return ready('Enact this policy', { type: 'enact', i: ui.card });
@@ -77,7 +77,7 @@ export function hostNav(view, uiIn = {}) {
 
   if (view.phase === 'power') {
     const pw = g.power; const mine = g.speaker === me.id; const forS = host && !mine && isPhys(g.speaker);
-    const skip = chip('Skip the Power', [skipMsg()]);
+    const skip = chip('Skip the power', [skipMsg()]);
     if (!mine && !forS) return host ? need(`Waiting for ${nameOf(view, g.speaker)} to use the power`, 'speaker', skip) : null;
     if (pw === 'peek') return ready('Done looking', { type: 'peekDone' });
     const ok = (id) => g.alive.includes(id) && id !== g.speaker && !(pw === 'investigate' && g.investigated.includes(id)) && !(pw === 'special' && g.exiled.includes(id));

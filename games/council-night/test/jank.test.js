@@ -24,7 +24,8 @@ test('the first room view over the connecting placeholder does not start a secon
 });
 
 test('partitions use the divider tokens and whole-pixel borders', () => {
-  assert.ok((read('styles.css').match(/--divider:var\(--rule\);--divider-strong:var\(--rule-strong\);/g) || []).length >= 2);
+  // one theme block since the paper look (2026-12-09), so the aliases are declared once
+  assert.ok((read('styles.css').match(/--divider:var\(--rule\);--divider-strong:var\(--rule-strong\);/g) || []).length >= 1);
   for (const f of CSS) {
     const c = read(f);
     assert.doesNotMatch(c, /border(-top|-bottom|-left|-right)?(-color)?:\s*(\d+px solid )?var\(--rule\)[;}]/, f);

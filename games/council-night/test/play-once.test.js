@@ -17,15 +17,18 @@ test('no infinite or repeating animation anywhere (CSS, inline styles, JS)', () 
     assert.doesNotMatch(src, /iterations\s*:\s*(Infinity|[2-9]|\d{2,})/, f);
   }
 });
-test('the sun holds its resting pose (a two-minute turn does not fit the 400ms budget, 2026-10-29)', () => {
-  const css = strip(rd('redesign.css'));
-  assert.match(css, /\.sun-spin\{transform-origin:400px 400px;animation:none\}/);
-  assert.match(css, /@keyframes gc-turn\{to\{transform:rotate\(360deg\)\}\}/); // 360deg = the resting pose, so no jump at the end
+// Paper look (2026-12-09): the sun rays and the turning sun are gone, so there is no decoration left to loop or stop.
+// The home page's one moving part is the Boss mask, which plays once per tap or blink and stops.
+test('no sun or background scene is left in the page (paper look, 2026-12-09)', () => {
+  const css = strip(rd('redesign.css')) + strip(rd('transit.css')) + strip(rd('styles.css'));
+  assert.doesNotMatch(css, /\.sun-spin|gc-turn|--sun:|\.bg-art/);
+  assert.doesNotMatch(rd('index.html'), /class="bg-art"|sun-spin/);
 });
-test('reduced motion and effects off show that final frame with no motion', () => {
+test('reduced motion and effects off stop the Boss mask with no motion', () => {
   const css = strip(rd('redesign.css'));
-  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{[^@]*\.sun-spin,[^{]*\{animation:none!important\}/);
-  assert.match(css, /\.fx-off \.sun-spin,[^{]*\{animation:none!important\}/);
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.gc-mask\.tilt,\.gc-mask\.blink \.gm-eye\{animation:none !important\}\}/);
+  assert.match(css, /\.fx-off \.gc-mask\.tilt,\.fx-off \.gc-mask\.blink \.gm-eye\{animation:none !important\}/);
+  assert.match(css, /\.gc-mask\.tilt\{animation:gc-tilt \d+ms[^}]* 1 both/);
 });
 test('the setup look (html[data-gs]) only applies in the lobby: off screens the attribute is removed, not set to ""', () => {
   const app = rd('js/app.js');
