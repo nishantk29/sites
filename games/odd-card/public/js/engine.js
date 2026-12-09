@@ -119,9 +119,9 @@ export function checkWin(scores, target) {
 // ---- state --------------------------------------------------------------
 export function validateSettings(s) {
   const names = (s.names || []).map(x => String(x).trim());
-  if (names.length < MIN_PLAYERS || names.length > MAX_PLAYERS) throw new Error(`Players must be ${MIN_PLAYERS}-${MAX_PLAYERS}`);
+  if (names.length < MIN_PLAYERS || names.length > MAX_PLAYERS) throw new Error(`You need ${MIN_PLAYERS} to ${MAX_PLAYERS} players`);
   const target = s.target ?? DEFAULT_TARGET;
-  if (!Number.isInteger(target) || target < MIN_TARGET || target > MAX_TARGET) throw new Error(`Target must be ${MIN_TARGET}-${MAX_TARGET}`);
+  if (!Number.isInteger(target) || target < MIN_TARGET || target > MAX_TARGET) throw new Error(`The target must be ${MIN_TARGET} to ${MAX_TARGET} points`);
   const mode = s.mode ?? 'classic';
   if (!MODES.includes(mode)) throw new Error('Mode must be classic or grid');
   const laps = s.laps ?? DEFAULT_LAPS;

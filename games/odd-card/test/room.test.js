@@ -53,7 +53,7 @@ test('start needs 4 players and the host; settings are validated', () => {
   must(reduce(t.room, {}, { type: 'join', name: 'P3' }));
   assert.match(act(t.room, t.ids[1], { type: 'start' }).error, /Host/);
   assert.match(act(t.room, t.host, { type: 'settings', mode: 'weird' }).error, /Classic or Grid/);
-  assert.match(act(t.room, t.host, { type: 'settings', target: 11 }).error, /4–10/);
+  assert.match(act(t.room, t.host, { type: 'settings', target: 11 }).error, /4 to 10/);
   assert.match(act(t.room, t.ids[1], { type: 'settings', target: 5 }).error, /Host/);
   must(act(t.room, t.host, { type: 'settings', mode: 'grid', target: 8 }));
   must(act(t.room, t.host, { type: 'start' }));

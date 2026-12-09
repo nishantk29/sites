@@ -137,14 +137,16 @@ test('animations toggle lives in Settings, not the Host menu', () => {
   assert.match(appSrc.slice(appSrc.indexOf('function settingsSheet')), /sw\('anim'/);
 });
 
-test('home has Host, Join, Rules & FAQ and Settings as kit buttons, and a 4-step How to Play list', () => {
+test('home has Host, Join, Rules & FAQ and Settings as kit buttons, and a How to play with a goal, 5 steps and an example', () => {
   const home = appSrc.slice(appSrc.indexOf('function homeHTML'), appSrc.indexOf('function dealBody'));
   assert.match(appSrc, /const action = \(act, label, cap, look = 'secondary'\) => `<div class="action"><button class="f-btn f-btn--\$\{look\}" data-act="\$\{act\}">\$\{label\}<\/button>/);
   assert.match(home, /action\('play', 'Host a game', [^)]*, 'primary'\)/);
   assert.match(home, /action\('phones', 'Join a game'/);
   assert.match(home, /action\('faq', 'Rules &amp; FAQ'/);
   assert.match(home, /action\('settings', 'Settings'/);
-  assert.equal((home.match(/<li><b>/g) || []).length, 4);
+  assert.match(home, /<p class="goal">Catch the Odd Card/);
+  assert.equal((home.match(/<li>/g) || []).length, 5);
+  assert.match(home, /<p class="example">For example, /);
 });
 
 test('every public file except sw.js is precached, so the app opens offline', () => {
