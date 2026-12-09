@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { HUB, allGamesLink, creditsFooter } from '../public/js/games.js';
+import { HUB, allGamesLink, allGamesMenuItem, creditsFooter } from '../public/js/games.js';
 
 const read = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
 const app = read('js/app.js');
@@ -52,4 +52,13 @@ test('menu pill: weight 700, min-height 48px, press scale only under prefers-red
   assert.match(rule, /min-height:48px/);
   assert.equal((css.match(/\.more-pill:active\{transform/g) || []).length, 1);
   assert.match(css, /\n@media \(prefers-reduced-motion:no-preference\)\{\.more-pill:active\{transform:scale\(var\(--f-press-scale\)\)\}\}/);
+});
+
+test('menu sheets: both the host menu and the phone menu hold an All games row to the hub (same tab, 44px+ row)', () => {
+  assert.equal(allGamesMenuItem(), '<a class="mbtn" href="https://gamenight.hatethespurs.com">All games</a>');
+  assert.match(app, /<button class="mbtn" data-act="home">The Odd Card home<\/button>\s*\$\{allGamesMenuItem\(\)\}/);
+  assert.match(read('js/phones.js'), /<button class="mbtn" data-act="settings">Settings<\/button>\s*\$\{allGamesMenuItem\(\)\}/);
+  assert.doesNotMatch(allGamesMenuItem(), /target=/);
+  assert.match(css, /\.mbtn\{[^}]*min-height:52px/);
+  assert.match(css, /a\.mbtn\{text-decoration:none\}/);
 });

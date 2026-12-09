@@ -249,6 +249,7 @@ function playScreen() {
         <li>Ones are wild, unless the bid is ones.</li>
         <li>Call liar to count the table. The loser drops a die.</li>
       </ul>
+      <a class="f-btn f-btn--secondary" href="${HUB}">All games</a>
       <button type="button" class="f-btn f-btn--danger" data-act="end">End game</button>
     </section>` : '';
   const dock = view.menu ? '' : `<div class="dock">${primary}${call}${secondary}</div>`;

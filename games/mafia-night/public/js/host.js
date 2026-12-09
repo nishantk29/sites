@@ -109,6 +109,7 @@ function settingsSheet() {
       ${S.view?.phase && S.view.phase !== 'lobby' ? `<button type="button" class="btn ghost" data-a="menuOpen" data-v="tools">${ui('tools')} Table tools</button>` : ''}
       ${S.mode === 'host' && S.view?.nightVersion >= 3 && S.view?.phase !== 'lobby' ? `<button type="button" class="btn ghost" data-a="menuOpen" data-v="gy">${ui('skull')} Graveyard</button>` : ''}
       <button type="button" class="btn ghost" data-a="menuOpen" data-v="roles">${ui('rules')} Roles in this game</button>
+      <a class="btn ghost" href="https://gamenight.hatethespurs.com/">${ui('caret-down', 'ui-back')} All games</a>
     </div>
     <div class="rules"><button type="button" class="rule" role="switch" aria-checked="${on}" data-a="toggleAnim">
       <span class="rule-text"><span class="rule-title">Animations</span><span class="rule-desc">Night and day scenes, card flips and the win screen. Off keeps everything still.</span></span>

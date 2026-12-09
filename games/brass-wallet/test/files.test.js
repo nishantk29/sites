@@ -36,3 +36,12 @@ test('files: sheets are modal (screen inert, aria-modal, focus moves in) and tap
   assert.match(css, /\.credits summary\{[^}]*min-height:44px/);
   assert.ok(!/Not shipped/.test(css), 'stale mockup comment is gone');
 });
+test('files: the Menu sheet has an All games row to the hub (same tab, 44px row, before Leave table)', () => {
+  const app = fs.readFileSync('public/js/app.js', 'utf8'), css = fs.readFileSync('public/styles.css', 'utf8');
+  assert.match(app, /const HUB = 'https:\/\/gamenight\.hatethespurs\.com';/);
+  assert.match(app, /const hubRow = \(\) => `<li><a class="rowmain" href="\$\{HUB\}">\$\{icon\('grid'\)\}<span class="t"><b>All games<\/b><\/span><\/a><\/li>`/);
+  assert.match(app, /\$\{hubRow\(\)\}\$\{row\('leave', 'left', 'Leave table'\)\}/);
+  assert.doesNotMatch(app.match(/const hubRow[^\n]*/)[0], /target=/);
+  assert.match(css, /\.rows li>a\.rowmain\{[^}]*text-decoration:none/);
+  assert.match(css, /\.rows li>button\.rowmain,\.rows li>a\.rowmain\{[^}]*min-height:44px/);
+});

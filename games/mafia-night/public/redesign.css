@@ -263,6 +263,7 @@ h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.appbar-title,.faq-q
 html[data-fx="off"] .night-progress i{transition:none}
 .menu-list{display:grid;gap:var(--s2);margin-bottom:var(--s4)}
 .menu-list .btn{width:100%;justify-content:flex-start;white-space:nowrap}
+.menu-list .ui-back{transform:rotate(90deg)} /* the caret points left, like the home screen's All games link */
 
 /* Night script: one step per screen */
 .cues.one{display:block}

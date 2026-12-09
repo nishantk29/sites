@@ -83,6 +83,7 @@ export function makeTable(ctx) {
     const priv = S.ui.private;
     return `<section class="pane-sec" aria-label="Table Tools"><h2 class="block-title">Table Tools</h2>
       <p class="muted">Results go to everyone and into the log, drawn by the server so nobody can fudge them. Private rolls stay on this phone.</p>
+      <div class="btn-row"><a class="btn ghost" href="https://gamenight.hatethespurs.com/">All games</a></div>
       <div class="tool-grid">
         <button type="button" class="tool-btn" data-a="coin">${ui('coin')}<span>Flip a coin</span></button>
         <div class="tool-btn as-box">${ui('dice')}<span>Roll</span>

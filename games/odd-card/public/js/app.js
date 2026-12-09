@@ -8,7 +8,7 @@ import * as Su from './setup.js';
 import { backClosesSheets } from './back-sheet.js';
 import { parseDeepLink } from './deep-link.js';
 import { morePillHtml, morphFrom, morphBack } from './more-pill.js';
-import { allGamesLink, creditsFooter } from './games.js';
+import { allGamesLink, allGamesMenuItem, creditsFooter } from './games.js';
 // Back (Android Back, the iOS edge swipe) closes the top sheet first, the same as a tap on its backdrop. The win and
 // round-over screens have no backdrop action, so Back leaves them alone.
 const backNav = backClosesSheets(() => {
@@ -200,6 +200,7 @@ function menuSheet() {
     <button class="mbtn" data-act="faq">Rules &amp; FAQ</button>
     <button class="mbtn" data-act="settings">Settings</button>
     <button class="mbtn" data-act="home">The Odd Card home</button>
+    ${allGamesMenuItem()}
     <button class="mbtn danger" data-act="newGame">Restart game</button></div>${conf}
     <button class="mbtn" style="margin-top:14px;justify-content:center" data-act="close">Close</button>`;
 }

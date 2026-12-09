@@ -137,6 +137,7 @@ async function joinCode(raw) {
 }
 
 // ---- screens -----------------------------------------------------------------------------------------------------------
+const HUB = 'https://gamenight.hatethespurs.com';
 const dock = (inner) => `<div class="dock">${inner}</div>`;
 // Table screens (setup, wallet, end of round, scoring, game over): the Menu pill sits at the top of the dock.
 const tableDock = (inner = '') => dock(morePillHtml({ label: 'Menu', act: 'more', open: A.sheet?.kind === 'more' }) + inner);
@@ -320,9 +321,10 @@ function sheetHtml(v) {
   if (sh.kind === 'more') {
     // The Menu (from the pill): only actions Brass already has. Show QR / Hide QR is host, room mode, after setup.
     const row = (act, ic, label, extra = '') => `<li><button class="rowmain" data-act="${act}"${extra}>${icon(ic)}<span class="t"><b>${label}</b></span></button></li>`;
+    const hubRow = () => `<li><a class="rowmain" href="${HUB}">${icon('grid')}<span class="t"><b>All games</b></span></a></li>`; // same tab
     const qrRow = me().host && A.mode === 'room' && v.code && v.phase !== 'setup';
     return wrap('Menu', `<h2 class="disp" style="font-size:var(--xl)">Menu</h2>
-   <ul class="rows">${row('page', 'book', 'Table log', ' data-page="log"')}${qrRow ? row('qr', 'qr-f', A.qr ? 'Hide QR' : 'Show QR') : ''}${row('leave', 'left', 'Leave table')}</ul>
+   <ul class="rows">${row('page', 'book', 'Table log', ' data-page="log"')}${qrRow ? row('qr', 'qr-f', A.qr ? 'Hide QR' : 'Show QR') : ''}${hubRow()}${row('leave', 'left', 'Leave table')}</ul>
    ${qrRow && A.qr ? `<p class="sm tint">Players join with code <b style="color:var(--ink);letter-spacing:.08em">${esc(v.code)}</b></p>${qrBox(v.code)}` : ''}`, 'menu-sh');
   }
   if (sh.kind === 'menu') {

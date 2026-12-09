@@ -3,6 +3,7 @@
 import { h, money, field, drafts } from './dom.js';
 
 const nameOf = (g, id) => g.units.find((u) => u.id === id)?.name ?? '';
+const HUB = 'https://gamenight.hatethespurs.com/';
 const btn = (label, onclick, look = 'secondary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${look}`, onclick, ...extra }, label);
 let peek = false; let peekKey = ''; // reset on every new clue, so the answer is never already showing // the Host's "show me the answer" toggle; off by default so a TV never shows it by accident
 
@@ -52,6 +53,7 @@ function hostTools(g, api) {
       g.canUndo ? btn('Undo last move', () => api.send({ type: 'undo' })) : null,
       h('form', { class: 'adjust', onsubmit: (e) => { e.preventDefault(); const d = Number(amt.value); if (d) { delete drafts['adj-amt']; api.send({ type: 'adjust', unit: sel.value, delta: d }); } } },
         sel, amt, h('button', { type: 'submit', class: 'f-btn f-btn--secondary' }, 'Fix score')),
+      h('a', { class: 'f-btn f-btn--secondary', href: HUB }, 'All games'), // same tab
       g.phase === 'over' ? null : btn('End game', () => { if (confirm('End the game now and show the final scores?')) api.send({ type: 'end' }); }, 'danger')));
 }
 
