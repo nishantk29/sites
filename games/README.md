@@ -15,5 +15,5 @@ Every Game Night game lives here, one folder each. Live apps keep their own `wra
 | `two-truths` | Built (dinner), not live yet |
 | `table-questions` | Built (dinner conversation cards), not live yet |
 | `imposter-night` | Placeholder (README only) |
-| `code-breaker` | Built (solo Mastermind), not live yet |
+| `code-breaker` | Live (solo Mastermind) |
 | `spark`, `code-duel`, `deduce`, `odd-one-out` | Placeholders (README only) |
