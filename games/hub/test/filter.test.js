@@ -23,17 +23,17 @@ test('Road trip with 4 people: the two road-trip games that take 4, both now liv
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'road-trip', n: 4 })))), ['bluff', 'lastletter']);
 });
 test('situation x player count x style combinations narrow the shelf together', () => {
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 4 })))), ['bluff', 'clue', 'lastletter', 'odd', 'table', 'truths'], 'Brass Wallet is a helper tool, not a game: it never shows in the filters');
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'big-group', n: 5 })))), ['clue', 'gilded', 'mafia', 'odd', 'quest', 'table', 'truths']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 4 })))), ['bluff', 'clue', 'imposter', 'lastletter', 'odd', 'table', 'truths'], 'Brass Wallet is a helper tool, not a game: it never shows in the filters');
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'big-group', n: 5 })))), ['clue', 'gilded', 'imposter', 'mafia', 'odd', 'quest', 'table', 'truths']);
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'dinner', style: 'own-phones' })))), ['bluff', 'odd']);
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ style: 'secret-roles', n: 6 })))), ['gilded', 'mafia', 'quest']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ style: 'secret-roles', n: 6 })))), ['gilded', 'imposter', 'mafia', 'quest']);
   assert.deepEqual(ids(all.filter((g) => S.matches(g, st({ style: 'no-setup', n: 12 })))), ['table'], 'No setup for 12: Table Questions (2-12), Two Truths stops at 10');
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 12 })))), ['mafia', 'odd', 'table'], '12 or more: Mafia has no upper limit, The Odd Card and Table Questions go up to 12');
 });
 test('the search matches the name and the alternate names, case-insensitively, and combines with the filters', () => {
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'AVALON' })))), ['quest']);
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'werewolf' })))), ['mafia']);
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'night', n: 4 })))), [], 'Mafia and Quest are Night games but do not fit 4');
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'night', n: 4 })))), ['imposter'], 'Mafia and Quest are Night games but do not fit 4; Imposter Night does (4 to 10)');
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: '   ' })))).length, visibleGames().filter((g) => g.kind === 'game').length, 'a blank search is no search');
 });
 test('the live count reads as a sentence: plural, singular, the group size, the situation, the style and the search', () => {
