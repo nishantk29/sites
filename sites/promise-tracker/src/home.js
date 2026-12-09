@@ -73,11 +73,12 @@ export function searchPeople(politicians, q) {
  * ZIP lookup. An NYC ZIP points to the people holding a citywide seat (the
  * mayor), plus the House member for the matching Census ZCTA when known.
  */
-export function lookupZip(zip, { zips, politicians, citywideSeats = ['nyc-mayor'], zctaCd = null } = {}) {
+export function lookupZip(zip, { zips, politicians, citywideSeats = ['nyc-mayor'], zctaCd = null, on = new Date().toISOString().slice(0, 10) } = {}) {
   const z = String(zip || '').trim();
   if (!/^\d{5}$/.test(z)) return { kind: 'invalid', zip: z };
   if (!zips.includes(z)) return { kind: 'outside', zip: z };
-  const people = politicians.filter((p) => citywideSeats.includes(p.seat));
+  // Only whoever holds the seat on this day; former and incoming mayors don't represent the ZIP.
+  const people = politicians.filter((p) => citywideSeats.includes(p.seat) && (!p.termStart || p.termStart <= on) && (!p.termEnd || p.termEnd >= on));
   const districts = zctaCd?.[z] || [];
   const house = [];
   for (const d of districts) {
@@ -108,7 +109,7 @@ function card({ p, score, s }) {
   const ph = cardPhoto(p);
   const scored = score != null;
   const avatar = ph
-    ? `<span class="nk-official__photo"><img src="${esc(ph.src)}" width="${Number(ph.width) || 450}" height="${Number(ph.height) || 550}" alt="" loading="lazy" decoding="async"></span>`
+    ? `<span class="nk-official__photo"><img src="${esc(ph.src)}" data-initials="${esc(initials(p.name))}" width="${Number(ph.width) || 450}" height="${Number(ph.height) || 550}" alt="" loading="lazy" decoding="async"></span>`
     : `<span class="nk-official__initials" aria-hidden="true">${esc(initials(p.name))}</span>`;
   const scoreLine = scored
     ? `<span class="nk-official__score official__score--on"><b class="num">${score.toFixed(1)}</b> <span class="sub">/ 10</span></span>`
@@ -151,7 +152,10 @@ function zipResult(zip, opts) {
   if (r.kind === 'invalid') return '<p class="find-result" role="status">Type a 5-digit ZIP code, like 11372.</p>';
   if (r.kind === 'outside') return `<p class="find-result" role="status">${esc(r.zip)} isn’t a New York City ZIP code. We only cover New York City so far.</p>`;
   const list = [...r.people, ...r.house];
-  return `<div class="find-result" role="status"><p>${esc(r.zip)} is in New York City. The mayor represents the whole city${r.house.length ? `, and ${r.house.length === 1 ? 'this House member represents' : 'these House members represent'} this ZIP code` : ''}:</p>${list.length ? `<ul class="plain-list">${list.map((p) => `<li><a href="/${esc(p.id)}/">${esc(p.name)}</a>, ${esc(p.chamber === 'house' ? officeLine(p) : p.office)}</li>`).join('')}</ul>` : ''}${r.house.length ? '<p class="foot">The House member comes from the Census ZCTA with this number, which often but does not always match a USPS ZIP code.</p>' : ''}</div>`;
+  const lead = r.people.length
+    ? `The mayor represents the whole city${r.house.length ? `, and ${r.house.length === 1 ? 'this House member represents' : 'these House members represent'} this ZIP code` : ''}:`
+    : r.house.length ? `${r.house.length === 1 ? 'This House member represents' : 'These House members represent'} this ZIP code:` : 'We don’t have its representatives on record yet.';
+  return `<div class="find-result" role="status"><p>${esc(r.zip)} is in New York City. ${lead}</p>${list.length ? `<ul class="plain-list">${list.map((p) => `<li><a href="/${esc(p.id)}/">${esc(p.name)}</a>, ${esc(p.chamber === 'house' ? officeLine(p) : p.office)}</li>`).join('')}</ul>` : ''}${r.house.length ? `<p class="foot">The House ${r.house.length === 1 ? 'member comes' : 'members come'} from the Census area with this number, which usually matches the postal ZIP code but not always.</p>` : ''}</div>`;
 }
 
 function hero(featured, fs, { q, zip, zipOpts }) {
@@ -171,7 +175,7 @@ function hero(featured, fs, { q, zip, zipOpts }) {
       <div class="nk-field-row">${SEARCH_ICON}<input type="search" name="q" id="name-q" value="${esc(q)}" placeholder="Zohran Mamdani" autocomplete="off" spellcheck="false"><button type="submit" class="nk-btn nk-btn--primary">Search</button></div>
     </form>
     <form class="hero__zip" method="get" action="/#find" id="find">
-      <div class="nk-field"><label for="zip">Or your NYC ZIP code</label><input id="zip" name="zip" class="num" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="11217" value="${esc(zip)}"></div>
+      <div class="nk-field"><label for="zip">Or your NYC ZIP code</label><input id="zip" name="zip" class="num" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="11372" value="${esc(zip)}"></div>
       <button class="nk-btn nk-btn--secondary" type="submit">Look up</button>
     </form>
     ${zipResult(zip, zipOpts)}
@@ -188,15 +192,15 @@ function featuredBlock(p, s, neu = s) {
   const n = (sec) => p.items.filter((i) => i.section === sec).length;
   const thumb = p.photo?.thumb;
   const sb = statusBar(c, { label: `Where the ${s.total} promises stand` });
-  const weight = s.day != null && s.full ? ` The score is weighted by time in office: <span class="num">${num(Math.max(0, Math.min(s.day, s.full)))}</span> of <span class="num">${num(s.full)}</span> days so far.` : '';
+  const weight = s.day != null && s.full ? ` Day <span class="num">${num(Math.max(0, Math.min(s.day, s.full)))}</span> of <span class="num">${num(s.full)}</span> in this term.` : '';
   return `<section class="section alt feat" aria-labelledby="feat-h"><div class="wrap">
   <div class="sec-h"><h2 class="title1" id="feat-h">The first full scorecard</h2><p class="lead"><span class="num">${s.total}</span> promises, each checked against official records every week.</p></div>
   <article class="fcard">
     <div class="fcard__who">
       <div class="fcard__id">${thumb ? `<img src="${esc(thumb.src)}" width="${Number(thumb.width)}" height="${Number(thumb.height)}" alt="" loading="lazy">` : ''}<div><h3 class="title3">${esc(p.name)}</h3><p class="sub">${esc(officeLine(p))}${p.party ? ` · ${esc(p.party)}` : ''}</p></div></div>
       ${ring(neu.score, 'lg')}
-      <p class="fcard__note">${p.reviewedThrough ? `Reviewed through ${esc(formatDate(p.reviewedThrough))}.` : ''}${weight}</p>
-      <a class="nk-btn nk-btn--primary" href="/${esc(p.id)}/">See all ${s.total} promises ${ARROW}</a>
+      <p class="fcard__note">${p.reviewedThrough ? `Checked through ${esc(formatDate(p.reviewedThrough))}.` : ''}${weight}</p>
+      <a class="nk-btn nk-btn--secondary" href="/${esc(p.id)}/">See all ${s.total} promises ${ARROW}</a>
     </div>
     <div class="fcard__data">
       <h3 class="fcard__h">Where the <span class="num">${s.total}</span> promises stand</h3>
@@ -229,7 +233,8 @@ function peopleBlock(people, state, isRoster) {
   const match = state.q
     ? `<p class="people__match" role="status">${total === 0 ? `No one we track matches “${esc(state.q)}”${state.office !== 'all' || state.scored ? ' with these filters' : ''}. <a href="${esc(homeHref(st, { q: '', page: 1 }))}">Clear the search</a>.` : `${total === 1 ? 'One person matches' : `${num(total)} people match`} “${esc(state.q)}”.`}</p>`
     : total === 0 ? '<p class="people__match" role="status">No one matches these filters.</p>' : '';
-  const showing = total ? `Showing <span class="num">${num(start + 1)}–${num(start + shown.length)}</span> of <span class="num">${num(total)}</span>` : 'Showing 0 of 0';
+  const range = shown.length === 1 ? num(start + 1) : `${num(start + 1)}–${num(start + shown.length)}`;
+  const showing = !total ? 'Nobody to show' : total === 1 ? 'Showing the only match' : `Showing <span class="num">${range}</span> of <span class="num">${num(total)}</span>`;
 
   const credits = [];
   if (shown.some((r) => /^https:\/\/unitedstates\.github\.io\//.test(cardPhoto(r.p)?.src || ''))) credits.push('Portraits of members of Congress: U.S. Government Publishing Office, public domain, via the <a href="https://github.com/unitedstates/images" rel="noopener">unitedstates/images</a> project.');
@@ -262,8 +267,8 @@ function howBlock() {
   <h2 class="title1 how__h" id="how-h">How it works</h2>
   <ol class="how__steps">
     <li><span class="how__n num" aria-hidden="true">1</span><div><h3 class="title3">We list the promises</h3><p>What they ran on and what they promised in office, each with a link to where they said it.</p></div></li>
-    <li><span class="how__n num" aria-hidden="true">2</span><div><h3 class="title3">A person checks the record</h3><p>Every week, official records set each status: Done, Working on it, Stuck, Broken or Not started.</p>${legend}</div></li>
-    <li><span class="how__n num" aria-hidden="true">3</span><div><h3 class="title3">One score, same rules for everyone</h3><p>Out of 10, weighted by time in office. <a href="/about-the-score/">See how the score works</a>.</p></div></li>
+    <li><span class="how__n num" aria-hidden="true">2</span><div><h3 class="title3">We check the record every week</h3><p>Official records decide each status: Done, Working on it, Stuck, Broken or Not started.</p>${legend}</div></li>
+    <li><span class="how__n num" aria-hidden="true">3</span><div><h3 class="title3">One score, same rules for everyone</h3><p>Out of 10. A promise earns more credit at each stage it reaches, from announced to in effect. <a href="/about-the-score/">See how the score works</a>.</p></div></li>
   </ol>
 </div></section>`;
 }

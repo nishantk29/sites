@@ -3,33 +3,6 @@
 // src/filters.js using the rows' data-* attributes.
 (function () {
   'use strict';
-  var root = document.documentElement;
-
-  // ---- theme toggle ----
-  var toggle = document.querySelector('[data-theme-toggle]');
-  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  function effectiveTheme() {
-    var t = root.getAttribute('data-theme');
-    if (t === 'light' || t === 'dark') return t;
-    return media && media.matches ? 'dark' : 'light';
-  }
-  function syncToggle() {
-    if (!toggle) return;
-    var dark = effectiveTheme() === 'dark';
-    toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    toggle.textContent = 'Dark';
-  }
-  if (toggle) {
-    toggle.hidden = false;
-    syncToggle();
-    toggle.addEventListener('click', function () {
-      var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
-      syncToggle();
-    });
-    if (media && media.addEventListener) media.addEventListener('change', syncToggle);
-  }
 
   // ---- home: "Scored only" applies at once (without JS, the Filter button submits it) ----
   var peopleForm = document.querySelector('[data-people-form]');
@@ -37,6 +10,26 @@
     var auto = peopleForm.querySelector('[data-autosubmit]');
     if (auto) auto.addEventListener('change', function () { peopleForm.submit(); });
   }
+
+  // ---- photos: a portrait that fails to load becomes initials (cards) or is hidden (page hero) ----
+  function photoFailed(img) {
+    var initials = img.getAttribute('data-initials');
+    var box = img.parentNode;
+    if (initials && box) {
+      var span = document.createElement('span');
+      span.className = 'nk-official__initials';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = initials;
+      box.parentNode.replaceChild(span, box);
+    } else {
+      var fig = img.closest('figure');
+      if (fig) fig.hidden = true;
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('img[data-initials], .hero__photo img'), function (img) {
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) photoFailed(img);
+    else img.addEventListener('error', function () { photoFailed(img); });
+  });
 
   // ---- filters ----
   var form = document.querySelector('[data-filter-form]');
@@ -51,7 +44,7 @@
       q: form.elements.q.value.trim().slice(0, 100),
       topic: form.elements.topic.value,
       status: form.elements.status.value,
-      section: form.elements.section.value
+      section: form.elements.section ? form.elements.section.value : ''
     };
   }
 
@@ -67,6 +60,11 @@
     return true;
   }
 
+  var empty = document.querySelector('[data-empty]');
+  var noun = (counter && counter.getAttribute('data-noun')) || 'promises';
+  var apply_btn = form.querySelector('[data-apply]');
+  // Filters apply as you type, so the Apply button is only needed without this script.
+  if (apply_btn) apply_btn.hidden = true;
   var lastText = counter ? counter.textContent : '';
   function apply() {
     var f = values();
@@ -78,19 +76,18 @@
     });
     blocks.forEach(function (block) {
       var id = block.getAttribute('data-section-block');
-      block.hidden = Boolean(f.section && f.section !== id);
       var items = block.querySelectorAll('[data-item]');
       var visible = block.querySelectorAll('[data-item]:not([hidden])').length;
-      var empty = block.querySelector('[data-empty]');
-      if (empty && items.length) empty.hidden = visible > 0;
+      block.hidden = Boolean(f.section && f.section !== id) || visible === 0;
       var sc = block.querySelector('[data-section-count]');
-      if (sc) {
-        var total = items.length;
-        var noun = total === 1 ? 'item' : 'items';
-        sc.textContent = visible === total ? total + ' ' + noun : visible + ' of ' + total + ' ' + noun;
-      }
+      if (sc) sc.textContent = visible === items.length ? String(items.length) : visible + ' of ' + items.length;
     });
-    var text = shown === rows.length ? 'Showing all ' + rows.length + ' items.' : 'Showing ' + shown + ' of ' + rows.length + ' items.';
+    if (empty) empty.hidden = shown > 0;
+    if (clear) clear.hidden = !(f.q || f.topic || f.status || f.section);
+    var word = rows.length === 1 ? noun.replace(/s$/, '') : noun;
+    var text = shown === rows.length
+      ? (rows.length === 1 ? 'Showing the 1 ' + word + '.' : 'Showing all ' + rows.length + ' ' + word + '.')
+      : 'Showing ' + shown + ' of ' + rows.length + ' ' + word + '.';
     if (counter && text !== lastText) { counter.textContent = text; lastText = text; }
 
     var params = new URLSearchParams();
@@ -106,13 +103,14 @@
   });
   form.addEventListener('change', apply);
   form.addEventListener('submit', function (e) { e.preventDefault(); apply(); });
-  if (clear) {
-    clear.addEventListener('click', function (e) {
-      e.preventDefault();
-      form.reset();
-      ['q', 'topic', 'status', 'section'].forEach(function (k) { form.elements[k].value = ''; });
-      apply();
-      form.elements.q.focus();
-    });
+  function reset(e) {
+    e.preventDefault();
+    form.reset();
+    ['q', 'topic', 'status', 'section'].forEach(function (k) { if (form.elements[k]) form.elements[k].value = ''; });
+    apply();
+    form.elements.q.focus();
   }
+  if (clear) clear.addEventListener('click', reset);
+  var clearEmpty = document.querySelector('[data-clear-empty]');
+  if (clearEmpty) clearEmpty.addEventListener('click', reset);
 })();
