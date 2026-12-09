@@ -20,6 +20,7 @@ on:
         options:
           - bluff-dice
           - brass-wallet
+          - clue-board
           - code-breaker
           - council-night
           - last-letter

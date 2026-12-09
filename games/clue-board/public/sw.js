@@ -1,0 +1,24 @@
+// Offline cache so the one-phone game works with no signal. VERSION is a content hash of public/ (npm run stamp).
+// The starter clues (answers included) are not precached: only a Host's device fetches them, and the fetch handler below keeps that copy for offline.
+// Rooms need the network: /api/* and /ws/* never touch the cache. Pages and scripts are network-first, cached copy offline.
+const VERSION = 'a7db1b97df';
+const CACHE = `clue-board-${VERSION}`;
+const FILES = ['/', '/styles.css', '/family.css', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/icons/icon-192.png', '/manifest.webmanifest', '/pwa-install.js',
+  '/js/app.js', '/js/content.js', '/js/dom.js', '/js/editor.js', '/js/engine.js', '/js/game-ui.js', '/js/net.js', '/js/room.js', '/js/store.js'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('clue-board-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/')) return;
+  e.respondWith(
+    fetch(e.request).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+      return res;
+    }).catch(() => caches.match(e.request).then((hit) => hit || caches.match('/')))
+  );
+});

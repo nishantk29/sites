@@ -1,0 +1,41 @@
+# Clue Board design
+
+Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root. The look is the hub's **flat paper**: warm paper ground, ink type, 3px ink outlines, hard offset ink shadows with no blur, and one accent. `games/hub/DESIGN.md` is the reference; the clue tiles are the hub's boxes.
+
+## What this game sets
+
+| Variable | Value |
+| --- | --- |
+| `--f-accent` | `#6B3FA0` (violet; a fill only: tiles, the clue card, the code box, the player in control) |
+| `--f-on-accent` | `#FFFFFF` (7.4:1 on the accent) |
+| `--f-display-font` | `"Geist"` |
+| `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`. Follows the phone, no toggle (`data-theme` is a test override only) |
+
+Also set, as the hub does: `--f-line` (ink, for the outlined buttons), `--f-danger` (`#A4161A` light, `#FF8F88` dark, both 4.5:1 or better on paper), `--paper-2` (a raised panel) and `--muted` (7.7:1 light, 8.6:1 dark).
+
+## The pieces
+
+- **Board.** On phones each category is a row: its name, then five tiles. From 48rem it is six columns of five. A tile is the hub's box in small: accent fill, 3px ink outline, `3px 3px 0` ink shadow, the value in Geist 900. A played tile is a dashed empty outline. Tiles are real buttons only for whoever may pick.
+- **Clue card.** One big hub box in the accent with a `5px 5px 0` shadow: category and value, then the clue in Geist 800. Buttons inside it sit on paper so they keep their contrast.
+- **Answer box.** Paper-2 with a dashed outline while hidden, a solid outline and shadow when shown.
+- **Scores.** A wrapping strip of small outlined boxes. The player in control takes the accent and says "Picks" in words, so colour is never the only signal.
+- **Buzz button.** The one primary on a player's phone, at least 40% of the screen high.
+- **Buttons.** The kit's three looks only (filled primary, outlined secondary, red-outlined danger), with the hub's 3px outline and 4px corners. One primary per screen. Sentence case.
+- **Mark.** A flat SVG of a 3 by 3 board of tiles, one accent fill.
+
+## Motion
+
+Tiles lift 2px on hover (hover-capable pointers) and press to .97 in 120ms. One ease. Nothing loops, nothing runs over 400ms, all of it is off under `prefers-reduced-motion`. Nothing animates layout.
+
+## Accessibility
+
+Text is 4.5:1 or better in light and dark (`test/design.test.js`). Taps are at least 44px. Focus rings are 3px ink. Status text is `role="status"`; errors are `role="alert"`. Every non-ASCII character is checked against Geist's glyphs. Names and clues are inserted as text, never HTML.
+
+## Secrecy of the starter clues
+
+`public/data/categories.json` is a public static file: the starter answers are visible to anyone who opens it, so only a Host's device ever fetches it (a player's phone and the TV never do, and the service worker does not precache it). The room's board, including a Host's own editor clues, goes from the Host to the server in the start message and from the server only as views that hide answers.
+
+## Exceptions
+
+- The Host's answer is hidden behind **Peek at answer** instead of always showing, so a laptop on the TV never leaks it.
+- The product is called a "Wager clue" and the "Final clue" in the UI, not the names a TV show uses.
