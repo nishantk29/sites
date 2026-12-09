@@ -6,6 +6,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 
 - Notion is the shared memory for every agent. Start at the Agent guide: https://app.notion.com/p/40fc298520838131b9f7de4381336f41
 - The "Websites" and "Game Night" memories in Notion record each site's domain, Worker and status, and the standing decisions (who may deploy, what is frozen). Read them before touching a live site.
+- `docs/voice.md` is the voice guide: how every page, button, error and How to play should read. Follow it for any text a player or visitor sees.
 - This file is the code and design rulebook. If Notion and this file disagree on code or design, this file wins; on deploys, money and approvals, Notion wins. Fix whichever is stale.
 - Docs, Sheets and Slides go in Google Drive, not in this repo.
 
