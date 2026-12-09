@@ -106,7 +106,7 @@ try {
   const panels = await Promise.all([host, ...phones].map((p) => p.page.locator('.roles-panel').innerText()));
   L.check('the panel is identical for every viewer', new Set(panels.map((t) => t.replace(/\s+/g, ' '))).size === 1);
   const chips = await Promise.all([host, ...phones].map((p) => p.page.locator('.roles-chip').innerText()));
-  L.check('the header chip reads Roles · 5 for everyone', chips.every((c) => c === 'Roles · 5'), chips);
+  L.check('the header chip reads Roles: 5 for everyone', chips.every((c) => c === 'Roles: 5'), chips);
   await shot(host, 'gilded-roles-panel-390');
   await host.page.click('[data-a=rolesSeen]');
   await host.page.waitForSelector('.reveal-stage');

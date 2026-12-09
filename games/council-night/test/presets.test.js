@@ -137,7 +137,7 @@ test('Mixed seating never produces a mode the engine cannot deal; Own phones wit
     assert.ok(reduce(room, H, { type: 'start' }, Math.random, 0).ok, `${s} deals`);
   }
   const room = fresh(); const H = host(room); const own = MODE_PRESETS.phone; // what the server holds once Own phones is picked
-  assert.match(seatingProblem(own, room.players), /Flo has no phone\. Set roles, votes, cards to “at the table”, or remove the seat\./);
+  assert.match(seatingProblem(own, room.players), /Flo has no phone\. Set roles, votes, policy tiles to “The table”, or remove the seat\./);
   assert.deepEqual(stepProblem(3, 6, PRESETS[0], seatingProblem(own, room.players)).fix, { label: 'Change seating', go: 2 });
   assert.equal(stepProblem(3, 6, PRESETS[0], ''), null);
   reduce(room, H, { type: 'mode', mode: own }, Math.random, 0); // the engine says the same thing

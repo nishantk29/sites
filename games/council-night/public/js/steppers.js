@@ -38,7 +38,7 @@ export function houseEffects(players, house = {}) {
   const rebalance = reb.decree ? `At ${n} players ${plural(reb.decree, 'Decree starts', 'Decrees start')} on the board.`
     : left ? `At ${n} players ${plural(left, 'Decree is', 'Decrees are')} left out of the policy pile.` : `No change at ${n} players.`;
   return [
-    { key: 'rebalance', label: 'Rebalanced Tables', on: !!house.rebalance, effect: rebalance },
-    { key: 'exile', label: 'Exile Instead of Execution', on: !!house.exile, effect: 'Removed players stay and still vote, but can’t hold office.' },
+    { key: 'rebalance', label: 'Rebalanced tables', on: !!house.rebalance, effect: rebalance },
+    { key: 'exile', label: 'Exile instead of execution', on: !!house.exile, effect: 'Removed players stay and still vote, but can’t hold office.' },
   ];
 }

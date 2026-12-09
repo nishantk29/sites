@@ -8,7 +8,7 @@ const CSS = `@media (prefers-reduced-motion:no-preference){.err-page .pane{anima
 
 export const ERRORS = {
   404: { title: 'Page not found', line: 'The page you wanted isn’t here. Head back to the games.' },
-  426: { title: 'Wrong door', line: 'That address is for the game itself. Open the game from the home page.' },
+  426: { title: 'Can’t open this page', line: 'This address is only for the game’s connection. Open the game from its home page.' },
   500: CRASH,
 };
 

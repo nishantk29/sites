@@ -65,7 +65,7 @@ test('step 2 shows the preset and the read-only fixed mix; step 3 has three radi
 });
 
 test('a blocked Deal because of seating names the engine rule and links to Seating', () => {
-  const html = setupScreen(ctxFor(6, 3, recommendedFor(), { ctx: { modeIssue: 'Flo has no phone. Set roles, votes, cards to “at the table”, or remove the seat.' } }));
+  const html = setupScreen(ctxFor(6, 3, recommendedFor(), { ctx: { modeIssue: 'Flo has no phone. Set roles, votes, policy tiles to “The table”, or remove the seat.' } }));
   assert.match(html, /aria-disabled="true"/); assert.match(text(html), /Flo has no phone/); assert.match(html, /data-go="2"/); assert.match(text(html), /Change seating/);
 });
 
@@ -83,7 +83,7 @@ test('presets page: Recommended pinned, Built in, Saved only when there are some
 });
 
 test('preview: the mix for this table, the balance bar, what it sets; a preset that does not fit says why', () => {
-  const body = previewBody(PRESETS[1], ctxFor(6, 1)); assert.match(text(body), /Roles for 6 players/); assert.match(text(body), /4 Loyalists against 2/); assert.match(text(body), /Rebalanced Tables: At 6 players 1 Decree starts on the board\./); assert.match(body, /class="gs-bar"/);
+  const body = previewBody(PRESETS[1], ctxFor(6, 1)); assert.match(text(body), /Roles for 6 players/); assert.match(text(body), /4 Loyalists against 2/); assert.match(text(body), /Rebalanced tables: At 6 players 1 Decree starts on the board\./); assert.match(body, /class="gs-bar"/);
   assert.match(text(previewBody(PRESETS[0], ctxFor(4, 1))), /Needs 5\+ players\. You have 4\./);
 });
 
@@ -108,7 +108,7 @@ test('CSS: 44px dots and targets, the display face for headings, family buttons 
 test('Roles chip: the same text for every viewer, in every phase, and never a name', () => {
   const { r, ids } = room(7);
   const chips = (r2) => JSON.stringify([rolesChip(viewForScreen(r2)), ...ids.map((id) => rolesChip(viewForPlayer(r2, id)))]);
-  const lobby = chips(r); assert.equal(new Set(JSON.parse(lobby).map((c) => c.text)).size, 1); assert.equal(JSON.parse(lobby)[0].text, 'Roles · 7');
+  const lobby = chips(r); assert.equal(new Set(JSON.parse(lobby).map((c) => c.text)).size, 1); assert.equal(JSON.parse(lobby)[0].text, 'Roles: 7');
   assert.ok(reduce(r, { playerId: ids[0] }, { type: 'start' }, Math.random, 0).ok);
   assert.equal(chips(r), lobby, 'the dealt game reads the same');
   for (const phase of ['reveal', 'nominate', 'vote', 'legislate', 'over']) { r.phase = phase; assert.equal(chips(r), lobby, phase); }

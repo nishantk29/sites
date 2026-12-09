@@ -19,7 +19,7 @@ export const SWIPE_MIN_PX = 56;
 export const ADVANCED_OPEN_DEFAULT = false;
 // How many presets a phone keeps under "Saved on this phone".
 export const MAX_SAVED_PRESETS = 12;
-// Roles in this game: the header chip reads "Roles · N" (N = seats) and the panel shows before the player's own role.
+// Roles in this game: the header chip reads "Roles: N" (N = seats) and the panel shows before the player's own role.
 export const ROLES_CHIP_LABEL = 'Roles';
 // "Mixed" seating plays in Hybrid mode. The engine will not deal an app piece (roles, votes, policy tiles) to a seat with no phone,
 // so with one or more phoneless seats every piece starts "at the table"; with none, the engine's own Hybrid default applies

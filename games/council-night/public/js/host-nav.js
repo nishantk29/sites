@@ -58,7 +58,7 @@ export function hostNav(view, uiIn = {}) {
     }
     const sp = g.speaker === me.id; const ch = g.nominee === me.id;
     if (g.leg === 'speaker') {
-      const rand = chip('Random discard', [skipMsg()]);
+      const rand = chip('Discard at random', [skipMsg()]);
       if (!sp) return host ? need(`Waiting for ${nameOf(view, g.speaker)} to discard`, 'speaker', rand) : null;
       if (!Number.isInteger(ui.card) || ui.card < 0 || ui.card > 2) return need('Pick a policy to discard', 'card', rand);
       return ready('Discard this policy', { type: 'discard', i: ui.card });
@@ -69,7 +69,7 @@ export function hostNav(view, uiIn = {}) {
       if (ui.veto == null) return need('Agree to the veto, or refuse it', 'veto', refuse);
       return ready(ui.veto ? 'Agree to the veto' : 'Refuse the veto', { type: 'vetoReply', accept: !!ui.veto });
     }
-    const rand = chip('Random enact', [skipMsg()]);
+    const rand = chip('Enact at random', [skipMsg()]);
     if (!ch) return host ? need(`Waiting for ${nameOf(view, g.nominee)} to enact`, 'speaker', rand) : null;
     if (!Number.isInteger(ui.card) || ui.card < 0 || ui.card > 1) return need('Pick a policy to enact', 'card', rand);
     return ready('Enact this policy', { type: 'enact', i: ui.card });

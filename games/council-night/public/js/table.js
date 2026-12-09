@@ -80,7 +80,7 @@ export function modeProblem(room) {
   const m = room.mode;
   const noPhone = seated(room).filter((p) => p.phoneless);
   const need = PIECES.filter((k) => m[k] === 'app');
-  if (noPhone.length && need.length) return `${noPhone.map((p) => p.name).join(', ')} ${noPhone.length > 1 ? 'have' : 'has'} no phone. Set ${need.join(', ')} to “at the table”, or remove the seat.`;
+  if (noPhone.length && need.length) return `${noPhone.map((p) => p.name).join(', ')} ${noPhone.length > 1 ? 'have' : 'has'} no phone. Set ${need.map((k) => ({ cards: 'policy tiles' })[k] || k).join(', ')} to “The table”, or remove the seat.`;
   return null;
 }
 
@@ -243,7 +243,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
     case 'pickPlayer': {
       if (!me) return err('Join the table first.');
       const pool = (hooks.alive ? hooks.alive(room) : seatIds(room)).map((id) => byId(room, id)).filter(Boolean);
-      if (!pool.length) return err('Nobody to pick.');
+      if (!pool.length) return err('No one is seated to pick from.');
       const p = pool[Math.floor(rng() * pool.length)];
       log(room, 'tool', `${name} picked a random player${msg.why ? ` (${cleanText(msg.why, 40)})` : ''}: ${p.name}.`, name, now);
       return ok();
@@ -260,7 +260,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
       const e = hostOnly(); if (e) return e;
       const secs = int(msg.secs, 10, 600, 45);
       const order = hooks.alive ? hooks.alive(room) : seatIds(room);
-      if (!order.length) return err('Nobody to talk.');
+      if (!order.length) return err('No one is seated to take a turn.');
       let start = order.indexOf(msg.from); if (start < 0) start = 0;
       room.talk = { order: [...order.slice(start), ...order.slice(0, start)], i: 0, secs, endsAt: room.paused ? null : now + secs * 1000, left: room.paused ? secs * 1000 : null };
       log(room, 'tool', `Talk turns started: ${mmss(secs)} each, ${byId(room, room.talk.order[0]).name} first.`, null, now);
@@ -268,7 +268,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
     }
     case 'talkNext': {
       if (!room.talk) return err('No talk turns running.');
-      if (!isHost && me?.id !== room.talk.order[room.talk.i]) return err('Only the speaker or the host can pass the turn.');
+      if (!isHost && me?.id !== room.talk.order[room.talk.i]) return err('Only the person talking or the host can pass the turn.');
       room.talk.i += 1;
       if (room.talk.i >= room.talk.order.length) { room.talk = null; log(room, 'tool', 'Talk turns finished.', null, now); return ok(); }
       room.talk.endsAt = room.paused ? null : now + room.talk.secs * 1000; room.talk.left = room.paused ? room.talk.secs * 1000 : null;
@@ -312,7 +312,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
     }
     case 'counter': { // score or round trackers
       const e = hostOnly(); if (e) return e;
-      if (msg.op === 'add') { if (room.counters.length >= 6) return err('Up to 6 counters.'); room.counters.push({ id: `c${room.logN + room.counters.length + 1}${Math.floor(rng() * 1e6)}`, label: cleanText(msg.label, 24) || 'Round', value: 0 }); return ok(); }
+      if (msg.op === 'add') { if (room.counters.length >= 6) return err('You can have up to 6 counters.'); room.counters.push({ id: `c${room.logN + room.counters.length + 1}${Math.floor(rng() * 1e6)}`, label: cleanText(msg.label, 24) || 'Round', value: 0 }); return ok(); }
       const c = room.counters.find((x) => x.id === msg.id);
       if (!c) return err('No such counter.');
       if (msg.op === 'del') room.counters = room.counters.filter((x) => x !== c);
