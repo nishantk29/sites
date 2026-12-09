@@ -176,11 +176,11 @@ try {
           assert((await page.textContent('.hero--home')).includes('We only cover New York City so far.'), 'outside zip');
           await page.goto(`${BASE}/?office=senate`, { waitUntil: 'networkidle' });
           const showing = (await page.textContent('[data-people-count]')).replace(/\s+/g, ' ').trim();
-          assert(showing === 'Showing 1–12 of 100', `senate count "${showing}"`);
+          assert(showing === 'Showing 1 to 12 of 100', `senate count "${showing}"`);
           await Promise.all([page.waitForNavigation(), page.click('.people__pager a[rel="next"]')]);
           assert(page.url().includes('office=senate') && page.url().includes('page=2'), `next keeps the filter: ${page.url()}`);
           const p2 = (await page.textContent('[data-people-count]')).replace(/\s+/g, ' ').trim();
-          assert(p2 === 'Showing 13–24 of 100', `page 2 count "${p2}"`);
+          assert(p2 === 'Showing 13 to 24 of 100', `page 2 count "${p2}"`);
         });
       }
 

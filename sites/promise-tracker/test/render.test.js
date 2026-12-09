@@ -79,7 +79,7 @@ describe('home page', () => {
     const html = await res.text();
     expect(html).toMatch(/<h1 class="display">What did they promise\? <span class="hero__accent">What got done\?<\/span><\/h1>/);
     expect(html).toMatch(/<form class="hero__search" role="search" method="get" action="\/#people"/);
-    expect(html).toMatch(/<label for="zip">Or your NYC ZIP code<\/label><input id="zip" name="zip"/);
+    expect(html).toMatch(/<label for="zip">Or enter your NYC ZIP code<\/label><input id="zip" name="zip"/);
     expect(html).toContain('The first full scorecard');
     expect(html).toContain('People we track');
     expect(html).toContain('How it works');
@@ -148,7 +148,7 @@ describe('home page: people grid over the full roster', () => {
     const ids = cards(html);
     expect(ids).toHaveLength(12);
     expect(ids.slice(0, 3)).toEqual(['zohran-mamdani', 'bill-de-blasio', 'eric-adams']);
-    expect(html).toContain(`Showing <span class="num">1–12</span> of <span class="num">${roster.length.toLocaleString('en-US')}</span>`);
+    expect(html).toContain(`Showing <span class="num">1 to 12</span> of <span class="num">${roster.length.toLocaleString('en-US')}</span>`);
     expect(html.match(/official--scored/g)).toHaveLength(3);
     expect(html).toContain('Not scored yet');
   });
@@ -167,14 +167,14 @@ describe('home page: people grid over the full roster', () => {
 
   it('office filters, search and pager work together from query params', async () => {
     const senate = await getFull('/?office=senate');
-    expect(senate).toContain('Showing <span class="num">1–12</span> of <span class="num">100</span>');
+    expect(senate).toContain('Showing <span class="num">1 to 12</span> of <span class="num">100</span>');
     expect(senate).toMatch(/<a href="\/\?office=senate#people" aria-current="true">Senate<\/a>/);
     const p2 = await getFull('/?office=senate&page=2');
-    expect(p2).toContain('Showing <span class="num">13–24</span> of <span class="num">100</span>');
+    expect(p2).toContain('Showing <span class="num">13 to 24</span> of <span class="num">100</span>');
     expect(p2).toContain('href="/?office=senate&amp;page=3#people" rel="next"');
     expect(p2).toContain('href="/?office=senate#people" rel="prev"');
     const last = await getFull('/?office=senate&page=999');
-    expect(last).toContain('Showing <span class="num">97–100</span> of <span class="num">100</span>');
+    expect(last).toContain('Showing <span class="num">97 to 100</span> of <span class="num">100</span>');
     expect(last).not.toContain('rel="next"');
     const ny = await getFull('/?office=house&q=new+york');
     expect(ny).toMatch(/people match “new york”/);
