@@ -1,27 +1,13 @@
 import { qrSvg } from './qr.js';
-import { bidLegal, challenge, continueRound, createGame, faceWord, placeBid, suggestedBid, totalDice } from './rules.js';
+import { bidLegal, challenge, continueRound, createGame, placeBid, suggestedBid, totalDice } from './rules.js';
+import { bidWords, diceHtml, dieHtml, esc, faceName } from './dice.js';
+import { online } from './online.js';
 import { addGuest, blankSetup, cupParam, handsToShow, moveSeat, parseCup, problemFor, removeGuest, seatsForTable } from './table.js';
 
 // Every screen is a lead pane (the hero, or the line of play) and a side pane (everything you act on).
 // They stack on phones and sit side by side on wide screens; styles.css has the layout.
 const HUB = 'https://gamenight.hatethespurs.com/';
 const STEPS = ['Names', 'Set the table', 'Deal'];
-
-const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (char) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
-}[char]));
-
-// A die is a picture with a name. Inside a button that already says the face, pass hidden so it is not read twice.
-function dieHtml(face, { small = false, hidden = false } = {}) {
-  const dots = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[face] || [];
-  const pips = Array.from({ length: 9 }, (_, index) => `<i class="${dots.includes(index) ? 'on' : ''}"></i>`).join('');
-  const label = hidden ? 'aria-hidden="true"' : `role="img" aria-label="${esc(faceWord(1, face))}"`;
-  return `<span class="die${small ? ' small' : ''}" ${label}><span class="pips">${pips}</span></span>`;
-}
-
-function diceHtml(faces) {
-  return `<span class="dice">${faces.map((face) => dieHtml(face)).join('')}</span>`;
-}
 
 function loadView() {
   try {
@@ -31,6 +17,8 @@ function loadView() {
     if (!data?.setup) return null;
     const setup = { ...blankSetup(), ...data.setup };
     let screen = data.screen || 'home';
+    // How to play is a page over another screen; a reload goes back to that screen.
+    if (screen === 'how') screen = data.howFrom || 'home';
     if ((screen === 'play' || screen === 'over') && !data.game) screen = 'home';
     return {
       screen,
@@ -40,6 +28,7 @@ function loadView() {
       look: data.look || 'pass',
       pick: data.pick || null,
       menu: false,
+      howFrom: data.howFrom || '',
       guestSeq: data.guestSeq || 1,
     };
   } catch {
@@ -88,15 +77,6 @@ function nameOf(id) {
   return view.game?.players.find((player) => player.id === id)?.name || 'Player';
 }
 
-// rules.js spells the plural of six as sixs; the screen says sixes.
-function faceName(qty, face) {
-  return qty !== 1 && face === 6 ? 'sixes' : faceWord(qty, face);
-}
-
-function bidWords(bid) {
-  return `${bid.qty} ${faceName(bid.qty, bid.face)}`;
-}
-
 // The header bar sits above <main> on the setup and play screens.
 function headerBar(extra = '') {
   return `<header class="f-header"><p class="f-header-title">Bluff Dice</p>${extra}</header>`;
@@ -120,6 +100,8 @@ function homeScreen() {
       <div class="spacer"></div>
       <div class="dock">
         <button type="button" class="f-btn f-btn--primary" data-act="start">New game</button>
+        <button type="button" class="f-btn f-btn--secondary" data-act="online">Play on everyone’s phones</button>
+        <button type="button" class="f-btn f-btn--secondary" data-act="how">How to play</button>
         <a class="f-btn f-btn--secondary" href="${HUB}">All games</a>
       </div>
     </div>
@@ -268,12 +250,7 @@ function playScreen() {
     ? `<button type="button" class="f-btn f-btn--secondary" data-act="${line.secondaryAct}">${esc(line.secondary)}</button>`
     : '';
   const menu = view.menu ? `<section class="sheet" aria-label="Menu">
-      <h2>How a round goes</h2>
-      <ul class="rules">
-        <li>Raise the quantity, or the face if the quantity stays the same.</li>
-        <li>Ones are wild, unless the bid is ones.</li>
-        <li>Call liar to count the table. The loser drops a die.</li>
-      </ul>
+      <button type="button" class="f-btn f-btn--secondary" data-act="how">How to play</button>
       <button type="button" class="f-btn f-btn--danger" data-act="end">End game</button>
     </section>` : '';
   const dock = view.menu ? '' : `<div class="dock">${why}${primary}${call}${secondary}</div>`;
@@ -372,17 +349,49 @@ function render(focus) {
   const root = document.querySelector('#app');
   const key = focusKey(document.activeElement);
   const before = shownPage;
-  root.innerHTML = cupOnly ? cupScreen(cupOnly) : screenHtml();
-  shownPage = pageKey();
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = matchMedia('(prefers-color-scheme: dark)').matches ? '#171613' : '#F4EFE6';
+  if (!cupOnly && online.showing) {
+    online.draw(root);
+    shownPage = 'online';
+    return;
+  }
+  root.innerHTML = cupOnly ? cupScreen(cupOnly) : screenHtml();
+  shownPage = pageKey();
   if (focus === 'none') return;
   const target = (focus && root.querySelector(focus)) || (key && before === shownPage && root.querySelector(key));
   if (target && !target.disabled) target.focus({ preventScroll: true });
   else root.querySelector('h1')?.focus();
 }
 
+// The full rules, one step per line. Home shows the short version; this page is reachable from home and the game menu.
+const HOW_STEPS = [
+  'Each player starts with five dice in a cup. Everyone looks at their own dice and keeps them hidden.',
+  'On your turn, bid how many dice on the whole table show one face, counting every cup. For example, four fives.',
+  'Ones are wild: they count as any face, unless the bid is ones.',
+  'The next player either raises or calls liar. To raise, bid more dice, or the same number of a higher face.',
+  'When someone calls liar, everyone shows their dice. If the bid was too high, the bidder loses a die. If it was true, the caller loses one.',
+  'The next round starts with the player after the one who lost a die. A player with no dice left is out.',
+  'The last player with dice wins.',
+];
+
+function howScreen() {
+  const back = view.howFrom === 'play' ? 'Back to the game' : view.howFrom === 'setup' ? 'Back to setup' : view.howFrom === 'over' ? 'Back' : 'Back to home';
+  return `${headerBar()}
+  <main class="wrap under-head">
+    <div class="pane lead">
+      <h1 class="screen-title" tabindex="-1">How to play</h1>
+      <p class="lede">Liar’s dice for two to four players. Bid on what’s hidden in everyone’s cups, and catch the bluff.</p>
+    </div>
+    <div class="pane side">
+      <ol class="rules how-steps">${HOW_STEPS.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>
+      <div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="how-back">${back}</button></div>
+    </div>
+  </main>`;
+}
+
 function screenHtml() {
+  if (view.screen === 'how') return howScreen();
   if (view.screen === 'setup') return setupScreen();
   if (view.screen === 'play') return playScreen();
   if (view.screen === 'over') return overScreen();
@@ -411,6 +420,10 @@ function onClick(event) {
   if (act === 'hide-cup') {
     cupOnly = { hidden: true, name: cupOnly.name };
     render();
+    return;
+  }
+  if (act === 'online') {
+    online.open();
     return;
   }
   if (act === 'start') {
@@ -511,6 +524,12 @@ function onClick(event) {
     view.beat = 'handoff';
     view.look = 'pass';
     view.pick = null;
+  } else if (act === 'how') {
+    view.howFrom = view.screen;
+    view.screen = 'how';
+    view.menu = false;
+  } else if (act === 'how-back') {
+    view.screen = view.howFrom || 'home';
   } else if (act === 'menu') {
     view.menu = !view.menu;
   } else if (act === 'end') {
@@ -561,6 +580,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+if (!cupOnly) online.init(() => render());
 render('none');
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

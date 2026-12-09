@@ -5,6 +5,7 @@ import {
   checkNames, createGame, nextPrompt, currentRound, scoreRound, isFinished, standings,
   winnerLine, checkCount, timeLeft, formatClock,
 } from './engine.js';
+import { online } from './online.js';
 
 const app = document.getElementById('app');
 
@@ -86,6 +87,11 @@ function tick() {
 // One render path: rebuilds the screen, restarts the clock if the round is timing, and restores focus.
 function render({ focus = '[data-title]' } = {}) {
   stopClock();
+  if (state.view === 'online') {
+    online.draw(app, { fresh: true });
+    window.scrollTo(0, 0);
+    return;
+  }
   const inPlay = state.view === 'play';
   const body = inPlay ? playView() : views[state.view]();
   const nodes = inPlay && state.game && !isFinished(state.game) ? [header(), body] : [body];
@@ -114,11 +120,12 @@ const views = {
     h('section', { class: 'hero' },
       mark(),
       h('h1', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, 'Two Truths'),
-      h('p', { class: 'lede' }, 'Two truths and a lie, run by the phone. One phone, 3 to 10 people, no score sheet.'),
+      h('p', { class: 'lede' }, 'Tell two truths and a lie about yourself, and try to spot everyone else\'s lie. For 3 to 10 people on one phone.'),
     ),
     h('div', { class: 'spacer' }),
     bottom(
-      primary('Start a game', () => show('setup')),
+      primary('New game', () => show('setup')),
+      secondary('Play on everyone’s phones', () => online.open()),
       secondary('How to play', () => show('how')),
       h('a', { class: 'f-btn f-btn--secondary', href: 'https://gamenight.hatethespurs.com/' }, 'All games'),
     ),
@@ -126,14 +133,20 @@ const views = {
 
   how: () => screen(
     title('How to play'),
+    h('p', { class: 'lede goal' }, 'Spot the lies and fool the others to score the most points.'),
+    h('p', { class: 'lede' }, 'One phone sits on the table and anyone can tap it. You take turns being the storyteller.'),
     h('ol', { class: 'steps' },
-      h('li', {}, 'Add 3 to 10 names. Each round, one person is the storyteller.'),
-      h('li', {}, 'The phone shows a prompt. The storyteller says three statements out loud, one of them a lie.'),
-      h('li', {}, 'Start the timer. The table asks questions until time is up or someone taps Ready to vote.'),
-      h('li', {}, 'Everyone else says out loud which statement they think is the lie.'),
-      h('li', {}, 'Tap how many guessed right, then who. Each right guesser gets 1 point. The storyteller gets 1 point for each wrong guess.'),
-      h('li', {}, 'Each person tells once per rotation. The final standings name the winner.'),
+      h('li', {}, 'Add 3 to 10 names in the order you will take turns, then tap ', h('strong', {}, 'Start game'), '.'),
+      h('li', {}, 'The storyteller reads the prompt and says three things about themselves out loud. Two are true and one is a lie. Tap ', h('strong', {}, 'Skip prompt'), ' for a different one.'),
+      h('li', {}, 'The storyteller taps ', h('strong', {}, 'Start the timer'), '. Everyone else asks them questions.'),
+      h('li', {}, 'When time runs out, or someone taps ', h('strong', {}, 'Ready to vote'), ', everyone else says which statement they think is the lie.'),
+      h('li', {}, 'The storyteller says which one was the lie. Tap ', h('strong', {}, 'Count the guesses'), '.'),
+      h('li', {}, 'Tap the plus button once for each person who guessed right, then pick their names and tap ', h('strong', {}, 'Score the round'), '.'),
+      h('li', {}, 'Each right guess earns the guesser 1 point. The storyteller gets 1 point for each wrong guess.'),
+      h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and make a room. The storyteller marks the lie on their own phone, and everyone votes on theirs.'),
     ),
+    h('p', { class: 'note example' }, 'For example, the prompt is \u201cA place you got lost\u201d. Ana says: I got lost in Rome, in a cave and in IKEA. Ben guesses the cave and Cy guesses IKEA. The lie was the cave, so Ben gets 1 point, and Ana gets 1 point for fooling Cy.'),
+    h('p', { class: 'note' }, 'The game ends when everyone has been the storyteller once, or twice if you chose that. The final standings show who won.'),
     h('div', { class: 'spacer' }),
     bottom(primary('Back', () => show('home'))),
   ),
@@ -165,20 +178,20 @@ const views = {
 
     return screen(
       title('Who is playing?'),
-      h('p', { class: 'lede' }, `${MIN_PLAYERS} to ${MAX_PLAYERS} people. Enter names in the order you will take turns.`),
+      h('p', { class: 'lede' }, `${MIN_PLAYERS} to ${MAX_PLAYERS} people can play. Add names in the order you will take turns.`),
       h('div', { class: 'stack' }, rows),
-      s.names.length < MAX_PLAYERS ? secondary('Add a player', () => {
+      s.names.length < MAX_PLAYERS ? secondary('Add player', () => {
         s.names.push('');
         s.error = '';
         show('setup', { focus: null });
         document.getElementById(`name-${s.names.length - 1}`)?.focus();
       }) : null,
-      choices('Time to talk', 'seconds', SECONDS_OPTIONS.map((v) => [v, secondsLabel(v)]), s.seconds, (v) => { s.seconds = v; }),
-      choices('Rotations', 'rotations', [[1, 'Everyone goes once'], [2, 'Everyone goes twice']], s.rotations, (v) => { s.rotations = v; }),
+      choices('Time for questions', 'seconds', SECONDS_OPTIONS.map((v) => [v, secondsLabel(v)]), s.seconds, (v) => { s.seconds = v; }),
+      choices('Turns each', 'rotations', [[1, 'Everyone tells once'], [2, 'Everyone tells twice']], s.rotations, (v) => { s.rotations = v; }),
       s.error ? h('p', { class: 'error', role: 'alert' }, s.error) : null,
       h('div', { class: 'spacer' }),
       bottom(
-        primary('Start the game', startGame),
+        primary('Start game', startGame),
         secondary('Back', () => show('home')),
       ),
     );
@@ -200,7 +213,7 @@ function startGame() {
 }
 
 function endGame() {
-  if (!window.confirm('End the game? Scores are not saved.')) return;
+  if (!window.confirm('End this game? The scores will be lost.')) return;
   state.game = null;
   show('home');
 }
@@ -239,7 +252,7 @@ function promptCard(prompt, animate) {
 function promptStep(round) {
   return screen(
     title(`${round.storyteller}, your turn`),
-    h('p', { class: 'lede' }, 'Say three statements out loud, one of them a lie. Then start the timer.'),
+    h('p', { class: 'lede' }, 'Read the prompt, then say three things about yourself out loud. Two are true and one is a lie.'),
     promptCard(state.game.current, state.animate),
     h('div', { class: 'spacer' }),
     bottom(
@@ -261,13 +274,13 @@ function promptStep(round) {
 
 function discussStep(round) {
   return screen(
-    title('Time to ask questions'),
-    h('p', { class: 'lede' }, `Ask ${round.storyteller} anything. Only ${round.storyteller} knows the lie.`),
+    title('Ask questions'),
+    h('p', { class: 'lede' }, `Ask ${round.storyteller} anything to help you find the lie.`),
     h('div', { class: 'timer' },
       h('p', { id: 'clock', class: 'clock', role: 'timer', 'aria-label': 'Time left' }, formatClock(state.game.seconds * 1000)),
       h('div', { class: 'track' }, h('div', { id: 'fill', class: 'fill' })),
     ),
-    h('p', { class: 'note' }, `${secondsLabel(state.game.seconds)} on the clock. Ready to vote ends it early.`),
+    h('p', { class: 'note' }, 'Ready before time is up? Tap ', h('strong', {}, 'Ready to vote'), '.'),
     h('div', { class: 'spacer' }),
     bottom(primary('Ready to vote', () => setStep('vote'))),
   );
@@ -275,9 +288,9 @@ function discussStep(round) {
 
 function voteStep(round) {
   return screen(
-    title('Time to vote'),
-    h('p', { class: 'lede' }, `Everyone except ${round.storyteller}, say out loud which statement you think is the lie.`),
-    h('p', { class: 'note' }, `Guessing: ${round.guessers.join(', ')}.`),
+    title('Vote'),
+    h('p', { class: 'lede' }, `Everyone except ${round.storyteller}, say out loud which statement you think is the lie. Then ${round.storyteller} tells you which one it was.`),
+    h('p', { class: 'note' }, `Guessing this round: ${round.guessers.join(', ')}.`),
     h('div', { class: 'spacer' }),
     bottom(primary('Count the guesses', () => {
       state.count = 0;
@@ -311,7 +324,7 @@ function countStep(round) {
   sync();
   return screen(
     title('How many guessed right?'),
-    h('p', { class: 'lede' }, `Tap how many of the ${max} guessed the lie. Then tell the table which statement it was.`),
+    h('p', { class: 'lede' }, `Tap the plus button once for each person who picked the lie. ${max} people guessed.`),
     h('div', { class: 'stepper' }, minus, out, plus),
     h('div', { class: 'spacer' }),
     bottom(next, secondary('Back', () => setStep('vote'))),
@@ -342,7 +355,7 @@ function namesStep(round) {
   const ready = checkCount(need, round.guessers.length) && state.picked.length === need;
   return screen(
     title('Who guessed right?'),
-    h('p', { class: 'lede' }, `Tap the names of the people who guessed the lie. Pick exactly ${need}.`),
+    h('p', { class: 'lede' }, need === 1 ? 'Tap the person who picked the lie.' : `Tap the ${need} people who picked the lie.`),
     h('div', { class: 'chips' }, chips),
     h('p', { class: 'note', 'aria-live': 'polite' }, `Picked ${state.picked.length} of ${need}.`),
     h('div', { class: 'spacer' }),
@@ -365,7 +378,7 @@ function resultStep() {
   const { number, gained } = state.summary;
   const last = isFinished(state.game);
   return screen(
-    title(`Round ${number} scored`),
+    title(`Scores after round ${number}`),
     h('ul', { class: 'list' }, state.game.names.map((name) => h('li', {},
       h('span', { class: 'name' }, name),
       h('span', { class: 'gain' }, `+${gained[name]}`),
@@ -411,6 +424,12 @@ function finalView() {
 }
 
 if (app) {
+  online.init({
+    show: () => show('online'),
+    redraw: () => { if (state.view === 'online') online.draw(app); },
+    home: () => show('home'),
+  });
+  state.view = online.showing ? 'online' : 'home';
   render({ focus: null });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 }

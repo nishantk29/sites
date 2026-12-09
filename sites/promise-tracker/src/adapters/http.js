@@ -3,7 +3,7 @@
 // anonymous calls with 503 now and then), and an optional per-run cache so two
 // criteria that read the same URL cost one request.
 
-export const USER_AGENT = 'PolicyReceipts/1.0 (+https://promises.hatethespurs.com/methodology/)';
+export const USER_AGENT = 'PolicyReceipts/1.0 (+https://receipts.hatethespurs.com/methodology/)';
 const RETRY_STATUS = new Set([429, 503]);
 const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

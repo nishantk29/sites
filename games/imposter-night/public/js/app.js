@@ -78,10 +78,10 @@ async function createRoom() {
   try {
     const r = await fetch('/api/create', { method: 'POST' });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Could not create a room.');
+    if (!r.ok) throw new Error(d.error || 'Couldn’t create a room. Try again.');
     session.save({ code: d.code, hostKey: d.hostKey, host: true });
     join({ code: d.code, host: true, hostKey: d.hostKey, name: S.names[0] || 'Host' });
-  } catch (e) { S.error = navigator.onLine ? e.message : 'Rooms need a connection. Pass the phone works offline.'; render(); }
+  } catch (e) { S.error = navigator.onLine ? e.message : 'You’re offline. Rooms need a connection, but Pass the phone works without one.'; render(); }
 }
 function join({ code, name, host, hostKey }) {
   S.conn?.close();
@@ -116,21 +116,21 @@ async function rejoin() {
 
 // ---- pieces ---------------------------------------------------------------------------------
 const wrap = (...kids) => h('main', { class: 'wrap' }, ...kids);
-const roomBar = () => (S.mode === 'room' && S.st ? h('p', { class: 'roombar' }, `Room ${S.st.lobby.code}`, S.net === 'offline' ? h('span', { role: 'status' }, ' · Reconnecting') : null) : null);
+const roomBar = () => (S.mode === 'room' && S.st ? h('p', { class: 'roombar' }, `Room ${S.st.lobby.code}`, S.net === 'offline' ? h('span', { role: 'status' }, ', reconnecting') : null) : null);
 
 function leaveMenu() {
   if (!S.leaving) return h('details', { class: 'tools' }, h('summary', {}, 'Game menu'), h('div', { class: 'stack' }, btn('Leave game', () => { S.leaving = true; render(); }, 'danger')));
-  return h('div', { class: 'tools confirm' }, h('p', { class: 'muted' }, S.mode === 'room' ? 'Leave this room? You can rejoin from the same phone while the game is running.' : 'Leave this game? Scores and the drawing are lost.'),
+  return h('div', { class: 'tools confirm' }, h('p', { class: 'muted' }, S.mode === 'room' ? 'Leave this room? You won’t be able to come back into this game.' : 'Leave this game? The scores and the drawing will be lost.'),
     h('div', { class: 'f-btn-row' }, btn('Leave game', leave, 'danger'), btn('Keep playing', () => { S.leaving = false; render(); })));
 }
 
 function roleCard(v) {
   if (v.role === 'imposter') return h('section', { class: 'card role imposter', 'aria-label': 'Your role' },
     h('p', { class: 'label' }, 'Your role'), h('p', { class: 'role-big' }, 'You are the imposter'),
-    h('p', { class: 'lede' }, `The category is ${v.category}. You do not know the word. Add marks that fit in, and work out the word from what the others draw.`));
+    h('p', { class: 'lede' }, `The category is ${v.category}, but you don’t know the word. Draw things that fit in, and work out the word from what the others draw.`));
   return h('section', { class: 'card role', 'aria-label': 'Your role' },
-    h('p', { class: 'label' }, `You are on the crew · Category: ${v.category}`), h('p', { class: 'role-big' }, v.word),
-    h('p', { class: 'lede' }, 'Draw something that shows you know the word. Not too much: the imposter is copying you.'));
+    h('p', { class: 'label' }, `You are on the crew. Category: ${v.category}`), h('p', { class: 'role-big' }, v.word),
+    h('p', { class: 'lede' }, 'Draw something that shows you know the word, but don’t make it too easy. The imposter is copying you.'));
 }
 
 function legend(v) {
@@ -143,7 +143,7 @@ function drawingAsText(v) {
   return h('details', { class: 'tools' }, h('summary', {}, 'Read the drawing as text'),
     rows.length ? h('ol', { class: 'plain' }, rows) : h('p', { class: 'muted' }, 'Nothing drawn yet.'));
 }
-const canvasLabel = (v) => `Shared canvas with ${plural(v.marks.filter((m) => m.kind !== 'skip').length, 'mark')}. Use Read the drawing as text for a description.`;
+const canvasLabel = (v) => `Shared drawing with ${plural(v.marks.filter((m) => m.kind !== 'skip').length, 'mark')}. Open Read the drawing as text to hear every mark described.`;
 
 function startTimer(v, timeEl, fillEl, expire) {
   clearInterval(S.timer);
@@ -167,24 +167,29 @@ function home() {
     errorBox(),
     h('div', { class: 'stack' },
       btn('Pass the phone', () => { S.screen = 'setup'; S.error = ''; render(); }, 'primary'),
-      help('One phone, 4 to 10 players. Works without a connection.'),
+      help('Play on one phone, 4 to 10 players. Works without a signal.'),
       saved?.game ? btn('Resume game', () => { resume(); render(); }) : null,
       btn('Host a game', createRoom),
       btn('Join a game', () => { S.screen = 'join'; S.error = ''; render(); }),
-      help('Everyone uses their own phone with a room code. Needs a connection.'),
+      help('Everyone plays on their own phone with a room code. Needs a connection.'),
       btn('How to play', () => { S.back = 'home'; S.screen = 'how'; render(); }),
       link('All games', HOME)));
 }
 
 function how() {
   return wrap(title('How to play'),
+    h('p', { class: 'lede goal' }, 'The crew wins by catching the imposter. The imposter wins by blending in, or by guessing the secret word.'),
+    h('p', { class: 'lede' }, 'Play on one phone that you pass around, or on everyone’s own phone with a room code. In a room, the Host starts the game.'),
     h('ol', { class: 'plain steps' },
-      h('li', {}, 'Everyone sees a category. All players except one also see the same secret word. The one who does not is the imposter.'),
-      h('li', {}, 'Players take turns adding one mark to the shared canvas: one continuous line, or one sticker shape. Each turn is timed.'),
-      h('li', {}, 'Crew: show you know the word without giving it away. Imposter: copy the crew and work out what the word is.'),
-      h('li', {}, 'When the turns are done, everyone votes on who the imposter is. A tie means nobody is caught.'),
-      h('li', {}, 'If the imposter is caught, they get one guess at the word. A right guess wins it for the imposter anyway.')),
-    h('p', { class: 'muted' }, 'You can place a sticker with the arrow keys and Enter, and every screen can describe the drawing in words, so nobody needs to see or draw it to play.'),
+      h('li', {}, 'Each player looks at their role in private. The crew sees a category and a secret word. The imposter sees only the category.'),
+      h('li', {}, 'Take turns adding one mark to the shared drawing: one line, or one sticker. Tap ', h('strong', {}, 'Done'), ' before time runs out.'),
+      h('li', {}, 'Crew, show that you know the word, but don’t make it too easy. Imposter, copy the crew and try to work out the word.'),
+      h('li', {}, 'When every turn is done, everyone picks who they think the imposter is and taps ', h('strong', {}, 'Lock in vote'), '. Votes are secret.'),
+      h('li', {}, 'If a crew player gets the most votes, or there is a tie, the imposter wins.'),
+      h('li', {}, 'If the imposter gets the most votes, they get one guess at the word. A right guess still wins it for the imposter.')),
+    h('p', { class: 'muted example' }, 'For example, the category is Animals and the word is giraffe. Ana draws a long neck, Ben adds spots, and Cy, the imposter, adds a tail to fit in. If the table votes for Cy, Cy can still win by guessing giraffe.'),
+    h('p', { class: 'muted' }, 'Points: if the crew wins, every crew player gets 2. If the imposter wins, they get 3 for escaping or 2 for guessing the word. Anyone who voted for the imposter gets 1 more. Scores add up over the rounds you play.'),
+    h('p', { class: 'muted' }, 'You can place a sticker with the arrow keys and Enter, and Read the drawing as text describes every mark, so nobody needs to see or draw to play.'),
     h('div', { class: 'spacer' }),
     btn('Back', () => { S.screen = S.back || 'home'; render(); }, 'primary'));
 }
@@ -196,11 +201,11 @@ function setup() {
     const el = h('input', { id: `name-${i}`, type: 'text', maxlength: 16, autocomplete: 'off', placeholder: `Player ${i + 1}`, value: S.names[i] || '', oninput: (e) => { S.names[i] = e.target.value; save(); } });
     return h('div', { class: 'pair' }, h('label', { for: `name-${i}` }, `Name for player ${i + 1}`), el);
   });
-  return wrap(title('Set up'),
-    labelled('Players', select('cfg-count', Array.from({ length: E.MAX_PLAYERS - E.MIN_PLAYERS + 1 }, (_, i) => [i + 4, `${i + 4} players`]), c.count, (v) => { c.count = Number(v); save(); keepFocus(render); }), 'Between 4 and 10 people at the table.'),
+  return wrap(title('Set up the game'),
+    labelled('Players', select('cfg-count', Array.from({ length: E.MAX_PLAYERS - E.MIN_PLAYERS + 1 }, (_, i) => [i + 4, `${i + 4} players`]), c.count, (v) => { c.count = Number(v); save(); keepFocus(render); }), '4 to 10 people.'),
     h('div', { class: 'stack names' }, nameInputs),
-    labelled('Marks each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'mark')]), c.turns, (v) => { c.turns = Number(v); save(); }), 'How many turns every player gets. More marks give the imposter more to copy.'),
-    labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), c.seconds, (v) => { c.seconds = Number(v); save(); }), 'When time runs out, a line in progress is kept. If nothing is drawn, the turn is skipped.'),
+    labelled('Turns each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), c.turns, (v) => { c.turns = Number(v); save(); }), 'You add one mark on each turn. More turns give the imposter more to copy.'),
+    labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), c.seconds, (v) => { c.seconds = Number(v); save(); }), 'When time runs out, whatever you have drawn so far counts. If you drew nothing, you miss that turn.'),
     labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], c.category, (v) => { c.category = v; save(); }), 'The crew sees the word and its category. The imposter sees only the category.'),
     errorBox(),
     h('div', { class: 'spacer' }),
@@ -212,7 +217,7 @@ function joinScreen() {
   const nm = field('join-name', { type: 'text', maxlength: 16, autocomplete: 'off', placeholder: 'Your name' });
   const go = () => {
     const c = code.value.trim().toUpperCase(), n = nm.value.trim();
-    if (!/^[A-Z]{6}$/.test(c)) { S.error = 'The room code is 6 letters.'; render(); return; }
+    if (!/^[A-Z]{6}$/.test(c)) { S.error = 'Room codes are 6 letters. Check the code on the Host’s phone.'; render(); return; }
     if (!n) { S.error = 'Type a name to join.'; render(); return; }
     S.joinCode = c; session.clear(); join({ code: c, name: n });
   };
@@ -229,7 +234,7 @@ function lobby() {
   const set = (patch) => S.conn.send({ type: 'settings', ...patch });
   return wrap(
     h('div', { class: 'codebox' }, h('p', { class: 'label' }, 'Room code'), h('p', { class: 'code', 'aria-label': L.code.split('').join(' ') }, L.code),
-      h('p', { class: 'lede' }, 'Others open imposter.hatethespurs.com, pick Join a game and type this code.')),
+      h('p', { class: 'lede' }, 'Everyone else opens imposternight.hatethespurs.com, taps ', h('strong', {}, 'Join a game'), ' and types this code.')),
     roomBar(), errorBox(),
     title(`Players (${nPlayers})`),
     h('ul', { class: 'plist' }, L.players.map((p) => h('li', { class: 'prow' },
@@ -237,14 +242,14 @@ function lobby() {
       h('span', { class: 'muted' }, p.connected ? 'Here' : 'Away'),
       isHost && !p.host ? btn('Remove', () => S.conn.send({ type: 'kick', id: p.id }), 'secondary', { 'aria-label': `Remove ${p.name}` }) : null))),
     isHost ? h('div', { class: 'stack' },
-      labelled('Marks each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'mark')]), L.settings.turns, (v) => set({ turns: Number(v) })), 'How many turns every player gets.'),
-      labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), L.settings.seconds, (v) => set({ seconds: Number(v) })), 'A line in progress is kept when time runs out.'),
+      labelled('Turns each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), L.settings.turns, (v) => set({ turns: Number(v) })), 'You add one mark on each turn.'),
+      labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), L.settings.seconds, (v) => set({ seconds: Number(v) })), 'When time runs out, whatever you have drawn so far counts.'),
       labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], L.settings.category || '', (v) => set({ category: v || null })), 'The crew sees the word and its category. The imposter sees only the category.'))
-      : h('p', { class: 'muted' }, `${plural(L.settings.turns, 'mark')} each, ${L.settings.seconds} seconds per turn, ${L.settings.category || 'random category'}.`),
+      : h('p', { class: 'muted' }, `${plural(L.settings.turns, 'turn')} each, ${L.settings.seconds} seconds per turn, ${L.settings.category ? `category ${L.settings.category}` : 'random category'}.`),
     h('div', { class: 'spacer' }),
     h('div', { class: 'stack' },
       isHost ? btn('Start game', () => S.conn.send({ type: 'start' }), 'primary', enough ? {} : { disabled: true, 'aria-describedby': 'need' }) : h('p', { class: 'status', role: 'status' }, 'Waiting for the Host to start.'),
-      isHost && !enough ? help(`Needs at least ${E.MIN_PLAYERS} players. ${E.MIN_PLAYERS - nPlayers} more to go.`, 'need') : null,
+      isHost && !enough ? help(`You need at least ${E.MIN_PLAYERS} players to start. ${E.MIN_PLAYERS - nPlayers} more to go.`, 'need') : null,
       btn('How to play', () => { S.back = 'lobby'; S.screen = 'how'; render(); }),
       btn('Leave game', leave, 'danger')));
 }
@@ -258,7 +263,7 @@ function passScreen(v, who, action, label, text) {
 function revealScreen(v, meId, isLocal) {
   if (isLocal) {
     const next = v.players.find((p) => !v.seen.includes(p.id));
-    if (!S.ui.show) return passScreen(v, next.name, () => { S.ui.show = true; render(); }, 'See my role', `Only ${next.name} should look at the screen. Everyone else, eyes away.`);
+    if (!S.ui.show) return passScreen(v, next.name, () => { S.ui.show = true; render(); }, 'See my role', `Hand the phone to ${next.name}. Everyone else, look away.`);
     const mine = E.viewFor(S.game, next.id);
     return wrap(errorBox(), roleCard(mine), h('div', { class: 'spacer' }), btn('Hide and pass on', () => send({ type: 'ready', by: next.id }), 'primary'));
   }
@@ -276,19 +281,19 @@ function drawScreen(v, meId) {
   const who = nameOf(v, turnId), i = idx(v, turnId);
   if (S.draftKey !== v.turn) { S.draft = newDraft(); S.draftKey = v.turn; }
   const d = S.draft;
-  const head = h('div', { class: 'turnhead' }, h('p', { class: 'label' }, `Mark ${v.turn + 1} of ${v.turns}`),
+  const head = h('div', { class: 'turnhead' }, h('p', { class: 'label' }, `Turn ${v.turn + 1} of ${v.turns}`),
     h('h2', { class: 'screen-title', role: 'status' }, isLocal || turnId !== meId ? `${who}’s turn` : 'Your turn'));
 
   if (isLocal && v.waiting) {
     return wrap(head, errorBox(), board(v.marks, v.players, canvasLabel(v)), legend(v),
-      h('p', { class: 'lede' }, `Pass the phone to ${who}. The timer starts when ${who} taps start.`),
+      h('p', { class: 'lede' }, `Pass the phone to ${who}. The timer starts when ${who} taps `, h('strong', {}, 'Start my turn'), '.'),
       drawingAsText(v), h('div', { class: 'spacer' }), btn('Start my turn', () => send({ type: 'begin', by: turnId }), 'primary'), leaveMenu());
   }
   const tm = timerBox();
   if (!mine) {
     startTimer(v, tm.t, tm.f, (left) => { if (left < -3000) send({ type: 'timeout' }); });
     return wrap(roomBar(), head, errorBox(), tm.el, board(v.marks, v.players, canvasLabel(v)), legend(v),
-      h('p', { class: 'muted', role: 'status' }, `${who} is adding a mark.`), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu());
+      h('p', { class: 'muted', role: 'status' }, `${who} is drawing.`), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu());
   }
   const submit = () => {
     if (!hasDraft(d)) return;
@@ -304,7 +309,7 @@ function drawScreen(v, meId) {
     : null;
   return wrap(roomBar(), head, errorBox(), tm.el,
     pad({ marks: v.marks, players: v.players, index: i, draft: d, onChange: sync, onConfirm: submit }),
-    h('p', { class: 'muted', id: 'pad-help' }, d.mode === 'line' ? 'Drag one continuous line. Touch again to start over. Keyboard users: switch to Place a sticker and use the arrow keys.' : 'Tap the canvas to place the sticker, or focus it and use the arrow keys, then press Enter.'),
+    h('p', { class: 'muted', id: 'pad-help' }, d.mode === 'line' ? 'Draw one line without lifting your finger. Touching again starts the line over. Then tap Done. On a keyboard, tap Place a sticker and use the arrow keys.' : 'Tap the canvas to place the sticker, then tap Done. On a keyboard, move it with the arrow keys and press Enter.'),
     h('div', { class: 'f-btn-row' }, modeBtn('line', 'Draw a line'), modeBtn('sticker', 'Place a sticker')), tools, done,
     legend(v), drawingAsText(v), leaveMenu());
 }
@@ -313,7 +318,7 @@ function voteBody(v, voterId, onLock) {
   const pick = S.ui.pick;
   const lock = btn('Lock in vote', () => onLock(pick), 'primary', pick ? {} : { disabled: true });
   return [board(v.marks, v.players, canvasLabel(v)),
-    h('p', { class: 'muted' }, 'Pick who you think the imposter is. You cannot vote for yourself.'),
+    h('p', { class: 'muted' }, 'Tap the player you think is the imposter, then tap Lock in vote. You can’t change your vote after that.'),
     h('ul', { class: 'votes' }, v.players.filter((p) => p.id !== voterId).map((p) => {
       const lines = marksOf(v, p.id);
       return h('li', {}, h('button', { type: 'button', class: 'f-btn f-btn--secondary vote', 'aria-pressed': String(pick === p.id), onclick: () => { S.ui.pick = p.id; render(); } },
@@ -325,8 +330,8 @@ function voteBody(v, voterId, onLock) {
 function voteScreen(v, meId, isLocal) {
   if (isLocal) {
     const voter = v.players.find((p) => !v.voted.includes(p.id));
-    if (!S.ui.show) return passScreen(v, voter.name, () => { S.ui.show = true; render(); }, 'Start vote', `${voter.name}, it is time to vote. Others, keep your votes to yourselves until the result.`);
-    return wrap(errorBox(), title(`${voter.name}: who is the imposter?`), ...voteBody(v, voter.id, (pick) => send({ type: 'vote', by: voter.id, target: pick })), drawingAsText(v));
+    if (!S.ui.show) return passScreen(v, voter.name, () => { S.ui.show = true; render(); }, 'Start my vote', `Hand the phone to ${voter.name} to vote in secret. Everyone else, look away.`);
+    return wrap(errorBox(), title(`${voter.name}, who is the imposter?`), ...voteBody(v, voter.id, (pick) => send({ type: 'vote', by: voter.id, target: pick })), drawingAsText(v));
   }
   if (v.voted.includes(meId)) {
     return wrap(roomBar(), errorBox(), title('Vote locked in'), h('p', { class: 'status', role: 'status' }, `${v.voted.length} of ${v.players.length} have voted.`),
@@ -339,10 +344,10 @@ function guessScreen(v, meId, isLocal) {
   const suspect = nameOf(v, v.suspect);
   const text = field('guess-text', { type: 'text', maxlength: 40, autocomplete: 'off', autocapitalize: 'none' });
   const form = () => h('div', { class: 'stack' }, labelled('Your guess at the secret word', text, `The category is ${v.category}.`),
-    btn('Submit guess', () => send({ type: 'guess', by: v.suspect, text: text.value }), 'primary'),
+    btn('Lock in guess', () => send({ type: 'guess', by: v.suspect, text: text.value }), 'primary'),
     btn('Skip', () => send({ type: 'guess', by: v.suspect, text: '' })));
   const mineToGuess = isLocal || meId === v.suspect;
-  if (isLocal && !S.ui.show) return passScreen(v, suspect, () => { S.ui.show = true; render(); }, 'See the result', `${suspect} got the most votes. Pass the phone to ${suspect}. Everyone else, look away.`);
+  if (isLocal && !S.ui.show) return passScreen(v, suspect, () => { S.ui.show = true; render(); }, 'Make my guess', `${suspect} got the most votes. Hand the phone to ${suspect}. Everyone else, look away.`);
   return wrap(roomBar(), errorBox(), title(mineToGuess ? 'You were caught' : `${suspect} was caught`),
     h('p', { class: 'lede' }, mineToGuess ? 'The crew found you. Guess the secret word to win anyway.' : `${suspect} is guessing the secret word.`),
     mineToGuess ? form() : h('p', { class: 'status', role: 'status' }, 'Waiting for the guess.'),

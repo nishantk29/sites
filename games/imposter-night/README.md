@@ -2,7 +2,7 @@
 
 Draw together on one canvas. One player is faking it. Vote on who.
 
-Play at [imposter.hatethespurs.com](https://imposter.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
+Play at [imposternight.hatethespurs.com](https://imposternight.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
 
 4 to 10 players. Everyone gets the same secret word except one imposter, who only sees the category. Players take turns adding one mark (one continuous line, or one sticker shape) to a shared canvas, then vote on who the imposter is. A caught imposter can still win by guessing the word.
 

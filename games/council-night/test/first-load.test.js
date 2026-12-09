@@ -39,7 +39,7 @@ test('head: og tags with the 512 icon, and the default status bar over the light
   assert.equal(og('title'), 'The Gilded Chamber');
   assert.ok(og('description')?.length > 20);
   assert.equal(og('type'), 'website');
-  assert.match(og('image') || '', /^https:\/\/gilded\.hatethespurs\.com\/icons\/icon-512\.png$/);
+  assert.match(og('image') || '', /^https:\/\/gildedchamber\.hatethespurs\.com\/icons\/icon-512\.png$/);
   assert.ok(fs.existsSync(new URL('icons/icon-512.png', pub)), 'icon-512.png is missing');
   // paper look (2026-12-09): the page is light, so the status bar keeps its default dark text (as Last Letter)
   assert.match(head, /<meta name="apple-mobile-web-app-status-bar-style" content="default">/);

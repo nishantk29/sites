@@ -4,6 +4,7 @@
 // (the secret word never goes to the imposter's socket).
 import { DurableObject } from 'cloudflare:workers';
 import { newRoom, reduce, broadcastPlan, socketsToDrop } from '../public/js/room.js';
+import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I/O look-alikes
 const ROOM_TTL_MS = 12 * 60 * 60 * 1000;
@@ -15,6 +16,9 @@ const json = (o, status = 200) => new Response(JSON.stringify(o), { status, head
 
 export default {
   async fetch(request, env) {
+    // A page load on an old address goes to the app's new name-matching address (packages/hosts).
+    const moved = redirectOldHost(request);
+    if (moved) return moved;
     const url = new URL(request.url);
 
     if (url.pathname === '/api/create' && request.method === 'POST') {
@@ -105,7 +109,7 @@ export class Room extends DurableObject {
 
   async webSocketMessage(ws, raw) {
     await this.ready;
-    if (!this.room) { this.send(ws, { type: 'fatal', error: 'This room has expired.' }); ws.close(1000, 'gone'); return; }
+    if (!this.room) { this.send(ws, { type: 'fatal', error: 'This room has closed. Host a new game or join another one.' }); ws.close(1000, 'gone'); return; }
     if (typeof raw !== 'string') return;
     if (raw.length > MAX_MSG) { this.send(ws, { type: 'error', error: 'That message was too big to send.' }); return; }
     let msg; try { msg = JSON.parse(raw); } catch { return; }

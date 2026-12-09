@@ -122,8 +122,8 @@ b{font-weight:700}
 .fb-misplaced circle+circle{fill:var(--f-ink)}
 .fb-none circle{fill:var(--muted)}
 
-/* palette tray */
-.tray{position:sticky;bottom:0;z-index:5;display:grid;gap:var(--f-s2);margin:0 calc(-1 * var(--f-s4));padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg);border-top:3px solid var(--f-ink)}
+/* palette tray: a full-width ink rule above it, drawn as a hard shadow so the tray needs no one-sided border */
+.tray{position:sticky;bottom:0;z-index:5;display:grid;gap:var(--f-s2);margin:0 calc(-1 * var(--f-s4));padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg);box-shadow:0px -3px 0 var(--f-ink)}
 .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--f-s2) var(--f-s1);justify-items:center}
 .palette[data-n="8"]{grid-template-columns:repeat(4,1fr)}
 .peg-btn{position:relative;width:52px;height:48px;padding:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
@@ -138,7 +138,7 @@ b{font-weight:700}
 .tray-end{margin-top:var(--f-s2)}
 .tray-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--f-s2)}
 .tray-row .f-btn{padding:0 var(--f-s2);font-size:var(--f-fs-sm)}
-@media (min-width:34rem){.palette[data-n="8"]{grid-template-columns:repeat(8,1fr)}.tray{margin:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}}
+@media (min-width:34rem){.palette[data-n="8"]{grid-template-columns:repeat(8,1fr)}.tray{margin:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}}
 @media (max-height:640px){.tray{position:static}}
 
 /* ---- case file ---- */
@@ -194,19 +194,15 @@ b{font-weight:700}
 .cb-mascot .cb-needle{fill:none;stroke:var(--f-on-accent);stroke-width:3;transform-box:view-box;transform-origin:60px 54px}
 .cb-mascot .cb-eye{fill:var(--f-ink);transform-box:fill-box;transform-origin:center}
 .cb-mascot .cb-foot{fill:var(--m-line)}
-/* poses: happy squints on a win, oops opens wide on a loss; a tap wiggles the body once */
+/* poses: happy squints on a win, oops opens wide on a loss */
 .cb-mascot[data-mood="happy"] .cb-eye{transform:scaleY(.25)}
 .cb-mascot[data-mood="oops"] .cb-eye{transform:scaleY(1.35)}
 .cb-mascot[data-mood="happy"] .cb-needle{transform:rotate(0deg)}
 
-/* ---- motion: transform and opacity only, 400ms or less, one ease ---- */
+/* ---- motion: feedback only (a peg placed, a guess scored, the code revealed, a sheet opening). No looping or
+   entrance motion: the mascot and the home and result screens hold still. Transform and opacity, 400ms or less, one ease. ---- */
 @media (prefers-reduced-motion:no-preference){
   .level,.slot,.peg-btn{transition:transform var(--f-release) var(--f-ease)}
-  html[data-fx="on"] .cb-mascot[data-mood="idle"] .cb-eye{animation:cb-blink 6000ms var(--f-ease) infinite}
-  html[data-fx="on"] .cb-mascot[data-mood="idle"] .cb-needle{animation:cb-sway 5000ms var(--f-ease) infinite alternate}
-  html[data-fx="on"] .cb-mascot[data-mood="poke"] .cb-body{animation:cb-wiggle 380ms var(--f-ease)}
-  html[data-fx="on"] .hero-peg{animation:cb-drop 320ms var(--f-ease) both;animation-delay:calc(var(--i) * 60ms)}
-  html[data-fx="on"] .case-head,html[data-fx="on"] .result>*,html[data-fx="on"] .home>*{animation:cb-rise 240ms var(--f-ease) both}
   html[data-fx="on"] .slot.pop .peg-art{animation:cb-pop 160ms var(--f-ease) both}
   html[data-fx="on"] .row--fresh .rpeg{animation:cb-drop 200ms var(--f-ease) both;animation-delay:calc(var(--k) * 40ms)}
   html[data-fx="on"] .row--fresh .fb{animation:cb-rise 240ms var(--f-ease) 220ms both}
@@ -215,9 +211,6 @@ b{font-weight:700}
   html[data-fx="on"] .cb-sheet[open]::backdrop{animation:cb-fade 220ms var(--f-ease) both}
   .cb-toast{transition:opacity 160ms var(--f-ease),transform 160ms var(--f-ease)}
 }
-@keyframes cb-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
-@keyframes cb-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
-@keyframes cb-sway{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
 @keyframes cb-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes cb-drop{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes cb-pop{from{transform:scale(.7);opacity:.4}to{transform:none;opacity:1}}

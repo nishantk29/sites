@@ -2,9 +2,9 @@
 
 A web app that runs an in-person game of Mafia or Werewolf: it deals secret roles to each player's phone and gives the host a console for the night. Built for groups of 5 to 50 at one table.
 
-**Play it: [mafia.hatethespurs.com](https://mafia.hatethespurs.com)**
+**Play it: [mafianight.hatethespurs.com](https://mafianight.hatethespurs.com)**
 &nbsp;
-[![Live site](https://img.shields.io/badge/live-mafia.hatethespurs.com-2ea44f?style=flat)](https://mafia.hatethespurs.com)
+[![Live site](https://img.shields.io/badge/live-mafianight.hatethespurs.com-2ea44f?style=flat)](https://mafianight.hatethespurs.com)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable%20Objects-SQLite-F38020?style=flat&logo=cloudflare&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-offline-5A0FC8?style=flat&logo=pwa&logoColor=white)

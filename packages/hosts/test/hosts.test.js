@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { APPS, redirectOldHost } from '../hosts.js';
+
+const root = fileURLToPath(new URL('../../../', import.meta.url));
+const req = (url, headers = {}, method = 'GET') => new Request(url, { method, headers });
+
+test('a page load on an old host goes to the same path on the new host', () => {
+  const res = redirectOldHost(req('https://watch.hatethespurs.com/title/123?c=US', { 'sec-fetch-mode': 'navigate' }));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), 'https://reelmap.hatethespurs.com/title/123?c=US');
+});
+
+test('curl with no fetch headers is redirected too', () => {
+  assert.equal(redirectOldHost(req('https://promises.hatethespurs.com/')).headers.get('location'), 'https://receipts.hatethespurs.com/');
+});
+
+test('room, API and WebSocket calls on an old host are served there, not redirected', () => {
+  assert.equal(redirectOldHost(req('https://mafia.hatethespurs.com/api/room', { 'sec-fetch-mode': 'cors' })), null);
+  assert.equal(redirectOldHost(req('https://mafia.hatethespurs.com/ws/ABCD', { upgrade: 'websocket' })), null);
+  assert.equal(redirectOldHost(req('https://avalon.hatethespurs.com/api/new', { 'sec-fetch-mode': 'navigate' }, 'POST')), null);
+  assert.equal(redirectOldHost(req('https://brass.hatethespurs.com/app.js', { 'sec-fetch-mode': 'no-cors' })), null);
+});
+
+test('new hosts and unknown hosts are left alone', () => {
+  assert.equal(redirectOldHost(req('https://mafianight.hatethespurs.com/')), null);
+  assert.equal(redirectOldHost(req('https://mafia-app.example.workers.dev/')), null);
+});
+
+test('every app config lists its canonical host first, then its old hosts', () => {
+  for (const [dir, { canonical, old }] of Object.entries(APPS)) {
+    const file = ['wrangler.jsonc', 'wrangler.toml'].map((f) => `${root}${dir}/${f}`).find(existsSync);
+    const hosts = [...readFileSync(file, 'utf8').matchAll(/pattern"?\s*[:=]\s*"([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(hosts, [canonical, ...old], dir);
+  }
+});
+
+test('a page load on gilded or the dashboard-redirected secrethitler host lands on gildedchamber', () => {
+  for (const host of ['gilded', 'secrethitler']) {
+    assert.equal(redirectOldHost(req(`https://${host}.hatethespurs.com/rules`)).headers.get('location'), 'https://gildedchamber.hatethespurs.com/rules');
+  }
+});
+
+test('each canonical host is named after its app', () => {
+  for (const { canonical } of Object.values(APPS)) assert.match(canonical, /^[a-z]+\.hatethespurs\.com$/);
+});

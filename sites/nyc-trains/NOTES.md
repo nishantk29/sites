@@ -7,7 +7,7 @@
 | 2:22 PM | 188ff004-e34f-41eb-b7ba-a8e36198e229 | ee6111e0-a34a-4cd5-a5ac-8cc4798e8e14 | Two wider columns on desktop |
 | 2:25 PM | d4f2ed9d-4485-4415-a399-7cb3dc90b25b | d17ae796-3bb0-48e3-963e-01d01c427f7a | Field-picking decoder, assets as plain strings |
 
-Custom domain: `trains.hatethespurs.com` (Workers custom domain id af76a1adac0d2e7f0f194044a6569d158106b1f0). workers.dev and preview URLs are off.
+Custom domain: `nyctrains.hatethespurs.com` (Workers custom domain id af76a1adac0d2e7f0f194044a6569d158106b1f0). workers.dev and preview URLs are off.
 
 **Rollback:** redeploy the previous version id, e.g. `wrangler rollback 188ff004-e34f-41eb-b7ba-a8e36198e229` or the dashboard (Worker > Deployments > Rollback). To take the site down entirely, remove the custom domain; nothing else depends on this Worker.
 

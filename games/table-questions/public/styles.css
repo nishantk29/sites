@@ -100,6 +100,8 @@ textarea.field-input{resize:vertical}
 .quiet .f-btn{min-height:var(--f-btn-h-sm);font-size:var(--f-fs-sm);padding:0 var(--f-s3)}
 .steps{margin:0;padding-left:1.4em;display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.45;max-width:38rem}
 .steps li::marker{font-weight:900}
+.steps strong{font-weight:800}
+.goal{font-weight:700}
 
 .saved-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s4);margin-right:5px}
 .saved-item{padding:var(--f-s4);display:grid;gap:var(--f-s3);background:var(--paper-2)}
@@ -132,3 +134,6 @@ textarea.field-input{resize:vertical}
   .qcard{min-height:8rem;padding:var(--f-s4)}
   .wordmark{font-size:clamp(2.25rem,1.5rem + 3vw,3.25rem)}
 }
+
+/* Rooms (online.js): the make-or-join forms stack inside the side pane, which is already the narrow column. */
+.pane .rm-entry{grid-template-columns:1fr}

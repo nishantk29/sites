@@ -1,7 +1,7 @@
 /**
  * Posters. Live mode uses TMDB images with srcset. Preview mode (and titles
  * with no artwork) get a generated typographic poster: flat duotone, one
- * seeded shape, the title set in the display face. No gradients.
+ * seeded shape, the title set in Geist bold. No gradients.
  */
 import { h, s } from './dom';
 import type { MediaType } from '../shared/types';
@@ -90,16 +90,17 @@ export function artPoster(title: string, year: string | null, type: MediaType, l
   const [bg, ink, fill] = PALETTES[seed % PALETTES.length]!;
   const W = 200;
   const H = 300;
-  const lines = wrap(title, 13, 3);
-  const size = lines.some((l) => l.length > 10) ? 26 : 30;
-  const startY = H - 26 - (lines.length - 1) * size * 0.98;
+  // Geist bold runs about 0.6em a letter, so 11 letters at 22px fit the 175px text column.
+  const lines = wrap(title, 11, 4);
+  const size = lines.some((l) => l.length > 8) ? 22 : 26;
+  const startY = H - 26 - (lines.length - 1) * size * 1.05;
   return s(
     'svg',
     { class: 'art', viewBox: `0 0 ${W} ${H}`, role: label ? 'img' : null, 'aria-label': label ? `Poster for ${title}` : null, 'aria-hidden': label ? null : 'true', preserveAspectRatio: 'xMidYMid slice' },
     s('rect', { width: W, height: H, fill: bg }),
     ...shape(seed, W, H, fill, ink),
-    s('text', { x: 16, y: 26, fill: ink, class: 'art-meta' }, `${type === 'tv' ? 'SERIES' : 'FILM'}${year ? ' · ' + year : ''}`),
-    ...lines.map((l, i) => s('text', { x: 15, y: startY + i * size * 0.98, fill: ink, class: 'art-title', 'font-size': size }, l)),
+    s('text', { x: 16, y: 26, fill: ink, class: 'art-meta' }, `${type === 'tv' ? 'Series' : 'Movie'}${year ? ' · ' + year : ''}`),
+    ...lines.map((l, i) => s('text', { x: 15, y: startY + i * size * 1.05, fill: ink, class: 'art-title', 'font-size': size }, l)),
   );
 }
 
@@ -148,19 +149,20 @@ export function poster(o: PosterOpts): HTMLElement {
   );
 }
 
+/** The picture at the top of a title page: a 16:9 still in a bordered frame. */
 export function backdrop(title: string, path: string | null): HTMLElement {
-  if (!path) return h('div', { class: 'backdrop' }, artBackdrop(title));
+  if (!path) return h('div', { class: 'media' }, artBackdrop(title));
   return h(
     'div',
-    { class: 'backdrop' },
+    { class: 'media' },
     h('img', {
       src: `${IMG}w780${path}`,
       srcset: `${IMG}w780${path} 780w, ${IMG}w1280${path} 1280w`,
-      sizes: '100vw',
+      sizes: '(min-width: 60rem) 34rem, 100vw',
       width: 1280,
       height: 720,
       alt: '',
-      loading: 'lazy',
+      fetchpriority: 'high',
       decoding: 'async',
     }),
   );

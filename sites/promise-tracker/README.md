@@ -41,7 +41,7 @@ src/ingest.js                authenticated POST /ingest (roster + legislation in
 src/roster-data.js           data interface for the roster and legislation layer
 src/adapters/*.js            source adapters
 src/generated/registry.js    generated: imports every data file
-public/                      ds/ (design system), styles.css, app.js, theme.js, img/, og/, favicon.svg
+public/                      ds/ (design system), styles.css, app.js, img/, og/, favicon.svg
 test/                        vitest suites + fixtures
 e2e/                         Playwright checks against wrangler dev
 ```
@@ -72,7 +72,7 @@ npm test       # build + vitest: data/schema, matcher, adapters, weekly job, rev
 npm run e2e    # Playwright (playwright-core + Chrome at /usr/bin/google-chrome) against a running `wrangler dev --port 8787`
 ```
 
-The e2e suite covers 390x844 and 1280x800, in light and dark themes. It checks that pages return 200 with no console errors and no horizontal overflow at 390. It checks that search, topic, status and section filters change the visible rows, the announced count and the URL. It also checks deep links, visible keyboard focus with 44px targets, the theme toggle and the 404 page. Set `CHROME_PATH` or `BASE_URL` to override the defaults.
+The e2e suite covers 390x844 and 1280x800, in light and dark themes. It checks that pages return 200 with no console errors and no horizontal overflow at 390. It checks that search, topic, status and section filters change the visible rows, the announced count and the URL. It also checks deep links, visible keyboard focus with 44px targets, that the theme follows the system setting with no toggle, and the 404 page. Set `CHROME_PATH` or `BASE_URL` to override the defaults.
 
 ## Data model
 

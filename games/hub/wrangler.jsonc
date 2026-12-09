@@ -6,6 +6,12 @@
   // scripts/build-deploy.mjs posts exactly these two values; test/deploy-workersdev.test.js pins them to live.
   "workers_dev": true,
   "preview_urls": true,
+  // Both addresses were attached in the Cloudflare dashboard only; listed here (Dec 2026) so the repo is the record.
+  // src/worker.js sends page loads on games.hatethespurs.com to gamenight.hatethespurs.com.
+  "routes": [
+    { "pattern": "gamenight.hatethespurs.com", "custom_domain": true },
+    { "pattern": "games.hatethespurs.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

@@ -1,6 +1,6 @@
 import { api, ApiError, getMode, visitorCountry } from '../api';
 import { countryName, flag } from '../countries';
-import { announce, clear, h } from '../dom';
+import { announce, clear, h, type Child } from '../dom';
 import { icon } from '../icons';
 import { backdrop, poster, providerLogo } from '../poster';
 import { navigate, setParam } from '../router';
@@ -9,6 +9,7 @@ import { setTip, withTooltip } from '../tooltip';
 import { onChange, prefs } from '../store';
 import { openServicesSheet } from '../services-sheet';
 import { openWatchSheet } from '../watch-sheet';
+import { panes, recentSection } from './panes';
 import { countryMatcher, groupAvailability, regionSummary, type ServiceGroup } from '../../shared/availability';
 import { OFFER_LABELS, OFFER_TYPES, type OfferType, type TitleDetail } from '../../shared/types';
 
@@ -26,16 +27,16 @@ function metaLine(d: TitleDetail): string {
   return parts.join(' · ');
 }
 
-/** Copy link and Share (only where the browser can share) for the hero. */
+/** Copy link and Share (only where the browser can share) under the title. */
 function shareActions(title: string): HTMLElement {
   let reset = 0;
-  const copy = withTooltip(h('button', { class: 'icon-btn hero-btn', type: 'button', 'aria-label': 'Copy link', 'data-testid': 'copy-link' }, icon('link')));
+  const copy = withTooltip(h('button', { class: 'nk-btn nk-btn--secondary btn-icon', type: 'button', 'aria-label': 'Copy link', 'data-testid': 'copy-link' }, icon('link')));
   copy.addEventListener('click', async () => {
     let msg = 'Copied';
     try {
       await navigator.clipboard.writeText(location.href);
     } catch {
-      msg = 'Copy is blocked here';
+      msg = "Couldn't copy. Select the link and copy it.";
     }
     setTip(copy, msg);
     announce(msg);
@@ -43,20 +44,28 @@ function shareActions(title: string): HTMLElement {
     reset = window.setTimeout(() => setTip(copy, null), 2000);
   });
   const canShare = typeof navigator.share === 'function';
-  const share = canShare ? withTooltip(h('button', { class: 'icon-btn hero-btn', type: 'button', 'aria-label': 'Share', 'data-testid': 'share' }, icon('share'))) : null;
+  const share = canShare ? withTooltip(h('button', { class: 'nk-btn nk-btn--secondary btn-icon', type: 'button', 'aria-label': 'Share', 'data-testid': 'share' }, icon('share'))) : null;
   share?.addEventListener('click', () => {
     navigator.share({ title, url: location.href }).catch(() => {});
   });
-  return h('div', { class: 'hero-actions' }, copy, share);
+  return h('div', { class: 'share-actions' }, copy, share);
 }
 
 function skeleton(): HTMLElement {
   return h(
     'div',
-    { class: 'wrap title-skeleton', 'aria-hidden': 'true' },
-    h('span', { class: 'sk sk-backdrop' }),
-    h('div', { class: 'sk-row' }, h('span', { class: 'sk sk-poster-lg' }), h('span', { class: 'sk-lines' }, h('span', { class: 'sk sk-h1' }), h('span', { class: 'sk sk-line' }), h('span', { class: 'sk sk-line' }), h('span', { class: 'sk sk-line short' }))),
+    { 'aria-hidden': 'true' },
+    panes(
+      [h('span', { class: 'sk sk-media' }), h('span', { class: 'sk sk-h1' }), h('span', { class: 'sk-lines' }, h('span', { class: 'sk sk-line' }), h('span', { class: 'sk sk-line' }), h('span', { class: 'sk sk-line short' }))],
+      [h('span', { class: 'sk sk-h2' }), h('span', { class: 'sk sk-panel' }), h('span', { class: 'sk sk-panel' })],
+      'title-panes',
+    ),
   );
+}
+
+/** A failed title load: what happened and the next step, with recent titles beside it. */
+function message(heading: string, text: string, action: Child): HTMLElement {
+  return panes([h('div', { class: 'msg', role: 'alert' }, h('h1', { class: 'page-h', tabindex: -1 }, heading), h('p', { class: 'lede' }, text), h('p', null, action))], [recentSection()]);
 }
 
 export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number): () => void {
@@ -95,13 +104,9 @@ export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number)
         const missing = err instanceof ApiError && err.status === 404;
         clear(
           body,
-          h(
-            'div',
-            { class: 'wrap page-msg', role: 'alert' },
-            h('h1', { class: 'display', tabindex: -1 }, missing ? 'We could not find this title' : 'This title did not load'),
-            h('p', null, missing ? 'It may have been removed from TMDB, or the link is wrong. Search for it again.' : 'Check your connection, then try again.'),
-            missing ? h('a', { class: 'btn btn-outline', href: '/' }, 'Go to search') : h('button', { class: 'btn btn-outline', type: 'button', onclick: load }, 'Try again'),
-          ),
+          missing
+            ? message('We could not find this title', 'It may have been removed from TMDB, or the link is wrong. Search for it again.', h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Go to search'))
+            : message("This title didn't load", 'Check your connection, then try again.', h('button', { class: 'nk-btn nk-btn--primary', type: 'button', onclick: load }, 'Try again')),
         );
       });
   };
@@ -129,43 +134,42 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
     mine: prefs.myServices(),
   };
 
-  /* ---------- hero ---------- */
-  const hero = h(
-    'section',
-    { class: 'hero' },
-    backdrop(d.title, d.backdrop),
-    h(
-      'div',
-      { class: 'wrap hero-inner' },
-      poster({ title: d.title, year: d.year, type: d.type, path: d.poster, sizes: '(min-width: 1024px) 240px, 128px', eager: true }),
-      h(
-        'div',
-        { class: 'hero-text' },
-        h('h1', { class: 'display title-h', tabindex: -1, 'data-testid': 'title-heading' }, d.title),
-        h('p', { class: 'title-meta tnum' }, metaLine(d)),
-        d.genres.length ? h('ul', { class: 'tags', 'aria-label': 'Genres' }, d.genres.map((g) => h('li', { class: 'tag' }, g))) : null,
-        shareActions(d.title),
-      ),
-    ),
+  /* ---------- lead: picture, title, overview ---------- */
+  const picture =
+    d.backdrop || !d.poster
+      ? backdrop(d.title, d.backdrop)
+      : h('div', { class: 'lead-poster' }, poster({ title: d.title, year: d.year, type: d.type, path: d.poster, sizes: '12rem', eager: true }));
+  const head = h(
+    'div',
+    { class: 'title-head' },
+    h('h1', { class: 'page-h title-h', tabindex: -1, 'data-testid': 'title-heading' }, d.title),
+    h('p', { class: 'title-meta tnum' }, metaLine(d)),
+    d.genres.length ? h('p', { class: 'genres' }, d.genres.join(', ')) : null,
+    shareActions(d.title),
   );
   const about = h(
     'div',
-    { class: 'wrap overview' },
+    { class: 'overview' },
     d.tagline ? h('p', { class: 'tagline' }, d.tagline) : null,
     h('p', null, d.overview || 'No overview yet.'),
   );
+  const lead: Child[] = [picture, head, about];
 
   if (!d.regions.length) {
     clear(
       root,
-      hero,
-      about,
-      h(
-        'section',
-        { class: 'wrap section' },
-        h('h2', { class: 'section-h' }, 'Where to watch'),
-        h('p', { class: 'empty' }, 'No country lists this title on a streaming, rental or store service yet. New releases often appear a few weeks after cinemas.'),
-        jwLine(null),
+      panes(
+        lead,
+        [
+          h(
+            'section',
+            { class: 'block', 'aria-labelledby': 'where-h' },
+            h('h2', { id: 'where-h', class: 'section-h' }, 'Where to watch'),
+            h('p', { class: 'empty' }, 'No country lists this title on a streaming, rental or store service yet. New releases often appear a few weeks after cinemas.'),
+            jwLine(null),
+          ),
+        ],
+        'title-panes',
       ),
     );
     return () => {};
@@ -181,7 +185,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
   const regionPanel = h(
     'section',
     { class: 'panel region-panel', id: 'region', 'aria-labelledby': 'region-h', 'data-testid': 'region-panel' },
-    h('h2', { id: 'region-h', class: 'panel-h' }, h('label', { for: 'region-select' }, 'Where can I watch from')),
+    h('h2', { id: 'region-h', class: 'panel-h' }, h('label', { for: 'region-select' }, 'Watch from')),
     regionSelect,
     regionList,
   );
@@ -225,7 +229,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
                 h(
                   'button',
                   {
-                    class: ['btn', i === 0 ? 'btn-accent' : 'btn-outline', 'btn-sm'],
+                    class: ['nk-btn', i === 0 ? 'nk-btn--primary' : 'nk-btn--secondary', 'btn-sm'],
                     type: 'button',
                     'data-testid': i === 0 ? 'watch-primary' : null,
                     'aria-label': `Watch it on ${e.provider.name} from ${name}`,
@@ -280,7 +284,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
   const availability = h(
     'section',
     { class: 'availability', 'aria-labelledby': 'avail-h' },
-    h('div', { class: 'avail-head' }, h('h2', { id: 'avail-h', class: 'section-h' }, 'Available by service'), summary),
+    h('div', { class: 'avail-head' }, h('h2', { id: 'avail-h', class: 'section-h' }, 'By service'), summary),
     h('div', { class: 'toolbar' }, typeGroup, h('div', { class: 'toolbar-row' }, mineBtn, h('label', { class: 'country-field' }, icon('globe', 'icon field-icon'), countryInput))),
     countryHint,
     cards,
@@ -373,7 +377,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
         { class: 'service-foot' },
         h(
           'button',
-          { class: 'btn btn-outline btn-sm', type: 'button', onclick: () => openWatchSheet({ detail: d, providerId: pid, cc: firstCc }) },
+          { class: 'nk-btn nk-btn--secondary btn-sm', type: 'button', onclick: () => openWatchSheet({ detail: d, providerId: pid, cc: firstCc }) },
           icon('play'),
           `Watch it from ${countryName(firstCc)}`,
         ),
@@ -396,7 +400,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
       if (hits.length === 1 || (hits.length > 1 && hits.some((c) => c.toLowerCase() === state.query.toLowerCase()))) {
         const cc = hits.length === 1 ? hits[0]! : hits.find((c) => c.toLowerCase() === state.query.toLowerCase())!;
         countryHint.append(
-          h('button', { class: 'link-btn', type: 'button', 'data-testid': 'country-jump', onclick: () => setRegion(cc, true) }, `${flag(cc)} See everything from ${countryName(cc)}`, icon('chevron', 'icon icon-inline')),
+          h('button', { class: 'nk-btn nk-btn--secondary btn-sm', type: 'button', 'data-testid': 'country-jump', onclick: () => setRegion(cc, true) }, `See everything from ${countryName(cc)}`, icon('chevron')),
         );
       } else if (!hits.length) {
         countryHint.append(h('p', { class: 'empty' }, `No country matching "${state.query}" carries this title.`));
@@ -413,7 +417,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
           h(
             'button',
             {
-              class: 'btn btn-outline btn-sm',
+              class: 'nk-btn nk-btn--secondary btn-sm',
               type: 'button',
               onclick: () => {
                 state.types.clear();
@@ -436,13 +440,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
     renderRegion();
   };
 
-  clear(
-    root,
-    hero,
-    h('div', { class: 'wrap title-grid' }, h('aside', { class: 'title-aside' }, about, regionPanel), availability),
-  );
-  // Overview sits beside the region panel on desktop, under the hero on phones.
-  about.classList.remove('wrap');
+  clear(root, panes([...lead, regionPanel], [availability], 'title-panes'));
   renderAll();
   announce(`${d.title} loaded.`);
 

@@ -1,6 +1,8 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'table-questions-v5';
-const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/cards.js', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
+const VERSION = 'table-questions-v7';
+const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/cards.js', '/js/online.js', '/js/room.js',
+  '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css',
+  '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -10,6 +12,8 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  // Rooms are live: never answer /api from the cache, or a phone could be told a closed room still exists.
+  if (/^\/api\//.test(new URL(e.request.url).pathname)) return;
   e.respondWith(
     fetch(e.request).then((res) => {
       const copy = res.clone();

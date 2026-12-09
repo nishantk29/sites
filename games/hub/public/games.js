@@ -7,7 +7,7 @@ window.GAMES = [
   {
     id: "mafia", visible: true, kind: "game",
     name: "Mafia Night",
-    href: "https://mafia.hatethespurs.com",
+    href: "https://mafianight.hatethespurs.com",
     players: "5 or more players", min: 5, max: null,
     situations: ["big-group", "living-room"], styles: ["secret-roles"],
     tag: "A long night with secret roles.",
@@ -19,7 +19,7 @@ window.GAMES = [
   {
     id: "quest", visible: true, kind: "game",
     name: "Quest Night",
-    href: "https://avalon.hatethespurs.com",
+    href: "https://questnight.hatethespurs.com",
     players: "5 to 10 players", min: 5, max: 10,
     situations: ["big-group", "living-room"], styles: ["secret-roles"],
     tag: "Figure out who the traitors are.",
@@ -31,7 +31,7 @@ window.GAMES = [
   {
     id: "gilded", visible: true, kind: "game",
     name: "The Gilded Chamber",
-    href: "https://gilded.hatethespurs.com",
+    href: "https://gildedchamber.hatethespurs.com",
     players: "5 to 10 players", min: 5, max: 10,
     situations: ["big-group", "living-room"], styles: ["secret-roles"],
     tag: "The Syndicate hides its Boss.",
@@ -43,7 +43,7 @@ window.GAMES = [
   {
     id: "brass", visible: true, kind: "helper",
     name: "Brass Wallet",
-    href: "https://brass.hatethespurs.com",
+    href: "https://brasswallet.hatethespurs.com",
     players: "2 to 4 players", min: 2, max: 4,
     situations: ["living-room"], styles: ["one-phone", "own-phones"],
     tag: "Keeps track of money for Brass: Birmingham.",
@@ -101,7 +101,7 @@ window.GAMES = [
   {
     id: "bluff", visible: true, kind: "game",
     name: "Bluff Dice",
-    href: "https://bluff.hatethespurs.com",
+    href: "https://bluffdice.hatethespurs.com",
     players: "2 to 4 players", min: 2, max: 4,
     situations: ["dinner", "road-trip"], styles: ["one-phone", "own-phones"],
     tag: "Liar's dice, where ones are wild.",
@@ -123,7 +123,7 @@ window.GAMES = [
   {
     id: "truths", visible: true, kind: "game",
     name: "Two Truths",
-    href: "https://truths.hatethespurs.com",
+    href: "https://twotruths.hatethespurs.com",
     players: "3 to 10 players", min: 3, max: 10,
     situations: ["dinner", "big-group"], styles: ["one-phone", "no-setup"],
     tag: "Two truths and a lie, with one phone running it.",
@@ -134,7 +134,7 @@ window.GAMES = [
   {
     id: "table", visible: true, kind: "game",
     name: "Table Questions",
-    href: "https://table.hatethespurs.com",
+    href: "https://tablequestions.hatethespurs.com",
     players: "2 to 12 players", min: 2, max: 12,
     situations: ["dinner", "big-group"], styles: ["one-phone", "no-setup"],
     tag: "Questions to get the table talking.",
@@ -145,7 +145,7 @@ window.GAMES = [
   {
     id: "imposter", visible: true, kind: "game",
     name: "Imposter Night",
-    href: "https://imposter.hatethespurs.com",
+    href: "https://imposternight.hatethespurs.com",
     players: "4 to 10 players", min: 4, max: 10,
     situations: ["big-group", "living-room"], styles: ["secret-roles", "one-phone", "own-phones"],
     tag: "Draw together. Spot the one who is faking it.",

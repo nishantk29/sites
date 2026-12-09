@@ -8,6 +8,12 @@ Type face changes from Inter to Geist (variable, self-hosted, SIL OFL), matching
 
 # Changelog
 
+## Unreleased (2026-12-09)
+
+### Added
+- `css/palettes.css`: one colour set per game and site, so each app is its own colour. Three tokens each: `--pal-<app>` (fill, ink text on it), `--pal-<app>-deep` (accent text and links) and `--pal-<app>-tint` (a pale wash), with dark-mode values. `data-palette="<app>"` maps them to `--pal`, `--pal-deep` and `--pal-tint`.
+- `scripts/palettes.mjs` builds the file from one hue per app; `test/palettes.test.mjs` checks contrast in both modes and that every pair of fills is clearly apart.
+
 ## 3.0.1 — 2026-12-03
 
 ### Fixed

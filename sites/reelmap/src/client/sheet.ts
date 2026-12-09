@@ -1,4 +1,4 @@
-/** Bottom sheet on phones, centred panel on desktop. Built on <dialog>. */
+/** Bottom sheet on phones, centred panel on wider screens. Built on <dialog>. */
 import { h, nextId, type Child } from './dom';
 import { icon } from './icons';
 
@@ -8,13 +8,13 @@ export interface Sheet {
   close(): void;
 }
 
-export function openSheet(title: string, build: (body: HTMLElement, sheet: Sheet) => void, opts: { wide?: boolean; testid?: string; onClose?: () => void } = {}): Sheet {
+export function openSheet(title: string, build: (body: HTMLElement, sheet: Sheet) => void, opts: { size?: 'medium' | 'wide'; testid?: string; onClose?: () => void } = {}): Sheet {
   const titleId = nextId('sheet-title');
   const body = h('div', { class: 'sheet-body' });
-  const closeBtn = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close' }, icon('close'));
+  const closeBtn = h('button', { class: 'nk-btn nk-btn--secondary btn-icon', type: 'button', 'aria-label': 'Close' }, icon('close'));
   const el = h(
     'dialog',
-    { class: ['sheet', opts.wide && 'sheet-wide'], 'aria-labelledby': titleId, 'data-testid': opts.testid ?? null },
+    { class: ['sheet', opts.size && `sheet-${opts.size}`], 'aria-labelledby': titleId, 'data-testid': opts.testid ?? null },
     h('div', { class: 'sheet-head' }, h('h2', { id: titleId, class: 'sheet-title' }, title), closeBtn),
     body,
   );

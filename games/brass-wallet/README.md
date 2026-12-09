@@ -2,8 +2,8 @@
 
 A phone wallet for the board game Brass: Birmingham. It replaces the paper money, income and score bookkeeping, while the board stays on the table.
 
-**Play it: [brass.hatethespurs.com](https://brass.hatethespurs.com)**
-[![Live site](https://img.shields.io/badge/live-brass.hatethespurs.com-c8902e?style=flat)](https://brass.hatethespurs.com)
+**Play it: [brasswallet.hatethespurs.com](https://brasswallet.hatethespurs.com)**
+[![Live site](https://img.shields.io/badge/live-brasswallet.hatethespurs.com-c8902e?style=flat)](https://brasswallet.hatethespurs.com)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable%20Objects-SQLite-f38020?style=flat)
 ![PWA](https://img.shields.io/badge/PWA-offline-5a0fc8?style=flat)

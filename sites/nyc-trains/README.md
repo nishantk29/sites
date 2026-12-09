@@ -1,6 +1,6 @@
 # nyc-trains
 
-Live arrivals for NYC subway, LIRR and PATH stations, phone first. Served by one Cloudflare Worker at https://trains.hatethespurs.com.
+Live arrivals for NYC subway, LIRR and PATH stations, phone first. Served by one Cloudflare Worker at https://nyctrains.hatethespurs.com.
 
 ## How it works
 - `src/worker.js` serves the static app from `public/` and one endpoint, `GET /api/board?ids=<station ids>` (max 8).

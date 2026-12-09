@@ -144,13 +144,13 @@ test('offline and install: manifest, icons, service worker stamp matches public/
   assert.match(read('index.html'), /rel="manifest"/);
 });
 
-test('Worker config: a SQLite Durable Object room, the imposter domain, no workers.dev, and the 404 is served by the Worker', () => {
+test('Worker config: a SQLite Durable Object room, the imposternight domain (imposter kept as the old one), no workers.dev, and the 404 is served by the Worker', () => {
   const j = JSON.parse(readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
   assert.equal(j.name, 'imposter-night');
   assert.equal(j.main, 'src/worker.js');
   assert.deepEqual(j.durable_objects.bindings, [{ name: 'ROOM', class_name: 'Room' }]);
   assert.deepEqual(j.migrations, [{ tag: 'v1', new_sqlite_classes: ['Room'] }]);
-  assert.deepEqual(j.routes, [{ pattern: 'imposter.hatethespurs.com', custom_domain: true }]);
+  assert.deepEqual(j.routes, [{ pattern: 'imposternight.hatethespurs.com', custom_domain: true }, { pattern: 'imposter.hatethespurs.com', custom_domain: true }]);
   assert.equal(j.workers_dev, false);
   assert.equal(j.assets.not_found_handling, undefined, 'the Worker must see /api and /ws');
   const w = readFileSync(join(ROOT, 'src/worker.js'), 'utf8');

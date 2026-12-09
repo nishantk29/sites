@@ -41,7 +41,7 @@ const app = createApp([], { rosterPeople: people, pageData });
 const get = (path) => app.fetch(new Request(`https://promises.example${path}`));
 
 describe('roster member pages', () => {
-  it('renders a Senator page with official votes and bills behind See the details, and does not invent promises', async () => {
+  it('renders a Senator page with official votes and bills behind See the votes and See the bills, and does not invent promises', async () => {
     const res = await get('/C000127/');
     expect(res.status).toBe(200);
     const html = await res.text();
@@ -49,7 +49,8 @@ describe('roster member pages', () => {
     expect(html).toContain(NOT_SOURCED);
     expect(html).toContain('Votes in the 119th Congress');
     expect(html).toContain('Bills in the 119th Congress');
-    expect(html.match(/See the details/g).length).toBeGreaterThanOrEqual(2);
+    expect(html).toContain('<summary>See the votes</summary>');
+    expect(html).toContain('<summary>See the bills</summary>');
     expect(html).toContain('On Cloture on the Motion to Proceed S. 5');
     expect(html).toContain('https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00001.xml');
     expect(html).toContain('A bill to require custody');

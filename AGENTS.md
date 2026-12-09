@@ -6,6 +6,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 
 - Notion is the shared memory for every agent. Start at the Agent guide: https://app.notion.com/p/40fc298520838131b9f7de4381336f41
 - The "Websites" and "Game Night" memories in Notion record each site's domain, Worker and status, and the standing decisions (who may deploy, what is frozen). Read them before touching a live site.
+- `docs/voice.md` is the voice guide: how every page, button, error and How to play should read. Follow it for any text a player or visitor sees.
 - This file is the code and design rulebook. If Notion and this file disagree on code or design, this file wins; on deploys, money and approvals, Notion wins. Fix whichever is stale.
 - Docs, Sheets and Slides go in Google Drive, not in this repo.
 
@@ -38,6 +39,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Don't ship a library's default look. Set the radius, colors and type to match the product.
 - Don't hand-roll tricky behavior (toasts, drawers, command menus, focus traps) if it will break keyboard use. Use a small proven library, name it in the PR, and install it so the code lives in the repo.
 - Design detector (Impeccable, `scripts/check-impeccable.mjs`): every app you change should come out with zero findings, in how it looks and in what it says. `.impeccable/config.json` waives only the family look Nishant chose on purpose (Geist, the warm paper ground of the games, hard offset shadows); anything else it flags gets fixed, not waived.
+- Site checklist (`scripts/check-checklist.mjs`) runs over every app on every PR: How to play, the family header, a laptop layout, a 404 page, no endless motion outside an ambient background, no all caps, rooms only where a Durable Object holds them, and no NaN or em dash in page text. A gap that can't be fixed in the same PR goes in `scripts/checklist-known.json` with a reason; the list may only shrink, and CI fails when a listed gap is fixed but still listed.
 - Every screen size: phones from 360px, a phone on its side, tablets and laptops. On a laptop, use the width (two panes, a wider board, a side panel for scores or rules) rather than a phone-width strip in the middle. The browser smoke test screenshots 360, 390, landscape, 768 and 1280.
 - Read the app's own `DESIGN.md` before changing its UI. It records exceptions on purpose (for example, The Gilded Chamber keeps its own look), and tests may enforce them.
 

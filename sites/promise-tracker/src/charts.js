@@ -32,77 +32,88 @@ export function statusBar(counts, { label = 'Promises by status', height = 16 } 
     : `<rect class="c-fill" x="0" y="0" width="1000" height="${height}"/>`;
   const aria = total ? STATUS_ORDER.map((s) => `${STATUS_LABEL[s]} ${counts[s] || 0}`).join(', ') : 'nothing yet';
   const svg = `<svg viewBox="0 0 1000 ${height}" preserveAspectRatio="none" role="img" aria-labelledby="${tid}"><title id="${tid}">${esc(label)}: ${esc(aria)}, out of ${total}.</title>${segs}</svg>`;
-  const legend = `<ul class="nk-legend">${STATUS_ORDER.map((s) => `<li><i class="sw ${STATUS_CLASS[s]}"></i>${STATUS_LABEL[s]} <b>${counts[s] || 0}</b></li>`).join('')}</ul>`;
+  const legend = `<ul class="nk-legend">${STATUS_ORDER.filter((s) => counts[s]).map((s) => `<li><i class="sw ${STATUS_CLASS[s]}"></i>${STATUS_LABEL[s]} <b>${counts[s] || 0}</b></li>`).join('')}</ul>`;
   return { svg, legend, total };
 }
 
-/** Plain semicircle gauge, score 0-10 (no gradients). */
-export function gauge(score, { label = 'Promise score' } = {}) {
-  const tid = id('g'); const r = 90, cx = 100, cy = 100;
-  const pt = (f) => [cx - r * Math.cos(Math.PI * f), cy - r * Math.sin(Math.PI * f)];
-  const [x0, y0] = pt(0), [x1, y1] = pt(1);
-  const track = `<path class="g-track" d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}"/>`;
-  let val = '';
-  if (score != null && score > 0) {
-    const f = Math.max(0, Math.min(1, score / 10)); const [xe, ye] = pt(f);
-    val = `<path class="g-value" d="M${x0} ${y0} A${r} ${r} 0 0 1 ${xe.toFixed(2)} ${ye.toFixed(2)}"/>`;
-  }
-  const ticks = [0, 5, 10].map((t) => { const [tx, ty] = pt(t / 10); return `<text class="c-ink2" x="${tx.toFixed(0)}" y="${(ty + 22).toFixed(0)}" text-anchor="middle" font-size="11">${t}</text>`; }).join('');
-  return `<svg class="gauge-svg" viewBox="0 -4 200 130" role="img" aria-labelledby="${tid}"><title id="${tid}">${esc(label)}: ${score == null ? 'not enough data yet' : score.toFixed(1) + ' out of 10'}</title>${track}${val}${ticks}</svg>`;
+const PROGRESS_KEYS = ['kept', 'in_progress', 'stalled', 'broken'];
+const pct = (v) => `${(Math.round(v * 1000) / 1000)}%`;
+
+/*
+ * The charts below have no viewBox: SVG units are CSS pixels and x positions are
+ * percentages of the chart's width. Text therefore renders at its real size on
+ * every screen (never shrunk below 12px or blown up), and bars still fill the column.
+ */
+
+/**
+ * Labels under the month columns. Up to 6 months: every month. Up to 24: every
+ * third month, with the year on each January. Longer: the year on each January.
+ * Every other year label gets alt: true, so narrow charts can hide it (CSS).
+ */
+export function monthTicks(months) {
+  const n = months.length;
+  const yearOf = (m) => (m.asOf || '').slice(0, 4);
+  const isJan = (m) => (m.asOf || '').slice(5, 7) === '01';
+  const first = (m) => (isJan(m) ? yearOf(m) : `${m.label} ${yearOf(m)}`);
+  if (n <= 6) return months.map((m, i) => ({ i, text: i === 0 ? first(m) : m.label }));
+  if (n <= 24) return months.flatMap((m, i) => (i % 3 ? [] : [{ i, text: i === 0 ? first(m) : isJan(m) ? yearOf(m) : m.label }]));
+  const firstJan = months.findIndex(isJan);
+  const out = months.flatMap((m, i) => (isJan(m) || (i === 0 && (firstJan < 0 || firstJan >= 6)) ? [{ i, text: yearOf(m) }] : []));
+  return out.map((t, k) => ({ ...t, alt: out.length > 5 && k % 2 === 1 }));
 }
 
-const PROGRESS_KEYS = ['kept', 'in_progress', 'stalled', 'broken'];
-
 /** Stacked columns by month: Done / Working / Stuck / Broken counts at month end. */
-export function progressOverTime(months, { label = 'Promises with progress, by month', narrow = false } = {}) {
-  const tid = id('p'); const W = narrow ? 360 : 640, H = narrow ? 200 : 220, pad = { l: 30, r: 8, t: 10, b: 26 };
+export function progressOverTime(months, { label = 'Promises with progress, by month' } = {}) {
+  const tid = id('p'); const H = 200, top = 10, bottom = 28;
   const max = Math.max(1, ...months.map((m) => sum(m, PROGRESS_KEYS)));
-  const nice = Math.ceil(max / 10) * 10; const bw = (W - pad.l - pad.r) / Math.max(1, months.length);
-  const y = (v) => pad.t + (H - pad.t - pad.b) * (1 - v / nice);
-  const grid = [0, nice / 2, nice].map((v) => `<line class="c-hair" x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}"/><text class="c-ink2" x="${pad.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11">${v}</text>`).join('');
-  const every = narrow && months.length > 6 ? 2 : 1;
+  const nice = Math.ceil(max / 10) * 10; const n = Math.max(1, months.length); const bw = 100 / n;
+  const y = (v) => top + (H - top - bottom) * (1 - v / nice);
+  const steps = [0, nice / 2, nice];
+  const axis = `<svg class="pchart__y" width="36" height="${H}" aria-hidden="true" focusable="false">${steps.map((v) => `<text class="c-ink2" x="30" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="12">${v}</text>`).join('')}</svg>`;
+  const grid = steps.map((v) => `<line class="c-hair" x1="0" x2="100%" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>`).join('');
   const cols = months.map((m, i) => {
-    let acc = 0; const x = pad.l + i * bw + bw * 0.18; const w = bw * 0.64;
-    const rects = PROGRESS_KEYS.map((k) => { const v = m[k] || 0; if (!v) return ''; const y1 = y(acc + v), y0 = y(acc); acc += v; return `<rect class="${STATUS_CLASS[k]}" x="${x.toFixed(1)}" y="${y1.toFixed(1)}" width="${w.toFixed(1)}" height="${(y0 - y1).toFixed(1)}"/>`; }).join('');
-    const lab = i % every === 0 ? `<text class="c-ink2" x="${(x + w / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11">${esc(m.label)}</text>` : '';
-    return rects + lab;
+    let acc = 0; const x = i * bw + bw * 0.18; const w = bw * 0.64;
+    return PROGRESS_KEYS.map((k) => { const v = m[k] || 0; if (!v) return ''; const y1 = y(acc + v), y0 = y(acc); acc += v; return `<rect class="${STATUS_CLASS[k]}" x="${pct(x)}" y="${y1.toFixed(1)}" width="${pct(w)}" height="${(y0 - y1).toFixed(1)}"/>`; }).join('');
+  }).join('');
+  const ticks = monthTicks(months).map((t) => {
+    const at = t.i === 0 ? 'x="0" text-anchor="start"' : `x="${pct((t.i + 0.5) * bw)}" text-anchor="middle"`;
+    return `<text class="c-ink2${t.alt ? ' tick-alt' : ''}" ${at} y="${H - 8}" font-size="12">${esc(t.text)}</text>`;
   }).join('');
   const last = months[months.length - 1];
-  const summary = last ? `${label}. At the end of ${last.label}: ${PROGRESS_KEYS.map((k) => `${STATUS_LABEL[k]} ${last[k] || 0}`).join(', ')}.` : `${label}. No months yet.`;
-  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${tid}"><title id="${tid}">${esc(summary)}</title>${grid}${cols}</svg>`;
-  const table = `<table><caption class="visually-hidden">${esc(label)}</caption><thead><tr><th scope="col">Month</th>${PROGRESS_KEYS.map((k) => `<th scope="col">${STATUS_LABEL[k]}</th>`).join('')}</tr></thead><tbody>${months.map((m) => `<tr><th scope="row">${esc(m.label)}</th>${PROGRESS_KEYS.map((k) => `<td>${m[k] || 0}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const summary = last ? `${label}. At the end of ${monthName(last)}: ${PROGRESS_KEYS.map((k) => `${STATUS_LABEL[k]} ${last[k] || 0}`).join(', ')}.` : `${label}. No months yet.`;
+  const plot = `<svg class="pchart__plot" width="100%" height="${H}" role="img" aria-labelledby="${tid}"><title id="${tid}">${esc(summary)}</title>${grid}${cols}${ticks}</svg>`;
+  const svg = `<div class="pchart">${axis}${plot}</div>`;
+  const table = `<table><caption class="visually-hidden">${esc(label)}</caption><thead><tr><th scope="col">Month</th>${PROGRESS_KEYS.map((k) => `<th scope="col">${STATUS_LABEL[k]}</th>`).join('')}</tr></thead><tbody>${months.map((m) => `<tr><th scope="row">${esc(monthName(m))}</th>${PROGRESS_KEYS.map((k) => `<td>${m[k] || 0}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   return { svg, table };
 }
 
-/** Horizontal stacked bars per topic. rows: [{label, counts}] */
-export function topicBreakdown(rows, { label = 'Promises by topic', narrow = false } = {}) {
-  const tid = id('t'); const W = narrow ? 360 : 640, rh = 26, lw = narrow ? 128 : 170; const H = rows.length * rh + 4;
-  const max = Math.max(1, ...rows.map((r) => sum(r.counts)));
-  const sc = (W - lw - 30) / max;
-  const clip = (s) => (narrow && s.length > 17 ? s.slice(0, 16).trimEnd() + '…' : s);
-  const body = rows.map((r, i) => {
-    let x = lw; const yy = i * rh + 4; const tot = sum(r.counts);
-    const segs = STATUS_ORDER.map((s) => { const v = r.counts[s] || 0; if (!v) return ''; const rr = `<rect class="${STATUS_CLASS[s]}" x="${x.toFixed(1)}" y="${yy + 4}" width="${Math.max(v * sc - 1.5, 1).toFixed(1)}" height="14"/>`; x += v * sc; return rr; }).join('');
-    return `<text class="c-ink" x="0" y="${yy + 16}" font-size="13">${esc(clip(r.label))}</text>${segs}<text class="c-ink2" x="${(x + 6).toFixed(1)}" y="${yy + 16}" font-size="12">${tot}</text>`;
+/** One horizontal bar, 0 to 100% of the column: [{cls, value}] segments out of max. */
+export function hbar(segments, max, { height = 14 } = {}) {
+  let x = 0;
+  const rects = segments.filter((g) => g.value > 0).map((g) => {
+    const w = (g.value / max) * 100;
+    const r = `<rect class="${g.cls}" x="${pct(x)}" y="0" width="${pct(Math.max(w, 0.5))}" height="${height}"/>`;
+    x += w;
+    return r;
   }).join('');
-  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${tid}"><title id="${tid}">${esc(label)}: ${esc(rows.map((r) => `${r.label} ${sum(r.counts)}`).join(', '))}</title>${body}</svg>`;
+  return `<svg class="hbar" width="100%" height="${height}" aria-hidden="true" focusable="false">${rects}</svg>`;
+}
+
+/** Horizontal stacked bars per topic. rows: [{label, counts}]. Names are HTML text, so they wrap instead of being cut. */
+export function topicBreakdown(rows, { label = 'Promises by topic' } = {}) {
+  const max = Math.max(1, ...rows.map((r) => sum(r.counts)));
+  const items = rows.map((r) => `<li><span class="hbars__label">${esc(r.label)}</span>${hbar(STATUS_ORDER.map((s) => ({ cls: STATUS_CLASS[s], value: r.counts[s] || 0 })), max)}<b class="hbars__n num">${sum(r.counts)}</b></li>`).join('');
+  const svg = `<ul class="hbars" aria-label="${esc(label)}">${items}</ul>`;
   const table = `<table><caption class="visually-hidden">${esc(label)}</caption><thead><tr><th scope="col">Topic</th>${STATUS_ORDER.map((s) => `<th scope="col">${STATUS_LABEL[s]}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.label)}</th>${STATUS_ORDER.map((s) => `<td>${r.counts[s] || 0}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   return { svg, table };
 }
 
-/** Same-day-of-term comparison. rows: [{name, score|null, note}] */
-export function compareChart(rows, { label = 'Promise score at the same point in the term', narrow = false } = {}) {
-  const tid = id('c'); const W = narrow ? 360 : 640, rh = 44, lw = narrow ? 110 : 150; const H = rows.length * rh;
-  const sc = (W - lw - 44) / 10;
-  const body = rows.map((r, i) => {
-    const yy = i * rh;
-    const bar = r.score == null
-      ? `<rect class="c-dash" x="${lw}" y="${yy + 12}" width="${10 * sc}" height="18"/><text class="c-ink2" x="${lw + 10}" y="${yy + 25}" font-size="12">${esc(r.note || 'Not gathered yet')}</text>`
-      : `<rect class="c-fill" x="${lw}" y="${yy + 12}" width="${10 * sc}" height="18"/><rect class="c-inkfill" x="${lw}" y="${yy + 12}" width="${(r.score * sc).toFixed(1)}" height="18"/><text class="c-ink" x="${(lw + 10 * sc + 8).toFixed(1)}" y="${yy + 26}" font-size="13">${r.score.toFixed(1)}</text>`;
-    return `<text class="c-ink" x="0" y="${yy + 26}" font-size="13">${esc(r.name)}</text>${bar}`;
-  }).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${tid}"><title id="${tid}">${esc(label)}: ${esc(rows.map((r) => `${r.name} ${r.score == null ? (r.note || 'not gathered yet').toLowerCase() : r.score.toFixed(1)}`).join('; '))}</title>${body}</svg>`;
+/** A 0-10 score as a bar on a track. */
+export function scoreBar(score) {
+  return `<svg class="hbar hbar--score" width="100%" height="18" aria-hidden="true" focusable="false"><rect class="c-fill" x="0" y="0" width="100%" height="18"/>${score == null ? '' : `<rect class="c-inkfill" x="0" y="0" width="${pct(Math.max(0, Math.min(10, score)) * 10)}" height="18"/>`}</svg>`;
 }
+
+const monthName = (m) => `${m.label} ${(m.asOf || '').slice(0, 4)}`.trim();
 
 const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
