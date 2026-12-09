@@ -122,8 +122,8 @@ b{font-weight:700}
 .fb-misplaced circle+circle{fill:var(--f-ink)}
 .fb-none circle{fill:var(--muted)}
 
-/* palette tray */
-.tray{position:sticky;bottom:0;z-index:5;display:grid;gap:var(--f-s2);margin:0 calc(-1 * var(--f-s4));padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg);border-top:3px solid var(--f-ink)}
+/* palette tray: a full-width ink rule above it, drawn as a hard shadow so the tray needs no one-sided border */
+.tray{position:sticky;bottom:0;z-index:5;display:grid;gap:var(--f-s2);margin:0 calc(-1 * var(--f-s4));padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg);box-shadow:0px -3px 0 var(--f-ink)}
 .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--f-s2) var(--f-s1);justify-items:center}
 .palette[data-n="8"]{grid-template-columns:repeat(4,1fr)}
 .peg-btn{position:relative;width:52px;height:48px;padding:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
@@ -138,7 +138,7 @@ b{font-weight:700}
 .tray-end{margin-top:var(--f-s2)}
 .tray-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--f-s2)}
 .tray-row .f-btn{padding:0 var(--f-s2);font-size:var(--f-fs-sm)}
-@media (min-width:34rem){.palette[data-n="8"]{grid-template-columns:repeat(8,1fr)}.tray{margin:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}}
+@media (min-width:34rem){.palette[data-n="8"]{grid-template-columns:repeat(8,1fr)}.tray{margin:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}}
 @media (max-height:640px){.tray{position:static}}
 
 /* ---- case file ---- */

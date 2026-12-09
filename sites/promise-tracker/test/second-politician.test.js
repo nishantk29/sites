@@ -37,7 +37,7 @@ describe('second politician by data only', () => {
     expect(html).not.toContain('class="hero__photo"');
 
     const filtered = await (await app.fetch(new Request('https://x.example/dummy-official/?topic=roads'))).text();
-    expect(filtered).toContain('Showing 1 of 3 items.');
+    expect(filtered).toContain('Showing 1 of 3 promises and actions.');
   });
 
   it('a minimal member with no items, photo or channels gets the "not sourced yet" state, no score, no charts', async () => {
@@ -75,10 +75,10 @@ describe('second politician by data only', () => {
     expect(html).toContain('Day 326 of 1,461'.replace('Day', 'day'));
     expect(html).toMatch(/<footer class="nk-footer">[\s\S]*Made by Hate the Spurs\./);
 
-    // same seat, with a seat record: compare section shows both without numbers
+    // same seat, with a seat record: nobody has a score, so there is nothing to compare and no placeholder rows
     const withSeat = await (await createApp([{ ...member, seat: 'council-99' }], { seats: [seat] }).fetch(new Request('https://x.example/minimal-member/'))).text();
-    expect(withSeat).toContain('Compared with earlier holders of this office');
-    expect((withSeat.match(new RegExp(NOT_GATHERED, 'g')) || []).length).toBe(2);
+    expect(withSeat).not.toContain('id="cmp-h"');
+    expect(withSeat).not.toContain(NOT_GATHERED);
 
     const index = await (await app.fetch(new Request('https://x.example/'))).text();
     expect(index).toContain('Not scored yet');
