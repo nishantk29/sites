@@ -48,11 +48,11 @@ fs.writeFileSync('public/index.html', page({
   title: 'Hate the Spurs',
   description: `Small free sites I made: ${list}.`,
   h1: 'Hate the Spurs',
-  lede: 'Small sites I made and use. All free, no sign-up.',
+  lede: 'Small sites I made and use. They’re free, and none of them needs an account.',
 }));
 fs.writeFileSync('public/404.html', page({
   title: 'Page not found - Hate the Spurs',
   h1: 'Page not found',
-  lede: 'This address doesn’t lead anywhere. Here are the sites.',
+  lede: 'There’s no page at this address. Pick a site below.',
 }));
 console.log('public/index.html and public/404.html', sites.length, 'sites');
