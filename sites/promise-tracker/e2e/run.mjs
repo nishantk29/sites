@@ -28,7 +28,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
 
 const data = JSON.parse(readFileSync(join(ROOT, 'data', 'politicians', 'zohran-mamdani.json'), 'utf8'));
 const items = data.items;
-const itemSel = '#promises a.ios-card, #promises a.ios-card-row';
+const itemSel = '#all li.item';
 const visibleItemIds = (page) => page.$$eval(itemSel, (els) => els.filter((r) => r.offsetParent !== null).map((r) => r.id).filter(Boolean));
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] });
@@ -43,7 +43,7 @@ try {
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
       page.on('pageerror', (e) => errors.push(String(e)));
 
-      for (const path of ['/', '/zohran-mamdani/', '/methodology/', '/about-the-score/', '/?zip=11372', '/?q=mamdani']) {
+      for (const path of ['/', '/zohran-mamdani/', '/eric-adams/', '/christopher-marte/', '/zohran-mamdani/act-citi-bike-member-cap/', '/credits/', '/methodology/', '/about-the-score/', '/?zip=11372', '/?q=mamdani']) {
         await check(`${path} 200, no console errors, no horizontal overflow, images sized`, async () => {
           errors.length = 0;
           const res = await page.goto(BASE + path, { waitUntil: 'networkidle' });
@@ -78,57 +78,53 @@ try {
         assert(ok, 'fonts.check Inter');
       });
 
-      await check('iOS official page: hero, pill, promises, comparison, footer', async () => {
+      await check('person page: hero, score, filters, every item, comparison, footer', async () => {
         await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
-        assert(await page.locator('h1.official-title-hero').textContent() === 'Zohran Mamdani', 'hero title');
-        assert(await page.locator('[data-go-grid]').count() >= 1, 'See promises pill');
-        await page.goto(`${BASE}/zohran-mamdani/#promises`, { waitUntil: 'networkidle' });
-        await page.waitForFunction(() => document.querySelector('.ios-shell')?.getAttribute('data-view') === 'grid');
-        assert((await page.locator(itemSel).count()) === items.length, `expected ${items.length} promise links`);
-        const ids = await visibleItemIds(page);
-        assert(ids.includes('act-citi-bike-member-cap'), 'Citi Bike item missing');
-        assert(await page.locator('.ios-shell .ios-ring').count() >= 1, 'score ring');
-        const groups = page.locator('#promises details.ios-group');
-        assert(await groups.count() >= 1, 'stage groups');
-        if (viewport.width === 390) {
-          assert(await page.locator('#promises details.ios-group[open]').count() === 0, 'groups collapsed at 390');
-          const g = groups.first();
-          const before = (await visibleItemIds(page)).length;
-          await g.locator('summary').click();
-          assert(await g.evaluate((d) => d.open), 'group opens on tap');
-          assert((await visibleItemIds(page)).length > before, 'expanding a group reveals items');
-          assert(await g.locator('a.ios-card-row[href^="/zohran-mamdani/"]').count() >= 1, 'expanded rows keep item links');
-        } else {
-          assert(await page.locator('#promises details.ios-group:not([open])').count() === 0, 'groups open at desktop');
-        }
-        assert(await page.locator('#compare').count() === 1, 'comparison');
-        const cmp = await page.locator('#compare').textContent();
-        assert(cmp.includes('Eric Adams'), 'Adams in comparison');
-        assert(cmp.includes('Bill de Blasio'), 'de Blasio in comparison');
-        assert(cmp.includes('2.4'), 'Adams same-day score');
-        assert(cmp.includes('4.1'), 'de Blasio same-day score');
-        assert(cmp.includes('Full term: 3.2'), 'Adams full term');
-        assert(cmp.includes('Full term: 5.6'), 'de Blasio full term');
-        assert(!cmp.includes('Not enough record yet'), 'thin-record placeholder still showing');
-        const foot = await page.locator('.ios-footer').textContent();
-        assert(foot.includes('Sources') && foot.includes('Method') && foot.includes('About'), 'footer outline');
+        assert(await page.locator('h1.display').textContent() === 'Zohran Mamdani', 'hero title');
+        assert(await page.locator('header.nk-nav').count() === 1, 'shared site nav');
+        assert(await page.locator('.nk-score__value').count() === 1, 'score');
+        assert((await page.locator(itemSel).count()) === items.length, `expected ${items.length} rows`);
+        assert((await visibleItemIds(page)).includes('act-citi-bike-member-cap'), 'Citi Bike row missing');
+        await page.fill('#f-q', 'citi bike');
+        await page.waitForTimeout(250);
+        const shown = await visibleItemIds(page);
+        assert(shown.includes('act-citi-bike-member-cap') && shown.length < items.length, `search narrows the list (${shown.length})`);
+        await page.fill('#f-q', 'zzzzqqq');
+        await page.waitForTimeout(250);
+        assert(await page.locator('[data-empty]').isVisible(), 'empty message when nothing matches');
+        await page.click('[data-clear-empty]');
+        await page.waitForTimeout(250);
+        assert((await visibleItemIds(page)).length === items.length, 'clear filters shows every row');
+        const cmp = await page.locator('ol.cmp').textContent();
+        assert(cmp.includes('Eric Adams') && cmp.includes('Bill de Blasio'), 'both predecessors in comparison');
+        assert(cmp.includes('2.4') && cmp.includes('4.1'), 'same-day scores');
+        assert(cmp.includes('Whole term: 3.2') && cmp.includes('Whole term: 5.6'), 'whole-term scores');
+        assert(!/Not gathered yet|Not enough record yet/.test(cmp), 'placeholder still showing');
+        const foot = await page.locator('footer.nk-footer').textContent();
         assert(foot.includes('Hate the Spurs'), 'credit line');
         assert(!/Nishant/i.test(foot), 'real name in footer');
       });
 
-      await check('iOS item page: sources pill and no theme toggle', async () => {
+      await check('Adams page: Mamdani is scored at his own day and marked short of day 1,461', async () => {
+        await page.goto(`${BASE}/eric-adams/`, { waitUntil: 'networkidle' });
+        const cmp = await page.locator('ol.cmp').textContent();
+        assert(cmp.includes('Mayor now') && cmp.includes('Former mayor'), 'labels from term dates');
+        assert(cmp.includes('Zohran Mamdani hasn’t reached day 1,461 yet.'), 'short-of-day line');
+        const widths = await page.$$eval('.cmp__bar svg', (els) => els.map((e) => e.getBoundingClientRect().width));
+        const col = await page.$eval('.cmp__bar', (e) => e.getBoundingClientRect().width);
+        assert(widths.every((w) => Math.abs(w - col) <= 1), `bars fill the column ${widths} vs ${col}`);
+      });
+
+      await check('item page: back link, sources, no theme toggle', async () => {
         const res = await page.goto(`${BASE}/zohran-mamdani/act-citi-bike-member-cap/`, { waitUntil: 'networkidle' });
         assert(res.status() === 200, `status ${res.status()}`);
-        assert(await page.locator('[data-pop="src-pop"]').count() === 1, 'See sources pill');
-        await page.click('[data-pop="src-pop"]');
-        const open = await page.evaluate(() => document.querySelector('[data-pop="src-pop"]').getAttribute('aria-expanded'));
-        assert(open === 'true', `popover aria-expanded ${open}`);
+        assert(await page.locator('a.back-link[href^="/zohran-mamdani/"]').count() === 1, 'back link');
         assert(await page.locator('a[href="https://x.com/NYCMayor/status/2124864353702998131"]').count() >= 1, 'official X source');
         assert(await page.locator('[data-theme-toggle]').count() === 0, 'Dark toggle on item page');
       });
 
       if (colorScheme === 'light') {
-        for (const path of ['/', '/methodology/', '/about-the-score/']) {
+        for (const path of ['/', '/zohran-mamdani/', '/methodology/', '/about-the-score/']) {
           await check(`${path} one shared left edge (${viewport.width === 390 ? 20 : 40}px) and 17px body`, async () => {
             await page.goto(BASE + path, { waitUntil: 'networkidle' });
             const m = await page.evaluate(() => ({
@@ -203,20 +199,16 @@ try {
         assert(found, `missing #${target.id}`);
       });
 
-      await check('keyboard: skip link first; 44px targets on the iOS pill and back control', async () => {
+      await check('keyboard: skip link first; 44px targets on filters and the back link', async () => {
         await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
         await page.keyboard.press('Tab');
         const first = await page.evaluate(() => ({ cls: document.activeElement.className, top: document.activeElement.getBoundingClientRect().top }));
         assert(String(first.cls).includes('skip') && first.top >= 0, `first tab stop ${JSON.stringify(first)}`);
-        const size = await page.evaluate(() => {
-          const pill = document.querySelector('[data-go-grid]');
-          const back = document.querySelector('.ios-back');
-          const pr = pill?.getBoundingClientRect();
-          const br = back?.getBoundingClientRect();
-          return { pill: pr ? { w: pr.width, h: pr.height } : null, back: br ? { w: br.width, h: br.height } : null };
-        });
-        assert(size.pill && size.pill.h >= 44 && size.pill.w >= 44, `pill too small ${JSON.stringify(size.pill)}`);
-        assert(size.back && size.back.h >= 44 && size.back.w >= 44, `back too small ${JSON.stringify(size.back)}`);
+        const small = await page.$$eval('#all input, #all select, .nk-more summary, .term-source a', (els) => els.filter((e) => e.offsetParent !== null).map((e) => e.getBoundingClientRect()).filter((r) => r.height < 44).length);
+        assert(small === 0, `${small} controls under 44px tall`);
+        await page.goto(`${BASE}/zohran-mamdani/act-citi-bike-member-cap/`, { waitUntil: 'networkidle' });
+        const back = await page.$eval('.back-link', (e) => e.getBoundingClientRect().height);
+        assert(back >= 44, `back link ${back}px`);
       });
 
       await check('reduced motion is honoured', async () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { compareChart, gauge, historyIsThin, monthlyProgress, progressOverTime, statusBar, statusBarData, topicBreakdown, topicRows } from '../src/charts.js';
+import { hbar, monthTicks, scoreBar, historyIsThin, monthlyProgress, progressOverTime, statusBar, statusBarData, topicBreakdown, topicRows } from '../src/charts.js';
 import { promiseScore } from '../src/score.js';
 import { ROOT } from './helpers.js';
 
@@ -53,13 +53,15 @@ describe('monthlyProgress', () => {
   it('flags thin history for the real data (no step-by-step history yet)', () => {
     expect(historyIsThin(mamdani)).toBe(true);
   });
-  it('progress chart has a title and table fallback, and a narrow variant', () => {
+  it('progress chart fills its column with real-size text, and has a title and table fallback', () => {
     const rows = monthlyProgress(mamdani);
-    const wide = progressOverTime(rows); const narrow = progressOverTime(rows, { narrow: true });
-    expect(wide.svg).toMatch(/viewBox="0 0 640 /);
-    expect(narrow.svg).toMatch(/viewBox="0 0 360 /);
-    expect(wide.svg).toMatch(/<title id="[^"]+">Promises with progress, by month\. At the end of Nov: Done 4, Working on it 55/);
-    expect(wide.table).toContain('<th scope="row">Nov</th><td>4</td><td>55</td><td>2</td><td>1</td>');
+    const { svg, table } = progressOverTime(rows);
+    expect(svg).toContain('<svg class="pchart__plot" width="100%" height="200"');
+    expect(svg).not.toMatch(/viewBox/);
+    expect(svg).toMatch(/<rect class="st-[a-z_]+" x="[\d.]+%" y="[\d.]+" width="[\d.]+%"/);
+    expect(svg).toMatch(/<title id="[^"]+">Promises with progress, by month\. At the end of Nov 2026: Done 4, Working on it 55/);
+    expect(table).toContain('<th scope="row">Nov 2026</th><td>4</td><td>55</td><td>2</td><td>1</td>');
+    expect(svg).not.toMatch(/style=/);
   });
 });
 
@@ -72,21 +74,50 @@ describe('topicRows', () => {
     expect(Object.values(housing.counts).reduce((a, b) => a + b, 0)).toBe(promises.filter((i) => i.topics.includes('housing')).length);
     const totals = rows.map((r) => Object.values(r.counts).reduce((a, b) => a + b, 0));
     expect([...totals].sort((a, b) => b - a)).toEqual(totals);
-    const t = topicBreakdown(rows.slice(0, 3));
-    expect(t.svg).toMatch(/role="img"/);
+    const t = topicBreakdown(rows.slice(0, 3), { label: 'Promises by topic' });
+    expect(t.svg).toContain('<ul class="hbars" aria-label="Promises by topic">');
+    expect(t.svg).toContain(`<span class="hbars__label">${rows[0].label}</span>`);
     expect(t.table).toContain('<th scope="col">Working on it</th>');
   });
 });
 
-describe('gauge and compare', () => {
-  it('gauge states the score in its title, and handles no score', () => {
-    expect(gauge(4.7)).toContain('Promise score: 4.7 out of 10');
-    expect(gauge(null)).toContain('not enough data yet');
-    expect(gauge(4.7)).not.toMatch(/gradient/i);
+describe('bars', () => {
+  it('a bar fills the column: segments are percentages of the full width', () => {
+    const svg = hbar([{ cls: 'st-kept', value: 1 }, { cls: 'st-broken', value: 3 }], 4);
+    expect(svg).toContain('width="100%"');
+    expect(svg).toContain('<rect class="st-kept" x="0%" y="0" width="25%"');
+    expect(svg).toContain('<rect class="st-broken" x="25%" y="0" width="75%"');
   });
-  it('compare chart shows a dashed placeholder for people without data', () => {
-    const svg = compareChart([{ name: 'A', score: 4.7 }, { name: 'B', score: null, note: 'Not gathered yet' }]);
-    expect(svg).toContain('A 4.7; B not gathered yet');
-    expect(svg).toContain('class="c-dash"');
+  it('the score bar is a full-width track with the score as a share of 10', () => {
+    expect(scoreBar(5.6)).toContain('<rect class="c-inkfill" x="0" y="0" width="56%"');
+    expect(scoreBar(null)).not.toContain('c-inkfill');
+  });
+});
+
+describe('month labels', () => {
+  const months = (y0, n) => Array.from({ length: n }, (_, i) => {
+    const y = y0 + Math.floor(i / 12); const m = (i % 12) + 1;
+    return { label: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1], asOf: `${y}-${String(m).padStart(2, '0')}-28` };
+  });
+
+  it('short spans label every month, with the year on the first', () => {
+    expect(monthTicks(months(2026, 5)).map((t) => t.text)).toEqual(['2026', 'Feb', 'Mar', 'Apr', 'May']);
+  });
+  it('a year labels every third month, with the year on January', () => {
+    expect(monthTicks(months(2026, 11)).map((t) => t.text)).toEqual(['2026', 'Apr', 'Jul', 'Oct']);
+  });
+  it('a four-year term is labelled by year only, so labels never overlap', () => {
+    expect(monthTicks(months(2022, 48)).map((t) => t.text)).toEqual(['2022', '2023', '2024', '2025']);
+  });
+  it('an eight-year term marks every other year as optional, so narrow charts can hide it', () => {
+    const t = monthTicks(months(2014, 96));
+    expect(t.map((x) => x.text)).toEqual(['2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021']);
+    expect(t.filter((x) => x.alt).map((x) => x.text)).toEqual(['2015', '2017', '2019', '2021']);
+  });
+  it('labels are at least three months apart', () => {
+    for (const n of [6, 12, 30, 48, 96]) {
+      const t = monthTicks(months(2022, n));
+      for (let k = 1; k < t.length; k++) expect(t[k].i - t[k - 1].i).toBeGreaterThanOrEqual(n <= 6 ? 1 : 3);
+    }
   });
 });
