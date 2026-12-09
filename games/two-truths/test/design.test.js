@@ -10,6 +10,8 @@ const read = (p) => readFileSync(p, 'utf8');
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 const css = strip(read('public/styles.css'));
 const app = read('public/js/app.js');
+// the room screens (online.js) print to the same page, so the font, glyph and emoji checks read them too
+const ui = `${app}\n${read('public/js/online.js')}`;
 const pages = ['public/index.html', 'public/404.html'].map(read);
 
 // the :root blocks, split into the light one and the prefers-color-scheme:dark one
@@ -40,7 +42,7 @@ test('exactly the five per-game variables are set on :root, plus the hub extras'
 });
 
 test('Geist only: no other face is named, no @font-face here, every control inherits the font', () => {
-  const all = [css, ...pages.map(strip), app].join('\n');
+  const all = [css, ...pages.map(strip), ui].join('\n');
   assert.doesNotMatch(all, /Rubik|Cinzel|Limelight|Arial|Helvetica|Georgia|monospace|[^-\w]serif\b/);
   assert.doesNotMatch(css, /@font-face/);
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/);
@@ -51,7 +53,7 @@ test('Geist only: no other face is named, no @font-face here, every control inhe
 
 test('every character the UI can print has a glyph in Geist', () => {
   const have = cmapCodepoints('public/fonts/geist-var.woff2');
-  const text = [app.replace(/\/\/.*$/gm, ''), ...pages, read('public/js/prompts.js')].join(' ').replace(/<[^>]*>/g, ' ');
+  const text = [ui.replace(/\/\/.*$/gm, ''), ...pages, read('public/js/prompts.js')].join(' ').replace(/<[^>]*>/g, ' ');
   const missing = [...new Set([...text])].filter((c) => !/\s/.test(c) && !have.has(c.codePointAt(0)));
   assert.deepEqual(missing, []);
 });
@@ -88,7 +90,7 @@ test('one primary button per screen', () => {
 });
 
 test('no emoji or symbols used as UI, no gradients, only hard ink shadows', () => {
-  const all = [css, app.replace(/\/\/.*$/gm, ''), ...pages].join('\n');
+  const all = [css, ui.replace(/\/\/.*$/gm, ''), ...pages].join('\n');
   assert.doesNotMatch(all, /\p{Extended_Pictographic}/u);
   assert.doesNotMatch(css, /gradient\(/);
   for (const m of css.matchAll(/box-shadow:\s*([^;}]+)/g)) assert.match(m[1], /^\d+px \d+px 0 var\(--f-ink\)$/, m[0]);

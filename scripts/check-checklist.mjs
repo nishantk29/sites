@@ -49,7 +49,8 @@ export function checkApp(app) {
     if (/Rules (&|&amp;|and) FAQ/.test(uiText)) gap('how-to-play', 'labelled "Rules & FAQ" instead of "How to play"');
     if (![...html, ...scripts].some((f) => /\bf-header\b/.test(read(f)))) gap('header', 'no family header (.f-header)');
     // A laptop layout: some rule only for wide screens (48rem / 768px or more), so a laptop isn't a phone strip.
-    const wide = css.some((f) => [...read(f).matchAll(/min-width\s*:\s*(\d+(?:\.\d+)?)(rem|em|px)/g)].some(([, n, u]) => (u === 'px' ? +n / 16 : +n) >= 48));
+    // The shared rooms.css copy doesn't count: it widens only the room's lobby, not the game's own screens.
+    const wide = css.filter((f) => !f.includes(`${path.sep}rooms${path.sep}`)).some((f) => [...read(f).matchAll(/min-width\s*:\s*(\d+(?:\.\d+)?)(rem|em|px)/g)].some(([, n, u]) => (u === 'px' ? +n / 16 : +n) >= 48));
     if (!wide) gap('laptop', 'no layout for wide screens (no min-width media query of 48rem or more)');
   }
 

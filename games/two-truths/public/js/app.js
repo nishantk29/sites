@@ -5,6 +5,7 @@ import {
   checkNames, createGame, nextPrompt, currentRound, scoreRound, isFinished, standings,
   winnerLine, checkCount, timeLeft, formatClock,
 } from './engine.js';
+import { online } from './online.js';
 
 const app = document.getElementById('app');
 
@@ -86,6 +87,11 @@ function tick() {
 // One render path: rebuilds the screen, restarts the clock if the round is timing, and restores focus.
 function render({ focus = '[data-title]' } = {}) {
   stopClock();
+  if (state.view === 'online') {
+    online.draw(app, { fresh: true });
+    window.scrollTo(0, 0);
+    return;
+  }
   const inPlay = state.view === 'play';
   const body = inPlay ? playView() : views[state.view]();
   const nodes = inPlay && state.game && !isFinished(state.game) ? [header(), body] : [body];
@@ -119,6 +125,7 @@ const views = {
     h('div', { class: 'spacer' }),
     bottom(
       primary('New game', () => show('setup')),
+      secondary('Play on everyone’s phones', () => online.open()),
       secondary('How to play', () => show('how')),
       h('a', { class: 'f-btn f-btn--secondary', href: 'https://gamenight.hatethespurs.com/' }, 'All games'),
     ),
@@ -136,6 +143,7 @@ const views = {
       h('li', {}, 'The storyteller says which one was the lie. Tap ', h('strong', {}, 'Count the guesses'), '.'),
       h('li', {}, 'Tap the plus button once for each person who guessed right, then pick their names and tap ', h('strong', {}, 'Score the round'), '.'),
       h('li', {}, 'Each right guess earns the guesser 1 point. The storyteller gets 1 point for each wrong guess.'),
+      h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and make a room. The storyteller marks the lie on their own phone, and everyone votes on theirs.'),
     ),
     h('p', { class: 'note example' }, 'For example, the prompt is \u201cA place you got lost\u201d. Ana says: I got lost in Rome, in a cave and in IKEA. Ben guesses the cave and Cy guesses IKEA. The lie was the cave, so Ben gets 1 point, and Ana gets 1 point for fooling Cy.'),
     h('p', { class: 'note' }, 'The game ends when everyone has been the storyteller once, or twice if you chose that. The final standings show who won.'),
@@ -416,6 +424,12 @@ function finalView() {
 }
 
 if (app) {
+  online.init({
+    show: () => show('online'),
+    redraw: () => { if (state.view === 'online') online.draw(app); },
+    home: () => show('home'),
+  });
+  state.view = online.showing ? 'online' : 'home';
   render({ focus: null });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 }

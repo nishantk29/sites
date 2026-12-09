@@ -50,6 +50,8 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 
 .wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4);min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
+/* the room's make, join and lobby screens use a laptop's width: the lobby goes to two columns there */
+.wrap.room-wide{width:min(100%,64rem)}
 .wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:anywhere}
 .wordmark{font-size:clamp(3rem,1.6rem + 6vw,4.5rem);line-height:.92;letter-spacing:-.045em}
 .screen-title{font-size:var(--f-fs-xl);line-height:1;letter-spacing:-.03em}
