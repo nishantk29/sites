@@ -37,7 +37,6 @@ a{color:inherit;text-underline-offset:3px}
 .label{margin:0;font-size:var(--f-fs-xs);font-weight:700;letter-spacing:0}
 .status{margin:0;font-weight:700;font-size:var(--f-fs-md)}
 .big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:clamp(2.2rem,11vw,4rem);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
-.roombar{margin:0;font-size:var(--f-fs-sm);font-weight:700;color:var(--muted)}
 .plain{margin:0;padding-left:1.25rem;display:grid;gap:var(--f-s2);line-height:1.45}
 .steps{font-size:var(--f-fs-md)}
 .steps strong{font-weight:800}
@@ -55,12 +54,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 label{font-weight:700;font-size:var(--f-fs-sm)}
 .pair{display:grid;gap:var(--f-s1)}
 
-/* lobby */
-.codebox{padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);box-shadow:5px 5px 0 var(--f-ink);display:grid;gap:var(--f-s2)}
-.code{margin:0;font-weight:900;font-size:clamp(2.5rem,12vw,4.5rem);letter-spacing:.12em;line-height:1}
-.plist{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.prow{display:flex;align-items:center;gap:var(--f-s2);flex-wrap:wrap;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink)}
-.pname{flex:1 1 8rem;font-weight:700;overflow-wrap:anywhere}
+/* rooms: the shared room screens (../rooms/rooms.css) want more width for the code and the players side by side */
+.wrap.wide{width:min(100%,64rem)}
+.tools .rm-actions{padding-top:var(--f-s1)}
 
 /* role and result cards: hub boxes. The imposter's and the winner's card takes the accent, and says so in words. */
 .card{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink)}
@@ -115,3 +111,8 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
   .f-btn{transition:transform var(--f-release) var(--f-ease)}
 }
 @media (prefers-reduced-motion:reduce){.f-btn{transition:none}}
+
+/* the 404 page */
+.err{min-height:100svh;display:grid;align-content:center;gap:var(--f-s4);width:min(100%,32rem);margin:0 auto;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s5) max(var(--f-s4),env(safe-area-inset-left))}
+.err .actions{display:grid;gap:var(--f-s3)}
+.err .f-btn{width:100%}

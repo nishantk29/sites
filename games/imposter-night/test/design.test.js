@@ -140,6 +140,7 @@ test('offline and install: manifest, icons, service worker stamp matches public/
   const sw = read('sw.js');
   assert.match(sw, /\/api\//); assert.match(sw, /\/ws\//);
   for (const f of readdirSync(join(PUB, 'js'))) assert.ok(sw.includes(`'/js/${f}'`), `${f} is precached so pass the phone works offline`);
+  for (const f of readdirSync(join(PUB, 'rooms'))) assert.ok(sw.includes(`'/rooms/${f}'`), `rooms/${f} is precached, since the page loads it`);
   for (const f of ['/styles.css', '/family.css', '/fonts/geist-var.woff2', '/manifest.webmanifest']) assert.ok(sw.includes(`'${f}'`), f);
   assert.match(read('index.html'), /rel="manifest"/);
 });
@@ -153,9 +154,13 @@ test('Worker config: a SQLite Durable Object room, the imposternight domain (imp
   assert.deepEqual(j.routes, [{ pattern: 'imposternight.hatethespurs.com', custom_domain: true }, { pattern: 'imposter.hatethespurs.com', custom_domain: true }]);
   assert.equal(j.workers_dev, false);
   assert.equal(j.assets.not_found_handling, undefined, 'the Worker must see /api and /ws');
+  // The room server is the shared one (packages/rooms), around this game's room.js; the old address still redirects.
   const w = readFileSync(join(ROOT, 'src/worker.js'), 'utf8');
-  assert.match(w, /acceptWebSocket/); assert.match(w, /\/404\.html/); assert.match(w, /status: 404/); assert.match(w, /serializeAttachment/);
-  assert.match(w, /reduce\(this\.room, \{ playerId: att\.playerId \}, msg, Date\.now\(\)\)/);
+  assert.match(w, /roomWorker\(\{ routes: \(request\) => redirectOldHost\(request\) \}\)/);
+  assert.match(w, /export const Room = roomClass\(DurableObject, room\)/);
+  const shared = readFileSync(join(ROOT, 'src/rooms/worker.js'), 'utf8');
+  assert.match(shared, /acceptWebSocket/); assert.match(shared, /\/404\.html/); assert.match(shared, /status: 404/); assert.match(shared, /serializeAttachment/);
+  assert.match(shared, /room\.reduce\(this\.room, \{ playerId: att\.playerId, connected: this\.connectedIds\(\) \}, msg, now\)/);
 });
 
 test('docs exist: README, RULES and DESIGN, and RULES says how the game differs', () => {

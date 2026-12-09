@@ -35,7 +35,11 @@ Every crew player who voted for the imposter also gets +1, whatever the outcome.
 
 ## Rooms
 
-The first player (the Host) creates a room and is also a player. Others join with the 6-letter code until the Host starts. The Host sets marks per player, seconds per turn and the category. The word is only ever sent to crew phones, and the imposter's phone never receives it until the result. If someone's phone drops out, the timer moves the turns along, and the Host can use Skip waiting to move past a stuck role check, vote or guess (anyone who has not voted counts as not voting). A phone that reloads rejoins on its own while the game runs.
+The first player (the Host) makes a room and is also a player. Others join with the 6-letter code, by scanning the QR code on the Host's phone, or from the room's link. The Host sets turns per player, seconds per turn and the category. The word is only ever sent to crew phones, and the imposter's phone never receives it until the result.
+
+If someone's phone drops out, the timer moves the turns along, and the Host can use Skip waiting to move past a stuck role check, vote or guess (anyone who has not voted counts as not voting). A phone that reloads gets its seat back on its own. If the Host's phone is away for 15 seconds, anyone else can take over as Host; the person who made the room gets their seat back if they return.
+
+Someone who joins after the round has started watches the drawing without the word or a role, and is dealt in when the Host starts the next round. Players can leave, or the Host can remove them, between rounds; during a round the Host can end it for everyone and go back to the lobby. Each phone has its own settings in the Room menu: animations, a buzz when it is your turn, a soft beep when your time runs out, and keeping the screen on.
 
 ## Access
 

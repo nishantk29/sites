@@ -1,10 +1,13 @@
 // Imposter Night shell. Two ways to play, one rule book (engine.js):
 //   local   one phone passed around the table, no network (works offline)
-//   room    everyone on their own phone with a 6-letter code (Worker + Durable Object)
+//   room    everyone on their own phone with a 6-letter code (Worker + Durable Object). The room screens and rules
+//           are the ones every Game Night game shares (../rooms); room.js gives them this game.
 import { h, mark, field, keepFocus } from './dom.js';
 import * as E from './engine.js';
-import { connect } from './net.js';
-import { names as nameStore, prefs, local as localStore, session } from './store.js';
+import { names as nameStore, prefs, local as localStore } from './store.js';
+import { codeFromLink, roomClient } from '../rooms/client.js';
+import { againRow, lobbyScreen, roomBar as sharedBar, roomMenu, roomsScreen, settingsPanel, waitingNote } from '../rooms/lobby.js';
+import * as device from '../rooms/device.js';
 import { CATEGORIES } from './words.js';
 import { SHAPES, SIZES } from './shapes.js';
 import { board, pad, hasDraft, newDraft, shapeIcon, colorOf } from './board.js';
@@ -15,14 +18,42 @@ const S = {
   screen: 'home', mode: null, error: '', net: 'online', offset: 0,
   cfg: { count: 5, turns: 2, seconds: 20, category: '', ...prefs.load() },
   names: nameStore.load(), game: null, scores: {}, ui: { show: false, pick: null }, draft: null, draftKey: null, leaving: false,
-  conn: null, st: null, joinCode: '', timer: null,
+  st: null, link: null, timer: null, cue: null,
 };
+const PHONE = ['fx', 'buzz', 'sound', 'awake']; // this phone's settings in a room
+const ignorable = /still time|Drawing is over|not your turn|turn has not started|Time ran out/i;
+
+// The room this phone is in. Every change from the server lands here and redraws.
+const client = roomClient({ key: 'imposter-night', onChange: onRoom });
+function onRoom(rs) {
+  if (rs.error && ignorable.test(rs.error)) rs.error = ''; // a timeout another phone already sent, and the like
+  S.st = rs.view;
+  if (S.mode !== 'room') return;
+  if (rs.view) {
+    S.offset = rs.view.now - rs.received;
+    const next = rs.view.phase === 'lobby' ? 'lobby' : 'play';
+    if (S.screen === 'how') S.back = next; else S.screen = next;
+    cue(rs.view);
+  } else if (rs.net === 'idle' && ['lobby', 'play'].includes(S.screen)) S.screen = 'rooms'; // removed, or the room ended
+  device.awake(!!rs.view && rs.view.phase === 'play');
+  render();
+}
+// A buzz when your own drawing turn starts, or when it is your turn to guess. Not for the state a phone gets when it
+// opens or reconnects, so a phone that slept does not buzz again for a turn it already knew about.
+function cue(v) {
+  const g = v.game, me = v.me?.id;
+  if (!g || !me) return;
+  const key = g.phase === 'draw' && g.current === me ? `draw${v.round}.${g.turn}` : g.phase === 'guess' && g.suspect === me ? `guess${v.round}` : '';
+  if (S.cue !== null && key && key !== S.cue) device.buzz([60, 40, 60]); // null: the first state this phone got
+  S.cue = key;
+}
 
 const btn = (label, onclick, look = 'secondary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${look}`, onclick, ...extra }, label);
 const link = (label, href, look = 'secondary') => h('a', { class: `f-btn f-btn--${look}`, href }, label);
 const title = (t) => h('h2', { class: 'screen-title' }, t);
 const help = (t, id) => h('p', { class: 'muted', id }, t);
-const errorBox = () => (S.error ? h('p', { class: 'error', role: 'alert' }, S.error) : null);
+const errorText = () => (S.mode === 'room' ? client.S.error : S.error);
+const errorBox = () => (errorText() ? h('p', { class: 'error', role: 'alert' }, errorText()) : null);
 const idx = (v, id) => v.players.findIndex((p) => p.id === id);
 const nameOf = (v, id) => v.players.find((p) => p.id === id)?.name ?? '';
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -37,7 +68,7 @@ const select = (id, options, value, onchange) => h('select', { id, onchange: (e)
 
 // ---- how moves reach the rules --------------------------------------------------------------
 function send(msg) {
-  if (S.mode === 'room') { S.conn?.send(msg); return; }
+  if (S.mode === 'room') { client.send(msg); return; }
   const before = S.game.phase;
   const r = E.act(S.game, msg, Date.now());
   if (r.error) { S.error = r.error; render(); return; }
@@ -46,7 +77,6 @@ function send(msg) {
   localStore.save({ game: S.game, scores: S.scores });
   render();
 }
-const ignorable = /still time|Drawing is over|not your turn|turn has not started|Time ran out/i;
 
 // ---- local (one phone) ----------------------------------------------------------------------
 function startLocal() {
@@ -73,54 +103,33 @@ function resume() {
 }
 
 // ---- rooms ----------------------------------------------------------------------------------
-async function createRoom() {
-  S.error = ''; render();
-  try {
-    const r = await fetch('/api/create', { method: 'POST' });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Couldn’t create a room. Try again.');
-    session.save({ code: d.code, hostKey: d.hostKey, host: true });
-    join({ code: d.code, host: true, hostKey: d.hostKey, name: S.names[0] || 'Host' });
-  } catch (e) { S.error = navigator.onLine ? e.message : 'You’re offline. Rooms need a connection, but Pass the phone works without one.'; render(); }
+function openRooms(code = null) {
+  S.mode = 'room'; S.link = code; S.error = ''; client.clearError();
+  S.screen = client.S.view ? (client.S.view.phase === 'lobby' ? 'lobby' : 'play') : 'rooms';
+  render();
 }
-function join({ code, name, host, hostKey }) {
-  S.conn?.close();
-  const saved = session.load();
-  const sess = saved && saved.code === code ? saved : { code, hostKey: hostKey || null, host: !!host };
-  S.mode = 'room'; S.st = null;
-  S.conn = connect({
-    code,
-    hello: () => (sess.playerId ? { type: 'hello', playerId: sess.playerId, token: sess.token } : { type: 'hello', join: name, hostKey: sess.hostKey || undefined }),
-    onJoined: (m) => { sess.playerId = m.playerId; sess.token = m.token; session.save(sess); },
-    onState: (m) => { S.st = m; S.offset = m.now - Date.now(); S.error = ''; const next = m.phase === 'lobby' ? 'lobby' : 'play'; if (S.screen === 'how') S.back = next; else S.screen = next; render(); },
-    onError: (e) => { if (!ignorable.test(e)) { S.error = e; render(); } },
-    onFatal: (m) => { S.error = m.error; if (m.clear) session.clear(); S.conn = null; S.st = null; S.screen = 'home'; render(); },
-    onStatus: (n) => { S.net = n; render(); },
-  });
-  S.screen = 'wait'; render();
-}
+// Leave the room for good, or (local) end the game on this phone.
 function leave() {
-  S.conn?.close(); S.conn = null; S.st = null; session.clear(); localStore.clear();
-  S.mode = null; S.game = null; S.leaving = false; S.screen = 'home'; S.error = ''; render();
+  if (S.mode === 'room') client.leave();
+  localStore.clear();
+  S.mode = null; S.game = null; S.st = null; S.link = null; S.leaving = false; S.screen = 'home'; S.error = '';
+  device.awake(false);
+  render();
 }
-async function rejoin() {
-  const sess = session.load();
-  if (!sess) return false;
-  try {
-    const r = await fetch(`/api/room/${sess.code}`); const d = await r.json();
-    if (!d.exists) { session.clear(); return false; }
-  } catch { return false; }
-  join({ code: sess.code, host: sess.host, hostKey: sess.hostKey, name: S.names[0] || 'Host' });
-  return true;
-}
+// Back to the home page from the make-or-join page; a room this phone is still in stays saved.
+function roomsBack() { client.pause(); S.mode = null; S.link = null; S.screen = 'home'; render(); }
 
 // ---- pieces ---------------------------------------------------------------------------------
 const wrap = (...kids) => h('main', { class: 'wrap' }, ...kids);
-const roomBar = () => (S.mode === 'room' && S.st ? h('p', { class: 'roombar' }, `Room ${S.st.lobby.code}`, S.net === 'offline' ? h('span', { role: 'status' }, ', reconnecting') : null) : null);
+const roomBar = () => (S.mode === 'room' && S.st ? sharedBar(client) : null);
 
 function leaveMenu() {
+  if (S.mode === 'room') {
+    return h('details', { class: 'tools' }, h('summary', {}, 'Room menu'),
+      h('div', { class: 'stack' }, roomMenu(client, { onLeave: leave }), settingsPanel({ only: PHONE })));
+  }
   if (!S.leaving) return h('details', { class: 'tools' }, h('summary', {}, 'Game menu'), h('div', { class: 'stack' }, btn('Leave game', () => { S.leaving = true; render(); }, 'danger')));
-  return h('div', { class: 'tools confirm' }, h('p', { class: 'muted' }, S.mode === 'room' ? 'Leave this room? You won’t be able to come back into this game.' : 'Leave this game? The scores and the drawing will be lost.'),
+  return h('div', { class: 'tools confirm' }, h('p', { class: 'muted' }, 'Leave this game? The scores and the drawing will be lost.'),
     h('div', { class: 'f-btn-row' }, btn('Leave game', leave, 'danger'), btn('Keep playing', () => { S.leaving = false; render(); })));
 }
 
@@ -169,9 +178,8 @@ function home() {
       btn('Pass the phone', () => { S.screen = 'setup'; S.error = ''; render(); }, 'primary'),
       help('Play on one phone, 4 to 10 players. Works without a signal.'),
       saved?.game ? btn('Resume game', () => { resume(); render(); }) : null,
-      btn('Host a game', createRoom),
-      btn('Join a game', () => { S.screen = 'join'; S.error = ''; render(); }),
-      help('Everyone plays on their own phone with a room code. Needs a connection.'),
+      btn('Play on everyone’s phones', () => openRooms()),
+      help('Make a room, and everyone joins with the code or by scanning it. Needs a connection.'),
       btn('How to play', () => { S.back = 'home'; S.screen = 'how'; render(); }),
       link('All games', HOME)));
 }
@@ -212,46 +220,33 @@ function setup() {
     h('div', { class: 'stack' }, btn('Start game', startLocal, 'primary'), btn('Back', () => { S.screen = 'home'; render(); })));
 }
 
-function joinScreen() {
-  const code = field('join-code', { type: 'text', maxlength: 6, autocomplete: 'off', autocapitalize: 'characters', inputmode: 'text', value: S.joinCode });
-  const nm = field('join-name', { type: 'text', maxlength: 16, autocomplete: 'off', placeholder: 'Your name' });
-  const go = () => {
-    const c = code.value.trim().toUpperCase(), n = nm.value.trim();
-    if (!/^[A-Z]{6}$/.test(c)) { S.error = 'Room codes are 6 letters. Check the code on the Host’s phone.'; render(); return; }
-    if (!n) { S.error = 'Type a name to join.'; render(); return; }
-    S.joinCode = c; session.clear(); join({ code: c, name: n });
-  };
-  return wrap(title('Join a game'),
-    labelled('Room code', code, 'Six letters, shown on the Host’s phone.'),
-    labelled('Your name', nm, 'Up to 16 characters.'),
-    errorBox(), h('div', { class: 'spacer' }),
-    h('div', { class: 'stack' }, btn('Join', go, 'primary'), btn('Back', () => { S.screen = 'home'; S.error = ''; render(); })));
+function roomsPage() {
+  return h('main', { class: 'wrap wide' },
+    h('div', { class: 'hero' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, S.link ? 'Join the game' : 'Play on everyone’s phones')),
+    h('p', { class: 'lede' }, S.link ? 'Type your name to join. You see your role and draw on your own phone.' : 'Make a room, then everyone joins with the code. Each player sees their role and draws on their own phone.'),
+    roomsScreen(client, { code: S.link, onBack: roomsBack, hostNote: 'You play too. 4 to 10 players, and everyone needs an internet connection.' }));
 }
 
 function lobby() {
-  const st = S.st, me = st.me, isHost = !!me?.host, L = st.lobby;
-  const nPlayers = L.players.length, enough = nPlayers >= E.MIN_PLAYERS;
-  const set = (patch) => S.conn.send({ type: 'settings', ...patch });
-  return wrap(
-    h('div', { class: 'codebox' }, h('p', { class: 'label' }, 'Room code'), h('p', { class: 'code', 'aria-label': L.code.split('').join(' ') }, L.code),
-      h('p', { class: 'lede' }, 'Everyone else opens imposternight.hatethespurs.com, taps ', h('strong', {}, 'Join a game'), ' and types this code.')),
-    roomBar(), errorBox(),
-    title(`Players (${nPlayers})`),
-    h('ul', { class: 'plist' }, L.players.map((p) => h('li', { class: 'prow' },
-      h('span', { class: 'pname' }, p.name, p.host ? ' (Host)' : '', p.id === me?.id ? ' (you)' : ''),
-      h('span', { class: 'muted' }, p.connected ? 'Here' : 'Away'),
-      isHost && !p.host ? btn('Remove', () => S.conn.send({ type: 'kick', id: p.id }), 'secondary', { 'aria-label': `Remove ${p.name}` }) : null))),
-    isHost ? h('div', { class: 'stack' },
-      labelled('Turns each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), L.settings.turns, (v) => set({ turns: Number(v) })), 'You add one mark on each turn.'),
-      labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), L.settings.seconds, (v) => set({ seconds: Number(v) })), 'When time runs out, whatever you have drawn so far counts.'),
-      labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], L.settings.category || '', (v) => set({ category: v || null })), 'The crew sees the word and its category. The imposter sees only the category.'))
-      : h('p', { class: 'muted' }, `${plural(L.settings.turns, 'turn')} each, ${L.settings.seconds} seconds per turn, ${L.settings.category ? `category ${L.settings.category}` : 'random category'}.`),
-    h('div', { class: 'spacer' }),
-    h('div', { class: 'stack' },
-      isHost ? btn('Start game', () => S.conn.send({ type: 'start' }), 'primary', enough ? {} : { disabled: true, 'aria-describedby': 'need' }) : h('p', { class: 'status', role: 'status' }, 'Waiting for the Host to start.'),
-      isHost && !enough ? help(`You need at least ${E.MIN_PLAYERS} players to start. ${E.MIN_PLAYERS - nPlayers} more to go.`, 'need') : null,
-      btn('How to play', () => { S.back = 'lobby'; S.screen = 'how'; render(); }),
-      btn('Leave game', leave, 'danger')));
+  const L = S.st.lobby;
+  const set = (patch) => client.send({ type: 'settings', settings: patch });
+  const pickers = h('div', { class: 'stack' },
+    labelled('Turns each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), L.settings.turns, (v) => set({ turns: Number(v) })), 'You add one mark on each turn.'),
+    labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), L.settings.seconds, (v) => set({ seconds: Number(v) })), 'When time runs out, whatever you have drawn so far counts.'),
+    labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], L.settings.category || '', (v) => set({ category: v || null })), 'The crew sees the word and its category. The imposter sees only the category.'));
+  const blurb = `${plural(L.settings.turns, 'turn')} each, ${L.settings.seconds} seconds per turn, ${L.settings.category ? `category ${L.settings.category}` : 'random category'}.`;
+  const screen = lobbyScreen(client, { settings: pickers, startLabel: 'Start game', blurb, onLeave: leave });
+  screen.querySelector('.rm-side').append(
+    btn('How to play', () => { S.back = 'lobby'; S.screen = 'how'; render(); }),
+    settingsPanel({ only: PHONE }));
+  return h('main', { class: 'wrap wide' }, screen);
+}
+
+// Someone who joined mid-round watches the drawing and plays from the next round.
+function watchScreen(v) {
+  return wrap(roomBar(), waitingNote(client), errorBox(),
+    h('p', { class: 'muted' }, `The category is ${v.category}. You don’t see the word this round.`),
+    board(v.marks, v.players, canvasLabel(v)), legend(v), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu());
 }
 
 // ---- screens: the game, for either mode -------------------------------------------------------
@@ -301,7 +296,10 @@ function drawScreen(v, meId) {
   };
   const done = btn('Done', submit, 'primary', hasDraft(d) ? {} : { disabled: true });
   const sync = () => { done.disabled = !hasDraft(d); };
-  startTimer(v, tm.t, tm.f, (left) => { if (hasDraft(d) && left > -2000) submit(); else send({ type: 'timeout', by: turnId }); });
+  startTimer(v, tm.t, tm.f, (left) => {
+    if (S.mode === 'room' && S.beeped !== v.turn) { S.beeped = v.turn; device.beep(); }
+    if (hasDraft(d) && left > -2000) submit(); else send({ type: 'timeout', by: turnId });
+  });
   const modeBtn = (m, label) => btn(label, () => { d.mode = m; render(); }, 'secondary', { 'aria-pressed': String(d.mode === m) });
   const tools = d.mode === 'sticker' ? h('div', { class: 'stack' },
     h('div', { class: 'shapes', role: 'group', 'aria-label': 'Sticker shape' }, SHAPES.map((sh) => h('button', { type: 'button', class: 'f-btn f-btn--secondary shape', 'aria-pressed': String(d.shape === sh), onclick: () => { d.shape = sh; render(); } }, shapeIcon(sh), h('span', {}, sh[0].toUpperCase() + sh.slice(1))))),
@@ -354,7 +352,7 @@ function guessScreen(v, meId, isLocal) {
     h('div', { class: 'spacer' }), !isLocal && S.st.me.host && !mineToGuess ? btn('Skip waiting', () => send({ type: 'force' })) : null, leaveMenu());
 }
 
-function resultScreen(v, scores, isHost, isLocal) {
+function resultScreen(v, scores, isLocal) {
   const r = v.result, crew = r.winner === 'crew';
   const why = { caught: 'The crew caught the imposter, and the guess was wrong.', guessed: 'The crew caught the imposter, but the imposter guessed the word.', escaped: v.tally?.tie ? 'The vote was tied, so nobody was caught.' : 'The crew voted for the wrong player.' }[r.outcome];
   const order = [...v.players].sort((a, b) => (scores[b.id] || 0) - (scores[a.id] || 0));
@@ -370,30 +368,32 @@ function resultScreen(v, scores, isHost, isLocal) {
     h('ul', { class: 'scores' }, order.map((p) => h('li', { class: 'score' }, h('span', { class: 'score-name' }, p.name), h('span', { class: 'score-val' }, String(scores[p.id] || 0)),
       h('span', { class: 'score-tag' }, r.points[p.id] ? `+${r.points[p.id]} this round` : '')))),
     h('div', { class: 'spacer' }),
-    h('div', { class: 'stack' },
-      isLocal ? btn('Play again', () => { S.keepScores = true; startLocal(); }, 'primary') : isHost ? btn('Play again', () => send({ type: 'again' }), 'primary') : h('p', { class: 'status', role: 'status' }, 'Waiting for the Host to start another round.'),
-      isLocal ? btn('Change players', () => { S.screen = 'setup'; S.mode = null; S.keepScores = false; render(); }) : null,
-      btn('Imposter Night home', leave), link('All games', HOME)));
+    isLocal ? h('div', { class: 'stack' },
+      btn('Play again', () => { S.keepScores = true; startLocal(); }, 'primary'),
+      btn('Change players', () => { S.screen = 'setup'; S.mode = null; S.keepScores = false; render(); }),
+      btn('Imposter Night home', leave), link('All games', HOME))
+      : [h('div', { class: 'rm' }, againRow(client)), leaveMenu()]);
 }
 
 function play() {
   const isLocal = S.mode === 'local';
+  if (!isLocal && !S.st) return waitPage();
   const meId = isLocal ? null : S.st.me?.id;
   const v = isLocal ? E.viewFor(S.game, null) : S.st.game;
   if (!v) return wrap(roomBar(), h('p', { class: 'status', role: 'status' }, 'Getting the game ready.'));
+  if (!isLocal && S.st.me?.waiting && v.phase !== 'result') return watchScreen(v);
   switch (v.phase) {
     case 'reveal': return revealScreen(v, meId, isLocal);
     case 'draw': return drawScreen(v, meId);
     case 'vote': return voteScreen(v, meId, isLocal);
     case 'guess': return guessScreen(v, meId, isLocal);
-    default: return resultScreen(v, isLocal ? S.scores : Object.fromEntries(S.st.lobby.players.map((p) => [p.id, p.score])), !isLocal && !!S.st.me?.host, isLocal);
+    default: return resultScreen(v, isLocal ? S.scores : Object.fromEntries(S.st.lobby.players.map((p) => [p.id, p.score])), isLocal);
   }
 }
 
-const screens = {
-  home, how, setup, join: joinScreen, lobby, play,
-  wait: () => wrap(h('p', { class: 'status', role: 'status' }, 'Joining the room.'), errorBox(), btn('Back', leave)),
-};
+// A phone that slept or reloaded, on its way back into its room.
+const waitPage = () => wrap(h('p', { class: 'status', role: 'status' }, `Getting back into room ${client.S.code || ''}.`), errorBox(), h('div', { class: 'spacer' }), btn('Back', roomsBack));
+const screens = { home, how, setup, rooms: roomsPage, lobby: () => (S.st ? lobby() : waitPage()), play, wait: waitPage };
 let lastKey = '';
 function render() {
   clearInterval(S.timer);
@@ -403,6 +403,11 @@ function render() {
   if (key !== lastKey) { lastKey = key; window.scrollTo(0, 0); }
 }
 
-render();
-rejoin();
+// Opened from a room's link or QR: straight to joining it. Otherwise, a phone that was in a room goes back in.
+const linked = codeFromLink();
+if (linked) openRooms(linked);
+else if (client.saved()?.playerId) {
+  S.mode = 'room'; S.screen = 'wait'; render();
+  client.resume().then((back) => { if (!back) { S.mode = null; S.screen = 'home'; render(); } });
+} else render();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
