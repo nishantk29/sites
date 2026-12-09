@@ -65,6 +65,9 @@ noscript p{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--pad-r
 .how li{counter-increment:s;position:relative;padding-left:30px;text-wrap:pretty}
 .how li::before{content:counter(s);position:absolute;left:0;top:0;font-weight:700;color:var(--ivory)}
 .how li b{font-weight:700}
+.how .goal{margin-top:var(--s3);font-size:18px;font-weight:700;line-height:1.35;text-wrap:pretty}
+.how .who,.how .example,.how .ends{margin-top:var(--s4);font-size:16px;line-height:1.45;text-wrap:pretty}
+.how .who b{font-weight:700}
 /* the foot of the home page: Credits, a link that opens the credits */
 .credits{margin-top:var(--s6);padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom));border-top:1px solid var(--f-line)}
 .credits summary{display:inline-flex;align-items:center;min-height:44px;color:var(--f-ink);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;list-style:none}

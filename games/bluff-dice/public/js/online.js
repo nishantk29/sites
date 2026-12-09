@@ -67,13 +67,13 @@ function entry() {
   const back = () => { client.pause(); close(); };
   if (!s.view && s.net !== 'idle' && client.saved()?.playerId) {
     return main(
-      node(`<section class="hero"><h1 class="screen-title" tabindex="-1">Getting back into room ${esc(s.code)}</h1><p class="lede">Hold on while this phone reconnects.</p></section>`),
+      node(`<section class="hero"><h1 class="screen-title" tabindex="-1">Rejoining room ${esc(s.code)}</h1><p class="lede">This phone is reconnecting.</p></section>`),
       node('<div class="spacer"></div><div class="dock"><button type="button" class="f-btn f-btn--secondary" data-act="on-back">Back</button></div>'),
     );
   }
   return main(
     node(`<section class="hero"><h1 class="screen-title" tabindex="-1">${linkCode ? 'Join the table' : 'Play on everyone’s phones'}</h1>
-      <p class="lede">${linkCode ? 'Type your name to take a seat. Your dice show only on your phone.' : 'Make a room, then two to four players join with the code. Each phone shows only its own dice.'}</p></section>`),
+      <p class="lede">${linkCode ? 'Type your name to take a seat. Your dice show only on your phone.' : 'Make a room and share the code. 2 to 4 players can join, and each phone shows only its own dice.'}</p></section>`),
     roomsScreen(client, { code: linkCode, onBack: back, hostNote: 'You play too. Everyone needs an internet connection.' }),
   );
 }
@@ -81,7 +81,7 @@ function entry() {
 function lobby() {
   const screen = lobbyScreen(client, {
     startLabel: 'Deal the dice',
-    blurb: 'Turn order follows the order people joined. Each phone shows only its own dice.',
+    blurb: 'Turns go in the order people joined, starting with a random player. Each phone shows only its own dice.',
     onLeave: close,
   });
   return main(screen.querySelector('.rm-lead'), [screen.querySelector('.rm-side'), settingsPanel({ only: SETTINGS })]);
@@ -124,23 +124,23 @@ function sayLine(v, g) {
     else loss = out ? `${nameIn(g, r.loserId)} loses their last die and is out.` : `${nameIn(g, r.loserId)} loses a die.`;
     const counted = `${r.actual} ${faceName(r.actual, r.bid.face)}${r.bid.face === 1 ? '' : ', counting ones'}`;
     return {
-      say: r.bidTrue ? `${caller} called liar, and the bid stands.` : `${caller} called liar, and the bid was short.`,
+      say: r.bidTrue ? `${caller} called liar. The bid was right.` : `${caller} called liar. The bid was too high.`,
       note: `${nameIn(g, r.bid.playerId)} bid ${bidWords(r.bid)}. The table has ${counted}. ${loss}`,
     };
   }
   if (v.me?.waiting) return { say: `${nameIn(g, g.turn)} is bidding.`, note: '' };
-  if (g.turn === me) return { say: g.bid ? 'Your turn. Raise the bid or call liar.' : 'Your turn. Open the bidding.', note: '' };
-  if (g.mine && !g.mine.length) return { say: `${nameIn(g, g.turn)} is bidding.`, note: 'You are out. Watch how it ends.' };
+  if (g.turn === me) return { say: g.bid ? 'Your turn. Bid higher or call liar.' : 'Your turn. Make the first bid.', note: '' };
+  if (g.mine && !g.mine.length) return { say: `${nameIn(g, g.turn)} is bidding.`, note: 'You’re out. You can watch the rest.' };
   return { say: `${nameIn(g, g.turn)} is bidding.`, note: 'Only you can see your dice.' };
 }
 
 function menuSheet() {
   const sheet = node(`<section class="sheet" aria-label="Menu">
-      <h2>How a round goes</h2>
+      <h2>Quick rules</h2>
       <ul class="rules">
-        <li>Raise the quantity, or the face if the quantity stays the same.</li>
+        <li>Bid more dice, or the same number of a higher face.</li>
         <li>Ones are wild, unless the bid is ones.</li>
-        <li>Call liar to count the table. The loser drops a die.</li>
+        <li>Call liar to show every cup. If the bid was too high, the bidder loses a die. If not, the caller does.</li>
       </ul>
     </section>`);
   const s = sheet.querySelector('.sheet');

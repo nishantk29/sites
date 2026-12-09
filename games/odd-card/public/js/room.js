@@ -113,7 +113,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     }
     case 'claimHost': { // a seated player whose phone holds the host key becomes the Host again (Quest and Gilded have the same)
       if (!me) return err('Join the room first.');
-      if (!msg.hostKey || msg.hostKey !== room.hostKey) return err('That host key does not match.');
+      if (!msg.hostKey || msg.hostKey !== room.hostKey) return err('This phone can’t take back the Host’s seat.');
       if (me.host) return ok();
       for (const p of room.players) p.host = false;
       me.host = true;
@@ -132,7 +132,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       if (room.phase !== 'lobby') return err('Settings can only be changed in the lobby.');
       if (msg.mode !== undefined) { if (!E.MODES.includes(msg.mode)) return err('Pick Classic or Grid.'); room.settings.mode = msg.mode; }
       if (msg.target !== undefined) {
-        if (!Number.isInteger(msg.target) || msg.target < E.MIN_TARGET || msg.target > E.MAX_TARGET) return err(`The target is ${E.MIN_TARGET}–${E.MAX_TARGET} points.`);
+        if (!Number.isInteger(msg.target) || msg.target < E.MIN_TARGET || msg.target > E.MAX_TARGET) return err(`The target must be ${E.MIN_TARGET} to ${E.MAX_TARGET} points.`);
         room.settings.target = msg.target;
       }
       if (msg.laps !== undefined) { if (!E.LAPS.includes(msg.laps)) return err('Pick one or two laps.'); room.settings.laps = msg.laps; }
@@ -219,7 +219,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     }
     case 'next': { // Host: reveal -> guess/result -> scores -> next round
       const e = hostOnly(); if (e) return e;
-      if (!['reveal', 'flip', 'score', 'table'].includes(room.phase)) return err('Not now.');
+      if (!['reveal', 'flip', 'score', 'table'].includes(room.phase)) return err('You can’t do that right now.');
       step(room, { type: 'NEXT' }); sync(room);
       return ok();
     }
@@ -238,7 +238,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     }
     case 'judge': { // Classic: the Host says whether the guess was right. Grid: the Host can skip a guess that never comes (counts as wrong).
       const e = hostOnly(); if (e) return e;
-      if (room.phase !== 'guess') return err('Not now.');
+      if (room.phase !== 'guess') return err('You can’t do that right now.');
       if (g.round.mode === 'grid') step(room, { type: 'GUESS', word: g.round.grid.find(w => w !== g.round.word) });
       else step(room, { type: 'GUESS', right: !!msg.right });
       room.phase = room.game.phase;
