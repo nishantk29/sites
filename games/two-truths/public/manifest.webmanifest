@@ -1,7 +1,7 @@
 {
   "name": "Two Truths",
   "short_name": "Two Truths",
-  "description": "Two truths and a lie, run by the phone.",
+  "description": "Two truths and a lie for 3 to 10 people on one phone. The phone deals prompts, runs the timer and keeps score.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4EFE6",

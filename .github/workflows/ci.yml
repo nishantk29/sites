@@ -2,7 +2,10 @@
 #  1. Repo tests (kit drift, workflow rules).
 #  2. Each changed app's own tests.
 #  3. Basics (scripts/check-basics.mjs): JS parses, page/manifest/icons/service worker present, links resolve.
-#  4. Browser smoke (scripts/smoke-browser.mjs): opens the app at phone size in light and dark; fails on script
+#  4. Site checklist (scripts/check-checklist.mjs), over every app on every PR: How to play, family header, laptop
+#     layout, a 404 page, no endless motion outside ambient backgrounds, no all caps, rooms only with a Durable
+#     Object, no NaN or em dash in page text. Known gaps are listed in scripts/checklist-known.json and may only shrink.
+#  5. Browser smoke (scripts/smoke-browser.mjs): opens the app at phone size in light and dark; fails on script
 #     errors, 404s and sideways scroll; checks the design guide and the family look from computed styles, and axe
 #     (WCAG A/AA). Those design and accessibility findings are warnings unless the app is in scripts/ci-strict.json.
 # If a check script or workflow changes, every app is checked, to prove the change on real apps.
@@ -31,6 +34,8 @@ jobs:
           node-version: 24
       - name: Repo tests (kit drift, workflows)
         run: npm test
+      - name: Site checklist (every app)
+        run: node scripts/check-checklist.mjs
       - name: Find the apps to check
         id: apps
         run: |
