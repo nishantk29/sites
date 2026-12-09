@@ -132,3 +132,6 @@ textarea.field-input{resize:vertical}
   .qcard{min-height:8rem;padding:var(--f-s4)}
   .wordmark{font-size:clamp(2.25rem,1.5rem + 3vw,3.25rem)}
 }
+
+/* Rooms (online.js): the make-or-join forms stack inside the side pane, which is already the narrow column. */
+.pane .rm-entry{grid-template-columns:1fr}
