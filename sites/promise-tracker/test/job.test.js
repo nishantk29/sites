@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runJob, candidateKey } from '../src/job.js';
@@ -84,10 +84,13 @@ describe('weekly job (scheduled handler)', () => {
     const app = createApp(politicians);
     const realFetch = globalThis.fetch;
     globalThis.fetch = nycgovFetch();
+    // scheduled() uses the real clock; pin it to the fixture's week so its documents fall inside the lookback.
+    vi.useFakeTimers({ toFake: ['Date'], now: NOW });
     try {
       await app.scheduled({ cron: '0 13 * * 1' }, { QUEUE: kv }, { waitUntil: (p) => waits.push(p) });
       await Promise.all(waits);
     } finally {
+      vi.useRealTimers();
       globalThis.fetch = realFetch;
     }
     expect(waits).toHaveLength(1);

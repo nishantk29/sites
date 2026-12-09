@@ -15,8 +15,9 @@
     { "binding": "QUEUE", "id": "e3ebc541618145db98df3dcc8a70fc5f" }
   ],
   "triggers": {
-    // Mondays 13:00 UTC
-    "crons": ["0 13 * * 1"]
+    // Mondays 13:00 UTC: the weekly job. Daily 11:30 UTC: the auto-rating check
+    // (src/autorate.js; AUTORATE_CRON there must match this string).
+    "crons": ["0 13 * * 1", "30 11 * * *"]
   },
   "routes": [
     { "pattern": "promises.hatethespurs.com", "custom_domain": true }
@@ -34,4 +35,5 @@
   //   LEGISTAR_TOKEN, CONGRESS_GOV_API_KEY, OPENSTATES_API_KEY, INGEST_TOKEN
   //   FIRECRAWL_API_KEY (optional: turns on the firecrawl-search source)
   //   PARALLEL_API_KEY (optional: turns on the parallel-search source)
+  //   SOCRATA_APP_TOKEN (optional: higher rate limits for NYC and NY Open Data in the auto-rating check)
 }
