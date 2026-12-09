@@ -6,7 +6,7 @@
   "description": "Directory of small sites by Hate the Spurs, on the shared nk design system.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/*.test.mjs",
+    "test": "node scripts/build.mjs && node --test test/*.test.js test/*.test.mjs",
     "test:quick": "node scripts/build.mjs && node --test test/*.test.js test/*.test.mjs",
     "check": "node scripts/guard.mjs",
     "fuzz": "node --test --test-randomize test/*.test.js test/*.test.mjs"
