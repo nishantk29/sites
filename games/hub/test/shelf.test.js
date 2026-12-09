@@ -1,9 +1,7 @@
 // The shelf: every box comes from one template and has one size, set by one rule. Columns follow the room the shelf gets.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import vm from 'node:vm';
-import { rd, ROOT, stripCss, rulesFor, loadGames, loadPage, visibleGames } from './lib.mjs';
+import { rd, stripCss, rulesFor, loadGames, loadPage, visibleGames } from './lib.mjs';
 
 const css = stripCss(rd('public/styles.css')), app = rd('public/app.js');
 const win = loadPage();
@@ -42,14 +40,15 @@ test('the shelf is a plain list of links: no sheet, no rail dots, no coming-soon
   assert.doesNotMatch(idx, /id="sheet"|id="rail"|class="scrim"|id="tip"|g-soon/);
   assert.doesNotMatch(app, /dot|rail|sheet|coming/i);
 });
-test('Gilded keeps its colours and copy from origin/main; the shelf gives it the same box as every game', () => {
+test('Gilded keeps its colours and its own copy; the shelf gives it the same box as every game', () => {
+  // This used to compare with origin/main:public/games.js, a path from the old one-app repo. In this monorepo that path does
+  // not exist, so the check returned early and pinned nothing. The copy is now pinned here, word for word.
   const g = loadGames().find((x) => x.id === 'gilded');
   assert.equal(g.color, '#F07A22');
   assert.equal(g.ink, '#2A0606');
-  let main;
-  try { main = execFileSync('git', ['show', 'origin/main:public/games.js'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return; }
-  const old = {}; vm.runInNewContext(main, { window: old });
-  const was = JSON.parse(JSON.stringify(old.GAMES)).find((x) => x.id === 'gilded');
-  assert.equal(g.color, was.bg, 'the box colour is the one the Gilded Chamber had');
-  for (const k of ['name', 'href', 'players', 'tag', 'about']) assert.equal(g[k], was[k], k);
+  assert.equal(g.name, 'The Gilded Chamber');
+  assert.equal(g.href, 'https://gildedchamber.hatethespurs.com');
+  assert.equal(g.players, '5 to 10 players');
+  assert.equal(g.tag, 'Pass policies and find the hidden Boss.');
+  assert.equal(g.about, 'Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss. Vote in governments, pass Reforms or Decrees, and use the powers some Decrees give. The Loyalists win with five Reforms or by executing the Boss.');
 });
