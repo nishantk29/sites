@@ -11,9 +11,24 @@ import { gameScreen } from './game-ui.js';
 import { COLS } from './engine.js';
 import { deal } from './content.js';
 import { loadFresh, freshLine } from './fresh.js';
+import { codeCard, roomBar, waitingNote, settingsPanel } from '../rooms/lobby.js';
+import { codeFromLink } from '../rooms/client.js';
+import * as device from '../rooms/device.js';
 
 const app = document.getElementById('app');
-const S = { screen: 'home', starter: { categories: [], finals: [] }, st: null, conn: null, localRoom: null, hostId: null, kind: null, error: '', net: 'online', joinCode: '', starterLoaded: false, fresh: [], freshState: 'idle' };
+const S = { screen: 'home', starter: { categories: [], finals: [] }, st: null, conn: null, localRoom: null, hostId: null, kind: null, error: '', net: 'online', joinCode: '', starterLoaded: false, fresh: [], freshState: 'idle', received: 0, cue: null };
+// Clue Board keeps its own room rules (the Host judges and doesn't play, teams, a TV screen), but its views use the
+// same lobby fields as packages/rooms, so the shared room bar, code card and late-joiner note work on it.
+const shim = () => ({ S: { view: S.st, net: S.net, received: S.received }, send: (m) => S.conn?.send(m) });
+const PREFS = ['fx', 'buzz', 'awake']; // no timer here, so no sound setting
+// A short buzz when this phone may act: the buzzers just opened for me, or I just got control of the board.
+function cue(st) {
+  const g = st?.game; const me = st?.me?.unit;
+  const now = !g || !me ? null : g.phase === 'clue' && g.cur?.open && !g.cur.buzzed && !g.cur.locked.includes(me) ? `open:${g.round}:${g.cur.col}:${g.cur.row}:${g.cur.locked.length}` : g.phase === 'board' && g.control === me ? `pick:${g.round}:${g.board.flat().filter((c) => c.used).length}` : null;
+  if (now && S.cue !== null && now !== S.cue) device.buzz([60, 40, 60]);
+  S.cue = now || '';
+}
+
 // The starter clues hold answers, so only the Host's paths fetch them. A player's phone or the TV never does.
 const needStarter = async () => { needFresh(); if (!S.starterLoaded) { S.starter = await loadStarter(); S.starterLoaded = true; } };
 // Fresh categories are a bonus: started in the background, never awaited, and the built-in set is what a game uses until they arrive.
@@ -78,7 +93,7 @@ function join({ code, name, host, hostKey }) {
     code,
     hello: () => (sess.playerId ? { type: 'hello', playerId: sess.playerId, token: sess.token } : { type: 'hello', join: name, hostKey: sess.hostKey || undefined }),
     onJoined: (m) => { sess.playerId = m.playerId; sess.token = m.token; session.save(sess); },
-    onState: (m) => { S.st = m; S.error = ''; S.screen = m.phase === 'lobby' ? 'lobby' : 'play'; render(); },
+    onState: (m) => { S.st = m; S.received = Date.now(); S.error = ''; S.screen = m.phase === 'lobby' ? 'lobby' : 'play'; cue(m); render(); },
     onError: (e) => { S.error = e; render(); },
     onFatal: (m) => { S.error = m.error; if (m.clear) session.clear(); S.conn = null; S.st = null; S.screen = 'home'; render(); },
     onStatus: (n) => { S.net = n; render(); },
@@ -96,7 +111,10 @@ const roomApi = () => ({ send: (m) => S.conn?.send(m), home: leave });
 const localApi = () => ({ send: localSend, local: true, buzzAs: (unit) => localSend({ type: 'buzz', unit }), home: leave });
 function leave() {
   if (S.kind === 'local' && S.localRoom?.game?.phase === 'over') localStore.clear();
-  S.conn?.close(); S.conn = null; S.st = null; S.screen = 'home'; session.clear(); history.replaceState(null, '', location.pathname); render(); }
+  // Free the seat when the rules allow it (in the lobby, or while watching). Mid-game a player's score stays on the board.
+  const st = S.st;
+  if (S.kind === 'room' && st?.me && (st.phase === 'lobby' || st.me.waiting || st.game?.phase === 'over')) S.conn?.send({ type: 'leave' });
+  S.conn?.close(); S.conn = null; S.st = null; S.cue = null; S.screen = 'home'; session.clear(); history.replaceState(null, '', location.pathname); render(); }
 
 // ---- screens ----
 function home() {
@@ -162,17 +180,15 @@ function lobby() {
   const poolNow = pool(S.starter, S.fresh);
   const rounds = S.rounds ?? (L.settings.rounds === 1 ? 1 : 2);
   const code = L.code;
-  const url = `${location.origin}/#join=${code}`;
   const rows = seated.map((p) => h('li', { class: 'prow' }, h('span', { class: 'pname' }, p.name, p.id === st.me?.id ? ' (you)' : '', S.kind === 'room' && !p.connected ? ' (away)' : ''),
     teams ? h('select', { 'aria-label': `Team for ${p.name}`, disabled: !host && p.id !== st.me?.id, onchange: (e) => api.send({ type: 'team', id: p.id, team: Number(e.target.value) }) },
       [...Array(L.settings.teams).keys()].map((i) => h('option', { value: i + 1, selected: p.team === i + 1 }, `Team ${i + 1}`))) : null,
     host ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'aria-label': `Remove ${p.name}`, onclick: () => api.send({ type: 'kick', id: p.id }) }, 'Remove') : null));
   const out = [title(S.kind === 'local' ? 'Set up the game' : 'Lobby')];
-  if (S.kind === 'room' && host) out.push(h('div', { class: 'codebox' }, h('p', { class: 'label' }, 'Room code'), h('p', { class: 'code', 'aria-label': code.split('').join(' ') }, code),
-    h('p', { class: 'muted' }, `Players open ${location.host} on their phones, tap `, h('strong', {}, 'Join a game'), ` and type this code. Or they can open ${url}`),
-    h('p', { class: 'muted' }, `To show the board on a TV, open ${location.origin}/#tv=${code} on a laptop connected to it. The TV never shows an answer.`)));
+  if (S.kind === 'room') out.push(roomBar(shim()), codeCard(code, { gameName: 'Clue Board' }));
+  if (S.kind === 'room' && host) out.push(h('p', { class: 'muted' }, `To show the board on a TV, open ${location.origin}/#tv=${code} on a laptop connected to it. The TV never shows an answer.`));
   if (S.kind === 'room' && !host) out.push(h('p', { class: 'lede' }, `You’re in room ${code}. The game starts when the Host taps `, h('strong', {}, 'Start game'), '.'));
-  if (S.kind === 'tv') out.push(h('div', { class: 'codebox' }, h('p', { class: 'label' }, `To join, go to ${location.host} and type`), h('p', { class: 'code' }, code)));
+  if (S.kind === 'tv') out.push(codeCard(code, { gameName: 'Clue Board' }));
   const empty = S.kind === 'local' ? ['No players yet. Type each player’s name below and tap ', h('strong', {}, 'Add player'), '.'] : host ? 'Nobody has joined yet. Share the room code above.' : 'Nobody has joined yet.';
   out.push(h('h3', { class: 'sub' }, `Players (${seated.length} of ${MAX_PLAYERS})`), seated.length ? h('ul', { class: 'plist' }, rows) : h('p', { class: 'muted' }, empty));
   if (S.kind === 'local' && host) {
@@ -195,7 +211,8 @@ function lobby() {
   } else if (S.kind === 'room') {
     if (teams) out.push(h('p', { class: 'muted' }, 'The Host set up teams. Pick your team next to your name above.'));
   }
-  out.push(btn('Leave', leave));
+  if (S.kind !== 'tv') out.push(settingsPanel({ only: PREFS }));
+  out.push(btn(S.kind === 'room' ? 'Leave the room' : 'Leave', leave));
   return h('main', { class: 'wrap lobby' }, out);
 }
 // Deal on the Host's device and send only the 6 or 12 categories and the one final the game uses, so the message stays small.
@@ -226,24 +243,33 @@ function build() {
     if (!st?.game) return waiting();
     const el = gameScreen(st, S.kind === 'local' ? localApi() : roomApi());
     if (S.error) el.prepend(h('p', { class: 'error', role: 'alert' }, S.error));
-    if (S.net === 'offline') el.prepend(h('p', { class: 'error', role: 'status' }, 'You’re offline. Trying to reconnect…'));
+    if (S.kind === 'room') { const w = waitingNote(shim()); if (w) el.prepend(w); el.prepend(roomBar(shim())); }
+    else if (S.net === 'offline' && S.kind === 'tv') el.prepend(h('p', { class: 'error', role: 'status' }, 'You’re offline. Trying to reconnect…'));
+    if (S.kind !== 'tv') el.append(h('details', { class: 'tools' }, h('summary', {}, 'Phone settings'), settingsPanel({ only: PREFS })));
     return el;
   }
   return home();
 }
-function render() { keepFocus(() => app.replaceChildren(build())); document.documentElement.dataset.pwaQuiet = S.screen === 'play' ? '1' : ''; }
+function render() {
+  keepFocus(() => app.replaceChildren(build()));
+  document.documentElement.dataset.pwaQuiet = S.screen === 'play' ? '1' : '';
+  device.awake(S.screen === 'play' && S.kind !== null);
+}
 document.addEventListener('cb-redraw', render);
 
 // ---- boot ----
 function route() {
   const hash = location.hash;
-  const t = hash.match(/^#tv=([A-Za-z]{6})$/); const j = hash.match(/^#join=([A-Za-z]{6})$/);
+  const t = hash.match(/^#tv=([A-Za-z]{6})$/);
   if (t) return watchTv(t[1].toUpperCase());
-  if (j) { S.joinCode = j[1].toUpperCase(); S.screen = 'join'; return render(); }
+  // A scanned QR code or shared link opens ?room=CODE (the shared rooms link); the older #join=CODE still works.
+  const linked = codeFromLink();
+  if (linked) { S.joinCode = linked; S.screen = 'join'; return render(); }
   const saved = session.load();
   if (saved?.playerId && navigator.onLine) { if (saved.host) needStarter(); return join({ code: saved.code, host: saved.host }); }
   render();
 }
+device.apply();
 render();
 route();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
