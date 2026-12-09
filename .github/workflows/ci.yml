@@ -61,6 +61,11 @@ jobs:
         env:
           APPS: ${{ steps.apps.outputs.list }}
         run: '[ -z "$APPS" ] || node scripts/check-basics.mjs $APPS'
+      - name: Design detector (Impeccable, warnings; strict apps fail)
+        if: ${{ steps.apps.outputs.list != '' }}
+        env:
+          APPS: ${{ steps.apps.outputs.list }}
+        run: '[ -z "$APPS" ] || node scripts/check-impeccable.mjs $APPS'
       - name: Install the browser
         if: ${{ steps.apps.outputs.list != '' }}
         run: |
