@@ -1,5 +1,6 @@
 // Design-detector gate for changed apps: node scripts/check-impeccable.mjs games/<name> [...]
-// Runs the Impeccable detector (pinned) on each app's public/ folder. Every finding is a GitHub warning annotation.
+// Runs the Impeccable detector (pinned) on each app's public/ folder, from inside the app, so an app's own
+// .impeccable/config.json (choices recorded on purpose, each with its reason) applies. Every finding is a GitHub warning annotation.
 // Apps listed in scripts/ci-strict.json fail the run when they have any finding (same ratchet as the browser smoke test).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,8 +15,8 @@ for (const app of process.argv.slice(2)) {
   if (!fs.existsSync(pub)) { console.log(`${app}: no public/ folder, skipped`); continue; }
   let out;
   try {
-    out = execFileSync('npx', ['--yes', `impeccable@${VERSION}`, 'detect', '--json', pub], {
-      encoding: 'utf8', env: { ...process.env, IMPECCABLE_NO_TELEMETRY: '1', DO_NOT_TRACK: '1' }, maxBuffer: 64 << 20,
+    out = execFileSync('npx', ['--yes', `impeccable@${VERSION}`, 'detect', '--json', 'public'], {
+      cwd: app, encoding: 'utf8', env: { ...process.env, IMPECCABLE_NO_TELEMETRY: '1', DO_NOT_TRACK: '1' }, maxBuffer: 64 << 20,
     });
   } catch (e) {
     // The detector exits non-zero when it finds issues; the findings are still on stdout.
@@ -28,7 +29,7 @@ for (const app of process.argv.slice(2)) {
   }
   const findings = JSON.parse(out || '[]');
   for (const f of findings) {
-    const file = path.relative(process.cwd(), f.file);
+    const file = path.relative(process.cwd(), path.resolve(app, f.file));
     console.log(`::warning file=${file},line=${Math.max(1, f.line || 1)},title=${app}: ${f.antipattern}::${f.description} (${f.snippet ?? ''})`);
   }
   console.log(`${app}: ${findings.length} design finding(s)${STRICT.has(app) ? ' (strict: fails the run)' : ''}`);
