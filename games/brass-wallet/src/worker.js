@@ -1,7 +1,7 @@
 // Cloudflare Worker: API + WebSocket entry for Brass Wallet tables. Static files come from Workers Static Assets.
 import { DurableObject } from 'cloudflare:workers';
-import { newRoom, actorOf, hello, broadcastPlan, socketsToDrop } from '../public/js/room.js';
-import { reduce } from '../public/js/table.js';
+import { newRoom, actorOf, hello, broadcastPlan, socketsToDrop, canClaimHost } from '../public/js/room.js';
+import { reduce, makeHost } from '../public/js/table.js';
 import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I/O look-alikes
@@ -80,16 +80,48 @@ export class Room extends DurableObject {
     return new Response(null, { status: 101, webSocket: pair[0] });
   }
 
-  sockets() { return this.ctx.getWebSockets().map((ws) => ({ ws, ...ws.deserializeAttachment() })); }
+  // Every socket but `except` (a socket that is closing still shows up while its close handler runs).
+  sockets(except) { return this.ctx.getWebSockets().filter((ws) => ws !== except).map((ws) => ({ ws, ...ws.deserializeAttachment() })); }
   send(ws, obj) { try { ws.send(JSON.stringify(obj)); } catch { /* socket gone */ } }
 
-  broadcast() {
-    for (const ws of socketsToDrop(this.room, this.sockets())) {
+  broadcast(except) {
+    for (const ws of socketsToDrop(this.room, this.sockets(except))) {
       ws.serializeAttachment({ who: null });
       this.send(ws, { type: 'fatal', error: 'The host changed your seat. Join again.', clear: true });
       try { ws.close(1008, 'seat gone'); } catch { /* already closed */ }
     }
-    for (const { ws, msgs } of broadcastPlan(this.room, this.sockets())) for (const m of msgs) this.send(ws, m);
+    for (const { ws, msgs } of broadcastPlan(this.room, this.sockets(except), Date.now())) for (const m of msgs) this.send(ws, m);
+  }
+
+  // The host role moves to a seat on its own phone: a take over (the host phone has been gone a while) or a hand over.
+  // That phone gets a new host key, so the old host phone's key stops working.
+  async moveHost(ws, att, msg) {
+    const socks = this.sockets(); const now = Date.now();
+    let seatId;
+    if (msg.type === 'claimHost') {
+      const c = canClaimHost(this.room, att, socks, now);
+      if (c.error) { this.send(ws, { type: 'error', error: c.error }); return; }
+      seatId = c.seatId;
+    } else {
+      if (att.who !== 'host') { this.send(ws, { type: 'error', error: 'Only the host can do that.' }); return; }
+      seatId = msg.seat;
+      if (!socks.some((s) => s.who === 'seat' && s.seatId === seatId)) { this.send(ws, { type: 'error', error: 'That player’s phone isn’t connected right now.' }); return; }
+    }
+    const hostKey = randKey();
+    const res = makeHost(this.room, seatId, hostKey, now, msg.type === 'claimHost' ? 'claim' : 'handover');
+    if (res.error) { this.send(ws, { type: 'error', error: res.error }); return; }
+    await this.save();
+    for (const s of socks) {
+      if (s.who === 'host') { // the old host phone: its seats now live on the new host phone
+        s.ws.serializeAttachment({ who: null });
+        this.send(s.ws, { type: 'fatal', error: `${res.data.name} is the host now. Thanks for hosting.`, clear: true });
+        try { s.ws.close(1000, 'host moved'); } catch { /* already closed */ }
+      } else if (s.who === 'seat' && s.seatId === seatId) {
+        s.ws.serializeAttachment({ who: 'host' });
+        this.send(s.ws, { type: 'host', hostKey });
+      }
+    }
+    this.broadcast();
   }
 
   async webSocketMessage(ws, raw) {
@@ -111,6 +143,7 @@ export class Room extends DurableObject {
       this.broadcast();
       return;
     }
+    if (msg.type === 'claimHost' || msg.type === 'handover') { await this.moveHost(ws, att, msg); return; }
     const actor = actorOf(att);
     if (!actor) return;
     const res = reduce(this.room, actor, msg, cryptoRng, Date.now());
@@ -119,6 +152,14 @@ export class Room extends DurableObject {
     this.broadcast();
   }
 
-  async webSocketClose(ws) { try { ws.close(); } catch { /* already closed */ } await this.ready; if (this.room) this.broadcast(); }
+  async webSocketClose(ws) {
+    try { ws.close(); } catch { /* already closed */ }
+    await this.ready;
+    if (!this.room) return;
+    // The last host socket went: note when, so a seated player can take over after a short wait.
+    const att = ws.deserializeAttachment() || {};
+    if (att.who === 'host' && !this.sockets(ws).some((s) => s.who === 'host')) { this.room.hostLeft = Date.now(); await this.save(); }
+    this.broadcast(ws);
+  }
   async webSocketError() { await this.ready; if (this.room) this.broadcast(); }
 }

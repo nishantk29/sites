@@ -7,7 +7,7 @@ A phone wallet for the board game Brass: Birmingham. It replaces the paper money
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable%20Objects-SQLite-f38020?style=flat)
 ![PWA](https://img.shields.io/badge/PWA-offline-5a0fc8?style=flat)
-![Tests](https://img.shields.io/badge/tests-73%20passing-2ea44f?style=flat)
+![Tests](https://img.shields.io/badge/tests-82%20passing-2ea44f?style=flat)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-f7df1e?style=flat&logo=javascript&logoColor=black)
 
 <p align="center">
@@ -21,6 +21,9 @@ A phone wallet for the board game Brass: Birmingham. It replaces the paper money
 - **Era scoring.** Players type their link and tile VP from the board, and the app adds up the canal and rail era totals.
 - **Host fixes and undo.** The host can fix any seat or undo a change. Every fix records who made it and shows in that player's log.
 - **Seat takeover.** The host phone can take over the seat of a player whose phone dropped.
+- **Take over as host.** If the host phone drops, a player on their own phone can take over after 15 seconds. The seats on the host phone move to their phone, and the old host phone's key stops working.
+- **Hand over.** The host can make a player on their own phone the host, for example before leaving early. Every seat on the host phone goes with it.
+- **Phone settings.** The Menu has this phone's settings, shared with the other Game Night games: animations, a buzz when your turn comes, and keeping the screen on during a game.
 - **Fast reconnect.** A phone that wakes or comes back online reconnects at once.
 - **Changes apply once.** A tap that arrives twice, for example after a reconnect, changes the wallet only once.
 
@@ -40,9 +43,9 @@ npm run dev        # wrangler dev on http://localhost:8787
 
 ## Tests
 ```sh
-npm test           # 73 tests across 11 files
+npm test           # 82 tests across 12 files
 ```
-`npm test` runs `node --test` over `test/*.test.js`. It covers the rules and reducer, simulated 2, 3 and 4 player games, shared game invariants, duplicate messages, reconnect, safe areas, font subsets, required files and a copy lint.
+`npm test` runs `node --test` over `test/*.test.js`. It covers the rules and reducer, taking over and handing over the host role, simulated 2, 3 and 4 player games, shared game invariants, duplicate messages, reconnect, safe areas, font subsets, required files and a copy lint.
 
 The browser e2e drives a host phone, two connected phones and one local seat through both eras, with reconnects, a host refresh, fixes, offline play and layout checks at three screen sizes. It needs `playwright-core` and Chrome or Chromium:
 ```sh
@@ -51,17 +54,21 @@ PW=$PWD/node_modules/playwright-core CHROME=/path/to/chrome npm run e2e
 ```
 Without `BASE` it starts `wrangler dev` itself. Set `BASE=http://127.0.0.1:<port>` to use a server that is already running.
 
+`npm run e2e:host` checks taking over and handing over the host role over real sockets, with no browser. Start `npm run dev` first, then run it with `BASE=http://127.0.0.1:8787`. It waits out the 15 second delay once.
+
 ## Project structure
 ```
 src/worker.js          Worker: /api/create, /api/room/:code, /ws/:code, static assets; the Room Durable Object
+src/rooms/worker.js    shared room Worker that sync-kit copies with the room files; Brass keeps its own src/worker.js and does not use it
 public/js/table.js     pure game reducer and per-viewer projection; no DOM, no network
 public/js/room.js      socket identity (host key or seat token) and handshake
 public/js/rules.js     every number and default, pinned per table with RULES_VERSION
 public/js/app.js       the client; runs table.js locally or talks to the Room
+public/rooms/          shared room files from packages/rooms (phone settings come from device.js and lobby.js); edit them there and run `npm run sync-kit`
 public/sw.js           service worker
 test/                  node:test suites and the shared test kit
 test/e2e/              multi-phone browser tests (Playwright)
-scripts/               test gate, single-file build, font subsetting
+scripts/               test gate, single-file build, font subsetting, service-worker stamp (stamp-sw.mjs)
 wrangler.jsonc         Worker, assets and Durable Object config
 ```
 Each table is one `Room` Durable Object, addressed by its room code. The Room checks each message, runs it through the same reducer the phone uses offline, saves the result and sends every socket its own view, with host keys and seat tokens removed. Messages carry an ID so a repeated change is ignored, and rooms expire 24 hours after their last change.
@@ -69,7 +76,7 @@ Each table is one `Room` Durable Object, addressed by its room code. The Room ch
 The mapping from income spaces to income levels (`INCOME_TRACK` in `public/js/rules.js`) is a default that still needs checking against the board.
 
 ## Deploying
-`npx wrangler deploy` uploads the Worker, the assets in `public/` and the `Room` Durable Object. Do not rename the `Room` class or edit the `v1` migration, because live tables are stored in it. After changing anything in `public/`, restamp the service worker version so phones get the new files. `npm run build` writes a single-file `dist-embedded/worker.js` with every asset inlined.
+`npx wrangler deploy` uploads the Worker, the assets in `public/` and the `Room` Durable Object. Do not rename the `Room` class or edit the `v1` migration, because live tables are stored in it. After changing anything in `public/`, run `node scripts/stamp-sw.mjs` so phones get the new files (`npm test` fails while the stamp is stale). `npm run build` writes a single-file `dist-embedded/worker.js` with every asset inlined.
 
 ## More screenshots
 <p>

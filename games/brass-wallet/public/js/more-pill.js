@@ -7,7 +7,7 @@ const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').rep
 export const morePillHtml = ({ label, act, open = false }) =>
   `<button class="more-pill" data-act="${attr(act)}" aria-haspopup="dialog" aria-expanded="${open ? 'true' : 'false'}">${MENU}<span>${attr(label)}</span></button>`;
 
-const still = () => document.documentElement.classList.contains('flat') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = () => document.documentElement.classList.contains('flat') || document.documentElement.dataset.fx === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 // The transform that lays box `to` over box `from`, scaled about the centre.
 const over = (from, to) => `translate(${from.left + from.width / 2 - (to.left + to.width / 2)}px,${from.top + from.height / 2 - (to.top + to.height / 2)}px) scale(${from.width / to.width},${from.height / to.height})`;
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
