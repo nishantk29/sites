@@ -1,0 +1,235 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "g000599",
+  "name": "Daniel S. Goldman",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "taxes",
+      "label": "Taxes",
+      "keywords": [
+        "tax",
+        "taxes",
+        "SALT",
+        "tax credit",
+        "IRS",
+        "deduction"
+      ]
+    },
+    {
+      "id": "justice",
+      "label": "Justice",
+      "keywords": [
+        "criminal justice",
+        "prison",
+        "sentencing",
+        "courts",
+        "bail"
+      ]
+    },
+    {
+      "id": "democracy",
+      "label": "Government and ethics",
+      "keywords": [
+        "ethics",
+        "stock trading",
+        "campaign finance",
+        "term limits",
+        "Citizens United",
+        "government spending",
+        "debt"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "ban-congressional-stock-trading",
+      "section": "platform",
+      "title": "Ban stock trading by members of Congress and administration officials",
+      "summary": "The campaign page says: “Ban stock trading by members of Congress and administration officials to prevent conflicts of interest and restore public trust.” Goldman says he will lead the push to ban stock trading by members of Congress and administration officials.",
+      "topics": [
+        "democracy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2026-11-06",
+        "lastUpdated": "2026-11-06"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261106090006/https://www.dangoldmanforny.com/protecting-our-democracy",
+          "title": "Protecting Our Democracy | Dan Goldman for Congress (campaign site, archived November 6, 2026)",
+          "publisher": "Dan Goldman for New York, via Internet Archive",
+          "date": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "id": "forbid-political-prosecutions",
+      "section": "platform",
+      "title": "Explicitly forbid political prosecutions by the DOJ",
+      "summary": "The campaign page says: “End the politicization of the law by explicitly forbidding political prosecutions by the DOJ, like that of New York Attorney General Tish James.” Goldman pledges to bar the Justice Department from bringing politically motivated prosecutions; the page cites his Prohibiting Political Prosecutions Act.",
+      "topics": [
+        "justice",
+        "democracy"
+      ],
+      "status": "in_progress",
+      "dates": {
+        "promised": "2026-11-06",
+        "lastUpdated": "2026-11-06"
+      },
+      "rationale": "H.R.7575, sponsored by the member, would do this; Congress.gov shows it is still at the Introduced stage (latest action 2026-02-13).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261106090006/https://www.dangoldmanforny.com/protecting-our-democracy",
+          "title": "Protecting Our Democracy | Dan Goldman for Congress (campaign site, archived November 6, 2026)",
+          "publisher": "Dan Goldman for New York, via Internet Archive",
+          "date": "2026-11-06"
+        },
+        {
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/7575",
+          "title": "H.R.7575 - Prohibiting Political Prosecutions Act of 2026",
+          "publisher": "Congress.gov",
+          "date": "2026-02-13"
+        }
+      ],
+      "criteria": {
+        "metric": "bill-became-law",
+        "source": "congress-gov-bill",
+        "kind": "exists",
+        "params": {
+          "congress": 119,
+          "type": "hr",
+          "number": 7575
+        },
+        "evidenceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7575",
+        "cadence": "weekly"
+      }
+    },
+    {
+      "id": "close-bribery-loopholes",
+      "section": "platform",
+      "title": "Close loopholes that effectively legalize bribes for public officials",
+      "summary": "The campaign page says: “Fight corruption in our government by closing dangerous loopholes that effectively legalize bribes for public officials.” Goldman promises to close loopholes that let officials take payments for official acts; the page cites his No Gratuities for Governing Act.",
+      "topics": [
+        "democracy"
+      ],
+      "status": "in_progress",
+      "dates": {
+        "promised": "2026-11-06",
+        "lastUpdated": "2026-11-06"
+      },
+      "rationale": "H.R.4175, sponsored by the member, would do this; Congress.gov shows it is still at the Introduced stage (latest action 2025-06-26).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261106090006/https://www.dangoldmanforny.com/protecting-our-democracy",
+          "title": "Protecting Our Democracy | Dan Goldman for Congress (campaign site, archived November 6, 2026)",
+          "publisher": "Dan Goldman for New York, via Internet Archive",
+          "date": "2026-11-06"
+        },
+        {
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/4175",
+          "title": "H.R.4175 - No Gratuities for Governing Act of 2025",
+          "publisher": "Congress.gov",
+          "date": "2025-06-26"
+        }
+      ],
+      "criteria": {
+        "metric": "bill-became-law",
+        "source": "congress-gov-bill",
+        "kind": "exists",
+        "params": {
+          "congress": 119,
+          "type": "hr",
+          "number": 4175
+        },
+        "evidenceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4175",
+        "cadence": "weekly"
+      }
+    },
+    {
+      "id": "pass-robinhood-act",
+      "section": "platform",
+      "title": "Pass the ROBINHOOD Act to close tax loopholes used by the ultra-wealthy",
+      "summary": "The campaign page says: “Pass his ROBINHOOD Act to close tax loopholes exploited by the ultra-wealthy to avoid paying their taxes.” Goldman pledges to pass his ROBINHOOD Act, which the page says would tax loans the ultra-wealthy take against their assets at the capital gains rate.",
+      "topics": [
+        "taxes"
+      ],
+      "status": "in_progress",
+      "dates": {
+        "promised": "2026-11-06",
+        "lastUpdated": "2026-11-06"
+      },
+      "rationale": "H.R.6438, sponsored by the member, would do this; Congress.gov shows it is still at the Introduced stage (latest action 2025-12-04).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261106090006/https://www.dangoldmanforny.com/an-affordable-city-for-all",
+          "title": "An Affordable City for All | Dan Goldman for Congress (campaign site, archived November 6, 2026)",
+          "publisher": "Dan Goldman for New York, via Internet Archive",
+          "date": "2026-11-06"
+        },
+        {
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/6438",
+          "title": "H.R.6438 - ROBINHOOD Act",
+          "publisher": "Congress.gov",
+          "date": "2025-12-04"
+        }
+      ],
+      "criteria": {
+        "metric": "bill-became-law",
+        "source": "congress-gov-bill",
+        "kind": "exists",
+        "params": {
+          "congress": 119,
+          "type": "hr",
+          "number": 6438
+        },
+        "evidenceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6438",
+        "cadence": "weekly"
+      }
+    },
+    {
+      "id": "medicare-for-all",
+      "section": "platform",
+      "title": "Guarantee universal coverage by passing Medicare for All",
+      "summary": "The campaign page says: “Guarantee universal coverage by passing Medicare for All.” Goldman says he will push to pass Medicare for All to guarantee universal health coverage.",
+      "topics": [
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2026-11-06",
+        "lastUpdated": "2026-11-06"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261106090006/https://www.dangoldmanforny.com/an-affordable-city-for-all",
+          "title": "An Affordable City for All | Dan Goldman for Congress (campaign site, archived November 6, 2026)",
+          "publisher": "Dan Goldman for New York, via Internet Archive",
+          "date": "2026-11-06"
+        }
+      ]
+    }
+  ]
+}

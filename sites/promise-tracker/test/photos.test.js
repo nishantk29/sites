@@ -78,6 +78,14 @@ describe('runPhotoSearch', () => {
     const again = await runPhotoSearch({ kv, politicians: [noPhoto], fetch: commonsFetch() });
     expect(again.checked).toBe(0);
   });
+
+  it('skips members of Congress, who already have their official roster photo', async () => {
+    const kv = new FakeKV();
+    const member = { ...mayor, id: 's000148', name: 'Charles E. Schumer', photo: undefined };
+    const log = await runPhotoSearch({ kv, politicians: [member], fetch: commonsFetch() });
+    expect(log.checked).toBe(0);
+    expect(kv.store.has(photoCandidateKey('s000148'))).toBe(false);
+  });
 });
 
 describe('acceptPhoto and serving', () => {

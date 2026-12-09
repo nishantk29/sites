@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
-import { rosterToPerson } from '../src/member-page.js';
+import { mergePeople, rosterToPerson } from '../src/member-page.js';
+import { withOverlays } from '../src/overlays.js';
+import { FakeKV } from './helpers.js';
 import { NOT_SOURCED } from '../src/render.js';
 
 const people = [
@@ -65,5 +67,22 @@ describe('roster member pages', () => {
     expect(html).toContain('Christopher Marte');
     expect(html).toContain(NOT_SOURCED);
     expect(html).not.toContain('Votes in the 119th Congress');
+  });
+
+  it('a promise file with a lowercase bioguide id joins the roster member and keeps the roster id', async () => {
+    const roster = { id: 'X000001', name: 'Test Member', office: 'U.S. Representative', chamber: 'house', state: 'NY', district: '30', channels: [], sources: [], termStart: '2025-01-03', termStartSource: 'https://www.house.gov' };
+    const file = { id: 'x000001', name: 'Test Member', office: 'U.S. Representative', jurisdiction: 'NY', termStart: '2025-01-03', items: [{ id: 'fix-roads', title: 'Fix roads', status: 'in_progress', sources: [] }], topics: [] };
+    const merged = mergePeople([file], [roster]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].id).toBe('X000001');
+    expect(merged[0].chamber).toBe('house');
+    expect(merged[0].promisesSourced).toBe(true);
+    expect(merged[0].items.map((i) => i.id)).toEqual(['fix-roads']);
+
+    // An approval is stored under the file id; the roster page still shows it.
+    const kv = new FakeKV();
+    kv.store.set('overlay:x000001', JSON.stringify([{ politicianId: 'x000001', itemId: 'fix-roads', status: 'kept', stage: 'in_effect', date: '2026-02-01', rationale: 'Signed into law.', source: { url: 'https://www.congress.gov/bill/119th-congress/house-bill/1', title: 'H.R.1', publisher: 'Congress.gov' } }]));
+    const [shown] = await withOverlays(merged, { QUEUE: kv }, ['x000001']);
+    expect(shown.items[0].status).toBe('kept');
   });
 });

@@ -145,11 +145,13 @@ async function loadState(kv, ids) {
   let state = { off: false, overlays: {}, photos: {} };
   try {
     state.off = (await kv.get(OVERLAY_FLAG)) === '1';
-    for (const id of ids) {
-      const list = await kv.get(overlayKey(id), 'json');
+    // Two reads per politician; run them together so many files do not add up.
+    const reads = await Promise.all(ids.map((id) => Promise.all([kv.get(overlayKey(id), 'json'), kv.get(photoMetaKey(id), 'json')])));
+    ids.forEach((id, n) => {
+      const [list, photo] = reads[n];
       state.overlays[id] = Array.isArray(list) ? list : [];
-      state.photos[id] = (await kv.get(photoMetaKey(id), 'json')) || null;
-    }
+      state.photos[id] = photo || null;
+    });
   } catch {
     // A failed read shows the bundled data, never a half-applied overlay.
     state = { off: true, overlays: {}, photos: {} };
@@ -172,9 +174,14 @@ export async function withOverlays(people, env, ids = []) {
   if (!kv || !ids.length) return people;
   const state = await loadState(kv, ids);
   if (state.off) return people;
+  // Overlays are keyed by the promise file's id, which is lowercase; a roster
+  // person for a member of Congress carries the uppercase bioguide id.
+  const keyOf = new Map(ids.map((id) => [id.toLowerCase(), id]));
   return people.map((p) => {
-    let q = state.overlays[p.id]?.length ? applyOverlays(p, state.overlays[p.id]) : p;
-    if (state.photos[p.id]) q = { ...q, photo: state.photos[p.id] };
+    const key = keyOf.get(String(p.id).toLowerCase());
+    if (!key) return p;
+    let q = state.overlays[key]?.length ? applyOverlays(p, state.overlays[key]) : p;
+    if (state.photos[key]) q = { ...q, photo: state.photos[key] };
     return q;
   });
 }

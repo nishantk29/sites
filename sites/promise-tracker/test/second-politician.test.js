@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildRegistry } from '../scripts/build-registry.mjs';
-import { DATA_DIR, validatePolitician } from '../scripts/validate.mjs';
+import { DATA_DIR, loadPoliticianFiles, validatePolitician } from '../scripts/validate.mjs';
 import { createApp } from '../src/app.js';
 import { NOT_GATHERED, NOT_SOURCED } from '../src/render.js';
 import { ROOT } from './helpers.js';
@@ -13,7 +13,10 @@ describe('second politician by data only', () => {
   it('renders /dummy-official/ and lists both on the index', async () => {
     const outFile = join(ROOT, 'test', '.tmp', 'registry-with-dummy.js');
     const { ids } = buildRegistry({ dirs: [DATA_DIR, join(ROOT, 'test', 'fixtures', 'politicians')], outFile });
-    expect(ids).toEqual(['bill-de-blasio', 'eric-adams', 'zohran-mamdani', 'dummy-official']);
+    // Every data file, in file order, then the fixture.
+    const dataIds = loadPoliticianFiles().map(({ data }) => data.id);
+    expect(dataIds).toContain('zohran-mamdani');
+    expect(ids).toEqual([...dataIds, 'dummy-official']);
     const { politicians, seats } = await import(pathToFileURL(outFile).href);
     const app = createApp(politicians, { seats });
 

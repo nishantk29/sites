@@ -1,0 +1,278 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "l000599",
+  "name": "Michael Lawler",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "taxes",
+      "label": "Taxes",
+      "keywords": [
+        "tax",
+        "taxes",
+        "SALT",
+        "tax credit",
+        "IRS",
+        "deduction"
+      ]
+    },
+    {
+      "id": "environment",
+      "label": "Climate and environment",
+      "keywords": [
+        "climate",
+        "clean energy",
+        "emissions",
+        "environment",
+        "Green New Deal",
+        "water"
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Public safety",
+      "keywords": [
+        "police",
+        "crime",
+        "public safety",
+        "law enforcement",
+        "fentanyl",
+        "drugs"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration and the border",
+      "keywords": [
+        "immigration",
+        "border",
+        "asylum",
+        "DACA",
+        "ICE",
+        "immigrants"
+      ]
+    },
+    {
+      "id": "foreign",
+      "label": "Foreign policy",
+      "keywords": [
+        "Israel",
+        "Ukraine",
+        "China",
+        "foreign policy",
+        "war",
+        "NATO"
+      ]
+    },
+    {
+      "id": "rights",
+      "label": "Civil and voting rights",
+      "keywords": [
+        "voting rights",
+        "civil rights",
+        "abortion",
+        "reproductive",
+        "Equality Act",
+        "LGBTQ"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "salt-marriage-penalty",
+      "section": "platform",
+      "title": "Provide SALT cap relief to middle-class families through the SALT Marriage Penalty Elimination Act",
+      "plainTitle": "Ease the SALT deduction cap for married couples",
+      "summary": "The campaign page says: “Introducing both the “Middle Class Tax Relief Act” and “SALT Marriage Penalty Elimination Act” in an ongoing effort to provide tax relief to middle-class Hudson Valley families who have been negatively impacted by the SALT cap”",
+      "topics": [
+        "taxes"
+      ],
+      "status": "in_progress",
+      "dates": {
+        "promised": "2024-10-27",
+        "lastUpdated": "2025-01-07"
+      },
+      "rationale": "H.R.232, the SALT Fairness and Marriage Penalty Elimination Act, sponsored by Lawler; Congress.gov shows it at the Introduced stage.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241027191455/https://www.lawlerforcongress.com/issues/",
+          "title": "Issues (campaign site, archived October 27, 2024)",
+          "publisher": "Lawler for Congress, Inc., via Internet Archive",
+          "date": "2024-10-27"
+        },
+        {
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/232",
+          "title": "H.R.232 - SALT Fairness and Marriage Penalty Elimination Act",
+          "publisher": "Congress.gov",
+          "date": "2025-01-07"
+        }
+      ],
+      "criteria": {
+        "metric": "bill-became-law",
+        "source": "congress-gov-bill",
+        "kind": "exists",
+        "params": {
+          "congress": 119,
+          "type": "hr",
+          "number": 232
+        },
+        "evidenceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/232",
+        "cadence": "weekly"
+      }
+    },
+    {
+      "id": "fentanyl-kills-act",
+      "section": "platform",
+      "title": "Charge fentanyl traffickers with attempted murder through the Fentanyl Kills Act",
+      "plainTitle": "Treat fentanyl trafficking as attempted murder",
+      "summary": "The campaign page says: “Introduced the “Fentanyl Kills Act” which charges fentanyl traffickers with attempted murder” Lawler's platform featured his Fentanyl Kills Act, which would let fentanyl traffickers be charged with attempted murder.",
+      "topics": [
+        "safety",
+        "immigration"
+      ],
+      "status": "in_progress",
+      "dates": {
+        "promised": "2024-10-27",
+        "lastUpdated": "2025-08-22"
+      },
+      "rationale": "H.R.5023, the Fentanyl Kills Act, sponsored by Lawler in the 119th Congress; Congress.gov shows it at the Introduced stage.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241027191455/https://www.lawlerforcongress.com/issues/",
+          "title": "Issues (campaign site, archived October 27, 2024)",
+          "publisher": "Lawler for Congress, Inc., via Internet Archive",
+          "date": "2024-10-27"
+        },
+        {
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/5023",
+          "title": "H.R.5023 - Fentanyl Kills Act",
+          "publisher": "Congress.gov",
+          "date": "2025-08-22"
+        }
+      ],
+      "criteria": {
+        "metric": "bill-became-law",
+        "source": "congress-gov-bill",
+        "kind": "exists",
+        "params": {
+          "congress": 119,
+          "type": "hr",
+          "number": 5023
+        },
+        "evidenceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5023",
+        "cadence": "weekly"
+      }
+    },
+    {
+      "id": "ivf-tax-credit",
+      "section": "platform",
+      "title": "Create a federal tax credit for costly fertility treatments like IVF",
+      "plainTitle": "Tax credit for IVF and fertility treatment",
+      "summary": "The campaign page says: “Additionally, Congressman Lawler stood up to his own party to protect access to IVF treatments for women, and also sponsored his own legislation to create a federal tax credit for women and their partners who are relying on costly fertility treatments to expand their family.” Lawler promised a federal tax credit to help families pay for fertility treatments such as IVF.",
+      "topics": [
+        "health",
+        "taxes",
+        "rights"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-27",
+        "lastUpdated": "2024-10-27"
+      },
+      "rationale": "Left not_started: H.R.1878 (IVF Access and Affordability Act), sponsored by the member in the 119th Congress, may match, but its Congress.gov page could not be fetched (rate limit) to confirm text and status.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241027191455/https://www.lawlerforcongress.com/issues/",
+          "title": "Issues (campaign site, archived October 27, 2024)",
+          "publisher": "Lawler for Congress, Inc., via Internet Archive",
+          "date": "2024-10-27"
+        }
+      ]
+    },
+    {
+      "id": "nj-ny-watershed-fund",
+      "section": "platform",
+      "title": "Establish an annual $20 million fund to keep the Hudson River clean",
+      "plainTitle": "$20 million a year for Hudson River cleanup",
+      "summary": "The campaign page says: “Introducing the NJ-NY Watershed Protection Act, which would establish an annual $20 million fund to ensure the Hudson River stays clean” Lawler's environment plank cited his NJ-NY Watershed Protection Act, which would create a $20 million yearly fund for the Hudson River watershed.",
+      "topics": [
+        "environment"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-27",
+        "lastUpdated": "2024-10-27"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill doing this in the 119th Congress (checked the member's Congress.gov sponsored-bills list).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241027191455/https://www.lawlerforcongress.com/issues/",
+          "title": "Issues (campaign site, archived October 27, 2024)",
+          "publisher": "Lawler for Congress, Inc., via Internet Archive",
+          "date": "2024-10-27"
+        }
+      ]
+    },
+    {
+      "id": "indo-pacific-treaty-organization",
+      "section": "platform",
+      "title": "Study a NATO-like Indo-Pacific alliance to deter China and North Korea",
+      "plainTitle": "Study a NATO-style alliance in Asia",
+      "summary": "The campaign page says: “Promoting the “Indo-Pacific Treaty Organization Act” in the House, which would study the establishment of a NATO-like coalition between the United States, India, South Korea, Japan, Australia, and Taiwan”",
+      "topics": [
+        "foreign"
+      ],
+      "status": "in_progress",
+      "dates": {
+        "promised": "2024-10-27",
+        "lastUpdated": "2025-06-04"
+      },
+      "rationale": "H.R.3721, the Indo-Pacific Treaty Organization Act, sponsored by Lawler, sets up a task force on a collective security agreement; Congress.gov shows it at the Introduced stage.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241027191455/https://www.lawlerforcongress.com/issues/",
+          "title": "Issues (campaign site, archived October 27, 2024)",
+          "publisher": "Lawler for Congress, Inc., via Internet Archive",
+          "date": "2024-10-27"
+        },
+        {
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/3721",
+          "title": "H.R.3721 - Indo-Pacific Treaty Organization Act",
+          "publisher": "Congress.gov",
+          "date": "2025-06-04"
+        }
+      ],
+      "criteria": {
+        "metric": "bill-became-law",
+        "source": "congress-gov-bill",
+        "kind": "exists",
+        "params": {
+          "congress": 119,
+          "type": "hr",
+          "number": 3721
+        },
+        "evidenceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3721",
+        "cadence": "weekly"
+      }
+    }
+  ]
+}

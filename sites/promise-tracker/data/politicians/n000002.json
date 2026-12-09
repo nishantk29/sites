@@ -1,0 +1,230 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "n000002",
+  "name": "Jerrold Nadler",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Public safety",
+      "keywords": [
+        "police",
+        "crime",
+        "public safety",
+        "law enforcement",
+        "fentanyl",
+        "drugs"
+      ]
+    },
+    {
+      "id": "justice",
+      "label": "Justice",
+      "keywords": [
+        "criminal justice",
+        "prison",
+        "sentencing",
+        "courts",
+        "bail"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration and the border",
+      "keywords": [
+        "immigration",
+        "border",
+        "asylum",
+        "DACA",
+        "ICE",
+        "immigrants"
+      ]
+    },
+    {
+      "id": "rights",
+      "label": "Civil and voting rights",
+      "keywords": [
+        "voting rights",
+        "civil rights",
+        "abortion",
+        "reproductive",
+        "Equality Act",
+        "LGBTQ"
+      ]
+    },
+    {
+      "id": "democracy",
+      "label": "Government and ethics",
+      "keywords": [
+        "ethics",
+        "stock trading",
+        "campaign finance",
+        "term limits",
+        "Citizens United",
+        "government spending",
+        "debt"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "legalize-marijuana",
+      "section": "platform",
+      "title": "Legalize marijuana: federally decriminalize it and expunge past convictions through the MORE Act",
+      "plainTitle": "Legalize marijuana nationally",
+      "summary": "The campaign page says: “It’s time to legalize marijuana. We have a rare opportunity to repair injustices as we do it.” The platform calls for legalizing marijuana through the MORE Act, which would federally decriminalize it, expunge prior convictions and tax cannabis sales to reinvest in communities hurt by the War on Drugs.",
+      "topics": [
+        "justice",
+        "safety"
+      ],
+      "status": "in_progress",
+      "dates": {
+        "promised": "2024-09-19",
+        "lastUpdated": "2026-01-13"
+      },
+      "rationale": "Nadler sponsored H.R.5068, the MORE Act, on Aug 29, 2025; Congress.gov shows status Introduced, last referred to a House Agriculture subcommittee on Jan 13, 2026.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20240919183211/https://jerrynadler.com/issues/legalizing-marijuana/",
+          "title": "Legalizing Marijuana (campaign site, archived September 19, 2024)",
+          "publisher": "Jerry Nadler For Congress, via Internet Archive",
+          "date": "2024-09-19"
+        },
+        {
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/5068",
+          "title": "H.R.5068 - MORE Act",
+          "publisher": "Congress.gov",
+          "date": "2025-08-29"
+        }
+      ],
+      "criteria": {
+        "metric": "bill-became-law",
+        "source": "congress-gov-bill",
+        "kind": "exists",
+        "params": {
+          "congress": 119,
+          "type": "hr",
+          "number": 5068
+        },
+        "evidenceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5068",
+        "cadence": "weekly"
+      }
+    },
+    {
+      "id": "expand-supreme-court",
+      "section": "platform",
+      "title": "Expand the size of the Supreme Court to restore its balance",
+      "plainTitle": "Add seats to the Supreme Court",
+      "summary": "The campaign page says: “That’s why he introduced legislation to expand the size of the Court: so that Donald Trump and Mitch McConnell’s radical, deeply unethical court-packing doesn’t slide our country to the extreme right for generations to come.” The platform calls for systemic Supreme Court reform and points to Nadler's legislation to expand the number of justices.",
+      "topics": [
+        "justice",
+        "democracy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-13",
+        "lastUpdated": "2024-10-13"
+      },
+      "rationale": "No official record of progress found: no bill sponsored by Nadler that does this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241013224509/https://jerrynadler.com/issues/restoring-balance-to-the-supreme-court/",
+          "title": "Restoring Balance to the Supreme Court (campaign site, archived October 13, 2024)",
+          "publisher": "Jerry Nadler For Congress, via Internet Archive",
+          "date": "2024-10-13"
+        }
+      ]
+    },
+    {
+      "id": "medicare-for-all",
+      "section": "platform",
+      "title": "Enshrine Medicare for All into law",
+      "plainTitle": "Pass Medicare for All",
+      "summary": "The campaign page says: “That’s why he was an original cosponsor of the Medicare-for-All Act and has fought for years to enshrine it into law.” The platform says government should provide affordable health care to every citizen and backs passing the Medicare for All Act.",
+      "topics": [
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-02",
+        "lastUpdated": "2024-11-02"
+      },
+      "rationale": "No official record of progress found: Nadler is described as a cosponsor, and he sponsored no 119th Congress bill that does this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241102030557/https://jerrynadler.com/issues/stronghealthcare-strong/",
+          "title": "Healthcare (campaign site, archived November 2, 2024)",
+          "publisher": "Jerry Nadler For Congress, via Internet Archive",
+          "date": "2024-11-02"
+        }
+      ]
+    },
+    {
+      "id": "restore-abortion-rights",
+      "section": "platform",
+      "title": "Do everything in his power to restore the abortion rights lost when Roe v. Wade was overturned",
+      "plainTitle": "Restore abortion rights",
+      "summary": "The campaign page says: “He will do everything in his power to restore that right.” After the overturning of Roe v. Wade, the platform pledges Nadler will fight to defend abortion rights and restore women's right to make reproductive decisions.",
+      "topics": [
+        "rights",
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-09-28",
+        "lastUpdated": "2024-09-28"
+      },
+      "rationale": "No official record of progress found: no bill sponsored by Nadler that does this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20240928054610/https://jerrynadler.com/issues/protecting-reproductive-rights/",
+          "title": "Protecting Reproductive Rights (campaign site, archived September 28, 2024)",
+          "publisher": "Jerry Nadler For Congress, via Internet Archive",
+          "date": "2024-09-28"
+        }
+      ]
+    },
+    {
+      "id": "comprehensive-immigration-reform",
+      "section": "platform",
+      "title": "Fight for comprehensive immigration reform",
+      "plainTitle": "Pass comprehensive immigration reform",
+      "summary": "The campaign page says: “Jerry is committed to fighting for comprehensive immigration reform and equally committed to protecting immigrants from Republicans and their hateful, divisive rhetoric.” The platform commits Nadler to comprehensive immigration reform and to protecting immigrants.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-09-19",
+        "lastUpdated": "2024-09-19"
+      },
+      "rationale": "No official record of progress found: no bill sponsored by Nadler that does this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20240919164444/https://jerrynadler.com/issues/immigration/",
+          "title": "Immigration (campaign site, archived September 19, 2024)",
+          "publisher": "Jerry Nadler For Congress, via Internet Archive",
+          "date": "2024-09-19"
+        }
+      ]
+    }
+  ]
+}

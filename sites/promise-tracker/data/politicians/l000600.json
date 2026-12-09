@@ -1,0 +1,189 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "l000600",
+  "name": "Nicholas A. Langworthy",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "seniors",
+      "label": "Social Security and seniors",
+      "keywords": [
+        "Social Security",
+        "seniors",
+        "retirement",
+        "pension"
+      ]
+    },
+    {
+      "id": "energy",
+      "label": "Energy",
+      "keywords": [
+        "energy",
+        "electricity",
+        "utility",
+        "gas prices",
+        "nuclear",
+        "grid"
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Public safety",
+      "keywords": [
+        "police",
+        "crime",
+        "public safety",
+        "law enforcement",
+        "fentanyl",
+        "drugs"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration and the border",
+      "keywords": [
+        "immigration",
+        "border",
+        "asylum",
+        "DACA",
+        "ICE",
+        "immigrants"
+      ]
+    },
+    {
+      "id": "technology",
+      "label": "Technology and privacy",
+      "keywords": [
+        "technology",
+        "privacy",
+        "artificial intelligence",
+        "AI",
+        "social media",
+        "cybersecurity"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "cut-permitting-time-in-half",
+      "section": "platform",
+      "title": "Maximize American-made energy production and cut the permitting process time in half",
+      "summary": "The campaign page says: “Maximize production of reliable, cleaner, American-made energy and cut the permitting process time in half to reduce reliance on foreign countries, prevent rolling blackouts, and lower the cost of gas and utilities.” Langworthy's platform promises to boost domestic energy production and halve permitting times to lower gas and utility costs.",
+      "topics": [
+        "energy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-28",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241128183345/https://nicklangworthy.com/",
+          "title": "Nick Langworthy for Congress platform (campaign home page, archived November 28, 2024)",
+          "publisher": "Langworthy for Congress, via Internet Archive",
+          "date": "2024-11-28"
+        }
+      ]
+    },
+    {
+      "id": "200000-more-police",
+      "section": "platform",
+      "title": "Support 200,000 more police officers through recruiting bonuses",
+      "summary": "The campaign page says: “Support 200,000 more police officers through recruiting bonuses and oppose all efforts to defund the police.” The platform pledges recruiting bonuses to add 200,000 police officers and opposition to defunding police.",
+      "topics": [
+        "safety"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-28",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241128183345/https://nicklangworthy.com/",
+          "title": "Nick Langworthy for Congress platform (campaign home page, archived November 28, 2024)",
+          "publisher": "Langworthy for Congress, via Internet Archive",
+          "date": "2024-11-28"
+        }
+      ]
+    },
+    {
+      "id": "legal-status-to-work",
+      "section": "platform",
+      "title": "End catch-and-release and require legal status to get a job",
+      "summary": "The campaign page says: “End catch-and-release loopholes, require legal status to get a job, and eliminate welfare incentives.” Langworthy pledges to end catch-and-release, require legal status for employment and remove welfare incentives for illegal immigration.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-28",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241128183345/https://nicklangworthy.com/",
+          "title": "Nick Langworthy for Congress platform (campaign home page, archived November 28, 2024)",
+          "publisher": "Langworthy for Congress, via Internet Archive",
+          "date": "2024-11-28"
+        }
+      ]
+    },
+    {
+      "id": "save-social-security-medicare",
+      "section": "platform",
+      "title": "Save and strengthen Social Security and Medicare",
+      "summary": "The campaign page says: “Save and strengthen Social Security and Medicare.” The platform commits to preserving and strengthening Social Security and Medicare.",
+      "topics": [
+        "seniors"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-28",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241128183345/https://nicklangworthy.com/",
+          "title": "Nick Langworthy for Congress platform (campaign home page, archived November 28, 2024)",
+          "publisher": "Langworthy for Congress, via Internet Archive",
+          "date": "2024-11-28"
+        }
+      ]
+    },
+    {
+      "id": "online-privacy-kids-safety",
+      "section": "platform",
+      "title": "Provide greater privacy and data security protections and give parents tools to keep kids safe online",
+      "summary": "The campaign page says: “Provide greater privacy and data security protections, equip parents with more tools to keep their kids safe online, and stop companies from putting politics ahead of people.” Under 'Confront Big Tech,' Langworthy promises stronger privacy and data security protections and more parental tools for children's online safety.",
+      "topics": [
+        "technology"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-28",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241128183345/https://nicklangworthy.com/",
+          "title": "Nick Langworthy for Congress platform (campaign home page, archived November 28, 2024)",
+          "publisher": "Langworthy for Congress, via Internet Archive",
+          "date": "2024-11-28"
+        }
+      ]
+    }
+  ]
+}

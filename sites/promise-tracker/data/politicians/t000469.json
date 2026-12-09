@@ -1,0 +1,176 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "t000469",
+  "name": "Paul Tonko",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "economy",
+      "label": "Jobs and the economy",
+      "keywords": [
+        "jobs",
+        "wages",
+        "small business",
+        "manufacturing",
+        "inflation",
+        "cost of living",
+        "economy"
+      ]
+    },
+    {
+      "id": "labor",
+      "label": "Workers and unions",
+      "keywords": [
+        "union",
+        "workers",
+        "labor",
+        "minimum wage",
+        "collective bargaining",
+        "paid leave"
+      ]
+    },
+    {
+      "id": "rights",
+      "label": "Civil and voting rights",
+      "keywords": [
+        "voting rights",
+        "civil rights",
+        "abortion",
+        "reproductive",
+        "Equality Act",
+        "LGBTQ"
+      ]
+    },
+    {
+      "id": "democracy",
+      "label": "Government and ethics",
+      "keywords": [
+        "ethics",
+        "stock trading",
+        "campaign finance",
+        "term limits",
+        "Citizens United",
+        "government spending",
+        "debt"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "fix-aca",
+      "section": "platform",
+      "title": "Fix the parts of the Affordable Care Act that don't work while keeping the provisions that do",
+      "plainTitle": "Fix the ACA, don't scrap it",
+      "summary": "The campaign page says: “That is why we have to respond to challenges in our healthcare system and fix the parts of the ACA that don’t work while moving forward with the provisions that do.” Tonko's platform commits to repairing the weak parts of the Affordable Care Act rather than repealing it, while keeping the provisions that work.",
+      "topics": [
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-05",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241105201115/https://paultonko.com/issues",
+          "title": "Issues & Priorities (campaign site, archived November 5, 2024)",
+          "publisher": "Paul Tonko for Congress, via Internet Archive",
+          "date": "2024-11-05"
+        }
+      ]
+    },
+    {
+      "id": "union-rights",
+      "section": "platform",
+      "title": "Protect labor rights, including the right to collectively bargain and form a union",
+      "plainTitle": "Defend the right to unionize",
+      "summary": "The campaign page says: “That's why Paul is committed to labor rights including the right to collectively bargain and form a union.” The platform commits Tonko to defending workers' rights to organize and bargain collectively.",
+      "topics": [
+        "labor"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-05",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241105201115/https://paultonko.com/issues",
+          "title": "Issues & Priorities (campaign site, archived November 5, 2024)",
+          "publisher": "Paul Tonko for Congress, via Internet Archive",
+          "date": "2024-11-05"
+        }
+      ]
+    },
+    {
+      "id": "living-wages-skills",
+      "section": "platform",
+      "title": "Pay living wages at all levels and ensure access to skill development programs",
+      "summary": "The campaign page says: “To live up to the American promise, we must invest in our workforce, pay living wages at all levels, and ensure access to skill development programs.” Tonko says the country must invest in its workforce, pay living wages and make job-skills training available.",
+      "topics": [
+        "labor",
+        "economy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-05",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241105201115/https://paultonko.com/issues",
+          "title": "Issues & Priorities (campaign site, archived November 5, 2024)",
+          "publisher": "Paul Tonko for Congress, via Internet Archive",
+          "date": "2024-11-05"
+        }
+      ]
+    },
+    {
+      "id": "expand-voting-access",
+      "section": "platform",
+      "title": "Make sure everyone who wants to cast a legal vote has more opportunity to do so, not less",
+      "plainTitle": "Expand access to voting",
+      "summary": "The campaign page says: “Paul is committed to make sure everyone who wants to cast a legal vote should have more opportunity to do so -- not less.” Tonko commits to expanding, not shrinking, the opportunities for eligible people to cast a legal vote.",
+      "topics": [
+        "rights",
+        "democracy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-05",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241105201115/https://paultonko.com/issues",
+          "title": "Issues & Priorities (campaign site, archived November 5, 2024)",
+          "publisher": "Paul Tonko for Congress, via Internet Archive",
+          "date": "2024-11-05"
+        }
+      ]
+    }
+  ]
+}

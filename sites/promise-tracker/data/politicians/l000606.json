@@ -1,0 +1,220 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "l000606",
+  "name": "George Latimer",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "seniors",
+      "label": "Social Security and seniors",
+      "keywords": [
+        "Social Security",
+        "seniors",
+        "retirement",
+        "pension"
+      ]
+    },
+    {
+      "id": "environment",
+      "label": "Climate and environment",
+      "keywords": [
+        "climate",
+        "clean energy",
+        "emissions",
+        "environment",
+        "Green New Deal",
+        "water"
+      ]
+    },
+    {
+      "id": "energy",
+      "label": "Energy",
+      "keywords": [
+        "energy",
+        "electricity",
+        "utility",
+        "gas prices",
+        "nuclear",
+        "grid"
+      ]
+    },
+    {
+      "id": "guns",
+      "label": "Gun safety",
+      "keywords": [
+        "gun",
+        "guns",
+        "firearm",
+        "background check",
+        "assault weapons"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration and the border",
+      "keywords": [
+        "immigration",
+        "border",
+        "asylum",
+        "DACA",
+        "ICE",
+        "immigrants"
+      ]
+    },
+    {
+      "id": "rights",
+      "label": "Civil and voting rights",
+      "keywords": [
+        "voting rights",
+        "civil rights",
+        "abortion",
+        "reproductive",
+        "Equality Act",
+        "LGBTQ"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "womens-health-protection-act",
+      "section": "platform",
+      "title": "Vote for the Women's Health Protection Act to secure reproductive rights",
+      "plainTitle": "Vote to write abortion rights into federal law",
+      "summary": "The campaign page says: “George is committed to ensuring clinic access and defending healthcare providers who offer reproductive services, and if elected will seek to secure these rights and protections by voting for the Women’s Health Protection Act.” Latimer pledged to vote for the Women's Health Protection Act and to fight any national abortion ban.",
+      "topics": [
+        "rights",
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-04",
+        "lastUpdated": "2024-12-04"
+      },
+      "rationale": "No official record of progress found: no House vote on the Women's Health Protection Act in the 119th Congress was found, and Latimer is not its sponsor.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241204070720/https://latimerforny.com/priorities/",
+          "title": "Priorities for New York Families (campaign site, archived December 4, 2024)",
+          "publisher": "George Latimer for Congress, via Internet Archive",
+          "date": "2024-12-04"
+        }
+      ]
+    },
+    {
+      "id": "assault-weapons-ban-background-checks",
+      "section": "platform",
+      "title": "Advocate for an assault weapons ban and universal background checks",
+      "plainTitle": "Ban assault weapons and require universal background checks",
+      "summary": "The campaign page says: “As a candidate for Congress, Latimer will continue to prioritize keeping our communities safe by advocating for common-sense gun reform including an assault weapons ban and universal background checks.” Latimer promised to push for gun reform including an assault weapons ban and universal background checks, plus support for Extreme Risk Protection Orders.",
+      "topics": [
+        "guns"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-04",
+        "lastUpdated": "2024-12-04"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill doing this in the 119th Congress (checked the member's Congress.gov sponsored-bills list).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241204070720/https://latimerforny.com/priorities/",
+          "title": "Priorities for New York Families (campaign site, archived December 4, 2024)",
+          "publisher": "George Latimer for Congress, via Internet Archive",
+          "date": "2024-12-04"
+        }
+      ]
+    },
+    {
+      "id": "green-new-deal",
+      "section": "platform",
+      "title": "Support passing a Green New Deal",
+      "summary": "The campaign page says: “he will support passing a Green New Deal to enact comprehensive policies that address environmental degradation, promote conservation efforts, and mitigate the impacts of climate change on communities across the nation.” Latimer said that in Congress he would back a Green New Deal and invest in renewable energy to move away from fossil fuels.",
+      "topics": [
+        "environment",
+        "energy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-04",
+        "lastUpdated": "2024-12-04"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill doing this in the 119th Congress (checked the member's Congress.gov sponsored-bills list).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241204070720/https://latimerforny.com/priorities/",
+          "title": "Priorities for New York Families (campaign site, archived December 4, 2024)",
+          "publisher": "George Latimer for Congress, via Internet Archive",
+          "date": "2024-12-04"
+        }
+      ]
+    },
+    {
+      "id": "accelerate-work-permits",
+      "section": "platform",
+      "title": "Accelerate work permits for immigrants and create a fair path to citizenship",
+      "plainTitle": "Speed up immigrant work permits",
+      "summary": "The campaign page says: “George will prioritize accelerating work permits for immigrants to contribute to our economy while creating a fair and accessible path to citizenship.” As part of comprehensive immigration reform, Latimer pledged to speed up work permits for immigrants and create a path to citizenship.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-04",
+        "lastUpdated": "2024-12-04"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill doing this in the 119th Congress (checked the member's Congress.gov sponsored-bills list).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241204070720/https://latimerforny.com/priorities/",
+          "title": "Priorities for New York Families (campaign site, archived December 4, 2024)",
+          "publisher": "George Latimer for Congress, via Internet Archive",
+          "date": "2024-12-04"
+        }
+      ]
+    },
+    {
+      "id": "protect-medicare-social-security",
+      "section": "platform",
+      "title": "Protect Medicare and Social Security from being dismantled or privatized",
+      "plainTitle": "Oppose privatizing Medicare and Social Security",
+      "summary": "The campaign page says: “He will oppose any attempts to privatize or reimagine these essential programs, ensuring they remain solvent and accessible for current and future generations.” Latimer promised to protect Medicare and Social Security from being dismantled, oppose privatizing them, and push to strengthen and expand their benefits.",
+      "topics": [
+        "seniors",
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-04",
+        "lastUpdated": "2024-12-04"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill doing this in the 119th Congress (checked the member's Congress.gov sponsored-bills list).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241204070720/https://latimerforny.com/priorities/",
+          "title": "Priorities for New York Families (campaign site, archived December 4, 2024)",
+          "publisher": "George Latimer for Congress, via Internet Archive",
+          "date": "2024-12-04"
+        }
+      ]
+    }
+  ]
+}

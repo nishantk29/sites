@@ -1,0 +1,262 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "m000317",
+  "name": "Nicole Malliotakis",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "keywords": [
+        "school",
+        "schools",
+        "college",
+        "student loans",
+        "student debt",
+        "Pell",
+        "teachers"
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Public safety",
+      "keywords": [
+        "police",
+        "crime",
+        "public safety",
+        "law enforcement",
+        "fentanyl",
+        "drugs"
+      ]
+    },
+    {
+      "id": "justice",
+      "label": "Justice",
+      "keywords": [
+        "criminal justice",
+        "prison",
+        "sentencing",
+        "courts",
+        "bail"
+      ]
+    },
+    {
+      "id": "veterans",
+      "label": "Veterans and the military",
+      "keywords": [
+        "veterans",
+        "VA",
+        "military",
+        "service members",
+        "defense"
+      ]
+    },
+    {
+      "id": "rights",
+      "label": "Civil and voting rights",
+      "keywords": [
+        "voting rights",
+        "civil rights",
+        "abortion",
+        "reproductive",
+        "Equality Act",
+        "LGBTQ"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "police-officer-every-school",
+      "section": "platform",
+      "title": "Equip every school with a trained police officer and security equipment",
+      "summary": "The campaign page says: “Nicole is also working to equip every school with a trained police officer and security equipment and provide immediate access to crisis mental health care services.” The platform says Malliotakis is working to put a trained police officer and security equipment in every school, along with access to crisis mental health care.",
+      "topics": [
+        "education",
+        "safety"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-05",
+        "lastUpdated": "2024-11-05"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241105112052/https://nicolemalliotakis.com/the-issues/",
+          "title": "Issues | Nicole Malliotakis for Congress (campaign site, archived November 5, 2024)",
+          "publisher": "Nicole Malliotakis for Congress, via Internet Archive",
+          "date": "2024-11-05"
+        }
+      ]
+    },
+    {
+      "id": "prosecutors-need-to-prosecute",
+      "section": "platform",
+      "title": "Expose and hold accountable district attorneys who refuse to prosecute crimes (Prosecutors Need to Prosecute Act)",
+      "summary": "The campaign page says: “She most recently introduced the “Prosecutors Need To Prosecute Act” to expose and hold accountable left wing district attorneys who refuse to prosecute criminal activity.” Malliotakis promotes her Prosecutors Need to Prosecute Act, aimed at exposing prosecutors who decline to prosecute crimes.",
+      "topics": [
+        "justice",
+        "safety"
+      ],
+      "status": "in_progress",
+      "dates": {
+        "promised": "2024-11-05",
+        "lastUpdated": "2025-01-13"
+      },
+      "rationale": "H.R.350, sponsored by the member, would do this; Congress.gov shows it is still at the Introduced stage (latest action 2025-01-13).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241105112052/https://nicolemalliotakis.com/the-issues/",
+          "title": "Issues | Nicole Malliotakis for Congress (campaign site, archived November 5, 2024)",
+          "publisher": "Nicole Malliotakis for Congress, via Internet Archive",
+          "date": "2024-11-05"
+        },
+        {
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/350",
+          "title": "H.R.350 - Prosecutors Need to Prosecute Act",
+          "publisher": "Congress.gov",
+          "date": "2025-01-13"
+        }
+      ],
+      "criteria": {
+        "metric": "bill-became-law",
+        "source": "congress-gov-bill",
+        "kind": "exists",
+        "params": {
+          "congress": 119,
+          "type": "hr",
+          "number": 350
+        },
+        "evidenceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/350",
+        "cadence": "weekly"
+      }
+    },
+    {
+      "id": "defund-injection-sites",
+      "section": "platform",
+      "title": "Withhold federal funding from local governments that operate drug injection sites",
+      "summary": "The campaign page says: “She also sponsored federal legislation to withhold federal funding from local governments that operate drug injection sites” The platform highlights legislation to cut off federal funds to localities that run supervised drug injection sites.",
+      "topics": [
+        "safety",
+        "health"
+      ],
+      "status": "in_progress",
+      "dates": {
+        "promised": "2024-11-05",
+        "lastUpdated": "2025-01-03"
+      },
+      "rationale": "H.R.172, sponsored by the member, would do this; Congress.gov shows it is still at the Introduced stage (latest action 2025-01-03).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241105112052/https://nicolemalliotakis.com/the-issues/",
+          "title": "Issues | Nicole Malliotakis for Congress (campaign site, archived November 5, 2024)",
+          "publisher": "Nicole Malliotakis for Congress, via Internet Archive",
+          "date": "2024-11-05"
+        },
+        {
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/172",
+          "title": "H.R.172 - Defund Heroin Injection Centers Act of 2025",
+          "publisher": "Congress.gov",
+          "date": "2025-01-03"
+        }
+      ],
+      "criteria": {
+        "metric": "bill-became-law",
+        "source": "congress-gov-bill",
+        "kind": "exists",
+        "params": {
+          "congress": 119,
+          "type": "hr",
+          "number": 172
+        },
+        "evidenceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/172",
+        "cadence": "weekly"
+      }
+    },
+    {
+      "id": "university-accountability-act",
+      "section": "platform",
+      "title": "Impose significant fines on colleges that violate students’ civil rights under Title VI (University Accountability Act)",
+      "summary": "The campaign page says: “She wrote the HR 8914, the University Accountability Act, and passed it in the House. This legislation would impose significant fines on colleges and universities that violate students’ civil rights under Title VI of the Civil Rights Act.”",
+      "topics": [
+        "education",
+        "rights"
+      ],
+      "status": "in_progress",
+      "dates": {
+        "promised": "2024-11-05",
+        "lastUpdated": "2025-04-07"
+      },
+      "rationale": "H.R.2686, sponsored by the member, would do this; Congress.gov shows it is still at the Introduced stage (latest action 2025-04-07).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241105112052/https://nicolemalliotakis.com/the-issues/",
+          "title": "Issues | Nicole Malliotakis for Congress (campaign site, archived November 5, 2024)",
+          "publisher": "Nicole Malliotakis for Congress, via Internet Archive",
+          "date": "2024-11-05"
+        },
+        {
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/2686",
+          "title": "H.R.2686 - University Accountability Act",
+          "publisher": "Congress.gov",
+          "date": "2025-04-07"
+        }
+      ],
+      "criteria": {
+        "metric": "bill-became-law",
+        "source": "congress-gov-bill",
+        "kind": "exists",
+        "params": {
+          "congress": 119,
+          "type": "hr",
+          "number": 2686
+        },
+        "evidenceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2686",
+        "cadence": "weekly"
+      }
+    },
+    {
+      "id": "keep-brooklyn-va-hospital-open",
+      "section": "platform",
+      "title": "Stop the proposal to close the Brooklyn Veterans Affairs hospital",
+      "summary": "The campaign page says: “Currently, Nicole is leading the fight against the Biden Administration’s proposal to close the Brooklyn Veterans Affairs’ hospital.” Malliotakis says she is leading the fight to keep the Brooklyn VA hospital from being closed.",
+      "topics": [
+        "veterans",
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-05",
+        "lastUpdated": "2024-11-05"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241105112052/https://nicolemalliotakis.com/the-issues/",
+          "title": "Issues | Nicole Malliotakis for Congress (campaign site, archived November 5, 2024)",
+          "publisher": "Nicole Malliotakis for Congress, via Internet Archive",
+          "date": "2024-11-05"
+        }
+      ]
+    }
+  ]
+}

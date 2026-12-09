@@ -100,10 +100,14 @@ export function rosterToPerson(member, { politician } = {}) {
     sources: member.sources || [],
   };
   if (!politician) return base;
+  const items = Array.isArray(politician.items) ? politician.items : [];
   return {
     ...base,
     ...politician,
-    items: Array.isArray(politician.items) ? politician.items : [],
+    // Keep the roster id: page assets such as votes-by-member files use it.
+    id: base.id,
+    promisesSourced: base.promisesSourced || items.length > 0,
+    items,
     topics: politician.topics || [],
     channels: (politician.channels && politician.channels.length) ? politician.channels : base.channels,
     photo: politician.photo || base.photo,
@@ -148,12 +152,17 @@ export function rosterSeatToHolders(rosterSeat) {
 
 export function mergePeople(politicians, rosterMembers) {
   const byId = new Map();
-  const polById = new Map((politicians || []).map((p) => [p.id, p]));
+  // Promise files use lowercase ids (the schema's slug), while roster ids for
+  // members of Congress are uppercase bioguide ids, so match without case.
+  const polById = new Map((politicians || []).map((p) => [p.id.toLowerCase(), p]));
+  const merged = new Set();
   for (const m of rosterMembers || []) {
-    byId.set(m.id, rosterToPerson(m, { politician: polById.get(m.id) }));
+    const politician = polById.get(String(m.id).toLowerCase());
+    if (politician) merged.add(politician);
+    byId.set(m.id, rosterToPerson(m, { politician }));
   }
   for (const p of politicians || []) {
-    if (!byId.has(p.id)) byId.set(p.id, rosterToPerson({ id: p.id, name: p.name, office: p.office, channels: [], sources: [] }, { politician: p }));
+    if (!merged.has(p) && !byId.has(p.id)) byId.set(p.id, rosterToPerson({ id: p.id, name: p.name, office: p.office, channels: [], sources: [] }, { politician: p }));
   }
   return [...byId.values()];
 }

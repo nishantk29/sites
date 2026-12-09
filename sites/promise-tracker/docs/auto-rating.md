@@ -32,6 +32,10 @@ An item opts in with a `criteria` block. The schema (`schema/politician.schema.j
 
 Eight Mamdani executive order items have criteria today. Each one cites an nyc.gov page that is in `data/sources-log.json` with HTTP 200 (fetched 2026-11-22). All eight are already Done, so a live run should change nothing on the public pages.
 
+Sixteen New York members of Congress items have `congress-gov-bill` criteria (metric `bill-became-law`). Each is a campaign promise that names a bill, or describes one exactly, which the member sponsored in the 119th Congress; the item is Working on it and its evidence link is that bill's Congress.gov page. When Congress.gov lists the bill as a law, the check publishes Done. A bill that dies is never marked Broken on its own. Every other campaign promise for these members stays manual.
+
+Each criteria entry costs one call to its source on every daily run, so `test/autorate.test.js` gives each source a budget: 25 for Congress.gov and 10 for any other source. Set the `CONGRESS_GOV_API_KEY` secret (`npx wrangler secret put CONGRESS_GOV_API_KEY`; a free key from api.data.gov): the shared `DEMO_KEY` allows about 30 calls an hour and 50 a day per address, and a Worker shares its address with others, so without a key many of these checks may come back unrated.
+
 ## Sources
 
 | source | kind | what it reads | key | state |
@@ -40,7 +44,7 @@ Eight Mamdani executive order items have criteria today. Each one cites an nyc.g
 | `nyc-open-data` | threshold | a Socrata SODA query on data.cityofnewyork.us, plus the dataset's `rowsUpdatedAt` | optional `SOCRATA_APP_TOKEN` | on, no item uses it yet |
 | `ny-open-data` | threshold | the same, on data.ny.gov | optional `SOCRATA_APP_TOKEN` | on, no item uses it yet |
 | `checkbook-nyc` | threshold | a Checkbook NYC XML API query, summed | none | on, no item uses it yet |
-| `congress-gov-bill` | exists | a Congress.gov v3 bill; law only when it lists laws | `CONGRESS_GOV_API_KEY` (falls back to `DEMO_KEY`) | on, no item uses it yet |
+| `congress-gov-bill` | exists | a Congress.gov v3 bill; law only when it lists laws | `CONGRESS_GOV_API_KEY` (falls back to `DEMO_KEY`) | on, 16 items |
 | `legistar-matter` | exists | NYC Council matters | `LEGISTAR_TOKEN` | off |
 | `gdelt` | threshold | news volume | none | off: throttled, and coverage is not delivery |
 | `google-factcheck` | exists | fact checks | API key | off: rates claims, not delivery |
@@ -48,7 +52,7 @@ Eight Mamdani executive order items have criteria today. Each one cites an nyc.g
 
 A source that is off makes no network call and leaves the item unrated. Every call has a 15 second timeout and retries a 503, a 429 or a network error twice with backoff. Calls in one run share a cache. The `User-Agent` names the site and links the methodology page.
 
-Rate limits and terms: anonymous Socrata calls are throttled and sometimes answer 503, which the retry covers. An app token raises the limit; set it with `npx wrangler secret put SOCRATA_APP_TOKEN`. `DEMO_KEY` on Congress.gov allows a few calls an hour, which is enough for a handful of bills a day. Checkbook NYC has no published limit. The check makes one or two requests per item per day.
+Rate limits and terms: anonymous Socrata calls are throttled and sometimes answer 503, which the retry covers. An app token raises the limit; set it with `npx wrangler secret put SOCRATA_APP_TOKEN`. `DEMO_KEY` on Congress.gov allows a few calls an hour, which is not enough for every bill item; set `CONGRESS_GOV_API_KEY`. Checkbook NYC has no published limit. The check makes one or two requests per item per day.
 
 ## How a status is suggested
 

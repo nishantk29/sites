@@ -217,10 +217,16 @@ describe('auto-rating: criteria in the data', () => {
   });
 
   it('each criteria entry passes the scorer checks and cites one of the item\'s own official sources', () => {
+    // Every entry costs one call to its source on every daily run, so each source
+    // has its own budget. Congress.gov's shared DEMO_KEY allows about 30 calls an
+    // hour and 50 a day; 25 leaves room for retries until CONGRESS_GOV_API_KEY is set.
+    const BUDGET = { 'congress-gov-bill': 25 };
+    const perSource = {};
     let count = 0;
     for (const p of files) {
       for (const item of p.items.filter((i) => i.criteria)) {
         count++;
+        perSource[item.criteria.source] = (perSource[item.criteria.source] || 0) + 1;
         expect(criteriaErrors(item.criteria), item.id).toEqual([]);
         const url = fillTemplate(item.criteria.evidenceUrl, item.criteria.params);
         expect(EVIDENCE_HOSTS).toContain(new URL(url).hostname);
@@ -228,7 +234,7 @@ describe('auto-rating: criteria in the data', () => {
       }
     }
     expect(count).toBeGreaterThan(0);
-    expect(count).toBeLessThanOrEqual(10);
+    for (const [source, n] of Object.entries(perSource)) expect(n, source).toBeLessThanOrEqual(BUDGET[source] ?? 10);
   });
 });
 

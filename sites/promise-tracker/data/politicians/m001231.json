@@ -1,0 +1,217 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "m001231",
+  "name": "John W. Mannion",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "seniors",
+      "label": "Social Security and seniors",
+      "keywords": [
+        "Social Security",
+        "seniors",
+        "retirement",
+        "pension"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "keywords": [
+        "school",
+        "schools",
+        "college",
+        "student loans",
+        "student debt",
+        "Pell",
+        "teachers"
+      ]
+    },
+    {
+      "id": "childcare",
+      "label": "Children and families",
+      "keywords": [
+        "child care",
+        "childcare",
+        "child tax credit",
+        "families",
+        "paid family leave"
+      ]
+    },
+    {
+      "id": "environment",
+      "label": "Climate and environment",
+      "keywords": [
+        "climate",
+        "clean energy",
+        "emissions",
+        "environment",
+        "Green New Deal",
+        "water"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration and the border",
+      "keywords": [
+        "immigration",
+        "border",
+        "asylum",
+        "DACA",
+        "ICE",
+        "immigrants"
+      ]
+    },
+    {
+      "id": "rights",
+      "label": "Civil and voting rights",
+      "keywords": [
+        "voting rights",
+        "civil rights",
+        "abortion",
+        "reproductive",
+        "Equality Act",
+        "LGBTQ"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "medicare-hearing-dental-vision",
+      "section": "platform",
+      "title": "Expand Medicare to cover hearing, dental, and vision services",
+      "summary": "The campaign page says: “Expanding Medicare to cover hearing, dental, and vision services.” Mannion lists adding hearing, dental and vision coverage to Medicare among his Social Security and Medicare priorities.",
+      "topics": [
+        "seniors",
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-09",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241009002102/https://www.mannionforny.com/on-the-issues/social-security/",
+          "title": "Social Security (campaign site, archived October 9, 2024)",
+          "publisher": "Mannion for New York, via Internet Archive",
+          "date": "2024-10-09"
+        }
+      ]
+    },
+    {
+      "id": "replace-lead-pipes",
+      "section": "platform",
+      "title": "Provide additional funding to replace lead pipes in water systems",
+      "summary": "The campaign page says: “Providing additional funding to replace lead pipes in our water systems and ensuring clean air while we live, work, and play.” Mannion's environment platform promises more federal money to replace lead water pipes and to keep air clean.",
+      "topics": [
+        "environment"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-08",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241008013539/https://www.mannionforny.com/on-the-issues/the-environment/",
+          "title": "The Environment (campaign site, archived October 8, 2024)",
+          "publisher": "Mannion for New York, via Internet Archive",
+          "date": "2024-10-08"
+        }
+      ]
+    },
+    {
+      "id": "universal-pre-k",
+      "section": "platform",
+      "title": "Expand universal pre-kindergarten",
+      "summary": "The campaign page says: “Fighting to expand universal pre-kindergarten to give every child a strong start and ensure they are ready to learn from day one.” Mannion lists expanding universal pre-K so every child starts school ready to learn among his education priorities.",
+      "topics": [
+        "education",
+        "childcare"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-08",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241008030058/https://www.mannionforny.com/on-the-issues/education/",
+          "title": "Education (campaign site, archived October 8, 2024)",
+          "publisher": "Mannion for New York, via Internet Archive",
+          "date": "2024-10-08"
+        }
+      ]
+    },
+    {
+      "id": "cbp-personnel-immigration-judges",
+      "section": "platform",
+      "title": "Add Customs and Border Protection personnel and increase funding for immigration judges",
+      "summary": "The campaign page says: “Adding more Customs and Border Protection personnel and increasing funding for immigration judges.” Mannion's immigration priorities include more Customs and Border Protection personnel and more funding for immigration judges.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-08",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241008003439/https://www.mannionforny.com/on-the-issues/immigration/",
+          "title": "Immigration (campaign site, archived October 8, 2024)",
+          "publisher": "Mannion for New York, via Internet Archive",
+          "date": "2024-10-08"
+        }
+      ]
+    },
+    {
+      "id": "womens-health-protection-act",
+      "section": "platform",
+      "title": "Support the Women's Health Protection Act to protect access to abortion nationwide",
+      "summary": "The campaign page says: “Supporting the Women’s Health Protection Act to protect the right to access abortion care nationwide.” Mannion commits to backing the Women's Health Protection Act, which would establish a nationwide right to abortion care.",
+      "topics": [
+        "rights",
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-07",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241007235910/https://www.mannionforny.com/on-the-issues/reproductive-rights-freedoms/",
+          "title": "Reproductive Rights & Freedoms (campaign site, archived October 7, 2024)",
+          "publisher": "Mannion for New York, via Internet Archive",
+          "date": "2024-10-07"
+        }
+      ]
+    }
+  ]
+}

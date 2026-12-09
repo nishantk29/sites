@@ -9,6 +9,9 @@ import { historyIsThin, monthlyProgress, progressOverTime, scoreBar, statusBar, 
 
 export const SITE_NAME = 'Policy Receipts';
 export const SITE_ORIGIN = 'https://receipts.hatethespurs.com';
+// Share cards are built from promise files (public/og/<file id>.png) and file
+// ids are lowercase; a member of Congress's page carries the uppercase bioguide id.
+const ogName = (p) => String(p.id).toLowerCase();
 export const NOT_GATHERED = 'We haven’t gathered and checked this person’s promises yet.';
 export const NOT_SOURCED = 'We haven’t sourced this person’s promises yet.';
 
@@ -562,7 +565,7 @@ export function renderTracker(p, f, { seats = [], politicians = [p], votes = [],
     body,
     updated: lastUpdated(p),
     canonical: `${SITE_ORIGIN}/${p.id}/`,
-    og: { title: `${p.name}: what was promised, what got done`, description: desc, url: `${SITE_ORIGIN}/${p.id}/`, ...(hasItems ? { image: `${SITE_ORIGIN}/og/${p.id}.png`, alt: `${p.name}, ${p.office}. Promise score ${scoreText(score)}.` } : { alt: `${p.name}, ${p.office}. ${NOT_SOURCED}` }) },
+    og: { title: `${p.name}: what was promised, what got done`, description: desc, url: `${SITE_ORIGIN}/${p.id}/`, ...(hasItems ? { image: `${SITE_ORIGIN}/og/${ogName(p)}.png`, alt: `${p.name}, ${p.office}. Promise score ${scoreText(score)}.` } : { alt: `${p.name}, ${p.office}. ${NOT_SOURCED}` }) },
   });
 }
 
@@ -618,7 +621,7 @@ export function renderItemPage(p, item, { today: on = today() } = {}) {
     body,
     updated: item.dates.lastUpdated,
     canonical: `${SITE_ORIGIN}/${p.id}/${item.id}/`,
-    og: { title: `${headline(item)}: ${p.name}`, description: item.summary, url: `${SITE_ORIGIN}/${p.id}/${item.id}/`, image: `${SITE_ORIGIN}/og/${p.id}.png`, alt: `${p.name}, ${p.office}.` },
+    og: { title: `${headline(item)}: ${p.name}`, description: item.summary, url: `${SITE_ORIGIN}/${p.id}/${item.id}/`, image: `${SITE_ORIGIN}/og/${ogName(p)}.png`, alt: `${p.name}, ${p.office}.` },
   });
 }
 

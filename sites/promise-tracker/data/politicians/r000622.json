@@ -1,0 +1,222 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "r000622",
+  "name": "Josh Riley",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "economy",
+      "label": "Jobs and the economy",
+      "keywords": [
+        "jobs",
+        "wages",
+        "small business",
+        "manufacturing",
+        "inflation",
+        "cost of living",
+        "economy"
+      ]
+    },
+    {
+      "id": "taxes",
+      "label": "Taxes",
+      "keywords": [
+        "tax",
+        "taxes",
+        "SALT",
+        "tax credit",
+        "IRS",
+        "deduction"
+      ]
+    },
+    {
+      "id": "seniors",
+      "label": "Social Security and seniors",
+      "keywords": [
+        "Social Security",
+        "seniors",
+        "retirement",
+        "pension"
+      ]
+    },
+    {
+      "id": "foreign",
+      "label": "Foreign policy",
+      "keywords": [
+        "Israel",
+        "Ukraine",
+        "China",
+        "foreign policy",
+        "war",
+        "NATO"
+      ]
+    },
+    {
+      "id": "rights",
+      "label": "Civil and voting rights",
+      "keywords": [
+        "voting rights",
+        "civil rights",
+        "abortion",
+        "reproductive",
+        "Equality Act",
+        "LGBTQ"
+      ]
+    },
+    {
+      "id": "agriculture",
+      "label": "Farms and rural communities",
+      "keywords": [
+        "farm",
+        "farmers",
+        "agriculture",
+        "dairy",
+        "rural"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "sponsor-womens-health-protection-act",
+      "section": "platform",
+      "title": "Sponsor the Women's Health Protection Act on day one to restore Roe v. Wade into federal law",
+      "plainTitle": "Sponsor a bill writing Roe into federal law",
+      "summary": "The campaign page says: “Will sponsor the Women’s Health Protection Act on day one to restore Roe v. Wade into federal law;” Riley promised to sponsor the Women's Health Protection Act as soon as he took office, to put Roe v. Wade's protections into federal law.",
+      "topics": [
+        "rights",
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2025-01-11",
+        "lastUpdated": "2025-01-11"
+      },
+      "rationale": "No official record of progress found: no Women's Health Protection Act appears among the bills Riley sponsored in the 119th Congress on Congress.gov.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250111193611/https://joshrileyforcongress.com/policy-positions/",
+          "title": "Issues (campaign site, archived January 11, 2025)",
+          "publisher": "Josh Riley for Congress, via Internet Archive",
+          "date": "2025-01-11"
+        }
+      ]
+    },
+    {
+      "id": "crack-down-price-gouging",
+      "section": "platform",
+      "title": "Crack down on price gouging so corporations can't profit on artificially increased prices",
+      "plainTitle": "Crack down on corporate price gouging",
+      "summary": "The campaign page says: “Crack down on price gouging so corporations can’t profit on artificially increased prices;” Under lowering costs, Riley pledged to support policies cracking down on corporate price gouging.",
+      "topics": [
+        "economy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2025-01-11",
+        "lastUpdated": "2025-01-11"
+      },
+      "rationale": "Left not_started: H.R.4720 (Cracking Down on Price Gouging Act), sponsored by the member in the 119th Congress, may match, but its Congress.gov page could not be fetched (rate limit) to confirm text and status.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250111193611/https://joshrileyforcongress.com/policy-positions/",
+          "title": "Issues (campaign site, archived January 11, 2025)",
+          "publisher": "Josh Riley for Congress, via Internet Archive",
+          "date": "2025-01-11"
+        }
+      ]
+    },
+    {
+      "id": "wealth-surtax",
+      "section": "platform",
+      "title": "Create a wealth surtax on incomes over $5 million and trusts or estates over $25 million",
+      "plainTitle": "Surtax on the very wealthy",
+      "summary": "The campaign page says: “Create a wealth surtax on incomes over $5 million and trusts/estates valued at more than $25 million; and” Riley backed a surtax on incomes above $5 million and on trusts and estates worth more than $25 million.",
+      "topics": [
+        "taxes"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2025-01-11",
+        "lastUpdated": "2025-01-11"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill doing this in the 119th Congress (checked the member's Congress.gov sponsored-bills list).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250111193611/https://joshrileyforcongress.com/policy-positions/",
+          "title": "Issues (campaign site, archived January 11, 2025)",
+          "publisher": "Josh Riley for Congress, via Internet Archive",
+          "date": "2025-01-11"
+        }
+      ]
+    },
+    {
+      "id": "ban-adversary-farmland-purchases",
+      "section": "platform",
+      "title": "Stop foreign adversaries like China from buying up American farmland",
+      "plainTitle": "Block China from buying US farmland",
+      "summary": "The campaign page says: “Stop foreign adversaries like China from buying up American farmland–because food security is national security and our heartland should not for sale to those who wish us harm;” Riley pledged to back policies that block foreign adversaries such as China from buying American farmland.",
+      "topics": [
+        "agriculture",
+        "foreign"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2025-01-11",
+        "lastUpdated": "2025-01-11"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill doing this in the 119th Congress (checked the member's Congress.gov sponsored-bills list).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250111193611/https://joshrileyforcongress.com/policy-positions/",
+          "title": "Issues (campaign site, archived January 11, 2025)",
+          "publisher": "Josh Riley for Congress, via Internet Archive",
+          "date": "2025-01-11"
+        }
+      ]
+    },
+    {
+      "id": "medicare-hearing-dental-vision",
+      "section": "platform",
+      "title": "Expand Medicare to cover hearing, dental and vision services",
+      "plainTitle": "Medicare coverage for hearing, dental and vision",
+      "summary": "The campaign page says: “Strengthen Medicare to cover hearing, dental, and vision services;” Riley promised to push for Medicare coverage of hearing, dental and vision care.",
+      "topics": [
+        "health",
+        "seniors"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2025-01-11",
+        "lastUpdated": "2025-01-11"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill doing this in the 119th Congress (checked the member's Congress.gov sponsored-bills list).",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250111193611/https://joshrileyforcongress.com/policy-positions/",
+          "title": "Issues (campaign site, archived January 11, 2025)",
+          "publisher": "Josh Riley for Congress, via Internet Archive",
+          "date": "2025-01-11"
+        }
+      ]
+    }
+  ]
+}

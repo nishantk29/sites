@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "t000478",
+  "name": "Claudia Tenney",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "seniors",
+      "label": "Social Security and seniors",
+      "keywords": [
+        "Social Security",
+        "seniors",
+        "retirement",
+        "pension"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration and the border",
+      "keywords": [
+        "immigration",
+        "border",
+        "asylum",
+        "DACA",
+        "ICE",
+        "immigrants"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "secure-border-immediately",
+      "section": "platform",
+      "title": "Secure the nation's border immediately",
+      "summary": "The campaign page says: “We must ensure the security of our nation’s border immediately.” Tenney's issues page says the country must secure its border right away and stop the flow of illegal immigration.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-14",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241214121950/https://claudiaforcongress.com/issues/",
+          "title": "Issues (campaign site, archived December 14, 2024)",
+          "publisher": "Claudia Tenney for Congress, via Internet Archive",
+          "date": "2024-12-14"
+        }
+      ]
+    },
+    {
+      "id": "protect-social-security-medicare",
+      "section": "platform",
+      "title": "Protect Social Security and Medicare",
+      "summary": "The campaign page says: “For Claudia, protecting Social Security and Medicare is personal.” Tenney's issues page lists protecting Social Security and Medicare as a personal priority.",
+      "topics": [
+        "seniors"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-14",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241214121950/https://claudiaforcongress.com/issues/",
+          "title": "Issues (campaign site, archived December 14, 2024)",
+          "publisher": "Claudia Tenney for Congress, via Internet Archive",
+          "date": "2024-12-14"
+        }
+      ]
+    }
+  ]
+}

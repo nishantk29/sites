@@ -105,6 +105,17 @@ export function loadSeatFiles(dir = SEATS_DIR) {
 }
 
 /** Every https URL cited anywhere in a politician file. */
+/**
+ * True when a sources-log entry proves the page was fetched: a direct fetch
+ * that returned HTTP 200, or a Parallel extract, which reports no HTTP code
+ * and is recorded with http_status null plus its extract id.
+ */
+export function fetchedOk(entry) {
+  if (!entry) return false;
+  if (entry.http_status === 200) return true;
+  return entry.http_status === null && entry.fetched_via === 'parallel-extract' && /^extract_[a-z0-9]+$/.test(entry.extract_id || '');
+}
+
 export function citedUrls(data) {
   const urls = new Set([data.termStartSource]);
   for (const item of data.items) for (const s of item.sources) urls.add(s.url);

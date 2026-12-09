@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { citedUrls, loadPoliticianFiles, validatePolitician } from '../scripts/validate.mjs';
+import { citedUrls, fetchedOk, loadPoliticianFiles, validatePolitician } from '../scripts/validate.mjs';
 import { ROOT } from './helpers.js';
 
 const files = loadPoliticianFiles();
@@ -52,11 +52,20 @@ describe('politician data files', () => {
       it('every cited URL is in data/sources-log.json (proof it was fetched)', () => {
         for (const url of citedUrls(data)) {
           expect(sourcesLog[url], `missing from sources-log: ${url}`).toBeTruthy();
-          expect(sourcesLog[url].http_status).toBe(200);
+          expect(fetchedOk(sourcesLog[url]), `not a 200 fetch or a Parallel extract: ${url}`).toBe(true);
         }
       });
     });
   }
+
+  it('a fetch counts only as HTTP 200 or a Parallel extract with its id, never a missing code', () => {
+    expect(fetchedOk({ http_status: 200 })).toBe(true);
+    expect(fetchedOk({ http_status: null, fetched_via: 'parallel-extract', extract_id: 'extract_5cbc9f47' })).toBe(true);
+    expect(fetchedOk({ http_status: null, fetched_via: 'parallel-extract' })).toBe(false);
+    expect(fetchedOk({ http_status: null })).toBe(false);
+    expect(fetchedOk({ http_status: 404, fetched_via: 'parallel-extract', extract_id: 'extract_1' })).toBe(false);
+    expect(fetchedOk({ http_status: null, fetched_via: 'browser', extract_id: 'extract_1' })).toBe(false);
+  });
 
   it('sources-log only contains URLs that are cited', () => {
     const cited = new Set(files.flatMap(({ data }) => citedUrls(data)));

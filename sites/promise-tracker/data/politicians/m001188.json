@@ -1,0 +1,207 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "m001188",
+  "name": "Grace Meng",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "housing",
+      "label": "Housing",
+      "keywords": [
+        "housing",
+        "rent",
+        "renters",
+        "homeowners",
+        "mortgage",
+        "public housing",
+        "homeless"
+      ]
+    },
+    {
+      "id": "economy",
+      "label": "Jobs and the economy",
+      "keywords": [
+        "jobs",
+        "wages",
+        "small business",
+        "manufacturing",
+        "inflation",
+        "cost of living",
+        "economy"
+      ]
+    },
+    {
+      "id": "labor",
+      "label": "Workers and unions",
+      "keywords": [
+        "union",
+        "workers",
+        "labor",
+        "minimum wage",
+        "collective bargaining",
+        "paid leave"
+      ]
+    },
+    {
+      "id": "seniors",
+      "label": "Social Security and seniors",
+      "keywords": [
+        "Social Security",
+        "seniors",
+        "retirement",
+        "pension"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration and the border",
+      "keywords": [
+        "immigration",
+        "border",
+        "asylum",
+        "DACA",
+        "ICE",
+        "immigrants"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "raise-minimum-wage-15",
+      "section": "platform",
+      "title": "Increase the minimum wage to $15 an hour",
+      "summary": "The campaign page says: “That’s why she helped fund a Small Business Development Center in Queens, supports an increase in the minimum wage to $15 an hour, and cosponsors legislation to expand worker protections” The platform says Meng supports raising the federal minimum wage to $15 an hour and backs legislation making it easier to join a union and bargain collectively.",
+      "topics": [
+        "labor",
+        "economy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-31",
+        "lastUpdated": "2024-10-31"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241031015601/https://www.gracefornewyork.com/issues",
+          "title": "Issues — Grace for New York (campaign site, archived October 31, 2024)",
+          "publisher": "Grace for New York, via Internet Archive",
+          "date": "2024-10-31"
+        }
+      ]
+    },
+    {
+      "id": "medicare-for-all",
+      "section": "platform",
+      "title": "Expand Medicare so every American has comprehensive health coverage (Medicare for All)",
+      "plainTitle": "Pass Medicare for All",
+      "summary": "The campaign page says: “Grace is a founding member of the Medicare for All Congressional Caucus and is a proud original cosponsor of the Medicare for All Act of 2019.” Meng backs Medicare for All, which the page says \"would expand the Medicare program to ensure every American has access to health care with comprehensive benefits.\"",
+      "topics": [
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-31",
+        "lastUpdated": "2024-10-31"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241031015601/https://www.gracefornewyork.com/issues",
+          "title": "Issues — Grace for New York (campaign site, archived October 31, 2024)",
+          "publisher": "Grace for New York, via Internet Archive",
+          "date": "2024-10-31"
+        }
+      ]
+    },
+    {
+      "id": "oppose-cuts-social-security-medicare",
+      "section": "platform",
+      "title": "Oppose any and all efforts to undermine Social Security and Medicare",
+      "summary": "The campaign page says: “She will continue to oppose any and all efforts to undermine Social Security and Medicare.” The platform commits Meng to opposing any effort to weaken Social Security or Medicare.",
+      "topics": [
+        "seniors",
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-31",
+        "lastUpdated": "2024-10-31"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241031015601/https://www.gracefornewyork.com/issues",
+          "title": "Issues — Grace for New York (campaign site, archived October 31, 2024)",
+          "publisher": "Grace for New York, via Internet Archive",
+          "date": "2024-10-31"
+        }
+      ]
+    },
+    {
+      "id": "federal-funds-nycha",
+      "section": "platform",
+      "title": "Support billions in federal funds to fix conditions at NYCHA housing",
+      "summary": "The campaign page says: “Grace supports billions in federal funds to fix the conditions at NYCHA housing.” Meng says she supports billions of federal dollars to repair conditions in New York City public housing (NYCHA).",
+      "topics": [
+        "housing"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-31",
+        "lastUpdated": "2024-10-31"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241031015601/https://www.gracefornewyork.com/issues",
+          "title": "Issues — Grace for New York (campaign site, archived October 31, 2024)",
+          "publisher": "Grace for New York, via Internet Archive",
+          "date": "2024-10-31"
+        }
+      ]
+    },
+    {
+      "id": "comprehensive-immigration-reform",
+      "section": "platform",
+      "title": "Pass meaningful and comprehensive immigration reform",
+      "summary": "The campaign page says: “It’s time for Congress to pass meaningful and comprehensive immigration reform.” The platform calls on Congress to pass comprehensive immigration reform and says Meng is ready to work with colleagues to fix the system.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-10-31",
+        "lastUpdated": "2024-10-31"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241031015601/https://www.gracefornewyork.com/issues",
+          "title": "Issues — Grace for New York (campaign site, archived October 31, 2024)",
+          "publisher": "Grace for New York, via Internet Archive",
+          "date": "2024-10-31"
+        }
+      ]
+    }
+  ]
+}

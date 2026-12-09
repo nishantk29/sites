@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "s000148",
+  "name": "Charles E. Schumer",
+  "office": "U.S. Senator",
+  "jurisdiction": "NY",
+  "termStart": "2023-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2029-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "rights",
+      "label": "Civil and voting rights",
+      "keywords": [
+        "voting rights",
+        "civil rights",
+        "abortion",
+        "reproductive",
+        "Equality Act",
+        "LGBTQ"
+      ]
+    },
+    {
+      "id": "democracy",
+      "label": "Government and ethics",
+      "keywords": [
+        "ethics",
+        "stock trading",
+        "campaign finance",
+        "term limits",
+        "Citizens United",
+        "government spending",
+        "debt"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "pass-for-the-people-act",
+      "section": "platform",
+      "title": "Pass the For The People Act: automatic and same-day voter registration, nationwide early voting, no voter purges",
+      "plainTitle": "Pass the For the People Act voting law",
+      "summary": "The campaign page says: “Chuck Schumer is leading the fight in the Senate to save our democracy and pass the For The People and John Lewis Voting Rights Advancement Acts.” The page commits to passing the For The People Act, which it says would set up automatic and same-day registration, nationwide early voting and stronger mail voting, and bar voter purges.",
+      "topics": [
+        "rights",
+        "democracy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2022-09-30",
+        "lastUpdated": "2022-09-30"
+      },
+      "rationale": "No official record of progress found: Schumer sponsored no bill doing this, and no such bill became law.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20220930163303/https://www.chuckschumer.com/issues/voting-rights/",
+          "title": "Voting Rights & Democracy (campaign site, archived September 30, 2022)",
+          "publisher": "Friends of Schumer, via Internet Archive",
+          "date": "2022-09-30"
+        }
+      ]
+    },
+    {
+      "id": "pass-john-lewis-voting-rights-act",
+      "section": "platform",
+      "title": "Pass the John Lewis Voting Rights Advancement Act to restore federal preclearance of state voting changes",
+      "plainTitle": "Restore the Voting Rights Act's preclearance",
+      "summary": "The campaign page says: “Chuck Schumer is leading the fight in the Senate to save our democracy and pass the For The People and John Lewis Voting Rights Advancement Acts.” The page commits to passing the John Lewis Voting Rights Advancement Act, which would restore the preclearance process the Supreme Court struck down in 2013.",
+      "topics": [
+        "rights"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2022-09-30",
+        "lastUpdated": "2022-09-30"
+      },
+      "rationale": "No official record of progress found: Schumer sponsored no bill doing this, and no such bill became law.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20220930163303/https://www.chuckschumer.com/issues/voting-rights/",
+          "title": "Voting Rights & Democracy (campaign site, archived September 30, 2022)",
+          "publisher": "Friends of Schumer, via Internet Archive",
+          "date": "2022-09-30"
+        }
+      ]
+    },
+    {
+      "id": "end-dark-money",
+      "section": "platform",
+      "title": "End dark money by requiring political groups to disclose donors and create a small-donor matching program",
+      "plainTitle": "Make political groups disclose their donors",
+      "summary": "The campaign page says: “Get Big Money out of Politics: The For The People Act would end dark money by requiring political groups to disclose their donors, create a public, small-donor matching program to fund political campaigns, close campaign finance loopholes and support the Federal Elections Commission.”",
+      "topics": [
+        "democracy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2022-09-30",
+        "lastUpdated": "2022-09-30"
+      },
+      "rationale": "No official record of progress found: Schumer sponsored no bill doing this, and no such bill became law.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20220930163303/https://www.chuckschumer.com/issues/voting-rights/",
+          "title": "Voting Rights & Democracy (campaign site, archived September 30, 2022)",
+          "publisher": "Friends of Schumer, via Internet Archive",
+          "date": "2022-09-30"
+        }
+      ]
+    }
+  ]
+}

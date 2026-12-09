@@ -1,0 +1,205 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "s001196",
+  "name": "Elise M. Stefanik",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "economy",
+      "label": "Jobs and the economy",
+      "keywords": [
+        "jobs",
+        "wages",
+        "small business",
+        "manufacturing",
+        "inflation",
+        "cost of living",
+        "economy"
+      ]
+    },
+    {
+      "id": "seniors",
+      "label": "Social Security and seniors",
+      "keywords": [
+        "Social Security",
+        "seniors",
+        "retirement",
+        "pension"
+      ]
+    },
+    {
+      "id": "energy",
+      "label": "Energy",
+      "keywords": [
+        "energy",
+        "electricity",
+        "utility",
+        "gas prices",
+        "nuclear",
+        "grid"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration and the border",
+      "keywords": [
+        "immigration",
+        "border",
+        "asylum",
+        "DACA",
+        "ICE",
+        "immigrants"
+      ]
+    },
+    {
+      "id": "democracy",
+      "label": "Government and ethics",
+      "keywords": [
+        "ethics",
+        "stock trading",
+        "campaign finance",
+        "term limits",
+        "Citizens United",
+        "government spending",
+        "debt"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "balance-budget-pay-down-debt",
+      "section": "platform",
+      "title": "Balance the federal budget and pay down the national debt",
+      "summary": "The campaign page says: “Elise will work to curb government waste, fight for small business job creation and economic opportunities to grow the economy, balance the federal budget, and pay down the national debt.” Stefanik's platform pledges to curb government waste, balance the federal budget and pay down the national debt.",
+      "topics": [
+        "democracy",
+        "economy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-02",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241102164140/https://eliseforcongress.com/issues/cutting-taxes-and-balancing-the-budget/",
+          "title": "Cutting Taxes and Balancing the Budget (campaign site, archived November 2, 2024)",
+          "publisher": "Elise for Congress, via Internet Archive",
+          "date": "2024-11-02"
+        }
+      ]
+    },
+    {
+      "id": "insurance-across-state-lines",
+      "section": "platform",
+      "title": "Protect people with pre-existing conditions and let families and businesses buy health insurance across state lines",
+      "summary": "The campaign page says: “This includes protecting those with pre-existing conditions; allowing families and businesses to shop for insurance across state lines; pursuing real tort reform” The healthcare page lists protecting people with pre-existing conditions, letting families and businesses shop for insurance across state lines, and tort reform.",
+      "topics": [
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-02",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241102180425/https://eliseforcongress.com/issues/healthcare/",
+          "title": "Healthcare (campaign site, archived November 2, 2024)",
+          "publisher": "Elise for Congress, via Internet Archive",
+          "date": "2024-11-02"
+        }
+      ]
+    },
+    {
+      "id": "protect-social-security-benefits",
+      "section": "platform",
+      "title": "Ensure everyone who paid into Social Security receives the benefits they earned",
+      "summary": "The campaign page says: “Elise is committed to ensuring that everyone who has paid into Social Security receives the benefits that they have earned.” Stefanik commits to protecting Social Security and Medicare so that people who paid in receive their earned benefits.",
+      "topics": [
+        "seniors"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-02",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241102180651/https://eliseforcongress.com/issues/protecting-social-security-and-medicare/",
+          "title": "Protecting Social Security and Medicare (campaign site, archived November 2, 2024)",
+          "publisher": "Elise for Congress, via Internet Archive",
+          "date": "2024-11-02"
+        }
+      ]
+    },
+    {
+      "id": "northern-border-funding",
+      "section": "platform",
+      "title": "Fund northern border infrastructure and staffing",
+      "summary": "The campaign page says: “Elise will continue to fight for funding for northern border infrastructure and staffing to boost U.S.-Canadian commerce while ensuring our border security.” Stefanik pledges to keep pushing for funding for northern border infrastructure and staffing, to support U.S.-Canada commerce and border security.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-01",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241101144338/https://eliseforcongress.com/issues/securing-our-borders/",
+          "title": "Securing Our Borders (campaign site, archived November 1, 2024)",
+          "publisher": "Elise for Congress, via Internet Archive",
+          "date": "2024-11-01"
+        }
+      ]
+    },
+    {
+      "id": "american-made-energy",
+      "section": "platform",
+      "title": "A national energy policy that increases American-made energy and brings down energy costs",
+      "summary": "The campaign page says: “Elise supports a national energy policy that increases American-made energy, reduces our dependency on foreign oil, protects the environment and brings down energy costs for New Yorkers.” Stefanik backs a national energy policy that raises American-made energy, cuts reliance on foreign oil, protects the environment and lowers costs for New Yorkers.",
+      "topics": [
+        "energy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-11-02",
+        "lastUpdated": "2026-12-09"
+      },
+      "rationale": "no official record of progress found",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241102180016/https://eliseforcongress.com/issues/energy/",
+          "title": "Energy (campaign site, archived November 2, 2024)",
+          "publisher": "Elise for Congress, via Internet Archive",
+          "date": "2024-11-02"
+        }
+      ]
+    }
+  ]
+}

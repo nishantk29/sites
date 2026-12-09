@@ -1,0 +1,225 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "v000081",
+  "name": "Nydia M. Velázquez",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "housing",
+      "label": "Housing",
+      "keywords": [
+        "housing",
+        "rent",
+        "renters",
+        "homeowners",
+        "mortgage",
+        "public housing",
+        "homeless"
+      ]
+    },
+    {
+      "id": "economy",
+      "label": "Jobs and the economy",
+      "keywords": [
+        "jobs",
+        "wages",
+        "small business",
+        "manufacturing",
+        "inflation",
+        "cost of living",
+        "economy"
+      ]
+    },
+    {
+      "id": "labor",
+      "label": "Workers and unions",
+      "keywords": [
+        "union",
+        "workers",
+        "labor",
+        "minimum wage",
+        "collective bargaining",
+        "paid leave"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "keywords": [
+        "school",
+        "schools",
+        "college",
+        "student loans",
+        "student debt",
+        "Pell",
+        "teachers"
+      ]
+    },
+    {
+      "id": "childcare",
+      "label": "Children and families",
+      "keywords": [
+        "child care",
+        "childcare",
+        "child tax credit",
+        "families",
+        "paid family leave"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration and the border",
+      "keywords": [
+        "immigration",
+        "border",
+        "asylum",
+        "DACA",
+        "ICE",
+        "immigrants"
+      ]
+    },
+    {
+      "id": "rights",
+      "label": "Civil and voting rights",
+      "keywords": [
+        "voting rights",
+        "civil rights",
+        "abortion",
+        "reproductive",
+        "Equality Act",
+        "LGBTQ"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "raise-minimum-wage-living-wage",
+      "section": "platform",
+      "title": "Raise the national minimum wage to a living wage",
+      "plainTitle": "Raise the federal minimum wage",
+      "summary": "The campaign page says: “While states like New York and California have already done so, we need to raise the national minimum wage to a living wage because no one working full time should live in poverty.” The platform calls for raising the federal minimum wage to a living wage, as New York and California have done.",
+      "topics": [
+        "labor",
+        "economy"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2026-07-21",
+        "lastUpdated": "2026-07-21"
+      },
+      "rationale": "No official record of progress found: no bill sponsored by Velázquez that does this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260721063426/http://www.reelectnydiavelazquez.com/issues/",
+          "title": "Issues (campaign site, archived July 21, 2026)",
+          "publisher": "Committee to Re-Elect Nydia M. Velázquez to Congress, via Internet Archive",
+          "date": "2026-07-21"
+        }
+      ]
+    },
+    {
+      "id": "increase-public-housing-funding",
+      "section": "platform",
+      "title": "Increase federal funding for public housing and build middle-class housing through public-private partnerships",
+      "plainTitle": "Increase federal money for public housing",
+      "summary": "The campaign page says: “Congresswoman Velázquez believes that the federal government must increase funding for public housing and develop public-private partnerships to increase middle class housing.” Citing record homelessness and high rents in New York City, the platform says the federal government must spend more on public housing.",
+      "topics": [
+        "housing"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2026-07-21",
+        "lastUpdated": "2026-07-21"
+      },
+      "rationale": "No official record of progress found: no bill sponsored by Velázquez that does this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260721063426/http://www.reelectnydiavelazquez.com/issues/",
+          "title": "Issues (campaign site, archived July 21, 2026)",
+          "publisher": "Committee to Re-Elect Nydia M. Velázquez to Congress, via Internet Archive",
+          "date": "2026-07-21"
+        }
+      ]
+    },
+    {
+      "id": "dream-act",
+      "section": "platform",
+      "title": "Support the Dream Act and immigration reform that keeps families together",
+      "plainTitle": "Pass the Dream Act",
+      "summary": "The campaign page says: “Congresswoman Velázquez strongly supports the Dream Act, common sense immigration reform that keeps families together and protections for all immigrants against profiling and denial of public services.” The platform backs the Dream Act, family-unity immigration reform and protections for immigrants against profiling and denial of public services.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2026-07-21",
+        "lastUpdated": "2026-07-21"
+      },
+      "rationale": "No official record of progress found: no bill sponsored by Velázquez that does this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260721063426/http://www.reelectnydiavelazquez.com/issues/",
+          "title": "Issues (campaign site, archived July 21, 2026)",
+          "publisher": "Committee to Re-Elect Nydia M. Velázquez to Congress, via Internet Archive",
+          "date": "2026-07-21"
+        }
+      ]
+    },
+    {
+      "id": "mandate-equal-pay",
+      "section": "platform",
+      "title": "Mandate equal pay for equal work and increase funding for women's health services",
+      "plainTitle": "Require equal pay for women",
+      "summary": "The campaign page says: “Congresswoman Velázquez is 100% pro-choice, and strongly believes that we need to increase funding for women’s health services, mandate equal pay for equal work and invest in improved child care and family leave policies.” The platform calls for mandating equal pay for equal work, more money for women's health services and better child care and family leave.",
+      "topics": [
+        "rights",
+        "labor",
+        "childcare"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2026-07-21",
+        "lastUpdated": "2026-07-21"
+      },
+      "rationale": "No official record of progress found: no bill sponsored by Velázquez that does this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260721063426/http://www.reelectnydiavelazquez.com/issues/",
+          "title": "Issues (campaign site, archived July 21, 2026)",
+          "publisher": "Committee to Re-Elect Nydia M. Velázquez to Congress, via Internet Archive",
+          "date": "2026-07-21"
+        }
+      ]
+    },
+    {
+      "id": "increase-school-funding",
+      "section": "platform",
+      "title": "Increase federal funding for schools",
+      "plainTitle": "Give schools more federal money",
+      "summary": "The campaign page says: “Congresswoman Velázquez supports increased federal funding for schools, a greater role for parents and an end to the attacks on teachers by politicians and right-wing think tanks.” The platform supports more federal school funding and more investment to make college affordable.",
+      "topics": [
+        "education"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2026-07-21",
+        "lastUpdated": "2026-07-21"
+      },
+      "rationale": "No official record of progress found: no bill sponsored by Velázquez that does this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260721063426/http://www.reelectnydiavelazquez.com/issues/",
+          "title": "Issues (campaign site, archived July 21, 2026)",
+          "publisher": "Committee to Re-Elect Nydia M. Velázquez to Congress, via Internet Archive",
+          "date": "2026-07-21"
+        }
+      ]
+    }
+  ]
+}

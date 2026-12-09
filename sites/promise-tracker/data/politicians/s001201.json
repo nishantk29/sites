@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "s001201",
+  "name": "Thomas R. Suozzi",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "health",
+      "label": "Health care",
+      "keywords": [
+        "health care",
+        "Medicare",
+        "Medicaid",
+        "prescription",
+        "insurance",
+        "hospital",
+        "Affordable Care Act"
+      ]
+    },
+    {
+      "id": "taxes",
+      "label": "Taxes",
+      "keywords": [
+        "tax",
+        "taxes",
+        "SALT",
+        "tax credit",
+        "IRS",
+        "deduction"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration and the border",
+      "keywords": [
+        "immigration",
+        "border",
+        "asylum",
+        "DACA",
+        "ICE",
+        "immigrants"
+      ]
+    },
+    {
+      "id": "foreign",
+      "label": "Foreign policy",
+      "keywords": [
+        "Israel",
+        "Ukraine",
+        "China",
+        "foreign policy",
+        "war",
+        "NATO"
+      ]
+    },
+    {
+      "id": "rights",
+      "label": "Civil and voting rights",
+      "keywords": [
+        "voting rights",
+        "civil rights",
+        "abortion",
+        "reproductive",
+        "Equality Act",
+        "LGBTQ"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "restore-full-salt-deduction",
+      "section": "platform",
+      "title": "Reduce the tax burden on Long Island families and restore the full SALT deduction",
+      "summary": "The campaign page says: “Tom will Reduce the tax burden on Long Island families and work to restore the full State and Local Tax (SALT) deduction.” Suozzi promises to cut taxes for Long Island families and work to restore the full state and local tax (SALT) deduction.",
+      "topics": [
+        "taxes"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2025-01-01",
+        "lastUpdated": "2025-01-01"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250101032125/https://suozziforcongress2024.com/",
+          "title": "Suozzi for Congress - Let's Fix This! (\"Tom on the Issues\", campaign site, archived January 1, 2025)",
+          "publisher": "Suozzi for Congress, via Internet Archive",
+          "date": "2025-01-01"
+        }
+      ]
+    },
+    {
+      "id": "comprehensive-immigration-package",
+      "section": "platform",
+      "title": "Pass a comprehensive package of reforms to achieve border security",
+      "summary": "The campaign page says: “We need a comprehensive package of reforms to achieve border security and address the unsustainable influx of undocumented migrants.” The platform calls for a comprehensive immigration package that secures the border and addresses the influx of undocumented migrants.",
+      "topics": [
+        "immigration"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2025-01-01",
+        "lastUpdated": "2025-01-01"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250101032125/https://suozziforcongress2024.com/",
+          "title": "Suozzi for Congress - Let's Fix This! (\"Tom on the Issues\", campaign site, archived January 1, 2025)",
+          "publisher": "Suozzi for Congress, via Internet Archive",
+          "date": "2025-01-01"
+        }
+      ]
+    },
+    {
+      "id": "strengthen-israel-security",
+      "section": "platform",
+      "title": "Strengthen Israel’s regional security and combat anti-Israel bias",
+      "summary": "The campaign page says: “Tom stands with the state of Israel and believes we must continue to strengthen Israel's regional security and combat anti-Israel bias.” Suozzi says the U.S. must keep strengthening Israel’s regional security and combat anti-Israel bias.",
+      "topics": [
+        "foreign"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2025-01-01",
+        "lastUpdated": "2025-01-01"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250101032125/https://suozziforcongress2024.com/",
+          "title": "Suozzi for Congress - Let's Fix This! (\"Tom on the Issues\", campaign site, archived January 1, 2025)",
+          "publisher": "Suozzi for Congress, via Internet Archive",
+          "date": "2025-01-01"
+        }
+      ]
+    },
+    {
+      "id": "defend-abortion-rights",
+      "section": "platform",
+      "title": "Defend a woman’s right to make her own health care decisions against a national abortion ban",
+      "summary": "The campaign page says: “Extremists are threatening a national abortion ban. Tom will always fight to defend a woman's right to make her own healthcare decisions.” Suozzi pledges to oppose a national abortion ban and defend women’s right to make their own health care decisions.",
+      "topics": [
+        "rights",
+        "health"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2025-01-01",
+        "lastUpdated": "2025-01-01"
+      },
+      "rationale": "No official record of progress found: the member has not sponsored a bill that does this in the 119th Congress.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250101032125/https://suozziforcongress2024.com/",
+          "title": "Suozzi for Congress - Let's Fix This! (\"Tom on the Issues\", campaign site, archived January 1, 2025)",
+          "publisher": "Suozzi for Congress, via Internet Archive",
+          "date": "2025-01-01"
+        }
+      ]
+    }
+  ]
+}

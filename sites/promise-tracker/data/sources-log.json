@@ -14,6 +14,13 @@
     "http_status": 200,
     "title": "Adopted Summary Of Guidelines (2026-27)"
   },
+  "https://unitedstates.github.io/congress-legislators/legislators-current.json": {
+    "fetched_at": "2026-10-24T00:00:00Z",
+    "http_status": null,
+    "title": "Legislators Current",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_c3bbe0695e8d7b515f14d635708a24d2"
+  },
   "https://web.archive.org/web/20130903092228/http://www.billdeblasio.com/issues/standing-with-women": {
     "fetched_at": "2026-11-23T10:43:28-0500",
     "http_status": 200,
@@ -84,15 +91,400 @@
     "http_status": 200,
     "title": "Eric Adams Proposes Converting Struggling Hotels into Supportive Housing (archived)"
   },
+  "https://web.archive.org/web/20220930163303/https://www.chuckschumer.com/issues/voting-rights/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Voting Rights & Democracy - Chuck Schumer for Senate",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_fb59eb43ae048ca7fdbe3dc960607d72"
+  },
+  "https://web.archive.org/web/20240907182823/https://torres.nyc/issues": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "On the Issues \u2022 Ritchie Torres for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_480667f9a4fc70f60c62b10e6055db27"
+  },
+  "https://web.archive.org/web/20240913164951/https://torres.nyc/issues/puerto-rico": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Puerto Rico \u2022 Ritchie Torres for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_480667f9a4fc70f60c62b10e6055db27"
+  },
+  "https://web.archive.org/web/20240919164444/https://jerrynadler.com/issues/immigration/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Immigration | Jerry Nadler for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5626cebe643e2fe476aaa471138d5779"
+  },
+  "https://web.archive.org/web/20240919183211/https://jerrynadler.com/issues/legalizing-marijuana/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Legalizing Marijuana | Jerry Nadler for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5626cebe643e2fe476aaa471138d5779"
+  },
+  "https://web.archive.org/web/20240928054610/https://jerrynadler.com/issues/protecting-reproductive-rights/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Protecting Reproductive Rights | Jerry Nadler for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5626cebe643e2fe476aaa471138d5779"
+  },
+  "https://web.archive.org/web/20241007235910/https://www.mannionforny.com/on-the-issues/reproductive-rights-freedoms/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Reproductive Rights & Freedoms - Mannion for New York",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5cbc9f47129472be7ad182b62b85a473"
+  },
+  "https://web.archive.org/web/20241008003439/https://www.mannionforny.com/on-the-issues/immigration/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Immigration - Mannion for New York",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5cbc9f47129472be7ad182b62b85a473"
+  },
+  "https://web.archive.org/web/20241008013539/https://www.mannionforny.com/on-the-issues/the-environment/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "The Environment - Mannion for New York",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5cbc9f47129472be7ad182b62b85a473"
+  },
+  "https://web.archive.org/web/20241008030058/https://www.mannionforny.com/on-the-issues/education/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Education - Mannion for New York",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_617e19b74d5eb92a4eb94130b620e253"
+  },
+  "https://web.archive.org/web/20241008222432/https://www.patryanforcongress.com/priorities": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "PRIORITIES | Pat Ryan for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_52ad8f7ef468e2942d2d69b7a56cbe51"
+  },
+  "https://web.archive.org/web/20241009002102/https://www.mannionforny.com/on-the-issues/social-security/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Social Security - Mannion for New York",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_617e19b74d5eb92a4eb94130b620e253"
+  },
+  "https://web.archive.org/web/20241013163316/https://kennedyforuscongress.com/issues/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Issues - Kennedy for U.S. Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_52ad8f7ef468e2942d2d69b7a56cbe51"
+  },
+  "https://web.archive.org/web/20241013224509/https://jerrynadler.com/issues/restoring-balance-to-the-supreme-court/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Restoring Balance to the Supreme Court | Jerry Nadler for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5626cebe643e2fe476aaa471138d5779"
+  },
+  "https://web.archive.org/web/20241027191455/https://www.lawlerforcongress.com/issues/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Issues - Mike Lawler for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5cbc9f47129472be7ad182b62b85a473"
+  },
+  "https://web.archive.org/web/20241031015601/https://www.gracefornewyork.com/issues": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Issues \u2014 Grace for New York",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://web.archive.org/web/20241031234352/https://www.votemorelle.com/election-protection-voting-rights": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Election Protection & Voting Rights - Joe Morelle for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5ee5cacd2a58df3b4b6e75706ebe9ae0"
+  },
+  "https://web.archive.org/web/20241101144338/https://eliseforcongress.com/issues/securing-our-borders/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Securing Our Borders - Elise for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_f7796f73aba8e2fa9cde37fdd3e691b6"
+  },
+  "https://web.archive.org/web/20241102030557/https://jerrynadler.com/issues/stronghealthcare-strong/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Healthcare | Jerry Nadler for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5626cebe643e2fe476aaa471138d5779"
+  },
+  "https://web.archive.org/web/20241102164140/https://eliseforcongress.com/issues/cutting-taxes-and-balancing-the-budget/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Cutting Taxes and Balancing the Budget - Elise for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_f7796f73aba8e2fa9cde37fdd3e691b6"
+  },
+  "https://web.archive.org/web/20241102180016/https://eliseforcongress.com/issues/energy/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Energy - Elise for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_f7796f73aba8e2fa9cde37fdd3e691b6"
+  },
+  "https://web.archive.org/web/20241102180425/https://eliseforcongress.com/issues/healthcare/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Healthcare - Elise for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_f7796f73aba8e2fa9cde37fdd3e691b6"
+  },
+  "https://web.archive.org/web/20241102180651/https://eliseforcongress.com/issues/protecting-social-security-and-medicare/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Protecting Social Security and Medicare - Elise for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_f7796f73aba8e2fa9cde37fdd3e691b6"
+  },
+  "https://web.archive.org/web/20241105055001/https://www.nicklalota.com/environment-and-water-quality": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Environment and Water Quality \u2014 LaLota for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5cbc9f47129472be7ad182b62b85a473"
+  },
+  "https://web.archive.org/web/20241105055002/https://www.nicklalota.com/salt-deduction": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "State and Local Tax (SALT) Relief \u2014 LaLota for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5cbc9f47129472be7ad182b62b85a473"
+  },
+  "https://web.archive.org/web/20241105112052/https://nicolemalliotakis.com/the-issues/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Issues | Nicole Malliotakis for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://web.archive.org/web/20241105201115/https://paultonko.com/issues": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Issues",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_52ad8f7ef468e2942d2d69b7a56cbe51"
+  },
+  "https://web.archive.org/web/20241128183345/https://nicklangworthy.com/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Nick Langworthy for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_e31232e3cb5568b948fea72d03b6d25f"
+  },
+  "https://web.archive.org/web/20241204070720/https://latimerforny.com/priorities/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Priorities - George Latimer for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5cbc9f47129472be7ad182b62b85a473"
+  },
+  "https://web.archive.org/web/20241214121950/https://claudiaforcongress.com/issues/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Issues - Claudia for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_e31232e3cb5568b948fea72d03b6d25f"
+  },
+  "https://web.archive.org/web/20241226003428/https://hakeemjeffries.com/issues/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Issues - Hakeem Jeffries",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_fb59eb43ae048ca7fdbe3dc960607d72"
+  },
+  "https://web.archive.org/web/20241230131257/https://ocasiocortez.com/issues": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Alexandria Ocasio-Cortez for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_fed103ccc5a09b31522dcfc0eccdae53"
+  },
+  "https://web.archive.org/web/20250101032125/https://suozziforcongress2024.com/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Suozzi for Congress - Let's Fix This!",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_480667f9a4fc70f60c62b10e6055db27"
+  },
+  "https://web.archive.org/web/20250111193611/https://joshrileyforcongress.com/policy-positions/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Josh Riley for Congress | Issues",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_617e19b74d5eb92a4eb94130b620e253"
+  },
+  "https://web.archive.org/web/20250123233522/https://www.nicklalota.com/border-security": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Border Security \u2014 LaLota for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5cbc9f47129472be7ad182b62b85a473"
+  },
   "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform": {
     "fetched_at": "2026-11-22T11:58:00-0500",
     "http_status": 200,
     "title": "Platform | Zohran for NYC (archived 2025-11-01)"
   },
+  "https://web.archive.org/web/20260721063426/http://www.reelectnydiavelazquez.com/issues/": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Issues - Committee to Re-Elect Nydia M. Vel\u00e1zquez to Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_5626cebe643e2fe476aaa471138d5779"
+  },
+  "https://web.archive.org/web/20261106090006/https://www.dangoldmanforny.com/an-affordable-city-for-all": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Affordable Housing | Dan Goldman for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://web.archive.org/web/20261106090006/https://www.dangoldmanforny.com/protecting-our-democracy": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Protecting Our Democracy | Dan Goldman for Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://web.archive.org/web/20261106210208/https://www.adrianoespaillat.com/issues/issue-2": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "Immigration",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
   "https://www.cbsnews.com/newyork/news/zohran-mamdani-free-child-care-3k-nyc/": {
     "fetched_at": "2026-11-22T12:02:14-0500",
     "http_status": 200,
     "title": "More than 1,000 new 3-K seats opening for NYC residents, Mayor Mamdani announces"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/10063": {
+    "fetched_at": "2026-09-24T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.10063 - 119th Congress (2025-2026): Green New Deal for Public Housing Act | Congress.gov | Library of Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_fb59eb43ae048ca7fdbe3dc960607d72"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/1061": {
+    "fetched_at": "2026-12-09T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.1061 - 119th Congress (2025-2026): Protecting Sensitive Locations Act | Congress.gov | Library of Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/172": {
+    "fetched_at": "2026-09-15T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.172 - 119th Congress (2025-2026): Defund Heroin Injection Centers Act of 2025 | Congress.gov | Library of Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/232": {
+    "fetched_at": "2026-10-20T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.232 - 119th Congress (2025-2026): SALT Fairness and Marriage Penalty Elimination Act",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_617e19b74d5eb92a4eb94130b620e253"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/2686": {
+    "fetched_at": "2026-08-19T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.2686 - 119th Congress (2025-2026): University Accountability Act | Congress.gov | Library of Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/288": {
+    "fetched_at": "2026-09-01T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.288 - 119th Congress (2025-2026): Long Island Sound Restoration and Stewardship Reauthorization Act of 2025",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_617e19b74d5eb92a4eb94130b620e253"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/32": {
+    "fetched_at": "2026-09-23T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.32 - 119th Congress (2025-2026): No Bailout for Sanctuary Cities Act",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_617e19b74d5eb92a4eb94130b620e253"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/350": {
+    "fetched_at": "2026-10-24T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.350 - 119th Congress (2025-2026): Prosecutors Need to Prosecute Act | Congress.gov | Library of Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/3721": {
+    "fetched_at": "2026-09-13T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.3721 - 119th Congress (2025-2026): Indo-Pacific Treaty Organization Act",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_617e19b74d5eb92a4eb94130b620e253"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/4175": {
+    "fetched_at": "2026-09-01T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.4175 - 119th Congress (2025-2026): No Gratuities for Governing Act of 2025 | Congress.gov | Library of Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/4651": {
+    "fetched_at": "2026-09-15T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.4651 - 119th Congress (2025-2026): Immigration Enforcement Staff Body Camera Accountability Act | Congress.gov | Library of Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/5023": {
+    "fetched_at": "2026-08-20T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.5023 - 119th Congress (2025-2026): Fentanyl Kills Act",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_617e19b74d5eb92a4eb94130b620e253"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/5068": {
+    "fetched_at": "2026-12-07T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.5068 - 119th Congress (2025-2026): MORE Act | Congress.gov | Library of Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_fb59eb43ae048ca7fdbe3dc960607d72"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/6438": {
+    "fetched_at": "2026-09-01T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.6438 - 119th Congress (2025-2026): ROBINHOOD Act | Congress.gov | Library of Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/7575": {
+    "fetched_at": "2026-10-06T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.7575 - 119th Congress (2025-2026): Prohibiting Political Prosecutions Act of 2026 | Congress.gov | Library of Congress",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_cb8356c7bee8d528812ab5aa359d81d7"
+  },
+  "https://www.congress.gov/bill/119th-congress/house-bill/9922": {
+    "fetched_at": "2026-09-02T00:00:00Z",
+    "http_status": null,
+    "title": "H.R.9922 - 119th Congress (2025-2026): AI Transparency in Elections Act of 2026",
+    "fetched_via": "parallel-extract",
+    "extract_id": "extract_617e19b74d5eb92a4eb94130b620e253"
   },
   "https://www.nyc.gov/assets/home/downloads/pdf/press-releases/2022/the-blueprint-to-end-gun-violence.pdf": {
     "fetched_at": "2026-11-23T10:44:18-0500",

@@ -67,6 +67,8 @@ export async function findPhotoCandidate(politician, fetchFn = globalThis.fetch)
   }
 }
 
+const BIOGUIDE_ID = /^[a-z]\d{6}$/i;
+
 /**
  * Weekly step: for each politician with no photo and no pending candidate, store one candidate.
  * Writes only photocand keys. Returns a small log.
@@ -75,6 +77,9 @@ export async function runPhotoSearch({ kv, politicians, fetch: fetchFn = globalT
   const log = { checked: 0, found: 0, skipped: [] };
   for (const p of politicians) {
     if (p.photo?.src) continue;
+    // Members of Congress (bioguide ids) already show their official
+    // Government Publishing Office photo from the roster.
+    if (BIOGUIDE_ID.test(p.id)) continue;
     const key = photoCandidateKey(p.id);
     const existing = await kv.get(key, 'json');
     if (existing && existing.status !== 'approved') continue;

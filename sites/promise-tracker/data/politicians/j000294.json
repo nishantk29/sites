@@ -1,0 +1,195 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "j000294",
+  "name": "Hakeem S. Jeffries",
+  "office": "U.S. Representative",
+  "jurisdiction": "NY",
+  "termStart": "2025-01-03",
+  "termStartSource": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+  "termEnd": "2027-01-03",
+  "reviewedThrough": "2026-12-09",
+  "topics": [
+    {
+      "id": "housing",
+      "label": "Housing",
+      "keywords": [
+        "housing",
+        "rent",
+        "renters",
+        "homeowners",
+        "mortgage",
+        "public housing",
+        "homeless"
+      ]
+    },
+    {
+      "id": "taxes",
+      "label": "Taxes",
+      "keywords": [
+        "tax",
+        "taxes",
+        "SALT",
+        "tax credit",
+        "IRS",
+        "deduction"
+      ]
+    },
+    {
+      "id": "childcare",
+      "label": "Children and families",
+      "keywords": [
+        "child care",
+        "childcare",
+        "child tax credit",
+        "families",
+        "paid family leave"
+      ]
+    },
+    {
+      "id": "guns",
+      "label": "Gun safety",
+      "keywords": [
+        "gun",
+        "guns",
+        "firearm",
+        "background check",
+        "assault weapons"
+      ]
+    },
+    {
+      "id": "justice",
+      "label": "Justice",
+      "keywords": [
+        "criminal justice",
+        "prison",
+        "sentencing",
+        "courts",
+        "bail"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "expand-child-tax-credit",
+      "section": "platform",
+      "title": "Keep fighting to expand the Child Tax Credit to give working families with kids direct relief",
+      "plainTitle": "Expand the Child Tax Credit",
+      "summary": "The campaign page says: “Hakeem will keep fighting to expand the Child Tax Credit to provide direct relief to working families with kids.” Under \"Lower Costs\", the platform commits to expanding the Child Tax Credit as direct relief for working families with children.",
+      "topics": [
+        "childcare",
+        "taxes"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-26",
+        "lastUpdated": "2024-12-26"
+      },
+      "rationale": "No official record of progress found: Jeffries's 119th Congress sponsored bills are reserved placeholder numbers, none doing this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241226003428/https://hakeemjeffries.com/issues/",
+          "title": "Hakeem on the Issues (campaign site, archived December 26, 2024)",
+          "publisher": "Jeffries for Congress, via Internet Archive",
+          "date": "2024-12-26"
+        }
+      ]
+    },
+    {
+      "id": "universal-background-checks",
+      "section": "platform",
+      "title": "Universal background checks for firearm purchases",
+      "plainTitle": "Require background checks on all gun sales",
+      "summary": "The campaign page says: “In Congress, Hakeem has been a leader on gun violence prevention legislation, pushing for commonsense measures like universal background checks for firearm purchases and a ban on assault weapons that belong in war zones, not in our streets.” The platform says Jeffries is pushing for universal background checks on firearm purchases.",
+      "topics": [
+        "guns"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-26",
+        "lastUpdated": "2024-12-26"
+      },
+      "rationale": "No official record of progress found: Jeffries's 119th Congress sponsored bills are reserved placeholder numbers, none doing this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241226003428/https://hakeemjeffries.com/issues/",
+          "title": "Hakeem on the Issues (campaign site, archived December 26, 2024)",
+          "publisher": "Jeffries for Congress, via Internet Archive",
+          "date": "2024-12-26"
+        }
+      ]
+    },
+    {
+      "id": "assault-weapons-ban",
+      "section": "platform",
+      "title": "A ban on assault weapons",
+      "plainTitle": "Ban assault weapons",
+      "summary": "The campaign page says: “In Congress, Hakeem has been a leader on gun violence prevention legislation, pushing for commonsense measures like universal background checks for firearm purchases and a ban on assault weapons that belong in war zones, not in our streets.” The platform says Jeffries is pushing for a ban on assault weapons, which it says \"belong in war zones, not in our streets\".",
+      "topics": [
+        "guns"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-26",
+        "lastUpdated": "2024-12-26"
+      },
+      "rationale": "No official record of progress found: Jeffries's 119th Congress sponsored bills are reserved placeholder numbers, none doing this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241226003428/https://hakeemjeffries.com/issues/",
+          "title": "Hakeem on the Issues (campaign site, archived December 26, 2024)",
+          "publisher": "Jeffries for Congress, via Internet Archive",
+          "date": "2024-12-26"
+        }
+      ]
+    },
+    {
+      "id": "public-housing-investment",
+      "section": "platform",
+      "title": "Push for a bold investment in public housing to build more units and repair NYCHA developments",
+      "plainTitle": "Invest in building and repairing public housing",
+      "summary": "The campaign page says: “Hakeem continues to push for a bold investment in our nation’s public housing infrastructure, so we can build more units and invest in necessary, long-overdue repairs to existing NYCHA developments.” The platform commits to a major federal investment in public housing, both new units and overdue repairs at existing NYCHA developments.",
+      "topics": [
+        "housing"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-26",
+        "lastUpdated": "2024-12-26"
+      },
+      "rationale": "No official record of progress found: Jeffries's 119th Congress sponsored bills are reserved placeholder numbers, none doing this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241226003428/https://hakeemjeffries.com/issues/",
+          "title": "Hakeem on the Issues (campaign site, archived December 26, 2024)",
+          "publisher": "Jeffries for Congress, via Internet Archive",
+          "date": "2024-12-26"
+        }
+      ]
+    },
+    {
+      "id": "end-crack-powder-disparity",
+      "section": "platform",
+      "title": "End the sentencing disparity between crack and powder cocaine (EQUAL Act)",
+      "plainTitle": "End harsher sentences for crack than powder cocaine",
+      "summary": "The campaign page says: “Hakeem is currently leading the charge to end the unjust disparities in sentencing for crack versus powder cocaine, recently working with Democrats and Republicans to advance the bipartisan EQUAL Act through the House of Representatives.”",
+      "topics": [
+        "justice"
+      ],
+      "status": "not_started",
+      "dates": {
+        "promised": "2024-12-26",
+        "lastUpdated": "2024-12-26"
+      },
+      "rationale": "No official record of progress found: Jeffries's 119th Congress sponsored bills are reserved placeholder numbers, none doing this.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20241226003428/https://hakeemjeffries.com/issues/",
+          "title": "Hakeem on the Issues (campaign site, archived December 26, 2024)",
+          "publisher": "Jeffries for Congress, via Internet Archive",
+          "date": "2024-12-26"
+        }
+      ]
+    }
+  ]
+}
