@@ -15,6 +15,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - `games/<name>/`: party games. Each has its own `wrangler.jsonc` and deploys from its own folder with `npx wrangler deploy`. `games/hub` is the Game Night front page. Folders with only a README are placeholders.
 - `sites/<name>/`: other websites (reelmap, nyc-trains, promise-tracker, sites-hub).
 - `packages/nk-design-system`: the shared design language for the sites.
+- `archive/<name>/`: apps that are no longer live, kept with their history (Black Aces). Not deployed, tested or checked.
 - Root `package.json` is an npm workspace over `games/*`, `sites/*` and `packages/*`.
 
 ## Philosophy
