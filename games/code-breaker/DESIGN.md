@@ -27,11 +27,11 @@ Peg colours are game data, not UI accents, so the eight pegs keep their own colo
 
 ## Dial, the mascot
 
-Dial the safe is the page's one animated hero (blink and a slow needle sway while idle, a wiggle when poked, a squint on a win, wide eyes on a loss). It is flat art recoloured by ink, paper and the accent, kept from the old look. It is the only thing that loops, and the loop is off under reduced motion and when `data-fx` is not `on`. There is no ambient background.
+Dial the safe is the page's one hero drawing. It holds still (Nishant, 2026-12-09: no decorative motion); it only changes pose, squinting on a win and opening its eyes wide on a loss. It is flat art recoloured by ink, paper and the accent, kept from the old look. Nothing loops, and there is no ambient background.
 
 ## Motion
 
-Transform and opacity only, 400ms or less (the mascot loops excepted), one ease (`--f-ease`). Reduced motion turns it all off, through CSS and through `data-fx="off"` set before first paint. No duration scale knob.
+Motion is feedback only: a peg pops in when placed, a scored guess row drops in, the code is revealed at the end, and a sheet rises when it opens. The home and result screens do not animate in. Transform and opacity only, 400ms or less, one ease (`--f-ease`). Reduced motion turns it all off, through CSS and through `data-fx="off"` set before first paint. No duration scale knob.
 
 ## Exceptions on purpose
 
