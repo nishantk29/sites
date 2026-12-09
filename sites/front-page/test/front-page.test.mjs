@@ -11,13 +11,12 @@ const app = path.resolve(here, '..');
 const data = JSON.parse(fs.readFileSync(path.join(app, 'data/groups.json'), 'utf8'));
 const all = [...data.games, ...data.sites];
 
-test('every box has a name, a description, a link on the hatethespurs domain, and a valid colour pair', () => {
+test('every box has a name, a description, a link on the hatethespurs domain, and and no per-box colours', () => {
   assert.ok(data.games.length > 0 && data.sites.length > 0);
   for (const s of all) {
     assert.ok(s.name && s.desc, `missing text for ${s.name}`);
     assert.match(s.href, /^https:\/\/[a-z][a-z0-9-]*\.hatethespurs\.com\/(#[a-z-]+)?$/, `bad link: ${s.href}`);
-    assert.match(s.fill, /^#[0-9A-F]{6}$/i);
-    assert.match(s.text, /^#[0-9A-F]{6}$/i);
+    assert.ok(!('fill' in s) && !('text' in s) && !('mark' in s), `${s.name}: boxes share one style`);
   }
 });
 
@@ -29,16 +28,15 @@ test('no two boxes link to the same place, and no box links to the retired sites
 
 test('the page links every box in order, and nothing else', () => {
   const html = render(data);
-  const links = [...html.matchAll(/class="box" href="([^"]+)"/g)].map((m) => m[1]);
+  const links = [...html.matchAll(/class="row" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, all.map((s) => s.href));
 });
 
-test('the page has one h1, a Games and a Sites section, and no text-only lists of links', () => {
+test('the page has one h1 and one list, with no section headings and no images (the only SVG is the row arrow)', () => {
   const html = render(data);
   assert.equal((html.match(/<h1/g) || []).length, 1);
-  assert.match(html, /<h2 class="title2" id="games">Games<\/h2>/);
-  assert.match(html, /<h2 class="title2" id="sites">Sites<\/h2>/);
-  assert.doesNotMatch(html, /All small sites/);
+  assert.equal((html.match(/<ul/g) || []).length, 1);
+  assert.doesNotMatch(html, /<h2|<img|style="/);
 });
 
 test('the Worker has no route, so it cannot take over the bare domain', () => {

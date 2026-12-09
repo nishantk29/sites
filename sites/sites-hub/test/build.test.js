@@ -16,11 +16,14 @@ test('the built page links every site over https on the main domain', () => {
   for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/[a-z0-9-]+\.hatethespurs\.com\/$/);
 });
 
-test('every screenshot the page uses is in public/shots', () => {
-  for (const [, src] of html.matchAll(/src="\/shots\/([^"]+)"/g)) assert.ok(fs.existsSync(`public/shots/${src}`), src);
+test('the page lists every site once, in file order, with no screenshots', () => {
+  const links = [...html.matchAll(/class="row" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, sites.map((s) => `https://${s.host}.hatethespurs.com/`));
+  assert.doesNotMatch(html, /<img /);
+  assert.equal((html.match(/<h1/g) || []).length, 1);
 });
 
 test('the page is up to date with data/sites.json and credits the alias', () => {
-  assert.ok(html.indexOf(sites[0].name) < html.indexOf('Everything else'), 'first site is featured');
+  for (const s of sites) assert.ok(html.includes(s.name.replace(/&/g, '&amp;')), s.name);
   assert.match(html, /Hate the Spurs/);
 });

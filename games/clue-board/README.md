@@ -19,15 +19,26 @@ public/
   index.html, styles.css      shell and the paper look (family.css and Geist come from the kit)
   js/engine.js                pure rules: play(state, action), viewOf(state, role) (shared by Worker and browser)
   js/room.js                  pure room reducer and per-viewer projections (who may do what, who sees what)
+  js/fresh.js                 loads fresh categories from /api/fresh (3 s timeout, localStorage copy, never blocks a game)
   js/content.js               validation and dealing a pool of categories into boards
   js/app.js, game-ui.js       screens;  editor.js  board editor;  net.js  WebSocket;  store.js  localStorage
   data/categories.json        14 original starter categories and 6 final clues
   sw.js                       offline cache (stamp with npm run stamp)
+src/fresh.js                  live trivia from Open Trivia DB: convert, validate, cache (Worker only)
 src/worker.js                 routes and the SQLite-backed Room Durable Object (WebSocket Hibernation)
 test/                         unit tests (node:test);  test/e2e/room.e2e.mjs  plays a room over real sockets
 ```
 
 Each room is one Durable Object holding the whole board. A phone is sent `viewOf(game, 'player')`: board values only, the current clue's text, and no answer until it is revealed. The Host gets the current answer only.
+
+## Fresh questions
+
+The Host's lobby asks `GET /api/fresh` in the background and adds up to 10 extra categories named `Fresh: <subject>` to the pool. The built-in set is always there and is what a game uses if the fetch is slow (3 seconds), fails or returns nothing; starting a game never waits for it. The lobby says "Fresh questions loaded." or "Using the built-in set."
+
+- **Source:** [Open Trivia DB](https://opentdb.com), free, no key. Only the Worker calls it, with a category id and nothing else, so no user data leaves. It allows 1 request per 5 seconds per IP, so the Worker fetches one subject at a time, at most once every 6 seconds, backs off for a minute on a rate-limit answer, and keeps results in the Cache API for 12 hours. The browser keeps its copy in localStorage for 6 hours (`cb.fresh`). Session tokens are not used: the Worker is stateless and the cache already avoids repeats within a day.
+- **Safety:** only 10 family-safe subjects (general knowledge, science and nature, geography, history, art, film, music, sports, animals, mythology), a word block list, and only questions that still make sense without their answer choices. HTML entities are decoded, anything with markup characters is dropped, text is capped (clue 280, answer 90, name 40), and the browser re-validates it all and renders text only.
+- **Service worker:** `/api/*` is never cached by `public/sw.js`.
+- **Tests:** `test/fresh.test.js` uses a stubbed fetch (success, timeout, bad JSON, entities, cap, fallback, rate limit).
 
 ## Run and test
 

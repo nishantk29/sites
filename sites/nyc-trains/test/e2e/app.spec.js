@@ -25,7 +25,7 @@ test('shows real arrivals for the default stops', async ({ page }) => {
 
 test('picker searches, adds and the stop can be removed', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Add a stop' }).click();
+  await page.getByRole('button', { name: 'Add stop' }).click();
   const picker = page.getByTestId('picker');
   await expect(picker).toBeVisible();
   await picker.getByRole('searchbox', { name: 'Search stations' }).or(picker.getByLabel('Search stations')).first().fill('grand central');
@@ -74,15 +74,14 @@ test('whole-request failure keeps the page and says it is retrying', async ({ pa
   await expect(page.locator('[data-testid="card"]')).toHaveCount(3);
 });
 
-test('glass only on chrome, solid fallback, theme, targets', async ({ page }, info) => {
+test('flat surfaces (no glass), theme follows the system, targets', async ({ page }, info) => {
   await page.goto('/');
   await expect(page.locator('[data-testid="card"]').first()).toBeVisible();
   const bar = page.getByTestId('topbar');
   const filter = (loc) => loc.evaluate((el) => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter || 'none');
-  expect(await filter(bar)).not.toBe('none');
-  expect(await filter(page.locator('[data-testid="card"]').first())).toBe('none');
-  await page.evaluate(() => document.documentElement.setAttribute('data-solid', ''));
   expect(await filter(bar)).toBe('none');
+  expect(await filter(page.locator('[data-testid="card"]').first())).toBe('none');
+  await expect(page.getByRole('button', { name: 'Settings' })).toHaveCount(0);
 
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const lum = bg.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).reduce((a, b) => a + b, 0) / 3;
