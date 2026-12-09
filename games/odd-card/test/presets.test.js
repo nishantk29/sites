@@ -30,7 +30,7 @@ test('every preset makes a valid game at every player count in its range', () =>
 
 test('there is a preset that fits every table size, and the recommended one is Opening Hand where it fits', () => {
   for (let n = E.MIN_PLAYERS; n <= E.MAX_PLAYERS; n++) { const r = PR.recommendedFor(n); assert.ok(PR.fits(r, n), `${n}`); assert.equal(r.id, 'opening-hand'); }
-  assert.match(PR.needs(PR.PRESETS[5], 6), /Needs 8\+ players\. You have 6\./);
+  assert.match(PR.needs(PR.PRESETS[5], 6), /Needs 8 or more players\. You have 6\./);
   assert.equal(PR.needs(PR.PRESETS[0], 6), '');
 });
 

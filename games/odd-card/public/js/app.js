@@ -80,18 +80,23 @@ function homeHTML() {
   const lastRoom = P.lastRoom();
   const rejoin = lastRoom ? action('rejoin', 'Rejoin', `Room ${esc(lastRoom)}`) : '';
   const resume = g && g.phase !== 'over' ? action('resume', 'Resume game', `Round ${g.round.no}, ${g.names.length} players`) : '';
-  return `<main class="wrap home">${allGamesLink(icons.back())}<header>${oddMascot()}${titleArt()}<h1>The Odd Card</h1><p class="sub">Everyone knows the secret word except one player, the Odd Card. Find them.</p><p class="count">For 4 to 12 players</p></header>
+  return `<main class="wrap home">${allGamesLink(icons.back())}<header>${oddMascot()}${titleArt()}<h1>The Odd Card</h1><p class="sub">Everyone knows the secret word except the Odd Card. Find out who it is.</p><p class="count">For 4 to 12 players</p></header>
   <div class="home-grid"><div class="actions">
-    ${action('play', 'Host a game', 'Everyone on their own phone, or one phone passed around', 'primary')}
+    ${action('play', 'Host a game', 'Play on your own phones, or pass one phone around', 'primary')}
     ${action('phones', 'Join a game', 'Type the room code or scan the QR code')}${rejoin}${resume}
-    ${action('faq', 'Rules &amp; FAQ', 'How to set up, and how points work')}
-    ${action('settings', 'Settings', 'Motion and vibration, and whether the screen stays on')}
+    ${action('faq', 'Rules &amp; FAQ', 'Search the full rules')}
+    ${action('settings', 'Settings', 'Animations, vibration and keeping the screen on')}
   </div>
-  <section class="how"><h2>How to play</h2><ol aria-label="How to play, 4 steps">
-      <li><b>Look.</b> Each player looks at their card in secret, on one passed phone or on their own.</li>
-      <li><b>Clues.</b> Each player says one word that hints at the secret word, for one lap or two. Don’t say the secret word.</li>
-      <li><b>Vote.</b> On three, everyone points at who they think is the Odd Card. If it is right, the Odd Card gets one guess at the word.</li>
-      <li><b>Score.</b> The Odd Card scores for staying hidden. Word Holders score for catching it. First to the target wins.</li></ol></section>
+  <section class="how"><h2>How to play</h2><p class="goal">Catch the Odd Card, or fool everyone if it’s you. First to ${E.DEFAULT_TARGET} points wins.</p>
+    <p class="who">One player taps <b>Host a game</b> and runs the game. They play too. Everyone else taps <b>Join a game</b> and types the room code, or the Host passes one phone around.</p>
+    <ol aria-label="How to play, 5 steps">
+      <li>Press and hold your card to see it, then let go to hide it. Word Holders see the category and the secret word. The Odd Card sees only the category. With 8 or more players there are 2 Odd Cards.</li>
+      <li>Take turns saying one word that hints at the secret word, without saying the word. The Odd Card has to bluff. The phone shows whose turn it is.</li>
+      <li>After one or two laps, vote. On one phone, count to three and point, then the Host taps the player with the most fingers. On your own phones, tap a name.</li>
+      <li>If the vote catches an Odd Card, they get one guess at the secret word. The Host taps <b>Right</b> or <b>Wrong</b>. In Grid mode, they tap the word instead.</li>
+      <li>An Odd Card who isn’t caught scores 2. A caught Odd Card who guesses right scores 1. If they guess wrong, every Word Holder scores 1.</li></ol>
+    <p class="example">For example, the category is Food and the word is Pizza. Mia is the Odd Card. Ben says “cheese”, Ava says “slice”, and Mia says “yummy”. Most people point at Mia, and she guesses “pasta”. That’s wrong, so every Word Holder scores 1.</p>
+    <p class="ends">Scores carry over between rounds. The Host can set the target from ${E.MIN_TARGET} to ${E.MAX_TARGET}. If two players are tied on top when someone reaches it, you play one more round.</p></section>
   </div>${creditsFooter()}</main>`;
 }
 
@@ -102,14 +107,14 @@ function dealBody(g) {
   return stage('felt', `<span class="eyebrow">Round ${r.no}, ${r.mode === 'grid' ? 'grid' : 'classic'} mode</span>${tb}
     <h1 class="mid">Pass the phone around the table</h1>
     <ol class="steps"><li>Each player looks at a secret card. The screen shows whose turn it is.</li>
-    <li>Press and hold the card to look. Let go to hide it, then tap Next.</li>
+    <li>Press and hold the card to look. Let go to hide it, then tap the button below to pass it on.</li>
     <li>${g.names.length} players, ${k} Odd ${plural(k, 'Card', 'Cards')}. ${r.mode === 'grid' ? (E.playOf(g) === 'deal' ? 'After the last player, the table screen shows the 16-word grid.' : 'After the last player, everyone sees the 16-word grid.') : 'The Odd Card sees only the category.'}</li></ol>`);
 }
 
 function passBody(g) {
   const r = g.round;
   return `<div class="cardslot"><p class="cardfor">Pass the phone to <b>${nameOf(r.pass)}</b> (${r.pass + 1} of ${g.names.length})</p>${holdCard('pass')}</div>`
-    + stage('spy', `<p class="note">Only ${nameOf(r.pass)} looks. Press and hold the card, then let go to hide it. Next unlocks after one look.</p>`);
+    + stage('spy', `<p class="note">Only ${nameOf(r.pass)} looks. Press and hold the card to see it. Let go to hide it, then tap the button below.</p>`);
 }
 
 function gridBody(g) {
@@ -122,7 +127,7 @@ function tableBody(g) {
   const r = g.round;
   const tb = `<span class="eyebrow">Round ${r.no}, deal only</span>`;
   if (!r.tableRevealed) return stage('felt', `${tb}<h1 class="mid">Play it out at the table</h1>${lines(E.cueFor(g))}
-    <p class="note">The cards are dealt. Give clues and vote at the table. The app keeps no score. The Host taps Reveal the cards when you are done.</p>${r.mode === 'grid' ? `<p class="note">${GRID_NOTE}</p>${wordGrid(g)}` : ''}`);
+    <p class="note">The cards are dealt. Give clues and vote at the table. The app keeps no score. When you’re done, the Host taps <b>Reveal the cards</b>.</p>${r.mode === 'grid' ? `<p class="note">${GRID_NOTE}</p>${wordGrid(g)}` : ''}`);
   return stage('teal', `${tb}<h1 class="mid">The cards</h1><p class="note">${oddRoleLine(r.spies.length, spiesText(g), r.word, r.category)}</p>`);
 }
 
@@ -134,8 +139,8 @@ function cluesBody(g) {
 }
 
 function voteBody(g) {
-  return stage('gold', `<span class="eyebrow">Vote</span>${lines(E.cueFor(g))}<p class="note"><b>Host:</b> tap the player with the most fingers pointing at them. Tap Tie if no one clearly has the most.</p>
-    <div class="players">${g.names.map((n, i) => `<button class="pbtn" data-act="vote" data-seat="${i}">${esc(n)}</button>`).join('')}<button class="pbtn tie" data-act="vote" data-seat="tie">Tie (no clear winner)</button></div>`);
+  return stage('gold', `<span class="eyebrow">Vote</span>${lines(E.cueFor(g))}<p class="note"><b>Host:</b> tap the player with the most fingers pointing at them. If no one clearly has the most, tap <b>Tie</b>.</p>
+    <div class="players">${g.names.map((n, i) => `<button class="pbtn" data-act="vote" data-seat="${i}">${esc(n)}</button>`).join('')}<button class="pbtn tie" data-act="vote" data-seat="tie">Tie</button></div>`);
 }
 
 function revealBody(g) {
@@ -148,8 +153,8 @@ function revealBody(g) {
 
 function guessBody(g) {
   const r = g.round;
-  const check = r.mode === 'grid' ? `${wordGrid(g, true)}<p class="note">One tap. The app checks the word.</p>`
-    : `<p class="note"><b>Host:</b> did ${nameOf(r.accused)} say the secret word? Anyone else can press and hold the card to check it. Then tap Right or Wrong.</p>${holdCard('word', 'Secret word. Press and hold to check.')}`;
+  const check = r.mode === 'grid' ? `${wordGrid(g, true)}<p class="note">You get one tap. The app checks it.</p>`
+    : `<p class="note"><b>Host:</b> did ${nameOf(r.accused)} say the secret word? Anyone else can press and hold the card to check. Then tap <b>Right</b> or <b>Wrong</b>.</p>${holdCard('word', 'Secret word. Press and hold to check it.')}`;
   return stage('spy', `<span class="eyebrow">Guess</span><div class="big">${nameOf(r.accused)}</div>${lines(E.cueFor(g))}${check}`);
 }
 
@@ -194,7 +199,7 @@ function gameHTML() {
 function menuSheet() {
   const g = G();
   const conf = T.confirm ? `<div class="confirm"><p>Restart the game? Scores will be lost, and you go back to setup.</p><div class="row2"><button class="mbtn danger" data-act="newYes">Restart game</button><button class="mbtn" data-act="newNo">Keep playing</button></div></div>` : '';
-  return `<h2>Host Menu</h2><div class="menu">
+  return `<h2>Host menu</h2><div class="menu">
     <button class="mbtn" data-act="undo" ${g && E.canUndo(g) ? '' : 'disabled'}>Undo</button>
     ${g && E.playOf(g) === 'deal' ? '' : '<button class="mbtn" data-act="history">Round history</button>'}
     <button class="mbtn" data-act="faq">Rules &amp; FAQ</button>
