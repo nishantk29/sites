@@ -89,7 +89,7 @@ try {
   }));
   L.check('host: aria-expanded is true', (await expanded(host.page)) === 'true');
   L.check('host: focus moves into the sheet', await host.page.evaluate(() => !!document.activeElement?.closest('.menu-sh .sheet')));
-  L.check('host: rows are Table log, Show QR, Leave table', JSON.stringify(await rows(host.page)) === '["Table log","Show QR","Leave table"]', await rows(host.page));
+  L.check('host: rows are Table log, Show QR, Leave table', JSON.stringify(await rows(host.page)) === '["Table log","Show QR code","Leave table"]', await rows(host.page));
   L.check('host: every button in the sheet is at least 44px tall', (await host.page.locator('.menu-sh button').evaluateAll((b) => b.every((x) => x.getBoundingClientRect().height >= 44))));
   L.check('reduced motion: no transform animation, the sheet is in place', (await moving(host.page)) === 0 && (await host.page.evaluate(() => getComputedStyle(document.querySelector('.menu-sh .sheet')).transform)) === 'none');
   await shot(host, 'more-pill-host-open-390');
@@ -97,10 +97,10 @@ try {
   // Show QR / Hide QR inside the sheet
   await host.page.locator('.menu-sh [data-act="qr"]').click();
   L.check('Show QR: the QR box and room code render in the sheet', await host.page.locator('.menu-sh .qrbox svg').isVisible() && (await host.page.locator('.menu-sh .sheet').innerText()).includes(code));
-  L.check('Show QR: the sheet stays open, the row says Hide QR and keeps focus', (await isOpen(host.page)) && (await host.page.evaluate(() => document.activeElement?.dataset.act)) === 'qr' && (await rows(host.page))[1] === 'Hide QR');
+  L.check('Show QR: the sheet stays open, the row says Hide QR and keeps focus', (await isOpen(host.page)) && (await host.page.evaluate(() => document.activeElement?.dataset.act)) === 'qr' && (await rows(host.page))[1] === 'Hide QR code');
   await shot(host, 'more-pill-host-qr-390');
   await host.page.locator('.menu-sh [data-act="qr"]').click();
-  L.check('Hide QR: the QR box goes', (await host.page.locator('.menu-sh .qrbox').count()) === 0 && (await rows(host.page))[1] === 'Show QR');
+  L.check('Hide QR: the QR box goes', (await host.page.locator('.menu-sh .qrbox').count()) === 0 && (await rows(host.page))[1] === 'Show QR code');
 
   // Escape
   await host.page.keyboard.press('Escape');
