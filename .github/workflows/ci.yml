@@ -76,7 +76,13 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
           npm i playwright @axe-core/playwright >/dev/null
-          npx playwright install --with-deps chromium >/dev/null
+          # The browser itself, then its system libraries. Runner images change which font packages exist
+          # (image 20261207 dropped some that --with-deps asks for), and the stock image already has what Chromium
+          # needs to start. So a failed library install is a warning, not a stop; the last line launches Chromium
+          # once, so the step still fails if the browser can't start.
+          npx playwright install chromium >/dev/null
+          npx playwright install-deps chromium >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed on this runner image; using the image's own libraries"
+          node -e "require('playwright').chromium.launch().then(b => b.close())"
       - name: Browser smoke, design guide and accessibility
         if: ${{ steps.apps.outputs.list != '' }}
         env:
