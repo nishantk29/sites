@@ -1,7 +1,8 @@
 # Docs screenshots in light and dark, started by hand (Actions tab, or gh workflow run capture-screens.yml).
 # Runs the app with wrangler dev on the runner, so rooms work, then scripts/capture-screens.mjs saves each screen in
-# both schemes and keeps them as the "screens" artifact. It deploys nothing and needs no secrets; commit the pictures
-# you want in the app's docs/ folder through a pull request.
+# both schemes and keeps them as the "screens" artifact. With "into" set, it also commits them to that folder of the
+# app on a new branch, claude/screens-<run id>, for a normal pull request; it never pushes to main. It deploys
+# nothing and uses no secret.
 name: Capture screens
 
 on:
@@ -13,9 +14,13 @@ on:
       screens:
         description: Space-separated name=path pairs, for example home=/ rules=/#/rules join=/#/join/{code}
         required: true
+      into:
+        description: Optional docs folder inside the app to commit the pictures to, for example docs/restyle-2026-12-03
+        required: false
+        default: ''
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   capture:
@@ -52,3 +57,18 @@ jobs:
           name: screens
           path: ${{ runner.temp }}/screens
           retention-days: 14
+      - name: Commit to a new branch
+        if: ${{ inputs.into != '' }}
+        env:
+          APP: ${{ inputs.app }}
+          INTO: ${{ inputs.into }}
+          RUN: ${{ github.run_id }}
+        run: |
+          echo "$INTO" | grep -Eq '^docs/[A-Za-z0-9._/-]+$' && ! echo "$INTO" | grep -q '\.\.' || { echo "into must be a folder under docs/"; exit 1; }
+          mkdir -p "$APP/$INTO" && cp "$RUNNER_TEMP"/screens/*.png "$APP/$INTO/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "claude/screens-$RUN"
+          git add "$APP/$INTO"
+          git commit -m "Screens for $APP in light and dark (Capture screens run $RUN)"
+          git push origin "claude/screens-$RUN"
