@@ -141,5 +141,17 @@ window.GAMES = [
     about: "One phone sits in the middle of the table and shows one question at a time. Pick Family or Friends, then a level, or Mix them all. Nobody scores or wins, and Keep saves a question you like to this phone.",
     color: "#F59E6C", ink: "#2A1606",
     mark: '<rect x="11" y="6" width="24" height="34" rx="4" opacity=".55"/><rect x="19" y="10" width="24" height="34" rx="4"/><circle cx="31" cy="26" r="2.6" style="fill:var(--c)"/>'
+  },
+  {
+    id: "imposter", visible: true, kind: "game",
+    name: "Imposter Night",
+    href: "https://imposter.hatethespurs.com",
+    players: "4 to 10 players", min: 4, max: 10,
+    situations: ["big-group", "living-room"], styles: ["secret-roles", "one-phone", "own-phones"],
+    tag: "Draw together. Spot the one who is faking it.",
+    about: "Everyone gets the same secret word except one imposter, who only sees the category. Take turns adding one line or sticker to a shared canvas, then vote on who was faking it. A caught imposter can still win by guessing the word. Pass one phone around, or use your own phones with a room code.",
+    alt: ["Drawing", "Draw", "Sketch", "Fake Artist", "Imposter"],
+    color: "#F0488C", ink: "#2A0615",
+    mark: '<rect x="6" y="8" width="36" height="32" rx="3" opacity=".55"/><path d="M11 32C16 16 22 36 28 22S35 15 38 13" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/><circle cx="34" cy="33" r="5"/>'
   }
 ];
