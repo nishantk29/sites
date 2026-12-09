@@ -115,7 +115,7 @@ export class Room extends DurableObject {
 
   async webSocketMessage(ws, raw) {
     await this.ready;
-    if (!this.room) { this.send(ws, { type: 'fatal', error: 'This room has expired.' }); ws.close(1000, 'gone'); return; }
+    if (!this.room) { this.send(ws, { type: 'fatal', error: 'This room has closed. Ask the Host for a new room code.' }); ws.close(1000, 'gone'); return; }
     if (typeof raw !== 'string') return;
     if (raw.length > MAX_MSG) { this.send(ws, { type: 'error', error: 'That message was too big to send.' }); return; }
     let msg; try { msg = JSON.parse(raw); } catch { return; }

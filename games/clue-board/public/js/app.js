@@ -63,10 +63,10 @@ async function createRoom() {
     await needStarter();
     const r = await fetch('/api/create', { method: 'POST' });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Could not create a room.');
+    if (!r.ok) throw new Error(d.error || 'Couldn’t start a room. Try again.');
     session.save({ code: d.code, hostKey: d.hostKey, host: true });
     S.kind = 'room'; S.screen = 'lobby'; join({ code: d.code, host: true, hostKey: d.hostKey, name: 'Host' });
-  } catch (e) { S.error = navigator.onLine ? e.message : 'Rooms need a connection. One phone works offline.'; render(); }
+  } catch (e) { S.error = navigator.onLine ? e.message : 'You need a connection to host a room. To play offline, use the Play on one phone button.'; render(); }
 }
 
 function join({ code, name, host, hostKey }) {
@@ -102,27 +102,37 @@ function leave() {
 function home() {
   const saved = localStore.load();
   return h('main', { class: 'wrap' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, 'Clue Board'),
-    h('p', { class: 'lede' }, 'Trivia on a big board. Pick a clue, buzz in from your phone, and bet it all on the final.'),
+    h('p', { class: 'lede' }, 'A trivia game for a group. One person hosts and reads the clues. Everyone else buzzes in from their own phone.'),
     h('div', { class: 'spacer' }),
     S.error ? h('p', { class: 'error', role: 'alert' }, S.error) : null,
     h('div', { class: 'stack' },
       btn('Host a game', createRoom, 'primary'),
       btn('Join a game', () => { S.screen = 'join'; render(); }),
-      btn('One phone, no room', async () => { await needStarter(); newLocal(); render(); }),
+      btn('Play on one phone', async () => { await needStarter(); newLocal(); render(); }),
       saved?.game && saved.phase !== 'lobby' ? btn('Resume one-phone game', async () => { await needStarter(); resumeLocal(); render(); }) : null,
-      btn('Board editor', async () => { await needStarter(); S.screen = 'editor'; render(); }),
+      btn('Edit clues', async () => { await needStarter(); S.screen = 'editor'; render(); }),
       btn('How to play', () => { S.screen = 'how'; render(); }),
       link('All games', 'https://gamenight.hatethespurs.com/')));
 }
 
 function how() {
-  const p = (t) => h('p', { class: 'lede' }, t);
+  const b = (t) => h('strong', {}, t);
+  const p = (...kids) => h('p', { class: 'lede' }, ...kids);
   return h('main', { class: 'wrap' }, title('How to play'),
-    p('Each round has a board of six categories with five clues each. The player in control picks a clue. The Host reads it and opens the buzzers. First to buzz answers out loud.'),
-    p('The Host judges: right adds the clue value and gives you control; wrong takes it away and reopens the buzzers for everyone else.'),
-    p('Some clues are wager clues. Only the player in control plays one, and bets from 5 up to their score (or the top clue value if that is more).'),
-    p('Round two doubles the values. Then everyone with a positive score makes a secret wager and answers the final clue on paper. Most money wins.'),
-    p('Teams: players share a team score. One phone: the Host taps who buzzed, and the phone is the whole game.'),
+    h('p', { class: 'lede goal' }, 'Have the highest score after the final clue.'),
+    p('One person is the Host. The Host runs the game on a phone or laptop, reads the clues out loud and judges the answers, but doesn’t play.'),
+    p('Everyone else joins on their own phone: tap ', b('Join a game'), ' and type the room code from the Host’s screen. To play with just one phone, the Host taps ', b('Play on one phone'), ' and taps the name of whoever calls out first.'),
+    h('ol', { class: 'steps' },
+      h('li', {}, 'The player in control picks a clue from the board. A random player picks first.'),
+      h('li', {}, 'The Host reads the clue out loud, then taps ', b('Open buzzers'), '.'),
+      h('li', {}, 'Tap ', b('Buzz in'), ' on your phone. Whoever buzzes first answers out loud.'),
+      h('li', {}, 'If you’re right, the Host taps ', b('Right'), '. You win the clue’s value and pick the next clue.'),
+      h('li', {}, 'If you’re wrong, the Host taps ', b('Wrong'), '. You lose the clue’s value, and the buzzers open for everyone else.'),
+      h('li', {}, 'If nobody gets it, the Host taps ', b('Reveal answer'), '. Nobody scores.')),
+    h('p', { class: 'muted example' }, 'For example, Priya picks Space for $400: “Galileo spotted four big moons circling this gas giant.” Sam buzzes first and says Saturn. The Host taps ', b('Wrong'), ', so Sam loses $400 and the buzzers open again. Priya buzzes and says Jupiter. The Host taps ', b('Right'), ', so Priya wins $400 and picks next.'),
+    p('A few clues are secret wager clues. If you pick one, only you play it. You wager from $5 up to your score, or up to the board’s top value ($1,000, or $2,000 in round 2) if your score is lower. If you’re right you win your wager, and if you’re wrong you lose it.'),
+    p('Round 2 doubles every value, and the lowest score picks first. After the last round comes the final clue. Everyone with more than $0 makes a secret wager of up to their whole score and writes their answer on paper. The Host judges from the lowest score up, and the highest score wins.'),
+    p('In teams, each team shares one score, and if one player misses, the whole team is locked out of that clue.'),
     h('div', { class: 'spacer' }), btn('Back', () => { S.screen = 'home'; render(); }, 'primary'));
 }
 
@@ -134,9 +144,9 @@ function joinScreen() {
     h('form', { class: 'stack', onsubmit: async (e) => {
       e.preventDefault();
       const c = (drafts['j-code'] || '').trim().toUpperCase(); const n = (drafts['j-name'] || '').trim();
-      if (!/^[A-Z]{6}$/.test(c)) { S.error = 'The code is 6 letters.'; return render(); }
-      if (!n) { S.error = 'Type a name to join.'; return render(); }
-      try { const r = await fetch(`/api/room/${c}`); if (!(await r.json()).exists) { S.error = 'No room with that code.'; return render(); } } catch { S.error = 'Could not reach the game. Check your connection.'; return render(); }
+      if (!/^[A-Z]{6}$/.test(c)) { S.error = 'A room code is 6 letters. Check the code on the Host’s screen.'; return render(); }
+      if (!n) { S.error = 'Type your name to join.'; return render(); }
+      try { const r = await fetch(`/api/room/${c}`); if (!(await r.json()).exists) { S.error = 'There’s no room with that code. Check the code on the Host’s screen.'; return render(); } } catch { S.error = 'Couldn’t reach the game. Check your connection and try again.'; return render(); }
       session.clear(); join({ code: c, name: n });
     } }, h('label', { for: 'j-code' }, 'Room code'), code, h('label', { for: 'j-name' }, 'Your name'), name,
     S.error ? h('p', { class: 'error', role: 'alert' }, S.error) : null,
@@ -157,13 +167,14 @@ function lobby() {
     teams ? h('select', { 'aria-label': `Team for ${p.name}`, disabled: !host && p.id !== st.me?.id, onchange: (e) => api.send({ type: 'team', id: p.id, team: Number(e.target.value) }) },
       [...Array(L.settings.teams).keys()].map((i) => h('option', { value: i + 1, selected: p.team === i + 1 }, `Team ${i + 1}`))) : null,
     host ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'aria-label': `Remove ${p.name}`, onclick: () => api.send({ type: 'kick', id: p.id }) }, 'Remove') : null));
-  const out = [title(S.kind === 'local' ? 'One phone' : 'Lobby')];
+  const out = [title(S.kind === 'local' ? 'Set up the game' : 'Lobby')];
   if (S.kind === 'room' && host) out.push(h('div', { class: 'codebox' }, h('p', { class: 'label' }, 'Room code'), h('p', { class: 'code', 'aria-label': code.split('').join(' ') }, code),
-    h('p', { class: 'muted' }, `Players go to ${location.host}, tap Join a game and type the code, or open ${url}`),
-    h('p', { class: 'muted' }, `For a TV, open ${location.origin}/#tv=${code} on a laptop.`)));
-  if (S.kind === 'room' && !host) out.push(h('p', { class: 'lede' }, `You are in room ${code}. Waiting for the Host to start.`));
-  if (S.kind === 'tv') out.push(h('div', { class: 'codebox' }, h('p', { class: 'label' }, 'Join at ' + location.host), h('p', { class: 'code' }, code)));
-  out.push(h('h3', { class: 'sub' }, `Players (${seated.length}/${MAX_PLAYERS})`), seated.length ? h('ul', { class: 'plist' }, rows) : h('p', { class: 'muted' }, 'Nobody has joined yet.'));
+    h('p', { class: 'muted' }, `Players open ${location.host} on their phones, tap `, h('strong', {}, 'Join a game'), ` and type this code. Or they can open ${url}`),
+    h('p', { class: 'muted' }, `To show the board on a TV, open ${location.origin}/#tv=${code} on a laptop connected to it. The TV never shows an answer.`)));
+  if (S.kind === 'room' && !host) out.push(h('p', { class: 'lede' }, `You’re in room ${code}. The game starts when the Host taps `, h('strong', {}, 'Start game'), '.'));
+  if (S.kind === 'tv') out.push(h('div', { class: 'codebox' }, h('p', { class: 'label' }, `To join, go to ${location.host} and type`), h('p', { class: 'code' }, code)));
+  const empty = S.kind === 'local' ? ['No players yet. Type each player’s name below and tap ', h('strong', {}, 'Add player'), '.'] : host ? 'Nobody has joined yet. Share the room code above.' : 'Nobody has joined yet.';
+  out.push(h('h3', { class: 'sub' }, `Players (${seated.length} of ${MAX_PLAYERS})`), seated.length ? h('ul', { class: 'plist' }, rows) : h('p', { class: 'muted' }, empty));
   if (S.kind === 'local' && host) {
     const nm = field('l-name', { maxlength: 20, 'aria-label': 'Player name', placeholder: 'Player name', autocomplete: 'off' });
     out.push(h('form', { class: 'addrow', onsubmit: (e) => { e.preventDefault(); const n = (drafts['l-name'] || '').trim(); delete drafts['l-name']; if (n) localSend({ type: 'join', name: n }); else render(); } },
@@ -176,13 +187,13 @@ function lobby() {
       h('div', { class: 'f-btn-row' }, opt('Everyone for themselves', !teams, () => api.send({ type: 'settings', mode: 'players' })), opt('Teams', teams, () => api.send({ type: 'settings', mode: 'teams' }))),
       teams ? h('div', { class: 'f-btn-row' }, [2, 3, 4].filter((n) => n <= MAX_TEAMS).map((n) => opt(`${n} teams`, L.settings.teams === n, () => api.send({ type: 'settings', teams: n })))) : null,
       h('div', { class: 'f-btn-row' }, opt('Two rounds', rounds === 2, () => { S.rounds = 2; localSettingRounds(2); }), opt('One round', rounds === 1, () => { S.rounds = 1; localSettingRounds(1); })),
-      h('p', { class: 'muted' }, `${poolNow.categories.length} categories and ${poolNow.finals.length} final clues in your pool. Two rounds need ${COLS * 2} categories, one round ${COLS}.`),
+      h('p', { class: 'muted' }, `You have ${poolNow.categories.length} categories and ${poolNow.finals.length} final clues ticked. Two rounds use ${COLS * 2} categories, and one round uses ${COLS}.`),
       h('p', { class: 'muted', role: 'status' }, freshLine(S.freshState)),
-      btn('Board editor', () => { S.screen = 'editor'; render(); }));
+      btn('Edit clues', () => { S.screen = 'editor'; render(); }));
     if (S.error) out.push(h('p', { class: 'error', role: 'alert' }, S.error));
     out.push(h('div', { class: 'spacer' }), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: () => startGame(api, poolNow, rounds) }, 'Start game'));
   } else if (S.kind === 'room') {
-    if (teams) out.push(h('p', { class: 'muted' }, 'The Host set up teams. Pick yours in the list above.'));
+    if (teams) out.push(h('p', { class: 'muted' }, 'The Host set up teams. Pick your team next to your name above.'));
   }
   out.push(btn('Leave', leave));
   return h('main', { class: 'wrap lobby' }, out);
@@ -198,7 +209,7 @@ function startGame(api, poolNow, rounds) {
 function localSettingRounds(n) { S.rounds = n; render(); }
 
 function waiting() {
-  return h('main', { class: 'wrap' }, h('p', { class: 'lede', role: 'status' }, S.net === 'offline' ? 'Reconnecting…' : 'Joining the room…'),
+  return h('main', { class: 'wrap' }, h('p', { class: 'lede', role: 'status' }, S.net === 'offline' ? 'You’re offline. Trying to reconnect…' : 'Joining the room…'),
     S.error ? h('p', { class: 'error', role: 'alert' }, S.error) : null, h('div', { class: 'spacer' }), btn('Cancel', leave));
 }
 
@@ -215,7 +226,7 @@ function build() {
     if (!st?.game) return waiting();
     const el = gameScreen(st, S.kind === 'local' ? localApi() : roomApi());
     if (S.error) el.prepend(h('p', { class: 'error', role: 'alert' }, S.error));
-    if (S.net === 'offline') el.prepend(h('p', { class: 'error', role: 'status' }, 'Offline. Reconnecting…'));
+    if (S.net === 'offline') el.prepend(h('p', { class: 'error', role: 'status' }, 'You’re offline. Trying to reconnect…'));
     return el;
   }
   return home();

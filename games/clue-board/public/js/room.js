@@ -56,13 +56,13 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     const name = cleanName(msg.name);
     if (!name) return err('Type a name to join.');
     if (msg.hostKey) {
-      if (msg.hostKey !== room.hostKey) return err('That host key does not match.');
+      if (msg.hostKey !== room.hostKey) return err('This device isn’t the Host of that room.');
       const existing = room.players.find((p) => p.host);
       if (existing) { existing.token = randToken(rng); return ok({ playerId: existing.id, token: existing.token, host: true }); }
     }
-    if (room.phase !== 'lobby') return err('This game already started.');
-    if (!msg.hostKey && room.players.filter((p) => !p.host).length >= MAX_PLAYERS) return err('This room is full.');
-    if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name.');
+    if (room.phase !== 'lobby') return err('This game already started. You can join when the Host is back in the lobby.');
+    if (!msg.hostKey && room.players.filter((p) => !p.host).length >= MAX_PLAYERS) return err(`This room is full. It holds ${MAX_PLAYERS} players.`);
+    if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Pick a different one.');
     const p = { id: `p${room.nextId++}`, name, token: randToken(rng), host: !!msg.hostKey, team: 1 };
     room.players.push(p);
     return ok({ playerId: p.id, token: p.token, host: p.host });
@@ -79,7 +79,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       return ok();
     }
     case 'team': {
-      if (room.phase !== 'lobby' || room.settings.mode !== 'teams') return err('Teams are not in use.');
+      if (room.phase !== 'lobby' || room.settings.mode !== 'teams') return err('This game isn’t using teams.');
       const target = isHost && msg.id ? byId(room, msg.id) : me;
       if (!target || target.host || !Number.isInteger(msg.team) || msg.team < 1 || msg.team > room.settings.teams) return err('Pick a team.');
       target.team = msg.team;
@@ -89,7 +89,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       const no = hostOnly(); if (no) return no;
       if (room.phase !== 'lobby') return err('You can only remove players before the game starts.');
       const i = room.players.findIndex((p) => p.id === msg.id && !p.host);
-      if (i < 0) return err('No such player.');
+      if (i < 0) return err('That player isn’t in the room.');
       room.players.splice(i, 1);
       return ok();
     }
@@ -105,17 +105,17 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     }
     default: break;
   }
-  if (!g) return err('The game has not started.');
+  if (!g) return err('The game hasn’t started yet.');
 
   const myUnit = unitFor(room, me);
   const run = (action) => { const r = E.play(room.game, action); if (r.error) return err(r.error); room.game = r.state; return ok(); };
   const controls = isHost || (myUnit && myUnit === g.control);
 
   switch (msg.type) {
-    case 'pick': if (!controls) return err('Only the player in control picks.'); return run({ type: 'PICK', col: msg.col, row: msg.row });
-    case 'dd_wager': if (!controls) return err('Only the player in control wagers.'); return run({ type: 'DD_WAGER', wager: msg.wager });
+    case 'pick': if (!controls) return err('Only the player in control can pick a clue.'); return run({ type: 'PICK', col: msg.col, row: msg.row });
+    case 'dd_wager': if (!controls) return err('Only the player in control can wager on this clue.'); return run({ type: 'DD_WAGER', wager: msg.wager });
     case 'buzz': {
-      if (isHost) return err('The Host does not buzz.');
+      if (isHost) return err('The Host does not buzz in.');
       return run({ type: 'BUZZ', unit: myUnit });
     }
     case 'final_wager': {
