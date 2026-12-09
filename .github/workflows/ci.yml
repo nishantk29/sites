@@ -28,10 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+node-version: 24
       - name: Repo tests (kit drift, workflows)
         run: npm test
       - name: Site checklist (every app)
@@ -39,54 +41,96 @@ jobs:
       - name: Find the apps to check
         id: apps
         run: |
-          base="${{ github.event.pull_request.base.sha }}"
-          changed=$(git diff --name-only "$base"...HEAD)
-          touched=$(echo "$changed" | awk -F/ '($1=="games"||$1=="sites")&&NF>2{print $1"/"$2}' | sort -u)
-          touched=$(for a in $touched; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
-          if echo "$changed" | grep -qE '^(scripts/(check-basics|smoke-browser|ci-strict)|\.github/workflows/)'; then
-            apps=$(ls -d games/*/ sites/*/ | sed 's#/$##'); apps=$(for a in $apps; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
-          else
-            apps="$touched"
-          fi
-          echo "Unit tests for: $touched"; echo "Basics and browser checks for: $apps"
-          { echo "list<<EOF"; echo "$apps"; echo "EOF"; echo "touched<<EOF"; echo "$touched"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+base="${{ github.event.pull_request.base.sha }}"
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+changed=$(git diff --name-only "$base"...HEAD)
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+touched=$(echo "$changed" | awk -F/ '($1=="games"||$1=="sites")&&NF>2{print $1"/"$2}' | sort -u)
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+touched=$(for a in $touched; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+if echo "$changed" | grep -qE '^(scripts/(check-basics|smoke-browser|ci-strict)|\.github/workflows/)'; then
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+  apps=$(ls -d games/*/ sites/*/ | sed 's#/$##'); apps=$(for a in $apps; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+else
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+  apps="$touched"
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+fi
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+echo "Unit tests for: $touched"; echo "Basics and browser checks for: $apps"
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+{ echo "list<<EOF"; echo "$apps"; echo "EOF"; echo "touched<<EOF"; echo "$touched"; echo "EOF"; } >> "$GITHUB_OUTPUT"
       - name: Tests for each changed app
         env:
-          APPS: ${{ steps.apps.outputs.touched }}
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+APPS: ${{ steps.apps.outputs.touched }}
         run: |
-          set -e
-          for app in $APPS; do
-            echo "::group::$app"
-            if node -e 'process.exit(require("./'"$app"'/package.json").scripts?.test?0:1)' 2>/dev/null; then
-              (cd "$app" && { [ -f package-lock.json ] && npm ci --no-workspaces || true; } && npm test)
-            else echo "No test script in $app; skipping."; fi
-            echo "::endgroup::"
-          done
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+set -e
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+for app in $APPS; do
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+  echo "::group::$app"
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+  if node -e 'process.exit(require("./'"$app"'/package.json").scripts?.test?0:1)' 2>/dev/null; then
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+    (cd "$app" && { [ -f package-lock.json ] && npm ci --no-workspaces || true; } && npm test)
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+  else echo "No test script in $app; skipping."; fi
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+  echo "::endgroup::"
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+done
       - name: Basics
         env:
-          APPS: ${{ steps.apps.outputs.list }}
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+APPS: ${{ steps.apps.outputs.list }}
         run: '[ -z "$APPS" ] || node scripts/check-basics.mjs $APPS'
       - name: Design detector (Impeccable, warnings; strict apps fail)
         if: ${{ steps.apps.outputs.list != '' }}
         env:
-          APPS: ${{ steps.apps.outputs.list }}
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+APPS: ${{ steps.apps.outputs.list }}
         run: '[ -z "$APPS" ] || node scripts/check-impeccable.mjs $APPS'
       - name: Install the browser
         if: ${{ steps.apps.outputs.list != '' }}
         run: |
-          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
-          npm i playwright @axe-core/playwright >/dev/null
-          npx playwright install --with-deps chromium >/dev/null
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+npm i playwright @axe-core/playwright >/dev/null
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+# The browser itself, then its system libraries. Runner images change which font packages exist
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+# (image 20261207 dropped some that --with-deps asks for), and the stock image already has what Chromium
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+# needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+# if the browser can't actually launch.
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+npx playwright install chromium >/dev/null
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+npx playwright install-deps chromium >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed on this runner image; using the image's own libraries"
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+node -e "require('playwright').chromium.launch().then(b => b.close())"
       - name: Browser smoke, design guide and accessibility
         if: ${{ steps.apps.outputs.list != '' }}
         env:
-          APPS: ${{ steps.apps.outputs.list }}
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+APPS: ${{ steps.apps.outputs.list }}
         run: PW_DIR="$RUNNER_TEMP/pw" SHOTS_DIR="$RUNNER_TEMP/shots" node scripts/smoke-browser.mjs $APPS
       - name: Keep the screenshots
         if: ${{ always() && steps.apps.outputs.list != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: screenshots
-          path: ${{ runner.temp }}/shots
-          retention-days: 14
-          if-no-files-found: ignore
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+name: screenshots
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+path: ${{ runner.temp }}/shots
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+retention-days: 14
+ needs to start. So a failed library install is a warning, not a stop: the smoke step below still fails
+if-no-files-found: ignore
