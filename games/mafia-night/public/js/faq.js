@@ -6,7 +6,7 @@ import { esc } from './state.js';
 import { siteFooter } from './footer.js';
 import { mafiaMarkSvg } from './flair.js';
 
-const SITE = 'mafia.hatethespurs.com';
+const SITE = 'mafianight.hatethespurs.com';
 
 const L = (items) => `<ul>${items.map(([b, d]) => `<li><b>${b}</b>${d ? ` <span>${d}</span>` : ''}</li>`).join('')}</ul>`;
 const H = (t) => `<h3 class="faq-sub">${t}</h3>`;

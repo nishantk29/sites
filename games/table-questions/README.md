@@ -2,7 +2,7 @@
 
 Conversation cards for dinner. One phone in the middle of the table, 2 to 12 people, and nobody scores.
 
-Play at [table.hatethespurs.com](https://table.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
+Play at [tablequestions.hatethespurs.com](https://tablequestions.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
 
 ## Rules
 

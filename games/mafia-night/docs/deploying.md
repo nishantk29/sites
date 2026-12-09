@@ -11,12 +11,12 @@ Repo secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Never commit t
 ```bash
 export CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=...
 npm test && npm run deploy
-BASE=https://mafia.hatethespurs.com node scripts/live-smoke.mjs
+BASE=https://mafianight.hatethespurs.com node scripts/live-smoke.mjs
 ```
 
 ## Domains
 
-- `https://mafia.hatethespurs.com` serves the app directly.
+- `https://mafianight.hatethespurs.com` serves the app directly.
 - The `workers.dev` address stays on (`workers_dev: true`) and preview URLs stay off. `test/deploy-workersdev.test.js` pins both values.
 
 ## Gotchas

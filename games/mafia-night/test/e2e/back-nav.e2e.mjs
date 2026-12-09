@@ -1,7 +1,7 @@
 // E2E (browser, Chromium): Back (page.goBack(), as Android Back or the iOS edge swipe) closes the open sheet first.
 // Covers: the host walkthrough, the host Menu and a seat sheet, a player's Roles sheet; a sheet closed by a tap leaves no
 // extra entry (one Back leaves); Back is never trapped (the next Back leaves); the game still moves on (deal) after.
-// Run: node test/e2e/back-nav.e2e.mjs   (starts wrangler dev)   |   BASE=https://mafia.hatethespurs.com node test/e2e/back-nav.e2e.mjs
+// Run: node test/e2e/back-nav.e2e.mjs   (starts wrangler dev)   |   BASE=https://mafianight.hatethespurs.com node test/e2e/back-nav.e2e.mjs
 import { fileURLToPath } from 'node:url';
 import { ledger, server, launch, phone, checkPhones } from './phones.mjs';
 

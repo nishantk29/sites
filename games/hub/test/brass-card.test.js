@@ -2,11 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadGames } from './lib.mjs';
 
-test('Brass Wallet card: visible, links to brass.hatethespurs.com, and the visible order is the shelf order', () => {
+test('Brass Wallet card: visible, links to brasswallet.hatethespurs.com, and the visible order is the shelf order', () => {
   const games = loadGames();
   const b = games.find((g) => g.id === 'brass');
   assert.ok(b && b.visible, 'brass card is visible');
-  assert.equal(b.href, 'https://brass.hatethespurs.com');
+  assert.equal(b.href, 'https://brasswallet.hatethespurs.com');
   assert.equal(b.name, 'Brass Wallet');
   assert.equal(b.players, '2 to 4 players');
   assert.equal(b.kind, 'helper', 'Brass Wallet is a helper tool, not a game');

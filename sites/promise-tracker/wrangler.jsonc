@@ -20,6 +20,7 @@
     "crons": ["0 13 * * 1", "30 11 * * *"]
   },
   "routes": [
+    { "pattern": "receipts.hatethespurs.com", "custom_domain": true },
     { "pattern": "promises.hatethespurs.com", "custom_domain": true }
   ],
   "workers_dev": false,

@@ -50,9 +50,17 @@ Workflow file: `.github/workflows/deploy-site.yml`, named **Deploy site** in the
 Sites in the list: `front-page`, `nyc-trains`, `promise-tracker`, `sites-hub`.
 
 - `front-page` is preview only. Its `wrangler.jsonc` has no route and `workers_dev: true`, so it deploys to its `workers.dev` address and does not touch hatethespurs.com. Taking over the bare domain needs Nishant's explicit yes and a route change.
-- `reelmap` is not in the list. Its config is `wrangler.toml` (not `wrangler.jsonc`), and it already routes to the live `watch.hatethespurs.com` domain, so it needs its own decision before this workflow can deploy it.
+- `reelmap` is not in the list. Its config is `wrangler.toml` (not `wrangler.jsonc`), and it routes to `reelmap.hatethespurs.com` (with the old `watch.hatethespurs.com` kept), so it needs its own decision before this workflow can deploy it.
 
 The test `scripts/deploy-site-workflow.test.mjs` checks the trigger is manual only and that the list matches the sites with a `wrangler.jsonc`.
+
+## Addresses
+
+Every app's address matches its name. `packages/hosts/hosts.js` is the one list of each app's address and the old
+addresses it used to have. Each app's wrangler config lists the new address first and the old ones after it, and a
+test in `packages/hosts` checks the two agree. On an old address the Worker sends page loads (a browser opening a
+page) to the new address with a 301, keeping the path and query; room, API and WebSocket calls are served on both, so
+games already in progress and installed home-screen apps keep working.
 
 ## Before you deploy a change to a game's `public/` folder
 

@@ -2,7 +2,7 @@
 
 Liar's dice for 2 to 4 players at one table. Pass one phone, let the current player scan a code that shows only their dice, or make a room so everyone plays on their own phone.
 
-Play at [bluff.hatethespurs.com](https://bluff.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
+Play at [bluffdice.hatethespurs.com](https://bluffdice.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
 
 ## Rules
 
@@ -24,4 +24,4 @@ npm test
 
 After any change under `public/`, restamp the service worker: `node scripts/stamp-sw.mjs`. The suite fails on a stale stamp.
 
-`npm run deploy` runs that suite first and will not call Wrangler if a test fails. Deploy also needs `CLOUDFLARE_API_TOKEN` in the environment. The custom domain is `bluff.hatethespurs.com`.
+`npm run deploy` runs that suite first and will not call Wrangler if a test fails. Deploy also needs `CLOUDFLARE_API_TOKEN` in the environment. The custom domain is `bluffdice.hatethespurs.com`.

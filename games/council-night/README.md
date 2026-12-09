@@ -2,8 +2,8 @@
 
 A hidden-role voting game for 5 to 10 people in the same room, played on their own phones in the browser.
 
-**Play it: [gilded.hatethespurs.com](https://gilded.hatethespurs.com)**
-[![Live site](https://img.shields.io/badge/live-gilded.hatethespurs.com-e8792b?style=flat)](https://gilded.hatethespurs.com)
+**Play it: [gildedchamber.hatethespurs.com](https://gildedchamber.hatethespurs.com)**
+[![Live site](https://img.shields.io/badge/live-gildedchamber.hatethespurs.com-e8792b?style=flat)](https://gildedchamber.hatethespurs.com)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable_Objects-SQLite-f38020?style=flat)
 ![PWA](https://img.shields.io/badge/PWA-offline_ready-5a0fc8?style=flat)
@@ -104,7 +104,7 @@ Actions workflow is in `docs/github-workflows/deploy.yml`. See [docs/deploying.m
 - An original game in the hidden-role policy family. The names, wording and art are its own.
 - Fonts: Big Shoulders Display, Alegreya, Alegreya Sans and Rubik (SIL OFL 1.1); Special Elite (Apache 2.0).
 - Interface icons: [Phosphor](https://phosphoricons.com) (MIT).
-- Sister apps: [Mafia Night](https://mafia.hatethespurs.com) and [Quest Night](https://avalon.hatethespurs.com).
+- Sister apps: [Mafia Night](https://mafianight.hatethespurs.com) and [Quest Night](https://questnight.hatethespurs.com).
 
 ## More screenshots
 

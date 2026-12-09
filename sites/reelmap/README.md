@@ -2,7 +2,7 @@
 
 Search any movie or show and see which countries and streaming services carry it. Pick a region, switch your VPN, and watch.
 
-**Live:** https://watch.hatethespurs.com
+**Live:** https://reelmap.hatethespurs.com
 
 | Phone, light | Phone, dark |
 |---|---|
@@ -74,7 +74,7 @@ For `wrangler dev`, put it in `.dev.vars` (git-ignored) as `TMDB_READ_ACCESS_TOK
 
 ### Deploy layouts
 
-- `wrangler.jsonc` deploys the Worker `reelmap` with the `dist/public` assets directory on the custom domain `watch.hatethespurs.com`.
+- `wrangler.jsonc` deploys the Worker `reelmap` with the `dist/public` assets directory on the custom domain `reelmap.hatethespurs.com`, with the old `watch.hatethespurs.com` kept (page loads there are sent on to reelmap).
 - It deploys on merge to `main`, like every other app (`.github/workflows/deploy-on-merge.yml`): tests, `wrangler deploy` (which runs `npm run build` first), then a live check. The TMDB secret lives on the Worker, so deploys keep it.
 - `npm run build:embedded` writes `dist-embedded/worker.js`: one ES module with every static file inlined as base64 plus a content-type map. Upload it through the Cloudflare API as a single module, no assets upload step.
 
@@ -83,8 +83,8 @@ For `wrangler dev`, put it in `.dev.vars` (git-ignored) as `TMDB_READ_ACCESS_TOK
 ```sh
 npm test            # Vitest: grouping, filters, validation, Watch it builders, Worker proxy, design system import
 npm run e2e         # Playwright, Chromium at 390x844 and 1280x800
-BASE_URL=https://watch.hatethespurs.com npm run e2e   # same suite against a live site
-PREVIEW=1 BASE_URL=https://watch.hatethespurs.com npm run e2e   # live site still in preview mode (no token)
+BASE_URL=https://reelmap.hatethespurs.com npm run e2e   # same suite against a live site
+PREVIEW=1 BASE_URL=https://reelmap.hatethespurs.com npm run e2e   # live site still in preview mode (no token)
 npm run typecheck
 npm run lint
 npm run screenshots # regenerate docs/screenshots from local preview mode

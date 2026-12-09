@@ -8,8 +8,12 @@
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
-  // Custom domain. The zone must be on the same Cloudflare account.
-  "routes": [{ "pattern": "watch.hatethespurs.com", "custom_domain": true }],
+  // Custom domains. The zone must be on the same Cloudflare account. reelmap is the address; page loads on the old
+  // watch address are sent to it (packages/hosts), and /api calls are served on both.
+  "routes": [
+    { "pattern": "reelmap.hatethespurs.com", "custom_domain": true },
+    { "pattern": "watch.hatethespurs.com", "custom_domain": true }
+  ],
   // Builds the client into dist/public (and copies the shared design system to /ds) before each deploy.
   "build": { "command": "npm run build" },
   "assets": {

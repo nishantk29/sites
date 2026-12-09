@@ -1,16 +1,16 @@
 [
   {
-    "host": "promises",
+    "host": "receipts",
     "name": "Policy Receipts",
     "desc": "What New York politicians promised, and whether they kept it."
   },
   {
-    "host": "trains",
+    "host": "nyctrains",
     "name": "NYC Trains",
     "desc": "The next subway, LIRR and PATH trains at the stops you save."
   },
   {
-    "host": "watch",
+    "host": "reelmap",
     "name": "Reelmap",
     "desc": "Where a movie or show is streaming, by country and service."
   },
