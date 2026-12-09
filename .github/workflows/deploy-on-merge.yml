@@ -64,7 +64,7 @@ jobs:
         run: |
           cd "games/$APP"
           if node -e 'process.exit(require("./package.json").scripts?.test ? 0 : 1)'; then npm test; else echo "No test script; skipping."; fi
-      - name: Build check (hub only: test gate and stale service-worker check)
+      - name: "Build check (hub only, test gate and stale service-worker check)"
         if: ${{ matrix.app == 'hub' }}
         run: cd games/hub && node scripts/build-deploy.mjs "$RUNNER_TEMP/games-home-deploy.js"
       - name: Deploy (wrangler deploy)
