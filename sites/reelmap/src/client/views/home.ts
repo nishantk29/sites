@@ -13,9 +13,9 @@ function howItWorks(): HTMLElement {
     h(
       'ol',
       { class: 'steps' },
-      h('li', null, h('h3', null, 'Search a title'), h('p', null, 'Type a movie or show. Results update as you type.')),
-      h('li', null, h('h3', null, 'See every country'), h('p', null, 'Each service lists the countries that carry the title, split into stream, free, with ads, rent and buy.')),
-      h('li', null, h('h3', null, 'Pick a region and watch'), h('p', null, 'Choose a country and service. Watch it gives you a shortcut, a command or plain steps to switch your VPN first.')),
+      h('li', null, h('h3', null, 'Search a title'), h('p', null, 'Type a movie or show and pick it from the list.')),
+      h('li', null, h('h3', null, 'See every country'), h('p', null, 'Each service lists the countries that carry the title, grouped by stream, free, with ads, rent and buy.')),
+      h('li', null, h('h3', null, 'Pick a country and watch'), h('p', null, 'Pick the country to watch from, then tap ', h('strong', null, 'Watch it'), ' next to a service. You get the steps to switch your VPN to that country first.')),
     ),
   );
 }
@@ -42,7 +42,7 @@ function credits(): HTMLElement {
     { class: 'block credits', id: 'about', 'aria-labelledby': 'about-h' },
     h('h2', { id: 'about-h', class: 'section-h' }, 'About'),
     h('p', null, 'Reelmap is a small, independent tool for travellers and VPN users. It has no ads, no accounts and no affiliate links.'),
-    h('p', null, "It can't switch your VPN for you, because a web page has no access to that. Watch it explains what each option does."),
+    h('p', null, "It can't switch your VPN for you, because a web page has no access to that. ", h('strong', null, 'Watch it'), ' shows you how to do it yourself.'),
   );
 }
 
@@ -100,7 +100,7 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
 
   main.append(
     panes(
-      [heading, q ? null : h('p', { class: 'lede' }, 'Search a movie or show. See every country and service that carries it, then pick a region and watch.'), box, status],
+      [heading, q ? null : h('p', { class: 'lede' }, 'Search a movie or show to see which streaming services carry it in each country. Then pick a country and get the steps to watch from there.'), box, status],
       side,
     ),
     h('div', { class: 'wrap info' }, howItWorks(), h('div', { class: 'info-col' }, tips(), credits())),

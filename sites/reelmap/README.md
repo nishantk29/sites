@@ -1,6 +1,6 @@
 # Reelmap
 
-Search any movie or show and see which countries and streaming services carry it. Pick a region, switch your VPN, and watch.
+Search any movie or show and see which streaming services carry it in each country, then get the steps to watch from there.
 
 **Live:** https://reelmap.hatethespurs.com
 
