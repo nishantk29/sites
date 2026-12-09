@@ -105,3 +105,23 @@ jobs:
             first=0
           done
           exit $bad
+      # Room check: a game with rooms must make a room and seat a host and a guest on every address
+      # (scripts/room-smoke.mjs), so a deploy that breaks rooms turns red. Games without rooms skip it.
+      - name: Room check
+        run: node scripts/room-smoke.mjs --game "$(basename "$APP")" --wait 120
+        if: ${{ startsWith(matrix.app, 'games/') }}
+
+  # After any deploy, every game with rooms is checked, not only the ones that changed, so a room that broke
+  # some other way shows up here too. Mafia Night's own workflow may still be deploying, hence the wait.
+  rooms:
+    needs: [plan, deploy]
+    if: ${{ always() && needs.plan.outputs.apps != '[]' && needs.plan.outputs.apps != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Make and join a room on every game
+        run: node scripts/room-smoke.mjs --all --wait 300

@@ -49,3 +49,6 @@ jobs:
         run: node scripts/live-smoke.mjs
         env:
           BASE: https://mafia-app.hatethespurs.workers.dev
+      # The same room check every game gets (scripts/room-smoke.mjs), on mafianight and the old mafia address.
+      - name: Room check
+        run: node ../../scripts/room-smoke.mjs --game mafia-night --wait 120
