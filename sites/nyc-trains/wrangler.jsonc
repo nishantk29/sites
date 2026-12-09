@@ -9,8 +9,8 @@
     "run_worker_first": true
   },
   "routes": [
-    { "pattern": "trains.hatethespurs.com", "custom_domain": true },
-    { "pattern": "nyctrains.hatethespurs.com", "custom_domain": true }
+    { "pattern": "nyctrains.hatethespurs.com", "custom_domain": true },
+    { "pattern": "trains.hatethespurs.com", "custom_domain": true }
   ],
   "workers_dev": false,
   "observability": { "enabled": true }

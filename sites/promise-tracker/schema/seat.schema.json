@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://policyreceipts.hatethespurs.com/schema/seat.schema.json",
+  "$id": "https://receipts.hatethespurs.com/schema/seat.schema.json",
   "title": "Seat history",
   "description": "One file per office in data/seats/<id>.json. Holders are ordered newest first. A holder without politicianId has no data file; the site says so instead of inventing numbers.",
   "type": "object",

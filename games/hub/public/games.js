@@ -7,7 +7,7 @@ window.GAMES = [
   {
     id: "mafia", visible: true, kind: "game",
     name: "Mafia Night",
-    href: "https://mafia.hatethespurs.com",
+    href: "https://mafianight.hatethespurs.com",
     players: "5 or more players", min: 5, max: null,
     situations: ["big-group", "living-room"], styles: ["secret-roles"],
     tag: "A long night with secret roles.",
@@ -31,7 +31,7 @@ window.GAMES = [
   {
     id: "gilded", visible: true, kind: "game",
     name: "The Gilded Chamber",
-    href: "https://gilded.hatethespurs.com",
+    href: "https://gildedchamber.hatethespurs.com",
     players: "5 to 10 players", min: 5, max: 10,
     situations: ["big-group", "living-room"], styles: ["secret-roles"],
     tag: "The Syndicate hides its Boss.",
@@ -145,7 +145,7 @@ window.GAMES = [
   {
     id: "imposter", visible: true, kind: "game",
     name: "Imposter Night",
-    href: "https://imposter.hatethespurs.com",
+    href: "https://imposternight.hatethespurs.com",
     players: "4 to 10 players", min: 4, max: 10,
     situations: ["big-group", "living-room"], styles: ["secret-roles", "one-phone", "own-phones"],
     tag: "Draw together. Spot the one who is faking it.",

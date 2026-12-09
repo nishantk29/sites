@@ -22,7 +22,7 @@ export const OUT_DIR = join(ROOT, 'data', 'congress');
 export const CONGRESS = 119;
 export const HOUSE_LATEST = { 2025: 362, 2026: 327 };
 
-const UA = { 'user-agent': 'PromiseTracker/0.1 (+https://policyreceipts.hatethespurs.com)' };
+const UA = { 'user-agent': 'PromiseTracker/0.1 (+https://receipts.hatethespurs.com)' };
 
 async function getText(url, dest, { force = false, fetchFn = fetch } = {}) {
   if (dest && existsSync(dest) && !force) return readFileSync(dest, 'utf8');

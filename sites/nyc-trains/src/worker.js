@@ -7,6 +7,7 @@ import { buildBoard } from './lib/board.js';
 import { FEEDS } from './lib/feeds.js';
 import stationsFile from '../public/data/stations.json';
 import names from './data/stop-names.json';
+import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
 const STATIONS = new Map(stationsFile.stations.map((s) => [s.id, s]));
 const FEED_TTL_S = 20;
@@ -30,6 +31,9 @@ const SECURITY_HEADERS = {
 
 export default {
   async fetch(request, env, ctx) {
+    // A page load on an old address goes to the app's new name-matching address (packages/hosts).
+    const moved = redirectOldHost(request);
+    if (moved) return moved;
     const res = await route(request, env, ctx);
     const out = new Response(res.body, res);
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);

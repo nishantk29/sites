@@ -39,7 +39,7 @@ test('share preview: og:title, og:description and og:image (the 512 icon, absolu
 test('footer shows only Credits: no list of games, and the Geist licence is named', () => {
   const foot = /function siteFooter\(\) \{[\s\S]*?\n\}/.exec(rd('js/app.js'))[0];
   assert.doesNotMatch(foot, /<nav/, 'no game list in the footer');
-  for (const href of ['https://mafia.hatethespurs.com', 'https://gilded.hatethespurs.com', 'https://brasswallet.hatethespurs.com', 'https://oddcard.hatethespurs.com']) assert.ok(!foot.includes(href), href);
+  for (const href of ['https://mafianight.hatethespurs.com', 'https://gildedchamber.hatethespurs.com', 'https://brasswallet.hatethespurs.com', 'https://oddcard.hatethespurs.com']) assert.ok(!foot.includes(href), href);
   assert.match(foot, /<summary>Credits<\/summary>/);
   assert.match(foot, /The font is Geist \(SIL OFL 1\.1\)/);
 });

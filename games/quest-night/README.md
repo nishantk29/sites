@@ -33,7 +33,7 @@ A hidden-loyalty party game for 5 to 10 people in the same room, played on their
 - **Reconnect-safe.** A phone that drops or locks gets back the same seat, card and vote.
 - **Installable and offline-ready.** A service worker caches the app shell, and the screen stays awake during play.
 
-Sister app to [Mafia Night](https://mafia.hatethespurs.com).
+Sister app to [Mafia Night](https://mafianight.hatethespurs.com).
 
 ## Stack
 

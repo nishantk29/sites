@@ -1,0 +1,11 @@
+{
+  "name": "@nk/hosts",
+  "private": true,
+  "type": "module",
+  "description": "Every app's public address and the redirect from old addresses to new ones.",
+  "main": "hosts.js",
+  "types": "hosts.d.ts",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

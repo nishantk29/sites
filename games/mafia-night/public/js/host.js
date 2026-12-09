@@ -253,7 +253,7 @@ function keyTable(v, big = false) {
 }
 // Where players type the code. The workers.dev address is long, so point people at the short domain.
 function joinSite() {
-  return location.hostname === 'mafia-app.hatethespurs.workers.dev' ? 'mafia.hatethespurs.com' : location.host;
+  return location.hostname === 'mafia-app.hatethespurs.workers.dev' ? 'mafianight.hatethespurs.com' : location.host;
 }
 // Full-screen room code: hold the phone up or turn the laptop toward the room.
 function codeOverlay(v) {

@@ -44,4 +44,4 @@ jobs:
         run: node scripts/ingest/post-ingest.mjs --roster --congress
         env:
           INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
-          INGEST_URL: https://policyreceipts.hatethespurs.com/ingest
+          INGEST_URL: https://receipts.hatethespurs.com/ingest

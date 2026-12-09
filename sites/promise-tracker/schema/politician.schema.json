@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://policyreceipts.hatethespurs.com/schema/politician.schema.json",
+  "$id": "https://receipts.hatethespurs.com/schema/politician.schema.json",
   "title": "Politician promise-tracker data file",
   "description": "One file per politician in data/politicians/<id>.json. Referential integrity (topics, advances, relatedTo) is checked by scripts/validate.mjs in addition to this schema.",
   "type": "object",

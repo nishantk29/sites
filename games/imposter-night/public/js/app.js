@@ -229,7 +229,7 @@ function lobby() {
   const set = (patch) => S.conn.send({ type: 'settings', ...patch });
   return wrap(
     h('div', { class: 'codebox' }, h('p', { class: 'label' }, 'Room code'), h('p', { class: 'code', 'aria-label': L.code.split('').join(' ') }, L.code),
-      h('p', { class: 'lede' }, 'Others open imposter.hatethespurs.com, pick Join a game and type this code.')),
+      h('p', { class: 'lede' }, 'Others open imposternight.hatethespurs.com, pick Join a game and type this code.')),
     roomBar(), errorBox(),
     title(`Players (${nPlayers})`),
     h('ul', { class: 'plist' }, L.players.map((p) => h('li', { class: 'prow' },

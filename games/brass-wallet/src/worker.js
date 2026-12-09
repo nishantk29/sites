@@ -2,6 +2,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { newRoom, actorOf, hello, broadcastPlan, socketsToDrop } from '../public/js/room.js';
 import { reduce } from '../public/js/table.js';
+import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I/O look-alikes
 const ROOM_TTL_MS = 24 * 60 * 60 * 1000;
@@ -14,6 +15,9 @@ const json = (o, status = 200) => new Response(JSON.stringify(o), { status, head
 
 export default {
   async fetch(request, env) {
+    // A page load on an old address goes to the app's new name-matching address (packages/hosts).
+    const moved = redirectOldHost(request);
+    if (moved) return moved;
     const url = new URL(request.url);
     if (url.pathname === '/api/create' && request.method === 'POST') {
       for (let i = 0; i < 5; i++) {

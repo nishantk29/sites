@@ -2,7 +2,7 @@
 // Covers: create a room, five joins, deal, every phone gets a hand, a player phone drops off and comes back (seat and
 // hand kept), the single-device mode, and no console errors or sideways scroll on any phone at 390 px.
 // Run: node test/e2e/multi-phone.e2e.mjs            (starts wrangler dev from this repo, real workerd + local DO)
-//      BASE=https://mafia.hatethespurs.com node test/e2e/multi-phone.e2e.mjs   (live smoke; ends its game at the end)
+//      BASE=https://mafianight.hatethespurs.com node test/e2e/multi-phone.e2e.mjs   (live smoke; ends its game at the end)
 // Shots: SHOTS=<dir>. Exit 1 on any failure.
 import { fileURLToPath } from 'node:url';
 import { ledger, server, launch, phone, dropAndWake, checkPhones } from './phones.mjs';
