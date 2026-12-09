@@ -5,9 +5,9 @@ import { addGuest, blankSetup, cupParam, handsToShow, moveSeat, parseCup, proble
 const HUB = 'https://gamenight.hatethespurs.com/';
 const GAMES = [
   ['Mafia Night', 'https://mafia.hatethespurs.com/', 'Play Mafia Night: secret roles for one long night.'],
-  ['Quest Night', 'https://avalon.hatethespurs.com/', 'Play Quest Night: knights and traitors around one table.'],
+  ['Quest Night', 'https://questnight.hatethespurs.com/', 'Play Quest Night: knights and traitors around one table.'],
   ['The Gilded Chamber', 'https://gilded.hatethespurs.com/', 'Play The Gilded Chamber: pass laws and find the traitor.'],
-  ['Brass Wallet', 'https://brass.hatethespurs.com/', 'Play Brass Wallet: a hidden betting table.'],
+  ['Brass Wallet', 'https://brasswallet.hatethespurs.com/', 'Play Brass Wallet: a hidden betting table.'],
   ['The Odd Card', 'https://oddcard.hatethespurs.com/', 'Play The Odd Card: find who holds the odd card.'],
 ];
 

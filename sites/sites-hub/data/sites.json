@@ -1,16 +1,16 @@
 [
   {
-    "host": "promises",
+    "host": "policyreceipts",
     "name": "Policy Receipts",
     "desc": "Each promise the mayor made, and whether it was kept."
   },
   {
-    "host": "trains",
+    "host": "nyctrains",
     "name": "NYC Trains",
     "desc": "Shows when the next train reaches the stops you save."
   },
   {
-    "host": "watch",
+    "host": "reelmap",
     "name": "Reelmap",
     "desc": "Search a movie or show and see which countries and services stream it."
   },
@@ -25,7 +25,7 @@
     "desc": "Deal secret roles for Mafia and Werewolf, and run the night as the host."
   },
   {
-    "host": "avalon",
+    "host": "questnight",
     "name": "Quest Night",
     "desc": "A hidden-role quest game for 5 to 10 players."
   },
@@ -40,7 +40,7 @@
     "desc": "A word game for 4 to 12 players with one phone."
   },
   {
-    "host": "brass",
+    "host": "brasswallet",
     "name": "Brass Wallet",
     "desc": "Keeps score of money and loans for Brass: Birmingham."
   }

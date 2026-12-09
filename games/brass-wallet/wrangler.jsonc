@@ -3,6 +3,11 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
+  // Both hosts are custom domains on this Worker: the old brass address is kept so saved links and installed apps keep working; brasswallet is the canonical one. The old host stays first so the deploy-on-merge live check uses it until the new one is verified.
+  "routes": [
+    { "pattern": "brass.hatethespurs.com", "custom_domain": true },
+    { "pattern": "brasswallet.hatethespurs.com", "custom_domain": true }
+  ],
   "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page" },
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]

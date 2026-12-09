@@ -7,6 +7,11 @@
   // scripts/build-deploy.mjs posts exactly these two values; test/deploy-workersdev.test.js pins them to live.
   "workers_dev": true,
   "preview_urls": false,
+  // Both hosts are custom domains on this Worker: the old avalon address is kept so saved links and installed apps keep working; questnight is the canonical one. The old host stays first so the deploy-on-merge live check uses it until the new one is verified.
+  "routes": [
+    { "pattern": "avalon.hatethespurs.com", "custom_domain": true },
+    { "pattern": "questnight.hatethespurs.com", "custom_domain": true }
+  ],
   "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page" },
   "ai": { "binding": "AI" },
   // Rules helper is server-only ("dark") until a UI ships; free tier only.

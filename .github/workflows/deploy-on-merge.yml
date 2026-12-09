@@ -81,6 +81,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       # Live check: the first custom-domain route in wrangler.jsonc (the hub's address is fixed). Apps with
+      # two routes (the URL rename, 2026-12) list the OLD host first on purpose: it is known to resolve, so the check
+      # stays green. Once the new hosts are verified live, swap the order in each wrangler.jsonc. Apps with
       # only a workers.dev address are skipped. A failure turns the run red; it does not roll back.
       - name: Live check
         run: |

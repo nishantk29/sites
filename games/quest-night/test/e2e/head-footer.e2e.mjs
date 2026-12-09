@@ -32,7 +32,7 @@ try {
   const links = await P.$$eval('.site-foot nav a', (x) => x.map((e) => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim(), h: e.getAttribute('href'), w: Math.round(r.width), hh: Math.round(r.height) }; }));
   const names = links.map((l) => l.t);
   L.check('2 footer lists all games', ['All games', 'Mafia Night', 'The Gilded Chamber', 'Brass Wallet', 'The Odd Card', 'Quest Night'].every((n) => names.includes(n)), names);
-  L.check('2 Brass Wallet and The Odd Card point at their sites', links.some((l) => l.h === 'https://brass.hatethespurs.com') && links.some((l) => l.h === 'https://oddcard.hatethespurs.com'));
+  L.check('2 Brass Wallet and The Odd Card point at their sites', links.some((l) => l.h === 'https://brasswallet.hatethespurs.com') && links.some((l) => l.h === 'https://oddcard.hatethespurs.com'));
   L.check('2 every footer link is 44px tall', links.every((l) => l.hh >= 44), links.filter((l) => l.hh < 44));
 
   // 3. credit links

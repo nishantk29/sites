@@ -50,7 +50,7 @@ Workflow file: `.github/workflows/deploy-site.yml`, named **Deploy site** in the
 Sites in the list: `front-page`, `nyc-trains`, `promise-tracker`, `sites-hub`.
 
 - `front-page` is preview only. Its `wrangler.jsonc` has no route and `workers_dev: true`, so it deploys to its `workers.dev` address and does not touch hatethespurs.com. Taking over the bare domain needs Nishant's explicit yes and a route change.
-- `reelmap` is not in the list. Its config is `wrangler.toml` (not `wrangler.jsonc`), and it already routes to the live `watch.hatethespurs.com` domain, so it needs its own decision before this workflow can deploy it.
+- `reelmap` is not in the list. Its config is `wrangler.toml` (not `wrangler.jsonc`), and it routes to the live `watch.hatethespurs.com` domain and the new `reelmap.hatethespurs.com` one (a manual deploy is needed for the new route), so it needs its own decision before this workflow can deploy it.
 
 The test `scripts/deploy-site-workflow.test.mjs` checks the trigger is manual only and that the list matches the sites with a `wrangler.jsonc`.
 
@@ -69,6 +69,7 @@ Two workflows run entirely on GitHub, so nothing depends on anyone's computer.
 - **CI** (`.github/workflows/ci.yml`): every pull request gets a real check. It runs the repo tests, then the tests of each app the PR changes. It deploys nothing.
 - **Deploy on merge** (`.github/workflows/deploy-on-merge.yml`): when a change lands on `main`, each game folder it changed (and the hub) is tested, deployed and checked live at its own address. Merging the pull request is the approval. Games run in parallel and one app's failure does not stop the others.
 - Not covered on purpose: Mafia Night (its own workflow with a live smoke test, which also runs on merge) and everything under `sites/`. The manual **Deploy game** and **Deploy hub** workflows still work for a redeploy.
+- Renamed apps (2026-12) keep their old address as a second custom domain, listed first in `wrangler.jsonc` so the live check (it takes the first route) uses a host that already resolves. After the first deploy, confirm the new host answers, then swap the order.
 - A failed live check turns the run red. It does not roll back; redeploy the last good commit from the Actions tab.
 
 To work from a phone: have Claude open a pull request (Claude Code on the web does this without the laptop), wait for the green CI check, and merge it in the GitHub mobile app. The deploy starts by itself. Turning on auto-merge for pull requests (Settings > General, "Allow auto-merge") lets a green PR merge without even that tap, but it is Nishant's call.

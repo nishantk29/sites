@@ -2,7 +2,7 @@
 // POST built roster/congress data to the Worker's /ingest endpoint.
 // Reads INGEST_TOKEN and INGEST_URL from the environment (repo secret in CI,
 // never written to files). Usage:
-//   INGEST_TOKEN=... INGEST_URL=https://promises.hatethespurs.com/ingest \
+//   INGEST_TOKEN=... INGEST_URL=https://policyreceipts.hatethespurs.com/ingest \
 //     node scripts/ingest/post-ingest.mjs [--roster] [--congress]
 
 import { readFileSync, existsSync, readdirSync } from 'node:fs';

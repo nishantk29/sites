@@ -8,7 +8,8 @@ workers_dev = true
 
 # Custom domain. The zone must be on the same Cloudflare account.
 routes = [
-  { pattern = "watch.hatethespurs.com", custom_domain = true }
+  { pattern = "watch.hatethespurs.com", custom_domain = true },
+  { pattern = "reelmap.hatethespurs.com", custom_domain = true }
 ]
 
 [build]
