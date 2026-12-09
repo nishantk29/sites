@@ -1,0 +1,39 @@
+# Merge a pull request by itself once CI is green, but only if it carries the `automerge` label (opt in per PR,
+# so an unlabelled PR still waits for a person). Same-repo branches only. A merge made with the workflow token does
+# not start the push-triggered deploy, so this workflow starts Deploy on merge itself, from the commit main was on
+# before the merge. No laptop involved. Repo secrets are not used here.
+name: Automerge
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  merge:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Merge when labelled, ready and unchanged since CI ran
+        run: |
+          [ -n "$PR" ] || { echo "No pull request on this run."; exit 0; }
+          info=$(gh pr view "$PR" --repo "$REPO" --json labels,isDraft,state,headRefOid,baseRefName)
+          [ "$(echo "$info" | jq -r .state)" = OPEN ] || { echo "PR is not open."; exit 0; }
+          [ "$(echo "$info" | jq -r .baseRefName)" = main ] || { echo "Not aimed at main."; exit 0; }
+          echo "$info" | jq -e '.labels[].name | select(. == "automerge")' >/dev/null || { echo "No automerge label."; exit 0; }
+          [ "$(echo "$info" | jq -r .isDraft)" = false ] || { echo "PR is a draft."; exit 0; }
+          [ "$(echo "$info" | jq -r .headRefOid)" = "$HEAD_SHA" ] || { echo "PR changed after CI ran; waiting for the next run."; exit 0; }
+          before=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          gh pr merge "$PR" --repo "$REPO" --squash
+          gh workflow run deploy-on-merge.yml --repo "$REPO" --ref main -f before="$before"

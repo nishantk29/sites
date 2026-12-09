@@ -1,0 +1,103 @@
+// Browser smoke test: node scripts/smoke-browser.mjs games/<name> [...]
+// Serves each app's public/ folder, opens it at a phone size in Chromium, and fails on what a player would hit at once:
+// a script error, a console error, a local file that 404s, or a page that scrolls sideways. Small tap targets are warnings.
+// Calls to the Worker (/api, /ws, /room) are ignored because only static files are served here.
+// It also enforces the design guide (AGENTS.md) with computed styles, and runs axe (WCAG 2 A/AA, contrast included).
+// Why not pixel snapshots: they need identical OS and browser builds and constant baseline churn. Style rules and axe
+// stay stable; screenshots are saved to SHOTS_DIR for a person to look at. Findings are warnings unless the app is
+// listed in scripts/ci-strict.json, where they fail the run (a ratchet: add an app once it is clean).
+// Needs playwright (and @axe-core/playwright): set PW_DIR to a folder that has it installed (CI does this), or have it resolvable from here.
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire((process.env.PW_DIR || process.cwd()) + '/');
+const { chromium } = require('playwright');
+const AxeBuilder = require('@axe-core/playwright').default || require('@axe-core/playwright');
+const STRICT = new Set(JSON.parse(fs.readFileSync(new URL('./ci-strict.json', import.meta.url), 'utf8')).apps);
+const SHOTS = process.env.SHOTS_DIR;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
+const WORKER = /^\/(api|ws|room|rooms|socket)(\/|$)/;
+
+function serve(root) {
+  return new Promise((resolve) => {
+    const srv = http.createServer((req, res) => {
+      let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+      if (p.endsWith('/')) p += 'index.html';
+      const f = path.join(root, p);
+      if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('not found'); }
+      res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+      fs.createReadStream(f).pipe(res);
+    }).listen(0, '127.0.0.1', () => resolve(srv));
+  });
+}
+
+const problems = [];
+const browser = await chromium.launch();
+for (const app of process.argv.slice(2)) {
+  const pub = path.resolve(app, 'public');
+  if (!fs.existsSync(path.join(pub, 'index.html'))) continue;
+  const srv = await serve(pub);
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  const bad = (m) => problems.push(`${app}: ${m}`);
+  for (const [label, scheme] of [['light', 'light'], ['dark', 'dark']]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, deviceScaleFactor: 1 });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => bad(`${label}: script error: ${e.message}`));
+    page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) bad(`${label}: console error: ${m.text()}`); });
+    page.on('response', (r) => { const u = new URL(r.url()); if (u.origin === base && r.status() >= 400 && !WORKER.test(u.pathname)) bad(`${label}: ${u.pathname} answered ${r.status()}`); });
+    await page.goto(base + '/', { waitUntil: 'networkidle' }).catch((e) => bad(`${label}: page did not load: ${e.message}`));
+    const m = await page.evaluate(() => ({
+      over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      small: [...document.querySelectorAll('button, a[href], input, select')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 40 || r.width < 40) && getComputedStyle(e).visibility !== 'hidden'; }).length,
+      text: document.body.innerText.trim().length,
+    }));
+    // Design guide, from computed styles: Geist everywhere, no pill buttons, sentence-case labels, no emoji as UI,
+    // no gradients on content, and 44px taps.
+    const d = await page.evaluate(() => {
+      const emoji = /\p{Extended_Pictographic}/u;
+      const ctl = [...document.querySelectorAll('button, a.btn, [role=button], input[type=button], input[type=submit]')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+      const out = { font: getComputedStyle(document.body).fontFamily, pill: [], caps: [], emoji: [], gradient: 0, tap: 0 };
+      for (const e of ctl) {
+        const cs = getComputedStyle(e), r = e.getBoundingClientRect(), label = (e.innerText || e.value || '').trim().slice(0, 30);
+        if (parseFloat(cs.borderTopLeftRadius) >= r.height / 2 && r.height > 20 && r.width > r.height * 1.3) out.pill.push(label);
+        if (cs.textTransform === 'uppercase' || (label.length > 3 && label === label.toUpperCase() && /[A-Z]/.test(label))) out.caps.push(label);
+        if (emoji.test(label)) out.emoji.push(label);
+        if (r.height < 44 || r.width < 44) out.tap++;
+        if (!/Geist/i.test(cs.fontFamily)) out.font = cs.fontFamily;
+      }
+      out.gradient = [...document.querySelectorAll('main *, section *, article *, button')].filter((e) => /gradient/.test(getComputedStyle(e).backgroundImage) && getComputedStyle(e).position !== 'fixed' && getComputedStyle(e).position !== 'absolute').length;
+      // Family look: the page ground is light paper in the light scheme, buttons carry a 3px ink outline,
+      // and at least one surface has the hard offset shadow (no blur).
+      const lum = (c) => { const m = c.match(/[\d.]+/g); if (!m) return 1; const [r, g, b] = m.slice(0, 3).map(Number); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+      let ground = getComputedStyle(document.body).backgroundColor;
+      if (/rgba\(.*, 0\)|transparent/.test(ground)) ground = getComputedStyle(document.documentElement).backgroundColor;
+      out.groundLum = lum(ground);
+      out.outlined = ctl.some((e) => parseFloat(getComputedStyle(e).borderTopWidth) >= 2.5);
+      out.hardShadow = [...document.querySelectorAll('body *')].some((e) => { const sh = getComputedStyle(e).boxShadow; return sh !== 'none' && /(-?\d+(?:\.\d+)?px) (-?\d+(?:\.\d+)?px) 0px(?: 0px)? /.test(sh.replace(/(rgba?\([^)]*\))\s*(.*)/, '$2 $1')) || /^rgb.*\) (-?[1-9]\d*)px (-?[1-9]\d*)px 0px/.test(sh); });
+      return out;
+    });
+    const dz = [];
+    if (!/Geist/i.test(d.font)) dz.push(`font is ${d.font.slice(0, 40)}, not Geist`);
+    if (d.pill.length) dz.push(`pill-shaped buttons: ${d.pill.slice(0, 3).join(' | ')}`);
+    if (d.caps.length) dz.push(`all-caps labels (use sentence case): ${d.caps.slice(0, 3).join(' | ')}`);
+    if (d.emoji.length) dz.push(`emoji used as UI: ${d.emoji.slice(0, 3).join(' | ')}`);
+    if (label === 'light' && d.groundLum < 0.7) dz.push('the page ground is dark in the light scheme (the family is warm paper)');
+    if (!d.outlined) dz.push('no button has the 3px ink outline');
+    if (!d.hardShadow) dz.push('no surface has the hard offset shadow');
+    if (d.gradient) dz.push(`${d.gradient} gradient(s) on content`);
+    if (label === 'light' && d.tap) dz.push(`${d.tap} control(s) under 44px`);
+    const ax = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze().catch(() => ({ violations: [] }));
+    for (const v of ax.violations.filter((x) => ['serious', 'critical'].includes(x.impact))) dz.push(`accessibility (${v.impact}): ${v.id}, ${v.nodes.length} element(s)`);
+    for (const f of dz) { if (STRICT.has(app)) bad(`${label}: design guide: ${f}`); else console.log(`::warning title=${app} (${label})::${f}`); }
+    if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, `${path.basename(app)}-${label}.png`), fullPage: false }); }
+    if (m.over > 1) bad(`${label}: the page scrolls sideways by ${m.over}px at 390px wide`);
+    if (m.text < 5) bad(`${label}: the page is blank`);
+    await ctx.close();
+  }
+  srv.close();
+}
+await browser.close();
+if (problems.length) { console.error(`\n${problems.length} problem(s):\n- ${[...new Set(problems)].join('\n- ')}`); process.exit(1); }
+console.log('smoke ok');
