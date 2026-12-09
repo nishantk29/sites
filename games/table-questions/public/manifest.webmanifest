@@ -1,7 +1,7 @@
 {
   "name": "Table Questions",
   "short_name": "Table Questions",
-  "description": "Conversation cards for dinner.",
+  "description": "Questions to talk about over dinner.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4EFE6",

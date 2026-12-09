@@ -128,7 +128,7 @@ a{color:inherit;text-underline-offset:3px}
 @media (min-width:60rem){
   .wrap{padding:var(--f-s6)}
   .pane.lead .hero{min-height:calc(100svh - var(--f-s6) * 2 - 5px);align-content:end;padding:var(--f-s6)}
-  .pane.lead .wordmark{font-size:clamp(4rem,1rem + 5vw,6.5rem)}
+  .pane.lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
   .wrap.play{min-height:calc(100svh - var(--f-header-h))}
   .wrap.play .letter-stage{flex:1 1 auto;min-height:24rem}
   .big-letter{font-size:clamp(14rem,24vw,22rem)}
