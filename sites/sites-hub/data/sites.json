@@ -12,11 +12,11 @@
   {
     "host": "watch",
     "name": "Reelmap",
-    "desc": "Find which countries and services stream a movie or show."
+    "desc": "Where a movie or show is streaming, by country and service."
   },
   {
     "host": "gamenight",
     "name": "Game Night",
-    "desc": "Party games for one room, played on everyone's phone."
+    "desc": "Party games for one room, played on everyone’s phone."
   }
 ]

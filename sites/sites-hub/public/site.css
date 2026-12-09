@@ -5,20 +5,19 @@
 :root{--bg:#f3f4f6;--bg-alt:#f3f4f6;--surface:#fff;--fill:#e5e7eb;--rule:#c9ccd1;
   --ink:#111113;--ink-2:#2b2c30;--ink-3:#45464b;--hairline:#111113;--accent-ink:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111113;--bg-alt:#111113;--surface:#1c1c1f;--fill:#26262a;--rule:#3a3b40;
-  --ink:#f3f4f6;--ink-2:#dcdde1;--ink-3:#b9bbc1;--hairline:#f3f4f6;--accent-ink:#111113}}
-.page{display:flex;flex-direction:column;gap:var(--s7);box-sizing:border-box;width:min(72rem,100% - 2 * var(--margin));min-height:100svh;margin-inline:auto;
+  --ink:#f3f4f6;--ink-2:#dcdde1;--ink-3:#b9bbc1;--hairline:#f3f4f6;--accent-ink:#111113;
+  --shadow:4px 4px 0 var(--ink)}} /* the system's dark shadow is black, which vanishes on this ground; ink shadows match Last Letter */
+.page{display:flex;flex-direction:column;gap:var(--s7);box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));min-height:100svh;margin-inline:auto;
   padding:var(--s6) 0 calc(var(--s6) + env(safe-area-inset-bottom))}
 .page>main{display:grid;gap:var(--s7)}
 
 /* hero: the page's one accent surface and its one standout moment */
-.hero{display:grid;gap:var(--s4);padding:var(--s6) var(--s5);margin:0 var(--s1) var(--s1) 0;background:var(--accent);color:var(--accent-ink);
+.hero{display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0 var(--s1) var(--s1) 0;background:var(--accent);color:var(--accent-ink);
   border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:var(--shadow-lift)}
 .hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
-.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:30ch}
+.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:30ch;text-wrap:balance}
 
-/* the sites: one card each, stacked, the whole card is the link */
-.sites{display:grid;gap:var(--s4)}
-.sites__label{font-size:var(--fs-sub);line-height:var(--lh-title3);color:var(--ink-3)}
+/* the sites: one card each, stacked, the whole card is the link (its name is an h3 for heading navigation) */
 .cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--s5)}
 .card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name arrow" "desc arrow" "host arrow";align-items:center;column-gap:var(--s4);
   margin:0 var(--s1) var(--s1) 0;padding:var(--s5);background:var(--surface);color:var(--ink);
@@ -27,30 +26,31 @@
 .card:hover{text-decoration:none;transform:translate(-2px,-2px);box-shadow:var(--shadow-lift)}
 .card:active{transform:translate(2px,2px);box-shadow:var(--shadow-press)}
 .card:focus-visible{outline:var(--line) solid var(--ink);outline-offset:3px;border-radius:var(--r-control)}
-.card__name{grid-area:name;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy)}
-.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:42ch}
-.card__host{grid-area:host;margin-top:var(--s3);font-size:var(--fs-foot);color:var(--ink-3);overflow-wrap:anywhere}
+.card__name{grid-area:name;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
+.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:42ch;text-wrap:balance}
+.card__host{grid-area:host;margin-top:var(--s3);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
 .card__arrow{grid-area:arrow;width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
   transition:transform var(--dur-press) var(--ease)}
 .card:hover .card__arrow{transform:translateX(var(--s1))}
 
-.page__foot{margin-top:auto;font-size:var(--fs-foot);line-height:1.4;color:var(--ink-3)}
-
-/* not found page */
-.missing{display:grid;gap:var(--s4)}
-.missing a{color:inherit;text-decoration:underline;text-underline-offset:.18em;font-weight:var(--w-heavy)}
+.page__foot{margin-top:auto}
 
 @media (min-width:740px){
   .page{padding-top:var(--s8)}
-  .hero{grid-template-columns:minmax(0,1fr) minmax(0,22rem);align-items:end;column-gap:var(--s7);padding:var(--s7) var(--s6)}
-  .hero__lede{justify-self:end}
+  /* the title keeps its one-line width; the lede sits beside it when both fit and drops under it when they don't */
+  .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s7);padding:var(--s7) var(--s6)}
+  .hero__title{flex:0 1 auto}
+  .hero__lede{flex:0 1 22rem}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s5)}
   .cards>li{display:grid}
-  .card{grid-template-areas:"name arrow" "desc desc" "host host";grid-template-rows:auto auto 1fr;align-items:start;padding:var(--s6)}
+  .cards>li:last-child:nth-child(odd){grid-column:1 / -1} /* an odd last site spans the row instead of leaving a hole */
+  .card{grid-template-areas:"name name" "desc desc" "host arrow";grid-template-rows:auto auto 1fr;align-items:start}
   .card__host{align-self:end;padding-top:var(--s4)}
+  .card__arrow{align-self:end}
 }
 @media (min-width:1100px){
   .hero{padding:var(--s8) var(--s7)}
+  .card{padding:var(--s6)}
 }
 @media (prefers-reduced-motion:reduce){
   .card,.card__arrow{transition:none}

@@ -29,14 +29,20 @@ test('the page is up to date with data/sites.json and credits the alias', () => 
   assert.match(html, /Hate the Spurs/);
 });
 
-test('one hero card holds the brand, and the count above the cards matches the data', () => {
+test('one hero card holds the brand, and each site name is a heading', () => {
   assert.equal((html.match(/class="hero"/g) || []).length, 1);
   assert.match(html, /<h1 class="hero__title">Hate the Spurs<\/h1>/);
-  assert.ok(html.includes(`>${sites.length} sites</h2>`));
+  assert.equal((html.match(/<h3 class="card__name">/g) || []).length, sites.length);
+});
+
+test('the not-found page lists every site too, so a lost visitor is one tap from any of them', () => {
+  const missing = fs.readFileSync('public/404.html', 'utf8');
+  assert.match(missing, /<h1 class="hero__title">Page not found<\/h1>/);
+  for (const s of sites) assert.ok(missing.includes(`class="card" href="https://${s.host}.hatethespurs.com/"`), s.host);
 });
 
 test('the copy follows the writing rules: no em dashes, no all-caps words, no exclamation marks', () => {
-  const text = html.replace(/<[^>]+>/g, ' ');
+  const text = (html + fs.readFileSync('public/404.html', 'utf8')).replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /\u2014/);
   assert.doesNotMatch(text, /!/);
   assert.doesNotMatch(text.replace(/\b(NYC|LIRR|PATH)\b/g, ''), /\b[A-Z]{3,}\b/);
