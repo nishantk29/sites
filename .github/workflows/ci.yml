@@ -45,9 +45,11 @@ jobs:
           echo "Apps: $apps"
           { echo "list<<EOF"; echo "$apps"; echo "EOF"; } >> "$GITHUB_OUTPUT"
       - name: Tests for each app
+        env:
+          APPS: ${{ steps.apps.outputs.list }}
         run: |
           set -e
-          for app in ${{ steps.apps.outputs.list }}; do
+          for app in $APPS; do
             echo "::group::$app"
             if node -e 'process.exit(require("./'"$app"'/package.json").scripts?.test?0:1)' 2>/dev/null; then
               (cd "$app" && { [ -f package-lock.json ] && npm ci --no-workspaces || true; } && npm test)
@@ -55,7 +57,9 @@ jobs:
             echo "::endgroup::"
           done
       - name: Basics
-        run: node scripts/check-basics.mjs ${{ steps.apps.outputs.list }}
+        env:
+          APPS: ${{ steps.apps.outputs.list }}
+        run: '[ -z "$APPS" ] || node scripts/check-basics.mjs $APPS'
       - name: Install the browser
         if: ${{ steps.apps.outputs.list != '' }}
         run: |
@@ -64,7 +68,9 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null
       - name: Browser smoke, design guide and accessibility
         if: ${{ steps.apps.outputs.list != '' }}
-        run: PW_DIR="$RUNNER_TEMP/pw" SHOTS_DIR="$RUNNER_TEMP/shots" node scripts/smoke-browser.mjs ${{ steps.apps.outputs.list }}
+        env:
+          APPS: ${{ steps.apps.outputs.list }}
+        run: PW_DIR="$RUNNER_TEMP/pw" SHOTS_DIR="$RUNNER_TEMP/shots" node scripts/smoke-browser.mjs $APPS
       - name: Keep the screenshots
         if: ${{ always() && steps.apps.outputs.list != '' }}
         uses: actions/upload-artifact@v4
