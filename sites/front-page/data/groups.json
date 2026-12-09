@@ -10,20 +10,20 @@
   "sites": [
     {
       "name": "Policy Receipts",
-      "href": "https://promises.hatethespurs.com/",
-      "host": "promises.hatethespurs.com",
+      "href": "https://receipts.hatethespurs.com/",
+      "host": "receipts.hatethespurs.com",
       "desc": "A record of what politicians promised and did, with a source for each item."
     },
     {
       "name": "NYC Trains",
-      "href": "https://trains.hatethespurs.com/",
-      "host": "trains.hatethespurs.com",
+      "href": "https://nyctrains.hatethespurs.com/",
+      "host": "nyctrains.hatethespurs.com",
       "desc": "Live arrivals for NYC subway, LIRR and PATH stations you save."
     },
     {
       "name": "Reelmap",
-      "href": "https://watch.hatethespurs.com/",
-      "host": "watch.hatethespurs.com",
+      "href": "https://reelmap.hatethespurs.com/",
+      "host": "reelmap.hatethespurs.com",
       "desc": "Search a movie or show to see which countries and streaming services carry it."
     }
   ]

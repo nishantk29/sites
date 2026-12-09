@@ -2,7 +2,7 @@
 
 Two truths and a lie, run by the phone. One phone on the table, 3 to 10 people, no score sheet and no prompts to think of.
 
-Play at [truths.hatethespurs.com](https://truths.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
+Play at [twotruths.hatethespurs.com](https://twotruths.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
 
 ## Files
 

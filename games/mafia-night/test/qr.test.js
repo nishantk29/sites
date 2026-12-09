@@ -85,7 +85,7 @@ test('published format bit strings for ECC M are valid BCH codewords for their m
   }
 });
 
-const SAMPLES = ['A', 'https://mafia.hatethespurs.com/#/join/ABCDEF', joinUrl('https://mafia-app.hatethespurs.workers.dev', 'QWERTY'),
+const SAMPLES = ['A', 'https://mafianight.hatethespurs.com/#/join/ABCDEF', joinUrl('https://mafia-app.hatethespurs.workers.dev', 'QWERTY'),
   joinUrl('http://localhost:8787', 'ZZZZZZ'), 'https://example.com/' + 'x'.repeat(100), 'café ☕ ' + 'y'.repeat(190)];
 for (const text of SAMPLES) {
   test(`QR encodes then decodes back to the payload (${text.length} chars)`, () => {
@@ -95,8 +95,8 @@ for (const text of SAMPLES) {
 }
 
 test('the room QR payload equals the room join URL exactly', () => {
-  const url = joinUrl('https://mafia.hatethespurs.com', 'KJHGFD');
-  assert.equal(url, 'https://mafia.hatethespurs.com/#/join/KJHGFD');
+  const url = joinUrl('https://mafianight.hatethespurs.com', 'KJHGFD');
+  assert.equal(url, 'https://mafianight.hatethespurs.com/#/join/KJHGFD');
   assert.equal(decode(fromSvg(qrSvg(url))).text, url);
 });
 

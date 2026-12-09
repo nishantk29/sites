@@ -3,6 +3,8 @@
 import { DurableObject } from 'cloudflare:workers';
 import { roomWorker, roomClass } from './rooms/worker.js';
 import { room } from '../public/js/room.js';
+import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
-export default roomWorker();
+// A page load on table.hatethespurs.com goes to tablequestions.hatethespurs.com (packages/hosts); rooms work on both.
+export default roomWorker({ routes: (request) => redirectOldHost(request) });
 export const Room = roomClass(DurableObject, room);

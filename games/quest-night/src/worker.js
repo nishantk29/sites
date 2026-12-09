@@ -8,6 +8,7 @@ import { errorResponse } from './error-page.js';
 import { handleAiInternal } from './ai.js';
 import { askRule } from './ask.js';
 import { RULES_INDEX, RULES_HASH } from './rules-index.js';
+import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
 const AI_SITE = 'quest';
 const AI_GAME = 'Quest Night';
@@ -28,6 +29,9 @@ const wantsHtml = (request) => (request.headers.get('accept') || '').includes('t
 export default {
   // Any throw becomes a styled page (or JSON for API callers); the error itself only goes to the log.
   async fetch(request, env) {
+    // A page load on an old address goes to the app's new name-matching address (packages/hosts).
+    const moved = redirectOldHost(request);
+    if (moved) return moved;
     try { return await route(request, env); } catch (e) {
       console.error('worker error:', e?.message || e);
       return new URL(request.url).pathname.startsWith('/api/') && !wantsHtml(request) ? json({ error: 'Something went wrong. Try again.' }, 500) : errorResponse(500);

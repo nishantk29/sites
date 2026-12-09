@@ -357,11 +357,11 @@ describe('politician page (real data)', () => {
 
   it('share card meta tags use absolute URLs', async () => {
     const html = await getReal('/zohran-mamdani/');
-    expect(html).toContain('<meta property="og:image" content="https://promises.hatethespurs.com/og/zohran-mamdani.png">');
+    expect(html).toContain('<meta property="og:image" content="https://receipts.hatethespurs.com/og/zohran-mamdani.png">');
     expect(html).toContain('<meta property="og:image:width" content="1200">');
     expect(html).toContain('<meta property="og:image:height" content="630">');
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
-    expect(html).toContain('<meta name="twitter:image" content="https://promises.hatethespurs.com/og/zohran-mamdani.png">');
+    expect(html).toContain('<meta name="twitter:image" content="https://receipts.hatethespurs.com/og/zohran-mamdani.png">');
   });
 
   it('the Citi Bike item page uses the official announcement and the site template', async () => {
