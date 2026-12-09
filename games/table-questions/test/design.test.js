@@ -8,6 +8,7 @@ const read = (p) => readFileSync(p, 'utf8');
 const css = read('public/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
 const html = ['public/index.html', 'public/404.html'].map(read).join('\n');
 const app = read('public/js/app.js');
+const online = read('public/js/online.js');
 const everyCss = `${css}\n${[...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')}`;
 
 function block(re) {
@@ -47,7 +48,7 @@ test('Geist only: no other face named, controls inherit the font', () => {
 });
 
 test('UI strings use plain ASCII (every glyph exists in Geist) and no emoji', () => {
-  const ui = `${html}\n${app}`;
+  const ui = `${html}\n${app}\n${online}`;
   const odd = [...ui].filter((ch) => ch.charCodeAt(0) > 126 && ch !== '’');
   assert.deepEqual(odd, []);
 });

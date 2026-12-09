@@ -6,6 +6,7 @@ import {
   readFavorites, keepCard, unkeepCard, readNames, writeNames, parseNames,
   pickPlayer, clampPeople,
 } from './engine.js';
+import { online } from './online.js';
 
 const app = document.getElementById('app');
 
@@ -74,7 +75,9 @@ function startScreen() {
         form,
         h('div', { class: 'row' },
           h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('saved', 'start') }, 'Saved questions'),
-          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('how', 'start') }, 'How to play')))),
+          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('how', 'start') }, 'How to play')),
+        h('div', { class: 'row' },
+          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => online.open() }, 'Play on everyone’s phones')))),
   ];
 }
 
@@ -213,7 +216,7 @@ function savedScreen(back, note = '') {
         list,
         h('div', { class: 'spacer' }),
         h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go(back) },
-          back === 'play' ? 'Back to cards' : 'Back to start'))),
+          back === 'start' ? 'Back to start' : 'Back to cards'))),
   ];
 }
 
@@ -228,10 +231,11 @@ function howScreen(back) {
           h('li', {}, 'Put one phone in the middle of the table. Pick a crowd and a level.'),
           h('li', {}, 'Read the question out loud. Everyone answers, in any order.'),
           h('li', {}, 'Next question shows the next card. Pass puts this card at the bottom of the deck.'),
-          h('li', {}, 'Keep saves a question to your list. Pick someone chooses a person at random.')),
+          h('li', {}, 'Keep saves a question to your list. Pick someone chooses a person at random.'),
+          h('li', {}, 'Play on everyone’s phones puts the same question on every phone. Anyone can tap Next question.')),
         h('div', { class: 'spacer' }),
         h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go(back) },
-          back === 'play' ? 'Back to cards' : 'Back to start'))),
+          back === 'start' ? 'Back to start' : 'Back to cards'))),
   ];
 }
 
@@ -243,8 +247,14 @@ const screens = {
   how: howScreen,
 };
 
+let current = null;
+
 function go(name, back = 'start', note = '') {
   if (name === 'play' && !state.session) name = 'start';
+  if (name === 'online' && !online.showing) name = 'start';
+  current = name;
+  // The room page draws itself and keeps focus where the player was; only a fresh visit moves it to the heading.
+  if (name === 'online') { online.draw(app, { fresh: true }); window.scrollTo(0, 0); return; }
   const nodes = name === 'saved' || name === 'how' ? screens[name](back, note) : screens[name]();
   app.replaceChildren(...nodes);
   if (name === 'play') showCard();
@@ -253,6 +263,14 @@ function go(name, back = 'start', note = '') {
   app.querySelector('h1, h2')?.focus({ preventScroll: true });
 }
 
-go('start');
+online.init({
+  store: storage,
+  show: () => go('online'),
+  redraw: () => { if (current === 'online') online.draw(app); },
+  home: () => go('start'),
+  saved: () => go('saved', 'online'),
+  how: () => go('how', 'online'),
+});
+go(online.showing ? 'online' : 'start');
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
