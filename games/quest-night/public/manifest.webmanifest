@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Quest Night",
   "short_name": "Quest Night",
-  "description": "A hidden-minion quest game for 5 to 10 players on their phones.",
+  "description": "A party game of quests and hidden traitors for 5 to 10 players, each on their own phone.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

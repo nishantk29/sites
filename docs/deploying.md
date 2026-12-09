@@ -62,6 +62,22 @@ test in `packages/hosts` checks the two agree. On an old address the Worker send
 page) to the new address with a 301, keeping the path and query; room, API and WebSocket calls are served on both, so
 games already in progress and installed home-screen apps keep working.
 
+### What lives only in Cloudflare
+
+Everything a Worker needs (name, routes, custom domains, assets, Durable Objects, KV) is in its wrangler config.
+These pieces are not, because they are zone or account settings rather than Worker settings, or belong to no app here:
+
+- `secrethitler.hatethespurs.com`: a zone Single Redirect rule sends it 301 to gilded before any Worker runs, so it
+  takes two hops to reach gildedchamber and no room call can be made there. The council-night Worker already lists
+  the address and redirects it itself (`packages/hosts`), so removing the zone rule would make it one hop.
+- `blackaces.hatethespurs.com`: redirects to Mafia Night (see `archive/black-aces`). No Worker serves it.
+- `promise-tracker-preview`: a Worker and its KV namespace `promise-tracker-preview-queue`, made on Nov 23 for a
+  preview and not in this repo.
+- Worker secrets (`wrangler secret`), which are never committed. The code reads them from `env`; reelmap's and
+  promise-tracker's READMEs list theirs.
+
+Changing any of these is a dashboard change, so it needs Nishant's yes first.
+
 ## Before you deploy a change to a game's `public/` folder
 
 Rebuild that game's service-worker stamp first. Follow the game's README for the exact command. If the stamp is stale, the deploy gate fails, and installed apps would keep old files.

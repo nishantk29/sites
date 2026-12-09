@@ -112,7 +112,7 @@ function render() {
     for (const p of [vt.ready, vt.updateCallbackDone, vt.finished]) p.catch(() => {});
   } catch { clearTimeout(guard); once(); }
 }
-const TITLES = { home: 'Quest Night', rules: 'How to play | Quest Night', faq: 'Rules & FAQ | Quest Night', screen: 'Table Screen | Quest Night' };
+const TITLES = { home: 'Quest Night', rules: 'How to play | Quest Night', faq: 'Rules and FAQ | Quest Night', screen: 'Table screen | Quest Night' };
 function paint() {
   document.title = S.ended ? 'Game ended | Quest Night' : S.mode === 'play' && S.code ? `Table ${S.code} | Quest Night` : TITLES[S.mode] || 'Quest Night';
   const y = window.scrollY;
@@ -170,11 +170,11 @@ function screen() {
   if (S.fatal) return errorScreen(S.fatal);
   if (S.mode === 'home') return home();
   if (S.mode === 'rules') return rulesPage() + siteFooter();
-  if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Rules & FAQ') + siteFooter();
+  if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Rules and FAQ') + siteFooter();
   const banner = !S.conn ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status">${ui('wifi-off')} Reconnecting… Your seat and role are kept.${S.connLong ? errorButtons() : ''}</div>` : '';
   const v = S.view;
   if (!v) {
-    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + `<main class="wrap"><div class="empty">${art('table')}<p>Riding to the table…</p></div></main>`;
+    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + `<main class="wrap"><div class="empty">${art('table')}<p>Joining the table…</p></div></main>`;
     return banner + joinForm();
   }
   if (v.kind === 'screen') return banner + tableScreen(v);
@@ -216,28 +216,28 @@ function home() {
       ${shieldMascot()}
       <div class="home-brand"><span class="logo-mark" aria-hidden="true">${art('crown')}</span>
         <h1 class="wordmark"><span>Quest</span> <span>Night</span></h1><svg class="tower" viewBox="0 0 56 84" aria-hidden="true" focusable="false"><path d="M13 84V34h-3v-8h5v-4h4v4h4v-4h4v4h4v-4h4v4h4v8h-3v50z" fill="#1D1D68"/><path d="M19 84V58a6 6 0 0 1 12 0v26z" fill="#0B0B3A"/><rect x="21.5" y="38" width="4" height="9" rx="2" fill="#F6D98A"/><rect x="24.8" y="2" width="2.2" height="22" rx="1" fill="#B7A66C"/><path class="pennant" d="M27 3c8 3 13-3 22 1.5L44.5 11 49 18c-9-4-14 2-22-1z" fill="#E0AE52"/></svg></div>
-      <p class="lede">A hidden-loyalty party game, played on phones.</p>
+      <p class="lede">A party game of quests and hidden traitors, played on phones.</p>
       <p class="home-count">5 to 10 players</p>
       <div class="home-art" aria-hidden="true">${seals}</div>
     </div>
     <div class="home-paths">
       <section class="path"><h2 class="path-title">Host</h2>
-        <p class="muted">You’re the Host. You can play or sit out. Everyone else joins with a 6-letter room code.</p>
+        <p class="muted">Start a room on this phone. You can play too, or sit out and run the game. Everyone else joins with the 6-letter code.</p>
         <label class="field"><span>Your name</span><input data-i="hostName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.hostName || store.get(`${KEY}.name`) || '')}"></label>
         <button type="button" class="btn big" data-a="host">Host</button>
         ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Back to table <b class="code">${esc(c)}</b></a><button type="button" class="resume-x" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget table ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}</section>
       <section class="path"><h2 class="path-title">Join</h2>
         <div class="join-row"><label class="field"><span>Room code</span><input class="code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></label>
         <button type="button" class="btn" data-a="goJoin">Join</button></div></section>
-      <a class="side-card" href="#/faq"><span><b>Rules and FAQ</b><small>What each role does, and what to do when things go strange.</small></span>${CHEV}</a>
+      <a class="side-card" href="#/faq"><span><b>Rules and FAQ</b><small>What each role does, and answers to common questions.</small></span>${CHEV}</a>
       <section class="how-sec"><h2 class="block-title">How to play</h2>
         <ol class="how">
-          <li><h3>Join</h3><p>Everyone joins with the 6-letter code. Each player gets a secret card, either Loyal Servant or Minion of Mordred.</p></li>
-          <li><h3>Choose</h3><p>The leader (the crown) picks a party. Everyone votes, and a strict majority sends it out.</p></li>
-          <li><h3>Quest</h3><p>Party members play Success or Sabotage face down. One Sabotage fails the quest, or two on quest 4 with 7+ players.</p></li>
-          <li><h3>Win</h3><p>Three successful quests win for the Loyal Servants, unless the Assassin names Merlin. Three failed quests win for the Minions, and so do five rejected parties in a row.</p></li>
+          <li><h3>Join</h3><p>Everyone joins on their own phone with the 6-letter code. Each player gets a secret card: Loyal or Evil.</p></li>
+          <li><h3>Pick</h3><p>The leader picks a party for the quest. Everyone votes, and the party goes if more than half approve.</p></li>
+          <li><h3>Quest</h3><p>The party secretly plays Success or Sabotage. One Sabotage fails the quest (two on quest 4 with 7 or more players).</p></li>
+          <li><h3>Win</h3><p>Three successful quests win for the Loyal side, unless the Assassin then names Merlin. Three failed quests, or five rejected parties in a row, win for Evil.</p></li>
         </ol></section>
-      <p class="home-faq"><a class="link tiny" href="/print.html" target="_blank" rel="noopener">Print the card sheet</a></p>
+      <p class="home-faq"><a class="link tiny" href="#/rules">Full How to play page</a> <a class="link tiny" href="/print.html" target="_blank" rel="noopener">Print the card guide</a></p>
     </div>
     ${siteFooter()}
   </main>`;
@@ -245,36 +245,47 @@ function home() {
 
 function rulesPage() {
   const rows = Object.keys(QUEST_SIZES).map((n) => `<tr><td>${n}</td><td>${n - EVIL_COUNT[n]} / ${EVIL_COUNT[n]}</td><td>${QUEST_SIZES[n].map((s, i) => (n >= 7 && i === 3 ? `${s}*` : s)).join(', ')}</td></tr>`).join('');
-  const role = (id, extra) => `<li class="a-${ROLES[id].side}">${glyph(ROLES[id].icon)}<span><b>${ROLES[id].name}</b><small>${esc(extra)}, card ${ROLE_CARD[id]}</small></span></li>`;
+  const role = (id, extra) => `<li class="a-${ROLES[id].side}">${glyph(ROLES[id].icon)}<span><b>${ROLES[id].name}</b><small>${esc(extra)}. Deck card: ${ROLE_CARD[id]}</small></span></li>`;
   return `<main class="wrap game rules-page">
-    <p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/faq">Rules &amp; FAQ</a></p>
+    <p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/faq">Rules and FAQ</a></p>
     <section class="stage"><h1 class="phase-title">How to play</h1>
-      <p>Everyone gets a secret card. Most of you are <b class="t-good">the Loyal Servants</b>. A few are <b class="t-evil">the Minions of Mordred</b>, and they know each other.</p>
-      <p>Each round a <b>leader</b> (the crown) picks a party for the quest. Everyone votes to approve or reject it, and every vote is shown. A strict majority sends the party out. Otherwise the crown passes left. <b>Five rejected parties in a row and the Minions of Mordred win.</b></p>
-      <p>On a quest each member plays a card face down: Loyal must play <b>Success</b>, Evil may play <b>Sabotage</b>. One sabotage breaks the quest, except quest 4 at 7+ players, which needs two (marked *).</p>
-      <p>Three successful quests win for the Loyal Servants of Arthur. If Merlin is in play, the Assassin gets one last guess, and naming Merlin wins it for Evil.</p>
-      <p><b>The Lantern</b> (optional): after quests 2, 3 and 4 its holder secretly learns one player’s side, and the Lantern passes to them. Nobody who has held it can be looked at.</p>
+      <p><b>Win three quests if you are Loyal. Make three quests fail if you are Evil.</b></p>
+      <p>Play with 5 to 10 people in the same room. One person taps <b>Host</b> and gets a 6-letter code. Everyone else types the code on their own phone and taps <b>Join</b>. The Host can play too, or sit out and run the game.</p>
+      <p>Everyone gets a secret card. Most players are <b class="t-good">Loyal Servants of Arthur</b>. A few are <b class="t-evil">Minions of Mordred</b>, and they know each other. Merlin is Loyal and can see the Evil players, but must stay hidden.</p>
+      <ol class="how">
+        <li><p>Tap <b>See my role</b>, then hold your card to read it. Keep your screen hidden. Tap <b>I’m ready</b> when you’re done.</p></li>
+        <li><p>The leader wears the crown. They tap players to pick a party for this quest, then tap <b>Start vote</b>. The board shows how many go on each quest, and the leader can pick themselves.</p></li>
+        <li><p>Everyone taps <b>Approve</b> or <b>Reject</b>. The party goes if more than half the table approves. A tie is a rejection.</p></li>
+        <li><p>If the party is rejected, the crown passes to the next player, who picks a new party.</p></li>
+        <li><p>If it goes, each party member secretly taps <b>Success</b> or <b>Sabotage</b>. Loyal players can only play Success.</p></li>
+        <li><p>One Sabotage fails the quest. On quest 4 with 7 or more players, it takes two. Then the crown passes to the next player for the next quest.</p></li>
+      </ol>
+      <p>For example, Ana, Ben, Cal, Dev and Eli are playing. Quest 1 needs 2 players. Ana wears the crown and picks Ben and Cal. Ana, Ben and Dev approve, so the party goes. One Sabotage turns up, so the quest fails. Now the table knows Ben or Cal is Evil, and Ben wears the crown for quest 2.</p>
+      <p><b>How it ends.</b> Three successful quests win for the Loyal side, unless the Assassin can find Merlin. The Assassin gets one guess, and naming Merlin wins it for Evil. Three failed quests, or five rejected parties in a row on one quest, win for Evil.</p>
+      <p><b>Real cards.</b> When the Host sets up, they can pick <b>One phone</b> or <b>Mixed</b>. The Host’s phone keeps the board, and the Host enters the votes and quest cards the table turns over.</p>
+      <p><b>The Lantern</b> is an optional house rule. After quests 2, 3 and 4, whoever holds it secretly learns one player’s side, then hands the Lantern to that player. Nobody who has held the Lantern can be checked.</p>
     </section>
     <section class="stage"><h2 class="block-title">Table sizes</h2>
-      <table class="sizes"><thead><tr><th>Players</th><th>Loyal / Evil</th><th>Quest Parties</th></tr></thead><tbody>${rows}</tbody></table></section>
-    <section class="stage"><h2 class="block-title">Cards</h2><ul class="roles-list">
+      <table class="sizes"><thead><tr><th>Players</th><th>Loyal and Evil</th><th>Party sizes</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="muted">* Quest 4 needs two Sabotage cards to fail.</p></section>
+    <section class="stage"><h2 class="block-title">Roles</h2><ul class="roles-list">
       ${role('servant', 'No special knowledge')}${role('merlin', 'Sees Evil (not Mordred)')}${role('percival', 'Sees Merlin and Morgana, not which is which')}
       ${role('minion', 'Knows Evil')}${role('assassin', 'Last strike at Merlin')}${role('morgana', 'Looks like Merlin to Percival')}
       ${role('mordred', 'Hidden from Merlin')}${role('oberon', 'Evil, but alone and unknown')}</ul>
-      <p class="muted">Playing with a regular deck? <a href="/print.html" target="_blank" rel="noopener">Print the card guide</a>. It covers every table size, with the eyes-closed script.</p></section>
+      <p class="muted">Playing with a regular deck? <a href="/print.html" target="_blank" rel="noopener">Print the card guide</a>. It covers every table size and has the eyes-closed script.</p></section>
   </main>`;
 }
 
 function joinForm() {
-  return `<main class="wrap join"><h1 class="phase-title">Join Table <span class="code">${esc(S.code)}</span></h1>
-    <label class="field"><span>Your Name</span><input data-i="joinName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.joinName || store.get(`${KEY}.name`) || '')}"></label>
+  return `<main class="wrap join"><h1 class="phase-title">Join table <span class="code">${esc(S.code)}</span></h1>
+    <label class="field"><span>Your name</span><input data-i="joinName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.joinName || store.get(`${KEY}.name`) || '')}"></label>
     <button type="button" class="btn big" data-a="join">Join</button>
     <p class="muted" style="margin-top:var(--s4)">If the game has started, you’ll watch unless the Host opens a seat for you. <a href="#/">Back</a></p></main>`;
 }
 
 // Phase badges use the icons drawn for Quest Night (art.js), not the stock set.
-const PHASE = { lobby: ['Lobby', 'table'], reveal: ['Secret Cards', 'good'], propose: ['Choosing a Party', 'crown'], vote: ['Vote', 'approve'],
-  quest: ['On the Quest', 'chalice'], lantern: ['The Lantern', 'lantern'], assassin: ['Last Strike', 'broken'], over: ['Game Over', 'chalice'] };
+const PHASE = { lobby: ['Lobby', 'table'], reveal: ['Secret cards', 'good'], propose: ['Picking a party', 'crown'], vote: ['Vote', 'approve'],
+  quest: ['On the quest', 'chalice'], lantern: ['The Lantern', 'lantern'], assassin: ['Last strike', 'broken'], over: ['Game over', 'chalice'] };
 // The roles chip in every header: "8 roles", the same for every viewer. It opens the same sheet as the panel before the reveal.
 const rolesChip = (v) => { const n = v.game?.n || v.players.filter((p) => !p.watch).length; return `<button type="button" class="roles-chip" data-a="roles" aria-label="Roles in this game${n >= MIN_PLAYERS ? `, ${n} roles` : ''}">${n >= MIN_PLAYERS ? `${n} roles` : 'Roles'}</button>`; };
 function appbar(v) {
@@ -303,7 +314,7 @@ function layout(v) {
 }
 // Phones: Table Tools in a sheet, after the tab bar and inside #app, so .layout and the tab bar stay the same nodes, every
 // button reaches the click handler and morph() keeps it live (data-mk matches the two nodes by key).
-const toolsSheet = (v) => `<div class="tools-scrim" data-mk="tools-scrim" data-a="toolsClose"></div><section class="tools-sheet" data-mk="tools-sheet" role="dialog" aria-modal="true" aria-label="Table Tools" tabindex="-1">
+const toolsSheet = (v) => `<div class="tools-scrim" data-mk="tools-scrim" data-a="toolsClose"></div><section class="tools-sheet" data-mk="tools-sheet" role="dialog" aria-modal="true" aria-label="Table tools" tabindex="-1">
     <div class="tools-sheet-top"><button type="button" class="btn ghost sm" data-a="toolsClose">Close</button></div>${T.toolsPane(v)}</section>`;
 
 function gameMain(v) {
@@ -315,23 +326,23 @@ function gameMain(v) {
 }
 
 // ---------------------------------------------------------------- lobby (the setup part of the Host dashboard)
-const MODES = [['phone', 'Phones Mode', 'Every player uses their own phone. Your role and cards stay hidden until you hold to reveal. Works online too.'],
-  ['hybrid', 'Hybrid', 'Use real cards for some parts and phones for the rest. Choose each piece below.'],
-  ['physical', 'Host-Only Mode', 'Real cards on the table. This phone is the board and tracker.']];
-const PIECE_TEXT = { roles: ['Secret Cards', 'role'], votes: ['Approve / Reject Votes', 'vote'], cards: ['Success / Sabotage Cards', 'quest card'] };
+const MODES = [['phone', 'Own phones', 'Everyone plays on their own phone. Your card stays hidden until you hold it. Works over a video call too.'],
+  ['hybrid', 'Mixed', 'Real cards for some parts and phones for the rest. Choose each part below.'],
+  ['physical', 'One phone', 'Real cards on the table. This phone keeps the board.']];
+const PIECE_TEXT = { roles: ['Secret cards', 'role'], votes: ['Approve and Reject votes', 'vote'], cards: ['Success and Sabotage cards', 'quest card'] };
 const HOUSE = [
   ['lantern', 'The Lantern', 'An optional rule. After quests 2, 3 and 4, the holder learns one player’s side. Best at 7 or more.'],
-  ['anonVotes', 'Anonymous Votes', 'Show only the count of approves and rejects, not who voted how.'],
-  ['noClaims', 'No-Claims Mode', 'No claims in the chat. Claims are made out loud.'],
+  ['anonVotes', 'Anonymous votes', 'Show only how many approved and rejected, not who voted which way.'],
+  ['noClaims', 'No claims', 'No claims in the chat. Make claims out loud.'],
   ['sitOut', 'Host sits out', 'The Host doesn’t get a card and sees the whole deal on their own phone.'],
 ];
 function lobbyPlain(v) {
   const me = v.me; const seatedP = v.players.filter((p) => !p.watch); const n = seatedP.length; const host = me.host;
   const link = `${location.origin}/#/play/${v.code}`;
   const list = roleList(Math.max(5, Math.min(10, n)), v.settings);
-  const status = n < MIN_PLAYERS ? `<p class="note is-warn">${ui('info')} ${MIN_PLAYERS - n} more to start (5–10 players).</p>`
+  const status = n < MIN_PLAYERS ? `<p class="note is-warn">${ui('info')} ${MIN_PLAYERS - n} more to start (5 to 10 players).</p>`
     : list.error ? `<p class="note is-warn">${ui('warning')} ${esc(list.error)}</p>`
-      : `<p class="note">${ui('check')} ${n - EVIL_COUNT[n]} Loyal and ${EVIL_COUNT[n]} Evil. Parties of ${QUEST_SIZES[n].join(', ')}${n >= 7 ? ' (quest 4 needs two sabotage cards)' : ''}.</p>`;
+      : `<p class="note">${ui('check')} ${n - EVIL_COUNT[n]} Loyal and ${EVIL_COUNT[n]} Evil. Parties of ${QUEST_SIZES[n].join(', ')}${n >= 7 ? ' (quest 4 needs two Sabotage cards)' : ''}.</p>`;
   const balance = n >= 5 && !list.error ? balanceTips(n, v.settings) : '';
   const seats = v.players.map((p, i) => `<li><span class="n">${p.watch ? '–' : i + 1}</span><span class="dot ${p.online || p.phoneless ? 'on' : ''}" title="${p.phoneless ? 'No phone' : p.online ? 'Connected' : 'Not connected'}"></span>
       <span class="who">${esc(p.name)}${p.host ? ' <small class="muted">Host</small>' : ''}${p.watch ? ' <small class="muted">watching</small>' : ''}${p.phoneless ? ' <small class="muted">no phone</small>' : ''}${p.id === me.id ? ' <small class="muted">you</small>' : ''}</span>
@@ -350,20 +361,20 @@ function lobbyPlain(v) {
       ${host ? `<button type="button" class="qr-tap" data-a="qrFull" data-link="${esc(link)}" data-code="${esc(v.code)}" aria-label="Show the join QR code full screen">${qrSvg(link, `QR code to join room ${v.code}`)}<span>Full screen</span></button>` : ''}
       <div class="btn-row"><button class="btn ghost" data-a="copy" data-link="${esc(link)}">${ui('copy')} Copy link</button>
       ${navigator.share ? `<button class="btn ghost" data-a="share" data-link="${esc(link)}">Share</button>` : ''}</div></section>
-    <section class="stage"><h2 class="block-title">At the Table (${n})</h2>
-      <p class="muted">Seat order is the order the crown travels. ${host ? 'Match it to how everyone is sitting.' : ''}</p>
+    <section class="stage"><h2 class="block-title">At the table (${n})</h2>
+      <p class="muted">The crown moves in seat order. ${host ? 'Match it to how everyone is sitting.' : ''}</p>
       <ul class="seat-list">${seats}</ul>${status}${balance}
       ${host ? `<div class="add-seat"><label class="field"><span>Add a seat without a phone</span><input data-i="seatName" maxlength="20" placeholder="Name" enterkeyhint="done" value="${esc(S.ui.draft.seatName || '')}"></label><button class="btn ghost" data-a="addSeat">Add seat</button></div>
       <div class="btn-row"><button class="btn ghost" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button></div>` : ''}</section>
-    <section class="stage"><h2 class="block-title">How You’re Playing</h2><div class="settings">${modes}</div>${pieces}
+    <section class="stage"><h2 class="block-title">How you’re playing</h2><div class="settings">${modes}</div>${pieces}
       ${m.play !== 'phone' ? `<p class="muted">Real cards: <a href="/print.html" target="_blank" rel="noopener">print the card guide or the Quest Night cards</a>. The Host enters anything physical and never sees a secret.</p>` : ''}</section>
-    <section class="stage"><h2 class="block-title">Special Cards</h2>${host ? '' : '<p class="muted">The Host picks these.</p>'}
+    <section class="stage"><h2 class="block-title">Special roles</h2>${host ? '' : '<p class="muted">The Host picks these.</p>'}
       ${opts}</section>
-    <section class="stage"><h2 class="block-title">House Rules</h2><p class="muted">All off unless the Host turns them on. Otherwise the rules are the classic game.</p>
+    <section class="stage"><h2 class="block-title">House rules</h2><p class="muted">All off unless the Host turns them on. With them off, you play the classic game.</p>
       <div class="settings">${house}
-      <label class="toggle"><span><b>Phase Timer</b><span class="muted">A countdown starts each phase. Nothing happens at zero. The Host decides.</span></span>${sel('turnTimer', [[0, 'Off'], [60, '1 min'], [90, '1:30'], [120, '2 min'], [180, '3 min'], [300, '5 min']])}</label>
-      <label class="toggle"><span><b>Vote Reveal Delay</b><span class="muted">A short drumroll before votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 s'], [5, '5 s']])}</label>
-      <label class="toggle"><span><b>First Leader</b><span class="muted">Who wears the crown first.</span></span>${sel('firstLeader', [['random', 'Random'], ['host', 'The Host']])}</label></div></section>
+      <label class="toggle"><span><b>Phase timer</b><span class="muted">A countdown for each phase. Nothing happens at zero. The Host decides what to do.</span></span>${sel('turnTimer', [[0, 'Off'], [60, '1 min'], [90, '1:30'], [120, '2 min'], [180, '3 min'], [300, '5 min']])}</label>
+      <label class="toggle"><span><b>Vote reveal delay</b><span class="muted">A short pause before the votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 s'], [5, '5 s']])}</label>
+      <label class="toggle"><span><b>First leader</b><span class="muted">Who wears the crown first.</span></span>${sel('firstLeader', [['random', 'Random'], ['host', 'The Host']])}</label></div></section>
     ${guide}
     ${host ? `<div class="sticky-act"><button class="btn big ${n < 5 || list.error ? 'disabled' : ''}" data-a="start">${m.roles === 'app' ? `Deal ${n} roles` : 'Start game'}</button></div>`
     : '<div class="empty">Waiting for the Host to start…</div>'}`;
@@ -400,14 +411,14 @@ function advancedBlock(v, n) {
   const house = HOUSE.map(([k, t, d]) => `<label class="toggle ${v.house[k] ? 'is-on' : ''}"><input type="checkbox" data-a="houseSet" data-k="${k}" ${v.house[k] ? 'checked' : ''}><span><b>${t}</b><span class="muted">${d}</span></span></label>`).join('');
   const sel = (k, o) => `<select data-a="houseSel" data-k="${k}">${o.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const guide = m.roles === 'physical' && n >= 5 && !list.error ? cardGuideBlock(n, v.settings, v.house) : '';
-  return `<h3 class="cs-adv-h">House rules</h3><p class="muted">All off unless you turn them on. Otherwise the rules are the classic game. They lock in for this room when you deal.</p>
+  return `<h3 class="cs-adv-h">House rules</h3><p class="muted">All off unless you turn them on. With them off, you play the classic game. They lock in when you deal.</p>
     <div class="settings">${house}
-    <label class="toggle"><span><b>Phase Timer</b><span class="muted">A countdown starts each phase. Nothing happens at zero. The Host decides.</span></span>${sel('turnTimer', [[0, 'Off'], [60, '1 min'], [90, '1:30'], [120, '2 min'], [180, '3 min'], [300, '5 min']])}</label>
-    <label class="toggle"><span><b>Vote Reveal Delay</b><span class="muted">A short drumroll before votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 s'], [5, '5 s']])}</label>
-    <label class="toggle"><span><b>First Leader</b><span class="muted">Who wears the crown first.</span></span>${sel('firstLeader', [['random', 'Random'], ['host', 'The Host']])}</label></div>
+    <label class="toggle"><span><b>Phase timer</b><span class="muted">A countdown for each phase. Nothing happens at zero. The Host decides what to do.</span></span>${sel('turnTimer', [[0, 'Off'], [60, '1 min'], [90, '1:30'], [120, '2 min'], [180, '3 min'], [300, '5 min']])}</label>
+    <label class="toggle"><span><b>Vote reveal delay</b><span class="muted">A short pause before the votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 s'], [5, '5 s']])}</label>
+    <label class="toggle"><span><b>First leader</b><span class="muted">Who wears the crown first.</span></span>${sel('firstLeader', [['random', 'Random'], ['host', 'The Host']])}</label></div>
     ${pieces ? `<h3 class="cs-adv-h">Real cards or the app</h3>${pieces}` : ''}
     ${m.play !== 'phone' ? '<p class="muted">Real cards: <a href="/print.html" target="_blank" rel="noopener">print the card guide or the Quest Night cards</a>. The Host enters anything physical and never sees a secret.</p>' : ''}
-    <h3 class="cs-adv-h">Seat order</h3><p class="muted">Seat order is the order the crown travels. Match it to how everyone is sitting.</p>
+    <h3 class="cs-adv-h">Seat order</h3><p class="muted">The crown moves in seat order. Match it to how everyone is sitting.</p>
     <ul class="seat-list">${seats}</ul><div class="btn-row"><button type="button" class="btn ghost" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button></div>${guide}`;
 }
 
@@ -519,14 +530,14 @@ function balanceTips(n, s) {
   if (s.percival && !s.morgana) tips.push('Percival without Morgana finds Merlin for sure, which helps the Loyal Servants a lot.');
   if (s.morgana && !s.percival) tips.push('Morgana only matters if Percival is in play.');
   if (n <= 6 && (s.mordred || s.oberon)) tips.push('Mordred and Oberon are strong at small tables.');
-  if (n >= 7 && s.merlin && !s.percival) tips.push('At 7+ the classic setup adds Percival and Morgana.');
+  if (n >= 7 && s.merlin && !s.percival) tips.push('At 7 or more players, the classic setup adds Percival and Morgana.');
   return tips.length ? `<ul class="tips">${tips.map((t) => `<li>${ui('info')} ${esc(t)}</li>`).join('')}</ul>` : '';
 }
 
 function cardGuideBlock(n, settings, house) {
   const rc = roleCards(n, settings);
   if (rc.error) return '';
-  return `<section class="stage"><h2 class="block-title">Card Setup for ${n}</h2>
+  return `<section class="stage"><h2 class="block-title">Cards for ${n} players</h2>
     <p class="muted">Shuffle these ${n} cards and deal one face down to each player. Red means Loyal and black means Evil.</p>
     <ul class="card-key">${rc.cards.map((c) => `<li class="a-${ROLES[c.role].side}"><b class="pc ${/[♥♦]/.test(c.card) ? 'is-red' : ''}">${c.card}</b> ${esc(ROLES[c.role].name)}</li>`).join('')}</ul>
     <ul class="tips">${[CARD_PIECES.approve, CARD_PIECES.reject, CARD_PIECES.success, CARD_PIECES.sabotage, CARD_PIECES.crown, ...(house.lantern ? [CARD_PIECES.lantern, CARD_PIECES.loyalty] : [])].map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>`;
@@ -540,7 +551,7 @@ function track(v) {
     const cls = r === 'success' ? 'is-success' : r === 'fail' ? 'is-fail' : i === g.quest && v.phase !== 'over' && v.phase !== 'assassin' ? 'is-now' : '';
     const pop = S.ui.fresh.quest && i === g.results.length - 1 ? ' is-pop' : '';
     const inner = r === 'success' ? art('chalice') : r === 'fail' ? art('broken') : `<b>${s}</b>`;
-    return `<div class="seal ${cls}${pop}" aria-label="Quest ${i + 1}: ${r || `${s} servants`}">${inner}${g.needs[i] === 2 ? '<span class="two-fail" title="Needs two sabotage cards to fail">2</span>' : ''}<small>Quest ${i + 1}</small></div>`;
+    return `<div class="seal ${cls}${pop}" aria-label="Quest ${i + 1}: ${r || `${s} players`}">${inner}${g.needs[i] === 2 ? '<span class="two-fail" title="Needs two sabotage cards to fail">2</span>' : ''}<small>Quest ${i + 1}</small></div>`;
   }).join('');
   const pips = Array.from({ length: g.maxRejects }, (_, i) => `<i class="${i < g.rejects ? 'on' : ''} ${i === g.maxRejects - 1 ? 'last' : ''}"></i>`).join('');
   return `<section class="track" aria-label="Quests"><div class="seals">${seals}</div>
@@ -605,7 +616,7 @@ function roundTable(v) {
   else if (v.phase === 'quest') felt = v.mode.cards === 'app' ? `${g.played.length} of ${g.team.length} cards played` : 'Quest cards at the table';
   else if (v.phase === 'reveal') felt = g.appRoles ? `${g.ready.length} of ${n} have read their card` : 'Look at your card';
   else if (v.phase === 'lantern') felt = `<b>${esc(nameOf(v, g.lantern.holder))}</b> raises the Lantern`;
-  else if (v.phase === 'assassin') felt = 'Evil stands revealed.';
+  else if (v.phase === 'assassin') felt = 'Evil is revealed.';
   else if (v.phase === 'over') felt = g.winner === 'good' ? 'Arthur’s side holds.' : 'Mordred’s side wins.';
   return `<section class="round" aria-label="The table"><div class="round-felt">${art('table')}<p>${felt}</p></div>${seatEls}</section>`;
 }
@@ -622,10 +633,10 @@ function stage(v) {
   const role = me.role; const host = me.host;
   const say = (t) => `<p class="say">${t}</p>`;
   if (v.phase === 'reveal') {
-    if (!g.appRoles || !role) return `<section class="stage"><h1 class="phase-title">Secret Cards</h1>${say(g.appRoles ? 'The players are reading their cards.' : 'Everyone looks at their own card. The Host reads the eyes-closed script from the Host tab.')}
+    if (!g.appRoles || !role) return `<section class="stage"><h1 class="phase-title">Secret cards</h1>${say(g.appRoles ? 'The players are reading their cards.' : 'Everyone looks at their own card. The Host reads the eyes-closed script from the Host tab.')}
       ${D}</section>`;
     const ready = g.ready.includes(me.id);
-    return `<section class="stage reveal-stage"><h1 class="phase-title">Your Secret Card</h1>
+    return `<section class="stage reveal-stage"><h1 class="phase-title">Your secret card</h1>
       ${say('Shield your screen before you hold the card to see it.')}
       ${cardView(v, true)}
       ${ready ? '<p class="muted center">Waiting for the others to read their cards…</p>' : '<button class="btn big" data-a="ready">I’m ready</button>'}
@@ -634,37 +645,37 @@ function stage(v) {
   if (v.phase === 'propose') {
     const leadP = v.players.find((p) => p.id === g.leader);
     const forLeader = host && g.leader !== me.id && (leadP?.phoneless || v.mode.play === 'physical');
-    if (g.leader !== me.id && !forLeader) return `<section class="stage"><h1 class="phase-title">${esc(nameOf(v, g.leader))} Is Choosing</h1>
-      ${say(`A party of ${size} for quest ${g.quest + 1}. Argue your case out loud.`)}${g.rejects === g.maxRejects - 1 ? hammer() : ''}${D}</section>`;
-    return `<section class="stage"><h1 class="phase-title">${forLeader ? `Enter ${esc(nameOf(v, g.leader))}’s Party` : 'You Wear the Crown'}</h1>
-      ${say(forLeader ? `Tap the ${size} players ${esc(nameOf(v, g.leader))} names for quest ${g.quest + 1}.` : `Tap ${size} servants at the table for quest ${g.quest + 1}. You can choose yourself.`)}
+    if (g.leader !== me.id && !forLeader) return `<section class="stage"><h1 class="phase-title">${esc(nameOf(v, g.leader))} is picking</h1>
+      ${say(`A party of ${size} for quest ${g.quest + 1}. Talk it over out loud.`)}${g.rejects === g.maxRejects - 1 ? hammer() : ''}${D}</section>`;
+    return `<section class="stage"><h1 class="phase-title">${forLeader ? `Enter ${esc(nameOf(v, g.leader))}’s party` : 'You wear the crown'}</h1>
+      ${say(forLeader ? `Tap the ${size} players ${esc(nameOf(v, g.leader))} names for quest ${g.quest + 1}.` : `Tap ${size} players at the table for quest ${g.quest + 1}. You can pick yourself.`)}
       ${g.rejects === g.maxRejects - 1 ? hammer() : ''}
       ${D}</section>`;
   }
   if (v.phase === 'vote') {
-    const head = `<h1 class="phase-title">Send This Party?</h1>${say(`${names(v, g.team)} for quest ${g.quest + 1}, chosen by ${esc(nameOf(v, g.leader))}.`)}${g.rejects === g.maxRejects - 1 ? hammer() : ''}`;
+    const head = `<h1 class="phase-title">Send this party?</h1>${say(`${names(v, g.team)} for quest ${g.quest + 1}, chosen by ${esc(nameOf(v, g.leader))}.`)}${g.rejects === g.maxRejects - 1 ? hammer() : ''}`;
     if (v.mode.votes === 'physical') {
       if (!host) return `<section class="stage">${head}<p class="note">${ui('hand')} Vote with your cards at the table. On three, everyone turns theirs over.</p></section>`;
-      return `<section class="stage">${head}<p class="note">${ui('hand')} <span>Tap everyone who showed <b>Approve</b> on the table above, then confirm.</span></p>${D}</section>`;
+      return `<section class="stage">${head}<p class="note">${ui('hand')} <span>Tap everyone who showed <b>Approve</b> on the table above, then tap <b>Record</b>.</span></p>${D}</section>`;
     }
     if (me.watch) return `<section class="stage">${head}${D}</section>`;
     const voted = 'vote' in me;
     return `<section class="stage">${head}${D}
-      ${voted ? `<p class="note">${ui('check')} You voted ${me.vote ? 'approve' : 'reject'}. Votes are shown when everyone is in.</p>`
+      ${voted ? `<p class="note">${ui('check')} You voted ${me.vote ? 'Approve' : 'Reject'}. The votes show when everyone has voted.</p>`
     : `<div class="choice-pair"><button class="choice yes" data-a="vote" data-v="1">${art('approve')}Approve</button><button class="choice no" data-a="vote" data-v="0">${art('reject')}Reject</button></div>`}</section>`;
   }
   if (v.phase === 'quest') {
     if (v.mode.cards === 'physical') {
-      const head = `<h1 class="phase-title">The Party Rides Out</h1>${say(`${names(v, g.team)}: each take one Success and one Sabotage card, play one face down. The leader shuffles them and turns them over.`)}`;
+      const head = `<h1 class="phase-title">The party rides out</h1>${say(`${names(v, g.team)}: each take one Success and one Sabotage card and play one face down. The leader shuffles them and turns them over.`)}`;
       if (!host) return `<section class="stage">${head}</section>`;
       return `<section class="stage">${head}<p class="note">How many Sabotage cards were turned up?${g.needs[g.quest] === 2 ? ' This quest needs two to fail.' : ''}</p>
         <div class="btn-row wrap big-nums">${Array.from({ length: g.team.length + 1 }, (_, i) => `<button class="btn ${S.ui.fails === i ? '' : 'ghost'}" data-a="questResult" data-v="${i}" aria-pressed="${S.ui.fails === i}">${i}</button>`).join('')}</div>${D}</section>`;
     }
     const onIt = g.team.includes(me.id);
-    if (!onIt) return `<section class="stage"><h1 class="phase-title">The Party Rides Out</h1>${say(`${names(v, g.team)} are choosing their cards in secret.`)}${D}</section>`;
-    if (me.played) return `<section class="stage"><h1 class="phase-title">Card Played</h1>${say('Face down and shuffled in. Waiting for the rest of the party.')}${D}</section>`;
+    if (!onIt) return `<section class="stage"><h1 class="phase-title">The party rides out</h1>${say(`${names(v, g.team)} are choosing their cards in secret.`)}${D}</section>`;
+    if (me.played) return `<section class="stage"><h1 class="phase-title">Card played</h1>${say('Your card is face down and shuffled in. Waiting for the rest of the party.')}${D}</section>`;
     // Every player gets the same words and the same two buttons, so a glance at your phone shows nothing about your side.
-    return `<section class="stage"><h1 class="phase-title">Play Your Card</h1>
+    return `<section class="stage"><h1 class="phase-title">Play your card</h1>
       ${say(`Choose in secret. Loyal Servants can only play Success.${g.needs[g.quest] === 2 ? ' This quest needs two Sabotage cards to fail.' : ''}`)}
       <div class="choice-pair"><button class="choice success" data-a="play" data-v="0">${art('chalice')}Success</button>
       <button class="choice sabotage" data-a="play" data-v="1">${art('broken')}Sabotage</button></div>${D}</section>`;
@@ -673,12 +684,12 @@ function stage(v) {
     const L = g.lantern; const holder = L.holder === me.id;
     if (holder && g.appRoles) return `<section class="stage"><h1 class="phase-title">Raise the Lantern</h1>${say('Tap one player who has not held the Lantern. You alone learn their side, then the Lantern passes to them. You may tell the table anything, true or not.')}${D}</section>`;
     if (host && (!g.appRoles || v.players.find((p) => p.id === L.holder)?.phoneless)) return `<section class="stage"><h1 class="phase-title">The Lantern</h1>${say(`${esc(nameOf(v, L.holder))} chooses someone who hasn’t held it. That player passes ${esc(nameOf(v, L.holder))} their loyalty card face down. Tap who was chosen.`)}${D}</section>`;
-    return `<section class="stage"><h1 class="phase-title">The Lantern</h1>${say(`${esc(nameOf(v, L.holder))} will look into one player’s heart.`)}${D}</section>`;
+    return `<section class="stage"><h1 class="phase-title">The Lantern</h1>${say(`${esc(nameOf(v, L.holder))} will check one player’s side.`)}${D}</section>`;
   }
   if (v.phase === 'assassin') {
-    if (!g.appRoles) return `<section class="stage"><h1 class="phase-title">The Assassin Takes Aim</h1>${say('Evil, show your cards. The Assassin names one servant.')}${host ? `<p class="note">Tap who the Assassin named, then say if they were Merlin.</p>${S.ui.strike ? `<div class="choice-pair"><button class="choice no" data-a="strikeHit" data-v="1" aria-pressed="${S.ui.hit === true}">It was Merlin</button><button class="choice yes" data-a="strikeHit" data-v="0" aria-pressed="${S.ui.hit === false}">Not Merlin</button></div>` : ''}${D}` : ''}</section>`;
+    if (!g.appRoles) return `<section class="stage"><h1 class="phase-title">The Assassin takes aim</h1>${say('Evil, show your cards. The Assassin names one player.')}${host ? `<p class="note">Tap who the Assassin named, then say if they were Merlin.</p>${S.ui.strike ? `<div class="choice-pair"><button class="choice no" data-a="strikeHit" data-v="1" aria-pressed="${S.ui.hit === true}">It was Merlin</button><button class="choice yes" data-a="strikeHit" data-v="0" aria-pressed="${S.ui.hit === false}">Not Merlin</button></div>` : ''}${D}` : ''}</section>`;
     if (g.assassin === me.id) return `<section class="stage"><h1 class="phase-title">Name Merlin</h1>${say('Three quests succeeded. Talk it over with Evil, then tap the one you believe is Merlin. You get one strike.')}${D}</section>`;
-    return `<section class="stage"><h1 class="phase-title">The Assassin Takes Aim</h1>${say(`${g.assassin ? esc(nameOf(v, g.assassin)) : 'The Assassin'} will name one servant. If it is Merlin, the Minions of Mordred win.`)}${D}</section>`;
+    return `<section class="stage"><h1 class="phase-title">The Assassin takes aim</h1>${say(`${g.assassin ? esc(nameOf(v, g.assassin)) : 'The Assassin'} will name one player. If it is Merlin, the Minions of Mordred win.`)}${D}</section>`;
   }
   if (v.phase === 'over') return over(v);
   return '';
@@ -688,13 +699,13 @@ const hammer = () => `<p class="note is-out">${ui('warning')} Fifth party this q
 function over(v) {
   const g = v.game; const me = v.me;
   const side = g.winner;
-  const why = { rejects: 'Five parties were turned away in a row.', quests: side === 'good' ? 'Three quests succeeded.' : 'Three quests were sabotaged.',
+  const why = { rejects: 'Five parties in a row were rejected.', quests: side === 'good' ? 'Three quests succeeded.' : 'Three quests were sabotaged.',
     assassin: `The Assassin named ${esc(nameOf(v, g.target))}, Merlin.`, survived: `The Assassin named ${esc(nameOf(v, g.target))}, who was not Merlin.`, unstruck: 'The Assassin made no strike.' }[g.reason];
   const won = me?.role ? (me.role.side === side ? '<p><b>You won.</b></p>' : '<p><b>You lost.</b></p>') : '';
   const roles = g.roles ? v.players.filter((p) => g.roles[p.id]).map((p) => { const r = g.roles[p.id]; return `<li class="a-${r.side}">${glyph(r.icon)}<span><b>${esc(p.name)}</b><small>${esc(r.name)}</small></span></li>`; }).join('') : '';
   return `<section class="winner a-${side}">${art(side === 'good' ? 'chalice' : 'evil')}<h1>${side === 'good' ? 'The Loyal Servants of Arthur win' : 'The Minions of Mordred win'}</h1>
       <p class="say">${why}</p>${won}</section>
-    ${roles ? `<section class="stage"><h2 class="block-title">Who Was Who</h2><ul class="roles-list">${roles}</ul></section>` : '<section class="stage"><p class="say">Everyone, turn your cards over.</p></section>'}
+    ${roles ? `<section class="stage"><h2 class="block-title">Who was who</h2><ul class="roles-list">${roles}</ul></section>` : '<section class="stage"><p class="say">Everyone, turn your cards over.</p></section>'}
     ${me?.host ? '<div class="sticky-act"><button class="btn big" data-a="restart">Play again</button><button class="btn ghost" data-a="again">Change setup first</button></div>' : v.kind === 'screen' ? '' : '<p class="muted center">The Host can start another game.</p>'}`;
 }
 
@@ -728,7 +739,7 @@ function lastReveals(v) {
       const first = !!(S.ui.fresh.vote || (S.ui.holdVote && S.ui.heldKey !== key)); if (first) S.ui.heldKey = key;
       if (first) fx.cue(key, () => fx.burstAt('[data-fx="vote"]', lv.passed ? 'gold' : 'red', 12));
       const a = fx.on(key);
-      out.push(`<section class="reveal ${first ? 'is-new' : ''}"><h2 class="reveal-h ${lv.passed ? 'ok' : 'bad'}">Party ${lv.passed ? 'approved' : 'rejected'} ${lv.yes}–${lv.no}</h2>
+      out.push(`<section class="reveal ${first ? 'is-new' : ''}"><h2 class="reveal-h ${lv.passed ? 'ok' : 'bad'}">Party ${lv.passed ? 'approved' : 'rejected'}, ${lv.yes} to ${lv.no}</h2>
       <div class="vtiles" data-fx="vote"><div class="vtile yes ${a >= 0 ? 'fx-a' : ''}"${fx.st(key)}><span class="vt-face"><b data-roll="vy">${lv.yes}</b><small>Approve</small></span><span class="vt-back"></span></div>
       <div class="vtile no ${a >= 0 ? 'fx-a' : ''}"${fx.st(key)}><span class="vt-face"><b data-roll="vn">${lv.no}</b><small>Reject</small></span><span class="vt-back"></span></div></div>
       <p class="muted">${names(v, lv.team)}, chosen by ${esc(nameOf(v, lv.leader))}.</p>
@@ -747,34 +758,34 @@ function cardView(v) {
   const r = v.me.role; const shown = S.ui.showCard;
   const unveil = shown && S.ui.unveil && fx.enabled(); S.ui.unveil = false; // the fade-in plays for the press that showed the card, never for re-renders while it is held
   const sees = (v.me.sees || []).map((k) => `<li class="${k.tag === 'evil' ? 'is-evil' : 'is-merlin'}">${k.tag === 'evil' ? art('evil') : glyph('merlin')}<span><b>${esc(nameOf(v, k.id))}</b> ${k.tag === 'evil' ? 'serves Evil' : 'is Merlin or Morgana'}</span></li>`).join('');
-  const lan = (v.me.lanternSeen || []).map((k) => `<li class="${k.side === 'evil' ? 'is-evil' : 'is-good'}">${art('lantern')}<span>Lantern: <b>${esc(nameOf(v, k.id))}</b> is ${k.side === 'evil' ? 'of Evil' : 'Loyal'}</span></li>`).join('');
+  const lan = (v.me.lanternSeen || []).map((k) => `<li class="${k.side === 'evil' ? 'is-evil' : 'is-good'}">${art('lantern')}<span>Lantern: <b>${esc(nameOf(v, k.id))}</b> is ${k.side === 'evil' ? 'Evil' : 'Loyal'}</span></li>`).join('');
   const hint = { merlin: 'Mordred, if dealt, is hidden from you.', percival: 'One of these is Merlin. The other may be Morgana.', oberon: 'You know none of Evil.' }[r.id] || '';
   const face = shown
     ? `<div class="cardart a-${r.side}">${art(r.side, 'crest')}${glyph(r.icon, 'big')}</div>
         <div class="rcard-body"><h2 class="rcard-name">${esc(r.name)}</h2><span class="side-tag a-${r.side}">${esc(r.sideName)}</span><p class="rcard-blurb">${esc(r.blurb)}</p></div>`
     : `<div class="cardart a-hidden">${art('crown')}</div>
-        <div class="rcard-body"><h2 class="rcard-name">Your Role</h2><span class="side-tag a-hidden">Hidden</span><p class="rcard-blurb">Only you can see this card. Hold it to look.</p></div>`;
-  const card = `<button type="button" class="rcard-tap" data-tilt data-a="flip" aria-pressed="${shown}" aria-label="${shown ? 'Your card is showing. Release to hide it.' : 'Hold to reveal your card'}">
+        <div class="rcard-body"><h2 class="rcard-name">Your role</h2><span class="side-tag a-hidden">Hidden</span><p class="rcard-blurb">Only you can see this card. Hold it to look.</p></div>`;
+  const card = `<button type="button" class="rcard-tap" data-tilt data-a="flip" aria-pressed="${shown}" aria-label="${shown ? 'Your card is showing. Let go to hide it.' : 'Hold to reveal your card'}">
     <div class="rcard ${shown ? `is-shown${unveil ? ' is-unveil' : ''} a-${r.side}` : 'is-hidden a-hidden'}" data-face="front"><div class="rcard-inner">
-      <div class="rcard-face rcard-front">${face}</div>${shown ? '' : '<span class="reveal-cue">Hold to Reveal</span>'}</div></div></button>`;
+      <div class="rcard-face rcard-front">${face}</div>${shown ? '' : '<span class="reveal-cue">Hold to reveal</span>'}</div></div></button>`;
   const ghost = Array.from({ length: GHOST_ROWS }, () => `<li class="is-ghost" aria-hidden="true">${art('evil')}<span><b>Player name</b> hidden</span></li>`).join('');
   const rows = sees + lan;
   const box = shown
     ? `<ul class="sees">${rows || '<li class="is-none"><span>You see nobody.</span></li>'}</ul>${hint ? `<p class="muted">${hint}</p>` : ''}`
     : `<ul class="sees is-blur">${ghost}</ul><p class="muted">Who you see stays hidden too.</p>`;
-  return `<div class="hand">${card}<div class="sees-box" aria-live="polite">${box}</div><p class="muted reveal-hint">${shown ? 'Release to hide.' : 'Hold, or tap for a few seconds.'}</p></div>`;
+  return `<div class="hand">${card}<div class="sees-box" aria-live="polite">${box}</div><p class="muted reveal-hint">${shown ? 'Let go to hide it.' : 'Hold to look, or tap to see it for a few seconds.'}</p></div>`;
 }
 
 function myCardBlock(v) {
   if (v.phase === 'reveal' || v.phase === 'over' || !v.me?.role) return '';
-  return `<section class="stage"><h2 class="block-title">Your Card</h2>${cardView(v)}</section>`;
+  return `<section class="stage"><h2 class="block-title">Your card</h2>${cardView(v)}</section>`;
 }
 
 function chronicle(v) {
   const g = v.game;
   if (!g.history.length) return '';
-  const items = [...g.history].reverse().map((h) => `<li class="${h.passed ? 'ok' : 'bad'}">Quest ${h.quest + 1}, party ${h.attempt}: <b>${esc(nameOf(v, h.leader))}</b> chose ${names(v, h.team)}. ${h.passed ? 'Approved' : 'Rejected'} ${h.yes}–${h.no}${h.reject.length ? ` (against: ${names(v, h.reject)})` : ''}.${h.passed && g.results[h.quest] ? ` Quest ${g.results[h.quest] === 'success' ? 'succeeded' : `failed with ${g.questFails[h.quest]} sabotage`}.` : ''}</li>`).join('');
-  return `<h3 class="sub">The Chronicle</h3><ul class="history">${items}</ul>`;
+  const items = [...g.history].reverse().map((h) => `<li class="${h.passed ? 'ok' : 'bad'}">Quest ${h.quest + 1}, party ${h.attempt}: <b>${esc(nameOf(v, h.leader))}</b> chose ${names(v, h.team)}. ${h.passed ? 'Approved' : 'Rejected'} ${h.yes} to ${h.no}${h.reject.length ? ` (against: ${names(v, h.reject)})` : ''}.${h.passed && g.results[h.quest] ? ` Quest ${g.results[h.quest] === 'success' ? 'succeeded' : `failed with ${g.questFails[h.quest]} sabotage`}.` : ''}</li>`).join('');
+  return `<h3 class="sub">Vote history</h3><ul class="history">${items}</ul>`;
 }
 
 // ---------------------------------------------------------------- Host script (read aloud)
@@ -793,7 +804,7 @@ function phaseScript(v) {
   const lead = nameOf(v, g.leader); const size = g.sizes[g.quest];
   switch (v.phase) {
     case 'reveal': return openingScript(g.roleSet, !!g.lantern);
-    case 'propose': return [`${lead} wears the crown.`, `${lead}, choose ${size} servants for quest ${g.quest + 1}.${g.needs[g.quest] === 2 ? ' This quest needs two sabotage cards to fail.' : ''}`, ...(g.rejects === g.maxRejects - 1 ? ['This is the fifth party. If it is rejected, the Minions of Mordred win.'] : [])];
+    case 'propose': return [`${lead} wears the crown.`, `${lead}, choose ${size} players for quest ${g.quest + 1}.${g.needs[g.quest] === 2 ? ' This quest needs two sabotage cards to fail.' : ''}`, ...(g.rejects === g.maxRejects - 1 ? ['This is the fifth party. If it is rejected, the Minions of Mordred win.'] : [])];
     case 'vote': return ['Everyone, choose approve or reject.', v.mode.votes === 'physical' ? 'On three, turn your vote card over. One, two, three.' : 'Vote on your phones. The votes appear together.'];
     case 'quest': return [`${names(v, g.team)}, you ride out.`, v.mode.cards === 'physical' ? 'Each of you, play one card face down and hand back the other. Leader, shuffle them and turn them over one at a time.' : 'Play your card on your phone.'];
     case 'lantern': return [`${nameOf(v, g.lantern.holder)}, raise the Lantern.`, 'Choose one player who has not held it.', v.game.appRoles ? 'Their side appears on your phone only.' : 'They pass you their loyalty card face down. Look, and hand it back.', 'The Lantern now passes to them.'];
@@ -812,18 +823,18 @@ function hostControls(v) {
   if (v.phase === 'vote' && v.mode.votes === 'app') idle = seats.filter((p) => !g.voted.includes(p.id));
   if (v.phase === 'quest' && v.mode.cards === 'app') idle = seats.filter((p) => g.team.includes(p.id) && !g.played.includes(p.id));
   const skipText = { reveal: 'Mark ready', vote: 'Skip', quest: 'Skip' }[v.phase];
-  return `<h3 class="sub">This Phase</h3>
+  return `<h3 class="sub">This phase</h3>
     ${idle.length ? `<ul class="dash-list">${idle.map((p) => `<li><span class="who">${esc(p.name)} <small class="muted">waiting</small></span><span class="btn-row"><button class="btn ghost sm" data-a="nudge" data-id="${p.id}">Nudge</button><button class="btn ghost sm" data-a="skip" data-id="${p.id}">${skipText}</button></span></li>`).join('')}</ul>` : ''}
     <div class="btn-row wrap">${v.phase === 'reveal' ? '<button class="btn ghost" data-a="skipReveal">Start the first quest</button>' : ''}
     ${v.phase === 'propose' ? '<button class="btn ghost" data-a="skip">Pass the crown</button>' : ''}${v.phase === 'lantern' ? '<button class="btn ghost" data-a="skip">Skip the lantern</button>' : ''}</div>
-    <p class="muted">A skipped vote counts as Reject, and a skipped card counts as Success. The log records every skip. Every phone hears about an undo.</p>
-    ${v.moderator ? `<h3 class="sub">The Deal (Host Only)</h3><ul class="roles-list">${seats.map((p) => { const r = v.moderator.roles[p.id]; return r ? `<li class="a-${r.side}">${glyph(r.icon)}<span><b>${esc(p.name)}</b><small>${esc(r.name)}</small></span></li>` : ''; }).join('')}</ul>` : ''}`;
+    <p class="muted">A skipped vote counts as Reject, and a skipped card counts as Success. Every skip goes in the log, and every phone is told when you undo.</p>
+    ${v.moderator ? `<h3 class="sub">The deal (only you see this)</h3><ul class="roles-list">${seats.map((p) => { const r = v.moderator.roles[p.id]; return r ? `<li class="a-${r.side}">${glyph(r.icon)}<span><b>${esc(p.name)}</b><small>${esc(r.name)}</small></span></li>` : ''; }).join('')}</ul>` : ''}`;
 }
 
 function hostPane(v) {
   const g = v.game;
-  const script = g ? `${scriptHtml(phaseScript(v))}<details class="faq-q"><summary>Opening Script (Eyes Closed)</summary>${scriptHtml(openingScript(g.roleSet, !!g.lantern))}</details>`
-    : `<p class="muted">Once you start, the lines to read aloud for each phase appear here.</p>`;
+  const script = g ? `${scriptHtml(phaseScript(v))}<details class="faq-q"><summary>Opening script (eyes closed)</summary>${scriptHtml(openingScript(g.roleSet, !!g.lantern))}</details>`
+    : `<p class="muted">Once the game starts, the lines to read out for each phase show here.</p>`;
   const toggle = `<label class="toggle fx-opt ${fx.isUserOn() ? 'is-on' : ''}"><input type="checkbox" data-a="fxSet" ${fx.isUserOn() ? 'checked' : ''}><span><b>Animations</b><span class="muted">Reveal and victory animations on this device. Always off if your device asks for reduced motion.</span></span></label>`;
   const tools = `<div class="btn-row wrap"><button type="button" class="btn ghost" data-a="roles">Roles in this game</button>${v.phase !== 'lobby' ? '<button type="button" class="btn ghost" data-a="restartAsk">Restart game</button>' : ''}</div>`;
   return T.hostPane(v, toggle + tools + hostControls(v), script);
@@ -833,7 +844,7 @@ function hostPane(v) {
 function tableScreen(v) {
   const g = v.game;
   const head = `<header class="appbar"><span class="appbar-mark">${art('crown')}</span><div class="appbar-title">Quest Night <span class="code">${esc(v.code)}</span></div>${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(PHASE[v.phase]?.[1] || 'crown')}<span class="pb-t">${PHASE[v.phase]?.[0] || ''}</span></span></header>`;
-  if (!g) return `${head}<main class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(' · ') || 'Nobody yet.'}</p></main>`;
+  if (!g) return `${head}<main class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(', ') || 'Nobody yet.'}</p></main>`;
   const lines = phaseScript(v).slice(0, 2);
   return `${head}<div class="layout is-screen"><main class="col col-main wrap game">${track(v)}${roundTable({ ...v, me: null })}${v.phase === 'over' ? over(v) : `<section class="stage"><p class="say">${esc(lines.join(' '))}</p></section>`}${lastReveals(v)}</main>
     <aside class="col col-log">${T.logPane(v, chronicle(v))}</aside><aside class="col col-side">${T.chatPane(v, true)}</aside></div>`;
@@ -999,7 +1010,7 @@ async function act(a, el) {
       const name = (S.ui.draft.hostName ?? store.get(`${KEY}.name`) ?? '').trim();
       if (!name) { toast('Type your name first.'); return; }
       store.set(`${KEY}.name`, name);
-      const r = await fetch('/api/create', { method: 'POST' }).then((x) => x.json()).catch(() => ({ error: 'Could not reach the server.' }));
+      const r = await fetch('/api/create', { method: 'POST' }).then((x) => x.json()).catch(() => ({ error: 'Couldn’t reach the server. Check your connection and try again.' }));
       if (r.error) { toast(r.error); return; }
       store.set(`${KEY}.host.${r.code}`, r.hostKey);
       sessionStorage.setItem(`${KEY}.pendingJoin`, name);
@@ -1039,10 +1050,10 @@ async function act(a, el) {
     case 'customize': S.page = 'customize'; S.ui.focusHead = true; render(); window.scrollTo(0, 0); return;
     case 'savedMenu': savedMenu(d.id); return;
     case 'savePreset': savePresetNow(); return;
-    case 'step': { const msg = stepMessage(rolesSeatsLobby(), S.view.settings, d.k, +d.d, !!S.view.me?.host); if (msg) send(msg); else if (S.view.me?.host) toast('That change would make the setup invalid.'); return; }
+    case 'step': { const msg = stepMessage(rolesSeatsLobby(), S.view.settings, d.k, +d.d, !!S.view.me?.host); if (msg) send(msg); else if (S.view.me?.host) toast('That change doesn’t fit this table.'); return; }
     case 'restart': send({ type: 'restart' }); return;
     case 'restartAsk': restartAsk(); return;
-    case 'start': if (el.classList.contains('disabled')) { toast('Not ready to start yet.'); return; } send({ type: 'start' }); return;
+    case 'start': if (el.classList.contains('disabled')) { toast('Add players or change the roles before you start.'); return; } send({ type: 'start' }); return;
     case 'vote': haptic(15); send({ type: 'vote', approve: d.v === '1' }); return;
     case 'play':
       // Same buzz and same next screen for both buttons; a Loyal Servant's Sabotage counts as Success (the room enforces it too).

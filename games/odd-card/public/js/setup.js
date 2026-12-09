@@ -61,15 +61,15 @@ function facts() {
 // Why Start can't go yet: [text, step to fix, link label] or null.
 function problem(f) {
   if (f.total < E.MIN_PLAYERS) return [`Add ${E.MIN_PLAYERS - f.total} more ${plural(E.MIN_PLAYERS - f.total, 'player', 'players')} to start (${E.MIN_PLAYERS} minimum).`, 0, 'Add a name'];
-  if (!PR.fits(f.preset, f.total)) return [`${f.preset.name} ${f.total < f.preset.min ? `needs ${f.preset.min}+ players` : `fits up to ${f.preset.max} players`}.`, 1, 'Change preset'];
-  if (f.seating !== 'one' && !f.online) return ['Own phones need a connection to the room.', 2, 'Pick One phone'];
+  if (!PR.fits(f.preset, f.total)) return [`${f.preset.name} ${f.total < f.preset.min ? `needs ${f.preset.min} or more players` : `fits up to ${f.preset.max} players`}.`, 1, 'Change preset'];
+  if (f.seating !== 'one' && !f.online) return ['Own phones needs a connection to the room.', 2, 'Pick One phone'];
   if (f.seating === 'phones' && f.locals.length) return [`${f.locals[0]} plays on this phone. Own phones needs everyone on their own phone.`, 2, 'Pick Mixed'];
   return null;
 }
 const stepProblem = (f, step) => { const p = problem(f); return p && p[1] <= step ? p : null; };
 const nextProblem = (f, step) => { // reason Next is disabled on `step`
   if (step === 0 && f.total < E.MIN_PLAYERS) return problem(f);
-  if (step === 1 && !PR.fits(f.preset, f.total)) return [`${f.preset.name} ${f.total < f.preset.min ? `needs ${f.preset.min}+ players` : `fits up to ${f.preset.max} players`}. Change preset or add players.`, 1, 'Change preset'];
+  if (step === 1 && !PR.fits(f.preset, f.total)) return [`${f.preset.name} ${f.total < f.preset.min ? `needs ${f.preset.min} or more players` : `fits up to ${f.preset.max} players`}. Change the preset or add players.`, 1, 'Change preset'];
   return null;
 };
 
@@ -82,7 +82,7 @@ function playersPanel(f) {
     ? `<p class="roomline">${icons.qr()}<span>Join with code <b class="code" data-code="${esc(info.code)}">${esc(info.code)}</b></span><button class="link" data-su="qr">Show QR code</button></p>`
     : info.status === 'connecting'
       ? `<p class="roomline">${icons.qr()}<span>Opening a room…</span></p>`
-      : `<p class="roomline">${icons.qr()}<span>${esc(info.error || 'No room yet.')} One phone still works.</span><button class="link" data-su="retry">Try again</button></p>`;
+      : `<p class="roomline">${icons.qr()}<span>${esc(info.error || 'No room yet.')} You can still play on one phone.</span><button class="link" data-su="retry">Try again</button></p>`;
   const rows = [
     chip(F.names[0], { phone: f.online }),
     ...f.locals.map((n, i) => chip(n, { onX: 'rmlocal', label: `data-i="${i + 1}"` })),
@@ -111,7 +111,7 @@ const pips = (d) => `<span class="pips" aria-hidden="true">${[0, 1, 2].map(i => 
 const presetCard = (p, n, { cur = false, tag = '', tap = false } = {}) => {
   const off = !PR.fits(p, n);
   const body = `<h2 class="disp">${esc(p.name)}</h2>${tag}<p class="vibe">${esc(p.vibe)}</p>
-    <p class="meta"><span>${off ? `Needs ${p.min}+ players` : `${p.min}–${p.max} players`}</span><span class="diff">${esc(p.difficulty)} ${pips(p.difficulty)}</span></p>
+    <p class="meta"><span>${off ? `Needs ${p.min} or more players` : `${p.min} to ${p.max} players`}</span><span class="diff">${esc(p.difficulty)} ${pips(p.difficulty)}</span></p>
     ${mixOf(p)}`;
   return `<li class="pre${cur ? ' cur' : ''}${off ? ' off' : ''}">${tap ? `<button class="pre-btn" data-su="preview" data-id="${esc(p.id)}">${body}</button>` : body}</li>`;
 };
@@ -150,7 +150,7 @@ function startPanel(f) {
     <ul class="sums">${row('Players', `${f.total}${phonesN || f.locals.length ? ` (${phonesN} on their phones, ${f.locals.length + 1} here)` : ''}`, 0)}${row('Round', `${esc(p.name)}<br><span class="tint">${PR.describe(cur)}</span>`, 1)}${row('Seating', S.name, 2)}</ul>
     <details class="adv" ${F.adv ? 'open' : ''} data-su-adv><summary>Advanced</summary>
       <div class="advin"><p class="grp">How you play</p><div class="chiprow" role="radiogroup" aria-label="How you play">${play('full', 'Full game')}${play('deal', 'Deal only')}</div>
-      ${dealOnly ? '<p class="note2">The app deals the cards and the grid, then you play it out at the table. No clue turns, vote or score.</p>' : ''}
+      ${dealOnly ? '<p class="note2">The app deals the cards. You give clues and vote at the table, and the app keeps no score.</p>' : ''}
       <p class="grp">Mode</p><div class="chiprow" role="radiogroup" aria-label="Mode">${mode('classic', 'Classic')}${mode('grid', 'Grid')}</div>
       <p class="grp">Clue laps</p><div class="chiprow" role="radiogroup" aria-label="Clue laps">${lap(1, 'One lap')}${lap(2, 'Two laps')}</div>
       ${dealOnly ? '' : `<p class="grp">Play to</p><div class="stepper2"><button data-su="tminus" aria-label="Lower target" ${cur.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output aria-live="polite">${cur.target} points</output><button data-su="tplus" aria-label="Raise target" ${cur.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button></div>`}
@@ -186,7 +186,7 @@ function presetsPage() {
   const tag = (id) => (id === sel ? `<span class="sel">${icons.check()}Picked</span>` : '');
   const built = PR.PRESETS.filter(p => p.id !== rec.id);
   const saved = PR.savedPresets();
-  const savedCard = (p) => `<li class="pre${PR.fits(p, n) ? '' : ' off'}${p.id === sel ? ' cur' : ''}"><button class="pre-btn" data-su="preview" data-id="${esc(p.id)}"><h2 class="disp">${esc(p.name)}</h2><span class="sel star">${icons.star()}Saved${p.id === sel ? ' · Picked' : ''}</span><p class="vibe">${esc(p.vibe)}</p>
+  const savedCard = (p) => `<li class="pre${PR.fits(p, n) ? '' : ' off'}${p.id === sel ? ' cur' : ''}"><button class="pre-btn" data-su="preview" data-id="${esc(p.id)}"><h2 class="disp">${esc(p.name)}</h2><span class="sel star">${icons.star()}Saved${p.id === sel ? ', picked' : ''}</span><p class="vibe">${esc(p.vibe)}</p>
     <p class="meta"><span>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</span><span>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}${PR.norm(p.settings).laps === 1 ? ', one lap' : ''}`}</span></p></button><button class="more" data-su="more" data-id="${esc(p.id)}" aria-label="Rename or delete ${esc(p.name)}">${icons.more()}</button></li>`;
   const cur = PR.findPreset(sel) || rec;
   return `<main class="su pg"><div class="top"><button class="back" data-su="presetsback">${icons.back()}Back</button><span class="sp"></span></div>
@@ -209,12 +209,12 @@ export function sheetHTML() {
     if (!p) return '';
     const fit = PR.fits(p, n), k = PR.oddCards(n);
     return wrap(`<h2 class="disp">${esc(p.name)}</h2>${p.saved ? `<span class="sel star">${icons.star()}Saved</span>` : ''}
-      <p class="vibe">${esc(p.vibe)}</p><p class="meta"><span>${p.min}–${p.max} players</span><span class="diff">${esc(p.difficulty)} ${pips(p.difficulty)}</span></p>
-      <ul class="sets"><li><b>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</b><span>${p.settings.mode === 'grid' ? '16 words on a public grid. The Odd Card taps one.' : 'One secret word. The Odd Card sees only the category.'}</span></li>
-      <li><b>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}`}</b><span>${PR.norm(p.settings).play === 'deal' ? 'No clue turns, vote or score. You play it out at the table.' : 'Points to win the game.'}</span></li>
+      <p class="vibe">${esc(p.vibe)}</p><p class="meta"><span>${p.min} to ${p.max} players</span><span class="diff">${esc(p.difficulty)} ${pips(p.difficulty)}</span></p>
+      <ul class="sets"><li><b>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</b><span>${p.settings.mode === 'grid' ? 'Everyone sees 16 words. The Odd Card guesses by tapping one.' : 'One secret word. The Odd Card sees only the category.'}</span></li>
+      <li><b>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}`}</b><span>${PR.norm(p.settings).play === 'deal' ? 'The app deals the cards. You give clues and vote at the table.' : 'Points to win the game.'}</span></li>
       ${PR.norm(p.settings).play === 'deal' ? '' : `<li><b>${PR.norm(p.settings).laps === 1 ? 'One lap' : 'Two laps'} of clues</b><span>${PR.norm(p.settings).laps === 1 ? 'Each player gives one clue, then the vote.' : 'Each player gives two clues, then the vote.'}</span></li>`}
-      <li><b>${fit ? `${k} Odd ${plural(k, 'Card', 'Cards')}` : `${n} players`}</b><span>${fit ? `The game sets this for ${n} players, not the preset.` : esc(PR.needs(p, n))}</span></li></ul>
-      ${fit ? `<button class="btn pri" data-su="usepreset" data-id="${esc(p.id)}">Use this</button><button class="link" data-su="customize" data-id="${esc(p.id)}">Customize from here</button>`
+      <li><b>${fit ? `${k} Odd ${plural(k, 'Card', 'Cards')}` : `${n} players`}</b><span>${fit ? `Set by the number of players, not the preset.` : esc(PR.needs(p, n))}</span></li></ul>
+      ${fit ? `<button class="btn pri" data-su="usepreset" data-id="${esc(p.id)}">Use this preset</button><button class="link" data-su="customize" data-id="${esc(p.id)}">Change its settings</button>`
         : `<button class="btn pri" data-su="addplayers">Add players</button><button class="link" data-su="closesheet">Pick another</button>`}`);
   }
   const p = PR.findPreset(s.id);

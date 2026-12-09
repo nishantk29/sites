@@ -9,8 +9,8 @@ import { findPreset, presetForSettings, presetSettings, sameSettings, misfit, fi
 // because a seat with no phone already requires roles, votes and cards to be physical (modeProblem in table.js).
 export const SEATING = {
   own: { id: 'own', label: 'Own phones', blurb: 'Everyone has joined on their own phone.', mode: { play: 'phone' } },
-  one: { id: 'one', label: 'One phone', blurb: 'Pass this phone around. Use real cards, or let the app deal.', mode: { play: 'physical' } },
-  mixed: { id: 'mixed', label: 'Mixed', blurb: 'Some on their own phones, the rest on this one.', mode: { play: 'hybrid', roles: 'physical', votes: 'physical', cards: 'physical' } },
+  one: { id: 'one', label: 'One phone', blurb: 'Real cards on the table. This phone keeps the board.', mode: { play: 'physical' } },
+  mixed: { id: 'mixed', label: 'Mixed', blurb: 'Some people on their own phones, the rest added on this one.', mode: { play: 'hybrid', roles: 'physical', votes: 'physical', cards: 'physical' } },
 };
 export const SEATING_IDS = ['own', 'one', 'mixed'];
 

@@ -29,7 +29,7 @@ export const describe = (s) => {
 export const oddCards = (n) => E.spyCount(n);
 // One line saying what the preset sets, with the engine's Odd Card count for n players.
 export const summary = (p, n) => `${describe(p.settings)}. ${oddCards(n)} Odd ${oddCards(n) === 1 ? 'Card' : 'Cards'} at ${n} players.`;
-export const needs = (p, n) => (n < p.min ? `Needs ${p.min}+ players. You have ${n}.` : n > p.max ? `Fits up to ${p.max} players. You have ${n}.` : '');
+export const needs = (p, n) => (n < p.min ? `Needs ${p.min} or more players. You have ${n}.` : n > p.max ? `Fits up to ${p.max} players. You have ${n}.` : '');
 
 // ---- saved on this phone -------------------------------------------------------------------------------
 const read = () => { try { const v = JSON.parse(localStorage.getItem(SAVED_PRESETS_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };

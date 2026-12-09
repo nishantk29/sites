@@ -225,14 +225,21 @@ function home() {
           ${playCodes.map((c) => `<p class="resume-row"><a class="resume" href="#/play/${esc(c)}">Rejoin <b class="code">${esc(c)}</b></a><button type="button" class="resume-x" data-a="forgetRoom" data-k="mafia.player.${esc(c)}" aria-label="Forget room ${esc(c)}">${ui('x')}</button></p>`).join('')}</details></li>
         <li class="path path-local"><a class="path-row" href="#/local">${ui('cards', 'path-ico')}<span class="path-text"><b class="path-title">Play offline</b><span class="muted">One phone, with or without cards.</span></span>${ui('caret-down', 'path-go')}</a></li>
       </ul>
-      <a class="home-rules" href="#/faq"><span><b>Rules &amp; FAQ</b><small>The roles, and how the tricky calls work.</small></span>${ui('caret-down')}</a>
+      <a class="home-rules" href="#/faq"><span><b>Rules and FAQ</b><small>Every role, and how the tricky calls work.</small></span>${ui('caret-down')}</a>
       <section class="home-how"><h2 class="home-how-title">How to play</h2>
+        <p class="lede">Town tries to find the Mafia and vote them out before the Mafia take over.</p>
+        <p class="muted">One person is the Host. The Host doesn’t play: they run the game from their phone. Everyone else gets a secret role on their own phone. No phones? Tap <b>Play offline</b> and deal from one phone or a deck of cards.</p>
         <ol class="how">
-          <li><h3>Deal</h3><p>Host a game on this screen. Players join with the room code, and each gets a secret role.</p></li>
-          <li><h3>Night</h3><p>Everyone closes their eyes. The Host wakes each role in turn and taps their pick.</p></li>
-          <li><h3>Day</h3><p>At dawn the app shows who died. The table talks, then votes someone out with a majority.</p></li>
-          <li><h3>Win</h3><p>Town wins once every Mafia member and every other killer is gone. If the Mafia match or outnumber the rest, they win.</p></li>
-        </ol></section>
+          <li><p>The Host taps <b>Host a game</b>. Everyone else taps <b>Join a game</b> and types the 6-letter code from the Host’s screen.</p></li>
+          <li><p>The Host picks the roles and deals them, for example with <b>Deal 7 roles</b>.</p></li>
+          <li><p>On your phone, press and hold <b>Hold to reveal</b> to see your role. Keep it secret. The Mafia also see who their teammates are.</p></li>
+          <li><p>The Host taps <b>Start night 1</b> and reads each line out loud. Everyone closes their eyes.</p></li>
+          <li><p>When the Host calls your role, open your eyes and point at a player. The Host taps who you picked, then <b>Next</b>.</p></li>
+          <li><p>In the morning the Host says who died. Talk it over, then everyone points at who they want out. The Host taps that player and votes them out. A tie? The Host taps <b>No one</b>, or you vote again.</p></li>
+          <li><p>The Host taps <b>Start night 2</b>, and the rounds go on until one side wins.</p></li>
+        </ol>
+        <p class="muted">For example, on night 1 the Mafia point at Sam, and the Doctor points at Sam too, so nobody dies. The Detective points at Leo, and the Host shows them a card that says MAFIA. By day the Detective talks the table into voting Leo out, and the Host taps <b>Vote Leo out</b>.</p>
+        <p class="muted">Town wins once every Mafia member and every other killer is gone. The Mafia win once they match or outnumber everyone else. The app calls the winner and shows every role.</p></section>
     </div>
     <div class="home-cta"><button type="button" class="btn big" data-a="hostLive">Host a game</button></div>
     ${siteFooter()}
@@ -588,7 +595,7 @@ const A = {
   coin(el) {
     const set = S.ui.night.actions[el.dataset.key]; if (!set) return;
     set.coin = crypto.getRandomValues(new Uint8Array(1))[0] & 1 ? 'mafia' : 'innocent'; syncNight();
-    S.toast(set.coin === 'mafia' ? 'Heads: say MAFIA.' : 'Tails: say NOT Mafia.'); S.render();
+    S.toast(set.coin === 'mafia' ? 'Heads: say MAFIA.' : 'Tails: say NOT MAFIA.'); S.render();
   },
   resolve() { send({ type: 'submitNight', actions: S.ui.night.actions, n: S.view.night }); },
   // day
@@ -635,7 +642,7 @@ const A = {
   endGameYes() { S.send({ type: 'endGame' }); S.ui.endConfirm = false; S.render(); },
   forgetRoom(el) { store.del(el.dataset.k); S.render(); },
   toggleAnim() { setAnim(!animOn()); S.render(); },
-  newGame() { if (S.view.phase === 'over' || confirm('Abandon this game and go back to setup?')) { S.ui.night = { n: 0, actions: {}, picks: {} }; send({ type: 'newGame' }); } },
+  newGame() { if (S.view.phase === 'over' || confirm('End this game and go back to setup?')) { S.ui.night = { n: 0, actions: {}, picks: {} }; send({ type: 'newGame' }); } },
   // board
   seat(el) { if (S.mode === 'play') return; S.ui.anim = S.ui.sheet ? null : 'sheet'; S.ui.sheet = el.dataset.id; S.render(); },
   // One place round the table. At the ends the first and last seats swap, so nobody else shifts.

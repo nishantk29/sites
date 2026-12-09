@@ -39,10 +39,10 @@ test('only the player whose turn it is can bid or call, and bids must raise', ()
   const t = started();
   const turn = t.r.game.turn;
   const other = t.ids.find((id) => id !== turn);
-  assert.match(say(t, other, { type: 'bid', qty: 1, face: 2 }).error, /not that player/);
+  assert.match(say(t, other, { type: 'bid', qty: 1, face: 2 }).error, /not your turn/);
   assert.equal(say(t, turn, { type: 'bid', qty: 2, face: 3 }).ok, true);
   const next = t.r.game.turn;
-  assert.match(say(t, next, { type: 'bid', qty: 2, face: 2 }).error, /does not raise/);
+  assert.match(say(t, next, { type: 'bid', qty: 2, face: 2 }).error, /Bid higher than the last bid/);
   assert.equal(say(t, next, { type: 'call' }).ok, true);
   assert.equal(t.r.game.phase, 'reveal');
   // Once liar is called, every cup is on every phone.

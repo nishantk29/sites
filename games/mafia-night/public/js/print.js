@@ -101,7 +101,7 @@ const SIMPLE_MEANS = {
 const cardLabel = (id) => { const c = cardInfo(id); return `<span class="${c.red ? 'red' : ''}">${esc(c.label)}</span>`; };
 
 const simpleKey = () => `<table class="key"><thead><tr><th>Role</th><th>Cards, in this order</th><th>Means</th></tr></thead><tbody>
-  ${SIMPLE_ROLES.map((r) => `<tr class="${r.id === 'mafia' ? 't-mafia' : ''}"><td><b>${esc(r.name)}</b></td><td class="cards">${r.id === 'villager' ? '2–10, any suit' : SIMPLE_CARDS[r.id].map(cardLabel).join(' ')}</td><td>${SIMPLE_MEANS[r.id]}</td></tr>`).join('')}
+  ${SIMPLE_ROLES.map((r) => `<tr class="${r.id === 'mafia' ? 't-mafia' : ''}"><td><b>${esc(r.name)}</b></td><td class="cards">${r.id === 'villager' ? '2 to 10, any suit' : SIMPLE_CARDS[r.id].map(cardLabel).join(' ')}</td><td>${SIMPLE_MEANS[r.id]}</td></tr>`).join('')}
 </tbody></table>`;
 
 // Three tables side by side on paper and wide screens, stacked on a phone.
@@ -156,7 +156,7 @@ export function render(root, params) {
   const opt = (v, label, cur) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${label}</option>`;
   const body = view === 'simple' ? simplePage() : view === 'sheet' ? sheetPages(n, roles.length >= MIN_PLAYERS ? roles : null) : (all ? COUNTS : [n]).map(guidePage).join('');
   root.innerHTML = `<header class="bar noprint">
-      <a class="back" href="/#/faq">← How it works</a>
+      <a class="back" href="/#/faq">Back to Rules and FAQ</a>
       <h1>Printable card guide</h1>
       <p>Play Mafia with a normal deck of cards. Start with the Simple card key, one page for four roles. For Complex mode, print the key and script for one player count, or the role cards to cut out.</p>
       <div class="controls">

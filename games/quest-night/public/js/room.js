@@ -70,7 +70,7 @@ function resolveVote(room, now) {
   const passed = proposalPasses(approve.length, g.n);
   const rec = { quest: g.quest, attempt: g.rejects + 1, leader: leaderId(room), team: [...g.team], approve, reject, passed };
   g.history.push(rec); g.lastVote = rec; g.votes = {};
-  log(room, 'game', `Party ${passed ? 'approved' : 'rejected'} ${approve.length}–${reject.length}${room.house.anonVotes ? '' : ` (approve: ${nms(room, approve) || 'nobody'})`}.`, null, now);
+  log(room, 'game', `Party ${passed ? 'approved' : 'rejected'}, ${approve.length} to ${reject.length}${room.house.anonVotes ? '' : ` (approve: ${nms(room, approve) || 'nobody'})`}.`, null, now);
   if (passed) { g.cards = {}; room.phase = 'quest'; return; }
   g.rejects += 1;
   if (g.rejects >= MAX_REJECTS) { finish(room, 'evil', 'rejects', now); return; }
@@ -123,19 +123,19 @@ function gameReduce(room, actor, msg, rng, now) {
       return res;
     }
     case 'ready': {
-      if (room.phase !== 'reveal' || !seatedMe) return err('Not now.');
+      if (room.phase !== 'reveal' || !seatedMe) return err('That step is over.');
       g.ready[me.id] = true;
       if (seat(room).every((id) => g.ready[id] || byId(room, id).phoneless)) room.phase = 'propose';
       return ok();
     }
     case 'skipReveal': {
-      if (!isHost || room.phase !== 'reveal') return err('Not now.');
+      if (!isHost || room.phase !== 'reveal') return err('That step is over.');
       room.phase = 'propose'; return ok();
     }
     case 'pick': {
-      if (room.phase !== 'propose') return err('It isn’t time to choose a team.');
+      if (room.phase !== 'propose') return err('It isn’t time to pick a party.');
       const lead = leaderId(room);
-      if (!me || (lead !== me.id && !(isHost && byId(room, lead).phoneless))) return err('Only the leader chooses the team.');
+      if (!me || (lead !== me.id && !(isHost && byId(room, lead).phoneless))) return err('Only the leader picks the party.');
       if (!seat(room).includes(msg.id)) return err('No such player.');
       const size = g.sizes[g.quest];
       const has = g.team.includes(msg.id);
@@ -149,13 +149,13 @@ function gameReduce(room, actor, msg, rng, now) {
       return ok();
     }
     case 'propose': {
-      if (room.phase !== 'propose') return err('It isn’t time to propose.');
+      if (room.phase !== 'propose') return err('It isn’t time to pick a party.');
       const lead = leaderId(room);
-      if (!me || (lead !== me.id && !(isHost && (byId(room, lead).phoneless || room.mode.play === 'physical')))) return err('Only the leader proposes the team.');
+      if (!me || (lead !== me.id && !(isHost && (byId(room, lead).phoneless || room.mode.play === 'physical')))) return err('Only the leader picks the party.');
       const size = g.sizes[g.quest];
       if (Array.isArray(msg.team)) {
         const t = [...new Set(msg.team)].filter((id) => seat(room).includes(id));
-        if (t.length !== msg.team.length) return err('That team has someone who isn’t playing.');
+        if (t.length !== msg.team.length) return err('That party has someone who isn’t playing.');
         if (t.length !== size) return err(`Choose exactly ${size} for this quest.`);
         g.team = t;
       }
@@ -185,7 +185,7 @@ function gameReduce(room, actor, msg, rng, now) {
     case 'play': {
       if (room.phase !== 'quest') return err('No quest is under way.');
       if (room.mode.cards !== 'app') return err('Quest cards are played at the table in this game.');
-      if (!me || !g.team.includes(me.id)) return err('Only the quest team plays cards.');
+      if (!me || !g.team.includes(me.id)) return err('Only the party plays quest cards.');
       if (me.id in g.cards) return err('You have already played your card.');
       // A Loyal Servant's Sabotage silently counts as Success: no error, so their phone moves on exactly like everyone's.
       const sabotage = !!msg.sabotage && !(g.roles && sideOf(g.roles[me.id]) === 'good');
@@ -216,8 +216,8 @@ function gameReduce(room, actor, msg, rng, now) {
       room.phase = 'propose'; return ok();
     }
     case 'strike': {
-      if (room.phase !== 'assassin') return err('Not now.');
-      if (!g.roles) return err('Roles are physical: the host enters the strike.');
+      if (room.phase !== 'assassin') return err('There’s no strike to make now.');
+      if (!g.roles) return err('With real role cards, the host enters the strike.');
       if (!me || g.roles[me.id] !== 'assassin') return err('Only the Assassin strikes.');
       const t = byId(room, msg.id);
       // Any other player may be named: a refusal would tell the Assassin a side (Oberon is Evil but unknown to them).
@@ -228,7 +228,7 @@ function gameReduce(room, actor, msg, rng, now) {
       return ok();
     }
     case 'strikeResult': { // physical roles: the host enters who was named and whether they were Merlin
-      if (!isHost || room.phase !== 'assassin') return err('Not now.');
+      if (!isHost || room.phase !== 'assassin') return err('There’s no strike to enter now.');
       if (g.roles) return err('The Assassin strikes on their own phone.');
       if (!seat(room).includes(msg.id)) return err('Choose who the Assassin named.');
       g.target = msg.id;

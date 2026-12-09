@@ -68,8 +68,8 @@ describe('Confused Cop night turn', () => {
     assert.equal(stepCues(step).close, 'Confused Cop, close your eyes.');
     const lines = doneStepLines(step, { text: 'Mo is MAFIA.' });
     assert.deepEqual(lines.map((l) => l.type), ['gesture', 'say']);
-    assert.match(stepGesture(step, { text: 'Mo is MAFIA.' }).text, /^Nod your head \/ Thumbs up/);
-    assert.match(stepGesture(step, { text: 'Mo is NOT Mafia.' }).text, /^Shake your head \/ Thumbs down/);
+    assert.match(stepGesture(step, { text: 'Mo is MAFIA.' }).text, /^Nod or give a thumbs up/);
+    assert.match(stepGesture(step, { text: 'Mo is NOT Mafia.' }).text, /^Shake your head or give a thumbs down/);
     assert.equal(lines[1].text, 'Confused Cop, close your eyes.');
   });
 });

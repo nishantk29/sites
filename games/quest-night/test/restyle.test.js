@@ -77,7 +77,7 @@ test('home: one primary "Host", "Join", "Rules and FAQ", and a one-line tagline 
   assert.match(app, /data-a="host">Host<\/button>/);
   assert.match(app, /data-a="goJoin">Join<\/button>/);
   assert.match(app, /<b>Rules and FAQ<\/b>/);
-  assert.match(app, /class="lede">A hidden-loyalty party game, played on phones\.</);
+  assert.match(app, /class="lede">A party game of quests and hidden traitors, played on phones\.</);
   assert.match(app, /class="home-count">5 to 10 players</);
   assert.equal((app.match(/class="btn big"/g) || []).length >= 1, true, 'one primary on the home screen');
 });

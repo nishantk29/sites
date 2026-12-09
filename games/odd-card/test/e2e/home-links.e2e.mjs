@@ -71,7 +71,7 @@ try {
     const t = await pressedTransform(page);
     L.check('motion allowed: pressing the pill scales it', t !== 'none', t);
     await page.waitForSelector('#sheets [role="dialog"]');
-    L.check('menu sheet: role=dialog is named by its title', (await page.getAttribute('#sheets [role="dialog"]', 'aria-label')) === 'Host Menu');
+    L.check('menu sheet: role=dialog is named by its title', (await page.getAttribute('#sheets [role="dialog"]', 'aria-label')) === 'Host menu');
     await page.locator('#sheets [data-act="faq"]').click();
     await page.waitForSelector('#sheets [role="dialog"][aria-label="Rules & FAQ"]');
     L.check('FAQ sheet: named "Rules & FAQ"', true);
@@ -86,7 +86,7 @@ try {
     const { ctx, page } = await open('reduce', true);
     const t = await pressedTransform(page);
     L.check('reduced motion: pressing the pill does not scale it', t === 'none', t);
-    L.check('reduced motion: the press still opens the menu', !!(await page.waitForSelector('#sheets [role="dialog"][aria-label="Host Menu"]', { timeout: 3000 }).catch(() => null)));
+    L.check('reduced motion: the press still opens the menu', !!(await page.waitForSelector('#sheets [role="dialog"][aria-label="Host menu"]', { timeout: 3000 }).catch(() => null)));
     await ctx.close();
   }
 } catch (e) {

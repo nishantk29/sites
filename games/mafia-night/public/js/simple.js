@@ -48,7 +48,7 @@ export const SIMPLE_CARD_TEXT = {
   mafia: 'Black Aces, then black Kings, then black Jacks',
   doctor: 'Red Kings (K♥ first)',
   detective: 'Red Queens (Q♥ first)',
-  villager: 'Number cards, 2–10',
+  villager: 'Number cards, 2 to 10',
 };
 
 // Does this role set fit one 52-card deck? Returns { ok, over: [{id, have, max}] }.

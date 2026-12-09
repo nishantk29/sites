@@ -33,7 +33,7 @@ test('menu sheets: role=dialog takes its aria-label from the sheet title', () =>
   assert.ok(m, 'title is read from the sheet body');
   assert.match(src, /role="dialog" aria-modal="true" aria-label="\$\{title\}"/);
   const re = new RegExp(m[1].slice(1, -1));
-  assert.equal(re.exec('<h2>Host Menu</h2><div class="menu">')[1], 'Host Menu');
+  assert.equal(re.exec('<h2>Host menu</h2><div class="menu">')[1], 'Host menu');
   assert.equal(re.exec('<h2>Rules &amp; FAQ</h2><div>')[1], 'Rules &amp; FAQ');
 });
 

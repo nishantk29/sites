@@ -8,6 +8,7 @@
     "dev": "wrangler dev",
     "test": "node scripts/test-gate.mjs",
     "e2e": "node test/e2e/multi-phone.e2e.mjs",
+    "e2e:host": "node test/e2e/host-takeover.e2e.mjs",
     "build": "node scripts/build-embedded.mjs"
   },
   "devDependencies": { "esbuild": "^0.27.3", "wrangler": "^4" }

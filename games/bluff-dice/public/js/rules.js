@@ -12,7 +12,7 @@ export function faceWord(qty, face) {
 
 export function rosterProblem(players) {
   if (!Array.isArray(players)) return 'Add the players first.';
-  if (players.length < MIN_PLAYERS) return 'Add a name so at least two people are seated.';
+  if (players.length < MIN_PLAYERS) return 'You need at least 2 players.';
   if (players.length > MAX_PLAYERS) return 'This table seats 4 at most.';
   const ids = new Set();
   const names = new Set();
@@ -22,7 +22,7 @@ export function rosterProblem(players) {
     if (ids.has(player.id)) return 'Two seats share an id.';
     ids.add(player.id);
     const key = name.toLowerCase();
-    if (names.has(key)) return 'Two seats share a name.';
+    if (names.has(key)) return 'Two players have the same name. Change one of them.';
     names.add(key);
   }
   return '';
@@ -121,9 +121,9 @@ function snapshot(state) {
 }
 
 export function placeBid(state, playerId, qty, face) {
-  if (state.phase !== 'bid') return { ok: false, error: 'The round is not open for a bid.' };
-  if (state.turn !== playerId) return { ok: false, error: 'It is not that player’s turn.' };
-  if (!bidLegal(state, qty, face)) return { ok: false, error: 'That bid does not raise.' };
+  if (state.phase !== 'bid') return { ok: false, error: 'You can’t bid right now.' };
+  if (state.turn !== playerId) return { ok: false, error: 'It’s not your turn.' };
+  if (!bidLegal(state, qty, face)) return { ok: false, error: 'Bid higher than the last bid.' };
   const next = structuredClone(state);
   next.bid = { qty, face, playerId };
   next.turn = nextLivingId(next, playerId);
@@ -133,9 +133,9 @@ export function placeBid(state, playerId, qty, face) {
 
 export function challenge(state, playerId) {
   if (state.phase !== 'bid') return { ok: false, error: 'There is nothing to call right now.' };
-  if (state.turn !== playerId) return { ok: false, error: 'It is not that player’s turn.' };
-  if (!state.bid) return { ok: false, error: 'Open with a bid first.' };
-  if (state.bid.playerId === playerId) return { ok: false, error: 'You cannot call your own bid.' };
+  if (state.turn !== playerId) return { ok: false, error: 'It’s not your turn.' };
+  if (!state.bid) return { ok: false, error: 'Nobody has bid yet. Make the first bid.' };
+  if (state.bid.playerId === playerId) return { ok: false, error: 'You can’t call your own bid.' };
   const actual = countFace(state, state.bid.face);
   const bidTrue = actual >= state.bid.qty;
   const loserId = bidTrue ? playerId : state.bid.playerId;
@@ -154,7 +154,7 @@ export function challenge(state, playerId) {
 }
 
 export function continueRound(state, rng) {
-  if (state.phase !== 'reveal' || !state.reveal) return { ok: false, error: 'Nothing to resolve.' };
+  if (state.phase !== 'reveal' || !state.reveal) return { ok: false, error: 'There’s no call to settle.' };
   const next = structuredClone(state);
   const loserId = next.reveal.loserId;
   next.dice[loserId] = next.dice[loserId].slice(0, -1);
