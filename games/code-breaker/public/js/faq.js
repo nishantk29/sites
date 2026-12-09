@@ -1,58 +1,72 @@
-// Rules and FAQ content: short grouped lists. Difficulty numbers are read from the engine so they can never drift.
+// How to play, the rules and the FAQ: short grouped lists. Level numbers are read from the engine so they can never drift.
 import { DIFFICULTIES, DIFFICULTY_ORDER, MAX_HINTS, RECENT_WINDOW_MS, SYMBOLS } from './engine.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Button names are written **like this** in the text below and shown in bold.
+const fmt = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const hours = RECENT_WINDOW_MS / 3600000;
 
-export const difficultyLine = (c) => `${c.slots} slots, ${c.symbols} symbols, ${c.duplicates ? 'repeats allowed' : 'no repeats'}, ${c.guesses} guesses`;
+export const difficultyLine = (c) => `${c.slots} slots, ${c.symbols} kinds of peg, ${c.duplicates ? 'repeats allowed' : 'no repeats'}, ${c.guesses} guesses`;
+
+// Read out loud before the first case: the goal, who plays, one round in steps, an example.
+export const HOW_TO_PLAY = {
+  goal: 'Work out the secret code before you run out of guesses.',
+  steps: [
+    'You play alone, on one phone.',
+    'Pick a rank and tap **Start new case**. The game hides a code of 4 pegs (5 on Mastermind).',
+    'Tap a peg to put it in the next empty slot. To change a slot, tap it, then tap a peg.',
+    'When every slot is full, tap **Check guess**.',
+    'Read the dots beside your row. A solid dot means one peg is right and in the right slot. A ring means one peg is in the code but in the wrong slot.',
+    'Use the dots to make a better guess. Stuck? Tap **Hint**.',
+    'Get every slot right to win. If you use up your guesses, the game shows you the code.',
+  ],
+  example: 'For example, the code is R G B Y and you guess R B P P. You get one solid dot for R and one ring for B. The two faint dots mean P is not in the code.',
+};
 
 export const FAQ_GROUPS = [
-  { title: 'How to play', items: [
-    'A secret code is hiding in the vault. Crack it before you run out of guesses.',
-    'Fill every slot with a peg, then tap Submit guess.',
-    'Each guess earns feedback pegs. Use them to narrow the code down.',
-    'Crack it and the case is closed. Run out of guesses and the code is revealed.',
+  { title: 'Reading the dots', items: [
+    'Solid dot: one of your pegs is right and in the right slot.',
+    'Ring: one of your pegs is in the code, but in the wrong slot.',
+    'Faint dot: one of your pegs does not match.',
+    'The dots never say which peg they belong to. Working that out is the puzzle.',
+    'Each peg in the code matches only once. If the code has one R and you guess R three times, R earns one dot at most.',
   ] },
-  { title: 'Reading the feedback', items: [
-    'Gold disc: a peg is the right symbol in the right slot (exact).',
-    'Ivory ring: a peg is a right symbol in the wrong slot (misplaced).',
-    'Faint dot: nothing matched for that peg.',
-    'Feedback pegs never say which of your pegs earned them. That is the puzzle.',
-    'A symbol the code holds once can earn only one feedback peg, however often you guess it.',
-  ] },
-  { title: 'Difficulty', items: DIFFICULTY_ORDER.map((id) => { const c = DIFFICULTIES[id]; return `${c.label} (${c.name}): ${difficultyLine(c)}.`; }) },
-  { title: 'Pegs for everyone', items: [
-    `Every peg has its own colour, letter and shape: ${SYMBOLS.map((s) => `${s.letter} ${s.name.toLowerCase()} ${s.shape}`).join(', ')}.`,
-    'You can play by letter or shape alone. Colour is never the only clue.',
-    'On a keyboard, press 1 to 8 or a peg letter to place it. Backspace removes, Enter submits.',
+  { title: 'Ranks', items: DIFFICULTY_ORDER.map((id) => { const c = DIFFICULTIES[id]; return `${c.name} (${c.label.toLowerCase()}): ${difficultyLine(c)}.`; }) },
+  { title: 'Telling pegs apart', items: [
+    `Each peg has its own colour, letter and shape: ${SYMBOLS.map((s) => `${s.letter} ${s.name.toLowerCase()} ${s.shape}`).join(', ')}.`,
+    'So you can play by letter or shape if the colours are hard to tell apart.',
+    'On a keyboard, press 1 to 8 or a peg\'s letter to place it. Backspace removes the last peg and Enter checks your guess.',
   ] },
   { title: 'Hints', items: [
-    `Optional. Up to ${MAX_HINTS} hints in each case.`,
-    'A hint either rules out one symbol that is not in the code, or reveals one slot.',
-    'Hints are counted in the case file and never held against you.',
-    'Revealed slots lock into your row so you can focus on the rest.',
+    `You get up to ${MAX_HINTS} hints in each case. You don't have to use them.`,
+    'A hint either tells you one peg that is not in the code, or fills in one slot for you.',
+    'Hints show up in the case file, but they never count against you.',
+    'A slot filled by a hint is locked, so you can focus on the rest.',
   ] },
-  { title: 'Fresh cases', items: [
-    'Play any time, as many cases as you like. Every case is a new random code.',
-    `Codes you played in the last ${hours} hours are skipped, so cases do not repeat.`,
-    'Each case opens with a new vault dossier.',
-    'Your case in progress is kept on this device. Home never loses your place.',
+  { title: 'New cases', items: [
+    'Play as many cases as you like. Each one has a new random code.',
+    `A code you played in the last ${hours} hours won't come up again.`,
+    'Each case starts with a new vault and a short story.',
+    'Your case in progress stays on this device. Going home never loses it.',
   ] },
   { title: 'Case file', items: [
-    'Every guess, hint and deduction is logged during play and again in the final reveal.',
-    'The case file also counts how many codes still fit your clues.',
+    'The case file lists every guess and hint, with what each one tells you.',
+    'It also shows how many codes still fit your clues.',
   ] },
 ];
 
 export const FAQ_QA = [
-  ['Can the code repeat a peg?', 'On Detective, Inspector and Mastermind, yes. On Rookie, never.'],
-  ['Why does my guess score fewer pegs than I expected?', 'Matches are paired one for one. If you guess a symbol three times and the code holds it once, only one peg is earned.'],
-  ['Does the game save my progress?', 'The case you are on stays on this device until you finish it or start a new one.'],
-  ['Can I switch difficulty mid case?', 'Go Home, then start a new case on another level. A fresh code is dealt.'],
+  ['Can the code use the same peg twice?', 'Yes on Detective, Inspector and Mastermind. Never on Rookie.'],
+  ['Why did my guess get fewer dots than I expected?', 'Each peg in the code matches only once. If you guess R three times and the code has one R, you get one dot for it.'],
+  ['Is my case saved?', 'Yes. The case you are on stays on this device until you finish it or start a new one.'],
+  ['Can I change rank in the middle of a case?', 'Tap Code Breaker at the top to go home. Pick another rank and tap **Start new case**. You get a new code.'],
 ];
 
 export function renderFaq() {
-  const groups = FAQ_GROUPS.map((g) => `<section class="faq-group"><h3>${esc(g.title)}</h3><ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></section>`).join('');
-  const qa = `<section class="faq-group"><h3>Questions</h3>${FAQ_QA.map(([q, a]) => `<details class="faq-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
-  return groups + qa;
+  const how = `<section class="faq-group how"><h3>How to play</h3><p class="goal">${fmt(HOW_TO_PLAY.goal)}</p>`
+    + `<ol class="steps">${HOW_TO_PLAY.steps.map((s) => `<li>${fmt(s)}</li>`).join('')}</ol>`
+    + `<p class="example">${fmt(HOW_TO_PLAY.example)}</p></section>`;
+  const groups = FAQ_GROUPS.map((g) => `<section class="faq-group"><h3>${esc(g.title)}</h3><ul>${g.items.map((i) => `<li>${fmt(i)}</li>`).join('')}</ul></section>`).join('');
+  const qa = `<section class="faq-group"><h3>Questions</h3>${FAQ_QA.map(([q, a]) => `<details class="faq-q"><summary>${esc(q)}</summary><p>${fmt(a)}</p></details>`).join('')}</section>`;
+  return how + groups + qa;
 }

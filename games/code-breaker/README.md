@@ -1,6 +1,6 @@
 # Code Breaker
 
-A solo Mastermind puzzle for Game Night. Pick a rank, crack a fresh vault code, play any time. No daily puzzle, no streaks, no timers: every case is a new random code.
+A Mastermind puzzle for one player, part of Game Night. Pick a rank and work out a secret code of pegs. Every case has a new random code, and there is no daily puzzle, streak or timer.
 
 All games: [gamenight.hatethespurs.com](https://gamenight.hatethespurs.com/)
 

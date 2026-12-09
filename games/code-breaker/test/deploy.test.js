@@ -90,7 +90,7 @@ test('the embedded build bundles the whole app into one worker file', async () =
   assert.match(await home.text(), /Code Breaker/);
   const nf = await mod.default.fetch(req('/no/such/page'), {});
   assert.equal(nf.status, 404);
-  assert.match(await nf.text(), /slipped into the shadows/);
+  assert.match(await nf.text(), /Page not found/);
   assert.equal((await mod.default.fetch(req('/_headers'), {})).status, 404, '_headers is not served');
   assert.equal((await mod.default.fetch(req('/family.css'), {})).status, 200);
 });

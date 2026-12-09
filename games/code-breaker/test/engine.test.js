@@ -225,7 +225,7 @@ test('action log lists every step, with deductions, in order', () => {
   g = submitGuess(g, [0, 1, 2, 3]);
   const log = actionLog(g);
   assert.deepEqual(log.map((e) => e.type), ['open', 'guess', 'hint', 'guess', 'guess', 'end']);
-  assert.match(log[0].text, /4 slots, 6 symbols, repeats allowed, 10 guesses/);
+  assert.match(log[0].text, /4 slots, 6 kinds of peg, repeats allowed, 10 guesses/);
   assert.match(log[1].notes.join(' '), /None of/);
   assert.match(log[3].notes.join(' '), /Only the order is wrong/);
   assert.equal(log[5].result, 'won');
@@ -238,7 +238,7 @@ test('action log lists every step, with deductions, in order', () => {
 
 test('deduction notes read correctly', () => {
   const g = submitGuess(fixed('hard', [0, 1, 2, 3]), [0, 4, 5, 6]);
-  assert.match(deductionNotes(g, 0)[0], /1 peg of 4 match the code: 1 in place, 0 in the wrong slot/);
+  assert.match(deductionNotes(g, 0)[0], /1 of your 4 pegs is in the code, in the right slot\./);
 });
 
 test('a case in progress survives a reload, and a closed one does not', () => {
