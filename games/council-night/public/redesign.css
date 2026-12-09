@@ -176,3 +176,15 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 .gc-mark .gm-face{fill:var(--f-accent);stroke:var(--f-ink);stroke-width:8}
 .gc-mark .gm-eye{fill:var(--f-ink)}
 .gc-mark .gm-smile{stroke:var(--f-ink);stroke-width:8}
+
+/* ---- Gilded scenery: the sun sways slowly behind the page. An ambient background may loop (decided 2026-12-05,
+   AGENTS.md): transform only, low opacity so text keeps its contrast, still under reduced motion and the effects-off
+   switch, hidden on the table screen. It takes the accent colour, so it follows the game's palette. ---- */
+.bg-scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;color:var(--f-accent)}
+.bg-scene .bg-sun{position:absolute;right:-18vmin;top:-14vmin;width:min(90vmin,820px);height:auto;opacity:.12}
+.bg-scene .sun-spin{transform-origin:400px 400px}
+@media (max-width:640px){.bg-scene .bg-sun{width:120vw;right:-40vw;top:-18vw;opacity:.1}}
+html[data-screen="1"] .bg-scene{display:none}
+html:not(.fx-off) .bg-scene .sun-spin{animation:gc-sun-sway 16s ease-in-out infinite alternate}
+@keyframes gc-sun-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.bg-scene .sun-spin{animation:none !important}}

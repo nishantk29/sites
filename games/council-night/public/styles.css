@@ -513,7 +513,7 @@ html[data-screen="1"] .round{width:min(100%,620px)}
 @media (min-width:1100px){#toast{bottom:24px}}
 .appbar-title{font-size:var(--fs-sm)}
 
-/* ================================================= The Gilded Chamber theme: warm paper, ink outlines, one orange accent
+/* ================================================= The Gilded Chamber theme: warm paper, ink outlines, one gold accent
    The Game Night family look (as Last Letter): paper ground, ink text and outlines, hard offset shadows, no blur.
    --f-accent is the game's colour, used as the fill of the one primary button and the home hero, always with an ink outline.
    The Loyalist blue and the Syndicate red fill the boards, the policy tiles and the team marks.
@@ -522,7 +522,9 @@ html[data-screen="1"] .round{width:min(100%,620px)}
    system scheme. Every text pair is at least 4.5:1 in all three (test/design.test.js computes them). */
 :root{
   /* the family's five per-game variables (packages/game-kit). The accent lives only here. */
-  --f-accent:#F07A22; --f-on-accent:#2A0606; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#F4EFE6; --f-ink:#1B1A17;
+  /* --f-accent is the gilded-chamber palette colour (--pal-gilded-chamber in packages/nk-design-system/css/palettes.css),
+     copied here because the games do not load that file. Ink text reads on it in every scheme. */
+  --f-accent:#E39A01; --f-on-accent:#1B1A17; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#F4EFE6; --f-ink:#1B1A17;
   --f-line:var(--f-ink); --f-danger:#B42318;
   --paper-2:#EAE4D7; --muted:#4D4A42; --wash:rgba(27,26,23,.08);
   --reform-fill:#2F5A8A; --cabal-fill:#8A1913; --on-fill:#FFF8EC; --scrim:rgba(27,26,23,.6);

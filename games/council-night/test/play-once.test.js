@@ -1,5 +1,6 @@
 // Design review, Oct 28: the looping decorations play ONCE and stop on their final frame; with reduced motion the
-// final frame shows with no motion. Nothing in the Gilded Chamber's CSS, HTML or JS loops forever.
+// final frame shows with no motion. Nothing in the Gilded Chamber's CSS, HTML or JS loops forever, except the
+// ambient sun behind the page (.bg-scene, exempt by AGENTS.md).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -17,12 +18,18 @@ test('no infinite or repeating animation anywhere (CSS, inline styles, JS)', () 
     assert.doesNotMatch(src, /iterations\s*:\s*(Infinity|[2-9]|\d{2,})/, f);
   }
 });
-// Paper look (2026-12-09): the sun rays and the turning sun are gone, so there is no decoration left to loop or stop.
-// The home page's one moving part is the Boss mask, which plays once per tap or blink and stops.
-test('no sun or background scene is left in the page (paper look, 2026-12-09)', () => {
-  const css = strip(rd('redesign.css')) + strip(rd('transit.css')) + strip(rd('styles.css'));
-  assert.doesNotMatch(css, /\.sun-spin|gc-turn|--sun:|\.bg-art/);
-  assert.doesNotMatch(rd('index.html'), /class="bg-art"|sun-spin/);
+// The sun behind the page is the one ambient loop (AGENTS.md, decided 2026-12-05; kept in the paper look on the
+// coordinator's word, 2026-12-09). It sways by transform only, at low opacity, and holds still under reduced motion,
+// the effects-off switch and on the table screen. The Boss mask still plays once per tap or blink and stops.
+test('the sun is a slow ambient background that stops under reduced motion and effects off', () => {
+  const css = rd('redesign.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(rd('index.html'), /<div class="bg-scene" aria-hidden="true">\s*<svg class="bg-sun"[^>]*><g class="sun-spin">/);
+  assert.match(css, /html:not\(\.fx-off\) \.bg-scene \.sun-spin\{animation:gc-sun-sway 16s ease-in-out infinite alternate\}/);
+  assert.match(css, /@keyframes gc-sun-sway\{from\{transform:rotate\(-5deg\)\}to\{transform:rotate\(5deg\)\}\}/);
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.bg-scene \.sun-spin\{animation:none !important\}\}/);
+  assert.match(css, /html\[data-screen="1"\] \.bg-scene\{display:none\}/);
+  const op = [...css.matchAll(/\.bg-sun\{[^}]*opacity:([.\d]+)/g)].map((m) => +m[1]);
+  assert.ok(op.length && op.every((o) => o <= 0.15), `sun opacity ${op}`);
 });
 test('reduced motion and effects off stop the Boss mask with no motion', () => {
   const css = strip(rd('redesign.css'));

@@ -154,7 +154,7 @@ export function makeTable(ctx) {
       <p><a class="btn ghost" href="#/screen/${esc(v.code)}" target="_blank" rel="noopener">${ui('expand')} Open the table screen</a></p>
       <h3 class="sub">Close the room</h3><p class="muted">Ends the table for everyone, deletes the room and frees the code.</p>
       <p><button type="button" class="btn danger" data-a="closeRoom">Close room</button></p>
-      <p class="muted"><a href="#/faq">Rules &amp; FAQ</a></p>
+      <p class="muted"><a href="#/faq">Questions and answers</a></p>
     </section>`;
   }
 

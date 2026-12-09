@@ -1,6 +1,6 @@
 # The Gilded Chamber design
 
-The Gilded Chamber wears the Game Night family look, as Last Letter does: warm paper, ink text and outlines, hard offset shadows, Geist in 900 weight for headings. It keeps one colour of its own, an orange accent, and two team colours for the game itself (Loyalist blue, Syndicate red). It uses the family kit (`packages/game-kit`): do not edit `public/family.css` or the Geist copy here; run `npm run sync-kit` from the repo root. `test/design.test.js` and `test/restyle.test.js` enforce what follows.
+The Gilded Chamber wears the Game Night family look, as Last Letter does: warm paper, ink text and outlines, hard offset shadows, Geist in 900 weight for headings. It keeps one colour of its own, a gold accent (the gilded-chamber palette colour), and two team colours for the game itself (Loyalist blue, Syndicate red). It uses the family kit (`packages/game-kit`): do not edit `public/family.css` or the Geist copy here; run `npm run sync-kit` from the repo root. `test/design.test.js` and `test/restyle.test.js` enforce what follows.
 
 ## Tokens
 
@@ -8,8 +8,8 @@ The family's five variables sit on `:root` in the theme block at the end of `pub
 
 | Variable | Light | Dark | Low light | Notes |
 | --- | --- | --- | --- | --- |
-| `--f-accent` | `#F07A22` | same | same | The game's colour. Fill of the one primary button and the one hero card, always with a 3px ink outline. |
-| `--f-on-accent` | `#2A0606` | same | same | Text on the accent, 6.7:1. |
+| `--f-accent` | `#E39A01` | same | same | The game's colour. Fill of the one primary button and the one hero card, always with a 3px ink outline. |
+| `--f-on-accent` | `#1B1A17` | same | same | Text on the accent, 7.4:1. |
 | `--f-display-font` | `"Geist"` | same | same | Geist for display and UI. No other face on the web pages. |
 | `--f-bg` | `#F4EFE6` | `#171613` | `#0E0D0B` | Paper. |
 | `--f-ink` | `#1B1A17` | `#F1EBDF` | `#D9D2C4` | Text, outlines, shadows, focus ring. |
@@ -24,7 +24,7 @@ The older names (`--room`, `--candle`, `--smoke`, `--brass` and so on) are alias
 ## Look
 
 - Surfaces (the steps of the game, the rules, panels, the boards) have a 3px ink border, 4px corners (`--f-r-inset`) and a hard `5px 5px 0` ink shadow (`--lift-2`). No blur, no gradients, no glows, no side stripes.
-- The hero is the one orange card on a page: the home title, How to play, Rules and FAQ, the join form and the error pages. The boards and the winner card are filled in their team colour instead.
+- The hero is the one gold card on a page: the home title, How to play, Questions and answers, the join form and the error pages. The boards and the winner card are filled in their team colour instead.
 - Headings are Geist 900 with tight tracking. Labels are sentence case, with no exclamation marks. Named house rules (Phase Timer, Table Tools and so on) keep their capitals because the FAQ and the setup refer to them by name.
 - Buttons are the family's three looks only: filled primary (one per screen), outlined secondary, red-outlined danger. 3px outline, 4px corners, weight 700, never a pill. Disabled is a dashed outline.
 - Fields have a 3px ink border, 4px corners and a 52px height. Taps are at least 44px. The focus ring is 3px ink.
@@ -60,5 +60,5 @@ The top bar with the "All games" link back to the Game Night hub is one block: `
 
 ## Exceptions
 
-- The accent stays orange in dark and low light, as Last Letter's teal does.
+- The accent stays gold in dark and low light, as Last Letter's teal does.
 - The printed cards (`print.css`, `card_art.js`) keep their poster faces and sunburst art; they are print artwork, not page UI.

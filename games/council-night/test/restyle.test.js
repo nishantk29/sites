@@ -16,7 +16,7 @@ const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x
 
 test('the five per-game variables are set on :root, with the Gilded Chamber colours', () => {
   const css = read('styles.css');
-  assert.match(css, /--f-accent:#F07A22; --f-on-accent:#2A0606; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#F4EFE6; --f-ink:#1B1A17;/); // paper and ink (2026-12-09)
+  assert.match(css, /--f-accent:#E39A01; --f-on-accent:#1B1A17; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#F4EFE6; --f-ink:#1B1A17;/); // paper and ink (2026-12-09)
 });
 
 test('the display font is Geist everywhere; no page names a third face', () => {

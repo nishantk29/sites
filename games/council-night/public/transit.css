@@ -53,7 +53,8 @@ h1,h2,h3{font-weight:900;letter-spacing:-.025em}
 
 /* ==== Header block: the top bar with the "All games" link back to the Game Night hub ====
    Same markup on every page outside a game (app.js topBar()). Keep it plain: one quiet link, 44px tall. */
-.gn-top{display:flex;align-items:center;min-height:44px}
+/* The family .f-header (packages/game-kit) gives the 56px bar; the page frame already pads the sides, so no inner padding here. */
+.gn-top{display:flex;align-items:center;min-height:var(--f-header-h);padding:0;background:none}
 .hub-link{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;min-width:44px;margin-left:calc(-1 * var(--s2));padding:0 var(--s3) 0 var(--s2);border-radius:var(--f-r-inset);color:var(--candle);font-weight:700;font-size:var(--fs-sm);text-decoration:none}
 .hub-link svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.hub-link:hover{background:var(--wash)}}

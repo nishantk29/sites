@@ -1,5 +1,5 @@
 // The Gilded Chamber in the Game Night family look (2026-12-09, DESIGN.md): paper and ink, 3px ink outlines, 4px
-// corners, hard 5px 5px 0 ink shadows, one orange accent, dark by the system scheme, and two panes on wide screens.
+// corners, hard 5px 5px 0 ink shadows, one gold accent, dark by the system scheme, and two panes on wide screens.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -28,7 +28,7 @@ test('the kit is linked first, and the page is paper in light and dark', () => {
 
 test('the accent is set once, on :root, and nowhere else in the web CSS', () => {
   const all = WEB_CSS.map((f) => strip(read(f))).join('\n');
-  assert.equal((all.match(/#F07A22/gi) || []).length, 1);
+  assert.equal((all.match(/#E39A01/gi) || []).length, 1);
   assert.equal((all.match(/--f-accent:/g) || []).length, 1);
 });
 
@@ -57,6 +57,6 @@ test('every page is a lead pane and a side pane, side by side from 60rem and on 
 });
 
 test('the header is one clearly marked block, in the markup and the CSS', () => {
-  assert.match(read('js/app.js'), /\/\/ ==== Header block ====[\s\S]*class="gn-top"[\s\S]*\/\/ ==== end of the Header block ====/);
+  assert.match(read('js/app.js'), /\/\/ ==== Header block ====[\s\S]*class="f-header gn-top"[\s\S]*\/\/ ==== end of the Header block ====/);
   assert.match(read('transit.css'), /\/\* ==== Header block:[\s\S]*\.hub-link\{[\s\S]*\/\* ==== end of the Header block ==== \*\//);
 });

@@ -116,7 +116,7 @@ function render() {
     $app.addEventListener('animationend', () => $app.classList.remove('screen-in'), { once: true });
   }
 }
-const TITLES = { home: 'The Gilded Chamber', rules: 'How to play | The Gilded Chamber', faq: 'Rules and FAQ | The Gilded Chamber', screen: 'Table screen | The Gilded Chamber' };
+const TITLES = { home: 'The Gilded Chamber', rules: 'How to play | The Gilded Chamber', faq: 'Questions and answers | The Gilded Chamber', screen: 'Table screen | The Gilded Chamber' };
 function paint() {
   document.title = S.ended ? 'Game ended | The Gilded Chamber' : S.mode === 'play' && S.code ? `Room ${S.code} | The Gilded Chamber` : TITLES[S.mode] || 'The Gilded Chamber';
   const y = window.scrollY;
@@ -180,7 +180,7 @@ function screen() {
   if (S.fatal) return errorScreen(S.fatal);
   if (S.mode === 'home') return home();
   if (S.mode === 'rules') return rulesPage();
-  if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Rules and FAQ', topBar(), siteFooter());
+  if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Questions and answers', topBar(), siteFooter());
   const banner = !S.conn ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status">${ui('wifi-off')} Reconnecting… Your seat and role are kept.${S.connLong ? errorButtons() : ''}</div>` : '';
   const v = S.view;
   if (!v) {
@@ -202,7 +202,7 @@ const dimBtn = (label = '') => `<button type="button" class="icon-btn dim-btn${l
 // transit.css) so the shared family header can replace it later without touching the rest of the page.
 const HUB = 'https://gamenight.hatethespurs.com/';
 const hubLink = `<a class="hub-link" href="${HUB}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>All games</a>`;
-const topBar = () => `<nav class="gn-top" aria-label="Game Night">${hubLink}</nav>`;
+const topBar = () => `<header class="f-header gn-top"><nav aria-label="Game Night">${hubLink}</nav></header>`;
 // ==== end of the Header block =========================================================================================
 
 // One footer for every page: the low-light switch, then the licences behind a Credits link. The game list lives on the hub.
@@ -250,7 +250,7 @@ function home() {
         '<h3>Vote</h3><p>Each round the Speaker nominates a Chancellor. More than half voting Aye elects them. A tie fails.</p>',
         '<h3>Pass</h3><p>The Speaker passes two policies to the Chancellor, who enacts one. Some Decrees give a power.</p>',
         '<h3>Win</h3><p>Loyalists win with five Reforms or by executing the Boss. The Syndicate win with six Decrees, or by electing the Boss after three Decrees.</p>'].map((x) => `<li>${x}</li>`).join('')}</ol>
-      <a class="rules-link" href="#/faq"><span><b>Rules and FAQ</b><small>How each role works, plus the edge cases.</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="rules-link" href="#/faq"><span><b>Questions and answers</b><small>How each role works, plus the edge cases.</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></a>
     </div>
     ${siteFooter()}</div>
   </main>`;
@@ -265,7 +265,7 @@ function rulesPage() {
     ${topBar()}
     <div class="pane lead"><section class="hero"><h1 class="wordmark" tabindex="-1">How to play</h1>
       <p class="lede">A hidden-role voting game for 5 to 10 players. Loyalists pass Reforms. The Syndicate pass Decrees and try to get their Boss elected.</p></section>
-      <p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/faq">Rules and FAQ</a></p></div>
+      <p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/faq">Questions and answers</a></p></div>
     <div class="pane side">
     <section class="stage"><h2 class="block-title">The rules</h2>
       <p>Everyone gets a secret role. Most of you are <b class="t-reform">Loyalists</b>. The rest are <b class="t-cabal">the Syndicate</b>, and one of them is <b class="t-cabal">the Boss</b>. The Syndicate know each other and who the Boss is. The Boss only knows the Syndicate in 5 and 6 player games.</p>
