@@ -1,0 +1,43 @@
+# Tests on every pull request, so a PR shows a real green or red check before it is merged
+# (no check ran on PRs before this). Runs the repo-level tests, then each changed app's own tests.
+# It deploys nothing.
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Repo tests (kit drift, workflows)
+        run: npm test
+      - name: Tests for each changed app
+        run: |
+          set -e
+          base="${{ github.event.pull_request.base.sha }}"
+          apps=$(git diff --name-only "$base"...HEAD | awk -F/ '($1=="games"||$1=="sites")&&NF>2{print $1"/"$2}' | sort -u)
+          for app in $apps; do
+            [ -d "$app" ] || continue
+            echo "::group::$app"
+            if [ -f "$app/package.json" ] && node -e 'process.exit(require("./'"$app"'/package.json").scripts?.test?0:1)'; then
+              (cd "$app" && { [ -f package-lock.json ] && npm ci --no-workspaces || true; } && npm test)
+            else
+              echo "No test script in $app; skipping."
+            fi
+            echo "::endgroup::"
+          done
