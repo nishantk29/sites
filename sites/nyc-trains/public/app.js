@@ -1,7 +1,7 @@
 // NYC Trains front end. No dependencies, no build step.
 import { initTips } from './tip.js';
 
-const KEYS = { stops: 'nyc-trains:stops', theme: 'nyc-trains:theme', solid: 'nyc-trains:solid' };
+const KEYS = { stops: 'nyc-trains:stops' };
 const DEFAULT_STOPS = ['sub:127', 'lirr:237', 'path:HOB'];
 const MAX_STOPS = 8;
 const FETCH_MS = 20000;
@@ -14,7 +14,6 @@ const $ = (id) => document.getElementById(id);
 const els = {
   cards: $('cards'), empty: $('empty'), callout: $('callout'),
   picker: $('picker'), search: $('search'), results: $('results'), pickerNote: $('picker-note'),
-  settings: $('settings'), solid: $('solid'),
 };
 
 const state = {
@@ -282,27 +281,6 @@ function removeStop(id) {
   refresh();
 }
 
-// ---------- settings ----------
-function applyTheme(t) {
-  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-  else delete document.documentElement.dataset.theme;
-}
-function applySolid(on) {
-  if (on) document.documentElement.dataset.solid = '';
-  else delete document.documentElement.dataset.solid;
-}
-function initSettings() {
-  const theme = ['light', 'dark'].includes(store(KEYS.theme, 'system')) ? store(KEYS.theme, 'system') : 'system';
-  const solid = store(KEYS.solid, '0') === '1';
-  applyTheme(theme); applySolid(solid);
-  document.querySelector(`input[name="theme"][value="${theme}"]`).checked = true;
-  els.solid.checked = solid;
-  document.querySelectorAll('input[name="theme"]').forEach((r) => r.addEventListener('change', () => {
-    save(KEYS.theme, r.value); applyTheme(r.value);
-  }));
-  els.solid.addEventListener('change', () => { save(KEYS.solid, els.solid.checked ? '1' : '0'); applySolid(els.solid.checked); });
-}
-
 // ---------- boot ----------
 async function loadJson(url) {
   const res = await fetch(url);
@@ -314,8 +292,6 @@ function wire() {
   $('add-btn').addEventListener('click', openPicker);
   $('empty-add').addEventListener('click', openPicker);
   $('picker-close').addEventListener('click', () => els.picker.close());
-  $('settings-btn').addEventListener('click', () => els.settings.showModal());
-  $('settings-close').addEventListener('click', () => els.settings.close());
   els.search.addEventListener('input', renderResults);
   els.results.addEventListener('click', (e) => {
     const b = e.target.closest('[data-add]');
@@ -325,16 +301,13 @@ function wire() {
     const b = e.target.closest('[data-remove]');
     if (b) removeStop(b.dataset.remove);
   });
-  // Tapping the dim backdrop closes a sheet.
-  for (const d of [els.picker, els.settings]) {
-    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
-  }
+  // Tapping the dim backdrop closes the sheet.
+  els.picker.addEventListener('click', (e) => { if (e.target === els.picker) els.picker.close(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   setInterval(() => { if (!document.hidden && state.payload) render(); }, TICK_MS);
 }
 
 async function init() {
-  initSettings();
   initTips($('tip'));
   wire();
   render();
