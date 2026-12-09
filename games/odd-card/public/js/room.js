@@ -149,6 +149,11 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       room.phase = 'ended'; room.game = null; room.order = [];
       return ok();
     }
+    case 'restart': { // the Host sends everyone back to the lobby at any time; players and settings are kept, scores are dropped
+      const e = hostOnly(); if (e) return e;
+      room.phase = 'lobby'; room.game = null; room.order = [];
+      return ok();
+    }
     case 'again': {
       const e = hostOnly(); if (e) return e;
       if (room.phase !== 'over') return err('The game isn’t over yet.');
