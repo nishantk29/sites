@@ -11,7 +11,7 @@ import { computeVersion } from '../scripts/stamp-sw.mjs';
 const read = (p) => readFileSync(p, 'utf8');
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 const css = strip(read('public/styles.css'));
-const SHIPPED = ['public/index.html', 'public/404.html', 'public/js/app.js', 'public/styles.css', 'public/manifest.webmanifest', 'public/icons/favicon.svg'];
+const SHIPPED = ['public/index.html', 'public/404.html', 'public/js/app.js', 'public/js/online.js', 'public/js/room.js', 'public/styles.css', 'public/manifest.webmanifest', 'public/icons/favicon.svg'];
 
 const rootBlocks = () => [...css.matchAll(/:root\s*\{([^}]*)\}/g)].map((m) => m[1]);
 const decls = (body) => Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
@@ -51,7 +51,8 @@ test('Geist only: no other face in any shipped file, controls inherit the page f
 
 test('every character the UI prints has a glyph in Geist', () => {
   const have = cmapCodepoints('public/fonts/geist-var.woff2');
-  const text = ['public/js/app.js', 'public/index.html', 'public/404.html'].map(read).join('');
+  // The room screens print text too: this game's own and the shared lobby's.
+  const text = ['public/js/app.js', 'public/js/online.js', 'public/js/room.js', 'public/rooms/lobby.js', 'public/rooms/client.js', 'public/index.html', 'public/404.html'].map(read).join('');
   const missing = [...new Set([...text])].filter((c) => !/\s/.test(c) && !have.has(c.codePointAt(0)));
   assert.deepEqual(missing, []);
 });
@@ -60,7 +61,7 @@ test('three button looks, 3px ink outline, 4px corners, weight 700, no pills', (
   assert.match(css, /\.f-btn\{border-width:3px;border-radius:var\(--f-r-inset\);font-weight:700\}/);
   assert.match(css, /\.f-btn--primary\{border-color:var\(--f-ink\)\}/);
   assert.match(css, /\.f-btn--secondary\{border-color:var\(--f-ink\)/);
-  const app = read('public/js/app.js') + read('public/404.html');
+  const app = read('public/js/app.js') + read('public/js/online.js') + read('public/404.html');
   for (const m of app.matchAll(/class[:=]\s*['"]([^'"]*(?<![-\w])f-btn(?![-\w])[^'"]*)['"]/g)) { // f-btn-row is a layout wrapper, not a button
     assert.match(m[1], /f-btn--(primary|secondary|danger)\b/, m[1]);
   }
@@ -72,7 +73,7 @@ test('three button looks, 3px ink outline, 4px corners, weight 700, no pills', (
 
 test('sentence case: no all-caps styling, no shouted labels', () => {
   assert.doesNotMatch(css, /text-transform:\s*uppercase|font-variant-caps/);
-  for (const m of read('public/js/app.js').matchAll(/'([A-Z][A-Za-z' ]{3,})'/g)) assert.notEqual(m[1], m[1].toUpperCase(), m[1]);
+  for (const m of (read('public/js/app.js') + read('public/js/online.js')).matchAll(/'([A-Z][A-Za-z' ]{3,})'/g)) assert.notEqual(m[1], m[1].toUpperCase(), m[1]);
 });
 
 test('no emoji or symbol glyphs as UI; no gradients; only hard offset shadows', () => {

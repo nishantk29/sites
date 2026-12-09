@@ -1,6 +1,7 @@
 // Last Letter screens. Game rules live in engine.js; this file only draws and wires them.
 // Keep: sentence-case labels, one primary button per screen, primary action at the bottom.
 import * as E from './engine.js';
+import { online } from './online.js';
 
 const app = document.getElementById('app');
 const TICK_MS = 100;
@@ -40,7 +41,7 @@ const setup = {
   error: '',
 };
 
-let screen = 'home';   // home | how | play | over
+let screen = 'home';   // home | how | play | over | online (a room, drawn by online.js)
 let game = null;       // engine state while a game is on
 let step = 'listen';   // listen: timer running; pick: referee picks the last letter
 let clock = null;      // { elapsed, runningSince } for the current turn
@@ -272,6 +273,7 @@ function homePage() {
       h('div', { class: 'spacer' }),
       h('div', { class: 'actions' },
         h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('how') }, 'How to play'),
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => online.open() }, 'Play on everyone’s phones'),
         h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Start game'),
         h('a', { class: 'f-btn f-btn--secondary f-btn--block', href: 'https://gamenight.hatethespurs.com/' }, 'All games'))));
 }
@@ -288,7 +290,8 @@ function howPage() {
         h('li', {}, 'The phone shows a letter. On your turn, say a word out loud that fits the category and starts with that letter, before time runs out.'),
         h('li', {}, 'If the word counts, the referee taps ', h('strong', {}, 'Good word'), ', then taps its last letter. That is the next player\'s letter.'),
         h('li', {}, 'If time runs out, or the referee taps ', h('strong', {}, 'Not a word'), ' or ', h('strong', {}, 'Already said'), ', you lose a life. The next player gets the same letter.'),
-        h('li', {}, 'Lose all three lives and you are out.')),
+        h('li', {}, 'Lose all three lives and you are out.'),
+        h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and make a room. Each player types their word on their own phone, and anyone can challenge a word that does not count.')),
       h('p', { class: 'note example' }, 'For example, the category is Animals and the letter is T. You say \u201ctiger\u201d, so the next player needs an animal that starts with R.'),
       h('div', { class: 'spacer' }),
       h('button', { class: 'f-btn f-btn--primary f-btn--block', onclick: () => go('home') }, 'Back')));
@@ -383,6 +386,10 @@ function overPage() {
 }
 
 function render(focus) {
+  if (screen === 'online') {
+    view = {};
+    return online.draw(app, { fresh: focus === 'fresh' });
+  }
   const page = screen === 'play' ? playPage()
     : screen === 'over' ? overPage()
       : screen === 'how' ? howPage()
@@ -392,6 +399,13 @@ function render(focus) {
   if (focus) app.querySelector(focus)?.focus();
 }
 
-render();
+// A room link (?room=CODE) or a room this phone was in opens the room screens instead of home.
+online.init({
+  show() { screen = 'online'; render('fresh'); window.scrollTo(0, 0); },
+  redraw() { if (screen === 'online') render(); },
+  home() { go('home'); },
+});
+if (online.showing) screen = 'online';
+render(screen === 'online' ? 'fresh' : undefined);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

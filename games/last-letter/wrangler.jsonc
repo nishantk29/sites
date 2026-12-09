@@ -1,13 +1,14 @@
 {
   "name": "last-letter",
+  "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
     { "pattern": "lastletter.hatethespurs.com", "custom_domain": true }
   ],
-  "assets": {
-    "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+  // No not_found_handling: the Worker must see /api and /ws for rooms, and serves 404.html itself.
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
 }

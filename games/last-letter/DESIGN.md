@@ -43,6 +43,10 @@ The current letter is huge (Geist 900) on the teal card. When it changes, the ne
 - The status line is a polite live region. Focus moves to the turn heading after each turn.
 - Read aloud is a feature: the toggle is hidden where speech synthesis is missing.
 
+## Rooms
+
+The room screens (make, join, lobby, room bar, phone settings) come from `packages/rooms` and use its `rooms.css`. The turn page keeps this game's own look: the same two panes, the big letter and its change, the timer bar and the lives. On your turn the side pane ends with the word box, a secondary Pass and lose a life, and the primary Play word. A danger-look Challenge button shows on the other phones while the last word can be challenged. Room (in the header) swaps the side pane for the room sheet. A refusal shows as an error under the box only on the phone that sent it. Focus goes to the word box when your turn starts and to the turn heading otherwise.
+
 ## Offline
 
 `public/sw.js` precaches every served file. `VERSION` is a content hash: run `node scripts/stamp-sw.mjs` from this folder after any change under `public/`. The test fails when it is stale or a served file is missing from `FILES`. The 404 page uses the same stylesheet and hero.
