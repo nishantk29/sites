@@ -177,6 +177,12 @@ b{font-weight:700}
 .faq-group h3{font-size:var(--f-fs-md);font-weight:900}
 .faq-group li{position:relative;padding-left:var(--f-s4);font-size:var(--f-fs-sm);color:var(--muted)}
 .faq-group li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:var(--f-r-round);background:var(--f-ink)}
+.steps{margin:0;padding-left:1.4em;list-style:decimal;display:grid;gap:var(--f-s2);font-size:var(--f-fs-md);font-weight:500;line-height:1.45}
+.faq-group .steps li{padding-left:0;color:var(--f-ink);font-size:inherit}
+.faq-group .steps li::before{content:none}
+.steps strong{font-weight:800}
+.goal{font-weight:700}
+.example{font-size:var(--f-fs-sm);color:var(--muted)}
 .faq-q{border-top:2px solid var(--f-ink)}
 .faq-q summary{min-height:var(--f-tap);display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:var(--f-fs-sm)}
 .faq-q p{padding-bottom:var(--f-s3);font-size:var(--f-fs-sm);color:var(--muted)}

@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Code Breaker",
   "short_name": "Code Breaker",
-  "description": "A solo Mastermind puzzle for Game Night. Pick a difficulty, crack a fresh code, play any time.",
+  "description": "A puzzle for one player. Work out the secret code of coloured pegs from the clues each guess gives you.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

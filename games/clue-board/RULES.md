@@ -17,7 +17,7 @@ The code in `public/js/engine.js` follows this file, and `test/engine.test.js` c
 4. The buzzer answers out loud. The **Host judges**: right or wrong. There are no typed answers.
 5. **Right**: the clue value is added, the answer is shown to everyone, and that player (or team) takes control.
 6. **Wrong**: the clue value is taken away (scores may go negative), that player is locked out of this clue, and the **buzzers reopen** for everyone else. If every player has missed, the answer is shown and control stays where it was.
-7. The Host may also **reveal the answer** when nobody buzzes. Nobody scores.
+7. When nobody buzzes, the Host may tap **Reveal answer**. Nobody scores.
 
 ## A wager clue
 
@@ -39,6 +39,15 @@ When every tile is played, round 2 starts with the **lowest score in control**. 
 
 The Host runs the game and does not play. The Host can **undo** the last move, **fix a score** after a dispute, or **end the game**. In one-phone mode the phone is the Host and the Host taps which player buzzed.
 
+## Rooms
+
+- Players join by scanning the QR code in the lobby, opening the shared link, or typing the 6-letter code. A room holds 10 players besides the Host.
+- Someone who joins after the game starts **watches**: they see the board but have no buzzer and no unit. They play from the next game.
+- If the Host's phone has been away for **15 seconds**, any player can tap **Take over as Host**. The new Host judges from then on and stops playing; their score (or their team's) stays on the board. The old Host watches until the next game.
+- The phone that made the room always gets its own seat back. The Host can hand the role back to anyone.
+- In the lobby, anyone can leave and the Host can remove players. Mid-game, the Host can remove someone who is watching, and a player can leave once the game ends, so scores never vanish mid-game. If the Host leaves the lobby, a connected player becomes Host.
+- Each phone has its own settings: animations, vibration (a buzz when the buzzers open for you or you get control of the board) and keeping the screen on.
+
 ## What each screen may see
 
 - The **Host's console** sees the answer to the clue on screen only, and only after tapping **Peek at answer** (hidden by default so a TV never shows it by accident).
@@ -47,4 +56,4 @@ The Host runs the game and does not play. The Host can **undo** the last move, *
 
 ## Fresh questions
 
-The Host's pool may include extra `Fresh:` categories loaded from a live source (see README). They play exactly like starter categories (5 clues, easiest first) and can be switched off in the board editor. They are optional: with no connection, or if the source is slow or down, the game uses the built-in set and plays the same. They hold answers, so only the Host's device and the server see them before a clue is revealed.
+The Host's pool may include extra `Fresh:` categories loaded from a live source (see README). They play exactly like starter categories (5 clues, easiest first) and can be switched off on the **Edit clues** screen. They are optional: with no connection, or if the source is slow or down, the game uses the built-in set and plays the same. They hold answers, so only the Host's device and the server see them before a clue is revealed.

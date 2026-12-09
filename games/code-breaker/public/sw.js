@@ -2,7 +2,7 @@
 // - Static files: cache-first from a versioned cache.
 // - Navigations: network-first, falling back to the cached app shell, so the game works offline.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '0b11d1fa8f';
+const VERSION = 'e3609cde97';
 const PREFIX = 'code-breaker-';
 const CACHE = PREFIX + VERSION;
 

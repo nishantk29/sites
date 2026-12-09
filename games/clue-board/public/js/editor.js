@@ -44,7 +44,7 @@ export function editorScreen(starter, { back, redraw, fresh = [] }) {
       const v = (id) => (drafts[id] ?? '').replace(/\s+/g, ' ').trim();
       const next = isCat ? { name: v(ids('name')), clues: pairs.map((_, i) => ({ q: v(ids(`q${i}`)), a: v(ids(`a${i}`)) })) }
         : { category: v(ids('name')), q: v(ids('q0')), a: v(ids('a0')) };
-      if (!(isCat ? validCategory(next) : validFinal(next))) { msg.textContent = 'Fill every box (the clue and answer can be a sentence or less).'; return; }
+      if (!(isCat ? validCategory(next) : validFinal(next))) { msg.textContent = 'Fill in every box, then tap Save.'; return; }
       for (const k of Object.keys(drafts)) if (k.startsWith(`ed-${kind}-`)) delete drafts[k];
       const list = isCat ? mine.categories : mine.finals;
       const at = initial ? list.findIndex((x) => x === initial || (x.name ?? x.category) === (initial.name ?? initial.category)) : -1;
@@ -55,25 +55,25 @@ export function editorScreen(starter, { back, redraw, fresh = [] }) {
         h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => { for (const k of Object.keys(drafts)) if (k.startsWith(`ed-${kind}-`)) delete drafts[k]; editing = null; redraw(); } }, 'Cancel')));
   };
 
-  const io = h('textarea', { id: 'ed-json', rows: 6, 'aria-label': 'JSON', spellcheck: 'false' });
+  const io = h('textarea', { id: 'ed-json', rows: 6, 'aria-label': 'Clues to copy or paste', spellcheck: 'false' });
   if ('ed-json' in drafts) io.value = drafts['ed-json'];
   io.addEventListener('input', () => { drafts['ed-json'] = io.value; });
   const ioMsg = h('p', { class: 'muted', role: 'status' }, '');
-  const el = h('main', { class: 'wrap' }, h('h2', { class: 'screen-title' }, 'Board editor'),
-    h('p', { class: 'lede' }, 'A game uses 6 categories per round, easiest clue first, plus one final clue. Tick what goes in the pool. Your clues stay in this browser.'),
+  const el = h('main', { class: 'wrap' }, h('h2', { class: 'screen-title' }, 'Edit clues'),
+    h('p', { class: 'lede' }, 'Tick the categories and final clues you want in your games. Each round uses 6 categories, and each game uses one final clue. Clues you add are saved in this browser only.'),
     h('h3', { class: 'sub' }, 'Categories'),
-    h('ul', { class: 'elist' }, starter.categories.map((c) => row(c.name, c.name, 'Starter')), fresh.map((c) => row(c.name, c.name, 'Fresh')),
+    h('ul', { class: 'elist' }, starter.categories.map((c) => row(c.name, c.name, 'Built in')), fresh.map((c) => row(c.name, c.name, 'Fresh')),
       mine.categories.map((c) => row(c.name, c.name, 'Yours', () => { mine.categories.splice(mine.categories.indexOf(c), 1); save(); }, () => { editing = { kind: 'category', c }; redraw(); }))),
     editing?.kind === 'category' ? form(editing.c, 'category') : h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => { editing = { kind: 'category' }; redraw(); } }, 'Add a category'),
     h('h3', { class: 'sub' }, 'Final clues'),
-    h('ul', { class: 'elist' }, starter.finals.map((f) => row(f.category, `final:${f.category}`, 'Starter')),
+    h('ul', { class: 'elist' }, starter.finals.map((f) => row(f.category, `final:${f.category}`, 'Built in')),
       mine.finals.map((f) => row(f.category, `final:${f.category}`, 'Yours', () => { mine.finals.splice(mine.finals.indexOf(f), 1); save(); }, () => { editing = { kind: 'final', c: f }; redraw(); }))),
     editing?.kind === 'final' ? form(editing.c, 'final') : h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => { editing = { kind: 'final' }; redraw(); } }, 'Add a final clue'),
     h('h3', { class: 'sub' }, 'Share or back up'),
-    h('p', { class: 'muted' }, 'Export copies your own clues as JSON. Import adds the valid ones from pasted JSON.'),
+    h('p', { class: 'muted' }, 'Tap ', h('strong', {}, 'Copy my clues'), ' to copy the clues you added as text you can save or send. To add someone else’s clues, paste their text in the box and tap ', h('strong', {}, 'Add pasted clues'), '.'),
     io, ioMsg,
     h('div', { class: 'f-btn-row' },
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: async () => { io.value = JSON.stringify(mine, null, 1); drafts['ed-json'] = io.value; try { await navigator.clipboard.writeText(io.value); ioMsg.textContent = 'Copied.'; } catch { ioMsg.textContent = 'Select the text and copy it.'; } } }, 'Export my clues'),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: async () => { io.value = JSON.stringify(mine, null, 1); drafts['ed-json'] = io.value; try { await navigator.clipboard.writeText(io.value); ioMsg.textContent = 'Copied your clues.'; } catch { ioMsg.textContent = 'Couldn’t copy automatically. Select the text in the box and copy it.'; } } }, 'Copy my clues'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => {
         try {
           const got = clean(JSON.parse(io.value));
@@ -81,8 +81,8 @@ export function editorScreen(starter, { back, redraw, fresh = [] }) {
           mine.finals.push(...got.finals.filter((f) => !mine.finals.some((x) => x.category === f.category)));
           ioMsg.textContent = `Added ${got.categories.length} categories and ${got.finals.length} final clues.`;
           custom.save(mine); redraw();
-        } catch { ioMsg.textContent = 'That is not valid JSON.'; }
-      } }, 'Import JSON')),
+        } catch { ioMsg.textContent = 'Couldn’t read that text. Paste everything that Copy my clues gave you, with nothing added.'; }
+      } }, 'Add pasted clues')),
     h('div', { class: 'spacer' }), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: back }, 'Done'));
   return el;
 }

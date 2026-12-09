@@ -9,7 +9,7 @@ Play at [imposternight.hatethespurs.com](https://imposternight.hatethespurs.com)
 ## Ways to play
 
 - **Pass the phone.** One phone, no network, works offline.
-- **Rooms.** Everyone on their own phone with a 6-letter code. A Cloudflare Worker with one SQLite Durable Object per room (WebSocket Hibernation); the word is only ever sent to crew phones.
+- **Rooms.** Everyone on their own phone with a 6-letter code, a QR code or a link. The shared Game Night rooms (packages/rooms): a Cloudflare Worker with one SQLite Durable Object per room (WebSocket Hibernation), take over as Host, late joiners and per-phone settings. The word is only ever sent to crew phones.
 
 ## Rules and design
 
@@ -18,7 +18,8 @@ See [RULES.md](RULES.md) (including how it differs from The Odd Card and Mafia N
 ## Layout
 
 - `public/js/engine.js` the pure rules (roles, turn order, strokes, votes, guess, scores, per-viewer views).
-- `public/js/room.js` the pure room reducer and per-socket views. `src/worker.js` is the Worker and Durable Object around it.
+- `public/js/room.js` hands the game to the shared room rules (`public/rooms/core.js`), and `src/worker.js` hands those to the shared room server (`src/rooms/worker.js`). Both `rooms` folders are copies of packages/rooms: edit them there and run `npm run sync-kit`.
+- `test/e2e/room.e2e.mjs` plays a room with six phones against `npm run dev` (not part of `npm test`).
 - `public/js/words.js` 144 words in 12 categories. `public/js/shapes.js` sticker shapes. `public/js/board.js` the canvas and drawing pad. `public/js/app.js` the screens.
 
 ## Run locally

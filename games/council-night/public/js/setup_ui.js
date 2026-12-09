@@ -14,7 +14,7 @@ export const HOUSE_ROWS = [
   ['noClaims', 'No-Claims Mode', 'Turns off posting claims in the chat. Claims are made out loud.'],
   ['sitOut', 'Host Sits Out', 'The host doesn’t get a role and sees the whole deal on their own phone.'],
 ];
-export const PIECE_TEXT = { roles: 'Secret Roles', votes: 'Aye/Nay Votes', cards: 'Policy Tiles' };
+export const PIECE_TEXT = { roles: 'Secret roles', votes: 'Aye and Nay votes', cards: 'Policy tiles' };
 const TIMER_OPTS = [[0, 'Off'], [60, '1 min'], [90, '1:30'], [120, '2 min'], [180, '3 min'], [300, '5 min']];
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -49,7 +49,7 @@ function chips(ctx) {
 
 function stepPlayers(st, ctx) {
   const { v, esc, ui, link, draft } = ctx; const n = ctx.n;
-  return `<h1 class="gs-h" tabindex="-1">Who sits in the chamber?</h1>
+  return `<h1 class="gs-h" tabindex="-1">Who’s playing?</h1>
     <p class="gs-code">${ui('phone')}<span>Members join with code <b>${esc(v.code)}</b></span><button type="button" class="gs-link" data-a="qrFull" data-link="${esc(link)}" data-code="${esc(v.code)}">Show QR code</button></p>
     <section class="gs-block"><p class="gs-grp">${plural(n, 'member', 'members')}</p><ul class="gs-chips">${chips(ctx)}</ul></section>
     <div class="gs-add"><input data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" enterkeyhint="done" value="${esc(draft.seatName || '')}"><button type="button" class="gs-sec" data-a="addSeat">Add</button></div>
@@ -114,7 +114,9 @@ export function setupScreen(ctx) {
   const { st, v } = ctx;
   const body = [stepPlayers, stepRules, stepSeating, stepDeal][st.step](st, ctx);
   const dealLabel = v.mode.roles === 'app' ? `Deal ${ctx.n} roles` : 'Start game';
-  return `<section class="gs" data-step="${st.step}" aria-label="Setup">${topBar(st, ctx)}<div class="gs-slide" data-slide="${st.step}">${body}</div>${dock(st, ctx, dealLabel)}</section>`;
+  // The step's title (and its subtitle) lead; the rest sits beside it on wide screens (setup.css). One column on phones.
+  const [, lead = '', rest = body] = body.match(/^\s*(<h1[\s\S]*?<\/h1>(?:<p class="gs-sub">[\s\S]*?<\/p>)?)([\s\S]*)$/) || [];
+  return `<section class="gs" data-step="${st.step}" aria-label="Setup">${topBar(st, ctx)}<div class="gs-slide" data-slide="${st.step}"><div class="gs-lead">${lead}</div><div class="gs-body">${rest}</div></div>${dock(st, ctx, dealLabel)}</section>`;
 }
 
 // A card on the Presets page: one tap target. Out-of-range cards stay in the list, dimmed.

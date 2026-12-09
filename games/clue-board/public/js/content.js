@@ -31,8 +31,8 @@ export function shuffle(list, rng) {
 // Deal rounds x 6 distinct categories from the pool, plus one final. Returns { boards, final } or { error }.
 export function deal(pool, finals, { rounds = 2, seed = 1 } = {}) {
   const need = COLS * rounds;
-  if (pool.length < need) return { error: `Pick at least ${need} categories (you have ${pool.length}).` };
-  if (!finals.length) return { error: 'Add at least one final clue.' };
+  if (pool.length < need) return { error: `This game needs at least ${need} categories and you have ${pool.length}. Tap Edit clues and tick more.` };
+  if (!finals.length) return { error: 'This game needs a final clue. Tap Edit clues and tick or add one.' };
   const rng = mulberry32(seed);
   const cats = shuffle(pool, rng).slice(0, need);
   const boards = Array.from({ length: rounds }, (_, r) => cats.slice(r * COLS, (r + 1) * COLS));

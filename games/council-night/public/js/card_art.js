@@ -6,8 +6,8 @@ import { artInner } from './art.js';
 
 const FONT = 'Geist,system-ui,-apple-system,"Segoe UI",sans-serif';
 const C = {
-  blue: 'var(--reform-fill,#2F5A8A)', red: 'var(--cabal-fill,#8A1913)', orange: 'var(--orange,#F07A22)',
-  cream: 'var(--on-fill,#FFF8EC)', gold: 'var(--gold,#E2B04A)', ink: '#2A0606', night: '#1B1410',
+  blue: 'var(--reform-fill,#2F5A8A)', red: 'var(--cabal-fill,#8A1913)', orange: 'var(--orange,#E39A01)',
+  cream: 'var(--on-fill,#FFF8EC)', gold: 'var(--gold,#E2B04A)', ink: '#1B1A17', night: '#1B1410',
 };
 const GAVEL = '<g transform="rotate(-38 32 30)"><rect x="12" y="8" width="40" height="18" rx="4"/><rect x="29" y="26" width="6" height="34" rx="2.5"/></g><rect x="6" y="56" width="32" height="6" rx="2.5"/>';
 const motifs = { gavel: GAVEL };

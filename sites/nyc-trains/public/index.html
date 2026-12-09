@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NYC Trains</title>
-<meta name="description" content="Next subway, LIRR and PATH trains for your saved stops.">
+<meta name="description" content="Live arrival times for the subway, LIRR and PATH stations you save.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -28,10 +28,10 @@
 </header>
 
 <main id="main">
-  <div id="callout" class="callout" role="status" hidden>Can't reach the server. Retrying.</div>
+  <div id="callout" class="callout" role="status" hidden>Couldn’t load arrivals. Check your connection. Trying again every 20 seconds.</div>
   <div id="cards" class="cards"></div>
   <div id="empty" class="empty" hidden>
-    <p>Add a stop to see its next trains.</p>
+    <p>No stops saved. Tap <strong>Add stop</strong> and pick a station to see its next trains.</p>
     <button type="button" class="btn btn-primary" id="empty-add">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       <span>Add stop</span>
@@ -40,7 +40,7 @@
 </main>
 
 <footer class="footer">
-  <p data-testid="attribution">Subway and LIRR data from MTA. PATH data from the Port Authority of NY &amp; NJ (unofficial live feed; scheduled times when it is down). Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ.</p>
+  <p data-testid="attribution">Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY &amp; NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ.</p>
 </footer>
 
 <dialog id="picker" class="sheet" data-testid="picker" aria-labelledby="picker-title">

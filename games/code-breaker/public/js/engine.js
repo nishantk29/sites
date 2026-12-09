@@ -63,9 +63,9 @@ export function scoreGuess(secret, guess) {
 
 export function validateGuess(difficulty, guess) {
   const c = config(difficulty);
-  if (!Array.isArray(guess) || guess.length !== c.slots) return { ok: false, error: `A guess needs ${c.slots} pegs.` };
-  for (const s of guess) if (!Number.isInteger(s) || s < 0 || s >= c.symbols) return { ok: false, error: 'That peg is not part of this case.' };
-  if (!c.duplicates && new Set(guess).size !== guess.length) return { ok: false, error: 'Rookie cases never repeat a peg.' };
+  if (!Array.isArray(guess) || guess.length !== c.slots) return { ok: false, error: `Fill all ${c.slots} slots, then check your guess.` };
+  for (const s of guess) if (!Number.isInteger(s) || s < 0 || s >= c.symbols) return { ok: false, error: 'That peg is not used at this rank. Pick another one.' };
+  if (!c.duplicates && new Set(guess).size !== guess.length) return { ok: false, error: 'On Rookie, each peg can only be used once. Swap out the repeat.' };
   return { ok: true };
 }
 
@@ -223,12 +223,12 @@ export function revealOptions(game) {
 
 export function applyHint(game, { rng = cryptoRng(), kind = 'auto' } = {}) {
   if (game.status !== 'playing') return { game, error: 'This case is closed.' };
-  if (hintsLeft(game) === 0) return { game, error: 'No hints left in this case.' };
+  if (hintsLeft(game) === 0) return { game, error: 'You have used all your hints for this case.' };
   const elim = eliminationOptions(game), reveal = revealOptions(game);
   let pick = kind;
   if (pick === 'auto') pick = (game.hints.length % 2 === 0 ? elim.length : 0) ? 'eliminate' : reveal.length ? 'reveal' : 'eliminate';
   const pool = pick === 'eliminate' ? elim : reveal;
-  if (!pool.length) return { game, error: 'Nothing left to hint at.' };
+  if (!pool.length) return { game, error: 'There is nothing left for a hint to show. This one was not used.' };
   const v = pool[Math.floor(rng() * pool.length) % pool.length];
   const hint = pick === 'eliminate' ? { kind: 'eliminate', symbol: v, after: game.guesses.length } : { kind: 'reveal', slot: v, symbol: game.secret[v], after: game.guesses.length };
   return { game: { ...game, hints: [...game.hints, hint] }, hint };
@@ -236,18 +236,23 @@ export function applyHint(game, { rng = cryptoRng(), kind = 'auto' } = {}) {
 
 // ---- deduction ----
 const letters = (arr) => [...new Set(arr)].map((s) => SYMBOLS[s].letter).join(', ');
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : w.endsWith('s') ? 'es' : 's'}`;
 
 export function deductionNotes(game, index) {
   const c = config(game.difficulty);
   const g = game.guesses[index];
   const total = g.exact + g.misplaced;
   const notes = [];
-  if (g.exact === c.slots) return ['Every peg is in its slot. Case cracked.'];
-  if (total === 0) notes.push(`None of ${letters(g.guess)} are in the code. Cross them off.`);
-  else if (total === c.slots) notes.push(`All ${c.slots} symbols are right. Only the order is wrong.`);
-  else notes.push(`${plural(total, 'peg')} of ${c.slots} match the code: ${g.exact} in place, ${g.misplaced} in the wrong slot.`);
-  if (g.exact === 0 && total > 0 && total < c.slots) notes.push('No peg is in its slot yet. Shift them around.');
+  if (g.exact === c.slots) return ['Every peg is in the right slot. You cracked it.'];
+  if (total === 0) notes.push(new Set(g.guess).size === 1 ? `${letters(g.guess)} is not in the code. You can rule it out.` : `None of ${letters(g.guess)} are in the code. You can rule them out.`);
+  else if (total === c.slots) notes.push(`All ${c.slots} pegs are in the code. Only the order is wrong.`);
+  else {
+    const lead = `${total} of your ${c.slots} pegs ${total === 1 ? 'is' : 'are'} in the code`;
+    if (!g.misplaced) notes.push(`${lead}, in the right slot.`);
+    else if (!g.exact) notes.push(`${lead}, but in the wrong slot.`);
+    else notes.push(`${lead}: ${g.exact} in the right slot, ${g.misplaced} in the wrong slot.`);
+  }
+  if (g.exact === 0 && total > 0 && total < c.slots) notes.push('Try them in other slots.');
   return notes;
 }
 
@@ -292,7 +297,7 @@ export function actionLog(game) {
   const c = config(game.difficulty);
   const list = constraintsOf(game);
   const curve = possibilityCurve(game);
-  const log = [{ type: 'open', text: `Case opened: ${game.dossier.codename}. ${c.slots} slots, ${c.symbols} symbols, ${c.duplicates ? 'repeats allowed' : 'no repeats'}, ${c.guesses} guesses.` }];
+  const log = [{ type: 'open', text: `${game.dossier.codename}: ${c.slots} slots, ${c.symbols} kinds of peg, ${c.duplicates ? 'repeats allowed' : 'no repeats'}, ${c.guesses} guesses.` }];
   let gi = 0, hn = 0;
   list.forEach((item, k) => {
     const left = curve[k + 1];
@@ -304,7 +309,7 @@ export function actionLog(game) {
       log.push({ type: 'hint', n: hn, kind: item.hint.kind, symbol: item.hint.symbol, slot: item.hint.slot, text: hintText(game, item.hint), possibilities: left });
     }
   });
-  if (game.status === 'won') log.push({ type: 'end', result: 'won', text: `Cracked in ${plural(game.guesses.length, 'guess')}${game.hints.length ? ` with ${plural(game.hints.length, 'hint')}` : ''}.` });
+  if (game.status === 'won') log.push({ type: 'end', result: 'won', text: `You cracked it in ${plural(game.guesses.length, 'guess')}${game.hints.length ? ` with ${plural(game.hints.length, 'hint')}` : ''}.` });
   if (game.status === 'lost') log.push({ type: 'end', result: 'lost', text: `The vault held. The code was ${game.secret.map((s) => SYMBOLS[s].letter).join(' ')}.` });
   return log;
 }

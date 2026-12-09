@@ -6,7 +6,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#F0488C` (hot pink; a fill only: the imposter card, the code box, the timer bar, a picked option) |
+| `--f-accent` | `#F0488C` (hot pink; a fill only: the imposter card, the room code card, the timer bar, a picked option) |
 | `--f-on-accent` | `#1B1A17` (ink on the accent, 5.6:1) |
 | `--f-display-font` | `"Geist"` |
 | `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`. Follows the phone, no toggle |
@@ -21,6 +21,7 @@ Also set, as the hub does: `--f-line`, `--f-danger`, `--paper-2` and `--muted`. 
 - **Vote list.** One full-width outlined button per player: number, name and a plain-words summary of what they added. This is the non-drawing way to vote.
 - **Buttons.** The kit's three looks only. One primary per screen. Sentence case. Selected options use `aria-pressed` and take the accent fill.
 - **Mark.** A small canvas with one wavy line, on the accent in a hub box.
+- **Rooms.** The make-or-join page, the lobby (code, QR code, link, players, Start), the room bar and Play again are the shared Game Night room screens (`public/rooms/`, from packages/rooms), drawn in this game's colours. The lobby and the make-or-join page use a wider page (64rem) so the code and the players sit side by side on a laptop. In a game, the Room menu holds End this round, Leave the room and this phone's settings.
 
 ## Motion
 

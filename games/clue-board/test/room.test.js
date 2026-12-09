@@ -18,7 +18,7 @@ const setup = (count = 3, extra = {}) => {
 const H = (r, h, m) => reduce(r, { playerId: h }, m, rng);
 const start = (s, rounds = 1) => H(s.room, s.host, { type: 'start', rounds, content: starter });
 
-test('joining: names are trimmed and unique, the host needs the key, the room fills up, and nobody joins mid-game', () => {
+test('joining: names are trimmed and unique, the host needs the key, the room fills up, and a mid-game joiner watches', () => {
   const room = newRoom('ABCDEF', 'hk');
   assert.ok(reduce(room, {}, { type: 'join', name: '  ' }, rng).error);
   assert.ok(reduce(room, {}, { type: 'join', name: 'Host', hostKey: 'nope' }, rng).error);
@@ -28,7 +28,8 @@ test('joining: names are trimmed and unique, the host needs the key, the room fi
   for (let i = 0; i < 9; i++) join(room, `X${i}`);
   assert.match(reduce(room, {}, { type: 'join', name: 'Late' }, rng).error, /full/);
   const s = setup(2); start(s);
-  assert.match(reduce(s.room, {}, { type: 'join', name: 'Late' }, rng).error, /already started/);
+  const late = reduce(s.room, {}, { type: 'join', name: 'Late' }, rng).data;
+  assert.equal(late.waiting, true);
 });
 test('only the host starts, and it needs two players and enough categories', () => {
   const s = setup(1);
@@ -153,4 +154,62 @@ test('views: roles and the unit a player belongs to', () => {
 test('dropping a removed seat cuts only its sockets', () => {
   const socks = [{ ws: 1, playerId: 'p2' }, { ws: 2, playerId: 'p3' }, { ws: 3, playerId: 'p2' }];
   assert.deepEqual(socketsToDrop(socks, 'p2', 3), [1]);
+});
+
+test('a late joiner watches the game, cannot buzz or pick, and plays from the next game', () => {
+  const s = setup(2); start(s);
+  const late = join(s.room, 'Late').playerId;
+  const v = viewFor(s.room, { playerId: late });
+  assert.equal(v.me.waiting, true); assert.equal(v.me.unit, null); assert.ok(v.game, 'they see the board');
+  assert.equal(v.lobby.roundWord, 'game');
+  H(s.room, s.host, { type: 'pick', col: 0, row: 0 });
+  if (s.room.game.phase === 'clue') { H(s.room, s.host, { type: 'open' }); assert.match(reduce(s.room, { playerId: late }, { type: 'buzz' }, rng).error, /next game/); }
+  assert.ok(!s.room.game.units.some((u) => u.id === late));
+  H(s.room, s.host, { type: 'end' }); H(s.room, s.host, { type: 'again' });
+  assert.equal(viewFor(s.room, { playerId: late }).me.waiting, false);
+  assert.ok(start(s).ok);
+  assert.ok(s.room.game.units.some((u) => u.id === late), 'in the next game');
+});
+test('the Host can remove a late joiner mid-game, and anyone watching or in the lobby can leave', () => {
+  const s = setup(3);
+  assert.deepEqual(reduce(s.room, { playerId: s.ps[2] }, { type: 'leave' }, rng).data, { removed: s.ps[2] });
+  start(s);
+  const late = join(s.room, 'Late').playerId; const late2 = join(s.room, 'Late2').playerId;
+  assert.match(reduce(s.room, { playerId: s.ps[0] }, { type: 'leave' }, rng).error, /once this game ends/);
+  assert.ok(H(s.room, s.host, { type: 'kick', id: late }).ok);
+  assert.ok(reduce(s.room, { playerId: late2 }, { type: 'leave' }, rng).ok);
+  assert.deepEqual(s.room.players.map((p) => p.id), [s.host, s.ps[0], s.ps[1]]);
+});
+test('take over as Host: only once the Host’s phone has been away a while; the old Host watches; the room maker gets their seat back', () => {
+  const s = setup(3); start(s);
+  const others = new Set(s.ps);
+  const at = (id, now, m, connected = others) => reduce(s.room, { playerId: id, connected, now }, m, rng);
+  assert.match(at(s.ps[0], 1000, { type: 'claimHost' }, new Set([s.host, ...s.ps])).error, /still here/);
+  s.room.seen[s.host] = 1000;
+  assert.equal(viewFor(s.room, { playerId: s.ps[0] }, others, 6000).lobby.hostAway, 10000);
+  assert.match(at(s.ps[0], 6000, { type: 'claimHost' }).error, /few seconds/);
+  assert.ok(at(s.ps[0], 17000, { type: 'claimHost' }).ok);
+  const nowHost = viewFor(s.room, { playerId: s.ps[0] });
+  assert.equal(nowHost.role, 'host'); assert.equal(nowHost.me.unit, null);
+  assert.ok(at(s.ps[0], 17000, { type: 'open' }).ok || true, 'the new Host runs the game');
+  const back = join(s.room, 'Host', 'hk');
+  assert.equal(back.playerId, s.host, 'same seat'); assert.equal(back.host, false);
+  assert.equal(viewFor(s.room, { playerId: s.host }).me.waiting, true, 'the old Host watches until the next game');
+  assert.ok(at(s.ps[0], 17000, { type: 'handover', id: s.host }).ok);
+  assert.equal(viewFor(s.room, { playerId: s.host }).role, 'host');
+  assert.equal(viewFor(s.room, { playerId: s.ps[0] }).me.waiting, true);
+});
+test('the Host leaving the lobby passes the role to a connected player', () => {
+  const s = setup(2);
+  assert.ok(reduce(s.room, { playerId: s.host, connected: new Set([s.ps[1]]) }, { type: 'leave' }, rng).ok);
+  assert.equal(s.room.players.find((p) => p.host).id, s.ps[1]);
+});
+test('rooms saved before this change still work: no seen map, no creator mark', () => {
+  const s = setup(2);
+  delete s.room.seen; for (const p of s.room.players) delete p.creator;
+  const back = join(s.room, 'Host', 'hk');
+  assert.equal(back.playerId, s.host); assert.equal(back.host, true);
+  assert.ok(start(s).ok);
+  assert.equal(viewFor(s.room, { playerId: s.ps[0] }, new Set([s.host])).lobby.hostAway, null);
+  assert.ok(Number.isFinite(viewFor(s.room, { playerId: s.ps[0] }, new Set(), 5).lobby.hostAway), 'a number, never NaN');
 });

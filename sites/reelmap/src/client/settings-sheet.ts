@@ -5,8 +5,8 @@ import { VPNS, type VpnInfo } from '../shared/watch';
 
 function capability(v: VpnInfo): string {
   if (v.id === 'other') return 'Manual steps, or Apple Set VPN with your own profiles.';
-  const sc = v.shortcuts.action ? (v.shortcuts.takesLocation ? 'Shortcuts can pick a country' : 'Shortcuts connect only') : 'No documented Shortcuts action';
-  const cli = v.cliOs ? `Command line on ${v.cliOs}` : 'No scriptable command line';
+  const sc = v.shortcuts.action ? (v.shortcuts.takesLocation ? 'Shortcuts can pick a country' : "Shortcuts can connect but can't pick a country") : 'No Shortcuts action';
+  const cli = v.cliOs ? `Command line on ${v.cliOs}` : 'No command line';
   return `${sc}. ${cli}.`;
 }
 
@@ -20,7 +20,7 @@ export function openSettingsSheet(): Sheet {
           'fieldset',
           { class: 'radio-group', 'data-testid': 'vpn-options' },
           h('legend', { class: 'sr-only' }, 'Your VPN'),
-          h('p', { class: 'small' }, "Watch it uses this VPN's own help pages for its steps."),
+          h('p', { class: 'small' }, 'Pick the VPN you use. ', h('strong', null, 'Watch it'), " gives steps from this VPN's own help pages."),
           h(
             'div',
             { class: 'pick-grid' },

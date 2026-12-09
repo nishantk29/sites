@@ -128,7 +128,7 @@ function playGame(g) {
       }
       if (gm.leg === 'veto') {
         stats.veto++;
-        if (nav.missing === 'veto') { assert.equal(nav.label, 'Agree to the veto, or refuse it'); assert.equal(nav.skip.label, 'Refuse the Veto'); ui.veto = rng() < 0.5; const n2 = withUi(); assert.equal(n2.disabled, false); continue; }
+        if (nav.missing === 'veto') { assert.equal(nav.label, 'Agree to the veto, or refuse it'); assert.equal(nav.skip.label, 'Refuse the veto'); ui.veto = rng() < 0.5; const n2 = withUi(); assert.equal(n2.disabled, false); continue; }
         assert.match(nav.label, /^Waiting for .* to answer the veto$/);
         send(as(gm.speaker), { type: 'vetoReply', accept: rng() < 0.5 });
         continue;

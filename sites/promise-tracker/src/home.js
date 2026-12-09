@@ -169,13 +169,13 @@ function hero(featured, fs, { q, zip, zipOpts }) {
   return `<section class="hero hero--home"><div class="wrap grid">
   <div class="hero__copy">
     <h1 class="display">What did they promise? <span class="hero__accent">What got done?</span></h1>
-    <p class="lead hero__lead">Every promise in plain words, where it stands today, and the public record behind it.</p>
+    <p class="lead hero__lead">See what New York politicians promised and what they did, with a source for every item. Search a name, or enter an NYC ZIP code to see who represents you.</p>
     <form class="hero__search" role="search" method="get" action="/#people" data-name-search>
       <label class="hero__label" for="name-q">Search by name</label>
       <div class="nk-field-row">${SEARCH_ICON}<input type="search" name="q" id="name-q" value="${esc(q)}" placeholder="Zohran Mamdani" autocomplete="off" spellcheck="false"><button type="submit" class="nk-btn nk-btn--primary">Search</button></div>
     </form>
     <form class="hero__zip" method="get" action="/#find" id="find">
-      <div class="nk-field"><label for="zip">Or your NYC ZIP code</label><input id="zip" name="zip" class="num" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="11372" value="${esc(zip)}"></div>
+      <div class="nk-field"><label for="zip">Or enter your NYC ZIP code</label><input id="zip" name="zip" class="num" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="11372" value="${esc(zip)}"></div>
       <button class="nk-btn nk-btn--secondary" type="submit">Look up</button>
     </form>
     ${zipResult(zip, zipOpts)}
@@ -233,7 +233,7 @@ function peopleBlock(people, state, isRoster) {
   const match = state.q
     ? `<p class="people__match" role="status">${total === 0 ? `No one we track matches “${esc(state.q)}”${state.office !== 'all' || state.scored ? ' with these filters' : ''}. <a href="${esc(homeHref(st, { q: '', page: 1 }))}">Clear the search</a>.` : `${total === 1 ? 'One person matches' : `${num(total)} people match`} “${esc(state.q)}”.`}</p>`
     : total === 0 ? '<p class="people__match" role="status">No one matches these filters.</p>' : '';
-  const range = shown.length === 1 ? num(start + 1) : `${num(start + 1)}–${num(start + shown.length)}`;
+  const range = shown.length === 1 ? num(start + 1) : `${num(start + 1)} to ${num(start + shown.length)}`;
   const showing = !total ? 'Nobody to show' : total === 1 ? 'Showing the only match' : `Showing <span class="num">${range}</span> of <span class="num">${num(total)}</span>`;
 
   const credits = [];
@@ -293,7 +293,7 @@ export function renderIndex(people, { q = '', zip = '', office = 'all', scored =
   ].join('\n');
   return layout({
     title: `${SITE_NAME}: what they promised and what got done`,
-    description: 'Every promise in plain words, where it stands today, and the public record behind it.',
+    description: 'What New York politicians promised and what they did, with a source for every item.',
     body,
     updated: maxDate(sourced.map(lastUpdated)),
     current: '/',

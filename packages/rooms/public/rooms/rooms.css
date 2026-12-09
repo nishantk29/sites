@@ -36,7 +36,7 @@
 .rm-players{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
 .rm-player{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s1) var(--f-s3);min-height:var(--f-tap);padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}
 .rm-player.is-away{border-style:dashed}
-.rm-dot{width:10px;height:10px;border-radius:50%;background:var(--f-ink);flex:none}
+.rm-dot{width:10px;height:10px;border-radius:var(--f-r-round);background:var(--f-ink);flex:none}
 .rm-player.is-away .rm-dot{background:transparent;border:2px solid var(--f-ink)}
 .rm-name{font-weight:700;font-size:var(--f-fs-md);overflow-wrap:anywhere}
 .rm-tag{font-size:var(--f-fs-sm);color:var(--rm-muted)}

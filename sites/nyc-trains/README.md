@@ -6,8 +6,8 @@ Live arrivals for NYC subway, LIRR and PATH stations, phone first. Served by one
 - `src/worker.js` serves the static app from `public/` and one endpoint, `GET /api/board?ids=<station ids>` (max 8).
 - For each request it fetches and decodes only the GTFS-realtime feeds those stations need (`src/lib/feeds.js`). Decoded feeds are cached in the edge Cache API for 20 s and whole responses for 10 s, so most requests do no protobuf work.
 - PATH has no official real-time feed. The Worker reads the unofficial `ridepath.json` behind panynj.gov; when that fails or is more than 10 minutes old it falls back to the static PATH GTFS timetable (`public/data/path-schedule/<CODE>.json`). Each card says whether it is **Live** or **Scheduled**.
-- Freshness: every live card shows "Updated Ns ago". MTA cards show a "May not be real time" banner after 60 s (MTA data terms); PATH after 120 s because its feed only refreshes each station about once a minute.
-- If one feed fails, only the cards that depend on it say "unavailable".
+- Freshness: every live card shows "Updated 12 sec ago" (or "2 min ago"). MTA cards show a "May not be real time" banner after 60 s (MTA data terms); PATH after 120 s because its feed only refreshes each station about once a minute.
+- If one feed fails, only the cards that depend on it say "Couldn’t get times for this stop. Trying again."
 - Route colours come from MTA's published `routes.txt` (subway and LIRR) and from the PATH feed.
 
 ## Data and terms

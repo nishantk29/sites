@@ -97,7 +97,7 @@ export function play(state, action) {
       if (s.phase !== 'board') return fail('Pick a clue from the board.');
       const cell = s.boards[s.round][a.col]?.cells[a.row];
       if (!cell) return fail('There is no such clue.');
-      if (cell.used) return fail('That clue is already played.');
+      if (cell.used) return fail('That clue was already played. Pick another one.');
       s.cur = { col: a.col, row: a.row, value: cell.value, dd: cell.dd, wager: null, open: false, buzzed: null, locked: [], revealed: false, history: [] };
       if (cell.dd) s.phase = 'dd-wager'; else s.phase = 'clue';
       return done();
@@ -105,7 +105,7 @@ export function play(state, action) {
     case 'DD_WAGER': {
       if (s.phase !== 'dd-wager') return fail('No wager is due.');
       const { min, max } = wagerRange(s, s.control);
-      if (!isInt(a.wager) || a.wager < min || a.wager > max) return fail(`Wager between ${min} and ${max}.`);
+      if (!isInt(a.wager) || a.wager < min || a.wager > max) return fail(`Pick a whole-dollar wager from $${min.toLocaleString('en-US')} to $${max.toLocaleString('en-US')}.`);
       s.cur.wager = a.wager; s.cur.value = a.wager; s.cur.buzzed = s.control;
       s.phase = 'clue';
       return done();
@@ -118,7 +118,7 @@ export function play(state, action) {
     }
     case 'BUZZ': {
       if (s.phase !== 'clue' || s.cur.dd) return fail('Buzzers are closed.');
-      if (!s.cur.open) return fail('Buzzers are closed.');
+      if (!s.cur.open) return fail('Buzzers are closed. Wait for the Host to open them.');
       const u = unitOf(s, a.unit);
       if (!u) return fail('Unknown player.');
       if (s.cur.locked.includes(u.id)) return fail('You already missed this one.');
@@ -157,7 +157,7 @@ export function play(state, action) {
       if (!s.fin.eligible.includes(a.unit)) return fail('That player is not in the final.');
       if (a.unit in s.fin.wagers) return fail('That wager is locked in.');
       const score = unitOf(s, a.unit).score;
-      if (!isInt(a.wager) || a.wager < 0 || a.wager > score) return fail(`Wager between 0 and ${score}.`);
+      if (!isInt(a.wager) || a.wager < 0 || a.wager > score) return fail(`Pick a whole-dollar wager from $0 to $${score.toLocaleString('en-US')}.`);
       s.fin.wagers[a.unit] = a.wager;
       if (s.fin.eligible.every((id) => id in s.fin.wagers)) s.phase = 'final-clue';
       return done();
@@ -186,7 +186,7 @@ export function play(state, action) {
     }
     case 'ADJUST': { // the host fixes a score after a dispute
       const u = unitOf(s, a.unit);
-      if (!u || !isInt(a.delta) || a.delta === 0 || Math.abs(a.delta) > 100000) return fail('That change is not allowed.');
+      if (!u || !isInt(a.delta) || a.delta === 0 || Math.abs(a.delta) > 100000) return fail('Type a score change other than 0, no more than 100,000 either way.');
       u.score += a.delta;
       return done();
     }
