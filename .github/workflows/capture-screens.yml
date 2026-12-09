@@ -1,0 +1,54 @@
+# Docs screenshots in light and dark, started by hand (Actions tab, or gh workflow run capture-screens.yml).
+# Runs the app with wrangler dev on the runner, so rooms work, then scripts/capture-screens.mjs saves each screen in
+# both schemes and keeps them as the "screens" artifact. It deploys nothing and needs no secrets; commit the pictures
+# you want in the app's docs/ folder through a pull request.
+name: Capture screens
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App folder, for example games/council-night
+        required: true
+      screens:
+        description: Space-separated name=path pairs, for example home=/ rules=/#/rules join=/#/join/{code}
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i playwright >/dev/null
+          npx playwright install chromium >/dev/null
+          npx playwright install-deps chromium >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed on this runner image; using the image's own libraries"
+      - name: Start the app
+        env:
+          APP: ${{ inputs.app }}
+        run: |
+          case "$APP" in games/*|sites/*) ;; *) echo "app must be under games/ or sites/"; exit 1;; esac
+          [ -f "$APP/wrangler.jsonc" ] || { echo "$APP has no wrangler.jsonc"; exit 1; }
+          cd "$APP"
+          { [ -f package-lock.json ] && npm ci --no-workspaces; } || true
+          nohup npx --yes wrangler@4.151.2 dev --local --port 8790 > "$RUNNER_TEMP/dev.log" 2>&1 &
+          for i in $(seq 60); do curl -fs -o /dev/null http://127.0.0.1:8790/ && exit 0; sleep 2; done
+          cat "$RUNNER_TEMP/dev.log"; exit 1
+      - name: Capture
+        env:
+          SCREENS: ${{ inputs.screens }}
+        run: PW_DIR="$RUNNER_TEMP/pw" node scripts/capture-screens.mjs --base http://127.0.0.1:8790 --out "$RUNNER_TEMP/screens" $SCREENS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: ${{ runner.temp }}/screens
+          retention-days: 14
