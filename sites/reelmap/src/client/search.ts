@@ -41,7 +41,7 @@ export function searchBox(opts: SearchOpts): HTMLElement {
   const list = h('ul', { id: listId, class: 'results', role: 'listbox', 'aria-label': 'Suggestions', hidden: true });
   const status = h('div', { class: 'results-status', hidden: true });
   const panel = h('div', { class: 'results-panel', hidden: true }, status, list);
-  const hint = h('p', { id: hintId, class: 'search-hint' }, 'Press ', h('kbd', null, '/'), ' to search from anywhere. Use arrow keys to move through results.');
+  const hint = h('p', { id: hintId, class: 'search-hint' }, 'Press ', h('kbd', null, '/'), ' to search. Arrow keys move through results.');
 
   let items: SearchItem[] = [];
   let active = -1;
@@ -128,7 +128,7 @@ export function searchBox(opts: SearchOpts): HTMLElement {
     } catch (err) {
       if ((err as Error).name === 'AbortError') return;
       items = [];
-      showStatus('Search is not answering right now. Try again in a moment.', 'error');
+      showStatus("Search isn't working right now. Try again in a moment.", 'error');
     }
   };
 
