@@ -7,11 +7,11 @@ import * as C from '../public/js/config-defaults.js';
 
 const mem = () => { const m = new Map(); globalThis.localStorage = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; return m; };
 
-test('the six presets have the approved names, in order, and the default is Opening Hand', () => {
-  assert.deepEqual(PR.PRESETS.map((p) => p.name), ['Opening Hand', 'Quick Hand', 'The Grid', 'Long Game', 'Crowded Table', 'Full Grid']);
+test('the seven presets have the approved names, in order, and the default is Opening Hand', () => {
+  assert.deepEqual(PR.PRESETS.map((p) => p.name), ['Opening Hand', 'Quick Hand', 'Quick Lap', 'The Grid', 'Long Game', 'Crowded Table', 'Full Grid']);
   assert.equal(C.DEFAULT_PRESET_ID, 'opening-hand');
-  assert.deepEqual(PR.PRESETS.map((p) => [p.settings.mode, p.settings.target]), [['classic', 6], ['classic', 4], ['grid', 6], ['classic', 10], ['classic', 8], ['grid', 10]]);
-  assert.deepEqual([PR.PRESETS[4].min, PR.PRESETS[4].max], [8, 12]);
+  assert.deepEqual(PR.PRESETS.map((p) => [p.settings.mode, p.settings.target]), [['classic', 6], ['classic', 4], ['classic', 4], ['grid', 6], ['classic', 10], ['classic', 8], ['grid', 10]]);
+  assert.deepEqual([PR.PRESETS[5].min, PR.PRESETS[5].max], [8, 12]);
   for (const p of PR.PRESETS) { assert.ok(p.id && p.vibe && PR.DIFFICULTY.includes(p.difficulty), p.name); assert.ok(p.min >= E.MIN_PLAYERS && p.max <= E.MAX_PLAYERS && p.min <= p.max, p.name); }
 });
 
@@ -30,7 +30,7 @@ test('every preset makes a valid game at every player count in its range', () =>
 
 test('there is a preset that fits every table size, and the recommended one is Opening Hand where it fits', () => {
   for (let n = E.MIN_PLAYERS; n <= E.MAX_PLAYERS; n++) { const r = PR.recommendedFor(n); assert.ok(PR.fits(r, n), `${n}`); assert.equal(r.id, 'opening-hand'); }
-  assert.match(PR.needs(PR.PRESETS[4], 6), /Needs 8\+ players\. You have 6\./);
+  assert.match(PR.needs(PR.PRESETS[5], 6), /Needs 8\+ players\. You have 6\./);
   assert.equal(PR.needs(PR.PRESETS[0], 6), '');
 });
 
@@ -43,7 +43,7 @@ test('saved presets: save, rename, delete, validation and the cap', () => {
   const r = PR.savePreset('Friday night', { mode: 'grid', target: 7 });
   assert.ok(r.ok);
   const list = PR.savedPresets();
-  assert.equal(list.length, 1); assert.equal(list[0].saved, true); assert.deepEqual(list[0].settings, { mode: 'grid', target: 7 });
+  assert.equal(list.length, 1); assert.equal(list[0].saved, true); assert.deepEqual(list[0].settings, { mode: 'grid', target: 7, laps: 2, play: 'full' });
   assert.equal(PR.findPreset(r.id).name, 'Friday night');
   assert.ok(PR.renamePreset(r.id, 'Saturday').ok);
   assert.equal(PR.findPreset(r.id).name, 'Saturday');
@@ -73,4 +73,32 @@ test('config defaults: seating and the room code step are one named constant eac
   assert.equal(C.ROOM_CODE_STEP, 1);
   assert.equal(C.SLIDE_MS, 240);
   assert.equal(C.SETUP_KEY, 'oddcard.setup.v1');
+});
+
+test('Quick Lap is one lap, first to 4, and its game ends the clues after one lap', () => {
+  const p = PR.PRESETS.find((x) => x.id === 'quick-lap');
+  assert.deepEqual(p.settings, { mode: 'classic', target: 4, laps: 1 });
+  assert.match(PR.summary(p, 5), /^Classic, first to 4, one lap\. 1 Odd Card at 5 players\.$/);
+  assert.doesNotMatch(PR.summary(PR.PRESETS[0], 5), /lap/);
+  assert.equal(E.createGame({ names: ['a', 'b', 'c', 'd'], ...p.settings, seed: 1 }).laps, 1);
+});
+
+test('laps and play are validated, saved with a preset, and old presets without them read as two laps, full game', () => {
+  const m = mem();
+  assert.equal(PR.settingsValid({ mode: 'classic', target: 5, laps: 3 }), false);
+  assert.equal(PR.settingsValid({ mode: 'classic', target: 5, play: 'solo' }), false);
+  assert.equal(PR.settingsValid({ mode: 'classic', target: 5, laps: 1, play: 'deal' }), true);
+  assert.ok(PR.savePreset('Short', { mode: 'classic', target: 5, laps: 1 }).ok);
+  assert.deepEqual(PR.savedPresets()[0].settings, { mode: 'classic', target: 5, laps: 1, play: 'full' });
+  assert.match(PR.savedPresets()[0].vibe, /one lap/);
+  m.set(C.SAVED_PRESETS_KEY, JSON.stringify([{ id: 'old', name: 'Old one', settings: { mode: 'grid', target: 7 } }]));
+  assert.deepEqual(PR.findPreset('old').settings, { mode: 'grid', target: 7, laps: 2, play: 'full' });
+  assert.equal(PR.describe({ mode: 'grid', target: 7, play: 'deal' }), 'Grid, deal only');
+});
+
+test('old setups map by laps too: classic 4 with one lap is Quick Lap, with two laps it is Quick Hand', () => {
+  mem();
+  assert.equal(PR.presetIdFor({ mode: 'classic', target: 4, laps: 1 }), 'quick-lap');
+  assert.equal(PR.presetIdFor({ mode: 'classic', target: 4 }), 'quick-hand');
+  assert.equal(PR.presetIdFor({ mode: 'classic', target: 4, laps: 1, play: 'deal' }), C.DEFAULT_PRESET_ID);
 });

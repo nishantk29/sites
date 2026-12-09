@@ -267,3 +267,86 @@ test('undo steps back through every action, and apply is pure', () => {
   assert.equal(t.phase, 'reveal');
   assert.deepEqual(t.scores, [0, 0, 0, 0, 0, 0]);
 });
+
+// ---- clue laps and deal-only play ------------------------------------------------
+const lapGame = (n, laps, mode = 'classic', extra = {}) => createGame({ names: names(n), target: 6, seed: 3, mode, laps, ...extra });
+function toClues(s) { s = A(s, 'NEXT'); for (let i = 0; i < s.names.length; i++) s = A(s, 'NEXT'); if (s.round.mode === 'grid') s = A(s, 'NEXT'); return s; }
+const cluesGiven = (s) => { let c = 0; while (s.phase === 'clues') { s = A(s, 'NEXT'); c++; } return { c, s }; };
+
+test('laps: one lap ends the clues after n turns, two laps after 2n; the default is two', () => {
+  for (const n of [4, 7, 12]) {
+    for (const [laps, want] of [[1, n], [2, 2 * n]]) {
+      const s = toClues(lapGame(n, laps));
+      assert.equal(s.laps, laps);
+      const { c, s: after } = cluesGiven(s);
+      assert.equal(c, want, `${n} players, ${laps} lap(s)`);
+      assert.equal(after.phase, 'vote');
+    }
+  }
+  assert.equal(game().laps, 2);
+  assert.equal(cluesGiven(toClues(game(5))).c, 10);
+  assert.equal(E.clueTurns(lapGame(5, 1)), 5);
+});
+
+test('laps and play are validated', () => {
+  assert.throws(() => lapGame(5, 3), /laps/i);
+  assert.throws(() => lapGame(5, 0), /laps/i);
+  assert.throws(() => createGame({ names: names(5), play: 'solo' }), /play/i);
+  assert.deepEqual([E.LAPS, E.PLAYS], [[1, 2], ['full', 'deal']]);
+});
+
+test('a game saved before laps and play existed plays as two laps, full game', () => {
+  const s = toClues(game(5));
+  const { laps, play, ...old } = s; // the old saved shape
+  const { c, s: after } = cluesGiven(old);
+  assert.equal(c, 10);
+  assert.equal(after.phase, 'vote');
+  assert.equal(E.lapsOf(old), 2); assert.equal(E.playOf(old), 'full');
+  const next = apply({ ...old, phase: 'deal', round: { ...old.round, tableRevealed: undefined } }, { type: 'NEXT' }); // a saved round from before tableRevealed still steps on
+  assert.equal(next.phase, 'pass');
+});
+
+test('deal only: the pass phase leads to the table, never to clues, vote or score', () => {
+  for (const mode of ['classic', 'grid']) {
+    let s = lapGame(6, 2, mode, { play: 'deal' });
+    s = A(s, 'NEXT');
+    for (let i = 0; i < 6; i++) { assert.equal(s.phase, 'pass'); s = A(s, 'NEXT'); }
+    assert.equal(s.phase, 'table');
+    assert.equal(s.round.tableRevealed, false);
+    assert.equal(s.round.grid?.length ?? 0, mode === 'grid' ? GRID_SIZE : 0);
+    assert.equal(apply(s, { type: 'VOTE', seat: 0 }), s); // no vote exists here
+    assert.equal(apply(s, { type: 'GUESS', right: true }), s);
+    assert.deepEqual(cueFor(s).map(c => c.text), ['Play it out at the table.']);
+  }
+});
+
+test('deal only: Reveal shows the cards, the next tap deals a fresh round, and nothing is tracked', () => {
+  let s = lapGame(5, 2, 'classic', { play: 'deal', seed: 11 });
+  const words = [];
+  for (let round = 1; round <= 30; round++) {
+    assert.equal(s.round.no, round);
+    words.push(s.round.word);
+    s = A(s, 'NEXT'); for (let i = 0; i < 5; i++) s = A(s, 'NEXT');
+    assert.equal(s.phase, 'table');
+    s = A(s, 'NEXT'); // reveal
+    assert.equal(s.phase, 'table'); assert.equal(s.round.tableRevealed, true);
+    s = A(s, 'NEXT'); // next round
+    assert.equal(s.phase, 'deal'); assert.equal(s.round.tableRevealed, false);
+    assert.ok(![...PHASES_AFTER_DEAL].includes(s.phase));
+  }
+  assert.equal(new Set(words).size, 30); // words still do not repeat
+  assert.deepEqual(s.scores, [0, 0, 0, 0, 0]);
+  assert.deepEqual(s.history, []);
+  assert.equal(s.win.status, 'none');
+  assert.equal(s.roundNo, 31);
+  assert.ok(canUndo(s));
+});
+const PHASES_AFTER_DEAL = ['vote', 'score', 'over', 'flip', 'reveal'];
+
+test('deal only keeps the usual secrecy data: right Odd Card count and a grid that holds the word', () => {
+  for (const n of [4, 8, 12]) {
+    const s = lapGame(n, 2, 'grid', { play: 'deal' });
+    assert.equal(s.round.spies.length, spyCount(n));
+    assert.ok(s.round.grid.includes(s.round.word));
+  }
+});

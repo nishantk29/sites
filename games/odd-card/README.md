@@ -7,7 +7,7 @@ A social word game for 4 to 12 players in the same room. Everyone gets the same 
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable%20Objects-rooms-F38020?style=flat&logo=cloudflare&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-offline-5A0FC8?style=flat&logo=pwa&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-159%20passing-brightgreen?style=flat)
+![Tests](https://img.shields.io/badge/tests-194%20passing-brightgreen?style=flat)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?style=flat&logo=javascript&logoColor=black)
 
 <p align="center">
@@ -19,9 +19,11 @@ A social word game for 4 to 12 players in the same room. Everyone gets the same 
 - **Two ways to play.** Pass the Phone runs the whole game on one device and works offline. Phones mode gives each player their own device, joined by a 6-letter room code, a link or a QR code.
 - **Private by design.** The server sends each phone only its own card. No device ever receives another player's word or role.
 - **Press-and-hold reveal.** Hold the card to see your word, let go to hide it. Word Holders and the Odd Card see the same animation and vibration, so nothing gives a role away.
+- **Clue laps.** One lap or two (two is the default). The Host picks in Advanced, and the Quick Lap preset uses one lap.
+- **Deal only.** The app deals the word, the Odd Card and the grid, then the table plays it out with no clues, vote or score. Works in Classic and Grid, on one phone or many. Nothing is tracked.
 - **Two modes.** Classic, where the Host judges the Odd Card's guess. Grid, where everyone sees 16 words from the category and the accused Odd Card taps a guess.
 - **Mixed tables.** Players without a phone can take a seat on the Host's phone. The Host can remove players, end the game, and take the room back after losing their phone's seat.
-- **Content and rules.** Six presets, saved custom presets, 204 words in 12 categories, and a searchable rules FAQ.
+- **Content and rules.** Seven presets (including Quick Lap), saved custom presets, 204 words in 12 categories, and a searchable rules FAQ.
 - **Phone-friendly.** Installs as a PWA, keeps the screen on during a game, respects safe areas and `prefers-reduced-motion`.
 
 ## Stack
@@ -46,11 +48,11 @@ Open http://localhost:8787. Phones mode needs the Worker, so use `npm run dev` r
 ## Tests
 
 ```sh
-npm test       # 159 unit tests with node:test
+npm test       # 194 unit tests with node:test
 npm run e2e    # multi-phone browser test in Chromium
 ```
 
-The unit tests cover the game engine, the room reducer (including that no player's view contains another player's card), 180 simulated full games across every table size and both modes, the FAQ, presets, deep links, and gates for copy, motion and safe areas.
+The unit tests cover the game engine, the room reducer (including that no player's view contains another player's card), 360 simulated full games across every table size, both modes and one or two laps, the FAQ, presets, deep links, and gates for copy, motion and safe areas.
 
 The browser tests in `test/e2e/` start `wrangler dev --local` and drive several phones at once. They need `playwright-core` (not in `package.json`) and a system Chrome. Set `PW` to the `playwright-core` directory and `CHROME` to the browser binary if they are not in the default locations. Set `BASE=https://...` for a read-only smoke test against a deployed site.
 

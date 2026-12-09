@@ -21,7 +21,7 @@ const randToken = rng => Array.from({ length: 16 }, () => Math.floor(rng() * 256
 export const cryptoRng = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 
 export function newRoom(code, hostKey) {
-  return { code, hostKey, rulesVersion: ROOM_RULES_VERSION, phase: 'lobby', players: [], nextId: 1, settings: { mode: 'classic', target: E.DEFAULT_TARGET }, game: null, order: [], ready: {}, votes: {}, tally: null, guessText: null, updated: 0 };
+  return { code, hostKey, rulesVersion: ROOM_RULES_VERSION, phase: 'lobby', players: [], nextId: 1, settings: { mode: 'classic', target: E.DEFAULT_TARGET, laps: E.DEFAULT_LAPS, play: 'full' }, game: null, order: [], ready: {}, votes: {}, tally: null, guessText: null, updated: 0 };
 }
 
 // ---- engine bridge -------------------------------------------------------
@@ -38,6 +38,8 @@ function sync(room) {
   room.ready = {}; room.votes = {};
   if (room.phase === 'pass') { room.tally = null; room.guessText = null; } // a new round
 }
+// Settings of a room saved before laps and play existed read as two laps, full game.
+const settingsOf = room => ({ mode: 'classic', target: E.DEFAULT_TARGET, laps: E.DEFAULT_LAPS, play: 'full', ...room.settings });
 const seatOf = (room, id) => room.order.indexOf(id);
 const idAt = (room, seat) => (seat === null || seat === undefined ? null : room.order[seat]);
 
@@ -46,7 +48,7 @@ function startGame(room, rng) {
   if (players.length < MIN_PLAYERS) return err(`You need at least ${MIN_PLAYERS} players to start.`);
   room.order = players.map(p => p.id);
   const seed = Math.floor(rng() * 4294967296) >>> 0;
-  room.game = { ...E.createGame({ names: players.map(p => p.name), target: room.settings.target, mode: room.settings.mode, seed }), undo: [] };
+  room.game = { ...E.createGame({ names: players.map(p => p.name), target: settingsOf(room).target, mode: settingsOf(room).mode, laps: settingsOf(room).laps, play: settingsOf(room).play, seed }), undo: [] };
   sync(room);
   return ok();
 }
@@ -133,6 +135,8 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
         if (!Number.isInteger(msg.target) || msg.target < E.MIN_TARGET || msg.target > E.MAX_TARGET) return err(`The target is ${E.MIN_TARGET}–${E.MAX_TARGET} points.`);
         room.settings.target = msg.target;
       }
+      if (msg.laps !== undefined) { if (!E.LAPS.includes(msg.laps)) return err('Pick one or two laps.'); room.settings.laps = msg.laps; }
+      if (msg.play !== undefined) { if (!E.PLAYS.includes(msg.play)) return err('Pick Full game or Deal only.'); room.settings.play = msg.play; }
       return ok();
     }
     case 'start': {
@@ -210,7 +214,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     }
     case 'next': { // Host: reveal -> guess/result -> scores -> next round
       const e = hostOnly(); if (e) return e;
-      if (!['reveal', 'flip', 'score'].includes(room.phase)) return err('Not now.');
+      if (!['reveal', 'flip', 'score', 'table'].includes(room.phase)) return err('Not now.');
       step(room, { type: 'NEXT' }); sync(room);
       return ok();
     }
@@ -247,13 +251,13 @@ export function viewForPlayer(room, playerId, connected = new Set()) {
   const me = byId(room, playerId);
   const g = room.game;
   const players = room.players.map(p => ({ id: p.id, name: p.name, host: !!p.host, local: !!p.local, online: !!p.local || connected.has(p.id), seat: room.order.indexOf(p.id) }));
-  const view = { code: room.code, phase: room.phase, me: { id: playerId, name: me?.name, host: !!me?.host }, players, settings: { ...room.settings }, game: null, secret: null, localPass: null };
+  const view = { code: room.code, phase: room.phase, me: { id: playerId, name: me?.name, host: !!me?.host }, players, settings: settingsOf(room), game: null, secret: null, localPass: null };
   if (!g || room.phase === 'ended') return view;
   const r = g.round, n = g.names.length, seatId = i => idAt(room, i);
   const mySeat = room.order.indexOf(playerId);
   const done = RESULT_PHASES.includes(room.phase);
   view.game = {
-    round: r.no, mode: r.mode, target: g.target, category: r.category, oddCount: r.spyCount,
+    round: r.no, mode: r.mode, play: E.playOf(g), laps: E.lapsOf(g), target: E.playOf(g) === 'deal' ? null : g.target, category: r.category, oddCount: r.spyCount,
     grid: r.mode === 'grid' ? r.grid : null,
     scores: Object.fromEntries(room.order.map((id, i) => [id, g.scores[i]])),
     ready: room.phase === 'pass' ? Object.keys(room.ready) : null, total: n,
@@ -263,9 +267,9 @@ export function viewForPlayer(room, playerId, connected = new Set()) {
     view.game.start = seatId(r.start); view.game.dir = E.dirName(r.dir);
   }
   if (room.phase === 'clues') {
-    view.game.turn = r.turn; view.game.turns = 2 * n; view.game.lap = r.turn < n ? 1 : 2;
+    view.game.turn = r.turn; view.game.turns = E.clueTurns(g); view.game.lap = Math.floor(r.turn / n) + 1;
     view.game.speaker = seatId(E.clueSeat(r, n, r.turn));
-    view.game.next = r.turn < 2 * n - 1 ? seatId(E.clueSeat(r, n, r.turn + 1)) : null;
+    view.game.next = r.turn < E.clueTurns(g) - 1 ? seatId(E.clueSeat(r, n, r.turn + 1)) : null;
   }
   if (room.phase === 'vote') {
     view.game.voted = Object.keys(room.votes); view.game.myVote = room.votes[playerId] || null;
@@ -279,12 +283,16 @@ export function viewForPlayer(room, playerId, connected = new Set()) {
   }
   if (room.phase === 'guess') view.game.guessText = room.guessText;
   // my own card: the word for a Word Holder, "Odd Card" for the Odd Card; never both
-  if (mySeat >= 0 && !done) view.secret = r.spies.includes(mySeat) ? { category: r.category, odd: true } : { category: r.category, odd: false, word: r.word };
+  // In deal-only play the table screen keeps each player's own card until the Host reveals them all.
+  const hidden = done || (room.phase === 'table' && r.tableRevealed);
+  if (mySeat >= 0 && !hidden) view.secret = r.spies.includes(mySeat) ? { category: r.category, odd: true } : { category: r.category, odd: false, word: r.word };
   // A local seat's card goes to the Host's phone only while the phone is being passed to that seat.
   if (me?.host && room.phase === 'pass') {
     const lp = localsInOrder(room).find(p => !room.ready[p.id]);
     if (lp) { const seat = room.order.indexOf(lp.id); view.localPass = { id: lp.id, name: lp.name, left: localsInOrder(room).filter(p => !room.ready[p.id]).length, secret: r.spies.includes(seat) ? { category: r.category, odd: true } : { category: r.category, odd: false, word: r.word } }; }
   }
+  if (room.phase === 'table' && r.tableRevealed) view.game.revealed = { word: r.word, odd: r.spies.map(seatId) };
+  if (room.phase === 'table') view.game.tableRevealed = !!r.tableRevealed;
   if (done) {
     view.game.result = {
       outcome: r.outcome, text: E.OUTCOME_TEXT[r.outcome], word: r.word, odd: r.spies.map(seatId), guess: r.guess, guessRight: r.guessRight,

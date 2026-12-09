@@ -129,6 +129,8 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 /* a mode chip: outline; the chosen one is filled with the ink colour (a choice, not a second primary) */
 .chipb{min-height:44px;padding:0 18px;border:2px solid var(--f-line);border-radius:var(--f-r-field);background:transparent;color:var(--ink);font-size:var(--sm);font-weight:600}
 .chipb.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chipb[disabled]{opacity:.4}
+.note2{margin:0;font-size:var(--sm);color:var(--ink)}
 .stepper2{display:flex;align-items:center;gap:var(--s3)}
 .stepper2 button{width:48px;height:48px;border:2px solid var(--f-line);border-radius:var(--f-r-field);background:transparent;color:var(--ink);font-size:var(--lg);font-weight:600}
 .stepper2 button[disabled]{opacity:.4}

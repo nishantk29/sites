@@ -24,18 +24,18 @@ const T = { page: null, sheet: null, add: '', addErr: '', focusAdd: false, slide
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---- state: load, map older setups, save ----------------------------------------------------------------
-const defaults = () => { const p = PR.PRESETS.find(x => x.id === DEFAULT_PRESET_ID); return { v: 1, step: 0, names: [hostName()], presetId: p.id, settings: { ...p.settings }, seating: DEFAULT_SEATING, touched: false, adv: false }; };
+const defaults = () => { const p = PR.PRESETS.find(x => x.id === DEFAULT_PRESET_ID); return { v: 1, step: 0, names: [hostName()], presetId: p.id, settings: PR.norm(p.settings), seating: DEFAULT_SEATING, touched: false, adv: false }; };
 function load(legacy) {
   const d = defaults();
   let f = null;
   try { f = JSON.parse(localStorage.getItem(SETUP_KEY) || 'null'); } catch { /* fresh */ }
   if (!f || typeof f !== 'object') {
     // An older setup was { names, target, mode }: keep the mode and target (as a preset when one matches), not the seat names.
-    if (legacy && PR.settingsValid({ mode: legacy.mode, target: legacy.target })) { d.settings = { mode: legacy.mode, target: legacy.target }; d.presetId = PR.presetIdFor(d.settings); }
+    if (legacy && PR.settingsValid({ mode: legacy.mode, target: legacy.target })) { d.settings = PR.norm({ mode: legacy.mode, target: legacy.target }); d.presetId = PR.presetIdFor(d.settings); }
     return d;
   }
   const names = Array.isArray(f.names) ? f.names.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0, 20)) : [];
-  const settings = PR.settingsValid(f.settings) ? { mode: f.settings.mode, target: f.settings.target } : d.settings;
+  const settings = PR.settingsValid(f.settings) ? PR.norm(f.settings) : d.settings; // setups saved before laps and play read as two laps, full game
   return {
     v: 1, step: Number.isInteger(f.step) && f.step >= 0 && f.step <= 3 ? f.step : 0,
     names: names.length && names.length <= E.MAX_PLAYERS ? names : d.names,
@@ -99,7 +99,7 @@ function playersPanel(f) {
 const SUITS = { 'opening-hand': ['♠', 'k'], 'quick-hand': ['♣', 'k'], 'long-game': ['♦', 'r'], 'crowded-table': ['♠', 'k'] };
 const pc = (inner, red) => `<span class="pc${red ? ' r' : ''}" aria-hidden="true">${inner}</span>`;
 function mixOf(p) {
-  const label = `${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}, first to ${p.settings.target}`;
+  const label = PR.describe(p.settings);
   if (p.settings.mode === 'grid') return `<p class="mix" aria-label="${label}"><span class="gicon" aria-hidden="true"></span><span>${label}</span></p>`;
   const [suit, c] = SUITS[p.id] || ['♠', 'k'];
   const cards = [pc(`${p.settings.target}<i>${suit}</i>`, c === 'r')];
@@ -117,12 +117,12 @@ const presetCard = (p, n, { cur = false, tag = '', tap = false } = {}) => {
 };
 
 function roundPanel(f) {
-  const p = f.preset, custom = p.settings.mode !== F.settings.mode || p.settings.target !== F.settings.target;
+  const p = f.preset, a = PR.norm(p.settings), b = F.settings, custom = ['mode', 'target', 'laps', 'play'].some(k => a[k] !== b[k]);
   const bad = !PR.fits(p, f.total);
   const k = PR.oddCards(f.total);
   return `<h1 class="disp" tabindex="-1">Pick the round</h1>
     <ul class="presets one">${presetCard(p, f.total, { cur: true, tag: `<span class="sel">${icons.check()}${custom ? 'Edited' : 'Picked'}</span>` })}</ul>
-    <p class="line2">${F.settings.mode === 'grid' ? 'Grid' : 'Classic'}, first to ${F.settings.target}. ${k} Odd ${plural(k, 'Card', 'Cards')} at ${f.total} players${f.total === 1 ? '' : ''}.</p>
+    <p class="line2">${PR.describe(F.settings)}. ${k} Odd ${plural(k, 'Card', 'Cards')} at ${f.total} players${f.total === 1 ? '' : ''}.</p>
     ${bad ? `<p class="perr2" role="alert">${esc(PR.needs(p, f.total))} <button class="link inl" data-su="step" data-i="0">Back to players</button></p>` : ''}
     <button class="link" data-su="presets">Change preset</button>`;
 }
@@ -143,11 +143,17 @@ function startPanel(f) {
   const phonesN = f.remote.length;
   const cur = F.settings;
   const mode = (m, t) => `<button class="chipb${cur.mode === m ? ' on' : ''}" data-su="mode" data-id="${m}" role="radio" aria-checked="${cur.mode === m}">${t}</button>`;
+  const dealOnly = cur.play === 'deal';
+  const play = (v, t) => `<button class="chipb${cur.play === v ? ' on' : ''}" data-su="play" data-id="${v}" role="radio" aria-checked="${cur.play === v}">${t}</button>`;
+  const lap = (n, t) => `<button class="chipb${cur.laps === n ? ' on' : ''}" data-su="laps" data-id="${n}" role="radio" aria-checked="${cur.laps === n}" ${dealOnly ? 'disabled' : ''}>${t}</button>`;
   return `<h1 class="disp" tabindex="-1">Ready?</h1>
-    <ul class="sums">${row('Players', `${f.total}${phonesN || f.locals.length ? ` (${phonesN} on their phones, ${f.locals.length + 1} here)` : ''}`, 0)}${row('Round', `${esc(p.name)}<br><span class="tint">${cur.mode === 'grid' ? 'Grid' : 'Classic'}, first to ${cur.target}</span>`, 1)}${row('Seating', S.name, 2)}</ul>
+    <ul class="sums">${row('Players', `${f.total}${phonesN || f.locals.length ? ` (${phonesN} on their phones, ${f.locals.length + 1} here)` : ''}`, 0)}${row('Round', `${esc(p.name)}<br><span class="tint">${PR.describe(cur)}</span>`, 1)}${row('Seating', S.name, 2)}</ul>
     <details class="adv" ${F.adv ? 'open' : ''} data-su-adv><summary>Advanced</summary>
-      <div class="advin"><p class="grp">Mode</p><div class="chiprow" role="radiogroup" aria-label="Mode">${mode('classic', 'Classic')}${mode('grid', 'Grid')}</div>
-      <p class="grp">Play to</p><div class="stepper2"><button data-su="tminus" aria-label="Lower target" ${cur.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output aria-live="polite">${cur.target} points</output><button data-su="tplus" aria-label="Raise target" ${cur.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button></div>
+      <div class="advin"><p class="grp">How you play</p><div class="chiprow" role="radiogroup" aria-label="How you play">${play('full', 'Full game')}${play('deal', 'Deal only')}</div>
+      ${dealOnly ? '<p class="note2">The app deals the cards and the grid, then you play it out at the table. No clue turns, vote or score.</p>' : ''}
+      <p class="grp">Mode</p><div class="chiprow" role="radiogroup" aria-label="Mode">${mode('classic', 'Classic')}${mode('grid', 'Grid')}</div>
+      <p class="grp">Clue laps</p><div class="chiprow" role="radiogroup" aria-label="Clue laps">${lap(1, 'One lap')}${lap(2, 'Two laps')}</div>
+      ${dealOnly ? '' : `<p class="grp">Play to</p><div class="stepper2"><button data-su="tminus" aria-label="Lower target" ${cur.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output aria-live="polite">${cur.target} points</output><button data-su="tplus" aria-label="Raise target" ${cur.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button></div>`}
       <p class="grp">Save preset</p><form class="field" data-su-form="savepreset"><input data-su-in="saveName" value="${esc(T.saveName)}" maxlength="24" placeholder="Preset name" aria-label="Preset name" autocomplete="off"><button class="add" type="submit">Save</button></form>${T.saveErr ? `<p class="perr2" role="alert">${esc(T.saveErr)}</p>` : ''}</div></details>`;
 }
 
@@ -181,7 +187,7 @@ function presetsPage() {
   const built = PR.PRESETS.filter(p => p.id !== rec.id);
   const saved = PR.savedPresets();
   const savedCard = (p) => `<li class="pre${PR.fits(p, n) ? '' : ' off'}${p.id === sel ? ' cur' : ''}"><button class="pre-btn" data-su="preview" data-id="${esc(p.id)}"><h2 class="disp">${esc(p.name)}</h2><span class="sel star">${icons.star()}Saved${p.id === sel ? ' · Picked' : ''}</span><p class="vibe">${esc(p.vibe)}</p>
-    <p class="meta"><span>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</span><span>First to ${p.settings.target}</span></p></button><button class="more" data-su="more" data-id="${esc(p.id)}" aria-label="Rename or delete ${esc(p.name)}">${icons.more()}</button></li>`;
+    <p class="meta"><span>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</span><span>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}${PR.norm(p.settings).laps === 1 ? ', one lap' : ''}`}</span></p></button><button class="more" data-su="more" data-id="${esc(p.id)}" aria-label="Rename or delete ${esc(p.name)}">${icons.more()}</button></li>`;
   const cur = PR.findPreset(sel) || rec;
   return `<main class="su pg"><div class="top"><button class="back" data-su="presetsback">${icons.back()}Back</button><span class="sp"></span></div>
     <header class="mast"><h1 class="disp" tabindex="-1">Presets</h1><p class="sub">${n} ${plural(n, 'player', 'players')}. Tap one to see what it sets.</p></header>
@@ -205,7 +211,8 @@ export function sheetHTML() {
     return wrap(`<h2 class="disp">${esc(p.name)}</h2>${p.saved ? `<span class="sel star">${icons.star()}Saved</span>` : ''}
       <p class="vibe">${esc(p.vibe)}</p><p class="meta"><span>${p.min}–${p.max} players</span><span class="diff">${esc(p.difficulty)} ${pips(p.difficulty)}</span></p>
       <ul class="sets"><li><b>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</b><span>${p.settings.mode === 'grid' ? '16 words on a public grid. The Odd Card taps one.' : 'One secret word. The Odd Card sees only the category.'}</span></li>
-      <li><b>First to ${p.settings.target}</b><span>Points to win the game.</span></li>
+      <li><b>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}`}</b><span>${PR.norm(p.settings).play === 'deal' ? 'No clue turns, vote or score. You play it out at the table.' : 'Points to win the game.'}</span></li>
+      ${PR.norm(p.settings).play === 'deal' ? '' : `<li><b>${PR.norm(p.settings).laps === 1 ? 'One lap' : 'Two laps'} of clues</b><span>${PR.norm(p.settings).laps === 1 ? 'Each player gives one clue, then the vote.' : 'Each player gives two clues, then the vote.'}</span></li>`}
       <li><b>${fit ? `${k} Odd ${plural(k, 'Card', 'Cards')}` : `${n} players`}</b><span>${fit ? `The game sets this for ${n} players, not the preset.` : esc(PR.needs(p, n))}</span></li></ul>
       ${fit ? `<button class="btn pri" data-su="usepreset" data-id="${esc(p.id)}">Use this</button><button class="link" data-su="customize" data-id="${esc(p.id)}">Customize from here</button>`
         : `<button class="btn pri" data-su="addplayers">Add players</button><button class="link" data-su="closesheet">Pick another</button>`}`);
@@ -245,6 +252,8 @@ const acts = {
   rmremote(el) { P.kickPlayer(el.dataset.id); },
   seat(el) { F.seating = el.dataset.id; F.touched = true; commit(); },
   mode(el) { F.settings.mode = el.dataset.id; commit(); },
+  play(el) { F.settings.play = el.dataset.id; commit(); },
+  laps(el) { F.settings.laps = +el.dataset.id; commit(); },
   tminus() { F.settings.target = Math.max(E.MIN_TARGET, F.settings.target - 1); commit(); },
   tplus() { F.settings.target = Math.min(E.MAX_TARGET, F.settings.target + 1); commit(); },
   presets() { T.page = 'presets'; commit(); },
@@ -261,14 +270,14 @@ const acts = {
   delyes(el) { PR.deletePreset(el.dataset.id); if (F.presetId === el.dataset.id) pick(DEFAULT_PRESET_ID); T.sheet = null; T.confirmDel = false; commit(); },
   start() { startNow(); },
 };
-function pick(id) { const p = PR.findPreset(id); if (!p) return; F.presetId = p.id; F.settings = { ...p.settings }; }
+function pick(id) { const p = PR.findPreset(id); if (!p) return; F.presetId = p.id; F.settings = PR.norm(p.settings); }
 function flashWhy() { document.getElementById('su-why')?.animate?.([{ opacity: 0.4 }, { opacity: 1 }], { duration: 160 }); }
 
 function startNow() {
   const f = facts();
   const pr = problem(f);
   if (pr) { T.nudge++; flashWhy(); return; }
-  const settings = { mode: F.settings.mode, target: F.settings.target };
+  const settings = PR.norm(F.settings);
   if (f.seating === 'one') {
     const names = [...F.names, ...f.remote.map(p => p.name)];
     endRoom();

@@ -9,6 +9,14 @@ export const DEFAULT_TARGET = 6;
 export const MAX_UNDO = 120;
 
 export const MODES = ['classic', 'grid'];
+// Clue laps: how many times the clue round goes round the table. Games saved before this setting had two.
+export const LAPS = [1, 2];
+export const DEFAULT_LAPS = 2;
+// 'full' is the whole game. 'deal' only deals (word, Odd Card, grid) and hands over to the table: no clues, vote or score.
+export const PLAYS = ['full', 'deal'];
+export const lapsOf = st => st.laps ?? DEFAULT_LAPS;
+export const playOf = st => st.play ?? 'full';
+export const clueTurns = st => lapsOf(st) * st.names.length;
 export { GRID_SIZE };
 
 export const spyCount = n => (n >= 8 ? 2 : 1);
@@ -52,6 +60,7 @@ export function cueFor(state) {
       const seat = clueSeat(r, state.names.length, r.turn);
       return [say(`${nm(seat)}, your clue.`)];
     }
+    case 'table': return [say(r.tableRevealed ? 'Those were the cards. Ready for the next round?' : 'Play it out at the table.')];
     case 'vote': return [say('Count to three, then everyone points at who they think is the Odd Card.')];
     case 'reveal':
       if (r.accused === null) return [say('Tie. No one is accused. Every Odd Card escapes.')];
@@ -115,7 +124,11 @@ export function validateSettings(s) {
   if (!Number.isInteger(target) || target < MIN_TARGET || target > MAX_TARGET) throw new Error(`Target must be ${MIN_TARGET}-${MAX_TARGET}`);
   const mode = s.mode ?? 'classic';
   if (!MODES.includes(mode)) throw new Error('Mode must be classic or grid');
-  return { names: names.map((x, i) => x || `Seat ${i + 1}`), target, mode };
+  const laps = s.laps ?? DEFAULT_LAPS;
+  if (!LAPS.includes(laps)) throw new Error('Clue laps must be 1 or 2');
+  const play = s.play ?? 'full';
+  if (!PLAYS.includes(play)) throw new Error('Play must be full or deal');
+  return { names: names.map((x, i) => x || `Seat ${i + 1}`), target, mode, laps, play };
 }
 
 function startRound(st) {
@@ -134,15 +147,15 @@ function startRound(st) {
   st.round = {
     no: st.roundNo, word: w.word, category: w.category, mode: st.mode, grid, spyCount: spies.length, spies, pass: 0,
     start: Math.floor(rnd() * n), dir: rnd() < 0.5 ? 1 : -1, turn: 0,
-    accused: undefined, guess: null, guessRight: undefined, outcome: null, delta: null,
+    tableRevealed: false, accused: undefined, guess: null, guessRight: undefined, outcome: null, delta: null,
   };
   return st;
 }
 
 export function createGame(settings) {
-  const { names, target, mode } = validateSettings(settings);
+  const { names, target, mode, laps, play } = validateSettings(settings);
   const st = {
-    names, target, mode, scores: names.map(() => 0), roundNo: 0, history: [], used: [], tiebreak: null,
+    names, target, mode, laps, play, scores: names.map(() => 0), roundNo: 0, history: [], used: [], tiebreak: null,
     win: { status: 'none', leaders: [] }, phase: 'deal', round: null, undo: [],
     rng: (settings.seed ?? (Date.now() ^ (Math.random() * 2 ** 32))) >>> 0,
   };
@@ -173,12 +186,16 @@ function reduce(st, a) {
         case 'deal': st.phase = 'pass'; r.pass = 0; return st;
         case 'pass':
           if (r.pass < n - 1) { r.pass += 1; return st; }
+          if (playOf(st) === 'deal') { st.phase = 'table'; return st; } // the grid, if any, shows on the table screen
           st.phase = r.mode === 'grid' ? 'grid' : 'clues';
           r.turn = 0;
           return st;
+        case 'table': // first tap shows the cards, the next one deals the next round; nothing is scored or tracked
+          if (!r.tableRevealed) { r.tableRevealed = true; return st; }
+          return startRound(st);
         case 'grid': st.phase = 'clues'; r.turn = 0; return st;
         case 'clues':
-          if (r.turn === 2 * n - 1) { st.phase = 'vote'; return st; }
+          if (r.turn === clueTurns(st) - 1) { st.phase = 'vote'; return st; }
           r.turn += 1;
           return st;
         case 'reveal':

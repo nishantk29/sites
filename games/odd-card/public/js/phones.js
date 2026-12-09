@@ -178,9 +178,14 @@ function lobbyBody(v) {
   const need = MIN_PLAYERS - n;
   const rows = v.players.map(p => `<div class="prow"><span class="dot${p.online ? ' on' : ''}" title="${p.online ? 'Online' : 'Offline'}"></span><span class="nt">${esc(p.name)}</span>${p.host ? '<span class="tag black">Host</span>' : ''}${p.id === v.me.id ? '<span class="tag red">You</span>' : ''}${host && !p.host ? `<button class="x" data-pa="kick" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${icons.close()}</button>` : ''}</div>`).join('');
   const seg = (m, t, d) => `<button class="segb${v.settings.mode === m ? ' on' : ''}" data-pa="mode" data-mode="${m}" role="radio" aria-checked="${v.settings.mode === m}" ${host ? '' : 'disabled'}><b>${t}</b><small>${d}</small></button>`;
-  const setup = host ? `<h2 class="mid">Mode</h2><div class="seg" role="radiogroup" aria-label="Mode">${seg('classic', 'Classic', 'The Odd Card sees only the category, and everyone else sees the word.')}${seg('grid', 'Grid', 'Everyone sees the same 16 words, and the secret word is one of them.')}</div>
-    <h2 class="mid">Play to</h2><div class="stepper"><button data-pa="tminus" aria-label="Lower target" ${v.settings.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output>${v.settings.target}</output><button data-pa="tplus" aria-label="Raise target" ${v.settings.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button><span class="pill">points</span></div>`
-    : `<p class="note">${v.settings.mode === 'grid' ? 'Grid' : 'Classic'} mode, first to ${v.settings.target} points. Waiting for the Host to start.</p>`;
+  const st = v.settings, deal = st.play === 'deal';
+  const segP = (m, t, d) => `<button class="segb${st.play === m ? ' on' : ''}" data-pa="play" data-play="${m}" role="radio" aria-checked="${st.play === m}" ${host ? '' : 'disabled'}><b>${t}</b><small>${d}</small></button>`;
+  const segL = (m, t) => `<button class="segb${st.laps === m ? ' on' : ''}" data-pa="laps" data-laps="${m}" role="radio" aria-checked="${st.laps === m}" ${host && !deal ? '' : 'disabled'}><b>${t}</b></button>`;
+  const setup = host ? `<h2 class="mid">How you play</h2><div class="seg" role="radiogroup" aria-label="How you play">${segP('full', 'Full game', 'Clues, vote and score.')}${segP('deal', 'Deal only', 'The app deals. You play it out at the table.')}</div>
+    <h2 class="mid">Mode</h2><div class="seg" role="radiogroup" aria-label="Mode">${seg('classic', 'Classic', 'The Odd Card sees only the category, and everyone else sees the word.')}${seg('grid', 'Grid', 'Everyone sees the same 16 words, and the secret word is one of them.')}</div>
+    <h2 class="mid">Clue laps</h2><div class="seg" role="radiogroup" aria-label="Clue laps">${segL(1, 'One lap')}${segL(2, 'Two laps')}</div>
+    ${deal ? '' : `<h2 class="mid">Play to</h2><div class="stepper"><button data-pa="tminus" aria-label="Lower target" ${v.settings.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output>${v.settings.target}</output><button data-pa="tplus" aria-label="Raise target" ${v.settings.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button><span class="pill">points</span></div>`}`
+    : `<p class="note">${v.settings.mode === 'grid' ? 'Grid' : 'Classic'} mode, ${deal ? 'deal only' : `first to ${v.settings.target} points, ${v.settings.laps === 1 ? 'one lap' : 'two laps'} of clues`}. Waiting for the Host to start.</p>`;
   return `${stage('felt', `<span class="eyebrow">Room code</span><div class="roomcode">${esc(v.code)}</div>
     <button type="button" class="qr-tap" data-pa="qrfull" aria-label="Show the join QR code full screen">${qrSvg(link, `QR code to join room ${v.code}`)}</button>
     <div class="row2 qrbtns"><button class="mbtn" data-pa="qrfull">Full screen</button><button class="mbtn" data-pa="copy">Copy link</button></div>
@@ -197,10 +202,18 @@ function passBody(v) {
 
 function cluesBody(v) {
   const g = v.game, mine = g.speaker === v.me.id;
-  return cardSlot(v) + stage('teal', `<span class="eyebrow">Clues, lap ${g.lap} of 2</span><div class="big">${mine ? 'You’re up' : nm(v, g.speaker)}</div>
+  return cardSlot(v) + stage('teal', `<span class="eyebrow">${g.laps === 1 ? 'Clues' : `Clues, lap ${g.lap} of ${g.laps}`}</span><div class="big">${mine ? 'You’re up' : nm(v, g.speaker)}</div>
     <div class="lines"><p class="line"><b>${mine ? 'Say one word that hints at the secret word.' : `${nm(v, g.speaker)}, your clue.`}</b></p></div>
     <p class="note">Turn ${g.turn + 1} of ${g.turns}. Started with ${nm(v, g.start)}, going ${g.dir}${g.next ? `. Next up is ${nm(v, g.next)}` : '. The last clue, then the vote'}.</p>`)
     + gridBox(g, false);
+}
+
+function tableBody(v) {
+  const g = v.game;
+  if (!g.tableRevealed) return cardSlot(v) + stage('felt', `<span class="eyebrow">Round ${g.round}, deal only</span><h1 class="mid">Play it out at the table</h1><div class="lines"><p class="line"><b>Play it out at the table.</b></p></div>
+    <p class="note">The cards are dealt. Give clues, vote and score the way you like. The app keeps no score.</p>${g.grid ? `<p class="note">Everyone sees the grid. Word Holders know which word it is. The Odd Card doesn’t.</p>${gridOf(g)}` : ''}`);
+  const r = g.revealed;
+  return stage('teal', `<span class="eyebrow">Round ${g.round}, deal only</span><h1 class="mid">The cards</h1><p class="note">The Odd ${plural(r.odd.length, 'Card was', 'Cards were')} <b>${r.odd.map(id => nm(v, id)).join(' and ')}</b>. The word was <b>${esc(r.word)}</b> (${esc(g.category)}).</p>`);
 }
 
 function voteBody(v) {
@@ -261,9 +274,10 @@ function dockFor(v) {
     case 'pass': {
       const ready = g.ready.includes(id);
       if (host && v.localPass) return next('Hide and pass on', 'localReady', { dis: !P.revealedLocal });
-      if (host) return next('Start clues', 'begin', { dis: !P.revealed && !ready });
+      if (host) return next(g.play === 'deal' ? 'Go to the table' : 'Start clues', 'begin', { dis: !P.revealed && !ready });
       return next(ready ? 'Waiting for others' : 'I’m ready', 'ready', { dis: ready || !P.revealed });
     }
+    case 'table': return host ? next(g.tableRevealed ? `Next: Round ${g.round + 1}` : 'Reveal the cards', 'next') : '';
     case 'clues': return g.speaker === id || host ? next(g.turn === g.turns - 1 ? 'Go to vote' : g.speaker === id ? 'I’m done' : 'Next', 'clueDone') : '';
     case 'vote': return host ? next('Close vote', 'closeVote', { cls: 'teal', dis: g.voted.length === 0 }) : '';
     case 'reveal': return host ? next(g.accusedOdd ? 'Next: Odd Card guess' : 'Next', 'next') : '';
@@ -278,9 +292,9 @@ export function html() {
   if (P.step === 'entry') return entryHTML();
   if (!P.view) return P.step === 'room' ? `<main class="wrap"><div class="screen">${stage('spy', `<span class="eyebrow">Room ${esc(P.code)}</span><h1 class="mid">${P.conn ? 'Joining…' : 'Connecting…'}</h1>${err()}`)}</div><div class="dock"><button class="mbtn" data-pa="leave" style="justify-content:center">Leave game</button></div></main>` : joinHTML();
   const v = P.view, g = v.game;
-  const body = { lobby: lobbyBody, pass: passBody, clues: cluesBody, vote: voteBody, reveal: revealBody, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody, ended: endedBody }[v.phase]?.(v) || '';
+  const body = { lobby: lobbyBody, pass: passBody, clues: cluesBody, table: tableBody, vote: voteBody, reveal: revealBody, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody, ended: endedBody }[v.phase]?.(v) || '';
   const dock = morePillHtml({ label: 'Menu', act: 'pmenu' }) + (v.phase === 'ended' ? `<button class="next" data-pa="leave">The Odd Card home</button>` : dockFor(v)); // the menu pill rides above Next
-  const bar = `<div class="bar">${g ? `<span class="pill gold">Round ${g.round}</span><span class="pill">First to ${g.target}</span>` : `<span class="pill gold">Room ${esc(v.code)}</span>`}${P.conn ? '' : '<span class="pill">Reconnecting…</span>'}</div>`;
+  const bar = `<div class="bar">${g ? `<span class="pill gold">Round ${g.round}</span>${g.play === 'deal' ? '<span class="pill">Deal only</span>' : `<span class="pill">First to ${g.target}</span>`}` : `<span class="pill gold">Room ${esc(v.code)}</span>`}${P.conn ? '' : '<span class="pill">Reconnecting…</span>'}</div>`;
   return `<main class="wrap" data-phase="${v.phase}">${bar}<div class="screen">${P.err && v.phase !== 'lobby' ? err() : ''}${body}${v.phase === 'lobby' ? err() : ''}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
 }
 
@@ -339,6 +353,8 @@ const A = {
   join: joinRoom,
   kick: el => send({ type: 'kick', id: el.dataset.id }),
   mode: el => send({ type: 'settings', mode: el.dataset.mode }),
+  play: el => send({ type: 'settings', play: el.dataset.play }),
+  laps: el => send({ type: 'settings', laps: +el.dataset.laps }),
   tminus: () => send({ type: 'settings', target: P.view.settings.target - 1 }),
   tplus: () => send({ type: 'settings', target: P.view.settings.target + 1 }),
   start: () => send({ type: 'start' }),
@@ -425,17 +441,17 @@ export function syncLocals(want) {
 }
 export const kickPlayer = id => send({ type: 'kick', id });
 export const applySettings = st => {
-  const v = P?.view, key = `${st.mode}:${st.target}`;
-  if (!v || v.phase !== 'lobby' || ws?.readyState !== 1 || (v.settings.mode === st.mode && v.settings.target === st.target)) return;
+  const v = P?.view, key = `${st.mode}:${st.target}:${st.laps}:${st.play}`;
+  if (!v || v.phase !== 'lobby' || ws?.readyState !== 1 || ['mode', 'target', 'laps', 'play'].every(k => v.settings[k] === st[k])) return;
   if (P.settingsSent?.key === key && Date.now() - P.settingsSent.at < 2000) return;
   P.settingsSent = { key, at: Date.now() };
-  send({ type: 'settings', mode: st.mode, target: st.target });
+  send({ type: 'settings', mode: st.mode, target: st.target, laps: st.laps, play: st.play });
 };
 // Hand the room to the play screens. The next view (phase 'pass') takes over the page.
 export function startRoom(st) {
   if (!P || P.starting) return;
   if (ws?.readyState !== 1) return send({ type: 'start' }); // not connected: send() says so, and Start round stays tappable
-  if (st) send({ type: 'settings', mode: st.mode, target: st.target });
+  if (st) send({ type: 'settings', mode: st.mode, target: st.target, laps: st.laps, play: st.play });
   // Setup stays on screen until the room says the game is running (onView hands over), so the empty lobby never flashes between them.
   send({ type: 'start' }); P.starting = true;
   try { history.replaceState(null, '', `?room=${P.code}`); } catch { /* sandboxed */ }

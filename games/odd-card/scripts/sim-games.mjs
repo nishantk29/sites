@@ -4,12 +4,12 @@ import * as E from '../public/js/engine.js';
 
 export function simulate(perCase = 20) {
   const stats = { games: 0, rounds: 0, steps: 0, ties: 0 };
-  for (let n = E.MIN_PLAYERS; n <= E.MAX_PLAYERS; n++) for (const mode of E.MODES) for (let k = 0; k < perCase; k++) {
-    let seed = (n * 7919 + k * 104729 + (mode === 'grid' ? 13 : 0)) >>> 0;
+  for (let n = E.MIN_PLAYERS; n <= E.MAX_PLAYERS; n++) for (const mode of E.MODES) for (const laps of E.LAPS) for (let k = 0; k < perCase; k++) {
+    let seed = (n * 7919 + k * 104729 + (mode === 'grid' ? 13 : 0) + (laps === 1 ? 977 : 0)) >>> 0;
     const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
     const target = E.MIN_TARGET + Math.floor(rnd() * (E.MAX_TARGET - E.MIN_TARGET + 1));
-    let s = E.createGame({ names: Array.from({ length: n }, (_, i) => `P${i}`), mode, target, seed: Math.floor(rnd() * 2 ** 32) });
-    let guard = 0;
+    let s = E.createGame({ names: Array.from({ length: n }, (_, i) => `P${i}`), mode, target, laps, seed: Math.floor(rnd() * 2 ** 32) });
+    let guard = 0, clues = 0; // clues: turns taken in this round's clue phase, checked against the laps setting
     while (s.phase !== 'over') {
       if (++guard > 20000) throw new Error(`no end: n=${n} ${mode} target ${target}`);
       const r = s.round, before = s.scores.reduce((a, b) => a + b, 0);
@@ -21,6 +21,7 @@ export function simulate(perCase = 20) {
       if (s.phase === 'deal' || next.phase === 'pass') if (next.round && next.round.spies.length !== E.spyCount(n)) throw new Error('wrong Odd Card count');
       if (next.phase === 'flip') { const d = next.round.delta.reduce((x, y) => x + y, 0); if (d <= 0) throw new Error('a round must score'); stats.rounds++; if (next.round.outcome === 'escape') stats.ties++; }
       if (next.scores.reduce((x, y) => x + y, 0) < before) throw new Error('scores went down');
+      if (s.phase === 'clues') { clues++; if (next.phase === 'vote') { if (clues !== laps * n) throw new Error(`${clues} clues, expected ${laps * n} (n=${n}, ${laps} lap)`); clues = 0; } }
       s = next; stats.steps++;
     }
     const top = Math.max(...s.scores);

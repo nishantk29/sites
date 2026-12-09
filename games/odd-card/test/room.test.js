@@ -368,3 +368,113 @@ test('local seats: no phone ever receives the local seats\' cards (views carry n
     if (id === odd) assert.ok(!secretText(v).includes(rd(t).word));
   }
 });
+
+// ---- clue laps and deal-only play ------------------------------------------------
+function startedWith(n, settings, seed = 1) {
+  const t = lobby(n, seed);
+  must(act(t.room, t.host, { type: 'settings', ...settings }));
+  must(act(t.room, t.host, { type: 'start' }, t.rng));
+  return t;
+}
+const phaseOf = (t, id) => viewForPlayer(t.room, id).phase;
+
+test('room: host-only laps and play settings are validated, in the lobby only', () => {
+  const t = lobby(4);
+  assert.deepEqual([t.room.settings.laps, t.room.settings.play], [2, 'full']);
+  assert.match(act(t.room, t.ids[1], { type: 'settings', laps: 1 }).error, /Host/);
+  assert.match(act(t.room, t.host, { type: 'settings', laps: 3 }).error, /one or two/i);
+  assert.match(act(t.room, t.host, { type: 'settings', play: 'x' }).error, /Deal only/);
+  must(act(t.room, t.host, { type: 'settings', laps: 1, play: 'deal' }));
+  assert.deepEqual(viewForPlayer(t.room, t.ids[2]).settings, { mode: 'classic', target: 6, laps: 1, play: 'deal' });
+  must(act(t.room, t.host, { type: 'start' }, t.rng));
+  assert.match(act(t.room, t.host, { type: 'settings', laps: 2 }).error, /lobby/);
+});
+
+test('room: one lap shows n turns, then the vote; two laps show 2n turns', () => {
+  for (const [laps, mult] of [[1, 1], [2, 2]]) {
+    const t = startedWith(5, { laps });
+    t.ids.forEach(id => must(act(t.room, id, { type: 'ready' })));
+    must(act(t.room, t.host, { type: 'begin' }));
+    const v = viewForPlayer(t.room, t.ids[1]);
+    assert.equal(v.game.turns, 5 * mult); assert.equal(v.game.laps, laps); assert.equal(v.game.lap, 1);
+    for (let i = 0; i < 5 * mult; i++) { assert.equal(t.room.phase, 'clues', `turn ${i}`); must(act(t.room, t.host, { type: 'clueDone' })); }
+    assert.equal(t.room.phase, 'vote');
+  }
+});
+
+test('room: a room saved before laps and play existed reads as two laps, full game', () => {
+  const t = lobby(4);
+  delete t.room.settings.laps; delete t.room.settings.play;
+  assert.deepEqual(viewForPlayer(t.room, t.host).settings, { mode: 'classic', target: 6, laps: 2, play: 'full' });
+  must(act(t.room, t.host, { type: 'start' }, t.rng));
+  t.ids.forEach(id => must(act(t.room, id, { type: 'ready' })));
+  must(act(t.room, t.host, { type: 'begin' }));
+  const v = viewForPlayer(t.room, t.host);
+  assert.equal(v.game.laps, 2); assert.equal(v.game.turns, 8); assert.equal(v.game.target, 6);
+});
+
+test('room: deal only goes pass -> table, never to clues, vote or score, and keeps rotating rounds', () => {
+  for (const mode of ['classic', 'grid']) {
+    const t = startedWith(5, { play: 'deal', mode });
+    const words = new Set();
+    for (let round = 1; round <= 6; round++) {
+      assert.equal(t.room.phase, 'pass');
+      words.add(rd(t).word);
+      t.ids.forEach(id => must(act(t.room, id, { type: 'ready' })));
+      must(act(t.room, t.host, { type: 'begin' }));
+      assert.equal(t.room.phase, 'table');
+      assert.match(act(t.room, t.host, { type: 'clueDone' }).error, /clue round/);
+      assert.match(act(t.room, t.ids[1], { type: 'vote', id: t.host }).error, /vote/);
+      assert.match(act(t.room, t.ids[1], { type: 'next' }).error, /Host/);
+      must(act(t.room, t.host, { type: 'next' })); // reveal
+      assert.equal(t.room.phase, 'table');
+      must(act(t.room, t.host, { type: 'next' })); // next round
+    }
+    assert.equal(words.size, 6);
+    assert.deepEqual(g(t).scores, [0, 0, 0, 0, 0]);
+    assert.equal(g(t).history.length, 0);
+  }
+});
+
+test('room: deal-only secrecy — each phone sees only its own card until the Host reveals, then everyone sees both', () => {
+  const t = startedWith(5, { play: 'deal', mode: 'grid' });
+  t.ids.forEach(id => must(act(t.room, id, { type: 'ready' })));
+  must(act(t.room, t.host, { type: 'begin' }));
+  const odd = oddIds(t), word = rd(t).word;
+  for (const id of t.ids) {
+    const v = viewForPlayer(t.room, id), raw = JSON.stringify(v);
+    assert.equal(v.phase, 'table'); assert.equal(v.game.target, null); assert.equal(v.game.play, 'deal');
+    assert.equal(v.game.tableRevealed, false); assert.equal(v.game.revealed, undefined);
+    assert.equal(v.game.grid.length, 16);
+    if (odd.includes(id)) { assert.equal(v.secret.odd, true); assert.equal(v.secret.word, undefined); assert.ok(!raw.includes(`"word":"${word}"`)); }
+    else { assert.equal(v.secret.word, word); assert.equal(v.secret.odd, false); }
+    assert.ok(!raw.includes('"spies"') && !raw.includes('"odd":['), 'no Odd Card list before the reveal');
+    for (const other of t.ids.filter(x => x !== id)) assert.ok(!raw.includes(`"seat":${t.room.order.indexOf(other)},"role"`));
+  }
+  must(act(t.room, t.host, { type: 'next' }));
+  for (const id of t.ids) {
+    const v = viewForPlayer(t.room, id);
+    assert.equal(v.game.tableRevealed, true);
+    assert.equal(v.game.revealed.word, word);
+    assert.deepEqual([...v.game.revealed.odd].sort(), [...odd].sort());
+    assert.equal(v.secret, null);
+  }
+  assert.equal(phaseOf(t, t.ids[2]), 'table');
+});
+
+test('room: a deal-only room with local seats still passes the phone for each card and the Host alone reveals', () => {
+  const t = lobby(4);
+  must(act(t.room, t.host, { type: 'addLocal', name: 'Pat' }));
+  must(act(t.room, t.host, { type: 'settings', play: 'deal' }));
+  must(act(t.room, t.host, { type: 'start' }, t.rng));
+  const hv = viewForPlayer(t.room, t.host);
+  assert.ok(hv.localPass, 'the Host holds the local seat’s card while passing');
+  const other = viewForPlayer(t.room, t.ids[1]);
+  assert.equal(other.localPass, null);
+  const local = t.room.players.find(p => p.local);
+  must(act(t.room, t.host, { type: 'ready', for: local.id }));
+  t.ids.forEach(id => must(act(t.room, id, { type: 'ready' })));
+  must(act(t.room, t.host, { type: 'begin' }));
+  assert.equal(t.room.phase, 'table');
+  assert.equal(viewForPlayer(t.room, t.host).localPass, null);
+});
