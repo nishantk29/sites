@@ -36,17 +36,18 @@ jobs:
         run: |
           base="${{ github.event.pull_request.base.sha }}"
           changed=$(git diff --name-only "$base"...HEAD)
+          touched=$(echo "$changed" | awk -F/ '($1=="games"||$1=="sites")&&NF>2{print $1"/"$2}' | sort -u)
+          touched=$(for a in $touched; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
           if echo "$changed" | grep -qE '^(scripts/(check-basics|smoke-browser|ci-strict)|\.github/workflows/)'; then
-            apps=$(ls -d games/*/ sites/*/ | sed 's#/$##')
+            apps=$(ls -d games/*/ sites/*/ | sed 's#/$##'); apps=$(for a in $apps; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
           else
-            apps=$(echo "$changed" | awk -F/ '($1=="games"||$1=="sites")&&NF>2{print $1"/"$2}' | sort -u)
+            apps="$touched"
           fi
-          apps=$(for a in $apps; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
-          echo "Apps: $apps"
-          { echo "list<<EOF"; echo "$apps"; echo "EOF"; } >> "$GITHUB_OUTPUT"
-      - name: Tests for each app
+          echo "Unit tests for: $touched"; echo "Basics and browser checks for: $apps"
+          { echo "list<<EOF"; echo "$apps"; echo "EOF"; echo "touched<<EOF"; echo "$touched"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+      - name: Tests for each changed app
         env:
-          APPS: ${{ steps.apps.outputs.list }}
+          APPS: ${{ steps.apps.outputs.touched }}
         run: |
           set -e
           for app in $APPS; do
