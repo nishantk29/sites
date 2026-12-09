@@ -136,22 +136,22 @@ test('Rules and FAQ sheet is reachable from the header and footer, with grouped 
 });
 
 test('FAQ numbers come from the engine and match the spec', () => {
-  const faq = FAQ_GROUPS.find((g) => g.title === 'Difficulty').items;
+  const faq = FAQ_GROUPS.find((g) => g.title === 'Ranks').items;
   assert.equal(faq.length, 4);
-  const want = ['Easy (Rookie): 4 slots, 6 symbols, no repeats, 10 guesses.', 'Medium (Detective): 4 slots, 6 symbols, repeats allowed, 10 guesses.', 'Hard (Inspector): 4 slots, 8 symbols, repeats allowed, 10 guesses.', 'Expert (Mastermind): 5 slots, 8 symbols, repeats allowed, 12 guesses.'];
+  const want = ['Rookie (easy): 4 slots, 6 kinds of peg, no repeats, 10 guesses.', 'Detective (medium): 4 slots, 6 kinds of peg, repeats allowed, 10 guesses.', 'Inspector (hard): 4 slots, 8 kinds of peg, repeats allowed, 10 guesses.', 'Mastermind (expert): 5 slots, 8 kinds of peg, repeats allowed, 12 guesses.'];
   assert.deepEqual(faq, want);
   assert.ok(FAQ_GROUPS.find((g) => g.title === 'Hints').items[0].includes(`${MAX_HINTS} hints`));
-  assert.ok(FAQ_GROUPS.find((g) => g.title === 'Fresh cases').items.some((i) => /4 hours/.test(i)));
+  assert.ok(FAQ_GROUPS.find((g) => g.title === 'New cases').items.some((i) => /4 hours/.test(i)));
   assert.equal(DIFFICULTY_ORDER.length, Object.keys(DIFFICULTIES).length);
 });
 
 test('the 404 page is in the hub look and offers both ways out', () => {
-  assert.match(notFound, /This page slipped into the shadows/);
-  assert.match(notFound, /<a class="f-btn f-btn--primary" href="https:\/\/gamenight\.hatethespurs\.com\/">Go to Game Night home<\/a>/);
-  assert.match(notFound, /<a class="f-btn f-btn--secondary" href="\/">Back to Code Breaker home<\/a>/);
+  assert.match(notFound, /Page not found/);
+  assert.match(notFound, /<a class="f-btn f-btn--primary" href="https:\/\/gamenight\.hatethespurs\.com\/">Go to Game Night<\/a>/);
+  assert.match(notFound, /<a class="f-btn f-btn--secondary" href="\/">Back to Code Breaker<\/a>/);
   assert.equal((notFound.match(/f-btn--primary/g) || []).length, 1);
   assert.match(notFound, /noindex/);
-  assert.match(notFound, /<h1[^>]*>This page slipped into the shadows<\/h1>/);
+  assert.match(notFound, /<h1[^>]*>Page not found<\/h1>/);
 });
 
 test('the case file is on screen during play and in the final reveal', () => {

@@ -97,12 +97,12 @@ function renderHome() {
     <div class="hero"><div class="hero-top">${dial()}
       <div class="hero-pegs" aria-hidden="true">${heroPegs}</div></div>
       <h1 id="home-title" class="hero-title">Code Breaker</h1>
-      <p class="lede">Crack the vault code from the clues. Pick a rank, start a case. Every case is a fresh code.</p></div>
-    <fieldset class="levels"><legend>Choose your rank</legend>${DIFFICULTY_ORDER.map(levelCard).join('')}</fieldset>
+      <p class="lede">Work out the secret code of coloured pegs. Each guess gives you clues about how close you are.</p></div>
+    <fieldset class="levels"><legend>Pick a rank</legend>${DIFFICULTY_ORDER.map(levelCard).join('')}</fieldset>
     <div class="home-actions">
       ${saved ? `<button class="f-btn f-btn--primary cb-wide" type="button" data-act="resume">Resume case</button>
-        <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="start">Start a new case</button>
-        <p class="note">Case in progress: ${sc.name}, guess ${saved.guesses.length + 1} of ${sc.guesses}.</p>`
+        <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="start">Start new case</button>
+        <p class="note">You have a ${sc.name} case going, on guess ${saved.guesses.length + 1} of ${sc.guesses}.</p>`
     : '<button class="f-btn f-btn--primary cb-wide" type="button" data-act="start">Start new case</button>'}
     </div></section>`;
 }
@@ -136,17 +136,17 @@ function trayHtml() {
   const palette = symbolsFor(g.difficulty).map((s) => {
     const blocked = !c.duplicates && used.has(s.id);
     return `<button type="button" class="peg-btn${out.has(s.id) ? ' is-out' : ''}" data-act="peg" data-sym="${s.id}"${blocked ? ' aria-disabled="true"' : ''}
-      aria-label="${s.name}, letter ${s.letter}, ${s.shape}${out.has(s.id) ? ', ruled out' : ''}${blocked ? ', already in this row' : ''}" title="${s.name} (${s.letter}), key ${s.id + 1}">${pegSvg(s.id, { size: 44 })}<span class="peg-key" aria-hidden="true">${s.id + 1}</span></button>`;
+      aria-label="${s.name}, letter ${s.letter}, ${s.shape}${out.has(s.id) ? ', ruled out' : ''}${blocked ? ', already in this row' : ''}" title="${s.name} (${s.letter}), press ${s.id + 1}">${pegSvg(s.id, { size: 44 })}<span class="peg-key" aria-hidden="true">${s.id + 1}</span></button>`;
   }).join('');
   const empty = state.draft.filter((s) => s === null).length;
-  const msg = empty ? `Fill ${plural(empty, 'more slot')}.` : 'Ready. Submit your guess.';
+  const msg = empty ? `Fill ${plural(empty, 'more slot')}.` : 'Your row is full. Tap <strong>Check guess</strong>.';
   const left = hintsLeft(g);
-  return `<div class="palette" data-n="${c.symbols}" role="group" aria-label="Choose a peg">${palette}</div>
+  return `<div class="palette" data-n="${c.symbols}" role="group" aria-label="Pegs">${palette}</div>
     <p class="tray-msg" id="tray-msg" aria-live="polite">${msg}</p>
-    <button class="f-btn f-btn--primary cb-wide" type="button" data-act="submit"${draftFull() ? '' : ' disabled'}>Submit guess</button>
-    <div class="tray-row"><button class="f-btn f-btn--secondary" type="button" data-act="undo">Undo</button>
-      <button class="f-btn f-btn--secondary" type="button" data-act="clear">Clear</button>
-      <button class="f-btn f-btn--secondary" type="button" data-act="hint"${left ? '' : ' disabled'} aria-label="Hint, ${plural(left, 'hint')} left">Hint (${left})</button></div>`;
+    <button class="f-btn f-btn--primary cb-wide" type="button" data-act="submit"${draftFull() ? '' : ' disabled'}>Check guess</button>
+    <div class="tray-row"><button class="f-btn f-btn--secondary" type="button" data-act="undo">Remove last</button>
+      <button class="f-btn f-btn--secondary" type="button" data-act="clear">Clear row</button>
+      <button class="f-btn f-btn--secondary" type="button" data-act="hint"${left ? '' : ' disabled'} >Hint (${left} left)</button></div>`;
 }
 
 const miniPegs = (arr) => `<span class="mini-pegs">${arr.map((s) => `<span class="mini">${pegSvg(s, { size: 24 })}</span>`).join('')}</span>`;
@@ -156,8 +156,8 @@ export function logHtml(game, { newestFirst = false } = {}) {
   const log = actionLog(game);
   const poss = (n) => `<li class="log-poss">${n === 1 ? '1 code still fits all the clues.' : `${n.toLocaleString('en-US')} codes still fit all the clues.`}</li>`;
   const items = log.map((e) => {
-    if (e.type === 'open') return `<li class="log-item log-open"><span class="log-tag">Opened</span><p>${esc(e.text)}</p></li>`;
-    if (e.type === 'end') return `<li class="log-item log-end log-end--${e.result}"><span class="log-tag">${e.result === 'won' ? 'Closed' : 'Unsolved'}</span><p>${esc(e.text)}</p></li>`;
+    if (e.type === 'open') return `<li class="log-item log-open"><span class="log-tag">New case</span><p>${esc(e.text)}</p></li>`;
+    if (e.type === 'end') return `<li class="log-item log-end log-end--${e.result}"><span class="log-tag">${e.result === 'won' ? 'Cracked' : 'Unsolved'}</span><p>${esc(e.text)}</p></li>`;
     if (e.type === 'hint') return `<li class="log-item log-hint"><span class="log-tag">Hint ${e.n}</span><p>${esc(e.text)}</p><ul class="log-notes">${poss(e.possibilities)}</ul></li>`;
     return `<li class="log-item log-guess"><div class="log-top"><span class="log-tag">Guess ${e.n}</span>${miniPegs(e.guess)}${fbHtml(e, c.slots)}</div>
       <ul class="log-notes">${e.notes.map((n) => `<li>${esc(n)}</li>`).join('')}${e.exact === c.slots ? '' : poss(e.possibilities)}</ul></li>`;
@@ -169,12 +169,12 @@ export function logHtml(game, { newestFirst = false } = {}) {
 function renderPlay() {
   const g = state.game, c = config(g.difficulty);
   main.innerHTML = `<section class="play" aria-labelledby="case-title">
-    <div class="case-head"><p class="eyebrow">${c.label}: ${c.name}</p><h1 id="case-title" class="case-title">${esc(g.dossier.codename)}</h1>
+    <div class="case-head"><p class="eyebrow">${c.name} (${c.label.toLowerCase()})</p><h1 id="case-title" class="case-title">${esc(g.dossier.codename)}</h1>
       <p class="vault">${esc(g.dossier.vault)}. <span>${esc(g.dossier.brief)}</span></p>
       <p class="case-stats"><span>Guess <b id="stat-guess">${Math.min(g.guesses.length + 1, c.guesses)}</b> of ${c.guesses}</span><span>Hints used <b id="stat-hints">${g.hints.length}</b> of ${MAX_HINTS}</span></p></div>
     <ol class="board" id="board" aria-label="Your guesses">${boardHtml()}</ol>
     <div id="casefile-wrap">${logHtml(g, { newestFirst: true })}</div>
-    ${g.status === 'playing' ? `<div class="tray" id="tray">${trayHtml()}</div>` : '<p class="tray-msg tray-end" role="status">Checking the lock.</p>'}
+    ${g.status === 'playing' ? `<div class="tray" id="tray">${trayHtml()}</div>` : `<p class="tray-msg tray-end" role="status">${g.status === 'won' ? 'You cracked it.' : 'Out of guesses.'}</p>`}
   </section>`;
 }
 
@@ -183,13 +183,13 @@ function renderResult() {
   const reveal = g.secret.map((s, i) => `<span class="reveal-peg" style="--i:${i}">${pegSvg(s, { size: 56 })}</span>`).join('');
   main.innerHTML = `<section class="result result--${g.status}" aria-labelledby="result-title">
     <div class="result-hero">${dial(won ? 'happy' : 'oops')}
-    <p class="eyebrow">${c.label}: ${c.name}</p>
+    <p class="eyebrow">${c.name} (${c.label.toLowerCase()})</p>
     <h1 id="result-title" class="result-title">${won ? 'Case closed' : 'The vault held'}</h1>
-    <p class="lede">${won ? `You cracked it in ${g.guesses.length} of ${c.guesses} guesses.` : `Out of guesses. Here is the code.`} ${g.hints.length ? `${plural(g.hints.length, 'hint')} used.` : 'No hints used.'}</p></div>
+    <p class="lede">${won ? `You cracked it in ${g.guesses.length} of ${c.guesses} guesses.` : 'Out of guesses. Here is the code.'} ${g.hints.length ? `${plural(g.hints.length, 'hint')} used.` : 'No hints used.'}</p></div>
     <div class="reveal" role="img" aria-label="The code: ${g.secret.map((s) => SYMBOLS[s].name).join(', ')}">${reveal}</div>
     <div class="dossier"><p class="dossier-name">${esc(g.dossier.codename)}</p><p class="vault">${esc(g.dossier.vault)}. ${esc(g.dossier.brief)}</p></div>
     <div class="result-actions"><button class="f-btn f-btn--primary cb-wide" type="button" data-act="again">New ${c.name} case</button>
-      <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="home">Change difficulty</button></div>
+      <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="home">Change rank</button></div>
     ${logHtml(g)}
   </section>`;
 }
@@ -242,7 +242,7 @@ function goHome() {
 function placePeg(id) {
   const g = state.game, c = config(g.difficulty);
   if (g.status !== 'playing') return;
-  if (!c.duplicates && state.draft.includes(id)) { toast(`${SYMBOLS[id].name} is already in this row. Rookie cases never repeat a peg.`); return; }
+  if (!c.duplicates && state.draft.includes(id)) { toast(`${SYMBOLS[id].name} is already in this row. On Rookie, each peg can only be used once.`); return; }
   let i = state.selected;
   if (i < 0 || isLocked(i)) i = firstOpen(0);
   if (i < 0) return;
@@ -253,7 +253,7 @@ function placePeg(id) {
 }
 
 function selectSlot(i) {
-  if (isLocked(i)) { toast('That slot was revealed by a hint. It is locked in.'); return; }
+  if (isLocked(i)) { toast('A hint filled this slot, so it can\'t be changed.'); return; }
   if (state.draft[i] !== null && state.selected === i) state.draft[i] = null;
   state.selected = i;
   refreshPlay();
@@ -315,7 +315,7 @@ main.addEventListener('click', (e) => {
     case 'resume': { const g = loadGame(storage); if (!g) return render(); state.game = g; state.difficulty = g.difficulty; state.view = 'play'; resetDraft(); return render(); }
     case 'again': return begin(state.game.difficulty);
     case 'home': return goHome();
-    case 'peg': if (el.getAttribute('aria-disabled') === 'true') { const s = SYMBOLS[Number(el.dataset.sym)]; toast(`${s.name} is already in this row. Rookie cases never repeat a peg.`); return; } return placePeg(Number(el.dataset.sym));
+    case 'peg': if (el.getAttribute('aria-disabled') === 'true') { const s = SYMBOLS[Number(el.dataset.sym)]; toast(`${s.name} is already in this row. On Rookie, each peg can only be used once.`); return; } return placePeg(Number(el.dataset.sym));
     case 'slot': return selectSlot(Number(el.dataset.i));
     case 'undo': return undo();
     case 'clear': return clearRow();
