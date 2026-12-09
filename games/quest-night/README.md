@@ -26,7 +26,7 @@ A hidden-loyalty party game for 5 to 10 people in the same room, played on their
   rules allow.
 - **Classic rules handled for you.** Quest sizes by table size, the two-Sabotage rule on quest 4 at 7+ players,
   five rejected parties as an Evil win, and the Assassin's strike at Merlin.
-- **Phone, physical or hybrid play.** Roles, votes and quest cards can each run in the app or with real cards. A
+- **Own phones, one phone or mixed.** Roles, votes and quest cards can each run in the app or with real cards. A
   printable card guide is included.
 - **Host tools.** Unlimited Undo and Redo, pause, replace or skip an absent player, hand off the host role, and a
   shared table screen for a TV.

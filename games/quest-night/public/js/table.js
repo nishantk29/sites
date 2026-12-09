@@ -80,7 +80,7 @@ export function modeProblem(room) {
   const m = room.mode;
   const noPhone = seated(room).filter((p) => p.phoneless);
   const need = PIECES.filter((k) => m[k] === 'app');
-  if (noPhone.length && need.length) return `${noPhone.map((p) => p.name).join(', ')} ${noPhone.length > 1 ? 'have' : 'has'} no phone. Set ${need.join(', ')} to “physical”, or remove the seat.`;
+  if (noPhone.length && need.length) return `${noPhone.map((p) => p.name).join(', ')} ${noPhone.length > 1 ? 'have' : 'has'} no phone. Use real cards for ${need.map((k) => ({ roles: 'roles', votes: 'votes', cards: 'quest cards' })[k]).join(' and ')}, or remove the seat.`;
   return null;
 }
 

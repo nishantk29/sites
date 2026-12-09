@@ -31,13 +31,13 @@ export const SIDES = {
 // Original names and lines. Mechanics follow the classic hidden-minion quest game.
 export const ROLES = {
   servant: { id: 'servant', name: 'Loyal Servant of Arthur', side: 'good', icon: 'servant',
-    blurb: 'You know nothing but your own heart. Find the minions by how they vote.' },
+    blurb: 'You see no one. Watch how people vote to find the Minions.' },
   merlin: { id: 'merlin', name: 'Merlin', side: 'good', icon: 'merlin',
     blurb: 'You see Evil. Steer the table quietly: if the Assassin names you at the end, Evil wins.' },
   percival: { id: 'percival', name: 'Percival', side: 'good', icon: 'percival',
-    blurb: 'You know who might be Merlin. Shield them, and do not be fooled by Morgana.' },
+    blurb: 'You know who might be Merlin. Protect them, and don’t trust Morgana.' },
   minion: { id: 'minion', name: 'Minion of Mordred', side: 'evil', icon: 'minion',
-    blurb: 'You know your fellow minions. Smile, volunteer, and sabotage when it counts.' },
+    blurb: 'You know the other Minions. Get onto parties and sabotage when it counts.' },
   assassin: { id: 'assassin', name: 'The Assassin', side: 'evil', icon: 'assassin',
     blurb: 'If three quests succeed, you get one strike. Name Merlin and Evil still wins.' },
   morgana: { id: 'morgana', name: 'Morgana', side: 'evil', icon: 'morgana',
