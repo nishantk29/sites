@@ -48,6 +48,6 @@ On phones the panes stack. From 60rem wide, and on a phone held sideways, they s
 Play on everyone’s phones uses the shared room screens from `packages/rooms` (make or join a room, the lobby with its code card, the room bar, Take over as Host, phone settings). Do not edit `public/rooms` or `src/rooms` here; edit the package and run `npm run sync-kit`.
 
 - The join page and the lobby keep this game's two panes: the peach title card or the code card leads, the form or the players and settings sit beside it.
-- The card page is the play screen again: the same peach question card leads, Keep and Pick someone, then Pass and the one primary, Next question. The quiet row holds Change level (Host only), How to play and Room. Room opens the players, Leave the room, End this game (Host) and this phone's settings in the side pane, with Back to cards as its one primary.
+- The card page is the play screen again: the same peach question card leads, Keep and Pick someone, then Pass and the one primary, Next question. The quiet row holds Change level (Host only), How to play and Room. Room opens the players, Leave the room, End this game (Host) and this phone's settings in the side pane, with Back to questions as its one primary.
 - A new card slides in the same way as on one phone; focus stays on the button just tapped, and the question's live region reads the new card.
 - Phone settings here are animations, vibration and keep the screen on. There is no timer, so no sound.
