@@ -1,0 +1,64 @@
+/* nk design system: the standard components for sites (docs/design-standard.md).
+   Additive: link it after components.css. Same look as the Game Night kit (packages/game-kit/family.css):
+   3px ink outlines, 5px hard shadows, 4px corners, one control height, no gradients.
+   Sites own no card, form, sheet or table CSS: use these classes and set only --accent and --accent-ink. */
+
+.nk-card { box-sizing: border-box; display: grid; gap: var(--s3); align-content: start; min-width: 0; padding: var(--s4); background: var(--surface); color: var(--ink);
+  border: var(--line) solid var(--hairline); border-radius: var(--r-panel); box-shadow: 5px 5px 0 var(--ink); }
+.nk-card--accent { background: var(--accent); color: var(--accent-ink); }
+.nk-card--flat { box-shadow: none; }
+.nk-card__title { margin: 0; font: var(--w-heavy) var(--fs-title3)/var(--lh-title3) var(--font-display); letter-spacing: var(--tr-title3); }
+
+.nk-label { display: block; margin: 0 0 var(--s2); font-size: var(--fs-sub); font-weight: var(--w-heavy); }
+.nk-input, .nk-select, .nk-textarea { box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 var(--s4); border: var(--line) solid var(--hairline); border-radius: var(--r-control);
+  background: var(--bg); color: var(--ink); font: var(--w-medium) var(--fs-body)/1.2 var(--font); appearance: none; }
+.nk-select { appearance: auto; }
+.nk-textarea { padding: var(--s3) var(--s4); min-height: 6rem; line-height: 1.4; resize: vertical; }
+.nk-input[aria-invalid="true"], .nk-select[aria-invalid="true"] { border-color: var(--st-broken-text); }
+.nk-error-text { margin: 0; color: var(--st-broken-text); font-size: var(--fs-sub); font-weight: var(--w-heavy); }
+.nk-help { font-size: var(--fs-sub); line-height: 1.45; color: var(--ink-3); }
+.nk-help > summary { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -8px 0; cursor: pointer; list-style: none; color: var(--ink); font-weight: var(--w-heavy); }
+.nk-help > summary::-webkit-details-marker { display: none; }
+.nk-help > summary > span { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--ink); border-radius: var(--r-control); }
+.nk-help[open] > summary > span { background: var(--ink); color: var(--bg); }
+.nk-help > p { margin: var(--s2) 0 0; color: var(--ink); }
+
+.nk-stepper { display: inline-grid; grid-template-columns: 52px minmax(4rem, auto) 52px; min-height: 52px; border: var(--line) solid var(--hairline); border-radius: var(--r-control); background: var(--bg); overflow: hidden; }
+.nk-stepper__btn { border: 0; background: transparent; color: var(--ink); font: var(--w-heavy) var(--fs-title3)/1 var(--font); min-width: 44px; cursor: pointer; }
+.nk-stepper__btn:disabled { opacity: .35; cursor: not-allowed; }
+.nk-stepper__value { display: grid; place-items: center; padding: 0 var(--s3); border-inline: var(--line) solid var(--hairline); font-weight: var(--w-heavy); font-variant-numeric: tabular-nums; }
+.nk-toggle { display: flex; align-items: center; gap: var(--s3); min-height: 44px; cursor: pointer; font-size: var(--fs-sub); font-weight: var(--w-heavy); }
+.nk-toggle input { appearance: none; flex: none; position: relative; width: 52px; height: 30px; margin: 0; border: var(--line) solid var(--hairline); border-radius: var(--r-control); background: var(--bg); cursor: pointer; }
+.nk-toggle input::before { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: var(--ink); transition: transform var(--dur-ui) var(--ease); }
+.nk-toggle input:checked { background: var(--accent); }
+.nk-toggle input:checked::before { transform: translateX(22px); background: var(--accent-ink); }
+@media (prefers-reduced-motion: reduce) { .nk-toggle input::before { transition: none; } }
+.nk-seg { display: flex; margin: 0; padding: 0; border: var(--line) solid var(--hairline); border-radius: var(--r-control); overflow: hidden; min-width: 0; }
+.nk-seg__opt { flex: 1 1 0; position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 var(--s3); font-size: var(--fs-sub); font-weight: var(--w-heavy); text-align: center; cursor: pointer; }
+.nk-seg__opt + .nk-seg__opt { border-left: var(--line) solid var(--hairline); }
+.nk-seg__opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.nk-seg__opt:has(input:checked) { background: var(--ink); color: var(--bg); }
+.nk-seg__opt:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: -6px; }
+
+.nk-sheet { box-sizing: border-box; width: min(100% - 2rem, 34rem); margin: auto; padding: var(--s5); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); background: var(--bg); color: var(--ink); box-shadow: 5px 5px 0 var(--ink); max-height: 90svh; overflow: auto; }
+.nk-sheet::backdrop { background: color-mix(in srgb, var(--ink) 55%, transparent); }
+.nk-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s4); }
+.nk-sheet__title { margin: 0; font: var(--w-heavy) var(--fs-title3)/var(--lh-title3) var(--font-display); }
+.nk-sheet__close { min-width: 44px; min-height: 44px; border: var(--line) solid var(--hairline); border-radius: var(--r-control); background: transparent; color: var(--ink); font: var(--w-heavy) var(--fs-body)/1 var(--font); cursor: pointer; }
+
+.nk-table-wrap { overflow-x: auto; border: var(--line) solid var(--hairline); border-radius: var(--r-panel); }
+.nk-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sub); }
+.nk-table th, .nk-table td { padding: var(--s3) var(--s4); text-align: left; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.nk-table th { font-weight: var(--w-heavy); background: var(--surface); }
+.nk-table tr:last-child td { border-bottom: 0; }
+.nk-table .nk-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.nk-empty, .nk-notice { box-sizing: border-box; display: grid; gap: var(--s3); justify-items: start; padding: var(--s4); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); background: var(--bg); }
+.nk-empty > p, .nk-notice > p { margin: 0; font-size: var(--fs-body); font-weight: var(--w-heavy); }
+.nk-notice--error { border-color: var(--st-broken-text); color: var(--st-broken-text); }
+.nk-error-page { min-height: 60svh; display: grid; place-items: center; padding: var(--s5) var(--margin); }
+.nk-error-page .nk-card { width: min(100%, 32rem); }
+.nk-faq { display: grid; gap: var(--s3); }
+.nk-faq details { border: var(--line) solid var(--hairline); border-radius: var(--r-panel); background: var(--bg); }
+.nk-faq summary { display: flex; align-items: center; min-height: 52px; padding: var(--s2) var(--s4); font-weight: var(--w-heavy); cursor: pointer; }
+.nk-faq details > :not(summary) { margin: 0; padding: 0 var(--s4) var(--s4); font-size: var(--fs-sub); line-height: 1.5; }

@@ -230,12 +230,12 @@ function saveSettings() {
 }
 
 function homePage() {
-  return h('main', { class: 'wrap' },
-    h('div', { class: 'pane lead' },
-      h('header', { class: 'hero' },
+  return h('main', { class: 'f-wrap' },
+    h('div', { class: 'f-pane f-pane--lead' },
+      h('header', { class: 'f-hero' },
         h('h1', { class: 'wordmark' }, 'Last Letter'),
         h('p', { class: 'lede' }, 'A word game for the car. Each word starts with the last letter of the one before.'))),
-    h('form', { class: 'pane side', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
+    h('form', { class: 'f-pane f-pane--side', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
       h('div', { class: 'stack' },
         h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
         setup.names.map((name, i) => h('div', { class: 'name-row' },
@@ -279,10 +279,10 @@ function homePage() {
 }
 
 function howPage() {
-  return h('main', { class: 'wrap' },
-    h('div', { class: 'pane lead' },
+  return h('main', { class: 'f-wrap' },
+    h('div', { class: 'f-pane f-pane--lead' },
       h('h2', { class: 'screen-title' }, 'How to play')),
-    h('div', { class: 'pane side' },
+    h('div', { class: 'f-pane f-pane--side' },
       h('p', { class: 'lede goal' }, 'Be the last player with a life left.'),
       h('ol', { class: 'steps' },
         h('li', {}, 'Add two to eight players and pick a category. Everyone starts with three lives.'),
@@ -298,7 +298,7 @@ function howPage() {
 }
 
 function livesList() {
-  return h('ul', { class: 'lives', 'aria-label': 'Lives' },
+  return h('ul', { class: 'lives f-box', 'aria-label': 'Lives' },
     game.players.map((p, i) => {
       const out = p.lives === 0;
       return h('li', { class: `life-row${out ? ' is-out' : ''}${i === game.turn && !out ? ' is-turn' : ''}` },
@@ -351,15 +351,16 @@ function playPage() {
       h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: backToListen }, 'Back'));
 
   return h('div', { class: 'play-wrap' },
-    h('header', { class: 'f-header play-head' },
+    h('header', { class: 'f-header' },
       h('p', { class: 'f-header-title' }, 'Last Letter'),
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'End game')),
-    h('main', { class: 'wrap play' },
-      h('div', { class: 'pane lead' },
+      h('div', { class: 'f-header-actions' },
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'End game'))),
+    h('main', { class: 'f-wrap f-wrap--play' },
+      h('div', { class: 'f-pane f-pane--lead' },
         h('p', { class: 'note' }, `${game.category}, ${game.timer} seconds a turn`),
         h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': '' }, `${p.name}'s turn`),
-        h('div', { class: 'letter-stage' }, letter)),
-      h('div', { class: 'pane side' },
+        h('div', { class: 'f-box letter-stage' }, letter)),
+      h('div', { class: 'f-pane f-pane--side' },
         h('p', { class: 'lede' }, `${game.category}: say a word that starts with ${game.letter}.`),
         timerBlock,
         h('p', { class: 'note', role: 'status', 'aria-live': 'polite' }, notice),
@@ -371,12 +372,12 @@ function playPage() {
 
 function overPage() {
   const winner = E.winnerName(game);
-  return h('main', { class: 'wrap' },
-    h('div', { class: 'pane lead' },
-      h('header', { class: 'hero' },
+  return h('main', { class: 'f-wrap' },
+    h('div', { class: 'f-pane f-pane--lead' },
+      h('header', { class: 'f-hero' },
         h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins` : 'No one wins'),
         h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.'))),
-    h('div', { class: 'pane side' },
+    h('div', { class: 'f-pane f-pane--side' },
       livesList(),
       h('div', { class: 'spacer' }),
       h('div', { class: 'actions' },

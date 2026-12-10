@@ -1,11 +1,3 @@
-## 2.1.0 — 2026-12-03
-
-Type face changes from Inter to Geist (variable, self-hosted, SIL OFL), matching the Game Night kit. Sites must re-vendor. The Inter files are removed.
-
-### Changed
-- `--font` and `--font-display` start with "Geist". SF Pro stays as the fallback on Apple devices.
-- `fonts/` holds `geist-var.woff2` and `geist-OFL.txt`. `inter-latin-wght-normal.woff2` and `inter-OFL.txt` are removed.
-
 # Changelog
 
 ## Unreleased (2026-12-09)
@@ -13,6 +5,11 @@ Type face changes from Inter to Geist (variable, self-hosted, SIL OFL), matching
 ### Added
 - `css/palettes.css`: one colour set per game and site, so each app is its own colour. Three tokens each: `--pal-<app>` (fill, ink text on it), `--pal-<app>-deep` (accent text and links) and `--pal-<app>-tint` (a pale wash), with dark-mode values. `data-palette="<app>"` maps them to `--pal`, `--pal-deep` and `--pal-tint`.
 - `scripts/palettes.mjs` builds the file from one hue per app; `test/palettes.test.mjs` checks contrast in both modes and that every pair of fills is clearly apart.
+## Unreleased
+
+### Added
+- `css/standard.css`: the standard components for sites (card, input, select, textarea, stepper, toggle, segmented control, help, sheet, table, empty and error states, error page and FAQ templates), the same look as the Game Night kit. Additive: nothing existing changes, so copies in sites stay valid until a site links it. See `docs/design-standard.md`.
+
 
 ## 3.0.1 — 2026-12-03
 

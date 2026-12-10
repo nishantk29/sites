@@ -1,5 +1,5 @@
 // Offline cache so the game works with no signal (road trips). VERSION is stamped by scripts/stamp-sw.mjs; rerun it after any change in public/.
-const VERSION = 'last-letter-a7522582cf';
+const VERSION = 'last-letter-87ef0bc17b';
 const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/online.js', '/js/room.js', '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css', '/fonts/geist-var.woff2', '/404.html', '/icons/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
