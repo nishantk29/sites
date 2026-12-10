@@ -1,0 +1,222 @@
+// Design-standard checker (docs/design-standard.md). Pure: reads files under each app's public/ folder, no browser, no network.
+// A violation is { app, rule, note, count } where note is the file (relative to the app's public/ folder) and count is how many
+// times the rule fired in that file. `node scripts/design-standard-check.mjs` prints every violation as JSON;
+// `--write-known` rewrites scripts/design-standard-known.json from the current state (only after a deliberate change).
+import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs';
+import { join, relative, dirname, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// The only custom properties an app may set on :root. Everything else comes from family.css.
+export const ALLOWED_ROOT_VARS = ['--f-accent', '--f-on-accent', '--f-bg', '--f-ink', '--f-display-font'];
+
+const GENERIC_FAMILIES = new Set(['system-ui', 'sans-serif', 'serif', 'monospace', 'cursive', 'fantasy', 'inherit',
+  'initial', 'unset', 'revert', 'ui-sans-serif', 'ui-serif', 'ui-monospace', 'ui-rounded', 'emoji', 'math', 'geist',
+  '-apple-system', 'blinkmacsystemfont', 'segoe ui']);
+
+export const RULES = {
+  'own-header': 'A page has a <header> that is not the standard top bar (class f-header f-header--std).',
+  'header-links': 'The standard top bar lacks its "All games" (f-header-home) or "Help" (f-header-help) link.',
+  'own-header-link': 'A link or button in the top bar is not one of the standard header slots.',
+  'own-button': 'A button or link styled as a button uses an app class instead of f-btn (filled, outlined, red-outlined).',
+  'own-font': 'The app loads or names a font directly instead of using --f-display-font or the kit UI font.',
+  'forbidden-root-var': 'The app sets a custom property on :root other than the five it may set.',
+};
+
+// ---- helpers -------------------------------------------------------------------------------------------------------
+
+function walk(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+}
+
+function countOf(re, text) {
+  return [...text.matchAll(re)].length;
+}
+
+// Style blocks: CSS files plus the <style> elements of HTML files.
+function styleText(file, text) {
+  if (file.endsWith('.css')) return text;
+  if (file.endsWith('.html')) return [...text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+  return '';
+}
+
+// ---- rules: each takes (file, text) and returns the number of hits ---------------------------------------------------
+
+export function ownHeader(file, text) {
+  if (!/\.(html|js)$/.test(file)) return 0;
+  let n = 0;
+  for (const m of text.matchAll(/<header\b([^>]*)>/gi)) {
+    const cls = /class\s*=\s*["']([^"']*)["']/i.exec(m[1]);
+    if (!cls || !cls[1].split(/\s+/).includes('f-header')) n++;
+  }
+  n += countOf(/createElement\(\s*['"]header['"]\s*\)/g, text);
+  return n;
+}
+
+export function headerLinks(file, text) {
+  if (!file.endsWith('.html')) return 0;
+  let n = 0;
+  for (const m of text.matchAll(/<header\b[^>]*class\s*=\s*["'][^"']*\bf-header\b[^"']*["'][^>]*>([\s\S]*?)<\/header>/gi)) {
+    if (!/\bf-header-home\b/.test(m[1])) n++;
+    if (!/\bf-header-help\b/.test(m[1])) n++;
+  }
+  return n;
+}
+
+export function ownHeaderLink(file, text) {
+  if (!file.endsWith('.html')) return 0;
+  let n = 0;
+  const slot = /\bf-header-(home|help|title|actions)\b/;
+  for (const m of text.matchAll(/<header\b[^>]*class\s*=\s*["'][^"']*\bf-header\b[^"']*["'][^>]*>([\s\S]*?)<\/header>/gi)) {
+    for (const a of m[1].matchAll(/<(a|button)\b([^>]*)>/gi)) {
+      const cls = /class\s*=\s*["']([^"']*)["']/i.exec(a[2]);
+      if (!cls || !slot.test(cls[1])) n++;
+    }
+  }
+  return n;
+}
+
+export function ownButton(file, text) {
+  if (!/\.(html|js)$/.test(file)) return 0;
+  let n = 0;
+  for (const m of text.matchAll(/(?:class|className)\s*=\s*["']([^"']*)["']/gi)) {
+    for (const tok of m[1].split(/\s+/)) {
+      if (!tok || tok.startsWith('f-')) continue;
+      if (/(^|[-_])(btn|button)([-_]|$)/i.test(tok)) n++;
+    }
+  }
+  return n;
+}
+
+export function ownFont(file, text) {
+  if (!/\.(css|html)$/.test(file)) return 0;
+  const css = styleText(file, text);
+  let n = 0;
+  if (file.endsWith('.css')) n += countOf(/@font-face\b/g, css);
+  for (const m of css.matchAll(/font-family\s*:\s*([^;}]+)/gi)) {
+    for (const part of m[1].split(',')) {
+      const name = part.trim().replace(/^["']|["']$/g, '').trim().toLowerCase();
+      if (!name || name.startsWith('var(') || GENERIC_FAMILIES.has(name) || name === 'inherit') continue;
+      n++;
+    }
+  }
+  if (file.endsWith('.html')) n += countOf(/<link\b[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>/gi, text);
+  return n;
+}
+
+export function forbiddenRootVar(file, text) {
+  if (!file.endsWith('.css') && !file.endsWith('.html')) return 0;
+  const css = styleText(file, text);
+  let n = 0;
+  for (const m of css.matchAll(/(^|\})\s*([^{}]*)\{([^{}]*)\}/g)) {
+    const selectors = m[2].split(',').map((s) => s.trim());
+    if (!selectors.some((s) => /^(:root|html)\b/.test(s))) continue;
+    for (const d of m[3].matchAll(/(--[\w-]+)\s*:/g)) {
+      if (!ALLOWED_ROOT_VARS.includes(d[1])) n++;
+    }
+  }
+  return n;
+}
+
+const CHECKS = {
+  'own-header': ownHeader,
+  'header-links': headerLinks,
+  'own-header-link': ownHeaderLink,
+  'own-button': ownButton,
+  'own-font': ownFont,
+  'forbidden-root-var': forbiddenRootVar,
+};
+
+// ---- apps and scanning ----------------------------------------------------------------------------------------------
+
+// Apps are the folders under games/ and sites/ that have a public/ folder (family.css is the kit copy, so it is skipped).
+export function listApps(root = ROOT) {
+  const apps = [];
+  for (const group of ['games', 'sites']) {
+    const dir = join(root, group);
+    if (!existsSync(dir)) continue;
+    for (const name of readdirSync(dir).sort()) {
+      const pub = join(dir, name, 'public');
+      if (existsSync(pub) && statSync(pub).isDirectory()) apps.push({ app: `${group}/${name}`, public: pub });
+    }
+  }
+  return apps;
+}
+
+export function scanApp(app, pub) {
+  const out = [];
+  const files = walk(pub).filter((f) => /\.(html|js|css)$/.test(f) && !(f === join(pub, 'family.css')) && !f.includes(`${sep}fonts${sep}`));
+  for (const f of files) {
+    const rel = relative(pub, f).split(sep).join('/');
+    const text = readFileSync(f, 'utf8');
+    for (const [rule, check] of Object.entries(CHECKS)) {
+      const count = check(rel, text);
+      if (count > 0) out.push({ app, rule, note: rel, count });
+    }
+  }
+  return out;
+}
+
+export function checkAll(root = ROOT) {
+  return listApps(root).flatMap(({ app, public: pub }) => scanApp(app, pub))
+    .sort((a, b) => a.app.localeCompare(b.app) || a.rule.localeCompare(b.rule) || a.note.localeCompare(b.note));
+}
+
+// Violations minus the ones an exception covers (exceptions are per app and rule).
+export function applyExceptions(violations, exceptions) {
+  return violations.filter((v) => !exceptions.some((e) => e.app === v.app && e.rule === v.rule));
+}
+
+// Compare current violations with the known list. Returns human-readable problems (empty when conformant).
+export function compareKnown(current, known) {
+  const key = (v) => `${v.app}\u0000${v.rule}\u0000${v.note}`;
+  const now = new Map(current.map((v) => [key(v), v]));
+  const was = new Map(known.map((v) => [key(v), v]));
+  const problems = [];
+  for (const [k, v] of now) {
+    const k0 = was.get(k);
+    if (!k0) problems.push(`NEW ${v.app} ${v.rule} ${v.note} (${v.count})`);
+    else if (k0.count !== v.count) problems.push(`CHANGED ${v.app} ${v.rule} ${v.note}: known ${k0.count}, now ${v.count}`);
+  }
+  for (const [k, v] of was) {
+    if (!now.has(k)) problems.push(`FIXED ${v.app} ${v.rule} ${v.note}: remove it from scripts/design-standard-known.json`);
+  }
+  return problems;
+}
+
+// Table of app x rule counts for the PR body.
+export function summarise(violations) {
+  const apps = [...new Set(violations.map((v) => v.app))].sort();
+  const rules = Object.keys(RULES);
+  const rows = apps.map((app) => {
+    const row = { app };
+    for (const r of rules) row[r] = violations.filter((v) => v.app === app && v.rule === r).reduce((s, v) => s + v.count, 0);
+    row.total = rules.reduce((s, r) => s + row[r], 0);
+    return row;
+  });
+  return { rules, rows };
+}
+
+// ---- CLI ------------------------------------------------------------------------------------------------------------
+
+const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
+if (isMain) {
+  const current = checkAll(ROOT);
+  if (process.argv.includes('--write-known')) {
+    writeFileSync(join(ROOT, 'scripts/design-standard-known.json'), JSON.stringify(current, null, 2) + '\n');
+    console.log(`Wrote ${current.length} known violation(s).`);
+  } else if (process.argv.includes('--table')) {
+    const { rules, rows } = summarise(current);
+    console.log(['app', ...rules, 'total'].join(' | '));
+    for (const r of rows) console.log([r.app, ...rules.map((x) => r[x]), r.total].join(' | '));
+  } else {
+    console.log(JSON.stringify(current, null, 2));
+  }
+}
