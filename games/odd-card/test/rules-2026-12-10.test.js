@@ -39,6 +39,8 @@ test('no screen says laps stop at 5', () => {
 test('Enter adds a name even on phone keyboards that hold the word back, and the field is read as typed', () => {
   assert.match(setup, /if \(e\.isComposing \|\| e\.keyCode === 229\) \{ composing\.submit = form\.dataset\.suForm; return; \}/);
   assert.match(setup, /addEventListener\('compositionend'/);
+  assert.match(setup, /addEventListener\('focusout'/, 'the guard lets go when the keyboard closes');
+  assert.match(setup, /composing.on = false; composing.submit = ''; composing.render = false; \/\/ a tap on setup always repaints/);
   assert.match(setup, /const live = document\.getElementById\('su-add'\);\s*if \(live\) T\.add = live\.value;/);
 });
 

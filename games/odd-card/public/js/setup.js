@@ -337,7 +337,13 @@ let swipe = null;
 // A phone keyboard is building a word in a setup field. Repainting now would split the word and type it twice, so a
 // repaint waits until the word is done (app.js asks composingNow() before it paints the setup).
 const composing = { on: false, submit: '', render: false };
-export const composingNow = () => { if (composing.on && open) { composing.render = true; return true; } return false; };
+// Only while the field is still focused: if the keyboard closed or a button took the tap without a compositionend
+// (some phone keyboards skip it), the guard lets go so the screen never stays stale.
+export const composingNow = () => {
+  if (composing.on && open && document.activeElement?.dataset?.suIn) { composing.render = true; return true; }
+  composing.on = false; composing.render = false;
+  return false;
+};
 export function init(d) {
   deps = { ...deps, ...d };
   F = load(d.legacy);
@@ -346,9 +352,10 @@ export function init(d) {
     if (!el || !F || !isOpen()) return;
     if (el.disabled && el.dataset.su !== 'next') return;
     e.preventDefault();
+    composing.on = false; composing.submit = ''; composing.render = false; // a tap on setup always repaints, keyboard open or not
     acts[el.dataset.su]?.(el);
   });
-  document.addEventListener('submit', e => { const f = e.target.closest?.('[data-su-form]'); if (f && isOpen()) { e.preventDefault(); forms[f.dataset.suForm]?.(); } });
+  document.addEventListener('submit', e => { const f = e.target.closest?.('[data-su-form]'); if (f && isOpen()) { e.preventDefault(); composing.on = false; composing.submit = ''; forms[f.dataset.suForm]?.(); } });
   document.addEventListener('input', e => { const k = e.target.dataset?.suIn; if (k) T[k] = e.target.value; });
   // Enter in a setup field sends its form, even on phone keyboards that hold the word back (composing) or show Done.
   // The form is sent here rather than by the browser, so it never goes twice.
@@ -358,16 +365,22 @@ export function init(d) {
     e.preventDefault();
     T[k] = e.target.value;
     if (e.isComposing || e.keyCode === 229) { composing.submit = form.dataset.suForm; return; }
+    composing.on = false; composing.render = false;
     forms[form.dataset.suForm]?.();
   }, true);
   document.addEventListener('compositionstart', e => { if (e.target.dataset?.suIn) composing.on = true; }, true);
+  document.addEventListener('focusout', e => {
+    if (!e.target.dataset?.suIn || !composing.on) return;
+    composing.on = false; composing.submit = '';
+    if (composing.render) { composing.render = false; queueMicrotask(() => deps.render()); }
+  }, true);
   document.addEventListener('compositionend', e => {
     const k = e.target.dataset?.suIn;
     if (!k) return;
-    composing.on = false; T[k] = e.target.value;
-    const submit = composing.submit; composing.submit = '';
+    const submit = composing.submit, pending = composing.render;
+    composing.on = false; composing.render = false; composing.submit = ''; T[k] = e.target.value;
     if (submit && isOpen()) forms[submit]?.();
-    else if (composing.render) { composing.render = false; deps.render(); }
+    else if (pending) deps.render(); // a room update arrived mid-word: paint it now
   }, true);
   document.addEventListener('toggle', e => { if (e.target.matches?.('[data-su-adv]')) { F.adv = e.target.open; persist(); } }, true);
   document.addEventListener('keydown', e => {
@@ -417,4 +430,4 @@ export function afterRender() {
   if (T.focusAdd) { T.focusAdd = false; const a = document.getElementById('su-add'); if (a && F.step === 0) a.focus({ preventScroll: true }); }
   const ren = document.querySelector('[data-su-in="ren"]'); if (ren && !ren.dataset.did) { ren.dataset.did = 1; ren.focus(); ren.select(); }
 }
-export const captureFocus = () => { const a = document.activeElement; T.focusAdd = !!(a && a.id === 'su-add'); };
+export const captureFocus = () => { const a = document.activeElement; T.focusAdd = T.focusAdd || !!(a && a.id === 'su-add'); }; // keep a focus asked for by Add (a tap on the button took it)
