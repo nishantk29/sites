@@ -45,7 +45,9 @@ for (const app of process.argv.slice(2)) {
     if (!/<title>[^<]+<\/title>/i.test(html)) bad(app, 'index.html has no title');
     if (!/<meta[^>]+name=["']viewport["']/i.test(html)) bad(app, 'index.html has no viewport meta tag (unreadable on a phone)');
     for (const m of html.matchAll(/\b(?:src|href)=["'](\/[^"'#?]+)["']/g)) {
-      if (!fs.existsSync(path.join(pub, m[1]))) bad(app, `index.html points at ${m[1]} which does not exist in public/`);
+      // Static assets serve /help from help.html, so an address without an extension may name an .html file.
+      const target = path.join(pub, m[1]);
+      if (!fs.existsSync(target) && !(path.extname(m[1]) === '' && fs.existsSync(`${target}.html`))) bad(app, `index.html points at ${m[1]} which does not exist in public/`);
     }
   }
 
