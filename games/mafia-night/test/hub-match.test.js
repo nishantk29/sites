@@ -3,8 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { siteFooter } from '../public/js/footer.js';
-import { wordmark, mafiaMarkSvg, topBar } from '../public/js/flair.js';
+import { wordmark, mafiaMarkSvg } from '../public/js/flair.js';
+const siteFooter = () => readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').match(/<footer[\s\S]*?<\/footer>/)[0];
 
 const rd = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -34,15 +34,15 @@ test('the logo is a plain Geist wordmark: no drips, no outlined letters, no anim
   assert.doesNotMatch(html, /wordmark-svg|wm-drips|dr-svg/);
 });
 
-// Design standard (docs/design-standard.md): every page uses the kit's standard top bar, built in one place (flair.js topBar).
-test('every page uses the kit top bar: All games on the left, the title, Help on the right', () => {
-  const bar = topBar('Mafia Night');
-  assert.match(bar, /^<header class="f-header f-header--std">/);
-  assert.match(bar, /<a class="f-header-home" href="https:\/\/gamenight\.hatethespurs\.com\/">All games<\/a>/);
-  assert.match(bar, /<span class="f-header-title">Mafia Night<\/span>/);
-  assert.match(bar, /<a class="f-header-help" href="#\/faq">Help<\/a>\n\s*<\/header>$/);
-  for (const f of ['js/app.js', 'js/host.js', 'js/player.js', 'js/faq.js']) assert.match(rd(`public/${f}`), /topBar\(/, f);
-  assert.doesNotMatch(pub, /class="appbar[" ]|class="hub-link/);
+// Design standard (docs/design-standard.md, games template): the top bar and footer are static markup outside #app
+// (index.html, print.html, help.html), so no JS template draws a <header> or <footer> (scripts/foundation-check.mjs).
+test('the kit top bar is static in index.html, outside #app, and no JS file writes a header or footer', () => {
+  const html = rd('public/index.html');
+  assert.match(html, /<header class="f-header f-header--game">[\s\S]*?<a class="f-header-help" href="\/help"/);
+  assert.ok(html.indexOf('<header class="f-header') < html.indexOf('<div id="app">'));
+  for (const f of readdirSync(new URL('../public/js/', import.meta.url)).filter((x) => x.endsWith('.js'))) {
+    assert.doesNotMatch(rd(`public/js/${f}`), /<(header|footer)\b/, f);
+  }
 });
 
 test('boxes and buttons are the kit: f-box/f-card and f-btn; no gradients in the kit layer', () => {
@@ -54,10 +54,11 @@ test('boxes and buttons are the kit: f-box/f-card and f-btn; no gradients in the
   assert.doesNotMatch(strip(raw.slice(raw.indexOf("Kit components inside Mafia's screens"))), /gradient/);
 });
 
-test('footer is the kit footer: Credits only', () => {
+test('footer is the kit footer: Credits and Made by hatethespurs', () => {
   const foot = siteFooter();
-  assert.match(foot, /^<footer class="f-footer site-foot"><div class="f-footer__in">/);
-  assert.match(foot, /<summary>Credits<\/summary>/);
+  assert.match(foot, /^<footer class="f-footer f-footer--game">/);
+  assert.match(foot, /<a class="f-footer-credits" href="\/credits">Credits<\/a>/);
+  assert.match(foot, /Made by hatethespurs/);
 });
 
 test('home: one primary action in the hero box, How to play in a box, nothing sticky', () => {
@@ -65,5 +66,6 @@ test('home: one primary action in the hero box, How to play in a box, nothing st
   assert.match(app, /<div class="home-cta"><button type="button" class="f-btn f-btn--primary" data-a="hostLive">Host a game<\/button><\/div>/);
   assert.equal((app.match(/f-btn--primary/g) || []).length >= 1, true);
   const raw = rd('public/redesign.css');
-  assert.doesNotMatch(strip(raw.slice(raw.indexOf("Kit components inside Mafia's screens"))), /position:sticky|position:fixed/);
+  // the play bar (.f-playbar) is sticky under the top bar on play screens; the home screen has none
+  assert.doesNotMatch(strip(raw.slice(raw.indexOf("Kit components inside Mafia's screens"))).replace(/\.f-playbar\{[^}]*\}/, ''), /position:sticky|position:fixed/);
 });

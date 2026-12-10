@@ -60,12 +60,12 @@ test('the board shows its counts as one line, not three stat boxes', () => {
   assert.doesNotMatch(read('transit.css'), /\.stat\s*\{/);
 });
 
-test('the footer holds only the low-light switch and Credits, no list of games', () => {
+test('the footer is the kit footer; the low-light switch sits in the page bar, no list of games', () => {
   const js = read('js/app.js');
-  const fn = js.match(/function siteFooter\(\) \{[\s\S]*?\n\}/)?.[0];
-  assert.ok(fn, 'siteFooter not found');
+  const fn = js.match(/const pageBar = [\s\S]*?;\n/)?.[0];
+  assert.ok(fn, 'pageBar not found');
   assert.doesNotMatch(fn, /<nav|hatethespurs\.com/);
-  assert.match(fn, /<summary>Credits<\/summary>/);
+  assert.match(read('index.html'), /<a class="f-footer-credits" href="\/credits">Credits<\/a>/);
   assert.match(fn, /dimBtn\(/);
 });
 

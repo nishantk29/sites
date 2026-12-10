@@ -55,7 +55,8 @@ test('no gradients, no blurred shadows, no pills, no emoji or symbol glyphs', ()
   assert.doesNotMatch(css, /filter:\s*blur|text-shadow|backdrop-filter/);
   for (const f of shipped) assert.doesNotMatch(read(f), /\p{Extended_Pictographic}/u, `${f} has emoji`);
   // Every character the UI prints is plain ASCII, so no glyph can fall back from Geist.
-  for (const f of ['public/index.html', 'public/404.html', 'public/js/app.js', 'public/js/pegs.js', 'public/js/faq.js', 'public/styles.css']) assert.doesNotMatch(read(f), /[^\x00-\x7F]/, `${f} has a non-ASCII character`);
+  // 404.html is left out: its not-found sentence is the kit's shared copy (a typographic apostrophe Geist covers).
+  for (const f of ['public/index.html', 'public/js/app.js', 'public/js/pegs.js', 'public/js/faq.js', 'public/styles.css']) assert.doesNotMatch(read(f), /[^\x00-\x7F]/, `${f} has a non-ASCII character`);
   assert.doesNotMatch(read('public/js/dossiers.js'), /[^\x00-\x7F]/);
 });
 
@@ -77,7 +78,7 @@ test('buttons: exactly three looks, 3px ink outline, weight 700, sentence case l
 });
 
 test('surfaces: 3px ink outline, 4px corners, 5px hard ink shadow', () => {
-  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board,\.level,\.cb-sheet\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:5px 5px 0 var\(--f-ink\)\}/);
+  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board,\.level\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:5px 5px 0 var\(--f-ink\)\}/);
   assert.match(css, /\.hero,\.case-head,\.result-hero\{background:var\(--f-accent\);color:var\(--f-on-accent\)\}/);
 });
 
@@ -93,9 +94,9 @@ test('headings are Geist 900, tight', () => {
 test('every control is at least 44px: header buttons and links, slots, pegs, levels, tray buttons', () => {
   assert.match(read('public/family.css'), /--f-btn-h-sm:44px/);
   assert.match(read('public/family.css'), /\.f-header a,\.f-header button\{min-height:var\(--f-tap\);min-width:var\(--f-tap\)/);
-  assert.match(read('public/index.html'), /<header class="f-header f-header--std"[\s\S]*class="f-header-help"/);
+  assert.match(read('public/index.html'), /<header class="f-header f-header--game"[\s\S]*class="f-header-help"/);
   assert.match(read('public/family.css'), /\.f-skip\{/);
-  assert.match(css, /\.faq-q summary\{min-height:var\(--f-tap\)/);
+  assert.match(read('public/family.css'), /\.f-faq summary\{[^}]*min-height:var\(--f-btn-h\)/, 'the help questions are kit .f-faq rows, 52px tall');
 });
 
 test('public/ ships only what is used: no stale font, no theme assets', () => {

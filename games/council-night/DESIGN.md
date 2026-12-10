@@ -4,7 +4,7 @@ The Gilded Chamber is on the Game Night design standard (`docs/design-standard.m
 
 ## Tokens
 
-The game sets the kit's five variables on `:root` in the theme block at the end of `public/styles.css`, and nothing else on `:root`. Dark follows the system scheme; low-light mode (`html[data-dim="1"]`, the switch in the footer and the game bar) is a darker paper for dim rooms, whatever the system says. Those two override only `--f-bg` and `--f-ink`.
+The game sets the kit's five variables on `:root` in the theme block at the end of `public/styles.css`, and nothing else on `:root`. Dark follows the system scheme; low-light mode (`html[data-dim="1"]`, the switch in the page bar above each page and in the play bar) is a darker paper for dim rooms, whatever the system says. Those two override only `--f-bg` and `--f-ink`.
 
 | Variable | Light | Dark | Low light |
 | --- | --- | --- | --- |
@@ -18,10 +18,10 @@ Everything else is the kit's: `--f-muted`, `--f-surface`, `--f-wash`, `--f-dange
 
 ## Look
 
-- Every page is the kit's: the standard header, `f-wrap` with a lead pane (the gold `f-hero`) and a side pane of `f-box f-card` sections, and the kit footer holding the low-light switch and Credits.
+- Every page is the kit's: the standard header, `f-wrap` with a lead pane (the gold `f-hero`) and a side pane of `f-box f-card` sections, and the kit footer with Credits and the maker. The header and footer are static markup in `public/index.html` (kit marker blocks, filled by `npm run sync-kit`), outside `#app`.
 - Buttons are `f-btn` with one of the three looks: primary (one per screen), secondary, danger. Old hook classes (`gs-pri`, `roles-chip`, `err-link`) stay only as hooks for behaviour and tests; they never restyle the button.
 - Fields are `f-field`, `f-label`, `f-input`; steppers are `f-stepper`; sheets are `f-sheet`; the FAQ is `f-faq`; the rules are `f-rules`; tables are `f-table`.
-- In a game, the header's actions slot holds the Roles chip, the low-light switch and the phase. On a phone they get their own row under the bar.
+- In a game, the play bar (`.f-playbar.play-bar`, at the top of the page) holds the room code, the timer, the Roles chip, the low-light switch and the phase. It wraps on a phone.
 - The card art (role cards, ballots, policy tiles, card backs) is drawn in `card_art.js` and keeps its own colours and sunburst so the phone cards match the printed deck.
 - The sun behind the page (`.bg-scene` in `redesign.css`) is the ambient background: low opacity, transform only, off under reduced motion and on the table screen.
 

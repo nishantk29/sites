@@ -581,23 +581,19 @@ html.fx-off .dc.flip,html[data-fxlite] .dc.flip{animation:none}
 .how li p{margin:var(--f-s1) 0 0}
 .f-row .f-row__main b{display:block}
 .f-row svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.f-header-actions{min-width:0}
-.f-header-actions .f-btn{min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-sm)}
-.f-footer .foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s3) var(--f-s5)}
-.credits-box summary{min-height:var(--f-tap);display:flex;align-items:center;cursor:pointer;font-weight:700}
+.play-bar .f-btn{min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-sm)}
 .dim-glyph{width:20px;height:20px}
 .err-page .ui-ico.is-big,.err-page .ico{width:48px;height:48px}
 .faq-group{display:grid;gap:var(--f-s3)}
 .tool{display:grid;justify-items:center;align-content:center;gap:var(--f-s2);min-height:96px;text-align:center;white-space:normal}
 .tool > .ui-ico{width:32px;height:32px}
 .f-header--std .f-header-home,.f-header--std .f-header-help{white-space:nowrap}
-.f-header .phase-badge{display:inline-flex;align-items:center;gap:var(--f-s1);font-weight:700;font-size:var(--f-fs-sm);white-space:nowrap}
-.f-header .phase-badge .ui-ico{width:18px;height:18px}
-/* a play screen on a phone: the status chips get their own row under the bar, so the bar keeps its three slots */
-@media (max-width:47.99rem){
-  .f-header:has(.f-header-actions){flex-wrap:wrap;row-gap:0}
-  .f-header:has(.f-header-actions) .f-header-help{order:2}
-  .f-header .f-header-actions{order:3;width:100%;margin:0;padding-bottom:var(--f-s2);flex-wrap:wrap}
-  .f-header .phase-badge{margin-left:auto}
-}
+/* the play bar: room, chips and phase in one row (the kit header is the name and Help only) */
+.play-bar{min-width:0;flex-wrap:wrap;row-gap:var(--f-s2);box-sizing:border-box;padding:var(--f-s3) var(--f-s4) 0}
+.play-room{margin:0;font-weight:700;white-space:nowrap}
+.play-title{font-weight:700}
+.page-bar{justify-content:flex-end;box-sizing:border-box;padding:var(--f-s3) var(--f-s4) 0}
+.play-bar .phase-badge,.play-bar .dim-switch{margin-left:0}
+.play-bar .phase-badge{margin-left:auto;display:inline-flex;align-items:center;gap:var(--f-s1);font-weight:700;font-size:var(--f-fs-sm);white-space:nowrap}
+.play-bar .phase-badge .ui-ico{width:18px;height:18px}
 .err-actions .f-btn{white-space:nowrap}

@@ -55,12 +55,13 @@ test('every page is the kit\'s lead pane and side pane (f-wrap), and a game is a
   assert.match(read('js/error-screen.js'), /class="f-error-page err-page"><section class="f-box f-card">/);
 });
 
-test('one header, the standard one: All games, the title and Help, from one function', () => {
-  const es = read('js/error-screen.js');
-  assert.match(es, /export const topBar = /);
-  assert.match(es, /<header class="f-header f-header--std"><a class="f-header-home" href="\$\{HUB_URL\}\/">All games<\/a><span class="f-header-title">/);
-  assert.match(es, /<a class="f-header-help" href="\/help">Help<\/a><\/header>/);
+test('one header and footer: the kit markers in index.html, outside #app; the app draws neither', () => {
+  const idx = read('index.html');
+  assert.match(idx, /<!-- gk-header \{"name":"The Gilded Chamber"\} --><header class="f-header f-header--game">/);
+  assert.match(idx, /<a class="f-header-help" href="\/help"/);
+  assert.match(idx, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">/);
+  assert.doesNotMatch(read('js/error-screen.js'), /topBar|<header/);
   const app = read('js/app.js');
-  assert.doesNotMatch(app, /<header|gn-top|hub-link|appbar-mark/); // every screen calls topBar()
+  assert.doesNotMatch(app, /<header|<footer|topBar|siteFooter|gn-top|hub-link|appbar-mark/); // the page chrome is static
   for (const f of WEB_CSS) assert.doesNotMatch(read(f), /\.(hub-link|gn-top|appbar)\b/, f);
 });
