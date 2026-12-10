@@ -198,7 +198,7 @@ test.describe('title page', () => {
 
   test('unknown title shows a clear message', async ({ page }) => {
     await page.goto('/title/movie/123');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('We could not find this title');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Title not found');
   });
 });
 
@@ -334,7 +334,7 @@ test.describe('not found', () => {
   const res = await page.goto('/nowhere');
   expect(res?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
-  await expect(page.getByRole('link', { name: 'Go to search' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'Back to search' })).toHaveAttribute('href', '/');
   await expect(page.getByRole('combobox')).toBeVisible();
   });
 });

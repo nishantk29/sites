@@ -48,7 +48,7 @@ window.GAMES = [
     situations: ["living-room"], styles: ["one-phone", "own-phones"],
     tag: "Replaces the paper money and score tracking.",
     kicker: "Helper tool for Brass: Birmingham",
-    about: "A wallet for a game of Brass: Birmingham on your own table. Each player keeps their money, loans, income and victory points on their phone, or the host keeps everyone's on one phone. At the end of each round it sets the next turn order and pays income.",
+    about: "A wallet for a game of Brass: Birmingham on your own table. Each player keeps their money, loans, income and victory points on their phone, or the Host keeps everyone's on one phone. At the end of each round it sets the next turn order and pays income.",
     color: "#2A2620", ink: "#F3E9D8",
     mark: '<circle cx="18" cy="30" r="12"/><circle cx="32" cy="17" r="12" style="fill:#D9A441"/>'
   },

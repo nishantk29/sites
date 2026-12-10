@@ -24,9 +24,9 @@ try {
 
   // ---- start and setup
   await host.goto('/');
-  L.check('start screen shows the title and both entry points', await visible(host, 'Brass') && await visible(host, 'Join a table'));
+  L.check('start screen shows the title and both entry points', await visible(host, 'Brass') && await visible(host, 'Join a game'));
   await host.shot(SHOTS, 'start-390');
-  await click(host, 'Start a table');
+  await click(host, 'Host a game');
   await host.page.getByText('Players join with code').waitFor();
   const code = (await host.page.locator('p b').first().innerText()).trim();
   L.check('host gets a 4 letter room code', /^[A-Z]{4}$/.test(code), code);
@@ -46,8 +46,8 @@ try {
     await p.page.locator('#code').fill(code.toLowerCase());
     await click(p, 'Join');
     await p.page.locator('#nm').fill(nm);
-    await click(p, 'Join the table');
-    L.check(`${nm} joins on their own phone`, await visible(p, 'Waiting for the host'));
+    await click(p, 'Join');
+    L.check(`${nm} joins on their own phone`, await visible(p, 'Waiting for the Host'));
   }
   L.check('host sees 4 seats with two on their own phone', (await host.page.getByText('Their own phone').count()) === 2);
   await host.shot(SHOTS, 'setup-390');

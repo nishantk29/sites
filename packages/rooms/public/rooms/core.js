@@ -96,7 +96,7 @@ export function makeRoom(spec) {
     }
 
     const me = actor.playerId ? byId(room, actor.playerId) : null;
-    if (!me) return err('Join the room first.');
+    if (!me) return err('Join the game first.');
     const hostOnly = () => (me.host ? null : err('Only the Host can do that.'));
 
     switch (msg.type) {
@@ -111,7 +111,7 @@ export function makeRoom(spec) {
       }
       case 'kick': {
         const no = hostOnly(); if (no) return no;
-        if (msg.id === me.id) return err('Use Leave to go yourself.');
+        if (msg.id === me.id) return err('To leave, tap Leave game.');
         return removePlayer(room, msg.id, connected, now, rng);
       }
       case 'leave': return removePlayer(room, me.id, connected, now, rng);

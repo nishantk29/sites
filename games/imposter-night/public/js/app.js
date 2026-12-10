@@ -116,7 +116,7 @@ function leave() {
   device.awake(false);
   render();
 }
-// Back to the home page from the make-or-join page; a room this phone is still in stays saved.
+// Back to the home page from the host-or-join page; a room this phone is still in stays saved.
 function roomsBack() { client.pause(); S.mode = null; S.link = null; S.screen = 'home'; render(); }
 
 // ---- pieces ---------------------------------------------------------------------------------
@@ -179,7 +179,7 @@ function home() {
       help('Play on one phone, 4 to 10 players. Works without a signal.'),
       saved?.game ? btn('Resume game', () => { resume(); render(); }) : null,
       btn('Play on everyone’s phones', () => openRooms()),
-      help('Make a room, and everyone joins with the code or by scanning it. Needs a connection.'),
+      help('Host a game, and everyone joins with the room code or by scanning it. Needs a connection.'),
       btn('How to play', () => { S.back = 'home'; S.screen = 'how'; render(); }),
       link('All games', HOME)));
 }
@@ -187,7 +187,7 @@ function home() {
 function how() {
   return wrap(title('How to play'),
     h('p', { class: 'lede goal' }, 'The crew wins by catching the imposter. The imposter wins by blending in, or by guessing the secret word.'),
-    h('p', { class: 'lede' }, 'Play on one phone that you pass around, or on everyone’s own phone with a room code. In a room, the Host starts the game.'),
+    h('p', { class: 'lede' }, 'Play on one phone that you pass around, or on everyone’s own phone with a room code. In a room, the Host taps ', h('strong', {}, 'Start game'), '.'),
     h('ol', { class: 'plain steps' },
       h('li', {}, 'Each player looks at their role in private. The crew sees a category and a secret word. The imposter sees only the category.'),
       h('li', {}, 'Take turns adding one mark to the shared drawing: one line, or one sticker. Tap ', h('strong', {}, 'Done'), ' before time runs out.'),
@@ -222,8 +222,8 @@ function setup() {
 
 function roomsPage() {
   return h('main', { class: 'wrap wide' },
-    h('div', { class: 'hero' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, S.link ? 'Join the game' : 'Play on everyone’s phones')),
-    h('p', { class: 'lede' }, S.link ? 'Type your name to join. You see your role and draw on your own phone.' : 'Make a room, then everyone joins with the code. Each player sees their role and draws on their own phone.'),
+    h('div', { class: 'hero' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, S.link ? 'Join a game' : 'Play on everyone’s phones')),
+    h('p', { class: 'lede' }, S.link ? 'Type your name to join. You see your role and draw on your own phone.' : 'Host a game, then everyone joins with the room code. Each player sees their role and draws on their own phone.'),
     roomsScreen(client, { code: S.link, onBack: roomsBack, hostNote: 'You play too. 4 to 10 players, and everyone needs an internet connection.' }));
 }
 

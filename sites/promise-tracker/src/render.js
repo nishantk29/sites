@@ -77,7 +77,7 @@ export function ogTags(og) {
 };
 
 export function layout({ title, description = '', body, updated, noindex = false, current = '', og = null, canonical = '' }) {
-  const links = [['/', 'People', ''], ['/about-the-score/', 'How the score works', ' class="hide-s"'], ['/methodology/', 'Method', ' class="hide-s"']]
+  const links = [['/', 'People', ''], ['/about-the-score/', 'How the score works', ' class="hide-s"'], ['/methodology/', 'Method and sources', ' class="hide-s"']]
     .map(([href, label, cls]) => `<li${cls}><a href="${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
   return `<!doctype html>
 <html lang="en">
@@ -106,7 +106,7 @@ ${body}
 </main>
 <footer class="nk-footer">
   <div class="wrap nk-footer__in">
-    <p class="nk-footer__sig">Made by Hate the Spurs.</p>
+    <p class="nk-footer__sig">Made by Hate the Spurs</p>
     <ul class="nk-footer__links"><li><a href="/">People</a></li><li><a href="/about-the-score/">How the score works</a></li><li><a href="/methodology/">Method and sources</a></li></ul>
     <p class="nk-footer__fine">Independent. Not affiliated with any government, campaign or party. Every entry links to its source.${updated ? ` Last updated ${time(updated)}.` : ''}</p>
   </div>
@@ -173,7 +173,7 @@ function filterForm(p, f) {
     <div class="nk-field"><label for="f-status">Status</label><select id="f-status" name="status">${opt('', 'Any status', f.status)}${statuses.map((s) => opt(s, statusLabel(s), f.status)).join('')}</select></div>
     <div class="nk-field"><label for="f-topic">Topic</label><select id="f-topic" name="topic">${opt('', 'All topics', f.topic)}${topics.map((t) => opt(t.id, t.label, f.topic)).join('')}</select></div>
     ${sections.length > 1 ? `<div class="nk-field"><label for="f-section">Type</label><select id="f-section" name="section">${opt('', 'Everything', f.section)}${sections.map((s) => opt(s.id, s.label, f.section)).join('')}</select></div>` : '<input type="hidden" name="section" value="">'}
-    <div class="filters__actions"><button type="submit" class="nk-btn nk-btn--secondary" data-apply>Apply</button><a class="clear-link" href="/${esc(p.id)}/#all" data-clear${hasFilters(f) ? '' : ' hidden'}>Clear filters</a></div>
+    <div class="filters__actions"><button type="submit" class="nk-btn nk-btn--secondary" data-apply>Apply filters</button><a class="clear-link" href="/${esc(p.id)}/#all" data-clear${hasFilters(f) ? '' : ' hidden'}>Clear filters</a></div>
   </form>`;
 }
 
@@ -193,7 +193,7 @@ function detailRows(item, p, ctx, link) {
   rows.push(['Score stage', `${esc(STAGE_LABEL[st.stage])}, counts for ${Math.round(st.credit * 100)}%`]);
   const dates = [];
   if (item.dates.promised) dates.push(`Promised ${time(item.dates.promised)}`);
-  if (item.dates.taken) dates.push(`Taken ${time(item.dates.taken)}`);
+  if (item.dates.taken) dates.push(`Action taken ${time(item.dates.taken)}`);
   dates.push(`Updated ${time(item.dates.lastUpdated)}`);
   rows.push(['Dates', dates.join('<br>')]);
   if (item.section === 'action' && item.advances?.length) rows.push(['Moves forward', item.advances.map(link).join('<br>')]);
@@ -273,8 +273,8 @@ function header(p, on) {
   const src = p.termStartSource;
   return `<section class="hero"><div class="wrap hero__grid${photo ? '' : ' hero__grid--solo'}">
   <div class="stack">
-    <p class="hero__kicker">${esc(officeLine(p))}</p>
     <h1 class="display">${esc(p.name)}</h1>
+    <p class="hero__kicker">${esc(officeLine(p))}</p>
     <p class="lead">${esc(termLine(p, on))}</p>
     ${src ? `<p class="foot term-source">Term dates: <a href="${esc(src)}" rel="noopener">${esc(sourceLabel(src))}</a></p>` : ''}
   </div>
@@ -479,8 +479,8 @@ function fullList(p, f, ctx) {
     </section>`;
   }).join('\n');
   const intro = noun === 'promises and actions'
-    ? `${nOf(p.items.filter((i) => PROMISE_SECTIONS.has(i.section)).length, 'promise')} and ${nOf(p.items.filter((i) => i.section === 'action').length, 'action')}. Search or narrow the list.`
-    : `${nOf(p.items.length, noun.replace(/s$/, ''))}. Search or narrow the list.`;
+    ? `${nOf(p.items.filter((i) => PROMISE_SECTIONS.has(i.section)).length, 'promise')} and ${nOf(p.items.filter((i) => i.section === 'action').length, 'action')}. Search or filter the list.`
+    : 'Search the list or filter it by status and topic.';
   return `<section class="section alt" id="all" aria-labelledby="all-h"><div class="wrap">
   <div class="nk-head"><h2 class="title1" id="all-h">${noun === 'promises and actions' ? 'Every promise and action' : 'Every promise'}</h2><p>${intro}</p></div>
   ${filterForm(p, f)}
@@ -525,7 +525,7 @@ function itemContext(p, on) {
 
 function emptyPromises(p) {
   return `<section class="section alt" aria-labelledby="promises-h"><div class="wrap">
-  <div class="nk-head"><h2 class="title1" id="promises-h">Promises</h2><p>${NOT_SOURCED} When we do, each one will be listed here in plain words, with its status, its score stage and the sources behind it.</p></div>
+  <div class="nk-head"><h2 class="title1" id="promises-h">Promises</h2><p>${NOT_SOURCED} Once we do, each promise will be listed here with its status, score stage and sources.</p></div>
   <p><a class="nk-link-more" href="/methodology/">How promises are sourced</a></p>
 </div></section>`;
 }
@@ -598,8 +598,8 @@ export function renderItemPage(p, item, { today: on = today() } = {}) {
   const credit = img && PHOTO_CREDIT[img.src];
   const body = `<section class="hero hero--page"><div class="wrap prose">
   <p><a class="back-link" href="/${esc(p.id)}/#${esc(item.id)}">All of ${esc(p.name)}’s promises</a></p>
-  <p class="hero__kicker">${esc(section ? section.label : '')}${topics ? ` · ${esc(topics)}` : ''}</p>
   <h1 class="title1">${esc(headline(item))}</h1>
+  <p class="hero__kicker">${esc(section ? section.label : '')}${topics ? ` · ${esc(topics)}` : ''}</p>
   ${statusMark(item.status)}
   <p class="lead">${esc(item.summary)}</p>
 </div></section>
@@ -769,8 +769,8 @@ export function renderMethodology(politicians) {
 export function renderNotFound(politicians) {
   const body = `<section class="hero hero--page"><div class="wrap prose">
   <h1 class="title1">Page not found</h1>
-  <p class="lead">There’s nothing at this address. It may have moved, or the link may be mistyped.</p>
-  <p><a href="/">Find a person</a> or <a href="/methodology/">read the method</a>.</p>
+  <p class="lead">This page isn’t here. The link may be mistyped, or the page may have moved.</p>
+  <p><a href="/">Back to ${SITE_NAME}</a></p>
 </div></section>`;
   return layout({ title: `Page not found | ${SITE_NAME}`, body, updated: maxDate(politicians.map(lastUpdated)), noindex: true });
 }

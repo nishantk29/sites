@@ -1,0 +1,359 @@
+# Credits
+
+This page is generated from `docs/credits.json` by `scripts/build-credits.mjs`. Edit the JSON, not this file.
+
+## Needs review
+
+- `games/clue-board`
+- `games/code-duel`
+- `games/council-night`
+- `games/deduce`
+- `games/imposter-night`
+- `sites/nyc-trains`
+- `games/odd-card`
+- `games/odd-one-out`
+- `games/spark`
+- `games/table-questions`
+
+## Bluff Dice
+
+`games/bluff-dice`
+
+Inspired by:
+
+- [Liar's dice](https://en.wikipedia.org/wiki/Liar%27s_dice) by Traditional (game)
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+Game rules and the table are original code. The bidding and calling-liar rules follow the traditional game.
+
+## Brass Wallet
+
+`games/brass-wallet`
+
+Inspired by:
+
+- [Brass: Birmingham](https://en.wikipedia.org/wiki/Brass:_Birmingham) by Roxley (publisher) (game)
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+An unofficial companion app. It uses no Roxley art and copies no rules text; the numbers come from the Roxley rulebook v2018.11 (per the README). scripts/fonts/src holds Bitter, which is not shipped in public/.
+
+## Clue Board
+
+`games/clue-board`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+A trivia board in the style of a TV quiz board. The repo does not name a source format, so no inspiration is recorded until the author confirms one.
+
+## Code Breaker
+
+`games/code-breaker`
+
+Inspired by:
+
+- [Mastermind (board game)](https://en.wikipedia.org/wiki/Mastermind_(board_game)) by Mordecai Meirowitz (game)
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+The solo code-breaking puzzle follows the Mastermind peg-guessing mechanic. Its ranks, hints and case file are original.
+
+## Code Duel
+
+`games/code-duel`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Placeholder: the folder has only a README, with no game code yet.
+
+## The Gilded Chamber
+
+`games/council-night`
+
+Inspired by:
+
+- [Secret Hitler](https://en.wikipedia.org/wiki/Secret_Hitler) by Max Temkin, Mike Boxleiter and Tommy Maranges (Goat Wolf Games) (game)
+
+Reused code, fonts and data:
+
+- [Big Shoulders Display (typeface)](https://fonts.google.com/specimen/Big+Shoulders+Display), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-display-core.woff2`, `public/fonts/big-shoulders-display-ext.woff2`
+- [Alegreya (typeface)](https://fonts.google.com/specimen/Alegreya), SIL Open Font License 1.1. Files: `public/fonts/alegreya-italic-print.woff2`
+- [Alegreya Sans (typeface)](https://fonts.google.com/specimen/Alegreya+Sans), SIL Open Font License 1.1. Files: `public/fonts/alegreya-sans-400-print.woff2`, `public/fonts/alegreya-sans-700-print.woff2`
+- [Special Elite (typeface)](https://fonts.google.com/specimen/Special+Elite), Apache License 2.0. Files: `public/fonts/special-elite-400-print.woff2`
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Phosphor Icons](https://phosphoricons.com), MIT. Files: `public/js/ui_icons.js`
+
+The README calls this an original game in the hidden-role policy family, and its names, wording and art are its own. But the mechanics closely follow Secret Hitler: a President and Chancellor, two policy tracks, a Boss, and executive powers by table size on three boards. Secret Hitler is licensed CC BY-NC-SA 4.0. Mechanics are not copyright, but the derivation must be reviewed before the game is treated as fully original, and any reuse of Secret Hitler text or art would need the non-commercial, share-alike terms. Listed in needsReview.
+
+## Deduce
+
+`games/deduce`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Placeholder: the folder has only a README, with no game code yet.
+
+## Game Night
+
+`games/hub`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+The hub's README says the font is Rubik and points to public/fonts/LICENSE-rubik.txt. Neither exists: only Geist ships. The README needs fixing. The hub's game marks are original SVG.
+
+## Imposter Night
+
+`games/imposter-night`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+The repo compares Imposter Night with The Odd Card and Mafia Night but names no source game. The drawing-and-vote mechanic is not credited until the author confirms an inspiration.
+
+## Last Letter
+
+`games/last-letter`
+
+Inspired by:
+
+- [Shiritori (word game)](https://en.wikipedia.org/wiki/Shiritori) by Traditional (Japan) (game)
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it.
+
+## Mafia Night
+
+`games/mafia-night`
+
+Inspired by:
+
+- [Mafia (party game)](https://en.wikipedia.org/wiki/Mafia_(party_game)) (game)
+- [Werewolf (party game)](https://en.wikipedia.org/wiki/Werewolf_(party_game)) (game)
+- [mafiarole.com and mafia.gg (online role tools)](https://mafiarole.com) (rules)
+- Ultimate Werewolf (points balance) (rules)
+- EpicMafia community (role ideas) by EpicMafia community (rules)
+
+Reused code, fonts and data:
+
+- [game-icons.net role icons (via @iconify-json/game-icons)](https://game-icons.net), CC BY 3.0. Files: `public/js/role_icons.js`, `public/icons/roles.svg`
+- [Phosphor Icons (via @iconify-json/ph)](https://phosphoricons.com), MIT. Files: `public/js/ui_icons.js`
+- [Limelight (shipped as Mafia Deco)](https://fonts.google.com/specimen/Limelight), SIL Open Font License 1.1. Files: `public/fonts/mafia-deco-400-core.woff2`, `public/fonts/mafia-deco-400-ext.woff2`, `scripts/fonts/OFL-Limelight.txt`
+- [Alegreya Sans (typeface)](https://fonts.google.com/specimen/Alegreya+Sans), SIL Open Font License 1.1. Files: `public/fonts/alegreya-sans-400-print.woff2`, `public/fonts/alegreya-sans-700-print.woff2`
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+Role names, the theme words and the rules are the Mafia and Werewolf family's own. The role-gap helper in scripts reads role names from mafia.gg and mafiarole.com, but copies none of their code. Some roles take ideas from the EpicMafia community, written in the app's own words. The Mafia and Werewolf origins are recorded from the repo's own description. Designer credits are left blank until they are checked against a source.
+
+## The Odd Card
+
+`games/odd-card`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+Card art is original inline SVG in public/js/art.js. The repo does not name a source game for the secret-word and odd-one-out mechanic, so none is recorded.
+
+## Odd One Out
+
+`games/odd-one-out`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Placeholder: the folder has only a README, with no game code yet.
+
+## Quest Night
+
+`games/quest-night`
+
+Inspired by:
+
+- [The Resistance: Avalon](https://en.wikipedia.org/wiki/The_Resistance:_Avalon) by Don Eskridge (Indie Boards & Cards) (game)
+
+Reused code, fonts and data:
+
+- [game-icons.net role icons (via @iconify-json/game-icons)](https://game-icons.net), CC BY 3.0. Files: `public/js/glyphs.js`
+- [Phosphor Icons and game-icons.net brand icons](https://phosphoricons.com), MIT (Phosphor); CC BY 3.0 (game-icons.net). Files: `public/js/ui_icons.js`
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+RULES.md refers to the Avalon roles (Merlin, Mordred, Oberon), so the Avalon game is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/.
+
+## Spark
+
+`games/spark`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Placeholder: the folder has only a README, with no game code yet.
+
+## Table Questions
+
+`games/table-questions`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+Conversation cards for dinner. The question bank is original to the app. No source deck is named, so none is recorded.
+
+## Two Truths
+
+`games/two-truths`
+
+Inspired by:
+
+- [Two truths and a lie](https://en.wikipedia.org/wiki/Two_truths_and_a_lie) by Traditional (game)
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+
+The storyteller's three statements, one lie, and the guessing round follow the party game.
+
+## Hate the Spurs front page
+
+`sites/front-page`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+
+Preview page; the design-system copy in public/ds is first-party, from packages/nk-design-system.
+
+## Manuals
+
+`sites/manuals`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+
+Manuals are the makers' own PDFs, linked or fetched from the makers' sites and not redistributed. The design-system copy in public/ds is first-party.
+
+## nyc-trains
+
+`sites/nyc-trains`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [pbf (protobuf decoder)](https://github.com/mapbox/pbf), BSD-3-Clause. Files: `src/lib/gtfs-realtime.gen.js`
+- [GTFS-realtime protocol (google/transit)](https://github.com/google/transit), Apache License 2.0. Files: `src/lib/gtfs-realtime.gen.js`
+- [MTA subway and LIRR GTFS and GTFS-realtime feeds (data)](https://api.mta.info), MTA data terms; redistributed as obtained, no MTA endorsement. Files: `public/data/routes.json`
+- [PATH GTFS schedule via Mobility Database feed mdb-517 (data)](https://database.mobilitydata.org), To confirm against the feed's own licence. Files: `public/data/path-schedule/`
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+
+Live MTA and PATH times. PATH live times come from an unofficial ridepath.json, which is not licensed for reuse. The PATH timetable is labelled as older when it is shown. The PATH feed licence is listed in needsReview.
+
+## Policy Receipts
+
+`sites/promise-tracker`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Politician photos (Wikimedia Commons and the NYC Mayor's Office)](https://commons.wikimedia.org), CC BY 4.0 and CC BY 2.0, per photo (see public/img/CREDITS.md). Files: `public/img/CREDITS.md`, `public/img/mamdani-portrait.jpg`, `public/img/mamdani-inauguration.jpg`, `public/img/adams-portrait.jpg`, `public/img/deblasio-portrait.jpg`
+- [Congressional member photos (unitedstates/images)](https://github.com/unitedstates/images), Public domain (U.S. Government Publishing Office Member Guide photos). Files: `data/roster/`
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+
+The README says the design system includes the Inter font, but only Geist ships in public/ds. Photos keep their credits on the site. The /credits/ page and the photo licences in data/ are the source of truth.
+
+## Reelmap
+
+`sites/reelmap`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [TMDB API v3 (movie and TV data, posters)](https://www.themoviedb.org), TMDB API terms of use. Files: `src`
+
+Uses TMDB data and image.tmdb.org images through a validated proxy. The README says the typeface is Geist, but no font file is found in public/, so none is listed.
+
+## Hate the Spurs sites
+
+`sites/sites-hub`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+
+The layout follows Last Letter, which is first-party. The design-system copy in public/ds is first-party.
