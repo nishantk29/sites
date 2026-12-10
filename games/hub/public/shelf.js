@@ -55,6 +55,13 @@
     return games.length ? games[Math.floor(random() * games.length)] : null;
   };
 
+  // Pick over the shelf's boxes (app.js has DOM boxes, not game objects): each box's data-id names its game, so the
+  // pick sees only games, then hands back the box to mark and focus.
+  const pickBox = (els, games, random = Math.random) => {
+    const chosen = pick(els.map((el) => games.find((g) => g.id === el.dataset.id)).filter(Boolean), random);
+    return chosen ? els.find((el) => el.dataset.id === chosen.id) : null;
+  };
+
   // The live count line. Reads as a sentence: "6 games fit 5 people", "2 games for dinner with one phone".
   function describe(shown, s) {
     let out = shown === 0 ? 'No games' : `${shown} ${shown === 1 ? 'game' : 'games'}`;
@@ -81,6 +88,6 @@
       '</a></li>';
   }
 
-  const api = { SITUATIONS, COUNTS, STYLES, ANY, LABEL, isGame, gamesOf, helpersOf, fitsPlayers, matches, filterGames, pick, describe, box, esc };
+  const api = { SITUATIONS, COUNTS, STYLES, ANY, LABEL, isGame, gamesOf, helpersOf, fitsPlayers, matches, filterGames, pick, pickBox, describe, box, esc };
   if (typeof window !== 'undefined') window.gnShelf = api;
 })();
