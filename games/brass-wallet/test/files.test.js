@@ -16,17 +16,21 @@ test('files: service worker VERSION matches the precached files (restamp with ma
 });
 test('files: touch targets, input and body sizes stay in the stylesheet rules', () => {
   const css = fs.readFileSync('public/styles.css', 'utf8');
-  assert.match(css, /\.btn\{[^}]*min-height:52px/); assert.match(css, /--xs:\.8125rem/);
+  // Buttons are the kit's f-btn; the dock and sheets keep them full width at the kit's 52px primary height.
+  assert.match(css, /\.dock \.f-btn,\.sheet \.f-btn\{width:100%;min-height:var\(--f-btn-h\)\}/); assert.match(css, /--xs:\.8125rem/);
+  assert.match(fs.readFileSync('public/family.css', 'utf8'), /--f-btn-h:52px/);
 });
 test('files: home links every game, head has og: tags and a noscript line, h1 reads as two words', () => {
   const app = fs.readFileSync('public/js/app.js', 'utf8'), html = fs.readFileSync('public/index.html', 'utf8');
-  assert.match(app, /href="https:\/\/gamenight\.hatethespurs\.com">All games</);
-  // Restyled (2026-12-03): the home footer is Credits only, so the games list is gone. The back link sits top-left.
-  assert.match(app, /<nav class="top"[^>]*><a class="link" href="https:\/\/gamenight\.hatethespurs\.com">All games<\/a><\/nav>/);
+  // Restyled (2026-12-03): the home footer is Credits only, so the games list is gone. Since 2026-12-10 the standard
+  // top bar carries All games on every screen.
+  assert.match(app, /const HUB = 'https:\/\/gamenight\.hatethespurs\.com\/'/);
+  assert.match(app, /<a class="f-header-home" href="\$\{HUB\}">All games<\/a>/);
   assert.match(app, />Brass <br>Wallet</);
   for (const p of ['og:title', 'og:description', 'og:image']) assert.match(html, new RegExp(`<meta property="${p}" content="[^"]+">`), p);
   assert.match(html, /og:image" content="https:\/\/[^"]+\/icons\/icon-512\.png"/); assert.ok(fs.existsSync('public/icons/icon-512.png'));
-  assert.match(html, /<noscript><p[^>]*>[^<]*JavaScript[^<]*<\/p><\/noscript>/);
+  assert.match(html, /<noscript><main id="main"[^>]*><p>[^<]*JavaScript[^<]*<\/p>/);
+  assert.match(html, /<body class="f-std">\s*<a class="f-skip" href="#main">/);
 });
 test('files: sheets are modal (screen inert, aria-modal, focus moves in) and tap sizes hold', () => {
   const app = fs.readFileSync('public/js/app.js', 'utf8'), css = fs.readFileSync('public/styles.css', 'utf8');

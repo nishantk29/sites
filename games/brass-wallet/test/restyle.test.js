@@ -1,5 +1,6 @@
-// The flat Geist restyle (2026-12-03): back link, Credits-only footer, one font, the kit's three button looks, the
-// five per-game variables, light and dark palettes, no textures, the kit copies, and text contrast in both palettes.
+// The flat Geist restyle (2026-12-03), moved onto the design standard (2026-12-10): the standard top bar, Credits-only
+// footer, one font, the kit's three button looks, the five per-game variables, light and dark palettes, no textures,
+// the kit copies, and text contrast in both palettes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,12 +14,13 @@ const shipped = ['public/styles.css', 'public/js/app.js', 'public/index.html', '
 // The home screen's markup: the start screen function, from its header to the next top-level function.
 const startScreen = app.slice(app.indexOf('function startScreen()'), app.indexOf('// Credits only'));
 
-test('back link: "All games" is the first thing on the home screen, top-left, and goes to the hub', () => {
-  const nav = startScreen.indexOf('<nav class="top"'), main = startScreen.indexOf('<main');
-  assert.ok(nav >= 0 && main > nav, 'the top nav comes before the main column');
-  assert.match(startScreen, /<nav class="top"[^>]*><a class="link" href="https:\/\/gamenight\.hatethespurs\.com">All games<\/a><\/nav>/);
-  assert.match(css, /\.top\{[^}]*padding:var\(--s3\) var\(--pad-r\) 0 var\(--pad-l\)/, 'the bar pads like the page');
-  assert.match(css, /\.top \.link\{min-height:44px\}/, 'the link keeps a 44px tap target');
+test('top bar: the standard bar (All games to the hub, the name, Help) sits first on every screen', () => {
+  const bar = app.match(/const topBar = \(\) => `([^`]*)`/)[1];
+  assert.match(bar, /^<header class="f-header f-header--std"><a class="f-header-home" href="\$\{HUB\}">All games<\/a><span class="f-header-title">Brass Wallet<\/span><a class="f-header-help" href="\/help" data-act="help">Help<\/a><\/header>$/);
+  assert.match(app, /const HUB = 'https:\/\/gamenight\.hatethespurs\.com\/'/);
+  assert.ok(app.includes('<div class="screen"${v && A.sheet ? \' inert\' : \'\'}>${topBar()}'), 'render puts the bar first in the screen');
+  assert.ok(!/<nav class="top"|<header class="bar"/.test(app), 'no header of its own');
+  assert.match(startScreen, /data-act="help">How to play<\/a>/, 'the home screen links How to play');
 });
 
 test('footer: Credits is the only thing in it, and it is a link-styled disclosure', () => {
@@ -44,14 +46,14 @@ test('one font: Geist is the only typeface named in the shipped CSS, markup and 
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/, 'every control inherits the page font');
 });
 
-test('buttons: only the kit looks (filled primary, outlined secondary, red-outlined danger), sentence case', () => {
+test('buttons: only the kit looks (f-btn primary, secondary, danger), sentence case', () => {
   const used = new Set();
-  for (const [, t] of shipped) for (const m of t.matchAll(/class="btn([^"]*)"/g)) for (const c of m[1].trim().split(/\s+/).filter(Boolean)) used.add(c);
-  assert.deepEqual([...used].filter((c) => !['pri', 'sec', 'danger'].includes(c)), [], 'a button class outside the three looks');
-  for (const sel of css.matchAll(/\.btn\.([\w-]+)/g)) assert.ok(['pri', 'sec', 'danger'].includes(sel[1]), 'css .btn.' + sel[1]);
-  assert.match(css, /\.btn\.pri\{background:var\(--acc\);border-color:var\(--acc\);color:var\(--on\)\}/);
-  assert.match(css, /\.btn\.sec\{background:transparent;border-color:var\(--hair2\)/);
-  assert.match(css, /\.btn\.danger\{background:transparent;border-color:var\(--danger\);color:var\(--danger\)\}/);
+  let n = 0;
+  for (const [, t] of shipped) for (const m of t.matchAll(/class="f-btn([^"]*)"/g)) { n++; for (const c of m[1].trim().split(/\s+/).filter(Boolean)) used.add(c); }
+  assert.ok(n >= 15, 'the screens use the kit buttons');
+  assert.deepEqual([...used].filter((c) => !['f-btn--primary', 'f-btn--secondary', 'f-btn--danger'].includes(c)), [], 'a button class outside the three looks');
+  for (const [f, t] of shipped) assert.doesNotMatch(t, /class="btn[ "]|\.btn[.{:\[ ]/, f + ' still has its own button class');
+  assert.doesNotMatch(css, /\.f-btn--(primary|secondary|danger)\{/, 'the looks come from the kit, not this file');
   assert.ok(!/text-transform:\s*uppercase/.test(css.replace(/\.field input\{[^}]*\}/, '')), 'no all-caps labels');
 });
 
@@ -69,7 +71,7 @@ test('the five per-game variables are set on :root, in both palettes', () => {
 
 test('colour: paper by default, the brown and gold palette in dark mode, guarded like the other games', () => {
   assert.match(css, /@media \(prefers-color-scheme: dark\)\{\s*:root:not\(\[data-theme="light"\]\)\{/);
-  assert.match(css, /:root\[data-theme="dark"\]\{/);
+  assert.doesNotMatch(css, /:root\[data-theme="dark"\]/, 'nothing sets data-theme, so there is no forced dark block (as on Last Letter)');
   assert.match(html, /<meta name="color-scheme" content="light dark">/);
   assert.match(html, /<meta name="theme-color" content="#F6F1E7" media="\(prefers-color-scheme: light\)">/);
   assert.match(html, /<meta name="theme-color" content="#1C1A17" media="\(prefers-color-scheme: dark\)">/);
@@ -120,7 +122,7 @@ function palette(block) {
   return vars;
 }
 const lightBlock = css.slice(css.indexOf(':root{'), css.indexOf('@media (prefers-color-scheme: dark)'));
-const darkBlock = css.slice(css.indexOf('@media (prefers-color-scheme: dark)'), css.indexOf(':root[data-theme="dark"]'));
+const darkBlock = css.slice(css.indexOf('@media (prefers-color-scheme: dark)'), css.indexOf('/* the names the rest'));
 const parseC = (s) => { const m = s.match(/oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+)/); return oklch(Number(m[1]) / 100, Number(m[2]), Number(m[3])); };
 function resolve(vars, name) { let v = vars[name]; if (v && v.startsWith('var:')) v = vars[v.slice(4)]; return v; }
 for (const [label, block] of [['light', lightBlock], ['dark', darkBlock]]) {
