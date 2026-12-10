@@ -8,15 +8,7 @@ import { mergePeople } from '../src/member-page.js';
 const read = (rel) => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8'));
 const zips = read('../data/geo/nyc-zips.json');
 const roster = mergePeople(politicians, read('../data/roster/members.json'));
-const zctaCd = read('../data/roster/zip-to-district.json').lookup;
-// One Congress member with votes and bills, so the page with data is covered without the built assets.
-const pageData = {
-  A000370: {
-    votes: [{ voteId: 'house-119-1-2', position: 'Aye', question: 'On Passage', result: 'Passed', date: '2025-01-03', sourceUrl: 'https://clerk.house.gov/evs/2025/roll002.xml' }],
-    bills: { sponsor: [{ id: '119-hr-1', title: 'Example Jobs Act', url: 'https://www.congress.gov/bill/119th-congress/house-bill/1', latestActionDate: '2025-02-01', latestAction: 'Referred to committee' }], cosponsor: [] },
-  },
-};
-const app = createApp(politicians, { seats, zips, rosterPeople: roster, zctaCd, pageData });
+const app = createApp(politicians, { seats, zips, rosterPeople: roster });
 const page = async (path) => {
   const res = await app.fetch(new Request(`https://promises.example${path}`));
   return { status: res.status, html: await res.text() };
@@ -27,12 +19,11 @@ const adams = politicians.find((p) => p.id === 'eric-adams');
 const mayors = seats.find((s) => s.holders.some((h) => h.politicianId === 'zohran-mamdani'));
 const firstItem = mamdani.items[0].id;
 const council = roster.find((p) => /council/i.test(p.chamber || p.office || '') && !p.items?.length);
-const houseNoData = roster.find((p) => p.chamber === 'house' && p.id !== 'A000370');
 
 const PATHS = [
-  '/', '/?office=senate', '/?office=house', '/?office=council', '/?office=citywide', '/?q=zzzz', '/?zip=10001', '/?zip=99999', '/?page=2',
+  '/', '/?office=mayor', '/?office=borough', '/?office=council', '/?office=citywide', '/?q=zzzz', '/?zip=10001', '/?zip=99999',
   '/zohran-mamdani/', '/eric-adams/', '/bill-de-blasio/', '/zohran-mamdani/?topic=nope', `/zohran-mamdani/${firstItem}/`,
-  '/A000370/', `/${houseNoData.id}/`, `/${council.id}/`,
+  `/${council.id}/`, '/B001314/',
   '/credits/', '/about-the-score/', '/methodology/', '/nobody/',
 ];
 
@@ -49,9 +40,8 @@ describe('no page shows a broken value', () => {
     }
   });
 
-  it('a Congress page names where its term dates come from and gives a plain day count', async () => {
-    const { html } = await page('/A000370/');
-    expect(html).toMatch(/In office since [A-Z][a-z]+ \d{1,2}, \d{4}\./);
+  it('a Council page gives a plain day count and no NaN', async () => {
+    const { html } = await page(`/${council.id}/`);
     expect(html).not.toContain('day NaN');
   });
 });
@@ -116,7 +106,6 @@ describe('plain sentences', () => {
   it('source links read as names, not addresses', () => {
     expect(sourceLabel('https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page')).toBe('NYC Green Book, Mayors of the City of New York');
     expect(sourceLabel('https://en.wikipedia.org/wiki/Bill_de_Blasio')).toBe('Bill de Blasio, Wikipedia');
-    expect(sourceLabel('https://unitedstates.github.io/congress-legislators/legislators-current.json')).toBe('Congress legislators data, unitedstates project');
     expect(sourceLabel('https://www.nyc.gov/mayors-office/news/2026/01/mayor-zohran-mamdani-inaugural-address')).toBe('Office of the Mayor, nyc.gov');
     expect(sourceLabel('https://www.nyc.gov/assets/home/downloads/pdf/schedules/mayors_monthly_schedule_201401.pdf')).toBe('Mayor’s public schedule, nyc.gov (PDF)');
   });

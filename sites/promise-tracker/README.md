@@ -18,11 +18,11 @@ data/sources-log.json        generated: every cited URL with its fetch time and 
 data/seats/<seat>.json        who held each office, newest first (for the comparison)
 data/geo/                    NYC borough outlines and ZIP codes (NYC Open Data)
 data/roster/                  generated snapshot of sitting officials and seat history
-data/congress/                generated votes and bills (see coverage.json)
+data/congress/                Congress votes and bills, kept for reference; not shipped or shown
 schema/politician.schema.json, schema/seat.schema.json
 scripts/                     build-registry, build-sources-log, build-og, validate, helpers
 scripts/roster/               build the official roster, seat history, channels and indexes
-scripts/congress/             build House/Senate roll calls and Congress.gov bills
+scripts/congress/             offline tools for House/Senate roll calls and bills (no longer run or shipped)
 src/worker.js                Worker entry (fetch + scheduled)
 src/app.js                   routing
 src/render.js                HTML pages
@@ -257,11 +257,11 @@ Worked example. **This is fictional.** The person, the city and the URLs below d
 `test/fixtures/politicians/dummy-official.json` is a second fake file used only by the tests. The test builds a registry that includes it and checks that `/dummy-official/` renders and that the index lists both politicians. That proves no code change is needed. The fixture is not shipped.
 
 
-## Roster and legislation data
+## Roster data
 
-A separate data layer lists every current U.S. senator, House member and delegate, plus NYC citywide officials, borough presidents and Council members, with verified official channels, seat history, search indexes, and a Census ZCTA-to-congressional-district lookup. Votes and bills are built from House Clerk and Senate roll-call XML and, when `CONGRESS_GOV_API_KEY` is set, the Congress.gov API. Pages should read this data through `src/roster-data.js`. This layer does not add politician promise files; members without sourced promises are flagged.
+The site tracks New York City officials only: the mayor, citywide officials, borough presidents and Council members, from `data/roster/`. Members of the U.S. Congress are not shown anywhere: the Congress rows in `data/roster/` and everything in `data/congress/` stay in the repo for reference, but the build drops them and ships none of it. The ZIP lookup uses USPS ZIP ranges to name the borough president, plus the mayor and citywide officials; Council districts are not looked up because no district map is held.
 
-Build with `npm run build:roster` and `npm run build:legislation`. A weekly GitHub Action (see `ci/weekly-ingest.yml`) is meant to rebuild the data and `POST` it to `/ingest`. Details, sources, coverage counts and known gaps are in [docs/data-layer.md](docs/data-layer.md).
+Build with `npm run build:roster`. A weekly GitHub Action (see `ci/weekly-ingest.yml`) rebuilds the roster and `POST`s the NYC part to `/ingest`. Details, sources and known gaps are in [docs/data-layer.md](docs/data-layer.md).
 
 ## Sourcing rules
 

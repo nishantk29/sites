@@ -22,6 +22,9 @@ export function staticCacheControl(pathname: string): string {
   if (/^\/assets\/.+-[A-Z0-9]{8,}\.(js|css)$/i.test(pathname)) return 'public, max-age=31536000, immutable';
   if (pathname.startsWith('/fonts/')) return 'public, max-age=31536000, immutable';
   if (pathname.endsWith('.html') || pathname === '/') return 'no-cache';
+  // Unversioned css/js (the /ds design system, site css) revalidate on every load (ETag makes that a 304): a visitor must never
+  // hold an old stylesheet next to new markup. Images and the unversioned /ds fonts may be held for a day.
+  if (/\.(css|js|mjs|json|webmanifest)$/.test(pathname)) return 'no-cache';
   return 'public, max-age=86400';
 }
 

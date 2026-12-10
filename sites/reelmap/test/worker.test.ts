@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { handle } from '../src/worker/app';
+import { handle, staticCacheControl } from '../src/worker/app';
 import { resetLimits, TITLE_TTL, TTL, type Env } from '../src/worker/api';
 import { fixtureProviders, fixtureRegions, fixtureSearch, fixtureTitle } from '../src/fixtures';
 
@@ -248,5 +248,18 @@ describe('headers and CORS', () => {
     let last: Response | null = null;
     for (let i = 0; i < 125; i++) last = await get('/api/meta', env(), { headers: { 'CF-Connecting-IP': '203.0.113.9' } });
     expect(last!.status).toBe(429);
+  });
+});
+
+describe('static cache policy', () => {
+  it('lets only content-hashed files and the fonts be held long', () => {
+    expect(staticCacheControl('/assets/app-D3YNYXWY.js')).toContain('immutable');
+    expect(staticCacheControl('/assets/app-JTUNYHBV.css')).toContain('immutable');
+    expect(staticCacheControl('/fonts/geist-var.woff2')).toContain('immutable');
+  });
+  it('revalidates html and every unversioned stylesheet or script, so old CSS never sits next to new markup', () => {
+    for (const p of ['/', '/index.html', '/ds/css/chrome.css', '/ds/css/tokens.css', '/site.css', '/app.js', '/manifest.webmanifest']) {
+      expect(staticCacheControl(p), p).toBe('no-cache');
+    }
   });
 });
