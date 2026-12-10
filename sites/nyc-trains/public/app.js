@@ -364,9 +364,10 @@ function wire() {
   // Tapping the dim backdrop closes the sheet.
   els.picker.addEventListener('click', (e) => { if (e.target === els.picker) els.picker.close(); });
   // Coming back to the tab (or the page being restored from the back-forward cache) refetches at once and restarts the 20 s timer.
-  let lastWake = 0;
-  const wake = () => {
-    if (document.hidden || Date.now() - lastWake < 1000) return;
+  let lastWake = Date.now(); // the page load itself already fetched
+  const wake = (e) => {
+    // visibilitychange fires once per return; focus and pageshow often follow it, so those are de-duplicated.
+    if (document.hidden || (e.type !== 'visibilitychange' && Date.now() - lastWake < 1000) || (e.type === 'pageshow' && !e.persisted)) return;
     lastWake = Date.now();
     schedule();
     refresh();

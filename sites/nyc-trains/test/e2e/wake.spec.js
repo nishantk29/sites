@@ -21,6 +21,6 @@ test('returning to the tab refetches immediately; a hung refresh shows the error
   await expect.poll(() => calls).toBeGreaterThan(before);
   hang = true;
   await page.waitForTimeout(1100);
-  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  await page.evaluate(() => window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true })));
   await expect(page.getByText('Couldn’t update arrivals, so these times may be out of date.')).toBeVisible({ timeout: 15_000 });
 });
