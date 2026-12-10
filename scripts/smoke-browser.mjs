@@ -70,7 +70,8 @@ for (const app of process.argv.slice(2)) {
       out.gradient = [...document.querySelectorAll('main *, section *, article *, button')].filter((e) => /gradient/.test(getComputedStyle(e).backgroundImage) && getComputedStyle(e).position !== 'fixed' && getComputedStyle(e).position !== 'absolute').length;
       // Family look: the page ground is light paper in the light scheme, buttons carry a 3px ink outline,
       // and at least one surface has the hard offset shadow (no blur).
-      const lum = (c) => { const m = c.match(/[\d.]+/g); if (!m) return 1; const [r, g, b] = m.slice(0, 3).map(Number); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+      // Any CSS colour (rgb, oklch, color-mix...) through a 1px canvas, so a palette written in oklch reads right.
+      const lum = (c) => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 1, 1); const [r, g, b] = x.getImageData(0, 0, 1, 1).data; return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
       let ground = getComputedStyle(document.body).backgroundColor;
       if (/rgba\(.*, 0\)|transparent/.test(ground)) ground = getComputedStyle(document.documentElement).backgroundColor;
       out.groundLum = lum(ground);

@@ -32,7 +32,8 @@
         { "name": "Brass: Birmingham", "by": "Roxley (publisher)", "url": "https://en.wikipedia.org/wiki/Brass:_Birmingham", "kind": "game" }
       ],
       "reusedCode": [
-        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] }
+        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] },
+        { "name": "Instrument Serif (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/fonts/instrument-serif-400.woff2", "public/fonts/LICENSE-instrument-serif.txt"] }
       ],
       "note": "An unofficial companion app. It uses no Roxley art and copies no rules text; the numbers come from the Roxley rulebook v2018.11 (per the README). scripts/fonts/src holds Bitter, which is not shipped in public/."
     },
@@ -101,7 +102,8 @@
       "title": "Imposter Night",
       "inspiredBy": [],
       "reusedCode": [
-        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] }
+        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] },
+        { "name": "Instrument Serif (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/fonts/instrument-serif-400.woff2", "public/fonts/LICENSE-instrument-serif.txt"] }
       ],
       "note": "The repo compares Imposter Night with The Odd Card and Mafia Night but names no source game. The drawing-and-vote mechanic is not credited until the author confirms an inspiration."
     },
