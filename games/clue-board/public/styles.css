@@ -6,13 +6,12 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){--f-danger:#FF8F88;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
 }
-:root[data-theme="dark"]{--f-danger:#FF8F88;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 button,input,select,textarea,summary{font-family:inherit}
 html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding:0 0 env(safe-area-inset-bottom)}
+body{margin:0;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding-bottom:env(safe-area-inset-bottom)}
 a{color:inherit;text-underline-offset:3px}
 
 /* buttons: the three family looks with the hub's 3px ink outline and 4px corners */
@@ -25,8 +24,24 @@ a{color:inherit;text-underline-offset:3px}
 .f-btn[aria-pressed="true"]{background:var(--f-accent);border-color:var(--f-ink);color:var(--f-on-accent)}
 .f-btn[disabled]{opacity:.5}
 
-.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s4) max(var(--f-s4),env(safe-area-inset-left));min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
-.wrap.game{width:min(100%,88rem)}
+/* Layout comes from the kit (docs/design-standard.md): .f-wrap holds a lead pane (the hero, the board, the clue) and a
+   side pane (everything you act on). They stack on a phone and sit side by side on a laptop or a phone held sideways.
+   The game screen has a row across the top for the room bar, and the board gets three quarters of a wider frame so
+   six categories fit. The body's f-std class carries the safe-area insets. */
+.f-wrap{min-height:calc(100svh - var(--f-header-h))}
+.play-top{grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--f-s3)}
+.f-wrap--play .f-pane--lead{flex:0 0 auto}
+.f-wrap--play .f-pane--side{flex:1 1 auto}
+.f-wrap.game{--f-frame:88rem}
+@media (min-width:60rem){
+  .f-wrap.game{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+  .f-pane--lead .wordmark{font-size:clamp(3.5rem,1rem + 4vw,5.5rem)}
+}
+@media (orientation:landscape) and (max-height:36rem){
+  .f-pane--lead .wordmark{font-size:2.75rem}
+}
+.hero{justify-items:start;gap:var(--f-s4)}
+.hero .lede{font-weight:500}
 .wordmark,.screen-title,h1,h2,h3{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:break-word;hyphens:none}
 .wordmark{font-size:clamp(3rem,1.6rem + 6vw,5.5rem);line-height:.92;letter-spacing:-.045em}
 .screen-title{font-size:var(--f-fs-xl);line-height:1.05;letter-spacing:-.03em}

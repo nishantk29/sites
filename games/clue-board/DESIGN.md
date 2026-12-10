@@ -9,9 +9,15 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 | `--f-accent` | `#6B3FA0` (violet; a fill only: tiles, the clue card, the player in control) |
 | `--f-on-accent` | `#FFFFFF` (7.4:1 on the accent) |
 | `--f-display-font` | `"Geist"` |
-| `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`. Follows the phone, no toggle (`data-theme` is a test override only) |
+| `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`. Follows the phone, no toggle |
 
 Also set, as the hub does: `--f-line` (ink, for the outlined buttons), `--f-danger` (`#A4161A` light, `#FF8F88` dark, both 4.5:1 or better on paper), `--paper-2` (a raised panel) and `--muted` (7.7:1 light, 8.6:1 dark).
+
+## Page shell
+
+Every page wears the standard top bar (`public/js/header.js`, docs/design-standard.md): All games, Clue Board, Help. Help opens How to play in place, so a game in progress is never lost, and `/help` is the same text as a page of its own. The 404 is the kit's template.
+
+Every screen is the kit's frame (`screen()` in `public/js/dom.js`): a lead pane (the hero, the board or the clue) and a side pane (everything you act on). On a phone they stack in that order. From 60rem wide, and on a phone held sideways, they sit side by side. The game screen puts the room bar in a row across the top, widens the frame to 88rem and gives the board three quarters of it, with the scores and the Host's tools at the right. The body's `f-std` class carries the safe-area insets.
 
 ## The pieces
 
