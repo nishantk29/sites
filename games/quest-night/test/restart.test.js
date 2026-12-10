@@ -150,3 +150,12 @@ test('restart works from the end screen and while paused', () => {
   assert.ok(act(room, ids[0], { type: 'restart' }, rng).ok);
   assert.equal(room.paused, null);
 });
+
+test('restart seats late watchers only up to 10 players, like Play again; the rest keep watching (mechanics audit B #6)', () => {
+  const t = table(10, { merlin: true });
+  const late = reduce(t.room, { anon: true }, { type: 'join', name: 'Late' }, t.rng).data.playerId;
+  assert.ok(t.room.players.find((p) => p.id === late).watch, 'joined mid-game: watching');
+  assert.ok(act(t.room, t.ids[0], { type: 'restart' }, t.rng).ok, 'restart no longer refuses an 11th seat');
+  assert.equal(t.room.players.filter((p) => !p.watch).length, 10);
+  assert.ok(t.room.players.find((p) => p.id === late).watch, 'the 11th keeps watching');
+});
