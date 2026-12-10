@@ -50,10 +50,10 @@ const attribution = () =>
     'data',
     'Data',
     h(
-      'p',
+      'div',
       { class: 'tmdb-line' },
       h('a', { class: 'tmdb', href: 'https://www.themoviedb.org', rel: 'noopener', target: '_blank' }, h('img', { class: 'tmdb-logo', src: '/img/tmdb-logo.svg', width: 108, height: 14, alt: 'TMDB' })),
-      ' This product uses the TMDB API but is not endorsed or certified by TMDB.',
+      h('p', null, 'This product uses the TMDB API but is not endorsed or certified by TMDB.'),
     ),
   );
 

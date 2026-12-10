@@ -453,15 +453,18 @@ test.describe('layout', () => {
     expect(search.width).toBeGreaterThan(300);
   });
 
-  test('country chips and the back link are 44px targets at every size', async ({ page }) => {
+  test('the back link is a 44px target, country chips, type chips and icon buttons are 52px, at every size', async ({ page }) => {
     for (const size of sizes) {
       await page.setViewportSize({ width: size.width, height: size.height });
       await page.goto('/title/movie/900110');
       await expect(page.locator('.cc').first()).toBeVisible();
-      for (const b of [page.locator('.back'), page.locator('.cc').first(), page.getByRole('button', { name: /^Stream \d+$/ })]) {
+      const back = (await page.locator('.back').boundingBox())!;
+      expect(back.width).toBeGreaterThanOrEqual(44);
+      expect(back.height).toBeGreaterThanOrEqual(44);
+      for (const b of [page.locator('.cc').first(), page.getByRole('button', { name: /^Stream \d+$/ }), page.getByTestId('only-mine'), page.getByTestId('copy-link'), page.locator('.cc-more').first()]) {
         const r = (await b.boundingBox())!;
-        expect(r.width).toBeGreaterThanOrEqual(44);
-        expect(r.height).toBeGreaterThanOrEqual(44);
+        expect(r.width).toBeGreaterThanOrEqual(52);
+        expect(r.height).toBeGreaterThanOrEqual(52);
       }
     }
   });
@@ -492,4 +495,98 @@ test('security headers and input validation', async ({ request }) => {
   expect(h['x-content-type-options']).toBe('nosniff');
   expect(h['referrer-policy']).toBe('strict-origin-when-cross-origin');
   expect((await request.get('/api/title/movie/abc')).status()).toBe(400);
+});
+
+test.describe('design floor: sizes, weights, labels', () => {
+  test.use({ allowConsole: /404/ }); // the not-found page's own status
+  test.skip(!preview, 'uses sample titles');
+  const pages = ['/', '/search?q=the', '/title/movie/900110', '/about', '/nowhere'];
+
+  test('controls are 52px, no text is under 15px (SVG included), weights are 400, 700 or 900, nothing overflows', async ({ page }) => {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
+      for (const path of pages) {
+        await page.goto(path);
+        await expect(page.locator('main')).toBeVisible();
+        await page.waitForTimeout(300);
+        const r = await page.evaluate(() => {
+          const bad = { short: [] as string[], small: [] as string[], weights: [] as string[] };
+          for (const el of document.querySelectorAll<HTMLElement>('body *')) {
+            const cs = getComputedStyle(el);
+            const box = el.getBoundingClientRect();
+            if (!box.width || !box.height || cs.display === 'none' || cs.visibility === 'hidden') continue;
+            const name = `${el.tagName}.${(el as unknown as SVGElement).className instanceof SVGAnimatedString ? '' : el.className}`;
+            const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim());
+            if (own && !(cs.position === 'absolute' && box.width <= 1)) {
+              if (parseFloat(cs.fontSize) < 15) bad.small.push(`${name} ${cs.fontSize}`);
+              if (!['400', '700', '900'].includes(cs.fontWeight)) bad.weights.push(`${name} ${cs.fontWeight}`);
+            }
+            const control = el.matches('button, select, input:not([type=checkbox]):not([type=radio]), .nk-btn');
+            if (control && cs.position !== 'absolute' && !el.closest('.nk-top, .nk-foot, .tip') && box.height < 51.5) bad.short.push(`${name} ${box.height}`);
+          }
+          return { ...bad, overflow: document.documentElement.scrollWidth - innerWidth };
+        });
+        expect(r, `${path} at ${width}px`).toEqual({ short: [], small: [], weights: [], overflow: 0 });
+      }
+    }
+  });
+
+  test('My services and My VPN keep their text labels in one compact row on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const a = page.getByTestId('open-services');
+    const b = page.getByTestId('open-settings');
+    await expect(a).toContainText('My services');
+    await expect(b).toContainText('My VPN');
+    const ra = (await a.boundingBox())!;
+    const rb = (await b.boundingBox())!;
+    expect(Math.abs(ra.y - rb.y)).toBeLessThan(1);
+    expect(ra.height).toBeGreaterThanOrEqual(52);
+    expect(ra.width).toBeGreaterThan(100);
+  });
+
+  test('the country filter spans the chip row and card width; Show more is the standard secondary button', async ({ page }) => {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/title/movie/900110');
+      const toolbar = (await page.locator('.toolbar').boundingBox())!;
+      const field = (await page.locator('.country-field').boundingBox())!;
+      expect(Math.abs(field.width - toolbar.width)).toBeLessThan(2);
+      const more = page.locator('.cc-more').first();
+      await expect(more).toHaveClass(/nk-btn--secondary/);
+      expect(await more.evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe('solid');
+    }
+  });
+
+  test('the "Press /" hint is hidden on a phone and shown on a laptop', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await expect(page.locator('.search-hint')).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    if (await page.evaluate(() => matchMedia('(pointer: fine)').matches)) await expect(page.locator('.search-hint')).toBeVisible();
+  });
+
+  test('poster shadows are light in dark mode, not black', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    const sh = await page.locator('.card-title .poster').first().evaluate((el) => getComputedStyle(el).boxShadow);
+    expect(sh).not.toContain('rgb(0, 0, 0)');
+    expect(sh).toContain('rgb(244, 239, 230)');
+  });
+
+  test('About: the TMDB logo sits on its own line above the notice, smaller than Reelmap\'s mark', async ({ page }) => {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/about');
+      const logo = (await page.locator('.tmdb-logo').boundingBox())!;
+      const text = page.getByText('This product uses the TMDB API but is not endorsed or certified by TMDB.');
+      const t = (await text.boundingBox())!;
+      expect(t.y).toBeGreaterThanOrEqual(logo.y + logo.height - 1);
+      const lines = await text.evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
+      expect(lines).toBeLessThanOrEqual(2);
+      const brand = (await page.locator('.nk-top__icon').boundingBox())!;
+      expect(logo.height).toBeLessThan(brand.height);
+    }
+  });
 });
