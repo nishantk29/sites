@@ -46,11 +46,8 @@ button,input,select,textarea,fieldset,summary{font-family:inherit}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 button:disabled{opacity:.5;cursor:default}
 
-.f-header{border-bottom:3px solid var(--f-ink)}
-.f-header-title{font-size:var(--f-fs-md);font-weight:900;letter-spacing:-.03em;line-height:1}
-
-.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) var(--f-s4) var(--f-s5);min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
-.wrap.play{min-height:calc(100svh - var(--f-header-h) - 3px)}
+/* Layout, the top bar and the boxes' outline and shadow come from the kit (.f-wrap, .f-pane, .f-header--std, .f-box, .f-hero). */
+.f-wrap{min-height:calc(100svh - var(--f-header-h))}
 .wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:anywhere}
 h1:focus,h2:focus{outline:none}
 .wordmark{font-size:clamp(2.75rem,1.6rem + 5.5vw,4.25rem);line-height:.92;letter-spacing:-.045em}
@@ -61,11 +58,9 @@ h1:focus,h2:focus{outline:none}
 .stack{display:grid;gap:var(--f-s4)}
 .row{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .row .f-btn{flex:1 1 auto}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* hard-offset ink shadow, no blur: the hub's card look */
 .hero,.qcard,.saved-item{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
-.hero{display:grid;gap:var(--f-s3);padding:var(--f-s5);background:var(--f-accent);margin-right:5px}
 
 /* Start screen: radio inputs stay in the tab order; the label is the 44px+ target. */
 .choice{border:0;margin:0;padding:0;display:grid;gap:var(--f-s2);min-width:0}
@@ -84,7 +79,7 @@ textarea.field-input{resize:vertical}
 .field-input:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 
 /* Play screen: the question is the standout. */
-.qcard{flex:1 1 auto;container-type:inline-size;display:flex;align-items:center;justify-content:center;min-height:12rem;padding:var(--f-s5) var(--f-s4);background:var(--f-accent);margin-right:5px}
+.qcard{flex:1 1 auto;container-type:inline-size;display:flex;align-items:center;justify-content:center;min-height:12rem;padding:var(--f-s5) var(--f-s4);background:var(--f-accent)}
 /* The question is sized to the card, not the window, so it never balloons on a laptop. The cap keeps the longest
    word in the bank (13 letters) on one line, so words wrap whole instead of breaking mid-word. On a short screen
    (a phone on its side) the height caps it too. */
@@ -103,37 +98,24 @@ textarea.field-input{resize:vertical}
 .steps strong{font-weight:800}
 .goal{font-weight:700}
 
-.saved-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s4);margin-right:5px}
+.saved-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s4)}
 .saved-item{padding:var(--f-s4);display:grid;gap:var(--f-s3);background:var(--paper-2)}
 .saved-text{font-family:var(--f-display-font);font-weight:700;font-size:var(--f-fs-md);line-height:1.3;margin:0}
 .saved-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);flex-wrap:wrap}
 
-/* Every screen is a lead pane (title card, or the question) and a side pane (the form, list or controls).
-   They stack on phones. From 60rem wide, and on a phone held sideways, they sit side by side in a 76rem frame,
-   the same structure as Last Letter. */
-.pane{display:flex;flex-direction:column;gap:var(--f-s4);min-width:0}
-.pane.side{flex:1 1 auto}
-.wrap.play .pane.lead{flex:1 1 auto}
-.wrap.play .pane.side{flex:0 0 auto}
-@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .wrap{width:min(100%,76rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s7);align-items:start}
-  .wrap.play{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:stretch}
-  .f-header{padding-left:max(var(--f-s4),calc((100% - 76rem) / 2 + var(--f-s4)));padding-right:max(var(--f-s4),calc((100% - 76rem) / 2 + var(--f-s4)))}
-  .pane.lead{position:sticky;top:var(--f-s4)}
-  .wrap.play .pane.lead{position:static}
-  .pane.side{min-height:100%}
-}
+/* Every screen is a lead pane (title card, or the question) and a side pane (the form, list or controls), from
+   the kit: they stack on phones and sit side by side from 60rem and on a phone held sideways, as on Last Letter.
+   The play screen's question card takes the lead pane's height. */
+.f-wrap--play .f-pane--lead{flex:1 1 auto}
+.f-wrap--play .f-pane--side{flex:0 0 auto}
 @media (min-width:60rem){
-  .wrap{padding:var(--f-s6)}
-  .pane.lead .hero{min-height:calc(100svh - var(--f-s6) * 2 - 5px);align-content:end;padding:var(--f-s6)}
-  .pane.lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
-  .wrap.play .qcard{padding:var(--f-s6)}
+  .f-pane--lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
+  .f-wrap--play .qcard{padding:var(--f-s6)}
 }
 @media (orientation:landscape) and (max-height:36rem){
-  .wrap{padding:var(--f-s3) var(--f-s4)}
   .qcard{min-height:8rem;padding:var(--f-s4)}
   .wordmark{font-size:clamp(2.25rem,1.5rem + 3vw,3.25rem)}
 }
 
 /* Rooms (online.js): the make-or-join forms stack inside the side pane, which is already the narrow column. */
-.pane .rm-entry{grid-template-columns:1fr}
+.f-pane .rm-entry{grid-template-columns:1fr}

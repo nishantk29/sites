@@ -90,12 +90,6 @@
     "count": 1
   },
   {
-    "app": "games/table-questions",
-    "rule": "forbidden-root-var",
-    "note": "404.html",
-    "count": 3
-  },
-  {
     "app": "sites/front-page",
     "rule": "forbidden-root-var",
     "note": "ds/css/tokens.css",

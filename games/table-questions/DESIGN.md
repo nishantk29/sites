@@ -32,22 +32,27 @@ The question card: peach, ink outline, hard shadow, and the question in Geist 90
 Each screen is a lead pane and a side pane, the same structure as Last Letter:
 
 - Start: the peach title card leads; the crowd, level, people and names form sits beside it.
-- Play: the question card leads; Keep and Pick someone, then Pass and Next question at the bottom, then a quieter row with Change level, How to play and New game.
+- Play: the question card leads; Keep and Pick someone, then Pass and Next question at the bottom, then a quieter row with Change level, Saved (n) and New game.
 - Change level, Saved questions and How to play: the heading and its note lead; the options, list or steps sit beside them.
 
-On phones the panes stack. From 60rem wide, and on a phone held sideways, they sit side by side inside a 76rem frame, the header bar lines up with that frame, and the title card fills the height of the screen.
+On phones the panes stack. From 60rem wide, and on a phone held sideways, they sit side by side inside a 76rem frame, the header bar lines up with that frame, and the title card fills the height of the screen. The layout comes from the kit (`f-wrap`, `f-pane--lead`, `f-pane--side`, `f-wrap--play`), as in `docs/design-standard.md`.
+
+## Page shell
+
+- Every screen, the room pages included, starts with the standard top bar from `public/js/header.js`: All games, the name, Help. Help opens How to play in place, so a game in progress is not lost, and comes back to the screen it was opened from.
+- `public/help.html` is the same How to play as a page, for anyone who opens /help directly. `public/404.html` is the kit template. Both take their tokens from `styles.css`.
+- The play screen has a hidden heading for screen readers; Saved (n) sits in the quiet row beside Change level.
 
 ## Exceptions
 
 - A chosen option (crowd, level, current level) is filled with ink, not the accent, so the accent stays on one button.
 - The peach cards keep ink text in dark mode (the on-accent colour does not change), with the outline in the paper ink.
-- The 404 page repeats the tokens inline, because it loads before any game CSS.
 
 ## Rooms
 
 Play on everyone’s phones uses the shared room screens from `packages/rooms` (make or join a room, the lobby with its code card, the room bar, Take over as Host, phone settings). Do not edit `public/rooms` or `src/rooms` here; edit the package and run `npm run sync-kit`.
 
 - The join page and the lobby keep this game's two panes: the peach title card or the code card leads, the form or the players and settings sit beside it.
-- The card page is the play screen again: the same peach question card leads, Keep and Pick someone, then Pass and the one primary, Next question. The quiet row holds Change level (Host only), How to play and Room. Room opens the players, Leave the room, End this game (Host) and this phone's settings in the side pane, with Back to questions as its one primary.
+- The card page is the play screen again: the same peach question card leads, Keep and Pick someone, then Pass and the one primary, Next question. The quiet row holds Change level (Host only), Saved (n) and Room; How to play is Help in the top bar. Room opens the players, Leave the room, End this game (Host) and this phone's settings in the side pane, with Back to questions as its one primary.
 - A new card slides in the same way as on one phone; focus stays on the button just tapped, and the question's live region reads the new card.
 - Phone settings here are animations, vibration and keep the screen on. There is no timer, so no sound.
