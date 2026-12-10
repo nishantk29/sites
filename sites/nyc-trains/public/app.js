@@ -256,7 +256,7 @@ function renderResults() {
   });
   list = list.slice(0, 30);
   if (!state.stations.size) { els.results.innerHTML = '<li class="none">Loading stations…</li>'; return; }
-  if (!list.length) { els.results.innerHTML = '<li class="none">No stations match that name. Check the spelling, or type just part of it.</li>'; return; }
+  if (!list.length) { els.results.innerHTML = '<li class="none">No stations match. Check the spelling or type part of the name.</li>'; return; }
   els.results.innerHTML = list.map((s) => {
     const saved = state.stops.includes(s.id);
     const bullets = (s.routes || []).map((r) => bullet(s.sys, r)).join('');

@@ -73,7 +73,7 @@ export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number)
   const top = h(
     'div',
     { class: 'wrap title-top' },
-    h('a', { class: 'back', href: '/' }, icon('back'), 'Search'),
+    h('a', { class: 'back', href: '/' }, icon('back'), 'Back to search'),
     searchBox({
       compact: true,
       onPick: (it) => {
@@ -105,7 +105,7 @@ export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number)
         clear(
           body,
           missing
-            ? message('We could not find this title', 'It may have been removed from TMDB, or the link is wrong. Search for it again.', h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Go to search'))
+            ? message('Title not found', 'It may have been removed from TMDB, or the link is wrong. Search for it again.', h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Back to search'))
             : message("This title didn't load", 'Check your connection, then try again.', h('button', { class: 'nk-btn nk-btn--primary', type: 'button', onclick: load }, 'Try again')),
         );
       });

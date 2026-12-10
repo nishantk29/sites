@@ -13,7 +13,7 @@ All games: [gamenight.hatethespurs.com](https://gamenight.hatethespurs.com/)
 | Inspector | Hard | 4 | 8 | yes | 10 |
 | Mastermind | Expert | 5 | 8 | yes | 12 |
 
-Every peg has its own colour, letter and shape, so colour is never the only clue. Hints are optional and never penalised. The case file logs every guess, hint and deduction during play and in the final reveal. Codes you played in the last four hours are never dealt again.
+Every peg has its own color, letter and shape, so color is never the only clue. Hints are optional and never penalised. The case file logs every guess, hint and deduction during play and in the final reveal. Codes you played in the last four hours are never dealt again.
 
 ## Develop
 

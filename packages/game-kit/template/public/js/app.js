@@ -18,7 +18,7 @@ const screens = {
     h('p', { class: 'lede' }, '__TAGLINE__'),
     h('div', { class: 'spacer' }),
     h('div', { class: 'stack' },
-      h('button', { class: 'f-btn f-btn--primary', onclick: () => go('play') }, 'Start'),
+      h('button', { class: 'f-btn f-btn--primary', onclick: () => go('play') }, 'Start game'),
       h('button', { class: 'f-btn f-btn--secondary', onclick: () => go('how') }, 'How to play'),
       h('a', { class: 'f-btn f-btn--secondary', href: 'https://gamenight.hatethespurs.com/' }, 'All games'))),
   how: () => h('main', { class: 'wrap' },
@@ -29,7 +29,7 @@ const screens = {
   play: () => h('main', { class: 'wrap' },
     h('p', { class: 'big' }, 'Game goes here'),
     h('div', { class: 'spacer' }),
-    h('button', { class: 'f-btn f-btn--secondary', onclick: () => go('home') }, 'Quit')),
+    h('button', { class: 'f-btn f-btn--secondary', onclick: () => go('home') }, 'Leave game')),
 };
 
 function go(name) {

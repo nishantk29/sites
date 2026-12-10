@@ -138,8 +138,8 @@ function how() {
   const p = (...kids) => h('p', { class: 'lede' }, ...kids);
   return h('main', { class: 'wrap' }, title('How to play'),
     h('p', { class: 'lede goal' }, 'Have the highest score after the final clue.'),
-    p('One person is the Host. The Host runs the game on a phone or laptop, reads the clues out loud and judges the answers, but doesn’t play.'),
-    p('Everyone else joins on their own phone: tap ', b('Join a game'), ' and type the room code from the Host’s screen. To play with just one phone, the Host taps ', b('Play on one phone'), ' and taps the name of whoever calls out first.'),
+    p('One person is the Host. The Host taps ', b('Host a game'), ', runs the game on a phone or laptop, reads the clues out loud and judges the answers, but doesn’t play.'),
+    p('Everyone else joins on their own phone: tap ', b('Join a game'), ' and type the room code from the Host’s screen. To play with just one phone, the Host taps ', b('Play on one phone'), ' and taps the name of whoever calls out first. When everyone is in, the Host taps ', b('Start game'), '.'),
     h('ol', { class: 'steps' },
       h('li', {}, 'The player in control picks a clue from the board. A random player picks first.'),
       h('li', {}, 'The Host reads the clue out loud, then taps ', b('Open buzzers'), '.'),
@@ -212,7 +212,7 @@ function lobby() {
     if (teams) out.push(h('p', { class: 'muted' }, 'The Host set up teams. Pick your team next to your name above.'));
   }
   if (S.kind !== 'tv') out.push(settingsPanel({ only: PREFS }));
-  out.push(btn(S.kind === 'room' ? 'Leave the room' : 'Leave', leave));
+  out.push(btn('Leave game', leave));
   return h('main', { class: 'wrap lobby' }, out);
 }
 // Deal on the Host's device and send only the 6 or 12 categories and the one final the game uses, so the message stays small.

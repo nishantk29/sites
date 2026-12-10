@@ -153,7 +153,7 @@ test('when the Host’s phone is away, another player can take over after a shor
 
 test('unknown players and unstarted games are refused', () => {
   const { r, ids } = lobby(4);
-  assert.match(room.reduce(r, { playerId: 'zzz' }, { type: 'ready' }).error, /Join the room first/);
+  assert.match(room.reduce(r, { playerId: 'zzz' }, { type: 'ready' }).error, /Join the game first/);
   assert.match(go(r, ids[1], { type: 'ready' }).error, /not started/);
 });
 

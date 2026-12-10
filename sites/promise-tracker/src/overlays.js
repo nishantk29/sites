@@ -28,21 +28,21 @@ export function validateApproval(input, { person, candidate, today }) {
   if (!candidate || candidate.politicianId !== person.id) return fail('candidate does not belong to this politician');
   const item = (person.items || []).find((i) => i.id === input.itemId);
   if (!item) return fail('unknown item');
-  if (!STATUS_ORDER.includes(input.status)) return fail('status must be one of the five allowed values');
+  if (!STATUS_ORDER.includes(input.status)) return fail('Pick one of the five statuses.');
   const stage = input.stage || inferredStage(input.status);
-  if (!STAGE_ORDER.includes(stage)) return fail('stage must be one of the five allowed values');
+  if (!STAGE_ORDER.includes(stage)) return fail('Pick one of the five stages.');
   // Round-trip check: Date quietly rolls 2026-02-31 over to March, so the date must read back unchanged.
   const parsed = DATE_RE.test(input.date || '') ? new Date(`${input.date}T00:00:00Z`) : null;
-  if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== input.date) return fail('date must be a real YYYY-MM-DD');
-  if (input.date > today) return fail('date cannot be in the future');
+  if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== input.date) return fail('Enter a real date.');
+  if (input.date > today) return fail('The date can’t be in the future. Pick today or earlier.');
   // Former officials: the NYC feed carries the current administration's news, so an approval outside the term is refused.
-  if (person.termStart && input.date < person.termStart) return fail('date is before the term started');
-  if (person.termEnd && input.date > person.termEnd) return fail('date is after the term ended');
+  if (person.termStart && input.date < person.termStart) return fail('The date is before the term started. Pick a date inside the term.');
+  if (person.termEnd && input.date > person.termEnd) return fail('The date is after the term ended. Pick a date inside the term.');
   const rationale = String(input.rationale || '').trim();
-  if (rationale.length < 1 || rationale.length > 280) return fail('rationale must be 1 to 280 characters');
+  if (rationale.length < 1 || rationale.length > 280) return fail('Write a rationale of 1 to 280 characters.');
   let url;
   try { url = new URL(candidate.url); } catch { return fail('candidate URL is not valid'); }
-  if (url.protocol !== 'https:' || !ALLOWED_SOURCE_HOSTS.includes(url.hostname)) return fail('source host is not on the approved list');
+  if (url.protocol !== 'https:' || !ALLOWED_SOURCE_HOSTS.includes(url.hostname)) return fail('This source isn’t on the approved list of sites, so it can’t be approved here.');
   const quote = String(candidate.title || '').trim();
   if (!quote || quote.length > 300) return fail('candidate has no quotable title');
   return {
@@ -95,13 +95,13 @@ export function normaliseForQuote(text) {
 export async function verifyQuote(url, quote, fetchFn = globalThis.fetch) {
   try {
     const res = await fetchFn(url, { headers: { accept: 'text/html' }, redirect: 'follow', signal: AbortSignal.timeout(10_000) });
-    if (!res.ok) return { ok: false, reason: `source returned HTTP ${res.status}` };
+    if (!res.ok) return { ok: false, reason: `The source page returned HTTP ${res.status}. Try again later.` };
     const text = htmlToText(await res.text());
     return normaliseForQuote(text).includes(normaliseForQuote(quote))
       ? { ok: true }
-      : { ok: false, reason: 'quote not found word for word on the source page' };
+      : { ok: false, reason: 'The headline isn’t on the source page word for word. Open the page and check it.' };
   } catch (e) {
-    return { ok: false, reason: `source could not be read: ${String(e?.message || e).slice(0, 120)}` };
+    return { ok: false, reason: `The source page could not be read: ${String(e?.message || e).slice(0, 120)}` };
   }
 }
 

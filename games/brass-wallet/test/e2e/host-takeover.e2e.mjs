@@ -39,12 +39,12 @@ check(ann.view?.me.host === true && ann.view.seats.find((s) => s.name === 'Host'
 check(cal.view?.hostAway === null, 'Cal sees a host again');
 
 const old = phone(code, { hostKey }); await wait(500);
-check(/Another phone is the host/.test(old.last('fatal')?.error || ''), 'the old host key no longer works');
+check(/Another phone is the Host/.test(old.last('fatal')?.error || ''), 'the old host key no longer works');
 
 const calId = ann.view.seats.find((s) => s.name === 'Cal').id;
 ann.send({ type: 'handover', seat: calId }); await wait(600);
 check(!!cal.last('host')?.hostKey && cal.view?.me.host === true, 'Ann hands the table to Cal');
-check(/Cal is the host now/.test(ann.last('fatal')?.error || ''), 'Ann’s phone is told Cal is the host now');
+check(/Cal is the Host now/.test(ann.last('fatal')?.error || ''), 'Ann’s phone is told Cal is the Host now');
 check(cal.view.seats.every((s) => s.where === 'local'), 'every seat is on Cal’s phone');
 
 for (const p of [ann, cal, old]) try { p.ws.close(); } catch { /* closed */ }
