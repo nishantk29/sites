@@ -173,12 +173,14 @@ try {
   await open(cal.page); await shot(cal, 'more-pill-player-open-1280'); await cal.page.keyboard.press('Escape');
   await host.page.setViewportSize({ width: 390, height: 844 });
 
-  // ---- Leave game (player): the start screen, and the code brings the same seat back
+  // ---- Leave game (player): the start screen, the seat opens, and the code lets Cal take it back
   await open(cal.page);
   await cal.page.locator('.menu-sh [data-act="leave"]').click();
   L.check('player Leave game: back on the start screen, no pill', await visible(cal, 'Join a game') && (await cal.page.locator('.more-pill').count()) === 0);
   await cal.goto(`/?room=${code}`);
-  L.check('player: the code brings Cal back to the same seat', await visible(cal, 'Cal, '));
+  L.check('player: Cal’s seat is offered as an open seat', await visible(cal, 'Take an open seat'));
+  await cal.page.locator('[data-act="claim"]', { hasText: 'Cal' }).click();
+  L.check('player: taking the open seat brings Cal back to the same seat', await visible(cal, 'Cal, '));
 
   const errs = [...host.errors, ...cal.errors];
   L.check('no console or page errors on either phone', errs.length === 0, errs.slice(0, 3).join(' | '));

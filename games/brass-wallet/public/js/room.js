@@ -47,6 +47,13 @@ export function canClaimHost(room, att, sockets, now) {
   return { seatId: att.seatId };
 }
 
+/** The take over bar on a player's own phone: 'none', 'wait' (the Host just dropped) or 'claim'. It shows in every phase,
+ * game over included, so a table whose Host dropped can still start another game. away: ms the Host phone has been gone. */
+export function takeoverBar(view, away) {
+  if (!view || view.me?.host || away == null) return 'none';
+  return away < TAKEOVER_MS ? 'wait' : 'claim';
+}
+
 /** What to send each open socket after a change: its own view and nothing else. sockets: [{ ws, who, seatId }]. */
 export function broadcastPlan(room, sockets, now = Date.now()) {
   const connected = connectedSeats(sockets);
