@@ -27,14 +27,16 @@ test('FAQ Odd Card counts match spyCount for every table size', () => {
 
 test('FAQ scoring matches scoreRound', () => {
   const s = all(/How is a round scored/);
-  for (const bit of ['not accused scores 2 points', 'guesses the word scores 1 point', 'guesses wrong gives every Word Holder 1 point', 'Each Odd Card scores 2 points']) assert.ok(s.includes(bit), bit);
+  for (const bit of ['not accused scores 2 points', 'guesses the word scores 1 point', 'guesses wrong gives every Word Holder 2 points', 'Each Odd Card scores 2 points', 'tie vote is broken by the dealer']) assert.ok(s.includes(bit), bit);
 });
 
 test('FAQ lap and deal-only copy follows the engine settings, and no screen hard-codes two laps', () => {
-  assert.deepEqual(E.LAPS, [1, 2, 3, 4, 5]);
+  assert.ok(E.MAX_LAPS >= 99, 'no practical lap limit');
   assert.ok(a(/clue laps/i).includes('Two laps is the default') && E.DEFAULT_LAPS === 2);
-  assert.ok(all(/How does a round work/).includes('One to five laps'));
-  assert.ok(a(/clue laps/i).includes('from 1 to 5'));
+  assert.ok(a(/clue laps/i).includes('there is no limit'));
+  assert.ok(a(/clue laps/i).includes('One more lap') && a(/clue laps/i).includes('Go to the vote'));
+  assert.ok(all(/How does a round work/).includes('as many as they like'));
+  assert.doesNotMatch(JSON.stringify(FAQ), /1 to 5|one to five/i, 'no old lap cap in the FAQ');
   assert.ok(all(/How does the vote work/).includes('After the last lap'));
   assert.ok(all(/What are presets/).includes('Quick Lap is Classic, first to 4, with one lap'));
   assert.ok(all(/Deal only/).includes('no vote and no score'));

@@ -26,14 +26,15 @@ test('help: every setting it explains points at it with aria-describedby', () =>
   }
 });
 
-test('laps: the stepper stays within 1 to 5, and the default is two', () => {
+test('laps: the stepper goes past the old cap of 5 and never below 1; the default is two', () => {
   assert.equal(stepLaps(1, -1), E.MIN_LAPS);
+  assert.equal(stepLaps(5, 1), 6);
   assert.equal(stepLaps(E.MAX_LAPS, 1), E.MAX_LAPS);
   assert.equal(stepLaps(2, 1), 3);
   assert.equal(stepLaps(undefined, 1), 3, 'an old setup without laps starts from two');
-  assert.deepEqual([E.MIN_LAPS, E.MAX_LAPS, E.DEFAULT_LAPS], [1, 5, 2]);
+  assert.deepEqual([E.MIN_LAPS, E.DEFAULT_LAPS], [1, 2]);
   assert.equal(lapsWord(1), 'lap'); assert.equal(lapsWord(4), 'laps');
-  for (const bad of [0, 6, 2.5, '3']) assert.throws(() => E.createGame({ names: ['a', 'b', 'c', 'd'], laps: bad }));
+  for (const bad of [0, E.MAX_LAPS + 1, 2.5, '3']) assert.throws(() => E.createGame({ names: ['a', 'b', 'c', 'd'], laps: bad }));
 });
 
 test('laps is a number stepper on both setup screens, not a group of buttons or a text box, and Deal only hides it', () => {
@@ -84,6 +85,8 @@ test('seat order is in the menu on one phone and on every phone, and keyboard fo
 
 test('the rules say how seat order and clue laps work', () => {
   const rules = read('RULES.md');
-  assert.match(rules, /1 to 5/);
+  assert.match(rules, /no practical maximum/);
+  assert.match(rules, /One more lap/);
+  assert.match(rules, /Go to the vote/);
   assert.match(rules, /[Ss]eat order/);
 });

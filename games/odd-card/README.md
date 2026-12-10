@@ -19,7 +19,8 @@ A social word game for 4 to 12 players in the same room. Everyone gets the same 
 - **Two ways to play.** Pass the Phone runs the whole game on one device and works offline. Phones mode gives each player their own device, joined by a 6-letter room code, a link or a QR code.
 - **Private by design.** The server sends each phone only its own card. No device ever receives another player's word or role.
 - **Press-and-hold reveal.** Hold the card to see your word, let go to hide it. Word Holders and the Odd Card see the same animation and vibration, so nothing gives a role away.
-- **Clue laps.** 1 to 5 laps (two is the default), set with a stepper in Advanced. The Quick Lap preset uses one lap.
+- **Clue laps.** As many laps as the Host likes (two is the default), set with a stepper in Advanced. The Quick Lap preset uses one lap. During the clues the Host can add one more lap or go to the vote early.
+- **Tie votes.** The dealer (the player who gave the first clue) picks one of the tied players.
 - **Seat order.** The Host can move players up or down the seats in setup, in the lobby, or from the menu at any point in a game. Clues and passing the phone follow it, and a mid-round move keeps the current turn. The seat rules are pure functions shared from `packages/game-kit/seating.js` (copied to `public/js/seat-order.js` by `npm run sync-kit`).
 - **Help on every setting.** A short line under each setting, and a "?" that opens a longer explanation.
 - **Deal only.** The app deals the word, the Odd Card and the grid, then the table plays it out with no clues, vote or score. Works in Classic and Grid, on one phone or many. Nothing is tracked.
@@ -54,7 +55,7 @@ npm test       # unit tests with node:test
 npm run e2e    # multi-phone browser test in Chromium
 ```
 
-The unit tests cover the game engine, the room reducer (including that no player's view contains another player's card), 540 simulated full games across every table size, both modes and 1, 2 or 5 laps with the Host reseating at random, the FAQ, presets, deep links, and gates for copy, motion and safe areas.
+The unit tests cover the game engine, the room reducer (including that no player's view contains another player's card), 540 simulated full games across every table size, both modes and 1, 2 or 6 laps with the Host reseating at random, the FAQ, presets, deep links, and gates for copy, motion and safe areas.
 
 The browser tests in `test/e2e/` start `wrangler dev --local` and drive several phones at once. They need `playwright-core` (not in `package.json`) and a system Chrome. Set `PW` to the `playwright-core` directory and `CHROME` to the browser binary if they are not in the default locations. Set `BASE=https://...` for a read-only smoke test against a deployed site.
 

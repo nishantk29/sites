@@ -24,12 +24,13 @@ const adapter = {
     if (ph === 'pass') return [...ids.map((id) => [id, { type: 'ready' }]), [host, { type: 'begin' }]];
     if (ph === 'clues') return [[host, { type: 'clueDone' }]];
     if (ph === 'vote') return ids.map((id) => [id, { type: 'vote', id: ids[(ids.indexOf(id) + 1 + Math.floor(rng() * (ids.length - 1))) % ids.length] }]);
+    if (ph === 'tievote') { const tied = g.round.tied.map((i) => room.order[i]); return [[room.order[g.round.start], { type: 'breakTie', id: tied[Math.floor(rng() * tied.length)] }]]; }
     if (ph === 'guess') { const acc = room.order[g.round.accused]; return g.round.mode === 'grid' ? [[acc, { type: 'guess', word: g.round.grid[Math.floor(rng() * 16)] }]] : [[acc, { type: 'guess', text: 'x' }], [host, { type: 'judge', right: rng() < 0.5 }]]; }
     return [[host, { type: 'next' }]];
   },
   fallback(st) {
     const { room, ids } = st, host = ids[0];
-    return { pass: [host, { type: 'begin' }], clues: [host, { type: 'clueDone' }], vote: [host, { type: 'closeVote' }], guess: [host, { type: 'judge', right: false }] }[room.phase] || [host, { type: 'next' }];
+    return { pass: [host, { type: 'begin' }], clues: [host, { type: 'clueDone' }], vote: [host, { type: 'closeVote' }], tievote: [host, { type: 'breakTie', id: room.order[room.game?.round?.tied?.[0]] }], guess: [host, { type: 'judge', right: false }] }[room.phase] || [host, { type: 'next' }];
   },
   probes: (st) => [[st.ids[0], { type: 'next' }], [st.ids[0], { type: 'clueDone' }], [st.ids[0], { type: 'begin' }], [st.ids[0], { type: 'closeVote' }], [st.ids[0], { type: 'judge', right: true }], [st.ids[1], { type: 'vote', id: st.ids[2] }], [st.ids[1], { type: 'ready' }], [st.ids[1], { type: 'guess', text: 'x' }]],
   undo: (st) => [st.ids[0], { type: 'undo' }],

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = (f) => fs.readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
 
 test('a repaint settles entrances that were already on screen (Phones mode repaints on every room update)', () => {
-  const app = read('js/app.js'); const i = app.indexOf('$app.innerHTML = active');
+  const app = read('js/app.js'); const i = app.indexOf('const page = active ? P.html()');
   assert.ok(app.lastIndexOf('const shown = enterKeys()', i) > 0 && app.indexOf('settle(shown)', i) > i);
   assert.match(read('styles.css'), /\.is-settled\{animation:none!important\}/);
 });

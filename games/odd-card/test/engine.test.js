@@ -132,7 +132,10 @@ test('vote, reveal and guess lines', () => {
   assert.deepEqual(cueFor(A(v, 'VOTE', { seat: h })).map(l => l.text), [`${v.names[h]} is not an Odd Card.`]);
   const caught = A(v, 'VOTE', { seat: o });
   assert.deepEqual(cueFor(caught).map(l => l.text), [`${v.names[o]} is an Odd Card.`]);
-  assert.match(cueFor(A(v, 'VOTE', { seat: null }))[0].text, /Tie.*Every Odd Card escapes/);
+  assert.match(cueFor(A(v, 'VOTE', { seat: null }))[0].text, /No votes.*Every Odd Card escapes/);
+  const tv = A(v, 'VOTE', { tied: [o, h] });
+  assert.equal(tv.phase, 'tievote');
+  assert.equal(cueFor(tv)[0].text, `Tie vote. ${v.names[v.round.start]} gave the first clue, so ${v.names[v.round.start]} picks who is accused.`);
   const g = A(caught, 'NEXT');
   assert.equal(g.phase, 'guess');
   assert.match(cueFor(g)[0].text, /you get one guess\. What is the secret word/);
@@ -179,17 +182,17 @@ test('scoring for every outcome', () => {
   assert.deepEqual(scoreRound(6, [2], null, undefined), { outcome: 'escape', delta: [0, 0, 2, 0, 0, 0] });
   assert.deepEqual(scoreRound(6, [2], 0, undefined), { outcome: 'agentAccused', delta: [0, 0, 2, 0, 0, 0] });
   assert.deepEqual(scoreRound(6, [2], 2, true), { outcome: 'spyRight', delta: [0, 0, 1, 0, 0, 0] });
-  assert.deepEqual(scoreRound(6, [2], 2, false), { outcome: 'spyWrong', delta: [1, 1, 0, 1, 1, 1] });
+  assert.deepEqual(scoreRound(6, [2], 2, false), { outcome: 'spyWrong', delta: [2, 2, 0, 2, 2, 2] });
   assert.deepEqual(scoreRound(8, [1, 5], null).delta, [0, 2, 0, 0, 0, 2, 0, 0]);
   assert.deepEqual(scoreRound(8, [1, 5], 3).delta, [0, 2, 0, 0, 0, 2, 0, 0]);
   assert.deepEqual(scoreRound(8, [1, 5], 1, true).delta, [0, 1, 0, 0, 0, 2, 0, 0]);
-  assert.deepEqual(scoreRound(8, [1, 5], 5, false).delta, [1, 2, 1, 1, 1, 0, 1, 1]);
+  assert.deepEqual(scoreRound(8, [1, 5], 5, false).delta, [2, 2, 2, 2, 2, 0, 2, 2]);
 });
 
 test('engine applies scores and history', () => {
   const s = playRound(game(6), { accused: 'odd', right: false });
   const o = odd(s);
-  assert.deepEqual(s.scores, s.names.map((_, i) => (i === o ? 0 : 1)));
+  assert.deepEqual(s.scores, s.names.map((_, i) => (i === o ? 0 : 2)));
   assert.equal(s.history.length, 1);
   assert.equal(s.history[0].outcome, 'spyWrong');
   assert.deepEqual(s.history[0].spies, [`P${o + 1}`]);
@@ -235,7 +238,7 @@ test('tie on top score triggers a tiebreak round', () => {
   assert.equal(n.round.no, 2);
 });
 
-test('tie vote: nobody accused and Odd Cards escape', () => {
+test('no votes at all: nobody accused and Odd Cards escape', () => {
   const s = playRound(game(6), { accused: null });
   assert.equal(s.round.outcome, 'escape');
   assert.deepEqual(s.scores, s.names.map((_, i) => (s.round.spies.includes(i) ? 2 : 0)));
@@ -273,9 +276,9 @@ const lapGame = (n, laps, mode = 'classic', extra = {}) => createGame({ names: n
 function toClues(s) { s = A(s, 'NEXT'); for (let i = 0; i < s.names.length; i++) s = A(s, 'NEXT'); if (s.round.mode === 'grid') s = A(s, 'NEXT'); return s; }
 const cluesGiven = (s) => { let c = 0; while (s.phase === 'clues') { s = A(s, 'NEXT'); c++; } return { c, s }; };
 
-test('laps: each lap adds n turns, up to five laps; the default is two', () => {
+test('laps: each lap adds n turns, with no cap at five; the default is two', () => {
   for (const n of [4, 7, 12]) {
-    for (const [laps, want] of [[1, n], [2, 2 * n], [3, 3 * n], [5, 5 * n]]) {
+    for (const [laps, want] of [[1, n], [2, 2 * n], [3, 3 * n], [5, 5 * n], [6, 6 * n], [10, 10 * n]]) {
       const s = toClues(lapGame(n, laps));
       assert.equal(s.laps, laps);
       const { c, s: after } = cluesGiven(s);
@@ -289,14 +292,15 @@ test('laps: each lap adds n turns, up to five laps; the default is two', () => {
 });
 
 test('laps and play are validated', () => {
-  assert.throws(() => lapGame(5, 6), /1-5/);
+  assert.throws(() => lapGame(5, E.MAX_LAPS + 1), /laps/i);
   assert.throws(() => lapGame(5, 0), /laps/i);
   assert.throws(() => lapGame(5, 2.5), /laps/i);
   assert.throws(() => lapGame(5, '3'), /laps/i);
-  for (const laps of [1, 2, 3, 4, 5]) assert.equal(lapGame(5, laps).laps, laps);
+  for (const laps of [1, 2, 3, 4, 5, 6, 20, E.MAX_LAPS]) assert.equal(lapGame(5, laps).laps, laps);
   assert.throws(() => createGame({ names: names(5), play: 'solo' }), /play/i);
-  assert.deepEqual([E.LAPS, E.PLAYS], [[1, 2, 3, 4, 5], ['full', 'deal']]);
-  assert.deepEqual([E.MIN_LAPS, E.MAX_LAPS, E.DEFAULT_LAPS], [1, 5, 2]);
+  assert.deepEqual(E.PLAYS, ['full', 'deal']);
+  assert.deepEqual([E.MIN_LAPS, E.DEFAULT_LAPS], [1, 2]);
+  assert.ok(E.MAX_LAPS >= 99, 'no practical lap limit');
 });
 
 test('a game saved before laps and play existed plays as two laps, full game', () => {
@@ -459,4 +463,91 @@ test('a new round after a reseat starts on the new ring, and a game can start wi
   g = toClues(g); g = cluesGiven(g).s; g = A(g, 'VOTE', { seat: null }); g = A(g, 'NEXT'); g = A(g, 'NEXT'); g = A(g, 'NEXT');
   assert.deepEqual(E.seatsOf(g), [1, 0, 2, 3, 4], 'the ring carries to the next round');
   assert.ok(g.round.seq, 'and the next round walks it');
+});
+
+// ---- rules approved 2026-12-10: wrong guess pays 2, the dealer breaks a tie, laps have no cap, the Host steers the clues ----
+const toVote = (s) => { while (s.phase !== 'vote') s = A(s, 'NEXT'); return s; };
+
+test('oss scenario 1: scoreRound(5, [2], 2, false) gives every other seat 2, and the Odd Card 0', () => {
+  assert.deepEqual(scoreRound(5, [2], 2, false), { outcome: 'spyWrong', delta: [2, 2, 0, 2, 2] });
+});
+
+test('oss scenario 2: two Odd Cards, A accused and wrong: Word Holders +2 each, B (not accused) +2', () => {
+  let s = toVote(game(8, 10, 3));
+  const [a, b] = s.round.spies;
+  s = A(A(A(s, 'VOTE', { seat: a }), 'NEXT'), 'GUESS', { right: false });
+  assert.equal(s.round.outcome, 'spyWrong');
+  s.names.forEach((_, i) => assert.equal(s.round.delta[i], i === a ? 0 : 2, `seat ${i}`));
+  assert.equal(s.round.delta[b], 2);
+});
+
+test('oss scenario 3: a tie vote goes to the dealer, who may pick only among the tied players', () => {
+  let s = toVote(game(6, 6, 4));
+  const o = odd(s), h = holder(s), outside = [...s.names.keys()].find(i => i !== o && i !== h);
+  assert.equal(E.dealerOf(s), s.round.start, 'the dealer is the player who gave the first clue');
+  assert.equal(clueSeat(s.round, 6, 0), E.dealerOf(s));
+  assert.equal(A(s, 'VOTE', { tied: [o] }), s, 'a tie needs two or more players');
+  assert.equal(A(s, 'VOTE', { tied: [o, 99] }), s, 'only real seats');
+  const t = A(s, 'VOTE', { tied: [o, h, o] });
+  assert.equal(t.phase, 'tievote');
+  assert.deepEqual([...t.round.tied].sort(), [o, h].sort());
+  assert.equal(A(t, 'BREAK_TIE', { seat: outside }), t, 'a player outside the tie is refused');
+  assert.equal(A(t, 'VOTE', { seat: o }), t, 'no second vote');
+  const caught = A(t, 'BREAK_TIE', { seat: o });
+  assert.equal(caught.phase, 'reveal');
+  assert.equal(caught.round.accused, o);
+  const g = A(A(caught, 'NEXT'), 'GUESS', { right: false });
+  assert.equal(g.round.outcome, 'spyWrong');
+  assert.deepEqual(g.history[0].tied.sort(), [s.names[o], s.names[h]].sort());
+  const wrong = A(A(t, 'BREAK_TIE', { seat: h }), 'NEXT');
+  assert.equal(wrong.round.outcome, 'agentAccused');
+  assert.equal(A(wrong, 'UNDO').phase, 'reveal');
+  assert.equal(A(A(A(wrong, 'UNDO'), 'UNDO'), 'UNDO').phase, 'vote', 'undo walks back through the tie');
+});
+
+test('one more lap: adds a full lap to this round only, from the same start and in the same direction', () => {
+  for (const ring of [undefined, [3, 1, 4, 0, 2]]) {
+    let s = toClues(createGame({ names: names(5), laps: 1, seed: 8, ...(ring ? { seats: ring } : {}) }));
+    s = A(s, 'NEXT'); s = A(s, 'NEXT'); // two clues given
+    const more = A(s, 'MORE_LAP');
+    assert.equal(E.roundLaps(more), 2);
+    assert.equal(E.clueTurns(more), 10);
+    assert.equal(more.round.turn, 2, 'the turn in progress stays');
+    const { c, s: after } = cluesGiven(more);
+    assert.equal(c + 2, 10);
+    assert.equal(after.phase, 'vote');
+    for (let t = 0; t < 5; t++) assert.equal(clueSeat(more.round, 5, t + 5), clueSeat(more.round, 5, t), 'the extra lap repeats the order');
+    assert.equal(A(after, 'MORE_LAP'), after, 'only during the clues');
+    // the next round goes back to the game's setting
+    let n = after;
+    n = A(n, 'VOTE', { seat: holder(n) }); n = A(A(A(n, 'NEXT'), 'NEXT'), 'NEXT');
+    assert.equal(n.round.no, 2);
+    assert.equal(E.roundLaps(n), 1);
+  }
+});
+
+test('one more lap then a reseat keeps every player speaking once a lap', () => {
+  let s = toClues(createGame({ names: names(6), laps: 1, seed: 9, seats: [0, 1, 2, 3, 4, 5] }));
+  s = A(A(s, 'NEXT'), 'MORE_LAP');
+  s = A(s, 'RESEAT', { seats: [5, 4, 3, 2, 1, 0] });
+  const spoke = new Map([[clueSeat(s.round, 6, 0), 1]]); // the first clue was given before the reseat
+  while (s.phase === 'clues') { const w = clueSeat(s.round, 6, s.round.turn); spoke.set(w, (spoke.get(w) || 0) + 1); s = A(s, 'NEXT'); }
+  assert.equal(spoke.size, 6);
+  assert.ok([...spoke.values()].every(c => c === 2));
+});
+
+test('go to the vote: the Host ends the clues at any point', () => {
+  const s = toClues(lapGame(5, 3));
+  const v = A(A(s, 'NEXT'), 'TO_VOTE');
+  assert.equal(v.phase, 'vote');
+  assert.equal(A(v, 'TO_VOTE'), v, 'only during the clues');
+  assert.equal(A(v, 'UNDO').phase, 'clues');
+});
+
+test('a round saved before tie votes and extra laps reads as no extra laps and no tie', () => {
+  const s = toClues(game(5));
+  const old = structuredClone(s); delete old.round.extraLaps; delete old.round.tied;
+  assert.equal(E.roundLaps(old), 2);
+  assert.equal(E.clueTurns(old), 10);
+  assert.equal(A(toVote(old), 'VOTE', { seat: null }).phase, 'reveal');
 });
