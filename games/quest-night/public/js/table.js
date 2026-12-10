@@ -23,6 +23,20 @@ const cleanText = (s, n = MAX_CHAT) => String(s ?? '').replace(/[\u0000-\u0009\u
 const randToken = (rng) => Array.from({ length: 24 }, () => Math.floor(rng() * 16).toString(16)).join('');
 const int = (x, lo, hi, d) => { const n = Math.round(Number(x)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
 
+// Taking over as Host without the host key (the Host's phone died or lost its storage): anyone seated may, once the
+// Host's phone has been gone this long. The Worker checks it (it knows who is connected and when the Host left), then
+// applies the existing claimHost with the room's key, so replaying the log gives the same room.
+export const TAKEOVER_MS = 15000;
+export function takeoverCheck(room, meId, connected, goneAt, now) {
+  const me = room.players.find((p) => p.id === meId);
+  if (!me || me.open) return 'Join the table first.';
+  const h = room.players.find((p) => p.host);
+  if (h === me) return 'You are already the host.';
+  if (h && connected.has(h.id)) return 'The host is still here.';
+  if (h && now - (goneAt || 0) < TAKEOVER_MS) return 'Give the host a few seconds to come back.';
+  return null;
+}
+
 export function newTable(code, hostKey, settings, house) {
   return { code, hostKey, created: Date.now(), updated: Date.now(), phase: 'lobby', players: [], nextId: 1,
     settings: { ...settings }, house: { ...COMMON_HOUSE, ...house }, mode: { ...MODE_PRESETS.phone },
