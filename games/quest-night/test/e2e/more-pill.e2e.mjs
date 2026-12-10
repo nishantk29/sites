@@ -144,9 +144,9 @@ try {
   L.check('10 no ghost left, same nodes, scroll unchanged', s10.ghosts === 0 && (await marksKept(P)) && Math.abs(s10.y - y0) <= 2, { y0, ...s10 });
 
   // 11. while closed the timer keeps running (app bar chip, server)
-  const c1 = await P.evaluate(() => { const b = document.querySelector('.appbar .chips b[data-ends]'); return b && { ends: b.dataset.ends, t: b.textContent }; });
+  const c1 = await P.evaluate(() => { const b = document.querySelector('.f-header-actions b[data-ends]'); return b && { ends: b.dataset.ends, t: b.textContent }; });
   await sleep(2200);
-  const c2 = await P.evaluate(() => document.querySelector('.appbar .chips b[data-ends]')?.textContent);
+  const c2 = await P.evaluate(() => document.querySelector('.f-header-actions b[data-ends]')?.textContent);
   L.check('11 closed: the app bar chip carries the same endsAt and counts down', c1 && c1.ends === E1 && secs(c2) < secs(c1.t), { c1, c2, E1 });
   const started = witness.view.log.filter((m) => /started a 2:00 timer/.test(m.text)).length;
   L.check('11 closed: the server timer is untouched (same endsAt, one start line)', witness.view.timer?.endsAt === +E1 && started === 1, { started });
