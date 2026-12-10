@@ -2,7 +2,7 @@
 // The layout follows Last Letter: the accent only on the hero, outlined cards with hard shadows. The 404 lists the same cards,
 // so a lost visitor is one tap from any site.
 import fs from 'node:fs';
-import { header, footer } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header, footer, notFound } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
@@ -11,8 +11,8 @@ const card = (s) => `<li><a class="card" href="${url(s.host)}"><h3 class="card__
 const names = sites.map((s) => s.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('');
 
-const TOP = header({ name: 'Hate the Spurs', home: '/', help: { href: '/help/', label: 'Help and FAQ' } });
-const FOOT = footer({ credits: 'sites-hub', note: 'Built and hosted on Cloudflare.' });
+const TOP = header({ name: 'Hate the Spurs', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, family: 'none' });
+const FOOT = footer({ credits: 'sites-hub' });
 
 const page = ({ title, description, h1, lede }) => `<!doctype html>
 <html lang="en">
@@ -21,7 +21,7 @@ const page = ({ title, description, h1, lede }) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f6f3">
+<meta name="theme-color" content="#f4efe6">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -56,11 +56,31 @@ fs.writeFileSync('public/index.html', page({
   h1: 'Hate the Spurs',
   lede: 'Small sites I made and use. They’re free, and none of them needs an account.',
 }));
-fs.writeFileSync('public/404.html', page({
-  title: 'Page not found - Hate the Spurs',
-  h1: 'Page not found',
-  lede: 'There’s no page at this address. Pick a site below.',
-}));
+fs.writeFileSync('public/404.html', `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found - Hate the Spurs</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/base.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/ds/css/components.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+${TOP}
+${notFound({ name: 'Hate the Spurs' })}
+${FOOT}
+</body>
+</html>
+`);
 console.log('public/index.html and public/404.html', sites.length, 'sites');
 
 // Credits for every site, from the repo's docs/credits.json. Each site's footer links to its own anchor here.
@@ -71,10 +91,11 @@ const creditItem = (a) => {
   const slug = a.app.slice('sites/'.length);
   const inspired = a.inspiredBy.map((i) => `<li>${link(i.name, i.url)}${i.by ? `, ${esc(i.by)}` : ''}</li>`).join('');
   const reused = a.reusedCode.map((r) => `<li>${link(r.name, r.url)}, ${esc(r.licence)}</li>`).join('');
-  return `<section class="credit" id="${slug}" aria-labelledby="${slug}-title">
-  <h2 class="credit__title" id="${slug}-title">${esc(a.title)}</h2>
-  ${inspired ? `<h3 class="credit__head">Inspired by</h3><ul class="credit__list">${inspired}</ul>` : ''}
-  ${reused ? `<h3 class="credit__head">Code, fonts and data used</h3><ul class="credit__list">${reused}</ul>` : ''}
+  const group = (head, items) => (items ? `<div class="credit__group"><h3>${head}</h3><ul>${items}</ul></div>` : '');
+  return `<section class="nk-textpage__section credit" id="${slug}" aria-labelledby="${slug}-title">
+  <h2 id="${slug}-title">${esc(a.title)}</h2>
+  ${group('Inspired by', inspired)}
+  ${group('Code, fonts and data used', reused)}
 </section>`;
 };
 fs.mkdirSync('public/credits', { recursive: true });
@@ -86,7 +107,7 @@ fs.writeFileSync('public/credits/index.html', `<!doctype html>
 <title>Credits - Hate the Spurs</title>
 <meta name="description" content="Where the data, code and fonts on each Hate the Spurs site come from.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f6f3">
+<meta name="theme-color" content="#f4efe6">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -98,15 +119,12 @@ fs.writeFileSync('public/credits/index.html', `<!doctype html>
 <body>
 <a class="skip" href="#main">Skip to the credits</a>
 ${TOP}
-<div class="page">
-<main id="main" class="credits">
-<h1 class="credits__title">Credits</h1>
-<p class="credits__lede">Where the data, code and fonts on each site come from, with their licences.</p>
-<div class="credits__list">
+<main id="main" class="nk-textpage">
+<h1>Credits</h1>
+<p class="nk-textpage__lede">Where the data, code and fonts on each site come from, with their licences.</p>
 ${credits.map(creditItem).join('\n')}
-</div>
+<section class="nk-textpage__section" id="hosting"><h2>Hosting</h2><p>Built and hosted on Cloudflare.</p></section>
 </main>
-</div>
 ${FOOT}
 </body>
 </html>
@@ -117,7 +135,7 @@ console.log('public/credits/index.html', credits.length, 'sites');
 const faq = [
   ['What is this?', `A list of the small websites I made: ${esc(list)}. Each one opens on its own address. Party games are on <a href="https://gamenight.hatethespurs.com/">Game Night</a>.`],
   ['Do I need an account?', 'No. Every site here is free and none of them asks you to sign up.'],
-  ['Where does the data come from?', 'Each site says so in its footer, and the <a href="/credits/">credits page</a> lists the data, code and fonts behind every site with their licences.'],
+  ['Where does the data come from?', 'Every site links its Credits from the footer, and the <a href="/credits/">credits page</a> lists the data, code and fonts behind every site with their licences.'],
 ];
 fs.mkdirSync('public/help', { recursive: true });
 fs.writeFileSync('public/help/index.html', `<!doctype html>
@@ -137,13 +155,11 @@ fs.writeFileSync('public/help/index.html', `<!doctype html>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${header({ name: 'Hate the Spurs', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, current: '/help/' })}
-<div class="page">
-<main id="main" class="help">
-<h1 class="credits__title">Help and FAQ</h1>
-${faq.map(([q, a]) => `<h2>${q}</h2>\n<p>${a}</p>`).join('\n')}
+${header({ name: 'Hate the Spurs', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, family: 'none', current: '/help/' })}
+<main id="main" class="nk-textpage">
+<h1>Help and FAQ</h1>
+${faq.map(([q, a]) => `<section class="nk-textpage__section"><h2>${q}</h2>\n<p>${a}</p></section>`).join('\n')}
 </main>
-</div>
 ${FOOT}
 </body>
 </html>
