@@ -175,6 +175,24 @@ function cardHtml(id) {
   return open(st.status, st.source) + head(`<p class="meta">${meta}</p>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}`) + banner + note + body + '</section>';
 }
 
+// Cards are never split across columns: each whole card goes into the shortest of N flex
+// columns, in order (CSS multicol fragmented tall cards and painted a stray border fragment).
+const CARD_MIN_PX = 352;
+function layoutCards(htmls) {
+  const box = els.cards;
+  if (!htmls.length) { box.innerHTML = ''; box.dataset.cols = '0'; return; }
+  const gap = parseFloat(getComputedStyle(box).columnGap) || 0;
+  const n = htmls.length > 1 && box.parentElement.clientWidth >= 2 * CARD_MIN_PX + gap ? 2 : 1;
+  box.dataset.cols = String(n);
+  box.dataset.single = htmls.length === 1 ? '1' : '';
+  box.innerHTML = Array.from({ length: n }, () => '<div class="col"></div>').join('');
+  const cols = [...box.children];
+  for (const html of htmls) {
+    const col = cols.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a));
+    col.insertAdjacentHTML('beforeend', html);
+  }
+}
+
 function render() {
   const active = document.activeElement?.dataset?.remove;
   const was = document.activeElement;
@@ -188,7 +206,7 @@ function render() {
   els.callout.textContent = state.payload
     ? `Couldn’t update arrivals, so these times may be out of date. ${why} Trying again every 20 seconds.`
     : `Couldn’t load arrivals. ${why} Trying again every 20 seconds.`;
-  els.cards.innerHTML = state.stops.map(cardHtml).join('');
+  layoutCards(state.stops.map(cardHtml));
   paint(els.cards);
   if (active) els.cards.querySelector(`[data-remove="${CSS.escape(active)}"]`)?.focus({ preventScroll: true });
   else if (link?.id) els.cards.querySelector(`[data-station-id="${CSS.escape(link.id)}"] a[href="${CSS.escape(link.href)}"]`)?.focus({ preventScroll: true });
@@ -337,6 +355,8 @@ function wire() {
     const b = e.target.closest('[data-add]');
     if (b && !b.disabled) addStop(b.dataset.add);
   });
+  let lastW = els.cards.parentElement.clientWidth;
+  new ResizeObserver(() => { const w = els.cards.parentElement.clientWidth; if (w !== lastW) { lastW = w; render(); } }).observe(els.cards.parentElement);
   els.cards.addEventListener('click', (e) => {
     const b = e.target.closest('[data-remove]');
     if (b) removeStop(b.dataset.remove);
