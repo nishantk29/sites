@@ -19,26 +19,28 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
-<style>
-.err-page{flex:1 0 auto;display:grid;align-content:center;justify-items:start;gap:var(--f-s4);padding-top:var(--f-s6)}
-.err-title{font-weight:900;font-size:clamp(2.5rem,1.6rem + 5vw,4rem);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
-.err-actions{display:grid;gap:var(--f-s3);width:100%;max-width:20rem;margin-top:var(--f-s3)}
-@media (prefers-reduced-motion:no-preference){html[data-fx="on"] .err-page>*{animation:cb-rise 240ms var(--f-ease) both}}
-</style>
 </head>
-<body>
-<header class="f-header cb-header">
-  <a class="cb-brand" href="/" data-home aria-label="Code Breaker home"><span class="cb-wordmark">Code Breaker</span></a>
-  <a class="cb-hdr-link" href="https://gamenight.hatethespurs.com/">All games</a>
+<body class="f-std">
+<a class="f-skip" href="#main">Skip to content</a>
+<header class="f-header f-header--std">
+  <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+  <a class="f-header-title" href="/" data-home>Code Breaker</a>
+  <a class="f-header-help" href="/help">Help</a>
 </header>
-<main class="cb-main err-page" id="main">
-  <h1 class="err-title">Page not found</h1>
-  <p class="lede">There is no page at this address.</p>
-  <div class="err-actions">
-    <a class="f-btn f-btn--primary" href="https://gamenight.hatethespurs.com/">Go to Game Night</a>
-    <a class="f-btn f-btn--secondary" href="/">Back to Code Breaker</a>
-  </div>
+<main id="main" class="f-error-page">
+  <section class="f-box f-card">
+    <h1 class="f-h2">Page not found</h1>
+    <p class="f-text">There is no page at this address. Head back to the vault.</p>
+    <div class="f-btn-row">
+      <a class="f-btn f-btn--primary" href="https://gamenight.hatethespurs.com/">Go to Game Night</a>
+      <a class="f-btn f-btn--secondary" href="/">Back to Code Breaker</a>
+    </div>
+  </section>
 </main>
-<footer class="f-footer cb-footer"><p class="cb-credit">A Game Night game by Hate the Spurs.</p></footer>
+<footer class="f-footer">
+  <div class="f-footer__in">
+    <p class="f-muted">A Game Night game by Hate the Spurs. <a href="/fonts/LICENSE-geist.txt">Font licence</a></p>
+  </div>
+</footer>
 </body>
 </html>

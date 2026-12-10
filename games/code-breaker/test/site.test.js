@@ -121,10 +121,10 @@ test('390px: nothing can force horizontal overflow', () => {
   assert.match(css, /\.cb-main\{[^}]*max-width:34rem/);
   assert.match(index, /width=device-width, initial-scale=1, viewport-fit=cover/);
   assert.match(css, /\.tray\{[^}]*margin:0 calc\(-1 \* var\(--f-s4\)\)/);
-  assert.match(css, /\.cb-wordmark\{[^}]*white-space:nowrap/);
+  assert.match(read('public/family.css'), /\.f-header--std \.f-header-title\{[^}]*white-space:nowrap[^}]*text-overflow:ellipsis/);
 });
 
-test('Rules and FAQ sheet is reachable from the header and footer, with grouped short lists', () => {
+test('How to play sheet is reachable from the header and footer, with grouped short lists', () => {
   assert.match(index, /id="rules-btn"/);
   assert.match(index, /<dialog[^>]*id="rules-sheet"/);
   assert.match(index, /data-rules/);

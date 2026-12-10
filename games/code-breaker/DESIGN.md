@@ -14,6 +14,10 @@ Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px cor
 
 Hub extras: `--f-line` (= ink, for outlined buttons), `--f-danger` (`#A3201A` / `#FF8F88`), `--paper-2`, `--muted`, `--wash`. Dark follows the system (`prefers-color-scheme`); there is no toggle and no saved theme. `test/design.test.js` computes every text pair (4.5:1 or better) in both modes.
 
+## Page shell and layout
+
+Code Breaker follows the shared design standard (`docs/design-standard.md`). Every page has the standard top bar: All games, the title (a link home in the game), and Help. In the game, Help opens the How to play sheet; `/help` is the same text as a page, written from `public/js/faq.js` by `node scripts/build-help.mjs` (`test/help.test.js` fails when it is stale). The 404 uses the kit's error card. On a phone the game is one 34rem column. From 60rem wide, and on a phone held sideways, it uses the width: home puts the hero beside the ranks, play puts the case file beside the board, and the result puts the case file beside the verdict.
+
 ## Look
 
 - Gold is the accent: the fill of the one primary button and of one hero surface (home hero, case header on the play screen, result hero), always with the 3px ink outline and the 5px hard shadow. Nothing else is gold. The chosen rank takes the hub's pressed-chip look (ink fill, paper text).

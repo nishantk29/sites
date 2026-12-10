@@ -68,7 +68,7 @@ test('round corners are only for true dots; buttons, cards, slots and badges use
 
 test('buttons: exactly three looks, 3px ink outline, weight 700, sentence case labels, focus ring 3px ink', () => {
   const app = read('public/js/app.js'), html = read('public/index.html') + read('public/404.html');
-  for (const m of (app + html).matchAll(/class="([^"]*\bf-btn\b[^"]*)"/g)) assert.match(m[1], /f-btn--(primary|secondary|danger)/, `button look: ${m[1]}`);
+  for (const m of (app + html).matchAll(/class="((?:[^"]*\s)?f-btn(?:\s[^"]*)?)"/g)) assert.match(m[1], /f-btn--(primary|secondary|danger)/, `button look: ${m[1]}`);
   assert.match(css, /\.f-btn--primary\{border-color:var\(--f-ink\)\}/);
   assert.match(css, /\.f-btn--secondary\{border-color:var\(--f-ink\)/);
   assert.match(css, /\.f-btn--danger\{border-color:var\(--f-danger\);color:var\(--f-danger\)\}/);
@@ -82,7 +82,8 @@ test('surfaces: 3px ink outline, 4px corners, 5px hard ink shadow', () => {
 });
 
 test('headings are Geist 900, tight', () => {
-  for (const sel of ['.hero-title,.result-title', '.case-title', '.cb-wordmark', '.casefile h2', '.dossier-name']) {
+  assert.match(read('public/family.css'), /\.f-header--std \.f-header-title\{[^}]*font-weight:900/);
+  for (const sel of ['.hero-title,.result-title', '.case-title', '.casefile h2', '.dossier-name']) {
     const re = new RegExp(`${sel.replace(/[.,]/g, (c) => `\\${c}`)}\\{[^}]*font-weight:900`);
     assert.match(css, re, sel);
   }
@@ -90,9 +91,9 @@ test('headings are Geist 900, tight', () => {
 
 test('every control is at least 44px: header buttons and links, slots, pegs, levels, tray buttons', () => {
   assert.match(read('public/family.css'), /--f-btn-h-sm:44px/);
-  assert.match(css, /\.cb-icon-btn\{[^}]*border:3px/);
-  assert.match(read('public/index.html'), /class="cb-icon-btn"/);
-  assert.match(css, /\.skip\{/);
+  assert.match(read('public/family.css'), /\.f-header a,\.f-header button\{min-height:var\(--f-tap\);min-width:var\(--f-tap\)/);
+  assert.match(read('public/index.html'), /<header class="f-header f-header--std"[\s\S]*class="f-header-help"/);
+  assert.match(read('public/family.css'), /\.f-skip\{/);
   assert.match(css, /\.faq-q summary\{min-height:var\(--f-tap\)/);
 });
 

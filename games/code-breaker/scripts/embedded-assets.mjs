@@ -27,7 +27,9 @@ const bytes = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
 
 export function serveAsset(req, FILES) {
   const url = new URL(req.url);
-  const p = url.pathname === '/' ? '/index.html' : url.pathname;
+  // Like Workers Static Assets, /help answers help.html.
+  const raw = url.pathname === '/' ? '/index.html' : url.pathname;
+  const p = FILES[raw] || !FILES[`${raw}.html`] ? raw : `${raw}.html`;
   const f = FILES[p];
   if (!f) {
     const nf = FILES['/404.html'];
