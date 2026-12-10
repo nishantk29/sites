@@ -7,7 +7,7 @@ One design for every Game Night game and every site. The source of truth is this
 ## Tokens
 
 - **Colour roles.** Apps set only `--f-accent` (the one primary action and hero fill), `--f-on-accent` (text on the accent), `--f-bg` (the paper ground), `--f-ink` (text and outlines) and `--f-display-font`. Every other colour is derived in the kit (`--f-muted`, `--f-wash`, `--f-surface`, `--f-danger-ink`). Dark mode is handled by the kit.
-- **Spacing.** 4px base: `--f-s1` 4, `--f-s2` 8, `--f-s3` 12, `--f-s4` 16, `--f-s5` 24, `--f-s6` 32, `--f-s7` 48, `--f-s8` 72.
+- **Spacing.** 4px base: `--f-s1` 4, `--f-s2` 8, `--f-s3` 12, `--f-s4` 16, `--f-s5` 24, `--f-s6` 32, `--f-s7` 48, `--f-s8` 64.
 - **Borders.** `--f-border` 3px ink outline on boxes, buttons, fields and the header rule.
 - **Shadow.** `--f-shadow` 5px hard offset, ink, no blur. `--f-shadow-sm` 3px for small controls.
 - **Radius.** `--f-r-inset` (`--f-r-std`) 4px. Sheets and pills keep their own kit tokens.
@@ -73,6 +73,53 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 - **Top bar** (`header({ name, icon, home, help, family, current })`), to Nishant's spec of 2026-12-10: on the left the app's own icon and name, linking to its home. On the right two icons only: the family mark (the Hate the Spurs sites mark, to sites.hatethespurs.com; on games the Game Night mark, `family: 'games'`) and help, which opens the app's FAQ and instructions (How to play on games). Each icon has an accessible name, a 44px target and the 3px focus ring. 56px row, 3px ink rule, sticky. No site links, buttons or dropdowns in the bar: a site's own actions (Add stop, My services) and pages (Brands, People) sit in the page.
 - **Footer** (`footer({ credits, note })`): on the left **Credits** (the app's anchor on sites.hatethespurs.com/credits/, built from `docs/credits.json`) and the app's own data-source and disclaimer line (36rem measure, about 75 characters a line); on the right **Made by hatethespurs**, linking to sites.hatethespurs.com, set in Instrument Serif 400 (SIL OFL, bundled in the design system's `fonts/`; the only use of a second face). Stacked on phones, side by side from 48rem, spanning the container like the top bar.
 - **Use it.** Server and build code import the two functions. Static pages hold `<!-- nk-header {json} --><!-- /nk-header -->` and `<!-- nk-footer {json} --><!-- /nk-footer -->`; `npm run sync-ds` fills them and copies `chrome.css` (and the rest of the system) into each site's `public/ds/`. `scripts/site-chrome.test.mjs` fails when a copy or a block drifts, and the `site-chrome` rule in `scripts/design-standard-check.mjs` fails a site page without them or with its own `<header>` or `<footer>`.
+
+## Shared foundation
+
+One scale for every game and site (owner decision, 2026-12-10). The source is `packages/foundation/tokens.mjs` (values) and `packages/foundation/components.mjs` (markup helpers and the shared CSS). `npm run sync-foundation` writes them between the `foundation:begin/end` markers of `packages/game-kit/family.css` (`--f-` names) and `packages/nk-design-system/css/tokens.css` and `chrome.css` (`--nk-` names); then `npm run sync-kit` and `npm run sync-ds` copy those into every app. `scripts/foundation.test.mjs` fails when a copy drifts.
+
+- **Type (Geist, px):** small 15, body 17, lead 20, h3 22, h2 28, h1 40, display 64 (44 on phones, home title only). Nothing under 15. Weights 400 body, 700 headings, buttons and labels, 900 display only. Line height 1.5 body, 1.15 headings.
+- **Ground** `#F4EFE6` (ink `#1B1A17`). Mafia keeps its dark page and Quest its colour inside `main`, under the same header and footer.
+- **Controls:** inputs and buttons are 52px tall, 3px border, 4px radius, never a drop shadow. Cards keep the 5px offset shadow. Square 44px icon buttons are allowed.
+- **Header:** logo and name left; on the right a labelled home link (outlined house icon and "All sites" on sites, "Game Night" on games; the label hides visually under 360px but stays the link's name) and the help icon. No "All games" button. A game in progress asks before the logo or the home link leaves it (`guardLeave`).
+- **Footer:** one row (about 44px on a laptop, at most 110px on a phone): Credits left, "Made by hatethespurs" in Instrument Serif right. Attribution lines go on the Credits page or one 15px line.
+- **Search field:** `searchField()` from `components.mjs`: the icon sits inside the field with real left padding, an optional button sits outside at the same 52px.
+- **Text pages** (help, credits, about, methodology, 404): `.f-textpage` / `.nk-textpage`. Each heading and its text sit in a `__section` (12px apart), sections are a section gap apart, the h1 is 24px above its first section. Examples go in `.f-callout`, at body size.
+- **404:** `notFoundMain()`: "Page not found", one line, a primary button back to the app's home, then the sites list (sites, Manuals included) or a link to Game Night (games).
+- **Enforcement:** `scripts/foundation-check.mjs` (run by `npm test`) fails on a font size off the scale, any size under 15px, a control that is not 52px or has a shadow, header or footer markup that is not the shared one byte for byte, and (games) a game that does not use the play helpers. Apps not yet migrated are listed under `pending` in `scripts/games-template.json` and `scripts/sites-template.json`, as `file: rule`. The list only shrinks: a new violation fails, and so does a listed one that is now fixed. Migrating an app means fixing its entries and deleting them.
+
+## Play helpers
+
+`packages/game-kit/play.js` (copied to each template game as `public/js/play.js`; never edit a copy). A game imports what it needs; the template's `app.js` shows all of it wired.
+
+- **`savedGame({ key, version })`** returns `{ save, load, clear, has }`. Versioned `localStorage` (a save of another version, or older than 12 hours, is dropped), safe when storage is blocked. Call `save(state)` after every move. `resumeAction(saved)` gives the "Resume game" primary action for `homeHtml()` when a save exists; New game calls `clear()` first.
+- **`backStack({ onBack })`** returns `{ push, layer, reset, depth }`. `push(screen)` on every in-game screen, so the browser's Back returns to the previous screen (and to home with Resume at the start); `layer(close)` for every sheet, so Back closes the sheet first.
+- **`guardLeave({ inProgress })`**: the header logo and Game Night link confirm before leaving a game in progress.
+- **`confirmSheet()`**: the one confirm step (a kit `<dialog>`).
+- **`mountMenu({ mount, config, ctx, on, stack })`**: the Host menu. One Menu button at the end of the play bar on every in-game screen, opening a sheet with the items from `config.items`. Standard items, always in this order: Game home (a bare "Home" is banned by the games' label rule; confirms mid-game), Settings, New round (or `labels.newRound`: "Play again", "New game"), How to play, extras the game adds (`config.extra`, for example Odd Card's seat order), End game (confirms, red). `menuItems(config, ctx)` shows only items that do something now: no dead items (New round only when `ctx.roundOver`; a player on their own phone who is not the Host sees Home and How to play only).
+
+### Settings in the same room
+
+`makeRoom({ settingsMidGame: true })` (packages/rooms/public/rooms/core.js) lets the Host send `settings` during play. The room, its code and every seat stay; the round in progress is untouched; the new settings apply from the next round and every phone gets them at once (`lobby.settingsFrom` is the round they apply from, `lobby.settingsMidGame` says the game allows it). One-phone games keep their players: the Settings item re-opens the settings sheet, never the setup screen.
+
+### Host menu per game
+
+A game opts in only to the items that make sense. `x` = in the menu; the game's migration PR may adjust a cell with a reason, but not add a dead item.
+
+| Game | Game home | Settings | New round / Play again | How to play | End game | Game-specific |
+|---|---|---|---|---|---|---|
+| Two Truths and a Lie | x | x | Play again | x | x | |
+| Imposter Night | x | x (target score) | Play again | x | x | |
+| Clue Board | x | x | New game | x | x | |
+| Bluff Dice | x | x | Play again | x | x | |
+| Brass Wallet | x | x | | x | x | (no new round: one long game) |
+| Last Letter | x | x | Play again | x | x | |
+| Table Questions | x | x | New round | x | x | |
+| Code Breaker | x | | New game | x | | (Game home, New game, How to play only) |
+| Odd Card | x | x (laps) | Play again | x | x | Seat order, One more lap |
+| Mafia Night | x | x | Play again | x | x | |
+| Quest Night | x | x | Play again | x | x | |
+| The Gilded Chamber | x | x | Play again | x | x | |
 
 ## Components
 

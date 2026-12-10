@@ -82,10 +82,14 @@ export function formatBytes(n) {
   return `${(n / (1024 * 1024)).toFixed(n < 10 * 1024 * 1024 ? 1 : 0)} MB`;
 }
 
-const LANG_FALLBACK = { en: 'English', de: 'German', fr: 'French', es: 'Spanish', it: 'Italian', ja: 'Japanese', zh: 'Chinese', pt: 'Portuguese', nl: 'Dutch', ko: 'Korean' };
+// Codes makers print that are not language codes ("CN" is a country; they mean Chinese).
+const LANG_ALIAS = { cn: true };
+
+const LANG_FALLBACK = { cn: 'Chinese', en: 'English', de: 'German', fr: 'French', es: 'Spanish', it: 'Italian', ja: 'Japanese', zh: 'Chinese', pt: 'Portuguese', nl: 'Dutch', ko: 'Korean' };
 
 export function languageName(code) {
   const c = String(code || 'en').toLowerCase();
+  if (c in LANG_ALIAS) return LANG_FALLBACK[c];
   try {
     const n = new Intl.DisplayNames(['en'], { type: 'language' }).of(c);
     if (n && n !== c) return n;
@@ -93,4 +97,23 @@ export function languageName(code) {
     // Intl.DisplayNames can throw on a malformed code; fall through to the short table.
   }
   return LANG_FALLBACK[c] ?? c.toUpperCase();
+}
+
+// Makers put a list of language codes in the title, like "Quick Start Guide (EN FR DE IT NL ES PT RU JA CN)".
+// Pull those codes out so the title reads plainly and the languages can be shown in words.
+const CODE = '[A-Za-z]{2}(?:-[A-Za-z]{2})?';
+const CODE_LIST = new RegExp(`^(?:bilingual\\s+)?${CODE}(?:\\s*[ /]\\s*${CODE})+$`, 'i');
+
+export function splitTitleLanguages(title) {
+  const langs = [];
+  const clean = String(title ?? '').replace(/\s*\(([^()]*)\)/g, (whole, inner) => {
+    const keep = inner.split(',').map((s) => s.trim()).filter((part) => {
+      if (!CODE_LIST.test(part)) return true;
+      for (const c of part.replace(/^bilingual\s+/i, '').split(/[ /]+/)) langs.push(c.toLowerCase());
+      return false;
+    });
+    if (keep.length === inner.split(',').length) return whole;
+    return keep.length ? ` (${keep.join(', ')})` : '';
+  }).trim();
+  return { title: clean || String(title ?? ''), langs: [...new Set(langs)] };
 }

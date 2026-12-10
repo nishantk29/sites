@@ -36,11 +36,13 @@ test('host tools: skip, pause, undo, nudge, open a seat and take it over, hand o
   must(act(t.room, t.host, { type: 'pause' }, null, 1000));
   assert.match(act(t.room, t.ids[1], { type: 'vote', aye: true }).error, /paused/);
   must(act(t.room, t.host, { type: 'resume' }));
-  for (const id of t.ids.slice(0, 4)) must(act(t.room, id, { type: 'vote', aye: true }));
+  // Two ayes, three nays: the government fails. (A government that passes deals the Speaker a hand, and Undo stops
+  // there: undo-redo.test.js covers that.)
+  t.ids.slice(0, 4).forEach((id, i) => must(act(t.room, id, { type: 'vote', aye: i < 2 })));
   const last = t.ids[4];
   must(act(t.room, t.host, { type: 'skip', id: last }));
   assert.ok(g().lastVote.nays.includes(last), 'a skipped vote is a nay');
-  assert.ok(['legislate', 'over'].includes(t.room.phase));
+  assert.equal(t.room.phase, 'nominate');
   must(undo(t)); // on the event log
   assert.equal(t.room.phase, 'vote', 'undo goes back one step');
   assert.ok(!t.room.log.some((m) => /skipped/.test(m.text)), 'the room is as it was before the skip, its log line too');

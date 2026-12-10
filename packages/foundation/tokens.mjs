@@ -1,4 +1,4 @@
-// The one token set every game and every site shares (docs/design-standard.md, "Shared foundation"; Nishant, 2026-12-10).
+// The one token set every game and every site shares (docs/design-standard.md, "Shared foundation"; owner decision 2026-12-10).
 // One source: these values. `npm run sync-foundation` writes them, with the games' f- prefix, into
 // packages/game-kit/family.css and, with the sites' nk- prefix, into packages/nk-design-system/css/tokens.css, between the
 // "foundation:begin" and "foundation:end" markers. scripts/foundation.test.mjs fails when either copy drifts.

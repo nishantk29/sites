@@ -55,6 +55,8 @@ describe('roster member pages', () => {
     expect(html).toContain('https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00001.xml');
     expect(html).toContain('A bill to require custody');
     expect(html).toContain('https://www.congress.gov/bill/119th-congress/senate-bill/5');
+    // Votes and bills sit side by side in one section rather than two near-empty ones.
+    expect(html).toContain('<section class="section" aria-label="Record in the 119th Congress"><div class="wrap two">');
   });
 
   it('redirects a lowercase bioguide to the canonical id and renders a Council member page', async () => {

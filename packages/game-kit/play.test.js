@@ -2,7 +2,7 @@
 // in-memory storage and history stand in for the browser's.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { savedGame, resumeAction, backStack, menuItems, menuHtml, MENU_BUTTON } from './play.js';
+import { savedGame, resumeAction, backStack, menuItems, menuView, menuButton } from './play.js';
 
 const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
 
@@ -93,7 +93,7 @@ test('menuItems: a game shows only the items it opted into, in one order, with E
   assert.deepEqual(menuItems(all, { inProgress: true }).map((i) => i.id), ['home', 'settings', 'newRound', 'help', 'seats', 'end']);
   // Code Breaker: solo, no room, no settings
   const solo = { items: ['home', 'newRound', 'help'], labels: { newRound: 'New game' } };
-  assert.deepEqual(menuItems(solo).map((i) => i.label), ['Home', 'New game', 'How to play']);
+  assert.deepEqual(menuItems(solo).map((i) => i.label), ['Game home', 'New game', 'How to play']);
   // New round only once the round is over: no dead items
   assert.deepEqual(menuItems(all, { roundOver: false }).map((i) => i.id), ['home', 'settings', 'help', 'seats', 'end']);
   assert.throws(() => menuItems({ items: ['home', 'pause'] }), /unknown menu item/);
@@ -112,10 +112,22 @@ test('menuItems: Home asks first only mid-game; End game always asks', () => {
   assert.deepEqual(by({ inProgress: true }), { home: true, help: false, end: true });
 });
 
-test('the menu uses kit buttons: one 52px Menu button, items as buttons, End game red-outlined', () => {
-  assert.match(MENU_BUTTON, /^<button class="f-btn f-btn--secondary f-menu-btn" type="button" aria-haspopup="dialog">Menu<\/button>$/);
-  const html = menuHtml(menuItems({ items: ['home', 'end'] }));
+// A document in miniature, enough to build nodes and read them back as markup.
+const fakeDoc = {
+  createElement: (tag) => ({
+    tag, attrs: {}, kids: [],
+    setAttribute(k, v) { this.attrs[k] = v; },
+    append(...k) { this.kids.push(...k); },
+    get html() { const a = Object.entries(this.attrs).map(([k, v]) => (v === '' ? ` ${k}` : ` ${k}="${v}"`)).join(''); return `<${tag}${a}>${this.kids.map((x) => x.html ?? x).join('')}</${tag}>`; },
+  }),
+};
+
+test('the menu uses kit buttons: one 52px Menu button, items as buttons, End game red-outlined, built as nodes', () => {
+  assert.equal(menuButton(fakeDoc).html, '<button class="f-btn f-btn--secondary f-menu-btn" type="button" aria-haspopup="dialog">Menu</button>');
+  const html = menuView(menuItems({ items: ['home', 'end'] }), { doc: fakeDoc }).map((n) => n.html).join('');
   assert.match(html, /data-menu="home"/);
   assert.match(html, /class="f-btn f-btn--danger f-menu__item" type="button" data-menu="end"/);
   assert.match(html, /aria-label="Close the menu"/);
+  const hostile = menuView([{ id: 'x', label: '<img src=x onerror=alert(1)>', hint: '' }], { doc: fakeDoc })[1];
+  assert.equal(hostile.kids[0].kids[0].kids[0].kids[0], '<img src=x onerror=alert(1)>', 'labels are text children, never parsed');
 });

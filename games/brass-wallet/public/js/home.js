@@ -5,7 +5,8 @@
 // Every value passed in is trusted HTML written by the game (fixed text, never something a player typed).
 
 // opts: { title, tagline, players, mascot (HTML; default the game's icon), setup (HTML), primary, secondary: [] }
-// An action is { label, act, href, note, id, attrs }: act becomes data-act, href makes it a link.
+// An action is { label, act, href, note, id, attrs }: act becomes data-act, href makes it a link. A button is
+// type="button" unless attrs sets its own type (attrs: 'type="submit" form="setup"' submits a setup form).
 export function homeHtml({ title, tagline, players, mascot = '', setup = '', primary, secondary = [] }) {
   const art = mascot || '<img class="f-mascot__icon" src="/icons/favicon.svg" alt="" width="96" height="96">';
   return `<main id="main" class="f-home" tabindex="-1">
@@ -33,7 +34,7 @@ function action(a, look) {
   const cls = `f-btn f-btn--${look}`;
   const ctl = a.href
     ? `<a class="${cls}" href="${a.href}"${id}${act}${more}>${a.label}</a>`
-    : `<button type="button" class="${cls}"${id}${act}${more}>${a.label}</button>`;
+    : `<button${/\btype=/.test(more) ? '' : ' type="button"'} class="${cls}"${id}${act}${more}>${a.label}</button>`; // attrs may make it a submit
   return `<div class="f-home__action">${ctl}${a.note ? `<p class="f-home__note">${a.note}</p>` : ''}</div>`;
 }
 

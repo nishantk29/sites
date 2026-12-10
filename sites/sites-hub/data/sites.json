@@ -15,6 +15,11 @@
     "desc": "Search for a movie or show to see which streaming services carry it in each country."
   },
   {
+    "host": "manuals",
+    "name": "Manuals",
+    "desc": "Find the official manual for a device and save it with a clean file name."
+  },
+  {
     "host": "gamenight",
     "name": "Game Night",
     "desc": "Party games to play together in the same room. Most need only one phone."

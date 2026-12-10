@@ -278,3 +278,56 @@ test('describeMark puts every mark into words', () => {
   assert.equal(E.describeMark({ kind: 'stroke', points: [[500, 100], [520, 130]] }), 'drew a short squiggle near the top middle');
   assert.equal(E.describeMark({ kind: 'stroke', points: [[100, 500], [300, 100], [300, 900], [100, 500]] }), 'drew a loop around the middle left');
 });
+
+// ---- approved 2026-12-10 ---------------------------------------------------------------------
+test('zero votes cast: nobody is caught, and the imposter wins the round (+3)', () => {
+  const s = must(E.act(playOut(toDraw(make(5, 9))), { type: 'force' }));
+  assert.equal(s.tally.suspect, null);
+  assert.deepEqual(s.tally.top, []);
+  assert.equal(s.result.outcome, 'escaped');
+  assert.equal(s.result.winner, 'imposter');
+  assert.equal(s.result.points[s.imposter], 3);
+  for (const p of s.players) if (p.id !== s.imposter) assert.equal(s.result.points[p.id], 0);
+  assert.equal(E.outcomeReason(s.result.outcome, s.tally), 'Nobody voted, so nobody was caught.');
+});
+
+test('turn order with 3 laps and 4 players: everyone draws 3 times, nobody twice in a row, over many seeds', () => {
+  const ids = ['a', 'b', 'c', 'd'];
+  for (let seed = 1; seed <= 500; seed++) {
+    const order = E.turnOrder(ids, 3, rngFrom(seed));
+    assert.equal(order.length, 12);
+    for (const id of ids) assert.equal(order.filter((x) => x === id).length, 3, `seed ${seed}`);
+    for (let i = 1; i < order.length; i++) assert.notEqual(order[i], order[i - 1], `seed ${seed} at ${i}`);
+    for (let lap = 0; lap < 3; lap++) assert.deepEqual([...order.slice(lap * 4, lap * 4 + 4)].sort(), ids, 'every lap is complete');
+  }
+});
+
+test('the game target: first to 5 by default, other choices kept, anything else falls back to 5', () => {
+  assert.equal(E.DEFAULTS.target, 5);
+  assert.equal(make(5, 1).settings.target, 5);
+  assert.equal(make(5, 1, { settings: { target: 10 } }).settings.target, 10);
+  assert.equal(make(5, 1, { settings: { target: 4 } }).settings.target, 5);
+  assert.equal(E.targetOf({}), 5, 'a game saved before the target plays to 5');
+  assert.equal(E.targetOf(undefined), 5);
+});
+
+test('first to 5: the game ends after the round in which someone reaches the target', () => {
+  const ids = ['a', 'b', 'c', 'd'];
+  assert.deepEqual(E.gameResult({ a: 4, b: 3 }, ids, 5), { over: false, winners: [], top: 4 });
+  assert.deepEqual(E.gameResult({ a: 5, b: 3 }, ids, 5), { over: true, winners: ['a'], top: 5 });
+  assert.deepEqual(E.gameResult({ a: 6, b: 7, c: 2 }, ids, 5), { over: true, winners: ['b'], top: 7 }, 'two past the target: the higher score wins');
+  assert.deepEqual(E.gameResult({ a: 6, b: 6, c: 2 }, ids, 5), { over: true, winners: ['a', 'b'], top: 6 }, 'equal highest scores share the win');
+  assert.deepEqual(E.gameResult({}, ids, 5), { over: false, winners: [], top: 0 });
+  // Played out: the crew wins three rounds at +2 (+1 for naming the imposter) and someone crosses 5 in round 2.
+  let scores = {};
+  let rounds = 0;
+  for (let seed = 1; !E.gameResult(scores, ids.map((_, i) => `p${i + 1}`), 5).over; seed++) {
+    let s = playOut(toDraw(make(4, seed)));
+    s = voteAll(s, (id, st) => (id === st.imposter ? crewOther(st, id) : st.imposter));
+    s = must(E.act(s, { type: 'guess', by: s.imposter, text: 'not the word at all' }));
+    for (const [id, n] of Object.entries(s.result.points)) scores[id] = (scores[id] || 0) + n;
+    rounds += 1;
+    assert.ok(rounds < 10);
+  }
+  assert.ok(rounds <= 2);
+});

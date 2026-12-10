@@ -27,6 +27,25 @@ test('home shows the preview banner, samples and attribution', async ({ page }) 
   await expect(page.locator('#about a[href="https://www.justwatch.com"], #about .tmdb-logo')).toHaveCount(0);
 });
 
+test('home is a search: no How it works or Tips on it, and no empty Recently viewed', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'How it works' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Tips' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Recently viewed' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'See how it works' })).toHaveAttribute('href', '/about');
+});
+
+test('the help icon opens a page of its own with how it works, tips and about', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.nk-top a[href="/about"]').click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How Reelmap works');
+  for (const name of ['How it works', 'Tips', 'About']) await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+  await expect(page.getByRole('combobox')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Search a title' })).toHaveAttribute('href', '/');
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test('search with keyboard: slash, arrows, escape, enter', async ({ page }) => {
   test.skip(!preview, 'uses sample titles');
   await page.goto('/');
@@ -107,6 +126,16 @@ test.describe('title page', () => {
     await stream.click();
     await rent.click();
     expect(await offerTypes(page)).toEqual(['ads', 'buy', 'free', 'rent', 'stream']);
+  });
+
+  test('a type with nothing in it shows no chip', async ({ page }) => {
+    await page.goto('/title/movie/900110');
+    for (const q of ['', 'germ', 'zz']) {
+      await page.getByTestId('country-filter').fill(q);
+      await expect(page.getByTestId('summary')).not.toBeEmpty();
+      const counts = await page.locator('.chips .chip-count').allTextContents();
+      expect(counts.map(Number).filter((n) => n === 0), `filter "${q}"`).toEqual([]);
+    }
   });
 
   test('My services persist, sort first and filter', async ({ page }) => {
@@ -360,6 +389,15 @@ test.describe('layout', () => {
         expect(await page.evaluate(() => document.documentElement.scrollWidth), `${path} at ${size.width}px`).toBeLessThanOrEqual(size.width);
       }
     }
+  });
+
+  test('on a phone the title page search gets its own row under the back link', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/title/movie/900110');
+    const back = (await page.locator('.title-top .back').boundingBox())!;
+    const search = (await page.locator('.title-top .search').boundingBox())!;
+    expect(search.y).toBeGreaterThanOrEqual(back.y + back.height - 1);
+    expect(search.width).toBeGreaterThan(300);
   });
 
   test('country chips and the back link are 44px targets at every size', async ({ page }) => {

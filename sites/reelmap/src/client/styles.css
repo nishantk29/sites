@@ -180,10 +180,6 @@ kbd {
 .chip-count {
   font-weight: var(--w-regular);
 }
-.chip.is-empty:not([aria-pressed='true']) {
-  color: var(--ink-3);
-  border-style: dashed;
-}
 
 /* ---------- fields ---------- */
 
@@ -544,6 +540,13 @@ kbd {
   height: 100%;
   object-fit: cover;
 }
+.has-art {
+  position: relative;
+}
+.has-art > img {
+  position: absolute;
+  inset: 0;
+}
 .art-title {
   font-family: var(--font-display);
   font-weight: var(--w-heavy);
@@ -649,25 +652,48 @@ kbd {
   color: var(--ink-3);
 }
 
-/* ---------- home: how it works, tips, about ---------- */
+/* ---------- home with nothing beside the search, and the help link under it ---------- */
 
-.info {
+@media (min-width: 60rem), (orientation: landscape) and (min-width: 40rem) and (max-height: 36rem) {
+  .panes.panes-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.panes-single .page-h {
+  max-width: none;
+}
+.home-help {
+  color: var(--ink-2);
+}
+
+/* ---------- about: how it works, tips, about (each heading sits close to its own text) ---------- */
+
+.text-page {
   display: grid;
   gap: var(--section-gap);
-  padding-block: var(--section-gap) 0;
-  margin-top: var(--section-gap);
-  border-top: var(--line) solid var(--hairline);
+  justify-items: start;
+  padding-block: var(--page-top) 0;
 }
-.info-col {
+.text-cols,
+.text-col {
   display: grid;
-  gap: var(--s7);
+  gap: var(--section-gap);
   align-content: start;
 }
 @media (min-width: 48rem) {
-  .info {
+  .text-cols {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: var(--s7);
   }
+}
+.text-intro,
+.text-section {
+  display: grid;
+  gap: var(--s3);
+  max-width: var(--measure);
+}
+.text-section > p {
+  color: var(--ink-2);
 }
 .steps li {
   display: grid;
@@ -684,8 +710,7 @@ kbd {
   font-weight: var(--w-heavy);
 }
 .steps p,
-.tips li,
-.credits p {
+.tips li {
   color: var(--ink-2);
   max-width: var(--measure);
 }
@@ -703,6 +728,7 @@ kbd {
 
 .title-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--s3);
   padding-top: var(--s4);
@@ -719,9 +745,15 @@ kbd {
   white-space: nowrap;
 }
 .title-top .search {
-  flex: 1;
+  /* Beside the back link where there is room; on a phone it takes its own full-width row. */
+  flex: 1 1 20rem;
   max-width: 30rem;
   margin-left: auto;
+}
+@media (max-width: 39.99rem) {
+  .title-top .search {
+    max-width: none;
+  }
 }
 .title-panes {
   padding-top: var(--s5);

@@ -1,4 +1,4 @@
-// Shared components for every game and site (docs/design-standard.md, "Shared foundation"; Nishant, 2026-12-10):
+// Shared components for every game and site (docs/design-standard.md, "Shared foundation"; owner decision 2026-12-10):
 // the family home link and help icons, the search field, the text-page layout (help, credits, about, methodology),
 // the 404 page and the callout. One source: the markup helpers below and one CSS template, rendered with the games'
 // f- names into packages/game-kit/family.css and with the sites' nk- names into packages/nk-design-system/css/chrome.css

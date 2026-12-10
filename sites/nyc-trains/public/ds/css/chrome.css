@@ -2,7 +2,7 @@
    that loads no other system file (NYC Trains) still gets the same chrome. Markup comes from chrome/chrome.mjs; do not
    hand-write it. Both line up with the one container (.wrap): --maxw wide, --margin from the edge. */
 
-/* The footer's sign-off face (Nishant, 2026-12-10): Instrument Serif 400, SIL OFL 1.1, bundled in ../fonts/. Used for
+/* The footer's sign-off face (owner decision 2026-12-10): Instrument Serif 400, SIL OFL 1.1, bundled in ../fonts/. Used for
    "Made by hatethespurs" only; everything else stays in the one family face. */
 @font-face {
   font-family: "Instrument Serif";

@@ -44,7 +44,7 @@
   --w-strong: var(--nk-w-bold);
   --w-heavy: var(--nk-w-bold);   /* headings and big labels, as on the hub */
 
-  /* Neutrals (light). The shared warm paper ground of every game and site (#F4EFE6, Nishant 2026-12-10) and its ink.
+  /* Neutrals (light). The shared warm paper ground of every game and site (#F4EFE6, owner decision 2026-12-10) and its ink.
      ink-2 is lead / secondary; ink-3 is muted meta (at least 6.5:1 on paper and bg-alt). */
   --bg: #f4efe6;        /* = --nk-ground */
   --bg-alt: #eae4d7;

@@ -99,7 +99,14 @@ export function backStack({ win = globalThis, onBack = () => {} } = {}) {
 
 // ---- confirm ----------------------------------------------------------------------------------------------------------
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Nodes are built, never parsed from strings: game names and labels reach the page as text, and the games' tests forbid
+// markup strings in anything they ship. attrs: { class, type, 'data-x', ... }; kids: nodes or strings.
+export function node(doc, tag, attrs = {}, ...kids) {
+  const el = doc.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  el.append(...kids.filter((x) => x != null));
+  return el;
+}
 
 // A kit sheet with one question and two buttons. Resolves true for ok, false for cancel, Escape or Back.
 // stack: a backStack, so Back cancels. signal: an AbortSignal that cancels (the Host menu passes its own Back on).
@@ -108,10 +115,11 @@ export function confirmSheet({ title, body = '', ok = 'Yes', cancel = 'Cancel', 
     const d = doc.createElement('dialog');
     d.className = 'f-sheet f-confirm';
     d.setAttribute('aria-labelledby', 'f-confirm-title');
-    d.innerHTML = `<div class="f-sheet__head"><h2 class="f-sheet__title" id="f-confirm-title">${esc(title)}</h2></div>`
-      + (body ? `<p class="f-text">${esc(body)}</p>` : '')
-      + `<div class="f-confirm__actions"><button class="f-btn ${danger ? 'f-btn--danger' : 'f-btn--primary'}" type="button" data-ok>${esc(ok)}</button>`
-      + `<button class="f-btn f-btn--secondary" type="button" data-cancel>${esc(cancel)}</button></div>`;
+    d.append(node(doc, 'div', { class: 'f-sheet__head' }, node(doc, 'h2', { class: 'f-sheet__title', id: 'f-confirm-title' }, title)));
+    if (body) d.append(node(doc, 'p', { class: 'f-text' }, body));
+    d.append(node(doc, 'div', { class: 'f-confirm__actions' },
+      node(doc, 'button', { class: `f-btn ${danger ? 'f-btn--danger' : 'f-btn--primary'}`, type: 'button', 'data-ok': true }, ok),
+      node(doc, 'button', { class: 'f-btn f-btn--secondary', type: 'button', 'data-cancel': true }, cancel)));
     let done = false, release = null;
     const finish = async (yes) => {
       if (done) return;
@@ -151,7 +159,7 @@ export function guardLeave({ inProgress, doc = globalThis.document, win = global
 
 // The standard items, in this order. Games choose which apply (see the matrix in docs/design-standard.md).
 export const MENU = {
-  home: { label: 'Home', hint: 'Back to the game’s home page' },
+  home: { label: 'Game home', hint: 'Back to the game’s home page' },
   settings: { label: 'Settings', hint: 'Changes apply from the next round' },
   newRound: { label: 'New round', hint: 'Same players' },
   help: { label: 'How to play', hint: '' },
@@ -181,14 +189,17 @@ export function menuItems(config, ctx = {}) {
   return list;
 }
 
-export const MENU_BUTTON = '<button class="f-btn f-btn--secondary f-menu-btn" type="button" aria-haspopup="dialog">Menu</button>';
+export const menuButton = (doc = globalThis.document) => node(doc, 'button', { class: 'f-btn f-btn--secondary f-menu-btn', type: 'button', 'aria-haspopup': 'dialog' }, 'Menu');
 
-export function menuHtml(list, { title = 'Menu' } = {}) {
-  const row = (i) => `<li><button class="f-btn ${i.danger ? 'f-btn--danger' : 'f-btn--secondary'} f-menu__item" type="button" data-menu="${esc(i.id)}">`
-    + `<span class="f-menu__label">${esc(i.label)}</span>${i.hint ? `<span class="f-menu__hint">${esc(i.hint)}</span>` : ''}</button></li>`;
-  return `<div class="f-sheet__head"><h2 class="f-sheet__title" id="f-menu-title">${esc(title)}</h2>`
-    + `<button class="f-sheet__close" type="button" data-menu-close aria-label="Close the menu">Close</button></div>`
-    + `<ul class="f-menu__list">${list.map(row).join('')}</ul>`;
+// The sheet's content: a head with a Close button, then one kit button per item.
+export function menuView(list, { title = 'Menu', doc = globalThis.document } = {}) {
+  const row = (i) => node(doc, 'li', {}, node(doc, 'button', { class: `f-btn ${i.danger ? 'f-btn--danger' : 'f-btn--secondary'} f-menu__item`, type: 'button', 'data-menu': i.id },
+    node(doc, 'span', { class: 'f-menu__label' }, i.label), i.hint ? node(doc, 'span', { class: 'f-menu__hint' }, i.hint) : null));
+  return [
+    node(doc, 'div', { class: 'f-sheet__head' }, node(doc, 'h2', { class: 'f-sheet__title', id: 'f-menu-title' }, title),
+      node(doc, 'button', { class: 'f-sheet__close', type: 'button', 'data-menu-close': true, 'aria-label': 'Close the menu' }, 'Close')),
+    node(doc, 'ul', { class: 'f-menu__list' }, ...list.map(row)),
+  ];
 }
 
 const CONFIRM = {
@@ -200,8 +211,8 @@ const CONFIRM = {
 // on: { home, settings, newRound, help, end, <extra id> }: what each item does. home defaults to the game's home page
 // and help to /help. ctx() is read each time the menu opens, so the items follow the game.
 export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = null, doc = globalThis.document, win = globalThis, confirm = confirmSheet }) {
-  mount.insertAdjacentHTML('beforeend', MENU_BUTTON);
-  const button = mount.lastElementChild;
+  const button = menuButton(doc);
+  mount.append(button);
   const d = doc.createElement('dialog');
   d.className = 'f-sheet f-menu';
   d.setAttribute('aria-labelledby', 'f-menu-title');
@@ -216,7 +227,7 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
   let release = null, asking = null;
   const letGo = async () => { const r = release; release = null; if (r) await r(); };
   const open = () => {
-    d.innerHTML = menuHtml(menuItems(config, ctx()));
+    d.replaceChildren(...menuView(menuItems(config, ctx()), { doc }));
     d.showModal();
     if (stack) release = stack.layer(() => { release = null; if (d.open) d.close(); asking?.abort(); button.focus(); });
   };

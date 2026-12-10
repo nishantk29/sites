@@ -1,5 +1,5 @@
 // Server-rendered pages. Plain HTML, no client JavaScript: search is a GET form and every download is a link.
-import { TYPE_LABEL, manualFilename, formatBytes, languageName } from './lib/names.js';
+import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
 import { header, footer } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 
 const SITE = 'Manuals';
@@ -121,11 +121,15 @@ export function results({ q, hits, suggestions, elsewhere = [] }) {
 
 function docItem(entry, doc, primary) {
   const size = formatBytes(doc.bytes);
-  const meta = [TYPE_LABEL[doc.type], languageName(doc.lang), 'PDF', size].filter(Boolean).join(' · ');
+  const { title, langs } = splitTitleLanguages(doc.title);
+  const names = [...new Set(langs.map(languageName))];
+  const multi = names.length > 1;
+  const meta = [TYPE_LABEL[doc.type], multi ? `${names.length} languages` : languageName(doc.lang), 'PDF', size].filter(Boolean).join(' · ');
   return `<li class="doc">
   <div class="doc__text">
-    <h2 class="doc__name">${esc(doc.title)}</h2>
+    <h2 class="doc__name">${esc(title)}</h2>
     <p class="doc__meta">${esc(meta)}</p>
+    ${multi ? `<p class="doc__meta">In ${esc(names.join(', '))}</p>` : ''}
     <p class="doc__file">Download saves as <span class="doc__fn">${esc(fileNameFor(entry, doc))}</span></p>
   </div>
   <div class="doc__actions">

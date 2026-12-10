@@ -384,8 +384,9 @@ test('audit: no undo past a secret look', () => {
   must(act(p.room, sp(p), { type: 'peekDone' }, p.rng)); assert.match(undo(p).error, /Undo stops here/);
   // discard and enact (the hand was seen)
   const d = logged(started(5, { seed: 46 })); const dc = pickCh(d); elect(d, dc);
-  must(undo(d)); assert.equal(d.room.phase, 'vote', 'a vote is public and undoable');
-  for (const id of d.ids) if (!(id in d.g.votes)) must(act(d.room, id, { type: 'vote', aye: true }, d.rng));
+  // The vote that dealt the Speaker a hand is a secret look (approved 2026-12-10), so it can't be taken back.
+  assert.equal(d.room.phase, 'legislate'); assert.equal(d.g.hand.length, 3);
+  assert.match(undo(d).error, /Undo stops here/);
   must(act(d.room, sp(d), { type: 'discard', i: 0 }, d.rng)); assert.match(undo(d).error, /Undo stops here/);
   assert.equal(d.g.hand.length, 2);
   must(act(d.room, dc, { type: 'enact', i: 0 }, d.rng)); assert.match(undo(d).error, /Undo stops here/);

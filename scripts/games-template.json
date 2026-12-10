@@ -5,7 +5,9 @@
     "games/clue-board",
     "games/two-truths",
     "games/imposter-night",
-    "games/brass-wallet"
+    "games/brass-wallet",
+    "games/last-letter",
+    "games/table-questions"
   ],
   "pending": {
     "games/bluff-dice": [
@@ -38,6 +40,22 @@
       "js: host-menu",
       "js: leave-guard",
       "js: save-resume",
+      "public/styles.css: type-scale"
+    ],
+    "games/last-letter": [
+      "js: back-stack",
+      "js: host-menu",
+      "js: leave-guard",
+      "js: save-resume",
+      "public/styles.css: control-height",
+      "public/styles.css: type-scale"
+    ],
+    "games/table-questions": [
+      "js: back-stack",
+      "js: host-menu",
+      "js: leave-guard",
+      "js: save-resume",
+      "public/styles.css: control-height",
       "public/styles.css: type-scale"
     ],
     "games/two-truths": [

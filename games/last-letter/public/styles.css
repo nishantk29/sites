@@ -126,6 +126,13 @@ a{color:inherit;text-underline-offset:3px}
   .f-btn:active{transform:none}
   .letter-in{animation:none}
 }
-.steps{margin:0;padding-left:1.4em;display:grid;gap:var(--f-s2);font-size:var(--f-fs-md);font-weight:500;line-height:1.45}
+.steps{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s2);font-size:var(--f-fs-md);font-weight:500;line-height:1.45}
 .steps strong{font-weight:800}
 .goal{font-weight:700}
+
+/* Lex, the home mascot (js/mascot.js): a teal letter tile with ink outline, eyes and legs. */
+.ll-tile{fill:var(--f-accent);stroke:var(--f-ink);stroke-width:4;stroke-linejoin:round}
+.ll-letter{fill:none;stroke:var(--f-ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.ll-eye,.ll-leg{fill:var(--f-ink)}
+.ll-setup{display:grid;gap:var(--f-s4)}
+.play-bar{display:flex;justify-content:flex-end;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:var(--f-s3) auto 0}

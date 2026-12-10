@@ -171,3 +171,13 @@ test('pegs are readable without colour: every board peg is an svg with a letter 
   }
   assert.equal(shapes.size, 8, 'eight different outlines');
 });
+
+// faq.js and help.html: "Enter checks your guess". Every render() focuses <main id="main">, so the key handler must
+// not require document.body as the target (audit 2026-12-10: Enter did nothing after Start new case).
+test('Enter checks the guess from <main>, not only from the page body; a focused button keeps its own Enter', () => {
+  const enter = app.split('\n').find((l) => l.includes("k === 'enter'"));
+  assert.ok(enter, 'there is an Enter branch');
+  assert.doesNotMatch(enter, /e\.target === document\.body/);
+  assert.match(enter, /closest\?\.\('button, a/);
+  assert.match(enter, /submit\(\)/);
+});

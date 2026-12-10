@@ -36,3 +36,18 @@ test('deploy is blocked until the tests pass', () => {
   assert.ok(src.indexOf('--test') < src.indexOf('CLOUDFLARE_API_TOKEN'));
   assert.match(src, /Deploy blocked: tests failed/);
 });
+
+// Nishant, 2026-12-10: Last Letter keeps its own home layout (hero left, setup form and actions right) and gains the kit
+// top bar and footer. How to play lives on /help, behind the top bar's help icon; no page links "All games".
+test('the kit top bar and footer are on every page, and How to play is off the home screen', () => {
+  for (const page of ['index.html', 'help.html', '404.html', 'credits.html']) {
+    const html = readFileSync(new URL(`../public/${page}`, import.meta.url), 'utf8');
+    assert.match(html, /<!-- gk-header \{"name":"Last Letter"\} --><header class="f-header f-header--game">/, page);
+    assert.match(html, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">/, page);
+    assert.doesNotMatch(html, /All games/, page);
+  }
+  const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(app, /All games/);
+  const home = app.slice(app.indexOf('function homePage()'), app.indexOf('function howPage()'));
+  assert.doesNotMatch(home, /'How to play'/);
+});

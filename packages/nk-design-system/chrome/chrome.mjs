@@ -1,4 +1,4 @@
-// The shared top bar and footer for every Hate the Spurs site (docs/design-standard.md, "Sites"), to Nishant's spec of
+// The shared top bar and footer for every Hate the Spurs site (docs/design-standard.md, "Sites"), to the owner's spec of
 // 2026-12-10. One source: server code and build scripts import header() and footer() from here; static pages hold a
 // marker block that `npm run sync-ds` fills from the same functions, and scripts/site-chrome.test.mjs fails on drift.
 // The markup is plain HTML with no site-only dependency, so the game kit can reuse it: pass family: 'games' and a

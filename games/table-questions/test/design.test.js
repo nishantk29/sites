@@ -125,7 +125,7 @@ test('404 uses the standard shell: the game tokens, the top bar, a card and one 
   assert.match(page, /href="\/styles\.css"/);
   assert.doesNotMatch(page, /<style>|:root/);
   assert.match(page, /<body class="f-std">/);
-  assert.match(page, /class="f-header f-header--std"/);
+  assert.match(page, /class="f-header f-header--game"/); // the kit top bar (games template, 2026-12-10)
   assert.match(page, /class="f-box f-card"/);
   assert.equal((page.match(/f-btn--primary/g) || []).length, 1);
   assert.match(page, /f-btn--secondary/);

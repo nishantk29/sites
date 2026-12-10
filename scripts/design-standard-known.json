@@ -12,12 +12,6 @@
     "count": 4
   },
   {
-    "app": "games/last-letter",
-    "rule": "own-header",
-    "note": "404.html",
-    "count": 1
-  },
-  {
     "app": "games/odd-card",
     "rule": "forbidden-root-var",
     "note": "styles.css",
