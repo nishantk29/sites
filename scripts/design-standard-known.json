@@ -40,23 +40,5 @@
     "rule": "own-header",
     "note": "js/setup.js",
     "count": 1
-  },
-  {
-    "app": "sites/nyc-trains",
-    "rule": "own-button",
-    "note": "404.html",
-    "count": 2
-  },
-  {
-    "app": "sites/nyc-trains",
-    "rule": "own-button",
-    "note": "app.js",
-    "count": 2
-  },
-  {
-    "app": "sites/nyc-trains",
-    "rule": "own-button",
-    "note": "index.html",
-    "count": 6
   }
 ]

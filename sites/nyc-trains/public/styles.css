@@ -16,19 +16,11 @@ button, input { font: inherit; color: inherit; }
 .skip { position: absolute; left: var(--s2); top: var(--s2); z-index: 100; transform: translateY(-200%); background: var(--ink); color: var(--bg); padding: var(--s2) var(--s3); border-radius: var(--r-control); }
 .skip:focus { transform: none; }
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin: 0 0 var(--s5); }
-.title { margin: 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); }
+.title { margin: 0; font-size: var(--fs-title1); line-height: var(--lh-title1); font-weight: var(--w-heavy); letter-spacing: var(--tr-title1); }
 
-/* Buttons: filled primary, outlined secondary, red-outlined danger. */
-.btn {
-  min-height: var(--tap); min-width: var(--tap); padding: 0 var(--s4);
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
-  border: var(--line) solid var(--hairline); border-radius: var(--r-button); background: var(--surface); color: var(--ink); cursor: pointer;
-  font-size: var(--fs-callout); font-weight: var(--w-heavy);
-}
-.btn-icon { padding: 0; }
-.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow); }
-.btn-primary:active { transform: translate(2px, 2px); box-shadow: var(--shadow-press); }
-.btn-danger, .remove { border-color: var(--st-broken-text); color: var(--st-broken-text); background: transparent; }
+/* Buttons are the shared nk-btn (components.css): 52px, 3px outline, no shadow. Icon buttons are 44px squares. */
+.nk-btn.icon-only { width: var(--tap); min-width: var(--tap); height: var(--tap); min-height: var(--tap); padding: 0; }
+.remove { flex: none; }
 
 /* Main */
 /* Same container as the shared top bar and footer, so the page shares their left and right edges. */
@@ -50,7 +42,6 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .card { background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); box-shadow: var(--shadow); padding: var(--card-pad); }
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s2); }
 .card h2 { margin: var(--s1) 0 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); overflow-wrap: anywhere; }
-.remove { flex: none; }
 .remove:hover { background: var(--fill); }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin: var(--s1) 0 0; font-size: var(--fs-foot); color: var(--ink-3); }
 .source { font-weight: var(--w-heavy); color: var(--ink-2); padding: 0 var(--s2); border: 2px solid var(--rule); border-radius: var(--r-control); line-height: 1.5; }
@@ -81,9 +72,9 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   font-weight: 700; line-height: 1; letter-spacing: -.02em;
 }
-.bullet.circle { width: 28px; height: 28px; border-radius: 50%; font-size: .9375rem; }
-.bullet.diamond { width: 32px; height: 32px; font-size: .8125rem; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.bullet.pill { min-height: 24px; padding: 0 var(--s3); border-radius: var(--r-control); font-size: .8125rem; }
+.bullet.circle { width: 28px; height: 28px; border-radius: 50%; font-size: var(--fs-sub); }
+.bullet.diamond { width: 32px; height: 32px; font-size: var(--fs-sub); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.bullet.pill { min-height: 24px; padding: 0 var(--s3); border-radius: var(--r-control); font-size: var(--fs-sub); }
 .row .bullet.pill { min-width: 28px; }
 .row .bullet.pill, .row .bullet.circle, .row .bullet.diamond { justify-self: center; }
 
@@ -106,13 +97,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: var(--s3) var(--s2) var(--s1) var(--s4); position: sticky; top: 0; background: var(--surface); z-index: 1; }
 .sheet-head h2 { margin: 0; font-size: var(--fs-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); }
-.search { position: relative; margin: var(--s2) var(--s4); }
-.search .icon { position: absolute; left: var(--s3); top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
-.search input {
-  width: 100%; min-height: 48px; padding: 0 var(--s3) 0 var(--tap); font-size: 17px;
-  background: var(--bg); border: var(--line) solid var(--hairline); border-radius: var(--r-control); color: var(--ink);
-}
-.search input::placeholder { color: var(--ink-3); opacity: 1; }
+.search { margin: var(--s2) var(--s4); }
 .note { margin: 0 var(--s4) var(--s2); font-size: var(--fs-sub); color: var(--ink-2); }
 .results { list-style: none; margin: 0; padding: 0 var(--s2) var(--s4); }
 .pick {
@@ -126,17 +111,17 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .pick-sys { font-size: var(--fs-foot); color: var(--ink-3); font-weight: var(--w-medium); }
 .pick-bullets { display: flex; flex-wrap: wrap; gap: var(--s1); grid-column: 1; }
 .pick-state { grid-row: 1 / span 2; grid-column: 2; font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink-3); }
-.pick-bullets .bullet.circle { width: 24px; height: 24px; font-size: .8125rem; }
-.pick-bullets .bullet.diamond { width: 28px; height: 28px; font-size: .75rem; }
+.pick-bullets .bullet.circle { width: 24px; height: 24px; font-size: var(--fs-sub); }
+.pick-bullets .bullet.diamond { width: 28px; height: 28px; font-size: var(--fs-sub); }
 .pick-bullets .bullet.pill { min-height: 24px; }
 .none { padding: var(--s4) var(--s2); color: var(--ink-2); font-size: var(--fs-sub); }
 
 /* Tooltip: one shared element (#tip), flat and opaque, in the top layer so it sits over sheets. */
 .tip {
   position: fixed; inset: auto; left: var(--x, 0); top: var(--y, 0); margin: 0;
-  width: max-content; max-width: min(240px, calc(100vw - 16px)); padding: var(--s2) var(--s3); border: 0; border-radius: 8px;
+  width: max-content; max-width: min(240px, calc(100vw - 16px)); padding: var(--s2) var(--s3); border: 0; border-radius: var(--r-control);
   background: var(--ink); color: var(--bg);
-  font-size: .8125rem; font-weight: 600; line-height: 1.3; overflow: visible;
+  font-size: var(--fs-sub); font-weight: var(--w-heavy); line-height: 1.3; overflow: visible;
   pointer-events: none;
   opacity: 1;
   transition: opacity .12s linear, overlay .12s allow-discrete, display .12s allow-discrete;
@@ -145,13 +130,6 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 @starting-style { .tip:popover-open { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
 
-@media (prefers-reduced-motion: reduce) { .btn-primary { transition: none; } }
-
-/* Help and FAQ page: one readable column on the shared container. */
-.help { display: grid; gap: var(--s3); align-content: start; }
-.help > * { max-width: var(--measure); }
-.help .title { font-size: var(--fs-title1); line-height: var(--lh-title1); letter-spacing: var(--tr-title1); }
-.help__lede { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--ink-2); margin: 0 0 var(--s3); }
-.help h2 { margin: var(--s5) 0 0; font-size: var(--fs-title3); line-height: var(--lh-title3); }
-.help p { margin: 0; line-height: var(--lh-body); text-wrap: pretty; }
-.help__back { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s4); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* Help and FAQ, credits and 404 use the shared text page (.nk-textpage); only the back link is Trains' own. */
+.help__back { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.nk-textpage .nk-notfound__list { padding: 0; }
