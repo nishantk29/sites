@@ -13,6 +13,8 @@ export default defineConfig({
   reporter: [['failures'], ['html', { onlyFailures: true, open: 'never' }]],
   use: { baseURL, ...chrome, trace: 'retain-on-failure' },
   projects: [
+    // Safari's engine: the foreground-return refetch matters most there.
+    { name: 'webkit-dark', testMatch: /wake\.spec\.js/, use: { browserName: 'webkit', launchOptions: {}, ...phone, colorScheme: 'dark' } },
     { name: 'phone-light', use: { ...phone, colorScheme: 'light' } },
     { name: 'phone-dark', use: { ...phone, colorScheme: 'dark' } },
     { name: 'desktop-light', use: { ...desktop, colorScheme: 'light' } },

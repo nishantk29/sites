@@ -14,10 +14,15 @@ Live arrivals for NYC subway, LIRR and PATH stations, phone first. Served by one
 - Subway and LIRR: MTA GTFS and GTFS-realtime (https://api.mta.info). No API key is needed. Data is redistributed as obtained; the app does not claim MTA endorsement and says so in its footer.
 - PATH: Port Authority of NY & NJ. Live times from the unofficial `ridepath.json`; schedules from the PATH GTFS published via the Mobility Database (feed mdb-517). The bundled PATH timetable is valid 2025-05-22 to 2026-06-01 (still the latest Mobility Database mdb-517 feed as of 2026-11-20) and is labelled as an older timetable when shown.
 
+## Line pages
+`/line/<key>` lists every station on one line in order (`public/line.html`, `public/line.js`). Keys: the subway route id (`F`, `6X`, `SI`), `lirr-<branch>` (`lirr-babylon`) and `path-hob-33`, `path-hob-wtc`, `path-jsq-33`, `path-nwk-wtc`. The Worker serves the page only for keys in `public/data/lines.json` and the shared 404 page otherwise.
+`public/data/lines.json` (about 21 KB, 5 KB gzipped, loaded only on a line page and when the Add stop sheet opens) is built by `scripts/build-lines.mjs` with the pure logic in `scripts/lines-lib.mjs`: each trip's stop sequence is merged into one order, branches are runs served by different end stations, "some trains" marks stops under 90% of trips make, and "skips" lists stops a parallel route makes between two of this line's stops. LIRR branches show each way in from the city (Penn Station, Grand Central, Atlantic Terminal ...) before Jamaica and one run beyond it. Sources: MTA subway and LIRR GTFS (rrgtfsfeeds.s3.amazonaws.com), PATH GTFS from the Port Authority's feed on RAPID/NationalRTAP (https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/14843/PATHGTFS.zip, also mirrored as Mobility Database mdb-3696; the older mdb-517 is deprecated). Station order does not depend on the timetable dates, so an expired calendar does not matter.
+
 ## Develop
 ```
 npm ci
-npm run data     # rebuild public/data from the static GTFS zips (cached in .gtfs-cache/)
+npm run data     # rebuild public/data from the static GTFS zips (cached in .gtfs-cache/): stations, routes, PATH timetable, then lines.json
+npm run data:lines  # only public/data/lines.json (reads stations.json); delete .gtfs-cache/ first for fresh feeds
 npm test         # vitest unit tests (decode, arrivals, PATH fallback, staleness, partial failure)
 npm run dev      # wrangler dev on :8787
 BASE_URL=http://127.0.0.1:8787 npm run e2e   # Playwright: 390 and 1280 px, light and dark

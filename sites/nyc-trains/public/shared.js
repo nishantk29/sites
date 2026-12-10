@@ -72,7 +72,7 @@ export function railLink(route, name) {
 export function lineName(sys, id, route, color) {
   if (sys === 'subway') return `${route?.short || id} train`;
   if (sys === 'lirr') return route?.name || `${id} Branch`;
-  return PATH_LINE_BY_COLOR[String(colorName || '').toUpperCase()]?.name || 'PATH line';
+  return PATH_LINE_BY_COLOR[String(color || '').toUpperCase()]?.name || 'PATH line';
 }
 
 // Colours are applied through the CSSOM so no inline style attributes are needed (CSP friendly).
