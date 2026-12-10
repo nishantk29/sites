@@ -38,6 +38,7 @@ const base = makeRoom({
   view: (state, playerId) => E.viewFor(state, playerId),
   isOver: (state) => state.phase === 'result',
   lateJoin: 'next',
+  settingsMidGame: true, // the Host menu's Settings: the round in progress keeps its settings; the next round uses the new ones
 });
 
 // Rooms made before the shared room rules have no `seen`, `round` or room maker, and rooms made before the target

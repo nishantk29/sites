@@ -30,10 +30,12 @@ a{color:inherit;text-underline-offset:3px}
    f-std class carries the safe-area insets. */
 .f-wrap{min-height:calc(100svh - var(--f-header-h))}
 .play-top{grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--f-s3)}
+.play-bar{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);padding-bottom:var(--f-s3);border-bottom:3px solid var(--f-ink)}
+.round-count{margin:0;font-weight:900;font-size:var(--f-fs-md)}
 .f-wrap--play .f-pane--lead{flex:0 0 auto}
 .f-wrap--play .f-pane--side{flex:1 1 auto}
 .wordmark,.screen-title,h1,h2,h3{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:break-word;hyphens:none}
-.wordmark{font-size:clamp(2.75rem,1.4rem + 6vw,5rem);line-height:.92;letter-spacing:-.045em}
+.wordmark{font-size:var(--f-fs-display);line-height:.92;letter-spacing:-.045em}
 .screen-title{font-size:var(--f-fs-xl);line-height:1.05;letter-spacing:-.03em}
 .lede{font-size:var(--f-fs-md);line-height:1.5;margin:0;max-width:36ch}
 .muted{color:var(--muted);font-size:var(--f-fs-sm);line-height:1.45;margin:0;font-weight:500}
@@ -42,7 +44,7 @@ a{color:inherit;text-underline-offset:3px}
 .spacer{flex:1}
 .label{margin:0;font-size:var(--f-fs-xs);font-weight:700;letter-spacing:0}
 .status{margin:0;font-weight:700;font-size:var(--f-fs-md)}
-.big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:clamp(2.2rem,11vw,4rem);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
+.big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
 .plain{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s2);line-height:1.45}
 .steps{font-size:var(--f-fs-md)}
 .steps strong{font-weight:800}
@@ -70,7 +72,7 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 /* role and result cards: hub boxes. The imposter's and the winner's card takes the accent, and says so in words. */
 .card{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink)}
 .card.imposter{background:var(--f-accent);color:var(--f-on-accent)}
-.role-big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:clamp(2rem,1.2rem + 4vw,3.25rem);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
+.role-big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-2xl);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:var(--f-s1) var(--f-s4);margin:0}
 .facts dt{font-weight:700;color:var(--muted);font-size:var(--f-fs-sm)}
 .facts dd{margin:0;font-weight:900;font-size:var(--f-fs-lg);overflow-wrap:anywhere}
@@ -82,7 +84,7 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .canvas .line{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 .canvas .sticker{stroke-width:8;stroke-linejoin:round;fill-opacity:.2}
 .canvas .sticker.draft{stroke-dasharray:18 12}
-.canvas .badge text{font:900 26px var(--f-ui-font)}
+.canvas .badge text{font:900 22px var(--f-ui-font)}
 .turnhead{display:grid;gap:var(--f-s1)}
 .legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2) var(--f-s4)}
 .legend li{display:flex;align-items:center;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:600}
@@ -124,10 +126,10 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 /* two panes (the kit's breakpoint, written out): the drawing stays square and fits the screen's height */
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
   .f-wrap--play .canvas{width:min(100%,max(16rem,calc(100svh - 12rem)));margin-inline:auto}
-  .f-pane--lead .wordmark{font-size:clamp(3.5rem,1rem + 4vw,5.5rem)}
+  .f-pane--lead .wordmark{font-size:var(--f-fs-display)}
 }
 @media (orientation:landscape) and (max-height:36rem){
-  .f-pane--lead .wordmark{font-size:2.75rem}
+  .f-pane--lead .wordmark{font-size:40px}
 }
 
 /* Smudge, the home-screen mascot (js/mascot.js) */
