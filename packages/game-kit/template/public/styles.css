@@ -1,43 +1,23 @@
-@font-face{
-  font-family:Geist;
-  src:url("/fonts/geist-var.woff2") format("woff2");
-  font-weight:100 900;
-  font-style:normal;
-  font-display:swap;
-}
-
-/* The five per-game variables. Everything else comes from family.css. */
+/* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
+   do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
 :root{
   --f-accent:__ACCENT__;
-  --f-on-accent:#0B0B0D;
-  --f-display-font:"Geist",system-ui,sans-serif;
-  --f-bg:#F5F1EA;
-  --f-ink:#16130F;
-  --f-line:rgba(22,19,15,.28);
-  --muted:#5A534A;
+  --f-on-accent:#111113;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#F3F4F6;
+  --f-ink:#111113;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --f-bg:#0B0B0D;
-    --f-ink:#F5F1EA;
-    --f-line:rgba(255,255,255,.36);
-    --muted:#BDB4A8;
+    --f-bg:#111113;
+    --f-ink:#F3F4F6;
     color-scheme:dark;
   }
 }
 
-html{background:var(--f-bg);font-synthesis:none}
-body{margin:0;background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
-button,input,select,textarea,summary{font-family:inherit}
-.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4);box-sizing:border-box;min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
-.wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;line-height:1.1;margin:0;overflow-wrap:anywhere}
-.wordmark{font-size:var(--f-fs-2xl)}
-.screen-title{font-size:var(--f-fs-xl)}
-.lede{font-size:var(--f-fs-md);line-height:1.4;margin:0}
-.note{font-size:var(--f-fs-sm);color:var(--muted);margin:0}
+/* game-only layout, using kit tokens */
+.screen{width:100%;max-width:var(--f-w-narrow);margin:0 auto;padding:var(--f-s5) var(--f-gutter) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
 .stack{display:grid;gap:var(--f-s3)}
 .spacer{flex:1}
-.big{font-family:var(--f-display-font);font-weight:900;font-size:clamp(2.2rem,11vw,4rem);line-height:1.05;text-align:center;overflow-wrap:anywhere}
-.card{border:2px solid var(--f-line);border-radius:var(--f-r-lg,16px);padding:var(--f-s4)}
-a{color:inherit;text-underline-offset:3px}
+.big{font-family:var(--f-display-font);font-weight:900;font-size:clamp(2.2rem,11vw,4rem);line-height:1.05;text-align:center;overflow-wrap:anywhere;margin:0}

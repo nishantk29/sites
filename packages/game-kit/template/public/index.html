@@ -6,15 +6,26 @@
 <title>__TITLE__</title>
 <meta name="description" content="__TAGLINE__">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0B0B0D">
+<meta name="theme-color" content="#F3F4F6">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="f-std">
+<a class="f-skip" href="#main">Skip to content</a>
+<header class="f-header f-header--std">
+  <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+  <span class="f-header-title">__TITLE__</span>
+  <a class="f-header-help" href="/help">Help</a>
+</header>
 <div id="app"></div>
-<noscript><p class="wrap">__TITLE__ needs JavaScript. <a href="https://gamenight.hatethespurs.com/">Back to Game Night</a></p></noscript>
+<noscript><p class="f-page">__TITLE__ needs JavaScript. <a href="https://gamenight.hatethespurs.com/">Back to Game Night</a></p></noscript>
+<footer class="f-footer">
+  <div class="f-footer__in">
+    <p class="f-muted">A Game Night game by Hate the Spurs. <a href="/fonts/LICENSE-geist.txt">Font licence</a></p>
+  </div>
+</footer>
 <script type="module" src="/js/app.js"></script>
 </body>
 </html>

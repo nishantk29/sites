@@ -1,7 +1,8 @@
 /* ======================================================================================
    Game Night family tokens: shared by every game that links this file.
-   Link this file FIRST, before the site's own CSS. Then set the four per-site variables on :root:
-   --f-accent, --f-display-font, --f-bg, --f-ink. Everything else here is identical on every site.
+   Link this file FIRST, before the site's own CSS. Then set the five per-site variables on :root:
+   --f-accent, --f-on-accent, --f-display-font, --f-bg, --f-ink. Everything else here is identical on every site.
+   The full standard (tokens, shell, components, exceptions) is docs/design-standard.md; a test enforces it.
    Source of truth: packages/game-kit/family.css. Run `npm run sync-kit` to copy it into each game. Never edit a copy.
    The UI font is Geist (fonts/geist-var.woff2, SIL OFL). A site may set --f-display-font to its own face.
    ====================================================================================== */
@@ -17,6 +18,19 @@
   --f-danger:#F26B66;
   --f-line:rgba(255,255,255,.36);
   --f-ui-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono-font:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+  /* the standard look (docs/design-standard.md): 3px ink outlines, 5px hard shadows, 4px corners, no gradients.
+     Derived from --f-ink and --f-bg, so an app that sets only its five variables gets matching tints. */
+  --f-border:3px;
+  --f-r-std:4px;
+  --f-shadow:5px 5px 0 var(--f-ink);
+  --f-shadow-sm:3px 3px 0 var(--f-ink);
+  --f-muted:color-mix(in srgb,var(--f-ink) 72%,var(--f-bg));
+  --f-wash:color-mix(in srgb,var(--f-ink) 8%,transparent);
+  --f-surface:color-mix(in srgb,var(--f-ink) 5%,var(--f-bg));
+  --f-danger-ink:color-mix(in srgb,var(--f-danger) 62%,var(--f-ink));
+  --f-w-narrow:40rem; --f-w-wide:76rem; --f-gutter:clamp(1rem,3vw,2.5rem);
 
   /* spacing, 4px base */
   --f-s1:4px; --f-s2:8px; --f-s3:12px; --f-s4:16px; --f-s5:24px; --f-s6:32px; --f-s7:48px; --f-s8:72px;
@@ -80,3 +94,141 @@
   border-top:1px solid rgba(255,255,255,.1);background:var(--f-bg);color:var(--f-ink);font:400 var(--f-fs-sm)/1.4 var(--f-ui-font)}
 .f-footer a{display:inline-flex;align-items:center;min-height:var(--f-tap);color:inherit;text-underline-offset:3px}
 .f-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--f-s5)}
+
+/* ======================================================================================
+   THE STANDARD (docs/design-standard.md). Everything below is the only place these components are defined.
+   `class="f-std"` on <body> turns the standard look on for the three classes above (.f-btn, .f-header, .f-footer);
+   the classes that start here are standard everywhere.
+   ====================================================================================== */
+.f-std{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;margin:0;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.f-std *{-webkit-tap-highlight-color:transparent}
+.f-std button,.f-std input,.f-std select,.f-std textarea,.f-std summary{font-family:inherit}
+.f-std [hidden]{display:none!important}
+.f-std :focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+.f-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.f-skip{position:absolute;left:var(--f-s2);top:-4rem;z-index:100;padding:var(--f-s3) var(--f-s4);background:var(--f-bg);color:var(--f-ink);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std)}
+.f-skip:focus{top:var(--f-s2)}
+
+/* type: one scale; headings 900 with tight tracking, body 400, labels 700. Sentence case, never all caps. */
+.f-std h1,.f-std h2,.f-std h3{font-family:var(--f-display-font);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin:0;overflow-wrap:anywhere}
+.f-h1{font-size:var(--f-fs-2xl)} .f-h2{font-size:var(--f-fs-xl)} .f-h3{font-size:var(--f-fs-lg)}
+.f-lede{font-size:var(--f-fs-md);line-height:1.45;margin:0;max-width:40ch}
+.f-text{font-size:var(--f-fs-sm);line-height:1.5;margin:0}
+.f-muted{font-size:var(--f-fs-sm);line-height:1.45;color:var(--f-muted);margin:0}
+.f-label{display:block;font-size:var(--f-fs-sm);font-weight:700;margin:0 0 var(--f-s2)}
+.f-mono{font-family:var(--f-mono-font);letter-spacing:.04em}
+
+/* page shell: top bar, one container, footer. Phone is one full-width column; laptop centres a wide container. */
+.f-std .f-header{position:sticky;top:0;z-index:20;border-bottom:var(--f-border) solid var(--f-ink)}
+.f-header--std{display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-header-h);padding:0 var(--f-gutter)}
+.f-header--std .f-header-home{margin-right:auto;font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.f-header--std .f-header-title{flex:0 1 auto;min-width:0;font-size:var(--f-fs-md);font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.f-header--std .f-header-help{margin-left:auto;font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.f-page{box-sizing:border-box;width:100%;max-width:var(--f-w-wide);margin:0 auto;padding:var(--f-s5) var(--f-gutter) var(--f-s7);display:grid;gap:var(--f-s5);align-content:start;min-height:calc(100svh - var(--f-header-h))}
+.f-page--narrow{max-width:var(--f-w-narrow)}
+.f-grid{display:grid;gap:var(--f-s4);grid-template-columns:minmax(0,1fr)}
+@media (min-width:48rem){.f-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:64rem){.f-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.f-split{display:grid;grid-template-columns:minmax(16rem,20rem) minmax(0,1fr);gap:var(--f-s6);align-items:start}}
+@media (min-width:80rem){.f-page{--f-w-wide:88rem}}
+.f-std .f-footer{border-top:var(--f-border) solid var(--f-ink);padding-left:var(--f-gutter);padding-right:var(--f-gutter)}
+.f-footer__in{width:100%;max-width:var(--f-w-wide);margin:0 auto}
+
+/* the standard look for the three buttons: 3px ink outline, 4px corners, weight 700. Primary fills with the accent. */
+.f-std .f-btn{border-width:var(--f-border);border-radius:var(--f-r-std);font-weight:700}
+.f-std .f-btn--primary,.f-std .f-btn--secondary{border-color:var(--f-ink)}
+.f-std .f-btn--secondary{color:var(--f-ink)}
+.f-std .f-btn--secondary:hover{background:var(--f-wash)}
+.f-std .f-btn--danger{color:var(--f-danger-ink);border-color:var(--f-danger-ink)}
+.f-std .f-btn[disabled],.f-std .f-btn[aria-disabled="true"]{border-width:var(--f-border);border-style:dashed;border-color:var(--f-ink)}
+.f-std .f-btn[aria-pressed="true"]{background:var(--f-ink);border-color:var(--f-ink);color:var(--f-bg)}
+
+/* card: the one surface. Add --accent for the one hero surface per screen. */
+.f-card{box-sizing:border-box;padding:var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std);background:var(--f-surface);color:var(--f-ink);box-shadow:var(--f-shadow);display:grid;gap:var(--f-s3);align-content:start;min-width:0}
+.f-card--accent{background:var(--f-accent);color:var(--f-on-accent)}
+.f-card--flat{box-shadow:none}
+.f-card__title{font:900 var(--f-fs-lg)/1.1 var(--f-display-font);letter-spacing:-.02em;margin:0}
+
+/* form controls: one height (52px), one outline, one focus ring. Every control inherits the page font. */
+.f-field{display:grid;gap:var(--f-s2);min-width:0}
+.f-input,.f-select,.f-textarea{box-sizing:border-box;width:100%;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std);background:var(--f-bg);color:var(--f-ink);font:500 var(--f-fs-md)/1.2 var(--f-ui-font);-webkit-appearance:none;appearance:none}
+.f-textarea{padding:var(--f-s3) var(--f-s4);min-height:6rem;line-height:1.4;resize:vertical}
+.f-select{-webkit-appearance:menulist;appearance:auto;padding-right:var(--f-s3)}
+.f-input::placeholder{color:var(--f-muted)}
+.f-input[aria-invalid="true"],.f-select[aria-invalid="true"]{border-color:var(--f-danger-ink)}
+.f-error-text{color:var(--f-danger-ink);font-size:var(--f-fs-sm);font-weight:700;margin:0}
+
+/* number stepper: the control for every numeric setting (players, rounds, seconds). Never a segmented control. */
+.f-stepper{display:inline-grid;grid-template-columns:var(--f-btn-h) minmax(4rem,auto) var(--f-btn-h);align-items:stretch;min-height:var(--f-btn-h);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std);background:var(--f-bg);overflow:hidden}
+.f-stepper__btn{border:0;background:transparent;color:var(--f-ink);font:900 var(--f-fs-lg)/1 var(--f-ui-font);min-width:var(--f-tap);cursor:pointer}
+.f-stepper__btn:hover{background:var(--f-wash)}
+.f-stepper__btn:disabled{opacity:.35;cursor:not-allowed}
+.f-stepper__value{display:grid;place-items:center;padding:0 var(--f-s3);border-inline:var(--f-border) solid var(--f-ink);font:900 var(--f-fs-md)/1 var(--f-ui-font);font-variant-numeric:tabular-nums}
+
+/* toggle: one on/off setting. <label class="f-toggle"><input type="checkbox" role="switch"><span>Label</span></label> */
+.f-toggle{display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-tap);cursor:pointer;font-size:var(--f-fs-sm);font-weight:700}
+.f-toggle input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:3.25rem;height:1.875rem;margin:0;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std);background:var(--f-bg);cursor:pointer}
+.f-toggle input::before{content:"";position:absolute;top:2px;left:2px;width:1.125rem;height:1.125rem;background:var(--f-ink);transition:transform var(--f-dur-fast) var(--f-ease)}
+.f-toggle input:checked{background:var(--f-accent)}
+.f-toggle input:checked::before{transform:translateX(1.375rem);background:var(--f-on-accent)}
+@media (prefers-reduced-motion:reduce){.f-toggle input::before{transition:none}}
+
+/* segmented control: a small set (2 to 4) of mutually exclusive choices, such as Family or Friends. Never numeric. */
+.f-seg{display:flex;margin:0;padding:0;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std);overflow:hidden;min-width:0}
+.f-seg__opt{flex:1 1 0;position:relative;display:grid;place-items:center;min-height:var(--f-btn-h-sm);padding:0 var(--f-s3);font-size:var(--f-fs-sm);font-weight:700;text-align:center;cursor:pointer}
+.f-seg__opt + .f-seg__opt{border-left:var(--f-border) solid var(--f-ink)}
+.f-seg__opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.f-seg__opt:has(input:checked){background:var(--f-ink);color:var(--f-bg)}
+.f-seg__opt:has(input:focus-visible){outline:3px solid var(--f-ink);outline-offset:-6px}
+
+/* help text: a short line under a control, with an optional "?" toggle for the longer explanation (no JavaScript). */
+.f-help{font-size:var(--f-fs-sm);line-height:1.45;color:var(--f-muted)}
+.f-help > summary{display:inline-grid;place-items:center;width:var(--f-tap);height:var(--f-tap);margin:calc(var(--f-s2) * -1) 0;border:0;background:none;color:var(--f-ink);font:900 var(--f-fs-md)/1 var(--f-ui-font);cursor:pointer;list-style:none}
+.f-help > summary::-webkit-details-marker{display:none}
+.f-help > summary > span{display:grid;place-items:center;width:1.5rem;height:1.5rem;border:2px solid var(--f-ink);border-radius:var(--f-r-std)}
+.f-help[open] > summary > span{background:var(--f-ink);color:var(--f-bg)}
+.f-help > p{margin:var(--f-s2) 0 0;color:var(--f-ink)}
+
+/* sheet and dialog: <dialog class="f-sheet">. Bottom sheet on phones, centred panel from 48rem. */
+.f-sheet{box-sizing:border-box;width:100%;max-width:none;margin:auto 0 0;padding:var(--f-s4) var(--f-gutter) calc(var(--f-s5) + env(safe-area-inset-bottom));border:var(--f-border) solid var(--f-ink);border-bottom:0;border-radius:var(--f-r-std) var(--f-r-std) 0 0;background:var(--f-bg);color:var(--f-ink);box-shadow:0 -5px 0 var(--f-ink);max-height:90svh;overflow:auto}
+.f-sheet::backdrop{background:color-mix(in srgb,var(--f-ink) 55%,transparent)}
+@media (min-width:48rem){.f-sheet{width:min(100% - 2rem,34rem);margin:auto;padding:var(--f-s5);border-bottom:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std);box-shadow:var(--f-shadow)}}
+.f-sheet__head{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);margin-bottom:var(--f-s4)}
+.f-sheet__title{font:900 var(--f-fs-lg)/1.1 var(--f-display-font);letter-spacing:-.02em;margin:0}
+.f-sheet__close{min-width:var(--f-tap);min-height:var(--f-tap);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std);background:transparent;color:var(--f-ink);font:900 var(--f-fs-md)/1 var(--f-ui-font);cursor:pointer}
+
+/* list rows: one outlined list, a 1px divider between rows, 44px minimum row, the press highlight from the motion tokens. */
+.f-list{list-style:none;margin:0;padding:0;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std);background:var(--f-bg)}
+.f-row{display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);color:inherit;text-decoration:none;font-size:var(--f-fs-md);font-weight:600}
+.f-list > li + li{border-top:1px solid var(--f-ink)}
+a.f-row:hover,button.f-row:hover{background:var(--f-wash)}
+a.f-row:active,button.f-row:active{background:var(--f-press-row)}
+.f-row__main{flex:1;min-width:0}
+.f-row__meta{color:var(--f-muted);font-size:var(--f-fs-sm);font-weight:400}
+
+/* table: outlined, header row in 700, numbers tabular. Wrap in .f-table-wrap to scroll sideways inside it on phones. */
+.f-table-wrap{overflow-x:auto;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std)}
+.f-table{width:100%;border-collapse:collapse;font-size:var(--f-fs-sm)}
+.f-table th,.f-table td{padding:var(--f-s3) var(--f-s4);text-align:left;border-bottom:1px solid var(--f-ink);vertical-align:top}
+.f-table th{font-weight:700;background:var(--f-surface)}
+.f-table tr:last-child td{border-bottom:0}
+.f-table td.f-num,.f-table th.f-num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* empty, error and notice states: an outlined box with one sentence and one next step. Errors are red-outlined and say what to do. */
+.f-empty,.f-notice{box-sizing:border-box;display:grid;gap:var(--f-s3);justify-items:start;padding:var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std);background:var(--f-bg)}
+.f-empty > p,.f-notice > p{margin:0;font-size:var(--f-fs-md);font-weight:700}
+.f-notice--error{border-color:var(--f-danger-ink);color:var(--f-danger-ink)}
+.f-notice--error .f-btn{color:var(--f-ink)}
+
+/* 404 and error page template: a centred card with the shell around it. */
+.f-error-page{min-height:calc(100svh - var(--f-header-h));display:grid;place-items:center;padding:var(--f-s5) var(--f-gutter)}
+.f-error-page .f-card{width:min(100%,32rem);text-align:left}
+
+/* rules and FAQ page template: one narrow column, short grouped lists, one <details> per question. */
+.f-faq{display:grid;gap:var(--f-s3)}
+.f-faq details{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-std);background:var(--f-bg)}
+.f-faq summary{display:flex;align-items:center;min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);font-weight:700;cursor:pointer}
+.f-faq details > :not(summary){margin:0;padding:0 var(--f-s4) var(--f-s4);font-size:var(--f-fs-sm);line-height:1.5}
+.f-rules{margin:0;padding-left:1.25rem;display:grid;gap:var(--f-s2);font-size:var(--f-fs-md);line-height:1.45}
+
+@media (prefers-reduced-motion:reduce){.f-std *,.f-std *::before,.f-std *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
