@@ -1,5 +1,6 @@
 // Builds the client into dist/public with hashed file names.
 import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -50,7 +51,17 @@ const css = '/' + path.relative(out, path.resolve(root, appMeta.cssBundle)).spli
 const html = (await readFile(path.join(root, 'src/client/index.html'), 'utf8'))
   .replace('%CSS%', css)
   .replace('%APP%', app);
-await writeFile(path.join(out, 'index.html'), html);
+// The /ds files keep their names (other pages link them), so a browser or the edge can hold an old copy for a day next to
+// a new app bundle. That is how a returning visitor got new search markup with the old chrome.css: icon above the field.
+// Stamping each link with the file's hash makes every design-system change a new URL.
+const stamped = await Promise.all(
+  [...html.matchAll(/href="(\/ds\/css\/[^"?]+\.css)"/g)].map(async ([, href]) => {
+    const hash = createHash('sha256').update(await readFile(path.join(out, href))).digest('hex').slice(0, 10);
+    return [href, `${href}?v=${hash}`];
+  }),
+);
+const stampedHtml = stamped.reduce((out2, [href, url]) => out2.replace(`href="${href}"`, `href="${url}"`), html);
+await writeFile(path.join(out, 'index.html'), stampedHtml);
 
 let total = 0;
 for (const [file, o] of outputs) {
