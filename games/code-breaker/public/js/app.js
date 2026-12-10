@@ -345,7 +345,8 @@ document.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   if (k in KEY_PEG && KEY_PEG[k] < config(state.game.difficulty).symbols) { e.preventDefault(); placePeg(KEY_PEG[k]); }
   else if (k === 'backspace') { e.preventDefault(); undo(); }
-  else if (k === 'enter' && e.target === document.body) { e.preventDefault(); submit(); }
+  // render() focuses <main>, so Enter must work from there too. A focused button or link keeps its own Enter.
+  else if (k === 'enter' && !e.target.closest?.('button, a, summary, [role="button"]')) { e.preventDefault(); submit(); }
 });
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
