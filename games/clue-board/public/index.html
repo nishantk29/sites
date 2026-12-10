@@ -6,7 +6,8 @@
 <title>Clue Board</title>
 <meta name="description" content="A trivia game for a group. One person hosts and reads the clues, and everyone buzzes in from their own phone.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4EFE6">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -15,9 +16,10 @@
 <link rel="stylesheet" href="/rooms/rooms.css">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="f-std">
+<a class="f-skip" href="#main">Skip to content</a>
 <div id="app"></div>
-<noscript><p class="wrap">Clue Board needs JavaScript. Turn it on in your browser settings, or go <a href="https://gamenight.hatethespurs.com/">back to Game Night</a>.</p></noscript>
+<noscript><main id="main" class="f-page f-page--narrow"><p class="f-lede">Clue Board needs JavaScript. Turn it on in your browser settings, <a href="/help">read how to play</a>, or go <a href="https://gamenight.hatethespurs.com/">back to Game Night</a>.</p></main></noscript>
 <script type="module" src="/js/app.js"></script>
 <script type="module" src="/pwa-install.js"></script>
 </body>

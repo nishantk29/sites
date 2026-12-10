@@ -30,12 +30,6 @@
     "count": 1
   },
   {
-    "app": "games/clue-board",
-    "rule": "forbidden-root-var",
-    "note": "styles.css",
-    "count": 5
-  },
-  {
     "app": "games/hub",
     "rule": "forbidden-root-var",
     "note": "error.css",
