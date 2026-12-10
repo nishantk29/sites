@@ -163,7 +163,7 @@ function playAgain() {
 }
 
 function quit() {
-  if (!confirm('End this game?')) return;
+  if (!confirm('End this game? The lives and letters so far will be lost.')) return;
   stopTicker();
   releaseWakeLock();
   cancelSpeech();
@@ -291,7 +291,7 @@ function howPage() {
         h('li', {}, 'If the word counts, the referee taps ', h('strong', {}, 'Good word'), ', then taps its last letter. That is the next player\'s letter.'),
         h('li', {}, 'If time runs out, or the referee taps ', h('strong', {}, 'Not a word'), ' or ', h('strong', {}, 'Already said'), ', you lose a life. The next player gets the same letter.'),
         h('li', {}, 'Lose all three lives and you are out.'),
-        h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and make a room. Each player types their word on their own phone, and anyone can challenge a word that does not count.')),
+        h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and tap ', h('strong', {}, 'Host a game'), '. Each player types their word on their own phone, and anyone can challenge a word that does not count.')),
       h('p', { class: 'note example' }, 'For example, the category is Animals and the letter is T. You say \u201ctiger\u201d, so the next player needs an animal that starts with R.'),
       h('div', { class: 'spacer' }),
       h('button', { class: 'f-btn f-btn--primary f-btn--block', onclick: () => go('home') }, 'Back')));
@@ -354,7 +354,7 @@ function playPage() {
     h('header', { class: 'f-header' },
       h('p', { class: 'f-header-title' }, 'Last Letter'),
       h('div', { class: 'f-header-actions' },
-        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'Quit'))),
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'End game'))),
     h('main', { class: 'f-wrap f-wrap--play' },
       h('div', { class: 'f-pane f-pane--lead' },
         h('p', { class: 'note' }, `${game.category}, ${game.timer} seconds a turn`),
@@ -375,7 +375,7 @@ function overPage() {
   return h('main', { class: 'f-wrap' },
     h('div', { class: 'f-pane f-pane--lead' },
       h('header', { class: 'f-hero' },
-        h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins.` : 'No one wins.'),
+        h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins` : 'No one wins'),
         h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.'))),
     h('div', { class: 'f-pane f-pane--side' },
       livesList(),

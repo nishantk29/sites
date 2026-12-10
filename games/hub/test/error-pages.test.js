@@ -6,12 +6,12 @@ import { rd, stripCss, rulesFor } from './lib.mjs';
 const HOME = 'https://gamenight.hatethespurs.com/';
 for (const page of ['404.html', 'error.html']) {
   const html = rd('public/' + page);
-  test(`${page}: heading, primary full-width home link, secondary games link`, () => {
+  test(`${page}: heading and one full-width home link (the only way back, so no twin button)`, () => {
     const h1 = page === '404.html' ? 'Page not found' : 'Something went wrong';
     assert.match(html, new RegExp(`<h1>${h1}</h1>`));
     assert.match(html, new RegExp(`<title>${h1} \\| Game Night</title>`));
     assert.match(html, new RegExp(`<a class="f-btn f-btn--primary" href="${HOME.replace(/[./]/g, '\\$&')}"[^>]*>Go to Game Night home</a>`));
-    assert.match(html, /<a class="f-btn f-btn--secondary" href="\/"[^>]*>See all games<\/a>/);
+    assert.doesNotMatch(html, /f-btn--secondary/);
     assert.equal((html.match(/f-btn--primary/g) || []).length, 1, 'one primary per screen');
     assert.doesNotMatch(html, /f-btn--danger/);
     assert.match(html, /<meta name="robots" content="noindex">/);
@@ -24,7 +24,7 @@ for (const page of ['404.html', 'error.html']) {
   });
   test(`${page}: sentence case, no soft hyphens or hyphenated words in the copy`, () => {
     const text = [...html.matchAll(/<(?:h1|p|a)\b[^>]*>([^<]+)</g)].map((m) => m[1]);
-    assert.ok(text.length >= 4);
+    assert.ok(text.length >= 3);
     for (const t of text) {
       assert.doesNotMatch(t, /­|&shy;/);
       assert.doesNotMatch(t, /\w-\w/, 'no hyphenated words that could break at the hyphen');

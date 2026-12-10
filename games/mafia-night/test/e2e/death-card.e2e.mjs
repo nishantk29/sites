@@ -115,7 +115,7 @@ async function run(engine, motion) {
     const h0 = await cardState(host); const w0 = await cardState(watcher);
     L.check(`${tag}: vote card is up on the host at t=0 with a Close button`, h0?.visible && h0.text.toLowerCase().includes(town.name.toLowerCase()) && /Voted out/i.test(h0.text) && h0.button === 'Close', h0);
     L.check(`${tag}: vote card is up on ${watcher.name}'s phone at t=0`, w0?.visible && w0.text.toLowerCase().includes(town.name.toLowerCase()), w0);
-    L.check(`${tag}: entrance ${motion === 'reduce' ? 'has no motion' : 'is the spring-in'}`, motion === 'reduce' ? h0?.anim === 'none' : h0?.anim === 'fx-spring-stay', h0?.anim);
+    L.check(`${tag}: entrance ${motion === 'reduce' ? 'has no motion' : 'is the settle-in'}`, motion === 'reduce' ? h0?.anim === 'none' : h0?.anim === 'fx-settle', h0?.anim);
     await host.shot('host-t0'); await watcher.shot('player-t0');
     await wait(host, Math.max(0, WAIT_MS - (Date.now() - t0)));
     const secs = Math.round((Date.now() - t0) / 1000);

@@ -994,7 +994,7 @@ html[data-noblur="1"] .glass::after{display:none}
   animation:fx-star 257ms var(--f-ease) var(--d) both;will-change:transform,opacity}
 @keyframes fx-star{0%{opacity:0;transform:scale(0) rotate(0)}35%{opacity:1;transform:scale(var(--s)) rotate(40deg)}100%{opacity:0;transform:scale(calc(var(--s) * .7)) rotate(80deg)}}
 /* day breaks: warm wash, sun bursts up, rays fan out */
-.fx-day::before{background:radial-gradient(circle at 50% 38%,rgba(255,226,140,.9),rgba(224,174,82,.4) 45%,transparent 78%);animation:fx-wash 400ms var(--f-ease) both}
+.fx-day::before{background:rgba(255,226,140,.35);animation:fx-wash 400ms var(--f-ease) both}
 .fx-sun,.fx-v-sun::before{content:"";position:absolute;left:50%;top:38%;width:min(40vw,170px);aspect-ratio:1;margin:calc(min(40vw,170px) / -2) 0 0 calc(min(40vw,170px) / -2);border-radius:var(--f-r-round);
   background:radial-gradient(circle,#FFF4C2 0 38%,#F7D58A 62%,#E0AE52);animation:fx-sun 400ms var(--f-ease) both;will-change:transform,opacity}
 @keyframes fx-sun{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.18);opacity:1}65%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:0}}
@@ -1009,7 +1009,7 @@ html[data-noblur="1"] .glass::after{display:none}
 .fx-out{display:grid;place-items:center;pointer-events:auto}
 .fx-out::before{background:rgba(8,5,3,.5);opacity:1;animation:rc-fade 143ms var(--f-ease) both}
 .fx-in{position:relative;width:min(86vw,340px);perspective:900px}
-.fx-out .fx-in{animation:fx-spring-stay 286ms var(--f-ease) both}
+.fx-out .fx-in{animation:fx-settle 286ms var(--f-ease) both}
 .fx-out .fx-continue{margin-top:var(--f-s3)}
 .fx-card,.fx-v-card{display:grid;justify-items:center;gap:var(--f-s2);padding:30px 22px 26px;border-radius:var(--f-r-inset);text-align:center;
   transform:rotateX(calc(var(--ty,0) * -7deg)) rotateY(calc(var(--tx,0) * 9deg));transition:transform 114ms var(--f-ease)}
@@ -1041,8 +1041,8 @@ html[data-noblur="1"] .glass::after{display:none}
 .fx-victory.is-mafia{--tint:#F26B66}
 .fx-victory.is-third{--tint:#B996F0}
 .fx-victory.is-none{--tint:var(--f-muted)}
-.fx-victory .fx-in{width:min(92vw,400px);animation:fx-spring-stay 286ms var(--f-ease) both;will-change:transform,opacity}
-@keyframes fx-spring-stay{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+.fx-victory .fx-in{width:min(92vw,400px);animation:fx-settle 286ms var(--f-ease) both;will-change:transform,opacity}
+@keyframes fx-settle{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
 .fx-v-sun{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .fx-victory:not(.is-town) .fx-v-sun{display:none}
 .fx-v-ico .ui-ico{width:64px;height:64px;vertical-align:0;color:var(--tint)}

@@ -16,17 +16,18 @@ test('no art deco face (Limelight, Poiret One) anywhere in the site; it belongs 
 });
 
 test('the one display and UI face is Geist, self-hosted with font-display swap, and it is the one face preloaded', () => {
+  // the kit declares Geist (family.css); the game declares no face of its own (design standard, 2026-12-10)
+  assert.match(fs.readFileSync(path.join(pub, 'family.css'), 'utf8'), /@font-face\{font-family:"Geist";src:url\("\/fonts\/geist-var\.woff2"\) format\("woff2"\);font-weight:100 900;font-style:normal;font-display:swap\}/);
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
-  assert.match(css, /@font-face\{font-family:"Geist";src:url\("\/fonts\/geist-var\.woff2"\) format\("woff2"\);font-weight:100 900;font-style:normal;font-display:swap\}/);
-  assert.match(fs.readFileSync(path.join(pub, 'redesign.css'), 'utf8'), /--display-gilded:"Geist",system-ui,sans-serif;/);
+  for (const f of ['styles.css', 'transit.css', 'redesign.css', 'fx.css', 'motion.css', 'setup.css', 'print.css']) assert.doesNotMatch(fs.readFileSync(path.join(pub, f), 'utf8'), /@font-face/, f);
   assert.match(css, /--f-display-font:"Geist",system-ui,sans-serif;/);
   const html = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
   assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font" type="font\/woff2" crossorigin>/);
   assert.equal((html.match(/rel="preload"[^>]+as="font"/g) || []).length, 1);
 });
 
-test('no web page loads Rubik or Big Shoulders Display any more; print.css keeps Big Shoulders for the printed cards only', () => {
-  const web = ['styles.css', 'transit.css', 'redesign.css', 'fx.css', 'motion.css', 'setup.css', 'index.html', '404.html'];
+test('no page loads Rubik or Big Shoulders Display any more, the print page included (design standard, 2026-12-10)', () => {
+  const web = ['styles.css', 'transit.css', 'redesign.css', 'fx.css', 'motion.css', 'setup.css', 'print.css', 'index.html', '404.html', 'help.html', 'print.html'];
   for (const f of web) assert.doesNotMatch(fs.readFileSync(path.join(pub, f), 'utf8'), /Rubik|Big Shoulders/, f);
   assert.equal(fs.existsSync(path.join(pub, 'fonts/rubik-var.woff2')), false);
 });

@@ -7,131 +7,86 @@
    Colours come from the tokens in styles.css; test/design.test.js checks the contrast in light, dark and low light. */
 
 /* ---------------------------------------------------------------- page and type */
-html{background:var(--room)}
-body{background:var(--room);overflow-x:clip}
+html{background:var(--f-bg)}
+body{background:var(--f-bg);overflow-x:clip}
 h1,h2,h3{font-weight:900;letter-spacing:-.025em}
-.wordmark{font-family:var(--font-display);font-weight:900;font-size:clamp(2.75rem,13vw,4rem);letter-spacing:-.045em;line-height:.95;color:var(--candle)}
 .phase-title{font-weight:900;font-size:clamp(2rem,1.5rem + 3vw,3.2rem);letter-spacing:-.03em;line-height:1.02}
-.say{font-style:normal;font-weight:600;font-size:var(--fs-md);line-height:1.45;color:var(--candle)}
-.narration{font-style:normal;font-size:var(--fs-md);font-weight:600}
-.num{font-family:var(--font-display);font-weight:900;font-variant-numeric:tabular-nums}
-.room-code{font-weight:900;font-size:clamp(3rem,15vw,6rem);letter-spacing:.04em;line-height:.95;color:var(--candle)}
-.block-title,.path-title,.sub{font-family:var(--font-display);font-weight:900;font-size:clamp(1.5rem,6vw,2rem);letter-spacing:-.03em;line-height:1.05;text-transform:none}
-.sub{font-size:var(--fs-lg);margin-top:var(--s4)}
-.block-title,.path-title{display:flex;align-items:center;gap:12px}
+.say{font-style:normal;font-weight:600;font-size:var(--f-fs-md);line-height:1.45;color:var(--f-ink)}
+.narration{font-style:normal;font-size:var(--f-fs-md);font-weight:600}
+.num{font-family:var(--f-display-font);font-weight:900;font-variant-numeric:tabular-nums}
+.room-code{font-weight:900;font-size:clamp(3rem,15vw,6rem);letter-spacing:.04em;line-height:.95;color:var(--f-ink)}
+.block-title,.sub{font-family:var(--f-display-font);font-weight:900;font-size:clamp(1.5rem,6vw,2rem);letter-spacing:-.03em;line-height:1.05;text-transform:none}
+.sub{font-size:var(--f-fs-lg);margin-top:var(--f-s4)}
+.block-title{display:flex;align-items:center;gap:12px}
 
-/* ---------------------------------------------------------------- surfaces: paper card, ink outline, hard shadow */
-:is(.stage,.reveal,.panel,.pane-sec,.join-code,.path,.how){position:relative;min-width:0;padding:var(--s5) var(--s4);
-  background:var(--panel);color:var(--candle);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--lift-2);margin:0 5px 5px 0}
-:is(.stage,.reveal,.pane-sec,.join-code){gap:var(--s4);grid-template-columns:minmax(0,1fr)}
+/* ---------------------------------------------------------------- surfaces: paper card,ink outline,hard shadow */
+:is(.stage,.reveal,.panel,.pane-sec,.join-code){position:relative;min-width:0;padding:var(--f-s5) var(--f-s4);
+  background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow);margin:0 5px 5px 0}
+:is(.stage,.reveal,.pane-sec,.join-code){gap:var(--f-s4);grid-template-columns:minmax(0,1fr)}
 .stage .say{max-width:none}
 .layout .col-main > * + *,.wrap.game > * + *{margin-top:18px}
 .boards{display:grid;gap:18px;padding:0;background:none}
 
-/* the hero: the one accent surface on a page (home, join, rules, FAQ, error) */
-.hero{display:grid;align-content:start;justify-items:start;gap:var(--s3);min-width:0;padding:var(--s5) var(--s4);
-  background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--lift-2);margin:0 5px 5px 0}
-.hero :is(.wordmark,h1,h2,.lede,.lede-sub,.home-meta,.code,p){color:var(--f-on-accent)}
-.hero .wordmark{max-width:12ch}
-.hero .lede{font-weight:800;font-size:clamp(1.2rem,1rem + 1.2vw,1.5rem);line-height:1.3;letter-spacing:-.015em;max-width:30ch}
-.hero .lede-sub{font-weight:600;font-size:var(--fs-md);max-width:36ch}
-.home-meta{color:var(--smoke);font-weight:700;font-size:var(--fs-sm)}
-.hero .field{justify-self:stretch;margin-top:var(--s2)}
-.hero .field > span{color:var(--f-on-accent)}
-
-/* team surfaces: the boards, the winner and a revealed role, filled in the team colour with ink outlines */
-.board,.winner{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--lift-2);margin:0 5px 5px 0}
+/* team surfaces: the boards,the winner and a revealed role,filled in the team colour with ink outlines */
+.board,.winner{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow);margin:0 5px 5px 0}
 .board-h b{font-size:clamp(2.4rem,10vw,3.4rem);line-height:.9;font-weight:900;letter-spacing:-.04em}
 .winner{background:var(--fill);color:var(--on-fill)}
 .winner .ico{color:var(--on-fill);filter:none}
 .winner h1,.winner .say,.winner p{color:var(--on-fill)}
-.reveal.a-reform,.reveal.a-cabal{background:var(--fill);color:var(--on-fill);--candle:var(--on-fill);--smoke:var(--on-fill);--faint:var(--on-fill);--town:var(--on-fill);--mafia:var(--on-fill);--panel-2:var(--fill);--rule-strong:var(--on-fill)}
+.reveal.a-reform,.reveal.a-cabal{background:var(--fill);color:var(--on-fill);--f-ink:var(--on-fill);--f-muted:var(--on-fill);--f-bg:var(--fill);--town:var(--on-fill);--mafia:var(--on-fill)}
 
-.join-code{padding:var(--s4)}
+.join-code{padding:var(--f-s4)}
 .rejects{gap:6px}
 .rejects i{width:18px;height:18px;border-width:3px}
 
 /* ==== Header block: the top bar with the "All games" link back to the Game Night hub ====
-   Same markup on every page outside a game (app.js topBar()). Keep it plain: one quiet link, 44px tall. */
-/* The family .f-header (packages/game-kit) gives the 56px bar; the page frame already pads the sides, so no inner padding here. */
-.gn-top{display:flex;align-items:center;min-height:var(--f-header-h);padding:0;background:none}
-.hub-link{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;min-width:44px;margin-left:calc(-1 * var(--s2));padding:0 var(--s3) 0 var(--s2);border-radius:var(--f-r-inset);color:var(--candle);font-weight:700;font-size:var(--fs-sm);text-decoration:none}
-.hub-link svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover){.hub-link:hover{background:var(--wash)}}
-.hub-link:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-/* ==== end of the Header block ==== */
-
-/* ---------------------------------------------------------------- in-game bars */
-.appbar{min-height:calc(var(--appbar-h) + env(safe-area-inset-top));background:var(--head);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:3px solid var(--f-ink)}
-.appbar-mark{color:var(--candle)}
-.appbar-title{font-weight:800}
-.phase-badge{color:var(--candle);font-weight:800}
-.phase-badge .ui-ico,html[data-phase="night"] .phase-badge .ui-ico{color:var(--candle)}
-.dim-btn{color:var(--candle)}
-/* the low-light switch: a half-filled disc drawn here, with its word beside it */
+   Same markup on every page outside a game (app.js topBar()). Keep it plain: one quiet link,44px tall. */
+/* The family .f-header (packages/game-kit) gives the 56px bar; the page frame already pads the sides{display:flex;align-items:center;min-height:var(--f-header-h);padding:0;background:none}
+.phase-badge{color:var(--f-ink);font-weight:800}
+.phase-badge .ui-ico,html[data-phase="night"] .phase-badge .ui-ico{color:var(--f-ink)}
+/* the low-light switch: a half-filled disc drawn here,with its word beside it */
 .dim-glyph{display:block;width:20px;height:20px;flex:none}
-.dim-btn .dim-glyph .lamp,.dim-btn[aria-pressed="true"] .dim-glyph .moon{display:none}
-.dim-btn[aria-pressed="true"] .dim-glyph .lamp{display:inline}
-.dim-btn.has-label{width:auto;min-height:44px;padding:0 var(--s3);gap:var(--s2);display:inline-flex;align-items:center;font-weight:700;font-size:var(--fs-sm);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:transparent;color:var(--candle)}
-.dim-btn.has-label[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
-.tabbar{background:var(--head);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:3px solid var(--f-ink);gap:4px}
-.tabbar button{color:var(--candle);border-radius:var(--f-r-inset);font-weight:700;transition:transform var(--t-press) var(--ease-out)}
+.dim-switch .dim-glyph .lamp,.dim-switch[aria-pressed="true"] .dim-glyph .moon{display:none}
+.dim-switch[aria-pressed="true"] .dim-glyph .lamp{display:inline}
+.tabbar{background:var(--f-bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:3px solid var(--f-ink);gap:4px}
+.tabbar button{color:var(--f-ink);border-radius:var(--f-r-inset);font-weight:700;transition:transform var(--f-release) var(--f-ease)}
 .tabbar button[aria-current="page"]{background:var(--f-ink);color:var(--f-bg)}
 .tabbar button:active{transform:scale(var(--f-press-scale))}
 
-/* ---------------------------------------------------------------- buttons: the family's three looks, 3px ink outline */
-.btn{min-height:52px;padding:0 22px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--btn);color:var(--on-btn);font-weight:700;font-size:1.05rem;
-  transition:transform var(--t-press) var(--ease-out)}
-.btn:active{transform:scale(var(--f-press-scale))}
-.btn.ghost{background:transparent;color:var(--candle);border:3px solid var(--f-ink);font-weight:700}
-.btn.ghost:active{transform:scale(var(--f-press-scale))}
-.btn.disabled,.btn[aria-disabled="true"]{background:transparent;color:var(--smoke);border:3px dashed var(--smoke);box-shadow:none}
-.btn.big{min-height:56px;font-size:1.1rem}
-.btn.sm{min-height:44px;padding:0 16px;font-size:var(--fs-sm)}
-@media (hover:hover){
-  .btn:hover{background:var(--btn);border-color:var(--f-ink)}
-  .btn.ghost:hover{background:var(--wash);border-color:var(--f-ink)}
-  .btn.disabled:hover,.btn[aria-disabled="true"]:hover{background:transparent;border-color:var(--smoke)}
-}
-.icon-btn,.tile-btn,.knight.can-pick{transition:transform var(--t-press) var(--ease-out)}
-.icon-btn:active{transform:scale(var(--f-press-scale))}
+/* ---------------------------------------------------------------- buttons: the family's three looks{min-height:52px;padding:0 22px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);font-weight:700;font-size:1.05rem;
+  transition:transform var(--f-release) var(--f-ease)}
+.tile-pick,.knight.can-pick{transition:transform var(--f-release) var(--f-ease)}
 .seg{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:transparent}
 .seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-ink);color:var(--f-bg)}
-.tool-btn{border-radius:var(--f-r-inset);border:3px solid var(--f-ink);background:var(--panel);color:var(--candle);font-weight:800;transition:transform var(--t-press) var(--ease-out)}
-.tool-btn:active{transform:scale(var(--f-press-scale))}
-.tool-btn > .ui-ico{color:var(--candle)}
 .mini{border:3px solid var(--f-ink)}
-.field input,.field select,.field textarea,.search,.code-input,.chat-form input{min-height:52px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--candle)}
-.field input:focus,.field select:focus,.field textarea:focus,.search:focus,.code-input:focus{border-color:var(--f-ink)}
-.field > span{color:var(--candle);font-weight:700}
+.search,.code-input,.chat-form input{min-height:52px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
+.search:focus,.code-input:focus{border-color:var(--f-ink)}
 
-/* the main action. Phones: a paper band fixed above the tab bar, so it sits in the thumb zone and content scrolls under
-   its hard top edge. Two panes and wide screens: at the bottom of the side pane, kept in view while the pane scrolls. */
-.sticky-act{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;gap:var(--s2);margin:0;
-  padding:var(--s3) var(--gutter-r) calc(var(--s3) + env(safe-area-inset-bottom)) var(--gutter-l);background:var(--f-bg);border-top:3px solid var(--f-ink)}
-.layout:not(.is-screen) .sticky-act{bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom));padding-bottom:var(--s3)}
+/* the main action. Phones: a paper band fixed above the tab bar,so it sits in the thumb zone and content scrolls under
+   its hard top edge. Two panes and wide screens: at the bottom of the side pane,kept in view while the pane scrolls. */
+.sticky-act{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;gap:var(--f-s2);margin:0;
+  padding:var(--f-s3) max(var(--f-s4),env(safe-area-inset-right)) calc(var(--f-s3) + env(safe-area-inset-bottom)) max(var(--f-s4),env(safe-area-inset-left));background:var(--f-bg);border-top:3px solid var(--f-ink)}
+.layout:not(.is-screen) .sticky-act{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:var(--f-s3)}
 .sticky-act > *{width:100%;max-width:36rem;margin-inline:auto}
-.sticky-act .btn{width:100%}
-.sticky-act .btn.big{min-height:60px;font-size:1.2rem}
 .wrap:has(.sticky-act){padding-bottom:calc(136px + env(safe-area-inset-bottom))}
-.layout:has(.sticky-act) .col-main{padding-bottom:calc(var(--tabbar-h) + 150px + env(safe-area-inset-bottom))}
+.layout:has(.sticky-act) .col-main{padding-bottom:calc(64px + 150px + env(safe-area-inset-bottom))}
 #toast{background:var(--f-ink);color:var(--f-bg);font-weight:800;border-radius:var(--f-r-inset)}
-body:has(.sticky-act) #toast{bottom:calc(var(--tabbar-h) + 104px + env(safe-area-inset-bottom))}
+body:has(.sticky-act) #toast{bottom:calc(64px + 104px + env(safe-area-inset-bottom))}
 
 /* Aye / Nay and policy choices: team colour blocks with ink outlines */
 .choice{min-height:128px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:900;font-size:clamp(1.4rem,1.1rem + 1.2vw,1.8rem);letter-spacing:-.02em;
-  box-shadow:var(--lift-1);transition:transform var(--t-press) var(--ease-out)}
+  box-shadow:var(--f-shadow-sm);transition:transform var(--f-release) var(--f-ease)}
 .choice.yes,.choice.reform{background:var(--reform-fill);color:var(--on-fill)}
 .choice.no,.choice.decree{background:var(--cabal-fill);color:var(--on-fill)}
 .choice:active:not([aria-disabled="true"]){transform:scale(var(--f-press-scale))}
 .choice .ico,.choice .ico.art{width:56px;height:56px}
 
-/* ---------------------------------------------------------------- lists, chips and small parts inside cards */
-.pill,.chip{border:2px solid var(--f-ink);background:transparent;color:var(--candle)}
+/* ---------------------------------------------------------------- lists,chips and small parts inside cards */
+.pill,.chip{border:2px solid var(--f-ink);background:transparent;color:var(--f-ink)}
 .chip.is-out{color:var(--mafia);border-color:var(--mafia)}
-.chip.is-paused{color:var(--candle);border-style:dashed}
-.toggle,.seat-list li,.piece,.dash-list li,.sees li,.mini-card,.roles-list li,.msg,.timer-big,.poll,.script,.card-key li{border:2px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--candle);box-shadow:none}
-.toggle.is-on{border-width:3px;background:var(--wash)}
+.chip.is-paused{color:var(--f-ink);border-style:dashed}
+.toggle,.seat-list li,.piece,.dash-list li,.sees li,.mini-card,.roles-list li,.msg,.timer-big,.poll,.script,.card-key li{border:2px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);box-shadow:none}
+.toggle.is-on{border-width:3px;background:var(--f-wash)}
 .roles-list li{border-color:var(--team)}
 .roles-list li.a-cabal{border:3px double var(--team)}
 .faq-q{border-bottom:2px solid var(--f-ink)}
@@ -139,122 +94,91 @@ body:has(.sticky-act) #toast{bottom:calc(var(--tabbar-h) + 104px + env(safe-area
 .timer-big b{font-size:clamp(2.6rem,12vw,3.6rem);font-weight:900;letter-spacing:-.03em}
 .sizes th,.sizes td{border-bottom:2px solid var(--f-ink)}
 .history li{border-left-color:var(--f-ink)}
-.empty{color:var(--smoke)}
+.empty{color:var(--f-muted)}
 .col-log,.col-side{background:transparent;border:0;box-shadow:none}
 .knight-disc{border-width:3px}
-.round-felt{background:var(--paper-2)}
+.round-felt{background:var(--f-surface)}
 
 /* ---------------------------------------------------------------- the home page */
 .wrap.home{max-width:40rem}
-.home-hero{gap:var(--s3)}
+.home-hero{gap:var(--f-s3)}
 /* the policy pile as a bar drawn to scale: 6 Reforms to 11 Decrees */
-.pile{display:flex;width:100%;gap:4px;margin-top:var(--s2)}
-.pile > span{display:grid;align-content:center;gap:2px;min-width:0;padding:var(--s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);color:var(--on-fill);font-weight:800;font-size:.85rem;line-height:1}
+.pile{display:flex;width:100%;gap:4px;margin-top:var(--f-s2)}
+.pile > span{display:grid;align-content:center;gap:2px;min-width:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);color:var(--on-fill);font-weight:800;font-size:.85rem;line-height:1}
 .pile b{font-size:2rem;font-weight:900;letter-spacing:-.04em;color:var(--on-fill)}
 .pile-r{flex:6 1 0;background:var(--reform-fill)}
 .pile-d{flex:11 1 0;background:var(--cabal-fill)}
-.home-paths{display:grid;gap:var(--s5);max-width:none;width:100%;margin:0}
-.path{display:grid;gap:var(--s2)}
-.path + .path{border-top:3px solid var(--f-ink);padding-top:var(--s5);margin-top:0}
-.path-title{margin:0}
-.path > .muted{margin:0}
-.path .btn.big{margin-top:var(--s3)}
-.join-row{display:flex;gap:var(--s2);align-items:flex-end}
-.join-row .field{flex:1;margin:0;min-width:0}
-.join-row .btn{flex:none;min-width:96px;min-height:52px}
-.how-title{margin-top:var(--s2)}
-.how{list-style:none;padding:var(--s2) var(--s4);counter-reset:s}
-.how li{display:grid;grid-template-columns:32px 1fr;column-gap:var(--s3);align-items:baseline;padding:var(--s4) 0;border-top:2px solid var(--f-ink)}
-.how li:first-child{border-top:0}
-.how li::before{counter-increment:s;content:counter(s);grid-row:1 / span 2;font-family:var(--font-display);font-size:var(--fs-xl);font-weight:900;line-height:1;color:var(--candle)}
-.how h3{grid-column:2;font-size:var(--fs-lg);font-weight:900}
-.how p{grid-column:2;color:var(--candle)}
-/* the link to the rules: a full-width row with a chevron */
-.rules-link{display:flex;align-items:center;gap:var(--s4);width:100%;min-height:72px;padding:var(--s3) var(--s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:transparent;color:var(--candle);text-decoration:none;
-  transition:transform var(--t-press) var(--ease-out)}
-@media (hover:hover){.rules-link:hover{background:var(--wash)}}
-.rules-link:active{transform:scale(var(--f-press-scale))}
-.rules-link > span{flex:1;min-width:0}
-.rules-link b{display:block;font-family:var(--font-display);font-size:var(--fs-lg);font-weight:900;line-height:1.2}
-.rules-link small{display:block;margin-top:2px;font-size:var(--fs-sm);line-height:1.35;color:var(--smoke)}
-.rules-link .chev{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.resume{color:var(--candle)}
-.credits{color:var(--smoke);text-align:left;justify-self:start}
-.credits a{color:var(--candle)}
+.join-row{display:flex;gap:var(--f-s2);align-items:flex-end}
+.resume{color:var(--f-ink)}
 
 /* ---------------------------------------------------------------- every screen: a lead pane and a side pane
    A page is a lead pane (the hero, or the boards and the table in a game) and a side pane (everything you act on).
-   On a phone they stack in reading order. From 60rem, and on a phone held sideways, they sit side by side in a 76rem
+   On a phone they stack in reading order. From 60rem,and on a phone held sideways,they sit side by side in a 76rem
    frame; the side pane runs the full height with its main button at the bottom. Grid areas keep the lead on the left
    even when the side pane comes first in the markup (act-first, so a phone shows your move before the board).
    At 1100px and up the page has three columns (log, table, chat and tools) and the table column stacks the panes. */
-.pane{display:flex;flex-direction:column;gap:var(--s5);min-width:0}
-.duo{display:grid;gap:var(--s5);grid-template-areas:"top" "lead" "side";grid-template-columns:minmax(0,1fr)}
+.pane{display:flex;flex-direction:column;gap:var(--f-s5);min-width:0}
+.duo{display:grid;gap:var(--f-s5);grid-template-areas:"top" "lead" "side";grid-template-columns:minmax(0,1fr)}
 .duo.act-first{grid-template-areas:"top" "side" "lead"}
-.duo > .gn-top{grid-area:top}
 .duo > .pane.lead{grid-area:lead}
 .duo > .pane.side{grid-area:side}
-.layout .col-main > .duo{margin-top:var(--s4)}
+.layout .col-main > .duo{margin-top:var(--f-s4)}
 .pane.side > .dock:last-child,.pane.side > .sticky-act:last-child{margin-top:auto}
-.wrap.join .dock{display:grid;gap:var(--s2)}
+.wrap.join .dock{display:grid;gap:var(--f-s2)}
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .wrap.duo{max-width:76rem;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"top top" "lead side";column-gap:var(--s7);row-gap:var(--s4);align-items:start}
-  .wrap.duo .pane.lead{position:sticky;top:var(--s4)}
+  .wrap.duo{max-width:76rem;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"top top" "lead side";column-gap:var(--f-s7);row-gap:var(--f-s4);align-items:start}
+  .wrap.duo .pane.lead{position:sticky;top:var(--f-s4)}
   .pane.side{min-height:100%}
 }
 @media (min-width:60rem){
-  .wrap.duo{padding-top:var(--s5)}
-  .wrap.duo .hero.tall,.wrap.err-page .hero,.wrap.join .hero{min-height:calc(100svh - var(--s5) * 2 - 44px - var(--s4) - 5px);align-content:end;padding:var(--s6)}
-  .wrap.duo .hero .wordmark{font-size:clamp(3.5rem,1rem + 4.5vw,6rem)}
+  .wrap.duo{padding-top:var(--f-s5)}
 }
-/* in a game below 1100px the table column is the whole width, so the game splits into two panes; at 1100px and up the
+/* in a game below 1100px the table column is the whole width,so the game splits into two panes; at 1100px and up the
    page already has three columns (log, table, chat and tools) and the panes stack in the middle one */
 @media (min-width:60rem) and (max-width:1099px),(orientation:landscape) and (min-width:40rem) and (max-height:36rem) and (max-width:1099px){
   .layout:not(.is-screen) > .col-main{max-width:76rem}
-  .layout .col-main > .duo{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"lead side";column-gap:var(--s6);align-items:start}
-  .layout .col-main > .duo > .pane.lead{position:sticky;top:calc(var(--appbar-h) + var(--s3))}
-  .layout .sticky-act{position:sticky;left:auto;right:auto;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom));z-index:5;padding:var(--s3) 0;border-top:3px solid var(--f-ink)}
+  .layout .col-main > .duo{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"lead side";column-gap:var(--f-s6);align-items:start}
+  .layout .col-main > .duo > .pane.lead{position:sticky;top:calc(var(--f-header-h) + var(--f-s3))}
+  .layout .sticky-act{position:sticky;left:auto;right:auto;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;padding:var(--f-s3) 0;border-top:3px solid var(--f-ink)}
   .layout .sticky-act > *{max-width:none}
-  .layout:has(.sticky-act) .col-main{padding-bottom:calc(var(--tabbar-h) + var(--s7) + env(safe-area-inset-bottom))}
-  body:has(.sticky-act) #toast{bottom:calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom))}
+  .layout:has(.sticky-act) .col-main{padding-bottom:calc(64px + var(--f-s7) + env(safe-area-inset-bottom))}
+  body:has(.sticky-act) #toast{bottom:calc(64px + 16px + env(safe-area-inset-bottom))}
 }
 @media (min-width:1100px){
   .layout{grid-template-columns:minmax(260px,1fr) minmax(0,42rem) minmax(300px,1fr)}
   .col-log,.col-side{padding:0 6px 6px 0}
-  .col-log .pane-sec,.col-side .pane-sec{padding:var(--s4) var(--s3)}
-  /* the table column is one pane wide here, so what you do comes first and the boards follow; the main button then
+  .col-log .pane-sec,.col-side .pane-sec{padding:var(--f-s4) var(--f-s3)}
+  /* the table column is one pane wide here,so what you do comes first and the boards follow; the main button then
      stays in view without a fixed bar over the log and chat columns */
   .layout .col-main > .duo{grid-template-areas:"side" "lead"}
-  .sticky-act,.layout .sticky-act{position:sticky;left:auto;right:auto;bottom:0;z-index:5;padding:var(--s3) 0 var(--s4);border-top:3px solid var(--f-ink)}
+  .sticky-act,.layout .sticky-act{position:sticky;left:auto;right:auto;bottom:0;z-index:5;padding:var(--f-s3) 0 var(--f-s4);border-top:3px solid var(--f-ink)}
   .sticky-act > *{max-width:none}
-  .wrap:has(.sticky-act){padding-bottom:var(--s7)}
-  .layout:has(.sticky-act) .col-main{padding-bottom:var(--s7)}
+  .wrap:has(.sticky-act){padding-bottom:var(--f-s7)}
+  .layout:has(.sticky-act) .col-main{padding-bottom:var(--f-s7)}
   body:has(.sticky-act) #toast{bottom:24px}
 }
-/* the side pane is narrower than a phone, so its titles step down a size */
+/* the side pane is narrower than a phone,so its titles step down a size */
 @media (min-width:60rem) and (max-width:1099px),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
   .duo .pane.side .phase-title{font-size:clamp(1.75rem,1rem + 1.8vw,2.5rem);overflow-wrap:break-word}
 }
-@media (max-width:420px){.appbar{gap:var(--s2)}}
-/* a phone on its side: short screen, so the hero and the big type shrink to fit beside the controls */
+/* a phone on its side: short screen,so the hero and the big type shrink to fit beside the controls */
 @media (orientation:landscape) and (max-height:36rem){
   .layout .sticky-act{position:static}
-  .wrap.duo{padding-top:var(--s3)}
+  .wrap.duo{padding-top:var(--f-s3)}
   .wrap.duo .wordmark{font-size:clamp(2.2rem,1.4rem + 3vw,3rem)}
-  .hero{padding:var(--s4)}
+  .hero{padding:var(--f-s4)}
 }
 
 /* ---------------------------------------------------------------- flat fallback: reduced motion and low-end phones */
-html[data-fxlite] :is(.btn,.choice,.tool-btn,.tabbar button,.icon-btn,.rules-link){transition:none}
+html[data-fxlite] :is(.choice,.tabbar button){transition:none}
 @media (prefers-reduced-motion:reduce){
-  .btn,.choice,.tool-btn,.tabbar button,.icon-btn,.tile-btn,.knight.can-pick,.rules-link{transition:none}
-  .btn:active,.choice:active,.tool-btn:active,.rules-link:active{transform:none}
+  .choice,.tabbar button,.tile-pick,.knight.can-pick{transition:none}
+  .choice:active{transform:none}
 }
-.board-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2) var(--s4);margin:0;padding:0;list-style:none;font-size:var(--fs-md)}
-.board-foot li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1)}
+.board-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--f-s2) var(--f-s4);margin:0;padding:0;list-style:none;font-size:var(--f-fs-md)}
+.board-foot li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--f-s1)}
 .board-foot .num{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
 .board,.boards{min-width:0}
 .slots.five{grid-template-columns:repeat(5,minmax(0,1fr))} .slots.six{grid-template-columns:repeat(6,minmax(0,1fr))}
 .slot small{overflow-wrap:anywhere;hyphens:auto}
 .slot-power small{font-size:.55rem}
-.btn.danger{background:transparent;color:var(--mafia);border:3px solid var(--mafia)}

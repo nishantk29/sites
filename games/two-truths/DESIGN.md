@@ -43,6 +43,6 @@ None.
 Play on everyone’s phones uses the shared room screens from `packages/rooms` (make or join a room, the lobby with its code card, the room bar, Take over as Host, phone settings). Do not edit `public/rooms` or `src/rooms` here; edit the package and run `npm run sync-kit`.
 
 - The make, join and lobby screens use a wider column (`.wrap.room-wide`, 64rem), so the lobby goes to two columns on a laptop. The game screens keep the 40rem column of the single-phone game.
-- Each game screen has the same shape as on one phone: the round header, the title, the prompt card or the statements, and the sticky bottom bar with at most one primary. The header's Menu opens the steps, the players, Leave the room, End this game (Host) and this phone's settings, with Back to the game as its one primary.
+- Each game screen has the same shape as on one phone: the round header, the title, the prompt card or the statements, and the sticky bottom bar with at most one primary. The header's Menu opens the steps, the players, Leave game, End this game (Host) and this phone's settings, with Back to the game as its one primary.
 - The storyteller's screen holds three optional statement fields and the lie picker; Start the timer stays disabled until a lie is marked. The vote uses the same radio choices as the setup screen.
 - Phone settings are animations, vibration, sound and keep the screen on. The storyteller's phone buzzes when their turn starts, and every phone buzzes and beeps once when the time is up.

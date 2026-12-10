@@ -19,5 +19,12 @@
         "reason": "Warm paper ground is the Game Night family look, kept by Nishant on 2026-12-09"
       }
     ]
+  },
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
   }
 }

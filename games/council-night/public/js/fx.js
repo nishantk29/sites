@@ -143,7 +143,7 @@ export function makeFx({ S, send, esc }) {
 
   // ------------------------------------------------------------ the victory pop-up
   let over = null; let prevFocus = null;
-  const mascot = (side) => `<svg class="fx-mascot" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="28" fill="var(--${side === 'reform' ? 'reform' : 'cabal'}-fill)" stroke="var(--f-ink)" stroke-width="3"/><path d="M22 20l7-10 6 8 5-11 5 11 6-8 7 10z" fill="var(--gold)"/><circle cx="31" cy="42" r="4" fill="var(--on-fill)"/><circle cx="49" cy="42" r="4" fill="var(--on-fill)"/><circle cx="32" cy="43" r="2" fill="#1A1410"/><circle cx="50" cy="43" r="2" fill="#1A1410"/><path d="M29 54q11 11 22 0" fill="none" stroke="var(--on-fill)" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="52" r="3.5" fill="var(--on-fill)" opacity=".35"/><circle cx="56" cy="52" r="3.5" fill="var(--on-fill)" opacity=".35"/></svg>`;
+  const mascot = (side) => `<svg class="fx-mascot" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="28" fill="var(--${side === 'reform' ? 'reform' : 'cabal'}-fill)" stroke="var(--f-ink)" stroke-width="3"/><path d="M22 20l7-10 6 8 5-11 5 11 6-8 7 10z" fill="var(--f-ink)"/><circle cx="31" cy="42" r="4" fill="var(--on-fill)"/><circle cx="49" cy="42" r="4" fill="var(--on-fill)"/><circle cx="32" cy="43" r="2" fill="#1A1410"/><circle cx="50" cy="43" r="2" fill="#1A1410"/><path d="M29 54q11 11 22 0" fill="none" stroke="var(--on-fill)" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="52" r="3.5" fill="var(--on-fill)" opacity=".35"/><circle cx="56" cy="52" r="3.5" fill="var(--on-fill)" opacity=".35"/></svg>`;
 
   function rolesHtml(v) {
     const roles = v.game?.roles; if (!roles) return '<p class="fx-turn">Everyone, reveal your roles.</p>';
@@ -164,11 +164,11 @@ export function makeFx({ S, send, esc }) {
         <div class="fx-band">${mascot(side)}<h2 id="fx-over-h">${WIN_NAME[side]} win</h2></div>
         <p class="fx-reason">${esc(ev.text)}</p>${you}
         <div class="fx-roles-wrap">${rolesHtml(v)}</div>
-        <div class="fx-btns">${v.kind === 'screen' ? '' : v.me?.host ? '<button type="button" class="btn big" data-o="restart">Play again</button><button type="button" class="btn ghost" data-o="again">Change setup first</button>' : '<p class="fx-wait">Waiting for the host</p>'}<button type="button" class="btn ghost" data-o="close">Close</button></div>
+        <div class="fx-btns">${v.kind === 'screen' ? '' : v.me?.host ? '<button type="button" class="f-btn f-btn--primary" data-o="restart">Play again</button><button type="button" class="f-btn f-btn--secondary" data-o="again">Change setup first</button>' : '<p class="fx-wait">Waiting for the host</p>'}<button type="button" class="f-btn f-btn--secondary" data-o="close">Close</button></div>
       </div></div><div class="fx-parts"></div>`;
     el.addEventListener('click', (e) => { const o = e.target.closest('[data-o]')?.dataset.o; if (o === 'again') { send({ type: 'again' }); closeOver(); } else if (o === 'restart') { send({ type: 'restart' }); closeOver(); } else if (o === 'close') closeOver(); });
     prevFocus = document.activeElement; document.body.append(el); over = el;
-    el.querySelector('.fx-btns .btn')?.focus({ preventScroll: true });
+    el.querySelector('.fx-btns .f-btn')?.focus({ preventScroll: true });
     document.addEventListener('keydown', onKey);
     if (motion) {
       burst(el.querySelector('.fx-parts'), 'conf', side, { delay: 0 });
