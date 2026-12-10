@@ -38,6 +38,13 @@ test('each missing item is its own gap', () => {
   assert.deepEqual([...new Set(checks(app))], ['all-caps', 'header', 'how-to-play', 'laptop', 'motion', 'not-found', 'rooms', 'text']);
 });
 
+test('the kit copy of family.css counts as a laptop layout only when the game uses the kit frame', () => {
+  const kit = '@media (min-width:60rem){.f-wrap{display:grid}}';
+  const plain = { ...good, 'public/styles.css': '.a{color:red}', 'public/family.css': kit };
+  assert.deepEqual(checks(makeApp(plain)), ['laptop']);
+  assert.deepEqual(checks(makeApp({ ...plain, 'public/index.html': good['public/index.html'] + '<main class="f-wrap"></main>' })), []);
+});
+
 test('a Worker that sends 404.html counts as a 404 page', () => {
   const app = makeApp({ ...good, 'wrangler.jsonc': '{ "main": "src/worker.js" }', 'src/worker.js': "const page = '/404.html';" });
   assert.deepEqual(checks(app), []);

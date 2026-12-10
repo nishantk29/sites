@@ -5,33 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found | __TITLE__</title>
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0B0D">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F4F6">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/family.css">
-<style>
-  @font-face{font-family:Geist;src:url("/fonts/geist-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-  :root{--f-accent:__ACCENT__;--f-on-accent:#0B0B0D;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#0B0B0D;--f-ink:#F5F1EA;color-scheme:dark}
-  html{background:#0B0B0D}
-  body{margin:0;min-height:100svh;background:#0B0B0D;color:#F5F1EA;font-family:Geist,system-ui,sans-serif;font-synthesis:none}
-  button,input,a{font-family:inherit}
-  .err{min-height:100svh;display:grid;align-content:center;justify-items:center;box-sizing:border-box;width:min(100%,32rem);margin:0 auto;padding:24px;text-align:center;gap:16px}
-  .mark{font-size:1.5rem;font-weight:900;margin:0}
-  h1{font-size:clamp(2rem,8vw,3rem);line-height:1.1;margin:0;font-weight:900}
-  p{margin:0;font-size:1.05rem}
-  .actions{display:grid;gap:12px;width:100%}
-  .actions .f-btn{width:100%}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-<main class="err">
-  <p class="mark">__TITLE__</p>
-  <h1>This page slipped into the shadows</h1>
-  <p>The page you wanted isn’t here. Head back to the games.</p>
-  <div class="actions">
-    <a class="f-btn f-btn--primary" href="https://gamenight.hatethespurs.com/">Go to Game Night home</a>
-    <a class="f-btn f-btn--secondary" href="/">Back to __TITLE__</a>
-  </div>
+<body class="f-std">
+<a class="f-skip" href="#main">Skip to content</a>
+<header class="f-header f-header--std">
+  <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+  <span class="f-header-title">__TITLE__</span>
+  <a class="f-header-help" href="/help">Help</a>
+</header>
+<main id="main" class="f-error-page">
+  <section class="f-box f-card">
+    <h1 class="f-h2">This page is not here</h1>
+    <p class="f-text">The page you wanted does not exist. Head back to the games.</p>
+    <div class="f-btn-row">
+      <a class="f-btn f-btn--primary" href="https://gamenight.hatethespurs.com/">Go to Game Night home</a>
+      <a class="f-btn f-btn--secondary" href="/">Back to __TITLE__</a>
+    </div>
+  </section>
 </main>
+<footer class="f-footer">
+  <div class="f-footer__in">
+    <p class="f-muted">A Game Night game by Hate the Spurs. <a href="/fonts/LICENSE-geist.txt">Font licence</a></p>
+  </div>
+</footer>
 </body>
 </html>

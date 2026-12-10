@@ -38,15 +38,15 @@ function left(v) {
 function frame(lead, side, play = false) {
   // The room screens' own styles (.rm) apply on the join and lobby pages; the turn page keeps the game's look.
   const rm = play ? '' : ' rm';
-  return h('main', { class: `wrap${play ? ' play' : ''}` },
-    h('div', { class: `pane lead${rm}` }, lead),
-    h('div', { class: `pane side${rm}` }, side));
+  return h('main', { class: `f-wrap${play ? ' f-wrap--play' : ''}` },
+    h('div', { class: `f-pane f-pane--lead${rm}` }, lead),
+    h('div', { class: `f-pane f-pane--side${rm}` }, side));
 }
 
 function header(extra = null) {
-  return h('header', { class: 'f-header play-head' },
+  return h('header', { class: 'f-header' },
     h('p', { class: 'f-header-title' }, 'Last Letter'),
-    extra);
+    extra && h('div', { class: 'f-header-actions' }, extra));
 }
 
 function close() {
@@ -63,13 +63,13 @@ function entry() {
   const s = client.S;
   if (!s.view && s.net !== 'idle' && client.saved()?.playerId) {
     return frame(
-      h('header', { class: 'hero' },
+      h('header', { class: 'f-hero' },
         h('h1', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, `Getting back into room ${s.code}`),
         h('p', { class: 'lede' }, 'Hold on while this phone reconnects.')),
       [h('div', { class: 'spacer' }), h('div', { class: 'actions' }, btn('Back', 'on-back'))]);
   }
   return frame(
-    h('header', { class: 'hero' },
+    h('header', { class: 'f-hero' },
       h('h1', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, linkCode ? 'Join the game' : 'Play on everyone’s phones'),
       h('p', { class: 'lede' }, linkCode
         ? 'Type your name to join. You type your words on your own phone.'
@@ -184,7 +184,7 @@ function play(v) {
   const roomBtn = h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'data-act': 'on-sheet', 'aria-expanded': String(sheet) }, sheet ? 'Close' : 'Room');
 
   if (g.status === 'over') {
-    const lead = h('header', { class: 'hero' },
+    const lead = h('header', { class: 'f-hero' },
       h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': sheet ? null : '' }, g.winner ? `${g.winner} wins.` : 'No one wins.'),
       h('p', { class: 'lede' }, g.winner ? 'The last player with lives left. Wins count up in the room.' : 'Everyone is out.'));
     const side = sheet ? roomSheet(v) : [
