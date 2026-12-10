@@ -1,18 +1,15 @@
 // NYC Trains front end. No dependencies, no build step.
 import { initTips } from './tip.js';
-import { readableOn } from './contrast.js';
+import { esc, readStops, writeStops, loadJson, MAX_STOPS, SYS_WORD, bulletLink, railLink, lineName, paint } from './shared.js';
 
-const KEYS = { stops: 'nyc-trains:stops' };
-const DEFAULT_STOPS = ['sub:127', 'lirr:237', 'path:HOB'];
-const MAX_STOPS = 8;
 const FETCH_MS = 20000;
+const TIMEOUT_MS = 10000;
 const TICK_MS = 5000;
 const STALE_S = 60;
 // Uptown/To New York first; lines with their own direction names (7N, LS…) sort by their letter.
 const DIR_ORDER = ['N', 'ToNY', 'W', 'S', 'ToNJ', 'E', ''];
 const dirRank = (d) => { const i = DIR_ORDER.indexOf(d); return i >= 0 ? i : DIR_ORDER.indexOf(d.slice(-1)) + 0.5; };
 const LIRR_ROWS = 6; // a big LIRR hub has dozens of destinations; show the soonest per direction
-const SYS_WORD = { subway: 'Subway', lirr: 'LIRR', path: 'PATH' };
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -21,40 +18,24 @@ const els = {
 };
 
 const state = {
-  stops: loadStops(),
+  stops: readStops(),
   stations: new Map(),
   routes: new Map(),      // "sys:id" -> route
   payload: null,          // last good /api/board response
   receivedAt: 0,          // client clock (s) when payload arrived
   failed: false,
   rejected: false,        // the server answered with an error (not a connection problem)
+  pathLines: new Map(),   // PATH station id -> [{ color, name }], from lines.json once the picker has loaded it
   stationsFailed: false,  // stations.json / routes.json didn't load; retried
   seq: 0,
   timer: null,
 };
 
 // ---------- helpers ----------
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nowS = () => Date.now() / 1000;
 const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
-function store(key, fallback) {
-  try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
-}
-function save(key, value) {
-  try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch { /* private mode */ }
-}
-function loadStops() {
-  try {
-    const raw = localStorage.getItem(KEYS.stops);
-    if (raw !== null) {
-      const arr = JSON.parse(raw);
-      if (Array.isArray(arr)) return [...new Set(arr.filter((x) => typeof x === 'string'))].slice(0, MAX_STOPS);
-    }
-  } catch { /* fall through to defaults */ }
-  return [...DEFAULT_STOPS];
-}
-const saveStops = () => save(KEYS.stops, JSON.stringify(state.stops));
+const saveStops = () => writeStops(state.stops);
 
 function fmtDate(yyyymmdd) {
   const m = /^(\d{4})(\d{2})(\d{2})$/.exec(yyyymmdd || '');
@@ -78,25 +59,11 @@ const ICON = {
 // ---------- route bullets ----------
 function routeFor(sys, id) { return state.routes.get(`${sys}:${id}`); }
 
-function bullet(sys, id, colorOverride) {
+// On a card and in the picker a bullet opens that line's page.
+function lineBullet(sys, id, colorOverride) {
   const r = routeFor(sys, id);
-  const bg = colorOverride || r?.color || '5a6b80';
-  const fg = r?.text || (colorOverride ? '000000' : 'FFFFFF');
-  let cls = 'circle', label = r?.short || id;
-  if (sys === 'lirr') { cls = 'pill'; label = r?.short || r?.name || 'LIRR'; }
-  else if (sys === 'path') { cls = 'pill'; label = 'PATH'; }
-  else if (/X$/.test(id)) cls = 'diamond';
-  return `<span class="bullet ${cls}" aria-hidden="true" data-bg="${esc(bg)}" data-fg="${esc(fg)}">${esc(label)}</span>`;
+  return bulletLink(sys, id, r, colorOverride, lineName(sys, id, r, colorOverride));
 }
-
-// Colours are applied through the CSSOM so no inline style attributes are needed (CSP friendly).
-function paint(root) {
-  root.querySelectorAll('[data-bg]').forEach((el) => {
-    el.style.setProperty('--bg-c', '#' + el.dataset.bg);
-    el.style.setProperty('--fg-c', '#' + readableOn(el.dataset.bg, el.dataset.fg));
-  });
-}
-
 
 // ---------- arrivals ----------
 function liveTimes(g, base) {
@@ -129,8 +96,7 @@ function rowHtml(g, sys, rem) {
   // LIRR: a slim branch-colour bar keeps the row narrow; the branch name sits under the destination.
   const r = sys === 'lirr' ? routeFor(sys, g.route) : null;
   const branch = r ? (r.short || r.name || '').replace(/ Branch$/, '') : '';
-  const mark = r ? `<span class="bullet rail" aria-hidden="true" data-bg="${esc(r.color || '5a6b80')}" data-fg="${esc(r.text || 'FFFFFF')}"></span>`
-    : bullet(sys, g.route, sys === 'path' ? g.color : undefined);
+  const mark = r ? railLink(r, lineName('lirr', g.route, r)) : lineBullet(sys, g.route, sys === 'path' ? g.color : undefined);
   const sub = branch && branch !== g.headsign ? `<span class="branch">${esc(branch)} Branch</span>` : '';
   return `<li class="row" data-testid="arrival" aria-label="${esc(ariaFor(g, sys, rem))}">
     ${mark}
@@ -229,6 +195,9 @@ function layoutCards(htmls) {
 
 function render() {
   const active = document.activeElement?.dataset?.remove;
+  const was = document.activeElement;
+  const link = was?.classList?.contains('bullet-link') && els.cards.contains(was)
+    ? { id: was.closest('[data-station-id]')?.dataset.stationId, href: was.getAttribute('href') } : null;
   els.empty.hidden = state.stops.length > 0;
   $('add-btn').hidden = state.stops.length === 0; // the empty state has its own Add stop button: one primary per screen
   els.callout.hidden = !state.failed;
@@ -240,6 +209,7 @@ function render() {
   layoutCards(state.stops.map(cardHtml));
   paint(els.cards);
   if (active) els.cards.querySelector(`[data-remove="${CSS.escape(active)}"]`)?.focus({ preventScroll: true });
+  else if (link?.id) els.cards.querySelector(`[data-station-id="${CSS.escape(link.id)}"] a[href="${CSS.escape(link.href)}"]`)?.focus({ preventScroll: true });
 }
 
 // ---------- fetching ----------
@@ -247,7 +217,8 @@ async function refresh() {
   if (!state.stops.length) { state.payload = null; state.failed = false; render(); return; }
   const seq = ++state.seq;
   try {
-    const res = await fetch('/api/board?ids=' + encodeURIComponent(state.stops.join(',')), { headers: { accept: 'application/json' } });
+    // A request that never answers (a tab Safari froze in the background) must end in the error message, not a stale card.
+    const res = await fetch('/api/board?ids=' + encodeURIComponent(state.stops.join(',')), { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) { state.rejected = true; throw new Error('HTTP ' + res.status); }
     const data = await res.json();
     if (seq !== state.seq) return;
@@ -275,6 +246,22 @@ function openPicker() {
   renderResults();
   els.picker.showModal();
   els.search.focus();
+  loadPathLines();
+}
+
+// The line data loads only when the picker opens, and only to put PATH's line bullets on its stations.
+let pathLinesLoad = null;
+function loadPathLines() {
+  pathLinesLoad ??= loadJson('/data/lines.json').then((d) => {
+    for (const l of d.lines.filter((x) => x.sys === 'path')) {
+      for (const seg of l.segs) for (const [id] of seg.st) {
+        const key = `path:${id}`;
+        const have = state.pathLines.get(key) || [];
+        if (!have.some((h) => h.color === l.color)) state.pathLines.set(key, [...have, { color: l.color, name: l.name }]);
+      }
+    }
+    if (els.picker.open) renderResults();
+  }).catch(() => { pathLinesLoad = null; });
 }
 
 // Names held by more than one station in the same system, worked out once per station list.
@@ -293,6 +280,12 @@ function linesText(s) {
   const labels = [...new Set((s.routes || []).map((r) => routeFor(s.sys, r)?.short || r))];
   if (!labels.length) return '';
   return labels.length === 1 ? `${labels[0]} train` : `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]} trains`;
+}
+
+// A station's line bullets, each a link to that line's page. PATH stations get theirs from lines.json (loaded with the picker).
+function lineBulletsFor(s) {
+  if (s.sys !== 'path') return (s.routes || []).map((r) => lineBullet(s.sys, r));
+  return (state.pathLines.get(s.id) || []).map((l) => bulletLink('path', 'PATH', undefined, l.color, `PATH ${l.name}`));
 }
 
 function renderResults() {
@@ -321,15 +314,17 @@ function renderResults() {
   const twins = sameNamed();
   els.results.innerHTML = list.map((s) => {
     const saved = state.stops.includes(s.id);
-    const bullets = (s.routes || []).map((r) => bullet(s.sys, r)).join('');
+    const lines = lineBulletsFor(s).join('');
     // Two stations can share a name (DeKalb Av on the L and on the B D N Q R W): say which lines, in words, so the
     // choice is clear to everyone, including screen readers (the bullets are hidden from them).
     const where = twins.has(`${s.sys}:${s.name}`) ? linesText(s) : '';
-    return `<li><button type="button" class="pick" data-add="${esc(s.id)}" ${saved || full ? 'disabled' : ''}>
-      <span><span class="pick-name">${esc(s.name)}</span> <span class="pick-sys">${SYS_WORD[s.sys] || ''}${where ? `, <span class="pick-where">${esc(where)}</span>` : ''}</span></span>
-      <span class="pick-bullets">${bullets}</span>
-      ${saved ? '<span class="pick-state">Saved</span>' : ''}
-    </button></li>`;
+    return `<li class="pick-row">
+      <button type="button" class="pick" data-add="${esc(s.id)}" ${saved || full ? 'disabled' : ''}>
+        <span><span class="pick-name">${esc(s.name)}</span> <span class="pick-sys">${SYS_WORD[s.sys] || ''}${where ? `, <span class="pick-where">${esc(where)}</span>` : ''}</span></span>
+        ${saved ? '<span class="pick-state">Saved</span>' : ''}
+      </button>
+      ${lines ? `<div class="pick-lines">${lines}</div>` : ''}
+    </li>`;
   }).join('');
   paint(els.results);
 }
@@ -351,12 +346,6 @@ function removeStop(id) {
 }
 
 // ---------- boot ----------
-async function loadJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(url);
-  return res.json();
-}
-
 function wire() {
   $('add-btn').addEventListener('click', openPicker);
   $('empty-add').addEventListener('click', openPicker);
@@ -374,7 +363,18 @@ function wire() {
   });
   // Tapping the dim backdrop closes the sheet.
   els.picker.addEventListener('click', (e) => { if (e.target === els.picker) els.picker.close(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  // Coming back to the tab (or the page being restored from the back-forward cache) refetches at once and restarts the 20 s timer.
+  let lastWake = Date.now(); // the page load itself already fetched
+  const wake = (e) => {
+    // visibilitychange fires once per return; focus and pageshow often follow it, so those are de-duplicated.
+    if (document.hidden || (e.type !== 'visibilitychange' && Date.now() - lastWake < 1000) || (e.type === 'pageshow' && !e.persisted)) return;
+    lastWake = Date.now();
+    schedule();
+    refresh();
+  };
+  document.addEventListener('visibilitychange', wake);
+  window.addEventListener('focus', wake);
+  window.addEventListener('pageshow', wake);
   setInterval(() => { if (!document.hidden && state.payload) render(); }, TICK_MS);
 }
 
