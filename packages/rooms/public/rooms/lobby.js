@@ -40,7 +40,7 @@ export function roomsScreen(client, { code = null, onBack, hostNote = 'Everyone 
     const c = cleanCode(e.target.querySelector('#rm-join-code').value);
     if (n) client.join(c, n); else e.target.querySelector('#rm-join-name').focus();
   } },
-  h('h2', { class: 'rm-title' }, code ? `Join room ${code}` : 'Join a room'),
+  h('h2', { class: 'rm-title' }, code ? `Join room ${code}` : 'Join a game'),
   field('Room code', { id: 'rm-join-code', type: code ? 'hidden' : 'text', maxlength: 6, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', value: code || '', required: true, oninput: (e) => { e.target.value = cleanCode(e.target.value); } }, code ? null : 'Six letters, on the Host’s phone.'),
   nameField('rm-join-name'),
   h('button', { type: 'submit', class: `f-btn f-btn--${code ? 'primary' : 'secondary'}`, disabled: busy }, busy ? 'Joining' : 'Join'));
@@ -52,10 +52,10 @@ export function roomsScreen(client, { code = null, onBack, hostNote = 'Everyone 
     const n = nameOf(e.target, 'rm-host-name');
     if (n) client.host(n);
   } },
-  h('h2', { class: 'rm-title' }, 'Make a room'),
+  h('h2', { class: 'rm-title' }, 'Host a game'),
   h('p', { class: 'rm-note' }, hostNote),
   nameField('rm-host-name'),
-  h('button', { type: 'submit', class: 'f-btn f-btn--primary', disabled: busy }, busy ? 'Making a room' : 'Make a room'));
+  h('button', { type: 'submit', class: 'f-btn f-btn--primary', disabled: busy }, busy ? 'Making the room' : 'Host a game'));
 
   return h('div', { class: 'rm rm-entry' }, errorLine(client), hostForm, joinForm,
     onBack ? h('div', { class: 'f-btn-row' }, btn('Back', onBack)) : null);
@@ -70,10 +70,10 @@ export function codeCard(code, { gameName = document.title } = {}) {
   const share = async (e) => {
     const b = e.currentTarget;
     try {
-      if (navigator.share) { await navigator.share({ title: gameName, text: `Join my room in ${gameName}. Code ${code}.`, url }); return; }
+      if (navigator.share) { await navigator.share({ title: gameName, text: `Join my game of ${gameName}. Room code ${code}.`, url }); return; }
       await navigator.clipboard.writeText(url);
       b.textContent = 'Link copied';
-      setTimeout(() => { b.textContent = 'Share the link'; }, 2000);
+      setTimeout(() => { b.textContent = 'Share link'; }, 2000);
     } catch { /* closed the sheet, or no clipboard */ }
   };
   return h('section', { class: 'rm-code', 'aria-label': `Room code ${say}` },
@@ -82,7 +82,7 @@ export function codeCard(code, { gameName = document.title } = {}) {
     qr,
     h('p', { class: 'rm-note' }, 'Scan the code, or open the link, to join on your own phone.'),
     h('p', { class: 'rm-link' }, url.replace(/^https?:\/\//, '')),
-    h('div', { class: 'f-btn-row' }, btn('Share the link', share)));
+    h('div', { class: 'f-btn-row' }, btn('Share link', share)));
 }
 
 // Who is here. The Host sees a Remove button by each player.
@@ -102,7 +102,7 @@ export function playerList(client, { scores = false } = {}) {
 
 // The lobby: code card on one side; players, the game's settings and Start on the other.
 // `settings` is a node the game draws (only shown to the Host), `ready` may block Start with a reason.
-export function lobbyScreen(client, { settings = null, startLabel = 'Start the game', blurb = null, ready = null, onLeave } = {}) {
+export function lobbyScreen(client, { settings = null, startLabel = 'Start game', blurb = null, ready = null, onLeave } = {}) {
   const v = client.S.view;
   const n = v.lobby.players.length;
   const short = n < v.lobby.min ? `Waiting for ${plural(v.lobby.min - n, 'more player')}.` : null;
@@ -116,11 +116,11 @@ export function lobbyScreen(client, { settings = null, startLabel = 'Start the g
       blurb ? h('p', { class: 'rm-note' }, blurb) : null,
       playerList(client),
       host && settings ? h('div', { class: 'rm-settings' }, settings) : null,
-      h('p', { class: 'rm-status', role: 'status' }, block || (host ? `Everyone in? Start when you are ready. ${v.lobby.min} to ${v.lobby.max} players.` : 'The Host starts the game when everyone is in.')),
+      h('p', { class: 'rm-status', role: 'status' }, block || (host ? `Start when everyone is in. ${v.lobby.min} to ${v.lobby.max} players.` : 'The Host starts the game when everyone is in.')),
       errorLine(client),
       h('div', { class: 'rm-actions' },
         host ? btn(startLabel, () => client.send({ type: 'start' }), 'primary', { disabled: !!block }) : null,
-        btn('Leave the room', () => { if (confirm('Leave this room?')) { client.leave(); onLeave?.(); } }))));
+        btn('Leave game', () => { if (confirm('Leave this game?')) { client.leave(); onLeave?.(); } }))));
 }
 
 // The line above every room screen: the code, whether this phone is connected, and a way to take over as Host
@@ -163,7 +163,7 @@ export function roomMenu(client, { onLeave } = {}) {
   if (!v) return null;
   return h('div', { class: 'rm-actions rm-menu' },
     v.me?.host && v.phase === 'play' && !v.over ? btn(`End this ${v.lobby.roundWord || 'round'}`, () => { if (confirm(`End this ${v.lobby.roundWord || 'round'} for everyone and go back to the lobby?`)) client.send({ type: 'lobby' }); }) : null,
-    btn('Leave the room', () => { if (confirm('Leave this room?')) { client.leave(); onLeave?.(); } }));
+    btn('Leave game', () => { if (confirm('Leave this game?')) { client.leave(); onLeave?.(); } }));
 }
 
 // This phone's settings: animations, vibration, sound, keep screen on. Changes apply at once.
