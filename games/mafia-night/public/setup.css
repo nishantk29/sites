@@ -29,8 +29,10 @@
 .chip-i{width:32px;height:32px;border-radius:var(--f-r-round);display:grid;place-items:center;border:2px solid var(--f-accent);background:var(--f-bg);font-weight:700;font-size:.875rem}
 .chip-name{font-size:1.0625rem}.chip-phone svg{width:18px;height:18px;color:var(--f-muted);display:block}
 .chip-x{min-width:44px;min-height:44px;background:none;border:0;color:var(--f-muted);display:grid;place-items:center;cursor:pointer}.chip-x svg{width:16px;height:16px}
-.add-name{display:flex;gap:var(--f-s2);align-items:center;background:var(--f-surface);border-radius:var(--f-r-inset);padding:var(--f-s2);margin-bottom:var(--f-s3)}
-.add-input{flex:1;min-width:0}
+.add-name{display:flex;flex-wrap:wrap;gap:var(--f-s2);align-items:center;margin-bottom:var(--f-s3)}
+/* the field keeps room for "Add a name"; on a narrow phone the button drops under it at full width */
+.add-input{flex:1 1 12rem;min-width:0}
+.add-name > .f-btn{flex:1 0 auto}
 .setup-empty{padding:var(--f-s4) 0}
 .badge{display:inline-block;padding:2px 10px;border-radius:var(--f-r-inset);background:var(--f-surface);color:var(--f-accent);font-size:.8125rem;font-weight:600}
 .diff{display:inline-flex;gap:3px;vertical-align:middle;margin-left:var(--f-s1)}.diff i{width:7px;height:7px;border-radius:var(--f-r-round);background:var(--f-ink);opacity:.5}.diff i.on{background:var(--f-ink);opacity:1}
