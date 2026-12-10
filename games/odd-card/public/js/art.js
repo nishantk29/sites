@@ -30,6 +30,8 @@ export const icons = {
   menu: () => mark('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   close: () => mark('<path d="M6 6l12 12M18 6L6 18"/>'),
   go: () => mark('<path d="M9 5l7 7-7 7"/>'),
+  up: () => mark('<path d="M5 15l7-7 7 7"/>'),
+  down: () => mark('<path d="M5 9l7 7 7-7"/>'),
   check: () => mark('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.8),
   phone: () => mark('<path d="M7 3h10a1 1 0 011 1v16a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M11 18h2"/>', 2),
   qr: () => mark('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM19 14v0M14 20h6M20 17v3"/>', 2),
