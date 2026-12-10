@@ -23,7 +23,7 @@ export function render(data) {
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${header({ name: 'Hate the Spurs', to: 'games' })}
+${header({ name: 'Hate the Spurs', help: { href: 'https://sites.hatethespurs.com/help/', label: 'Help and FAQ' } })}
 <main id="main">
 <section class="hero"><div class="wrap">
   <h1 class="title1">Games and small sites I made</h1>

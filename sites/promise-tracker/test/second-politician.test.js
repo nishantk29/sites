@@ -70,10 +70,11 @@ describe('second politician by data only', () => {
     expect(html).not.toContain('Promise score');
     expect(html).not.toContain('role="img"');
     expect(html).not.toContain('data-filter-form');
-    expect(html).not.toContain('<img');
+    // The shared top bar carries the site icon as an <img>; the page itself shows no photo.
+    expect(html.replace(/<header class="nk-top">[\s\S]*?<\/header>/, '')).not.toContain('<img');
     expect(html).not.toContain('nk-links');
     expect(html).toContain('Day 326 of 1,461'.replace('Day', 'day'));
-    expect(html).toMatch(/<footer class="nk-foot">[\s\S]*Hate the Spurs/);
+    expect(html).toMatch(/<footer class="nk-foot">[\s\S]*Made by hatethespurs/);
 
     // same seat, with a seat record: nobody has a score, so there is nothing to compare and no placeholder rows
     const withSeat = await (await createApp([{ ...member, seat: 'council-99' }], { seats: [seat] }).fetch(new Request('https://x.example/minimal-member/'))).text();

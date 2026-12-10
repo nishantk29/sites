@@ -20,7 +20,8 @@ test('the built page links every site over https on the main domain', () => {
 test('the page lists every site once, in file order, with no screenshots or scripts', () => {
   const links = [...html.matchAll(/class="card" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, sites.map((s) => `https://${s.host}.hatethespurs.com/`));
-  assert.doesNotMatch(html, /<img /);
+  // The shared top bar carries the app icon as an <img>; the page itself has no screenshots.
+  assert.doesNotMatch(html.replace(/<header class="nk-top">[\s\S]*?<\/header>/, ""), /<img /);
   assert.doesNotMatch(html, /<script/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
 });

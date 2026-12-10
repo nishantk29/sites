@@ -322,7 +322,7 @@ test.describe('masthead and tooltips', () => {
   test('footer links are at least 44px tall', async ({ page }) => {
     await page.goto('/');
     const links = page.locator('.nk-foot a');
-    await expect(links).toHaveCount(5); // name, All sites, Game Night, Credits, the TMDB logo
+    await expect(links).toHaveCount(3); // Credits, the TMDB logo, Made by hatethespurs
     for (const a of await links.all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   });
 });

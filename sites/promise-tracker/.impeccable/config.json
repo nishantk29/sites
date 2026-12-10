@@ -10,15 +10,6 @@
         "reason": "Part of the nk design system look (warm paper, Geist, ink outlines with hard shadows); the owner chose to keep the look (2026-12-09)"
       },
       {
-        "rule": "cream-palette",
-        "value": "*",
-        "files": [
-          "**"
-        ],
-        "createdAt": "2026-12-09T16:21:30.220Z",
-        "reason": "Part of the nk design system look (warm paper, Geist, ink outlines with hard shadows); the owner chose to keep the look (2026-12-09)"
-      },
-      {
         "rule": "hard-offset-shadow",
         "value": "*",
         "files": [

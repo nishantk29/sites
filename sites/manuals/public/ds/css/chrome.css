@@ -1,58 +1,63 @@
-/* nk design system: the shared site top bar (.nk-top) and footer (.nk-foot). Requires tokens.css only, so a site that
-   loads no other system file (NYC Trains) still gets the same chrome. Markup comes from chrome/chrome.mjs; do not hand-write it.
-   Both line up with the one container (.wrap): --maxw wide, --margin from the edge. */
+/* nk design system: the shared top bar (.nk-top) and footer (.nk-foot) for every site. Requires tokens.css only, so a site
+   that loads no other system file (NYC Trains) still gets the same chrome. Markup comes from chrome/chrome.mjs; do not
+   hand-write it. Both line up with the one container (.wrap): --maxw wide, --margin from the edge. */
+
+/* The footer's sign-off face (Nishant, 2026-12-10): Instrument Serif 400, SIL OFL 1.1, bundled in ../fonts/. Used for
+   "Made by hatethespurs" only; everything else stays in the one family face. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 .nk-top, .nk-foot { font-family: var(--font); color: var(--ink); background: var(--bg); }
 .nk-top__in, .nk-foot__in { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin-inline: auto; }
 .nk-top a, .nk-foot a { color: inherit; text-decoration: none; }
-
-/* Top bar: brand on the left, up to three site links, the one outlined button on the right. 56px row and a 3px ink rule,
-   as on the Game Night top bar. On phones the links drop to a second row of the same bar, so nothing hides behind a menu. */
-.nk-top { position: sticky; top: 0; z-index: 50; border-bottom: var(--line) solid var(--ink); }
-.nk-top__in { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s5); min-height: 56px; }
-.nk-top__brand { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; margin-right: auto; min-width: 0;
-  font-size: var(--fs-body); font-weight: var(--w-heavy); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nk-top__mark { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--accent); border: 2px solid var(--ink); }
-.nk-top__nav { order: 3; flex-basis: 100%; margin-inline: calc(-1 * var(--s2)); }
-.nk-top__nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--s1); list-style: none; margin: 0; padding: 0; }
-.nk-top__nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2); font-size: var(--fs-sub); color: var(--ink-2);
-  text-decoration-line: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px;
-  transition: text-decoration-color var(--dur-press) var(--ease); }
-.nk-top__nav a:hover { color: var(--ink); text-decoration-color: currentColor; }
-.nk-top__nav a[aria-current="page"] { color: var(--ink); font-weight: var(--w-medium); text-decoration-color: var(--accent); }
-.nk-top__switch { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s4);
-  border: var(--line) solid var(--ink); border-radius: var(--r-button); font-size: var(--fs-sub); font-weight: var(--w-medium); white-space: nowrap;
-  transition: background-color var(--dur-press) var(--ease); }
-.nk-top__switch:hover { background: color-mix(in srgb, var(--ink) 8%, var(--bg)); }
-.nk-top__brand:hover, .nk-top__switch:hover { text-decoration: none; }
 .nk-top :focus-visible, .nk-foot :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: var(--r-control); }
-@media (min-width: 48rem) {
-  .nk-top__in { flex-wrap: nowrap; }
-  .nk-top__nav { order: 0; flex-basis: auto; margin-inline: 0; }
-  .nk-top__nav ul { flex-wrap: nowrap; gap: var(--s2); }
-}
 
-/* Footer: the name and the three shared links, then the site's own source and disclaimer line. One column on phones;
-   from 60rem the note takes the right two thirds, so the footer spans the container like the top bar. The note keeps a
-   readable measure (about 75 characters, 36rem) at every width. */
-.nk-foot { border-top: var(--line) solid var(--ink); padding: var(--s7) 0 calc(var(--s7) + env(safe-area-inset-bottom)); margin-top: var(--s8); }
-.nk-foot__in { display: grid; gap: var(--s4); }
-.nk-foot__main { display: grid; gap: 0; align-content: start; } /* the 44px link rows already space the lines */
-.nk-foot__name { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-body); font-weight: var(--w-heavy); }
-.nk-foot__links { display: flex; flex-wrap: wrap; gap: 0 var(--s5); list-style: none; margin: 0; padding: 0; }
-.nk-foot__links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-sub); color: var(--ink-2);
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.nk-foot__links a:hover, .nk-foot__name:hover { color: var(--ink); text-decoration-thickness: 2px; }
+/* Top bar: the app's icon and name on the left (its home), then two icons on the right: the family mark (Hate the Spurs
+   sites, or Game Night on games) and help (the app's FAQ and instructions). 56px row, 3px ink rule, sticky. Icons only,
+   each with an accessible name and a 44px target. */
+.nk-top { position: sticky; top: 0; z-index: 50; border-bottom: var(--line) solid var(--ink); }
+.nk-top__in { display: flex; align-items: center; gap: var(--s1); min-height: 56px; }
+.nk-top__brand { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; margin-right: auto; min-width: 0;
+  font-size: var(--fs-body); font-weight: var(--w-heavy); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nk-top__icon { flex: none; width: 28px; height: 28px; border-radius: 6px; }
+.nk-top__icon-link { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-control);
+  color: var(--ink); transition: background-color var(--dur-press) var(--ease); }
+.nk-top__icon-link:hover { background: color-mix(in srgb, var(--ink) 8%, var(--bg)); }
+.nk-top__icon-link[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--accent); }
+.nk-top__icon-link svg { display: block; }
+.nk-top__family { border-radius: 6px; }
+/* App and family marks are drawn for a light ground; on the dark ground a thin light ring keeps a dark mark visible. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nk-top__icon, :root:not([data-theme="light"]) .nk-top__family { outline: 1.5px solid var(--ink-3); outline-offset: 1px; }
+}
+:root[data-theme="dark"] .nk-top__icon, :root[data-theme="dark"] .nk-top__family { outline: 1.5px solid var(--ink-3); outline-offset: 1px; }
+
+/* Footer: credits and the app's own data-source line on the left, "Made by hatethespurs" on the right. Stacked on phones;
+   side by side from 48rem, spanning the container like the top bar. The note keeps a readable measure (36rem, about 75
+   characters a line). */
+.nk-foot { border-top: var(--line) solid var(--ink); padding: var(--s6) 0 calc(var(--s6) + env(safe-area-inset-bottom)); margin-top: var(--page-bottom); }
+.nk-foot__in { display: grid; gap: var(--s5); }
+.nk-foot__credits { display: grid; gap: var(--s1); align-content: start; }
+.nk-foot .nk-foot__credit-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-sub);
+  font-weight: var(--w-medium); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.nk-foot .nk-foot__credit-link:hover { text-decoration-thickness: 2px; }
 .nk-foot__note { max-width: 36rem; font-size: var(--fs-sub); line-height: var(--lh-body); color: var(--ink-3); text-wrap: pretty; }
-.nk-foot__note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
-@media (min-width: 60rem) {
-  .nk-foot__in { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s7); align-items: start; }
-  .nk-foot__note { padding-top: 11px; } /* first line sits on the name's line */
+.nk-foot .nk-foot__note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.nk-foot__made { justify-self: start; display: inline-flex; align-items: center; min-height: 44px;
+  font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.75rem; line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
+.nk-foot .nk-foot__made:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@media (min-width: 48rem) {
+  .nk-foot__in { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s7); align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nk-top__nav a, .nk-top__switch { transition: none; }
+  .nk-top__icon-link { transition: none; }
 }
 @media print {
   .nk-top { position: static; }
-  .nk-top__switch, .nk-top__nav, .nk-foot__links { display: none; }
+  .nk-top__icon-link { display: none; }
 }

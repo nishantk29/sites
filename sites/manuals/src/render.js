@@ -30,7 +30,7 @@ function layout({ title, description, body, noindex = false, current = '' }) {
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${header({ name: SITE, links: [{ href: '/brands', label: 'Brands' }], current })}
+${header({ name: SITE, help: { href: '/help', label: 'Help and FAQ' }, current })}
 <main id="main">
 ${body}
 </main>
@@ -171,6 +171,25 @@ export function brandsPage({ brands }) {
 </div></section>
 <section class="section"><div class="wrap narrow"><ul class="brandlist">${brands.map((b) => `<li><a href="/b/${b.slug}">${esc(b.name)}</a> <span class="count">${b.count}</span></li>`).join('')}</ul></div></section>`;
   return layout({ title: `All brands | ${SITE}`, description: 'Every brand in the catalog.', body, current: '/brands' });
+}
+
+export function help() {
+  const qa = [
+    ['Find a manual', 'Type the brand or model in the search box, like <em>DDJ-FLX4</em> or <em>Pioneer</em>, or pick a brand from the list on the home page. Each model page lists its manuals and guides.'],
+    ['View PDF or Download?', '<strong>View PDF</strong> opens the file in your browser. <strong>Download</strong> saves it under a clean name, like <em>Pioneer DJ DDJ-FLX4 - User manual (EN).pdf</em>, so you can find it later.'],
+    ['Where do the files come from?', "Every file comes straight from the maker's own site. Nothing is stored here. If the maker's server refuses the download, you land on the maker's own file instead."],
+    ["My model isn't here", 'The catalog is still growing. When a search finds nothing, the results page links to other places to look.'],
+    ['Do I need an account?', 'No. There are no ads and no sign-up, and the pages work without JavaScript.'],
+  ];
+  const body = `<section class="hero hero--tight"><div class="wrap narrow">
+  <h1 class="title1">Help and FAQ</h1>
+  <p class="lead">Manuals finds a device's official manual and saves the PDF under a name you can find later.</p>
+</div></section>
+<section class="section"><div class="wrap narrow help">
+  ${qa.map(([q, a]) => `<h2 class="title3">${q}</h2>\n  <p>${a}</p>`).join('\n  ')}
+  <p><a class="nk-btn nk-btn--primary" href="/">Find a manual</a></p>
+</div></section>`;
+  return layout({ title: `Help and FAQ | ${SITE}`, description: 'How Manuals works: search, view or download, and where the files come from.', body, current: '/help' });
 }
 
 export function notFound() {

@@ -11,8 +11,7 @@ const card = (s) => `<li><a class="card" href="${url(s.host)}"><h3 class="card__
 const names = sites.map((s) => s.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('');
 
-// The hub is the sites home, so its top-bar button goes to Game Night instead of back here.
-const TOP = header({ name: 'Hate the Spurs', home: '/', to: 'games' });
+const TOP = header({ name: 'Hate the Spurs', home: '/', help: { href: '/help/', label: 'Help and FAQ' } });
 const FOOT = footer({ credits: 'sites-hub', note: 'Built and hosted on Cloudflare.' });
 
 const page = ({ title, description, h1, lede }) => `<!doctype html>
@@ -22,8 +21,8 @@ const page = ({ title, description, h1, lede }) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f3f4f6">
-<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f6f3">
+<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
@@ -87,8 +86,8 @@ fs.writeFileSync('public/credits/index.html', `<!doctype html>
 <title>Credits - Hate the Spurs</title>
 <meta name="description" content="Where the data, code and fonts on each Hate the Spurs site come from.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f3f4f6">
-<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f6f3">
+<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
@@ -113,3 +112,40 @@ ${FOOT}
 </html>
 `);
 console.log('public/credits/index.html', credits.length, 'sites');
+
+// Help and FAQ: the page the top bar's help icon opens.
+const faq = [
+  ['What is this?', `A list of the small websites I made: ${esc(list)}. Each one opens on its own address. Party games are on <a href="https://gamenight.hatethespurs.com/">Game Night</a>.`],
+  ['Do I need an account?', 'No. Every site here is free and none of them asks you to sign up.'],
+  ['Where does the data come from?', 'Each site says so in its footer, and the <a href="/credits/">credits page</a> lists the data, code and fonts behind every site with their licences.'],
+];
+fs.mkdirSync('public/help', { recursive: true });
+fs.writeFileSync('public/help/index.html', `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help and FAQ - Hate the Spurs</title>
+<meta name="description" content="What the Hate the Spurs sites are and where their data comes from.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/base.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+${header({ name: 'Hate the Spurs', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, current: '/help/' })}
+<div class="page">
+<main id="main" class="help">
+<h1 class="credits__title">Help and FAQ</h1>
+${faq.map(([q, a]) => `<h2>${q}</h2>\n<p>${a}</p>`).join('\n')}
+</main>
+</div>
+${FOOT}
+</body>
+</html>
+`);
+console.log('public/help/index.html');

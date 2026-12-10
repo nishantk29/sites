@@ -48,7 +48,7 @@ describe('layout', () => {
       expect(order.every((i) => i > 0), path).toBe(true);
       expect([...order].sort((a, b) => a - b)).toEqual(order);
       expect(html).toContain('<header class="nk-top">');
-      expect(html).toMatch(/<footer class="nk-foot">[\s\S]*Hate the Spurs/);
+      expect(html).toMatch(/<footer class="nk-foot">[\s\S]*Made by hatethespurs/);
       expect(html).toContain('<a class="skip" href="#main">');
       expect(html).not.toMatch(/newsreader|public-sans/i);
       expect(html).not.toContain('data-theme-toggle');
@@ -383,7 +383,7 @@ describe('politician page (real data)', () => {
     const html = await getReal('/credits/');
     expect(html).toContain('Photo credits');
     expect(html).toContain('CC BY 4.0');
-    expect(html).toMatch(/<footer class="nk-foot">[\s\S]*Hate the Spurs/);
+    expect(html).toMatch(/<footer class="nk-foot">[\s\S]*Made by hatethespurs/);
     expect(html).not.toMatch(/Nishant/i);
   });
 });

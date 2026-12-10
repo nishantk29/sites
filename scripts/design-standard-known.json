@@ -84,24 +84,6 @@
     "count": 1
   },
   {
-    "app": "sites/front-page",
-    "rule": "forbidden-root-var",
-    "note": "ds/css/tokens.css",
-    "count": 26
-  },
-  {
-    "app": "sites/front-page",
-    "rule": "own-font",
-    "note": "ds/css/tokens.css",
-    "count": 1
-  },
-  {
-    "app": "sites/nyc-trains",
-    "rule": "forbidden-root-var",
-    "note": "ds/css/tokens.css",
-    "count": 26
-  },
-  {
     "app": "sites/nyc-trains",
     "rule": "own-button",
     "note": "404.html",
@@ -118,47 +100,5 @@
     "rule": "own-button",
     "note": "index.html",
     "count": 6
-  },
-  {
-    "app": "sites/nyc-trains",
-    "rule": "own-font",
-    "note": "ds/css/tokens.css",
-    "count": 1
-  },
-  {
-    "app": "sites/promise-tracker",
-    "rule": "forbidden-root-var",
-    "note": "ds/css/tokens.css",
-    "count": 26
-  },
-  {
-    "app": "sites/promise-tracker",
-    "rule": "own-font",
-    "note": "ds/css/tokens.css",
-    "count": 1
-  },
-  {
-    "app": "sites/sites-hub",
-    "rule": "forbidden-root-var",
-    "note": "ds/css/tokens.css",
-    "count": 26
-  },
-  {
-    "app": "sites/sites-hub",
-    "rule": "own-font",
-    "note": "ds/css/tokens.css",
-    "count": 1
-  },
-  {
-    "app": "sites/manuals",
-    "rule": "forbidden-root-var",
-    "note": "ds/css/tokens.css",
-    "count": 26
-  },
-  {
-    "app": "sites/manuals",
-    "rule": "own-font",
-    "note": "ds/css/tokens.css",
-    "count": 1
   }
 ]

@@ -84,9 +84,19 @@
   /* Space (4/8 base). v2 adds 64, 96, 128 and drops 72 and 120. */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
   --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
-  /* One grid: every section uses the same wrap. */
-  --maxw: 1200px;
-  --margin: 20px;
+  /* One page frame and one spacing rhythm for every site, matching the Game Night kit (family.css: --f-frame 76rem,
+     16px sides on phones, --f-s5 page top, --f-s4 card gap and padding, --f-pane-gap 48px). Sites use only these and
+     --s1 to --s10 for margin, padding, gap and offsets; scripts/design-standard-check.mjs (site-spacing) enforces it. */
+  --frame: 76rem;                                 /* the page frame, as --f-frame */
+  --maxw: calc(var(--frame) - 2 * var(--s4));     /* content width inside the frame (the .wrap) */
+  --margin: var(--s4);                            /* side margin on phones; var(--s6) from 740px */
+  --page-top: var(--s5);                          /* first content under the top bar */
+  --page-bottom: var(--s7);                       /* last content above the footer */
+  --section-gap: var(--s7);                       /* between sections, and a section's own padding */
+  --card-gap: var(--s4);                          /* between cards in a list or grid */
+  --card-pad: var(--s4);                          /* inside a card; var(--s5) from 740px */
+  --tap: 44px;                                    /* the smallest touch target */
+  --bar-h: 59px;                                  /* the shared top bar: 56px row and its 3px rule */
   --cols: 4;
   --gutter: 16px;
   --measure: 38em;
@@ -103,7 +113,7 @@
   --dur-reveal: 400ms;
 }
 @media (min-width: 740px) {
-  :root { --margin: 40px; --cols: 12; --gutter: 24px; }
+  :root { --margin: var(--s6); --cols: 12; --gutter: 24px; --card-pad: var(--s5); }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

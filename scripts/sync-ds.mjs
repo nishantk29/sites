@@ -27,6 +27,9 @@ export function sites(root = ROOT) {
   return fs.readdirSync(dir).filter((n) => fs.existsSync(path.join(dir, n, 'package.json'))).map((n) => path.join(dir, n));
 }
 
+// The top bar and footer need these in every site, whether or not the site held them before.
+const CHROME_FILES = ['css/chrome.css', 'fonts/instrument-serif-400.woff2', 'fonts/instrument-serif-OFL.txt'];
+
 // Returns [{ file, want }] for every file that differs from what the sync would write.
 export function plan(root = ROOT) {
   const out = [];
@@ -37,7 +40,7 @@ export function plan(root = ROOT) {
     if (fs.existsSync(ds)) {
       for (const rel of ['css', 'fonts'].flatMap((d) => fs.readdirSync(path.join(pkg, d)).map((f) => `${d}/${f}`))) {
         const file = path.join(ds, rel);
-        if (rel !== 'css/chrome.css' && !fs.existsSync(file)) continue;
+        if (!CHROME_FILES.includes(rel) && !fs.existsSync(file)) continue;
         const want = fs.readFileSync(path.join(pkg, rel));
         if (!fs.existsSync(file) || !fs.readFileSync(file).equals(want)) out.push({ file, want });
       }

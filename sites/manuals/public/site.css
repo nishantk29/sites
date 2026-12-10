@@ -1,23 +1,21 @@
 /* Manuals: one search box, plain lists, big download buttons. Uses design-system tokens.
-   Own accent (a blue, so it reads apart from the red Spurs sites) and the cool neutrals the other utility sites use. */
+   Own accent (a blue, so it reads apart from the red Spurs sites) on the shared warm paper, page frame and spacing rhythm. */
 :root{--accent:#0b5fc0;--accent-ink:#fff;--link:#0b5fc0;--accent-tint:#dbe8f8;
-  --bg:#f3f4f6;--bg-alt:#f3f4f6;--surface:#fff;--fill:#e5e7eb;--rule:#c9ccd1;
-  --ink:#111113;--ink-2:#2b2c30;--ink-3:#45464b;--hairline:#111113;--glass-line:#111113;--glass:#f3f4f6;
-  --shadow:4px 4px 0 var(--ink);--shadow-lift:6px 6px 0 var(--ink);--shadow-press:2px 2px 0 var(--ink)}
+}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#6cb0ff;--accent-ink:#111113;--link:#8fc3ff;--accent-tint:#10253d;
-  --bg:#111113;--bg-alt:#111113;--surface:#1c1c1f;--fill:#26262a;--rule:#3a3b40;
-  --ink:#f3f4f6;--ink-2:#dcdde1;--ink-3:#b9bbc1;--hairline:#f3f4f6;--glass-line:#f3f4f6;--glass:#111113;
-  --shadow:4px 4px 0 var(--ink);--shadow-lift:6px 6px 0 var(--ink);--shadow-press:2px 2px 0 var(--ink)}}
-.skip{position:absolute;left:-9999px}.skip:focus{left:var(--s4);top:var(--s4);z-index:10;background:var(--bg);padding:var(--s2) var(--s3)}
+}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.narrow{box-sizing:border-box;width:min(760px,100% - 2 * var(--margin));max-width:none;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
+/* One frame on every site: .narrow is the shared container; text and the search box keep a readable measure inside it. */
+.narrow{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));max-width:none;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
+.hero .narrow>*,.help>*{max-width:var(--measure)}
+.hero .narrow>.find{max-width:48rem}
 
-.hero{padding:var(--s9, var(--s8)) 0 var(--s6)}
-.hero--tight{padding:var(--s7) 0 var(--s4)}
+.hero{padding:var(--page-top) 0 var(--section-gap)}
+.hero--tight{padding-bottom:var(--s5)}
 .hero .narrow{display:grid;gap:var(--s4)}
 .hero .lead{color:var(--ink-2);margin:0}
-.section{padding:0 0 var(--s8);background:transparent}
+.section{padding:0 0 var(--section-gap);background:transparent}
 .section .narrow{display:grid;gap:var(--s6)}
 .sub{color:var(--ink-3);margin:0}
 .crumbs{margin:0;font-weight:500}
@@ -26,19 +24,19 @@
 /* Search: one box, one primary button. */
 .find{display:grid;gap:var(--s3)}
 .find .nk-btn{width:100%}
-@media (min-width:640px){.find{grid-template-columns:1fr auto;align-items:start}.find .nk-btn{width:auto;min-height:56px;height:56px}}
+@media (min-width:640px){.find{grid-template-columns:1fr auto;align-items:start}.find .nk-btn{width:auto;min-height:calc(var(--tap) + var(--s3));height:calc(var(--tap) + var(--s3))}}
 
 /* Result rows */
 .hits,.docs,.brandlist,.links{list-style:none;margin:0;padding:0}
-.hits,.docs{display:grid;gap:var(--s5)}
-.hit{display:grid;gap:var(--s4);padding:var(--s5) var(--s6);background:var(--surface);border:var(--line) solid var(--hairline)}
+.hits,.docs{display:grid;gap:var(--card-gap)}
+.hit{display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--hairline)}
 .hit__text{display:grid;gap:var(--s2)}
 .hit__name{font-size:var(--fs-title3);font-weight:var(--w-heavy);letter-spacing:var(--tr-title3);line-height:var(--lh-title3);color:var(--ink)}
 .hit__meta{color:var(--ink-3);font-size:var(--fs-sub)}
 @media (min-width:640px){.hit{grid-template-columns:1fr auto;align-items:center;gap:var(--s5)}}
 
 /* A manual: what it is, the name it will save as, and the buttons */
-.doc{display:grid;gap:var(--s5);padding:var(--s6);background:var(--surface);border:var(--line) solid var(--hairline)}
+.doc{display:grid;gap:var(--s5);align-content:start;padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--hairline)}
 .doc__text{display:grid;gap:var(--s3)}
 .doc__name{margin:0;font-size:var(--fs-title3);font-weight:var(--w-heavy);letter-spacing:var(--tr-title3);line-height:var(--lh-title3)}
 .doc__meta{margin:0;color:var(--ink-3);font-size:var(--fs-sub)}
@@ -61,3 +59,11 @@
 .empty{display:grid;gap:var(--s3)}
 .empty p{margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Help and FAQ: questions as headings, answers at a readable measure. */
+.help { display: grid; gap: var(--s3); }
+.help h2 { margin-top: var(--s5); }
+.help h2:first-child { margin-top: 0; }
+.help .nk-btn { margin-top: var(--s5); }
+/* Laptops: results and a model's documents sit two to a row across the frame. */
+@media (min-width:64rem){.hits,.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}

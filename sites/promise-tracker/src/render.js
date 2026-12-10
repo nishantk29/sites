@@ -78,7 +78,6 @@ export function ogTags(og) {
 };
 
 export function layout({ title, description = '', body, updated, noindex = false, current = '', og = null, canonical = '' }) {
-  const links = [{ href: '/', label: 'People' }, { href: '/about-the-score/', label: 'How the score works' }, { href: '/methodology/', label: 'Method and sources' }];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -96,7 +95,7 @@ ${ogTags(og)}<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${siteHeader({ name: SITE_NAME, links, current })}
+${siteHeader({ name: SITE_NAME, help: { href: '/methodology/', label: 'Method, sources and FAQ' }, current })}
 <main id="main" tabindex="-1">
 ${body}
 </main>

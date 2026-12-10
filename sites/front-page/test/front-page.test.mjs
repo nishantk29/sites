@@ -37,7 +37,8 @@ test('the page has one h1 and one list, with no section headings and no images (
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>')); // the shared footer has its own list of links
   assert.equal((html.match(/<h1/g) || []).length, 1);
   assert.equal((main.match(/<ul/g) || []).length, 1);
-  assert.doesNotMatch(html, /<h2|<img|style="/);
+  // The shared top bar carries the app icon as an <img>; the page itself has none.
+  assert.doesNotMatch(html.replace(/<header class="nk-top">[\s\S]*?<\/header>/, ""), /<h2|<img|style="/);
 });
 
 test('the Worker has no route, so it cannot take over the bare domain', () => {
