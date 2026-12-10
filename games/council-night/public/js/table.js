@@ -54,6 +54,21 @@ export function cleanHouse(h, prev, defaults) {
 
 export const byId = (room, id) => room.players.find((p) => p.id === id);
 export const seated = (room) => room.players.filter((p) => !p.watch);
+
+// Host takeover, as in the shared rooms kit: once the host's phone has been away this long, anyone at the table may
+// take over. The Worker checks it (sockets and the clock are not part of the replayed event) and then sends the
+// claim with the room's host key, so the logged event replays the same way every time.
+export const TAKEOVER_MS = 15000;
+// away: { id, at } from the Worker, when that host's last socket closed (null if it never recorded one).
+export function takeoverProblem(room, meId, connected, away, now) {
+  const me = byId(room, meId);
+  if (!me) return 'Join the table first.';
+  const h = room.players.find((p) => p.host);
+  if (!h || h.id === meId) return null;
+  if (connected.has(h.id)) return 'The host is still here.';
+  if (away?.id === h.id && now - away.at < TAKEOVER_MS) return 'Give the host a few seconds to come back.';
+  return null;
+}
 export const seatIds = (room) => seated(room).map((p) => p.id);
 
 export function log(room, kind, text, by = null, now = Date.now(), extra = {}) {
@@ -169,7 +184,7 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
       log(room, 'host', `${me.name} handed hosting to ${p.name}.`, null, now);
       return ok();
     }
-    case 'claimHost': { // the host's phone died: anyone can take over with the host key from the link
+    case 'claimHost': { // the room maker's key, or the Worker's takeover once the host's phone is away (takeoverProblem)
       if (!me || msg.hostKey !== room.hostKey) return err('That host key does not match.');
       for (const p of room.players) p.host = false;
       me.host = true;
