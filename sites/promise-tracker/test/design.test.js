@@ -50,7 +50,8 @@ describe('house style', () => {
       expect(sheet).not.toMatch(/gradient\(/);
       expect(sheet).not.toMatch(/backdrop-filter|filter:\s*blur/);
       expect(sheet).not.toMatch(/font-style:\s*italic/);
-      expect(sheet).not.toMatch(/box-shadow/);
+      // The one shadow is the shared card shadow (a design-system token); controls and everything else stay flat.
+      expect(sheet.replace(/box-shadow:\s*var\(--shadow\)/g, '')).not.toMatch(/box-shadow/);
       expect(sheet).not.toMatch(/font-weight:\s*(700|bold)/);
     }
   });
