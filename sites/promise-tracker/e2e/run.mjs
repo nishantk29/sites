@@ -134,15 +134,16 @@ try {
 
       if (colorScheme === 'light') {
         for (const path of ['/', '/zohran-mamdani/', '/methodology/', '/about-the-score/']) {
-          await check(`${path} one shared left edge (${viewport.width === 390 ? 20 : 40}px) and 17px body`, async () => {
+          await check(`${path} one shared left edge (${viewport.width === 390 ? 16 : 48}px) and 17px body`, async () => {
             await page.goto(BASE + path, { waitUntil: 'networkidle' });
             const m = await page.evaluate(() => ({
-              lefts: [...document.querySelectorAll('.wrap')].map((w) => w.getBoundingClientRect().left),
+              lefts: [...document.querySelectorAll('.wrap, .nk-textpage')].map((w) => w.getBoundingClientRect().left),
               body: parseFloat(getComputedStyle(document.body).fontSize),
             }));
-            const want = viewport.width === 390 ? 20 : 40;
-            assert(m.lefts.length >= 3, `only ${m.lefts.length} .wrap elements`);
-            assert(m.lefts.every((l) => Math.abs(l - want) <= 1), `wrap lefts ${m.lefts.map(Math.round)} (want ${want})`);
+            const want = viewport.width === 390 ? 16 : 48;
+            const textPage = path === '/methodology/' || path === '/about-the-score/'; // the shared text page is one centred column
+            assert(m.lefts.length >= (textPage ? 1 : 3), `only ${m.lefts.length} .wrap elements`);
+            assert(textPage ? viewport.width === 390 ? Math.abs(m.lefts[0] - want) <= 1 : m.lefts[0] >= want : m.lefts.every((l) => Math.abs(l - want) <= 1), `wrap lefts ${m.lefts.map(Math.round)} (want ${want})`);
             assert(m.body >= 17, `body font-size ${m.body}`);
           });
         }

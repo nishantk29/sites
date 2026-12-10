@@ -8,24 +8,5 @@
     "sites/reelmap",
     "sites/sites-hub"
   ],
-  "pending": {
-    "sites/manuals": [
-      "public/site.css: control-height"
-    ],
-    "sites/nyc-trains": [
-      "public/styles.css: control-height",
-      "public/styles.css: control-shadow",
-      "public/styles.css: small-text",
-      "public/styles.css: type-scale"
-    ],
-    "sites/promise-tracker": [
-      "public/styles.css: control-height"
-    ],
-    "sites/reelmap": [
-      "src/client/styles.css: control-height",
-      "src/client/styles.css: control-shadow",
-      "src/client/styles.css: small-text",
-      "src/client/styles.css: type-scale"
-    ]
-  }
+  "pending": {}
 }

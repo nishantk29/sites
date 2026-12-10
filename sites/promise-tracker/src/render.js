@@ -2,7 +2,7 @@
 // value goes through esc(). Markup follows the approved redesign mockups and
 // the shared design system classes in public/ds/ (nk-*). Site-only layout
 // lives in public/styles.css. No inline styles (the CSP forbids them).
-import { header as siteHeader, footer as siteFooter } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header as siteHeader, footer as siteFooter, search as siteSearch, notFound as siteNotFound } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { SECTIONS, STATUSES, esc, formatDate, formatShortDate, isoDay, lastUpdated, maxDate, statusLabel } from './lib.js';
 import { LIST_STEP, hasFilters, itemMatches, searchText } from './filters.js';
 import { ACTION_WEIGHT_SHARE_CAP, MIN_REVIEWED, PROMISE_SECTIONS, SCOPE_WEIGHT, STAGE_CREDIT, STAGE_LABEL, STATUS_LABEL, STATUS_ORDER, dateOfDay, dayOfTerm, inferredStage, promiseScore, stagedScore, termLength } from './score.js';
@@ -25,7 +25,16 @@ const GLYPH = {
   broken: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.5" fill="currentColor"/><path class="gl-cut" d="m4 4 4 4M8 4 4 8" stroke-width="1.6"/></svg>',
   not_started: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
 };
-const SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+
+/** The shared search field (packages/nk-design-system) as a block inside a form the caller owns. */
+export const searchRow = (opts) => siteSearch(opts).replace(/^<form class="nk-search" role="search"[^>]*>/, '<div class="nk-search">').replace(/<\/form>$/, '</div>');
+
+/** A text page (help, credits, about, methodology): h1 and lede, then each h2 grouped with its text so a heading sits close to
+ *  what it introduces and sections sit a gap apart (the shared .nk-textpage layout). */
+export function textPage(inner, { cls = '' } = {}) {
+  const [lead, ...groups] = inner.trim().split(/(?=<h2\b)/);
+  return `<main id="main" class="nk-textpage${cls ? ` ${cls}` : ''}" tabindex="-1">\n${lead}\n${groups.map((g) => `<section class="nk-textpage__section">${g.trim()}</section>`).join('\n')}\n</main>`;
+}
 
 /** Status as glyph + word (never a pill, never colour alone). */
 export const statusMark = (status) =>
@@ -77,7 +86,7 @@ export function ogTags(og) {
   return tags.join('\n') + '\n';
 };
 
-export function layout({ title, description = '', body, updated, noindex = false, current = '', og = null, canonical = '' }) {
+export function layout({ title, description = '', body, noindex = false, current = '', og = null, canonical = '' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -96,10 +105,8 @@ ${ogTags(og)}<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${siteHeader({ name: SITE_NAME, help: { href: '/methodology/', label: 'Method, sources and FAQ' }, current })}
-<main id="main" tabindex="-1">
-${body}
-</main>
-${siteFooter({ credits: 'promise-tracker', note: `Independent. Not affiliated with any government, campaign or party. Every entry links to its source.${updated ? ` Last updated ${time(updated)}.` : ''}` })}
+${body.startsWith('<main') ? body : `<main id="main" tabindex="-1">\n${body}\n</main>`}
+${siteFooter({ credits: 'promise-tracker' })}
 <script src="/app.js" defer></script>
 </body>
 </html>`;
@@ -158,7 +165,7 @@ function filterForm(p, f) {
   const topics = p.topics.filter((t) => p.items.some((i) => i.topics.includes(t.id)));
   const sections = SECTIONS.filter((s) => p.items.some((i) => i.section === s.id));
   return `<form class="filters" method="get" action="/${esc(p.id)}/#all" role="search" data-filter-form>
-    <div class="nk-field filters__q"><label for="f-q">Search</label><span class="nk-search">${SEARCH_ICON}<input id="f-q" name="q" type="search" value="${esc(f.q)}" placeholder="Like rent or buses" autocomplete="off" spellcheck="false"></span></div>
+    <div class="filters__q">${searchRow({ id: 'f-q', label: 'Search', placeholder: 'Like rent or buses', value: f.q })}</div>
     <div class="nk-field"><label for="f-status">Status</label><select id="f-status" name="status">${opt('', 'Any status', f.status)}${statuses.map((s) => opt(s, statusLabel(s), f.status)).join('')}</select></div>
     <div class="nk-field"><label for="f-topic">Topic</label><select id="f-topic" name="topic">${opt('', 'All topics', f.topic)}${topics.map((t) => opt(t.id, t.label, f.topic)).join('')}</select></div>
     ${sections.length > 1 ? `<div class="nk-field"><label for="f-section">Type</label><select id="f-section" name="section">${opt('', 'Everything', f.section)}${sections.map((s) => opt(s.id, s.label, f.section)).join('')}</select></div>` : '<input type="hidden" name="section" value="">'}
@@ -639,14 +646,14 @@ export function renderItemPage(p, item, { today: on = today() } = {}) {
 
 export function renderCredits(politicians = []) {
   const items = Object.entries(PHOTO_CREDIT).map(([src, c]) => `<li><img src="${esc(src)}" alt="" width="120" height="80" loading="lazy"><p><a href="${esc(c.href)}" rel="noopener">${esc(c.credit)}</a></p></li>`).join('');
-  const body = `<section class="hero hero--page"><div class="wrap prose">
-  <h1 class="title1">Photo credits</h1>
-  <p class="lead">Every photo stored on this site has a named author and a public license. No photos were generated.</p>
-</div></section>
-<section class="section"><div class="wrap prose">
+  const updated = maxDate(politicians.map(lastUpdated));
+  const body = textPage(`<h1>Photo credits</h1>
+  <p class="nk-textpage__lede">Every photo stored on this site has a named author and a public license. No photos were generated.</p>
+  <h2>Photos</h2>
   <ul class="credit-list">${items}</ul>
   <p>Portraits of members of Congress come from the U.S. Government Publishing Office, public domain, via the <a href="https://github.com/unitedstates/images" rel="noopener">unitedstates/images</a> project. Each person page names the source of its photo.</p>
-</div></section>`;
+  <h2>About this site</h2>
+  <p>Independent. Not affiliated with any government, campaign or party. Every entry links to its source.${updated ? ` Last updated ${time(updated)}.` : ''}</p>`);
   return layout({
     title: `Photo credits | ${SITE_NAME}`,
     description: 'Licenses and credits for the photos used on Policy Receipts.',
@@ -687,31 +694,27 @@ export function renderAboutScore(politicians) {
   const examples = withData.map((p) => { const { lines } = workedExample(p); return `<div class="example"><h3 class="title3"><a href="/${esc(p.id)}/">${esc(p.name)}</a></h3><ol class="example__steps">${lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></div>`; }).join('');
   const stageRow = (st) => `<li><span>${esc(STAGE_LABEL[st])}</span><p>${Math.round(STAGE_CREDIT[st] * 100)}%</p></li>`;
   const mapRow = (status) => `<li><span>${statusMark(status)}</span><p>${status === 'broken' ? 'No credit, and it still counts against the score' : `Starts at ${esc(STAGE_LABEL[inferredStage(status)].toLowerCase())}`}</p></li>`;
-  const body = `<section class="hero hero--page"><div class="wrap prose">
-  <h1 class="title1">How the promise score works</h1>
-  <p class="lead">The score runs from 0 to 10. It is worked out the same way for everyone, from the official sources linked on each page. A promise earns credit in stages, not only when it is finished.</p>
-</div></section>
-<section class="section"><div class="wrap prose">
-  <h2 class="title2" id="stages">Credit in stages</h2>
+  const body = textPage(`<h1>How the promise score works</h1>
+  <p class="nk-textpage__lede">The score runs from 0 to 10. It is worked out the same way for everyone, from the official sources linked on each page. A promise earns credit in stages, not only when it is finished.</p>
+  <h2 id="stages">Credit in stages</h2>
   <p>Each promise earns credit for the latest stage an official source supports:</p>
   <ul class="nk-links score-table">${['none', 'announced', 'funded', 'rolling_out', 'in_effect'].map(stageRow).join('')}</ul>
   <p>A promise that is broken, reversed or dropped earns nothing and still counts, so it brings the score down.</p>
-  <h2 class="title2" id="statuses">How statuses map to stages</h2>
+  <h2 id="statuses">How statuses map to stages</h2>
   <p>Every promise has one of five statuses. Each status starts at a stage. When an official source shows a different stage, that stage is used instead.</p>
   <ul class="nk-links score-table">${STATUS_ORDER.map(mapRow).join('')}</ul>
-  <h2 class="title2" id="weights">Weights</h2>
+  <h2 id="weights">Weights</h2>
   <p>Not every promise is the same size. A citywide or core campaign pledge has a weight of ${SCOPE_WEIGHT.citywide}, a major program ${SCOPE_WEIGHT.major}, and a narrow or local item ${SCOPE_WEIGHT.narrow}.</p>
   <p>Actions on record count too, but their total weight is capped at ${Math.round(ACTION_WEIGHT_SHARE_CAP * 100)}% of the promise weight, so a run of announcements can’t lift the score on its own.</p>
   <p>The score is the points earned out of the total weight, times 10, rounded to one decimal.</p>
-  <h2 class="title2" id="comparison">Comparing people</h2>
+  <h2 id="comparison">Comparing people</h2>
   <p>The same rules apply to everyone. When people who held the same office are compared, each one is scored at the same day of their term, so a first year isn’t judged against a full term. Anyone who hasn’t reached that day yet is scored at their latest checked day, and the page says so.</p>
-  <h2 class="title2">Worked example, with today’s numbers</h2>
+  <h2>Worked example, with today’s numbers</h2>
   ${examples || '<p>No one has enough checked promises for an example yet.</p>'}
-  <h2 class="title2" id="no-score">When there’s no score</h2>
+  <h2 id="no-score">When there’s no score</h2>
   <p>A score is shown only once at least ${MIN_REVIEWED} campaign or in-office promises have a status other than Not started. Until then the page says “Not enough data yet.”</p>
-  <h2 class="title2">Where the statuses come from</h2>
-  <p>A person sets every status from the sources linked under it, and the score uses the statuses published on each page as of the date it was last checked. <a href="/methodology/">Read the method</a>.</p>
-</div></section>`;
+  <h2>Where the statuses come from</h2>
+  <p>A person sets every status from the sources linked under it, and the score uses the statuses published on each page as of the date it was last checked. <a href="/methodology/">Read the method</a>.</p>`);
   return layout({
     title: `How the promise score works | ${SITE_NAME}`,
     description: 'The promise score runs from 0 to 10 and is worked out the same way for everyone. Here is how, with a worked example from today’s numbers.',
@@ -726,16 +729,13 @@ export function renderAboutScore(politicians) {
 
 export function renderMethodology(politicians) {
   const def = (st, text) => `<li><span>${statusMark(st)}</span><p>${text}</p></li>`;
-  const body = `<section class="hero hero--page"><div class="wrap prose">
-  <h1 class="title1">Method and sources</h1>
-  <p class="lead">A person sets every status on this site, checks it against the sources linked under it, and reviews it every week.</p>
-</div></section>
-<section class="section"><div class="wrap prose">
-  <h2 class="title2">What we track</h2>
+  const body = textPage(`<h1>Method and sources</h1>
+  <p class="nk-textpage__lede">A person sets every status on this site, checks it against the sources linked under it, and reviews it every week.</p>
+  <h2>What we track</h2>
   <p>For each person we keep three lists. <strong>From the campaign</strong>: what they said they would do while running. <strong>Promised in office</strong>: commitments made after taking office. <strong>Actions on record</strong>: things that actually happened, such as executive orders, signed laws, votes and new programs. Actions are linked to the promises they move forward.</p>
   <p>Each promise has a short headline in plain words. The official wording, bill or order number, dates and every source are under “See the details”, and on the promise’s own page.</p>
 
-  <h2 class="title2">Statuses</h2>
+  <h2>Statuses</h2>
   <p>When the evidence is partial, we choose the lower status.</p>
   <ul class="nk-links score-table">
     ${def('kept', 'The record shows it was fully delivered. Partial delivery is not enough.')}
@@ -746,27 +746,26 @@ export function renderMethodology(politicians) {
   </ul>
   <p>The promise score adds these up the same way for everyone. <a href="/about-the-score/">How the score works</a>.</p>
 
-  <h2 class="title2">The weekly check</h2>
+  <h2>The weekly check</h2>
   <p>Once a week an automated job reads official sources, such as the Mayor’s press releases and executive orders and City Council records, and matches new documents to the promises on each page by keyword. It only <em>suggests</em>: its findings go to a private review queue. It also checks some of the links on each page and flags any that stopped working. It never changes a status, a promise or a link. A person reads each suggestion, follows the source and decides whether anything should change.</p>
 
-  <h2 class="title2" id="sources">How sources are chosen</h2>
+  <h2 id="sources">How sources are chosen</h2>
   <p>Official sources come first: government sites, press releases, executive orders, and legislative records such as Legistar, Congress.gov and Open States. Campaign platforms are cited from archived copies, so the text can’t change later. Major news outlets are used when there is no official source, or to add context, but a news story alone can’t mark a promise as in effect. Every source linked here was read before it was cited.</p>
 
-  <h2 class="title2" id="score">Credit in stages</h2>
+  <h2 id="score">Credit in stages</h2>
   <p>The score gives partial credit as a promise moves from being announced to being funded, rolling out and taking effect, and only when an official source supports that stage. Broken or dropped promises earn nothing and still count against the score. <a href="/about-the-score/">How the score works</a> has the weights and the cap on actions.</p>
 
-  <h2 class="title2" id="weights">Weights and deductions</h2>
+  <h2 id="weights">Weights and deductions</h2>
   <p>Citywide or core campaign pledges have a weight of 3, major programs 2, and narrow items 1. Actions on record share a cap of 25% of the promise weight. A promise is marked broken only with an official source or a clear record of the reversal.</p>
 
-  <h2 class="title2" id="comparison">Comparing people in the same office</h2>
+  <h2 id="comparison">Comparing people in the same office</h2>
   <p>Everyone is scored the same way. A comparison scores each person at the same day of their term. Anyone who hasn’t reached that day yet is scored at their latest checked day, and the page says so. If someone’s record is too thin, the page says “Not enough data yet” instead of a score.</p>
 
-  <h2 class="title2" id="corrections">Corrections</h2>
+  <h2 id="corrections">Corrections</h2>
   <p>Every status links to the sources behind it. Each page is checked again every week, and a status changes when a source shows it should.</p>
 
-  <h2 class="title2" id="about">Independence</h2>
-  <p>This is an independent project. It is not affiliated with any government, campaign or party, and it applies the same rules to everyone it tracks.</p>
-</div></section>`;
+  <h2 id="about">Independence</h2>
+  <p>This is an independent project. It is not affiliated with any government, campaign or party, and it applies the same rules to everyone it tracks.</p>`);
   return layout({
     title: `Method and sources | ${SITE_NAME}`,
     description: 'How statuses are set, how sources are chosen and how the weekly check works.',
@@ -780,10 +779,6 @@ export function renderMethodology(politicians) {
 // ---------- 404 ----------
 
 export function renderNotFound(politicians) {
-  const body = `<section class="hero hero--page"><div class="wrap prose">
-  <h1 class="title1">Page not found</h1>
-  <p class="lead">This page isn’t here. The link may be mistyped, or the page may have moved.</p>
-  <p><a href="/">Back to ${SITE_NAME}</a></p>
-</div></section>`;
+  const body = siteNotFound({ name: SITE_NAME });
   return layout({ title: `Page not found | ${SITE_NAME}`, body, updated: maxDate(politicians.map(lastUpdated)), noindex: true });
 }

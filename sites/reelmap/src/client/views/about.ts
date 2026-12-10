@@ -1,12 +1,11 @@
 /**
  * The help page behind the top bar's help icon: how Reelmap works, tips, and
- * what it is. A page of its own, so the home page stays a search. On a laptop
- * the steps sit beside the tips.
+ * what it is. A page of its own, so the home page stays a search. It uses the shared text page.
  */
 import { h, type Child } from '../dom';
 
 function section(id: string, title: string, ...body: Child[]): HTMLElement {
-  return h('section', { class: 'text-section', 'aria-labelledby': `${id}-h` }, h('h2', { id: `${id}-h`, class: 'section-h' }, title), body);
+  return h('section', { class: 'nk-textpage__section', 'aria-labelledby': `${id}-h` }, h('h2', { id: `${id}-h` }, title), body);
 }
 
 const howItWorks = () =>
@@ -45,19 +44,28 @@ const about = () =>
     h('p', null, 'Streaming data comes from JustWatch through TMDB. The credits page lists everything else Reelmap uses.'),
   );
 
-export function renderAbout(main: HTMLElement): void {
-  main.append(
+// The TMDB logo and notice its terms ask for, in the About section (they used to sit in every page's footer).
+const attribution = () =>
+  section(
+    'data',
+    'Data',
     h(
-      'div',
-      { class: 'wrap text-page' },
-      h(
-        'div',
-        { class: 'text-intro' },
-        h('h1', { class: 'page-h', tabindex: -1 }, 'How Reelmap works'),
-        h('p', { class: 'lede' }, 'Find which countries and services carry a movie or show, then get the steps to watch it from there.'),
-      ),
-      h('div', { class: 'text-cols' }, howItWorks(), h('div', { class: 'text-col' }, tips(), about())),
-      h('p', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Search a title')),
+      'p',
+      { class: 'tmdb-line' },
+      h('a', { class: 'tmdb', href: 'https://www.themoviedb.org', rel: 'noopener', target: '_blank' }, h('img', { class: 'tmdb-logo', src: '/img/tmdb-logo.svg', width: 108, height: 14, alt: 'TMDB' })),
+      ' This product uses the TMDB API but is not endorsed or certified by TMDB.',
     ),
+  );
+
+export function renderAbout(main: HTMLElement): void {
+  main.className = 'nk-textpage';
+  main.append(
+    h('h1', { tabindex: -1 }, 'How Reelmap works'),
+    h('p', { class: 'nk-textpage__lede' }, 'Find which countries and services carry a movie or show, then get the steps to watch it from there.'),
+    howItWorks(),
+    tips(),
+    about(),
+    attribution(),
+    h('p', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Search a title')),
   );
 }
