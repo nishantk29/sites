@@ -272,10 +272,8 @@ function homePage() {
       setup.error ? h('p', { class: 'error', role: 'alert' }, setup.error) : null,
       h('div', { class: 'spacer' }),
       h('div', { class: 'actions' },
-        h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('how') }, 'How to play'),
         h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => online.open() }, 'Play on everyone’s phones'),
-        h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Start game'),
-        h('a', { class: 'f-btn f-btn--secondary f-btn--block', href: 'https://gamenight.hatethespurs.com/' }, 'All games'))));
+        h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Start game'))));
 }
 
 function howPage() {
@@ -351,7 +349,7 @@ function playPage() {
       h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: backToListen }, 'Back'));
 
   return h('div', { class: 'play-wrap' },
-    h('header', { class: 'f-header' },
+    h('div', { class: 'f-header play-bar' },
       h('p', { class: 'f-header-title' }, 'Last Letter'),
       h('div', { class: 'f-header-actions' },
         h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'End game'))),
@@ -382,7 +380,6 @@ function overPage() {
       h('div', { class: 'spacer' }),
       h('div', { class: 'actions' },
         h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('home') }, 'Change players'),
-        h('a', { class: 'f-btn f-btn--secondary f-btn--block', href: 'https://gamenight.hatethespurs.com/' }, 'All games'),
         h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again'))));
 }
 
@@ -407,6 +404,9 @@ online.init({
   home() { go('home'); },
 });
 if (online.showing) screen = 'online';
+// The kit top bar is static (index.html). Its help icon opens How to play in place, so a game in progress isn't lost;
+// in a room it goes to /help, and the room is picked up again on the way back.
+document.querySelector('.f-header-help')?.addEventListener('click', (e) => { if (screen !== 'online') { e.preventDefault(); go('how'); } });
 render(screen === 'online' ? 'fresh' : undefined);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

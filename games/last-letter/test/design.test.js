@@ -42,7 +42,8 @@ test('the five game variables are on :root, plus only the hub extras', () => {
 
 test('Geist only: no other face in any shipped file, controls inherit the page font', () => {
   for (const f of SHIPPED) assert.doesNotMatch(read(f), /Rubik|Cinzel|Limelight|Arial|Helvetica|Georgia|monospace/i, f);
-  assert.deepEqual(readdirSync('public/fonts').sort(), ['LICENSE-geist.txt', 'geist-var.woff2']);
+  // Geist, plus the kit footer's "Made by hatethespurs" signature in Instrument Serif (AGENTS.md, Nishant 2026-12-10)
+  assert.deepEqual(readdirSync('public/fonts').sort(), ['LICENSE-geist.txt', 'LICENSE-instrument-serif.txt', 'geist-var.woff2', 'instrument-serif-400.woff2']);
   assert.doesNotMatch(css, /@font-face/);
   for (const m of css.matchAll(/font-family:\s*([^;}]+)/g)) assert.match(m[1].trim(), /^(var\(--f-[a-z-]+\)|inherit)$/);
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/);
