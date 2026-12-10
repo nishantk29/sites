@@ -16,11 +16,14 @@ Read this before a change, then open only the files listed for the feature.
 | Feature (user's view) | Files | Tests |
 |---|---|---|
 | Station picker and saved stops | `public/app.js`, `public/index.html`, `public/data/stations.json` | `e2e/app.spec.js` |
-| Board endpoint `GET /api/board?ids=` (max 8), `/api/health` | `src/worker.js`, `src/lib/board.js` | `unit/logic.test.js`, `unit/headers.test.js` |
-| Subway and LIRR live arrivals (GTFS-realtime) | `src/lib/feeds.js`, `src/lib/decode.js`, `src/lib/arrivals.js`, `src/lib/gtfs-realtime.gen.js` (generated) | `unit/logic.test.js` |
-| PATH live times with timetable fallback | `src/lib/path.js`, `public/data/path-schedule/*.json` | `unit/logic.test.js` |
+| Board endpoint `GET /api/board?ids=` (max 8), `/api/health`; an id no longer in stations.json gets an "unknown" card, the rest still load | `src/worker.js`, `src/lib/board.js` | `unit/logic.test.js`, `unit/headers.test.js`, `unit/audit.test.js` |
+| Subway and LIRR live arrivals (GTFS-realtime); Uptown/Downtown, own direction names for the 7, L, G and shuttles, LIRR split Westbound/Eastbound | `src/lib/feeds.js`, `src/lib/decode.js`, `src/lib/arrivals.js`, `src/lib/gtfs-realtime.gen.js` (generated) | `unit/logic.test.js`, `unit/audit.test.js` |
+| PATH live times with timetable fallback (also when a live row is empty or untimed) | `src/lib/path.js`, `src/lib/board.js`, `public/data/path-schedule/*.json` | `unit/logic.test.js`, `unit/audit.test.js` |
 | Freshness: "Updated 12 sec ago", "May not be real time" | `src/lib/staleness.js`, `public/app.js` | `unit/logic.test.js` |
 | Route colours, stop names | `public/data/routes.json`, `src/data/stop-names.json`, `scripts/build-data.mjs` | `unit/logic.test.js` |
-| Settings: solid bars (theme follows the system) | `public/index.html`, `public/app.js`, `public/styles.css` | `e2e/app.spec.js` |
+| Line bullets with readable text (4.5:1) on every line colour | `public/contrast.js`, `public/app.js` | `unit/audit.test.js` |
+| Help and FAQ page | `public/help.html` | `e2e/app.spec.js` |
 | Tooltips on icon buttons | `public/tip.js` | `e2e/app.spec.js` |
 | Security headers, caching | `src/worker.js` | `unit/headers.test.js` |
+
+Not built (on purpose, for now): a settings screen (the theme follows the system), a service worker or offline mode, and reordering stops (they show in the order they were added).
