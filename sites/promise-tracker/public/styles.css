@@ -81,7 +81,6 @@ thead th { vertical-align: bottom; }
 .nk-more__body dd { overflow-wrap: anywhere; }
 .sources { margin: 0; padding-left: var(--s5); display: grid; gap: var(--s1); }
 .filters { display: grid; gap: var(--s3); margin-bottom: var(--s5); }
-.filters .nk-search input { min-height: 52px; font-size: var(--fs-callout); }
 .filters .nk-field select { width: 100%; }
 /* nk 2.0.0 drops the outline on fields for a soft halo; keep the 3px accent ring for keyboard users. */
 .nk-search input:focus-visible, .nk-field input:focus-visible, .nk-field select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -127,14 +126,12 @@ thead th { vertical-align: bottom; }
 .hero__lead { margin-top: var(--s5); max-width: 34ch; }
 .hero__search { margin-top: var(--s6); max-width: 560px; display: grid; gap: var(--s2); }
 .hero__search, .people__form { grid-template-columns: minmax(0, 1fr); }
-.hero__search .nk-field-row input, .people__q input { width: 0; }
 .hero__label { font-size: var(--fs-sub); color: var(--ink-2); }
 .hero__zip { margin-top: var(--s5); display: flex; gap: var(--s3); align-items: flex-end; max-width: 560px; }
 .hero__zip .nk-field { flex: 1; min-width: 0; }
-.hero__zip .nk-field input { width: 100%; min-height: 56px; padding: 0 var(--s4); }
+.hero__zip .nk-field input { width: 100%; height: var(--control-h); min-height: var(--control-h); padding: 0 var(--s4); }
 /* The browser default placeholder grey is 4.3:1 on the field; match the search field instead. */
 .nk-field input::placeholder { color: var(--ink-3); }
-.hero__zip .nk-btn { height: 56px; }
 
 /* Score ring sizes and colours (no inline styles). */
 .ring--lg { --ring: 200px; }
@@ -146,7 +143,7 @@ thead th { vertical-align: bottom; }
 .sec-h .lead { margin-top: var(--s3); max-width: 46ch; }
 
 /* Featured scorecard */
-.fcard { display: grid; gap: var(--s6); background: var(--surface); border-radius: 24px; padding: var(--card-pad); }
+.fcard { display: grid; gap: var(--s6); background: var(--surface); border: var(--line) solid var(--ink); border-radius: var(--r-panel); box-shadow: var(--shadow); padding: var(--card-pad); }
 .fcard > * { min-width: 0; }
 .fcard__who { display: flex; flex-direction: column; align-items: flex-start; }
 .fcard__id { display: flex; gap: var(--s4); align-items: center; }
@@ -170,7 +167,6 @@ thead th { vertical-align: bottom; }
 .people.section { border-top: 0; }
 .people__ctl { display: grid; gap: var(--s4); }
 .people__form { display: grid; gap: var(--s3); min-width: 0; }
-.people__q { padding-left: var(--s4); }
 .people__scored { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; font-size: var(--fs-sub); color: var(--ink-2); justify-self: start; cursor: pointer; }
 .people__scored input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 .people__filters { min-width: 0; border-bottom: 1px solid var(--hairline); }
@@ -218,6 +214,14 @@ thead th { vertical-align: bottom; }
 .nk-row__you { max-width: 34em; }
 .how .nk-legend { margin-top: var(--s4); color: var(--ink-2); }
 
+/* The shared text page (.nk-textpage) holds help, credits, about and methodology; lists inside keep their own look. */
+.nk-textpage .nk-links, .nk-textpage .credit-list { padding: 0; }
+.nk-textpage .nk-links { display: block; }
+.nk-textpage .credit-list { gap: var(--s4); }
+.nk-textpage .example__steps { display: grid; gap: var(--s2); }
+.nk-textpage .nk-notfound__list { padding: 0; }
+.nk-textpage a:not(.nk-btn) { text-underline-offset: 3px; }
+
 /* Text pages: the wrap keeps the shared edge; only the text column is narrowed. */
 .prose > * + * { margin-top: var(--s4); }
 .prose > :not(.example):not(.nk-links) { max-width: var(--measure); }
@@ -262,7 +266,6 @@ thead th { vertical-align: bottom; }
   .pager__of { display: none; }
   .people__pager > .sub { display: block; }
   .people__sort { display: block; }
-  .fcard { border-radius: var(--r-panel); padding: var(--card-pad); }
   .bars li { grid-template-columns: 140px minmax(0, 1fr) 44px; gap: var(--s4); }
   .how__steps > li { grid-template-columns: 80px minmax(0, 1fr); }
   .ring--lg { --ring: 240px; }
@@ -304,3 +307,6 @@ thead th { vertical-align: bottom; }
 @media (min-width: 1180px) {
   .people__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* The score numeral sits on the type scale (the ring itself still scales with --ring). */
+.nk-ring__value b { font-size: var(--fs-score); }

@@ -4,12 +4,12 @@
 import { esc, formatDate, lastUpdated, maxDate } from './lib.js';
 import { STATUS_LABEL, STATUS_ORDER, promiseScore, stagedScore } from './score.js';
 import { STATUS_CLASS, statusBar } from './charts.js';
-import { SITE_NAME, SITE_ORIGIN, layout, officeLine } from './render.js';
+import { search as siteSearch } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { SITE_NAME, SITE_ORIGIN, layout, officeLine, searchRow } from './render.js';
 
 export const HOME_PAGE_SIZE = 12;
 const num = (n) => Number(n).toLocaleString('en-US');
 const fold = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 const ARROW = '<svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 
 /** Office groups for the people filter. */
@@ -178,10 +178,7 @@ function hero({ q, zip, zipOpts }) {
     <p class="lead hero__lead">See what New York politicians promised and what they did, with a source for every item. Search a name, or enter an NYC ZIP code to see who represents you.</p>
   </div>
   <div class="hero__find">
-    <form class="hero__search" role="search" method="get" action="/#people" data-name-search>
-      <label class="hero__label" for="name-q">Search by name</label>
-      <div class="nk-field-row">${SEARCH_ICON}<input type="search" name="q" id="name-q" value="${esc(q)}" placeholder="Zohran Mamdani" autocomplete="off" spellcheck="false"><button type="submit" class="nk-btn nk-btn--primary">Search</button></div>
-    </form>
+    ${siteSearch({ id: 'name-q', label: 'Search by name', placeholder: 'Zohran Mamdani', value: q, action: '/#people', button: 'Search' }).replace('class="nk-search"', 'class="nk-search hero__search"')}
     <form class="hero__zip" method="get" action="/#find" id="find">
       <div class="nk-field"><label for="zip">Or enter your NYC ZIP code</label><input id="zip" name="zip" class="num" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="11372" value="${esc(zip)}"></div>
       <button class="nk-btn nk-btn--secondary" type="submit">Look up</button>
@@ -254,7 +251,7 @@ function peopleBlock(people, state, isRoster) {
   <div class="sec-h"><h2 class="title1" id="people-h">People we track</h2><p class="lead">${intro}</p></div>
   <div class="people__ctl">
     <form class="people__form" method="get" action="/#people" role="search" data-people-form>
-      <div class="nk-field-row people__q"><label class="visually-hidden" for="people-q">Filter by name or office</label>${SEARCH_ICON}<input type="search" name="q" id="people-q" value="${esc(state.q)}" placeholder="Filter by name or office" autocomplete="off" spellcheck="false"><button type="submit" class="nk-btn nk-btn--secondary">Filter</button></div>
+      ${searchRow({ id: 'people-q', label: 'Filter by name or office', labelHidden: true, placeholder: 'Filter by name or office', value: state.q, button: 'Filter' })}
       ${state.office !== 'all' ? `<input type="hidden" name="office" value="${esc(state.office)}">` : ''}
       <label class="people__scored"><input type="checkbox" name="scored" value="1"${state.scored ? ' checked' : ''} data-autosubmit> Scored only</label>
     </form>
