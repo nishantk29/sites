@@ -10,11 +10,11 @@ const KIND_LABEL = { chat: '', claim: 'Claim', tool: 'Tools', sys: '', host: 'Ho
 
 export function askConfirm(text, yesLabel = 'Confirm') {
   return new Promise((resolve) => {
-    const dlg = document.createElement('dialog'); dlg.className = 'confirm-sheet';
+    const dlg = document.createElement('dialog'); dlg.className = 'f-sheet confirm-sheet';
     const msg = document.createElement('p'); msg.textContent = text;
-    const row = document.createElement('div'); row.className = 'btn-row';
-    const no = document.createElement('button'); no.type = 'button'; no.className = 'btn ghost'; no.dataset.a = 'confirmNo'; no.textContent = 'Cancel';
-    const yes = document.createElement('button'); yes.type = 'button'; yes.className = 'btn'; yes.dataset.a = 'confirmYes'; yes.textContent = yesLabel;
+    const row = document.createElement('div'); row.className = 'f-btn-row';
+    const no = document.createElement('button'); no.type = 'button'; no.className = 'f-btn f-btn--secondary'; no.dataset.a = 'confirmNo'; no.textContent = 'Cancel';
+    const yes = document.createElement('button'); yes.type = 'button'; yes.className = 'f-btn f-btn--primary'; yes.dataset.a = 'confirmYes'; yes.textContent = yesLabel;
     row.append(no, yes); dlg.append(msg, row); document.body.append(dlg);
     const done = (ok) => { dlg.close(); dlg.remove(); resolve(ok); };
     yes.onclick = () => done(true); no.onclick = () => done(false);
@@ -72,8 +72,8 @@ export function makeTable(ctx) {
     return `<section class="pane-sec chat" aria-label="Table chat"><h2 class="block-title">Table chat</h2>
       <p class="muted">Everyone at the table sees this chat. There is no private chat.${claims ? ' Tap Claim to add your message to the claims log.' : ' Claims are made out loud in this game.'}</p>
       <ol class="msgs" data-scroll="chat">${msgs.map((m) => entry(v, m, isHost(v))).join('') || '<li class="muted">No messages yet.</li>'}</ol>
-      ${can ? `<form class="chat-form" data-f="chat"><label class="sr-only" for="chat-in">Message</label><input id="chat-in" data-i="chat" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="${claims ? 'Say something, or post a claim' : 'Say something'}" value="${esc(S.ui.draft.chat || '')}">
-        <button type="button" class="btn" data-a="chat">Send</button>${claims ? '<button type="button" class="btn ghost" data-a="claim" title="Put it in the claims log">Claim</button>' : ''}</form>`
+      ${can ? `<form class="chat-form" data-f="chat"><label class="sr-only" for="chat-in">Message</label><input id="chat-in" class="f-input" data-i="chat" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="${claims ? 'Say something, or post a claim' : 'Say something'}" value="${esc(S.ui.draft.chat || '')}">
+        <button type="button" class="f-btn f-btn--secondary" data-a="chat">Send</button>${claims ? '<button type="button" class="f-btn f-btn--secondary" data-a="claim" title="Put it in the claims log">Claim</button>' : ''}</form>`
     : v.me?.muted ? '<p class="note is-warn">The host muted you in the chat.</p>' : ''}
     </section>`;
   }
@@ -92,32 +92,32 @@ export function makeTable(ctx) {
     const priv = S.ui.private;
     return `<section class="pane-sec" aria-label="Table tools"><h2 class="block-title">Table tools</h2>
       <p class="muted">The server draws every result, and everyone sees it in the log. Private rolls stay on this phone.</p>
-      ${v.phase !== 'lobby' ? '<div class="btn-row"><button type="button" class="btn ghost" data-a="roles">Roles in this game</button></div>' : ''}
+      ${v.phase !== 'lobby' ? '<div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="roles">Roles in this game</button></div>' : ''}
       <div class="tool-grid">
-        <button type="button" class="tool-btn" data-a="coin">${ui('coin')}<span>Flip a coin</span></button>
-        <div class="tool-btn as-box">${ui('dice')}<span>Roll</span>
-          <div class="dice-row"><button class="icon-btn" data-a="dCount" data-v="-1" aria-label="Fewer dice">${ui('minus')}</button><b>${d.count}</b><button class="icon-btn" data-a="dCount" data-v="1" aria-label="More dice">${ui('plus')}</button>
+        <button type="button" class="f-btn f-btn--secondary tool" data-a="coin">${ui('coin')}<span>Flip a coin</span></button>
+        <div class="f-box f-card f-box--flat tool">${ui('dice')}<span>Roll</span>
+          <div class="dice-row"><span class="f-stepper"><button type="button" class="f-stepper__btn" data-a="dCount" data-v="-1" aria-label="Fewer dice">${ui('minus')}</button><b class="f-stepper__value">${d.count}</b><button type="button" class="f-stepper__btn" data-a="dCount" data-v="1" aria-label="More dice">${ui('plus')}</button></span>
           <span class="seg mini">${[6, 20].map((s) => `<button type="button" data-a="dSides" data-v="${s}" aria-pressed="${d.sides === s}">d${s}</button>`).join('')}</span></div>
-          <button type="button" class="btn" data-a="dice">Roll ${d.count}d${d.sides}</button></div>
-        <button type="button" class="tool-btn" data-a="pickPlayer">${ui('pick')}<span>Random player</span></button>
-        <div class="tool-btn as-box">${ui('eye-off')}<span>Private (only you see it)</span><div class="btn-row"><button class="btn ghost" data-a="privCoin">Coin</button><button class="btn ghost" data-a="privDice">${d.count}d${d.sides}</button></div>${priv ? `<p class="priv-out" role="status">${esc(priv)}</p>` : ''}</div>
+          <button type="button" class="f-btn f-btn--secondary" data-a="dice">Roll ${d.count}d${d.sides}</button></div>
+        <button type="button" class="f-btn f-btn--secondary tool" data-a="pickPlayer">${ui('pick')}<span>Random player</span></button>
+        <div class="f-box f-card f-box--flat tool">${ui('eye-off')}<span>Private (only you see it)</span><div class="f-btn-row"><button class="f-btn f-btn--secondary" data-a="privCoin">Coin</button><button class="f-btn f-btn--secondary" data-a="privDice">${d.count}d${d.sides}</button></div>${priv ? `<p class="priv-out" role="status">${esc(priv)}</p>` : ''}</div>
       </div>
       ${host ? `<h3 class="sub">Timers</h3>
-        ${t ? `<div class="timer-big ${left(t) <= 0 ? 'is-out' : ''}"><span>${esc(t.label)}</span><b data-ends="${t.endsAt || ''}" data-left="${t.left ?? ''}">${mmss(left(t))}</b><button class="btn ghost" data-a="timerStop">Stop</button></div>` : ''}
-        <div class="btn-row wrap">${TIMER_PRESETS.map(([s, l]) => `<button class="btn ghost" data-a="timer" data-v="${s}">${l}</button>`).join('')}</div>
+        ${t ? `<div class="timer-big ${left(t) <= 0 ? 'is-out' : ''}"><span>${esc(t.label)}</span><b data-ends="${t.endsAt || ''}" data-left="${t.left ?? ''}">${mmss(left(t))}</b><button class="f-btn f-btn--secondary" data-a="timerStop">Stop</button></div>` : ''}
+        <div class="f-btn-row">${TIMER_PRESETS.map(([s, l]) => `<button class="f-btn f-btn--secondary" data-a="timer" data-v="${s}">${l}</button>`).join('')}</div>
         <h3 class="sub">Talk turns</h3><p class="muted">Each player gets a turn to speak, in seat order from the Speaker.</p>
-        ${k ? `<div class="timer-big"><span>${esc(nameOf(v, k.order[k.i]))} (${k.i + 1} of ${k.order.length})</span><b data-ends="${k.endsAt || ''}" data-left="${k.left ?? ''}">${mmss(left(k))}</b><button class="btn" data-a="talkNext">Next</button><button class="btn ghost" data-a="talkStop">Stop</button></div>`
-    : `<div class="btn-row wrap">${[30, 45, 60, 90].map((s) => `<button class="btn ghost" data-a="talk" data-v="${s}">${s} sec each</button>`).join('')}</div>`}
+        ${k ? `<div class="timer-big"><span>${esc(nameOf(v, k.order[k.i]))} (${k.i + 1} of ${k.order.length})</span><b data-ends="${k.endsAt || ''}" data-left="${k.left ?? ''}">${mmss(left(k))}</b><button class="f-btn f-btn--secondary" data-a="talkNext">Next</button><button class="f-btn f-btn--secondary" data-a="talkStop">Stop</button></div>`
+    : `<div class="f-btn-row">${[30, 45, 60, 90].map((s) => `<button class="f-btn f-btn--secondary" data-a="talk" data-v="${s}">${s} sec each</button>`).join('')}</div>`}
         <h3 class="sub">Tally and tiebreak</h3>
-        ${p ? `<div class="poll"><b>${esc(p.q)}</b><ul>${p.options.map((o, i) => `<li><span>${esc(o)}</span><button class="icon-btn" data-a="pollAdd" data-v="${i}" data-d="-1" aria-label="One fewer for ${esc(o)}">${ui('minus')}</button><b>${p.counts[i]}</b><button class="icon-btn" data-a="pollAdd" data-v="${i}" data-d="1" aria-label="One more for ${esc(o)}">${ui('plus')}</button></li>`).join('')}</ul>
-          <div class="btn-row"><button class="btn" data-a="pollClose">Close and log</button><button class="btn ghost" data-a="pollClose" data-tb="1">Close, break ties at random</button></div></div>`
-    : `<div class="btn-row wrap"><button class="btn ghost" data-a="poll">Yes or no</button><button class="btn ghost" data-a="poll" data-players="1">Name a player</button></div>`}
+        ${p ? `<div class="poll"><b>${esc(p.q)}</b><ul>${p.options.map((o, i) => `<li><span>${esc(o)}</span><span class="f-stepper"><button type="button" class="f-stepper__btn" data-a="pollAdd" data-v="${i}" data-d="-1" aria-label="One fewer for ${esc(o)}">${ui('minus')}</button><b class="f-stepper__value">${p.counts[i]}</b><button type="button" class="f-stepper__btn" data-a="pollAdd" data-v="${i}" data-d="1" aria-label="One more for ${esc(o)}">${ui('plus')}</button></span></li>`).join('')}</ul>
+          <div class="f-btn-row"><button class="f-btn f-btn--secondary" data-a="pollClose">Close and log</button><button class="f-btn f-btn--secondary" data-a="pollClose" data-tb="1">Close, break ties at random</button></div></div>`
+    : `<div class="f-btn-row"><button class="f-btn f-btn--secondary" data-a="poll">Yes or no</button><button class="f-btn f-btn--secondary" data-a="poll" data-players="1">Name a player</button></div>`}
         <h3 class="sub">Score and round counters</h3>
-        <ul class="counters">${v.counters.map((c) => `<li><span>${esc(c.label)}</span><button class="icon-btn" data-a="counter" data-op="dec" data-id="${c.id}" aria-label="Down">${ui('minus')}</button><b>${c.value}</b><button class="icon-btn" data-a="counter" data-op="inc" data-id="${c.id}" aria-label="Up">${ui('plus')}</button><button class="icon-btn" data-a="counter" data-op="del" data-id="${c.id}" aria-label="Remove">${ui('x')}</button></li>`).join('')}</ul>
-        <div class="btn-row"><button class="btn ghost" data-a="counterAdd" data-v="Round">${ui('plus')} Round</button><button class="btn ghost" data-a="counterAdd" data-v="Score">${ui('plus')} Score</button></div>`
-    : `${p ? `<div class="poll"><b>${esc(p.q)}</b><div class="btn-row wrap">${p.options.map((o, i) => `<button class="btn ${p.mine === i ? '' : 'ghost'}" data-a="pollVote" data-v="${i}">${esc(o)}: ${p.counts[i]}</button>`).join('')}</div></div>` : ''}
+        <ul class="counters">${v.counters.map((c) => `<li><span>${esc(c.label)}</span><span class="f-stepper"><button type="button" class="f-stepper__btn" data-a="counter" data-op="dec" data-id="${c.id}" aria-label="Down">${ui('minus')}</button><b class="f-stepper__value">${c.value}</b><button type="button" class="f-stepper__btn" data-a="counter" data-op="inc" data-id="${c.id}" aria-label="Up">${ui('plus')}</button></span><button type="button" class="f-btn f-btn--secondary" data-a="counter" data-op="del" data-id="${c.id}" aria-label="Remove">${ui('x')}</button></li>`).join('')}</ul>
+        <div class="f-btn-row"><button class="f-btn f-btn--secondary" data-a="counterAdd" data-v="Round">${ui('plus')} Round</button><button class="f-btn f-btn--secondary" data-a="counterAdd" data-v="Score">${ui('plus')} Score</button></div>`
+    : `${p ? `<div class="poll"><b>${esc(p.q)}</b><div class="f-btn-row">${p.options.map((o, i) => `<button class="f-btn f-btn--secondary" aria-pressed="${p.mine === i}" data-a="pollVote" data-v="${i}">${esc(o)}: ${p.counts[i]}</button>`).join('')}</div></div>` : ''}
       ${t ? `<div class="timer-big"><span>${esc(t.label)}</span><b data-ends="${t.endsAt || ''}" data-left="${t.left ?? ''}">${mmss(left(t))}</b></div>` : ''}
-      ${k ? `<div class="timer-big"><span>${esc(nameOf(v, k.order[k.i]))} is talking</span><b data-ends="${k.endsAt || ''}" data-left="${k.left ?? ''}">${mmss(left(k))}</b>${v.me && k.order[k.i] === v.me.id ? '<button class="btn" data-a="talkNext">I’m done</button>' : ''}</div>` : ''}
+      ${k ? `<div class="timer-big"><span>${esc(nameOf(v, k.order[k.i]))} is talking</span><b data-ends="${k.endsAt || ''}" data-left="${k.left ?? ''}">${mmss(left(k))}</b>${v.me && k.order[k.i] === v.me.id ? '<button class="f-btn f-btn--secondary" data-a="talkNext">I’m done</button>' : ''}</div>` : ''}
       ${v.counters.length ? `<ul class="counters">${v.counters.map((c) => `<li><span>${esc(c.label)}</span><b>${c.value}</b></li>`).join('')}</ul>` : ''}
       <p class="muted">The host runs the shared timers, talk turns, tallies and counters.</p>`}
     </section>`;
@@ -128,8 +128,8 @@ export function makeTable(ctx) {
   // Redo shows only when there is something to redo. Same button style as the rest of the row.
   function undoButtons(v) {
     const h = v.hist || {};
-    const undo = `<button class="btn ghost ${h.canUndo ? '' : 'disabled'}" data-a="undo" aria-label="${esc(h.canUndo ? `Undo: ${h.undoLabel}` : 'Undo')}" title="${esc(h.canUndo ? `Undo: ${h.undoLabel}` : h.undoWhy || 'Nothing to undo.')}">${ui('reset')} Undo</button>`;
-    const redo = h.canRedo ? `<button class="btn ghost" data-a="redo" aria-label="${esc(`Redo: ${h.redoLabel}`)}" title="${esc(`Redo: ${h.redoLabel}`)}">Redo</button>` : '';
+    const undo = `<button class="f-btn f-btn--secondary ${h.canUndo ? '' : 'disabled'}" data-a="undo" aria-label="${esc(h.canUndo ? `Undo: ${h.undoLabel}` : 'Undo')}" title="${esc(h.canUndo ? `Undo: ${h.undoLabel}` : h.undoWhy || 'Nothing to undo.')}">${ui('reset')} Undo</button>`;
+    const redo = h.canRedo ? `<button class="f-btn f-btn--secondary" data-a="redo" aria-label="${esc(`Redo: ${h.redoLabel}`)}" title="${esc(`Redo: ${h.redoLabel}`)}">Redo</button>` : '';
     return undo + redo;
   }
 
@@ -138,22 +138,22 @@ export function makeTable(ctx) {
     const playing = v.phase !== 'lobby';
     const others = v.players.filter((p) => p.id !== v.me.id);
     const players = others.map((p) => `<li><span class="who">${esc(p.name)}${p.phoneless ? ' <small class="muted">no phone</small>' : ''}${p.open ? ' <small class="muted">seat open</small>' : ''}${p.watch ? ' <small class="muted">watching</small>' : ''}${p.muted ? ' <small class="muted">muted</small>' : ''}</span>
-      <span class="btn-row">${p.phoneless ? '' : `<button class="btn ghost sm" data-a="nudge" data-id="${p.id}">Nudge</button>`}<button class="btn ghost sm" data-a="mute" data-id="${p.id}">${p.muted ? 'Unmute' : 'Mute'}</button>
-      ${p.phoneless || p.open ? '' : `<button class="btn ghost sm" data-a="handoff" data-id="${p.id}">Make host</button>`}
-      ${p.watch || !playing ? `<button class="btn ghost sm" data-a="kick" data-id="${p.id}">Remove</button>` : p.open ? '' : `<button class="btn ghost sm" data-a="kick" data-id="${p.id}">Replace</button>`}</span></li>`).join('');
+      <span class="f-btn-row">${p.phoneless ? '' : `<button class="f-btn f-btn--secondary" data-a="nudge" data-id="${p.id}">Nudge</button>`}<button class="f-btn f-btn--secondary" data-a="mute" data-id="${p.id}">${p.muted ? 'Unmute' : 'Mute'}</button>
+      ${p.phoneless || p.open ? '' : `<button class="f-btn f-btn--secondary" data-a="handoff" data-id="${p.id}">Make host</button>`}
+      ${p.watch || !playing ? `<button class="f-btn f-btn--secondary" data-a="kick" data-id="${p.id}">Remove</button>` : p.open ? '' : `<button class="f-btn f-btn--secondary" data-a="kick" data-id="${p.id}">Replace</button>`}</span></li>`).join('');
     return `<section class="pane-sec dash" aria-label="Host dashboard"><h2 class="block-title">Host dashboard</h2>
-      ${playing ? `<div class="btn-row wrap">${v.paused ? `<button class="btn" data-a="resume">${ui('play')} Resume</button>` : `<button class="btn ghost" data-a="pause">${ui('pause')} Pause</button>`}
+      ${playing ? `<div class="f-btn-row">${v.paused ? `<button class="f-btn f-btn--secondary" data-a="resume">${ui('play')} Resume</button>` : `<button class="f-btn f-btn--secondary" data-a="pause">${ui('pause')} Pause</button>`}
         ${undoButtons(v)}
-        <button class="btn ghost" data-a="restartAsk">Restart game</button>
-        <button class="btn ghost" data-a="abandon">End game</button></div>` : ''}
+        <button class="f-btn f-btn--secondary" data-a="restartAsk">Restart game</button>
+        <button class="f-btn f-btn--secondary" data-a="abandon">End game</button></div>` : ''}
       ${gameControls || ''}
       ${script ? `<h3 class="sub">Host script</h3><div class="script">${script}</div>` : ''}
       <h3 class="sub">Players</h3><ul class="dash-list">${players || '<li class="muted">No one else has joined yet.</li>'}</ul>
       <p class="muted"><b>Replace</b> opens a seat mid-game. The next person who joins takes it over, with the same secret card. <b>Make host</b> hands the host role to that player.</p>
       <h3 class="sub">Table screen</h3><p class="muted">Open this on a TV or laptop everyone can see. It never shows anything secret.</p>
-      <p><a class="btn ghost" href="#/screen/${esc(v.code)}" target="_blank" rel="noopener">${ui('expand')} Open the table screen</a></p>
+      <p><a class="f-btn f-btn--secondary" href="#/screen/${esc(v.code)}" target="_blank" rel="noopener">${ui('expand')} Open the table screen</a></p>
       <h3 class="sub">Close the room</h3><p class="muted">Ends the game for everyone and deletes the room. The code stops working.</p>
-      <p><button type="button" class="btn danger" data-a="closeRoom">Close room</button></p>
+      <p><button type="button" class="f-btn f-btn--danger" data-a="closeRoom">Close room</button></p>
       <p class="muted"><a href="#/faq">Questions and answers</a></p>
     </section>`;
   }
@@ -238,16 +238,16 @@ export function makeTable(ctx) {
 }
 
 // ------------------------------------------------------------ FAQ (collapsible, with a quick search)
-// Two panes like every page: the title and the search lead, the answers sit beside them. `head` is the page's header block,
-// `foot` its footer (both from app.js).
+// The standard two panes: the title and the search lead, the answers sit beside them in the kit's FAQ template.
+// `head` is the standard top bar, `foot` the footer (both from app.js).
 export function faqPage(groups, esc, ui, title = 'Questions and answers', head = '', foot = '') {
-  return `<main class="wrap game faq duo">${head}
-    <div class="pane lead"><section class="hero"><h1 class="wordmark" tabindex="-1">${esc(title)}</h1>
-    <label class="field"><span>Search</span><input type="search" data-faq="search" placeholder="Try “tie”, “veto”, “roles”, “timer”" autocomplete="off"></label>
+  return `${head}<main id="main" class="f-wrap faq">
+    <div class="f-pane f-pane--lead"><section class="f-hero"><h1 class="f-h1" tabindex="-1">${esc(title)}</h1>
+    <label class="f-field"><span class="f-label">Search</span><input class="f-input" type="search" data-faq="search" placeholder="Try “tie”, “veto”, “roles”, “timer”" autocomplete="off"></label>
     <p data-faq="none" hidden>Nothing matches. Try a different word.</p></section>
-    <p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/rules">How to play</a></p></div>
-    <div class="pane side">${groups.map(([g, qs]) => `<section class="stage faq-group"><h2 class="block-title">${esc(g)}</h2>${qs.map(([q, a]) => `<details class="faq-q"><summary>${esc(q)}</summary><div class="faq-a">${a}</div></details>`).join('')}</section>`).join('')}
-    ${foot}</div></main>`;
+    <div class="f-btn-row"><a class="f-btn f-btn--secondary" href="#/">${ui('back')} Gilded Chamber home</a><a class="f-btn f-btn--secondary" href="#/rules">How to play</a></div></div>
+    <div class="f-pane f-pane--side">${groups.map(([g, qs]) => `<section class="faq-group"><h2 class="f-h3">${esc(g)}</h2><div class="f-faq">${qs.map(([q, a]) => `<details class="faq-q"><summary>${esc(q)}</summary><div class="faq-a">${a}</div></details>`).join('')}</div></section>`).join('')}
+    </div></main>${foot}`;
 }
 export function wireFaqSearch(root) {
   root.addEventListener('input', (e) => {

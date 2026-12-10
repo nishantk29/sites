@@ -101,9 +101,9 @@ export function dayModel(view, uiDay = {}, revealCard = true, now = Date.now()) 
 export const TALK_TODO = 'Let everyone say what they think. Tap Next when it is time to vote.';
 export const talkUpText = 'Time is up. Take more time, or tap Next.';
 export function talkBody(t) {
-  if (!t.timed) return `<div class="btn-row"><button type="button" class="btn ghost" data-a="talkSkip">Skip the talk</button></div>`;
+  if (!t.timed) return `<div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="talkSkip">Skip the talk</button></div>`;
   return `<p class="st-clock" data-talk aria-label="Time left">${mmss(t.left)}</p><p class="st-dead" data-talk-up ${t.left > 0 ? 'hidden' : ''}>${talkUpText}</p>
-    <div class="btn-row st-adjust" role="group" aria-label="Talk length, ${t.minutes} ${t.minutes === 1 ? 'minute' : 'minutes'}"><button type="button" class="btn ghost" data-a="talkAdj" data-v="-1" ${t.minutes <= TALK_MIN ? 'aria-disabled="true"' : ''}>−1 min</button><button type="button" class="btn ghost" data-a="talkAdj" data-v="1" ${t.minutes >= TALK_MAX ? 'aria-disabled="true"' : ''}>+1 min</button></div><div class="btn-row st-skip"><button type="button" class="btn ghost" data-a="talkSkip">Skip the talk</button></div>`;
+    <div class="f-btn-row st-adjust" role="group" aria-label="Talk length, ${t.minutes} ${t.minutes === 1 ? 'minute' : 'minutes'}"><button type="button" class="f-btn f-btn--secondary" data-a="talkAdj" data-v="-1" ${t.minutes <= TALK_MIN ? 'aria-disabled="true"' : ''}>−1 min</button><button type="button" class="f-btn f-btn--secondary" data-a="talkAdj" data-v="1" ${t.minutes >= TALK_MAX ? 'aria-disabled="true"' : ''}>+1 min</button></div><div class="f-btn-row st-skip"><button type="button" class="f-btn f-btn--secondary" data-a="talkSkip">Skip the talk</button></div>`;
 }
 
 // ---- markup ----
@@ -138,10 +138,10 @@ export function stepBody(v, s, n, alive = v.players.filter((p) => p.alive)) {
       <p class="meta">${picks.length ? `${picks.length} of ${s.count} picked` : `Pick ${plural(s.count, 'player')}`}</p>`;
   }
   if (s.kind !== 'action') return '';
-  if (s.type === 'execCheck') return `<div class="btn-row"><button type="button" class="btn" data-a="alert" data-key="${s.key}" data-v="1">Reveal</button><button type="button" class="btn ghost" data-a="skip" data-key="${s.key}">Skip</button></div>`;
+  if (s.type === 'execCheck') return `<div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="alert" data-key="${s.key}" data-v="1">Reveal</button><button type="button" class="f-btn f-btn--secondary" data-a="skip" data-key="${s.key}">Skip</button></div>`;
   if (s.targets === 0) {
     const [yes, no] = s.type === 'alert' ? ['Go on alert', 'Not tonight'] : ['Yes', 'No'];
-    return `<div class="btn-row"><button type="button" class="btn ${set && !set.on ? 'ghost' : ''}" aria-pressed="${!!set?.on}" data-a="alert" data-key="${s.key}" data-v="1">${yes}</button><button type="button" class="btn ghost" aria-pressed="${!!set && !set.on}" data-a="alert" data-key="${s.key}" data-v="0">${no}</button></div>`;
+    return `<div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" aria-pressed="${!!set?.on}" data-a="alert" data-key="${s.key}" data-v="1">${yes}</button><button type="button" class="f-btn f-btn--secondary" aria-pressed="${!!set && !set.on}" data-a="alert" data-key="${s.key}" data-v="0">${no}</button></div>`;
   }
   const list = s.dead ? v.players.filter((p) => !p.alive) : alive;
   const picks = set ? set.targets : n.picks?.[s.key] || [];

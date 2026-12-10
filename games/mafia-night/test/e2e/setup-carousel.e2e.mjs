@@ -22,7 +22,7 @@ try {
   const host = await phone(browser, srv.base, 'host'); all.push(host);
   await host.goto('/#/');
   await shot(host, 'home-390');
-  L.check('home: three paths and one primary', (await host.page.locator('.path').count()) === 3 && (await host.page.locator('.home-cta .btn.big').count()) === 1);
+  L.check('home: three paths and one primary', (await host.page.locator('.path').count()) === 3 && (await host.page.locator('.home-cta .f-btn').count()) === 1);
   await size(host, 375, 667); await shot(host, 'home-375'); L.check('home 375x667: no sideways scroll', !(await host.overflow()));
   await size(host, 1280, 800); await shot(host, 'home-1280'); L.check('home 1280x800: no sideways scroll', !(await host.overflow()));
   await size(host, 390, 844);
@@ -66,7 +66,7 @@ try {
   await host.page.locator('.pc-list').first().waitFor();
   const names = await host.page.locator('.pc-name').allInnerTexts();
   L.check('presets page lists the seven names as drawn', ['Speakeasy', 'Last Orders', 'Smoke and Mirrors', 'Tommy Gun Night', 'The Family Business', 'Hard Boiled', 'Blind Tiger'].every((n) => names.includes(n)), names.join(','));
-  L.check('out-of-range presets are dimmed, not hidden', (await host.page.locator('.pcard-btn.is-dim').count()) >= 3);
+  L.check('out-of-range presets are dimmed, not hidden', (await host.page.locator('.preset-row.is-dim').count()) >= 3);
   await shot(host, 'presets-390'); await full(host, 'presets-390-full');
   await size(host, 1280, 800); await shot(host, 'presets-1280'); await size(host, 390, 844);
   await host.page.locator('[data-a="setupPreview"][data-v="hard-boiled"]').click();

@@ -25,21 +25,23 @@ test('per-card delays: the quest cards and victory chips finish by 400ms', () =>
   assert.ok(+pop[1] + +step[2] <= mb.CAP);
   const ico = /calc\(var\(--i\) \* var\(--step\) \+ (\d+)ms\)/.exec(fx);
   assert.ok(+ico[1] + +step[2] <= mb.CAP);
-  const vc = /animation:vc-chip (\d+)ms var\(--ease-out\) calc\(\((\d+)ms \+ var\(--i\) \* (\d+)ms\)\)/.exec(fx);
+  const vc = /animation:vc-chip (\d+)ms var\(--f-ease\) calc\(\((\d+)ms \+ var\(--i\) \* (\d+)ms\)\)/.exec(fx);
   assert.ok(vc && +vc[1] + +vc[2] + 8 * +vc[3] <= mb.CAP, 'eight role chips end by 400ms');
 });
 
-test('the error page fits the budget too', () => {
-  const css = [...errorPage({ status: 404 }).matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
-  const srcs = [...mb.cssSources(pub), { file: 'error-page', css }];
-  const rows = mb.timings(srcs).rows.filter((r) => r.where.startsWith('error-page'));
-  assert.ok(rows.length >= 3);
-  assert.deepEqual(rows.filter((r) => r.ms > mb.CAP || r.end > mb.CAP).map((r) => r.where), []);
+test('the error page fits the budget too (it has no CSS of its own; the scanned stylesheets cover it)', () => {
+  const h = errorPage({ status: 404 });
+  assert.doesNotMatch(h, /<style|style="/);
+  const links = [...h.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, ['family.css', 'styles.css']);
+  const scanned = new Set(mb.cssSources(pub).map((s) => s.file));
+  for (const l of links) assert.ok(scanned.has(l), l + ' is in the budget scan');
 });
 
 test('press feedback is 100-150ms, not scaled, scale .97', () => {
   assert.deepEqual(mb.pressProblems(mb.cssSources(pub)), []);
-  assert.match(read('styles.css'), /--t-press:var\(--f-release\)/);
+  assert.match(read('family.css'), /--f-press:1[0-4]\dms;/);
+  assert.doesNotMatch(read('styles.css'), /--t-press|--f-press:/, 'the game does not redefine the press timing');
 });
 
 test('JS motion stays within 400ms (dur() calls, Web Animations, carousel slide)', () => {

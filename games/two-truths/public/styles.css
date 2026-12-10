@@ -49,9 +49,13 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .f-btn[disabled]{border-width:3px;border-color:var(--f-ink);opacity:.5}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 
-.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4);min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
-/* the room's make, join and lobby screens use a laptop's width: the lobby goes to two columns there */
-.wrap.room-wide{width:min(100%,64rem)}
+/* Layout comes from the kit: .f-wrap holds a lead pane (the title, the prompt or the hero) and a side pane (the form,
+   list and buttons). They stack on a phone and sit side by side from 60rem and on a phone held sideways, as on Last
+   Letter. The play bar (round and End game, or the room menu) spans both panes. */
+.f-wrap{min-height:calc(100svh - var(--f-header-h))}
+.f-wrap--play .f-pane--lead{flex:0 0 auto}
+.f-wrap--play .f-pane--side{flex:1 1 auto}
+.play-bar{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);padding-bottom:var(--f-s3);border-bottom:3px solid var(--f-ink)}
 .wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:anywhere}
 .wordmark{font-size:clamp(3rem,1.6rem + 6vw,4.5rem);line-height:.92;letter-spacing:-.045em}
 .screen-title{font-size:var(--f-fs-xl);line-height:1;letter-spacing:-.03em}
@@ -65,13 +69,22 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .goal{font-weight:700}
 
 /* the one hero surface on the home screen: the game's accent, ink outline, hard shadow */
-.hero{display:grid;gap:var(--f-s4);padding:var(--f-s5);background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
+.hero{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
 .hero .mark-art{width:3rem;height:3rem;fill:currentColor}
 .hero .lede{font-weight:500}
 
-/* actions sit at the bottom of the screen, in thumb reach */
+/* On a phone the actions sit at the bottom of the screen, in thumb reach. Where the panes sit side by side they are
+   simply the end of the side pane, so they never cover the choices above them. */
 .bottom{position:sticky;bottom:0;display:grid;gap:var(--f-s2);margin:0 calc(var(--f-s4) * -1);padding:var(--f-s3) var(--f-s4) max(var(--f-s4),env(safe-area-inset-bottom));background:var(--f-bg);border-top:3px solid var(--f-ink)}
 .bottom .f-btn{width:100%}
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .bottom{position:static;margin:0;padding:0;border-top:0;background:none}
+  .f-pane--lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
+}
+@media (orientation:landscape) and (max-height:36rem){
+  .wordmark{font-size:clamp(2.25rem,1.5rem + 3vw,3.25rem)}
+  .prompt-card{min-height:8rem}
+}
 
 /* setup */
 .name-row{display:grid;gap:var(--f-s1)}
@@ -96,7 +109,6 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 
 /* play */
-.f-header.play-head{justify-content:space-between;padding:0 var(--f-s4);border-bottom:3px solid var(--f-ink)}
 .round-count{margin:0;font-size:var(--f-fs-sm);color:var(--f-ink);font-weight:700}
 .timer{display:grid;gap:var(--f-s3)}
 .clock{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-3xl);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -122,11 +134,6 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .list .name{flex:1;min-width:0;overflow-wrap:anywhere}
 .list .gain{font-weight:900;font-variant-numeric:tabular-nums}
 .list .note{white-space:nowrap}
-
-/* 404 */
-.err{min-height:100svh;display:grid;align-content:center;gap:var(--f-s4);width:min(100%,32rem);margin:0 auto;padding:var(--f-s5) var(--f-s4)}
-.err .actions{display:grid;gap:var(--f-s3)}
-.err .f-btn{width:100%}
 
 @media (prefers-reduced-motion:reduce){
   .prompt-card.deal{animation:none}

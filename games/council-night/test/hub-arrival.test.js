@@ -23,7 +23,7 @@ test('nothing moves on arrival: no logo overlay, no FLIP, no transform or transi
   for (const r of hubRules) assert.doesNotMatch(r.body, /transform|transition|infinite/, r.sel);
   const off = hubRules.find((r) => /animation:none/.test(r.body));
   // the sun, logo and home header are gone (paper look, 2026-12-09)
-  for (const s of ['.home-hero', '.home-paths > *']) assert.ok(off.sel.includes(`html.handoff.boot ${s}`), s);
+  for (const s of ['.home-hero']) assert.ok(off.sel.includes(`html.handoff.boot ${s}`), s);
 });
 test('reduced motion never gets html.handoff, so nothing animates', () => {
   assert.match(html, /if\(r&&!matchMedia\('\(prefers-reduced-motion:reduce\)'\)\.matches\)d\.classList\.add\('handoff'\)/);

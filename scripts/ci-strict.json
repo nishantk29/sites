@@ -1,4 +1,9 @@
 {
   "apps": [
+    "games/bluff-dice",
+    "games/code-breaker",
+    "games/imposter-night",
+    "games/table-questions",
+    "games/two-truths"
   ]
 }

@@ -155,18 +155,24 @@ export function render(root, params) {
   const roles = String(params.roles || '').split(',').map((id) => (fromOld ? mergedRoleId(id) : id)).filter((id) => ROLE_BY_ID[id] && !ROLE_BY_ID[id].legacy).slice(0, 30);
   const opt = (v, label, cur) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${label}</option>`;
   const body = view === 'simple' ? simplePage() : view === 'sheet' ? sheetPages(n, roles.length >= MIN_PLAYERS ? roles : null) : (all ? COUNTS : [n]).map(guidePage).join('');
-  root.innerHTML = `<header class="bar noprint">
-      <a class="back" href="/#/faq">Back to Rules and FAQ</a>
-      <h1>Printable card guide</h1>
+  root.innerHTML = `<header class="f-header f-header--std noprint">
+      <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+      <span class="f-header-title">Mafia Night</span>
+      <a class="f-header-help" href="/#/faq">Help</a>
+    </header>
+    <main id="main" class="f-page f-page--narrow print-main">
+    <section class="bar noprint">
+      <h1 class="f-h2">Printable card guide</h1>
       <p>Play Mafia with a normal deck of cards. Start with the Simple card key, one page for four roles. For Complex mode, print the key and script for one player count, or the role cards to cut out.</p>
       <div class="controls">
-        <label>Print <select id="view">${VIEWS.map(([v, l]) => opt(v, l, view)).join('')}</select></label>
-        <label ${view === 'simple' ? 'hidden' : ''}>Players <select id="n">${COUNTS.map((c) => opt(c, c, all ? '' : n)).join('')}${view === 'guide' ? opt('all', 'All counts', all ? 'all' : '') : ''}</select></label>
-        <button type="button" id="go">Print</button>
+        <label class="f-field"><span class="f-label">Print</span><select class="f-select" id="view">${VIEWS.map(([v, l]) => opt(v, l, view)).join('')}</select></label>
+        <label class="f-field" ${view === 'simple' ? 'hidden' : ''}><span class="f-label">Players</span><select class="f-select" id="n">${COUNTS.map((c) => opt(c, c, all ? '' : n)).join('')}${view === 'guide' ? opt('all', 'All counts', all ? 'all' : '') : ''}</select></label>
+        <button type="button" class="f-btn f-btn--primary" id="go">Print</button>
       </div>
       <p class="fine">Card sheets are 63 × 88 mm, the size of a playing card. Print at 100% scale, cut along the edges, and tape each one to the back of its card or slip it into a sleeve in front.</p>
-    </header>
-    ${body}`;
+    </section>
+    ${body}
+    </main>`;
   const nav = () => {
     const vw = root.querySelector('#view').value;
     const nv = root.querySelector('#n').value;

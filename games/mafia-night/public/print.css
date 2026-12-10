@@ -1,26 +1,19 @@
-/* Printable card guide. Self-contained: light paper, the app's own fonts and team colours for the card art. */
-@font-face{font-family:"Mafia Deco";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/mafia-deco-400-core.woff2) format("woff2");unicode-range:U+20-7E,U+A0,U+B7,U+D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+2212}@font-face{font-family:"Mafia Deco";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/mafia-deco-400-ext.woff2) format("woff2");unicode-range:U+1,U+A1-B6,U+B8-D6,U+D8-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+201A,U+201E,U+2039-203A,U+2044,U+20AC,U+2122}
-@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/alegreya-sans-400-print.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/alegreya-sans-700-print.woff2) format("woff2")}
+/* Printable card guide. The page shell, type and buttons are the kit's (family.css, docs/design-standard.md): light paper,
+   Geist, sentence case. Only the role card art below is Mafia's own. */
+:root{--f-accent:#E0AE52;--f-on-accent:#1B1410;--f-bg:#F4E9D3;--f-ink:#1B1410;--f-display-font:var(--f-ui-font)}
 
 *{box-sizing:border-box}
 html{color-scheme:light}
-body{margin:0;background:#F4E9D3;color:#1B1410;font:16px/1.45 "Alegreya Sans",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-h1,h2,h3{font-family:"Mafia Deco","Alegreya Sans",sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:0}
-a{color:#7A1F26}
-.bar{max-width:860px;margin:0 auto;padding:20px 16px 8px}
-.bar h1{font-size:2.2rem;margin:.2em 0}
-.back{display:inline-block;min-height:44px;line-height:44px}
-.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}
-.controls label{display:grid;gap:4px;font-weight:700}
-.controls select,.controls button{min-height:44px;font:inherit;padding:0 12px;border:1px solid #866D52;border-radius:6px;background:#fff;color:#1B1410}
-.controls button{background:#1B1410;color:#F4E9D3;font-weight:700;cursor:pointer}
-.fine{font-size:.9rem;color:#4A3A2C}
-[hidden]{display:none!important}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit}
+.bar{display:grid;gap:var(--f-s3)}
+.controls{display:flex;flex-wrap:wrap;gap:var(--f-s3);align-items:end}
+.controls .f-field{min-width:10rem}
+.fine{font-size:var(--f-fs-sm);color:var(--f-muted);margin:0}
 
-.page{max-width:860px;margin:16px auto;padding:20px 16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.page{margin:0;padding:var(--f-s5) var(--f-s4);background:#fff;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow)}
 .guide h2{font-size:2rem}
-.guide h2 small{font:400 1rem "Alegreya Sans",sans-serif;text-transform:none;letter-spacing:0;color:#4A3A2C;margin-left:8px}
+.guide h2 small{font-size:1rem;font-weight:400;color:#4A3A2C;margin-left:8px}
 .guide h3{font-size:1.15rem;margin:18px 0 6px;border-bottom:2px solid #1B1410}
 .key{width:100%;border-collapse:collapse;font-size:.95rem}
 .key th,.key td{text-align:left;padding:4px 8px;border-bottom:1px solid #C9B99C;vertical-align:top}
@@ -29,18 +22,18 @@ a{color:#7A1F26}
 .key .t-mafia td:nth-child(3){color:#7A1F26;font-weight:700}
 .script,.setup{padding-left:1.4em;margin:6px 0}
 .script .note{color:#4A3A2C;font-style:italic}
-.script .tag{font-weight:700;font-style:normal;text-transform:uppercase;font-size:.75rem;border:1px solid currentColor;border-radius:3px;padding:0 4px}
+.script .tag{font-weight:700;font-style:normal;font-size:.8rem;border:1px solid currentColor;border-radius:3px;padding:0 4px}
 .script .cards{font-weight:700;white-space:nowrap}
 .script li,.setup li{margin:3px 0;break-inside:avoid}
 .key tr{break-inside:avoid}
 .key .cards{font-weight:700;word-spacing:.2em;font-size:1.05rem}
-.eyebrow{margin:0 0 2px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#7A1F26}
+.eyebrow{margin:0 0 2px;font-size:.875rem;font-weight:700;color:#7A1F26}
 
 /* Simple key: suggested counts, two tables side by side when there is room */
 .suggest-wrap{display:grid;gap:12px}
 .suggest{width:100%;border-collapse:collapse;font-size:.95rem}
 .suggest th,.suggest td{padding:3px 8px;border-bottom:1px solid #C9B99C;text-align:right}
-.suggest thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.suggest thead th{font-size:.875rem}
 .suggest th[scope=row]{text-align:left;font-weight:700}
 .suggest .over th,.suggest .over td{color:#B3262E}
 .suggest tr{break-inside:avoid}
@@ -58,10 +51,10 @@ a{color:#7A1F26}
 .sheet{display:grid;grid-template-columns:repeat(3,63mm);grid-auto-rows:88mm;width:189mm;max-width:none;padding:0;gap:0;justify-content:center}
 .pcard{position:relative;width:63mm;height:88mm;border:.2mm solid #1B1410;padding:3mm;display:flex;flex-direction:column;background:#F4E9D3;overflow:hidden;break-inside:avoid}
 .pcard .cardart{flex:1 1 0;min-height:0;aspect-ratio:auto;border-radius:1.5mm}
-.pcard-name{font:800 14pt "Mafia Deco",sans-serif;text-transform:uppercase;text-align:center;margin-top:1.5mm;line-height:1.1}
-.pcard-team{font-size:7pt;text-align:center;text-transform:uppercase;letter-spacing:.1em;color:#4A3A2C}
+.pcard-name{font-size:14pt;font-weight:800;text-align:center;margin-top:1.5mm;line-height:1.1}
+.pcard-team{font-size:7.5pt;font-weight:700;text-align:center;color:#4A3A2C}
 .pcard p{margin:1mm 0 0;font-size:7.5pt;line-height:1.25;text-align:center}
-.corner{position:absolute;z-index:2;font:700 9pt "Alegreya Sans",sans-serif;background:rgba(244,233,211,.92);padding:0 1mm;border-radius:1mm}
+.corner{position:absolute;z-index:2;font-size:9pt;font-weight:700;background:rgba(244,233,211,.92);padding:0 1mm;border-radius:1mm}
 .corner.tl{top:3.8mm;left:3.8mm}.corner.br{bottom:3.8mm;right:3.8mm;display:none}
 
 /* Card art (same recipe as the app's styles.css, so art.js output renders the same here) */
@@ -87,7 +80,8 @@ a{color:#7A1F26}
 @media print{
   body{background:#fff}
   .noprint{display:none}
-  .page{margin:0;box-shadow:none;max-width:none;padding:0;break-after:page}
+  .page{margin:0;box-shadow:none;border:0;max-width:none;padding:0;break-after:page}
+  .print-main{display:block;padding:0;min-height:0;max-width:none}
   .guide{padding:0 4mm}
   .page:last-child{break-after:auto}
   .sheet{margin:0 auto}

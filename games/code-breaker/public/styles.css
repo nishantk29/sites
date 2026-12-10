@@ -29,8 +29,6 @@ ul,ol{padding:0;list-style:none}
 button,input,select,textarea,summary{font-family:inherit}
 b{font-weight:700}
 [hidden]{display:none!important}
-.skip{position:absolute;left:var(--f-s2);top:-80px;z-index:20;padding:var(--f-s3) var(--f-s4);background:var(--f-bg);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:700}
-.skip:focus{top:var(--f-s2)}
 :focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 .eyebrow{font-size:var(--f-fs-xs);font-weight:700}
 .muted,.note{color:var(--muted);font-size:var(--f-fs-sm)}
@@ -46,15 +44,9 @@ b{font-weight:700}
 .f-btn[disabled],.f-btn[aria-disabled="true"]{border-width:3px}
 
 /* ---- header ---- */
-.cb-header{position:sticky;top:0;z-index:10;gap:var(--f-s1);border-bottom:3px solid var(--f-ink);padding-top:env(safe-area-inset-top)}
-.cb-brand{display:inline-flex;align-items:center;gap:var(--f-s2);flex:1 1 auto;min-width:0;justify-content:flex-start!important;padding-right:var(--f-s2)}
-.cb-brand-mark{flex:none}
-.cb-brand-mark rect:first-child{stroke:var(--f-ink);stroke-width:2}
-.cb-wordmark{font-weight:900;font-size:1.2rem;line-height:1;white-space:nowrap;letter-spacing:-.03em}
-.cb-hdr-link{flex:none;padding:0 var(--f-s2);font-size:var(--f-fs-xs);font-weight:700;white-space:nowrap;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.cb-icon-btn{flex:none;border:3px solid var(--f-ink);background:transparent;border-radius:var(--f-r-inset);cursor:pointer;color:var(--f-ink)}
-.cb-icon-btn:hover{background:var(--wash)}
-.cb-icon-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+/* The title links home here. A link in the bar is an inline flex box whose text cannot show an ellipsis; as a block
+   a long title ellipsizes like the kit's plain title. */
+.f-header--std a.f-header-title{display:block;line-height:var(--f-tap)}
 .cb-main{flex:1 0 auto;width:100%;max-width:34rem;margin:0 auto;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-left)) var(--f-s6);outline:none}
 .cb-wide{width:100%}
 .cb-footer{border-top:2px solid var(--f-ink)}
@@ -71,9 +63,13 @@ b{font-weight:700}
 .home{display:grid;gap:var(--f-s5)}
 .hero{display:grid;gap:var(--f-s3);justify-items:start;padding:var(--f-s5) var(--f-s4)}
 .hero-top{display:flex;align-items:center;gap:var(--f-s4)}
-.hero-pegs{display:flex;gap:var(--f-s2)}
-.hero-peg{display:block;width:44px;height:44px}
-.hero-peg .peg-art{width:44px;height:44px}
+/* The mascot and four 44px pegs need 312px, more than a 360px phone gives the hero (290px inside), so the pegs may
+   shrink: otherwise the hero would widen the home grid and the page would scroll sideways. */
+.home>*{min-width:0}
+.hero-top{max-width:100%}
+.hero-pegs{display:flex;gap:var(--f-s2);min-width:0}
+.hero-peg{display:block;flex:0 1 44px;min-width:0;aspect-ratio:1}
+.hero-peg .peg-art{display:block;width:100%;height:100%}
 .hero-title,.result-title{font-weight:900;font-size:clamp(2.75rem,1.6rem + 6vw,4.25rem);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
 .hero .lede{max-width:30ch}
 .levels{border:0;margin:0;padding:0;display:grid;gap:var(--f-s3)}
@@ -207,6 +203,21 @@ b{font-weight:700}
 
 /* ---- motion: feedback only (a peg placed, a guess scored, the code revealed, a sheet opening). No looping or
    entrance motion: the mascot and the home and result screens hold still. Transform and opacity, 400ms or less, one ease. ---- */
+/* ---- laptop and a phone on its side: use the width ----
+   Same breakpoint as the kit's two panes. Home: the hero on the left, ranks and actions on the right. Play: the case,
+   board and tray on the left, the case file beside them. Result: the verdict on the left, the case file on the right. */
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .cb-main{max-width:none;padding-left:var(--f-frame-pad);padding-right:var(--f-frame-pad)}
+  .home,.play,.result{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s6);align-items:start}
+  .home>.hero{grid-column:1;grid-row:1 / span 2}
+  .home>.levels,.home>.home-actions{grid-column:2}
+  .play{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+  .play>*{grid-column:1}
+  .play>#casefile-wrap{grid-column:2;grid-row:1 / span 4}
+  .result>*{grid-column:1}
+  .result>.casefile{grid-column:2;grid-row:1 / span 4}
+}
+
 @media (prefers-reduced-motion:no-preference){
   .level,.slot,.peg-btn{transition:transform var(--f-release) var(--f-ease)}
   html[data-fx="on"] .slot.pop .peg-art{animation:cb-pop 160ms var(--f-ease) both}

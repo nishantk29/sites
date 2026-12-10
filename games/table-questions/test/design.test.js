@@ -76,8 +76,10 @@ test('one primary button per screen', () => {
 test('no gradients, no blur, shadows are hard ink offsets', () => {
   assert.doesNotMatch(everyCss, /gradient|backdrop-filter|filter:\s*blur|text-shadow/);
   const shadows = [...everyCss.matchAll(/box-shadow:([^;}]+)/g)].map((m) => m[1].trim());
-  assert.ok(shadows.length >= 2);
+  assert.ok(shadows.length >= 1);
   for (const s of shadows) assert.match(s, /^\d+px \d+px 0 var\(--f-ink\)$/, s);
+  // The 404 and help pages take their card shadow from the kit, which is the same hard ink offset.
+  assert.match(read('public/family.css'), /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\)/);
   assert.match(css, /\.hero,\.qcard,\.saved-item\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:5px 5px 0 var\(--f-ink\)\}/);
 });
 
@@ -116,12 +118,16 @@ test('motion is short, uses the kit ease, and turns off under reduced motion; no
   for (const m of everyCss.matchAll(/(\d+)ms/g)) assert.ok(+m[1] <= 400);
 });
 
-test('404 uses the same look: paper, Geist, hard shadow, three button looks', () => {
+test('404 uses the standard shell: the game tokens, the top bar, a card and one primary button', () => {
   const page = read('public/404.html');
-  assert.match(page, /--f-bg:#F4EFE6/);
-  assert.match(page, /prefers-color-scheme:dark/);
-  assert.match(page, /box-shadow:5px 5px 0 var\(--f-ink\)/);
-  assert.match(page, /f-btn--primary/);
+  // The paper, dark palette and hard shadow come from styles.css and the kit, not from tokens repeated in the page.
+  assert.match(page, /href="\/family\.css"/);
+  assert.match(page, /href="\/styles\.css"/);
+  assert.doesNotMatch(page, /<style>|:root/);
+  assert.match(page, /<body class="f-std">/);
+  assert.match(page, /class="f-header f-header--std"/);
+  assert.match(page, /class="f-box f-card"/);
+  assert.equal((page.match(/f-btn--primary/g) || []).length, 1);
   assert.match(page, /f-btn--secondary/);
 });
 

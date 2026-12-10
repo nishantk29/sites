@@ -31,12 +31,13 @@ const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, '’').re
 test('every step, at every table size: one primary, 4 dots, heading focusable, and a blocked Next has its reason and a fix link', () => {
   for (let n = 1; n <= 12; n++) for (let step = 0; step < SETUP_STEPS.length; step++) {
     const html = setupScreen(ctxFor(n, step));
-    assert.equal((html.match(/class="gs-pri"/g) || []).length, 1, `n=${n} step=${step}: one primary`);
+    assert.equal((html.match(/class="f-btn f-btn--primary gs-pri"/g) || []).length, 1, `n=${n} step=${step}: one primary`);
+    assert.equal((html.match(/f-btn--primary/g) || []).length, 1, `n=${n} step=${step}: the only primary`);
     assert.equal((html.match(/class="gs-dot /g) || []).length, 4);
     assert.match(html, /<h1 class="gs-h" tabindex="-1">/);
     assert.ok(html.includes(`Step ${step + 1} of 4, ${SETUP_STEPS[step].label}`));
     assert.equal((html.match(/aria-current="step"/g) || []).length, 1);
-    const blocked = /class="gs-pri"[^>]*aria-disabled="true"/.test(html);
+    const blocked = /class="f-btn f-btn--primary gs-pri"[^>]*aria-disabled="true"/.test(html);
     if (blocked) {
       assert.match(html, /aria-describedby="gs-why"/); assert.match(html, /id="gs-why" role="note"/); assert.match(html, /data-a="gsFix"/, `n=${n} step=${step}: a fix link`);
     } else assert.ok(!html.includes('gs-why'), 'no reason when open');
@@ -95,11 +96,13 @@ test('all setup copy passes the copy lint, has no em dashes, and nothing is Lime
   for (const f of ['public/setup.css', 'public/js/setup_ui.js', 'public/js/setup_flow.js', 'public/js/presets.js']) assert.ok(!/limelight/i.test(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')), f);
 });
 
-test('CSS: 44px dots and targets, the display face for headings, family buttons (4px corners, 3px ink outline), no loops, reduced motion honoured', () => {
+test('CSS: 44px dots and targets, the kit\'s display face and buttons (design standard, 2026-12-10), no loops, reduced motion honoured', () => {
   const css = fs.readFileSync(new URL('../public/setup.css', import.meta.url), 'utf8');
-  assert.match(css, /\.gs-dot\{width:38px;height:44px/); assert.match(css, /--display-gilded/);
-  // paper look (2026-12-09): the primary and secondary use the family's 4px corner and 3px ink outline, never a pill or square
-  for (const b of ['gs-pri', 'gs-sec']) { assert.match(css, new RegExp(`\\.${b}\\{[^}]*border:3px solid var\\(--f-ink\\)`)); assert.match(css, new RegExp(`\\.${b}\\{[^}]*border-radius:var\\(--f-r-inset\\)`)); }
+  assert.match(css, /\.gs-dot\{width:38px;height:44px/); assert.match(css, /font-family:var\(--f-display-font\)/);
+  // the kit draws the buttons: setup.css never restyles gs-pri or gs-sec, which are only hooks on f-btn
+  for (const b of ['gs-pri', 'gs-sec']) assert.doesNotMatch(css, new RegExp(`\\.${b}\\{[^}]*(border|background|border-radius):`), b);
+  const ui = fs.readFileSync(new URL('../public/js/setup_ui.js', import.meta.url), 'utf8');
+  assert.match(ui, /class="f-btn f-btn--primary gs-pri"/); assert.match(ui, /class="f-btn f-btn--secondary gs-sec"/);
   assert.ok(!/animation[^;{]*infinite/.test(css)); assert.ok(!/font-size:\.[0-7]\d*rem/.test(css.replace(/\.8125rem/g, '')), 'nothing under 13px');
   const flow = fs.readFileSync(new URL('../public/js/setup_flow.js', import.meta.url), 'utf8');
   assert.match(flow, /reduced/); assert.ok(!/\bleft:|\btop:|\bwidth:/.test(flow.slice(flow.indexOf('slide.animate'))), 'slide animates transform and opacity only');

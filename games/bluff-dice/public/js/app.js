@@ -1,6 +1,7 @@
 import { qrSvg } from './qr.js';
 import { bidLegal, challenge, continueRound, createGame, placeBid, suggestedBid, totalDice } from './rules.js';
 import { bidWords, diceHtml, dieHtml, esc, faceName } from './dice.js';
+import { headerHtml } from './header.js';
 import { online } from './online.js';
 import { addGuest, blankSetup, cupParam, handsToShow, moveSeat, parseCup, problemFor, removeGuest, seatsForTable } from './table.js';
 
@@ -77,20 +78,21 @@ function nameOf(id) {
   return view.game?.players.find((player) => player.id === id)?.name || 'Player';
 }
 
-// The header bar sits above <main> on the setup and play screens.
-function headerBar(extra = '') {
-  return `<header class="f-header"><p class="f-header-title">Bluff Dice</p>${extra}</header>`;
+// The standard top bar sits above <main> on every screen but a player’s own cup.
+function headerBar() {
+  return headerHtml(' data-act="how"');
 }
 
 function homeScreen() {
-  return `<main class="wrap">
-    <div class="pane lead">
-      <section class="hero tall">
+  return `${headerBar()}
+  <main id="main" class="f-wrap under-head">
+    <div class="f-pane f-pane--lead">
+      <section class="f-hero">
         <h1 class="wordmark" tabindex="-1">Bluff Dice</h1>
         <p class="lede">Liar’s dice for 2 to 4 players. Pass one phone around, or play on everyone’s phones.</p>
       </section>
     </div>
-    <div class="pane side">
+    <div class="f-pane f-pane--side">
       <ul class="rules">
         <li>Everyone starts with 5 dice. Ones are wild.</li>
         <li>Take turns bidding how many dice on the whole table show one face. Bid higher than the last player, or call liar.</li>
@@ -125,13 +127,13 @@ function setupScreen() {
     : `<button type="button" class="f-btn f-btn--primary" data-act="deal" ${problem ? 'disabled' : ''}>Deal the dice</button>`;
   const text = STEP_TEXT[step];
   return `${headerBar()}
-  <main class="wrap under-head">
-    <div class="pane lead">
+  <main id="main" class="f-wrap under-head">
+    <div class="f-pane f-pane--lead">
       <p class="progress">Step ${step + 1} of 3: ${STEPS[step]}</p>
       <h1 class="screen-title" tabindex="-1">${text.title}</h1>
       <p class="lede">${text.lede}</p>
     </div>
-    <div class="pane side">
+    <div class="f-pane f-pane--side">
       ${step === 0 ? namesStep(setup) : step === 1 ? orderStep(setup) : reviewStep(setup)}
       <div class="spacer"></div>
       <div class="dock"><p class="why" id="why" aria-live="polite">${esc(why)}</p>${back}${next}</div>
@@ -249,20 +251,21 @@ function playScreen() {
   const secondary = line.secondary
     ? `<button type="button" class="f-btn f-btn--secondary" data-act="${line.secondaryAct}">${esc(line.secondary)}</button>`
     : '';
-  const menu = view.menu ? `<section class="sheet" aria-label="Menu">
+  const menu = view.menu ? `<section class="f-box sheet" aria-label="Menu">
       <button type="button" class="f-btn f-btn--secondary" data-act="how">How to play</button>
       <button type="button" class="f-btn f-btn--danger" data-act="end">End game</button>
     </section>` : '';
   const dock = view.menu ? '' : `<div class="dock">${why}${primary}${call}${secondary}</div>`;
-  const menuButton = `<button type="button" class="f-btn f-btn--secondary mini menu-btn" data-act="menu" aria-expanded="${view.menu ? 'true' : 'false'}">${view.menu ? 'Close' : 'Menu'}</button>`;
-  return `${headerBar(`<span class="round">Round ${game.round}</span>${menuButton}`)}
-  <main class="wrap under-head play">
-    <div class="pane lead">
-      <section class="hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}</section>
+  const menuButton = `<button type="button" class="f-btn f-btn--secondary mini menu-toggle" data-act="menu" aria-expanded="${view.menu ? 'true' : 'false'}">${view.menu ? 'Close' : 'Menu'}</button>`;
+  return `${headerBar()}
+  <main id="main" class="f-wrap f-wrap--play under-head">
+    <div class="f-pane f-pane--lead">
+      <div class="round-row"><p class="progress">Round ${game.round}</p>${menuButton}</div>
+      <section class="f-hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}</section>
       ${dice}
       ${qr}
     </div>
-    <div class="pane side">
+    <div class="f-pane f-pane--side">
       ${menu}
       ${countsHtml(game)}
       <p class="note">${esc(line.note)}</p>
@@ -294,14 +297,15 @@ function overScreen() {
   const game = view.game;
   const winner = nameOf(game.winnerId);
   const cups = `<ul class="cups" aria-label="Final cups">${game.players.map((player) => `<li><span>${esc(player.name)}</span>${game.dice[player.id].length ? diceHtml(game.dice[player.id]) : '<span class="out">Out</span>'}</li>`).join('')}</ul>`;
-  return `<main class="wrap">
-    <div class="pane lead">
-      <section class="hero tall">
+  return `${headerBar()}
+  <main id="main" class="f-wrap under-head">
+    <div class="f-pane f-pane--lead">
+      <section class="f-hero">
         <h1 class="wordmark" tabindex="-1">${esc(winner)} wins</h1>
         <p class="lede">Last cup still standing.</p>
       </section>
     </div>
-    <div class="pane side">
+    <div class="f-pane f-pane--side">
       ${cups}
       <div class="spacer"></div>
       <div class="dock">
@@ -314,11 +318,11 @@ function overScreen() {
 }
 
 function cupScreen(cup) {
-  const page = (title, lede, side) => `<main class="wrap cup-page">
-    <div class="pane lead">
-      <section class="hero tall"><h1 class="wordmark" tabindex="-1">${title}</h1><p class="lede">${lede}</p></section>
+  const page = (title, lede, side) => `<main id="main" class="f-wrap cup-page">
+    <div class="f-pane f-pane--lead">
+      <section class="f-hero"><h1 class="wordmark" tabindex="-1">${title}</h1><p class="lede">${lede}</p></section>
     </div>
-    <div class="pane side">${side}</div>
+    <div class="f-pane f-pane--side">${side}</div>
   </main>`;
   const home = '<div class="spacer"></div><div class="dock"><a class="f-btn f-btn--primary" href="/">Back to Bluff Dice</a></div>';
   if (cup.error) return page('Bluff Dice', 'This link has no dice in it. Ask for a new code.', home);
@@ -379,12 +383,12 @@ const HOW_STEPS = [
 function howScreen() {
   const back = view.howFrom === 'play' ? 'Back to the game' : view.howFrom === 'setup' ? 'Back to setup' : view.howFrom === 'over' ? 'Back' : 'Back to Bluff Dice';
   return `${headerBar()}
-  <main class="wrap under-head">
-    <div class="pane lead">
+  <main id="main" class="f-wrap under-head">
+    <div class="f-pane f-pane--lead">
       <h1 class="screen-title" tabindex="-1">How to play</h1>
       <p class="lede">Be the last player with dice left.</p>
     </div>
-    <div class="pane side">
+    <div class="f-pane f-pane--side">
       <ul class="rules">
         <li>On one phone, hand it to the player whose turn it is. They tap <strong>Show my dice</strong>, bid, then pass it on. Or tap <strong>Show a QR code</strong> so they see their dice on their own phone and tell you their bid.</li>
         <li>On everyone’s phones, tap <strong>Play on everyone’s phones</strong>, then <strong>Host a game</strong> and share the room code. Everyone else taps <strong>Join a game</strong> and types it in. Each phone shows only its own dice.</li>
@@ -423,6 +427,8 @@ function commitGuest() {
 function onClick(event) {
   const button = event.target.closest('[data-act]');
   if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return;
+  // The header's Help link opens How to play in the page; without JavaScript it goes to /help.
+  if (button.tagName === 'A') event.preventDefault();
   const act = button.dataset.act;
   let focus;
   if (act === 'hide-cup') {
@@ -533,7 +539,7 @@ function onClick(event) {
     view.look = 'pass';
     view.pick = null;
   } else if (act === 'how') {
-    view.howFrom = view.screen;
+    if (view.screen !== 'how') view.howFrom = view.screen;
     view.screen = 'how';
     view.menu = false;
   } else if (act === 'how-back') {

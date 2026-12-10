@@ -9,7 +9,7 @@
 <meta name="application-name" content="Mafia Night">
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<style>html{background:#0B0B0D;color-scheme:dark}</style>
+<style>html{background:#1B1410;color-scheme:dark}</style>
 <script>(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches,off=false;try{off=localStorage.getItem('mafia.anim')==='off'}catch(e){}
 d.dataset.fx=r||off?'off':'on';
 var hub=/[?&]from=hub(&|$)/.test(location.search);try{hub=hub||new URL(document.referrer).hostname==='gamenight.hatethespurs.com'}catch(e){}
@@ -34,13 +34,19 @@ if(hub&&!r&&!off&&(location.hash===''||location.hash==='#/'))d.className+=' hub-
 <script>if('serviceWorker'in navigator){var hadSW=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadSW||swReloaded)return;swReloaded=true;location.reload()});addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}</script>
 <!-- pwa:end -->
 </head>
-<body>
+<body class="f-std">
+<a class="f-skip" href="#main">Skip to content</a>
 <div class="bg-scene" aria-hidden="true">
   <svg class="bg-moon" viewBox="0 0 200 200" focusable="false"><circle cx="100" cy="100" r="84" fill="currentColor"/></svg>
   <svg class="bg-fog f1" viewBox="0 0 400 120" focusable="false"><ellipse cx="200" cy="60" rx="190" ry="34" fill="currentColor"/></svg>
   <svg class="bg-fog f2" viewBox="0 0 400 120" focusable="false"><ellipse cx="200" cy="60" rx="180" ry="30" fill="currentColor"/></svg>
 </div>
-<div id="app"><main class="wrap home splash" aria-busy="true"><a class="hub-link" href="https://gamenight.hatethespurs.com/"><span>All games</span></a><div class="home-hero"><h1 class="wordmark"><span class="mark-box" aria-hidden="true"><svg class="mafia-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3L29 27H19Z"/><rect x="14" y="27" width="20" height="4" rx="2"/><rect x="21" y="31" width="6" height="14" rx="3"/></svg></span><span class="wordmark-text">Mafia Night</span></h1></div></main></div>
+<div id="app"><header class="f-header f-header--std">
+    <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+    <span class="f-header-title">Mafia Night</span>
+    <a class="f-header-help" href="#/faq">Help</a>
+  </header>
+  <main id="main" class="f-wrap home splash" aria-busy="true"><div class="f-pane f-pane--lead home-lead"><section class="f-box f-card home-hero"><h1 class="f-h1 wordmark"><span class="mark-box" aria-hidden="true"><svg class="mafia-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3L29 27H19Z"/><rect x="14" y="27" width="20" height="4" rx="2"/><rect x="21" y="31" width="6" height="14" rx="3"/></svg></span><span class="wordmark-text">Mafia Night</span></h1></section></div></main></div>
 <script>(function(d){if(!/\bhub-in\b/.test(d.className))return;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}})(document.documentElement)</script>
 <div id="fx" aria-live="off"></div>
 <div id="toast" role="status" aria-live="polite"></div>

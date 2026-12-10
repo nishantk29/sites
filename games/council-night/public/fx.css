@@ -1,98 +1,97 @@
 /* The Gilded Chamber pop-outs (loaded after styles.css and transit.css; behaviour in js/fx.js). Panels are paper with a 3px ink edge.
    Only transform and opacity are ever animated: no layout, no blur, no box-shadow changes (shadows are static and layered).
-   Every overlay is one-shot, <= 400 ms in total (the motion budget, 2026-10-29), and eases with var(--ease-out). will-change is set by the script only while
+   Every overlay is one-shot, <= 400 ms in total (the motion budget, 2026-10-29), and eases with var(--f-ease). will-change is set by the script only while
    something animates. Reduced motion (html[data-fxlite]) and the Animations switch show no motion at all. No backdrop-filter anywhere. */
 
 /* ================================================================ glass panels */
-/* Pop-outs and overlays (.glass, .gl-card): paper, a 3px ink edge and the hard ink shadow, the same as the page cards. */
+/* Pop-outs and overlays (.glass, .gl-card): paper,a 3px ink edge and the hard ink shadow,the same as the page cards. */
 :is(.glass,.gl-card){
   position:relative;color:var(--f-ink);
   background:var(--f-bg);
   border:3px solid var(--f-ink);
   box-shadow:5px 5px 0 var(--f-ink)}
-/* the chat feed and the log are long lists: solid, never glass */
+/* the chat feed and the log are long lists: solid,never glass */
 .chat .msgs,.msgs.log{background:transparent;border-radius:0;padding:0}
 .chat-form{background:transparent}
 @media (min-width:1100px){
   .col-side{background:transparent;border:0;padding:0;overflow:visible;max-height:none}
-  .col-side .pane-sec{max-height:calc(100dvh - var(--appbar-h) - var(--s5) - 60px);overflow:auto}
+  .col-side .pane-sec{max-height:calc(100dvh - var(--f-header-h) - var(--f-s5) - 60px);overflow:auto}
 }
-.fx-card{--candle:var(--f-ink);--smoke:var(--muted)}
 
 /* ================================================================ overlay layer */
 #fx{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
 .fx-ov{position:absolute;inset:0;display:grid;place-items:center}
 .fx-3d{position:relative;display:grid;place-items:center}
-.fx-ov{animation:fx-ov-out 80ms var(--ease-out) 320ms both}
+.fx-ov{animation:fx-ov-out 80ms var(--f-ease) 320ms both}
 .is-reform{--fill:var(--reform-fill)} .is-decree{--fill:var(--cabal-fill)}
 
 /* ink lines that sweep out behind a card */
 .fx-line{position:absolute;left:50%;width:100vw;margin-left:-50vw;height:3px;background:var(--f-ink);
-  transform:scaleX(0);opacity:0;animation:fx-line 320ms var(--ease-out) both}
+  transform:scaleX(0);opacity:0;animation:fx-line 320ms var(--f-ease) both}
 .fx-line-t{top:-18px} .fx-line-b{bottom:-18px;animation-delay:40ms}
-.fx-diamond{position:absolute;top:-26px;left:50%;width:16px;height:16px;margin-left:-8px;background:var(--f-ink);transform:rotate(45deg) scale(0);animation:fx-diamond 240ms var(--ease-out) 40ms both}
+.fx-diamond{position:absolute;top:-26px;left:50%;width:16px;height:16px;margin-left:-8px;background:var(--f-ink);transform:rotate(45deg) scale(0);animation:fx-diamond 240ms var(--f-ease) 40ms both}
 
 /* an enactment slams onto the board */
-.fx-slam{position:relative;display:grid;place-items:center;width:min(44vw,190px);aspect-ratio:3/4;animation:fx-slam 187ms var(--ease-out) both}
+.fx-slam{position:relative;display:grid;place-items:center;width:min(44vw,190px);aspect-ratio:3/4;animation:fx-slam 187ms var(--f-ease) both}
 .fx-slam-face{display:grid;place-items:center;align-content:center;gap:6px;width:100%;height:100%;border-radius:var(--f-r-inset);background:var(--fill);color:var(--on-fill);
-  font:900 1.5rem/1 var(--font-display);text-transform:none;letter-spacing:.06em;
+  font:900 1.5rem/1 var(--f-display-font);text-transform:none;letter-spacing:.06em;
   border:3px solid var(--f-ink);box-shadow:inset 0 0 0 4px var(--fill),inset 0 0 0 6px var(--on-fill),5px 5px 0 var(--f-ink)}
 .fx-slam-face .ico{width:52%;height:auto;aspect-ratio:1}
 .fx-stamp{position:absolute;left:50%;bottom:12%;padding:2px 12px;border:3px solid var(--on-fill);border-radius:var(--f-r-inset);background:var(--fill);color:var(--on-fill);
-  font:900 1rem/1.3 var(--font-display);letter-spacing:.14em;text-transform:none;font-style:normal;transform:translateX(-50%) rotate(-9deg) scale(0);animation:fx-stamp 187ms var(--ease-out) 107ms both}
+  font:900 1rem/1.3 var(--f-display-font);letter-spacing:.14em;text-transform:none;font-style:normal;transform:translateX(-50%) rotate(-9deg) scale(0);animation:fx-stamp 187ms var(--f-ease) 107ms both}
 
-/* cards drawn from the pile slide out, face down */
+/* cards drawn from the pile slide out,face down */
 .fx-hand{position:relative;width:260px;height:150px}
 .fx-back{position:absolute;left:50%;top:0;display:grid;place-items:center;width:88px;margin-left:-44px;aspect-ratio:3/4;border-radius:var(--f-r-inset);color:var(--f-bg);
   background:var(--f-ink);
   border:3px solid var(--f-ink);box-shadow:inset 0 0 0 3px var(--f-bg),4px 4px 0 var(--f-ink);
-  animation:fx-draw 213ms var(--ease-out) calc(var(--i) * 22ms) both}
+  animation:fx-draw 213ms var(--f-ease) calc(var(--i) * 22ms) both}
 .fx-back .ico{width:55%;height:auto;aspect-ratio:1}
 
 /* the third failed government: the tracker clicks forward */
-.fx-pill{display:flex;align-items:center;gap:14px;padding:14px 26px;border-radius:var(--f-r-inset);animation:fx-pop 187ms var(--ease-out) both}
-.fx-pill b{font:900 1.3rem/1 var(--font-display);text-transform:none;letter-spacing:.08em}
+.fx-pill{display:flex;align-items:center;gap:14px;padding:14px 26px;border-radius:var(--f-r-inset);animation:fx-pop 187ms var(--f-ease) both}
+.fx-pill b{font:900 1.3rem/1 var(--f-display-font);text-transform:none;letter-spacing:.08em}
 .fx-pill .fx-3of3{font-size:2.4rem}
 .fx-pips{display:flex;gap:8px}
 .fx-pips i{position:relative;width:26px;height:26px;border-radius:var(--f-r-round);border:3px solid var(--f-ink)}
 .fx-pips i.on{background:var(--cabal-fill)}
-.fx-pips i.last::after{content:"";position:absolute;inset:-3px;border-radius:var(--f-r-round);background:var(--cabal-fill);transform:scale(0);animation:fx-click 187ms var(--ease-out) 160ms both}
+.fx-pips i.last::after{content:"";position:absolute;inset:-3px;border-radius:var(--f-r-round);background:var(--cabal-fill);transform:scale(0);animation:fx-click 187ms var(--f-ease) 160ms both}
 
-/* an execution: the table dims, the player's card fades out */
-.fx-scrim{position:absolute;inset:0;background:var(--scrim);animation:fx-scrim-in 147ms var(--ease-out) both}
-.fx-victim{position:relative;display:grid;justify-items:center;gap:4px;padding:22px 34px;border-radius:var(--f-r-inset);overflow:hidden;animation:fx-victim 200ms var(--ease-out) both}
-.fx-victim b{font:900 1.6rem/1.1 var(--font-display);text-transform:none;letter-spacing:.05em}
+/* an execution: the table dims,the player's card fades out */
+.fx-scrim{position:absolute;inset:0;background:rgba(27,26,23,.6);animation:fx-scrim-in 147ms var(--f-ease) both}
+.fx-victim{position:relative;display:grid;justify-items:center;gap:4px;padding:22px 34px;border-radius:var(--f-r-inset);overflow:hidden;animation:fx-victim 200ms var(--f-ease) both}
+.fx-victim b{font:900 1.6rem/1.1 var(--f-display-font);text-transform:none;letter-spacing:.05em}
 .fx-victim small{font-weight:700;font-size:1rem}
-.fx-disc{display:grid;place-items:center;width:68px;aspect-ratio:1;border-radius:var(--f-r-round);background:var(--cabal-fill);color:var(--on-fill);border:3px solid var(--f-ink);font:900 2rem/1 var(--font-display)}
-.fx-gone{position:absolute;inset:0;background:var(--scrim);opacity:0;animation:fx-gone 187ms var(--ease-out) 187ms both}
+.fx-disc{display:grid;place-items:center;width:68px;aspect-ratio:1;border-radius:var(--f-r-round);background:var(--cabal-fill);color:var(--on-fill);border:3px solid var(--f-ink);font:900 2rem/1 var(--f-display-font)}
+.fx-gone{position:absolute;inset:0;background:rgba(27,26,23,.6);opacity:0;animation:fx-gone 187ms var(--f-ease) 187ms both}
 
 /* ================================================================ effects on the page */
 [data-roll]{display:inline-block}
-.fx-roll{animation:fx-roll 200ms var(--ease-out) both}
-.fx-click{animation:fx-click 200ms var(--ease-out) both}
-.fx-slot-slam{animation:fx-slot-slam 240ms var(--ease-out) both}
+.fx-roll{animation:fx-roll 200ms var(--f-ease) both}
+.fx-click{animation:fx-click 200ms var(--f-ease) both}
+.fx-slot-slam{animation:fx-slot-slam 240ms var(--f-ease) both}
 .tiles{position:relative}
 
 /* ================================================================ particles */
 .fx-p{position:absolute;width:var(--w);height:var(--w);background:var(--c);border-radius:2px;opacity:0;pointer-events:none}
-.fx-spark{border-radius:50% 0 50% 0;animation:fx-fly var(--t) var(--ease-out) var(--d) both,fx-fade var(--t) linear var(--d) both}
-.fx-conf{height:calc(var(--w) * 1.6);animation:fx-fall var(--t) var(--ease-out) var(--d) both,fx-fade var(--t) linear var(--d) both}
+.fx-spark{border-radius:50% 0 50% 0;animation:fx-fly var(--t) var(--f-ease) var(--d) both,fx-fade var(--t) linear var(--d) both}
+.fx-conf{height:calc(var(--w) * 1.6);animation:fx-fall var(--t) var(--f-ease) var(--d) both,fx-fade var(--t) linear var(--d) both}
 
 /* ================================================================ the victory pop-up */
 .fx-over{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;overflow-x:clip;overflow-y:auto;overscroll-behavior:none;touch-action:pan-y}
-.fx-over .fx-scrim{position:fixed;background:var(--scrim);animation:fx-scrim-in 240ms var(--ease-out) both;pointer-events:auto}
-.fx-pop{position:relative;width:min(100%,420px);margin:auto;animation:fx-pop-in 240ms var(--ease-out) both}
+.fx-over .fx-scrim{position:fixed;background:rgba(27,26,23,.6);animation:fx-scrim-in 240ms var(--f-ease) both;pointer-events:auto}
+.fx-pop{position:relative;width:min(100%,420px);margin:auto;animation:fx-pop-in 240ms var(--f-ease) both}
 .fx-card{overflow:hidden;border-radius:var(--f-r-inset);padding:0 0 18px}
 .fx-band{display:grid;justify-items:center;gap:4px;padding:18px 16px 14px;background:var(--fill);color:var(--on-fill);text-align:center;border-bottom:3px solid var(--f-ink)}
-.fx-band h2{font:900 clamp(2rem,8vw,2.8rem)/1 var(--font-display);text-transform:none;letter-spacing:-.02em}
-.fx-mascot{width:84px;height:84px;animation:fx-hop 200ms var(--ease-out) 80ms both}
-.fx-reason{padding:14px 18px 0;text-align:center;font:800 1.15rem/1.3 var(--font-ui)}
-.fx-you{padding:6px 18px 0;text-align:center;font:900 2.4rem/1.1 var(--font-display);text-transform:none;letter-spacing:.04em;animation:fx-stamp-in 200ms var(--ease-out) 107ms both}
+.fx-band h2{font:900 clamp(2rem,8vw,2.8rem)/1 var(--f-display-font);text-transform:none;letter-spacing:-.02em}
+.fx-mascot{width:84px;height:84px;animation:fx-hop 200ms var(--f-ease) 80ms both}
+.fx-reason{padding:14px 18px 0;text-align:center;font:800 1.15rem/1.3 var(--f-ui-font)}
+.fx-you{padding:6px 18px 0;text-align:center;font:900 2.4rem/1.1 var(--f-display-font);text-transform:none;letter-spacing:.04em;animation:fx-stamp-in 200ms var(--f-ease) 107ms both}
 .fx-you.is-won,.fx-you.is-lost{color:var(--f-ink)}
 .fx-roles-wrap{max-height:30vh;overflow:auto;padding:10px 16px 0}
 .fx-turn{text-align:center;font-weight:700}
 .fx-roles{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:0;padding:0;list-style:none}
-.fx-roles li{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:var(--f-r-inset);border:2px solid var(--f-ink);background:var(--fill);color:var(--on-fill);animation:fx-fade 160ms var(--ease-out) calc((80ms + var(--i) * 16ms)) both}
+.fx-roles li{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:var(--f-r-inset);border:2px solid var(--f-ink);background:var(--fill);color:var(--on-fill);animation:fx-fade 160ms var(--f-ease) calc((80ms + var(--i) * 16ms)) both}
 .fx-roles .ico{width:26px;height:26px;flex:none}
 .fx-roles span{display:grid;min-width:0;line-height:1.15}
 .fx-roles b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -100,7 +99,7 @@
 .fx-btns{display:grid;gap:8px;padding:14px 16px 0}
 .fx-wait{margin:0;padding:12px 0;text-align:center;opacity:.8}
 .fx-parts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.fx-over.is-out{animation:fx-fade-out 120ms var(--ease-out) both}
+.fx-over.is-out{animation:fx-fade-out 120ms var(--f-ease) both}
 .fx-over.is-static *,.fx-over.is-static{animation:none!important}
 
 /* ================================================================ keyframes (transform and opacity only) */

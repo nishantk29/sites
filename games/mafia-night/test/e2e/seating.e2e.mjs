@@ -59,22 +59,22 @@ try {
   L.check('a dropped phone reads "Reconnecting…"', (await where('Cal')) === 'Reconnecting…');
   await phones[1].goto('/#/join/' + code); // the same phone comes back and rejoins with its saved token
   await host.page.waitForFunction(() => !/Reconnecting/.test(document.querySelector('.seat-rows')?.innerText || ''), null, { timeout: 20000 });
-  await rowOf(host, 'Zed').locator('.seat-btn').click(); await host.page.locator('[data-a="seatRemove"]').click();
+  await rowOf(host, 'Zed').locator('.seat-pick').click(); await host.page.locator('[data-a="seatRemove"]').click();
   await host.page.waitForFunction(() => !document.querySelector('.seat-rows')?.innerText.includes('Zed'));
   L.check('a seat is removed from its sheet in the lobby', (await host.page.locator('.seat-row').count()) === 5);
 
   // ---- seat sheet: rename, release for takeover, take over, pull back after a confirm ----
-  await rowOf(host, 'Gus').locator('.seat-btn').click(); await host.page.locator('#seat-title').waitFor();
+  await rowOf(host, 'Gus').locator('.seat-pick').click(); await host.page.locator('#seat-title').waitFor();
   await shot(host, 'seat-sheet-390');
   await host.page.locator('[data-i="seatName"]').fill('Gil'); await host.page.locator('[data-a="seatRename"]').click();
   await host.page.waitForFunction(() => document.querySelector('.seat-rows')?.innerText.includes('Gil'));
   L.check('a seat renames from its sheet', (await rowOf(host, 'Gil').count()) === 1 && (await rowOf(host, 'Gus').count()) === 0);
-  await rowOf(host, 'Gil').locator('.seat-btn').click(); await host.page.locator('[data-a="seatRelease"]').click();
+  await rowOf(host, 'Gil').locator('.seat-pick').click(); await host.page.locator('[data-a="seatRelease"]').click();
   await host.page.waitForFunction(() => /Open seat/.test(document.querySelector('.seat-rows')?.innerText || ''));
   const taker = await join(code, 'Gil'); // same name, own phone
   await host.page.waitForFunction(() => /On their phone/.test([...document.querySelectorAll('.seat-row')].find((r) => /Gil/.test(r.innerText))?.innerText || ''), null, { timeout: 15000 });
   L.check('someone joining with a released seat’s name takes it over', (await where('Gil')) === 'On their phone' && (await host.page.locator('.seat-row').count()) === 5);
-  await rowOf(host, 'Gil').locator('.seat-btn').click(); await host.page.locator('[data-a="seatPull"]').click();
+  await rowOf(host, 'Gil').locator('.seat-pick').click(); await host.page.locator('[data-a="seatPull"]').click();
   L.check('moving a seat off a phone asks first', /Move Gil to this phone\?/.test(await host.page.locator('#seat-title').innerText()));
   await shot(host, 'seat-pull-confirm-390');
   await host.page.locator('[data-a="seatLocal"]').click();
@@ -89,7 +89,7 @@ try {
   await host.page.locator('.setup-choice', { hasText: 'Own phones' }).click(); await wait(host, 150);
   L.check('Own phones flags seats with no phone with a fix, and Next stays enabled', /no phone/.test(await host.page.locator('.setup-card.is-active .callout').innerText()) && (await host.page.locator('.action-dock [data-a="setupNext"]').getAttribute('aria-disabled')) === null);
   await shot(host, 'seating-own-390');
-  await host.page.locator('.setup-card.is-active .btn[data-a="setupSeating"]').click(); await wait(host, 150);
+  await host.page.locator('.setup-card.is-active .f-btn[data-a="setupSeating"]').click(); await wait(host, 150);
   L.check('"Seat on this phone" switches to Mixed', (await host.page.locator('.setup-choice[aria-checked="true"]').innerText()).startsWith('Mixed'));
   await next(host);
   await host.page.locator('.action-dock [data-a="setupDeal2"]').click();
@@ -152,8 +152,8 @@ try {
     else if (await host.page.locator('.st-card [data-a="alert"][data-v="1"]').count()) await host.page.locator('.st-card [data-a="alert"][data-v="1"]').first().click();
     await wait(host, 120);
     const check = host.page.locator('.check-card'); if (await check.count()) { await check.click(); await wait(host, 150); }
-    if (await host.page.locator('.action-dock .btn.big.disabled').count()) { await host.page.locator('.st-card [data-a="skip"], .dock-why [data-a="skip"], .dock-why [data-a="skipIdentify"]').first().click(); await wait(host, 120); }
-    await host.page.locator('.action-dock .btn.big').click(); await wait(host, 250);
+    if (await host.page.locator('.action-dock .f-btn[aria-disabled="true"]').count()) { await host.page.locator('.st-card [data-a="skip"], .dock-why [data-a="skip"], .dock-why [data-a="skipIdentify"]').first().click(); await wait(host, 120); }
+    await host.page.locator('.action-dock .f-btn').click(); await wait(host, 250);
     if (await host.page.locator('.st-card [data-a="selCondemn"], .st-kicker:text("Morning")').count()) break;
   }
   L.check('night 1 ran to the morning', await host.page.evaluate(() => /Day 1/.test(document.querySelector('.phase-title')?.textContent || '')), steps + ' steps');

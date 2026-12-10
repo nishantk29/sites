@@ -11,21 +11,18 @@ import { rolesModel, rolesChip, rolesLayer } from './roles_sheet.js';
 import { graveyardPanel } from './graveyard.js';
 import { castList } from './world.js';
 import { toolsButton, toolsPanel, phaseBadge } from './tools.js';
-import { mafiaMarkSvg } from './flair.js';
+import { mafiaMarkSvg, topBar } from './flair.js';
 
 const PHASE = { lobby: ['cards', 'Setting up'], dealt: ['cards', 'Roles dealt'], over: ['crown', 'Game over'] };
-const appbar = (title, badge = '') => `<header class="appbar">
-    <a class="appbar-mark" href="#/" aria-label="Home page">${mafiaMarkSvg()}<span class="appbar-mark-label">Home</span></a>
-    <div class="appbar-title">${title}</div>${badge}
-  </header>`;
+const appbar = (title, badge = '') => topBar(title, badge);
 const back = (cls = '') => `<span class="rcard-back ${cls}" aria-hidden="true"><span class="rcard-back-mark">${mafiaMarkSvg()}</span></span>`;
 
 export function joinForm(code) {
   return `${appbar('Join a game')}
-  <main class="wrap join">
+  <main id="main" class="wrap join">
     <h1 class="phase-title">Join room <span class="code">${esc(code)}</span></h1>
-    <label class="field"><span>Your name</span><input data-i="joinName" maxlength="20" autocomplete="given-name" enterkeyhint="go" value="${esc(S.ui.draft.joinName || '')}" placeholder="The name everyone calls you"></label>
-    <button type="button" class="btn big" data-a="join">Join</button>
+    <label class="f-field field"><span class="f-label">Your name</span><input class="f-input" data-i="joinName" maxlength="20" autocomplete="given-name" enterkeyhint="go" value="${esc(S.ui.draft.joinName || '')}" placeholder="The name everyone calls you"></label>
+    <button type="button" class="f-btn f-btn--primary" data-a="join">Join</button>
   </main>`;
 }
 
@@ -42,9 +39,9 @@ export function playerScreen(v) {
   const handHtml = `<section class="hand${dead ? ' is-ghost' : ''}" aria-label="Your role">${hand}</section>`;
   const gy = !me.alive && S.graveyard ? graveyardPanel(me.id) : '';
   // The dead see the Graveyard first; the living get exactly the old layout with no graveyard markup at all.
-  const top = dead && v.phase !== 'over' ? `<header class="gy-hero"><h1 class="gy-hero-title">You’re in the Graveyard</h1><p class="muted">You’re out of the game. You can still watch and talk with the other dead.</p></header>${gy}${handHtml}` : `${handHtml}${gy}`;
+  const top = dead && v.phase !== 'over' ? `<div class="gy-hero"><h1 class="gy-hero-title">You’re in the Graveyard</h1><p class="muted">You’re out of the game. You can still watch and talk with the other dead.</p></div>${gy}${handHtml}` : `${handHtml}${gy}`;
   return `${appbar(esc(me.name), `${phaseBadge(picon, plabel, v.phase === 'night' ? v.night : v.phase === 'day' ? v.day : '')}${toolsButton()}${v.phase === 'lobby' ? '' : rolesChip(rolesModel(v))}`)}
-  <main class="wrap seat-view">
+  <main id="main" class="wrap seat-view">
     ${top}
     <section class="table-side" aria-label="The table">${tableSide(v)}</section>
     <p class="leave-row"><button type="button" class="linkish" data-a="leaveGame">${ui('back')} Leave game</button></p>
@@ -109,7 +106,7 @@ function notes(v) {
     <button type="button" class="disclosure" aria-expanded="${open}" aria-controls="my-notes" data-a="toggleUi" data-k="notesOpen">
       ${ui('caret-down', open ? 'is-open' : '')} ${ui('note')} My notes <span class="disclosure-value">${text ? 'Saved on this phone' : 'Only you can see them'}</span></button>
     <div class="disclosure-body" id="my-notes" ${open ? '' : 'hidden'}>
-      <div class="field"><textarea data-i="myNotes" rows="6" maxlength="4000" placeholder="Notes for you alone. Saved on this phone only." aria-label="My notes">${esc(text)}</textarea></div>
+      <div class="f-field field"><textarea class="f-textarea" data-i="myNotes" rows="6" maxlength="4000" placeholder="Notes for you alone. Saved on this phone only." aria-label="My notes">${esc(text)}</textarea></div>
     </div></section>`;
 }
 
@@ -128,7 +125,7 @@ function guide(g) {
 function tableSide(v) {
   const people = v.sharedBoard
     ? `<section class="block"><h2 class="block-title">The table</h2>${board(v, false)}</section>`
-    : `<section class="block"><header class="block-head"><h2 class="block-title">Players</h2><span class="tally" data-tick="players">${v.players.length}</span></header>
+    : `<section class="block"><div class="block-head"><h2 class="block-title">Players</h2><span class="tally" data-tick="players">${v.players.length}</span></div>
       <ul class="people">${v.players.map((p) => `<li class="person ${p.alive ? '' : 'is-dead'}"><span class="person-name">${esc(p.name)}</span>${p.alive ? '' : `<span class="person-status" aria-label="out of the game">${ui('skull')}</span>`}</li>`).join('')}</ul></section>`;
   const log = v.publicLog.length
     ? `<ol class="log">${[...v.publicLog].reverse().map((l) => `<li class="logl plain"><span class="logl-text">${esc(l.text)}</span></li>`).join('')}</ol>`
@@ -164,7 +161,7 @@ function cardPicker(me) {
     <p class="muted">Keep your card hidden and tap the same one here to see your role.</p>
     ${step1}${step2}
     ${sel ? `<p class="muted">You picked the ${esc(cardName(sel))}.</p>` : ''}${tries}
-    <button type="button" class="btn big ${sel ? '' : 'disabled'}" ${sel ? '' : 'aria-disabled="true" data-why="Pick your card first"'} data-a="claim">${ui('eye')} See my role</button></section>`;
+    <button type="button" class="f-btn f-btn--primary" ${sel ? '' : 'aria-disabled="true" data-why="Pick your card first"'} data-a="claim">${ui('eye')} See my role</button></section>`;
 }
 
 function over(v) {

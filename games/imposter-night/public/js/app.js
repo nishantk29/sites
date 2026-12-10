@@ -11,6 +11,7 @@ import * as device from '../rooms/device.js';
 import { CATEGORIES } from './words.js';
 import { SHAPES, SIZES } from './shapes.js';
 import { board, pad, hasDraft, newDraft, shapeIcon, colorOf } from './board.js';
+import { topBar } from './header.js';
 
 const app = document.getElementById('app');
 const HOME = 'https://gamenight.hatethespurs.com/';
@@ -120,7 +121,22 @@ function leave() {
 function roomsBack() { client.pause(); S.mode = null; S.link = null; S.screen = 'home'; render(); }
 
 // ---- pieces ---------------------------------------------------------------------------------
-const wrap = (...kids) => h('main', { class: 'wrap' }, ...kids);
+// Every screen is the kit's frame (docs/design-standard.md): a lead pane (the hero, the role, the drawing) and a side
+// pane (everything you act on). They stack on a phone and sit side by side on a laptop or a phone held sideways.
+// A play screen puts the turn and the timer in a row across the top, and gives the drawing the wider pane.
+function screen(lead, side, { play = false, top = null, h1 = true, cls = '' } = {}) {
+  const pane = (kind) => `f-pane f-pane--${kind}${cls ? ` ${cls}` : ''}`;
+  const heading = h1 ? h('h1', { class: 'f-sr-only' }, 'Imposter Night') : null;
+  return h('main', { id: 'main', class: `f-wrap${play ? ' f-wrap--play' : ''}` },
+    top ? h('div', { class: 'play-top' }, heading, top) : null,
+    h('div', { class: pane('lead') }, top ? null : heading, lead),
+    h('div', { class: pane('side') }, side));
+}
+const playScreen = (top, lead, side) => screen(lead, side, { play: true, top });
+function openHelp() {
+  if (S.screen !== 'how') { S.back = S.screen; S.screen = 'how'; }
+  render();
+}
 const roomBar = () => (S.mode === 'room' && S.st ? sharedBar(client) : null);
 
 function leaveMenu() {
@@ -170,25 +186,24 @@ const timerBox = () => { const t = h('p', { class: 'timer' }), f = h('div', { cl
 // ---- screens: home and setup ----------------------------------------------------------------
 function home() {
   const saved = localStore.load();
-  return wrap(
-    h('div', { class: 'hero' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, 'Imposter Night')),
-    h('p', { class: 'lede' }, 'Everyone gets the same secret word except one imposter. Take turns adding one mark to a shared drawing, then vote on who was faking it.'),
-    errorBox(),
+  return screen(
+    h('section', { class: 'f-hero hero', 'aria-label': 'Imposter Night' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, 'Imposter Night'),
+      h('p', { class: 'lede' }, 'Everyone gets the same secret word except one imposter. Take turns adding one mark to a shared drawing, then vote on who was faking it.')),
+    [errorBox(),
     h('div', { class: 'stack' },
       btn('Pass the phone', () => { S.screen = 'setup'; S.error = ''; render(); }, 'primary'),
       help('Play on one phone, 4 to 10 players. Works without a signal.'),
       saved?.game ? btn('Resume game', () => { resume(); render(); }) : null,
       btn('Play on everyone’s phones', () => openRooms()),
       help('Host a game, and everyone joins with the room code or by scanning it. Needs a connection.'),
-      btn('How to play', () => { S.back = 'home'; S.screen = 'how'; render(); }),
-      link('All games', HOME)));
+      btn('How to play', openHelp))], { h1: false });
 }
 
 function how() {
-  return wrap(title('How to play'),
+  return screen([title('How to play'),
     h('p', { class: 'lede goal' }, 'The crew wins by catching the imposter. The imposter wins by blending in, or by guessing the secret word.'),
-    h('p', { class: 'lede' }, 'Play on one phone that you pass around, or on everyone’s own phone with a room code. In a room, the Host taps ', h('strong', {}, 'Start game'), '.'),
-    h('ol', { class: 'plain steps' },
+    h('p', { class: 'lede' }, 'Play on one phone that you pass around, or on everyone’s own phone with a room code. In a room, the Host taps ', h('strong', {}, 'Start game'), '.')],
+    [h('ol', { class: 'plain steps' },
       h('li', {}, 'Each player looks at their role in private. The crew sees a category and a secret word. The imposter sees only the category.'),
       h('li', {}, 'Take turns adding one mark to the shared drawing: one line, or one sticker. Tap ', h('strong', {}, 'Done'), ' before time runs out.'),
       h('li', {}, 'Crew, show that you know the word, but don’t make it too easy. Imposter, copy the crew and try to work out the word.'),
@@ -199,7 +214,7 @@ function how() {
     h('p', { class: 'muted' }, 'Points: if the crew wins, every crew player gets 2. If the imposter wins, they get 3 for escaping or 2 for guessing the word. Anyone who voted for the imposter gets 1 more. Scores add up over the rounds you play.'),
     h('p', { class: 'muted' }, 'You can place a sticker with the arrow keys and Enter, and Read the drawing as text describes every mark, so nobody needs to see or draw to play.'),
     h('div', { class: 'spacer' }),
-    btn('Back', () => { S.screen = S.back || 'home'; render(); }, 'primary'));
+    btn('Back', () => { S.screen = S.back || 'home'; render(); }, 'primary')]);
 }
 
 function setup() {
@@ -209,22 +224,22 @@ function setup() {
     const el = h('input', { id: `name-${i}`, type: 'text', maxlength: 16, autocomplete: 'off', placeholder: `Player ${i + 1}`, value: S.names[i] || '', oninput: (e) => { S.names[i] = e.target.value; save(); } });
     return h('div', { class: 'pair' }, h('label', { for: `name-${i}` }, `Name for player ${i + 1}`), el);
   });
-  return wrap(title('Set up the game'),
+  return screen([title('Set up the game'),
     labelled('Players', select('cfg-count', Array.from({ length: E.MAX_PLAYERS - E.MIN_PLAYERS + 1 }, (_, i) => [i + 4, `${i + 4} players`]), c.count, (v) => { c.count = Number(v); save(); keepFocus(render); }), '4 to 10 people.'),
-    h('div', { class: 'stack names' }, nameInputs),
-    labelled('Turns each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), c.turns, (v) => { c.turns = Number(v); save(); }), 'You add one mark on each turn. More turns give the imposter more to copy.'),
+    h('div', { class: 'stack names' }, nameInputs)],
+    [labelled('Turns each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), c.turns, (v) => { c.turns = Number(v); save(); }), 'You add one mark on each turn. More turns give the imposter more to copy.'),
     labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), c.seconds, (v) => { c.seconds = Number(v); save(); }), 'When time runs out, whatever you have drawn so far counts. If you drew nothing, you miss that turn.'),
     labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], c.category, (v) => { c.category = v; save(); }), 'The crew sees the word and its category. The imposter sees only the category.'),
     errorBox(),
     h('div', { class: 'spacer' }),
-    h('div', { class: 'stack' }, btn('Start game', startLocal, 'primary'), btn('Back', () => { S.screen = 'home'; render(); })));
+    h('div', { class: 'stack' }, btn('Start game', startLocal, 'primary'), btn('Back', () => { S.screen = 'home'; render(); }))]);
 }
 
 function roomsPage() {
-  return h('main', { class: 'wrap wide' },
-    h('div', { class: 'hero' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, S.link ? 'Join a game' : 'Play on everyone’s phones')),
-    h('p', { class: 'lede' }, S.link ? 'Type your name to join. You see your role and draw on your own phone.' : 'Host a game, then everyone joins with the room code. Each player sees their role and draws on their own phone.'),
-    roomsScreen(client, { code: S.link, onBack: roomsBack, hostNote: 'You play too. 4 to 10 players, and everyone needs an internet connection.' }));
+  return screen(
+    h('section', { class: 'f-hero hero', 'aria-label': 'Imposter Night' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, S.link ? 'Join a game' : 'Play on everyone’s phones'),
+      h('p', { class: 'lede' }, S.link ? 'Type your name to join. You see your role and draw on your own phone.' : 'Host a game, then everyone joins with the room code. Each player sees their role and draws on their own phone.')),
+    roomsScreen(client, { code: S.link, onBack: roomsBack, hostNote: 'You play too. 4 to 10 players, and everyone needs an internet connection.' }), { h1: false });
 }
 
 function lobby() {
@@ -235,24 +250,21 @@ function lobby() {
     labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), L.settings.seconds, (v) => set({ seconds: Number(v) })), 'When time runs out, whatever you have drawn so far counts.'),
     labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], L.settings.category || '', (v) => set({ category: v || null })), 'The crew sees the word and its category. The imposter sees only the category.'));
   const blurb = `${plural(L.settings.turns, 'turn')} each, ${L.settings.seconds} seconds per turn, ${L.settings.category ? `category ${L.settings.category}` : 'random category'}.`;
-  const screen = lobbyScreen(client, { settings: pickers, startLabel: 'Start game', blurb, onLeave: leave });
-  screen.querySelector('.rm-side').append(
-    btn('How to play', () => { S.back = 'lobby'; S.screen = 'how'; render(); }),
-    settingsPanel({ only: PHONE }));
-  return h('main', { class: 'wrap wide' }, screen);
+  const room = lobbyScreen(client, { settings: pickers, startLabel: 'Start game', blurb, onLeave: leave });
+  return screen(room.querySelector('.rm-lead'), [room.querySelector('.rm-side'), btn('How to play', openHelp), settingsPanel({ only: PHONE })], { cls: 'rm' });
 }
 
 // Someone who joined mid-round watches the drawing and plays from the next round.
 function watchScreen(v) {
-  return wrap(roomBar(), waitingNote(client), errorBox(),
-    h('p', { class: 'muted' }, `The category is ${v.category}. You don’t see the word this round.`),
-    board(v.marks, v.players, canvasLabel(v)), legend(v), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu());
+  return playScreen([roomBar(), waitingNote(client), errorBox()],
+    [board(v.marks, v.players, canvasLabel(v)), legend(v)],
+    [h('p', { class: 'muted' }, `The category is ${v.category}. You don’t see the word this round.`), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu()]);
 }
 
 // ---- screens: the game, for either mode -------------------------------------------------------
 function passScreen(v, who, action, label, text) {
-  return wrap(roomBar(), errorBox(), h('p', { class: 'label' }, 'Pass the phone'), h('p', { class: 'big' }, who), h('p', { class: 'lede' }, text),
-    h('div', { class: 'spacer' }), btn(label, action, 'primary'), leaveMenu());
+  return screen([h('p', { class: 'label' }, 'Pass the phone'), h('p', { class: 'big' }, who), h('p', { class: 'lede' }, text)],
+    [roomBar(), errorBox(), h('div', { class: 'spacer' }), btn(label, action, 'primary'), leaveMenu()]);
 }
 
 function revealScreen(v, meId, isLocal) {
@@ -260,14 +272,14 @@ function revealScreen(v, meId, isLocal) {
     const next = v.players.find((p) => !v.seen.includes(p.id));
     if (!S.ui.show) return passScreen(v, next.name, () => { S.ui.show = true; render(); }, 'See my role', `Hand the phone to ${next.name}. Everyone else, look away.`);
     const mine = E.viewFor(S.game, next.id);
-    return wrap(errorBox(), roleCard(mine), h('div', { class: 'spacer' }), btn('Hide and pass on', () => send({ type: 'ready', by: next.id }), 'primary'));
+    return screen(roleCard(mine), [errorBox(), h('div', { class: 'spacer' }), btn('Hide and pass on', () => send({ type: 'ready', by: next.id }), 'primary')]);
   }
   const mine = v;
   const waiting = v.players.length - v.seen.length;
-  return wrap(roomBar(), errorBox(), roleCard(mine), h('div', { class: 'spacer' }),
+  return screen(roleCard(mine), [roomBar(), errorBox(), h('div', { class: 'spacer' }),
     v.seen.includes(meId) ? h('p', { class: 'status', role: 'status' }, `Waiting for ${plural(waiting, 'player')} to be ready.`)
       : btn('I’m ready', () => send({ type: 'ready' }), 'primary'),
-    S.st.me.host && waiting ? btn('Skip waiting', () => send({ type: 'force' })) : null, leaveMenu());
+    S.st.me.host && waiting ? btn('Skip waiting', () => send({ type: 'force' })) : null, leaveMenu()]);
 }
 
 function drawScreen(v, meId) {
@@ -280,15 +292,15 @@ function drawScreen(v, meId) {
     h('h2', { class: 'screen-title', role: 'status' }, isLocal || turnId !== meId ? `${who}’s turn` : 'Your turn'));
 
   if (isLocal && v.waiting) {
-    return wrap(head, errorBox(), board(v.marks, v.players, canvasLabel(v)), legend(v),
-      h('p', { class: 'lede' }, `Pass the phone to ${who}. The timer starts when ${who} taps `, h('strong', {}, 'Start my turn'), '.'),
-      drawingAsText(v), h('div', { class: 'spacer' }), btn('Start my turn', () => send({ type: 'begin', by: turnId }), 'primary'), leaveMenu());
+    return playScreen([head, errorBox()], [board(v.marks, v.players, canvasLabel(v)), legend(v)],
+      [h('p', { class: 'lede' }, `Pass the phone to ${who}. The timer starts when ${who} taps `, h('strong', {}, 'Start my turn'), '.'),
+        btn('Start my turn', () => send({ type: 'begin', by: turnId }), 'primary'), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu()]);
   }
   const tm = timerBox();
   if (!mine) {
     startTimer(v, tm.t, tm.f, (left) => { if (left < -3000) send({ type: 'timeout' }); });
-    return wrap(roomBar(), head, errorBox(), tm.el, board(v.marks, v.players, canvasLabel(v)), legend(v),
-      h('p', { class: 'muted', role: 'status' }, `${who} is drawing.`), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu());
+    return playScreen([roomBar(), head, errorBox(), tm.el], [board(v.marks, v.players, canvasLabel(v)), legend(v)],
+      [h('p', { class: 'muted', role: 'status' }, `${who} is drawing.`), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu()]);
   }
   const submit = () => {
     if (!hasDraft(d)) return;
@@ -305,18 +317,17 @@ function drawScreen(v, meId) {
     h('div', { class: 'shapes', role: 'group', 'aria-label': 'Sticker shape' }, SHAPES.map((sh) => h('button', { type: 'button', class: 'f-btn f-btn--secondary shape', 'aria-pressed': String(d.shape === sh), onclick: () => { d.shape = sh; render(); } }, shapeIcon(sh), h('span', {}, sh[0].toUpperCase() + sh.slice(1))))),
     h('div', { class: 'f-btn-row', role: 'group', 'aria-label': 'Sticker size' }, Object.keys(SIZES).map((z) => btn(z[0].toUpperCase() + z.slice(1), () => { d.size = z; render(); }, 'secondary', { 'aria-pressed': String(d.size === z) }))))
     : null;
-  return wrap(roomBar(), head, errorBox(), tm.el,
-    pad({ marks: v.marks, players: v.players, index: i, draft: d, onChange: sync, onConfirm: submit }),
-    h('p', { class: 'muted', id: 'pad-help' }, d.mode === 'line' ? 'Draw one line without lifting your finger. Touching again starts the line over. Then tap Done. On a keyboard, tap Place a sticker and use the arrow keys.' : 'Tap the canvas to place the sticker, then tap Done. On a keyboard, move it with the arrow keys and press Enter.'),
+  return playScreen([roomBar(), head, errorBox(), tm.el],
+    [pad({ marks: v.marks, players: v.players, index: i, draft: d, onChange: sync, onConfirm: submit }), legend(v)],
+    [h('p', { class: 'muted', id: 'pad-help' }, d.mode === 'line' ? 'Draw one line without lifting your finger. Touching again starts the line over. Then tap Done. On a keyboard, tap Place a sticker and use the arrow keys.' : 'Tap the canvas to place the sticker, then tap Done. On a keyboard, move it with the arrow keys and press Enter.'),
     h('div', { class: 'f-btn-row' }, modeBtn('line', 'Draw a line'), modeBtn('sticker', 'Place a sticker')), tools, done,
-    legend(v), drawingAsText(v), leaveMenu());
+    drawingAsText(v), leaveMenu()]);
 }
 
 function voteBody(v, voterId, onLock) {
   const pick = S.ui.pick;
   const lock = btn('Lock in vote', () => onLock(pick), 'primary', pick ? {} : { disabled: true });
-  return [board(v.marks, v.players, canvasLabel(v)),
-    h('p', { class: 'muted' }, 'Tap the player you think is the imposter, then tap Lock in vote. You can’t change your vote after that.'),
+  return [h('p', { class: 'muted' }, 'Tap the player you think is the imposter, then tap Lock in vote. You can’t change your vote after that.'),
     h('ul', { class: 'votes' }, v.players.filter((p) => p.id !== voterId).map((p) => {
       const lines = marksOf(v, p.id);
       return h('li', {}, h('button', { type: 'button', class: 'f-btn f-btn--secondary vote', 'aria-pressed': String(pick === p.id), onclick: () => { S.ui.pick = p.id; render(); } },
@@ -329,13 +340,15 @@ function voteScreen(v, meId, isLocal) {
   if (isLocal) {
     const voter = v.players.find((p) => !v.voted.includes(p.id));
     if (!S.ui.show) return passScreen(v, voter.name, () => { S.ui.show = true; render(); }, 'Start my vote', `Hand the phone to ${voter.name} to vote in secret. Everyone else, look away.`);
-    return wrap(errorBox(), title(`${voter.name}, who is the imposter?`), ...voteBody(v, voter.id, (pick) => send({ type: 'vote', by: voter.id, target: pick })), drawingAsText(v));
+    return playScreen([errorBox(), title(`${voter.name}, who is the imposter?`)], board(v.marks, v.players, canvasLabel(v)),
+      [...voteBody(v, voter.id, (pick) => send({ type: 'vote', by: voter.id, target: pick })), drawingAsText(v)]);
   }
   if (v.voted.includes(meId)) {
-    return wrap(roomBar(), errorBox(), title('Vote locked in'), h('p', { class: 'status', role: 'status' }, `${v.voted.length} of ${v.players.length} have voted.`),
-      board(v.marks, v.players, canvasLabel(v)), h('div', { class: 'spacer' }), S.st.me.host ? btn('Skip waiting', () => send({ type: 'force' })) : null, leaveMenu());
+    return playScreen([roomBar(), errorBox(), title('Vote locked in')], board(v.marks, v.players, canvasLabel(v)),
+      [h('p', { class: 'status', role: 'status' }, `${v.voted.length} of ${v.players.length} have voted.`), h('div', { class: 'spacer' }), S.st.me.host ? btn('Skip waiting', () => send({ type: 'force' })) : null, leaveMenu()]);
   }
-  return wrap(roomBar(), errorBox(), title('Who is the imposter?'), ...voteBody(v, meId, (pick) => send({ type: 'vote', target: pick })), drawingAsText(v), leaveMenu());
+  return playScreen([roomBar(), errorBox(), title('Who is the imposter?')], board(v.marks, v.players, canvasLabel(v)),
+    [...voteBody(v, meId, (pick) => send({ type: 'vote', target: pick })), drawingAsText(v), leaveMenu()]);
 }
 
 function guessScreen(v, meId, isLocal) {
@@ -346,24 +359,25 @@ function guessScreen(v, meId, isLocal) {
     btn('Skip', () => send({ type: 'guess', by: v.suspect, text: '' })));
   const mineToGuess = isLocal || meId === v.suspect;
   if (isLocal && !S.ui.show) return passScreen(v, suspect, () => { S.ui.show = true; render(); }, 'Make my guess', `${suspect} got the most votes. Hand the phone to ${suspect}. Everyone else, look away.`);
-  return wrap(roomBar(), errorBox(), title(mineToGuess ? 'You were caught' : `${suspect} was caught`),
-    h('p', { class: 'lede' }, mineToGuess ? 'The crew found you. Guess the secret word to win anyway.' : `${suspect} is guessing the secret word.`),
-    mineToGuess ? form() : h('p', { class: 'status', role: 'status' }, 'Waiting for the guess.'),
-    h('div', { class: 'spacer' }), !isLocal && S.st.me.host && !mineToGuess ? btn('Skip waiting', () => send({ type: 'force' })) : null, leaveMenu());
+  return screen([title(mineToGuess ? 'You were caught' : `${suspect} was caught`),
+    h('p', { class: 'lede' }, mineToGuess ? 'The crew found you. Guess the secret word to win anyway.' : `${suspect} is guessing the secret word.`)],
+    [roomBar(), errorBox(), mineToGuess ? form() : h('p', { class: 'status', role: 'status' }, 'Waiting for the guess.'),
+    h('div', { class: 'spacer' }), !isLocal && S.st.me.host && !mineToGuess ? btn('Skip waiting', () => send({ type: 'force' })) : null, leaveMenu()]);
 }
 
 function resultScreen(v, scores, isLocal) {
   const r = v.result, crew = r.winner === 'crew';
   const why = { caught: 'The crew caught the imposter, and the guess was wrong.', guessed: 'The crew caught the imposter, but the imposter guessed the word.', escaped: v.tally?.tie ? 'The vote was tied, so nobody was caught.' : 'The crew voted for the wrong player.' }[r.outcome];
   const order = [...v.players].sort((a, b) => (scores[b.id] || 0) - (scores[a.id] || 0));
-  return wrap(roomBar(), errorBox(),
+  return screen([
     h('section', { class: `card verdict${crew ? '' : ' imposter'}`, 'aria-label': 'Result' },
       h('p', { class: 'label' }, 'Result'), h('p', { class: 'role-big' }, crew ? 'Crew wins: imposter caught' : 'Imposter wins'), h('p', { class: 'lede' }, why)),
     h('dl', { class: 'facts' }, h('dt', {}, 'The word was'), h('dd', {}, v.word), h('dt', {}, 'The imposter was'), h('dd', {}, nameOf(v, v.imposter)),
       v.guess?.text ? [h('dt', {}, 'Their guess'), h('dd', {}, v.guess.text)] : null),
+    board(v.marks, v.players, canvasLabel(v)), drawingAsText(v)],
+    [roomBar(), errorBox(),
     title('Votes'),
     h('ul', { class: 'plain' }, v.players.map((p) => h('li', {}, `${p.name}: ${v.tally.counts[p.id]} ${v.tally.counts[p.id] === 1 ? 'vote' : 'votes'}${v.votes[p.id] ? `, voted for ${nameOf(v, v.votes[p.id])}` : ', did not vote'}`))),
-    board(v.marks, v.players, canvasLabel(v)), drawingAsText(v),
     title('Scores'),
     h('ul', { class: 'scores' }, order.map((p) => h('li', { class: 'score' }, h('span', { class: 'score-name' }, p.name), h('span', { class: 'score-val' }, String(scores[p.id] || 0)),
       h('span', { class: 'score-tag' }, r.points[p.id] ? `+${r.points[p.id]} this round` : '')))),
@@ -372,7 +386,7 @@ function resultScreen(v, scores, isLocal) {
       btn('Play again', () => { S.keepScores = true; startLocal(); }, 'primary'),
       btn('Change players', () => { S.screen = 'setup'; S.mode = null; S.keepScores = false; render(); }),
       btn('Imposter Night home', leave), link('All games', HOME))
-      : [h('div', { class: 'rm' }, againRow(client)), leaveMenu()]);
+      : [h('div', { class: 'rm' }, againRow(client)), leaveMenu()]]);
 }
 
 function play() {
@@ -380,7 +394,7 @@ function play() {
   if (!isLocal && !S.st) return waitPage();
   const meId = isLocal ? null : S.st.me?.id;
   const v = isLocal ? E.viewFor(S.game, null) : S.st.game;
-  if (!v) return wrap(roomBar(), h('p', { class: 'status', role: 'status' }, 'Getting the game ready.'));
+  if (!v) return screen(h('p', { class: 'status', role: 'status' }, 'Getting the game ready.'), roomBar());
   if (!isLocal && S.st.me?.waiting && v.phase !== 'result') return watchScreen(v);
   switch (v.phase) {
     case 'reveal': return revealScreen(v, meId, isLocal);
@@ -392,12 +406,12 @@ function play() {
 }
 
 // A phone that slept or reloaded, on its way back into its room.
-const waitPage = () => wrap(h('p', { class: 'status', role: 'status' }, `Getting back into room ${client.S.code || ''}.`), errorBox(), h('div', { class: 'spacer' }), btn('Back', roomsBack));
+const waitPage = () => screen(h('p', { class: 'status', role: 'status' }, `Getting back into room ${client.S.code || ''}.`), [errorBox(), h('div', { class: 'spacer' }), btn('Back', roomsBack)]);
 const screens = { home, how, setup, rooms: roomsPage, lobby: () => (S.st ? lobby() : waitPage()), play, wait: waitPage };
 let lastKey = '';
 function render() {
   clearInterval(S.timer);
-  keepFocus(() => { app.replaceChildren(screens[S.screen]()); });
+  keepFocus(() => { app.replaceChildren(topBar(openHelp), screens[S.screen]()); });
   // A new screen or phase starts at the top of the page; a redraw of the same one keeps the scroll.
   const key = `${S.screen}|${S.game?.phase}|${S.game?.turn}|${S.st?.game?.phase}|${S.st?.game?.turn}|${S.ui.show}`;
   if (key !== lastKey) { lastKey = key; window.scrollTo(0, 0); }

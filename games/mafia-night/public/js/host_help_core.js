@@ -8,15 +8,15 @@ export const markHelpSeen = (key) => { try { localStorage.setItem(key, '1'); } c
 
 // The (?) button: 44px via .icon-btn. `icon` is the already-rendered icon markup.
 export const helpButton = (icon, label = 'What do I do now?', action = 'openHostHelp') =>
-  `<button type="button" class="icon-btn host-help-btn" data-a="${action}" aria-label="${esc(label)}" title="${esc(label)}">${icon}</button>`;
+  `<button type="button" class="f-btn f-btn--secondary icon-only host-help" data-a="${action}" aria-label="${esc(label)}" title="${esc(label)}">${icon}</button>`;
 
 // The per-phase sheet. help = { title, lines[] }. `replay` is the label of the "show the walkthrough again" button.
 export function helpSheet(help, { icons, replay = 'How hosting works', close = 'closeHostHelp', replayAction = 'hhReplay' }) {
   return `<div class="sheet-bg" data-a="${close}"><div class="sheet is-entering host-help-sheet" role="dialog" aria-modal="true" aria-labelledby="hh-title" data-stop>
     <div class="sheet-grab"></div>
-    <div class="sheet-head"><h2 class="sheet-title" id="hh-title">${esc(help.title)}</h2><button type="button" class="icon-btn x-btn" data-a="${close}" aria-label="Close">${icons.x}</button></div>
+    <div class="f-sheet__head sheet-head"><h2 class="f-sheet__title sheet-title" id="hh-title">${esc(help.title)}</h2><button type="button" class="f-sheet__close" data-a="${close}" aria-label="Close">${icons.x}</button></div>
     <ol class="hh-lines">${help.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ol>
-    <div class="btn-row"><button type="button" class="btn ghost" data-a="${replayAction}">${esc(replay)}</button><button type="button" class="btn" data-a="${close}">Done</button></div>
+    <div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="${replayAction}">${esc(replay)}</button><button type="button" class="f-btn f-btn--secondary" data-a="${close}">Done</button></div>
   </div></div>`;
 }
 
@@ -32,6 +32,6 @@ export function walkthrough(cards, i, { dir = 1, label = 'How hosting works', cl
       ${c.lines.map((l) => `<p class="hw-line">${esc(l)}</p>`).join('')}
     </div>
     <div class="hw-dots" aria-hidden="true">${cards.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="btn-row hw-actions">${i > 0 ? `<button type="button" class="btn ghost" data-a="${back}">Back</button>` : `<button type="button" class="btn ghost" data-a="${close}">Skip</button>`}<button type="button" class="btn" data-a="${next}">${last ? 'Done' : 'Next'}</button></div>
+    <div class="f-btn-row hw-actions">${i > 0 ? `<button type="button" class="f-btn f-btn--secondary" data-a="${back}">Back</button>` : `<button type="button" class="f-btn f-btn--secondary" data-a="${close}">Skip</button>`}<button type="button" class="f-btn f-btn--secondary" data-a="${next}">${last ? 'Done' : 'Next'}</button></div>
   </div></div>`;
 }

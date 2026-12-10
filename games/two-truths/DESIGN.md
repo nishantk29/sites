@@ -19,10 +19,17 @@ Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px cor
 ## Buttons and controls
 
 - Three looks only: filled primary (accent, ink outline), outlined secondary, red-outlined danger (Remove, End game). 3px border, 4px corners, weight 700, sentence case, no pills.
-- One primary per screen, always in the bottom bar within thumb reach; 52px high. Everything else is at least 44px.
+- One primary per screen, in the bottom bar within thumb reach on a phone (at the end of the side pane on a laptop); 52px high. Everything else is at least 44px.
 - Choices (radio options and name chips) are labels with a hidden native input. A picked name takes the primary look (accent fill with a tick), like the hub's pressed filter, not a fourth button style.
 - Focus is a 3px ink outline offset 3px.
 - No exclamation marks. No emoji; the home mark is a flat inline SVG (two solid bars, one outlined bar for the lie).
+
+## Page shell
+
+- Every page and screen wears the standard top bar (`public/js/header.js`, `help.html`, `404.html`): All games on the left, the name in the middle, Help on the right. In the game, Help opens How to play in place and its Back returns to the same screen, so a game in progress isn't lost; `/help` is the same text as its own page.
+- Every screen is the kit's two panes (`.f-wrap`, `.f-pane--lead`, `.f-pane--side`): the title, hero or prompt leads; the form, list and buttons follow. They stack on a phone and sit side by side from 60rem wide and on a phone held sideways, as on Last Letter. There the bottom bar is no longer sticky, so it never covers the choices above it.
+- In a game the play bar under the top bar holds the round and End game (one phone) or the room Menu (everyone's phones). It spans both panes.
+- The 404 is the kit's template.
 
 ## Surfaces and type
 
@@ -42,7 +49,7 @@ None.
 
 Play on everyone’s phones uses the shared room screens from `packages/rooms` (make or join a room, the lobby with its code card, the room bar, Take over as Host, phone settings). Do not edit `public/rooms` or `src/rooms` here; edit the package and run `npm run sync-kit`.
 
-- The make, join and lobby screens use a wider column (`.wrap.room-wide`, 64rem), so the lobby goes to two columns on a laptop. The game screens keep the 40rem column of the single-phone game.
-- Each game screen has the same shape as on one phone: the round header, the title, the prompt card or the statements, and the sticky bottom bar with at most one primary. The header's Menu opens the steps, the players, Leave game, End this game (Host) and this phone's settings, with Back to the game as its one primary.
+- The make, join and lobby screens use the same two panes: the hero or the room code leads, the forms or the players follow.
+- Each game screen has the same shape as on one phone: the play bar, the title, the prompt card or the statements, then the room bar, choices and bottom bar with at most one primary. The play bar's Menu opens the steps, the players, Leave game, End this game (Host) and this phone's settings, with Back to the game as its one primary.
 - The storyteller's screen holds three optional statement fields and the lie picker; Start the timer stays disabled until a lie is marked. The vote uses the same radio choices as the setup screen.
 - Phone settings are animations, vibration, sound and keep the screen on. The storyteller's phone buzzes when their turn starts, and every phone buzzes and beeps once when the time is up.

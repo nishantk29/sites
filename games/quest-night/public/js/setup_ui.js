@@ -25,27 +25,27 @@ export function roleRows(roles, glyph, esc) {
 // The reason line and Next button. A disabled Next stays focusable and names why through aria-describedby.
 function dock(step, problem, esc, label) {
   const why = problem ? `<p class="cs-why" id="cs-why" role="note">${esc(problem.text)} ${problem.fix ? `<button type="button" class="cs-link" data-a="csFix" data-go="${problem.fix.go}" ${problem.fix.focus ? `data-focus="${problem.fix.focus}"` : ''}>${esc(problem.fix.label)}</button>` : ''}</p>` : '';
-  return `<div class="cs-dock">${why}<button type="button" class="cs-btn" data-a="${step === 3 ? 'csDeal' : 'csNext'}" ${problem ? 'aria-disabled="true" aria-describedby="cs-why"' : ''}>${esc(label || nextLabel(step))}</button></div>`;
+  return `<div class="cs-dock">${why}<button type="button" class="f-btn f-btn--primary cs-go" data-a="${step === 3 ? 'csDeal' : 'csNext'}" ${problem ? 'aria-disabled="true" aria-describedby="cs-why"' : ''}>${esc(label || nextLabel(step))}</button></div>`;
 }
 
 export function progress(step) {
   const dots = SETUP_STEPS.map((name, i) => `<li><button type="button" class="cs-dot ${i === step ? 'now' : i < step ? 'done' : ''}" data-a="csGo" data-s="${i}" aria-label="${name}, step ${i + 1}${i === step ? ', current' : i < step ? ', done' : ''}" ${i === step ? 'aria-current="step"' : ''} ${i > step ? 'aria-disabled="true" tabindex="-1"' : ''}>${i + 1}</button></li>`).join('');
-  return `<div class="cs-top">${step > 0 ? `<button type="button" class="cs-back" data-a="csBack">${CHEV_L}Back</button>` : '<span></span>'}<div class="cs-prog"><ol>${dots}</ol><span>Step ${step + 1} of ${SETUP_STEPS.length}: ${SETUP_STEPS[step]}</span></div></div>`;
+  return `<div class="cs-top">${step > 0 ? `<button type="button" class="f-btn f-btn--secondary sm cs-back" data-a="csBack">${CHEV_L}Back</button>` : '<span></span>'}<div class="cs-prog"><ol>${dots}</ol><span>Step ${step + 1} of ${SETUP_STEPS.length}: ${SETUP_STEPS[step]}</span></div></div>`;
 }
 
-const hd = (t, sub, esc) => `<header class="cs-head"><h1 class="cs-h" tabindex="-1" id="cs-h">${esc(t)}</h1>${sub ? `<p class="cs-sub">${esc(sub)}</p>` : ''}</header>`;
+const hd = (t, sub, esc) => `<div class="cs-head"><h1 class="cs-h" tabindex="-1" id="cs-h">${esc(t)}</h1>${sub ? `<p class="cs-sub">${esc(sub)}</p>` : ''}</div>`;
 
 // ---- step 1: Players
 function stepPlayers(c) {
   const { v, esc, ui, glyph, draft, link } = c;
   const seats = v.players;
-  const chips = seats.map((p) => `<li class="cs-chip ${p.watch ? 'is-off' : ''}"><span class="cs-ini">${esc((p.name[0] || '?').toUpperCase())}</span><span class="cs-nm">${esc(p.name)}${p.host ? '<small>Host</small>' : ''}${p.watch ? '<small>sits out</small>' : ''}</span>${p.phoneless ? '' : `<span class="cs-dev" title="On their own phone" role="img" aria-label="on their own phone">${ui('phone')}</span>`}${p.host ? '' : `<button type="button" class="cs-x" data-a="kick" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ui('x')}</button>`}</li>`).join('');
+  const chips = seats.map((p) => `<li class="cs-chip ${p.watch ? 'is-off' : ''}"><span class="cs-ini">${esc((p.name[0] || '?').toUpperCase())}</span><span class="cs-nm">${esc(p.name)}${p.host ? '<small>Host</small>' : ''}${p.watch ? '<small>sits out</small>' : ''}</span>${p.phoneless ? '' : `<span class="cs-dev" title="On their own phone" role="img" aria-label="on their own phone">${ui('phone')}</span>`}${p.host ? '' : `<button type="button" class="f-btn f-btn--secondary ico cs-x" data-a="kick" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ui('x')}</button>`}</li>`).join('');
   const n = seats.filter((p) => !p.watch).length;
   return `${hd('Who’s playing?', '', esc)}
     <div class="cs-code"><span>Players join with code <b class="cs-code-v">${esc(v.code)}</b></span><span class="cs-code-act"><button type="button" class="cs-link" data-a="qrFull" data-link="${esc(link)}" data-code="${esc(v.code)}">Show QR code</button><button type="button" class="cs-link" data-a="copy" data-link="${esc(link)}">Copy link</button></span></div>
     <div class="cs-count"><b>${n} ${plural(n, 'player', 'players')}</b><span>${ui('phone')} joined on their own phone</span></div>
     <ul class="cs-chips">${chips}</ul>
-    <div class="cs-add"><input id="cs-name" data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" enterkeyhint="done" autocomplete="off" value="${esc(draft.seatName || '')}"><button type="button" class="cs-sec" data-a="addSeat">Add</button></div>
+    <div class="cs-add"><input id="cs-name" class="f-input" data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" enterkeyhint="done" autocomplete="off" value="${esc(draft.seatName || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="addSeat">Add</button></div>
     <p class="cs-callout">${ui('phone')} A name you add here plays on this phone.</p>`;
 }
 
@@ -114,7 +114,7 @@ export function presetsPage(c) {
   const { esc, n, saved, pickedId } = c;
   const rec = PRESETS[0];
   const rest = PRESETS.slice(1);
-  return `<section class="cs cs-page" aria-label="Presets"><div class="cs-top"><button type="button" class="cs-back" data-a="presetsBack">${CHEV_L}Back</button></div>
+  return `<section class="cs cs-page" aria-label="Presets"><div class="cs-top"><button type="button" class="f-btn f-btn--secondary sm cs-back" data-a="presetsBack">${CHEV_L}Back</button></div>
     <div class="cs-view"><div class="cs-card">${hd('Presets', `${n} ${plural(n, 'player', 'players')}. Tap one to see what it sets.`, esc)}
     <h2 class="pr-group">Recommended for ${n}</h2><ul class="pr-list">${presetRow(rec, n, c, pickedId === rec.id)}</ul>
     <h2 class="pr-group">Built in</h2><ul class="pr-list">${rest.map((p) => presetRow(p, n, c, pickedId === p.id)).join('')}</ul>
@@ -132,10 +132,10 @@ export function previewBody(p, n, { esc, glyph }) {
 // ---- customize page
 export function customizePage(c) {
   const { esc, n, steppers, draft, st } = c;
-  return `<section class="cs cs-page" aria-label="Customize"><div class="cs-top"><button type="button" class="cs-back" data-a="presetsBack">${CHEV_L}Back</button></div>
+  return `<section class="cs cs-page" aria-label="Customize"><div class="cs-top"><button type="button" class="f-btn f-btn--secondary sm cs-back" data-a="presetsBack">${CHEV_L}Back</button></div>
     <div class="cs-view"><div class="cs-card">${hd('Customize', `For ${n} ${plural(n, 'player', 'players')}. Turn roles on or off.`, esc)}
-    <div class="cs-add cs-save"><input data-i="presetName" maxlength="24" placeholder="Name this setup" aria-label="Name this setup" autocomplete="off" value="${esc(draft.presetName || '')}"><button type="button" class="cs-sec" data-a="savePreset" ${st.list.error ? 'aria-disabled="true"' : ''}>Save preset</button></div>
+    <div class="cs-add cs-save"><input class="f-input" data-i="presetName" maxlength="24" placeholder="Name this setup" aria-label="Name this setup" autocomplete="off" value="${esc(draft.presetName || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="savePreset" ${st.list.error ? 'aria-disabled="true"' : ''}>Save preset</button></div>
     ${steppers}
     <p class="cs-callout">Saved presets stay on this phone only.</p></div></div>
-    <div class="cs-dock"><button type="button" class="cs-btn" data-a="presetsBack">Done</button></div></section>`;
+    <div class="cs-dock"><button type="button" class="f-btn f-btn--primary cs-go" data-a="presetsBack">Done</button></div></section>`;
 }

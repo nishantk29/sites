@@ -127,8 +127,6 @@
       "reusedCode": [
         { "name": "game-icons.net role icons (via @iconify-json/game-icons)", "licence": "CC BY 3.0", "url": "https://game-icons.net", "files": ["public/js/role_icons.js", "public/icons/roles.svg"] },
         { "name": "Phosphor Icons (via @iconify-json/ph)", "licence": "MIT", "url": "https://phosphoricons.com", "files": ["public/js/ui_icons.js"] },
-        { "name": "Limelight (shipped as Mafia Deco)", "licence": "SIL Open Font License 1.1", "url": "https://fonts.google.com/specimen/Limelight", "files": ["public/fonts/mafia-deco-400-core.woff2", "public/fonts/mafia-deco-400-ext.woff2", "scripts/fonts/OFL-Limelight.txt"] },
-        { "name": "Alegreya Sans (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fonts.google.com/specimen/Alegreya+Sans", "files": ["public/fonts/alegreya-sans-400-print.woff2", "public/fonts/alegreya-sans-700-print.woff2"] },
         { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] }
       ],
       "note": "Role names, the theme words and the rules are the Mafia and Werewolf family's own. The role-gap helper in scripts reads role names from mafia.gg and mafiarole.com, but copies none of their code. Some roles take ideas from the EpicMafia community, written in the app's own words. The Mafia and Werewolf origins are recorded from the repo's own description. Designer credits are left blank until they are checked against a source."

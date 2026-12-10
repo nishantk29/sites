@@ -16,7 +16,7 @@ import { rolesInGame, rolesSeats, rolesSheetBody, rolesChip } from './roles_shee
 import { makeSetup } from './setup_flow.js';
 import { openSheet, closeSheets } from './sheets.js';
 import { hostNav } from './host-nav.js';
-import { errorBody, errorButtons, crashHtml, FATAL, ENDED } from './error-screen.js';
+import { errorBody, errorButtons, crashHtml, FATAL, ENDED, topBar } from './error-screen.js';
 import { wakeReconnect } from './wake.js';
 import { backClosesSheets } from './back-sheet.js';
 import { morph } from './morph.js';
@@ -171,7 +171,7 @@ const errorScreen = ({ title, line, icon = 'warning' }) => errorBody({ title, li
 function crash() {
   try { $html.dataset.phase = 'home'; $app.innerHTML = crashHtml(); } catch { /* nothing more to do */ }
 }
-const nothingShown = () => !$app.querySelector('main,.layout,.appbar');
+const nothingShown = () => !$app.querySelector('main,.layout,.f-header');
 addEventListener('error', () => { if (nothingShown()) crash(); });
 addEventListener('unhandledrejection', () => { if (nothingShown()) crash(); });
 
@@ -184,7 +184,7 @@ function screen() {
   const banner = !S.conn ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status">${ui('wifi-off')} Reconnecting… Your seat and role are kept.${S.connLong ? errorButtons() : ''}</div>` : '';
   const v = S.view;
   if (!v) {
-    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + `<main class="wrap"><div class="empty">${art('table')}<p>Opening the room…</p></div></main>`;
+    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + `${topBar()}<main id="main" class="wrap"><div class="empty">${art('table')}<p>Opening the room…</p></div></main>`;
     return banner + joinForm();
   }
   if (v.kind === 'screen') return banner + tableScreen(v);
@@ -195,22 +195,12 @@ function screen() {
 const carousel = (cls, label, slides) => `<div class="car" role="group" aria-roledescription="carousel" aria-label="${label}">
   <ol class="${cls} car-track" tabindex="0">${slides.map((x, i) => `<li class="car-slide" aria-label="${i + 1} of ${slides.length}">${x}</li>`).join('')}</ol>
   <div class="car-dots">${slides.map((_, i) => `<button type="button" class="car-dot${i ? '' : ' on'}" data-a="slide" data-i="${i}" aria-label="Go to ${i + 1} of ${slides.length}"></button>`).join('')}</div></div>`;
-const dimBtn = (label = '') => `<button type="button" class="icon-btn dim-btn${label ? ' has-label' : ''}" data-a="dim" aria-pressed="${$html.dataset.dim === '1'}" aria-label="Low-light mode" title="Low-light mode"><svg class="dim-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path class="moon" d="M20 15.5A9 9 0 0 1 8.5 4a9 9 0 1 0 11.5 11.5z"/><g class="lamp"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" fill="none"/></g></svg>${label}</button>`;
-
-// ==== Header block ====================================================================================================
-// The Game Night top bar: one "All games" link, nothing else. Kept in this one block (CSS: the "Header block" in
-// transit.css) so the shared family header can replace it later without touching the rest of the page.
-const HUB = 'https://gamenight.hatethespurs.com/';
-const hubLink = `<a class="hub-link" href="${HUB}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>All games</a>`;
-const topBar = () => `<header class="f-header gn-top"><nav aria-label="Game Night">${hubLink}</nav></header>`;
-// ==== end of the Header block =========================================================================================
+const dimBtn = (label = '') => `<button type="button" class="f-btn f-btn--secondary dim-switch${label ? ' has-label' : ''}" data-a="dim" aria-pressed="${$html.dataset.dim === '1'}" aria-label="Low-light mode" title="Low-light mode"><svg class="dim-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path class="moon" d="M20 15.5A9 9 0 0 1 8.5 4a9 9 0 1 0 11.5 11.5z"/><g class="lamp"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" fill="none"/></g></svg>${label}</button>`;
 
 // One footer for every page: the low-light switch, then the licences behind a Credits link. The game list lives on the hub.
 function siteFooter() {
-  return `<footer class="site-foot"><div class="foot-row">${dimBtn("Low light")}<details class="credits-box"><summary>Credits</summary><p>Every board icon in this game was drawn for it. Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></div></footer>`;
+  return `<footer class="f-footer"><div class="f-footer__in foot-row">${dimBtn("Low light")}<details class="credits-box"><summary>Credits</summary><p class="f-muted">Every board icon in this game was drawn for it. Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></div></footer>`;
 }
-// The same mask, small and still, as the game's mark in the in-game bar (it replaced the old sun, 2026-12-09).
-const bossMark = () => `<svg class="gc-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="gm-face" d="M18 46Q60 18 102 46Q102 84 60 108Q18 84 18 46Z"/><path class="gm-eye" d="M32 58Q42 50 52 58Q42 66 32 58Z"/><path class="gm-eye" d="M68 58Q78 50 88 58Q78 66 68 58Z"/><path class="gm-smile" d="M46 84Q60 92 74 84" fill="none" stroke-linecap="round"/></svg>`;
 // Boss, the gilded mask on the home screen: the Boss hides behind it. A tap tilts it; the blink is one-shot, so nothing loops.
 function bossMask() {
   return `<svg class="gc-mask" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
@@ -227,33 +217,31 @@ document.addEventListener('click', (e) => { const m = e.target.closest?.('.gc-ma
 
 function home() {
   const mine = Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}.player.`)).map((k) => k.slice(KEY.length + 8));
-  return `<main class="wrap home duo">
-    ${topBar()}
-    <div class="pane lead"><section class="hero tall home-hero">${bossMask()}
-      <p class="home-meta">5 to 10 players, one phone each</p><h1 class="wordmark">The Gilded Chamber</h1>
-      <p class="lede">Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss.</p>
-      <p class="lede-sub">Vote in governments and pass policies. Find the Boss before they take over.</p>
+  return `${topBar()}<main id="main" class="f-wrap home">
+    <div class="f-pane f-pane--lead"><section class="f-hero home-hero">${bossMask()}
+      <p class="home-meta">5 to 10 players, one phone each</p><h1 class="f-h1">The Gilded Chamber</h1>
+      <p class="f-lede">Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss.</p>
+      <p class="f-text">Vote in governments and pass policies. Find the Boss before they take over.</p>
       <div class="pile" role="img" aria-label="The policy pile holds 6 Reforms and 11 Decrees"><span class="pile-r"><b>6</b>Reforms</span><span class="pile-d"><b>11</b>Decrees</span></div>
     </section></div>
-    <div class="pane side"><div class="home-paths">
-      <section class="path"><h2 class="path-title">Join a game</h2>
-        <div class="join-row"><label class="field"><span>Room code</span><input class="code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="ABCDEF" value="${esc(S.ui.draft.joinCode || '')}"></label>
-        <button type="button" class="btn ghost" data-a="goJoin">Join</button></div></section>
-      <section class="path"><h2 class="path-title">Host a game</h2>
-        <p class="muted">Play too, or just run the table. Everyone else joins with a 6-letter code.</p>
-        <label class="field"><span>Your name</span><input data-i="hostName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.hostName || store.get(`${KEY}.name`) || '')}"></label>
-        ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Rejoin <b class="code">${esc(c)}</b></a><button type="button" class="resume-x" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget room ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}
-        <button type="button" class="btn big" data-a="host">Host a game</button></section>
-      <h2 class="path-title how-title">How to play</h2>
-      <ol class="how" aria-label="How to play, 4 steps">${[
+    <div class="f-pane f-pane--side">
+      <section class="f-box f-card"><h2 class="f-card__title">Join a game</h2>
+        <div class="join-row"><label class="f-field"><span class="f-label">Room code</span><input class="f-input code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="ABCDEF" value="${esc(S.ui.draft.joinCode || '')}"></label>
+        <button type="button" class="f-btn f-btn--secondary" data-a="goJoin">Join</button></div></section>
+      <section class="f-box f-card"><h2 class="f-card__title">Host a game</h2>
+        <p class="f-muted">Play too, or just run the table. Everyone else joins with a 6-letter code.</p>
+        <label class="f-field"><span class="f-label">Your name</span><input class="f-input" data-i="hostName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.hostName || store.get(`${KEY}.name`) || '')}"></label>
+        ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Rejoin <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary resume-x" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget room ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}
+        <button type="button" class="f-btn f-btn--primary" data-a="host">Host a game</button></section>
+      <section class="f-box f-card"><h2 class="f-card__title">How to play</h2>
+      <ol class="f-rules how" aria-label="How to play, 4 steps">${[
         '<h3>Roles</h3><p>Everyone gets a secret role. Most are Loyalists. The rest are the Syndicate, and one of them is the Boss.</p>',
         '<h3>Vote</h3><p>Each round the Speaker nominates a Chancellor, and everyone votes Aye or Nay. More Ayes than Nays elects them.</p>',
         '<h3>Pass</h3><p>The Speaker draws three policies and passes two to the Chancellor, who enacts one. Some Decrees give the Speaker a power.</p>',
-        '<h3>Win</h3><p>Loyalists win with five Reforms or by executing the Boss. The Syndicate win with six Decrees, or by electing the Boss as Chancellor after three Decrees.</p>'].map((x) => `<li>${x}</li>`).join('')}</ol>
-      <a class="rules-link" href="#/faq"><span><b>Questions and answers</b><small>How each role works, plus the edge cases.</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></a>
+        '<h3>Win</h3><p>Loyalists win with five Reforms or by executing the Boss. The Syndicate win with six Decrees, or by electing the Boss as Chancellor after three Decrees.</p>'].map((x) => `<li>${x}</li>`).join('')}</ol></section>
+      <ul class="f-list"><li><a class="f-row" href="#/faq"><span class="f-row__main"><b>Questions and answers</b><br><span class="f-row__meta">How each role works, plus the edge cases.</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></a></li></ul>
     </div>
-    ${siteFooter()}</div>
-  </main>`;
+  </main>${siteFooter()}`;
 }
 
 const powerRow = (n) => POWERS[n].map((p) => (p ? POWER_TEXT[p][0] : 'No power')).join(', ');
@@ -261,17 +249,16 @@ const CARD_GALLERY = [['loyalistRole', 'Loyalist', 'Most of the table. Knows not
   ['reform', 'Reform', 'Five win it for the Loyalists.'], ['decree', 'Decree', 'Six win it for the Syndicate.'], ['loyalistParty', 'Loyalist party', 'What an Inquiry shows.'], ['syndicateParty', 'Syndicate party', 'The Boss shows this too.']];
 function rulesPage() {
   const rows = Object.keys(TEAMS).map((n) => `<tr><td>${n}</td><td>${TEAMS[n][0]}</td><td>${TEAMS[n][1]} + the Boss</td><td>${powerRow(n)}</td></tr>`).join('');
-  return `<main class="wrap game rules duo">
-    ${topBar()}
-    <div class="pane lead"><section class="hero"><h1 class="wordmark" tabindex="-1">How to play</h1>
-      <p class="lede">Pass your side’s policies: five Reforms for the Loyalists, six Decrees for the Syndicate.</p></section>
-      <p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/faq">Questions and answers</a></p></div>
-    <div class="pane side">
-    <section class="stage"><h2 class="block-title">Who plays</h2>
+  return `${topBar()}<main id="main" class="f-wrap rules">
+    <div class="f-pane f-pane--lead"><section class="f-hero"><h1 class="f-h1" tabindex="-1">How to play</h1>
+      <p class="f-lede">Pass your side’s policies: five Reforms for the Loyalists, six Decrees for the Syndicate.</p></section>
+      <div class="f-btn-row"><a class="f-btn f-btn--secondary" href="#/">${ui('back')} Gilded Chamber home</a><a class="f-btn f-btn--secondary" href="#/faq">Questions and answers</a></div></div>
+    <div class="f-pane f-pane--side">
+    <section class="f-box f-card"><h2 class="f-card__title">Who plays</h2>
       <p>Everyone gets a secret role. Most of you are <b class="t-reform">Loyalists</b>. The rest are <b class="t-cabal">the Syndicate</b>, and one of them is <b class="t-cabal">the Boss</b>. The Syndicate know each other and who the Boss is. The Boss only knows the Syndicate in 5 and 6 player games. Loyalists know nothing, so they have to work out who to trust.</p>
       <p>One person taps <b>Host a game</b> and shares the 6-letter code. Everyone else enters the code on their own phone and taps <b>Join</b>. The host can play too, or just run the table.</p>
-      <h2 class="block-title">One round</h2>
-      <ol class="how" aria-label="One round">${[
+      <h2 class="f-card__title">One round</h2>
+      <ol class="f-rules" aria-label="One round">${[
         'Tap <b>See my role</b>, then press and hold your card to look. Tap <b>I’m ready</b>. The first round starts when everyone is ready.',
         'Each round one player is the Speaker. The Speaker taps another player to nominate them as Chancellor. The two players from the last elected government can’t be nominated (once five or fewer players are left, only the last Chancellor is barred).',
         'Everyone still in the game votes <b>Aye</b> or <b>Nay</b>. If there are more Ayes than Nays, the government is elected. A tie fails.',
@@ -279,40 +266,38 @@ function rulesPage() {
         'If the government is elected, the Speaker sees three policies, taps one and taps <b>Discard this policy</b>. The Chancellor gets the other two, taps one and taps <b>Enact this policy</b>. No talking while you do this. The pile holds 6 Reforms and 11 Decrees.',
         'Some Decrees give the Speaker a power, shown on the board. Once five Decrees are down, the Chancellor can tap <b>Propose veto</b>. If the Speaker agrees, both policies are thrown out and Unrest moves one step.',
         'Then the next player in seat order becomes Speaker, and a new round starts.'].map((x) => `<li><p>${x}</p></li>`).join('')}</ol>
-      <p class="muted">For example, Priya is the Speaker and nominates Sam. The vote is 4 Aye, 3 Nay, so they are elected. Priya draws two Decrees and a Reform and discards a Decree. Sam enacts a Decree. Priya says Sam got a Reform and a Decree. Sam says Priya passed two Decrees. Now the table has to decide who is lying.</p>
-      <h2 class="block-title">How it ends</h2>
+      <p class="f-muted">For example, Priya is the Speaker and nominates Sam. The vote is 4 Aye, 3 Nay, so they are elected. Priya draws two Decrees and a Reform and discards a Decree. Sam enacts a Decree. Priya says Sam got a Reform and a Decree. Sam says Priya passed two Decrees. Now the table has to decide who is lying.</p>
+      <h2 class="f-card__title">How it ends</h2>
       <p>The game ends the moment one side wins. The Loyalists win with five Reforms, or by executing the Boss. The Syndicate win with six Decrees, or if the Boss is elected Chancellor once three Decrees are on the board.</p>
       <p>Playing with real cards? In setup, pick <b>One phone</b>. Everyone votes and passes tiles at the table, and the host enters each result, so the host’s phone keeps the board.</p>
     </section>
-    <section class="stage cards-gallery"><h2 class="block-title">The cards</h2>
-      <p class="muted">Swipe to see every card the app shows.</p>
+    <section class="f-box f-card cards-gallery"><h2 class="f-card__title">The cards</h2>
+      <p class="f-muted">Swipe to see every card the app shows.</p>
       ${carousel('cards', 'The cards, swipe to browse', CARD_GALLERY.map(([k, t, d]) => `<figure class="gal-card">${cardArt(k)}<figcaption><b>${t}</b>${d}</figcaption></figure>`))}</section>
-    <section class="stage"><h2 class="block-title">Table sizes and powers</h2>
-      <div class="table-scroll"><table class="sizes"><thead><tr><th>Players</th><th>Loyalists</th><th>Syndicate</th><th>Decrees 1 to 5</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <section class="f-box f-card"><h2 class="f-card__title">Table sizes and powers</h2>
+      <div class="f-table-wrap"><table class="f-table sizes"><thead><tr><th>Players</th><th>Loyalists</th><th>Syndicate</th><th>Decrees 1 to 5</th></tr></thead><tbody>${rows}</tbody></table></div>
       <ul class="tips">${Object.entries(POWER_TEXT).map(([k, [t, d]]) => `<li>${art(POWER_ART[k])} <b>${t}.</b> ${esc(d)}</li>`).join('')}</ul></section>
-    ${siteFooter()}</div>
-  </main>`;
+    </div>
+  </main>${siteFooter()}`;
 }
 
 function joinForm() {
-  return `<main class="wrap join duo">
-    ${topBar()}
-    <div class="pane lead"><section class="hero"><p class="home-meta">The Gilded Chamber</p><h1 class="wordmark" tabindex="-1">Join room <span class="code">${esc(S.code)}</span></h1></section></div>
-    <div class="pane side">
-      <label class="field"><span>Your name</span><input data-i="joinName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.joinName || store.get(`${KEY}.name`) || '')}"></label>
-      <p class="muted">If the game has started, you’ll watch unless the host opens a seat for you.</p>
-      <div class="dock"><button type="button" class="btn big" data-a="join">Join</button><a class="btn ghost" href="#/">Back</a></div>
-    </div></main>`;
+  return `${topBar()}<main id="main" class="f-wrap join">
+    <div class="f-pane f-pane--lead"><section class="f-hero"><p class="home-meta">The Gilded Chamber</p><h1 class="f-h1" tabindex="-1">Join room <span class="code">${esc(S.code)}</span></h1></section></div>
+    <div class="f-pane f-pane--side"><section class="f-box f-card">
+      <label class="f-field"><span class="f-label">Your name</span><input class="f-input" data-i="joinName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.joinName || store.get(`${KEY}.name`) || '')}"></label>
+      <p class="f-muted">If the game has started, you’ll watch unless the host opens a seat for you.</p>
+      <div class="f-btn-row"><button type="button" class="f-btn f-btn--primary" data-a="join">Join</button><a class="f-btn f-btn--secondary" href="#/">Back</a></div>
+    </section></div></main>${siteFooter()}`;
 }
 
 const PHASE = { lobby: ['Gathering', 'table'], reveal: ['Secret roles', 'cards'], nominate: ['Nomination', 'gavel'], vote: ['Election', 'hand'],
   check: ['A question', 'question'], legislate: ['Session', 'rules'], chaos: ['Unrest', 'warning'], power: ['Power', 'sparkle'], over: ['Game over', 'trophy'] };
-const rolesChipBtn = (v) => { const c = rolesChip(v); return `<button type="button" class="roles-chip" data-a="roles" aria-label="${esc(c.label)}">${esc(c.text)}</button>`; };
+const rolesChipBtn = (v) => { const c = rolesChip(v); return `<button type="button" class="f-btn f-btn--secondary roles-chip" data-a="roles" aria-label="${esc(c.label)}">${esc(c.text)}</button>`; };
 function appbar(v) {
   const [label, icon] = PHASE[v.phase] || ['', 'game'];
-  return `<header class="appbar"><a class="appbar-mark" href="#/" aria-label="The Gilded Chamber home">${bossMark()}</a>
-    <div class="appbar-title"><span class="ab-word">Room </span><span class="code">${esc(v.code)}</span></div>
-    ${T.timerChip(v)}${rolesChipBtn(v)}${dimBtn()}<span class="phase-badge">${ui(icon)}<span class="pb-t">${label}</span></span></header>`;
+  return topBar(`<span class="ab-word">Room </span><span class="code">${esc(v.code)}</span>`,
+    `${T.timerChip(v)}${rolesChipBtn(v)}${dimBtn()}<span class="phase-badge">${ui(icon)}<span class="pb-t">${label}</span></span>`);
 }
 
 const nameOf = (v, id) => v.players.find((p) => p.id === id)?.name || '?';
@@ -327,7 +312,7 @@ function layout(v) {
   const open = !!S.ui.toolsOpen;
   const side = sideKey === 'tools' ? T.toolsPane(v) : sideKey === 'host' ? hostPane(v) : T.chatPane(v);
   return `<div class="layout" data-tab="${tab}"${open ? ' inert' : ''}>
-    <main class="col col-main wrap game" data-pane="game">${v.paused ? `<p class="note is-warn">${ui('pause')} The host paused the game.</p>` : ''}${main}</main>
+    <main id="main" class="col col-main wrap game" data-pane="game">${v.paused ? `<p class="note is-warn">${ui('pause')} The host paused the game.</p>` : ''}${main}</main>
     <aside class="col col-log" data-pane="log">${T.logPane(v, v.game ? chronicle(v) : '')}</aside>
     <aside class="col col-side" data-pane="side"><div class="seg side-seg" role="tablist">${sideTabs.map(([k, l]) => `<button type="button" role="tab" data-a="side" data-v="${k}" aria-selected="${sideKey === k}">${l}</button>`).join('')}</div>${side}</aside>
   </div>${T.tabbar(v)}${open ? toolsSheet(v) : ''}`;
@@ -335,7 +320,7 @@ function layout(v) {
 // Phones: Table Tools in a sheet, after the tab bar and inside #app, so .layout and the tab bar stay the same nodes, every
 // button reaches the click handler and morph() keeps it live (data-mk matches the two nodes by key).
 const toolsSheet = (v) => `<div class="tools-scrim" data-mk="tools-scrim" data-a="toolsClose"></div><section class="tools-sheet" data-mk="tools-sheet" role="dialog" aria-modal="true" aria-label="Table tools" tabindex="-1">
-    <div class="tools-sheet-top"><button type="button" class="btn ghost sm" data-a="toolsClose">Close</button></div>${T.toolsPane(v)}</section>`;
+    <div class="tools-sheet-top"><button type="button" class="f-btn f-btn--secondary" data-a="toolsClose">Close</button></div>${T.toolsPane(v)}</section>`;
 
 // Two panes, like every page: the board and the table lead, the phase and its action sit beside them.
 // Phones get one column. When it's this player's move the action pane comes first in the DOM, so it's on screen without
@@ -442,7 +427,7 @@ const holdChip = '<span class="hold-chip">Hold to reveal</span>';
 const hiddenCards = (n) => Array.from({ length: n }, () => `<span class="dc">${cardArt('back')}</span>`).join('');
 // Policy cards the player may choose from: real cards while open, blurred backs while closed.
 const secretTiles = (k, items, build) => isOpen(k)
-  ? `<div class="tiles">${items.map(build).join('')}</div><button type="button" class="btn ghost sm hold" data-a="reveal" data-k="${k}">Hide</button>`
+  ? `<div class="tiles">${items.map(build).join('')}</div><button type="button" class="f-btn f-btn--secondary hold" data-a="reveal" data-k="${k}">Hide</button>`
   : `<button type="button" class="tiles hold is-hidden" data-a="reveal" data-k="${k}" aria-label="Reveal your cards. Press and hold, or tap to peek.">${hiddenCards(items.length)}${holdChip}</button><p class="muted center">Hold to look. A quick tap shows them for ${TAP_REVEAL_MS / 1000} seconds.</p>`;
 const holdState = { key: null, t0: 0 }; const hideT = {};
 function setOpen(k, on) {
@@ -473,8 +458,8 @@ function dock(v) {
   if (v.phase === 'reveal' || !v.game || !v.me) return '';
   const nav = hostNav(v, pickUi()); if (!nav) return '';
   const held = hostHeld();
-  return `<div class="sticky-act dock"><button type="button" class="btn big" data-a="dockSend" ${nav.disabled ? 'aria-disabled="true"' : ''} ${held ? 'disabled' : ''}>${esc(nav.label)}</button>
-    ${nav.skip ? `<button type="button" class="btn ghost dock-skip" data-a="dockSkip" ${held ? 'disabled' : ''}>${esc(nav.skip.label)}</button>` : ''}</div>`;
+  return `<div class="sticky-act dock"><button type="button" class="f-btn f-btn--primary" data-a="dockSend" ${nav.disabled ? 'aria-disabled="true"' : ''} ${held ? 'disabled' : ''}>${esc(nav.label)}</button>
+    ${nav.skip ? `<button type="button" class="f-btn f-btn--secondary dock-skip" data-a="dockSkip" ${held ? 'disabled' : ''}>${esc(nav.skip.label)}</button>` : ''}</div>`;
 }
 // "Roles in this game": the same list on every phone, before anyone sees their own role. Static setup only, never who holds what.
 function rolesPanel(v, withButton = true) {
@@ -490,14 +475,14 @@ function stage(v) {
   if (v.phase === 'reveal') {
     if (g.appRoles && me.role && !S.ui.rolesSeen[v.gameNo || 1]) return rolesPanel(v);
     if (!g.appRoles || !me.role) return `<section class="stage"><h1 class="phase-title">Secret roles</h1>${say(g.appRoles ? 'The players are reading their roles.' : 'Everyone checks their own role. The host reads the eyes-closed script from the Host tab.')}</section>${rolesPanel(v, false)}
-      ${host ? '<div class="sticky-act"><button class="btn big" data-a="skipReveal">Start game</button></div>' : ''}`;
+      ${host ? '<div class="sticky-act"><button class="f-btn f-btn--primary" data-a="skipReveal">Start game</button></div>' : ''}`;
     const ready = g.ready.includes(me.id);
     return `<section class="stage reveal-stage"><h1 class="phase-title">Your secret role</h1>
       ${say('Shield your screen. Hold the card to look, then let go to hide it again.')}
       ${cardView(v)}
       ${ready ? '<p class="muted center">Waiting for the others…</p>' : ''}
-      ${host && ready ? '<button class="btn ghost" data-a="skipReveal">Start game</button>' : ''}</section>
-      ${ready ? '' : '<div class="sticky-act"><button class="btn big" data-a="ready">I’m ready</button></div>'}`;
+      ${host && ready ? '<button class="f-btn f-btn--secondary" data-a="skipReveal">Start game</button>' : ''}</section>
+      ${ready ? '' : '<div class="sticky-act"><button class="f-btn f-btn--primary" data-a="ready">I’m ready</button></div>'}`;
   }
   if (v.phase === 'nominate') {
     const mine = g.speaker === me.id; const forS = !mine && host && isPhys(v, g.speaker);
@@ -531,14 +516,14 @@ function stage(v) {
       if (!host) return `<section class="stage">${head}</section>`;
       return `<section class="stage">${head}<p class="note">Which policy did ${C2} turn face up?</p>
         <div class="choice-pair"><button class="choice ballot reform ${S.ui.policy === 'R' ? 'is-picked' : ''}" data-a="pickPolicy" data-v="R" aria-pressed="${S.ui.policy === 'R'}" aria-label="Reform">${cardArt('reform')}</button><button class="choice ballot decree ${S.ui.policy === 'D' ? 'is-picked' : ''}" data-a="pickPolicy" data-v="D" aria-pressed="${S.ui.policy === 'D'}" aria-label="Decree">${cardArt('decree')}</button></div>
-        ${g.vetoOn ? '<button class="btn ghost" data-a="hostVeto">Veto</button>' : ''}</section>`;
+        ${g.vetoOn ? '<button class="f-btn f-btn--secondary" data-a="hostVeto">Veto</button>' : ''}</section>`;
     }
     const hand = me.hand || [];
     if (g.leg === 'speaker' && g.speaker === me.id) return `<section class="stage"><h1 class="phase-title">Discard one</h1>${say(`Tap the policy to <b>discard</b>. The other two go to ${C2}. Nobody else sees these.`)}
-      ${secretTiles('hand', hand, (p, i) => `<button type="button" class="tile-btn ${S.ui.card === i ? 'is-picked' : ''}" data-a="pickCard" data-v="${i}" aria-pressed="${S.ui.card === i}" aria-label="Discard this ${p === 'R' ? 'Reform' : 'Decree'}">${tile(p)}</button>`)}</section>`;
+      ${secretTiles('hand', hand, (p, i) => `<button type="button" class="tile-pick ${S.ui.card === i ? 'is-picked' : ''}" data-a="pickCard" data-v="${i}" aria-pressed="${S.ui.card === i}" aria-label="Discard this ${p === 'R' ? 'Reform' : 'Decree'}">${tile(p)}</button>`)}</section>`;
     if (g.leg === 'chancellor' && g.nominee === me.id) return `<section class="stage"><h1 class="phase-title">Enact one</h1>${say('Tap the policy to <b>enact</b>. The other is discarded face down.')}
-      ${secretTiles('hand', hand, (p, i) => `<button type="button" class="tile-btn ${S.ui.card === i ? 'is-picked' : ''}" data-a="pickCard" data-v="${i}" aria-pressed="${S.ui.card === i}" aria-label="Enact this ${p === 'R' ? 'Reform' : 'Decree'}">${tile(p)}</button>`)}
-      ${g.vetoOn && !g.vetoRefused ? '<button class="btn ghost" data-a="veto">Propose veto</button>' : g.vetoRefused ? '<p class="muted">The Speaker refused the veto. You must enact one.</p>' : ''}</section>`;
+      ${secretTiles('hand', hand, (p, i) => `<button type="button" class="tile-pick ${S.ui.card === i ? 'is-picked' : ''}" data-a="pickCard" data-v="${i}" aria-pressed="${S.ui.card === i}" aria-label="Enact this ${p === 'R' ? 'Reform' : 'Decree'}">${tile(p)}</button>`)}
+      ${g.vetoOn && !g.vetoRefused ? '<button class="f-btn f-btn--secondary" data-a="veto">Propose veto</button>' : g.vetoRefused ? '<p class="muted">The Speaker refused the veto. You must enact one.</p>' : ''}</section>`;
     if (g.leg === 'veto' && g.speaker === me.id) return `<section class="stage"><h1 class="phase-title">Veto?</h1>${say(`${C2} wants to veto both policies. If you agree, both are discarded and Unrest moves one step.`)}
       <div class="choice-pair"><button class="choice yes ${S.ui.veto === true ? 'is-picked' : ''}" data-a="pickVeto" data-v="1" aria-pressed="${S.ui.veto === true}">${art('aye')}Agree</button><button class="choice no ${S.ui.veto === false ? 'is-picked' : ''}" data-a="pickVeto" data-v="0" aria-pressed="${S.ui.veto === false}">${art('nay')}Refuse</button></div></section>`;
     return `<section class="stage"><h1 class="phase-title">In session</h1>${say(g.leg === 'speaker' ? `${S2} is choosing a policy to discard.` : g.leg === 'veto' ? `${C2} proposed a veto. ${S2} decides.` : `${C2} is choosing a policy to enact.`)}</section>`;
@@ -573,7 +558,7 @@ function overSide(v) {
   const g = v.game; const me = v.me;
   const roles = g.roles ? v.players.filter((p) => g.roles[p.id]).map((p) => { const r = g.roles[p.id]; return `<li class="a-${r.side}">${art(ROLE_ART[r.id])}<span><b>${esc(p.name)}</b><small>${esc(r.name)}</small></span></li>`; }).join('') : '';
   return `${roles ? `<section class="stage"><h2 class="block-title">Who was who</h2><ul class="roles-list">${roles}</ul></section>` : '<section class="stage"><p class="say">Everyone, reveal your roles.</p></section>'}
-    ${me?.host ? '<div class="sticky-act dock"><button class="btn big" data-a="restart">Play again</button><button class="btn ghost" data-a="again">Change setup first</button></div>' : v.kind === 'screen' ? '' : '<p class="muted center">Waiting for the host to start another game.</p>'}`;
+    ${me?.host ? '<div class="sticky-act dock"><button class="f-btn f-btn--primary" data-a="restart">Play again</button><button class="f-btn f-btn--secondary" data-a="again">Change setup first</button></div>' : v.kind === 'screen' ? '' : '<p class="muted center">Waiting for the host to start another game.</p>'}`;
 }
 
 function lastReveals(v) {
@@ -659,9 +644,9 @@ function hostControls(v) {
   const who = v.phase === 'legislate' ? (g.leg === 'chancellor' ? g.nominee : g.speaker) : g.speaker;
   const phaseSkip = { nominate: 'Pass the gavel', legislate: g.cardsApp ? (g.leg === 'veto' ? 'Refuse the veto' : g.leg === 'speaker' ? 'Discard at random' : 'Enact at random') : '', power: 'Skip the power' }[v.phase];
   return `<h3 class="sub">This phase</h3>
-    ${idle.length ? `<ul class="dash-list">${idle.map((p) => `<li><span class="who">${esc(p.name)} <small class="muted">waiting</small></span><span class="btn-row"><button class="btn ghost sm" data-a="nudge" data-id="${p.id}">Nudge</button><button class="btn ghost sm" data-a="skip" data-id="${p.id}">${skipText}</button></span></li>`).join('')}</ul>` : ''}
-    <div class="btn-row wrap">${v.phase === 'reveal' ? '<button class="btn ghost" data-a="skipReveal">Skip to nomination</button>' : ''}
-    ${['nominate', 'legislate', 'power'].includes(v.phase) && phaseSkip ? `<button class="btn ghost sm" data-a="nudge" data-id="${who}">Nudge ${esc(nameOf(v, who))}</button><button class="btn ghost" data-a="skip">${phaseSkip}</button>` : ''}</div>
+    ${idle.length ? `<ul class="dash-list">${idle.map((p) => `<li><span class="who">${esc(p.name)} <small class="muted">waiting</small></span><span class="f-btn-row"><button class="f-btn f-btn--secondary" data-a="nudge" data-id="${p.id}">Nudge</button><button class="f-btn f-btn--secondary" data-a="skip" data-id="${p.id}">${skipText}</button></span></li>`).join('')}</ul>` : ''}
+    <div class="f-btn-row">${v.phase === 'reveal' ? '<button class="f-btn f-btn--secondary" data-a="skipReveal">Skip to nomination</button>' : ''}
+    ${['nominate', 'legislate', 'power'].includes(v.phase) && phaseSkip ? `<button class="f-btn f-btn--secondary" data-a="nudge" data-id="${who}">Nudge ${esc(nameOf(v, who))}</button><button class="f-btn f-btn--secondary" data-a="skip">${phaseSkip}</button>` : ''}</div>
     <p class="muted">Every skip goes in the log, and every phone is told when you undo. Undo can’t go back past a secret look (a hand, the docket or an Inquiry). A random discard or enact is drawn by the server, so no one sees the policies, not even you.</p>
     ${v.moderator ? `<h3 class="sub">The deal (only you see this)</h3><ul class="roles-list">${seats.map((p) => { const r = v.moderator.roles[p.id]; return r ? `<li class="a-${r.side}">${art(ROLE_ART[r.id])}<span><b>${esc(p.name)}</b><small>${esc(r.name)}</small></span></li>` : ''; }).join('')}</ul>` : ''}`;
 }
@@ -678,10 +663,10 @@ function hostPane(v) {
 // ---------------------------------------------------------------- shared table screen (TV / laptop)
 function tableScreen(v) {
   const g = v.game;
-  const head = `<header class="appbar"><span class="appbar-mark">${bossMark()}</span><div class="appbar-title">The Gilded Chamber <span class="code">${esc(v.code)}</span></div>${T.timerChip(v)}${dimBtn()}<span class="phase-badge">${ui(PHASE[v.phase]?.[1] || 'game')}${PHASE[v.phase]?.[0] || ''}</span></header>`;
-  if (!g) return `${head}<main class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><div class="qr-tap is-static">${qrSvg(`${location.origin}/#/play/${v.code}`, `QR code to join room ${v.code}`)}</div><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(', ') || 'No one has joined yet.'}</p></main>`;
+  const head = topBar(`The Gilded Chamber <span class="code">${esc(v.code)}</span>`, `${T.timerChip(v)}${dimBtn()}<span class="phase-badge">${ui(PHASE[v.phase]?.[1] || 'game')}${PHASE[v.phase]?.[0] || ''}</span>`);
+  if (!g) return `${head}<main id="main" class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><div class="qr-tap is-static">${qrSvg(`${location.origin}/#/play/${v.code}`, `QR code to join room ${v.code}`)}</div><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(', ') || 'No one has joined yet.'}</p></main>`;
   const lines = phaseScript(v).slice(0, 2);
-  return `${head}<div class="layout is-screen"><main class="col col-main wrap game">${board(v)}${roundTable({ ...v, me: null })}${v.phase === 'over' ? overHero(v) + overSide(v) : `<section class="stage"><p class="say">${esc(lines.join(' '))}</p><div class="btn-row"><button type="button" class="btn ghost" data-a="roles">Roles in this game</button></div></section>`}${lastReveals(v)}</main>
+  return `${head}<div class="layout is-screen"><main id="main" class="col col-main wrap game">${board(v)}${roundTable({ ...v, me: null })}${v.phase === 'over' ? overHero(v) + overSide(v) : `<section class="stage"><p class="say">${esc(lines.join(' '))}</p><div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="roles">Roles in this game</button></div></section>`}${lastReveals(v)}</main>
     <aside class="col col-log">${T.logPane(v, chronicle(v))}</aside><aside class="col col-side">${T.chatPane(v, true)}</aside></div>`;
 }
 
@@ -829,7 +814,7 @@ $app.addEventListener('click', (e) => {
     if (e.detail === 0) { const k = el.dataset.k; clearTimeout(hideT[k]); const on = !isOpen(k); setOpen(k, on); if (on) hideT[k] = setTimeout(() => setOpen(k, false), TAP_REVEAL_MS * 2); }
     return;
   }
-  if (S.ui.noClickUntil > Date.now() && el?.classList.contains('tile-btn')) return; // the finger that lifted off a hold is not a choice
+  if (S.ui.noClickUntil > Date.now() && el?.classList.contains('tile-pick')) return; // the finger that lifted off a hold is not a choice
   if (!el || ['set', 'houseSet', 'houseSel', 'modeSet', 'anim'].includes(el.dataset.a)) return;
   if (el.getAttribute('aria-disabled') === 'true') return;
   if (S.view && setup.handle(el.dataset.a, el, S.view)) return;

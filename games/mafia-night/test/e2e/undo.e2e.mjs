@@ -38,7 +38,7 @@ try {
   await host.page.locator('.action-dock [data-a="setupDeal2"]').click();
   await host.page.locator('[data-a="seeRoles"]').click({ timeout: 5000 }).catch(() => {});
   await host.page.locator('[data-a="undo"]').waitFor({ timeout: 8000 }).catch(() => {});
-  L.check('dealt: Undo is in the header', (await host.page.locator('.appbar [data-a="undo"]').count()) === 1);
+  L.check('dealt: Undo is in the header', (await host.page.locator('.f-header [data-a="undo"]').count()) === 1);
   L.check('dealt: no Redo yet (nothing to redo)', (await host.page.locator('[data-a="redo"]').count()) === 0);
 
   // Night 1: skip the first step, reload the host phone, the skip is still there.

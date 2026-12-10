@@ -71,7 +71,7 @@ function stamp(text, tone = 'red') {
   if (!enabled()) return;
   const s = Object.assign(document.createElement('div'), { className: `fx-stamp is-${tone}`, textContent: text });
   s.setAttribute('aria-hidden', 'true'); $layer().appendChild(s);
-  play(s, [{ transform: 'translate(-50%,-50%) rotate(-9deg) scale(2.6)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-9deg) scale(.9)', opacity: 1, offset: 0.2, easing: 'cubic-bezier(.3,1.6,.5,1)' },
+  play(s, [{ transform: 'translate(-50%,-50%) rotate(-9deg) scale(2.6)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-9deg) scale(.9)', opacity: 1, offset: 0.2, easing: 'cubic-bezier(.2,.8,.2,1)' },
       { transform: 'translate(-50%,-50%) rotate(-9deg) scale(1)', opacity: 1, offset: 0.3 }, { transform: 'translate(-50%,-50%) rotate(-9deg) scale(1)', opacity: 1, offset: 0.8 }, { transform: 'translate(-50%,-50%) rotate(-9deg) scale(1.04)', opacity: 0 }],
   { duration: dur(400), easing: 'cubic-bezier(.22,1,.36,1)' }).then(() => s.remove());
 }
@@ -132,7 +132,7 @@ function victory(o) {
       <div class="vc-crest">${o.crest}</div>
       <h2 id="vc-title"></h2><p class="vc-text"></p>${o.status ? `<p class="vc-status"></p>` : ''}
       <ul class="vc-roles"></ul>
-      <div class="vc-btns">${o.onRestart ? '<button type="button" class="btn big" data-vc="restart">Play again</button>' : ''}${o.onAgain ? `<button type="button" class="btn ${o.onRestart ? 'ghost' : 'big'}" data-vc="again">${o.onRestart ? 'Change setup first' : 'Play again'}</button>` : ''}<button type="button" class="btn ${o.onAgain || o.onRestart ? 'ghost' : 'big'}" data-vc="close">Close</button></div></div></div>`;
+      <div class="vc-btns">${o.onRestart ? '<button type="button" class="f-btn f-btn--primary" data-vc="restart">Play again</button>' : ''}${o.onAgain ? `<button type="button" class="f-btn ${o.onRestart ? "f-btn--secondary" : "f-btn--primary"}" data-vc="again">${o.onRestart ? 'Change setup first' : 'Play again'}</button>` : ''}<button type="button" class="f-btn ${o.onAgain || o.onRestart ? "f-btn--secondary" : "f-btn--primary"}" data-vc="close">Close</button></div></div></div>`;
   el.querySelector('#vc-title').textContent = o.title; el.querySelector('.vc-text').textContent = o.text;
   if (o.status) el.querySelector('.vc-status').textContent = o.status;
   const ul = el.querySelector('.vc-roles');

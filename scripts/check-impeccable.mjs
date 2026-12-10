@@ -1,6 +1,7 @@
 // Design-detector gate for changed apps: node scripts/check-impeccable.mjs [--rendered] games/<name> sites/<name> [...]
-// Source scan (always): runs the Impeccable detector (pinned) over each app's public/ folder from the repo root, so the
-// root .impeccable/config.json (choices Nishant made on purpose, each with its reason) applies to every app.
+// Source scan (always): runs the Impeccable detector (pinned) over each app's public/ folder. The detector reads
+// .impeccable/config.json (choices recorded on purpose, each with its reason) from the folder it runs in, so an app with
+// its own config runs from inside the app, and every other app runs from the repo root, where the family config applies.
 // Rendered scan (--rendered): starts the app with `wrangler dev --local`, loads each page listed for it in
 // scripts/impeccable-pages.json (default: the home page) and scans the page as rendered at 1280x800 and 390x844, so computed
 // styles count: a colour held in a CSS variable, server-rendered pages, text measure, layout balance. No production network.
@@ -19,9 +20,9 @@ const VIEWPORTS = ['1280x800', '390x844'];
 const ENV = { ...process.env, IMPECCABLE_NO_TELEMETRY: '1', DO_NOT_TRACK: '1' };
 
 // Runs the detector; it exits 2 when it finds issues (findings still on stdout) and 1 when the scan failed.
-function detect(args) {
+function detect(cwd, args) {
   try {
-    return { findings: JSON.parse(execFileSync('npx', ['--yes', `impeccable@${VERSION}`, 'detect', '--json', ...args], { cwd: ROOT, encoding: 'utf8', env: ENV, maxBuffer: 64 << 20 }) || '[]') };
+    return { findings: JSON.parse(execFileSync('npx', ['--yes', `impeccable@${VERSION}`, 'detect', '--json', ...args], { cwd, encoding: 'utf8', env: ENV, maxBuffer: 64 << 20 }) || '[]') };
   } catch (e) {
     const out = e.stdout || '';
     if (out.trim().startsWith('[')) return { findings: JSON.parse(out) };
@@ -47,9 +48,9 @@ async function startApp(app) {
   throw new Error('wrangler dev did not start in 60 seconds');
 }
 
-function report(app, findings, where = '') {
+function report(app, cwd, findings, where = '') {
   for (const f of findings) {
-    const file = f.file && !/^https?:/.test(f.file) ? path.relative(ROOT, path.resolve(ROOT, f.file)) : `${app}`;
+    const file = f.file && !/^https?:/.test(f.file) ? path.relative(ROOT, path.resolve(cwd, f.file)) : `${app}`;
     console.log(`::warning file=${file},line=${Math.max(1, f.line || 1)},title=${app}${where}: ${f.antipattern}::${f.description} (${f.snippet ?? ''})`);
   }
 }
@@ -61,9 +62,11 @@ let failed = 0;
 for (const app of args.filter((a) => !a.startsWith('--'))) {
   let total = 0;
   if (!fs.existsSync(path.join(ROOT, app, 'public'))) { console.log(`${app}: no public/ folder, skipped`); continue; }
-  const src = detect([path.join(app, 'public')]);
+  const own = fs.existsSync(path.join(ROOT, app, '.impeccable', 'config.json'));
+  const cwd = own ? path.join(ROOT, app) : ROOT;
+  const src = detect(cwd, [own ? 'public' : path.join(app, 'public')]);
   if (src.error) { console.log(`::error title=${app}::the design detector failed to run: ${src.error}`); failed++; continue; }
-  report(app, src.findings);
+  report(app, cwd, src.findings);
   total += src.findings.length;
 
   if (rendered && fs.existsSync(path.join(ROOT, app, 'wrangler.jsonc'))) {
@@ -72,9 +75,9 @@ for (const app of args.filter((a) => !a.startsWith('--'))) {
     if (server) {
       for (const page of PAGES[app] || ['/']) {
         for (const vp of VIEWPORTS) {
-          const r = detect(['--viewport', vp, server.base + page]);
+          const r = detect(cwd, ['--viewport', vp, server.base + page]);
           if (r.error) { console.log(`::warning title=${app} ${page} ${vp}::rendered scan failed: ${r.error}`); continue; }
-          report(app, r.findings, ` ${page} ${vp}`);
+          report(app, cwd, r.findings, ` ${page} ${vp}`);
           total += r.findings.length;
         }
       }
