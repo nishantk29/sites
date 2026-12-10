@@ -3,6 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { errorResponse } from './error-page.js';
 import { newRoom, broadcastPlan, endedNow, socketsToDrop, viewForScreen } from '../public/js/room.js';
 import { GameLog, KEY, LOG_VERSION, chunkOf } from '../public/js/event-log.js';
+import { takeoverProblem } from '../public/js/table.js';
 import { NOTIFY_ON_UNDO } from '../public/js/config-defaults.js';
 import { handleAiInternal } from './ai.js';
 import { askRule } from './ask.js';
@@ -194,10 +195,19 @@ export class Room extends DurableObject {
     return new Response(null, { status: 101, webSocket: pair[0] });
   }
 
-  connectedIds() {
+  connectedIds(except = null) {
     const s = new Set();
-    for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (a?.playerId) s.add(a.playerId); }
+    for (const ws of this.ctx.getWebSockets()) { if (ws === except) continue; const a = ws.deserializeAttachment(); if (a?.playerId) s.add(a.playerId); }
     return s;
+  }
+
+  // When the host's last socket closes, note the time: after TAKEOVER_MS anyone at the table may take over.
+  // Kept in its own storage key, outside the room, so the replayed room never depends on it.
+  async noteHostAway(ws) {
+    let att = null; try { att = ws.deserializeAttachment(); } catch { /* no attachment */ }
+    const h = this.room?.players.find((p) => p.host);
+    if (!h || att?.playerId !== h.id || this.connectedIds(ws).has(h.id)) return;
+    try { await this.ctx.storage.put('hostAway', { id: h.id, at: Date.now() }); } catch { /* a takeover then just waits for the next close */ }
   }
 
   send(ws, obj) { try { ws.send(JSON.stringify(obj)); } catch { /* socket gone */ } }
@@ -282,6 +292,11 @@ export class Room extends DurableObject {
     // later step. Messages that carry no `rev` are not checked.
     if (typeof msg.rev === 'number' && this.hostSocket(att) && msg.rev !== this.log.rev) { this.send(ws, { type: 'error', error: 'The game moved on. Showing the latest.' }); this.resend(ws); return; }
     const { rev: _rev, ...intent } = msg;
+    if (intent.type === 'claimHost' && !intent.hostKey) { // take over from a host whose phone is away (no key needed)
+      const why = takeoverProblem(this.room, att.playerId, this.connectedIds(), await this.ctx.storage.get('hostAway'), Date.now());
+      if (why) { this.send(ws, { type: 'error', error: why }); return; }
+      intent.hostKey = this.room.hostKey;
+    }
     const before = this.room.phase;
     const res = this.apply(actor, intent);
     if (res.error) { if (res.kept) await this.commit(ws); this.send(ws, { type: 'error', error: res.error }); return; }
@@ -299,7 +314,7 @@ export class Room extends DurableObject {
     await this.ctx.storage.deleteAll();
   }
 
-  async webSocketClose(ws) { try { ws.close(); } catch { /* already closed */ } await this.ready; this.broadcast(); }
+  async webSocketClose(ws) { try { ws.close(); } catch { /* already closed */ } await this.ready; await this.noteHostAway(ws); this.broadcast(); }
   async webSocketError() { await this.ready; this.broadcast(); }
 }
 

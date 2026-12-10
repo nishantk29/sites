@@ -312,11 +312,19 @@ function layout(v) {
   const open = !!S.ui.toolsOpen;
   const side = sideKey === 'tools' ? T.toolsPane(v) : sideKey === 'host' ? hostPane(v) : T.chatPane(v);
   return `<div class="layout" data-tab="${tab}"${open ? ' inert' : ''}>
-    <main id="main" class="col col-main wrap game" data-pane="game">${v.paused ? `<p class="note is-warn">${ui('pause')} The host paused the game.</p>` : ''}${main}</main>
+    <main id="main" class="col col-main wrap game" data-pane="game">${takeoverNote(v)}${v.paused ? `<p class="note is-warn">${ui('pause')} The host paused the game.</p>` : ''}${main}</main>
     <aside class="col col-log" data-pane="log">${T.logPane(v, v.game ? chronicle(v) : '')}</aside>
     <aside class="col col-side" data-pane="side"><div class="seg side-seg" role="tablist">${sideTabs.map(([k, l]) => `<button type="button" role="tab" data-a="side" data-v="${k}" aria-selected="${sideKey === k}">${l}</button>`).join('')}</div>${side}</aside>
   </div>${T.tabbar(v)}${open ? toolsSheet(v) : ''}`;
 }
+// The host's phone is away (battery, closed tab, cleared storage): anyone at the table can take over, as in every
+// rooms game. The server waits 15 seconds from when the host's phone left before it allows it.
+function takeoverNote(v) {
+  const h = v.players?.find((p) => p.host);
+  if (!v.me || v.me.host || !h || h.online) return '';
+  return `<div class="note is-warn takeover"><p>${esc(h.name)}’s phone is away, so nobody can run the host’s steps. If they don’t come back, take over as host.</p><button type="button" class="f-btn f-btn--secondary" data-a="claimHost">Take over as host</button></div>`;
+}
+
 // Phones: Table Tools in a sheet, after the tab bar and inside #app, so .layout and the tab bar stay the same nodes, every
 // button reaches the click handler and morph() keeps it live (data-mk matches the two nodes by key).
 const toolsSheet = (v) => `<div class="tools-scrim" data-mk="tools-scrim" data-a="toolsClose"></div><section class="tools-sheet" data-mk="tools-sheet" role="dialog" aria-modal="true" aria-label="Table tools" tabindex="-1">
@@ -877,6 +885,7 @@ async function act(a, el) {
     case 'tallyToggle': S.ui.tally[d.id] = !S.ui.tally[d.id]; render(); return;
     // A phase-wide skip (no player id) is the host's Random Discard or Random Enact. It takes the same rev-and-hold path as the
     // dock, so a double tap cannot skip the Chancellor's step twice. Per-player skips stay plain: the room refuses a repeat anyway.
+    case 'claimHost': send({ type: 'claimHost' }); return;
     case 'skip': if (!d.id) { hostSend({ type: 'skip' }); return; } send({ type: 'skip', id: d.id }); return;
     case 'roles': showRoles(); return;
     case 'rolesSeen': S.ui.rolesSeen[S.view?.gameNo || 1] = true; render(); window.scrollTo(0, 0); return;
