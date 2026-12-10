@@ -67,7 +67,7 @@ try {
   if (SHOTS) { await players[0].shot(SHOTS, 'roles-panel-390'); await dump(players[0], 'roles-panel'); await host.shot(SHOTS, 'roles-panel-host-390'); }
   await checkPhones(L, all, 'roles panel');
   // a role row opens its full rules
-  const first = players[0].page.locator('.roles-gate .rs-btn').first();
+  const first = players[0].page.locator('.roles-gate .rs-toggle').first();
   await first.click(); await wait(players[0], 100);
   L.check('tapping a role opens its full rules', await players[0].page.locator('.roles-gate .rs-rules').count() === 1);
   await first.click();
@@ -93,7 +93,7 @@ try {
     kicker: document.querySelector('.st-card .st-kicker')?.textContent, say: document.querySelector('.st-card .st-say')?.textContent,
     rail: [...document.querySelectorAll('.st-line')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()),
     tokens: [...document.querySelectorAll('.st-card .st-tok:not(.is-none)')].length,
-    btn: document.querySelector('.action-dock .btn.big')?.textContent.trim(),
+    btn: document.querySelector('.action-dock .f-btn')?.textContent.trim(),
   }));
   let st = await grab();
   L.check('night opens on "Everyone", close your eyes', /Everyone/.test(st.kicker) && /close your eyes/.test(st.say), JSON.stringify(st));
@@ -101,7 +101,7 @@ try {
   if (SHOTS) await host.shot(SHOTS, 'night-open-390');
   // The dock label is never clipped: the disabled Next names the choice in full at 375, 390 and 1280 (jank audit: "ick a player or No on").
   const labelFits = () => host.page.evaluate(() => {
-    const b = document.querySelector('.action-dock .btn.big'); if (!b) return null;
+    const b = document.querySelector('.action-dock .f-btn'); if (!b) return null;
     const r = document.createRange(); r.selectNodeContents(b); const t = r.getBoundingClientRect(); const box = b.getBoundingClientRect();
     return { text: b.textContent.trim(), sw: b.scrollWidth, cw: b.clientWidth, textL: Math.round(t.left), textR: Math.round(t.right), boxL: Math.round(box.left), boxR: Math.round(box.right), top: Math.round(box.top), h: Math.round(box.height) };
   });
@@ -111,7 +111,7 @@ try {
   for (let i = 0; i < 30; i++) {
     st = await grab(); lines.push(st);
     if (!st.kicker) break;
-    if (await host.page.locator('.action-dock .btn.big.disabled').count()) {
+    if (await host.page.locator('.action-dock .f-btn[aria-disabled="true"]').count()) {
       const m = await labelFits();
       L.check(`dock label "${m?.text}" shows in full at 390`, fits(m), JSON.stringify(m));
       if (!labelShots) {
@@ -142,9 +142,9 @@ try {
     else if (await host.page.locator('.st-card [data-a="alert"][data-v="1"]').count()) await host.page.locator('.st-card [data-a="alert"][data-v="1"]').first().click();
     await wait(host, 120);
     const check = host.page.locator('.check-card'); if (await check.count()) { await check.click(); await wait(host, 150); }
-    const dis = await host.page.locator('.action-dock .btn.big.disabled').count();
+    const dis = await host.page.locator('.action-dock .f-btn[aria-disabled="true"]').count();
     if (dis) { await host.page.locator('.st-card [data-a="skip"], .dock-why [data-a="skip"], .dock-why [data-a="skipIdentify"]').first().click(); await wait(host, 120); }
-    await host.page.locator('.action-dock .btn.big').click(); await wait(host, 250);
+    await host.page.locator('.action-dock .f-btn').click(); await wait(host, 250);
     if (await host.page.locator('.st-card [data-a="selCondemn"], .st-kicker:text("Morning")').count()) break;
   }
   await closeDeathCard(host); // a night death shows the death card, which waits for Close (death-card.e2e.mjs covers it)
@@ -164,21 +164,25 @@ try {
       const done = cs(document.querySelector('.st-line.is-done .st-dot')); const next = cs(document.querySelector('.st-line.is-next .st-dot'));
       const nextTxt = cs(document.querySelector('.st-line.is-next .st-text')); const now = cs(document.querySelector('.st-dot.is-now'));
       const dock = cs(document.querySelector('.action-dock'));
-      return { spine: sp && [sp.width, sp.backgroundColor], done: done && done.backgroundColor, next: next && [next.borderTopWidth, next.borderTopColor, next.backgroundColor], nextTxt: nextTxt && nextTxt.color,
+      // the kit tokens as the browser resolves them (design standard: the timeline uses --f-ink / --f-muted / --f-accent / --f-bg)
+      const probe = document.createElement('i'); document.body.append(probe);
+      const tok = (v) => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+      const want = { ink: tok('--f-ink'), muted: tok('--f-muted'), accent: tok('--f-accent'), bg: tok('--f-bg') }; probe.remove();
+      return { want, dockBg: dock && dock.backgroundColor, spine: sp && [sp.width, sp.backgroundColor], done: done && done.backgroundColor, next: next && [next.borderTopWidth, next.borderTopColor, next.backgroundColor], nextTxt: nextTxt && nextTxt.color,
         nextOp: document.querySelector('.st-line.is-next') ? getComputedStyle(document.querySelector('.st-line.is-next')).opacity : '1', now: now && now.backgroundColor, dock: dock && dock.backgroundImage };
     });
-    L.check(`${stage}: one solid 3px spine in --rule-strong`, r.spine && r.spine[0] === '3px' && r.spine[1] === 'rgb(138, 138, 154)', JSON.stringify(r.spine));
-    L.check(`${stage}: current step is brass`, r.now === 'rgb(242, 193, 78)', r.now);
-    if (r.done) L.check(`${stage}: done steps are filled --smoke`, r.done === 'rgb(201, 201, 214)', r.done);
-    if (r.next) L.check(`${stage}: upcoming steps are a 3px --smoke ring with --smoke labels`, r.next[0] === '3px' && r.next[1] === 'rgb(201, 201, 214)' && r.nextTxt === 'rgb(201, 201, 214)' && r.nextOp === '1', JSON.stringify(r));
-    L.check(`${stage}: the Next dock fades over 12px`, /linear-gradient\(rgba\(0, 0, 0, 0\), rgb\(11, 11, 13\) 12px\)/.test(r.dock || ''), r.dock);
+    L.check(`${stage}: one solid 3px spine in the kit ink`, r.spine && r.spine[0] === '3px' && r.spine[1] === r.want.ink, JSON.stringify(r.spine));
+    L.check(`${stage}: current step is the accent`, r.now === r.want.accent, r.now);
+    if (r.done) L.check(`${stage}: done steps are filled kit muted`, r.done === r.want.muted, r.done);
+    if (r.next) L.check(`${stage}: upcoming steps are a 3px kit-muted ring with kit-muted labels`, r.next[0] === '3px' && r.next[1] === r.want.muted && r.nextTxt === r.want.muted && r.nextOp === '1', JSON.stringify(r));
+    L.check(`${stage}: the Next dock is solid ground, no fade`, (r.dock || 'none') === 'none' && r.dockBg === r.want.bg, JSON.stringify([r.dock, r.dockBg, r.want.bg]));
     // open the private notes when there are any, scroll to the end: the last line sits fully above the Next button
     await host.page.setViewportSize({ width: 390, height: 664 }); await wait(host, 100);
     const peek = host.page.locator('.st-peek[aria-expanded="false"]');
     if (await peek.count()) { await peek.click(); await wait(host, 150); }
     const gap = await host.page.evaluate(async () => {
       window.scrollTo(0, document.documentElement.scrollHeight); await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
-      const btn = document.querySelector('.action-dock .btn.big')?.getBoundingClientRect(); const dockTop = document.querySelector('.action-dock')?.getBoundingClientRect().top;
+      const btn = document.querySelector('.action-dock .f-btn')?.getBoundingClientRect(); const dockTop = document.querySelector('.action-dock')?.getBoundingClientRect().top;
       const dockEl = document.querySelector('.action-dock');
       const els = [...document.querySelectorAll('.console *')].filter((e) => !dockEl?.contains(e) && !e.closest('.tabbar, .toast, dialog, .sheet-bg') && [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()) && e.getClientRects().length && getComputedStyle(e).position !== 'fixed');
       const last = Math.max(...els.map((e) => e.getBoundingClientRect().bottom));
@@ -194,19 +198,19 @@ try {
   // ---- day 1 ----
   await host.page.locator('.st-card .st-kicker:text("Morning")').waitFor({ timeout: 5000 }).catch(() => {});
   if (SHOTS) await host.shot(SHOTS, 'day-morning-390');
-  const gold1 = () => host.page.evaluate(() => document.querySelector('.action-dock .btn.big')?.textContent.trim());
+  const gold1 = () => host.page.evaluate(() => document.querySelector('.action-dock .f-btn')?.textContent.trim());
   const clock = () => host.page.evaluate(() => { const t = document.querySelector('[data-talk]')?.textContent || ''; const [m, sec] = t.split(':').map(Number); return m * 60 + sec; });
   if (await host.page.locator('.st-kicker:text("Morning")').count()) {
     await dayLook('morning');
     L.check('the morning Next names the talk step', await gold1() === 'Next: Talk it out', await gold1());
-    await host.page.locator('.action-dock .btn.big').click(); await wait(host, 250);
+    await host.page.locator('.action-dock .f-btn').click(); await wait(host, 250);
   }
   // ---- the talk step ----
   await host.page.locator('.st-card .st-kicker:text("Talk")').waitFor({ timeout: 5000 });
   await dayLook('talk');
   const talkText = await host.page.locator('.st-card').innerText();
   L.check('talk card: "Talk it out" with a short what-to-do', /Talk it out/.test(talkText) && /Tap Next when it is time to vote/.test(talkText));
-  L.check('talk card: Next names the vote and is on', await gold1() === 'Next: Vote' && await host.page.locator('.action-dock .btn.big.disabled').count() === 0, await gold1());
+  L.check('talk card: Next names the vote and is on', await gold1() === 'Next: Vote' && await host.page.locator('.action-dock .f-btn[aria-disabled="true"]').count() === 0, await gold1());
   const c0 = await clock(); L.check('the countdown starts at 5 minutes', c0 >= 295 && c0 <= 300, c0);
   await host.page.locator('[data-a="talkAdj"][data-v="1"]').click(); await wait(host, 150);
   const c1 = await clock(); L.check('+1 minute adds a minute', c1 >= 355 && c1 <= 360, c1);
@@ -224,12 +228,12 @@ try {
   await checkPhones(L, all, 'talk step');
   const nowAtTalk = await host.page.locator('[data-talk]').count();
   L.check('the timer has no animation (text only)', nowAtTalk === 1 && !(await host.page.evaluate(() => document.getAnimations().some((a) => a.effect?.getTiming().iterations === Infinity))));
-  await host.page.locator('.action-dock .btn.big').click(); await wait(host, 250);
+  await host.page.locator('.action-dock .f-btn').click(); await wait(host, 250);
   const railTalk = await host.page.evaluate(() => [...document.querySelectorAll('.st-line.is-done .st-text')].map((x) => x.textContent.trim()));
   L.check('the done row reads "Talked it out for N minute(s)"', railTalk.some((t) => /^Talked it out for \d+ minutes?$/.test(t)), railTalk.join(' | '));
   await host.page.locator('.st-card [data-a="selCondemn"]').first().waitFor({ timeout: 5000 });
-  const before = await host.page.evaluate(() => document.querySelector('.action-dock .btn.big')?.textContent.trim());
-  L.check('vote button is disabled until someone is chosen', /who/i.test(before) && await host.page.locator('.action-dock .btn.big.disabled').count() === 1, before);
+  const before = await host.page.evaluate(() => document.querySelector('.action-dock .f-btn')?.textContent.trim());
+  L.check('vote button is disabled until someone is chosen', /who/i.test(before) && await host.page.locator('.action-dock .f-btn[aria-disabled="true"]').count() === 1, before);
   const none = await host.page.locator('.st-card [data-a="selCondemn"][data-id="none"]').count();
   L.check('the vote card offers "No one" for a tie', none === 1);
   // Vote out a Town player: voting out the last Mafia (or a Jester, or a lone killer) ends the game, and this step
@@ -239,17 +243,17 @@ try {
   L.check('the host view names a living Town player to vote out', town.length > 0, JSON.stringify((hv?.players || []).map((p) => [p.name, p.roleId, p.alive])));
   const tok = host.page.locator(town.map((id) => `.st-card [data-a="selCondemn"][data-id="${id}"]`).join(', ') || '.st-card [data-a="selCondemn"]:not([data-id="none"])').first();
   const pick = (await tok.textContent()).trim(); await tok.click(); await wait(host, 150);
-  const gold = await host.page.evaluate(() => document.querySelector('.action-dock .btn.big')?.textContent.trim());
+  const gold = await host.page.evaluate(() => document.querySelector('.action-dock .f-btn')?.textContent.trim());
   L.check('the gold button says "Vote <name> out"', gold === `Vote ${pick} out`, gold);
   L.check('there is no tally on the vote card', !(await host.page.evaluate(() => /tally|\bvotes?\b.*\d/i.test(document.querySelector('.st-card').innerText.replace(/Vote\b/g, '')))));
   await dayLook('vote');
   if (SHOTS) { await host.shot(SHOTS, 'day-390'); await dump(host, 'day'); }
   await checkPhones(L, all, 'day vote');
-  await host.page.locator('.action-dock .btn.big').click(); await wait(host, 400);
+  await host.page.locator('.action-dock .f-btn').click(); await wait(host, 400);
   // Live rooms answer a moment later: wait for the next step's button instead of a fixed sleep.
-  await host.page.waitForFunction(() => /Start night 2/.test(document.querySelector('.action-dock .btn.big')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
+  await host.page.waitForFunction(() => /Start night 2/.test(document.querySelector('.action-dock .f-btn')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
   L.check('the vote shows the death card, and it waits for Close (unless the vote ended the game)', (await closeDeathCard(host, 3000)) || !(await host.page.locator('.st-rail').count()));
-  const after = await host.page.evaluate(() => ({ rail: [...document.querySelectorAll('.st-line')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()), btn: document.querySelector('.action-dock .btn.big')?.textContent.trim() }));
+  const after = await host.page.evaluate(() => ({ rail: [...document.querySelectorAll('.st-line')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()), btn: document.querySelector('.action-dock .f-btn')?.textContent.trim() }));
   L.check('the vote collapses and Start night 2 is next', after.rail.some((r) => /was voted out/.test(r)) && /Start night 2/.test(after.btn), JSON.stringify(after));
   const n2 = await host.page.evaluate(() => (document.querySelector('.st-rail')?.textContent.match(/Night 2/g) || []).length);
   L.check('after the vote "Night 2" shows once on the timeline', n2 === 1, String(n2));

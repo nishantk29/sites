@@ -42,7 +42,7 @@ export function toolsButton() {
   const main = timerRunning();
   const run = main || turnRunning();
   const attr = main ? 'data-timer' : 'data-turn';
-  return `<button type="button" class="appbar-tools ${run ? 'is-running' : ''}" data-a="tools" aria-label="${run ? 'Tools. Timer running' : 'Tools'}">
+  return `<button type="button" class="f-btn f-btn--secondary appbar-tools ${run ? 'is-running' : ''}" data-a="tools" aria-label="${run ? 'Tools. Timer running' : 'Tools'}">
     ${ui(run ? 'timer' : 'tools')}${run ? `<span class="appbar-timer" ${attr}>${mmss(main ? timerLeft() : turnLeft())}</span>` : '<span class="appbar-tools-label">Tools</span>'}</button>`;
 }
 
@@ -53,7 +53,7 @@ export function toolsPanel(v, host) {
   const cur = tabs.some(([k]) => k === S.ui.toolTab) ? S.ui.toolTab : tabs[0][0];
   const body = { timer, turns, votes, pick, coin, dice }[cur](v);
   return `<div class="overlay tools-show" data-a="closeTools"><div class="overlay-in tools${S.ui.anim === 'modal' ? ' is-entering' : ''}" role="dialog" aria-modal="true" aria-labelledby="tools-title">
-    <button type="button" class="icon-btn x-btn" data-a="closeTools" aria-label="Close">${ui('x')}</button>
+    <button type="button" class="f-sheet__close" data-a="closeTools" aria-label="Close">${ui('x')}</button>
     <h2 class="phase-title" id="tools-title">Tools</h2>
     <div class="tool-tabs" role="tablist" aria-label="Tools">${tabs.map(([k, icon, label]) => `<button type="button" role="tab" aria-selected="${cur === k}" tabindex="${cur === k ? 0 : -1}" data-a="toolTab" data-v="${k}">${ui(icon)}<span>${label}</span></button>`).join('')}</div>
     <div class="tool-body" role="tabpanel">${body}</div>
@@ -66,10 +66,10 @@ function timer() {
   const presets = [1, 2, 3, 5];
   return `<div class="tool-center">
     <p class="tool-big" data-timer aria-live="off">${mmss(timerLeft() || t.left)}</p>
-    <div class="btn-row tool-presets" role="group" aria-label="Length">${presets.map((m) => `<button type="button" class="btn ghost" aria-pressed="${t.total === m * 60000}" data-a="timerSet" data-v="${m}">${m} min</button>`).join('')}</div>
-    <div class="btn-row">
-      <button type="button" class="btn big" data-a="timerGo">${ui(run ? 'pause' : 'play')} ${run ? 'Pause' : t.left < t.total ? 'Resume' : 'Start'}</button>
-      <button type="button" class="btn ghost" data-a="timerReset">${ui('reset')} Reset</button>
+    <div class="f-btn-row tool-presets" role="group" aria-label="Length">${presets.map((m) => `<button type="button" class="f-btn f-btn--secondary" aria-pressed="${t.total === m * 60000}" data-a="timerSet" data-v="${m}">${m} min</button>`).join('')}</div>
+    <div class="f-btn-row">
+      <button type="button" class="f-btn f-btn--primary" data-a="timerGo">${ui(run ? 'pause' : 'play')} ${run ? 'Pause' : t.left < t.total ? 'Resume' : 'Start'}</button>
+      <button type="button" class="f-btn f-btn--secondary" data-a="timerReset">${ui('reset')} Reset</button>
     </div>
     <p class="muted">Keeps running if you close this panel; the time shows at the top of the screen.</p>
   </div>`;
@@ -82,10 +82,10 @@ function turns(v) {
   return `<div class="tool-center">
     <p class="tool-big tool-name" aria-live="polite" data-raw>${who ? esc(who.name) : 'No one left'}</p>
     <p class="tool-big" data-turn aria-live="off">${mmss(turnLeft() || t.left)}</p>
-    <div class="btn-row tool-presets" role="group" aria-label="Time each">${[30, 60, 90].map((s) => `<button type="button" class="btn ghost" aria-pressed="${t.total === s * 1000}" data-a="turnSet" data-v="${s}">${s} sec</button>`).join('')}</div>
-    <div class="btn-row">
-      <button type="button" class="btn big" data-a="turnGo" ${who ? '' : 'disabled'}>${ui(run ? 'pause' : 'play')} ${run ? 'Pause' : t.left < t.total ? 'Resume' : 'Start'}</button>
-      <button type="button" class="btn ghost" data-a="turnNext" ${who ? '' : 'disabled'}>${(() => { const nx = who && nextSpeaker(v.players, who.id); return nx && nx.id !== who.id ? `Next: ${esc(nx.name)}` : 'Next'; })()}</button>
+    <div class="f-btn-row tool-presets" role="group" aria-label="Time each">${[30, 60, 90].map((s) => `<button type="button" class="f-btn f-btn--secondary" aria-pressed="${t.total === s * 1000}" data-a="turnSet" data-v="${s}">${s} sec</button>`).join('')}</div>
+    <div class="f-btn-row">
+      <button type="button" class="f-btn f-btn--primary" data-a="turnGo" ${who ? '' : 'disabled'}>${ui(run ? 'pause' : 'play')} ${run ? 'Pause' : t.left < t.total ? 'Resume' : 'Start'}</button>
+      <button type="button" class="f-btn f-btn--secondary" data-a="turnNext" ${who ? '' : 'disabled'}>${(() => { const nx = who && nextSpeaker(v.players, who.id); return nx && nx.id !== who.id ? `Next: ${esc(nx.name)}` : 'Next'; })()}</button>
     </div>
     <p class="muted">Passes around the living players in seat order. When time runs out it moves to the next speaker and waits for you to start.</p>
   </div>`;
@@ -100,12 +100,12 @@ function votes(v) {
     <ul class="vote-list">${alive.map((p) => { const n = tally[p.id] || 0;
       return `<li class="vote-row ${n && n === top ? 'is-top' : ''} ${n >= need ? 'is-majority' : ''}">
         <span class="vote-name" data-raw>${esc(p.name)}</span>
-        <button type="button" class="icon-btn" data-a="vote" data-id="${p.id}" data-v="-1" aria-label="One fewer vote for ${esc(p.name)}" ${n ? '' : 'disabled'}>${ui('minus')}</button>
+        <button type="button" class="f-btn f-btn--secondary icon-only" data-a="vote" data-id="${p.id}" data-v="-1" aria-label="One fewer vote for ${esc(p.name)}" ${n ? '' : 'disabled'}>${ui('minus')}</button>
         <b class="vote-n" data-tick="vote-${p.id}" aria-label="${n} votes">${n}</b>
-        <button type="button" class="icon-btn" data-a="vote" data-id="${p.id}" data-v="1" aria-label="One more vote for ${esc(p.name)}">${ui('plus')}</button>
+        <button type="button" class="f-btn f-btn--secondary icon-only" data-a="vote" data-id="${p.id}" data-v="1" aria-label="One more vote for ${esc(p.name)}">${ui('plus')}</button>
       </li>`; }).join('')}</ul>
     ${top >= need ? `<p class="note is-warn">${ui('gavel')} <span><b data-raw>${esc(alive.find((p) => (tally[p.id] || 0) === top).name)}</b> has a majority.</span></p>` : ''}
-    <button type="button" class="btn ghost" data-a="votesClear">${ui('reset')} Clear the count</button>`;
+    <button type="button" class="f-btn f-btn--secondary" data-a="votesClear">${ui('reset')} Clear the count</button>`;
 }
 
 function pick(v) {
@@ -113,7 +113,7 @@ function pick(v) {
   const got = alive.find((p) => p.id === S.ui.picked);
   return `<div class="tool-center">
     <p class="tool-big tool-name" aria-live="polite" data-raw>${got ? esc(got.name) : '?'}</p>
-    <button type="button" class="btn big" data-a="pickPlayer" ${alive.length ? '' : 'disabled'}>${ui('pick')} Pick a living player</button>
+    <button type="button" class="f-btn f-btn--primary" data-a="pickPlayer" ${alive.length ? '' : 'disabled'}>${ui('pick')} Pick a living player</button>
     <p class="muted">For who speaks first, a tie-break, or anything else that needs a fair pick.</p>
   </div>`;
 }
@@ -123,7 +123,7 @@ function coin() {
   return `<div class="tool-center">
     <p class="tool-big" aria-live="polite">${c ? (c === 'heads' ? 'Heads' : 'Tails') : '?'}</p>
     ${c ? `<p class="tool-sub">${c === 'heads' ? 'Yes' : 'No'}</p>` : '<p class="tool-sub muted">Heads is yes, tails is no.</p>'}
-    <button type="button" class="btn big" data-a="flipCoin">${ui('coin')} Flip</button>
+    <button type="button" class="f-btn f-btn--primary" data-a="flipCoin">${ui('coin')} Flip</button>
   </div>`;
 }
 
@@ -133,9 +133,9 @@ function dice() {
   const sides = S.ui.diceSides || 6;
   return `<div class="tool-center">
     <p class="tool-big" aria-live="polite">${d.length ? d.join(' + ') + (d.length > 1 ? ` = ${d.reduce((a, b) => a + b, 0)}` : '') : '?'}</p>
-    <div class="btn-row" role="group" aria-label="Kind of die">${DICE_SIDES.map((n) => `<button type="button" class="btn ghost" aria-pressed="${sides === n}" data-a="diceSides" data-v="${n}">d${n}</button>`).join('')}</div>
-    <div class="btn-row" role="group" aria-label="How many dice">${[1, 2, 3, 4, 5, 6].map((n) => `<button type="button" class="btn ghost" aria-pressed="${count === n}" data-a="diceCount" data-v="${n}" aria-label="${n} ${n === 1 ? 'die' : 'dice'}">${n}</button>`).join('')}</div>
-    <button type="button" class="btn big" data-a="rollDice">${ui('dice')} Roll</button>
+    <div class="f-btn-row" role="group" aria-label="Kind of die">${DICE_SIDES.map((n) => `<button type="button" class="f-btn f-btn--secondary" aria-pressed="${sides === n}" data-a="diceSides" data-v="${n}">d${n}</button>`).join('')}</div>
+    <div class="f-btn-row" role="group" aria-label="How many dice">${[1, 2, 3, 4, 5, 6].map((n) => `<button type="button" class="f-btn f-btn--secondary" aria-pressed="${count === n}" data-a="diceCount" data-v="${n}" aria-label="${n} ${n === 1 ? 'die' : 'dice'}">${n}</button>`).join('')}</div>
+    <button type="button" class="f-btn f-btn--primary" data-a="rollDice">${ui('dice')} Roll</button>
   </div>`;
 }
 

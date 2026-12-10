@@ -15,7 +15,7 @@ export function graveyardPanel(me, host = false) {
     <h2 class="gy-title">${ui('skull')} Graveyard</h2>
     <p class="gy-sub">${host ? 'Only the dead and you can read this.' : 'Only the dead and the Host can read this.'}</p>
     <ol class="gy-list" role="log" aria-live="polite" data-gy="${esc(me)}">${list(me)}</ol>
-    <div class="gy-form"><input class="gy-input" data-i="gyText" maxlength="280" autocomplete="off" enterkeyhint="send" aria-label="Message to the Graveyard" placeholder="Message the Graveyard" value="${esc(S.ui.draft.gyText || '')}"><button type="button" class="btn" data-a="gySend">Send</button></div>
+    <div class="gy-form"><input class="f-input gy-input" data-i="gyText" maxlength="280" autocomplete="off" enterkeyhint="send" aria-label="Message to the Graveyard" placeholder="Message the Graveyard" value="${esc(S.ui.draft.gyText || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="gySend">Send</button></div>
   </section>`;
   mark();
   return html;

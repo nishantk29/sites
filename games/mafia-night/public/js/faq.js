@@ -1,10 +1,9 @@
 // How it works and FAQ (#/faq). Static copy in native <details> accordions: opening one never re-renders.
-import { ui } from './ui_icons.js';
 import { ROLES, INVESTIGATOR_NAME } from './roles.js';
 import { PLAY_MODES, OFFLINE_DEALS } from './modes.js';
 import { esc } from './state.js';
 import { siteFooter } from './footer.js';
-import { mafiaMarkSvg } from './flair.js';
+import { topBar } from './flair.js';
 
 const SITE = 'mafianight.hatethespurs.com';
 
@@ -143,21 +142,18 @@ const GROUPS = () => [
 
 export function faqScreen() {
   const allGroups = GROUPS(); allGroups.splice(4, 0, ['Every role', roleSections()]);
-  const groups = allGroups.map(([title, qs], i) => `<section class="faq-group"><h2 class="block-title">${title}</h2>
-    ${qs.map(([q, a]) => `<details class="faq-q"><summary>${q}${ui('caret-down')}</summary><div class="faq-a">${a}</div></details>`).join('')}</section>`).join('');
-  return `<header class="appbar">
-    <a class="appbar-mark" href="#/" aria-label="Home page">${mafiaMarkSvg()}<span class="appbar-mark-label">Home</span></a>
-    <div class="appbar-title">Rules and FAQ</div>
-  </header>
-  <main class="wrap faq">
-    <h1 class="phase-title">Rules and FAQ</h1>
-    <p class="lede">Short answers for the Host and players.</p>
-    <label class="field"><span>Search</span><input type="search" data-faq="search" placeholder="Try “tie”, “night”, “timer”" autocomplete="off"></label>
-    <p class="muted" data-faq="none" hidden>Nothing matches. Try a different word.</p>
+  const groups = allGroups.map(([title, qs]) => `<section class="faq-group"><h2 class="f-h3">${title}</h2>
+    <div class="f-faq">${qs.map(([q, a]) => `<details class="faq-q"><summary>${q}</summary><div class="faq-a">${a}</div></details>`).join('')}</div></section>`).join('');
+  return `${topBar('How to play')}
+  <main id="main" class="f-page f-page--narrow faq">
+    <h1 class="f-h2">How to play</h1>
+    <p class="f-lede">Short answers for the Host and players.</p>
+    <label class="f-field"><span class="f-label">Search</span><input class="f-input" type="search" data-faq="search" placeholder="Try “tie”, “night”, “timer”" autocomplete="off"></label>
+    <p class="f-muted" data-faq="none" hidden>Nothing matches. Try a different word.</p>
     ${groups}
-    <p class="faq-back"><a class="link" href="#/">Back to Mafia Night</a></p>
-    ${siteFooter()}
-  </main>`;
+    <p><a class="f-btn f-btn--secondary" href="#/">Back to Mafia Night</a></p>
+  </main>
+  ${siteFooter()}`;
 }
 
 // Live filter for the FAQ screen: case-insensitive, opens matches, hides empty groups. Typing never re-renders.

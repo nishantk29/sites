@@ -16,3 +16,12 @@ export function bloodSplat() {
     <path class="splat d2" d="M50 40l5 5 8-2-3 7 8 4-9 2 3 8-8-4-4 7-3-8-9 1 5-7-8-5 8-3-2-8 7 3z"/>${spots}
     <path class="run" d="M30 52h3.4v30a1.7 1.7 0 0 1-3.4 0z"/><path class="run r2" d="M66 56h3.4v22a1.7 1.7 0 0 1-3.4 0z"/></svg></div>`;
 }
+
+// The standard Game Night top bar (docs/design-standard.md): "All games", the title, the play screen's actions, "Help".
+// Help is the in-game How to play page (#/faq).
+export const topBar = (title, actions = '') => `<header class="f-header f-header--std">
+    <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+    <span class="f-header-title">${title}</span>${actions ? `
+    <div class="f-header-actions">${actions}</div>` : ''}
+    <a class="f-header-help" href="#/faq">Help</a>
+  </header>`;

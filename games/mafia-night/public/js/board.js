@@ -98,19 +98,19 @@ export function sheet(view) {
   const entering = S.ui.anim === 'sheet' ? ' is-entering' : '';
   return `<div class="sheet-bg" data-a="closeSheet"><div class="sheet${entering}" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <div class="sheet-grab" aria-hidden="true"></div>
-    <header class="sheet-head"><h2 class="sheet-title" id="sheet-title">${esc(p.name)}</h2>${p.alive ? '' : `<span class="pill dead">${ui('skull')} Dead</span>`}
-      <button type="button" class="icon-btn x-btn" data-a="closeSheet" aria-label="Close">${ui('x')}</button></header>
+    <div class="f-sheet__head sheet-head"><h2 class="f-sheet__title sheet-title" id="sheet-title">${esc(p.name)}</h2>${p.alive ? '' : `<span class="pill dead">${ui('skull')} Dead</span>`}
+      <button type="button" class="f-sheet__close" data-a="closeSheet" aria-label="Close">${ui('x')}</button></div>
     <div class="sheet-meta">${r ? roleChip(r) : `<span class="meta">${masked ? 'Role shows only when this seat looks' : 'Role not known yet'}</span>`}${p.card ? `<span class="meta">Card ${esc(cardText(p.card))}</span>` : ''}${p.convertedFrom ? `<span class="meta">Converted from ${esc(ROLE_BY_ID[p.convertedFrom]?.name || p.convertedFrom)}</span>` : ''}</div>
     <h3 class="sheet-sub">Markers</h3>
     <div class="dots-edit">${DOT_COLORS.map((c) => `<button type="button" class="dotbtn" aria-pressed="${p.tags.includes(c)}" data-a="tag" data-id="${p.id}" data-c="${c}"><i class="dot d-${c}"></i><span>${esc(L[c])}</span></button>`).join('')}</div>
-    <label class="field"><span>Note</span><input data-i="note" data-id="${p.id}" maxlength="80" value="${esc(p.note)}" placeholder="For example: claimed Doctor on day 1"></label>
-    <label class="field"><span>Role (fix a mistake)</span><select data-i="setRole" data-id="${p.id}">${roleOptions}</select></label>
+    <label class="f-field field"><span class="f-label">Note</span><input class="f-input" data-i="note" data-id="${p.id}" maxlength="80" value="${esc(p.note)}" placeholder="For example: claimed Doctor on day 1"></label>
+    <label class="f-field field"><span class="f-label">Role (fix a mistake)</span><select class="f-select" data-i="setRole" data-id="${p.id}">${roleOptions}</select></label>
     ${n > 1 ? `<h3 class="sheet-sub">Seat ${seatNo} of ${n}</h3>
-    <div class="btn-row seat-move"><button type="button" class="btn ghost" data-a="moveSeat" data-id="${p.id}" data-v="-1">Move left</button><button type="button" class="btn ghost" data-a="moveSeat" data-id="${p.id}" data-v="1">Move right</button></div>` : ''}
-    <div class="btn-row">
-      ${p.alive ? `<button type="button" class="btn ghost" data-a="killp" data-id="${p.id}">${ui('skull')} Eliminate ${esc(p.name)}</button>` : `<button type="button" class="btn" data-a="revive" data-id="${p.id}">Bring ${esc(p.name)} back</button>`}
-      <button type="button" class="btn ghost" data-a="rename" data-id="${p.id}">${ui('pencil')} Rename</button>
-      ${whereOf(p) === 'dropped' ? `<button type="button" class="btn ghost" data-a="seatPull" data-id="${p.id}">${ui('phone')} Move to this phone</button>` : ''}
+    <div class="f-btn-row seat-move"><button type="button" class="f-btn f-btn--secondary" data-a="moveSeat" data-id="${p.id}" data-v="-1">Move left</button><button type="button" class="f-btn f-btn--secondary" data-a="moveSeat" data-id="${p.id}" data-v="1">Move right</button></div>` : ''}
+    <div class="f-btn-row">
+      ${p.alive ? `<button type="button" class="f-btn f-btn--secondary" data-a="killp" data-id="${p.id}">${ui('skull')} Eliminate ${esc(p.name)}</button>` : `<button type="button" class="f-btn f-btn--secondary" data-a="revive" data-id="${p.id}">Bring ${esc(p.name)} back</button>`}
+      <button type="button" class="f-btn f-btn--secondary" data-a="rename" data-id="${p.id}">${ui('pencil')} Rename</button>
+      ${whereOf(p) === 'dropped' ? `<button type="button" class="f-btn f-btn--secondary" data-a="seatPull" data-id="${p.id}">${ui('phone')} Move to this phone</button>` : ''}
     </div>
   </div></div>`;
 }

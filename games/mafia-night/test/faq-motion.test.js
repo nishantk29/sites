@@ -34,13 +34,13 @@ function faqMotion(srcs = sources) {
 const problems = (rows) => rows.flatMap((r) => [
   ...r.animates.filter((p) => LAYOUT.test(p)).map((p) => `${r.where}: animates ${p}`),
   ...(r.ms == null ? [`${r.where}: duration not static`] : r.end > 250 ? [`${r.where}: runs ${r.end}ms (over 250)`] : r.ms < 200 ? [`${r.where}: ${r.ms}ms (under 200)`] : []),
-  ...(r.ease && r.ease !== 'var(--ease-out)' ? [`${r.where}: easing ${r.ease} is not the kit's --ease-out`] : []),
+  ...(r.ease && r.ease !== 'var(--f-ease)' ? [`${r.where}: easing ${r.ease} is not the kit's --f-ease`] : []),
 ]);
 
 test('FAQ open motion: transform/opacity only, 200-250 ms, kit easing', () => {
   const rows = faqMotion();
   assert.ok(rows.some((r) => /\.faq-in/.test(r.where)), 'the FAQ page entrance is found');
-  assert.ok(rows.some((r) => /\.faq-q > summary \.ui-ico/.test(r.where)), 'the question caret is found');
+  // the questions are the kit's f-faq <details>, which open with no motion of their own
   assert.deepEqual(problems(rows), []);
   assert.deepEqual(keyframes.get('step-in').sort(), ['opacity', 'transform']);
 });
@@ -65,11 +65,11 @@ test('reduced motion and Animations off: the FAQ entrance is switched off', () =
 });
 
 test('the scan catches violations (verified red)', () => {
-  const src = (css) => [{ file: 'x.css', css: `:root{--ease-out:cubic-bezier(.22,1,.36,1)}@keyframes grow{from{max-height:0}to{max-height:900px}}${css}` }];
+  const src = (css) => [{ file: 'x.css', css: `:root{--f-ease:cubic-bezier(.2,.8,.2,1)}@keyframes grow{from{max-height:0}to{max-height:900px}}${css}` }];
   const bad = (css) => problems(faqMotion(src(css))).length;
-  assert.ok(bad('.faq-a{transition:max-height 220ms var(--ease-out)}'), 'height transition');
-  assert.ok(bad('.faq-a{animation:grow 220ms var(--ease-out) both}'), 'height keyframes');
-  assert.ok(bad('.faq-sheet{transition:backdrop-filter 220ms var(--ease-out)}'), 'blur');
-  assert.ok(bad('.faq-q .ui-ico{transition:transform 400ms var(--ease-out)}'), 'over 250 ms');
-  assert.equal(bad('.faq-q .ui-ico{transition:transform 220ms var(--ease-out)}'), 0, 'a good one passes');
+  assert.ok(bad('.faq-a{transition:max-height 220ms var(--f-ease)}'), 'height transition');
+  assert.ok(bad('.faq-a{animation:grow 220ms var(--f-ease) both}'), 'height keyframes');
+  assert.ok(bad('.faq-sheet{transition:backdrop-filter 220ms var(--f-ease)}'), 'blur');
+  assert.ok(bad('.faq-q .ui-ico{transition:transform 400ms var(--f-ease)}'), 'over 250 ms');
+  assert.equal(bad('.faq-q .ui-ico{transition:transform 220ms var(--f-ease)}'), 0, 'a good one passes');
 });

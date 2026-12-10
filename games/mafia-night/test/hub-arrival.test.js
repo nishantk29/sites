@@ -17,11 +17,13 @@ test('the arrival is a single opacity fade of the page, <= 300 ms', () => {
   assert.match(css, /@keyframes hub-fade\{from\{opacity:0\}to\{opacity:1\}\}/);
   assert.doesNotMatch(fades[0].body, /infinite/);
 });
-test('nothing moves on arrival: no transform, no transition, no flying wordmark, the home rise is skipped', () => {
+test('nothing moves on arrival: no transform, no transition, no flying wordmark, no home rise', () => {
   for (const r of hubRules) assert.doesNotMatch(r.body, /transform|transition/, r.sel);
   assert.doesNotMatch(css + html, /hub-go/);
   assert.doesNotMatch(html, /wordmark[^<]*style\.transform|scale\('\+s\+'\)/);
-  assert.ok(hubRules.some((r) => r.sel === 'html.hub-in .home-intro .home-paths > *' && /animation:none/.test(r.body)));
+  // the home (kit boxes since the design standard) has no first-load rise at all, so the fade is the only motion
+  const all = ['styles.css', 'redesign.css', 'setup.css', 'story.css'].map((f) => rd(f).replace(/\/\*[\s\S]*?\*\//g, '')).join('\n');
+  for (const m of all.matchAll(/([^{}]*\.home[\w-]*[^{}]*)\{([^{}]*)\}/g)) assert.doesNotMatch(m[2], /animation:(?!none)/, m[1].trim());
 });
 test('reduced motion and effects-off never get html.hub-in, so nothing animates', () => {
   assert.match(html, /var r=matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches,off=false;/);

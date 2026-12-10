@@ -25,8 +25,8 @@ import { maskedLocal } from './seat-model.js';
 import { callNum, checkCaption, balanceSplit, declareSides, SIDE_GROUPS } from './host_v2.js';
 import { byTeamType } from './role-types.js';
 import { qrSvg, joinUrl } from './qr.js';
-import { hostHelpButton, hostHelpOverlay, hostHelpSettingsRow } from './host_help.js';
-import { mafiaMarkSvg } from './flair.js';
+import { hostHelpOverlay, hostHelpSettingsRow } from './host_help.js';
+import { mafiaMarkSvg, topBar } from './flair.js';
 
 const qrCache = new Map();
 const qrFor = (url) => { if (!qrCache.has(url)) qrCache.set(url, qrSvg(url, `QR code for ${url}`)); return qrCache.get(url); };
@@ -37,8 +37,9 @@ const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 const names = (v, ids) => ids.map((id) => `<b>${esc(pname(v, id))}</b>`).join(', ');
 const empty = (icon, text, extra = '') => `<div class="empty">${ui(icon)}<p>${text}</p>${extra}</div>`;
 // Disabled buttons stay clickable and explain themselves in a toast (data-why).
-const btn = (cls, a, label, { on = true, why = '', attrs = '' } = {}) =>
-  `<button type="button" class="btn ${cls} ${on ? '' : 'disabled'}" ${on ? '' : `aria-disabled="true" data-why="${esc(why || label)}"`} data-a="${a}" ${attrs}>${label}</button>`;
+// `look` is the kit look: 'primary' (the one gold action), 'secondary' or 'danger'.
+const btn = (look, a, label, { on = true, why = '', attrs = '' } = {}) =>
+  `<button type="button" class="f-btn f-btn--${look}" ${on ? '' : `aria-disabled="true" data-why="${esc(why || label)}"`} data-a="${a}" ${attrs}>${label}</button>`;
 
 const PHASE = { lobby: ['cards', 'Setting up'], dealt: ['cards', 'Roles dealt'], over: ['crown', 'Game over'] };
 
@@ -46,7 +47,7 @@ export function hostScreen(v, local) {
   registerRoles(v.config.customRoles);
   const tab = S.ui.tab;
   const side = S.ui.sideTab;
-  const title = local ? 'On this device<span class="appbar-sub">Private to this device</span>' : `<button type="button" class="appbar-code" data-a="showCode" aria-label="Room code ${esc(v.code.split('').join(' '))}. Tap to show the code full screen">${ui('expand')}<b class="code">${esc(v.code)}</b></button>`;
+  const title = local ? '' : `<button type="button" class="f-btn f-btn--secondary appbar-code" data-a="showCode" aria-label="Room code ${esc(v.code.split('').join(' '))}. Tap to show the code full screen">${ui('expand')}<b class="code">${esc(v.code)}</b></button>`;
   const [picon, plabel] = v.phase === 'night' ? ['moon', `Night ${v.night}`] : v.phase === 'day' ? ['sun', `Day ${v.day}`] : PHASE[v.phase];
   if (v.phase !== 'lobby') S.ui.deckShown = [];
   const ps = activePass(v);
@@ -55,14 +56,10 @@ export function hostScreen(v, local) {
   const { body, dock, bar = '' } = ({ lobby, dealt, night, day, over })[v.phase](v, local);
   const tabs = [['game', 'Game'], ['table', 'Table'], ['log', 'Log']];
   const hist = historyButtons(v); // during a game Undo and Redo take the Help spot (Help stays in the menu: How hosting works)
-  return `<header class="appbar${hist ? ' has-history' : ''}${S.hist?.canRedo && hist ? ' has-redo' : ''}">
-    <a class="appbar-mark" href="#/" aria-label="Home page">${mafiaMarkSvg()}<span class="appbar-mark-label">Home</span></a>
-    <div class="appbar-title">${title}</div>
-    ${['night', 'day'].includes(v.phase) ? '' : phaseBadge(picon, plabel, '')}${v.phase !== 'lobby' && (timerRunning() || turnRunning()) ? toolsButton() : ''}
-    ${v.phase !== 'lobby' ? rolesChip(rolesModel(v)) : ''}${hist || hostHelpButton()}<button type="button" class="icon-btn" data-a="openSettings" aria-label="Menu" title="Menu">${ui('gear')}</button>${bar}
-  </header>
-  <main class="console" data-tab="${tab}" data-side="${side}">
-    <section class="pane pane-game" aria-label="Game">${v.stalemate ? `<section class="block stalemate"><p class="note">${ui('crown')} ${esc(v.stalemate.reason)}</p><div class="btn-row"><button type="button" class="btn" data-a="declare">Declare a winner</button></div></section>` : ''}${body}
+  return `${topBar(local ? 'On this device' : 'Mafia Night', `${title}${['night', 'day'].includes(v.phase) ? '' : phaseBadge(picon, plabel, '')}${v.phase !== 'lobby' && (timerRunning() || turnRunning()) ? toolsButton() : ''}
+    ${v.phase !== 'lobby' ? rolesChip(rolesModel(v)) : ''}${hist}<button type="button" class="f-btn f-btn--secondary icon-only" data-a="openSettings" aria-label="Menu" title="Menu">${ui('gear')}</button>`)}${bar}
+  <main id="main" class="console" data-tab="${tab}" data-side="${side}">
+    <section class="pane pane-game" aria-label="Game">${v.stalemate ? `<section class="block stalemate"><p class="note">${ui('crown')} ${esc(v.stalemate.reason)}</p><div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="declare">Declare a winner</button></div></section>` : ''}${body}
       <div class="action-dock">${dock}</div>
     </section>
     <div class="side">
@@ -86,16 +83,16 @@ function declareSheet(v) {
   const sides = st ? st.sides : declareSides(v.config.roles);
   return `<div class="sheet-bg" data-a="closeDeclare"><div class="sheet is-entering" role="dialog" aria-modal="true" aria-labelledby="declare-title" data-stop>
     <div class="sheet-grab"></div>
-    <div class="sheet-head"><h2 class="sheet-title" id="declare-title">Declare a winner</h2><button type="button" class="icon-btn x-btn" data-a="closeDeclare" aria-label="Close">${ui('x')}</button></div>
+    <div class="f-sheet__head sheet-head"><h2 class="f-sheet__title sheet-title" id="declare-title">Declare a winner</h2><button type="button" class="f-sheet__close" data-a="closeDeclare" aria-label="Close">${ui('x')}</button></div>
     <p class="muted">${st ? esc(st.reason) : 'End the game now and choose who wins.'}</p>
-    <div class="declare-sides">${sides.map((k) => `<button type="button" class="btn ${k === 'draw' ? 'ghost' : ''}" data-a="declareSide" data-v="${k}">${k === 'draw' ? 'Draw' : `${DECLARE_SIDES[k]} wins`}</button>`).join('')}</div>
+    <div class="declare-sides">${sides.map((k) => `<button type="button" class="f-btn f-btn--secondary" data-a="declareSide" data-v="${k}">${k === 'draw' ? 'Draw' : `${DECLARE_SIDES[k]} wins`}</button>`).join('')}</div>
   </div></div>`;
 }
 
 function graveyardSheet() {
   return `<div class="sheet-bg" data-a="closeGy"><div class="sheet is-entering" role="dialog" aria-modal="true" aria-label="Graveyard" data-stop>
     <div class="sheet-grab"></div>
-    <div class="sheet-head"><span></span><button type="button" class="icon-btn x-btn" data-a="closeGy" aria-label="Close">${ui('x')}</button></div>
+    <div class="f-sheet__head sheet-head"><span></span><button type="button" class="f-sheet__close" data-a="closeGy" aria-label="Close">${ui('x')}</button></div>
     ${graveyardPanel('host', true)}</div></div>`;
 }
 
@@ -104,19 +101,19 @@ function settingsSheet() {
   const on = animOn();
   return `<div class="sheet-bg" data-a="closeSettings"><div class="sheet is-entering" role="dialog" aria-modal="true" aria-labelledby="settings-title" data-stop>
     <div class="sheet-grab"></div>
-    <div class="sheet-head"><h2 class="sheet-title" id="settings-title">Settings</h2><button type="button" class="icon-btn x-btn" data-a="closeSettings" aria-label="Close">${ui('x')}</button></div>
+    <div class="f-sheet__head sheet-head"><h2 class="f-sheet__title sheet-title" id="settings-title">Settings</h2><button type="button" class="f-sheet__close" data-a="closeSettings" aria-label="Close">${ui('x')}</button></div>
     <div class="menu-list">
-      ${S.view?.phase && S.view.phase !== 'lobby' ? `<button type="button" class="btn ghost" data-a="menuOpen" data-v="tools">${ui('tools')} Table tools</button>` : ''}
-      ${S.mode === 'host' && S.view?.nightVersion >= 3 && S.view?.phase !== 'lobby' ? `<button type="button" class="btn ghost" data-a="menuOpen" data-v="gy">${ui('skull')} Graveyard</button>` : ''}
-      <button type="button" class="btn ghost" data-a="menuOpen" data-v="roles">${ui('rules')} Roles in this game</button>
+      ${S.view?.phase && S.view.phase !== 'lobby' ? `<button type="button" class="f-btn f-btn--secondary" data-a="menuOpen" data-v="tools">${ui('tools')} Table tools</button>` : ''}
+      ${S.mode === 'host' && S.view?.nightVersion >= 3 && S.view?.phase !== 'lobby' ? `<button type="button" class="f-btn f-btn--secondary" data-a="menuOpen" data-v="gy">${ui('skull')} Graveyard</button>` : ''}
+      <button type="button" class="f-btn f-btn--secondary" data-a="menuOpen" data-v="roles">${ui('rules')} Roles in this game</button>
     </div>
     <div class="rules"><button type="button" class="rule" role="switch" aria-checked="${on}" data-a="toggleAnim">
       <span class="rule-text"><span class="rule-title">Animations</span><span class="rule-desc">Night and day scenes, card flips and the win screen. Off keeps everything still.</span></span>
       <span class="switch" aria-hidden="true"><i></i></span></button></div>
     ${hostHelpSettingsRow()}
-    ${S.view?.phase && S.view.phase !== 'lobby' ? `<div class="end-game"><button type="button" class="btn ghost" data-a="restartAsk">Restart game</button>
+    ${S.view?.phase && S.view.phase !== 'lobby' ? `<div class="end-game"><button type="button" class="f-btn f-btn--secondary" data-a="restartAsk">Restart game</button>
       <p class="muted">Same code and players. New roles, back to the reveal.</p></div>` : ''}
-    ${S.mode === 'host' ? `<div class="end-game"><button type="button" class="btn danger" data-a="endGameAsk">End game</button>
+    ${S.mode === 'host' ? `<div class="end-game"><button type="button" class="f-btn f-btn--danger" data-a="endGameAsk">End game</button>
       <p class="muted">Closes the room for everyone and frees the code.</p></div>` : ''}
   </div></div>`;
 }
@@ -125,25 +122,25 @@ function settingsSheet() {
 function restartSheet() {
   return `<div class="sheet-bg" data-a="restartNo"><div class="sheet is-entering" role="alertdialog" aria-modal="true" aria-labelledby="restart-title" data-stop>
     <div class="sheet-grab"></div>
-    <div class="sheet-head"><h2 class="sheet-title" id="restart-title">Restart the game?</h2><button type="button" class="icon-btn x-btn" data-a="restartNo" aria-label="Close">${ui('x')}</button></div>
+    <div class="f-sheet__head sheet-head"><h2 class="f-sheet__title sheet-title" id="restart-title">Restart the game?</h2><button type="button" class="f-sheet__close" data-a="restartNo" aria-label="Close">${ui('x')}</button></div>
     <p>Same code and players. Everyone gets a new role and goes back to the reveal.</p>
-    <div class="btn-row"><button type="button" class="btn ghost" data-a="restartNo">Keep playing</button><button type="button" class="btn ghost" data-a="restartSetup">Change setup first</button><button type="button" class="btn" data-a="restart">Restart game</button></div>
+    <div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="restartNo">Keep playing</button><button type="button" class="f-btn f-btn--secondary" data-a="restartSetup">Change setup first</button><button type="button" class="f-btn f-btn--secondary" data-a="restart">Restart game</button></div>
   </div></div>`;
 }
 
 // Undo and Redo: one Host step back or forward, the same on every phone. Shown once the game is dealt.
 function historyButtons(v) {
   const h = S.hist; if (!h || v.phase === 'lobby') return '';
-  const b = (a, on, label, why) => `<button type="button" class="icon-btn" data-a="${a}" aria-label="${esc(label)}" title="${esc(label)}"${on ? '' : ` aria-disabled="true" data-why="${esc(why)}"`}>${ui(a)}</button>`;
+  const b = (a, on, label, why) => `<button type="button" class="f-btn f-btn--secondary icon-only" data-a="${a}" aria-label="${esc(label)}" title="${esc(label)}"${on ? '' : ` aria-disabled="true" data-why="${esc(why)}"`}>${ui(a)}</button>`;
   // Redo shows only when there is something to redo, so a phone header has room for it (see styles.css .has-redo).
   return b('undo', h.canUndo, h.canUndo ? `Undo: ${h.undoLabel}` : 'Undo', 'Nothing to undo.') + (h.canRedo ? b('redo', true, `Redo: ${h.redoLabel}`, '') : '');
 }
 function undoOverSheet() {
   return `<div class="sheet-bg" data-a="undoOverNo"><div class="sheet is-entering" role="alertdialog" aria-modal="true" aria-labelledby="undo-over-title" data-stop>
     <div class="sheet-grab"></div>
-    <div class="sheet-head"><h2 class="sheet-title" id="undo-over-title">Go back into the game?</h2><button type="button" class="icon-btn x-btn" data-a="undoOverNo" aria-label="Close">${ui('x')}</button></div>
+    <div class="f-sheet__head sheet-head"><h2 class="f-sheet__title sheet-title" id="undo-over-title">Go back into the game?</h2><button type="button" class="f-sheet__close" data-a="undoOverNo" aria-label="Close">${ui('x')}</button></div>
     <p>The game goes back one step. Every phone hides the roles again.</p>
-    <div class="btn-row"><button type="button" class="btn ghost" data-a="undoOverNo">Stay on the end screen</button><button type="button" class="btn" data-a="undoOverYes">Go back</button></div>
+    <div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="undoOverNo">Stay on the end screen</button><button type="button" class="f-btn f-btn--secondary" data-a="undoOverYes">Go back</button></div>
   </div></div>`;
 }
 
@@ -151,9 +148,9 @@ function undoOverSheet() {
 function endGameSheet() {
   return `<div class="sheet-bg" data-a="endGameNo"><div class="sheet is-entering" role="alertdialog" aria-modal="true" aria-labelledby="end-title" data-stop>
     <div class="sheet-grab"></div>
-    <div class="sheet-head"><h2 class="sheet-title" id="end-title">End the game?</h2><button type="button" class="icon-btn x-btn" data-a="endGameNo" aria-label="Close">${ui('x')}</button></div>
+    <div class="f-sheet__head sheet-head"><h2 class="f-sheet__title sheet-title" id="end-title">End the game?</h2><button type="button" class="f-sheet__close" data-a="endGameNo" aria-label="Close">${ui('x')}</button></div>
     <p>This closes the room for every player and frees the code. It can’t be undone.</p>
-    <div class="btn-row"><button type="button" class="btn ghost" data-a="endGameNo">Keep playing</button><button type="button" class="btn danger" data-a="endGameYes">End game</button></div>
+    <div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="endGameNo">Keep playing</button><button type="button" class="f-btn f-btn--danger" data-a="endGameYes">End game</button></div>
   </div></div>`;
 }
 
@@ -168,9 +165,9 @@ export function addRoleSheet(v) {
   const vname = (r) => r.variant || r.name;
   const tile = (r, inGroup = false) => `<div class="role-tile a-${r.alignment} ${counts[r.id] ? 'is-picked' : ''}" data-name="${esc((r.name + ' ' + (r.variant || '') + ' ' + (r.group ? GROUP_BY_ID[r.group].name : '')).toLowerCase())}" data-team="${r.alignment}">
       <button type="button" class="role-add" data-a="addRole" data-id="${r.id}" aria-label="Add ${esc(vname(r))}${counts[r.id] ? ` (${counts[r.id]} in the game)` : ''}"><span class="role-glyph">${ico(r)}</span><span class="role-name">${esc(vname(r))}${inGroup ? `<small class="variant-team a-${r.alignment}">${esc(teamName(r.alignment))}</small>` : ''}</span></button>
-      ${inGroup && counts[r.id] ? `<button type="button" class="icon-btn role-minus" data-a="subRole" data-id="${r.id}" aria-label="One fewer ${esc(vname(r))}">${ui('minus')}</button>` : ''}
+      ${inGroup && counts[r.id] ? `<button type="button" class="f-btn f-btn--secondary icon-only role-minus" data-a="subRole" data-id="${r.id}" aria-label="One fewer ${esc(vname(r))}">${ui('minus')}</button>` : ''}
       ${counts[r.id] ? `<span class="role-count" aria-hidden="true">${counts[r.id]}</span>` : ''}
-      <button type="button" class="icon-btn role-info rc-i" data-a="info" data-id="${r.id}" aria-label="About ${esc(vname(r))}">${ui('info')}</button>
+      <button type="button" class="f-btn f-btn--secondary icon-only role-info rc-i" data-a="info" data-id="${r.id}" aria-label="About ${esc(vname(r))}">${ui('info')}</button>
     </div>`;
   // Aliases: first name plus a "+N" chip, " · " between names, no "Also:" prefix.
   const aliasLine = (e) => {
@@ -190,13 +187,13 @@ export function addRoleSheet(v) {
   const teams = byTeamType(ROLES, (r) => r.alignment);
   return `<div class="sheet-bg" data-a="closeAddRole"><div class="sheet add-role-sheet is-entering" role="dialog" aria-modal="true" aria-labelledby="addrole-title" data-stop>
     <div class="sheet-grab"></div>
-    <div class="sheet-head"><h2 class="sheet-title" id="addrole-title">Add role</h2><button type="button" class="icon-btn x-btn" data-a="closeAddRole" aria-label="Close">${ui('x')}</button></div>
-    <div class="add-role-top"><label class="search-field">${ui('search')}<input class="search" data-i="search" placeholder="Search roles" aria-label="Search roles" value="${esc(S.ui.search)}"></label></div>
+    <div class="f-sheet__head sheet-head"><h2 class="f-sheet__title sheet-title" id="addrole-title">Add role</h2><button type="button" class="f-sheet__close" data-a="closeAddRole" aria-label="Close">${ui('x')}</button></div>
+    <div class="add-role-top"><label class="search-field">${ui('search')}<input class="f-input search" data-i="search" placeholder="Search roles" aria-label="Search roles" value="${esc(S.ui.search)}"></label></div>
     <div class="add-role-list">${teams.map((g) => `<section class="side-group tg a-${g.team}" data-side="${g.team}" data-team="${g.team}"><h3 class="tg-h"><span class="tg-name">${g.title}</span><span class="tg-n">${inGame(g.team) ? `${inGame(g.team)} in game` : ''}</span></h3>
       ${g.types.map((x) => `<div class="tg-sub" data-team="${g.team}" data-type="${esc(x.type)}"><h4 class="tg-type">${x.type}</h4><div class="role-grid">${pickerEntries(x.items).map(entry).join('')}</div></div>`).join('')}</section>`).join('')}
       ${custom.length ? `<section class="side-group" data-side="custom"><h3 class="side-title">Yours</h3><div class="role-grid">${pickerEntries(custom).map(entry).join('')}</div></section>` : ''}
       <p class="muted search-empty" hidden>No roles match that search.</p></div>
-    <button type="button" class="btn big add-role-done" data-a="closeAddRole">Done</button>
+    <button type="button" class="f-btn f-btn--primary add-role-done" data-a="closeAddRole">Done</button>
   </div></div>`;
 }
 
@@ -208,17 +205,17 @@ const COIN = ['fake'];
 // Night 1, or day 1 under the "Start with a day" house rule (never with a blind card deal).
 function firstStart(v) {
   const blind = v.config.mode === 'cards' && v.config.cardFlow === 'blind';
-  return v.config.rules?.dayStart && !blind ? btn('big', 'startDay', 'Start day 1') : btn('big', 'startNight', 'Start night 1');
+  return v.config.rules?.dayStart && !blind ? btn('primary', 'startDay', 'Start day 1') : btn('primary', 'startNight', 'Start night 1');
 }
 function dealt(v, local) {
   const cards = v.config.mode === 'cards';
   const blind = cards && v.config.cardFlow === 'blind';
-  const back = `<button type="button" class="btn ghost back-setup" data-a="undeal">${ui('back')} Back to setup</button>`;
+  const back = `<button type="button" class="f-btn f-btn--secondary back-setup" data-a="undeal">${ui('back')} Back to setup</button>`;
   const stack = (main) => `<div class="dock-stack">${back}${main}</div>`;
   if (!cards) {
     return {
-      body: `<header class="phase-head"><h2 class="phase-title">${v.players.every((p) => p.offline) ? 'Roles are dealt' : 'Roles are on everyone’s phones'}</h2>
-        <p class="muted">${v.players.every((p) => p.offline) ? 'Pass this phone so each player looks in private, then start the first night.' : 'Ask everyone to check their role in private, then start the first night.'}</p></header>
+      body: `<div class="phase-head"><h2 class="phase-title">${v.players.every((p) => p.offline) ? 'Roles are dealt' : 'Roles are on everyone’s phones'}</h2>
+        <p class="muted">${v.players.every((p) => p.offline) ? 'Pass this phone so each player looks in private, then start the first night.' : 'Ask everyone to check their role in private, then start the first night.'}</p></div>
         ${passPanel(v, passSeen(v))}`,
       dock: stack(firstStart(v)),
     };
@@ -230,7 +227,7 @@ function dealt(v, local) {
     : local ? 'Each player shows you their card in private. Choose it next to their name below.'
       : 'Each player enters their card on their phone. You can also choose it for them below.';
   const body = `<section class="block"><h2 class="block-title">Card key</h2>${keyTable(v)}
-      <button type="button" class="btn ghost" data-a="showKey">${ui('eye')} Show the key to the table</button></section>
+      <button type="button" class="f-btn f-btn--secondary" data-a="showKey">${ui('eye')} Show the key to the table</button></section>
     <section class="block"><h2 class="block-title">Hand out the codes</h2>
       <ol class="steps"><li>These ${v.deck.map.length} card codes are in play.</li>
         <li>Give one to each player in private.</li><li>${step3}</li></ol>
@@ -238,7 +235,7 @@ function dealt(v, local) {
         : `<p class="muted">${claimed} of ${v.players.length} cards entered.</p>${assignList(v)}`}
     </section>`;
   const ok = blind || !left;
-  return { body, dock: stack(`${ok ? firstStart(v) : btn('big', 'startNight', `${plural(left, 'player')} still need${left === 1 ? 's' : ''} a card`, { on: false })}`) };
+  return { body, dock: stack(`${ok ? firstStart(v) : btn('primary', 'startNight', `${plural(left, 'player')} still need${left === 1 ? 's' : ''} a card`, { on: false })}`) };
 }
 
 // big = the key shown to the whole table: disguised roles appear as what they think they are.
@@ -259,18 +256,18 @@ function joinSite() {
 function codeOverlay(v) {
   const joined = v.players.filter((p) => !p.offline).length;
   return `<div class="overlay code-show" data-a="hideCode"><div class="overlay-in${S.ui.anim === 'modal' ? ' is-entering' : ''}" role="dialog" aria-modal="true" aria-labelledby="code-title">
-    <button type="button" class="icon-btn x-btn" data-a="hideCode" aria-label="Close">${ui('x')}</button>
+    <button type="button" class="f-sheet__close" data-a="hideCode" aria-label="Close">${ui('x')}</button>
     <p class="code-show-site" id="code-title">Go to <b>${esc(joinSite())}</b> and enter</p>
     <div class="code-show-code code" aria-label="Room code ${esc(v.code.split('').join(' '))}">${esc(v.code)}</div>
     <p class="code-show-count">${joined ? `${plural(joined, 'player')} joined` : 'Waiting for players'}</p>
-    <button type="button" class="btn ghost" data-a="showQr">${ui('expand')} Show QR code</button>
+    <button type="button" class="f-btn f-btn--secondary" data-a="showQr">${ui('expand')} Show QR code</button>
   </div></div>`;
 }
 // Full-screen join QR: players point their camera at it.
 function qrOverlay(v) {
   const link = joinUrl(location.origin, v.code);
   return `<div class="overlay code-show qr-show" data-a="hideQr"><div class="overlay-in${S.ui.anim === 'modal' ? ' is-entering' : ''}" role="dialog" aria-modal="true" aria-labelledby="qr-title">
-    <button type="button" class="icon-btn x-btn" data-a="hideQr" aria-label="Close">${ui('x')}</button>
+    <button type="button" class="f-sheet__close" data-a="hideQr" aria-label="Close">${ui('x')}</button>
     <p class="code-show-site" id="qr-title">Scan to join, or go to <b>${esc(joinSite())}</b> and enter <b class="code">${esc(v.code)}</b></p>
     <div class="qr-big">${qrFor(link)}</div>
   </div></div>`;
@@ -278,16 +275,16 @@ function qrOverlay(v) {
 function keyOverlay(v) {
   if (!v.deck) return '';
   return `<div class="overlay key-show" data-a="hideKey"><div class="overlay-in${S.ui.anim === 'modal' ? ' is-entering' : ''}" role="dialog" aria-modal="true" aria-labelledby="key-title">
-    <button type="button" class="icon-btn x-btn" data-a="hideKey" aria-label="Close">${ui('x')}</button>
+    <button type="button" class="f-sheet__close" data-a="hideKey" aria-label="Close">${ui('x')}</button>
     <h2 class="phase-title" id="key-title">Find your card. Keep it secret.</h2>
     ${keyTable(v, true)}
-    <button type="button" class="btn big" data-a="hideKey">Done</button></div></div>`;
+    <button type="button" class="f-btn f-btn--primary" data-a="hideKey">Done</button></div></div>`;
 }
 function assignList(v) {
   const free = v.deck.map.filter((m) => !v.deck.claimed[m.card]);
   return `<div class="assign">${v.players.map((p) => `<div class="arow"><span class="arow-name">${esc(p.name)}</span>${p.card
-    ? `${pc(p.card)}${p.roleId ? roleChip(ROLE_BY_ID[p.roleId]) : ''}<button type="button" class="icon-btn" data-a="clearCard" data-id="${p.id}" aria-label="Clear ${esc(p.name)}’s card">${ui('x')}</button>`
-    : `<select data-i="assign" data-id="${p.id}" aria-label="Card for ${esc(p.name)}"><option value="">Choose a card</option>${free.map((m) => `<option value="${m.card}">${esc(cardText(m.card))}</option>`).join('')}</select>`}</div>`).join('')}</div>`;
+    ? `${pc(p.card)}${p.roleId ? roleChip(ROLE_BY_ID[p.roleId]) : ''}<button type="button" class="f-btn f-btn--secondary icon-only" data-a="clearCard" data-id="${p.id}" aria-label="Clear ${esc(p.name)}’s card">${ui('x')}</button>`
+    : `<select class="f-select" data-i="assign" data-id="${p.id}" aria-label="Card for ${esc(p.name)}"><option value="">Choose a card</option>${free.map((m) => `<option value="${m.card}">${esc(cardText(m.card))}</option>`).join('')}</select>`}</div>`).join('')}</div>`;
 }
 
 // ---------------- night ----------------
@@ -307,15 +304,15 @@ function night(v) {
   else if (m.card) current = stepCard(v, m.card, alive);
   else if (total) current = card({ kicker: 'Everyone', key: '@close', say: v.story?.close || END_CUE, todo: 'Wait until every eye is open, then tap Next.' });
   const prep = first && v.story?.prep?.length ? `<button type="button" class="linkish st-peek" data-a="toggleUi" data-k="prepOpen" aria-expanded="${!!S.ui.prepOpen}">${ui('ear')} Private notes for tonight</button>${S.ui.prepOpen ? `<section class="story-prep"><ul>${v.story.prep.map((p) => `<li>${esc(p.text)}</li>`).join('')}</ul></section>` : ''}` : '';
-  const body = `<header class="phase-head"><h2 class="phase-title">Night ${v.night}</h2>
-      ${v.shield ? `<p class="note is-warn">${ui('shield')} Virgin shield: nobody can be killed tonight.</p>` : ''}</header>
+  const body = `<div class="phase-head"><h2 class="phase-title">Night ${v.night}</h2>
+      ${v.shield ? `<p class="note is-warn">${ui('shield')} Virgin shield: nobody can be killed tonight.</p>` : ''}</div>
     ${first ? upgradeCard(v) : ''}${prep}
     ${total ? timeline({ done: m.done, upcoming: m.idle ? [] : m.upcoming, current }) : empty('moon', 'No roles wake tonight. Wake everyone up when you’re ready.')}`;
   const b = total ? m.button : { label: 'Wake everyone up', enabled: true, action: 'resolve' };
   const cur = m.card?.step;
   const fix = !b.enabled && cur ? `<p class="dock-why">${esc(b.why)} <button type="button" class="linkish" data-a="${cur.kind === 'identify' ? 'skipIdentify' : 'skip'}" data-key="${esc(cur.key)}" data-role="${esc(cur.roleId || '')}">Skip this step</button></p>` : '';
   const label = m.idle || b.action === 'resolve' ? `${ui('sun')} ${b.label}` : b.label;
-  const next = btn('big', b.action === 'startCalls' ? 'startCalls' : 'nextStep', label, { on: b.enabled, why: b.why || b.label, attrs: `data-left="${m.nav.open.length}" aria-label="${esc(m.nav.enabled ? b.label : b.why)}" title="${esc(b.label)}"` });
+  const next = btn('primary', b.action === 'startCalls' ? 'startCalls' : 'nextStep', label, { on: b.enabled, why: b.why || b.label, attrs: `data-left="${m.nav.open.length}" aria-label="${esc(m.nav.enabled ? b.label : b.why)}" title="${esc(b.label)}"` });
   // The reason and Skip sit above a full-width Next, so the short label is never squeezed (it was clipped at 390).
   const dock = fix ? `<div class="dock-stack">${fix}${next}</div>` : next;
   const bar = total ? `<div class="night-progress" role="progressbar" aria-label="Night progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${finished}"><i style="--p:${(finished / total).toFixed(3)}"></i></div>` : '';
@@ -410,7 +407,7 @@ function tellNow(v, s, set) {
   }
   if (COIN.includes(s.check) && !set.coin) {
     return `<div class="tell-now"><p class="note is-private">${ui('ear')} This result is a coin flip. Flip it now and say the answer as if it were true.</p>
-      <button type="button" class="btn" data-a="coin" data-key="${s.key}">${ui('coin')} Flip a coin</button></div>`;
+      <button type="button" class="f-btn f-btn--secondary" data-a="coin" data-key="${s.key}">${ui('coin')} Flip a coin</button></div>`;
   }
   const res = liveResult(v, s, set);
   if (!res || nightOnly) return '';
@@ -424,8 +421,8 @@ function upgradeCard(v) {
   const queued = !!v.upgradeNext;
   return `<section class="block upgrade-night"><h2 class="block-title">New night script</h2>
     <p class="callout" role="note">${ui('info')} <span>${v.nightVersion >= 2 ? 'The Mafia pick before the Doctor and Bodyguard. A blocked player still wakes and picks. Two players with the same role each get a number. A Doctor and Bodyguard on the same player save both, used-up roles are still called, the Coroner and Psychic learn less, and an Executioner whose target dies becomes a Jester.' : 'Dead roles are still called at night, so nobody can tell who died.'} It starts with the next night, never partway through one.</span></p>
-    ${queued ? `<p class="note is-private">Switches on at the start of night ${v.night + 1}.</p><button type="button" class="btn ghost" data-a="upgradeNight" data-off="1">Undo</button>`
-      : `<button type="button" class="btn" data-a="upgradeNight">Use the new night script</button>`}</section>`;
+    ${queued ? `<p class="note is-private">Switches on at the start of night ${v.night + 1}.</p><button type="button" class="f-btn f-btn--secondary" data-a="upgradeNight" data-off="1">Undo</button>`
+      : `<button type="button" class="f-btn f-btn--secondary" data-a="upgradeNight">Use the new night script</button>`}</section>`;
 }
 
 // ---------------- day ----------------
@@ -458,10 +455,10 @@ function day(v) {
       ${max ? `<button type="button" class="mini" aria-pressed="${used >= max}" data-a="useDay" data-id="${p.id}">${used} of ${max} used</button>` : ''}</div>`;
   }).join('');
   const priv = private_.trim() || abilities ? `<button type="button" class="linkish st-peek" data-a="toggleUi" data-k="privOpen" aria-expanded="${!!S.ui.privOpen}">${ui('ear')} Private notes for today</button>${S.ui.privOpen ? `${private_}${abilities ? `<section class="block abilities"><h2 class="block-title">Day abilities</h2>${abilities}</section>` : ''}` : ''}` : '';
-  const body = `<header class="phase-head"><h2 class="phase-title">Day ${v.day}</h2></header>${upgradeCard(v)}${pend}
+  const body = `<div class="phase-head"><h2 class="phase-title">Day ${v.day}</h2></div>${upgradeCard(v)}${pend}
     <ol class="cues one st-rail" data-night>${m.done.map((d) => `<li class="st-line is-done" data-sk="${d.key}"><span class="st-dot" aria-hidden="true"></span><span class="st-tick" aria-hidden="true">${ui('check')}</span><span class="st-text">${esc(d.text)}</span></li>`).join('')}${current}${m.upcoming.map((u) => `<li class="st-line is-next" data-sk="${u.key}"><span class="st-dot" aria-hidden="true"></span><span class="st-text">${esc(u.name)}</span></li>`).join('')}</ol>${priv}`;
   const b = m.button;
-  return { body, dock: btn(b.enabled && b.action === 'startNight' ? 'big secondary' : 'big', b.action, b.label, { on: b.enabled && !(!['startNight', 'dayVote', 'dayTalk'].includes(b.action) && v.pending.length), why: v.pending.length ? 'Answer the questions above first' : b.why }) };
+  return { body, dock: btn(b.enabled && b.action === 'startNight' ? 'secondary' : 'primary', b.action, b.label, { on: b.enabled && !(!['startNight', 'dayVote', 'dayTalk'].includes(b.action) && v.pending.length), why: v.pending.length ? 'Answer the questions above first' : b.why }) };
 }
 
 // ---------------- over ----------------
@@ -474,13 +471,13 @@ function over(v) {
   return {
     body: `<section class="win ${ink}"><span class="win-mark">${ui('crown')}</span><h2 class="phase-title">${side}</h2><p class="muted">${esc(w?.reason || '')}</p></section>
       <div class="cast-wrap${S.ui.anim === 'roles' ? ' reveal-rows' : ''}">${castList(players, (p) => ROLE_BY_ID[p.roleId])}</div>`,
-    dock: `<div class="end-actions"><button type="button" class="btn big" data-a="restart">Restart</button><button type="button" class="btn ghost" data-a="restartSetup">Change setup first</button></div>`,
+    dock: `<div class="end-actions"><button type="button" class="f-btn f-btn--primary" data-a="restart">Restart</button><button type="button" class="f-btn f-btn--secondary" data-a="restartSetup">Change setup first</button></div>`,
   };
 }
 
 // ---------------- side panes ----------------
 function tablePane(v) {
-  return `<header class="block-head"><h2 class="block-title">Table</h2></header>
+  return `<div class="block-head"><h2 class="block-title">Table</h2></div>
     <p class="muted">${v.players.length ? 'Tap a seat to add markers, a note or a role.' : 'Seats appear here as players join.'}</p>
     ${board(v, true)}${legend(v)}`;
 }
@@ -521,7 +518,7 @@ function logPane(v) {
     ${lines ? `<div class="log-head" aria-hidden="true"><span></span><span>What happened</span></div><ol class="log">${lines}</ol>` : empty('log', 'The log fills up once night 1 starts.')}
     ${v.sideWins.length ? `<section class="block"><h2 class="block-title">Side wins</h2>${v.sideWins.map((s) => `<p class="note">${ui('trophy')} ${esc(s.reason)}</p>`).join('')}</section>` : ''}
     ${v.phase !== 'lobby' && v.phase !== 'over' ? `<section class="block tools"><h2 class="block-title">Host tools</h2>
-      <div class="btn-row"><button type="button" class="btn ghost" data-a="declare">${ui('crown')} Declare a winner</button><button type="button" class="btn ghost" data-a="restartAsk">Restart game</button></div></section>` : ''}`;
+      <div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="declare">${ui('crown')} Declare a winner</button><button type="button" class="f-btn f-btn--secondary" data-a="restartAsk">Restart game</button></div></section>` : ''}`;
 }
 
 // ---------------- custom role editor ----------------
@@ -532,22 +529,22 @@ function roleModal() {
   const a = d.action || {};
   const check = (k, on, text) => `<label class="check"><input type="checkbox" data-i="rf" data-k="${k}" ${on ? 'checked' : ''}> ${text}</label>`;
   return `<div class="overlay" data-a="closeModal"><div class="modal${S.ui.anim === 'modal' ? ' is-entering' : ''}" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="m-title">
-    <header class="modal-head"><h2 class="block-title" id="m-title">New role</h2>
-      <button type="button" class="icon-btn x-btn" data-a="closeModal" aria-label="Close">${ui('x')}</button></header>
+    <div class="modal-head"><h2 class="block-title" id="m-title">New role</h2>
+      <button type="button" class="f-sheet__close" data-a="closeModal" aria-label="Close">${ui('x')}</button></div>
     <div class="field-group">
-      <label class="field"><span>Name</span><input data-i="rf" data-k="name" maxlength="24" value="${esc(d.name || '')}"></label>
+      <label class="f-field field"><span class="f-label">Name</span><input class="f-input" data-i="rf" data-k="name" maxlength="24" value="${esc(d.name || '')}"></label>
       <div class="field-row">
-        <label class="field"><span>Emoji</span><input data-i="rf" data-k="emoji" maxlength="4" value="${esc(d.emoji || '')}" placeholder="🦉"></label>
-        <label class="field"><span>Team</span><select data-i="rf" data-k="alignment">${['town', 'mafia', 'third'].map((x) => `<option value="${x}" ${d.alignment === x ? 'selected' : ''}>${teamName(x)}</option>`).join('')}</select></label>
+        <label class="f-field field"><span class="f-label">Emoji</span><input class="f-input" data-i="rf" data-k="emoji" maxlength="4" value="${esc(d.emoji || '')}" placeholder="🦉"></label>
+        <label class="f-field field"><span class="f-label">Team</span><select class="f-select" data-i="rf" data-k="alignment">${['town', 'mafia', 'third'].map((x) => `<option value="${x}" ${d.alignment === x ? 'selected' : ''}>${teamName(x)}</option>`).join('')}</select></label>
       </div>
-      <label class="field"><span>What it does</span><textarea data-i="rf" data-k="blurb" rows="2" maxlength="200">${esc(d.blurb || '')}</textarea></label>
+      <label class="f-field field"><span class="f-label">What it does</span><textarea class="f-textarea" data-i="rf" data-k="blurb" rows="2" maxlength="200">${esc(d.blurb || '')}</textarea></label>
     </div>
     <div class="field-group">
-      <label class="field"><span>Night action</span><select data-i="rf" data-k="action.type"><option value="">None</option>${types.map((t) => `<option value="${t}" ${a.type === t ? 'selected' : ''}>${labels[t] || t}</option>`).join('')}</select></label>
-      ${a.type === 'investigate' ? `<label class="field"><span>What they learn</span><select data-i="rf" data-k="action.check">${[['alignment', 'Mafia or not'], ['role', 'Exact role'], ['inverted', 'Backwards'], ['parity', 'Whether two players are on the same side'], ['fake', 'Random']].map(([k, l]) => `<option value="${k}" ${a.check === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>` : ''}
-      ${a.type ? `<label class="field"><span>Uses per game (leave blank for every night)</span><input data-i="rf" data-k="action.uses" type="number" min="1" max="9" inputmode="numeric" value="${esc(a.uses || '')}"></label>` : ''}
-      <label class="field"><span>Day ability reminder (optional)</span><input data-i="rf" data-k="day" maxlength="120" value="${esc(d.day || '')}"></label>
-      <label class="field"><span>When condemned (optional)</span><input data-i="rf" data-k="onCondemn" maxlength="120" value="${esc(d.onCondemn || '')}"></label>
+      <label class="f-field field"><span class="f-label">Night action</span><select class="f-select" data-i="rf" data-k="action.type"><option value="">None</option>${types.map((t) => `<option value="${t}" ${a.type === t ? 'selected' : ''}>${labels[t] || t}</option>`).join('')}</select></label>
+      ${a.type === 'investigate' ? `<label class="f-field field"><span class="f-label">What they learn</span><select class="f-select" data-i="rf" data-k="action.check">${[['alignment', 'Mafia or not'], ['role', 'Exact role'], ['inverted', 'Backwards'], ['parity', 'Whether two players are on the same side'], ['fake', 'Random']].map(([k, l]) => `<option value="${k}" ${a.check === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>` : ''}
+      ${a.type ? `<label class="f-field field"><span class="f-label">Uses per game (leave blank for every night)</span><input class="f-input" data-i="rf" data-k="action.uses" type="number" min="1" max="9" inputmode="numeric" value="${esc(a.uses || '')}"></label>` : ''}
+      <label class="f-field field"><span class="f-label">Day ability reminder (optional)</span><input class="f-input" data-i="rf" data-k="day" maxlength="120" value="${esc(d.day || '')}"></label>
+      <label class="f-field field"><span class="f-label">When condemned (optional)</span><input class="f-input" data-i="rf" data-k="onCondemn" maxlength="120" value="${esc(d.onCondemn || '')}"></label>
     </div>
     <div class="checks">
       ${check('nightImmune', d.nightImmune, 'Can’t be killed at night')}
@@ -557,6 +554,6 @@ function roleModal() {
       ${d.alignment === 'mafia' ? check('meetingMafia', d.meeting === 'mafia', 'Joins the Mafia night meeting') : ''}
       ${d.alignment === 'third' ? check('jesterWin', d.sideWin === 'condemned', 'Wins if condemned') : ''}
     </div>
-    <div class="btn-row modal-foot"><button type="button" class="btn ghost" data-a="closeModal">Cancel</button><button type="button" class="btn" data-a="saveRole">Save</button></div>
+    <div class="f-btn-row modal-foot"><button type="button" class="f-btn f-btn--secondary" data-a="closeModal">Cancel</button><button type="button" class="f-btn f-btn--secondary" data-a="saveRole">Save</button></div>
   </div></div>`;
 }

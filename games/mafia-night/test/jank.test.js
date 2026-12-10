@@ -15,10 +15,10 @@ test('a repaint notes the entrances on screen and settles them (no replay on soc
   assert.match(read('sw.js'), /'\/js\/settle\.js'/);
 });
 
-test('entrance timing is --t-enter: 180ms (as written; no scale knob)', () => {
-  assert.match(read('styles.css'), /--t-enter:180ms/);
+test('entrance timing is the kit --f-dur-fast (as written; no scale knob)', () => {
+  assert.match(read('family.css'), /--f-dur-fast:1[5-9]0ms/);
   const all = CSS.map(read).join('\n');
-  for (const sel of ['.sheet.is-entering{animation:sheet-up var(--t-enter)', '::view-transition-new(step){animation:vt-in var(--t-enter)', '.step-in{animation:step-in var(--t-enter)', '.hw-card{min-height:11em;animation:hw-in var(--t-enter)', '.check-card{animation:check-fade var(--t-enter)', 'transition:transform var(--t-enter)'])
+  for (const sel of ['.sheet.is-entering{animation:sheet-up var(--f-dur-fast)', '::view-transition-new(step){animation:vt-in var(--f-dur-fast)', '.step-in{animation:step-in var(--f-dur-fast)', '.hw-card{min-height:11em;animation:hw-in var(--f-dur-fast)', '.check-card{animation:check-fade var(--f-dur-fast)', 'transition:transform var(--f-dur-fast)'])
     assert.ok(all.includes(sel), sel);
 });
 
@@ -55,6 +55,7 @@ test('the room view replacing the connecting placeholder does not start a second
   assert.match(m, /changed = last !== null && key !== last && !settling/);
 });
 
-test('callouts use the divider token, not the .36 white family line', () => {
-  assert.match(read('redesign.css'), /\.callout\{[^}]*border:1px solid var\(--divider-strong\)/);
+test('callouts are kit boxes: the kit border and shadow tokens, not their own line', () => {
+  assert.match(read('redesign.css'), /,\.callout\{\n?\s*border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:var\(--f-shadow\)\}/);
+  assert.doesNotMatch(read('redesign.css').match(/\n\.callout\{[^}]*\}/)[0], /border:/);
 });

@@ -18,7 +18,9 @@ test('closed .secret-rest is out of flow, not display:none or a reserved row', (
 test('graveyard children shrink and stay inside the card padding', () => {
   for (const s of ['.gy', '.gy-list', '.gy-msg', '.gy-form', '.gy-input']) assert.match(rule(s), /min-width:0/, s);
   assert.match(rule('.gy-msg'), /box-sizing:border-box/);
-  assert.match(rule('.gy-input'), /box-sizing:border-box/);
+  // the field is the kit's f-input, which is box-sizing:border-box in family.css
+  assert.match(readFileSync(new URL('../public/js/graveyard.js', import.meta.url), 'utf8'), /<input class="f-input gy-input"/);
+  assert.match(readFileSync(new URL('../public/family.css', import.meta.url), 'utf8'), /\.f-input,\.f-select,\.f-textarea\{box-sizing:border-box/);
 });
 
 test('"What happened" log spans the card and never hyphenates', () => {

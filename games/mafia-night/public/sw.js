@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '666b9fd71e';
+const VERSION = 'ca7f1a3661';
 const PREFIX = 'mafia-night-';
 const CACHE = PREFIX + VERSION;
 
@@ -12,10 +12,6 @@ const PRECACHE = [
   '/',
   '/404.html',
   '/family.css',
-  '/fonts/alegreya-sans-400-print.woff2',
-  '/fonts/alegreya-sans-700-print.woff2',
-  '/fonts/mafia-deco-400-core.woff2',
-  '/fonts/mafia-deco-400-ext.woff2',
   '/fonts/geist-var.woff2',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',

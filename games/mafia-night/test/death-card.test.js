@@ -108,8 +108,8 @@ test('CSS: the card has no exit animation, takes taps, and shows (without motion
   const css = fs.readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');
   assert.doesNotMatch(css, /fx-spring-out/, 'the old spring-out faded the card away by 400ms');
   assert.match(css, /\.fx-out\{[^}]*pointer-events:auto/);
-  assert.match(css, /\.fx-out \.fx-in\{animation:fx-spring-stay /);
-  assert.match(css, /@keyframes fx-spring-stay\{[^}]*\}[^@]*100%\{transform:scale\(1\);opacity:1\}/, 'the entrance ends visible');
+  assert.match(css, /\.fx-out \.fx-in\{animation:fx-settle /);
+  assert.match(css, /@keyframes fx-settle\{[^}]*\}[^@]*100%\{transform:scale\(1\);opacity:1\}/, 'the entrance ends visible');
   assert.match(css, /html\[data-fx="off"\] \.fx-scene:not\(\.fx-out\)\{display:none\}/);
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{[^@]*\.fx-scene:not\(\.fx-out\)\{display:none\}\s*\.fx-out::before,\.fx-out \.fx-in,\.fx-out \.fx-stamp\{animation:none\}/);
   const js = fs.readFileSync(new URL('../public/js/fx.js', import.meta.url), 'utf8');

@@ -75,8 +75,8 @@ async function run(engine, motion) {
       else if (await host.page.locator('.st-card [data-a="alert"][data-v="1"]').count()) await host.page.locator('.st-card [data-a="alert"][data-v="1"]').first().click();
       await wait(host, 120);
       const check = host.page.locator('.check-card'); if (await check.count()) { await check.click(); await wait(host, 150); }
-      if (await host.page.locator('.action-dock .btn.big.disabled').count()) { await host.page.locator('.st-card [data-a="skip"], .dock-why [data-a="skip"], .dock-why [data-a="skipIdentify"]').first().click(); await wait(host, 120); }
-      await host.page.locator('.action-dock .btn.big').click(); await wait(host, 250);
+      if (await host.page.locator('.action-dock .f-btn[aria-disabled="true"]').count()) { await host.page.locator('.st-card [data-a="skip"], .dock-why [data-a="skip"], .dock-why [data-a="skipIdentify"]').first().click(); await wait(host, 120); }
+      await host.page.locator('.action-dock .f-btn').click(); await wait(host, 250);
       if (await host.page.locator('.st-card [data-a="selCondemn"], .st-kicker:text("Morning")').count()) break;
     }
     await host.page.locator('.st-card .st-kicker:text("Morning")').waitFor({ timeout: 8000 }).catch(() => {});
@@ -94,8 +94,8 @@ async function run(engine, motion) {
       for (const p of players) if (await card(p).count()) await p.page.locator('#fx [data-fx-continue]').click();
     } else L.check(`${tag}: (no night death this deal: night card not checked)`, true, say.slice(0, 80));
     // the vote: someone who is not Mafia, so the game goes on
-    if (await host.page.locator('.st-kicker:text("Morning")').count()) { await host.page.locator('.action-dock .btn.big').click(); await wait(host, 250); }
-    if (await host.page.locator('.st-card .st-kicker:text("Talk")').count()) { await host.page.locator('.action-dock .btn.big').click(); await wait(host, 250); }
+    if (await host.page.locator('.st-kicker:text("Morning")').count()) { await host.page.locator('.action-dock .f-btn').click(); await wait(host, 250); }
+    if (await host.page.locator('.st-card .st-kicker:text("Talk")').count()) { await host.page.locator('.action-dock .f-btn').click(); await wait(host, 250); }
     await host.page.locator('.st-card [data-a="selCondemn"]').first().waitFor({ timeout: 5000 });
     const hv = host.frames.filter((m) => m.type === 'view' && m.view?.kind === 'host').at(-1)?.view;
     // pick someone whose vote-out keeps the game going: never a third-party role (side wins), and a Mafia only when one would be left
@@ -106,7 +106,7 @@ async function run(engine, motion) {
     const town = alive.find((q) => side(q) !== 'third' && goesOn(q)) || alive.find((q) => side(q) === 'town');
     const tok = host.page.locator(`.st-card [data-a="selCondemn"][data-id="${town.id}"]`);
     await tok.click(); await wait(host, 150);
-    await host.page.locator('.action-dock .btn.big').click();
+    await host.page.locator('.action-dock .f-btn').click();
     const watcher = players.find((p) => p.name !== town.name && !killed.includes(p.name));
     await card(host).waitFor({ timeout: 8000 }).catch(async () => { await host.shot('debug-host-novote'); throw new Error('no vote card on the host: ' + (await host.page.evaluate(() => document.body.innerText.slice(0, 400)))); });
     await card(watcher).waitFor({ timeout: 8000 }).catch(async () => { await watcher.shot('debug-player-novote'); throw new Error('no vote card on ' + watcher.name + ': ' + (await watcher.page.evaluate(() => document.body.innerText.slice(0, 300)))); });
@@ -115,7 +115,7 @@ async function run(engine, motion) {
     const h0 = await cardState(host); const w0 = await cardState(watcher);
     L.check(`${tag}: vote card is up on the host at t=0 with a Close button`, h0?.visible && h0.text.toLowerCase().includes(town.name.toLowerCase()) && /Voted out/i.test(h0.text) && h0.button === 'Close', h0);
     L.check(`${tag}: vote card is up on ${watcher.name}'s phone at t=0`, w0?.visible && w0.text.toLowerCase().includes(town.name.toLowerCase()), w0);
-    L.check(`${tag}: entrance ${motion === 'reduce' ? 'has no motion' : 'is the spring-in'}`, motion === 'reduce' ? h0?.anim === 'none' : h0?.anim === 'fx-spring-stay', h0?.anim);
+    L.check(`${tag}: entrance ${motion === 'reduce' ? 'has no motion' : 'is the settle-in'}`, motion === 'reduce' ? h0?.anim === 'none' : h0?.anim === 'fx-settle', h0?.anim);
     await host.shot('host-t0'); await watcher.shot('player-t0');
     await wait(host, Math.max(0, WAIT_MS - (Date.now() - t0)));
     const secs = Math.round((Date.now() - t0) / 1000);
@@ -142,7 +142,7 @@ async function run(engine, motion) {
     } else L.check(`${tag}: host Undo button present (Engine PR C)`, false);
     await watcher.page.locator('#fx [data-fx-continue]').click();
     L.check(`${tag}: ${watcher.name}'s Close removes it`, (await card(watcher).count()) === 0);
-    const next = await host.page.evaluate(() => document.querySelector('.action-dock .btn.big')?.textContent || '');
+    const next = await host.page.evaluate(() => document.querySelector('.action-dock .f-btn')?.textContent || '');
     L.check(`${tag}: the host can carry on after Close (the dock is reachable)`, /night/i.test(next), next);
     const errs = all.flatMap((p) => p.errors);
     L.check(`${tag}: no page errors`, errs.length === 0, errs.slice(0, 3).join(' | '));
