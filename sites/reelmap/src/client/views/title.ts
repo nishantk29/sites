@@ -291,14 +291,15 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
     jwLine(null),
   );
 
+  // A type with nothing in it gets no chip (unless it is still switched on, so it can be switched off).
   const renderTypes = (counts: Record<OfferType, number>) => {
     clear(
       typeGroup,
-      OFFER_TYPES.map((t) =>
+      OFFER_TYPES.filter((t) => counts[t] || state.types.has(t)).map((t) =>
         h(
           'button',
           {
-            class: ['chip', 'chip-toggle', !counts[t] && 'is-empty'],
+            class: ['chip', 'chip-toggle'],
             type: 'button',
             'aria-pressed': String(state.types.has(t)),
             'data-type': t,
