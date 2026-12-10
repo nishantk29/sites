@@ -101,6 +101,7 @@ ${ogTags(og)}<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
