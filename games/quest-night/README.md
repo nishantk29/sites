@@ -2,8 +2,8 @@
 
 A hidden-loyalty party game for 5 to 10 people in the same room, played on their own phones with no moderator.
 
-**Play it: [avalon.hatethespurs.com](https://avalon.hatethespurs.com)**
-[![Live site](https://img.shields.io/badge/live-avalon.hatethespurs.com-2ea44f?style=flat)](https://avalon.hatethespurs.com)
+**Play it: [questnight.hatethespurs.com](https://questnight.hatethespurs.com)**
+[![Live site](https://img.shields.io/badge/live-questnight.hatethespurs.com-2ea44f?style=flat)](https://questnight.hatethespurs.com)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable_Objects-SQLite-F38020?style=flat)
 ![PWA](https://img.shields.io/badge/PWA-offline_ready-5A0FC8?style=flat)
@@ -26,14 +26,14 @@ A hidden-loyalty party game for 5 to 10 people in the same room, played on their
   rules allow.
 - **Classic rules handled for you.** Quest sizes by table size, the two-Sabotage rule on quest 4 at 7+ players,
   five rejected parties as an Evil win, and the Assassin's strike at Merlin.
-- **Phone, physical or hybrid play.** Roles, votes and quest cards can each run in the app or with real cards. A
+- **Own phones, one phone or mixed.** Roles, votes and quest cards can each run in the app or with real cards. A
   printable card guide is included.
 - **Host tools.** Unlimited Undo and Redo, pause, replace or skip an absent player, hand off the host role, and a
   shared table screen for a TV.
 - **Reconnect-safe.** A phone that drops or locks gets back the same seat, card and vote.
 - **Installable and offline-ready.** A service worker caches the app shell, and the screen stays awake during play.
 
-Sister app to [Mafia Night](https://mafia.hatethespurs.com).
+Sister app to [Mafia Night](https://mafianight.hatethespurs.com).
 
 ## Stack
 

@@ -1,8 +1,8 @@
 # Deploy on merge: when a change lands on main, deploy each game and site whose folder changed (and the hub),
 # with no laptop involved. Merging a pull request is the approval. Tests run first and a red suite
 # stops that app's deploy; a live check follows each deploy. The manual workflows (Deploy game, Deploy hub)
-# still work for redeploys. Sites with a wrangler.jsonc are covered. Not covered, on purpose: Mafia Night (its own
-# workflow, deploy-mafia-night.yml, with a live smoke test; it also runs on merge) and reelmap (wrangler.toml).
+# still work for redeploys. Every game and site with a wrangler.jsonc is covered, reelmap included. Not covered, on
+# purpose: Mafia Night, which has its own workflow (deploy-mafia-night.yml, with a live smoke test) that also runs on merge.
 # Repo secrets it needs: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 name: Deploy on merge
 
@@ -37,8 +37,7 @@ jobs:
         run: |
           before="${{ inputs.before || github.event.before }}"
           if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before" 2>/dev/null; then before=HEAD~1; fi
-          # Entries are folder paths (games/hub, sites/nyc-trains). Sites count too when they have a wrangler.jsonc;
-          # reelmap (wrangler.toml) is left out on purpose.
+          # Entries are folder paths (games/hub, sites/nyc-trains). Sites count too when they have a wrangler.jsonc.
           apps=$(git diff --name-only "$before" HEAD -- games sites | awk -F/ 'NF>2{print $1"/"$2}' | sort -u | while read -r d; do
             [ "$d" = games/mafia-night ] && continue
             [ -f "$d/wrangler.jsonc" ] && echo "$d"
@@ -83,16 +82,46 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      # Live check: the first custom-domain route in wrangler.jsonc (the hub's address is fixed). Apps with
-      # only a workers.dev address are skipped. A failure turns the run red; it does not roll back.
+      # Live check: every custom-domain route in the app's wrangler config. The first is the app's own address
+      # (packages/hosts) and must answer 200. A newly attached address can take a few minutes to get its
+      # certificate, so it is retried for up to 5 minutes. Any later route is an old address: it must answer 301
+      # (sent on to the new address) or 200. Apps with only a workers.dev address are skipped. A failure turns
+      # the run red; it does not roll back.
       - name: Live check
         run: |
-          if [ "$APP" = games/hub ]; then host=gamenight.hatethespurs.com
-          else host=$(grep -o '"pattern": *"[^"]*"' "$APP/wrangler.jsonc" | head -1 | sed 's/.*: *"\(.*\)"/\1/'); fi
-          if [ -z "$host" ]; then echo "No custom domain for $APP; skipping live check."; exit 0; fi
-          for i in 1 2 3 4 5 6; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$host/")
-            [ "$code" = 200 ] && { echo "https://$host/ answered 200"; exit 0; }
-            sleep 10
+          hosts=$(grep -o '"pattern": *"[^"]*"' "$APP/wrangler.jsonc" | sed 's/.*: *"\(.*\)"/\1/')
+          if [ -z "$hosts" ]; then echo "No custom domain for $APP; skipping live check."; exit 0; fi
+          first=1; bad=0
+          for host in $hosts; do
+            if [ $first = 1 ]; then want='^200$'; else want='^(200|301)$'; fi
+            for i in $(seq 1 30); do
+              # curl exits non-zero while a new address doesn't resolve yet; that is a retry, not the end of the step.
+              code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Sec-Fetch-Mode: navigate' "https://$host/" || true)
+              echo "$code" | grep -Eq "$want" && break
+              sleep 10
+            done
+            echo "https://$host/ answered $code"
+            echo "$code" | grep -Eq "$want" || bad=1
+            first=0
           done
-          echo "https://$host/ answered $code"; exit 1
+          exit $bad
+      # Room check: a game with rooms must make a room and seat a host and a guest on every address
+      # (scripts/room-smoke.mjs), so a deploy that breaks rooms turns red. Games without rooms skip it.
+      - name: Room check
+        run: node scripts/room-smoke.mjs --game "$(basename "$APP")" --wait 120
+        if: ${{ startsWith(matrix.app, 'games/') }}
+
+  # After any deploy, every game with rooms is checked, not only the ones that changed, so a room that broke
+  # some other way shows up here too. Mafia Night's own workflow may still be deploying, hence the wait.
+  rooms:
+    needs: [plan, deploy]
+    if: ${{ always() && needs.plan.outputs.apps != '[]' && needs.plan.outputs.apps != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Make and join a room on every game
+        run: node scripts/room-smoke.mjs --all --wait 300

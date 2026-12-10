@@ -20,7 +20,7 @@ short live smoke test. `test.yml` runs `npm test` on every push and pull request
 Play a few scripted games against the live site. The run must end with `problems: 0`:
 
 ```sh
-BASE=https://avalon.hatethespurs.com GAMES=6 node scripts/sim-games.mjs
+BASE=https://questnight.hatethespurs.com GAMES=6 node scripts/sim-games.mjs
 ```
 
 ## Configuration notes

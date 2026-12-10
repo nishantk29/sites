@@ -1,15 +1,19 @@
 import { test } from '@playwright/test';
 
+// Every size the design rules name: small and common phones, a phone on its side, a tablet and a laptop.
 const sizes = [
-  { name: 'phone', width: 390, height: 844 },
-  { name: 'desktop', width: 1280, height: 800 },
+  { name: 'phone-360', width: 360, height: 740, scale: 2 },
+  { name: 'phone', width: 390, height: 844, scale: 2 },
+  { name: 'landscape', width: 844, height: 390, scale: 2 },
+  { name: 'tablet', width: 768, height: 1024, scale: 1 },
+  { name: 'desktop', width: 1280, height: 800, scale: 1 },
 ] as const;
 const themes = ['light', 'dark'] as const;
 
 for (const size of sizes) {
   for (const theme of themes) {
     test(`${size.name} ${theme}`, async ({ browser }) => {
-      const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, colorScheme: theme, deviceScaleFactor: size.name === 'phone' ? 2 : 1 });
+      const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, colorScheme: theme, deviceScaleFactor: size.scale });
       const page = await ctx.newPage();
       await page.goto('/');
       await page.evaluate(() => localStorage.setItem('reelmap:v1:services', '[8]'));

@@ -27,12 +27,12 @@ export function seatsForTable(setup) {
 }
 
 export function seatProblem(seats, { hostPlays = false, hostName = '' } = {}) {
-  if (hostPlays && !String(hostName).trim()) return 'Add your name, or turn off Host plays.';
-  if (seats.length < MIN_PLAYERS) return 'Add a name so at least two people are seated.';
+  if (hostPlays && !String(hostName).trim()) return 'Add your name, or turn off I’m playing too.';
+  if (seats.length < MIN_PLAYERS) return 'You need at least 2 players.';
   if (seats.length > MAX_PLAYERS) return 'This table seats 4 at most.';
   if (seats.some((seat) => !seat.name)) return 'Every seat needs a name.';
   const names = seats.map((seat) => seat.name.toLowerCase());
-  if (new Set(names).size !== names.length) return 'Two seats share a name.';
+  if (new Set(names).size !== names.length) return 'Two players have the same name. Change one of them.';
   return '';
 }
 
@@ -51,12 +51,12 @@ export function addGuest(setup, raw, id) {
     return next;
   }
   if (name.length > 20) {
-    next.error = 'Use 20 characters or fewer.';
+    next.error = 'Names can be 20 characters at most.';
     return next;
   }
   const taken = previewSeats(next).map((seat) => seat.name.toLowerCase()).filter(Boolean);
   if (taken.includes(name.toLowerCase())) {
-    next.error = 'That name is already seated.';
+    next.error = 'Someone already has that name.';
     return next;
   }
   if (previewSeats(next).length >= MAX_PLAYERS) {

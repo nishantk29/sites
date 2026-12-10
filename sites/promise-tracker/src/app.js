@@ -1,12 +1,12 @@
 // Request handling, built from a list of politicians so tests can supply
 // their own registry. src/worker.js wires in the generated registry.
-import { parseHomeQuery, renderAboutScore, renderIndex, renderMethodology, renderNotFound, renderTracker } from './render.js';
-import { renderCredits, renderIosItem, renderIosTracker, usesIosChrome } from './render-ios.js';
+import { parseHomeQuery, renderAboutScore, renderCredits, renderIndex, renderItemPage, renderMethodology, renderNotFound, renderTracker } from './render.js';
 import { canonicalPersonId } from './member-page.js';
 import { votesForMember } from './roster-data.js';
 import { readFilters } from './filters.js';
 import { handleReview } from './review.js';
 import { runJob } from './job.js';
+import { AUTORATE_CRON, runAutoRate } from './autorate.js';
 import { handleIngest } from './ingest.js';
 import { handleTestRun } from './test-run.js';
 import { withOverlays } from './overlays.js';
@@ -110,7 +110,6 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
         const body = { ...person, votes: extra.votes || [], bills: extra.bills || null };
         return new Response(JSON.stringify(body, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*', ...SECURITY_HEADERS } });
       }
-      if (usesIosChrome(person)) return html(renderIosTracker(person, { seats: allSeats, politicians: people }));
       return html(renderTracker(person, readFilters(url.searchParams, person), { seats: allSeats, politicians: people, votes: extra.votes || [], bills: extra.bills || null }));
     }
 
@@ -124,7 +123,7 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
           if (itemPath[1] !== canonicalItem || !path.endsWith('/')) {
             return Response.redirect(new URL(`/${person.id}/${item.id}/`, url).toString(), 301);
           }
-          return html(renderIosItem(person, item));
+          return html(renderItemPage(person, item));
         }
       }
     }
@@ -136,8 +135,9 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
     return notFound();
   }
 
-  async function scheduled(_event, env, ctx) {
-    const job = runJob({ env, politicians });
+  // Two crons (wrangler.jsonc): the daily one runs the auto-rating check, any other runs the weekly job.
+  async function scheduled(event, env, ctx) {
+    const job = event?.cron === AUTORATE_CRON ? runAutoRate({ env, politicians }) : runJob({ env, politicians });
     if (ctx?.waitUntil) ctx.waitUntil(job);
     return job;
   }

@@ -1,6 +1,7 @@
 // Last Letter screens. Game rules live in engine.js; this file only draws and wires them.
 // Keep: sentence-case labels, one primary button per screen, primary action at the bottom.
 import * as E from './engine.js';
+import { online } from './online.js';
 
 const app = document.getElementById('app');
 const TICK_MS = 100;
@@ -40,7 +41,7 @@ const setup = {
   error: '',
 };
 
-let screen = 'home';   // home | how | play | over
+let screen = 'home';   // home | how | play | over | online (a room, drawn by online.js)
 let game = null;       // engine state while a game is on
 let step = 'listen';   // listen: timer running; pick: referee picks the last letter
 let clock = null;      // { elapsed, runningSince } for the current turn
@@ -124,7 +125,7 @@ function afterTurn() {
 
 function eventText(last) {
   if (!last) return '';
-  if (last.type === 'accepted') return `Letter is now ${last.letter}.`;
+  if (last.type === 'accepted') return `Good word. The next letter is ${last.letter}.`;
   const why = { timeout: "Time's up", 'not-a-word': 'Not a word', 'already-said': 'Already said' }[last.type];
   return `${why}. ${last.eliminated ? `${last.player} is out.` : `${last.player} loses a life.`}`;
 }
@@ -230,10 +231,11 @@ function saveSettings() {
 
 function homePage() {
   return h('main', { class: 'wrap' },
-    h('header', { class: 'hero' },
-      h('h1', { class: 'wordmark' }, 'Last Letter'),
-      h('p', { class: 'lede' }, 'A word chain for the car. Say it out loud.')),
-    h('form', { class: 'stack', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
+    h('div', { class: 'pane lead' },
+      h('header', { class: 'hero' },
+        h('h1', { class: 'wordmark' }, 'Last Letter'),
+        h('p', { class: 'lede' }, 'A word game for the car. Each word starts with the last letter of the one before.'))),
+    h('form', { class: 'pane side', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
       h('div', { class: 'stack' },
         h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
         setup.names.map((name, i) => h('div', { class: 'name-row' },
@@ -271,20 +273,28 @@ function homePage() {
       h('div', { class: 'spacer' }),
       h('div', { class: 'actions' },
         h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('how') }, 'How to play'),
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => online.open() }, 'Play on everyone’s phones'),
         h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Start game'),
         h('a', { class: 'f-btn f-btn--secondary f-btn--block', href: 'https://gamenight.hatethespurs.com/' }, 'All games'))));
 }
 
 function howPage() {
   return h('main', { class: 'wrap' },
-    h('h2', { class: 'screen-title' }, 'How to play'),
-    h('p', { class: 'lede' }, 'Two to eight players, each with three lives. Players take turns in order.'),
-    h('p', { class: 'lede' }, 'The current letter is shown large. Say a word out loud that starts with it, in the category chosen.'),
-    h('p', { class: 'lede' }, 'The referee taps Good word, then the last letter of that word. That letter is the next one.'),
-    h('p', { class: 'lede' }, 'Time running out, Not a word, or Already said costs a life. The letter stays the same.'),
-    h('p', { class: 'lede' }, 'The last player with lives wins. The full rules are in RULES.md in this game folder.'),
-    h('div', { class: 'spacer' }),
-    h('button', { class: 'f-btn f-btn--primary f-btn--block', onclick: () => go('home') }, 'Back'));
+    h('div', { class: 'pane lead' },
+      h('h2', { class: 'screen-title' }, 'How to play')),
+    h('div', { class: 'pane side' },
+      h('p', { class: 'lede goal' }, 'Be the last player with a life left.'),
+      h('ol', { class: 'steps' },
+        h('li', {}, 'Add two to eight players and pick a category. Everyone starts with three lives.'),
+        h('li', {}, 'Whoever holds the phone is the referee. They can play too.'),
+        h('li', {}, 'The phone shows a letter. On your turn, say a word out loud that fits the category and starts with that letter, before time runs out.'),
+        h('li', {}, 'If the word counts, the referee taps ', h('strong', {}, 'Good word'), ', then taps its last letter. That is the next player\'s letter.'),
+        h('li', {}, 'If time runs out, or the referee taps ', h('strong', {}, 'Not a word'), ' or ', h('strong', {}, 'Already said'), ', you lose a life. The next player gets the same letter.'),
+        h('li', {}, 'Lose all three lives and you are out.'),
+        h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and make a room. Each player types their word on their own phone, and anyone can challenge a word that does not count.')),
+      h('p', { class: 'note example' }, 'For example, the category is Animals and the letter is T. You say \u201ctiger\u201d, so the next player needs an animal that starts with R.'),
+      h('div', { class: 'spacer' }),
+      h('button', { class: 'f-btn f-btn--primary f-btn--block', onclick: () => go('home') }, 'Back')));
 }
 
 function livesList() {
@@ -320,7 +330,7 @@ function playPage() {
     view.num = h('p', { class: 'timer-num', 'aria-hidden': 'true' }, String(game.timer));
     timerBlock = h('div', { class: 'timer-wrap' }, view.bar, view.num);
   } else {
-    timerBlock = h('p', { class: 'note' }, 'Timer paused. Tap the last letter of the word.');
+    timerBlock = h('p', { class: 'note' }, 'Timer paused. Tap the last letter of their word.');
   }
 
   const actions = step === 'listen'
@@ -345,33 +355,41 @@ function playPage() {
       h('p', { class: 'f-header-title' }, 'Last Letter'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'Quit')),
     h('main', { class: 'wrap play' },
-      h('p', { class: 'note' }, `${game.category}, ${game.timer} seconds a turn`),
-      h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': '' }, `${p.name}'s turn`),
-      h('div', { class: 'letter-stage' }, letter),
-      h('p', { class: 'lede' }, `${game.category}: say a word that starts with ${game.letter}.`),
-      timerBlock,
-      h('p', { class: 'note', role: 'status', 'aria-live': 'polite' }, notice),
-      h('p', { class: 'note' }, 'Letters so far: ', h('span', { class: 'chain' }, game.chain.join(' '))),
-      livesList(),
-      h('div', { class: 'spacer' }),
-      actions));
+      h('div', { class: 'pane lead' },
+        h('p', { class: 'note' }, `${game.category}, ${game.timer} seconds a turn`),
+        h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': '' }, `${p.name}'s turn`),
+        h('div', { class: 'letter-stage' }, letter)),
+      h('div', { class: 'pane side' },
+        h('p', { class: 'lede' }, `${game.category}: say a word that starts with ${game.letter}.`),
+        timerBlock,
+        h('p', { class: 'note', role: 'status', 'aria-live': 'polite' }, notice),
+        h('p', { class: 'note' }, 'Letters so far: ', h('span', { class: 'chain' }, game.chain.join(' '))),
+        livesList(),
+        h('div', { class: 'spacer' }),
+        actions)));
 }
 
 function overPage() {
   const winner = E.winnerName(game);
   return h('main', { class: 'wrap' },
-    h('header', { class: 'hero' },
-      h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins.` : 'No one wins.'),
-      h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.')),
-    livesList(),
-    h('div', { class: 'spacer' }),
-    h('div', { class: 'actions' },
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('home') }, 'Change players'),
-      h('a', { class: 'f-btn f-btn--secondary f-btn--block', href: 'https://gamenight.hatethespurs.com/' }, 'All games'),
-      h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again')));
+    h('div', { class: 'pane lead' },
+      h('header', { class: 'hero' },
+        h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins.` : 'No one wins.'),
+        h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.'))),
+    h('div', { class: 'pane side' },
+      livesList(),
+      h('div', { class: 'spacer' }),
+      h('div', { class: 'actions' },
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('home') }, 'Change players'),
+        h('a', { class: 'f-btn f-btn--secondary f-btn--block', href: 'https://gamenight.hatethespurs.com/' }, 'All games'),
+        h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again'))));
 }
 
 function render(focus) {
+  if (screen === 'online') {
+    view = {};
+    return online.draw(app, { fresh: focus === 'fresh' });
+  }
   const page = screen === 'play' ? playPage()
     : screen === 'over' ? overPage()
       : screen === 'how' ? howPage()
@@ -381,6 +399,13 @@ function render(focus) {
   if (focus) app.querySelector(focus)?.focus();
 }
 
-render();
+// A room link (?room=CODE) or a room this phone was in opens the room screens instead of home.
+online.init({
+  show() { screen = 'online'; render('fresh'); window.scrollTo(0, 0); },
+  redraw() { if (screen === 'online') render(); },
+  home() { go('home'); },
+});
+if (online.showing) screen = 'online';
+render(screen === 'online' ? 'fresh' : undefined);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

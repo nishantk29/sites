@@ -5,11 +5,11 @@ import { ROLE_CARD } from './cards.js';
 
 // The three ways to play, in the same order and with the same names as the lobby (app.js MODES).
 export const MODES = [
-  { id: 'phone', name: 'Phones Mode', cards: 'None.',
-    how: 'Every player uses their phone for their role, votes and quest cards. Works for online play too.' },
-  { id: 'hybrid', name: 'Hybrid', cards: 'Only the pieces you set to Physical.',
-    how: 'Choose each piece on its own: secret cards, approve / reject votes, success / sabotage cards. Each one is In the app or Physical.' },
-  { id: 'physical', name: 'Host-Only Mode', cards: 'Real cards for every piece.',
+  { id: 'phone', name: 'Own phones', cards: 'None.',
+    how: 'Everyone uses their own phone for their role, votes and quest cards. Works over a video call too.' },
+  { id: 'hybrid', name: 'Mixed', cards: 'Only the parts you set to Physical.',
+    how: 'Choose each part on its own: secret cards, Approve and Reject votes, Success and Sabotage cards. Set each one to In the app or Physical.' },
+  { id: 'physical', name: 'One phone', cards: 'Real cards for every part.',
     how: 'Real cards on the table. The Host’s phone is the board, the tracker and the Host script. Players without phones can sit as seats.' },
 ];
 
@@ -20,10 +20,10 @@ export const MODE_NOTE = 'The app always runs the board, the crown, the log, the
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 const run = (suit, from, to) => RANKS.slice(from - 1, to).map((r) => suit + r);
 export const KEY = [
-  { piece: 'Votes', cards: 'Approve: ♥A–10, one per player. Reject: ♠A–10, one per player.', pool: [...run('♥', 1, 10), ...run('♠', 1, 10)] },
-  { piece: 'Quest cards', cards: 'Success: ♦A–5. Sabotage: ♣A–5. One of each per party member.', pool: [...run('♦', 1, 5), ...run('♣', 1, 5)] },
-  { piece: 'The crown', cards: '♣10. Passes left after every failed vote and every quest.', pool: ['♣10'] },
-  { piece: 'The Lantern (optional)', cards: 'Black joker. Loyalty cards: Loyal ♦6–10 and the red joker, Evil ♣6–9. Each player gets the loyalty card that matches the colour of their role card.',
+  { piece: 'Votes', cards: 'Approve: ♥A to 10, one per player. Reject: ♠A to 10, one per player.', pool: [...run('♥', 1, 10), ...run('♠', 1, 10)] },
+  { piece: 'Quest cards', cards: 'Success: ♦A to 5. Sabotage: ♣A to 5. One of each per party member.', pool: [...run('♦', 1, 5), ...run('♣', 1, 5)] },
+  { piece: 'The crown', cards: '♣10. Passes left after every rejected party and every quest.', pool: ['♣10'] },
+  { piece: 'The Lantern (optional)', cards: 'Black joker. Loyalty cards: Loyal ♦6 to 10 and the red joker, Evil ♣6 to 9. Each player gets the loyalty card that matches the colour of their role card.',
     pool: [...run('♦', 6, 10), '♣6', '♣7', '♣8', '♣9', 'black joker', 'red joker'] },
 ];
 

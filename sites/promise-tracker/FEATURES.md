@@ -16,8 +16,8 @@ Read this before a change, then open only the files listed for the feature.
 | Feature (user's view) | Route | Files | Tests |
 |---|---|---|---|
 | Home: name search, ZIP lookup, featured scorecard | `/` | `src/home.js`, `src/app.js`, `public/app.js` | `render.test.js` |
-| Politician overview: score, filters, charts | `/:id/`, `/:id/data.json` | `src/render.js`, `src/render-ios.js`, `src/filters.js`, `src/charts.js`, `src/score.js` | `render.test.js`, `charts.test.js`, `score.test.js` |
-| Promise item page with sources | `/:id/:item/` | `src/render.js`, `src/render-ios.js` | `render.test.js` |
+| Politician overview: score, filters, charts | `/:id/`, `/:id/data.json` | `src/render.js`, `src/filters.js`, `src/charts.js`, `src/score.js` | `render.test.js`, `charts.test.js`, `score.test.js` |
+| Promise item page with sources | `/:id/:item/` | `src/render.js` | `render.test.js` |
 | Member pages (Congress, NYC officials), bills and votes | `/:id/` | `src/member-page.js`, `src/roster-data.js`, `scripts/roster/`, `scripts/congress/` | `member-pages.test.js`, `roster.test.js`, `legislation.test.js` |
 | About the score, methodology, credits | `/about-the-score/`, `/methodology/`, `/credits/` | `src/render.js` | `render.test.js` |
 | Share cards (OG images) | `/og/*` | `scripts/build-og.mjs` | `seats-og.test.js` |
@@ -27,6 +27,7 @@ Read this before a change, then open only the files listed for the feature.
 | Optional web search (Parallel, off without its key) | cron | `src/adapters/parallel-search.js` | `parallel.test.js` |
 | Approved changes go live (KV overlays, all politicians) | `POST /review/approve`; every politician page | `src/overlays.js`, `src/review.js`, `src/app.js` | `overlays.test.js` |
 | Authenticated ingest (weekly Action) | `POST /ingest` | `src/ingest.js` | `ingest.test.js` |
+| Daily auto-rating (criteria, official data sources, suggestions on `/review`) | cron, `POST /review/autorate/approve`, `POST /review/autorate/dismiss` | `src/autorate.js`, `src/autorate-score.js`, `src/adapters/metric-*.js`, `src/adapters/http.js`, `src/review.js` | `autorate.test.js` |
 | Weekly job: adapters, matcher, link check | cron | `src/job.js`, `src/adapters/*.js`, `src/matcher.js`, `src/linkcheck.js` | `job.test.js`, `adapters.test.js`, `matcher.test.js`, `linkcheck.test.js` |
 | Data and schema (one JSON per politician) | n/a | `data/politicians/*.json`, `schema/*.json`, `scripts/validate.mjs`, `scripts/build-registry.mjs` | `data.test.js`, `second-politician.test.js` |
 | Design system copy and tokens | n/a | `public/ds/` (synced, don't edit), `public/styles.css` | `design.test.js` |

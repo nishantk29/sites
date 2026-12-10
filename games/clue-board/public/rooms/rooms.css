@@ -1,0 +1,71 @@
+/* Shared room screens (lobby.js). The Game Night family look: paper, ink outlines, hard offset shadows, 4px corners,
+   Geist. Colours are the game's own: --f-accent, --f-on-accent, --f-bg, --f-ink, --f-line, --f-danger, so each game
+   keeps its palette. --muted and --wash fall back to ink at lower strength when a game does not set them.
+   Copied from packages/rooms; edit it there and run `npm run sync-kit`. */
+.rm{--rm-muted:var(--muted,color-mix(in srgb,var(--f-ink) 72%,var(--f-bg)));--rm-wash:var(--wash,color-mix(in srgb,var(--f-ink) 8%,transparent));
+  display:grid;gap:var(--f-s4);color:var(--f-ink);font-family:inherit}
+.rm *{box-sizing:border-box}
+.rm-title{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);letter-spacing:-.04em;line-height:1;margin:0}
+.rm-note{font-size:var(--f-fs-sm);line-height:1.4;color:var(--rm-muted);margin:0}
+.rm-label{font-size:var(--f-fs-sm);font-weight:700;margin:0}
+.rm-error{margin:0;padding:var(--f-s3);border:3px solid var(--f-danger);border-radius:var(--f-r-inset);color:var(--f-ink);font-weight:600}
+.rm-status{margin:0;font-size:var(--f-fs-md);font-weight:600;line-height:1.4}
+.rm-actions{display:grid;gap:var(--f-s2)}
+.rm .f-btn,.rm-barwrap .f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700;min-height:var(--f-btn-h);width:100%}
+
+/* forms: make a room, join a room */
+.rm-card{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
+.rm-field{display:grid;gap:var(--f-s1)}
+.rm-field label{font-weight:700;font-size:var(--f-fs-sm)}
+.rm-field input{font:inherit;font-size:var(--f-fs-md);min-height:var(--f-btn-h);padding:0 var(--f-s3);color:var(--f-ink);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);width:100%}
+.rm-field input#rm-join-code{text-transform:uppercase;letter-spacing:.3em;font-weight:800}
+.rm-field input:focus-visible,.rm-pref input:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+
+/* the code card: the one accent surface in the lobby */
+.rm-code{display:grid;gap:var(--f-s3);justify-items:center;text-align:center;padding:var(--f-s5) var(--f-s4);background:var(--f-accent);color:var(--f-on-accent);
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
+.rm-code .rm-note{color:inherit}
+.rm-big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-2xl);letter-spacing:.12em;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+.rm-qr{width:min(100%,13rem);aspect-ratio:1;background:#fff;border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}
+.rm-qr svg{display:block;width:100%;height:100%}
+.rm-link{margin:0;font-size:var(--f-fs-sm);font-weight:600;overflow-wrap:anywhere}
+.rm-code .f-btn-row{width:100%}
+.rm-code .f-btn--secondary{border-color:var(--f-on-accent);color:var(--f-on-accent)}
+
+/* players */
+.rm-players{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.rm-player{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s1) var(--f-s3);min-height:var(--f-tap);padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}
+.rm-player.is-away{border-style:dashed}
+.rm-dot{width:10px;height:10px;border-radius:var(--f-r-round);background:var(--f-ink);flex:none}
+.rm-player.is-away .rm-dot{background:transparent;border:2px solid var(--f-ink)}
+.rm-name{font-weight:700;font-size:var(--f-fs-md);overflow-wrap:anywhere}
+.rm-tag{font-size:var(--f-fs-sm);color:var(--rm-muted)}
+.rm-score{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.rm .rm-remove{width:auto;min-height:var(--f-btn-h-sm);margin-left:auto;padding:0 var(--f-s3)}
+.rm-settings{display:grid;gap:var(--f-s3);padding-top:var(--f-s2)}
+
+/* room bar */
+.rm-barwrap{display:grid;gap:var(--f-s2)}
+.rm-bar{display:flex;flex-wrap:wrap;gap:var(--f-s1) var(--f-s3);margin:0;font-size:var(--f-fs-sm);font-weight:700;letter-spacing:.02em}
+.rm-offline{color:var(--f-danger)}
+.rm-away{display:grid;gap:var(--f-s2);padding:var(--f-s3);border:3px dashed var(--f-ink);border-radius:var(--f-r-inset)}
+.rm-away p{margin:0;font-weight:600;line-height:1.4}
+
+/* this phone's settings */
+.rm-prefs{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);padding:var(--f-s3) var(--f-s4) var(--f-s4);margin:0;display:grid;gap:var(--f-s3)}
+.rm-prefs legend{font-weight:800;padding:0 var(--f-s1)}
+.rm-pref{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 var(--f-s3)}
+.rm-pref input{width:28px;height:28px;margin:8px;accent-color:var(--f-ink)}
+.rm-pref label{font-weight:700;min-height:var(--f-tap);display:flex;align-items:center}
+.rm-pref .rm-note{grid-column:2}
+
+/* wide screens and phones held sideways: code on the left, everything you act on at the right */
+@media (min-width:60rem),(orientation:landscape) and (min-width:36rem){
+  .rm-lobby{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:var(--f-s6)}
+  .rm-lobby .rm-lead{position:sticky;top:var(--f-s4)}
+  .rm-entry{grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));align-items:start}
+  .rm-entry > .rm-error,.rm-entry > .f-btn-row{grid-column:1/-1}
+}
+.rm-lead,.rm-side{display:grid;gap:var(--f-s4);min-width:0}
+
+@media (prefers-reduced-motion:reduce){.rm .f-btn{transition:none}}

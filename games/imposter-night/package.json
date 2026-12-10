@@ -1,0 +1,14 @@
+{
+  "name": "imposter-night",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "test": "node --test test/*.test.js",
+    "stamp": "node scripts/stamp-sw.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.0"
+  }
+}

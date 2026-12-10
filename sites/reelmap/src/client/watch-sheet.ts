@@ -54,7 +54,8 @@ export function openWatchSheet(t: WatchTarget): void {
       );
       countrySel.value = state.cc;
       vpnSel.value = state.vpn;
-      const content = h('div', { class: 'watch-content' });
+      const how = h('div', { class: 'watch-how' });
+      const open = h('div', { class: 'watch-open' });
 
       countrySel.addEventListener('change', () => {
         state.cc = countrySel.value;
@@ -66,6 +67,7 @@ export function openWatchSheet(t: WatchTarget): void {
         render();
       });
 
+      body.classList.add('watch-body');
       body.append(
         h(
           'div',
@@ -83,9 +85,10 @@ export function openWatchSheet(t: WatchTarget): void {
           'p',
           { class: 'notice' },
           icon('info'),
-          h('span', null, 'A website cannot change your VPN. Reelmap can run a shortcut you set up once, or show the command to run. You stay in control.'),
+          h('span', null, "A website can't change your VPN. Reelmap can run a shortcut you set up once, or show the command to run."),
         ),
-        content,
+        how,
+        open,
       );
 
       const render = () => {
@@ -101,10 +104,10 @@ export function openWatchSheet(t: WatchTarget): void {
         const copyStatus = h('span', { class: 'copy-status', role: 'status' });
 
         const shortcutSection = section(
-          'iPhone, iPad or Mac',
+          'Shortcut (iPhone, iPad or Mac)',
           h(
             'a',
-            { class: 'btn btn-accent', href: shortcutUrl(cc, target), 'data-testid': 'run-shortcut' },
+            { class: 'nk-btn nk-btn--primary', href: shortcutUrl(cc, target), 'data-testid': 'run-shortcut' },
             icon('phone'),
             `Run ${SHORTCUT_NAME}`,
           ),
@@ -139,7 +142,7 @@ export function openWatchSheet(t: WatchTarget): void {
         );
 
         const cliSection = section(
-          'Computer',
+          'Command line',
           plan
             ? [
                 h('p', { class: 'small' }, `${vpn.name} command line, ${plan.os}. Run these in a terminal:`),
@@ -150,7 +153,7 @@ export function openWatchSheet(t: WatchTarget): void {
                   h(
                     'button',
                     {
-                      class: 'btn btn-outline btn-sm',
+                      class: 'nk-btn nk-btn--secondary btn-sm',
                       type: 'button',
                       'data-testid': 'copy-cli',
                       onclick: async () => {
@@ -158,7 +161,7 @@ export function openWatchSheet(t: WatchTarget): void {
                           await navigator.clipboard.writeText(cliCopyText(plan));
                           copyStatus.textContent = 'Copied';
                         } catch {
-                          copyStatus.textContent = 'Copy is blocked here. Select the text and copy it.';
+                          copyStatus.textContent = "Couldn't copy. Select the commands and copy them.";
                         }
                       },
                     },
@@ -190,7 +193,7 @@ export function openWatchSheet(t: WatchTarget): void {
         const openSection = section(
           `Open ${provider.name}`,
           link.url
-            ? h('a', { class: 'btn btn-outline', href: link.url, rel: 'noopener', target: '_blank', 'data-testid': 'open-service' }, icon('external'), `Open ${provider.name}`)
+            ? h('a', { class: 'nk-btn nk-btn--secondary', href: link.url, rel: 'noopener', target: '_blank', 'data-testid': 'open-service' }, icon('external'), `Open ${provider.name}`)
             : null,
           h('p', { class: 'small' }, link.label, types.length ? `. In ${name}: ${types.join(', ')}.` : '.'),
           region?.link
@@ -198,10 +201,11 @@ export function openWatchSheet(t: WatchTarget): void {
             : null,
         );
 
-        clear(content, ...(isApple() ? [shortcutSection, cliSection] : [cliSection, shortcutSection]), stepsSection, openSection);
+        clear(how, ...(isApple() ? [shortcutSection, cliSection] : [cliSection, shortcutSection]), stepsSection);
+        clear(open, openSection);
       };
       render();
     },
-    { wide: true, testid: 'watch-sheet' },
+    { size: 'wide', testid: 'watch-sheet' },
   );
 }

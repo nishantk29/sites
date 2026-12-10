@@ -14,10 +14,10 @@ test('the three modes are named exactly as in the lobby, in the same order', () 
   assert.deepEqual(MODES.map((m) => [m.id, m.name]), lobby);
 });
 
-test('Phones Mode needs no cards, and the guide says so', () => {
+test('Own phones needs no cards, and the guide says so', () => {
   assert.equal(MODES[0].id, 'phone');
   assert.equal(MODES[0].cards, 'None.');
-  assert.match(read('js/print.js'), /Phones Mode needs no cards\./);
+  assert.match(read('js/print.js'), /Own phones needs no cards\./);
 });
 
 test('every role has one row, with the app’s name and side', () => {
@@ -104,7 +104,7 @@ test('the opening script matches the app’s own lines (app.js openingScript)', 
   assert.equal(openingScript(ALL).at(-1), 'Everyone, open your eyes.');
 });
 
-test('copy follows COPY-STYLE: Host, never storyteller; the guide says Phones Mode needs no cards', () => {
+test('copy follows COPY-STYLE: Host, never storyteller; the guide says Own phones needs no cards', () => {
   for (const f of ['js/print.js', 'js/print-guide.js']) {
     assert.doesNotMatch(read(f), /storyteller/i, `${f} says storyteller`);
   }

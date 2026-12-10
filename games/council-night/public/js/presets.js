@@ -25,7 +25,7 @@ export const recommendedFor = () => PRESETS.find((p) => p.id === DEFAULT_PRESET_
 
 export const presetFits = (p, n) => Number.isInteger(n) && n >= p.min && n <= p.max;
 // The line a preset that does not fit shows in place of its range.
-export const presetRange = (p) => `${p.min}–${p.max} players`;
+export const presetRange = (p) => `${p.min} to ${p.max} players`;
 export const needsText = (p, n) => (n < p.min ? `Needs ${p.min}+ players. You have ${n}.` : `Seats up to ${p.max}. You have ${n}.`);
 
 // The fixed role mix at n, read-only: [{ id, label, count }]. Same list for every preset (the engine fixes it).
@@ -51,7 +51,7 @@ export function setsLine(p) { return p.sets?.length ? p.sets.join(', ') : 'No ho
 // ---- Seating: the three plain choices, mapped onto the engine's play modes.
 export const SEATINGS = ['own', 'one', 'mixed'];
 export const SEATING_MODE = { own: 'phone', one: 'physical', mixed: 'hybrid' };
-export const SEATING_TEXT = { own: ['Own phones', 'Everyone plays on their own phone.'], one: ['One phone', 'Pass this phone. Each member looks in private.'], mixed: ['Mixed', 'Some on their phones, the rest on this phone.'] };
+export const SEATING_TEXT = { own: ['Own phones', 'Everyone plays on their own phone.'], one: ['One phone', 'Real cards at the table. This phone keeps the board.'], mixed: ['Mixed', 'Some on their phones, the rest on this phone.'] };
 export const seatingOfMode = (play) => ({ phone: 'own', physical: 'one', hybrid: 'mixed' })[play] || 'own';
 // Preselected from who has joined: everyone on a phone = own, nobody but the host = one, both = mixed.
 export function seatingDefault(players) {
@@ -72,7 +72,7 @@ export function modeFor(seating, players) {
 export function seatingProblem(mode, players) {
   const noPhone = players.filter((p) => !p.watch && p.phoneless);
   const need = ['roles', 'votes', 'cards'].filter((k) => mode?.[k] === 'app');
-  return noPhone.length && need.length ? `${noPhone.map((p) => p.name).join(', ')} ${noPhone.length > 1 ? 'have' : 'has'} no phone. Set ${need.join(', ')} to “at the table”, or remove the seat.` : '';
+  return noPhone.length && need.length ? `${noPhone.map((p) => p.name).join(', ')} ${noPhone.length > 1 ? 'have' : 'has'} no phone. Set ${need.map((k) => ({ cards: 'policy tiles' })[k] || k).join(', ')} to “The table”, or remove the seat.` : '';
 }
 
 // ---- The remembered setup: { code, step, presetId, seating, adv }. Old or damaged values map to a valid state, never an error.

@@ -93,7 +93,7 @@ test('QR: encodes the join link locally into an SVG', () => {
 
 test('phones mode: Success and Sabotage look identical for every role', () => {
   const app = read('js/app.js');
-  const i = app.indexOf('Play Your Card');
+  const i = app.indexOf('Play your card');
   const block = app.slice(i, app.indexOf("if (v.phase === 'lantern')", i));
   assert.doesNotMatch(block, /aria-disabled|good|side/, 'no role-dependent markup or words');
   assert.match(block, /class="choice success"[\s\S]*class="choice sabotage"/);

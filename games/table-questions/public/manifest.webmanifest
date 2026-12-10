@@ -1,7 +1,7 @@
 {
   "name": "Table Questions",
   "short_name": "Table Questions",
-  "description": "Conversation cards for dinner.",
+  "description": "Conversation questions for dinner with family or friends. One phone in the middle of the table, 2 to 12 people.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4EFE6",

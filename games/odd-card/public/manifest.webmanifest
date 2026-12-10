@@ -2,7 +2,7 @@
   "id": "/",
   "name": "The Odd Card",
   "short_name": "Odd Card",
-  "description": "A quick spy party game played with a regular deck of cards. This app is the storyteller.",
+  "description": "A word game for 4 to 12 players. Everyone knows the secret word except the Odd Card.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

@@ -3,15 +3,12 @@
 import { errorBody, CRASH } from '../public/js/error-screen.js';
 import { SECURITY_HEADERS } from './embedded-assets.js';
 
-const CSS = `.err-page{min-height:100svh;display:grid;align-content:center}
-.err-mark{display:block;text-align:center;font-family:var(--display-gilded);font-weight:800;font-size:var(--fs-lg);letter-spacing:.01em;color:var(--gold-ink);padding-top:var(--s5);position:relative;z-index:1}
-.err-page .empty{gap:var(--s4);justify-items:center;text-align:center}
-@media (prefers-reduced-motion:no-preference){.err-page .empty>*{animation:err-rise 280ms var(--ease-out) both}.err-page .empty>:nth-child(2){animation-delay:40ms}.err-page .empty>:nth-child(3){animation-delay:80ms}}
+const CSS = `@media (prefers-reduced-motion:no-preference){.err-page .pane{animation:err-rise 280ms var(--ease-out) both}.err-page .pane.side{animation-delay:40ms}.err-page .err-actions{animation:err-rise 280ms var(--ease-out) 80ms both}}
 @keyframes err-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}`;
 
 export const ERRORS = {
   404: { title: 'Page not found', line: 'The page you wanted isn’t here. Head back to the games.' },
-  426: { title: 'Wrong door', line: 'That address is for the game itself. Open the game from the home page.' },
+  426: { title: 'Can’t open this page', line: 'This address is only for the game’s connection. Open the game from its home page.' },
   500: CRASH,
 };
 
@@ -24,19 +21,20 @@ export const errorPage = ({ status = 404, title, line } = {}) => {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title || d.title} | The Gilded Chamber</title>
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0B0D">
-<style>html{background:#0B0B0D;color-scheme:dark}</style>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+<style>html{background:#F4EFE6;color-scheme:light dark}@media (prefers-color-scheme:dark){html{background:#171613}}</style>
 <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/transit.css">
 <link rel="stylesheet" href="/redesign.css">
 <style>${CSS}</style>
 </head>
 <body>
-<div class="bg-art" aria-hidden="true"></div>
-<div class="err-mark" aria-hidden="true">The Gilded Chamber</div>
 <div id="app">${errorBody({ title: title || d.title, line: line || d.line })}</div>
 </body>
 </html>

@@ -6,7 +6,7 @@ Product decisions, the code's ground rules, and the rules decisions behind them.
 
 - **The game:** a take on online Mafia role tools such as mafiarole.com and mafia.gg, for playing Mafia or Werewolf around a real table.
 - **Who uses it:** one storyteller runs the game from their screen. Players get secret roles on their phones, or from a real deck of playing cards.
-- **Live site:** https://mafia.hatethespurs.com (the Worker also answers on its `workers.dev` address).
+- **Live site:** https://mafianight.hatethespurs.com (the Worker also answers on its `workers.dev` address).
 
 ## Architecture
 

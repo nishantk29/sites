@@ -1,6 +1,6 @@
 // Offline cache so the game works with no signal (road trips). VERSION is stamped by scripts/stamp-sw.mjs; rerun it after any change in public/.
-const VERSION = 'last-letter-beedc0b782';
-const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/fonts/geist-var.woff2', '/404.html', '/icons/favicon.svg', '/manifest.webmanifest'];
+const VERSION = 'last-letter-e4a69d50bb';
+const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/online.js', '/js/room.js', '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css', '/fonts/geist-var.woff2', '/404.html', '/icons/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -10,6 +10,8 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  // Rooms talk to the server live; never cache or answer those from the cache.
+  if (/^\/(api|ws)\//.test(new URL(e.request.url).pathname)) return;
   e.respondWith(
     fetch(e.request).then((res) => {
       const copy = res.clone();

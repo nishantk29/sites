@@ -50,9 +50,33 @@ Workflow file: `.github/workflows/deploy-site.yml`, named **Deploy site** in the
 Sites in the list: `front-page`, `nyc-trains`, `promise-tracker`, `sites-hub`.
 
 - `front-page` is preview only. Its `wrangler.jsonc` has no route and `workers_dev: true`, so it deploys to its `workers.dev` address and does not touch hatethespurs.com. Taking over the bare domain needs Nishant's explicit yes and a route change.
-- `reelmap` is not in the list. Its config is `wrangler.toml` (not `wrangler.jsonc`), and it already routes to the live `watch.hatethespurs.com` domain, so it needs its own decision before this workflow can deploy it.
+- `reelmap` is not in the list. Its config is `wrangler.toml` (not `wrangler.jsonc`), and it routes to `reelmap.hatethespurs.com` (with the old `watch.hatethespurs.com` kept), so it needs its own decision before this workflow can deploy it.
 
 The test `scripts/deploy-site-workflow.test.mjs` checks the trigger is manual only and that the list matches the sites with a `wrangler.jsonc`.
+
+## Addresses
+
+Every app's address matches its name. `packages/hosts/hosts.js` is the one list of each app's address and the old
+addresses it used to have. Each app's wrangler config lists the new address first and the old ones after it, and a
+test in `packages/hosts` checks the two agree. On an old address the Worker sends page loads (a browser opening a
+page) to the new address with a 301, keeping the path and query; room, API and WebSocket calls are served on both, so
+games already in progress and installed home-screen apps keep working.
+
+### What lives only in Cloudflare
+
+Everything a Worker needs (name, routes, custom domains, assets, Durable Objects, KV) is in its wrangler config.
+These pieces are not, because they are zone or account settings rather than Worker settings, or belong to no app here:
+
+- `secrethitler.hatethespurs.com`: a zone Single Redirect rule sends it 301 to gilded before any Worker runs, so it
+  takes two hops to reach gildedchamber and no room call can be made there. The council-night Worker already lists
+  the address and redirects it itself (`packages/hosts`), so removing the zone rule would make it one hop.
+- `blackaces.hatethespurs.com`: redirects to Mafia Night (see `archive/black-aces`). No Worker serves it.
+- `promise-tracker-preview`: a Worker and its KV namespace `promise-tracker-preview-queue`, made on Nov 23 for a
+  preview and not in this repo.
+- Worker secrets (`wrangler secret`), which are never committed. The code reads them from `env`; reelmap's and
+  promise-tracker's READMEs list theirs.
+
+Changing any of these is a dashboard change, so it needs Nishant's yes first.
 
 ## Before you deploy a change to a game's `public/` folder
 
@@ -70,5 +94,6 @@ Two workflows run entirely on GitHub, so nothing depends on anyone's computer.
 - **Deploy on merge** (`.github/workflows/deploy-on-merge.yml`): when a change lands on `main`, each game folder it changed (and the hub) is tested, deployed and checked live at its own address. Merging the pull request is the approval. Games run in parallel and one app's failure does not stop the others.
 - Sites with a `wrangler.jsonc` deploy on merge too (front-page, nyc-trains, promise-tracker, sites-hub). Not covered on purpose: Mafia Night (its own workflow with a live smoke test, which also runs on merge) and reelmap (`wrangler.toml`, needs its own decision). The manual **Deploy game**, **Deploy hub** and **Deploy site** workflows still work for a redeploy.
 - A failed live check turns the run red. It does not roll back; redeploy the last good commit from the Actions tab.
+- Every game with rooms then gets a room check (`scripts/room-smoke.mjs`): it makes a room and seats a host and a guest on each of the game's addresses, old ones included. The deployed game's check fails its own deploy, and a last step checks every game with rooms, so a room that broke anywhere turns the run red. Mafia Night's workflow runs the same check. To run it by hand: `node scripts/room-smoke.mjs --all`.
 
 To work from a phone: have Claude open a pull request (Claude Code on the web does this without the laptop), wait for the green CI check, and merge it in the GitHub mobile app. The deploy starts by itself. Turning on auto-merge for pull requests (Settings > General, "Allow auto-merge") lets a green PR merge without even that tap, but it is Nishant's call.

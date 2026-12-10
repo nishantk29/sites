@@ -55,7 +55,7 @@ export function ogSvg(p, { photoDataUri = null } = {}) {
   } else {
     parts.push(`<text x="80" y="${y + 110}" font-size="40" fill="${C.ink2}">Promises not sourced yet</text>`);
   }
-  parts.push(`<text x="80" y="590" font-size="24" fill="${C.ink2}">promises.hatethespurs.com · checked through ${esc(short(p.reviewedThrough))}</text>`);
+  parts.push(`<text x="80" y="590" font-size="24" fill="${C.ink2}">receipts.hatethespurs.com · checked through ${esc(short(p.reviewedThrough))}</text>`);
   if (photoDataUri) {
     parts.push(`<defs><clipPath id="ph"><rect x="840" y="80" width="280" height="350" rx="18"/></clipPath></defs>`);
     parts.push(`<rect x="840" y="80" width="280" height="350" rx="18" fill="${C.fill}"/>`);

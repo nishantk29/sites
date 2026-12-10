@@ -23,6 +23,7 @@ on:
           - clue-board
           - code-breaker
           - council-night
+          - imposter-night
           - last-letter
           - odd-card
           - odd-one-out

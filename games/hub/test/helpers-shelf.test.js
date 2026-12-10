@@ -17,18 +17,18 @@ test('the helper shelf exists below the games, under the heading "Helper tools"'
 });
 test('the helper shelf holds the Brass Wallet entry, with its href and its helper kicker line', () => {
   const b = loadGames().find((g) => g.id === 'brass');
-  assert.equal(b.href, 'https://brass.hatethespurs.com');
+  assert.equal(b.href, 'https://brasswallet.hatethespurs.com');
   assert.equal(b.color, '#2A2620');
   assert.equal(b.ink, '#F3E9D8');
   assert.deepEqual(helpers().map((g) => g.id), ['brass']);
   const html = win.gnShelf.box(b);
   assert.match(html, /<span class="kicker">Helper tool for Brass: Birmingham<\/span>/);
-  assert.match(html, /href="https:\/\/brass\.hatethespurs\.com"/);
+  assert.match(html, /href="https:\/\/brasswallet\.hatethespurs\.com"/);
 });
 test('the games shelf does not contain Brass Wallet, in the markup or in the page script', () => {
   const start = idx.indexOf('<!-- games:start'), end = idx.indexOf('<!-- games:end -->');
   const gamesMarkup = idx.slice(start, end);
-  assert.ok(!gamesMarkup.includes('brass.hatethespurs.com'));
+  assert.ok(!gamesMarkup.includes('brasswallet.hatethespurs.com'));
   assert.ok(!gamesMarkup.includes('Brass Wallet'));
   assert.ok(!games().some((g) => g.id === 'brass'));
 });

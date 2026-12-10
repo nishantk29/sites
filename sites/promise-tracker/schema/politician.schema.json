@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://promises.hatethespurs.com/schema/politician.schema.json",
+  "$id": "https://receipts.hatethespurs.com/schema/politician.schema.json",
   "title": "Politician promise-tracker data file",
   "description": "One file per politician in data/politicians/<id>.json. Referential integrity (topics, advances, relatedTo) is checked by scripts/validate.mjs in addition to this schema.",
   "type": "object",
@@ -471,6 +471,9 @@
             "citywide"
           ],
           "description": "Impact weight: narrow=1, major=2, citywide or core campaign pledge=3. If omitted, inferred (featured=citywide, action=narrow, else major)."
+        },
+        "criteria": {
+          "$ref": "#/definitions/criteria"
         }
       },
       "allOf": [
@@ -512,6 +515,133 @@
             "not": {
               "required": [
                 "relatedTo"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "criteria": {
+      "type": "object",
+      "description": "Optional rule the daily auto-rating check uses to propose a status from an official data source. See docs/auto-rating.md. Most items have none and stay manual.",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "source",
+        "kind",
+        "evidenceUrl",
+        "cadence"
+      ],
+      "properties": {
+        "metric": {
+          "$ref": "#/definitions/slug",
+          "description": "Short id for what is measured, e.g. order-exists or affordable-units-started."
+        },
+        "source": {
+          "enum": [
+            "nycgov-page",
+            "nyc-open-data",
+            "ny-open-data",
+            "checkbook-nyc",
+            "congress-gov-bill",
+            "legistar-matter",
+            "gdelt",
+            "google-factcheck",
+            "govtrack"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "exists",
+            "threshold"
+          ],
+          "description": "exists: an order, law or rule is on record. threshold: a number compared with a target."
+        },
+        "params": {
+          "type": "object",
+          "description": "Source-specific query, e.g. { dataset, select, where } for Socrata or { phrase } for an official page."
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "baseline": {
+          "type": "number",
+          "description": "Value when the promise was made, used to tell progress from no change."
+        },
+        "comparator": {
+          "enum": [
+            "gte",
+            "lte"
+          ],
+          "description": "How the value is compared with threshold: gte means at least, lte means at most."
+        },
+        "direction": {
+          "enum": [
+            "up",
+            "down"
+          ],
+          "description": "Which way counts as progress from the baseline."
+        },
+        "deadline": {
+          "$ref": "#/definitions/isoDate"
+        },
+        "evidenceUrl": {
+          "$ref": "#/definitions/httpsUrl",
+          "description": "Public page a reader can open to check the number. May contain {param} placeholders filled from params."
+        },
+        "cadence": {
+          "enum": [
+            "daily",
+            "weekly",
+            "monthly",
+            "yearly"
+          ],
+          "description": "How often the source is expected to update; data older than allowed for the cadence is treated as stale."
+        },
+        "maxAgeDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 800,
+          "description": "Overrides the stale limit implied by cadence."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "threshold"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "threshold",
+              "comparator"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "exists"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "threshold"
+                  ]
+                },
+                {
+                  "required": [
+                    "baseline"
+                  ]
+                }
               ]
             }
           }

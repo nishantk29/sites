@@ -9,8 +9,8 @@ test('the host can take a seat, and sitting out leaves them off the deal', () =>
   assert.deepEqual(seatsForTable(setup).map((seat) => seat.name), ['Ada', 'Bo']);
   assert.equal(seatsForTable(setup)[0].host, true);
   assert.deepEqual(seatsForTable({ ...setup, hostPlays: false }).map((seat) => seat.id), ['g1']);
-  assert.equal(problemFor({ ...setup, hostName: '  ' }, 0), 'Add your name, or turn off Host plays.');
-  assert.equal(problemFor({ ...setup, guests: [] }, 0), 'Add a name so at least two people are seated.');
+  assert.equal(problemFor({ ...setup, hostName: '  ' }, 0), 'Add your name, or turn off I’m playing too.');
+  assert.equal(problemFor({ ...setup, guests: [] }, 0), 'You need at least 2 players.');
 });
 
 test('seat order is the order the host sets, and a new name keeps that order', () => {
@@ -51,7 +51,7 @@ test('adding a player rejects an empty name, a duplicate, and a fifth seat', () 
   setup.hostName = 'Ada';
   assert.equal(addGuest(setup, '  ', 'g1').error, 'Type a name first.');
   setup = addGuest(setup, 'Bo', 'g1');
-  assert.equal(addGuest(setup, 'ada', 'g2').error, 'That name is already seated.');
+  assert.equal(addGuest(setup, 'ada', 'g2').error, 'Someone already has that name.');
   setup = addGuest(setup, 'Cy', 'g2');
   setup = addGuest(setup, 'Di', 'g3');
   assert.equal(addGuest(setup, 'Ev', 'g4').error, 'This table seats 4 at most.');

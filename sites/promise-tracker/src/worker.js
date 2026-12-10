@@ -8,10 +8,12 @@ import { rosterSeats } from './generated/roster-seats.js';
 import zctaCd from './generated/nyc-zcta-cd.json';
 import zips from '../data/geo/nyc-zips.json';
 import { createApp } from './app.js';
+import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
 const app = createApp(politicians, { seats, zips, rosterPeople, rosterSeats, zctaCd });
 
 export default {
-  fetch: (request, env, ctx) => app.fetch(request, env, ctx),
+  // A page load on an old address goes to the new name-matching address (packages/hosts).
+  fetch: (request, env, ctx) => redirectOldHost(request) ?? app.fetch(request, env, ctx),
   scheduled: (event, env, ctx) => app.scheduled(event, env, ctx),
 };

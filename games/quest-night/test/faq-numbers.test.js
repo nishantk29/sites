@@ -16,7 +16,7 @@ test('FAQ majority per table size matches proposalPasses', () => {
 });
 
 test('FAQ Evil seats per table size match EVIL_COUNT', () => {
-  const a = find(/Custom role mixes/);
+  const a = find(/custom role mix/);
   for (const [n, e] of Object.entries(EVIL_COUNT)) assert.match(a, new RegExp(`${e} at [0-9–]*`), `${n}: ${e}`);
   assert.ok(a.includes(`${MIN_PLAYERS} to ${MAX_PLAYERS} players`));
 });

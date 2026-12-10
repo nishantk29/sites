@@ -7,6 +7,7 @@ import { NOTIFY_ON_UNDO } from '../public/js/config-defaults.js';
 import { handleAiInternal } from './ai.js';
 import { askRule } from './ask.js';
 import { RULES_INDEX, RULES_HASH } from './rules-index.js';
+import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
 const AI_SITE = 'gilded';
 const AI_GAME = 'The Gilded Chamber';
@@ -25,6 +26,9 @@ const json = (o, status = 200) => new Response(JSON.stringify(o), { status, head
 
 export default {
   async fetch(request, env) {
+    // A page load on an old address goes to the app's new name-matching address (packages/hosts).
+    const moved = redirectOldHost(request);
+    if (moved) return moved;
     try { return await route(request, env); } catch (e) {
       console.error('worker error:', e?.message || e);
       return new URL(request.url).pathname.startsWith('/api/') && !wantsHtml(request) ? json({ error: 'Something went wrong. Try again.' }, 500) : errorResponse(500);

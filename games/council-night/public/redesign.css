@@ -1,76 +1,28 @@
-/* The Gilded Chamber redesign layer. Loaded last. Same structure as Mafia Night (actions left, logo and title right on desktop,
-   step transitions, footer), in the Chamber's own orange/ink colours and its own Geist type.
-   Motion: transform and opacity only, one easing, no layout shift. Off for reduced motion and html.fx-off. */
-:root{--gc-ease:cubic-bezier(.2,.8,.2,1);--display-gilded:"Geist",system-ui,sans-serif;
-  --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+/* The Gilded Chamber: type, page transitions, footer, FAQ, log, error pages and the Tools sheet. Loaded after motion.css.
+   Paper and ink as the family (DESIGN.md). Motion: transform and opacity only, one easing, no layout shift.
+   Off for reduced motion and html.fx-off. */
+:root{--gc-ease:cubic-bezier(.2,.8,.2,1);--display-gilded:"Geist",system-ui,sans-serif;}
 
 /* ---- type: Geist for the title, the headings and the reading text */
-.wordmark,.phase-title,.block-title,.path-title{font-family:var(--display-gilded);font-weight:800;letter-spacing:.01em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
+.wordmark,.phase-title,.block-title,.path-title{font-family:var(--display-gilded);font-weight:900;letter-spacing:-.02em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
 .wordmark{line-height:1.04;text-transform:none}
-.home .wordmark{font-size:clamp(2.3rem,10.5vw,4rem)}
 .block-title,.path-title{line-height:1.12}
-.side b,.how h3{hyphens:none}
-
-/* ---- background art: a slowly turning sun and gilded columns, fills the desktop gaps */
-#app{position:relative;z-index:1}
-.bg-art{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:none}
-.bg-sun{position:absolute;right:-18vmin;top:-14vmin;width:min(90vmin,820px);height:auto;opacity:.16;transform-origin:50% 50%}
-/* the sun behind the page turns one full revolution, easing to a stop where it started (no looping motion: design review, Oct 28);
-   the final frame is the resting pose, which is also what reduced motion and effects-off show */
-.sun-spin{transform-origin:400px 400px;animation:none} /* holds its resting pose: a two-minute turn does not fit the 400ms budget (2026-10-29) */
-.sun-rays{transform-origin:400px 400px}
-.bg-columns{position:absolute;left:0;bottom:0;width:min(100vw,900px);height:min(34vh,300px);opacity:.07}
-@media (max-width:640px){.bg-sun{width:120vw;right:-40vw;top:-18vw;opacity:.14}.bg-columns{opacity:.05}}
-html[data-screen="1"] .bg-art{display:none}
-@keyframes gc-turn{to{transform:rotate(360deg)}}
-/* the rays spiral in once on first load (they start rotated and shrunk, then unwind into place) */
-.boot .sun-rays{animation:gc-spiral 400ms var(--gc-ease) both}
-@keyframes gc-spiral{from{opacity:0;transform:rotate(-200deg) scale(.35)}to{opacity:1;transform:none}}
-
-/* ---- home: Mafia structure. Back link on top, logo and title, then the actions, suggestions and footer */
-.home-brand{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--s4)}
-.logo-mark{display:grid;place-items:center;width:72px;height:72px;border-radius:var(--f-r-card);background:var(--orange);color:var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35);transform:rotate(-4deg)}
-.logo-mark .ico,.logo-mark svg{width:48px;height:48px}
-.logo-mark .ico{transform-origin:50% 50%}
-.boot .logo-mark .ico{animation:gc-spiral 280ms var(--gc-ease) 120ms both}
-.home-nav{display:flex}
-.home-head{padding:0}
-.home-meta{margin:0 0 var(--s1)}
-.wrap.home .btn.big{width:100%;min-height:60px;margin-top:var(--s3);background:var(--go);color:var(--on-go);font-size:1.25rem;box-shadow:none}
-@media (min-width:900px){
-  .wrap.home{max-width:1180px;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:var(--s9,72px);align-items:start}
-  .wrap.home .home-nav{grid-column:1/-1}
-  .wrap.home .home-head{grid-column:2;grid-row:2;align-self:end}
-  .wrap.home .home-hero{grid-column:2;grid-row:3;margin:0}
-  .wrap.home .home-paths{grid-column:1;grid-row:2/span 3}
-  .home .wordmark{font-size:clamp(3rem,5vw,4.8rem)}
-  .home-brand{gap:var(--s5)}
-  .logo-mark{width:92px;height:92px;border-radius:var(--f-r-card)}.logo-mark .ico{width:62px;height:62px}
-  .more-games{grid-column:1/-1}.site-foot{grid-column:1/-1}
-}
-/* the bottom action bar is gone from home: the Open Chamber button now sits in the Host card */
-.wrap.home{padding-bottom:var(--s6)}
-.wrap:has(.sticky-act) .sticky-act::before{border-top:0}
+.rules-link b,.how h3{hyphens:none}
 
 /* ---- footer: game links, then the low-light switch and a quiet Credits expander */
-.site-foot{width:min(100%,46rem);margin-inline:auto;padding-inline:var(--gutter,16px);display:grid;gap:var(--s3);padding-block:var(--s5) var(--s6);margin-top:var(--s4);border-top:1px solid var(--divider);max-width:100%}
+.site-foot{width:min(100%,46rem);margin-inline:auto;padding-inline:var(--gutter,16px);display:grid;gap:var(--s3);padding-block:var(--s5) var(--s6);margin-top:var(--s4);border-top:2px solid var(--f-ink);max-width:100%}
 .foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
-.credits-box{color:var(--smoke);font-size:.85rem}
-.credits-box summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--brass);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.credits-box{color:var(--muted);font-size:var(--fs-sm)}
+.credits-box summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--f-ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .credits-box p{max-width:70ch;line-height:1.55;margin:var(--s2) 0 0}
 .credits-box a{color:inherit}
-.wrap.home .site-foot{width:auto;padding-inline:0;margin-inline:0}
+.pane .site-foot{width:auto;padding-inline:0;margin-inline:0}
 
-/* ---- cards: tilt with the mouse (gentle on touch), crafted surface, no side stripes anywhere */
-[data-card],.path,.side,.how li,.gal-card,.pile > span{--crx:0deg;--cry:0deg;transform:perspective(900px) rotateX(var(--crx)) rotateY(var(--cry));transition:transform 400ms var(--gc-ease);transform-style:flat;backface-visibility:hidden}
-[data-tilting]{transition:transform 180ms linear!important}
-.path{position:relative}
-.path::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--paper);background-size:160px;opacity:.06;mix-blend-mode:overlay;pointer-events:none}
+/* ---- log entries and history: flat rows, no side stripes */
 .msg.k-claim,.msg.k-tool,.msg.k-host{box-shadow:none}
-.history li,.history li.ok,.history li.bad{border-left:0;border-radius:0;background:rgba(255,255,255,.05)}
-.slot small,.gal-card figcaption,.side small,.how p,.faq-q summary{hyphens:none;overflow-wrap:normal;text-wrap:balance}
-.how p,.side small{text-wrap:pretty}
-.gal-card{border-radius:var(--f-r-field)}
+.history li,.history li.ok,.history li.bad{border-left:0;border-radius:var(--f-r-inset);background:var(--wash)}
+.slot small,.gal-card figcaption,.rules-link small,.how p,.faq-q summary{hyphens:none;overflow-wrap:normal;text-wrap:balance}
+.how p,.rules-link small{text-wrap:pretty}
 
 /* ---- FAQ: scannable answers, role entries read as short cards */
 .faq-a{line-height:1.6}
@@ -83,7 +35,7 @@ html[data-screen="1"] .bg-art{display:none}
 
 /* ---- game log: the header and filter stay put while the entries scroll; entries are spaced and scannable */
 .pane-sec[aria-label="Game log"]{position:relative}
-.pane-sec[aria-label="Game log"] > .block-title,.pane-sec[aria-label="Game log"] > .seg{position:sticky;z-index:3;background:var(--orange)}
+.pane-sec[aria-label="Game log"] > .block-title,.pane-sec[aria-label="Game log"] > .seg{position:sticky;z-index:3;background:var(--paper-2)}
 .pane-sec[aria-label="Game log"] > .block-title{top:var(--stk-top,0px);margin:0;padding:var(--s3) 0 var(--s2)}
 .pane-sec[aria-label="Game log"] > .seg{top:calc(var(--stk-top,0px) + 3.2rem);padding-bottom:var(--s2);border-radius:0}
 @media (max-width:1099px){.pane-sec[aria-label="Game log"]{--stk-top:var(--appbar-h,56px)}}
@@ -94,17 +46,20 @@ html[data-screen="1"] .bg-art{display:none}
 .msgs.log > .msg .txt{grid-column:2;flex:none}
 .msgs.log > .msg time{grid-column:3;white-space:nowrap}
 .msgs.log > .msg .tag{grid-column:2;justify-self:start}
+/* in the narrow log column the time moves under the icon, so the line of text gets the width */
+@media (min-width:1100px){.col-log .msgs.log > .msg{grid-template-columns:24px 1fr}.col-log .msgs.log > .msg time{grid-column:2;grid-row:auto;font-size:var(--fs-xs)}}
 .msg .pn{font-weight:800}
 
 /* ---- host close-room */
 .btn.danger{min-height:48px}
 .resume-row{display:flex;align-items:center;gap:var(--s2)}
 .resume-row .resume{flex:1;min-width:0}
-.resume-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--f-r-round);background:rgba(255,255,255,.14);color:inherit;cursor:pointer}
+.resume-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--f-r-round);background:transparent;color:inherit;cursor:pointer}
 .resume-x .ui-ico{width:18px;height:18px}
-@media (hover:hover){.resume-x:hover{background:rgba(255,255,255,.26)}}
-.ended{text-align:center;justify-items:center}
-.ended .ico{width:72px;height:72px;color:var(--brass)}
+@media (hover:hover){.resume-x:hover{background:var(--wash)}}
+.ended:not(.duo){text-align:center;justify-items:center}
+.ended .ico,.ended .ui-ico{width:72px;height:72px;color:currentColor}
+@media (min-width:60rem){.err-page .pane.side{justify-content:flex-end}}
 
 /* ---- page transitions (Mafia's slide, in the Chamber's easing): the old screen slips left, the new one glides in */
 @supports (view-transition-name:none){
@@ -121,36 +76,32 @@ html[data-screen="1"] .bg-art{display:none}
 @media (prefers-reduced-motion:reduce){.faq-in{animation:none}}
 
 /* ---- first-load entrance on the home screen only (html.boot is removed shortly after load) */
-.boot .home-head,.boot .home-hero,.boot .home-paths > *,.boot .more-games{animation:gc-rise var(--t-enter) var(--gc-ease) both}
-.boot .home-hero{animation-delay:30ms}.boot .home-paths > :nth-child(1){animation-delay:50ms}.boot .home-paths > :nth-child(2){animation-delay:80ms}.boot .home-paths > :nth-child(n+3){animation-delay:110ms}.boot .more-games{animation-delay:150ms}
+.boot .home-hero,.boot .home-paths > *{animation:gc-rise var(--t-enter) var(--gc-ease) both}
+.boot .home-paths > :nth-child(1){animation-delay:40ms}.boot .home-paths > :nth-child(2){animation-delay:70ms}.boot .home-paths > :nth-child(n+3){animation-delay:100ms}
 @keyframes gc-rise{from{opacity:0;transform:translateY(8px)}}
 
 /* ---- reduced motion and the Animations switch */
 @media (prefers-reduced-motion:reduce){
-  .sun-spin,.boot .sun-rays,.boot .logo-mark .ico,.boot .home-head,.boot .home-hero,.boot .home-paths > *,.boot .more-games{animation:none!important}
-  [data-card],.path,.side,.how li,.gal-card,.pile > span{transform:none!important;transition:none}
+  .boot .home-hero,.boot .home-paths > *{animation:none!important}
   ::view-transition-old(step),::view-transition-new(step){animation:none!important}
 }
-.fx-off .sun-spin,.fx-off.boot .sun-rays,.fx-off.boot .logo-mark .ico,.fx-off.boot .home-head,.fx-off.boot .home-hero,.fx-off.boot .home-paths > *,.fx-off.boot .more-games{animation:none!important}
-.fx-off [data-card],.fx-off .path,.fx-off .side,.fx-off .how li,.fx-off .gal-card,.fx-off .pile > span{transform:none!important}
+.fx-off.boot .home-hero,.fx-off.boot .home-paths > *{animation:none!important}
 .fx-off ::view-transition-old(step),.fx-off ::view-transition-new(step){animation:none!important}
 
 /* ---- arriving from the hub (game end of the handoff): ONE opacity fade of the page, 300ms.
    Nothing moves: no logo overlay flying in from the handoff pose (design review, Oct 28: "That logo moving on game night is kinda
    janky") and the first-load entrance is skipped. html.handoff is set by the inline <head> script, never under reduced
    motion, and stays for the page's life, so nothing replays when html.boot goes. */
-html.handoff #app,html.handoff .bg-art{animation:gc-hub-fade 300ms var(--gc-ease) both}
-html.handoff.boot .sun-rays,html.handoff.boot .home-head,html.handoff.boot .home-hero,html.handoff.boot .home-paths > *,html.handoff.boot .more-games,html.handoff.boot .logo-mark .ico{animation:none}
+html.handoff #app{animation:gc-hub-fade 300ms var(--gc-ease) both}
+html.handoff.boot .home-hero,html.handoff.boot .home-paths > *{animation:none}
 @keyframes gc-hub-fade{from{opacity:0}to{opacity:1}}
 
-/* ---- error pages (shared with src/error-page.js): Geist title under a gold rule, Geist sentence-case body, two ways out */
-.err-orn{display:block;position:relative;width:min(14rem,60%);height:2px;margin-block:var(--s2);background:var(--gold)}
-.err-orn i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--gold);transform:rotate(45deg)}
-.err-title{font-family:var(--display-gilded);font-weight:800;font-size:clamp(1.7rem,1.3rem + 1.8vw,2.2rem);line-height:1.15;letter-spacing:.01em;text-transform:none;text-wrap:balance;hyphens:none;color:var(--brass)}
-.err-page .muted{font-family:var(--font-ui);font-size:var(--fs-md);text-transform:none;letter-spacing:0;max-width:26rem}
-.err-actions{display:grid;gap:var(--s3);width:100%;max-width:20rem;margin-top:var(--s3);justify-items:center}
-.err-actions .btn{min-height:52px;width:100%;white-space:nowrap;font-size:var(--fs-md);background:var(--gold);border-color:var(--gold);color:var(--on-brass);box-shadow:none}
-.err-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font:500 var(--fs-md)/1.2 var(--font-ui);color:var(--brass);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+/* ---- error pages (shared with src/error-page.js): Geist title, Geist sentence-case body, two ways out */
+.err-title{font-family:var(--display-gilded);font-weight:900;font-size:clamp(1.7rem,1.3rem + 1.8vw,2.2rem);line-height:1.15;letter-spacing:-.02em;text-transform:none;text-wrap:balance;hyphens:none;color:var(--f-ink)}
+.err-page .muted{font-family:var(--font-ui);font-size:var(--fs-lg);color:var(--f-ink);text-transform:none;letter-spacing:0;max-width:26rem}
+.err-actions{display:grid;gap:var(--s3);width:100%;max-width:24rem;margin-top:var(--s3);justify-items:start}
+.err-actions .btn{min-height:52px;width:100%;white-space:nowrap;font-size:var(--fs-md)}
+.err-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font:600 var(--fs-md)/1.2 var(--font-ui);color:var(--f-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap}
 .banner.banner-lost{flex-wrap:wrap}
 .banner.banner-lost .err-actions{justify-items:stretch;align-items:center;gap:0;max-width:none;margin-top:0;flex-basis:100%}
 .banner.banner-lost .err-actions .btn{min-height:48px;padding:0 12px;font-size:var(--fs-sm)}
@@ -180,7 +131,7 @@ a.link{min-width:44px;justify-content:center}
    The answer box was display:grid, so every inline <b>, <i> or bare text run in an answer became its own grid row and
    sentences broke apart mid-line ("The last / elected / Chancellor..."). Answers are normal flowing text again, the
    questions are a size up from the answers, and the FAQ cards drop the decorative rays that ran behind the text.
-   Colours are unchanged (dark ink on Gilded orange, 6.66:1). */
+   Ink on paper, as every other page. */
 .faq .faq-group{background-image:none}
 .faq-q summary{font-size:1.1875rem;line-height:1.3;padding:var(--s3) 0;text-wrap:pretty}
 .faq-a{display:block;font-size:var(--fs-md);line-height:1.6;padding:0 0 var(--s4) 1.4em}
@@ -196,34 +147,45 @@ a.link{min-width:44px;justify-content:center}
    (transit.css) applies. While a field has focus the pill hides with the tab bar (the rule above). Wide screens keep
    Tools as a side tab. */
 .tabbar .more-pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);align-self:center;justify-self:center;min-width:44px;min-height:48px;max-width:100%;padding:0 var(--s2);
-  border-radius:var(--f-r-field);background:var(--panel-2);color:var(--candle);font-weight:700;box-shadow:inset 0 0 0 1px var(--rule-strong);white-space:nowrap}
+  border-radius:var(--f-r-inset);background:transparent;color:var(--f-ink);font-weight:700;border:3px solid var(--f-ink);white-space:nowrap}
 .tabbar .more-pill .ui-ico{width:18px;height:18px;flex:none}
 .tabbar .more-pill[aria-expanded="true"]{opacity:0}
 html.fx-off .tabbar .more-pill{transform:none!important}
 @media (prefers-reduced-motion:reduce){.tabbar .more-pill{transform:none!important}}
 @media (max-width:359px){.tabbar .more-pill .ui-ico{display:none}}
-.tools-scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6)}
+.tools-scrim{position:fixed;inset:0;z-index:40;background:var(--scrim)}
 .tools-sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;max-height:calc(100dvh - var(--appbar-h));margin-inline:auto;overflow:auto;overscroll-behavior:contain;
-  padding:var(--s3) var(--gutter-r) calc(var(--s4) + env(safe-area-inset-bottom)) var(--gutter-l);background:var(--panel);color:var(--candle);border-top:1px solid var(--rule-strong);border-radius:var(--f-r-sheet) var(--f-r-sheet) 0 0;box-shadow:var(--lift-2)}
+  padding:var(--s3) var(--gutter-r) calc(var(--s4) + env(safe-area-inset-bottom)) var(--gutter-l);background:var(--f-bg);color:var(--f-ink);border:3px solid var(--f-ink);border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0}
 .tools-sheet:focus{outline:none}
-.tools-sheet-top{position:sticky;top:calc(-1 * var(--s3));z-index:4;display:flex;justify-content:flex-end;margin:calc(-1 * var(--s3)) 0 0;padding:var(--s3) 0 var(--s2);background:var(--panel)}
+.tools-sheet-top{position:sticky;top:calc(-1 * var(--s3));z-index:4;display:flex;justify-content:flex-end;margin:calc(-1 * var(--s3)) 0 0;padding:var(--s3) 0 var(--s2);background:var(--f-bg)}
 .more-ghost{pointer-events:none}
 @media (min-width:1100px){.tools-sheet,.tools-scrim{display:none!important}}
 
-/* the hub's box look on the home panels: a heavy ink edge and a hard shadow, the same as Mafia Night. Gilded keeps its own colours. */
-.wrap.home .path{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
-.wrap.home .path .path-title{font-weight:800;letter-spacing:-.02em}
-
-/* ---- Gilded scenery: the sun sways slowly behind the page (an exempt ambient loop, AGENTS.md). Holds still under the effects-off switch. ---- */
-html:not(.fx-off) .bg-scene .sun-spin{animation:gc-sun-sway 16s ease-in-out infinite alternate}
-@keyframes gc-sun-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-/* ---- Boss, the gilded mask ---- */
-.gc-mask{display:block;width:min(5rem,20vw);height:auto;margin:0 auto var(--s2);cursor:pointer;touch-action:manipulation}
-.gm-face{fill:var(--gold,#E2B04A);stroke:var(--f-ink);stroke-width:3;stroke-linejoin:round}
-.gm-eye{fill:var(--f-ink);transform-box:fill-box;transform-origin:center}
-.gm-smile{stroke:var(--f-ink);stroke-width:3}
+/* ---- Boss, the gilded mask in the home hero: a tap tilts it, a one-shot blink every few seconds, nothing loops ---- */
+.gc-mask{display:block;width:clamp(4rem,16vw,6rem);height:auto;margin:0;cursor:pointer;touch-action:manipulation}
+.gm-face{fill:var(--on-fill);stroke:var(--f-on-accent);stroke-width:4;stroke-linejoin:round}
+.gm-eye{fill:var(--f-on-accent);transform-box:fill-box;transform-origin:center}
+.gm-smile{stroke:var(--f-on-accent);stroke-width:4}
 .gc-mask.tilt{animation:gc-tilt 380ms var(--ease-out,cubic-bezier(.2,.8,.2,1)) 1 both;transform-origin:50% 80%}
 .gc-mask.blink .gm-eye{animation:gc-blink 260ms var(--ease-out,cubic-bezier(.2,.8,.2,1)) 1 both}
 @keyframes gc-tilt{0%,100%{transform:rotate(0)}40%{transform:rotate(-8deg)}}
 @keyframes gc-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
-@media (prefers-reduced-motion:reduce){.bg-scene .sun-spin,.gc-mask.tilt,.gc-mask.blink .gm-eye{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.gc-mask.tilt,.gc-mask.blink .gm-eye{animation:none !important}}
+.fx-off .gc-mask.tilt,.fx-off .gc-mask.blink .gm-eye{animation:none !important}
+.gc-mark{display:block;width:30px;height:30px}
+.gc-mark .gm-face{fill:var(--f-accent);stroke:var(--f-ink);stroke-width:8}
+.gc-mark .gm-eye{fill:var(--f-ink)}
+.gc-mark .gm-smile{stroke:var(--f-ink);stroke-width:8}
+
+/* ---- Gilded scenery: the sun sways slowly behind the page. An ambient background may loop (decided 2026-12-05,
+   AGENTS.md): transform only, low opacity so text keeps its contrast, still under reduced motion and the effects-off
+   switch, hidden on the table screen. It takes the accent colour, so it follows the game's palette. ---- */
+.bg-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:var(--f-accent)}
+#app{position:relative;z-index:1}
+.bg-scene .bg-sun{position:absolute;right:-18vmin;top:-14vmin;width:min(90vmin,820px);height:auto;opacity:.12}
+.bg-scene .sun-spin{transform-origin:400px 400px}
+@media (max-width:640px){.bg-scene .bg-sun{width:120vw;right:-40vw;top:-18vw;opacity:.1}}
+html[data-screen="1"] .bg-scene{display:none}
+html:not(.fx-off) .bg-scene .sun-spin{animation:gc-sun-sway 16s ease-in-out infinite alternate}
+@keyframes gc-sun-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.bg-scene .sun-spin{animation:none !important}}

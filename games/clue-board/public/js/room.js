@@ -8,6 +8,7 @@ import { clean, deal } from './content.js';
 export const MIN_UNITS = 2;
 export const MAX_PLAYERS = E.MAX_UNITS;
 export const MAX_TEAMS = 4;
+export const TAKEOVER_MS = 15000; // how long the Host's phone must be gone before a player may take over
 const NAME_MAX = 20;
 
 const ok = (data = {}) => ({ ok: true, data });
@@ -18,14 +19,15 @@ const randToken = (rng) => Array.from({ length: 16 }, () => Math.floor(rng() * 2
 export const cryptoRng = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 
 export function newRoom(code, hostKey) {
-  return { code, hostKey, phase: 'lobby', players: [], nextId: 1, settings: { mode: 'players', teams: 2, rounds: 2 }, game: null, updated: 0 };
+  return { code, hostKey, phase: 'lobby', players: [], nextId: 1, settings: { mode: 'players', teams: 2, rounds: 2 }, seen: {}, game: null, updated: 0 };
 }
 
-// The scoring unit a player belongs to: themselves, or their team.
-export const unitFor = (room, p) => (!p || p.host ? null : room.settings.mode === 'teams' ? `t${p.team}` : p.id);
+// The scoring unit a player belongs to: themselves, or their team. Someone watching until the next game has none.
+export const unitFor = (room, p) => (!p || p.host || p.waiting ? null : room.settings.mode === 'teams' ? `t${p.team}` : p.id);
+const hostOf = (room) => room.players.find((p) => p.host);
 
 function playerUnits(room) {
-  const seated = room.players.filter((p) => !p.host);
+  const seated = room.players.filter((p) => !p.host && !p.waiting);
   if (room.settings.mode === 'players') return seated.map((p) => ({ id: p.id, name: p.name }));
   const used = [...new Set(seated.map((p) => p.team))].sort();
   return used.map((t) => ({ id: `t${t}`, name: `Team ${t}` }));
@@ -46,7 +48,9 @@ function start(room, msg, rng) {
 }
 
 // reduce(room, { playerId }, msg, rng) -> { ok, data } | { error }. Mutates the room.
+// actor.connected (ids with an open socket) and actor.now come from the Worker; they decide when a player may take over as Host.
 export function reduce(room, actor, msg, rng = cryptoRng) {
+  room.seen ||= {}; // rooms made before takeover existed
   const me = actor.playerId ? byId(room, actor.playerId) : null;
   const isHost = !!me?.host;
   const hostOnly = () => (isHost ? null : err('Only the Host can do that.'));
@@ -56,18 +60,24 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     const name = cleanName(msg.name);
     if (!name) return err('Type a name to join.');
     if (msg.hostKey) {
-      if (msg.hostKey !== room.hostKey) return err('That host key does not match.');
-      const existing = room.players.find((p) => p.host);
-      if (existing) { existing.token = randToken(rng); return ok({ playerId: existing.id, token: existing.token, host: true }); }
+      if (msg.hostKey !== room.hostKey) return err('This device isn’t the Host of that room.');
+      // The device that made the room gets its own seat back, even if someone took over as Host meanwhile.
+      // Rooms made before takeover existed have no creator mark, so fall back to the Host.
+      const existing = room.players.find((p) => p.creator) || (room.players.some((p) => 'creator' in p) ? null : hostOf(room));
+      if (existing) { existing.token = randToken(rng); existing.creator = true; return ok({ playerId: existing.id, token: existing.token, host: !!existing.host }); }
     }
-    if (room.phase !== 'lobby') return err('This game already started.');
-    if (!msg.hostKey && room.players.filter((p) => !p.host).length >= MAX_PLAYERS) return err('This room is full.');
-    if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name.');
-    const p = { id: `p${room.nextId++}`, name, token: randToken(rng), host: !!msg.hostKey, team: 1 };
+    if (!msg.hostKey && room.players.filter((p) => !p.host).length >= MAX_PLAYERS) return err(`This room is full. It holds ${MAX_PLAYERS} players.`);
+    if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Pick a different one.');
+    const host = !!msg.hostKey && !hostOf(room);
+    const p = { id: `p${room.nextId++}`, name, token: randToken(rng), host, team: 1 };
+    if (msg.hostKey) p.creator = true;
+    if (room.phase !== 'lobby' && !host) p.waiting = true; // joined mid-game: watch now, play from the next game
     room.players.push(p);
-    return ok({ playerId: p.id, token: p.token, host: p.host });
+    return ok({ playerId: p.id, token: p.token, host: p.host, waiting: !!p.waiting });
   }
   if (!me) return err('Join the room first.');
+  const connected = actor.connected || new Set();
+  const now = actor.now ?? Date.now();
 
   switch (msg.type) {
     case 'settings': {
@@ -79,7 +89,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       return ok();
     }
     case 'team': {
-      if (room.phase !== 'lobby' || room.settings.mode !== 'teams') return err('Teams are not in use.');
+      if (room.phase !== 'lobby' || room.settings.mode !== 'teams') return err('This game isn’t using teams.');
       const target = isHost && msg.id ? byId(room, msg.id) : me;
       if (!target || target.host || !Number.isInteger(msg.team) || msg.team < 1 || msg.team > room.settings.teams) return err('Pick a team.');
       target.team = msg.team;
@@ -87,10 +97,34 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     }
     case 'kick': {
       const no = hostOnly(); if (no) return no;
-      if (room.phase !== 'lobby') return err('You can only remove players before the game starts.');
       const i = room.players.findIndex((p) => p.id === msg.id && !p.host);
-      if (i < 0) return err('No such player.');
-      room.players.splice(i, 1);
+      if (i < 0) return err('That player isn’t in the room.');
+      if (room.phase !== 'lobby' && !room.players[i].waiting) return err('You can only remove players before the game starts.');
+      room.players.splice(i, 1); delete room.seen[msg.id];
+      return ok({ removed: msg.id });
+    }
+    case 'leave': {
+      if (room.phase !== 'lobby' && !me.waiting && !me.host) return err('You can leave once this game ends. Your score stays on the board until then.');
+      room.players.splice(room.players.indexOf(me), 1); delete room.seen[me.id];
+      if (me.host) {
+        const next = room.players.find((p) => connected.has(p.id) && !p.waiting) || room.players.find((p) => !p.waiting) || room.players[0];
+        if (next) makeHost(room, next);
+      }
+      return ok({ removed: me.id });
+    }
+    case 'handover': {
+      const no = hostOnly(); if (no) return no;
+      const to = byId(room, msg.id);
+      if (!to || to === me) return err('Pick another player.');
+      makeHost(room, to);
+      return ok();
+    }
+    case 'claimHost': {
+      const h = hostOf(room);
+      if (h === me) return ok();
+      if (h && connected.has(h.id)) return err('The Host is still here.');
+      if (h && now - (room.seen[h.id] || 0) < TAKEOVER_MS) return err('Give the Host a few seconds to come back.');
+      makeHost(room, me);
       return ok();
     }
     case 'start': {
@@ -101,21 +135,23 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     case 'again': {
       const no = hostOnly(); if (no) return no;
       room.game = null; room.phase = 'lobby';
+      for (const p of room.players) delete p.waiting;
       return ok();
     }
     default: break;
   }
-  if (!g) return err('The game has not started.');
+  if (!g) return err('The game hasn’t started yet.');
+  if (me.waiting) return err('You’re in. You play from the next game.');
 
   const myUnit = unitFor(room, me);
   const run = (action) => { const r = E.play(room.game, action); if (r.error) return err(r.error); room.game = r.state; return ok(); };
   const controls = isHost || (myUnit && myUnit === g.control);
 
   switch (msg.type) {
-    case 'pick': if (!controls) return err('Only the player in control picks.'); return run({ type: 'PICK', col: msg.col, row: msg.row });
-    case 'dd_wager': if (!controls) return err('Only the player in control wagers.'); return run({ type: 'DD_WAGER', wager: msg.wager });
+    case 'pick': if (!controls) return err('Only the player in control can pick a clue.'); return run({ type: 'PICK', col: msg.col, row: msg.row });
+    case 'dd_wager': if (!controls) return err('Only the player in control can wager on this clue.'); return run({ type: 'DD_WAGER', wager: msg.wager });
     case 'buzz': {
-      if (isHost) return err('The Host does not buzz.');
+      if (isHost) return err('The Host does not buzz in.');
       return run({ type: 'BUZZ', unit: myUnit });
     }
     case 'final_wager': {
@@ -134,28 +170,38 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
   return map[msg.type] ? run(map[msg.type]()) : err('Unknown move.');
 }
 
+// Make `to` the Host. The Host judges and doesn't play, so mid-game the old Host watches until the next game.
+// The new Host's own score (or team) stays on the board.
+function makeHost(room, to) {
+  for (const p of room.players) if (p.host) { p.host = false; if (room.phase !== 'lobby') p.waiting = true; }
+  to.host = true; delete to.waiting;
+}
+
 // ---- projections ----------------------------------------------------------
-function lobbyOf(room, connected) {
+// The lobby part of every view. The field names match packages/rooms, so the shared room bar and code card work here.
+function lobbyOf(room, connected, now) {
+  const h = hostOf(room);
   return {
-    code: room.code, settings: { ...room.settings },
-    players: room.players.map((p) => ({ id: p.id, name: p.name, host: !!p.host, team: p.team, connected: connected.has(p.id) })),
+    code: room.code, settings: { ...room.settings }, roundWord: 'game',
+    players: room.players.map((p) => ({ id: p.id, name: p.name, host: !!p.host, team: p.team, waiting: !!p.waiting, connected: connected.has(p.id) })),
+    hostAway: h && !connected.has(h.id) ? Math.max(0, TAKEOVER_MS - (now - ((room.seen || {})[h.id] || 0))) : null,
   };
 }
 
 // One socket's whole picture. role: 'host' | 'player' | 'screen'.
-export function viewFor(room, who, connected = new Set()) {
+export function viewFor(room, who, connected = new Set(), now = Date.now()) {
   const me = who.playerId ? byId(room, who.playerId) : null;
   const role = who.screen ? 'screen' : me?.host ? 'host' : 'player';
   const unit = me ? unitFor(room, me) : null;
   return {
-    type: 'state', role, phase: room.phase, lobby: lobbyOf(room, connected),
-    me: me ? { id: me.id, name: me.name, host: !!me.host, team: me.team, unit } : null,
+    type: 'state', now, role, phase: room.phase, lobby: lobbyOf(room, connected, now),
+    me: me ? { id: me.id, name: me.name, host: !!me.host, team: me.team, unit, waiting: !!me.waiting } : null,
     game: room.game ? E.viewOf(room.game, role, unit) : null,
   };
 }
 
-export function broadcastPlan(room, sockets, connected) {
-  return sockets.filter((s) => s.playerId || s.screen).map((s) => ({ ws: s.ws, msgs: [viewFor(room, s, connected)] }));
+export function broadcastPlan(room, sockets, connected, now = Date.now()) {
+  return sockets.filter((s) => s.playerId || s.screen).map((s) => ({ ws: s.ws, msgs: [viewFor(room, s, connected, now)] }));
 }
 
 export function socketsToDrop(sockets, playerId, exceptWs = null) {

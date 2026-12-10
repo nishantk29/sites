@@ -1,7 +1,7 @@
 {
   "name": "Clue Board",
   "short_name": "Clue Board",
-  "description": "Trivia on a board, buzz in from your phone.",
+  "description": "A trivia game for a group. One person hosts and reads the clues, and everyone buzzes in from their own phone.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4EFE6",

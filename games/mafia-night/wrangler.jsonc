@@ -7,8 +7,15 @@
   // workers.dev route and preview URLs, as live (GET .../workers/scripts/<name>/subdomain, Oct 30 2026: enabled, previews off).
   // scripts/build-deploy.mjs posts exactly these two values; test/deploy-workersdev.test.js pins them to live.
   "workers_dev": true,
+  "routes": [
+    { "pattern": "mafianight.hatethespurs.com", "custom_domain": true },
+    { "pattern": "mafia.hatethespurs.com", "custom_domain": true }
+  ],
   "preview_urls": false,
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page" },
+  // The Worker sees the front page first, so a page load on the old address can be sent to the new one
+  // (packages/hosts). Every other file still comes straight from public/ without running the Worker; /api and /ws run it.
+  // run_worker_first must name /api/* and /ws/*: with a list, a request reaches the Worker only on a path it names.
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/index.html", "/api/*", "/ws/*"] },
   "ai": { "binding": "AI" },
   // Rules helper is server-only ("dark") until a UI ships; free tier only.
   "vars": { "AI_MODE": "dark" },

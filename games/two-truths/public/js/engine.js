@@ -38,9 +38,9 @@ export function cleanName(raw) {
 // Returns { names } when the list can play, otherwise { error } with a sentence for the screen.
 export function checkNames(rawNames) {
   const names = rawNames.map(cleanName);
-  if (names.some((n) => n === '')) return { error: 'Every player needs a name. Remove any empty row.' };
+  if (names.some((n) => n === '')) return { error: 'Every player needs a name. Fill in or remove the empty row.' };
   if (names.length < MIN_PLAYERS) return { error: `Add at least ${MIN_PLAYERS} players.` };
-  if (names.length > MAX_PLAYERS) return { error: `Two Truths works with up to ${MAX_PLAYERS} players.` };
+  if (names.length > MAX_PLAYERS) return { error: `Two Truths takes up to ${MAX_PLAYERS} players. Remove one to start.` };
   const seen = new Set();
   for (const name of names) {
     const key = name.toLowerCase();

@@ -4,6 +4,7 @@ The one source for what every Game Night game shares, so the games feel like one
 
 - `family.css`: tokens and the three button looks, the header and footer. Each game sets only five variables on `:root`: `--f-accent`, `--f-on-accent`, `--f-display-font`, `--f-bg`, `--f-ink`.
 - `fonts/`: Geist (variable, weights 100 to 900) and its licence. `family.css` sets Geist as the UI font.
+- `fonts/src/`: source fonts that more than one game subsets for itself (Alegreya and Alegreya Sans, SIL OFL 1.1, used by the printable guides of Council Night and Mafia Night). They are inputs to each game's `scripts/fonts/subset.py`, not deployed and not copied by `sync-kit`.
 - `template/`: the starter a new game is made from.
 
 ## Commands (run from the repo root)

@@ -70,7 +70,7 @@ export function makeTable(ctx) {
     const can = v.me && !v.me.muted && !screen;
     const claims = !v.house.noClaims;
     return `<section class="pane-sec chat" aria-label="Table chat"><h2 class="block-title">Table chat</h2>
-      <p class="muted">Everyone at the table sees this. There is no private channel, so secrets stay secret.${claims ? ' Post a claim to put it on the record.' : ' No-claims mode: make claims out loud.'}</p>
+      <p class="muted">Everyone at the table sees this chat. There is no private chat.${claims ? ' Tap Claim to add your message to the claims log.' : ' Claims are made out loud in this game.'}</p>
       <ol class="msgs" data-scroll="chat">${msgs.map((m) => entry(v, m, isHost(v))).join('') || '<li class="muted">No messages yet.</li>'}</ol>
       ${can ? `<form class="chat-form" data-f="chat"><label class="sr-only" for="chat-in">Message</label><input id="chat-in" data-i="chat" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="${claims ? 'Say something, or post a claim' : 'Say something'}" value="${esc(S.ui.draft.chat || '')}">
         <button type="button" class="btn" data-a="chat">Send</button>${claims ? '<button type="button" class="btn ghost" data-a="claim" title="Put it in the claims log">Claim</button>' : ''}</form>`
@@ -90,8 +90,8 @@ export function makeTable(ctx) {
   function toolsPane(v) {
     const host = isHost(v); const d = S.ui.dice; const t = v.timer; const k = v.talk; const p = v.poll;
     const priv = S.ui.private;
-    return `<section class="pane-sec" aria-label="Table Tools"><h2 class="block-title">Table Tools</h2>
-      <p class="muted">Results go to everyone and into the log, drawn by the server so nobody can fudge them. Private rolls stay on this phone.</p>
+    return `<section class="pane-sec" aria-label="Table tools"><h2 class="block-title">Table tools</h2>
+      <p class="muted">The server draws every result, and everyone sees it in the log. Private rolls stay on this phone.</p>
       ${v.phase !== 'lobby' ? '<div class="btn-row"><button type="button" class="btn ghost" data-a="roles">Roles in this game</button></div>' : ''}
       <div class="tool-grid">
         <button type="button" class="tool-btn" data-a="coin">${ui('coin')}<span>Flip a coin</span></button>
@@ -100,22 +100,22 @@ export function makeTable(ctx) {
           <span class="seg mini">${[6, 20].map((s) => `<button type="button" data-a="dSides" data-v="${s}" aria-pressed="${d.sides === s}">d${s}</button>`).join('')}</span></div>
           <button type="button" class="btn" data-a="dice">Roll ${d.count}d${d.sides}</button></div>
         <button type="button" class="tool-btn" data-a="pickPlayer">${ui('pick')}<span>Random player</span></button>
-        <div class="tool-btn as-box">${ui('eye-off')}<span>Private, only you see it</span><div class="btn-row"><button class="btn ghost" data-a="privCoin">Coin</button><button class="btn ghost" data-a="privDice">${d.count}d${d.sides}</button></div>${priv ? `<p class="priv-out" role="status">${esc(priv)}</p>` : ''}</div>
+        <div class="tool-btn as-box">${ui('eye-off')}<span>Private (only you see it)</span><div class="btn-row"><button class="btn ghost" data-a="privCoin">Coin</button><button class="btn ghost" data-a="privDice">${d.count}d${d.sides}</button></div>${priv ? `<p class="priv-out" role="status">${esc(priv)}</p>` : ''}</div>
       </div>
       ${host ? `<h3 class="sub">Timers</h3>
         ${t ? `<div class="timer-big ${left(t) <= 0 ? 'is-out' : ''}"><span>${esc(t.label)}</span><b data-ends="${t.endsAt || ''}" data-left="${t.left ?? ''}">${mmss(left(t))}</b><button class="btn ghost" data-a="timerStop">Stop</button></div>` : ''}
         <div class="btn-row wrap">${TIMER_PRESETS.map(([s, l]) => `<button class="btn ghost" data-a="timer" data-v="${s}">${l}</button>`).join('')}</div>
-        <h3 class="sub">Talk turns</h3><p class="muted">Each player gets a turn to speak, around the table from the leader.</p>
+        <h3 class="sub">Talk turns</h3><p class="muted">Each player gets a turn to speak, in seat order from the Speaker.</p>
         ${k ? `<div class="timer-big"><span>${esc(nameOf(v, k.order[k.i]))} (${k.i + 1} of ${k.order.length})</span><b data-ends="${k.endsAt || ''}" data-left="${k.left ?? ''}">${mmss(left(k))}</b><button class="btn" data-a="talkNext">Next</button><button class="btn ghost" data-a="talkStop">Stop</button></div>`
-    : `<div class="btn-row wrap">${[30, 45, 60, 90].map((s) => `<button class="btn ghost" data-a="talk" data-v="${s}">${s} s each</button>`).join('')}</div>`}
+    : `<div class="btn-row wrap">${[30, 45, 60, 90].map((s) => `<button class="btn ghost" data-a="talk" data-v="${s}">${s} sec each</button>`).join('')}</div>`}
         <h3 class="sub">Tally and tiebreak</h3>
         ${p ? `<div class="poll"><b>${esc(p.q)}</b><ul>${p.options.map((o, i) => `<li><span>${esc(o)}</span><button class="icon-btn" data-a="pollAdd" data-v="${i}" data-d="-1" aria-label="One fewer for ${esc(o)}">${ui('minus')}</button><b>${p.counts[i]}</b><button class="icon-btn" data-a="pollAdd" data-v="${i}" data-d="1" aria-label="One more for ${esc(o)}">${ui('plus')}</button></li>`).join('')}</ul>
           <div class="btn-row"><button class="btn" data-a="pollClose">Close and log</button><button class="btn ghost" data-a="pollClose" data-tb="1">Close, break ties at random</button></div></div>`
-    : `<div class="btn-row wrap"><button class="btn ghost" data-a="poll">Yes / No</button><button class="btn ghost" data-a="poll" data-players="1">Name a player</button></div>`}
+    : `<div class="btn-row wrap"><button class="btn ghost" data-a="poll">Yes or no</button><button class="btn ghost" data-a="poll" data-players="1">Name a player</button></div>`}
         <h3 class="sub">Score and round counters</h3>
         <ul class="counters">${v.counters.map((c) => `<li><span>${esc(c.label)}</span><button class="icon-btn" data-a="counter" data-op="dec" data-id="${c.id}" aria-label="Down">${ui('minus')}</button><b>${c.value}</b><button class="icon-btn" data-a="counter" data-op="inc" data-id="${c.id}" aria-label="Up">${ui('plus')}</button><button class="icon-btn" data-a="counter" data-op="del" data-id="${c.id}" aria-label="Remove">${ui('x')}</button></li>`).join('')}</ul>
         <div class="btn-row"><button class="btn ghost" data-a="counterAdd" data-v="Round">${ui('plus')} Round</button><button class="btn ghost" data-a="counterAdd" data-v="Score">${ui('plus')} Score</button></div>`
-    : `${p ? `<div class="poll"><b>${esc(p.q)}</b><div class="btn-row wrap">${p.options.map((o, i) => `<button class="btn ${p.mine === i ? '' : 'ghost'}" data-a="pollVote" data-v="${i}">${esc(o)} · ${p.counts[i]}</button>`).join('')}</div></div>` : ''}
+    : `${p ? `<div class="poll"><b>${esc(p.q)}</b><div class="btn-row wrap">${p.options.map((o, i) => `<button class="btn ${p.mine === i ? '' : 'ghost'}" data-a="pollVote" data-v="${i}">${esc(o)}: ${p.counts[i]}</button>`).join('')}</div></div>` : ''}
       ${t ? `<div class="timer-big"><span>${esc(t.label)}</span><b data-ends="${t.endsAt || ''}" data-left="${t.left ?? ''}">${mmss(left(t))}</b></div>` : ''}
       ${k ? `<div class="timer-big"><span>${esc(nameOf(v, k.order[k.i]))} is talking</span><b data-ends="${k.endsAt || ''}" data-left="${k.left ?? ''}">${mmss(left(k))}</b>${v.me && k.order[k.i] === v.me.id ? '<button class="btn" data-a="talkNext">I’m done</button>' : ''}</div>` : ''}
       ${v.counters.length ? `<ul class="counters">${v.counters.map((c) => `<li><span>${esc(c.label)}</span><b>${c.value}</b></li>`).join('')}</ul>` : ''}
@@ -147,14 +147,14 @@ export function makeTable(ctx) {
         <button class="btn ghost" data-a="restartAsk">Restart game</button>
         <button class="btn ghost" data-a="abandon">End game</button></div>` : ''}
       ${gameControls || ''}
-      ${script ? `<h3 class="sub">Host Script</h3><div class="script">${script}</div>` : ''}
-      <h3 class="sub">Players</h3><ul class="dash-list">${players || '<li class="muted">Nobody else yet.</li>'}</ul>
-      <p class="muted">“Replace” opens a seat mid-game: the next person who joins takes it over with the same secret card. “Make host” hands you off.</p>
+      ${script ? `<h3 class="sub">Host script</h3><div class="script">${script}</div>` : ''}
+      <h3 class="sub">Players</h3><ul class="dash-list">${players || '<li class="muted">No one else has joined yet.</li>'}</ul>
+      <p class="muted"><b>Replace</b> opens a seat mid-game. The next person who joins takes it over, with the same secret card. <b>Make host</b> hands the host role to that player.</p>
       <h3 class="sub">Table screen</h3><p class="muted">Open this on a TV or laptop everyone can see. It never shows anything secret.</p>
       <p><a class="btn ghost" href="#/screen/${esc(v.code)}" target="_blank" rel="noopener">${ui('expand')} Open the table screen</a></p>
-      <h3 class="sub">Close the room</h3><p class="muted">Ends the table for everyone, deletes the room and frees the code.</p>
+      <h3 class="sub">Close the room</h3><p class="muted">Ends the game for everyone and deletes the room. The code stops working.</p>
       <p><button type="button" class="btn danger" data-a="closeRoom">Close room</button></p>
-      <p class="muted"><a href="#/faq">Rules &amp; FAQ</a></p>
+      <p class="muted"><a href="#/faq">Questions and answers</a></p>
     </section>`;
   }
 
@@ -238,13 +238,16 @@ export function makeTable(ctx) {
 }
 
 // ------------------------------------------------------------ FAQ (collapsible, with a quick search)
-export function faqPage(groups, esc, ui, title = 'Questions and answers') {
-  return `<main class="wrap game faq"><p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/rules">How to play</a></p>
-    <section class="stage"><h1 class="phase-title">${esc(title)}</h1>
+// Two panes like every page: the title and the search lead, the answers sit beside them. `head` is the page's header block,
+// `foot` its footer (both from app.js).
+export function faqPage(groups, esc, ui, title = 'Questions and answers', head = '', foot = '') {
+  return `<main class="wrap game faq duo">${head}
+    <div class="pane lead"><section class="hero"><h1 class="wordmark" tabindex="-1">${esc(title)}</h1>
     <label class="field"><span>Search</span><input type="search" data-faq="search" placeholder="Try “tie”, “veto”, “roles”, “timer”" autocomplete="off"></label>
-    <p class="muted" data-faq="none" hidden>Nothing matches. Try a different word.</p></section>
-    ${groups.map(([g, qs]) => `<section class="stage faq-group"><h2 class="block-title">${esc(g)}</h2>${qs.map(([q, a]) => `<details class="faq-q"><summary>${esc(q)}</summary><div class="faq-a">${a}</div></details>`).join('')}</section>`).join('')}
-  </main>`;
+    <p data-faq="none" hidden>Nothing matches. Try a different word.</p></section>
+    <p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/rules">How to play</a></p></div>
+    <div class="pane side">${groups.map(([g, qs]) => `<section class="stage faq-group"><h2 class="block-title">${esc(g)}</h2>${qs.map(([q, a]) => `<details class="faq-q"><summary>${esc(q)}</summary><div class="faq-a">${a}</div></details>`).join('')}</section>`).join('')}
+    ${foot}</div></main>`;
 }
 export function wireFaqSearch(root) {
   root.addEventListener('input', (e) => {

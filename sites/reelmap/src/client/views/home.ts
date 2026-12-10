@@ -1,90 +1,48 @@
 import { api, getMode } from '../api';
 import { clear, h } from '../dom';
-import { poster } from '../poster';
 import { navigate, type Route } from '../router';
 import { searchBox } from '../search';
 import { prefs } from '../store';
-import type { SearchItem } from '../../shared/types';
+import { panes, recentSection, skeletonGrid, titleGrid, titleHref } from './panes';
 
-const titleHref = (it: { type: string; id: number }) => `/title/${it.type}/${it.id}`;
-
-export function titleGrid(items: SearchItem[], testid: string): HTMLElement {
-  return h(
-    'ul',
-    { class: 'grid', 'data-testid': testid },
-    items.map((it) =>
-      h(
-        'li',
-        null,
-        h(
-          'a',
-          { class: 'card-title', href: titleHref(it) },
-          poster({ title: it.title, year: it.year, type: it.type, path: it.poster, sizes: '(min-width: 1024px) 180px, 45vw', decorative: true }),
-          h('span', { class: 'card-name' }, it.title),
-          h('span', { class: 'card-meta' }, [it.type === 'tv' ? 'Series' : 'Movie', it.year].filter(Boolean).join(' · ')),
-        ),
-      ),
-    ),
-  );
-}
-
-function skeletonGrid(n: number): HTMLElement {
-  return h(
-    'ul',
-    { class: 'grid', 'aria-hidden': 'true' },
-    Array.from({ length: n }, () => h('li', null, h('span', { class: 'sk sk-card' }), h('span', { class: 'sk sk-line' }))),
-  );
-}
-
-/** A quiet programme card beside the search on wide screens. */
-function ticket(): HTMLElement {
-  return h(
-    'aside',
-    { class: 'ticket', 'aria-label': 'What Reelmap shows' },
-    h('p', { class: 'ticket-kicker' }, 'Tonight\'s programme'),
-    h(
-      'dl',
-      { class: 'ticket-rows' },
-      h('div', null, h('dt', null, 'Every country'), h('dd', null, 'One page per title, grouped by service')),
-      h('div', null, h('dt', null, 'Five ways to watch'), h('dd', null, 'Stream, free, with ads, rent and buy')),
-      h('div', null, h('dt', null, 'Your services first'), h('dd', null, 'Saved in this browser, never sent anywhere')),
-      h('div', null, h('dt', null, 'Watch it'), h('dd', null, 'A shortcut, a command or plain steps for your VPN')),
-    ),
-  );
-}
-
-export function howItWorks(): HTMLElement {
+function howItWorks(): HTMLElement {
   return h(
     'section',
-    { class: 'wrap section', id: 'how', 'aria-labelledby': 'how-h' },
+    { class: 'block', id: 'how', 'aria-labelledby': 'how-h' },
     h('h2', { id: 'how-h', class: 'section-h' }, 'How it works'),
     h(
       'ol',
       { class: 'steps' },
-      h('li', null, h('h3', null, 'Search a title'), h('p', null, 'Type a movie or show. Results update as you type.')),
-      h('li', null, h('h3', null, 'See every country'), h('p', null, 'Each service lists the countries that carry the title, split into stream, free, ads, rent and buy.')),
-      h('li', null, h('h3', null, 'Pick a region and watch'), h('p', null, 'Choose a country and service. Watch it gives you a shortcut, a command or plain steps to switch your VPN first.')),
+      h('li', null, h('h3', null, 'Search a title'), h('p', null, 'Type a movie or show and pick it from the list.')),
+      h('li', null, h('h3', null, 'See every country'), h('p', null, 'Each service lists the countries that carry the title, grouped by stream, free, with ads, rent and buy.')),
+      h('li', null, h('h3', null, 'Pick a country and watch'), h('p', null, 'Pick the country to watch from, then tap ', h('strong', null, 'Watch it'), ' next to a service. You get the steps to switch your VPN to that country first.')),
     ),
-    h('h3', { class: 'sub-h' }, 'Tips'),
+  );
+}
+
+function tips(): HTMLElement {
+  return h(
+    'section',
+    { class: 'block', id: 'tips', 'aria-labelledby': 'tips-h' },
+    h('h2', { id: 'tips-h', class: 'section-h' }, 'Tips'),
     h(
       'ul',
       { class: 'tips' },
-      h('li', null, 'Catalogs change every month. Check the date your service shows before you plan a movie night.'),
-      h('li', null, 'Listings are usually right, but not always.'),
+      h('li', null, 'Catalogs change monthly and listings can be wrong. Check the service before movie night.'),
       h('li', null, 'After switching your VPN, fully close and reopen the streaming app so it re-detects your region.'),
-      h('li', null, 'Some services block VPN connections or limit them in their terms. Reelmap cannot change that, and does not try to.'),
+      h('li', null, "Some services block VPNs or limit them in their terms. Reelmap can't change that."),
       h('li', null, 'Your saved services and VPN stay in this browser. Nothing is sent to a server.'),
     ),
   );
 }
 
-export function credits(): HTMLElement {
+function credits(): HTMLElement {
   return h(
     'section',
-    { class: 'wrap section credits', id: 'about', 'aria-labelledby': 'about-h' },
+    { class: 'block credits', id: 'about', 'aria-labelledby': 'about-h' },
     h('h2', { id: 'about-h', class: 'section-h' }, 'About'),
     h('p', null, 'Reelmap is a small, independent tool for travellers and VPN users. It has no ads, no accounts and no affiliate links.'),
-    h('p', null, 'It cannot switch your VPN for you. A web page has no access to that. Watch it explains exactly what each option does.'),
+    h('p', null, "It can't switch your VPN for you, because a web page has no access to that. ", h('strong', null, 'Watch it'), ' shows you how to do it yourself.'),
   );
 }
 
@@ -99,56 +57,57 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
     },
     onSubmit: (text) => navigate(`/search?q=${encodeURIComponent(text)}`),
   });
-
-  const hero = h(
-    'section',
-    { class: 'wrap hero-home' },
-    h(
-      'div',
-      { class: 'hero-main' },
-      h('h1', { class: 'display', tabindex: -1 }, 'Where is it streaming?'),
-      h('p', { class: 'lede' }, 'Search a movie or show. See every country and service that carries it, then pick a region and watch.'),
-      box,
-    ),
-    ticket(),
-  );
-  main.append(hero);
-
-  const results = h('section', { class: 'wrap section', 'aria-live': 'polite' });
-  main.append(results);
   const ctrl = new AbortController();
+  const heading = h('h1', { class: 'page-h', tabindex: -1 }, 'Where is it streaming?');
+  const side: HTMLElement[] = [];
+  let status: HTMLElement | null = null;
 
   if (q) {
-    clear(results, h('h2', { class: 'section-h' }, `Results for "${q}"`), skeletonGrid(6));
+    status = h('p', { class: 'page-status', role: 'status' }, 'Searching…');
+    const results = h('section', { class: 'block', 'aria-labelledby': 'results-h' });
+    const title = () => h('h2', { id: 'results-h', class: 'section-h' }, `Results for "${q}"`);
+    clear(results, title(), skeletonGrid(6));
+    side.push(results);
     api
       .search(q, ctrl.signal)
       .then((items) => {
+        status!.textContent = items.length ? `${items.length} ${items.length === 1 ? 'title' : 'titles'} found.` : 'No titles found.';
         clear(
           results,
-          h('h2', { class: 'section-h' }, `Results for "${q}"`),
-          items.length
-            ? titleGrid(items, 'results-grid')
-            : h('p', { class: 'empty' }, 'Nothing matches. Check the spelling, or try the original title or the release year.'),
+          title(),
+          items.length ? titleGrid(items, 'results-grid') : h('p', { class: 'empty' }, 'Nothing matches. Check the spelling, or try the original title or the release year.'),
         );
       })
       .catch((err: Error) => {
-        if (err.name !== 'AbortError') clear(results, h('p', { class: 'empty' }, 'Search is not answering right now. Try again in a moment.'));
+        if (err.name === 'AbortError') return;
+        status!.textContent = "Search isn't working right now.";
+        clear(results, title(), h('p', { class: 'empty' }, "Search isn't working right now. Try again in a moment."));
       });
   } else {
-    const recent = prefs.recent();
-    if (recent.length) results.append(h('h2', { class: 'section-h' }, 'Recently viewed'), titleGrid(recent, 'recent-grid'));
+    const recent = recentSection();
+    if (recent) side.push(recent);
     if (getMode() === 'preview') {
-      const sample = h('div', null, h('h2', { class: 'section-h' }, 'Sample titles'), skeletonGrid(8));
-      results.append(sample);
-      void api.featured?.().then((items) => clear(sample, h('h2', { class: 'section-h' }, 'Sample titles'), h('p', { class: 'section-note' }, 'These films and shows are made up, so you can try every feature before live data is connected.'), titleGrid(items, 'featured-grid')));
+      const sample = h('section', { class: 'block', 'aria-labelledby': 'sample-h' });
+      const title = () => h('h2', { id: 'sample-h', class: 'section-h' }, 'Sample titles');
+      clear(sample, title(), skeletonGrid(8));
+      side.push(sample);
+      void api.featured?.().then((items) => clear(sample, title(), h('p', { class: 'section-note' }, 'These titles are made up, so you can try every feature.'), titleGrid(items, 'featured-grid')));
+    }
+    if (!side.length) {
+      side.push(h('section', { class: 'block', 'aria-labelledby': 'recent-h' }, h('h2', { id: 'recent-h', class: 'section-h' }, 'Recently viewed'), h('p', { class: 'empty' }, 'Titles you open show up here.')));
     }
   }
 
-  main.append(howItWorks(), credits());
+  main.append(
+    panes(
+      [heading, q ? null : h('p', { class: 'lede' }, 'Search a movie or show to see which streaming services carry it in each country. Then pick a country and get the steps to watch from there.'), box, status],
+      side,
+    ),
+    h('div', { class: 'wrap info' }, howItWorks(), h('div', { class: 'info-col' }, tips(), credits())),
+  );
   if (route.name === 'about') {
     document.getElementById('about')?.scrollIntoView();
     document.getElementById('how')?.scrollIntoView();
   }
   return () => ctrl.abort();
 }
-

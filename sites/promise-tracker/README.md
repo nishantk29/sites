@@ -41,7 +41,7 @@ src/ingest.js                authenticated POST /ingest (roster + legislation in
 src/roster-data.js           data interface for the roster and legislation layer
 src/adapters/*.js            source adapters
 src/generated/registry.js    generated: imports every data file
-public/                      ds/ (design system), styles.css, app.js, theme.js, img/, og/, favicon.svg
+public/                      ds/ (design system), styles.css, app.js, img/, og/, favicon.svg
 test/                        vitest suites + fixtures
 e2e/                         Playwright checks against wrangler dev
 ```
@@ -72,7 +72,7 @@ npm test       # build + vitest: data/schema, matcher, adapters, weekly job, rev
 npm run e2e    # Playwright (playwright-core + Chrome at /usr/bin/google-chrome) against a running `wrangler dev --port 8787`
 ```
 
-The e2e suite covers 390x844 and 1280x800, in light and dark themes. It checks that pages return 200 with no console errors and no horizontal overflow at 390. It checks that search, topic, status and section filters change the visible rows, the announced count and the URL. It also checks deep links, visible keyboard focus with 44px targets, the theme toggle and the 404 page. Set `CHROME_PATH` or `BASE_URL` to override the defaults.
+The e2e suite covers 390x844 and 1280x800, in light and dark themes. It checks that pages return 200 with no console errors and no horizontal overflow at 390. It checks that search, topic, status and section filters change the visible rows, the announced count and the URL. It also checks deep links, visible keyboard focus with 44px targets, that the theme follows the system setting with no toggle, and the 404 page. Set `CHROME_PATH` or `BASE_URL` to override the defaults.
 
 ## Data model
 
@@ -160,6 +160,14 @@ The job never edits items, statuses or data files. KV writes stay small: at most
 3. Update `status`, `rationale` and `dates.lastUpdated`, and bump `reviewedThrough`.
 4. Make sure the URL is in the fetch log, then run `npm run build` and `npm test`.
 5. Open a PR. After it is merged, deploy.
+
+## Auto-rating
+
+A daily check (11:30 UTC) reads official data for the items that have a `criteria` block and suggests a status on `/review`. Today that is eight Mamdani executive orders, checked against their own nyc.gov pages. Sources wired: nyc.gov pages, NYC and NY Open Data, Checkbook NYC and Congress.gov bills. Legistar, GDELT, Google Fact Check and GovTrack are switched off.
+
+Only one case publishes without a person: an order found on the official record, at high confidence, for an item that is Not started or Working on it and that no person has rated. Broken, Stuck and every number-based result wait for approval. The check never overwrites a person's approval or edits a data file. Set the KV key `flag:autorate-off` to `1` to stop it; `flag:overlays-off` still stops anything from showing.
+
+Criteria format, the status rules, sources, limits and what is not verified yet: [docs/auto-rating.md](docs/auto-rating.md).
 
 ## Source adapters
 

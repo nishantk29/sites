@@ -40,10 +40,10 @@ export function rolesInGame(players, house = {}) { // eslint-disable-line no-unu
 // The seat count the sheet describes: the dealt game, or the seated players in the lobby.
 export const rolesSeats = (v) => v.game?.n || v.players.filter((p) => !p.watch).length;
 
-// The header chip: "Roles · 8". Built from the seat count only, so every viewer (player, host, spectator, table screen) reads the same.
+// The header chip: "Roles: 8". Built from the seat count only, so every viewer (player, host, spectator, table screen) reads the same.
 export function rolesChip(v) {
   const n = rolesSeats(v);
-  return { text: `${ROLES_CHIP_LABEL} · ${n}`, label: `Roles in this game, ${n} players` };
+  return { text: `${ROLES_CHIP_LABEL}: ${n}`, label: `Roles in this game, ${n} players` };
 }
 
 export function rolesSheetBody(info, esc, glyph) {

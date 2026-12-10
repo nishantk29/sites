@@ -6,7 +6,7 @@ const read = (path) => readFileSync(path, 'utf8');
 
 test('the 404 sends people home', () => {
   const page = read('public/404.html');
-  assert.match(page, /This page slipped into the shadows/);
+  assert.match(page, /Page not found/);
   assert.match(page, /href="https:\/\/gamenight\.hatethespurs\.com\/"/);
   assert.match(page, /href="\/"/);
   assert.match(page, /Go to Game Night home/);

@@ -1,6 +1,6 @@
 // Offline cache so passing the phone works with no signal. VERSION is a content hash of public/ (npm run stamp).
 // Rooms need the network: /api/* and /ws/* never touch the cache. Pages and scripts are network-first, cached copy offline.
-const VERSION = 'f249f55759';
+const VERSION = '28290e9499';
 const CACHE = `odd-one-out-${VERSION}`;
 const FILES = ['/', '/styles.css', '/family.css', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest', '/pwa-install.js',
   '/js/app.js', '/js/dom.js', '/js/engine.js', '/js/net.js', '/js/online.js', '/js/puzzles.js', '/js/room.js', '/js/store.js', '/js/table.js', '/js/ui.js'];

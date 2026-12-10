@@ -10,7 +10,7 @@ export function render(data) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hate the Spurs</title>
-<meta name="description" content="Games and small sites by Hate the Spurs. Free, no sign-up.">
+<meta name="description" content="Party games and small websites made by Hate the Spurs. All free to use, with no sign-up.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,8 +24,8 @@ export function render(data) {
 <header class="nk-nav"><div class="wrap nk-nav__in"><a class="nk-nav__brand" href="/">Hate the Spurs</a></div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
-  <h1 class="title1">Games and small sites I made and use.</h1>
-  <p class="lead">Free, no sign-up.</p>
+  <h1 class="title1">Games and small sites I made</h1>
+  <p class="lead">I use all of them myself. They’re free, and none of them needs an account.</p>
 </div></section>
 <section class="list" aria-label="All sites"><div class="wrap"><ul class="rows">${[...data.games, ...data.sites].map(tile).join('')}</ul></div></section>
 </main>

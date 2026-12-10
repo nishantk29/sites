@@ -8,6 +8,7 @@ const read = (p) => readFileSync(p, 'utf8');
 const css = read('public/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
 const html = ['public/index.html', 'public/404.html'].map(read).join('\n');
 const app = read('public/js/app.js');
+const online = read('public/js/online.js');
 const everyCss = `${css}\n${[...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')}`;
 
 function block(re) {
@@ -47,7 +48,7 @@ test('Geist only: no other face named, controls inherit the font', () => {
 });
 
 test('UI strings use plain ASCII (every glyph exists in Geist) and no emoji', () => {
-  const ui = `${html}\n${app}`;
+  const ui = `${html}\n${app}\n${online}`;
   const odd = [...ui].filter((ch) => ch.charCodeAt(0) > 126 && ch !== '’');
   assert.deepEqual(odd, []);
 });
@@ -59,7 +60,7 @@ test('buttons: three looks, 3px ink outline, 4px corners, no pills, sentence cas
   assert.deepEqual([...classes].sort(), ['f-btn', 'f-btn--danger', 'f-btn--primary', 'f-btn--secondary']);
   assert.doesNotMatch(everyCss, /999px|--f-r-pill|border-radius:\s*50%|border-radius:\s*(?!var\(--f-r-inset\))[^;}]*/, 'only the 4px inset radius');
   assert.doesNotMatch(everyCss, /text-transform:\s*(uppercase|capitalize)/);
-  for (const m of app.matchAll(/'(Start|Saved|Keep|Kept|Pass|Remove|Next question|Pick someone|Change level|Back to cards|Back to start|Saved questions|How to play)'/g)) assert.doesNotMatch(m[1], /^[A-Z ]+$/);
+  for (const m of app.matchAll(/'(Start|Saved|Keep|Kept|Pass|Remove|Next question|Pick someone|Change level|Back to cards|Back to questions|Back to start|Saved questions|How to play)'/g)) assert.doesNotMatch(m[1], /^[A-Z ]+$/);
 });
 
 test('one primary button per screen', () => {

@@ -1,6 +1,9 @@
 // Brass Wallet rooms: the table plus who is allowed to do what over a socket. Pure, no network.
 import { newTable, reduce, viewFor, seatById } from './table.js';
 
+// A seated player can take over as host once the host phone has been gone this long.
+export const TAKEOVER_MS = 15000;
+
 export const newRoom = (code, hostKey) => newTable(code, hostKey);
 
 /** Who a socket is. att: { who: 'host' } | { who: 'seat', seatId, token } | { who: null }. */
@@ -9,7 +12,8 @@ export function actorOf(att) { return att.who === 'host' ? { host: true } : att.
 /** Handshake. Returns { att, reply } or { error, fatal? } or { lobby }. Mutates the room only for a join. */
 export function hello(room, msg, rng, now) {
   if (msg.hostKey) {
-    if (msg.hostKey !== room.hostKey) return { error: 'That host link is not valid for this table.', fatal: true };
+    // A key that no longer matches means the host role moved to another phone (take over or hand over).
+    if (msg.hostKey !== room.hostKey) return { error: 'Another phone is the host of this table now. Ask the host for an open seat.', fatal: true };
     return { att: { who: 'host' } };
   }
   if (msg.seatId) {
@@ -31,10 +35,23 @@ export const isStale = (room, att) => att.who === 'seat' && seatById(room, att.s
 
 export const connectedSeats = (sockets) => new Set(sockets.filter((s) => s.who === 'seat').map((s) => s.seatId));
 
+/** How long the host phone has been gone, in ms, or null while a host socket is open. Old rooms with no record count as long gone. */
+export const hostAway = (room, sockets, now) => (sockets.some((s) => s.who === 'host') ? null : Math.max(0, now - (room.hostLeft || 0)));
+
+/** Can this socket take over as host now? Returns { seatId } or { error }. */
+export function canClaimHost(room, att, sockets, now) {
+  if (att.who !== 'seat' || isStale(room, att)) return { error: 'Join the table first.' };
+  const away = hostAway(room, sockets, now);
+  if (away === null) return { error: 'The host’s phone is still here.' };
+  if (away < TAKEOVER_MS) return { error: 'Give the host’s phone a few seconds to come back.' };
+  return { seatId: att.seatId };
+}
+
 /** What to send each open socket after a change: its own view and nothing else. sockets: [{ ws, who, seatId }]. */
-export function broadcastPlan(room, sockets) {
+export function broadcastPlan(room, sockets, now = Date.now()) {
   const connected = connectedSeats(sockets);
+  const away = hostAway(room, sockets, now);
   return sockets.filter((s) => s.who === 'host' || (s.who === 'seat' && !isStale(room, s)))
-    .map((s) => ({ ws: s.ws, msgs: [{ type: 'view', view: viewFor(room, s.who === 'host' ? { host: true } : { seatId: s.seatId }, connected) }] }));
+    .map((s) => ({ ws: s.ws, msgs: [{ type: 'view', view: { ...viewFor(room, s.who === 'host' ? { host: true } : { seatId: s.seatId }, connected), hostAway: away } }] }));
 }
 export const socketsToDrop = (room, sockets) => sockets.filter((s) => s.who === 'seat' && isStale(room, s)).map((s) => s.ws);

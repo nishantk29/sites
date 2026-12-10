@@ -16,14 +16,34 @@ test('the built page links every site over https on the main domain', () => {
   for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/[a-z0-9-]+\.hatethespurs\.com\/$/);
 });
 
-test('the page lists every site once, in file order, with no screenshots', () => {
-  const links = [...html.matchAll(/class="row" href="([^"]+)"/g)].map((m) => m[1]);
+test('the page lists every site once, in file order, with no screenshots or scripts', () => {
+  const links = [...html.matchAll(/class="card" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, sites.map((s) => `https://${s.host}.hatethespurs.com/`));
   assert.doesNotMatch(html, /<img /);
+  assert.doesNotMatch(html, /<script/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
 });
 
 test('the page is up to date with data/sites.json and credits the alias', () => {
   for (const s of sites) assert.ok(html.includes(s.name.replace(/&/g, '&amp;')), s.name);
   assert.match(html, /Hate the Spurs/);
+});
+
+test('one hero card holds the brand, and each site name is a heading', () => {
+  assert.equal((html.match(/class="hero"/g) || []).length, 1);
+  assert.match(html, /<h1 class="hero__title">Hate the Spurs<\/h1>/);
+  assert.equal((html.match(/<h3 class="card__name">/g) || []).length, sites.length);
+});
+
+test('the not-found page lists every site too, so a lost visitor is one tap from any of them', () => {
+  const missing = fs.readFileSync('public/404.html', 'utf8');
+  assert.match(missing, /<h1 class="hero__title">Page not found<\/h1>/);
+  for (const s of sites) assert.ok(missing.includes(`class="card" href="https://${s.host}.hatethespurs.com/"`), s.host);
+});
+
+test('the copy follows the writing rules: no em dashes, no all-caps words, no exclamation marks', () => {
+  const text = (html + fs.readFileSync('public/404.html', 'utf8')).replace(/<[^>]+>/g, ' ');
+  assert.doesNotMatch(text, /\u2014/);
+  assert.doesNotMatch(text, /!/);
+  assert.doesNotMatch(text.replace(/\b(NYC|LIRR|PATH)\b/g, ''), /\b[A-Z]{3,}\b/);
 });

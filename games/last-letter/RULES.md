@@ -43,3 +43,18 @@ A player with no lives left is out. Out players are skipped in the turn order. W
 ## Screen stays on
 
 While a game is running, the phone keeps its screen awake where the browser allows it.
+
+## Playing on everyone’s phones
+
+Play on everyone’s phones makes a room. Everyone else joins with its six-letter code, the QR code or the link, and types a name. The Host picks the category and the seconds per turn (10, 15, 20 or 30; longer than on one phone, because everyone types). Turns go in the order people joined, and the first letter is random (never Q, X or Z).
+
+- On your turn, your phone shows a box. Type a word that starts with the letter and tap Play word. The room checks that it starts with the letter and has not been said this game; if not, you get the reason and can try again while time lasts.
+- The next letter is the last letter of your word (letters only: accents are dropped, and spaces, digits and punctuation are ignored).
+- Pass and lose a life gives up the turn.
+- When the clock runs out, you lose a life. Any phone can report it; the room counts it once, and only after the time is really up.
+- Anyone else in the game can challenge the last word, until the next word is played or the turn ends. A challenged word comes off the list, the letter goes back to the one before it, and whoever said it loses a life. Then the turn passes on as usual. There is no referee: the table decides by challenging.
+- The last player with lives wins and gets a point in the room. The Host can play again or go back to the room.
+- People who join mid-game watch and play from the next game. If someone leaves, they lose their place; if it was their turn, the next player starts with a fresh clock.
+- Each phone buzzes when its turn starts and beeps when its own time runs out, if vibration and sound are on. Read aloud is only for the single-phone game.
+
+Rooms need an internet connection. The single-phone game works offline.

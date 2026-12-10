@@ -103,7 +103,7 @@ main{flex:1;padding:0 var(--pad-r) var(--s5) var(--pad-l);display:flex;flex-dire
 .btn.danger{background:transparent;border-color:var(--danger);color:var(--danger)}
 .btn[disabled]{background:transparent;border-color:var(--hair2);color:var(--tint);cursor:not-allowed}
 /* a text link (inline action), not a button look */
-.link{background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--acc-text);font-size:var(--sm);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
+.link{background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;gap:var(--s2);color:var(--acc-text);font-size:var(--sm);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
 .why{font-size:var(--xs);font-weight:400;color:var(--tint);text-align:center}
 
 /* rows: no boxes, hairlines */
@@ -127,7 +127,7 @@ main{flex:1;padding:0 var(--pad-r) var(--s5) var(--pad-l);display:flex;flex-dire
 .tok .dev{position:absolute;right:-5px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--tint)}
 .tok .dev .i{width:13px;height:13px}
 .toks{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s3)}
-.pl{display:grid;justify-items:center;gap:8px;width:62px;font-size:var(--sm)}
+.pl{display:grid;justify-items:center;gap:var(--s2);width:62px;font-size:var(--sm)}
 .pl small{font-size:var(--xs);color:var(--tint);margin-top:-4px}
 .pl .x{font-size:var(--xs);color:var(--tint)}
 
@@ -142,7 +142,7 @@ main{flex:1;padding:0 var(--pad-r) var(--s5) var(--pad-l);display:flex;flex-dire
 .well::placeholder{color:var(--tint2)}
 
 /* compact callout */
-.callout{display:flex;align-items:center;gap:var(--s2);padding:8px 12px;border-radius:var(--r-sm);background:var(--well);font-size:var(--xs);font-weight:400;color:var(--tint);align-self:flex-start}
+.callout{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-radius:var(--r-sm);background:var(--well);font-size:var(--xs);font-weight:400;color:var(--tint);align-self:flex-start}
 
 /* sheet: a modal panel from the bottom */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
@@ -168,7 +168,7 @@ main{flex:1;padding:0 var(--pad-r) var(--s5) var(--pad-l);display:flex;flex-dire
 .lg-row .link{min-height:44px}
 
 /* banner and flash */
-.banner{position:fixed;top:0;left:0;right:0;z-index:60;padding:8px calc(var(--s4) + var(--safe-r)) 8px calc(var(--s4) + var(--safe-l));text-align:center;font-size:var(--sm);background:var(--well);color:var(--ink);border-bottom:2px solid var(--hair2)}
+.banner{position:fixed;top:0;left:0;right:0;z-index:60;padding:var(--s2) calc(var(--s4) + var(--safe-r)) var(--s2) calc(var(--s4) + var(--safe-l));text-align:center;font-size:var(--sm);background:var(--well);color:var(--ink);border-bottom:2px solid var(--hair2)}
 .flash{position:fixed;left:var(--s4);right:var(--s4);bottom:96px;z-index:70;padding:12px var(--s4);border-radius:var(--r-sm);background:var(--sheet);color:var(--ink);font-size:var(--sm);border:2px solid var(--hair2)}
 .qrbox{background:#fff;padding:var(--s3);border-radius:var(--r-sm);width:min(240px,70vw);justify-self:center}.qrbox svg{display:block;width:100%;height:auto}
 
@@ -185,7 +185,7 @@ main{flex:1;padding:0 var(--pad-r) var(--s5) var(--pad-l);display:flex;flex-dire
 .bal{font-family:var(--disp);font-weight:700;font-size:4.2rem;line-height:.95;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .sub2{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:var(--sm);color:var(--tint)} .sub2 b{color:var(--ink);font-weight:600}
 .coins{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3) 0;justify-items:center}
-.coins .cn{margin:0;padding:0;border:0;background:none;display:grid;justify-items:center;align-content:start;gap:8px;font-size:var(--xs);font-weight:400;color:var(--tint);text-align:center;min-width:44px;min-height:44px;cursor:pointer}
+.coins .cn{margin:0;padding:0;border:0;background:none;display:grid;justify-items:center;align-content:start;gap:var(--s2);font-size:var(--xs);font-weight:400;color:var(--tint);text-align:center;min-width:44px;min-height:44px;cursor:pointer}
 .coins .cn:disabled{opacity:.45}
 .acts{display:inline-flex;gap:6px;align-items:center;font-size:var(--sm);color:var(--tint);background:none;border:0;min-height:44px;padding:0 4px}
 .acts i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--acc)} .acts i.u{background:var(--acc)}
@@ -251,3 +251,11 @@ p{text-wrap:pretty}
 .btn:not([disabled]){border-width:3px;border-color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
 .btn.pri{border-color:var(--ink)}
 .field{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+
+/* take over as host: a strip at the top of a table screen on a player's own phone, while the host phone is gone */
+.hostbar{display:grid;gap:var(--s2);margin:var(--s3) var(--pad-r) 0 var(--pad-l);padding:var(--s3) var(--s4);border:2px solid var(--hair2);border-radius:var(--r-sm);background:var(--well);color:var(--ink);font-size:var(--sm)}
+/* phone settings in the Menu (shared panel from rooms/lobby.js, styled by rooms.css) */
+.menu-sh .rm{margin-top:var(--s2)}
+/* Animations off (Menu, phone settings): no sheet entrance, fade or press motion */
+[data-fx="off"] .anim .sheet,[data-fx="off"] .anim .scrim{animation:none}
+[data-fx="off"] .more-pill,[data-fx="off"] .f-btn{transition:none}

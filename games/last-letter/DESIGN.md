@@ -31,6 +31,7 @@ Five variables on `:root` in `public/styles.css`, plus the hub's extras. Dark fo
 - Labels are sentence case, no exclamation marks. No emoji and no symbol glyphs as UI; every printed character exists in Geist (tested).
 - Focus ring: 3px ink, offset 3px. Taps are at least 44px.
 - Phone first at 390px: the pad is seven columns, the lives list is two, nothing scrolls sideways.
+- Every screen: each page is a lead pane (the hero, or the turn and the letter) and a side pane (everything you act on). On phones they stack. From 60rem wide, and on a phone held sideways, they sit side by side inside a 76rem frame: the hero fills the left height on the home and game-over screens, and the letter card fills it on the play screen, with the controls on the right and the main button at the bottom. This is the pattern the other games follow.
 
 ## The one standout moment: the letter change
 
@@ -41,6 +42,10 @@ The current letter is huge (Geist 900) on the teal card. When it changes, the ne
 - The timer is a progressbar with the seconds as its value; the visible numbers are hidden from screen readers so they are not read every second.
 - The status line is a polite live region. Focus moves to the turn heading after each turn.
 - Read aloud is a feature: the toggle is hidden where speech synthesis is missing.
+
+## Rooms
+
+The room screens (make, join, lobby, room bar, phone settings) come from `packages/rooms` and use its `rooms.css`. The turn page keeps this game's own look: the same two panes, the big letter and its change, the timer bar and the lives. On your turn the side pane ends with the word box, a secondary Pass and lose a life, and the primary Play word. A danger-look Challenge button shows on the other phones while the last word can be challenged. Room (in the header) swaps the side pane for the room sheet. A refusal shows as an error under the box only on the phone that sent it. Focus goes to the word box when your turn starts and to the turn heading otherwise.
 
 ## Offline
 

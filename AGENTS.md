@@ -6,6 +6,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 
 - Notion is the shared memory for every agent. Start at the Agent guide: https://app.notion.com/p/40fc298520838131b9f7de4381336f41
 - The "Websites" and "Game Night" memories in Notion record each site's domain, Worker and status, and the standing decisions (who may deploy, what is frozen). Read them before touching a live site.
+- `docs/voice.md` is the voice guide: how every page, button, error and How to play should read. Follow it for any text a player or visitor sees.
 - This file is the code and design rulebook. If Notion and this file disagree on code or design, this file wins; on deploys, money and approvals, Notion wins. Fix whichever is stale.
 - Docs, Sheets and Slides go in Google Drive, not in this repo.
 
@@ -14,6 +15,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - `games/<name>/`: party games. Each has its own `wrangler.jsonc` and deploys from its own folder with `npx wrangler deploy`. `games/hub` is the Game Night front page. Folders with only a README are placeholders.
 - `sites/<name>/`: other websites (reelmap, nyc-trains, promise-tracker, sites-hub).
 - `packages/nk-design-system`: the shared design language for the sites.
+- `archive/<name>/`: apps that are no longer live, kept with their history (Black Aces). Not deployed, tested or checked.
 - Root `package.json` is an npm workspace over `games/*`, `sites/*` and `packages/*`.
 
 ## Philosophy
@@ -37,6 +39,9 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Ambient backgrounds may loop slowly (decided by Nishant, 2026-12-05). A background is decorative scenery behind the game, not UI feedback, so it may loop. It uses transform and opacity only, stays at low opacity so text and buttons keep their contrast, and turns off under reduced motion and when `data-fx` is not `on`. Each game's background follows that game's theme. Motion tests that cap a run at 400ms or forbid loops still apply to UI motion; a background must be exempted in them explicitly, with a comment that says why.
 - Don't ship a library's default look. Set the radius, colors and type to match the product.
 - Don't hand-roll tricky behavior (toasts, drawers, command menus, focus traps) if it will break keyboard use. Use a small proven library, name it in the PR, and install it so the code lives in the repo.
+- Design detector (Impeccable, `scripts/check-impeccable.mjs`): every app you change should come out with zero findings, in how it looks and in what it says. `.impeccable/config.json` waives only the family look Nishant chose on purpose (Geist, the warm paper ground of the games, hard offset shadows); anything else it flags gets fixed, not waived.
+- Site checklist (`scripts/check-checklist.mjs`) runs over every app on every PR: How to play, the family header, a laptop layout, a 404 page, no endless motion outside an ambient background, no all caps, rooms only where a Durable Object holds them, and no NaN or em dash in page text. A gap that can't be fixed in the same PR goes in `scripts/checklist-known.json` with a reason; the list may only shrink, and CI fails when a listed gap is fixed but still listed.
+- Every screen size: phones from 360px, a phone on its side, tablets and laptops. On a laptop, use the width (two panes, a wider board, a side panel for scores or rules) rather than a phone-width strip in the middle. The browser smoke test screenshots 360, 390, landscape, 768 and 1280.
 - Read the app's own `DESIGN.md` before changing its UI. It records exceptions on purpose (for example, The Gilded Chamber keeps its own look), and tests may enforce them.
 
 ## Coding rules

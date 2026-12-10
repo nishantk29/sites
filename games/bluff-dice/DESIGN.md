@@ -23,11 +23,32 @@ The page follows the system colour scheme. There is no toggle.
 ## Look
 
 - Geist only. Headings 900, tight tracking. Every control inherits the font.
-- Buttons: the three family looks. Filled gold primary (52px), outlined secondary, red-outlined danger; 3px ink border, 4px corner, weight 700, sentence case. Small controls (Remove, Up, Down, Fewer, More, Menu, the six faces) are secondary buttons at 44px. A chosen face takes the primary fill, as the hub's pressed filters do.
-- One accent surface per screen: the `.hero` card (gold, 3px ink outline, `5px 5px 0` ink shadow, dark text). Home, winner, cup and 404 pages use it for the title; the play screen uses it for the line of play.
+- Buttons: the three family looks. Filled gold primary (52px), outlined secondary, red-outlined danger; 3px ink border, 4px corner, weight 700, sentence case. Small controls (Remove, Up, Down, Fewer, More, Menu, the six faces) are secondary buttons at 44px. A chosen face takes the primary fill, as the hub's pressed filters do. Each face button shows a small die (22px, hidden from screen readers) beside the word.
+- The raise button names the bid it places ("Bid 4 fives"). When the pick is not a legal raise it stays in place, marked `aria-disabled`, and a polite live line under it says "Go higher than the current bid."
+- "I'm playing too" is a toggle button with `aria-pressed` and a fixed label; an ink-filled box beside the label shows it is on.
+- One accent surface per screen: the `.hero` card (gold, 3px ink outline, `5px 5px 0` ink shadow, dark text). Home, winner, cup and 404 pages use it for the title; the play screen uses it for the line of play (an `h1`) and the current bid.
+- No kicker labels above headings, and no footer. Home and game over each have one "All games" link to the Game Night hub.
 - Other surfaces (`.sheet`, `.qr`, dice) use the same outline and a hard shadow. No blur, no gradients anywhere.
 - Focus ring: 3px ink, offset 3px. Taps 44px minimum.
+- Focus after each render: back on the control with the same `data-act` (and `data-face`, `data-index`, `data-delta` or `data-id`) while the same screen, step and beat are showing; otherwise on the screen's `h1` (`tabindex="-1"`, no ring). Add and Enter in the name field return focus to the name field. A moved seat keeps focus as it moves.
 - Motion: only the kit's press feedback; all of it is off under `prefers-reduced-motion`. Nothing loops.
+
+## Every screen
+
+Each page is a lead pane and a side pane inside `.wrap`, the same structure as Last Letter and Table Questions.
+
+- Phones (from 360px): the panes stack, lead first, in a 40rem column. The actions sit in a `.dock` that sticks to the bottom of the screen.
+- From 60rem wide, and on a phone held sideways (landscape, at least 40rem wide, at most 36rem tall): the panes sit side by side in a 76rem frame, 5fr lead to 6fr side; the play screen is 6fr to 5fr and stretches to the full height. The lead pane is sticky (static on the play screen). The dock is static and a spacer pushes the actions to the bottom of the side pane.
+- From 60rem, the home, game over and cup heroes fill the screen height with the title at the bottom, and the wordmark is `clamp(4rem,1rem + 4.5vw,6rem)`, never above 6rem.
+- Setup and play have a `.f-header` bar above `<main>` with a 3px ink rule under it, padded to line up with the 76rem frame.
+
+| Screen | Lead | Side |
+| --- | --- | --- |
+| Home | Hero: wordmark and lede | Rules, New game, All games |
+| Setup steps | Progress line, heading, lede | The step's fields or list, the live problem line, Back and Next |
+| Play | Hero with the say line (`h1`) and the current bid; then the dice on show (own cup or every cup) and the QR code | Menu sheet when open (at the top), dice left, note, bid controls, spacer, actions |
+| Game over | Winner hero | Final cups, Play again, Change players, All games |
+| Cup page (`?cup=`) | Name hero | The player's dice at 72px, Hide my dice |
 
 ## Exceptions
 
@@ -42,3 +63,10 @@ The page follows the system colour scheme. There is no toggle.
 ## Tests
 
 `test/design.test.js` computes contrast from the hex values in `styles.css` (4.5:1 text and primary button, 3:1 outlines, light and dark), checks Geist glyph coverage, no other fonts, 4px radii, hard shadows, no gradients, button looks, focus, reduced motion, and the offline files.
+
+## Rooms
+
+- Play on everyone's phones is a secondary button on the home screen, under New game. It keeps the one primary button on that screen.
+- Room screens use the shared look in `public/rooms/rooms.css` (from `packages/rooms`) inside this game's two panes: the code card with the QR on the lead pane, players and actions on the side pane. The make-or-join forms stack in one column in the side pane.
+- The table on a phone in a room is the pass-the-phone play screen with this phone's own dice shown under "Your dice". Raise and Call liar appear only on the phone whose turn it is. After a call every phone shows every cup, and any seated player can press Next round.
+- The phone settings in a room are animations, vibration and keep the screen on. There is no timer, so there is no sound setting.

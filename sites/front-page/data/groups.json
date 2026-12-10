@@ -4,27 +4,27 @@
       "name": "Game Night",
       "href": "https://gamenight.hatethespurs.com/",
       "host": "gamenight.hatethespurs.com",
-      "desc": "Party games for one room, played on everyone’s phone."
+      "desc": "Party games to play together in the same room. Most need only one phone."
     }
   ],
   "sites": [
     {
       "name": "Policy Receipts",
-      "href": "https://promises.hatethespurs.com/",
-      "host": "promises.hatethespurs.com",
-      "desc": "A record of what politicians promised and did, with a source for each item."
+      "href": "https://receipts.hatethespurs.com/",
+      "host": "receipts.hatethespurs.com",
+      "desc": "What a politician promised and what they actually did, with a source for every item."
     },
     {
       "name": "NYC Trains",
-      "href": "https://trains.hatethespurs.com/",
-      "host": "trains.hatethespurs.com",
-      "desc": "Live arrivals for NYC subway, LIRR and PATH stations you save."
+      "href": "https://nyctrains.hatethespurs.com/",
+      "host": "nyctrains.hatethespurs.com",
+      "desc": "Live arrival times for the subway, LIRR and PATH stations you save."
     },
     {
       "name": "Reelmap",
-      "href": "https://watch.hatethespurs.com/",
-      "host": "watch.hatethespurs.com",
-      "desc": "Search a movie or show to see which countries and streaming services carry it."
+      "href": "https://reelmap.hatethespurs.com/",
+      "host": "reelmap.hatethespurs.com",
+      "desc": "Search for a movie or show to see which streaming services carry it in each country."
     }
   ]
 }

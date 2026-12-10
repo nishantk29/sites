@@ -16,10 +16,15 @@ function connect(code, hello) {
     else if (m.type === 'joined') c.joined = m;
     else if (m.type === 'fatal') c.fatal = m.error;
   };
-  ws.onclose = () => { c.closed = true; };
   c.send = (o) => ws.send(JSON.stringify(o));
   c.last = () => c.views.at(-1);
-  c.ready = new Promise((res) => { ws.onopen = () => { if (hello) c.send(hello); res(); }; });
+  // A socket the server refuses or closes before it opens still settles ready, so a refusal fails the check
+  // that follows instead of hanging the run until the job times out.
+  c.ready = new Promise((res, rej) => {
+    const stop = setTimeout(() => rej(new Error(`socket for ${code} did not open in 10s`)), 10000);
+    ws.onopen = () => { clearTimeout(stop); if (hello) c.send(hello); res(); };
+    ws.onclose = (e) => { clearTimeout(stop); c.closed = true; c.closeCode = e.code; res(); };
+  });
   return c;
 }
 const until = async (fn, what, ms = 4000) => { const t = Date.now(); while (Date.now() - t < ms) { const v = fn(); if (v) return v; await sleep(25); } throw new Error('timeout: ' + what); };
@@ -38,7 +43,7 @@ const ok = (name) => { passed++; console.log('  ✓', name); };
   ok('host connects with key');
 
   const bad = connect(code, { type: 'hello', hostKey: 'nope' }); await bad.ready;
-  await until(() => bad.fatal, 'bad key rejected'); ok('wrong host key rejected');
+  await until(() => bad.fatal || bad.closeCode === 1008, 'bad key rejected'); ok('wrong host key rejected');
 
   const names = ['Ann', 'Ben', 'Cy', 'Dee', 'Eli', 'Fay'];
   const players = [];
