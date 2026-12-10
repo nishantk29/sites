@@ -23,6 +23,24 @@ function fakeOrigin(body, init = {}) {
   };
 }
 
+test('view serves the same PDF inline, with the same file name', async () => {
+  fakeOrigin('%PDF-1.7\nrest of the file');
+  const res = await get(`/v/${entry.brandSlug}/${entry.modelSlug}/${doc.slug}`);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'application/pdf');
+  assert.match(res.headers.get('content-disposition'), /^inline; filename="/);
+  assert.match(res.headers.get('content-disposition'), /\.pdf"/);
+  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.deepEqual(calls, [doc.url]);
+});
+
+test('view falls back to the maker when the file is not a PDF', async () => {
+  fakeOrigin('<html>nope</html>');
+  const res = await get(`/v/${entry.brandSlug}/${entry.modelSlug}/${doc.slug}`);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('location'), doc.url);
+});
+
 test('download streams the PDF under the right name', async () => {
   fakeOrigin('%PDF-1.7\nrest of the file');
   const res = await get(`/dl/${entry.brandSlug}/${entry.modelSlug}/${doc.slug}`);
@@ -105,11 +123,12 @@ test('search, model, brand and brands pages render, with the download link on ea
   assert.match(await home.text(), /<form class="find find--big" action="\/search" method="get"/);
 
   const found = await (await get(`/search?q=${encodeURIComponent(entry.model)}`)).text();
-  assert.match(found, new RegExp(`/dl/${entry.brandSlug}/${entry.modelSlug}/`));
+  assert.match(found, new RegExp(`/v/${entry.brandSlug}/${entry.modelSlug}/`));
 
   const modelPage = await (await get(`/m/${entry.brandSlug}/${entry.modelSlug}`)).text();
-  assert.match(modelPage, /Download PDF/);
-  assert.match(modelPage, /Saves as/);
+  assert.match(modelPage, /View PDF/);
+  assert.match(modelPage, new RegExp(`/dl/${entry.brandSlug}/${entry.modelSlug}/`));
+  assert.match(modelPage, /Download saves as/);
 
   assert.equal((await get(`/b/${entry.brandSlug}`)).status, 200);
   assert.equal((await get('/brands')).status, 200);

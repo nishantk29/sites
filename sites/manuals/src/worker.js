@@ -38,7 +38,7 @@ function segments(pathname) {
   }
 }
 
-async function download(request, entry, doc) {
+async function serve(request, entry, doc, inline) {
   const result = await fetchPdf(doc.url);
   if (!result.ok) {
     // The maker's server said no (or sent something that isn't a PDF). Send the visitor to the maker's file instead of showing an error.
@@ -47,9 +47,8 @@ async function download(request, entry, doc) {
   const filename = pages.fileNameFor(entry, doc);
   const headers = {
     'content-type': 'application/pdf',
-    'content-disposition': contentDisposition(filename),
+    'content-disposition': contentDisposition(filename, inline),
     'cache-control': 'public, max-age=3600',
-    'content-security-policy': 'sandbox',
     'x-content-type-options': 'nosniff',
   };
   if (result.length) headers['content-length'] = String(result.length);
@@ -83,10 +82,11 @@ export default {
       const entry = byKey.get(`${b}/${c}`);
       return entry ? html(pages.model(entry)) : html(pages.notFound(), 404);
     }
-    if (a === 'dl' && parts.length === 4) {
+    if ((a === 'dl' || a === 'v') && parts.length === 4) {
+      // /v/ opens the PDF in the browser's own viewer; /dl/ saves it. Same file, same name, same catalog-only rule.
       const entry = byKey.get(`${b}/${c}`);
       const doc = entry?.docs.find((x) => x.slug === d);
-      return doc ? secure(await download(request, entry, doc)) : html(pages.notFound(), 404);
+      return doc ? secure(await serve(request, entry, doc, a === 'v')) : html(pages.notFound(), 404);
     }
 
     const asset = await env.ASSETS.fetch(request);

@@ -57,6 +57,10 @@ export function dlPath(entry, doc) {
   return `/dl/${entry.brandSlug}/${entry.modelSlug}/${doc.slug}`;
 }
 
+export function viewPath(entry, doc) {
+  return `/v/${entry.brandSlug}/${entry.modelSlug}/${doc.slug}`;
+}
+
 export function fileNameFor(entry, doc) {
   return manualFilename({ brand: entry.brand, model: entry.model, type: doc.type, lang: doc.lang });
 }
@@ -67,7 +71,7 @@ function hit(entry) {
   const meta = [entry.category, `${n} ${n === 1 ? 'document' : 'documents'}`].filter(Boolean).join(' · ');
   return `<li class="hit">
   <div class="hit__text"><a class="hit__name" href="/m/${entry.brandSlug}/${entry.modelSlug}">${esc(entry.brand)} ${esc(entry.model)}</a><span class="hit__meta">${esc(meta)}</span></div>
-  <a class="nk-btn nk-btn--secondary" href="${dlPath(entry, doc)}">Download ${esc((TYPE_LABEL[doc.type] ?? 'manual').toLowerCase())}</a>
+  <a class="nk-btn nk-btn--secondary" href="${viewPath(entry, doc)}">View ${esc((TYPE_LABEL[doc.type] ?? 'manual').toLowerCase())}</a>
 </li>`;
 }
 
@@ -117,11 +121,12 @@ function docItem(entry, doc, primary) {
   <div class="doc__text">
     <h2 class="doc__name">${esc(doc.title)}</h2>
     <p class="doc__meta">${esc(meta)}</p>
-    <p class="doc__file">Saves as <span class="doc__fn">${esc(fileNameFor(entry, doc))}</span></p>
+    <p class="doc__file">Download saves as <span class="doc__fn">${esc(fileNameFor(entry, doc))}</span></p>
   </div>
   <div class="doc__actions">
-    <a class="nk-btn ${primary ? 'nk-btn--primary' : 'nk-btn--secondary'}" href="${dlPath(entry, doc)}">Download PDF</a>
-    <a class="nk-btn nk-btn--secondary" href="${esc(doc.url)}" rel="noopener noreferrer">Open on the maker's site</a>
+    <a class="nk-btn ${primary ? 'nk-btn--primary' : 'nk-btn--secondary'}" href="${viewPath(entry, doc)}">View PDF</a>
+    <a class="nk-btn nk-btn--secondary" href="${dlPath(entry, doc)}">Download</a>
+    <a class="doc__maker" href="${esc(doc.url)}" rel="noopener noreferrer">On the maker's site</a>
   </div>
 </li>`;
 }

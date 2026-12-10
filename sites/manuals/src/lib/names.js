@@ -71,8 +71,8 @@ function encode5987(name) {
   return encodeURIComponent(name).replace(/['()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 }
 
-export function contentDisposition(name) {
-  return `attachment; filename="${asciiFallback(name)}"; filename*=UTF-8''${encode5987(name)}`;
+export function contentDisposition(name, inline = false) {
+  return `${inline ? 'inline' : 'attachment'}; filename="${asciiFallback(name)}"; filename*=UTF-8''${encode5987(name)}`;
 }
 
 export function formatBytes(n) {
