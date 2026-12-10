@@ -28,7 +28,7 @@ function secure(res) {
 }
 
 function html(markup, status = 200) {
-  return secure(new Response(markup, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } }));
+  return secure(new Response(markup, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } }));
 }
 
 function segments(pathname) {

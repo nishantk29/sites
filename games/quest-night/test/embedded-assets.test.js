@@ -22,11 +22,11 @@ test('every asset response, the 404 page and a 304 carry the security headers', 
   hasSecurity(await get('/js/app.js', { 'if-none-match': FILES['/js/app.js'].e }), '304');
 });
 
-test('cache lifetimes: HTML and sw.js revalidate, fonts and icons a year (not immutable), the rest an hour', async () => {
+test('cache lifetimes: HTML and sw.js revalidate, fonts and icons a year (not immutable), the rest no-cache', async () => {
   assert.equal((await get('/')).headers.get('cache-control'), 'no-cache');
   assert.equal((await get('/sw.js')).headers.get('cache-control'), 'no-cache');
   for (const p of ['/fonts/rubik-var.woff2', '/icons/icon-512.png']) assert.equal((await get(p)).headers.get('cache-control'), 'public, max-age=31536000', p);
-  assert.equal((await get('/js/app.js')).headers.get('cache-control'), 'public, max-age=3600');
+  assert.equal((await get('/js/app.js')).headers.get('cache-control'), 'no-cache');
 });
 
 test('ETag is a content hash; If-None-Match that matches is a 304 with no body, anything else the full file', async () => {
