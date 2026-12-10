@@ -75,6 +75,23 @@ const VARS = {
   },
 };
 
+// The page shell (bug: short pages left the footer floating with a blank strip below it). A page whose <body> holds the
+// shared footer is a column at least one dynamic viewport tall (100vh first for browsers without dvh; 100dvh follows
+// iOS Safari's toolbars), and the footer's auto top margin takes up the slack, so a short page ends at the footer and a
+// long page grows with no extra scroll. The footer is a direct child of <body> on every page, whatever the app root
+// (main, #app, .wrap) is, so no content element needs a rule. Only the `:has()` guard changes layout: a body with no
+// footer (the games' unmigrated shells) is untouched. $body is the page's body selector, $foot the footer's class.
+const SHELL = {
+  'f-': { body: '.f-std:has(> .f-footer)', foot: '.f-footer', gap: '' },
+  'nk-': { body: 'body:has(> .nk-foot)', foot: '.nk-foot', gap: '$body > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}\n' },
+};
+const SHELL_CSS = `/* page shell: the footer sits at the bottom of a short page, with no blank strip under it and no extra scroll */
+$body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+$body > *{flex-shrink:0}
+$body > main{flex:1 0 auto}
+$body > $foot{margin-top:auto}
+$gap`;
+
 const TEMPLATE = `
 /* the family home link in the top bar: an outlined house and a short visible label ("All sites" or "Game Night").
    Under 360px the label is hidden visually but stays the link's name. */
@@ -126,7 +143,8 @@ const TEMPLATE = `
 export function componentCss(p) {
   const vars = VARS[p];
   if (!vars) throw new Error(`unknown prefix ${p}`);
-  return TEMPLATE.replace(/\.\$p/g, '.' + p).replace(/\$([a-z][a-z0-9-]*)/g, (_, name) => vars[name] ?? `var(--${p}${name})`).trim();
+  const shell = SHELL_CSS.replace(/\$gap/, SHELL[p].gap).replace(/\$body/g, SHELL[p].body).replace(/\$foot/g, SHELL[p].foot);
+  return (shell + '\n' + TEMPLATE).replace(/\.\$p/g, '.' + p).replace(/\$([a-z][a-z0-9-]*)/g, (_, name) => vars[name] ?? `var(--${p}${name})`).trim();
 }
 
 export function componentBlock(p) {

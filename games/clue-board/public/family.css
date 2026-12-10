@@ -48,7 +48,7 @@
   --f-r-sm:var(--f-r-field); --f-r-md:var(--f-r-field); --f-r-lg:var(--f-r-card);
 
   /* sizes */
-  --f-btn-h:52px; --f-btn-h-sm:44px; --f-tap:44px; --f-header-h:56px;
+  --f-btn-h:52px; --f-btn-h-sm:44px; --f-tap:44px; --f-header-h:56px; --f-foot-h:48px;
 
   /* motion (2026-10-29): presses are snappy and nothing runs over 400ms.
      Durations are written as seen (no scale knob); reduced motion turns movement off.
@@ -161,7 +161,7 @@
    On a phone they stack in reading order in one 40rem column. From 60rem wide, and on a phone held sideways,
    they sit side by side inside the 76rem frame and fill the height. .f-wrap--play swaps the widths for a play
    screen under a header, so the board gets the wider pane. */
-.f-wrap{width:min(100%,var(--f-col));margin:0 auto;padding:var(--f-s4) var(--f-s4) var(--f-s5);min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
+.f-wrap{width:min(100%,var(--f-col));margin:0 auto;padding:var(--f-s4) var(--f-s4) var(--f-s5);display:flex;flex-direction:column;gap:var(--f-s4)}
 .f-wrap--play{min-height:0}
 .f-pane{display:flex;flex-direction:column;gap:var(--f-s4);min-width:0}
 .f-pane--side{flex:1 1 auto}
@@ -184,8 +184,8 @@
 @media (min-width:60rem){
   .f-wrap{padding:var(--f-s6)}
   /* the hero fills the lead pane's height and sets its text at the bottom */
-  .f-pane--lead .f-hero{min-height:calc(100svh - var(--f-s6) * 2 - var(--f-shadow-x));align-content:end;padding:var(--f-box-pad-wide)}
-  .f-wrap--play{min-height:calc(100svh - var(--f-header-h))}
+  .f-pane--lead .f-hero{min-height:calc(100vh - var(--f-s6) * 2 - var(--f-shadow-x) - var(--f-header-h) - var(--f-border) - var(--f-foot-h));min-height:calc(100dvh - var(--f-s6) * 2 - var(--f-shadow-x) - var(--f-header-h) - var(--f-border) - var(--f-foot-h));align-content:end;padding:var(--f-box-pad-wide)}
+  .f-wrap--play{min-height:calc(100vh - var(--f-header-h) - var(--f-border) - var(--f-foot-h));min-height:calc(100dvh - var(--f-header-h) - var(--f-border) - var(--f-foot-h))}
 }
 @media (orientation:landscape) and (max-height:36rem){
   .f-wrap{padding:var(--f-s3) var(--f-s4)}
@@ -227,7 +227,7 @@
 .f-header--std .f-header-home{margin-right:auto;font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .f-header--std .f-header-title{flex:0 1 auto;min-width:0;font-size:var(--f-fs-md);font-weight:var(--f-w-bold);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .f-header--std .f-header-help{margin-left:auto;font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.f-page{box-sizing:border-box;width:100%;max-width:var(--f-frame);margin:0 auto;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s7) max(var(--f-s4),env(safe-area-inset-left));display:grid;gap:var(--f-s5);align-content:start;min-height:calc(100svh - var(--f-header-h))}
+.f-page{box-sizing:border-box;width:100%;max-width:var(--f-frame);margin:0 auto;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s7) max(var(--f-s4),env(safe-area-inset-left));display:grid;gap:var(--f-s5);align-content:start}
 .f-page--narrow{max-width:var(--f-col)}
 .f-grid{display:grid;gap:var(--f-s4);grid-template-columns:minmax(0,1fr)}
 @media (min-width:48rem){.f-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -323,7 +323,7 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 .f-notice--error .f-btn{color:var(--f-ink)}
 
 /* 404 and error page template: a centred card with the shell around it. */
-.f-error-page{min-height:calc(100svh - var(--f-header-h));display:grid;place-items:center;padding:var(--f-s5) var(--f-s4)}
+.f-error-page{display:grid;place-items:center;padding:var(--f-s5) var(--f-s4)}
 .f-error-page .f-box{width:min(100%,32rem);text-align:left}
 
 /* rules and FAQ page template: one narrow column, short grouped lists, one <details> per question. */
@@ -354,9 +354,7 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 .f-header--game .f-header-help:hover{background:var(--f-wash)}
 .f-header-icon{width:24px;height:24px}
 
-/* a page with the kit footer fills the screen, so a short page keeps the footer at the bottom */
-.f-std:has(> .f-footer--game){display:flex;flex-direction:column;min-height:100svh}
-.f-std:has(> .f-footer--game) > .f-footer--game{margin-top:auto}
+/* a page with the kit footer fills the screen: see the page shell in the foundation block at the end of this file */
 /* footer: credits on the left, "Made by hatethespurs" on the right in Instrument Serif. Both are 44px tall links. */
 .f-footer--game{display:block;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)} /* one row: the two 44px links are the height */
 .f-std .f-footer--game{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
@@ -429,6 +427,13 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 @media (min-width:30rem){.f-confirm__actions{grid-template-columns:1fr 1fr}}
 
 /* foundation-components:begin (generated by packages/foundation/components.mjs: run npm run sync-foundation, do not edit) */
+/* page shell: the footer sits at the bottom of a short page, with no blank strip under it and no extra scroll */
+.f-std:has(> .f-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.f-std:has(> .f-footer) > *{flex-shrink:0}
+.f-std:has(> .f-footer) > main{flex:1 0 auto}
+.f-std:has(> .f-footer) > .f-footer{margin-top:auto}
+
+
 /* the family home link in the top bar: an outlined house and a short visible label ("All sites" or "Game Night").
    Under 360px the label is hidden visually but stays the link's name. */
 .f-family-link{flex:none;display:inline-flex;align-items:center;gap:var(--f-s2);min-height:var(--f-tap);padding:0 var(--f-s2);border-radius:var(--f-r-inset);
