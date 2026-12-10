@@ -1,21 +1,24 @@
-@font-face{font-family:"Geist";font-weight:100 900;font-style:normal;font-display:swap;src:url(/fonts/geist-var.woff2) format("woff2")}
+/* The on-screen bar uses the same five kit variables as styles.css (this page does not load the app styles). */
+:root{--f-accent:#E0AE52;--f-on-accent:#1B1410;--f-bg:#17317E;--f-ink:#FFFFFF}
 @page{margin:6mm 10mm}
 *{box-sizing:border-box}
-body{margin:0;font:400 11pt/1.4 "Geist",system-ui,sans-serif;color:#17202F;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 16px;background:#0C1626;color:#F3EAD3;font-size:14px}
-.bar a{color:#E4B94E}
+body{margin:0;font:400 11pt/1.4 var(--f-ui-font);color:#17202F;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{background:var(--f-bg);color:var(--f-ink)}
+.bar-in{max-width:var(--f-frame);margin:0 auto;padding:var(--f-s4) var(--f-frame-pad);display:grid;gap:var(--f-s3)}
+.bar-links{display:flex;flex-wrap:wrap;gap:0 var(--f-s4);margin:0;font-size:var(--f-fs-sm)}
+.bar-links a{display:inline-flex;align-items:center;min-height:var(--f-tap);color:inherit;text-underline-offset:3px}
 @media print{.noprint{display:none}}
 .sheet{max-width:190mm;margin:0 auto;padding:4mm 0}
 .sheet.cardpage{padding:0}
-h1{font:800 26pt/1.1 "Geist",system-ui,sans-serif;margin:0 0 2mm;color:#0C1626}
-h2{font:800 14pt/1.2 "Geist",system-ui,sans-serif;margin:6mm 0 2mm;color:#0C1626;border-bottom:1.5pt solid #B78F2E;padding-bottom:1mm}
-h3{font:800 11pt "Geist",system-ui,sans-serif;margin:3mm 0 1mm}
+h1{font:800 26pt/1.1 var(--f-ui-font);margin:0 0 2mm;color:#0C1626}
+h2{font:800 14pt/1.2 var(--f-ui-font);margin:6mm 0 2mm;color:#0C1626;border-bottom:1.5pt solid #B78F2E;padding-bottom:1mm}
+h3{font:800 11pt var(--f-ui-font);margin:3mm 0 1mm}
 p,li{margin:0 0 1.5mm}
 table{width:100%;border-collapse:collapse;font-size:10pt;margin:1mm 0 2mm}
 th,td{border:0.6pt solid #9aa7bd;padding:1.4mm 2mm;text-align:left;vertical-align:top}
 th{background:#E9EEF6}
 .red{color:#B3262E;font-weight:700}.blk{color:#111;font-weight:700}
-.script li{font:italic 11pt/1.45 "Geist",system-ui,sans-serif}
+.script li{font:italic 11pt/1.45 var(--f-ui-font)}
 .break{break-before:page}
 .cards{display:grid;grid-template-columns:repeat(3,63mm);grid-auto-rows:88mm;gap:0;justify-content:center}
 .c{position:relative;width:63mm;height:88mm;padding:4mm;border:0.3pt dashed #999;break-inside:avoid}
@@ -24,9 +27,9 @@ th{background:#E9EEF6}
 .ci .ico{width:30mm;height:30mm;fill:currentColor;color:#F3EAD3}
 .ci .crest{position:absolute;left:8mm;right:8mm;top:12mm;width:auto;height:46mm;color:var(--c1)!important;opacity:1}
 .ci > :not(.crest){position:relative}
-.ci b{font:800 12pt/1.1 "Geist",system-ui,sans-serif;letter-spacing:.03em}
-.ci small{font:italic 8pt/1.25 "Geist",system-ui,sans-serif;opacity:.9;max-width:44mm}
-.ci .side{font:600 7pt "Geist",system-ui,sans-serif;letter-spacing:.2em;color:#E4B94E}
+.ci b{font:800 12pt/1.1 var(--f-ui-font);letter-spacing:.03em}
+.ci small{font:italic 8pt/1.25 var(--f-ui-font);opacity:.9;max-width:44mm}
+.ci .side{font:600 7pt var(--f-ui-font);letter-spacing:.2em;color:#E4B94E}
 .back .ci{background:#0E1A2E;justify-content:center}
 .back .ci .ico{color:#E4B94E}
 .note{font-size:9pt;color:#4a5568}
@@ -39,7 +42,7 @@ th{background:#E9EEF6}
   table,tbody,tr,td{display:block;width:100%}
   tr{border:0.6pt solid #9aa7bd;margin:0 0 3mm;padding:1mm 0}
   td{border:0;padding:1mm 2.5mm;overflow-wrap:anywhere}
-  td[data-label]::before{content:attr(data-label);display:block;font:600 8.5pt "Geist",system-ui,sans-serif;letter-spacing:.08em;color:#8a6d22}
+  td[data-label]::before{content:attr(data-label);display:block;font:600 8.5pt var(--f-ui-font);letter-spacing:.08em;color:#8a6d22}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;justify-content:stretch;gap:12px}
   .c{width:auto;height:auto;padding:0;border:0;container-type:inline-size;aspect-ratio:63/88}
   .ci{border-width:4.5cqi;border-radius:5cqi;padding:9cqi 6cqi 7cqi;outline-width:.5px;outline-offset:-4cqi}

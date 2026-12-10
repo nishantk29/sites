@@ -87,7 +87,7 @@ const setName = async (page, sel, v) => { await page.waitForSelector(sel, { time
 // ---- in-page recorder: per-frame rect of each animated element and its container, plus every animationstart
 const WATCH = {
   home: ['.path', '.home-paths'], sheet: ['dialog.confirm-sheet', 'main'], reveal: ['.rcard-face', '.hand'],
-  step: ['.stage', '.appbar'], flip: ['.qcards .flip', '.qcards'], tiles: ['.vtile', '.vtiles'], victory: ['.vc-wrap', '.fx-victory'], seal: ['.seal.is-pop', '.seals'],
+  step: ['.stage', '.f-header'], flip: ['.qcards .flip', '.qcards'], tiles: ['.vtile', '.vtiles'], victory: ['.vc-wrap', '.fx-victory'], seal: ['.seal.is-pop', '.seals'],
 };
 const recorder = (watch) => {
   window.__as = []; window.__rec = {}; for (const k in watch) window.__rec[k] = [];
@@ -158,7 +158,7 @@ async function noReplay(page, label, names) { // same view re-broadcast twice: r
   await report(p, 'home+scroll', 'home', { after: 0, expectStarts: (s) => s.length === 0 });
   const sw = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]); if (sw[0] > sw[1]) fails.push(`home scrollWidth ${sw}`);
   if (await has(p, '.how .dots, .dots')) fails.push('home: carousel dots still present');
-  if ((await p.$$('.how li')).length !== 4 || !(await has(p, '.hub-link'))) fails.push('home: expected 4 static steps and the All Games link');
+  if ((await p.$$('.how li')).length !== 4 || !(await has(p, '.f-header-home'))) fails.push('home: expected 4 static steps and the All Games link');
   await closePage(p);
 }
 
