@@ -70,3 +70,22 @@ export function renderFaq() {
   const qa = `<section class="faq-group"><h3>Questions</h3>${FAQ_QA.map(([q, a]) => `<details class="faq-q"><summary>${esc(q)}</summary><p>${fmt(a)}</p></details>`).join('')}</section>`;
   return how + groups + qa;
 }
+
+// The same text as the How to play sheet, for /help (the standard help page). scripts/build-help.mjs writes it into
+// public/help.html, and test/help.test.js fails when that file is stale.
+export function renderHelpPage() {
+  const groups = FAQ_GROUPS.map((g) => `  <h2 class="f-h2">${esc(g.title)}</h2>\n  <ul class="f-rules">\n${g.items.map((i) => `    <li>${fmt(i)}</li>`).join('\n')}\n  </ul>`).join('\n');
+  const qa = FAQ_QA.map(([q, a]) => `    <details><summary>${esc(q)}</summary><p>${fmt(a)}</p></details>`).join('\n');
+  return `  <h1 class="f-h1">How to play</h1>
+  <p class="f-lede">${fmt(HOW_TO_PLAY.goal)}</p>
+  <ol class="f-rules">
+${HOW_TO_PLAY.steps.map((s) => `    <li>${fmt(s)}</li>`).join('\n')}
+  </ol>
+  <p class="f-text">${fmt(HOW_TO_PLAY.example)}</p>
+${groups}
+  <h2 class="f-h2">Questions</h2>
+  <div class="f-faq">
+${qa}
+  </div>
+  <div class="f-btn-row"><a class="f-btn f-btn--primary" href="/">Back to the game</a></div>`;
+}

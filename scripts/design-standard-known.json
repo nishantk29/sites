@@ -36,36 +36,6 @@
     "count": 5
   },
   {
-    "app": "games/code-breaker",
-    "rule": "header-links",
-    "note": "404.html",
-    "count": 2
-  },
-  {
-    "app": "games/code-breaker",
-    "rule": "header-links",
-    "note": "index.html",
-    "count": 2
-  },
-  {
-    "app": "games/code-breaker",
-    "rule": "own-button",
-    "note": "index.html",
-    "count": 1
-  },
-  {
-    "app": "games/code-breaker",
-    "rule": "own-header-link",
-    "note": "404.html",
-    "count": 2
-  },
-  {
-    "app": "games/code-breaker",
-    "rule": "own-header-link",
-    "note": "index.html",
-    "count": 3
-  },
-  {
     "app": "games/council-night",
     "rule": "forbidden-root-var",
     "note": "styles.css",

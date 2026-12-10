@@ -334,7 +334,6 @@ document.addEventListener('click', (e) => {
 // ---- rules sheet ----
 document.getElementById('rules-body').innerHTML = renderFaq();
 function openRules() { if (!sheet.open) sheet.showModal(); }
-document.getElementById('rules-btn').addEventListener('click', openRules);
 document.getElementById('rules-close').addEventListener('click', () => sheet.close());
 sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
 

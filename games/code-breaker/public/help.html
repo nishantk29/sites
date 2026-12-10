@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to play | Code Breaker</title>
+<meta name="description" content="How to play Code Breaker, a puzzle for one player.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/family.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body class="f-std">
+<a class="f-skip" href="#main">Skip to content</a>
+<header class="f-header f-header--std">
+  <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+  <span class="f-header-title">Code Breaker</span>
+  <a class="f-header-help" href="/help">Help</a>
+</header>
+<main id="main" class="f-page f-page--narrow">
+  <h1 class="f-h1">How to play</h1>
+  <p class="f-lede">Work out the secret code before you run out of guesses.</p>
+  <ol class="f-rules">
+    <li>You play alone, on one phone.</li>
+    <li>Pick a rank and tap <strong>Start new case</strong>. The game hides a code of 4 pegs (5 on Mastermind).</li>
+    <li>Tap a peg to put it in the next empty slot. To change a slot, tap it, then tap a peg.</li>
+    <li>When every slot is full, tap <strong>Check guess</strong>.</li>
+    <li>Read the dots beside your row. A solid dot means one peg is right and in the right slot. A ring means one peg is in the code but in the wrong slot.</li>
+    <li>Use the dots to make a better guess. Stuck? Tap <strong>Hint</strong>.</li>
+    <li>Get every slot right to win. If you use up your guesses, the game shows you the code.</li>
+  </ol>
+  <p class="f-text">For example, the code is R G B Y and you guess R B P P. You get one solid dot for R and one ring for B. The two faint dots mean P is not in the code.</p>
+  <h2 class="f-h2">Reading the dots</h2>
+  <ul class="f-rules">
+    <li>Solid dot: one of your pegs is right and in the right slot.</li>
+    <li>Ring: one of your pegs is in the code, but in the wrong slot.</li>
+    <li>Faint dot: one of your pegs does not match.</li>
+    <li>The dots never say which peg they belong to. Working that out is the puzzle.</li>
+    <li>Each peg in the code matches only once. If the code has one R and you guess R three times, R earns one dot at most.</li>
+  </ul>
+  <h2 class="f-h2">Ranks</h2>
+  <ul class="f-rules">
+    <li>Rookie (easy): 4 slots, 6 kinds of peg, no repeats, 10 guesses.</li>
+    <li>Detective (medium): 4 slots, 6 kinds of peg, repeats allowed, 10 guesses.</li>
+    <li>Inspector (hard): 4 slots, 8 kinds of peg, repeats allowed, 10 guesses.</li>
+    <li>Mastermind (expert): 5 slots, 8 kinds of peg, repeats allowed, 12 guesses.</li>
+  </ul>
+  <h2 class="f-h2">Telling pegs apart</h2>
+  <ul class="f-rules">
+    <li>Each peg has its own color, letter and shape: R ruby circle, B blue square, G green triangle, Y yellow diamond, P purple hexagon, A amber star, T teal cross, M pink pentagon.</li>
+    <li>So you can play by letter or shape if the colors are hard to tell apart.</li>
+    <li>On a keyboard, press 1 to 8 or a peg's letter to place it. Backspace removes the last peg and Enter checks your guess.</li>
+  </ul>
+  <h2 class="f-h2">Hints</h2>
+  <ul class="f-rules">
+    <li>You get up to 3 hints in each case. You don't have to use them.</li>
+    <li>A hint either tells you one peg that is not in the code, or fills in one slot for you.</li>
+    <li>Hints show up in the case file, but they never count against you.</li>
+    <li>A slot filled by a hint is locked, so you can focus on the rest.</li>
+  </ul>
+  <h2 class="f-h2">New cases</h2>
+  <ul class="f-rules">
+    <li>Play as many cases as you like. Each one has a new random code.</li>
+    <li>A code you played in the last 4 hours won't come up again.</li>
+    <li>Each case starts with a new vault and a short story.</li>
+    <li>Your case in progress stays on this device. Going home never loses it.</li>
+  </ul>
+  <h2 class="f-h2">Case file</h2>
+  <ul class="f-rules">
+    <li>The case file lists every guess and hint, with what each one tells you.</li>
+    <li>It also shows how many codes still fit your clues.</li>
+  </ul>
+  <h2 class="f-h2">Questions</h2>
+  <div class="f-faq">
+    <details><summary>Can the code use the same peg twice?</summary><p>Yes on Detective, Inspector and Mastermind. Never on Rookie.</p></details>
+    <details><summary>Why did my guess get fewer dots than I expected?</summary><p>Each peg in the code matches only once. If you guess R three times and the code has one R, you get one dot for it.</p></details>
+    <details><summary>Is my case saved?</summary><p>Yes. The case you are on stays on this device until you finish it or start a new one.</p></details>
+    <details><summary>Can I change rank in the middle of a case?</summary><p>Tap Code Breaker at the top to go home. Pick another rank and tap <strong>Start new case</strong>. You get a new code.</p></details>
+  </div>
+  <div class="f-btn-row"><a class="f-btn f-btn--primary" href="/">Back to the game</a></div>
+</main>
+<footer class="f-footer">
+  <div class="f-footer__in">
+    <p class="f-muted">A Game Night game by Hate the Spurs. <a href="/fonts/LICENSE-geist.txt">Font licence</a></p>
+  </div>
+</footer>
+</body>
+</html>
