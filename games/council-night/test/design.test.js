@@ -1,5 +1,5 @@
-// The Gilded Chamber in the Game Night family look (2026-12-09, DESIGN.md): paper and ink, 3px ink outlines, 4px
-// corners, hard 5px 5px 0 ink shadows, one gold accent, dark by the system scheme, and two panes on wide screens.
+// The Gilded Chamber on the Game Night design standard (2026-12-10, DESIGN.md, docs/design-standard.md): the kit draws
+// the shell, header, cards and buttons; the game sets five variables, a gold accent, paper and ink, dark by the system scheme.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -32,11 +32,11 @@ test('the accent is set once, on :root, and nowhere else in the web CSS', () => 
   assert.equal((all.match(/--f-accent:/g) || []).length, 1);
 });
 
-test('surfaces: 3px ink outline, 4px corners and a hard ink shadow; no blur, glow or soft shadow anywhere', () => {
-  const t = read('transit.css');
-  const hero = t.match(/\n\.hero\{([^}]*)\}/)?.[1] || '';
-  for (const want of ['border:3px solid var(--f-ink)', 'border-radius:var(--f-r-inset)', 'box-shadow:var(--lift-2)', 'background:var(--f-accent)']) assert.ok(hero.includes(want), want);
-  assert.match(read('styles.css'), /--lift-1:3px 3px 0 var\(--f-ink\); --lift-2:5px 5px 0 var\(--f-ink\);/);
+test('surfaces: the kit\'s 3px ink outline, 4px corners and hard ink shadow; no blur, glow or soft shadow anywhere', () => {
+  const kit = read('family.css');
+  assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:var\(--f-shadow\)/);
+  assert.match(read('js/app.js'), /<section class="f-hero home-hero">/);
+  assert.doesNotMatch(read('styles.css'), /--lift-[12]:/); // the kit's --f-shadow and --f-shadow-sm only
   for (const f of WEB_CSS) {
     const c = strip(read(f));
     assert.doesNotMatch(c, /drop-shadow\(|blur\(/, f);
@@ -44,19 +44,23 @@ test('surfaces: 3px ink outline, 4px corners and a hard ink shadow; no blur, glo
   }
 });
 
-test('every page is a lead pane and a side pane, side by side from 60rem and on a phone held sideways', () => {
-  const t = read('transit.css');
-  assert.match(t, /@media \(min-width:60rem\),\(orientation:landscape\) and \(min-width:40rem\) and \(max-height:36rem\)\{\s*\.wrap\.duo\{max-width:76rem;grid-template-columns:minmax\(0,5fr\) minmax\(0,6fr\)/);
+test('every page is the kit\'s lead pane and side pane (f-wrap), and a game is a lead and a side pane too', () => {
   const app = read('js/app.js');
-  for (const fn of ['home', 'rulesPage', 'joinForm', 'gameMain']) {
+  for (const fn of ['home', 'rulesPage', 'joinForm']) {
     const body = app.match(new RegExp(`function ${fn}\\([^)]*\\) \\{[\\s\\S]*?\\n\\}`))?.[0] || '';
-    assert.match(body, /pane lead/, fn); assert.match(body, /pane side/, fn);
+    assert.match(body, /<main id="main" class="f-wrap/, fn); assert.match(body, /f-pane f-pane--lead/, fn); assert.match(body, /f-pane f-pane--side/, fn);
   }
-  assert.match(read('js/table_ui.js'), /class="pane lead"[\s\S]*class="pane side"/);
-  assert.match(read('js/error-screen.js'), /class="pane lead"[\s\S]*class="pane side"/);
+  assert.match(app.match(/function gameMain\([^)]*\) \{[\s\S]*?\n\}/)[0], /pane lead[\s\S]*pane side/);
+  assert.match(read('js/table_ui.js'), /class="f-wrap faq"[\s\S]*f-pane--lead[\s\S]*f-pane--side/);
+  assert.match(read('js/error-screen.js'), /class="f-error-page err-page"><section class="f-box f-card">/);
 });
 
-test('the header is one clearly marked block, in the markup and the CSS', () => {
-  assert.match(read('js/app.js'), /\/\/ ==== Header block ====[\s\S]*class="f-header gn-top"[\s\S]*\/\/ ==== end of the Header block ====/);
-  assert.match(read('transit.css'), /\/\* ==== Header block:[\s\S]*\.hub-link\{[\s\S]*\/\* ==== end of the Header block ==== \*\//);
+test('one header, the standard one: All games, the title and Help, from one function', () => {
+  const es = read('js/error-screen.js');
+  assert.match(es, /export const topBar = /);
+  assert.match(es, /<header class="f-header f-header--std"><a class="f-header-home" href="\$\{HUB_URL\}\/">All games<\/a><span class="f-header-title">/);
+  assert.match(es, /<a class="f-header-help" href="\/help">Help<\/a><\/header>/);
+  const app = read('js/app.js');
+  assert.doesNotMatch(app, /<header|gn-top|hub-link|appbar-mark/); // every screen calls topBar()
+  for (const f of WEB_CSS) assert.doesNotMatch(read(f), /\.(hub-link|gn-top|appbar)\b/, f);
 });

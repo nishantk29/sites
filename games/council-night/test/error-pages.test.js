@@ -12,7 +12,7 @@ const { errorBody, crashHtml, FATAL, ENDED } = await import('../public/js/error-
 
 const HUB = 'https://gamenight.hatethespurs.com';
 const clean = (html) => { assert.doesNotMatch(html, /Error:|\n\s+at |TypeError|stack|undefined|\[object/); };
-const twoLinks = (html) => { assert.ok(html.includes(`href="${HUB}"`)); assert.ok(html.includes('href="/"')); assert.match(html, /Go to Game Night home/); assert.match(html, /Back to Gilded Chamber home/); assert.match(html, /class="err-link" href="\/"/); };
+const twoLinks = (html) => { assert.ok(html.includes(`href="${HUB}"`)); assert.ok(html.includes('href="/"')); assert.match(html, /Go to Game Night home/); assert.match(html, /Back to Gilded Chamber home/); assert.match(html, /class="f-btn f-btn--secondary err-link" href="\/"/); };
 const env = (over = {}) => ({ ASSETS: { fetch: async () => new Response('nope', { status: 404 }) }, ROOM: { idFromName: (n) => n, get: () => ({ fetch: async () => new Response(null, { status: 404 }) }) }, ...over });
 const req = (path, init) => new Request('https://x.test' + path, init);
 
@@ -58,20 +58,19 @@ test('embedded ASSETS serves the 404 page for a missing file', () => {
 });
 test('wrangler serves the 404 page for unknown assets', () => assert.match(fs.readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'), /"not_found_handling": "404-page"/));
 test('public/404.html is in sync with the template', () => assert.equal(fs.readFileSync(new URL('../public/404.html', import.meta.url), 'utf8'), errorPage({ status: 404 })));
-test('404 copy: plain title, sentence-case title in the Gilded display face', () => {
+test('404 copy: plain title, sentence-case title in the kit\'s display face', () => {
   const h = errorPage({ status: 404 });
   assert.match(h, /<title>Page not found \| The Gilded Chamber<\/title>/);
-  assert.match(h, /<h1 class="err-title">Page not found<\/h1>/);
+  assert.match(h, /<h1 class="f-h2 err-title">Page not found<\/h1>/);
   assert.match(h, /The page you wanted isn’t here\. Head back to the games\./);
-  const css = fs.readFileSync(new URL('../public/redesign.css', import.meta.url), 'utf8');
-  assert.match(css, /\.err-title\{font-family:var\(--display-gilded\);[^}]*text-transform:none/);
-  assert.match(css, /\.err-page \.muted\{font-family:var\(--font-ui\)/);
+  assert.match(fs.readFileSync(new URL('../public/family.css', import.meta.url), 'utf8'), /\.f-std h1,\.f-std h2,\.f-std h3\{font-family:var\(--f-display-font\)/);
+  assert.match(h, /<main id="main" class="f-error-page err-page"><section class="f-box f-card">/);
 });
 test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h, /<script/); assert.match(h, /styles\.css/); });
 
 test('client error screens: bad code, expired, ended, closed all carry both buttons', () => {
   const all = [FATAL.noRoom('ZZZZZZ'), FATAL.closed, FATAL.gone, ENDED.host];
-  for (const e of all) { const h = errorBody(e); twoLinks(h); clean(h); assert.match(h, /btn big/); assert.match(h, /err-link/); assert.match(h, /<h1 class="err-title">/); assert.doesNotMatch(h, /phase-title|btn ghost/); }
+  for (const e of all) { const h = errorBody(e); twoLinks(h); clean(h); assert.match(h, /f-btn f-btn--primary/); assert.match(h, /err-link/); assert.match(h, /<h1 class="f-h2 err-title">/); assert.doesNotMatch(h, /phase-title|(?<![\w-])btn(?![\w-])/); }
   assert.match(errorBody(FATAL.noRoom('ZZZZZZ')), /no room with the code ZZZZZZ/); // plain words: a room, not a chamber (2026-12-09)
 });
 test('error text is escaped', () => assert.doesNotMatch(errorBody({ title: '<img onerror=1>', line: '<b>' }), /<img|<b>/));
@@ -88,8 +87,8 @@ test('long disconnect keeps the banner and adds both home buttons; labels never 
   const app = fs.readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
   assert.match(app, /banner-lost' : ''\}" role="status">.*Reconnecting… Your seat and role are kept.\$\{S\.connLong \? errorButtons\(\) : ''\}/);
   assert.match(app, /setTimeout\(\(\) => \{ if \(!S\.conn && !closed\) \{ S\.connLong = true; render\(\); \} \}, 20000\)/);
-  const css = fs.readFileSync(new URL('../public/redesign.css', import.meta.url), 'utf8');
-  assert.match(css, /\.err-actions \.btn\{[^}]*white-space:nowrap/);
+  const css = fs.readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.err-actions \.f-btn\{[^}]*white-space:nowrap/);
 });
 test('server fatal text is never shown: expired and everything else map to fixed copy', () => {
   const app = fs.readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
