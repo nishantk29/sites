@@ -35,12 +35,12 @@ test('every response carries them: HTML, assets, 304, the embedded 404 and the W
   assert.equal(nf.headers.get('cache-control'), 'no-store'); assert.match(await nf.text(), /Page not found/);
   for (const s of [404, 426, 500]) hasSecurity(errorResponse(s));
 });
-test('cache: no-cache on HTML and /sw.js, fonts a year immutable, icons a year (renamed never), the rest an hour', async () => {
+test('cache: no-cache on HTML and /sw.js, fonts a year immutable, icons a year (renamed never), the rest no-cache', async () => {
   assert.equal(cacheFor('/index.html'), 'no-cache'); assert.equal(cacheFor('/print.html'), 'no-cache'); assert.equal(cacheFor('/sw.js'), 'no-cache');
   assert.equal((await get('/')).headers.get('cache-control'), 'no-cache');
   assert.equal((await get('/fonts/rubik-var.woff2')).headers.get('cache-control'), 'public, max-age=31536000, immutable');
   assert.equal((await get('/icons/icon-512.png')).headers.get('cache-control'), 'public, max-age=31536000');
-  assert.equal((await get('/styles.css')).headers.get('cache-control'), 'public, max-age=3600');
+  assert.equal((await get('/styles.css')).headers.get('cache-control'), 'no-cache');
 });
 test('ETag from the content hash; a matching If-None-Match gets 304 with no body, a stale one the full file', async () => {
   const full = await get('/styles.css');
@@ -49,7 +49,7 @@ test('ETag from the content hash; a matching If-None-Match gets 304 with no body
   for (const inm of ['"css1"', 'W/"css1"', '"old", "css1"', '*']) {
     const r = await get('/styles.css', { 'if-none-match': inm });
     assert.equal(r.status, 304, inm); assert.equal(await r.text(), ''); assert.equal(r.headers.get('etag'), '"css1"');
-    assert.equal(r.headers.get('cache-control'), 'public, max-age=3600');
+    assert.equal(r.headers.get('cache-control'), 'no-cache');
   }
   const stale = await get('/styles.css', { 'if-none-match': '"old"' }); assert.equal(stale.status, 200); assert.equal(await stale.text(), 'body{}');
   const idx = await get('/', { 'if-none-match': '"idx1"' }); assert.equal(idx.status, 304); assert.equal(idx.headers.get('cache-control'), 'no-cache');

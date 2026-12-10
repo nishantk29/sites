@@ -26,7 +26,7 @@ export const SECURITY_HEADERS = {
 };
 
 // Same behaviour as src/worker.js: games.hatethespurs.com 301s to the hub; an unknown path answers /404.html with status 404; a throw answers /error.html with status 500.
-// Found files carry a content-hash ETag; a matching If-None-Match answers 304 with no body. Fonts and icons keep the
+// Found files carry a content-hash ETag; a matching If-None-Match answers 304 with no body. CSS and JS revalidate on every load (a deploy's markup, CSS and JS must arrive together). Fonts and icons keep the
 // 5 minute cache (their names are not content-versioned, so they are never "immutable"); the ETag makes the recheck cheap.
 export function workerCode(pub = 'public') {
   const F = {};
@@ -39,7 +39,7 @@ export function workerCode(pub = 'public') {
   return 'const F=' + JSON.stringify(F) + ';\n'
     + 'const SEC=' + JSON.stringify(SECURITY_HEADERS) + ';\n'
     + `const fresh=(req,tag)=>{const m=req.headers.get('if-none-match');return !!m&&m.split(',').some(t=>{t=t.trim();return t==='*'||t.replace(/^W\\//,'')===tag})};\n`
-    + `const send=(req,p,f,status)=>{const h={...SEC,'content-type':f[0]+(f[0].startsWith('text')||f[0].includes('javascript')?'; charset=utf-8':''),'cache-control':(status!==200||p.endsWith('.html')||p==='/sw.js'||p.endsWith('.webmanifest'))?'no-cache':'public, max-age=300'};if(status===200){h.etag=f[2];if(fresh(req,f[2]))return new Response(null,{status:304,headers:h})}const b=Uint8Array.from(atob(f[1]),c=>c.charCodeAt(0));return new Response(b,{status,headers:h})};\n`
+    + `const send=(req,p,f,status)=>{const h={...SEC,'content-type':f[0]+(f[0].startsWith('text')||f[0].includes('javascript')?'; charset=utf-8':''),'cache-control':(status!==200||p.endsWith('.html')||p==='/sw.js'||p.endsWith('.webmanifest')||/\\.(css|js|mjs)$/.test(p))?'no-cache':'public, max-age=300'};if(status===200){h.etag=f[2];if(fresh(req,f[2]))return new Response(null,{status:304,headers:h})}const b=Uint8Array.from(atob(f[1]),c=>c.charCodeAt(0));return new Response(b,{status,headers:h})};\n`
     + `export default{async fetch(req){try{const u=new URL(req.url);if(u.hostname==='games.hatethespurs.com')return Response.redirect('https://gamenight.hatethespurs.com'+u.pathname+u.search,301);let p=u.pathname;if(p.endsWith('/'))p+='index.html';const f=F[p];if(!f)return send(req,'/404.html',F['/404.html'],404);return send(req,p,f,200)}catch(e){try{return send(req,'/error.html',F['/error.html'],500)}catch(_){return new Response('Something went wrong',{status:500,headers:SEC})}}}}`;
 }
 

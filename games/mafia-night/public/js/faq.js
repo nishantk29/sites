@@ -2,8 +2,6 @@
 import { ROLES, INVESTIGATOR_NAME } from './roles.js';
 import { PLAY_MODES, OFFLINE_DEALS } from './modes.js';
 import { esc } from './state.js';
-import { siteFooter } from './footer.js';
-import { topBar } from './flair.js';
 
 const SITE = 'mafianight.hatethespurs.com';
 
@@ -149,8 +147,7 @@ export function faqScreen() {
   const allGroups = GROUPS(); allGroups.splice(4, 0, ['Every role', roleSections()]);
   const groups = allGroups.map(([title, qs]) => `<section class="faq-group"><h2 class="f-h3">${title}</h2>
     <div class="f-faq">${qs.map(([q, a]) => `<details class="faq-q"><summary>${q}</summary><div class="faq-a">${a}</div></details>`).join('')}</div></section>`).join('');
-  return `${topBar('How to play')}
-  <main id="main" class="f-page f-page--narrow faq">
+  return `<main id="main" class="f-page f-page--narrow faq">
     <h1 class="f-h2">How to play</h1>
     <p class="f-lede">Short answers for the Host and players.</p>
     <label class="f-field"><span class="f-label">Search</span><input class="f-input" type="search" data-faq="search" placeholder="Try “tie”, “night”, “timer”" autocomplete="off"></label>
@@ -158,7 +155,7 @@ export function faqScreen() {
     ${groups}
     <p><a class="f-btn f-btn--secondary" href="#/">Back to Mafia Night</a></p>
   </main>
-  ${siteFooter()}`;
+`;
 }
 
 // Live filter for the FAQ screen: case-insensitive, opens matches, hides empty groups. Typing never re-renders.

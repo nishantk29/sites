@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { ROOT, read, stripComments } from './helpers.js';
-import { FAQ_GROUPS, FAQ_QA, renderFaq } from '../public/js/faq.js';
+import { FAQ_GROUPS, FAQ_QA, RANK_ROWS, renderHelpPage } from '../public/js/faq.js';
 import { DIFFICULTIES, DIFFICULTY_ORDER, MAX_HINTS } from '../public/js/engine.js';
 
 const index = read('public/index.html'), notFound = read('public/404.html'), css = read('public/styles.css'), app = read('public/js/app.js');
@@ -25,7 +25,7 @@ test('family.css is the shared copy, byte for byte, and linked first', () => {
 
 test('Geist only: the kit ships the font, no other face is shipped or named, the five hooks sit on :root', () => {
   assert.ok(fs.statSync(`${ROOT}/public/fonts/geist-var.woff2`).size > 1000);
-  assert.deepEqual(fs.readdirSync(`${ROOT}/public/fonts`).sort(), ['LICENSE-geist.txt', 'geist-var.woff2']);
+  assert.deepEqual(fs.readdirSync(`${ROOT}/public/fonts`).sort(), ['LICENSE-geist.txt', 'LICENSE-instrument-serif.txt', 'geist-var.woff2', 'instrument-serif-400.woff2']);
   const root = /:root\{([^}]*)\}/.exec(css)[1];
   for (const hook of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.match(root, new RegExp(`${hook}:`), hook);
   assert.match(root, /--f-display-font:"Geist"/);
@@ -37,18 +37,18 @@ test('Geist only: the kit ships the font, no other face is shipped or named, the
   assert.match(css, /html\{[^}]*font-family:var\(--f-ui-font\)[^}]*font-synthesis:none/);
 });
 
-test('home is always reachable: brand link in the header on every screen, plus All games', () => {
+test('home is always reachable: the kit brand link in the header on every screen, plus the Game Night link', () => {
   for (const [name, html] of [['index', index], ['404', notFound]]) {
     const header = /<header[\s\S]*?<\/header>/.exec(html)[0];
-    assert.match(header, /<a[^>]*href="\/"[^>]*data-home[^>]*>[\s\S]*Code Breaker/, `${name}: home brand link`);
-    assert.match(header, /<a[^>]*href="https:\/\/gamenight\.hatethespurs\.com\/"[^>]*>All games<\/a>/, `${name}: All games link`);
-    assert.match(header, /class="f-header/, `${name}: uses the family header`);
+    assert.match(header, /<a class="f-header-home" href="\/">[\s\S]*Code Breaker/, `${name}: home brand link`);
+    assert.match(header, /class="f-header-gn f-family-link" href="https:\/\/gamenight\.hatethespurs\.com\/"/, `${name}: Game Night link`);
+    assert.match(header, /class="f-header-help" href="\/help"/, `${name}: help icon goes to /help`);
+    assert.match(header, /class="f-header f-header--game"/, `${name}: uses the kit header`);
   }
-  assert.match(index, /<header[^>]*id="site-header"/);
+  assert.match(index, /<!-- gk-header \{"name":"Code Breaker"\} --><header class="f-header f-header--game">/);
   assert.ok(index.indexOf('<header') < index.indexOf('<main'), 'header sits above every screen');
-  assert.match(app, /data-home/);
+  assert.match(app, /closest\('\.f-header-home'\)/);
   assert.match(app, /function goHome\(\)/);
-  assert.match(app, /closest\('\[data-home\]'\)/);
 });
 
 test('going home is clean: leaves the game, closes the sheet, resets the URL, keeps the saved case', () => {
@@ -56,7 +56,7 @@ test('going home is clean: leaves the game, closes the sheet, resets the URL, ke
   assert.match(body, /state\.view = 'home'/);
   assert.match(body, /state\.game = null/);
   assert.match(body, /history\.replaceState/);
-  assert.match(app, /if \(sheet\.open\) sheet\.close\(\);\s*goHome\(\)/);
+  assert.match(app, /closest\('\.f-header-home'\)[\s\S]*?goHome\(\)/);
   assert.match(app, /Resume case/);
 });
 
@@ -103,7 +103,6 @@ test('phone first: 44px tap targets everywhere, 52px primary, one primary per sc
   assert.match(css, /\.slot\{[^}]*width:44px;height:44px/);
   assert.match(css, /\.peg-btn\{[^}]*width:52px;height:48px/);
   assert.match(css, /\.level\{[^}]*min-height:64px/);
-  assert.match(css, /\.faq-q summary\{min-height:var\(--f-tap\)/);
   const screens = { home: /function renderHome\(\)[\s\S]*?\n\}/, play: /function trayHtml\(\)[\s\S]*?\n\}/, result: /function renderResult\(\)[\s\S]*?\n\}/ };
   for (const [name, re] of Object.entries(screens)) {
     const body = re.exec(app)[0];
@@ -124,34 +123,34 @@ test('390px: nothing can force horizontal overflow', () => {
   assert.match(read('public/family.css'), /\.f-header--std \.f-header-title\{[^}]*white-space:nowrap[^}]*text-overflow:ellipsis/);
 });
 
-test('How to play sheet is reachable from the header and footer, with grouped short lists', () => {
-  assert.match(index, /id="rules-btn"/);
-  assert.match(index, /<dialog[^>]*id="rules-sheet"/);
-  assert.match(index, /data-rules/);
-  assert.match(app, /showModal\(\)/);
-  assert.ok(FAQ_GROUPS.length >= 6);
+test('How to play is a page: the header help icon links to /help, there is no dialog, and the grouped lists are short', () => {
+  assert.match(index, /class="f-header-help" href="\/help"/);
+  assert.ok(!/<dialog|rules-sheet|showModal|data-rules/.test(index + app), 'no rules dialog');
+  assert.ok(FAQ_GROUPS.length >= 4);
   for (const g of FAQ_GROUPS) { assert.ok(g.items.length >= 2 && g.items.length <= 8, g.title); for (const i of g.items) assert.ok(i.length < 260, `short: ${i}`); }
   assert.ok(FAQ_QA.length >= 3);
-  assert.match(renderFaq(), /<details class="faq-q">/);
+  assert.match(renderHelpPage(), /<details><summary>/);
+  assert.match(renderHelpPage(), /<table class="f-table">/);
 });
 
-test('FAQ numbers come from the engine and match the spec', () => {
-  const faq = FAQ_GROUPS.find((g) => g.title === 'Ranks').items;
-  assert.equal(faq.length, 4);
-  const want = ['Rookie (easy): 4 slots, 6 kinds of peg, no repeats, 10 guesses.', 'Detective (medium): 4 slots, 6 kinds of peg, repeats allowed, 10 guesses.', 'Inspector (hard): 4 slots, 8 kinds of peg, repeats allowed, 10 guesses.', 'Mastermind (expert): 5 slots, 8 kinds of peg, repeats allowed, 12 guesses.'];
-  assert.deepEqual(faq, want);
+test('rank table numbers come from the engine and match the spec', () => {
+  assert.deepEqual(RANK_ROWS, [
+    ['Rookie (easy)', '4', '6', 'No', '10'],
+    ['Detective (medium)', '4', '6', 'Yes', '10'],
+    ['Inspector (hard)', '4', '8', 'Yes', '10'],
+    ['Mastermind (expert)', '5', '8', 'Yes', '12'],
+  ]);
   assert.ok(FAQ_GROUPS.find((g) => g.title === 'Hints').items[0].includes(`${MAX_HINTS} hints`));
   assert.ok(FAQ_GROUPS.find((g) => g.title === 'New cases').items.some((i) => /4 hours/.test(i)));
   assert.equal(DIFFICULTY_ORDER.length, Object.keys(DIFFICULTIES).length);
 });
 
-test('the 404 page is in the hub look and offers both ways out', () => {
-  assert.match(notFound, /Page not found/);
-  assert.match(notFound, /<a class="f-btn f-btn--primary" href="https:\/\/gamenight\.hatethespurs\.com\/">Go to Game Night<\/a>/);
-  assert.match(notFound, /<a class="f-btn f-btn--secondary" href="\/">Back to Code Breaker<\/a>/);
+test('the 404 page is the shared not-found page: kit header, both ways out, noindex', () => {
+  assert.match(notFound, /<main id="main" class="f-textpage f-notfound"><h1>Page not found<\/h1>/);
+  assert.match(notFound, /<a class="f-btn f-btn--primary" href="\/">Back to Code Breaker<\/a>/);
+  assert.match(notFound, /<a class="f-btn f-btn--secondary" href="https:\/\/gamenight\.hatethespurs\.com\/">All the games on Game Night<\/a>/);
   assert.equal((notFound.match(/f-btn--primary/g) || []).length, 1);
   assert.match(notFound, /noindex/);
-  assert.match(notFound, /<h1[^>]*>Page not found<\/h1>/);
 });
 
 test('the case file is on screen during play and in the final reveal', () => {

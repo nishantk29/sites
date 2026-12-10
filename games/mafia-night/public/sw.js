@@ -6,7 +6,7 @@
 //   older builds named differently ('mafia-<time>' before 2026-10-24), which used to win caches.match.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of public/ (scripts/sw-version.mjs), so it changes whenever a file does.
-const VERSION = '3194a88ee6';
+const VERSION = 'a7738303df';
 const PREFIX = 'mafia-night-';
 const CACHE = PREFIX + VERSION;
 
@@ -14,8 +14,11 @@ const SHELL = '/';
 const PRECACHE = [
   '/',
   '/404.html',
+  '/credits.html',
   '/family.css',
   '/fonts/geist-var.woff2',
+  '/fonts/instrument-serif-400.woff2',
+  '/help.html',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',
   '/icons/favicon.svg',
@@ -31,6 +34,7 @@ const PRECACHE = [
   '/js/back-sheet.js',
   '/js/board.js',
   '/js/config-defaults.js',
+  '/js/day-talk.js',
   '/js/deck-key.js',
   '/js/engine.js',
   '/js/entropy.js',
@@ -38,10 +42,11 @@ const PRECACHE = [
   '/js/event-log.js',
   '/js/faq.js',
   '/js/flair.js',
-  '/js/footer.js',
   '/js/fx.js',
   '/js/graveyard.js',
   '/js/hold.js',
+  '/js/home.js',
+  '/js/host-timeline.js',
   '/js/host.js',
   '/js/host_help.js',
   '/js/host_help_core.js',
@@ -49,29 +54,28 @@ const PRECACHE = [
   '/js/modes.js',
   '/js/motion.js',
   '/js/night-nav.js',
+  '/js/play.js',
   '/js/player.js',
   '/js/preset-mixes.js',
   '/js/presets.js',
   '/js/print.js',
   '/js/qr.js',
+  '/js/role-types.js',
   '/js/role_guide.js',
   '/js/role_icons.js',
   '/js/roles.js',
   '/js/roles_extra.js',
   '/js/roles_extra2.js',
   '/js/roles_sheet.js',
-  '/js/role-types.js',
   '/js/room.js',
-  '/js/setup-actions.js',
   '/js/seat-model.js',
   '/js/seating-actions.js',
   '/js/seating.js',
-  '/js/setup-store.js',
   '/js/settle.js',
+  '/js/setup-actions.js',
+  '/js/setup-store.js',
   '/js/setup-ui.js',
   '/js/simple.js',
-  '/js/host-timeline.js',
-  '/js/day-talk.js',
   '/js/state.js',
   '/js/theme.js',
   '/js/tools.js',
@@ -84,6 +88,7 @@ const PRECACHE = [
   '/pwa-install.js',
   '/redesign.css',
   '/setup.css',
+  '/signature.css',
   '/story.css',
   '/styles.css',
 ];
@@ -131,7 +136,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || isLive(url)) return; // network only
-  const key = url.pathname === '/index.html' ? SHELL : url.pathname;
+  const key = url.pathname === '/index.html' ? SHELL : url.pathname === '/help' ? '/help.html' : url.pathname;
 
   if (isCode(req, url)) {
     event.respondWith((async () => {

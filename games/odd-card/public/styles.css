@@ -6,7 +6,7 @@
   --f-accent:#0E7A4B;           /* the primary: fills only, never text (3.7:1 on black) */
   --f-on-accent:#FFF7E6;
   --f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-bg:#FFF7E6;
+  --f-bg:#F4EFE6;
   --f-ink:#111114;
   --f-line:rgba(17,17,20,.5);   /* outlines of secondary buttons: 3:1 or better on the page */
   --f-danger:#B42318;           /* red outline and text for danger, 6.2:1 on the light page */
@@ -44,50 +44,6 @@ noscript p{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--pad-r
 /* icon-only secondary button */
 .iconbtn{width:48px;height:48px;border:2px solid var(--f-line);border-radius:var(--f-r-field);background:transparent;color:var(--f-ink);display:grid;place-items:center;font-size:22px;font-weight:600}
 .iconbtn svg{width:22px;height:22px}
-
-/* home: three main actions (Host, Join, Rules and FAQ), then How to play and Settings. Two columns on a wide screen. */
-.home header{display:grid;gap:var(--s3);padding-top:var(--s2)}
-.home h1{font-size:clamp(44px,13vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1}
-.home .sub{color:var(--dim);font-weight:500;font-size:18px;line-height:1.35;text-wrap:pretty}
-.home .count{color:var(--dim);font-weight:600;font-size:16px}
-.title-art{display:block;width:100%;height:auto;border-radius:var(--f-r-inset)}
-.home-grid{display:grid;gap:var(--s5);margin-top:var(--s5)}
-.actions{display:grid;gap:var(--s4)}
-.action{display:grid;gap:var(--s2)}
-.action .f-btn{width:100%}
-/* the hub's box look on the home buttons: a heavy ink edge and a hard shadow, still one of the three button looks */
-.home .action .f-btn{min-height:56px;font-weight:700;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
-.home .action .f-btn:active{box-shadow:2px 2px 0 var(--f-ink)}
-.action .cap{margin:0;font-size:15px;line-height:1.35;color:var(--dim)}
-.how{padding:var(--s5);border-radius:var(--f-r-card);background:var(--spy);color:var(--ivory)}
-.how h2{font-size:26px;font-weight:700;letter-spacing:-.02em}
-.how ol{margin:var(--s4) 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:var(--s3);font-size:17px;line-height:1.4;font-weight:500;color:var(--ivory)}
-.how li{counter-increment:s;position:relative;padding-left:30px;text-wrap:pretty}
-.how li::before{content:counter(s);position:absolute;left:0;top:0;font-weight:700;color:var(--ivory)}
-.how li b{font-weight:700}
-.how .goal{margin-top:var(--s3);font-size:18px;font-weight:700;line-height:1.35;text-wrap:pretty}
-.how .who,.how .example,.how .ends{margin-top:var(--s4);font-size:16px;line-height:1.45;text-wrap:pretty}
-.how .who b{font-weight:700}
-/* the foot of the home page: Credits, a link that opens the credits */
-.credits{margin-top:var(--s6);padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom));border-top:1px solid var(--f-line)}
-.credits summary{display:inline-flex;align-items:center;min-height:44px;color:var(--f-ink);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;list-style:none}
-.credits summary::-webkit-details-marker{display:none}
-.credits p{margin:var(--s2) 0 0;font-size:15px;line-height:1.45;color:var(--dim);max-width:60ch}
-.credits p a{display:inline-flex;align-items:center;min-height:44px;color:var(--f-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-/* family links: "All games" back to the hub */
-.allgames{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;margin:calc(-1 * var(--s2)) 0 var(--s1);padding-right:var(--s2);color:var(--f-ink);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px}
-.allgames svg{width:20px;height:20px;flex:none}
-@media (min-width:900px){
-  :root{--page-max:960px}
-  /* the Gilded layout: title and How to play on the left, the three actions on the right */
-  main.wrap.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);align-items:start}
-  main.wrap.home > .home-grid{display:contents}
-  main.wrap.home > .allgames{grid-column:1 / -1;grid-row:1}
-  main.wrap.home > header{grid-column:1;grid-row:2}
-  main.wrap.home > .home-grid > .actions{grid-column:2;grid-row:2;margin-top:var(--s5)}
-  main.wrap.home > .home-grid > .how{grid-column:1;grid-row:3;margin-top:var(--s5)}
-  main.wrap.home > .credits{grid-column:1 / -1;grid-row:4}
-}
 
 /* stage cards: each keeps its own colour in both modes */
 .screen{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
@@ -368,3 +324,8 @@ html.flat .more-pill{transform:none!important}
 .helpline > details[open] > summary > span{background:none;color:inherit;outline:2px solid currentColor;outline-offset:2px}
 .helpline > details > summary:focus-visible{outline:3px solid currentColor;outline-offset:-2px}
 .helpline > details > p{margin:var(--f-s2) 0 0;color:inherit}
+
+/* Laptop: one comfortable centred column, so the form and its action sit together instead of a phone strip at the left. */
+@media (min-width:48rem){
+  .screen{width:100%;max-width:40rem;margin-inline:auto}
+}

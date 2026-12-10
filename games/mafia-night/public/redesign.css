@@ -113,11 +113,6 @@ h3,.role-name{font-family:var(--f-display-font)}
 .faq-roles span{font-size:.95rem}
 
 /* ---- footer: a clean row of game links, credits tucked away ---- */
-.foot-credits{font-size:var(--f-fs-xs);color:var(--f-muted)}
-.foot-credits summary{cursor:pointer;min-height:36px;display:inline-flex;align-items:center;list-style:none}
-.foot-credits summary::-webkit-details-marker{display:none}
-.foot-credits ul{margin:var(--f-s2) 0 0;padding-left:1.1em;display:grid;gap:var(--f-s2);max-width:66ch}
-.foot-credits a{color:var(--f-muted)}
 .room-code{font-size:clamp(2.6rem,13vw,5.5rem);letter-spacing:.06em}
 
 /* ---- arriving from the hub (game end of the handoff): ONE opacity fade of the page, 150ms.
@@ -169,9 +164,6 @@ h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.log-round,.sheet-su
 .modal-foot{container-type:inline-size}
 
 /* ---- footer credits: 44px tap areas ---- */
-.foot-credits summary{min-height:var(--f-tap)}
-.foot-credits li{display:flex;flex-wrap:wrap;align-items:center;column-gap:.35em}
-.foot-credits a{display:inline-flex;align-items:center;min-height:var(--f-tap);padding-inline:2px}
 
 /* host help */
 .hh-lines{margin:0 0 var(--f-s4);padding-left:1.4em;display:grid;gap:.6em;line-height:1.45}
@@ -369,8 +361,6 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 .wordmark-text{display:block}
 
 /* footer: the hub's footer, Credits only, under a 2px ink rule */
-.foot-credits summary{color:var(--f-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.foot-credits{color:var(--f-muted)}
 
 /* no gradients on content or buttons: the solid room colour and panel colour instead */
 .action-dock{background:var(--f-bg)}
@@ -402,8 +392,9 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 .icon-only .ui-ico{width:22px;height:22px}
 .action-dock .f-btn,.declare-sides .f-btn,.home-cta .f-btn,.wrap.join .f-btn,.card-picker .f-btn{width:100%}
 .declare-sides{display:grid;gap:var(--f-s3)}
-.f-header-actions{min-width:0}
-.f-header-actions .f-btn{min-height:var(--f-tap)}
+.f-playbar{position:sticky;top:var(--f-header-h);z-index:19;background:var(--f-bg);box-sizing:border-box;width:min(var(--f-maxw),100%);margin-inline:auto;padding:var(--f-s2) var(--f-margin);flex-wrap:wrap;justify-content:flex-end}
+.f-playbar .f-btn{min-height:var(--f-tap)}
+.f-playbar-title{min-width:0;margin-right:auto;font-family:var(--f-display-font);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .f-sheet__head{margin-bottom:var(--f-s3)}
 .f-sheet__close{display:inline-grid;place-items:center;flex:none}
 .f-sheet__close .ui-ico{width:20px;height:20px}
@@ -427,16 +418,15 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 .home-how .f-lede{max-width:none}
 @media (min-width:60rem){.home .home-hero{padding:var(--f-s6)}}
 
-/* the top bar on a play screen: room code, Undo and Redo, roles and the menu sit in .f-header-actions.
+/* the play bar under the kit's top bar: room code or player name, Undo and Redo, roles and the menu sit in .f-playbar.
    On a phone the title gives way to them, and chips show their icon only (the label stays in aria-label). */
-.f-header-actions .f-btn{padding:0 var(--f-s3)}
-.f-header-actions .ui-ico{width:20px;height:20px;flex:none}
+.f-playbar .f-btn{padding:0 var(--f-s3)}
+.f-playbar .ui-ico{width:20px;height:20px;flex:none}
 .appbar-code .code{letter-spacing:.06em;font-variant-numeric:tabular-nums}
 @media (max-width:40rem){
-  .f-header:has(.f-header-actions) .f-header-title,.f-header-actions .phase-badge{display:none}
-  .f-header:has(.f-header-actions){gap:var(--f-s2)}
-  .f-header-actions{gap:6px}
-  .f-header-actions .f-btn{padding:0 var(--f-s2)}
+  .f-playbar-title,.f-playbar .phase-badge{display:none}
+  .f-playbar{gap:6px}
+  .f-playbar .f-btn{padding:0 var(--f-s2)}
   .appbar-code .ui-ico,.roles-chip > :not(.ui-ico),.appbar-tools-label{display:none}
 }
 /* rules page: room between a group's title and its first question */

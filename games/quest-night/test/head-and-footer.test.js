@@ -36,12 +36,12 @@ test('share preview: og:title, og:description and og:image (the 512 icon, absolu
   assert.ok(fs.existsSync(new URL('../public/icons/icon-512.png', import.meta.url)));
 });
 
-test('footer shows only Credits: no list of games, and the Geist licence is named', () => {
-  const foot = /function siteFooter\(\) \{[\s\S]*?\n\}/.exec(rd('js/app.js'))[0];
-  assert.doesNotMatch(foot, /<nav/, 'no game list in the footer');
-  for (const href of ['https://mafianight.hatethespurs.com', 'https://gildedchamber.hatethespurs.com', 'https://brasswallet.hatethespurs.com', 'https://oddcard.hatethespurs.com']) assert.ok(!foot.includes(href), href);
-  assert.match(foot, /<summary>Credits<\/summary>/);
-  assert.match(foot, /The font is Geist \(SIL OFL 1\.1\)/);
+test('footer shows only Credits: no list of games; the licences are on the kit credits page', () => {
+  const footer = /<!-- gk-footer \{\} -->([\s\S]*?)<!-- \/gk-footer -->/.exec(html)[1];
+  assert.doesNotMatch(footer, /<nav/, 'no game list in the footer');
+  for (const href of ['https://mafianight.hatethespurs.com', 'https://gildedchamber.hatethespurs.com', 'https://brasswallet.hatethespurs.com', 'https://oddcard.hatethespurs.com']) assert.ok(!footer.includes(href), href);
+  assert.match(footer, /class="f-footer-credits" href="\/credits"/);
+  assert.doesNotMatch(rd('js/app.js'), /<summary>Credits<\/summary>/, 'no second Credits block in the page content');
 });
 
 test('Tools pill: 48px tall, weight 700, press scale only without reduced motion', () => {

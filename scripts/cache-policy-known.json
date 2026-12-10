@@ -1,0 +1,61 @@
+{
+ "_about": "Places that set a positive max-age and why that is safe. Pages, CSS and JS are never listed: they revalidate. See scripts/cache-policy.test.mjs. The list may only shrink.",
+ "files": {
+  "games/brass-wallet/scripts/asset-server.mjs": {
+   "count": 1,
+   "why": "fonts and icons"
+  },
+  "games/clue-board/src/worker.js": {
+   "count": 1,
+   "why": "server-side Cache API entry for an API lookup, not a page"
+  },
+  "games/code-breaker/scripts/embedded-assets.mjs": {
+   "count": 2,
+   "why": "fonts (immutable, versioned names) and icons"
+  },
+  "games/code-breaker/public/_headers": {
+   "count": 1,
+   "why": "fonts only"
+  },
+  "games/council-night/src/embedded-assets.js": {
+   "count": 2,
+   "why": "fonts (versioned names) and icons"
+  },
+  "games/hub/scripts/embed.mjs": {
+   "count": 1,
+   "why": "fonts and icons, 5 minutes with an ETag"
+  },
+  "games/odd-card/scripts/embedded-assets.mjs": {
+   "count": 2,
+   "why": "fonts and icons"
+  },
+  "games/quest-night/scripts/build-embedded.mjs": {
+   "count": 1,
+   "why": "fonts and icons"
+  },
+  "sites/manuals/src/worker.js": {
+   "count": 1,
+   "why": "proxied PDFs, not a page"
+  },
+  "sites/nyc-trains/src/worker.js": {
+   "count": 1,
+   "why": "JSON API responses"
+  },
+  "sites/promise-tracker/src/photos.js": {
+   "count": 1,
+   "why": "politician photos"
+  },
+  "sites/reelmap/src/worker/api.ts": {
+   "count": 2,
+   "why": "JSON API responses"
+  },
+  "sites/reelmap/src/worker/app.ts": {
+   "count": 3,
+   "why": "hashed /assets and /fonts (immutable), and images and unversioned /ds fonts for a day; css and js are no-cache (test/worker.test.ts)"
+  },
+  "packages/hosts/hosts.js": {
+   "count": 1,
+   "why": "redirect between hostnames"
+  }
+ }
+}

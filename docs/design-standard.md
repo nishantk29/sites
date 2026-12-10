@@ -74,6 +74,14 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 - **Footer** (`footer({ credits, note })`): on the left **Credits** (the app's anchor on sites.hatethespurs.com/credits/, built from `docs/credits.json`); on the right **Made by hatethespurs**, linking to sites.hatethespurs.com, set in Instrument Serif 400 (SIL OFL, bundled in the design system's `fonts/`; the only use of a second face). One row at every width (Credits left, the sign-off right), about 47px with its rule, spanning the container like the top bar. A long attribution or disclaimer note moves to the app's Credits page; a short one may stay as one 15px line under the row.
 - **Use it.** Server and build code import the two functions. Static pages hold `<!-- nk-header {json} --><!-- /nk-header -->` and `<!-- nk-footer {json} --><!-- /nk-footer -->`; `npm run sync-ds` fills them and copies `chrome.css` (and the rest of the system) into each site's `public/ds/`. `scripts/site-chrome.test.mjs` fails when a copy or a block drifts, and the `site-chrome` rule in `scripts/design-standard-check.mjs` fails a site page without them or with its own `<header>` or `<footer>`.
 
+## Logo tile
+
+Every app's logo is a full-bleed tile in the app's own colour (the app's `favicon.svg`), drawn the same way everywhere: shown at 32px in the top bar with 7px corners and a 2px ring in the page ink (`--ink`: dark ink on the paper ground, cream on the dark ground). The ring is the kit's job (`css/chrome.css`); an SVG never draws its own outer border or leaves its corners transparent.
+
+- Dark variant: a favicon that needs one holds it in its own `<style>` block under `@media (prefers-color-scheme: dark)`, with classes (`t` for the tile, `g` for the glyph). Only colours and outlines change, never the shapes. The same SVG then serves the tab, the top bar and the manifest.
+- Contrast: every glyph colour keeps 3:1 against the tile in light and in dark, and the dark tile stands off the dark ground (1.25:1). A shape that sits on another shape, such as an outline, takes `class="x"` and is not measured. A cutout in the tile's own colour is not measured either.
+- `scripts/logo-tiles.test.mjs` enforces this for every app; `scripts/logo-known.json` lists apps not migrated yet and only shrinks.
+
 ## Shared foundation
 
 One scale for every game and site (owner decision, 2026-12-10). The source is `packages/foundation/tokens.mjs` (values) and `packages/foundation/components.mjs` (markup helpers and the shared CSS). `npm run sync-foundation` writes them between the `foundation:begin/end` markers of `packages/game-kit/family.css` (`--f-` names) and `packages/nk-design-system/css/tokens.css` and `chrome.css` (`--nk-` names); then `npm run sync-kit` and `npm run sync-ds` copy those into every app. `scripts/foundation.test.mjs` fails when a copy drifts.

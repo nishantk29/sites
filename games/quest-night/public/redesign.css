@@ -198,15 +198,18 @@ html.fx-off .tabbar .more-pill{transform:none!important}
    The design standard (docs/design-standard.md). The kit draws the shell, buttons, fields, cards, sheets, lists and
    tables; these rules only place them for Quest Night's screens. No button look is defined here.
    ====================================================================================== */
-/* top bar on a play screen: the room code, then the timer, roles and phase in the actions slot */
-.f-header-title .code{letter-spacing:.1em}
-.f-header-actions{gap:var(--f-s2);min-width:0}
-.f-header-actions .roles-chip,.f-header-actions .phase-badge{min-height:var(--f-tap);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);background:none;color:var(--f-ink);font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2)}
-.f-header-actions .phase-badge{display:inline-flex;align-items:center;gap:var(--f-s1);border-style:dashed}
-.f-header-actions .phase-badge .ui-ico,.f-header-actions .phase-badge .ico{width:18px;height:18px}
+/* play bar, the first row of a play screen (family.css .f-playbar): the table code, then the timer, roles and phase */
+.f-playbar{flex-wrap:wrap;margin:0 0 var(--f-s3);padding:var(--f-s2) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s2) max(var(--f-s4),env(safe-area-inset-left));border-bottom:var(--f-border) solid var(--f-ink)}
+.f-playbar-title{margin:0;font:700 var(--f-fs-body)/1.15 var(--f-display-font);letter-spacing:-.01em}
+.f-playbar-title .code{letter-spacing:.1em}
+.f-playbar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s2);margin-left:auto;min-width:0}
+.f-playbar-actions .roles-chip,.f-playbar-actions .phase-badge{min-height:var(--f-tap);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);background:none;color:var(--f-ink);font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2)}
+.f-playbar-actions .phase-badge{display:inline-flex;align-items:center;gap:var(--f-s1);border-style:dashed;flex:none;max-width:none}
+.f-playbar-actions .phase-badge .ui-ico,.f-playbar-actions .phase-badge .ico{width:18px;height:18px}
 @media (max-width:40rem){
-  .f-header-actions .pb-t,.f-header-title .appbar-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .f-header--std .f-header-help{margin-left:0}}
+  .f-playbar-actions .pb-t,.f-playbar-title .appbar-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .f-playbar-title .code{letter-spacing:.04em}
+  .f-playbar-actions .roles-chip{padding:0 var(--f-s1)}}
 
 /* buttons: sizes only (the looks are the kit's) */
 .f-btn .ui-ico,.f-btn .ico{width:20px;height:20px;vertical-align:0}
@@ -286,14 +289,6 @@ body:has(main.home,.layout:not(.is-screen)) :is(.bg-art,.bg-scene){display:none}
 /* Join matches Host: a full-width field, then a full-width button, both one height */
 .home-paths .f-card > .f-btn{min-height:var(--f-btn-h)}
 .home-paths .f-card > p{text-wrap:pretty;max-width:56ch}
-.home .how{padding-left:1.25rem}
-.f-header--std .f-header-home,.f-header--std .f-header-help{white-space:nowrap}
-.f-header-actions .phase-badge{flex:none;max-width:none}
-@media (max-width:40rem){
-  .f-header--std{gap:var(--f-s2)}
-  .f-header-title .code{letter-spacing:.04em}
-  .f-header-actions .roles-chip{padding:0 var(--f-s1)}
-}
 /* Take over as host: in the page flow above the top bar (not fixed over it), opaque, the button beside the line */
 .banner.takeover{position:relative;top:auto;z-index:1;flex-wrap:wrap;justify-content:space-between;gap:var(--f-s2) var(--f-s3);padding:var(--f-s2) max(var(--f-s4),env(safe-area-inset-left));font-size:var(--f-fs-sm);background:var(--f-bg);border-bottom:var(--f-border) solid var(--f-ink)}
 .banner.takeover .f-btn{flex:none}

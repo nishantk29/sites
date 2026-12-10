@@ -6,10 +6,12 @@ import { parseRidepath } from './lib/path.js';
 import { buildBoard, pathRowUsable } from './lib/board.js';
 import { FEEDS } from './lib/feeds.js';
 import stationsFile from '../public/data/stations.json';
+import linesFile from '../public/data/lines.json';
 import names from './data/stop-names.json';
 import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
 const STATIONS = new Map(stationsFile.stations.map((s) => [s.id, s]));
+const LINE_KEYS = new Set(linesFile.lines.map((l) => l.key));
 const FEED_TTL_S = 20;
 const BOARD_TTL_S = 10;
 const MAX_IDS = 8;
@@ -48,7 +50,16 @@ function route(request, env, ctx) {
   if (url.pathname === '/api/board') return board(request, url, env, ctx);
   if (url.pathname === '/api/health') return json({ ok: true, now: Math.floor(Date.now() / 1000) }, 0);
   if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 0, 404);
+  if (url.pathname.startsWith('/line/')) return linePage(request, url, env);
   return env.ASSETS.fetch(request);
+}
+
+// /line/<key> is one page for every line (public/line.html). A key we have no line for gets the shared 404 page.
+function linePage(request, url, env) {
+  let key = '';
+  try { key = decodeURIComponent(url.pathname.slice('/line/'.length).replace(/\/+$/, '')); } catch { /* not a line */ }
+  if (!LINE_KEYS.has(key)) return env.ASSETS.fetch(new Request(new URL('/no-such-page', url), request));
+  return env.ASSETS.fetch(new Request(new URL('/line', url), request));
 }
 
 async function board(request, url, env, ctx) {

@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createApp } from '../src/app.js';
-import { NOT_GATHERED, headline, votesDetails, billsDetails, officeLine, renderTracker } from '../src/render.js';
+import { NOT_GATHERED, headline, officeLine, renderTracker } from '../src/render.js';
 import { politicians as realPoliticians, seats } from '../src/generated/registry.js';
 import { seedPoliticians } from './helpers.js';
 import { promiseScore, stagedScore, STATUS_LABEL } from '../src/score.js';
 import { mergePeople } from '../src/member-page.js';
 import { readFilters } from '../src/filters.js';
+import { boroughOfZip } from '../src/home.js';
 
 const zips = JSON.parse(readFileSync(new URL('../data/geo/nyc-zips.json', import.meta.url), 'utf8'));
 
@@ -29,7 +30,7 @@ describe('content-security-policy', () => {
     const dir = (name) => csp.split(';').map((s) => s.trim()).find((s) => s.startsWith(`${name} `));
     expect(dir('script-src')).toBe("script-src 'self' https://static.cloudflareinsights.com");
     expect(dir('connect-src')).toBe("connect-src 'self' https://cloudflareinsights.com");
-    expect(dir('img-src')).toBe("img-src 'self' data: https://unitedstates.github.io");
+    expect(dir('img-src')).toBe("img-src 'self' data:");
     expect(dir('style-src')).toBe("style-src 'self'");
     for (const path of ['/', '/zohran-mamdani/', '/methodology/', '/about-the-score/']) {
       const html = await getReal(path);
@@ -131,7 +132,7 @@ describe('home page', () => {
 
   it('ZIP lookup: NYC ZIP -> mayor, others -> not covered, invalid -> asks for 5 digits', async () => {
     const nyc = await getReal('/?zip=11372');
-    expect(nyc).toContain('11372 is in New York City. The mayor represents the whole city');
+    expect(nyc).toContain('11372 is in New York City in Queens. These officials serve it:');
     expect(nyc).toMatch(/<li><a href="\/zohran-mamdani\/">Zohran Mamdani<\/a>, Mayor of New York City<\/li>/);
     expect(await getReal('/?zip=90210')).toContain('We only cover New York City so far.');
     expect(await getReal('/?zip=abc')).toContain('Type a 5-digit ZIP code');
@@ -139,86 +140,104 @@ describe('home page', () => {
   });
 });
 
-describe('home page: people grid over the full roster', () => {
+describe('home page: NYC officials grouped by position', () => {
   const roster = mergePeople(realPoliticians, JSON.parse(readFileSync(new URL('../data/roster/members.json', import.meta.url), 'utf8')));
-  const zctaCd = JSON.parse(readFileSync(new URL('../data/roster/zip-to-district.json', import.meta.url), 'utf8')).lookup;
-  const full = createApp(realPoliticians, { seats, zips, rosterPeople: roster, zctaCd });
+  const full = createApp(realPoliticians, { seats, zips, rosterPeople: roster });
   const getFull = async (path) => (await full.fetch(new Request(`https://promises.example${path}`))).text();
   const cards = (html) => [...html.matchAll(/<li><a class="nk-official official[^"]*" href="\/([^/]+)\/">/g)].map((m) => m[1]);
+  const heads = (html) => [...html.matchAll(/class="title3 people__group-h" id="pos-([a-z-]+)"/g)].map((m) => m[1]);
 
-  it('renders one page of 12 cards out of the whole roster, scored officials first by staged-credit score', async () => {
+  it('has no member of Congress anywhere in the roster', () => {
+    expect(roster.some((p) => p.chamber === 'senate' || p.chamber === 'house')).toBe(false);
+    expect(roster.every((p) => p.seat === 'nyc-mayor' || String(p.chamber).startsWith('nyc-'))).toBe(true);
+  });
+
+  it('lists everyone under position headings, scored officials first, no paging', async () => {
     const html = await getFull('/');
     const ids = cards(html);
-    expect(ids).toHaveLength(12);
-    expect(ids.slice(0, 3)).toEqual(['zohran-mamdani', 'bill-de-blasio', 'eric-adams']);
-    expect(html).toContain(`Showing <span class="num">1 to 12</span> of <span class="num">${roster.length.toLocaleString('en-US')}</span>`);
-    expect(html.match(/official--scored/g)).toHaveLength(3);
-    expect(html).toContain('Not scored yet');
+    expect(ids).toHaveLength(roster.length);
+    expect(heads(html)).toEqual(['mayor', 'former-mayors', 'citywide', 'borough', 'council']);
+    expect(ids[0]).toBe('zohran-mamdani');
+    expect(html).toContain(`Showing all <span class="num">${roster.length}</span>`);
+    expect(html).not.toContain('rel="next"');
+    expect(html).not.toContain('nk-pager');
+    const council = html.slice(html.indexOf('id="pos-council"'), html.indexOf('id="how"'));
+    expect(council.match(/href="\/[a-z-]+\/"/g)).toHaveLength(51);
+    // Council members are in district order.
+    expect(council.indexOf('/christopher-marte/')).toBeLessThan(council.indexOf('/harvey-epstein/'));
+    expect(html).toContain('id="pos-borough"');
+    expect(html.slice(html.indexOf('id="pos-borough"')).match(/Borough President/g).length).toBeGreaterThanOrEqual(5);
   });
 
-  it('people not scored yet get compact cards under one heading, after the scored ones', async () => {
-    const html = await getFull('/');
-    const rest = html.slice(html.indexOf('class="people__rest"'));
-    expect(html.indexOf('official--scored')).toBeLessThan(html.indexOf('class="people__rest"'));
-    expect(rest).toContain('<h3 class="title3 people__group">Not scored yet</h3>');
-    expect(rest.match(/official--plain/g)).toHaveLength(9);
-    // The label is said once for the group, not on every card.
-    expect(html.match(/Not scored yet/g)).toHaveLength(1);
-    const p2 = await getFull('/?page=2');
-    expect(p2).not.toContain('official--scored');
-    expect(p2).toContain('people__group">Not scored yet</h3>');
-  });
-
-  it('cards: GPO portrait with size and lazy loading, or initials; party only when present', async () => {
-    const html = await getFull('/?office=senate');
-    expect(html).toMatch(/<img src="https:\/\/unitedstates\.github\.io\/images\/congress\/450x550\/[A-Z0-9]+\.jpg" data-initials="[A-Z]{1,2}" width="450" height="550" alt="" loading="lazy"/);
-    expect(html).toMatch(/official__party">(Democrat|Republican|Independent)</);
-    const council = await getFull('/?office=council');
-    expect(council).toContain('class="nk-official__initials"');
-    const mayor = await getFull('/?office=citywide');
+  it('cards: photo with size and lazy loading, or initials; party only when present', async () => {
+    const html = await getFull('/?office=council');
+    expect(html).toContain('class="nk-official__initials"');
+    expect(html).not.toContain('unitedstates.github.io');
+    const mayor = await getFull('/?office=mayor');
     const m = mayor.slice(mayor.indexOf('<a class="nk-official official official--scored" href="/zohran-mamdani/"'));
     expect(m.slice(0, m.indexOf('</a>'))).not.toContain('official__party');
     expect(m.slice(0, m.indexOf('</a>'))).toContain('src="/img/mamdani-portrait.jpg"');
   });
 
-  it('office filters, search and pager work together from query params', async () => {
-    const senate = await getFull('/?office=senate');
-    expect(senate).toContain('Showing <span class="num">1 to 12</span> of <span class="num">100</span>');
-    expect(senate).toMatch(/<a href="\/\?office=senate#people" aria-current="true">Senate<\/a>/);
-    const p2 = await getFull('/?office=senate&page=2');
-    expect(p2).toContain('Showing <span class="num">13 to 24</span> of <span class="num">100</span>');
-    expect(p2).toContain('href="/?office=senate&amp;page=3#people" rel="next"');
-    expect(p2).toContain('href="/?office=senate#people" rel="prev"');
-    const last = await getFull('/?office=senate&page=999');
-    expect(last).toContain('Showing <span class="num">97 to 100</span> of <span class="num">100</span>');
-    expect(last).not.toContain('rel="next"');
-    const ny = await getFull('/?office=house&q=new+york');
-    expect(ny).toMatch(/people match “new york”/);
-    expect(ny).toContain('<input type="hidden" name="office" value="house">');
-    expect(ny).toContain('href="/?q=new+york&amp;office=house&amp;page=2#people"');
+  it('office filters and search work together from query params', async () => {
+    const mayors = await getFull('/?office=mayor');
+    expect(heads(mayors)).toEqual(['mayor', 'former-mayors']);
+    expect(mayors).toMatch(/<a href="\/\?office=mayor#people" aria-current="true">Mayor<\/a>/);
+    expect(cards(mayors)).toEqual(['zohran-mamdani', 'bill-de-blasio', 'eric-adams']);
+    const borough = await getFull('/?office=borough');
+    expect(heads(borough)).toEqual(['borough']);
+    expect(cards(borough)).toHaveLength(5);
+    const citywide = await getFull('/?office=citywide');
+    expect(cards(citywide).sort()).toEqual(['jumaane-williams', 'mark-levine']);
     const council = await getFull('/?office=council');
-    expect(council).toContain('of <span class="num">51</span>');
+    expect(council).toContain('Showing all <span class="num">51</span>');
+    const bk = await getFull('/?office=council&q=brooklyn');
+    expect(bk).toMatch(/people match “brooklyn”/);
+    expect(bk).toContain('<input type="hidden" name="office" value="council">');
+    expect(cards(bk).every((id) => roster.find((p) => p.id === id).borough?.startsWith('brooklyn'))).toBe(true);
     const scored = await getFull('/?scored=1');
     expect(cards(scored)).toEqual(['zohran-mamdani', 'bill-de-blasio', 'eric-adams']);
     expect(await getFull('/?office=bogus')).toMatch(/<a href="\/#people" aria-current="true">All<\/a>/);
+    expect(await getFull('/?office=senate')).toMatch(/<a href="\/#people" aria-current="true">All<\/a>/);
   });
 
-  it('ZIP lookup adds the House member from the ZCTA when that data exists', async () => {
+  it('ZIP lookup finds the mayor, citywide officials and the borough president', async () => {
     const html = await getFull('/?zip=11201');
-    expect(html).toContain('11201 is in New York City.');
-    expect(html).toMatch(/House member/);
-    expect(html).toContain('from the Census area with this number');
-    // only the mayor in office today, never a former mayor
+    expect(html).toContain('11201 is in New York City in Brooklyn. These officials serve it:');
     expect(html).toContain('href="/zohran-mamdani/">Zohran Mamdani</a>, Mayor of New York City');
+    expect(html).toContain('href="/antonio-reynoso/">Antonio Reynoso</a>, Brooklyn Borough President');
+    expect(html).toContain('href="/jumaane-williams/">Jumaane Williams</a>, Public Advocate of New York City');
+    expect(html).toContain('href="/mark-levine/">Mark Levine</a>, New York City Comptroller');
+    expect(html).not.toContain('href="/donovan-richards/">Donovan Richards</a>, Queens');
+    // only the mayor in office today, never a former mayor
     expect(html).not.toContain('href="/eric-adams/">Eric Adams</a>, Mayor');
     expect(html).not.toContain('href="/bill-de-blasio/">Bill de Blasio</a>, Mayor');
-    expect(html).not.toMatch(/not built|isn['’]t built|aren['’]t built/i);
+    expect(html).not.toMatch(/House member|Representative|Census area/);
+    expect(html).toContain('council.nyc.gov/districts');
+    for (const [zip, who] of [['10001', 'brad-hoylman-sigal'], ['10451', 'vanessa-l-gibson'], ['10301', 'vito-fossella'], ['11372', 'donovan-richards']]) {
+      expect(await getFull(`/?zip=${zip}`), zip).toContain(`href="/${who}/"`);
+    }
   });
 
-  it('home render stays small: only 12 cards even for the full roster', async () => {
-    const html = await getFull('/?office=house');
-    expect(cards(html)).toHaveLength(12);
-    expect(html.length).toBeLessThan(80_000);
+  it('no page shows a U.S. Representative or U.S. Senator', async () => {
+    for (const path of ['/', '/?office=senate', '/?office=house', '/?q=senator', '/?q=representative', '/?q=cantwell', '/?zip=11372', '/about-the-score/', '/methodology/', '/credits/']) {
+      const html = await getFull(path);
+      expect(html, path).not.toMatch(/U\.S\. (Representative|Senator)|member of Congress|members of Congress|congress\.gov|unitedstates/i);
+    }
+    expect(await getFull('/?q=cantwell')).toContain('No one we track matches');
+  });
+
+  it('old member URLs are the shared 404', async () => {
+    for (const path of ['/B001314/', '/C000127/', '/c000127/', '/B001314/data.json', '/data/congress/votes.json']) {
+      const res = await full.fetch(new Request(`https://promises.example${path}`));
+      expect(res.status, path).toBe(404);
+      expect(await res.text(), path).toContain('Page not found');
+    }
+  });
+
+  it('home render stays small', async () => {
+    expect(boroughOfZip('99999')).toBe(null);
+    expect((await getFull('/')).length).toBeLessThan(120_000);
   });
 });
 
@@ -480,36 +499,9 @@ describe('section counts and robots.txt', () => {
   });
 });
 
-describe('roster votes and bills behind See the details', () => {
-  it('copies official vote questions, positions, results, dates and source URLs', () => {
-    const html = votesDetails([{
-      voteId: 'house-119-1-2',
-      position: 'Aye',
-      question: 'On Passage',
-      result: 'Passed',
-      date: '2025-01-03',
-      sourceUrl: 'https://clerk.house.gov/evs/2025/roll002.xml',
-    }]);
-    expect(html).toContain('<summary>See the votes</summary>');
-    expect(html).toContain('Aye');
-    expect(html).toContain('On Passage');
-    expect(html).toContain('Passed');
-    expect(html).toContain('https://clerk.house.gov/evs/2025/roll002.xml');
-  });
-
-  it('copies official bill titles and CRS summaries, and invents nothing when a summary is missing', () => {
-    const html = billsDetails({
-      sponsor: [{ id: '119-hr-1', title: 'Example Jobs Act', url: 'https://www.congress.gov/bill/119th-congress/house-bill/1', latestActionDate: '2025-02-01', latestAction: 'Became Public Law', summary: 'CRS text', summarySource: 'CRS' }],
-      cosponsor: [],
-    });
-    expect(html).toContain('Example Jobs Act');
-    expect(html).toContain('CRS text');
-    expect(html).toContain('https://www.congress.gov/bill/119th-congress/house-bill/1');
-    expect(billsDetails({ sponsor: [], cosponsor: [] })).toBe('');
-  });
-
-  it('prints a House district in the office line without a raw chamber slug', () => {
-    expect(officeLine({ office: 'U.S. Representative', chamber: 'house', state: 'AL', district: '4' })).toBe('U.S. Representative, AL-4');
+describe('office line', () => {
+  it('prints the borough in the office line without a raw chamber slug', () => {
+    expect(officeLine({ office: 'New York City Council Member', chamber: 'nyc-city-council', borough: 'brooklyn', district: '33' })).toBe('New York City Council Member, Brooklyn');
     expect(officeLine({ office: 'Mayor of New York City' })).toBe('Mayor of New York City');
   });
 });
