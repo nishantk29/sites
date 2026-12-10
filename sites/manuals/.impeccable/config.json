@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-10T12:00:00.000Z",
+        "reason": "Geist is the one shared face for every site and game (AGENTS.md, Design rules), so the detector should not flag it."
+      }
+    ]
+  }
+}

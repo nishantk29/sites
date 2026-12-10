@@ -1,0 +1,531 @@
+[
+  {
+    "brand": "Sony",
+    "model": "WH-1000XM5",
+    "aliases": [
+      "WH1000XM5",
+      "WH-1000XM5SA"
+    ],
+    "category": "Headphones",
+    "support_url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm5",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Help Guide",
+        "url": "https://helpguide.sony.net/mdr/wh1000xm5/v1/en/print.pdf",
+        "bytes": 2531165,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Sony",
+    "model": "WF-1000XM5",
+    "aliases": [
+      "WF1000XM5"
+    ],
+    "category": "Earbuds",
+    "support_url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Help Guide",
+        "url": "https://helpguide.sony.net/mdr/2963/v1/en/print.pdf",
+        "bytes": 3141263,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Sony",
+    "model": "PlayStation 5",
+    "aliases": [
+      "PS5",
+      "CFI-2015"
+    ],
+    "category": "Game Console",
+    "support_url": "https://www.playstation.com/en-us/support/hardware/manuals",
+    "docs": [
+      {
+        "type": "safety",
+        "lang": "en",
+        "title": "CFI-2015A/B Safety Guide",
+        "url": "https://playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps5-docs/2000ab/CFI-20XX_PS5_Safety_Guide_Web$en.pdf",
+        "bytes": 1680475,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "safety",
+        "lang": "en",
+        "title": "CFI-2015B-30 Safety Guide",
+        "url": "https://playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps5-docs/2000ab/CFI-20XX-B30_PS5_Safety_Guide_Web$en.pdf",
+        "bytes": 1640629,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Bose",
+    "model": "QuietComfort Ultra Headphones",
+    "aliases": [
+      "QC Ultra Headphones",
+      "QuietComfort Ultra"
+    ],
+    "category": "Headphones",
+    "support_url": "https://www.bose.com/support",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Owner's Guide",
+        "url": "https://assets.bosecreative.com/m/8f024ac3c0159c1/original/884885_OG_QCUH-HEADPHONEARN_en.pdf",
+        "bytes": 1633576,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Bose",
+    "model": "SoundLink Flex",
+    "aliases": [
+      "SoundLink Flex Bluetooth Speaker"
+    ],
+    "category": "Bluetooth Speaker",
+    "support_url": "https://worldwide.bose.com/Support/Flex",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Owner's Guide",
+        "url": "https://assets.bosecreative.com/m/43ab91c25d0ac95a/original/866666_OG_SLFLX-SPEAKERWIRELESS_enUS.pdf",
+        "bytes": 1541798,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quick Start Guide",
+        "url": "https://assets.bosecreative.com/m/2ed237bab6d422fa/original/866668_QSG_SLFLX-SPEAKERWIRELESS_ml.pdf",
+        "bytes": 915235,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Apple",
+    "model": "iPhone 16",
+    "aliases": [],
+    "category": "Smartphone",
+    "support_url": "https://support.apple.com/en-us/docs/iphone/301045",
+    "docs": [
+      {
+        "type": "other",
+        "lang": "en",
+        "title": "iPhone 16 Info",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/iphone-16-info.pdf",
+        "bytes": 92130,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Apple",
+    "model": "MacBook Air (13-inch, M3, 2024)",
+    "aliases": [
+      "MacBook Air M3"
+    ],
+    "category": "Laptop",
+    "support_url": "https://support.apple.com/en-us/docs/mac/301019",
+    "docs": [
+      {
+        "type": "other",
+        "lang": "en",
+        "title": "MacBook Air (13-inch, M3, 2024) Info",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/macbook-air-13inch-m3-2024-info.pdf",
+        "bytes": 120196,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Samsung",
+    "model": "Galaxy S25",
+    "aliases": [
+      "SM-S931B",
+      "SM-S931U"
+    ],
+    "category": "Smartphone",
+    "support_url": "https://www.samsung.com/uk/support/model/SM-S931BZKDEUB/",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Manual (Android 17)",
+        "url": "https://downloadcenter.samsung.com/content/UM/202610/20261007150317485/SM-S94X_S93X_S92X_S91X_UG_EU_17_Eng_Rev.1.0_260918.pdf",
+        "bytes": 1800749,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Manual (Android 16)",
+        "url": "https://downloadcenter.samsung.com/content/UM/202509/20250918175512357/SM-S93X_S92X_UG_EU_16_Eng_Rev.1.0_250912.pdf",
+        "bytes": 2824022,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "safety",
+        "lang": "en",
+        "title": "Safety Guide",
+        "url": "https://downloadcenter.samsung.com/content/UM/202610/20261002152207097/Safety_information_Rev.3.1.1_260701.pdf",
+        "bytes": 7425873,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Samsung",
+    "model": "RF28R7551SR",
+    "aliases": [
+      "RF28R7551SR/AA",
+      "28 cu. ft. 4-Door French Door Family Hub"
+    ],
+    "category": "French Door Refrigerator",
+    "support_url": "https://www.samsung.com/ca/support/model/RF28R7551SR/AC",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Manual",
+        "url": "https://downloadcenter.samsung.com/content/UM/202106/20210623104017265/FDR_AW3-14-FL-HUB_DA68-03894A-03_EN_MES_CFR.pdf",
+        "bytes": 34311553,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "spec-sheet",
+        "lang": "en",
+        "title": "RF28R7551SR Spec Sheet",
+        "url": "https://image-us.samsung.com/SamsungUS/samsung/us/home-appliance/pdf/08152019/RF28R7551SR_V6.pdf",
+        "bytes": 1406873,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "LG",
+    "model": "OLED65C4PUA",
+    "aliases": [
+      "OLED C4",
+      "OLED65C4",
+      "LG C4 65"
+    ],
+    "category": "OLED TV",
+    "support_url": "https://www.lg.com/us/support/product/lg-OLED65C4PUA.AUS",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Owner's Manual (Safety and Reference)",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3ZqKNuSnlIzLcwPZKia0Q",
+        "bytes": 5415547,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "GE Appliances",
+    "model": "GDT665SSNSS",
+    "aliases": [
+      "GDT665"
+    ],
+    "category": "Dishwasher",
+    "support_url": "https://products.geappliances.com/appliance/gea-specs/GDT665SSNSS/support",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Owner's Manual",
+        "url": "https://images.salsify.com/image/upload/s--sdJa7sbq--/36ad4624ca7e5f44fdf2157a66dd9a951db34305.pdf",
+        "bytes": 14339354,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Dyson",
+    "model": "V15 Detect",
+    "aliases": [
+      "SV22"
+    ],
+    "category": "Cordless Vacuum",
+    "support_url": "https://www.dyson.com/support/vacuum-cleaners/cordless/v15-detect",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Dyson V15 Detect vacuum user manual",
+        "url": "https://dyson.com/content/dam/dyson/maintenance/user-guides/en_US/vacuumcleaners/cordlessstickvacuums/sv22/447294-01.pdf",
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Dyson",
+    "model": "Airwrap multi-styler (HS05)",
+    "aliases": [
+      "Airwrap",
+      "HS05"
+    ],
+    "category": "Hair Styler",
+    "support_url": "https://www.dyson.com/support/hair-care/hair-stylers/airwrap",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Dyson Airwrap multi-styler user manual",
+        "url": "https://dyson.com/content/dam/dyson/maintenance/user-guides/en_US/personalcare/dysonairwrapstyler/hs05/400714-01.pdf",
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "iRobot",
+    "model": "Roomba j7",
+    "aliases": [
+      "Roomba j7+",
+      "j7"
+    ],
+    "category": "Robot Vacuum",
+    "support_url": "https://homesupport.irobot.com/s/article/843",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "j7 Series Owner's Guide",
+        "url": "https://prod-help-content.care.irobotapi.com/files/og-online-only/j7-robot-only-na-onlineonly.pdf",
+        "bytes": 4077910,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quick Start Guide",
+        "url": "https://prod-help-content.care.irobotapi.com/files/j_series/qsc/qsc-na.pdf",
+        "bytes": 446208,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Instant Pot",
+    "model": "Duo 7-in-1",
+    "aliases": [
+      "Duo",
+      "Instant Pot Duo"
+    ],
+    "category": "Multi-Cooker",
+    "support_url": "https://instantpot.com/pages/multi-cooker-product-manuals",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Instant Pot Duo User Manual",
+        "url": "https://help.instantpot.au/hc/en-nz/article_attachments/47723602012953",
+        "bytes": 2210092,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Breville",
+    "model": "the Barista Express (BES870)",
+    "aliases": [
+      "Barista Express",
+      "BES870XL",
+      "BES870"
+    ],
+    "category": "Espresso Machine",
+    "support_url": "https://www.breville.com/us/en/support.html",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Instruction Book (EN/FR-CA/ES-MX)",
+        "url": "https://assets.breville.com/BES870/BES870_USCM_IB_O22_LR.pdf",
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Canon",
+    "model": "EOS R6 Mark II",
+    "aliases": [
+      "R6 II",
+      "R6 Mark 2"
+    ],
+    "category": "Mirrorless Camera",
+    "support_url": "https://cam.start.canon/en/C012/index.html",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Advanced User Guide",
+        "url": "https://cam.start.canon/en/C012/manual/c012.pdf",
+        "bytes": 26022343,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Nikon",
+    "model": "Z6III",
+    "aliases": [
+      "Z6 III",
+      "Z 6III"
+    ],
+    "category": "Mirrorless Camera",
+    "support_url": "https://downloadcenter.nikonimglib.com/en/products/629/Z6III.html",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User's Manual",
+        "url": "https://download.nikonimglib.com/archive6/OWcSv00RuL6v06sIM3Y58JKX4096/Z6IIIUMEUR_(En)01.pdf",
+        "bytes": 2042240,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Reference Guide (PDF Edition)",
+        "url": "https://crossgate.nikonimglib.com/dsd_redirect/redirect.do?P=PhcOI95&R=dxHBG62&L=zPHBb07&O=iC8Oa00",
+        "bytes": 27647827,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Garmin",
+    "model": "Forerunner 265",
+    "aliases": [
+      "FR265",
+      "Forerunner 265S"
+    ],
+    "category": "Smartwatch",
+    "support_url": "https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/EN-US/index.html",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Forerunner 265 Series Watch Owner's Manual",
+        "url": "https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/EN-US/Forerunner_265_OM_EN-US.pdf",
+        "bytes": 6850240,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Fitbit",
+    "model": "Charge 6",
+    "aliases": [
+      "Fitbit Charge 6"
+    ],
+    "category": "Fitness Tracker",
+    "support_url": "https://support.google.com/googlehealth/answer/14253977",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Fitbit Charge 6 User Manual",
+        "url": "https://storage.googleapis.com/support-kms-prod/AWufNrCkd4ajxGNBv2B63iuRV5KGfFUeOlg5",
+        "bytes": 1530749,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Milwaukee",
+    "model": "M18 FUEL 1/2\" Drill/Driver (2903-20)",
+    "aliases": [
+      "2903-20",
+      "M18 FUEL Drill Driver"
+    ],
+    "category": "Power Tool",
+    "support_url": "https://www.milwaukeetool.com/products/2903-20",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Operator's Manual (2903-20, 2904-20)",
+        "url": "https://documents.milwaukeetool.com/58-14-9998d1.pdf",
+        "bytes": 6304840,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "other",
+        "lang": "en",
+        "title": "Parts List",
+        "url": "https://documents.milwaukeetool.com/54-06-2990.pdf",
+        "bytes": 1932914,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "HRX217 Lawn Mower (Type HZA)",
+    "aliases": [
+      "HRX217HZA",
+      "HRX217"
+    ],
+    "category": "Lawn Mower",
+    "support_url": "https://powerequipment.honda.com/support/owners-manuals/lawn-mowers/hrx",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Owner's Manual (MAGA 2680317 and up)",
+        "url": "https://cdn.powerequipment.honda.com/pe/pdf/manuals/00X31VH7L092.pdf",
+        "bytes": 2795421,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Initial Battery Charging",
+        "url": "https://cdn.powerequipment.honda.com/pe/pdf/manuals/pci54581b.pdf",
+        "bytes": 1179388,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "Camry Hybrid (2025)",
+    "aliases": [
+      "2025 Camry"
+    ],
+    "category": "Vehicle",
+    "support_url": "https://www.toyota.com/owners/warranty-owners-manuals/",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Multimedia Owner's Manual (OM06269U)",
+        "url": "https://assets.sia.toyota.com/publications/en/omnav-s/OM06269U/pdf/OM06269U.pdf",
+        "bytes": 5949778,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "other",
+        "lang": "en",
+        "title": "Warranty & Maintenance Guide 2025",
+        "url": "https://www.toyota.com/content/dam/toyota/brochures/pdf/2025/T-MMS-25Camry.pdf",
+        "bytes": 1486326,
+        "checked": "2026-12-10"
+      }
+    ]
+  }
+]
