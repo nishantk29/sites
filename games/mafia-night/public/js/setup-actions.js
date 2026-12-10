@@ -46,8 +46,9 @@ export function syncSetup() {
   const want = desiredRoles(st, S.ui.saved, n, v.limits.min);
   if (want && !sameList(want, v.config.roles)) push('roles', { type: 'setConfig', roles: want }); else delete last.roles;
   const a = S.ui.advanced; const cur = v.advanced || {};
-  if (a.dayTimer !== !!cur.dayTimer || a.hiddenSetup !== !!cur.hiddenSetup || a.cardOnDeath !== (v.config.rules?.revealOnDeath !== false)) {
-    push('adv', { type: 'setConfig', advanced: { dayTimer: a.dayTimer, hiddenSetup: a.hiddenSetup }, rules: { revealOnDeath: a.cardOnDeath }, revealPolicy: REVEAL_POLICY });
+  const noRepeat = a.doctorNoRepeat !== false;
+  if (a.dayTimer !== !!cur.dayTimer || a.hiddenSetup !== !!cur.hiddenSetup || a.cardOnDeath !== (v.config.rules?.revealOnDeath !== false) || noRepeat !== (v.config.rules?.doctorNoRepeat !== false)) {
+    push('adv', { type: 'setConfig', advanced: { dayTimer: a.dayTimer, hiddenSetup: a.hiddenSetup }, rules: { revealOnDeath: a.cardOnDeath, doctorNoRepeat: noRepeat }, revealPolicy: REVEAL_POLICY });
   } else delete last.adv;
   if (local) {
     const wantCfg = localDealConfig(st.deal, v.config.roles);

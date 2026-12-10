@@ -19,7 +19,7 @@ export function newTable(code = '', hostKey = '') {
 function newSeat(t, name, where, rng, extra = {}) {
   const used = new Set(t.seats.map((s) => s.colour));
   const colour = (R.COLOURS.find((c) => !used.has(c.id)) || R.COLOURS[0]).id;
-  return { id: `s${t.nextId++}`, name, colour, where, token: where === 'remote' ? randToken(rng) : undefined, money: R.START_MONEY, spent: 0, space: R.START_INCOME_SPACE, vp: R.START_VP, loans: 0, actions: 0, done: false, undo: [], ...extra };
+  return { id: `s${t.nextId++}`, name, colour, where, token: where === 'remote' ? randToken(rng) : undefined, money: R.START_MONEY, spent: 0, space: R.START_INCOME_SPACE, vp: R.START_VP, loans: 0, actions: 0, done: false, undo: [], owed: 0, ...extra };
 }
 
 export const levelOf = (s) => R.levelOfSpace(s.space);
@@ -30,7 +30,7 @@ function log(t, now, seat, text) {
   t.log.unshift({ t: now, seat: seat?.id ?? null, text });
   if (t.log.length > R.LOG_MAX) t.log.length = R.LOG_MAX;
 }
-const snap = (s) => ({ money: s.money, spent: s.spent, space: s.space, vp: s.vp, loans: s.loans, actions: s.actions });
+const snap = (s) => ({ money: s.money, spent: s.spent, space: s.space, vp: s.vp, loans: s.loans, actions: s.actions, owed: s.owed || 0 });
 
 /** Final ranking: VP, then highest income, then most money (rulebook tie-break). */
 export function ranking(t) {
@@ -178,7 +178,7 @@ function reduceOnce(t, actor, msg, rng, now) {
       const e = hostOnly(); if (e) return e;
       if (t.phase !== 'over') return err('The game isn’t over yet.');
       Object.assign(t, { phase: 'setup', era: 'canal', round: 1, rounds: 0, order: [], scores: null, final: null, log: [] });
-      for (const s of t.seats) Object.assign(s, { money: R.START_MONEY, spent: 0, space: R.START_INCOME_SPACE, vp: R.START_VP, loans: 0, actions: 0, done: false, undo: [] });
+      for (const s of t.seats) Object.assign(s, { money: R.START_MONEY, spent: 0, space: R.START_INCOME_SPACE, vp: R.START_VP, loans: 0, actions: 0, done: false, undo: [], owed: 0 });
       return ok();
     }
     default: break;
@@ -273,7 +273,7 @@ function reduceOnce(t, actor, msg, rng, now) {
           const s = seatById(t, p.id);
           if (p.level >= 0) { s.money += p.level; log(t, now, s, `${s.name} collected round ${t.round} income: £${p.level}.`); }
           else if (p.short === 0) { s.money -= p.pays; log(t, now, s, `${s.name} paid round ${t.round} income: £${p.pays}.`); }
-          else { const paid = s.money; s.money = 0; log(t, now, s, `${s.name} owed £${p.pays} and paid £${paid}. Short £${p.short}: sell industry tiles, then lose VP.`); }
+          else { const paid = s.money; s.money = 0; s.owed = (s.owed || 0) + p.short; log(t, now, s, `${s.name} owed £${p.pays} and paid £${paid}. Short £${p.short}: sell industry tiles, then settle it on the wallet.`); }
         }
       }
       for (const s of t.seats) s.undo = [];
@@ -316,6 +316,21 @@ function reduceOnce(t, actor, msg, rng, now) {
       if (t.era === 'canal') { t.era = 'rail'; t.round = 1; t.phase = 'turns'; log(t, now, null, 'Rail era started.'); }
       else { t.phase = 'over'; t.final = ranking(t); log(t, now, null, `Game over. ${seatById(t, t.final[0]).name} wins.`); }
       t.scores = null;
+      return ok();
+    }
+    case 'settle': { // pay a shortfall: what the sold tiles raised, then 1 VP per £1 still owed (never below 0 VP)
+      const e = need(); if (e) return e;
+      if (!IN_PLAY.includes(t.phase) && t.phase !== 'scoring') return err('You can’t do that right now.');
+      const short = seat.owed || 0;
+      if (!short) return err(`${seat.name} doesn’t owe anything.`);
+      if (!isInt(msg.tiles) || msg.tiles < 0 || msg.tiles > 999) return err('Type what the tiles sold for, £0 or more.');
+      const before = snap(seat);
+      const r = R.settleShortfall({ vp: seat.vp, short, tiles: msg.tiles });
+      seat.money += r.money; seat.vp = r.vp; seat.owed = 0;
+      seat.undo.push({ label: 'settle', snap: before }); if (seat.undo.length > R.UNDO_DEPTH) seat.undo.shift();
+      const vpText = r.vpLost ? ` Lost ${r.vpLost} VP.` : '';
+      const restText = r.unpaid ? ` Had no VP left for the last £${r.unpaid}.` : '';
+      log(t, now, seat, `${seat.name} settled a £${short} shortfall: tiles sold for £${msg.tiles}.${vpText}${restText}`);
       return ok();
     }
     // ---- fixes and undo --------------------------------------------------------------------------------------------
@@ -395,7 +410,7 @@ export function makeHost(t, seatId, key, now, how) {
 export function viewFor(t, viewer, connected = new Set()) {
   const seats = t.seats.map((s) => ({
     id: s.id, name: s.name, colour: s.colour, where: s.where, open: !!s.open, host: !!s.host, online: s.where === 'local' ? true : connected.has(s.id),
-    money: s.money, spent: s.spent, space: s.space, level: levelOf(s), vp: s.vp, loans: s.loans, actions: s.actions, done: s.done, canUndo: s.undo.length > 0,
+    money: s.money, spent: s.spent, space: s.space, level: levelOf(s), vp: s.vp, loans: s.loans, actions: s.actions, done: s.done, canUndo: s.undo.length > 0, owed: s.owed || 0,
   }));
   return {
     code: t.code, phase: t.phase, era: t.era, round: t.round, rounds: t.rounds, maxActions: t.phase === 'setup' ? 0 : maxActions(t), order: t.order.slice(),

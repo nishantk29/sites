@@ -25,7 +25,8 @@ export const MERCHANT_BONUS_MONEY = 5; // Warrington merchant beer bonus: +£5
 export const MERCHANT_BONUS_SPACES = 2; // Oxford merchant beer bonus: income marker +2 spaces
 
 // The Progress Track as printed on the board (Roxley, rulebook v2018.11): the marker starts on space 10 at £0, levels run
-// from −10 to 30, and the spaces per level widen as income grows. Checked 2026-12-10; RULES.md cites the source.
+// from −10 to 30, and the spaces per level widen as income grows. Checked 2026-12-10; RULES.md cites the source. Closed:
+// a second implementation (npow/brass-birmingham, gameData.js) gives the same level for every space 0 to 99.
 // Each row: [first space, last space, first level, spaces per level]. The last level (30) has 3 spaces: 97 to 99.
 export const INCOME_TRACK = [
   [0, 10, -10, 1],
@@ -38,6 +39,17 @@ export const INCOME_TRACK = [
 export const SCORING_HELPER = true;
 // Open question (seating): a dropped remote player's seat can move to the host phone after a confirm.
 export const ALLOW_SEAT_TAKEOVER = true;
+
+// A shortfall at income time (rulebook, Paying income): the player sells their own industry tiles for half their cost,
+// rounded down, then loses 1 VP for each £1 still owed. VP never goes below 0, and money ends at £0 (or at whatever the tiles
+// raised above the debt). The board decides which tiles; the app only needs what they sold for. Same as the open-source
+// npow/brass-birmingham resolveShortfall.
+export function settleShortfall({ vp, short, tiles }) {
+  const raised = Math.max(0, tiles);
+  const left = Math.max(0, short - raised);
+  const vpLost = Math.min(left, Math.max(0, vp));
+  return { money: Math.max(0, raised - short), vp: vp - vpLost, vpLost, unpaid: left - vpLost };
+}
 
 export const NAME_MAX = 20;
 export const LOG_MAX = 400; // entries kept in the table log

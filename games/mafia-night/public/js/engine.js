@@ -127,7 +127,9 @@ export function unidentifiedSlots(room) {
 }
 
 // House rules the Host can switch in the lobby.
-export const DEFAULT_RULES = { revealOnDeath: false, selfProtect: true, firstNightKill: true, dayStart: false };
+// doctorNoRepeat (on by default, Nishant 2026-12-10): a protector can't protect the same player two nights running. A room saved
+// before the setting existed has no key, so it reads as on too.
+export const DEFAULT_RULES = { revealOnDeath: false, selfProtect: true, firstNightKill: true, dayStart: false, doctorNoRepeat: true };
 // "Show a player's card when they die" was on by default until Oct 29 2026, so rooms made before then hold
 // revealOnDeath:true without the host ever choosing it. Only a room stamped with REVEAL_POLICY (new rooms, or a host who
 // turned the switch on with a build that sends the stamp) may reveal; everything else is treated as off. Game over still shows all.
@@ -384,6 +386,7 @@ export function stepScript(step, room) {
   if (step.hint) notes.push(step.hint);
   else if (step.kind === 'action' && step.actors.length === 1 && !step.key.startsWith('meeting:')) notes.push(`Tap ${nameOf(room, step.actors[0])} on the shoulder so only they wake.`);
   if (step.spent) notes.push('Used up: tap Skip.');
+  if (step.type === 'protect' && rulesOf(room).doctorNoRepeat && lastProtectOf(room, step)) notes.push(`Last night they protected ${nameOf(room, lastProtectOf(room, step))}. Picking them again saves nobody, so ask for someone else.`);
   if (step.type === 'execCheck') notes.push('Tap Reveal in the app, then show them the card.');
   else if (step.kind === 'action' && !step.spent) {
     notes.push(step.targets === 0 ? 'Tap their yes or no answer in the app.' : `Tap the ${step.targets > 1 ? `${step.targets} players` : 'player'} they point to.`);
@@ -550,6 +553,9 @@ export function log(room, text, opts = {}) {
 // actions: { [stepKey]: { targets: [playerId...], on?: boolean } }
 // The night order, one source of truth: the steps resolveNight walks (in this order), and the steps the Host's script
 // calls. The Host timeline is built from nightScript, so a test can hold the two to the same list.
+// Who a protect step protected last night. Keyed by the step's actors, so two Doctors each have their own.
+const protectKey = (s) => s.actors.join(',');
+export const lastProtectOf = (room, s) => room?.lastProtect?.[protectKey(s)] || null;
 export const resolveOrder = (room) => nightScript(room).filter((s) => s.kind === 'action' && s.type !== 'execCheck');
 export function resolveNight(room, actions, opts = {}) {
   const allSteps = nightScript(room).filter((s) => s.kind === 'action');
@@ -573,6 +579,21 @@ export function resolveNight(room, actions, opts = {}) {
     .filter((a) => nightVersion(room) < 2 || a.s.key === opts.ghost || a.s.actors.some((id) => playerById(room, id)?.alive))
     // v8: a used-up role is still called, but what the Host records for it does nothing and spends nothing.
     .filter((a) => !a.s.spent);
+
+  // No repeat protection: a protector's pick of the player they protected last night does nothing (the console says so).
+  // What each protector really protected tonight is kept for tomorrow night; a skip or an ignored repeat frees everyone.
+  if (rulesOf(room).doctorNoRepeat) {
+    for (const a of acts) {
+      if (a.s.type !== 'protect' || !a.targets[0] || a.targets[0] !== lastProtectOf(room, a.s)) continue;
+      a.repeat = true;
+      rep.notes.push(`${a.s.actors.map((id) => nameOf(room, id)).join(', ')} (${ROLE_BY_ID[a.s.roleId].name}) protected ${nameOf(room, a.targets[0])} last night too, so that pick saved nobody.`);
+    }
+  }
+  if (!opts.preview) {
+    const kept = {};
+    for (const a of acts) if (a.s.type === 'protect' && !a.repeat && a.targets[0]) kept[protectKey(a.s)] = a.targets[0];
+    room.lastProtect = kept;
+  }
 
   // usage
   room.usage ||= {};
@@ -616,7 +637,7 @@ export function resolveNight(room, actions, opts = {}) {
   // 3) protections
   const protectedSet = new Set(jailed);
   const protectedBy = {};
-  for (const a of active.filter((x) => x.s.type === 'protect')) { protectedSet.add(a.targets[0]); (protectedBy[a.targets[0]] ||= []).push(a.s.actors[0]); }
+  for (const a of active.filter((x) => x.s.type === 'protect' && !x.repeat)) { protectedSet.add(a.targets[0]); (protectedBy[a.targets[0]] ||= []).push(a.s.actors[0]); }
   const guardMap = {};
   for (const a of active.filter((x) => x.s.type === 'guard')) (guardMap[a.targets[0]] ||= []).push(a.s.actors[0]);
   const alertSet = new Set(active.filter((x) => x.s.type === 'alert').flatMap((a) => a.s.actors));

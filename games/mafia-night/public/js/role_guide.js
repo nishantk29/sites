@@ -64,6 +64,7 @@ export function roleGuide(roleId, rules = {}) {
     night.push(`${call}, open your eyes and ${act}.${a.uses !== Infinity && a.uses ? ` You can do this ${TIMES(a.uses)}.` : ''}`);
     if (LEARN[a.type]) night.push(LEARN[a.type](a));
     if (a.type === 'kill' && rules.firstNightKill === false) night.push('Nobody can kill on the first night.');
+    if (a.type === 'protect' && rules.doctorNoRepeat !== false) night.push('You can’t protect the same player two nights in a row.');
     if ((a.type !== 'protect' || rules.selfProtect === false) && a.type !== 'alert' && a.type !== 'clean' && a.targets) night.push('You can’t pick yourself.');
   }
   if (!night.length) night.push('Keep your eyes shut all night. Nobody will call you.');

@@ -173,6 +173,7 @@ function dealCard({ v, n, preset, st, adv, roles }) {
       ${sw('dayTimer', 'Day timer', 'Off: the table talks as long as it likes.')}
       ${sw('cardOnDeath', 'Show a player’s card when they die', 'Off: cards stay secret until the game ends.')}
       ${sw('hiddenSetup', 'Hidden setup', 'On: players never see the mix of roles.')}
+      ${sw('doctorNoRepeat', 'Doctor can’t protect the same player twice in a row', 'Off: the Doctor may protect the same player every night.')}
       <p class="muted">Saved on this phone for next time. Pinned to this game when you deal.</p></div>`;
 }
 

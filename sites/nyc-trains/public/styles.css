@@ -25,10 +25,13 @@ button, input { font: inherit; color: inherit; }
 /* Main */
 /* Same container as the shared top bar and footer, so the page shares their left and right edges. */
 main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin: 0 auto; padding: var(--page-top) 0 0; }
-/* Cards flow as balanced columns (masonry): a long Times Sq card and a short PATH card no
-   longer leave a tall empty hole beside the short one. Order runs down each column. */
-.cards { columns: 2 22rem; column-gap: var(--card-gap); }
-.cards > .card { break-inside: avoid; margin: 0 0 var(--card-gap); }
+/* Cards sit in explicit flex columns (see layoutCards in app.js): each card goes whole into the
+   shortest column, so a long Times Sq card and a short PATH card leave no hole, and no card can be
+   fragmented across columns (multicol painted a stray border bar). A lone card is one 36rem column. */
+.cards { display: flex; align-items: flex-start; gap: var(--card-gap); }
+.cards > .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--card-gap); }
+.cards[data-single="1"] { width: min(100%, 36rem); }
+.cards:empty { display: none; }
 
 .callout {
   margin: 0 0 var(--s4); padding: var(--s3) var(--s4); border: var(--line) solid var(--st-broken-text); border-radius: var(--r-panel);
@@ -64,7 +67,8 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 /* Next train big; the two after it on a small line beneath, right-aligned, so the column stays narrow. */
 .times { display: grid; justify-items: end; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-2); font-size: var(--fs-foot); line-height: 1.3; }
 .times .first { font-size: var(--fs-title3); font-weight: var(--w-heavy); color: var(--ink); line-height: 1.2; }
-.times .later { display: flex; gap: var(--s2); }
+.times .later { display: flex; gap: var(--s1); }
+.times .later > span + span::before { content: "\00b7"; margin-right: var(--s1); }
 
 /* Route bullets */
 .bullet {
@@ -100,20 +104,24 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .search { margin: var(--s2) var(--s4); }
 .note { margin: 0 var(--s4) var(--s2); font-size: var(--fs-sub); color: var(--ink-2); }
 .results { list-style: none; margin: 0; padding: 0 var(--s2) var(--s4); }
+.pick-row { border-radius: var(--r-control); }
+.pick-row:hover:has(.pick:not(:disabled)) { background: var(--fill); }
+.pick-lines { display: flex; flex-wrap: wrap; padding: 0 var(--s2) var(--s1); }
+/* A line bullet is a link to that line's page: the bullet stays small, the target is 44px. */
+.bullet-link { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); min-height: var(--tap); border-radius: var(--r-control); text-decoration: none; }
+.bullet-link:hover .bullet { outline: 2px solid var(--ink); outline-offset: 2px; }
 .pick {
   width: 100%; min-height: 56px; padding: var(--s2); display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s3); align-items: center;
   background: transparent; border: 0; border-radius: var(--r-control); text-align: left; cursor: pointer;
 }
-.pick:hover:not(:disabled) { background: var(--fill); }
 .pick:disabled { cursor: default; color: var(--ink-3); }
 .pick-name { font-size: var(--fs-body); font-weight: var(--w-medium); }
 .pick-where { color: var(--ink-2); }
 .pick-sys { font-size: var(--fs-foot); color: var(--ink-3); font-weight: var(--w-medium); }
-.pick-bullets { display: flex; flex-wrap: wrap; gap: var(--s1); grid-column: 1; }
-.pick-state { grid-row: 1 / span 2; grid-column: 2; font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink-3); }
-.pick-bullets .bullet.circle { width: 24px; height: 24px; font-size: var(--fs-sub); }
-.pick-bullets .bullet.diamond { width: 28px; height: 28px; font-size: var(--fs-sub); }
-.pick-bullets .bullet.pill { min-height: 24px; }
+.pick-state { grid-column: 2; font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink-3); }
+.pick-lines .bullet.circle { width: 24px; height: 24px; font-size: var(--fs-sub); }
+.pick-lines .bullet.diamond { width: 28px; height: 28px; font-size: var(--fs-sub); }
+.pick-lines .bullet.pill { min-height: 24px; }
 .none { padding: var(--s4) var(--s2); color: var(--ink-2); font-size: var(--fs-sub); }
 
 /* Tooltip: one shared element (#tip), flat and opaque, in the top layer so it sits over sheets. */
@@ -133,3 +141,32 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 /* Help and FAQ, credits and 404 use the shared text page (.nk-textpage); only the back link is Trains' own. */
 .help__back { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .nk-textpage .nk-notfound__list { padding: 0; }
+
+/* Line page: every station on one line, in order. */
+.line-page { display: grid; gap: var(--s4); align-content: start; }
+.line-page > * { margin: 0; }
+.line-head { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.line-head h1 { margin: 0; font-size: var(--fs-title1); line-height: var(--lh-title1); font-weight: var(--w-heavy); letter-spacing: var(--tr-title1); }
+.line-head .bullet.circle, .line-head .bullet.diamond { width: 48px; height: 48px; font-size: var(--fs-title3); }
+.line-head .bullet.pill { min-height: 40px; font-size: var(--fs-body); }
+.line-lede { margin: 0; color: var(--ink-2); }
+.line-status { min-height: 1.5em; color: var(--ink-2); font-size: var(--fs-sub); font-weight: var(--w-medium); }
+.line-sec { display: grid; gap: var(--s2); }
+.line-sec h2 { margin: var(--s4) 0 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); }
+.stns { list-style: none; margin: 0; padding: 0; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); box-shadow: var(--shadow); }
+.stns li + li { border-top: 1px solid var(--rule); }
+.stn { width: 100%; min-height: 56px; padding: var(--s2) var(--s4); display: grid; grid-template-columns: 1fr auto; gap: var(--s3); align-items: center; text-align: left; background: transparent; border: 0; cursor: pointer; }
+.stn:hover { background: var(--fill); }
+.stn[aria-disabled="true"] { cursor: default; color: var(--ink-3); }
+.stn[aria-disabled="true"]:hover { background: transparent; }
+.stn-name { display: block; font-size: var(--fs-body); font-weight: var(--w-medium); }
+.stn-note { display: block; font-size: var(--fs-foot); color: var(--ink-3); margin-top: var(--s1); }
+.stn-lines { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s2); }
+.stn-lines .bullet.circle { width: 24px; height: 24px; font-size: var(--fs-sub); }
+.stn-lines .bullet.diamond { width: 28px; height: 28px; font-size: var(--fs-sub); }
+.stn-state { font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink); min-width: 3.5em; text-align: right; }
+.stn[aria-disabled="true"] .stn-state { color: var(--ink-3); }
+.line-none { color: var(--ink-2); }
+
+/* In dark the shared card shadow is black on a near-black ground and vanishes: use the light ink, as the outline does. */
+@media (prefers-color-scheme: dark) { .card, .stns { box-shadow: 5px 5px 0 var(--ink); } }
