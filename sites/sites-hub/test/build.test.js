@@ -37,10 +37,11 @@ test('one hero card holds the brand, and each site name is a heading', () => {
   assert.equal((html.match(/<h3 class="card__name">/g) || []).length, sites.length);
 });
 
-test('the not-found page lists every site too, so a lost visitor is one tap from any of them', () => {
+test('the not-found page is the shared one: a button home and every site, so a lost visitor is one tap from any of them', () => {
   const missing = fs.readFileSync('public/404.html', 'utf8');
-  assert.match(missing, /<h1 class="hero__title">Page not found<\/h1>/);
-  for (const s of sites) assert.ok(missing.includes(`class="card" href="https://${s.host}.hatethespurs.com/"`), s.host);
+  assert.match(missing, /<h1>Page not found<\/h1>/);
+  assert.match(missing, /class="nk-btn nk-btn--primary" href="\/">Back to Hate the Spurs</);
+  for (const s of sites) assert.ok(missing.includes(`href="https://${s.host}.hatethespurs.com/"`), s.host);
 });
 
 test('the copy follows the writing rules: no em dashes, no all-caps words, no exclamation marks', () => {

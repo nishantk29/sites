@@ -46,22 +46,13 @@
   .card:hover,.card:active,.card:hover .card__arrow{transform:none}
 }
 
-/* credits page: one section per site; two columns from 60rem so the page uses the laptop width. The anchors land below the
-   sticky top bar. */
-.credits{display:grid;gap:var(--s6)}
-.credits__title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1)}
-.credits__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);max-width:60ch;margin-top:calc(-1 * var(--s3))}
-.credits__list{display:grid;gap:var(--s6) var(--s7)}
-.credit{display:grid;gap:var(--s3);align-content:start;padding-top:var(--s5);border-top:var(--line) solid var(--ink);scroll-margin-top:calc(var(--bar-h) + var(--s5))}
-.credit__title{font-size:var(--fs-title3);line-height:var(--lh-title3);letter-spacing:var(--tr-title3)}
-.credit__head{font-size:var(--fs-sub);font-weight:var(--w-medium);color:var(--ink-2)}
-.credit__list{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2);max-width:65ch}
-.credit a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.credit:target .credit__title{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
-@media (min-width:60rem){.credits__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* Help and FAQ: questions as headings, answers at a readable measure. */
-.help{display:grid;gap:var(--s3);align-content:start}
-.help>*{max-width:65ch}
-.help h2{font-size:var(--fs-title3);line-height:var(--lh-title3);margin-top:var(--s5)}
-.help a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* Credits, help and 404 use the shared text page (.nk-textpage in the design system). Credits adds only the groups inside a
+   site's section: a small heading with its list under it, groups a step apart. The anchors land below the sticky top bar. */
+/* the shared 404 list loses its bullet indent under the text page rule (kit nit: .nk-notfound__list is less specific than .nk-textpage ul) */
+.nk-textpage .nk-notfound__list{padding:0}
+.credit{gap:var(--s4);scroll-margin-top:calc(var(--bar-h) + var(--s5))}
+.credit__group{display:grid;gap:var(--s2);align-content:start}
+.credit__group h3{font-size:var(--fs-sub);color:var(--ink-2)}
+.credit__group ul{max-width:65ch}
+.nk-textpage a:not(.nk-btn){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.credit:target h2{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
