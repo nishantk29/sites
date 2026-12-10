@@ -20,7 +20,7 @@ test('nothing moves on arrival: no logo overlay, no FLIP, no transform or transi
   assert.doesNotMatch(html, /id="hand"|hand-logo|\.animate\(|hand-go/);
   assert.doesNotMatch(css, /#hand\b|hand-go/);
   for (const r of hubRules) assert.doesNotMatch(r.body, /transform|transition|infinite/, r.sel);
-  assert.ok(hubRules.some((r) => r.sel === '.hand.boot .home-hero > *,.hand.boot .home-paths > *,.hand.boot .more-games' && /animation:none/.test(r.body)));
+  assert.ok(hubRules.some((r) => r.sel === '.hand.boot .home-hero > *,.hand.boot .home-paths > *' && /animation:none/.test(r.body)));
 });
 test('reduced motion never gets html.hand, so nothing animates', () => {
   assert.match(html, /&&!matchMedia\("\(prefers-reduced-motion:reduce\)"\)\.matches\)d\.classList\.add\("hand"\)/);

@@ -12,8 +12,6 @@
   {"app":"games/odd-card","check":"how-to-play","reason":"the restyle of Mafia, Gilded, Odd Card and Quest fixes this"},
   {"app":"games/odd-card","check":"header","reason":"the restyle of Mafia, Gilded, Odd Card and Quest fixes this"},
   {"app":"games/odd-card","check":"not-found","reason":"the restyle of Mafia, Gilded, Odd Card and Quest fixes this"},
-  {"app":"games/quest-night","check":"how-to-play","reason":"the restyle of Mafia, Gilded, Odd Card and Quest fixes this"},
-  {"app":"games/quest-night","check":"header","reason":"the restyle of Mafia, Gilded, Odd Card and Quest fixes this"},
   {"app":"games/two-truths","check":"laptop","reason":"the site audit fixes this in its next pull requests"},
   {"app":"sites/front-page","check":"not-found","reason":"the front page is a preview with no live route yet"}
 ]

@@ -12,7 +12,7 @@ const { errorBody, crashHtml, FATAL, ENDED } = await import('../public/js/error-
 
 const HUB = 'https://gamenight.hatethespurs.com';
 const clean = (html) => { assert.doesNotMatch(html, /Error:|\n\s+at |TypeError|stack|undefined|\[object/); };
-const twoLinks = (html) => { assert.ok(html.includes(`href="${HUB}"`)); assert.ok(html.includes('href="/"')); assert.match(html, /Go to Game Night home/); assert.match(html, /Back to Quest Night home/); assert.match(html, /class="err-link" href="\/"/); };
+const twoLinks = (html) => { assert.ok(html.includes(`href="${HUB}"`)); assert.ok(html.includes('href="/"')); assert.match(html, /Go to Game Night home/); assert.match(html, /Back to Quest Night home/); assert.match(html, /class="f-btn f-btn--secondary" href="\/"/); };
 const env = (over = {}) => ({ ASSETS: { fetch: async () => new Response('nope', { status: 404 }) }, ROOM: { idFromName: (n) => n, get: () => ({ fetch: async () => new Response(null, { status: 404 }) }) }, ...over });
 const req = (path, init) => new Request('https://x.test' + path, init);
 
@@ -57,19 +57,22 @@ test('embedded ASSETS serves the 404 page for a missing file', () => {
 });
 test('wrangler serves the 404 page for unknown assets', () => assert.match(fs.readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'), /"not_found_handling": "404-page"/));
 test('public/404.html is in sync with the template', () => assert.equal(fs.readFileSync(new URL('../public/404.html', import.meta.url), 'utf8'), errorPage({ status: 404 })));
-test('404 copy: plain title, sentence-case Rubik title class', () => {
+test('404 copy and shell: plain sentence-case title in the kit error template (docs/design-standard.md)', () => {
   const h = errorPage({ status: 404 });
   assert.match(h, /<title>Page not found \| Quest Night<\/title>/);
-  assert.match(h, /<h1 class="err-title">Page not found<\/h1>/);
+  assert.match(h, /<h1 class="f-h2">Page not found<\/h1>/);
   assert.match(h, /The page you wanted isn’t here\. Head back to the games\./);
-  const css = fs.readFileSync(new URL('../public/redesign.css', import.meta.url), 'utf8');
-  assert.match(css, /\.err-title\{font-family:var\(--display-serif\);[^}]*text-transform:none/);
+  assert.match(h, /<body class="f-std">\n<a class="f-skip" href="#main">/);
+  assert.match(h, /<header class="f-header f-header--std">[\s\S]*class="f-header-home"[\s\S]*class="f-header-help"[\s\S]*<\/header>/);
+  assert.match(h, /<main id="main" class="f-error-page"><section class="f-box f-card">/);
+  assert.match(h, /<footer class="f-footer">/);
+  assert.ok(h.indexOf('href="/family.css"') > -1 && h.indexOf('href="/family.css"') < h.indexOf('href="/styles.css"'), 'the kit loads first');
 });
 test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h, /<script/); assert.match(h, /styles\.css/); });
 
 test('client error screens: bad code, expired, ended, closed all carry both buttons', () => {
   const all = [FATAL.noRoom('ZZZZZZ'), FATAL.closed, FATAL.gone, ENDED.host];
-  for (const e of all) { const h = errorBody(e); twoLinks(h); clean(h); assert.match(h, /btn big/); assert.match(h, /err-link/); assert.match(h, /<h1 class="err-title">/); assert.doesNotMatch(h, /phase-title|btn ghost/); }
+  for (const e of all) { const h = errorBody(e); twoLinks(h); clean(h); assert.match(h, /class="f-btn f-btn--primary"/); assert.match(h, /class="f-btn f-btn--secondary"/); assert.match(h, /<h1 class="f-h2">/); assert.match(h, /class="f-error-page"/); assert.doesNotMatch(h, /phase-title|class="btn/); }
   assert.match(errorBody(FATAL.noRoom('ZZZZZZ')), /no table with the code ZZZZZZ/);
 });
 test('error text is escaped', () => assert.doesNotMatch(errorBody({ title: '<img onerror=1>', line: '<b>' }), /<img|<b>/));
@@ -86,12 +89,13 @@ test('long disconnect keeps the banner and adds both home buttons; labels never 
   const app = fs.readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
   assert.match(app, /banner-lost' : ''\}" role="status">.*Reconnecting… Your seat and role are kept\.\$\{S\.connLong \? errorButtons\(\) : ''\}/);
   assert.match(app, /setTimeout\(\(\) => \{ if \(!S\.conn && !closed\) \{ S\.connLong = true; render\(\); \} \}, 20000\)/);
-  const css = fs.readFileSync(new URL('../public/redesign.css', import.meta.url), 'utf8');
-  assert.match(css, /\.err-actions \.btn\{[^}]*white-space:nowrap/);
+  // the buttons are the kit's, whose labels never wrap
+  const css = fs.readFileSync(new URL('../public/family.css', import.meta.url), 'utf8');
+  assert.match(css, /\.f-btn\{[^}]*white-space:nowrap/);
 });
-test('error page motion is scaled and gated for reduced motion', () => {
+test('error page has no motion of its own (the kit template is still)', () => {
   const h = errorPage({ status: 404 });
-  assert.match(h, /prefers-reduced-motion:no-preference/); assert.match(h, /280ms/); // within the 400ms budget (2026-10-29)
+  assert.doesNotMatch(h, /@keyframes|animation:|<style/);
 });
 test('service worker precaches the error screen module and 404 page', () => {
   const sw = fs.readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');

@@ -5,22 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found | Quest Night</title>
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0B0D">
-<style>html{background:#0B0B0D;color-scheme:dark}</style>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#17317E">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/theme.css">
-<link rel="stylesheet" href="/redesign.css">
-<style>.err-page{min-height:100svh;display:grid;align-content:center}
-.err-mark{display:block;text-align:center;font-family:var(--display-serif);font-size:var(--fs-lg);letter-spacing:.06em;color:var(--brass);padding-top:var(--s5)}
-.err-page .empty{gap:var(--s4);justify-items:center;text-align:center}
-@media (prefers-reduced-motion:no-preference){.err-page .empty>*{animation:err-rise 280ms var(--ease-out) both}.err-page .empty>:nth-child(2){animation-delay:40ms}.err-page .empty>:nth-child(3){animation-delay:80ms}}
-@keyframes err-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}</style>
 </head>
-<body>
-<div class="err-mark" aria-hidden="true">Quest Night</div>
-<main class="wrap fatal ended err-page"><div class="empty"><h1 class="err-title">Page not found</h1><p class="muted">The page you wanted isn’t here. Head back to the games.</p><div class="err-actions"><a class="btn big" href="https://gamenight.hatethespurs.com">Go to Game Night home</a><a class="err-link" href="/">Back to Quest Night home</a></div></div></main>
+<body class="f-std">
+<a class="f-skip" href="#main">Skip to content</a>
+<header class="f-header f-header--std">
+  <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+  <span class="f-header-title">Quest Night</span>
+  <a class="f-header-help" href="/#/rules">Help</a>
+</header>
+<main id="main" class="f-error-page"><section class="f-box f-card"><h1 class="f-h2">Page not found</h1><p class="f-text">The page you wanted isn’t here. Head back to the games.</p><div class="f-btn-row err-actions"><a class="f-btn f-btn--primary" href="https://gamenight.hatethespurs.com">Go to Game Night home</a><a class="f-btn f-btn--secondary" href="/">Back to Quest Night home</a></div></section></main>
+<footer class="f-footer"><div class="f-footer__in"><p class="f-muted">A Game Night game by Hate the Spurs. <a href="/fonts/LICENSE-geist.txt">Font licence</a></p></div></footer>
 </body>
 </html>

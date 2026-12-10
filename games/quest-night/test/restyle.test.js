@@ -22,10 +22,10 @@ test('one display face: Geist. No other face is declared or named in the game', 
   }
   // 'Segoe UI' is only a system fallback at the end of a stack, never a declared face
   for (const f of named) assert.ok(['Geist', 'Segoe UI'].includes(f), `unexpected font name: ${f}`);
-  assert.match(rd('styles.css'), /--font-display:"Geist"/);
-  assert.match(rd('styles.css'), /--font-ui:"Geist"/);
-  assert.match(rd('redesign.css'), /--display-serif:"Geist"/);
-  assert.match(rd('theme.css'), /--font-display:"Geist"/);
+  // the game names no face of its own: the display font is the kit's Geist UI stack
+  assert.match(rd('styles.css'), /--f-display-font:var\(--f-ui-font\)/);
+  assert.match(rd('family.css'), /--f-ui-font:"Geist"/);
+  for (const f of ['styles.css', 'theme.css', 'redesign.css', 'setup.css', 'fx.css', 'motion.css', 'print.css']) assert.doesNotMatch(strip(rd(f)), /@font-face|--font-display|--font-ui|--display-serif/, f);
 });
 
 test('index.html preloads only the Geist file (no Rubik or Cinzel) and loads the kit first', () => {
@@ -38,18 +38,23 @@ test('index.html preloads only the Geist file (no Rubik or Cinzel) and loads the
 test('the five per-game variables are set on :root, and the light theme redefines the page and ink', () => {
   const top = /:root\{([^}]*)\}/.exec(strip(rd('styles.css')))[1];
   for (const v of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.match(top, new RegExp(v + ':'), v);
-  assert.match(strip(rd('styles.css')), /@media \(prefers-color-scheme:light\)\{\s*:root:not\(\[data-theme="dark"\]\)\{/);
-  assert.match(strip(rd('styles.css')), /:root\[data-theme="light"\]\{/);
+  // only the five variables (and color-scheme) are set on :root, anywhere in the game's own CSS
+  for (const f of ['styles.css', 'theme.css', 'redesign.css', 'setup.css', 'fx.css', 'motion.css']) for (const m of strip(rd(f)).matchAll(/:root[^{]*\{([^}]*)\}/g)) for (const d of m[1].split(';').map((x) => x.trim()).filter(Boolean)) assert.match(d, /^(--f-accent|--f-on-accent|--f-display-font|--f-bg|--f-ink|color-scheme):/, `${f}: ${d}`);
+  assert.match(strip(rd('styles.css')), /@media \(prefers-color-scheme:light\)\{\s*:root\{--f-bg:#E9EEF9;--f-ink:#0E1F55;/);
   assert.match(rd('styles.css'), /--f-bg:#17317E/);
   assert.match(rd('styles.css'), /--f-bg:#E9EEF9/);
 });
 
 test('buttons use the three looks only: gold primary, outlined secondary, red-outlined danger; field radius, no pills', () => {
-  const s = strip(rd('styles.css')) + strip(rd('theme.css'));
-  assert.match(rule(s, '.btn.big'), /background:var\(--brass\)/, 'primary is filled');
-  assert.match(rule(s, '.btn'), /background:transparent/, 'secondary is outlined');
-  assert.match(rule(s, '.btn.danger'), /color:var\(--mafia\)/, 'danger is red');
-  assert.match(rule(s, '.btn.danger'), /background:transparent/, 'danger is outlined, not filled');
+  // the looks are the kit's f-btn; the game defines no button look of its own
+  const s = ['styles.css', 'theme.css', 'redesign.css', 'setup.css', 'fx.css', 'motion.css'].map((f) => strip(rd(f))).join('\n');
+  assert.doesNotMatch(s, /(^|[}\s,])\.btn[.\s{:,[]/m, 'no .btn rules left');
+  const k = strip(rd('family.css'));
+  assert.match(k, /\.f-btn--primary\{[^}]*background:var\(--f-accent\)/, 'primary is filled');
+  assert.match(k, /\.f-btn--secondary\{[^}]*background:transparent/, 'secondary is outlined');
+  assert.match(k, /\.f-btn--danger\{[^}]*background:transparent/, 'danger is outlined, not filled');
+  const js = fs.readdirSync(path.join(pub, 'js')).filter((f) => f.endsWith('.js')).map((f) => rd('js/' + f)).join('\n');
+  assert.doesNotMatch(js, /class="[^"]*(?<![\w-])btn(?![\w-])/, 'no old btn class in the markup');
   // the kit defines --f-r-pill (999px) for completeness; no rule may use it
   assert.doesNotMatch(css(), /var\(--f-r-pill\)|var\(--r-pill\)|border-radius:[^;}]*999px/, 'no pill radius is used');
   assert.doesNotMatch(s, /\.btn\{[^}]*var\(--quiet\)/, 'no quiet-fill button');
@@ -59,7 +64,9 @@ test('tap targets are 44px or more: the seg and tiny link sizes in source, the b
   const s = strip(rd('styles.css'));
   assert.match(rule(s, '.seg.mini button'), /min-height:44px/);
   assert.match(rule(s, '.link.tiny'), /min-height:44px/);
-  assert.match(rule(s, '.btn'), /min-height:(4[4-9]|[5-9]\d)px/);
+  assert.match(rule(s, '.seg button'), /min-height:44px/);
+  assert.match(strip(rd('family.css')), /\.f-btn\{[^}]*min-height:var\(--f-btn-h-sm\)/);
+  assert.match(rd('family.css'), /--f-btn-h-sm:(4[4-9]|[5-9]\d)px/);
 });
 
 test('no text is set in all caps, and no gradient sits on a button', () => {
@@ -70,22 +77,26 @@ test('no text is set in all caps, and no gradient sits on a button', () => {
   assert.doesNotMatch(strip(rd('styles.css')) + strip(rd('theme.css')), /\.btn[^{]*\{[^}]*gradient\(/);
 });
 
-test('home: one primary "Host", "Join", "Rules and FAQ", and a one-line tagline with the player count', () => {
+test('home: one primary "Host", "Join", "Questions and answers", and a one-line tagline with the player count', () => {
   const app = rd('js/app.js');
-  assert.match(app, /<h2 class="path-title">Host<\/h2>/);
-  assert.match(app, /<h2 class="path-title">Join<\/h2>/);
+  assert.match(app, /<h2 class="f-card__title path-title">Host<\/h2>/);
+  assert.match(app, /<h2 class="f-card__title path-title">Join<\/h2>/);
   assert.match(app, /data-a="host">Host<\/button>/);
   assert.match(app, /data-a="goJoin">Join<\/button>/);
-  assert.match(app, /<b>Rules and FAQ<\/b>/);
-  assert.match(app, /class="lede">A party game of quests and hidden traitors, played on phones\.</);
-  assert.match(app, /class="home-count">5 to 10 players</);
-  assert.equal((app.match(/class="btn big"/g) || []).length >= 1, true, 'one primary on the home screen');
+  assert.match(app, /<span class="f-row__main">Questions and answers<\/span>/);
+  assert.match(app, /class="f-lede lede">A party game of quests and hidden traitors, played on phones\.</);
+  assert.match(app, /class="f-text home-count">5 to 10 players</);
+  const home = app.slice(app.indexOf('function home('), app.indexOf('function rulesPage('));
+  assert.ok(home.length > 100, 'found home()');
+  assert.equal((home.match(/class="f-btn f-btn--primary"/g) || []).length, 1, 'one primary on the home screen');
 });
 
-test('home: the back link to All games is still there, at the top left', () => {
+test('home: the back link to All games is still there, at the top left (the standard header)', () => {
   const app = rd('js/app.js');
-  assert.match(app, /<nav class="home-nav" aria-label="Game Night"><a class="hub-link" href="\$\{HUB\}">\$\{CHEV_L\}All games<\/a><\/nav>/);
-  assert.match(app, /const HUB = 'https:\/\/gamenight\.hatethespurs\.com\/';/);
+  assert.match(app, /return `\$\{stdHeader\(\)\}<main id="main" class="f-wrap home">/);
+  const hdr = rd('js/error-screen.js');
+  assert.match(hdr, /<header class="f-header f-header--std">\n  <a class="f-header-home" href="\$\{HUB_URL\}\/">All games<\/a>/);
+  assert.match(hdr, /export const HUB_URL = 'https:\/\/gamenight\.hatethespurs\.com';/);
 });
 
 test('the kit copy is the same as packages/game-kit (sync-kit already checks this; the family file is not empty)', () => {
