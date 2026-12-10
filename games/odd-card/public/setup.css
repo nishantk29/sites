@@ -149,3 +149,6 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .pre .mix{align-items:center}
 /* grid-mode mark: a flat square, not a pattern */
 .gicon{width:30px;height:30px;border-radius:var(--f-r-inset);background:var(--ink);opacity:.85}
+
+/* seat order inside the setup carousel (the list and help styles are in styles.css) */
+.seatsec{display:grid;gap:var(--s2)}

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { newRoom, reduce, viewForPlayer, broadcastPlan, tallyVotes, endedNow, socketsToDrop } from '../public/js/room.js';
+import * as E from '../public/js/engine.js';
 
 const seeded = seed => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 const must = r => { assert.ok(r.ok, r.error); return r; };
@@ -382,7 +383,8 @@ test('room: host-only laps and play settings are validated, in the lobby only', 
   const t = lobby(4);
   assert.deepEqual([t.room.settings.laps, t.room.settings.play], [2, 'full']);
   assert.match(act(t.room, t.ids[1], { type: 'settings', laps: 1 }).error, /Host/);
-  assert.match(act(t.room, t.host, { type: 'settings', laps: 3 }).error, /one or two/i);
+  for (const bad of [0, 6, 2.5, '3', null]) assert.match(act(t.room, t.host, { type: 'settings', laps: bad }).error, /1–5/);
+  for (const laps of [1, 2, 3, 4, 5]) { must(act(t.room, t.host, { type: 'settings', laps })); assert.equal(t.room.settings.laps, laps); }
   assert.match(act(t.room, t.host, { type: 'settings', play: 'x' }).error, /Deal only/);
   must(act(t.room, t.host, { type: 'settings', laps: 1, play: 'deal' }));
   assert.deepEqual(viewForPlayer(t.room, t.ids[2]).settings, { mode: 'classic', target: 6, laps: 1, play: 'deal' });
@@ -390,8 +392,8 @@ test('room: host-only laps and play settings are validated, in the lobby only', 
   assert.match(act(t.room, t.host, { type: 'settings', laps: 2 }).error, /lobby/);
 });
 
-test('room: one lap shows n turns, then the vote; two laps show 2n turns', () => {
-  for (const [laps, mult] of [[1, 1], [2, 2]]) {
+test('room: each lap adds n turns, then the vote', () => {
+  for (const [laps, mult] of [[1, 1], [2, 2], [3, 3], [5, 5]]) {
     const t = startedWith(5, { laps });
     t.ids.forEach(id => must(act(t.room, id, { type: 'ready' })));
     must(act(t.room, t.host, { type: 'begin' }));
@@ -477,4 +479,186 @@ test('room: a deal-only room with local seats still passes the phone for each ca
   must(act(t.room, t.host, { type: 'begin' }));
   assert.equal(t.room.phase, 'table');
   assert.equal(viewForPlayer(t.room, t.host).localPass, null);
+});
+
+// ---- seating: the Host reorders the table -----------------------------------------
+const seatIds = (t, id = t.host) => viewForPlayer(t.room, id).players.map(p => p.id);
+const move = (t, id, dir, who = t.host) => act(t.room, who, { type: 'moveSeat', id, dir });
+const speakerOf = (t, id = t.host) => viewForPlayer(t.room, id).game.speaker;
+const gameViews = t => t.ids.map(id => viewForPlayer(t.room, id));
+// What a phone is allowed to learn about the round, with the seat order left out.
+const secretsOnly = v => JSON.stringify({ secret: v.secret, localPass: v.localPass });
+
+test('seating: in the lobby the Host moves a player up or down and every phone sees the new order', () => {
+  const t = lobby(5);
+  assert.deepEqual(seatIds(t), t.ids, 'join order to begin with');
+  must(move(t, t.ids[2], -1));
+  assert.deepEqual(seatIds(t), [t.ids[0], t.ids[2], t.ids[1], t.ids[3], t.ids[4]]);
+  must(move(t, t.ids[0], 1));
+  assert.deepEqual(seatIds(t, t.ids[4]), [t.ids[2], t.ids[0], t.ids[1], t.ids[3], t.ids[4]], 'another phone sees the same order');
+  assert.deepEqual(viewForPlayer(t.room, t.ids[3]).players.map(p => p.seat), [0, 1, 2, 3, 4]);
+  for (const m of broadcastPlan(t.room, t.ids.map(id => ({ ws: id, who: 'player', playerId: id })), new Set(t.ids))) assert.deepEqual(m.msgs[0].view.players.map(p => p.id), seatIds(t));
+});
+
+test('seating: only the Host, only up or down, only a player in the room; the ends do nothing', () => {
+  const t = lobby(4);
+  assert.match(move(t, t.ids[2], -1, t.ids[1]).error, /Host/);
+  assert.match(act(t.room, null, { type: 'moveSeat', id: t.ids[1], dir: 1 }).error, /Host/);
+  for (const dir of [0, 2, -2, '1', null, undefined, 1.5]) assert.match(move(t, t.ids[1], dir).error, /up or down/);
+  assert.match(move(t, 'p99', 1).error, /isn’t in this room/);
+  const before = seatIds(t);
+  must(move(t, t.ids[0], -1)); must(move(t, t.ids[3], 1));
+  assert.deepEqual(seatIds(t), before, 'first up and last down change nothing');
+});
+
+test('seating: the lobby order is the seat order the game starts with, and it survives a restart', () => {
+  const t = lobby(5);
+  must(move(t, t.ids[4], -1)); must(move(t, t.ids[4], -1)); must(move(t, t.ids[4], -1)); must(move(t, t.ids[4], -1));
+  const want = [t.ids[4], ...t.ids.slice(0, 4)];
+  assert.deepEqual(seatIds(t), want);
+  must(act(t.room, t.host, { type: 'start' }, t.rng));
+  assert.deepEqual(E.seatsOf(g(t)).map(i => t.room.order[i]), want, 'the engine ring is the lobby order');
+  assert.deepEqual(seatIds(t), want);
+  must(act(t.room, t.host, { type: 'restart' }));
+  assert.deepEqual(seatIds(t), want, 'back in the lobby the order is kept');
+  must(move(t, t.ids[1], -1));
+  must(act(t.room, t.host, { type: 'start' }, t.rng));
+  assert.equal(E.seatsOf(g(t)).map(i => t.room.order[i])[0], t.ids[4]);
+});
+
+test('seating: players who join or are removed slot in at the end and out without breaking the order', () => {
+  const t = lobby(4);
+  must(move(t, t.ids[3], -1));
+  const late = must(reduce(t.room, {}, { type: 'join', name: 'Late' })).data.playerId;
+  assert.deepEqual(seatIds(t), [t.ids[0], t.ids[1], t.ids[3], t.ids[2], late]);
+  must(act(t.room, t.host, { type: 'kick', id: t.ids[1] }));
+  assert.deepEqual(seatIds(t), [t.ids[0], t.ids[3], t.ids[2], late]);
+  const local = must(act(t.room, t.host, { type: 'addLocal', name: 'Cleo' })).data.playerId;
+  assert.equal(seatIds(t).at(-1), local);
+});
+
+test('seating: a room saved before seating existed reads as join order and can be reordered', () => {
+  const t = lobby(4);
+  delete t.room.seats;
+  assert.deepEqual(seatIds(t), t.ids);
+  must(move(t, t.ids[1], 1));
+  assert.deepEqual(seatIds(t), [t.ids[0], t.ids[2], t.ids[1], t.ids[3]]);
+  const u = started(5); delete u.room.seats; // started before seating: its game has no ring
+  must(move(u, u.ids[0], 1));
+  assert.equal(seatIds(u)[1], u.ids[0]);
+});
+
+test('seating mid-game: the turn stays with the same player, clues given stand, nobody is skipped or repeated', () => {
+  for (const laps of [1, 2, 3]) {
+    const t = startedWith(6, { laps });
+    toClues(t);
+    const turn0 = t.room.game.round.turn;
+    must(act(t.room, t.host, { type: 'clueDone' })); must(act(t.room, t.host, { type: 'clueDone' }));
+    const speaker = speakerOf(t), turn = t.room.game.round.turn;
+    const spoken = Array.from({ length: turn }, (_, k) => viewForPlayer(t.room, t.ids[0]).game.speaker && E.clueSeat(g(t).round, 6, k));
+    // move people around while the turn is in progress
+    must(move(t, t.ids[0], 1)); must(move(t, t.ids[5], -1)); must(move(t, t.ids[3], -1)); must(move(t, speaker, -1));
+    assert.equal(t.room.phase, 'clues'); assert.equal(g(t).round.turn, turn); assert.ok(turn > turn0);
+    for (const id of t.ids) assert.equal(speakerOf(t, id), speaker, 'every phone still shows the same speaker');
+    assert.deepEqual(Array.from({ length: turn }, (_, k) => E.clueSeat(g(t).round, 6, k)), spoken, 'clues already given stand');
+    // finish the round: each player gives exactly `laps` clues
+    const given = {};
+    while (t.room.phase === 'clues') {
+      const id = speakerOf(t); given[id] = (given[id] || 0) + 1;
+      must(act(t.room, t.host, { type: 'clueDone' }));
+    }
+    const early = Array.from({ length: turn }, (_, k) => t.room.order[E.clueSeat(g(t).round, 6, k)]);
+    early.forEach(id => { given[id] = (given[id] || 0) + 1; });
+    assert.deepEqual(Object.values(given).sort(), Array(6).fill(laps), `${laps} lap(s): everyone speaks ${laps} time(s)`);
+    assert.equal(t.room.phase, 'vote');
+  }
+});
+
+test('seating mid-game: only the speaker (or the Host) can hand the turn on, and the next speaker follows the new seats', () => {
+  let t, seed = 0; // a game whose first speaker sits in the middle seat, so the neighbours do not wrap round the ends
+  do { t = started(5, 'classic', ++seed); toClues(t); } while (seatIds(t).indexOf(speakerOf(t)) !== 2);
+  const speaker = speakerOf(t);
+  const dir = g(t).round.dir;
+  const ring = () => seatIds(t), at = id => ring().indexOf(id);
+  // swap the speaker's neighbour in the walking direction with the next one along, so the next speaker must change
+  const first = ring()[(at(speaker) + dir + 5) % 5], second = ring()[(at(speaker) + 2 * dir + 5) % 5];
+  const wasNext = viewForPlayer(t.room, t.host).game.next;
+  assert.equal(wasNext, first);
+  must(move(t, second, at(second) > at(first) ? -1 : 1));
+  const next = viewForPlayer(t.room, t.host).game.next;
+  assert.equal(speakerOf(t), speaker, 'the turn is still the same player\'s');
+  assert.equal(next, ring()[(at(speaker) + dir + 5) % 5], 'the next speaker follows the new seats');
+  assert.notEqual(next, wasNext);
+  const bystander = t.ids.find(id => id !== speaker && id !== t.host);
+  assert.match(act(t.room, bystander, { type: 'clueDone' }).error, /your turn/);
+  must(act(t.room, speaker, { type: 'clueDone' }));
+  assert.equal(speakerOf(t), next);
+});
+
+test('seating mid-game: roles, scores, votes, ready flags and each phone\'s own card are unchanged, in every phase', () => {
+  const t = started(6);
+  const snap = () => ({ secrets: t.ids.map(id => secretsOnly(viewForPlayer(t.room, id))), word: rd(t).word, spies: rd(t).spies.map(i => t.room.order[i]), ready: JSON.stringify(t.room.ready), votes: JSON.stringify(t.room.votes) });
+  const shuffleSome = () => { must(move(t, t.ids[2], -1)); must(move(t, t.ids[4], 1)); must(move(t, t.ids[0], 1)); };
+  // pass phase: two players ready
+  must(act(t.room, t.ids[1], { type: 'ready' })); must(act(t.room, t.ids[3], { type: 'ready' }));
+  let before = snap(); shuffleSome(); assert.deepEqual(snap(), before, 'pass');
+  t.ids.forEach(id => { if (!t.room.ready[id]) must(act(t.room, id, { type: 'ready' })); });
+  must(act(t.room, t.host, { type: 'begin' }));
+  before = snap(); shuffleSome(); assert.deepEqual(snap(), before, 'clues');
+  for (let i = 0; i < 12; i++) must(act(t.room, t.host, { type: 'clueDone' }));
+  assert.equal(t.room.phase, 'vote');
+  must(act(t.room, t.ids[1], { type: 'vote', id: t.ids[2] }));
+  before = snap(); shuffleSome(); assert.deepEqual(snap(), before, 'vote, with a vote cast');
+  assert.deepEqual(viewForPlayer(t.room, t.ids[1]).game.myVote, t.ids[2]);
+  t.ids.forEach(id => { if (id !== t.ids[1]) must(act(t.room, id, { type: 'vote', id: id === t.ids[2] ? t.ids[0] : t.ids[2] })); });
+  assert.equal(t.room.phase, 'reveal');
+  const accused = viewForPlayer(t.room, t.host).game.accused;
+  shuffleSome();
+  assert.equal(viewForPlayer(t.room, t.host).game.accused, accused, 'the accused player is still the accused');
+  must(act(t.room, t.host, { type: 'next' }));
+  if (t.room.phase === 'guess') {
+    shuffleSome();
+    assert.equal(viewForPlayer(t.room, t.host).game.accused, accused, 'guess');
+    for (const id of t.ids) { const v = viewForPlayer(t.room, id); assert.equal(!!v.secret.odd, rd(t).spies.includes(t.room.order.indexOf(id))); }
+  }
+  // no view ever carries the word or a role it should not have
+  for (const id of t.ids) {
+    const v = viewForPlayer(t.room, id), odd = oddIds(t).includes(id);
+    if (odd && !['flip', 'score', 'over'].includes(v.phase)) assert.ok(!JSON.stringify(v).includes(rd(t).word), 'the Odd Card never gets the word');
+  }
+});
+
+test('seating mid-game: the Host can reorder in every phase of the game, and also after it ends', () => {
+  const t = started(5);
+  const phases = new Set();
+  const nudge = () => { phases.add(t.room.phase); must(move(t, t.ids[1], 1)); must(move(t, t.ids[1], -1)); };
+  nudge();
+  t.ids.forEach(id => must(act(t.room, id, { type: 'ready' }))); must(act(t.room, t.host, { type: 'begin' })); nudge();
+  for (let i = 0; i < 10; i++) must(act(t.room, t.host, { type: 'clueDone' }));
+  nudge();
+  t.ids.forEach(id => must(act(t.room, id, { type: 'vote', id: id === t.ids[1] ? t.ids[0] : t.ids[1] }))); nudge();
+  must(act(t.room, t.host, { type: 'next' })); nudge();
+  assert.ok(phases.size >= 4, [...phases].join());
+  must(act(t.room, t.host, { type: 'end' }));
+  assert.match(move(t, t.ids[1], 1).error, /ended/);
+});
+
+test('seating mid-game: a local seat is still passed the phone in seat order, and the Host sees only the next unread local card', () => {
+  const t = mixed(3, ['Cleo', 'Dan']);
+  const [c, d] = t.lids;
+  must(move(t, d, -1)); must(move(t, d, -1)); must(move(t, d, -1)); // Dan up to the front
+  assert.equal(viewForPlayer(t.room, t.host).localPass.id, d, 'the phone goes to Dan first now');
+  const dan = viewForPlayer(t.room, t.host).localPass;
+  assert.equal(dan.secret.odd, rd(t).spies.includes(t.room.order.indexOf(d)), 'and it is Dan\'s own card');
+  must(act(t.room, t.host, { type: 'ready', for: d }));
+  assert.equal(viewForPlayer(t.room, t.host).localPass.id, c);
+  for (const id of t.ids.slice(1)) assert.equal(viewForPlayer(t.room, id).localPass, null);
+});
+
+test('seating mid-game: the order lives in the room, so a reconnecting phone gets it; the room survives a save and reload', () => {
+  const t = started(5); toClues(t);
+  must(move(t, t.ids[3], -1)); must(move(t, t.ids[3], -1));
+  const reloaded = JSON.parse(JSON.stringify(t.room));
+  assert.deepEqual(viewForPlayer(reloaded, t.ids[2]), viewForPlayer(t.room, t.ids[2]));
+  assert.deepEqual(viewForPlayer(reloaded, t.ids[2]).players.map(p => p.id), seatIds(t));
 });

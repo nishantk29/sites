@@ -3,6 +3,7 @@
 // what each phone is allowed to see. Secrecy lives in viewForPlayer: the word and the Odd Cards leave the room only to
 // the one player entitled (the word to Word Holders, "Odd Card" to the Odd Card), and everyone sees both after the round.
 import * as E from './engine.js';
+import { moveSeat, isValidOrder } from './seat-order.js';
 
 export const MIN_PLAYERS = E.MIN_PLAYERS;
 export const MAX_PLAYERS = E.MAX_PLAYERS;
@@ -15,13 +16,17 @@ const err = (error) => ({ error });
 const byId = (room, id) => room.players.find(p => p.id === id);
 // A local seat is a player who sits at the Host's phone: no socket, no token. The Host passes the phone to them.
 const isLocal = (room, id) => !!byId(room, id)?.local;
-const localsInOrder = room => room.order.map(id => byId(room, id)).filter(p => p?.local);
+// Seats, as player ids going round the table. room.order is each player's fixed index in the game (the join order when the
+// game started); room.seats is the seat order the Host sets, in the lobby and in the game. Rooms saved before seating read as join order.
+const seatIdsOf = room => (isValidOrder(room.seats || [], room.players.map(p => p.id)) ? room.seats : room.players.map(p => p.id));
+const ringIds = room => (room.game ? E.seatsOf(room.game).map(i => room.order[i]) : []);
+const localsInOrder = room => ringIds(room).map(id => byId(room, id)).filter(p => p?.local);
 const cleanName = s => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
 const randToken = rng => Array.from({ length: 16 }, () => Math.floor(rng() * 256).toString(16).padStart(2, '0')).join('');
 export const cryptoRng = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 
 export function newRoom(code, hostKey) {
-  return { code, hostKey, rulesVersion: ROOM_RULES_VERSION, phase: 'lobby', players: [], nextId: 1, settings: { mode: 'classic', target: E.DEFAULT_TARGET, laps: E.DEFAULT_LAPS, play: 'full' }, game: null, order: [], ready: {}, votes: {}, tally: null, guessText: null, updated: 0 };
+  return { code, hostKey, rulesVersion: ROOM_RULES_VERSION, phase: 'lobby', players: [], nextId: 1, settings: { mode: 'classic', target: E.DEFAULT_TARGET, laps: E.DEFAULT_LAPS, play: 'full' }, game: null, order: [], seats: [], ready: {}, votes: {}, tally: null, guessText: null, updated: 0 };
 }
 
 // ---- engine bridge -------------------------------------------------------
@@ -47,9 +52,19 @@ function startGame(room, rng) {
   const players = room.players;
   if (players.length < MIN_PLAYERS) return err(`You need at least ${MIN_PLAYERS} players to start.`);
   room.order = players.map(p => p.id);
+  const seats = seatIdsOf(room).map(id => room.order.indexOf(id));
   const seed = Math.floor(rng() * 4294967296) >>> 0;
-  room.game = { ...E.createGame({ names: players.map(p => p.name), target: settingsOf(room).target, mode: settingsOf(room).mode, laps: settingsOf(room).laps, play: settingsOf(room).play, seed }), undo: [] };
+  room.game = { ...E.createGame({ names: players.map(p => p.name), target: settingsOf(room).target, mode: settingsOf(room).mode, laps: settingsOf(room).laps, play: settingsOf(room).play, seats, seed }), undo: [] };
   sync(room);
+  return ok();
+}
+
+// Set the seat order. In a game the engine moves its ring too; the turn, roles, scores, votes and who has looked at their
+// card are untouched, only the order changes (see engine.js, "reseating").
+function reseat(room, seats) {
+  if (seats.every((id, i) => id === room.seats[i])) return ok(); // nothing moved (first up, last down, or the same order again)
+  if (room.game && !step(room, { type: 'RESEAT', seats: seats.map(id => room.order.indexOf(id)) })) return err('Couldn’t move that seat.');
+  room.seats = seats;
   return ok();
 }
 
@@ -79,6 +94,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
   const isHost = !!me?.host;
   const g = room.game;
   const hostOnly = () => (isHost ? null : err('Only the Host can do that.'));
+  room.seats = seatIdsOf(room);
   if (room.phase === 'ended' && msg.type !== 'join') return err('The Host ended this game.');
 
   switch (msg.type) {
@@ -97,7 +113,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       if (room.players.length >= MAX_PLAYERS) return err(`The room is full (${MAX_PLAYERS} players).`);
       const host = !!msg.hostKey && msg.hostKey === room.hostKey && !room.players.some(p => p.host);
       const p = { id: `p${room.nextId++}`, name, token: randToken(rng), host };
-      room.players.push(p);
+      room.players.push(p); room.seats.push(p.id);
       return ok({ playerId: p.id, token: p.token, host });
     }
     case 'addLocal': {
@@ -108,7 +124,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       if (room.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Pick another.');
       if (room.players.length >= MAX_PLAYERS) return err(`The room is full (${MAX_PLAYERS} players).`);
       const p = { id: `p${room.nextId++}`, name, token: null, host: false, local: true };
-      room.players.push(p);
+      room.players.push(p); room.seats.push(p.id);
       return ok({ playerId: p.id });
     }
     case 'claimHost': { // a seated player whose phone holds the host key becomes the Host again (Quest and Gilded have the same)
@@ -125,6 +141,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       const p = byId(room, msg.id);
       if (!p || p.host) return err('That player can’t be removed.');
       room.players = room.players.filter(x => x.id !== p.id);
+      room.seats = room.seats.filter(id => id !== p.id);
       return ok();
     }
     case 'settings': {
@@ -135,9 +152,20 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
         if (!Number.isInteger(msg.target) || msg.target < E.MIN_TARGET || msg.target > E.MAX_TARGET) return err(`The target must be ${E.MIN_TARGET} to ${E.MAX_TARGET} points.`);
         room.settings.target = msg.target;
       }
-      if (msg.laps !== undefined) { if (!E.LAPS.includes(msg.laps)) return err('Pick one or two laps.'); room.settings.laps = msg.laps; }
+      if (msg.laps !== undefined) { if (!E.validLaps(msg.laps)) return err(`Clue laps are ${E.MIN_LAPS}–${E.MAX_LAPS}.`); room.settings.laps = msg.laps; }
       if (msg.play !== undefined) { if (!E.PLAYS.includes(msg.play)) return err('Pick Full game or Deal only.'); room.settings.play = msg.play; }
       return ok();
+    }
+    case 'moveSeat': { // the Host moves a player one seat up or down, in the lobby or at any point in the game
+      const e = hostOnly(); if (e) return e;
+      if (msg.dir !== -1 && msg.dir !== 1) return err('Move a seat up or down.');
+      if (!byId(room, msg.id)) return err('That player isn’t in this room.');
+      return reseat(room, moveSeat(room.seats, msg.id, msg.dir));
+    }
+    case 'setSeats': { // the Host's setup sends the whole order at once, so repeating it changes nothing more
+      const e = hostOnly(); if (e) return e;
+      if (!isValidOrder(msg.order, room.players.map(p => p.id))) return err('That seat order doesn’t match the players.');
+      return reseat(room, msg.order.slice());
     }
     case 'start': {
       const e = hostOnly(); if (e) return e;
@@ -255,7 +283,8 @@ const RESULT_PHASES = ['flip', 'score', 'over'];
 export function viewForPlayer(room, playerId, connected = new Set()) {
   const me = byId(room, playerId);
   const g = room.game;
-  const players = room.players.map(p => ({ id: p.id, name: p.name, host: !!p.host, local: !!p.local, online: !!p.local || connected.has(p.id), seat: room.order.indexOf(p.id) }));
+  const ring = seatIdsOf(room);
+  const players = ring.map(id => byId(room, id)).map(p => ({ id: p.id, name: p.name, host: !!p.host, local: !!p.local, online: !!p.local || connected.has(p.id), seat: ring.indexOf(p.id) }));
   const view = { code: room.code, phase: room.phase, me: { id: playerId, name: me?.name, host: !!me?.host }, players, settings: settingsOf(room), game: null, secret: null, localPass: null };
   if (!g || room.phase === 'ended') return view;
   const r = g.round, n = g.names.length, seatId = i => idAt(room, i);

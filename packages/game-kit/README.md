@@ -5,6 +5,7 @@ The one source for what every Game Night game shares, so the games feel like one
 - `family.css`: tokens and the three button looks, the header and footer, and the shared frame and boxes. Each game sets only five variables on `:root`: `--f-accent`, `--f-on-accent`, `--f-display-font`, `--f-bg`, `--f-ink`.
 - `fonts/`: Geist (variable, weights 100 to 900) and its licence. `family.css` sets Geist as the UI font.
 - `fonts/src/`: source fonts that more than one game subsets for itself (Alegreya and Alegreya Sans, SIL OFL 1.1, used by the printable guides of Council Night and Mafia Night). They are inputs to each game's `scripts/fonts/subset.py`, not deployed and not copied by `sync-kit`.
+- `seating.js` (+ `seating.test.js`): the Host's seat order as pure functions (`moveSeat`, `seatOf`, `isValidOrder`, `joinOrder`). Opt-in: a game that has `public/js/seat-order.js` (its copy of this file) gets it kept in step by `sync-kit`. The Odd Card is the first game to use it; its seat list and help styles live in that game's own `styles.css` for now.
 - `template/`: the starter a new game is made from.
 
 ## Commands (run from the repo root)
@@ -43,3 +44,10 @@ Classes:
 - `.f-hero`: the page's one accent surface, a box filled with `--f-accent`. In a lead pane on a laptop it fills the height and sets its text at the bottom.
 
 Breakpoints are written out in `family.css` because media queries can't read custom properties: `(min-width:60rem)`, and `(orientation:landscape) and (min-width:40rem) and (max-height:36rem)` for a phone on its side. Game-specific pieces (Last Letter's big letter, timer and pips) stay in each game's own `styles.css`.
+## Help text (2026-12-09)
+
+Every setting and control gets a short line of help text that is always visible. Do not rely on hover tooltips: phones have no hover, and screen readers can't always reach them.
+
+- Put a `<p class="f-help" id="…">` directly under the control and link it with `aria-describedby` on the control.
+- For a longer explanation, add a `<button class="f-help-toggle" aria-expanded="false" aria-controls="…">?</button>`. Its text opens on tap and is still linked.
+- Keep help to one plain sentence. Say what the control changes, not how the game works.

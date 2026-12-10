@@ -9,11 +9,16 @@ export const DEFAULT_TARGET = 6;
 export const MAX_UNDO = 120;
 
 export const MODES = ['classic', 'grid'];
-// Clue laps: how many times the clue round goes round the table. Games saved before this setting had two.
-export const LAPS = [1, 2];
+// Clue laps: how many times the clue round goes round the table, 1 to 5. Games saved before this setting had two.
+export const MIN_LAPS = 1;
+export const MAX_LAPS = 5;
+export const LAPS = Array.from({ length: MAX_LAPS - MIN_LAPS + 1 }, (_, i) => MIN_LAPS + i);
 export const DEFAULT_LAPS = 2;
+export const validLaps = n => Number.isInteger(n) && n >= MIN_LAPS && n <= MAX_LAPS;
 // 'full' is the whole game. 'deal' only deals (word, Odd Card, grid) and hands over to the table: no clues, vote or score.
 export const PLAYS = ['full', 'deal'];
+// "one lap", "two laps" ... for screens and summaries.
+export const lapsLabel = n => ['', 'one lap', 'two laps', 'three laps', 'four laps', 'five laps'][n] ?? `${n} laps`;
 export const lapsOf = st => st.laps ?? DEFAULT_LAPS;
 export const playOf = st => st.play ?? 'full';
 export const clueTurns = st => lapsOf(st) * st.names.length;
@@ -45,16 +50,31 @@ function rngOf(st) {
 export const dirName = dir => (dir === 1 ? 'clockwise' : 'counter-clockwise');
 export const say = text => ({ type: 'say', text });
 
+// Seating. A player's index never changes in a game (scores, roles and votes are keyed by it). The seat order is a
+// separate ring, st.seats: player indexes in the order they sit round the table, going clockwise. A game that was never
+// reseated has no ring and uses 0..n-1. The ring decides the order of clue turns and of passing the phone.
+export const seatsOf = st => st.seats ?? Array.from({ length: st.names.length }, (_, i) => i);
+const isRing = (a, n) => Array.isArray(a) && a.length === n && new Set(a).size === n && a.every(i => Number.isInteger(i) && i >= 0 && i < n);
+
+// The player who gives the clue on a turn. Rounds in a game with a seat ring carry r.seq: the player for every turn.
 export function clueSeat(r, n, turn) {
+  if (r.seq) return r.seq[turn];
   return (((r.start + r.dir * turn) % n) + n) % n;
 }
+// Every lap goes round the ring from the player who started, in the round's direction.
+function buildSeq(ring, start, dir, laps) {
+  const n = ring.length, at = ring.indexOf(start);
+  return Array.from({ length: laps * n }, (_, t) => ring[(((at + dir * (t % n)) % n) + n) % n]);
+}
+// Who the phone goes to at position pos of the pass round (seat order, or the order fixed by a reseat mid-pass).
+export const passSeat = (st, pos = st.round.pass) => st.round.passSeq ? st.round.passSeq[pos] : seatsOf(st)[pos];
 
 // The lines the host reads out on the current screen, in order.
 export function cueFor(state) {
   const r = state.round;
   const nm = i => state.names[i];
   switch (state.phase) {
-    case 'pass': return [say(`Pass the phone to ${nm(r.pass)}.`)];
+    case 'pass': return [say(`Pass the phone to ${nm(passSeat(state))}.`)];
     case 'grid': return [say('The secret word is one of these 16 words.')];
     case 'clues': {
       const seat = clueSeat(r, state.names.length, r.turn);
@@ -125,10 +145,11 @@ export function validateSettings(s) {
   const mode = s.mode ?? 'classic';
   if (!MODES.includes(mode)) throw new Error('Mode must be classic or grid');
   const laps = s.laps ?? DEFAULT_LAPS;
-  if (!LAPS.includes(laps)) throw new Error('Clue laps must be 1 or 2');
+  if (!validLaps(laps)) throw new Error(`Clue laps must be ${MIN_LAPS}-${MAX_LAPS}`);
   const play = s.play ?? 'full';
   if (!PLAYS.includes(play)) throw new Error('Play must be full or deal');
-  return { names: names.map((x, i) => x || `Seat ${i + 1}`), target, mode, laps, play };
+  if (s.seats !== undefined && !isRing(s.seats, names.length)) throw new Error('Seats must list every player once');
+  return { names: names.map((x, i) => x || `Seat ${i + 1}`), target, mode, laps, play, seats: s.seats?.slice() };
 }
 
 function startRound(st) {
@@ -144,18 +165,20 @@ function startRound(st) {
   const grid = st.mode === 'grid'
     ? shuffle([w.word, ...shuffle(WORDS[w.category].filter(x => x !== w.word), rnd).slice(0, GRID_SIZE - 1)], rnd)
     : null;
+  const at = Math.floor(rnd() * n), dir = rnd() < 0.5 ? 1 : -1;
+  const start = seatsOf(st)[at];
   st.round = {
     no: st.roundNo, word: w.word, category: w.category, mode: st.mode, grid, spyCount: spies.length, spies, pass: 0,
-    start: Math.floor(rnd() * n), dir: rnd() < 0.5 ? 1 : -1, turn: 0,
+    start, dir, turn: 0, ...(st.seats ? { seq: buildSeq(st.seats, start, dir, lapsOf(st)) } : {}),
     tableRevealed: false, accused: undefined, guess: null, guessRight: undefined, outcome: null, delta: null,
   };
   return st;
 }
 
 export function createGame(settings) {
-  const { names, target, mode, laps, play } = validateSettings(settings);
+  const { names, target, mode, laps, play, seats } = validateSettings(settings);
   const st = {
-    names, target, mode, laps, play, scores: names.map(() => 0), roundNo: 0, history: [], used: [], tiebreak: null,
+    names, target, mode, laps, play, ...(seats ? { seats } : {}), scores: names.map(() => 0), roundNo: 0, history: [], used: [], tiebreak: null,
     win: { status: 'none', leaders: [] }, phase: 'deal', round: null, undo: [],
     rng: (settings.seed ?? (Date.now() ^ (Math.random() * 2 ** 32))) >>> 0,
   };
@@ -230,8 +253,47 @@ function reduce(st, a) {
   }
 }
 
+// ---- reseating ----------------------------------------------------------
+// The Host may move people round the table at any time. Rules (tested):
+//  - Nobody's index, role, score or vote changes, so nothing secret moves and nothing is lost.
+//  - The turn in progress stays with the same player: whoever is giving a clue still is.
+//  - Clues already given stand. Players who have not spoken yet this lap speak in the new seat order, going on from the
+//    current speaker in the round's direction. Later laps go round the new ring from the player who started.
+//  - Passing the phone: players who already looked keep their place; the rest go in the new seat order.
+// Works on a clone and keeps its undo list untouched.
+function reseatOne(st, ring) {
+  const n = st.names.length, old = seatsOf(st);
+  st.seats = ring.slice();
+  const r = st.round;
+  if (!r) return st;
+  if (st.phase === 'pass') {
+    const seen = old.slice(0, r.pass + 1).map((_, i) => passSeat({ ...st, seats: old }, i));
+    r.passSeq = [...seen, ...ring.filter(i => !seen.includes(i))];
+  } else if (r.passSeq) {
+    r.passSeq = r.passSeq.slice();
+  }
+  const laps = lapsOf(st);
+  if (st.phase === 'clues') {
+    const cur = r.turn, lapEnd = (Math.floor(cur / n) + 1) * n - 1;
+    const done = Array.from({ length: cur + 1 }, (_, t) => clueSeat(r, n, t));
+    const waiting = new Set(Array.from({ length: lapEnd - cur }, (_, k) => clueSeat(r, n, cur + 1 + k)));
+    const at = ring.indexOf(done[cur]);
+    const rest = Array.from({ length: n - 1 }, (_, k) => ring[(((at + r.dir * (k + 1)) % n) + n) % n]).filter(i => waiting.has(i));
+    r.seq = [...done, ...rest, ...buildSeq(ring, r.start, r.dir, laps).slice(lapEnd + 1)];
+  } else if (['deal', 'pass', 'grid', 'table'].includes(st.phase)) {
+    r.seq = buildSeq(ring, r.start, r.dir, laps); // no clue has been given yet
+  }
+  return st;
+}
+function reseat(state, ring) {
+  if (!isRing(ring, state.names.length)) return state;
+  const { undo, ...rest } = state;
+  return { ...reseatOne(structuredClone(rest), ring), undo: undo.map(u => reseatOne(structuredClone(u), ring)) };
+}
+
 // Returns a new state (the same object if the action is invalid or there is nothing to undo).
 export function apply(state, action) {
+  if (action.type === 'RESEAT') return reseat(state, action.seats);
   if (action.type === 'UNDO') {
     if (!state.undo.length) return state;
     const prev = state.undo[state.undo.length - 1];

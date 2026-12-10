@@ -346,3 +346,25 @@ html.flat .more-pill{transform:none!important}
 @keyframes od-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}70%{transform:rotate(5deg)}}
 @keyframes od-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.od-bubble,.od-mascot .od-card,.od-eye{animation:none !important}}
+
+/* ---- seat order and help text. The list is the kit's .f-list and the move buttons are the kit's outlined .f-btn; help is the
+   kit's .f-help. They sit on the page, on a stage and on a sheet, so they take the ink of whatever they are on. ---- */
+.seat-list{background:transparent;border-color:currentColor}
+.seat-list > li + li{border-top-color:currentColor}
+.seat-row{display:grid;grid-template-columns:2rem 1fr auto auto;align-items:center;gap:var(--f-s2);min-height:var(--f-tap);padding:var(--f-s1) var(--f-s2) var(--f-s1) var(--f-s3);font-weight:600}
+.seat-no{font-weight:800;font-variant-numeric:tabular-nums}
+.seat-name{min-width:0;overflow-wrap:anywhere}
+.seat-you{font-weight:400}
+.seat-move{min-width:var(--f-tap);min-height:var(--f-tap);padding:0;background:transparent;color:inherit;border-color:currentColor}
+.seat-move svg{width:20px;height:20px}
+.seat-move:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.helpline{position:relative;margin:var(--f-s2) 0 var(--f-s3)}
+.helpline .f-help{color:inherit}
+.helpline > p.f-help{margin:0;opacity:.85}
+.helpline.has-more > p.f-help{padding-right:calc(var(--f-tap) + var(--f-s1));min-height:var(--f-tap);display:flex;align-items:center}
+.helpline > details > summary{position:absolute;top:0;right:0;margin:0;color:inherit}
+.helpline > details > summary > span{border-color:currentColor}
+.helpline > details[open] > summary > span{background:currentColor}
+.helpline > details[open] > summary > span{color:var(--f-bg)}
+.helpline > details > summary:focus-visible{outline:3px solid currentColor;outline-offset:-2px}
+.helpline > details > p{margin:var(--f-s2) 0 0;color:inherit}
