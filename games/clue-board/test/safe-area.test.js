@@ -1,7 +1,8 @@
 // viewport-fit=cover: every page container pads left/right by the safe-area inset.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { audit, rules, sides, isContainer } from './kit/safe-area-gate.mjs';
-const REQUIRED = ['.wrap'];
+// The pages wear the kit's f-std body, which pads both edges by the inset; the panes inside it need none of their own.
+const REQUIRED = ['.f-std'];
 test('every page container pads its left and right edges by the safe-area inset', () => {
   const { fails, checked } = audit(new URL('../public', import.meta.url).pathname, { required: REQUIRED });
   assert.deepEqual(fails, []); assert.ok(checked.length >= REQUIRED.length, checked.join('\n'));

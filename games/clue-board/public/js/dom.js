@@ -39,3 +39,14 @@ export function keepFocus(render) {
     if (el) { el.focus(); try { el.setSelectionRange(...pos); } catch { /* number inputs have no selection */ } }
   }
 }
+
+// Every screen is the kit's frame (docs/design-standard.md): a lead pane and a side pane that stack on a phone and sit
+// side by side on a laptop or a phone held sideways. A play screen has a row across the top and gives the lead pane
+// (the board, the clue) the wider column.
+export function screen(lead, side, { play = false, top = null, h1 = true, cls = '' } = {}) {
+  const heading = h1 ? h('h1', { class: 'f-sr-only' }, 'Clue Board') : null;
+  return h('main', { id: 'main', class: `f-wrap${play ? ' f-wrap--play' : ''}${cls ? ` ${cls}` : ''}` },
+    top ? h('div', { class: 'play-top' }, heading, top) : null,
+    h('div', { class: 'f-pane f-pane--lead' }, top ? null : heading, lead),
+    h('div', { class: 'f-pane f-pane--side' }, side));
+}
