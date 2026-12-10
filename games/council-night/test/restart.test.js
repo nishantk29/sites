@@ -110,14 +110,16 @@ test('only the host restarts, and not from the lobby', () => {
   assert.match(act(room, ids[0], { type: 'restart' }, rng).error, /restart/i);
 });
 
-test('a restart that cannot deal returns the roleList error and changes nothing', () => {
+// Late watchers past the 10-seat limit keep watching (audit 2026-12-10), so the deal that fails here is one the mode
+// can't play: a phoneless seat with everything in the app.
+test('a restart that cannot deal returns the error and changes nothing', () => {
   const { room, ids, rng } = table(5);
   room.players.push({ id: 'x1', name: 'Open', token: 't', host: false, open: true });
   room.players.push({ id: 'x2', name: 'Watcher', token: 't2', host: false, watch: true });
-  for (let i = 0; i < 6; i++) room.players.push({ id: `y${i}`, name: `Late${i}`, token: `z${i}`, host: false, watch: true });
+  room.players.push({ id: 'y0', name: 'Paper', token: null, host: false, phoneless: true });
   const players = JSON.stringify(room.players); const gameNo = room.gameNo; const game = JSON.stringify(room.game);
   const r = act(room, ids[0], { type: 'restart' }, rng);
-  assert.match(r.error, /At most 10/);
+  assert.match(r.error, /no phone/);
   assert.equal(room.gameNo, gameNo); assert.equal(JSON.stringify(room.game), game); assert.equal(JSON.stringify(room.players), players);
   room.players = room.players.filter((p) => p.id[0] !== 'y'); // 5 seated + open + 1 watcher: dealt as 6 (the open seat is dropped)
   assert.ok(act(room, ids[0], { type: 'restart' }, rng).ok);
