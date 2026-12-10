@@ -49,5 +49,5 @@ Breakpoints are written out in `family.css` because media queries can't read cus
 Every setting and control gets a short line of help text that is always visible. Do not rely on hover tooltips: phones have no hover, and screen readers can't always reach them.
 
 - Put a `<p class="f-help" id="…">` directly under the control and link it with `aria-describedby` on the control.
-- For a longer explanation, add a `<button class="f-help-toggle" aria-expanded="false" aria-controls="…">?</button>`. Its text opens on tap and is still linked.
+- For a longer explanation, add the kit's "?" toggle after it: `<details class="f-help"><summary aria-label="More about …"><span aria-hidden="true">?</span></summary><p>…</p></details>` (see `docs/design-standard.md`, Help). It opens with a tap, Enter or Space, and needs no script.
 - Keep help to one plain sentence. Say what the control changes, not how the game works.

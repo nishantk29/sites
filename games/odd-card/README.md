@@ -54,7 +54,7 @@ npm test       # unit tests with node:test
 npm run e2e    # multi-phone browser test in Chromium
 ```
 
-The unit tests cover the game engine, the room reducer (including that no player's view contains another player's card), 360 simulated full games across every table size, both modes and 1, 2 or 5 laps with the Host reseating at random, the FAQ, presets, deep links, and gates for copy, motion and safe areas.
+The unit tests cover the game engine, the room reducer (including that no player's view contains another player's card), 540 simulated full games across every table size, both modes and 1, 2 or 5 laps with the Host reseating at random, the FAQ, presets, deep links, and gates for copy, motion and safe areas.
 
 The browser tests in `test/e2e/` start `wrangler dev --local` and drive several phones at once. They need `playwright-core` (not in `package.json`) and a system Chrome. Set `PW` to the `playwright-core` directory and `CHROME` to the browser binary if they are not in the default locations. Set `BASE=https://...` for a read-only smoke test against a deployed site.
 
