@@ -82,7 +82,7 @@ describe('second politician by data only', () => {
     expect(withSeat).not.toContain(NOT_GATHERED);
 
     const index = await (await app.fetch(new Request('https://x.example/'))).text();
-    expect(index).toContain('Not scored yet');
+    expect(index).toContain('not scored yet');
     expect(index).toContain('<span class="nk-official__initials" aria-hidden="true">MM</span>');
   });
 

@@ -158,18 +158,18 @@ try {
           }
         });
 
-        await check('home: filters and pager are keyboard reachable with a visible focus ring', async () => {
+        await check('home: filters are keyboard reachable with a visible focus ring', async () => {
         if (process.env.ENGINE === 'webkit') return; // Safari tabs to form fields only, not links, by default
           await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
           await page.focus('#people-q');
-          const want = new Set(['filter', 'pager']);
+          const want = new Set(['filter']);
           for (let i = 0; i < 40 && want.size; i++) {
             await page.keyboard.press('Tab');
             const f = await page.evaluate(() => {
               const el = document.activeElement;
               const cs = getComputedStyle(el);
               const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2) || (cs.boxShadow && cs.boxShadow !== 'none');
-              return { kind: el.closest('.people__filters') ? 'filter' : el.closest('.people__pager') ? 'pager' : '', ring, fv: el.matches(':focus-visible'), text: el.textContent.trim().slice(0, 20) };
+              return { kind: el.closest('.people__filters') ? 'filter' : '', ring, fv: el.matches(':focus-visible'), text: el.textContent.trim().slice(0, 20) };
             });
             if (f.kind) {
               assert(f.fv && f.ring, `no visible focus ring on ${f.kind} "${f.text}"`);
@@ -179,19 +179,28 @@ try {
           assert(want.size === 0, `not reached by Tab: ${[...want]}`);
         });
 
-        await check('ZIP lookup and senate pager keep their filters', async () => {
-          await page.goto(`${BASE}/?zip=11372`, { waitUntil: 'networkidle' });
-          assert((await page.textContent('.hero--home')).includes('11372 is in New York City'), 'zip result');
+        await check('ZIP lookup finds NYC officials; no Congress text on home, search or about pages', async () => {
+          await page.goto(`${BASE}/?zip=11201`, { waitUntil: 'networkidle' });
+          const hero = await page.textContent('.hero--home');
+          assert(hero.includes('11201 is in New York City in Brooklyn'), 'zip result');
+          assert(hero.includes('Brooklyn Borough President'), 'borough president in zip result');
           await page.fill('#zip', '90210');
           await Promise.all([page.waitForNavigation(), page.press('#zip', 'Enter')]);
           assert((await page.textContent('.hero--home')).includes('We only cover New York City so far.'), 'outside zip');
-          await page.goto(`${BASE}/?office=senate`, { waitUntil: 'networkidle' });
+          await page.goto(`${BASE}/?office=council`, { waitUntil: 'networkidle' });
           const showing = (await page.textContent('[data-people-count]')).replace(/\s+/g, ' ').trim();
-          assert(showing === 'Showing 1 to 12 of 100', `senate count "${showing}"`);
-          await Promise.all([page.waitForNavigation(), page.click('.people__pager a[rel="next"]')]);
-          assert(page.url().includes('office=senate') && page.url().includes('page=2'), `next keeps the filter: ${page.url()}`);
-          const p2 = (await page.textContent('[data-people-count]')).replace(/\s+/g, ' ').trim();
-          assert(p2 === 'Showing 13 to 24 of 100', `page 2 count "${p2}"`);
+          assert(showing === 'Showing all 51', `council count "${showing}"`);
+          for (const path of ['/', '/?q=senator', '/?q=cantwell', '/?office=house', '/about-the-score/', '/methodology/', '/credits/']) {
+            await page.goto(BASE + path, { waitUntil: 'networkidle' });
+            const text = await page.evaluate(() => document.body.innerText);
+            assert(!/U\.S\. (Representative|Senator)|members? of Congress/i.test(text), `${path} mentions Congress members`);
+          }
+        });
+
+        await check('an old member-of-Congress URL is the shared 404', async () => {
+          const res = await page.goto(`${BASE}/B001314/`);
+          assert(res.status() === 404, `status ${res.status()}`);
+          assert((await page.textContent('h1')) === 'Page not found', 'heading');
         });
       }
 

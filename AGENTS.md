@@ -55,6 +55,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Don't weaken, skip or delete a test to get green. Fix the cause.
 - Game rules live in each game's `RULES.md` and its engine, and tests cover them. Change both together.
 - After any change in a game's `public/` folder, rebuild its service-worker stamp the way that app's README describes. A stale `sw.js` fails the deploy gate.
+- Stale assets: pages, CSS, JS, the manifest and `sw.js` revalidate on every load (Cloudflare's default `max-age=0, must-revalidate`; a worker that sets its own header says `no-cache`). Only content-hashed files, fonts and icons may be cached long. A service worker answers CSS and JS network-first, so a deploy's HTML, CSS and JS arrive as one build. `scripts/cache-policy.test.mjs` enforces this and `scripts/cache-stale.e2e.mjs` proves it in a browser.
 
 ## Working rules
 

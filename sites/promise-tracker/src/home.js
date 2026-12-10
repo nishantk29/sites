@@ -1,25 +1,40 @@
-// Home page: hero (name search + ZIP lookup), featured scorecard, the
-// browsable roster of everyone we track, and how it works. Server-renders one
-// page of cards from query params so the Worker never renders all 598.
+// Home page: hero (name search + ZIP lookup), featured scorecard, everyone we
+// track grouped by position (Mayor, citywide officials, borough presidents,
+// City Council), and how it works.
 import { esc, formatDate, lastUpdated, maxDate } from './lib.js';
 import { STATUS_LABEL, STATUS_ORDER, promiseScore, stagedScore } from './score.js';
 import { STATUS_CLASS, statusBar } from './charts.js';
 import { search as siteSearch } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { SITE_NAME, SITE_ORIGIN, layout, officeLine, searchRow } from './render.js';
 
-export const HOME_PAGE_SIZE = 12;
 const num = (n) => Number(n).toLocaleString('en-US');
 const fold = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const ARROW = '<svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 
-/** Office groups for the people filter. */
+const TODAY = () => new Date().toISOString().slice(0, 10);
+const isMayor = (p) => p.chamber === 'nyc-mayor' || (!p.chamber && p.seat === 'nyc-mayor');
+const inOffice = (p, on = TODAY()) => !p.termEnd || p.termEnd >= on;
+
+/**
+ * Positions, in the order they appear on the page. test picks who belongs; heading is the section title.
+ * Former mayors sit in their own group so the current mayor is the only one under "Mayor".
+ */
+export const POSITION_GROUPS = [
+  { id: 'mayor', label: 'Mayor', heading: 'Mayor', test: (p) => isMayor(p) && inOffice(p) },
+  { id: 'former-mayors', label: 'Former mayors', heading: 'Former mayors', test: (p) => isMayor(p) && !inOffice(p) },
+  { id: 'citywide', label: 'Citywide', heading: 'Citywide officials', note: 'Public Advocate and Comptroller.', test: (p) => p.chamber === 'nyc-public-advocate' || p.chamber === 'nyc-comptroller' },
+  { id: 'borough', label: 'Borough presidents', heading: 'Borough presidents', test: (p) => p.chamber === 'nyc-borough-president' },
+  { id: 'council', label: 'City Council', heading: 'City Council', test: (p) => p.chamber === 'nyc-city-council' },
+];
+// Anyone a data file adds with another office still shows up, under their own heading, rather than vanishing.
+const OTHER_GROUP = { id: 'other', label: 'Other', heading: 'Other officials', test: (p) => !POSITION_GROUPS.some((g) => g.test(p)) };
+/** Filter tabs: All, then each position (former mayors ride along with Mayor). */
 export const OFFICE_GROUPS = [
   ['all', 'All', () => true],
-  ['senate', 'Senate', (p) => p.chamber === 'senate'],
-  ['house', 'House', (p) => p.chamber === 'house'],
-  ['citywide', 'Citywide', (p) => ['nyc-mayor', 'nyc-comptroller', 'nyc-public-advocate'].includes(p.chamber) || (!p.chamber && p.seat === 'nyc-mayor')],
-  ['borough', 'Borough', (p) => p.chamber === 'nyc-borough-president'],
-  ['council', 'Council', (p) => p.chamber === 'nyc-city-council'],
+  ['mayor', 'Mayor', (p) => isMayor(p)],
+  ['citywide', 'Citywide', POSITION_GROUPS[2].test],
+  ['borough', 'Borough presidents', POSITION_GROUPS[3].test],
+  ['council', 'City Council', POSITION_GROUPS[4].test],
 ];
 const GROUP = new Map(OFFICE_GROUPS.map(([id, label, test]) => [id, { id, label, test }]));
 
@@ -27,21 +42,8 @@ const GROUP = new Map(OFFICE_GROUPS.map(([id, label, test]) => [id, { id, label,
 export function parseHomeQuery(sp) {
   const get = (k) => (sp && typeof sp.get === 'function' ? sp.get(k) : sp?.[k]) || '';
   const office = GROUP.has(get('office')) ? get('office') : 'all';
-  const page = Math.max(1, Math.min(10000, parseInt(get('page'), 10) || 1));
-  return { q: String(get('q')).trim().slice(0, 80), zip: String(get('zip')).trim().slice(0, 10), office, scored: get('scored') === '1', page };
+  return { q: String(get('q')).trim().slice(0, 80), zip: String(get('zip')).trim().slice(0, 10), office, scored: get('scored') === '1' };
 }
-
-// Full names so "new york" or "texas" finds members listed by postal code.
-const STATE_NAMES = {
-  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',
-  FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky',
-  LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri',
-  MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York',
-  NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island',
-  SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington',
-  WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming', DC: 'District of Columbia', PR: 'Puerto Rico', GU: 'Guam',
-  VI: 'U.S. Virgin Islands', AS: 'American Samoa', MP: 'Northern Mariana Islands',
-};
 
 // Per-roster cache: score, search text and sort order are computed once per isolate.
 const cache = new WeakMap();
@@ -51,11 +53,15 @@ function indexed(people) {
   rows = people.map((p) => {
     const hasItems = Boolean(p.items && p.items.length);
     const s = hasItems ? stagedScore(p) : null;
-    return { p, s, score: s?.score ?? null, hay: fold(`${p.name} ${officeLine(p)} ${p.jurisdiction || ''} ${STATE_NAMES[p.state] || ''} ${p.party || ''}`), key: fold(p.name) };
+    return { p, s, score: s?.score ?? null, hay: fold(`${p.name} ${officeLine(p)} ${p.jurisdiction || ''} ${p.borough || ''} ${p.district ? `district ${p.district}` : ''} ${p.party || ''}`), key: fold(p.name) };
   });
   rows.sort((a, b) => {
     const sa = a.score ?? -1, sb = b.score ?? -1;
     if (sa !== sb) return sb - sa;
+    const da = Number(a.p.district) || 0, db = Number(b.p.district) || 0;
+    if (da !== db) return da - db;
+    const oa = a.p.office || '', ob = b.p.office || '';
+    if (oa !== ob) return oa < ob ? -1 : 1;
     return a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
   });
   cache.set(people, rows);
@@ -69,23 +75,39 @@ export function searchPeople(politicians, q) {
   return indexed(politicians).filter((r) => terms.every((t) => r.hay.includes(t))).map((r) => r.p);
 }
 
+/** Borough of an NYC ZIP code, from the USPS ZIP ranges (100-102 Manhattan, 103 Staten Island, 104 Bronx, 112 Brooklyn, the rest Queens). */
+export function boroughOfZip(zip) {
+  const p = String(zip).slice(0, 3);
+  if (['100', '101', '102'].includes(p)) return 'manhattan';
+  if (p === '103') return 'staten-island';
+  if (p === '104') return 'bronx';
+  if (p === '112') return 'brooklyn';
+  if (['110', '111', '113', '114', '116'].includes(p)) return 'queens';
+  return null;
+}
+
 /**
- * ZIP lookup. An NYC ZIP points to the people holding a citywide seat (the
- * mayor), plus the House member for the matching Census ZCTA when known.
+ * ZIP lookup. An NYC ZIP points to the officials who serve it: the mayor, the
+ * citywide officials, and the president of its borough. Whoever holds the seat
+ * on the given day; former officeholders don't represent the ZIP. City Council
+ * districts don't follow ZIP codes and we hold no district map, so the Council
+ * member is not looked up.
  */
-export function lookupZip(zip, { zips, politicians, citywideSeats = ['nyc-mayor'], zctaCd = null, on = new Date().toISOString().slice(0, 10) } = {}) {
+export function lookupZip(zip, { zips, politicians, on = TODAY() } = {}) {
   const z = String(zip || '').trim();
   if (!/^\d{5}$/.test(z)) return { kind: 'invalid', zip: z };
   if (!zips.includes(z)) return { kind: 'outside', zip: z };
-  // Only whoever holds the seat on this day; former and incoming mayors don't represent the ZIP.
-  const people = politicians.filter((p) => citywideSeats.includes(p.seat) && (!p.termStart || p.termStart <= on) && (!p.termEnd || p.termEnd >= on));
-  const districts = zctaCd?.[z] || [];
-  const house = [];
-  for (const d of districts) {
-    const m = politicians.find((p) => p.chamber === 'house' && p.state === d.state && String(p.district) === String(d.district));
-    if (m && !people.some((x) => x.id === m.id) && !house.some((x) => x.id === m.id)) house.push(m);
-  }
-  return { kind: 'nyc', zip: z, people, house, districts };
+  const borough = boroughOfZip(z);
+  const serving = (p) => (!p.termStart || p.termStart <= on) && (!p.termEnd || p.termEnd >= on);
+  const pick = (test) => politicians.filter((p) => test(p) && serving(p));
+  return {
+    kind: 'nyc',
+    zip: z,
+    borough,
+    mayor: pick(isMayor),
+    citywide: pick((p) => p.chamber === 'nyc-public-advocate' || p.chamber === 'nyc-comptroller'),
+    boroughPresident: pick((p) => p.chamber === 'nyc-borough-president' && p.borough === borough),
+  };
 }
 
 // ---------- pieces ----------
@@ -112,54 +134,30 @@ function card({ p, score, s }) {
   return `<li><a class="nk-official official official--scored" href="/${esc(p.id)}/">${avatar}<span class="official__text"><span class="nk-official__name">${esc(p.name)}</span><span class="nk-official__meta">${esc(officeLine(p))}</span>${p.party ? `<span class="nk-official__meta official__party">${esc(p.party)}</span>` : ''}</span><span class="nk-official__score official__score--on"><b class="num">${score.toFixed(1)}</b> <span class="sub">/ 10</span></span></a></li>`;
 }
 
-function cardGroups(shown) {
-  const scored = shown.filter((r) => r.score != null);
-  const rest = shown.filter((r) => r.score == null);
-  return [
-    scored.length ? `<ul class="people__grid" data-people>${scored.map(card).join('')}</ul>` : '',
-    rest.length ? `<div class="people__rest"><h3 class="title3 people__group">Not scored yet</h3><p class="sub">We haven’t sourced enough of their promises to score them.</p><ul class="people__grid people__grid--plain" data-people>${rest.map(card).join('')}</ul></div>` : '',
-  ].join('');
-}
-
 function homeHref(state, patch = {}) {
   const s = { ...state, ...patch };
   const sp = new URLSearchParams();
   if (s.q) sp.set('q', s.q);
   if (s.office && s.office !== 'all') sp.set('office', s.office);
   if (s.scored) sp.set('scored', '1');
-  if (s.page > 1) sp.set('page', String(s.page));
   const qs = sp.toString();
   return `/${qs ? `?${qs}` : ''}#people`;
 }
 
-function pager(state, page, pages) {
-  if (pages <= 1) return '';
-  const want = new Set([1, pages, page - 1, page, page + 1].filter((n) => n >= 1 && n <= pages));
-  const nums = [...want].sort((a, b) => a - b);
-  const out = [];
-  if (page > 1) out.push(`<li><a href="${esc(homeHref(state, { page: page - 1 }))}" rel="prev">Previous</a></li>`);
-  let prev = 0;
-  for (const n of nums) {
-    if (n - prev > 1) out.push('<li class="pager__gap" aria-hidden="true">…</li>');
-    out.push(n === page
-      ? `<li><a href="${esc(homeHref(state, { page: n }))}" aria-current="page" class="num"><span class="visually-hidden">Page </span>${n}<span class="pager__of"> of ${pages}</span></a></li>`
-      : `<li class="pager__n"><a href="${esc(homeHref(state, { page: n }))}" class="num"><span class="visually-hidden">Page </span>${n}</a></li>`);
-    prev = n;
-  }
-  if (page < pages) out.push(`<li><a href="${esc(homeHref(state, { page: page + 1 }))}" rel="next">Next ${ARROW}</a></li>`);
-  return `<ul class="nk-pager">${out.join('')}</ul>`;
-}
+const BOROUGH_NAME = { manhattan: 'Manhattan', bronx: 'the Bronx', brooklyn: 'Brooklyn', queens: 'Queens', 'staten-island': 'Staten Island' };
 
 function zipResult(zip, opts) {
   if (!zip) return '';
   const r = lookupZip(zip, opts);
   if (r.kind === 'invalid') return '<p class="find-result" role="status">Type a 5-digit ZIP code, like 11372.</p>';
   if (r.kind === 'outside') return `<p class="find-result" role="status">${esc(r.zip)} isn’t a New York City ZIP code. We only cover New York City so far.</p>`;
-  const list = [...r.people, ...r.house];
-  const lead = r.people.length
-    ? `The mayor represents the whole city${r.house.length ? `, and ${r.house.length === 1 ? 'this House member represents' : 'these House members represent'} this ZIP code` : ''}:`
-    : r.house.length ? `${r.house.length === 1 ? 'This House member represents' : 'These House members represent'} this ZIP code:` : 'We don’t have its representatives on record yet.';
-  return `<div class="find-result" role="status"><p>${esc(r.zip)} is in New York City. ${lead}</p>${list.length ? `<ul class="plain-list">${list.map((p) => `<li><a href="/${esc(p.id)}/">${esc(p.name)}</a>, ${esc(p.chamber === 'house' ? officeLine(p) : p.office)}</li>`).join('')}</ul>` : ''}${r.house.length ? `<p class="foot">The House ${r.house.length === 1 ? 'member comes' : 'members come'} from the Census area with this number, which usually matches the postal ZIP code but not always.</p>` : ''}</div>`;
+  const rows = [
+    ...r.mayor.map((p) => [p, 'Mayor of New York City']),
+    ...r.citywide.map((p) => [p, p.office]),
+    ...r.boroughPresident.map((p) => [p, p.office]),
+  ];
+  const where = r.borough ? ` in ${BOROUGH_NAME[r.borough]}` : '';
+  return `<div class="find-result" role="status"><p>${esc(r.zip)} is in New York City${where}. These officials serve it:</p>${rows.length ? `<ul class="plain-list">${rows.map(([p, title]) => `<li><a href="/${esc(p.id)}/">${esc(p.name)}</a>, ${esc(title)}</li>`).join('')}</ul>` : ''}<p class="foot">Your City Council member depends on your address, not your ZIP code. Find them at <a href="https://council.nyc.gov/districts/" rel="noopener">council.nyc.gov/districts</a>.</p></div>`;
 }
 
 // The hero is words and the two ways in (name, ZIP). The featured mayor's score lives in the scorecard below, not here.
@@ -167,7 +165,7 @@ function hero({ q, zip, zipOpts }) {
   return `<section class="hero hero--home"><div class="wrap grid">
   <div class="hero__copy">
     <h1 class="display">What did they promise? <span class="hero__accent">What got done?</span></h1>
-    <p class="lead hero__lead">See what New York politicians promised and what they did, with a source for every item. Search a name, or enter an NYC ZIP code to see who represents you.</p>
+    <p class="lead hero__lead">See what New York politicians promised and what they did, with a source for every item. Search a name, or enter an NYC ZIP code to see your mayor, citywide officials and borough president.</p>
   </div>
   <div class="hero__find">
     ${siteSearch({ id: 'name-q', label: 'Search by name', placeholder: 'Zohran Mamdani', value: q, action: '/#people', button: 'Search' }).replace('class="nk-search"', 'class="nk-search hero__search"')}
@@ -209,31 +207,30 @@ function featuredBlock(p, s) {
 </div></section>`;
 }
 
-function peopleBlock(people, state, isRoster) {
+function positionSection(group, rows) {
+  const scored = rows.filter((r) => r.score != null);
+  const plain = rows.filter((r) => r.score == null);
+  const count = rows.length;
+  return `<div class="people__group" aria-labelledby="pos-${group.id}"><h3 class="title3 people__group-h" id="pos-${group.id}">${esc(group.heading)}${count > 1 ? ` <span class="people__count num">${num(count)}</span>` : ''}</h3>${group.note ? `<p class="sub">${esc(group.note)}</p>` : ''}${scored.length ? `<ul class="people__grid" data-people>${scored.map(card).join('')}</ul>` : ''}${plain.length ? `<ul class="people__grid people__grid--plain" data-people>${plain.map(card).join('')}</ul>` : ''}</div>`;
+}
+
+function peopleBlock(people, state) {
   const rows = indexed(people);
   const terms = fold(state.q).split(/\s+/).filter(Boolean);
   const test = GROUP.get(state.office).test;
   const matched = rows.filter((r) => test(r.p) && (!state.scored || r.score != null) && terms.every((t) => r.hay.includes(t)));
   const total = matched.length;
-  const pages = Math.max(1, Math.ceil(total / HOME_PAGE_SIZE));
-  const page = Math.min(state.page, pages);
-  const start = (page - 1) * HOME_PAGE_SIZE;
-  const shown = matched.slice(start, start + HOME_PAGE_SIZE);
-  const st = { ...state, page };
+  const sections = [...POSITION_GROUPS, OTHER_GROUP].map((g) => [g, matched.filter((r) => g.test(r.p))]).filter(([, list]) => list.length);
 
-  const intro = isRoster
-    ? `<span class="num">${num(people.length)}</span> sitting officials: every U.S. senator, House member and delegate, plus New York City’s mayor, citywide officials, borough presidents and Council. Scores appear as each record is sourced.`
-    : `${people.length === 1 ? 'One official' : `${num(people.length)} officials`} so far.`;
-  const filters = OFFICE_GROUPS.map(([id, label]) => `<li><a href="${esc(homeHref(st, { office: id, page: 1 }))}"${id === state.office ? ' aria-current="true"' : ''}>${label}</a></li>`).join('');
+  const intro = `<span class="num">${num(people.length)}</span> New York City officials: the mayor, citywide officials, borough presidents and the City Council. Scores appear as each record is sourced; anyone listed without one is not scored yet because we haven’t sourced enough of their promises.`;
+  const filters = OFFICE_GROUPS.map(([id, label]) => `<li><a href="${esc(homeHref(state, { office: id }))}"${id === state.office ? ' aria-current="true"' : ''}>${label}</a></li>`).join('');
   const match = state.q
-    ? `<p class="people__match" role="status">${total === 0 ? `No one we track matches “${esc(state.q)}”${state.office !== 'all' || state.scored ? ' with these filters' : ''}. <a href="${esc(homeHref(st, { q: '', page: 1 }))}">Clear the search</a>.` : `${total === 1 ? 'One person matches' : `${num(total)} people match`} “${esc(state.q)}”.`}</p>`
+    ? `<p class="people__match" role="status">${total === 0 ? `No one we track matches “${esc(state.q)}”${state.office !== 'all' || state.scored ? ' with these filters' : ''}. <a href="${esc(homeHref(state, { q: '' }))}">Clear the search</a>.` : `${total === 1 ? 'One person matches' : `${num(total)} people match`} “${esc(state.q)}”.`}</p>`
     : total === 0 ? '<p class="people__match" role="status">No one matches these filters.</p>' : '';
-  const range = shown.length === 1 ? num(start + 1) : `${num(start + 1)} to ${num(start + shown.length)}`;
-  const showing = !total ? 'No one to show' : total === 1 ? 'Showing the only match' : `Showing <span class="num">${range}</span> of <span class="num">${num(total)}</span>`;
+  const showing = !total ? 'No one to show' : total === 1 ? 'Showing the only match' : `Showing all <span class="num">${num(total)}</span>`;
 
   const credits = [];
-  if (shown.some((r) => /^https:\/\/unitedstates\.github\.io\//.test(cardPhoto(r.p)?.src || ''))) credits.push('Portraits of members of Congress: U.S. Government Publishing Office, public domain, via the <a href="https://github.com/unitedstates/images" rel="noopener">unitedstates/images</a> project.');
-  for (const r of shown) {
+  for (const r of matched) {
     const ph = cardPhoto(r.p);
     if (ph?.src?.startsWith('/') && ph.credit) credits.push(`Photo of ${esc(r.p.name)}: ${ph.sourceUrl ? `<a href="${esc(ph.sourceUrl)}" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}.`);
   }
@@ -246,12 +243,11 @@ function peopleBlock(people, state, isRoster) {
       ${state.office !== 'all' ? `<input type="hidden" name="office" value="${esc(state.office)}">` : ''}
       <label class="people__scored"><input type="checkbox" name="scored" value="1"${state.scored ? ' checked' : ''} data-autosubmit> Scored only</label>
     </form>
-    <nav class="people__filters" aria-label="Filter by office"><ul class="nk-filters">${filters}</ul></nav>
+    <nav class="people__filters" aria-label="Filter by position"><ul class="nk-filters">${filters}</ul></nav>
   </div>
-  <div class="people__meta"><p class="sub" data-people-count>${showing}</p><p class="sub people__sort">Sorted by score, then name</p></div>
+  <div class="people__meta"><p class="sub" data-people-count>${showing}</p></div>
   ${match}
-  ${cardGroups(shown)}
-  <nav class="people__pager" aria-label="Pages of people"><p class="sub">${showing}</p>${pager(st, page, pages)}</nav>
+  ${sections.map(([g, list]) => positionSection(g, list)).join('')}
   ${credits.length ? `<div class="people__credits">${credits.map((c) => `<p class="nk-credit">${c}</p>`).join('')}</div>` : ''}
 </div></section>`;
 }
@@ -270,24 +266,23 @@ function howBlock() {
 
 /**
  * people: everyone we track (roster merged with sourced politician files).
- * opts: parsed query ({ q, zip, office, scored, page }) plus zips / zctaCd.
+ * opts: parsed query ({ q, zip, office, scored }) plus zips.
  */
-export function renderIndex(people, { q = '', zip = '', office = 'all', scored = false, page = 1, zips = [], zctaCd = null, isRoster = null } = {}) {
-  const state = { q: String(q).trim().slice(0, 80), office: GROUP.has(office) ? office : 'all', scored: Boolean(scored), page: Math.max(1, Number(page) || 1) };
+export function renderIndex(people, { q = '', zip = '', office = 'all', scored = false, zips = [] } = {}) {
+  const state = { q: String(q).trim().slice(0, 80), office: GROUP.has(office) ? office : 'all', scored: Boolean(scored) };
   const sourced = people.filter((p) => p.items && p.items.length);
   const mayors = sourced.filter((p) => p.seat === 'nyc-mayor');
   const featured = mayors.sort((a, b) => (b.termStart || '').localeCompare(a.termStart || ''))[0] || sourced[0] || null;
   const fs = featured ? promiseScore(featured) : null;
-  const roster = isRoster ?? people.some((p) => p.chamber === 'senate' || p.chamber === 'house');
   const body = [
-    hero({ q: state.q, zip: String(zip).slice(0, 10), zipOpts: { zips, politicians: people, zctaCd } }),
+    hero({ q: state.q, zip: String(zip).slice(0, 10), zipOpts: { zips, politicians: people } }),
     featuredBlock(featured, fs),
-    peopleBlock(people, state, roster),
+    peopleBlock(people, state),
     howBlock(),
   ].join('\n');
   return layout({
     title: `${SITE_NAME}: what they promised and what got done`,
-    description: 'What New York politicians promised and what they did, with a source for every item.',
+    description: 'What New York City politicians promised and what they did, with a source for every item.',
     body,
     updated: maxDate(sourced.map(lastUpdated)),
     current: '/',

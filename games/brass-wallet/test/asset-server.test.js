@@ -25,12 +25,12 @@ test('assets: security headers on every file and on the 404 page', async () => {
   const nf = get('/nope'); assert.equal(nf.status, 404); assert.equal(await nf.text(), '<p>Not here</p>');
 });
 
-test('assets: HTML and sw.js revalidate, fonts and icons for a year (not immutable), the rest an hour', () => {
+test('assets: HTML and sw.js revalidate, fonts and icons for a year (not immutable), the rest no-cache', () => {
   assert.equal(get('/').headers.get('cache-control'), 'no-cache');
   assert.equal(get('/sw.js').headers.get('cache-control'), 'no-cache');
   assert.equal(get('/fonts/rubik-var.woff2').headers.get('cache-control'), 'public, max-age=31536000');
   assert.equal(get('/icons/icon-512.png').headers.get('cache-control'), 'public, max-age=31536000');
-  assert.equal(get('/styles.css').headers.get('cache-control'), 'public, max-age=3600');
+  assert.equal(get('/styles.css').headers.get('cache-control'), 'no-cache');
   assert.equal(cacheFor('/404.html'), 'no-cache');
 });
 
@@ -40,7 +40,7 @@ test('assets: ETag is sent and If-None-Match answers 304 with no body', async ()
   for (const inm of ['"cccc"', 'W/"cccc"', '"zzzz", "cccc"', '*']) {
     const n = get('/styles.css', { 'if-none-match': inm });
     assert.equal(n.status, 304, inm); assert.equal(await n.text(), ''); assert.equal(n.headers.get('etag'), '"cccc"');
-    assert.equal(n.headers.get('cache-control'), 'public, max-age=3600');
+    assert.equal(n.headers.get('cache-control'), 'no-cache');
   }
   assert.equal(get('/styles.css', { 'if-none-match': '"zzzz"' }).status, 200);
 });

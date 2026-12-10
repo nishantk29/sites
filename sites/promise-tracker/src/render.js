@@ -131,7 +131,7 @@ const scoreText = (s) => (s.score == null ? 'Not enough data yet' : s.score.toFi
 
 // ---------- home (src/home.js) ----------
 
-export { renderIndex, searchPeople, lookupZip, parseHomeQuery, HOME_PAGE_SIZE } from './home.js';
+export { renderIndex, searchPeople, lookupZip, parseHomeQuery } from './home.js';
 
 // ---------- tracker ----------
 
@@ -153,7 +153,6 @@ export function sourceLabel(u) {
   if (url.includes('wikipedia.org/wiki/')) return `${decodeURIComponent(url.split('/wiki/')[1]).replace(/_/g, ' ')}, Wikipedia`;
   if (/nyc\.gov\/mayors-office\//.test(url)) return 'Office of the Mayor, nyc.gov';
   if (/nyc\.gov\/assets\/home\/downloads\/pdf\/schedules\/mayors_monthly_schedule_/.test(url)) return 'Mayor’s public schedule, nyc.gov (PDF)';
-  if (url.includes('unitedstates.github.io/congress-legislators') || url.includes('github.com/unitedstates/congress-legislators')) return 'Congress legislators data, unitedstates project';
   return hostPath(url);
 }
 
@@ -526,41 +525,6 @@ function fullList(p, f, ctx) {
 </div></section>`;
 }
 
-function votesInner(votes) {
-  const rows = votes.map((v) => `<li>${v.date ? `<time datetime="${esc(v.date)}">${esc(formatShortDate(v.date))}</time>: ` : ''}${esc(v.position)}. ${v.question ? `On “${esc(v.question)}.” ` : ''}${v.result ? `${esc(v.result)}. ` : ''}${v.sourceUrl ? `<a href="${esc(v.sourceUrl)}" rel="noopener">Official roll call</a>` : ''}</li>`).join('');
-  return `<div class="stack-s">
-  <div class="nk-head"><h2 class="title2" id="votes-h">Votes in the 119th Congress</h2><p>How they voted, using the official wording of each roll call.</p></div>
-  <details class="nk-more"><summary>See the votes</summary><div class="nk-more__body"><ol class="plain-list record-list">${rows}</ol></div></details>
-</div>`;
-}
-
-function billsInner(bills) {
-  const row = (b) => `<li><a href="${esc(b.url)}" rel="noopener">${esc(b.title || b.id)}</a>${b.latestActionDate ? `. Latest action ${esc(formatShortDate(b.latestActionDate))}` : ''}${b.latestAction ? `: ${esc(b.latestAction)}` : ''}${b.summary ? `<details class="nk-more"><summary>Read the summary</summary><div class="nk-more__body"><p>${esc(b.summary)}</p><p class="foot">Congressional Research Service summary${b.summarySource ? `, ${esc(b.summarySource)}` : ''}.</p></div></details>` : ''}</li>`;
-  const block = (title, list) => list.length ? `<h3 class="title3">${esc(title)}</h3><ol class="plain-list record-list">${list.map(row).join('')}</ol>` : '';
-  return `<div class="stack-s">
-  <div class="nk-head"><h2 class="title2" id="bills-h">Bills in the 119th Congress</h2><p>Bills they sponsored or cosponsored, with official titles and a Congressional Research Service summary when one exists.</p></div>
-  <details class="nk-more"><summary>See the bills</summary><div class="nk-more__body">${block('Sponsored', bills.sponsor || [])}${block('Cosponsored', bills.cosponsor || [])}</div></details>
-</div>`;
-}
-
-const hasBills = (bills) => Boolean(bills?.sponsor?.length || bills?.cosponsor?.length);
-
-export function votesDetails(votes) {
-  if (!votes?.length) return '';
-  return `<section class="section" aria-labelledby="votes-h"><div class="wrap">${votesInner(votes)}</div></section>`;
-}
-
-export function billsDetails(bills) {
-  if (!hasBills(bills)) return '';
-  return `<section class="section" aria-labelledby="bills-h"><div class="wrap">${billsInner(bills)}</div></section>`;
-}
-
-/** Votes and bills share one section, side by side on a laptop, when a member has both. */
-export function congressRecord(votes, bills) {
-  if (!votes?.length || !hasBills(bills)) return votesDetails(votes) + billsDetails(bills);
-  return `<section class="section" aria-label="Record in the 119th Congress"><div class="wrap two">${votesInner(votes)}${billsInner(bills)}</div></section>`;
-}
-
 /** Lookups shared by the person page and the item page. */
 function itemContext(p, on) {
   const byId = new Map(p.items.map((i) => [i.id, i]));
@@ -573,7 +537,7 @@ function itemContext(p, on) {
   return { byId, advancedBy, followUps, score, stages, ended: termPhase(p, on) === 'after' };
 }
 
-export function renderTracker(p, f, { seats = [], politicians = [p], votes = [], bills = null, today: on = today() } = {}) {
+export function renderTracker(p, f, { seats = [], politicians = [p], today: on = today() } = {}) {
   if (!Array.isArray(p.items)) p = { ...p, items: [] };
   if (!Array.isArray(p.topics)) p = { ...p, topics: [] };
   const ctx = itemContext(p, on);
@@ -590,7 +554,6 @@ export function renderTracker(p, f, { seats = [], politicians = [p], votes = [],
     hasItems ? chartsBlock(p, s, ctx.ended) : '',
     compareBlock(p, seat, all, on),
     channelsBlock(p),
-    congressRecord(votes, bills),
     hasItems ? fullList(p, f, ctx) : '',
     `<section class="section"><div class="wrap"><p><a class="nk-link-more" href="/${esc(p.id)}/data.json">Download this page’s data (JSON)</a></p></div></section>`,
   ].filter(Boolean).join('\n');
@@ -673,7 +636,7 @@ export function renderCredits(politicians = []) {
   <p class="nk-textpage__lede">Every photo stored on this site has a named author and a public license. No photos were generated.</p>
   <h2>Photos</h2>
   <ul class="credit-list">${items}</ul>
-  <p>Portraits of members of Congress come from the U.S. Government Publishing Office, public domain, via the <a href="https://github.com/unitedstates/images" rel="noopener">unitedstates/images</a> project. Each person page names the source of its photo.</p>
+  <p>Each person page names the source of its photo.</p>
   <h2>About this site</h2>
   <p>Independent. Not affiliated with any government, campaign or party. Every entry links to its source.${updated ? ` Last updated ${time(updated)}.` : ''}</p>`);
   return layout({
@@ -772,7 +735,7 @@ export function renderMethodology(politicians) {
   <p>Once a week an automated job reads official sources, such as the Mayor’s press releases and executive orders and City Council records, and matches new documents to the promises on each page by keyword. It only <em>suggests</em>: its findings go to a private review queue. It also checks some of the links on each page and flags any that stopped working. It never changes a status, a promise or a link. A person reads each suggestion, follows the source and decides whether anything should change.</p>
 
   <h2 id="sources">How sources are chosen</h2>
-  <p>Official sources come first: government sites, press releases, executive orders, and legislative records such as Legistar, Congress.gov and Open States. Campaign platforms are cited from archived copies, so the text can’t change later. Major news outlets are used when there is no official source, or to add context, but a news story alone can’t mark a promise as in effect. Every source linked here was read before it was cited.</p>
+  <p>Official sources come first: government sites, press releases, executive orders, and legislative records such as Legistar (City Council) and Open States. Campaign platforms are cited from archived copies, so the text can’t change later. Major news outlets are used when there is no official source, or to add context, but a news story alone can’t mark a promise as in effect. Every source linked here was read before it was cited.</p>
 
   <h2 id="score">Credit in stages</h2>
   <p>The score gives partial credit as a promise moves from being announced to being funded, rolling out and taking effect, and only when an official source supports that stage. Broken or dropped promises earn nothing and still count against the score. <a href="/about-the-score/">How the score works</a> has the weights and the cap on actions.</p>
