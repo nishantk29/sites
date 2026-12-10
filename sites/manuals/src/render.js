@@ -90,7 +90,7 @@ export function home({ entries, brands }) {
   return layout({ title: 'Manuals: official PDFs, named properly', description: 'Find the maker\'s own manual for your device and download it with a clean file name. No ads, no sign-up.', body });
 }
 
-export function results({ q, hits, suggestions }) {
+export function results({ q, hits, suggestions, elsewhere = [] }) {
   let list;
   if (hits.length) {
     list = `<p class="sub">${hits.length} ${hits.length === 1 ? 'model' : 'models'} found.</p><ul class="hits">${hits.map(hit).join('')}</ul>`;
@@ -99,12 +99,15 @@ export function results({ q, hits, suggestions }) {
     const sug = suggestions.length
       ? `<h2 class="title3">Did you mean</h2><ul class="hits">${suggestions.map(hit).join('')}</ul>`
       : '';
+    const more = elsewhere.length
+      ? `<h2 class="title3">Found on Notice Facile</h2><p class="sub">Not checked by us. These open Notice Facile's own pages.</p><ul class="links">${elsewhere.map((e) => `<li><a href="${esc(e.url)}" rel="noopener noreferrer">${esc(e.title)} ${ARROW}</a></li>`).join('')}</ul>`
+      : '';
     list = `<div class="empty"><p class="lead">No manual for "${esc(q)}" here yet.</p>
   <p>Check the model number on the label. These sites may have it:</p>
   <ul class="links">
     <li><a href="https://archive.org/search?query=${enc}&amp;and%5B%5D=mediatype%3A%22texts%22" rel="noopener noreferrer">Search the Internet Archive manuals</a></li>
     <li><a href="https://www.google.com/search?q=${enc}+manual+pdf" rel="noopener noreferrer">Search the web for the PDF</a></li>
-  </ul></div>${sug}`;
+  </ul></div>${more}${sug}`;
   }
   const body = `<section class="hero hero--tight"><div class="wrap narrow">
   <h1 class="title1">${q ? `Results for ${esc(q)}` : 'Search'}</h1>

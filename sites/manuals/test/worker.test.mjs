@@ -134,7 +134,12 @@ test('search, model, brand and brands pages render, with the download link on ea
   assert.equal((await get('/brands')).status, 200);
 });
 
+const notice = (body, status = 200) => {
+  globalThis.fetch = async (url) => { calls.push(String(url)); return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } }); };
+};
+
 test('a search with no match says so and offers somewhere else to look', async () => {
+  notice({ match: 'none', results: [] });
   const res = await get('/search?q=zzqxv9');
   assert.equal(res.status, 200);
   const text = await res.text();
@@ -142,7 +147,34 @@ test('a search with no match says so and offers somewhere else to look', async (
   assert.match(text, /archive\.org/);
 });
 
+test('a miss links out to Notice Facile only for an exact match, and says it is not checked', async () => {
+  notice({ match: 'exact', results: [{ brand: 'TP-LINK', model: 'Tapo C999', url: 'https://www.notice-facile.com/en/manual/1/x' }, { brand: 'Evil', model: 'Site', url: 'https://evil.example/x' }, { brand: 'TP-LINK', model: 'Other 1', url: 'https://www.notice-facile.com/en/manual/3/z' }] });
+  const text = await (await get('/search?q=tapo+c999')).text();
+  assert.match(text, /Found on Notice Facile/);
+  assert.match(text, /Not checked by us/);
+  assert.match(text, /href="https:\/\/www\.notice-facile\.com\/en\/manual\/1\/x"/);
+  assert.doesNotMatch(text, /evil\.example/);
+  assert.doesNotMatch(text, /manual\/3\/z/, 'a model that is not in the query is dropped');
+  assert.match(calls[0], /^https:\/\/www\.notice-facile\.com\/api\/v1\/search\.php\?/);
+});
+
+test('a loose Notice Facile match is ignored, and so is a failure', async () => {
+  notice({ match: 'approx', results: [{ brand: 'APPLE', model: 'iPhone 13 Pro', url: 'https://www.notice-facile.com/en/manual/2/y' }] });
+  assert.doesNotMatch(await (await get('/search?q=iphone+18+pro')).text(), /Notice Facile/);
+  notice({}, 500);
+  assert.equal((await get('/search?q=zzqxv9')).status, 200);
+  globalThis.fetch = async () => { throw new Error('down'); };
+  assert.equal((await get('/search?q=zzqxv9')).status, 200);
+});
+
+test('a search that hits the catalog never calls Notice Facile', async () => {
+  notice({ match: 'exact', results: [] });
+  await get(`/search?q=${encodeURIComponent(entry.model)}`);
+  assert.deepEqual(calls, []);
+});
+
 test('user text is escaped', async () => {
+  notice({ match: 'none', results: [] });
   const text = await (await get('/search?q=%3Cscript%3Ealert(1)%3C/script%3E')).text();
   assert.doesNotMatch(text, /<script>alert/);
   assert.match(text, /&lt;script&gt;/);

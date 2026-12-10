@@ -5,6 +5,7 @@ import catalog from './generated/catalog.js';
 import { prepare, search, suggest } from './lib/search.js';
 import { contentDisposition } from './lib/names.js';
 import { fetchPdf } from './lib/pdf.js';
+import { findElsewhere } from './lib/notice.js';
 import * as pages from './render.js';
 
 const prepared = prepare(catalog);
@@ -71,7 +72,8 @@ export default {
     if (a === 'search' && parts.length === 1) {
       const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100);
       const hits = search(prepared, q);
-      return html(pages.results({ q, hits, suggestions: hits.length ? [] : suggest(prepared, q) }));
+      const elsewhere = hits.length ? [] : await findElsewhere(q);
+      return html(pages.results({ q, hits, suggestions: hits.length ? [] : suggest(prepared, q), elsewhere }));
     }
     if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands }));
     if (a === 'b' && b && parts.length === 2) {
