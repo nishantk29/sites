@@ -1,4 +1,4 @@
-/* nk design system v3.1.0: tokens. Warm white paper, ink outlines, flat shapes, one accent per site.
+/* nk design system v4.0.0: tokens. Warm white paper, ink outlines, flat shapes, one accent per site.
    The look matches the Game Night hub: Geist everywhere, 3px ink outlines, 4px corners, hard offset shadows.
    Light and dark both keep the paper feel. One container (1200px, 20/40 margin) is shared by every section. */
 @font-face {
@@ -13,45 +13,46 @@
   --font: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
   --font-display: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
 
-  /* Type scale. Regular for text, medium for labels, heavy for headings. Numbers are tabular. */
-  --fs-display: clamp(2.75rem, 1.4rem + 5.4vw, 5.25rem); /* 44 -> 84 */
-  --fs-title1: clamp(2.125rem, 1.35rem + 3.1vw, 3.5rem);  /* 34 -> 56 */
-  --fs-title2: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem); /* 26 -> 36 */
-  --fs-title3: clamp(1.3125rem, 1.2rem + 0.45vw, 1.5rem); /* 21 -> 24 */
-  --fs-lead: clamp(1.1875rem, 1.12rem + 0.3vw, 1.3125rem); /* 19 -> 21 */
-  --fs-body: 1.0625rem;    /* 17 */
-  --fs-callout: 1rem;      /* 16: buttons and inputs, 1px under body */
-  --fs-sub: 0.9375rem;     /* 15 */
-  --fs-foot: 0.8125rem;    /* 13: credits and legal only, never body */
-  --fs-score: clamp(4rem, 2.8rem + 5vw, 6rem); /* 64 -> 96 */
-  --lh-display: 1.0;
-  --lh-title1: 1.04;
-  --lh-title2: 1.1;
-  --lh-title3: 1.2;
-  --lh-lead: 1.45;
-  --lh-body: 1.5;
-  --lh-title: 1.1; /* alias used by existing type classes */
+  /* Type scale: the shared foundation (the generated block below, the same numbers as the games). These names are kept
+     for the sites' existing CSS and point at scale steps only: 15, 17, 20, 22, 28, 40, and display 44 on phones / 64.
+     Nothing under 15px (--fs-foot was 13). Regular 400 for text, 700 for headings and labels, 900 for display only. */
+  --fs-display: var(--nk-fs-display);  /* 44 -> 64 (home title only) */
+  --fs-title1: var(--nk-fs-h1);        /* 40 */
+  --fs-title2: var(--nk-fs-h2);        /* 28 */
+  --fs-title3: var(--nk-fs-h3);        /* 22 */
+  --fs-lead: var(--nk-fs-lead);        /* 20 */
+  --fs-body: var(--nk-fs-body);        /* 17 */
+  --fs-callout: var(--nk-fs-body);     /* 17: buttons and inputs (was 16) */
+  --fs-sub: var(--nk-fs-small);        /* 15 */
+  --fs-foot: var(--nk-fs-small);       /* 15 (was 13) */
+  --fs-score: var(--nk-fs-display-px); /* 64 */
+  --lh-display: var(--nk-lh-display);
+  --lh-title1: var(--nk-lh-heading);
+  --lh-title2: var(--nk-lh-heading);
+  --lh-title3: var(--nk-lh-heading);
+  --lh-lead: var(--nk-lh-body);
+  --lh-body: var(--nk-lh-body);
+  --lh-title: var(--nk-lh-heading); /* alias used by existing type classes */
   --tr-display: -0.04em;
   --tr-title1: -0.035em;
   --tr-title2: -0.025em;
   --tr-title3: -0.014em;
   --tr-lead: -0.008em;
   --tr-body: -0.003em;
-  --w-regular: 400;
-  --w-medium: 500;
-  --w-strong: 500;
-  --w-heavy: 700; /* headings and big labels, as on the hub */
+  --w-regular: var(--nk-w-regular);
+  --w-medium: var(--nk-w-bold);  /* labels: 700 (was 500; the scale has 400, 700 and 900 only) */
+  --w-strong: var(--nk-w-bold);
+  --w-heavy: var(--nk-w-bold);   /* headings and big labels, as on the hub */
 
-  /* Neutrals (light). Warm white paper: the warmth sits in the ink and the accents, not in a cream ground
-     (Impeccable colour guidance; Nishant asked for warm colours and a paper feel, 2026-12-10).
-     ink-2 is lead / secondary; ink-3 is muted meta (7.3:1 on paper, 6.7:1 on bg-alt). */
-  --bg: #f8f6f3;
-  --bg-alt: #efedea;
-  --surface: #fdfcfa;
-  --ink: #1c1a17;
+  /* Neutrals (light). The shared warm paper ground of every game and site (#F4EFE6, owner decision 2026-12-10) and its ink.
+     ink-2 is lead / secondary; ink-3 is muted meta (at least 6.5:1 on paper and bg-alt). */
+  --bg: #f4efe6;        /* = --nk-ground */
+  --bg-alt: #eae4d7;
+  --surface: #faf7f1;
+  --ink: #1b1a17;       /* = --nk-ground-ink */
   --ink-2: #3b3832;
   --ink-3: #55514a;
-  --hairline: #1c1a17;  /* outlines: boxes, buttons, fields. Ink, not grey. */
+  --hairline: #1b1a17;  /* outlines: boxes, buttons, fields. Ink, not grey. */
   --rule: #d6d2cb;      /* soft dividers between list rows only */
   --fill: #e7e4df;
   /* The one accent. Each site overrides it in its own site.css. */
@@ -71,19 +72,19 @@
   --st-broken-text: #7a0f1f;
   --st-none-text: #4d4a42;
   /* Chrome. The nav is solid paper now; glass is kept only as a name for older pages. */
-  --glass: rgb(248 246 243 / 1);
-  --glass-line: rgb(28 26 23 / 1);
+  --glass: #f4efe6;
+  --glass-line: #1b1a17;
   --blur: 0px;
 
   /* Outline and shadow: the hub's look. Boxes get a 3px ink outline and a hard offset shadow. */
-  --line: 3px;
-  --shadow: 4px 4px 0 var(--ink);
+  --line: var(--nk-border-w);
+  --shadow: var(--nk-card-shadow); /* cards only: 5px 5px 0 ink. Never on a control. */
   --shadow-lift: 6px 6px 0 var(--ink);
   --shadow-press: 2px 2px 0 var(--ink);
 
   /* Space (4/8 base). v2 adds 64, 96, 128 and drops 72 and 120. */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
-  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --s1: var(--nk-space-s1); --s2: var(--nk-space-s2); --s3: var(--nk-space-s3); --s4: var(--nk-space-s4); --s5: var(--nk-space-s5);
+  --s6: var(--nk-space-s6); --s7: var(--nk-space-s7); --s8: var(--nk-space-s8); --s9: 96px; --s10: 128px;
   /* One page frame and one spacing rhythm for every site, matching the Game Night kit (family.css: --f-frame 76rem,
      16px sides on phones, --f-s5 page top, --f-s4 card gap and padding, --f-pane-gap 48px). Sites use only these and
      --s1 to --s10 for margin, padding, gap and offsets; scripts/design-standard-check.mjs (site-spacing) enforces it. */
@@ -101,10 +102,11 @@
   --gutter: 16px;
   --measure: 38em;
   /* Radii: square-ish, as on the hub. Pills are gone. */
-  --r-control: 4px;
-  --r-media: 4px;
-  --r-panel: 6px;
-  --r-button: 4px;
+  --r-control: var(--nk-radius);
+  --r-media: var(--nk-radius);
+  --r-panel: var(--nk-radius); /* was 6px: every box is 4px now */
+  --r-button: var(--nk-radius);
+  --control-h: var(--nk-control-h); /* every input, select, search field and button: 52px */
   /* Motion */
   --ease: cubic-bezier(.2, .8, .2, 1);
   --ease-exit: cubic-bezier(.3, 0, .8, .15);
@@ -112,6 +114,46 @@
   --dur-ui: 240ms;
   --dur-reveal: 400ms;
 }
+/* foundation:begin (generated by packages/foundation/tokens.mjs: run npm run sync-foundation, do not edit) */
+:root {
+  --nk-ground: #F4EFE6;
+  --nk-ground-ink: #1B1A17;
+  --nk-fs-small-px: 15px;
+  --nk-fs-body-px: 17px;
+  --nk-fs-lead-px: 20px;
+  --nk-fs-h3-px: 22px;
+  --nk-fs-h2-px: 28px;
+  --nk-fs-h1-px: 40px;
+  --nk-fs-display-px: 64px;
+  --nk-fs-display-phone-px: 44px;
+  --nk-fs-small: var(--nk-fs-small-px);
+  --nk-fs-body: var(--nk-fs-body-px);
+  --nk-fs-lead: var(--nk-fs-lead-px);
+  --nk-fs-h3: var(--nk-fs-h3-px);
+  --nk-fs-h2: var(--nk-fs-h2-px);
+  --nk-fs-h1: var(--nk-fs-h1-px);
+  --nk-fs-display: var(--nk-fs-display-phone-px);
+  --nk-w-regular: 400;
+  --nk-w-bold: 700;
+  --nk-w-black: 900;
+  --nk-lh-body: 1.5;
+  --nk-lh-heading: 1.15;
+  --nk-lh-display: 1;
+  --nk-space-s1: 4px;
+  --nk-space-s2: 8px;
+  --nk-space-s3: 12px;
+  --nk-space-s4: 16px;
+  --nk-space-s5: 24px;
+  --nk-space-s6: 32px;
+  --nk-space-s7: 48px;
+  --nk-space-s8: 64px;
+  --nk-control-h: 52px;
+  --nk-border-w: 3px;
+  --nk-radius: 4px;
+  --nk-card-shadow: 5px 5px 0 var(--ink);
+}
+@media (min-width: 48rem) { :root { --nk-fs-display: var(--nk-fs-display-px); } }
+/* foundation:end */
 @media (min-width: 740px) {
   :root { --margin: var(--s6); --cols: 12; --gutter: 24px; --card-pad: var(--s5); }
 }
@@ -123,7 +165,7 @@
     --st-done: #30d158; --st-working: #409cff; --st-stuck: #ffb340; --st-broken: #ff453a; --st-none: #6b665a;
     --st-done-text: #30d158; --st-working-text: #7ab8ff; --st-stuck-text: #ffb340; --st-broken-text: #ff8a80; --st-none-text: #bdb5a1;
     --glass: rgb(27 26 23 / 1); --glass-line: rgb(244 239 230 / 1);
-    --shadow: 4px 4px 0 #000;
+    --shadow: 5px 5px 0 #000;
   }
 }
 :root[data-theme="dark"] {
@@ -133,5 +175,5 @@
   --st-done: #30d158; --st-working: #409cff; --st-stuck: #ffb340; --st-broken: #ff453a; --st-none: #6b665a;
   --st-done-text: #30d158; --st-working-text: #7ab8ff; --st-stuck-text: #ffb340; --st-broken-text: #ff8a80; --st-none-text: #bdb5a1;
   --glass: rgb(27 26 23 / 1); --glass-line: rgb(244 239 230 / 1);
-  --shadow: 4px 4px 0 #000;
+  --shadow: 5px 5px 0 #000;
 }

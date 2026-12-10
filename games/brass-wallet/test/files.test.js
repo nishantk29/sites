@@ -24,7 +24,7 @@ test('files: home links every game, head has og: tags and a noscript line, h1 re
   const app = fs.readFileSync('public/js/app.js', 'utf8'), html = fs.readFileSync('public/index.html', 'utf8');
   // Since 2026-12-10 the kit top bar (index.html) links Game Night with an icon; no page says "All games".
   assert.doesNotMatch(app + html, /All games/);
-  assert.match(html, /<!-- gk-header \{"name":"Brass Wallet"\} --><header class="f-header f-header--game">[\s\S]*aria-label="Game Night"/);
+  assert.match(html, /<!-- gk-header \{"name":"Brass Wallet"\} --><header class="f-header f-header--game">[\s\S]*class="f-family-link__label">Game Night</);
   assert.match(app, /title: 'Brass Wallet'/);
   for (const p of ['og:title', 'og:description', 'og:image']) assert.match(html, new RegExp(`<meta property="${p}" content="[^"]+">`), p);
   assert.match(html, /og:image" content="https:\/\/[^"]+\/icons\/icon-512\.png"/); assert.ok(fs.existsSync('public/icons/icon-512.png'));

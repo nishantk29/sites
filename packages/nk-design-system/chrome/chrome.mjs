@@ -1,65 +1,64 @@
-// The shared top bar and footer for every Hate the Spurs site (docs/design-standard.md, "Sites"), to Nishant's spec of
+// The shared top bar and footer for every Hate the Spurs site (docs/design-standard.md, "Sites"), to the owner's spec of
 // 2026-12-10. One source: server code and build scripts import header() and footer() from here; static pages hold a
 // marker block that `npm run sync-ds` fills from the same functions, and scripts/site-chrome.test.mjs fails on drift.
 // The markup is plain HTML with no site-only dependency, so the game kit can reuse it: pass family: 'games' and a
 // "How to play" help link. Styles live in css/chrome.css and use only tokens.css values.
 
-export const SITES_URL = 'https://sites.hatethespurs.com/';
-export const GAMES_URL = 'https://gamenight.hatethespurs.com/';
+import { SITES_URL, GAMES_URL, FAMILY as LINKS, esc, homeIcon, helpIcon, searchField, notFoundMain } from '../../foundation/components.mjs';
+
+export { SITES_URL, GAMES_URL };
 export const CREDITS_URL = `${SITES_URL}credits/`;
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-// The family marks, inline so they need no cross-site request: the sites hub's mark and the Game Night mark.
+// The family link on the right of the top bar, from the shared foundation (packages/foundation/components.mjs): an
+// outlined house and a short visible label, "All sites" on sites and "Game Night" on games, drawn the same way the games
+// draw theirs. The label is the link's accessible name; under 360px it is hidden visually and stays the name.
 const FAMILY = {
-  sites: {
-    href: SITES_URL,
-    label: 'Hate the Spurs sites',
-    svg: '<svg class="nk-top__family" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="29" height="29" rx="4" fill="#c8102e" stroke="#111113" stroke-width="3"/><path d="M10 9h2.7v5.7h6.6V9H22v14h-2.7v-6.2h-6.6V23H10z" fill="#fff"/></svg>',
-  },
-  games: {
-    href: GAMES_URL,
-    label: 'Game Night',
-    svg: '<svg class="nk-top__family" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#1B1A17"/><path d="M44.02 19.98A17 17 0 1 0 49 32H34" fill="none" stroke="#F4EFE6" stroke-width="7"/></svg>',
-  },
+  sites: { ...LINKS.sites, title: 'All the Hate the Spurs sites' },
+  games: { ...LINKS.games, title: 'All the games on Game Night' },
 };
-
-const HELP_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><path d="M12 17.6h.01" stroke-width="3"/></svg>';
 
 // name: the app's name. icon: its own icon (default its favicon). home: its home path.
 // help: { href, label } for the app's FAQ and instructions ("Help and FAQ" on sites, "How to play" on games).
-// family: 'sites' (default) or 'games', the family mark on the right. current: the path of the page shown.
+// family: 'sites' (default), 'games', or 'none' (the sites hub itself, which would link to itself).
+// current: the path of the page shown.
 export function header({ name, icon = '/favicon.svg', home = '/', help, family = 'sites', current = '' }) {
   if (!help?.href) throw new Error('the top bar needs a help link to the app\'s FAQ and instructions');
-  const fam = FAMILY[family];
-  if (!fam) throw new Error(`unknown family "${family}"`);
+  const fam = family === 'none' ? null : FAMILY[family];
+  if (fam === undefined) throw new Error(`unknown family "${family}"`);
   const label = help.label || 'Help and FAQ';
   return `<header class="nk-top"><div class="nk-top__in">`
-    + `<a class="nk-top__brand" href="${esc(home)}"${current === home ? ' aria-current="page"' : ''}><img class="nk-top__icon" src="${esc(icon)}" alt="" width="28" height="28">${esc(name)}</a>`
-    + `<a class="nk-top__icon-link" href="${fam.href}" aria-label="${fam.label}" title="${fam.label}">${fam.svg}</a>`
-    + `<a class="nk-top__icon-link" href="${esc(help.href)}" aria-label="${esc(label)}" title="${esc(label)}"${current === help.href ? ' aria-current="page"' : ''}>${HELP_SVG}</a>`
+    + `<a class="nk-top__brand" href="${esc(home)}"${current === home ? ' aria-current="page"' : ''}><img class="nk-top__icon" src="${esc(icon)}" alt="" width="32" height="32"><span class="nk-top__name">${esc(name)}</span></a>`
+    + (fam ? `<a class="nk-top__family-link nk-family-link" href="${fam.href}" title="${fam.title}">${homeIcon('nk-family-link__icon')}<span class="nk-family-link__label">${fam.label}</span></a>` : '')
+    + `<a class="nk-top__icon-link" href="${esc(help.href)}" aria-label="${esc(label)}" title="${esc(label)}"${current === help.href ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}</a>`
     + `</div></header>`;
 }
 
-// credits: the app's anchor on the shared credits page (its folder name, like "nyc-trains").
-// note: the app's own data-source and disclaimer line, as trusted HTML written by the app (may hold links).
+// One compact row: Credits on the left (the app's anchor on the shared credits page), Made by hatethespurs on the right.
+// credits: the app's folder name, like "nyc-trains". note: an optional one-line attribution (trusted HTML written by
+// the app, may hold a link) shown at 15px under the row. Longer data-source notes belong on the credits page.
 export function footer({ credits, note = '' }) {
   return `<footer class="nk-foot"><div class="nk-foot__in">`
-    + `<div class="nk-foot__credits"><a class="nk-foot__credit-link" href="${CREDITS_URL}#${esc(credits)}">Credits</a>`
-    + (note ? `<p class="nk-foot__note">${note}</p>` : '')
-    + `</div>`
+    + `<a class="nk-foot__credit-link" href="${CREDITS_URL}#${esc(credits)}">Credits</a>`
     + `<a class="nk-foot__made" href="${SITES_URL}">Made by hatethespurs</a>`
+    + (note ? `<p class="nk-foot__note">${note}</p>` : '')
     + `</div></footer>`;
 }
 
+// The shared search field with the sites' class names (the icon inside with real left padding, an optional 52px button).
+export const search = (opts) => searchField({ p: 'nk-', btn: 'nk-btn nk-btn--primary', ...opts });
+
+// The shared 404 page's <main>: "Page not found", one line, a primary button back to the site, and every site.
+export const notFound = ({ name, home = '/' }) => notFoundMain({ p: 'nk-', btn: 'nk-btn nk-btn--primary', btn2: 'nk-btn nk-btn--secondary', family: 'sites', name, home });
+
 // Static pages: <!-- nk-header {json} -->…<!-- /nk-header --> and <!-- nk-footer {json} -->…<!-- /nk-footer -->.
 // The JSON is the argument to header() or footer(); fill() rewrites what sits between the markers.
-const BLOCK = /<!-- nk-(header|footer) (\{[\s\S]*?\}) -->[\s\S]*?<!-- \/nk-\1 -->/g;
+const BLOCK = /<!-- nk-(header|footer|notfound) (\{[\s\S]*?\}) -->[\s\S]*?<!-- \/nk-\1 -->/g;
+const RENDER = { header, footer, notfound: (a) => notFound(a) };
 
 export function fill(html) {
   return html.replace(BLOCK, (_, kind, json) => {
     const args = JSON.parse(json);
-    return `<!-- nk-${kind} ${json} -->${kind === 'header' ? header(args) : footer(args)}<!-- /nk-${kind} -->`;
+    return `<!-- nk-${kind} ${json} -->${RENDER[kind](args)}<!-- /nk-${kind} -->`;
   });
 }
 

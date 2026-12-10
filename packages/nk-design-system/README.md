@@ -2,7 +2,7 @@
 
 One small, shared look for the Hate the Spurs sites, matching the Game Night hub: Geist type (self-hosted, SF Pro as the Apple fallback), warm paper, ink outlines, one accent per site, light and dark, and a Credits-style footer.
 
-Plain CSS, plus one small module for the shared top bar and footer. No build step. Current version: **3.1.0**. See `CHANGELOG.md`.
+Plain CSS, plus one small module for the shared top bar and footer. No build step. Current version: **4.0.0**. See `CHANGELOG.md`.
 
 ## Files
 - `css/tokens.css`: every token. Type scale, neutrals, the accent, status colours, spacing, the one grid, radii, motion. Light and dark through `prefers-color-scheme`, with `[data-theme="light"|"dark"]` overrides for a manual toggle. Loads Geist from `../fonts/`.

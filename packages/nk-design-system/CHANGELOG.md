@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.0.0 (2026-12-10)
+
+The shared foundation (Nishant, 2026-12-10): one token set and one set of shared components for every game and site. The values come from `packages/foundation` (`npm run sync-foundation` writes them here and into the game kit).
+
+### Changed
+- Type scale: 15, 17, 20, 22, 28, 40, and display 44 on phones / 64 from 48rem (home title only). The old names (`--fs-sub` to `--fs-display`) point at these steps; nothing is under 15px (`--fs-foot` was 13, `--fs-callout` 16). Weights 400, 700 and 900 only (`--w-medium` is 700). Line height 1.5 body, 1.15 headings.
+- Ground is the games' warm paper, `#F4EFE6` (was `#f8f6f3`), with ink `#1B1A17`; `--bg-alt` `#eae4d7`, `--surface` `#faf7f1`.
+- Card shadow 5px (was 4px), every radius 4px (`--r-panel` was 6px), `--s8` 64px as in the games.
+- Controls: `.nk-btn`, `.nk-input`, `.nk-select`, `.nk-field` inputs, `.nk-search` and `.nk-seg` are 52px (`--control-h`), with no shadow.
+- Top bar: the family link is an outlined house and a visible label ("All sites", "Game Night"), the same as the games; header text 17/700; `family: 'none'` for the hub. Footer: one compact row (Credits left, Made by right at 22px) with an optional one-line note.
+
+### Added
+- `search()`, `notFound()` and the `<!-- nk-notfound -->` block in `chrome/chrome.mjs`; the shared search field (`.nk-search__*`), text-page layout (`.nk-textpage`), 404 (`.nk-notfound`) and callout (`.nk-callout`) in `css/chrome.css`.
+
 ## 3.1.0 (2026-12-10)
 
 ### Added

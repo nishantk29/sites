@@ -1,5 +1,5 @@
 {
-  "about": "Games that use the shared template (packages/game-kit/chrome.mjs and home.js; docs/design-standard.md). The template rules in scripts/design-standard-check.mjs apply to these games only. Add a game once it adopts the template; this list only grows, and when it holds every game the rules apply everywhere.",
+  "about": "Games that use the shared template (packages/game-kit/chrome.mjs and home.js; docs/design-standard.md). The template rules in scripts/design-standard-check.mjs apply to these games only. Add a game once it adopts the template; this list only grows, and when it holds every game the rules apply everywhere. The foundation rules (scripts/foundation-check.mjs: type scale, nothing under 15px, 52px controls with no shadow, shared top bar and footer, and the play helpers: Host menu, save and resume, Back, leave guard) apply to the same games. \"pending\" names what each game has not migrated yet, as \"file: rule\"; it only shrinks, and the test fails when a listed item passes.",
   "games": [
     "games/bluff-dice",
     "games/clue-board",
@@ -8,5 +8,62 @@
     "games/brass-wallet",
     "games/last-letter",
     "games/table-questions"
-  ]
+  ],
+  "pending": {
+    "games/bluff-dice": [
+      "js: back-stack",
+      "js: host-menu",
+      "js: leave-guard",
+      "js: save-resume",
+      "public/styles.css: type-scale"
+    ],
+    "games/brass-wallet": [
+      "js: back-stack",
+      "js: host-menu",
+      "js: leave-guard",
+      "js: save-resume",
+      "public/styles.css: control-height",
+      "public/styles.css: control-shadow",
+      "public/styles.css: small-text",
+      "public/styles.css: type-scale"
+    ],
+    "games/clue-board": [
+      "js: back-stack",
+      "js: host-menu",
+      "js: leave-guard",
+      "js: save-resume",
+      "public/styles.css: control-height",
+      "public/styles.css: type-scale"
+    ],
+    "games/imposter-night": [
+      "js: back-stack",
+      "js: host-menu",
+      "js: leave-guard",
+      "js: save-resume",
+      "public/styles.css: type-scale"
+    ],
+    "games/last-letter": [
+      "js: back-stack",
+      "js: host-menu",
+      "js: leave-guard",
+      "js: save-resume",
+      "public/styles.css: control-height",
+      "public/styles.css: type-scale"
+    ],
+    "games/table-questions": [
+      "js: back-stack",
+      "js: host-menu",
+      "js: leave-guard",
+      "js: save-resume",
+      "public/styles.css: control-height",
+      "public/styles.css: type-scale"
+    ],
+    "games/two-truths": [
+      "js: back-stack",
+      "js: host-menu",
+      "js: leave-guard",
+      "js: save-resume",
+      "public/styles.css: type-scale"
+    ]
+  }
 }

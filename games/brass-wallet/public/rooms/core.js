@@ -4,7 +4,11 @@
 // A game describes itself once with makeRoom(spec):
 //   spec.min, spec.max            player counts
 //   spec.defaults                 lobby settings
-//   spec.settings(current, input) -> new settings, or { error }      (optional; host only, lobby only)
+//   spec.settings(current, input) -> new settings, or { error }      (optional; host only; lobby only unless:)
+//   spec.settingsMidGame          true lets the Host change settings during play (the Host menu's Settings). The room,
+//                                 its code and every seat stay; the game in progress is untouched, and the new settings
+//                                 apply from the next round (spec.start reads them). Every phone sees them at once, with
+//                                 lobby.settingsFrom, the round they apply from.
 //   spec.start({ players, settings, rng, now }) -> { state } | { error }
 //   spec.act(state, action, { now, rng }) -> { state, points? } | { error }   action.by is the player's id
 //   spec.view(state, playerId, { now }) -> what that phone may see; playerId is null for someone sitting out
@@ -36,7 +40,7 @@ export function makeRoom(spec) {
   const seated = (room) => room.players.filter((p) => !p.waiting);
 
   function newRoom(code, hostKey) {
-    return { code, hostKey, phase: 'lobby', players: [], nextId: 1, settings: { ...(spec.defaults || {}) }, scores: {}, seen: {}, game: null, round: 0, updated: 0 };
+    return { code, hostKey, phase: 'lobby', players: [], nextId: 1, settings: { ...(spec.defaults || {}) }, settingsFrom: null, scores: {}, seen: {}, game: null, round: 0, updated: 0 };
   }
 
   function addPlayer(room, name, isHost, rng, waiting = false) {
@@ -112,11 +116,14 @@ export function makeRoom(spec) {
     switch (msg.type) {
       case 'settings': {
         const no = hostOnly(); if (no) return no;
-        if (room.phase !== 'lobby') return err(`Change settings between ${word}s.`);
+        const playing = room.phase !== 'lobby';
+        if (playing && !spec.settingsMidGame) return err(`Change settings between ${word}s.`);
         if (!spec.settings) return ok();
         const next = spec.settings({ ...room.settings }, msg.settings || {});
         if (next?.error) return err(next.error);
         room.settings = next;
+        // mid-game: the round being played keeps its settings; the next one starts with these
+        room.settingsFrom = playing ? room.round + 1 : null;
         return ok();
       }
       case 'kick': {
@@ -149,6 +156,7 @@ export function makeRoom(spec) {
         const r = spec.start({ players: room.players.map((p) => ({ id: p.id, name: p.name })), settings: room.settings, rng, now });
         if (r.error) return err(r.error);
         room.game = r.state; room.phase = 'play'; room.round++;
+        if (room.settingsFrom !== null && room.round >= room.settingsFrom) room.settingsFrom = null;
         return ok();
       }
       case 'lobby': {
@@ -179,7 +187,7 @@ export function makeRoom(spec) {
     return {
       type: 'state', now, phase: room.phase, round: room.round,
       lobby: {
-        code: room.code, settings: { ...room.settings }, min, max, roundWord: word,
+        code: room.code, settings: { ...room.settings }, settingsFrom: room.settingsFrom ?? null, settingsMidGame: !!spec.settingsMidGame, min, max, roundWord: word,
         players: room.players.map((p) => ({ id: p.id, name: p.name, host: !!p.host, waiting: !!p.waiting, connected: connected.has(p.id), score: room.scores[p.id] || 0 })),
         hostAway: !!h && !connected.has(h.id) ? Math.max(0, TAKEOVER_MS - (now - (room.seen[h.id] || 0))) : null,
       },

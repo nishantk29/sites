@@ -1,0 +1,133 @@
+// The play helpers (packages/game-kit/play.js): saving and resuming, Back, and the Host menu. No browser: a tiny
+// in-memory storage and history stand in for the browser's.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { savedGame, resumeAction, backStack, menuItems, menuView, menuButton } from './play.js';
+
+const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
+
+test('savedGame: saves after a move, loads it back after a reload, and New game clears it', () => {
+  const storage = memory();
+  let t = 1000;
+  const saved = savedGame({ key: 'two-truths', version: 2, storage, now: () => t });
+  assert.equal(saved.load(), null);
+  assert.equal(resumeAction(saved), null, 'no Resume without a saved game');
+  saved.save({ screen: 'play', round: 3, scores: { Ana: 2 } });
+  const reloaded = savedGame({ key: 'two-truths', version: 2, storage, now: () => t });
+  assert.deepEqual(reloaded.load(), { screen: 'play', round: 3, scores: { Ana: 2 } });
+  assert.deepEqual(resumeAction(reloaded), { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' });
+  reloaded.clear();
+  assert.equal(saved.load(), null);
+});
+
+test('savedGame: an old version, an expired save or a broken one is dropped, and blocked storage still plays', () => {
+  const storage = memory();
+  let t = 0;
+  savedGame({ key: 'g', version: 1, storage, now: () => t }).save({ a: 1 });
+  assert.equal(savedGame({ key: 'g', version: 2, storage, now: () => t }).load(), null, 'a save from an older version');
+  assert.equal(storage.m.size, 0, 'and it is removed');
+  const s = savedGame({ key: 'g', storage, now: () => t, maxAgeMs: 100 });
+  s.save({ a: 1 }); t = 101;
+  assert.equal(s.load(), null, 'older than maxAgeMs');
+  storage.setItem('gk:g:save', '{not json');
+  assert.equal(s.load(), null);
+  const none = savedGame({ key: 'g', storage: null });
+  assert.equal(none.save({ a: 1 }), false);
+  assert.equal(none.load(), null);
+});
+
+// A browser history in miniature: pushState, replaceState and go(), with popstate fired after the move as browsers do.
+function fakeWindow() {
+  const entries = [{ state: null }];
+  let at = 0;
+  const listeners = [];
+  const win = {
+    history: {
+      get state() { return entries[at].state; },
+      pushState(state) { entries.length = at + 1; entries.push({ state }); at++; },
+      replaceState(state) { entries[at] = { state }; },
+      go(n) { at = Math.max(0, Math.min(entries.length - 1, at + n)); queueMicrotask(() => listeners.forEach((f) => f({ state: entries[at].state }))); },
+      back() { this.go(-1); },
+    },
+    addEventListener(type, f) { if (type === 'popstate') listeners.push(f); },
+    get at() { return at; },
+  };
+  return win;
+}
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+test('backStack: Back goes to the previous in-game screen, not out of the game', async () => {
+  const win = fakeWindow();
+  const seen = [];
+  const stack = backStack({ win, onBack: (depth, screen) => seen.push([depth, screen]) });
+  stack.push('setup'); stack.push('play'); stack.push('vote');
+  win.history.back(); await tick();
+  assert.deepEqual(seen, [[2, 'play']]);
+  win.history.back(); await tick();
+  assert.deepEqual(seen.at(-1), [1, 'setup']);
+  assert.equal(win.at, 1, 'still inside the game');
+});
+
+test('backStack: Back closes an open sheet first; closing it by its button removes its entry', async () => {
+  const win = fakeWindow();
+  const seen = [];
+  const stack = backStack({ win, onBack: (d) => seen.push(d) });
+  stack.push('play');
+  let closed = 0;
+  stack.layer(() => closed++);
+  win.history.back(); await tick();
+  assert.equal(closed, 1, 'Back closed the sheet');
+  assert.deepEqual(seen, [], 'and did not change screen');
+  const release = stack.layer(() => closed++);
+  await release();
+  assert.equal(closed, 1, 'the sheet closed itself; its close is not called twice');
+  assert.equal(stack.depth, 1);
+  assert.deepEqual(seen, [], 'our own step back is not a Back press');
+  await stack.reset();
+  assert.equal(stack.depth, 0);
+  assert.deepEqual(seen, []);
+});
+
+test('menuItems: a game shows only the items it opted into, in one order, with End game last', () => {
+  const all = { items: ['home', 'settings', 'newRound', 'help', 'end'], extra: [{ id: 'seats', label: 'Seat order' }] };
+  assert.deepEqual(menuItems(all, { inProgress: true }).map((i) => i.id), ['home', 'settings', 'newRound', 'help', 'seats', 'end']);
+  // Code Breaker: solo, no room, no settings
+  const solo = { items: ['home', 'newRound', 'help'], labels: { newRound: 'New game' } };
+  assert.deepEqual(menuItems(solo).map((i) => i.label), ['Game home', 'New game', 'How to play']);
+  // New round only once the round is over: no dead items
+  assert.deepEqual(menuItems(all, { roundOver: false }).map((i) => i.id), ['home', 'settings', 'help', 'seats', 'end']);
+  assert.throws(() => menuItems({ items: ['home', 'pause'] }), /unknown menu item/);
+});
+
+test('menuItems: on own phones the Host runs the game; everyone else gets Home and How to play', () => {
+  const room = { items: ['home', 'settings', 'newRound', 'help', 'end'], room: true, extra: [{ id: 'seats', label: 'Seat order' }] };
+  assert.deepEqual(menuItems(room, { host: true }).map((i) => i.id), ['home', 'settings', 'newRound', 'help', 'seats', 'end']);
+  assert.deepEqual(menuItems(room, { host: false }).map((i) => i.id), ['home', 'help']);
+});
+
+test('menuItems: Home asks first only mid-game; End game always asks', () => {
+  const cfg = { items: ['home', 'help', 'end'] };
+  const by = (ctx) => Object.fromEntries(menuItems(cfg, ctx).map((i) => [i.id, i.confirm]));
+  assert.deepEqual(by({ inProgress: false }), { home: false, help: false, end: true });
+  assert.deepEqual(by({ inProgress: true }), { home: true, help: false, end: true });
+});
+
+// A document in miniature, enough to build nodes and read them back as markup.
+const fakeDoc = {
+  createElement: (tag) => ({
+    tag, attrs: {}, kids: [],
+    setAttribute(k, v) { this.attrs[k] = v; },
+    append(...k) { this.kids.push(...k); },
+    get html() { const a = Object.entries(this.attrs).map(([k, v]) => (v === '' ? ` ${k}` : ` ${k}="${v}"`)).join(''); return `<${tag}${a}>${this.kids.map((x) => x.html ?? x).join('')}</${tag}>`; },
+  }),
+};
+
+test('the menu uses kit buttons: one 52px Menu button, items as buttons, End game red-outlined, built as nodes', () => {
+  assert.equal(menuButton(fakeDoc).html, '<button class="f-btn f-btn--secondary f-menu-btn" type="button" aria-haspopup="dialog">Menu</button>');
+  const html = menuView(menuItems({ items: ['home', 'end'] }), { doc: fakeDoc }).map((n) => n.html).join('');
+  assert.match(html, /data-menu="home"/);
+  assert.match(html, /class="f-btn f-btn--danger f-menu__item" type="button" data-menu="end"/);
+  assert.match(html, /aria-label="Close the menu"/);
+  const hostile = menuView([{ id: 'x', label: '<img src=x onerror=alert(1)>', hint: '' }], { doc: fakeDoc })[1];
+  assert.equal(hostile.kids[0].kids[0].kids[0].kids[0], '<img src=x onerror=alert(1)>', 'labels are text children, never parsed');
+});
