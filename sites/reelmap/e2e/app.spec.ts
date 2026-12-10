@@ -40,6 +40,54 @@ test('home is a search: no How it works or Tips on it, and no empty Recently vie
   await expect(page.getByRole('link', { name: 'See how it works' })).toHaveAttribute('href', '/about');
 });
 
+// Every search field's magnifier must sit inside its input's box, with the input's left padding clear of it, so text and
+// the placeholder never run under the icon. Catches the icon dropping onto its own line when the kit CSS is missing or stale.
+const iconInsideField = async (page: Page, where: string) => {
+  const fields = page.locator('label.nk-search__field:visible');
+  const count = await fields.count();
+  expect(count, `${where}: a search field is on the page`).toBeGreaterThan(0);
+  const boxes = await fields.evaluateAll((els) =>
+    els.map((el) => {
+      const input = el.querySelector('input')!;
+      const a = input.getBoundingClientRect();
+      const b = el.querySelector('svg')!.getBoundingClientRect();
+      return { pad: parseFloat(getComputedStyle(input).paddingLeft), input: { x: a.x, y: a.y, w: a.width, h: a.height }, icon: { x: b.x, y: b.y, w: b.width, h: b.height } };
+    }),
+  );
+  boxes.forEach(({ input, icon, pad }, i) => {
+    expect(icon.x, `${where} #${i} icon left`).toBeGreaterThanOrEqual(input.x);
+    expect(icon.x + icon.w, `${where} #${i} icon right`).toBeLessThanOrEqual(input.x + input.w);
+    expect(icon.y, `${where} #${i} icon top`).toBeGreaterThanOrEqual(input.y);
+    expect(icon.y + icon.h, `${where} #${i} icon bottom`).toBeLessThanOrEqual(input.y + input.h);
+    expect(pad, `${where} #${i} left padding clears the icon`).toBeGreaterThanOrEqual(icon.x + icon.w - input.x);
+    expect(input.h, `${where} #${i} field is one row, not stacked under its icon`).toBeLessThanOrEqual(60);
+  });
+};
+
+test('the search icon sits inside the field on home, title and the services sheet', async ({ page }) => {
+  await page.goto('/');
+  await iconInsideField(page, 'home');
+  await page.getByRole('combobox').fill('the');
+  await expect(page.locator('.search-anchor [role="listbox"] [role="option"]').first()).toBeVisible();
+  await iconInsideField(page, 'home with results');
+  await page.goto('/title/movie/900110');
+  await iconInsideField(page, 'title page');
+  // The lead is a scrolling flex column beside the panes: its picture must keep its 16:9 frame, not squash to a bar.
+  const media = (await page.locator('.pane.lead .media, .pane.lead .lead-poster').first().boundingBox())!;
+  expect(media.height).toBeGreaterThan(media.width * 0.5);
+  await page.getByRole('button', { name: /my services/i }).first().click();
+  await expect(page.getByTestId('services-search')).toBeVisible();
+  await page.waitForTimeout(500);
+  await iconInsideField(page, 'services sheet');
+});
+
+test('the design-system css links carry a content hash, so a cached old copy cannot pair with the new app', async ({ page }) => {
+  await page.goto('/');
+  const hrefs = await page.locator('link[rel="stylesheet"][href^="/ds/"]').evaluateAll((els) => els.map((e) => e.getAttribute('href') ?? ''));
+  expect(hrefs.length).toBeGreaterThanOrEqual(4);
+  for (const href of hrefs) expect(href).toMatch(/\.css\?v=[0-9a-f]{10}$/);
+});
+
 test('the help icon opens a page of its own with how it works, tips and about', async ({ page }) => {
   await page.goto('/');
   await page.locator('.nk-top a[href="/about"]').click();

@@ -324,6 +324,10 @@ kbd {
 .pane.side {
   container-type: inline-size;
 }
+/* A lead that scrolls on its own (below) is a flex column: its children keep their height instead of squashing to a bar. */
+.pane.lead > * {
+  flex-shrink: 0;
+}
 @media (min-width: 60rem), (orientation: landscape) and (min-width: 40rem) and (max-height: 36rem) {
   .panes {
     display: grid;
