@@ -5,6 +5,8 @@
     "games/clue-board",
     "games/two-truths",
     "games/imposter-night",
-    "games/brass-wallet"
+    "games/brass-wallet",
+    "games/last-letter",
+    "games/table-questions"
   ]
 }

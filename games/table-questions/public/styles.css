@@ -93,7 +93,7 @@ textarea.field-input{resize:vertical}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s2)}
 .pair .f-btn{width:100%;padding:0 var(--f-s3)}
 .quiet .f-btn{min-height:var(--f-btn-h-sm);font-size:var(--f-fs-sm);padding:0 var(--f-s3)}
-.steps{margin:0;padding-left:1.4em;display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.45;max-width:38rem}
+.steps{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.45;max-width:38rem}
 .steps li::marker{font-weight:900}
 .steps strong{font-weight:800}
 .goal{font-weight:700}
@@ -119,3 +119,7 @@ textarea.field-input{resize:vertical}
 
 /* Rooms (online.js): the make-or-join forms stack inside the side pane, which is already the narrow column. */
 .f-pane .rm-entry{grid-template-columns:1fr}
+
+/* Pip, the home mascot (js/mascot.js): a peach speech bubble with ink outline, eyes and legs. */
+.tq-bubble{fill:var(--f-accent);stroke:var(--f-ink);stroke-width:4;stroke-linejoin:round}
+.tq-eye,.tq-leg{fill:var(--f-ink)}

@@ -30,6 +30,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 
 - Games use the family kit in `packages/game-kit` (`family.css` tokens and the Geist font). Each game sets only five variables on `:root`: `--f-accent`, `--f-on-accent`, `--f-display-font`, `--f-bg`, `--f-ink`. Never edit a game's copy of `family.css` or Geist: change the kit, run `npm run sync-kit`, commit the copies. `npm test` fails if a copy drifts.
 - New game: `npm run new-game -- <folder> "<Title>" <subdomain> "<accent hex>" "<tagline>"` scaffolds a static, offline-capable game from the kit template.
+- Every game uses the one games template (Nishant, 2026-12-10): the kit top bar (logo to the game's home, Game Night and help icons), the kit footer (credits, "Made by hatethespurs") and the kit home screen (`homeHtml()`: hero and one action panel; How to play and the FAQ live on `/help`). No "All games" links. `docs/design-standard.md` has the details.
 - Sites use `packages/nk-design-system` tokens (`var(--ink)`, `var(--s6)` and so on), not raw values.
 - Every site page uses the one shared top bar and footer from `packages/nk-design-system/chrome` (rules in `docs/design-standard.md`, "Sites"). Change them there, run `npm run sync-ds`, commit the copies. `npm test` fails if a copy drifts or a site page has its own header or footer.
 - Each page has one accent and one primary button. Buttons come in three looks only: filled primary, outlined secondary, red-outlined danger. Labels are sentence case, never all caps.

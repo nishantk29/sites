@@ -4,7 +4,6 @@
 import { codeFromLink, roomClient } from '../rooms/client.js';
 import { h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, settingsPanel } from '../rooms/lobby.js';
 import * as device from '../rooms/device.js';
-import { topBar } from './header.js';
 import { CROWDS, CROWD_LABELS, LEVEL_LABELS, LEVEL_OPTIONS, keepCard, readFavorites, unkeepCard } from './engine.js';
 
 // No timer here, so no sound setting.
@@ -30,10 +29,6 @@ function frame(lead, side, play = false) {
   return h('main', { id: 'main', class: `f-wrap${play ? ' f-wrap--play' : ''}` },
     h('div', { class: `f-pane f-pane--lead${rm}` }, lead),
     h('div', { class: `f-pane f-pane--side${rm}` }, side));
-}
-
-function header() {
-  return topBar(() => hooks.how());
 }
 
 function close() {
@@ -155,7 +150,6 @@ function play(v) {
     ];
   }
   return [
-    header(),
     frame(lead, side, true),
   ];
 }
@@ -187,8 +181,8 @@ function draw(root, { fresh = false } = {}) {
     lastPick = n;
   }
   let page;
-  if (!v) page = [header(), entry()];
-  else if (v.phase === 'lobby' || !g) { sheet = null; shownCard = null; page = [header(), lobby(v)]; }
+  if (!v) page = [entry()];
+  else if (v.phase === 'lobby' || !g) { sheet = null; shownCard = null; page = [lobby(v)]; }
   else page = play(v);
   root.replaceChildren(...page);
   device.awake(!!v && device.get('awake'));

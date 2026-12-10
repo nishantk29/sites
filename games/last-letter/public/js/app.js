@@ -2,6 +2,8 @@
 // Keep: sentence-case labels, one primary button per screen, primary action at the bottom.
 import * as E from './engine.js';
 import { online } from './online.js';
+import { homeHtml, startMascot } from './home.js';
+import { MASCOT } from './mascot.js';
 
 const app = document.getElementById('app');
 const TICK_MS = 100;
@@ -230,12 +232,9 @@ function saveSettings() {
 }
 
 function homePage() {
-  return h('main', { class: 'f-wrap' },
-    h('div', { class: 'f-pane f-pane--lead' },
-      h('header', { class: 'f-hero' },
-        h('h1', { class: 'wordmark' }, 'Last Letter'),
-        h('p', { class: 'lede' }, 'A word game for the car. Each word starts with the last letter of the one before.'))),
-    h('form', { class: 'f-pane f-pane--side', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
+  // The kit's home template (packages/game-kit/home.js), with the setup form in the panel. Start game sits with the
+  // other actions and submits the form (form="ll-setup"). How to play lives behind the top bar's help icon.
+  const form = h('form', { id: 'll-setup', class: 'll-setup', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
       h('div', { class: 'stack' },
         h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
         setup.names.map((name, i) => h('div', { class: 'name-row' },
@@ -269,11 +268,19 @@ function homePage() {
           }),
           h('span', {}, 'Read aloud'))
         : null,
-      setup.error ? h('p', { class: 'error', role: 'alert' }, setup.error) : null,
-      h('div', { class: 'spacer' }),
-      h('div', { class: 'actions' },
-        h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => online.open() }, 'Play on everyone’s phones'),
-        h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Start game'))));
+      setup.error ? h('p', { class: 'error', role: 'alert' }, setup.error) : null);
+  const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
+    title: 'Last Letter',
+    tagline: 'A word game for the car. Each word starts with the last letter of the one before.',
+    players: `For ${E.MIN_PLAYERS} to ${E.MAX_PLAYERS} players`,
+    mascot: MASCOT,
+    setup: '<div data-slot="setup"></div>',
+    primary: { label: 'Start game', attrs: 'type="submit" form="ll-setup"' },
+    secondary: [{ label: 'Play on everyone’s phones', act: 'online', note: 'Everyone types their word on their own phone.' }],
+  }), 'text/html').body.firstElementChild);
+  main.querySelector('[data-slot="setup"]').replaceWith(form);
+  main.querySelector('[data-act="online"]').addEventListener('click', () => online.open());
+  return main;
 }
 
 function howPage() {
@@ -408,5 +415,6 @@ if (online.showing) screen = 'online';
 // in a room it goes to /help, and the room is picked up again on the way back.
 document.querySelector('.f-header-help')?.addEventListener('click', (e) => { if (screen !== 'online') { e.preventDefault(); go('how'); } });
 render(screen === 'online' ? 'fresh' : undefined);
+startMascot();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

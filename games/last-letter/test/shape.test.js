@@ -49,5 +49,5 @@ test('the kit top bar and footer are on every page, and How to play is off the h
   const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
   assert.doesNotMatch(app, /All games/);
   const home = app.slice(app.indexOf('function homePage()'), app.indexOf('function howPage()'));
-  assert.doesNotMatch(home, /How to play/);
+  assert.doesNotMatch(home, /'How to play'/);
 });

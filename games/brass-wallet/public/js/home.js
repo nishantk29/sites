@@ -33,7 +33,7 @@ function action(a, look) {
   const cls = `f-btn f-btn--${look}`;
   const ctl = a.href
     ? `<a class="${cls}" href="${a.href}"${id}${act}${more}>${a.label}</a>`
-    : `<button type="button" class="${cls}"${id}${act}${more}>${a.label}</button>`;
+    : `<button${/\btype=/.test(more) ? '' : ' type="button"'} class="${cls}"${id}${act}${more}>${a.label}</button>`; // attrs may make it a submit
   return `<div class="f-home__action">${ctl}${a.note ? `<p class="f-home__note">${a.note}</p>` : ''}</div>`;
 }
 
