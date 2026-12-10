@@ -9,6 +9,13 @@ const page = await openPhone(browser);
 const turnNote = () => page.locator('.f-pane--lead .note').first().innerText();
 const menuItems = () => page.locator('dialog.f-menu [data-menu]').evaluateAll((els) => els.map((e) => e.dataset.menu));
 
+// home is the short template: the headline, Start game and the other ways to play, and no form
+assert.equal(await page.locator('main.f-home input, main.f-home select, main.f-home textarea').count(), 0, 'no settings form on home');
+await tap(page, 'Start game');
+assert.equal(await page.locator('main.f-home').count(), 0, 'Start game opens the setup step');
+await back(page);
+assert.equal(await page.locator('main.f-home').count(), 1, 'Back from setup is home');
+await tap(page, 'Start game');
 const names = ['Ana', 'Ben', 'Cal'];
 await tap(page, 'Add player');
 const fields = page.locator('input.field');

@@ -22,6 +22,7 @@
     ],
     "games/brass-wallet": [
       "js: back-stack",
+      "js: home-form",
       "js: host-menu",
       "js: leave-guard",
       "js: save-resume",

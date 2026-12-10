@@ -44,7 +44,7 @@ const setup = {
   error: '',
 };
 
-let screen = 'home';   // home | how | play | over | online (a room, drawn by online.js)
+let screen = 'home';   // home | setup | how | play | over | online (a room, drawn by online.js)
 let game = null;       // engine state while a game is on
 let step = 'listen';   // listen: timer running; pick: referee picks the last letter
 let clock = null;      // { elapsed, runningSince } for the current turn
@@ -239,6 +239,7 @@ function backTo(name) {
   }
   if (name === 'online') return go('online');
   if (name === 'how') return go('how');
+  if (name === 'setup') return go('setup');
   if (name === 'play' && game) return go(game.status === 'over' ? 'over' : 'play');
   go('home');
 }
@@ -347,45 +348,62 @@ function openSettings() {
   });
 }
 
+// Home is the short template: the hero, Start game, and the other ways to play. The players and settings are the next
+// step (setupPage), so the front page never holds a form.
 function homePage() {
-  // The kit's home template (packages/game-kit/home.js), with the setup form in the panel. Start game sits with the
-  // other actions and submits the form (form="ll-setup"). A saved game puts Resume game first; New game clears it.
   const resumeAct = resumeAction(saved);
-  const form = h('form', { id: 'll-setup', class: 'll-setup', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
-      h('div', { class: 'stack' },
-        h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
-        setup.names.map((name, i) => h('div', { class: 'name-row' },
-          h('label', { class: 'sr-only', for: `p${i}` }, `Player ${i + 1} name`),
-          h('input', {
-            id: `p${i}`, class: 'field', value: name, placeholder: `Player ${i + 1}`,
-            maxlength: E.NAME_MAX, autocomplete: 'off', autocapitalize: 'words',
-            oninput: (e) => setName(i, e.target.value),
-          }),
-          setup.names.length > E.MIN_PLAYERS
-            ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => removeName(i) }, 'Remove')
-            : null)),
-        setup.names.length < E.MAX_PLAYERS
-          ? h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: addName }, 'Add player')
-          : null),
-      h('div', { class: 'stack' }, settingRows()),
-      setup.error ? h('p', { class: 'error', role: 'alert' }, setup.error) : null);
   const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
     title: 'Last Letter',
     tagline: 'A word game for the car. Each word starts with the last letter of the one before.',
     players: `For ${E.MIN_PLAYERS} to ${E.MAX_PLAYERS} players`,
     mascot: MASCOT,
-    setup: '<div data-slot="setup"></div>',
-    primary: resumeAct || { label: 'Start game', attrs: 'type="submit" form="ll-setup"' },
+    primary: resumeAct || { label: 'Start game', act: 'new' },
     secondary: [
-      ...(resumeAct ? [{ label: 'New game', act: 'new', note: 'Starts over with the players above. The game in progress is lost.' }] : []),
+      ...(resumeAct ? [{ label: 'New game', act: 'new', note: 'Starts over. The game in progress is lost.' }] : []),
       { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone types their word on their own phone.' },
     ],
   }), 'text/html').body.firstElementChild);
-  main.querySelector('[data-slot="setup"]').replaceWith(form);
+  main.querySelectorAll('[data-act="new"]').forEach((b) => b.addEventListener('click', newGame));
   main.querySelector('[data-act="resume"]')?.addEventListener('click', resume);
-  main.querySelector('[data-act="new"]')?.addEventListener('click', () => { saved.clear(); game = null; go('home'); });
   main.querySelector('[data-act="online"]').addEventListener('click', () => { stack.push('online'); online.open(); });
   return main;
+}
+
+// New game: drops any saved game and opens the players and settings step.
+function newGame() {
+  saved.clear();
+  game = null;
+  stack.push('setup');
+  go('setup');
+}
+
+// The setup step: who is playing, then the category and turn length.
+function setupPage() {
+  const form = h('form', { id: 'll-setup', class: 'll-setup stack', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
+    h('div', { class: 'stack' },
+      h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
+      setup.names.map((name, i) => h('div', { class: 'name-row' },
+        h('label', { class: 'sr-only', for: `p${i}` }, `Player ${i + 1} name`),
+        h('input', {
+          id: `p${i}`, class: 'field', value: name, placeholder: `Player ${i + 1}`,
+          maxlength: E.NAME_MAX, autocomplete: 'off', autocapitalize: 'words',
+          oninput: (e) => setName(i, e.target.value),
+        }),
+        setup.names.length > E.MIN_PLAYERS
+          ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => removeName(i) }, 'Remove')
+          : null)),
+      setup.names.length < E.MAX_PLAYERS
+        ? h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: addName }, 'Add player')
+        : null),
+    h('div', { class: 'stack' }, settingRows()),
+    setup.error ? h('p', { class: 'error', role: 'alert' }, setup.error) : null,
+    h('div', { class: 'actions' },
+      h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Start game'),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => goBack('home') }, 'Back')));
+  return h('main', { id: 'main', class: 'f-page f-page--narrow' },
+    h('h1', { class: 'screen-title', tabindex: '-1', 'data-focus': '' }, 'Who is playing?'),
+    h('p', { class: 'lede' }, `${E.MIN_PLAYERS} to ${E.MAX_PLAYERS} people can play. Pick a category and how long each turn lasts.`),
+    form);
 }
 
 function howPage() {
@@ -511,7 +529,7 @@ function overPage() {
         h('div', { class: 'actions' },
           h('button', {
             type: 'button', class: 'f-btn f-btn--secondary f-btn--block',
-            onclick: () => stack.reset().then(() => { saved.clear(); game = null; go('home'); }),
+            onclick: () => stack.reset().then(() => { saved.clear(); game = null; stack.push('setup'); go('setup'); }),
           }, 'Change players'),
           h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again')))));
 }
@@ -525,7 +543,8 @@ function render(focus) {
   const page = screen === 'play' ? playPage()
     : screen === 'over' ? overPage()
       : screen === 'how' ? howPage()
-        : homePage();
+        : screen === 'setup' ? setupPage()
+          : homePage();
   if (screen !== 'play') view = {};
   app.replaceChildren(page);
   if (focus) app.querySelector(focus)?.focus();

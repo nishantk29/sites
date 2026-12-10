@@ -126,3 +126,6 @@ textarea.field-input{resize:vertical}
 /* Pip, the home mascot (js/mascot.js): a peach speech bubble with ink outline, eyes and legs. */
 .tq-bubble{fill:var(--f-accent);stroke:var(--f-ink);stroke-width:4;stroke-linejoin:round}
 .tq-eye,.tq-leg{fill:var(--f-ink)}
+
+/* the Settings sheet body: groups a section gap apart, like the setup step */
+.f-settings__body{display:grid;gap:var(--f-s4);margin:var(--f-s4) 0}

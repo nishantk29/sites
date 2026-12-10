@@ -58,7 +58,7 @@ function persist() {
 let current = 'start';
 const stack = backStack({ onBack: (depth, screen) => backTo(depth === 0 ? 'start' : screen) });
 // The logo and the Game Night link ask before leaving a game in progress (it is saved, so Resume brings it back).
-guardLeave({ inProgress: () => (!!state.session && current !== 'start') || online.inPlay });
+guardLeave({ inProgress: () => (!!state.session && current !== 'start' && current !== 'setup') || online.inPlay });
 
 // The Host menu. Game home and End game confirm; Settings opens a sheet, never the start form.
 const MENU = {
@@ -79,8 +79,32 @@ function choiceGroup(title, name, options, selected, onpick) {
 
 const levelOptions = () => LEVEL_OPTIONS.map((l) => [l, LEVEL_LABELS[l]]);
 
+// Home is the short template: the hero, Start game, and the other ways to play. The audience, level, people and names
+// are the next step (setupScreen), so the front page never holds a form.
 function startScreen() {
-  const form = h('form', { class: 'stack', onsubmit: onStart },
+  const resuming = saved.has();
+  const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
+    title: 'Table Questions',
+    tagline: 'Questions to get everyone talking over dinner. Put one phone in the middle of the table and take turns answering.',
+    players: `For ${MIN_PEOPLE} to ${MAX_PEOPLE} people`,
+    mascot: MASCOT,
+    primary: resumeAction(saved) || { label: 'Start game', act: 'new' },
+    secondary: [
+      ...(resuming ? [{ label: 'Start new game', act: 'new', note: 'Starts over. The game in progress is lost.' }] : []),
+      { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and answers on their own phone.' },
+      { label: 'Saved questions', act: 'saved' },
+    ],
+  }), 'text/html').body.firstElementChild);
+  main.querySelectorAll('[data-act="new"]').forEach((b) => b.addEventListener('click', () => visit('setup')));
+  main.querySelector('[data-act="resume"]')?.addEventListener('click', resume);
+  main.querySelector('[data-act="online"]').addEventListener('click', () => online.open());
+  main.querySelector('[data-act="saved"]').addEventListener('click', () => visit('saved'));
+  return [main];
+}
+
+// The setup step: audience, level, people and names.
+function setupScreen() {
+  const form = h('form', { class: 'stack', id: 'tq-setup', onsubmit: onStart },
     choiceGroup('Crowd', 'crowd', CROWDS.map((c) => [c, CROWD_LABELS[c]]), state.crowd),
     choiceGroup('Level', 'level', levelOptions(), state.level),
     h('p', { class: 'note' }, 'Mix takes questions from all four levels.'),
@@ -91,30 +115,16 @@ function startScreen() {
     h('label', { class: 'field' },
       h('span', {}, 'Names (optional)'),
       h('textarea', { class: 'field-input', name: 'names', rows: '4' }, state.names.join('\n')),
-      h('span', { class: 'note' }, 'One name per line. If you add names, the Pick someone button chooses from them.')));
-  // The kit's home template (packages/game-kit/home.js), with the short setup form in the panel, as on Last Letter.
-  // Start game sits with the other actions and submits the form (form="tq-setup"). How to play lives on /help.
-  // With a saved game, Resume is the primary action and a new game is one tap further down.
-  form.id = 'tq-setup';
-  const resuming = saved.has();
-  const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
-    title: 'Table Questions',
-    tagline: 'Questions to get everyone talking over dinner. Put one phone in the middle of the table and take turns answering.',
-    players: `For ${MIN_PEOPLE} to ${MAX_PEOPLE} people`,
-    mascot: MASCOT,
-    setup: '<div data-slot="setup"></div>',
-    primary: resumeAction(saved) || { label: 'Start game', attrs: 'type="submit" form="tq-setup"' },
-    secondary: [
-      ...(resuming ? [{ label: 'Start new game', attrs: 'type="submit" form="tq-setup"' }] : []),
-      { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and answers on their own phone.' },
-      { label: 'Saved questions', act: 'saved' },
-    ],
-  }), 'text/html').body.firstElementChild);
-  main.querySelector('[data-slot="setup"]').replaceWith(form);
-  main.querySelector('[data-act="resume"]')?.addEventListener('click', resume);
-  main.querySelector('[data-act="online"]').addEventListener('click', () => online.open());
-  main.querySelector('[data-act="saved"]').addEventListener('click', () => visit('saved'));
-  return [main];
+      h('span', { class: 'note' }, 'One name per line. If you add names, the Pick someone button chooses from them.')),
+    h('div', { class: 'stack' },
+      h('button', { class: 'f-btn f-btn--primary', type: 'submit' }, 'Start game'),
+      h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => goBack('start') }, 'Back')));
+  return [
+    h('main', { id: 'main', class: 'f-page f-page--narrow' },
+      h('h1', { class: 'screen-title', tabindex: '-1' }, 'Who is at the table?'),
+      h('p', { class: 'lede' }, `Pick the crowd and the level. ${MIN_PEOPLE} to ${MAX_PEOPLE} people can play.`),
+      form),
+  ];
 }
 
 // New game: clears any saved game, then starts a fresh one from the start form.
@@ -299,6 +309,7 @@ async function endGame() {
 
 const screens = {
   start: startScreen,
+  setup: setupScreen,
   play: playScreen,
   saved: (opts = {}) => savedScreen(opts.note),
   how: howScreen,
