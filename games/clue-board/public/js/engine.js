@@ -81,8 +81,10 @@ function startFinal(s) {
   s.phase = eligible.length ? 'final-wager' : 'over';
 }
 
+// The highest score wins, and a tie is a shared win. If nobody ends above $0, nobody wins (as on the show).
 export function winners(s) {
   const top = Math.max(...s.units.map((u) => u.score));
+  if (top <= 0) return [];
   return s.units.filter((u) => u.score === top).map((u) => u.id);
 }
 
@@ -155,13 +157,17 @@ export function play(state, action) {
       return done();
     }
     case 'FINAL_WAGER': {
-      if (s.phase !== 'final-wager') return fail('No wager is due.');
+      // override: the Host sets or changes a player's wager (a typo, a player who can't reach their phone). It may replace
+      // a locked wager until judging starts, and it is never secret: every screen is told who was changed and to what.
+      const override = a.override === true;
+      if (s.phase !== 'final-wager' && !(override && s.phase === 'final-clue')) return fail('No wager is due.');
       if (!s.fin.eligible.includes(a.unit)) return fail('That player is not in the final.');
-      if (a.unit in s.fin.wagers) return fail('That wager is locked in.');
+      if (a.unit in s.fin.wagers && !override) return fail('That wager is locked in.');
       const score = unitOf(s, a.unit).score;
       if (!isInt(a.wager) || a.wager < 0 || a.wager > score) return fail(`Pick a whole-dollar wager from $0 to $${score.toLocaleString('en-US')}.`);
       s.fin.wagers[a.unit] = a.wager;
-      if (s.fin.eligible.every((id) => id in s.fin.wagers)) s.phase = 'final-clue';
+      if (override) s.fin.overrides = [...(s.fin.overrides || []).filter((o) => o.unit !== a.unit), { unit: a.unit, wager: a.wager }];
+      if (s.phase === 'final-wager' && s.fin.eligible.every((id) => id in s.fin.wagers)) s.phase = 'final-clue';
       return done();
     }
     case 'FINAL_FORCE': { // the host moves on without a late wager: it counts as 0
@@ -243,6 +249,7 @@ export function viewOf(state, role = 'player', unitId = null) {
       next: s.phase === 'final-judge' ? f.order[f.idx] : null,
       nextWager: s.phase === 'final-judge' ? f.wagers[f.order[f.idx]] : null, // revealed only as that unit is judged
       results: f.results.map((r) => ({ ...r })),
+      overrides: (f.overrides || []).map((o) => ({ ...o })), // Host-set wagers are public on every screen
       max: unitId && f.eligible.includes(unitId) ? unitOf(s, unitId).score : null,
     };
   }

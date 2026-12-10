@@ -174,7 +174,7 @@ function how() {
       h('li', {}, 'If nobody gets it, the Host taps ', b('Reveal answer'), '. Nobody scores.')),
     h('p', { class: 'muted example' }, 'For example, Priya picks Space for $400: “Galileo spotted four big moons circling this gas giant.” Sam buzzes first and says Saturn. The Host taps ', b('Wrong'), ', so Sam loses $400 and the buzzers open again. Priya buzzes and says Jupiter. The Host taps ', b('Right'), ', so Priya wins $400 and picks next.'),
     p('A few clues are secret wager clues. If you pick one, only you play it. You wager from $5 up to your score, or up to the board’s top value ($1,000, or $2,000 in round 2) if your score is lower. If you’re right you win your wager, and if you’re wrong you lose it.'),
-    p('Round 2 doubles every value, and the lowest score picks first. After the last round comes the final clue. Everyone with more than $0 makes a secret wager of up to their whole score and writes their answer on paper. The Host judges from the lowest score up, and the highest score wins.'),
+    p('Round 2 doubles every value, and the lowest score picks first. After the last round comes the final clue. Everyone with more than $0 makes a secret wager of up to their whole score and writes their answer on paper. The Host judges from the lowest score up, and the highest score wins. If nobody ends above $0, nobody wins. If the Host sets or changes a player’s wager, every phone shows it.'),
     p('In teams, each team shares one score, and if one player misses, the whole team is locked out of that clue.'),
     h('div', { class: 'spacer' }), btn('Back', () => { S.screen = S.back || 'home'; render(); }, 'primary')]);
 }
