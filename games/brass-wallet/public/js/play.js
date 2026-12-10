@@ -1,0 +1,242 @@
+// The Game Night play helpers: one source for how every game saves, resumes, handles Back and offers the Host menu
+// (docs/design-standard.md, "Play helpers"; Nishant, 2026-12-10). Source of truth: packages/game-kit/play.js.
+// `npm run sync-kit` copies it to each template game's public/js/play.js; never edit a copy.
+//
+//   savedGame()   save after every move (localStorage, versioned, expires), so a reload or an accidental close loses nothing
+//   resumeAction() the "Resume game" action for the home screen (homeHtml's primary slot) when a saved game exists
+//   backStack()   in-game screens and open sheets add history entries, so Back goes to the previous screen or closes the
+//                 sheet instead of leaving the game
+//   guardLeave()  the top bar's home and Game Night links ask first while a game is in progress
+//   mountMenu()   the Host menu: one Menu button in the same place on every in-game screen, opening a sheet with only the
+//                 items that fit the game (menuItems())
+//   confirmSheet() the one confirm step, a kit sheet (<dialog>, so focus and Escape are the browser's own)
+//
+// Each game opts into the menu items that make sense for it; the matrix is in docs/design-standard.md.
+
+// ---- saving and resuming ----------------------------------------------------------------------------------------------
+
+// localStorage, or null where the browser refuses it (private mode). The game still plays; it just can't resume.
+export function safeStorage(win = globalThis) {
+  try {
+    const s = win.localStorage;
+    s.setItem('gk:probe', '1');
+    s.removeItem('gk:probe');
+    return s;
+  } catch {
+    return null;
+  }
+}
+
+// key: the game's short name. version: bump it when the saved shape changes, so an old save is dropped, not misread.
+// A save older than maxAgeMs (12 hours, as rooms) is dropped too.
+export function savedGame({ key, version = 1, storage = safeStorage(), maxAgeMs = 12 * 60 * 60 * 1000, now = () => Date.now() }) {
+  if (!key) throw new Error('savedGame needs a key');
+  const slot = `gk:${key}:save`;
+  const clear = () => { try { storage?.removeItem(slot); } catch { /* storage blocked */ } };
+  const load = () => {
+    if (!storage) return null;
+    let rec = null;
+    try { rec = JSON.parse(storage.getItem(slot)); } catch { rec = null; }
+    if (!rec || rec.v !== version || typeof rec.at !== 'number' || now() - rec.at > maxAgeMs || rec.state == null) {
+      if (rec) clear();
+      return null;
+    }
+    return rec.state;
+  };
+  const save = (state) => {
+    if (!storage) return false;
+    try { storage.setItem(slot, JSON.stringify({ v: version, at: now(), state })); return true; } catch { return false; }
+  };
+  return { save, load, clear, has: () => load() !== null };
+}
+
+// The home screen's Resume action (for homeHtml's primary slot), or null when there is nothing to resume.
+// New game must call saved.clear() before it starts.
+export function resumeAction(saved, { label = 'Resume game', note = 'Pick up where you left off.' } = {}) {
+  return saved.has() ? { label, act: 'resume', note } : null;
+}
+
+// ---- Back -------------------------------------------------------------------------------------------------------------
+
+// Every in-game screen calls push(); every sheet calls layer(close). Back then closes the open sheet first, else goes to
+// the previous screen: onBack(depth, screen) is called with where the player now is. depth 0 is the page the game was
+// opened on; the game shows its home there (with Resume), so Back never strands a player on a blank page.
+export function backStack({ win = globalThis, onBack = () => {} } = {}) {
+  const layers = [];
+  const waiting = []; // resolvers for our own history.go() calls, which also fire popstate
+  let depth = 0, skip = 0;
+  win.history.replaceState({ ...(win.history.state || {}), gk: 0 }, '');
+  win.addEventListener('popstate', (e) => {
+    const to = e.state?.gk ?? 0;
+    if (skip) { skip--; depth = to; waiting.shift()?.(); return; }
+    if (layers.length) { depth = to; layers.pop()(); return; }
+    const was = depth;
+    depth = to;
+    if (to < was) onBack(depth, e.state?.screen ?? null);
+  });
+  // Our own step back: resolves once the browser has moved, so the next pushState can't race it.
+  const back = (n = 1) => new Promise((resolve) => { skip++; waiting.push(resolve); win.history.go(-n); });
+  return {
+    push(screen) { depth++; win.history.pushState({ gk: depth, screen }, ''); },
+    // Opens a layer (a sheet). Returns release(): call it when the sheet closes by its own button, so the entry goes too.
+    // release() resolves once the entry is gone.
+    layer(close) {
+      layers.push(close);
+      depth++;
+      win.history.pushState({ gk: depth, layer: true }, '');
+      return () => {
+        const i = layers.indexOf(close);
+        if (i < 0) return Promise.resolve();
+        layers.splice(i, 1);
+        return back();
+      };
+    },
+    // Back to the page the game was opened on (New game, End game), without calling onBack.
+    reset() { const n = depth; layers.length = 0; return n > 0 ? back(n) : Promise.resolve(); },
+    get depth() { return depth; },
+  };
+}
+
+// ---- confirm ----------------------------------------------------------------------------------------------------------
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// A kit sheet with one question and two buttons. Resolves true for ok, false for cancel, Escape or Back.
+// stack: a backStack, so Back cancels. signal: an AbortSignal that cancels (the Host menu passes its own Back on).
+export function confirmSheet({ title, body = '', ok = 'Yes', cancel = 'Cancel', danger = false, stack = null, signal = null, doc = globalThis.document }) {
+  return new Promise((resolve) => {
+    const d = doc.createElement('dialog');
+    d.className = 'f-sheet f-confirm';
+    d.setAttribute('aria-labelledby', 'f-confirm-title');
+    d.innerHTML = `<div class="f-sheet__head"><h2 class="f-sheet__title" id="f-confirm-title">${esc(title)}</h2></div>`
+      + (body ? `<p class="f-text">${esc(body)}</p>` : '')
+      + `<div class="f-confirm__actions"><button class="f-btn ${danger ? 'f-btn--danger' : 'f-btn--primary'}" type="button" data-ok>${esc(ok)}</button>`
+      + `<button class="f-btn f-btn--secondary" type="button" data-cancel>${esc(cancel)}</button></div>`;
+    let done = false, release = null;
+    const finish = async (yes) => {
+      if (done) return;
+      done = true;
+      if (d.open) d.close();
+      d.remove();
+      if (release) await release();
+      resolve(yes);
+    };
+    signal?.addEventListener('abort', () => finish(false));
+    d.addEventListener('click', (e) => {
+      if (e.target.closest('[data-ok]')) finish(true);
+      else if (e.target.closest('[data-cancel]')) finish(false);
+    });
+    d.addEventListener('cancel', (e) => { e.preventDefault(); finish(false); });
+    doc.body.append(d);
+    d.showModal();
+    if (stack) release = stack.layer(() => { release = null; finish(false); });
+  });
+}
+
+// ---- leaving mid-game -------------------------------------------------------------------------------------------------
+
+// The top bar's game logo (to the game's home) and Game Night link ask first while inProgress() is true. The game is
+// saved (savedGame), so the home screen offers Resume after. A click that opens a new tab loses nothing and passes.
+export function guardLeave({ inProgress, doc = globalThis.document, win = globalThis, confirm = confirmSheet, selector = '.f-header-home, .f-header-gn' }) {
+  doc.addEventListener('click', async (e) => {
+    const a = e.target.closest?.(selector);
+    if (!a || !inProgress() || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    const yes = await confirm({ title: 'Leave this game?', body: 'Your game is saved. Open it again to pick up where you left off.', ok: 'Leave', cancel: 'Keep playing' });
+    if (yes) win.location.href = a.href;
+  }, true);
+}
+
+// ---- the Host menu ----------------------------------------------------------------------------------------------------
+
+// The standard items, in this order. Games choose which apply (see the matrix in docs/design-standard.md).
+export const MENU = {
+  home: { label: 'Home', hint: 'Back to the game’s home page' },
+  settings: { label: 'Settings', hint: 'Changes apply from the next round' },
+  newRound: { label: 'New round', hint: 'Same players' },
+  help: { label: 'How to play', hint: '' },
+  end: { label: 'End game', hint: '', danger: true },
+};
+
+// config: { items: ['home', 'settings', 'newRound', 'help', 'end'], labels: { newRound: 'Play again' }, hints: {},
+//           extra: [{ id, label, hint }], room: true when players use their own phones (the Host runs the game) }
+// ctx: { host, inProgress, roundOver }. Returns [{ id, label, hint, danger, confirm }]: only items that do something now.
+export function menuItems(config, ctx = {}) {
+  const items = config.items || [];
+  for (const id of items) if (!MENU[id]) throw new Error(`unknown menu item "${id}"`);
+  const { host = true, inProgress = false, roundOver = true } = ctx;
+  const ownPhone = !!config.room && !host; // a player on their own phone, not the Host: Home and help only
+  const show = (id) => {
+    if (ownPhone) return id === 'home' || id === 'help';
+    if (id === 'newRound') return roundOver;
+    return true;
+  };
+  const make = (id, def, extra = {}) => ({
+    id, label: config.labels?.[id] || def.label, hint: config.hints?.[id] ?? def.hint, danger: !!def.danger,
+    confirm: id === 'end' || (id === 'home' && inProgress), ...extra,
+  });
+  const list = items.filter((id) => id !== 'end' && show(id)).map((id) => make(id, MENU[id]));
+  if (!ownPhone) for (const x of config.extra || []) list.push({ id: x.id, label: x.label, hint: x.hint || '', danger: false, confirm: !!x.confirm });
+  if (items.includes('end') && show('end')) list.push(make('end', MENU.end));
+  return list;
+}
+
+export const MENU_BUTTON = '<button class="f-btn f-btn--secondary f-menu-btn" type="button" aria-haspopup="dialog">Menu</button>';
+
+export function menuHtml(list, { title = 'Menu' } = {}) {
+  const row = (i) => `<li><button class="f-btn ${i.danger ? 'f-btn--danger' : 'f-btn--secondary'} f-menu__item" type="button" data-menu="${esc(i.id)}">`
+    + `<span class="f-menu__label">${esc(i.label)}</span>${i.hint ? `<span class="f-menu__hint">${esc(i.hint)}</span>` : ''}</button></li>`;
+  return `<div class="f-sheet__head"><h2 class="f-sheet__title" id="f-menu-title">${esc(title)}</h2>`
+    + `<button class="f-sheet__close" type="button" data-menu-close aria-label="Close the menu">Close</button></div>`
+    + `<ul class="f-menu__list">${list.map(row).join('')}</ul>`;
+}
+
+const CONFIRM = {
+  home: { title: 'Leave this game?', body: 'Your game is saved. Open it again to pick up where you left off.', ok: 'Leave', cancel: 'Keep playing' },
+  end: { title: 'End the game?', body: 'Scores are kept on the final screen. This can’t be undone.', ok: 'End game', cancel: 'Keep playing', danger: true },
+};
+
+// Puts the Menu button into `mount` (the play bar, top right of every in-game screen) and opens the sheet on tap.
+// on: { home, settings, newRound, help, end, <extra id> }: what each item does. home defaults to the game's home page
+// and help to /help. ctx() is read each time the menu opens, so the items follow the game.
+export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = null, doc = globalThis.document, win = globalThis, confirm = confirmSheet }) {
+  mount.insertAdjacentHTML('beforeend', MENU_BUTTON);
+  const button = mount.lastElementChild;
+  const d = doc.createElement('dialog');
+  d.className = 'f-sheet f-menu';
+  d.setAttribute('aria-labelledby', 'f-menu-title');
+  doc.body.append(d);
+  const run = {
+    home: () => { win.location.href = '/'; },
+    help: () => { win.location.href = '/help'; },
+    ...on,
+  };
+  // The menu holds one history entry from open until its action is settled, so Back closes the menu, or cancels the
+  // confirm step that follows it, and never leaves the game.
+  let release = null, asking = null;
+  const letGo = async () => { const r = release; release = null; if (r) await r(); };
+  const open = () => {
+    d.innerHTML = menuHtml(menuItems(config, ctx()));
+    d.showModal();
+    if (stack) release = stack.layer(() => { release = null; if (d.open) d.close(); asking?.abort(); button.focus(); });
+  };
+  const close = async () => { if (d.open) d.close(); await letGo(); button.focus(); };
+  button.addEventListener('click', open);
+  d.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  d.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-menu-close]')) return close();
+    const pick = e.target.closest('[data-menu]');
+    if (!pick) return;
+    const item = menuItems(config, ctx()).find((i) => i.id === pick.dataset.menu);
+    if (d.open) d.close();
+    let go = !!(item && run[item.id]);
+    if (go && item.confirm) {
+      asking = new AbortController();
+      go = await confirm({ ...(CONFIRM[item.id] || { title: `${item.label}?`, ok: item.label, cancel: 'Cancel' }), signal: asking.signal, doc });
+      asking = null;
+    }
+    await letGo();
+    if (go) run[item.id](); else button.focus();
+  });
+  return { open, close, button, dialog: d };
+}

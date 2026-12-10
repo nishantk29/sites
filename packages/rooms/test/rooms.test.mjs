@@ -172,3 +172,43 @@ test('a leave that ends the game can give the winner the point', async () => {
   assert.equal(me.name, 'Ana');
   assert.equal(me.score, 1);
 });
+
+// The Host menu's Settings (docs/design-standard.md, "Play helpers"; Nishant, 2026-12-10): a game that opts in with
+// settingsMidGame lets the Host change settings during play without making a new room. Same code, same seats, the round
+// in progress keeps its settings, the next round starts with the new ones, and every phone sees them at once.
+test('settings mid-game: same room and seats, every phone sees them, the next round uses them', async () => {
+  let dealt = null;
+  const game = secretGame({ settingsMidGame: true, start: ({ players, settings, rng }) => {
+    dealt = settings.rounds;
+    return { state: { order: players.map((p) => p.id), secret: Object.fromEntries(players.map((p) => [p.id, Math.floor(rng() * 1000)])), turn: 0, done: false, rounds: settings.rounds } };
+  } });
+  const { H, host, ben } = await table(game);
+  await host.say({ type: 'start' });
+  const code = H.room.code, seats = H.room.players.map((p) => `${p.id}:${p.token}`);
+  assert.equal(dealt, 1);
+  await ben.say({ type: 'settings', settings: { rounds: 2 } });
+  assert.match(ben.last('error').error, /Only the Host/);
+  await host.say({ type: 'settings', settings: { rounds: 2 } });
+  assert.equal(H.room.code, code);
+  assert.deepEqual(H.room.players.map((p) => `${p.id}:${p.token}`), seats, 'nobody loses their seat');
+  assert.equal(H.room.game.rounds, 1, 'the round being played keeps its settings');
+  for (const phone of [host, ben]) {
+    assert.equal(phone.last().lobby.settings.rounds, 2, 'every phone sees the change at once');
+    assert.equal(phone.last().lobby.settingsFrom, 2);
+  }
+  await host.say({ type: 'settings', settings: { rounds: 7 } });
+  assert.match(host.last('error').error, /Pick 1 or 2/, 'the game still checks the values');
+  await host.say({ type: 'pass' }); await ben.say({ type: 'pass' });
+  await host.say({ type: 'start' });
+  assert.equal(dealt, 2, 'the next round starts with the new settings');
+  assert.equal(host.last().lobby.settingsFrom, null);
+  assert.equal(H.room.code, code);
+});
+
+test('settings mid-game stay refused for a game that has not opted in', async () => {
+  const { host } = await table();
+  await host.say({ type: 'start' });
+  await host.say({ type: 'settings', settings: { rounds: 2 } });
+  assert.match(host.last('error').error, /between rounds/);
+  assert.equal(host.last().lobby.settingsMidGame, false);
+});

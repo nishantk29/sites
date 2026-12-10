@@ -9,7 +9,8 @@ const order = ['styles.css', 'transit.css', 'fx.css', 'motion.css', 'redesign.cs
 const last = (sel, prop) => { let v = null; for (const f of order) for (const m of rd(f).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
   if (m[1].trim() === sel || m[1].split(/,(?![^(]*\))/).map((s) => s.trim()).includes(sel)) { const d = m[2].match(new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*([^;]+)`)); if (d) v = d[1].trim(); } } return v; };
 const rem = (v) => { const m = v.match(/^([\d.]+)rem$/); return m ? +m[1] * 16 : null; };
-const fsMin = (v) => { if (v === 'var(--f-fs-md)') return rem(readFileSync(new URL('../public/family.css', import.meta.url), 'utf8').match(/--f-fs-md:clamp\(([\d.]+rem)/)[1]); return rem(v); };
+// --f-fs-md is the shared body step (packages/foundation: 17px since 2026-12-10)
+const fsMin = (v) => { if (v === 'var(--f-fs-md)') return +readFileSync(new URL('../public/family.css', import.meta.url), 'utf8').match(/--f-fs-body-px: (\d+)px/)[1]; return rem(v); };
 
 test('answers are flowing text, not a grid (a grid split every <b> or <i> into its own row)', () => {
   assert.equal(last('.faq-a', 'display'), 'block');

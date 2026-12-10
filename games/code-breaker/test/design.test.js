@@ -82,7 +82,8 @@ test('surfaces: 3px ink outline, 4px corners, 5px hard ink shadow', () => {
 });
 
 test('headings are Geist 900, tight', () => {
-  assert.match(read('public/family.css'), /\.f-header--std \.f-header-title\{[^}]*font-weight:900/);
+  // the top bar's name is header text, 17/700 on every game and site since the shared foundation (2026-12-10)
+  assert.match(read('public/family.css'), /\.f-header--std \.f-header-title\{[^}]*font-weight:var\(--f-w-bold\)/);
   for (const sel of ['.hero-title,.result-title', '.case-title', '.casefile h2', '.dossier-name']) {
     const re = new RegExp(`${sel.replace(/[.,]/g, (c) => `\\${c}`)}\\{[^}]*font-weight:900`);
     assert.match(css, re, sel);

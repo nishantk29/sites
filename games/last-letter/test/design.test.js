@@ -85,7 +85,8 @@ test('no emoji or symbol glyphs as UI; no gradients; only hard offset shadows', 
   // The hero, letter card and lives panel take their shadow from the kit's .f-box/.f-hero, so both files are checked.
   const shadows = [...(css + kit).matchAll(/box-shadow:([^;}]+)/g)].map((m) => m[1]);
   assert.ok(shadows.length >= 2);
-  for (const s of shadows) assert.match(s, /^-?\d+px 0 0 var\(--(f-ink|wash)\)|^(-?\d+px 0 0 var\(--wash\)(,|$))|^5px 5px 0 var\(--f-ink\)|^var\(--f-shadow\)$/, s);
+  // "none" is the kit taking the shadow off controls (buttons and fields carry no shadow since 2026-12-10)
+  for (const s of shadows) assert.match(s, /^-?\d+px 0 0 var\(--(f-ink|wash)\)|^(-?\d+px 0 0 var\(--wash\)(,|$))|^5px 5px 0 var\(--f-ink\)|^var\(--f-shadow\)$|^none$/, s);
   assert.match(kit, /--f-shadow-x:5px;/);
   assert.match(kit, /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\);/);
   assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:var\(--f-shadow\)/);

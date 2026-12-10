@@ -16,7 +16,7 @@ test('sync-kit restamps a make-pwa service worker (odd-card) the way its own tes
 // The game template's placement is fixed in the kit, so it can't drift per game (Nishant, 2026-12-10): one container,
 // the sites' width and margins, two equal columns on a laptop that start on one top line, and heroes sized to content.
 // scripts/design-standard-check.mjs fails a template game whose own CSS restyles these classes.
-test('the home template places every game the same way, on the sites\' spacing contract', () => {
+test('the home template places every game the same way, on the sites\' spacing contract', async () => {
   const css = readFileSync(new URL('../packages/game-kit/family.css', import.meta.url), 'utf8');
   const sites = readFileSync(new URL('../packages/nk-design-system/css/tokens.css', import.meta.url), 'utf8');
   // the same contract, name for name (the kit's with an f- prefix), value for value
@@ -25,7 +25,12 @@ test('the home template places every game the same way, on the sites\' spacing c
   for (const name of ['frame', 'maxw', 'margin', 'page-top', 'page-bottom', 'section-gap', 'card-gap', 'card-pad', 'tap', 'bar-h']) assert.equal(kit(name), site(name), name);
   assert.match(sites, /@media \(min-width: 740px\) \{\s*:root \{ --margin: var\(--s6\);[^}]*--card-pad: var\(--s5\); \}/);
   assert.match(css, /@media \(min-width:46\.25rem\)\{:root\{--f-margin:var\(--f-s6\);--f-card-pad:var\(--f-s5\)\}\}/);
-  for (const k of [1, 2, 3, 4, 5, 6, 7]) assert.equal(css.match(new RegExp(`--f-s${k}:(\\d+)px`))[1], sites.match(new RegExp(`--s${k}:\\s*(\\d+)px`))[1], `s${k}`);
+  // the 4px scale: the kit's --f-s1 to --f-s8 are the foundation's values; the sites' --s1 to --s8 point at them
+  const { SPACE } = await import('../packages/foundation/tokens.mjs');
+  for (const k of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    assert.equal(Number(css.match(new RegExp(`--f-s${k}:(\\d+)px`))[1]), SPACE[`s${k}`], `f-s${k}`);
+    assert.match(sites, new RegExp(`--s${k}: var\\(--nk-space-s${k}\\)`), `s${k}`);
+  }
   // placement: one container (as the sites' .wrap), two equal columns that start on one line, heroes sized to content
   assert.match(css, /\.f-header__in,\.f-footer--game \.f-footer__in,\.f-home\{box-sizing:border-box;width:min\(var\(--f-maxw\),100% - 2 \* var\(--f-margin\)\);margin-inline:auto\}/);
   assert.match(css, /\.f-home\{display:grid;grid-template-columns:minmax\(0,1fr\);gap:var\(--f-card-gap\);align-items:start;padding:var\(--f-page-top\) 0 var\(--f-page-bottom\)\}/);
@@ -47,7 +52,9 @@ test('the kit home template and chrome render the fixed order', async () => {
   const { header, footer } = await import('../packages/game-kit/chrome.mjs');
   const top = header({ name: 'T' });
   assert.match(top, /class="f-header-home" href="\/"><img class="f-header-logo" src="\/icons\/favicon\.svg" alt=""/);
-  assert.match(top, /aria-label="Game Night"/);
+  // the family link reads as home: an outlined house and the visible label, which is also its accessible name
+  assert.match(top, /<a class="f-header-gn f-family-link" href="https:\/\/gamenight\.hatethespurs\.com\/" title="[^"]+"><svg class="f-family-link__icon"[^>]*>[\s\S]*?<\/svg><span class="f-family-link__label">Game Night<\/span><\/a>/);
+  assert.doesNotMatch(header({ name: 'Hub', family: false }), /f-family-link/);
   assert.match(top, /aria-label="How to play and FAQ"/);
   assert.match(footer(), /href="\/credits">Credits<\/a><a class="f-footer-made" href="https:\/\/sites\.hatethespurs\.com\/">Made by hatethespurs/);
 });
