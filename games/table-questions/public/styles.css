@@ -48,9 +48,8 @@ button:disabled{opacity:.5;cursor:default}
 
 /* Layout, the top bar and the boxes' outline and shadow come from the kit (.f-wrap, .f-pane, .f-header--std, .f-box, .f-hero). */
 .f-wrap{min-height:calc(100svh - var(--f-header-h))}
-.wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:anywhere}
+.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:anywhere}
 h1:focus,h2:focus{outline:none}
-.wordmark{font-size:clamp(2.75rem,1.6rem + 5.5vw,4.25rem);line-height:.92;letter-spacing:-.045em}
 .screen-title{font-size:var(--f-fs-xl);line-height:1;letter-spacing:-.035em}
 .lede{font-size:var(--f-fs-md);line-height:1.45}
 .note{font-size:var(--f-fs-sm);color:var(--muted);line-height:1.4}
@@ -58,6 +57,10 @@ h1:focus,h2:focus{outline:none}
 .stack{display:grid;gap:var(--f-s4)}
 .row{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .row .f-btn{flex:1 1 auto}
+
+/* The play bar: the round or level and the Menu button, on a rule across both panes (as on Two Truths). */
+.play-bar{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);padding-bottom:var(--f-s3);border-bottom:3px solid var(--f-ink)}
+.round-count{margin:0;font-size:var(--f-fs-sm);color:var(--f-ink);font-weight:700}
 
 /* hard-offset ink shadow, no blur: the hub's card look */
 .hero,.qcard,.saved-item{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
@@ -83,8 +86,8 @@ textarea.field-input{resize:vertical}
 /* The question is sized to the card, not the window, so it never balloons on a laptop. The cap keeps the longest
    word in the bank (13 letters) on one line, so words wrap whole instead of breaking mid-word. On a short screen
    (a phone on its side) the height caps it too. */
-.question{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);font-size:clamp(1.625rem,min(8.5cqi,8svh),3.5rem);line-height:1.05;letter-spacing:-.03em;text-align:center;text-wrap:balance;overflow-wrap:break-word;hyphens:none;max-width:100%}
-.question[data-size="short"]{font-size:var(--f-fs-2xl);font-size:clamp(2rem,min(12cqi,11svh),5rem);line-height:1}
+.question{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);line-height:1.05;letter-spacing:-.03em;text-align:center;text-wrap:balance;overflow-wrap:break-word;hyphens:none;max-width:100%}
+.question[data-size="short"]{font-size:var(--f-fs-2xl);line-height:1}
 .question.enter{animation:card-in var(--f-dur-fast) var(--f-ease) both}
 @keyframes card-in{from{opacity:0;transform:translateX(var(--f-s5))}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.question.enter{animation:none}.f-btn{transition:none}.f-btn:active{transform:none}}
@@ -92,7 +95,7 @@ textarea.field-input{resize:vertical}
 .pick{font-family:var(--f-display-font);font-size:var(--f-fs-lg);font-weight:900;letter-spacing:-.02em;margin:0;min-height:1.5em;text-align:center;overflow-wrap:anywhere}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s2)}
 .pair .f-btn{width:100%;padding:0 var(--f-s3)}
-.quiet .f-btn{min-height:var(--f-btn-h-sm);font-size:var(--f-fs-sm);padding:0 var(--f-s3)}
+.quiet .f-btn{font-size:var(--f-fs-sm);padding:0 var(--f-s3)}
 .steps{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.45;max-width:38rem}
 .steps li::marker{font-weight:900}
 .steps strong{font-weight:800}
@@ -109,12 +112,12 @@ textarea.field-input{resize:vertical}
 .f-wrap--play .f-pane--lead{flex:1 1 auto}
 .f-wrap--play .f-pane--side{flex:0 0 auto}
 @media (min-width:60rem){
-  .f-pane--lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
+  /* the play bar keeps its own height; the lead and side panes share the rest of the screen */
+  .f-wrap--play{grid-template-rows:auto minmax(0,1fr)}
   .f-wrap--play .qcard{padding:var(--f-s6)}
 }
 @media (orientation:landscape) and (max-height:36rem){
   .qcard{min-height:8rem;padding:var(--f-s4)}
-  .wordmark{font-size:clamp(2.25rem,1.5rem + 3vw,3.25rem)}
 }
 
 /* Rooms (online.js): the make-or-join forms stack inside the side pane, which is already the narrow column. */

@@ -7,6 +7,7 @@ import { againRow, h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, s
 import * as device from '../rooms/device.js';
 import { CATEGORIES, LIVES } from './engine.js';
 import { CLOCK_SLACK, ROOM_TIMERS, WORD_MAX, letters } from './room.js';
+import { confirmSheet, mountMenu, settingsSheet } from './play.js';
 
 const SETTINGS = ['fx', 'buzz', 'sound', 'awake'];
 const TICK_MS = 100;
@@ -22,7 +23,8 @@ let ticker = null;
 let timeoutSent = { seq: -1, at: 0 };
 let marks = null; // { turnSeq, rangSeq }: what this phone has already buzzed for; null until the first game state
 let view = {};
-let hooks = { show() {}, redraw() {}, home() {}, how() {} };
+let hooks = { show() {}, redraw() {}, home() {}, how() {}, stack: null };
+let settingsOpen = null; // the open Settings sheet, refilled when the room sends new settings
 
 const client = roomClient({ key: 'last-letter', onChange: () => hooks.redraw() });
 
@@ -77,9 +79,9 @@ function entry() {
     roomsScreen(client, { code: linkCode, onBack: () => { client.pause(); close(); }, hostNote: 'You play too. Everyone needs an internet connection.' }));
 }
 
-function lobby(v) {
-  const s = v.lobby.settings;
-  const pickers = h('div', { class: 'stack' },
+// The room's category and turn length, for the lobby and the Settings sheet. Each change goes to the room.
+function pickers(s) {
+  return h('div', { class: 'stack' },
     h('div', { class: 'setting' },
       h('label', { class: 'field-label', for: 'rm-category' }, 'Category'),
       h('select', { id: 'rm-category', class: 'field', onchange: (e) => client.send({ type: 'settings', settings: { category: e.target.value } }) },
@@ -89,8 +91,12 @@ function lobby(v) {
       h('select', { id: 'rm-timer', class: 'field', onchange: (e) => client.send({ type: 'settings', settings: { timer: Number(e.target.value) } }) },
         ROOM_TIMERS.map((t) => h('option', { value: t, selected: t === s.timer }, `${t} seconds`)))),
     h('p', { class: 'note' }, 'Turns are longer than on one phone, because everyone types.'));
+}
+
+function lobby(v) {
+  const s = v.lobby.settings;
   const screen = lobbyScreen(client, {
-    settings: pickers,
+    settings: pickers(s),
     startLabel: 'Start game',
     blurb: `${s.category}, ${s.timer} seconds a turn. Turns go in the order people joined.`,
     onLeave: close,
@@ -166,6 +172,52 @@ function challengeBlock(g) {
     h('button', { type: 'button', class: 'f-btn f-btn--danger f-btn--block', 'data-act': 'on-challenge', 'data-word': g.challenge.key }, `Challenge “${g.challenge.word}”`));
 }
 
+// The Host menu (js/play.js). Settings change the room's settings from the next game; the room, its code and every seat stay.
+const MENU = {
+  room: true,
+  items: ['home', 'settings', 'newRound', 'help', 'end'],
+  labels: { newRound: 'Play again' },
+  hints: { home: 'Leave the room screen. Your seat is kept', settings: 'Applies from the next game', newRound: 'Same room, same players' },
+  confirm: {
+    home: { title: 'Leave the room screen?', body: 'Your seat is kept. Open the game again to come back to it.', ok: 'Leave', cancel: 'Keep playing' },
+    end: { title: 'End this game?', body: 'The lives and words so far are lost and everyone goes back to the lobby.', ok: 'End game', cancel: 'Keep playing' },
+  },
+  extra: [{ id: 'room', label: 'Room and players', hint: 'Who is here, sound and vibration', all: true }],
+};
+
+function openSettings() {
+  const body = () => pickers(client.S.view?.lobby.settings || {});
+  settingsOpen = settingsSheet({
+    title: 'Settings', note: 'These apply from the next game. The game you are playing keeps its time. Everyone’s phone gets them at once.',
+    body, stack: hooks.stack,
+  });
+  settingsOpen.then(() => { settingsOpen = null; });
+}
+
+// The play bar under the page: how many are left, and the Host menu (Menu is on every phone; a player who is not the Host
+// sees Leave the screen, How to play and Room and players).
+function playBar(v) {
+  const g = v.game;
+  const bar = h('div', { class: 'play-bar f-playbar' },
+    h('p', { class: 'round-count' }, g.status === 'over' ? 'Final result' : `${g.players.filter((p) => p.lives > 0).length} players left`));
+  mountMenu({
+    mount: bar, config: MENU, stack: hooks.stack,
+    ctx: () => {
+      const cur = client.S.view?.game;
+      return { host: !!client.S.view?.me?.host, inProgress: cur?.status === 'playing', roundOver: cur?.status === 'over' };
+    },
+    on: {
+      home: () => { client.pause(); close(); },
+      settings: openSettings,
+      newRound: () => client.send({ type: 'start' }),
+      help: () => hooks.how(),
+      end: () => client.send({ type: 'lobby' }),
+      room: () => { sheet = true; hooks.redraw(); },
+    },
+  });
+  return bar;
+}
+
 function roomSheet(v) {
   return [
     h('h2', { class: 'screen-title', tabindex: '-1', 'data-focus': '' }, 'Room'),
@@ -181,7 +233,7 @@ function play(v) {
   const mine = g.turn === me;
   const meP = g.players.find((p) => p.id === me);
   view = {};
-  const roomBtn = h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'data-act': 'on-sheet', 'aria-expanded': String(sheet) }, sheet ? 'Close' : 'Room');
+  const bar = playBar(v);
 
   if (g.status === 'over') {
     const lead = h('header', { class: 'f-hero' },
@@ -195,7 +247,7 @@ function play(v) {
       h('div', { class: 'spacer' }),
       h('div', { class: 'rm' }, againRow(client, { againLabel: 'Play again' })),
     ];
-    return [header(roomBtn), frame(lead, side, true)];
+    return [bar, frame(lead, side, true)];
   }
 
   const changed = shownLetter !== null && shownLetter !== g.letter;
@@ -212,7 +264,7 @@ function play(v) {
     let lede;
     if (mine) lede = `${g.category}: type a word that starts with ${g.letter}.`;
     else if (!v.me || v.me.waiting) lede = `You join in at the next game. ${g.turnName} needs a word that starts with ${g.letter}.`;
-    else if (meP && meP.lives === 0) lede = `You are out. ${g.turnName} needs a word that starts with ${g.letter}; you can still challenge.`;
+    else if (meP && meP.lives === 0) lede = `You are out, so you cannot challenge. ${g.turnName} needs a word that starts with ${g.letter}.`;
     else lede = `${g.turnName} is typing a word that starts with ${g.letter}.`;
     side = [
       roomBar(client),
@@ -227,7 +279,7 @@ function play(v) {
       mine ? myTurn(v, g) : null,
     ];
   }
-  return [header(roomBtn), frame(lead, side, true)];
+  return [bar, frame(lead, side, true)];
 }
 
 function stopTicker() {
@@ -289,6 +341,7 @@ function draw(root, { fresh = false } = {}) {
   else if (v.phase === 'lobby' || !g) { sheet = false; shownLetter = null; page = [header(), lobby(v)]; }
   else page = play(v);
   root.replaceChildren(...page);
+  settingsOpen?.refill?.();
   device.awake(!!v && device.get('awake'));
   stopTicker();
   if (g?.status === 'playing') ticker = setInterval(tick, TICK_MS);
@@ -316,6 +369,10 @@ function onSubmit(event) {
   client.send({ type: 'word', word: draft.word, seq: g.seq });
 }
 
+function ask(opts, then) {
+  confirmSheet({ ...opts, cancel: 'Keep playing', danger: true, stack: hooks.stack }).then((yes) => { if (yes) then(); });
+}
+
 function onClick(event) {
   if (!showing) return;
   const b = event.target.closest('[data-act^="on-"]');
@@ -327,14 +384,19 @@ function onClick(event) {
   if (!g) return;
   client.S.error = '';
   errSeq = g.seq;
-  if (act === 'on-pass') { if (confirm('Pass this turn? You lose a life.')) client.send({ type: 'pass', seq: g.seq }); }
+  // The confirm step is a kit sheet, so Back cancels it and it never leaves the game.
+  if (act === 'on-pass') ask({ title: 'Pass this turn?', body: 'You lose a life.', ok: 'Pass' }, () => client.send({ type: 'pass', seq: g.seq }));
   else if (act === 'on-challenge') {
-    if (confirm(`Challenge “${g.challenge?.word}”? ${g.challenge?.name} loses a life, and the word comes off the list.`)) client.send({ type: 'challenge', word: b.dataset.word });
+    ask({ title: `Challenge “${g.challenge?.word}”?`, body: `${g.challenge?.name} loses a life, and the word comes off the list.`, ok: 'Challenge' },
+      () => client.send({ type: 'challenge', word: b.dataset.word }));
   }
 }
 
 export const online = {
   get showing() { return showing; },
+  // Back (the browser's) in a game in progress opens the Host menu, so it never drops the room.
+  get inPlay() { const v = client.S.view; return !!v?.game && v.phase !== 'lobby'; },
+  back() { client.pause(); close(); },
   // `show` opens the room page, `redraw` draws it again if it is on screen, `home` goes back to the home screen.
   init(rest) {
     hooks = { ...hooks, ...rest };

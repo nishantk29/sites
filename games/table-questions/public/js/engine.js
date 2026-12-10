@@ -121,6 +121,56 @@ export function passQuestion(session) {
   return cardById(deck.current);
 }
 
+// New round: a fresh shuffle of the same deck. The card on screen is not first again.
+export function reshuffleDeck(deck) {
+  const prev = deck.current;
+  deck.queue = freshRound(deck, prev);
+  deck.current = deck.queue.shift();
+  return deck.current;
+}
+
+export function reshuffle(session) {
+  return cardById(reshuffleDeck(deckOf(session)));
+}
+
+// Audience change: the decks are per audience, so a new one starts a fresh deck (and a Friends card shows at once).
+export function setCrowd(session, crowd) {
+  if (!CROWDS.includes(crowd)) throw new TypeError(`unknown crowd: ${crowd}`);
+  if (session.crowd !== crowd) {
+    session.crowd = crowd;
+    session.decks = {};
+  }
+  return currentCard(session);
+}
+
+// What a saved game keeps: the audience, the level and, for each level, the deck's order and the card on screen.
+// The bank and the random source come back on load, so a save is small and plain.
+export function sessionToJSON(session) {
+  const decks = {};
+  for (const [level, deck] of Object.entries(session.decks)) {
+    decks[level] = { queue: [...deck.queue], current: deck.current };
+  }
+  return { crowd: session.crowd, level: session.level, decks };
+}
+
+// Returns null when the saved shape is not one this game can read.
+export function sessionFromJSON(data, rng = Math.random) {
+  if (!data || !CROWDS.includes(data.crowd) || !LEVEL_OPTIONS.includes(data.level)) return null;
+  const session = createSession({ crowd: data.crowd, rng });
+  session.level = data.level;
+  for (const level of LEVEL_OPTIONS) {
+    const saved = data.decks?.[level];
+    if (!saved) continue;
+    const ids = cardsFor(data.crowd, level).map((card) => card.id);
+    const known = new Set(ids);
+    const deck = createDeck(ids, rng);
+    deck.queue = Array.isArray(saved.queue) ? saved.queue.filter((id) => known.has(id)) : [];
+    deck.current = known.has(saved.current) ? saved.current : null;
+    session.decks[level] = deck;
+  }
+  return session;
+}
+
 // Favorites and names live in localStorage. Every read and write is guarded, so a blocked
 // or missing storage just means nothing is remembered.
 export function readFavorites(storage) {
@@ -185,7 +235,10 @@ export function clampPeople(n) {
 }
 
 // Picks a name if there are any, otherwise a numbered seat. Never returns an empty string.
-export function pickPlayer(names, count, rng = Math.random) {
-  if (names.length) return names[Math.floor(rng() * names.length)];
-  return `Player ${1 + Math.floor(rng() * clampPeople(count))}`;
+// avoid: the last person picked. With more than one person to choose from, the same one is never picked twice running.
+export function pickPlayer(names, count, rng = Math.random, avoid = null) {
+  const pool = names.length ? names : Array.from({ length: clampPeople(count) }, (_, i) => `Player ${i + 1}`);
+  const others = avoid !== null && pool.length > 1 ? pool.filter((n) => n !== avoid) : pool;
+  const options = others.length ? others : pool;
+  return options[Math.floor(rng() * options.length)];
 }

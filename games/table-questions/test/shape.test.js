@@ -7,7 +7,8 @@ const read = (p) => readFileSync(p, 'utf8');
 test('the 404 sends people home', () => {
   const page = read('public/404.html');
   assert.match(page, /href="https:\/\/gamenight\.hatethespurs\.com\/"/);
-  assert.match(page, /Go to Game Night home/);
+  assert.match(page, /All the games on Game Night/);
+  assert.match(page, /Back to Table Questions/);
 });
 
 test('follows the system color scheme with no toggle', () => {

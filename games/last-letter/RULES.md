@@ -30,7 +30,7 @@ When a player loses a life, the letter stays the same, and the turn passes to th
 
 ## The timer
 
-Each turn has a countdown set in Setup, shown as a bar and as numbers. The timer runs while the player is speaking. It stops when the referee taps Good word, and it starts again if the referee taps Back. The timer does not make a sound.
+Each turn has a countdown set in Setup, shown as a bar and as numbers. The timer runs while the player is speaking. It stops when the referee taps Good word, and it starts again if the referee taps Back. It also stops while the Menu or a sheet is open, so opening the menu never costs a life. The timer does not make a sound.
 
 ## Read aloud
 
@@ -39,6 +39,10 @@ When Read aloud is on, the phone says the turn out loud at the start of each tur
 ## Out and winning
 
 A player with no lives left is out. Out players are skipped in the turn order. When one player is left with lives, that player wins. If the game is over, the referee can play again with the same players, category and timer.
+
+## Menu
+
+The Menu button sits at the end of the bar above every game screen. It offers Game home (the game is saved, so home offers Resume game), Settings, Play again once the game is over, How to play, and End game (which asks first and clears the game). Settings are the category and the seconds per turn, and they apply from the next game; Read aloud applies at once. Back closes an open sheet first; it never drops the game.
 
 ## Screen stays on
 
@@ -52,8 +56,9 @@ Play on everyone’s phones makes a room. Everyone else joins with its six-lette
 - The next letter is the last letter of your word (letters only: accents are dropped, and spaces, digits and punctuation are ignored).
 - Pass and lose a life gives up the turn.
 - When the clock runs out, you lose a life. Any phone can report it; the room counts it once, and only after the time is really up.
-- Anyone else in the game can challenge the last word, until the next word is played or the turn ends. A challenged word comes off the list, the letter goes back to the one before it, and whoever said it loses a life. Then the turn passes on as usual. There is no referee: the table decides by challenging.
+- Anyone else still in the game can challenge the last word, until the next word is played or the turn ends. A player who is out (no lives left) cannot: their phone says "You are out, so you cannot challenge." A challenged word comes off the list, the letter goes back to the one before it, and whoever said it loses a life. Then the turn passes on as usual. There is no referee: the table decides by challenging.
 - The last player with lives wins and gets a point in the room. The Host can play again or go back to the room.
+- The Host can change the category and the seconds per turn during a game, from Menu, then Settings. The game in progress keeps its turn length; the next game uses the new settings. Every phone gets them at once.
 - People who join mid-game watch and play from the next game. If someone leaves, they lose their place; if it was their turn, the next player starts with a fresh clock.
 - Each phone buzzes when its turn starts and beeps when its own time runs out, if vibration and sound are on. Read aloud is only for the single-phone game.
 

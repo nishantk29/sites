@@ -2,13 +2,14 @@
 // One primary button per screen. Labels are sentence case. The question text is the biggest thing on the play screen.
 import {
   CROWDS, LEVEL_OPTIONS, CROWD_LABELS, LEVEL_LABELS, MIN_PEOPLE, MAX_PEOPLE,
-  createSession, setLevel, currentCard, nextQuestion, passQuestion, cardById,
+  createSession, setLevel, setCrowd, currentCard, nextQuestion, passQuestion, reshuffle, cardById,
   readFavorites, keepCard, unkeepCard, readNames, writeNames, parseNames,
-  pickPlayer, clampPeople,
+  pickPlayer, clampPeople, sessionToJSON, sessionFromJSON,
 } from './engine.js';
 import { online } from './online.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, settingsSheet } from './play.js';
 
 const app = document.getElementById('app');
 
@@ -36,27 +37,52 @@ function usableStorage() {
 
 const storage = usableStorage();
 const state = {
-  session: null,
-  crowd: 'family',
+  session: null,      // the game in progress: audience, level and the deck position (null on the start screen)
+  crowd: 'family',    // the start form's defaults
   level: 'warmup',
   people: 4,
   names: readNames(storage),
+  picked: null,       // the last person Pick someone chose: the next pick never repeats them
 };
 const els = {};
 
-function choiceGroup(title, name, options, selected) {
+// The game saves after every move, so a reload or an accidental close loses nothing, and home offers Resume.
+const saved = savedGame({ key: 'table-questions', version: 1 });
+function persist() {
+  if (!state.session) return;
+  saved.save({ session: sessionToJSON(state.session), people: state.people, names: state.names, picked: state.picked });
+}
+
+// Back steps back through the screens (start, play, Saved questions, How to play) and closes a sheet first.
+// It never drops a game: depth 0 is the start screen, which offers Resume.
+let current = 'start';
+const stack = backStack({ onBack: (depth, screen) => backTo(depth === 0 ? 'start' : screen) });
+// The logo and the Game Night link ask before leaving a game in progress (it is saved, so Resume brings it back).
+guardLeave({ inProgress: () => (!!state.session && current !== 'start') || online.inPlay });
+
+// The Host menu. Game home and End game confirm; Settings opens a sheet, never the start form.
+const MENU = {
+  items: ['home', 'settings', 'newRound', 'help', 'end'],
+  labels: { newRound: 'New round' },
+  hints: { settings: 'Audience, level and names. Applies straight away', newRound: 'Same players, a fresh deck' },
+  confirm: { end: { title: 'End this game?', body: 'The place in the deck is cleared. Saved questions stay.', ok: 'End game', cancel: 'Keep playing' } },
+};
+
+function choiceGroup(title, name, options, selected, onpick) {
   return h('fieldset', { class: 'choice' },
     h('legend', { class: 'note' }, title),
     h('div', { class: 'choices' }, options.map(([value, label]) =>
       h('label', { class: 'f-btn f-btn--secondary opt' },
-        h('input', { type: 'radio', name, value, checked: value === selected }),
+        h('input', { type: 'radio', name, value, checked: value === selected, onchange: onpick ? () => onpick(value) : undefined }),
         label))));
 }
+
+const levelOptions = () => LEVEL_OPTIONS.map((l) => [l, LEVEL_LABELS[l]]);
 
 function startScreen() {
   const form = h('form', { class: 'stack', onsubmit: onStart },
     choiceGroup('Crowd', 'crowd', CROWDS.map((c) => [c, CROWD_LABELS[c]]), state.crowd),
-    choiceGroup('Level', 'level', LEVEL_OPTIONS.map((l) => [l, LEVEL_LABELS[l]]), state.level),
+    choiceGroup('Level', 'level', levelOptions(), state.level),
     h('p', { class: 'note' }, 'Mix takes questions from all four levels.'),
     h('label', { class: 'field' },
       h('span', {}, 'People at the table'),
@@ -65,30 +91,33 @@ function startScreen() {
     h('label', { class: 'field' },
       h('span', {}, 'Names (optional)'),
       h('textarea', { class: 'field-input', name: 'names', rows: '4' }, state.names.join('\n')),
-      h('span', { class: 'note' }, 'One name per line. If you add names, the Pick someone button chooses from them.')),
-    h('button', { class: 'f-btn f-btn--primary', type: 'submit' }, 'Start game'));
+      h('span', { class: 'note' }, 'One name per line. If you add names, the Pick someone button chooses from them.')));
   // The kit's home template (packages/game-kit/home.js), with the short setup form in the panel, as on Last Letter.
   // Start game sits with the other actions and submits the form (form="tq-setup"). How to play lives on /help.
+  // With a saved game, Resume is the primary action and a new game is one tap further down.
   form.id = 'tq-setup';
-  form.lastElementChild.remove();
+  const resuming = saved.has();
   const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
     title: 'Table Questions',
     tagline: 'Questions to get everyone talking over dinner. Put one phone in the middle of the table and take turns answering.',
     players: `For ${MIN_PEOPLE} to ${MAX_PEOPLE} people`,
     mascot: MASCOT,
     setup: '<div data-slot="setup"></div>',
-    primary: { label: 'Start game', attrs: 'type="submit" form="tq-setup"' },
+    primary: resumeAction(saved) || { label: 'Start game', attrs: 'type="submit" form="tq-setup"' },
     secondary: [
+      ...(resuming ? [{ label: 'Start new game', attrs: 'type="submit" form="tq-setup"' }] : []),
       { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and answers on their own phone.' },
       { label: 'Saved questions', act: 'saved' },
     ],
   }), 'text/html').body.firstElementChild);
   main.querySelector('[data-slot="setup"]').replaceWith(form);
+  main.querySelector('[data-act="resume"]')?.addEventListener('click', resume);
   main.querySelector('[data-act="online"]').addEventListener('click', () => online.open());
-  main.querySelector('[data-act="saved"]').addEventListener('click', () => go('saved', 'start'));
+  main.querySelector('[data-act="saved"]').addEventListener('click', () => visit('saved'));
   return [main];
 }
 
+// New game: clears any saved game, then starts a fresh one from the start form.
 function onStart(e) {
   e.preventDefault();
   const data = new FormData(e.currentTarget);
@@ -97,23 +126,60 @@ function onStart(e) {
   state.people = clampPeople(data.get('people'));
   state.names = parseNames(data.get('names') || '');
   writeNames(storage, state.names);
+  saved.clear();
   state.session = createSession({ crowd: state.crowd });
   setLevel(state.session, state.level);
-  go('play');
+  state.picked = null;
+  stack.reset().then(() => visit('play'));
 }
 
+// Resume brings back the audience, the level, the deck position and the card on screen.
+function resume() {
+  const rec = saved.load();
+  const session = rec && sessionFromJSON(rec.session);
+  if (!session) {
+    saved.clear();
+    return show('start');
+  }
+  state.session = session;
+  state.people = clampPeople(rec.people);
+  state.names = Array.isArray(rec.names) ? rec.names : state.names;
+  state.picked = typeof rec.picked === 'string' ? rec.picked : null;
+  visit('play');
+}
+
+// The Host menu at the end of the play bar, on every in-game screen.
+function playBar() {
+  els.meta = h('p', { class: 'round-count' }, state.session ? metaText() : '');
+  const bar = h('div', { class: 'play-bar f-playbar' }, els.meta);
+  mountMenu({
+    mount: bar, config: MENU, stack,
+    ctx: () => ({ inProgress: true, roundOver: true }),
+    on: {
+      home: gameHome,
+      settings: openSettings,
+      newRound: newRound,
+      help: openHelp,
+      end: endGame,
+    },
+  });
+  return bar;
+}
+
+const metaText = () => `${CROWD_LABELS[state.session.crowd]} / ${LEVEL_LABELS[state.session.level]}`;
+
 function playScreen() {
-  els.saved = h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('saved', 'play') }, 'Saved');
-  els.meta = h('p', { class: 'note', id: 'meta' });
+  els.saved = h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => visit('saved') }, 'Saved');
   els.question = h('p', { class: 'question', id: 'question', 'aria-live': 'polite' });
   els.pick = h('p', { class: 'pick', role: 'status' });
   els.status = h('p', { class: 'note', role: 'status' });
   els.keep = h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: onKeep }, 'Keep');
+  const top = playBar();
   return [
     h('main', { id: 'main', class: 'f-wrap f-wrap--play' },
+      top,
       h('div', { class: 'f-pane f-pane--lead' },
         h('h1', { class: 'f-sr-only', tabindex: '-1' }, 'Table Questions'),
-        els.meta,
         h('article', { class: 'f-box qcard' }, els.question)),
       h('div', { class: 'f-pane f-pane--side' },
         els.pick,
@@ -125,10 +191,7 @@ function playScreen() {
         h('div', { class: 'pair' },
           h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: onPass }, 'Pass'),
           h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: onNext }, 'Next question')),
-        h('div', { class: 'row quiet' },
-          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('level', 'play') }, 'Change level'),
-          els.saved,
-          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('start') }, 'New game')))),
+        h('div', { class: 'row quiet' }, els.saved))),
   ];
 }
 
@@ -136,11 +199,12 @@ function showCard() {
   const card = currentCard(state.session);
   els.question.textContent = card.text;
   els.question.dataset.size = card.text.length > 70 ? 'long' : 'short';
-  els.meta.textContent = `${CROWD_LABELS[card.crowd]} / ${LEVEL_LABELS[state.session.level]}`;
+  els.meta.textContent = metaText();
   els.pick.textContent = '';
   els.status.textContent = '';
   paintKeep();
   paintSaved();
+  persist();
   // Restart the slide-in on the same element; reduced motion turns it off in CSS.
   els.question.classList.remove('enter');
   void els.question.offsetWidth;
@@ -176,29 +240,111 @@ function onKeep() {
   paintSaved();
 }
 
+// Pick someone never names the same person twice running (pickPlayer, with the last pick avoided).
 function onPick() {
-  els.pick.textContent = `${pickPlayer(state.names, state.people, Math.random)}, you're up.`;
+  state.picked = pickPlayer(state.names, state.people, Math.random, state.picked);
+  els.pick.textContent = `${state.picked}, you're up.`;
+  persist();
 }
 
-function levelScreen() {
-  const current = state.session.level;
-  return [
-    h('main', { id: 'main', class: 'f-wrap' },
-      h('div', { class: 'f-pane f-pane--lead' },
-        h('h2', { class: 'screen-title', tabindex: '-1' }, 'Change level'),
-        h('p', { class: 'lede' }, 'Switch any time. Each level picks up where you left off.')),
-      h('div', { class: 'f-pane f-pane--side' },
-        h('div', { class: 'stack' }, LEVEL_OPTIONS.map((l) =>
-          h('button', {
-            class: 'f-btn f-btn--secondary', type: 'button', 'aria-pressed': String(l === current),
-            onclick: () => { setLevel(state.session, l); go('play'); },
-          }, LEVEL_LABELS[l]))),
-        h('div', { class: 'spacer' }),
-        h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go('play') }, 'Back to questions'))),
+// Settings sheet: audience, level, people and names. Audience and level apply at once (a new audience starts a fresh deck).
+function openSettings() {
+  const s = state.session;
+  const before = `${s.crowd}/${s.level}/${currentCard(s).id}`;
+  const body = () => [
+    choiceGroup('Audience', 'set-crowd', CROWDS.map((c) => [c, CROWD_LABELS[c]]), s.crowd, (crowd) => { setCrowd(s, crowd); persist(); }),
+    choiceGroup('Level', 'set-level', levelOptions(), s.level, (level) => { setLevel(s, level); persist(); }),
+    h('label', { class: 'field' },
+      h('span', {}, 'People at the table'),
+      h('input', { class: 'field-input', type: 'number', inputmode: 'numeric', min: MIN_PEOPLE, max: MAX_PEOPLE, value: state.people,
+        oninput: (e) => { state.people = clampPeople(e.target.value); persist(); } }),
+      h('span', { class: 'note' }, `${MIN_PEOPLE} to ${MAX_PEOPLE} people. Used when there are no names.`)),
+    h('label', { class: 'field' },
+      h('span', {}, 'Names (optional)'),
+      h('textarea', { class: 'field-input', rows: '4', oninput: (e) => { state.names = parseNames(e.target.value); writeNames(storage, state.names); persist(); } },
+        state.names.join('\n')),
+      h('span', { class: 'note' }, 'One name per line. Pick someone chooses from them.')),
   ];
+  settingsSheet({
+    title: 'Settings', note: 'Changes apply straight away. A new audience starts a fresh deck.', body, stack,
+  }).then(() => {
+    // Redraw the play screen only when the question may have changed, so it does not slide in for a name.
+    if (state.session && current === 'play' && `${s.crowd}/${s.level}/${currentCard(s).id}` !== before) show('play');
+    else if (state.session && current === 'play') els.meta.textContent = metaText();
+  });
 }
 
-function savedScreen(back, note = '') {
+// New round: a fresh shuffle of the same deck, the same people and settings.
+function newRound() {
+  reshuffle(state.session);
+  state.picked = null;
+  if (current === 'play') show('play');
+  else visit('play');
+}
+
+// Game home: back to the start screen, where Resume brings the game back.
+async function gameHome() {
+  await stack.reset();
+  show('start');
+}
+
+// End game (after its confirm step): the place in the deck is cleared. Saved questions stay.
+async function endGame() {
+  saved.clear();
+  state.session = null;
+  state.picked = null;
+  await stack.reset();
+  show('start');
+}
+
+const screens = {
+  start: startScreen,
+  play: playScreen,
+  saved: (opts = {}) => savedScreen(opts.note),
+  how: howScreen,
+};
+
+// Help in the top bar (and the Menu's How to play) opens How to play over whatever is showing; Back returns to it.
+function openHelp(e) {
+  e?.preventDefault();
+  if (current !== 'how') visit('how');
+}
+
+// Where Back lands: the screen the history entry names. During an online game, Back opens the Host menu instead of
+// leaving the game (the room keeps going).
+function backTo(screen) {
+  if (current === 'online' && online.inPlay) {
+    stack.push('online');
+    document.querySelector('.f-menu-btn')?.click();
+    return;
+  }
+  if (current === 'online') return online.back();
+  show(screen);
+}
+
+// Opens a screen and adds a history entry, so Back returns to the screen it came from.
+function visit(name, opts) {
+  stack.push(name);
+  show(name, opts);
+}
+
+// An on-screen Back button is the browser's Back, so history and screens stay in step.
+const goBack = (fallback) => (stack.depth > 0 ? history.back() : show(fallback));
+
+function show(name, opts = {}) {
+  if (name === 'play' && !state.session) name = 'start';
+  current = name;
+  // The room page draws itself and keeps focus where the player was; only a fresh visit moves it to the heading.
+  if (name === 'online') { online.draw(app, { fresh: true }); window.scrollTo(0, 0); return; }
+  const nodes = screens[name](opts);
+  app.replaceChildren(...nodes);
+  if (name === 'play') showCard();
+  window.scrollTo(0, 0);
+  // Move focus to the screen's heading so keyboard and screen reader users land at the top.
+  app.querySelector('h1, h2')?.focus({ preventScroll: true });
+}
+
+function savedScreen(note = '') {
   const cards = readFavorites(storage).map(cardById).filter(Boolean);
   const list = cards.length
     ? h('ul', { class: 'saved-list' }, cards.map((card) =>
@@ -208,11 +354,13 @@ function savedScreen(back, note = '') {
           h('p', { class: 'note' }, `${CROWD_LABELS[card.crowd]} / ${LEVEL_LABELS[card.level]}`),
           h('button', {
             class: 'f-btn f-btn--danger', type: 'button',
-            onclick: () => go('saved', back, unkeepCard(storage, card.id) ? '' : 'This phone won\'t let the game change saved questions. Check that your browser allows site data.'),
+            onclick: () => show('saved', { note: unkeepCard(storage, card.id) ? '' : 'This phone won\'t let the game change saved questions. Check that your browser allows site data.' }),
           }, 'Remove', h('span', { class: 'f-sr-only' }, `: ${card.text}`))))))
     : h('p', { class: 'lede' }, 'No saved questions yet. While you play, tap ', h('strong', {}, 'Keep'), ' on a question to save it here.');
+  const inGame = !!state.session || online.inPlay;
   return [
     h('main', { id: 'main', class: 'f-wrap' },
+      state.session ? playBar() : null,
       h('div', { class: 'f-pane f-pane--lead' },
         h('h2', { class: 'screen-title', tabindex: '-1' }, 'Saved questions'),
         h('p', { class: 'note' }, 'Saved on this phone only.'),
@@ -220,14 +368,19 @@ function savedScreen(back, note = '') {
       h('div', { class: 'f-pane f-pane--side' },
         list,
         h('div', { class: 'spacer' }),
-        h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go(back) },
-          back === 'start' ? 'Back to start' : 'Back to questions'))),
+        h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => goBack(backScreen()) },
+          inGame ? 'Back to questions' : 'Back to start'))),
   ];
 }
 
-function howScreen(back) {
+// Where an on-screen Back goes when there is no history to step back through.
+const backScreen = () => (online.showing ? 'online' : state.session ? 'play' : 'start');
+
+function howScreen() {
+  const inGame = !!state.session || online.inPlay;
   return [
     h('main', { id: 'main', class: 'f-wrap' },
+      state.session ? playBar() : null,
       h('div', { class: 'f-pane f-pane--lead' },
         h('h2', { class: 'screen-title', tabindex: '-1' }, 'How to play'),
         h('p', { class: 'lede goal' }, 'Get everyone at the table talking. Nobody keeps score.'),
@@ -236,62 +389,33 @@ function howScreen(back) {
         h('ol', { class: 'steps' },
           h('li', {}, 'Pick Family or Friends and a level, then tap ', h('strong', {}, 'Start game'), '.'),
           h('li', {}, 'Read the question out loud. Everyone answers it, in any order.'),
-          h('li', {}, 'Not sure who goes first? Tap ', h('strong', {}, 'Pick someone'), ' and the phone chooses.'),
+          h('li', {}, 'Not sure who goes first? Tap ', h('strong', {}, 'Pick someone'), ' and the phone chooses. It never picks the same person twice running.'),
           h('li', {}, 'When you are ready for a new one, tap ', h('strong', {}, 'Next question'), '.'),
           h('li', {}, 'Don\'t like a question? Tap ', h('strong', {}, 'Pass'), '. It comes back after the rest of the deck.'),
           h('li', {}, 'Tap ', h('strong', {}, 'Keep'), ' to save a question you like. You can find it later under ', h('strong', {}, 'Saved questions'), '.'),
+          h('li', {}, 'To change the audience, the level or the names, tap ', h('strong', {}, 'Menu'), ' and then ', h('strong', {}, 'Settings'), '.'),
           h('li', {}, 'To read along on your own phones, tap ', h('strong', {}, 'Play on everyone’s phones'), '. Everyone sees the same question, and anyone can tap ', h('strong', {}, 'Next question'), '.')),
         h('p', { class: 'note example' }, 'For example, the card says "Which sound do you find oddly calming?" Ana says rain on a tent, Ben says the dishwasher, and the table takes it from there.'),
-        h('p', { class: 'note' }, 'Play as long as you like. Tap ', h('strong', {}, 'New game'), ' to pick a different crowd.'),
+        h('p', { class: 'note' }, 'Play as long as you like. Tap ', h('strong', {}, 'Menu'), ' and then ', h('strong', {}, 'New round'), ' for a fresh deck with the same people.'),
         h('div', { class: 'spacer' }),
-        h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go(back) },
-          back === 'start' ? 'Back to start' : 'Back to questions'))),
+        h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => goBack(backScreen()) },
+          inGame ? 'Back to questions' : 'Back to start'))),
   ];
-}
-
-const screens = {
-  start: startScreen,
-  play: playScreen,
-  level: levelScreen,
-  saved: savedScreen,
-  how: howScreen,
-};
-
-let current = null;
-let back = 'start';
-
-// The kit top bar is static (index.html). Its help icon opens How to play over whatever is showing, with a way back.
-function openHelp(e) {
-  e?.preventDefault();
-  if (current === 'online') return go('how', 'online');
-  if (current !== 'how') go('how', current === 'saved' ? back : current === 'level' ? 'play' : current || 'start');
-}
-
-function go(name, backTo = 'start', note = '') {
-  if (name === 'play' && !state.session) name = 'start';
-  if (name === 'online' && !online.showing) name = 'start';
-  current = name;
-  if (name === 'saved' || name === 'how') back = backTo;
-  // The room page draws itself and keeps focus where the player was; only a fresh visit moves it to the heading.
-  if (name === 'online') { online.draw(app, { fresh: true }); window.scrollTo(0, 0); return; }
-  const nodes = name === 'saved' || name === 'how' ? screens[name](backTo, note) : screens[name]();
-  app.replaceChildren(...nodes);
-  if (name === 'play') showCard();
-  window.scrollTo(0, 0);
-  // Move focus to the screen's heading so keyboard and screen reader users land at the top.
-  app.querySelector('h1, h2')?.focus({ preventScroll: true });
 }
 
 online.init({
   store: storage,
-  show: () => go('online'),
+  stack,
+  show: () => visit('online'), // online.open() calls this, so it must not call online.open() again
   redraw: () => { if (current === 'online') online.draw(app); },
-  home: () => go('start'),
-  saved: () => go('saved', 'online'),
-  how: () => go('how', 'online'),
+  home: () => { stack.reset().then(() => show('start')); },
+  saved: () => visit('saved'),
+  how: () => visit('how'),
 });
 document.querySelector('.f-header-help')?.addEventListener('click', openHelp);
 startMascot();
-go(online.showing ? 'online' : 'start');
+// A room opened from its link gets a history entry too, so Back in the game opens the menu rather than leaving the page.
+if (online.showing) visit('online');
+else show('start');
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

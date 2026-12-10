@@ -5,6 +5,21 @@ import { codeFromLink, roomClient } from '../rooms/client.js';
 import { h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, settingsPanel } from '../rooms/lobby.js';
 import * as device from '../rooms/device.js';
 import { CROWDS, CROWD_LABELS, LEVEL_LABELS, LEVEL_OPTIONS, keepCard, readFavorites, unkeepCard } from './engine.js';
+import { mountMenu, settingsSheet } from './play.js';
+
+// The Host menu on the room's play screen (js/play.js). Settings change the audience and level from the next game;
+// the live level stays under Change level. Everyone can see Room and players; only the Host sees New round.
+const MENU = {
+  room: true,
+  items: ['home', 'settings', 'newRound', 'help', 'end'],
+  labels: { newRound: 'New round' },
+  hints: { settings: 'Audience and level. Applies from the next game', newRound: 'Same players, a fresh deck' },
+  confirm: {
+    home: { title: 'Leave this game?', body: 'Your seat is kept. Open the game again with the room code to come back.', ok: 'Leave', cancel: 'Keep playing' },
+    end: { title: 'End this game?', body: 'Everyone goes back to the lobby. The Host starts the next game with the Settings they chose.', ok: 'End game', cancel: 'Keep playing', danger: true },
+  },
+  extra: [{ id: 'room', label: 'Room and players', hint: 'Who is here, sound and vibration', all: true }],
+};
 
 // No timer here, so no sound setting.
 const SETTINGS = ['fx', 'buzz', 'awake'];
@@ -23,10 +38,11 @@ const client = roomClient({ key: 'table-questions', onChange: () => hooks.redraw
 
 const btn = (label, act, look = 'secondary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${look}`, 'data-act': act, ...extra }, label);
 
-function frame(lead, side, play = false) {
+function frame(lead, side, play = false, top = null) {
   // The room screens' own styles (.rm) apply on the join and lobby pages; the card page keeps the game's buttons.
   const rm = play ? '' : ' rm';
   return h('main', { id: 'main', class: `f-wrap${play ? ' f-wrap--play' : ''}` },
+    top,
     h('div', { class: `f-pane f-pane--lead${rm}` }, lead),
     h('div', { class: `f-pane f-pane--side${rm}` }, side));
 }
@@ -83,6 +99,40 @@ function lobby(v) {
   return frame(screen.querySelector('.rm-lead'), [screen.querySelector('.rm-side'), settingsPanel({ only: SETTINGS })]);
 }
 
+// Settings from the Host menu: a kit sheet over the page. The room's settings go to everyone's phone at once and
+// apply from the next game (settingsMidGame in room.js).
+function openSettings() {
+  const body = () => {
+    const s = client.S.view?.lobby?.settings || {};
+    return [
+      choices('Audience', 'rm-crowd', CROWDS, s.crowd, (crowd) => client.send({ type: 'settings', settings: { crowd } })),
+      choices('Level', 'rm-level', LEVEL_OPTIONS, s.level, (level) => client.send({ type: 'settings', settings: { level } })),
+    ];
+  };
+  settingsSheet({
+    title: 'Settings', note: 'These apply from the next game. The game you are playing keeps its deck. Everyone’s phone gets them at once.',
+    body, stack: hooks.stack,
+  });
+}
+
+// The Host menu sits in the play bar, the same place as on the one-phone game.
+function playBar(g, v) {
+  const bar = h('div', { class: 'play-bar f-playbar' }, h('p', { class: 'round-count' }, `${CROWD_LABELS[g.crowd]} / ${LEVEL_LABELS[g.level]}`));
+  mountMenu({
+    mount: bar, config: MENU, stack: hooks.stack,
+    ctx: () => ({ host: !!client.S.view?.me?.host, inProgress: online.inPlay, roundOver: true }),
+    on: {
+      home: () => online.back(), // leaves the room screen (the seat is kept) and goes to the start screen
+      settings: openSettings,
+      newRound: () => client.send({ type: 'reshuffle' }),
+      help: () => hooks.how(),
+      end: () => client.send({ type: 'lobby' }), // the Host's lobby message ends the game; Start game there uses the new settings
+      room: () => { sheet = 'room'; hooks.redraw(); },
+    },
+  });
+  return bar;
+}
+
 function pickLine(v, g) {
   if (!g.picked) return '';
   return g.picked.id === v.me?.id ? 'You’re up.' : `${g.picked.name}, you’re up.`;
@@ -125,7 +175,6 @@ function play(v) {
   const lead = [
     // A sheet (Change level, Room) brings its own heading, so the page heading is only there for the cards.
     sheet ? null : h('h1', { class: 'f-sr-only', tabindex: '-1' }, 'Table Questions'),
-    h('p', { class: 'note' }, `${CROWD_LABELS[g.crowd]} / ${LEVEL_LABELS[g.level]}`),
     h('article', { class: 'f-box qcard' }, question),
   ];
   let side;
@@ -145,12 +194,11 @@ function play(v) {
         btn('Next question', 'on-next', 'primary')),
       h('div', { class: 'row quiet' },
         host ? btn('Change level', 'on-sheet', 'secondary', { 'data-sheet': 'level' }) : null,
-        btn(`Saved (${saved})`, 'on-saved'),
-        btn('Room', 'on-sheet', 'secondary', { 'data-sheet': 'room' })),
+        btn(`Saved (${saved})`, 'on-saved')),
     ];
   }
   return [
-    frame(lead, side, true),
+    frame(lead, side, true, playBar(g, v)),
   ];
 }
 
@@ -239,5 +287,8 @@ export const online = {
     sheet = null;
     hooks.show();
   },
+  // Back during a room screen that is not in play: leave the room screen (the seat is kept).
+  back() { client.pause(); close(); },
+  get inPlay() { const v = client.S.view; return !!v?.game && v.phase !== 'lobby'; },
   draw,
 };
