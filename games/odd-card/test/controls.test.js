@@ -40,8 +40,13 @@ test('laps: the stepper goes past the old cap of 5 and never below 1; the defaul
 test('laps is a number stepper on both setup screens, not a group of buttons or a text box, and Deal only hides it', () => {
   for (const [f, attr] of [['public/js/setup.js', 'data-su'], ['public/js/phones.js', 'data-pa']]) {
     const src = read(f);
-    assert.match(src, new RegExp(`<button ${attr}="lminus" aria-label="Fewer laps"`));
-    assert.match(src, new RegExp(`<button ${attr}="lplus" aria-label="More laps"`));
+    if (attr === 'data-su') { // the setup uses the kit stepper
+      assert.match(src, /<button class="f-stepper__btn" data-su="lminus" aria-label="Fewer laps"/);
+      assert.match(src, /<button class="f-stepper__btn" data-su="lplus" aria-label="More laps"/);
+    } else {
+      assert.match(src, new RegExp(`<button ${attr}="lminus" aria-label="Fewer laps"`));
+      assert.match(src, new RegExp(`<button ${attr}="lplus" aria-label="More laps"`));
+    }
     assert.doesNotMatch(src, /type="number"/);
     assert.doesNotMatch(src, /data-(su|pa)="laps"/, 'no one-lap / two-lap buttons');
     assert.match(src, /\$\{(dealOnly|deal) \? '' : `<(p|h2) class="[a-z]+" id="(su|pl)-laps-h">Clue laps/, 'Deal only has no clue turns, so no laps');

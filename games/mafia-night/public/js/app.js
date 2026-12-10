@@ -28,10 +28,9 @@ import { SETUP_ACTIONS, syncSetup, afterSetupPaint, markCustom, setupDealProblem
 import { step, gameAwake } from './motion.js';
 import { enterKeys, settle } from './settle.js';
 import { createHold } from './hold.js';
-import { siteFooter } from './footer.js';
 import { HOST_HELP_ACTIONS, hostHelpOpen } from './host_help.js';
 import { errorBody, errorButtons, crashHtml, FATAL, ENDED } from './error-screen.js';
-import { wordmark, topBar } from './flair.js';
+import { wordmark } from './flair.js';
 import { wakeReconnect } from './wake.js';
 import { backClosesSheets } from './back-sheet.js';
 
@@ -193,8 +192,7 @@ function home() {
   const playCodes = Object.keys(localStorage).filter((k) => k.startsWith('mafia.player.')).map((k) => k.slice(13));
   const intro = introOnce();
   const resume = (href, label, c, key) => `<p class="resume-row"><a class="resume" href="${href}">${label} <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary icon-only resume-x" data-a="forgetRoom" data-k="${key}" aria-label="Forget room ${esc(c)}">${ui('x')}</button></p>`;
-  return `${topBar('Mafia Night')}
-  <main id="main" class="f-wrap home${intro}">
+  return `<main id="main" class="f-wrap home${intro}">
     <div class="f-pane f-pane--lead home-lead">
       <section class="f-box f-card home-hero">
         <div class="card-fan" aria-hidden="true"><span class="rcard-back"><span class="rcard-back-mark">${ui('brand')}</span></span></div>
@@ -229,8 +227,7 @@ function home() {
         <p class="f-text">Town wins once every Mafia member and every other killer is gone. The Mafia win once they match or outnumber everyone else. The app calls the winner and shows every role.</p>
         <p><a class="f-btn f-btn--secondary home-rules" href="#/faq">Every role and the tricky calls</a></p></section>
     </div>
-  </main>
-  ${siteFooter()}`;
+  </main>`;
 }
 
 // Role search and team filter in the lobby catalogue. Typing doesn't re-render, so this filters in place.

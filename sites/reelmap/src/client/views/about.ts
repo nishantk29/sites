@@ -49,12 +49,8 @@ const attribution = () =>
   section(
     'data',
     'Data',
-    h(
-      'div',
-      { class: 'tmdb-line' },
-      h('a', { class: 'tmdb', href: 'https://www.themoviedb.org', rel: 'noopener', target: '_blank' }, h('img', { class: 'tmdb-logo', src: '/img/tmdb-logo.svg', width: 108, height: 14, alt: 'TMDB' })),
-      h('p', null, 'This product uses the TMDB API but is not endorsed or certified by TMDB.'),
-    ),
+    h('a', { class: 'tmdb', href: 'https://www.themoviedb.org', rel: 'noopener', target: '_blank' }, h('img', { class: 'tmdb-logo', src: '/img/tmdb-logo.svg', width: 108, height: 14, alt: 'TMDB' })),
+    h('p', { class: 'tmdb-line' }, 'This product uses the TMDB API but is not endorsed or certified by TMDB.'),
   );
 
 export function renderAbout(main: HTMLElement): void {

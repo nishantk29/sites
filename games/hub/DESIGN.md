@@ -40,7 +40,10 @@ Exactly the family's three looks: the filled primary, the outlined secondary and
 ## The shelf
 
 - One template (`public/shelf.js`, `box(game)`): a link with a flat SVG mark, the name, the tag, and a meta block (players and situations). The game's about line is the link's `title`.
-- **Every box is the same size at a given width.** One rule (`.box`) sets `height: var(--box-h)`, and `--box-h` is set once on `.shelf` per breakpoint. Width is `minmax(0,1fr)` in the grid. Nothing sets a size per game. Two-line names fit inside the same height. `test/shelf.test.js` checks the rule. It was also measured in Chromium at 320, 390, 768, 1024 and 1440 px: identical sizes per width, no overflow, no horizontal scroll.
+- **Cards size to their content.** No fixed height: padding (`--f-card-pad`, 16px, 24px from 740px) on every side, so text never touches the border; a grid row is as tall as its tallest card. A card is a head row (32px mark + name), one description (17px), then tags pinned to the bottom: a filled players tag (`5-10 players`, `5+ players`) and one or two outlined lowercase context tags (`big group`, `living room`), 15px/700. Descriptions are one imperative sentence, 60 characters or fewer.
+- The last card on a shelf spans the cells left in its row (`lastSpan` in shelf.js, set by app.js; CSS does the same before JavaScript), so the right edge is never ragged. The main column ends 48px above the footer and the helper shelf sits 48px under the games.
+- In dark the card outline takes the card's own colour and the one cream hard shadow stays, so outline and shadow never read as a double edge.
+- Card text is ink or cream, whichever reads better on the card colour, in both themes (`test/shelf.test.js` checks 4.5:1 for every game).
 - Columns follow the room the shelf gets (container queries on `.main`): **1** under 34rem, **2** from 34rem, **3** from 48rem. There is no fourth column.
 - Colour arrives as two custom properties on each box (`--c` the fill, `--t` the text), from `games.js`. No per-game CSS.
 - Box type: the name is `clamp` sized and holds two lines; the tag and meta are fixed small sizes.
@@ -50,7 +53,7 @@ Exactly the family's three looks: the filled primary, the outlined secondary and
 
 - Three groups: **Where** (All, Living room, Road trip, Dinner, Big group), **How many people?** (Any, 2, 3, 4, 5, 6, 8, 10, 12+) and **How it's played** (All, One phone, Everyone's own phone, Secret roles, No setup). The search is a text box that matches names and alternate names. All filters combine.
 - A game fits a group size when that size is inside its `min`..`max` (`max: null` means no upper limit). "12+" means a game fits when 12 is inside its range.
-- The **count line** is `aria-live="polite"` and reads as a sentence: "6 games fit 5 people", "2 games for dinner with one phone", "No games fit 4 people for road trip".
+- The **count line** is `aria-live="polite"` and reads as a sentence: "6 games fit 5 people", "2 games for dinner with one phone", "No games fit 4 people for road trip". With no filter on it also names the helper tool ("11 games, plus 1 helper tool"), so the number always matches the cards.
 - With no matches the empty state says so and offers **Clear filters**.
 - Without JavaScript the search, filters, pick button and count line are hidden (they carry the `hidden` attribute), and every visible box still shows as a link.
 

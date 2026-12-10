@@ -675,12 +675,6 @@ label.nk-search__field {
 .tips li::marker {
   color: var(--ink-3);
 }
-.tmdb-line {
-  display: grid;
-  gap: var(--s2);
-  justify-items: start;
-}
-/* The TMDB logo is small and quiet beside Reelmap's own mark, on its own line above the notice. */
 .tmdb {
   display: inline-flex;
   align-items: center;

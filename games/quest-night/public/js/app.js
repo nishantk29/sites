@@ -26,7 +26,7 @@ import { carousel, presetsPage, customizePage, previewBody } from './setup_ui.js
 import { setupState, defaultSeating, modeFor, loadSetup, saveSetup, clampStep, firstBlocked } from './setup.js';
 import { allPresets, findPreset, presetSettings, savedPreset, misfit, fits } from './presets.js';
 import { SAVED_PRESETS_KEY, SAVED_PRESETS_MAX, SLIDE_MS, FADE_MS, SWIPE_PX, SETUP_STEPS } from './config-defaults.js';
-import { errorBody, errorButtons, crashHtml, stdHeader, FATAL, ENDED } from './error-screen.js';
+import { errorBody, errorButtons, crashHtml, FATAL, ENDED } from './error-screen.js';
 import { backClosesSheets } from './back-sheet.js';
 import { morph } from './morph.js';
 import { morphFrom, morphBack } from './more-pill.js';
@@ -159,11 +159,11 @@ const OWN_ICONS = ['table', 'crown']; // tab-bar icons drawn for Quest Night ins
 const T = makeTable({ S, send, esc, ui: (n, c) => (OWN_ICONS.includes(n) ? art(n, c) : ui(n, c)), toast, render });
 
 // The one client error screen: title + short line + the two home buttons. Fixed words only, never raw error text.
-const errorScreen = ({ title, line, icon = 'warning' }) => stdHeader() + errorBody({ title, line, icon: icon === 'crown' ? art('crown') : ui(icon, 'is-big') });
+const errorScreen = ({ title, line, icon = 'warning' }) => errorBody({ title, line, icon: icon === 'crown' ? art('crown') : ui(icon, 'is-big') });
 function crash() {
   try { $html.dataset.phase = 'home'; $app.innerHTML = crashHtml(); } catch { /* nothing more to do */ }
 }
-const nothingShown = () => !$app.querySelector('main,.layout,.f-header');
+const nothingShown = () => !$app.querySelector('main,.layout');
 addEventListener('error', (ev) => { if (nothingShown()) crash(); });
 addEventListener('unhandledrejection', (ev) => { if (nothingShown()) crash(); });
 
@@ -182,24 +182,18 @@ function screen() {
   if (S.ended) return errorScreen({ ...ENDED.host, icon: 'crown' });
   if (S.fatal) return errorScreen(S.fatal);
   if (S.mode === 'home') return home();
-  if (S.mode === 'rules') return rulesPage() + siteFooter();
-  if (S.mode === 'faq') return stdHeader() + faqPage(FAQ, esc, ui, 'Questions and answers') + siteFooter();
+  if (S.mode === 'rules') return rulesPage();
+  if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Questions and answers');
   const banner = !S.conn ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status">${ui('wifi-off')} Reconnecting… Your seat and role are kept.${S.connLong ? errorButtons() : ''}</div>` : '';
   const v = S.view;
   if (!v) {
-    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + stdHeader() + `<main id="main" class="f-page f-page--narrow"><div class="f-empty">${art('table')}<p>Joining the table…</p></div></main>`;
-    return banner + joinForm() + siteFooter();
+    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + `<main id="main" class="f-page f-page--narrow"><div class="f-empty">${art('table')}<p>Joining the table…</p></div></main>`;
+    return banner + joinForm();
   }
   if (v.kind === 'screen') return banner + tableScreen(v);
   return banner + takeoverNote(v) + appbar(v) + layout(v);
 }
 
-
-// One footer for every page: the game links, then the licences tucked behind "Credits".
-function siteFooter() {
-  return `<footer class="f-footer"><div class="f-footer__in">
-    <details class="credits-box"><summary>Credits</summary><p>We drew the crown, chalice, lantern and crest icons. Role icons are from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, by Lorc, Delapouite and others (CC BY 3.0). Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></div></footer>`;
-}
 
 // Home art, drawn as one set: a 24-unit grid, round joins, a stroke that renders about 3px (the kit's border weight).
 // The crest is the game in one mark: a quest standard over a shield split Loyal (chalice) and Evil (dagger).
@@ -220,7 +214,7 @@ function home() {
   // a sample quest track at 5 players, labelled: three played quests, then the next two with how many go on each
   const LBL = ['Won', 'Failed', 'Won', 'Next', 'Last'];
   const seals = QUEST_SIZES[5].map((n, i) => `<li class="hq"><span class="hseal ${['ok', 'bad', 'ok', 'now', 'wait'][i]}">${i < 3 ? lineIcon(i === 1 ? DAGGER : CHALICE) : `<span aria-hidden="true">${n}</span>`}</span><span class="hq-lbl">${LBL[i]}${i < 3 ? '' : `<span class="sr-only">, ${n} go</span>`}</span></li>`).join('');
-  return `${stdHeader()}<main id="main" class="f-wrap home">
+  return `<main id="main" class="f-wrap home">
     <div class="f-pane f-pane--lead home-hero">
       <section class="f-hero">
         <div class="home-brand">${crest()}</div>
@@ -239,26 +233,19 @@ function home() {
       <section class="f-box f-card path"><h2 class="f-card__title path-title">Join</h2>
         <div class="f-field"><label class="f-label" for="join-code">Room code</label><input id="join-code" class="f-input code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></div>
         <button type="button" class="f-btn f-btn--secondary" data-a="goJoin">Join</button></section>
-      <section class="f-box f-card how-sec"><h2 class="f-card__title">How to play</h2>
-        <ol class="f-rules how">
-          <li><b>Join.</b> Everyone joins on their own phone with the 6-letter code. Each player gets a secret card: Loyal or Evil.</li>
-          <li><b>Pick.</b> The leader picks a party for the quest. Everyone votes, and the party goes if more than half approve.</li>
-          <li><b>Quest.</b> The party secretly plays Success or Sabotage. One Sabotage fails the quest (two on quest 4 with 7 or more players).</li>
-          <li><b>Win.</b> Three successful quests win for the Loyal side, unless the Assassin then names Merlin. Three failed quests, or five rejected parties in a row, win for Evil.</li>
-        </ol></section>
       <ul class="f-list home-links">
         <li><a class="f-row" href="#/rules"><span class="f-row__main">How to play</span><span class="f-row__meta">Steps, table sizes, roles</span></a></li>
         <li><a class="f-row" href="#/faq"><span class="f-row__main">Questions and answers</span><span class="f-row__meta">What each role does</span></a></li>
         <li><a class="f-row" href="/print.html" target="_blank" rel="noopener"><span class="f-row__main">Print the card guide</span><span class="f-row__meta">For a regular deck</span></a></li>
       </ul>
     </div>
-  </main>${siteFooter()}`;
+  </main>`;
 }
 
 function rulesPage() {
   const rows = Object.keys(QUEST_SIZES).map((n) => `<tr><td class="f-num">${n}</td><td class="f-num">${n - EVIL_COUNT[n]} / ${EVIL_COUNT[n]}</td><td>${QUEST_SIZES[n].map((s, i) => (n >= 7 && i === 3 ? `${s}*` : s)).join(', ')}</td></tr>`).join('');
   const role = (id, extra) => `<li class="f-row a-${ROLES[id].side}"><span class="role-ico">${glyph(ROLES[id].icon)}</span><span class="f-row__main"><b>${ROLES[id].name}</b><span class="f-row__meta">${esc(extra)}. Deck card: ${ROLE_CARD[id]}</span></span></li>`;
-  return `${stdHeader()}<main id="main" class="f-page f-page--narrow rules-page">
+  return `<main id="main" class="f-page f-page--narrow rules-page">
     <p class="crumbs"><a href="#/">Home</a> <a href="#/faq">Questions and answers</a></p>
     <h1 class="f-h1">How to play</h1>
     <p class="f-lede"><b>Win three quests if you are Loyal. Make three quests fail if you are Evil.</b></p>
@@ -293,7 +280,7 @@ function rulesPage() {
 }
 
 function joinForm() {
-  return `${stdHeader()}<main id="main" class="f-page f-page--narrow join"><h1 class="f-h1">Join table <span class="code">${esc(S.code)}</span></h1>
+  return `<main id="main" class="f-page f-page--narrow join"><h1 class="f-h1">Join table <span class="code">${esc(S.code)}</span></h1>
     <section class="f-box f-card"><div class="f-field"><label class="f-label" for="join-name">Your name</label><input id="join-name" class="f-input" data-i="joinName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.joinName || store.get(`${KEY}.name`) || '')}"></div>
     <button type="button" class="f-btn f-btn--primary" data-a="join">Join</button>
     <p class="f-muted">If the game has started, you’ll watch unless the Host opens a seat for you. <a href="#/">Back</a></p></section></main>`;
@@ -304,11 +291,12 @@ const PHASE = { lobby: ['Lobby', 'table'], reveal: ['Secret cards', 'good'], pro
   quest: ['On the quest', 'chalice'], lantern: ['The Lantern', 'lantern'], assassin: ['Last strike', 'broken'], over: ['Game over', 'chalice'] };
 // The roles chip in every header: "8 roles", the same for every viewer. It opens the same sheet as the panel before the reveal.
 const rolesChip = (v) => { const n = v.game?.n || v.players.filter((p) => !p.watch).length; return `<button type="button" class="roles-chip" data-a="roles" aria-label="Roles in this game${n >= MIN_PLAYERS ? `, ${n} roles` : ''}">${n >= MIN_PLAYERS ? `${n} roles` : 'Roles'}</button>`; };
-// The play screens use the standard top bar; the timer, roles and phase sit in its actions slot.
+// The play bar, the top row of the play content: the table code, then the timer, roles and phase.
+const playbar = (title, actions = '') => `<div class="f-playbar"><p class="f-playbar-title">${title}</p>${actions ? `<div class="f-playbar-actions">${actions}</div>` : ''}</div>`;
 function appbar(v) {
   const [label, icon] = PHASE[v.phase] || ['', 'crown'];
-  return stdHeader({ title: `<span class="appbar-word">Table</span> <span class="code">${esc(v.code)}</span>`,
-    actions: `${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(icon)}<span class="pb-t">${label}</span></span>` });
+  return playbar(`<span class="appbar-word">Table</span> <span class="code">${esc(v.code)}</span>`,
+    `${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(icon)}<span class="pb-t">${label}</span></span>`);
 }
 
 const nameOf = (v, id) => v.players.find((p) => p.id === id)?.name || '?';
@@ -859,7 +847,7 @@ function hostPane(v) {
 // ---------------------------------------------------------------- shared table screen (TV / laptop)
 function tableScreen(v) {
   const g = v.game;
-  const head = stdHeader({ title: `Quest Night <span class="code">${esc(v.code)}</span>`, actions: `${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(PHASE[v.phase]?.[1] || 'crown')}<span class="pb-t">${PHASE[v.phase]?.[0] || ''}</span></span>` });
+  const head = playbar(`<span class="appbar-word">Table</span> <span class="code">${esc(v.code)}</span>`, `${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(PHASE[v.phase]?.[1] || 'crown')}<span class="pb-t">${PHASE[v.phase]?.[0] || ''}</span></span>`);
   if (!g) return `${head}<main id="main" class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(', ') || 'Nobody yet.'}</p></main>`;
   const lines = phaseScript(v).slice(0, 2);
   return `${head}<div class="layout is-screen"><main id="main" class="col col-main wrap game">${track(v)}${roundTable({ ...v, me: null })}${v.phase === 'over' ? over(v) : `<section class="stage"><p class="say">${esc(lines.join(' '))}</p></section>`}${lastReveals(v)}</main>
