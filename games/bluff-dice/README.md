@@ -1,6 +1,6 @@
 # Bluff Dice
 
-Liar's dice for 2 to 4 players at one table. Pass one phone, let the current player scan a code that shows only their dice, or make a room so everyone plays on their own phone.
+Liar's dice for 2 to 6 players at one table. Pass one phone, let the current player scan a code that shows only their dice, or make a room so everyone plays on their own phone.
 
 Play at [bluffdice.hatethespurs.com](https://bluffdice.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
 

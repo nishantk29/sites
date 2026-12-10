@@ -111,7 +111,7 @@ A game opts in only to the items that make sense. `x` = in the menu; the game's 
 | Two Truths and a Lie | x | x | Play again | x | x | |
 | Imposter Night | x | x (target score) | Play again | x | x | |
 | Clue Board | x | x | New game | x | x | |
-| Bluff Dice | x | x | Play again | x | x | |
+| Bluff Dice | x | | Play again | x | x | (no game settings; online adds Room and players) |
 | Brass Wallet | x | x | | x | x | (no new round: one long game) |
 | Last Letter | x | x | Play again | x | x | |
 | Table Questions | x | x | New round | x | x | |
