@@ -4,7 +4,7 @@
 // The steps come from view.script, which is nightScript(room): the same list resolveNight walks (engine.resolveOrder).
 import { ROLE_BY_ID } from './roles.js';
 import { nightNav } from './night-nav.js';
-import { stepCues, START_CUE, END_CUE } from './engine.js';
+import { stepCues, START_CUE, END_CUE, lastProtectOf } from './engine.js';
 import { esc, initial } from './state.js';
 import { ui } from './ui_icons.js';
 import { NIGHT_PICK_COLLAPSE, DAY_SAYS, TALK_MINUTES, TALK_MIN, TALK_MAX } from './config-defaults.js';
@@ -146,5 +146,8 @@ export function stepBody(v, s, n, alive = v.players.filter((p) => p.alive)) {
   const list = s.dead ? v.players.filter((p) => !p.alive) : alive;
   const picks = set ? set.targets : n.picks?.[s.key] || [];
   const need = s.targets || 1;
-  return `${tokens(plain(list), { picked: picks, key: s.key, none: { on: !!set && !set.targets.length, attrs: `data-a="skip" data-key="${esc(s.key)}"` } })}${need > 1 ? `<p class="meta">Pick ${need} players${picks.length && !set ? ` (${picks.length} of ${need} picked)` : ''}</p>` : ''}`;
+  // No names here (the picker is table-safe): the private note says who it was.
+  const noRepeat = s.type === 'protect' && v.config?.rules?.doctorNoRepeat !== false && lastProtectOf(v, s)
+    ? '<p class="meta">Not the same player as last night. That pick saves nobody.</p>' : '';
+  return `${noRepeat}${tokens(plain(list), { picked: picks, key: s.key, none: { on: !!set && !set.targets.length, attrs: `data-a="skip" data-key="${esc(s.key)}"` } })}${need > 1 ? `<p class="meta">Pick ${need} players${picks.length && !set ? ` (${picks.length} of ${need} picked)` : ''}</p>` : ''}`;
 }
