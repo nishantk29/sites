@@ -1,0 +1,1010 @@
+[
+  {
+    "brand": "TP-Link Tapo",
+    "model": "C210",
+    "aliases": [
+      "Tapo C210"
+    ],
+    "category": "Security camera",
+    "support_url": "https://www.tp-link.com/us/support/download/tapo-c210/",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide (US, v2.20)",
+        "url": "https://static.tp-link.com/upload/manual/2023/202310/20231017/1910013542_Tapo%20C210(US)2.20_UG_V2.pdf",
+        "bytes": 10569646,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide (EU, v1.0)",
+        "url": "https://static.tp-link.com/upload/manual/2023/202302/20230202/1910013069_Tapo%20C210(EU)1.0_UG_V1.pdf",
+        "bytes": 2567179,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "fr",
+        "title": "Guide de l'utilisateur",
+        "url": "https://static.tp-link.com/upload/manual/2023/202312/20231206/Manuel-TapoC210_V1_FR.pdf",
+        "bytes": 1515681,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "TP-Link Tapo",
+    "model": "C200",
+    "aliases": [
+      "Tapo C200"
+    ],
+    "category": "Security camera",
+    "support_url": "https://www.tp-link.com/us/support/download/tapo-c200/",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide (v5.0)",
+        "url": "https://static.tp-link.com/upload/manual/2024/202406/20240625/1910013690_Tapo%20C200&TC70%205.0_UG_V1.pdf",
+        "bytes": 2474689,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide",
+        "url": "https://static.tp-link.com/upload/manual/2023/202312/20231222/1910013568_Tapo%20C200&TC70_UG_V1.pdf",
+        "bytes": 2405970,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "TP-Link Tapo",
+    "model": "P110",
+    "aliases": [
+      "Tapo P110"
+    ],
+    "category": "Smart plug",
+    "support_url": "https://www.tp-link.com/us/support/download/tapo-p110/",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide (US)",
+        "url": "https://static.tp-link.com/upload/manual/2024/202406/20240612/Tapo%20P110(US)1.0&1.6_UG_V1.pdf",
+        "bytes": 1780976,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide (EU)",
+        "url": "https://static.tp-link.com/upload/manual/2023/202311/20231130/1910013561_Tapo%20P110%28EU%29_UG_V1.pdf",
+        "bytes": 1431212,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "TP-Link Tapo",
+    "model": "L530E",
+    "aliases": [
+      "Tapo L530E",
+      "Tapo L530"
+    ],
+    "category": "Smart bulb",
+    "support_url": "https://www.tp-link.com/us/support/download/tapo-l530e/",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide",
+        "url": "https://static.tp-link.com/upload/manual/2025/202503/20250310/1910013728_Tapo%20L530E_UG_V1.pdf",
+        "bytes": 3113011,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide (L510/L520/L530 series)",
+        "url": "https://static.tp-link.com/upload/manual/2026/202607/20260731/1900004476_Tapo%20L510&L520&L530_UG_V1_0730.pdf",
+        "bytes": 3963989,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "TP-Link Tapo",
+    "model": "H100",
+    "aliases": [
+      "Tapo H100",
+      "Tapo Smart Hub"
+    ],
+    "category": "Smart hub",
+    "support_url": "https://www.tp-link.com/us/support/download/tapo-h100/",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide",
+        "url": "https://static.tp-link.com/upload/manual/2026/202608/20260803/1910013631_Tapo%20H100_UG.pdf",
+        "bytes": 2004845,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quick Start Guide",
+        "url": "https://static.tp-link.com/upload/manual/2022/202208/20220811/7106509744_Tapo%20H100(EU&US&UK&AU)1.0_QIG_V1.pdf",
+        "bytes": 538406,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "TP-Link",
+    "model": "Deco X55",
+    "aliases": [
+      "Deco X55 AX3000"
+    ],
+    "category": "Mesh Wi-Fi",
+    "support_url": "https://www.tp-link.com/us/support/download/deco-x55/",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide (EU v3.0)",
+        "url": "https://static.tp-link.com/upload/manual/2024/202404/20240409/1910013645_Deco%20X55(EU)%203.0_User%20Guide.pdf",
+        "bytes": 4126996,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide (v1.30)",
+        "url": "https://static.tp-link.com/upload/manual/2024/202402/20240227/1910013601_Deco%20X55%201.30&1.32_User%20Guide_REV1.30.0.pdf",
+        "bytes": 4151974,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "TP-Link",
+    "model": "Archer AX55",
+    "aliases": [
+      "Archer AX3000",
+      "AX55"
+    ],
+    "category": "Wi-Fi router",
+    "support_url": "https://www.tp-link.com/us/support/download/archer-ax55/",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Guide AX3000 Gigabit Wi-Fi 6 Router Archer AX55",
+        "url": "https://static.tp-link.com/upload/manual/2023/202312/20231201/1910013469_Archer%20AX55_UG_REV4.0.0.pdf",
+        "bytes": 13379793,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quick Installation Guide (Archer AX55 Pro)",
+        "url": "https://static.tp-link.com/upload/manual/2022/202211/20221130/7106509707_Archer%20AX55%20Pro%28US%29_QIG_V1.pdf",
+        "bytes": 584755,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Govee",
+    "model": "H6008",
+    "aliases": [
+      "Govee WiFi+Bluetooth RGBWW LED Bulb"
+    ],
+    "category": "Smart bulb",
+    "support_url": "https://us.govee.com/pages/support",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Manual",
+        "url": "https://govee-oss-public.lanjingerp.com/prod/permanent-directory/skuDescriptionFile/B6008.pdf",
+        "bytes": 3280663,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Govee",
+    "model": "H6199",
+    "aliases": [
+      "Govee RGBIC TV Backlight"
+    ],
+    "category": "Light strip",
+    "support_url": "https://us.govee.com/pages/support",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Manual (55-65 inch TVs)",
+        "url": "https://govee-oss-public.lanjingerp.com/prod/permanent-directory/skuDescriptionFile/H6199.pdf",
+        "bytes": 8159650,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Govee",
+    "model": "H5075",
+    "aliases": [
+      "Govee Bluetooth Hygrometer Thermometer"
+    ],
+    "category": "Thermometer / hygrometer",
+    "support_url": "https://us.govee.com/pages/support",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Manual",
+        "url": "https://govee-oss-public.lanjingerp.com/prod/permanent-directory/skuDescriptionFile/H5075.pdf",
+        "bytes": 16970641,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Ecobee",
+    "model": "Smart Thermostat Premium",
+    "aliases": [
+      "ecobee Premium",
+      "SmartThermostat Premium"
+    ],
+    "category": "Thermostat",
+    "support_url": "https://www.ecobee.com/en-us/installing-your-smart-thermostat-premium/",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Installation, Setup and User Guide",
+        "url": "https://downloads.ctfassets.net/a3qyhfznts9y/55gpc6jhRTJ7KjXDjxDRzu/ad17b04461596be3b00b9c65d6e3a895/ecobee_Premium_install-setup-user_manual_v1.pdf",
+        "bytes": 10726494,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "setup-guide",
+        "lang": "en",
+        "title": "Installation: Conventional System",
+        "url": "https://assets.ctfassets.net/a3qyhfznts9y/pBVuh1H8OohNkCg2Qh7lY/da46338c7e8a1c9f08aa08398fdc9877/Smart_Thermostat_Premium_Conventional.pdf",
+        "bytes": 547025,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "setup-guide",
+        "lang": "en",
+        "title": "Installation: Heat Pump",
+        "url": "https://assets.ctfassets.net/a3qyhfznts9y/7eJcVB0DWdLabgZ8ht0MOJ/b7ab5cc08f95a104271fba8cee7abe3d/Smart_Thermostat_Premium_Heatpump.pdf",
+        "bytes": 549347,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "setup-guide",
+        "lang": "en",
+        "title": "Installation: Boiler or Radiant System",
+        "url": "https://assets.ctfassets.net/a3qyhfznts9y/5fw5h7DNZ256cJIkipY9AF/d15923c8cbd6eb745da826ebcd0dad2d/Smart_Thermostat_Premium_Boiler_or_Radiant_System.pdf",
+        "bytes": 544122,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "setup-guide",
+        "lang": "en",
+        "title": "Installation: Conventional System with Power Extender Kit",
+        "url": "https://assets.ctfassets.net/a3qyhfznts9y/33MrrUNO0dNIGLnne5zfgb/cf6686bf9a51ed3405fed872ef95b656/Smart_Thermostat_Premium_PEK_Conventional.pdf",
+        "bytes": 549381,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Google Nest",
+    "model": "Learning Thermostat",
+    "aliases": [
+      "Nest Learning Thermostat",
+      "Nest Thermostat (3rd gen)"
+    ],
+    "category": "Thermostat",
+    "support_url": "https://support.google.com/googlehome/answer/9373007",
+    "docs": [
+      {
+        "type": "setup-guide",
+        "lang": "en",
+        "title": "Learning Thermostat Installation Guide (3rd gen)",
+        "url": "https://nest.com/support/images/misc-nest-thermostat/nest-thermostat-gen3-install-guide-US.pdf",
+        "bytes": 321678,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "setup-guide",
+        "lang": "en",
+        "title": "Learning Thermostat Installation Guide",
+        "url": "https://nest.com/support/images/000001204/Nest_Learning_Thermostat_Installation_Guide.pdf",
+        "bytes": 324635,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Google Nest",
+    "model": "Thermostat (2nd gen)",
+    "aliases": [
+      "Nest Thermostat"
+    ],
+    "category": "Thermostat",
+    "support_url": "https://support.google.com/googlehome/answer/9373007",
+    "docs": [
+      {
+        "type": "setup-guide",
+        "lang": "en",
+        "title": "Installation Guide",
+        "url": "https://storage.googleapis.com/support-kms-prod/qxHHryOhzlk846sHmJvUUs5LAJYVMspFlKFz",
+        "bytes": 642115,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Ring",
+    "model": "Video Doorbell 3 Plus",
+    "aliases": [
+      "Ring Doorbell 3 Plus"
+    ],
+    "category": "Video doorbell",
+    "support_url": "https://ring.com/support/articles/q39h4/Ring-Device-Manuals",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Manual",
+        "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/7hKQtlxEoc4JzAGplHlfwJ/2e3118c9fd439a8c09848de1777e2123/360074442231_RVD3_Plus_manual_US-ANZ_English_v2-1_web.pdf",
+        "bytes": 15426628,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Ring",
+    "model": "Video Doorbell 3",
+    "aliases": [
+      "Ring Doorbell 3"
+    ],
+    "category": "Video doorbell",
+    "support_url": "https://ring.com/support/articles/q39h4/Ring-Device-Manuals",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Manual",
+        "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/2WFvrqkidtpWxEDA7M4eer/1afd6741bf4a52ea444867c4b039f8ae/RVD3_UserManual_US_CAN.pdf",
+        "bytes": 1094747,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Ring",
+    "model": "Video Doorbell 4",
+    "aliases": [
+      "Ring Doorbell 4"
+    ],
+    "category": "Video doorbell",
+    "support_url": "https://ring.com/support/articles/q39h4/Ring-Device-Manuals",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quick Start / Hardware Setup Guide",
+        "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/4nJaQQcwdFh542ipWOZg3x/6355f27a5d714ede1bffd0fc4aace12b/VideoDoorbell-4_Gen1_HSG_NALA.pdf",
+        "bytes": 2963696,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Ring",
+    "model": "Battery Video Doorbell Plus",
+    "aliases": [
+      "Ring Battery Doorbell Plus"
+    ],
+    "category": "Video doorbell",
+    "support_url": "https://ring.com/support/articles/q39h4/Ring-Device-Manuals",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "User Manual",
+        "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/5eTeUg5BVvXxq1w45pUTB/93feda8327eb321acc24530d527d6fa9/NALA_Battery_Doorbell_Plus_Manual.pdf",
+        "bytes": 3545742,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Ring",
+    "model": "Alarm Base Station (2nd Gen)",
+    "aliases": [
+      "Ring Alarm",
+      "Ring Alarm Kit"
+    ],
+    "category": "Home security",
+    "support_url": "https://ring.com/support/articles/q39h4/Ring-Device-Manuals",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Ring Alarm Manual (2nd Generation)",
+        "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/7mUPoizHcwEmBa09UAqhgw/49fb86e6b34ea01b96469ec63a654647/360055831491_Ring_Alarm_manual_2nd_generation_web.pdf",
+        "bytes": 803047,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Ring",
+    "model": "Alarm Kit (1st Gen)",
+    "aliases": [
+      "Ring Alarm 1st Gen"
+    ],
+    "category": "Home security",
+    "support_url": "https://ring.com/support/articles/q39h4/Ring-Device-Manuals",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Ring Alarm Kit User Manual",
+        "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/2JRkD7agFK8mJgU30Bl8Ii/ae5fdedf32a7eacaf54bc97f2d935ed4/Ring_Alarm_Kit_1st_Gen_User_Manual_US.pdf",
+        "bytes": 1048614,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Amazon",
+    "model": "Echo Dot (5th Gen)",
+    "aliases": [
+      "Echo Dot 5",
+      "Echo Dot"
+    ],
+    "category": "Smart speaker",
+    "support_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=202016340",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quick Start Guide",
+        "url": "https://d1ergij2b6wmg5.cloudfront.net/Alexa+Devices/Echo_Dot_5th_Gen/22-004123-01_EchoDot_Gen5_Online_QSG_NA_English.pdf",
+        "bytes": 515707,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Amazon",
+    "model": "Echo Dot (3rd Gen)",
+    "aliases": [
+      "Echo Dot 3"
+    ],
+    "category": "Smart speaker",
+    "support_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=202016340",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quick Start Guide",
+        "url": "https://d1ergij2b6wmg5.cloudfront.net/Alexa+Devices/22-001804-01_EchoDot_Gen3_Online_QSG_US.pdf",
+        "bytes": 424756,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Amazon",
+    "model": "Fire TV Stick 4K",
+    "aliases": [
+      "Fire TV Stick 4K (2nd Gen)"
+    ],
+    "category": "Streaming device",
+    "support_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201348270",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quick Start Guide (2nd Gen)",
+        "url": "https://d1o9vk2qokce73.cloudfront.net/S3+Cloudfront/FireTV/Fire+TV+Stick/FireTVStick4K_Gen2_Online_QSG_enUS.pdf",
+        "bytes": 835783,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "quick-start",
+        "lang": "es",
+        "title": "Guia de inicio rapido (2nd Gen)",
+        "url": "https://d1o9vk2qokce73.cloudfront.net/S3+Cloudfront/FireTV/Fire+TV+Stick/FireTVStick4K_Gen2_Online_QSG_esUS.pdf",
+        "bytes": 879114,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quick Start Guide (1st Gen)",
+        "url": "https://d1o9vk2qokce73.cloudfront.net/Amazon+Fire+TV+User+Guides/Fire+TV+Stick+Device+Documentation/Fire+TV+Stick+4K_Quick+Start+Guide_US.pdf",
+        "bytes": 539494,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Amazon",
+    "model": "Fire TV Stick 4K Max",
+    "aliases": [
+      "Fire TV Stick 4K Max (1st Gen)"
+    ],
+    "category": "Streaming device",
+    "support_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201348270",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quick Start Guide",
+        "url": "https://d1o9vk2qokce73.cloudfront.net/Amazon+Fire+TV+User+Guides/Fire+TV+Stick+Device+Documentation/FireTVStick4KMax_Online_QSG_US.pdf",
+        "bytes": 552601,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Sonos",
+    "model": "Era 100",
+    "aliases": [
+      "Sonos Era 100"
+    ],
+    "category": "Smart speaker",
+    "support_url": "https://support.sonos.com/en/products/era-100",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quickstart",
+        "url": "https://www.sonos.com/pdfs/quickstart/sonosera-100.pdf",
+        "bytes": 2430471,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "safety",
+        "lang": "en",
+        "title": "Legal Booklet",
+        "url": "https://www.sonos.com/pdfs/legal-warranty/era100-legal-warranty-information.pdf",
+        "bytes": 2695742,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Sonos",
+    "model": "Beam",
+    "aliases": [
+      "Sonos Beam (Gen 2)",
+      "Beam Gen 2"
+    ],
+    "category": "Soundbar",
+    "support_url": "https://support.sonos.com/en/products/beam",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quickstart",
+        "url": "https://www.sonos.com/pdfs/quickstart/beam.pdf",
+        "bytes": 2071331,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "safety",
+        "lang": "en",
+        "title": "Legal Booklet",
+        "url": "https://www.sonos.com/pdfs/legal-warranty/legal-warranty-information.pdf",
+        "bytes": 739264,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Sonos",
+    "model": "Beam Ultra",
+    "aliases": [
+      "Sonos Beam Ultra"
+    ],
+    "category": "Soundbar",
+    "support_url": "https://support.sonos.com/en/products/beam-ultra",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quickstart",
+        "url": "https://www.sonos.com/pdfs/quickstart/beam-ultra.pdf",
+        "bytes": 4518578,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Sonos",
+    "model": "Roam",
+    "aliases": [
+      "Sonos Roam"
+    ],
+    "category": "Portable speaker",
+    "support_url": "https://support.sonos.com/en/products/roam",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quickstart",
+        "url": "https://www.sonos.com/pdfs/quickstart/roam.pdf",
+        "bytes": 2457512,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "safety",
+        "lang": "en",
+        "title": "Legal Booklet",
+        "url": "https://www.sonos.com/pdfs/legal-warranty/roam_legalbooklet.pdf",
+        "bytes": 1624307,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Sonos",
+    "model": "Roam 2",
+    "aliases": [
+      "Sonos Roam 2"
+    ],
+    "category": "Portable speaker",
+    "support_url": "https://support.sonos.com/en/products/roam-2",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Quickstart",
+        "url": "https://www.sonos.com/pdfs/quickstart/roam2-na.pdf",
+        "bytes": 925640,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Ubiquiti",
+    "model": "UniFi Dream Router",
+    "aliases": [
+      "UDR",
+      "Dream Router"
+    ],
+    "category": "Router",
+    "support_url": "https://www.ui.com/download/software/udr",
+    "docs": [
+      {
+        "type": "spec-sheet",
+        "lang": "en",
+        "title": "Datasheet",
+        "url": "https://dl.ui.com/ds/udr_ds.pdf",
+        "bytes": 771202,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Ubiquiti",
+    "model": "UniFi U6 Pro",
+    "aliases": [
+      "U6-Pro",
+      "Access Point U6 Pro"
+    ],
+    "category": "Access point",
+    "support_url": "https://www.ui.com/download/unifi",
+    "docs": [
+      {
+        "type": "spec-sheet",
+        "lang": "en",
+        "title": "Datasheet",
+        "url": "https://dl.ui.com/ds/u6-pro_ds.pdf",
+        "bytes": 1010276,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Raspberry Pi",
+    "model": "Raspberry Pi 5",
+    "aliases": [
+      "RPi 5",
+      "Pi 5"
+    ],
+    "category": "Single-board computer",
+    "support_url": "https://www.raspberrypi.com/products/raspberry-pi-5",
+    "docs": [
+      {
+        "type": "spec-sheet",
+        "lang": "en",
+        "title": "Product Brief",
+        "url": "https://pip.raspberrypi.com/documents/RP-008348-DS-raspberry-pi-5-product-brief.pdf",
+        "bytes": 849609,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "spec-sheet",
+        "lang": "en",
+        "title": "Mechanical Drawing",
+        "url": "https://pip.raspberrypi.com/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf",
+        "bytes": 174949,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Raspberry Pi",
+    "model": "Raspberry Pi 4 Model B",
+    "aliases": [
+      "RPi 4",
+      "Pi 4"
+    ],
+    "category": "Single-board computer",
+    "support_url": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b",
+    "docs": [
+      {
+        "type": "spec-sheet",
+        "lang": "en",
+        "title": "Datasheet",
+        "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+        "bytes": 413147,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "spec-sheet",
+        "lang": "en",
+        "title": "Product Brief",
+        "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf",
+        "bytes": 21375446,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Aqara",
+    "model": "Hub M2",
+    "aliases": [
+      "Aqara Smart Hub M2"
+    ],
+    "category": "Smart hub",
+    "support_url": "https://www.aqara.com/en/product/hub-m2/user-manual",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Hub M2 Quick Start Guide (multilingual)",
+        "url": "https://cdn.aqara.com/cdn/website/mainland/static/docs/smart_hub_m2_manual.pdf",
+        "bytes": 8664270,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Aqara",
+    "model": "Door and Window Sensor",
+    "aliases": [
+      "Aqara Door & Window Sensor",
+      "MCCGQ11LM"
+    ],
+    "category": "Contact sensor",
+    "support_url": "https://www.aqara.com/en/support/user-manual",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Door and Window Sensor Manual",
+        "url": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Door-and-Window-Sensor_Manuals_EU.pdf",
+        "bytes": 553934,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Aqara",
+    "model": "Door and Window Sensor P2",
+    "aliases": [
+      "Aqara Door and Window Sensor P2"
+    ],
+    "category": "Contact sensor",
+    "support_url": "https://www.aqara.com/en/product/door-and-window-sensor-p2/user-manual",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Door and Window Sensor P2 User Guide",
+        "url": "https://cdn.aqara.com/cdn/opencloud-product/mainland/product-manual/material/prd/1055148099551940608/en-user-manual-20230705103613.pdf",
+        "bytes": 128476,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Door and Window Sensor P2 User Manual (multilingual)",
+        "url": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Door-and-Window-Sensor-P2_user-manual.pdf",
+        "bytes": 644057,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "IKEA",
+    "model": "DIRIGERA",
+    "aliases": [
+      "Dirigera hub",
+      "IKEA Dirigera Hub for smart products"
+    ],
+    "category": "Smart hub",
+    "support_url": "https://www.ikea.com/gb/en/customer-service/product-support/smart-home-dirigera-hub",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Advice and Instructions (US, 2025)",
+        "url": "https://www.ikea.com/us/en/manuals/dirigera-hub-for-smart-products-white-smart__AA-2641279-1-100.pdf",
+        "bytes": 5972106,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Advice and Instructions (US, EN/FR/ES)",
+        "url": "https://www.ikea.com/us/en/manuals/dirigera-hub-for-smart-products-white-smart__AA-2319520-2-100.pdf",
+        "bytes": 372382,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Advice and Instructions (UK)",
+        "url": "https://ikea.com/gb/en/manuals/dirigera-hub-for-smart-products-white-smart__AA-2528538-2-100.pdf",
+        "bytes": 2251660,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Wyze",
+    "model": "Cam v3",
+    "aliases": [
+      "Wyze Cam v3",
+      "WYZE Cam v3"
+    ],
+    "category": "Security camera",
+    "support_url": "https://support.wyze.com/hc/en-us/sections/360010760792-Wyze-Cam-v3-Getting-Started",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Wyze Cam v3 Quick Start Guide (multilingual)",
+        "url": "https://support.wyze.com/hc/en-us/article_attachments/21798523469211",
+        "bytes": 1560747,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Eufy",
+    "model": "Video Doorbell E340",
+    "aliases": [
+      "eufy Security Video Doorbell E340",
+      "T8214"
+    ],
+    "category": "Video doorbell",
+    "support_url": "https://service.eufy.com/product-description/a085g00000EHUIVAA5/video-doorbell-e340",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Video Doorbell E340 User Guide",
+        "url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000014554/en_US/000014554.pdf",
+        "bytes": 585891,
+        "checked": "2026-12-10"
+      },
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "title": "Video Doorbell E340 Quick Start Guide",
+        "url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000013769/en_US/000013769.pdf",
+        "bytes": 1614607,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Shelly",
+    "model": "Plus 1",
+    "aliases": [
+      "Shelly Plus 1"
+    ],
+    "category": "Smart relay",
+    "support_url": "https://kb.shelly.cloud/knowledge-base/shelly-plus-1",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Shelly Plus 1 multilingual printed user and safety guide",
+        "url": "https://kb.shelly.cloud/__attachments/a_a51d0b570e1403513bc399d8027d3768cfda9d1ebdc52ce5f84bdd5ba173b0eb/Shelly%20Plus%201%20multilingual%20printed%20user%20and%20safety%20guide.pdf",
+        "bytes": 9094096,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Shelly",
+    "model": "Plus Plug S",
+    "aliases": [
+      "Shelly Plus Plug S"
+    ],
+    "category": "Smart plug",
+    "support_url": "https://kb.shelly.cloud/knowledge-base/shelly-plus-plug-s",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Shelly Plus Plug S multilingual printed user and safety guide",
+        "url": "https://kb.shelly.cloud/__attachments/a_ddb169f231093efe7e92a20f5184683f02f5cb933d2982b90eac127d532ad958/Shelly%20Plus%20Plug%20S%20multilingual%20printed%20user%20and%20safety%20guide.pdf",
+        "bytes": 506724,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Zooz",
+    "model": "ZSE40",
+    "aliases": [
+      "Zooz 4-in-1 Sensor",
+      "ZSE40 700 Series"
+    ],
+    "category": "Z-Wave sensor",
+    "support_url": "https://www.support.getzooz.com/kb/article/1411-zse40-4-in1-sensor-faqs",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "title": "Zooz ZSE40 700 Series Z-Wave 4-in-1 Sensor Manual",
+        "url": "https://cdn.shopify.com/s/files/1/0218/7704/files/zooz-zse40-700-manual-online.pdf?v=1633541564",
+        "bytes": 1589969,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Aeotec",
+    "model": "MultiSensor 7",
+    "aliases": [
+      "ZWA024",
+      "Aeotec MultiSensor 7"
+    ],
+    "category": "Z-Wave sensor",
+    "support_url": "https://aeotec.freshdesk.com/support/solutions/articles/6000232605-multisensor-7-user-guide",
+    "docs": [
+      {
+        "type": "other",
+        "lang": "en",
+        "title": "MultiSensor 7 Engineering Sheet (advanced parameters)",
+        "url": "https://aeotec.freshdesk.com/helpdesk/attachments/6124934520",
+        "bytes": 366056,
+        "checked": "2026-12-10"
+      }
+    ]
+  }
+]
