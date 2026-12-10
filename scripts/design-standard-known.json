@@ -514,5 +514,17 @@
     "rule": "own-header",
     "note": "index.html",
     "count": 1
+  },
+  {
+    "app": "sites/manuals",
+    "rule": "forbidden-root-var",
+    "note": "ds/css/tokens.css",
+    "count": 26
+  },
+  {
+    "app": "sites/manuals",
+    "rule": "own-font",
+    "note": "ds/css/tokens.css",
+    "count": 1
   }
 ]

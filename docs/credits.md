@@ -282,6 +282,20 @@ Reused code, fonts and data:
 
 Preview page; the design-system copy in public/ds is first-party, from packages/nk-design-system.
 
+## Manuals
+
+`sites/manuals`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+
+Manuals are the makers' own PDFs, linked or fetched from the makers' sites and not redistributed. The design-system copy in public/ds is first-party.
+
 ## nyc-trains
 
 `sites/nyc-trains`
