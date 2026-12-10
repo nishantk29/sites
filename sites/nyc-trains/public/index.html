@@ -54,6 +54,19 @@
       <input class="nk-search__input" id="search" type="search" aria-label="Search stations" placeholder="Station name" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
     </div>
   </div>
+  <div class="nearby">
+    <button type="button" class="nk-btn nk-btn--secondary" id="locate" data-testid="locate">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
+      <span>Use my location</span>
+    </button>
+    <p class="note nearby-note">Only used on this phone to find stations near you. Your location is never sent or saved.</p>
+    <p id="nearby-status" class="note" role="status" hidden></p>
+    <div id="nearby-out" hidden>
+      <svg id="map" class="map" viewBox="0 0 320 280" role="img" aria-label="Map of nearby stations"></svg>
+      <ol id="nearby-list" class="nearby-list"></ol>
+    </div>
+    <button type="button" class="nk-btn nk-btn--secondary" id="show-map" hidden>Show these on a map</button>
+  </div>
   <p id="picker-note" class="note" hidden></p>
   <ul id="results" class="results"></ul>
 </dialog>
