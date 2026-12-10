@@ -8,9 +8,5 @@
     "sites/reelmap",
     "sites/sites-hub"
   ],
-  "pending": {
-    "sites/manuals": [
-      "public/site.css: control-height"
-    ]
-  }
+  "pending": {}
 }

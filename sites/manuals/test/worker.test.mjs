@@ -200,5 +200,5 @@ test('pages have no em dash, no NaN and no all-caps styling; every page has a se
   }
   const missing = await get('/missing');
   assert.equal(missing.status, 404);
-  assert.match(await missing.text(), /That page isn't here/);
+  assert.match(await missing.text(), /Page not found/);
 });

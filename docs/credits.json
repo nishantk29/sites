@@ -207,6 +207,7 @@
     {
       "app": "sites/manuals",
       "title": "Manuals",
+      "attribution": "Every file comes straight from the maker's own site. We keep no copies.",
       "inspiredBy": [],
       "reusedCode": [
         { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] },
