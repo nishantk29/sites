@@ -20,12 +20,6 @@
     ],
     "sites/promise-tracker": [
       "public/styles.css: control-height"
-    ],
-    "sites/reelmap": [
-      "src/client/styles.css: control-height",
-      "src/client/styles.css: control-shadow",
-      "src/client/styles.css: small-text",
-      "src/client/styles.css: type-scale"
     ]
   }
 }

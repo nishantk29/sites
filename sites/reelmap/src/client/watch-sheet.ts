@@ -153,7 +153,7 @@ export function openWatchSheet(t: WatchTarget): void {
                   h(
                     'button',
                     {
-                      class: 'nk-btn nk-btn--secondary btn-sm',
+                      class: 'nk-btn nk-btn--secondary',
                       type: 'button',
                       'data-testid': 'copy-cli',
                       onclick: async () => {

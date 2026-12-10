@@ -83,6 +83,7 @@ function render(): void {
   document.title = TITLES[route.name];
   document.body.dataset.route = route.name;
   main.replaceChildren();
+  main.className = '';
   if (route.name === 'title') cleanup = renderTitle(main, route.type, route.id);
   else if (route.name === 'notfound') cleanup = renderNotFound(main);
   else if (route.name === 'about') cleanup = renderAbout(main);

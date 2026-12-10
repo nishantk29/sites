@@ -10,12 +10,12 @@ export function openServicesSheet(extra: Provider[] = []): Sheet {
   return openSheet(
     'My services',
     (body, sheet) => {
-      const input = h('input', { class: 'input', type: 'search', placeholder: 'Find a service', 'aria-label': 'Find a service', autocomplete: 'off', 'data-testid': 'services-search' });
+      const input = h('input', { class: 'nk-search__input', type: 'search', placeholder: 'Find a service', 'aria-label': 'Find a service', autocomplete: 'off', 'data-testid': 'services-search' });
       const count = h('p', { class: 'small tnum', role: 'status' });
       const list = h('ul', { class: 'pick-list', 'aria-label': 'Services' }, h('li', { class: 'empty' }, 'Loading services…'));
       body.append(
         h('p', { class: 'small' }, 'Pick the services you pay for. They show first, marked Yours. Saved in this browser only.'),
-        h('label', { class: 'search-field search-small' }, icon('search', 'icon search-icon'), input),
+        h('label', { class: 'nk-search__field' }, icon('search', 'icon nk-search__icon'), input),
         count,
         list,
         h('div', { class: 'sheet-actions' }, h('button', { class: 'nk-btn nk-btn--primary', type: 'button', onclick: () => sheet.close() }, 'Done')),

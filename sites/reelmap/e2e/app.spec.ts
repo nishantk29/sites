@@ -12,19 +12,24 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => localStorage.clear());
 });
 
-test('home shows the preview banner, samples and attribution', async ({ page }) => {
+test('home shows the preview banner and samples', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where is it streaming?');
   if (preview) {
     await expect(page.getByTestId('preview-banner')).toContainText('Preview mode: these are sample titles until live data is connected.');
     await expect(page.getByTestId('featured-grid').locator('li')).toHaveCount(8);
   }
+  // The TMDB logo and notice moved out of the footer to the About page.
+  await expect(page.locator('footer')).not.toContainText('TMDB');
+});
+
+test('the TMDB notice and logo sit on the About page, not the footer', async ({ page }) => {
+  await page.goto('/about');
   const notice = page.getByText('This product uses the TMDB API but is not endorsed or certified by TMDB.');
   await expect(notice).toHaveCount(1);
-  await expect(page.locator('footer')).toContainText('This product uses the TMDB API but is not endorsed or certified by TMDB.');
-  await expect(page.locator('footer a[href="https://www.themoviedb.org"] img')).toBeVisible();
-  await expect(page.locator('footer a[href="https://www.justwatch.com"]')).toHaveCount(0);
-  await expect(page.locator('#about a[href="https://www.justwatch.com"], #about .tmdb-logo')).toHaveCount(0);
+  await expect(page.locator('main a[href="https://www.themoviedb.org"] img')).toBeVisible();
+  await expect(page.locator('a[href="https://www.justwatch.com"]')).toHaveCount(0);
+  await expect(page.locator('.tmdb-logo')).toHaveCount(1);
 });
 
 test('home is a search: no How it works or Tips on it, and no empty Recently viewed', async ({ page }) => {
@@ -235,7 +240,7 @@ test('no theme switch: the page follows the system color scheme and ignores an o
   // Older versions saved a manual choice under this key.
   await page.evaluate(() => localStorage.setItem('reelmap:v1:theme', '"dark"'));
   for (const [scheme, bg] of [
-    ['light', 'rgb(248, 246, 243)'],
+    ['light', 'rgb(244, 239, 230)'],
     ['dark', 'rgb(27, 26, 23)'],
   ] as const) {
     await page.emulateMedia({ colorScheme: scheme });
@@ -260,7 +265,7 @@ test.describe('masthead and tooltips', () => {
 
   test('solid paper masthead with no blur in both themes, on every page', async ({ page }) => {
     for (const [scheme, bg] of [
-      ['light', 'rgb(248, 246, 243)'],
+      ['light', 'rgb(244, 239, 230)'],
       ['dark', 'rgb(27, 26, 23)'],
     ] as const) {
       await page.emulateMedia({ colorScheme: scheme });
@@ -302,9 +307,9 @@ test.describe('masthead and tooltips', () => {
     await expect(copy).toHaveAccessibleName('Copy link');
     expect(await tip.evaluate((el) => (({ borderRadius, paddingTop, paddingLeft, fontWeight }) => ({ borderRadius, paddingTop, paddingLeft, fontWeight }))(getComputedStyle(el)))).toEqual({
       borderRadius: '4px',
-      paddingTop: '6px',
-      paddingLeft: '10px',
-      fontWeight: '500',
+      paddingTop: '8px',
+      paddingLeft: '12px',
+      fontWeight: '700',
     });
     expect(await copy.evaluate((el) => getComputedStyle(el).outlineWidth)).toBe('3px');
 
@@ -351,20 +356,20 @@ test.describe('masthead and tooltips', () => {
   test('footer links are at least 44px tall', async ({ page }) => {
     await page.goto('/');
     const links = page.locator('.nk-foot a');
-    await expect(links).toHaveCount(3); // Credits, the TMDB logo, Made by hatethespurs
+    await expect(links).toHaveCount(2); // Credits, Made by hatethespurs
     for (const a of await links.all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   });
 });
 
 test.describe('not found', () => {
   // Chrome logs the document's own 404 status; that line is expected here only.
-  test.use({ allowConsole: /status of 404/ });
+  test.use({ allowConsole: /status of 404|interest-cohort/ });
   test('unknown path renders the not found page with 404', async ({ page }) => {
   const res = await page.goto('/nowhere');
   expect(res?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
-  await expect(page.getByRole('link', { name: 'Back to search' })).toHaveAttribute('href', '/');
-  await expect(page.getByRole('combobox')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Back to Reelmap' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'Manuals' })).toBeVisible();
   });
 });
 

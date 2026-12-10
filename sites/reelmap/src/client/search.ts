@@ -22,7 +22,7 @@ export function searchBox(opts: SearchOpts): HTMLElement {
   const hintId = nextId('hint');
   const input = h('input', {
     id: 'search',
-    class: 'search-input',
+    class: 'nk-search__input',
     type: 'search',
     role: 'combobox',
     'aria-expanded': 'false',
@@ -202,7 +202,7 @@ export function searchBox(opts: SearchOpts): HTMLElement {
   return h(
     'div',
     { class: ['search', opts.compact && 'search-compact'] },
-    h('div', { class: 'search-anchor' }, h('label', { class: 'search-field' }, icon('search', 'icon search-icon'), input), panel),
+    h('div', { class: 'search-anchor' }, h('label', { class: 'nk-search__field' }, icon('search', 'icon nk-search__icon'), input), panel),
     opts.compact ? null : hint,
   );
 }
