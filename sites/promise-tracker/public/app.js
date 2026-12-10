@@ -11,7 +11,7 @@
     if (auto) auto.addEventListener('change', function () { peopleForm.submit(); });
   }
 
-  // ---- photos: a portrait that fails to load becomes initials (cards) or is hidden (page hero) ----
+  // ---- photos: a portrait that fails to load becomes initials (cards) or is hidden (page header) ----
   function photoFailed(img) {
     var initials = img.getAttribute('data-initials');
     var box = img.parentNode;
@@ -22,11 +22,11 @@
       span.textContent = initials;
       box.parentNode.replaceChild(span, box);
     } else {
-      var fig = img.closest('figure');
-      if (fig) fig.hidden = true;
+      var frame = img.closest('.hero__portrait');
+      if (frame) frame.hidden = true;
     }
   }
-  Array.prototype.forEach.call(document.querySelectorAll('img[data-initials], .hero__photo img'), function (img) {
+  Array.prototype.forEach.call(document.querySelectorAll('img[data-initials], .hero__portrait img'), function (img) {
     if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) photoFailed(img);
     else img.addEventListener('error', function () { photoFailed(img); });
   });
@@ -66,21 +66,34 @@
   // Filters apply as you type, so the Apply button is only needed without this script.
   if (apply_btn) apply_btn.hidden = true;
   var lastText = counter ? counter.textContent : '';
-  function apply() {
+  // Each section shows its first STEP matching rows; Show more adds STEP at a time. 0 means show everything.
+  var STEP = Number(counter && counter.getAttribute('data-step')) || 0;
+  var limits = {};
+  function limitOf(id) { return STEP ? (limits[id] || STEP) : Infinity; }
+  function apply(keepLimits) {
+    if (keepLimits !== true) limits = {};
     var f = values();
     var shown = 0;
-    rows.forEach(function (row) {
-      var ok = matches(row, f);
-      row.hidden = !ok;
-      if (ok) shown++;
-    });
     blocks.forEach(function (block) {
       var id = block.getAttribute('data-section-block');
       var items = block.querySelectorAll('[data-item]');
-      var visible = block.querySelectorAll('[data-item]:not([hidden])').length;
+      var limit = limitOf(id);
+      var visible = 0;
+      Array.prototype.forEach.call(items, function (row) {
+        var ok = matches(row, f);
+        row.hidden = !ok || visible >= limit;
+        if (ok) visible++;
+      });
+      shown += visible;
       block.hidden = Boolean(f.section && f.section !== id) || visible === 0;
       var sc = block.querySelector('[data-section-count]');
       if (sc) sc.textContent = visible === items.length ? String(items.length) : visible + ' of ' + items.length;
+      var more = block.querySelector('[data-more]');
+      if (more) {
+        var left = visible - Math.min(visible, limit);
+        more.parentNode.hidden = left <= 0;
+        more.textContent = 'Show ' + Math.min(STEP, left) + ' more';
+      }
     });
     if (empty) empty.hidden = shown > 0;
     if (clear) clear.hidden = !(f.q || f.topic || f.status || f.section);
@@ -92,10 +105,42 @@
 
     var params = new URLSearchParams();
     ['q', 'topic', 'status', 'section'].forEach(function (k) { if (f[k]) params.set(k, f[k]); });
+    if (!STEP) params.set('show', 'all');
     var qs = params.toString();
     var url = location.pathname + (qs ? '?' + qs : '') + location.hash;
     if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
   }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-more]'), function (more) {
+    more.addEventListener('click', function (e) {
+      e.preventDefault();
+      var block = more.closest('[data-section-block]');
+      var id = block.getAttribute('data-section-block');
+      var first = block.querySelectorAll('[data-item]:not([hidden])').length;
+      limits[id] = limitOf(id) + STEP;
+      apply(true);
+      // Focus the first newly shown row, so keyboard and screen reader users carry on from there.
+      var next = block.querySelectorAll('[data-item]:not([hidden])')[first];
+      var link = next && next.querySelector('.row-link');
+      if (link) link.focus();
+    });
+  });
+
+  // A link to a row that is past the Show more point (from another row's details, or a shared URL) shows it.
+  function revealHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var row = id && document.getElementById(id);
+    if (!row || !row.hasAttribute('data-item') || !row.hidden || !matches(row, values())) return;
+    var block = row.closest('[data-section-block]');
+    var bid = block.getAttribute('data-section-block');
+    var list = Array.prototype.filter.call(block.querySelectorAll('[data-item]'), function (r) { return matches(r, values()); });
+    limits[bid] = Math.max(limitOf(bid), Math.ceil((list.indexOf(row) + 1) / STEP) * STEP);
+    apply(true);
+    row.scrollIntoView();
+  }
+  window.addEventListener('hashchange', revealHash);
+  apply(true);
+  revealHash();
 
   var timer;
   form.addEventListener('input', function (e) {

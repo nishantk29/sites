@@ -105,16 +105,28 @@ const initials = (name) => {
 
 const cardPhoto = (p) => p.photo?.thumb || (p.photo?.src ? p.photo : null);
 
+// Scored people get the full card. Everyone else gets a compact one under a single "Not scored yet" heading,
+// so the grid isn't hundreds of cards that each repeat the same empty line.
 function card({ p, score, s }) {
   const ph = cardPhoto(p);
   const scored = score != null;
   const avatar = ph
     ? `<span class="nk-official__photo"><img src="${esc(ph.src)}" data-initials="${esc(initials(p.name))}" width="${Number(ph.width) || 450}" height="${Number(ph.height) || 550}" alt="" loading="lazy" decoding="async"></span>`
     : `<span class="nk-official__initials" aria-hidden="true">${esc(initials(p.name))}</span>`;
-  const scoreLine = scored
-    ? `<span class="nk-official__score official__score--on"><b class="num">${score.toFixed(1)}</b> <span class="sub">/ 10</span></span>`
-    : `<span class="nk-official__score">${s ? 'Not enough data yet' : 'Not scored yet'}</span>`;
-  return `<li><a class="nk-official official${scored ? ' official--scored' : ''}" href="/${esc(p.id)}/">${avatar}<span class="official__text"><span class="nk-official__name">${esc(p.name)}</span><span class="nk-official__meta">${esc(officeLine(p))}</span>${p.party ? `<span class="nk-official__meta official__party">${esc(p.party)}</span>` : ''}</span>${scoreLine}</a></li>`;
+  if (!scored) {
+    const meta = `${esc(officeLine(p))}${p.party ? ` · <span class="official__party">${esc(p.party)}</span>` : ''}`;
+    return `<li><a class="nk-official official official--plain" href="/${esc(p.id)}/">${avatar}<span class="official__text"><span class="nk-official__name">${esc(p.name)}</span><span class="nk-official__meta">${meta}</span>${s ? '<span class="nk-official__meta">Not enough data yet</span>' : ''}</span></a></li>`;
+  }
+  return `<li><a class="nk-official official official--scored" href="/${esc(p.id)}/">${avatar}<span class="official__text"><span class="nk-official__name">${esc(p.name)}</span><span class="nk-official__meta">${esc(officeLine(p))}</span>${p.party ? `<span class="nk-official__meta official__party">${esc(p.party)}</span>` : ''}</span><span class="nk-official__score official__score--on"><b class="num">${score.toFixed(1)}</b> <span class="sub">/ 10</span></span></a></li>`;
+}
+
+function cardGroups(shown) {
+  const scored = shown.filter((r) => r.score != null);
+  const rest = shown.filter((r) => r.score == null);
+  return [
+    scored.length ? `<ul class="people__grid" data-people>${scored.map(card).join('')}</ul>` : '',
+    rest.length ? `<div class="people__rest"><h3 class="title3 people__group">Not scored yet</h3><p class="sub">We haven’t sourced enough of their promises to score them.</p><ul class="people__grid people__grid--plain" data-people>${rest.map(card).join('')}</ul></div>` : '',
+  ].join('');
 }
 
 function homeHref(state, patch = {}) {
@@ -158,18 +170,14 @@ function zipResult(zip, opts) {
   return `<div class="find-result" role="status"><p>${esc(r.zip)} is in New York City. ${lead}</p>${list.length ? `<ul class="plain-list">${list.map((p) => `<li><a href="/${esc(p.id)}/">${esc(p.name)}</a>, ${esc(p.chamber === 'house' ? officeLine(p) : p.office)}</li>`).join('')}</ul>` : ''}${r.house.length ? `<p class="foot">The House ${r.house.length === 1 ? 'member comes' : 'members come'} from the Census area with this number, which usually matches the postal ZIP code but not always.</p>` : ''}</div>`;
 }
 
-function hero(featured, fs, { q, zip, zipOpts }) {
-  const photo = featured?.photo?.src ? featured.photo : null;
-  const creditLabel = /inaugurat/i.test(`${photo?.caption || ''} ${photo?.src || ''}`) ? 'Inauguration photo' : 'Photo';
-  const shot = photo ? `<figure class="hero__shot">
-    <div class="nk-media hero__media"><img src="${esc(photo.src)}" width="${Number(photo.width) || 960}" height="${Number(photo.height) || 1200}" alt="${esc(photo.alt || featured.name)}" fetchpriority="high">
-    <a class="hero__tag" href="/${esc(featured.id)}/">${ring(fs.score, 'sm')}<span><span class="hero__tag-name">${esc(featured.name)}</span><span class="sub">${esc(featured.office)}</span></span></a></div>
-    ${photo.credit ? `<figcaption class="nk-credit">${creditLabel}: ${photo.sourceUrl ? `<a href="${esc(photo.sourceUrl)}" rel="noopener">${esc(photo.credit)}</a>` : esc(photo.credit)}</figcaption>` : ''}
-  </figure>` : '';
+// The hero is words and the two ways in (name, ZIP). The featured mayor's score lives in the scorecard below, not here.
+function hero({ q, zip, zipOpts }) {
   return `<section class="hero hero--home"><div class="wrap grid">
   <div class="hero__copy">
     <h1 class="display">What did they promise? <span class="hero__accent">What got done?</span></h1>
     <p class="lead hero__lead">See what New York politicians promised and what they did, with a source for every item. Search a name, or enter an NYC ZIP code to see who represents you.</p>
+  </div>
+  <div class="hero__find">
     <form class="hero__search" role="search" method="get" action="/#people" data-name-search>
       <label class="hero__label" for="name-q">Search by name</label>
       <div class="nk-field-row">${SEARCH_ICON}<input type="search" name="q" id="name-q" value="${esc(q)}" placeholder="Zohran Mamdani" autocomplete="off" spellcheck="false"><button type="submit" class="nk-btn nk-btn--primary">Search</button></div>
@@ -180,7 +188,6 @@ function hero(featured, fs, { q, zip, zipOpts }) {
     </form>
     ${zipResult(zip, zipOpts)}
   </div>
-  ${shot}
 </div></section>`;
 }
 
@@ -255,7 +262,7 @@ function peopleBlock(people, state, isRoster) {
   </div>
   <div class="people__meta"><p class="sub" data-people-count>${showing}</p><p class="sub people__sort">Sorted by score, then name</p></div>
   ${match}
-  <ul class="people__grid" data-people>${shown.map(card).join('')}</ul>
+  ${cardGroups(shown)}
   <nav class="people__pager" aria-label="Pages of people"><p class="sub">${showing}</p>${pager(st, page, pages)}</nav>
   ${credits.length ? `<div class="people__credits">${credits.map((c) => `<p class="nk-credit">${c}</p>`).join('')}</div>` : ''}
 </div></section>`;
@@ -286,7 +293,7 @@ export function renderIndex(people, { q = '', zip = '', office = 'all', scored =
   const neu = featured ? stagedScore(featured) : null;
   const roster = isRoster ?? people.some((p) => p.chamber === 'senate' || p.chamber === 'house');
   const body = [
-    hero(featured, neu, { q: state.q, zip: String(zip).slice(0, 10), zipOpts: { zips, politicians: people, zctaCd } }),
+    hero({ q: state.q, zip: String(zip).slice(0, 10), zipOpts: { zips, politicians: people, zctaCd } }),
     featuredBlock(featured, fs, neu),
     peopleBlock(people, state, roster),
     howBlock(),
