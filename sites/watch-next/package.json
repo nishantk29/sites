@@ -1,0 +1,11 @@
+{
+  "name": "watch-next",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Picks movies and shows like the ones you name, with reasons. Uses TMDB when a token is set.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/guard.mjs"
+  }
+}
