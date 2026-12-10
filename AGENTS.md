@@ -31,6 +31,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Games use the family kit in `packages/game-kit` (`family.css` tokens and the Geist font). Each game sets only five variables on `:root`: `--f-accent`, `--f-on-accent`, `--f-display-font`, `--f-bg`, `--f-ink`. Never edit a game's copy of `family.css` or Geist: change the kit, run `npm run sync-kit`, commit the copies. `npm test` fails if a copy drifts.
 - New game: `npm run new-game -- <folder> "<Title>" <subdomain> "<accent hex>" "<tagline>"` scaffolds a static, offline-capable game from the kit template.
 - Sites use `packages/nk-design-system` tokens (`var(--ink)`, `var(--s6)` and so on), not raw values.
+- Every site page uses the one shared top bar and footer from `packages/nk-design-system/chrome` (rules in `docs/design-standard.md`, "Sites"). Change them there, run `npm run sync-ds`, commit the copies. `npm test` fails if a copy drifts or a site page has its own header or footer.
 - Each page has one accent and one primary button. Buttons come in three looks only: filled primary, outlined secondary, red-outlined danger. Labels are sentence case, never all caps.
 - Type: games use Geist; sites use the design system's Inter or system type. Don't mix in a third face. Every control inherits the page font.
 - No gradients on content, no pill badges, no emoji as UI, no equal card grids for stats.

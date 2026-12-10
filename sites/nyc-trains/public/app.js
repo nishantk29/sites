@@ -197,6 +197,7 @@ function cardHtml(id) {
 function render() {
   const active = document.activeElement?.dataset?.remove;
   els.empty.hidden = state.stops.length > 0;
+  $('add-btn').hidden = state.stops.length === 0; // the empty state has its own Add stop button: one primary per screen
   els.callout.hidden = !state.failed;
   els.callout.textContent = state.payload
     ? 'Couldn’t update arrivals, so these times may be out of date. Check your connection. Trying again every 20 seconds.'

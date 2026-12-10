@@ -22,6 +22,7 @@ export const RULES = {
   'own-button': 'A button or link styled as a button uses an app class instead of f-btn (filled, outlined, red-outlined).',
   'own-font': 'The app loads or names a font directly instead of using --f-display-font or the kit UI font.',
   'forbidden-root-var': 'The app sets a custom property on :root other than the five it may set.',
+  'site-chrome': 'A site page lacks the shared top bar or footer (packages/nk-design-system/chrome), or adds its own <header> or <footer>.',
 };
 
 // ---- helpers -------------------------------------------------------------------------------------------------------
@@ -54,7 +55,8 @@ export function ownHeader(file, text) {
   let n = 0;
   for (const m of text.matchAll(/<header\b([^>]*)>/gi)) {
     const cls = /class\s*=\s*["']([^"']*)["']/i.exec(m[1]);
-    if (!cls || !cls[1].split(/\s+/).includes('f-header')) n++;
+    // f-header is the Game Night top bar; nk-top is the same bar for the sites (docs/design-standard.md, Sites).
+    if (!cls || !cls[1].split(/\s+/).some((c) => c === 'f-header' || c === 'nk-top')) n++;
   }
   n += countOf(/createElement\(\s*['"]header['"]\s*\)/g, text);
   return n;
@@ -125,6 +127,20 @@ export function forbiddenRootVar(file, text) {
   return n;
 }
 
+// Sites only. A page shell is a file that writes <body>: a static page in public/, or a template in src/ or scripts/.
+// It must carry the shared top bar and footer, from chrome.mjs (server and build code) or a marker block (static HTML),
+// and no <header> or <footer> of its own.
+export function siteChrome(file, text) {
+  if (!/\.(html|js|mjs|ts)$/.test(file) || !/<body\b/i.test(text)) return 0;
+  const usesModule = /nk-design-system\/chrome\/chrome\.mjs/.test(text) && /header\(\{/i.test(text) && /footer\(\{/i.test(text);
+  let n = 0;
+  if (!usesModule && !/<header class="nk-top">/.test(text)) n++;
+  if (!usesModule && !/<footer class="nk-foot">/.test(text)) n++;
+  n += countOf(/<header\b(?![^>]*class="nk-top")/gi, text);
+  n += countOf(/<footer\b(?![^>]*class="nk-foot")/gi, text);
+  return n;
+}
+
 const CHECKS = {
   'own-header': ownHeader,
   'header-links': headerLinks,
@@ -159,6 +175,18 @@ export function scanApp(app, pub) {
     for (const [rule, check] of Object.entries(CHECKS)) {
       const count = check(rel, text);
       if (count > 0) out.push({ app, rule, note: rel, count });
+    }
+    if (app.startsWith('sites/')) {
+      const count = siteChrome(rel, text);
+      if (count > 0) out.push({ app, rule: 'site-chrome', note: rel, count });
+    }
+  }
+  // Server-rendered and built pages: their templates live in src/ and scripts/, outside public/.
+  if (app.startsWith('sites/')) {
+    const base = dirname(pub);
+    for (const f of ['src', 'scripts'].flatMap((d) => walk(join(base, d))).filter((f) => !f.includes(`${sep}node_modules${sep}`))) {
+      const count = siteChrome(f, readFileSync(f, 'utf8'));
+      if (count > 0) out.push({ app, rule: 'site-chrome', note: relative(base, f).split(sep).join('/'), count });
     }
   }
   return out;

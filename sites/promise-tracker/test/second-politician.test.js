@@ -73,7 +73,7 @@ describe('second politician by data only', () => {
     expect(html).not.toContain('<img');
     expect(html).not.toContain('nk-links');
     expect(html).toContain('Day 326 of 1,461'.replace('Day', 'day'));
-    expect(html).toMatch(/<footer class="nk-footer">[\s\S]*Made by Hate the Spurs/);
+    expect(html).toMatch(/<footer class="nk-foot">[\s\S]*Hate the Spurs/);
 
     // same seat, with a seat record: nobody has a score, so there is nothing to compare and no placeholder rows
     const withSeat = await (await createApp([{ ...member, seat: 'council-99' }], { seats: [seat] }).fetch(new Request('https://x.example/minimal-member/'))).text();

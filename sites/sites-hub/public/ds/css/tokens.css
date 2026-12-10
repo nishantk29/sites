@@ -1,4 +1,4 @@
-/* nk design system v3.0.0: tokens. Warm paper, ink outlines, flat shapes, one accent per site.
+/* nk design system v3.1.0: tokens. Warm white paper, ink outlines, flat shapes, one accent per site.
    The look matches the Game Night hub: Geist everywhere, 3px ink outlines, 4px corners, hard offset shadows.
    Light and dark both keep the paper feel. One container (1200px, 20/40 margin) is shared by every section. */
 @font-face {
@@ -42,19 +42,21 @@
   --w-strong: 500;
   --w-heavy: 700; /* headings and big labels, as on the hub */
 
-  /* Neutrals (light, warm paper). ink-2 is lead / secondary; ink-3 is muted meta (7.7:1 on paper). */
-  --bg: #f4efe6;
-  --bg-alt: #eae3d4;
-  --surface: #fbf8f2;
-  --ink: #1b1a17;
-  --ink-2: #3a372f;
-  --ink-3: #4d4a42;
-  --hairline: #1b1a17;  /* outlines: boxes, buttons, fields. Ink, not grey. */
-  --rule: #cdc4b1;      /* soft dividers between list rows only */
-  --fill: #e4dccb;
+  /* Neutrals (light). Warm white paper: the warmth sits in the ink and the accents, not in a cream ground
+     (Impeccable colour guidance; Nishant asked for warm colours and a paper feel, 2026-12-10).
+     ink-2 is lead / secondary; ink-3 is muted meta (7.3:1 on paper, 6.7:1 on bg-alt). */
+  --bg: #f8f6f3;
+  --bg-alt: #efedea;
+  --surface: #fdfcfa;
+  --ink: #1c1a17;
+  --ink-2: #3b3832;
+  --ink-3: #55514a;
+  --hairline: #1c1a17;  /* outlines: boxes, buttons, fields. Ink, not grey. */
+  --rule: #d6d2cb;      /* soft dividers between list rows only */
+  --fill: #e7e4df;
   /* The one accent. Each site overrides it in its own site.css. */
   --accent: #c8102e;
-  --accent-ink: #f4efe6;
+  --accent-ink: #fdfcfa;
   --accent-tint: #f6dede; /* diagrams only, not large fills */
   --link: #a80d27;
   /* Status: fills may be used in charts; *-text is for labels (4.5:1 on bg and bg-alt). */
@@ -69,8 +71,8 @@
   --st-broken-text: #7a0f1f;
   --st-none-text: #4d4a42;
   /* Chrome. The nav is solid paper now; glass is kept only as a name for older pages. */
-  --glass: rgb(244 239 230 / 1);
-  --glass-line: rgb(27 26 23 / 1);
+  --glass: rgb(248 246 243 / 1);
+  --glass-line: rgb(28 26 23 / 1);
   --blur: 0px;
 
   /* Outline and shadow: the hub's look. Boxes get a 3px ink outline and a hard offset shadow. */

@@ -1,0 +1,58 @@
+/* nk design system: the shared site top bar (.nk-top) and footer (.nk-foot). Requires tokens.css only, so a site that
+   loads no other system file (NYC Trains) still gets the same chrome. Markup comes from chrome/chrome.mjs; do not hand-write it.
+   Both line up with the one container (.wrap): --maxw wide, --margin from the edge. */
+
+.nk-top, .nk-foot { font-family: var(--font); color: var(--ink); background: var(--bg); }
+.nk-top__in, .nk-foot__in { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin-inline: auto; }
+.nk-top a, .nk-foot a { color: inherit; text-decoration: none; }
+
+/* Top bar: brand on the left, up to three site links, the one outlined button on the right. 56px row and a 3px ink rule,
+   as on the Game Night top bar. On phones the links drop to a second row of the same bar, so nothing hides behind a menu. */
+.nk-top { position: sticky; top: 0; z-index: 50; border-bottom: var(--line) solid var(--ink); }
+.nk-top__in { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s5); min-height: 56px; }
+.nk-top__brand { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; margin-right: auto; min-width: 0;
+  font-size: var(--fs-body); font-weight: var(--w-heavy); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nk-top__mark { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--accent); border: 2px solid var(--ink); }
+.nk-top__nav { order: 3; flex-basis: 100%; margin-inline: calc(-1 * var(--s2)); }
+.nk-top__nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--s1); list-style: none; margin: 0; padding: 0; }
+.nk-top__nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2); font-size: var(--fs-sub); color: var(--ink-2);
+  text-decoration-line: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px;
+  transition: text-decoration-color var(--dur-press) var(--ease); }
+.nk-top__nav a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.nk-top__nav a[aria-current="page"] { color: var(--ink); font-weight: var(--w-medium); text-decoration-color: var(--accent); }
+.nk-top__switch { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s4);
+  border: var(--line) solid var(--ink); border-radius: var(--r-button); font-size: var(--fs-sub); font-weight: var(--w-medium); white-space: nowrap;
+  transition: background-color var(--dur-press) var(--ease); }
+.nk-top__switch:hover { background: color-mix(in srgb, var(--ink) 8%, var(--bg)); }
+.nk-top__brand:hover, .nk-top__switch:hover { text-decoration: none; }
+.nk-top :focus-visible, .nk-foot :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: var(--r-control); }
+@media (min-width: 48rem) {
+  .nk-top__in { flex-wrap: nowrap; }
+  .nk-top__nav { order: 0; flex-basis: auto; margin-inline: 0; }
+  .nk-top__nav ul { flex-wrap: nowrap; gap: var(--s2); }
+}
+
+/* Footer: the name and the three shared links, then the site's own source and disclaimer line. One column on phones;
+   from 60rem the note takes the right two thirds, so the footer spans the container like the top bar. The note keeps a
+   readable measure (about 75 characters, 36rem) at every width. */
+.nk-foot { border-top: var(--line) solid var(--ink); padding: var(--s7) 0 calc(var(--s7) + env(safe-area-inset-bottom)); margin-top: var(--s8); }
+.nk-foot__in { display: grid; gap: var(--s4); }
+.nk-foot__main { display: grid; gap: 0; align-content: start; } /* the 44px link rows already space the lines */
+.nk-foot__name { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-body); font-weight: var(--w-heavy); }
+.nk-foot__links { display: flex; flex-wrap: wrap; gap: 0 var(--s5); list-style: none; margin: 0; padding: 0; }
+.nk-foot__links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-sub); color: var(--ink-2);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.nk-foot__links a:hover, .nk-foot__name:hover { color: var(--ink); text-decoration-thickness: 2px; }
+.nk-foot__note { max-width: 36rem; font-size: var(--fs-sub); line-height: var(--lh-body); color: var(--ink-3); text-wrap: pretty; }
+.nk-foot__note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 60rem) {
+  .nk-foot__in { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s7); align-items: start; }
+  .nk-foot__note { padding-top: 11px; } /* first line sits on the name's line */
+}
+@media (prefers-reduced-motion: reduce) {
+  .nk-top__nav a, .nk-top__switch { transition: none; }
+}
+@media print {
+  .nk-top { position: static; }
+  .nk-top__switch, .nk-top__nav, .nk-foot__links { display: none; }
+}

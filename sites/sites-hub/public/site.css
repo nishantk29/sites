@@ -7,7 +7,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111113;--bg-alt:#111113;--surface:#1c1c1f;--fill:#26262a;--rule:#3a3b40;
   --ink:#f3f4f6;--ink-2:#dcdde1;--ink-3:#b9bbc1;--hairline:#f3f4f6;--accent-ink:#111113;
   --shadow:4px 4px 0 var(--ink)}} /* the system's dark shadow is black, which vanishes on this ground; ink shadows match Last Letter */
-.page{display:flex;flex-direction:column;gap:var(--s7);box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));min-height:100svh;margin-inline:auto;
+.page{display:flex;flex-direction:column;gap:var(--s7);box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;
   padding:var(--s6) 0 calc(var(--s6) + env(safe-area-inset-bottom))}
 .page>main{display:grid;gap:var(--s7)}
 
@@ -33,7 +33,6 @@
   transition:transform var(--dur-press) var(--ease)}
 .card:hover .card__arrow{transform:translateX(var(--s1))}
 
-.page__foot{margin-top:auto}
 
 @media (min-width:740px){
   .page{padding-top:var(--s8)}
@@ -56,3 +55,17 @@
   .card,.card__arrow{transition:none}
   .card:hover,.card:active,.card:hover .card__arrow{transform:none}
 }
+
+/* credits page: one section per site; two columns from 60rem so the page uses the laptop width. The anchors land below the
+   sticky top bar. */
+.credits{display:grid;gap:var(--s6)}
+.credits__title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1)}
+.credits__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);max-width:60ch;margin-top:calc(-1 * var(--s3))}
+.credits__list{display:grid;gap:var(--s6) var(--s7)}
+.credit{display:grid;gap:var(--s3);align-content:start;padding-top:var(--s5);border-top:var(--line) solid var(--ink);scroll-margin-top:calc(59px + var(--s5))}
+.credit__title{font-size:var(--fs-title3);line-height:var(--lh-title3);letter-spacing:var(--tr-title3)}
+.credit__head{font-size:var(--fs-sub);font-weight:var(--w-medium);color:var(--ink-2)}
+.credit__list{margin:0;padding-left:1.2em;display:grid;gap:var(--s2);max-width:65ch}
+.credit a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.credit:target .credit__title{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+@media (min-width:60rem){.credits__list{grid-template-columns:repeat(2,minmax(0,1fr))}}

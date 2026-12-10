@@ -296,7 +296,7 @@ Reused code, fonts and data:
 
 Manuals are the makers' own PDFs, linked or fetched from the makers' sites and not redistributed. The design-system copy in public/ds is first-party.
 
-## nyc-trains
+## NYC Trains
 
 `sites/nyc-trains`
 

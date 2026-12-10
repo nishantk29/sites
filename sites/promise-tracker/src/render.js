@@ -2,6 +2,7 @@
 // value goes through esc(). Markup follows the approved redesign mockups and
 // the shared design system classes in public/ds/ (nk-*). Site-only layout
 // lives in public/styles.css. No inline styles (the CSP forbids them).
+import { header as siteHeader, footer as siteFooter } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { SECTIONS, STATUSES, esc, formatDate, formatShortDate, isoDay, lastUpdated, maxDate, statusLabel } from './lib.js';
 import { hasFilters, itemMatches, searchText } from './filters.js';
 import { ACTION_WEIGHT_SHARE_CAP, MIN_REVIEWED, PROMISE_SECTIONS, SCOPE_WEIGHT, STAGE_CREDIT, STAGE_LABEL, STATUS_LABEL, STATUS_ORDER, dateOfDay, dayOfTerm, inferredStage, promiseScore, stagedScore, termLength } from './score.js';
@@ -77,8 +78,7 @@ export function ogTags(og) {
 };
 
 export function layout({ title, description = '', body, updated, noindex = false, current = '', og = null, canonical = '' }) {
-  const links = [['/', 'People', ''], ['/about-the-score/', 'How the score works', ' class="hide-s"'], ['/methodology/', 'Method and sources', ' class="hide-s"']]
-    .map(([href, label, cls]) => `<li${cls}><a href="${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
+  const links = [{ href: '/', label: 'People' }, { href: '/about-the-score/', label: 'How the score works' }, { href: '/methodology/', label: 'Method and sources' }];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -90,27 +90,17 @@ ${ogTags(og)}<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nk-nav">
-  <nav class="wrap nk-nav__in" aria-label="Site">
-    <a class="nk-nav__brand" href="/">${SITE_NAME}</a>
-    <ul class="nk-nav__links">${links}</ul>
-  </nav>
-</header>
+${siteHeader({ name: SITE_NAME, links, current })}
 <main id="main" tabindex="-1">
 ${body}
 </main>
-<footer class="nk-footer">
-  <div class="wrap nk-footer__in">
-    <p class="nk-footer__sig">Made by Hate the Spurs</p>
-    <ul class="nk-footer__links"><li><a href="/">People</a></li><li><a href="/about-the-score/">How the score works</a></li><li><a href="/methodology/">Method and sources</a></li></ul>
-    <p class="nk-footer__fine">Independent. Not affiliated with any government, campaign or party. Every entry links to its source.${updated ? ` Last updated ${time(updated)}.` : ''}</p>
-  </div>
-</footer>
+${siteFooter({ credits: 'promise-tracker', note: `Independent. Not affiliated with any government, campaign or party. Every entry links to its source.${updated ? ` Last updated ${time(updated)}.` : ''}` })}
 <script src="/app.js" defer></script>
 </body>
 </html>`;

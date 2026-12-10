@@ -5,6 +5,8 @@
 #  4. Site checklist (scripts/check-checklist.mjs), over every app on every PR: How to play, family header, laptop
 #     layout, a 404 page, no endless motion outside ambient backgrounds, no all caps, rooms only with a Durable
 #     Object, no NaN or em dash in page text. Known gaps are listed in scripts/checklist-known.json and may only shrink.
+#     Design detector (scripts/check-impeccable.mjs): the source scan for every app, plus a rendered scan for sites (each
+#     page in scripts/impeccable-pages.json at 1280 and 390 wide, served by wrangler dev --local).
 #  5. Browser smoke (scripts/smoke-browser.mjs): opens the app at phone size in light and dark; fails on script
 #     errors, 404s and sideways scroll; checks the design guide and the family look from computed styles, and axe
 #     (WCAG A/AA). Those design and accessibility findings are warnings unless the app is in scripts/ci-strict.json.
@@ -83,6 +85,13 @@ jobs:
           npx playwright install chromium >/dev/null
           npx playwright install-deps chromium >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed on this runner image; using the image's own libraries"
           node -e "require('playwright').chromium.launch().then(b => b.close())"
+      - name: Design detector on rendered site pages (Impeccable, wrangler dev --local; strict apps fail)
+        if: ${{ steps.apps.outputs.list != '' }}
+        env:
+          APPS: ${{ steps.apps.outputs.list }}
+        run: |
+          sites=$(printf '%s\n' $APPS | grep '^sites/' || true)
+          [ -z "$sites" ] || node scripts/check-impeccable.mjs --rendered $sites
       - name: Browser smoke, design guide and accessibility
         if: ${{ steps.apps.outputs.list != '' }}
         env:

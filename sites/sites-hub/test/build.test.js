@@ -13,7 +13,8 @@ test('every site has a host, a name and a description, with no duplicate hosts',
 
 test('the built page links every site over https on the main domain', () => {
   for (const s of sites) assert.ok(html.includes(`href="https://${s.host}.hatethespurs.com/"`), s.host);
-  for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/[a-z0-9-]+\.hatethespurs\.com\/$/);
+  // The shared footer also links the credits page, at its anchor for this site.
+  for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/[a-z0-9-]+\.hatethespurs\.com\/(credits\/#[a-z-]+)?$/);
 });
 
 test('the page lists every site once, in file order, with no screenshots or scripts', () => {
@@ -46,4 +47,11 @@ test('the copy follows the writing rules: no em dashes, no all-caps words, no ex
   assert.doesNotMatch(text, /\u2014/);
   assert.doesNotMatch(text, /!/);
   assert.doesNotMatch(text.replace(/\b(NYC|LIRR|PATH)\b/g, ''), /\b[A-Z]{3,}\b/);
+});
+
+test('the credits page has one section per site in docs/credits.json, and each site footer anchor exists', () => {
+  const credits = fs.readFileSync('public/credits/index.html', 'utf8');
+  const apps = JSON.parse(fs.readFileSync('../../docs/credits.json', 'utf8')).apps.filter((a) => a.app.startsWith('sites/'));
+  for (const a of apps) assert.ok(credits.includes(`id="${a.app.slice(6)}"`), a.app);
+  assert.match(html, /href="https:\/\/sites\.hatethespurs\.com\/credits\/#sites-hub"/);
 });

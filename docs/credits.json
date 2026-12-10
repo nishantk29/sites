@@ -209,7 +209,7 @@
     },
     {
       "app": "sites/nyc-trains",
-      "title": "nyc-trains",
+      "title": "NYC Trains",
       "inspiredBy": [],
       "reusedCode": [
         { "name": "pbf (protobuf decoder)", "licence": "BSD-3-Clause", "url": "https://github.com/mapbox/pbf", "files": ["src/lib/gtfs-realtime.gen.js"] },

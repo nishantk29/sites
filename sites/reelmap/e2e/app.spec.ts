@@ -206,7 +206,7 @@ test('no theme switch: the page follows the system color scheme and ignores an o
   // Older versions saved a manual choice under this key.
   await page.evaluate(() => localStorage.setItem('reelmap:v1:theme', '"dark"'));
   for (const [scheme, bg] of [
-    ['light', 'rgb(244, 239, 230)'],
+    ['light', 'rgb(248, 246, 243)'],
     ['dark', 'rgb(27, 26, 23)'],
   ] as const) {
     await page.emulateMedia({ colorScheme: scheme });
@@ -224,22 +224,22 @@ test('no theme switch: the page follows the system color scheme and ignores an o
 
 test.describe('masthead and tooltips', () => {
   const bar = (page: Page) =>
-    page.locator('#masthead').evaluate((el) => {
+    page.locator('.nk-top').evaluate((el) => {
       const cs = getComputedStyle(el);
       return { position: cs.position, top: cs.top, filter: cs.backdropFilter, bg: cs.backgroundColor };
     });
 
   test('solid paper masthead with no blur in both themes, on every page', async ({ page }) => {
     for (const [scheme, bg] of [
-      ['light', 'rgb(244, 239, 230)'],
+      ['light', 'rgb(248, 246, 243)'],
       ['dark', 'rgb(27, 26, 23)'],
     ] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto('/');
-      await expect(page.locator('#masthead')).toBeVisible();
+      await expect(page.locator('.nk-top')).toBeVisible();
       expect(await bar(page)).toEqual({ position: 'sticky', top: '0px', filter: 'none', bg });
       await page.mouse.wheel(0, 600);
-      await expect.poll(async () => (await page.locator('#masthead').boundingBox())?.y).toBe(0);
+      await expect.poll(async () => (await page.locator('.nk-top').boundingBox())?.y).toBe(0);
     }
     test.skip(!preview, 'uses sample titles');
     await page.goto('/title/movie/900110');
@@ -321,8 +321,8 @@ test.describe('masthead and tooltips', () => {
 
   test('footer links are at least 44px tall', async ({ page }) => {
     await page.goto('/');
-    const links = page.locator('.footer-attrib a');
-    await expect(links).toHaveCount(2);
+    const links = page.locator('.nk-foot a');
+    await expect(links).toHaveCount(5); // name, All sites, Game Night, Credits, the TMDB logo
     for (const a of await links.all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   });
 });

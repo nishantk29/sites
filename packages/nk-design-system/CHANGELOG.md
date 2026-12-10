@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.0 (2026-12-10)
+
+### Added
+- `chrome/chrome.mjs` and `css/chrome.css`: the one top bar and footer for every site (see `docs/design-standard.md`, "Sites"). `npm run sync-ds` copies the CSS into each site and fills static pages; `scripts/site-chrome.test.mjs` checks for drift.
+
+### Changed
+- Light ground is warm white paper (`--bg` #f8f6f3, `--bg-alt` #efedea, `--surface` #fdfcfa) with warm ink (#1c1a17). The warmth moved from a cream ground into the ink and accents, which Impeccable's colour guidance recommends and its detector no longer flags as the generic cream palette. Muted text stays above 6.7:1.
+
 ## Unreleased (2026-12-09)
 
 ### Added

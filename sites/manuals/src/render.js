@@ -1,5 +1,6 @@
 // Server-rendered pages. Plain HTML, no client JavaScript: search is a GET form and every download is a link.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName } from './lib/names.js';
+import { header, footer } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 
 const SITE = 'Manuals';
 
@@ -10,7 +11,7 @@ export function esc(s) {
 const ARROW = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 const MAGNIFIER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
 
-function layout({ title, description, body, noindex = false }) {
+function layout({ title, description, body, noindex = false, current = '' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -24,15 +25,16 @@ function layout({ title, description, body, noindex = false }) {
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nk-nav"><div class="wrap nk-nav__in"><a class="nk-nav__brand" href="/">${SITE}</a><a class="nav-link" href="/brands">Brands</a></div></header>
+${header({ name: SITE, links: [{ href: '/brands', label: 'Brands' }], current })}
 <main id="main">
 ${body}
 </main>
-<footer class="nk-footer"><div class="wrap nk-footer__in"><p class="nk-footer__sig">Made by Hate the Spurs</p><p class="nk-footer__fine">Every file comes straight from the maker's own site. We keep no copies.</p></div></footer>
+${footer({ credits: 'manuals', note: "Every file comes straight from the maker's own site. We keep no copies." })}
 </body>
 </html>`;
 }
@@ -168,7 +170,7 @@ export function brandsPage({ brands }) {
   <h1 class="title1">All brands</h1>
 </div></section>
 <section class="section"><div class="wrap narrow"><ul class="brandlist">${brands.map((b) => `<li><a href="/b/${b.slug}">${esc(b.name)}</a> <span class="count">${b.count}</span></li>`).join('')}</ul></div></section>`;
-  return layout({ title: `All brands | ${SITE}`, description: 'Every brand in the catalog.', body });
+  return layout({ title: `All brands | ${SITE}`, description: 'Every brand in the catalog.', body, current: '/brands' });
 }
 
 export function notFound() {

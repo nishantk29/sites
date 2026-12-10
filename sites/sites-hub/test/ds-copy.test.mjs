@@ -18,7 +18,7 @@ test('ds.lock names the version of the source package', () => {
 });
 
 test('CSS and font copies match the source package byte for byte', () => {
-  for (const rel of ['css/tokens.css', 'css/base.css', 'css/components.css', 'fonts/geist-var.woff2']) {
+  for (const rel of ['css/tokens.css', 'css/base.css', 'css/components.css', 'css/chrome.css', 'fonts/geist-var.woff2']) {
     assert.deepEqual(
       fs.readFileSync(path.join(copy, rel)),
       fs.readFileSync(path.join(source, rel)),

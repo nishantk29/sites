@@ -31,6 +31,14 @@ Every page has `<body class="f-std">`, a skip link, then:
 
 The top bar is 56px with the 3px rule underneath. Its "All games" and "Help" links are the standard ones; nothing else goes in it except `.f-header-actions` on a play screen. Pages use `.f-wrap` (or `.f-page` / `.f-page--narrow`), and play screens `.f-wrap--play` with `.f-pane--lead` and `.f-pane--side`.
 
+## Sites: the shared top bar and footer
+
+Every page of every site (`sites/*`) uses the same top bar and footer from `packages/nk-design-system/chrome/chrome.mjs`, styled by `css/chrome.css` (tokens only). They follow the Game Night top bar above, so games and sites read as one family; games can adopt the same markup later by mapping the classes onto `family.css`.
+
+- **Top bar** (`header({ name, home, links, current, to })`): the site's mark and name on the left (its home link), up to three site links, then one outlined button on the right: **All sites** (to sites.hatethespurs.com), or **Game Night** on the sites hub and the front page (`to: 'games'`). 56px row, 3px ink rule, sticky, 44px targets. On phones the links drop to a second row of the bar; nothing hides behind a menu. A site's own actions (Add stop, My services) sit in the page, not the bar.
+- **Footer** (`footer({ credits, note })`): "Hate the Spurs", then **All sites**, **Game Night** and **Credits** (the site's anchor on sites.hatethespurs.com/credits/, built from `docs/credits.json`), then the site's own data-source and disclaimer line. It spans the container like the top bar; from 60rem the note takes the right two thirds at a 36rem measure (about 75 characters a line).
+- **Use it.** Server and build code import the two functions. Static pages hold `<!-- nk-header {json} --><!-- /nk-header -->` and `<!-- nk-footer {json} --><!-- /nk-footer -->`; `npm run sync-ds` fills them and copies `chrome.css` (and the rest of the system) into each site's `public/ds/`. `scripts/site-chrome.test.mjs` fails when a copy or a block drifts, and the `site-chrome` rule in `scripts/design-standard-check.mjs` fails a site page without them or with its own `<header>` or `<footer>`.
+
 ## Components
 
 - **Card (box).** `class="f-box f-card"`: paper surface, 3px outline, hard shadow. `.f-hero` is the page's one accent surface. `.f-box--flat` for nested content with no shadow.

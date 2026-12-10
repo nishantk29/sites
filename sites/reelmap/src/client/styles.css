@@ -10,7 +10,7 @@
   --accent-tint: #f3ded5;
   --link: #a3321f;
   /* Masthead: a 64px row plus its 3px rule. Sticky offsets and anchors use it. */
-  --bar-h: 67px;
+  --bar-h: 59px; /* the shared top bar: 56px row plus its 3px rule */
 }
 /* Same selector as tokens.css so the site accent wins in dark mode too. */
 @media (prefers-color-scheme: dark) {
@@ -236,37 +236,12 @@ kbd {
   gap: var(--s3);
 }
 
-/* ---------- masthead ---------- */
+/* ---------- preferences bar (under the shared top bar) ---------- */
 
-.masthead {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: var(--bg);
-  border-bottom: var(--line) solid var(--hairline);
-}
-.masthead-row {
+.prefs-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s3);
-  min-height: 64px;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  color: var(--ink);
-}
-.brand:hover {
-  text-decoration: none;
-}
-.brand-name {
-  font-size: var(--fs-title3);
-  font-weight: var(--w-heavy);
-  letter-spacing: var(--tr-title3);
-  line-height: 1;
+  justify-content: flex-end;
+  padding-block: var(--s3) 0;
 }
 .mark {
   width: 30px;
@@ -289,6 +264,7 @@ kbd {
 }
 .masthead-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--s3);
 }
@@ -389,7 +365,7 @@ kbd {
   :root {
     --bar-h: 0px;
   }
-  .masthead {
+  .nk-top {
     position: static;
   }
   .panes {
@@ -1374,39 +1350,14 @@ kbd {
   padding-block: var(--s8);
 }
 
-/* ---------- footer ---------- */
+/* ---------- footer note: the TMDB logo and notice the TMDB terms ask for ---------- */
 
-.footer {
-  padding-block: var(--s6);
-  border-top: var(--line) solid var(--hairline);
-  font-size: var(--fs-foot);
-  color: var(--ink-3);
-}
-.footer-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s3) var(--s5);
-}
-.footer-sig {
-  flex-basis: 100%;
-  font-size: var(--fs-body);
-  font-weight: var(--w-heavy);
-  color: var(--ink);
-}
-.footer-attrib {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s2) var(--s3);
-}
-/* Footer links (text and the TMDB logo) keep a 44px tap target. */
-.footer-attrib a {
+.nk-foot__note .tmdb {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--ink-2);
+  margin-right: var(--s2);
+  vertical-align: middle;
 }
 .tmdb-logo {
   width: auto;

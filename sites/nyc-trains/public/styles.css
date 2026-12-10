@@ -2,7 +2,7 @@
    The only raw values are the cool neutrals (ground, ink) shared with the hub and Front Page. */
 :root{--bg:#f3f4f6;--bg-alt:#f3f4f6;--surface:#fff;--fill:#e5e7eb;--rule:#c9ccd1;
   --ink:#111113;--ink-2:#2b2c30;--ink-3:#45464b;--hairline:#111113;--accent-ink:#fff;
-  --shadow:4px 4px 0 var(--ink);--shadow-press:2px 2px 0 var(--ink);--bar-h:64px}
+  --shadow:4px 4px 0 var(--ink);--shadow-press:2px 2px 0 var(--ink);--bar-h:59px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111113;--bg-alt:#111113;--surface:#1c1c1f;--fill:#26262a;--rule:#3a3b40;
   --ink:#f3f4f6;--ink-2:#dcdde1;--ink-3:#b9bbc1;--hairline:#f3f4f6;--accent-ink:#111113;
   --shadow:4px 4px 0 var(--ink);--shadow-press:2px 2px 0 var(--ink)}}
@@ -19,15 +19,10 @@ button, input { font: inherit; color: inherit; }
 .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 :focus-visible { outline: var(--line) solid var(--accent); outline-offset: 3px; }
 
-/* Top bar: title and the one primary action. */
-.topbar {
-  position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: var(--line) solid var(--hairline);
-  padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
-}
-.bar-inner {
-  max-width: var(--maxw); margin: 0 auto; min-height: var(--bar-h); padding: var(--s2) var(--margin);
-  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
-}
+/* The shared top bar (ds/css/chrome.css) sits above; the page title and its one primary action open the page. */
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: var(--r-control); }
+.skip:focus { left: 8px; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin: 0 0 var(--s5); }
 .title { margin: 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); }
 
 /* Buttons: filled primary, outlined secondary, red-outlined danger. */
@@ -43,7 +38,8 @@ button, input { font: inherit; color: inherit; }
 .btn-danger, .remove { border-color: var(--st-broken-text); color: var(--st-broken-text); background: transparent; }
 
 /* Main */
-main { flex: 1; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: var(--s5) var(--margin) var(--s7); }
+/* Same container as the shared top bar and footer, so the page shares their left and right edges. */
+main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin: 0 auto; padding: var(--s5) 0 var(--s7); }
 .cards { display: grid; gap: var(--s5); align-items: start; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
 
 .callout {
@@ -150,6 +146,4 @@ main { flex: 1; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: va
 @starting-style { .tip:popover-open { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
 
-.footer { max-width: var(--maxw); width: 100%; margin: 0 auto; padding: var(--s4) var(--margin) calc(var(--s6) + env(safe-area-inset-bottom)); }
-.footer p { margin: 0; font-size: var(--fs-foot); line-height: 1.5; color: var(--ink-3); max-width: 70ch; }
 @media (prefers-reduced-motion: reduce) { .btn-primary { transition: none; } }
