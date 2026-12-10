@@ -73,7 +73,7 @@ a{text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:2px;text-
 .winner .ico,.winner h1{color:var(--f-ink);filter:none}
 .winner h1{font-size:clamp(2.2rem,9vw,3.4rem);font-weight:900}
 .pane-sec,.col-log,.col-side{color:var(--f-ink)}
-@media (min-width:1100px){.col-log,.col-side{background:var(--f-surface);border:0;border-radius:var(--f-r-inset)}}
+@media (min-width:1100px){.col-log,.col-side{background:var(--f-surface);border-radius:var(--f-r-inset)}}
 .pane-sec.chat,.pane-sec.dash,.pane-sec[aria-label="Table Tools"],.pane-sec[aria-label="Game log"]{background:var(--f-surface);border-radius:var(--f-r-inset);padding:var(--f-s4)}
 .chat-form{background:var(--f-surface)}
 @media (min-width:1100px){.pane-sec.chat,.pane-sec.dash,.pane-sec[aria-label="Table Tools"],.pane-sec[aria-label="Game log"]{padding:0;background:none}.chat-form{background:var(--f-surface)}}
@@ -130,8 +130,9 @@ a{text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:2px;text-
 .history li{display:flex;gap:var(--f-s2);border-left:0;padding:var(--f-s1) 0;color:var(--f-muted)}
 .history li::before{content:"";flex:none;width:10px;height:10px;margin-top:.5em;border-radius:0;box-sizing:border-box}
 .history li.ok::before{background:var(--town)} .history li.bad::before{border:2px solid var(--mafia)}
-/* fields and the buttons beside them share one height (56); fields are 14px-radius boxes, buttons are pills */
-.chat-form input,.code-input{min-height:56px;padding-inline:var(--f-s4);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-wash);color:var(--f-ink)}
+/* fields and the buttons beside or under them share the kit's one height (--f-btn-h, 52) and the kit field look */
+.chat-form input,.code-input{box-sizing:border-box;height:var(--f-btn-h);min-height:var(--f-btn-h);padding-block:0;padding-inline:var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
+.chat-form .f-btn{flex:1 1 0;min-height:var(--f-btn-h)}
 .toggle select{border:2px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-wash);color:var(--f-ink)}
 .t-good{color:var(--town)} .t-evil{color:var(--mafia)}
 .cardart .crest{position:absolute;inset:8%;width:84%;height:84%;opacity:.18;color:var(--ink)}
@@ -145,15 +146,8 @@ a{text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:2px;text-
 .screen-lobby{justify-items:start;text-align:left}
 
 /* ---- home: left-aligned masthead, a flat seal strip, one lead path (host) and one quiet path (join) */
-.home-art{display:flex;gap:var(--f-s2);width:100%;padding:var(--f-s4);margin-bottom:var(--f-s3);border-radius:var(--f-r-inset);background:var(--f-surface)}
-.home-art{align-items:center}
-.hseal{flex:var(--n) 1 0;aspect-ratio:1;display:grid;place-items:center;border-radius:var(--f-r-round);color:var(--f-ink);font-weight:900;font-size:1.75rem;line-height:1;letter-spacing:-.04em}
-.hseal .ico{width:56%;height:56%;vertical-align:0}
-.hseal.ok{background:var(--blue-block)} .hseal.bad{background:var(--red-block)}
-.hseal.now{background:#fff;color:#2A2A86}
-.hseal.wait{box-shadow:inset 0 0 0 3px var(--f-ink)}
 .tagline{font-size:var(--f-fs-lg);font-weight:800;line-height:1.2;margin-top:var(--f-s2)}
-.code-input::placeholder{letter-spacing:0;font-weight:500;font-size:1rem;text-transform:none}
+.code-input::placeholder{letter-spacing:.02em;font-weight:500;text-transform:none}
 .link{text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:2px}
 .resume{color:var(--f-ink);font-weight:700}
 

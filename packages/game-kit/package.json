@@ -1,1 +1,1 @@
-{ "name": "game-kit", "private": true, "description": "Shared Game Night design kit: family.css, Rubik, and the new-game template." }
+{ "name": "game-kit", "private": true, "type": "module", "scripts": { "test": "node --test *.test.js" }, "description": "Shared Game Night design kit: family.css, Rubik, and the new-game template." }

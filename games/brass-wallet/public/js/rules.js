@@ -21,10 +21,11 @@ export const MAX_SPACE = 99;
 export const CANAL_COST = 3;
 export const RAIL_COST = 5;
 export const DOUBLE_RAIL_COST = 15; // two rail links plus 1 beer
-export const MERCHANT_BONUS_MONEY = 5; // Warrington
-export const MERCHANT_BONUS_SPACES = 2; // Oxford
+export const MERCHANT_BONUS_MONEY = 5; // Warrington merchant beer bonus: +£5
+export const MERCHANT_BONUS_SPACES = 2; // Oxford merchant beer bonus: income marker +2 spaces
 
-// Open question 1: default; confirm against the board (open question).
+// The Progress Track as printed on the board (Roxley, rulebook v2018.11): the marker starts on space 10 at £0, levels run
+// from −10 to 30, and the spaces per level widen as income grows. Checked 2026-12-10; RULES.md cites the source.
 // Each row: [first space, last space, first level, spaces per level]. The last level (30) has 3 spaces: 97 to 99.
 export const INCOME_TRACK = [
   [0, 10, -10, 1],

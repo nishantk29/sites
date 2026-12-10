@@ -402,8 +402,9 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
   .layout{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,46rem) minmax(290px,1.1fr);grid-template-areas:"log main side";gap:var(--f-s5);max-width:1720px;margin-inline:auto;padding-inline:var(--f-s4);align-items:start}
   .layout > .col-main{grid-area:main;max-width:none;padding-bottom:var(--f-s7)}
   .layout > .col-log{grid-area:log} .layout > .col-side{grid-area:side}
-  .col-log,.col-side{position:sticky;top:calc(var(--f-header-h) + var(--f-s3));max-height:calc(100dvh - var(--f-header-h) - var(--f-s5));overflow:auto;padding:var(--f-s4);
-    background:var(--f-surface);border:1px solid var(--f-muted);border-radius:var(--f-r-inset);margin-top:var(--f-s5)}
+  /* the two side rails are kit boxes (3px ink edge, hard shadow) of one fixed height, so log and chat line up with each other */
+  .col-log,.col-side{box-sizing:border-box;position:sticky;top:calc(var(--f-header-h) + var(--f-s5));height:calc(100dvh - var(--f-header-h) - var(--f-s5) * 2 - var(--f-shadow-x));overflow:auto;padding:var(--f-s4);
+    background:var(--f-surface);border:var(--f-border) solid var(--f-ink);box-shadow:var(--f-shadow);border-radius:var(--f-r-inset);margin-top:var(--f-s5)}
   .tabbar{display:none!important}
   .side-seg{margin-bottom:var(--f-s4)}}
 @media (min-width:1500px){.layout.is-screen{grid-template-columns:minmax(300px,1fr) minmax(0,56rem) minmax(320px,1fr)}}

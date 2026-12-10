@@ -31,6 +31,7 @@ A hidden-loyalty party game for 5 to 10 people in the same room, played on their
 - **Host tools.** Unlimited Undo and Redo, pause, replace or skip an absent player, hand off the host role, and a
   shared table screen for a TV.
 - **Reconnect-safe.** A phone that drops or locks gets back the same seat, card and vote.
+- **Host takeover.** If the Host's phone dies, anyone at the table can take over as Host once it has been gone 15 seconds.
 - **Installable and offline-ready.** A service worker caches the app shell, and the screen stays awake during play.
 
 Sister app to [Mafia Night](https://mafianight.hatethespurs.com).

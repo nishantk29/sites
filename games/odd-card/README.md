@@ -19,7 +19,9 @@ A social word game for 4 to 12 players in the same room. Everyone gets the same 
 - **Two ways to play.** Pass the Phone runs the whole game on one device and works offline. Phones mode gives each player their own device, joined by a 6-letter room code, a link or a QR code.
 - **Private by design.** The server sends each phone only its own card. No device ever receives another player's word or role.
 - **Press-and-hold reveal.** Hold the card to see your word, let go to hide it. Word Holders and the Odd Card see the same animation and vibration, so nothing gives a role away.
-- **Clue laps.** One lap or two (two is the default). The Host picks in Advanced, and the Quick Lap preset uses one lap.
+- **Clue laps.** 1 to 5 laps (two is the default), set with a stepper in Advanced. The Quick Lap preset uses one lap.
+- **Seat order.** The Host can move players up or down the seats in setup, in the lobby, or from the menu at any point in a game. Clues and passing the phone follow it, and a mid-round move keeps the current turn. The seat rules are pure functions shared from `packages/game-kit/seating.js` (copied to `public/js/seat-order.js` by `npm run sync-kit`).
+- **Help on every setting.** A short line under each setting, and a "?" that opens a longer explanation.
 - **Deal only.** The app deals the word, the Odd Card and the grid, then the table plays it out with no clues, vote or score. Works in Classic and Grid, on one phone or many. Nothing is tracked.
 - **Two modes.** Classic, where the Host judges the Odd Card's guess. Grid, where everyone sees 16 words from the category and the accused Odd Card taps a guess.
 - **Mixed tables.** Players without a phone can take a seat on the Host's phone. The Host can remove players, end the game, and take the room back after losing their phone's seat.
@@ -48,11 +50,11 @@ Open http://localhost:8787. Phones mode needs the Worker, so use `npm run dev` r
 ## Tests
 
 ```sh
-npm test       # 194 unit tests with node:test
+npm test       # unit tests with node:test
 npm run e2e    # multi-phone browser test in Chromium
 ```
 
-The unit tests cover the game engine, the room reducer (including that no player's view contains another player's card), 360 simulated full games across every table size, both modes and one or two laps, the FAQ, presets, deep links, and gates for copy, motion and safe areas.
+The unit tests cover the game engine, the room reducer (including that no player's view contains another player's card), 540 simulated full games across every table size, both modes and 1, 2 or 5 laps with the Host reseating at random, the FAQ, presets, deep links, and gates for copy, motion and safe areas.
 
 The browser tests in `test/e2e/` start `wrangler dev --local` and drive several phones at once. They need `playwright-core` (not in `package.json`) and a system Chrome. Set `PW` to the `playwright-core` directory and `CHROME` to the browser binary if they are not in the default locations. Set `BASE=https://...` for a read-only smoke test against a deployed site.
 

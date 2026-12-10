@@ -16,7 +16,7 @@ Product decisions, the code's ground rules, and the rules decisions behind them.
   - `viewForHost` (sees everything).
   - `viewForPlayer` (sees only what that player may know).
 - **Client:** `app.js` (router, transport, action table, render loop), `host.js` (storyteller console), `player.js` (phone), `board.js` (table), `tools.js`, `theme.js`, `role_guide.js`, `faq.js`.
-- **PWA:** cache-first service worker. `VERSION` in `public/sw.js` is a content hash of `public/`, so clients update when files change (see deploying.md).
+- **PWA:** service worker that fetches HTML, JS and CSS network-first (the cache is the offline fallback, so a deploy never mixes old and new code) and fonts and images cache-first. `VERSION` in `public/sw.js` is a content hash of `public/`, so clients update when files change (see deploying.md).
 
 ## Hard rules (break these and secrets leak or games break)
 

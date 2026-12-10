@@ -32,6 +32,9 @@ export function plan(pub) {
     ['fonts/geist-var.woff2', 'fonts/geist-var.woff2'],
     ['fonts/LICENSE-geist.txt', 'fonts/LICENSE-geist.txt'],
   ];
+  // seating.js is opt-in under its own name: a game that has public/js/seat-order.js gets the kit's copy kept in step.
+  // (Mafia Night has its own, different public/js/seating.js, so the copy never takes that name.)
+  if (existsSync(join(pub, 'js/seat-order.js'))) files.push(['seating.js', 'js/seat-order.js']);
   const out = files.map(([from, to]) => [join(kit, from), join(pub, to)]);
   const game = dirname(pub);
   if (existsSync(join(pub, 'rooms'))) for (const f of ROOM_FILES) out.push([join(rooms, f), join(game, f)]);

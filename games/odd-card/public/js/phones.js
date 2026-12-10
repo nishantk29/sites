@@ -7,6 +7,7 @@ import { holdCard, buzz, ODD_TEXT } from './holdcard.js';
 import { qrSvg, joinUrl } from './qr.js';
 import { MIN_PLAYERS } from './room.js';
 import { morePillHtml } from './more-pill.js';
+import { helpHTML, stepLaps, lapsWord, seatingHTML } from './controls.js';
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -180,17 +181,23 @@ function lobbyBody(v) {
   const seg = (m, t, d) => `<button class="segb${v.settings.mode === m ? ' on' : ''}" data-pa="mode" data-mode="${m}" role="radio" aria-checked="${v.settings.mode === m}" ${host ? '' : 'disabled'}><b>${t}</b><small>${d}</small></button>`;
   const st = v.settings, deal = st.play === 'deal';
   const segP = (m, t, d) => `<button class="segb${st.play === m ? ' on' : ''}" data-pa="play" data-play="${m}" role="radio" aria-checked="${st.play === m}" ${host ? '' : 'disabled'}><b>${t}</b><small>${d}</small></button>`;
-  const segL = (m, t) => `<button class="segb${st.laps === m ? ' on' : ''}" data-pa="laps" data-laps="${m}" role="radio" aria-checked="${st.laps === m}" ${host && !deal ? '' : 'disabled'}><b>${t}</b></button>`;
-  const setup = host ? `<h2 class="mid">How you play</h2><div class="seg" role="radiogroup" aria-label="How you play">${segP('full', 'Full game', 'Clues, vote and score.')}${segP('deal', 'Deal only', 'The app deals. You play it out at the table.')}</div>
-    <h2 class="mid">Mode</h2><div class="seg" role="radiogroup" aria-label="Mode">${seg('classic', 'Classic', 'The Odd Card sees only the category, and everyone else sees the word.')}${seg('grid', 'Grid', 'Everyone sees the same 16 words, and the secret word is one of them.')}</div>
-    <h2 class="mid">Clue laps</h2><div class="seg" role="radiogroup" aria-label="Clue laps">${segL(1, 'One lap')}${segL(2, 'Two laps')}</div>
-    ${deal ? '' : `<h2 class="mid">Play to</h2><div class="stepper"><button data-pa="tminus" aria-label="Lower target" ${v.settings.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output>${v.settings.target}</output><button data-pa="tplus" aria-label="Raise target" ${v.settings.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button><span class="pill">points</span></div>`}`
-    : `<p class="note">${v.settings.mode === 'grid' ? 'Grid' : 'Classic'} mode, ${deal ? 'deal only' : `first to ${v.settings.target} points, ${v.settings.laps === 1 ? 'one lap' : 'two laps'} of clues`}. Waiting for the Host to start.</p>`;
+  const dealHelp = deal ? 'The app deals the cards. You give clues and vote at the table, and the app keeps no score.' : 'The app runs the clues, the vote and the score.';
+  const setup = host ? `<h2 class="mid" id="pl-play-h">How you play</h2><div class="seg" role="radiogroup" aria-labelledby="pl-play-h" aria-describedby="pl-help-play">${segP('full', 'Full game', 'Clues, vote and score.')}${segP('deal', 'Deal only', 'The app deals. You play it out at the table.')}</div>
+    ${helpHTML('pl-help-play', dealHelp, 'Deal only works in Classic and Grid, on one phone or on many. The app deals the secret word, picks the Odd Card and shows the grid, then you give clues, vote and keep score the way you like.', 'how you play')}
+    <h2 class="mid" id="pl-mode-h">Mode</h2><div class="seg" role="radiogroup" aria-labelledby="pl-mode-h" aria-describedby="pl-help-mode">${seg('classic', 'Classic', 'The Odd Card sees only the category, and everyone else sees the word.')}${seg('grid', 'Grid', 'Everyone sees the same 16 words, and the secret word is one of them.')}</div>
+    ${helpHTML('pl-help-mode', st.mode === 'grid' ? 'Everyone sees the same 16 words, and the secret word is one of them.' : 'The Odd Card sees only the category. Everyone else sees the word.', 'In Grid, the accused Odd Card taps one of the 16 words to guess. In Classic, the Host says whether the guess was right.', 'mode')}
+    ${deal ? '' : `<h2 class="mid" id="pl-laps-h">Clue laps</h2><div class="stepper" role="group" aria-labelledby="pl-laps-h" aria-describedby="pl-help-laps"><button data-pa="lminus" aria-label="Fewer laps" ${st.laps <= E.MIN_LAPS ? 'disabled' : ''}>−</button><output>${st.laps}</output><button data-pa="lplus" aria-label="More laps" ${st.laps >= E.MAX_LAPS ? 'disabled' : ''}>+</button><span class="pill">${lapsWord(st.laps)}</span></div>
+    ${helpHTML('pl-help-laps', 'How many times the clues go round the table.', `A lap is one clue from every player. More laps give everyone more to go on, and make the round longer. Pick ${E.MIN_LAPS} to ${E.MAX_LAPS}. Two is the default.`, 'clue laps')}
+    <h2 class="mid" id="pl-target-h">Play to</h2><div class="stepper" role="group" aria-labelledby="pl-target-h" aria-describedby="pl-help-target"><button data-pa="tminus" aria-label="Lower target" ${v.settings.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output>${v.settings.target}</output><button data-pa="tplus" aria-label="Raise target" ${v.settings.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button><span class="pill">points</span></div>
+    ${helpHTML('pl-help-target', 'The first player to reach this score wins the game.', `The range is ${E.MIN_TARGET} to ${E.MAX_TARGET} points. If two players reach it together, the game goes on with a tiebreak round.`, 'the target score')}`}`
+    : `<p class="note">${v.settings.mode === 'grid' ? 'Grid' : 'Classic'} mode, ${deal ? 'deal only' : `first to ${v.settings.target} points, ${E.lapsLabel(v.settings.laps)} of clues`}. Waiting for the Host to start.</p>`;
+  const seats = `<span class="eyebrow">Seat order</span>${host ? helpHTML('pl-help-seats', 'Clue turns go round the table in this order. Match how everyone is sitting.', 'You can move people up or down at any time, even in the middle of a game, from the menu. The player whose turn it is keeps their turn, and clues already given stand.', 'seat order') : '<p class="note">Clue turns go round the table in this order. The Host can change it.</p>'}${seatingHTML(v.players, { attr: host ? 'data-pa="seatmove"' : '', who: v.me.id })}`;
   return `${stage('felt', `<span class="eyebrow">Room code</span><div class="roomcode">${esc(v.code)}</div>
     <button type="button" class="qr-tap" data-pa="qrfull" aria-label="Show the join QR code full screen">${qrSvg(link, `QR code to join room ${v.code}`)}</button>
     <div class="row2 qrbtns"><button class="mbtn" data-pa="qrfull">Full screen</button><button class="mbtn" data-pa="copy">Copy link</button></div>
     <p class="note linkline">${esc(link)}</p>`)}
   ${stage('spy', `<span class="eyebrow">${n} of ${E.MAX_PLAYERS} players</span><div class="plist">${rows}</div>${host && need > 0 ? `<p class="note">You need ${MIN_PLAYERS} players to start. ${need} more to go.</p>` : ''}`)}
+  ${stage('spy', seats)}
   ${stage('felt', setup)}`;
 }
 
@@ -302,9 +309,19 @@ export function html() {
 export function menuSheet() {
   const v = P?.view, host = v && isHost(v) && v.phase !== 'ended';
   const conf = P.confirmRestart ? `<div class="confirm"><p>Restart the game for everyone? You all go back to the lobby with the same players and settings. Scores will be lost.</p><div class="row2"><button class="mbtn danger" data-pa="restartYes">Restart game</button><button class="mbtn" data-pa="restartNo">Keep playing</button></div></div>` : P.confirmEnd ? `<div class="confirm"><p>End the game for everyone? Scores will be lost.</p><div class="row2"><button class="mbtn danger" data-pa="endYes">End game</button><button class="mbtn" data-pa="endNo">Keep playing</button></div></div>` : '';
-  return `<h2>Menu</h2><div class="menu"><button class="mbtn" data-act="faq">Rules &amp; FAQ</button><button class="mbtn" data-act="settings">Settings</button>
+  return `<h2>Menu</h2><div class="menu"><button class="mbtn" data-act="faq">Rules &amp; FAQ</button><button class="mbtn" data-act="seating">Seat order</button><button class="mbtn" data-act="settings">Settings</button>
     ${host ? '<button class="mbtn" data-pa="restartAsk">Restart game</button><button class="mbtn danger" data-pa="endAsk">End game</button>' : ''}<button class="mbtn" data-pa="leave">Leave game</button></div>${conf}
     <button class="mbtn" style="margin-top:14px;justify-content:center" data-act="close">Close</button>`;
+}
+
+// Seat order, open from the menu in any phase. The Host gets the up and down buttons; everyone else reads the order.
+export function seatingSheet() {
+  const v = P?.view;
+  if (!v || !v.players.length) return '<h2>Seat order</h2><p class="note">No game yet.</p><button class="mbtn" style="margin-top:14px;justify-content:center" data-act="seatingback">Back</button>';
+  const host = isHost(v) && v.phase !== 'ended';
+  return `<h2>Seat order</h2>${host ? helpHTML('pl-help-sheet', 'Clue turns go round the table in this order. Move people to match how everyone is sitting.', 'The player whose turn it is keeps their turn. Clues already given stand, and players who have not had their turn this lap follow the new order.', 'seat order') : '<p class="f-help">Clue turns go round the table in this order. Only the Host can change it.</p>'}
+    <div class="sbody">${seatingHTML(v.players, { attr: host ? 'data-pa="seatmove"' : '', who: v.me.id })}</div>
+    <button class="mbtn" style="margin-top:14px;justify-content:center" data-act="seatingback">Back</button>`;
 }
 
 // The winner screen, shown over the page like the pass-the-phone one.
@@ -355,7 +372,9 @@ const A = {
   kick: el => send({ type: 'kick', id: el.dataset.id }),
   mode: el => send({ type: 'settings', mode: el.dataset.mode }),
   play: el => send({ type: 'settings', play: el.dataset.play }),
-  laps: el => send({ type: 'settings', laps: +el.dataset.laps }),
+  seatmove: el => send({ type: 'moveSeat', id: el.dataset.seatId, dir: +el.dataset.dir }),
+  lminus: () => send({ type: 'settings', laps: stepLaps(P.view.settings.laps, -1) }),
+  lplus: () => send({ type: 'settings', laps: stepLaps(P.view.settings.laps, 1) }),
   tminus: () => send({ type: 'settings', target: P.view.settings.target - 1 }),
   tplus: () => send({ type: 'settings', target: P.view.settings.target + 1 }),
   start: () => send({ type: 'start' }),
@@ -444,6 +463,18 @@ export function syncLocals(want) {
   for (const n of want) if (!have.some(p => key(p.name) === key(n)) && !(P.sent[key(n)] > now - 3000)) { P.sent[key(n)] = now; send({ type: 'addLocal', name: n }); }
 }
 export const kickPlayer = id => send({ type: 'kick', id });
+// Put the room's seat order in line with the names in the order the setup shows them. Sends the whole order, so sending it twice is harmless.
+export function syncSeating(names) {
+  const v = P?.view;
+  if (!P?.setup || !v || v.phase !== 'lobby' || !v.me.host || ws?.readyState !== 1) return;
+  const key = n => n.toLowerCase(), byName = new Map(v.players.map(p => [key(p.name), p.id]));
+  const want = [...new Set(names.map(n => byName.get(key(n))).filter(Boolean))];
+  const order = [...want, ...v.players.map(p => p.id).filter(id => !want.includes(id))];
+  if (order.every((id, i) => id === v.players[i].id)) return;
+  const k = order.join(','); if (P.seatsSent?.key === k && Date.now() - P.seatsSent.at < 2000) return;
+  P.seatsSent = { key: k, at: Date.now() };
+  send({ type: 'setSeats', order });
+}
 export const applySettings = st => {
   const v = P?.view, key = `${st.mode}:${st.target}:${st.laps}:${st.play}`;
   if (!v || v.phase !== 'lobby' || ws?.readyState !== 1 || ['mode', 'target', 'laps', 'play'].every(k => v.settings[k] === st[k])) return;
