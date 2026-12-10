@@ -22,10 +22,6 @@ h1,h2,.phase-title,.block-title{font-family:var(--f-display-font);font-weight:80
 @keyframes qn-flutter{0%,56%,100%{transform:none}64%{transform:skewY(-9deg) scaleX(.93)}72%{transform:skewY(7deg) scaleX(1.04)}80%{transform:skewY(-5deg) scaleX(.97)}88%{transform:skewY(3deg)}}
 @media (max-width:640px){.bg-sky{width:130vw;height:34vh;opacity:.5}}
 
-/* ---- home: Mafia structure. Actions on the left, title and logo on the right, then suggestions and footer */
-.home-art{width:auto;max-width:100%;padding:var(--f-s3);margin:var(--f-s2) 0 0;flex-wrap:nowrap;background:var(--f-surface);border-radius:var(--f-r-inset)}
-.home-art .hseal{flex:0 0 auto;width:calc((100% - 4 * var(--f-s2)) / 5);height:auto;aspect-ratio:1;max-width:76px;font-size:clamp(1rem,5vw,1.6rem)}
-.home-art .hseal svg,.home-art .hseal .ico{width:56%;height:56%}
 
 /* ---- more games */
 .more-grid{display:grid;gap:var(--f-s3);grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
@@ -118,7 +114,7 @@ h1,h2,.phase-title,.block-title{font-family:var(--f-display-font);font-weight:80
 .fx-off [data-card],.fx-off .role-token{transform:none!important}
 .fx-off ::view-transition-old(step),.fx-off ::view-transition-new(step){animation:none!important}
 
-/* ---- hero castle tower with a pennant that ripples every 5s (transform only), idle between */
+/* ---- the home crest's pennant: transform only, holds still */
 .pennant{transform-box:view-box;transform-origin:27px 10px;animation:none} /* holds its resting pose (400ms motion budget, 2026-10-29) */
 @keyframes qn-pennant{0%,30%,100%{transform:none}42%{transform:skewY(-12deg) scaleX(.8)}54%{transform:skewY(9deg) scaleX(1.12)}66%{transform:skewY(-8deg) scaleX(.88)}78%{transform:skewY(5deg) scaleX(1.05)}90%{transform:skewY(-2deg) scaleX(.98)}}
 @media (prefers-reduced-motion:reduce){.pennant{animation:none!important}}
@@ -163,7 +159,7 @@ h1,h2,.phase-title,.block-title{font-family:var(--f-display-font);font-weight:80
 /* ---- home, desktop: one centred container in two uneven columns (7fr / 5fr). The masthead leads on the left with the Host
    table (the one primary) beside it; How to play sits under the masthead, Join, Rules and More from Game Night under Host;
    the footer runs the full container. .home-paths dissolves so its children take grid areas; DOM and phone stay as they are.
-   The castle backdrop steps out on the desktop home: the tower in the masthead carries the castle there. */
+   The castle backdrop steps out on the home and play screens (rule below the reading pages). */
 
 /* more-pill: on phones Tools is a pill in the tab bar (not a tab); Table Tools opens in a sheet that grows out of it
    (js/more-pill.js, FLIP on transform + opacity). Opaque, no backdrop-filter. The sheet has no CSS entrance, so a live
@@ -191,21 +187,12 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 
 /* the hub's box look on the home panels: a heavy ink edge and a hard shadow, the same as Mafia Night. Quest keeps its navy and gold. */
 
-/* ---- Quest scenery and the shield mascot. The compass turns slowly behind the page (an exempt ambient loop, AGENTS.md). ---- */
+/* ---- Quest scenery. The compass turns slowly behind the page (an exempt ambient loop, AGENTS.md). ---- */
 .wrap{position:relative;z-index:1}
 .bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:var(--f-ink);opacity:.06}
 .bg-scene .bg-compass{position:absolute;top:-6%;left:-14%;width:min(60vw,20rem);height:auto;animation:compass-sway 18s ease-in-out infinite alternate}
 @keyframes compass-sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-.shield{display:block;height:auto;margin:0;cursor:pointer;touch-action:manipulation}
-.sh-body{fill:var(--f-accent);stroke:var(--f-ink);stroke-width:3;stroke-linejoin:round}
-.sh-band{fill:#1D1D68}
-.sh-eye{fill:var(--f-ink);transform-box:fill-box;transform-origin:center}
-.sh-mouth{stroke:var(--f-ink);stroke-width:3}
-.shield.wiggle{animation:shield-wiggle 380ms var(--f-ease) 1 both;transform-origin:50% 90%}
-.shield.blink .sh-eye{animation:shield-blink 260ms var(--f-ease) 1 both}
-@keyframes shield-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(5deg)}}
-@keyframes shield-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
-@media (prefers-reduced-motion:reduce){.bg-scene .bg-compass,.shield.wiggle,.shield.blink .sh-eye{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.bg-scene .bg-compass{animation:none !important}}
 
 /* ======================================================================================
    The design standard (docs/design-standard.md). The kit draws the shell, buttons, fields, cards, sheets, lists and
@@ -245,15 +232,15 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 
 /* home: the hero is the one accent surface; the side pane holds Host, Join, How to play and the links */
 .home-brand{display:flex;align-items:flex-end;gap:var(--f-s3)}
-.home-brand .shield{width:84px;height:84px}
-.home-brand .tower{width:40px;height:60px}
 .home-paths .f-card > .f-btn{justify-self:stretch}
-.code-input{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:700}
+.code-input{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:700;font-size:var(--f-fs-lg)}
 .resume-row{display:flex;align-items:center;gap:var(--f-s2);margin:0}
 .resume{flex:1;display:inline-flex;align-items:center;gap:var(--f-s2);min-height:var(--f-tap);color:var(--f-ink)}
 
 /* rules, FAQ and join: reading pages. The castle scenery is not drawn behind them, so it never sits under text. */
 body:has(main.faq,main.rules-page,main.join) :is(.bg-art,.bg-scene){display:none}
+/* home and play screens: the castle stepped out. It showed through the gaps between boxes and behind How to play. */
+body:has(main.home,.layout:not(.is-screen)) :is(.bg-art,.bg-scene){display:none}
 .crumbs{display:flex;flex-wrap:wrap;gap:0 var(--f-s4);margin:0;font-size:var(--f-fs-sm);font-weight:700}
 .crumbs a{display:inline-flex;align-items:center;min-height:var(--f-tap);color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
 .rules-sec{display:grid;gap:var(--f-s3)}
@@ -275,14 +262,30 @@ body:has(main.faq,main.rules-page,main.join) :is(.bg-art,.bg-scene){display:none
 .home .f-hero{justify-items:start}
 .home .wordmark{font-size:var(--f-fs-3xl);line-height:.95;letter-spacing:-.04em;color:var(--f-on-accent)}
 .home .f-hero .f-lede,.home .f-hero .f-text{color:var(--f-on-accent)}
-.home .home-art{width:100%;padding:0;margin:0;background:none;gap:var(--f-s2)}
-.home .hseal.wait{box-shadow:inset 0 0 0 3px var(--f-on-accent);color:var(--f-on-accent)}
-.home .sh-body{fill:#F6E7B0;stroke:var(--f-on-accent)}
-.home .sh-eye{fill:var(--f-on-accent)}
-.home .sh-mouth{stroke:var(--f-on-accent)}
-.join-row{display:flex;gap:var(--f-s2);align-items:flex-end}
-.join-row .f-field{flex:1}
-.join-row .f-btn{min-height:var(--f-btn-h)}
+/* the crest and the sample track: one drawn set (24-unit grid, round joins, about 3px rendered stroke, the kit border) */
+.home-brand{display:flex;align-items:flex-end}
+.home-crest{display:block;width:88px;height:110px;overflow:visible}
+.home-crest :is(path,circle){stroke-linejoin:round;stroke-linecap:round}
+.crest-edge,.crest-staff{fill:none;stroke:var(--f-on-accent);stroke-width:1.6}
+.crest-flag{fill:var(--f-on-accent)}
+.crest-loyal{fill:var(--blue-block)} .crest-evil{fill:var(--red-block)}
+.crest-charge{fill:none;stroke:var(--card);stroke-width:2.6}
+.crest-charge circle{fill:var(--card);stroke:none}
+.qi{display:block;width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.qi circle{fill:currentColor;stroke:none}
+.home .home-art{width:100%;margin:0;display:grid;gap:var(--f-s3)}
+.hq-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s2);max-width:26rem}
+.hq{display:grid;justify-items:center;gap:var(--f-s1);min-width:0}
+.hseal{display:grid;place-items:center;box-sizing:border-box;width:100%;max-width:64px;aspect-ratio:1;border-radius:var(--f-r-round);border:var(--f-border) solid var(--f-on-accent);color:var(--card);font:800 var(--f-fs-lg)/1 var(--f-display-font);font-variant-numeric:tabular-nums}
+.hseal.ok{background:var(--blue-block)} .hseal.bad{background:var(--red-block)}
+.hseal.now,.hseal.wait{background:none;color:var(--f-on-accent)}
+.hseal.wait{border-style:dashed}
+.hq-lbl{font-size:var(--f-fs-sm);font-weight:700;color:var(--f-on-accent);text-align:center}
+.hq-cap{margin:0;max-width:40ch;font-size:var(--f-fs-sm);color:var(--f-on-accent);text-wrap:pretty}
+@media (min-width:60rem){.home-crest{width:112px;height:140px}}
+/* Join matches Host: a full-width field, then a full-width button, both one height */
+.home-paths .f-card > .f-btn{min-height:var(--f-btn-h)}
+.home-paths .f-card > p{text-wrap:pretty;max-width:56ch}
 .home .how{padding-left:1.25rem}
 .f-header--std .f-header-home,.f-header--std .f-header-help{white-space:nowrap}
 .f-header-actions .phase-badge{flex:none;max-width:none}
