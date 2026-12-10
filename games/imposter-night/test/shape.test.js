@@ -37,20 +37,18 @@ test('deploy is blocked until the tests pass', () => {
 
 // docs/design-standard.md: every page and screen wears the same top bar (All games, the name, Help), and every screen
 // is the kit's two-pane frame, so a laptop gets the width and not a phone strip in the middle.
-test('the standard top bar and the two-pane frame are on every page and screen', () => {
-  const bar = read('public/js/header.js');
-  assert.match(bar, /<header class="f-header f-header--std">/);
-  assert.match(bar, /class="f-header-home" href="https:\/\/gamenight\.hatethespurs\.com\/"/);
-  assert.match(bar, /class="f-header-help" href="\/help"/);
-  for (const page of ['public/help.html', 'public/404.html']) {
+test('the kit top bar and footer are on every page, home is the kit template, and screens use the two-pane frame', () => {
+  for (const page of ['public/index.html', 'public/help.html', 'public/404.html', 'public/credits.html']) {
     const html = read(page);
     assert.match(html, /<body class="f-std">/, page);
-    assert.match(html, /<header class="f-header f-header--std">[\s\S]*f-header-home[\s\S]*f-header-help[\s\S]*<\/header>/, page);
-    assert.match(html, /<main id="main"/, page);
+    assert.match(html, /<!-- gk-header \{"name":"Imposter Night"\} --><header class="f-header f-header--game">[\s\S]*f-header-gn[\s\S]*f-header-help[\s\S]*<!-- \/gk-header -->/, page);
+    assert.match(html, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">[\s\S]*href="\/credits"[\s\S]*Made by hatethespurs/, page);
+    assert.doesNotMatch(html, /All games/, page);
   }
   assert.match(read('public/index.html'), /<body class="f-std">\s*<a class="f-skip" href="#main">/);
   const app = read('public/js/app.js');
-  assert.match(app, /app\.replaceChildren\(topBar\(openHelp\), /);
+  assert.match(app, /homeHtml\(\{/);
+  assert.match(app, /document\.querySelector\('\.f-header-help'\)\?\.addEventListener\('click'/);
   assert.match(app, /class: `f-wrap\$\{play \? ' f-wrap--play' : ''\}`/);
   assert.doesNotMatch(app, /class: 'wrap/);
   assert.doesNotMatch(read('public/styles.css'), /\.wrap\{/);

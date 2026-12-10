@@ -1,35 +1,5 @@
 [
   {
-    "app": "games/brass-wallet",
-    "rule": "forbidden-root-var",
-    "note": "styles.css",
-    "count": 13
-  },
-  {
-    "app": "games/brass-wallet",
-    "rule": "own-button",
-    "note": "404.html",
-    "count": 1
-  },
-  {
-    "app": "games/brass-wallet",
-    "rule": "own-button",
-    "note": "js/app.js",
-    "count": 21
-  },
-  {
-    "app": "games/brass-wallet",
-    "rule": "own-header",
-    "note": "404.html",
-    "count": 1
-  },
-  {
-    "app": "games/brass-wallet",
-    "rule": "own-header",
-    "note": "js/app.js",
-    "count": 1
-  },
-  {
     "app": "games/hub",
     "rule": "forbidden-root-var",
     "note": "error.css",

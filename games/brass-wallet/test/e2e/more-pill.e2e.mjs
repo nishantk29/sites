@@ -34,7 +34,7 @@ async function pillLayout(p, who, w, h) {
   L.check(`${who} ${w}: the pill is visible and says Menu`, (await page.locator('.more-pill').isVisible()) && (await page.locator('.more-pill').innerText()).trim() === 'Menu');
   L.check(`${who} ${w}: the pill is at least 44x44`, box.width >= 44 && box.height >= 44, `${box.width}x${box.height}`);
   L.check(`${who} ${w}: the pill is inside the viewport`, box.x >= 0 && box.x + box.width <= w && box.y >= 0 && box.y + box.height <= h);
-  const btn = await page.locator('.dock .btn').first().boundingBox();
+  const btn = await page.locator('.dock .f-btn').first().boundingBox();
   if (btn) L.check(`${who} ${w}: the pill sits above the dock button without covering it`, box.y + box.height <= btn.y, `pill ends ${box.y + box.height}, button starts ${btn.y}`);
   const fl = await page.evaluate(() => {
     const f = document.createElement('p'); f.className = 'flash'; f.textContent = 'You’re offline. Reconnecting…';

@@ -345,6 +345,12 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
   .f-home{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-section-gap)}
 }
+/* on a laptop a short home screen sits in the middle of the space between the top bar and the footer, not under the
+   top bar with a blank band above the footer. The two columns stay top-aligned with each other. Phones are unchanged. */
+@media (min-width:60rem){
+  .f-std:has(> .f-footer--game) :has(> .f-home),.f-std:has(> .f-footer--game) > :has(.f-home){flex:1 0 auto;display:flex;flex-direction:column}
+  .f-std:has(> .f-footer--game) .f-home{flex:1 0 auto;align-content:center}
+}
 @media (min-width:60rem){
   .f-home__mascot{width:7.5rem;height:7.5rem}
   .f-home__title{font-size:clamp(3rem,1rem + 4vw,5rem)}

@@ -41,6 +41,7 @@ Inspired by:
 Reused code, fonts and data:
 
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 An unofficial companion app. It uses no Roxley art and copies no rules text; the numbers come from the Roxley rulebook v2018.11 (per the README). scripts/fonts/src holds Bitter, which is not shipped in public/.
 
@@ -145,6 +146,7 @@ Inspired by:
 Reused code, fonts and data:
 
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 The repo compares Imposter Night with The Odd Card and Mafia Night but names no source game. The drawing-and-vote mechanic is not credited until the author confirms an inspiration.
 

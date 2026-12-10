@@ -74,6 +74,7 @@ test('template rules: the kit blocks pass, missing blocks, All games links, rest
   assert.equal(C.allGamesLink('index.html', page), 0);
   assert.equal(C.templateShell('help.html', '<header class="f-header f-header--std"></header>'), 2);
   assert.equal(C.templateShell('js/app.js', ''), 0);
+  assert.equal(C.templateShell('index.html', '<head><!-- gk-footer {} --></head><body><!-- gk-header {} --></body>'), 1, 'a footer block in <head> counts as missing');
   assert.equal(C.allGamesLink('js/app.js', '<a class="f-btn f-btn--secondary" href="/">All games</a>'), 1);
   assert.equal(C.allGamesLink('js/app.js', '// the old All games link is gone'), 0);
   assert.equal(C.templateRestyle('styles.css', '.f-home__hero{padding:0} .x{color:red} @media (min-width:60rem){.f-header .y{gap:0}}'), 2);

@@ -3,6 +3,8 @@
   "games": [
     "games/bluff-dice",
     "games/clue-board",
-    "games/two-truths"
+    "games/two-truths",
+    "games/imposter-night",
+    "games/brass-wallet"
   ]
 }

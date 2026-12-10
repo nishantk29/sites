@@ -43,14 +43,14 @@ a{color:inherit;text-underline-offset:3px}
 .label{margin:0;font-size:var(--f-fs-xs);font-weight:700;letter-spacing:0}
 .status{margin:0;font-weight:700;font-size:var(--f-fs-md)}
 .big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:clamp(2.2rem,11vw,4rem);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
-.plain{margin:0;padding-left:1.25rem;display:grid;gap:var(--f-s2);line-height:1.45}
+.plain{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s2);line-height:1.45}
 .steps{font-size:var(--f-fs-md)}
 .steps strong{font-weight:800}
 .goal{font-weight:700}
 
 .hero{justify-items:start;gap:var(--f-s4)}
 .hero .lede{font-weight:500}
-.hero-mark{width:5rem;height:5rem;padding:.5rem;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);box-shadow:5px 5px 0 var(--f-ink);fill:var(--f-ink);stroke:none}
+.hero-mark{width:5rem;height:5rem;padding:var(--f-s2);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);box-shadow:5px 5px 0 var(--f-ink);fill:var(--f-ink);stroke:none}
 .hero-mark .mk-paper{fill:#FFFDF7;stroke:var(--f-ink);stroke-width:2.5}
 .hero-mark .mk-line{fill:none;stroke:var(--f-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 /* on the accent hero the mark drops its own box, so the page keeps one accent surface */
@@ -100,7 +100,7 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 /* voting */
 .votes{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
 .vote{width:100%;justify-content:flex-start;text-align:left;gap:var(--f-s3);padding:var(--f-s2) var(--f-s3);min-height:3.5rem}
-.vname{display:grid;gap:2px;font-size:var(--f-fs-md);overflow-wrap:anywhere}
+.vname{display:grid;gap:var(--f-s1);font-size:var(--f-fs-md);overflow-wrap:anywhere}
 .vname small{font-size:var(--f-fs-xs);font-weight:500}
 
 /* scores */
@@ -129,3 +129,8 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 @media (orientation:landscape) and (max-height:36rem){
   .f-pane--lead .wordmark{font-size:2.75rem}
 }
+
+/* Smudge, the home-screen mascot (js/mascot.js) */
+.in-paper{fill:#FFFDF7;stroke:#1B1A17;stroke-width:4}
+.in-line{fill:none;stroke:#1B1A17;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.in-eye,.in-leg{fill:#1B1A17}

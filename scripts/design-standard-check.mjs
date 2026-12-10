@@ -175,7 +175,10 @@ export function siteSpacing(file, text) {
 const PAGES = ['index.html', 'help.html', '404.html', 'credits.html'];
 export function templateShell(file, text) {
   if (!PAGES.includes(file)) return 0;
-  return (text.includes('<!-- gk-header ') ? 0 : 1) + (text.includes('<!-- gk-footer ') ? 0 : 1);
+  // both blocks sit in <body>, the top bar before the footer
+  const body = text.slice(Math.max(0, text.search(/<body[\s>]/)));
+  const top = body.indexOf('<!-- gk-header '), foot = body.indexOf('<!-- gk-footer ');
+  return (top >= 0 ? 0 : 1) + (foot >= 0 && foot > top ? 0 : 1);
 }
 
 export function allGamesLink(file, text) {
