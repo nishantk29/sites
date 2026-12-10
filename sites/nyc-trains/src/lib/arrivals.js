@@ -3,16 +3,36 @@ export const MAX_AHEAD_S = 90 * 60;
 export const GRACE_S = 30; // keep a train that is "arriving now" for a few seconds
 export const PER_GROUP = 3;
 
-const DIR_LABEL = { N: 'Uptown', S: 'Downtown' };
+const DIR_LABEL = { N: 'Uptown', S: 'Downtown', W: 'Westbound', E: 'Eastbound' };
+
+// Lines that don't run uptown/downtown through Manhattan get their own direction names.
+// GTFS "N" is the line's northern or Manhattan-side terminal. Keyed by line (7X is the 7 express).
+const LINE_DIRS = {
+  7: { N: 'To Flushing', S: 'To Manhattan' },
+  L: { N: 'To Manhattan', S: 'To Canarsie' },
+  G: { N: 'To Queens', S: 'To Brooklyn' },
+  GS: { N: 'To Times Sq', S: 'To Grand Central' },
+  FS: { N: 'To Franklin Av', S: 'To Prospect Park' },
+  H: { N: 'To Broad Channel', S: 'To Rockaway Park' },
+};
+const lineOf = (route) => (route === '7X' ? '7' : route);
+
+/** Direction key and label for a subway route and GTFS direction letter. */
+export function subwayDir(route, d) {
+  const own = LINE_DIRS[lineOf(route)];
+  return own ? { dir: `${lineOf(route)}${d}`, dirLabel: own[d] || '' } : { dir: d, dirLabel: DIR_LABEL[d] || '' };
+}
 
 /**
  * @param {Array<import('./decode.js').CompactFeed>} feeds compact feeds that may serve this station
  * @param {{ sys: 'subway'|'lirr', stopIds: string[] }} station
  * @param {number} now epoch seconds
  * @param {(stopId: string, sys: 'subway'|'lirr') => string} nameOf stop_id in that system -> station name ('' if unknown)
+ * @param {(stopId: string) => number|undefined} [lonOf] LIRR stop_id -> longitude, to split trains west and east
  * @returns {Array<{ route: string, dir: string, dirLabel: string, headsign: string, times: number[] }>}
  */
-export function arrivalsFor(feeds, station, now, nameOf) {
+export function arrivalsFor(feeds, station, now, nameOf, lonOf = () => undefined) {
+  const here = station.sys === 'lirr' ? station.lon : undefined;
   const groups = new Map();
   const wanted = station.sys === 'subway'
     ? station.stopIds.flatMap((id) => [`${id}N`, `${id}S`])
@@ -23,10 +43,16 @@ export function arrivalsFor(feeds, station, now, nameOf) {
       for (const [route, t, last] of feed.arrivals[stopId] || []) {
         const secs = t - now;
         if (secs < -GRACE_S || secs > MAX_AHEAD_S) continue;
-        const dir = station.sys === 'subway' ? stopId.slice(-1) : '';
+        let dir = '', dirLabel = '';
+        if (station.sys === 'subway') ({ dir, dirLabel } = subwayDir(route, stopId.slice(-1)));
+        else {
+          // LIRR feeds carry no direction: compare the last stop's longitude with this station's.
+          const there = lonOf(last);
+          if (Number.isFinite(here) && Number.isFinite(there) && there !== here) { dir = there < here ? 'W' : 'E'; dirLabel = DIR_LABEL[dir]; }
+        }
         const headsign = nameOf(station.sys === 'subway' ? last.replace(/[NS]$/, '') : last, station.sys) || last;
         const key = `${route}|${dir}|${headsign}`;
-        if (!groups.has(key)) groups.set(key, { route, dir, dirLabel: DIR_LABEL[dir] || '', headsign, times: [] });
+        if (!groups.has(key)) groups.set(key, { route, dir, dirLabel, headsign, times: [] });
         groups.get(key).times.push(Math.max(0, secs));
       }
     }

@@ -113,7 +113,7 @@ test('remove button tooltip: keyboard focus, Escape, re-render, reduced motion, 
   await expect(remove).not.toHaveAttribute('aria-describedby', /./);
   expect(await tip.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s');
   expect(await tip.evaluate((el) => { const s = getComputedStyle(el); return [s.borderRadius, s.padding, s.fontWeight]; }))
-    .toEqual(['8px', '6px 10px', '600']);
+    .toEqual(['8px', '8px 12px', '600']);
   expect(await tip.evaluate((el) => !!el.closest('#cards'))).toBe(false);
   const box = await remove.boundingBox();
   expect(box.width).toBeGreaterThanOrEqual(44);
@@ -144,4 +144,21 @@ test('security headers on HTML, static assets and the API', async ({ request }) 
     expect(h['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
     expect(h['content-security-policy'], path).toBe("frame-ancestors 'none'");
   }
+});
+
+test('an unknown saved stop gets its own message and the other stops still load (audit T1)', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('nyc-trains:stops', JSON.stringify(['sub:127', 'path:HOB', 'sub:ZZZ'])));
+  await page.goto('/');
+  await expect(page.locator('[data-station-id="sub:127"]')).toHaveAttribute('data-status', /ok|partial/, { timeout: 15_000 });
+  await expect(page.locator('[data-station-id="path:HOB"]')).toHaveAttribute('data-status', 'ok');
+  await expect(page.locator('[data-station-id="sub:ZZZ"] [data-testid="unknown"]')).toContainText('no longer in our station list');
+  await expect(page.locator('#callout')).toBeHidden();
+});
+
+test('station names keep the width on phones: later times sit under the next one', async ({ page }) => {
+  await page.goto('/');
+  const row = page.locator('[data-station-id="sub:127"] [data-testid="arrival"]').first();
+  await expect(row).toBeVisible({ timeout: 15_000 });
+  const [rowBox, timesBox] = await Promise.all([row.boundingBox(), row.locator('.times').boundingBox()]);
+  expect(timesBox.width).toBeLessThan(rowBox.width * 0.32);
 });
