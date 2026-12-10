@@ -1,0 +1,490 @@
+[
+  {
+    "brand": "Apple",
+    "model": "iPhone 18 Pro",
+    "aliases": [],
+    "category": "Phone",
+    "docs": [
+      {
+        "type": "other",
+        "lang": "en",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/iphone-18-pro-info.pdf",
+        "bytes": 107027,
+        "checked": "2026-12-10",
+        "title": "Info sheet"
+      }
+    ],
+    "support_url": "https://support.apple.com/en-us/guide/iphone/welcome/27/ios/27"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple Watch Series 12",
+    "aliases": [
+      "Watch Series 12"
+    ],
+    "category": "Smartwatch",
+    "docs": [
+      {
+        "type": "other",
+        "lang": "en",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/apple-watch-s12-info.pdf",
+        "bytes": 123430,
+        "checked": "2026-12-10",
+        "title": "Info sheet"
+      }
+    ],
+    "support_url": "https://support.apple.com/en-us/guide/watch/welcome/27/watchos/27"
+  },
+  {
+    "brand": "Apple",
+    "model": "MacBook Air (13-inch, M4, 2025)",
+    "aliases": [
+      "MacBook Air M4"
+    ],
+    "category": "Laptop",
+    "docs": [
+      {
+        "type": "other",
+        "lang": "en",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/macbook-air-13inch-m4-2025-info.pdf",
+        "bytes": 72027,
+        "checked": "2026-12-10",
+        "title": "Info sheet"
+      }
+    ],
+    "support_url": "https://support.apple.com/en-us/docs/mac/301086"
+  },
+  {
+    "brand": "Apple",
+    "model": "MacBook Pro (14-inch, 2021)",
+    "aliases": [
+      "MacBook Pro 14 M1 Pro",
+      "MacBook Pro M1 Pro"
+    ],
+    "category": "Laptop",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/start/ma2039_macbook-pro-14inch-2021-qsg.pdf",
+        "bytes": 143538,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://support.apple.com/en-us/docs/mac/300451"
+  },
+  {
+    "brand": "Apple",
+    "model": "iPad Pro 11-inch (4th generation)",
+    "aliases": [
+      "iPad Pro 11 4th gen"
+    ],
+    "category": "Tablet",
+    "docs": [
+      {
+        "type": "other",
+        "lang": "en",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/ma2109_ipad-pro-11inch-4gen-034-05977-info.pdf",
+        "bytes": 189109,
+        "checked": "2026-12-10",
+        "title": "Info sheet"
+      }
+    ],
+    "support_url": "https://support.apple.com/en-us/docs/ipad/300905"
+  },
+  {
+    "brand": "Amazon",
+    "model": "Kindle (11th Gen, 2024)",
+    "aliases": [
+      "Kindle 2024"
+    ],
+    "category": "E-reader",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "url": "https://d1ergij2b6wmg5.cloudfront.net/Ereader/QSG/Kindle+Gen+11-2024/22-003837-01_Kindle_Gen11_2024_Online_QSG_EU-CA.pdf",
+        "bytes": 876914,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://d1ergij2b6wmg5.cloudfront.net/kug/kindle_11th_2024/v1/en-US/html/kug.html"
+  },
+  {
+    "brand": "Sceptre",
+    "model": "E248W-19203R",
+    "aliases": [
+      "E248W"
+    ],
+    "category": "Monitor",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://www.sceptre.com/g_clump/pub/Manuals/LEDMONITOR/E248W-19203R-UM%20-%20v20201111.pdf",
+        "bytes": 11208042,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://www.sceptre.com/product/search_support.html?search"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple TV 4K (3rd generation)",
+    "aliases": [
+      "Apple TV 4K"
+    ],
+    "category": "Streaming player",
+    "docs": [
+      {
+        "type": "other",
+        "lang": "en",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/ma2114_appletv-4k-3gen-info.pdf",
+        "bytes": 123204,
+        "checked": "2026-12-10",
+        "title": "Info sheet"
+      }
+    ],
+    "support_url": "https://support.apple.com/en-us/docs/apple-tv/300901"
+  },
+  {
+    "brand": "Klipsch",
+    "model": "Flexus CORE 200",
+    "aliases": [
+      "Flexus Core 200"
+    ],
+    "category": "Soundbar",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://d2um2qdswy1tb0.cloudfront.net/product-manuals/Flexus-Core-200-Manual.pdf?v=1772126144",
+        "bytes": 6844510,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://www.klipsch.com/products/flexus-core-200"
+  },
+  {
+    "brand": "Apple",
+    "model": "AirPods Pro 3",
+    "aliases": [],
+    "category": "Earbuds",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/start/airpods-pro-3-qsg.pdf",
+        "bytes": 320401,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://support.apple.com/en-us/docs/airpods/301265"
+  },
+  {
+    "brand": "Apple",
+    "model": "AirPods 4 with Active Noise Cancellation",
+    "aliases": [
+      "AirPods 4 ANC"
+    ],
+    "category": "Earbuds",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/start/airpods-4-ANC-qsg.pdf",
+        "bytes": 243662,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://support.apple.com/en-us/docs/airpods/301051"
+  },
+  {
+    "brand": "Apple",
+    "model": "AirPods Pro (2nd generation)",
+    "aliases": [
+      "AirPods Pro 2"
+    ],
+    "category": "Earbuds",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/start/ma2099_airpods-pro-2gen-qsg.pdf",
+        "bytes": 353292,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://support.apple.com/en-us/docs/airpods/300882"
+  },
+  {
+    "brand": "OneOdio",
+    "model": "Studio Pro 10",
+    "aliases": [
+      "Pro-10",
+      "Pro 10"
+    ],
+    "category": "Headphones",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://cdn.shopify.com/s/files/1/2317/1601/files/Pro-10_20240508.pdf?v=1715839790",
+        "bytes": 17458963,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://www.oneodio.com/pages/user-guide"
+  },
+  {
+    "brand": "TP-Link",
+    "model": "Archer BE400",
+    "aliases": [
+      "BE6500"
+    ],
+    "category": "Router",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "url": "https://static.tp-link.com/upload/manual/2025/202501/20250116/7106512027_Archer%20BE400%201.0_QIG_V2.pdf",
+        "bytes": 23568239,
+        "checked": "2026-12-10",
+        "title": "Quick installation guide"
+      }
+    ],
+    "support_url": "https://www.tp-link.com/us/support/download/archer-be400"
+  },
+  {
+    "brand": "Amazon",
+    "model": "Echo Show 8 (3rd Gen)",
+    "aliases": [],
+    "category": "Smart display",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "url": "https://d1ergij2b6wmg5.cloudfront.net/S3+Cloudfront/EFD/Echo+Show+8+3rd+Gen/EchoShow8_Gen3_Online_QSG_ENUS.pdf",
+        "bytes": 846022,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://us.amazon.com/gp/help/customer/display.html?nodeId=Tg5QWRNDN7gW3Q968N"
+  },
+  {
+    "brand": "Amazon",
+    "model": "Echo Show 8 (2nd Gen)",
+    "aliases": [],
+    "category": "Smart display",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "url": "https://d1ergij2b6wmg5.cloudfront.net/Echo+Show+8+(2nd+Gen)/Echo+Show+8+(2nd+Generation)_QSG_US.pdf",
+        "bytes": 427877,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=202016340"
+  },
+  {
+    "brand": "Amazon",
+    "model": "Echo Show 5 (3rd Gen)",
+    "aliases": [],
+    "category": "Smart display",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "url": "https://d1ergij2b6wmg5.cloudfront.net/S3+Cloudfront/EFD/Echo+Show+5+3rd+Gen/EchoShow5_Gen3_Online_QSG_EN.pdf",
+        "bytes": 356655,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=202016340"
+  },
+  {
+    "brand": "TP-Link Tapo",
+    "model": "P400M",
+    "aliases": [
+      "Tapo P400M",
+      "P400"
+    ],
+    "category": "Smart plug",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://static.tp-link.com/upload/manual/2024/202403/20240311/1910013636_Tapo%20P400M(US)1.0&1.6_UG_V1.pdf",
+        "bytes": 4780085,
+        "checked": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "brand": "Kasa",
+    "model": "KL125",
+    "aliases": [
+      "KL110",
+      "KL130",
+      "KL135",
+      "KL1XX"
+    ],
+    "category": "Smart bulb",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://static.tp-link.com/upload/manual/2025/202509/20250930/1910013016_KL1XX(US)_UG_V1.pdf",
+        "bytes": 4303069,
+        "checked": "2026-12-10",
+        "title": "User guide for KL110, KL125, KL130 and KL135"
+      }
+    ],
+    "support_url": "https://www.kasasmart.com/us/support"
+  },
+  {
+    "brand": "Amazon Basics",
+    "model": "Smart Plug",
+    "aliases": [],
+    "category": "Smart plug",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://d1ergij2b6wmg5.cloudfront.net/S3+Cloudfront/Smart+Home/Smart+Plug/User+Manuals+and+OSS/PR-LBA9HC7BQF_B0CL9C4PYT+3ASINs+NA_Smart+Plug_UM_V2_B1_Final+web+OS.pdf",
+        "bytes": 1091220,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=TpjzykKMq8dankfOL1"
+  },
+  {
+    "brand": "Apple",
+    "model": "AirTag",
+    "aliases": [],
+    "category": "Tracker",
+    "docs": [
+      {
+        "type": "quick-start",
+        "lang": "en",
+        "url": "https://cdsassets.apple.com/live/6GJYWVAV/start/ma2013_airtag-2021-qsg.pdf",
+        "bytes": 131942,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://support.apple.com/en-us/docs/accessories/300356"
+  },
+  {
+    "brand": "eufy",
+    "model": "SmartTrack Card",
+    "aliases": [
+      "E30",
+      "SmartTrack Card E30"
+    ],
+    "category": "Tracker",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000010986/en_US/000010986.pdf",
+        "bytes": 2876120,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://service.eufy.com/article-description/SmartTrack-Link-User-Manual"
+  },
+  {
+    "brand": "Roborock",
+    "model": "Q7 M5+",
+    "aliases": [
+      "Q7 M5 Plus",
+      "Q7M5+"
+    ],
+    "category": "Robot vacuum",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://support.roborock.com/hc/en-us/article_attachments/46048237000089",
+        "bytes": 998109,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://support.roborock.com/hc/en-us/articles/46048239733273-Roborock-Q7-M5-FCC-User-Manual"
+  },
+  {
+    "brand": "LEVOIT",
+    "model": "Core 200S-P",
+    "aliases": [
+      "Core 200S",
+      "LAP-C201S"
+    ],
+    "category": "Air purifier",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://levoit.com/cdn/shop/files/HEAPAPLVSUS0165Y_0077_0164Y_Core_200S_LAP-C201S-AUSR_Smart_Air_Purifier_manual_US_B0-241111.pdf?v=3085273676247976784",
+        "bytes": 6159906,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://levoit.com/user-manuals"
+  },
+  {
+    "brand": "Raspberry Pi",
+    "model": "Raspberry Pi Zero 2 W",
+    "aliases": [
+      "Pi Zero 2 W",
+      "Zero 2 W"
+    ],
+    "category": "Single-board computer",
+    "docs": [
+      {
+        "type": "spec-sheet",
+        "lang": "en",
+        "url": "https://pip-assets.raspberrypi.com/categories/584-raspberry-pi-zero-2-w/documents/RP-008359-DS-1-raspberry-pi-zero-2-w-product-brief.pdf",
+        "bytes": 1597167,
+        "checked": "2026-12-10",
+        "title": "Product brief"
+      }
+    ],
+    "support_url": "https://www.raspberrypi.com/documentation/computers/getting-started.html"
+  },
+  {
+    "brand": "Keychron",
+    "model": "K5 Max",
+    "aliases": [],
+    "category": "Keyboard",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://cdn.shopify.com/s/files/1/0059/0630/1017/files/Keychron_K5_Max_User_Manual.pdf?v=1704944755",
+        "bytes": 6343720,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://www.keychron.com/pages/keychron-k5-max-user-manual"
+  },
+  {
+    "brand": "Anker",
+    "model": "Zolo Power Bank 10K 30W Magnetic (A1684)",
+    "aliases": [
+      "A1684",
+      "Zolo 10000"
+    ],
+    "category": "Power bank",
+    "docs": [
+      {
+        "type": "user-manual",
+        "lang": "en",
+        "url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000021256/en_US/000021256.pdf",
+        "bytes": 384515,
+        "checked": "2026-12-10"
+      }
+    ],
+    "support_url": "https://ankertechnologycompanyltd.my.site.com/ankerenexternal/s/article/Anker-Zolo-Power-Bank-10K-30W-Magnetic-User-Guide-A1684"
+  }
+]
