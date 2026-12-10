@@ -7,7 +7,7 @@ A phone wallet for the board game Brass: Birmingham. It replaces the paper money
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable%20Objects-SQLite-f38020?style=flat)
 ![PWA](https://img.shields.io/badge/PWA-offline-5a0fc8?style=flat)
-![Tests](https://img.shields.io/badge/tests-82%20passing-2ea44f?style=flat)
+![Tests](https://img.shields.io/badge/tests-89%20passing-2ea44f?style=flat)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-f7df1e?style=flat&logo=javascript&logoColor=black)
 
 <p align="center">
@@ -43,7 +43,7 @@ npm run dev        # wrangler dev on http://localhost:8787
 
 ## Tests
 ```sh
-npm test           # 82 tests across 12 files
+npm test           # 89 tests across 13 files
 ```
 `npm test` runs `node --test` over `test/*.test.js`. It covers the rules and reducer, taking over and handing over the host role, simulated 2, 3 and 4 player games, shared game invariants, duplicate messages, reconnect, safe areas, font subsets, required files and a copy lint.
 
