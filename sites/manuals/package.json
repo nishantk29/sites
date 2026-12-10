@@ -9,7 +9,8 @@
     "dev": "npm run build && wrangler dev --port 8788",
     "test": "npm run build && node --test test/*.test.mjs",
     "verify": "node scripts/verify.mjs",
-    "verify:prune": "node scripts/verify.mjs --prune"
+    "verify:prune": "node scripts/verify.mjs --prune",
+    "e2e": "playwright test"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

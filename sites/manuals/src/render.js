@@ -38,11 +38,36 @@ ${footer({ credits: 'manuals' })}
 </html>`;
 }
 
-function searchForm(q = '', big = false) {
-  return `<form class="find${big ? ' find--big' : ''}" action="/search" method="get" role="search">
-  <label class="nk-search"><span class="sr">Brand or model</span>${MAGNIFIER}<input type="search" name="q" value="${esc(q)}" placeholder="Brand or model, like DDJ-FLX4" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100"${big ? ' autofocus' : ''}></label>
-  <button class="nk-btn nk-btn--primary" type="submit">Find manual</button>
+function searchForm(q = '', big = false, button = true) {
+  return `<form class="find${big ? ' find--big' : ''}${button ? '' : ' find--bare'}" action="/search" method="get" role="search">
+  <label class="nk-search"><span class="sr">Brand or model</span>${MAGNIFIER}<input type="search" name="q" value="${esc(q)}" placeholder="Brand or model, like DDJ-FLX4" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="100"${big ? ' autofocus' : ''}></label>
+  ${button ? '<button class="nk-btn nk-btn--primary" type="submit">Find manual</button>' : ''}
 </form>`;
+}
+
+// Brands grouped by first letter: a jump row, then one collapsed group per letter so a long catalog is not one long column.
+export function letterOf(name) {
+  const c = String(name ?? '').trim().charAt(0).toUpperCase();
+  return /[A-Z]/.test(c) ? c : '#';
+}
+
+export function brandGroups(brands) {
+  const groups = new Map();
+  for (const b of brands) {
+    const k = letterOf(b.name);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(b);
+  }
+  const keys = [...groups.keys()].sort((a, b) => (a === '#') - (b === '#') || a.localeCompare(b));
+  const jump = `<nav class="jump" aria-label="Jump to a letter"><ul>${keys.map((k) => `<li><a href="#brands-${k === '#' ? 'other' : k}" aria-label="Brands starting with ${k === '#' ? 'a number or symbol' : k}">${k}</a></li>`).join('')}</ul></nav>`;
+  const sections = keys.map((k) => {
+    const list = groups.get(k);
+    const n = list.length;
+    return `<details class="letter"><summary><span class="letter__mark">${k}</span><span class="count">${n} ${n === 1 ? 'brand' : 'brands'}</span></summary>
+  <ul class="brandlist" id="brands-${k === '#' ? 'other' : k}">${list.map((b) => `<li><a href="/b/${b.slug}">${esc(b.name)}</a> <span class="count">${b.count}</span></li>`).join('')}</ul>
+</details>`;
+  }).join('\n');
+  return `${jump}\n<div class="letters">${sections}</div>`;
 }
 
 // The doc a "Download" button on a result row points at: English user manual first, then any English doc, then the first doc.
@@ -77,7 +102,6 @@ function hit(entry) {
 }
 
 export function home({ entries, brands }) {
-  const brandLinks = brands.map((b) => `<li><a href="/b/${b.slug}">${esc(b.name)}</a> <span class="count">${b.count}</span></li>`).join('');
   const body = `<section class="hero"><div class="wrap narrow">
   <h1 class="display">Find your manual</h1>
   <p class="lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
@@ -86,7 +110,7 @@ export function home({ entries, brands }) {
 </div></section>
 <section class="section"><div class="wrap narrow">
   <h2 class="title3">Browse by brand</h2>
-  <ul class="brandlist">${brandLinks}</ul>
+  ${brandGroups(brands)}
 </div></section>`;
   return layout({ title: 'Manuals: official PDFs, named properly', description: 'Find the maker\'s own manual for your device and download it with a clean file name. No ads, no sign-up.', body });
 }
@@ -143,7 +167,7 @@ export function model(entry) {
   const first = primaryDoc(entry);
   const items = entry.docs.map((d) => docItem(entry, d, d === first)).join('');
   const support = entry.supportUrl
-    ? `<p class="support"><a href="${esc(entry.supportUrl)}" rel="noopener noreferrer">Support page for this ${entry.category ? esc(entry.category.toLowerCase()) : 'product'} ${ARROW}</a></p>`
+    ? `<p class="support"><a href="${esc(entry.supportUrl)}" rel="noopener noreferrer"><span>${esc(entry.brand)} support page for ${esc(entry.model)}</span>${ARROW}</a></p>`
     : '';
   const body = `<section class="hero hero--tight"><div class="wrap narrow">
   <p class="crumbs"><a href="/b/${entry.brandSlug}">${esc(entry.brand)}</a></p>
@@ -162,7 +186,7 @@ export function brandPage({ name, slug, models }) {
   const body = `<section class="hero hero--tight"><div class="wrap narrow">
   <p class="crumbs"><a href="/brands">All brands</a></p>
   <h1 class="title1">${esc(name)}</h1>
-  ${searchForm('')}
+  ${searchForm('', false, false)}
 </div></section>
 <section class="section"><div class="wrap narrow"><ul class="hits">${models.map(hit).join('')}</ul></div></section>`;
   return layout({ title: `${name} manuals | ${SITE}`, description: `Official ${name} manuals as PDFs.`, body });
@@ -172,7 +196,7 @@ export function brandsPage({ brands }) {
   const body = `<section class="hero hero--tight"><div class="wrap narrow">
   <h1 class="title1">All brands</h1>
 </div></section>
-<section class="section"><div class="wrap narrow"><ul class="brandlist">${brands.map((b) => `<li><a href="/b/${b.slug}">${esc(b.name)}</a> <span class="count">${b.count}</span></li>`).join('')}</ul></div></section>`;
+<section class="section"><div class="wrap narrow">${brandGroups(brands)}</div></section>`;
   return layout({ title: `All brands | ${SITE}`, description: 'Every brand in the catalog.', body, current: '/brands' });
 }
 
