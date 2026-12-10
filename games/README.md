@@ -17,4 +17,5 @@ Every Game Night game lives here, one folder each. Live apps keep their own `wra
 | `clue-board` | Live |
 | `imposter-night` | Built, deploy pending (drawing imposter game, rooms and pass the phone) |
 | `code-breaker` | Live (solo Mastermind) |
-| `spark`, `code-duel`, `deduce`, `odd-one-out` | Placeholders (README only) |
+| `odd-one-out` | Live (race to tap the odd item, one phone or rooms) |
+| `spark`, `code-duel`, `deduce` | Placeholders (README only) |

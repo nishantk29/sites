@@ -143,6 +143,18 @@ window.GAMES = [
     mark: '<rect x="11" y="6" width="24" height="34" rx="4" opacity=".55"/><rect x="19" y="10" width="24" height="34" rx="4"/><circle cx="31" cy="26" r="2.6" style="fill:var(--c)"/>'
   },
   {
+    id: "oddout", visible: true, kind: "game",
+    name: "Odd One Out",
+    href: "https://oddoneout.hatethespurs.com",
+    players: "2 to 12 players", min: 2, max: 12,
+    situations: ["big-group", "dinner"], styles: ["one-phone", "own-phones"],
+    tag: "Four items. One doesn't belong. Argue why.",
+    about: "A fast quiz for the same room. Each round shows four items and one doesn't belong. Race to tap the odd one, then the table argues why. You score for speed and for the reason the table likes best. Play ten rounds on one phone passed around, or on everyone's own phone with a room code.",
+    alt: ["Quiz", "Odd one out", "Which one doesn't belong", "Trivia", "Logic"],
+    color: "#0A6E9C", ink: "#FFFFFF",
+    mark: '<rect x="5" y="5" width="16" height="16" rx="3" opacity=".55"/><rect x="27" y="5" width="16" height="16" rx="3" opacity=".55"/><rect x="5" y="27" width="16" height="16" rx="3" opacity=".55"/><rect x="27" y="27" width="16" height="16" rx="3" transform="rotate(14 35 35)"/>'
+    },
+    {
     id: "imposter", visible: true, kind: "game",
     name: "Imposter Night",
     href: "https://imposternight.hatethespurs.com",

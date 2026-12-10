@@ -26,6 +26,7 @@ on:
           - imposter-night
           - last-letter
           - odd-card
+          - odd-one-out
           - quest-night
           - table-questions
           - two-truths
