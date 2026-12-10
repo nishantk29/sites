@@ -294,3 +294,6 @@ body:has(main.home,.layout:not(.is-screen)) :is(.bg-art,.bg-scene){display:none}
   .f-header-title .code{letter-spacing:.04em}
   .f-header-actions .roles-chip{padding:0 var(--f-s1)}
 }
+/* Take over as host: in the page flow above the top bar (not fixed over it), opaque, the button beside the line */
+.banner.takeover{position:relative;top:auto;z-index:1;flex-wrap:wrap;justify-content:space-between;gap:var(--f-s2) var(--f-s3);padding:var(--f-s2) max(var(--f-s4),env(safe-area-inset-left));font-size:var(--f-fs-sm);background:var(--f-bg);border-bottom:var(--f-border) solid var(--f-ink)}
+.banner.takeover .f-btn{flex:none}

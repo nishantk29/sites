@@ -8,6 +8,7 @@ import { glyph } from './glyphs.js';
 import { art } from './art.js';
 import { ROLES, QUEST_SIZES, EVIL_COUNT, roleList, MIN_PLAYERS, MAX_PLAYERS, LANTERN_AFTER } from './rules.js';
 import { makeTable, faqPage, wireFaqSearch } from './table_ui.js';
+import { TAKEOVER_MS } from './table.js';
 import { roleCards, ROLE_CARD, PIECES as CARD_PIECES } from './cards.js';
 import { FAQ } from './faq.js';
 import { fx, dur } from './fx.js';
@@ -165,6 +166,17 @@ const nothingShown = () => !$app.querySelector('main,.layout,.f-header');
 addEventListener('error', (ev) => { if (nothingShown()) crash(); });
 addEventListener('unhandledrejection', (ev) => { if (nothingShown()) crash(); });
 
+// Take over as Host: when the Host's phone has gone, anyone seated sees this, and the button wakes up after the same
+// 15 s the Worker waits (takeoverCheck), so a phone that only blinked gets the chance to come back first.
+function takeoverNote(v) {
+  const h = v.players.find((p) => p.host);
+  if (!h || h.online || v.me?.host || !v.me || v.me.open) { S.hostOff = null; return ''; }
+  if (S.hostOff?.id !== h.id) { S.hostOff = { id: h.id, since: Date.now() }; setTimeout(render, TAKEOVER_MS + 100); }
+  const wait = S.hostOff.since + TAKEOVER_MS - Date.now();
+  return `<div class="banner takeover" role="status">${ui('wifi-off')} ${esc(h.name)}’s phone is away. If they don’t come back, someone can take over as host.
+    <button type="button" class="f-btn f-btn--secondary" data-a="takeover"${wait > 0 ? ' disabled aria-disabled="true"' : ''}>Take over as host</button></div>`;
+}
+
 function screen() {
   if (S.ended) return errorScreen({ ...ENDED.host, icon: 'crown' });
   if (S.fatal) return errorScreen(S.fatal);
@@ -178,7 +190,7 @@ function screen() {
     return banner + joinForm() + siteFooter();
   }
   if (v.kind === 'screen') return banner + tableScreen(v);
-  return banner + appbar(v) + layout(v);
+  return banner + takeoverNote(v) + appbar(v) + layout(v);
 }
 
 
@@ -1077,6 +1089,7 @@ async function act(a, el) {
     }
     case 'skip': send({ type: 'skip', id: d.id }); return;
     // A pick says the state it wants, so a duplicate tap cannot undo the first one.
+    case 'takeover': send({ type: 'takeover' }); return;
     case 'pick': send({ type: 'pick', id: d.id, on: !S.view?.game?.team?.includes(d.id) }); return;
     case 'move': case 'ready': case 'skipReveal': case 'again': case 'shuffleSeats':
       send({ type: a, id: d.id, dir: d.dir }); return;
