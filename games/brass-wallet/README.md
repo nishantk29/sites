@@ -7,7 +7,7 @@ A phone wallet for the board game Brass: Birmingham. It replaces the paper money
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable%20Objects-SQLite-f38020?style=flat)
 ![PWA](https://img.shields.io/badge/PWA-offline-5a0fc8?style=flat)
-![Tests](https://img.shields.io/badge/tests-89%20passing-2ea44f?style=flat)
+![Tests](https://img.shields.io/badge/tests-98%20passing-2ea44f?style=flat)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-f7df1e?style=flat&logo=javascript&logoColor=black)
 
 <p align="center">
@@ -43,7 +43,7 @@ npm run dev        # wrangler dev on http://localhost:8787
 
 ## Tests
 ```sh
-npm test           # 89 tests across 13 files
+npm test           # 98 tests across 14 files
 ```
 `npm test` runs `node --test` over `test/*.test.js`. It covers the rules and reducer, taking over and handing over the host role, simulated 2, 3 and 4 player games, shared game invariants, duplicate messages, reconnect, safe areas, font subsets, required files and a copy lint.
 
@@ -73,7 +73,7 @@ wrangler.jsonc         Worker, assets and Durable Object config
 ```
 Each table is one `Room` Durable Object, addressed by its room code. The Room checks each message, runs it through the same reducer the phone uses offline, saves the result and sends every socket its own view, with host keys and seat tokens removed. Messages carry an ID so a repeated change is ignored, and rooms expire 24 hours after their last change.
 
-The mapping from income spaces to income levels (`INCOME_TRACK` in `public/js/rules.js`) is a default that still needs checking against the board.
+The mapping from income spaces to income levels (`INCOME_TRACK` in `public/js/rules.js`) matches the board's Progress Track; `RULES.md` gives the table and the source.
 
 ## Deploying
 `npx wrangler deploy` uploads the Worker, the assets in `public/` and the `Room` Durable Object. Do not rename the `Room` class or edit the `v1` migration, because live tables are stored in it. After changing anything in `public/`, run `node scripts/stamp-sw.mjs` so phones get the new files (`npm test` fails while the stamp is stale). `npm run build` writes a single-file `dist-embedded/worker.js` with every asset inlined.

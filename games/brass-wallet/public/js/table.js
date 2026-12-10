@@ -100,6 +100,14 @@ function reduceOnce(t, actor, msg, rng, now) {
     return ok({ seatId: s.id, token: s.token });
   }
 
+  if (msg.type === 'leave') { // a player leaves on their own phone: the seat opens, so they or someone else can take it
+    const s = actor.seatId ? seatById(t, actor.seatId) : null;
+    if (!s || s.where !== 'remote' || s.open) return err('Only a player on their own phone can leave their seat.');
+    s.token = undefined; s.open = true;
+    if (t.phase !== 'setup') log(t, now, s, `${s.name} left. Their seat is open for a phone to join.`);
+    return ok();
+  }
+
   if (t.phase === 'over' && msg.type !== 'again') return err('The game is over.');
 
   switch (msg.type) {
@@ -208,7 +216,13 @@ function reduceOnce(t, actor, msg, rng, now) {
       }, () => `${seat.name} took a loan: +£${R.LOAN_AMOUNT}. Income ${R.fmtMoney(before)} to ${R.fmtMoney(after)}.`);
     }
     case 'merchant':
-      return wallet('merchant', () => { seat.money += R.MERCHANT_BONUS_MONEY; return null; }, `${seat.name} took a merchant bonus: +£${R.MERCHANT_BONUS_MONEY}.`);
+      return wallet('merchant', () => { seat.money += R.MERCHANT_BONUS_MONEY; return null; }, `${seat.name} took the Warrington bonus: +£${R.MERCHANT_BONUS_MONEY}.`);
+    case 'oxford': { // the Oxford merchant beer bonus moves the income marker, not the money
+      let before = 0, after = 0;
+      return wallet('oxford', () => {
+        before = R.incomeOfSpace(seat.space); seat.space = R.clampSpace(seat.space + R.MERCHANT_BONUS_SPACES); after = R.incomeOfSpace(seat.space); return null;
+      }, () => `${seat.name} took the Oxford bonus: income +${R.MERCHANT_BONUS_SPACES} spaces. Income ${R.fmtMoney(before)} to ${R.fmtMoney(after)}.`);
+    }
     case 'income': {
       const n = msg.spaces;
       let before = 0, after = 0;
@@ -318,7 +332,7 @@ function reduceOnce(t, actor, msg, rng, now) {
       if (!Object.keys(next).length) return err('Change something first.');
       const before = snap(seat);
       if (next.money !== undefined && next.money !== seat.money) parts.push([`money: ${R.fmtMoney(seat.money)} to ${R.fmtMoney(next.money)}`]);
-      if (next.space !== undefined && next.space !== seat.space) parts.push([`income: ${R.fmtMoney(R.incomeOfSpace(seat.space))} to ${R.fmtMoney(R.incomeOfSpace(next.space))}`]);
+      if (next.space !== undefined && next.space !== seat.space) parts.push([`income: space ${seat.space} (${R.fmtMoney(R.incomeOfSpace(seat.space))}) to space ${next.space} (${R.fmtMoney(R.incomeOfSpace(next.space))})`]);
       if (next.vp !== undefined && next.vp !== seat.vp) parts.push([`VP: ${seat.vp} to ${next.vp}`]);
       if (!parts.length) return err('Nothing changed.');
       Object.assign(seat, next);
@@ -327,7 +341,8 @@ function reduceOnce(t, actor, msg, rng, now) {
       return ok();
     }
     case 'undo': { // the seat's owner or the Host undoes that seat's last change
-      if (!IN_PLAY.includes(t.phase)) return err('Nothing to undo now.');
+      // In era scoring the undo lists hold only that phase's fixes (collect cleared the rest), so a fix there can be undone.
+      if (!IN_PLAY.includes(t.phase) && t.phase !== 'scoring') return err('Nothing to undo now.');
       const isOwner = seat && actor.seatId === seat.id;
       if (!seat || !(host || isOwner)) return err('Only the Host or the seat’s owner can undo.');
       const last = seat.undo.pop();
@@ -340,6 +355,24 @@ function reduceOnce(t, actor, msg, rng, now) {
     }
     default: return err('Unknown action.');
   }
+}
+
+// ---- phone helpers (pure, so the tests can check what the client sends and says) ----------------------------------------
+/** The fix message for the Fix wallet sheet: only what changed, and income as the exact space picked, not a level. */
+export function fixMessage(seat, draft) {
+  const msg = { type: 'fix', seat: seat.id, reason: draft.reason || '' };
+  if (draft.money !== seat.money) msg.money = draft.money;
+  if (draft.space !== seat.space) msg.space = R.clampSpace(draft.space);
+  if (draft.vp !== seat.vp) msg.vp = draft.vp;
+  return msg.money === undefined && msg.space === undefined && msg.vp === undefined ? null : msg;
+}
+/** One line naming a saved table, for the confirm before a new one-phone table replaces it. */
+export function describeTable(t) {
+  if (!t?.seats?.length) return 'an empty table';
+  const names = t.seats.map((s) => s.name);
+  const who = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+  const where = t.phase === 'setup' ? 'not started yet' : t.phase === 'over' ? 'game over' : `${t.era} era, round ${t.round} of ${t.rounds}`;
+  return `${who} (${where})`;
 }
 
 // ---- host role ------------------------------------------------------------------------------------------------------
