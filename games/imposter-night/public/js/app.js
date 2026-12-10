@@ -11,10 +11,10 @@ import * as device from '../rooms/device.js';
 import { CATEGORIES } from './words.js';
 import { SHAPES, SIZES } from './shapes.js';
 import { board, pad, hasDraft, newDraft, shapeIcon, colorOf } from './board.js';
-import { topBar } from './header.js';
+import { homeHtml, startMascot } from './home.js';
+import { MASCOT } from './mascot.js';
 
 const app = document.getElementById('app');
-const HOME = 'https://gamenight.hatethespurs.com/';
 const S = {
   screen: 'home', mode: null, error: '', net: 'online', offset: 0,
   cfg: { count: 5, turns: 2, seconds: 20, category: '', ...prefs.load() },
@@ -50,7 +50,6 @@ function cue(v) {
 }
 
 const btn = (label, onclick, look = 'secondary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${look}`, onclick, ...extra }, label);
-const link = (label, href, look = 'secondary') => h('a', { class: `f-btn f-btn--${look}`, href }, label);
 const title = (t) => h('h2', { class: 'screen-title' }, t);
 const help = (t, id) => h('p', { class: 'muted', id }, t);
 const errorText = () => (S.mode === 'room' ? client.S.error : S.error);
@@ -184,19 +183,30 @@ function startTimer(v, timeEl, fillEl, expire) {
 const timerBox = () => { const t = h('p', { class: 'timer' }), f = h('div', { class: 'timefill' }); return { t, f, el: h('div', { class: 'timebox' }, t, h('div', { class: 'timebar', 'aria-hidden': 'true' }, f)) }; };
 
 // ---- screens: home and setup ----------------------------------------------------------------
+// The kit's home template (packages/game-kit/home.js): the hero and one action panel, placed like every other game.
+// How to play lives on /help, behind the top bar's help icon. Fixed text only, so it is safe to parse.
 function home() {
   const saved = localStore.load();
-  return screen(
-    h('section', { class: 'f-hero hero', 'aria-label': 'Imposter Night' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, 'Imposter Night'),
-      h('p', { class: 'lede' }, 'Everyone gets the same secret word except one imposter. Take turns adding one mark to a shared drawing, then vote on who was faking it.')),
-    [errorBox(),
-    h('div', { class: 'stack' },
-      btn('Pass the phone', () => { S.screen = 'setup'; S.error = ''; render(); }, 'primary'),
-      help('Play on one phone, 4 to 10 players. Works without a signal.'),
-      saved?.game ? btn('Resume game', () => { resume(); render(); }) : null,
-      btn('Play on everyone’s phones', () => openRooms()),
-      help('Host a game, and everyone joins with the room code or by scanning it. Needs a connection.'),
-      btn('How to play', openHelp))], { h1: false });
+  const secondary = [];
+  if (saved?.game) secondary.push({ label: 'Resume game', act: 'resume' });
+  secondary.push({ label: 'Play on everyone’s phones', act: 'rooms', note: 'Host a game, and everyone joins with the room code or by scanning it. Needs a connection.' });
+  const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
+    title: 'Imposter Night',
+    tagline: 'Everyone draws the same secret word, except the imposter. Add one mark each, then vote on who was faking it.',
+    players: `For ${E.MIN_PLAYERS} to ${E.MAX_PLAYERS} players`,
+    mascot: MASCOT,
+    primary: { label: 'Pass the phone', act: 'local', note: 'Play on one phone that goes around the table. Works without a signal.' },
+    secondary,
+  }), 'text/html').body.firstElementChild);
+  const err = errorBox();
+  if (err) main.querySelector('.f-home__panel').prepend(err);
+  const acts = {
+    local: () => { S.screen = 'setup'; S.error = ''; render(); },
+    resume: () => { resume(); render(); },
+    rooms: () => openRooms(),
+  };
+  for (const b of main.querySelectorAll('[data-act]')) b.addEventListener('click', () => acts[b.dataset.act]());
+  return main;
 }
 
 function how() {
@@ -385,7 +395,7 @@ function resultScreen(v, scores, isLocal) {
     isLocal ? h('div', { class: 'stack' },
       btn('Play again', () => { S.keepScores = true; startLocal(); }, 'primary'),
       btn('Change players', () => { S.screen = 'setup'; S.mode = null; S.keepScores = false; render(); }),
-      btn('Imposter Night home', leave), link('All games', HOME))
+      btn('Imposter Night home', leave))
       : [h('div', { class: 'rm' }, againRow(client)), leaveMenu()]]);
 }
 
@@ -411,11 +421,15 @@ const screens = { home, how, setup, rooms: roomsPage, lobby: () => (S.st ? lobby
 let lastKey = '';
 function render() {
   clearInterval(S.timer);
-  keepFocus(() => { app.replaceChildren(topBar(openHelp), screens[S.screen]()); });
+  keepFocus(() => { app.replaceChildren(screens[S.screen]()); });
   // A new screen or phase starts at the top of the page; a redraw of the same one keeps the scroll.
   const key = `${S.screen}|${S.game?.phase}|${S.game?.turn}|${S.st?.game?.phase}|${S.st?.game?.turn}|${S.ui.show}`;
   if (key !== lastKey) { lastKey = key; window.scrollTo(0, 0); }
 }
+
+// The kit top bar is static (index.html). Its help icon opens How to play in place, so a game in progress isn't lost.
+document.querySelector('.f-header-help')?.addEventListener('click', (e) => { e.preventDefault(); openHelp(); });
+startMascot();
 
 // Opened from a room's link or QR: straight to joining it. Otherwise, a phone that was in a room goes back in.
 const linked = codeFromLink();

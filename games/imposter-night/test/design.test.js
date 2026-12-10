@@ -118,14 +118,13 @@ test('voting and reading never need the drawing: text summaries, a text list and
   assert.match(read('js/board.js'), /role: 'img'/);
 });
 
-test('settings show their help text under the field, and the menu links to the main page', () => {
+test('settings show their help text under the field, and no page links to "All games" (the top bar\'s Game Night icon does)', () => {
   const app = read('js/app.js');
   assert.match(app, /function labelled\(text, control, note\)/);
   const settings = [...app.matchAll(/labelled\('([^']+)'/g)].length;
   const withNote = [...app.matchAll(/labelled\('[^']+',\s*[\s\S]*?,\s*'([^']+)'\)/g)].length;
   assert.ok(settings >= 8 && withNote >= settings, `${withNote} of ${settings} settings have help text`);
-  assert.match(app, /const HOME = 'https:\/\/gamenight\.hatethespurs\.com\/'/);
-  assert.match(app, /link\('All games', HOME\)/);
+  assert.doesNotMatch(app, /All games/);
 });
 
 test('names are put on the page as text, never as HTML', () => {
