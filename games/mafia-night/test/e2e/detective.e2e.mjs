@@ -40,6 +40,8 @@ async function run(browser, size) {
     page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
     await page.route('**/*', async (route) => {
       const url = new URL(route.request().url());
+      // The real worker answers a room lookup with 200 {exists}; the player page shows "No room with that code" without it.
+      if (url.pathname === '/api/room/DETECT') return route.fulfill({ status: 200, body: '{"exists":true}', contentType: 'application/json' });
       if (url.pathname.startsWith('/api/')) return route.fulfill({ status: 200, body: '{}', contentType: 'application/json' });
       let p = join(ROOT, decodeURIComponent(url.pathname)); if (url.pathname === '/' || !existsSync(p)) p = join(ROOT, 'index.html');
       return route.fulfill({ status: 200, body: readFileSync(p), contentType: TYPES[extname(p)] || 'application/octet-stream' });
