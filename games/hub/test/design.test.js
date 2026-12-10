@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rd, stripCss } from './lib.mjs';
 
-const OWN = ['public/styles.css', 'public/error.css'];
-const SHIPPED = ['public/index.html', 'public/404.html', 'public/error.html', 'public/games.js', 'public/shelf.js', 'public/app.js', 'public/footer.js'];
+const OWN = ['public/styles.css'];
+const SHIPPED = ['public/index.html', 'public/404.html', 'public/error.html', 'public/games.js', 'public/shelf.js', 'public/app.js'];
 
 test('no gradients on the page: no linear, radial or conic gradient in the hub CSS, the error pages or the scripts', () => {
   for (const f of [...OWN, ...SHIPPED]) assert.doesNotMatch(rd(f), /(linear|radial|conic)-gradient\(/, f);

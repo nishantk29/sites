@@ -167,7 +167,8 @@ export const MENU = {
 };
 
 // config: { items: ['home', 'settings', 'newRound', 'help', 'end'], labels: { newRound: 'Play again' }, hints: {},
-//           extra: [{ id, label, hint }], room: true when players use their own phones (the Host runs the game) }
+//           confirm: { end: { body: '…' } } to reword a confirm step,
+//           extra: [{ id, label, hint, all?, confirm? }], room: true when players use their own phones (the Host runs the game) }
 // ctx: { host, inProgress, roundOver }. Returns [{ id, label, hint, danger, confirm }]: only items that do something now.
 export function menuItems(config, ctx = {}) {
   const items = config.items || [];
@@ -184,7 +185,8 @@ export function menuItems(config, ctx = {}) {
     confirm: id === 'end' || (id === 'home' && inProgress), ...extra,
   });
   const list = items.filter((id) => id !== 'end' && show(id)).map((id) => make(id, MENU[id]));
-  if (!ownPhone) for (const x of config.extra || []) list.push({ id: x.id, label: x.label, hint: x.hint || '', danger: false, confirm: !!x.confirm });
+  // extras are the Host's, unless the game marks one `all` (a room's player list and Leave game are for every phone)
+  for (const x of config.extra || []) if (!ownPhone || x.all) list.push({ id: x.id, label: x.label, hint: x.hint || '', danger: false, confirm: !!x.confirm });
   if (items.includes('end') && show('end')) list.push(make('end', MENU.end));
   return list;
 }
@@ -207,16 +209,31 @@ const CONFIRM = {
   end: { title: 'End the game?', body: 'Scores are kept on the final screen. This can’t be undone.', ok: 'End game', cancel: 'Keep playing', danger: true },
 };
 
+// One menu sheet per page. Online games redraw on every message from the room, so mountMenu is called again and again:
+// it keeps the one sheet (and leaves it open if it is open), and only moves the Menu button and the handlers.
+const MENUS = new WeakMap();
+
 // Puts the Menu button into `mount` (the play bar, top right of every in-game screen) and opens the sheet on tap.
 // on: { home, settings, newRound, help, end, <extra id> }: what each item does. home defaults to the game's home page
 // and help to /help. ctx() is read each time the menu opens, so the items follow the game.
 export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = null, doc = globalThis.document, win = globalThis, confirm = confirmSheet }) {
+  let rec = MENUS.get(doc);
+  if (rec && !rec.d.isConnected) rec = null;
+  if (rec) rec.ac.abort();
+  else {
+    const d = doc.createElement('dialog');
+    d.className = 'f-sheet f-menu';
+    d.setAttribute('aria-labelledby', 'f-menu-title');
+    doc.body.append(d);
+    // release: the history entry the open menu holds. asking: aborts the confirm step that follows a pick.
+    rec = { d, release: null, asking: null, button: null };
+    MENUS.set(doc, rec);
+  }
+  rec.ac = new AbortController();
+  const { d } = rec, { signal } = rec.ac;
   const button = menuButton(doc);
+  rec.button = button;
   mount.append(button);
-  const d = doc.createElement('dialog');
-  d.className = 'f-sheet f-menu';
-  d.setAttribute('aria-labelledby', 'f-menu-title');
-  doc.body.append(d);
   const run = {
     home: () => { win.location.href = '/'; },
     help: () => { win.location.href = '/help'; },
@@ -224,16 +241,15 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
   };
   // The menu holds one history entry from open until its action is settled, so Back closes the menu, or cancels the
   // confirm step that follows it, and never leaves the game.
-  let release = null, asking = null;
-  const letGo = async () => { const r = release; release = null; if (r) await r(); };
+  const letGo = async () => { const r = rec.release; rec.release = null; if (r) await r(); };
   const open = () => {
     d.replaceChildren(...menuView(menuItems(config, ctx()), { doc }));
     d.showModal();
-    if (stack) release = stack.layer(() => { release = null; if (d.open) d.close(); asking?.abort(); button.focus(); });
+    if (stack) rec.release = stack.layer(() => { rec.release = null; if (d.open) d.close(); rec.asking?.abort(); rec.button.focus(); });
   };
-  const close = async () => { if (d.open) d.close(); await letGo(); button.focus(); };
-  button.addEventListener('click', open);
-  d.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  const close = async () => { if (d.open) d.close(); await letGo(); rec.button.focus(); };
+  button.addEventListener('click', open, { signal });
+  d.addEventListener('cancel', (e) => { e.preventDefault(); close(); }, { signal });
   d.addEventListener('click', async (e) => {
     if (e.target.closest('[data-menu-close]')) return close();
     const pick = e.target.closest('[data-menu]');
@@ -242,12 +258,53 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
     if (d.open) d.close();
     let go = !!(item && run[item.id]);
     if (go && item.confirm) {
-      asking = new AbortController();
-      go = await confirm({ ...(CONFIRM[item.id] || { title: `${item.label}?`, ok: item.label, cancel: 'Cancel' }), signal: asking.signal, doc });
-      asking = null;
+      rec.asking = new AbortController();
+      go = await confirm({ ...(CONFIRM[item.id] || { title: `${item.label}?`, ok: item.label, cancel: 'Cancel' }), ...config.confirm?.[item.id], signal: rec.asking.signal, doc });
+      rec.asking = null;
     }
     await letGo();
-    if (go) run[item.id](); else button.focus();
+    if (go) run[item.id](); else rec.button.focus();
+  }, { signal });
+  return { open, close, button, dialog: d, get isOpen() { return d.open; } };
+}
+
+// ---- the Settings sheet -----------------------------------------------------------------------------------------------
+
+// A kit sheet holding the game's own settings controls, so Settings in the Host menu never leaves the game and never
+// shows the setup screen. body: nodes (or a function that returns them, called each time the sheet opens, so a redraw
+// from the room can refill it). Resolves when it closes (Done, Close, Escape or Back). stack: a backStack, so Back closes it.
+export function settingsSheet({ title = 'Settings', note = '', body, done = 'Done', stack = null, doc = globalThis.document }) {
+  let refill = () => {};
+  const closed = new Promise((resolve) => {
+    const d = doc.createElement('dialog');
+    d.className = 'f-sheet f-settings';
+    d.setAttribute('aria-labelledby', 'f-settings-title');
+    const fill = () => {
+      const kids = typeof body === 'function' ? body() : body;
+      d.replaceChildren(...[
+        node(doc, 'div', { class: 'f-sheet__head' }, node(doc, 'h2', { class: 'f-sheet__title', id: 'f-settings-title' }, title),
+          node(doc, 'button', { class: 'f-sheet__close', type: 'button', 'data-settings-close': true, 'aria-label': 'Close settings' }, 'Close')),
+        note ? node(doc, 'p', { class: 'f-text' }, note) : null,
+        node(doc, 'div', { class: 'f-settings__body' }, ...[].concat(kids)),
+        node(doc, 'div', { class: 'f-confirm__actions' }, node(doc, 'button', { class: 'f-btn f-btn--primary', type: 'button', 'data-settings-close': true }, done))].filter(Boolean));
+    };
+    fill();
+    let finished = false, release = null;
+    const finish = async () => {
+      if (finished) return;
+      finished = true;
+      if (d.open) d.close();
+      d.remove();
+      if (release) await release();
+      resolve();
+    };
+    d.addEventListener('click', (e) => { if (e.target.closest('[data-settings-close]')) finish(); });
+    d.addEventListener('cancel', (e) => { e.preventDefault(); finish(); });
+    doc.body.append(d);
+    d.showModal();
+    if (stack) release = stack.layer(() => { release = null; finish(); });
+    refill = fill;
   });
-  return { open, close, button, dialog: d };
+  closed.refill = () => refill(); // a room redraw calls this while the sheet is open, so it shows the settings as they now are
+  return closed;
 }

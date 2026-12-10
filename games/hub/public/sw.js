@@ -4,7 +4,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'b93d3c9dd4';
+const VERSION = '2556484bec';
 const PREFIX = 'game-night-home-';
 const CACHE = PREFIX + VERSION;
 
@@ -13,13 +13,13 @@ const PRECACHE = [
   '/',
   '/404.html',
   '/app.js',
-  '/error.css',
+  '/credits.html',
   '/error.html',
   '/family.css',
   '/fonts/LICENSE-geist.txt',
   '/fonts/geist-var.woff2',
-  '/footer.js',
   '/games.js',
+  '/help.html',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',
   '/icons/favicon.svg',
@@ -29,6 +29,7 @@ const PRECACHE = [
   '/manifest.webmanifest',
   '/pwa-install.js',
   '/shelf.js',
+  '/signature.css',
   '/styles.css',
 ];
 

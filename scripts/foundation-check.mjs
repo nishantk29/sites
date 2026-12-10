@@ -126,7 +126,7 @@ const attr = (html, re) => { const m = re.exec(html); return m ? unesc(m[1]) : u
 export function isSharedChrome(el) {
   try {
     if (el.startsWith('<header class="f-header f-header--game">')) {
-      const args = { name: attr(el, /<span class="f-header-title">([^<]*)<\/span>/), logo: attr(el, /<img class="f-header-logo" src="([^"]*)"/), family: el.includes('f-family-link') };
+      const args = { name: attr(el, /<span class="f-header-title">([^<]*)<\/span>/), logo: attr(el, /<img class="f-header-logo" src="([^"]*)"/), family: el.includes('f-family-link') ? (attr(el, /class="f-header-gn f-family-link" href="([^"]*)"/) === sites.SITES_URL ? 'sites' : true) : false };
       return games.header(args) === el;
     }
     if (el.startsWith('<footer class="f-footer f-footer--game">')) {
@@ -201,14 +201,20 @@ export function scanFoundation(app, root = ROOT) {
       for (const [rule, n] of Object.entries(counts)) if (n > 0) out.push({ app, rule, note });
     }
   }
-  if (app.startsWith('games/')) for (const [rule, n] of Object.entries(playHelpers(js))) if (n > 0) out.push({ app, rule, note: 'js' });
+  if (app.startsWith('games/') && !hubs(root).includes(app)) for (const [rule, n] of Object.entries(playHelpers(js))) if (n > 0) out.push({ app, rule, note: 'js' });
   return out;
 }
+
+// Front pages that are not a game (the Game Night hub): the type scale, controls and chrome apply, the play helpers do not.
+export const hubs = (root = ROOT) => {
+  const f = join(root, 'scripts/games-template.json');
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).hubs || [] : [];
+};
 
 export function foundationApps(root = ROOT) {
   const read = (f) => (existsSync(join(root, 'scripts', f)) ? JSON.parse(readFileSync(join(root, 'scripts', f), 'utf8')) : {});
   const g = read('games-template.json'), s = read('sites-template.json');
-  return { apps: [...(g.games || []), ...(s.sites || [])], pending: { ...(g.pending || {}), ...(s.pending || {}) } };
+  return { apps: [...(g.games || []), ...(g.hubs || []), ...(s.sites || [])], pending: { ...(g.pending || {}), ...(s.pending || {}) } };
 }
 
 // Problems against the pending list: a violation that is not listed, or a listed one that is fixed.

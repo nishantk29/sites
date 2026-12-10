@@ -29,7 +29,7 @@ for (const page of ['index.html', '404.html', 'error.html']) {
   });
 }
 test('per-site variables are set on :root: paper ground, ink, one ink accent, display font', () => {
-  for (const file of ['public/styles.css', 'public/error.css']) {
+  for (const file of ['public/styles.css']) {
     const root = rulesFor(rd(file), /^:root$/).map((r) => r.body).join(';');
     assert.match(root, /--f-accent:#1B1A17/i, file);
     assert.match(root, /--f-on-accent:#F4EFE6/i, file);
@@ -38,14 +38,14 @@ test('per-site variables are set on :root: paper ground, ink, one ink accent, di
     assert.match(root, /--f-ink:#1B1A17/i, file);
   }
 });
-test('the page has a rail and a shelf, not the family header bar (the headline sits in the rail)', () => {
+test('the page has a rail and a shelf under the kit top bar (the headline sits in the rail)', () => {
   const idx = rd('public/index.html');
-  assert.match(idx, /<aside class="rail">\s*<h1>Game Night<\/h1>/);
-  assert.doesNotMatch(idx, /f-header/);
+  assert.match(idx, /<aside class="rail">\s*<div class="rail-title">\s*<h1>Game Night<\/h1>/);
+  assert.match(idx, /<!-- gk-header \{"name":"Game Night","family":"sites"\} -->/);
 });
-test('hub spacing and type use family tokens (search, notes, footer credits)', () => {
+test('hub spacing and type use family tokens (search, notes, box text)', () => {
   const css = stripCss(rd('public/styles.css'));
-  for (const sel of ['\\.search input', '\\.noscript', '\\.foot-credits p']) {
+  for (const sel of ['\\.search input', '\\.noscript', '\\.box \\.tag-line']) {
     const r = rulesFor(css, new RegExp('^' + sel + '$'));
     assert.ok(r.length && r.some((x) => /var\(--f-fs-/.test(x.body)), sel + ' uses a --f-fs-* type token');
   }

@@ -45,11 +45,10 @@ test('only the Host can change settings, remove players or start; the game needs
   assert.equal(r.players.length, 2);
 });
 
-test('starting deals the game; settings wait for the next round; mid-round removals wait too', () => {
+test('starting deals the game; mid-round removals wait for the next round', () => {
   const { r, ids, host } = started(5);
   assert.equal(r.phase, 'play'); assert.equal(r.game.phase, 'reveal');
   assert.match(go(r, host, { type: 'start' }).error, /Finish this round/);
-  assert.match(go(r, host, { type: 'settings', settings: { turns: 1 } }).error, /between rounds/);
   assert.match(go(r, ids[1], { type: 'kick', id: ids[2] }).error, /Only the Host/);
   assert.match(go(r, host, { type: 'kick', id: ids[2] }).error, /between rounds/);
 });
@@ -228,4 +227,19 @@ test('a room made before the target score plays to 5', () => {
   assert.ok(go(r, host, { type: 'start' }, 1000).ok);
   assert.equal(r.settings.target, 5);
   assert.equal(r.game.settings.target, 5);
+});
+
+test('settings mid-game: the Host can change them during a round; the round keeps its own, the next one uses the new', () => {
+  const { r, ids, host } = started(4);
+  const before = r.game.settings;
+  assert.ok(go(r, host, { type: 'settings', settings: { turns: 3, seconds: 45, target: 10 } }, 2000).ok, 'allowed while playing');
+  assert.equal(r.game.settings.turns, before.turns, 'the round in progress keeps its turns');
+  assert.equal(r.game.settings.seconds, before.seconds, 'and its time');
+  assert.equal(r.settingsFrom, r.round + 1, 'the new settings start with the next round');
+  assert.match(go(r, ids[1], { type: 'settings', settings: { turns: 1 } }, 2000).error, /Only the Host/);
+  assert.ok(go(r, host, { type: 'lobby' }, 2000).ok);
+  assert.ok(go(r, host, { type: 'start' }, 3000).ok);
+  assert.equal(r.game.settings.turns, 3, 'the next round uses the new turns');
+  assert.equal(r.game.settings.target, 10);
+  assert.equal(r.settingsFrom, null);
 });

@@ -2,7 +2,7 @@
 // in-memory storage and history stand in for the browser's.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { savedGame, resumeAction, backStack, menuItems, menuView, menuButton } from './play.js';
+import { savedGame, resumeAction, backStack, menuItems, menuView, menuButton, mountMenu } from './play.js';
 
 const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
 
@@ -130,4 +130,33 @@ test('the menu uses kit buttons: one 52px Menu button, items as buttons, End gam
   assert.match(html, /aria-label="Close the menu"/);
   const hostile = menuView([{ id: 'x', label: '<img src=x onerror=alert(1)>', hint: '' }], { doc: fakeDoc })[1];
   assert.equal(hostile.kids[0].kids[0].kids[0].kids[0], '<img src=x onerror=alert(1)>', 'labels are text children, never parsed');
+});
+
+// A document that can hold listeners, enough to mount the menu twice the way an online game's redraw does.
+function listenDoc() {
+  const mk = (tag) => ({
+    tag, attrs: {}, kids: [], listeners: [], isConnected: true, open: false,
+    setAttribute(k, v) { this.attrs[k] = v; }, append(...k) { this.kids.push(...k); },
+    replaceChildren(...k) { this.kids = k; },
+    addEventListener(type, fn, o) { this.listeners.push({ type, fn, o }); },
+    showModal() { this.open = true; }, close() { this.open = false; }, focus() {},
+  });
+  const body = mk('body');
+  return { createElement: mk, body };
+}
+
+test('mountMenu: a redraw keeps the one sheet (open or not) and moves only the button and the handlers', () => {
+  const doc = listenDoc();
+  const config = { items: ['home', 'end'] };
+  const mount1 = { kids: [], append(k) { this.kids.push(k); } };
+  const first = mountMenu({ mount: mount1, config, doc, win: {} });
+  first.open();
+  assert.equal(doc.body.kids.length, 1);
+  const mount2 = { kids: [], append(k) { this.kids.push(k); } };
+  const second = mountMenu({ mount: mount2, config, doc, win: {} });
+  assert.equal(doc.body.kids.length, 1, 'still one dialog');
+  assert.equal(second.dialog, first.dialog);
+  assert.equal(second.dialog.open, true, 'an open menu stays open through a redraw');
+  assert.equal(second.isOpen, true);
+  assert.notEqual(second.button, first.button);
 });

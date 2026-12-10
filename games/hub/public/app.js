@@ -6,13 +6,11 @@
   const helpers = S.helpersOf(visible); // the helper tools shelf: always shown in full, never filtered
   const byId = Object.fromEntries(visible.map((g) => [g.id, g]));
 
-  // ---- render both shelves and the footer from games.js (the no-JavaScript markup is the same, from scripts/prerender-games.mjs) ----
+  // ---- render both shelves from games.js (the no-JavaScript markup is the same, from scripts/prerender-games.mjs) ----
   const shelf = document.getElementById('shelf');
   shelf.innerHTML = games.map(S.box).join('');
   const helperShelf = document.getElementById('helpers');
   if (helperShelf) helperShelf.innerHTML = helpers.map(S.box).join('');
-  const foot = document.getElementById('foot');
-  if (window.gnFooter) foot.innerHTML = window.gnFooter();
 
   const items = [...shelf.querySelectorAll('.item')];
   const boxes = items.map((li) => li.querySelector('.box'));
