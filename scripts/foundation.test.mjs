@@ -128,9 +128,9 @@ test('the top bar reads the same on games and sites: house icon and a visible fa
   assert.match(CHROME, /\.nk-top__brand \{[^}]*font-size: var\(--nk-fs-body\); font-weight: var\(--nk-w-bold\)/);
 });
 
-test('the footer is one compact row on both families: 16px padding, Credits and Made by, an optional 15px note', () => {
-  assert.match(KIT, /\.f-footer--game\{display:block;padding:var\(--f-s4\) env\(safe-area-inset-right\) calc\(var\(--f-s4\)/);
-  assert.match(CHROME, /\.nk-foot \{ border-top: var\(--line\) solid var\(--ink\); padding: var\(--s4\) 0 calc\(var\(--s4\)/);
+test('the footer is one compact row on both families: no vertical padding (the two 44px links are the height), Credits and Made by, an optional 15px note', () => {
+  assert.match(KIT, /\.f-footer--game\{display:block;padding:0 env\(safe-area-inset-right\) env\(safe-area-inset-bottom\)/);
+  assert.match(CHROME, /\.nk-foot \{ border-top: var\(--line\) solid var\(--ink\); padding: 0 0 env\(safe-area-inset-bottom\)/);
   assert.match(KIT, /\.f-footer-note\{flex:1 0 100%;margin:0;font-size:var\(--f-fs-small\)/);
   assert.match(CHROME, /\.nk-foot__note \{ flex: 1 0 100%; margin: 0; font-size: var\(--nk-fs-small\)/);
   assert.match(KIT, /\.f-footer-made\{font-size:var\(--f-fs-h3\)/);

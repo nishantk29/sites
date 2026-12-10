@@ -42,7 +42,7 @@
 
 /* Footer: one compact row, the same as the games': Credits on the left, "Made by hatethespurs" on the right (Instrument
    Serif, 22px). An optional attribution is one 15px line under the row. About 80px tall, never over ~110px on a phone. */
-.nk-foot { border-top: var(--line) solid var(--ink); padding: var(--s4) 0 calc(var(--s4) + env(safe-area-inset-bottom)); margin-top: var(--page-bottom); }
+.nk-foot { border-top: var(--line) solid var(--ink); padding: 0 0 env(safe-area-inset-bottom); margin-top: var(--page-bottom); }
 .nk-foot__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s5); }
 .nk-foot .nk-foot__credit-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--nk-fs-small);
   font-weight: var(--nk-w-bold); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }

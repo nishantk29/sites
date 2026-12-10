@@ -358,7 +358,7 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 .f-std:has(> .f-footer--game){display:flex;flex-direction:column;min-height:100svh}
 .f-std:has(> .f-footer--game) > .f-footer--game{margin-top:auto}
 /* footer: credits on the left, "Made by hatethespurs" on the right in Instrument Serif. Both are 44px tall links. */
-.f-footer--game{display:block;padding:var(--f-s4) env(safe-area-inset-right) calc(var(--f-s4) + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.f-footer--game{display:block;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)} /* one row: the two 44px links are the height */
 .f-std .f-footer--game{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 .f-footer--game .f-footer__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--f-s2) var(--f-s5)}
 .f-footer-credits{font-size:var(--f-fs-sm);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -423,7 +423,7 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 .f-playbar{display:flex;align-items:center;gap:var(--f-s3);min-width:0}
 .f-playbar > .f-menu-btn{margin-left:auto}
 .f-menu__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.f-std .f-menu__item{width:100%;justify-content:space-between;gap:var(--f-s3);text-align:left;white-space:normal}
+.f-std .f-menu__item{width:100%;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding-block:var(--f-s2);text-align:left;white-space:normal}
 .f-menu__hint{font-size:var(--f-fs-small);font-weight:var(--f-w-regular);color:var(--f-muted)}
 .f-confirm__actions{display:grid;gap:var(--f-s2);margin-top:var(--f-s4)}
 @media (min-width:30rem){.f-confirm__actions{grid-template-columns:1fr 1fr}}
