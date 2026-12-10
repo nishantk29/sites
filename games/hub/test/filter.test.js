@@ -1,6 +1,7 @@
 // Filter logic, the live count sentence and the pick: pure functions in public/shelf.js, tested with node --test (no DOM).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { loadGames, loadPage, visibleGames } from './lib.mjs';
 
 const { gnShelf: S } = loadPage();
@@ -25,7 +26,7 @@ test('Road trip with 4 people: the two road-trip games that take 4, both now liv
 test('situation x player count x style combinations narrow the shelf together', () => {
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 4 })))), ['bluff', 'clue', 'imposter', 'lastletter', 'odd', 'table', 'truths'], 'Brass Wallet is a helper tool, not a game: it never shows in the filters');
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'big-group', n: 5 })))), ['clue', 'gilded', 'imposter', 'mafia', 'odd', 'quest', 'table', 'truths']);
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'dinner', style: 'own-phones' })))), ['bluff', 'odd']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'dinner', style: 'own-phones' })))), ['bluff', 'odd', 'table', 'truths'], 'Two Truths and Table Questions have rooms on everyone\u2019s own phone');
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ style: 'secret-roles', n: 6 })))), ['gilded', 'imposter', 'mafia', 'quest']);
   assert.deepEqual(ids(all.filter((g) => S.matches(g, st({ style: 'no-setup', n: 12 })))), ['table'], 'No setup for 12: Table Questions (2-12), Two Truths stops at 10');
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 12 })))), ['mafia', 'odd', 'table'], '12 or more: Mafia has no upper limit, The Odd Card and Table Questions go up to 12');
@@ -76,4 +77,26 @@ test('pick one for us only picks games: it never returns a helper tool, even fro
   const list = visibleGames();
   for (const r of [0, 0.25, 0.5, 0.75, 0.999]) assert.equal(S.pick(list, () => r).kind, 'game', `pick at ${r}`);
   assert.equal(S.pick([byId('brass')], () => 0), null, 'a list of only a helper picks nothing');
+});
+test('Pick a game works on the shelf’s DOM boxes (what app.js passes), and only ever picks a game box', () => {
+  const games = visibleGames();
+  const box = (id) => ({ dataset: { id } });
+  const els = [box('brass'), ...games.map((g) => box(g.id))];
+  for (const r of [0, 0.5, 0.999]) {
+    const chosen = S.pickBox(els, games, () => r);
+    assert.ok(chosen, `a box is picked at ${r}`);
+    assert.notEqual(chosen.dataset.id, 'brass');
+  }
+  assert.equal(S.pickBox([], games, () => 0), null);
+  const src = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.match(src, /S\.pickBox\(vis, games\)/);
+});
+test('every game with rooms (a public/rooms folder) is under the Everyone’s own phone filter', () => {
+  const root = new URL('../../', import.meta.url);
+  for (const dir of readdirSync(root)) {
+    let wr; try { wr = readFileSync(new URL(`${dir}/wrangler.jsonc`, root), 'utf8'); } catch { continue; }
+    if (!existsSync(new URL(`${dir}/public/rooms`, root))) continue;
+    const g = all.find((x) => x.kind === 'game' && wr.includes(`"${new URL(x.href).host}"`));
+    if (g) assert.ok(g.styles.includes('own-phones'), `${g.id} has rooms`);
+  }
 });
