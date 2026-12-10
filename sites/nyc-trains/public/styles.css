@@ -123,6 +123,8 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .pick-state { grid-column: 2; align-self: start; justify-self: end; font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink-2); padding: 0 var(--s2); border: 2px solid var(--rule); border-radius: var(--r-control); line-height: 1.5; }
 .pick-lines .bullet.circle { width: 24px; height: 24px; font-size: var(--fs-sub); }
 .pick-lines .bullet.diamond { width: 28px; height: 28px; font-size: var(--fs-sub); }
+.pick-lines { gap: var(--s1); }
+.pick-lines .bullet-link:has(.bullet.pill) { min-width: 0; min-height: 32px; }
 .pick-lines .bullet.pill { min-height: 22px; padding: 0 var(--s2); line-height: 1.2; letter-spacing: 0; }
 .none { padding: var(--s4) var(--s2); color: var(--ink); font-size: var(--fs-body); }
 .none strong { font-weight: var(--w-heavy); overflow-wrap: anywhere; }

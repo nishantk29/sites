@@ -44,11 +44,11 @@ test('picker: Saved is a tag inside its row, one focus ring, compact LIRR pills,
   expect(ring.ow).toBe('3px'); expect(ring.off).toBe('-3px'); expect(ring.bw).toBe('3px'); // outline sits on the border: one ring
 
   await input.fill('grand central');
-  const lirr = picker.locator('.pick', { hasText: 'Grand Central' }).filter({ hasText: 'LIRR' }).first();
-  const pills = await lirr.locator('.bullet.pill').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { h: r.height, fs: parseFloat(getComputedStyle(e).fontSize) }; }));
+  const lirr = picker.locator('.pick-row', { hasText: 'Grand Central' }).filter({ hasText: 'LIRR' }).first();
+  const pills = await page.getByTestId('picker').locator('.pick-row', { hasText: 'Grand Central' }).filter({ hasText: 'LIRR' }).first().locator('.bullet.pill').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { h: r.height, fs: parseFloat(getComputedStyle(e).fontSize) }; }));
   expect(pills.length).toBeGreaterThan(3);
   for (const p of pills) { expect(p.h).toBeLessThanOrEqual(24); expect(p.fs).toBeGreaterThanOrEqual(15); }
-  expect((await lirr.locator('.pick-bullets').boundingBox()).height).toBeLessThan(110); // small wrapped tags, not one tall row each
+  expect((await lirr.locator('.pick-lines').boundingBox()).height).toBeLessThan(160); // small wrapped tags, not one tall row each
 });
 
 test('picker: a search with no match says what was typed', async ({ page }) => {
@@ -79,7 +79,7 @@ test('stop card shadow stays visible in dark (light ink, 5px offset)', async ({ 
   await page.goto('/');
   const card = page.locator('[data-testid="card"]').first();
   await expect(card).toBeVisible();
-  const sh = await card.evaluate((el) => getComputedStyle(el).boxShadow);
-  expect(sh).toMatch(/5px 5px/);
-  if (info.project.name.endsWith('dark')) expect(sh).not.toMatch(/rgb\(0, 0, 0\)/);
+  const shadow = () => page.locator('[data-testid="card"]').first().evaluate((el) => getComputedStyle(el).boxShadow);
+  await expect.poll(shadow).toMatch(/5px 5px/); // cards re-render as arrivals load, so poll
+  if (info.project.name.endsWith('dark')) expect(await shadow()).not.toMatch(/rgb\(0, 0, 0\)/);
 });
