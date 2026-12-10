@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { siteFooter } from '../public/js/footer.js';
+const siteFooter = () => readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').match(/<footer[\s\S]*?<\/footer>/)[0];
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -39,15 +39,14 @@ test('buttons are the kit f-btn (inset radius, not a pill, sentence case); Mafia
 
 test('footer lists Credits only, with no games list', () => {
   const foot = siteFooter();
-  assert.match(foot, /<summary>Credits<\/summary>/);
+  assert.match(foot, /<a class="f-footer-credits" href="\/credits">Credits<\/a>/);
   assert.doesNotMatch(foot, /<nav|foot-games/);
-  assert.match(foot, /Font: Geist, SIL Open Font License\./);
   assert.doesNotMatch(foot, /Rubik|Mafia Deco|Limelight/);
 });
 
-test('the front page has the All games back link and a player count under the tagline', () => {
+test('the front page has the kit top bar (static) and a player count under the tagline', () => {
   const app = read('public/js/app.js');
-  assert.match(app, /\$\{topBar\('Mafia Night'\)\}/);
-  assert.match(read('public/js/flair.js'), /<a class="f-header-home" href="https:\/\/gamenight\.hatethespurs\.com\/">All games<\/a>/);
+  assert.match(read('public/index.html'), /<a class="f-header-home" href="\/">/);
+  assert.doesNotMatch(app, /topBar/);
   assert.doesNotMatch(app, /Five to 50 players|home-count/, 'the player-count line is gone: the option boxes say what to do');
 });

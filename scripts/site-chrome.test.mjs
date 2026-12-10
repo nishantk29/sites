@@ -15,7 +15,7 @@ const H = { href: '/help', label: 'Help and FAQ' };
 test('the top bar: the app icon and name (its home) on the left, then the family link (house and "All sites") and help', () => {
   const html = header({ name: 'NYC Trains', help: H });
   assert.match(html, /^<header class="nk-top">/);
-  assert.match(html, /<a class="nk-top__brand" href="\/"><img class="nk-top__icon" src="\/favicon.svg" alt="" width="32" height="32"><span class="nk-top__name">NYC Trains<\/span><\/a>/);
+  assert.match(html, /<a class="nk-top__brand" href="\/"><picture><source media="\(prefers-color-scheme: dark\)" srcset="\/favicon-dark.svg"><img class="nk-top__icon" src="\/favicon.svg" alt="" width="32" height="32"><\/picture><span class="nk-top__name">NYC Trains<\/span><\/a>/);
   // Nishant, 2026-12-10: the red "H" did not read as home. The family link is an outlined house with a visible label,
   // and the label is its accessible name (no aria-label that would differ from what is shown).
   const fam = html.match(/<a class="nk-top__family-link nk-family-link" href="([^"]+)" title="[^"]+">(<svg[\s\S]*?<\/svg>)<span class="nk-family-link__label">([^<]+)<\/span><\/a>/);

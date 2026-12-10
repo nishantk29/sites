@@ -12,7 +12,7 @@ const { errorBody, crashHtml, FATAL, ENDED } = await import('../public/js/error-
 
 const HUB = 'https://gamenight.hatethespurs.com';
 const clean = (html) => { assert.doesNotMatch(html, /Error:|\n\s+at |TypeError|stack|undefined|\[object/); };
-const twoLinks = (html) => { assert.ok(html.includes(`href="${HUB}"`)); assert.ok(html.includes('href="/"')); assert.match(html, /Go to Game Night home/); assert.match(html, /Back to Mafia Night home/); assert.match(html, /class="f-btn f-btn--secondary err-link" href="\/"/); assert.match(html, /<header class="f-header f-header--std">/); };
+const twoLinks = (html) => { assert.ok(html.includes(`href="${HUB}"`)); assert.ok(html.includes('href="/"')); assert.match(html, /Go to Game Night home/); assert.match(html, /Back to Mafia Night home/); assert.match(html, /class="f-btn f-btn--secondary err-link" href="\/"/); };
 const env = (over = {}) => ({ ASSETS: { fetch: async () => new Response('nope', { status: 404 }) }, ROOM: { idFromName: (n) => n, get: () => ({ fetch: async () => new Response(null, { status: 404 }) }) }, ...over });
 const req = (path, init) => new Request('https://x.test' + path, init);
 
@@ -20,7 +20,9 @@ test('unknown path: styled 404 with both links', async () => {
   const res = await worker.fetch(req('/nope/nothing'), env());
   assert.equal(res.status, 404);
   assert.match(res.headers.get('content-type'), /text\/html/);
-  const html = await res.text(); twoLinks(html); clean(html);
+  const html = await res.text(); clean(html);
+  assert.match(html, /<header class="f-header f-header--game">/); assert.match(html, /<footer class="f-footer f-footer--game">/);
+  assert.match(html, /Back to Mafia Night/); assert.match(html, /All the games on Game Night/);
 });
 test('unknown /api route: HTML for browsers, JSON for API callers', async () => {
   const b = await worker.fetch(req('/api/zzz', { headers: { accept: 'text/html' } }), env());
@@ -57,15 +59,16 @@ test('embedded ASSETS serves the 404 page for a missing file', () => {
 });
 test('wrangler serves the 404 page for unknown assets', () => assert.match(fs.readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'), /"not_found_handling": "404-page"/));
 test('public/404.html is in sync with the template', () => assert.equal(fs.readFileSync(new URL('../public/404.html', import.meta.url), 'utf8'), errorPage({ status: 404 })));
-test('404 copy and shell: the kit 404 template (standard header, f-error-page, a box with a plain title)', () => {
+test('404 copy and shell: the kit 404 body (notfound, plain title) between the kit top bar and footer', () => {
   const h = errorPage({ status: 404 });
   assert.match(h, /<title>Page not found \| Mafia Night<\/title>/);
   assert.match(h, /<body class="f-std">\n<a class="f-skip" href="#main">/);
   assert.match(h, /<link rel="stylesheet" href="\/family\.css">\n<link rel="stylesheet" href="\/styles\.css">/);
-  assert.match(h, /<main id="main" class="f-error-page err-page"><section class="f-box f-card">/);
-  assert.match(h, /<h1 class="f-h2 err-title">Page not found<\/h1>/);
-  assert.match(h, /The page you wanted isn’t here\. Head back to the games\./);
-  assert.match(h, /<footer class="f-footer">/);
+  assert.match(h, /<main id="main" class="f-textpage f-notfound">/);
+  assert.match(h, /<h1>Page not found<\/h1>/);
+  assert.match(h, /There’s nothing at this address\. It may have moved\./);
+  assert.match(h, /<header class="f-header f-header--game">/);
+  assert.match(h, /<footer class="f-footer f-footer--game">/);
 });
 test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h, /<script/); assert.match(h, /styles\.css/); });
 
