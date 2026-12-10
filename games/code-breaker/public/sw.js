@@ -2,15 +2,18 @@
 // - Static files: cache-first from a versioned cache.
 // - Navigations: network-first, falling back to the cached app shell, so the game works offline.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'afb1ac6275';
+const VERSION = '138c960359';
 const PREFIX = 'code-breaker-';
 const CACHE = PREFIX + VERSION;
 
 const SHELL = '/';
 const PRECACHE = [
+  '/credits.html',
   '/family.css',
   '/fonts/LICENSE-geist.txt',
+  '/fonts/LICENSE-instrument-serif.txt',
   '/fonts/geist-var.woff2',
+  '/fonts/instrument-serif-400.woff2',
   '/help.html',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',
@@ -23,8 +26,11 @@ const PRECACHE = [
   '/js/dossiers.js',
   '/js/engine.js',
   '/js/faq.js',
+  '/js/home.js',
   '/js/pegs.js',
+  '/js/play.js',
   '/manifest.webmanifest',
+  '/signature.css',
   '/styles.css',
 ];
 

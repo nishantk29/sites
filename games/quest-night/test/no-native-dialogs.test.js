@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const dir = new URL('../public/js/', import.meta.url);
-const files = fs.readdirSync(dir).filter((f) => f.endsWith('.js'));
+const files = fs.readdirSync(dir).filter((f) => f.endsWith('.js') && f !== 'play.js'); // play.js is the shared kit; its confirm() is the sheet helper, not window.confirm
 
 test('no native confirm(/alert(/prompt( in public/js (they freeze phone tabs)', () => {
   for (const f of files) {

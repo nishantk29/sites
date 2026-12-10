@@ -1,6 +1,6 @@
 // The Odd Card: host UI. All rules live in engine.js; this file renders state and dispatches actions.
 import * as E from './engine.js';
-import { esc, titleArt, icons, oddMascot, oddBubbles, GRID_NOTE, oddRoleLine, confetti } from './art.js';
+import { esc, icons, oddMascot, oddBubbles, GRID_NOTE, oddRoleLine, confetti } from './art.js';
 import { faqResults } from './faq.js';
 import { holdCard, holdEnd, initHold, ODD_TEXT } from './holdcard.js';
 import * as P from './phones.js';
@@ -8,7 +8,7 @@ import * as Su from './setup.js';
 import { backClosesSheets } from './back-sheet.js';
 import { parseDeepLink } from './deep-link.js';
 import { morePillHtml, morphFrom, morphBack } from './more-pill.js';
-import { allGamesLink, creditsFooter } from './games.js';
+import { homeHtml } from './home.js';
 import { helpHTML, seatingHTML, afterSeatingRender } from './controls.js';
 import { moveSeat } from './seat-order.js';
 // Back (Android Back, the iOS edge swipe) closes the top sheet first, the same as a tap on its backdrop. The win and
@@ -76,32 +76,29 @@ const wordGrid = (g, tap = false) => `<ul class="wgrid" aria-label="16 words">${
 const gridBox = g => (g.round.mode === 'grid' ? `<details class="gridbox" data-grid${T.gridOpen ? ' open' : ''}><summary>Word grid</summary>${wordGrid(g)}</details>` : '');
 
 // ---- screens -----------------------------------------------------------
-// One home action: a kit button with one line saying what it does. The primary is the one filled button on the page.
-const action = (act, label, cap, look = 'secondary') => `<div class="action"><button class="f-btn f-btn--${look}" data-act="${act}">${label}</button><p class="cap">${cap}</p></div>`;
-
+// The home screen is the Game Night one-home template (packages/game-kit/home.js): the hero, then one action panel.
+// The rules are not on this page; they live on /help, and the in-game Rules & FAQ sheet is in the Host menu.
 function homeHTML() {
   const g = G();
   const lastRoom = P.lastRoom();
-  const rejoin = lastRoom ? action('rejoin', 'Rejoin', `Room ${esc(lastRoom)}`) : '';
-  const resume = g && g.phase !== 'over' ? action('resume', 'Resume game', `Round ${g.round.no}, ${g.names.length} players`) : '';
-  return `<main class="wrap home">${allGamesLink(icons.back())}<header>${oddMascot()}${titleArt()}<h1>The Odd Card</h1><p class="sub">Everyone knows the secret word except the Odd Card. Find out who it is.</p><p class="count">For 4 to 12 players</p></header>
-  <div class="home-grid"><div class="actions">
-    ${action('play', 'Host a game', 'Play on your own phones, or pass one phone around', 'primary')}
-    ${action('phones', 'Join a game', 'Type the room code or scan the QR code')}${rejoin}${resume}
-    ${action('faq', 'Rules &amp; FAQ', 'Search the full rules')}
-    ${action('settings', 'Settings', 'Animations, vibration and keeping the screen on')}
-  </div>
-  <section class="how"><h2>How to play</h2><p class="goal">Catch the Odd Card, or fool everyone if it’s you. First to ${E.DEFAULT_TARGET} points wins.</p>
-    <p class="who">One player taps <b>Host a game</b> and runs the game. They play too. Everyone else taps <b>Join a game</b> and types the room code, or the Host passes one phone around.</p>
-    <ol aria-label="How to play, 5 steps">
-      <li>Press and hold your card to see it, then let go to hide it. Word Holders see the category and the secret word. The Odd Card sees only the category. With 8 or more players there are 2 Odd Cards.</li>
-      <li>Take turns saying one word that hints at the secret word, without saying the word. The Odd Card has to bluff. Turns go round the table in seat order, which the Host can change. The phone shows whose turn it is.</li>
-      <li>After the clue laps (two unless the Host picks more or fewer), vote. The Host can add a lap or go to the vote early. On one phone, count to three and point, then the Host taps the player with the most fingers. On your own phones, tap a name. In a tie, the player who gave the first clue picks who is accused.</li>
-      <li>If the vote catches an Odd Card, they get one guess at the secret word. The Host taps <b>Right</b> or <b>Wrong</b>. In Grid mode, they tap the word instead.</li>
-      <li>An Odd Card who isn’t caught scores 2. A caught Odd Card who guesses right scores 1. If they guess wrong, every Word Holder scores 2.</li></ol>
-    <p class="example">For example, the category is Food and the word is Pizza. Mia is the Odd Card. Ben says “cheese”, Ava says “slice”, and Mia says “yummy”. Most people point at Mia, and she guesses “pasta”. That’s wrong, so every Word Holder scores 2.</p>
-    <p class="ends">Scores carry over between rounds. The Host can set the target from ${E.MIN_TARGET} to ${E.MAX_TARGET}. If two players are tied on top when someone reaches it, you play one more round.</p></section>
-  </div>${creditsFooter()}</main>`;
+  const resume = !!g && g.phase !== 'over';
+  const one = { label: 'Play on one phone', act: 'play', note: 'Pass one phone around the table. The Host sets the round up.' };
+  const primary = resume ? { label: 'Resume game', act: 'resume', note: `Round ${g.round.no}, ${g.names.length} players` } : one;
+  const secondary = [
+    ...(resume ? [one] : []),
+    { label: 'Play on everyone’s phones', act: 'playonline', note: 'Everyone joins with a room code and plays on their own phone.' },
+    { label: 'Join a game', act: 'phones', note: 'Type the room code or scan the QR code.' },
+    ...(lastRoom ? [{ label: 'Rejoin', act: 'rejoin', note: `Room ${esc(lastRoom)}` }] : []),
+    { label: 'Settings', act: 'settings', note: 'Animations, vibration and keeping the screen on.' },
+  ];
+  return homeHtml({
+    title: 'The Odd Card',
+    tagline: 'Everyone knows the secret word except the Odd Card. Find out who it is.',
+    players: 'For 4 to 12 players',
+    mascot: oddMascot(),
+    primary,
+    secondary,
+  });
 }
 
 function dealBody(g) {
@@ -213,7 +210,7 @@ function gameHTML() {
   else if (p === 'flip') dock = next('Show scores');
   else if (p === 'score') dock = next(g.win.status === 'win' ? 'Show the winner' : g.win.status === 'tie' ? 'Next: Tiebreak round' : `Next: Round ${r.no + 1}`);
   dock = morePillHtml({ label: 'Host menu', act: 'menu', open: T.sheet === 'menu' }) + dock; // the menu pill rides above Next
-  return `<main class="wrap"><div class="bar"><span class="pill gold">Round ${r.no}</span>${E.playOf(g) === 'deal' ? '<span class="pill">Deal only</span>' : `<span class="pill">First to ${g.target}</span>`}</div><div class="screen">${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
+  return `<main id="main" class="wrap"><div class="bar"><span class="pill gold">Round ${r.no}</span>${E.playOf(g) === 'deal' ? '<span class="pill">Deal only</span>' : `<span class="pill">First to ${g.target}</span>`}</div><div class="screen">${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
 }
 
 // ---- sheets ------------------------------------------------------------
@@ -383,7 +380,8 @@ const startGame = (names, { mode, target, laps, play, seats }) => {
 };
 
 const actions = {
-  play() { S.view = 'setup'; Su.enter(); },
+  play() { S.view = 'setup'; Su.enter({ seating: 'one' }); },
+  playonline() { S.view = 'setup'; Su.enter({ seating: 'phones' }); },
   phones() { P.open(); },
   rejoin() { P.open(P.lastRoom()); },
   pmenu() { T.sheet = 'pmenu'; P.resetMenu(); },

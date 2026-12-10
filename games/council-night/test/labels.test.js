@@ -9,7 +9,7 @@ import { lintLabel, extractLabels, lintLiteral } from './kit/labels.mjs';
 
 const PUB = fileURLToPath(new URL('../public/', import.meta.url));
 // Words that may be capitalised inside a label: game, place and role names.
-const PROPER = ["Gilded", "Chamber", "Night", "Game", "Boss", "Veto", "Unrest", "Reform", "Decree", "Speaker", "Chancellor", "Loyalists", "Syndicate", "Aye", "Nay", "Inquiry"];
+const PROPER = ["The", "Gilded", "Chamber", "Night", "Game", "Boss", "Veto", "Unrest", "Reform", "Decree", "Speaker", "Chancellor", "Loyalists", "Syndicate", "Aye", "Nay", "Inquiry"];
 // Strings that are not plain labels: keyboard keys, data values, prose, and named house rules.
 const NOT_LABELS = new Set(["js/room.js|New game", "js/steppers.js|Rebalanced tables", "js/steppers.js|Exile instead of execution", "js/steppers.js|Anonymous votes", "js/steppers.js|No-claims mode", "js/steppers.js|Host sits out", "js/steppers.js|Phase timer", "js/steppers.js|Vote reveal delay", "js/steppers.js|First Speaker"]);
 const SKIP_DIRS = new Set(['vendor', 'fonts', 'icons', 'art', 'img']);

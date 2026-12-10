@@ -13,6 +13,8 @@ const { errorBody, crashHtml, FATAL, ENDED } = await import('../public/js/error-
 const HUB = 'https://gamenight.hatethespurs.com';
 const clean = (html) => { assert.doesNotMatch(html, /Error:|\n\s+at |TypeError|stack|undefined|\[object/); };
 const twoLinks = (html) => { assert.ok(html.includes(`href="${HUB}"`)); assert.ok(html.includes('href="/"')); assert.match(html, /Go to Game Night home/); assert.match(html, /Back to Quest Night home/); assert.match(html, /class="f-btn f-btn--secondary" href="\/"/); };
+// The 404 uses the kit's not-found block: one primary back to Quest Night, one to Game Night.
+const notFoundLinks = (html) => { assert.match(html, /<main id="main" class="f-textpage f-notfound"><h1>Page not found<\/h1>/); assert.match(html, /class="f-btn f-btn--primary" href="\/">Back to Quest Night<\/a>/); assert.match(html, /class="f-btn f-btn--secondary" href="https:\/\/gamenight\.hatethespurs\.com\/">All the games on Game Night<\/a>/); };
 const env = (over = {}) => ({ ASSETS: { fetch: async () => new Response('nope', { status: 404 }) }, ROOM: { idFromName: (n) => n, get: () => ({ fetch: async () => new Response(null, { status: 404 }) }) }, ...over });
 const req = (path, init) => new Request('https://x.test' + path, init);
 
@@ -20,7 +22,7 @@ test('unknown path: styled 404 with both links', async () => {
   const res = await worker.fetch(req('/nope/nothing'), env());
   assert.equal(res.status, 404);
   assert.match(res.headers.get('content-type'), /text\/html/);
-  const html = await res.text(); twoLinks(html); clean(html);
+  const html = await res.text(); notFoundLinks(html); clean(html);
 });
 test('unknown /api route: HTML for browsers, JSON for API callers', async () => {
   const b = await worker.fetch(req('/api/zzz', { headers: { accept: 'text/html' } }), env());
@@ -60,12 +62,14 @@ test('public/404.html is in sync with the template', () => assert.equal(fs.readF
 test('404 copy and shell: plain sentence-case title in the kit error template (docs/design-standard.md)', () => {
   const h = errorPage({ status: 404 });
   assert.match(h, /<title>Page not found \| Quest Night<\/title>/);
-  assert.match(h, /<h1 class="f-h2">Page not found<\/h1>/);
-  assert.match(h, /The page you wanted isn’t here\. Head back to the games\./);
+  assert.match(h, /<h1>Page not found<\/h1>/);
+  assert.match(h, /There’s nothing at this address\. It may have moved\./);
   assert.match(h, /<body class="f-std">\n<a class="f-skip" href="#main">/);
-  assert.match(h, /<header class="f-header f-header--std">[\s\S]*class="f-header-home"[\s\S]*class="f-header-help"[\s\S]*<\/header>/);
-  assert.match(h, /<main id="main" class="f-error-page"><section class="f-box f-card">/);
-  assert.match(h, /<footer class="f-footer">/);
+  // The kit's top bar and footer, as marker blocks (sync-kit fills them; the bytes are the kit's own).
+  assert.match(h, /<!-- gk-header \{"name":"Quest Night"\} --><header class="f-header f-header--game">[\s\S]*class="f-header-help" href="\/help"[\s\S]*<!-- \/gk-header -->/);
+  assert.match(h, /<!-- gk-notfound \{"name":"Quest Night"\} -->/);
+  assert.match(h, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">[\s\S]*<!-- \/gk-footer -->/);
+  assert.doesNotMatch(h, /f-header--std|f-box f-card/);
   assert.ok(h.indexOf('href="/family.css"') > -1 && h.indexOf('href="/family.css"') < h.indexOf('href="/styles.css"'), 'the kit loads first');
 });
 test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h, /<script/); assert.match(h, /styles\.css/); });
