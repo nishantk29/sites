@@ -11,12 +11,6 @@
   "pending": {
     "sites/manuals": [
       "public/site.css: control-height"
-    ],
-    "sites/nyc-trains": [
-      "public/styles.css: control-height",
-      "public/styles.css: control-shadow",
-      "public/styles.css: small-text",
-      "public/styles.css: type-scale"
     ]
   }
 }

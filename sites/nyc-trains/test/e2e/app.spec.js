@@ -20,7 +20,8 @@ test('shows real arrivals for the default stops', async ({ page }) => {
   }
   await expect(page.locator('[data-station-id="sub:127"] [data-testid="arrival"]').first()).toBeVisible();
   await expect(page.locator('[data-station-id="sub:127"] [data-testid="updated"]')).toHaveText(/Updated \d+ (sec|min) ago/);
-  await expect(page.locator('.nk-foot__note')).toContainText('Not affiliated with or endorsed by MTA');
+  // The MTA / PANYNJ attribution lives on the credits page now, so the footer is one compact row.
+  await expect(page.locator('.nk-foot__note')).toHaveCount(0);
 });
 
 test('picker searches, adds and the stop can be removed', async ({ page }) => {
@@ -125,7 +126,7 @@ test('remove button tooltip: keyboard focus, Escape, re-render, reduced motion, 
   await expect(remove).not.toHaveAttribute('aria-describedby', /./);
   expect(await tip.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s');
   expect(await tip.evaluate((el) => { const s = getComputedStyle(el); return [s.borderRadius, s.padding, s.fontWeight]; }))
-    .toEqual(['8px', '8px 12px', '600']);
+    .toEqual(['4px', '8px 12px', '700']);
   expect(await tip.evaluate((el) => !!el.closest('#cards'))).toBe(false);
   const box = await remove.boundingBox();
   expect(box.width).toBeGreaterThanOrEqual(44);
