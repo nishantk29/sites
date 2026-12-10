@@ -1,15 +1,14 @@
-// Code Breaker UI. Three screens (home, play, result), one rules sheet. Game logic lives in engine.js.
+// Code Breaker UI. Three screens (home, play, result). Game logic lives in engine.js.
 import {
   DIFFICULTIES, DIFFICULTY_ORDER, DEFAULT_DIFFICULTY, MAX_HINTS, SYMBOLS, actionLog, applyHint, config, hintsLeft,
   knownAbsent, loadGame, revealedSlots, saveGame, startCase, submitGuess, symbolsFor, validateGuess,
 } from './engine.js';
 import { emptyPegSvg, feedbackLabel, feedbackRow, pegSvg } from './pegs.js';
-import { difficultyLine, renderFaq } from './faq.js';
+import { difficultyLine } from './faq.js';
 
 const root = document.documentElement;
 const main = document.getElementById('main');
 const toastEl = document.getElementById('toast');
-const sheet = document.getElementById('rules-sheet');
 
 // ---- storage that never throws (private mode, blocked cookies) ----
 const memory = new Map();
@@ -325,22 +324,16 @@ main.addEventListener('click', (e) => {
   }
 });
 
+// The header's brand link (.f-header-home, from the kit) goes home inside the app. The help icon is a plain link to /help.
 document.addEventListener('click', (e) => {
-  const home = e.target.closest('[data-home]');
-  if (home && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); if (sheet.open) sheet.close(); goHome(); return; }
-  if (e.target.closest('[data-rules]')) { e.preventDefault(); openRules(); }
+  const home = e.target.closest('.f-header-home');
+  if (home && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); goHome(); }
 });
-
-// ---- rules sheet ----
-document.getElementById('rules-body').innerHTML = renderFaq();
-function openRules() { if (!sheet.open) sheet.showModal(); }
-document.getElementById('rules-close').addEventListener('click', () => sheet.close());
-sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
 
 // ---- keyboard ----
 const KEY_PEG = Object.fromEntries(SYMBOLS.flatMap((s) => [[String(s.id + 1), s.id], [s.letter.toLowerCase(), s.id]]));
 document.addEventListener('keydown', (e) => {
-  if (state.view !== 'play' || sheet.open || e.metaKey || e.ctrlKey || e.altKey || state.game.status !== 'playing') return;
+  if (state.view !== 'play' || e.metaKey || e.ctrlKey || e.altKey || state.game.status !== 'playing') return;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) return;
   const k = e.key.toLowerCase();
   if (k in KEY_PEG && KEY_PEG[k] < config(state.game.difficulty).symbols) { e.preventDefault(); placePeg(KEY_PEG[k]); }

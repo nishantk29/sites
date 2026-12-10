@@ -5,17 +5,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 export const errorButtons = () => `<div class="f-btn-row err-actions"><a class="f-btn f-btn--primary" href="${HUB_URL}">Go to Game Night home</a><a class="f-btn f-btn--secondary err-link" href="/">Back to Mafia Night home</a></div>`;
 
-// The standard top bar (docs/design-standard.md). Help points at the app's How to play page by full path, so it also
-// works from the Worker's error pages at any URL.
-export const errorHeader = () => `<header class="f-header f-header--std">
-  <a class="f-header-home" href="${HUB_URL}/">All games</a>
-  <span class="f-header-title">Mafia Night</span>
-  <a class="f-header-help" href="/#/faq">Help</a>
-</header>`;
-
 // `icon` is optional pre-rendered markup (the app passes its own icon; the static page has none).
-export const errorBody = ({ title, line, icon = '' }) => `${errorHeader()}
-<main id="main" class="f-error-page err-page"><section class="f-box f-card">${icon}<h1 class="f-h2 err-title">${esc(title)}</h1><p class="f-text">${esc(line)}</p>${errorButtons()}</section></main>`;
+// The page's top bar and footer are static (index.html, the Worker's error page), so this is the content only.
+export const errorBody = ({ title, line, icon = '' }) => `<main id="main" class="f-error-page err-page"><section class="f-box f-card">${icon}<h1 class="f-h2 err-title">${esc(title)}</h1><p class="f-text">${esc(line)}</p>${errorButtons()}</section></main>`;
 
 export const CRASH = { title: 'Something broke', line: 'The app hit a problem and stopped. Head back and try again.' };
 // Last resort when the app itself can't draw: fixed words only, never the error's own message or stack.

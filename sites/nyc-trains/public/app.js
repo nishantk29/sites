@@ -325,7 +325,7 @@ function renderResults() {
       : '<li class="none">Loading stations…</li>';
     return;
   }
-  if (!list.length) { els.results.innerHTML = '<li class="none">No stations match. Check the spelling or type part of the name.</li>'; return; }
+  if (!list.length) { els.results.innerHTML = `<li class="none" role="status">No stations match <strong>"${esc(els.search.value.trim())}"</strong>. Check the spelling or type part of the name.</li>`; return; }
   const twins = sameNamed();
   els.results.innerHTML = list.map((s) => {
     const saved = state.stops.includes(s.id);

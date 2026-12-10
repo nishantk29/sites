@@ -38,7 +38,7 @@ test('one rendering path per shelf: both shelves use the same box template and t
   assert.match(app, /S\.gamesOf\(visible\)/);
   assert.match(app, /S\.helpersOf\(visible\)/);
   assert.match(app, /helpers\.map\(S\.box\)/);
-  assert.match(css, /\.shelf\{[^}]*--box-h:14\.5rem\}/, 'the helper shelf uses the shared .shelf size');
+  assert.match(css, /\.shelf\{[^}]*display:grid/, 'the helper shelf uses the shared .shelf grid');
   assert.match(idx, /<ul class="shelf" id="helpers"/);
 });
 test('the helper tools shelf is never filtered: the filter controls only act on the games shelf', () => {

@@ -5,11 +5,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = (f) => fs.readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
 
-test('the footer holds only the low-light switch and Credits, no list of games', () => {
-  const fn = read('js/app.js').match(/function siteFooter\(\) \{[\s\S]*?\n\}/)?.[0];
-  assert.ok(fn, 'siteFooter not found');
+test('the footer is the kit footer (Credits, Made by hatethespurs); the low-light switch sits in the page bar', () => {
+  assert.match(read('index.html'), /<a class="f-footer-credits" href="\/credits">Credits<\/a>/);
+  const fn = read('js/app.js').match(/const pageBar = [\s\S]*?;\n/)?.[0];
+  assert.ok(fn, 'pageBar not found');
   assert.doesNotMatch(fn, /<nav|hatethespurs\.com/);
-  assert.match(fn, /<summary>Credits<\/summary>/);
+  assert.match(fn, /dimBtn\(/);
 });
 
 test('Tools pill: min-height 48px, font-weight 700, no press transform under reduced motion or Animations off', () => {

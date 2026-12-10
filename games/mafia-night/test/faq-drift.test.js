@@ -5,7 +5,8 @@ import { ROLES } from '../public/js/roles.js';
 import { PLAY_MODES, ROOM_MODES, CARD_FLOWS } from '../public/js/modes.js';
 import { newRoom, reduce } from '../public/js/room.js';
 import { faqScreen, roleSections } from '../public/js/faq.js';
-import { siteFooter } from '../public/js/footer.js';
+import { readFileSync } from 'node:fs';
+const siteFooter = () => readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').match(/<footer[\s\S]*?<\/footer>/)[0];
 
 const html = faqScreen();
 const attr = (name) => [...html.matchAll(new RegExp(`data-${name}="([^"]+)"`, 'g'))].map((m) => m[1]);
@@ -42,6 +43,6 @@ describe('FAQ matches the game', () => {
     // The footer is Credits only: the games are listed on the hub, not repeated here (design 2026-12-03).
     const foot = siteFooter();
     assert.ok(!/<nav|foot-games/.test(foot), 'footer must not list games');
-    assert.match(foot, /<summary>Credits<\/summary>/);
+    assert.match(foot, />Credits<\/a>/);
   });
 });
