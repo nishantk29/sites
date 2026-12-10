@@ -34,7 +34,7 @@ function faqMotion(srcs = sources) {
 const problems = (rows) => rows.flatMap((r) => [
   ...r.animates.filter((p) => LAYOUT.test(p)).map((p) => `${r.where}: animates ${p}`),
   ...(r.ms == null ? [`${r.where}: duration not static`] : r.end > 250 ? [`${r.where}: runs ${r.end}ms (over 250)`] : r.ms < 200 ? [`${r.where}: ${r.ms}ms (under 200)`] : []),
-  ...(r.ease && r.ease !== 'var(--qn-ease)' ? [`${r.where}: easing ${r.ease} is not the kit's --qn-ease`] : []),
+  ...(r.ease && r.ease !== 'var(--f-ease)' ? [`${r.where}: easing ${r.ease} is not the kit's --f-ease`] : []),
 ]);
 
 test('FAQ open motion: transform/opacity only, 200-250 ms, kit easing', () => {
@@ -66,11 +66,11 @@ test('app.js render(): a hop to or from the FAQ paints and replays .faq-in befor
 });
 
 test('the scan catches violations (verified red)', () => {
-  const src = (css) => [{ file: 'x.css', css: `:root{--qn-ease:cubic-bezier(.2,.8,.2,1)}@keyframes grow{from{max-height:0}to{max-height:900px}}${css}` }];
+  const src = (css) => [{ file: 'x.css', css: `:root{--f-ease:cubic-bezier(.2,.8,.2,1)}@keyframes grow{from{max-height:0}to{max-height:900px}}${css}` }];
   const bad = (css) => problems(faqMotion(src(css))).length;
-  assert.ok(bad('.faq-a{transition:max-height 220ms var(--qn-ease)}'), 'height transition');
-  assert.ok(bad('.faq-a{animation:grow 220ms var(--qn-ease) both}'), 'height keyframes');
-  assert.ok(bad('.faq-sheet{transition:backdrop-filter 220ms var(--qn-ease)}'), 'blur');
-  assert.ok(bad('.faq-q .ui-ico{transition:transform 400ms var(--qn-ease)}'), 'over 250 ms');
-  assert.equal(bad('.faq-q .ui-ico{transition:transform 220ms var(--qn-ease)}'), 0, 'a good one passes');
+  assert.ok(bad('.faq-a{transition:max-height 220ms var(--f-ease)}'), 'height transition');
+  assert.ok(bad('.faq-a{animation:grow 220ms var(--f-ease) both}'), 'height keyframes');
+  assert.ok(bad('.faq-sheet{transition:backdrop-filter 220ms var(--f-ease)}'), 'blur');
+  assert.ok(bad('.faq-q .ui-ico{transition:transform 400ms var(--f-ease)}'), 'over 250 ms');
+  assert.equal(bad('.faq-q .ui-ico{transition:transform 220ms var(--f-ease)}'), 0, 'a good one passes');
 });

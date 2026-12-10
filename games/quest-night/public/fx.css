@@ -2,14 +2,13 @@
    Rules: animate only transform and opacity (150-400ms, --ease-out); will-change only while animating (.fx-a / .is-fx); no idle loops; nothing replays on re-render.
    html.fx-off  = reduced motion or the host turned animations off: no animation at all.
    No backdrop-filter on any surface. */
-:root{--glass-tint:rgb(19,33,58);--glass-solid:rgb(15,27,48)}
 
 /* ---------------------------------------------------------------- overlay layer, particles, stamp, glow */
 #fx{position:fixed;inset:0;z-index:70;pointer-events:none;contain:layout style}
 .fx-p{position:absolute;display:block;width:10px;height:10px;opacity:0}
 .fx-p.spark{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .fx-p.chip{width:8px;height:12px;border-radius:2px}
-.fx-stamp{position:absolute;left:50%;top:38%;padding:.1em .45em;border:.14em double currentColor;border-radius:var(--f-r-inset);font:800 clamp(2rem,9vw,4rem)/1 var(--font-display);letter-spacing:.08em;text-transform:none;white-space:nowrap;opacity:0}
+.fx-stamp{position:absolute;left:50%;top:38%;padding:.1em .45em;border:.14em double currentColor;border-radius:var(--f-r-inset);font:800 clamp(2rem,9vw,4rem)/1 var(--f-display-font);letter-spacing:.08em;text-transform:none;white-space:nowrap;opacity:0}
 .fx-stamp.is-red{color:#FFD6CF;background:rgba(168,49,43,.92)}
 .fx-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 40%,rgba(246,217,138,.42),rgba(228,185,78,.16) 40%,transparent 70%)}
 
@@ -19,26 +18,26 @@
 .flip{animation:none}
 
 /* role card: flip (existing) + spring pop with a little lift */
-.rcard-tap.fx-pop{animation:fx-pop var(--t-reveal) var(--ease-out) both}
+.rcard-tap.fx-pop{animation:fx-pop var(--f-dur-slow) var(--f-ease) both}
 @keyframes fx-pop{from{transform:translateY(14px) scale(.94);opacity:0}to{transform:none;opacity:1}}
-.rcard-tap[data-tilt] .rcard{transition:transform var(--t-open) var(--ease-out)}
+.rcard-tap[data-tilt] .rcard{transition:transform var(--f-dur-slow) var(--f-ease)}
 .rcard-tap[data-tilt] .rcard{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 
 /* team votes: every tile flips together */
-.vtiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);perspective:900px}
-.vtile{position:relative;transform-style:preserve-3d;border-radius:var(--f-r-card)}
-.vt-face{display:grid;justify-items:center;align-content:center;gap:2px;min-height:112px;padding:var(--s3);border-radius:inherit;color:#F3EAD3;backface-visibility:hidden}
-.vt-face b{font:900 clamp(4rem,20vw,6.5rem)/1 var(--font-display);letter-spacing:-.04em;display:block}
-.vt-face small{font:800 var(--fs-md) var(--font-ui);letter-spacing:.02em;text-transform:none}
+.vtiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3);perspective:900px}
+.vtile{position:relative;transform-style:preserve-3d;border-radius:var(--f-r-inset)}
+.vt-face{display:grid;justify-items:center;align-content:center;gap:2px;min-height:112px;padding:var(--f-s3);border-radius:inherit;color:#F3EAD3;backface-visibility:hidden}
+.vt-face b{font:900 clamp(4rem,20vw,6.5rem)/1 var(--f-display-font);letter-spacing:-.04em;display:block}
+.vt-face small{font:800 var(--f-fs-md) var(--f-ui-font);letter-spacing:.02em;text-transform:none}
 .vtile.yes .vt-face{background:#2F6BD6} .vtile.no .vt-face{background:#B3131F}
 .vt-back{position:absolute;inset:0;border-radius:inherit;transform:rotateY(180deg);backface-visibility:hidden;background:repeating-linear-gradient(45deg,rgba(228,185,78,.16) 0 1px,transparent 1px 9px),#13213A;box-shadow:inset 0 0 0 3px #0A1322,inset 0 0 0 4px rgba(228,185,78,.6)}
-.vtile.fx-a{animation:vt-flip var(--t-reveal) var(--ease-out) both}
+.vtile.fx-a{animation:vt-flip var(--f-dur-slow) var(--f-ease) both}
 @keyframes vt-flip{from{transform:rotateY(180deg)}to{transform:none}}
 
 /* quest cards: shuffle in a stack, then pop out one by one, face up */
 .qcards{--w:56px;--gap:8px;perspective:900px}
 .qcards .flip{position:relative;--off:calc(((var(--n) - 1) / 2 - var(--i)) * (var(--w) + var(--gap)))}
-.qcards.fx-q .flip{animation:qc-pop 300ms var(--ease-out) calc(var(--i) * var(--step)) both}
+.qcards.fx-q .flip{animation:qc-pop 300ms var(--f-ease) calc(var(--i) * var(--step)) both}
 .qcards.fx-q .flip::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(45deg,rgba(228,185,78,.2) 0 1px,transparent 1px 7px),#13213A;box-shadow:inset 0 0 0 2px rgba(228,185,78,.7);animation:qc-back 2ms linear calc(var(--i) * var(--step) + 150ms) both}
 .qcards.fx-q .flip .ico{animation:qc-ico 2ms linear calc(var(--i) * var(--step) + 150ms) both}
 @keyframes qc-pop{from{transform:translateY(8px) rotateY(180deg)}to{transform:none}}
@@ -46,43 +45,40 @@
 @keyframes qc-ico{from{opacity:0}to{opacity:1}}
 
 /* the Lantern */
-.lantern-glow{position:absolute;inset:-20px;border-radius:var(--f-r-round);pointer-events:none;background:radial-gradient(circle,rgba(246,217,138,.9),rgba(228,185,78,.35) 45%,transparent 70%);animation:lg 400ms var(--ease-out) both;will-change:transform,opacity}
-.servant-lantern.is-glow .ico{animation:lg-icon 400ms var(--ease-out) both}
+.lantern-glow{position:absolute;inset:-20px;border-radius:var(--f-r-round);pointer-events:none;background:radial-gradient(circle,rgba(246,217,138,.9),rgba(228,185,78,.35) 45%,transparent 70%);animation:lg 400ms var(--f-ease) both;will-change:transform,opacity}
+.servant-lantern.is-glow .ico{animation:lg-icon 400ms var(--f-ease) both}
 @keyframes lg{0%{transform:scale(.3);opacity:0}25%{opacity:1}100%{transform:scale(1.9);opacity:0}}
 @keyframes lg-icon{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
 
 /* seals and number rolls */
-.seal.is-pop{animation:seal-pop var(--t-reveal) var(--ease-out) both}
+.seal.is-pop{animation:seal-pop var(--f-dur-slow) var(--f-ease) both}
 [data-roll]{display:inline-block}
 
 /* ---------------------------------------------------------------- Liquid Glass */
-.glass{position:relative;isolation:isolate;overflow:clip;border:1px solid rgba(255,255,255,.24);background:var(--glass-tint);border-radius:var(--f-r-card);padding:var(--s4);box-shadow:var(--lift-2)}
+.glass{position:relative;isolation:isolate;overflow:clip;border:1px solid rgba(255,255,255,.24);background:var(--glass-tint,rgb(19,33,58));border-radius:var(--f-r-inset);padding:var(--f-s4);box-shadow:var(--f-shadow)}
 
 /* ---------------------------------------------------------------- the victory card */
 .fx-victory{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(6,11,20,.6)}
 .fx-victory.a-good{--glass-tint:rgb(30,60,110);--team:#8EBAF3}
 .fx-victory.a-evil{--glass-tint:rgb(98,26,36);--team:#F46E62}
 .vc-wrap{pointer-events:auto;width:min(100%,420px)}
-.vc-tilt{display:grid;justify-items:center;gap:var(--s3);padding:var(--s5) var(--s4) var(--s4);border-radius:var(--f-r-sheet);text-align:center;max-height:calc(100dvh - 32px);overflow:auto;
+.vc-tilt{display:grid;justify-items:center;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4) var(--f-s4);border-radius:var(--f-r-sheet);text-align:center;max-height:calc(100dvh - 32px);overflow:auto;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.08),0 2px 0 rgba(0,0,0,.4),0 8px 0 -2px rgba(0,0,0,.25),0 24px 40px -14px rgba(0,0,0,.75),0 50px 80px -40px rgba(0,0,0,.8)}
 .vc-crest{color:#F6D98A}
 .vc-crest .ico{width:88px;height:88px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
-.vc-tilt h2{font:800 clamp(2rem,9vw,2.75rem)/1.05 var(--font-display);color:#F6D98A;}
-.vc-text{color:#F3EAD3;font:500 var(--fs-md)/1.35 var(--font-ui)}
-.vc-status{padding:.15em .8em;border-radius:var(--f-r-field);background:#E4B94E;color:#0C1626;font:800 var(--fs-xl)/1.2 var(--font-display);}
+.vc-tilt h2{font:800 clamp(2rem,9vw,2.75rem)/1.05 var(--f-display-font);color:#F6D98A;}
+.vc-text{color:#F3EAD3;font:500 var(--f-fs-md)/1.35 var(--f-ui-font)}
+.vc-status{padding:.15em .8em;border-radius:var(--f-r-inset);background:#E4B94E;color:#0C1626;font:800 var(--f-fs-xl)/1.2 var(--f-display-font);}
 .vc-roles{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-height:30dvh;overflow:auto;padding:0;margin:0;text-align:left}
-.vc-roles li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--f-r-field);background:rgba(8,14,26,.55);border:1px solid var(--divider)}
+.vc-roles li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--f-r-inset);background:rgba(8,14,26,.55);border:1px solid var(--f-muted)}
 .vc-roles li.a-good{border-color:#8EBAF3} .vc-roles li.a-evil{border-color:#F46E62}
 .vc-roles .ico{width:24px;height:24px;flex:none;color:#F3EAD3}
 .vc-roles span{display:grid;line-height:1.15;min-width:0} .vc-roles b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#F3EAD3} .vc-roles small{color:#C9D2E0}
-.vc-btns{display:grid;gap:var(--s2);width:100%}
-.vc-btns .btn.ghost{background:rgba(8,14,26,.45);border-color:rgba(255,255,255,.4);color:#F3EAD3}
-.vc-btns .btn.big{min-height:56px}
-.is-fx .vc-wrap{animation:vc-in var(--t-reveal) var(--ease-out) both;will-change:transform,opacity}
-.is-fx .vc-roles li{animation:vc-chip 280ms var(--ease-out) calc((40ms + var(--i) * 10ms)) both;will-change:transform,opacity}
+.vc-btns{display:grid;gap:var(--f-s2);width:100%}
+.is-fx .vc-wrap{animation:vc-in var(--f-dur-slow) var(--f-ease) both;will-change:transform,opacity}
+.is-fx .vc-roles li{animation:vc-chip 280ms var(--f-ease) calc((40ms + var(--i) * 10ms)) both;will-change:transform,opacity}
 @keyframes vc-in{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 @keyframes vc-chip{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
 
 /* animations off (reduced motion or host toggle): nothing moves, everything is still readable */
 .fx-off .vc-wrap,.fx-off .vc-roles li,.fx-off .rcard-tap.fx-pop,.fx-off .vtile,.fx-off .qcards .flip,.fx-off .qcards .flip::after,.fx-off .qcards .flip .ico,.fx-off .seal.is-pop,.fx-off .reveal.is-new{animation:none!important}
-@media (prefers-reduced-motion:reduce){.btn{transition:none!important}}
