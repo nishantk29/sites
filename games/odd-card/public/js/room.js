@@ -48,6 +48,16 @@ const settingsOf = room => ({ mode: 'classic', target: E.DEFAULT_TARGET, laps: E
 const seatOf = (room, id) => room.order.indexOf(id);
 const idAt = (room, seat) => (seat === null || seat === undefined ? null : room.order[seat]);
 
+// Validate and store the lobby settings (mode, target, laps, play) named in msg. Returns an error, or null when stored. Nothing changes if any is invalid.
+function applySettings(room, msg) {
+  if (msg.mode !== undefined && !E.MODES.includes(msg.mode)) return err('Pick Classic or Grid.');
+  if (msg.target !== undefined && (!Number.isInteger(msg.target) || msg.target < E.MIN_TARGET || msg.target > E.MAX_TARGET)) return err(`The target must be ${E.MIN_TARGET} to ${E.MAX_TARGET} points.`);
+  if (msg.laps !== undefined && !E.validLaps(msg.laps)) return err('Clue laps must be a whole number, 1 or more.');
+  if (msg.play !== undefined && !E.PLAYS.includes(msg.play)) return err('Pick Full game or Deal only.');
+  for (const k of ['mode', 'target', 'laps', 'play']) if (msg[k] !== undefined) room.settings[k] = msg[k];
+  return null;
+}
+
 function startGame(room, rng) {
   const players = room.players;
   if (players.length < MIN_PLAYERS) return err(`You need at least ${MIN_PLAYERS} players to start.`);
@@ -148,14 +158,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     case 'settings': {
       const e = hostOnly(); if (e) return e;
       if (room.phase !== 'lobby') return err('Settings can only be changed in the lobby.');
-      if (msg.mode !== undefined) { if (!E.MODES.includes(msg.mode)) return err('Pick Classic or Grid.'); room.settings.mode = msg.mode; }
-      if (msg.target !== undefined) {
-        if (!Number.isInteger(msg.target) || msg.target < E.MIN_TARGET || msg.target > E.MAX_TARGET) return err(`The target must be ${E.MIN_TARGET} to ${E.MAX_TARGET} points.`);
-        room.settings.target = msg.target;
-      }
-      if (msg.laps !== undefined) { if (!E.validLaps(msg.laps)) return err('Clue laps must be a whole number, 1 or more.'); room.settings.laps = msg.laps; }
-      if (msg.play !== undefined) { if (!E.PLAYS.includes(msg.play)) return err('Pick Full game or Deal only.'); room.settings.play = msg.play; }
-      return ok();
+      return applySettings(room, msg) || ok();
     }
     case 'moveSeat': { // the Host moves a player one seat up or down, in the lobby or at any point in the game
       const e = hostOnly(); if (e) return e;
@@ -171,6 +174,9 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     case 'start': {
       const e = hostOnly(); if (e) return e;
       if (room.phase !== 'lobby') return err('The game has already started.');
+      // The Host's setup sends the settings it is showing with the start, so the round always plays what was on screen,
+      // even if a separate settings message was late or lost.
+      if (msg.settings && typeof msg.settings === 'object') { const bad = applySettings(room, msg.settings); if (bad) return bad; }
       return startGame(room, rng);
     }
     case 'end': {

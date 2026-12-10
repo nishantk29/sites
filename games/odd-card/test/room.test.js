@@ -723,3 +723,26 @@ test('room: laps set to 1 gives exactly one clue per player, also after Play aga
     assert.equal(new Set(spoke).size, 5);
   }
 });
+
+// ---- laps ride with start (2026-12-10: a phone reported laps 1 going round twice) ----------------------
+test('room: start carries the settings on screen, so laps cannot be lost to a late or missing settings message', () => {
+  for (const laps of [1, 2, 5]) {
+    const t = lobby(5); // the room is still on the defaults: no separate settings message ever arrived
+    assert.equal(t.room.settings.laps, 2);
+    must(act(t.room, t.host, { type: 'start', settings: { mode: 'classic', target: 6, laps, play: 'full' } }, t.rng));
+    t.ids.forEach(id => must(act(t.room, id, { type: 'ready' })));
+    must(act(t.room, t.host, { type: 'begin' }));
+    let turns = 0;
+    while (t.room.phase === 'clues') { turns++; must(act(t.room, t.host, { type: 'clueDone' })); }
+    assert.equal(turns, 5 * laps, `laps ${laps}`);
+  }
+});
+test('room: bad settings on start stop the start and change nothing; only the Host may send them', () => {
+  const t = lobby(5);
+  assert.match(act(t.room, t.host, { type: 'start', settings: { laps: 0, target: 9 } }, t.rng).error, /1 or more/);
+  assert.deepEqual([t.room.phase, t.room.settings.target, t.room.settings.laps], ['lobby', 6, 2]);
+  assert.match(act(t.room, t.ids[1], { type: 'start', settings: { laps: 1 } }, t.rng).error, /Host/);
+  assert.equal(t.room.settings.laps, 2);
+  must(act(t.room, t.host, { type: 'start' }, t.rng)); // no settings: the room's own are used
+  assert.equal(E.roundLaps(t.room.game), 2);
+});

@@ -503,9 +503,8 @@ export const applySettings = st => {
 export function startRoom(st) {
   if (!P || P.starting) return;
   if (ws?.readyState !== 1) return send({ type: 'start' }); // not connected: send() says so, and Start round stays tappable
-  if (st) send({ type: 'settings', mode: st.mode, target: st.target, laps: st.laps, play: st.play });
   // Setup stays on screen until the room says the game is running (onView hands over), so the empty lobby never flashes between them.
-  send({ type: 'start' }); P.starting = true;
+  send({ type: 'start', ...(st ? { settings: { mode: st.mode, target: st.target, laps: st.laps, play: st.play } } : {}) }); P.starting = true;
   try { history.replaceState(null, '', `?room=${P.code}`); } catch { /* sandboxed */ }
   deps.render();
 }
