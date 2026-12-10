@@ -7,7 +7,8 @@ import {
   pickPlayer, clampPeople,
 } from './engine.js';
 import { online } from './online.js';
-import { topBar } from './header.js';
+import { homeHtml, startMascot } from './home.js';
+import { MASCOT } from './mascot.js';
 
 const app = document.getElementById('app');
 
@@ -66,21 +67,26 @@ function startScreen() {
       h('textarea', { class: 'field-input', name: 'names', rows: '4' }, state.names.join('\n')),
       h('span', { class: 'note' }, 'One name per line. If you add names, the Pick someone button chooses from them.')),
     h('button', { class: 'f-btn f-btn--primary', type: 'submit' }, 'Start game'));
-  return [
-    bar(),
-    h('main', { id: 'main', class: 'f-wrap' },
-      h('div', { class: 'f-pane f-pane--lead' },
-        h('section', { class: 'f-hero hero' },
-          h('h1', { class: 'wordmark', tabindex: '-1' }, 'Table Questions'),
-          h('p', { class: 'lede' }, 'Questions to get everyone talking over dinner. Put one phone in the middle of the table and take turns answering.'))),
-      h('div', { class: 'f-pane f-pane--side' },
-        form,
-        h('div', { class: 'row' },
-          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('saved', 'start') }, 'Saved questions'),
-          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('how', 'start') }, 'How to play')),
-        h('div', { class: 'row' },
-          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => online.open() }, 'Play on everyone’s phones')))),
-  ];
+  // The kit's home template (packages/game-kit/home.js), with the short setup form in the panel, as on Last Letter.
+  // Start game sits with the other actions and submits the form (form="tq-setup"). How to play lives on /help.
+  form.id = 'tq-setup';
+  form.lastElementChild.remove();
+  const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
+    title: 'Table Questions',
+    tagline: 'Questions to get everyone talking over dinner. Put one phone in the middle of the table and take turns answering.',
+    players: `For ${MIN_PEOPLE} to ${MAX_PEOPLE} people`,
+    mascot: MASCOT,
+    setup: '<div data-slot="setup"></div>',
+    primary: { label: 'Start game', attrs: 'type="submit" form="tq-setup"' },
+    secondary: [
+      { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and answers on their own phone.' },
+      { label: 'Saved questions', act: 'saved' },
+    ],
+  }), 'text/html').body.firstElementChild);
+  main.querySelector('[data-slot="setup"]').replaceWith(form);
+  main.querySelector('[data-act="online"]').addEventListener('click', () => online.open());
+  main.querySelector('[data-act="saved"]').addEventListener('click', () => go('saved', 'start'));
+  return [main];
 }
 
 function onStart(e) {
@@ -104,7 +110,6 @@ function playScreen() {
   els.status = h('p', { class: 'note', role: 'status' });
   els.keep = h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: onKeep }, 'Keep');
   return [
-    bar(),
     h('main', { id: 'main', class: 'f-wrap f-wrap--play' },
       h('div', { class: 'f-pane f-pane--lead' },
         h('h1', { class: 'f-sr-only', tabindex: '-1' }, 'Table Questions'),
@@ -178,7 +183,6 @@ function onPick() {
 function levelScreen() {
   const current = state.session.level;
   return [
-    bar(),
     h('main', { id: 'main', class: 'f-wrap' },
       h('div', { class: 'f-pane f-pane--lead' },
         h('h2', { class: 'screen-title', tabindex: '-1' }, 'Change level'),
@@ -208,7 +212,6 @@ function savedScreen(back, note = '') {
           }, 'Remove', h('span', { class: 'f-sr-only' }, `: ${card.text}`))))))
     : h('p', { class: 'lede' }, 'No saved questions yet. While you play, tap ', h('strong', {}, 'Keep'), ' on a question to save it here.');
   return [
-    bar(),
     h('main', { id: 'main', class: 'f-wrap' },
       h('div', { class: 'f-pane f-pane--lead' },
         h('h2', { class: 'screen-title', tabindex: '-1' }, 'Saved questions'),
@@ -224,7 +227,6 @@ function savedScreen(back, note = '') {
 
 function howScreen(back) {
   return [
-    bar(),
     h('main', { id: 'main', class: 'f-wrap' },
       h('div', { class: 'f-pane f-pane--lead' },
         h('h2', { class: 'screen-title', tabindex: '-1' }, 'How to play'),
@@ -258,9 +260,11 @@ const screens = {
 let current = null;
 let back = 'start';
 
-// Help in the top bar opens How to play over whatever is showing, with a way back to it.
-function bar() {
-  return topBar(() => { if (current !== 'how') go('how', current === 'saved' ? back : current === 'level' ? 'play' : current || 'start'); });
+// The kit top bar is static (index.html). Its help icon opens How to play over whatever is showing, with a way back.
+function openHelp(e) {
+  e?.preventDefault();
+  if (current === 'online') return go('how', 'online');
+  if (current !== 'how') go('how', current === 'saved' ? back : current === 'level' ? 'play' : current || 'start');
 }
 
 function go(name, backTo = 'start', note = '') {
@@ -286,6 +290,8 @@ online.init({
   saved: () => go('saved', 'online'),
   how: () => go('how', 'online'),
 });
+document.querySelector('.f-header-help')?.addEventListener('click', openHelp);
+startMascot();
 go(online.showing ? 'online' : 'start');
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

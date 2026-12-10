@@ -114,7 +114,8 @@
         { "name": "Shiritori (word game)", "by": "Traditional (Japan)", "url": "https://en.wikipedia.org/wiki/Shiritori", "kind": "game" }
       ],
       "reusedCode": [
-        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] }
+        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] },
+        { "name": "Instrument Serif (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/fonts/instrument-serif-400.woff2", "public/fonts/LICENSE-instrument-serif.txt"] }
       ],
       "note": "Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it."
     },
@@ -176,7 +177,8 @@
       "title": "Table Questions",
       "inspiredBy": [],
       "reusedCode": [
-        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] }
+        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] },
+        { "name": "Instrument Serif (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/fonts/instrument-serif-400.woff2", "public/fonts/LICENSE-instrument-serif.txt"] }
       ],
       "note": "Conversation cards for dinner. The question bank is original to the app. No source deck is named, so none is recorded."
     },
