@@ -1,6 +1,4 @@
-// Map official roster members onto the page model used by the redesign
-// templates. Votes and bills are attached as already-joined records so a
-// request does not have to parse the full legislation files.
+// Map official NYC roster members onto the page model used by the templates.
 
 const CHANNEL_KIND = {
   official_site: 'Official website',
@@ -115,7 +113,7 @@ export function rosterToPerson(member, { politician } = {}) {
 }
 
 export function rosterSeatToHolders(rosterSeat) {
-  if (!rosterSeat) return null;
+  if (!rosterSeat || String(rosterSeat.seatId || '').startsWith('us-')) return null;
   const source = (row) => (row.sources && row.sources[0]) || (row.termStartSource) || '';
   const holders = [];
   if (rosterSeat.current) {
@@ -146,10 +144,16 @@ export function rosterSeatToHolders(rosterSeat) {
   };
 }
 
+/** Members of the U.S. Congress are not part of the site. The roster files keep them; nothing here ships them. */
+export function isCongressMember(m) {
+  return m?.chamber === 'senate' || m?.chamber === 'house';
+}
+
 export function mergePeople(politicians, rosterMembers) {
   const byId = new Map();
   const polById = new Map((politicians || []).map((p) => [p.id, p]));
   for (const m of rosterMembers || []) {
+    if (isCongressMember(m)) continue;
     byId.set(m.id, rosterToPerson(m, { politician: polById.get(m.id) }));
   }
   for (const p of politicians || []) {
