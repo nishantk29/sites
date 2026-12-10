@@ -247,3 +247,29 @@ test('the Host keeps Undo and Fix score on the final scores, where the last judg
   assert.ok(H(s.room, s.host, { type: 'end' }).ok);
   assert.ok(H(s.room, s.host, { type: 'undo' }).ok, 'the engine can still undo from the final scores');
 });
+
+test('a final wager the Host sets in a room is an override every phone sees; on one phone it stays secret', () => {
+  const s = setup(2); start(s);
+  const g = s.room.game;
+  g.boards[0].forEach((c) => c.cells.forEach((x) => { x.used = true; }));
+  g.units.forEach((u) => { u.score = 500; });
+  g.phase = 'reveal'; g.cur = { col: 0, row: 0, value: 0, dd: false, wager: null, open: false, buzzed: null, locked: [], revealed: true, history: [] };
+  H(s.room, s.host, { type: 'next' });
+  assert.equal(s.room.game.phase, 'final-wager');
+  const unit = s.room.game.fin.eligible[0];
+  assert.ok(reduce(s.room, { playerId: s.ps[0] }, { type: 'final_wager', wager: 100 }, rng).ok);
+  assert.ok(H(s.room, s.host, { type: 'final_wager', unit, wager: 250 }).ok);
+  const seen = viewFor(s.room, { playerId: s.ps[1] }, new Set([s.host, ...s.ps]));
+  assert.deepEqual(seen.game.final.overrides, [{ unit, wager: 250 }]);
+  // One phone: the phone is the Host and players type their own wagers on it, so nothing is marked as an override.
+  const l = newRoom('LOCAL', 'local'); const lh = join(l, 'Host', 'local'); join(l, 'A'); join(l, 'B');
+  reduce(l, { playerId: lh.playerId }, { type: 'start', rounds: 1, content: starter }, rng);
+  const lg = l.game;
+  lg.boards[0].forEach((c) => c.cells.forEach((x) => { x.used = true; }));
+  lg.units.forEach((u) => { u.score = 500; });
+  lg.phase = 'reveal'; lg.cur = { col: 0, row: 0, value: 0, dd: false, wager: null, open: false, buzzed: null, locked: [], revealed: true, history: [] };
+  reduce(l, { playerId: lh.playerId }, { type: 'next' }, rng);
+  assert.ok(reduce(l, { playerId: lh.playerId }, { type: 'final_wager', unit: lg.units[0].id, wager: 100 }, rng).ok);
+  assert.deepEqual(l.game.fin.overrides || [], []);
+  assert.match(reduce(l, { playerId: lh.playerId }, { type: 'final_wager', unit: lg.units[0].id, wager: 200 }, rng).error, /locked in/);
+});

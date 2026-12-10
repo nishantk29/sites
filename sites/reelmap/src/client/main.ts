@@ -10,6 +10,7 @@ import { hideTooltip } from './tooltip';
 import { renderHome } from './views/home';
 import { renderTitle } from './views/title';
 import { renderNotFound } from './views/notfound';
+import { renderAbout } from './views/about';
 
 const main = document.getElementById('main')!;
 const masthead = document.getElementById('masthead')!;
@@ -82,10 +83,12 @@ function render(): void {
   document.title = TITLES[route.name];
   document.body.dataset.route = route.name;
   main.replaceChildren();
+  main.className = '';
   if (route.name === 'title') cleanup = renderTitle(main, route.type, route.id);
   else if (route.name === 'notfound') cleanup = renderNotFound(main);
+  else if (route.name === 'about') cleanup = renderAbout(main);
   else cleanup = renderHome(main, route);
-  if (!firstRender && route.name !== 'about') {
+  if (!firstRender) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
   }

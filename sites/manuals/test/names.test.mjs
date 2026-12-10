@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalize, slugify, manualFilename, asciiFallback, contentDisposition, formatBytes, languageName } from '../src/lib/names.js';
+import { normalize, slugify, manualFilename, asciiFallback, contentDisposition, formatBytes, languageName, splitTitleLanguages } from '../src/lib/names.js';
 
 test('normalize ignores case, spaces, dashes and accents', () => {
   for (const s of ['DDJ-FLX4', 'ddj flx4', 'DDJ_FLX4', ' ddj  FLX-4 ']) assert.equal(normalize(s), 'ddjflx4');
@@ -48,4 +48,15 @@ test('formatBytes and languageName read plainly', () => {
   assert.equal(formatBytes(48 * 1024 * 1024), '48 MB');
   assert.equal(languageName('en'), 'English');
   assert.equal(languageName('de'), 'German');
+});
+
+test('splitTitleLanguages takes language codes out of a title and keeps everything else', () => {
+  assert.deepEqual(splitTitleLanguages('Quick Start Guide (EN FR DE IT NL ES PT RU JA CN)'), { title: 'Quick Start Guide', langs: ['en', 'fr', 'de', 'it', 'nl', 'es', 'pt', 'ru', 'ja', 'cn'] });
+  assert.deepEqual(splitTitleLanguages('Instruction Book (EN/FR-CA/ES-MX)'), { title: 'Instruction Book', langs: ['en', 'fr-ca', 'es-mx'] });
+  assert.deepEqual(splitTitleLanguages('Advice and Instructions (US, EN/FR/ES)'), { title: 'Advice and Instructions (US)', langs: ['en', 'fr', 'es'] });
+  assert.deepEqual(splitTitleLanguages('Instructions (bilingual JA/EN)'), { title: 'Instructions', langs: ['ja', 'en'] });
+  for (const t of ['User Guide (US, v2.20)', 'User Guide (EU)', 'Quick Start Guide (1st Gen)', 'Reference Guide (PDF Edition)', 'Owner\'s Manual']) {
+    assert.deepEqual(splitTitleLanguages(t), { title: t, langs: [] });
+  }
+  assert.equal(languageName('cn'), 'Chinese');
 });

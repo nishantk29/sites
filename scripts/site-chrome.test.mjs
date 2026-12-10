@@ -12,19 +12,25 @@ test('every site copy of the design system and every static chrome block is in s
 
 const H = { href: '/help', label: 'Help and FAQ' };
 
-test('the top bar: the app icon and name (its home) on the left, then the sites mark and help, as icons only', () => {
+test('the top bar: the app icon and name (its home) on the left, then the family link (house and "All sites") and help', () => {
   const html = header({ name: 'NYC Trains', help: H });
   assert.match(html, /^<header class="nk-top">/);
-  assert.match(html, /<a class="nk-top__brand" href="\/"><img class="nk-top__icon" src="\/favicon.svg" alt="" width="28" height="28">NYC Trains<\/a>/);
-  const icons = [...html.matchAll(/<a class="nk-top__icon-link" href="([^"]+)" aria-label="([^"]+)"/g)].map((m) => [m[1], m[2]]);
-  assert.deepEqual(icons, [[SITES_URL, 'Hate the Spurs sites'], ['/help', 'Help and FAQ']]);
-  assert.doesNotMatch(html.replace(/<svg[\s\S]*?<\/svg>/g, ''), /All sites|All games|Game Night|<nav|<details/);
+  assert.match(html, /<a class="nk-top__brand" href="\/"><img class="nk-top__icon" src="\/favicon.svg" alt="" width="32" height="32"><span class="nk-top__name">NYC Trains<\/span><\/a>/);
+  // Nishant, 2026-12-10: the red "H" did not read as home. The family link is an outlined house with a visible label,
+  // and the label is its accessible name (no aria-label that would differ from what is shown).
+  const fam = html.match(/<a class="nk-top__family-link nk-family-link" href="([^"]+)" title="[^"]+">(<svg[\s\S]*?<\/svg>)<span class="nk-family-link__label">([^<]+)<\/span><\/a>/);
+  assert.ok(fam, html);
+  assert.deepEqual([fam[1], fam[3]], [SITES_URL, 'All sites']);
+  assert.match(fam[2], /fill="none" stroke="currentColor"/, 'outlined, in the ink');
+  assert.match(html, /<a class="nk-top__icon-link" href="\/help" aria-label="Help and FAQ"/);
+  assert.doesNotMatch(html.replace(/<svg[\s\S]*?<\/svg>/g, ''), /All games|<nav|<details/);
   assert.throws(() => header({ name: 'x' }), /help/);
+  assert.doesNotMatch(header({ name: 'Hub', help: H, family: 'none' }), /nk-family-link/);
 });
 
-test('games get the Game Night mark and a How to play help link', () => {
+test('games get the Game Night link, drawn like the sites\' one, and a How to play help link', () => {
   const html = header({ name: 'Bluff Dice', family: 'games', help: { href: '/how-to-play', label: 'How to play' } });
-  assert.match(html, new RegExp(`href="${GAMES_URL}" aria-label="Game Night"`));
+  assert.match(html, new RegExp(`href="${GAMES_URL}" title="[^"]+"><svg class="nk-family-link__icon"[\\s\\S]*?<span class="nk-family-link__label">Game Night</span>`));
   assert.match(html, /aria-label="How to play"/);
 });
 
@@ -34,9 +40,9 @@ test('names are escaped and the page shown is marked', () => {
   assert.match(html, /aria-label="Help and FAQ" title="Help and FAQ" aria-current="page"/);
 });
 
-test('the footer: Credits (to the app anchor) and its note on the left, Made by hatethespurs on the right', () => {
+test('the footer: one row, Credits (to the app anchor) left and Made by hatethespurs right, then the optional one-line note', () => {
   const html = footer({ credits: 'nyc-trains', note: 'Times come from the MTA.' });
-  const order = ['>Credits<', 'Times come from the MTA.', '>Made by hatethespurs<'].map((s) => html.indexOf(s));
+  const order = ['>Credits<', '>Made by hatethespurs<', 'Times come from the MTA.'].map((s) => html.indexOf(s));
   assert.ok(order.every((i) => i > 0), order.join());
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.match(html, new RegExp(`href="${CREDITS_URL}#nyc-trains"`));

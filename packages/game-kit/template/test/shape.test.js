@@ -7,7 +7,8 @@ const read = (p) => readFileSync(p, 'utf8');
 test('the 404 sends people home', () => {
   const page = read('public/404.html');
   assert.match(page, /href="https:\/\/gamenight\.hatethespurs\.com\/"/);
-  assert.match(page, /Go to Game Night home/);
+  assert.match(page, /<!-- gk-notfound \{"name":"[^"]+"\} -->/);
+  assert.match(page, /All the games on Game Night/);
 });
 
 test('follows the system colour scheme with no toggle', () => {
@@ -43,4 +44,5 @@ test('wears the kit top bar and footer, and builds home from the kit template', 
     assert.doesNotMatch(html, /All games/, page);
   }
   assert.match(read('public/js/app.js'), /homeHtml\(\{/);
+  for (const fn of ['savedGame', 'backStack', 'guardLeave', 'mountMenu']) assert.match(read('public/js/app.js'), new RegExp(`\\b${fn}\\(`), fn);
 });

@@ -21,23 +21,23 @@
 .nk-footer__fine { border-top: 1px solid var(--rule); padding-top: var(--s5); margin-top: var(--s3); }
 
 /* Buttons: three looks only. Filled primary (one per view), outlined secondary, and the red-outlined danger.
-   Ink outline, 4px corners, hard offset shadow. Hover lifts; press sinks. */
-.nk-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: 48px; min-height: 48px; padding: 0 var(--s5);
-  border-radius: var(--r-button); border: var(--line) solid var(--hairline); font-size: var(--fs-callout); font-weight: var(--w-medium); cursor: pointer; white-space: nowrap;
-  box-shadow: var(--shadow); transition: transform var(--dur-press) var(--ease), box-shadow var(--dur-press) var(--ease); }
+   The shared control: 52px tall, 3px ink outline, 4px corners, no shadow (cards keep theirs). Press sinks. */
+.nk-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: var(--control-h); min-height: var(--control-h); padding: 0 var(--s5);
+  border-radius: var(--r-button); border: var(--line) solid var(--hairline); font-size: var(--fs-callout); font-weight: var(--nk-w-bold); cursor: pointer; white-space: nowrap;
+  box-shadow: none; transition: transform var(--dur-press) var(--ease), background-color var(--dur-press) var(--ease); }
 .nk-btn--primary { background: var(--accent); color: var(--accent-ink); border-color: var(--ink); }
 .nk-btn--primary:hover { text-decoration: none; }
 .nk-btn--secondary { background: var(--surface); color: var(--ink); }
 .nk-btn--secondary:hover { text-decoration: none; }
 .nk-btn--danger { background: var(--surface); color: var(--st-broken-text); border-color: var(--st-broken-text); }
-@media (hover: hover) { .nk-btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lift); } }
-.nk-btn:active { transform: translate(2px, 2px); box-shadow: var(--shadow-press); }
+@media (hover: hover) { .nk-btn--secondary:hover, .nk-btn--danger:hover { background: var(--bg-alt); } }
+.nk-btn:active { transform: translateY(1px); }
 .nk-link-more { font-size: var(--fs-callout); }
 .nk-link-more::after { content: " \203A"; }
 
-/* Search field. */
+/* Search field (older markup; new pages use the shared .nk-search__* field from chrome.css, built by search()). */
 .nk-search { position: relative; display: block; }
-.nk-search input { width: 100%; min-height: 56px; padding: 0 var(--s4) 0 calc(var(--tap) + var(--s2)); border-radius: var(--r-control); border: var(--line) solid var(--hairline);
+.nk-search input { width: 100%; min-height: var(--control-h); padding: 0 var(--s4) 0 calc(var(--tap) + var(--s2)); border-radius: var(--r-control); border: var(--line) solid var(--hairline);
   background: var(--surface); font-size: var(--fs-body); letter-spacing: var(--tr-body); appearance: none; }
 .nk-search input::placeholder { color: var(--ink-3); }
 .nk-search:focus-within { border-radius: var(--r-control); }
@@ -45,10 +45,11 @@
 .nk-search svg { position: absolute; left: var(--s4); top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--ink-3); pointer-events: none; }
 .nk-field { display: grid; gap: var(--s2); }
 .nk-field label { font-size: var(--fs-sub); color: var(--ink-2); }
-.nk-field input, .nk-field select { min-height: 48px; padding: 0 var(--s3); border-radius: var(--r-control); border: var(--line) solid var(--hairline); background: var(--surface); font-size: var(--fs-body); }
+.nk-field input, .nk-field select { min-height: var(--control-h); padding: 0 var(--s3); border-radius: var(--r-control); border: var(--line) solid var(--hairline); background: var(--surface); font-size: var(--fs-body); }
 .nk-field input:focus, .nk-field select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 
-/* Combined search + submit (home hero, official lookup). */
+/* Combined search + submit with the button inside (Policy Receipts). Deprecated: the shared search field keeps the
+   button outside at the same 52px. Kept until Receipts moves to it (scripts/sites-template.json, pending). */
 .nk-field-row { display: flex; align-items: center; gap: var(--s3); min-height: 56px; padding: 0 var(--s2) 0 var(--s4); border-radius: var(--r-control); background: var(--surface); border: var(--line) solid var(--hairline); }
 .nk-field-row svg { width: 20px; height: 20px; flex: none; color: var(--ink-3); }
 .nk-field-row input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--ink); outline: none; height: 100%; min-height: 48px; }
@@ -63,7 +64,7 @@
 /* Score / stat block. */
 .nk-score { display: grid; gap: var(--s2); }
 .nk-score__value { font-family: var(--font-display); font-size: var(--fs-score); line-height: 1; letter-spacing: -0.04em; font-weight: var(--w-heavy); font-variant-numeric: tabular-nums; }
-.nk-score__value small { font-size: 0.32em; letter-spacing: -0.01em; color: var(--ink-3); font-weight: var(--w-regular); margin-left: var(--s1); }
+.nk-score__value small { font-size: var(--nk-fs-lead); letter-spacing: -0.01em; color: var(--ink-3); font-weight: var(--w-regular); margin-left: var(--s1); }
 .nk-score__label { font-size: var(--fs-sub); color: var(--ink-3); }
 .nk-stat { display: grid; gap: var(--s1); }
 .nk-stat b { font-size: var(--fs-title2); font-weight: var(--w-medium); letter-spacing: var(--tr-title2); font-variant-numeric: tabular-nums; }
@@ -119,7 +120,7 @@
 
 /* Filter chips / segmented control. */
 .nk-filters { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.nk-filters a, .nk-filters button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border-radius: var(--r-button); border: var(--line) solid var(--hairline); background: var(--surface); color: var(--ink-2); font-size: var(--fs-sub); cursor: pointer; }
+.nk-filters a, .nk-filters button { display: inline-flex; align-items: center; min-height: var(--control-h); padding: 0 var(--s4); border-radius: var(--r-button); border: var(--line) solid var(--hairline); background: var(--surface); color: var(--ink-2); font-size: var(--fs-sub); cursor: pointer; }
 .nk-filters a:hover, .nk-filters button:hover { text-decoration: none; color: var(--ink); }
 .nk-filters [aria-current="true"], .nk-filters [aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 

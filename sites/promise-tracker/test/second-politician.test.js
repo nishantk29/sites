@@ -19,7 +19,7 @@ describe('second politician by data only', () => {
 
     const index = await (await app.fetch(new Request('https://x.example/'))).text();
     expect(index).toMatch(/<a class="nk-official official official--scored" href="\/zohran-mamdani\/">[\s\S]*?<span class="nk-official__name">Zohran Mamdani<\/span>/);
-    expect(index).toMatch(/<a class="nk-official official" href="\/dummy-official\/">[\s\S]*?<span class="nk-official__name">Dummy Official \(test fixture\)<\/span>/);
+    expect(index).toMatch(/<a class="nk-official official official--plain" href="\/dummy-official\/">[\s\S]*?<span class="nk-official__name">Dummy Official \(test fixture\)<\/span>/);
 
     const res = await app.fetch(new Request('https://x.example/dummy-official/'));
     expect(res.status).toBe(200);

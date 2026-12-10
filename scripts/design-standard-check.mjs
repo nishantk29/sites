@@ -99,7 +99,7 @@ export function ownButton(file, text) {
   let n = 0;
   for (const m of text.matchAll(/(?:class|className)\s*=\s*["']([^"']*)["']/gi)) {
     for (const tok of m[1].split(/\s+/)) {
-      if (!tok || tok.startsWith('f-')) continue;
+      if (!tok || tok.startsWith('f-') || tok.startsWith('nk-')) continue; // the kit's own button classes (games f-, sites nk-)
       if (/(^|[-_])(btn|button)([-_]|$)/i.test(tok)) n++;
     }
   }

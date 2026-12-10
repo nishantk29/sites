@@ -141,7 +141,7 @@ test('embedded worker: the 404 page never answers 304 and carries no ETag', asyn
 });
 test('embedded worker carries every file of public/ byte for byte, including family.css and both error pages', async () => {
   const files = listFiles(path.join(ROOT, 'public'));
-  for (const f of ['/family.css', '/404.html', '/error.html', '/error.css', '/footer.js', '/sw.js']) assert.ok(files.includes(f), f);
+  for (const f of ['/family.css', '/404.html', '/error.html', '/help.html', '/sw.js']) assert.ok(files.includes(f), f);
   for (const f of files) {
     const res = await embedded.fetch(req('https://gamenight.hatethespurs.com' + f));
     assert.equal(res.status, 200, f);

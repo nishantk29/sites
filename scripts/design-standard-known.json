@@ -2,12 +2,6 @@
   {
     "app": "games/hub",
     "rule": "forbidden-root-var",
-    "note": "error.css",
-    "count": 2
-  },
-  {
-    "app": "games/hub",
-    "rule": "forbidden-root-var",
     "note": "styles.css",
     "count": 4
   },
@@ -40,23 +34,5 @@
     "rule": "own-header",
     "note": "js/setup.js",
     "count": 1
-  },
-  {
-    "app": "sites/nyc-trains",
-    "rule": "own-button",
-    "note": "404.html",
-    "count": 2
-  },
-  {
-    "app": "sites/nyc-trains",
-    "rule": "own-button",
-    "note": "app.js",
-    "count": 2
-  },
-  {
-    "app": "sites/nyc-trains",
-    "rule": "own-button",
-    "note": "index.html",
-    "count": 6
   }
 ]

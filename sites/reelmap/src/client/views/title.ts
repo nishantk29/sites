@@ -229,7 +229,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
                 h(
                   'button',
                   {
-                    class: ['nk-btn', i === 0 ? 'nk-btn--primary' : 'nk-btn--secondary', 'btn-sm'],
+                    class: ['nk-btn', i === 0 ? 'nk-btn--primary' : 'nk-btn--secondary'],
                     type: 'button',
                     'data-testid': i === 0 ? 'watch-primary' : null,
                     'aria-label': `Watch it on ${e.provider.name} from ${name}`,
@@ -251,7 +251,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
   const mineBtn = h('button', { class: 'chip chip-toggle', type: 'button', 'data-testid': 'only-mine', 'aria-pressed': String(state.onlyMine) }, icon('check', 'icon chip-check'), 'Only my services');
   const countryInput = h('input', {
     id: 'country-filter',
-    class: 'input',
+    class: 'nk-search__input',
     type: 'search',
     placeholder: 'Filter by country',
     'aria-label': 'Filter by country name or code',
@@ -285,20 +285,21 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
     'section',
     { class: 'availability', 'aria-labelledby': 'avail-h' },
     h('div', { class: 'avail-head' }, h('h2', { id: 'avail-h', class: 'section-h' }, 'By service'), summary),
-    h('div', { class: 'toolbar' }, typeGroup, h('div', { class: 'toolbar-row' }, mineBtn, h('label', { class: 'country-field' }, icon('globe', 'icon field-icon'), countryInput))),
+    h('div', { class: 'toolbar' }, typeGroup, h('div', { class: 'toolbar-row' }, mineBtn, h('label', { class: 'nk-search__field country-field' }, icon('globe', 'icon nk-search__icon'), countryInput))),
     countryHint,
     cards,
     jwLine(null),
   );
 
+  // A type with nothing in it gets no chip (unless it is still switched on, so it can be switched off).
   const renderTypes = (counts: Record<OfferType, number>) => {
     clear(
       typeGroup,
-      OFFER_TYPES.map((t) =>
+      OFFER_TYPES.filter((t) => counts[t] || state.types.has(t)).map((t) =>
         h(
           'button',
           {
-            class: ['chip', 'chip-toggle', !counts[t] && 'is-empty'],
+            class: ['chip', 'chip-toggle'],
             type: 'button',
             'aria-pressed': String(state.types.has(t)),
             'data-type': t,
@@ -377,7 +378,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
         { class: 'service-foot' },
         h(
           'button',
-          { class: 'nk-btn nk-btn--secondary btn-sm', type: 'button', onclick: () => openWatchSheet({ detail: d, providerId: pid, cc: firstCc }) },
+          { class: 'nk-btn nk-btn--secondary', type: 'button', onclick: () => openWatchSheet({ detail: d, providerId: pid, cc: firstCc }) },
           icon('play'),
           `Watch it from ${countryName(firstCc)}`,
         ),
@@ -400,7 +401,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
       if (hits.length === 1 || (hits.length > 1 && hits.some((c) => c.toLowerCase() === state.query.toLowerCase()))) {
         const cc = hits.length === 1 ? hits[0]! : hits.find((c) => c.toLowerCase() === state.query.toLowerCase())!;
         countryHint.append(
-          h('button', { class: 'nk-btn nk-btn--secondary btn-sm', type: 'button', 'data-testid': 'country-jump', onclick: () => setRegion(cc, true) }, `See everything from ${countryName(cc)}`, icon('chevron')),
+          h('button', { class: 'nk-btn nk-btn--secondary', type: 'button', 'data-testid': 'country-jump', onclick: () => setRegion(cc, true) }, `See everything from ${countryName(cc)}`, icon('chevron')),
         );
       } else if (!hits.length) {
         countryHint.append(h('p', { class: 'empty' }, `No country matching "${state.query}" carries this title.`));
@@ -417,7 +418,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
           h(
             'button',
             {
-              class: 'nk-btn nk-btn--secondary btn-sm',
+              class: 'nk-btn nk-btn--secondary',
               type: 'button',
               onclick: () => {
                 state.types.clear();

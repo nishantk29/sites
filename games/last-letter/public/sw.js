@@ -1,6 +1,6 @@
 // Offline cache so the game works with no signal (road trips). VERSION is stamped by scripts/stamp-sw.mjs; rerun it after any change in public/.
-const VERSION = 'last-letter-61fbe83d91';
-const FILES = ['/', '/help.html', '/credits.html', '/signature.css', '/js/home.js', '/js/mascot.js', '/fonts/instrument-serif-400.woff2', '/fonts/LICENSE-instrument-serif.txt', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/online.js', '/js/room.js', '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css', '/fonts/geist-var.woff2', '/404.html', '/icons/favicon.svg', '/manifest.webmanifest'];
+const VERSION = 'last-letter-e964291df5';
+const FILES = ['/', '/help.html', '/credits.html', '/signature.css', '/js/home.js', '/js/play.js', '/js/mascot.js', '/fonts/instrument-serif-400.woff2', '/fonts/LICENSE-instrument-serif.txt', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/online.js', '/js/room.js', '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css', '/fonts/geist-var.woff2', '/404.html', '/icons/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

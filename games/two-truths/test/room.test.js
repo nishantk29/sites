@@ -208,3 +208,23 @@ test('the stored game is plain data, so the room server can keep it', () => {
   say(t, t.ids[1], { type: 'vote', pick: 1 });
   assert.deepEqual(JSON.parse(JSON.stringify(t.r)), t.r);
 });
+
+test('settings mid-game: the Host changes them in the same room; the game in progress keeps its clock, the next game uses them', () => {
+  const t = started(3, { seconds: 120, rotations: 2 });
+  const seats = t.r.players.map((p) => `${p.id}:${p.token}`);
+  assert.match(say(t, t.ids[1], { type: 'settings', settings: { seconds: 60 } }).error, /Only the Host/);
+  const out = say(t, t.ids[0], { type: 'settings', settings: { seconds: 60, rotations: 1 } });
+  assert.equal(out.ok, true);
+  assert.deepEqual(t.r.players.map((p) => `${p.id}:${p.token}`), seats, 'same seats, same room');
+  assert.equal(t.r.game.seconds, 120, 'the game in progress keeps its time');
+  assert.equal(t.r.game.queue.length + t.r.game.round, 6, 'and its rotations');
+  for (const id of t.ids) assert.equal(look(t, id).lobby.settings.seconds, 60, 'every phone sees the new settings');
+  assert.equal(look(t, t.ids[1]).lobby.settingsFrom, 2);
+  assert.match(say(t, t.ids[0], { type: 'settings', settings: { seconds: 45 } }).error, /1 minute/, 'values are still checked');
+  // the next game (after the last round) starts with them
+  t.r.game = { ...t.r.game, phase: 'done' };
+  t.r.phase = 'play';
+  assert.equal(say(t, t.ids[0], { type: 'start' }).ok, true);
+  assert.equal(t.r.game.seconds, 60);
+  assert.equal(t.r.game.queue.length + t.r.game.round, 3);
+});

@@ -8,7 +8,7 @@ const css = stripCss(rd('public/styles.css')), html = rd('public/index.html');
 
 test('focus rings are 3px solid and sit 2-3px outside their control (nothing clips them now that the cards are plain boxes)', () => {
   const rings = [...css.matchAll(/([^{}]*:focus-visible[^{}]*)\{([^}]*outline:[^}]*)\}/g)].map((m) => [m[1].trim(), m[2]]);
-  assert.ok(rings.length >= 4, String(rings.length));
+  assert.ok(rings.length >= 3, String(rings.length)); // the box, the field and the buttons (the footer ring is the kit's)
   for (const [sel, body] of rings) {
     assert.match(body, /outline:3px solid/, sel);
     const off = +(/outline-offset:(-?\d+)px/.exec(body) || [])[1];

@@ -4,40 +4,52 @@
 // The pattern is the sites' chrome (packages/nk-design-system/chrome/chrome.mjs): brand on the left, the family link on the
 // right, credits and the maker in the footer, so games and sites read as one family.
 
-export const GAMES_URL = 'https://gamenight.hatethespurs.com/';
-export const SITES_URL = 'https://sites.hatethespurs.com/';
+import { GAMES_URL, SITES_URL, FAMILY, esc, homeIcon, helpIcon, searchField, notFoundMain } from '../foundation/components.mjs';
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export { GAMES_URL, SITES_URL };
 
-// Icons are drawn on a 24 x 24 grid with a 2.5 stroke in currentColor, so they follow the ink in light and dark.
-// Game Night's mark is the hub's "G" (games/hub/public/icons/favicon.svg) inside a rounded tile.
-export const GN_ICON = '<svg class="f-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15.6 8.4A5 5 0 1 0 17 12h-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>';
-export const HELP_ICON = '<svg class="f-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1.1-1.5 2.1v.6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.5" fill="currentColor"/></svg>';
+// The icons come from the shared foundation (packages/foundation/components.mjs), so games and sites draw them alike.
+export const GN_ICON = homeIcon('f-family-link__icon');
+export const HELP_ICON = helpIcon('f-help-link__icon');
 
 // name: the game's name. logo: its icon (default /icons/favicon.svg). The logo and name link to the game's home.
-export function header({ name, logo = '/icons/favicon.svg' }) {
+// family: false leaves out the Game Night link (the Game Night hub itself, which would link to itself);
+// family: 'sites' swaps it for the sites link ("All sites"), which is what the Game Night hub shows.
+// The Game Night link is the shared family link: an outlined house and the visible label "Game Night" (hidden under
+// 360px, where it stays the link's accessible name). Help is an icon with an accessible name.
+export function header({ name, logo = '/icons/favicon.svg', family = true }) {
+  const fam = family === 'sites' ? FAMILY.sites : FAMILY.games;
   return `<header class="f-header f-header--game"><div class="f-header__in">`
     + `<a class="f-header-home" href="/"><img class="f-header-logo" src="${esc(logo)}" alt="" width="32" height="32"><span class="f-header-title">${esc(name)}</span></a>`
-    + `<a class="f-header-gn" href="${GAMES_URL}" aria-label="Game Night" title="Game Night">${GN_ICON}</a>`
+    + (family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${GN_ICON}<span class="f-family-link__label">${fam.label}</span></a>` : '')
     + `<a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ">${HELP_ICON}</a>`
     + `</div></header>`;
 }
 
-// Credits on the left (the game's own /credits page, built from docs/credits.json), the maker on the right.
-export function footer() {
+// Credits on the left (the game's own /credits page, built from docs/credits.json), the maker on the right, in one
+// compact row. note: an optional one-line attribution (plain text, 15px) under the row; longer notes go on /credits.
+export function footer({ note = '' } = {}) {
   return `<footer class="f-footer f-footer--game"><link rel="stylesheet" href="/signature.css"><div class="f-footer__in">`
     + `<a class="f-footer-credits" href="/credits">Credits</a>`
     + `<a class="f-footer-made" href="${SITES_URL}">Made by hatethespurs</a>`
+    + (note ? `<p class="f-footer-note">${esc(note)}</p>` : '')
     + `</div></footer>`;
 }
 
-const BLOCK = /<!-- gk-(header|footer) (\{[\s\S]*?\}) -->[\s\S]*?<!-- \/gk-\1 -->/g;
+// The shared search field with the games' class names (packages/foundation/components.mjs).
+export const search = (opts) => searchField({ p: 'f-', btn: 'f-btn f-btn--primary', ...opts });
+
+// The shared 404 page's <main>: "Page not found", one line, a primary button back to the game, and Game Night.
+export const notFound = ({ name }) => notFoundMain({ p: 'f-', btn: 'f-btn f-btn--primary', btn2: 'f-btn f-btn--secondary', family: 'games', name });
+
+const BLOCK = /<!-- gk-(header|footer|notfound) (\{[\s\S]*?\}) -->[\s\S]*?<!-- \/gk-\1 -->/g;
+const RENDER = { header, footer, notfound: (a) => notFound(a) };
 
 // Rewrites what sits between each pair of markers. The JSON is the argument to header() or footer().
 export function fill(html) {
   return html.replace(BLOCK, (_, kind, json) => {
     const args = JSON.parse(json);
-    return `<!-- gk-${kind} ${json} -->${kind === 'header' ? header(args) : footer(args)}<!-- /gk-${kind} -->`;
+    return `<!-- gk-${kind} ${json} -->${RENDER[kind](args)}<!-- /gk-${kind} -->`;
   });
 }
 
@@ -77,11 +89,10 @@ export function creditsPage({ name, entry, logo }) {
 <!-- generated by packages/game-kit/chrome.mjs from docs/credits.json: run npm run sync-kit, do not edit -->
 <a class="f-skip" href="#main">Skip to content</a>
 ${fill(`<!-- gk-header ${hj} --><!-- /gk-header -->`)}
-<main id="main" class="f-page f-page--narrow">
-  <h1 class="f-h1">Credits</h1>
-  ${inspired ? `<h2 class="f-h3">Inspired by</h2>\n  <ul class="f-rules">${inspired}</ul>` : ''}
-  <h2 class="f-h3">Code and fonts used</h2>
-  <ul class="f-rules">${reused}</ul>
+<main id="main" class="f-textpage">
+  <h1>Credits</h1>
+  ${inspired ? `<section class="f-textpage__section"><h2>Inspired by</h2><ul>${inspired}</ul></section>` : ''}
+  <section class="f-textpage__section"><h2>Code and fonts used</h2><ul>${reused}</ul></section>
 </main>
 ${fill('<!-- gk-footer {} --><!-- /gk-footer -->')}
 </body>

@@ -8,6 +8,7 @@ import {
 import { online } from './online.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, settingsSheet } from './play.js';
 
 const app = document.getElementById('app');
 
@@ -36,6 +37,24 @@ const state = {
 };
 
 let clock = null;
+
+// The game saves after every move, so a reload or an accidental close loses nothing and home offers Resume.
+const saved = savedGame({ key: 'two-truths', version: 1 });
+const persist = () => {
+  if (!state.game) return;
+  const { game, step, count, picked, summary, deadline } = state;
+  saved.save({ game, step, count, picked, summary, deadline });
+};
+// Back steps back through the screens (home, setup, the game, How to play) and closes the menu first; it never drops a game.
+const stack = backStack({ onBack: (depth, screen) => backTo(depth === 0 ? 'home' : screen) });
+// The logo and the Game Night link ask before leaving a game in progress (it is saved, so Resume brings it back).
+guardLeave({ inProgress: () => !!state.game && state.view !== 'home' && state.step !== 'final' && !isFinished(state.game) });
+
+const MENU = {
+  items: ['home', 'settings', 'newRound', 'help', 'end'],
+  labels: { newRound: 'Play again' },
+  hints: { settings: 'Applies from the next game', newRound: 'Same players' },
+};
 
 const points = (n) => `${n} ${n === 1 ? 'point' : 'points'}`;
 const secondsLabel = (s) => (s === 60 ? '1 minute' : s === 120 ? '2 minutes' : `${s} seconds`);
@@ -88,6 +107,7 @@ function render({ focus = '[data-title]' } = {}) {
     return;
   }
   const inPlay = state.view === 'play';
+  persist();
   app.replaceChildren(inPlay ? playView() : views[state.view]());
   if (inPlay && state.step === 'discuss') startClock();
   const target = focus && app.querySelector(focus);
@@ -100,8 +120,24 @@ function render({ focus = '[data-title]' } = {}) {
 function openHelp() {
   if (state.view === 'how') return;
   state.back = state.view;
+  stack.push('how');
   show('how');
 }
+
+// Where Back (the browser's, or a Back button) lands: the screen the history entry names.
+function backTo(screen) {
+  if (state.view === 'online') {
+    if (online.inPlay) { stack.push('online'); document.querySelector('.f-menu-btn')?.click(); } else online.back();
+    return;
+  }
+  if (screen === 'online') return show('online');
+  if (screen === 'how') return show('how');
+  if (screen === 'setup') return show('setup');
+  if (screen === 'play' && state.game) return show('play');
+  show('home');
+}
+// An on-screen Back button is the browser's Back, so history and screens stay in step.
+const goBack = (fallback) => (stack.depth > 0 ? history.back() : show(fallback));
 
 function show(view, opts) {
   state.view = view;
@@ -123,11 +159,15 @@ const views = {
       tagline: 'Tell two truths and a lie about yourself, and try to spot everyone else’s lie.',
       players: `For ${MIN_PLAYERS} to ${MAX_PLAYERS} players`,
       mascot: MASCOT,
-      primary: { label: 'New game', act: 'new', note: 'Pass one phone around the table. It deals prompts, runs the timer and keeps score.' },
-      secondary: [{ label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and votes on their own phone.' }],
+      primary: resumeAction(saved) || { label: 'New game', act: 'new', note: 'Pass one phone around the table. It deals prompts, runs the timer and keeps score.' },
+      secondary: [
+        ...(saved.has() ? [{ label: 'New game', act: 'new' }] : []),
+        { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and votes on their own phone.' },
+      ],
     }), 'text/html').body.firstElementChild);
-    main.querySelector('[data-act="new"]').addEventListener('click', () => show('setup'));
-    main.querySelector('[data-act="online"]').addEventListener('click', () => online.open());
+    main.querySelector('[data-act="new"]').addEventListener('click', newGame);
+    main.querySelector('[data-act="resume"]')?.addEventListener('click', resume);
+    main.querySelector('[data-act="online"]').addEventListener('click', () => { stack.push('online'); online.open(); });
     return main;
   },
 
@@ -149,7 +189,7 @@ const views = {
     h('p', { class: 'note example' }, 'For example, the prompt is \u201cA place you got lost\u201d. Ana says: I got lost in Rome, in a cave and in IKEA. Ben guesses the cave and Cy guesses IKEA. The lie was the cave, so Ben gets 1 point, and Ana gets 1 point for fooling Cy.'),
     h('p', { class: 'note' }, 'The game ends when everyone has been the storyteller once, or twice if you chose that. The final standings show who won.'),
     h('div', { class: 'spacer' }),
-    bottom(primary('Back', () => show(state.back))),
+    bottom(primary('Back', () => goBack(state.back))),
   ]),
 
   setup: () => {
@@ -194,11 +234,28 @@ const views = {
       h('div', { class: 'spacer' }),
       bottom(
         primary('Start game', startGame),
-        secondary('Back', () => show('home')),
+        secondary('Back', () => goBack('home')),
       ),
     ]);
   },
 };
+
+// New game clears the save and opens setup; Resume brings the saved game back at the step it was on.
+function newGame() {
+  saved.clear();
+  state.game = null;
+  stack.push('setup');
+  show('setup');
+}
+function resume() {
+  const s = saved.load();
+  if (!s) return newGame();
+  Object.assign(state, { game: s.game, step: s.step, count: s.count, picked: s.picked, summary: s.summary, deadline: s.deadline, animate: false });
+  state.setup.seconds = s.game.seconds;
+  state.setup.rotations = s.game.rotations;
+  stack.push('play');
+  show('play');
+}
 
 function startGame() {
   const checked = checkNames(state.setup.names);
@@ -211,24 +268,62 @@ function startGame() {
   state.animate = true;
   state.setup.error = '';
   state.step = 'prompt';
-  show('play');
+  saved.clear();
+  // setup's history entry goes: Back from a game returns to home (with Resume), not to a setup screen with no game behind it
+  stack.reset().then(() => { stack.push('play'); show('play'); });
 }
 
-function endGame() {
-  if (!window.confirm('End this game? The scores will be lost.')) return;
+// End game (from the menu, after its confirm step): the scores are gone, and so is the save.
+async function endGame() {
+  saved.clear();
   state.game = null;
+  await stack.reset();
   show('home');
+}
+
+// Settings: the same two choices as setup, in a sheet, from anywhere in the game. They apply from the next game
+// (Play again), so the round in progress and its clock are untouched.
+function openSettings() {
+  const s = state.setup;
+  const choose = (legend, name, options, current, pick) => h('fieldset', { class: 'choices' },
+    h('legend', { class: 'field-label' }, legend),
+    options.map(([value, label]) => h('label', { class: 'choice' },
+      h('input', { type: 'radio', name, value: String(value), checked: current === value, onchange: () => pick(value) }),
+      h('span', { class: 'mark', 'aria-hidden': 'true' }),
+      h('span', {}, label))));
+  settingsSheet({
+    title: 'Settings', note: 'These apply from the next game. The round you are playing keeps its time.', stack,
+    body: [
+      choose('Time for questions', 'set-seconds', SECONDS_OPTIONS.map((v) => [v, secondsLabel(v)]), s.seconds, (v) => { s.seconds = v; }),
+      choose('Turns each', 'set-rotations', [[1, 'Everyone tells once'], [2, 'Everyone tells twice']], s.rotations, (v) => { s.rotations = v; }),
+    ],
+  });
+}
+
+// The Host menu at the end of the play bar. Play again is offered when the game is over.
+function mountPlayMenu(mount, { over = false } = {}) {
+  mountMenu({
+    mount, config: MENU, stack,
+    ctx: () => ({ inProgress: !over, roundOver: over }),
+    on: {
+      home: async () => { await stack.reset(); show('home'); },
+      settings: openSettings,
+      newRound: playAgain,
+      help: openHelp,
+      end: endGame,
+    },
+  });
 }
 
 // ---- play ----
 
 // The play bar under the top bar: which round it is, and End game.
-function playBar() {
+function playBar({ over = false } = {}) {
   const round = currentRound(state.game);
-  return h('div', { class: 'play-bar' },
-    h('p', { class: 'round-count' }, `Round ${round.number} of ${round.total}`),
-    danger('End game', endGame),
-  );
+  const bar = h('div', { class: 'play-bar f-playbar' },
+    h('p', { class: 'round-count' }, over ? 'Final standings' : `Round ${round.number} of ${round.total}`));
+  mountPlayMenu(bar, { over });
+  return bar;
 }
 
 const playScreen = (lead, side) => screen(lead, side, { play: true, top: playBar() });
@@ -406,8 +501,8 @@ function resultStep() {
       setStep('prompt');
     })),
   ];
-  // after the last round there is no round to show, so the play bar (and End game) goes
-  return last ? screen(lead, side, { play: true }) : playScreen(lead, side);
+  // after the last round the bar says Final standings, and the menu offers Play again
+  return last ? screen(lead, side, { play: true, top: playBar({ over: true }) }) : playScreen(lead, side);
 }
 
 function finalView() {
@@ -423,31 +518,37 @@ function finalView() {
     ))),
     h('div', { class: 'spacer' }),
     bottom(
-      primary('Play again', () => {
-        state.game = nextPrompt(createGame({ names: state.game.names, seconds: state.game.seconds, rotations: state.game.rotations }));
-        state.animate = true;
-        state.step = 'prompt';
-        show('play');
-      }),
+      primary('Play again', playAgain),
       secondary('Change players', () => {
         state.setup.names = [...state.game.names];
-        state.setup.seconds = state.game.seconds;
-        state.setup.rotations = state.game.rotations;
         state.game = null;
+        saved.clear();
+        stack.push('setup');
         show('setup');
       }),
     ),
-  ], { play: true });
+  ], { play: true, top: playBar({ over: true }) });
+}
+
+// Same players, and the settings as they stand now (the Settings sheet may have changed them since the game began).
+function playAgain() {
+  const { seconds, rotations } = state.setup;
+  state.game = nextPrompt(createGame({ names: state.game.names, seconds, rotations }));
+  state.animate = true;
+  state.step = 'prompt';
+  stack.reset().then(() => { stack.push('play'); show('play'); });
 }
 
 if (app) {
   online.init({
     show: () => show('online'),
     redraw: () => { if (state.view === 'online') online.draw(app); },
-    home: () => show('home'),
-    how: () => { state.back = 'online'; show('how'); },
+    home: async () => { await stack.reset(); show('home'); },
+    how: () => { state.back = 'online'; stack.push('how'); show('how'); },
+    stack,
   });
   state.view = online.showing ? 'online' : 'home';
+  if (online.showing) stack.push('online');
   // The top bar is static (index.html, from the kit). Help opens How to play in place, so a game in progress isn't lost.
   document.querySelector('.f-header-help')?.addEventListener('click', (e) => { e.preventDefault(); openHelp(); });
   startMascot();

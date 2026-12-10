@@ -57,7 +57,7 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .f-wrap--play .f-pane--side{flex:1 1 auto}
 .play-bar{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);padding-bottom:var(--f-s3);border-bottom:3px solid var(--f-ink)}
 .wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:anywhere}
-.wordmark{font-size:clamp(3rem,1.6rem + 6vw,4.5rem);line-height:.92;letter-spacing:-.045em}
+.wordmark{font-size:var(--f-fs-h1);line-height:var(--f-lh-heading);letter-spacing:-.03em}
 .screen-title{font-size:var(--f-fs-xl);line-height:1;letter-spacing:-.03em}
 .lede{font-size:var(--f-fs-md);line-height:1.45;margin:0}
 .note{font-size:var(--f-fs-sm);color:var(--muted);font-weight:500;margin:0}
@@ -78,10 +78,8 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .bottom .f-btn{width:100%}
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
   .bottom{position:static;margin:0;padding:0;border-top:0;background:none}
-  .f-pane--lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
 }
 @media (orientation:landscape) and (max-height:36rem){
-  .wordmark{font-size:clamp(2.25rem,1.5rem + 3vw,3.25rem)}
   .prompt-card{min-height:8rem}
 }
 

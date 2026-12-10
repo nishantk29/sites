@@ -1,5 +1,5 @@
 // Presets for the Odd Card. The engine fixes the Odd Card count by table size (spyCount), so a preset only sets the
-// mode (classic or grid), the target score and the clue laps (1 to 5; old presets without laps read as two). Plain data: { id, name, vibe, min, max, difficulty, settings }.
+// mode (classic or grid), the target score and the clue laps (1 or more; old presets without laps read as two). Plain data: { id, name, vibe, min, max, difficulty, settings }.
 import * as E from './engine.js';
 import { DEFAULT_PRESET_ID, SAVED_PRESETS_KEY, MAX_SAVED_PRESETS } from './config-defaults.js';
 

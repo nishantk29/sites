@@ -1,0 +1,12 @@
+{
+  "about": "Sites held to the shared foundation rules (scripts/foundation-check.mjs; docs/design-standard.md, \"Shared foundation\"): type on the scale, nothing under 15px, 52px controls with no shadow, and only the shared top bar and footer. Every site is listed. \"pending\" names the pages not yet migrated, as \"file: rule\"; it only shrinks, and the test fails when a listed page passes.",
+  "sites": [
+    "sites/front-page",
+    "sites/manuals",
+    "sites/nyc-trains",
+    "sites/promise-tracker",
+    "sites/reelmap",
+    "sites/sites-hub"
+  ],
+  "pending": {}
+}

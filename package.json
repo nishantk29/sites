@@ -13,6 +13,8 @@
     "new-game": "node scripts/new-game.mjs",
     "test": "node --test scripts/*.test.mjs packages/rooms/test/*.test.mjs packages/nk-design-system/test/*.test.mjs packages/game-kit/*.test.js",
     "sync-ds": "node scripts/sync-ds.mjs",
-    "check-ds": "node scripts/sync-ds.mjs --check"
+    "check-ds": "node scripts/sync-ds.mjs --check",
+    "sync-foundation": "node scripts/sync-foundation.mjs",
+    "check-foundation": "node scripts/foundation-check.mjs"
   }
 }

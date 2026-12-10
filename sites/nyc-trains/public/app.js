@@ -181,7 +181,7 @@ function cardHtml(id) {
   const sys = station?.sys || id.split(':')[0];
   const st = state.payload?.stations?.find((s) => s.id === id);
   const head = (extra = '') => `<div class="card-head"><h2>${esc(name)}</h2>
-      <button type="button" class="btn btn-icon remove" data-remove="${esc(id)}" aria-label="${esc('Remove ' + name)}" data-tip>${ICON.trash}</button></div>${extra}`;
+      <button type="button" class="nk-btn nk-btn--danger icon-only remove" data-remove="${esc(id)}" aria-label="${esc('Remove ' + name)}" data-tip>${ICON.trash}</button></div>${extra}`;
   const open = (status, source) => `<section class="card" data-testid="card" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
 
   if (!st) {
@@ -259,6 +259,24 @@ function openPicker() {
   els.search.focus();
 }
 
+// Names held by more than one station in the same system, worked out once per station list.
+let twinCache = null;
+function sameNamed() {
+  if (twinCache && twinCache.size === state.stations.size) return twinCache.names;
+  const seen = new Map();
+  for (const s of state.stations.values()) seen.set(`${s.sys}:${s.name}`, (seen.get(`${s.sys}:${s.name}`) || 0) + 1);
+  const names = new Set([...seen].filter(([, n]) => n > 1).map(([k]) => k));
+  twinCache = { size: state.stations.size, names };
+  return names;
+}
+
+/** "L train", "B, D, N, Q, R and W trains" from a station's routes. */
+function linesText(s) {
+  const labels = [...new Set((s.routes || []).map((r) => routeFor(s.sys, r)?.short || r))];
+  if (!labels.length) return '';
+  return labels.length === 1 ? `${labels[0]} train` : `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]} trains`;
+}
+
 function renderResults() {
   const full = state.stops.length >= MAX_STOPS;
   els.pickerNote.hidden = !full;
@@ -282,11 +300,15 @@ function renderResults() {
     return;
   }
   if (!list.length) { els.results.innerHTML = '<li class="none">No stations match. Check the spelling or type part of the name.</li>'; return; }
+  const twins = sameNamed();
   els.results.innerHTML = list.map((s) => {
     const saved = state.stops.includes(s.id);
     const bullets = (s.routes || []).map((r) => bullet(s.sys, r)).join('');
+    // Two stations can share a name (DeKalb Av on the L and on the B D N Q R W): say which lines, in words, so the
+    // choice is clear to everyone, including screen readers (the bullets are hidden from them).
+    const where = twins.has(`${s.sys}:${s.name}`) ? linesText(s) : '';
     return `<li><button type="button" class="pick" data-add="${esc(s.id)}" ${saved || full ? 'disabled' : ''}>
-      <span><span class="pick-name">${esc(s.name)}</span> <span class="pick-sys">${SYS_WORD[s.sys] || ''}</span></span>
+      <span><span class="pick-name">${esc(s.name)}</span> <span class="pick-sys">${SYS_WORD[s.sys] || ''}${where ? `, <span class="pick-where">${esc(where)}</span>` : ''}</span></span>
       <span class="pick-bullets">${bullets}</span>
       ${saved ? '<span class="pick-state">Saved</span>' : ''}
     </button></li>`;

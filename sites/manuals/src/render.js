@@ -1,6 +1,6 @@
 // Server-rendered pages. Plain HTML, no client JavaScript: search is a GET form and every download is a link.
-import { TYPE_LABEL, manualFilename, formatBytes, languageName } from './lib/names.js';
-import { header, footer } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
+import { header, footer, notFound as siteNotFound } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 
 const SITE = 'Manuals';
 
@@ -31,10 +31,8 @@ function layout({ title, description, body, noindex = false, current = '' }) {
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${header({ name: SITE, help: { href: '/help', label: 'Help and FAQ' }, current })}
-<main id="main">
-${body}
-</main>
-${footer({ credits: 'manuals', note: "Every file comes straight from the maker's own site. We keep no copies." })}
+${body.startsWith('<main') ? body : `<main id="main">\n${body}\n</main>`}
+${footer({ credits: 'manuals' })}
 </body>
 </html>`;
 }
@@ -121,11 +119,15 @@ export function results({ q, hits, suggestions, elsewhere = [] }) {
 
 function docItem(entry, doc, primary) {
   const size = formatBytes(doc.bytes);
-  const meta = [TYPE_LABEL[doc.type], languageName(doc.lang), 'PDF', size].filter(Boolean).join(' · ');
+  const { title, langs } = splitTitleLanguages(doc.title);
+  const names = [...new Set(langs.map(languageName))];
+  const multi = names.length > 1;
+  const meta = [TYPE_LABEL[doc.type], multi ? `${names.length} languages` : languageName(doc.lang), 'PDF', size].filter(Boolean).join(' · ');
   return `<li class="doc">
   <div class="doc__text">
-    <h2 class="doc__name">${esc(doc.title)}</h2>
+    <h2 class="doc__name">${esc(title)}</h2>
     <p class="doc__meta">${esc(meta)}</p>
+    ${multi ? `<p class="doc__meta">In ${esc(names.join(', '))}</p>` : ''}
     <p class="doc__file">Download saves as <span class="doc__fn">${esc(fileNameFor(entry, doc))}</span></p>
   </div>
   <div class="doc__actions">
@@ -181,22 +183,15 @@ export function help() {
     ["My model isn't here", 'The catalog is still growing. When a search finds nothing, the results page links to other places to look.'],
     ['Do I need an account?', 'No. There are no ads and no sign-up, and the pages work without JavaScript.'],
   ];
-  const body = `<section class="hero hero--tight"><div class="wrap narrow">
-  <h1 class="title1">Help and FAQ</h1>
-  <p class="lead">Manuals finds a device's official manual and saves the PDF under a name you can find later.</p>
-</div></section>
-<section class="section"><div class="wrap narrow help">
-  ${qa.map(([q, a]) => `<h2 class="title3">${q}</h2>\n  <p>${a}</p>`).join('\n  ')}
+  const body = `<main id="main" class="nk-textpage">
+  <h1>Help and FAQ</h1>
+  <p class="nk-textpage__lede">Manuals finds a device's official manual and saves the PDF under a name you can find later.</p>
+  ${qa.map(([q, a]) => `<section class="nk-textpage__section">\n    <h2>${q}</h2>\n    <p>${a}</p>\n  </section>`).join('\n  ')}
   <p><a class="nk-btn nk-btn--primary" href="/">Find a manual</a></p>
-</div></section>`;
+</main>`;
   return layout({ title: `Help and FAQ | ${SITE}`, description: 'How Manuals works: search, view or download, and where the files come from.', body, current: '/help' });
 }
 
 export function notFound() {
-  const body = `<section class="hero"><div class="wrap narrow">
-  <h1 class="title1">That page isn't here</h1>
-  <p class="lead">The link may be old, or the model isn't in the catalog yet.</p>
-  <p><a class="nk-btn nk-btn--primary" href="/">Back to Manuals</a></p>
-</div></section>`;
-  return layout({ title: `Not found | ${SITE}`, description: 'Page not found.', body, noindex: true });
+  return layout({ title: `Not found | ${SITE}`, description: 'Page not found.', body: siteNotFound({ name: SITE }), noindex: true });
 }

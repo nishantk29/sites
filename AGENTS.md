@@ -15,6 +15,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - `games/<name>/`: party games. Each has its own `wrangler.jsonc` and deploys from its own folder with `npx wrangler deploy`. `games/hub` is the Game Night front page. Folders with only a README are placeholders.
 - `sites/<name>/`: other websites (reelmap, nyc-trains, promise-tracker, sites-hub).
 - `packages/nk-design-system`: the shared design language for the sites.
+- `packages/foundation`: the one token set and shared components (type scale, 52px controls, search, text pages, 404) behind both the games' kit and the sites' design system. Edit it, run `npm run sync-foundation`, then `npm run sync-kit` and `npm run sync-ds`.
 - `archive/<name>/`: apps that are no longer live, kept with their history (Black Aces). Not deployed, tested or checked.
 - Root `package.json` is an npm workspace over `games/*`, `sites/*` and `packages/*`.
 
@@ -31,6 +32,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Games use the family kit in `packages/game-kit` (`family.css` tokens and the Geist font). Each game sets only five variables on `:root`: `--f-accent`, `--f-on-accent`, `--f-display-font`, `--f-bg`, `--f-ink`. Never edit a game's copy of `family.css` or Geist: change the kit, run `npm run sync-kit`, commit the copies. `npm test` fails if a copy drifts.
 - New game: `npm run new-game -- <folder> "<Title>" <subdomain> "<accent hex>" "<tagline>"` scaffolds a static, offline-capable game from the kit template.
 - Every game uses the one games template (Nishant, 2026-12-10): the kit top bar (logo to the game's home, Game Night and help icons), the kit footer (credits, "Made by hatethespurs") and the kit home screen (`homeHtml()`: hero and one action panel; How to play and the FAQ live on `/help`). No "All games" links. `docs/design-standard.md` has the details.
+- Games also use the play helpers in `packages/game-kit/play.js` (`public/js/play.js`): `savedGame` (save after every move, Resume on home), `backStack` (Back goes to the previous screen or closes the sheet), `guardLeave` (header links confirm mid-game) and `mountMenu` (the Host menu, with the items that fit the game; matrix in `docs/design-standard.md`). `scripts/foundation-check.mjs` enforces the type scale, 52px controls and these helpers; unmigrated pages are listed under `pending` in `scripts/games-template.json` and `scripts/sites-template.json`, and the list only shrinks.
 - Sites use `packages/nk-design-system` tokens (`var(--ink)`, `var(--s6)` and so on), not raw values.
 - Every site page uses the one shared top bar and footer from `packages/nk-design-system/chrome` (rules in `docs/design-standard.md`, "Sites"). Change them there, run `npm run sync-ds`, commit the copies. `npm test` fails if a copy drifts or a site page has its own header or footer.
 - Each page has one accent and one primary button. Buttons come in three looks only: filled primary, outlined secondary, red-outlined danger. Labels are sentence case, never all caps.

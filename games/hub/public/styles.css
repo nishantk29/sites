@@ -17,8 +17,9 @@ html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font
 body{min-height:100vh;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* buttons: the three family looks (filled primary, outlined secondary, red danger), with the hub's 3px ink outline and 4px corners */
-.f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
+/* buttons: the three family looks (filled primary, outlined secondary, red danger), with the hub's 3px ink outline and 4px corners.
+   Every button and field is the kit's 52px control height. */
+.f-btn{min-height:var(--f-btn-h);border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
 .f-btn--primary{border-color:var(--f-ink)}
 .f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
 .f-btn--secondary:hover{background:var(--wash)}
@@ -27,58 +28,64 @@ body{min-height:100vh;min-height:100svh;background:var(--f-bg);color:var(--f-ink
 .f-btn[aria-pressed="true"]{background:var(--f-accent);border-color:var(--f-accent);color:var(--f-on-accent)}
 button:disabled{opacity:.5;cursor:default}
 
-/* page: one column on phones; from 64rem a left rail (headline, search, filters) beside the shelf */
-.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem)}
-.page{display:grid;gap:clamp(1.5rem,4vw,3rem);padding-top:clamp(1.25rem,3vw,2.5rem)}
-@media (min-width:64rem){.page{grid-template-columns:minmax(16rem,20rem) minmax(0,1fr);align-items:start}}
+/* page: one column on phones; from 64rem a left rail (headline, search, filters) beside the shelf. Both start on the
+   same top line, so the first screen shows games. */
+/* width:100% matters: the kit makes the body a flex column (.f-std:has(> .f-footer--game)), which would shrink the page to its content */
+.wrap{width:100%;max-width:76rem;margin:0 auto;padding:0 var(--f-margin)}
+.page{display:grid;gap:var(--f-s5);padding-top:var(--f-page-top)}
+/* a laptop: the headline and the search sit in one band over the shelf, so the games start high on the page */
+@media (min-width:64rem){
+  .page{gap:var(--f-section-gap)}
+  .rail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:var(--f-section-gap);align-items:end}
+}
 .rail{min-width:0}
 .main{container-type:inline-size;min-width:0}
 
-h1{font-weight:900;font-size:clamp(3rem,1.6rem + 6vw,5.5rem);line-height:.92;letter-spacing:-.045em}
-.intro{margin-top:1rem;font-size:clamp(1rem,.95rem + .3vw,1.15rem);line-height:1.5;max-width:32ch}
+.rail h1{font-weight:900;font-size:var(--f-fs-display);line-height:1;letter-spacing:-.035em;overflow-wrap:break-word;text-wrap:balance}
+.intro{margin-top:var(--f-s4);font-size:var(--f-fs-lead);line-height:1.4;max-width:32ch}
 
-.search{margin-top:1.25rem}
-.search input{display:block;width:100%;min-height:52px;padding:0 1rem;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:var(--f-fs-md);font-weight:500;line-height:1;-webkit-appearance:none;appearance:none}
+.search{margin-top:var(--f-s5)}
+.search input{display:block;width:100%;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:var(--f-fs-md);font-weight:500;line-height:1;-webkit-appearance:none;appearance:none}
 .search input::placeholder{color:var(--muted)}
 .search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .search input:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 
-.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
-.actions .f-btn{min-height:52px}
+.actions{display:flex;flex-wrap:wrap;gap:var(--f-s3);margin-top:var(--f-s5)}
+.actions .f-btn{min-height:var(--f-btn-h)}
 
 /* filter panel: a bordered panel of pressed buttons; three groups in one column on phones, three across when there is room */
-.filters{margin-top:1rem;padding:1rem;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2)}
-.fgroups{display:grid;gap:1rem}
+.filters{margin-top:var(--f-s4);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2)}
+.fgroups{display:grid;gap:var(--f-s4)}
 @media (min-width:40rem){.fgroups{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:64rem){.fgroups{grid-template-columns:1fr}}
-.flabel{font-weight:700;font-size:.9375rem;margin-bottom:.5rem}
-.tags{display:flex;flex-wrap:wrap;gap:.5rem}
-.tags .f-btn{min-height:44px;padding:0 .75rem;font-size:.9375rem;font-weight:600}
+.flabel{font-weight:700;font-size:var(--f-fs-sm);margin-bottom:var(--f-s2)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.tags .f-btn{min-height:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-sm);font-weight:600}
 .tags .f-btn[aria-pressed="false"]:hover{background:var(--wash)}
 
-.count{margin-top:1.1rem;font-size:.9375rem;font-weight:600;color:var(--muted);line-height:1.4}
-.empty{margin-top:1.1rem;padding:1rem;border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}
-.empty p{font-size:1.0625rem;font-weight:700;margin-bottom:.75rem}
+.count{margin-top:var(--f-s4);font-size:var(--f-fs-sm);font-weight:600;color:var(--muted);line-height:1.4}
+.empty{margin-top:var(--f-s4);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}
+.empty p{font-size:var(--f-fs-md);font-weight:700;margin-bottom:var(--f-s3)}
 
 /* the shelf: one fixed box size for every game at a given width. Columns follow the room the shelf gets (container
    queries on .main), 1 on phones, 2 on tablets, 3 on desktop. The only box height is --box-h, set here, never per game. */
-.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.75rem,2vw,1.25rem);--box-h:14.5rem}
+.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-card-gap);--box-h:14.5rem}
 @container (min-width:34rem){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));--box-h:15rem}}
 @container (min-width:48rem){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));--box-h:16.5rem}}
 .item{min-width:0}
 /* the helper tools shelf: its own heading, then the same boxes and the same box size as the games */
-.helpers{margin-top:clamp(2rem,4vw,3rem)}
-.helpers-title{font-weight:900;font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem}
-.box .kicker{font-weight:700;font-size:.8125rem;line-height:1.35}
-.box{position:relative;display:flex;flex-direction:column;gap:.625rem;height:var(--box-h);padding:1rem 1.125rem 1rem 1rem;min-width:0;
+.helpers{margin-top:var(--f-section-gap)}
+.helpers-title{font-weight:900;font-size:var(--f-fs-h2);line-height:var(--f-lh-heading);letter-spacing:-.02em;margin-bottom:var(--f-s4)}
+.box .kicker{font-weight:700;font-size:var(--f-fs-small);line-height:1.35}
+.box{position:relative;display:flex;flex-direction:column;gap:var(--f-s2);height:var(--box-h);padding:var(--f-s4) var(--f-s4) var(--f-s4) var(--f-s4);min-width:0;
   background:var(--c);color:var(--t);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);
   text-decoration:none;touch-action:manipulation}
 .box:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 .box.picked{outline:4px solid var(--f-ink);outline-offset:4px}
 .box .mark{flex:none;width:2.5rem;height:2.5rem;fill:currentColor}
-.box .name{margin-top:auto;min-height:2.04em;font-weight:900;font-size:clamp(1.25rem,1.05rem + .8vw,1.6rem);line-height:1.02;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:break-word;hyphens:none}
-.box .tag-line{font-size:.9375rem;line-height:1.35;font-weight:500}
-.box .meta{display:flex;flex-direction:column;gap:.125rem;margin-top:.125rem;padding-top:.5rem;border-top:2px solid currentColor;font-size:.8125rem;font-weight:600;line-height:1.35}
+.box .name{margin-top:auto;min-height:2.1em;font-weight:900;font-size:var(--f-fs-h3);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;hyphens:none}
+.box .tag-line{font-size:var(--f-fs-small);line-height:1.35;font-weight:500}
+.box .meta{display:flex;flex-direction:column;gap:var(--f-s1);margin-top:var(--f-s1);padding-top:var(--f-s2);border-top:2px solid currentColor;font-size:var(--f-fs-small);font-weight:600;line-height:1.35}
 /* motion: one short ease, moves only on hover-capable pointers, press is a small shift, all off under reduced motion */
 @media (prefers-reduced-motion:no-preference){
   .box{transition:transform 160ms var(--f-ease)}
@@ -86,32 +93,19 @@ h1{font-weight:900;font-size:clamp(3rem,1.6rem + 6vw,5.5rem);line-height:.92;let
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover){.box:hover{transform:translate(-2px,-2px)}}
 
-.noscript{margin:1rem 0 0;color:var(--muted);font-size:var(--f-fs-sm)}
-
-/* footer: the family .f-footer under the shelf, ink rule on paper */
-.foot{margin-top:clamp(1.5rem,3vw,2.5rem)}
-.foot .f-footer{border-top:2px solid var(--f-ink);background:var(--f-bg);color:var(--f-ink);padding-left:0;padding-right:0}
-.foot-credits{width:100%}
-.foot-credits summary{display:flex;align-items:center;min-height:var(--f-tap);width:max-content;cursor:pointer;font-weight:600;color:var(--f-ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.foot-credits summary:focus-visible,.f-footer a:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px;border-radius:var(--f-r-inset)}
-.foot-credits p{margin:0;padding-bottom:var(--f-s2);color:var(--muted);font-size:var(--f-fs-xs)}
+.noscript{margin:var(--f-s4) 0 0;color:var(--muted);font-size:var(--f-fs-sm)}
 
 /* install banner (pwa-install.js injects its own style; these win on specificity): paper card, ink outline and
    hard shadow like the boxes; the primary is ink, the secondary outlined */
 :root{--pwa-bg:var(--f-bg);--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
 .pwa-bar{flex-wrap:wrap;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
 .pwa-bar span{flex:1 1 12rem}
-.pwa-bar button{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:700;white-space:nowrap;border-radius:var(--f-r-inset)}
+.pwa-bar button{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:700;white-space:nowrap;border-radius:var(--f-r-inset);min-height:var(--f-btn-h)}
 .pwa-bar button.pwa-go{background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-accent)}
 .pwa-bar button.pwa-x{background:transparent;color:var(--f-ink);border:3px solid var(--f-ink)}
 
 /* reduced motion: the boxes and buttons do not move or ease at all (their hover and press lifts are only set with motion allowed) */
 @media (prefers-reduced-motion:reduce){.box,.f-btn{transition:none}}
 
-/* wide screens: the headline and filters take the rail; the shelf gets the rest */
-@media (min-width:64rem){
-  h1{font-size:clamp(3.5rem,2.6rem + 3vw,5.5rem)}
-}
-
-/* wide screens (widen-to-fill): from 80rem the page uses more of the window, so the three-across shelf gets bigger boxes. Phones and tablets keep the layout above. */
+/* wide screens (widen-to-fill): from 80rem the page uses more of the window, so the three-across shelf gets bigger boxes. */
 @media (min-width:80rem){.wrap{max-width:88rem}}

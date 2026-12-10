@@ -134,6 +134,16 @@ test('search, model, brand and brands pages render, with the download link on ea
   assert.equal((await get('/brands')).status, 200);
 });
 
+test('guide titles drop the language codes and name the languages in words', async () => {
+  const flx4 = catalog.find((e) => e.docs.some((d) => /\(EN FR DE/.test(d.title)));
+  assert.ok(flx4, 'expected a catalog document titled with language codes');
+  const page = await (await get(`/m/${flx4.brandSlug}/${flx4.modelSlug}`)).text();
+  assert.doesNotMatch(page, /\((?:[A-Z]{2} ){2,}/);
+  assert.match(page, /<h2 class="doc__name">Quick Start Guide<\/h2>/);
+  assert.match(page, /\d+ languages · PDF/);
+  assert.match(page, /In English, French, German, Italian, Dutch, Spanish, Portuguese, Russian, /);
+});
+
 const notice = (body, status = 200) => {
   globalThis.fetch = async (url) => { calls.push(String(url)); return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } }); };
 };
@@ -190,5 +200,5 @@ test('pages have no em dash, no NaN and no all-caps styling; every page has a se
   }
   const missing = await get('/missing');
   assert.equal(missing.status, 404);
-  assert.match(await missing.text(), /That page isn't here/);
+  assert.match(await missing.text(), /Page not found/);
 });

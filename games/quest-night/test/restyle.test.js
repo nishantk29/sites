@@ -65,8 +65,8 @@ test('tap targets are 44px or more: the seg and tiny link sizes in source, the b
   assert.match(rule(s, '.seg.mini button'), /min-height:44px/);
   assert.match(rule(s, '.link.tiny'), /min-height:44px/);
   assert.match(rule(s, '.seg button'), /min-height:44px/);
-  assert.match(strip(rd('family.css')), /\.f-btn\{[^}]*min-height:var\(--f-btn-h-sm\)/);
-  assert.match(rd('family.css'), /--f-btn-h-sm:(4[4-9]|[5-9]\d)px/);
+  assert.match(strip(rd('family.css')), /\.f-btn\{[^}]*min-height:var\(--f-btn-h\)/);
+  assert.match(rd('family.css'), /--f-btn-h:(5[2-9]|[6-9]\d)px/);
 });
 
 test('no text is set in all caps, and no gradient sits on a button', () => {

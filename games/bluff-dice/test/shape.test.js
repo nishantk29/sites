@@ -36,7 +36,7 @@ test('the kit top bar, footer and home template are on every page', () => {
   for (const page of ['public/index.html', 'public/help.html', 'public/404.html', 'public/credits.html']) {
     const html = read(page);
     assert.match(html, /<body class="f-std">/, page);
-    assert.match(html, /<!-- gk-header \{"name":"Bluff Dice"\} --><header class="f-header f-header--game">[\s\S]*class="f-header-home" href="\/"[\s\S]*class="f-header-gn" href="https:\/\/gamenight\.hatethespurs\.com\/" aria-label="Game Night"[\s\S]*class="f-header-help" href="\/help" aria-label="How to play and FAQ"/, page);
+    assert.match(html, /<!-- gk-header \{"name":"Bluff Dice"\} --><header class="f-header f-header--game">[\s\S]*class="f-header-home" href="\/"[\s\S]*class="f-header-gn f-family-link" href="https:\/\/gamenight\.hatethespurs\.com\/"[^>]*>[\s\S]*?class="f-family-link__label">Game Night<[\s\S]*class="f-header-help" href="\/help" aria-label="How to play and FAQ"/, page);
     assert.match(html, /<footer class="f-footer f-footer--game">[\s\S]*href="\/credits"[\s\S]*href="https:\/\/sites\.hatethespurs\.com\/">Made by hatethespurs/, page);
     assert.doesNotMatch(html, /All games/, page);
   }

@@ -20,7 +20,8 @@ test('shows real arrivals for the default stops', async ({ page }) => {
   }
   await expect(page.locator('[data-station-id="sub:127"] [data-testid="arrival"]').first()).toBeVisible();
   await expect(page.locator('[data-station-id="sub:127"] [data-testid="updated"]')).toHaveText(/Updated \d+ (sec|min) ago/);
-  await expect(page.locator('.nk-foot__note')).toContainText('Not affiliated with or endorsed by MTA');
+  // The MTA / PANYNJ attribution lives on the credits page now, so the footer is one compact row.
+  await expect(page.locator('.nk-foot__note')).toHaveCount(0);
 });
 
 test('picker searches, adds and the stop can be removed', async ({ page }) => {
@@ -39,6 +40,18 @@ test('picker searches, adds and the stop can be removed', async ({ page }) => {
   await expect(card).toBeVisible();
   await card.getByRole('button', { name: 'Remove Grand Central-42 St' }).click();
   await expect(card).toHaveCount(0);
+});
+
+test('picker tells same-named stations apart by their lines', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Add stop' }).click();
+  const picker = page.getByTestId('picker');
+  await picker.getByRole('searchbox', { name: 'Search stations' }).or(picker.getByLabel('Search stations')).first().fill('dekalb');
+  await expect(picker.getByRole('button', { name: 'DeKalb Av Subway, L train' })).toBeVisible();
+  await expect(picker.getByRole('button', { name: 'DeKalb Av Subway, B, D, N, Q, R and W trains' })).toBeVisible();
+  // A name only one station has gets no extra words.
+  await picker.getByRole('searchbox', { name: 'Search stations' }).or(picker.getByLabel('Search stations')).first().fill('grand central');
+  await expect(picker.getByRole('button', { name: /^Grand Central-42 St Subway$/ })).toBeVisible();
 });
 
 test('partial failure, staleness and PATH fallback are labelled per card', async ({ page }) => {
@@ -113,7 +126,7 @@ test('remove button tooltip: keyboard focus, Escape, re-render, reduced motion, 
   await expect(remove).not.toHaveAttribute('aria-describedby', /./);
   expect(await tip.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s');
   expect(await tip.evaluate((el) => { const s = getComputedStyle(el); return [s.borderRadius, s.padding, s.fontWeight]; }))
-    .toEqual(['8px', '8px 12px', '600']);
+    .toEqual(['4px', '8px 12px', '700']);
   expect(await tip.evaluate((el) => !!el.closest('#cards'))).toBe(false);
   const box = await remove.boundingBox();
   expect(box.width).toBeGreaterThanOrEqual(44);

@@ -4,10 +4,11 @@
 //           are the ones every Game Night game shares (../rooms); room.js gives them this game.
 import { h, mark, field, keepFocus } from './dom.js';
 import * as E from './engine.js';
-import { names as nameStore, prefs, local as localStore } from './store.js';
+import { names as nameStore, prefs } from './store.js';
 import { codeFromLink, roomClient } from '../rooms/client.js';
-import { againRow, lobbyScreen, roomBar as sharedBar, roomMenu, roomsScreen, settingsPanel, waitingNote } from '../rooms/lobby.js';
+import { againRow, lobbyScreen, playerList, roomBar as sharedBar, roomsScreen, settingsPanel, waitingNote } from '../rooms/lobby.js';
 import * as device from '../rooms/device.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, settingsSheet, confirmSheet } from './play.js';
 import { CATEGORIES } from './words.js';
 import { SHAPES, SIZES } from './shapes.js';
 import { board, pad, hasDraft, newDraft, shapeIcon, colorOf } from './board.js';
@@ -16,16 +17,23 @@ import { MASCOT } from './mascot.js';
 
 const app = document.getElementById('app');
 const S = {
-  screen: 'home', mode: null, error: '', net: 'online', offset: 0,
-  cfg: { count: 5, turns: 2, seconds: 20, category: '', ...prefs.load() },
-  names: nameStore.load(), game: null, scores: {}, ui: { show: false, pick: null }, draft: null, draftKey: null, leaving: false,
-  st: null, link: null, timer: null, cue: null,
+  screen: 'home', mode: null, error: '', offset: 0,
+  cfg: { count: 5, turns: 2, seconds: 20, category: '', target: E.DEFAULTS.target, ...prefs.load() },
+  names: nameStore.load(), game: null, scores: {}, round: 1, ui: { show: false, pick: null }, draft: null, draftKey: null,
+  st: null, link: null, timer: null, cue: null, back: null,
 };
 const PHONE = ['fx', 'buzz', 'sound', 'awake']; // this phone's settings in a room
 const ignorable = /still time|Drawing is over|not your turn|turn has not started|Time ran out/i;
 
+// The one-phone game saves after every move, so a reload or a closed tab loses nothing; home offers Resume.
+const saved = savedGame({ key: 'imposter-night', version: 1 });
+const persist = () => { if (S.game) saved.save({ game: S.game, scores: S.scores, round: S.round }); };
+// Back steps through the screens; a sheet (Settings, the menu) closes first. It never drops a game.
+const stack = backStack({ onBack: (depth, screen) => backTo(depth === 0 ? 'home' : screen) });
+
 // The room this phone is in. Every change from the server lands here and redraws.
 const client = roomClient({ key: 'imposter-night', onChange: onRoom });
+let sheet = null; // the open Settings sheet in a room, refilled when the room sends new settings
 function onRoom(rs) {
   if (rs.error && ignorable.test(rs.error)) rs.error = ''; // a timeout another phone already sent, and the like
   S.st = rs.view;
@@ -38,6 +46,7 @@ function onRoom(rs) {
   } else if (rs.net === 'idle' && ['lobby', 'play'].includes(S.screen)) S.screen = 'rooms'; // removed, or the room ended
   device.awake(!!rs.view && rs.view.phase === 'play');
   render();
+  sheet?.refill?.();
 }
 // A buzz when your own drawing turn starts, or when it is your turn to guess. Not for the state a phone gets when it
 // opens or reconnects, so a phone that slept does not buzz again for a turn it already knew about.
@@ -66,6 +75,18 @@ function labelled(text, control, note) {
 }
 const select = (id, options, value, onchange) => h('select', { id, onchange: (e) => onchange(e.target.value) }, options.map(([v, t]) => h('option', { value: v, selected: String(v) === String(value) }, t)));
 
+// ---- the game's state, whichever way it is played ---------------------------------------------------------------------
+const inRoom = () => S.mode === 'room';
+const gameNow = () => (inRoom() ? S.st?.game : S.game); // the engine's state (one phone) or the room's view of it
+const scoresNow = () => (inRoom() ? Object.fromEntries((S.st?.lobby?.players || []).map((p) => [p.id, p.score])) : S.scores);
+// The game is over once a round's result has someone on the target score. Its scores stay until the next game.
+function gameOver() {
+  const g = gameNow();
+  return !!g && g.phase === 'result' && E.gameResult(scoresNow(), g.players.map((p) => p.id), E.targetOf(g.settings)).over;
+}
+const isHost = () => (inRoom() ? !!S.st?.me?.host : true);
+const inProgress = () => S.screen === 'play' && !!gameNow() && !gameOver();
+
 // ---- how moves reach the rules --------------------------------------------------------------
 function send(msg) {
   if (S.mode === 'room') { client.send(msg); return; }
@@ -74,11 +95,64 @@ function send(msg) {
   if (r.error) { S.error = r.error; render(); return; }
   S.game = r.state; S.error = ''; S.ui = { show: false, pick: null };
   if (before !== 'result' && r.state.phase === 'result') for (const [id, n] of Object.entries(r.state.result.points)) S.scores[id] = (S.scores[id] || 0) + n;
-  localStore.save({ game: S.game, scores: S.scores });
+  persist();
   render();
 }
 
-// ---- local (one phone) ----------------------------------------------------------------------
+// ---- screens: moving between them -----------------------------------------------------------------------------------
+// A screen the player opens gets a history entry, so Back returns to the screen they came from.
+function go(screen) {
+  if (screen !== S.screen) stack.push(screen);
+  S.screen = screen;
+  render();
+}
+// A game starts from the page it was opened on: the history is reset first, so Back from its first screen is home
+// (with Resume), and a game never piles up history.
+function enter(screen) {
+  stack.reset().then(() => { stack.push(screen); S.screen = screen; render(); });
+}
+// The on-screen Back button is the browser's Back when there is history to go to, so the two stay in step.
+const goBack = (fallback) => { if (stack.depth > 0) history.back(); else { S.screen = fallback; render(); } };
+// Where the browser's Back lands: the screen the history entry names.
+function backTo(screen) {
+  // Back in an online game in progress opens its Host menu, so Back never drops the room.
+  if (inRoom() && S.screen === 'play' && S.st?.game) { stack.push('play'); document.querySelector('.f-menu-btn')?.click(); return; }
+  const kept = { how: true, play: !!(S.game || S.st?.game), lobby: !!S.st, setup: !inRoom() };
+  if (kept[screen]) { S.screen = screen; render(); return; }
+  goHome();
+}
+// Closes any open sheet (the menu, Settings, a confirm step) that the screen underneath no longer belongs to.
+function closeSheets() {
+  for (const d of document.querySelectorAll('dialog.f-sheet[open]')) { d.close(); d.remove(); }
+  sheet = null;
+}
+// Home, keeping what home offers: a one-phone game (Resume) and a room this phone is in (its seat is kept).
+function goHome() {
+  if (inRoom()) client.pause();
+  closeSheets();
+  S.mode = null; S.game = null; S.st = null; S.link = null; S.error = ''; S.screen = 'home';
+  device.awake(false);
+  render();
+}
+// The game ends on this phone: the scores and the save go, and home opens. A room is left by leave().
+async function endGame() {
+  saved.clear();
+  S.game = null; S.scores = {}; S.round = 1; S.mode = null; S.st = null; S.link = null;
+  closeSheets();
+  await stack.reset();
+  S.screen = 'home'; S.error = '';
+  device.awake(false);
+  render();
+}
+// Leave the room for good (the seat goes), or on this phone end the game.
+async function leave() {
+  if (S.mode === 'room') client.leave();
+  await endGame();
+}
+// Back to the home page from the host-or-join page; a room this phone is still in stays saved.
+const roomsBack = () => stack.reset().then(goHome);
+
+// ---- one phone ------------------------------------------------------------------------------
 function startLocal() {
   const used = new Set();
   const players = Array.from({ length: S.cfg.count }, (_, i) => {
@@ -87,37 +161,37 @@ function startLocal() {
     used.add(name.toLowerCase());
     return { id: `p${i + 1}`, name };
   });
-  const r = E.createGame({ players, settings: { turns: S.cfg.turns, seconds: S.cfg.seconds, category: S.cfg.category || null }, now: Date.now(), autoStart: false });
+  const r = E.createGame({ players, settings: { turns: S.cfg.turns, seconds: S.cfg.seconds, category: S.cfg.category || null, target: S.cfg.target }, now: Date.now(), autoStart: false });
   if (r.error) { S.error = r.error; render(); return; }
+  S.round = S.keepScores ? S.round + 1 : 1;
   S.mode = 'local'; S.offset = 0; S.game = r.state; S.error = ''; S.ui = { show: false, pick: null }; S.draft = null;
   if (!S.keepScores) S.scores = {};
   S.keepScores = false;
-  localStore.save({ game: S.game, scores: S.scores });
-  S.screen = 'play'; render();
+  persist();
+  enter('play');
+}
+// Same players, and the settings as they stand now. The result screen's Play again: a new game once someone has won.
+function playAgain() {
+  S.keepScores = !gameOver();
+  startLocal();
+}
+function newGame() {
+  saved.clear();
+  S.game = null; S.mode = null; S.scores = {}; S.round = 1; S.error = '';
+  enter('setup');
 }
 function resume() {
-  const saved = localStore.load();
-  if (!saved?.game) return false;
-  S.mode = 'local'; S.offset = 0; S.game = saved.game; S.scores = saved.scores || {}; S.screen = 'play'; S.ui = { show: false, pick: null };
-  return true;
+  const s = saved.load();
+  if (!s?.game) { S.screen = 'home'; render(); return; }
+  S.mode = 'local'; S.offset = 0; S.game = s.game; S.scores = s.scores || {}; S.round = s.round || 1; S.ui = { show: false, pick: null }; S.draft = null; S.error = '';
+  enter('play');
 }
 
 // ---- rooms ----------------------------------------------------------------------------------
 function openRooms(code = null) {
   S.mode = 'room'; S.link = code; S.error = ''; client.clearError();
-  S.screen = client.S.view ? (client.S.view.phase === 'lobby' ? 'lobby' : 'play') : 'rooms';
-  render();
+  go(client.S.view ? (client.S.view.phase === 'lobby' ? 'lobby' : 'play') : 'rooms');
 }
-// Leave the room for good, or (local) end the game on this phone.
-function leave() {
-  if (S.mode === 'room') client.leave();
-  localStore.clear();
-  S.mode = null; S.game = null; S.st = null; S.link = null; S.leaving = false; S.screen = 'home'; S.error = '';
-  device.awake(false);
-  render();
-}
-// Back to the home page from the host-or-join page; a room this phone is still in stays saved.
-function roomsBack() { client.pause(); S.mode = null; S.link = null; S.screen = 'home'; render(); }
 
 // ---- pieces ---------------------------------------------------------------------------------
 // Every screen is the kit's frame (docs/design-standard.md): a lead pane (the hero, the role, the drawing) and a side
@@ -131,21 +205,99 @@ function screen(lead, side, { play = false, top = null, h1 = true, cls = '' } = 
     h('div', { class: pane('lead') }, top ? null : heading, lead),
     h('div', { class: pane('side') }, side));
 }
-const playScreen = (top, lead, side) => screen(lead, side, { play: true, top });
+// Every in-game screen starts with the play bar: the round, and the Host menu at its end (docs/design-standard.md).
+const playScreen = (top, lead, side) => screen(lead, side, { play: true, top: [playBar(), ...top] });
 function openHelp() {
-  if (S.screen !== 'how') { S.back = S.screen; S.screen = 'how'; }
-  render();
+  if (S.screen !== 'how') { S.back = S.screen; go('how'); }
 }
-const roomBar = () => (S.mode === 'room' && S.st ? sharedBar(client) : null);
+const roomBar = () => (inRoom() && S.st ? sharedBar(client) : null);
 
-function leaveMenu() {
-  if (S.mode === 'room') {
-    return h('details', { class: 'tools' }, h('summary', {}, 'Room menu'),
-      h('div', { class: 'stack' }, roomMenu(client, { onLeave: leave }), settingsPanel({ only: PHONE })));
+// The Host menu's items. Only the items that do something now are shown (menuItems in play.js).
+function menuConfig() {
+  const room = inRoom();
+  return {
+    room,
+    items: ['home', 'settings', 'newRound', 'help', 'end'],
+    labels: { newRound: 'Play again' },
+    hints: {
+      home: room ? 'Leave the game screen. Your seat is kept' : 'Your game is saved',
+      settings: 'Applies from the next round',
+      newRound: 'Same players',
+    },
+    confirm: {
+      home: room
+        ? { title: 'Leave the game screen?', body: 'Your seat is kept. Open the game again to come back to it.', ok: 'Leave', cancel: 'Keep playing' }
+        : { title: 'Leave this game?', body: 'Your game is saved. Open it again to pick up where you left off.', ok: 'Leave', cancel: 'Keep playing' },
+      end: room
+        ? { title: 'End this game?', body: 'Everyone goes back to the lobby. The scores are kept.', ok: 'End game', cancel: 'Keep playing' }
+        : { title: 'End the game?', body: 'The scores and the drawing are lost. This can’t be undone.', ok: 'End game', cancel: 'Keep playing' },
+    },
+    extra: room ? [{ id: 'room', label: 'Room and players', hint: 'Who is here, sound and vibration', all: true }] : [],
+  };
+}
+const menuCtx = () => ({ host: isHost(), inProgress: inProgress(), roundOver: gameNow()?.phase === 'result' });
+const menuOn = () => ({
+  home: () => stack.reset().then(goHome),
+  settings: openSettings,
+  newRound: () => (inRoom() ? client.send({ type: 'start' }) : playAgain()),
+  help: openHelp,
+  end: () => (inRoom() ? client.send({ type: 'lobby' }) : endGame()),
+  room: openRoomSheet,
+});
+// The play bar, with the Host menu at its end. Online games redraw often; mountMenu keeps one menu per page.
+function playBar() {
+  const over = gameOver();
+  const n = inRoom() ? S.st?.round : S.round;
+  const bar = h('div', { class: 'play-bar f-playbar' }, h('p', { class: 'round-count' }, over ? 'Final standings' : `Round ${n || 1}`));
+  mountMenu({ mount: bar, config: menuConfig(), ctx: menuCtx, on: menuOn(), stack });
+  return bar;
+}
+
+// Settings: the game's own choices, in the setup screen, the lobby and the Settings sheet. pick(key, value) gets each change.
+const TARGET_NOTE = 'The game ends after the round in which someone reaches this score. The highest score wins.';
+const coerce = (key, raw) => (key === 'category' ? raw || null : Number(raw));
+function settingFields(s, pick, ids = 'cfg') {
+  const sel = (name, options, value, key) => select(`${ids}-${name}`, options, value, (raw) => pick(key, coerce(key, raw)));
+  return [
+    labelled('Turns each', sel('turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), s.turns, 'turns'), 'You add one mark on each turn. More turns give the imposter more to copy.'),
+    labelled('Time per turn', sel('seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), s.seconds, 'seconds'), 'When time runs out, whatever you have drawn so far counts. If you drew nothing, you miss that turn.'),
+    labelled('Category', sel('cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], s.category || '', 'category'), 'The crew sees the word and its category. The imposter sees only the category.'),
+    labelled('Play to', sel('target', E.TARGET_CHOICES.map((n) => [n, plural(n, 'point')]), E.targetOf(s), 'target'), TARGET_NOTE),
+  ];
+}
+const SETTINGS_NOTE = 'These apply from the next round. The round you are playing keeps its time.';
+function openSettings() {
+  if (inRoom()) {
+    if (sheet) return;
+    sheet = settingsSheet({
+      title: 'Settings', note: SETTINGS_NOTE, stack,
+      body: () => settingFields(client.S.view?.lobby?.settings || {}, (key, v) => client.send({ type: 'settings', settings: { [key]: v } }), 'rm'),
+    });
+    sheet.then(() => { sheet = null; });
+    return;
   }
-  if (!S.leaving) return h('details', { class: 'tools' }, h('summary', {}, 'Game menu'), h('div', { class: 'stack' }, btn('Leave game', () => { S.leaving = true; render(); }, 'danger')));
-  return h('div', { class: 'tools confirm' }, h('p', { class: 'muted' }, 'Leave this game? The scores and the drawing will be lost.'),
-    h('div', { class: 'f-btn-row' }, btn('Leave game', leave, 'danger'), btn('Keep playing', () => { S.leaving = false; render(); })));
+  settingsSheet({
+    title: 'Settings', note: SETTINGS_NOTE, stack,
+    body: () => settingFields(S.cfg, (key, v) => { S.cfg[key] = v; prefs.save(S.cfg); }, 'set'),
+  });
+}
+// A room's player list, this phone's own settings and Leave game, from the Host menu's last item.
+async function leaveAsk() {
+  const yes = await confirmSheet({ title: 'Leave this game?', body: 'You leave the room for good.', ok: 'Leave', cancel: 'Keep playing', danger: true, stack });
+  if (yes) leave();
+}
+function openRoomSheet() {
+  settingsSheet({
+    title: 'Room and players', stack,
+    body: () => {
+      const v = client.S.view;
+      return [
+        playerList(client, { scores: true }),
+        settingsPanel({ only: PHONE }),
+        v?.me?.canLeave === false ? h('p', { class: 'rm-status' }, 'You can leave between rounds.') : btn('Leave game', leaveAsk, 'danger'),
+      ];
+    },
+  });
 }
 
 function roleCard(v) {
@@ -186,23 +338,23 @@ const timerBox = () => { const t = h('p', { class: 'timer' }), f = h('div', { cl
 // The kit's home template (packages/game-kit/home.js): the hero and one action panel, placed like every other game.
 // How to play lives on /help, behind the top bar's help icon. Fixed text only, so it is safe to parse.
 function home() {
-  const saved = localStore.load();
+  const resumeOffer = resumeAction(saved);
   const secondary = [];
-  if (saved?.game) secondary.push({ label: 'Resume game', act: 'resume' });
+  if (resumeOffer) secondary.push({ label: 'Start over', act: 'local' });
   secondary.push({ label: 'Play on everyone’s phones', act: 'rooms', note: 'Host a game, and everyone joins with the room code or by scanning it. Needs a connection.' });
   const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
     title: 'Imposter Night',
     tagline: 'Everyone draws the same secret word, except the imposter. Add one mark each, then vote on who was faking it.',
     players: `For ${E.MIN_PLAYERS} to ${E.MAX_PLAYERS} players`,
     mascot: MASCOT,
-    primary: { label: 'Pass the phone', act: 'local', note: 'Play on one phone that goes around the table. Works without a signal.' },
+    primary: resumeOffer || { label: 'Pass the phone', act: 'local', note: 'Play on one phone that goes around the table. Works without a signal.' },
     secondary,
   }), 'text/html').body.firstElementChild);
   const err = errorBox();
   if (err) main.querySelector('.f-home__panel').prepend(err);
   const acts = {
-    local: () => { S.screen = 'setup'; S.error = ''; render(); },
-    resume: () => { resume(); render(); },
+    local: () => newGame(),
+    resume: () => resume(),
     rooms: () => openRooms(),
   };
   for (const b of main.querySelectorAll('[data-act]')) b.addEventListener('click', () => acts[b.dataset.act]());
@@ -218,13 +370,13 @@ function how() {
       h('li', {}, 'Take turns adding one mark to the shared drawing: one line, or one sticker. Tap ', h('strong', {}, 'Done'), ' before time runs out.'),
       h('li', {}, 'Crew, show that you know the word, but don’t make it too easy. Imposter, copy the crew and try to work out the word.'),
       h('li', {}, 'When every turn is done, everyone picks who they think the imposter is and taps ', h('strong', {}, 'Lock in vote'), '. Votes are secret.'),
-      h('li', {}, 'If a crew player gets the most votes, or there is a tie, the imposter wins.'),
+      h('li', {}, 'If a crew player gets the most votes, the vote is tied, or nobody votes, the imposter wins.'),
       h('li', {}, 'If the imposter gets the most votes, they get one guess at the word. A right guess still wins it for the imposter.')),
     h('p', { class: 'muted example' }, 'For example, the category is Animals and the word is giraffe. Ana draws a long neck, Ben adds spots, and Cy, the imposter, adds a tail to fit in. If the table votes for Cy, Cy can still win by guessing giraffe.'),
-    h('p', { class: 'muted' }, 'Points: if the crew wins, every crew player gets 2. If the imposter wins, they get 3 for escaping or 2 for guessing the word. Anyone who voted for the imposter gets 1 more. Scores add up over the rounds you play.'),
+    h('p', { class: 'muted' }, 'Points: if the crew wins, every crew player gets 2. If the imposter wins, they get 3 for escaping or 2 for guessing the word. Anyone who voted for the imposter gets 1 more. Scores add up over the rounds, and the first player to 5 points wins the game (the Host can pick another target). If two players pass it in the same round, the higher score wins, and equal scores share the win.'),
     h('p', { class: 'muted' }, 'You can place a sticker with the arrow keys and Enter, and Read the drawing as text describes every mark, so nobody needs to see or draw to play.'),
     h('div', { class: 'spacer' }),
-    btn('Back', () => { S.screen = S.back || 'home'; render(); }, 'primary')]);
+    btn('Back', () => goBack(S.back || 'home'), 'primary')]);
 }
 
 function setup() {
@@ -240,9 +392,10 @@ function setup() {
     [labelled('Turns each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), c.turns, (v) => { c.turns = Number(v); save(); }), 'You add one mark on each turn. More turns give the imposter more to copy.'),
     labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), c.seconds, (v) => { c.seconds = Number(v); save(); }), 'When time runs out, whatever you have drawn so far counts. If you drew nothing, you miss that turn.'),
     labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], c.category, (v) => { c.category = v; save(); }), 'The crew sees the word and its category. The imposter sees only the category.'),
+    labelled('Play to', select('cfg-target', E.TARGET_CHOICES.map((n) => [n, plural(n, 'point')]), E.targetOf(c), (v) => { c.target = Number(v); save(); }), TARGET_NOTE),
     errorBox(),
     h('div', { class: 'spacer' }),
-    h('div', { class: 'stack' }, btn('Start game', startLocal, 'primary'), btn('Back', () => { S.screen = 'home'; render(); }))]);
+    h('div', { class: 'stack' }, btn('Start game', startLocal, 'primary'), btn('Back', () => goBack('home')))]);
 }
 
 function roomsPage() {
@@ -258,8 +411,9 @@ function lobby() {
   const pickers = h('div', { class: 'stack' },
     labelled('Turns each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), L.settings.turns, (v) => set({ turns: Number(v) })), 'You add one mark on each turn.'),
     labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), L.settings.seconds, (v) => set({ seconds: Number(v) })), 'When time runs out, whatever you have drawn so far counts.'),
-    labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], L.settings.category || '', (v) => set({ category: v || null })), 'The crew sees the word and its category. The imposter sees only the category.'));
-  const blurb = `${plural(L.settings.turns, 'turn')} each, ${L.settings.seconds} seconds per turn, ${L.settings.category ? `category ${L.settings.category}` : 'random category'}.`;
+    labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], L.settings.category || '', (v) => set({ category: v || null })), 'The crew sees the word and its category. The imposter sees only the category.'),
+    labelled('Play to', select('cfg-target', E.TARGET_CHOICES.map((n) => [n, plural(n, 'point')]), E.targetOf(L.settings), (v) => set({ target: Number(v) })), TARGET_NOTE));
+  const blurb = `${plural(L.settings.turns, 'turn')} each, ${L.settings.seconds} seconds per turn, ${L.settings.category ? `category ${L.settings.category}` : 'random category'}, first to ${plural(E.targetOf(L.settings), 'point')} wins.`;
   const room = lobbyScreen(client, { settings: pickers, startLabel: 'Start game', blurb, onLeave: leave });
   return screen(room.querySelector('.rm-lead'), [room.querySelector('.rm-side'), btn('How to play', openHelp), settingsPanel({ only: PHONE })], { cls: 'rm' });
 }
@@ -268,13 +422,14 @@ function lobby() {
 function watchScreen(v) {
   return playScreen([roomBar(), waitingNote(client), errorBox()],
     [board(v.marks, v.players, canvasLabel(v)), legend(v)],
-    [h('p', { class: 'muted' }, `The category is ${v.category}. You don’t see the word this round.`), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu()]);
+    [h('p', { class: 'muted' }, `The category is ${v.category}. You don’t see the word this round.`), drawingAsText(v), h('div', { class: 'spacer' })]);
 }
 
 // ---- screens: the game, for either mode -------------------------------------------------------
 function passScreen(v, who, action, label, text) {
-  return screen([h('p', { class: 'label' }, 'Pass the phone'), h('p', { class: 'big' }, who), h('p', { class: 'lede' }, text)],
-    [roomBar(), errorBox(), h('div', { class: 'spacer' }), btn(label, action, 'primary'), leaveMenu()]);
+  return playScreen([],
+    [h('p', { class: 'label' }, 'Pass the phone'), h('p', { class: 'big' }, who), h('p', { class: 'lede' }, text)],
+    [errorBox(), h('div', { class: 'spacer' }), btn(label, action, 'primary')]);
 }
 
 function revealScreen(v, meId, isLocal) {
@@ -282,14 +437,14 @@ function revealScreen(v, meId, isLocal) {
     const next = v.players.find((p) => !v.seen.includes(p.id));
     if (!S.ui.show) return passScreen(v, next.name, () => { S.ui.show = true; render(); }, 'See my role', `Hand the phone to ${next.name}. Everyone else, look away.`);
     const mine = E.viewFor(S.game, next.id);
-    return screen(roleCard(mine), [errorBox(), h('div', { class: 'spacer' }), btn('Hide and pass on', () => send({ type: 'ready', by: next.id }), 'primary')]);
+    return playScreen([], roleCard(mine), [errorBox(), h('div', { class: 'spacer' }), btn('Hide and pass on', () => send({ type: 'ready', by: next.id }), 'primary')]);
   }
   const mine = v;
   const waiting = v.players.length - v.seen.length;
-  return screen(roleCard(mine), [roomBar(), errorBox(), h('div', { class: 'spacer' }),
+  return playScreen([roomBar()], roleCard(mine), [errorBox(), h('div', { class: 'spacer' }),
     v.seen.includes(meId) ? h('p', { class: 'status', role: 'status' }, `Waiting for ${plural(waiting, 'player')} to be ready.`)
       : btn('I’m ready', () => send({ type: 'ready' }), 'primary'),
-    S.st.me.host && waiting ? btn('Skip waiting', () => send({ type: 'force' })) : null, leaveMenu()]);
+    S.st.me.host && waiting ? btn('Skip waiting', () => send({ type: 'force' })) : null]);
 }
 
 function drawScreen(v, meId) {
@@ -304,13 +459,13 @@ function drawScreen(v, meId) {
   if (isLocal && v.waiting) {
     return playScreen([head, errorBox()], [board(v.marks, v.players, canvasLabel(v)), legend(v)],
       [h('p', { class: 'lede' }, `Pass the phone to ${who}. The timer starts when ${who} taps `, h('strong', {}, 'Start my turn'), '.'),
-        btn('Start my turn', () => send({ type: 'begin', by: turnId }), 'primary'), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu()]);
+        btn('Start my turn', () => send({ type: 'begin', by: turnId }), 'primary'), drawingAsText(v), h('div', { class: 'spacer' })]);
   }
   const tm = timerBox();
   if (!mine) {
     startTimer(v, tm.t, tm.f, (left) => { if (left < -3000) send({ type: 'timeout' }); });
     return playScreen([roomBar(), head, errorBox(), tm.el], [board(v.marks, v.players, canvasLabel(v)), legend(v)],
-      [h('p', { class: 'muted', role: 'status' }, `${who} is drawing.`), drawingAsText(v), h('div', { class: 'spacer' }), leaveMenu()]);
+      [h('p', { class: 'muted', role: 'status' }, `${who} is drawing.`), drawingAsText(v), h('div', { class: 'spacer' })]);
   }
   const submit = () => {
     if (!hasDraft(d)) return;
@@ -331,7 +486,7 @@ function drawScreen(v, meId) {
     [pad({ marks: v.marks, players: v.players, index: i, draft: d, onChange: sync, onConfirm: submit }), legend(v)],
     [h('p', { class: 'muted', id: 'pad-help' }, d.mode === 'line' ? 'Draw one line without lifting your finger. Touching again starts the line over. Then tap Done. On a keyboard, tap Place a sticker and use the arrow keys.' : 'Tap the canvas to place the sticker, then tap Done. On a keyboard, move it with the arrow keys and press Enter.'),
     h('div', { class: 'f-btn-row' }, modeBtn('line', 'Draw a line'), modeBtn('sticker', 'Place a sticker')), tools, done,
-    drawingAsText(v), leaveMenu()]);
+    drawingAsText(v)]);
 }
 
 function voteBody(v, voterId, onLock) {
@@ -355,10 +510,10 @@ function voteScreen(v, meId, isLocal) {
   }
   if (v.voted.includes(meId)) {
     return playScreen([roomBar(), errorBox(), title('Vote locked in')], board(v.marks, v.players, canvasLabel(v)),
-      [h('p', { class: 'status', role: 'status' }, `${v.voted.length} of ${v.players.length} have voted.`), h('div', { class: 'spacer' }), S.st.me.host ? btn('Skip waiting', () => send({ type: 'force' })) : null, leaveMenu()]);
+      [h('p', { class: 'status', role: 'status' }, `${v.voted.length} of ${v.players.length} have voted.`), h('div', { class: 'spacer' }), S.st.me.host ? btn('Skip waiting', () => send({ type: 'force' })) : null]);
   }
   return playScreen([roomBar(), errorBox(), title('Who is the imposter?')], board(v.marks, v.players, canvasLabel(v)),
-    [...voteBody(v, meId, (pick) => send({ type: 'vote', target: pick })), drawingAsText(v), leaveMenu()]);
+    [...voteBody(v, meId, (pick) => send({ type: 'vote', target: pick })), drawingAsText(v)]);
 }
 
 function guessScreen(v, meId, isLocal) {
@@ -369,34 +524,47 @@ function guessScreen(v, meId, isLocal) {
     btn('Skip', () => send({ type: 'guess', by: v.suspect, text: '' })));
   const mineToGuess = isLocal || meId === v.suspect;
   if (isLocal && !S.ui.show) return passScreen(v, suspect, () => { S.ui.show = true; render(); }, 'Make my guess', `${suspect} got the most votes. Hand the phone to ${suspect}. Everyone else, look away.`);
-  return screen([title(mineToGuess ? 'You were caught' : `${suspect} was caught`),
-    h('p', { class: 'lede' }, mineToGuess ? 'The crew found you. Guess the secret word to win anyway.' : `${suspect} is guessing the secret word.`)],
+  return playScreen([],
+    [title(mineToGuess ? 'You were caught' : `${suspect} was caught`),
+      h('p', { class: 'lede' }, mineToGuess ? 'The crew found you. Guess the secret word to win anyway.' : `${suspect} is guessing the secret word.`)],
     [roomBar(), errorBox(), mineToGuess ? form() : h('p', { class: 'status', role: 'status' }, 'Waiting for the guess.'),
-    h('div', { class: 'spacer' }), !isLocal && S.st.me.host && !mineToGuess ? btn('Skip waiting', () => send({ type: 'force' })) : null, leaveMenu()]);
+    h('div', { class: 'spacer' }), !isLocal && S.st.me.host && !mineToGuess ? btn('Skip waiting', () => send({ type: 'force' })) : null]);
 }
 
 function resultScreen(v, scores, isLocal) {
   const r = v.result, crew = r.winner === 'crew';
   const why = E.outcomeReason(r.outcome, v.tally);
   const order = [...v.players].sort((a, b) => (scores[b.id] || 0) - (scores[a.id] || 0));
-  return screen([
-    h('section', { class: `card verdict${crew ? '' : ' imposter'}`, 'aria-label': 'Result' },
-      h('p', { class: 'label' }, 'Result'), h('p', { class: 'role-big' }, crew ? 'Crew wins: imposter caught' : 'Imposter wins'), h('p', { class: 'lede' }, why)),
-    h('dl', { class: 'facts' }, h('dt', {}, 'The word was'), h('dd', {}, v.word), h('dt', {}, 'The imposter was'), h('dd', {}, nameOf(v, v.imposter)),
-      v.guess?.text ? [h('dt', {}, 'Their guess'), h('dd', {}, v.guess.text)] : null),
-    board(v.marks, v.players, canvasLabel(v)), drawingAsText(v)],
+  const target = E.targetOf(v.settings);
+  const game = E.gameResult(scores, v.players.map((p) => p.id), target);
+  const champs = game.winners.map((id) => nameOf(v, id));
+  const gameLine = game.over
+    ? h('section', { class: 'card', 'aria-label': 'Game over' }, h('p', { class: 'label' }, 'Game over'),
+      h('p', { class: 'role-big' }, champs.length > 1 ? `${champs.join(' and ')} share the win` : `${champs[0]} wins the game`),
+      h('p', { class: 'muted' }, `Top score ${plural(game.top, 'point')}. The target was ${target}.`))
+    : h('p', { class: 'muted' }, `First to ${plural(target, 'point')} wins the game.`);
+  return playScreen([],
+    [
+      h('section', { class: `card verdict${crew ? '' : ' imposter'}`, 'aria-label': 'Result' },
+        h('p', { class: 'label' }, 'Result'), h('p', { class: 'role-big' }, crew ? 'Crew wins: imposter caught' : 'Imposter wins'), h('p', { class: 'lede' }, why)),
+      h('dl', { class: 'facts' }, h('dt', {}, 'The word was'), h('dd', {}, v.word), h('dt', {}, 'The imposter was'), h('dd', {}, nameOf(v, v.imposter)),
+        v.guess?.text ? [h('dt', {}, 'Their guess'), h('dd', {}, v.guess.text)] : null),
+      board(v.marks, v.players, canvasLabel(v)), drawingAsText(v)],
     [roomBar(), errorBox(),
     title('Votes'),
     h('ul', { class: 'plain' }, v.players.map((p) => h('li', {}, `${p.name}: ${v.tally.counts[p.id]} ${v.tally.counts[p.id] === 1 ? 'vote' : 'votes'}${v.votes[p.id] ? `, voted for ${nameOf(v, v.votes[p.id])}` : ', did not vote'}`))),
     title('Scores'),
+    gameLine,
     h('ul', { class: 'scores' }, order.map((p) => h('li', { class: 'score' }, h('span', { class: 'score-name' }, p.name), h('span', { class: 'score-val' }, String(scores[p.id] || 0)),
       h('span', { class: 'score-tag' }, r.points[p.id] ? `+${r.points[p.id]} this round` : '')))),
     h('div', { class: 'spacer' }),
     isLocal ? h('div', { class: 'stack' },
-      btn('Play again', () => { S.keepScores = true; startLocal(); }, 'primary'),
-      btn('Change players', () => { S.screen = 'setup'; S.mode = null; S.keepScores = false; render(); }),
+      game.over
+        ? btn('New game', () => { S.keepScores = false; startLocal(); }, 'primary')
+        : btn('Next round', () => { S.keepScores = true; startLocal(); }, 'primary'),
+      btn('Change players', () => { saved.clear(); S.game = null; S.mode = null; S.keepScores = false; enter('setup'); }),
       btn('Imposter Night home', leave))
-      : [h('div', { class: 'rm' }, againRow(client)), leaveMenu()]]);
+      : h('div', { class: 'rm' }, againRow(client, { againLabel: game.over ? 'New game' : 'Next round' }))]);
 }
 
 function play() {
@@ -404,7 +572,7 @@ function play() {
   if (!isLocal && !S.st) return waitPage();
   const meId = isLocal ? null : S.st.me?.id;
   const v = isLocal ? E.viewFor(S.game, null) : S.st.game;
-  if (!v) return screen(h('p', { class: 'status', role: 'status' }, 'Getting the game ready.'), roomBar());
+  if (!v) return playScreen([], h('p', { class: 'status', role: 'status' }, 'Getting the game ready.'), [roomBar()]);
   if (!isLocal && S.st.me?.waiting && v.phase !== 'result') return watchScreen(v);
   switch (v.phase) {
     case 'reveal': return revealScreen(v, meId, isLocal);
@@ -429,6 +597,8 @@ function render() {
 
 // The kit top bar is static (index.html). Its help icon opens How to play in place, so a game in progress isn't lost.
 document.querySelector('.f-header-help')?.addEventListener('click', (e) => { e.preventDefault(); openHelp(); });
+// The logo and the Game Night link ask before leaving a game in progress (it is saved, so Resume brings it back).
+guardLeave({ inProgress });
 startMascot();
 
 // Opened from a room's link or QR: straight to joining it. Otherwise, a phone that was in a room goes back in.

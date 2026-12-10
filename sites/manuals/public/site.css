@@ -1,14 +1,10 @@
 /* Manuals: one search box, plain lists, big download buttons. Uses design-system tokens.
    Own accent (a blue, so it reads apart from the red Spurs sites) on the shared warm paper, page frame and spacing rhythm. */
-:root{--accent:#0b5fc0;--accent-ink:#fff;--link:#0b5fc0;--accent-tint:#dbe8f8;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#6cb0ff;--accent-ink:#111113;--link:#8fc3ff;--accent-tint:#10253d;
-}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* One frame on every site: .narrow is the shared container; text and the search box keep a readable measure inside it. */
 .narrow{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));max-width:none;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
-.hero .narrow>*,.help>*{max-width:var(--measure)}
+.hero .narrow>*{max-width:var(--measure)}
 .hero .narrow>.find{max-width:48rem}
 
 .hero{padding:var(--page-top) 0 var(--section-gap)}
@@ -24,7 +20,7 @@
 /* Search: one box, one primary button. */
 .find{display:grid;gap:var(--s3)}
 .find .nk-btn{width:100%}
-@media (min-width:640px){.find{grid-template-columns:1fr auto;align-items:start}.find .nk-btn{width:auto;min-height:calc(var(--tap) + var(--s3));height:calc(var(--tap) + var(--s3))}}
+@media (min-width:640px){.find{grid-template-columns:1fr auto;align-items:start}.find .nk-btn{width:auto}}
 
 /* Result rows */
 .hits,.docs,.brandlist,.links{list-style:none;margin:0;padding:0}
@@ -60,10 +56,6 @@
 .empty p{margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* Help and FAQ: questions as headings, answers at a readable measure. */
-.help { display: grid; gap: var(--s3); }
-.help h2 { margin-top: var(--s5); }
-.help h2:first-child { margin-top: 0; }
-.help .nk-btn { margin-top: var(--s5); }
+.nk-textpage .nk-notfound__list{padding:0}
 /* Laptops: results and a model's documents sit two to a row across the frame. */
 @media (min-width:64rem){.hits,.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}

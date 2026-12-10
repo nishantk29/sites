@@ -12,19 +12,43 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => localStorage.clear());
 });
 
-test('home shows the preview banner, samples and attribution', async ({ page }) => {
+test('home shows the preview banner and samples', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where is it streaming?');
   if (preview) {
     await expect(page.getByTestId('preview-banner')).toContainText('Preview mode: these are sample titles until live data is connected.');
     await expect(page.getByTestId('featured-grid').locator('li')).toHaveCount(8);
   }
+  // The TMDB logo and notice moved out of the footer to the About page.
+  await expect(page.locator('footer')).not.toContainText('TMDB');
+});
+
+test('the TMDB notice and logo sit on the About page, not the footer', async ({ page }) => {
+  await page.goto('/about');
   const notice = page.getByText('This product uses the TMDB API but is not endorsed or certified by TMDB.');
   await expect(notice).toHaveCount(1);
-  await expect(page.locator('footer')).toContainText('This product uses the TMDB API but is not endorsed or certified by TMDB.');
-  await expect(page.locator('footer a[href="https://www.themoviedb.org"] img')).toBeVisible();
-  await expect(page.locator('footer a[href="https://www.justwatch.com"]')).toHaveCount(0);
-  await expect(page.locator('#about a[href="https://www.justwatch.com"], #about .tmdb-logo')).toHaveCount(0);
+  await expect(page.locator('main a[href="https://www.themoviedb.org"] img')).toBeVisible();
+  await expect(page.locator('a[href="https://www.justwatch.com"]')).toHaveCount(0);
+  await expect(page.locator('.tmdb-logo')).toHaveCount(1);
+});
+
+test('home is a search: no How it works or Tips on it, and no empty Recently viewed', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'How it works' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Tips' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Recently viewed' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'See how it works' })).toHaveAttribute('href', '/about');
+});
+
+test('the help icon opens a page of its own with how it works, tips and about', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.nk-top a[href="/about"]').click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How Reelmap works');
+  for (const name of ['How it works', 'Tips', 'About']) await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+  await expect(page.getByRole('combobox')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Search a title' })).toHaveAttribute('href', '/');
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
 test('search with keyboard: slash, arrows, escape, enter', async ({ page }) => {
@@ -107,6 +131,16 @@ test.describe('title page', () => {
     await stream.click();
     await rent.click();
     expect(await offerTypes(page)).toEqual(['ads', 'buy', 'free', 'rent', 'stream']);
+  });
+
+  test('a type with nothing in it shows no chip', async ({ page }) => {
+    await page.goto('/title/movie/900110');
+    for (const q of ['', 'germ', 'zz']) {
+      await page.getByTestId('country-filter').fill(q);
+      await expect(page.getByTestId('summary')).not.toBeEmpty();
+      const counts = await page.locator('.chips .chip-count').allTextContents();
+      expect(counts.map(Number).filter((n) => n === 0), `filter "${q}"`).toEqual([]);
+    }
   });
 
   test('My services persist, sort first and filter', async ({ page }) => {
@@ -206,7 +240,7 @@ test('no theme switch: the page follows the system color scheme and ignores an o
   // Older versions saved a manual choice under this key.
   await page.evaluate(() => localStorage.setItem('reelmap:v1:theme', '"dark"'));
   for (const [scheme, bg] of [
-    ['light', 'rgb(248, 246, 243)'],
+    ['light', 'rgb(244, 239, 230)'],
     ['dark', 'rgb(27, 26, 23)'],
   ] as const) {
     await page.emulateMedia({ colorScheme: scheme });
@@ -231,7 +265,7 @@ test.describe('masthead and tooltips', () => {
 
   test('solid paper masthead with no blur in both themes, on every page', async ({ page }) => {
     for (const [scheme, bg] of [
-      ['light', 'rgb(248, 246, 243)'],
+      ['light', 'rgb(244, 239, 230)'],
       ['dark', 'rgb(27, 26, 23)'],
     ] as const) {
       await page.emulateMedia({ colorScheme: scheme });
@@ -273,9 +307,9 @@ test.describe('masthead and tooltips', () => {
     await expect(copy).toHaveAccessibleName('Copy link');
     expect(await tip.evaluate((el) => (({ borderRadius, paddingTop, paddingLeft, fontWeight }) => ({ borderRadius, paddingTop, paddingLeft, fontWeight }))(getComputedStyle(el)))).toEqual({
       borderRadius: '4px',
-      paddingTop: '6px',
-      paddingLeft: '10px',
-      fontWeight: '500',
+      paddingTop: '8px',
+      paddingLeft: '12px',
+      fontWeight: '700',
     });
     expect(await copy.evaluate((el) => getComputedStyle(el).outlineWidth)).toBe('3px');
 
@@ -322,20 +356,20 @@ test.describe('masthead and tooltips', () => {
   test('footer links are at least 44px tall', async ({ page }) => {
     await page.goto('/');
     const links = page.locator('.nk-foot a');
-    await expect(links).toHaveCount(3); // Credits, the TMDB logo, Made by hatethespurs
+    await expect(links).toHaveCount(2); // Credits, Made by hatethespurs
     for (const a of await links.all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   });
 });
 
 test.describe('not found', () => {
   // Chrome logs the document's own 404 status; that line is expected here only.
-  test.use({ allowConsole: /status of 404/ });
+  test.use({ allowConsole: /status of 404|interest-cohort/ });
   test('unknown path renders the not found page with 404', async ({ page }) => {
   const res = await page.goto('/nowhere');
   expect(res?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
-  await expect(page.getByRole('link', { name: 'Back to search' })).toHaveAttribute('href', '/');
-  await expect(page.getByRole('combobox')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Back to Reelmap' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'Manuals' })).toBeVisible();
   });
 });
 
@@ -360,6 +394,15 @@ test.describe('layout', () => {
         expect(await page.evaluate(() => document.documentElement.scrollWidth), `${path} at ${size.width}px`).toBeLessThanOrEqual(size.width);
       }
     }
+  });
+
+  test('on a phone the title page search gets its own row under the back link', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/title/movie/900110');
+    const back = (await page.locator('.title-top .back').boundingBox())!;
+    const search = (await page.locator('.title-top .search').boundingBox())!;
+    expect(search.y).toBeGreaterThanOrEqual(back.y + back.height - 1);
+    expect(search.width).toBeGreaterThan(300);
   });
 
   test('country chips and the back link are 44px targets at every size', async ({ page }) => {

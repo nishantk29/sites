@@ -50,13 +50,14 @@ describe('house style', () => {
       expect(sheet).not.toMatch(/gradient\(/);
       expect(sheet).not.toMatch(/backdrop-filter|filter:\s*blur/);
       expect(sheet).not.toMatch(/font-style:\s*italic/);
-      expect(sheet).not.toMatch(/box-shadow/);
+      // The one shadow is the shared card shadow (a design-system token); controls and everything else stay flat.
+      expect(sheet.replace(/box-shadow:\s*var\(--shadow\)/g, '')).not.toMatch(/box-shadow/);
       expect(sheet).not.toMatch(/font-weight:\s*(700|bold)/);
     }
   });
 
   it('does not edit the vendored design system', () => {
-    expect(readFileSync(join(ROOT, 'public', 'ds', 'ds.lock'), 'utf8')).toMatch(/^nk-design-system v3\.1\.0 [0-9a-f]{40}/);
+    expect(readFileSync(join(ROOT, 'public', 'ds', 'ds.lock'), 'utf8')).toMatch(/^nk-design-system v4\.0\.0 [0-9a-f]{40}/);
   });
 
   it('keeps public/ small: fonts, licences, css, js, svg, and a few images', () => {

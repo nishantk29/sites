@@ -11,7 +11,7 @@ export function searchText(item, politician) {
     .replace(/\s+/g, ' ');
 }
 
-/** Reads and sanitises filter params; unknown values are dropped. */
+/** Reads and sanitises filter params; unknown values are dropped. show=all lists every row instead of the first few per section. */
 export function readFilters(searchParams, politician) {
   const q = (searchParams.get('q') || '').trim().slice(0, 100);
   const topic = searchParams.get('topic') || '';
@@ -22,6 +22,7 @@ export function readFilters(searchParams, politician) {
     topic: (politician.topics || []).some((t) => t.id === topic) ? topic : '',
     status: STATUSES.includes(status) ? status : '',
     section: SECTIONS.some((s) => s.id === section) ? section : '',
+    all: searchParams.get('show') === 'all',
   };
 }
 
@@ -38,3 +39,6 @@ export function itemMatches(item, politician, f) {
   }
   return true;
 }
+
+/** Rows shown per section before "Show more" (the rest are in the page, hidden, so filters and links still find them). */
+export const LIST_STEP = 10;

@@ -12,7 +12,7 @@ test('no infinite or looping animation on any logo or box mark', () => {
 });
 
 const html = rd('public/index.html'), games = rd('public/games.js'), shelf = rd('public/shelf.js');
-const rest = ['error.css', 'error.html', '404.html', 'footer.js', 'pwa-install.js'].map((f) => [f, rd(`public/${f}`)]);
+const rest = ['error.html', '404.html', 'help.html', 'pwa-install.js'].map((f) => [f, rd(`public/${f}`)]);
 test('no infinite or looping animation anywhere on the hub (CSS, inline styles, JS)', () => {
   for (const [f, src] of [['styles.css', css], ['family.css', fam], ['index.html', html], ['app.js', js], ['games.js', games], ['shelf.js', shelf], ...rest]) {
     assert.doesNotMatch(src, /\binfinite\b|iteration-count\s*:\s*(?!1\b)|iterations:\s*(Infinity|[2-9]|\d{2,})/, f);

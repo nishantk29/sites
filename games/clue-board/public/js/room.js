@@ -157,7 +157,9 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     }
     case 'final_wager': {
       const unit = isHost ? msg.unit : myUnit;
-      return run({ type: 'FINAL_WAGER', unit, wager: msg.wager });
+      // In a room, a wager the Host sets for a player is an override, which every screen is shown. On one phone the
+      // phone is the Host and each player types their own wager on it, so that stays secret.
+      return run({ type: 'FINAL_WAGER', unit, wager: msg.wager, override: isHost && room.code !== 'LOCAL' });
     }
     default: break;
   }
