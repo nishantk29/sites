@@ -2,7 +2,7 @@
 
 Find a device's official manual and download the PDF under a clean file name, like `Pioneer DJ DDJ-FLX4 - User manual (EN).pdf`. No ads, no sign-up, no AI, no JavaScript on the page.
 
-Preview only: it deploys to its `workers.dev` address. A hatethespurs.com domain needs Nishant's yes.
+Live at https://manuals.hatethespurs.com (custom domain on the Worker; the workers.dev address is off).
 
 ## How it works
 
