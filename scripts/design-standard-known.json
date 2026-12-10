@@ -1,0 +1,518 @@
+[
+  {
+    "app": "games/bluff-dice",
+    "rule": "own-button",
+    "note": "js/app.js",
+    "count": 1
+  },
+  {
+    "app": "games/bluff-dice",
+    "rule": "own-button",
+    "note": "js/online.js",
+    "count": 1
+  },
+  {
+    "app": "games/brass-wallet",
+    "rule": "forbidden-root-var",
+    "note": "styles.css",
+    "count": 13
+  },
+  {
+    "app": "games/brass-wallet",
+    "rule": "own-button",
+    "note": "404.html",
+    "count": 1
+  },
+  {
+    "app": "games/brass-wallet",
+    "rule": "own-button",
+    "note": "js/app.js",
+    "count": 21
+  },
+  {
+    "app": "games/brass-wallet",
+    "rule": "own-header",
+    "note": "404.html",
+    "count": 1
+  },
+  {
+    "app": "games/brass-wallet",
+    "rule": "own-header",
+    "note": "js/app.js",
+    "count": 1
+  },
+  {
+    "app": "games/clue-board",
+    "rule": "forbidden-root-var",
+    "note": "styles.css",
+    "count": 5
+  },
+  {
+    "app": "games/code-breaker",
+    "rule": "header-links",
+    "note": "404.html",
+    "count": 2
+  },
+  {
+    "app": "games/code-breaker",
+    "rule": "header-links",
+    "note": "index.html",
+    "count": 2
+  },
+  {
+    "app": "games/code-breaker",
+    "rule": "own-button",
+    "note": "index.html",
+    "count": 1
+  },
+  {
+    "app": "games/code-breaker",
+    "rule": "own-header-link",
+    "note": "404.html",
+    "count": 2
+  },
+  {
+    "app": "games/code-breaker",
+    "rule": "own-header-link",
+    "note": "index.html",
+    "count": 3
+  },
+  {
+    "app": "games/council-night",
+    "rule": "forbidden-root-var",
+    "note": "styles.css",
+    "count": 7
+  },
+  {
+    "app": "games/council-night",
+    "rule": "own-button",
+    "note": "404.html",
+    "count": 1
+  },
+  {
+    "app": "games/council-night",
+    "rule": "own-button",
+    "note": "js/app.js",
+    "count": 27
+  },
+  {
+    "app": "games/council-night",
+    "rule": "own-button",
+    "note": "js/error-screen.js",
+    "count": 1
+  },
+  {
+    "app": "games/council-night",
+    "rule": "own-button",
+    "note": "js/fx.js",
+    "count": 3
+  },
+  {
+    "app": "games/council-night",
+    "rule": "own-button",
+    "note": "js/sheets.js",
+    "count": 3
+  },
+  {
+    "app": "games/council-night",
+    "rule": "own-button",
+    "note": "js/table_ui.js",
+    "count": 56
+  },
+  {
+    "app": "games/council-night",
+    "rule": "own-font",
+    "note": "print.css",
+    "count": 13
+  },
+  {
+    "app": "games/council-night",
+    "rule": "own-font",
+    "note": "styles.css",
+    "count": 1
+  },
+  {
+    "app": "games/council-night",
+    "rule": "own-header",
+    "note": "js/app.js",
+    "count": 2
+  },
+  {
+    "app": "games/hub",
+    "rule": "forbidden-root-var",
+    "note": "error.css",
+    "count": 2
+  },
+  {
+    "app": "games/hub",
+    "rule": "forbidden-root-var",
+    "note": "styles.css",
+    "count": 4
+  },
+  {
+    "app": "games/imposter-night",
+    "rule": "forbidden-root-var",
+    "note": "styles.css",
+    "count": 5
+  },
+  {
+    "app": "games/last-letter",
+    "rule": "own-header",
+    "note": "404.html",
+    "count": 1
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "forbidden-root-var",
+    "note": "redesign.css",
+    "count": 3
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "forbidden-root-var",
+    "note": "styles.css",
+    "count": 19
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "404.html",
+    "count": 1
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/app.js",
+    "count": 2
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/board.js",
+    "count": 10
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/error-screen.js",
+    "count": 1
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/fx.js",
+    "count": 1
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/graveyard.js",
+    "count": 1
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/host_help_core.js",
+    "count": 11
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/host_help.js",
+    "count": 1
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/host-timeline.js",
+    "count": 13
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/host.js",
+    "count": 62
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/player.js",
+    "count": 2
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/roles_sheet.js",
+    "count": 3
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/seating.js",
+    "count": 11
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/setup-ui.js",
+    "count": 27
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-button",
+    "note": "js/tools.js",
+    "count": 22
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-font",
+    "note": "print.css",
+    "count": 10
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-font",
+    "note": "redesign.css",
+    "count": 2
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-font",
+    "note": "story.css",
+    "count": 1
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-header",
+    "note": "js/board.js",
+    "count": 1
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-header",
+    "note": "js/faq.js",
+    "count": 1
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-header",
+    "note": "js/host.js",
+    "count": 6
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-header",
+    "note": "js/player.js",
+    "count": 3
+  },
+  {
+    "app": "games/mafia-night",
+    "rule": "own-header",
+    "note": "js/print.js",
+    "count": 1
+  },
+  {
+    "app": "games/odd-card",
+    "rule": "forbidden-root-var",
+    "note": "styles.css",
+    "count": 4
+  },
+  {
+    "app": "games/odd-card",
+    "rule": "own-button",
+    "note": "js/phones.js",
+    "count": 1
+  },
+  {
+    "app": "games/odd-card",
+    "rule": "own-button",
+    "note": "js/setup.js",
+    "count": 8
+  },
+  {
+    "app": "games/odd-card",
+    "rule": "own-header",
+    "note": "js/app.js",
+    "count": 1
+  },
+  {
+    "app": "games/odd-card",
+    "rule": "own-header",
+    "note": "js/setup.js",
+    "count": 1
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "forbidden-root-var",
+    "note": "styles.css",
+    "count": 22
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-button",
+    "note": "404.html",
+    "count": 1
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-button",
+    "note": "js/app.js",
+    "count": 40
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-button",
+    "note": "js/error-screen.js",
+    "count": 1
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-button",
+    "note": "js/fx.js",
+    "count": 3
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-button",
+    "note": "js/roles_sheet.js",
+    "count": 1
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-button",
+    "note": "js/setup_ui.js",
+    "count": 2
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-button",
+    "note": "js/sheets.js",
+    "count": 3
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-button",
+    "note": "js/table_ui.js",
+    "count": 53
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-font",
+    "note": "print.css",
+    "count": 1
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-header",
+    "note": "js/app.js",
+    "count": 2
+  },
+  {
+    "app": "games/quest-night",
+    "rule": "own-header",
+    "note": "js/setup_ui.js",
+    "count": 1
+  },
+  {
+    "app": "games/table-questions",
+    "rule": "forbidden-root-var",
+    "note": "404.html",
+    "count": 3
+  },
+  {
+    "app": "sites/front-page",
+    "rule": "forbidden-root-var",
+    "note": "ds/css/tokens.css",
+    "count": 26
+  },
+  {
+    "app": "sites/front-page",
+    "rule": "own-font",
+    "note": "ds/css/tokens.css",
+    "count": 1
+  },
+  {
+    "app": "sites/front-page",
+    "rule": "own-header",
+    "note": "index.html",
+    "count": 1
+  },
+  {
+    "app": "sites/nyc-trains",
+    "rule": "forbidden-root-var",
+    "note": "ds/css/tokens.css",
+    "count": 26
+  },
+  {
+    "app": "sites/nyc-trains",
+    "rule": "own-button",
+    "note": "404.html",
+    "count": 2
+  },
+  {
+    "app": "sites/nyc-trains",
+    "rule": "own-button",
+    "note": "app.js",
+    "count": 2
+  },
+  {
+    "app": "sites/nyc-trains",
+    "rule": "own-button",
+    "note": "index.html",
+    "count": 6
+  },
+  {
+    "app": "sites/nyc-trains",
+    "rule": "own-font",
+    "note": "ds/css/tokens.css",
+    "count": 1
+  },
+  {
+    "app": "sites/nyc-trains",
+    "rule": "own-header",
+    "note": "404.html",
+    "count": 1
+  },
+  {
+    "app": "sites/nyc-trains",
+    "rule": "own-header",
+    "note": "index.html",
+    "count": 1
+  },
+  {
+    "app": "sites/promise-tracker",
+    "rule": "forbidden-root-var",
+    "note": "ds/css/tokens.css",
+    "count": 26
+  },
+  {
+    "app": "sites/promise-tracker",
+    "rule": "own-font",
+    "note": "ds/css/tokens.css",
+    "count": 1
+  },
+  {
+    "app": "sites/sites-hub",
+    "rule": "forbidden-root-var",
+    "note": "ds/css/tokens.css",
+    "count": 26
+  },
+  {
+    "app": "sites/sites-hub",
+    "rule": "own-font",
+    "note": "ds/css/tokens.css",
+    "count": 1
+  },
+  {
+    "app": "sites/sites-hub",
+    "rule": "own-header",
+    "note": "404.html",
+    "count": 1
+  },
+  {
+    "app": "sites/sites-hub",
+    "rule": "own-header",
+    "note": "index.html",
+    "count": 1
+  }
+]

@@ -36,7 +36,6 @@ html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font
 body{margin:0;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 a{color:inherit;text-underline-offset:3px}
-.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) var(--f-s4) var(--f-s5);min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
 .stack{display:grid;gap:var(--f-s3)}
 .spacer{flex:1}
 
@@ -47,10 +46,8 @@ a{color:inherit;text-underline-offset:3px}
 .lede{font-size:var(--f-fs-md);font-weight:500;line-height:1.45;margin:0}
 .note{font-size:var(--f-fs-sm);line-height:1.4;color:var(--muted);margin:0}
 
-/* hero: the one accent surface on a page. Ink outline, hard offset shadow, no blur. */
-.hero{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);background:var(--f-accent);color:var(--f-on-accent);
-  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin-right:5px;margin-bottom:5px}
-.hero .lede{font-weight:600}
+/* hero: the kit's .f-hero is the one accent surface on a page (ink outline, hard offset shadow, no blur) */
+.f-hero .lede{font-weight:600}
 
 /* buttons: the family's three looks with the hub's 3px ink outline and 4px corners; never a pill */
 .f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
@@ -77,13 +74,9 @@ a{color:inherit;text-underline-offset:3px}
 .error{color:var(--f-danger);font-size:var(--f-fs-sm);font-weight:700;margin:0}
 
 /* ---- play ---- */
-.play-head{justify-content:space-between;padding-left:var(--f-s4);padding-right:var(--f-s4)}
-.f-header-title{font-weight:900;letter-spacing:-.03em}
-.play{min-height:0}
 .turn-line{font-size:var(--f-fs-xl);font-weight:900;letter-spacing:-.03em;line-height:1}
-/* the letter card is the page's hero surface: the accent, an ink outline and a hard shadow */
-.letter-stage{display:grid;place-items:center;min-height:28svh;background:var(--f-accent);color:var(--f-on-accent);
-  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin-right:5px;margin-bottom:5px}
+/* the letter card is the page's hero surface: a kit .f-box filled with the accent, the letter centred */
+.letter-stage{display:grid;place-items:center;min-height:28svh;background:var(--f-accent);color:var(--f-on-accent)}
 .big-letter{font-family:var(--f-display-font);font-weight:900;font-size:clamp(9rem,46vw,14rem);line-height:1;letter-spacing:-.045em;margin:0;text-align:center}
 /* the one standout moment: the letter rises in, once per change, instant under reduced motion */
 .letter-in{animation:letter-in var(--f-dur-med) var(--f-ease) both}
@@ -95,8 +88,9 @@ a{color:inherit;text-underline-offset:3px}
 .timer-num{font-weight:900;font-size:var(--f-fs-lg);font-variant-numeric:tabular-nums;margin:0;text-align:right}
 
 .chain{font-weight:900;color:var(--f-ink);letter-spacing:var(--f-s1)}
-.lives{list-style:none;margin:0 5px 5px 0;padding:var(--f-s2) var(--f-s3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-s4);
-  background:var(--paper-2);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+/* a kit .f-box on the second paper */
+.lives{list-style:none;margin-top:0;padding:var(--f-s2) var(--f-s3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-s4);
+  background:var(--paper-2)}
 .life-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s2);min-height:var(--f-btn-h-sm);min-width:0}
 .life-name{overflow-wrap:anywhere;min-width:0;font-size:var(--f-fs-sm);font-weight:600}
 .life-row.is-turn{background:var(--wash);box-shadow:-8px 0 0 var(--wash),8px 0 0 var(--wash);border-radius:var(--f-r-inset)}
@@ -112,30 +106,15 @@ a{color:inherit;text-underline-offset:3px}
 .pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--f-s2)}
 .pad .f-btn{min-height:var(--f-btn-h-sm);padding:0;font-weight:700;font-size:var(--f-fs-md)}
 
-/* ---- every screen: one column on phones; two panes on laptops and on a phone held sideways ----
-   A page is a lead pane (the hero, or the letter on the play screen) and a side pane (everything you act on).
-   On a phone the panes stack in reading order; on a wide screen they sit side by side and fill the height. */
-.pane{display:flex;flex-direction:column;gap:var(--f-s4);min-width:0}
-.pane.side{flex:1 1 auto}
-@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .wrap{width:min(100%,76rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s7);align-items:start}
-  .wrap.play{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:stretch}
-  .play-head{padding-left:max(var(--f-s4),calc((100% - 76rem) / 2 + var(--f-s4)));padding-right:max(var(--f-s4),calc((100% - 76rem) / 2 + var(--f-s4)))}
-  .pane.lead{position:sticky;top:var(--f-s4)}
-  .wrap.play .pane.lead{position:static}
-  .pane.side{min-height:100%}
-}
+/* ---- every screen: the kit's .f-wrap and .f-pane give one column on phones and two panes on laptops and on a
+   phone held sideways. Only this game's sizes are here: the letter fills the lead pane on the play screen. ---- */
 @media (min-width:60rem){
-  .wrap{padding:var(--f-s6)}
-  .pane.lead .hero{min-height:calc(100svh - var(--f-s6) * 2 - 5px);align-content:end;padding:var(--f-s6)}
-  .pane.lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
-  .wrap.play{min-height:calc(100svh - var(--f-header-h))}
-  .wrap.play .letter-stage{flex:1 1 auto;min-height:24rem}
+  .f-pane--lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
+  .f-wrap--play .letter-stage{flex:1 1 auto;min-height:24rem}
   .big-letter{font-size:clamp(14rem,24vw,22rem)}
 }
 /* a phone on its side: short screen, so the letter shrinks to fit beside the controls */
 @media (orientation:landscape) and (max-height:36rem){
-  .wrap{padding:var(--f-s3) var(--f-s4)}
   .letter-stage{min-height:10rem}
   .big-letter{font-size:clamp(6rem,38svh,9rem)}
   .wordmark{font-size:clamp(2.5rem,1.5rem + 3vw,3.5rem)}

@@ -1,0 +1,1 @@
+{"schema":{"app":"string, folder under games/ or sites/","rule":"one of the rule ids in scripts/design-standard-check.mjs RULES","reason":"string, why this app keeps the look on purpose"},"exceptions":[]}

@@ -11,6 +11,7 @@ import { computeVersion } from '../scripts/stamp-sw.mjs';
 const read = (p) => readFileSync(p, 'utf8');
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 const css = strip(read('public/styles.css'));
+const kit = strip(read('public/family.css')); // the kit copy: the shared boxes, frame and header live here now
 const SHIPPED = ['public/index.html', 'public/404.html', 'public/js/app.js', 'public/js/online.js', 'public/js/room.js', 'public/styles.css', 'public/manifest.webmanifest', 'public/icons/favicon.svg'];
 
 const rootBlocks = () => [...css.matchAll(/:root\s*\{([^}]*)\}/g)].map((m) => m[1]);
@@ -81,10 +82,18 @@ test('no emoji or symbol glyphs as UI; no gradients; only hard offset shadows', 
     assert.deepEqual(read(f).match(/\p{Extended_Pictographic}|[←-⇿☀-➿·•]/gu) || [], [], f);
     assert.doesNotMatch(read(f), /(linear|radial|conic)-gradient\(/, f);
   }
-  const shadows = [...css.matchAll(/box-shadow:([^;}]+)/g)].map((m) => m[1]);
-  assert.ok(shadows.length >= 3);
-  for (const s of shadows) assert.match(s, /^-?\d+px 0 0 var\(--(f-ink|wash)\)|^(-?\d+px 0 0 var\(--wash\)(,|$))|^5px 5px 0 var\(--f-ink\)/, s);
-  assert.doesNotMatch(css, /filter:\s*blur|drop-shadow|text-shadow/);
+  // The hero, letter card and lives panel take their shadow from the kit's .f-box/.f-hero, so both files are checked.
+  const shadows = [...(css + kit).matchAll(/box-shadow:([^;}]+)/g)].map((m) => m[1]);
+  assert.ok(shadows.length >= 2);
+  for (const s of shadows) assert.match(s, /^-?\d+px 0 0 var\(--(f-ink|wash)\)|^(-?\d+px 0 0 var\(--wash\)(,|$))|^5px 5px 0 var\(--f-ink\)|^var\(--f-shadow\)$/, s);
+  assert.match(kit, /--f-shadow-x:5px;/);
+  assert.match(kit, /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\);/);
+  assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:var\(--f-shadow\)/);
+  assert.match(kit, /--f-border:3px;/);
+  for (const [sel, cls] of [['the hero', /class: 'f-hero'/], ['the letter card', /class: 'f-box letter-stage'/], ['the lives panel', /class: 'lives f-box'/]]) {
+    assert.match(read('public/js/app.js'), cls, sel);
+  }
+  for (const d of [css, kit]) assert.doesNotMatch(d, /filter:\s*blur|drop-shadow|text-shadow/);
 });
 
 // ---- contrast, computed ----
@@ -163,7 +172,7 @@ test('service worker: stamp fresh, FILES lists every served file, manifest prese
 test('404 uses the same stylesheet, ink-outlined hero and the two button looks', () => {
   const page = read('public/404.html');
   assert.match(page, /href="\/family\.css"[\s\S]*href="\/styles\.css"/);
-  assert.match(page, /class="hero"/);
+  assert.match(page, /class="f-hero"/);
   assert.equal((page.match(/f-btn--primary/g) || []).length, 1);
   assert.doesNotMatch(page, /<style>[^<]*font-family/);
 });
@@ -178,5 +187,7 @@ test('DESIGN.md and RULES.md exist and describe the hub look', () => {
 
 test('phone first: no fixed widths that can overflow 390px', () => {
   assert.doesNotMatch(css, /(^|[;{\s])(width|min-width):\s*\d{3,}px/);
-  assert.match(css, /\.wrap\{width:min\(100%,40rem\)/);
+  assert.match(kit, /--f-col:40rem;/);
+  assert.match(kit, /\.f-wrap\{width:min\(100%,var\(--f-col\)\)/);
+  assert.match(read('public/js/app.js'), /class: 'f-wrap'/);
 });

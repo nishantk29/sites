@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Night design standard: gallery</title>
+<!-- Every component in docs/design-standard.md, in light and dark, at phone and laptop width.
+     Serve this folder (for example `npx serve packages/game-kit`) so /fonts/ and family.css resolve.
+     Opened on its own it shows four frames; each frame loads this same file with ?theme=light|dark. -->
+<link rel="stylesheet" href="family.css">
+<style>
+  :root{--f-accent:#E0AE52;--f-on-accent:#111113;--f-display-font:var(--f-ui-font);--f-bg:#F3F4F6;--f-ink:#111113}
+  html.dark{--f-bg:#111113;--f-ink:#F3F4F6;color-scheme:dark}
+  .frames{display:grid;gap:var(--f-s5);padding:var(--f-s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));background:#fff;color:#111}
+  .frames h2{font:700 1rem/1.2 system-ui;margin:0 0 .5rem}
+  .frames iframe{display:block;border:3px solid #111;width:100%;height:46rem;background:#fff}
+  .frames iframe.laptop{grid-column:1 / -1;height:52rem}
+  section.spec{display:grid;gap:var(--f-s3)}
+</style>
+</head>
+<body class="f-std">
+<script>
+  const q = new URLSearchParams(location.search), theme = q.get('theme');
+  if (!theme) {
+    document.body.className = '';
+    document.body.innerHTML = '<div class="frames">' + [['Phone, light', 'light', 390], ['Phone, dark', 'dark', 390], ['Laptop, light', 'light', 1280], ['Laptop, dark', 'dark', 1280]]
+      .map(([t, th, w]) => `<div ${w > 400 ? 'style="grid-column:1/-1"' : ''}><h2>${t} (${w}px)</h2><iframe class="${w > 400 ? 'laptop' : ''}" style="max-width:${w}px" title="${t}" src="?theme=${th}"></iframe></div>`).join('') + '</div>';
+  } else if (theme === 'dark') document.documentElement.classList.add('dark');
+</script>
+<template id="spec">
+<header class="f-header f-header--std">
+  <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+  <span class="f-header-title">Game title</span>
+  <a class="f-header-help" href="/help">Help</a>
+</header>
+<main id="main" class="f-page">
+  <section class="spec"><h1 class="f-h1">Display heading</h1><p class="f-lede">Lede paragraph: one or two plain sentences.</p><h2 class="f-h2">Section heading</h2><h3 class="f-h3">Small heading</h3><p class="f-text">Body text at the standard size.</p><p class="f-muted">Muted text for secondary lines.</p></section>
+  <section class="spec"><h2 class="f-h2">Buttons</h2>
+    <div class="f-btn-row"><button class="f-btn f-btn--primary" type="button">Primary</button><button class="f-btn f-btn--secondary" type="button">Secondary</button><button class="f-btn f-btn--danger" type="button">Danger</button><button class="f-btn f-btn--secondary" type="button" disabled>Disabled</button></div></section>
+  <section class="spec"><h2 class="f-h2">Cards</h2>
+    <div class="f-grid f-grid--3">
+      <article class="f-hero f-card"><h3 class="f-card__title">Accent card</h3><p class="f-text">One hero surface per screen.</p></article>
+      <article class="f-box f-card"><h3 class="f-card__title">Card</h3><p class="f-text">The standard surface.</p></article>
+      <article class="f-box f-box--flat f-card"><h3 class="f-card__title">Flat card</h3><p class="f-text">Nested or dense content.</p></article>
+    </div></section>
+  <section class="spec"><h2 class="f-h2">Form controls</h2>
+    <div class="f-grid f-grid--2">
+      <div class="f-field"><label class="f-label" for="g-name">Name</label><input class="f-input" id="g-name" placeholder="Your name"><p class="f-help">Shown to the table.</p></div>
+      <div class="f-field"><label class="f-label" for="g-sel">Level</label><select class="f-select" id="g-sel"><option>Easy</option><option>Hard</option></select></div>
+      <div class="f-field"><label class="f-label" for="g-bad">Room code</label><input class="f-input" id="g-bad" aria-invalid="true" value="AB"><p class="f-error-text">Codes have four letters.</p></div>
+      <div class="f-field"><span class="f-label" id="g-n">Players (a numeric setting uses the stepper)</span><div class="f-stepper" role="group" aria-labelledby="g-n"><button class="f-stepper__btn" type="button" aria-label="Fewer">&minus;</button><output class="f-stepper__value">4</output><button class="f-stepper__btn" type="button" aria-label="More">+</button></div></div>
+      <div class="f-field"><label class="f-toggle"><input type="checkbox" role="switch" checked><span>Sound effects</span></label></div>
+      <fieldset class="f-field" style="border:0;padding:0;margin:0"><legend class="f-label">Deck (a small exclusive set)</legend><div class="f-seg"><label class="f-seg__opt"><input type="radio" name="deck" checked>Family</label><label class="f-seg__opt"><input type="radio" name="deck">Friends</label></div></fieldset>
+      <details class="f-help"><summary aria-label="More about this setting"><span aria-hidden="true">?</span></summary><p>The longer explanation opens under the question mark. No JavaScript needed.</p></details>
+    </div></section>
+  <section class="spec"><h2 class="f-h2">List rows</h2>
+    <ul class="f-list"><li><a class="f-row" href="#"><span class="f-row__main">First row</span><span class="f-row__meta">Meta</span></a></li><li><a class="f-row" href="#"><span class="f-row__main">Second row</span><span class="f-row__meta">Meta</span></a></li></ul></section>
+  <section class="spec"><h2 class="f-h2">Table</h2>
+    <div class="f-table-wrap"><table class="f-table"><thead><tr><th>Player</th><th class="f-num">Score</th></tr></thead><tbody><tr><td>Ada</td><td class="f-num">12</td></tr><tr><td>Grace</td><td class="f-num">9</td></tr></tbody></table></div></section>
+  <section class="spec"><h2 class="f-h2">Empty and error states</h2>
+    <div class="f-empty"><p>No saved questions yet.</p><button class="f-btn f-btn--secondary" type="button">Browse questions</button></div>
+    <div class="f-notice f-notice--error" role="alert"><p>The room closed. Start a new one.</p><button class="f-btn f-btn--primary" type="button">New room</button></div></section>
+  <section class="spec"><h2 class="f-h2">Sheet</h2>
+    <button class="f-btn f-btn--secondary" type="button" onclick="document.getElementById('g-sheet').showModal()">Open sheet</button>
+    <dialog class="f-sheet" id="g-sheet"><div class="f-sheet__head"><h3 class="f-sheet__title">Menu</h3><button class="f-sheet__close" type="button" aria-label="Close" onclick="this.closest('dialog').close()">&times;</button></div><p class="f-text">Sheet content.</p></dialog></section>
+  <section class="spec"><h2 class="f-h2">Rules and FAQ template</h2>
+    <ol class="f-rules"><li>One short rule per line.</li><li>Plain sentences.</li></ol>
+    <div class="f-faq"><details><summary>A question?</summary><p>A short answer.</p></details></div></section>
+  <section class="spec"><h2 class="f-h2">404 and error template</h2>
+    <div class="f-box f-card"><h3 class="f-card__title">This page is not here</h3><p class="f-text">Head back to the games.</p><div class="f-btn-row"><a class="f-btn f-btn--primary" href="#">Go to Game Night home</a><a class="f-btn f-btn--secondary" href="#">Back</a></div></div></section>
+</main>
+<footer class="f-footer"><div class="f-footer__in"><p class="f-muted">A Game Night game by Hate the Spurs.</p></div></footer>
+</template>
+<script>
+  if (theme) document.body.append(document.getElementById('spec').content.cloneNode(true));
+</script>
+</body>
+</html>
