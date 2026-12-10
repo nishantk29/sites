@@ -57,13 +57,6 @@
       "js: save-resume",
       "public/styles.css: control-height",
       "public/styles.css: type-scale"
-    ],
-    "games/two-truths": [
-      "js: back-stack",
-      "js: host-menu",
-      "js: leave-guard",
-      "js: save-resume",
-      "public/styles.css: type-scale"
     ]
   }
 }

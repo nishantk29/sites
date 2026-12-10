@@ -106,6 +106,15 @@ assert.ok(dee.fatal?.clear);
 assert.equal(g().players.length, 3);
 assert.equal(g().total, 3);
 
+// The Host menu's Settings mid-game: the same room, every phone sees the change at once, this game keeps its clock.
+const secondsNow = g().seconds;
+host.send({ type: 'settings', settings: { seconds: secondsNow === 120 ? 60 : 120 } });
+await wait();
+for (const p of all()) assert.ok(p.last.lobby.settingsFrom >= 2, 'every phone sees the new settings');
+assert.ok(host.last.lobby.settingsFrom >= 2, 'the new settings apply from the next game');
+assert.equal(g().seconds, secondsNow, 'this game keeps its clock');
+assert.equal(host.last.lobby.code, code, 'same room');
+
 // Play the rest out with the storyteller or Host showing the answer early.
 while (g().phase !== 'done') {
   const ids = Object.fromEntries(all().map((p) => [p.me.playerId, p]));

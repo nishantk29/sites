@@ -5,6 +5,7 @@
 import { codeFromLink, roomClient } from '../rooms/client.js';
 import { againRow, h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, settingsPanel } from '../rooms/lobby.js';
 import * as device from '../rooms/device.js';
+import { mountMenu, settingsSheet } from './play.js';
 import { SECONDS_OPTIONS, formatClock } from './engine.js';
 import { STATEMENT_MAX } from './room.js';
 
@@ -20,7 +21,8 @@ let rang = 0; // the round whose time-up has already buzzed
 let wasTeller = 0; // the round whose "your turn" has already buzzed
 let dealt = 0; // the round whose prompt card has already slid in
 let primed = false; // the first game state this phone sees sets the marks above without buzzing
-let hooks = { show() {}, redraw() {}, home() {}, how() {} };
+let hooks = { show() {}, redraw() {}, home() {}, how() {}, stack: null };
+let sheet = null; // the open Settings sheet, refilled when the room sends new settings
 
 const client = roomClient({ key: 'two-truths', onChange: () => hooks.redraw() });
 
@@ -103,11 +105,49 @@ function lobby(v) {
   return frame(room.querySelector('.rm-lead'), [room.querySelector('.rm-side'), settingsPanel({ only: SETTINGS })]);
 }
 
-// The play bar under the top bar: which round it is, and the room menu.
-function playBar(g) {
-  return h('div', { class: 'play-bar' },
-    h('p', { class: 'round-count' }, g.phase === 'done' ? 'Final standings' : `Round ${g.round} of ${g.total}`),
-    btn(menu ? 'Close' : 'Menu', 'on-menu', 'secondary', { 'aria-expanded': String(menu) }));
+// The Host menu (js/play.js). Settings change the room's settings from the next game; the room, its code and every seat stay.
+const MENU = {
+  room: true,
+  items: ['home', 'settings', 'newRound', 'help', 'end'],
+  labels: { newRound: 'Play again' },
+  hints: { home: 'Leave the room screen. Your seat is kept', settings: 'Applies from the next game', newRound: 'Same room, same players' },
+  confirm: { home: { title: 'Leave the room screen?', body: 'Your seat is kept. Open the game again to come back to it.', ok: 'Leave', cancel: 'Keep playing' },
+    end: { title: 'End this game?', body: 'The scores are lost and everyone goes back to the lobby.', ok: 'End game', cancel: 'Keep playing' } },
+  extra: [{ id: 'room', label: 'Room and players', hint: 'Who is here, sound and vibration', all: true }],
+};
+
+function openSettings() {
+  const body = () => {
+    const s = client.S.view?.lobby.settings || {};
+    return [
+      radios('Time for questions', 'rm-seconds', SECONDS_OPTIONS.map((x) => [x, secondsLabel(x)]), s.seconds, (seconds) => client.send({ type: 'settings', settings: { seconds } })),
+      radios('Turns each', 'rm-rotations', [[1, 'Everyone tells once'], [2, 'Everyone tells twice']], s.rotations, (rotations) => client.send({ type: 'settings', settings: { rotations } })),
+    ];
+  };
+  sheet = settingsSheet({ title: 'Settings', note: 'These apply from the next game. The game you are playing keeps its time. Everyone’s phone gets them at once.', body, stack: hooks.stack });
+  sheet.then(() => { sheet = null; });
+}
+
+// The play bar under the top bar: which round it is, and the Host menu.
+function playBar(v, g) {
+  const bar = h('div', { class: 'play-bar f-playbar' },
+    h('p', { class: 'round-count' }, g.phase === 'done' ? 'Final standings' : `Round ${g.round} of ${g.total}`));
+  mountMenu({
+    mount: bar, config: MENU, stack: hooks.stack,
+    ctx: () => {
+      const cur = client.S.view;
+      return { host: !!cur?.me?.host, inProgress: cur?.game?.phase !== 'done', roundOver: cur?.game?.phase === 'done' };
+    },
+    on: {
+      home: () => { client.pause(); close(); },
+      settings: openSettings,
+      newRound: () => client.send({ type: 'start' }),
+      help: () => hooks.how(),
+      end: () => client.send({ type: 'lobby' }),
+      room: () => { menu = true; hooks.redraw(); },
+    },
+  });
+  return bar;
 }
 
 function promptCard(g) {
@@ -241,7 +281,7 @@ function doneStep(v, g) {
 
 function menuSheet() {
   return [[
-    title('Menu'),
+    title('Room and players'),
     h('ol', { class: 'steps' },
       h('li', {}, 'The storyteller marks the lie on their phone, then starts the timer.'),
       h('li', {}, 'Ask questions until the time is up or someone taps ', h('strong', {}, 'Ready to vote'), '.'),
@@ -264,7 +304,7 @@ function play(v) {
   else if (g.phase === 'reveal') step = revealStep(v, g);
   else step = doneStep(v, g);
   const [lead, side] = step;
-  return [frame(lead, [roomBar(client), ...side], { play: true, top: playBar(g) })];
+  return [frame(lead, [roomBar(client), ...side], { play: true, top: playBar(v, g) })];
 }
 
 function stopClock() {
@@ -322,6 +362,7 @@ function draw(root, { fresh = false } = {}) {
   else if (v.phase === 'lobby' || !g) { menu = false; page = [lobby(v)]; }
   else page = play(v);
   root.replaceChildren(...page);
+  sheet?.refill();
   device.awake(!!v && device.get('awake'));
   stopClock();
   if (g?.phase === 'ask' && !g.voting && left(v) > 0 && !menu) clock = setInterval(tick, 250);
@@ -341,7 +382,7 @@ function onClick(event) {
   const g = client.S.view?.game;
   const act = b.dataset.act;
   if (act === 'on-back') { client.pause(); close(); return; }
-  if (act === 'on-menu') { menu = !menu; hooks.redraw(); return; }
+  if (act === 'on-menu') { menu = false; hooks.redraw(); return; }
   if (act === 'on-skip') client.send({ type: 'skip' });
   else if (act === 'on-tell' && draft.lie !== null) client.send({ type: 'tell', lie: draft.lie, statements: draft.statements });
   else if (act === 'on-ready') client.send({ type: 'ready' });
@@ -351,6 +392,9 @@ function onClick(event) {
 
 export const online = {
   get showing() { return showing; },
+  // Back (the browser's) in a game in progress opens the Host menu, so it never drops the room; elsewhere it leaves the screen.
+  get inPlay() { const v = client.S.view; return !!v?.game && v.phase !== 'lobby'; },
+  back() { client.pause(); close(); },
   // `show` opens the room page, `redraw` draws it again if it is on screen, `home` goes back to the home screen,
   // `how` opens How to play from the top bar's Help.
   init(rest) {

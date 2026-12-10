@@ -186,6 +186,7 @@ export const room = makeRoom({
   act,
   view: (state, playerId, { now }) => viewGame(state, playerId, now),
   isOver: (state) => state.phase === 'done',
+  settingsMidGame: true, // the Host menu's Settings: same room and seats; the game in progress keeps its time, the next game uses the new settings
   roundWord: 'game', // "End this game": a storyteller's turn is a round, and ending it ends the whole game
   lateJoin: (state, player) => joinGame(state, player),
   leave: (state, id, { rng }) => leaveGame(state, id, rng),
