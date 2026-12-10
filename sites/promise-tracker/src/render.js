@@ -166,17 +166,28 @@ function chipHref(p, f, status) {
   return `/${p.id}/${qs ? `?${qs}` : ''}#all`;
 }
 
+/** A closed disclosure row: title and a short teaser on one 52px line; the content opens on tap. */
+function disc({ id, title, teaser = '', body, open = false, cls = '' }) {
+  return `<details class="disc${cls ? ` ${cls}` : ''}"${id ? ` id="${esc(id)}"` : ''}${open ? ' open' : ''}><summary class="disc__sum"><span class="disc__t">${esc(title)}</span>${teaser ? `<span class="disc__s">${esc(teaser)}</span>` : ''}</summary><div class="disc__body">${body}</div></details>`;
+}
+
 function filterForm(p, f) {
   const opt = (value, label, sel) => `<option value="${esc(value)}"${sel === value ? ' selected' : ''}>${esc(label)}</option>`;
   const statuses = STATUSES.filter((s) => p.items.some((i) => i.status === s));
   const topics = p.topics.filter((t) => p.items.some((i) => i.topics.includes(t.id)));
   const sections = SECTIONS.filter((s) => p.items.some((i) => i.section === s.id));
-  return `<form class="filters" method="get" action="/${esc(p.id)}/#all" role="search" data-filter-form>
-    <div class="filters__q">${searchRow({ id: 'f-q', label: 'Search', placeholder: 'Like rent or buses', value: f.q })}</div>
-    <div class="nk-field filters__status"><span class="nk-search__label" id="f-status-l">Status</span><ul class="nk-filters" role="group" aria-labelledby="f-status-l"><li><a href="${esc(chipHref(p, f, ''))}" data-chip="" ${f.status ? '' : 'aria-current="true"'}>All <span class="num">${p.items.length}</span></a></li>${statuses.map((st) => `<li><a href="${esc(chipHref(p, f, st))}" data-chip="${esc(st)}" ${f.status === st ? 'aria-current="true"' : ''}>${esc(statusLabel(st))} <span class="num">${p.items.filter((i) => i.status === st).length}</span></a></li>`).join('')}</ul><input type="hidden" name="status" value="${esc(f.status)}"></div>
+  const chips = `<div class="filters__status"><span class="visually-hidden" id="f-status-l">Status</span><ul class="nk-filters" role="group" aria-labelledby="f-status-l"><li><a href="${esc(chipHref(p, f, ''))}" data-chip="" ${f.status ? '' : 'aria-current="true"'}>All <span class="num">${p.items.length}</span></a></li>${statuses.map((st) => `<li><a href="${esc(chipHref(p, f, st))}" data-chip="${esc(st)}" ${f.status === st ? 'aria-current="true"' : ''}>${esc(statusLabel(st))} <span class="num">${p.items.filter((i) => i.status === st).length}</span></a></li>`).join('')}</ul><input type="hidden" name="status" value="${esc(f.status)}"></div>`;
+  const topicLabel = f.topic ? (p.topics.find((t) => t.id === f.topic)?.label || f.topic) : '';
+  const sectionLabel = f.section ? (SECTIONS.find((x) => x.id === f.section)?.label || f.section) : '';
+  const applied = [f.q ? `“${f.q}”` : '', topicLabel, sectionLabel].filter(Boolean);
+  const teaser = applied.length ? applied.join(' · ') : `${topics.length ? `${topics.length} topics` : 'Search'}${sections.length > 1 ? ', by type' : ''}`;
+  const fields = `<div class="filters__q">${searchRow({ id: 'f-q', label: 'Search', placeholder: 'Like rent or buses', value: f.q })}</div>
     <div class="nk-field"><label for="f-topic">Topic</label><select id="f-topic" name="topic">${opt('', 'All topics', f.topic)}${topics.map((t) => opt(t.id, t.label, f.topic)).join('')}</select></div>
     ${sections.length > 1 ? `<div class="nk-field"><label for="f-section">Type</label><select id="f-section" name="section">${opt('', 'Everything', f.section)}${sections.map((s) => opt(s.id, s.label, f.section)).join('')}</select></div>` : '<input type="hidden" name="section" value="">'}
-    <div class="filters__actions"><button type="submit" class="nk-btn nk-btn--secondary" data-apply>Apply filters</button><a class="clear-link" href="/${esc(p.id)}/#all" data-clear${hasFilters(f) ? '' : ' hidden'}>Clear filters</a></div>
+    <div class="filters__actions"><button type="submit" class="nk-btn nk-btn--secondary" data-apply>Apply filters</button><a class="clear-link" href="/${esc(p.id)}/#all" data-clear${hasFilters(f) ? '' : ' hidden'}>Clear filters</a></div>`;
+  return `<form class="filters" method="get" action="/${esc(p.id)}/#all" role="search" data-filter-form>
+    ${chips}
+    ${disc({ id: 'filters', title: 'Search and filter', teaser, body: `<div class="filters__fields">${fields}</div>`, open: applied.length > 0, cls: 'disc--filters' })}
   </form>`;
 }
 
@@ -247,10 +258,11 @@ export function nOf(n, word) {
   return `${n.toLocaleString('en-US')} ${n === 1 ? word : `${word}s`}`;
 }
 
-export function countText(shown, total, noun = 'promises') {
+/** "Showing 15 of 165 promises": rows on screen against the whole list. matches adds how many pass the filters when more than the screen shows. */
+export function countText(shown, total, noun = 'promises', matches = shown) {
   const word = total === 1 ? noun.replace(/s$/, '') : noun;
   if (shown === total) return total === 1 ? `Showing the 1 ${word}.` : `Showing all ${total} ${word}.`;
-  return `Showing ${shown} of ${total} ${word}.`;
+  return `Showing ${shown} of ${total} ${word}.${matches > shown && matches < total ? ` ${matches} match.` : ''}`;
 }
 
 export function sectionCountText(shown, total) {
@@ -278,18 +290,24 @@ export function termLine(p, on = today()) {
 
 // A small portrait beside the name, not a big photo: the page is about the record. People with no sourced
 // promises get one line saying so here, instead of a whole empty section.
-function header(p, on, { unsourced = false } = {}) {
+function photoCredit(p) {
   const photo = p.photo?.thumb || (p.photo?.src ? p.photo : null);
-  const credit = photo && (photo.sourceUrl || photo.credit)
+  return photo && (photo.sourceUrl || photo.credit)
     ? `<p class="foot">Photo${photo.sourceUrl ? `: <a href="${esc(photo.sourceUrl)}" rel="noopener">${esc(photo.credit || 'source')}</a>` : `: ${esc(photo.credit)}`}.</p>`
     : '';
+}
+
+// Name, office, the score and one sentence on what it means. The term line, term-date source and photo credit sit behind "Score and term".
+function header(p, on, { unsourced = false, s = null, score = null, ended = false } = {}) {
+  const photo = p.photo?.thumb || (p.photo?.src ? p.photo : null);
+  const scored = !unsourced && s && score;
   return `<section class="hero"><div class="wrap hero__grid hero__grid--solo">
   <div class="stack">
     <div class="hero__who">${photo ? `<span class="hero__portrait"><img src="${esc(photo.src)}"${photo.width ? ` width="${photo.width}" height="${photo.height}"` : ''} alt="" fetchpriority="high"></span>` : ''}<h1 class="display">${esc(p.name)}</h1></div>
     <p class="hero__kicker">${esc(officeLine(p))}</p>
-    <p class="lead">${esc(termLine(p, on))}</p>
+    ${scored ? `<div class="hero__score"><p class="hero__score-v">${score.score == null ? '<span class="hero__score-none">Not enough data yet</span>' : `<b class="num">${score.score.toFixed(1)}</b><small>/ 10</small>`}</p><p class="hero__score-t"><span class="hero__score-l">Promise score</span> ${esc(countsSentence(s.counts, s.total, { ended }))}</p></div>` : `<p class="lead">${esc(termLine(p, on))}</p>`}
     ${unsourced ? `<p class="hero__note"><b>Not scored yet.</b> ${NOT_SOURCED} <a href="/methodology/">How promises are sourced</a></p>` : ''}
-    ${termSource(p)}${credit}
+    ${scored ? '' : `${termSource(p)}${photoCredit(p)}`}
   </div>
 </div></section>`;
 }
@@ -333,11 +351,13 @@ function scoreDayLine(p, ended) {
   return finite(full) ? `Scored at day ${num(day)} of ${num(full)}` : `Scored at day ${num(day)}`;
 }
 
-function summaryBlock(p, s, score, ended) {
+function scoreDisc(p, s, score, ended, on) {
   const sb = statusBar(s.counts, { label: 'Campaign and in-office promises by status' });
   const dayLine = scoreDayLine(p, ended);
   const mix = mixSentence(p);
-  return `<section class="section alt" aria-labelledby="summary-h"><div class="wrap score-grid">
+  const term = termLine(p, on);
+  const day = dayLine && !/^Checked through/.test(dayLine) ? dayLine : '';
+  const body = `<div class="score-grid">
   <div class="nk-score">
     <p class="nk-score__label">Promise score</p>
     ${score.score == null ? '<p class="nk-score__none">Not enough data yet</p>' : `<p class="nk-score__value">${score.score.toFixed(1)}<small>/ 10</small></p>`}
@@ -346,47 +366,59 @@ function summaryBlock(p, s, score, ended) {
     <a class="nk-link-more" href="/about-the-score/">How the score works</a>
   </div>
   <div class="stack">
-    <h2 class="title2" id="summary-h">${esc(countsSentence(s.counts, s.total, { ended }))}</h2>
+    <h2 class="title3" id="summary-h">${esc(countsSentence(s.counts, s.total, { ended }))}</h2>
     <div class="nk-bar">${sb.svg}${sb.legend}</div>
     ${mix ? `<p class="muted">${esc(mix)}</p>` : ''}
   </div>
-</div></section>`;
+</div>
+<div class="stack-s">${term ? `<p>${esc(term)}</p>` : ''}${termSource(p)}${photoCredit(p)}</div>`;
+  return disc({ id: 'score', title: 'Score and term', teaser: `${score.score == null ? 'Not enough data yet' : `${score.score.toFixed(1)} out of 10`}${day ? ` · ${day.replace(/^Scored at /, '')}` : ''}`, body });
 }
+
+const BIG_SHOWN = 4;
 
 function bigPromises(p, ctx) {
   const items = (p.featured || []).map((id) => ctx.byId.get(id)).filter(Boolean);
   if (!items.length) return '';
-  return `<section class="section big" aria-labelledby="big-h"><div class="wrap">
-  <div class="nk-head"><h2 class="title1" id="big-h">The big promises</h2><p>What was promised, in plain words, and where each one stands. Tap one to open it.</p></div>
-  <ul class="nk-rows big__grid">${items.map((it) => {
+  const li = (it) => {
     const src = it.sources[it.sources.length - 1];
     const body = `${it.forYou ? `<p class="nk-row__you"><b>${youLabel(ctx)}:</b> ${esc(it.forYou)}</p>` : ''}<p class="nk-row__meta">Updated ${time(it.dates.lastUpdated, formatShortDate)}${src ? ` · <a href="${esc(src.url)}" rel="noopener">${esc(src.publisher)}</a>` : ''}</p><p><a class="row-link" href="${itemHref(p, it)}">Open the full page</a></p>`;
     return `<li class="nk-row item-row">${compactRow({ status: it.status, title: headline(it), line: it.forYou || it.summary, body })}</li>`;
-  }).join('')}</ul>
+  };
+  const rest = items.slice(BIG_SHOWN);
+  return `<section class="section big" aria-labelledby="big-h"><div class="wrap">
+  <div class="nk-head nk-head--tight"><h2 class="title2" id="big-h">The big promises</h2><p>Where each one stands. Tap one to open it.</p></div>
+  <ul class="nk-rows big__grid">${items.slice(0, BIG_SHOWN).map(li).join('')}</ul>
+  ${rest.length ? disc({ id: 'big-more', title: `${rest.length} more big ${rest.length === 1 ? 'promise' : 'promises'}`, teaser: '', body: `<ul class="nk-rows big__grid">${rest.map(li).join('')}</ul>`, cls: 'disc--flush' }) : ''}
 </div></section>`;
 }
 
 const tableRegion = (label, table) => `<div class="table-scroll" tabindex="0" role="region" aria-label="${esc(label)}">${table}</div>`;
 
-function chartsBlock(p, s, ended) {
+function progressDisc(p, s, ended) {
   const months = monthlyProgress(p);
   const progressLabel = 'Promises by status at the end of each month';
   const prog = progressOverTime(months, { label: progressLabel });
-  const rows = topicRows(p).slice(0, 10);
-  const topicLabel = 'Promises by topic and status';
-  const topic = topicBreakdown(rows, { label: topicLabel });
   const legend = statusBar({ ...s.counts, not_started: 0 }).legend;
   const thin = historyIsThin(p);
-  return `<section class="section alt" aria-label="Charts"><div class="wrap two">
-  <div><div class="nk-head nk-head--tight"><h2 class="title2">${ended ? 'Progress over the term' : 'Progress so far'}</h2><p>How many promises were done, being worked on, stuck or broken at the end of each month.</p></div>
+  const body = `<p class="muted">How many promises were done, being worked on, stuck or broken at the end of each month.</p>
   ${months.length ? `${prog.svg}${legend}` : '<p class="muted">No months checked yet.</p>'}
   <p class="chart-note">${thin
     ? 'The history here is thin. Most promises only have the date of their latest update, so each one counts from that date and the early months look emptier than they were.'
     : 'Each promise counts from the dates its status changed.'}</p>
-  ${months.length ? `<details class="nk-more"><summary>Show the numbers</summary><div class="nk-more__body">${tableRegion(progressLabel, prog.table)}</div></details>` : ''}</div>
-  <div><div class="nk-head nk-head--tight"><h2 class="title2">By topic</h2><p>Promises by topic, the largest first. A promise can have more than one topic.</p></div>
-  <details class="nk-more chart-d"><summary>Show the topics</summary><div class="nk-more__body">${topic.svg}${tableRegion(topicLabel, topic.table)}</div></details></div>
-</div></section>`;
+  ${months.length ? `<details class="nk-more"><summary>Show the numbers</summary><div class="nk-more__body">${tableRegion(progressLabel, prog.table)}</div></details>` : ''}`;
+  const teaser = months.length ? `${months.length} ${months.length === 1 ? 'month' : 'months'} checked` : 'No months checked yet';
+  return disc({ id: 'progress', title: ended ? 'Progress over the term' : 'Progress over time', teaser, body });
+}
+
+function topicDisc(p) {
+  const all = topicRows(p);
+  if (!all.length) return '';
+  const rows = all.slice(0, 10);
+  const topicLabel = 'Promises by topic and status';
+  const topic = topicBreakdown(rows, { label: topicLabel });
+  const body = `<p class="muted">Promises by topic, the largest first. A promise can have more than one topic.</p>${topic.svg}<details class="nk-more"><summary>Show the numbers</summary><div class="nk-more__body">${tableRegion(topicLabel, topic.table)}</div></details>`;
+  return disc({ id: 'topics', title: 'By topic', teaser: `${all.length} topics, most: ${all[0].label}`, body });
 }
 
 /** Singular role noun from a seat's pastLabel: "past mayors" -> "mayor". */
@@ -455,11 +487,8 @@ function compareBlock(p, seat, politicians, on) {
     </li>`;
   };
   const sources = [...new Set(seat.holders.map((h) => h.termSource).filter(Boolean))];
-  return `<section class="section" aria-labelledby="cmp-h"><div class="wrap">
-  <div class="nk-head"><h2 class="title1" id="cmp-h">Compared with ${esc(compareLabel(p, seat))}</h2><p>Everyone is scored at day ${num(day)} of their term, the day this page is checked through. Anyone who hasn’t reached that day yet is scored at their latest checked day.</p></div>
-  <details class="nk-more chart-d"><summary>Show the comparison</summary><div class="nk-more__body"><ol class="cmp">${rows.map(row).join('')}</ol></div></details>
-  ${sources.length ? `<p class="chart-note">Term dates: ${sources.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(sourceLabel(u))}</a>`).join(', ')}.</p>` : ''}
-</div></section>`;
+  const body = `<h2 class="visually-hidden" id="cmp-h">Compared with ${esc(compareLabel(p, seat))}</h2><p class="muted">Everyone is scored at day ${num(day)} of their term, the day this page is checked through. Anyone who hasn’t reached that day yet is scored at their latest checked day.</p><ol class="cmp">${rows.map(row).join('')}</ol>${sources.length ? `<p class="chart-note">Term dates: ${sources.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(sourceLabel(u))}</a>`).join(', ')}.</p>` : ''}`;
+  return disc({ id: 'compare', title: `Compared with ${compareLabel(p, seat)}`, teaser: `${rows.length} people at day ${num(day)}`, body });
 }
 
 function channelsBlock(p) {
@@ -472,11 +501,9 @@ function channelsBlock(p) {
   ].map(([g, label]) => [label, list.filter((c) => c.group === g)]).filter(([, l]) => l.length);
   const verified = (l) => [...new Set(l.map((c) => c.verifiedBy).filter(Boolean))];
   const isArchive = (u) => u.startsWith('https://web.archive.org/');
-  return `<section class="section" aria-labelledby="ch-h"><div class="wrap two">
-  <div class="nk-head"><h2 class="title2" id="ch-h">Official channels</h2><p>Each link was checked against the page named under its list.</p></div>
-  <details class="nk-more chart-d"><summary>Show the links</summary><div class="nk-more__body stack">${groups.map(([label, l]) => `<div class="stack-s"><h3 class="title3">${esc(label)}</h3><ul class="nk-links">${l.map((c) => `<li><span>${esc(c.kind)}</span><a href="${esc(c.url)}" rel="noopener">${esc(c.label)}</a></li>`).join('')}</ul>
-    ${verified(l).length ? `<p class="foot">Checked against ${verified(l).map((u) => `<a href="${esc(u)}" rel="noopener">${esc(isArchive(u) ? 'the archived campaign site' : sourceLabel(u))}</a>`).join(', ')}.</p>` : ''}</div>`).join('')}</div></details>
-</div></section>`;
+  const body = `<h2 class="visually-hidden" id="ch-h">Official channels</h2><p class="muted">Each link was checked against the page named under its list.</p><div class="stack">${groups.map(([label, l]) => `<div class="stack-s"><h3 class="title3">${esc(label)}</h3><ul class="nk-links">${l.map((c) => `<li><span>${esc(c.kind)}</span><a href="${esc(c.url)}" rel="noopener">${esc(c.label)}</a></li>`).join('')}</ul>
+    ${verified(l).length ? `<p class="foot">Checked against ${verified(l).map((u) => `<a href="${esc(u)}" rel="noopener">${esc(isArchive(u) ? 'the archived campaign site' : sourceLabel(u))}</a>`).join(', ')}.</p>` : ''}</div>`).join('')}</div>`;
+  return disc({ id: 'channels', title: 'Official channels', teaser: `${list.length} ${list.length === 1 ? 'link' : 'links'}`, body });
 }
 
 function showAllHref(p, f, sectionId) {
@@ -487,7 +514,8 @@ function showAllHref(p, f, sectionId) {
 }
 
 function fullList(p, f, ctx) {
-  const shown = p.items.filter((i) => itemMatches(i, p, f)).length;
+  const matched = p.items.filter((i) => itemMatches(i, p, f)).length;
+  let shown = 0;
   const rank = (i) => (i.status === 'not_started' ? 1 : 0);
   const sortItems = (a, b) => rank(a) - rank(b) || STATUS_RANK(a.status) - STATUS_RANK(b.status) || (b.dates.taken || b.dates.promised || b.dates.lastUpdated).localeCompare(a.dates.taken || a.dates.promised || a.dates.lastUpdated) || a.title.localeCompare(b.title);
   const noun = listNoun(p.items);
@@ -502,6 +530,7 @@ function fullList(p, f, ctx) {
     const active = collapseNS ? matching.filter((i) => i.status !== 'not_started') : matching;
     const parked = collapseNS ? matching.filter((i) => i.status === 'not_started') : [];
     const over = new Set([...(f.all ? [] : active.slice(LIST_STEP)), ...parked].map((i) => i.id));
+    shown += matching.length - over.size;
     const more = [
       active.length > LIST_STEP && !f.all ? `<a class="nk-btn nk-btn--secondary" href="${esc(showAllHref(p, f, s.id))}" data-more>Show ${Math.min(LIST_STEP, active.length - LIST_STEP)} more</a>` : '',
       parked.length ? `<a class="nk-btn nk-btn--secondary" href="${esc(showAllHref(p, f, s.id))}" data-ns>Show ${parked.length} not started</a>` : '',
@@ -514,14 +543,14 @@ function fullList(p, f, ctx) {
     </section>`;
   }).join('\n');
   const intro = noun === 'promises and actions'
-    ? `${nOf(p.items.filter((i) => PROMISE_SECTIONS.has(i.section)).length, 'promise')} and ${nOf(p.items.filter((i) => i.section === 'action').length, 'action')}. Search or filter the list.`
+    ? `${nOf(p.items.filter((i) => PROMISE_SECTIONS.has(i.section)).length, 'promise')} and ${nOf(p.items.filter((i) => i.section === 'action').length, 'action')}.`
     : 'Search the list or filter it by status and topic.';
   return `<section class="section alt" id="all" aria-labelledby="all-h"><div class="wrap">
-  <div class="nk-head"><h2 class="title1" id="all-h">${noun === 'promises and actions' ? 'Every promise and action' : 'Every promise'}</h2><p>${intro}</p></div>
+  <div class="nk-head nk-head--tight"><h2 class="title2" id="all-h">${noun === 'promises and actions' ? 'Every promise and action' : 'Every promise'}</h2><p>${intro}</p></div>
   ${filterForm(p, f)}
-  <p class="result-count" data-result-count data-step="${f.all ? 0 : LIST_STEP}" data-noun="${esc(noun)}" role="status" aria-live="polite">${countText(shown, p.items.length, noun)}</p>
+  <p class="result-count" data-result-count data-step="${f.all ? 0 : LIST_STEP}" data-noun="${esc(noun)}" role="status" aria-live="polite">${countText(shown, p.items.length, noun, matched)}</p>
   ${sections}
-  <p class="empty" data-empty${shown ? ' hidden' : ''}>Nothing matches these filters. <a href="/${esc(p.id)}/#all" data-clear-empty>Clear filters</a> to see every one.</p>
+  <p class="empty" data-empty${matched ? ' hidden' : ''}>Nothing matches these filters. <a href="/${esc(p.id)}/#all" data-clear-empty>Clear filters</a> to see every one.</p>
 </div></section>`;
 }
 
@@ -547,15 +576,20 @@ export function renderTracker(p, f, { seats = [], politicians = [p], today: on =
   const hasItems = p.items.length > 0;
   const score = ctx.score;
 
-  const body = [
-    header(p, on, { unsourced: !hasItems }),
-    hasItems ? summaryBlock(p, s, score, ctx.ended) : '',
-    hasItems ? bigPromises(p, ctx) : '',
-    hasItems ? chartsBlock(p, s, ctx.ended) : '',
+  const dataLink = `<p class="disc-group__link"><a class="nk-link-more" href="/${esc(p.id)}/data.json">Download this page’s data (JSON)</a></p>`;
+  const rows = [
+    hasItems ? scoreDisc(p, s, score, ctx.ended, on) : '',
+    hasItems ? progressDisc(p, s, ctx.ended) : '',
+    hasItems ? topicDisc(p) : '',
     compareBlock(p, seat, all, on),
     channelsBlock(p),
+  ].filter(Boolean);
+  const body = [
+    header(p, on, { unsourced: !hasItems, s, score, ended: ctx.ended }),
+    hasItems ? bigPromises(p, ctx) : '',
+    rows.length ? `<section class="section disc-group" aria-label="More about this record"><div class="wrap">${rows.join('\n')}${dataLink}</div></section>` : '',
     hasItems ? fullList(p, f, ctx) : '',
-    `<section class="section"><div class="wrap"><p><a class="nk-link-more" href="/${esc(p.id)}/data.json">Download this page’s data (JSON)</a></p></div></section>`,
+    rows.length ? '' : `<section class="section"><div class="wrap">${dataLink}</div></section>`,
   ].filter(Boolean).join('\n');
 
   const desc = hasItems

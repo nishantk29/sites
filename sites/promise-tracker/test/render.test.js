@@ -349,7 +349,7 @@ describe('politician page (real data)', () => {
       const active = m.items.filter((x) => x.section === sec && x.status !== 'not_started').length;
       if (active > 5) expect(block).toContain(`href="/zohran-mamdani/?show=all#section-${sec}" data-more>Show `);
     }
-    expect(html).toContain(`Showing all ${m.items.length} promises and actions.`);
+    expect(html).toMatch(new RegExp(`Showing \\d+ of ${m.items.length} promises and actions\\.`));
     const all = await getReal('/zohran-mamdani/?show=all');
     expect(all).not.toMatch(/<li class="item nk-row item-row"[^>]*\shidden>/);
     expect(all).not.toContain('data-more');
@@ -385,7 +385,7 @@ describe('politician page (real data)', () => {
     expect(html).toContain('<p class="foot">Scored at day 327 of 1,461.</p>');
     expect(html).toContain('href="/about-the-score/">How the score works');
     expect(html).toContain('Compared with past mayors');
-    expect(html).toContain('Progress so far');
+    expect(html).toContain('Progress over time');
     expect(html).toContain('id="all"');
     expect(html).not.toContain('Previous formula');
   });
@@ -400,7 +400,7 @@ describe('politician page (real data)', () => {
 
   it('compare section scores everyone at day 327, gives whole terms, and cites the Green Book', async () => {
     const html = await getReal('/zohran-mamdani/');
-    expect(html).toContain('<h2 class="title1" id="cmp-h">Compared with past mayors</h2>');
+    expect(html).toContain('id="cmp-h">Compared with past mayors</h2>');
     expect(html).toContain('Everyone is scored at day 327 of their term, the day this page is checked through.');
     expect(html).toContain('<time datetime="2022-01-01">Jan 1, 2022</time> to <time datetime="2025-12-31">Dec 31, 2025</time>');
     expect(html).toContain('<time datetime="2014-01-01">Jan 1, 2014</time> to <time datetime="2021-12-31">Dec 31, 2021</time>');

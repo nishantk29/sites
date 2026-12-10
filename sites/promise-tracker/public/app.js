@@ -31,6 +31,29 @@
     else img.addEventListener('error', function () { photoFailed(img); });
   });
 
+  // ---- a link to anything inside a closed disclosure row opens the row (and any row around it) ----
+  function openAround(el) {
+    for (var d = el && el.closest && el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+  }
+  function openHash() {
+    if (!location.hash || location.hash.length < 2) return;
+    var el;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+    if (!el) return;
+    openAround(el);
+    if (el.tagName === 'DETAILS') el.open = true;
+  }
+  window.addEventListener('hashchange', function () { openHash(); var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && el.scrollIntoView) el.scrollIntoView(); });
+  openHash();
+  if (location.hash.length > 1) { var hashEl = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (hashEl && hashEl.scrollIntoView) hashEl.scrollIntoView(); }
+  // In-page links (such as a promise linking to another one) open what they point into.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (el) openAround(el);
+  });
+
   // ---- filters ----
   var form = document.querySelector('[data-filter-form]');
   if (!form) return;
@@ -103,10 +126,12 @@
     });
     if (empty) empty.hidden = shown > 0;
     if (clear) clear.hidden = !(f.q || f.topic || f.status || f.section);
+    // Rows on screen against the whole list; when more rows pass the filters than the screen shows, say how many.
+    var onScreen = rows.filter(function (r) { return !r.hidden; }).length;
     var word = rows.length === 1 ? noun.replace(/s$/, '') : noun;
-    var text = shown === rows.length
+    var text = onScreen === rows.length
       ? (rows.length === 1 ? 'Showing the 1 ' + word + '.' : 'Showing all ' + rows.length + ' ' + word + '.')
-      : 'Showing ' + shown + ' of ' + rows.length + ' ' + word + '.';
+      : 'Showing ' + onScreen + ' of ' + rows.length + ' ' + word + '.' + (shown > onScreen && shown < rows.length ? ' ' + shown + ' match.' : '');
     if (counter && text !== lastText) { counter.textContent = text; lastText = text; }
 
     var params = new URLSearchParams();
@@ -192,6 +217,8 @@
     Array.prototype.forEach.call(form.querySelectorAll('[data-chip]'), function (c) { if (c.getAttribute('data-chip') === '') c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
     ['q', 'topic', 'status', 'section'].forEach(function (k) { if (form.elements[k]) form.elements[k].value = ''; });
     apply();
+    var fd = form.querySelector('details');
+    if (fd) fd.open = true;
     form.elements.q.focus();
   }
   if (clear) clear.addEventListener('click', reset);

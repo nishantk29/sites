@@ -61,6 +61,26 @@ try {
         });
       }
 
+      await check('person pages stay short with everything collapsed; closed rows open from #hash links', async () => {
+        const max = { 390: { '/zohran-mamdani/': 4000 }, 1280: { '/zohran-mamdani/': 3000 } }[viewport.width];
+        for (const [path, limit] of Object.entries(max)) {
+          await page.goto(BASE + path, { waitUntil: 'networkidle' });
+          const h = await page.evaluate(() => document.documentElement.scrollHeight);
+          assert(h <= limit, `${path} is ${h}px tall at ${viewport.width}, limit ${limit}`);
+          assert(await page.locator('details.disc[open]').count() === 0, 'disclosure rows start closed');
+        }
+        for (const id of ['progress', 'channels', 'filters']) {
+          await page.goto(`${BASE}/zohran-mamdani/#${id}`, { waitUntil: 'networkidle' });
+          assert(await page.locator(`#${id}`).evaluate((d) => d.open), `#${id} opens from its hash`);
+        }
+        await page.goto(`${BASE}/zohran-mamdani/#cmp-h`, { waitUntil: 'networkidle' });
+        assert(await page.locator('#compare').evaluate((d) => d.open), 'a hash inside a closed row opens the row');
+        await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
+        const txt = await page.locator('[data-result-count]').textContent();
+        const vis = (await visibleItemIds(page)).length;
+        assert(txt.includes(`Showing ${vis} of ${items.length}`), `counter "${txt}" vs ${vis} visible rows`);
+      });
+
       await check('theme follows the colour scheme, with no Dark toggle', async () => {
         await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
         const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -92,6 +112,8 @@ try {
         assert((await more.textContent()) === `Show ${Math.min(5, perSection[2] - 5)} more`, `more label "${await more.textContent()}"`);
         await more.click();
         assert((await visibleItemIds(page)).length === firstView + Math.min(5, perSection[2] - 5), 'Show more adds 5 rows');
+        assert(!(await page.locator('#filters').evaluate((d) => d.open)), 'filter row starts closed');
+        await page.click('#filters > summary');
         await page.fill('#f-q', 'citi bike');
         await page.waitForTimeout(250);
         const shown = await visibleItemIds(page);
