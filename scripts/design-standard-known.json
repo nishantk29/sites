@@ -2,12 +2,6 @@
   {
     "app": "games/hub",
     "rule": "forbidden-root-var",
-    "note": "error.css",
-    "count": 2
-  },
-  {
-    "app": "games/hub",
-    "rule": "forbidden-root-var",
     "note": "styles.css",
     "count": 4
   },

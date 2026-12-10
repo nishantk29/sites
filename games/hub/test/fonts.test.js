@@ -1,7 +1,7 @@
 // Geist everywhere: no Arial/system fallback can render a text node.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadPage, rd, ALL_CSS, stripCss, inlineStyles, visibleGames, loadFooter, rulesFor } from './lib.mjs';
+import { loadPage, rd, ALL_CSS, stripCss, inlineStyles, visibleGames, rulesFor } from './lib.mjs';
 import { fvarAxes, cmapCodepoints } from './woff2-lib.mjs';
 
 const FONT = new URL('../public/fonts/geist-var.woff2', import.meta.url).pathname;
@@ -35,7 +35,7 @@ test('font stacks: Geist first (or inherit / a token), no Arial, Helvetica, seri
   }
 });
 test('all form controls inherit the page font (the browser default for buttons/inputs is the system font)', () => {
-  for (const f of ['public/styles.css', 'public/error.css']) {
+  for (const f of ['public/styles.css']) {
     const r = rulesFor(css(f), /(^|,)\s*button\s*(,|$)/).filter((x) => /font-family:inherit/.test(x.body));
     assert.ok(r.length, f + ' resets button font-family to inherit');
     assert.ok(/input/.test(r[0].sel) && /select/.test(r[0].sel) && /textarea/.test(r[0].sel), f + ' also covers input, select, textarea');
@@ -71,8 +71,7 @@ test('every character the visible UI can print has a glyph in Geist (no per-glyp
     shelf.describe(6, { ...shelf.ANY, n: 5, sit: 'dinner', style: 'one-phone', q: 'night' }), shelf.describe(0, { ...shelf.ANY, n: 12 }), shelf.describe(1, { ...shelf.ANY, n: 12 }),
     shelf.describe(2, { ...shelf.ANY, n: 4, sit: 'road-trip' }),
     ...shelf.STYLES.map((s) => s.label), ...shelf.COUNTS.map((c) => (c == null ? 'Any' : c === 12 ? '12+' : String(c))),
-    loadFooter()(gs).replace(/<[^>]*>/g, ' '),
-    rd('public/404.html').match(/<p>([^<]*)<\/p>/)[1], rd('public/error.html').match(/<p>([^<]*)<\/p>/)[1],
+    'There’s nothing at this address. It may have moved.', rd('public/error.html').match(/<p class="f-textpage__lede">([^<]*)<\/p>/)[1],
     'Install app', 'Not now', 'Play full screen, even offline.', 'To install, tap Share, then Add to Home Screen.',
   ].join(' ');
   const missing = [...new Set([...text])].filter((c) => !/\s/.test(c) && !have.has(c.codePointAt(0)));

@@ -30,10 +30,10 @@ test('columns: one on phones, two from 34rem of shelf width, three from 48rem, n
   assert.doesNotMatch(s, /repeat\(4,/);
   assert.match(s, /\.main\{container-type:inline-size/, 'the columns follow the shelf width, not the screen');
 });
-test('the headline and filters sit in a left rail beside the shelf from 64rem', () => {
-  assert.match(css, /@media \(min-width:64rem\)\{\.page\{grid-template-columns:minmax\(16rem,20rem\) minmax\(0,1fr\)/);
+test('from 64rem the headline and the search sit in one band over the shelf, so the games start high', () => {
+  assert.match(css, /@media \(min-width:64rem\)\{\s*\.page\{gap:var\(--f-section-gap\)\}\s*\.rail\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,26rem\)/);
   assert.match(rd('public/index.html'), /<aside class="rail">[\s\S]*<h1>Game Night<\/h1>[\s\S]*id="filters"/);
-  assert.match(rd('public/index.html'), /<main class="main" id="home">[\s\S]*<ul class="shelf" id="shelf"/);
+  assert.match(rd('public/index.html'), /<main class="main" id="main">[\s\S]*<ul class="shelf" id="shelf"/);
 });
 test('the shelf is a plain list of links: no sheet, no rail dots, no coming-soon box', () => {
   const idx = rd('public/index.html');
