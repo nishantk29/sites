@@ -2,14 +2,14 @@
 // or a room where each seat is on this phone or on its own phone. The reducer in table.js runs here (local) or in the Room.
 import './icons.js';
 import * as R from './rules.js';
-import { newTable, reduce, viewFor, scoreTotal, midStamper } from './table.js';
+import { newTable, reduce, viewFor, scoreTotal, midStamper, fixMessage, describeTable } from './table.js';
+import { TAKEOVER_MS, takeoverBar } from './room.js';
 import { qrSvg, joinUrl } from './qr.js';
 import { wakeReconnect } from './wake.js';
 import { morePillHtml, morphFrom, morphBack } from './more-pill.js';
 import * as device from '../rooms/device.js';
 import { settingsPanel } from '../rooms/lobby.js';
 
-const TAKEOVER_MS = 15000; // same as room.js: a seated player can take over once the Host phone has been gone this long
 const PREFS = ['fx', 'buzz', 'awake']; // no timers here, so no sound setting
 
 const $app = document.getElementById('app');
@@ -94,6 +94,16 @@ function openRoom(code) {
   if (!stopWake) stopWake = wakeReconnect({ getSocket: () => ws, isStopped: () => !wanted, reconnect: () => { clearTimeout(timer); tries = 0; connect(); } });
   connect();
 }
+// Leave game on a player's own phone: tell the table first so the seat opens (they or someone else can take it), then
+// forget the seat token, which no longer works. The Host phone just goes; a player can take over after TAKEOVER_MS.
+function leaveTable() {
+  const m = A.view?.me;
+  if (A.mode === 'room' && m && !m.host && m.seatId && ws && ws.readyState === 1) {
+    ws.send(JSON.stringify(stampMid({ type: 'leave' })));
+    store.del(K.seat(A.code));
+  }
+  leaveRoom();
+}
 function leaveRoom(error = '') {
   wanted = false; closeSocket(); A.mode = null; A.view = null; A.page = 'start'; A.err = error; A.conn = false; A.sheet = null; T = null; store.del(K.last);
   try { history.replaceState(null, '', '/'); } catch { /* sandboxed */ }
@@ -152,9 +162,11 @@ async function joinCode(raw) {
 let hostTimer = null;
 function hostBar(v) {
   clearTimeout(hostTimer);
-  if (A.mode !== 'room' || !v || v.me.host || v.hostAway == null || v.phase === 'over') return '';
+  if (A.mode !== 'room' || !v || v.hostAway == null) return '';
   const away = v.hostAway + (Date.now() - A.got);
-  if (away < TAKEOVER_MS) {
+  const bar = takeoverBar(v, away);
+  if (bar === 'none') return '';
+  if (bar === 'wait') {
     hostTimer = setTimeout(render, TAKEOVER_MS - away + 100);
     return `<div class="hostbar" role="status"><p>The Host’s phone has dropped. Waiting for it to come back.</p></div>`;
   }
@@ -235,8 +247,8 @@ function coinsHtml(v, s) {
   const links = v.era === 'canal'
     ? c('cu', '£' + R.CANAL_COST, 'Canal link', 'spend', `data-amount="${R.CANAL_COST}" data-kind="canal"`)
     : c('cu', '£' + R.RAIL_COST, 'Rail link', 'spend', `data-amount="${R.RAIL_COST}" data-kind="rail"`) + c('cu', '£' + R.DOUBLE_RAIL_COST, 'Two rail links', 'spend', `data-amount="${R.DOUBLE_RAIL_COST}" data-kind="rail2"`);
-  return `<div class="coins">${links}${c('cu', '£…', 'Other cost', 'other')}${c('', '+' + R.LOAN_AMOUNT, 'Take a loan', 'loan')}${c('', '+' + R.MERCHANT_BONUS_MONEY, 'Merchant bonus', 'merchant')}</div>
-<div style="display:flex;gap:var(--s5)"><button class="link" data-act="incomeSheet" data-seat="${s.id}">${icon('up', 'sm')}Change income</button><button class="link" data-act="vpSheet" data-seat="${s.id}">${icon('star', 'sm')}Add VP</button></div>`;
+  return `<div class="coins">${links}${c('cu', '£…', 'Other cost', 'other')}${c('', '+' + R.LOAN_AMOUNT, 'Take a loan', 'loan')}${c('', '+' + R.MERCHANT_BONUS_MONEY, 'Warrington bonus', 'merchant')}</div>
+<div style="display:flex;gap:var(--s5);flex-wrap:wrap"><button class="link" data-act="incomeSheet" data-seat="${s.id}">${icon('up', 'sm')}Change income</button><button class="link" data-act="vpSheet" data-seat="${s.id}">${icon('star', 'sm')}Add VP</button><button class="link" data-act="oxford" data-seat="${s.id}">${icon('up', 'sm')}Oxford bonus: income +${R.MERCHANT_BONUS_SPACES} spaces</button></div>`;
 }
 function logRows(v, filterId, limit) {
   const rows = v.log.filter((l) => !filterId || l.seat === filterId).slice(0, limit);
@@ -291,13 +303,15 @@ function scoringScreen(v) {
   const m = me(); const canal = v.era === 'canal';
   const missing = v.seats.find((s) => scoreTotal(v.scores[s.id]) === null);
   const cell = (s, k) => { const val = v.scores[s.id][k]; return m.host ? `<input inputmode="numeric" pattern="[0-9]*" value="${val ?? ''}" aria-label="${esc(s.name)} ${k}" data-in="score" data-seat="${s.id}" data-k="${k}" id="sc-${s.id}-${k}">` : `${val ?? '…'}`; };
-  const rows = v.seats.map((s) => { const t = scoreTotal(v.scores[s.id]); return `<tr><td style="display:flex;align-items:center;gap:8px;min-height:56px">${tok(s)}${esc(s.name)}</td><td>${cell(s, 'links')}</td><td>${cell(s, 'tiles')}</td><td><b>${t ?? '…'}</b></td></tr>`; }).join('');
+  const name = (s) => (m.host ? `<button class="link" data-act="fixSheet" data-seat="${s.id}" aria-label="Fix ${esc(s.name)}’s wallet">${esc(s.name)}</button>` : esc(s.name));
+  const rows = v.seats.map((s) => { const t = scoreTotal(v.scores[s.id]); return `<tr><td style="display:flex;align-items:center;gap:8px;min-height:56px">${tok(s)}${name(s)}</td><td>${cell(s, 'links')}</td><td>${cell(s, 'tiles')}</td><td><b>${t ?? '…'}</b></td></tr>`; }).join('');
   const why = missing ? `Type ${esc(missing.name)}’s totals to continue.` : '';
   return `${barHtml(`End of the ${v.era} era`, 'Count on the board, then type the totals')}
 <main style="padding-top:var(--s5);gap:var(--s5)">
  <div class="ledger" style="padding:var(--s2) var(--s3)"><table class="sc"><tr><th>Player</th><th>Links</th><th>Tiles</th><th>Total VP</th></tr>${rows}</table></div>
  ${canal ? `<section><h2 class="disp" style="font-size:var(--lg)">Before the rail era</h2><ol style="margin-top:var(--s2);display:grid;gap:6px" class="sm tint"><li>1. Score your canal links, then your flipped industry tiles.</li><li>2. Take every canal link and level 1 industry tile off the board.</li><li>3. Refill the merchant beer, shuffle the cards and draw 8 each.</li></ol></section>`
    : `<p class="sm tint">After this, the game is over. Most VP wins. Ties go to income first, then money.</p>`}
+ ${m.host ? `<p class="xs tint">Tap a name to fix that wallet, or undo the last fix.</p>` : ''}
 </main>${tableDock(m.host ? `${why ? `<p class="why" id="why">${why} <button class="link" data-act="fillZero">Count blanks as 0</button></p>` : ''}<button class="btn pri" data-act="continue"${why ? ' disabled aria-describedby="why"' : ''}>${canal ? 'Start the rail era' : 'Finish the game'}</button>`
   : `<p class="why" id="why">The Host types the totals.</p><button class="btn pri" disabled aria-describedby="why">${canal ? 'Start the rail era' : 'Finish the game'}</button>`)}`;
 }
@@ -309,7 +323,7 @@ function overScreen(v) {
 <main style="padding-top:var(--s5);gap:var(--s5)"><div><p class="sm tint">${tie ? 'Tied on VP, so income decides, then money' : 'Winner'}</p><h2 class="disp win">${esc(win.name)} wins</h2></div>
  <ol class="rows">${ranked.map((s, i) => `<li><span class="disp num" style="font-size:var(--xl);width:28px">${i + 1}</span>${tok(s)}<span class="t"><b>${esc(s.name)}</b><span>Income ${money(s.level)}, money ${money(s.money)}</span></span><span class="n">${s.vp} VP</span></li>`).join('')}</ol>
  <section class="ledger" style="padding:var(--s2) 0"><p class="lg-row" style="font-weight:600">Table log</p>${logRows(v, null, 6)}</section>
-</main>${tableDock(me().host ? `<button class="btn pri" data-act="again">Play again</button>` : `<p class="why">The Host can start another game.</p>`)}`;
+</main>${tableDock(me().host ? `<button class="btn pri" data-act="again">Play again</button>` : `<p class="why">${v.hostAway != null ? 'The Host’s phone has dropped. Take over as Host to start another game.' : 'The Host can start another game.'}</p>`)}`;
 }
 
 function logScreen(v) {
@@ -323,9 +337,14 @@ function stepper(key, val, fmt, label) {
 }
 function sheetHtml(v) {
   const sh = A.sheet; if (!sh) return '';
-  const s = sh.seat ? seatOf(sh.seat) : null;
+  const s = sh.seat && v ? seatOf(sh.seat) : null;
   const fresh = !sh.shown; sh.shown = true;
   const wrap = (label, body, cls = '') => `<div class="${[fresh ? 'anim' : '', cls].join(' ').trim()}"><div class="scrim" data-act="closeSheet"></div><dialog open class="sheet" style="border:0;color:var(--ink);width:auto;margin:0" aria-modal="true" aria-label="${esc(label)}" tabindex="-1">${body}</dialog></div>`;
+  if (sh.kind === 'overwrite') {
+    const saved = (() => { try { return describeTable(JSON.parse(store.get(K.local))); } catch { return 'the saved table'; } })();
+    return wrap('Start a new table', `<h2 class="disp" style="font-size:var(--xl)">Start a new table?</h2><p class="sm tint">This phone has a saved table: ${esc(saved)}. A new table replaces it, and the saved wallets and log are lost.</p>
+   <div style="display:grid;gap:var(--s2)"><button class="f-btn f-btn--primary" data-act="resume">Pick up the saved table</button><button class="f-btn f-btn--secondary" data-act="localConfirm">Start a new table</button><button class="link" style="justify-self:center" data-act="closeSheet">Cancel</button></div>`);
+  }
   if (sh.kind === 'other') return wrap('Other cost', `<h2 class="disp" style="font-size:var(--xl)">${esc(s.name)} spends</h2><p class="sm tint">Type the cost in £. It goes back to the bank.</p>
    <form data-form="other" style="display:grid;gap:var(--s3)"><input id="amt" class="well big-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Cost in pounds" placeholder="£0" value="${esc(sh.amount ?? '')}" data-in="amount"><button class="btn pri" type="submit">Spend</button></form>`);
   if (sh.kind === 'income') {
@@ -337,7 +356,7 @@ function sheetHtml(v) {
    <ul class="rows">${stepper('n', sh.n, (n) => (n > 0 ? '+' + n : String(n).replace('-', '−')), 'VP')}</ul><button class="btn pri" data-act="saveVp"${sh.n === 0 ? ' disabled' : ''}>Save VP</button>`);
   if (sh.kind === 'fix') return wrap(`Fix ${s.name}’s wallet`, `<div style="display:flex;gap:var(--s3);align-items:center">${tok(s, 's')}<h2 class="disp" style="font-size:var(--xl)">Fix ${esc(s.name)}’s wallet</h2></div>
    <p class="sm tint">${s.where === 'remote' ? `${esc(s.name)} plays on their own phone. ` : ''}The fix goes in their log and the table log.</p>
-   <ul class="rows">${stepper('money', sh.money, money, 'money')}${stepper('level', sh.level, money, 'income')}${stepper('vp', sh.vp, String, 'VP')}</ul>
+   <ul class="rows">${stepper('money', sh.money, money, 'money')}${stepper('space', sh.space, (n) => `space ${n}, ${money(R.incomeOfSpace(n))}`, 'income space')}${stepper('vp', sh.vp, String, 'VP')}</ul>
    <input class="well" maxlength="80" placeholder="Reason for the log (optional)" aria-label="Reason" value="${esc(sh.reason || '')}" data-in="reason">
    <div style="display:grid;gap:2px"><button class="btn pri" data-act="saveFix">Save fix</button>${s.canUndo ? `<button class="link" style="justify-self:center" data-act="undoHost" data-seat="${s.id}">Undo ${esc(s.name)}’s last change</button>` : ''}</div>`);
   if (sh.kind === 'take') return wrap('Move seat', `<h2 class="disp" style="font-size:var(--xl)">Move ${esc(s.name)} to this phone?</h2><p class="sm tint">Use this if ${esc(s.name)}’s phone dropped. Their wallet and log stay as they are, and the old phone loses this seat.</p>
@@ -385,7 +404,7 @@ function render() {
   // while it is open (room update, Show QR) swaps the nodes with no motion and keeps focus on the same row.
   const oldMenu = $app.querySelector('.menu-sh');
   const menuFocus = oldMenu && oldMenu.contains(active) ? [...oldMenu.querySelectorAll('button')].indexOf(active) : -1;
-  $app.innerHTML = `${A.mode === 'room' && !A.conn ? `<p class="banner" role="status" id="reconnecting">Reconnecting…</p>` : ''}<div class="screen"${v && A.sheet ? ' inert' : ''}>${A.page === 'start' || A.page === 'join' ? '' : hostBar(v)}${body()}</div>${v ? sheetHtml(v) : ''}${A.flash ? `<p class="flash" role="status">${esc(A.flash)}</p>` : ''}`;
+  $app.innerHTML = `${A.mode === 'room' && !A.conn ? `<p class="banner" role="status" id="reconnecting">Reconnecting…</p>` : ''}<div class="screen"${A.sheet ? ' inert' : ''}>${A.page === 'start' || A.page === 'join' ? '' : hostBar(v)}${body()}</div>${v || A.sheet?.kind === 'overwrite' ? sheetHtml(v) : ''}${A.flash ? `<p class="flash" role="status">${esc(A.flash)}</p>` : ''}`;
   const prefs = document.getElementById('prefs');
   if (prefs) prefs.append(settingsPanel({ only: PREFS }));
   device.awake(!!v && ['turns', 'endround', 'scoring'].includes(v.phase) && A.page !== 'start');
@@ -409,9 +428,10 @@ document.addEventListener('click', (e) => {
   const seat = d.seat;
   switch (d.act) {
     case 'create': return startTable();
-    case 'local': return startLocal(false);
-    case 'resume': return startLocal(true);
-    case 'leave': return leaveRoom();
+    case 'local': if (store.get(K.local)) { A.sheet = { kind: 'overwrite' }; return render(); } return startLocal(false);
+    case 'localConfirm': A.sheet = null; return startLocal(false);
+    case 'resume': A.sheet = null; return startLocal(true);
+    case 'leave': return leaveTable();
     case 'join': return doJoin();
     case 'claim': return doJoin(seat);
     case 'qr': A.qr = !A.qr; return render();
@@ -424,29 +444,25 @@ document.addEventListener('click', (e) => {
     case 'fillZero': v.seats.forEach((s) => send({ type: 'scoreZero', seat: s.id })); return;
     case 'addSeat': return send({ type: 'addSeat' });
     case 'spend': return send({ type: 'spend', seat, amount: Number(d.amount), kind: d.kind });
-    case 'loan': case 'merchant': case 'endTurn': return send({ type: d.act, seat });
+    case 'loan': case 'merchant': case 'oxford': case 'endTurn': return send({ type: d.act, seat });
     case 'undo': return send({ type: 'undo', seat });
     case 'action': { const s = seatOf(seat); return send({ type: 'action', seat, n: s.actions >= v.maxActions ? 0 : s.actions + 1 }); }
     case 'other': A.sheet = { kind: 'other', seat, focus: 'amt' }; return render();
     case 'incomeSheet': A.sheet = { kind: 'income', seat, n: 1 }; return render();
     case 'vpSheet': A.sheet = { kind: 'vp', seat, n: 1 }; return render();
-    case 'fixSheet': { const s = seatOf(seat); A.sheet = { kind: 'fix', seat, money: s.money, level: s.level, vp: s.vp, reason: '' }; return render(); }
+    case 'fixSheet': { const s = seatOf(seat); A.sheet = { kind: 'fix', seat, money: s.money, space: s.space, vp: s.vp, reason: '' }; return render(); }
     case 'takeSheet': A.sheet = { kind: 'take', seat }; return render();
     case 'menu': A.sheet = { kind: 'menu', seat, name: seatOf(seat).name }; return render();
     case 'step': {
       const sh = A.sheet; const k = d.key; const dd = Number(d.d);
-      if (k === 'n') sh.n += dd; else if (k === 'money') sh.money = Math.max(0, sh.money + dd); else if (k === 'level') sh.level = Math.max(R.MIN_LEVEL, Math.min(R.MAX_LEVEL, sh.level + dd)); else sh.vp += dd;
+      if (k === 'n') sh.n += dd; else if (k === 'money') sh.money = Math.max(0, sh.money + dd); else if (k === 'space') sh.space = R.clampSpace(sh.space + dd); else sh.vp += dd;
       return render();
     }
     case 'saveIncome': { const sh = A.sheet; A.sheet = null; return send({ type: 'income', seat: sh.seat, spaces: sh.n }); }
     case 'saveVp': { const sh = A.sheet; A.sheet = null; return send({ type: 'vp', seat: sh.seat, n: sh.n }); }
     case 'saveFix': {
-      const sh = A.sheet; const s = seatOf(sh.seat); const msg = { type: 'fix', seat: sh.seat, reason: sh.reason };
-      if (sh.money !== s.money) msg.money = sh.money;
-      if (sh.level !== s.level) msg.space = R.topSpaceOfLevel(sh.level);
-      if (sh.vp !== s.vp) msg.vp = sh.vp;
-      if (Object.keys(msg).length === 3) { A.sheet = null; return render(); }
-      A.sheet = null; return send(msg);
+      const sh = A.sheet; const msg = fixMessage(seatOf(sh.seat), sh);
+      A.sheet = null; return msg ? send(msg) : render();
     }
     case 'undoHost': { const reason = A.sheet?.reason || ''; A.sheet = null; return send({ type: 'undo', seat, reason }); }
     case 'takeConfirm': A.sheet = null; return send({ type: 'toLocal', seat });
