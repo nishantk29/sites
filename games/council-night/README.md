@@ -7,7 +7,7 @@ A hidden-role voting game for 5 to 10 people in the same room, played on their o
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat&logo=cloudflare&logoColor=white)
 ![Durable Objects](https://img.shields.io/badge/Durable_Objects-SQLite-f38020?style=flat)
 ![PWA](https://img.shields.io/badge/PWA-offline_ready-5a0fc8?style=flat)
-![Tests](https://img.shields.io/badge/tests-406_passing-2ea44f?style=flat)
+![Tests](https://img.shields.io/badge/tests-416_passing-2ea44f?style=flat)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-f7df1e?style=flat&logo=javascript&logoColor=black)
 
 <p align="center">
@@ -53,7 +53,7 @@ local Durable Object.
 ## Tests
 
 ```sh
-npm test        # 406 unit and integration tests (node:test), about 35 s
+npm test        # 416 unit and integration tests (node:test), about 35 s
 ```
 
 The suite covers the rules at every table size, every win path, the play modes, host tools, undo and redo, and

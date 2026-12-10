@@ -232,3 +232,80 @@ test('views: a secret final wager reaches only its own unit, and nobody sees the
   assert.ok(hv.includes('11') && !hv.includes('"wager":123') && !hv.includes('777'));
   assert.equal(E.viewOf(s, 'player', 'u1').final.nextWager, 11);
 });
+
+// ---- approved 2026-12-10 and oss-logic-check scenarios -------------------------------------------
+test('final wager validation: -100, 1.5, NaN, "50" and score+1 are refused and change nothing', () => {
+  const s = toFinal([1000, 400]);
+  const before = JSON.stringify(s);
+  for (const wager of [-100, 1.5, NaN, '50', 1001]) {
+    bad(s, { type: 'FINAL_WAGER', unit: 'u1', wager });
+    assert.equal(JSON.stringify(s), before);
+  }
+  assert.equal(ok(s, { type: 'FINAL_WAGER', unit: 'u1', wager: 1000 }).fin.wagers.u1, 1000, 'the whole score is allowed');
+});
+test('no winner: everyone at $0 or less after round 2 ends the game with no winner', () => {
+  const s = toFinal([0, -100, -400]);
+  assert.equal(s.phase, 'over');
+  assert.deepEqual(E.winners(s), []);
+  assert.deepEqual(E.viewOf(s, 'player').winners, []);
+  assert.deepEqual(E.winners({ units: [{ id: 'a', score: 0 }, { id: 'b', score: 0 }] }), [], 'a tie at $0 is still no winner');
+});
+test('no winner: two players at 1000 who both wager it all and both miss end at 0', () => {
+  let s = toFinal([1000, 1000]);
+  s = ok(s, { type: 'FINAL_WAGER', unit: 'u1', wager: 1000 });
+  s = ok(s, { type: 'FINAL_WAGER', unit: 'u2', wager: 1000 });
+  s = ok(s, { type: 'FINAL_JUDGING' });
+  s = ok(s, { type: 'FINAL_JUDGE', correct: false });
+  s = ok(s, { type: 'FINAL_JUDGE', correct: false });
+  assert.equal(s.phase, 'over');
+  assert.deepEqual(s.units.map((u) => u.score), [0, 0]);
+  assert.deepEqual(E.winners(s), []);
+});
+test('round 2: two players tied for the lowest score give control to the earlier seat', () => {
+  // The last tile of round 1 is done, with u2 and u3 tied for the lowest score.
+  let t = mk({ n: 3 });
+  t.boards[0].forEach((c) => c.cells.forEach((x) => { x.used = true; }));
+  t.units = [{ id: 'u1', name: 'Unit 1', score: 800 }, { id: 'u2', name: 'Unit 2', score: -200 }, { id: 'u3', name: 'Unit 3', score: -200 }];
+  t.control = 'u1';
+  t = ok({ ...t, phase: 'reveal', cur: { col: 0, row: 0, value: 0, dd: false, wager: null, open: false, buzzed: null, locked: [], revealed: true, history: [] } }, { type: 'NEXT' });
+  assert.equal(t.round, 1);
+  assert.equal(t.control, 'u2', 'the earlier seat of the two lowest');
+});
+test('wager clue with a score of -400 in round 1: the range is $5 to $1,000', () => {
+  let s = mk({ n: 2 });
+  s.units[0].score = -400;
+  const [col, row] = ddCell(s);
+  s = ok(s, { type: 'PICK', col, row });
+  assert.equal(s.phase, 'dd-wager');
+  assert.deepEqual(E.wagerRange(s, 'u1'), { min: 5, max: 1000 });
+  bad(s, { type: 'DD_WAGER', wager: 4 });
+  bad(s, { type: 'DD_WAGER', wager: 1001 });
+  assert.equal(ok(s, { type: 'DD_WAGER', wager: 1000 }).cur.wager, 1000);
+});
+test('Host override of a final wager: allowed after it is locked and before judging, and public on every screen', () => {
+  let s = toFinal([1000, 400]);
+  s = ok(s, { type: 'FINAL_WAGER', unit: 'u1', wager: 200 });
+  bad(s, { type: 'FINAL_WAGER', unit: 'u1', wager: 300 }, 'a normal wager stays locked');
+  s = ok(s, { type: 'FINAL_WAGER', unit: 'u1', wager: 300, override: true });
+  assert.equal(s.fin.wagers.u1, 300);
+  bad(s, { type: 'FINAL_WAGER', unit: 'u1', wager: 1001, override: true });
+  // u2 is still choosing; every player and the TV see the override, but not u2's secret wager.
+  for (const [role, unit] of [['player', 'u2'], ['screen', null], ['player', 'u1']]) {
+    assert.deepEqual(E.viewOf(s, role, unit).final.overrides, [{ unit: 'u1', wager: 300 }]);
+  }
+  s = ok(s, { type: 'FINAL_WAGER', unit: 'u2', wager: 100 });
+  assert.equal(s.phase, 'final-clue');
+  assert.equal(E.viewOf(s, 'player', 'u1').final.mine, 300);
+  s = ok(s, { type: 'FINAL_WAGER', unit: 'u2', wager: 50, override: true });
+  assert.equal(s.phase, 'final-clue', 'an override during the clue keeps the phase');
+  assert.deepEqual(E.viewOf(s, 'player', 'u1').final.overrides, [{ unit: 'u1', wager: 300 }, { unit: 'u2', wager: 50 }]);
+  s = ok(s, { type: 'FINAL_JUDGING' });
+  bad(s, { type: 'FINAL_WAGER', unit: 'u2', wager: 10, override: true }, 'no override once judging starts');
+});
+test('a final saved before overrides existed still views and plays', () => {
+  let s = toFinal([1000, 400]);
+  delete s.fin.overrides;
+  assert.deepEqual(E.viewOf(s, 'player', 'u1').final.overrides, []);
+  s = ok(s, { type: 'FINAL_WAGER', unit: 'u1', wager: 10, override: true });
+  assert.deepEqual(s.fin.overrides, [{ unit: 'u1', wager: 10 }]);
+});

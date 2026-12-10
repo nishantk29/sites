@@ -9,7 +9,19 @@ export const TURN_CHOICES = [1, 2, 3];
 export const SECOND_CHOICES = [15, 20, 30, 45];
 export const MAX_POINTS = 240;     // points in one stroke
 export const GRACE_MS = 2500;      // a stroke that arrives just after the timer still counts
-export const DEFAULTS = { turns: 2, seconds: 20, category: null };
+export const TARGET_CHOICES = [3, 5, 7, 10, 15]; // the game ends once someone reaches this many points
+export const DEFAULTS = { turns: 2, seconds: 20, category: null, target: 5 };
+
+// The target for a game, from its settings. Games saved before there was a target play to the default.
+export const targetOf = (settings) => (TARGET_CHOICES.includes(settings?.target) ? settings.target : DEFAULTS.target);
+
+// Has the game been won? It ends after the round in which anyone reaches the target. The highest score wins, and
+// players tied on the highest score share the win.
+export function gameResult(scores, ids, target) {
+  const top = Math.max(0, ...ids.map((id) => scores[id] || 0));
+  if (top < target) return { over: false, winners: [], top };
+  return { over: true, winners: ids.filter((id) => (scores[id] || 0) === top), top };
+}
 
 const err = (error) => ({ error });
 const ok = (state) => ({ state });
@@ -38,13 +50,14 @@ export function createGame({ players, rng = Math.random, settings = {}, now = 0,
   if (new Set(players.map((p) => p.id)).size !== players.length) return err('Every player needs their own id.');
   const turns = TURN_CHOICES.includes(settings.turns) ? settings.turns : DEFAULTS.turns;
   const seconds = SECOND_CHOICES.includes(settings.seconds) ? settings.seconds : DEFAULTS.seconds;
+  const target = targetOf(settings);
   const category = CATEGORIES.includes(settings.category) ? settings.category : CATEGORIES[Math.floor(rng() * CATEGORIES.length)];
   const list = WORDS[category];
   const ids = players.map((p) => p.id);
   return ok({
     phase: 'reveal', players: players.map((p) => ({ id: p.id, name: p.name })),
     category, word: list[Math.floor(rng() * list.length)], imposter: ids[Math.floor(rng() * ids.length)],
-    settings: { turns, seconds, autoStart: !!autoStart },
+    settings: { turns, seconds, target, autoStart: !!autoStart },
     order: turnOrder(ids, turns, rng), turn: 0, deadline: null, waiting: false,
     marks: [], seen: {}, votes: {}, tally: null, guess: null, result: null, startedAt: now,
   });

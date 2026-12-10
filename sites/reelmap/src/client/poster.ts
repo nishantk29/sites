@@ -130,42 +130,46 @@ export interface PosterOpts {
   decorative?: boolean;
 }
 
+/** A picture that couldn't load leaves the generated art in its place, never an empty box. */
+function fallBack(img: HTMLImageElement, art: () => SVGSVGElement): void {
+  img.addEventListener('error', () => img.replaceWith(art()), { once: true });
+}
+
 export function poster(o: PosterOpts): HTMLElement {
-  if (!o.path) return h('div', { class: 'poster' }, artPoster(o.title, o.year, o.type, !o.decorative));
-  return h(
-    'div',
-    { class: 'poster' },
-    h('img', {
-      src: `${IMG}w342${o.path}`,
-      srcset: `${IMG}w185${o.path} 185w, ${IMG}w342${o.path} 342w, ${IMG}w780${o.path} 780w`,
-      sizes: o.sizes,
-      width: 342,
-      height: 513,
-      alt: o.decorative ? '' : `Poster for ${o.title}`,
-      loading: o.eager ? 'eager' : 'lazy',
-      fetchpriority: o.eager ? 'high' : null,
-      decoding: 'async',
-    }),
-  );
+  const art = () => artPoster(o.title, o.year, o.type, !o.decorative);
+  if (!o.path) return h('div', { class: 'poster' }, art());
+  const img = h('img', {
+    src: `${IMG}w342${o.path}`,
+    srcset: `${IMG}w185${o.path} 185w, ${IMG}w342${o.path} 342w, ${IMG}w780${o.path} 780w`,
+    sizes: o.sizes,
+    width: 342,
+    height: 513,
+    alt: o.decorative ? '' : `Poster for ${o.title}`,
+    loading: o.eager ? 'eager' : 'lazy',
+    fetchpriority: o.eager ? 'high' : null,
+    decoding: 'async',
+  });
+  fallBack(img, art);
+  // A large poster shows its art while the image loads, so a slow connection never shows a blank box.
+  return h('div', { class: ['poster', o.eager && 'has-art'] }, o.eager ? artPoster(o.title, o.year, o.type, false) : null, img);
 }
 
 /** The picture at the top of a title page: a 16:9 still in a bordered frame. */
 export function backdrop(title: string, path: string | null): HTMLElement {
   if (!path) return h('div', { class: 'media' }, artBackdrop(title));
-  return h(
-    'div',
-    { class: 'media' },
-    h('img', {
-      src: `${IMG}w780${path}`,
-      srcset: `${IMG}w780${path} 780w, ${IMG}w1280${path} 1280w`,
-      sizes: '(min-width: 60rem) 34rem, 100vw',
-      width: 1280,
-      height: 720,
-      alt: '',
-      fetchpriority: 'high',
-      decoding: 'async',
-    }),
-  );
+  const img = h('img', {
+    src: `${IMG}w780${path}`,
+    srcset: `${IMG}w780${path} 780w, ${IMG}w1280${path} 1280w`,
+    sizes: '(min-width: 60rem) 34rem, 100vw',
+    width: 1280,
+    height: 720,
+    alt: '',
+    fetchpriority: 'high',
+    decoding: 'async',
+  });
+  img.addEventListener('error', () => img.remove(), { once: true });
+  // The art sits under the still, so the frame is never empty while it loads or if it fails.
+  return h('div', { class: 'media has-art' }, artBackdrop(title), img);
 }
 
 export function providerLogo(name: string, logo: string | null, live: boolean): HTMLElement {

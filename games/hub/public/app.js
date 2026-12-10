@@ -84,7 +84,7 @@
   // pick one for us: a random visible box is marked, focused and brought into view (the box itself is the link)
   pickBtn.addEventListener('click', () => {
     const vis = boxes.filter((a) => !a.parentElement.hidden);
-    const chosen = S.pick(vis);
+    const chosen = S.pickBox(vis, games);
     boxes.forEach((a) => a.classList.remove('picked'));
     if (!chosen) return;
     chosen.classList.add('picked');

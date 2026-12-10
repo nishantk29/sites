@@ -25,7 +25,7 @@ Only the player in control plays it, alone. They see the category, then **wager 
 
 ## Between rounds
 
-When every tile is played, round 2 starts with the **lowest score in control**. After round 2 the final begins.
+When every tile is played, round 2 starts with the **lowest score in control**. If two or more players (or teams) tie for the lowest score, the one seated earliest gets control (the order they joined, or the order on the one-phone setup). After round 2 the final begins.
 
 ## The final clue
 
@@ -33,7 +33,9 @@ When every tile is played, round 2 starts with the **lowest score in control**. 
 - Each player makes a **secret wager from 0 up to their whole score**. A wager is locked once made, and nobody (not even the Host's screen, and not the TV) sees it until it is judged. If a player is slow, the Host can start without them: that wager is 0.
 - The Host reads the category, then the clue. Players write their answer on paper.
 - The Host judges players from the **lowest score up**. As each is judged their wager is revealed and added (right) or taken away (wrong).
+- The Host can **set or change a player's wager** before judging starts (someone can't reach their phone, or typed the wrong amount). It must still be from $0 to that player's score. This is never secret: every phone and the TV show "The Host set Ana's wager to $500." until the end of the game. On one phone, where each player types their own wager on the Host's phone, wagers stay secret and can't be changed once locked. (Approved 2026-12-10.)
 - The highest score wins. A tie is a shared win.
+- If nobody ends above $0 (everyone sat out the final, or everyone lost it all), **nobody wins** (approved 2026-12-10).
 
 ## The Host
 
@@ -53,6 +55,7 @@ The Host runs the game and does not play. The Host can **undo** the last move, *
 - The **Host's console** sees the answer to the clue on screen only, and only after tapping **Peek at answer** (hidden by default so a TV never shows it by accident).
 - **Player phones** and the optional **TV screen** never receive an answer until it is revealed. They never receive the question of a wager clue before the wager, or another player's final wager before it is judged.
 - The starter clue file is public (only a Host's device fetches it). The server keeps the whole board of a running room. Its payloads are tested for leaks.
+- `GET /api/fresh` is public too, and it returns the fresh categories **with their answers**, so anyone who opens that address can read them. This is accepted (approved 2026-12-10): fresh clues come from a public trivia site anyway, the Host's device has to download them before a game, and a player who looks them up is only cheating at a party game. Room payloads still never carry an unrevealed answer.
 
 ## Fresh questions
 

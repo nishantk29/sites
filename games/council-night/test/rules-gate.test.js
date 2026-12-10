@@ -18,7 +18,8 @@ describe('house rule: team sizes 5 to 10, Syndicate a minority with the Boss', (
   cites('audit-v2.test.js', 'audit: team sizes, deck and knowledge match the classic rules');
   cites('roles-sheet.test.js', 'counts sum to the seat count and match the deal');
 });
-describe('house rule: the Boss sees the Syndicate only at 5-6, and lists come in random order', () => {
+describe('house rule: the Boss sees the Syndicate only at 5-6, and lists follow the seat order', () => {
+  cites('oss-scenarios.test.js', 'RULES.md R2: a knowledge list follows the seat order');
   cites('rules.test.js', 'who knows whom: Syndicate see each other and the Boss; the Boss sees the Syndicate only at 5-6');
   cites('audit-v2.test.js', 'audit: team sizes, deck and knowledge match the classic rules', 'audit: nothing in the table order gives a role away');
   cites('roles-sheet.test.js', 'what each side knows: the Syndicate know each other and the Boss; the Boss knows them only at 5-6');

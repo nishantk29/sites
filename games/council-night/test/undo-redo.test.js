@@ -173,15 +173,15 @@ test('a single vote is not a step: it goes back with its nomination, and comes b
   assert.equal(log.room.phase, 'vote'); assert.deepEqual(Object.keys(log.room.game.votes).sort(), [ids[1], ids[2]].sort());
 });
 
-test('the Speaker’s hand: the closing vote can be undone until the Speaker discards; after that Undo says why and Redo still works', () => {
+test('the Speaker’s hand: once a hand is dealt, Undo stops there (approved 2026-12-10) and says why; Redo and the game still work', () => {
   const G = table5(); const { log, act } = G; const g = () => log.room.game;
   const ch = nominee(log.room); act(g().speaker, { type: 'nominate', id: ch });
   for (const id of g().order) act(id, { type: 'vote', aye: true });
   assert.equal(log.room.phase, 'legislate');
-  assert.equal(log.undoStep(), 'The vote'); assert.equal(log.room.phase, 'vote');
-  const hand = () => json(log.room.game.hand);
-  log.redoStep(); const h0 = hand(); assert.equal(log.room.phase, 'legislate');
-  log.undoStep(); log.redoStep(); assert.equal(hand(), h0, 'the same three policies come back');
+  assert.equal(g().hand.length, 3);
+  assert.ok(log.events.at(-1).x, 'the vote that dealt the hand is marked as a secret look');
+  const h1 = log.history(); assert.equal(h1.canUndo, false); assert.match(h1.undoWhy, /secret policies/);
+  assert.equal(log.undoStep(), null); assert.equal(log.room.phase, 'legislate');
   act(g().speaker, { type: 'discard', i: 0 });
   assert.ok(log.events.at(-1).x, 'the discard is marked as a secret look');
   const h = log.history(); assert.equal(h.canUndo, false); assert.match(h.undoWhy, /secret policies/);

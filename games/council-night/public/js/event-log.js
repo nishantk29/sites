@@ -40,9 +40,15 @@ export function commit(room, actor, msg, now = Date.now(), seed = newSeed()) {
   if (changed) room.updated = ev.t;
   if (STEP_TYPES.has(msg.type) || room.phase !== phase) ev.s = 1;
   if (msg.type === 'skip') ev.p = phase; // a skip means something else in each phase (its label)
-  if (secret) ev.x = 1;
+  // A step that deals the Speaker a hand of policies on their phone is a secret look too (approved 2026-12-10):
+  // once the Speaker has seen three policies, taking back the vote would let the table redo it knowing what was dealt.
+  if (secret || dealtHand(phase, room)) ev.x = 1;
   return { res, ev, changed };
 }
+
+// Did this step just put a hand of policies on the Speaker's phone? Physical policies are drawn at the table, not
+// dealt by the app, so they stay public host entries.
+const dealtHand = (phaseBefore, room) => phaseBefore !== 'legislate' && room.phase === 'legislate' && !!room.game?.cardsApp;
 
 // Replays events [from, to) on a copy of `start`.
 export function replay(start, events, from = 0, to = events.length) {

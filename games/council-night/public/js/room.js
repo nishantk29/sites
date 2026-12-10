@@ -338,6 +338,8 @@ function nextSpeakerFirst(room) { // the first Speaker is the one chosen at the 
 
 // A step that shows someone a secret (a hand, the docket, an Inquiry). With UNDO_PAST_SECRET off (the default),
 // Undo stops at the last one (event-log.js), so a secret look is never taken back behind the table's back.
+// The step that deals the Speaker's hand (the vote or tally that elects a government) is caught in event-log.js,
+// because only the result shows whether a hand was dealt.
 const SECRET_STEPS = new Set(['discard', 'enact', 'peekDone']);
 export function secretStep(room, msg) {
   const g = room.game; if (!g) return false;
