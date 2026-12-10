@@ -29,7 +29,7 @@ A family of hand-made sites by one person, sharing one design language across ga
 
 - Vanilla HTML, CSS and JS; no framework and mostly no build step. Installable and offline where it makes sense.
 - Games share `packages/game-kit`; sites share `packages/nk-design-system`. Rules in `AGENTS.md` and `docs/design-standard.md`; wording in `docs/voice.md`.
-- Every app has a shared header with a link to the family (games: "All games"; sites: "All sites"; the sites hub: "Game Night") and a shared footer with credits.
+- Every app has a shared header with a link to the family (games: the Game Night icon and a help icon; sites: "All sites"; the sites hub: "Game Night") and a shared footer with credits ("Made by hatethespurs" on the games).
 - Policy Receipts shows one status per promise and no numeric score. A politician whose term has ended never shows a promise as still in progress.
 
 ## Brand Commitments

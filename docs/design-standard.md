@@ -17,19 +17,54 @@ One design for every Game Night game and every site. The source of truth is this
 
 ## Page shell
 
-Every page has `<body class="f-std">`, a skip link, then:
+Every page has `<body class="f-std">`, a skip link, then the kit's top bar, the page and the kit's footer. Games that use the template (listed in `scripts/games-template.json`) never write the top bar or footer by hand: each static page holds a marker block that `npm run sync-kit` fills from `packages/game-kit/chrome.mjs`, and `npm run check-kit` fails when a block drifts.
 
 ```html
-<header class="f-header f-header--std">
-  <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
-  <span class="f-header-title">Title</span>
-  <a class="f-header-help" href="/help">Help</a>
-</header>
+<a class="f-skip" href="#main">Skip to content</a>
+<!-- gk-header {"name":"Bluff Dice"} --><!-- /gk-header -->
 <main id="main">…</main>
-<footer class="f-footer"><div class="f-footer__in">…</div></footer>
+<!-- gk-footer {} --><!-- /gk-footer -->
 ```
 
-The top bar is 56px with the 3px rule underneath. Its "All games" and "Help" links are the standard ones; nothing else goes in it except `.f-header-actions` on a play screen. Pages use `.f-wrap` (or `.f-page` / `.f-page--narrow`), and play screens `.f-wrap--play` with `.f-pane--lead` and `.f-pane--side`.
+- **Top bar** (56px, 3px ink rule): the game's logo (`/icons/favicon.svg`) and name on the left, linking to the game's home (`/`). On the right, the Game Night icon (to https://gamenight.hatethespurs.com/, accessible name "Game Night") and the help icon (to `/help`, accessible name "How to play and FAQ"). Both icons are 44px targets. A game may open How to play in place by handling the help icon's click, so a game in progress isn't lost. There is no "All games" link, button or menu anywhere.
+- **Footer**: "Credits" on the left (the game's own `/credits` page, which `sync-kit` writes from `docs/credits.json`), "Made by hatethespurs" on the right (to https://sites.hatethespurs.com/) in Instrument Serif 400, the one place a second face appears. It sits at the bottom of a short page.
+- The same pattern as the sites' chrome (`packages/nk-design-system/chrome/chrome.mjs`): brand left, family link right, credits and the maker in the footer.
+
+Other screens use `.f-wrap` (or `.f-page` / `.f-page--narrow`), and play screens `.f-wrap--play` with `.f-pane--lead` and `.f-pane--side`.
+
+## Page grid (shared with the sites)
+
+The games use the sites' spacing contract (`packages/nk-design-system/css/tokens.css`), name for name with the kit's `f-` prefix and value for value, so a game and a site line up. `scripts/kit.test.mjs` fails if the two drift.
+
+| Kit token | Site token | Value |
+|---|---|---|
+| `--f-frame` | `--frame` | 76rem |
+| `--f-maxw` | `--maxw` | the frame less 32px: the container's widest |
+| `--f-margin` | `--margin` | 16px from each edge on phones, 32px from 740px |
+| `--f-page-top` | `--page-top` | 24px under the top bar |
+| `--f-page-bottom` | `--page-bottom` | 48px above the footer |
+| `--f-section-gap` | `--section-gap` | 48px: between sections, and between the home screen's two columns |
+| `--f-card-gap` | `--card-gap` | 16px: between cards and groups in a column |
+| `--f-card-pad` | `--card-pad` | 16px inside a card or the hero, 24px from 740px |
+| `--f-tap` | `--tap` | 44px |
+| `--f-bar-h` | `--bar-h` | 59px: the 56px top bar and its 3px rule |
+
+The 4px scale `--f-s1` to `--f-s7` matches `--s1` to `--s7`. Spacing is always one of these tokens. In a template game, a raw `margin`, `padding` or `gap` length fails the checker (`raw-spacing`).
+
+## Home screen
+
+One template for every game, built by `homeHtml()` from `packages/game-kit/home.js` (synced to each game's `public/js/home.js`):
+
+```js
+homeHtml({ title, tagline, players, mascot, setup, primary, secondary: [] })
+```
+
+- **Hero** (the page's one accent surface): mascot (or the game's icon), title, a one-line tagline, the player count, always in that order and place, and as tall as its content (never stretched, title never pinned to the bottom).
+- **Action panel**: an optional short setup form (only when setup is a few fields, as on Last Letter), then the primary action, then the other ways to play. Each action may have a one-line note under it.
+- **No How to play, rules or FAQ** on the home screen: they live on `/help`, behind the top bar's help icon. A long setup form goes on the next screen, after the primary action.
+- **Layout**: one column on phones (hero, then panel, 16px apart). From 60rem, and on a phone held sideways, two equal columns that start on the same top line under the header. Inputs and buttons share one height (52px).
+- **Mascot**: a small character per game, in the spirit of Odd Card's Odd: an SVG with `.f-mascot__body` and `.f-mascot__eye`. The kit blinks it every few seconds and wiggles it when tapped. Both are one-shot classes (never loops), transform only, and off under reduced motion and `data-fx="off"`. A game with no character shows its icon.
+- Placement can't drift: `family.css` fixes it, `scripts/kit.test.mjs` checks the values, and the checker fails a template game whose own CSS names `.f-home`, `.f-header`, `.f-footer` or `.f-mascot` (`template-restyle`).
 
 ## Sites: the shared top bar and footer
 
@@ -52,7 +87,8 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 - **Lists and tables.** `f-list`, `f-table-wrap` with `f-table`, `f-empty` for an empty state.
 - **404 and error.** Copy `packages/game-kit/template/public/404.html`: `f-error-page` with an `f-box f-card` inside the shell.
 - **Rules and FAQ.** `f-rules` (one short rule per line) and `f-faq` (one `<details>` per question).
-- **Help page.** The template's `help.html` uses the same shell and the FAQ template.
+- **Help page.** The template's `help.html` uses the same shell and the FAQ template. How to play, the rules and the FAQ go here, never on the home screen.
+- **Credits page.** Written by `sync-kit` for each template game from `docs/credits.json` (the lists only, not the maintainer's note).
 
 ## Accessibility floor
 
@@ -70,11 +106,16 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 
 `scripts/design-standard-exceptions.json` lists an app and a rule that the app keeps on purpose, with a reason. It is empty: the user chose full adoption for Mafia Night, Quest Night and The Gilded Chamber. Adding an exception needs the user's approval.
 
+## Template rules
+
+`scripts/design-standard-check.mjs` has five more rules for the games listed in `scripts/games-template.json`: `template-shell` (each page has the kit top bar and footer blocks), `all-games-link` (no "All games" anywhere), `home-template` (home is built with `homeHtml()`), `template-restyle` and `raw-spacing`. A game joins the list when it adopts the template, with zero findings; the list only grows.
+
 ## Adopting the standard in an app
 
 1. Run `node scripts/design-standard-check.mjs games/<app>` (or without arguments for the whole list) and fix the violations for that app.
 2. Remove the app's entries from `scripts/design-standard-known.json`, then run `npm test`.
 3. If the app has zero Impeccable findings, add it to `scripts/ci-strict.json`.
-4. Run `npm run sync-kit` if the kit changed, restamp the app's service worker, and commit.
+4. Adopt the template: put the marker blocks on `index.html`, `help.html` and `404.html`, build home with `homeHtml()`, move How to play and the FAQ to `/help`, remove every "All games" link, add the game to `scripts/games-template.json`, and add `/credits`, `/js/home.js` and the serif font to the service worker's list.
+5. Run `npm run sync-kit` if the kit changed, restamp the app's service worker, and commit.
 
 Do not add new entries to the known list; `node scripts/design-standard-check.mjs --write-known` exists for a deliberate change only.

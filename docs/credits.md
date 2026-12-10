@@ -26,6 +26,7 @@ Inspired by:
 Reused code, fonts and data:
 
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 Game rules and the table are original code. The bidding and calling-liar rules follow the traditional game.
 
@@ -54,6 +55,7 @@ Inspired by:
 Reused code, fonts and data:
 
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 A trivia board in the style of a TV quiz board. The repo does not name a source format, so no inspiration is recorded until the author confirms one.
 
@@ -263,6 +265,7 @@ Inspired by:
 Reused code, fonts and data:
 
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 The storyteller's three statements, one lie, and the guessing round follow the party game.
 

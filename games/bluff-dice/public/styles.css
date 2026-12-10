@@ -55,7 +55,7 @@ button,input,select,textarea,summary{font-family:inherit}
 .lede,.note,.bid-now,.why{font-size:var(--f-fs-md);line-height:1.4;margin:0}
 .note,.bid-now{color:var(--muted)}
 .say{font-size:var(--f-fs-xl)}
-.rules,.review{margin:0;padding-left:1.2rem;display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.4;max-width:65ch}
+.rules,.review{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.4;max-width:65ch}
 .progress{margin:0;color:var(--muted);font-weight:600}
 .why{min-height:1.4em;font-weight:600}
 .why:empty{min-height:0}
@@ -94,16 +94,16 @@ button,input,select,textarea,summary{font-family:inherit}
 /* dice keep a paper face and ink pips in both schemes; the pips are true dots */
 .dice{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
 .die{width:52px;height:52px;border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);display:inline-grid;flex:0 0 auto;border:3px solid var(--f-ink);box-shadow:3px 3px 0 var(--f-ink)}
-.pips{display:grid;grid-template-columns:repeat(3,1fr);padding:5px;height:100%}
+.pips{display:grid;grid-template-columns:repeat(3,1fr);padding:var(--f-s1);height:100%}
 .pips i{width:7px;height:7px;border-radius:var(--f-r-round);background:transparent;justify-self:center;align-self:center}
 .pips i.on{background:var(--f-ink)}
 /* the small die beside a face word on the bid buttons */
 .die.small{width:22px;height:22px;border-width:2px;box-shadow:2px 2px 0 var(--f-ink)}
-.die.small .pips{padding:2px}
+.die.small .pips{padding:0}
 .die.small .pips i{width:4px;height:4px}
 /* a player's own phone shows their cup larger */
 .cup-page .die{width:72px;height:72px}
-.cup-page .pips{padding:8px}
+.cup-page .pips{padding:var(--f-s2)}
 .cup-page .pips i{width:10px;height:10px}
 .cups li{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0;border-bottom:2px solid var(--f-ink);font-weight:700}
 .out{color:var(--muted);font-weight:600}
@@ -146,3 +146,8 @@ button,input,select,textarea,summary{font-family:inherit}
 }
 /* Rooms (online.js): the make-or-join forms stack inside the side pane, which is already the narrow column. */
 .f-pane .rm-entry{grid-template-columns:1fr}
+
+/* Pip, the home-screen mascot (js/mascot.js). It stands on the gold hero in both schemes, so its colours are fixed:
+   a paper die, ink outline and pips. */
+.bd-face{fill:#F4EFE6;stroke:#1B1A17;stroke-width:4}
+.bd-pip,.bd-leg{fill:#1B1A17}

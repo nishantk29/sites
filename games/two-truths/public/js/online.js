@@ -7,7 +7,6 @@ import { againRow, h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, s
 import * as device from '../rooms/device.js';
 import { SECONDS_OPTIONS, formatClock } from './engine.js';
 import { STATEMENT_MAX } from './room.js';
-import { topBar } from './header.js';
 
 const SETTINGS = ['fx', 'buzz', 'sound', 'awake'];
 
@@ -49,7 +48,6 @@ function frame(lead, side, { play = false, top = null } = {}) {
     h('div', { class: `f-pane f-pane--side${rm}` }, side));
 }
 
-const header = () => topBar(() => hooks.how());
 const bottom = (...kids) => h('div', { class: 'bottom' }, kids);
 
 function close() {
@@ -266,7 +264,7 @@ function play(v) {
   else if (g.phase === 'reveal') step = revealStep(v, g);
   else step = doneStep(v, g);
   const [lead, side] = step;
-  return [header(), frame(lead, [roomBar(client), ...side], { play: true, top: playBar(g) })];
+  return [frame(lead, [roomBar(client), ...side], { play: true, top: playBar(g) })];
 }
 
 function stopClock() {
@@ -320,8 +318,8 @@ function draw(root, { fresh = false } = {}) {
   if (g?.phase === 'write' && g.teller === v.me?.id && wasTeller !== g.round) { wasTeller = g.round; device.buzz([60, 40, 60]); }
   if (g?.phase === 'ask' && !g.voting && left(v) <= 0 && rang !== g.round) { rang = g.round; device.buzz(200); device.beep(); }
   let page;
-  if (!v) page = [header(), entry()];
-  else if (v.phase === 'lobby' || !g) { menu = false; page = [header(), lobby(v)]; }
+  if (!v) page = [entry()];
+  else if (v.phase === 'lobby' || !g) { menu = false; page = [lobby(v)]; }
   else page = play(v);
   root.replaceChildren(...page);
   device.awake(!!v && device.get('awake'));

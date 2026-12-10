@@ -1,8 +1,8 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'two-truths-v9';
-const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/prompts.js', '/js/online.js', '/js/room.js', '/js/header.js', '/help.html',
+const VERSION = 'two-truths-v11';
+const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/prompts.js', '/js/online.js', '/js/room.js', '/js/home.js', '/js/mascot.js', '/help.html', '/credits.html', '/signature.css',
   '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css',
-  '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
+  '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

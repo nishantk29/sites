@@ -2,8 +2,9 @@
 //   room    the Host's device runs a room; players join on their own phones with a 6-letter code
 //   tv      a read-only screen for a laptop on the TV (shows the board, never an answer)
 //   local   one device, no network: the Host judges and taps who buzzed (works offline)
-import { h, mark, keepFocus, field, drafts, screen } from './dom.js';
-import { topBar } from './header.js';
+import { h, keepFocus, field, drafts, screen } from './dom.js';
+import { homeHtml, startMascot } from './home.js';
+import { MASCOT } from './mascot.js';
 import { newRoom, reduce, viewFor, MAX_PLAYERS, MAX_TEAMS, unitFor } from './room.js';
 import { connect } from './net.js';
 import { session, local as localStore } from './store.js';
@@ -125,17 +126,31 @@ function leave() {
 // ---- screens ----
 function home() {
   const saved = localStore.load();
-  return screen(
-    h('section', { class: 'f-hero hero', 'aria-label': 'Clue Board' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, 'Clue Board'),
-      h('p', { class: 'lede' }, 'A trivia game for a group. One person hosts and reads the clues. Everyone else buzzes in from their own phone.')),
-    [S.error ? h('p', { class: 'error', role: 'alert' }, S.error) : null,
-    h('div', { class: 'stack' },
-      btn('Host a game', createRoom, 'primary'),
-      btn('Join a game', () => { S.screen = 'join'; render(); }),
-      btn('Play on one phone', async () => { await needStarter(); newLocal(); render(); }),
-      saved?.game && saved.phase !== 'lobby' ? btn('Resume one-phone game', async () => { await needStarter(); resumeLocal(); render(); }) : null,
-      btn('Edit clues', async () => { await needStarter(); S.screen = 'editor'; render(); }),
-      btn('How to play', openHelp))], { h1: false });
+  const resume = saved?.game && saved.phase !== 'lobby';
+  // Parsed from the kit's template with fixed text only (no player text), so the page never builds HTML from what someone typed.
+  const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
+    title: 'Clue Board',
+    tagline: 'A trivia game for a group. One person hosts and reads the clues. Everyone else buzzes in from their own phone.',
+    players: `For up to ${MAX_PLAYERS} players, plus a Host`,
+    mascot: MASCOT,
+    primary: { label: 'Host a game', act: 'host', note: 'Run the game on this phone or a laptop. Everyone joins on their own phone.' },
+    secondary: [
+      { label: 'Join a game', act: 'join', note: 'Type the room code from the Host’s screen.' },
+      { label: 'Play on one phone', act: 'local', note: 'No network needed. The Host taps who called out first.' },
+      resume ? { label: 'Resume one-phone game', act: 'resume' } : null,
+      { label: 'Edit clues', act: 'editor', note: 'Write your own board, or change the starter clues.' },
+    ].filter(Boolean),
+  }), 'text/html').body.firstElementChild);
+  const acts = {
+    host: createRoom,
+    join: () => { S.screen = 'join'; render(); },
+    local: async () => { await needStarter(); newLocal(); render(); },
+    resume: async () => { await needStarter(); resumeLocal(); render(); },
+    editor: async () => { await needStarter(); S.screen = 'editor'; render(); },
+  };
+  for (const b of main.querySelectorAll('[data-act]')) b.addEventListener('click', acts[b.dataset.act]);
+  if (S.error) main.querySelector('.f-home__panel').prepend(h('p', { class: 'error', role: 'alert' }, S.error));
+  return main;
 }
 // Help in the top bar and How to play open the rules in place, and Back returns to the screen you were on.
 function openHelp() {
@@ -265,7 +280,7 @@ function build() {
   return home();
 }
 function render() {
-  keepFocus(() => app.replaceChildren(topBar(openHelp), build()));
+  keepFocus(() => app.replaceChildren(build()));
   document.documentElement.dataset.pwaQuiet = S.screen === 'play' ? '1' : '';
   device.awake(S.screen === 'play' && S.kind !== null);
 }
@@ -283,6 +298,9 @@ function route() {
   if (saved?.playerId && navigator.onLine) { if (saved.host) needStarter(); return join({ code: saved.code, host: saved.host }); }
   render();
 }
+// The top bar is static (index.html, from the kit). Help opens How to play in place, so a game in progress isn't lost.
+document.querySelector('.f-header-help')?.addEventListener('click', (e) => { e.preventDefault(); openHelp(); });
+startMascot();
 device.apply();
 render();
 route();

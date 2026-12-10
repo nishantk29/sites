@@ -34,3 +34,13 @@ test('deploy is blocked until the tests pass', () => {
   assert.ok(src.indexOf('--test') < src.indexOf('CLOUDFLARE_API_TOKEN'));
   assert.match(src, /Deploy blocked: tests failed/);
 });
+
+test('wears the kit top bar and footer, and builds home from the kit template', () => {
+  for (const page of ['public/index.html', 'public/help.html', 'public/404.html']) {
+    const html = read(page);
+    assert.match(html, /<!-- gk-header \{"name":"[^"]+"\} -->/, page);
+    assert.match(html, /<!-- gk-footer \{\} -->/, page);
+    assert.doesNotMatch(html, /All games/, page);
+  }
+  assert.match(read('public/js/app.js'), /homeHtml\(\{/);
+});

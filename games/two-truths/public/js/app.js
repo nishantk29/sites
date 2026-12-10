@@ -6,7 +6,8 @@ import {
   winnerLine, checkCount, timeLeft, formatClock,
 } from './engine.js';
 import { online } from './online.js';
-import { topBar } from './header.js';
+import { homeHtml, startMascot } from './home.js';
+import { MASCOT } from './mascot.js';
 
 const app = document.getElementById('app');
 
@@ -54,22 +55,6 @@ const secondary = (label, onclick) => h('button', { type: 'button', class: 'f-bt
 const danger = (label, onclick, extra = {}) => h('button', { type: 'button', class: 'f-btn f-btn--danger', onclick, ...extra }, label);
 const title = (text) => h('h2', { class: 'screen-title', tabindex: '-1', 'data-title': '' }, text);
 
-// Flat mark: two solid bars (truths) and one outlined bar (the lie). Inline SVG, no emoji.
-function mark() {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 48 48');
-  svg.setAttribute('class', 'mark-art');
-  svg.setAttribute('aria-hidden', 'true');
-  [[6, true], [20, true], [34, false]].forEach(([y, solid]) => {
-    const r = document.createElementNS(ns, 'rect');
-    for (const [k, v] of Object.entries({ x: solid ? 3 : 4.5, y: solid ? y : y + 1.5, width: solid ? 42 : 39, height: solid ? 8 : 5, rx: 2 })) r.setAttribute(k, v);
-    if (!solid) { r.setAttribute('fill', 'none'); r.setAttribute('stroke', 'currentColor'); r.setAttribute('stroke-width', '3'); }
-    svg.append(r);
-  });
-  return svg;
-}
-
 function stopClock() {
   if (clock) clearInterval(clock);
   clock = null;
@@ -103,7 +88,7 @@ function render({ focus = '[data-title]' } = {}) {
     return;
   }
   const inPlay = state.view === 'play';
-  app.replaceChildren(topBar(openHelp), inPlay ? playView() : views[state.view]());
+  app.replaceChildren(inPlay ? playView() : views[state.view]());
   if (inPlay && state.step === 'discuss') startClock();
   const target = focus && app.querySelector(focus);
   if (target) target.focus({ preventScroll: true });
@@ -131,22 +116,20 @@ function setStep(step, opts) {
 // ---- screens outside a game ----
 
 const views = {
-  home: () => screen(
-    h('section', { class: 'f-hero hero' },
-      mark(),
-      h('h1', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, 'Two Truths'),
-      h('p', { class: 'lede' }, 'Tell two truths and a lie about yourself, and try to spot everyone else\'s lie. For 3 to 10 people on one phone.'),
-    ),
-    [
-      h('div', { class: 'spacer' }),
-      bottom(
-        primary('New game', () => show('setup')),
-        secondary('Play on everyone’s phones', () => online.open()),
-        secondary('How to play', openHelp),
-      ),
-    ],
-    { h1: false },
-  ),
+  home: () => {
+    // Parsed from the kit's template with fixed text only, never something a player typed.
+    const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
+      title: 'Two Truths',
+      tagline: 'Tell two truths and a lie about yourself, and try to spot everyone else’s lie.',
+      players: `For ${MIN_PLAYERS} to ${MAX_PLAYERS} players`,
+      mascot: MASCOT,
+      primary: { label: 'New game', act: 'new', note: 'Pass one phone around the table. It deals prompts, runs the timer and keeps score.' },
+      secondary: [{ label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and votes on their own phone.' }],
+    }), 'text/html').body.firstElementChild);
+    main.querySelector('[data-act="new"]').addEventListener('click', () => show('setup'));
+    main.querySelector('[data-act="online"]').addEventListener('click', () => online.open());
+    return main;
+  },
 
   how: () => screen([
     title('How to play'),
@@ -465,6 +448,9 @@ if (app) {
     how: () => { state.back = 'online'; show('how'); },
   });
   state.view = online.showing ? 'online' : 'home';
+  // The top bar is static (index.html, from the kit). Help opens How to play in place, so a game in progress isn't lost.
+  document.querySelector('.f-header-help')?.addEventListener('click', (e) => { e.preventDefault(); openHelp(); });
+  startMascot();
   render({ focus: null });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 }

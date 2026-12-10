@@ -20,7 +20,8 @@
         { "name": "Liar's dice", "by": "Traditional", "url": "https://en.wikipedia.org/wiki/Liar%27s_dice", "kind": "game" }
       ],
       "reusedCode": [
-        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] }
+        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] },
+        { "name": "Instrument Serif (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/fonts/instrument-serif-400.woff2", "public/fonts/LICENSE-instrument-serif.txt"] }
       ],
       "note": "Game rules and the table are original code. The bidding and calling-liar rules follow the traditional game."
     },
@@ -40,7 +41,8 @@
       "title": "Clue Board",
       "inspiredBy": [],
       "reusedCode": [
-        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] }
+        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] },
+        { "name": "Instrument Serif (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/fonts/instrument-serif-400.woff2", "public/fonts/LICENSE-instrument-serif.txt"] }
       ],
       "note": "A trivia board in the style of a TV quiz board. The repo does not name a source format, so no inspiration is recorded until the author confirms one."
     },
@@ -183,7 +185,8 @@
         { "name": "Two truths and a lie", "by": "Traditional", "url": "https://en.wikipedia.org/wiki/Two_truths_and_a_lie", "kind": "game" }
       ],
       "reusedCode": [
-        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] }
+        { "name": "Geist (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/fonts/geist-var.woff2", "public/fonts/LICENSE-geist.txt"] },
+        { "name": "Instrument Serif (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/fonts/instrument-serif-400.woff2", "public/fonts/LICENSE-instrument-serif.txt"] }
       ],
       "note": "The storyteller's three statements, one lie, and the guessing round follow the party game."
     },

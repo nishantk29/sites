@@ -28,11 +28,8 @@
   } else if (theme === 'dark') document.documentElement.classList.add('dark');
 </script>
 <template id="spec">
-<header class="f-header f-header--std">
-  <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
-  <span class="f-header-title">Game title</span>
-  <a class="f-header-help" href="/help">Help</a>
-</header>
+<!-- gk-header {"name":"Game title","logo":"template/public/icons/favicon.svg"} --><header class="f-header f-header--game"><div class="f-header__in"><a class="f-header-home" href="/"><img class="f-header-logo" src="template/public/icons/favicon.svg" alt="" width="32" height="32"><span class="f-header-title">Game title</span></a><a class="f-header-gn" href="https://gamenight.hatethespurs.com/" aria-label="Game Night" title="Game Night"><svg class="f-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15.6 8.4A5 5 0 1 0 17 12h-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></a><a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ"><svg class="f-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1.1-1.5 2.1v.6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.5" fill="currentColor"/></svg></a></div></header><!-- /gk-header -->
+<div id="home-spec"></div>
 <main id="main" class="f-page">
   <section class="spec"><h1 class="f-h1">Display heading</h1><p class="f-lede">Lede paragraph: one or two plain sentences.</p><h2 class="f-h2">Section heading</h2><h3 class="f-h3">Small heading</h3><p class="f-text">Body text at the standard size.</p><p class="f-muted">Muted text for secondary lines.</p></section>
   <section class="spec"><h2 class="f-h2">Buttons</h2>
@@ -69,10 +66,22 @@
   <section class="spec"><h2 class="f-h2">404 and error template</h2>
     <div class="f-box f-card"><h3 class="f-card__title">This page is not here</h3><p class="f-text">Head back to the games.</p><div class="f-btn-row"><a class="f-btn f-btn--primary" href="#">Go to Game Night home</a><a class="f-btn f-btn--secondary" href="#">Back</a></div></div></section>
 </main>
-<footer class="f-footer"><div class="f-footer__in"><p class="f-muted">A Game Night game by Hate the Spurs.</p></div></footer>
+<!-- gk-footer {} --><footer class="f-footer f-footer--game"><link rel="stylesheet" href="/signature.css"><div class="f-footer__in"><a class="f-footer-credits" href="/credits">Credits</a><a class="f-footer-made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><!-- /gk-footer -->
 </template>
-<script>
-  if (theme) document.body.append(document.getElementById('spec').content.cloneNode(true));
+<script type="module">
+  // The home template, from the kit's own home.js, with a short setup form (as on Last Letter) and two other ways to play.
+  import { homeHtml, startMascot } from './home.js';
+  if (theme) {
+    document.body.append(document.getElementById('spec').content.cloneNode(true));
+    document.getElementById('home-spec').outerHTML = homeHtml({
+      title: 'Game title', tagline: 'One line that says what the game is.', players: 'For 2 to 8 players',
+      mascot: '<img class="f-mascot__icon" src="template/public/icons/favicon.svg" alt="" width="96" height="96">',
+      setup: '<div class="f-field"><label class="f-label" for="g-name">Your name</label><input class="f-input" id="g-name" placeholder="Name"></div>',
+      primary: { label: 'Start game', note: 'Pass one phone around.' },
+      secondary: [{ label: 'Play on everyone’s phones', note: 'Everyone joins with a room code.' }, { label: 'Join a game' }],
+    });
+    startMascot();
+  }
 </script>
 </body>
 </html>

@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
+import { fill, headerArgs, creditsPage } from '../packages/game-kit/chrome.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const kit = join(root, 'packages/game-kit');
@@ -38,6 +39,39 @@ export function plan(pub) {
   const out = files.map(([from, to]) => [join(kit, from), join(pub, to)]);
   const game = dirname(pub);
   if (existsSync(join(pub, 'rooms'))) for (const f of ROOM_FILES) out.push([join(rooms, f), join(game, f)]);
+  if (usesTemplate(pub)) {
+    for (const [from, to] of TEMPLATE_FILES) out.push([join(kit, from), join(pub, to)]);
+  }
+  return out;
+}
+
+// A game uses the template (packages/game-kit/chrome.mjs and home.js) once its index.html holds the top-bar marker.
+// Those games also get the home-screen module and the footer's serif, and their marker blocks and /credits page are
+// written from the kit.
+export const TEMPLATE_FILES = [
+  ['home.js', 'js/home.js'],
+  ['signature.css', 'signature.css'],
+  ['fonts/instrument-serif-400.woff2', 'fonts/instrument-serif-400.woff2'],
+  ['fonts/LICENSE-instrument-serif.txt', 'fonts/LICENSE-instrument-serif.txt'],
+];
+export function usesTemplate(pub) {
+  const index = join(pub, 'index.html');
+  return existsSync(index) && headerArgs(readFileSync(index, 'utf8')) !== null;
+}
+
+// Generated files: [contents, destination]. The marker blocks of every top-level page, and credits.html.
+export function generated(pub) {
+  if (!usesTemplate(pub)) return [];
+  const out = [];
+  for (const name of readdirSync(pub).filter((n) => n.endsWith('.html') && n !== 'credits.html')) {
+    const html = readFileSync(join(pub, name), 'utf8');
+    if (html.includes('<!-- gk-')) out.push([fill(html), join(pub, name)]);
+  }
+  const args = headerArgs(readFileSync(join(pub, 'index.html'), 'utf8'));
+  const folder = `games/${dirname(pub).split('/').at(-1)}`;
+  const credits = JSON.parse(readFileSync(join(root, 'docs/credits.json'), 'utf8'));
+  const entry = credits.apps.find((a) => a.app === folder);
+  out.push([creditsPage({ name: args.name, logo: args.logo, entry }), join(pub, 'credits.html')]);
   return out;
 }
 
@@ -107,8 +141,17 @@ export async function run({ write }) {
         writeFileSync(to, readFileSync(from));
       }
     }
+    for (const [text, to] of generated(pub)) {
+      if (existsSync(to) && readFileSync(to, 'utf8') === text) continue;
+      drift.push(to.replace(root + '/', ''));
+      if (write) writeFileSync(to, text);
+    }
     if (write && drift.length > before) await restamp(pub, fresh);
   }
+  // the gallery (packages/game-kit/standard-gallery.html) shows the same top bar and footer
+  const gallery = join(kit, 'standard-gallery.html');
+  const g = readFileSync(gallery, 'utf8'), filled = fill(g);
+  if (filled !== g) { drift.push('packages/game-kit/standard-gallery.html'); if (write) writeFileSync(gallery, filled); }
   return drift;
 }
 
