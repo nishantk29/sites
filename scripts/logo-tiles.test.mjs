@@ -34,6 +34,21 @@ test('every favicon.svg has its favicon-dark.svg beside it, current (npm run syn
   assert.deepEqual(plan().map((p) => path.relative(ROOT, p.file)), []);
 });
 
+test('every page that links the favicon also links its dark one', () => {
+  const missing = [];
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.name === 'node_modules' || e.name === 'dist' ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  for (const kind of ['sites']) for (const app of fs.readdirSync(path.join(ROOT, kind))) {
+    if (known.includes(`${kind}/${app}`)) continue;
+    for (const f of walk(path.join(ROOT, kind, app)).filter((f) => /\.(html|js|mjs|ts)$/.test(f) && !/[\\/]test[\\/]/.test(f))) {
+      const text = fs.readFileSync(f, 'utf8');
+      const links = (text.match(/<link rel="icon" href="\/favicon\.svg"/g) || []).length;
+      const dark = (text.match(/<link rel="icon" href="\/favicon-dark\.svg"[^>]*prefers-color-scheme: dark/g) || []).length;
+      if (links && links !== dark) missing.push(path.relative(ROOT, f));
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
 test('the shared kits draw the one logo tile: 7px corners and a 2px ring in the page ink', () => {
   const nk = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/css/chrome.css'), 'utf8');
   assert.match(nk, /--nk-logo-r: 7px/);
