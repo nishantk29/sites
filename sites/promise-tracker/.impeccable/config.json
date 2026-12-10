@@ -17,6 +17,11 @@
         ],
         "createdAt": "2026-12-09T16:21:30.932Z",
         "reason": "Part of the nk design system look (warm paper, Geist, ink outlines with hard shadows); the owner chose to keep the look (2026-12-09)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "reason": "Footer sign-off face (\"Made by hatethespurs\") on every site, chosen by Nishant on 2026-12-10; used for that one line only"
       }
     ]
   }

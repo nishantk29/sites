@@ -143,8 +143,9 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 
 /* Help and FAQ page: one readable column on the shared container. */
 .help { display: grid; gap: var(--s3); align-content: start; }
-.help > * { max-width: 65ch; }
-.help__lede { font-size: var(--fs-lead, 1.125rem); color: var(--ink-2); margin-bottom: var(--s3); }
-.help h2 { font-size: var(--fs-title3); line-height: var(--lh-title3); margin-top: var(--s5); }
-.help p { line-height: var(--lh-body); }
+.help > * { max-width: var(--measure); }
+.help .title { font-size: var(--fs-title1); line-height: var(--lh-title1); letter-spacing: var(--tr-title1); }
+.help__lede { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--ink-2); margin: 0 0 var(--s3); }
+.help h2 { margin: var(--s5) 0 0; font-size: var(--fs-title3); line-height: var(--lh-title3); }
+.help p { margin: 0; line-height: var(--lh-body); text-wrap: pretty; }
 .help__back { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s4); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

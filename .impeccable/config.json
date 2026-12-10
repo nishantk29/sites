@@ -17,6 +17,11 @@
           "games/**"
         ],
         "reason": "Warm paper ground is the Game Night family look, kept by Nishant on 2026-12-09"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "reason": "Footer sign-off face (\"Made by hatethespurs\") on every site, chosen by Nishant on 2026-12-10; used for that one line only"
       }
     ]
   },
