@@ -120,21 +120,22 @@ kbd {
   margin-left: var(--s1);
 }
 
-/* ---------- buttons: nk-btn looks, two local sizes ---------- */
+/* ---------- buttons: the shared nk-btn (52px, no shadow); icon buttons are 44px squares ---------- */
 
 .nk-btn {
   font-family: inherit;
   text-decoration: none;
+  /* a long label ("See everything from United Kingdom") wraps instead of widening the page */
+  max-width: 100%;
+  height: auto;
+  padding-block: var(--s2);
+  line-height: 1.2;
+  white-space: normal;
+  text-align: center;
 }
 .nk-btn .icon {
   width: 18px;
   height: 18px;
-}
-.btn-sm {
-  height: 44px;
-  min-height: 44px;
-  padding: 0 var(--s4);
-  font-size: var(--fs-sub);
 }
 .btn-icon {
   width: 44px;
@@ -184,19 +185,19 @@ kbd {
 /* ---------- fields ---------- */
 
 .input,
-.select,
-.search-input {
+.select {
   width: 100%;
-  min-height: 48px;
+  height: var(--control-h);
+  min-height: var(--control-h);
   padding: 0 var(--s3);
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-control);
   background: var(--surface);
   color: var(--ink);
   font-size: var(--fs-callout);
+  box-shadow: none;
 }
-.input::placeholder,
-.search-input::placeholder {
+.input::placeholder {
   color: var(--ink-3);
   opacity: 1;
 }
@@ -263,10 +264,7 @@ kbd {
   gap: var(--s3);
 }
 .nav-btn {
-  height: 44px;
-  min-height: 44px;
-  padding: 0 var(--s3);
-  font-size: var(--fs-sub);
+  padding: 0 var(--s4);
 }
 .nav-btn[aria-expanded='true'] {
   background: var(--fill);
@@ -274,7 +272,7 @@ kbd {
 /* Phones show the icons only; the label stays as the accessible name. */
 @media (max-width: 37.49rem) {
   .nav-btn {
-    width: 44px;
+    width: var(--control-h);
     padding: 0;
   }
   .nav-label {
@@ -414,37 +412,10 @@ kbd {
   position: relative;
   display: block;
 }
-.search-icon {
-  position: absolute;
-  left: var(--s4);
-  top: 50%;
-  transform: translateY(-50%);
-  width: 22px;
-  height: 22px;
-  color: var(--ink-3);
-  pointer-events: none;
-}
-.search-input {
-  min-height: 56px;
-  padding-left: calc(var(--tap) + var(--s2));
-  font-size: var(--fs-body);
-  box-shadow: var(--shadow);
-}
-.search-input::-webkit-search-cancel-button {
-  cursor: pointer;
-}
-.search-compact .search-input,
-.search-small .search-input {
-  min-height: 48px;
-  padding-left: var(--tap);
-  font-size: var(--fs-callout);
-  box-shadow: none;
-}
-.search-compact .search-icon,
-.search-small .search-icon {
-  left: var(--s3);
-  width: 20px;
-  height: 20px;
+/* the field itself is the shared one (.nk-search__field, __icon, __input from the design system): icon inside with real
+   padding, 52px, no shadow. Only the wrapper and the results below it are Reelmap's. */
+label.nk-search__field {
+  display: block;
 }
 .search-hint {
   margin-top: var(--s4);
@@ -553,7 +524,7 @@ kbd {
   letter-spacing: var(--tr-title3);
 }
 .art-meta {
-  font: var(--w-medium) 11px var(--font);
+  font: var(--w-medium) var(--fs-sub) / 1.2 var(--font);
 }
 .media {
   aspect-ratio: 16 / 9;
@@ -581,7 +552,7 @@ kbd {
 .logo-initials {
   display: inline-grid;
   place-items: center;
-  font: var(--w-heavy) 12px / 1 var(--font);
+  font: var(--w-heavy) var(--fs-sub) / 1 var(--font);
   background: var(--ink);
   color: var(--bg);
 }
@@ -666,35 +637,8 @@ kbd {
   color: var(--ink-2);
 }
 
-/* ---------- about: how it works, tips, about (each heading sits close to its own text) ---------- */
+/* ---------- about: the shared text page (.nk-textpage) with Reelmap's steps and tips inside ---------- */
 
-.text-page {
-  display: grid;
-  gap: var(--section-gap);
-  justify-items: start;
-  padding-block: var(--page-top) 0;
-}
-.text-cols,
-.text-col {
-  display: grid;
-  gap: var(--section-gap);
-  align-content: start;
-}
-@media (min-width: 48rem) {
-  .text-cols {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--s7);
-  }
-}
-.text-intro,
-.text-section {
-  display: grid;
-  gap: var(--s3);
-  max-width: var(--measure);
-}
-.text-section > p {
-  color: var(--ink-2);
-}
 .steps li {
   display: grid;
   gap: var(--s1);
@@ -709,19 +653,30 @@ kbd {
   font-size: var(--fs-body);
   font-weight: var(--w-heavy);
 }
+.nk-textpage .steps {
+  display: block;
+  padding: 0;
+}
 .steps p,
 .tips li {
   color: var(--ink-2);
-  max-width: var(--measure);
 }
 .tips {
-  display: grid;
-  gap: var(--s3);
-  padding-left: var(--s5);
   list-style: disc;
 }
 .tips li::marker {
   color: var(--ink-3);
+}
+.tmdb {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-right: var(--s2);
+  vertical-align: middle;
+}
+.tmdb-logo {
+  width: auto;
+  height: 14px;
 }
 
 /* ---------- title page ---------- */
@@ -868,17 +823,6 @@ kbd {
   flex: 1 1 12rem;
   max-width: 20rem;
 }
-.country-field .input {
-  padding-left: var(--tap);
-}
-.field-icon {
-  position: absolute;
-  left: var(--s3);
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--ink-3);
-  pointer-events: none;
-}
 .country-hint:empty {
   display: none;
 }
@@ -988,7 +932,7 @@ kbd {
   border-style: dashed;
 }
 .flag {
-  font-size: 1rem;
+  font-size: var(--fs-sub);
   line-height: 1;
 }
 .service-foot {
@@ -1157,7 +1101,7 @@ kbd {
   border-radius: var(--r-control);
   background: var(--bg-alt);
   color: var(--ink);
-  font: 14px / 1.6 ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  font: var(--fs-sub) / 1.6 ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -1381,20 +1325,6 @@ kbd {
   padding-block: var(--page-top) var(--section-gap);
 }
 
-/* ---------- footer note: the TMDB logo and notice the TMDB terms ask for ---------- */
-
-.nk-foot__note .tmdb {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-right: var(--s2);
-  vertical-align: middle;
-}
-.tmdb-logo {
-  width: auto;
-  height: 14px;
-}
-
 /* ---------- reduced motion: every moving part, one by one ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1413,4 +1343,9 @@ kbd {
   .nk-btn:active {
     transform: none;
   }
+}
+
+/* the shared 404 list: the text page's list indent would otherwise win over the 404's own (kit nit) */
+.nk-textpage .nk-notfound__list {
+  padding: 0;
 }
