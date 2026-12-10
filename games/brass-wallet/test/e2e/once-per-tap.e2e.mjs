@@ -23,7 +23,7 @@ try {
   await dee.ctx.addInitScript(() => { const s = WebSocket.prototype.send; WebSocket.prototype.send = function (d) { s.call(this, d); s.call(this, d); }; });
 
   await host.goto('/');
-  await click(host, 'Start a table');
+  await click(host, 'Host a game');
   await host.page.getByText('Players join with code').waitFor();
   const code = (await host.page.locator('p b').first().innerText()).trim();
   for (const [p, nm] of [[cal, 'Cal'], [dee, 'Dee']]) {
@@ -31,8 +31,8 @@ try {
     await p.page.locator('#code').fill(code.toLowerCase());
     await click(p, 'Join');
     await p.page.locator('#nm').fill(nm);
-    await click(p, 'Join the table');
-    L.check(`${nm} joins`, await visible(p, 'Waiting for the host'));
+    await click(p, 'Join');
+    L.check(`${nm} joins`, await visible(p, 'Waiting for the Host'));
   }
   await sleep(1000);
   L.check('a join that reaches the table twice makes one seat', (await host.page.getByText('Their own phone').count()) === 2, String(await host.page.getByText('Their own phone').count()));

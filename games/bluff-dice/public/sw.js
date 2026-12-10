@@ -1,5 +1,5 @@
 // Offline cache so the game works with no signal (road trips). VERSION is stamped by scripts/stamp-sw.mjs; rerun it after any change in public/.
-const VERSION = 'bluff-dice-caa50fa3d5';
+const VERSION = 'bluff-dice-0dc93014f2';
 const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/dice.js', '/js/header.js', '/js/online.js', '/js/qr.js', '/js/room.js', '/js/rules.js', '/js/table.js',
   '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css',
   '/fonts/geist-var.woff2', '/404.html', '/help.html', '/icons/favicon.svg', '/manifest.webmanifest'];

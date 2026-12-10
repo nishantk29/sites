@@ -76,8 +76,8 @@ export function sourceSnippet(c) {
   return JSON.stringify(entry, null, 2);
 }
 
-const dismissForm = (c) => (c.status !== 'dismissed'
-  ? `<form method="post" action="/review/dismiss" class="inline-form"><input type="hidden" name="key" value="${esc(c.key)}"><button type="submit" class="nk-btn nk-btn--secondary">Dismiss</button></form>`
+const dismissForm = (c, label = 'Dismiss document') => (c.status !== 'dismissed'
+  ? `<form method="post" action="/review/dismiss" class="inline-form"><input type="hidden" name="key" value="${esc(c.key)}"><button type="submit" class="nk-btn nk-btn--secondary">${label}</button></form>`
   : '');
 
 /** Approval form for the politicians with overlays on. Nothing is published until this is submitted. */
@@ -107,7 +107,7 @@ function deadLinkRow(c) {
       <h3 class="nk-row__title"><a href="${esc(c.url)}" rel="noopener">${esc(c.url)}</a></h3>
       <p>Used in: ${esc((c.where || []).join('; ') || 'unknown')}.</p>
       <p class="foot">Nothing was changed. If the link really is gone, replace or remove it in the data file in a pull request.</p>
-      ${dismissForm(c)}
+      ${dismissForm(c, 'Dismiss link')}
     </li>`;
 }
 
@@ -144,7 +144,7 @@ function proposalRow(r, p, today = todayIso()) {
           <button type="submit" class="nk-btn nk-btn--secondary">Approve and publish</button>
         </form>
       </details>
-      <form method="post" action="/review/autorate/dismiss" class="inline-form"><input type="hidden" name="key" value="${esc(r.key)}"><button type="submit" class="nk-btn nk-btn--secondary">Dismiss</button></form>
+      <form method="post" action="/review/autorate/dismiss" class="inline-form"><input type="hidden" name="key" value="${esc(r.key)}"><button type="submit" class="nk-btn nk-btn--secondary">Dismiss suggestion</button></form>
     </li>`;
 }
 
@@ -193,13 +193,12 @@ function renderQueue(groups, politicians, runs, showAll, linkRun, photoCands = n
     ? (autoRun.off ? `Auto-rating is switched off (checked ${esc(autoRun.startedAt)}).` : `Last auto-rating check ${esc(autoRun.startedAt)}: checked ${autoRun.checked || 0} items, ${autoRun.proposed || 0} new suggestions, ${autoRun.published || 0} published on their own, ${autoRun.unrated || 0} left unrated.`)
     : 'No auto-rating check recorded yet.';
   const body = `<section class="hero hero--page"><div class="wrap prose">
-  <p class="hero__kicker">Private</p>
   <h1 class="title1">Review queue</h1>
-  <p class="lead">Documents the weekly job matched to tracked items, and links that stopped working. Approving a document publishes the change at once through an overlay, with no redeploy, for every politician with promise items. The date must fall inside that politician's term.</p>
+  <p class="lead">Documents the weekly job matched to tracked items, and links that stopped working. Approving a document changes the public page right away, with no redeploy. The date must fall inside the person’s term.</p>
   <p class="foot">${linkNote}</p>
   <p class="foot">${autoNote}</p>
   <div class="review-actions"><a href="${showAll ? '/review' : '/review?show=all'}">${showAll ? 'Hide dismissed' : 'Show dismissed too'}</a>
-  <form method="post" action="/review/run" class="inline-form"><button type="submit" class="nk-btn nk-btn--primary">Run the weekly job now</button></form></div>
+  <form method="post" action="/review/run" class="inline-form"><button type="submit" class="nk-btn nk-btn--primary">Run weekly job now</button></form></div>
 </div></section>
   ${sections}`;
   return layout({ title: 'Review queue', body, noindex: true });
@@ -217,17 +216,17 @@ export function checkProposalApproval(input, { rec, politicians, today }) {
   if (!person) return fail('unknown politician');
   const item = (person.items || []).find((i) => i.id === rec.itemId);
   if (!item) return fail('unknown item');
-  if (!STATUS_ORDER.includes(input.status)) return fail('status must be one of the five allowed values');
+  if (!STATUS_ORDER.includes(input.status)) return fail('Pick one of the five statuses.');
   const parsed = DAY_RE.test(input.date) ? new Date(`${input.date}T00:00:00Z`) : null;
-  if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== input.date) return fail('date must be a real YYYY-MM-DD');
-  if (input.date > today) return fail('date cannot be in the future');
-  if (person.termStart && input.date < person.termStart) return fail('date is before the term started');
-  if (person.termEnd && input.date > person.termEnd) return fail('date is after the term ended');
+  if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== input.date) return fail('Enter a real date.');
+  if (input.date > today) return fail('The date can’t be in the future. Pick today or earlier.');
+  if (person.termStart && input.date < person.termStart) return fail('The date is before the term started. Pick a date inside the term.');
+  if (person.termEnd && input.date > person.termEnd) return fail('The date is after the term ended. Pick a date inside the term.');
   const rationale = input.rationale.trim();
-  if (rationale.length < 1 || rationale.length > 280) return fail('rationale must be 1 to 280 characters');
+  if (rationale.length < 1 || rationale.length > 280) return fail('Write a rationale of 1 to 280 characters.');
   let url;
   try { url = new URL(rec.evidenceUrl); } catch { return fail('suggestion has no valid evidence URL'); }
-  if (url.protocol !== 'https:' || !EVIDENCE_HOSTS.includes(url.hostname)) return fail('evidence host is not on the approved list');
+  if (url.protocol !== 'https:' || !EVIDENCE_HOSTS.includes(url.hostname)) return fail('The evidence isn’t on the approved list of sites, so it can’t be approved here.');
   const value = overlayRecord(person, item, rec, { status: input.status, rationale, date: input.date });
   return { ok: true, value: { ...value, approvedBy: 'review' } };
 }

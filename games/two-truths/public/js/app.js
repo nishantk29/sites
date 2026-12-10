@@ -143,7 +143,7 @@ const views = {
       h('li', {}, 'The storyteller says which one was the lie. Tap ', h('strong', {}, 'Count the guesses'), '.'),
       h('li', {}, 'Tap the plus button once for each person who guessed right, then pick their names and tap ', h('strong', {}, 'Score the round'), '.'),
       h('li', {}, 'Each right guess earns the guesser 1 point. The storyteller gets 1 point for each wrong guess.'),
-      h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and make a room. The storyteller marks the lie on their own phone, and everyone votes on theirs.'),
+      h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and then ', h('strong', {}, 'Host a game'), '. The storyteller marks the lie on their own phone, and everyone votes on theirs.'),
     ),
     h('p', { class: 'note example' }, 'For example, the prompt is \u201cA place you got lost\u201d. Ana says: I got lost in Rome, in a cave and in IKEA. Ben guesses the cave and Cy guesses IKEA. The lie was the cave, so Ben gets 1 point, and Ana gets 1 point for fooling Cy.'),
     h('p', { class: 'note' }, 'The game ends when everyone has been the storyteller once, or twice if you chose that. The final standings show who won.'),

@@ -90,7 +90,7 @@ function playersPanel(f) {
   ].join('');
   return `<h1 class="disp" tabindex="-1">Who’s at the table?</h1>${roomLine}
     <section class="plist2"><p class="grp">${f.total} ${plural(f.total, 'player', 'players')}</p><ul class="pchips" aria-label="Players">${rows}</ul>
-    <form class="field" data-su-form="add"><input id="su-add" data-su-in="add" value="${esc(T.add)}" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="add" type="submit" ${f.total >= E.MAX_PLAYERS ? 'disabled' : ''}>Add</button></form>
+    <form class="field" data-su-form="add"><input id="su-add" data-su-in="add" value="${esc(T.add)}" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="add" type="submit" ${f.total >= E.MAX_PLAYERS ? 'disabled' : ''}>Add player</button></form>
     ${T.addErr ? `<p class="perr2" role="alert">${esc(T.addErr)}</p>` : ''}
     <p class="callout">${icons.lock()}Names are saved only on this device.</p></section>`;
 }

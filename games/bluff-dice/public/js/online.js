@@ -69,13 +69,13 @@ function entry() {
   const back = () => { client.pause(); close(); };
   if (!s.view && s.net !== 'idle' && client.saved()?.playerId) {
     return main(
-      node(`<section class="f-hero"><h1 class="screen-title" tabindex="-1">Rejoining room ${esc(s.code)}</h1><p class="lede">This phone is reconnecting.</p></section>`),
+      node(`<section class="f-hero"><h1 class="screen-title" tabindex="-1">Rejoining room ${esc(s.code)}</h1><p class="lede">Reconnecting this phone to the game.</p></section>`),
       node('<div class="spacer"></div><div class="dock"><button type="button" class="f-btn f-btn--secondary" data-act="on-back">Back</button></div>'),
     );
   }
   return main(
     node(`<section class="f-hero"><h1 class="screen-title" tabindex="-1">${linkCode ? 'Join the table' : 'Play on everyone’s phones'}</h1>
-      <p class="lede">${linkCode ? 'Type your name to take a seat. Your dice show only on your phone.' : 'Make a room and share the code. 2 to 4 players can join, and each phone shows only its own dice.'}</p></section>`),
+      <p class="lede">${linkCode ? 'Type your name to take a seat. Your dice show only on your phone.' : 'Host a game and share the room code. 2 to 4 players can join, and each phone shows only its own dice.'}</p></section>`),
     roomsScreen(client, { code: linkCode, onBack: back, hostNote: 'You play too. Everyone needs an internet connection.' }),
   );
 }
@@ -193,7 +193,7 @@ function over(v) {
   return main(
     node(`<section class="f-hero"><h1 class="wordmark" tabindex="-1">${esc(winner)}</h1><p class="lede">Last cup still standing.</p></section>`),
     [roomBar(client), node(`${cups}<p class="progress">Games won in this room</p><ul class="counts" aria-label="Games won">${scores}</ul><div class="spacer"></div>`),
-      againRow(client, { againLabel: 'Deal again' }), roomMenu(client, { onLeave: close })],
+      againRow(client, { againLabel: 'Play again' }), roomMenu(client, { onLeave: close })],
   );
 }
 

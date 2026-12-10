@@ -70,10 +70,10 @@ function entry() {
   }
   return frame(
     h('header', { class: 'f-hero' },
-      h('h1', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, linkCode ? 'Join the game' : 'Play on everyone’s phones'),
+      h('h1', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, linkCode ? 'Join a game' : 'Play on everyone’s phones'),
       h('p', { class: 'lede' }, linkCode
         ? 'Type your name to join. You type your words on your own phone.'
-        : 'Make a room, then everyone joins with the code. Each player types their words on their own phone, and the room keeps the lives.')),
+        : 'Host a game, then everyone joins with the room code. Each player types their words on their own phone, and the room keeps the lives.')),
     roomsScreen(client, { code: linkCode, onBack: () => { client.pause(); close(); }, hostNote: 'You play too. Everyone needs an internet connection.' }));
 }
 
@@ -91,7 +91,7 @@ function lobby(v) {
     h('p', { class: 'note' }, 'Turns are longer than on one phone, because everyone types.'));
   const screen = lobbyScreen(client, {
     settings: pickers,
-    startLabel: 'Start the game',
+    startLabel: 'Start game',
     blurb: `${s.category}, ${s.timer} seconds a turn. Turns go in the order people joined.`,
     onLeave: close,
   });
@@ -185,7 +185,7 @@ function play(v) {
 
   if (g.status === 'over') {
     const lead = h('header', { class: 'f-hero' },
-      h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': sheet ? null : '' }, g.winner ? `${g.winner} wins.` : 'No one wins.'),
+      h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': sheet ? null : '' }, g.winner ? `${g.winner} wins` : 'No one wins'),
       h('p', { class: 'lede' }, g.winner ? 'The last player with lives left. Wins count up in the room.' : 'Everyone is out.'));
     const side = sheet ? roomSheet(v) : [
       roomBar(client),
