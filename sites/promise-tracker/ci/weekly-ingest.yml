@@ -1,4 +1,5 @@
-# Weekly roster + legislation ingest.
+# Weekly NYC roster ingest. Members of Congress and their votes and bills are no
+# longer ingested.
 #
 # This file lives under ci/ instead of .github/workflows/ because the local
 # git token does not have the `workflow` scope required to push a workflow
@@ -6,7 +7,6 @@
 # .github/workflows/weekly-ingest.yml and add these repository secrets (do
 # not put values in the repo):
 #   INGEST_TOKEN          — same value as the Worker secret INGEST_TOKEN
-#   CONGRESS_GOV_API_KEY  — Congress.gov / api.data.gov key
 # Also set a Worker secret INGEST_TOKEN (wrangler secret put INGEST_TOKEN).
 # Do not create a Cloudflare API token in this workflow; the Action POSTs
 # built JSON to the existing Worker ingest endpoint.
@@ -34,14 +34,8 @@ jobs:
       - run: npm ci
       - name: Build roster
         run: node scripts/roster/build-roster.mjs --fetch
-      - name: Build votes and bills
-        run: node scripts/congress/build-legislation.mjs --fetch
-        env:
-          CONGRESS_GOV_API_KEY: ${{ secrets.CONGRESS_GOV_API_KEY }}
-          CONGRESS_CACHE_DIR: ${{ runner.temp }}/congress-gov
-          ROLLCALL_CACHE_DIR: ${{ runner.temp }}/rollcalls
       - name: POST data to the Worker ingest endpoint
-        run: node scripts/ingest/post-ingest.mjs --roster --congress
+        run: node scripts/ingest/post-ingest.mjs
         env:
           INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
           INGEST_URL: https://receipts.hatethespurs.com/ingest

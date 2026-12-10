@@ -3,7 +3,7 @@
 // Every response carries the security headers. A file whose hash matches If-None-Match answers 304 with no body.
 // Cache: HTML and /sw.js are revalidated every time (no-cache); fonts get a new file name whenever their content
 // changes, so they are immutable for a year; icons keep their names when redrawn, so a year but not immutable;
-// everything else an hour (the service worker covers installed phones).
+// everything else no-cache, revalidated by ETag.
 export const SECURITY_HEADERS = {
   'strict-transport-security': 'max-age=31536000',
   'x-content-type-options': 'nosniff',
@@ -16,7 +16,7 @@ export function cacheFor(p) {
   if (p === '/sw.js' || p.endsWith('.html')) return 'no-cache';
   if (p.startsWith('/fonts/')) return 'public, max-age=31536000, immutable';
   if (p.startsWith('/icons/')) return 'public, max-age=31536000';
-  return 'public, max-age=3600';
+  return 'no-cache'; // css, js and the rest: revalidated (ETag), so a deploy's files always arrive together
 }
 
 // True when an If-None-Match header names this ETag (a list, weak validators and * all count).

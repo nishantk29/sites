@@ -80,7 +80,7 @@ test('partial failure, staleness and PATH fallback are labelled per card', async
 
 test('whole-request failure keeps the page and says it is retrying', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-testid="card"]').first()).toBeVisible();
+  await expect(page.locator('[data-testid="card"][data-status="ok"], [data-testid="card"][data-status="partial"]').first()).toBeVisible({ timeout: 15_000 }); // a first payload, so the failure is an update
   await page.route('**/api/board**', (r) => r.abort());
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect(page.getByText('Couldn’t update arrivals, so these times may be out of date. Check your connection. Trying again every 20 seconds.')).toBeVisible({ timeout: 10_000 });
@@ -175,3 +175,41 @@ test('station names keep the width on phones: later times sit under the next one
   const [rowBox, timesBox] = await Promise.all([row.boundingBox(), row.locator('.times').boundingBox()]);
   expect(timesBox.width).toBeLessThan(rowBox.width * 0.35);
 });
+
+// Cards sit whole in flex columns: nothing in the list may be a stray fragment (a bar with no card body).
+for (const count of [3, 4, 6]) {
+  test(`${count} stops of unequal height: whole cards, no stray bars`, async ({ page }) => {
+    const ids = ['sub:127', 'sub:631', 'sub:R20', 'sub:A27', 'sub:L08', 'sub:D14'].slice(0, count);
+    const lines = [14, 2, 8, 1, 5, 3];
+    await page.addInitScript((v) => localStorage.setItem('nyc-trains:stops', JSON.stringify(v)), ids);
+    await page.route('**/api/board*', (r) => r.fulfill({ json: { now: Math.floor(Date.now() / 1000), stations: ids.map((id, i) => ({
+      id, status: 'ok', source: 'live', updated: Math.floor(Date.now() / 1000),
+      groups: Array.from({ length: lines[i] }, (_, k) => ({ route: '1', headsign: 'Dest ' + k, dir: k % 2 ? 'S' : 'N', dirLabel: k % 2 ? 'Downtown' : 'Uptown', times: [60 + k * 30, 300, 600], color: 'ee352e' })),
+    })) } }));
+    await page.goto('/');
+    await expect(page.getByTestId('card')).toHaveCount(count);
+    const r = await page.evaluate(() => {
+      const box = document.getElementById('cards');
+      const bb = (e) => e.getBoundingClientRect();
+      const cols = [...box.children];
+      const out = { stray: [], outside: [], cards: 0, nonCol: 0 };
+      for (const c of cols) {
+        if (!c.classList.contains('col')) out.nonCol++;
+        const cb = bb(c);
+        for (const k of c.children) {
+          if (!k.matches('[data-testid="card"]')) out.stray.push(k.tagName);
+          out.cards++;
+          const b = bb(k);
+          if (b.left < cb.left - 0.5 || b.right > cb.right + 0.5) out.outside.push(k.dataset.stationId);
+          if (b.height < 40) out.stray.push('thin ' + b.height);
+        }
+        if (!c.children.length && cols.length > 1 && getComputedStyle(c).borderTopWidth !== '0px') out.stray.push('empty col border');
+      }
+      const all = [...box.querySelectorAll('[data-testid="card"]')].map(bb);
+      out.overlap = all.some((a, i) => all.some((b, j) => j > i && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
+      out.inBox = all.every((a) => a.left >= bb(box).left - 0.5 && a.right <= bb(box).right + 0.5);
+      return out;
+    });
+    expect(r).toMatchObject({ stray: [], outside: [], cards: count, nonCol: 0, overlap: false, inBox: true });
+  });
+}

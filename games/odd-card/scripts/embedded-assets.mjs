@@ -1,7 +1,7 @@
 // The asset server inside dist-embedded/worker.js (bundled in by build-embedded.mjs; unit-tested in test/embedded-assets.test.js).
 // FILES maps a path to { t: content type, b: base64 body, e: content-hash ETag }.
 // HTML and /sw.js: no-cache. Fonts: a year, immutable (the one font file never changes). Icons: a year, revalidated by ETag.
-// Everything else: an hour. A matching If-None-Match answers 304 with no body.
+// Everything else: no-cache (revalidated by ETag). A matching If-None-Match answers 304 with no body.
 export const SECURITY_HEADERS = {
   'strict-transport-security': 'max-age=31536000',
   'x-content-type-options': 'nosniff',
@@ -13,7 +13,7 @@ export function cacheControl(p) {
   if (p === '/sw.js' || p.endsWith('.html')) return 'no-cache';
   if (p.startsWith('/fonts/')) return 'public, max-age=31536000, immutable';
   if (p.startsWith('/icons/')) return 'public, max-age=31536000';
-  return 'public, max-age=3600';
+  return 'no-cache'; // css, js and the rest: revalidated (ETag), so a deploy's files always arrive together
 }
 
 // True when an If-None-Match header names this ETag (weak or strong, or *).
