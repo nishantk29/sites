@@ -6,6 +6,8 @@ import { esc, icons } from './art.js';
 import { qrSvg } from './qr.js';
 import * as P from './phones.js';
 import * as PR from './presets.js';
+import { helpHTML, stepLaps, lapsWord, seatingHTML, afterSeatingRender } from './controls.js';
+import { moveSeat } from './seat-order.js';
 import { DEFAULT_PRESET_ID, DEFAULT_SEATING, SEATING_STEP_LABEL, SLIDE_MS, FADE_MS, SETUP_KEY, ROOM_CODE_STEP } from './config-defaults.js';
 
 const STEPS = ['Players', 'Round', SEATING_STEP_LABEL, 'Start'];
@@ -19,12 +21,12 @@ const plural = (n, one, many) => (n === 1 ? one : many);
 const hostName = () => { try { return (localStorage.getItem('oddcard.name') || '').trim().slice(0, 20) || 'Host'; } catch { return 'Host'; } };
 
 let deps = { render() {}, startLocal() {}, home() {}, faq() {} };
-let F = null; // the saved flow: { step, names, presetId, settings, seating, touched, adv }
+let F = null; // the saved flow: { step, names, presetId, settings, seating, touched, adv, order }
 const T = { page: null, sheet: null, add: '', addErr: '', focusAdd: false, slideFrom: null, live: '', ren: '', confirmDel: false, saveName: '', saveErr: '', nudge: 0 };
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---- state: load, map older setups, save ----------------------------------------------------------------
-const defaults = () => { const p = PR.PRESETS.find(x => x.id === DEFAULT_PRESET_ID); return { v: 1, step: 0, names: [hostName()], presetId: p.id, settings: PR.norm(p.settings), seating: DEFAULT_SEATING, touched: false, adv: false }; };
+const defaults = () => { const p = PR.PRESETS.find(x => x.id === DEFAULT_PRESET_ID); return { v: 1, step: 0, names: [hostName()], presetId: p.id, settings: PR.norm(p.settings), seating: DEFAULT_SEATING, touched: false, adv: false, order: [] }; };
 function load(legacy) {
   const d = defaults();
   let f = null;
@@ -41,6 +43,7 @@ function load(legacy) {
     names: names.length && names.length <= E.MAX_PLAYERS ? names : d.names,
     presetId: PR.findPreset(f.presetId) ? f.presetId : PR.presetIdFor(settings), settings,
     seating: SEATINGS[f.seating] ? f.seating : DEFAULT_SEATING, touched: !!f.touched, adv: !!f.adv,
+    order: Array.isArray(f.order) ? f.order.filter(x => typeof x === 'string').slice(0, E.MAX_PLAYERS * 2) : [], // seat order as lower-case names; setups saved before it read as join order
   };
 }
 const persist = () => { try { localStorage.setItem(SETUP_KEY, JSON.stringify(F)); } catch { /* storage blocked */ } };
@@ -56,7 +59,14 @@ function facts() {
   const auto = remote.length === 0 ? DEFAULT_SEATING : locals.length === 0 ? 'phones' : 'mixed';
   const seating = F.touched ? F.seating : auto;
   const preset = PR.findPreset(F.presetId) || PR.PRESETS[0];
-  return { info, remote, locals, total, online, seating, preset };
+  return { info, remote, locals, total, online, seating, preset, table: tableOf(info, remote, locals) };
+}
+// Everyone at the table in seat order: the Host's saved order first, then anyone it does not mention (new players sit at the end).
+const keyOf = n => n.toLowerCase();
+function tableOf(info, remote, locals) {
+  const all = [{ key: keyOf(F.names[0]), name: F.names[0] }, ...locals.map(n => ({ key: keyOf(n), name: n })), ...remote.map(p => ({ key: keyOf(p.name), name: p.name }))];
+  const rank = x => { const i = F.order.indexOf(x.key); return i < 0 ? Infinity : i; };
+  return all.map((x, i) => ({ x, i })).sort((a, b) => (rank(a.x) === rank(b.x) ? a.i - b.i : rank(a.x) - rank(b.x))).map(o => ({ id: o.x.key, name: o.x.name }));
 }
 // Why Start can't go yet: [text, step to fix, link label] or null.
 function problem(f) {
@@ -145,15 +155,20 @@ function startPanel(f) {
   const mode = (m, t) => `<button class="chipb${cur.mode === m ? ' on' : ''}" data-su="mode" data-id="${m}" role="radio" aria-checked="${cur.mode === m}">${t}</button>`;
   const dealOnly = cur.play === 'deal';
   const play = (v, t) => `<button class="chipb${cur.play === v ? ' on' : ''}" data-su="play" data-id="${v}" role="radio" aria-checked="${cur.play === v}">${t}</button>`;
-  const lap = (n, t) => `<button class="chipb${cur.laps === n ? ' on' : ''}" data-su="laps" data-id="${n}" role="radio" aria-checked="${cur.laps === n}" ${dealOnly ? 'disabled' : ''}>${t}</button>`;
   return `<h1 class="disp" tabindex="-1">Ready?</h1>
     <ul class="sums">${row('Players', `${f.total}${phonesN || f.locals.length ? ` (${phonesN} on their phones, ${f.locals.length + 1} here)` : ''}`, 0)}${row('Round', `${esc(p.name)}<br><span class="tint">${PR.describe(cur)}</span>`, 1)}${row('Seating', S.name, 2)}</ul>
+    <section class="seatsec" aria-labelledby="su-seat-h"><p class="grp" id="su-seat-h">Seat order</p>
+      ${helpHTML('su-help-seats', 'Clue turns go round the table in this order. Match how everyone is sitting.', 'You can move people up or down at any time, even in the middle of a game, from the Host menu. The player whose turn it is keeps their turn, and clues already given stand.', 'seat order')}
+      ${seatingHTML(f.table, { attr: 'data-su="seatmove"' })}</section>
     <details class="adv" ${F.adv ? 'open' : ''} data-su-adv><summary>Advanced</summary>
-      <div class="advin"><p class="grp">How you play</p><div class="chiprow" role="radiogroup" aria-label="How you play">${play('full', 'Full game')}${play('deal', 'Deal only')}</div>
-      ${dealOnly ? '<p class="note2">The app deals the cards. You give clues and vote at the table, and the app keeps no score.</p>' : ''}
-      <p class="grp">Mode</p><div class="chiprow" role="radiogroup" aria-label="Mode">${mode('classic', 'Classic')}${mode('grid', 'Grid')}</div>
-      <p class="grp">Clue laps</p><div class="chiprow" role="radiogroup" aria-label="Clue laps">${lap(1, 'One lap')}${lap(2, 'Two laps')}</div>
-      ${dealOnly ? '' : `<p class="grp">Play to</p><div class="stepper2"><button data-su="tminus" aria-label="Lower target" ${cur.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output aria-live="polite">${cur.target} points</output><button data-su="tplus" aria-label="Raise target" ${cur.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button></div>`}
+      <div class="advin"><p class="grp" id="su-play-h">How you play</p><div class="chiprow" role="radiogroup" aria-labelledby="su-play-h" aria-describedby="su-help-play">${play('full', 'Full game')}${play('deal', 'Deal only')}</div>
+      ${helpHTML('su-help-play', dealOnly ? 'The app deals the cards. You give clues and vote at the table, and the app keeps no score.' : 'The app runs the clues, the vote and the score.', 'Deal only works in Classic and Grid, on one phone or on many. The app deals the secret word, picks the Odd Card and shows the grid, then you give clues, vote and keep score the way you like.', 'how you play')}
+      <p class="grp" id="su-mode-h">Mode</p><div class="chiprow" role="radiogroup" aria-labelledby="su-mode-h" aria-describedby="su-help-mode">${mode('classic', 'Classic')}${mode('grid', 'Grid')}</div>
+      ${helpHTML('su-help-mode', cur.mode === 'grid' ? 'Everyone sees the same 16 words, and the secret word is one of them.' : 'The Odd Card sees only the category. Everyone else sees the word.', 'In Grid, the accused Odd Card taps one of the 16 words to guess. In Classic, the Host says whether the guess was right.', 'mode')}
+      ${dealOnly ? '' : `<p class="grp" id="su-laps-h">Clue laps</p><div class="stepper2" role="group" aria-labelledby="su-laps-h" aria-describedby="su-help-laps"><button data-su="lminus" aria-label="Fewer laps" ${cur.laps <= E.MIN_LAPS ? 'disabled' : ''}>−</button><output aria-live="polite">${cur.laps} ${lapsWord(cur.laps)}</output><button data-su="lplus" aria-label="More laps" ${cur.laps >= E.MAX_LAPS ? 'disabled' : ''}>+</button></div>
+      ${helpHTML('su-help-laps', 'How many times the clues go round the table.', `A lap is one clue from every player. More laps give everyone more to go on, and make the round longer. Pick ${E.MIN_LAPS} to ${E.MAX_LAPS}. Two is the default.`, 'clue laps')}
+      <p class="grp" id="su-target-h">Play to</p><div class="stepper2" role="group" aria-labelledby="su-target-h" aria-describedby="su-help-target"><button data-su="tminus" aria-label="Lower target" ${cur.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output aria-live="polite">${cur.target} points</output><button data-su="tplus" aria-label="Raise target" ${cur.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button></div>
+      ${helpHTML('su-help-target', 'The first player to reach this score wins the game.', `The range is ${E.MIN_TARGET} to ${E.MAX_TARGET} points. If two players reach it together, the game goes on with a tiebreak round.`, 'the target score')}`}
       <p class="grp">Save preset</p><form class="field" data-su-form="savepreset"><input data-su-in="saveName" value="${esc(T.saveName)}" maxlength="24" placeholder="Preset name" aria-label="Preset name" autocomplete="off"><button class="add" type="submit">Save</button></form>${T.saveErr ? `<p class="perr2" role="alert">${esc(T.saveErr)}</p>` : ''}</div></details>`;
 }
 
@@ -187,7 +202,7 @@ function presetsPage() {
   const built = PR.PRESETS.filter(p => p.id !== rec.id);
   const saved = PR.savedPresets();
   const savedCard = (p) => `<li class="pre${PR.fits(p, n) ? '' : ' off'}${p.id === sel ? ' cur' : ''}"><button class="pre-btn" data-su="preview" data-id="${esc(p.id)}"><h2 class="disp">${esc(p.name)}</h2><span class="sel star">${icons.star()}Saved${p.id === sel ? ', picked' : ''}</span><p class="vibe">${esc(p.vibe)}</p>
-    <p class="meta"><span>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</span><span>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}${PR.norm(p.settings).laps === 1 ? ', one lap' : ''}`}</span></p></button><button class="more" data-su="more" data-id="${esc(p.id)}" aria-label="Rename or delete ${esc(p.name)}">${icons.more()}</button></li>`;
+    <p class="meta"><span>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</span><span>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}${PR.norm(p.settings).laps === E.DEFAULT_LAPS ? '' : `, ${E.lapsLabel(PR.norm(p.settings).laps)}`}`}</span></p></button><button class="more" data-su="more" data-id="${esc(p.id)}" aria-label="Rename or delete ${esc(p.name)}">${icons.more()}</button></li>`;
   const cur = PR.findPreset(sel) || rec;
   return `<main class="su pg"><div class="top"><button class="back" data-su="presetsback">${icons.back()}Back</button><span class="sp"></span></div>
     <header class="mast"><h1 class="disp" tabindex="-1">Presets</h1><p class="sub">${n} ${plural(n, 'player', 'players')}. Tap one to see what it sets.</p></header>
@@ -198,6 +213,7 @@ function presetsPage() {
     <div class="dock"><button class="btn pri" data-su="usecur">Use ${esc(cur.name)}</button></div></main>`;
 }
 
+const lapsItem = (laps) => { const w = E.lapsLabel(laps); return `<li><b>${w[0].toUpperCase() + w.slice(1)} of clues</b><span>${laps === 1 ? 'Each player gives one clue, then the vote.' : `Each player gives ${w.split(' ')[0]} clues, then the vote.`}</span></li>`; };
 export function sheetHTML() {
   const f = F && facts();
   const s = T.sheet;
@@ -212,7 +228,7 @@ export function sheetHTML() {
       <p class="vibe">${esc(p.vibe)}</p><p class="meta"><span>${p.min} to ${p.max} players</span><span class="diff">${esc(p.difficulty)} ${pips(p.difficulty)}</span></p>
       <ul class="sets"><li><b>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</b><span>${p.settings.mode === 'grid' ? 'Everyone sees 16 words. The Odd Card guesses by tapping one.' : 'One secret word. The Odd Card sees only the category.'}</span></li>
       <li><b>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}`}</b><span>${PR.norm(p.settings).play === 'deal' ? 'The app deals the cards. You give clues and vote at the table.' : 'Points to win the game.'}</span></li>
-      ${PR.norm(p.settings).play === 'deal' ? '' : `<li><b>${PR.norm(p.settings).laps === 1 ? 'One lap' : 'Two laps'} of clues</b><span>${PR.norm(p.settings).laps === 1 ? 'Each player gives one clue, then the vote.' : 'Each player gives two clues, then the vote.'}</span></li>`}
+      ${PR.norm(p.settings).play === 'deal' ? '' : lapsItem(PR.norm(p.settings).laps)}
       <li><b>${fit ? `${k} Odd ${plural(k, 'Card', 'Cards')}` : `${n} players`}</b><span>${fit ? `Set by the number of players, not the preset.` : esc(PR.needs(p, n))}</span></li></ul>
       ${fit ? `<button class="btn pri" data-su="usepreset" data-id="${esc(p.id)}">Use this preset</button><button class="link" data-su="customize" data-id="${esc(p.id)}">Change its settings</button>`
         : `<button class="btn pri" data-su="addplayers">Add players</button><button class="link" data-su="closesheet">Pick another</button>`}`);
@@ -237,7 +253,7 @@ function go(step, { announce = true } = {}) {
 function syncRoom() {
   P.syncLocals(F.names.slice(1));
   const f = facts();
-  if (f.online) P.applySettings(F.settings);
+  if (f.online) { P.applySettings(F.settings); P.syncSeating(f.table.map(x => x.name)); }
 }
 function commit() { persist(); deps.render(); }
 
@@ -253,7 +269,9 @@ const acts = {
   seat(el) { F.seating = el.dataset.id; F.touched = true; commit(); },
   mode(el) { F.settings.mode = el.dataset.id; commit(); },
   play(el) { F.settings.play = el.dataset.id; commit(); },
-  laps(el) { F.settings.laps = +el.dataset.id; commit(); },
+  seatmove(el) { F.order = moveSeat(facts().table.map(x => x.id), el.dataset.seatId, +el.dataset.dir); commit(); },
+  lminus() { F.settings.laps = stepLaps(F.settings.laps, -1); commit(); },
+  lplus() { F.settings.laps = stepLaps(F.settings.laps, 1); commit(); },
   tminus() { F.settings.target = Math.max(E.MIN_TARGET, F.settings.target - 1); commit(); },
   tplus() { F.settings.target = Math.min(E.MAX_TARGET, F.settings.target + 1); commit(); },
   presets() { T.page = 'presets'; commit(); },
@@ -279,10 +297,11 @@ function startNow() {
   if (pr) { T.nudge++; flashWhy(); return; }
   const settings = PR.norm(F.settings);
   if (f.seating === 'one') {
-    const names = [...F.names, ...f.remote.map(p => p.name)];
+    const names = f.table.map(x => x.name); // seat order
     endRoom();
     deps.startLocal(names, settings);
   } else {
+    P.syncSeating(f.table.map(x => x.name));
     P.startRoom(settings);
   }
 }
@@ -369,6 +388,7 @@ export function afterRender() {
   }
   if (track && flat()) track.style.setProperty('--tx', `${-F.step * 100}%`);
   if (T.focusStep) { T.focusStep = false; document.querySelector(`.su .panel[data-step="${F.step}"] h1`)?.focus({ preventScroll: true }); }
+  afterSeatingRender();
   if (T.focusAdd) { T.focusAdd = false; const a = document.getElementById('su-add'); if (a && F.step === 0) a.focus({ preventScroll: true }); }
   const ren = document.querySelector('[data-su-in="ren"]'); if (ren && !ren.dataset.did) { ren.dataset.did = 1; ren.focus(); ren.select(); }
 }

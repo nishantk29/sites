@@ -85,7 +85,12 @@ test('Quick Lap is one lap, first to 4, and its game ends the clues after one la
 
 test('laps and play are validated, saved with a preset, and old presets without them read as two laps, full game', () => {
   const m = mem();
-  assert.equal(PR.settingsValid({ mode: 'classic', target: 5, laps: 3 }), false);
+  assert.equal(PR.settingsValid({ mode: 'classic', target: 5, laps: 6 }), false);
+  assert.equal(PR.settingsValid({ mode: 'classic', target: 5, laps: 0 }), false);
+  assert.equal(PR.settingsValid({ mode: 'classic', target: 5, laps: 2.5 }), false);
+  for (const laps of [1, 2, 3, 4, 5]) assert.equal(PR.settingsValid({ mode: 'classic', target: 5, laps }), true);
+  assert.equal(PR.describe({ mode: 'classic', target: 5, laps: 3 }), 'Classic, first to 5, three laps');
+  assert.equal(PR.describe({ mode: 'classic', target: 5, laps: 5 }), 'Classic, first to 5, five laps');
   assert.equal(PR.settingsValid({ mode: 'classic', target: 5, play: 'solo' }), false);
   assert.equal(PR.settingsValid({ mode: 'classic', target: 5, laps: 1, play: 'deal' }), true);
   assert.ok(PR.savePreset('Short', { mode: 'classic', target: 5, laps: 1 }).ok);

@@ -273,9 +273,9 @@ const lapGame = (n, laps, mode = 'classic', extra = {}) => createGame({ names: n
 function toClues(s) { s = A(s, 'NEXT'); for (let i = 0; i < s.names.length; i++) s = A(s, 'NEXT'); if (s.round.mode === 'grid') s = A(s, 'NEXT'); return s; }
 const cluesGiven = (s) => { let c = 0; while (s.phase === 'clues') { s = A(s, 'NEXT'); c++; } return { c, s }; };
 
-test('laps: one lap ends the clues after n turns, two laps after 2n; the default is two', () => {
+test('laps: each lap adds n turns, up to five laps; the default is two', () => {
   for (const n of [4, 7, 12]) {
-    for (const [laps, want] of [[1, n], [2, 2 * n]]) {
+    for (const [laps, want] of [[1, n], [2, 2 * n], [3, 3 * n], [5, 5 * n]]) {
       const s = toClues(lapGame(n, laps));
       assert.equal(s.laps, laps);
       const { c, s: after } = cluesGiven(s);
@@ -289,10 +289,14 @@ test('laps: one lap ends the clues after n turns, two laps after 2n; the default
 });
 
 test('laps and play are validated', () => {
-  assert.throws(() => lapGame(5, 3), /laps/i);
+  assert.throws(() => lapGame(5, 6), /1-5/);
   assert.throws(() => lapGame(5, 0), /laps/i);
+  assert.throws(() => lapGame(5, 2.5), /laps/i);
+  assert.throws(() => lapGame(5, '3'), /laps/i);
+  for (const laps of [1, 2, 3, 4, 5]) assert.equal(lapGame(5, laps).laps, laps);
   assert.throws(() => createGame({ names: names(5), play: 'solo' }), /play/i);
-  assert.deepEqual([E.LAPS, E.PLAYS], [[1, 2], ['full', 'deal']]);
+  assert.deepEqual([E.LAPS, E.PLAYS], [[1, 2, 3, 4, 5], ['full', 'deal']]);
+  assert.deepEqual([E.MIN_LAPS, E.MAX_LAPS, E.DEFAULT_LAPS], [1, 5, 2]);
 });
 
 test('a game saved before laps and play existed plays as two laps, full game', () => {
@@ -349,4 +353,110 @@ test('deal only keeps the usual secrecy data: right Odd Card count and a grid th
     assert.equal(s.round.spies.length, spyCount(n));
     assert.ok(s.round.grid.includes(s.round.word));
   }
+});
+
+// ---- reseating -------------------------------------------------------------------
+const reseat = (s, seats) => { const r = apply(s, { type: 'RESEAT', seats }); assert.notEqual(r, s, 'reseat accepted'); return r; };
+const spokenOrder = (s) => { const out = []; while (s.phase === 'clues') { out.push(E.clueSeat(s.round, s.names.length, s.round.turn)); s = A(s, 'NEXT'); } return out; };
+
+test('reseat: a game without a ring uses 0..n-1, and a bad ring is refused', () => {
+  const s = game(5);
+  assert.deepEqual(E.seatsOf(s), [0, 1, 2, 3, 4]);
+  for (const bad of [[0, 1, 2, 3], [0, 1, 2, 3, 3], [0, 1, 2, 3, 5], 'x', undefined, [0, 1, 2, 3, 4, 5]]) assert.equal(apply(s, { type: 'RESEAT', seats: bad }), s);
+});
+
+test('reseat before clues: nothing but the order changes; clues and passing follow the new ring', () => {
+  let s = game(5, 6, 4);
+  const spies = s.round.spies.slice(), scores = s.scores.slice(), names = s.names.slice();
+  s = reseat(s, [3, 0, 4, 1, 2]);
+  assert.deepEqual([s.names, s.scores, s.round.spies], [names, scores, spies]);
+  assert.deepEqual(E.seatsOf(s), [3, 0, 4, 1, 2]);
+  s = A(s, 'NEXT'); // deal -> pass
+  const passed = [];
+  while (s.phase === 'pass') { passed.push(E.passSeat(s)); s = A(s, 'NEXT'); }
+  assert.deepEqual(passed, [3, 0, 4, 1, 2], 'the phone goes round in seat order');
+  const order = spokenOrder(s);
+  const ring = [3, 0, 4, 1, 2], at = ring.indexOf(s.round.start);
+  assert.equal(order[0], s.round.start, 'the same player starts');
+  assert.deepEqual(order.slice(0, 5), Array.from({ length: 5 }, (_, k) => ring[(at + s.round.dir * k + 5) % 5]));
+});
+
+test('reseat mid-clues keeps the same speaker, keeps clues given, and nobody speaks twice in a lap or is skipped', () => {
+  for (const [n, laps] of [[5, 2], [6, 3], [4, 1], [8, 5]]) for (const turn of [0, 1, 2, n - 1, n, n + 1, laps * n - 1]) {
+    if (turn >= laps * n) continue;
+    let s = toClues(lapGame(n, laps));
+    for (let i = 0; i < turn; i++) s = A(s, 'NEXT');
+    const before = Array.from({ length: laps * n }, (_, t) => E.clueSeat(s.round, n, t));
+    const ring = Array.from({ length: n }, (_, i) => n - 1 - i); // reversed
+    const moved = reseat(s, ring);
+    const after = Array.from({ length: laps * n }, (_, t) => E.clueSeat(moved.round, n, t));
+    assert.equal(E.clueSeat(moved.round, n, moved.round.turn), E.clueSeat(s.round, n, s.round.turn), `${n}p ${laps}L turn ${turn}: same speaker`);
+    assert.equal(moved.round.turn, s.round.turn);
+    assert.deepEqual(after.slice(0, turn + 1), before.slice(0, turn + 1), 'clues already given stand');
+    for (let lap = 0; lap < laps; lap++) assert.deepEqual([...after.slice(lap * n, lap * n + n)].sort((a, b) => a - b), Array.from({ length: n }, (_, i) => i), `lap ${lap + 1} has every player once`);
+    assert.equal(E.clueTurns(moved), laps * n);
+    // the unspoken rest of this lap follows the new ring from the speaker, in the round's direction
+    const lapEnd = (Math.floor(turn / n) + 1) * n - 1, at = ring.indexOf(after[turn]);
+    const want = Array.from({ length: n - 1 }, (_, k) => ring[(at + s.round.dir * (k + 1) + 2 * n) % n]).filter(i => before.slice(turn + 1, lapEnd + 1).includes(i));
+    assert.deepEqual(after.slice(turn + 1, lapEnd + 1), want, 'rest of this lap');
+    // and the game still plays through to the vote with the right number of turns
+    assert.equal(spokenOrder(moved).length, laps * n - turn);
+  }
+});
+
+test('reseat twice in one lap, and many times, still gives every player one clue a lap', () => {
+  let s = toClues(lapGame(6, 2));
+  s = A(s, 'NEXT'); s = A(s, 'NEXT');
+  s = reseat(s, [5, 4, 3, 2, 1, 0]); s = A(s, 'NEXT'); s = reseat(s, [2, 0, 5, 1, 3, 4]); s = reseat(s, [0, 1, 2, 3, 4, 5]);
+  const all = []; const cur = s.round.turn;
+  for (let t = 0; t < 12; t++) all.push(E.clueSeat(s.round, 6, t));
+  for (const lap of [0, 1]) assert.deepEqual(all.slice(lap * 6, lap * 6 + 6).sort(), [0, 1, 2, 3, 4, 5]);
+  assert.equal(cur, 3);
+});
+
+test('reseat while passing the phone: players who already looked keep their place, the rest follow the new ring', () => {
+  let s = A(game(6, 6, 5), 'NEXT'); // pass, at position 0
+  s = A(s, 'NEXT'); s = A(s, 'NEXT'); // the phone is with the third player
+  const shown = E.passSeat(s);
+  assert.equal(shown, 2);
+  s = reseat(s, [5, 4, 3, 2, 1, 0]);
+  assert.equal(E.passSeat(s), shown, 'the phone stays with the same player');
+  const rest = []; let guard = 0;
+  while (s.phase === 'pass' && guard++ < 10) { rest.push(E.passSeat(s)); s = A(s, 'NEXT'); }
+  assert.deepEqual(rest, [2, 5, 4, 3], 'the two who looked are not asked again, the rest go round in the new order');
+});
+
+test('reseat keeps the roles, scores, votes and history of earlier rounds, and the player who is accused', () => {
+  let s = game(5, 4, 8);
+  s = toClues(s); s = cluesGiven(s).s; // vote
+  s = A(s, 'VOTE', { seat: 1 });
+  const accused = s.round.accused, spies = s.round.spies.slice();
+  const moved = reseat(s, [4, 3, 2, 1, 0]);
+  assert.equal(moved.round.accused, accused); assert.deepEqual(moved.round.spies, spies);
+  assert.equal(moved.names[moved.round.accused], s.names[accused]);
+});
+
+test('reseat is not a game step: undo goes back one step in play, not one step of seating', () => {
+  let s = toClues(game(5, 6, 3));
+  const before = s;
+  s = A(s, 'NEXT');
+  const moved = reseat(s, [4, 3, 2, 1, 0]);
+  assert.equal(moved.undo.length, s.undo.length, 'no undo entry for a reseat');
+  const undone = A(moved, 'UNDO');
+  assert.equal(undone.round.turn, before.round.turn);
+  assert.deepEqual(E.seatsOf(undone), [4, 3, 2, 1, 0], 'undo keeps the new seating');
+  assert.equal(E.clueSeat(undone.round, 5, undone.round.turn), E.clueSeat(before.round, 5, before.round.turn));
+});
+
+test('a new round after a reseat starts on the new ring, and a game can start with a ring', () => {
+  let s = lapGame(5, 2, 'classic', { seats: [2, 3, 4, 0, 1] });
+  assert.deepEqual(E.seatsOf(s), [2, 3, 4, 0, 1]);
+  assert.throws(() => lapGame(5, 2, 'classic', { seats: [0, 1, 2] }), /Seats/);
+  s = toClues(s);
+  const first = spokenOrder(s);
+  assert.deepEqual(first.slice(0, 5).sort(), [0, 1, 2, 3, 4]);
+  let g = reseat(game(5, 6, 9), [1, 0, 2, 3, 4]);
+  g = toClues(g); g = cluesGiven(g).s; g = A(g, 'VOTE', { seat: null }); g = A(g, 'NEXT'); g = A(g, 'NEXT'); g = A(g, 'NEXT');
+  assert.deepEqual(E.seatsOf(g), [1, 0, 2, 3, 4], 'the ring carries to the next round');
+  assert.ok(g.round.seq, 'and the next round walks it');
 });

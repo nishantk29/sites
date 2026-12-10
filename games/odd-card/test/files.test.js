@@ -112,7 +112,7 @@ test('hold-to-reveal: one shared card template for both roles and both modes, on
   assert.equal((hold.match(/class="holdcard"/g) || []).length, 1);
   assert.equal((appSrc.match(/class="holdcard"/g) || []).length + (phonesSrc.match(/class="holdcard"/g) || []).length, 0);
   assert.ok(/s\.odd \? ODD_TEXT : s\.word/.test(phonesSrc));
-  assert.ok(/r\.spies\.includes\(r\.pass\) \? ODD_TEXT : r\.word/.test(appSrc));
+  assert.ok(/r\.spies\.includes\(E\.passSeat\(g\)\) \? ODD_TEXT : r\.word/.test(appSrc), 'the card shown is the one of the player the screen names');
   assert.match(hold, /ODD_TEXT = 'You are the Odd Card'/);
   assert.equal(hold.match(/class="hc-front"[^>]*><\/div>/g)?.length, 1, 'the face is empty in the markup');
   assert.equal((hold.match(/navigator\.vibrate/g) || []).length, 2); // guard + call, in buzz()
