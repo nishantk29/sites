@@ -29,6 +29,7 @@ export const TYPE_LABEL = {
   safety: 'Safety guide',
   'service-manual': 'Service manual',
   'spec-sheet': 'Spec sheet',
+  info: 'Info sheet',
   other: 'Manual',
 };
 

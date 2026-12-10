@@ -6,12 +6,11 @@
     "category": "Phone",
     "docs": [
       {
-        "type": "other",
+        "type": "info",
         "lang": "en",
         "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/iphone-18-pro-info.pdf",
         "bytes": 107027,
-        "checked": "2026-12-10",
-        "title": "Info sheet"
+        "checked": "2026-12-10"
       }
     ],
     "support_url": "https://support.apple.com/en-us/guide/iphone/welcome/27/ios/27"
@@ -25,12 +24,11 @@
     "category": "Smartwatch",
     "docs": [
       {
-        "type": "other",
+        "type": "info",
         "lang": "en",
         "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/apple-watch-s12-info.pdf",
         "bytes": 123430,
-        "checked": "2026-12-10",
-        "title": "Info sheet"
+        "checked": "2026-12-10"
       }
     ],
     "support_url": "https://support.apple.com/en-us/guide/watch/welcome/27/watchos/27"
@@ -44,12 +42,11 @@
     "category": "Laptop",
     "docs": [
       {
-        "type": "other",
+        "type": "info",
         "lang": "en",
         "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/macbook-air-13inch-m4-2025-info.pdf",
         "bytes": 72027,
-        "checked": "2026-12-10",
-        "title": "Info sheet"
+        "checked": "2026-12-10"
       }
     ],
     "support_url": "https://support.apple.com/en-us/docs/mac/301086"
@@ -82,12 +79,11 @@
     "category": "Tablet",
     "docs": [
       {
-        "type": "other",
+        "type": "info",
         "lang": "en",
         "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/ma2109_ipad-pro-11inch-4gen-034-05977-info.pdf",
         "bytes": 189109,
-        "checked": "2026-12-10",
-        "title": "Info sheet"
+        "checked": "2026-12-10"
       }
     ],
     "support_url": "https://support.apple.com/en-us/docs/ipad/300905"
@@ -137,12 +133,11 @@
     "category": "Streaming player",
     "docs": [
       {
-        "type": "other",
+        "type": "info",
         "lang": "en",
         "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/ma2114_appletv-4k-3gen-info.pdf",
         "bytes": 123204,
-        "checked": "2026-12-10",
-        "title": "Info sheet"
+        "checked": "2026-12-10"
       }
     ],
     "support_url": "https://support.apple.com/en-us/docs/apple-tv/300901"
