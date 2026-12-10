@@ -15,10 +15,10 @@ Read this before a change, then open only the files listed for the feature.
 
 | Feature (user's view) | Route | Files | Tests |
 |---|---|---|---|
-| Home: name search, ZIP lookup, featured scorecard | `/` | `src/home.js`, `src/app.js`, `public/app.js` | `render.test.js` |
+| Home: name search, ZIP lookup (mayor, citywide, borough president), featured scorecard, people grouped by position | `/` | `src/home.js`, `src/app.js`, `public/app.js` | `render.test.js` |
 | Politician overview: score, filters, charts | `/:id/`, `/:id/data.json` | `src/render.js`, `src/filters.js`, `src/charts.js`, `src/score.js` | `render.test.js`, `charts.test.js`, `score.test.js` |
 | Promise item page with sources | `/:id/:item/` | `src/render.js` | `render.test.js` |
-| Member pages (Congress, NYC officials), bills and votes | `/:id/` | `src/member-page.js`, `src/roster-data.js`, `scripts/roster/`, `scripts/congress/` | `member-pages.test.js`, `roster.test.js`, `legislation.test.js` |
+| NYC official pages (Council, borough presidents, citywide). Members of Congress are not on the site | `/:id/` | `src/member-page.js`, `scripts/roster/` | `member-pages.test.js`, `roster.test.js`, `legislation.test.js` |
 | About the score, methodology, credits | `/about-the-score/`, `/methodology/`, `/credits/` | `src/render.js` | `render.test.js` |
 | Share cards (OG images) | `/og/*` | `scripts/build-og.mjs` | `seats-og.test.js` |
 | Private review queue | `/review`, `/review.json` | `src/review.js`, `src/access-jwt.js` | `review.test.js` |

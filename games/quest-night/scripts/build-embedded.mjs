@@ -10,7 +10,7 @@ import { build } from 'esbuild';
 // The asset server inside the embedded worker. A real function so test/embedded-assets.test.js can run it; the build
 // inlines its source into dist-embedded/entry.js. FILES maps a path to { t: content type, b: base64 bytes, e: ETag }.
 // HTML and sw.js revalidate every time; fonts and icons keep a year (not immutable: their names carry no content hash,
-// so a changed file is picked up on reload through the ETag); everything else an hour. An If-None-Match hit is a 304.
+// so a changed file is picked up on reload through the ETag); everything else no-cache. An If-None-Match hit is a 304.
 export function assetServer(FILES) {
   const TYPES_HTML = 'text/html; charset=utf-8';
   // No full CSP yet: the inline scripts in index.html would need hashes first. frame-ancestors only stops framing.
@@ -24,7 +24,7 @@ export function assetServer(FILES) {
       let p = url.pathname === '/' ? '/index.html' : url.pathname;
       const f = FILES[p];
       if (!f) return new Response(bytes(FILES['/404.html'].b), { status: 404, headers: { 'content-type': TYPES_HTML, 'cache-control': 'no-store', ...SECURITY } });
-      const cache = p === '/index.html' || p === '/sw.js' ? 'no-cache' : /^\/(fonts|icons)\//.test(p) ? 'public, max-age=31536000' : 'public, max-age=3600';
+      const cache = p === '/index.html' || p === '/sw.js' ? 'no-cache' : /^\/(fonts|icons)\//.test(p) ? 'public, max-age=31536000' : 'no-cache';
       const headers = { 'content-type': f.t, 'cache-control': cache, etag: f.e, ...SECURITY };
       if (matches(req.headers.get('if-none-match'), f.e)) return new Response(null, { status: 304, headers });
       return new Response(bytes(f.b), { headers });

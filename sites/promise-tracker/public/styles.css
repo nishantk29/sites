@@ -188,18 +188,13 @@ thead th { vertical-align: bottom; }
 .official .nk-official__score { align-self: end; margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--hairline); color: var(--ink-3); font-weight: var(--w-regular); }
 .official--scored { background: var(--surface); border-color: var(--ink); }
 .official--scored:hover { background: var(--surface); border-color: var(--ink); }
-.people__rest { display: grid; gap: var(--s3); }
-.people__grid + .people__rest { margin-top: var(--s7); }
-.people__rest > .sub { margin-bottom: var(--s2); }
+.people__group { display: grid; gap: var(--s3); }
+.people__group + .people__group { margin-top: var(--s7); }
+.people__group > .sub { margin: 0; }
+.people__count { margin-left: var(--s2); font-size: var(--fs-sub); font-weight: 500; color: var(--ink-3); }
 .official--plain { grid-template-rows: auto; padding: var(--s3) var(--s4); column-gap: var(--s3); grid-template-columns: 40px minmax(0, 1fr); }
 .official--plain .nk-official__photo, .official--plain .nk-official__initials { width: 40px; height: 40px; }
 .official__score--on b { font-size: var(--fs-title3); letter-spacing: -0.02em; color: var(--accent); }
-.people__pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s4); margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--hairline); }
-.people__pager .nk-pager { list-style: none; margin: 0; padding: 0; }
-.people__pager .nk-pager a { gap: var(--s2); }
-.pager__gap { color: var(--ink-3); }
-.pager__n, .pager__gap { display: none; }
-.people__pager > .sub { display: none; }
 .people__credits { margin-top: var(--s5); }
 
 /* How it works */
@@ -261,10 +256,6 @@ thead th { vertical-align: bottom; }
 }
 
 @media (min-width: 740px) {
-  .pager__n, .pager__gap { display: list-item; }
-  .pager__gap { display: inline-flex; align-items: center; }
-  .pager__of { display: none; }
-  .people__pager > .sub { display: block; }
   .people__sort { display: block; }
   .bars li { grid-template-columns: 140px minmax(0, 1fr) 44px; gap: var(--s4); }
   .how__steps > li { grid-template-columns: 80px minmax(0, 1fr); }

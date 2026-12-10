@@ -80,7 +80,7 @@ test('partial failure, staleness and PATH fallback are labelled per card', async
 
 test('whole-request failure keeps the page and says it is retrying', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-testid="card"]').first()).toBeVisible();
+  await expect(page.locator('[data-testid="card"][data-status="ok"], [data-testid="card"][data-status="partial"]').first()).toBeVisible({ timeout: 15_000 }); // a first payload, so the failure is an update
   await page.route('**/api/board**', (r) => r.abort());
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect(page.getByText('Couldn’t update arrivals, so these times may be out of date. Check your connection. Trying again every 20 seconds.')).toBeVisible({ timeout: 10_000 });

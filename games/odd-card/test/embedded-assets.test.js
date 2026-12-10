@@ -25,12 +25,12 @@ test('security headers on HTML, assets and 404s', async () => {
   assert.equal(Object.keys(SECURITY_HEADERS).length, 4);
 });
 
-test('cache lifetimes: no-cache on HTML and /sw.js; fonts a year immutable; icons a year; the rest an hour', async () => {
+test('cache lifetimes: no-cache on HTML and /sw.js; fonts a year immutable; icons a year; the rest no-cache', async () => {
   assert.equal(cacheControl('/index.html'), 'no-cache');
   assert.equal(cacheControl('/sw.js'), 'no-cache');
   assert.equal(cacheControl('/fonts/geist-var.woff2'), 'public, max-age=31536000, immutable');
   assert.equal(cacheControl('/icons/icon-512.png'), 'public, max-age=31536000');
-  assert.equal(cacheControl('/js/app.js'), 'public, max-age=3600');
+  assert.equal(cacheControl('/js/app.js'), 'no-cache');
   assert.equal((await get('/')).headers.get('cache-control'), 'no-cache');
   assert.equal((await get('/sw.js')).headers.get('cache-control'), 'no-cache');
 });
@@ -44,7 +44,7 @@ test('ETag on every file; If-None-Match answers 304 with no body, a stale tag ge
     const n = await get('/styles.css', { 'if-none-match': h });
     assert.equal(n.status, 304, h);
     assert.equal(n.headers.get('etag'), '"eee555"');
-    assert.equal(n.headers.get('cache-control'), 'public, max-age=3600');
+    assert.equal(n.headers.get('cache-control'), 'no-cache');
     assert.equal(n.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(await n.text(), '');
   }
