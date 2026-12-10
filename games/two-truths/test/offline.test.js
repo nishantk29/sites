@@ -21,3 +21,8 @@ test('every script module in public/js is cached, so the game works offline', ()
 test('the cache version changed from the starter', () => {
   assert.doesNotMatch(sw, /two-truths-v1'/);
 });
+
+test('the service worker caches only good responses, never a 404 or a server error', () => {
+  const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+  assert.match(sw, /if \(res\.ok\) \{[^}]*c\.put\(/);
+});

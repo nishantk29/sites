@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { newRoom, reduce, viewFor, broadcastPlan, socketsToDrop } from '../public/js/room.js';
+import { newRoom, reduce, viewFor, broadcastPlan, socketsToDrop, TAKEOVER_MS as TAKEOVER } from '../public/js/room.js';
 
 const starter = JSON.parse(readFileSync(new URL('../public/data/categories.json', import.meta.url), 'utf8'));
 const answers = [...starter.categories.flatMap((c) => c.clues.map((x) => x.a)), ...starter.finals.map((f) => f.a)];
@@ -212,4 +212,38 @@ test('rooms saved before this change still work: no seen map, no creator mark', 
   assert.ok(start(s).ok);
   assert.equal(viewFor(s.room, { playerId: s.ps[0] }, new Set([s.host])).lobby.hostAway, null);
   assert.ok(Number.isFinite(viewFor(s.room, { playerId: s.ps[0] }, new Set(), 5).lobby.hostAway), 'a number, never NaN');
+});
+test('after the final scores, a player can leave (RULES: a player can leave once the game ends)', () => {
+  const s = setup(3); start(s);
+  assert.ok(H(s.room, s.host, { type: 'end' }).ok);
+  assert.equal(s.room.game.phase, 'over');
+  assert.deepEqual(reduce(s.room, { playerId: s.ps[0] }, { type: 'leave' }, rng).data, { removed: s.ps[0] });
+  assert.ok(viewFor(s.room, { playerId: s.ps[1] }).game.units.some((u) => u.id === s.ps[0]), 'their score stays on the final board');
+});
+test('after a mid-game takeover, the clue reveals itself once everyone who can still buzz has missed', () => {
+  const s = setup(3); start(s);
+  s.room.seen[s.host] = 0;
+  const now = TAKEOVER + 1;
+  const as = (id, m) => reduce(s.room, { playerId: id, connected: new Set(s.ps), now }, m, rng);
+  assert.ok(as(s.ps[0], { type: 'claimHost' }).ok);
+  let picked = false;
+  for (let col = 0; col < 6 && !picked; col++) for (let row = 0; row < 5 && !picked; row++) {
+    if (!as(s.ps[0], { type: 'pick', col, row }).ok) continue;
+    if (s.room.game.cur.dd) { as(s.ps[0], { type: 'undo' }); continue; }
+    picked = true;
+  }
+  assert.ok(picked);
+  for (const p of [s.ps[1], s.ps[2]]) {
+    assert.ok(as(s.ps[0], { type: 'open' }).ok || s.room.game.cur.open);
+    assert.ok(as(p, { type: 'buzz' }).ok);
+    assert.ok(as(s.ps[0], { type: 'judge', correct: false }).ok);
+  }
+  assert.equal(s.room.game.cur.revealed, true, 'nobody is left to buzz, so the answer shows');
+});
+test('the Host keeps Undo and Fix score on the final scores, where the last judgement decides the winner', () => {
+  const src = readFileSync(new URL('../public/js/game-ui.js', import.meta.url), 'utf8');
+  assert.match(src, /host \? hostTools\(g, api\) : null/);
+  const s = setup(2); start(s);
+  assert.ok(H(s.room, s.host, { type: 'end' }).ok);
+  assert.ok(H(s.room, s.host, { type: 'undo' }).ok, 'the engine can still undo from the final scores');
 });

@@ -97,7 +97,18 @@ export function guessMatches(word, guess) {
   if (!g) return false;
   const bare = (t) => (t.length > 3 && t.endsWith('s') ? t.slice(0, -1) : t);
   if (w === g || bare(w) === bare(g)) return true;
-  return w.length >= 5 && dist1(bare(w), bare(g));
+  // The typo is measured against the word itself (or a plural guess of it), never against the word with its own
+  // last s cut off, which would allow a second change: "Chess" must not accept "chef".
+  return w.length >= 5 && (dist1(w, g) || dist1(w, bare(g)));
+}
+
+// Why the round ended as it did, for the result screen. A vote nobody cast catches nobody; it is not a wrong vote.
+export function outcomeReason(outcome, t) {
+  if (outcome === 'caught') return 'The crew caught the imposter, and the guess was wrong.';
+  if (outcome === 'guessed') return 'The crew caught the imposter, but the imposter guessed the word.';
+  if (t?.tie) return 'The vote was tied, so nobody was caught.';
+  if (t && !t.top?.length) return 'Nobody voted, so nobody was caught.';
+  return 'The crew voted for the wrong player.';
 }
 
 // Points. Crew who named the imposter always get 1. Escape: imposter 3. Right guess: imposter 2. Caught, wrong guess: every crew player 2.

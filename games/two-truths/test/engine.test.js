@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import {
   mulberry32, shuffle, checkNames, normaliseSettings, createGame, currentRound, guessersOf,
   scoreRound, nextPrompt, isFinished, standings, winnerLine, checkCount, timeLeft, formatClock,
@@ -208,4 +209,11 @@ test('a new game uses the settings and starts with zero scores', () => {
   assert.equal(g.rotations, 2);
   assert.deepEqual(g.scores, { Ana: 0, Ben: 0, Cy: 0 });
   assert.equal(g.current, null);
+});
+
+// RULES.md: the round summary shows what each person gained, then the final standings. The last round included.
+test('one phone: the last round’s summary shows before the final standings', () => {
+  const src = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
+  const play = src.slice(src.indexOf('function playView()'), src.indexOf('function playView()') + 400);
+  assert.match(play, /if \(!round\) return state\.step === 'result' && state\.summary \? resultStep\(\) : finalView\(\);/);
 });

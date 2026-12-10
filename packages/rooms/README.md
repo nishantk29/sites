@@ -37,7 +37,7 @@ export const room = makeRoom({
   view(state, playerId, { now }) {},           // what one phone may see (playerId is null for a watcher)
   isOver(state) {},
   lateJoin: 'next',                            // or a function that seats a player mid-round
-  leave(state, id, { now, rng }) {},           // optional: let a player leave mid-round
+  leave(state, id, { now, rng }) {},           // optional: let a player leave mid-round; may return points like act
 });
 ```
 
@@ -60,6 +60,7 @@ and `wrangler.jsonc` gets `"main": "src/worker.js"`, a `ROOM` Durable Object bin
 - A phone that sleeps or drops gets its seat back with its saved token.
 - If the Host's phone is away for 15 seconds, anyone can take over as Host. The person who made the room gets their seat back if they return.
 - Someone who joins mid-round plays from the next round, unless the game seats them at once.
+- Once a round is over (the result screen), anyone may leave or be removed. Mid-round only if the game has a `leave` hook; otherwise the phone says to leave between rounds instead of offering Leave game.
 - Rooms delete themselves 12 hours after the last move.
 
 ## Tests
