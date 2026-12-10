@@ -5,7 +5,8 @@
 // Every value passed in is trusted HTML written by the game (fixed text, never something a player typed).
 
 // opts: { title, tagline, players, mascot (HTML; default the game's icon), setup (HTML), primary, secondary: [] }
-// An action is { label, act, href, note, id, attrs }: act becomes data-act, href makes it a link.
+// An action is { label, act, href, note, id, attrs }: act becomes data-act, href makes it a link. A button is
+// type="button" unless attrs sets its own type (attrs: 'type="submit" form="setup"' submits a setup form).
 export function homeHtml({ title, tagline, players, mascot = '', setup = '', primary, secondary = [] }) {
   const art = mascot || '<img class="f-mascot__icon" src="/icons/favicon.svg" alt="" width="96" height="96">';
   return `<main id="main" class="f-home" tabindex="-1">

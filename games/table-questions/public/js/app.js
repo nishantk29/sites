@@ -262,9 +262,8 @@ let back = 'start';
 
 // The kit top bar is static (index.html). Its help icon opens How to play over whatever is showing, with a way back.
 function openHelp(e) {
-  // In a room the link goes to /help; the room is picked up again on the way back.
-  if (current === 'online') return;
   e?.preventDefault();
+  if (current === 'online') return go('how', 'online');
   if (current !== 'how') go('how', current === 'saved' ? back : current === 'level' ? 'play' : current || 'start');
 }
 

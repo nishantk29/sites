@@ -44,6 +44,10 @@ test('the kit home template and chrome render the fixed order', async () => {
   const at = order.map((c) => html.indexOf(c));
   assert.ok(at.every((i, k) => i > 0 && (k === 0 || i > at[k - 1])), at.join(','));
   assert.doesNotMatch(html, /All games/);
+  // A primary that submits a setup form (Last Letter, Table Questions) keeps its own type instead of type="button".
+  const submit = homeHtml({ title: 'T', tagline: 'L', primary: { label: 'Go', attrs: 'type="submit" form="setup"' } });
+  assert.match(submit, /<button class="f-btn f-btn--primary" type="submit" form="setup">Go<\/button>/);
+  assert.match(html, /<button type="button" class="f-btn f-btn--primary" data-act="p">P<\/button>/);
   const { header, footer } = await import('../packages/game-kit/chrome.mjs');
   const top = header({ name: 'T' });
   assert.match(top, /class="f-header-home" href="\/"><img class="f-header-logo" src="\/icons\/favicon\.svg" alt=""/);

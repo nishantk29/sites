@@ -356,10 +356,9 @@ function playPage() {
       h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: backToListen }, 'Back'));
 
   return h('div', { class: 'play-wrap' },
-    h('div', { class: 'f-header play-bar' },
-      h('p', { class: 'f-header-title' }, 'Last Letter'),
-      h('div', { class: 'f-header-actions' },
-        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'End game'))),
+    // The game's own bar under the kit top bar: just End game (the name is already in the top bar).
+    h('div', { class: 'play-bar' },
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'End game')),
     h('main', { class: 'f-wrap f-wrap--play' },
       h('div', { class: 'f-pane f-pane--lead' },
         h('p', { class: 'note' }, `${game.category}, ${game.timer} seconds a turn`),
