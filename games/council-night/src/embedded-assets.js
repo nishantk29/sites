@@ -30,7 +30,8 @@ const bytes = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
 export function makeAssets(FILES) {
   return { async fetch(req) {
     const url = new URL(req.url);
-    const p = url.pathname === '/' ? '/index.html' : url.pathname;
+    // '/help' is '/help.html', as Workers Static Assets serves it (html_handling: auto-trailing-slash)
+    const p = url.pathname === '/' ? '/index.html' : !FILES[url.pathname] && FILES[`${url.pathname}.html`] ? `${url.pathname}.html` : url.pathname;
     const f = FILES[p];
     if (!f) return new Response(bytes(FILES['/404.html'].b), { status: 404, headers: { ...SECURITY_HEADERS, 'content-type': TYPE_HTML, 'cache-control': 'no-store' } });
     const etag = `"${f.e}"`;

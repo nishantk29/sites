@@ -7,10 +7,10 @@ const pub = new URL('../public/', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, pub), 'utf8');
 const CSS = fs.readdirSync(pub).filter((f) => f.endsWith('.css') && f !== 'print.css');
 
-test('entrance timing is --t-enter: 180ms (as written; no scale knob)', () => {
-  assert.match(read('styles.css'), /--t-enter:180ms/);
-  assert.match(read('redesign.css'), /::view-transition-new\(step\)\{animation:\w+-step-in var\(--t-enter\)/);
-  assert.match(read('redesign.css'), /\.boot [^{]*\{animation:\w+-rise var\(--t-enter\)/);
+test('entrance timing is the kit\'s --f-dur-fast (160ms, as written; no scale knob)', () => {
+  assert.match(read('family.css'), /--f-dur-fast:160ms/);
+  assert.match(read('redesign.css'), /::view-transition-new\(step\)\{animation:\w+-step-in var\(--f-dur-fast\)/);
+  assert.match(read('redesign.css'), /\.boot [^{]*\{animation:\w+-rise var\(--f-dur-fast\)/);
 });
 
 test('no keyframes animate layout properties', () => {
@@ -24,11 +24,11 @@ test('the first room view over the connecting placeholder does not start a secon
 });
 
 test('partitions use the divider tokens and whole-pixel borders', () => {
-  // one theme block since the paper look (2026-12-09), so the aliases are declared once
-  assert.ok((read('styles.css').match(/--divider:var\(--rule\);--divider-strong:var\(--rule-strong\);/g) || []).length >= 1);
+  // the design standard (2026-12-10): no aliases of their own, partitions are the kit's ink
+  assert.doesNotMatch(read('styles.css'), /--divider:|--rule:/);
   for (const f of CSS) {
     const c = read(f);
-    assert.doesNotMatch(c, /border(-top|-bottom|-left|-right)?(-color)?:\s*(\d+px solid )?var\(--rule\)[;}]/, f);
+    assert.doesNotMatch(c, /border(-top|-bottom|-left|-right)?(-color)?:\s*(\d+px solid )?var\(--(rule|divider)\)[;}]/, f);
     if (!(f === 'setup.css' && /gs-/.test(c))) assert.doesNotMatch(c, /border[\w-]*:\s*(0?\.5|1\.5)px/, f);
   }
 });

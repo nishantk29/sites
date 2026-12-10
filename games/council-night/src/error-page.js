@@ -3,7 +3,7 @@
 import { errorBody, CRASH } from '../public/js/error-screen.js';
 import { SECURITY_HEADERS } from './embedded-assets.js';
 
-const CSS = `@media (prefers-reduced-motion:no-preference){.err-page .pane{animation:err-rise 280ms var(--ease-out) both}.err-page .pane.side{animation-delay:40ms}.err-page .err-actions{animation:err-rise 280ms var(--ease-out) 80ms both}}
+const CSS = `@media (prefers-reduced-motion:no-preference){.err-page .f-card{animation:err-rise 280ms var(--f-ease) both}}
 @keyframes err-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}`;
 
 export const ERRORS = {
@@ -30,12 +30,12 @@ export const errorPage = ({ status = 404, title, line } = {}) => {
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/transit.css">
-<link rel="stylesheet" href="/redesign.css">
 <style>${CSS}</style>
 </head>
-<body>
+<body class="f-std">
+<a class="f-skip" href="#main">Skip to content</a>
 <div id="app">${errorBody({ title: title || d.title, line: line || d.line })}</div>
+<footer class="f-footer"><div class="f-footer__in"><p class="f-muted">A Game Night game by Hate the Spurs. <a href="/fonts/LICENSE-geist.txt">Font licence</a></p></div></footer>
 </body>
 </html>
 `;

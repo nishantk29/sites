@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '2a36cdb9ea';
+const VERSION = '3a5f2c9d24';
 const PREFIX = 'council-';
 const CACHE = PREFIX + VERSION;
 
@@ -13,14 +13,9 @@ const PRECACHE = [
   '/404.html',
   '/family.css',
   '/fonts/LICENSE-geist.txt',
-  '/fonts/alegreya-italic-print.woff2',
-  '/fonts/alegreya-sans-400-print.woff2',
-  '/fonts/alegreya-sans-700-print.woff2',
-  '/fonts/big-shoulders-display-core.woff2',
-  '/fonts/big-shoulders-display-ext.woff2',
   '/fonts/geist-var.woff2',
-  '/fonts/special-elite-400-print.woff2',
   '/fx.css',
+  '/help.html',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',
   '/icons/favicon.svg',
