@@ -13,14 +13,15 @@ export const GN_ICON = homeIcon('f-family-link__icon');
 export const HELP_ICON = helpIcon('f-help-link__icon');
 
 // name: the game's name. logo: its icon (default /icons/favicon.svg). The logo and name link to the game's home.
-// family: false leaves out the Game Night link (the Game Night hub itself, which would link to itself).
+// family: false leaves out the Game Night link (the Game Night hub itself, which would link to itself);
+// family: 'sites' swaps it for the sites link ("All sites"), which is what the Game Night hub shows.
 // The Game Night link is the shared family link: an outlined house and the visible label "Game Night" (hidden under
 // 360px, where it stays the link's accessible name). Help is an icon with an accessible name.
 export function header({ name, logo = '/icons/favicon.svg', family = true }) {
-  const fam = FAMILY.games;
+  const fam = family === 'sites' ? FAMILY.sites : FAMILY.games;
   return `<header class="f-header f-header--game"><div class="f-header__in">`
     + `<a class="f-header-home" href="/"><img class="f-header-logo" src="${esc(logo)}" alt="" width="32" height="32"><span class="f-header-title">${esc(name)}</span></a>`
-    + (family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="All the games on Game Night">${GN_ICON}<span class="f-family-link__label">${fam.label}</span></a>` : '')
+    + (family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${GN_ICON}<span class="f-family-link__label">${fam.label}</span></a>` : '')
     + `<a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ">${HELP_ICON}</a>`
     + `</div></header>`;
 }

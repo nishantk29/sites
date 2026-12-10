@@ -9,6 +9,9 @@
     "games/last-letter",
     "games/table-questions"
   ],
+  "hubs": [
+    "games/hub"
+  ],
   "pending": {
     "games/bluff-dice": [
       "js: back-stack",
@@ -49,6 +52,13 @@
       "js: leave-guard",
       "js: save-resume",
       "public/styles.css: control-height",
+      "public/styles.css: type-scale"
+    ],
+    "games/hub": [
+      "public/footer.js: chrome-markup",
+      "public/index.html: chrome-markup",
+      "public/styles.css: control-height",
+      "public/styles.css: small-text",
       "public/styles.css: type-scale"
     ]
   }
