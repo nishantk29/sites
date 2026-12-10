@@ -5,9 +5,9 @@ import { loadGames } from './lib.mjs';
 
 const odd = () => loadGames().find((g) => g.id === 'odd');
 
-test('The Odd Card says 4 to 12 players, host included, and its filter range is 4 to 12', () => {
+test('The Odd Card says 4-12 players, host included, and its filter range is 4 to 12', () => {
   const g = odd();
-  assert.equal(g.players, '4 to 12 players');
+  assert.equal(g.players, '4-12 players');
   assert.doesNotMatch(g.players, /Host/);
   assert.equal(g.min, 4);
   assert.equal(g.max, 12);

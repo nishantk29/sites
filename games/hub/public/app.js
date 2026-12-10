@@ -27,6 +27,21 @@
   // the JavaScript-only controls appear now; without JavaScript they stay hidden and every box still shows
   for (const el of [search, pickBtn, toggle, count]) el.hidden = false;
 
+  // Even columns: the last visible card spans whatever is left of its row, so the right edge is never ragged. The column
+  // count comes from the grid itself (container queries set it); filtered-out cards are hidden, so this runs after every filter.
+  function fitLast() {
+    for (const list of [shelf, helperShelf]) {
+      if (!list) continue;
+      const lis = [...list.children].filter((li) => !li.hidden);
+      list.dataset.fit = '';
+      lis.forEach((li) => { li.style.gridColumn = ''; });
+      const cols = getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length;
+      const span = S.lastSpan(lis.length, cols);
+      if (span > 1) lis[lis.length - 1].style.gridColumn = `span ${span}`;
+    }
+  }
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fitLast).observe(shelf);
+
   function apply() {
     let shown = 0;
     boxes.forEach((a, i) => {
@@ -35,7 +50,8 @@
       if (ok) shown++;
       else a.classList.remove('picked'); // a pick that a filter hides is no longer the pick
     });
-    count.textContent = S.describe(shown, state);
+    count.textContent = S.describe(shown, state, helpers.length);
+    fitLast();
     empty.hidden = shown > 0;
     pickBtn.disabled = shown === 0;
   }
