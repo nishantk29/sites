@@ -132,7 +132,7 @@ function onView(v) {
   const g = v.game, id = v.me.id;
   if (old && g) {
     const was = old.game || {};
-    if ((v.phase === 'clues' && g.speaker === id && (was.speaker !== id || old.phase !== 'clues')) || (v.phase === 'vote' && old.phase !== 'vote') || (v.phase === 'guess' && g.accused === id && old.phase !== 'guess')) buzz();
+    if ((v.phase === 'clues' && g.speaker === id && (was.speaker !== id || old.phase !== 'clues')) || (v.phase === 'vote' && old.phase !== 'vote') || (v.phase === 'tievote' && g.dealer === id && old.phase !== 'tievote') || (v.phase === 'guess' && g.accused === id && old.phase !== 'guess')) buzz();
   }
   deps.render();
 }
@@ -187,7 +187,7 @@ function lobbyBody(v) {
     <h2 class="mid" id="pl-mode-h">Mode</h2><div class="seg" role="radiogroup" aria-labelledby="pl-mode-h" aria-describedby="pl-help-mode">${seg('classic', 'Classic', 'The Odd Card sees only the category, and everyone else sees the word.')}${seg('grid', 'Grid', 'Everyone sees the same 16 words, and the secret word is one of them.')}</div>
     ${helpHTML('pl-help-mode', st.mode === 'grid' ? 'Everyone sees the same 16 words, and the secret word is one of them.' : 'The Odd Card sees only the category. Everyone else sees the word.', 'In Grid, the accused Odd Card taps one of the 16 words to guess. In Classic, the Host says whether the guess was right.', 'mode')}
     ${deal ? '' : `<h2 class="mid" id="pl-laps-h">Clue laps</h2><div class="stepper" role="group" aria-labelledby="pl-laps-h" aria-describedby="pl-help-laps"><button data-pa="lminus" aria-label="Fewer laps" ${st.laps <= E.MIN_LAPS ? 'disabled' : ''}>−</button><output>${st.laps}</output><button data-pa="lplus" aria-label="More laps" ${st.laps >= E.MAX_LAPS ? 'disabled' : ''}>+</button><span class="pill">${lapsWord(st.laps)}</span></div>
-    ${helpHTML('pl-help-laps', 'How many times the clues go round the table.', `A lap is one clue from every player. More laps give everyone more to go on, and make the round longer. Pick ${E.MIN_LAPS} to ${E.MAX_LAPS}. Two is the default.`, 'clue laps')}
+    ${helpHTML('pl-help-laps', 'How many times the clues go round the table.', 'A lap is one clue from every player. More laps give everyone more to go on, and make the round longer. Pick as many as you like. Two is the default. During the clues you can also add a lap or go to the vote early.', 'clue laps')}
     <h2 class="mid" id="pl-target-h">Play to</h2><div class="stepper" role="group" aria-labelledby="pl-target-h" aria-describedby="pl-help-target"><button data-pa="tminus" aria-label="Lower target" ${v.settings.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output>${v.settings.target}</output><button data-pa="tplus" aria-label="Raise target" ${v.settings.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button><span class="pill">points</span></div>
     ${helpHTML('pl-help-target', 'The first player to reach this score wins the game.', `The range is ${E.MIN_TARGET} to ${E.MAX_TARGET} points. If two players reach it together, the game goes on with a tiebreak round.`, 'the target score')}`}`
     : `<p class="note">${v.settings.mode === 'grid' ? 'Grid' : 'Classic'} mode, ${deal ? 'deal only' : `first to ${v.settings.target} points, ${E.lapsLabel(v.settings.laps)} of clues`}. Waiting for the Host to start.</p>`;
@@ -211,8 +211,21 @@ function cluesBody(v) {
   const g = v.game, mine = g.speaker === v.me.id;
   return cardSlot(v) + stage('teal', `<span class="eyebrow">${g.laps === 1 ? 'Clues' : `Clues, lap ${g.lap} of ${g.laps}`}</span><div class="big">${mine ? 'You’re up' : nm(v, g.speaker)}</div>
     <div class="lines"><p class="line"><b>${mine ? 'Say one word that hints at the secret word. Don’t say the word itself.' : `${nm(v, g.speaker)}, your clue.`}</b></p></div>
-    <p class="note">Clue ${g.turn + 1} of ${g.turns}, going ${g.dir} from ${nm(v, g.start)}${g.next ? `. Up next: ${nm(v, g.next)}` : '. This is the last clue, then the vote'}.</p>`)
+    <p class="note">Clue ${g.turn + 1} of ${g.turns}, going ${g.dir} from ${nm(v, g.start)}${g.next ? `. Up next: ${nm(v, g.next)}` : '. This is the last clue, then the vote'}.</p>
+    ${isHost(v) ? `<div class="row2"><button class="pbtn" data-pa="moreLap" ${g.laps >= E.MAX_LAPS ? 'disabled' : ''}>One more lap</button><button class="pbtn" data-pa="toVote">Go to the vote</button></div>` : ''}`)
     + gridBox(g, false);
+}
+
+// A tie for the most votes: the dealer (who gave the first clue) picks one of the tied players. The Host can pick for a
+// dealer who plays on the Host's phone or isn't connected.
+function tieVoteBody(v) {
+  const g = v.game, mine = g.dealer === v.me.id, dealer = v.players.find(p => p.id === g.dealer);
+  const forDealer = !mine && isHost(v) && (!!dealer?.local || !dealer?.online);
+  const tally = Object.entries(g.tally || {}).sort((a, b) => b[1] - a[1]).map(([id, c]) => `${nm(v, id)} ${c}`).join(', ');
+  const btns = `<div class="players">${g.tied.map(id => `<button class="pbtn" data-pa="breakTie" data-id="${id}">${nm(v, id)}</button>`).join('')}</div>`;
+  const line = mine ? 'You gave the first clue, so you pick who is accused.' : `${nm(v, g.dealer)} gave the first clue, so they pick who is accused.`;
+  return cardSlot(v) + stage('gold', `<span class="eyebrow">Tie vote</span><div class="big">${mine ? 'You pick' : nm(v, g.dealer)}</div><div class="lines"><p class="line"><b>${line}</b></p></div>
+    ${tally ? `<p class="note"><b>Votes:</b> ${tally}.</p>` : ''}${mine ? btns : forDealer ? `<p class="note">${dealer?.local ? `Pass the phone to ${nm(v, g.dealer)}.` : `${nm(v, g.dealer)} isn’t connected, so you can pick for them.`}</p>${btns}` : `<p class="note">Waiting for ${nm(v, g.dealer)}.</p>`}`);
 }
 
 function tableBody(v) {
@@ -236,8 +249,9 @@ function voteBody(v) {
 function revealBody(v) {
   const g = v.game, tally = Object.entries(g.tally || {}).sort((a, b) => b[1] - a[1]).map(([id, c]) => `${nm(v, id)} ${c}`).join(', ');
   const votes = tally ? `<p class="note"><b>Votes:</b> ${tally}.</p>` : '';
-  if (g.accused === null) return stage('teal', `<span class="eyebrow">Reveal</span><div class="big">Tie</div><div class="lines"><p class="line"><b>No one is accused. Every Odd Card escapes.</b></p></div>${votes}`);
-  return stage(g.accusedOdd ? 'felt' : 'red', `<span class="eyebrow">Reveal</span><div class="big">${nm(v, g.accused)}</div><p class="mid">${g.accusedOdd ? 'Odd Card' : 'Word Holder'}</p>${votes}`);
+  if (g.accused === null) return stage('teal', `<span class="eyebrow">Reveal</span><div class="big">No one</div><div class="lines"><p class="line"><b>No votes. No one is accused. Every Odd Card escapes.</b></p></div>${votes}`);
+  const tie = g.tied ? `<p class="note">Tie vote. ${nm(v, g.dealer)} picked ${nm(v, g.accused)}.</p>` : '';
+  return stage(g.accusedOdd ? 'felt' : 'red', `<span class="eyebrow">Reveal</span><div class="big">${nm(v, g.accused)}</div><p class="mid">${g.accusedOdd ? 'Odd Card' : 'Word Holder'}</p>${tie}${votes}`);
 }
 
 function guessBody(v) {
@@ -300,7 +314,7 @@ export function html() {
   if (P.step === 'entry') return entryHTML();
   if (!P.view) return P.step === 'room' ? `<main class="wrap"><div class="screen">${stage('spy', `<span class="eyebrow">Room ${esc(P.code)}</span><h1 class="mid">${P.conn ? 'Joining the room…' : 'Connecting to the room…'}</h1>${err()}`)}</div><div class="dock"><button class="mbtn" data-pa="leave" style="justify-content:center">Leave game</button></div></main>` : joinHTML();
   const v = P.view, g = v.game;
-  const body = { lobby: lobbyBody, pass: passBody, clues: cluesBody, table: tableBody, vote: voteBody, reveal: revealBody, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody, ended: endedBody }[v.phase]?.(v) || '';
+  const body = { lobby: lobbyBody, pass: passBody, clues: cluesBody, table: tableBody, vote: voteBody, tievote: tieVoteBody, reveal: revealBody, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody, ended: endedBody }[v.phase]?.(v) || '';
   const dock = morePillHtml({ label: 'Menu', act: 'pmenu' }) + (v.phase === 'ended' ? `<button class="next" data-pa="leave">The Odd Card home</button>` : dockFor(v)); // the menu pill rides above Next
   const bar = `<div class="bar">${g ? `<span class="pill gold">Round ${g.round}</span>${g.play === 'deal' ? '<span class="pill">Deal only</span>' : `<span class="pill">First to ${g.target}</span>`}` : `<span class="pill gold">Room ${esc(v.code)}</span>`}${P.conn ? '' : '<span class="pill">Reconnecting…</span>'}</div>`;
   return `<main class="wrap" data-phase="${v.phase}">${bar}<div class="screen">${P.err && v.phase !== 'lobby' ? err() : ''}${body}${v.phase === 'lobby' ? err() : ''}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
@@ -384,6 +398,9 @@ const A = {
   vote: el => send({ type: 'vote', id: el.dataset.id, ...(el.dataset.as ? { as: el.dataset.as } : {}) }),
   localReady: () => send({ type: 'ready', for: P.view.localPass?.id }),
   closeVote: () => send({ type: 'closeVote' }),
+  breakTie: el => send({ type: 'breakTie', id: el.dataset.id }),
+  moreLap: () => send({ type: 'moreLap' }),
+  toVote: () => send({ type: 'toVote' }),
   next: () => send({ type: 'next' }),
   guess: () => { const t = P.guess.trim(); if (!t) return flash('Type your guess first.'); send({ type: 'guess', text: t }); },
   gridguess: el => send({ type: 'guess', word: el.dataset.word }),

@@ -68,19 +68,20 @@ function reseat(room, seats) {
   return ok();
 }
 
-// Everyone has voted (or the Host closed the vote): most votes is accused, a tie accuses no one.
+// Everyone has voted (or the Host closed the vote): most votes is accused. A tie for the most goes to the dealer
+// (tied lists the players in it); no votes at all accuses no one.
 export function tallyVotes(room) {
   const counts = {};
   Object.values(room.votes).forEach(id => { counts[id] = (counts[id] || 0) + 1; });
   const top = Math.max(0, ...Object.values(counts));
   const leaders = Object.keys(counts).filter(id => counts[id] === top);
-  return { counts, accused: top > 0 && leaders.length === 1 ? leaders[0] : null };
+  return { counts, accused: top > 0 && leaders.length === 1 ? leaders[0] : null, tied: top > 0 && leaders.length > 1 ? leaders : null };
 }
 
 function closeVote(room) {
-  const { counts, accused } = tallyVotes(room);
-  const seat = accused === null ? null : seatOf(room, accused);
-  if (!step(room, { type: 'VOTE', seat })) return err('The vote is already closed.');
+  const { counts, accused, tied } = tallyVotes(room);
+  const action = tied ? { type: 'VOTE', tied: tied.map(id => seatOf(room, id)) } : { type: 'VOTE', seat: accused === null ? null : seatOf(room, accused) };
+  if (!step(room, action)) return err('The vote is already closed.');
   room.phase = room.game.phase;
   room.tally = counts;
   room.votes = {};
@@ -152,7 +153,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
         if (!Number.isInteger(msg.target) || msg.target < E.MIN_TARGET || msg.target > E.MAX_TARGET) return err(`The target must be ${E.MIN_TARGET} to ${E.MAX_TARGET} points.`);
         room.settings.target = msg.target;
       }
-      if (msg.laps !== undefined) { if (!E.validLaps(msg.laps)) return err(`Clue laps are ${E.MIN_LAPS}–${E.MAX_LAPS}.`); room.settings.laps = msg.laps; }
+      if (msg.laps !== undefined) { if (!E.validLaps(msg.laps)) return err('Clue laps must be a whole number, 1 or more.'); room.settings.laps = msg.laps; }
       if (msg.play !== undefined) { if (!E.PLAYS.includes(msg.play)) return err('Pick Full game or Deal only.'); room.settings.play = msg.play; }
       return ok();
     }
@@ -240,6 +241,26 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       if (Object.keys(room.votes).length >= room.order.length) return closeVote(room);
       return ok();
     }
+    case 'breakTie': { // the dealer (or the Host, for a dealer on the Host's phone or away) picks one of the tied players
+      if (room.phase !== 'tievote') return err('There is no tie to break.');
+      if (mySeat !== E.dealerOf(g) && !isHost) return err(`Only ${g.names[E.dealerOf(g)]} can break the tie.`);
+      const target = byId(room, msg.id);
+      if (!target || !step(room, { type: 'BREAK_TIE', seat: seatOf(room, target.id) })) return err('Pick one of the tied players.');
+      room.phase = room.game.phase;
+      return ok();
+    }
+    case 'moreLap': { // Host: one more lap of clues, at any point in the clue round
+      const e = hostOnly(); if (e) return e;
+      if (room.phase !== 'clues') return err('It isn’t the clue round.');
+      if (!step(room, { type: 'MORE_LAP' })) return err('Couldn’t add a lap.');
+      return ok();
+    }
+    case 'toVote': { // Host: stop the clues and vote now
+      const e = hostOnly(); if (e) return e;
+      if (room.phase !== 'clues') return err('It isn’t the clue round.');
+      step(room, { type: 'TO_VOTE' }); room.phase = room.game.phase; room.votes = {};
+      return ok();
+    }
     case 'closeVote': {
       const e = hostOnly(); if (e) return e;
       if (room.phase !== 'vote') return err('It isn’t time to vote.');
@@ -291,19 +312,22 @@ export function viewForPlayer(room, playerId, connected = new Set()) {
   const mySeat = room.order.indexOf(playerId);
   const done = RESULT_PHASES.includes(room.phase);
   view.game = {
-    round: r.no, mode: r.mode, play: E.playOf(g), laps: E.lapsOf(g), target: E.playOf(g) === 'deal' ? null : g.target, category: r.category, oddCount: r.spyCount,
+    round: r.no, mode: r.mode, play: E.playOf(g), laps: E.roundLaps(g), target: E.playOf(g) === 'deal' ? null : g.target, category: r.category, oddCount: r.spyCount,
     grid: r.mode === 'grid' ? r.grid : null,
     scores: Object.fromEntries(room.order.map((id, i) => [id, g.scores[i]])),
     ready: room.phase === 'pass' ? Object.keys(room.ready) : null, total: n,
     tiebreak: g.tiebreak ? g.tiebreak.map(seatId) : null,
   };
-  if (['clues', 'vote', 'reveal', 'guess', ...RESULT_PHASES].includes(room.phase)) {
+  if (['clues', 'vote', 'tievote', 'reveal', 'guess', ...RESULT_PHASES].includes(room.phase)) {
     view.game.start = seatId(r.start); view.game.dir = E.dirName(r.dir);
   }
   if (room.phase === 'clues') {
     view.game.turn = r.turn; view.game.turns = E.clueTurns(g); view.game.lap = Math.floor(r.turn / n) + 1;
     view.game.speaker = seatId(E.clueSeat(r, n, r.turn));
     view.game.next = r.turn < E.clueTurns(g) - 1 ? seatId(E.clueSeat(r, n, r.turn + 1)) : null;
+  }
+  if (room.phase === 'tievote') {
+    view.game.tied = r.tied.map(seatId); view.game.dealer = seatId(E.dealerOf(g)); view.game.tally = room.tally;
   }
   if (room.phase === 'vote') {
     view.game.voted = Object.keys(room.votes); view.game.myVote = room.votes[playerId] || null;
@@ -313,6 +337,7 @@ export function viewForPlayer(room, playerId, connected = new Set()) {
   if (['reveal', 'guess', ...RESULT_PHASES].includes(room.phase)) {
     view.game.accused = seatId(r.accused);
     view.game.accusedOdd = r.accused !== null && r.spies.includes(r.accused);
+    view.game.tied = r.tied ? r.tied.map(seatId) : null; view.game.dealer = seatId(E.dealerOf(g));
     view.game.tally = room.tally;
   }
   if (room.phase === 'guess') view.game.guessText = room.guessText;
