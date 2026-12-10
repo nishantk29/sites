@@ -160,7 +160,7 @@ test('everyone tells once per rotation, then the game ends with standings and a 
   assert.equal(t.r.game.round, 1);
 });
 
-test('someone who joins mid-game votes straight away and gets a turn to tell', () => {
+test('someone who joins during a vote votes from the next round, the vote doesn’t wait for them, and they get a turn to tell', () => {
   const t = started(3);
   told(t, 0);
   const out = room.reduce(t.r, {}, { type: 'join', name: 'Late' }, 0, seq(0.5));
@@ -168,9 +168,14 @@ test('someone who joins mid-game votes straight away and gets a turn to tell', (
   const late = out.data.playerId;
   t.all.add(late);
   say(t, t.ids[1], { type: 'ready' });
-  assert.equal(say(t, late, { type: 'vote', pick: 0 }).ok, true);
+  assert.match(say(t, late, { type: 'vote', pick: 0 }).error, /next round/);
   assert.equal(look(t, late).game.total, 4);
   assert.equal(t.r.game.queue.at(-1), late);
+  for (const id of t.ids.slice(1)) say(t, id, { type: 'vote', pick: 0 });
+  assert.equal(t.r.game.phase, 'reveal', 'the answer shows once everyone who heard the questions has voted');
+  assert.ok(!t.r.game.result.wrong.includes(late) && !t.r.game.result.right.includes(late));
+  say(t, t.ids[0], { type: 'next', round: t.r.game.round });
+  assert.ok(look(t, late).game.guessers.includes(late), 'a guesser from the next round');
 });
 
 test('if the storyteller leaves, the next storyteller starts; a vote waiting on a leaver shows the answer', () => {

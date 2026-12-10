@@ -11,8 +11,9 @@ export const ROOM_DEFAULT_TIMER = 15;
 export const WORD_MAX = 30;
 export const WORDS_SHOWN = 8;
 // A phone works out the time from the server's clock, a little late, so a word typed as its clock hits zero
-// still counts if it reaches the server within this long.
-const CLOCK_SLACK = 1000;
+// still counts if it reaches the server within this long. Time's up waits out the same slack, so another phone's
+// report can't end the turn before a late word arrives.
+export const CLOCK_SLACK = 1000;
 const START_LETTERS = LETTERS.split('').filter((l) => !'QXZ'.includes(l));
 
 // Letters only, for comparing words and finding their first and last letters: "Café-au-lait" -> "CAFEAULAIT".
@@ -106,7 +107,7 @@ export function act(state, action, { now }) {
     case 'timeout':
       // Any phone may report the time is up; the first report for this turn counts, the rest do nothing.
       if (action.seq !== state.seq) return { state };
-      if (now < state.deadline) return { error: 'There is still time on the clock.' };
+      if (now < state.deadline + CLOCK_SLACK) return { error: 'There is still time on the clock.' };
       return { state: loseLife(state, state.turn, 'timeout', now) };
     case 'challenge': {
       const lw = state.lastWord;
@@ -183,5 +184,10 @@ export const room = makeRoom({
   view: (state, playerId) => viewGame(state, playerId),
   isOver: (state) => state.status === 'over',
   roundWord: 'game',
-  leave: (state, id, { now }) => leaveGame(state, id, now),
+  // A leave that leaves one player wins them the game, and the point, as if they had outlasted everyone.
+  leave(state, id, { now }) {
+    const r = leaveGame(state, id, now);
+    if (r.state.status === 'over' && state.status === 'playing' && r.state.winner) return { state: r.state, points: { [r.state.winner]: 1 } };
+    return r;
+  },
 });

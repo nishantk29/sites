@@ -25,7 +25,9 @@ export function settings(current, input) {
   return next;
 }
 
-const guessers = (state) => state.players.filter((p) => p.id !== state.teller).map((p) => p.id);
+// Everyone but the storyteller, except someone who joined while this vote was under way: they heard none of the
+// questions, so they vote from the next round (RULES.md 7), and the vote doesn't wait for them.
+const guessers = (state) => state.players.filter((p) => p.id !== state.teller && !(p.from > state.round)).map((p) => p.id);
 // A phone's clock can run a little ahead of the server's, so a vote sent as its clock hits zero still counts.
 const CLOCK_SLACK = 1000;
 const votingOpen = (state, now, slack = 0) => state.phase === 'ask' && (state.voting || now >= state.deadline - slack);
@@ -97,6 +99,7 @@ export function act(state, action, { now, rng }) {
     case 'vote': {
       if (!votingOpen(state, now, CLOCK_SLACK)) return { error: 'Voting opens when the timer ends or someone taps Ready to vote.' };
       if (me === state.teller) return { error: 'The storyteller does not vote.' };
+      if (!guessers(state).includes(me)) return { error: 'You joined during this vote. You vote from the next round.' };
       if (!OPTIONS.includes(action.pick)) return { error: 'Pick statement 1, 2 or 3.' };
       const next = { ...state, voting: true, votes: { ...state.votes, [me]: action.pick } };
       return { state: allVoted(next) ? reveal(next) : next };
@@ -155,7 +158,7 @@ export function joinGame(state, player) {
   return {
     state: {
       ...state,
-      players: [...state.players, { id: player.id, name: player.name }],
+      players: [...state.players, state.phase === 'ask' ? { id: player.id, name: player.name, from: state.round + 1 } : { id: player.id, name: player.name }],
       queue: [...state.queue, player.id],
       scores: { ...state.scores, [player.id]: 0 },
     },

@@ -145,3 +145,30 @@ test('players can leave mid-round only when the game allows it', async () => {
   assert.equal(t2.host.last().lobby.players.length, 1);
   assert.equal(t2.H.room.game.order.length, 1);
 });
+
+test('a finished round counts as between rounds: players can leave or be removed, and are not dealt in again', async () => {
+  const { H, host, ben } = await table();
+  const cal = H.phone(); await cal.say({ type: 'hello', join: 'Cal' });
+  await host.say({ type: 'start' });
+  assert.equal(ben.last().me.canLeave, false, 'mid-round, a game with no leave hook says so');
+  for (const p of [host, ben, cal]) await p.say({ type: 'pass' });
+  assert.equal(ben.last().over, true);
+  assert.equal(ben.last().me.canLeave, true);
+  await ben.say({ type: 'leave' });
+  assert.deepEqual(host.last().lobby.players.map((p) => p.name), ['Ana', 'Cal']);
+  await host.say({ type: 'kick', id: cal.last('joined').playerId });
+  assert.deepEqual(host.last().lobby.players.map((p) => p.name), ['Ana']);
+  const dee = H.phone(); await dee.say({ type: 'hello', join: 'Dee' });
+  await host.say({ type: 'start' });
+  assert.deepEqual(H.room.game.order, [host.last('joined').playerId, dee.last('joined').playerId]);
+});
+
+test('a leave that ends the game can give the winner the point', async () => {
+  const game = secretGame({ leave: (s, id) => ({ state: { ...s, done: true }, points: { [s.order.find((x) => x !== id)]: 1, [id]: 5 } }) });
+  const { host, ben } = await table(game);
+  await host.say({ type: 'start' });
+  await ben.say({ type: 'leave' });
+  const me = host.last().lobby.players[0];
+  assert.equal(me.name, 'Ana');
+  assert.equal(me.score, 1);
+});

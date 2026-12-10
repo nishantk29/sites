@@ -186,6 +186,12 @@ function voteStep(v, g) {
       bottom(btn('Show the answer now', 'on-reveal', 'primary')),
     ]];
   }
+  if (me && !g.guessers.includes(me)) {
+    return [[title('Votes coming in'), statementList(g)], [
+      h('p', { class: 'note', role: 'status' }, `You joined during this vote, so you vote from the next round. ${count}`),
+      h('div', { class: 'spacer' }),
+    ]];
+  }
   const lead = [
     title('Which one is the lie?'),
     h('p', { class: 'lede' }, g.myVote === null ? `Pick the statement you think ${g.tellerName} made up. You can change your vote until the answer shows.` : 'Your vote is in. You can change it until the answer shows.'),

@@ -74,5 +74,10 @@ export const room = makeRoom({
   },
   view: (state, playerId) => viewGame(state, playerId),
   isOver: (state) => state.phase === 'done',
-  leave: (state, id) => leaveGame(state, id),
+  // The last cup left wins, so a leave that ends the game gives its winner the point, as Continue would.
+  leave(state, id) {
+    const r = leaveGame(state, id);
+    const points = state.phase !== 'done' && r.state.phase === 'done' && r.state.winnerId ? { [r.state.winnerId]: 1 } : undefined;
+    return { state: r.state, points };
+  },
 });

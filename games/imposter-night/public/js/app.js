@@ -367,7 +367,7 @@ function guessScreen(v, meId, isLocal) {
 
 function resultScreen(v, scores, isLocal) {
   const r = v.result, crew = r.winner === 'crew';
-  const why = { caught: 'The crew caught the imposter, and the guess was wrong.', guessed: 'The crew caught the imposter, but the imposter guessed the word.', escaped: v.tally?.tie ? 'The vote was tied, so nobody was caught.' : 'The crew voted for the wrong player.' }[r.outcome];
+  const why = E.outcomeReason(r.outcome, v.tally);
   const order = [...v.players].sort((a, b) => (scores[b.id] || 0) - (scores[a.id] || 0));
   return screen([
     h('section', { class: `card verdict${crew ? '' : ' imposter'}`, 'aria-label': 'Result' },

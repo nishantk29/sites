@@ -163,7 +163,11 @@ export function roomMenu(client, { onLeave } = {}) {
   if (!v) return null;
   return h('div', { class: 'rm-actions rm-menu' },
     v.me?.host && v.phase === 'play' && !v.over ? btn(`End this ${v.lobby.roundWord || 'round'}`, () => { if (confirm(`End this ${v.lobby.roundWord || 'round'} for everyone and go back to the lobby?`)) client.send({ type: 'lobby' }); }) : null,
-    btn('Leave game', () => { if (confirm('Leave this game?')) { client.leave(); onLeave?.(); } }));
+    // Mid-round in a game where players leave only between rounds, the server would refuse, and this phone would
+    // still forget the room and leave a seat with no phone behind it. Say when they can leave instead.
+    v.me && v.me.canLeave === false
+      ? h('p', { class: 'rm-status' }, `You can leave between ${v.lobby.roundWord || 'round'}s.`)
+      : btn('Leave game', () => { if (confirm('Leave this game?')) { client.leave(); onLeave?.(); } }));
 }
 
 // This phone's settings: animations, vibration, sound, keep screen on. Changes apply at once.

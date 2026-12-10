@@ -235,7 +235,8 @@ const playScreen = (lead, side) => screen(lead, side, { play: true, top: playBar
 
 function playView() {
   const round = currentRound(state.game);
-  if (!round) return finalView();
+  // After the last round is scored there is no round left, but its summary still shows before the final standings.
+  if (!round) return state.step === 'result' && state.summary ? resultStep() : finalView();
   switch (state.step) {
     case 'prompt': return promptStep(round);
     case 'discuss': return discussStep(round);

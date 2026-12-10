@@ -104,7 +104,8 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       return ok({ removed: msg.id });
     }
     case 'leave': {
-      if (room.phase !== 'lobby' && !me.waiting && !me.host) return err('You can leave once this game ends. Your score stays on the board until then.');
+      // The final scores keep phase 'play' until the Host goes back to the lobby, but the game has ended by then.
+      if (room.phase !== 'lobby' && !me.waiting && !me.host && g?.phase !== 'over') return err('You can leave once this game ends. Your score stays on the board until then.');
       room.players.splice(room.players.indexOf(me), 1); delete room.seen[me.id];
       if (me.host) {
         const next = room.players.find((p) => connected.has(p.id) && !p.waiting) || room.players.find((p) => !p.waiting) || room.players[0];
@@ -162,12 +163,19 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
   }
   const no = hostOnly(); if (no) return no;
   const map = {
-    open: () => ({ type: 'OPEN' }), judge: () => ({ type: 'JUDGE', correct: msg.correct }), reveal: () => ({ type: 'REVEAL' }),
+    open: () => ({ type: 'OPEN' }), judge: () => ({ type: 'JUDGE', correct: msg.correct, out: unitsWithoutBuzzer(room) }), reveal: () => ({ type: 'REVEAL' }),
     next: () => ({ type: 'NEXT' }), final_force: () => ({ type: 'FINAL_FORCE' }), final_judging: () => ({ type: 'FINAL_JUDGING' }),
     final_judge: () => ({ type: 'FINAL_JUDGE', correct: msg.correct }), undo: () => ({ type: 'UNDO' }),
     adjust: () => ({ type: 'ADJUST', unit: msg.unit, delta: msg.delta }), end: () => ({ type: 'END' }),
   };
   return map[msg.type] ? run(map[msg.type]()) : err('Unknown move.');
+}
+
+// Units on the board that nobody can buzz for any more: a player who took over as Host keeps their score but no longer
+// buzzes. The engine reveals a clue once everyone who can still buzz has missed it.
+function unitsWithoutBuzzer(room) {
+  const live = new Set(room.players.map((p) => unitFor(room, p)).filter(Boolean));
+  return room.game.units.map((u) => u.id).filter((id) => !live.has(id));
 }
 
 // Make `to` the Host. The Host judges and doesn't play, so mid-game the old Host watches until the next game.

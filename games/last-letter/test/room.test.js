@@ -1,6 +1,7 @@
 // Last Letter rooms: typed words, the server's clock, automatic Already said, challenges, passing, joining and
 // leaving. Runs the room rules in Node, with no network.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { act, leaveGame, letters, room, settings, startGame, viewGame, ROOM_DEFAULT_TIMER } from '../public/js/room.js';
 import { CATEGORIES, LIVES } from '../public/js/engine.js';
@@ -58,13 +59,15 @@ test('a word is refused once the clock has run out, and Time\'s up only counts a
   assert.match(act(s, { type: 'word', by: 'p0', word: 'Ant', seq: s.seq }, { now: s.deadline + 1500 }).error, /Time is up/);
   assert.ok(act(s, { type: 'word', by: 'p0', word: 'Ant', seq: s.seq }, { now: s.deadline + 500 }).state, 'a word just after zero still counts');
   assert.match(act(s, { type: 'timeout', by: 'p1', seq: s.seq }, { now: s.deadline - 1 }).error, /still time/);
-  const t = act(s, { type: 'timeout', by: 'p1', seq: s.seq }, { now: s.deadline }).state;
+  // Another phone's Time's up inside the slack is refused, so a word sent at zero still lands.
+  assert.match(act(s, { type: 'timeout', by: 'p1', seq: s.seq }, { now: s.deadline + 100 }).error, /still time/);
+  const t = act(s, { type: 'timeout', by: 'p1', seq: s.seq }, { now: s.deadline + 1000 }).state;
   assert.equal(t.players[0].lives, 2);
   assert.equal(t.turn, 1);
   assert.equal(t.letter, 'A', 'the letter stays after a lost life');
-  assert.equal(t.deadline, s.deadline + 15000);
+  assert.equal(t.deadline, s.deadline + 1000 + 15000);
   // a second phone's report for the same turn does nothing
-  assert.deepEqual(act(t, { type: 'timeout', by: 'p2', seq: s.seq }, { now: s.deadline + 10 }).state, t);
+  assert.deepEqual(act(t, { type: 'timeout', by: 'p2', seq: s.seq }, { now: s.deadline + 1010 }).state, t);
 });
 
 test('passing costs a life and moves the turn on', () => {
@@ -181,6 +184,21 @@ test('through the room: the Host starts, late joiners wait for the next game, an
   assert.equal(r.scores[ids[1]], 1);
   assert.equal(say(ids[0], { type: 'start' }).ok, true);
   assert.equal(r.game.players.length, 3, 'Cal plays the next game');
+});
+
+test('a win by forfeit scores the point in the room', () => {
+  const r = room.newRoom('ABCDEF', 'key');
+  const ids = ['Ana', 'Ben'].map((name, i) => room.reduce(r, {}, { type: 'join', name, hostKey: i ? undefined : 'key' }, 0, rng).data.playerId);
+  const all = new Set(ids);
+  assert.equal(room.reduce(r, { playerId: ids[0], connected: all }, { type: 'start' }, 1000, rng).ok, true);
+  assert.equal(room.reduce(r, { playerId: ids[1], connected: all }, { type: 'leave' }, 2000, rng).ok, true);
+  assert.equal(r.game.status, 'over');
+  assert.equal(r.scores[ids[0]], 1);
+});
+
+test('phones wait out the clock slack before reporting Time\'s up', () => {
+  const src = readFileSync(new URL('../public/js/online.js', import.meta.url), 'utf8');
+  assert.match(src, /ms <= -CLOCK_SLACK/);
 });
 
 test('state is plain data', () => {

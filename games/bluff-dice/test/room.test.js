@@ -90,7 +90,7 @@ test('a player who leaves mid-game drops their cup and play moves on', () => {
   const rest = t.ids.filter((id) => id !== turn);
   assert.equal(say(t, rest[0], { type: 'leave' }).ok, true);
   assert.equal(t.r.game.phase, 'done');
-  assert.equal(t.r.game.winnerId, rest[1]);
+  assert.equal(t.r.game.winnerId, rest[1]);  assert.equal(t.r.scores[rest[1]], 1, 'the last cup left scores the win');
 });
 
 test('a leaver’s open bid is withdrawn, since nobody can count their cup', () => {
