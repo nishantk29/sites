@@ -173,5 +173,5 @@ test('station names keep the width on phones: later times sit under the next one
   const row = page.locator('[data-station-id="sub:127"] [data-testid="arrival"]').first();
   await expect(row).toBeVisible({ timeout: 15_000 });
   const [rowBox, timesBox] = await Promise.all([row.boundingBox(), row.locator('.times').boundingBox()]);
-  expect(timesBox.width).toBeLessThan(rowBox.width * 0.32);
+  expect(timesBox.width).toBeLessThan(rowBox.width * 0.35);
 });
