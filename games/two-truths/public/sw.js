@@ -1,5 +1,5 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'two-truths-v15';
+const VERSION = 'two-truths-v13';
 const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/prompts.js', '/js/online.js', '/js/room.js', '/js/home.js', '/js/mascot.js', '/help.html', '/credits.html', '/signature.css',
   '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css',
   '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
