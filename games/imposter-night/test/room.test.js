@@ -38,9 +38,9 @@ test('only the Host can change settings, remove players or start; the game needs
   assert.match(go(r, ids[1], { type: 'start' }).error, /Only the Host/);
   assert.match(go(r, ids[0], { type: 'start' }).error, /at least 4/);
   assert.ok(go(r, ids[0], { type: 'settings', settings: { turns: 3, seconds: 30, category: 'Food' } }).ok);
-  assert.deepEqual(r.settings, { turns: 3, seconds: 30, category: 'Food' });
+  assert.deepEqual(r.settings, { turns: 3, seconds: 30, category: 'Food', target: 5 });
   go(r, ids[0], { type: 'settings', settings: { turns: 99, seconds: 1, category: null } });
-  assert.deepEqual(r.settings, { turns: 3, seconds: 30, category: null }, 'turns and seconds outside the choices are ignored');
+  assert.deepEqual(r.settings, { turns: 3, seconds: 30, category: null, target: 5 }, 'turns and seconds outside the choices are ignored');
   assert.ok(go(r, ids[0], { type: 'kick', id: ids[2] }).ok);
   assert.equal(r.players.length, 2);
 });
@@ -199,4 +199,33 @@ test('the offline cache holds every file the pages and manifest point at', async
   const refs = [...JSON.parse(read('manifest.webmanifest')).icons.map((i) => i.src),
     ...[...read('index.html').matchAll(/(?:href|src)="(\/[^"#?]+\.[a-z0-9]+)"/g)].map((m) => m[1]), '/404.html'];
   for (const f of refs) assert.ok(files.includes(`'${f.startsWith('/') ? f : `/${f}`}'`), `${f} is precached`);
+});
+
+test('first to 5: the target is a Host setting, and starting after a won game starts again from 0', () => {
+  const { r, ids, host } = lobby(4);
+  assert.equal(r.settings.target, 5, 'first to 5 by default');
+  assert.match(go(r, ids[1], { type: 'settings', settings: { target: 3 } }).error, /Only the Host/);
+  assert.ok(go(r, host, { type: 'settings', settings: { target: 3 } }).ok);
+  assert.equal(r.settings.target, 3);
+  go(r, host, { type: 'settings', settings: { target: 4 } });
+  assert.equal(r.settings.target, 3, 'only the offered targets');
+  assert.ok(go(r, host, { type: 'start' }, 1000).ok);
+  assert.equal(r.game.settings.target, 3);
+  const imp = r.game.imposter;
+  allReady(r, ids);
+  while (r.game.phase === 'draw') go(r, r.game.order[r.game.turn], { type: 'shape', shape: 'star', x: 500, y: 500, size: 'small' }, 1000);
+  for (const id of ids) go(r, id, { type: 'vote', target: id === imp ? ids.find((x) => x !== imp) : imp }, 1000);
+  go(r, imp, { type: 'guess', text: 'wrong answer' });
+  for (const id of ids) assert.equal(r.scores[id], id === imp ? 0 : 3);
+  assert.ok(go(r, host, { type: 'start' }, 5000).ok);
+  for (const id of ids) assert.equal(r.scores[id], 0, 'a won game ends: the next start is a new game');
+  assert.equal(r.game.phase, 'reveal');
+});
+
+test('a room made before the target score plays to 5', () => {
+  const { r, host } = lobby(4);
+  delete r.settings.target;
+  assert.ok(go(r, host, { type: 'start' }, 1000).ok);
+  assert.equal(r.settings.target, 5);
+  assert.equal(r.game.settings.target, 5);
 });

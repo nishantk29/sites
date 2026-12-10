@@ -110,6 +110,24 @@ function revealScreen(g, st, api) {
     host ? btn(next, () => api.send({ type: 'next' }), 'primary') : h('p', { class: 'muted' }, 'Waiting for the Host.'));
 }
 
+// A final wager the Host set or changed is never secret: every screen lists it.
+function overridesNote(g) {
+  const list = g.final.overrides || [];
+  if (!list.length) return null;
+  return h('ul', { class: 'results', 'aria-label': 'Wagers set by the Host' }, list.map((o) => h('li', {}, `The Host set ${nameOf(g, o.unit)}’s wager to ${money(o.wager)}.`)));
+}
+
+// In a room the Host can set or fix a player's final wager. Everyone sees that it happened and the amount.
+function overrideForm(g, api) {
+  const f = g.final;
+  const sel = h('select', { id: 'fw-unit', 'aria-label': 'Player' }, f.eligible.map((id) => h('option', { value: id }, nameOf(g, id))));
+  const amt = field('fw-amt', { type: 'number', inputmode: 'numeric', min: 0, step: 100, placeholder: '0', 'aria-label': 'Wager' });
+  return h('details', { class: 'tools' }, h('summary', {}, 'Set a player’s wager'),
+    h('p', { class: 'muted' }, 'Use this if someone can’t reach their phone or typed the wrong amount. Every player sees the change.'),
+    h('form', { class: 'adjust', onsubmit: (e) => { e.preventDefault(); const n = Number(amt.value); delete drafts['fw-amt']; api.send({ type: 'final_wager', unit: sel.value, wager: n }); } },
+      sel, amt, h('button', { type: 'submit', class: 'f-btn f-btn--secondary' }, 'Set wager')));
+}
+
 function finalScreen(g, st, api) {
   const f = g.final; const host = st.role === 'host'; const me = st.me?.unit;
   if (g.phase === 'final-wager') {
@@ -126,19 +144,23 @@ function finalScreen(g, st, api) {
       else if (f.mine !== null) body.push(h('p', { class: 'muted' }, 'Your wager is locked in. Nobody sees it until the Host judges your answer.'));
       else body.push(wagerForm('fw', { min: 0, max: f.max }, `Your secret wager, from $0 to ${money(f.max)}`, (n) => api.send({ type: 'final_wager', wager: n })));
     }
+    body.push(overridesNote(g));
     if (host && !api.local && f.waiting.length) body.push(h('p', { class: 'muted' }, 'If you start without them, anyone still waiting wagers $0.'), btn('Start without them', () => api.send({ type: 'final_force' })));
+    if (host && !api.local) body.push(overrideForm(g, api));
     return h('article', { class: 'clue stack' }, body);
   }
   if (g.phase === 'final-clue') {
     const cur = { a: f.a, revealed: false };
     return h('div', { class: 'stack' }, h('article', { class: 'clue' }, h('p', { class: 'clue-meta' }, `Final clue: ${f.category}`), h('p', { class: 'clue-text' }, f.q),
       h('p', { class: 'status', role: 'status' }, 'Write your answer on paper. Show it when the Host asks.')),
-      host ? [answerPeek(), answerBox(cur), btn('Judge answers', () => api.send({ type: 'final_judging' }), 'primary')] : null);
+      overridesNote(g),
+      host ? [answerPeek(), answerBox(cur), btn('Judge answers', () => api.send({ type: 'final_judging' }), 'primary'), api.local ? null : overrideForm(g, api)] : null);
   }
   // final-judge
   const who = f.next ? nameOf(g, f.next) : null;
   return h('div', { class: 'stack' }, h('article', { class: 'clue' }, h('p', { class: 'clue-meta' }, `Final clue: ${f.category}`), h('p', { class: 'clue-text' }, f.q)),
     answerBox({ a: f.a, revealed: true }),
+    overridesNote(g),
     f.results.length ? h('ul', { class: 'results' }, f.results.map((r) => h('li', {}, `${nameOf(g, r.unit)} wagered ${money(r.wager)} and was ${r.correct ? 'right' : 'wrong'}`))) : null,
     who ? h('p', { class: 'status', role: 'status' }, `${who} wagered ${money(f.nextWager)}.${host ? ' Is their answer right?' : ''}`) : null,
     host && who ? h('div', { class: 'f-btn-row' }, btn('Right', () => api.send({ type: 'final_judge', correct: true }), 'primary'), btn('Wrong', () => api.send({ type: 'final_judge', correct: false }), 'danger'))
@@ -148,7 +170,9 @@ function finalScreen(g, st, api) {
 function overScreen(g, st, api) {
   const ranked = [...g.units].sort((a, b) => b.score - a.score);
   const win = ranked.filter((u) => g.winners.includes(u.id)).map((u) => u.name).join(' and ');
-  return h('div', { class: 'stack' }, h('article', { class: 'clue' }, h('p', { class: 'clue-meta' }, 'Game over'), h('p', { class: 'clue-text' }, `${win} ${g.winners.length > 1 ? 'tie' : 'wins'}`)),
+  const line = g.winners.length ? `${win} ${g.winners.length > 1 ? 'tie' : 'wins'}` : 'Nobody wins';
+  return h('div', { class: 'stack' }, h('article', { class: 'clue' }, h('p', { class: 'clue-meta' }, 'Game over'), h('p', { class: 'clue-text' }, line),
+    g.winners.length ? null : h('p', { class: 'muted' }, 'Nobody ended above $0, so there is no winner.')),
     h('ol', { class: 'ranks' }, ranked.map((u) => h('li', {}, h('span', {}, u.name), h('strong', {}, money(u.score))))),
     st.role === 'host' ? btn('Play again', () => api.send({ type: 'again' }), 'primary') : h('p', { class: 'muted' }, 'Waiting for the Host.'),
     api.home ? btn('Clue Board home', api.home) : null);

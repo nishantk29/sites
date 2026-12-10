@@ -17,7 +17,7 @@ import { MASCOT } from './mascot.js';
 const app = document.getElementById('app');
 const S = {
   screen: 'home', mode: null, error: '', net: 'online', offset: 0,
-  cfg: { count: 5, turns: 2, seconds: 20, category: '', ...prefs.load() },
+  cfg: { count: 5, turns: 2, seconds: 20, category: '', target: E.DEFAULTS.target, ...prefs.load() },
   names: nameStore.load(), game: null, scores: {}, ui: { show: false, pick: null }, draft: null, draftKey: null, leaving: false,
   st: null, link: null, timer: null, cue: null,
 };
@@ -87,7 +87,7 @@ function startLocal() {
     used.add(name.toLowerCase());
     return { id: `p${i + 1}`, name };
   });
-  const r = E.createGame({ players, settings: { turns: S.cfg.turns, seconds: S.cfg.seconds, category: S.cfg.category || null }, now: Date.now(), autoStart: false });
+  const r = E.createGame({ players, settings: { turns: S.cfg.turns, seconds: S.cfg.seconds, category: S.cfg.category || null, target: S.cfg.target }, now: Date.now(), autoStart: false });
   if (r.error) { S.error = r.error; render(); return; }
   S.mode = 'local'; S.offset = 0; S.game = r.state; S.error = ''; S.ui = { show: false, pick: null }; S.draft = null;
   if (!S.keepScores) S.scores = {};
@@ -218,14 +218,18 @@ function how() {
       h('li', {}, 'Take turns adding one mark to the shared drawing: one line, or one sticker. Tap ', h('strong', {}, 'Done'), ' before time runs out.'),
       h('li', {}, 'Crew, show that you know the word, but don’t make it too easy. Imposter, copy the crew and try to work out the word.'),
       h('li', {}, 'When every turn is done, everyone picks who they think the imposter is and taps ', h('strong', {}, 'Lock in vote'), '. Votes are secret.'),
-      h('li', {}, 'If a crew player gets the most votes, or there is a tie, the imposter wins.'),
+      h('li', {}, 'If a crew player gets the most votes, the vote is tied, or nobody votes, the imposter wins.'),
       h('li', {}, 'If the imposter gets the most votes, they get one guess at the word. A right guess still wins it for the imposter.')),
     h('p', { class: 'muted example' }, 'For example, the category is Animals and the word is giraffe. Ana draws a long neck, Ben adds spots, and Cy, the imposter, adds a tail to fit in. If the table votes for Cy, Cy can still win by guessing giraffe.'),
-    h('p', { class: 'muted' }, 'Points: if the crew wins, every crew player gets 2. If the imposter wins, they get 3 for escaping or 2 for guessing the word. Anyone who voted for the imposter gets 1 more. Scores add up over the rounds you play.'),
+    h('p', { class: 'muted' }, 'Points: if the crew wins, every crew player gets 2. If the imposter wins, they get 3 for escaping or 2 for guessing the word. Anyone who voted for the imposter gets 1 more. Scores add up over the rounds, and the first player to 5 points wins the game (the Host can pick another target). If two players pass it in the same round, the higher score wins, and equal scores share the win.'),
     h('p', { class: 'muted' }, 'You can place a sticker with the arrow keys and Enter, and Read the drawing as text describes every mark, so nobody needs to see or draw to play.'),
     h('div', { class: 'spacer' }),
     btn('Back', () => { S.screen = S.back || 'home'; render(); }, 'primary')]);
 }
+
+// How long a game lasts: the first player to this many points wins (the Host picks it).
+const TARGET_NOTE = 'The game ends after the round in which someone reaches this score. The highest score wins.';
+const targetSelect = (value, onpick) => select('cfg-target', E.TARGET_CHOICES.map((n) => [n, plural(n, 'point')]), value, (v) => onpick(Number(v)));
 
 function setup() {
   const c = S.cfg;
@@ -240,6 +244,7 @@ function setup() {
     [labelled('Turns each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), c.turns, (v) => { c.turns = Number(v); save(); }), 'You add one mark on each turn. More turns give the imposter more to copy.'),
     labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), c.seconds, (v) => { c.seconds = Number(v); save(); }), 'When time runs out, whatever you have drawn so far counts. If you drew nothing, you miss that turn.'),
     labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], c.category, (v) => { c.category = v; save(); }), 'The crew sees the word and its category. The imposter sees only the category.'),
+    labelled('Play to', targetSelect(E.targetOf(c), (n) => { c.target = n; save(); }), TARGET_NOTE),
     errorBox(),
     h('div', { class: 'spacer' }),
     h('div', { class: 'stack' }, btn('Start game', startLocal, 'primary'), btn('Back', () => { S.screen = 'home'; render(); }))]);
@@ -258,8 +263,9 @@ function lobby() {
   const pickers = h('div', { class: 'stack' },
     labelled('Turns each', select('cfg-turns', E.TURN_CHOICES.map((n) => [n, plural(n, 'turn')]), L.settings.turns, (v) => set({ turns: Number(v) })), 'You add one mark on each turn.'),
     labelled('Time per turn', select('cfg-seconds', E.SECOND_CHOICES.map((n) => [n, `${n} seconds`]), L.settings.seconds, (v) => set({ seconds: Number(v) })), 'When time runs out, whatever you have drawn so far counts.'),
-    labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], L.settings.category || '', (v) => set({ category: v || null })), 'The crew sees the word and its category. The imposter sees only the category.'));
-  const blurb = `${plural(L.settings.turns, 'turn')} each, ${L.settings.seconds} seconds per turn, ${L.settings.category ? `category ${L.settings.category}` : 'random category'}.`;
+    labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], L.settings.category || '', (v) => set({ category: v || null })), 'The crew sees the word and its category. The imposter sees only the category.'),
+    labelled('Play to', targetSelect(E.targetOf(L.settings), (n) => set({ target: n })), TARGET_NOTE));
+  const blurb = `${plural(L.settings.turns, 'turn')} each, ${L.settings.seconds} seconds per turn, ${L.settings.category ? `category ${L.settings.category}` : 'random category'}, first to ${plural(E.targetOf(L.settings), 'point')} wins.`;
   const room = lobbyScreen(client, { settings: pickers, startLabel: 'Start game', blurb, onLeave: leave });
   return screen(room.querySelector('.rm-lead'), [room.querySelector('.rm-side'), btn('How to play', openHelp), settingsPanel({ only: PHONE })], { cls: 'rm' });
 }
@@ -379,6 +385,14 @@ function resultScreen(v, scores, isLocal) {
   const r = v.result, crew = r.winner === 'crew';
   const why = E.outcomeReason(r.outcome, v.tally);
   const order = [...v.players].sort((a, b) => (scores[b.id] || 0) - (scores[a.id] || 0));
+  const target = E.targetOf(v.settings);
+  const game = E.gameResult(scores, v.players.map((p) => p.id), target);
+  const champs = game.winners.map((id) => nameOf(v, id));
+  const gameLine = game.over
+    ? h('section', { class: 'card', 'aria-label': 'Game over' }, h('p', { class: 'label' }, 'Game over'),
+      h('p', { class: 'role-big' }, champs.length > 1 ? `${champs.join(' and ')} share the win` : `${champs[0]} wins the game`),
+      h('p', { class: 'muted' }, `Top score ${plural(game.top, 'point')}. The target was ${target}.`))
+    : h('p', { class: 'muted' }, `First to ${plural(target, 'point')} wins the game.`);
   return screen([
     h('section', { class: `card verdict${crew ? '' : ' imposter'}`, 'aria-label': 'Result' },
       h('p', { class: 'label' }, 'Result'), h('p', { class: 'role-big' }, crew ? 'Crew wins: imposter caught' : 'Imposter wins'), h('p', { class: 'lede' }, why)),
@@ -389,14 +403,17 @@ function resultScreen(v, scores, isLocal) {
     title('Votes'),
     h('ul', { class: 'plain' }, v.players.map((p) => h('li', {}, `${p.name}: ${v.tally.counts[p.id]} ${v.tally.counts[p.id] === 1 ? 'vote' : 'votes'}${v.votes[p.id] ? `, voted for ${nameOf(v, v.votes[p.id])}` : ', did not vote'}`))),
     title('Scores'),
+    gameLine,
     h('ul', { class: 'scores' }, order.map((p) => h('li', { class: 'score' }, h('span', { class: 'score-name' }, p.name), h('span', { class: 'score-val' }, String(scores[p.id] || 0)),
       h('span', { class: 'score-tag' }, r.points[p.id] ? `+${r.points[p.id]} this round` : '')))),
     h('div', { class: 'spacer' }),
     isLocal ? h('div', { class: 'stack' },
-      btn('Play again', () => { S.keepScores = true; startLocal(); }, 'primary'),
+      game.over
+        ? btn('New game', () => { S.keepScores = false; startLocal(); }, 'primary')
+        : btn('Next round', () => { S.keepScores = true; startLocal(); }, 'primary'),
       btn('Change players', () => { S.screen = 'setup'; S.mode = null; S.keepScores = false; render(); }),
       btn('Imposter Night home', leave))
-      : [h('div', { class: 'rm' }, againRow(client)), leaveMenu()]]);
+      : [h('div', { class: 'rm' }, againRow(client, { againLabel: game.over ? 'New game' : 'Next round' })), leaveMenu()]]);
 }
 
 function play() {
