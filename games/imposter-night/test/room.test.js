@@ -172,9 +172,31 @@ test('the views mark who is connected, and a removed seat drops only its own soc
   const { r, ids, host } = lobby(4);
   const v = room.viewFor(r, { playerId: ids[1] }, new Set([ids[0]]));
   assert.deepEqual(v.lobby.players.map((p) => p.connected), [true, false, false, false]);
-  assert.deepEqual(v.me, { id: ids[1], name: 'P1', host: false, waiting: false });
+  assert.deepEqual(v.me, { id: ids[1], name: 'P1', host: false, waiting: false, canLeave: true });
   assert.equal(v.game, null);
   assert.ok(go(r, host, { type: 'kick', id: ids[1] }).ok);
   const socks = [{ ws: 'a', playerId: ids[1] }, { ws: 'b', playerId: ids[2] }, { ws: 'c', playerId: ids[1] }];
   assert.deepEqual(room.socketsToDrop(r, socks), ['a', 'c']);
+});
+
+// RULES.md: players can leave, or the Host can remove them, between rounds. The result screen is between rounds.
+test('leaving: refused mid-round (and the phone is told so), allowed on the result screen, and gone from the next round', () => {
+  const { r, ids, host } = started(6);
+  assert.match(go(r, ids[3], { type: 'leave' }).error, /between rounds/);
+  assert.equal(room.viewFor(r, { playerId: ids[3] }, new Set(ids), 0).me.canLeave, false);
+  r.game.phase = 'result';
+  assert.equal(room.viewFor(r, { playerId: ids[3] }, new Set(ids), 0).me.canLeave, true);
+  assert.ok(go(r, ids[3], { type: 'leave' }).ok);
+  assert.ok(go(r, host, { type: 'kick', id: ids[4] }).ok);
+  assert.ok(go(r, host, { type: 'start' }, 2000).ok);
+  assert.deepEqual(r.game.players.map((p) => p.id).sort(), [...ids.slice(0, 3), ids[5]].sort());
+});
+
+test('the offline cache holds every file the pages and manifest point at', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
+  const files = read('sw.js').match(/const FILES = \[([^\]]*)\]/)[1];
+  const refs = [...JSON.parse(read('manifest.webmanifest')).icons.map((i) => i.src),
+    ...[...read('index.html').matchAll(/(?:href|src)="(\/[^"#?]+\.[a-z0-9]+)"/g)].map((m) => m[1]), '/404.html'];
+  for (const f of refs) assert.ok(files.includes(`'${f.startsWith('/') ? f : `/${f}`}'`), `${f} is precached`);
 });

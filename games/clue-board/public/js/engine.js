@@ -135,7 +135,9 @@ export function play(state, action) {
       if (a.correct) { s.control = u.id; reveal(s); return done(); }
       if (s.cur.dd) { reveal(s); return done(); }
       s.cur.locked.push(u.id); s.cur.buzzed = null;
-      if (s.cur.locked.length >= s.units.length) reveal(s); else s.cur.open = true; // a miss reopens for everyone else
+      // a miss reopens for everyone else; `out` lists units nobody can buzz for (in a room, a player who became Host)
+      const out = Array.isArray(a.out) ? a.out : [];
+      if (s.units.every((x) => s.cur.locked.includes(x.id) || out.includes(x.id))) reveal(s); else s.cur.open = true;
       return done();
     }
     case 'REVEAL': {

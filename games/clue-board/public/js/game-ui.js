@@ -45,6 +45,7 @@ function answerBox(cur) {
 const clueCard = (cur, extra) => h('article', { class: 'clue' },
   h('p', { class: 'clue-meta' }, `${cur.category} for ${money(cur.value)}`), h('p', { class: 'clue-text' }, cur.q ?? 'Wager clue'), extra);
 
+// On the final scores too: the last final judgement decides the winner, so it must stay undoable and fixable.
 function hostTools(g, api) {
   const sel = h('select', { id: 'adj-unit', 'aria-label': 'Player' }, g.units.map((u) => h('option', { value: u.id }, u.name)));
   const amt = field('adj-amt', { type: 'number', inputmode: 'numeric', step: 100, placeholder: '-200', 'aria-label': 'Change in score' });
@@ -169,5 +170,5 @@ export function gameScreen(st, api, { top = [], side = [] } = {}) {
   else if (g.phase === 'over') body = overScreen(g, st, api);
   else body = finalScreen(g, st, api);
   return screen([h('p', { class: 'round' }, g.phase.startsWith('final') ? 'Final round' : g.phase === 'over' ? 'Final scores' : `Round ${g.round + 1} of ${g.rounds}`), body],
-    [scores(g, me), host && g.phase !== 'over' ? hostTools(g, api) : null, side], { play: true, top: top.length ? top : null, cls: `game role-${st.role}` });
+    [scores(g, me), host ? hostTools(g, api) : null, side], { play: true, top: top.length ? top : null, cls: `game role-${st.role}` });
 }

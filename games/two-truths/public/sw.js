@@ -1,5 +1,5 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'two-truths-v8';
+const VERSION = 'two-truths-v9';
 const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/prompts.js', '/js/online.js', '/js/room.js', '/js/header.js', '/help.html',
   '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css',
   '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
@@ -16,8 +16,8 @@ self.addEventListener('fetch', (e) => {
   if (/^\/api\//.test(new URL(e.request.url).pathname)) return;
   e.respondWith(
     fetch(e.request).then((res) => {
-      const copy = res.clone();
-      caches.open(VERSION).then((c) => c.put(e.request, copy));
+      // Keep only good answers: a 404 or 5xx during a deploy must not become the offline copy.
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }
       return res;
     }).catch(() => caches.match(e.request).then((hit) => hit || caches.match('/')))
   );

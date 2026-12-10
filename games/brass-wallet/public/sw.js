@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '081b2333f0';
+const VERSION = '6e61fdcf7d';
 const PREFIX = 'brass-wallet-';
 const CACHE = PREFIX + VERSION;
 

@@ -31,3 +31,8 @@ test('every cached file exists', () => {
 test('the cache version is set', () => {
   assert.match(sw, /const VERSION = 'table-questions-v\d+'/);
 });
+
+test('the service worker caches only good responses, never a 404 or a server error', () => {
+  const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+  assert.match(sw, /if \(res\.ok\) \{[^}]*c\.put\(/);
+});

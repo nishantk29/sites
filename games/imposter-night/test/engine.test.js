@@ -235,8 +235,15 @@ test('caught imposter who guesses the word wins it back (imposter +2)', () => {
 test('guess matching is forgiving about case, spaces, punctuation, plurals and one typo in a long word', () => {
   const yes = [['Ice cream', 'icecream'], ['Ice cream', 'ICE-CREAM!'], ['Elephant', 'elephants'], ['Elephant', 'elephnt'], ['Hot air balloon', 'hot air baloon'], ['Yo-yo', 'yoyo'], ['Taco', 'tacos'], ['Pizza', ' pizza ']];
   for (const [w, g] of yes) assert.ok(E.guessMatches(w, g), `${g} should match ${w}`);
-  const no = [['Pizza', 'pasta'], ['Owl', 'owls and bats'], ['Owl', 'ow'], ['Crab', 'cab'], ['Elephant', 'giraffe'], ['Piano', ''], ['Piano', '   ']];
+  const no = [['Pizza', 'pasta'], ['Owl', 'owls and bats'], ['Owl', 'ow'], ['Crab', 'cab'], ['Elephant', 'giraffe'], ['Piano', ''], ['Piano', '   '], ['Chess', 'chef']];
   for (const [w, g] of no) assert.ok(!E.guessMatches(w, g), `${g} should not match ${w}`);
+});
+
+test('the result says why: a vote nobody cast is not a wrong vote', () => {
+  assert.match(E.outcomeReason('escaped', E.tally({}, ['p1', 'p2', 'p3'])), /Nobody voted/);
+  assert.match(E.outcomeReason('escaped', E.tally({ p1: 'p2', p2: 'p1' }, ['p1', 'p2', 'p3'])), /tied/);
+  assert.match(E.outcomeReason('escaped', E.tally({ p1: 'p2', p3: 'p2' }, ['p1', 'p2', 'p3'])), /wrong player/);
+  assert.match(E.outcomeReason('caught', null), /guess was wrong/);
 });
 
 test('the Host can move a stuck table along (force) in each phase', () => {
