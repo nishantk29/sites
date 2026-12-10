@@ -1,7 +1,7 @@
 // Offline cache so the one-phone game works with no signal. VERSION is a content hash of public/ (npm run stamp).
 // The starter clues (answers included) are not precached: only a Host's device fetches them, and the fetch handler below keeps that copy for offline.
 // Rooms need the network: /api/* and /ws/* never touch the cache. Pages and scripts are network-first, cached copy offline.
-const VERSION = 'c49af480d8';
+const VERSION = '001a147c04';
 const CACHE = `clue-board-${VERSION}`;
 const FILES = ['/', '/styles.css', '/family.css', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/icons/icon-192.png', '/manifest.webmanifest', '/pwa-install.js', '/help.html', '/credits.html', '/signature.css',
   '/js/app.js', '/js/content.js', '/js/dom.js', '/js/editor.js', '/js/engine.js', '/js/fresh.js', '/js/game-ui.js', '/js/home.js', '/js/mascot.js', '/js/net.js', '/js/room.js', '/js/store.js',

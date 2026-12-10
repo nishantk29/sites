@@ -34,12 +34,22 @@ Other screens use `.f-wrap` (or `.f-page` / `.f-page--narrow`), and play screens
 
 ## Page grid (shared with the sites)
 
-The games use the sites' values (`packages/nk-design-system/css/tokens.css`), so a game and a site line up:
+The games use the sites' spacing contract (`packages/nk-design-system/css/tokens.css`), name for name with the kit's `f-` prefix and value for value, so a game and a site line up. `scripts/kit.test.mjs` fails if the two drift.
 
-- Container: `--f-frame` 75rem (1200px, the sites' `--maxw`), `--f-margin` from each edge: 20px on phones, 40px from 740px.
-- Offset under the top bar: `--f-page-top`, 32px on phones and 64px from 740px. `--f-page-end` (48px) before the footer.
-- Gaps: `--f-gutter` (48px) between the two columns, `--f-stack` (24px) between groups in a column, 16px between actions, 8px between an action and its note. Card and hero padding: `--f-card-pad` (24px), 32px on a laptop.
-- Spacing is always a kit token. In a template game, a raw `margin`, `padding` or `gap` length fails the checker (`raw-spacing`).
+| Kit token | Site token | Value |
+|---|---|---|
+| `--f-frame` | `--frame` | 76rem |
+| `--f-maxw` | `--maxw` | the frame less 32px: the container's widest |
+| `--f-margin` | `--margin` | 16px from each edge on phones, 32px from 740px |
+| `--f-page-top` | `--page-top` | 24px under the top bar |
+| `--f-page-bottom` | `--page-bottom` | 48px above the footer |
+| `--f-section-gap` | `--section-gap` | 48px: between sections, and between the home screen's two columns |
+| `--f-card-gap` | `--card-gap` | 16px: between cards and groups in a column |
+| `--f-card-pad` | `--card-pad` | 16px inside a card or the hero, 24px from 740px |
+| `--f-tap` | `--tap` | 44px |
+| `--f-bar-h` | `--bar-h` | 59px: the 56px top bar and its 3px rule |
+
+The 4px scale `--f-s1` to `--f-s7` matches `--s1` to `--s7`. Spacing is always one of these tokens. In a template game, a raw `margin`, `padding` or `gap` length fails the checker (`raw-spacing`).
 
 ## Home screen
 
@@ -52,9 +62,17 @@ homeHtml({ title, tagline, players, mascot, setup, primary, secondary: [] })
 - **Hero** (the page's one accent surface): mascot (or the game's icon), title, a one-line tagline, the player count, always in that order and place, and as tall as its content (never stretched, title never pinned to the bottom).
 - **Action panel**: an optional short setup form (only when setup is a few fields, as on Last Letter), then the primary action, then the other ways to play. Each action may have a one-line note under it.
 - **No How to play, rules or FAQ** on the home screen: they live on `/help`, behind the top bar's help icon. A long setup form goes on the next screen, after the primary action.
-- **Layout**: one column on phones (hero, then panel). From 60rem, and on a phone held sideways, two equal columns that start on the same top line under the header. Inputs and buttons share one height (52px).
+- **Layout**: one column on phones (hero, then panel, 16px apart). From 60rem, and on a phone held sideways, two equal columns that start on the same top line under the header. Inputs and buttons share one height (52px).
 - **Mascot**: a small character per game, in the spirit of Odd Card's Odd: an SVG with `.f-mascot__body` and `.f-mascot__eye`. The kit blinks it every few seconds and wiggles it when tapped. Both are one-shot classes (never loops), transform only, and off under reduced motion and `data-fx="off"`. A game with no character shows its icon.
 - Placement can't drift: `family.css` fixes it, `scripts/kit.test.mjs` checks the values, and the checker fails a template game whose own CSS names `.f-home`, `.f-header`, `.f-footer` or `.f-mascot` (`template-restyle`).
+
+## Sites: the shared top bar and footer
+
+Every page of every site (`sites/*`) uses the same top bar and footer from `packages/nk-design-system/chrome/chrome.mjs`, styled by `css/chrome.css` (tokens only). They follow the Game Night top bar above, so games and sites read as one family; games can adopt the same markup later by mapping the classes onto `family.css`.
+
+- **Top bar** (`header({ name, icon, home, help, family, current })`), to Nishant's spec of 2026-12-10: on the left the app's own icon and name, linking to its home. On the right two icons only: the family mark (the Hate the Spurs sites mark, to sites.hatethespurs.com; on games the Game Night mark, `family: 'games'`) and help, which opens the app's FAQ and instructions (How to play on games). Each icon has an accessible name, a 44px target and the 3px focus ring. 56px row, 3px ink rule, sticky. No site links, buttons or dropdowns in the bar: a site's own actions (Add stop, My services) and pages (Brands, People) sit in the page.
+- **Footer** (`footer({ credits, note })`): on the left **Credits** (the app's anchor on sites.hatethespurs.com/credits/, built from `docs/credits.json`) and the app's own data-source and disclaimer line (36rem measure, about 75 characters a line); on the right **Made by hatethespurs**, linking to sites.hatethespurs.com, set in Instrument Serif 400 (SIL OFL, bundled in the design system's `fonts/`; the only use of a second face). Stacked on phones, side by side from 48rem, spanning the container like the top bar.
+- **Use it.** Server and build code import the two functions. Static pages hold `<!-- nk-header {json} --><!-- /nk-header -->` and `<!-- nk-footer {json} --><!-- /nk-footer -->`; `npm run sync-ds` fills them and copies `chrome.css` (and the rest of the system) into each site's `public/ds/`. `scripts/site-chrome.test.mjs` fails when a copy or a block drifts, and the `site-chrome` rule in `scripts/design-standard-check.mjs` fails a site page without them or with its own `<header>` or `<footer>`.
 
 ## Components
 

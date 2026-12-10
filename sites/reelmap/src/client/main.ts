@@ -1,7 +1,7 @@
 import './styles.css';
 import { getMode, init, onModeChange } from './api';
 import { clear, h } from './dom';
-import { icon, mark } from './icons';
+import { icon } from './icons';
 import { parse, start, type Route } from './router';
 import { openServicesSheet } from './services-sheet';
 import { openSettingsSheet } from './settings-sheet';
@@ -19,7 +19,7 @@ let cleanup: (() => void) | void;
 
 /* ---------- shell ---------- */
 
-/** A masthead button that opens a sheet and reports it with aria-expanded while the sheet is open. */
+/** A preferences button (in the bar under the shared top bar) that opens a sheet and reports it with aria-expanded while the sheet is open. */
 function sheetButton(testid: string, iconName: 'list' | 'sliders', label: string, open: () => Sheet): HTMLButtonElement {
   const btn = h(
     'button',
@@ -43,7 +43,7 @@ function renderMasthead(): void {
   );
   clear(
     masthead,
-    h('div', { class: 'wrap masthead-row' }, h('a', { class: 'brand', href: '/', 'aria-label': 'Reelmap home' }, mark(), h('span', { class: 'brand-name' }, 'Reelmap')), nav),
+    h('div', { class: 'wrap prefs-row' }, nav),
   );
 }
 

@@ -195,7 +195,8 @@
       "title": "Hate the Spurs front page",
       "inspiredBy": [],
       "reusedCode": [
-        { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] }
+        { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] },
+        { "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/ds/fonts/instrument-serif-400.woff2", "public/ds/fonts/instrument-serif-OFL.txt"] }
       ],
       "note": "Preview page; the design-system copy in public/ds is first-party, from packages/nk-design-system."
     },
@@ -204,20 +205,22 @@
       "title": "Manuals",
       "inspiredBy": [],
       "reusedCode": [
-        { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] }
+        { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] },
+        { "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/ds/fonts/instrument-serif-400.woff2", "public/ds/fonts/instrument-serif-OFL.txt"] }
       ],
       "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites and not redistributed. The design-system copy in public/ds is first-party."
     },
     {
       "app": "sites/nyc-trains",
-      "title": "nyc-trains",
+      "title": "NYC Trains",
       "inspiredBy": [],
       "reusedCode": [
         { "name": "pbf (protobuf decoder)", "licence": "BSD-3-Clause", "url": "https://github.com/mapbox/pbf", "files": ["src/lib/gtfs-realtime.gen.js"] },
         { "name": "GTFS-realtime protocol (google/transit)", "licence": "Apache License 2.0", "url": "https://github.com/google/transit", "files": ["src/lib/gtfs-realtime.gen.js"] },
         { "name": "MTA subway and LIRR GTFS and GTFS-realtime feeds (data)", "licence": "MTA data terms; redistributed as obtained, no MTA endorsement", "url": "https://api.mta.info", "files": ["public/data/routes.json"] },
         { "name": "PATH GTFS schedule via Mobility Database feed mdb-517 (data)", "licence": "To confirm against the feed's own licence", "url": "https://database.mobilitydata.org", "files": ["public/data/path-schedule/"] },
-        { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] }
+        { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] },
+        { "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/ds/fonts/instrument-serif-400.woff2", "public/ds/fonts/instrument-serif-OFL.txt"] }
       ],
       "note": "Live MTA and PATH times. PATH live times come from an unofficial ridepath.json, which is not licensed for reuse. The PATH timetable is labelled as older when it is shown. The PATH feed licence is listed in needsReview."
     },
@@ -228,7 +231,8 @@
       "reusedCode": [
         { "name": "Politician photos (Wikimedia Commons and the NYC Mayor's Office)", "licence": "CC BY 4.0 and CC BY 2.0, per photo (see public/img/CREDITS.md)", "url": "https://commons.wikimedia.org", "files": ["public/img/CREDITS.md", "public/img/mamdani-portrait.jpg", "public/img/mamdani-inauguration.jpg", "public/img/adams-portrait.jpg", "public/img/deblasio-portrait.jpg"] },
         { "name": "Congressional member photos (unitedstates/images)", "licence": "Public domain (U.S. Government Publishing Office Member Guide photos)", "url": "https://github.com/unitedstates/images", "files": ["data/roster/"] },
-        { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] }
+        { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] },
+        { "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/ds/fonts/instrument-serif-400.woff2", "public/ds/fonts/instrument-serif-OFL.txt"] }
       ],
       "note": "The README says the design system includes the Inter font, but only Geist ships in public/ds. Photos keep their credits on the site. The /credits/ page and the photo licences in data/ are the source of truth."
     },
@@ -237,7 +241,8 @@
       "title": "Reelmap",
       "inspiredBy": [],
       "reusedCode": [
-        { "name": "TMDB API v3 (movie and TV data, posters)", "licence": "TMDB API terms of use", "url": "https://www.themoviedb.org", "files": ["src"] }
+        { "name": "TMDB API v3 (movie and TV data, posters)", "licence": "TMDB API terms of use", "url": "https://www.themoviedb.org", "files": ["src"] },
+        { "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["ds/fonts (built from packages/nk-design-system)/instrument-serif-400.woff2", "ds/fonts (built from packages/nk-design-system)/instrument-serif-OFL.txt"] }
       ],
       "note": "Uses TMDB data and image.tmdb.org images through a validated proxy. The README says the typeface is Geist, but no font file is found in public/, so none is listed."
     },
@@ -246,7 +251,8 @@
       "title": "Hate the Spurs sites",
       "inspiredBy": [],
       "reusedCode": [
-        { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] }
+        { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] },
+        { "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/ds/fonts/instrument-serif-400.woff2", "public/ds/fonts/instrument-serif-OFL.txt"] }
       ],
       "note": "The layout follows Last Letter, which is first-party. The design-system copy in public/ds is first-party."
     }

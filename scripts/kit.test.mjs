@@ -16,20 +16,23 @@ test('sync-kit restamps a make-pwa service worker (odd-card) the way its own tes
 // The game template's placement is fixed in the kit, so it can't drift per game (Nishant, 2026-12-10): one container,
 // the sites' width and margins, two equal columns on a laptop that start on one top line, and heroes sized to content.
 // scripts/design-standard-check.mjs fails a template game whose own CSS restyles these classes.
-test('the home template places every game the same way, on the sites\' page grid', () => {
+test('the home template places every game the same way, on the sites\' spacing contract', () => {
   const css = readFileSync(new URL('../packages/game-kit/family.css', import.meta.url), 'utf8');
   const sites = readFileSync(new URL('../packages/nk-design-system/css/tokens.css', import.meta.url), 'utf8');
-  const px = (re, text) => Number(text.match(re)[1]);
-  assert.equal(px(/--f-frame:([\d.]+)rem/, css) * 16, px(/--maxw:\s*(\d+)px/, sites), 'frame = the sites\' --maxw');
-  assert.equal(px(/--f-margin:(\d+)px/, css), px(/--margin:\s*(\d+)px/, sites), 'phone margin = the sites\' --margin');
-  assert.match(css, /@media \(min-width:46\.25rem\)\{:root\{--f-margin:40px;--f-page-top:64px\}\}/);
-  assert.match(sites, /@media \(min-width: 740px\) \{\s*:root \{ --margin: 40px;/);
-  assert.match(css, /\.f-header__in,\.f-footer--game \.f-footer__in,\.f-home\{box-sizing:border-box;width:min\(var\(--f-frame\),100% - 2 \* var\(--f-margin\)\);margin-inline:auto\}/);
-  assert.match(css, /\.f-home\{display:grid;grid-template-columns:minmax\(0,1fr\);gap:var\(--f-stack\);align-items:start;padding:var\(--f-page-top\) 0 var\(--f-page-end\)\}/);
-  assert.match(css, /\.f-home\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);column-gap:var\(--f-gutter\)\}/);
+  // the same contract, name for name (the kit's with an f- prefix), value for value
+  const site = (name) => sites.match(new RegExp(`--${name}:\\s*([^;]+);`))[1].trim().replace(/var\(--s(\d+)\)/g, 'var(--f-s$1)').replace(/var\(--frame\)/g, 'var(--f-frame)').replace(/\s+/g, ' ');
+  const kit = (name) => css.match(new RegExp(`--f-${name}:([^;]+);`))[1].trim().replace(/\s+/g, ' ');
+  for (const name of ['frame', 'maxw', 'margin', 'page-top', 'page-bottom', 'section-gap', 'card-gap', 'card-pad', 'tap', 'bar-h']) assert.equal(kit(name), site(name), name);
+  assert.match(sites, /@media \(min-width: 740px\) \{\s*:root \{ --margin: var\(--s6\);[^}]*--card-pad: var\(--s5\); \}/);
+  assert.match(css, /@media \(min-width:46\.25rem\)\{:root\{--f-margin:var\(--f-s6\);--f-card-pad:var\(--f-s5\)\}\}/);
+  for (const k of [1, 2, 3, 4, 5, 6, 7]) assert.equal(css.match(new RegExp(`--f-s${k}:(\\d+)px`))[1], sites.match(new RegExp(`--s${k}:\\s*(\\d+)px`))[1], `s${k}`);
+  // placement: one container (as the sites' .wrap), two equal columns that start on one line, heroes sized to content
+  assert.match(css, /\.f-header__in,\.f-footer--game \.f-footer__in,\.f-home\{box-sizing:border-box;width:min\(var\(--f-maxw\),100% - 2 \* var\(--f-margin\)\);margin-inline:auto\}/);
+  assert.match(css, /\.f-home\{display:grid;grid-template-columns:minmax\(0,1fr\);gap:var\(--f-card-gap\);align-items:start;padding:var\(--f-page-top\) 0 var\(--f-page-bottom\)\}/);
+  assert.match(css, /\.f-home\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);column-gap:var\(--f-section-gap\)\}/);
   const hero = css.match(/\.f-home__hero\{[^}]*\}/)[0];
   assert.doesNotMatch(hero, /min-height|align-content:end/, 'the hero is as tall as its content');
-  assert.match(css, /\.f-home__panel\{display:grid;gap:var\(--f-stack\);align-content:start/);
+  assert.match(css, /\.f-home__panel\{display:grid;gap:var\(--f-card-gap\);align-content:start/);
 });
 
 test('the kit home template and chrome render the fixed order', async () => {

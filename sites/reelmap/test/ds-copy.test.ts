@@ -17,7 +17,7 @@ describe('design system import', () => {
     expect(build).toContain("'../../packages/nk-design-system'");
     const pkg = JSON.parse(readFileSync(path.join(source, 'package.json'), 'utf8')) as { files: string[] };
     expect(pkg.files).toEqual(expect.arrayContaining(['css', 'fonts']));
-    for (const rel of ['css/tokens.css', 'css/base.css', 'css/components.css', 'fonts/geist-var.woff2']) {
+    for (const rel of ['css/tokens.css', 'css/base.css', 'css/components.css', 'css/chrome.css', 'fonts/geist-var.woff2']) {
       expect(existsSync(path.join(source, rel)), `${rel} is missing from the package`).toBe(true);
     }
   });

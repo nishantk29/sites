@@ -75,6 +75,7 @@ export default {
       const elsewhere = hits.length ? [] : await findElsewhere(q);
       return html(pages.results({ q, hits, suggestions: hits.length ? [] : suggest(prepared, q), elsewhere }));
     }
+    if (a === 'help' && parts.length === 1) return html(pages.help());
     if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands }));
     if (a === 'b' && b && parts.length === 2) {
       const models = catalog.filter((e) => e.brandSlug === b);

@@ -25,7 +25,7 @@ Per game: accent, background and ink colours, an optional display font, the art,
 
 ## The games template (Nishant, 2026-12-10)
 
-Every game gets the same top bar, footer and home screen, placed the same way, on the sites' page grid (1200px container, 20px and then 40px margins, 32px and then 64px under the top bar). Code Breaker's two columns and Last Letter's short setup panel are the references. `docs/design-standard.md` ("Page shell", "Page grid", "Home screen") has the details; `scripts/games-template.json` lists the games that have adopted it, and the checker holds them to it.
+Every game gets the same top bar, footer and home screen, placed the same way, on the sites' spacing contract (`--f-frame`, `--f-margin`, `--f-page-top`, `--f-section-gap`, `--f-card-gap`, `--f-card-pad`: the sites' tokens with an `f-` prefix, same values). Code Breaker's two columns and Last Letter's short setup panel are the references. `docs/design-standard.md` ("Page shell", "Page grid", "Home screen") has the details; `scripts/games-template.json` lists the games that have adopted it, and the checker holds them to it.
 
 ## Layout and boxes: Last Letter is the reference
 

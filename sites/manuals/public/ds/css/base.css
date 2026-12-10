@@ -28,13 +28,13 @@ a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 .wrap { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin-inline: auto; }
 .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
 .grid > * { min-width: 0; }
-.section { padding: var(--s9) 0; }
+.section { padding: var(--section-gap) 0; }
 .section + .section { border-top: var(--line) solid var(--hairline); }
 .section.alt { background: var(--bg-alt); border-top: 0; }
-@media (max-width: 739px) { .section { padding: var(--s8) 0; } }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: var(--r-control); }
-.skip:focus { left: 8px; }
+/* Skip link: off screen until focused, then over the top bar. */
+.skip { position: absolute; left: var(--s2); top: var(--s2); z-index: 100; transform: translateY(-200%); background: var(--ink); color: var(--bg); padding: var(--s2) var(--s3); border-radius: var(--r-control); }
+.skip:focus { transform: none; }
 .reveal { animation: nk-reveal var(--dur-reveal) var(--ease) both; }
 @keyframes nk-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {

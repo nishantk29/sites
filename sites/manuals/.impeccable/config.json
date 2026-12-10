@@ -8,6 +8,19 @@
         "value": "geist",
         "createdAt": "2026-12-10T12:00:00.000Z",
         "reason": "Geist is the one shared face for every site and game (AGENTS.md, Design rules), so the detector should not flag it."
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "reason": "Footer sign-off face (\"Made by hatethespurs\") on every site, chosen by Nishant on 2026-12-10; used for that one line only"
+      },
+      {
+        "rule": "hard-offset-shadow",
+        "value": "*",
+        "files": [
+          "**"
+        ],
+        "reason": "Hard offset shadows are the family look for every site and game (root .impeccable/config.json ignores the rule), kept by Nishant on 2026-12-09"
       }
     ]
   }

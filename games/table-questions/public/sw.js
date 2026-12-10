@@ -1,5 +1,5 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'table-questions-v11';
+const VERSION = 'table-questions-v12';
 const FILES = ['/', '/styles.css', '/family.css', '/help.html', '/js/app.js', '/js/header.js', '/js/engine.js', '/js/cards.js', '/js/online.js', '/js/room.js',
   '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css',
   '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];

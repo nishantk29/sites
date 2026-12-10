@@ -66,7 +66,7 @@
   --f-border:3px;                        /* outline width of boxes, buttons and fields */
   --f-shadow-x:5px;                      /* the hard shadow's offset; boxes keep this much margin so it isn't clipped */
   --f-shadow:var(--f-shadow-x) var(--f-shadow-x) 0 var(--f-ink); /* hard offset, never a blur */
-  --f-frame:75rem;                       /* widest content frame on a laptop: 1200px, the sites' --maxw */
+  --f-frame:76rem;                       /* widest frame on a laptop: the sites' --frame */
   --f-col:40rem;                         /* the single column on a phone */
   --f-pane-lead:5fr; --f-pane-side:6fr; --f-pane-gap:var(--f-s7); /* two panes on wide screens */
   --f-box-pad:var(--f-s5) var(--f-s4);   /* hero and box padding on phones */
@@ -74,16 +74,18 @@
   /* side padding that lines content up with the frame: 16px on phones, centred on the frame on wide screens */
   --f-frame-pad:max(var(--f-s4),calc((100% - var(--f-frame)) / 2 + var(--f-s4)));
 
-  /* the page grid shared with the sites (packages/nk-design-system tokens.css, 2026-12-10): one container, the same
-     side margins, the same offset under the top bar, the same gaps and card padding. Widened at 740px, as on the sites. */
-  --f-margin:20px;                       /* side margin on phones; 40px from 740px (the sites' --margin) */
-  --f-page-top:var(--f-s6);              /* space between the top bar and the page; 64px from 740px */
-  --f-page-end:var(--f-s7);              /* space between the page and the footer */
-  --f-gutter:var(--f-s7);                /* between the two columns of a page */
-  --f-stack:var(--f-s5);                 /* between groups in a column (hero and panel on a phone, setup and actions) */
-  --f-card-pad:var(--f-s5);              /* inside a card or the hero */
+  /* the spacing contract shared with the sites (packages/nk-design-system/css/tokens.css, #147): the same names with the
+     kit's f- prefix and the same values, so a game and a site line up. Widened at 740px (46.25rem), as on the sites. */
+  --f-maxw:calc(var(--f-frame) - 2 * var(--f-s4)); /* content width inside the frame (--maxw) */
+  --f-margin:var(--f-s4);                /* side margin on phones; 32px from 740px (--margin) */
+  --f-page-top:var(--f-s5);              /* first content under the top bar (--page-top) */
+  --f-page-bottom:var(--f-s7);           /* last content above the footer (--page-bottom) */
+  --f-section-gap:var(--f-s7);           /* between sections, and between the home screen's two columns (--section-gap) */
+  --f-card-gap:var(--f-s4);              /* between cards and groups in a column (--card-gap) */
+  --f-card-pad:var(--f-s4);              /* inside a card or the hero; 24px from 740px (--card-pad) */
+  --f-bar-h:59px;                        /* the shared top bar: 56px row and its 3px rule (--bar-h) */
 }
-@media (min-width:46.25rem){:root{--f-margin:40px;--f-page-top:64px}}
+@media (min-width:46.25rem){:root{--f-margin:var(--f-s6);--f-card-pad:var(--f-s5)}}
 
 /* ---- buttons: exactly three looks. One primary per screen. Labels never wrap. ---- */
 .f-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--f-s2);box-sizing:border-box;
@@ -295,8 +297,8 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
    classes: scripts/design-standard-check.mjs fails a game whose own CSS names .f-home, .f-header or .f-footer.
    ====================================================================================== */
 
-/* the container every template part lines up with: 1200px wide at most, --f-margin from each edge */
-.f-header__in,.f-footer--game .f-footer__in,.f-home{box-sizing:border-box;width:min(var(--f-frame),100% - 2 * var(--f-margin));margin-inline:auto}
+/* the container every template part lines up with, as the sites' .wrap: --f-maxw wide at most, --f-margin from each edge */
+.f-header__in,.f-footer--game .f-footer__in,.f-home{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin-inline:auto}
 
 /* top bar: the game's logo and name on the left (to its home), Game Night and Help icons on the right. 56px, 3px ink rule. */
 .f-header--game{display:block;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
@@ -322,7 +324,7 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 
 /* home screen: a hero and one action panel. One column on phones; from 60rem (and on a phone held sideways) two equal
    columns that start on the same top line. Each side is as tall as its content: no stretched hero, no gap above the buttons. */
-.f-home{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-stack);align-items:start;padding:var(--f-page-top) 0 var(--f-page-end)}
+.f-home{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-card-gap);align-items:start;padding:var(--f-page-top) 0 var(--f-page-bottom)}
 .f-home:focus{outline:none}
 .f-home__hero{box-sizing:border-box;display:grid;justify-items:start;gap:var(--f-s3);min-width:0;padding:var(--f-card-pad);
   border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow);
@@ -332,19 +334,18 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 .f-std .f-home__title{line-height:1}
 .f-home__tagline{margin:0;max-width:34ch;font-size:var(--f-fs-md);font-weight:600;line-height:1.4;text-wrap:pretty}
 .f-home__players{margin:0;font-size:var(--f-fs-sm);font-weight:700;line-height:1.4}
-.f-home__panel{display:grid;gap:var(--f-stack);align-content:start;min-width:0}
-.f-home__setup{display:grid;gap:var(--f-s4);min-width:0}
-.f-home__actions{display:grid;gap:var(--f-s4);min-width:0}
+.f-home__panel{display:grid;gap:var(--f-card-gap);align-content:start;min-width:0}
+.f-home__setup{display:grid;gap:var(--f-card-gap);min-width:0}
+.f-home__actions{display:grid;gap:var(--f-card-gap);min-width:0}
 .f-home__action{display:grid;gap:var(--f-s2);min-width:0}
 .f-home__action > .f-btn{width:100%;min-height:var(--f-btn-h);margin-right:0}
 .f-home__note{margin:0;font-size:var(--f-fs-sm);line-height:1.4;color:var(--f-muted);text-wrap:pretty}
 /* inputs and buttons share one height, so their labels sit on one baseline */
 .f-home .f-input,.f-home .f-select,.f-home .f-btn{min-height:var(--f-btn-h)}
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .f-home{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-gutter)}
+  .f-home{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-section-gap)}
 }
 @media (min-width:60rem){
-  .f-home__hero{padding:var(--f-s6)}
   .f-home__mascot{width:7.5rem;height:7.5rem}
   .f-home__title{font-size:clamp(3rem,1rem + 4vw,5rem)}
 }

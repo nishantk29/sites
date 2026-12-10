@@ -34,9 +34,11 @@ test('the page links every box in order, and nothing else', () => {
 
 test('the page has one h1 and one list, with no section headings and no images (the only SVG is the row arrow)', () => {
   const html = render(data);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>')); // the shared footer has its own list of links
   assert.equal((html.match(/<h1/g) || []).length, 1);
-  assert.equal((html.match(/<ul/g) || []).length, 1);
-  assert.doesNotMatch(html, /<h2|<img|style="/);
+  assert.equal((main.match(/<ul/g) || []).length, 1);
+  // The shared top bar carries the app icon as an <img>; the page itself has none.
+  assert.doesNotMatch(html.replace(/<header class="nk-top">[\s\S]*?<\/header>/, ""), /<h2|<img|style="/);
 });
 
 test('the Worker has no route, so it cannot take over the bare domain', () => {
@@ -46,7 +48,7 @@ test('the Worker has no route, so it cannot take over the bare domain', () => {
 
 test('the design-system copy matches the source package', () => {
   const source = path.resolve(app, '../../packages/nk-design-system');
-  for (const rel of ['css/tokens.css', 'css/base.css', 'css/components.css', 'fonts/geist-var.woff2']) {
+  for (const rel of ['css/tokens.css', 'css/base.css', 'css/components.css', 'css/chrome.css', 'fonts/geist-var.woff2']) {
     assert.deepEqual(
       fs.readFileSync(path.join(app, 'public/ds', rel)),
       fs.readFileSync(path.join(source, rel)),

@@ -3,7 +3,13 @@
 // (shared votes.json + vote shards + per-member bills with official titles;
 // CRS summaries only on sponsored bills). Official source of truth stays in data/.
 
-import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync as write, readFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
+
+// Write only on a change: wrangler dev reruns the build whenever src/ changes, so an identical write would loop.
+function writeFileSync(file, data) {
+  if (existsSync(file) && readFileSync(file).equals(Buffer.from(data))) return;
+  write(file, data);
+}
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { mergePeople, rosterSeatToHolders } from '../src/member-page.js';
