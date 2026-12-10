@@ -8,15 +8,5 @@
     "sites/reelmap",
     "sites/sites-hub"
   ],
-  "pending": {
-    "sites/nyc-trains": [
-      "public/styles.css: control-height",
-      "public/styles.css: control-shadow",
-      "public/styles.css: small-text",
-      "public/styles.css: type-scale"
-    ],
-    "sites/promise-tracker": [
-      "public/styles.css: control-height"
-    ]
-  }
+  "pending": {}
 }

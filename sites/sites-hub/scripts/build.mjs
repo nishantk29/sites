@@ -94,6 +94,7 @@ const creditItem = (a) => {
   const group = (head, items) => (items ? `<div class="credit__group"><h3>${head}</h3><ul>${items}</ul></div>` : '');
   return `<section class="nk-textpage__section credit" id="${slug}" aria-labelledby="${slug}-title">
   <h2 id="${slug}-title">${esc(a.title)}</h2>
+  ${a.attribution ? `<p>${esc(a.attribution)}</p>` : ''}
   ${group('Inspired by', inspired)}
   ${group('Code, fonts and data used', reused)}
 </section>`;

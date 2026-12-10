@@ -181,7 +181,7 @@ function cardHtml(id) {
   const sys = station?.sys || id.split(':')[0];
   const st = state.payload?.stations?.find((s) => s.id === id);
   const head = (extra = '') => `<div class="card-head"><h2>${esc(name)}</h2>
-      <button type="button" class="btn btn-icon remove" data-remove="${esc(id)}" aria-label="${esc('Remove ' + name)}" data-tip>${ICON.trash}</button></div>${extra}`;
+      <button type="button" class="nk-btn nk-btn--danger icon-only remove" data-remove="${esc(id)}" aria-label="${esc('Remove ' + name)}" data-tip>${ICON.trash}</button></div>${extra}`;
   const open = (status, source) => `<section class="card" data-testid="card" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
 
   if (!st) {

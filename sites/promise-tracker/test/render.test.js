@@ -78,7 +78,7 @@ describe('home page', () => {
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toMatch(/<h1 class="display">What did they promise\? <span class="hero__accent">What got done\?<\/span><\/h1>/);
-    expect(html).toMatch(/<form class="hero__search" role="search" method="get" action="\/#people"/);
+    expect(html).toMatch(/<form class="nk-search hero__search" role="search" action="\/#people" method="get"/);
     expect(html).toMatch(/<label for="zip">Or enter your NYC ZIP code<\/label><input id="zip" name="zip"/);
     expect(html).toContain('The first full scorecard');
     expect(html).toContain('People we track');
@@ -256,7 +256,7 @@ describe('politician page (seed data)', () => {
 
   it('/methodology/ explains statuses, the weekly job and corrections', async () => {
     const html = await (await get('/methodology/')).text();
-    expect(html).toContain('<h1 class="title1">Method and sources</h1>');
+    expect(html).toContain('<h1>Method and sources</h1>');
     expect(html).toContain('only <em>suggests</em>');
     expect(html).toContain('a clear reversal or abandonment');
     expect(html).toContain('Each page is checked again every week, and a status changes when a source shows it should.');
@@ -268,7 +268,7 @@ describe('politician page (seed data)', () => {
     for (const p of ['/nobody/', '/zohran-mamdani/extra', '/nope.css']) {
       const res = await get(p);
       expect(res.status).toBe(404);
-      expect(await res.text()).toContain('<h1 class="title1">Page not found</h1>');
+      expect(await res.text()).toContain('<h1>Page not found</h1>');
     }
   });
 
