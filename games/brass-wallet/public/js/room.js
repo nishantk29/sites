@@ -13,7 +13,7 @@ export function actorOf(att) { return att.who === 'host' ? { host: true } : att.
 export function hello(room, msg, rng, now) {
   if (msg.hostKey) {
     // A key that no longer matches means the host role moved to another phone (take over or hand over).
-    if (msg.hostKey !== room.hostKey) return { error: 'Another phone is the host of this table now. Ask the host for an open seat.', fatal: true };
+    if (msg.hostKey !== room.hostKey) return { error: 'Another phone is the Host of this table now. Ask the Host for an open seat.', fatal: true };
     return { att: { who: 'host' } };
   }
   if (msg.seatId) {
@@ -35,15 +35,15 @@ export const isStale = (room, att) => att.who === 'seat' && seatById(room, att.s
 
 export const connectedSeats = (sockets) => new Set(sockets.filter((s) => s.who === 'seat').map((s) => s.seatId));
 
-/** How long the host phone has been gone, in ms, or null while a host socket is open. Old rooms with no record count as long gone. */
+/** How long the Host phone has been gone, in ms, or null while a host socket is open. Old rooms with no record count as long gone. */
 export const hostAway = (room, sockets, now) => (sockets.some((s) => s.who === 'host') ? null : Math.max(0, now - (room.hostLeft || 0)));
 
-/** Can this socket take over as host now? Returns { seatId } or { error }. */
+/** Can this socket take over as Host now? Returns { seatId } or { error }. */
 export function canClaimHost(room, att, sockets, now) {
   if (att.who !== 'seat' || isStale(room, att)) return { error: 'Join the table first.' };
   const away = hostAway(room, sockets, now);
-  if (away === null) return { error: 'The host’s phone is still here.' };
-  if (away < TAKEOVER_MS) return { error: 'Give the host’s phone a few seconds to come back.' };
+  if (away === null) return { error: 'The Host’s phone is still here.' };
+  if (away < TAKEOVER_MS) return { error: 'Give the Host’s phone a few seconds to come back.' };
   return { seatId: att.seatId };
 }
 

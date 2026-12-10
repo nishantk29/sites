@@ -63,8 +63,8 @@ function startScreen() {
     h('label', { class: 'field' },
       h('span', {}, 'Names (optional)'),
       h('textarea', { class: 'field-input', name: 'names', rows: '4' }, state.names.join('\n')),
-      h('span', { class: 'note' }, 'One name per line. If you add names, Pick someone chooses from them.')),
-    h('button', { class: 'f-btn f-btn--primary', type: 'submit' }, 'Start'));
+      h('span', { class: 'note' }, 'One name per line. If you add names, the Pick someone button chooses from them.')),
+    h('button', { class: 'f-btn f-btn--primary', type: 'submit' }, 'Start game'));
   return [
     h('main', { class: 'wrap' },
       h('div', { class: 'pane lead' },
@@ -226,10 +226,10 @@ function howScreen(back) {
       h('div', { class: 'pane lead' },
         h('h2', { class: 'screen-title', tabindex: '-1' }, 'How to play'),
         h('p', { class: 'lede goal' }, 'Get everyone at the table talking. Nobody keeps score.'),
-        h('p', { class: 'lede' }, 'Put one phone in the middle of the table, where anyone can tap it. Or play on everyone’s phones with a room.')),
+        h('p', { class: 'lede' }, 'Put one phone in the middle of the table, where anyone can tap it. Or play on everyone’s phones with a room code.')),
       h('div', { class: 'pane side' },
         h('ol', { class: 'steps' },
-          h('li', {}, 'Pick Family or Friends and a level, then tap ', h('strong', {}, 'Start'), '.'),
+          h('li', {}, 'Pick Family or Friends and a level, then tap ', h('strong', {}, 'Start game'), '.'),
           h('li', {}, 'Read the question out loud. Everyone answers it, in any order.'),
           h('li', {}, 'Not sure who goes first? Tap ', h('strong', {}, 'Pick someone'), ' and the phone chooses.'),
           h('li', {}, 'When you are ready for a new one, tap ', h('strong', {}, 'Next question'), '.'),

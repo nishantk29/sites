@@ -79,9 +79,9 @@ export function reduce(t, actor, msg, rng = Math.random, now = Date.now()) {
 // eslint-disable-next-line complexity
 function reduceOnce(t, actor, msg, rng, now) {
   const host = !!actor.host;
-  const hostOnly = () => (host ? null : err('Only the host can do that.'));
+  const hostOnly = () => (host ? null : err('Only the Host can do that.'));
   const seat = msg.seat ? seatById(t, msg.seat) : null;
-  const need = () => (!seat ? err('Pick a seat.') : !canActOn(t, actor, seat) ? err(`Only ${seat.where === 'remote' ? seat.name : 'the host'} can change ${seat.name}’s wallet.`) : null);
+  const need = () => (!seat ? err('Pick a seat.') : !canActOn(t, actor, seat) ? err(`Only ${seat.where === 'remote' ? seat.name : 'the Host'} can change ${seat.name}’s wallet.`) : null);
 
   if (msg.type === 'join') { // a player on their own phone
     const name = cleanName(msg.name);
@@ -93,7 +93,7 @@ function reduceOnce(t, actor, msg, rng, now) {
       log(t, now, s, `${s.name} joined on their own phone.`);
       return ok({ seatId: s.id, token: s.token });
     }
-    if (t.phase !== 'setup') return err('That game has started. Ask the host for an open seat.');
+    if (t.phase !== 'setup') return err('That game has started. Ask the Host for an open seat.');
     if (t.seats.length >= R.MAX_PLAYERS) return err(`The table is full (${R.MAX_PLAYERS} players).`);
     if (nameTaken(t, name)) return err('That name’s taken. Try another.');
     const s = newSeat(t, name, 'remote', rng); t.seats.push(s);
@@ -140,12 +140,12 @@ function reduceOnce(t, actor, msg, rng, now) {
       if (t.phase !== 'setup') log(t, now, seat, `Host opened ${seat.name}’s seat for a phone to join.`);
       return ok();
     }
-    case 'toLocal': { // move a seat onto the host phone (also the seat takeover for a dropped player)
+    case 'toLocal': { // move a seat onto the Host phone (also the seat takeover for a dropped player)
       const e = hostOnly(); if (e) return e;
       if (!seat) return err('Pick a seat.');
       if (seat.where === 'remote' && t.phase !== 'setup' && !R.ALLOW_SEAT_TAKEOVER) return err('Seats can’t move mid-game.');
       seat.where = 'local'; seat.token = undefined; seat.open = false;
-      if (t.phase !== 'setup') log(t, now, seat, `Host took over ${seat.name}’s seat on the host phone.`);
+      if (t.phase !== 'setup') log(t, now, seat, `Host took over ${seat.name}’s seat on the Host phone.`);
       return ok();
     }
     case 'remove': {
@@ -326,10 +326,10 @@ function reduceOnce(t, actor, msg, rng, now) {
       for (const [p] of parts) log(t, now, seat, `Host fixed ${seat.name}’s ${p}. ${reason}.`);
       return ok();
     }
-    case 'undo': { // the seat's owner or the host undoes that seat's last change
+    case 'undo': { // the seat's owner or the Host undoes that seat's last change
       if (!IN_PLAY.includes(t.phase)) return err('Nothing to undo now.');
       const isOwner = seat && actor.seatId === seat.id;
-      if (!seat || !(host || isOwner)) return err('Only the host or the seat’s owner can undo.');
+      if (!seat || !(host || isOwner)) return err('Only the Host or the seat’s owner can undo.');
       const last = seat.undo.pop();
       if (!last) return err(`${seat.name} has nothing to undo.`);
       Object.assign(seat, last.snap);
@@ -352,7 +352,7 @@ export function makeHost(t, seatId, key, now, how) {
   for (const s of t.seats) s.host = false;
   seat.host = true; seat.where = 'local'; seat.token = undefined;
   t.hostKey = key; t.hostLeft = undefined;
-  log(t, now, seat, how === 'claim' ? `${seat.name} took over as host after the host phone dropped.` : `The host handed the table to ${seat.name}.`);
+  log(t, now, seat, how === 'claim' ? `${seat.name} took over as Host after the Host phone dropped.` : `The Host handed the table to ${seat.name}.`);
   return ok({ seatId: seat.id, name: seat.name });
 }
 

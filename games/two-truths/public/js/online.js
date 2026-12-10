@@ -1,6 +1,6 @@
 // Two Truths in a room: everyone plays on their own phone. The storyteller marks the lie (and may type the three
 // statements), the clock runs on every phone, and each guesser votes on their own phone, so nobody has to count
-// hands. The room screens (make, join, lobby, room bar, phone settings) come from ../rooms; this file draws the
+// hands. The room screens (host, join, lobby, room bar, phone settings) come from ../rooms; this file draws the
 // rounds and sends moves. The server checks every move with the same rules (room.js).
 import { codeFromLink, roomClient } from '../rooms/client.js';
 import { againRow, h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, settingsPanel } from '../rooms/lobby.js';
@@ -65,10 +65,10 @@ function entry() {
   }
   return screen([
     h('section', { class: 'hero' },
-      h('h1', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, linkCode ? 'Join the game' : 'Play on everyone’s phones'),
+      h('h1', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, linkCode ? 'Join a game' : 'Play on everyone’s phones'),
       h('p', { class: 'lede' }, linkCode
         ? 'Type your name to join. You vote on your own phone.'
-        : 'Make a room, then everyone joins with the code. Each guesser votes on their own phone, and the phone keeps score.')),
+        : 'Host a game, then everyone joins with the room code. Each guesser votes on their own phone, and the phone keeps score.')),
     roomsScreen(client, { code: linkCode, onBack: () => { client.pause(); close(); }, hostNote: 'You play too. Everyone needs an internet connection.' }),
   ], true);
 }
@@ -85,12 +85,12 @@ function radios(legend, name, options, current, onPick) {
 function lobby(v) {
   const s = v.lobby.settings;
   const pickers = h('div', { class: 'stack' },
-    radios('Time to talk', 'rm-seconds', SECONDS_OPTIONS.map((x) => [x, secondsLabel(x)]), s.seconds, (seconds) => client.send({ type: 'settings', settings: { seconds } })),
-    radios('Rotations', 'rm-rotations', [[1, 'Everyone tells once'], [2, 'Everyone tells twice']], s.rotations, (rotations) => client.send({ type: 'settings', settings: { rotations } })));
+    radios('Time for questions', 'rm-seconds', SECONDS_OPTIONS.map((x) => [x, secondsLabel(x)]), s.seconds, (seconds) => client.send({ type: 'settings', settings: { seconds } })),
+    radios('Turns each', 'rm-rotations', [[1, 'Everyone tells once'], [2, 'Everyone tells twice']], s.rotations, (rotations) => client.send({ type: 'settings', settings: { rotations } })));
   return screen([
     lobbyScreen(client, {
       settings: pickers,
-      startLabel: 'Start the game',
+      startLabel: 'Start game',
       blurb: `Turns go in the order people joined. ${secondsLabel(s.seconds)} to talk, and everyone tells ${s.rotations === 2 ? 'twice' : 'once'}.`,
       onLeave: close,
     }),
@@ -155,7 +155,7 @@ function askStep(v, g) {
     h('div', { class: 'timer' },
       h('p', { id: 'clock', class: 'clock', role: 'timer', 'aria-label': 'Time left' }, formatClock(ms)),
       h('div', { class: 'track' }, h('div', { id: 'fill', class: 'fill', style: `transform:scaleX(${ms / (g.seconds * 1000)})` }))),
-    h('p', { class: 'note' }, `${secondsLabel(g.seconds)} on the clock. Anyone can tap Ready to vote to end it early.`),
+    h('p', { class: 'note' }, `${secondsLabel(g.seconds)} on the clock. Anyone can tap `, h('strong', {}, 'Ready to vote'), ' to end it early.'),
     h('div', { class: 'spacer' }),
     bottom(btn('Ready to vote', 'on-ready', 'primary')),
   ];
@@ -179,7 +179,7 @@ function voteStep(v, g) {
   }
   const kids = [
     title('Which one is the lie?'),
-    h('p', { class: 'lede' }, g.myVote === null ? `Pick the statement you think ${g.tellerName} made up. You can change your vote until the answer shows.` : 'Vote in. You can change it until the answer shows.'),
+    h('p', { class: 'lede' }, g.myVote === null ? `Pick the statement you think ${g.tellerName} made up. You can change your vote until the answer shows.` : 'Your vote is in. You can change it until the answer shows.'),
     radios('Your vote', 'tt-vote', [0, 1, 2].map((i) => [i, label(g, i)]), g.myVote, (pick) => client.send({ type: 'vote', pick })),
     h('p', { class: 'note', role: 'status' }, `${count} ${waitLine}`),
     h('div', { class: 'spacer' }),
@@ -225,7 +225,7 @@ function menuSheet() {
     title('Menu'),
     h('ol', { class: 'steps' },
       h('li', {}, 'The storyteller marks the lie on their phone, then starts the timer.'),
-      h('li', {}, 'Ask questions until the time is up or someone taps Ready to vote.'),
+      h('li', {}, 'Ask questions until the time is up or someone taps ', h('strong', {}, 'Ready to vote'), '.'),
       h('li', {}, 'Vote on your own phone. A right guess gets 1 point. The storyteller gets 1 point for each wrong guess.')),
     h('div', { class: 'rm' }, playerList(client), roomMenu(client, { onLeave: close }), settingsPanel({ only: SETTINGS })),
     h('div', { class: 'spacer' }),

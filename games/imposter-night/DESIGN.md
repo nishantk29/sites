@@ -21,7 +21,7 @@ Also set, as the hub does: `--f-line`, `--f-danger`, `--paper-2` and `--muted`. 
 - **Vote list.** One full-width outlined button per player: number, name and a plain-words summary of what they added. This is the non-drawing way to vote.
 - **Buttons.** The kit's three looks only. One primary per screen. Sentence case. Selected options use `aria-pressed` and take the accent fill.
 - **Mark.** A small canvas with one wavy line, on the accent in a hub box.
-- **Rooms.** The make-or-join page, the lobby (code, QR code, link, players, Start), the room bar and Play again are the shared Game Night room screens (`public/rooms/`, from packages/rooms), drawn in this game's colours. The lobby and the make-or-join page use a wider page (64rem) so the code and the players sit side by side on a laptop. In a game, the Room menu holds End this round, Leave the room and this phone's settings.
+- **Rooms.** The make-or-join page, the lobby (code, QR code, link, players, Start), the room bar and Play again are the shared Game Night room screens (`public/rooms/`, from packages/rooms), drawn in this game's colours. The lobby and the make-or-join page use a wider page (64rem) so the code and the players sit side by side on a laptop. In a game, the Room menu holds End this round, Leave game and this phone's settings.
 
 ## Motion
 

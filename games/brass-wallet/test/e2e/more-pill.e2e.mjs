@@ -50,13 +50,13 @@ try {
 
   // ---- setup: host and a player on their own phone
   await host.goto('/');
-  L.check('start screen has no pill', await visible(host, 'Join a table') && (await host.page.locator('.more-pill').count()) === 0);
-  await click(host, 'Start a table');
+  L.check('start screen has no pill', await visible(host, 'Join a game') && (await host.page.locator('.more-pill').count()) === 0);
+  await click(host, 'Host a game');
   await host.page.getByText('Players join with code').waitFor();
   const code = (await host.page.locator('p b').first().innerText()).trim();
   L.check('setup: host sees the pill', await host.page.locator('.dock .more-pill').isVisible());
   await open(host.page);
-  L.check('setup: host rows are Table log, Leave table (the QR toggle stays inline on setup)', JSON.stringify(await rows(host.page)) === '["Table log","Leave table"]', await rows(host.page));
+  L.check('setup: host rows are Table log, Leave game (the QR toggle stays inline on setup)', JSON.stringify(await rows(host.page)) === '["Table log","Leave game"]', await rows(host.page));
   await host.page.keyboard.press('Escape');
   L.check('setup: Escape closes', !(await isOpen(host.page)));
   await click(host, 'Add a seat on this phone');
@@ -65,8 +65,8 @@ try {
   await click(cal, 'Join');
   L.check('join screen has no pill', (await cal.page.locator('.more-pill').count()) === 0);
   await cal.page.locator('#nm').fill('Cal');
-  await click(cal, 'Join the table');
-  L.check('player waiting in setup gets a dock with the pill', await visible(cal, 'Waiting for the host') && await cal.page.locator('.dock .more-pill').isVisible());
+  await click(cal, 'Join');
+  L.check('player waiting in setup gets a dock with the pill', await visible(cal, 'Waiting for the Host') && await cal.page.locator('.dock .more-pill').isVisible());
   await click(host, 'Start the canal era');
   L.check('game starts on both phones', await visible(cal, 'Canal era, round 1 of') && await visible(host, 'Canal era, round 1 of'));
 
@@ -89,7 +89,7 @@ try {
   }));
   L.check('host: aria-expanded is true', (await expanded(host.page)) === 'true');
   L.check('host: focus moves into the sheet', await host.page.evaluate(() => !!document.activeElement?.closest('.menu-sh .sheet')));
-  L.check('host: rows are Table log, Show QR, Leave table', JSON.stringify(await rows(host.page)) === '["Table log","Show QR code","Leave table"]', await rows(host.page));
+  L.check('host: rows are Table log, Show QR, Leave game', JSON.stringify(await rows(host.page)) === '["Table log","Show QR code","Leave game"]', await rows(host.page));
   L.check('host: every button in the sheet is at least 44px tall', (await host.page.locator('.menu-sh button').evaluateAll((b) => b.every((x) => x.getBoundingClientRect().height >= 44))));
   L.check('reduced motion: no transform animation, the sheet is in place', (await moving(host.page)) === 0 && (await host.page.evaluate(() => getComputedStyle(document.querySelector('.menu-sh .sheet')).transform)) === 'none');
   await shot(host, 'more-pill-host-open-390');
@@ -127,7 +127,7 @@ try {
   // ---- player phone
   await pillLayout(cal, 'player', 390, 844);
   await open(cal.page);
-  L.check('player: rows are Table log, Leave table', JSON.stringify(await rows(cal.page)) === '["Table log","Leave table"]', await rows(cal.page));
+  L.check('player: rows are Table log, Leave game', JSON.stringify(await rows(cal.page)) === '["Table log","Leave game"]', await rows(cal.page));
   L.check('player: focus moves into the sheet', await cal.page.evaluate(() => !!document.activeElement?.closest('.menu-sh .sheet')));
   await shot(cal, 'more-pill-player-open-390');
   await cal.page.locator('.menu-sh [data-act="page"]').click();
@@ -173,10 +173,10 @@ try {
   await open(cal.page); await shot(cal, 'more-pill-player-open-1280'); await cal.page.keyboard.press('Escape');
   await host.page.setViewportSize({ width: 390, height: 844 });
 
-  // ---- Leave table (player): the start screen, and the code brings the same seat back
+  // ---- Leave game (player): the start screen, and the code brings the same seat back
   await open(cal.page);
   await cal.page.locator('.menu-sh [data-act="leave"]').click();
-  L.check('player Leave table: back on the start screen, no pill', await visible(cal, 'Join a table') && (await cal.page.locator('.more-pill').count()) === 0);
+  L.check('player Leave game: back on the start screen, no pill', await visible(cal, 'Join a game') && (await cal.page.locator('.more-pill').count()) === 0);
   await cal.goto(`/?room=${code}`);
   L.check('player: the code brings Cal back to the same seat', await visible(cal, 'Cal, '));
 

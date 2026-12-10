@@ -17,7 +17,7 @@ export function renderNotFound(main: HTMLElement): void {
       [
         h('h1', { class: 'page-h', tabindex: -1 }, 'Page not found'),
         h('p', { class: 'lede' }, 'The link may be old or mistyped. Search for a title instead.'),
-        h('p', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Go to search')),
+        h('p', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Back to search')),
       ],
       [h('section', { class: 'block', 'aria-label': 'Search' }, box), recentSection()],
     ),

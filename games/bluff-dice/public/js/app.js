@@ -377,7 +377,7 @@ const HOW_STEPS = [
 ];
 
 function howScreen() {
-  const back = view.howFrom === 'play' ? 'Back to the game' : view.howFrom === 'setup' ? 'Back to setup' : view.howFrom === 'over' ? 'Back' : 'Back to home';
+  const back = view.howFrom === 'play' ? 'Back to the game' : view.howFrom === 'setup' ? 'Back to setup' : view.howFrom === 'over' ? 'Back' : 'Back to Bluff Dice';
   return `${headerBar()}
   <main class="wrap under-head">
     <div class="pane lead">
@@ -387,7 +387,7 @@ function howScreen() {
     <div class="pane side">
       <ul class="rules">
         <li>On one phone, hand it to the player whose turn it is. They tap <strong>Show my dice</strong>, bid, then pass it on. Or tap <strong>Show a QR code</strong> so they see their dice on their own phone and tell you their bid.</li>
-        <li>On everyone’s phones, tap <strong>Play on everyone’s phones</strong>, make a room and share the code. Each phone shows only its own dice.</li>
+        <li>On everyone’s phones, tap <strong>Play on everyone’s phones</strong>, then <strong>Host a game</strong> and share the room code. Everyone else taps <strong>Join a game</strong> and types it in. Each phone shows only its own dice.</li>
       </ul>
       <ol class="rules how-steps">${HOW_STEPS.map((step) => `<li>${step}</li>`).join('')}</ol>
       <p class="note">For example, Sam bids 4 fives. You have two fives and a one, so you bid 5 fives. Ana calls liar. The table has 6 fives counting ones, so Ana loses a die.</p>

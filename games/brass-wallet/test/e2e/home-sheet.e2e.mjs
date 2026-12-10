@@ -23,7 +23,7 @@ try {
     const p = await phone(browser, srv.base, 'Ana', dev);
     const w = dev === 'p390' ? 390 : 1280;
     await p.goto('/');
-    await p.page.getByText('Join a table').waitFor();
+    await p.page.getByText('Join a game').waitFor();
     const all = p.page.locator('nav.top a', { hasText: 'All games' });
     L.check(`${w}: All games links to the hub, top-left`, (await all.getAttribute('href')) === 'https://gamenight.hatethespurs.com' && (await all.boundingBox()).x < 100);
     const links = await p.page.locator('footer.credits a').count();

@@ -1,5 +1,5 @@
 // Table Questions in a room: every phone at the table shows the same card. Anyone can tap Next question, Pass or
-// Pick someone; the Host changes the level. Keep saves to this phone only. The room screens (make, join, lobby,
+// Pick someone; the Host changes the level. Keep saves to this phone only. The room screens (host, join, lobby,
 // room bar, phone settings) come from ../rooms; this file draws the cards and sends taps.
 import { codeFromLink, roomClient } from '../rooms/client.js';
 import { h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, settingsPanel } from '../rooms/lobby.js';
@@ -59,10 +59,10 @@ function entry() {
   }
   return frame(
     h('section', { class: 'hero' },
-      h('h1', { class: 'screen-title', tabindex: '-1' }, linkCode ? 'Join the table' : 'Play on everyone’s phones'),
+      h('h1', { class: 'screen-title', tabindex: '-1' }, linkCode ? 'Join a game' : 'Play on everyone’s phones'),
       h('p', { class: 'lede' }, linkCode
-        ? 'Type your name to sit down. The questions show on your phone.'
-        : 'Make a room, then everyone joins with the code. The same question shows on every phone, so nobody has to pass one around.')),
+        ? 'Type your name to join. The questions show on your phone.'
+        : 'Host a game, then everyone joins with the room code. The same question shows on every phone, so nobody has to pass one around.')),
     roomsScreen(client, { code: linkCode, onBack: back, hostNote: 'You sit at the table too. Everyone needs an internet connection.' }));
 }
 
@@ -83,7 +83,7 @@ function lobby(v) {
     h('p', { class: 'note' }, 'Mix draws from all four levels. You can change the level during the game.'));
   const screen = lobbyScreen(client, {
     settings: pickers,
-    startLabel: 'Start the questions',
+    startLabel: 'Start game',
     blurb: `${CROWD_LABELS[s.crowd]} questions, starting at ${LEVEL_LABELS[s.level]}. People can join at any time.`,
     onLeave: close,
   });

@@ -97,7 +97,7 @@ function renderHome() {
     <div class="hero"><div class="hero-top">${dial()}
       <div class="hero-pegs" aria-hidden="true">${heroPegs}</div></div>
       <h1 id="home-title" class="hero-title">Code Breaker</h1>
-      <p class="lede">Work out the secret code of coloured pegs. Each guess gives you clues about how close you are.</p></div>
+      <p class="lede">Work out the secret code of colored pegs. Each guess gives you clues about how close you are.</p></div>
     <fieldset class="levels"><legend>Pick a rank</legend>${DIFFICULTY_ORDER.map(levelCard).join('')}</fieldset>
     <div class="home-actions">
       ${saved ? `<button class="f-btn f-btn--primary cb-wide" type="button" data-act="resume">Resume case</button>
