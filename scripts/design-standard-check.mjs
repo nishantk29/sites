@@ -22,7 +22,17 @@ export const RULES = {
   'own-button': 'A button or link styled as a button uses an app class instead of f-btn (filled, outlined, red-outlined).',
   'own-font': 'The app loads or names a font directly instead of using --f-display-font or the kit UI font.',
   'forbidden-root-var': 'The app sets a custom property on :root other than the five it may set.',
+  'site-spacing': 'A site sets a margin, padding, gap or offset to a raw length instead of a shared spacing token (--s1 to --s10, --margin, --page-top, --section-gap, --card-gap, --card-pad, --tap, --bar-h).',
+  'site-chrome': 'A site page lacks the shared top bar or footer (packages/nk-design-system/chrome), or adds its own <header> or <footer>.',
+  // Template rules: only for the games listed in scripts/games-template.json.
+  'template-shell': 'A page of a template game lacks the kit top bar or footer block (<!-- gk-header --> / <!-- gk-footer -->).',
+  'all-games-link': 'A template game still has an "All games" link or button (the top bar\'s Game Night icon replaces it).',
+  'home-template': 'A template game does not build its home screen with the kit\'s homeHtml() from js/home.js.',
+  'template-restyle': 'A template game\'s own CSS restyles the kit template (.f-home, .f-header, .f-footer or .f-mascot), so placement would drift.',
+  'raw-spacing': 'A template game sets margin, padding or gap to a raw length instead of a kit spacing token (var(--f-s1) to var(--f-s8), --f-margin, --f-page-top, --f-section-gap, --f-card-gap, --f-card-pad).',
 };
+
+export const TEMPLATE_RULES = ['template-shell', 'all-games-link', 'home-template', 'template-restyle', 'raw-spacing'];
 
 // ---- helpers -------------------------------------------------------------------------------------------------------
 
@@ -54,7 +64,8 @@ export function ownHeader(file, text) {
   let n = 0;
   for (const m of text.matchAll(/<header\b([^>]*)>/gi)) {
     const cls = /class\s*=\s*["']([^"']*)["']/i.exec(m[1]);
-    if (!cls || !cls[1].split(/\s+/).includes('f-header')) n++;
+    // f-header is the Game Night top bar; nk-top is the same bar for the sites (docs/design-standard.md, Sites).
+    if (!cls || !cls[1].split(/\s+/).some((c) => c === 'f-header' || c === 'nk-top')) n++;
   }
   n += countOf(/createElement\(\s*['"]header['"]\s*\)/g, text);
   return n;
@@ -73,7 +84,7 @@ export function headerLinks(file, text) {
 export function ownHeaderLink(file, text) {
   if (!file.endsWith('.html')) return 0;
   let n = 0;
-  const slot = /\bf-header-(home|help|title|actions)\b/;
+  const slot = /\bf-header-(home|help|gn|title|actions)\b/;
   for (const m of text.matchAll(/<header\b[^>]*class\s*=\s*["'][^"']*\bf-header\b[^"']*["'][^>]*>([\s\S]*?)<\/header>/gi)) {
     for (const a of m[1].matchAll(/<(a|button)\b([^>]*)>/gi)) {
       const cls = /class\s*=\s*["']([^"']*)["']/i.exec(a[2]);
@@ -125,6 +136,89 @@ export function forbiddenRootVar(file, text) {
   return n;
 }
 
+// Sites only. A page shell is a file that writes <body>: a static page in public/, or a template in src/ or scripts/.
+// It must carry the shared top bar and footer, from chrome.mjs (server and build code) or a marker block (static HTML),
+// and no <header> or <footer> of its own.
+export function siteChrome(file, text) {
+  if (!/\.(html|js|mjs|ts)$/.test(file) || !/<body\b/i.test(text)) return 0;
+  const usesModule = /nk-design-system\/chrome\/chrome\.mjs/.test(text) && /header\(\{/i.test(text) && /footer\(\{/i.test(text);
+  let n = 0;
+  if (!usesModule && !/<header class="nk-top">/.test(text)) n++;
+  if (!usesModule && !/<footer class="nk-foot">/.test(text)) n++;
+  n += countOf(/<header\b(?![^>]*class="nk-top")/gi, text);
+  n += countOf(/<footer\b(?![^>]*class="nk-foot")/gi, text);
+  return n;
+}
+
+// Sites only: every margin, padding, gap and offset comes from the shared spacing tokens in tokens.css, so the page frame,
+// section rhythm and card spacing match on every site (Nishant, 2026-12-10: "spacing the main issue and inconsistency").
+// Allowed values: 0, auto, keywords, percentages, var(), env(), and calc()/min()/max()/clamp() built only from those.
+// A raw length (px, rem, em, ch, vw, vh...) anywhere outside a var() fallback counts once per declaration.
+const SPACING_PROP = /(?:^|[;{\s])((?:margin|padding|scroll-margin|scroll-padding|inset)(?:-[a-z-]+)?|gap|row-gap|column-gap|top|right|bottom|left)\s*:\s*([^;}]+)/gi;
+export function siteSpacing(file, text) {
+  if (!/\.css$/.test(file) && !/\.html$/.test(file)) return 0;
+  const css = (file.endsWith('.css') ? text : styleText(file, text)).replace(/\/\*[\s\S]*?\*\//g, '');
+  let n = 0;
+  for (const m of css.matchAll(SPACING_PROP)) {
+    let v = m[2];
+    // Drop var() calls with their fallbacks, then env(); what is left must hold no unit length.
+    let prev;
+    do { prev = v; v = v.replace(/var\([^()]*(?:\([^()]*\)[^()]*)*\)/g, ''); } while (v !== prev);
+    v = v.replace(/env\([^()]*\)/g, '');
+    if (/(?:^|[^\w-])-?\d*\.?\d+(?:px|rem|em|ch|ex|vw|vh|svh|lvh|dvh|vmin|vmax|pt)\b/i.test(v)) n++;
+  }
+  return n;
+}
+
+// ---- template rules (games in scripts/games-template.json) ---------------------------------------------------------
+
+const PAGES = ['index.html', 'help.html', '404.html', 'credits.html'];
+export function templateShell(file, text) {
+  if (!PAGES.includes(file)) return 0;
+  // both blocks sit in <body>, the top bar before the footer
+  const body = text.slice(Math.max(0, text.search(/<body[\s>]/)));
+  const top = body.indexOf('<!-- gk-header '), foot = body.indexOf('<!-- gk-footer ');
+  return (top >= 0 ? 0 : 1) + (foot >= 0 && foot > top ? 0 : 1);
+}
+
+export function allGamesLink(file, text) {
+  if (!/\.(html|js)$/.test(file)) return 0;
+  return countOf(/All games/g, text.replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, ''));
+}
+
+export function templateRestyle(file, text) {
+  if (!/\.(css|html)$/.test(file)) return 0;
+  const css = styleText(file, text).replace(/\/\*[\s\S]*?\*\//g, '');
+  let n = 0;
+  for (const m of css.matchAll(/([^{}]+)\{[^{}]*\}/g)) if (/\.f-(home|header|footer|mascot)(?![a-z])/.test(m[1])) n++;
+  return n;
+}
+
+// margin, padding and gap take a kit token (or 0, auto, env() for the safe areas); a raw length means ad hoc spacing.
+export function rawSpacing(file, text) {
+  if (!/\.(css|html)$/.test(file)) return 0;
+  const css = styleText(file, text).replace(/\/\*[\s\S]*?\*\//g, '');
+  let n = 0;
+  for (const m of css.matchAll(/(?:^|[;{\s])((?:margin|padding)(?:-[a-z-]+)?|gap|row-gap|column-gap)\s*:\s*([^;}]+)/g)) {
+    let value = m[2], was;
+    do { was = value; value = value.replace(/var\([^()]*\)|env\([^()]*\)/g, ''); } while (value !== was);
+    if (/(^|[^\w.-])(?!0(?:\.0+)?(?:px|rem|em|%)?\b)\d*\.?\d+(px|rem|em|vw|vh|svh|ch)\b/.test(value)) n++;
+  }
+  return n;
+}
+
+const TEMPLATE_CHECKS = {
+  'template-shell': templateShell,
+  'all-games-link': allGamesLink,
+  'template-restyle': templateRestyle,
+  'raw-spacing': rawSpacing,
+};
+
+export function templateGames(root = ROOT) {
+  const f = join(root, 'scripts/games-template.json');
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).games : [];
+}
+
 const CHECKS = {
   'own-header': ownHeader,
   'header-links': headerLinks,
@@ -150,22 +244,51 @@ export function listApps(root = ROOT) {
   return apps;
 }
 
-export function scanApp(app, pub) {
+export function scanApp(app, pub, { template = false } = {}) {
   const out = [];
-  const files = walk(pub).filter((f) => /\.(html|js|css)$/.test(f) && !(f === join(pub, 'family.css')) && !f.includes(`${sep}fonts${sep}`));
+  const checks = template ? { ...CHECKS, ...TEMPLATE_CHECKS } : CHECKS;
+  let home = false;
+  const files = walk(pub).filter((f) => /\.(html|js|css)$/.test(f) && f !== join(pub, 'family.css') && f !== join(pub, 'signature.css') && !f.includes(`${sep}fonts${sep}`)
+    // A site's public/ds/ is the pinned copy of packages/nk-design-system (checked by sync-ds), not the site's own code.
+    && !(app.startsWith('sites/') && f.startsWith(join(pub, 'ds') + sep)));
   for (const f of files) {
     const rel = relative(pub, f).split(sep).join('/');
     const text = readFileSync(f, 'utf8');
-    for (const [rule, check] of Object.entries(CHECKS)) {
+    // the shared rooms (packages/rooms) and the kit's own home.js are kit copies, checked where they are written
+    const kitCopy = rel.startsWith('rooms/') || rel === 'js/home.js';
+    if (template && !kitCopy && rel.endsWith('.js') && /homeHtml\(/.test(text) && /from\s+['"](\.\/|\/js\/)home\.js['"]/.test(text)) home = true;
+    for (const [rule, check] of Object.entries(checks)) {
+      if (kitCopy && TEMPLATE_RULES.includes(rule)) continue;
       const count = check(rel, text);
       if (count > 0) out.push({ app, rule, note: rel, count });
+    }
+    if (app.startsWith('sites/')) {
+      const count = siteChrome(rel, text);
+      if (count > 0) out.push({ app, rule: 'site-chrome', note: rel, count });
+      const gaps = siteSpacing(rel, text);
+      if (gaps > 0) out.push({ app, rule: 'site-spacing', note: rel, count: gaps });
+    }
+  }
+  if (template && !home) out.push({ app, rule: 'home-template', note: 'js', count: 1 });
+  // Server-rendered and built pages: their templates live in src/ and scripts/, outside public/.
+  if (app.startsWith('sites/')) {
+    const base = dirname(pub);
+    for (const f of ['src', 'scripts'].flatMap((d) => walk(join(base, d))).filter((f) => !f.includes(`${sep}node_modules${sep}`))) {
+      const text = readFileSync(f, 'utf8');
+      const note = relative(base, f).split(sep).join('/');
+      const count = siteChrome(f, text);
+      if (count > 0) out.push({ app, rule: 'site-chrome', note, count });
+      // Stylesheets built from src/ (Reelmap) count like the ones in public/.
+      const gaps = siteSpacing(f, text);
+      if (gaps > 0) out.push({ app, rule: 'site-spacing', note, count: gaps });
     }
   }
   return out;
 }
 
 export function checkAll(root = ROOT) {
-  return listApps(root).flatMap(({ app, public: pub }) => scanApp(app, pub))
+  const template = new Set(templateGames(root));
+  return listApps(root).flatMap(({ app, public: pub }) => scanApp(app, pub, { template: template.has(app) }))
     .sort((a, b) => a.app.localeCompare(b.app) || a.rule.localeCompare(b.rule) || a.note.localeCompare(b.note));
 }
 

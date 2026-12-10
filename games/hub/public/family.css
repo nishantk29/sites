@@ -66,14 +66,26 @@
   --f-border:3px;                        /* outline width of boxes, buttons and fields */
   --f-shadow-x:5px;                      /* the hard shadow's offset; boxes keep this much margin so it isn't clipped */
   --f-shadow:var(--f-shadow-x) var(--f-shadow-x) 0 var(--f-ink); /* hard offset, never a blur */
-  --f-frame:76rem;                       /* widest content frame on a laptop */
+  --f-frame:76rem;                       /* widest frame on a laptop: the sites' --frame */
   --f-col:40rem;                         /* the single column on a phone */
   --f-pane-lead:5fr; --f-pane-side:6fr; --f-pane-gap:var(--f-s7); /* two panes on wide screens */
   --f-box-pad:var(--f-s5) var(--f-s4);   /* hero and box padding on phones */
   --f-box-pad-wide:var(--f-s6);          /* hero padding when it fills a laptop's lead pane */
   /* side padding that lines content up with the frame: 16px on phones, centred on the frame on wide screens */
   --f-frame-pad:max(var(--f-s4),calc((100% - var(--f-frame)) / 2 + var(--f-s4)));
+
+  /* the spacing contract shared with the sites (packages/nk-design-system/css/tokens.css, #147): the same names with the
+     kit's f- prefix and the same values, so a game and a site line up. Widened at 740px (46.25rem), as on the sites. */
+  --f-maxw:calc(var(--f-frame) - 2 * var(--f-s4)); /* content width inside the frame (--maxw) */
+  --f-margin:var(--f-s4);                /* side margin on phones; 32px from 740px (--margin) */
+  --f-page-top:var(--f-s5);              /* first content under the top bar (--page-top) */
+  --f-page-bottom:var(--f-s7);           /* last content above the footer (--page-bottom) */
+  --f-section-gap:var(--f-s7);           /* between sections, and between the home screen's two columns (--section-gap) */
+  --f-card-gap:var(--f-s4);              /* between cards and groups in a column (--card-gap) */
+  --f-card-pad:var(--f-s4);              /* inside a card or the hero; 24px from 740px (--card-pad) */
+  --f-bar-h:59px;                        /* the shared top bar: 56px row and its 3px rule (--bar-h) */
 }
+@media (min-width:46.25rem){:root{--f-margin:var(--f-s6);--f-card-pad:var(--f-s5)}}
 
 /* ---- buttons: exactly three looks. One primary per screen. Labels never wrap. ---- */
 .f-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--f-s2);box-sizing:border-box;
@@ -278,5 +290,86 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 .f-faq summary{display:flex;align-items:center;min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);font-weight:700;cursor:pointer}
 .f-faq details > :not(summary){margin:0;padding:0 var(--f-s4) var(--f-s4);font-size:var(--f-fs-sm);line-height:1.5}
 .f-rules{margin:0;padding-left:1.25rem;display:grid;gap:var(--f-s2);font-size:var(--f-fs-md);line-height:1.45}
+
+/* ======================================================================================
+   THE GAME TEMPLATE (docs/design-standard.md, "Page shell" and "Home screen"; Nishant, 2026-12-10).
+   Markup comes from packages/game-kit/chrome.mjs (top bar, footer) and home.js (home screen). Games never restyle these
+   classes: scripts/design-standard-check.mjs fails a game whose own CSS names .f-home, .f-header or .f-footer.
+   ====================================================================================== */
+
+/* the container every template part lines up with, as the sites' .wrap: --f-maxw wide at most, --f-margin from each edge */
+.f-header__in,.f-footer--game .f-footer__in,.f-home{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin-inline:auto}
+
+/* top bar: the game's logo and name on the left (to its home), Game Night and Help icons on the right. 56px, 3px ink rule. */
+.f-header--game{display:block;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.f-header__in{display:flex;align-items:center;gap:var(--f-s2);min-height:var(--f-header-h)}
+.f-header--game .f-header-home{justify-content:flex-start;gap:var(--f-s3);min-width:0;margin-right:auto;padding-right:var(--f-s2)}
+.f-header-logo{flex:none;width:32px;height:32px;border-radius:var(--f-r-inset)}
+.f-header--game .f-header-title{min-width:0;font:900 var(--f-fs-lg)/1.1 var(--f-display-font);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-header-gn,.f-header--game .f-header-help{flex:none;width:var(--f-tap);height:var(--f-tap);border-radius:var(--f-r-inset)}
+.f-header-gn:hover,.f-header--game .f-header-help:hover{background:var(--f-wash)}
+.f-header--game .f-header-help{margin-left:0;padding:0;text-decoration:none}
+.f-header-icon{width:26px;height:26px}
+
+/* a page with the kit footer fills the screen, so a short page keeps the footer at the bottom */
+.f-std:has(> .f-footer--game){display:flex;flex-direction:column;min-height:100svh}
+.f-std:has(> .f-footer--game) > .f-footer--game{margin-top:auto}
+/* footer: credits on the left, "Made by hatethespurs" on the right in Instrument Serif. Both are 44px tall links. */
+.f-footer--game{display:block;padding:var(--f-s5) env(safe-area-inset-right) calc(var(--f-s5) + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.f-std .f-footer--game{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.f-footer--game .f-footer__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--f-s2) var(--f-s5)}
+.f-footer-credits{font-size:var(--f-fs-sm);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.f-footer-made{font-size:var(--f-fs-lg);font-weight:400;line-height:1;letter-spacing:0;text-decoration:none} /* its face: signature.css */
+.f-footer-made:hover,.f-footer-credits:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* home screen: a hero and one action panel. One column on phones; from 60rem (and on a phone held sideways) two equal
+   columns that start on the same top line. Each side is as tall as its content: no stretched hero, no gap above the buttons. */
+.f-home{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-card-gap);align-items:start;padding:var(--f-page-top) 0 var(--f-page-bottom)}
+.f-home:focus{outline:none}
+.f-home__hero{box-sizing:border-box;display:grid;justify-items:start;gap:var(--f-s3);min-width:0;padding:var(--f-card-pad);
+  border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow);
+  margin:0 var(--f-shadow-x) var(--f-shadow-x) 0;background:var(--f-accent);color:var(--f-on-accent)}
+.f-home__mascot{width:5rem;height:5rem;margin-bottom:var(--f-s1)}
+.f-home__title{margin:0;font:900 var(--f-fs-2xl)/1 var(--f-display-font);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:none;text-wrap:balance}
+.f-std .f-home__title{line-height:1}
+.f-home__tagline{margin:0;max-width:34ch;font-size:var(--f-fs-md);font-weight:600;line-height:1.4;text-wrap:pretty}
+.f-home__players{margin:0;font-size:var(--f-fs-sm);font-weight:700;line-height:1.4}
+.f-home__panel{display:grid;gap:var(--f-card-gap);align-content:start;min-width:0}
+.f-home__setup{display:grid;gap:var(--f-card-gap);min-width:0}
+.f-home__actions{display:grid;gap:var(--f-card-gap);min-width:0}
+.f-home__action{display:grid;gap:var(--f-s2);min-width:0}
+.f-home__action > .f-btn{width:100%;min-height:var(--f-btn-h);margin-right:0}
+.f-home__note{margin:0;font-size:var(--f-fs-sm);line-height:1.4;color:var(--f-muted);text-wrap:pretty}
+/* inputs and buttons share one height, so their labels sit on one baseline */
+.f-home .f-input,.f-home .f-select,.f-home .f-btn{min-height:var(--f-btn-h)}
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .f-home{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-section-gap)}
+}
+/* on a laptop a short home screen sits in the middle of the space between the top bar and the footer, not under the
+   top bar with a blank band above the footer. The two columns stay top-aligned with each other. Phones are unchanged. */
+@media (min-width:60rem){
+  .f-std:has(> .f-footer--game) :has(> .f-home),.f-std:has(> .f-footer--game) > :has(.f-home){flex:1 0 auto;display:flex;flex-direction:column}
+  .f-std:has(> .f-footer--game) .f-home{flex:1 0 auto;align-content:center}
+}
+@media (min-width:60rem){
+  .f-home__mascot{width:7.5rem;height:7.5rem}
+  .f-home__title{font-size:clamp(3rem,1rem + 4vw,5rem)}
+}
+@media (orientation:landscape) and (max-height:36rem){
+  .f-home{padding-top:var(--f-s4)}
+  .f-home__mascot{width:3.5rem;height:3.5rem}
+}
+
+/* mascot: each game's small character, or its icon. Blink and wiggle are one-shot classes set by home.js, never loops,
+   transform only, and off under reduced motion and data-fx="off". Draw a character with .f-mascot__body and .f-mascot__eye. */
+.f-mascot{cursor:pointer;touch-action:manipulation}
+.f-mascot > svg,.f-mascot > img{display:block;width:100%;height:100%}
+.f-mascot__body,.f-mascot__eye,.f-mascot__icon{transform-box:fill-box;transform-origin:center}
+.f-mascot.is-poke .f-mascot__body,.f-mascot.is-poke .f-mascot__icon{animation:f-wiggle 380ms var(--f-ease) 1 both}
+.f-mascot.is-blink .f-mascot__eye{animation:f-blink 260ms var(--f-ease) 1 both}
+@keyframes f-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}70%{transform:rotate(5deg)}}
+@keyframes f-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.f-mascot *{animation:none!important}}
+[data-fx="off"] .f-mascot *{animation:none!important}
 
 @media (prefers-reduced-motion:reduce){.f-std *,.f-std *::before,.f-std *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}

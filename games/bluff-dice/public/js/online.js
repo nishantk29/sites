@@ -6,7 +6,6 @@ import { againRow, lobbyScreen, roomBar, roomMenu, roomsScreen, settingsPanel, w
 import * as device from '../rooms/device.js';
 import { bidLegal, suggestedBid } from './rules.js';
 import { bidWords, diceHtml, dieHtml, esc, faceName } from './dice.js';
-import { headerHtml } from './header.js';
 
 let showing = false;
 let linkCode = null;
@@ -35,10 +34,6 @@ function node(html) {
   const t = document.createElement('template');
   t.innerHTML = html.trim();
   return t.content;
-}
-
-function header() {
-  return node(headerHtml());
 }
 
 function main(lead, side, play = false) {
@@ -177,7 +172,6 @@ function table(v) {
   }
   const menuButton = `<button type="button" class="f-btn f-btn--secondary mini menu-toggle" data-act="on-menu" aria-expanded="${menu ? 'true' : 'false'}">${menu ? 'Close' : 'Menu'}</button>`;
   const frag = document.createDocumentFragment();
-  frag.append(header());
   const side = [roomBar(client), waitingNote(client)];
   if (menu) side.push(menuSheet());
   else side.push(node(`${counts(g)}${line.note ? `<p class="note">${esc(line.note)}</p>` : ''}${myTurn && canRaise ? bidder(g) : ''}<div class="spacer"></div>${dock}`));
@@ -220,9 +214,9 @@ function draw(root) {
   wasMyTurn = myTurn;
   if (!myTurn) pick = null;
   let page;
-  if (!v) page = [header(), entry()];
-  else if (v.phase === 'lobby' || !v.game) page = [header(), lobby()];
-  else if (v.over) page = [header(), over(v)];
+  if (!v) page = [entry()];
+  else if (v.phase === 'lobby' || !v.game) page = [lobby()];
+  else if (v.over) page = [over(v)];
   else page = [table(v)];
   root.replaceChildren(...page);
   device.awake(!!v && device.get('awake'));

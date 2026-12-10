@@ -62,3 +62,29 @@ test('summarise builds the app by rule table', () => {
   assert.equal(rows[0].total, 3);
   assert.equal(rows[0]['own-font'], 3);
 });
+
+// The game template (packages/game-kit/chrome.mjs and home.js): rules for the games in scripts/games-template.json.
+test('template rules: the kit blocks pass, missing blocks, All games links, restyles and raw spacing are caught', async () => {
+  const { header, footer } = await import('../packages/game-kit/chrome.mjs');
+  const page = `<!-- gk-header {"name":"X"} -->${header({ name: 'X' })}<!-- /gk-header --><main></main><!-- gk-footer {} -->${footer()}<!-- /gk-footer -->`;
+  assert.equal(C.templateShell('index.html', page), 0);
+  assert.equal(C.ownHeader('index.html', page), 0);
+  assert.equal(C.headerLinks('index.html', page), 0);
+  assert.equal(C.ownHeaderLink('index.html', page), 0);
+  assert.equal(C.allGamesLink('index.html', page), 0);
+  assert.equal(C.templateShell('help.html', '<header class="f-header f-header--std"></header>'), 2);
+  assert.equal(C.templateShell('js/app.js', ''), 0);
+  assert.equal(C.templateShell('index.html', '<head><!-- gk-footer {} --></head><body><!-- gk-header {} --></body>'), 1, 'a footer block in <head> counts as missing');
+  assert.equal(C.allGamesLink('js/app.js', '<a class="f-btn f-btn--secondary" href="/">All games</a>'), 1);
+  assert.equal(C.allGamesLink('js/app.js', '// the old All games link is gone'), 0);
+  assert.equal(C.templateRestyle('styles.css', '.f-home__hero{padding:0} .x{color:red} @media (min-width:60rem){.f-header .y{gap:0}}'), 2);
+  assert.equal(C.templateRestyle('styles.css', '.cb-tile{fill:red}'), 0);
+  assert.equal(C.rawSpacing('styles.css', '.a{padding:var(--f-s2) 0;margin:0 auto;gap:calc(var(--f-s5) + env(safe-area-inset-bottom))}'), 0);
+  assert.equal(C.rawSpacing('styles.css', '.a{padding:12px}.b{margin-top:.5rem}.c{gap:1em}'), 3);
+});
+
+test('template rules apply only to the games listed in scripts/games-template.json', () => {
+  const listed = new Set(C.templateGames());
+  for (const v of C.checkAll()) if (C.TEMPLATE_RULES.includes(v.rule)) assert.ok(listed.has(v.app), `${v.app} ${v.rule}`);
+  for (const app of listed) assert.match(app, /^games\//);
+});

@@ -11,7 +11,9 @@
 //   spec.isOver(state) -> true when the round has ended (then the Host may start again)
 //   spec.lateJoin                 'next' (default: sit out until the next round) or
 //                                 (state, player, { now, rng }) -> { state } | { error } to seat them now
-//   spec.leave(state, playerId)   -> { state } | { error }; lets a player leave or be removed mid-round
+//   spec.leave(state, playerId)   -> { state, points? } | { error }; lets a player leave or be removed mid-round.
+//                                 points work as in act, so a game a leave ends can still give its winner the point.
+//                                 Once a round is over (isOver), anyone may leave and spec.leave is not called.
 //   spec.roundWord                what one go is called on screen: 'round' (default) or, say, 'game'
 //
 // Secrecy: room.game lives only on the server. A phone only ever gets spec.view(game, itsOwnId).
@@ -52,15 +54,23 @@ export function makeRoom(spec) {
     if (next) next.host = true;
   }
 
+  // A seated player in a round still being played. The result screen keeps phase 'play' until the Host moves on,
+  // but that round is over, so it counts as between rounds.
+  const midRound = (room, p) => room.phase === 'play' && !!room.game && !p.waiting && !isOver(room.game);
+  function addPoints(room, points, skip = null) {
+    if (points) for (const [id, n] of Object.entries(points)) if (id !== skip && id in room.scores) room.scores[id] += n;
+  }
+
   function removePlayer(room, id, connected, now, rng) {
     const i = room.players.findIndex((p) => p.id === id);
     if (i < 0) return err('No such player.');
     const p = room.players[i];
-    if (room.phase === 'play' && room.game && !p.waiting) {
+    if (midRound(room, p)) {
       if (!spec.leave) return err(`Players can leave between ${word}s.`);
       const r = spec.leave(room.game, id, { now, rng });
       if (r.error) return err(r.error);
       room.game = r.state;
+      addPoints(room, r.points, id);
     }
     room.players.splice(i, 1);
     delete room.scores[id]; delete room.seen[id];
@@ -156,7 +166,7 @@ export function makeRoom(spec) {
     const r = spec.act(room.game, { ...rest, type, by: me.id, host: !!me.host }, { now, rng });
     if (r.error) return err(r.error);
     room.game = r.state;
-    if (r.points) for (const [id, n] of Object.entries(r.points)) if (id in room.scores) room.scores[id] += n;
+    addPoints(room, r.points);
     return ok();
   }
 
@@ -173,7 +183,8 @@ export function makeRoom(spec) {
         players: room.players.map((p) => ({ id: p.id, name: p.name, host: !!p.host, waiting: !!p.waiting, connected: connected.has(p.id), score: room.scores[p.id] || 0 })),
         hostAway: !!h && !connected.has(h.id) ? Math.max(0, TAKEOVER_MS - (now - (room.seen[h.id] || 0))) : null,
       },
-      me: me ? { id: me.id, name: me.name, host: !!me.host, waiting: !!me.waiting } : null,
+      // canLeave: false only mid-round in a game that has no spec.leave, so a phone can hide a Leave the server would refuse.
+      me: me ? { id: me.id, name: me.name, host: !!me.host, waiting: !!me.waiting, canLeave: !!spec.leave || !midRound(room, me) } : null,
       over: room.game ? isOver(room.game) : false,
       game,
     };

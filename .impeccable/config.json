@@ -11,12 +11,25 @@
         "reason": "Family font for every app, chosen by Nishant on 2026-12-03 and kept on 2026-12-09"
       },
       {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "files": [
+          "games/**"
+        ],
+        "reason": "The games' footer signature, \"Made by hatethespurs\", in Instrument Serif, chosen by Nishant on 2026-12-10 (packages/game-kit/signature.css)"
+      },
+      {
         "rule": "cream-palette",
         "value": "*",
         "files": [
           "games/**"
         ],
         "reason": "Warm paper ground is the Game Night family look, kept by Nishant on 2026-12-09"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "reason": "Footer sign-off face (\"Made by hatethespurs\") on every site, chosen by Nishant on 2026-12-10; used for that one line only"
       }
     ]
   },

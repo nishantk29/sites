@@ -1,6 +1,6 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'table-questions-v10';
-const FILES = ['/', '/styles.css', '/family.css', '/help.html', '/js/app.js', '/js/header.js', '/js/engine.js', '/js/cards.js', '/js/online.js', '/js/room.js',
+const VERSION = 'table-questions-v16';
+const FILES = ['/', '/styles.css', '/family.css', '/help.html', '/js/app.js', '/js/home.js', '/js/mascot.js', '/credits.html', '/signature.css', '/fonts/instrument-serif-400.woff2', '/fonts/LICENSE-instrument-serif.txt', '/js/engine.js', '/js/cards.js', '/js/online.js', '/js/room.js',
   '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css',
   '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
 
@@ -16,8 +16,8 @@ self.addEventListener('fetch', (e) => {
   if (/^\/api\//.test(new URL(e.request.url).pathname)) return;
   e.respondWith(
     fetch(e.request).then((res) => {
-      const copy = res.clone();
-      caches.open(VERSION).then((c) => c.put(e.request, copy));
+      // Keep only good answers: a 404 or 5xx during a deploy must not become the offline copy.
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }
       return res;
     }).catch(() => caches.match(e.request).then((hit) => hit || caches.match('/')))
   );

@@ -117,11 +117,13 @@ function gameReduce(room, actor, msg, rng, now) {
       if (room.phase === 'lobby') return err('Nothing to restart yet.');
       // Watchers who joined mid-game get a seat, exactly like Play again: never past the table limit, the rest keep watching.
       // (Before, an 11th seat made Restart refuse; a refused message is never logged, so old logs replay the same.)
-      const was = room.players.map((p) => p.watch);
+      // Seats the host opened that nobody took over are dropped, as in Play again.
+      const prevPlayers = room.players; const was = prevPlayers.map((p) => p.watch);
+      room.players = prevPlayers.filter((p) => !p.open);
       let seats = 0;
       for (const p of room.players) { p.watch = !!(p.host && room.house.sitOut) || seats >= MAX_PLAYERS; if (!p.watch) seats++; }
       const res = startGame(room, rng, now, true);
-      if (res.error) { room.players.forEach((p, i) => { p.watch = was[i]; }); return res; }
+      if (res.error) { room.players = prevPlayers; prevPlayers.forEach((p, i) => { p.watch = was[i]; }); return res; }
       return res;
     }
     case 'ready': {
@@ -273,6 +275,7 @@ function gameReduce(room, actor, msg, rng, now) {
     case 'again': case 'abandon': {
       if (!isHost) return err('Only the host can do that.');
       if (msg.type === 'again' && room.phase !== 'over') return err('Finish this game first.');
+      room.players = room.players.filter((p) => !p.open); // seats the host opened that nobody took over
       // Late watchers get a seat in the next game, but never past the table limit: the first in line are seated, the rest keep watching.
       let seats = 0;
       for (const p of room.players) { p.watch = !!(p.host && room.house.sitOut) || seats >= MAX_PLAYERS; if (!p.watch) seats++; }

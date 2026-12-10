@@ -6,7 +6,7 @@ import { codeFromLink, roomClient } from '../rooms/client.js';
 import { againRow, h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, settingsPanel } from '../rooms/lobby.js';
 import * as device from '../rooms/device.js';
 import { CATEGORIES, LIVES } from './engine.js';
-import { ROOM_TIMERS, WORD_MAX, letters } from './room.js';
+import { CLOCK_SLACK, ROOM_TIMERS, WORD_MAX, letters } from './room.js';
 
 const SETTINGS = ['fx', 'buzz', 'sound', 'awake'];
 const TICK_MS = 100;
@@ -247,7 +247,8 @@ function tick() {
     const secs = String(Math.ceil(ms / 1000));
     if (view.num.textContent !== secs) { view.num.textContent = secs; view.bar.setAttribute('aria-valuenow', secs); }
   }
-  if (ms <= 0 && v.me && !v.me.waiting && (timeoutSent.seq !== g.seq || Date.now() - timeoutSent.at > 3000)) {
+  // Report Time's up only once the server's slack for a late word has passed too, or the server refuses it.
+  if (ms <= -CLOCK_SLACK && v.me && !v.me.waiting && (timeoutSent.seq !== g.seq || Date.now() - timeoutSent.at > 3000)) {
     if (timeoutSent.seq !== g.seq && g.turn === v.me.id) { device.buzz(200); device.beep({ freq: 330, ms: 260 }); }
     timeoutSent = { seq: g.seq, at: Date.now() };
     errSeq = -1;

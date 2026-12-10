@@ -35,27 +35,24 @@ a{color:inherit;text-underline-offset:3px}
 .f-wrap.game{--f-frame:88rem}
 @media (min-width:60rem){
   .f-wrap.game{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
-  .f-pane--lead .wordmark{font-size:clamp(3.5rem,1rem + 4vw,5.5rem)}
 }
-@media (orientation:landscape) and (max-height:36rem){
-  .f-pane--lead .wordmark{font-size:2.75rem}
-}
-.hero{justify-items:start;gap:var(--f-s4)}
-.hero .lede{font-weight:500}
-.wordmark,.screen-title,h1,h2,h3{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:break-word;hyphens:none}
-.wordmark{font-size:clamp(3rem,1.6rem + 6vw,5.5rem);line-height:.92;letter-spacing:-.045em}
+.screen-title,h1,h2,h3{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:break-word;hyphens:none}
 .screen-title{font-size:var(--f-fs-xl);line-height:1.05;letter-spacing:-.03em}
 .sub{font-size:var(--f-fs-lg);letter-spacing:-.02em;margin-top:var(--f-s2)}
 .lede{font-size:var(--f-fs-md);line-height:1.5;margin:0;max-width:34ch}
 .muted{color:var(--muted);font-size:var(--f-fs-sm);line-height:1.45;margin:0;font-weight:500}
 .goal{font-weight:700}
-.steps{margin:0;padding-left:1.4em;display:grid;gap:var(--f-s2);font-size:var(--f-fs-md);font-weight:500;line-height:1.45;max-width:34ch}
+.steps{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s2);font-size:var(--f-fs-md);font-weight:500;line-height:1.45;max-width:34ch}
 .steps strong,.lede strong,.muted strong{font-weight:800}
 .error{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);font-weight:700}
 .stack{display:grid;gap:var(--f-s3);align-content:start}
 .spacer{flex:1}
-.hero-mark{width:4.5rem;height:4.5rem;padding:.5rem;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink);fill:var(--f-accent);stroke:var(--f-ink);stroke-width:2.5;paint-order:stroke}
-.mark{fill:currentColor}
+/* Clue, the home-screen mascot (js/mascot.js). It stands on the purple hero in both schemes, so its colours are fixed:
+   a paper tile, ink outline and eyes, the value in the accent. */
+.cb-tile{fill:#F4EFE6;stroke:#1B1A17;stroke-width:4}
+.cb-eye{fill:#1B1A17}
+.cb-leg{fill:#E0AE52;stroke:#1B1A17;stroke-width:3}
+.cb-value{font:900 26px/1 var(--f-ui-font);letter-spacing:-.03em;fill:#6B3FA0}
 .label{margin:0;font-size:var(--f-fs-xs);font-weight:700;letter-spacing:0}
 
 /* inputs: the hub's search box look */

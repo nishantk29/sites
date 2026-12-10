@@ -1,5 +1,6 @@
 // NYC Trains front end. No dependencies, no build step.
 import { initTips } from './tip.js';
+import { readableOn } from './contrast.js';
 
 const KEYS = { stops: 'nyc-trains:stops' };
 const DEFAULT_STOPS = ['sub:127', 'lirr:237', 'path:HOB'];
@@ -7,7 +8,10 @@ const MAX_STOPS = 8;
 const FETCH_MS = 20000;
 const TICK_MS = 5000;
 const STALE_S = 60;
-const DIR_ORDER = ['N', 'ToNY', 'S', 'ToNJ', ''];
+// Uptown/To New York first; lines with their own direction names (7N, LS…) sort by their letter.
+const DIR_ORDER = ['N', 'ToNY', 'W', 'S', 'ToNJ', 'E', ''];
+const dirRank = (d) => { const i = DIR_ORDER.indexOf(d); return i >= 0 ? i : DIR_ORDER.indexOf(d.slice(-1)) + 0.5; };
+const LIRR_ROWS = 6; // a big LIRR hub has dozens of destinations; show the soonest per direction
 const SYS_WORD = { subway: 'Subway', lirr: 'LIRR', path: 'PATH' };
 
 const $ = (id) => document.getElementById(id);
@@ -23,6 +27,8 @@ const state = {
   payload: null,          // last good /api/board response
   receivedAt: 0,          // client clock (s) when payload arrived
   failed: false,
+  rejected: false,        // the server answered with an error (not a connection problem)
+  stationsFailed: false,  // stations.json / routes.json didn't load; retried
   seq: 0,
   timer: null,
 };
@@ -87,9 +93,10 @@ function bullet(sys, id, colorOverride) {
 function paint(root) {
   root.querySelectorAll('[data-bg]').forEach((el) => {
     el.style.setProperty('--bg-c', '#' + el.dataset.bg);
-    el.style.setProperty('--fg-c', '#' + el.dataset.fg);
+    el.style.setProperty('--fg-c', '#' + readableOn(el.dataset.bg, el.dataset.fg));
   });
 }
+
 
 // ---------- arrivals ----------
 function liveTimes(g, base) {
@@ -98,6 +105,7 @@ function liveTimes(g, base) {
   return (g.times || []).map((s) => base + s).filter((abs) => abs - t > -30).sort((a, b) => a - b).slice(0, 3).map((abs) => abs - t);
 }
 const NO_TIMES = 'Couldn’t get times for this stop. Trying again.';
+const UNKNOWN_STOP = 'This stop is no longer in our station list, so it has no times. Remove it, then add the station again.';
 const timeLabel = (rem) => (rem < 60 ? 'Now' : `${Math.floor(rem / 60)} min`);
 
 function ariaFor(g, sys, rem) {
@@ -114,7 +122,10 @@ function ariaFor(g, sys, rem) {
 }
 
 function rowHtml(g, sys, rem) {
-  const times = rem.map((s, i) => `<span class="${i === 0 ? 'first' : ''}">${timeLabel(s)}</span>`).join('');
+  // The next train is big; the two after it sit on a smaller line beneath, so the times
+  // column stays narrow and station names keep the width on phones.
+  const later = rem.slice(1).map((s) => `<span>${timeLabel(s)}</span>`).join('');
+  const times = `<span class="first">${timeLabel(rem[0])}</span>${later ? `<span class="later">${later}</span>` : ''}`;
   // LIRR: a slim branch-colour bar keeps the row narrow; the branch name sits under the destination.
   const r = sys === 'lirr' ? routeFor(sys, g.route) : null;
   const branch = r ? (r.short || r.name || '').replace(/ Branch$/, '') : '';
@@ -138,12 +149,13 @@ function groupsHtml(st, sys, base) {
     byDir.get(g.dir).rows.push({ g, rem });
   }
   if (!order.length) return '<p class="unavailable">No upcoming trains right now.</p>';
-  order.sort((a, b) => DIR_ORDER.indexOf(a) - DIR_ORDER.indexOf(b));
+  order.sort((a, b) => dirRank(a) - dirRank(b) || a.localeCompare(b));
   return order.map((d) => {
     const { label, rows } = byDir.get(d);
     rows.sort((a, b) => a.rem[0] - b.rem[0]);
-    const head = sys === 'lirr' || !label ? '' : `<h3 class="dir">${esc(label)}</h3>`;
-    return head + `<ul class="rows">${rows.map((r) => rowHtml(r.g, sys, r.rem)).join('')}</ul>`;
+    const shown = sys === 'lirr' ? rows.slice(0, LIRR_ROWS) : rows;
+    const head = label ? `<h3 class="dir">${esc(label)}</h3>` : '';
+    return head + `<ul class="rows">${shown.map((r) => rowHtml(r.g, sys, r.rem)).join('')}</ul>`;
   }).join('');
 }
 
@@ -176,6 +188,9 @@ function cardHtml(id) {
     if (state.payload && !state.failed) return open('unavailable', 'none') + head() + `<p class="unavailable" data-testid="unavailable">${NO_TIMES}</p></section>`;
     return open('loading', 'none') + head() + '<p class="loading">Loading arrivals…</p></section>';
   }
+  if (st.status === 'unavailable' && st.reason === 'unknown') {
+    return open('unavailable', 'none') + head() + `<p class="unavailable" data-testid="unknown">${esc(UNKNOWN_STOP)}</p></section>`;
+  }
   if (st.status === 'unavailable') {
     return open('unavailable', st.source || 'none') + head() + `<p class="unavailable" data-testid="unavailable">${NO_TIMES}</p></section>`;
   }
@@ -197,10 +212,13 @@ function cardHtml(id) {
 function render() {
   const active = document.activeElement?.dataset?.remove;
   els.empty.hidden = state.stops.length > 0;
+  $('add-btn').hidden = state.stops.length === 0; // the empty state has its own Add stop button: one primary per screen
   els.callout.hidden = !state.failed;
+  // Only blame the connection when the request didn't get an answer.
+  const why = state.rejected ? 'The arrivals service had a problem.' : 'Check your connection.';
   els.callout.textContent = state.payload
-    ? 'Couldn’t update arrivals, so these times may be out of date. Check your connection. Trying again every 20 seconds.'
-    : 'Couldn’t load arrivals. Check your connection. Trying again every 20 seconds.';
+    ? `Couldn’t update arrivals, so these times may be out of date. ${why} Trying again every 20 seconds.`
+    : `Couldn’t load arrivals. ${why} Trying again every 20 seconds.`;
   els.cards.innerHTML = state.stops.map(cardHtml).join('');
   paint(els.cards);
   if (active) els.cards.querySelector(`[data-remove="${CSS.escape(active)}"]`)?.focus({ preventScroll: true });
@@ -212,14 +230,16 @@ async function refresh() {
   const seq = ++state.seq;
   try {
     const res = await fetch('/api/board?ids=' + encodeURIComponent(state.stops.join(',')), { headers: { accept: 'application/json' } });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+    if (!res.ok) { state.rejected = true; throw new Error('HTTP ' + res.status); }
     const data = await res.json();
     if (seq !== state.seq) return;
     if (!data || !Array.isArray(data.stations)) throw new Error('bad payload');
     state.payload = data;
     state.receivedAt = nowS();
     state.failed = false;
-  } catch {
+    state.rejected = false;
+  } catch (e) {
+    if (!/^HTTP /.test(e?.message || '')) state.rejected = e?.message === 'bad payload';
     if (seq !== state.seq) return;
     state.failed = true;   // keep the last payload on screen
   }
@@ -255,7 +275,12 @@ function renderResults() {
     return a.name.localeCompare(b.name, 'en', { numeric: true }) || a.id.localeCompare(b.id);
   });
   list = list.slice(0, 30);
-  if (!state.stations.size) { els.results.innerHTML = '<li class="none">Loading stations…</li>'; return; }
+  if (!state.stations.size) {
+    els.results.innerHTML = state.stationsFailed
+      ? '<li class="none">Couldn’t load the station list. Trying again…</li>'
+      : '<li class="none">Loading stations…</li>';
+    return;
+  }
   if (!list.length) { els.results.innerHTML = '<li class="none">No stations match. Check the spelling or type part of the name.</li>'; return; }
   els.results.innerHTML = list.map((s) => {
     const saved = state.stops.includes(s.id);
@@ -317,12 +342,20 @@ async function init() {
   render();
   schedule();
   refresh();
+  await loadStations();
+}
+
+// The station list feeds the picker and the card names. If it fails, say so and keep retrying
+// (5 s, 10 s, 20 s… up to a minute) instead of leaving the picker on "Loading stations…".
+async function loadStations(attempt = 0) {
   try {
     const [st, rt] = await Promise.all([loadJson('/data/stations.json'), loadJson('/data/routes.json')]);
     for (const r of rt.routes) state.routes.set(`${r.sys}:${r.id}`, r);
     for (const s of st.stations) state.stations.set(s.id, s);
+    state.stationsFailed = false;
   } catch {
-    state.failed = true;
+    state.stationsFailed = true;
+    setTimeout(() => loadStations(attempt + 1), Math.min(60000, 5000 * 2 ** attempt));
   }
   render();
   if (els.picker.open) renderResults();

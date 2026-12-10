@@ -1,4 +1,5 @@
 // Builds the front page HTML from data/groups.json. Pure function, so the tests can check the output.
+import { header, footer } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const tile = (s) => `<li><a class="row" href="${esc(s.href)}"><span class="row__text"><span class="row__name">${esc(s.name)}</span><span class="row__desc">${esc(s.desc)}</span></span><span class="row__host">${esc(s.host)}</span><svg class="row__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>`;
@@ -17,11 +18,12 @@ export function render(data) {
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nk-nav"><div class="wrap nk-nav__in"><a class="nk-nav__brand" href="/">Hate the Spurs</a></div></header>
+${header({ name: 'Hate the Spurs', help: { href: 'https://sites.hatethespurs.com/help/', label: 'Help and FAQ' } })}
 <main id="main">
 <section class="hero"><div class="wrap">
   <h1 class="title1">Games and small sites I made</h1>
@@ -29,7 +31,7 @@ export function render(data) {
 </div></section>
 <section class="list" aria-label="All sites"><div class="wrap"><ul class="rows">${[...data.games, ...data.sites].map(tile).join('')}</ul></div></section>
 </main>
-<footer class="nk-footer"><div class="wrap nk-footer__in"><p class="nk-footer__sig">Made by Hate the Spurs</p><p class="nk-footer__fine">Built and hosted on Cloudflare.</p></div></footer>
+${footer({ credits: 'front-page', note: 'Built and hosted on Cloudflare.' })}
 </body>
 </html>
 `;

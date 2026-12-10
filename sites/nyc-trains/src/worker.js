@@ -3,7 +3,7 @@
 // and cache decoded feeds (~20 s) and whole responses (~10 s) in the edge Cache API.
 import { decodeFeed } from './lib/decode.js';
 import { parseRidepath } from './lib/path.js';
-import { buildBoard } from './lib/board.js';
+import { buildBoard, pathRowUsable } from './lib/board.js';
 import { FEEDS } from './lib/feeds.js';
 import stationsFile from '../public/data/stations.json';
 import names from './data/stop-names.json';
@@ -16,6 +16,8 @@ const MAX_IDS = 8;
 const UPSTREAM_TIMEOUT_MS = 5000;
 const CACHE_ORIGIN = 'https://cache.nyc-trains.internal';
 const nameOf = (id, sys) => names[sys]?.[id] || '';
+const LIRR_LON = new Map(stationsFile.stations.filter((s) => s.sys === 'lirr').flatMap((s) => s.stopIds.map((id) => [id, s.lon])));
+const lonOf = (id) => LIRR_LON.get(id);
 
 // Per-isolate memory cache sits in front of the Cache API to skip even the JSON parse.
 const mem = new Map();
@@ -53,8 +55,9 @@ async function board(request, url, env, ctx) {
   const ids = [...new Set((url.searchParams.get('ids') || '').split(',').filter(Boolean))].sort();
   if (!ids.length) return json({ error: 'ids required' }, 0, 400);
   if (ids.length > MAX_IDS) return json({ error: `at most ${MAX_IDS} stations` }, 0, 400);
-  const stations = ids.map((id) => STATIONS.get(id));
-  if (stations.some((s) => !s)) return json({ error: 'unknown station id' }, 0, 400);
+  // An id that is no longer in stations.json gets its own 'unknown' card; the rest still load.
+  const all = ids.map((id) => STATIONS.get(id));
+  const stations = all.filter(Boolean);
 
   const cache = caches.default;
   const key = new Request(`${CACHE_ORIGIN}/board?ids=${encodeURIComponent(ids.join(','))}`);
@@ -73,13 +76,13 @@ async function board(request, url, env, ctx) {
 
   // Scheduled PATH times are only loaded for stations live data can't cover.
   const pathSchedule = {};
-  const needSched = pathCodes.filter((c) => !(pathLive?.ok && pathLive.data[c] && now - pathLive.data[c].updated <= 600));
+  const needSched = pathCodes.filter((c) => !(pathLive?.ok && pathRowUsable(pathLive.data[c], now)));
   await Promise.all(needSched.map(async (code) => {
     const r = await settle(loadSchedule(env, url, code));
     if (r.ok) pathSchedule[code] = r.data;
   }));
 
-  const body = { now, stations: buildBoard(stations, { feeds, pathLive, pathSchedule }, now, nameOf) };
+  const body = { now, stations: buildBoard(all, { feeds, pathLive, pathSchedule }, now, nameOf, lonOf, ids) };
   const res = json(body, BOARD_TTL_S);
   ctx.waitUntil(cache.put(key, res.clone()));
   return withHeader(res, 'x-board-cache', 'miss');
@@ -108,8 +111,10 @@ async function getFeed(feedKey, cache, ctx) {
 }
 
 async function getPathLive(cache, ctx, now) {
+  // The raw feed is kept, not the parsed result: arrival seconds are relative to the parse time,
+  // so a reused parse would show trains up to FEED_TTL_S late.
   const m = mem.get('path');
-  if (m && Date.now() - m.at < FEED_TTL_S * 1000) return m.data;
+  if (m && Date.now() - m.at < FEED_TTL_S * 1000) return parseRidepath(m.raw, now);
   const key = new Request(`${CACHE_ORIGIN}/feed/path`);
   const hit = await cache.match(key);
   const raw = hit ? await hit.json() : await fetchRidepath();
@@ -118,9 +123,8 @@ async function getPathLive(cache, ctx, now) {
       headers: { 'content-type': 'application/json', 'cache-control': `s-maxage=${FEED_TTL_S}` },
     })));
   }
-  const data = parseRidepath(raw, now);
-  mem.set('path', { at: Date.now(), data });
-  return data;
+  mem.set('path', { at: Date.now(), raw });
+  return parseRidepath(raw, now);
 }
 
 async function fetchRidepath() {

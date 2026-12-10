@@ -152,7 +152,7 @@ function gameReduce(room, actor, msg, rng, now) {
       // cannot be dealt, everything is put back.
       const prevPlayers = room.players; const was = prevPlayers.map((p) => p.watch);
       room.players = prevPlayers.filter((p) => !p.open);
-      for (const p of room.players) p.watch = !!(p.host && room.house.sitOut);
+      seatWatchers(room);
       const res = startGame(room, rng, now, true);
       if (res.error) { room.players = prevPlayers; prevPlayers.forEach((p, i) => { p.watch = was[i]; }); } else onPhaseChange(room, now); // a phase timer starts like a fresh deal
       return res;
@@ -308,7 +308,7 @@ function gameReduce(room, actor, msg, rng, now) {
       if (!isHost) return err(msg.type === 'again' ? 'Waiting for the host to start the next game.' : 'Only the host can do that.');
       if (msg.type === 'again' && room.phase !== 'over') return err('Finish this game first.');
       room.players = room.players.filter((p) => !p.open); // seats nobody took over
-      for (const p of room.players) p.watch = p.host ? !!room.house.sitOut : false; // late watchers sit in the next deal
+      seatWatchers(room);
       room.game = null; room.phase = 'lobby'; room.timer = null; room.talk = null; room.paused = null;
       if (msg.type === 'abandon') log(room, 'host', 'The host ended the game.', null, now);
       return ok();
@@ -319,6 +319,17 @@ function gameReduce(room, actor, msg, rng, now) {
       return ok();
     }
     default: return err('Unknown action.');
+  }
+}
+// Late watchers sit in the next deal, in the order they joined, up to the table's limit; anyone past it keeps
+// watching, so a full table plus a watcher can still restart. A sit-out host watches.
+function seatWatchers(room) {
+  const sitOut = (p) => p.host && !!room.house.sitOut;
+  let n = room.players.filter((p) => !p.watch && !sitOut(p)).length;
+  for (const p of room.players) {
+    if (sitOut(p)) { p.watch = true; continue; }
+    if (!p.watch) continue;
+    if (p.host || n < MAX_PLAYERS) { p.watch = false; n++; }
   }
 }
 function nextSpeakerFirst(room) { // the first Speaker is the one chosen at the deal

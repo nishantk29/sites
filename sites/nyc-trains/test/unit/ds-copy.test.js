@@ -6,7 +6,7 @@ const source = new URL('../../../../packages/nk-design-system/', import.meta.url
 const copy = new URL('../../public/ds/', import.meta.url);
 
 describe('design-system copy', () => {
-  it.each(['css/tokens.css', 'fonts/geist-var.woff2'])('%s matches the source package', (rel) => {
+  it.each(['css/tokens.css', 'css/chrome.css', 'fonts/geist-var.woff2'])('%s matches the source package', (rel) => {
     expect(fs.readFileSync(new URL(rel, copy)).equals(fs.readFileSync(new URL(rel, source)))).toBe(true);
   });
   it('ds.lock names the package version', () => {
