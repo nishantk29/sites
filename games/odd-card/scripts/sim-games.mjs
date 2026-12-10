@@ -4,12 +4,12 @@ import * as E from '../public/js/engine.js';
 
 // The ends of the range and a middle value; every lap count is covered by test/engine.test.js.
 function shuffled(a, rnd) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-const SIM_LAPS = [1, 2, E.MAX_LAPS];
+const SIM_LAPS = [1, 2, 6]; // there is no practical lap limit; 6 is past the old cap of 5
 
 export function simulate(perCase = 20) {
   const stats = { games: 0, rounds: 0, steps: 0, ties: 0 };
   for (let n = E.MIN_PLAYERS; n <= E.MAX_PLAYERS; n++) for (const mode of E.MODES) for (const laps of SIM_LAPS) for (let k = 0; k < perCase; k++) {
-    let seed = (n * 7919 + k * 104729 + (mode === 'grid' ? 13 : 0) + (laps === 1 ? 977 : laps === E.MAX_LAPS ? 3571 : 0)) >>> 0;
+    let seed = (n * 7919 + k * 104729 + (mode === 'grid' ? 13 : 0) + (laps === 1 ? 977 : laps === 6 ? 3571 : 0)) >>> 0;
     const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
     const target = E.MIN_TARGET + Math.floor(rnd() * (E.MAX_TARGET - E.MIN_TARGET + 1));
     let s = E.createGame({ names: Array.from({ length: n }, (_, i) => `P${i}`), mode, target, laps, seed: Math.floor(rnd() * 2 ** 32) });
@@ -28,8 +28,13 @@ export function simulate(perCase = 20) {
         if (s.phase === 'clues') for (let t = 0; t <= s.round.turn; t++) if (E.clueSeat(s.round, n, t) !== E.clueSeat(bef.round, n, t)) throw new Error('a reseat changed a clue already given');
       }
       let a = { type: 'NEXT' };
-      if (s.phase === 'vote') a = { type: 'VOTE', seat: rnd() < 0.15 ? null : Math.floor(rnd() * n) };
-      else if (s.phase === 'guess') a = r.mode === 'grid' ? { type: 'GUESS', word: r.grid[Math.floor(rnd() * r.grid.length)] } : { type: 'GUESS', right: rnd() < 0.4 };
+      if (s.phase === 'vote') {
+        const x = rnd();
+        if (x < 0.1) a = { type: 'VOTE', seat: null };
+        else if (x < 0.3) { const p = shuffled(Array.from({ length: n }, (_, i) => i), rnd); a = { type: 'VOTE', tied: p.slice(0, 2 + Math.floor(rnd() * 2)) }; }
+        else a = { type: 'VOTE', seat: Math.floor(rnd() * n) };
+      } else if (s.phase === 'tievote') a = { type: 'BREAK_TIE', seat: r.tied[Math.floor(rnd() * r.tied.length)] };
+      if (s.phase === 'guess') a = r.mode === 'grid' ? { type: 'GUESS', word: r.grid[Math.floor(rnd() * r.grid.length)] } : { type: 'GUESS', right: rnd() < 0.4 };
       const next = E.apply(s, a);
       if (next === s) throw new Error(`stuck in ${s.phase} (n=${n}, ${mode})`);
       if (s.phase === 'deal' || next.phase === 'pass') if (next.round && next.round.spies.length !== E.spyCount(n)) throw new Error('wrong Odd Card count');

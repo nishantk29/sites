@@ -9,10 +9,10 @@ export const DEFAULT_TARGET = 6;
 export const MAX_UNDO = 120;
 
 export const MODES = ['classic', 'grid'];
-// Clue laps: how many times the clue round goes round the table, 1 to 5. Games saved before this setting had two.
+// Clue laps: how many times the clue round goes round the table. There is no practical maximum (Nishant, 2026-12-10);
+// MAX_LAPS only stops a broken or hostile number from building a huge turn list. Games saved before this setting had two.
 export const MIN_LAPS = 1;
-export const MAX_LAPS = 5;
-export const LAPS = Array.from({ length: MAX_LAPS - MIN_LAPS + 1 }, (_, i) => MIN_LAPS + i);
+export const MAX_LAPS = 99;
 export const DEFAULT_LAPS = 2;
 export const validLaps = n => Number.isInteger(n) && n >= MIN_LAPS && n <= MAX_LAPS;
 // 'full' is the whole game. 'deal' only deals (word, Odd Card, grid) and hands over to the table: no clues, vote or score.
@@ -21,7 +21,11 @@ export const PLAYS = ['full', 'deal'];
 export const lapsLabel = n => ['', 'one lap', 'two laps', 'three laps', 'four laps', 'five laps'][n] ?? `${n} laps`;
 export const lapsOf = st => st.laps ?? DEFAULT_LAPS;
 export const playOf = st => st.play ?? 'full';
-export const clueTurns = st => lapsOf(st) * st.names.length;
+// Laps in this round: the game's setting plus any the Host added with "One more lap". Rounds saved before that read as none.
+export const roundLaps = st => lapsOf(st) + (st.round?.extraLaps ?? 0);
+export const clueTurns = st => roundLaps(st) * st.names.length;
+// The dealer is the player who gave the first clue this round. They break a tied vote.
+export const dealerOf = st => st.round.start;
 export { GRID_SIZE };
 
 export const spyCount = n => (n >= 8 ? 2 : 1);
@@ -82,8 +86,9 @@ export function cueFor(state) {
     }
     case 'table': return [say(r.tableRevealed ? 'Those were the cards. Ready for the next round?' : 'Play it out at the table.')];
     case 'vote': return [say('Count to three, then everyone points at who they think is the Odd Card.')];
+    case 'tievote': return [say(`Tie vote. ${nm(r.start)} gave the first clue, so ${nm(r.start)} picks who is accused.`)];
     case 'reveal':
-      if (r.accused === null) return [say('Tie. No one is accused. Every Odd Card escapes.')];
+      if (r.accused === null) return [say('No votes. No one is accused. Every Odd Card escapes.')];
       return [say(r.spies.includes(r.accused) ? `${nm(r.accused)} is an Odd Card.` : `${nm(r.accused)} is not an Odd Card.`)];
     case 'guess':
       return [say(r.mode === 'grid' ? `${nm(r.accused)}, tap the secret word on the grid. You get one guess.` : `${nm(r.accused)}, you get one guess. What is the secret word?`)];
@@ -98,7 +103,8 @@ export function cueFor(state) {
 }
 
 // ---- scoring & win ------------------------------------------------------
-// outcome: 'escape' (tie), 'agentAccused', 'spyRight', 'spyWrong'
+// outcome: 'escape' (nobody accused: no votes at all), 'agentAccused', 'spyRight', 'spyWrong'.
+// A tied vote is broken by the dealer (see BREAK_TIE), so it scores like any other accusation.
 export function scoreRound(n, spies, accused, guessRight) {
   const delta = new Array(n).fill(0);
   let outcome;
@@ -114,15 +120,15 @@ export function scoreRound(n, spies, accused, guessRight) {
       outcome = 'spyRight';
       delta[accused] += 1;
     } else {
-      outcome = 'spyWrong';
-      for (let i = 0; i < n; i++) if (!spies.includes(i)) delta[i] += 1;
+      outcome = 'spyWrong'; // 2 each, as in the published game (Nishant, 2026-12-10); it was 1
+      for (let i = 0; i < n; i++) if (!spies.includes(i)) delta[i] += 2;
     }
   }
   return { outcome, delta };
 }
 
 export const OUTCOME_TEXT = {
-  escape: 'Nobody was accused, so every Odd Card escaped.',
+  escape: 'Nobody got a vote, so every Odd Card escaped.',
   agentAccused: 'A Word Holder was accused, so the Odd Cards win the round.',
   spyRight: 'The accused Odd Card guessed the word.',
   spyWrong: 'The accused Odd Card guessed wrong, so the Word Holders win the round.',
@@ -145,7 +151,7 @@ export function validateSettings(s) {
   const mode = s.mode ?? 'classic';
   if (!MODES.includes(mode)) throw new Error('Mode must be classic or grid');
   const laps = s.laps ?? DEFAULT_LAPS;
-  if (!validLaps(laps)) throw new Error(`Clue laps must be ${MIN_LAPS}-${MAX_LAPS}`);
+  if (!validLaps(laps)) throw new Error('Clue laps must be a whole number, 1 or more');
   const play = s.play ?? 'full';
   if (!PLAYS.includes(play)) throw new Error('Play must be full or deal');
   if (s.seats !== undefined && !isRing(s.seats, names.length)) throw new Error('Seats must list every player once');
@@ -170,7 +176,7 @@ function startRound(st) {
   st.round = {
     no: st.roundNo, word: w.word, category: w.category, mode: st.mode, grid, spyCount: spies.length, spies, pass: 0,
     start, dir, turn: 0, ...(st.seats ? { seq: buildSeq(st.seats, start, dir, lapsOf(st)) } : {}),
-    tableRevealed: false, accused: undefined, guess: null, guessRight: undefined, outcome: null, delta: null,
+    tableRevealed: false, accused: undefined, tied: null, guess: null, guessRight: undefined, outcome: null, delta: null,
   };
   return st;
 }
@@ -193,7 +199,7 @@ function finalize(st) {
   st.scores = st.scores.map((s, i) => s + delta[i]);
   st.history.push({
     no: r.no, word: r.word, category: r.category, mode: r.mode, spies: r.spies.map(i => st.names[i]),
-    accused: r.accused === null ? null : st.names[r.accused], outcome, delta, scores: st.scores.slice(),
+    accused: r.accused === null ? null : st.names[r.accused], tied: r.tied ? r.tied.map(i => st.names[i]) : null, outcome, delta, scores: st.scores.slice(),
     tiebreak: st.tiebreak ? st.tiebreak.map(i => st.names[i]) : null,
   });
   st.win = checkWin(st.scores, st.target);
@@ -218,7 +224,7 @@ function reduce(st, a) {
           return startRound(st);
         case 'grid': st.phase = 'clues'; r.turn = 0; return st;
         case 'clues':
-          if (r.turn === clueTurns(st) - 1) { st.phase = 'vote'; return st; }
+          if (r.turn >= clueTurns(st) - 1) { st.phase = 'vote'; return st; }
           r.turn += 1;
           return st;
         case 'reveal':
@@ -232,14 +238,41 @@ function reduce(st, a) {
           return startRound(st);
         default: return null;
       }
+    // The Host adds a lap to this round, at any point in the clues. The new lap goes round the current seat order.
+    case 'MORE_LAP': {
+      if (st.phase !== 'clues' || roundLaps(st) >= MAX_LAPS) return null;
+      if (r.seq) r.seq = [...r.seq, ...buildSeq(seatsOf(st), r.start, r.dir, 1)];
+      r.extraLaps = (r.extraLaps ?? 0) + 1;
+      return st;
+    }
+    // The Host ends the clues early and goes straight to the vote.
+    case 'TO_VOTE':
+      if (st.phase !== 'clues') return null;
+      st.phase = 'vote';
+      return st;
+    // { seat } accuses one player. { tied: [seats] } is a tie for the most votes: the dealer breaks it (BREAK_TIE).
+    // { seat: null } means nobody got a vote at all, so nobody is accused.
     case 'VOTE': {
       if (st.phase !== 'vote') return null;
+      const ok = i => Number.isInteger(i) && i >= 0 && i < n;
+      if (Array.isArray(a.tied)) {
+        const tied = [...new Set(a.tied)];
+        if (tied.length < 2 || !tied.every(ok)) return null;
+        r.tied = tied.sort((x, y) => seatsOf(st).indexOf(x) - seatsOf(st).indexOf(y));
+        st.phase = 'tievote';
+        return st;
+      }
       if (a.seat === null) r.accused = null;
-      else if (Number.isInteger(a.seat) && a.seat >= 0 && a.seat < n) r.accused = a.seat;
+      else if (ok(a.seat)) r.accused = a.seat;
       else return null;
       st.phase = 'reveal';
       return st;
     }
+    case 'BREAK_TIE':
+      if (st.phase !== 'tievote' || !r.tied?.includes(a.seat)) return null;
+      r.accused = a.seat;
+      st.phase = 'reveal';
+      return st;
     case 'GUESS':
       if (st.phase !== 'guess') return null;
       if (r.mode === 'grid') {
@@ -272,7 +305,7 @@ function reseatOne(st, ring) {
   } else if (r.passSeq) {
     r.passSeq = r.passSeq.slice();
   }
-  const laps = lapsOf(st);
+  const laps = roundLaps(st);
   if (st.phase === 'clues') {
     const cur = r.turn, lapEnd = (Math.floor(cur / n) + 1) * n - 1;
     const done = Array.from({ length: cur + 1 }, (_, t) => clueSeat(r, n, t));

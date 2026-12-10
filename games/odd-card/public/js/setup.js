@@ -166,7 +166,7 @@ function startPanel(f) {
       <p class="grp" id="su-mode-h">Mode</p><div class="chiprow" role="radiogroup" aria-labelledby="su-mode-h" aria-describedby="su-help-mode">${mode('classic', 'Classic')}${mode('grid', 'Grid')}</div>
       ${helpHTML('su-help-mode', cur.mode === 'grid' ? 'Everyone sees the same 16 words, and the secret word is one of them.' : 'The Odd Card sees only the category. Everyone else sees the word.', 'In Grid, the accused Odd Card taps one of the 16 words to guess. In Classic, the Host says whether the guess was right.', 'mode')}
       ${dealOnly ? '' : `<p class="grp" id="su-laps-h">Clue laps</p><div class="stepper2" role="group" aria-labelledby="su-laps-h" aria-describedby="su-help-laps"><button data-su="lminus" aria-label="Fewer laps" ${cur.laps <= E.MIN_LAPS ? 'disabled' : ''}>−</button><output aria-live="polite">${cur.laps} ${lapsWord(cur.laps)}</output><button data-su="lplus" aria-label="More laps" ${cur.laps >= E.MAX_LAPS ? 'disabled' : ''}>+</button></div>
-      ${helpHTML('su-help-laps', 'How many times the clues go round the table.', `A lap is one clue from every player. More laps give everyone more to go on, and make the round longer. Pick ${E.MIN_LAPS} to ${E.MAX_LAPS}. Two is the default.`, 'clue laps')}
+      ${helpHTML('su-help-laps', 'How many times the clues go round the table.', 'A lap is one clue from every player. More laps give everyone more to go on, and make the round longer. Pick as many as you like. Two is the default. During the clues you can also add a lap or go to the vote early.', 'clue laps')}
       <p class="grp" id="su-target-h">Play to</p><div class="stepper2" role="group" aria-labelledby="su-target-h" aria-describedby="su-help-target"><button data-su="tminus" aria-label="Lower target" ${cur.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output aria-live="polite">${cur.target} points</output><button data-su="tplus" aria-label="Raise target" ${cur.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button></div>
       ${helpHTML('su-help-target', 'The first player to reach this score wins the game.', `The range is ${E.MIN_TARGET} to ${E.MAX_TARGET} points. If two players reach it together, the game goes on with a tiebreak round.`, 'the target score')}`}
       <p class="grp">Save preset</p><form class="field" data-su-form="savepreset"><input data-su-in="saveName" value="${esc(T.saveName)}" maxlength="24" placeholder="Preset name" aria-label="Preset name" autocomplete="off"><button class="add" type="submit">Save</button></form>${T.saveErr ? `<p class="perr2" role="alert">${esc(T.saveErr)}</p>` : ''}</div></details>`;
@@ -309,6 +309,8 @@ function endRoom() { P.endSetup(); }
 
 const forms = {
   add() {
+    const live = document.getElementById('su-add');
+    if (live) T.add = live.value; // the field itself, not the last input event: some phone keyboards hold text back until they finish a word
     const name = T.add.trim().replace(/\s+/g, ' ');
     const f = facts();
     T.focusAdd = true;
@@ -332,6 +334,16 @@ const forms = {
 
 // ---- wiring ------------------------------------------------------------------------------------------------
 let swipe = null;
+// A phone keyboard is building a word in a setup field. Repainting now would split the word and type it twice, so a
+// repaint waits until the word is done (app.js asks composingNow() before it paints the setup).
+const composing = { on: false, submit: '', render: false };
+// Only while the field is still focused: if the keyboard closed or a button took the tap without a compositionend
+// (some phone keyboards skip it), the guard lets go so the screen never stays stale.
+export const composingNow = () => {
+  if (composing.on && open && document.activeElement?.dataset?.suIn) { composing.render = true; return true; }
+  composing.on = false; composing.render = false;
+  return false;
+};
 export function init(d) {
   deps = { ...deps, ...d };
   F = load(d.legacy);
@@ -340,10 +352,36 @@ export function init(d) {
     if (!el || !F || !isOpen()) return;
     if (el.disabled && el.dataset.su !== 'next') return;
     e.preventDefault();
+    composing.on = false; composing.submit = ''; composing.render = false; // a tap on setup always repaints, keyboard open or not
     acts[el.dataset.su]?.(el);
   });
-  document.addEventListener('submit', e => { const f = e.target.closest?.('[data-su-form]'); if (f && isOpen()) { e.preventDefault(); forms[f.dataset.suForm]?.(); } });
+  document.addEventListener('submit', e => { const f = e.target.closest?.('[data-su-form]'); if (f && isOpen()) { e.preventDefault(); composing.on = false; composing.submit = ''; forms[f.dataset.suForm]?.(); } });
   document.addEventListener('input', e => { const k = e.target.dataset?.suIn; if (k) T[k] = e.target.value; });
+  // Enter in a setup field sends its form, even on phone keyboards that hold the word back (composing) or show Done.
+  // The form is sent here rather than by the browser, so it never goes twice.
+  document.addEventListener('keydown', e => {
+    const k = e.target.dataset?.suIn, form = e.target.closest?.('[data-su-form]');
+    if (!k || !form || !isOpen() || (e.key !== 'Enter' && e.keyCode !== 13)) return;
+    e.preventDefault();
+    T[k] = e.target.value;
+    if (e.isComposing || e.keyCode === 229) { composing.submit = form.dataset.suForm; return; }
+    composing.on = false; composing.render = false;
+    forms[form.dataset.suForm]?.();
+  }, true);
+  document.addEventListener('compositionstart', e => { if (e.target.dataset?.suIn) composing.on = true; }, true);
+  document.addEventListener('focusout', e => {
+    if (!e.target.dataset?.suIn || !composing.on) return;
+    composing.on = false; composing.submit = '';
+    if (composing.render) { composing.render = false; queueMicrotask(() => deps.render()); }
+  }, true);
+  document.addEventListener('compositionend', e => {
+    const k = e.target.dataset?.suIn;
+    if (!k) return;
+    const submit = composing.submit, pending = composing.render;
+    composing.on = false; composing.render = false; composing.submit = ''; T[k] = e.target.value;
+    if (submit && isOpen()) forms[submit]?.();
+    else if (pending) deps.render(); // a room update arrived mid-word: paint it now
+  }, true);
   document.addEventListener('toggle', e => { if (e.target.matches?.('[data-su-adv]')) { F.adv = e.target.open; persist(); } }, true);
   document.addEventListener('keydown', e => {
     if (!isOpen()) return;
@@ -392,4 +430,4 @@ export function afterRender() {
   if (T.focusAdd) { T.focusAdd = false; const a = document.getElementById('su-add'); if (a && F.step === 0) a.focus({ preventScroll: true }); }
   const ren = document.querySelector('[data-su-in="ren"]'); if (ren && !ren.dataset.did) { ren.dataset.did = 1; ren.focus(); ren.select(); }
 }
-export const captureFocus = () => { const a = document.activeElement; T.focusAdd = !!(a && a.id === 'su-add'); };
+export const captureFocus = () => { const a = document.activeElement; T.focusAdd = T.focusAdd || !!(a && a.id === 'su-add'); }; // keep a focus asked for by Add (a tap on the button took it)

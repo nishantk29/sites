@@ -26,7 +26,7 @@ const $sheets = document.getElementById('sheets');
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
 const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 const seats = n => Array.from({ length: n }, (_, i) => `Seat ${i + 1}`);
-const PHASES = ['deal', 'pass', 'grid', 'table', 'clues', 'vote', 'reveal', 'guess', 'flip', 'score', 'over'];
+const PHASES = ['deal', 'pass', 'grid', 'table', 'clues', 'vote', 'tievote', 'reveal', 'guess', 'flip', 'score', 'over'];
 
 const validNames = v => Array.isArray(v) && v.length >= E.MIN_PLAYERS && v.length <= E.MAX_PLAYERS && v.every(x => typeof x === 'string');
 const validGame = g => !!g && validNames(g.names) && PHASES.includes(g.phase) && !!g.round && E.MODES.includes(g.round.mode) && Array.isArray(g.round.spies)
@@ -49,7 +49,7 @@ if (!validNames(S.setup.names)) S.setup.names = seats(5);
 if (!E.MODES.includes(S.setup.mode)) S.setup.mode = 'classic';
 if (!validGame(S.game)) S.game = null;
 if (S.view === 'game' && !S.game) S.view = 'home';
-const T = { sheet: null, confirm: false, q: '', animKey: '', revealed: false, gridOpen: false }; // transient UI state
+const T = { sheet: null, confirm: false, q: '', animKey: '', revealed: false, gridOpen: false, tie: null }; // transient UI state; tie: seats picked as tied, while the Host marks a tie
 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* storage full or blocked */ } };
 const isFlat = () => mq.matches || !S.anim;
@@ -60,6 +60,7 @@ function dispatch(action) {
   if (next === S.game) return;
   S.game = next;
   T.revealed = false;
+  T.tie = null;
   save();
   render();
 }
@@ -95,10 +96,10 @@ function homeHTML() {
     <ol aria-label="How to play, 5 steps">
       <li>Press and hold your card to see it, then let go to hide it. Word Holders see the category and the secret word. The Odd Card sees only the category. With 8 or more players there are 2 Odd Cards.</li>
       <li>Take turns saying one word that hints at the secret word, without saying the word. The Odd Card has to bluff. Turns go round the table in seat order, which the Host can change. The phone shows whose turn it is.</li>
-      <li>After the clue laps (two unless the Host picks from 1 to 5), vote. On one phone, count to three and point, then the Host taps the player with the most fingers. On your own phones, tap a name.</li>
+      <li>After the clue laps (two unless the Host picks more or fewer), vote. The Host can add a lap or go to the vote early. On one phone, count to three and point, then the Host taps the player with the most fingers. On your own phones, tap a name. In a tie, the player who gave the first clue picks who is accused.</li>
       <li>If the vote catches an Odd Card, they get one guess at the secret word. The Host taps <b>Right</b> or <b>Wrong</b>. In Grid mode, they tap the word instead.</li>
-      <li>An Odd Card who isn’t caught scores 2. A caught Odd Card who guesses right scores 1. If they guess wrong, every Word Holder scores 1.</li></ol>
-    <p class="example">For example, the category is Food and the word is Pizza. Mia is the Odd Card. Ben says “cheese”, Ava says “slice”, and Mia says “yummy”. Most people point at Mia, and she guesses “pasta”. That’s wrong, so every Word Holder scores 1.</p>
+      <li>An Odd Card who isn’t caught scores 2. A caught Odd Card who guesses right scores 1. If they guess wrong, every Word Holder scores 2.</li></ol>
+    <p class="example">For example, the category is Food and the word is Pizza. Mia is the Odd Card. Ben says “cheese”, Ava says “slice”, and Mia says “yummy”. Most people point at Mia, and she guesses “pasta”. That’s wrong, so every Word Holder scores 2.</p>
     <p class="ends">Scores carry over between rounds. The Host can set the target from ${E.MIN_TARGET} to ${E.MAX_TARGET}. If two players are tied on top when someone reaches it, you play one more round.</p></section>
   </div>${creditsFooter()}</main>`;
 }
@@ -137,22 +138,38 @@ function tableBody(g) {
 
 function cluesBody(g) {
   const r = g.round, n = g.names.length, seat = E.clueSeat(r, n, r.turn);
-  const laps = E.lapsOf(g), turns = E.clueTurns(g), lap = Math.floor(r.turn / n) + 1;
+  const laps = E.roundLaps(g), turns = E.clueTurns(g), lap = Math.floor(r.turn / n) + 1;
   return stage('teal', `<span class="eyebrow">${laps === 1 ? 'Clues' : `Clues, lap ${lap} of ${laps}`}</span><div class="big">${nameOf(seat)}</div>${lines(E.cueFor(g))}
-    <p class="note">Say one word that hints at the secret word. Don’t say the word itself. Clue ${r.turn + 1} of ${turns}, going ${E.dirName(r.dir)} from ${nameOf(r.start)}${r.turn < turns - 1 ? `. Up next: ${nameOf(E.clueSeat(r, n, r.turn + 1))}` : '. This is the last clue, then the vote'}.</p>${gridBox(g)}`);
+    <p class="note">Say one word that hints at the secret word. Don’t say the word itself. Clue ${r.turn + 1} of ${turns}, going ${E.dirName(r.dir)} from ${nameOf(r.start)}${r.turn < turns - 1 ? `. Up next: ${nameOf(E.clueSeat(r, n, r.turn + 1))}` : '. This is the last clue, then the vote'}.</p>
+    <div class="row2"><button class="pbtn" data-act="morelap" ${laps >= E.MAX_LAPS ? 'disabled' : ''}>One more lap</button><button class="pbtn" data-act="tovote">Go to the vote</button></div>${gridBox(g)}`);
 }
 
 function voteBody(g) {
-  return stage('gold', `<span class="eyebrow">Vote</span>${lines(E.cueFor(g))}<p class="note"><b>Host:</b> tap the player with the most fingers pointing at them. If no one clearly has the most, tap <b>Tie</b>.</p>
-    <div class="players">${E.seatsOf(g).map(i => `<button class="pbtn" data-act="vote" data-seat="${i}">${esc(g.names[i])}</button>`).join('')}<button class="pbtn tie" data-act="vote" data-seat="tie">Tie</button></div>`);
+  if (T.tie) { // the Host marks who is tied for the most fingers; the dealer then picks one of them
+    const n = T.tie.length;
+    return stage('gold', `<span class="eyebrow">Tie vote</span><div class="lines"><p class="line"><b>Who is tied for the most fingers?</b></p></div>
+      <p class="note"><b>Host:</b> tap everyone in the tie, then tap <b>Next</b>. ${nameOf(E.dealerOf(g))} gave the first clue, so they pick who is accused.</p>
+      <div class="players">${E.seatsOf(g).map(i => `<button class="pbtn${T.tie.includes(i) ? ' on' : ''}" data-act="tiepick" data-seat="${i}" aria-pressed="${T.tie.includes(i)}">${esc(g.names[i])}</button>`).join('')}</div>
+      <div class="row2"><button class="pbtn" data-act="tiecancel">Back</button><button class="pbtn" data-act="tiedone" ${n < 2 ? 'disabled' : ''}>${n < 2 ? 'Pick 2 or more' : `Next: ${n} tied`}</button></div>`);
+  }
+  return stage('gold', `<span class="eyebrow">Vote</span>${lines(E.cueFor(g))}<p class="note"><b>Host:</b> tap the player with the most fingers pointing at them. If two or more are tied for the most, tap <b>Tie</b>.</p>
+    <div class="players">${E.seatsOf(g).map(i => `<button class="pbtn" data-act="vote" data-seat="${i}">${esc(g.names[i])}</button>`).join('')}<button class="pbtn tie" data-act="tie">Tie</button></div>`);
+}
+
+function tieVoteBody(g) {
+  const d = E.dealerOf(g);
+  return stage('gold', `<span class="eyebrow">Tie vote</span><div class="big">${nameOf(d)}</div>${lines(E.cueFor(g))}
+    <p class="note">Pass the phone to ${nameOf(d)}. They tap one of the tied players.</p>
+    <div class="players">${g.round.tied.map(i => `<button class="pbtn" data-act="breaktie" data-seat="${i}">${esc(g.names[i])}</button>`).join('')}</div>`);
 }
 
 function revealBody(g) {
   const r = g.round;
-  if (r.accused === null) return stage('teal', `<span class="eyebrow">Reveal</span><div class="big">Tie</div>${lines(E.cueFor(g))}`);
+  if (r.accused === null) return stage('teal', `<span class="eyebrow">Reveal</span><div class="big">No one</div>${lines(E.cueFor(g))}`);
   const odd = r.spies.includes(r.accused);
+  const tie = r.tied ? `<p class="note">Tie vote. ${nameOf(E.dealerOf(g))} picked ${nameOf(r.accused)}.</p>` : '';
   return stage(odd ? 'felt' : 'red', `<span class="eyebrow">Reveal</span><div class="big">${nameOf(r.accused)}</div>
-    <p class="mid">${odd ? 'Odd Card' : 'Word Holder'}</p>${lines(E.cueFor(g))}`);
+    <p class="mid">${odd ? 'Odd Card' : 'Word Holder'}</p>${tie}${lines(E.cueFor(g))}`);
 }
 
 function guessBody(g) {
@@ -183,7 +200,7 @@ function scoreBody(g) {
 
 function gameHTML() {
   const g = G(), r = g.round, p = g.phase;
-  const body = { deal: dealBody, pass: passBody, grid: gridBody, clues: cluesBody, table: tableBody, vote: voteBody, reveal: (g) => `${oddMascot(g.round.accused !== null && g.round.spies.includes(g.round.accused) ? 'reveal' : 'idle')}${revealBody(g)}`, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody }[p](g);
+  const body = { deal: dealBody, pass: passBody, grid: gridBody, clues: cluesBody, table: tableBody, vote: voteBody, tievote: tieVoteBody, reveal: (g) => `${oddMascot(g.round.accused !== null && g.round.spies.includes(g.round.accused) ? 'reveal' : 'idle')}${revealBody(g)}`, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody }[p](g);
   let dock = '';
   const next = (label, cls = '', dis = false) => `<button class="next ${cls}" data-act="next" ${dis ? 'disabled' : ''}>${label}</button>`;
   if (p === 'deal') dock = next('Start passing');
@@ -234,7 +251,7 @@ function settingsSheet() {
 function historySheet() {
   const g = G();
   const items = g ? [...g.history].reverse().map(h => `<div class="hist"><span class="w">Round ${h.no}: ${esc(h.word)}</span> <span class="pill">${esc(h.category)}</span><br>
-    <b>Odd ${h.spies.length > 1 ? 'Cards' : 'Card'}:</b> ${h.spies.map(esc).join(', ')}. <b>Accused:</b> ${h.accused === null ? 'no one (tie)' : esc(h.accused)}<br>${E.OUTCOME_TEXT[h.outcome]}<br>
+    <b>Odd ${h.spies.length > 1 ? 'Cards' : 'Card'}:</b> ${h.spies.map(esc).join(', ')}. <b>Accused:</b> ${h.accused === null ? 'no one' : esc(h.accused)}${h.tied ? ` (tie vote between ${h.tied.map(esc).join(', ')})` : ''}<br>${E.OUTCOME_TEXT[h.outcome]}<br>
     <b>Points:</b> ${g.names.map((n, i) => h.delta[i] ? `${esc(n)} +${h.delta[i]}` : '').filter(Boolean).join(', ') || 'none'}${h.tiebreak ? `<br><b>Tiebreak round</b> (${h.tiebreak.map(esc).join(', ')})` : ''}</div>`).join('') : '';
   return `<h2>Round history</h2><div class="sbody">${items || '<p class="nomatch">No rounds played yet.</p>'}</div><button class="mbtn" style="margin-top:14px;justify-content:center" data-act="back">Back</button>`;
 }
@@ -286,8 +303,10 @@ function settle(before) {
   for (const el of [...$app.querySelectorAll(ENTER_SEL), ...$sheets.querySelectorAll(ENTER_SEL)]) if (before.has(enterKey(el))) el.classList.add('is-settled');
 }
 
+let setupShown = ''; // the setup page as last painted, so a room update that changes nothing on it doesn't repaint it
 function render() {
   if (P.active() && P.busy()) { P.defer(); return; } // a card is showing under a finger: update when it's let go
+  if (!P.active() && S.view === 'setup' && Su.composingNow()) return; // a word is being typed: paint when it's done
   holdEnd();
   document.documentElement.classList.toggle('flat', isFlat());
   const active = P.active();
@@ -296,7 +315,11 @@ function render() {
   document.body.classList.toggle('v2', inSetup);
   if (inSetup) Su.captureFocus();
   const shown = enterKeys(); // entrances already on screen do not replay on this repaint (Phones mode repaints on every room update)
-  $app.innerHTML = active ? P.html() : inSetup ? Su.html() : S.view === 'game' && G() ? gameHTML() : homeHTML();
+  // The room sends the Host's setup an update whenever any phone connects or reconnects. Most change nothing on this
+  // page, so the page is only replaced when it changed: typing, focus and open help stay put.
+  const page = active ? P.html() : inSetup ? Su.html() : S.view === 'game' && G() ? gameHTML() : homeHTML();
+  if (!(inSetup && page === setupShown && $app.querySelector('main.su'))) $app.innerHTML = page;
+  setupShown = inSetup ? page : '';
   const hadSheet = !!$sheets.querySelector('.sheet'), oldMenu = $sheets.querySelector('.sheet.s-spy'), oldScrim = oldMenu?.previousElementSibling;
   $sheets.innerHTML = sheetsHTML();
   settle(shown);
@@ -391,7 +414,14 @@ const actions = {
   clearq() { T.q = ''; const i = document.getElementById('faqq'); i.value = ''; document.getElementById('faqres').innerHTML = faqResults(''); i.focus(); document.querySelector('.search .clear').hidden = true; return 'done'; },
   next() { dispatch({ type: 'NEXT' }); return 'done'; },
   gridguess(el) { dispatch({ type: 'GUESS', word: el.dataset.word }); return 'done'; },
-  vote(el) { dispatch({ type: 'VOTE', seat: el.dataset.seat === 'tie' ? null : +el.dataset.seat }); return 'done'; },
+  vote(el) { dispatch({ type: 'VOTE', seat: +el.dataset.seat }); return 'done'; },
+  tie() { T.tie = []; },
+  tiepick(el) { const i = +el.dataset.seat; T.tie = T.tie.includes(i) ? T.tie.filter(x => x !== i) : [...T.tie, i]; },
+  tiecancel() { T.tie = null; },
+  tiedone() { dispatch({ type: 'VOTE', tied: T.tie }); return 'done'; },
+  breaktie(el) { dispatch({ type: 'BREAK_TIE', seat: +el.dataset.seat }); return 'done'; },
+  morelap() { dispatch({ type: 'MORE_LAP' }); return 'done'; },
+  tovote() { dispatch({ type: 'TO_VOTE' }); return 'done'; },
   guess(el) { dispatch({ type: 'GUESS', right: el.dataset.right === '1' }); return 'done'; },
 };
 
