@@ -78,13 +78,20 @@ try {
         assert(ok, 'fonts.check Inter');
       });
 
-      await check('person page: hero, score, filters, every item, comparison, footer', async () => {
+      await check('person page: hero, score, filters, Show more, comparison, footer', async () => {
         await page.goto(`${BASE}/zohran-mamdani/`, { waitUntil: 'networkidle' });
         assert(await page.locator('h1.display').textContent() === 'Zohran Mamdani', 'hero title');
-        assert(await page.locator('header.nk-nav').count() === 1, 'shared site nav');
+        assert(await page.locator('header.nk-top').count() === 1, 'shared top bar');
         assert(await page.locator('.nk-score__value').count() === 1, 'score');
-        assert((await page.locator(itemSel).count()) === items.length, `expected ${items.length} rows`);
-        assert((await visibleItemIds(page)).includes('act-citi-bike-member-cap'), 'Citi Bike row missing');
+        assert((await page.locator(itemSel).count()) === items.length, `expected ${items.length} rows in the page`);
+        // Each section shows its first 10 rows; the rest wait behind Show more.
+        const perSection = ['platform', 'promise', 'action'].map((s) => items.filter((i) => i.section === s).length);
+        const firstView = perSection.reduce((n, c) => n + Math.min(10, c), 0);
+        assert((await visibleItemIds(page)).length === firstView, `first view shows ${firstView} rows`);
+        const more = page.locator('#section-action [data-more]');
+        assert((await more.textContent()) === 'Show 10 more', `more label "${await more.textContent()}"`);
+        await more.click();
+        assert((await visibleItemIds(page)).length === firstView + Math.min(10, perSection[2] - 10), 'Show more adds 10 rows');
         await page.fill('#f-q', 'citi bike');
         await page.waitForTimeout(250);
         const shown = await visibleItemIds(page);
@@ -94,14 +101,16 @@ try {
         assert(await page.locator('[data-empty]').isVisible(), 'empty message when nothing matches');
         await page.click('[data-clear-empty]');
         await page.waitForTimeout(250);
-        assert((await visibleItemIds(page)).length === items.length, 'clear filters shows every row');
+        assert((await visibleItemIds(page)).length === firstView, 'clear filters goes back to the first rows of each section');
+        await page.goto(`${BASE}/zohran-mamdani/#act-citi-bike-member-cap`, { waitUntil: 'networkidle' });
+        assert((await visibleItemIds(page)).includes('act-citi-bike-member-cap'), 'a link to a row past Show more shows it');
         const cmp = await page.locator('ol.cmp').textContent();
         assert(cmp.includes('Eric Adams') && cmp.includes('Bill de Blasio'), 'both predecessors in comparison');
         assert(cmp.includes('2.4') && cmp.includes('4.1'), 'same-day scores');
         assert(cmp.includes('Whole term: 3.2') && cmp.includes('Whole term: 5.6'), 'whole-term scores');
         assert(!/Not gathered yet|Not enough record yet/.test(cmp), 'placeholder still showing');
-        const foot = await page.locator('footer.nk-footer').textContent();
-        assert(foot.includes('Hate the Spurs'), 'credit line');
+        const foot = await page.locator('footer.nk-foot').textContent();
+        assert(foot.includes('hatethespurs'), 'credit line');
         assert(!/Nishant/i.test(foot), 'real name in footer');
       });
 

@@ -55,18 +55,18 @@ describe('layout', () => {
     }
   });
 
-  it('Mamdani’s page uses the same template as every other person page, with a credited photo', async () => {
+  it('Mamdani’s page uses the same template as every other person page, with a small credited portrait', async () => {
     for (const path of ['/zohran-mamdani/', '/eric-adams/', '/bill-de-blasio/']) {
       const html = await getReal(path);
       expect(html, path).toContain('<header class="nk-top">');
-      expect(html, path).toMatch(/<section class="hero"><div class="wrap hero__grid">/);
+      expect(html, path).toMatch(/<section class="hero"><div class="wrap hero__grid hero__grid--solo">/);
       expect(html, path).toMatch(/<h1 class="display">[^<]+<\/h1>/);
       expect(html, path).toContain('class="nk-score"');
       expect(html, path).toContain('id="all"');
       expect(html, path).not.toMatch(/ios[-.]/);
       expect(html, path).not.toMatch(/\sstyle="/);
     }
-    expect(await getReal('/zohran-mamdani/')).toContain('Nrbelex, CC BY 4.0, via Wikimedia Commons');
+    expect(await getReal('/zohran-mamdani/')).toContain('NYC Mayor’s Office, CC BY 4.0, via Wikimedia Commons');
   });
 });
 
@@ -96,10 +96,13 @@ describe('home page', () => {
     }
   });
 
-  it('hero uses the inauguration photo with the exact Wikimedia credit link', async () => {
+  it('hero is the headline and the two ways in: no crowd photo and no score ring', async () => {
     const html = await getReal('/');
-    expect(html).toMatch(/<img src="\/img\/mamdani-inauguration\.jpg" width="960" height="1200"/);
-    expect(html).toContain('<a href="https://commons.wikimedia.org/wiki/File:Zohran_Mamdani_Inauguration.jpg" rel="noopener">Nrbelex, CC BY 4.0, via Wikimedia Commons</a>');
+    const hero = html.slice(html.indexOf('class="hero hero--home"'), html.indexOf('id="feat-h"'));
+    expect(hero).toContain('id="name-q"');
+    expect(hero).toContain('id="zip"');
+    expect(hero).not.toMatch(/<img|<figure|nk-ring/);
+    expect(html).not.toContain('mamdani-inauguration.jpg');
   });
 
   it('featured scorecard: ring at the live score, promise counts from the data, real days in office, no invented party', async () => {
@@ -151,6 +154,19 @@ describe('home page: people grid over the full roster', () => {
     expect(html).toContain(`Showing <span class="num">1 to 12</span> of <span class="num">${roster.length.toLocaleString('en-US')}</span>`);
     expect(html.match(/official--scored/g)).toHaveLength(3);
     expect(html).toContain('Not scored yet');
+  });
+
+  it('people not scored yet get compact cards under one heading, after the scored ones', async () => {
+    const html = await getFull('/');
+    const rest = html.slice(html.indexOf('class="people__rest"'));
+    expect(html.indexOf('official--scored')).toBeLessThan(html.indexOf('class="people__rest"'));
+    expect(rest).toContain('<h3 class="title3 people__group">Not scored yet</h3>');
+    expect(rest.match(/official--plain/g)).toHaveLength(9);
+    // The label is said once for the group, not on every card.
+    expect(html.match(/Not scored yet/g)).toHaveLength(1);
+    const p2 = await getFull('/?page=2');
+    expect(p2).not.toContain('official--scored');
+    expect(p2).toContain('people__group">Not scored yet</h3>');
   });
 
   it('cards: GPO portrait with size and lazy loading, or initials; party only when present', async () => {
@@ -301,6 +317,35 @@ describe('server-side filters (no JS)', () => {
 });
 
 describe('politician page (real data)', () => {
+  it('the full list shows 10 rows per section with Show all; the rest stay in the page, hidden, and filters still count them', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    const m = realPoliticians.find((p) => p.id === 'zohran-mamdani');
+    const rows = [...html.matchAll(/<li class="item nk-row" id="([^"]+)"[^>]*?(\shidden)?>/g)];
+    expect(rows).toHaveLength(m.items.length);
+    for (const sec of ['platform', 'promise', 'action']) {
+      const n = m.items.filter((i) => i.section === sec).length;
+      const block = html.slice(html.indexOf(`id="section-${sec}"`), html.indexOf('</section>', html.indexOf(`id="section-${sec}"`)));
+      const shown = [...block.matchAll(/<li class="item nk-row"[^>]*>/g)].filter((r) => !/\shidden>$/.test(r[0])).length;
+      expect(shown, sec).toBe(Math.min(10, n));
+      if (n > 10) expect(block).toContain(`href="/zohran-mamdani/?show=all#section-${sec}" data-more>Show all ${n}</a>`);
+    }
+    expect(html).toContain(`Showing all ${m.items.length} promises and actions.`);
+    const all = await getReal('/zohran-mamdani/?show=all');
+    expect(all).not.toMatch(/<li class="item nk-row"[^>]*\shidden>/);
+    expect(all).not.toContain('data-more');
+    const filtered = await getReal('/zohran-mamdani/?status=kept&show=all');
+    expect(filtered).not.toContain('data-more');
+  });
+
+  it('a person with no sourced promises gets one line in the header, not an empty section', async () => {
+    const html = await getReal('/zohran-mamdani/');
+    expect(html).not.toContain('hero__note');
+    const app = createApp([{ ...realPoliticians[0], id: 'no-items', items: [] }], { seats });
+    const empty = await (await app.fetch(new Request('https://promises.example/no-items/'))).text();
+    expect(empty).toContain('<p class="hero__note"><b>Not scored yet.</b>');
+    expect(empty).not.toContain('id="promises-h"');
+  });
+
   const p = realPoliticians.find((x) => x.id === 'zohran-mamdani');
 
   it('renders every item, with headlines that never start with a bill or order number', async () => {
@@ -325,11 +370,12 @@ describe('politician page (real data)', () => {
     expect(html).not.toContain('Previous formula');
   });
 
-  it('header shows day N of M, reviewed date, photo with size and credit', async () => {
+  it('header shows day N of M, reviewed date, a small portrait with size and credit, and no big photo', async () => {
     const html = await getReal('/zohran-mamdani/');
     expect(html).toContain('In office since January 1, 2026. Checked through November 23, 2026, day 327 of 1,461 in this term.');
-    expect(html).toMatch(/<figure class="hero__photo"><div class="nk-media"><img src="\/img\/mamdani-inauguration\.jpg" width="960" height="1200" alt="Zohran Mamdani speaks/);
-    expect(html).toContain('Nrbelex, CC BY 4.0, via Wikimedia Commons');
+    expect(html).toMatch(/<span class="hero__portrait"><img src="\/img\/mamdani-portrait\.jpg" width="640" height="800" alt=""/);
+    expect(html).toContain('NYC Mayor’s Office, CC BY 4.0, via Wikimedia Commons');
+    expect(html).not.toContain('mamdani-inauguration.jpg');
   });
 
   it('compare section scores everyone at day 327, gives whole terms, and cites the Green Book', async () => {

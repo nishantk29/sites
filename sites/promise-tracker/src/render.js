@@ -4,7 +4,7 @@
 // lives in public/styles.css. No inline styles (the CSP forbids them).
 import { header as siteHeader, footer as siteFooter } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { SECTIONS, STATUSES, esc, formatDate, formatShortDate, isoDay, lastUpdated, maxDate, statusLabel } from './lib.js';
-import { hasFilters, itemMatches, searchText } from './filters.js';
+import { LIST_STEP, hasFilters, itemMatches, searchText } from './filters.js';
 import { ACTION_WEIGHT_SHARE_CAP, MIN_REVIEWED, PROMISE_SECTIONS, SCOPE_WEIGHT, STAGE_CREDIT, STAGE_LABEL, STATUS_LABEL, STATUS_ORDER, dateOfDay, dayOfTerm, inferredStage, promiseScore, stagedScore, termLength } from './score.js';
 import { historyIsThin, monthlyProgress, progressOverTime, scoreBar, statusBar, topicBreakdown, topicRows } from './charts.js';
 
@@ -201,12 +201,12 @@ const sourceList = (item) => `<ol class="sources">${item.sources.map((s) => `<li
 const youLabel = (ctx) => (ctx.ended ? 'What it meant for you' : 'What this means for you');
 const itemHref = (p, item) => `/${esc(p.id)}/${esc(item.id)}/`;
 
-function renderItem(item, p, ctx, f) {
+function renderItem(item, p, ctx, f, over = false) {
   const topics = item.topics.map((t) => p.topics.find((x) => x.id === t)?.label || t).join(', ');
   const link = (id) => `<a href="#${esc(id)}">${esc(ctx.byId.get(id) ? headline(ctx.byId.get(id)) : id)}</a>`;
   const rows = detailRows(item, p, ctx, link);
   rows.push(['Sources', sourceList(item)]);
-  const visible = itemMatches(item, p, f);
+  const visible = itemMatches(item, p, f) && !over;
   return `<li class="item nk-row" id="${esc(item.id)}" data-item data-section="${esc(item.section)}" data-status="${esc(item.status)}" data-topics="${esc(item.topics.join(' '))}" data-search="${esc(searchText(item, p))}"${visible ? '' : ' hidden'}>
       ${statusMark(item.status)}
       <h4 class="nk-row__title"><a class="row-link" href="${itemHref(p, item)}">${esc(headline(item))}</a></h4>
@@ -257,19 +257,25 @@ export function termLine(p, on = today()) {
     : `${since} Today is day ${num(day)} of ${num(full)} in this term.`;
 }
 
-function header(p, on) {
-  const photo = p.photo;
-  const src = p.termStartSource;
-  return `<section class="hero"><div class="wrap hero__grid${photo ? '' : ' hero__grid--solo'}">
+// A small portrait beside the name, not a big photo: the page is about the record. People with no sourced
+// promises get one line saying so here, instead of a whole empty section.
+function header(p, on, { unsourced = false } = {}) {
+  const photo = p.photo?.thumb || (p.photo?.src ? p.photo : null);
+  const credit = photo && (photo.sourceUrl || photo.credit)
+    ? `<p class="foot">Photo${photo.sourceUrl ? `: <a href="${esc(photo.sourceUrl)}" rel="noopener">${esc(photo.credit || 'source')}</a>` : `: ${esc(photo.credit)}`}.</p>`
+    : '';
+  return `<section class="hero"><div class="wrap hero__grid hero__grid--solo">
   <div class="stack">
-    <h1 class="display">${esc(p.name)}</h1>
+    <div class="hero__who">${photo ? `<span class="hero__portrait"><img src="${esc(photo.src)}"${photo.width ? ` width="${photo.width}" height="${photo.height}"` : ''} alt="" fetchpriority="high"></span>` : ''}<h1 class="display">${esc(p.name)}</h1></div>
     <p class="hero__kicker">${esc(officeLine(p))}</p>
     <p class="lead">${esc(termLine(p, on))}</p>
-    ${src ? `<p class="foot term-source">Term dates: <a href="${esc(src)}" rel="noopener">${esc(sourceLabel(src))}</a></p>` : ''}
+    ${unsourced ? `<p class="hero__note"><b>Not scored yet.</b> ${NOT_SOURCED} <a href="/methodology/">How promises are sourced</a></p>` : ''}
+    ${termSource(p)}${credit}
   </div>
-  ${photo ? `<figure class="hero__photo"><div class="nk-media"><img src="${esc(photo.src)}"${photo.width ? ` width="${photo.width}" height="${photo.height}"` : ''} alt="${esc(photo.alt || p.name)}" fetchpriority="high"></div>${photo.sourceUrl || photo.credit || photo.caption ? `<figcaption class="nk-credit">${photo.caption ? `${esc(photo.caption)} ` : ''}Photo${photo.sourceUrl ? `: <a href="${esc(photo.sourceUrl)}" rel="noopener">${esc(photo.credit || 'source')}</a>` : photo.credit ? `: ${esc(photo.credit)}` : ''}.</figcaption>` : ''}</figure>` : ''}
 </div></section>`;
 }
+
+const termSource = (p) => (p.termStartSource ? `<p class="foot term-source">Term dates: <a href="${esc(p.termStartSource)}" rel="noopener">${esc(sourceLabel(p.termStartSource))}</a></p>` : '');
 
 const PRESENT = { kept: 'done', in_progress: 'being worked on', stalled: 'stuck', broken: 'broken', not_started: 'not started' };
 const PAST = { kept: ['was done', 'were done'], in_progress: ['was being worked on', 'were being worked on'], stalled: ['was stuck', 'were stuck'], broken: ['was broken', 'were broken'], not_started: ['hadn’t started', 'hadn’t started'] };
@@ -453,6 +459,13 @@ function channelsBlock(p) {
 </div></section>`;
 }
 
+function showAllHref(p, f, sectionId) {
+  const sp = new URLSearchParams();
+  for (const k of ['q', 'topic', 'status', 'section']) if (f[k]) sp.set(k, f[k]);
+  sp.set('show', 'all');
+  return `/${p.id}/?${sp}#section-${sectionId}`;
+}
+
 function fullList(p, f, ctx) {
   const shown = p.items.filter((i) => itemMatches(i, p, f)).length;
   const sortItems = (a, b) => (b.dates.taken || b.dates.promised || b.dates.lastUpdated).localeCompare(a.dates.taken || a.dates.promised || a.dates.lastUpdated) || a.title.localeCompare(b.title);
@@ -460,11 +473,16 @@ function fullList(p, f, ctx) {
   const sections = SECTIONS.map((s) => {
     const items = p.items.filter((i) => i.section === s.id).sort(sortItems);
     if (!items.length) return '';
-    const visible = items.filter((i) => itemMatches(i, p, f)).length;
+    const matching = items.filter((i) => itemMatches(i, p, f));
+    const visible = matching.length;
     const hideBlock = (f.section && f.section !== s.id) || !visible;
+    // A long section shows its first rows and a Show more link; the rest stay in the page, hidden.
+    const over = new Set(f.all ? [] : matching.slice(LIST_STEP).map((i) => i.id));
+    const more = over.size ? `<p class="list-more"><a class="nk-btn nk-btn--secondary" href="${esc(showAllHref(p, f, s.id))}" data-more>Show all ${visible}</a></p>` : '';
     return `<section class="list-block" id="section-${s.id}" data-section-block="${s.id}" aria-labelledby="h-${s.id}"${hideBlock ? ' hidden' : ''}>
       <h3 id="h-${s.id}" class="title3 list-block__h">${esc(s.label)} <span class="list-block__count num" data-section-count>${sectionCountText(visible, items.length)}</span></h3>
-      <ul class="nk-rows">${items.map((i) => renderItem(i, p, ctx, f)).join('\n')}</ul>
+      <ul class="nk-rows">${items.map((i) => renderItem(i, p, ctx, f, over.has(i.id))).join('\n')}</ul>
+      ${more}
     </section>`;
   }).join('\n');
   const intro = noun === 'promises and actions'
@@ -473,31 +491,45 @@ function fullList(p, f, ctx) {
   return `<section class="section alt" id="all" aria-labelledby="all-h"><div class="wrap">
   <div class="nk-head"><h2 class="title1" id="all-h">${noun === 'promises and actions' ? 'Every promise and action' : 'Every promise'}</h2><p>${intro}</p></div>
   ${filterForm(p, f)}
-  <p class="result-count" data-result-count data-noun="${esc(noun)}" role="status" aria-live="polite">${countText(shown, p.items.length, noun)}</p>
+  <p class="result-count" data-result-count data-step="${f.all ? 0 : LIST_STEP}" data-noun="${esc(noun)}" role="status" aria-live="polite">${countText(shown, p.items.length, noun)}</p>
   ${sections}
   <p class="empty" data-empty${shown ? ' hidden' : ''}>Nothing matches these filters. <a href="/${esc(p.id)}/#all" data-clear-empty>Clear filters</a> to see every one.</p>
 </div></section>`;
 }
 
-export function votesDetails(votes) {
-  if (!votes?.length) return '';
+function votesInner(votes) {
   const rows = votes.map((v) => `<li>${v.date ? `<time datetime="${esc(v.date)}">${esc(formatShortDate(v.date))}</time>: ` : ''}${esc(v.position)}. ${v.question ? `On “${esc(v.question)}.” ` : ''}${v.result ? `${esc(v.result)}. ` : ''}${v.sourceUrl ? `<a href="${esc(v.sourceUrl)}" rel="noopener">Official roll call</a>` : ''}</li>`).join('');
-  return `<section class="section" aria-labelledby="votes-h"><div class="wrap">
+  return `<div class="stack-s">
   <div class="nk-head"><h2 class="title2" id="votes-h">Votes in the 119th Congress</h2><p>How they voted, using the official wording of each roll call.</p></div>
   <details class="nk-more"><summary>See the votes</summary><div class="nk-more__body"><ol class="plain-list record-list">${rows}</ol></div></details>
-</div></section>`;
+</div>`;
+}
+
+function billsInner(bills) {
+  const row = (b) => `<li><a href="${esc(b.url)}" rel="noopener">${esc(b.title || b.id)}</a>${b.latestActionDate ? `. Latest action ${esc(formatShortDate(b.latestActionDate))}` : ''}${b.latestAction ? `: ${esc(b.latestAction)}` : ''}${b.summary ? `<details class="nk-more"><summary>Read the summary</summary><div class="nk-more__body"><p>${esc(b.summary)}</p><p class="foot">Congressional Research Service summary${b.summarySource ? `, ${esc(b.summarySource)}` : ''}.</p></div></details>` : ''}</li>`;
+  const block = (title, list) => list.length ? `<h3 class="title3">${esc(title)}</h3><ol class="plain-list record-list">${list.map(row).join('')}</ol>` : '';
+  return `<div class="stack-s">
+  <div class="nk-head"><h2 class="title2" id="bills-h">Bills in the 119th Congress</h2><p>Bills they sponsored or cosponsored, with official titles and a Congressional Research Service summary when one exists.</p></div>
+  <details class="nk-more"><summary>See the bills</summary><div class="nk-more__body">${block('Sponsored', bills.sponsor || [])}${block('Cosponsored', bills.cosponsor || [])}</div></details>
+</div>`;
+}
+
+const hasBills = (bills) => Boolean(bills?.sponsor?.length || bills?.cosponsor?.length);
+
+export function votesDetails(votes) {
+  if (!votes?.length) return '';
+  return `<section class="section" aria-labelledby="votes-h"><div class="wrap">${votesInner(votes)}</div></section>`;
 }
 
 export function billsDetails(bills) {
-  const sponsor = bills?.sponsor || [];
-  const cosponsor = bills?.cosponsor || [];
-  if (!sponsor.length && !cosponsor.length) return '';
-  const row = (b) => `<li><a href="${esc(b.url)}" rel="noopener">${esc(b.title || b.id)}</a>${b.latestActionDate ? `. Latest action ${esc(formatShortDate(b.latestActionDate))}` : ''}${b.latestAction ? `: ${esc(b.latestAction)}` : ''}${b.summary ? `<details class="nk-more"><summary>Read the summary</summary><div class="nk-more__body"><p>${esc(b.summary)}</p><p class="foot">Congressional Research Service summary${b.summarySource ? `, ${esc(b.summarySource)}` : ''}.</p></div></details>` : ''}</li>`;
-  const block = (title, list) => list.length ? `<h3 class="title3">${esc(title)}</h3><ol class="plain-list record-list">${list.map(row).join('')}</ol>` : '';
-  return `<section class="section" aria-labelledby="bills-h"><div class="wrap">
-  <div class="nk-head"><h2 class="title2" id="bills-h">Bills in the 119th Congress</h2><p>Bills they sponsored or cosponsored, with official titles and a Congressional Research Service summary when one exists.</p></div>
-  <details class="nk-more"><summary>See the bills</summary><div class="nk-more__body">${block('Sponsored', sponsor)}${block('Cosponsored', cosponsor)}</div></details>
-</div></section>`;
+  if (!hasBills(bills)) return '';
+  return `<section class="section" aria-labelledby="bills-h"><div class="wrap">${billsInner(bills)}</div></section>`;
+}
+
+/** Votes and bills share one section, side by side on a laptop, when a member has both. */
+export function congressRecord(votes, bills) {
+  if (!votes?.length || !hasBills(bills)) return votesDetails(votes) + billsDetails(bills);
+  return `<section class="section" aria-label="Record in the 119th Congress"><div class="wrap two">${votesInner(votes)}${billsInner(bills)}</div></section>`;
 }
 
 /** Lookups shared by the person page and the item page. */
@@ -512,13 +544,6 @@ function itemContext(p, on) {
   return { byId, advancedBy, followUps, score, stages, ended: termPhase(p, on) === 'after' };
 }
 
-function emptyPromises(p) {
-  return `<section class="section alt" aria-labelledby="promises-h"><div class="wrap">
-  <div class="nk-head"><h2 class="title1" id="promises-h">Promises</h2><p>${NOT_SOURCED} Once we do, each promise will be listed here with its status, score stage and sources.</p></div>
-  <p><a class="nk-link-more" href="/methodology/">How promises are sourced</a></p>
-</div></section>`;
-}
-
 export function renderTracker(p, f, { seats = [], politicians = [p], votes = [], bills = null, today: on = today() } = {}) {
   if (!Array.isArray(p.items)) p = { ...p, items: [] };
   if (!Array.isArray(p.topics)) p = { ...p, topics: [] };
@@ -530,14 +555,13 @@ export function renderTracker(p, f, { seats = [], politicians = [p], votes = [],
   const score = ctx.score;
 
   const body = [
-    header(p, on),
-    hasItems ? summaryBlock(p, s, score, ctx.ended) : emptyPromises(p),
+    header(p, on, { unsourced: !hasItems }),
+    hasItems ? summaryBlock(p, s, score, ctx.ended) : '',
     hasItems ? bigPromises(p, ctx) : '',
     hasItems ? chartsBlock(p, s, ctx.ended) : '',
     compareBlock(p, seat, all, on),
     channelsBlock(p),
-    votesDetails(votes),
-    billsDetails(bills),
+    congressRecord(votes, bills),
     hasItems ? fullList(p, f, ctx) : '',
     `<section class="section"><div class="wrap"><p><a class="nk-link-more" href="/${esc(p.id)}/data.json">Download this page’s data (JSON)</a></p></div></section>`,
   ].filter(Boolean).join('\n');
