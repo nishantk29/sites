@@ -2,8 +2,6 @@
   {"app":"games/brass-wallet","check":"how-to-play","reason":"the site audit fixes this in its next pull requests"},
   {"app":"games/brass-wallet","check":"header","reason":"the site audit fixes this in its next pull requests"},
   {"app":"games/clue-board","check":"header","reason":"the site audit fixes this in its next pull requests"},
-  {"app":"games/imposter-night","check":"header","reason":"the site audit fixes this in its next pull requests"},
-  {"app":"games/imposter-night","check":"laptop","reason":"the site audit fixes this in its next pull requests"},
   {"app":"games/odd-card","check":"how-to-play","reason":"the restyle of Mafia, Gilded, Odd Card and Quest fixes this"},
   {"app":"games/odd-card","check":"header","reason":"the restyle of Mafia, Gilded, Odd Card and Quest fixes this"},
   {"app":"games/odd-card","check":"not-found","reason":"the restyle of Mafia, Gilded, Odd Card and Quest fixes this"},

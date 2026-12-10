@@ -48,12 +48,6 @@
     "count": 4
   },
   {
-    "app": "games/imposter-night",
-    "rule": "forbidden-root-var",
-    "note": "styles.css",
-    "count": 5
-  },
-  {
     "app": "games/last-letter",
     "rule": "own-header",
     "note": "404.html",
