@@ -7,6 +7,7 @@ import {
   pickPlayer, clampPeople,
 } from './engine.js';
 import { online } from './online.js';
+import { topBar } from './header.js';
 
 const app = document.getElementById('app');
 
@@ -66,12 +67,13 @@ function startScreen() {
       h('span', { class: 'note' }, 'One name per line. If you add names, the Pick someone button chooses from them.')),
     h('button', { class: 'f-btn f-btn--primary', type: 'submit' }, 'Start game'));
   return [
-    h('main', { class: 'wrap' },
-      h('div', { class: 'pane lead' },
-        h('header', { class: 'hero' },
+    bar(),
+    h('main', { id: 'main', class: 'f-wrap' },
+      h('div', { class: 'f-pane f-pane--lead' },
+        h('section', { class: 'f-hero hero' },
           h('h1', { class: 'wordmark', tabindex: '-1' }, 'Table Questions'),
           h('p', { class: 'lede' }, 'Questions to get everyone talking over dinner. Put one phone in the middle of the table and take turns answering.'))),
-      h('div', { class: 'pane side' },
+      h('div', { class: 'f-pane f-pane--side' },
         form,
         h('div', { class: 'row' },
           h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('saved', 'start') }, 'Saved questions'),
@@ -102,15 +104,13 @@ function playScreen() {
   els.status = h('p', { class: 'note', role: 'status' });
   els.keep = h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: onKeep }, 'Keep');
   return [
-    h('header', { class: 'f-header' },
-      h('h1', { class: 'f-header-title', tabindex: '-1' }, 'Table Questions'),
-      h('span', { class: 'spacer' }),
-      els.saved),
-    h('main', { class: 'wrap play' },
-      h('div', { class: 'pane lead' },
+    bar(),
+    h('main', { id: 'main', class: 'f-wrap f-wrap--play' },
+      h('div', { class: 'f-pane f-pane--lead' },
+        h('h1', { class: 'f-sr-only', tabindex: '-1' }, 'Table Questions'),
         els.meta,
-        h('article', { class: 'qcard' }, els.question)),
-      h('div', { class: 'pane side' },
+        h('article', { class: 'f-box qcard' }, els.question)),
+      h('div', { class: 'f-pane f-pane--side' },
         els.pick,
         h('div', { class: 'pair' },
           els.keep,
@@ -122,7 +122,7 @@ function playScreen() {
           h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: onNext }, 'Next question')),
         h('div', { class: 'row quiet' },
           h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('level', 'play') }, 'Change level'),
-          h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('how', 'play') }, 'How to play'),
+          els.saved,
           h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => go('start') }, 'New game')))),
   ];
 }
@@ -178,11 +178,12 @@ function onPick() {
 function levelScreen() {
   const current = state.session.level;
   return [
-    h('main', { class: 'wrap' },
-      h('div', { class: 'pane lead' },
+    bar(),
+    h('main', { id: 'main', class: 'f-wrap' },
+      h('div', { class: 'f-pane f-pane--lead' },
         h('h2', { class: 'screen-title', tabindex: '-1' }, 'Change level'),
         h('p', { class: 'lede' }, 'Switch any time. Each level picks up where you left off.')),
-      h('div', { class: 'pane side' },
+      h('div', { class: 'f-pane f-pane--side' },
         h('div', { class: 'stack' }, LEVEL_OPTIONS.map((l) =>
           h('button', {
             class: 'f-btn f-btn--secondary', type: 'button', 'aria-pressed': String(l === current),
@@ -197,22 +198,23 @@ function savedScreen(back, note = '') {
   const cards = readFavorites(storage).map(cardById).filter(Boolean);
   const list = cards.length
     ? h('ul', { class: 'saved-list' }, cards.map((card) =>
-      h('li', { class: 'saved-item' },
+      h('li', { class: 'f-box saved-item' },
         h('p', { class: 'saved-text' }, card.text),
         h('div', { class: 'saved-row' },
           h('p', { class: 'note' }, `${CROWD_LABELS[card.crowd]} / ${LEVEL_LABELS[card.level]}`),
           h('button', {
             class: 'f-btn f-btn--danger', type: 'button',
             onclick: () => go('saved', back, unkeepCard(storage, card.id) ? '' : 'This phone won\'t let the game change saved questions. Check that your browser allows site data.'),
-          }, 'Remove', h('span', { class: 'sr' }, `: ${card.text}`))))))
+          }, 'Remove', h('span', { class: 'f-sr-only' }, `: ${card.text}`))))))
     : h('p', { class: 'lede' }, 'No saved questions yet. While you play, tap ', h('strong', {}, 'Keep'), ' on a question to save it here.');
   return [
-    h('main', { class: 'wrap' },
-      h('div', { class: 'pane lead' },
+    bar(),
+    h('main', { id: 'main', class: 'f-wrap' },
+      h('div', { class: 'f-pane f-pane--lead' },
         h('h2', { class: 'screen-title', tabindex: '-1' }, 'Saved questions'),
         h('p', { class: 'note' }, 'Saved on this phone only.'),
         note ? h('p', { class: 'note', role: 'status' }, note) : null),
-      h('div', { class: 'pane side' },
+      h('div', { class: 'f-pane f-pane--side' },
         list,
         h('div', { class: 'spacer' }),
         h('button', { class: 'f-btn f-btn--primary', type: 'button', onclick: () => go(back) },
@@ -222,12 +224,13 @@ function savedScreen(back, note = '') {
 
 function howScreen(back) {
   return [
-    h('main', { class: 'wrap' },
-      h('div', { class: 'pane lead' },
+    bar(),
+    h('main', { id: 'main', class: 'f-wrap' },
+      h('div', { class: 'f-pane f-pane--lead' },
         h('h2', { class: 'screen-title', tabindex: '-1' }, 'How to play'),
         h('p', { class: 'lede goal' }, 'Get everyone at the table talking. Nobody keeps score.'),
         h('p', { class: 'lede' }, 'Put one phone in the middle of the table, where anyone can tap it. Or play on everyone’s phones with a room code.')),
-      h('div', { class: 'pane side' },
+      h('div', { class: 'f-pane f-pane--side' },
         h('ol', { class: 'steps' },
           h('li', {}, 'Pick Family or Friends and a level, then tap ', h('strong', {}, 'Start game'), '.'),
           h('li', {}, 'Read the question out loud. Everyone answers it, in any order.'),
@@ -253,14 +256,21 @@ const screens = {
 };
 
 let current = null;
+let back = 'start';
 
-function go(name, back = 'start', note = '') {
+// Help in the top bar opens How to play over whatever is showing, with a way back to it.
+function bar() {
+  return topBar(() => { if (current !== 'how') go('how', current === 'saved' ? back : current === 'level' ? 'play' : current || 'start'); });
+}
+
+function go(name, backTo = 'start', note = '') {
   if (name === 'play' && !state.session) name = 'start';
   if (name === 'online' && !online.showing) name = 'start';
   current = name;
+  if (name === 'saved' || name === 'how') back = backTo;
   // The room page draws itself and keeps focus where the player was; only a fresh visit moves it to the heading.
   if (name === 'online') { online.draw(app, { fresh: true }); window.scrollTo(0, 0); return; }
-  const nodes = name === 'saved' || name === 'how' ? screens[name](back, note) : screens[name]();
+  const nodes = name === 'saved' || name === 'how' ? screens[name](backTo, note) : screens[name]();
   app.replaceChildren(...nodes);
   if (name === 'play') showCard();
   window.scrollTo(0, 0);

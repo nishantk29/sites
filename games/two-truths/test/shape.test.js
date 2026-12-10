@@ -36,3 +36,21 @@ test('deploy is blocked until the tests pass', () => {
   assert.ok(src.indexOf('--test') < src.indexOf('CLOUDFLARE_API_TOKEN'));
   assert.match(src, /Deploy blocked: tests failed/);
 });
+
+// docs/design-standard.md: every page and screen wears the same top bar (All games, the name, Help).
+test('the standard top bar is on every page and screen', () => {
+  const bar = read('public/js/header.js');
+  assert.match(bar, /<header class="f-header f-header--std">/);
+  assert.match(bar, /class="f-header-home" href="https:\/\/gamenight\.hatethespurs\.com\/"/);
+  assert.match(bar, /class="f-header-help" href="\/help"/);
+  for (const page of ['public/help.html', 'public/404.html']) {
+    const html = read(page);
+    assert.match(html, /<body class="f-std">/, page);
+    assert.match(html, /<header class="f-header f-header--std">[\s\S]*f-header-home[\s\S]*f-header-help[\s\S]*<\/header>/, page);
+    assert.match(html, /<main id="main"/, page);
+  }
+  assert.match(read('public/index.html'), /<body class="f-std">\s*<a class="f-skip" href="#main">/);
+  assert.match(read('public/js/app.js'), /app\.replaceChildren\(topBar\(openHelp\)/);
+  const online = read('public/js/online.js');
+  assert.equal((online.match(/\[header\(\), /g) || []).length, 3);
+});

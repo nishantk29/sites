@@ -4,6 +4,7 @@
 import { codeFromLink, roomClient } from '../rooms/client.js';
 import { h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, settingsPanel } from '../rooms/lobby.js';
 import * as device from '../rooms/device.js';
+import { topBar } from './header.js';
 import { CROWDS, CROWD_LABELS, LEVEL_LABELS, LEVEL_OPTIONS, keepCard, readFavorites, unkeepCard } from './engine.js';
 
 // No timer here, so no sound setting.
@@ -26,16 +27,13 @@ const btn = (label, act, look = 'secondary', extra = {}) => h('button', { type: 
 function frame(lead, side, play = false) {
   // The room screens' own styles (.rm) apply on the join and lobby pages; the card page keeps the game's buttons.
   const rm = play ? '' : ' rm';
-  return h('main', { class: `wrap${play ? ' play' : ''}` },
-    h('div', { class: `pane lead${rm}` }, lead),
-    h('div', { class: `pane side${rm}` }, side));
+  return h('main', { id: 'main', class: `f-wrap${play ? ' f-wrap--play' : ''}` },
+    h('div', { class: `f-pane f-pane--lead${rm}` }, lead),
+    h('div', { class: `f-pane f-pane--side${rm}` }, side));
 }
 
-function header(extra = null) {
-  return h('header', { class: 'f-header' },
-    h('p', { class: 'f-header-title' }, 'Table Questions'),
-    h('span', { class: 'spacer' }),
-    extra);
+function header() {
+  return topBar(() => hooks.how());
 }
 
 function close() {
@@ -52,13 +50,13 @@ function entry() {
   const back = () => { client.pause(); close(); };
   if (!s.view && s.net !== 'idle' && client.saved()?.playerId) {
     return frame(
-      h('section', { class: 'hero' },
+      h('section', { class: 'f-hero hero' },
         h('h1', { class: 'screen-title', tabindex: '-1' }, `Getting back into room ${s.code}`),
         h('p', { class: 'lede' }, 'Hold on while this phone reconnects.')),
       [h('div', { class: 'spacer' }), h('div', { class: 'row' }, btn('Back', 'on-back'))]);
   }
   return frame(
-    h('section', { class: 'hero' },
+    h('section', { class: 'f-hero hero' },
       h('h1', { class: 'screen-title', tabindex: '-1' }, linkCode ? 'Join a game' : 'Play on everyone’s phones'),
       h('p', { class: 'lede' }, linkCode
         ? 'Type your name to join. The questions show on your phone.'
@@ -130,8 +128,10 @@ function play(v) {
     note = '';
   }
   const lead = [
+    // A sheet (Change level, Room) brings its own heading, so the page heading is only there for the cards.
+    sheet ? null : h('h1', { class: 'f-sr-only', tabindex: '-1' }, 'Table Questions'),
     h('p', { class: 'note' }, `${CROWD_LABELS[g.crowd]} / ${LEVEL_LABELS[g.level]}`),
-    h('article', { class: 'qcard' }, question),
+    h('article', { class: 'f-box qcard' }, question),
   ];
   let side;
   if (sheet === 'level') side = levelSheet(g, host);
@@ -150,12 +150,12 @@ function play(v) {
         btn('Next question', 'on-next', 'primary')),
       h('div', { class: 'row quiet' },
         host ? btn('Change level', 'on-sheet', 'secondary', { 'data-sheet': 'level' }) : null,
-        btn('How to play', 'on-how'),
+        btn(`Saved (${saved})`, 'on-saved'),
         btn('Room', 'on-sheet', 'secondary', { 'data-sheet': 'room' })),
     ];
   }
   return [
-    header(btn(`Saved (${saved})`, 'on-saved')),
+    header(),
     frame(lead, side, true),
   ];
 }

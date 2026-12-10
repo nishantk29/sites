@@ -7,6 +7,7 @@ import { againRow, h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, s
 import * as device from '../rooms/device.js';
 import { SECONDS_OPTIONS, formatClock } from './engine.js';
 import { STATEMENT_MAX } from './room.js';
+import { topBar } from './header.js';
 
 const SETTINGS = ['fx', 'buzz', 'sound', 'awake'];
 
@@ -20,7 +21,7 @@ let rang = 0; // the round whose time-up has already buzzed
 let wasTeller = 0; // the round whose "your turn" has already buzzed
 let dealt = 0; // the round whose prompt card has already slid in
 let primed = false; // the first game state this phone sees sets the marks above without buzzing
-let hooks = { show() {}, redraw() {}, home() {} };
+let hooks = { show() {}, redraw() {}, home() {}, how() {} };
 
 const client = roomClient({ key: 'two-truths', onChange: () => hooks.redraw() });
 
@@ -38,9 +39,17 @@ function left(v) {
   return Math.max(0, g.deadline - v.now - (Date.now() - client.S.received));
 }
 
-function screen(kids, wide = false) {
-  return h('main', { class: `wrap${wide ? ' room-wide' : ''}` }, kids);
+// The same two panes as the one-phone screens (the kit's .f-wrap): they stack on a phone and sit side by side on a
+// laptop and on a phone held sideways. The room screens' own styles (.rm) apply on the join and lobby pages.
+function frame(lead, side, { play = false, top = null } = {}) {
+  const rm = play ? '' : ' rm';
+  return h('main', { id: 'main', class: `f-wrap${play ? ' f-wrap--play' : ''}` },
+    top,
+    h('div', { class: `f-pane f-pane--lead${rm}` }, h('h1', { class: 'f-sr-only' }, 'Two Truths'), lead),
+    h('div', { class: `f-pane f-pane--side${rm}` }, side));
 }
+
+const header = () => topBar(() => hooks.how());
 const bottom = (...kids) => h('div', { class: 'bottom' }, kids);
 
 function close() {
@@ -56,21 +65,21 @@ function close() {
 function entry() {
   const s = client.S;
   if (!s.view && s.net !== 'idle' && client.saved()?.playerId) {
-    return screen([
+    return frame([
       title(`Getting back into room ${s.code}`),
       h('p', { class: 'lede' }, 'Hold on while this phone reconnects.'),
+    ], [
       h('div', { class: 'spacer' }),
       bottom(btn('Back', 'on-back')),
     ]);
   }
-  return screen([
-    h('section', { class: 'hero' },
-      h('h1', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, linkCode ? 'Join a game' : 'Play on everyone’s phones'),
+  return frame(
+    h('section', { class: 'f-hero hero' },
+      h('h2', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, linkCode ? 'Join a game' : 'Play on everyone’s phones'),
       h('p', { class: 'lede' }, linkCode
         ? 'Type your name to join. You vote on your own phone.'
         : 'Host a game, then everyone joins with the room code. Each guesser votes on their own phone, and the phone keeps score.')),
-    roomsScreen(client, { code: linkCode, onBack: () => { client.pause(); close(); }, hostNote: 'You play too. Everyone needs an internet connection.' }),
-  ], true);
+    roomsScreen(client, { code: linkCode, onBack: () => { client.pause(); close(); }, hostNote: 'You play too. Everyone needs an internet connection.' }));
 }
 
 function radios(legend, name, options, current, onPick) {
@@ -87,19 +96,18 @@ function lobby(v) {
   const pickers = h('div', { class: 'stack' },
     radios('Time for questions', 'rm-seconds', SECONDS_OPTIONS.map((x) => [x, secondsLabel(x)]), s.seconds, (seconds) => client.send({ type: 'settings', settings: { seconds } })),
     radios('Turns each', 'rm-rotations', [[1, 'Everyone tells once'], [2, 'Everyone tells twice']], s.rotations, (rotations) => client.send({ type: 'settings', settings: { rotations } })));
-  return screen([
-    lobbyScreen(client, {
-      settings: pickers,
-      startLabel: 'Start game',
-      blurb: `Turns go in the order people joined. ${secondsLabel(s.seconds)} to talk, and everyone tells ${s.rotations === 2 ? 'twice' : 'once'}.`,
-      onLeave: close,
-    }),
-    settingsPanel({ only: SETTINGS }),
-  ], true);
+  const room = lobbyScreen(client, {
+    settings: pickers,
+    startLabel: 'Start game',
+    blurb: `Turns go in the order people joined. ${secondsLabel(s.seconds)} to talk, and everyone tells ${s.rotations === 2 ? 'twice' : 'once'}.`,
+    onLeave: close,
+  });
+  return frame(room.querySelector('.rm-lead'), [room.querySelector('.rm-side'), settingsPanel({ only: SETTINGS })]);
 }
 
-function header(g) {
-  return h('header', { class: 'f-header play-head' },
+// The play bar under the top bar: which round it is, and the room menu.
+function playBar(g) {
+  return h('div', { class: 'play-bar' },
     h('p', { class: 'round-count' }, g.phase === 'done' ? 'Final standings' : `Round ${g.round} of ${g.total}`),
     btn(menu ? 'Close' : 'Menu', 'on-menu', 'secondary', { 'aria-expanded': String(menu) }));
 }
@@ -114,27 +122,28 @@ function promptCard(g) {
 
 function writeStep(v, g) {
   if (g.teller !== v.me?.id) {
-    return [
+    return [[
       title(`${g.tellerName} is thinking of three statements`),
       h('p', { class: 'lede' }, `One of them is a lie. When ${g.tellerName} starts the timer, ask them anything.`),
       promptCard(g),
-    ];
+    ], []];
   }
   if (draft.round !== g.round) draft = { round: g.round, statements: ['', '', ''], lie: null };
   const fields = [0, 1, 2].map((i) => h('div', { class: 'name-row' },
     h('label', { class: 'field-label', for: `tt-s${i}` }, `Statement ${i + 1}`),
     h('input', { id: `tt-s${i}`, class: 'field', type: 'text', maxlength: STATEMENT_MAX, autocomplete: 'off', value: draft.statements[i], oninput: (e) => { draft.statements[i] = e.target.value; } })));
-  return [
+  return [[
     title('Your turn'),
     h('p', { class: 'lede' }, 'Think of three statements, one of them a lie. Type them so everyone can read them, or just say them out loud.'),
     promptCard(g),
+  ], [
     h('div', { class: 'stack' }, fields),
     radios('Which one is the lie? Only your phone knows.', 'tt-lie', [[0, 'Statement 1'], [1, 'Statement 2'], [2, 'Statement 3']], draft.lie, (lie) => { draft.lie = lie; hooks.redraw(); }),
     h('div', { class: 'spacer' }),
     bottom(
       btn('Start the timer', 'on-tell', 'primary', { disabled: draft.lie === null }),
       btn('Skip prompt', 'on-skip')),
-  ];
+  ]];
 }
 
 function statementList(g, { mark = false } = {}) {
@@ -148,17 +157,18 @@ function statementList(g, { mark = false } = {}) {
 function askStep(v, g) {
   const teller = g.teller === v.me?.id;
   const ms = left(v);
-  return [
+  return [[
     title(teller ? 'Answer their questions' : 'Time to ask questions'),
     h('p', { class: 'lede' }, teller ? 'Keep a straight face. Only your phone knows the lie.' : `Ask ${g.tellerName} anything. Only ${g.tellerName} knows the lie.`),
     statementList(g),
     h('div', { class: 'timer' },
       h('p', { id: 'clock', class: 'clock', role: 'timer', 'aria-label': 'Time left' }, formatClock(ms)),
       h('div', { class: 'track' }, h('div', { id: 'fill', class: 'fill', style: `transform:scaleX(${ms / (g.seconds * 1000)})` }))),
+  ], [
     h('p', { class: 'note' }, `${secondsLabel(g.seconds)} on the clock. Anyone can tap `, h('strong', {}, 'Ready to vote'), ' to end it early.'),
     h('div', { class: 'spacer' }),
     bottom(btn('Ready to vote', 'on-ready', 'primary')),
-  ];
+  ]];
 }
 
 function voteStep(v, g) {
@@ -168,25 +178,28 @@ function voteStep(v, g) {
   const waiting = g.guessers.filter((id) => !g.voted.includes(id)).map((id) => nameOf(g, id));
   const waitLine = waiting.length ? `Waiting for ${waiting.join(', ')}.` : '';
   if (g.teller === me) {
-    return [
+    return [[
       title('Votes coming in'),
       h('p', { class: 'lede' }, 'The answer shows by itself once everyone has voted.'),
       statementList(g),
+    ], [
       h('p', { class: 'note', role: 'status' }, `${count} ${waitLine}`),
       h('div', { class: 'spacer' }),
       bottom(btn('Show the answer now', 'on-reveal', 'primary')),
-    ];
+    ]];
   }
-  const kids = [
+  const lead = [
     title('Which one is the lie?'),
     h('p', { class: 'lede' }, g.myVote === null ? `Pick the statement you think ${g.tellerName} made up. You can change your vote until the answer shows.` : 'Your vote is in. You can change it until the answer shows.'),
+  ];
+  const side = [
     radios('Your vote', 'tt-vote', [0, 1, 2].map((i) => [i, label(g, i)]), g.myVote, (pick) => client.send({ type: 'vote', pick })),
     h('p', { class: 'note', role: 'status' }, `${count} ${waitLine}`),
     h('div', { class: 'spacer' }),
   ];
   // The Host can show the answer when a phone has gone quiet.
-  if (host) kids.push(bottom(btn('Show the answer now', 'on-reveal')));
-  return kids;
+  if (host) side.push(bottom(btn('Show the answer now', 'on-reveal')));
+  return [lead, side];
 }
 
 function revealStep(v, g) {
@@ -194,55 +207,60 @@ function revealStep(v, g) {
   const right = g.result.right;
   const said = right.length === 0 ? 'Nobody guessed it.' : right.length === g.guessers.length ? 'Everyone guessed it.' : `${right.map((id) => nameOf(g, id)).join(', ')} guessed it.`;
   const last = g.round >= g.total;
-  return [
+  return [[
     title(`Statement ${g.lie + 1} was the lie`),
     h('p', { class: 'lede' }, said),
     statementList(g, { mark: true }),
+  ], [
     h('ul', { class: 'list' }, g.players.map((p) => h('li', {},
       h('span', { class: 'name' }, p.id === me ? `${p.name} (you)` : p.name),
       h('span', { class: 'gain' }, `+${g.result.gained[p.id] || 0}`),
       h('span', { class: 'note' }, `${g.scores[p.id] || 0} in total`)))),
     h('div', { class: 'spacer' }),
     bottom(btn(last ? 'See final standings' : 'Next round', 'on-next', 'primary')),
-  ];
+  ]];
 }
 
 function doneStep(v, g) {
-  return [
+  return [[
     title('Final standings'),
     h('p', { class: 'lede' }, g.winner || 'The game has ended.'),
+  ], [
     g.standings ? h('ol', { class: 'list' }, g.standings.map((row) => h('li', {},
       h('span', { class: 'place' }, String(row.place)),
       h('span', { class: 'name' }, row.name),
       h('span', { class: 'gain' }, points(row.score))))) : null,
     h('div', { class: 'spacer' }),
     h('div', { class: 'rm' }, againRow(client, { againLabel: 'Play again' }), roomMenu(client, { onLeave: close })),
-  ];
+  ]];
 }
 
 function menuSheet() {
-  return [
+  return [[
     title('Menu'),
     h('ol', { class: 'steps' },
       h('li', {}, 'The storyteller marks the lie on their phone, then starts the timer.'),
       h('li', {}, 'Ask questions until the time is up or someone taps ', h('strong', {}, 'Ready to vote'), '.'),
       h('li', {}, 'Vote on your own phone. A right guess gets 1 point. The storyteller gets 1 point for each wrong guess.')),
+  ], [
     h('div', { class: 'rm' }, playerList(client), roomMenu(client, { onLeave: close }), settingsPanel({ only: SETTINGS })),
     h('div', { class: 'spacer' }),
     bottom(btn('Back to the game', 'on-menu', 'primary')),
-  ];
+  ]];
 }
 
+// Each step returns [lead, side]: the heading and what to look at lead, the room bar, choices and buttons follow.
 function play(v) {
   const g = v.game;
-  let kids;
-  if (menu) kids = menuSheet();
-  else if (g.phase === 'write') kids = writeStep(v, g);
-  else if (g.phase === 'ask' && !g.voting && left(v) > 0) kids = askStep(v, g);
-  else if (g.phase === 'ask') kids = voteStep(v, g);
-  else if (g.phase === 'reveal') kids = revealStep(v, g);
-  else kids = doneStep(v, g);
-  return [header(g), screen([roomBar(client), ...kids])];
+  let step;
+  if (menu) step = menuSheet();
+  else if (g.phase === 'write') step = writeStep(v, g);
+  else if (g.phase === 'ask' && !g.voting && left(v) > 0) step = askStep(v, g);
+  else if (g.phase === 'ask') step = voteStep(v, g);
+  else if (g.phase === 'reveal') step = revealStep(v, g);
+  else step = doneStep(v, g);
+  const [lead, side] = step;
+  return [header(), frame(lead, [roomBar(client), ...side], { play: true, top: playBar(g) })];
 }
 
 function stopClock() {
@@ -296,8 +314,8 @@ function draw(root, { fresh = false } = {}) {
   if (g?.phase === 'write' && g.teller === v.me?.id && wasTeller !== g.round) { wasTeller = g.round; device.buzz([60, 40, 60]); }
   if (g?.phase === 'ask' && !g.voting && left(v) <= 0 && rang !== g.round) { rang = g.round; device.buzz(200); device.beep(); }
   let page;
-  if (!v) page = [entry()];
-  else if (v.phase === 'lobby' || !g) { menu = false; page = [lobby(v)]; }
+  if (!v) page = [header(), entry()];
+  else if (v.phase === 'lobby' || !g) { menu = false; page = [header(), lobby(v)]; }
   else page = play(v);
   root.replaceChildren(...page);
   device.awake(!!v && device.get('awake'));
@@ -329,7 +347,8 @@ function onClick(event) {
 
 export const online = {
   get showing() { return showing; },
-  // `show` opens the room page, `redraw` draws it again if it is on screen, `home` goes back to the home screen.
+  // `show` opens the room page, `redraw` draws it again if it is on screen, `home` goes back to the home screen,
+  // `how` opens How to play from the top bar's Help.
   init(rest) {
     hooks = { ...hooks, ...rest };
     device.apply();

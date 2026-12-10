@@ -140,8 +140,17 @@ test('motion: one short kit ease, only transform and opacity, off under reduced 
   assert.match(css, /prefers-reduced-motion:reduce\)\{[^@]*\.prompt-card\.deal\{animation:none\}[^@]*\.f-btn\{transition:none\}/);
 });
 
-test('phone-first: single column no wider than 40rem, nothing forces horizontal scroll', () => {
-  assert.match(css, /\.wrap\{width:min\(100%,40rem\)/);
+// Updated from "single column no wider than 40rem": a laptop uses the width, so every screen is the kit's two panes
+// (they stack on a phone), and the phone's bottom bar of buttons turns into the end of the side pane there.
+test('phone-first, two panes on a laptop: nothing forces horizontal scroll', () => {
+  const online = read('public/js/online.js');
+  for (const src of [app, online]) {
+    assert.match(src, /class: `f-wrap\$\{play \? ' f-wrap--play' : ''\}`/);
+    assert.match(src, /f-pane f-pane--lead/);
+    assert.match(src, /f-pane f-pane--side/);
+  }
+  assert.doesNotMatch(css, /\.wrap\{/);
+  assert.match(css, /@media \(min-width:60rem\),\(orientation:landscape\) and \(min-width:40rem\) and \(max-height:36rem\)\{\s*\.bottom\{position:static/);
   assert.doesNotMatch(css, /\bwidth:\s*\d{3,}px|min-width:\s*\d{3,}px/);
   assert.match(css, /overflow-wrap:anywhere/);
 });

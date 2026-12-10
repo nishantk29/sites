@@ -6,6 +6,7 @@ import {
   winnerLine, checkCount, timeLeft, formatClock,
 } from './engine.js';
 import { online } from './online.js';
+import { topBar } from './header.js';
 
 const app = document.getElementById('app');
 
@@ -30,13 +31,22 @@ const state = {
   summary: null,    // { number, storyteller, gained } for the round just scored
   deadline: 0,
   focus: null,      // selector to focus after the next render
+  back: 'home',     // where How to play's Back button returns to
 };
 
 let clock = null;
 
 const points = (n) => `${n} ${n === 1 ? 'point' : 'points'}`;
 const secondsLabel = (s) => (s === 60 ? '1 minute' : s === 120 ? '2 minutes' : `${s} seconds`);
-const screen = (...kids) => h('main', { class: 'wrap' }, ...kids);
+// Every screen is a lead pane (the title, the prompt or the hero) and a side pane (the form, list and buttons). They
+// stack on a phone and sit side by side from 60rem wide and on a phone held sideways (the kit's .f-wrap, as on Last
+// Letter). `top` is the play bar (round and End game), which spans both panes.
+function screen(lead, side, { play = false, top = null, h1 = true } = {}) {
+  return h('main', { id: 'main', class: `f-wrap${play ? ' f-wrap--play' : ''}` },
+    top,
+    h('div', { class: 'f-pane f-pane--lead' }, h1 ? h('h1', { class: 'f-sr-only' }, 'Two Truths') : null, lead),
+    h('div', { class: 'f-pane f-pane--side' }, side));
+}
 const bottom = (...kids) => h('div', { class: 'bottom' }, ...kids);
 const primary = (label, onclick, disabled = false) =>
   h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick, disabled }, label);
@@ -93,14 +103,19 @@ function render({ focus = '[data-title]' } = {}) {
     return;
   }
   const inPlay = state.view === 'play';
-  const body = inPlay ? playView() : views[state.view]();
-  const nodes = inPlay && state.game && !isFinished(state.game) ? [header(), body] : [body];
-  app.replaceChildren(...nodes);
+  app.replaceChildren(topBar(openHelp), inPlay ? playView() : views[state.view]());
   if (inPlay && state.step === 'discuss') startClock();
   const target = focus && app.querySelector(focus);
   if (target) target.focus({ preventScroll: true });
   state.focus = null;
   window.scrollTo(0, 0);
+}
+
+// Help in the top bar opens How to play in place; Back returns to the screen it came from, game and all.
+function openHelp() {
+  if (state.view === 'how') return;
+  state.back = state.view;
+  show('how');
 }
 
 function show(view, opts) {
@@ -117,24 +132,27 @@ function setStep(step, opts) {
 
 const views = {
   home: () => screen(
-    h('section', { class: 'hero' },
+    h('section', { class: 'f-hero hero' },
       mark(),
       h('h1', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, 'Two Truths'),
       h('p', { class: 'lede' }, 'Tell two truths and a lie about yourself, and try to spot everyone else\'s lie. For 3 to 10 people on one phone.'),
     ),
-    h('div', { class: 'spacer' }),
-    bottom(
-      primary('New game', () => show('setup')),
-      secondary('Play on everyone’s phones', () => online.open()),
-      secondary('How to play', () => show('how')),
-      h('a', { class: 'f-btn f-btn--secondary', href: 'https://gamenight.hatethespurs.com/' }, 'All games'),
-    ),
+    [
+      h('div', { class: 'spacer' }),
+      bottom(
+        primary('New game', () => show('setup')),
+        secondary('Play on everyone’s phones', () => online.open()),
+        secondary('How to play', openHelp),
+      ),
+    ],
+    { h1: false },
   ),
 
-  how: () => screen(
+  how: () => screen([
     title('How to play'),
     h('p', { class: 'lede goal' }, 'Spot the lies and fool the others to score the most points.'),
     h('p', { class: 'lede' }, 'One phone sits on the table and anyone can tap it. You take turns being the storyteller.'),
+  ], [
     h('ol', { class: 'steps' },
       h('li', {}, 'Add 3 to 10 names in the order you will take turns, then tap ', h('strong', {}, 'Start game'), '.'),
       h('li', {}, 'The storyteller reads the prompt and says three things about themselves out loud. Two are true and one is a lie. Tap ', h('strong', {}, 'Skip prompt'), ' for a different one.'),
@@ -148,8 +166,8 @@ const views = {
     h('p', { class: 'note example' }, 'For example, the prompt is \u201cA place you got lost\u201d. Ana says: I got lost in Rome, in a cave and in IKEA. Ben guesses the cave and Cy guesses IKEA. The lie was the cave, so Ben gets 1 point, and Ana gets 1 point for fooling Cy.'),
     h('p', { class: 'note' }, 'The game ends when everyone has been the storyteller once, or twice if you chose that. The final standings show who won.'),
     h('div', { class: 'spacer' }),
-    bottom(primary('Back', () => show('home'))),
-  ),
+    bottom(primary('Back', () => show(state.back))),
+  ]),
 
   setup: () => {
     const s = state.setup;
@@ -176,9 +194,10 @@ const views = {
       )),
     );
 
-    return screen(
+    return screen([
       title('Who is playing?'),
       h('p', { class: 'lede' }, `${MIN_PLAYERS} to ${MAX_PLAYERS} people can play. Add names in the order you will take turns.`),
+    ], [
       h('div', { class: 'stack' }, rows),
       s.names.length < MAX_PLAYERS ? secondary('Add player', () => {
         s.names.push('');
@@ -194,7 +213,7 @@ const views = {
         primary('Start game', startGame),
         secondary('Back', () => show('home')),
       ),
-    );
+    ]);
   },
 };
 
@@ -220,13 +239,16 @@ function endGame() {
 
 // ---- play ----
 
-function header() {
+// The play bar under the top bar: which round it is, and End game.
+function playBar() {
   const round = currentRound(state.game);
-  return h('header', { class: 'f-header play-head' },
+  return h('div', { class: 'play-bar' },
     h('p', { class: 'round-count' }, `Round ${round.number} of ${round.total}`),
     danger('End game', endGame),
   );
 }
+
+const playScreen = (lead, side) => screen(lead, side, { play: true, top: playBar() });
 
 function playView() {
   const round = currentRound(state.game);
@@ -250,10 +272,11 @@ function promptCard(prompt, animate) {
 }
 
 function promptStep(round) {
-  return screen(
+  return playScreen([
     title(`${round.storyteller}, your turn`),
     h('p', { class: 'lede' }, 'Read the prompt, then say three things about yourself out loud. Two are true and one is a lie.'),
     promptCard(state.game.current, state.animate),
+  ], [
     h('div', { class: 'spacer' }),
     bottom(
       primary('Start the timer', () => {
@@ -269,34 +292,36 @@ function promptStep(round) {
         },
       }, 'Skip prompt'),
     ),
-  );
+  ]);
 }
 
 function discussStep(round) {
-  return screen(
+  return playScreen([
     title('Ask questions'),
     h('p', { class: 'lede' }, `Ask ${round.storyteller} anything to help you find the lie.`),
     h('div', { class: 'timer' },
       h('p', { id: 'clock', class: 'clock', role: 'timer', 'aria-label': 'Time left' }, formatClock(state.game.seconds * 1000)),
       h('div', { class: 'track' }, h('div', { id: 'fill', class: 'fill' })),
     ),
+  ], [
     h('p', { class: 'note' }, 'Ready before time is up? Tap ', h('strong', {}, 'Ready to vote'), '.'),
     h('div', { class: 'spacer' }),
     bottom(primary('Ready to vote', () => setStep('vote'))),
-  );
+  ]);
 }
 
 function voteStep(round) {
-  return screen(
+  return playScreen([
     title('Vote'),
     h('p', { class: 'lede' }, `Everyone except ${round.storyteller}, say out loud which statement you think is the lie. Then ${round.storyteller} tells you which one it was.`),
+  ], [
     h('p', { class: 'note' }, `Guessing this round: ${round.guessers.join(', ')}.`),
     h('div', { class: 'spacer' }),
     bottom(primary('Count the guesses', () => {
       state.count = 0;
       setStep('count');
     })),
-  );
+  ]);
 }
 
 function countStep(round) {
@@ -322,13 +347,14 @@ function countStep(round) {
   }
 
   sync();
-  return screen(
+  return playScreen([
     title('How many guessed right?'),
     h('p', { class: 'lede' }, `Tap the plus button once for each person who picked the lie. ${max} people guessed.`),
+  ], [
     h('div', { class: 'stepper' }, minus, out, plus),
     h('div', { class: 'spacer' }),
     bottom(next, secondary('Back', () => setStep('vote'))),
-  );
+  ]);
 }
 
 function namesStep(round) {
@@ -353,9 +379,10 @@ function namesStep(round) {
   chips.forEach((label, i) => label.querySelector('input').setAttribute('data-refocus', `chip-${i}`));
 
   const ready = checkCount(need, round.guessers.length) && state.picked.length === need;
-  return screen(
+  return playScreen([
     title('Who guessed right?'),
     h('p', { class: 'lede' }, need === 1 ? 'Tap the person who picked the lie.' : `Tap the ${need} people who picked the lie.`),
+  ], [
     h('div', { class: 'chips' }, chips),
     h('p', { class: 'note', 'aria-live': 'polite' }, `Picked ${state.picked.length} of ${need}.`),
     h('div', { class: 'spacer' }),
@@ -363,7 +390,7 @@ function namesStep(round) {
       primary('Score the round', () => scoreAndFinish(state.picked), !ready),
       secondary('Back', () => setStep('count')),
     ),
-  );
+  ]);
 }
 
 function scoreAndFinish(rightGuessers) {
@@ -375,10 +402,13 @@ function scoreAndFinish(rightGuessers) {
 }
 
 function resultStep() {
-  const { number, gained } = state.summary;
+  const { number, storyteller, gained } = state.summary;
   const last = isFinished(state.game);
-  return screen(
+  const lead = [
     title(`Scores after round ${number}`),
+    h('p', { class: 'lede' }, `${storyteller} was the storyteller.`),
+  ];
+  const side = [
     h('ul', { class: 'list' }, state.game.names.map((name) => h('li', {},
       h('span', { class: 'name' }, name),
       h('span', { class: 'gain' }, `+${gained[name]}`),
@@ -391,14 +421,17 @@ function resultStep() {
       state.animate = true;
       setStep('prompt');
     })),
-  );
+  ];
+  // after the last round there is no round to show, so the play bar (and End game) goes
+  return last ? screen(lead, side, { play: true }) : playScreen(lead, side);
 }
 
 function finalView() {
   const rows = standings(state.game);
-  return screen(
+  return screen([
     title('Final standings'),
     h('p', { class: 'lede' }, winnerLine(state.game)),
+  ], [
     h('ol', { class: 'list' }, rows.map((row) => h('li', {},
       h('span', { class: 'place' }, String(row.place)),
       h('span', { class: 'name' }, row.name),
@@ -420,7 +453,7 @@ function finalView() {
         show('setup');
       }),
     ),
-  );
+  ], { play: true });
 }
 
 if (app) {
@@ -428,6 +461,7 @@ if (app) {
     show: () => show('online'),
     redraw: () => { if (state.view === 'online') online.draw(app); },
     home: () => show('home'),
+    how: () => { state.back = 'online'; show('how'); },
   });
   state.view = online.showing ? 'online' : 'home';
   render({ focus: null });
