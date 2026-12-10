@@ -77,7 +77,7 @@ export function hostHelpOverlay(view) {
 }
 export const hostHelpButton = () => helpButton(ui('question'));
 // A row for the settings sheet that replays the walkthrough.
-export const hostHelpSettingsRow = () => `<div class="end-game"><button type="button" class="btn ghost" data-a="hhReplay">How hosting works</button></div>`;
+export const hostHelpSettingsRow = () => `<div class="end-game"><button type="button" class="f-btn f-btn--secondary" data-a="hhReplay">How hosting works</button></div>`;
 export const hostHelpOpen = () => !!(S.ui.hhWalk || S.ui.hhSheet);
 
 const done = () => { S.ui.hhWalk = null; markHelpSeen(SEEN_KEY); S.render(); };

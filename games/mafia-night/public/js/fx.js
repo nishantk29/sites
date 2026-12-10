@@ -100,7 +100,7 @@ export function popOut(items) {
       <span class="fx-pop-ico" aria-hidden="true">${ui('skull')}</span>
       <h2 class="fx-pop-name" id="fx-pop-name">${names}</h2>
       <p class="fx-pop-why">${vote ? 'was voted out' : 'did not survive the night'}</p>${role}
-      <button type="button" class="btn big fx-continue" data-fx-continue>Close</button>
+      <button type="button" class="f-btn f-btn--primary fx-continue" data-fx-continue>Close</button>
     </div></div></div>`);
   if (!node) return;
   outEl = node; outEl.items = items; outKey = key;

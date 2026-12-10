@@ -26,8 +26,8 @@ bottom sheet on every host screen. Host only. Players never see either.
 `S.ui.hhWalk = { i, dir } | null`, `S.ui.hhSheet`, `S.ui.hhAuto` (auto-open already tried this page load).
 
 ## CSS
-Copy the `/* host help */` block from `public/redesign.css`. It reuses `.sheet-bg`, `.sheet`, `.btn`, `.icon-btn`.
-Durations are `calc(<ms> * var(--dur-scale))`; reduced motion removes the card slide.
+Copy the `/* host help */` block from `public/redesign.css`. It reuses `.sheet-bg`, `.sheet` and the kit buttons (`.f-btn`, `.f-sheet__close`).
+Durations are the kit tokens (`--f-dur-fast` and so on); reduced motion removes the card slide.
 
 ## Tests (`test/host-help.test.js`)
 - every phase in the game's phase set has help (derive the set from the room reducer);

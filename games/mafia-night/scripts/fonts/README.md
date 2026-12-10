@@ -1,5 +1,9 @@
 # Web fonts: sources, subsetting and licences (FONTLOG)
 
+Since the design standard (Dec 2026) Mafia Night ships no font of its own: the UI and the printed guide use Geist
+from the shared kit, and `fonts.json` lists no fonts. The tooling and the notes below stay for history and for any
+future subset.
+
 The Alegreya and Alegreya Sans sources are shared with other games, so they live in `packages/game-kit/fonts/src/` and
 `fonts.json` points there.
 

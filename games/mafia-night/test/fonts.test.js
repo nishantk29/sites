@@ -1,5 +1,5 @@
-// Follow-up restyle (Dec 2026): Mafia Night matches the Game Night hub, so the web UI is Geist only. The old Limelight
-// display face (shipped as "Mafia Deco") is kept only for the printed role cards in print.css / print.html.
+// Design standard (Dec 2026): Mafia Night uses the kit font (Geist, from family.css) everywhere, print included.
+// The old Limelight display face ("Mafia Deco") and the print-only Alegreya Sans are no longer shipped.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,13 +11,11 @@ test('the web UI has no Mafia Deco or Limelight face: no @font-face for it, no d
   }
   assert.doesNotMatch(css('index.html'), /mafia-deco|Mafia Deco/);
 });
-test('the display token resolves to Geist, with a metric-matched fallback (no layout jump when the web font arrives)', () => {
-  const r = css('redesign.css');
-  assert.match(r, /:root\{--f-display-font:"Geist","Geist Fallback",system-ui,sans-serif;--font-display:var\(--f-display-font\)/);
-  assert.match(r, /@font-face\{font-family:"Geist Fallback";[^}]*size-adjust:[^}]*ascent-override:/);
-  assert.match(css('styles.css'), /--f-display-font:"Geist",system-ui,sans-serif/);
+test('the display token is the kit UI font (Geist from family.css); Mafia ships no font of its own', () => {
+  assert.match(css('styles.css'), /:root\{[^}]*--f-display-font:var\(--f-ui-font\)/);
+  for (const f of ['styles.css', 'redesign.css', 'setup.css', 'story.css', 'print.css']) assert.doesNotMatch(css(f), /@font-face/, `${f} declares its own font`);
 });
-test('the printed role cards keep Mafia Deco, and only print uses it', () => {
-  assert.match(css('print.css'), /@font-face\{font-family:"Mafia Deco";/);
-  assert.match(css('print.css'), /mafia-deco-400-core\.woff2/);
+test('the printed card guide uses the kit font too: no Mafia Deco, no Alegreya', () => {
+  assert.doesNotMatch(css('print.css'), /Mafia Deco|mafia-deco|Alegreya|alegreya/);
+  assert.match(css('print.html'), /<link rel="stylesheet" href="\/family\.css">/);
 });

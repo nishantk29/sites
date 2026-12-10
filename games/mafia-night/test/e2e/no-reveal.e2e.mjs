@@ -76,8 +76,8 @@ async function night(host) {
     else if (await host.page.locator('.st-card [data-a="alert"][data-v="1"]').count()) await host.page.locator('.st-card [data-a="alert"][data-v="1"]').first().click();
     await wait(host, 120);
     const check = host.page.locator('.check-card'); if (await check.count()) { await check.click(); await wait(host, 150); }
-    if (await host.page.locator('.action-dock .btn.big.disabled').count()) { await host.page.locator('.st-card [data-a="skip"], .dock-why [data-a="skip"], .dock-why [data-a="skipIdentify"]').first().click(); await wait(host, 120); }
-    await host.page.locator('.action-dock .btn.big').click(); await wait(host, 250);
+    if (await host.page.locator('.action-dock .f-btn[aria-disabled="true"]').count()) { await host.page.locator('.st-card [data-a="skip"], .dock-why [data-a="skip"], .dock-why [data-a="skipIdentify"]').first().click(); await wait(host, 120); }
+    await host.page.locator('.action-dock .f-btn').click(); await wait(host, 250);
     if (await host.page.locator('.st-card [data-a="selCondemn"], .st-kicker:text("Morning")').count()) break;
   }
   await host.page.locator('.st-card .st-kicker:text("Morning")').waitFor({ timeout: 8000 }).catch(() => {});
@@ -126,8 +126,8 @@ try {
       await checkMorning(host, players, 'new room');
       if (SHOTS) await host.shot('morning-390');
       // the vote
-      if (await host.page.locator('.st-kicker:text("Morning")').count()) { await host.page.locator('.action-dock .btn.big').click(); await wait(host, 250); }
-      if (await host.page.locator('.st-card .st-kicker:text("Talk")').count()) { await host.page.locator('.action-dock .btn.big').click(); await wait(host, 250); }
+      if (await host.page.locator('.st-kicker:text("Morning")').count()) { await host.page.locator('.action-dock .f-btn').click(); await wait(host, 250); }
+      if (await host.page.locator('.st-card .st-kicker:text("Talk")').count()) { await host.page.locator('.action-dock .f-btn').click(); await wait(host, 250); }
       await host.page.locator('.st-card [data-a="selCondemn"]').first().waitFor({ timeout: 5000 });
       // vote out someone who is not Mafia, so the game goes on and the result row shows (the host view knows the roles)
       const hv = host.frames.filter((m) => m.type === 'view' && m.view?.kind === 'host').at(-1)?.view;
@@ -136,8 +136,8 @@ try {
       const pick = (await tok.textContent()).trim(); await tok.click(); await wait(host, 150);
       const rail = await host.page.evaluate(() => [...document.querySelectorAll('.st-line')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()).join(' | '));
       L.check('vote: no "shows their card" step with reveal off', !/shows their card/.test(rail), rail);
-      await host.page.locator('.action-dock .btn.big').click();
-      await host.page.waitForFunction(() => /Start night 2|game|Game/.test(document.querySelector('.action-dock .btn.big')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
+      await host.page.locator('.action-dock .f-btn').click();
+      await host.page.waitForFunction(() => /Start night 2|game|Game/.test(document.querySelector('.action-dock .f-btn')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
       await wait(host, 900); // the death card is up (it stays until Close)
       const over = await host.page.evaluate(() => /Game over|wins/i.test(document.body.innerText));
       const after = await host.page.evaluate(() => [...document.querySelectorAll('.st-line')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()).join(' | '));

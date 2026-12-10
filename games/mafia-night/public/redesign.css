@@ -4,31 +4,30 @@
    palette with red and gold. Loaded after styles.css. The hub layer at the end of this file sets the look.
    Motion: transform and opacity only, ease cubic-bezier(.2,.8,.2,1). All of it is off with reduced motion / data-fx="off".
    ====================================================================================== */
-:root{--ease-butter:cubic-bezier(.2,.8,.2,1);--blood:#B3121F;--blood-deep:#6E0A14}
-html{background:var(--room);hyphens:manual}
+html{background:var(--f-bg);hyphens:manual}
 *{hyphens:none}
 
 /* ---- role picker: tokens, not stripes ---- */
 .role-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.role-tile,.role-group{--ts:#1B1B1F;--tn:#FFF4E6;--ta:#C9C9D6;--tt:#8DB6E8;border:1px solid var(--divider);border-left:1px solid var(--divider);border-radius:var(--f-r-field);
+.role-tile,.role-group{--ts:#1B1B1F;--tn:#FFF4E6;--ta:#C9C9D6;--tt:#8DB6E8;border:1px solid var(--f-line);border-left:1px solid var(--f-line);border-radius:var(--f-r-inset);
   background:var(--ts);color:var(--tn);min-height:132px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 12px -6px rgba(0,0,0,.6);
-  transform:perspective(800px) translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 400ms var(--ease-butter)}
+  transform:perspective(800px) translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 400ms var(--f-ease)}
 .role-tile[data-tilting],.role-group[data-tilting]{transition:transform 180ms linear}
-.role-tile.a-mafia,.role-tile.a-third,.role-tile.a-town{border-left:1px solid var(--divider)}
+.role-tile.a-mafia,.role-tile.a-third,.role-tile.a-town{border-left:1px solid var(--f-line)}
 .role-tile.a-mafia{--tt:#FF7B73}
 .role-tile.a-third{--tt:#C8A8FF}
 .role-tile{display:block;padding:0;position:relative}
-.role-tile.is-picked,.role-group.is-picked{background:linear-gradient(rgba(179,18,31,.14),rgba(179,18,31,.14)),var(--ts);border:2px solid var(--blood);outline:0}
+.role-tile.is-picked,.role-group.is-picked{background:var(--ts);border:2px solid #B3121F;outline:0}
 @media (hover:hover){.role-tile:hover,.role-group:hover{background:#232329}}
-.role-add{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:100%;height:100%;min-height:130px;padding:14px 12px 12px;border-radius:var(--f-r-field);text-align:center;color:var(--tn);background:none}
+.role-add{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:100%;height:100%;min-height:130px;padding:14px 12px 12px;border-radius:var(--f-r-inset);text-align:center;color:var(--tn);background:none}
 .role-glyph{width:56px;height:56px;border-radius:var(--f-r-round);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--tt) 60%,transparent);color:var(--tt)}
 .role-glyph .ico{width:30px;height:30px}
 .role-name{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:balance;
-  font-family:var(--font-display);font-weight:800;font-size:1.3rem;line-height:1.02;letter-spacing:.03em;text-transform:uppercase;color:var(--tn)}
-.role-also,.variant-team{max-width:100%;font-family:var(--font-ui);font-weight:500;font-size:12.5px;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--ta);opacity:.9;
+  font-family:var(--f-display-font);font-weight:800;font-size:1.3rem;line-height:1.02;letter-spacing:0;text-transform:none;color:var(--tn)}
+.role-also,.variant-team{max-width:100%;font-family:var(--f-ui-font);font-weight:500;font-size:12.5px;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--ta);opacity:.9;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
-.alias-more{display:inline-block;margin-left:6px;padding:0 7px;border-radius:var(--f-r-field);background:rgba(255,255,255,.14);color:var(--tn);font-weight:700;font-size:11.5px}
-.role-count{position:absolute;top:8px;right:8px;display:grid;place-items:center;min-width:26px;height:26px;border-radius:var(--f-r-round);background:var(--blood);color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 2px #1B1B1F}
+.alias-more{display:inline-block;margin-left:6px;padding:0 7px;border-radius:var(--f-r-inset);background:rgba(255,255,255,.14);color:var(--tn);font-weight:700;font-size:11.5px}
+.role-count{position:absolute;top:8px;right:8px;display:grid;place-items:center;min-width:26px;height:26px;border-radius:var(--f-r-round);background:#B3121F;color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 2px #1B1B1F}
 .role-info{position:absolute;top:2px;left:2px;width:44px;height:44px;color:var(--ta);opacity:.8}
 .role-info .ui-ico{width:18px;height:18px}
 .role-minus{position:absolute;right:4px;bottom:4px;width:44px;height:44px;color:var(--tn)}
@@ -43,32 +42,32 @@ html{background:var(--room);hyphens:manual}
 .role-tile:focus-within,.role-group:focus-within{outline:2px solid #fff;outline-offset:2px}
 
 /* ---- stripes off everywhere else ---- */
-.followup{border-left:0;padding-left:var(--s4);padding-right:var(--s3);background:rgba(255,255,255,.06);border-radius:var(--f-r-field)}
-.note.is-private{border-left:0;padding:var(--s2) var(--s3);background:rgba(255,255,255,.07);border-radius:var(--f-r-field)}
+.followup{border-left:0;padding-left:var(--f-s4);padding-right:var(--f-s3);background:rgba(255,255,255,.06);border-radius:var(--f-r-inset)}
+.note.is-private{border-left:0;padding:var(--f-s2) var(--f-s3);background:rgba(255,255,255,.07);border-radius:var(--f-r-inset)}
 
 /* ---- game log ---- */
-.log-head{position:sticky;top:calc(var(--appbar-h) + env(safe-area-inset-top));z-index:3;display:grid;grid-template-columns:2rem 1fr;gap:var(--s2);align-items:center;
-  padding:10px var(--s3);background:#0B0B0D;color:#C9C9D6;font-family:var(--font-display);font-weight:800;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;border-radius:var(--f-r-field);box-shadow:0 8px 10px -8px rgba(0,0,0,.8)}
+.log-head{position:sticky;top:calc(var(--f-header-h) + env(safe-area-inset-top));z-index:3;display:grid;grid-template-columns:2rem 1fr;gap:var(--f-s2);align-items:center;
+  padding:10px var(--f-s3);background:#0B0B0D;color:#C9C9D6;font-family:var(--f-display-font);font-weight:800;font-size:.95rem;letter-spacing:0;text-transform:none;border-radius:var(--f-r-inset);box-shadow:0 8px 10px -8px rgba(0,0,0,.8)}
 @media (min-width:900px){.log-head{top:0}}
-.log{gap:0;padding-top:var(--s2)}
-.log-round{display:flex;align-items:center;gap:8px;padding:14px var(--s3) 6px;font-weight:800;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;color:#FFF4E6}
-.log-round .ui-ico{width:20px;height:20px;color:var(--brass)}
+.log{gap:0;padding-top:var(--f-s2)}
+.log-round{display:flex;align-items:center;gap:8px;padding:14px var(--f-s3) 6px;font-weight:800;font-size:1.25rem;letter-spacing:0;text-transform:none;color:#FFF4E6}
+.log-round .ui-ico{width:20px;height:20px;color:var(--f-accent)}
 .log-round.is-night .ui-ico{color:#8DB6E8}
-.logl{display:grid;grid-template-columns:2rem 1fr;gap:var(--s2);align-items:start;padding:10px var(--s3);border-bottom:1px solid var(--divider);font-size:.95rem;line-height:1.45}
-.logl.plain{display:flex;flex-wrap:wrap;column-gap:var(--s2);align-items:baseline}
+.logl{display:grid;grid-template-columns:2rem 1fr;gap:var(--f-s2);align-items:start;padding:10px var(--f-s3);border-bottom:1px solid var(--f-line);font-size:.95rem;line-height:1.45}
+.logl.plain{display:flex;flex-wrap:wrap;column-gap:var(--f-s2);align-items:baseline}
 .logl.plain > .logl-when{flex:none;white-space:nowrap}
 .logl.plain > .logl-text{flex:1 1 12rem;min-width:0;hyphens:none;word-break:normal;overflow-wrap:break-word}
 .logl > .ui-ico{width:22px;height:22px;padding:4px;box-sizing:content-box;border-radius:var(--f-r-round);background:rgba(0,0,0,.28);color:#FFF4E6;align-self:start;margin-top:-2px}
-.logl.k-kill > .ui-ico{background:var(--blood)}
+.logl.k-kill > .ui-ico{background:#B3121F}
 .logl.k-save > .ui-ico{background:#1F5C3A}
 .logl-text mark{background:rgba(255,211,107,.18);color:#FFE19A;font-weight:700;padding:0 4px;border-radius:var(--f-r-inset)}
 
 /* ---- kill splatter (ends by 400ms, transform and opacity) ---- */
 .fx-blood{position:absolute;inset:-18% -12%;pointer-events:none;z-index:2;overflow:visible}
 .fx-blood svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fx-blood .splat,.fx-blood .spot{transform-box:fill-box;transform-origin:50% 50%;fill:var(--blood);animation:splat 300ms var(--ease-butter) both}
+.fx-blood .splat,.fx-blood .spot{transform-box:fill-box;transform-origin:50% 50%;fill:#B3121F;animation:splat 300ms var(--f-ease) both}
 .fx-blood .splat.d2{animation-delay:100ms;fill:#8A0C18}
-.fx-blood .run{transform-box:fill-box;transform-origin:50% 0;fill:var(--blood);animation:run 280ms var(--ease-butter) both}
+.fx-blood .run{transform-box:fill-box;transform-origin:50% 0;fill:#B3121F;animation:run 280ms var(--f-ease) both}
 .fx-blood .run.r2{animation-delay:120ms}
 @keyframes splat{from{transform:scale(.1);opacity:0}60%{opacity:1}to{transform:scale(1);opacity:.92}}
 @keyframes run{from{transform:scaleY(0);opacity:0}15%{opacity:1}to{transform:scaleY(1);opacity:.95}}
@@ -78,17 +77,10 @@ html{background:var(--room);hyphens:manual}
 html[data-fx="off"] .role-tile,html[data-fx="off"] .role-group{transform:none!important}
 @media (prefers-reduced-motion:reduce){
   .role-tile,.role-group{transform:none!important}
-  .fx-blood *{animation:none!important}
-}
+  .fx-blood *{animation:none!important}}
 
 /* ---- first-load rise on the home screen ---- */
-html[data-fx="on"] .home-intro .home-paths > *{animation:rise var(--t-enter) var(--ease-out) both}
-html[data-fx="on"] .home-intro .home-paths > :nth-child(2){animation-delay:30ms}
-html[data-fx="on"] .home-intro .home-paths > :nth-child(3){animation-delay:60ms}
-html[data-fx="on"] .home-intro .home-paths > :nth-child(4){animation-delay:90ms}
-html[data-fx="on"] .home-intro .home-paths > :nth-child(n+5){animation-delay:120ms}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
-.home-intro .path-host{animation-name:rise}
 
 /* fixes from the first look */
 .fx-blood{z-index:0;inset:-10% -8%;opacity:.8}
@@ -96,140 +88,85 @@ html[data-fx="on"] .home-intro .home-paths > :nth-child(n+5){animation-delay:120
 .fx-out.is-night .fx-stamp{z-index:2}
 
 /* ---- Geist is single-weight: never fake a bold; use it for more of the interface ---- */
-.wordmark,h1,h2,h3,.phase-title,.block-title,.path-title,.sheet-title,.btn,.tabbar button,.role-filter button,.appbar-title,.hub-link,.faq-q summary,.home-how h3,.rrow-role,.role-name,.log-round,.tally,.code,.room-code,.rcard-name,.fx-pop-name{font-synthesis:none;font-weight:400}
-h3,.appbar-title,.faq-q summary,.home-how h3,.role-name{font-family:var(--font-display)}
-.faq-q summary{font-size:1.08rem;letter-spacing:.02em}
-.btn,.tabbar button,.role-filter button{letter-spacing:.06em}
+.wordmark,h1,h2,h3,.phase-title,.block-title,.sheet-title,.tabbar button,.role-filter button,.rrow-role,.role-name,.log-round,.tally,.code,.room-code,.rcard-name,.fx-pop-name{font-synthesis:none;font-weight:400}
+h3,.role-name{font-family:var(--f-display-font)}
+.tabbar button,.role-filter button{letter-spacing:.06em}
 
 /* ---- resume chips with a forget button; end-game row ---- */
-.resume-row{display:inline-flex;align-items:center;gap:2px;margin:var(--s2) var(--s4) 0 0}
-.resume-row .resume{margin:0}
-.resume-x{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:-6px;background:none;border:0;color:var(--smoke);border-radius:var(--f-r-round);cursor:pointer}
-.resume-x svg{width:16px;height:16px}
-@media (hover:hover){.resume-x:hover{color:#FFF4E6;background:rgba(255,255,255,.08)}}
-.end-game{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--divider)}
-.end-game .muted{margin:var(--s2) 0 0}
+.end-game{margin-top:var(--f-s4);padding-top:var(--f-s4);border-top:1px solid var(--f-line)}
+.end-game .muted{margin:var(--f-s2) 0 0}
 .fatal.ended .empty p{max-width:30ch;margin-inline:auto}
 
 /* ---- FAQ answers: short grouped lists, generous spacing ---- */
-.faq-a{line-height:1.6;padding-bottom:var(--s6,32px)}
-.faq-a > * + *{margin-top:var(--s4)}
-.faq-a ul,.faq-a ol{gap:var(--s3);padding-left:1.25em}
+.faq-a{line-height:1.6;padding-bottom:var(--f-s6)}
+.faq-a > * + *{margin-top:var(--f-s4)}
+.faq-a ul,.faq-a ol{gap:var(--f-s3);padding-left:1.25em}
 .faq-a li{padding-left:.15em}
 .faq-a li > b{color:#FFF4E6;font-weight:600}
-.faq-a li > span{color:var(--smoke)}
-.faq-sub{margin:var(--s5) 0 calc(var(--s2) * -1);font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blood-soft,#E0606A)}
+.faq-a li > span{color:var(--f-muted)}
+.faq-sub{margin:var(--f-s5) 0 calc(var(--f-s2) * -1);font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--blood-soft,#E0606A)}
 .faq-sub:first-child{margin-top:0}
 .faq-roles{list-style:none;padding-left:0!important;gap:0!important}
-.faq-roles li{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--divider)}
+.faq-roles li{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--f-line)}
 .faq-roles li:first-child{border-top:0}
-.faq-roles b{font-family:var(--font-ui);font-weight:700;letter-spacing:.03em;font-size:1.05rem}
+.faq-roles b{font-family:var(--f-ui-font);font-weight:700;letter-spacing:.03em;font-size:1.05rem}
 .faq-roles span{font-size:.95rem}
 
 /* ---- footer: a clean row of game links, credits tucked away ---- */
-.site-foot{grid-column:1/-1;margin-top:var(--s7,48px);padding:var(--s5) 0 var(--s6,32px);border-top:1px solid var(--divider);display:grid;gap:var(--s3);justify-items:start}
-.foot-games{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
-.foot-games a{min-height:44px;display:inline-flex;align-items:center;color:#FFF4E6;text-decoration:none;font-family:var(--font-display);letter-spacing:.04em}
-@media (hover:hover){.foot-games a:hover{color:var(--blood-soft,#E0606A)}}
-.foot-credits{font-size:var(--fs-xs);color:var(--smoke)}
+.foot-credits{font-size:var(--f-fs-xs);color:var(--f-muted)}
 .foot-credits summary{cursor:pointer;min-height:36px;display:inline-flex;align-items:center;list-style:none}
 .foot-credits summary::-webkit-details-marker{display:none}
-.foot-credits ul{margin:var(--s2) 0 0;padding-left:1.1em;display:grid;gap:var(--s2);max-width:var(--measure)}
-.foot-credits a{color:var(--smoke)}
-
-.appbar .code,.appbar-title .code{font-size:.95em;letter-spacing:.06em}
+.foot-credits ul{margin:var(--f-s2) 0 0;padding-left:1.1em;display:grid;gap:var(--f-s2);max-width:66ch}
+.foot-credits a{color:var(--f-muted)}
 .room-code{font-size:clamp(2.6rem,13vw,5.5rem);letter-spacing:.06em}
-.appbar-code{font-size:.8rem;gap:6px}
-.appbar-code .code{font-size:.95rem;letter-spacing:.04em}
-@media (max-width:480px){.appbar-code{font-size:.7rem}.appbar-code .code{font-size:.82rem;letter-spacing:.02em}}
 
 /* ---- arriving from the hub (game end of the handoff): ONE opacity fade of the page, 150ms.
    Nothing moves: the wordmark no longer flies in from the handoff pose (design review, Oct 28: "That logo moving on game night is
    kinda janky"), and the first-load rise of the home cards is skipped so the fade is the only motion. html.hub-in is set by
    the inline script in <head>, never under reduced motion or with effects off, and stays for the page's life so nothing replays. */
-html.hub-in #app{animation:hub-fade 300ms var(--ease-butter) both}
-html.hub-in .home-intro .home-paths > *{animation:none}
+html.hub-in #app{animation:hub-fade 300ms var(--f-ease) both}
 @keyframes hub-fade{from{opacity:0}to{opacity:1}}
 
 /* Roles in this game sheet */
-.rs-group{margin-top:var(--s4)}
-.rs-team{font-size:var(--fs-md,1rem);margin:0 0 var(--s1)}
+.rs-group{margin-top:var(--f-s4)}
+.rs-team{font-size:var(--f-fs-md);margin:0 0 var(--f-s1)}
 .rs-list{list-style:none;padding:0;margin:0}
-.rs-row{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);padding:12px 0;border-top:1px solid var(--divider)}
+.rs-row{display:grid;grid-template-columns:auto 1fr;gap:var(--f-s3);padding:12px 0;border-top:1px solid var(--f-line)}
 .rs-row:first-child{border-top:0}
 .rs-ico{font-size:1.5rem;line-height:1.2}
 .rs-main{display:grid;gap:2px;min-width:0}
-.rs-name{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s2)}
-.rs-warn,.rs-blurb{color:var(--smoke)}
-.roles-link{text-align:center;margin:var(--s3) 0 0}
-.stepper .icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.rs-name{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s1) var(--f-s2)}
+.rs-warn,.rs-blurb{color:var(--f-muted)}
+.roles-link{text-align:center;margin:var(--f-s3) 0 0}
 
 /* ---- error screens (public/js/error-screen.js) ---- */
-.err-actions{display:grid;gap:var(--s3);width:100%;max-width:20rem;margin-top:var(--s3)}
-.err-actions .btn{min-height:52px;width:100%}
-.banner.banner-lost{flex-wrap:wrap;gap:var(--s2) var(--s3);padding-bottom:var(--s3)}
-.err-actions{justify-items:center}
-.err-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font:500 var(--fs-md)/1.2 var(--font-ui);color:var(--candle);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.err-title{font-family:var(--font-ui);font-weight:700;font-size:clamp(1.5rem,1.2rem + 1.4vw,1.75rem);line-height:1.2;letter-spacing:0;text-transform:none;text-wrap:balance;hyphens:none}
-.banner.banner-lost .err-actions{grid-template-columns:1fr auto;align-items:center;gap:var(--s2);max-width:none;margin-top:0}
-.banner.banner-lost .err-actions .btn{min-height:48px;padding:0 12px;font-size:var(--fs-sm);width:100%}
-.banner.banner-lost .err-link{min-height:44px;padding:0 var(--s1);font-size:var(--fs-sm)}
+.banner.banner-lost{flex-wrap:wrap;gap:var(--f-s2) var(--f-s3);padding-bottom:var(--f-s3)}
 
 /* ======================================================================================
    Design v2 (DESIGN.md): two fonts, three buttons, family tokens. This layer comes last and wins on purpose:
    `:not(#v2)` lifts the selectors above the older button layers in styles.css without !important.
    Display = Geist (wordmark, titles, role names, check results, win headings). Everything else = Rubik.
    ====================================================================================== */
-:root{--font-ui:var(--f-ui-font,"Geist",system-ui,sans-serif);--font-voice:var(--font-ui)}
 
 /* ---- Rubik: labels, tabs, small headings, codes, errors, sentences ---- */
-h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.appbar-title,.faq-q summary,.home-how h3,.log-round,.tally,.code,.room-code,.code-show-code,
-.tabbar button,.role-filter button,.faq-sub,.foot-games a,.hub-link,.sheet-sub,.tool-big,.appbar-timer,.table-alive,.vote-n,.pc,.pcb,.steps > li::before,.how li::before,.faq-roles b{
-  font-family:var(--font-ui);font-synthesis:none;letter-spacing:0;text-transform:none}
-h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.appbar-title,.faq-q summary,.home-how h3,.log-round,.sheet-sub,.faq-roles b{font-weight:700}
+h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.log-round,.tally,.code,.room-code,.code-show-code,
+.tabbar button,.role-filter button,.faq-sub,.sheet-sub,.tool-big,.appbar-timer,.table-alive,.vote-n,.pc,.pcb,.steps > li::before,.faq-roles b{
+  font-family:var(--f-ui-font);font-synthesis:none;letter-spacing:0;text-transform:none}
+h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.log-round,.sheet-sub,.faq-roles b{font-weight:700}
 .code,.room-code,.code-show-code,.tool-big,.appbar-timer,.table-alive,.vote-n,.pc,.pcb{font-weight:700;font-variant-numeric:tabular-nums}
 .room-code,.code-show-code{letter-spacing:.06em}
-.faq-sub{font-weight:600;font-size:var(--fs-sm)}
-.say,.rcard-blurb,.tell-say b,.followup-q{font-family:var(--font-ui);font-style:normal}
+.faq-sub{font-weight:600;font-size:var(--f-fs-sm)}
+.say,.rcard-blurb,.tell-say b,.followup-q{font-family:var(--f-ui-font);font-style:normal}
 
 /* ---- Geist: display only ---- */
-.wordmark,h1,h2,.phase-title,.block-title,.path-title,.table-phase,.rcard-name,.role-name,.rrow-role,.fx-pop-name,.fx-v-team,.fx-stamp,.check-text,.home-rules b,.home-how-title{
+.wordmark,h1,h2,.phase-title,.block-title,.table-phase,.rcard-name,.role-name,.rrow-role,.fx-pop-name,.fx-v-team,.fx-stamp,.check-text{
   font-family:var(--f-display-font);font-synthesis:none;font-weight:400}
 
 /* ---- buttons: gold primary / outlined secondary / red-outlined danger ---- */
-.btn:not(#v2){min-height:var(--f-btn-h);padding:0 var(--s5);border:2px solid var(--brass);border-radius:var(--f-r-field);background:var(--brass);color:var(--on-brass);
-  font:600 var(--fs-md)/1.2 var(--font-ui);letter-spacing:0;text-transform:none;white-space:nowrap;text-overflow:clip;box-shadow:none;filter:none;
-  transition:transform var(--f-release) var(--f-ease)}
-.btn.big:not(#v2){display:flex;width:100%;min-height:var(--f-btn-h);font-size:var(--fs-md);letter-spacing:0}
-.action-dock .btn.big:not(#v2),.wrap.join .btn.big:not(#v2),.card-picker .btn.big:not(#v2){min-height:56px;font-size:var(--fs-lg);font-weight:600;border:2px solid var(--brass);box-shadow:none}
-.btn:not(#v2):active,.action-dock .btn.big:not(#v2):active{transform:scale(var(--f-press-scale));box-shadow:none}
-.btn.ghost:not(#v2),.block .btn.ghost:not(#v2),.whisper .btn.ghost:not(#v2),.guide .btn.ghost:not(#v2),.cue-body .btn.ghost:not(#v2),
-.block .btn:not(.big):not(.danger):not(#v2),.whisper .btn:not(.big):not(.danger):not(#v2),.guide .btn:not(.big):not(.danger):not(#v2),.cue-body .btn:not(.danger):not(#v2){
-  min-height:var(--f-btn-h-sm);background:transparent;border:2px solid var(--rule-strong);color:var(--candle)}
-.btn.danger:not(#v2),.btn.ghost.danger:not(#v2),.btn.big.danger:not(#v2){background:transparent;border:2px solid var(--mafia);color:var(--mafia);min-height:var(--f-btn-h-sm)}
-.btn.disabled:not(#v2),.btn[aria-disabled="true"]:not(#v2),.action-dock .btn.big.disabled:not(#v2),.action-dock .btn.big[aria-disabled="true"]:not(#v2){
-  background:transparent;border:2px solid var(--rule-strong);color:var(--candle);opacity:.5;box-shadow:none;cursor:not-allowed}
-.btn.secondary:not(#v2),.action-dock .btn.big.secondary:not(#v2){background:transparent;border:2px solid var(--rule-strong);color:var(--candle)}
-.fx-victory .btn.big:not(#v2){background:var(--brass);border-color:var(--brass);color:var(--on-brass);box-shadow:none}
-.join-row .btn:not(#v2){height:var(--f-btn-h);background:var(--brass);border-color:var(--brass);color:var(--on-brass)}
-.modal-foot .btn:not(.ghost):not(.danger):not(#v2){background:var(--brass);border-color:var(--brass);color:var(--on-brass)}
-@media (hover:hover){
-  .btn:not(#v2):hover{background:var(--brass-hi);border-color:var(--brass-hi);filter:none}
-  .btn.ghost:not(#v2):hover,.block .btn:not(.big):not(.danger):not(#v2):hover,.whisper .btn:not(.big):not(#v2):hover,.guide .btn:not(.big):not(#v2):hover,.cue-body .btn:not(.danger):not(#v2):hover{background:transparent;border-color:var(--brass);color:var(--candle)}
-  .btn.secondary:not(#v2):hover,.action-dock .btn.big.secondary:not(#v2):hover{background:transparent;border-color:var(--brass);color:var(--candle)}
-  .btn.danger:not(#v2):hover,.btn.ghost.danger:not(#v2):hover{background:var(--mafia-dim);border-color:var(--mafia);color:var(--mafia)}
-  .btn.disabled:not(#v2):hover,.btn[aria-disabled="true"]:not(#v2):hover{background:transparent;border-color:var(--rule-strong);color:var(--candle)}
-}
-.btn:not(#v2):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .mini[aria-pressed="true"],.mini.spent{border-style:solid}
-.tabbar button,.role-filter button{font-weight:600;font-size:var(--fs-sm);white-space:nowrap}
+.tabbar button,.role-filter button{font-weight:600;font-size:var(--f-fs-sm);white-space:nowrap}
 /* side by side buttons stack full width when the row is narrow (labels never wrap) */
-.btn-row{container-type:inline-size}
-.btn-row .btn:not(#v2){flex:1 1 auto}
-@container (max-width:30rem){.btn-row .btn:not(#v2){flex-basis:100%}}
 .modal-foot{container-type:inline-size}
-@container (max-width:30rem){.modal-foot .btn:not(#v2){flex:1 1 100%}}
-@media (prefers-reduced-motion:reduce){.btn:not(#v2){transition:none}.btn:not(#v2):active{transform:none}}
 
 /* ---- footer credits: 44px tap areas ---- */
 .foot-credits summary{min-height:var(--f-tap)}
@@ -237,122 +174,108 @@ h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.appbar-title,.faq-q
 .foot-credits a{display:inline-flex;align-items:center;min-height:var(--f-tap);padding-inline:2px}
 
 /* host help */
-.hh-lines{margin:0 0 var(--f-space-4,16px);padding-left:1.4em;display:grid;gap:.6em;line-height:1.45}
-.hw-card{min-height:11em;animation:hw-in var(--t-enter) ease-out both}
+.hh-lines{margin:0 0 var(--f-s4);padding-left:1.4em;display:grid;gap:.6em;line-height:1.45}
+.hw-card{min-height:11em;animation:hw-in var(--f-dur-fast) ease-out both}
 .hw-card[data-dir="back"]{--hw-from:-12px}
 .hw-step{margin:0 0 .4em;font-size:.8em;opacity:.7}
-.hw-title{margin:0 0 .5em;font-family:var(--font-ui);font-weight:400;font-size:1.6em;line-height:1.15}
+.hw-title{margin:0 0 .5em;font-family:var(--f-ui-font);font-weight:400;font-size:1.6em;line-height:1.15}
 .hw-line{margin:.4em 0;line-height:1.45}
-.hw-dots{display:flex;justify-content:center;gap:8px;margin:var(--f-space-3,12px) 0}
+.hw-dots{display:flex;justify-content:center;gap:8px;margin:var(--f-s3) 0}
 .hw-dots i{width:8px;height:8px;border-radius:var(--f-r-round);background:currentColor;opacity:.3;transition:opacity 320ms,transform 320ms}
 .hw-dots i.on{opacity:1;transform:scale(1.25);background:var(--f-accent,currentColor)}
 @keyframes hw-in{from{opacity:0;transform:translateX(var(--hw-from,12px))}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hw-card{animation:none}.hw-dots i{transition:none}}
 /* host v2 */
 /* Top bar: icon-only home mark, the room code as its own chip, phase badge, one menu button. */
-.appbar{position:sticky}
-.appbar-mark-label{display:none}
-.appbar .appbar-title{flex:1 1 auto;min-width:0;overflow:visible}
-.appbar-code{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;margin:0;padding:0 var(--s3);border:1px solid var(--rule-strong,var(--rule));border-radius:var(--f-r-field);background:var(--panel-2);color:var(--candle);font-family:var(--font-ui);font-size:var(--fs-sm);white-space:nowrap}
-.appbar-code .code{font-size:1.05rem;font-weight:700;letter-spacing:.08em}
-.appbar-code svg{width:16px;height:16px;opacity:.7}
-@media (hover:hover){.appbar-code:hover{border-color:var(--brass)}}
-.night-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--rule);overflow:hidden;pointer-events:none}
-.night-progress i{position:absolute;inset:0;background:var(--brass);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform 400ms cubic-bezier(.2,.8,.2,1)}
+.night-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--f-line);overflow:hidden;pointer-events:none}
+.night-progress i{position:absolute;inset:0;background:var(--f-accent);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform 400ms cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){.night-progress i{transition:none}}
 html[data-fx="off"] .night-progress i{transition:none}
-.menu-list{display:grid;gap:var(--s2);margin-bottom:var(--s4)}
-.menu-list .btn{width:100%;justify-content:flex-start;white-space:nowrap}
+.menu-list{display:grid;gap:var(--f-s2);margin-bottom:var(--f-s4)}
 
 /* Night script: one step per screen */
 .cues.one{display:block}
 .cues.one .cue{display:block;padding-bottom:0}
 .cues.one .cue::before,.cues.one .cue-n{display:none}
-.cues.one .cue.is-current .cue-body{padding:var(--s4);margin-bottom:var(--s3)}
-.step-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
-.step-head .cue-result{margin-left:auto;font-weight:600;color:var(--smoke)}
-.call-label{font-family:var(--font-ui);font-size:var(--fs-lg);font-weight:700}
-.step-links{display:flex;gap:var(--s4);flex-wrap:wrap}
+.cues.one .cue.is-current .cue-body{padding:var(--f-s4);margin-bottom:var(--f-s3)}
+.step-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s2) var(--f-s3)}
+.step-head .cue-result{margin-left:auto;font-weight:600;color:var(--f-muted)}
+.call-label{font-family:var(--f-ui-font);font-size:var(--f-fs-lg);font-weight:700}
+.step-links{display:flex;gap:var(--f-s4);flex-wrap:wrap}
 .step-links .link,.cue-after .link,.earlier .link{min-height:44px;display:inline-flex;align-items:center}
 /* Say: large Geist, high contrast, no hyphens. */
-.cue-body .story-line q,.cue-body .story-then q,.cue-body .tell-say b,.story-say .story-line q{font-family:var(--font-display);font-weight:400;font-size:clamp(1.6rem,1.2rem + 2vw,2rem);line-height:1.45;color:#fff;hyphens:none;overflow-wrap:break-word}
+.cue-body .story-line q,.cue-body .story-then q,.cue-body .tell-say b,.story-say .story-line q{font-family:var(--f-display-font);font-weight:400;font-size:clamp(1.6rem,1.2rem + 2vw,2rem);line-height:1.45;color:#fff;hyphens:none;overflow-wrap:break-word}
 .cue-body .story-then q{font-size:clamp(1.3rem,1.1rem + 1.4vw,1.6rem)}
 .cue-body .tell-say b{display:block}
 .cue-body .tell-say{display:block}
-.story-tag{font-family:var(--font-ui);font-size:var(--fs-sm);font-weight:700;color:var(--brass)}
-.story-notes,.story-prep,.cue-body .note.is-private{font-family:var(--font-ui);font-size:var(--fs-sm);color:var(--smoke)}
-.private-tag{margin-left:var(--s2);padding:1px var(--s2);border:1px solid var(--rule-strong,var(--rule));border-radius:var(--f-r-field);font-size:var(--fs-xs);font-weight:600;color:var(--smoke)}
-.next-line{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:44px;padding:0 var(--s3);margin:0 0 var(--s3);background:none;border:1px dashed var(--rule-strong,var(--rule));border-radius:var(--f-r-field);color:var(--smoke);font-family:var(--font-ui);font-size:var(--fs-sm);text-align:left}
-.next-line .next-tag{font-weight:700;color:var(--brass)}
-.earlier{margin:0 0 var(--s4);border:1px solid var(--rule);border-radius:var(--f-r-card);background:var(--panel)}
-.earlier summary{display:flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s4);cursor:pointer;list-style:none;font-weight:600;color:var(--smoke)}
+.story-tag{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:700;color:var(--f-accent)}
+.story-notes,.story-prep,.cue-body .note.is-private{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);color:var(--f-muted)}
+.private-tag{margin-left:var(--f-s2);padding:1px var(--f-s2);border:1px solid var(--f-ink);border-radius:var(--f-r-inset);font-size:var(--f-fs-xs);font-weight:600;color:var(--f-muted)}
+.next-line{display:flex;align-items:center;gap:var(--f-s2);width:100%;min-height:44px;padding:0 var(--f-s3);margin:0 0 var(--f-s3);background:none;border:1px dashed var(--f-ink);border-radius:var(--f-r-inset);color:var(--f-muted);font-family:var(--f-ui-font);font-size:var(--f-fs-sm);text-align:left}
+.next-line .next-tag{font-weight:700;color:var(--f-accent)}
+.earlier{margin:0 0 var(--f-s4);border:1px solid var(--f-line);border-radius:var(--f-r-inset);background:var(--f-surface)}
+.earlier summary{display:flex;align-items:center;gap:var(--f-s2);min-height:48px;padding:0 var(--f-s4);cursor:pointer;list-style:none;font-weight:600;color:var(--f-muted)}
 .earlier summary::-webkit-details-marker{display:none}
-.earlier-n{margin-left:auto;font-weight:700;color:var(--candle)}
-.earlier-list{padding:0 var(--s4) var(--s3)}
+.earlier-n{margin-left:auto;font-weight:700;color:var(--f-ink)}
+.earlier-list{padding:0 var(--f-s4) var(--f-s3)}
 .earlier-list .cue{display:grid}
 .earlier-list .cue-line{min-height:44px}
 /* Each Cop or Detective number has its own colour and shape. */
-.call-badge{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;font-family:var(--font-ui);font-size:.95rem;font-weight:800;line-height:1;color:#0B0B0D;background:var(--badge,#E8B923);border-radius:50%}
+.call-badge{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;font-family:var(--f-ui-font);font-size:.95rem;font-weight:800;line-height:1;color:#0B0B0D;background:var(--badge,#E8B923);border-radius:50%}
 .call-badge[data-num="1"]{--badge:#E8B923}
 .call-badge[data-num="2"]{--badge:#5FC3E4;border-radius:7px}
 .call-badge[data-num="3"]{--badge:#E5484D;border-radius:50% 50% 7px 7px}
 .call-badge[data-num="4"]{--badge:#7BD88F;border-radius:7px 50% 7px 50%}
 .call-badge[data-num="5"]{--badge:#C79BFF;border-radius:50% 7px 50% 7px}
 .call-badge[data-num="6"]{--badge:#FF9F5A;border-radius:4px}
-.check-caption{display:flex;align-items:center;justify-content:center;gap:var(--s3);margin:0 0 var(--s5);font-family:var(--font-ui);font-size:var(--fs-md);font-weight:500;color:var(--smoke)}
+.check-caption{display:flex;align-items:center;justify-content:center;gap:var(--f-s3);margin:0 0 var(--f-s5);font-family:var(--f-ui-font);font-size:var(--f-fs-md);font-weight:500;color:var(--f-muted)}
 .check-caption .call-badge{width:34px;height:34px;font-size:1.1rem}
-.check-card{animation:check-fade var(--t-enter) cubic-bezier(.2,.8,.2,1) both}
+.check-card{animation:check-fade var(--f-dur-fast) cubic-bezier(.2,.8,.2,1) both}
 @keyframes check-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.check-card{animation:none}}
 html[data-fx="off"] .check-card{animation:none}
 /* Dealt: full-width primary with a small secondary above it. */
-.action-dock .dock-stack{flex:1 1 100%;display:grid;gap:var(--s2);min-width:0}
-.action-dock .dock-stack .btn{width:100%;margin:0}
-.dock-stack .back-setup{min-height:44px;font-size:var(--fs-sm)}
+.action-dock .dock-stack{flex:1 1 100%;display:grid;gap:var(--f-s2);min-width:0}
+.dock-stack .back-setup{min-height:44px;font-size:var(--f-fs-sm)}
 /* Setup: presets, "In this game", balance split, add-role sheet. */
-.setup-mode .seg-btn small{display:none}
 .deal-setup .choice-desc,.game-style .choice-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--s2);margin:0 0 var(--s3)}
-.presets .btn{width:100%;white-space:nowrap}
-.in-game-head{display:flex;align-items:center;justify-content:space-between;margin:var(--s3) 0 var(--s1)}
-.in-game-title{margin:0;font-family:var(--font-ui);font-size:var(--fs-md);font-weight:700}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--f-s2);margin:0 0 var(--f-s3)}
+.in-game-head{display:flex;align-items:center;justify-content:space-between;margin:var(--f-s3) 0 var(--f-s1)}
+.in-game-title{margin:0;font-family:var(--f-ui-font);font-size:var(--f-fs-md);font-weight:700}
 .setup-roles .deck-list{margin:0}
-.setup-roles .deck-item{padding-block:var(--s1)}
-.balance-split{display:grid;gap:var(--s2);margin:var(--s3) 0}
-.split-bar{display:flex;gap:2px;height:12px;border-radius:var(--f-r-pill);overflow:hidden;background:var(--rule)}
+.setup-roles .deck-item{padding-block:var(--f-s1)}
+.balance-split{display:grid;gap:var(--f-s2);margin:var(--f-s3) 0}
+.split-bar{display:flex;gap:2px;height:12px;border-radius:var(--f-r-inset);overflow:hidden;background:var(--f-line)}
 .split-seg{display:block;flex-basis:0;min-width:6px}
-.split-seg.is-town{background:var(--town)}
-.split-seg.is-mafia{background:var(--mafia)}
-.split-seg.is-neutral{background:var(--third)}
-.split-legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:0;font-size:var(--fs-sm);font-weight:600}
-.split-legend .is-town{color:var(--town)}.split-legend .is-mafia{color:var(--mafia)}.split-legend .is-neutral{color:var(--third)}
-.balance-split .balance-text{margin:0;font-size:var(--fs-sm);color:var(--smoke)}
-.add-row{margin-top:var(--s3)}
+.split-seg.is-town{background:#8DB6E8}
+.split-seg.is-mafia{background:#F26B66}
+.split-seg.is-neutral{background:#B996F0}
+.split-legend{display:flex;flex-wrap:wrap;gap:var(--f-s2) var(--f-s4);margin:0;font-size:var(--f-fs-sm);font-weight:600}
+.split-legend .is-town{color:#8DB6E8}.split-legend .is-mafia{color:#F26B66}.split-legend .is-neutral{color:#B996F0}
+.balance-split .balance-text{margin:0;font-size:var(--f-fs-sm);color:var(--f-muted)}
+.add-row{margin-top:var(--f-s3)}
 .add-role-sheet{display:flex;flex-direction:column;max-height:90dvh}
-.add-role-sheet .search-field{margin:0 0 var(--s3)}
-.add-role-list{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:var(--s3)}
-.side-title{margin:var(--s4) 0 var(--s2);font-family:var(--font-ui);font-size:var(--fs-md);font-weight:700;color:var(--team,var(--candle))}
-.add-role-done{flex:none;width:100%;margin-top:var(--s3)}
+.add-role-sheet .search-field{margin:0 0 var(--f-s3)}
+.add-role-list{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:var(--f-s3)}
+.side-title{margin:var(--f-s4) 0 var(--f-s2);font-family:var(--f-ui-font);font-size:var(--f-fs-md);font-weight:700;color:var(--team,var(--f-ink))}
+.add-role-done{flex:none;width:100%;margin-top:var(--f-s3)}
 /* Declare a winner: uniform full-width buttons. */
-.declare-sides{display:grid;gap:var(--s3);margin-top:var(--s4)}
-.declare-sides .btn{width:100%;min-height:52px;justify-content:center;white-space:nowrap}
-.declare-sides .btn.ghost{min-height:44px}
+.declare-sides{display:grid;gap:var(--f-s3);margin-top:var(--f-s4)}
 /* Lobby: the join block is compact (the code chip in the top bar opens the full code and QR). */
-.join-code{padding-block:var(--s4)}
+.join-code{padding-block:var(--f-s4)}
 .join-code .room-code{font-size:clamp(2rem,10vw,3rem)}
 .join-code .join-qr{width:140px;max-width:100%}
-.join-code .join-actions{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.deal-setup .choice-text .choice-desc{font-size:var(--fs-xs)}
+.join-code .join-actions{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.deal-setup .choice-text .choice-desc{font-size:var(--f-fs-xs)}
 /* The sticky dock never covers content: the game pane leaves room under it. */
-.pane-game{padding-bottom:calc(112px + var(--s4))}
-.pane-game:has(.dock-stack){padding-bottom:calc(170px + var(--s4))}
-.pane-game .phase-head{padding-block:var(--s3)}
+.pane-game{padding-bottom:calc(112px + var(--f-s4))}
+.pane-game:has(.dock-stack){padding-bottom:calc(170px + var(--f-s4))}
+.pane-game .phase-head{padding-block:var(--f-s3)}
 .pane-game .phase-head .phase-title{font-size:clamp(1.5rem,7vw,1.9rem)}
-.cues.one + .next-line,.story-say + .cues.one{margin-top:var(--s3)}
+.cues.one + .next-line,.story-say + .cues.one{margin-top:var(--f-s3)}
 /* /host v2 */
 
 /* Next button: one line at 390px; the long label lives in aria-label/title */
-.action-dock .btn.big[data-a="nextStep"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:max(15px,min(var(--fs-lg),5vw))}
 
 /* ======================================================================================
    Type tone-down (design review 2026-10-28: "you might be overdoing the artdeco font"). Geist stays in Mafia, for headings
@@ -361,18 +284,15 @@ html[data-fx="off"] .check-card{animation:none}
    Mafia owns its display font here, so a change to the shared family.css can't take it away.
    Metric-matched fallbacks keep lines from jumping when the web fonts arrive (font-display:swap).
    ====================================================================================== */
-@font-face{font-family:"Geist Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:103.5%;ascent-override:90%;descent-override:24%;line-gap-override:0%}
-:root{--f-display-font:"Geist","Geist Fallback",system-ui,sans-serif;--font-display:var(--f-display-font);
-  --font-ui:"Geist","Geist Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--font-voice:var(--font-ui)}
-.wordmark,h1,h2,.phase-title,.block-title,.path-title,.table-phase,.home-how-title,.rcard-name,.fx-pop-name,.fx-v-team,.fx-stamp,.check-text,.hw-title{font-family:var(--font-ui)}
-.role-name,.rrow-role,.home-rules b,.faq-roles b,.faq-q summary,.faq-a,.btn,.tabbar button,.role-filter button,.code,.room-code{font-family:var(--font-ui);text-transform:none;letter-spacing:0}
-.role-name,.rrow-role,.home-rules b{font-weight:700}
-.cue-body .story-line q,.cue-body .story-then q,.cue-body .tell-say b,.story-say .story-line q{font-family:var(--font-ui);font-weight:700;font-size:clamp(1.35rem,1.1rem + 1.4vw,1.6rem);line-height:1.35}
+.wordmark,h1,h2,.phase-title,.block-title,.table-phase,.rcard-name,.fx-pop-name,.fx-v-team,.fx-stamp,.check-text,.hw-title{font-family:var(--f-ui-font)}
+.role-name,.rrow-role,.faq-roles b,.faq-a,.tabbar button,.role-filter button,.code,.room-code{font-family:var(--f-ui-font);text-transform:none;letter-spacing:0}
+.role-name,.rrow-role{font-weight:700}
+.cue-body .story-line q,.cue-body .story-then q,.cue-body .tell-say b,.story-say .story-line q{font-family:var(--f-ui-font);font-weight:700;font-size:clamp(1.35rem,1.1rem + 1.4vw,1.6rem);line-height:1.35}
 
 /* ---- callout: a small boxed notice (info or warning). One or two short lines, muted, never a wall of yellow text. ---- */
-.callout{display:flex;align-items:flex-start;gap:var(--f-s2);margin:0 0 var(--f-s3);padding:var(--f-s2) var(--f-s3);max-width:var(--measure,60ch);
-  border:1px solid var(--divider-strong);border-radius:var(--f-r-field);background:rgba(255,255,255,.04);
-  font:400 .875rem/1.4 var(--font-ui);color:var(--smoke,#C9BFAE);letter-spacing:0;text-transform:none}
+.callout{display:flex;align-items:flex-start;gap:var(--f-s2);margin:0 0 var(--f-s3);padding:var(--f-s2) var(--f-s3);max-width:66ch;
+  border-radius:var(--f-r-inset);background:var(--f-surface);
+  font:400 .875rem/1.4 var(--f-ui-font);color:var(--f-muted);letter-spacing:0;text-transform:none}
 .callout > .ui-ico{flex:none;width:16px;height:16px;margin-top:.15em;color:var(--f-accent)}
 .callout.is-warn{border-color:rgba(224,174,82,.55);background:rgba(224,174,82,.08);color:var(--f-ink)}
 .callout.is-warn > .ui-ico{color:var(--f-accent)}
@@ -381,18 +301,14 @@ html[data-fx="off"] .check-card{animation:none}
 /* FAQ section labels: #E0606A was 4.3:1 on the raised panel; this red passes 4.5:1 on every surface. */
 .faq-sub{color:#E8737C}
 /* Tools button in the player bar was 40px; tap targets are 44px. */
-.appbar-tools{min-height:44px}
-@media (max-width:480px){.appbar-tools:not(.is-running){width:44px}}
 /* Simple/Complex: the hidden description left the label sitting at the top of the button. */
-.setup-mode .seg-btn{align-content:center}
 /* Phones: the fixed action button hides while typing, so it can't cover the field or its Add players button above the keyboard. */
 @media (pointer:coarse) and (max-width:767px){
-  html:has(.console textarea:focus, .console input:not([type=checkbox]):not([type=radio]):not([type=range]):focus) .action-dock{display:none}
-}
+  html:has(.console textarea:focus, .console input:not([type=checkbox]):not([type=radio]):not([type=range]):focus) .action-dock{display:none}}
 /* Focus jumps and scrollIntoView keep the target clear of the action button and tab bar. */
-html[data-shell="host"]{scroll-padding-bottom:calc(var(--tabbar-h) + 104px + env(safe-area-inset-bottom))}
+html[data-shell="host"]{scroll-padding-bottom:calc(64px + 104px + env(safe-area-inset-bottom))}
 /* A step scrolled to its top lands below the sticky app bar. */
-.cues .cue{scroll-margin-top:calc(var(--appbar-h) + env(safe-area-inset-top) + var(--s2))}
+.cues .cue{scroll-margin-top:calc(var(--f-header-h) + env(safe-area-inset-top) + var(--f-s2))}
 
 /* Role card: card stock, ink, a team-coloured icon, the name in Geist at the foot (Detective merge, item 2).
    Town blue, Mafia red and Neutral purple are the card's ink; the page behind stays noir. */
@@ -400,166 +316,128 @@ html[data-shell="host"]{scroll-padding-bottom:calc(var(--tabbar-h) + 104px + env
 .rcard.a-mafia{--card-team:oklch(46% 0.16 25)}
 .rcard.a-third{--card-team:oklch(42% 0.12 305)}
 .rcard-front{background:var(--stock);color:var(--stock-ink);padding:8% 8% 9%;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 rgba(0,0,0,.27),0 3px 0 #A8977A,var(--lift-2)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 rgba(0,0,0,.27),0 3px 0 #A8977A,var(--f-shadow)}
 .rcard-front .rcard-index{display:none}
-.rcard-team{align-self:flex-start;font-family:var(--font-ui);font-weight:600;font-size:var(--fs-sm);color:var(--card-team)}
+.rcard-team{align-self:flex-start;font-family:var(--f-ui-font);font-weight:600;font-size:var(--f-fs-sm);color:var(--card-team)}
 .rcard-front .cardart{background:none;box-shadow:none;border-radius:0;aspect-ratio:auto}
 .rcard-front .cardart .bgart{display:none}
 .rcard-front .cardart .ico.big{color:var(--card-team);filter:none;width:min(44cqw,52cqh);height:min(44cqw,52cqh)}
 .rcard-front .cardart .portrait{border-radius:var(--f-r-inset)}
-.rcard-body{padding-top:var(--s2);justify-items:start;text-align:left;gap:var(--s2)}
-.rcard-name{color:var(--stock-ink);text-transform:none;letter-spacing:0;font-weight:400;font-size:min(var(--fs-xl,1.75rem),13cqi);line-height:1.05}
-.rcard-call{font-size:var(--fs-sm);color:var(--stock-tint);margin:0}
+.rcard-body{padding-top:var(--f-s2);justify-items:start;text-align:left;gap:var(--f-s2)}
+.rcard-name{color:var(--stock-ink);text-transform:none;letter-spacing:0;font-weight:400;font-size:min(var(--f-fs-xl),13cqi);line-height:1.05}
+.rcard-call{font-size:var(--f-fs-sm);color:var(--stock-tint);margin:0}
 .rcard-call b{color:var(--stock-ink)}
-.rcard-blurb{color:var(--stock-tint);font-size:var(--fs-sm);line-height:1.4;max-width:none;margin:0}
+.rcard-blurb{color:var(--stock-tint);font-size:var(--f-fs-sm);line-height:1.4;max-width:none;margin:0}
 .rcard-front .rcard-body .team-tag{color:var(--card-team)}
 
 /* Check result stamp: Geist, MAFIA in the Mafia red, NOT MAFIA in card cream. */
 .check-card.is-mafia .check-text{color:oklch(70% 0.15 25)}
 .check-card .check-text{color:oklch(94% 0.03 80)}
-.check-card.is-role .check-text{color:var(--brass)}
+.check-card.is-role .check-text{color:var(--f-accent)}
 
 /* ---- flat Geist pass (2026-12-03): header player count; footer is Credits only ---- */
-.home-count{margin:var(--s2) 0 0;font-size:var(--fs-sm);color:var(--smoke)}
 
 /* ======================================================================================
    Hub layer (last in this file). The Game Night hub's look: Geist, flat boxes with a 3px ink outline and the hard
    offset shadow, 4px corners, the hub's header and back link, the Credits-only footer. Mafia keeps its own dark
    palette (red and gold); colour is the only thing that varies per game. No display face, no drips, no animation on the mark.
    ====================================================================================== */
-:root{--f-ink:#F1E6D2;--f-line:#F1E6D2;--f-bg:#1B1410;--f-accent:#E0AE52;--f-on-accent:#1B1410;
-  --f-display-font:"Geist",system-ui,sans-serif;--f-ui-font:"Geist",system-ui,sans-serif;
-  --font-ui:"Geist","Geist Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--font-display:var(--font-ui)}
-body{background:var(--room);color:var(--candle);font-family:var(--font-ui)}
+body{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
 
 /* type: Geist, sentence case, no tracking on labels; headings heavy and tight, as on the hub */
-h1,h2,h3,h4,.wordmark,.phase-title,.block-title,.path-title,.sheet-title,.table-phase,.home-how-title,.rcard-name,.fx-pop-name,.fx-v-team,.fx-stamp,
-.hw-title,.guide-title,.balance-title,.group-title,.log-round,.tally,.appbar-title,.faq-q summary,.home-rules b,.role-name,.rrow-role,.faq-roles b,
-.btn,.tabbar button,.role-filter button,.code,.room-code,.code-show-code,.tool-big,.appbar-timer,.table-alive,.vote-n,.pc,.pcb,.faq-sub,.hub-link{
-  font-family:var(--font-ui);text-transform:none;letter-spacing:-.01em;font-synthesis:none}
+h1,h2,h3,h4,.wordmark,.phase-title,.block-title,.sheet-title,.table-phase,.rcard-name,.fx-pop-name,.fx-v-team,.fx-stamp,
+.hw-title,.guide-title,.balance-title,.group-title,.log-round,.tally,.role-name,.rrow-role,.faq-roles b,.tabbar button,.role-filter button,.code,.room-code,.code-show-code,.tool-big,.appbar-timer,.table-alive,.vote-n,.pc,.pcb,.faq-sub{
+  font-family:var(--f-ui-font);text-transform:none;letter-spacing:-.01em;font-synthesis:none}
 h1,.wordmark{font-weight:900;letter-spacing:-.045em;line-height:.95}
-h2,.phase-title,.block-title,.path-title,.sheet-title,.table-phase,.home-how-title{font-weight:800;letter-spacing:-.03em;line-height:1.05}
-h3,h4,.guide-title,.balance-title,.group-title,.faq-q summary,.home-how h3,.role-name,.rrow-role,.home-rules b,.faq-roles b{font-weight:700}
+h2,.phase-title,.block-title,.sheet-title,.table-phase{font-weight:800;letter-spacing:-.03em;line-height:1.05}
+h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles b{font-weight:700}
 
 /* buttons: the hub's three looks. Filled gold is the one primary; outlined is secondary; red-outlined is danger. */
-.btn:not(#v2){min-height:var(--f-btn-h-sm);padding:0 var(--s5);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);
-  background:var(--brass);color:var(--on-brass);font-weight:700;font-size:var(--fs-md);letter-spacing:0;text-transform:none;box-shadow:none}
-.btn.big:not(#v2),.action-dock .btn.big:not(#v2),.wrap.join .btn.big:not(#v2),.card-picker .btn.big:not(#v2){
-  min-height:var(--f-btn-h);font-size:var(--fs-md);font-weight:700;letter-spacing:0;border:3px solid var(--f-ink);box-shadow:none}
-.btn.ghost:not(#v2),.btn.secondary:not(#v2),.btn.disabled:not(#v2),.btn[aria-disabled="true"]:not(#v2),
-.block .btn:not(.big):not(.danger):not(#v2),.whisper .btn:not(.big):not(.danger):not(#v2),.guide .btn:not(.big):not(.danger):not(#v2),
-.cue-body .btn:not(.danger):not(#v2),.action-dock .btn.big.secondary:not(#v2){background:transparent;color:var(--f-ink);border:3px solid var(--f-ink)}
-.btn.danger:not(#v2),.btn.ghost.danger:not(#v2),.btn.big.danger:not(#v2){background:transparent;color:var(--mafia);border:3px solid var(--mafia)}
-.btn.disabled:not(#v2),.btn[aria-disabled="true"]:not(#v2){opacity:.5}
-.btn:not(#v2):focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
-@media (hover:hover){
-  .btn.ghost:not(#v2):hover,.btn.secondary:not(#v2):hover,.block .btn:not(.big):not(.danger):not(#v2):hover,
-  .whisper .btn:not(.big):not(.danger):not(#v2):hover,.guide .btn:not(.big):not(.danger):not(#v2):hover{background:rgba(241,230,210,.08)}
-}
 
-/* boxes: flat, 3px ink outline, 4px corners, the hard offset shadow (the hub's game box) */
+/* boxes: the kit box (3px ink outline, inset corners, the hard offset shadow) */
 .whisper,.guide,.role-tile,.role-group,.followup,.note.is-private,.sheet,.callout{
-  border-color:var(--f-ink);border-width:3px;border-style:solid;border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
-.role-tile.a-mafia{border-left:4px double var(--mafia)}
-.role-tile.a-third{border-left:3px dashed var(--third)}
+  border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow)}
+.role-tile.a-mafia{border-left:4px double #F26B66}
+.role-tile.a-third{border-left:3px dashed #B996F0}
 
 /* header: the app bar is the hub's header (ink rule under a solid band); the home mark is the one red accent box */
-.appbar{background:var(--room);color:var(--candle);border-bottom:3px solid var(--f-ink)}
-.appbar-mark{min-width:44px;height:44px;margin:0;padding:0;justify-content:center;background:var(--blood);color:var(--f-ink);
-  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:3px 3px 0 var(--f-ink)}
-.appbar-mark-label{display:none}
 .mafia-mark{display:block;fill:currentColor}
-.appbar-mark .mafia-mark{width:24px;height:24px}
-.mark-box{display:inline-grid;place-items:center;flex:none;width:64px;height:64px;background:var(--blood);
+.mark-box{display:inline-grid;place-items:center;flex:none;width:64px;height:64px;background:#B3121F;
   border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
 .mark-box .mafia-mark{width:38px;height:38px;color:var(--f-ink)}
-.wordmark{display:flex;align-items:center;gap:var(--s4);width:auto;margin:0 0 var(--s3);font-size:clamp(2.5rem,1.6rem + 4vw,4.5rem)}
+.wordmark{display:flex;align-items:center;gap:var(--f-s4);width:auto;margin:0 0 var(--f-s3);font-size:clamp(2.5rem,1.6rem + 4vw,4.5rem)}
 .wordmark-text{display:block}
-.hub-link{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--f-tap);color:var(--f-ink);font-weight:700;
-  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
 /* footer: the hub's footer, Credits only, under a 2px ink rule */
-.site-foot{border-top:2px solid var(--f-ink);background:var(--room);padding:var(--s5) 0 var(--s6);margin-top:var(--s7)}
 .foot-credits summary{color:var(--f-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.foot-credits{color:var(--smoke)}
+.foot-credits{color:var(--f-muted)}
 
 /* no gradients on content or buttons: the solid room colour and panel colour instead */
-.action-dock,.wrap.home .home-cta{background:var(--room)}
-.gy{background:var(--panel)}
-.roles-gate{background:var(--room)}
-.role-tile.is-picked,.role-group.is-picked{background:var(--panel-2);border:3px solid var(--f-ink)}
-
-@media (prefers-reduced-motion:reduce){.btn:not(#v2){transition:none}}
+.action-dock{background:var(--f-bg)}
+.gy{background:var(--f-surface)}
+.roles-gate{background:var(--f-bg)}
+.role-tile.is-picked,.role-group.is-picked{background:var(--f-surface);border:3px solid var(--f-ink)}
 
 /* ---- hub components on the home, Rules, Host and Join pages (follow-up 2): one flat box per block, one per action.
    Dark palette kept; no solid red panels; the primary action sits in the page flow, not over the text. ---- */
-.path,.block,.whisper,.guide,.wrap.faq > .faq-group,.home-rules,.home-how{
-  background:var(--panel);color:var(--candle);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
-.wrap.faq > .faq-group{margin-top:var(--s6)}
-.path + .path{border-top:3px solid var(--f-ink);margin-top:0;padding-top:0}
-.path-list{gap:var(--s4)}
-.path .path-title,.home-rules b{font-weight:800;font-size:var(--fs-lg);letter-spacing:-.02em}
-.path-go{display:none}
-.home-rules{margin-top:var(--s4);padding:var(--s4);min-height:72px;border-radius:var(--f-r-inset)}
-.home-how{margin-top:var(--s6);padding:var(--s4);gap:var(--s3)}
-.home-how .home-how-title{font-weight:900;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);letter-spacing:-.03em}
-.how{background:transparent;padding:0 0 0;border-radius:0}
-.how li+li{border-top:2px solid var(--f-ink)}
+.block,.whisper,.guide{
+  background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
 /* the primary action is in the page flow: never a sticky band over the text */
-.wrap.home > .home-cta,.home-cta{position:static;bottom:auto;z-index:auto;background:none;padding:var(--s4) 0 var(--s2)}
-.home-cta .btn.big{width:100%}
 /* the sticky dock on other screens: solid room colour, no fade over the content */
-.action-dock{background:var(--room);border-top:3px solid var(--f-ink)}
+.action-dock{background:var(--f-bg);border-top:3px solid var(--f-ink)}
 /* the three ways to play on the home screen: one flat box each (the home scope beats the older path rules) */
-.wrap.home .path{background:var(--panel);border:3px solid var(--f-ink)!important;border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);padding:var(--s3) var(--s4);overflow:visible}
-.wrap.home .path + .path{margin-top:0;padding-top:var(--s3)}
-.wrap.home .path-list{margin:var(--s4) 0 var(--s2);gap:var(--s4)}
 
 /* ---- home spacing (Dec 2026 follow-up): one column at every width, one left edge, the hub's spacing tokens only ----
    main.wrap.home is the selector weight that beats setup.css's desktop grid. Option boxes share one height and one
    inner padding. The section gap is --f-s6 (32px), the hub's section gap. The footer sits right under the content. */
-main.wrap.home{display:block;min-height:0;max-width:40rem;margin:0 auto;padding:var(--f-s5) var(--f-s4) 0;gap:0;row-gap:0;column-gap:0;
-  grid-template-columns:none;align-items:stretch;align-content:start}
-@media (min-width:900px){main.wrap.home{max-width:40rem;padding-top:var(--f-s6)}}
-main.wrap.home > *{grid-area:auto;width:auto;min-width:0;margin-left:0;margin-right:0;align-self:stretch}
-main.wrap.home > .hub-link{display:inline-flex;align-self:flex-start;margin:0 0 var(--f-s5);padding-left:0}
-main.wrap.home > .home-hero{position:relative;display:block;margin:0 0 var(--f-s6);text-align:left;justify-items:stretch}
-main.wrap.home .home-hero .card-fan{position:absolute;top:0;right:0;width:auto;height:auto;margin:0;order:0}
-main.wrap.home .home-hero .card-fan .rcard-back{width:4.5rem;transform:rotate(7deg)}
-main.wrap.home .home-hero .wordmark{margin:0 0 var(--f-s3);padding-right:5.5rem;width:auto}
-main.wrap.home .home-hero .lede{margin:0;max-width:none;font-size:var(--f-fs-md);line-height:1.5}
-main.wrap.home > .home-paths{display:block}
-main.wrap.home .path-list{display:grid;gap:var(--f-s3);margin:0 0 var(--f-s6);padding:0;list-style:none}
-main.wrap.home .path{display:flex;align-items:center;min-height:8rem;margin:0;padding:var(--f-s4) var(--f-s5);box-sizing:border-box;
-  border:3px solid var(--f-ink)!important;border-top-width:3px!important}
-main.wrap.home .path + .path{margin:0;padding:var(--f-s4) var(--f-s5)}
-main.wrap.home .path-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--f-s3);width:100%;min-height:0;padding:0;cursor:pointer}
-main.wrap.home .path-text{display:grid;gap:var(--f-s1)}
-main.wrap.home .home-rules{margin:0 0 var(--f-s6);min-height:0;padding:var(--f-s4) var(--f-s5)}
-main.wrap.home .home-how{margin:0 0 var(--f-s6);padding:var(--f-s4) var(--f-s5);gap:var(--f-s3)}
-main.wrap.home .home-how-title{margin:0}
-main.wrap.home .how{display:grid;grid-template-columns:minmax(0,1fr);padding:0;margin:0}
-main.wrap.home .how li{padding:var(--f-s3) 0}
-main.wrap.home > .home-cta{position:static;bottom:auto;margin:0 0 var(--f-s4);padding:0;background:none;width:100%}
-main.wrap.home > .home-cta .btn.big{width:100%}
-main.wrap.home > .site-foot{margin:0;padding:var(--f-s4) 0 var(--f-s5);border-top:2px solid var(--f-ink);width:100%}
 
 /* ---- home, wide screens (Dec 2026, widen-to-fill): from 900px the home is one wide container in two columns, like
    The Gilded Chamber's home. Left: the masthead, the one primary, How to play. Right: the three ways in, then Rules & FAQ.
    The footer runs the full width. Phones keep the single column above; nothing here applies below 900px. */
-@media (min-width:900px){
-  #app main.wrap.home{max-width:1120px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--f-s7);
-    row-gap:var(--f-s5);align-items:start;align-content:start;padding-top:var(--f-s5);
-    grid-template-areas:"back back" "hero list" "cta list" "how rules" "foot foot";grid-template-rows:auto auto auto 1fr auto}
-  #app main.wrap.home > .hub-link{grid-area:back;margin:0 0 var(--f-s2)}
-  #app main.wrap.home > .home-hero{grid-area:hero;margin:0 0 var(--f-s2)}
-  #app main.wrap.home > .home-paths{display:contents}
-  #app main.wrap.home > .home-paths > .path-list{grid-area:list;margin:0;gap:var(--f-s3)}
-  #app main.wrap.home > .home-paths > .home-rules{grid-area:rules;align-self:start}
-  #app main.wrap.home > .home-paths > .home-how{grid-area:how;margin:var(--f-s2) 0 0}
-  #app main.wrap.home > .home-cta{grid-area:cta;margin:0}
-  #app main.wrap.home > .home-cta .btn.big{width:auto;min-width:16rem}
-  #app main.wrap.home .how{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-s5)}
-  #app main.wrap.home > .site-foot{grid-area:foot;margin-top:var(--f-s4)}
+/* ======================================================================================
+   Kit components inside Mafia's screens (docs/design-standard.md). These rules only size and place kit parts;
+   the look (outline, fill, radius, type) is the kit's.
+   ====================================================================================== */
+.icon-only{padding:0;width:var(--f-tap);min-width:var(--f-tap);flex:none}
+.icon-only .ui-ico{width:22px;height:22px}
+.action-dock .f-btn,.declare-sides .f-btn,.home-cta .f-btn,.wrap.join .f-btn,.card-picker .f-btn{width:100%}
+.declare-sides{display:grid;gap:var(--f-s3)}
+.f-header-actions{min-width:0}
+.f-header-actions .f-btn{min-height:var(--f-tap)}
+.f-sheet__head{margin-bottom:var(--f-s3)}
+.f-sheet__close{display:inline-grid;place-items:center;flex:none}
+.f-sheet__close .ui-ico{width:20px;height:20px}
+
+/* home: the masthead and the one primary in the lead pane; the ways in and How to play in the side pane */
+.home .home-hero{position:relative;padding:var(--f-s5)}
+.home .home-hero .card-fan{position:absolute;top:var(--f-s4);right:var(--f-s4)}
+.home .home-hero .card-fan .rcard-back{display:block;width:4rem;transform:rotate(7deg)}
+.home .home-hero .wordmark{padding-right:5rem;margin:0}
+.home .home-cta{margin-top:var(--f-s2)}
+.path-list > li{display:grid}
+.path-list button.f-row{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.path-list summary.f-row{list-style:none;cursor:pointer}
+.path-list summary.f-row::-webkit-details-marker{display:none}
+.path-list .f-row__meta{display:block;margin-top:2px}
+.path-ico{flex:none;width:28px;height:28px}
+.path-title{font-weight:700}
+.join-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--f-s3);padding:0 var(--f-s4) var(--f-s4)}
+.resume-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);margin:0;padding:0 var(--f-s4) var(--f-s3)}
+.resume{display:inline-flex;align-items:center;gap:var(--f-s2);min-height:var(--f-tap);font-weight:700}
+.home-how .f-lede{max-width:none}
+@media (min-width:60rem){.home .home-hero{padding:var(--f-s6)}}
+
+/* the top bar on a play screen: room code, Undo and Redo, roles and the menu sit in .f-header-actions.
+   On a phone the title gives way to them, and chips show their icon only (the label stays in aria-label). */
+.f-header-actions .f-btn{padding:0 var(--f-s3)}
+.f-header-actions .ui-ico{width:20px;height:20px;flex:none}
+.appbar-code .code{letter-spacing:.06em;font-variant-numeric:tabular-nums}
+@media (max-width:40rem){
+  .f-header:has(.f-header-actions) .f-header-title,.f-header-actions .phase-badge{display:none}
+  .f-header:has(.f-header-actions){gap:var(--f-s2)}
+  .f-header-actions{gap:6px}
+  .f-header-actions .f-btn{padding:0 var(--f-s2)}
+  .appbar-code .ui-ico,.roles-chip > :not(.ui-ico),.appbar-tools-label{display:none}
 }
-@media (min-width:1200px){#app main.wrap.home{column-gap:var(--f-s8)}}
+/* rules page: room between a group's title and its first question */
+.faq-group > .f-h3{margin:var(--f-s6) 0 var(--f-s3)}

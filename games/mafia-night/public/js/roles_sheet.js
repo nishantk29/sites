@@ -49,7 +49,7 @@ export function rolesModel(v) {
   };
 }
 
-export const rolesChip = (m) => `<button type="button" class="roles-chip" data-a="openRoles" aria-label="${m.hidden ? 'Roles in this game: hidden. Open the list' : `Roles in this game: ${m.count}. Open the list`}">${ui('table')}<span>${m.hidden ? esc(HIDDEN_CHIP_LABEL) : `${m.count} roles`}</span></button>`;
+export const rolesChip = (m) => `<button type="button" class="f-btn f-btn--secondary roles-chip" data-a="openRoles" aria-label="${m.hidden ? 'Roles in this game: hidden. Open the list' : `Roles in this game: ${m.count}. Open the list`}">${ui('table')}<span>${m.hidden ? esc(HIDDEN_CHIP_LABEL) : `${m.count} roles`}</span></button>`;
 
 const rulesBlock = (id, rules) => {
   const g = roleGuide(id, rules);
@@ -63,7 +63,7 @@ function row(x, openId, rules) {
   const r = ROLE_BY_ID[x.id];
   const first = x.blurb.split(/(?<=[.!?])\s/)[0]; // one line: the first sentence
   const line = first.length > ROLES_BLURB_MAX ? `${first.slice(0, first.lastIndexOf(' ', ROLES_BLURB_MAX - 1)).replace(/[,;:]$/, '')}…` : first;
-  return `<li class="rs-row a-${x.team}" data-role="${esc(x.id)}"><button type="button" class="rs-btn" data-a="roleRules" data-v="${esc(x.id)}" aria-expanded="${open}" aria-controls="rs-rules-${esc(x.id)}">
+  return `<li class="rs-row a-${x.team}" data-role="${esc(x.id)}"><button type="button" class="rs-toggle" data-a="roleRules" data-v="${esc(x.id)}" aria-expanded="${open}" aria-controls="rs-rules-${esc(x.id)}">
       <span class="rs-ico">${ico(r)}</span>
       <span class="rs-main"><span class="rs-name">${esc(x.name)}${x.unreliable ? ` <span class="rs-warn">${x.count > 1 ? '(one may be unreliable)' : '(may be unreliable)'}</span>` : ''}</span>
         <span class="rs-blurb">${esc(open ? x.blurb : line)}</span></span>
@@ -84,9 +84,9 @@ export function rolesPanel(m, { gate = false, button = 'See my role', openId = n
   const lead = m.hidden ? '' : `<p class="rs-lead">${m.players} players. Every phone shows this same list.</p>`;
   const body = m.hidden ? hiddenBody(m) : groups(m.groups, openId, m.rules);
   const foot = m.hidden ? '' : '<p class="rs-foot">This is what’s in the game, not who has what. Tap a role for its full rules.</p>';
-  const act = gate ? `<button type="button" class="btn big" data-a="seeRoles">${esc(button)}</button>` : `<button type="button" class="btn big" data-a="closeRoles">Close</button>`;
+  const act = gate ? `<button type="button" class="f-btn f-btn--primary" data-a="seeRoles">${esc(button)}</button>` : `<button type="button" class="f-btn f-btn--primary" data-a="closeRoles">Close</button>`;
   const inner = `<div class="sheet-grab"></div>
-    <h2 class="sheet-title" id="roles-title">Roles in this game</h2>${lead}<div class="rs-body">${body}${foot}</div><div class="rs-act">${act}</div>`;
+    <h2 class="f-sheet__title sheet-title" id="roles-title">Roles in this game</h2>${lead}<div class="rs-body">${body}${foot}</div><div class="rs-act">${act}</div>`;
   return gate
     ? `<div class="roles-gate" role="dialog" aria-modal="true" aria-labelledby="roles-title" data-gate>${inner}</div>`
     : `<div class="sheet-bg" data-a="closeRoles"><div class="sheet roles-sheet is-entering" role="dialog" aria-modal="true" aria-labelledby="roles-title" data-stop>${inner}</div></div>`;

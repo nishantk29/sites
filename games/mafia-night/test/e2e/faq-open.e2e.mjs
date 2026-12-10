@@ -38,7 +38,7 @@ for (const engine of engines(srv.base)) { // WebKit is skipped for an https BASE
       const seen = []; for (let i = 0; i < 6; i++) { seen.push(...(await page.evaluate(fresh))); await page.waitForTimeout(40); }
       const anims = [...new Map(seen.map((a) => [`${a.name}|${a.on}`, a])).values()];
       await page.locator('.faq-q').first().waitFor({ timeout: 5000 });
-      L.check(`${tag}: the FAQ page opened`, /Rules and FAQ/.test(await page.locator('h1').first().textContent()));
+      L.check(`${tag}: the FAQ page opened`, /How to play/.test(await page.locator('main h1').first().textContent()));
       const bad = anims.filter((a) => a.props.some((p) => !OK_PROPS.has(p)) || a.ms > 250);
       L.check(`${tag}: opening the page animates only transform/opacity, at most 250 ms`, bad.length === 0, bad.length ? bad : anims);
       L.check(`${tag}: no view transition on the way in`, !anims.some((a) => /view-transition/.test(a.on)), anims.map((a) => a.on));
@@ -55,7 +55,7 @@ for (const engine of engines(srv.base)) { // WebKit is skipped for an https BASE
       const bad2 = a2.filter((a) => a.props.some((p) => !OK_PROPS.has(p)) || a.ms > 250);
       L.check(`${tag}: opening a question animates only transform/opacity, at most 250 ms`, bad2.length === 0, bad2.length ? bad2 : a2);
       if (motion === 'reduce') L.check(`${tag}: nothing moves when a question opens`, a2.length === 0, a2);
-      const blur = await page.evaluate(() => [...document.querySelectorAll('.wrap.faq, .wrap.faq *')].filter((el) => { const s = getComputedStyle(el); return /blur/.test(s.backdropFilter || s.webkitBackdropFilter || '') || /blur/.test(s.filter); }).length);
+      const blur = await page.evaluate(() => [...document.querySelectorAll('main.faq, main.faq *')].filter((el) => { const s = getComputedStyle(el); return /blur/.test(s.backdropFilter || s.webkitBackdropFilter || '') || /blur/.test(s.filter); }).length);
       L.check(`${tag}: nothing on the FAQ page is blurred`, blur === 0, blur);
       L.check(`${tag}: no page errors`, errs.length === 0, errs);
       await ctx.close();

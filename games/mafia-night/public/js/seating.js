@@ -13,12 +13,12 @@ const whereLine = (p) => { const w = whereOf(p); return `<span class="seat-where
 
 // Step 1: one row per seat. Tap a row for rename, move and release. `chip` and `chip-phone` stay so the older setup checks still read it.
 export function seatRows(v) {
-  return `<ul class="chips seat-rows">${v.players.map((p) => `<li class="chip seat-row"><button type="button" class="seat-btn" data-a="seatOpen" data-id="${p.id}" aria-label="${esc(p.name)}, ${WHERE_TEXT[whereOf(p)]}. Change seat">
+  return `<ul class="chips seat-rows">${v.players.map((p) => `<li class="chip seat-row"><button type="button" class="seat-pick" data-a="seatOpen" data-id="${p.id}" aria-label="${esc(p.name)}, ${WHERE_TEXT[whereOf(p)]}. Change seat">
     <span class="chip-i">${initial(p.name)}</span><span class="seat-t"><span class="chip-name">${esc(p.name)}</span>${whereLine(p).replace('class="seat-where', `class="seat-where${whereOf(p) === 'remote' ? ' chip-phone' : ''}`)}</span><span class="seat-more" aria-hidden="true">⋯</span></button></li>`).join('')}</ul>`;
 }
 
 const shell = (title, inner) => `<div class="sheet-bg" data-a="seatClose"><div class="sheet setup-sheet is-entering" role="dialog" aria-modal="true" aria-labelledby="seat-title" data-stop>
-  <div class="sheet-grab"></div><div class="sheet-head"><h2 class="sheet-title" id="seat-title">${title}</h2><button type="button" class="icon-btn x-btn" data-a="seatClose" aria-label="Close">${ui('x')}</button></div>${inner}</div></div>`;
+  <div class="sheet-grab"></div><div class="f-sheet__head sheet-head"><h2 class="f-sheet__title sheet-title" id="seat-title">${title}</h2><button type="button" class="f-sheet__close" data-a="seatClose" aria-label="Close">${ui('x')}</button></div>${inner}</div></div>`;
 
 // The sheet for one seat. mode: 'menu' | 'pull' (confirm moving a seat that is on a phone to this phone).
 export function seatSheet(v, sh) {
@@ -27,18 +27,18 @@ export function seatSheet(v, sh) {
   const w = whereOf(p); const lobby = v.phase === 'lobby';
   if (sh.mode === 'pull') {
     return shell(`Move ${esc(p.name)} to this phone?`, `<p>${esc(p.name)} will play on this phone from now on. ${w === 'remote' ? 'Their own phone stops showing the game.' : 'Their old phone can’t take the seat back.'} The seat keeps its role.</p>
-      <div class="sheet-actions"><button type="button" class="btn big" data-a="seatLocal" data-id="${p.id}">Move to this phone</button><button type="button" class="linkish" data-a="seatClose">Keep it where it is</button></div>`);
+      <div class="sheet-actions"><button type="button" class="f-btn f-btn--primary" data-a="seatLocal" data-id="${p.id}">Move to this phone</button><button type="button" class="linkish" data-a="seatClose">Keep it where it is</button></div>`);
   }
   const acts = [];
-  if (w !== 'local') acts.push(`<button type="button" class="btn ghost" data-a="${w === 'open' ? 'seatLocal' : 'seatPull'}" data-id="${p.id}">${w === 'open' ? 'Take it back to this phone' : 'Move to this phone'}</button>`);
-  if (w === 'local' && ALLOW_SEAT_TAKEOVER) acts.push(`<button type="button" class="btn ghost" data-a="seatRelease" data-id="${p.id}">Release for takeover</button>`);
+  if (w !== 'local') acts.push(`<button type="button" class="f-btn f-btn--secondary" data-a="${w === 'open' ? 'seatLocal' : 'seatPull'}" data-id="${p.id}">${w === 'open' ? 'Take it back to this phone' : 'Move to this phone'}</button>`);
+  if (w === 'local' && ALLOW_SEAT_TAKEOVER) acts.push(`<button type="button" class="f-btn f-btn--secondary" data-a="seatRelease" data-id="${p.id}">Release for takeover</button>`);
   if (lobby) acts.push(`<button type="button" class="linkish" data-a="seatRemove" data-id="${p.id}">Remove ${esc(p.name)}</button>`);
   const how = w === 'local' ? (ALLOW_SEAT_TAKEOVER ? `${esc(p.name)} plays on this phone. To hand the seat to their own phone, release it, then they join with the room code and the name ${esc(p.name)}.` : `${esc(p.name)} plays on this phone.`)
     : w === 'open' ? `Waiting for someone to join with the room code and the name ${esc(p.name)}.`
       : w === 'dropped' ? `${esc(p.name)}’s phone isn’t connected. It reconnects by itself, or you can move the seat to this phone.` : `${esc(p.name)} plays on their own phone.`;
   return shell(esc(p.name), `<p class="muted seat-how">${whereLine(p)} <span>${how}</span></p>
-    <label class="field"><span>Name</span><input class="add-input" data-i="seatName" maxlength="20" autocomplete="off" value="${esc(S.ui.draft.seatName ?? p.name)}"></label>
-    <div class="sheet-actions"><button type="button" class="btn big" data-a="seatRename" data-id="${p.id}">Save</button>${acts.join('')}</div>`);
+    <label class="f-field field"><span class="f-label">Name</span><input class="f-input add-input" data-i="seatName" maxlength="20" autocomplete="off" value="${esc(S.ui.draft.seatName ?? p.name)}"></label>
+    <div class="sheet-actions"><button type="button" class="f-btn f-btn--primary" data-a="seatRename" data-id="${p.id}">Save</button>${acts.join('')}</div>`);
 }
 
 // ---- pass the phone ----
@@ -64,14 +64,14 @@ export const passReveal = (on) => {
 export function passLayer(v, ps) {
   const p = v.players.find((x) => x.id === ps.id); const name = esc(p.name);
   if (ps.stage === 'gate') {
-    return `<main class="pass pass-gate" aria-label="Pass the phone"><div class="pass-mid"><span class="pass-tok">${initial(p.name)}</span><p class="pass-lead">Hand this phone to</p><h1 class="pass-name" tabindex="-1">${name}</h1>
+    return `<main id="main" class="pass pass-gate" aria-label="Pass the phone"><div class="pass-mid"><span class="pass-tok">${initial(p.name)}</span><p class="pass-lead">Hand this phone to</p><h1 class="pass-name" tabindex="-1">${name}</h1>
       <p class="pass-note">Nothing private is on screen. ${name}, tap when you have the phone.</p></div>
-      <div class="pass-dock"><button type="button" class="linkish pass-skip" data-a="passSkip">Not ${name}? Skip for now</button><button type="button" class="btn big" data-a="passIm">I’m ${name}</button></div></main>`;
+      <div class="pass-dock"><button type="button" class="linkish pass-skip" data-a="passSkip">Not ${name}? Skip for now</button><button type="button" class="f-btn f-btn--primary" data-a="passIm">I’m ${name}</button></div></main>`;
   }
-  return `<main class="pass pass-look" aria-label="${name}’s card"><p class="pass-top" tabindex="-1">${name}’s card. Only ${name} looks.</p>
+  return `<main id="main" class="pass pass-look" aria-label="${name}’s card"><p class="pass-top" tabindex="-1">${name}’s card. Only ${name} looks.</p>
     <button type="button" class="pass-hold" data-hold aria-label="Hold to look at ${name}’s card. Let go to hide it. It hides by itself after 3 seconds."><span class="rcard-back pass-back" aria-hidden="true"><span class="rcard-back-mark">${ui('brand')}</span></span><span class="pass-face" data-pass-face aria-live="polite"></span></button>
     <p class="pass-hint">${ui('hand')} Press and hold the card to look. Let go to hide.</p>
-    <div class="pass-dock"><button type="button" class="btn big" data-a="passDone">Hide and pass on</button></div></main>`;
+    <div class="pass-dock"><button type="button" class="f-btn f-btn--primary" data-a="passDone">Hide and pass on</button></div></main>`;
 }
 
 // On the dealt screen: who plays on this phone, with no role anywhere. Identical for every seat.
@@ -81,11 +81,11 @@ export function passPanel(v, seen) {
   const left = seats.filter((p) => !seen.includes(p.id)).length;
   return `<section class="block pass-panel"><h2 class="block-title">Pass the phone</h2>
     <p class="muted">${seats.length === 1 ? `${esc(seats[0].name)} plays` : `${seats.length} seats play`} on this phone. Hand it over one at a time. Each looks alone, then hands it back.</p>
-    <ul class="pass-list">${seats.map((p) => `<li class="pass-row"><span class="chip-i">${initial(p.name)}</span><span class="pass-row-t"><b>${esc(p.name)}</b><span class="muted">${seen.includes(p.id) ? 'Looked' : 'Not yet'}</span></span><button type="button" class="btn ghost small" data-a="passTo" data-id="${p.id}">Hand to ${esc(p.name)}</button></li>`).join('')}</ul>
+    <ul class="pass-list">${seats.map((p) => `<li class="pass-row"><span class="chip-i">${initial(p.name)}</span><span class="pass-row-t"><b>${esc(p.name)}</b><span class="muted">${seen.includes(p.id) ? 'Looked' : 'Not yet'}</span></span><button type="button" class="f-btn f-btn--secondary" data-a="passTo" data-id="${p.id}">Hand to ${esc(p.name)}</button></li>`).join('')}</ul>
     ${left > 1 ? `<button type="button" class="linkish" data-a="passStart">Pass to each in turn</button>` : ''}
     ${left ? `<p class="muted">You can start the night without waiting. A seat that hasn’t looked can look later.</p>` : ''}</section>`;
 }
 
-export const goneScreen = () => `<main class="wrap gone"><h1 class="phase-title">This seat moved</h1>
+export const goneScreen = () => `<main id="main" class="wrap gone"><h1 class="phase-title">This seat moved</h1>
   <p class="muted">The host moved this seat to the host phone, or someone took it over. To play, join again with your name.</p>
-  <a class="btn big" href="#/">Mafia Night home</a></main>`;
+  <a class="f-btn f-btn--primary" href="#/">Mafia Night home</a></main>`;

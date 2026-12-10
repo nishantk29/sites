@@ -1,5 +1,5 @@
 // Design pass 2026-12-03 (flat Geist look, shared layout). Static checks on the CSS, markup and footer.
-// Hub match (Dec 2026): the display face is Geist too. Mafia Deco ships only for print (see fonts.test.js).
+// Hub match (Dec 2026), then the design standard: the kit font (Geist) everywhere, print included (see fonts.test.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -20,19 +20,21 @@ test('interface text is Geist: no Rubik font is loaded, preloaded or cached', ()
 });
 
 test('the UI font variable resolves to Geist, and the display face is Geist too', () => {
-  const r = stripComments(read('public/redesign.css'));
-  assert.match(r, /--font-ui:"Geist","Geist Fallback"/);
-  assert.match(r, /--f-display-font:"Geist","Geist Fallback"/);
-  assert.match(r, /--font-display:var\(--f-display-font\)/);
-  assert.match(read('public/styles.css'), /--font-ui:"Geist"/);
+  // design standard: the kit owns the font; Mafia only points its display token at the kit UI font
+  assert.match(read('public/family.css'), /--f-ui-font:"Geist"/);
+  assert.match(stripComments(read('public/styles.css')), /--f-display-font:var\(--f-ui-font\)/);
+  for (const f of ['styles.css', 'redesign.css']) assert.doesNotMatch(stripComments(read(`public/${f}`)), /--font-ui|--font-display/, f);
 });
 
-test('buttons use the field radius, not a pill, and stay sentence case', () => {
-  const r = read('public/redesign.css');
-  assert.match(r, /\.btn:not\(#v2\)\{[^}]*border-radius:var\(--f-r-field\)/);
-  assert.match(r, /\.btn:not\(#v2\)\{[^}]*text-transform:none/);
-  assert.match(read('public/styles.css'), /\.btn\{min-height:56px;padding:0 26px;border-radius:var\(--f-r-field\)/);
-  assert.match(read('public/styles.css'), /\.action-dock \.btn\.big\{min-height:72px;border-radius:var\(--f-r-field\)/);
+test('buttons are the kit f-btn (inset radius, not a pill, sentence case); Mafia has no button look of its own', () => {
+  const fam = read('public/family.css');
+  assert.match(fam, /\.f-btn\{[^}]*border-radius:var\(--f-r-inset\)/);
+  assert.doesNotMatch(fam.match(/\.f-btn\{[^}]*\}/)[0], /text-transform:uppercase/);
+  for (const f of ['styles.css', 'redesign.css', 'setup.css', 'story.css']) {
+    const css = stripComments(read(`public/${f}`));
+    assert.doesNotMatch(css, /(^|[}\s,])\.btn[\s.:{,]/, `${f} still styles .btn`);
+    assert.doesNotMatch(css, /text-transform:uppercase/, f);
+  }
 });
 
 test('footer lists Credits only, with no games list', () => {
@@ -45,6 +47,7 @@ test('footer lists Credits only, with no games list', () => {
 
 test('the front page has the All games back link and a player count under the tagline', () => {
   const app = read('public/js/app.js');
-  assert.match(app, /class="hub-link" href="https:\/\/gamenight\.hatethespurs\.com\/"/);
+  assert.match(app, /\$\{topBar\('Mafia Night'\)\}/);
+  assert.match(read('public/js/flair.js'), /<a class="f-header-home" href="https:\/\/gamenight\.hatethespurs\.com\/">All games<\/a>/);
   assert.doesNotMatch(app, /Five to 50 players|home-count/, 'the player-count line is gone: the option boxes say what to do');
 });
