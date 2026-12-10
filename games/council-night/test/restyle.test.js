@@ -1,4 +1,4 @@
-// Flat Geist look (2026-12-03): one font, the kit's three button looks, sentence case, no pills, no gradients on
+// Flat Geist look (2026-12-03), then the design standard (2026-12-10): one font, the kit's three button looks, sentence case, no pills, no gradients on
 // content, one board tally line, and the error title at 4.5:1 or better.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -38,22 +38,17 @@ test('no pill radius (999px or the pill token) on any web surface', () => {
 });
 
 test('buttons come in the kit\'s three looks: filled primary, outlined secondary, red-outlined danger', () => {
-  const css = read('transit.css');
-  const danger = rules(css, '.btn.danger').at(-1);
-  assert.match(danger, /background:transparent/);
-  assert.match(danger, /color:var\(--mafia\)/);
-  assert.match(danger, /border:3px solid var\(--mafia\)/); // the family's 3px outline (2026-12-09)
-  const base = rules(css, '.btn')[0];
-  assert.match(base, /border-radius:var\(--f-r-inset\)/); // 4px corners, never a pill
-  assert.match(base, /border:3px solid var\(--f-ink\)/);
-  assert.match(rules(css, '.btn.ghost')[0], /background:transparent/);
+  // design standard (2026-12-10): the game draws no button of its own, it uses .f-btn and one of the three looks
+  const js = ['js/app.js', 'js/table_ui.js', 'js/sheets.js', 'js/fx.js', 'js/setup_ui.js', 'js/error-screen.js'].map(read).join('\n');
+  for (const m of js.matchAll(/class="(f-btn[^"$]*)/g)) assert.match(m[1], /^f-btn( f-btn--(primary|secondary|danger))?\b/, m[1]);
+  assert.doesNotMatch(js, /class="[^"]*(?<![\w-])btn(?![\w-])/);
+  for (const f of WEB_CSS) assert.doesNotMatch(read(f), /(^|[\s,}>+~(])\.btn[.:{\s,]/, f);
 });
 
 test('no gradients on content or buttons (the only gradient left is the select chevron icon)', () => {
   for (const f of WEB_CSS) {
     const hits = (read(f).match(/(repeating-)?(linear|radial|conic)-gradient\(/g) || []).length;
-    if (f === 'styles.css') assert.equal(hits, 2, 'only the select chevron (two gradients in one rule) may use a gradient');
-    else assert.equal(hits, 0, f);
+    assert.equal(hits, 0, f); // the kit draws the select (design standard, 2026-12-10)
   }
 });
 
@@ -75,12 +70,11 @@ test('the footer holds only the low-light switch and Credits, no list of games',
 });
 
 test('the error title is at least 4.5:1 on the light, dark and low-light page', () => {
-  const css = read('redesign.css');
-  const title = rules(css, '.err-title').at(-1);
-  assert.match(title, /color:var\(--f-ink\)/); // ink on paper (2026-12-09)
+  // the title is the kit's ink on the kit's card (f-box), so ink on paper is the pair that matters
+  for (const f of WEB_CSS) assert.doesNotMatch(read(f), /\.err-title\{[^}]*color:/, f);
   const s = read('styles.css');
   const pick = (block, name) => block.match(new RegExp(`--${name}:(#[0-9A-Fa-f]{6})`))?.[1];
-  const light = s.match(/:root\{\s*\/\* the family's five per-game variables[\s\S]*?\n\}/)?.[0];
+  const light = s.match(/The Gilded Chamber theme[\s\S]*?:root\{[\s\S]*?\n\}/)?.[0];
   const dark = s.match(/@media \(prefers-color-scheme:dark\)\{\s*:root\{[\s\S]*?\}\s*\}/)?.[0];
   const dim = s.match(/html\[data-dim="1"\]\{[\s\S]*?\}/)?.[0];
   for (const [name, block] of [['light', light], ['dark', dark], ['low light', dim]]) {

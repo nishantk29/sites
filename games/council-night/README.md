@@ -104,8 +104,7 @@ Actions workflow is in `docs/github-workflows/deploy.yml`. See [docs/deploying.m
 ## Credits
 
 - An original game in the hidden-role policy family. The names, wording and art are its own.
-- Fonts: the web pages use Geist (SIL OFL 1.1) from the Game Night kit. The printable cards keep Big Shoulders Display,
-  Alegreya and Alegreya Sans (SIL OFL 1.1) and Special Elite (Apache 2.0).
+- Font: Geist (SIL OFL 1.1) from the Game Night kit, on every page including the printable cards.
 - Interface icons: [Phosphor](https://phosphoricons.com) (MIT).
 - Sister apps: [Mafia Night](https://mafianight.hatethespurs.com) and [Quest Night](https://questnight.hatethespurs.com).
 

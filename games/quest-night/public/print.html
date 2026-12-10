@@ -5,13 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quest Night: card guide and printable cards</title>
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/print.css">
 </head>
 <body>
-<div class="noprint bar"><a href="/">Back to Quest Night</a> <span>Print or save as a PDF from your browser. Use portrait, with no scaling.</span>
-  <a href="/print.html?part=guide">Card guide only</a> <a href="/print.html?part=cards">Printable cards only</a> <a href="/print.html">Both</a>
-  <a href="/print/quest-night-card-guide.pdf">Guide PDF</a> <a href="/print/quest-night-cards.pdf">Cards PDF</a> <button onclick="print()">Print</button></div>
-<div id="out"></div>
+<a class="f-skip noprint" href="#out">Skip to the cards</a>
+<!-- The standard shell on screen only: the printed sheets are paper, so the bar and its controls never print. -->
+<div class="noprint f-std bar">
+<header class="f-header f-header--std">
+  <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+  <span class="f-header-title">Quest Night</span>
+  <a class="f-header-help" href="/#/rules">Help</a>
+</header>
+<div class="bar-in">
+  <p class="f-muted">Print or save as a PDF from your browser. Use portrait, with no scaling.</p>
+  <div class="f-btn-row"><button type="button" class="f-btn f-btn--primary" onclick="print()">Print</button><a class="f-btn f-btn--secondary" href="/">Back to Quest Night</a></div>
+  <p class="bar-links"><a href="/print.html?part=guide">Card guide only</a> <a href="/print.html?part=cards">Printable cards only</a> <a href="/print.html">Both</a> <a href="/print/quest-night-card-guide.pdf">Guide PDF</a> <a href="/print/quest-night-cards.pdf">Cards PDF</a></p>
+</div>
+</div>
+<main id="out"></main>
 <script type="module" src="/js/print.js"></script>
 </body>
 </html>

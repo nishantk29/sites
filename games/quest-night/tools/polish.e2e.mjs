@@ -49,8 +49,8 @@ const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome'
 // 1. room code vs the settings button, long phase label, 375 and 390 wide
 for (const w of [375, 390]) {
   const room = table({ phase: 'propose' }); const { page, ctx } = await open(browser, { w, h: 700, room, as: leaderOf(room) });
-  const r = await page.evaluate(() => { const c = document.querySelector('.appbar-title .code').getBoundingClientRect(); const b = document.querySelector('.appbar .icon-btn, .appbar button'); const bb = b.getBoundingClientRect(); const badge = document.querySelector('.phase-badge').getBoundingClientRect(); return { codeRight: Math.round(c.right), btnLeft: Math.round(bb.left), badgeRight: Math.round(badge.right), badgeTop: Math.round(badge.top), btnTop: Math.round(bb.top), vw: innerWidth }; });
-  check(`appbar code clear of the settings button at ${w}`, r.codeRight <= r.btnLeft && r.badgeRight <= r.vw && r.badgeTop < r.btnTop + 44, r); await ctx.close();
+  const r = await page.evaluate(() => { const c = document.querySelector('.f-header-title .code').getBoundingClientRect(); const b = document.querySelector('.f-header-actions button'); const bb = b.getBoundingClientRect(); const badge = document.querySelector('.phase-badge').getBoundingClientRect(); return { codeRight: Math.round(c.right), btnLeft: Math.round(bb.left), badgeRight: Math.round(badge.right), badgeTop: Math.round(badge.top), btnTop: Math.round(bb.top), vw: innerWidth }; });
+  check(`header code clear of the header buttons at ${w}`, r.codeRight <= r.btnLeft && r.badgeRight <= r.vw && r.badgeTop < r.btnTop + 44, r); await ctx.close();
 }
 // 2. outline buttons in the fixed action bar are opaque (physical vote: "No one approved" over the phase panel)
 { const room = table({ mode: 'physical', phase: 'vote' }); const { page, ctx } = await open(browser, { w: 390, h: 844, room, as: room.ids[0] });

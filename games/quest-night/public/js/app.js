@@ -25,7 +25,7 @@ import { carousel, presetsPage, customizePage, previewBody } from './setup_ui.js
 import { setupState, defaultSeating, modeFor, loadSetup, saveSetup, clampStep, firstBlocked } from './setup.js';
 import { allPresets, findPreset, presetSettings, savedPreset, misfit, fits } from './presets.js';
 import { SAVED_PRESETS_KEY, SAVED_PRESETS_MAX, SLIDE_MS, FADE_MS, SWIPE_PX, SETUP_STEPS } from './config-defaults.js';
-import { errorBody, errorButtons, crashHtml, FATAL, ENDED } from './error-screen.js';
+import { errorBody, errorButtons, crashHtml, stdHeader, FATAL, ENDED } from './error-screen.js';
 import { backClosesSheets } from './back-sheet.js';
 import { morph } from './morph.js';
 import { morphFrom, morphBack } from './more-pill.js';
@@ -112,7 +112,7 @@ function render() {
     for (const p of [vt.ready, vt.updateCallbackDone, vt.finished]) p.catch(() => {});
   } catch { clearTimeout(guard); once(); }
 }
-const TITLES = { home: 'Quest Night', rules: 'How to play | Quest Night', faq: 'Rules and FAQ | Quest Night', screen: 'Table screen | Quest Night' };
+const TITLES = { home: 'Quest Night', rules: 'How to play | Quest Night', faq: 'Questions and answers | Quest Night', screen: 'Table screen | Quest Night' };
 function paint() {
   document.title = S.ended ? 'Game ended | Quest Night' : S.mode === 'play' && S.code ? `Table ${S.code} | Quest Night` : TITLES[S.mode] || 'Quest Night';
   const y = window.scrollY;
@@ -157,11 +157,11 @@ const OWN_ICONS = ['table', 'crown']; // tab-bar icons drawn for Quest Night ins
 const T = makeTable({ S, send, esc, ui: (n, c) => (OWN_ICONS.includes(n) ? art(n, c) : ui(n, c)), toast, render });
 
 // The one client error screen: title + short line + the two home buttons. Fixed words only, never raw error text.
-const errorScreen = ({ title, line, icon = 'warning' }) => errorBody({ title, line, icon: icon === 'crown' ? art('crown') : ui(icon, 'is-big') });
+const errorScreen = ({ title, line, icon = 'warning' }) => stdHeader() + errorBody({ title, line, icon: icon === 'crown' ? art('crown') : ui(icon, 'is-big') });
 function crash() {
   try { $html.dataset.phase = 'home'; $app.innerHTML = crashHtml(); } catch { /* nothing more to do */ }
 }
-const nothingShown = () => !$app.querySelector('main,.layout,.appbar');
+const nothingShown = () => !$app.querySelector('main,.layout,.f-header');
 addEventListener('error', (ev) => { if (nothingShown()) crash(); });
 addEventListener('unhandledrejection', (ev) => { if (nothingShown()) crash(); });
 
@@ -170,26 +170,23 @@ function screen() {
   if (S.fatal) return errorScreen(S.fatal);
   if (S.mode === 'home') return home();
   if (S.mode === 'rules') return rulesPage() + siteFooter();
-  if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Rules and FAQ') + siteFooter();
+  if (S.mode === 'faq') return stdHeader() + faqPage(FAQ, esc, ui, 'Questions and answers') + siteFooter();
   const banner = !S.conn ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status">${ui('wifi-off')} Reconnecting… Your seat and role are kept.${S.connLong ? errorButtons() : ''}</div>` : '';
   const v = S.view;
   if (!v) {
-    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + `<main class="wrap"><div class="empty">${art('table')}<p>Joining the table…</p></div></main>`;
-    return banner + joinForm();
+    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + stdHeader() + `<main id="main" class="f-page f-page--narrow"><div class="f-empty">${art('table')}<p>Joining the table…</p></div></main>`;
+    return banner + joinForm() + siteFooter();
   }
   if (v.kind === 'screen') return banner + tableScreen(v);
   return banner + appbar(v) + layout(v);
 }
 
-const HUB = 'https://gamenight.hatethespurs.com/';
 
 // One footer for every page: the game links, then the licences tucked behind "Credits".
 function siteFooter() {
-  return `<footer class="site-foot">
-    <details class="credits-box"><summary>Credits</summary><p>We drew the crown, chalice, lantern and crest icons. Role icons are from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, by Lorc, Delapouite and others (CC BY 3.0). Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></footer>`;
+  return `<footer class="f-footer"><div class="f-footer__in">
+    <details class="credits-box"><summary>Credits</summary><p>We drew the crown, chalice, lantern and crest icons. Role icons are from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, by Lorc, Delapouite and others (CC BY 3.0). Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></div></footer>`;
 }
-const CHEV_L = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 
 // Shield, the knight mascot on the home screen: a shield with a face. A tap wiggles it; the blink is one-shot, so nothing loops.
 function shieldMascot() {
@@ -210,77 +207,83 @@ function home() {
   const mine = Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}.player.`)).map((k) => k.slice(KEY.length + 8));
   // a sample quest track at 5 players: seal size follows party size, the last two show their quest's party size
   const seals = QUEST_SIZES[5].map((n, i) => `<span class="hseal ${['ok', 'bad', 'ok', 'now', 'wait'][i]}" style="--n:${n}">${i < 3 ? art(['chalice', 'broken', 'chalice'][i]) : n}</span>`).join('');
-  return `<main class="wrap home">
-    <nav class="home-nav" aria-label="Game Night"><a class="hub-link" href="${HUB}">${CHEV_L}All games</a></nav>
-    <div class="home-hero">
-      ${shieldMascot()}
-      <div class="home-brand"><span class="logo-mark" aria-hidden="true">${art('crown')}</span>
-        <h1 class="wordmark"><span>Quest</span> <span>Night</span></h1><svg class="tower" viewBox="0 0 56 84" aria-hidden="true" focusable="false"><path d="M13 84V34h-3v-8h5v-4h4v4h4v-4h4v4h4v-4h4v4h4v8h-3v50z" fill="#1D1D68"/><path d="M19 84V58a6 6 0 0 1 12 0v26z" fill="#0B0B3A"/><rect x="21.5" y="38" width="4" height="9" rx="2" fill="#F6D98A"/><rect x="24.8" y="2" width="2.2" height="22" rx="1" fill="#B7A66C"/><path class="pennant" d="M27 3c8 3 13-3 22 1.5L44.5 11 49 18c-9-4-14 2-22-1z" fill="#E0AE52"/></svg></div>
-      <p class="lede">A party game of quests and hidden traitors, played on phones.</p>
-      <p class="home-count">5 to 10 players</p>
-      <div class="home-art" aria-hidden="true">${seals}</div>
+  return `${stdHeader()}<main id="main" class="f-wrap home">
+    <div class="f-pane f-pane--lead home-hero">
+      <section class="f-hero">
+        <div class="home-brand">${shieldMascot()}<svg class="tower" viewBox="0 0 56 84" aria-hidden="true" focusable="false"><path d="M13 84V34h-3v-8h5v-4h4v4h4v-4h4v4h4v-4h4v4h4v8h-3v50z" fill="#1D1D68"/><path d="M19 84V58a6 6 0 0 1 12 0v26z" fill="#0B0B3A"/><rect x="21.5" y="38" width="4" height="9" rx="2" fill="#F6D98A"/><rect x="24.8" y="2" width="2.2" height="22" rx="1" fill="#B7A66C"/><path class="pennant" d="M27 3c8 3 13-3 22 1.5L44.5 11 49 18c-9-4-14 2-22-1z" fill="#1D1D68"/></svg></div>
+        <h1 class="f-h1 wordmark">Quest Night</h1>
+        <p class="f-lede lede">A party game of quests and hidden traitors, played on phones.</p>
+        <p class="f-text home-count">5 to 10 players</p>
+        <div class="home-art" aria-hidden="true">${seals}</div>
+      </section>
     </div>
-    <div class="home-paths">
-      <section class="path"><h2 class="path-title">Host</h2>
-        <p class="muted">Start a room on this phone. You can play too, or sit out and run the game. Everyone else joins with the 6-letter code.</p>
-        <label class="field"><span>Your name</span><input data-i="hostName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.hostName || store.get(`${KEY}.name`) || '')}"></label>
-        <button type="button" class="btn big" data-a="host">Host</button>
-        ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Back to table <b class="code">${esc(c)}</b></a><button type="button" class="resume-x" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget table ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}</section>
-      <section class="path"><h2 class="path-title">Join</h2>
-        <div class="join-row"><label class="field"><span>Room code</span><input class="code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></label>
-        <button type="button" class="btn" data-a="goJoin">Join</button></div></section>
-      <a class="side-card" href="#/faq"><span><b>Rules and FAQ</b><small>What each role does, and answers to common questions.</small></span>${CHEV}</a>
-      <section class="how-sec"><h2 class="block-title">How to play</h2>
-        <ol class="how">
-          <li><h3>Join</h3><p>Everyone joins on their own phone with the 6-letter code. Each player gets a secret card: Loyal or Evil.</p></li>
-          <li><h3>Pick</h3><p>The leader picks a party for the quest. Everyone votes, and the party goes if more than half approve.</p></li>
-          <li><h3>Quest</h3><p>The party secretly plays Success or Sabotage. One Sabotage fails the quest (two on quest 4 with 7 or more players).</p></li>
-          <li><h3>Win</h3><p>Three successful quests win for the Loyal side, unless the Assassin then names Merlin. Three failed quests, or five rejected parties in a row, win for Evil.</p></li>
+    <div class="f-pane f-pane--side home-paths">
+      <section class="f-box f-card path"><h2 class="f-card__title path-title">Host</h2>
+        <p class="f-muted">Start a room on this phone. You can play too, or sit out and run the game. Everyone else joins with the 6-letter code.</p>
+        <div class="f-field"><label class="f-label" for="host-name">Your name</label><input id="host-name" class="f-input" data-i="hostName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.hostName || store.get(`${KEY}.name`) || '')}"></div>
+        <button type="button" class="f-btn f-btn--primary" data-a="host">Host</button>
+        ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Back to table <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary ico" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget table ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}</section>
+      <section class="f-box f-card path"><h2 class="f-card__title path-title">Join</h2>
+        <div class="join-row"><div class="f-field"><label class="f-label" for="join-code">Room code</label><input id="join-code" class="f-input code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></div>
+        <button type="button" class="f-btn f-btn--secondary" data-a="goJoin">Join</button></div></section>
+      <section class="f-box f-card how-sec"><h2 class="f-card__title">How to play</h2>
+        <ol class="f-rules how">
+          <li><b>Join.</b> Everyone joins on their own phone with the 6-letter code. Each player gets a secret card: Loyal or Evil.</li>
+          <li><b>Pick.</b> The leader picks a party for the quest. Everyone votes, and the party goes if more than half approve.</li>
+          <li><b>Quest.</b> The party secretly plays Success or Sabotage. One Sabotage fails the quest (two on quest 4 with 7 or more players).</li>
+          <li><b>Win.</b> Three successful quests win for the Loyal side, unless the Assassin then names Merlin. Three failed quests, or five rejected parties in a row, win for Evil.</li>
         </ol></section>
-      <p class="home-faq"><a class="link tiny" href="#/rules">Full How to play page</a> <a class="link tiny" href="/print.html" target="_blank" rel="noopener">Print the card guide</a></p>
+      <ul class="f-list home-links">
+        <li><a class="f-row" href="#/rules"><span class="f-row__main">How to play</span><span class="f-row__meta">Steps, table sizes, roles</span></a></li>
+        <li><a class="f-row" href="#/faq"><span class="f-row__main">Questions and answers</span><span class="f-row__meta">What each role does</span></a></li>
+        <li><a class="f-row" href="/print.html" target="_blank" rel="noopener"><span class="f-row__main">Print the card guide</span><span class="f-row__meta">For a regular deck</span></a></li>
+      </ul>
     </div>
-    ${siteFooter()}
-  </main>`;
+  </main>${siteFooter()}`;
 }
 
 function rulesPage() {
-  const rows = Object.keys(QUEST_SIZES).map((n) => `<tr><td>${n}</td><td>${n - EVIL_COUNT[n]} / ${EVIL_COUNT[n]}</td><td>${QUEST_SIZES[n].map((s, i) => (n >= 7 && i === 3 ? `${s}*` : s)).join(', ')}</td></tr>`).join('');
-  const role = (id, extra) => `<li class="a-${ROLES[id].side}">${glyph(ROLES[id].icon)}<span><b>${ROLES[id].name}</b><small>${esc(extra)}. Deck card: ${ROLE_CARD[id]}</small></span></li>`;
-  return `<main class="wrap game rules-page">
-    <p class="linkrow"><a class="link" href="#/">${ui('back')} Home</a><a class="link" href="#/faq">Rules and FAQ</a></p>
-    <section class="stage"><h1 class="phase-title">How to play</h1>
-      <p><b>Win three quests if you are Loyal. Make three quests fail if you are Evil.</b></p>
-      <p>Play with 5 to 10 people in the same room. One person taps <b>Host</b> and gets a 6-letter code. Everyone else types the code on their own phone and taps <b>Join</b>. The Host can play too, or sit out and run the game.</p>
-      <p>Everyone gets a secret card. Most players are <b class="t-good">Loyal Servants of Arthur</b>. A few are <b class="t-evil">Minions of Mordred</b>, and they know each other. Merlin is Loyal and can see the Evil players, but must stay hidden.</p>
-      <ol class="how">
-        <li><p>Tap <b>See my role</b>, then hold your card to read it. Keep your screen hidden. Tap <b>I’m ready</b> when you’re done.</p></li>
-        <li><p>The leader wears the crown. They tap players to pick a party for this quest, then tap <b>Start vote</b>. The board shows how many go on each quest, and the leader can pick themselves.</p></li>
-        <li><p>Everyone taps <b>Approve</b> or <b>Reject</b>. The party goes if more than half the table approves. A tie is a rejection.</p></li>
-        <li><p>If the party is rejected, the crown passes to the next player, who picks a new party.</p></li>
-        <li><p>If it goes, each party member secretly taps <b>Success</b> or <b>Sabotage</b>. Loyal players can only play Success.</p></li>
-        <li><p>One Sabotage fails the quest. On quest 4 with 7 or more players, it takes two. Then the crown passes to the next player for the next quest.</p></li>
+  const rows = Object.keys(QUEST_SIZES).map((n) => `<tr><td class="f-num">${n}</td><td class="f-num">${n - EVIL_COUNT[n]} / ${EVIL_COUNT[n]}</td><td>${QUEST_SIZES[n].map((s, i) => (n >= 7 && i === 3 ? `${s}*` : s)).join(', ')}</td></tr>`).join('');
+  const role = (id, extra) => `<li class="f-row a-${ROLES[id].side}"><span class="role-ico">${glyph(ROLES[id].icon)}</span><span class="f-row__main"><b>${ROLES[id].name}</b><span class="f-row__meta">${esc(extra)}. Deck card: ${ROLE_CARD[id]}</span></span></li>`;
+  return `${stdHeader()}<main id="main" class="f-page f-page--narrow rules-page">
+    <p class="crumbs"><a href="#/">Home</a> <a href="#/faq">Questions and answers</a></p>
+    <h1 class="f-h1">How to play</h1>
+    <p class="f-lede"><b>Win three quests if you are Loyal. Make three quests fail if you are Evil.</b></p>
+    <p class="f-text">Play with 5 to 10 people in the same room. One person taps <b>Host</b> and gets a 6-letter code. Everyone else types the code on their own phone and taps <b>Join</b>. The Host can play too, or sit out and run the game.</p>
+    <p class="f-text">Everyone gets a secret card. Most players are <b class="t-good">Loyal Servants of Arthur</b>. A few are <b class="t-evil">Minions of Mordred</b>, and they know each other. Merlin is Loyal and can see the Evil players, but must stay hidden.</p>
+    <section class="rules-sec"><h2 class="f-h2">A round</h2>
+      <ol class="f-rules">
+        <li>Tap <b>See my role</b>, then hold your card to read it. Keep your screen hidden. Tap <b>I’m ready</b> when you’re done.</li>
+        <li>The leader wears the crown. They tap players to pick a party for this quest, then tap <b>Start vote</b>. The board shows how many go on each quest, and the leader can pick themselves.</li>
+        <li>Everyone taps <b>Approve</b> or <b>Reject</b>. The party goes if more than half the table approves. A tie is a rejection.</li>
+        <li>If the party is rejected, the crown passes to the next player, who picks a new party.</li>
+        <li>If it goes, each party member secretly taps <b>Success</b> or <b>Sabotage</b>. Loyal players can only play Success.</li>
+        <li>One Sabotage fails the quest. On quest 4 with 7 or more players, it takes two. Then the crown passes to the next player for the next quest.</li>
       </ol>
-      <p>For example, Ana, Ben, Cal, Dev and Eli are playing. Quest 1 needs 2 players. Ana wears the crown and picks Ben and Cal. Ana, Ben and Dev approve, so the party goes. One Sabotage turns up, so the quest fails. Now the table knows Ben or Cal is Evil, and Ben wears the crown for quest 2.</p>
-      <p><b>How it ends.</b> Three successful quests win for the Loyal side, unless the Assassin can find Merlin. The Assassin gets one guess, and naming Merlin wins it for Evil. Three failed quests, or five rejected parties in a row on one quest, win for Evil.</p>
-      <p><b>Real cards.</b> When the Host sets up, they can pick <b>One phone</b> or <b>Mixed</b>. The Host’s phone keeps the board, and the Host enters the votes and quest cards the table turns over.</p>
-      <p><b>The Lantern</b> is an optional house rule. After quests 2, 3 and 4, whoever holds it secretly learns one player’s side, then hands the Lantern to that player. Nobody who has held the Lantern can be checked.</p>
-    </section>
-    <section class="stage"><h2 class="block-title">Table sizes</h2>
-      <table class="sizes"><thead><tr><th>Players</th><th>Loyal and Evil</th><th>Party sizes</th></tr></thead><tbody>${rows}</tbody></table>
-      <p class="muted">* Quest 4 needs two Sabotage cards to fail.</p></section>
-    <section class="stage"><h2 class="block-title">Roles</h2><ul class="roles-list">
+      <div class="f-box f-box--flat f-card"><h3 class="f-card__title">An example</h3><p class="f-text">Ana, Ben, Cal, Dev and Eli are playing. Quest 1 needs 2 players. Ana wears the crown and picks Ben and Cal. Ana, Ben and Dev approve, so the party goes. One Sabotage turns up, so the quest fails. Now the table knows Ben or Cal is Evil, and Ben wears the crown for quest 2.</p></div></section>
+    <section class="rules-sec"><h2 class="f-h2">How it ends</h2>
+      <p class="f-text">Three successful quests win for the Loyal side, unless the Assassin can find Merlin. The Assassin gets one guess, and naming Merlin wins it for Evil. Three failed quests, or five rejected parties in a row on one quest, win for Evil.</p></section>
+    <section class="rules-sec"><h2 class="f-h2">Table sizes</h2>
+      <div class="f-table-wrap"><table class="f-table sizes"><thead><tr><th class="f-num">Players</th><th class="f-num">Loyal / Evil</th><th>Party sizes</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="f-muted">* Quest 4 needs two Sabotage cards to fail.</p></section>
+    <section class="rules-sec"><h2 class="f-h2">Roles</h2>
+      <ul class="f-list roles-list">
       ${role('servant', 'No special knowledge')}${role('merlin', 'Sees Evil (not Mordred)')}${role('percival', 'Sees Merlin and Morgana, not which is which')}
       ${role('minion', 'Knows Evil')}${role('assassin', 'Last strike at Merlin')}${role('morgana', 'Looks like Merlin to Percival')}
-      ${role('mordred', 'Hidden from Merlin')}${role('oberon', 'Evil, but alone and unknown')}</ul>
-      <p class="muted">Playing with a regular deck? <a href="/print.html" target="_blank" rel="noopener">Print the card guide</a>. It covers every table size and has the eyes-closed script.</p></section>
+      ${role('mordred', 'Hidden from Merlin')}${role('oberon', 'Evil, but alone and unknown')}</ul></section>
+    <section class="rules-sec"><h2 class="f-h2">Real cards and house rules</h2>
+      <p class="f-text"><b>Real cards.</b> When the Host sets up, they can pick <b>One phone</b> or <b>Mixed</b>. The Host’s phone keeps the board, and the Host enters the votes and quest cards the table turns over.</p>
+      <p class="f-text"><b>The Lantern</b> is an optional house rule. After quests 2, 3 and 4, whoever holds it secretly learns one player’s side, then hands the Lantern to that player. Nobody who has held the Lantern can be checked.</p>
+      <p class="f-text">Playing with a regular deck? <a href="/print.html" target="_blank" rel="noopener">Print the card guide</a>. It covers every table size and has the eyes-closed script.</p></section>
+    <div class="f-btn-row"><a class="f-btn f-btn--primary" href="#/">Back to the game</a><a class="f-btn f-btn--secondary" href="#/faq">Questions and answers</a></div>
   </main>`;
 }
 
 function joinForm() {
-  return `<main class="wrap join"><h1 class="phase-title">Join table <span class="code">${esc(S.code)}</span></h1>
-    <label class="field"><span>Your name</span><input data-i="joinName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.joinName || store.get(`${KEY}.name`) || '')}"></label>
-    <button type="button" class="btn big" data-a="join">Join</button>
-    <p class="muted" style="margin-top:var(--s4)">If the game has started, you’ll watch unless the Host opens a seat for you. <a href="#/">Back</a></p></main>`;
+  return `${stdHeader()}<main id="main" class="f-page f-page--narrow join"><h1 class="f-h1">Join table <span class="code">${esc(S.code)}</span></h1>
+    <section class="f-box f-card"><div class="f-field"><label class="f-label" for="join-name">Your name</label><input id="join-name" class="f-input" data-i="joinName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.joinName || store.get(`${KEY}.name`) || '')}"></div>
+    <button type="button" class="f-btn f-btn--primary" data-a="join">Join</button>
+    <p class="f-muted">If the game has started, you’ll watch unless the Host opens a seat for you. <a href="#/">Back</a></p></section></main>`;
 }
 
 // Phase badges use the icons drawn for Quest Night (art.js), not the stock set.
@@ -288,11 +291,11 @@ const PHASE = { lobby: ['Lobby', 'table'], reveal: ['Secret cards', 'good'], pro
   quest: ['On the quest', 'chalice'], lantern: ['The Lantern', 'lantern'], assassin: ['Last strike', 'broken'], over: ['Game over', 'chalice'] };
 // The roles chip in every header: "8 roles", the same for every viewer. It opens the same sheet as the panel before the reveal.
 const rolesChip = (v) => { const n = v.game?.n || v.players.filter((p) => !p.watch).length; return `<button type="button" class="roles-chip" data-a="roles" aria-label="Roles in this game${n >= MIN_PLAYERS ? `, ${n} roles` : ''}">${n >= MIN_PLAYERS ? `${n} roles` : 'Roles'}</button>`; };
+// The play screens use the standard top bar; the timer, roles and phase sit in its actions slot.
 function appbar(v) {
   const [label, icon] = PHASE[v.phase] || ['', 'crown'];
-  return `<header class="appbar"><a class="appbar-mark" href="#/" aria-label="Quest Night home">${art('crown')}</a>
-    <div class="appbar-title"><span class="appbar-word">Table</span> <span class="code">${esc(v.code)}</span></div>
-    ${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(icon)}<span class="pb-t">${label}</span></span></header>`;
+  return stdHeader({ title: `<span class="appbar-word">Table</span> <span class="code">${esc(v.code)}</span>`,
+    actions: `${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(icon)}<span class="pb-t">${label}</span></span>` });
 }
 
 const nameOf = (v, id) => v.players.find((p) => p.id === id)?.name || '?';
@@ -307,7 +310,7 @@ function layout(v) {
   const open = !!S.ui.toolsOpen;
   const side = sideKey === 'tools' ? T.toolsPane(v) : sideKey === 'host' ? hostPane(v) : T.chatPane(v);
   return `<div class="layout" data-tab="${tab}"${open ? ' inert' : ''}>
-    <main class="col col-main wrap game" data-pane="game">${v.paused ? `<p class="note is-warn">${ui('pause')} The Host paused the game.</p>` : ''}${main}</main>
+    <main id="main" class="col col-main wrap game" data-pane="game">${v.paused ? `<p class="note is-warn">${ui('pause')} The Host paused the game.</p>` : ''}${main}</main>
     <aside class="col col-log" data-pane="log">${T.logPane(v, v.game ? chronicle(v) : '')}</aside>
     <aside class="col col-side" data-pane="side"><div class="seg side-seg" role="tablist">${sideTabs.map(([k, l]) => `<button type="button" role="tab" data-a="side" data-v="${k}" aria-selected="${sideKey === k}">${l}</button>`).join('')}</div>${side}</aside>
   </div>${T.tabbar(v)}${open ? toolsSheet(v) : ''}`;
@@ -315,7 +318,7 @@ function layout(v) {
 // Phones: Table Tools in a sheet, after the tab bar and inside #app, so .layout and the tab bar stay the same nodes, every
 // button reaches the click handler and morph() keeps it live (data-mk matches the two nodes by key).
 const toolsSheet = (v) => `<div class="tools-scrim" data-mk="tools-scrim" data-a="toolsClose"></div><section class="tools-sheet" data-mk="tools-sheet" role="dialog" aria-modal="true" aria-label="Table tools" tabindex="-1">
-    <div class="tools-sheet-top"><button type="button" class="btn ghost sm" data-a="toolsClose">Close</button></div>${T.toolsPane(v)}</section>`;
+    <div class="tools-sheet-top"><button type="button" class="f-btn f-btn--secondary sm" data-a="toolsClose">Close</button></div>${T.toolsPane(v)}</section>`;
 
 function gameMain(v) {
   if (v.me?.watch && !v.me.host) return [track(v), roundTable(v), `<section class="stage"><p class="say">You are watching this game. You’ll see what the whole table sees.</p></section>`, lastReveals(v)].join('');
@@ -346,26 +349,26 @@ function lobbyPlain(v) {
   const balance = n >= 5 && !list.error ? balanceTips(n, v.settings) : '';
   const seats = v.players.map((p, i) => `<li><span class="n">${p.watch ? '–' : i + 1}</span><span class="dot ${p.online || p.phoneless ? 'on' : ''}" title="${p.phoneless ? 'No phone' : p.online ? 'Connected' : 'Not connected'}"></span>
       <span class="who">${esc(p.name)}${p.host ? ' <small class="muted">Host</small>' : ''}${p.watch ? ' <small class="muted">watching</small>' : ''}${p.phoneless ? ' <small class="muted">no phone</small>' : ''}${p.id === me.id ? ' <small class="muted">you</small>' : ''}</span>
-      ${host ? `<button class="icon-btn" data-a="move" data-id="${p.id}" data-dir="up" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>${ui('caret-down', 'flip-up')}</button>
-      <button class="icon-btn" data-a="move" data-id="${p.id}" data-dir="down" aria-label="Move ${esc(p.name)} down" ${i === v.players.length - 1 ? 'disabled' : ''}>${ui('caret-down')}</button>
-      ${p.host ? '' : `<button class="icon-btn" data-a="kick" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ui('x')}</button>`}` : ''}</li>`).join('');
+      ${host ? `<button class="f-btn f-btn--secondary ico" data-a="move" data-id="${p.id}" data-dir="up" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>${ui('caret-down', 'flip-up')}</button>
+      <button class="f-btn f-btn--secondary ico" data-a="move" data-id="${p.id}" data-dir="down" aria-label="Move ${esc(p.name)} down" ${i === v.players.length - 1 ? 'disabled' : ''}>${ui('caret-down')}</button>
+      ${p.host ? '' : `<button class="f-btn f-btn--secondary ico" data-a="kick" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ui('x')}</button>`}` : ''}</li>`).join('');
   const opts = steppersHtml(n, v.settings, host);
   const m = v.mode;
   const modes = MODES.map(([k, t, d]) => `<label class="toggle radio ${m.play === k ? 'is-on' : ''}"><input type="radio" name="play" data-a="modeSet" data-k="play" value="${k}" ${m.play === k ? 'checked' : ''} ${host ? '' : 'disabled'}><span><b>${t}</b><span class="muted">${d}</span></span></label>`).join('');
   const pieces = m.play === 'hybrid' ? `<div class="pieces">${Object.entries(PIECE_TEXT).map(([k, [t]]) => `<div class="piece"><span>${t}</span><span class="seg mini">${['app', 'physical'].map((x) => `<button type="button" data-a="piece" data-k="${k}" data-v="${x}" aria-pressed="${m[k] === x}" ${host ? '' : 'disabled'}>${x === 'app' ? 'In the app' : 'Physical'}</button>`).join('')}</span></div>`).join('')}</div>` : '';
   const house = HOUSE.map(([k, t, d]) => `<label class="toggle ${v.house[k] ? 'is-on' : ''}"><input type="checkbox" data-a="houseSet" data-k="${k}" ${v.house[k] ? 'checked' : ''} ${host ? '' : 'disabled'}><span><b>${t}</b><span class="muted">${d}</span></span></label>`).join('');
-  const sel = (k, opts2) => `<select data-a="houseSel" data-k="${k}" ${host ? '' : 'disabled'}>${opts2.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  const sel = (k, opts2) => `<select class="f-select" data-a="houseSel" data-k="${k}" ${host ? '' : 'disabled'}>${opts2.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const guide = m.roles === 'physical' && n >= 5 && !list.error ? cardGuideBlock(n, v.settings, v.house) : '';
   return `<section class="join-code"><p class="muted">Room code</p><p class="room-code">${esc(v.code)}</p>
       <p class="muted join-link">${esc(link)}</p>
       ${host ? `<button type="button" class="qr-tap" data-a="qrFull" data-link="${esc(link)}" data-code="${esc(v.code)}" aria-label="Show the join QR code full screen">${qrSvg(link, `QR code to join room ${v.code}`)}<span>Full screen</span></button>` : ''}
-      <div class="btn-row"><button class="btn ghost" data-a="copy" data-link="${esc(link)}">${ui('copy')} Copy link</button>
-      ${navigator.share ? `<button class="btn ghost" data-a="share" data-link="${esc(link)}">Share</button>` : ''}</div></section>
+      <div class="f-btn-row"><button class="f-btn f-btn--secondary" data-a="copy" data-link="${esc(link)}">${ui('copy')} Copy link</button>
+      ${navigator.share ? `<button class="f-btn f-btn--secondary" data-a="share" data-link="${esc(link)}">Share</button>` : ''}</div></section>
     <section class="stage"><h2 class="block-title">At the table (${n})</h2>
       <p class="muted">The crown moves in seat order. ${host ? 'Match it to how everyone is sitting.' : ''}</p>
       <ul class="seat-list">${seats}</ul>${status}${balance}
-      ${host ? `<div class="add-seat"><label class="field"><span>Add a seat without a phone</span><input data-i="seatName" maxlength="20" placeholder="Name" enterkeyhint="done" value="${esc(S.ui.draft.seatName || '')}"></label><button class="btn ghost" data-a="addSeat">Add seat</button></div>
-      <div class="btn-row"><button class="btn ghost" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button></div>` : ''}</section>
+      ${host ? `<div class="add-seat"><label class="f-field"><span class="f-label">Add a seat without a phone</span><input class="f-input" data-i="seatName" maxlength="20" placeholder="Name" enterkeyhint="done" value="${esc(S.ui.draft.seatName || '')}"></label><button class="f-btn f-btn--secondary" data-a="addSeat">Add seat</button></div>
+      <div class="f-btn-row"><button class="f-btn f-btn--secondary" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button></div>` : ''}</section>
     <section class="stage"><h2 class="block-title">How you’re playing</h2><div class="settings">${modes}</div>${pieces}
       ${m.play !== 'phone' ? `<p class="muted">Real cards: <a href="/print.html" target="_blank" rel="noopener">print the card guide or the Quest Night cards</a>. The Host enters anything physical and never sees a secret.</p>` : ''}</section>
     <section class="stage"><h2 class="block-title">Special roles</h2>${host ? '' : '<p class="muted">The Host picks these.</p>'}
@@ -376,7 +379,7 @@ function lobbyPlain(v) {
       <label class="toggle"><span><b>Vote reveal delay</b><span class="muted">A short pause before the votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 s'], [5, '5 s']])}</label>
       <label class="toggle"><span><b>First leader</b><span class="muted">Who wears the crown first.</span></span>${sel('firstLeader', [['random', 'Random'], ['host', 'The Host']])}</label></div></section>
     ${guide}
-    ${host ? `<div class="sticky-act"><button class="btn big ${n < 5 || list.error ? 'disabled' : ''}" data-a="start">${m.roles === 'app' ? `Deal ${n} roles` : 'Start game'}</button></div>`
+    ${host ? `<div class="sticky-act"><button class="f-btn f-btn--primary${n < 5 || list.error ? " is-off" : ""}" data-a="start"${n < 5 || list.error ? " aria-disabled=\"true\"" : ""}>${m.roles === 'app' ? `Deal ${n} roles` : 'Start game'}</button></div>`
     : '<div class="empty">Waiting for the Host to start…</div>'}`;
 }
 
@@ -405,11 +408,11 @@ function advancedBlock(v, n) {
   const m = v.mode;
   const list = roleList(Math.max(5, Math.min(10, n)), v.settings);
   const seats = v.players.map((p, i) => `<li><span class="n">${p.watch ? '–' : i + 1}</span><span class="who">${esc(p.name)}${p.host ? ' <small class="muted">Host</small>' : ''}${p.phoneless ? ' <small class="muted">no phone</small>' : ''}</span>
-      <button type="button" class="icon-btn" data-a="move" data-id="${p.id}" data-dir="up" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>${ui('caret-down', 'flip-up')}</button>
-      <button type="button" class="icon-btn" data-a="move" data-id="${p.id}" data-dir="down" aria-label="Move ${esc(p.name)} down" ${i === v.players.length - 1 ? 'disabled' : ''}>${ui('caret-down')}</button></li>`).join('');
+      <button type="button" class="f-btn f-btn--secondary ico" data-a="move" data-id="${p.id}" data-dir="up" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>${ui('caret-down', 'flip-up')}</button>
+      <button type="button" class="f-btn f-btn--secondary ico" data-a="move" data-id="${p.id}" data-dir="down" aria-label="Move ${esc(p.name)} down" ${i === v.players.length - 1 ? 'disabled' : ''}>${ui('caret-down')}</button></li>`).join('');
   const pieces = m.play === 'hybrid' ? `<div class="pieces">${Object.entries(PIECE_TEXT).map(([k, [t]]) => `<div class="piece"><span>${t}</span><span class="seg mini">${['app', 'physical'].map((x) => `<button type="button" data-a="piece" data-k="${k}" data-v="${x}" aria-pressed="${m[k] === x}">${x === 'app' ? 'In the app' : 'Physical'}</button>`).join('')}</span></div>`).join('')}</div>` : '';
   const house = HOUSE.map(([k, t, d]) => `<label class="toggle ${v.house[k] ? 'is-on' : ''}"><input type="checkbox" data-a="houseSet" data-k="${k}" ${v.house[k] ? 'checked' : ''}><span><b>${t}</b><span class="muted">${d}</span></span></label>`).join('');
-  const sel = (k, o) => `<select data-a="houseSel" data-k="${k}">${o.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  const sel = (k, o) => `<select class="f-select" data-a="houseSel" data-k="${k}">${o.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const guide = m.roles === 'physical' && n >= 5 && !list.error ? cardGuideBlock(n, v.settings, v.house) : '';
   return `<h3 class="cs-adv-h">House rules</h3><p class="muted">All off unless you turn them on. With them off, you play the classic game. They lock in when you deal.</p>
     <div class="settings">${house}
@@ -419,7 +422,7 @@ function advancedBlock(v, n) {
     ${pieces ? `<h3 class="cs-adv-h">Real cards or the app</h3>${pieces}` : ''}
     ${m.play !== 'phone' ? '<p class="muted">Real cards: <a href="/print.html" target="_blank" rel="noopener">print the card guide or the Quest Night cards</a>. The Host enters anything physical and never sees a secret.</p>' : ''}
     <h3 class="cs-adv-h">Seat order</h3><p class="muted">The crown moves in seat order. Match it to how everyone is sitting.</p>
-    <ul class="seat-list">${seats}</ul><div class="btn-row"><button type="button" class="btn ghost" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button></div>${guide}`;
+    <ul class="seat-list">${seats}</ul><div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button></div>${guide}`;
 }
 
 // ---- carousel actions
@@ -462,9 +465,9 @@ function savedMenu(id) {
   const p = S.saved.find((x) => x.id === id); if (!p) return;
   let nameEl = null; // the sheet closes before onClick runs, so keep the input itself
   const dlg = openSheet({ title: p.name, cls: 'saved-sheet',
-    bodyHtml: `<label class="field"><span>Name</span><input id="sv-name" maxlength="24" value="${esc(p.name)}"></label>`,
+    bodyHtml: `<label class="f-field"><span class="f-label">Name</span><input class="f-input" id="sv-name" maxlength="24" value="${esc(p.name)}"></label>`,
     buttons: [{ label: 'Save', onClick: () => { const nm = (nameEl?.value || '').trim().slice(0, 24); if (nm) { p.name = nm; persistSaved(); render(); } } },
-      { label: 'Delete', cls: 'ghost danger', close: false, onClick: () => { const b = document.querySelector('.saved-sheet .danger'); if (b?.dataset.sure) { S.saved = S.saved.filter((x) => x.id !== id); persistSaved(); dlg.close(); render(); } else if (b) { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; } } }] });
+      { label: 'Delete', cls: 'ghost danger', close: false, onClick: () => { const b = document.querySelector('.saved-sheet .f-btn--danger'); if (b?.dataset.sure) { S.saved = S.saved.filter((x) => x.id !== id); persistSaved(); dlg.close(); render(); } else if (b) { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; } } }] });
   nameEl = document.getElementById('sv-name');
 }
 function savePresetNow() {
@@ -517,10 +520,10 @@ function steppersHtml(n, settings, host) {
   const why = (r) => r.plus.disabled && host && r.value < r.max;
   const last = {}; for (const r of m.rows) if (why(r)) last[r.plus.reason] = r.key; // each reason shown once, under the last row it applies to
   const row = (r) => `<div class="step-row a-${r.side}"><span class="rs-ico">${glyph(r.icon)}</span><span class="step-text"><b>${r.label}</b><small>${esc(r.blurb)}</small></span>
-      <span class="step-ctl"><button type="button" class="icon-btn" data-a="step" data-k="${r.key}" data-d="-1" aria-label="Remove ${esc(r.label)}" ${r.minus.disabled ? 'disabled' : ''}>${ui('minus')}</button><b aria-live="polite">${r.value}</b>
-      <button type="button" class="icon-btn" data-a="step" data-k="${r.key}" data-d="1" aria-label="Add ${esc(r.label)}" ${r.plus.disabled ? 'disabled' : ''}>${ui('plus')}</button></span></div>${why(r) && last[r.plus.reason] === r.key ? `<p class="step-why" role="note">${esc(r.plus.reason)}</p>` : ''}`;
+      <span class="step-ctl f-stepper"><button type="button" class="f-stepper__btn" data-a="step" data-k="${r.key}" data-d="-1" aria-label="Remove ${esc(r.label)}" ${r.minus.disabled ? 'disabled' : ''}>${ui('minus')}</button><b class="f-stepper__value" aria-live="polite">${r.value}</b>
+      <button type="button" class="f-stepper__btn" data-a="step" data-k="${r.key}" data-d="1" aria-label="Add ${esc(r.label)}" ${r.plus.disabled ? 'disabled' : ''}>${ui('plus')}</button></span></div>${why(r) && last[r.plus.reason] === r.key ? `<p class="step-why" role="note">${esc(r.plus.reason)}</p>` : ''}`;
   const fill = (f) => `<div class="step-row is-fill a-${f.side}"><span class="rs-ico">${glyph(f.icon)}</span><span class="step-text"><b>${esc(f.label)}</b><small>Fills the rest</small></span>
-      <span class="step-ctl"><button type="button" class="icon-btn" disabled aria-label="${esc(f.label)}: ${esc(f.reason)}">${ui('minus')}</button><b>${f.count}</b><button type="button" class="icon-btn" disabled aria-label="${esc(f.label)}: ${esc(f.reason)}">${ui('plus')}</button></span></div>`;
+      <span class="step-ctl f-stepper"><button type="button" class="f-stepper__btn" disabled aria-label="${esc(f.label)}: ${esc(f.reason)}">${ui('minus')}</button><b class="f-stepper__value">${f.count}</b><button type="button" class="f-stepper__btn" disabled aria-label="${esc(f.label)}: ${esc(f.reason)}">${ui('plus')}</button></span></div>`;
   return `<div class="steppers">${m.rows.map(row).join('')}${m.fills.map(fill).join('')}</div>${m.error ? `<p class="note is-warn" role="alert">${ui('warning')} ${esc(m.error)}</p>` : ''}`;
 }
 
@@ -624,7 +627,7 @@ function roundTable(v) {
 // The big button at the bottom of the phone, with the Host's skip chip: hostNav says what it reads and does.
 function dock(v) {
   const nav = hostNav(v, S.ui); if (!nav) return '';
-  return `<div class="sticky-act dock"><button type="button" class="btn big ${nav.disabled ? 'disabled' : ''}" data-a="dockGo" ${nav.disabled ? 'disabled aria-disabled="true"' : ''}>${esc(nav.label)}</button>${nav.skip ? `<button type="button" class="btn ghost chip" data-a="dockSkip">${esc(nav.skip.label)}</button>` : ''}</div>`;
+  return `<div class="sticky-act dock"><button type="button" class="f-btn f-btn--primary" data-a="dockGo" ${nav.disabled ? 'disabled aria-disabled="true"' : ''}>${esc(nav.label)}</button>${nav.skip ? `<button type="button" class="f-btn f-btn--secondary chip" data-a="dockSkip">${esc(nav.skip.label)}</button>` : ''}</div>`;
 }
 
 function stage(v) {
@@ -639,7 +642,7 @@ function stage(v) {
     return `<section class="stage reveal-stage"><h1 class="phase-title">Your secret card</h1>
       ${say('Shield your screen before you hold the card to see it.')}
       ${cardView(v, true)}
-      ${ready ? '<p class="muted center">Waiting for the others to read their cards…</p>' : '<button class="btn big" data-a="ready">I’m ready</button>'}
+      ${ready ? '<p class="muted center">Waiting for the others to read their cards…</p>' : '<button class="f-btn f-btn--primary" data-a="ready">I’m ready</button>'}
       ${D}</section>`;
   }
   if (v.phase === 'propose') {
@@ -669,7 +672,7 @@ function stage(v) {
       const head = `<h1 class="phase-title">The party rides out</h1>${say(`${names(v, g.team)}: each take one Success and one Sabotage card and play one face down. The leader shuffles them and turns them over.`)}`;
       if (!host) return `<section class="stage">${head}</section>`;
       return `<section class="stage">${head}<p class="note">How many Sabotage cards were turned up?${g.needs[g.quest] === 2 ? ' This quest needs two to fail.' : ''}</p>
-        <div class="btn-row wrap big-nums">${Array.from({ length: g.team.length + 1 }, (_, i) => `<button class="btn ${S.ui.fails === i ? '' : 'ghost'}" data-a="questResult" data-v="${i}" aria-pressed="${S.ui.fails === i}">${i}</button>`).join('')}</div>${D}</section>`;
+        <div class="f-btn-row big-nums">${Array.from({ length: g.team.length + 1 }, (_, i) => `<button class="f-btn f-btn--secondary" data-a="questResult" data-v="${i}" aria-pressed="${S.ui.fails === i}">${i}</button>`).join('')}</div>${D}</section>`;
     }
     const onIt = g.team.includes(me.id);
     if (!onIt) return `<section class="stage"><h1 class="phase-title">The party rides out</h1>${say(`${names(v, g.team)} are choosing their cards in secret.`)}${D}</section>`;
@@ -706,7 +709,7 @@ function over(v) {
   return `<section class="winner a-${side}">${art(side === 'good' ? 'chalice' : 'evil')}<h1>${side === 'good' ? 'The Loyal Servants of Arthur win' : 'The Minions of Mordred win'}</h1>
       <p class="say">${why}</p>${won}</section>
     ${roles ? `<section class="stage"><h2 class="block-title">Who was who</h2><ul class="roles-list">${roles}</ul></section>` : '<section class="stage"><p class="say">Everyone, turn your cards over.</p></section>'}
-    ${me?.host ? '<div class="sticky-act"><button class="btn big" data-a="restart">Play again</button><button class="btn ghost" data-a="again">Change setup first</button></div>' : v.kind === 'screen' ? '' : '<p class="muted center">The Host can start another game.</p>'}`;
+    ${me?.host ? '<div class="sticky-act"><button class="f-btn f-btn--primary" data-a="restart">Play again</button><button class="f-btn f-btn--secondary" data-a="again">Change setup first</button></div>' : v.kind === 'screen' ? '' : '<p class="muted center">The Host can start another game.</p>'}`;
 }
 
 // A deterministic cosmetic shuffle (so a re-render keeps the same order): the table sees how many sabotage cards
@@ -824,9 +827,9 @@ function hostControls(v) {
   if (v.phase === 'quest' && v.mode.cards === 'app') idle = seats.filter((p) => g.team.includes(p.id) && !g.played.includes(p.id));
   const skipText = { reveal: 'Mark ready', vote: 'Skip', quest: 'Skip' }[v.phase];
   return `<h3 class="sub">This phase</h3>
-    ${idle.length ? `<ul class="dash-list">${idle.map((p) => `<li><span class="who">${esc(p.name)} <small class="muted">waiting</small></span><span class="btn-row"><button class="btn ghost sm" data-a="nudge" data-id="${p.id}">Nudge</button><button class="btn ghost sm" data-a="skip" data-id="${p.id}">${skipText}</button></span></li>`).join('')}</ul>` : ''}
-    <div class="btn-row wrap">${v.phase === 'reveal' ? '<button class="btn ghost" data-a="skipReveal">Start the first quest</button>' : ''}
-    ${v.phase === 'propose' ? '<button class="btn ghost" data-a="skip">Pass the crown</button>' : ''}${v.phase === 'lantern' ? '<button class="btn ghost" data-a="skip">Skip the lantern</button>' : ''}</div>
+    ${idle.length ? `<ul class="dash-list">${idle.map((p) => `<li><span class="who">${esc(p.name)} <small class="muted">waiting</small></span><span class="f-btn-row"><button class="f-btn f-btn--secondary sm" data-a="nudge" data-id="${p.id}">Nudge</button><button class="f-btn f-btn--secondary sm" data-a="skip" data-id="${p.id}">${skipText}</button></span></li>`).join('')}</ul>` : ''}
+    <div class="f-btn-row">${v.phase === 'reveal' ? '<button class="f-btn f-btn--secondary" data-a="skipReveal">Start the first quest</button>' : ''}
+    ${v.phase === 'propose' ? '<button class="f-btn f-btn--secondary" data-a="skip">Pass the crown</button>' : ''}${v.phase === 'lantern' ? '<button class="f-btn f-btn--secondary" data-a="skip">Skip the lantern</button>' : ''}</div>
     <p class="muted">A skipped vote counts as Reject, and a skipped card counts as Success. Every skip goes in the log, and every phone is told when you undo.</p>
     ${v.moderator ? `<h3 class="sub">The deal (only you see this)</h3><ul class="roles-list">${seats.map((p) => { const r = v.moderator.roles[p.id]; return r ? `<li class="a-${r.side}">${glyph(r.icon)}<span><b>${esc(p.name)}</b><small>${esc(r.name)}</small></span></li>` : ''; }).join('')}</ul>` : ''}`;
 }
@@ -836,17 +839,17 @@ function hostPane(v) {
   const script = g ? `${scriptHtml(phaseScript(v))}<details class="faq-q"><summary>Opening script (eyes closed)</summary>${scriptHtml(openingScript(g.roleSet, !!g.lantern))}</details>`
     : `<p class="muted">Once the game starts, the lines to read out for each phase show here.</p>`;
   const toggle = `<label class="toggle fx-opt ${fx.isUserOn() ? 'is-on' : ''}"><input type="checkbox" data-a="fxSet" ${fx.isUserOn() ? 'checked' : ''}><span><b>Animations</b><span class="muted">Reveal and victory animations on this device. Always off if your device asks for reduced motion.</span></span></label>`;
-  const tools = `<div class="btn-row wrap"><button type="button" class="btn ghost" data-a="roles">Roles in this game</button>${v.phase !== 'lobby' ? '<button type="button" class="btn ghost" data-a="restartAsk">Restart game</button>' : ''}</div>`;
+  const tools = `<div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="roles">Roles in this game</button>${v.phase !== 'lobby' ? '<button type="button" class="f-btn f-btn--secondary" data-a="restartAsk">Restart game</button>' : ''}</div>`;
   return T.hostPane(v, toggle + tools + hostControls(v), script);
 }
 
 // ---------------------------------------------------------------- shared table screen (TV / laptop)
 function tableScreen(v) {
   const g = v.game;
-  const head = `<header class="appbar"><span class="appbar-mark">${art('crown')}</span><div class="appbar-title">Quest Night <span class="code">${esc(v.code)}</span></div>${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(PHASE[v.phase]?.[1] || 'crown')}<span class="pb-t">${PHASE[v.phase]?.[0] || ''}</span></span></header>`;
-  if (!g) return `${head}<main class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(', ') || 'Nobody yet.'}</p></main>`;
+  const head = stdHeader({ title: `Quest Night <span class="code">${esc(v.code)}</span>`, actions: `${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(PHASE[v.phase]?.[1] || 'crown')}<span class="pb-t">${PHASE[v.phase]?.[0] || ''}</span></span>` });
+  if (!g) return `${head}<main id="main" class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(', ') || 'Nobody yet.'}</p></main>`;
   const lines = phaseScript(v).slice(0, 2);
-  return `${head}<div class="layout is-screen"><main class="col col-main wrap game">${track(v)}${roundTable({ ...v, me: null })}${v.phase === 'over' ? over(v) : `<section class="stage"><p class="say">${esc(lines.join(' '))}</p></section>`}${lastReveals(v)}</main>
+  return `${head}<div class="layout is-screen"><main id="main" class="col col-main wrap game">${track(v)}${roundTable({ ...v, me: null })}${v.phase === 'over' ? over(v) : `<section class="stage"><p class="say">${esc(lines.join(' '))}</p></section>`}${lastReveals(v)}</main>
     <aside class="col col-log">${T.logPane(v, chronicle(v))}</aside><aside class="col col-side">${T.chatPane(v, true)}</aside></div>`;
 }
 
@@ -977,7 +980,7 @@ $app.addEventListener('click', (e) => {
 function showQr(link, code) {
   const o = document.createElement('div');
   o.className = 'qr-full'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Join QR code');
-  o.innerHTML = `<div class="qr-card">${qrSvg(link, `QR code to join room ${code}`)}<p class="room-code">${esc(code)}</p><p class="muted">Scan to join, or enter the room code.</p><button type="button" class="btn ghost">Close</button></div>`;
+  o.innerHTML = `<div class="qr-card">${qrSvg(link, `QR code to join room ${code}`)}<p class="room-code">${esc(code)}</p><p class="muted">Scan to join, or enter the room code.</p><button type="button" class="f-btn f-btn--secondary">Close</button></div>`;
   const close = () => { document.removeEventListener('fullscreenchange', onFs); document.removeEventListener('keydown', onKey); if (document.fullscreenElement === o) document.exitFullscreen?.().catch(() => {}); o.remove(); };
   const onFs = () => { if (!document.fullscreenElement) close(); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -1053,7 +1056,7 @@ async function act(a, el) {
     case 'step': { const msg = stepMessage(rolesSeatsLobby(), S.view.settings, d.k, +d.d, !!S.view.me?.host); if (msg) send(msg); else if (S.view.me?.host) toast('That change doesn’t fit this table.'); return; }
     case 'restart': send({ type: 'restart' }); return;
     case 'restartAsk': restartAsk(); return;
-    case 'start': if (el.classList.contains('disabled')) { toast('Add players or change the roles before you start.'); return; } send({ type: 'start' }); return;
+    case 'start': if (el.getAttribute("aria-disabled") === "true") { toast('Add players or change the roles before you start.'); return; } send({ type: 'start' }); return;
     case 'vote': haptic(15); send({ type: 'vote', approve: d.v === '1' }); return;
     case 'play':
       // Same buzz and same next screen for both buttons; a Loyal Servant's Sabotage counts as Success (the room enforces it too).

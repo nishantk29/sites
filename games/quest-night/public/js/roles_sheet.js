@@ -42,5 +42,5 @@ export function rolesPanelHtml(info, esc, glyph, buttonLabel) {
   const intro = `${info.seats} players. Every phone shows this same list.`;
   return `<section class="stage roles-panel" aria-labelledby="rp-h"><h1 class="phase-title" id="rp-h" tabindex="-1">Roles in this game</h1><p class="rp-sub">${esc(intro)}</p>${rolesSheetBody(info, esc, glyph)}
     <p class="muted rp-foot">This is what’s in the game, not who has what.</p>
-    <div class="sticky-act"><button type="button" class="btn big" data-a="rolesSeen">${esc(buttonLabel)}</button></div></section>`;
+    <div class="sticky-act"><button type="button" class="f-btn f-btn--primary" data-a="rolesSeen">${esc(buttonLabel)}</button></div></section>`;
 }

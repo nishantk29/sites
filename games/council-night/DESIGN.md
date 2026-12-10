@@ -1,64 +1,40 @@
 # The Gilded Chamber design
 
-The Gilded Chamber wears the Game Night family look, as Last Letter does: warm paper, ink text and outlines, hard offset shadows, Geist in 900 weight for headings. It keeps one colour of its own, a gold accent (the gilded-chamber palette colour), and two team colours for the game itself (Loyalist blue, Syndicate red). It uses the family kit (`packages/game-kit`): do not edit `public/family.css` or the Geist copy here; run `npm run sync-kit` from the repo root. `test/design.test.js` and `test/restyle.test.js` enforce what follows.
+The Gilded Chamber is on the Game Night design standard (`docs/design-standard.md`, adopted 2026-12-10, with no exceptions). The kit (`packages/game-kit/family.css`) draws the page shell, the header with "All games" and "Help", the buttons, fields, cards, sheets, type, and the 404, error, rules, FAQ, help and print pages. The game keeps only its own colours, its low-opacity sun behind the page, and its role and card art. Do not edit `public/family.css` or the Geist copy here; change the kit and run `npm run sync-kit` from the repo root. `scripts/design-standard-check.mjs` (run by the root `npm test`), `test/design.test.js` and `test/restyle.test.js` enforce what follows.
 
 ## Tokens
 
-The family's five variables sit on `:root` in the theme block at the end of `public/styles.css`. Dark follows the system scheme (`prefers-color-scheme`); low-light mode (`html[data-dim="1"]`, the switch in the footer and the game bar) is a darker, softer paper for dim rooms, whatever the system says.
+The game sets the kit's five variables on `:root` in the theme block at the end of `public/styles.css`, and nothing else on `:root`. Dark follows the system scheme; low-light mode (`html[data-dim="1"]`, the switch in the footer and the game bar) is a darker paper for dim rooms, whatever the system says. Those two override only `--f-bg` and `--f-ink`.
 
-| Variable | Light | Dark | Low light | Notes |
-| --- | --- | --- | --- | --- |
-| `--f-accent` | `#E39A01` | same | same | The game's colour. Fill of the one primary button and the one hero card, always with a 3px ink outline. |
-| `--f-on-accent` | `#1B1A17` | same | same | Text on the accent, 7.4:1. |
-| `--f-display-font` | `"Geist"` | same | same | Geist for display and UI. No other face on the web pages. |
-| `--f-bg` | `#F4EFE6` | `#171613` | `#0E0D0B` | Paper. |
-| `--f-ink` | `#1B1A17` | `#F1EBDF` | `#D9D2C4` | Text, outlines, shadows, focus ring. |
-| `--paper-2` | `#EAE4D7` | `#24221D` | `#1A1915` | Cards and panels. |
-| `--muted` | `#4D4A42` | `#B9B2A4` | `#A39C8E` | Secondary text. |
-| `--f-danger` | `#B42318` | `#F26B66` | `#F26B66` | Darkened in light: the kit red is too light on paper. |
-| `--reform-fill`, `--cabal-fill` | `#2F5A8A`, `#8A1913` | same | same | The boards, policy tiles, Aye and Nay, and the winner card, with `--on-fill` (`#FFF8EC`) text. |
-| `--town`, `--mafia` | `#2F5A8A`, `#8A1913` | `#A9C8F0`, `#FF9C8C` | as dark | Team names and marks in text. |
+| Variable | Light | Dark | Low light |
+| --- | --- | --- | --- |
+| `--f-accent` | `#E39A01` | same | same |
+| `--f-on-accent` | `#1B1A17` | same | same |
+| `--f-display-font` | `"Geist"` | same | same |
+| `--f-bg` | `#F4EFE6` | `#171613` | `#0E0D0B` |
+| `--f-ink` | `#1B1A17` | `#F1EBDF` | `#D9D2C4` |
 
-The older names (`--room`, `--candle`, `--smoke`, `--brass` and so on) are aliases of these, so the shared components read the same tokens. `scripts/contrast.mjs` (also run by `test/design.test.js`) computes every text pair in all three modes: each is at least 4.5:1. The ink outline on the paper is far above 3:1 in every mode.
+Everything else is the kit's: `--f-muted`, `--f-surface`, `--f-wash`, `--f-danger-ink`, spacing, type sizes, shadows and motion. The two team colours belong to the card art: `--reform-fill` (`#2F5A8A`) and `--cabal-fill` (`#8A1913`) with `--on-fill` text are set on the game's own containers, not `:root`, and the team text colours `--town` and `--mafia` are those fills mixed with the ink. `scripts/contrast.mjs` (also run by `test/design.test.js`) computes the same mixes and checks every text pair at 4.5:1 or better in all three modes.
 
 ## Look
 
-- Surfaces (the steps of the game, the rules, panels, the boards) have a 3px ink border, 4px corners (`--f-r-inset`) and a hard `5px 5px 0` ink shadow (`--lift-2`). No blur, no gradients, no glows, no side stripes.
-- The hero is the one gold card on a page: the home title, How to play, Questions and answers, the join form and the error pages. The boards and the winner card are filled in their team colour instead.
-- Headings are Geist 900 with tight tracking. Labels are sentence case, with no exclamation marks. Named house rules (Phase Timer, Table Tools and so on) keep their capitals because the FAQ and the setup refer to them by name.
-- Buttons are the family's three looks only: filled primary (one per screen), outlined secondary, red-outlined danger. 3px outline, 4px corners, weight 700, never a pill. Disabled is a dashed outline.
-- Fields have a 3px ink border, 4px corners and a 52px height. Taps are at least 44px. The focus ring is 3px ink.
-- The tab bar and the game bar are paper with a 3px ink rule; the current tab is filled with ink.
-- The card art (role cards, ballots, policy tiles, card backs) is the game's printed deck, drawn in `card_art.js`, and keeps its own sunburst design so the phone cards match the printed ones.
-- The game's mark is the Boss mask: big in the home hero, small and still in the game bar.
+- Every page is the kit's: the standard header, `f-wrap` with a lead pane (the gold `f-hero`) and a side pane of `f-box f-card` sections, and the kit footer holding the low-light switch and Credits.
+- Buttons are `f-btn` with one of the three looks: primary (one per screen), secondary, danger. Old hook classes (`gs-pri`, `roles-chip`, `err-link`) stay only as hooks for behaviour and tests; they never restyle the button.
+- Fields are `f-field`, `f-label`, `f-input`; steppers are `f-stepper`; sheets are `f-sheet`; the FAQ is `f-faq`; the rules are `f-rules`; tables are `f-table`.
+- In a game, the header's actions slot holds the Roles chip, the low-light switch and the phase. On a phone they get their own row under the bar.
+- The card art (role cards, ballots, policy tiles, card backs) is drawn in `card_art.js` and keeps its own colours and sunburst so the phone cards match the printed deck.
+- The sun behind the page (`.bg-scene` in `redesign.css`) is the ambient background: low opacity, transform only, off under reduced motion and on the table screen.
 
-## Every screen
+## Game layout
 
-Each page is a lead pane and a side pane (`.duo`, `.pane.lead`, `.pane.side`, in `transit.css`).
-
-- Phones: one column, in reading order. The main button sits in a paper dock with a hard top edge, fixed above the tab bar.
-- From 60rem wide, and on a phone held sideways (`(orientation:landscape) and (min-width:40rem) and (max-height:36rem)`), the panes sit side by side in a 76rem frame. On the home, join and error pages the hero fills the left height; the controls are on the right with the main button at the bottom.
-- In a game below 1100px the lead pane is the boards and the round table, and the side pane is the current step with its main button. At 1100px and up the page already has three columns (log, table, chat and tools), so the table column stacks the step above the boards and the main button stays in view.
-- The host's setup steps split the same way: the step's heading on the left, its controls and the dock on the right.
-- On a phone held sideways the docks stop pinning (there is too little height) and sit at the end of the side pane.
-- The TV table screen is the three-column layout without a dock or tab bar. Print pages keep their own sheet (`print.css`): a paper bar with the family buttons, and the card faces in their print fonts.
-
-## Header
-
-The top bar with the "All games" link back to the Game Night hub is one block: `topBar()` in `public/js/app.js` and the "Header block" in `public/transit.css`, both marked. It is a single quiet 44px link, so the shared family header can replace it later without touching the rest of the page. Inside a game the game bar replaces it.
+The game's own parts (boards, round table, steps, tabs, chat, tools) keep their layout in `transit.css`: a lead pane (boards and table) and a side pane (the current step and its main button), side by side from 60rem, three columns (log, table, chat and tools) from 1100px. The host's setup steps use the same split.
 
 ## Motion
 
-- The one standout moment on the home page is the Boss mask: a tap tilts it and it blinks once now and then. Each plays once and stops; nothing loops.
-- Steps rise 12px and fade in on the kit's ease, at most 280ms. Button presses scale to .97. Only transform and opacity move.
+- Steps rise and fade on the kit's `--f-ease` in `--f-dur-fast`. Presses use the kit's `--f-press` and `--f-press-scale`. Only transform and opacity move; nothing in the UI runs over 400ms.
 - Arriving from the hub is a single 300ms fade of the page.
 - Under `prefers-reduced-motion`, or with Animations off in Table Tools (`html.fx-off`), nothing moves.
 
 ## Offline
 
-`public/sw.js` precaches every served file. Its `VERSION` is a content hash: run `node scripts/stamp-sw.mjs` from this folder after any change under `public/`. After changing `src/error-page.js` or the error screen, run `node scripts/build-404.mjs` to rebuild `public/404.html`.
-
-## Exceptions
-
-- The accent stays gold in dark and low light, as Last Letter's teal does.
-- The printed cards (`print.css`, `card_art.js`) keep their poster faces and sunburst art; they are print artwork, not page UI.
+`public/sw.js` precaches every served file. Its `VERSION` is a content hash: run `node scripts/stamp-sw.mjs` from this folder after any change under `public/`. After changing `src/error-page.js` or the error screen, run `node scripts/build-404.mjs` first to rebuild `public/404.html`.

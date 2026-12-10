@@ -86,7 +86,7 @@ export function makeSetup({ S, send, store, render, esc, ui, art, toast, openShe
     return `<section class="gs gs-guest" aria-label="Setup"><h1 class="gs-h" tabindex="-1">Who’s playing?</h1><p class="gs-code"><span>Room <b>${esc(v.code)}</b></span></p>
       <section class="gs-block"><p class="gs-grp">${n} ${n === 1 ? 'member' : 'members'}</p><ul class="gs-chips">${list}</ul></section>
       <p class="gs-note">The host is choosing the table rules and will deal when everyone is here.</p>
-      <button type="button" class="gs-sec" data-a="roles">Roles in this game</button><p class="gs-callout">Waiting for the host to start…</p></section>`;
+      <button type="button" class="f-btn f-btn--secondary gs-sec" data-a="roles">Roles in this game</button><p class="gs-callout">Waiting for the host to start…</p></section>`;
   }
 
   function html(v) {
