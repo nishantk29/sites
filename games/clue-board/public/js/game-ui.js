@@ -1,6 +1,6 @@
 // The play screens, drawn from a view (engine.viewOf via room.viewFor). The same code draws the Host's console, a player's
 // phone, the TV screen and the one-phone game. api = { send(msg), local, buzzAs(unitId) }.
-import { h, money, field, drafts } from './dom.js';
+import { h, money, field, drafts, screen } from './dom.js';
 import { buzz } from '../rooms/device.js';
 
 const nameOf = (g, id) => g.units.find((u) => u.id === id)?.name ?? '';
@@ -153,7 +153,8 @@ function overScreen(g, st, api) {
     api.home ? btn('Clue Board home', api.home) : null);
 }
 
-export function gameScreen(st, api) {
+// top: the room bar and notes app.js adds above the game; side: what it adds under the scores.
+export function gameScreen(st, api, { top = [], side = [] } = {}) {
   const g = st.game; const host = st.role === 'host'; const me = st.me?.unit;
   const canPick = g.phase === 'board' && (host || (me && me === g.control));
   const key = g.cur ? `${g.round}:${g.cur.col}:${g.cur.row}` : g.phase.startsWith('final') ? 'final' : 'none';
@@ -167,6 +168,6 @@ export function gameScreen(st, api) {
   else if (g.phase === 'reveal') body = revealScreen(g, st, api);
   else if (g.phase === 'over') body = overScreen(g, st, api);
   else body = finalScreen(g, st, api);
-  return h('main', { class: `wrap game role-${st.role}` }, h('p', { class: 'round' }, g.phase.startsWith('final') ? 'Final round' : g.phase === 'over' ? 'Final scores' : `Round ${g.round + 1} of ${g.rounds}`),
-    scores(g, me), body, host && g.phase !== 'over' ? hostTools(g, api) : null);
+  return screen([h('p', { class: 'round' }, g.phase.startsWith('final') ? 'Final round' : g.phase === 'over' ? 'Final scores' : `Round ${g.round + 1} of ${g.rounds}`), body],
+    [scores(g, me), host && g.phase !== 'over' ? hostTools(g, api) : null, side], { play: true, top: top.length ? top : null, cls: `game role-${st.role}` });
 }

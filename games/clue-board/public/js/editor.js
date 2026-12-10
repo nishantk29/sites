@@ -1,6 +1,6 @@
 // Board editor: your own categories and final clues, saved in this browser. Starter categories can be switched in or out
 // of the pool; yours can be edited, deleted, exported and imported as JSON.
-import { h, field, drafts } from './dom.js';
+import { h, field, drafts, screen } from './dom.js';
 import { custom, off } from './store.js';
 import { clean, validCategory, validFinal, LIMITS } from './content.js';
 import { ROWS } from './engine.js';
@@ -59,13 +59,13 @@ export function editorScreen(starter, { back, redraw, fresh = [] }) {
   if ('ed-json' in drafts) io.value = drafts['ed-json'];
   io.addEventListener('input', () => { drafts['ed-json'] = io.value; });
   const ioMsg = h('p', { class: 'muted', role: 'status' }, '');
-  const el = h('main', { class: 'wrap' }, h('h2', { class: 'screen-title' }, 'Edit clues'),
+  const el = screen([h('h2', { class: 'screen-title' }, 'Edit clues'),
     h('p', { class: 'lede' }, 'Tick the categories and final clues you want in your games. Each round uses 6 categories, and each game uses one final clue. Clues you add are saved in this browser only.'),
     h('h3', { class: 'sub' }, 'Categories'),
     h('ul', { class: 'elist' }, starter.categories.map((c) => row(c.name, c.name, 'Built in')), fresh.map((c) => row(c.name, c.name, 'Fresh')),
       mine.categories.map((c) => row(c.name, c.name, 'Yours', () => { mine.categories.splice(mine.categories.indexOf(c), 1); save(); }, () => { editing = { kind: 'category', c }; redraw(); }))),
-    editing?.kind === 'category' ? form(editing.c, 'category') : h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => { editing = { kind: 'category' }; redraw(); } }, 'Add a category'),
-    h('h3', { class: 'sub' }, 'Final clues'),
+    editing?.kind === 'category' ? form(editing.c, 'category') : h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => { editing = { kind: 'category' }; redraw(); } }, 'Add a category')],
+    [h('h3', { class: 'sub' }, 'Final clues'),
     h('ul', { class: 'elist' }, starter.finals.map((f) => row(f.category, `final:${f.category}`, 'Built in')),
       mine.finals.map((f) => row(f.category, `final:${f.category}`, 'Yours', () => { mine.finals.splice(mine.finals.indexOf(f), 1); save(); }, () => { editing = { kind: 'final', c: f }; redraw(); }))),
     editing?.kind === 'final' ? form(editing.c, 'final') : h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => { editing = { kind: 'final' }; redraw(); } }, 'Add a final clue'),
@@ -83,7 +83,7 @@ export function editorScreen(starter, { back, redraw, fresh = [] }) {
           custom.save(mine); redraw();
         } catch { ioMsg.textContent = 'Couldn’t read that text. Paste everything that Copy my clues gave you, with nothing added.'; }
       } }, 'Add pasted clues')),
-    h('div', { class: 'spacer' }), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: back }, 'Done'));
+    h('div', { class: 'spacer' }), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: back }, 'Done')]);
   return el;
 }
 let editing = null;
