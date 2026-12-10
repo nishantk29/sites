@@ -1,17 +1,5 @@
 [
   {
-    "app": "games/bluff-dice",
-    "rule": "own-button",
-    "note": "js/app.js",
-    "count": 1
-  },
-  {
-    "app": "games/bluff-dice",
-    "rule": "own-button",
-    "note": "js/online.js",
-    "count": 1
-  },
-  {
     "app": "games/brass-wallet",
     "rule": "forbidden-root-var",
     "note": "styles.css",

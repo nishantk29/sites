@@ -26,7 +26,7 @@ The page follows the system colour scheme. There is no toggle.
 - Buttons: the three family looks. Filled gold primary (52px), outlined secondary, red-outlined danger; 3px ink border, 4px corner, weight 700, sentence case. Small controls (Remove, Up, Down, Fewer, More, Menu, the six faces) are secondary buttons at 44px. A chosen face takes the primary fill, as the hub's pressed filters do. Each face button shows a small die (22px, hidden from screen readers) beside the word.
 - The raise button names the bid it places ("Bid 4 fives"). When the pick is not a legal raise it stays in place, marked `aria-disabled`, and a polite live line under it says "Go higher than the current bid."
 - "I'm playing too" is a toggle button with `aria-pressed` and a fixed label; an ink-filled box beside the label shows it is on.
-- One accent surface per screen: the `.hero` card (gold, 3px ink outline, `5px 5px 0` ink shadow, dark text). Home, winner, cup and 404 pages use it for the title; the play screen uses it for the line of play (an `h1`) and the current bid.
+- One accent surface per screen: the kit's `.f-hero` card (gold, 3px ink outline, `5px 5px 0` ink shadow, dark text). Home, winner, cup and 404 pages use it for the title; the play screen uses it for the line of play (an `h1`) and the current bid.
 - No kicker labels above headings, and no footer. Home and game over each have one "All games" link to the Game Night hub.
 - Other surfaces (`.sheet`, `.qr`, dice) use the same outline and a hard shadow. No blur, no gradients anywhere.
 - Focus ring: 3px ink, offset 3px. Taps 44px minimum.
@@ -35,12 +35,12 @@ The page follows the system colour scheme. There is no toggle.
 
 ## Every screen
 
-Each page is a lead pane and a side pane inside `.wrap`, the same structure as Last Letter and Table Questions.
+Each page follows the shared design standard (`docs/design-standard.md`): a lead pane (`.f-pane--lead`) and a side pane (`.f-pane--side`) inside `.f-wrap`, with `.f-wrap--play` on the play screen.
 
 - Phones (from 360px): the panes stack, lead first, in a 40rem column. The actions sit in a `.dock` that sticks to the bottom of the screen.
 - From 60rem wide, and on a phone held sideways (landscape, at least 40rem wide, at most 36rem tall): the panes sit side by side in a 76rem frame, 5fr lead to 6fr side; the play screen is 6fr to 5fr and stretches to the full height. The lead pane is sticky (static on the play screen). The dock is static and a spacer pushes the actions to the bottom of the side pane.
 - From 60rem, the home, game over and cup heroes fill the screen height with the title at the bottom, and the wordmark is `clamp(4rem,1rem + 4.5vw,6rem)`, never above 6rem.
-- Setup and play have a `.f-header` bar above `<main>` with a 3px ink rule under it, padded to line up with the 76rem frame.
+- Every screen but a player's own cup has the standard top bar (`.f-header--std`): All games, the title and Help, with a 3px ink rule under it. Help opens How to play in the page; `/help` is the same page without JavaScript, and the 404 page uses the kit's error card. On the play screen the round number and the Menu button sit in a row above the hero.
 
 | Screen | Lead | Side |
 | --- | --- | --- |

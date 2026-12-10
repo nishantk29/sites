@@ -6,6 +6,7 @@ import { againRow, lobbyScreen, roomBar, roomMenu, roomsScreen, settingsPanel, w
 import * as device from '../rooms/device.js';
 import { bidLegal, suggestedBid } from './rules.js';
 import { bidWords, diceHtml, dieHtml, esc, faceName } from './dice.js';
+import { headerHtml } from './header.js';
 
 let showing = false;
 let linkCode = null;
@@ -36,17 +37,18 @@ function node(html) {
   return t.content;
 }
 
-function header(extra = '') {
-  return node(`<header class="f-header"><p class="f-header-title">Bluff Dice</p>${extra}</header>`);
+function header() {
+  return node(headerHtml());
 }
 
-function main(lead, side) {
+function main(lead, side, play = false) {
   const m = document.createElement('main');
-  m.className = 'wrap under-head';
+  m.id = 'main';
+  m.className = play ? 'f-wrap f-wrap--play under-head' : 'f-wrap under-head';
   const l = document.createElement('div');
-  l.className = 'pane lead rm';
+  l.className = 'f-pane f-pane--lead rm';
   const s = document.createElement('div');
-  s.className = 'pane side rm';
+  s.className = 'f-pane f-pane--side rm';
   l.append(...[].concat(lead).filter(Boolean));
   s.append(...[].concat(side).filter(Boolean));
   m.append(l, s);
@@ -67,12 +69,12 @@ function entry() {
   const back = () => { client.pause(); close(); };
   if (!s.view && s.net !== 'idle' && client.saved()?.playerId) {
     return main(
-      node(`<section class="hero"><h1 class="screen-title" tabindex="-1">Rejoining room ${esc(s.code)}</h1><p class="lede">This phone is reconnecting.</p></section>`),
+      node(`<section class="f-hero"><h1 class="screen-title" tabindex="-1">Rejoining room ${esc(s.code)}</h1><p class="lede">This phone is reconnecting.</p></section>`),
       node('<div class="spacer"></div><div class="dock"><button type="button" class="f-btn f-btn--secondary" data-act="on-back">Back</button></div>'),
     );
   }
   return main(
-    node(`<section class="hero"><h1 class="screen-title" tabindex="-1">${linkCode ? 'Join the table' : 'Play on everyone’s phones'}</h1>
+    node(`<section class="f-hero"><h1 class="screen-title" tabindex="-1">${linkCode ? 'Join the table' : 'Play on everyone’s phones'}</h1>
       <p class="lede">${linkCode ? 'Type your name to take a seat. Your dice show only on your phone.' : 'Make a room and share the code. 2 to 4 players can join, and each phone shows only its own dice.'}</p></section>`),
     roomsScreen(client, { code: linkCode, onBack: back, hostNote: 'You play too. Everyone needs an internet connection.' }),
   );
@@ -135,7 +137,7 @@ function sayLine(v, g) {
 }
 
 function menuSheet() {
-  const sheet = node(`<section class="sheet" aria-label="Menu">
+  const sheet = node(`<section class="f-box sheet" aria-label="Menu">
       <h2>Quick rules</h2>
       <ul class="rules">
         <li>Bid more dice, or the same number of a higher face.</li>
@@ -173,13 +175,13 @@ function table(v) {
   } else if (g.phase === 'reveal' && !v.me?.waiting) {
     dock = '<div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="on-continue">Next round</button></div>';
   }
-  const menuButton = `<button type="button" class="f-btn f-btn--secondary mini menu-btn" data-act="on-menu" aria-expanded="${menu ? 'true' : 'false'}">${menu ? 'Close' : 'Menu'}</button>`;
+  const menuButton = `<button type="button" class="f-btn f-btn--secondary mini menu-toggle" data-act="on-menu" aria-expanded="${menu ? 'true' : 'false'}">${menu ? 'Close' : 'Menu'}</button>`;
   const frag = document.createDocumentFragment();
-  frag.append(header(`<span class="round">Round ${g.round}</span>${menuButton}`));
+  frag.append(header());
   const side = [roomBar(client), waitingNote(client)];
   if (menu) side.push(menuSheet());
   else side.push(node(`${counts(g)}${line.note ? `<p class="note">${esc(line.note)}</p>` : ''}${myTurn && canRaise ? bidder(g) : ''}<div class="spacer"></div>${dock}`));
-  frag.append(main(node(`<section class="hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}</section>${dice}`), side));
+  frag.append(main(node(`<div class="round-row"><p class="progress">Round ${g.round}</p>${menuButton}</div><section class="f-hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}</section>${dice}`), side, true));
   return frag;
 }
 
@@ -189,7 +191,7 @@ function over(v) {
   const cups = `<ul class="cups" aria-label="Final cups">${g.players.map((p) => `<li><span>${esc(p.name)}</span>${g.cups[p.id]?.length ? diceHtml(g.cups[p.id]) : '<span class="out">Out</span>'}</li>`).join('')}</ul>`;
   const scores = v.lobby.players.map((p) => `<li>${esc(p.name)} <b>${p.score}</b></li>`).join('');
   return main(
-    node(`<section class="hero tall"><h1 class="wordmark" tabindex="-1">${esc(winner)}</h1><p class="lede">Last cup still standing.</p></section>`),
+    node(`<section class="f-hero"><h1 class="wordmark" tabindex="-1">${esc(winner)}</h1><p class="lede">Last cup still standing.</p></section>`),
     [roomBar(client), node(`${cups}<p class="progress">Games won in this room</p><ul class="counts" aria-label="Games won">${scores}</ul><div class="spacer"></div>`),
       againRow(client, { againLabel: 'Deal again' }), roomMenu(client, { onLeave: close })],
   );

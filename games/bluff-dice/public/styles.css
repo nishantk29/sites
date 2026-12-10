@@ -45,8 +45,7 @@ button,input,select,textarea,summary{font-family:inherit}
 /* a pressed choice takes the primary look, so a selected face reads without a fourth button style */
 .f-btn[aria-pressed="true"].face{background:var(--f-accent);border-color:var(--f-ink);color:var(--f-on-accent)}
 
-.wrap{width:min(100%,40rem);margin:0 auto;padding:var(--f-s4) var(--f-s4) 0;min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
-.wrap.under-head{min-height:calc(100svh - var(--f-header-h) - 3px)}
+.f-wrap.under-head{min-height:calc(100svh - var(--f-header-h) - var(--f-border))}
 .spacer{flex:1}
 .wordmark,.screen-title,.say,h1,h2{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.035em;line-height:1;overflow-wrap:break-word;hyphens:none;margin:0}
 /* headings take focus after each screen change so a screen reader starts there; the move itself needs no ring */
@@ -61,15 +60,11 @@ button,input,select,textarea,summary{font-family:inherit}
 .why{min-height:1.4em;font-weight:600}
 .why:empty{min-height:0}
 
-/* the one accent surface per screen: gold fill, ink outline, hard offset shadow, dark text */
-.hero{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);background:var(--f-accent);color:var(--f-on-accent);
-  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
-.hero .lede{font-weight:600}
-
-/* the header bar sits above <main> on setup and play, with an ink rule under it */
-.f-header{border-bottom:3px solid var(--f-ink)}
-.f-header-title{flex:1;font-size:var(--f-fs-md);font-weight:900;letter-spacing:-.03em;line-height:1}
-.round{font-size:var(--f-fs-sm);font-weight:700}
+/* the one accent surface per screen is the kit's .f-hero: gold fill, ink outline, hard offset shadow, dark text.
+   The header bar is the kit's standard top bar. On a play screen the round number and the Menu button sit in a row
+   above the hero, so the bar keeps room for its title on a 360px phone. */
+.f-hero .lede{font-weight:600}
+.round-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3)}
 
 /* on a phone the actions stay in reach at the bottom of the screen */
 .dock{position:sticky;bottom:0;display:grid;gap:var(--f-s2);padding:var(--f-s3) 0 calc(var(--f-s5) + env(safe-area-inset-bottom));background:var(--f-bg)}
@@ -90,7 +85,6 @@ button,input,select,textarea,summary{font-family:inherit}
 .seat-name{min-width:0;overflow-wrap:anywhere}
 .seat-name small{display:block;color:var(--muted);font-size:var(--f-fs-xs);font-weight:600}
 .mini{min-width:var(--f-tap);min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-sm)}
-.menu-btn{margin-left:auto}
 
 .counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;padding:0}
 .counts li{min-height:var(--f-tap);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);padding:0 var(--f-s3);
@@ -122,40 +116,28 @@ button,input,select,textarea,summary{font-family:inherit}
 
 .qr-wrap{display:grid;justify-items:center;gap:var(--f-s3)}
 /* the code stays black on white so scanners read it; the ink outline and shadow match the other surfaces */
-.qr{width:min(100%,220px);height:auto;padding:var(--f-s2);background:#fff;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.qr{width:min(100%,220px);height:auto;padding:var(--f-s2);background:#fff;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow)}
 .qr-wrap .f-btn{width:min(100%,20rem)}
 
-.sheet{display:grid;gap:var(--f-s3);padding:var(--f-s4);background:var(--paper-2);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
+/* the menu is a kit .f-box on the second paper */
+.sheet{display:grid;gap:var(--f-s3);padding:var(--f-s4);background:var(--paper-2)}
 .sheet h2{font-size:var(--f-fs-lg)}
 
-/* ---- every screen: one column on phones; two panes on laptops and on a phone held sideways ----
-   A page is a lead pane (the hero, or the line of play and the dice) and a side pane (everything you act on).
-   On a phone the panes stack in reading order; on a wide screen they sit side by side in a 76rem frame,
-   the same structure as Last Letter and Table Questions. */
-.pane{display:flex;flex-direction:column;gap:var(--f-s4);min-width:0}
-.pane.side{flex:1 1 auto}
+/* ---- every screen: the kit's frame (.f-wrap, .f-pane): one column on phones, two panes on laptops and on a
+   phone held sideways, the same as Last Letter. These are only Bluff Dice's own sizes on top of it. ---- */
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .wrap{width:min(100%,76rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s7);align-items:start;padding-bottom:var(--f-s4)}
-  .wrap.play{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:stretch}
-  .f-header{padding-left:max(var(--f-s4),calc((100% - 76rem) / 2 + var(--f-s4)));padding-right:max(var(--f-s4),calc((100% - 76rem) / 2 + var(--f-s4)))}
-  .pane.lead{position:sticky;top:var(--f-s4)}
-  .wrap.play .pane.lead{position:static}
-  .pane.side{min-height:100%}
+  .f-wrap.under-head{min-height:calc(100svh - var(--f-header-h) - var(--f-border))}
   .dock{position:static;padding:0}
 }
 @media (min-width:60rem){
-  .wrap{padding:var(--f-s6)}
-  .f-header{padding-left:max(var(--f-s6),calc((100% - 76rem) / 2 + var(--f-s6)));padding-right:max(var(--f-s6),calc((100% - 76rem) / 2 + var(--f-s6)))}
-  .pane.lead .hero.tall{min-height:calc(100svh - var(--f-s6) * 2 - 5px);align-content:end;padding:var(--f-s6)}
-  .pane.lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
+  .f-pane--lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
   .screen-title{font-size:var(--f-fs-2xl)}
-  .wrap.play .hero{min-height:14rem;align-content:end;padding:var(--f-s6)}
+  .f-wrap--play .f-hero{min-height:14rem;align-content:end;padding:var(--f-box-pad-wide)}
   .say{font-size:var(--f-fs-2xl)}
 }
 /* a phone on its side: short screen, so the titles shrink to fit beside the controls */
 @media (orientation:landscape) and (max-height:36rem){
-  .wrap{padding:var(--f-s3) var(--f-s4)}
-  .hero{padding:var(--f-s4)}
+  .f-hero{padding:var(--f-s4)}
   .wordmark{font-size:clamp(2.5rem,1.5rem + 3vw,3.5rem)}
 }
 
@@ -163,4 +145,4 @@ button,input,select,textarea,summary{font-family:inherit}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 /* Rooms (online.js): the make-or-join forms stack inside the side pane, which is already the narrow column. */
-.pane .rm-entry{grid-template-columns:1fr}
+.f-pane .rm-entry{grid-template-columns:1fr}
