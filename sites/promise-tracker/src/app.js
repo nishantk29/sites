@@ -20,7 +20,7 @@ const SECURITY_HEADERS = {
 };
 
 const html = (body, status = 200, extra = {}) =>
-  new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', ...SECURITY_HEADERS, ...extra } });
+  new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', ...SECURITY_HEADERS, ...extra } });
 
 /**
  * politicians: data files. seats: data/seats files (for the comparison).

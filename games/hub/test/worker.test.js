@@ -73,13 +73,14 @@ test('embedded worker: a throw while serving answers /error.html with status 500
   assert.equal(res.headers.get('cache-control'), 'no-cache');
   assert.equal(await res.text(), pub('error.html').toString('utf8'));
 });
-test('embedded worker: found files keep the old headers (html/sw/manifest no-cache, others 5 minutes, nosniff)', async () => {
+test('embedded worker: found files keep the old headers (html/sw/manifest/css/js no-cache, fonts and icons 5 minutes, nosniff)', async () => {
   const h = async (p) => (await embedded.fetch(req('https://gamenight.hatethespurs.com' + p))).headers;
   assert.equal((await h('/index.html')).get('cache-control'), 'no-cache');
   assert.equal((await h('/')).get('cache-control'), 'no-cache');
   assert.equal((await h('/sw.js')).get('cache-control'), 'no-cache');
   assert.equal((await h('/manifest.webmanifest')).get('cache-control'), 'no-cache');
-  assert.equal((await h('/styles.css')).get('cache-control'), 'public, max-age=300');
+  assert.equal((await h('/styles.css')).get('cache-control'), 'no-cache');
+  assert.equal((await h('/app.js')).get('cache-control'), 'no-cache');
   assert.equal((await h('/styles.css')).get('content-type'), 'text/css; charset=utf-8');
   assert.equal((await h('/fonts/geist-var.woff2')).get('content-type'), 'font/woff2');
   assert.equal((await h('/styles.css')).get('x-content-type-options'), 'nosniff');

@@ -11,11 +11,11 @@ export const SECURITY = {
 };
 
 // HTML and the service worker are always revalidated. Fonts and icons rarely change, so a year; their names are not
-// content-versioned, so no `immutable`. Everything else an hour. The ETag lets an expired file come back as a 304.
+// content-versioned, so no `immutable`. Everything else no-cache (revalidated by ETag). The ETag lets an expired file come back as a 304.
 export function cacheFor(p) {
   if (p === '/index.html' || p === '/sw.js' || p.endsWith('.html')) return 'no-cache';
   if (p.startsWith('/fonts/') || p.startsWith('/icons/')) return 'public, max-age=31536000';
-  return 'public, max-age=3600';
+  return 'no-cache'; // css, js and the rest: revalidated (ETag), so a deploy's files always arrive together
 }
 
 const bytes = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));

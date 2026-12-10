@@ -20,7 +20,7 @@ const ASSETS = { async fetch(req) {
   let p = url.pathname === '/' ? '/index.html' : url.pathname;
   const f = FILES[p];
   if (!f) return new Response(bytes(FILES['/404.html'].b), { status: 404, headers: { 'content-type': FILES['/404.html'].t, 'cache-control': 'no-store' } });
-  const cache = p === '/index.html' || p === '/sw.js' ? 'no-cache' : 'public, max-age=3600';
+  const cache = 'no-cache'; // everything revalidates (ETag), so a deploy's files always arrive together
   return new Response(bytes(f.b), { headers: { 'content-type': f.t, 'cache-control': cache } });
 } };
 export default { fetch: (req, env, ctx) => worker.fetch(req, Object.assign(Object.create(env), { ROOM: env.ROOM, ASSETS }), ctx) };
