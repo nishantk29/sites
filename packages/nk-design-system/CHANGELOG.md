@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Logo tile: the top bar's app icon is one tile for every site: 32px, 7px corners, a 2px ring in the page ink (ink on paper, cream in dark). Replaces the dark-only 1.5px outline. Each site's `favicon.svg` is a full-bleed tile in the app's own colour and carries its dark colours in an `@media (prefers-color-scheme: dark)` block. `scripts/logo-tiles.test.mjs` checks 3:1 glyph-on-tile contrast in light and dark.
+
 ## 4.0.0 (2026-12-10)
 
 The shared foundation (Nishant, 2026-12-10): one token set and one set of shared components for every game and site. The values come from `packages/foundation` (`npm run sync-foundation` writes them here and into the game kit).
