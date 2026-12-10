@@ -9,8 +9,6 @@
   --accent-ink: #f4efe6;
   --accent-tint: #f3ded5;
   --link: #a3321f;
-  /* Masthead: a 64px row plus its 3px rule. Sticky offsets and anchors use it. */
-  --bar-h: 67px;
 }
 /* Same selector as tokens.css so the site accent wins in dark mode too. */
 @media (prefers-color-scheme: dark) {
@@ -96,7 +94,7 @@ a {
 kbd {
   display: inline-block;
   min-width: 1.6em;
-  padding: 0 6px;
+  padding: 0 var(--s2);
   border: 2px solid var(--hairline);
   border-radius: var(--r-control);
   background: var(--surface);
@@ -119,7 +117,7 @@ kbd {
   width: 14px;
   height: 14px;
   vertical-align: -2px;
-  margin-left: 4px;
+  margin-left: var(--s1);
 }
 
 /* ---------- buttons: nk-btn looks, two local sizes ---------- */
@@ -154,9 +152,9 @@ kbd {
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--s2);
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 var(--s3);
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-button);
   background: var(--surface);
@@ -208,7 +206,7 @@ kbd {
 }
 .select {
   appearance: none;
-  padding-right: 40px;
+  padding-right: calc(var(--s6) + var(--s2));
   background-image: url('/img/chevron.svg');
   background-repeat: no-repeat;
   background-position: right 12px center;
@@ -236,37 +234,12 @@ kbd {
   gap: var(--s3);
 }
 
-/* ---------- masthead ---------- */
+/* ---------- preferences bar (under the shared top bar) ---------- */
 
-.masthead {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: var(--bg);
-  border-bottom: var(--line) solid var(--hairline);
-}
-.masthead-row {
+.prefs-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s3);
-  min-height: 64px;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  color: var(--ink);
-}
-.brand:hover {
-  text-decoration: none;
-}
-.brand-name {
-  font-size: var(--fs-title3);
-  font-weight: var(--w-heavy);
-  letter-spacing: var(--tr-title3);
-  line-height: 1;
+  justify-content: flex-end;
+  padding-block: var(--s3) 0;
 }
 .mark {
   width: 30px;
@@ -289,13 +262,14 @@ kbd {
 }
 .masthead-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--s3);
 }
 .nav-btn {
   height: 44px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 var(--s3);
   font-size: var(--fs-sub);
 }
 .nav-btn[aria-expanded='true'] {
@@ -336,7 +310,7 @@ kbd {
 }
 .banner .icon {
   color: var(--link);
-  margin-top: 1px;
+  margin-top: 0;
 }
 
 /* ---------- panes: lead + side, stacked on phones, side by side when there is width ---------- */
@@ -344,8 +318,8 @@ kbd {
 .panes {
   display: flex;
   flex-direction: column;
-  gap: var(--s6);
-  padding-block: var(--s6) var(--s7);
+  gap: var(--section-gap);
+  padding-block: var(--page-top) 0;
 }
 .pane {
   display: flex;
@@ -389,7 +363,7 @@ kbd {
   :root {
     --bar-h: 0px;
   }
-  .masthead {
+  .nk-top {
     position: static;
   }
   .panes {
@@ -446,7 +420,7 @@ kbd {
 }
 .search-icon {
   position: absolute;
-  left: 16px;
+  left: var(--s4);
   top: 50%;
   transform: translateY(-50%);
   width: 22px;
@@ -456,7 +430,7 @@ kbd {
 }
 .search-input {
   min-height: 56px;
-  padding-left: 50px;
+  padding-left: calc(var(--tap) + var(--s2));
   font-size: var(--fs-body);
   box-shadow: var(--shadow);
 }
@@ -466,13 +440,13 @@ kbd {
 .search-compact .search-input,
 .search-small .search-input {
   min-height: 48px;
-  padding-left: 44px;
+  padding-left: var(--tap);
   font-size: var(--fs-callout);
   box-shadow: none;
 }
 .search-compact .search-icon,
 .search-small .search-icon {
-  left: 14px;
+  left: var(--s3);
   width: 20px;
   height: 20px;
 }
@@ -679,8 +653,9 @@ kbd {
 
 .info {
   display: grid;
-  gap: var(--s7);
-  padding-block: var(--s7) var(--s8);
+  gap: var(--section-gap);
+  padding-block: var(--section-gap) 0;
+  margin-top: var(--section-gap);
   border-top: var(--line) solid var(--hairline);
 }
 .info-col {
@@ -717,7 +692,7 @@ kbd {
 .tips {
   display: grid;
   gap: var(--s3);
-  padding-left: 1.2em;
+  padding-left: var(--s5);
   list-style: disc;
 }
 .tips li::marker {
@@ -862,11 +837,11 @@ kbd {
   max-width: 20rem;
 }
 .country-field .input {
-  padding-left: 44px;
+  padding-left: var(--tap);
 }
 .field-icon {
   position: absolute;
-  left: 14px;
+  left: var(--s3);
   top: 50%;
   transform: translateY(-50%);
   color: var(--ink-3);
@@ -957,10 +932,10 @@ kbd {
 .cc {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--s2);
   min-height: 44px;
   min-width: 44px;
-  padding: 0 10px;
+  padding: 0 var(--s3);
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-control);
   background: var(--bg);
@@ -1054,11 +1029,11 @@ kbd {
 .sheet-head::before {
   content: '';
   position: absolute;
-  top: 6px;
+  top: var(--s2);
   left: 50%;
   width: 36px;
   height: 4px;
-  margin-left: -18px;
+  margin-left: calc(-1 * var(--s4));
   border-radius: var(--r-control);
   background: var(--rule);
 }
@@ -1139,7 +1114,7 @@ kbd {
   color: var(--ink-2);
 }
 .notice .icon {
-  margin-top: 1px;
+  margin-top: 0;
   color: var(--link);
 }
 .code {
@@ -1191,7 +1166,7 @@ kbd {
 .numbered li {
   position: relative;
   min-height: 26px;
-  padding-left: 36px;
+  padding-left: calc(var(--s6) + var(--s1));
   counter-increment: n;
 }
 .numbered li::before {
@@ -1301,7 +1276,7 @@ kbd {
   z-index: 60;
   width: max-content;
   max-width: min(240px, calc(100vw - 16px));
-  padding: 6px 10px;
+  padding: var(--s2) var(--s3);
   border-radius: var(--r-control);
   background: var(--ink);
   color: var(--bg);
@@ -1371,42 +1346,17 @@ kbd {
   height: 160px;
 }
 .page-msg {
-  padding-block: var(--s8);
+  padding-block: var(--page-top) var(--section-gap);
 }
 
-/* ---------- footer ---------- */
+/* ---------- footer note: the TMDB logo and notice the TMDB terms ask for ---------- */
 
-.footer {
-  padding-block: var(--s6);
-  border-top: var(--line) solid var(--hairline);
-  font-size: var(--fs-foot);
-  color: var(--ink-3);
-}
-.footer-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s3) var(--s5);
-}
-.footer-sig {
-  flex-basis: 100%;
-  font-size: var(--fs-body);
-  font-weight: var(--w-heavy);
-  color: var(--ink);
-}
-.footer-attrib {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s2) var(--s3);
-}
-/* Footer links (text and the TMDB logo) keep a 44px tap target. */
-.footer-attrib a {
+.nk-foot__note .tmdb {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--ink-2);
+  margin-right: var(--s2);
+  vertical-align: middle;
 }
 .tmdb-logo {
   width: auto;

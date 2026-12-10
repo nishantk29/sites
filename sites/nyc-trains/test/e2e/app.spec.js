@@ -20,7 +20,7 @@ test('shows real arrivals for the default stops', async ({ page }) => {
   }
   await expect(page.locator('[data-station-id="sub:127"] [data-testid="arrival"]').first()).toBeVisible();
   await expect(page.locator('[data-station-id="sub:127"] [data-testid="updated"]')).toHaveText(/Updated \d+ (sec|min) ago/);
-  await expect(page.locator('[data-testid="attribution"]')).toContainText('Not affiliated with or endorsed by MTA');
+  await expect(page.locator('.nk-foot__note')).toContainText('Not affiliated with or endorsed by MTA');
 });
 
 test('picker searches, adds and the stop can be removed', async ({ page }) => {
@@ -77,7 +77,7 @@ test('whole-request failure keeps the page and says it is retrying', async ({ pa
 test('flat surfaces (no glass), theme follows the system, targets', async ({ page }, info) => {
   await page.goto('/');
   await expect(page.locator('[data-testid="card"]').first()).toBeVisible();
-  const bar = page.getByTestId('topbar');
+  const bar = page.locator('.nk-top');
   const filter = (loc) => loc.evaluate((el) => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter || 'none');
   expect(await filter(bar)).toBe('none');
   expect(await filter(page.locator('[data-testid="card"]').first())).toBe('none');
@@ -87,7 +87,7 @@ test('flat surfaces (no glass), theme follows the system, targets', async ({ pag
   const lum = bg.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).reduce((a, b) => a + b, 0) / 3;
   if (info.project.name.endsWith('dark')) expect(lum).toBeLessThan(80); else expect(lum).toBeGreaterThan(180);
 
-  for (const b of await page.locator('header button, [data-testid="card"] button').all()) {
+  for (const b of await page.locator('.toolbar button, [data-testid="card"] button').all()) {
     const box = await b.boundingBox();
     if (!box) continue;
     expect(box.width, await b.getAttribute('aria-label')).toBeGreaterThanOrEqual(44);

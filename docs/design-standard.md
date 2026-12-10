@@ -31,6 +31,14 @@ Every page has `<body class="f-std">`, a skip link, then:
 
 The top bar is 56px with the 3px rule underneath. Its "All games" and "Help" links are the standard ones; nothing else goes in it except `.f-header-actions` on a play screen. Pages use `.f-wrap` (or `.f-page` / `.f-page--narrow`), and play screens `.f-wrap--play` with `.f-pane--lead` and `.f-pane--side`.
 
+## Sites: the shared top bar and footer
+
+Every page of every site (`sites/*`) uses the same top bar and footer from `packages/nk-design-system/chrome/chrome.mjs`, styled by `css/chrome.css` (tokens only). They follow the Game Night top bar above, so games and sites read as one family; games can adopt the same markup later by mapping the classes onto `family.css`.
+
+- **Top bar** (`header({ name, icon, home, help, family, current })`), to Nishant's spec of 2026-12-10: on the left the app's own icon and name, linking to its home. On the right two icons only: the family mark (the Hate the Spurs sites mark, to sites.hatethespurs.com; on games the Game Night mark, `family: 'games'`) and help, which opens the app's FAQ and instructions (How to play on games). Each icon has an accessible name, a 44px target and the 3px focus ring. 56px row, 3px ink rule, sticky. No site links, buttons or dropdowns in the bar: a site's own actions (Add stop, My services) and pages (Brands, People) sit in the page.
+- **Footer** (`footer({ credits, note })`): on the left **Credits** (the app's anchor on sites.hatethespurs.com/credits/, built from `docs/credits.json`) and the app's own data-source and disclaimer line (36rem measure, about 75 characters a line); on the right **Made by hatethespurs**, linking to sites.hatethespurs.com, set in Instrument Serif 400 (SIL OFL, bundled in the design system's `fonts/`; the only use of a second face). Stacked on phones, side by side from 48rem, spanning the container like the top bar.
+- **Use it.** Server and build code import the two functions. Static pages hold `<!-- nk-header {json} --><!-- /nk-header -->` and `<!-- nk-footer {json} --><!-- /nk-footer -->`; `npm run sync-ds` fills them and copies `chrome.css` (and the rest of the system) into each site's `public/ds/`. `scripts/site-chrome.test.mjs` fails when a copy or a block drifts, and the `site-chrome` rule in `scripts/design-standard-check.mjs` fails a site page without them or with its own `<header>` or `<footer>`.
+
 ## Components
 
 - **Card (box).** `class="f-box f-card"`: paper surface, 3px outline, hard shadow. `.f-hero` is the page's one accent surface. `.f-box--flat` for nested content with no shadow.

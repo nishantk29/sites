@@ -22,6 +22,8 @@ export const RULES = {
   'own-button': 'A button or link styled as a button uses an app class instead of f-btn (filled, outlined, red-outlined).',
   'own-font': 'The app loads or names a font directly instead of using --f-display-font or the kit UI font.',
   'forbidden-root-var': 'The app sets a custom property on :root other than the five it may set.',
+  'site-spacing': 'A site sets a margin, padding, gap or offset to a raw length instead of a shared spacing token (--s1 to --s10, --margin, --page-top, --section-gap, --card-gap, --card-pad, --tap, --bar-h).',
+  'site-chrome': 'A site page lacks the shared top bar or footer (packages/nk-design-system/chrome), or adds its own <header> or <footer>.',
 };
 
 // ---- helpers -------------------------------------------------------------------------------------------------------
@@ -54,7 +56,8 @@ export function ownHeader(file, text) {
   let n = 0;
   for (const m of text.matchAll(/<header\b([^>]*)>/gi)) {
     const cls = /class\s*=\s*["']([^"']*)["']/i.exec(m[1]);
-    if (!cls || !cls[1].split(/\s+/).includes('f-header')) n++;
+    // f-header is the Game Night top bar; nk-top is the same bar for the sites (docs/design-standard.md, Sites).
+    if (!cls || !cls[1].split(/\s+/).some((c) => c === 'f-header' || c === 'nk-top')) n++;
   }
   n += countOf(/createElement\(\s*['"]header['"]\s*\)/g, text);
   return n;
@@ -125,6 +128,40 @@ export function forbiddenRootVar(file, text) {
   return n;
 }
 
+// Sites only. A page shell is a file that writes <body>: a static page in public/, or a template in src/ or scripts/.
+// It must carry the shared top bar and footer, from chrome.mjs (server and build code) or a marker block (static HTML),
+// and no <header> or <footer> of its own.
+export function siteChrome(file, text) {
+  if (!/\.(html|js|mjs|ts)$/.test(file) || !/<body\b/i.test(text)) return 0;
+  const usesModule = /nk-design-system\/chrome\/chrome\.mjs/.test(text) && /header\(\{/i.test(text) && /footer\(\{/i.test(text);
+  let n = 0;
+  if (!usesModule && !/<header class="nk-top">/.test(text)) n++;
+  if (!usesModule && !/<footer class="nk-foot">/.test(text)) n++;
+  n += countOf(/<header\b(?![^>]*class="nk-top")/gi, text);
+  n += countOf(/<footer\b(?![^>]*class="nk-foot")/gi, text);
+  return n;
+}
+
+// Sites only: every margin, padding, gap and offset comes from the shared spacing tokens in tokens.css, so the page frame,
+// section rhythm and card spacing match on every site (Nishant, 2026-12-10: "spacing the main issue and inconsistency").
+// Allowed values: 0, auto, keywords, percentages, var(), env(), and calc()/min()/max()/clamp() built only from those.
+// A raw length (px, rem, em, ch, vw, vh...) anywhere outside a var() fallback counts once per declaration.
+const SPACING_PROP = /(?:^|[;{\s])((?:margin|padding|scroll-margin|scroll-padding|inset)(?:-[a-z-]+)?|gap|row-gap|column-gap|top|right|bottom|left)\s*:\s*([^;}]+)/gi;
+export function siteSpacing(file, text) {
+  if (!/\.css$/.test(file) && !/\.html$/.test(file)) return 0;
+  const css = (file.endsWith('.css') ? text : styleText(file, text)).replace(/\/\*[\s\S]*?\*\//g, '');
+  let n = 0;
+  for (const m of css.matchAll(SPACING_PROP)) {
+    let v = m[2];
+    // Drop var() calls with their fallbacks, then env(); what is left must hold no unit length.
+    let prev;
+    do { prev = v; v = v.replace(/var\([^()]*(?:\([^()]*\)[^()]*)*\)/g, ''); } while (v !== prev);
+    v = v.replace(/env\([^()]*\)/g, '');
+    if (/(?:^|[^\w-])-?\d*\.?\d+(?:px|rem|em|ch|ex|vw|vh|svh|lvh|dvh|vmin|vmax|pt)\b/i.test(v)) n++;
+  }
+  return n;
+}
+
 const CHECKS = {
   'own-header': ownHeader,
   'header-links': headerLinks,
@@ -152,13 +189,34 @@ export function listApps(root = ROOT) {
 
 export function scanApp(app, pub) {
   const out = [];
-  const files = walk(pub).filter((f) => /\.(html|js|css)$/.test(f) && !(f === join(pub, 'family.css')) && !f.includes(`${sep}fonts${sep}`));
+  const files = walk(pub).filter((f) => /\.(html|js|css)$/.test(f) && !(f === join(pub, 'family.css')) && !f.includes(`${sep}fonts${sep}`)
+    // A site's public/ds/ is the pinned copy of packages/nk-design-system (checked by sync-ds), not the site's own code.
+    && !(app.startsWith('sites/') && f.startsWith(join(pub, 'ds') + sep)));
   for (const f of files) {
     const rel = relative(pub, f).split(sep).join('/');
     const text = readFileSync(f, 'utf8');
     for (const [rule, check] of Object.entries(CHECKS)) {
       const count = check(rel, text);
       if (count > 0) out.push({ app, rule, note: rel, count });
+    }
+    if (app.startsWith('sites/')) {
+      const count = siteChrome(rel, text);
+      if (count > 0) out.push({ app, rule: 'site-chrome', note: rel, count });
+      const gaps = siteSpacing(rel, text);
+      if (gaps > 0) out.push({ app, rule: 'site-spacing', note: rel, count: gaps });
+    }
+  }
+  // Server-rendered and built pages: their templates live in src/ and scripts/, outside public/.
+  if (app.startsWith('sites/')) {
+    const base = dirname(pub);
+    for (const f of ['src', 'scripts'].flatMap((d) => walk(join(base, d))).filter((f) => !f.includes(`${sep}node_modules${sep}`))) {
+      const text = readFileSync(f, 'utf8');
+      const note = relative(base, f).split(sep).join('/');
+      const count = siteChrome(f, text);
+      if (count > 0) out.push({ app, rule: 'site-chrome', note, count });
+      // Stylesheets built from src/ (Reelmap) count like the ones in public/.
+      const gaps = siteSpacing(f, text);
+      if (gaps > 0) out.push({ app, rule: 'site-spacing', note, count: gaps });
     }
   }
   return out;

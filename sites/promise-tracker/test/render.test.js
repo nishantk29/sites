@@ -41,14 +41,14 @@ describe('content-security-policy', () => {
 });
 
 describe('layout', () => {
-  it('every page links the design system first, then the site stylesheet, with a glass nav and signature footer, and no Dark toggle', async () => {
+  it('every page links the design system first, then the site stylesheet, with the shared top bar and footer, and no Dark toggle', async () => {
     for (const path of ['/', '/methodology/', '/about-the-score/', '/nobody/']) {
       const html = await getReal(path);
-      const order = ['/ds/css/tokens.css', '/ds/css/base.css', '/ds/css/components.css', '/styles.css'].map((h) => html.indexOf(`href="${h}"`));
+      const order = ['/ds/css/tokens.css', '/ds/css/base.css', '/ds/css/components.css', '/ds/css/chrome.css', '/styles.css'].map((h) => html.indexOf(`href="${h}"`));
       expect(order.every((i) => i > 0), path).toBe(true);
       expect([...order].sort((a, b) => a - b)).toEqual(order);
-      expect(html).toContain('<header class="nk-nav">');
-      expect(html).toMatch(/<footer class="nk-footer">[\s\S]*Made by Hate the Spurs/);
+      expect(html).toContain('<header class="nk-top">');
+      expect(html).toMatch(/<footer class="nk-foot">[\s\S]*Made by hatethespurs/);
       expect(html).toContain('<a class="skip" href="#main">');
       expect(html).not.toMatch(/newsreader|public-sans/i);
       expect(html).not.toContain('data-theme-toggle');
@@ -58,7 +58,7 @@ describe('layout', () => {
   it('Mamdani’s page uses the same template as every other person page, with a credited photo', async () => {
     for (const path of ['/zohran-mamdani/', '/eric-adams/', '/bill-de-blasio/']) {
       const html = await getReal(path);
-      expect(html, path).toContain('<header class="nk-nav">');
+      expect(html, path).toContain('<header class="nk-top">');
       expect(html, path).toMatch(/<section class="hero"><div class="wrap hero__grid">/);
       expect(html, path).toMatch(/<h1 class="display">[^<]+<\/h1>/);
       expect(html, path).toContain('class="nk-score"');
@@ -368,7 +368,7 @@ describe('politician page (real data)', () => {
     const res = await real.fetch(new Request('https://promises.example/zohran-mamdani/act-citi-bike-member-cap/'));
     expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain('<header class="nk-nav">');
+    expect(html).toContain('<header class="nk-top">');
     expect(html).toContain('<a class="back-link" href="/zohran-mamdani/#act-citi-bike-member-cap">All of Zohran Mamdani’s promises</a>');
     expect(html).toContain('Announced, counts for 15%');
     expect(html).not.toMatch(/ios[-.]/);
@@ -383,7 +383,7 @@ describe('politician page (real data)', () => {
     const html = await getReal('/credits/');
     expect(html).toContain('Photo credits');
     expect(html).toContain('CC BY 4.0');
-    expect(html).toContain('Made by Hate the Spurs');
+    expect(html).toMatch(/<footer class="nk-foot">[\s\S]*Made by hatethespurs/);
     expect(html).not.toMatch(/Nishant/i);
   });
 });
