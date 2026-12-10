@@ -44,6 +44,9 @@ b{font-weight:700}
 .f-btn[disabled],.f-btn[aria-disabled="true"]{border-width:3px}
 
 /* ---- header ---- */
+/* The title links home here. As a link it would be an inline flex box whose text cannot shrink, so on a 360px phone
+   the bar would scroll sideways; as a block it ellipsizes like the kit's plain title. */
+.f-header--std a.f-header-title{display:block;line-height:var(--f-tap)}
 .cb-main{flex:1 0 auto;width:100%;max-width:34rem;margin:0 auto;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-left)) var(--f-s6);outline:none}
 .cb-wide{width:100%}
 .cb-footer{border-top:2px solid var(--f-ink)}
