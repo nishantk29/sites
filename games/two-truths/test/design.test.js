@@ -161,7 +161,7 @@ test('the service worker lists every file served, and the 404 and manifest follo
   for (const f of ['/styles.css', '/family.css', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest']) assert.ok(files.includes(f), f);
   assert.ok(!files.some((f) => /rubik/i.test(f)));
   const served = (dir, base = '') => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? served(`${dir}/${e.name}`, `${base}/${e.name}`) : [`${base}/${e.name}`]));
-  const skip = new Set(['/sw.js', '/404.html', '/index.html', '/fonts/LICENSE-geist.txt']);
+  const skip = new Set(['/sw.js', '/404.html', '/index.html', '/fonts/LICENSE-geist.txt', '/fonts/LICENSE-instrument-serif.txt']);
   for (const f of served('public').filter((f) => !skip.has(f))) assert.ok(files.includes(f), `${f} is served but not cached`);
   const manifest = JSON.parse(read('public/manifest.webmanifest'));
   assert.equal(manifest.background_color.toUpperCase(), theme(false)('--f-bg').toUpperCase());

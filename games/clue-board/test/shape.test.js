@@ -35,21 +35,21 @@ test('deploy is blocked until the tests pass', () => {
   assert.match(src, /Deploy blocked: tests failed/);
 });
 
-// docs/design-standard.md: every page and screen wears the same top bar (All games, the name, Help), and every screen
-// is the kit's two-pane frame, so a laptop gets the width and not a phone strip in the middle.
-test('the standard top bar and the two-pane frame are on every page and screen', () => {
-  const bar = read('public/js/header.js');
-  assert.match(bar, /<header class="f-header f-header--std">/);
-  assert.match(bar, /class="f-header-home" href="https:\/\/gamenight\.hatethespurs\.com\/"/);
-  assert.match(bar, /class="f-header-help" href="\/help"/);
-  for (const page of ['public/help.html', 'public/404.html']) {
+// docs/design-standard.md: every page wears the kit's top bar and footer (logo to this game's home, Game Night and Help
+// icons; credits and the maker), the home screen is the kit's template, and every other screen is the kit's two-pane frame.
+test('the kit top bar, footer and home template are on every page, and screens use the two-pane frame', () => {
+  for (const page of ['public/index.html', 'public/help.html', 'public/404.html', 'public/credits.html']) {
     const html = read(page);
     assert.match(html, /<body class="f-std">/, page);
-    assert.match(html, /<header class="f-header f-header--std">[\s\S]*f-header-home[\s\S]*f-header-help[\s\S]*<\/header>/, page);
-    assert.match(html, /<main id="main"/, page);
+    assert.match(html, /<!-- gk-header \{"name":"Clue Board"\} --><header class="f-header f-header--game">[\s\S]*class="f-header-home" href="\/"[\s\S]*class="f-header-gn" href="https:\/\/gamenight\.hatethespurs\.com\/" aria-label="Game Night"[\s\S]*class="f-header-help" href="\/help" aria-label="How to play and FAQ"/, page);
+    assert.match(html, /<footer class="f-footer f-footer--game">[\s\S]*href="\/credits"[\s\S]*href="https:\/\/sites\.hatethespurs\.com\/">Made by hatethespurs/, page);
+    assert.doesNotMatch(html, /All games/, page);
   }
   assert.match(read('public/index.html'), /<body class="f-std">\s*<a class="f-skip" href="#main">/);
-  assert.match(read('public/js/app.js'), /app\.replaceChildren\(topBar\(openHelp\), /);
+  const app = read('public/js/app.js');
+  assert.match(app, /from '\.\/home\.js'/);
+  assert.match(app, /homeHtml\(\{/);
+  assert.doesNotMatch(app, /All games|f-header--std/);
   assert.match(read('public/js/dom.js'), /class: `f-wrap\$\{play \? ' f-wrap--play' : ''\}/);
   for (const f of ['app.js', 'game-ui.js', 'editor.js']) assert.doesNotMatch(read(`public/js/${f}`), /class: [`']wrap/, f);
   assert.doesNotMatch(read('public/styles.css'), /\.wrap\{/);

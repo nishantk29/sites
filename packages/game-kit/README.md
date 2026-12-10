@@ -3,13 +3,15 @@
 The one source for what every Game Night game shares, so the games feel like one family without looking alike.
 
 - `family.css`: tokens and the three button looks, the header and footer, and the shared frame and boxes. Each game sets only five variables on `:root`: `--f-accent`, `--f-on-accent`, `--f-display-font`, `--f-bg`, `--f-ink`.
-- `fonts/`: Geist (variable, weights 100 to 900) and its licence. `family.css` sets Geist as the UI font.
+- `chrome.mjs`: the games' top bar, footer and `/credits` page. Static pages hold `<!-- gk-header {"name":"…"} -->` and `<!-- gk-footer {} -->` blocks that `sync-kit` fills; it also writes each template game's `public/credits.html` from `docs/credits.json`.
+- `home.js`: the home-screen template, `homeHtml({ title, tagline, players, mascot, setup, primary, secondary })`, and `startMascot()`. Copied to each template game as `public/js/home.js`.
+- `fonts/`: Geist (variable, weights 100 to 900) and its licence. `family.css` sets Geist as the UI font. Instrument Serif 400 and its licence (SIL OFL 1.1), for the footer's "Made by hatethespurs" only; recovered from Reelmap's history (it shipped there before commit c7575e1).
 - `fonts/src/`: source fonts that more than one game subsets for itself (Alegreya and Alegreya Sans, SIL OFL 1.1, used by the printable guides of Council Night and Mafia Night). They are inputs to each game's `scripts/fonts/subset.py`, not deployed and not copied by `sync-kit`.
 - `template/`: the starter a new game is made from.
 
 ## Commands (run from the repo root)
 
-- `npm run sync-kit`: copy `family.css` and the Geist font into every game that links `/family.css`, and restamp each game's service worker.
+- `npm run sync-kit`: copy `family.css` and the Geist font into every game that links `/family.css`; for games whose `index.html` has the top-bar block, also copy `home.js` and Instrument Serif, fill the top-bar and footer blocks, and write `credits.html`. Then restamp each changed game's service worker.
 - `npm run check-kit`: fail if any copy has drifted from this folder. `npm test` runs it.
 - `npm run new-game -- <folder> "<Title>" <subdomain> "<accent hex>" "<tagline>"`: scaffold `games/<folder>` from the template, then sync the kit into it.
 
@@ -19,6 +21,10 @@ Edit the kit here, run `sync-kit`, and commit the copies. Never edit a copy insi
 
 Shared and identical: spacing, type scale, radii, tap size, buttons, header, footer, the page frame and boxes, motion, the Geist font.
 Per game: accent, background and ink colours, an optional display font, the art, and the rules.
+
+## The games template (Nishant, 2026-12-10)
+
+Every game gets the same top bar, footer and home screen, placed the same way, on the sites' page grid (1200px container, 20px and then 40px margins, 32px and then 64px under the top bar). Code Breaker's two columns and Last Letter's short setup panel are the references. `docs/design-standard.md` ("Page shell", "Page grid", "Home screen") has the details; `scripts/games-template.json` lists the games that have adopted it, and the checker holds them to it.
 
 ## Layout and boxes: Last Letter is the reference
 

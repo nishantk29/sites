@@ -1,6 +1,6 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
 const VERSION = '__FOLDER__-v1';
-const FILES = ['/', '/help', '/styles.css', '/family.css', '/js/app.js', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
+const FILES = ['/', '/help', '/credits', '/signature.css', '/styles.css', '/family.css', '/js/app.js', '/js/home.js', '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

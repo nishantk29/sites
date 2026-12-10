@@ -54,9 +54,10 @@ test('five family variables are set on :root, with Geist as the display face', (
 });
 
 // ---- fonts ----
-test('Geist only: no other face is named or shipped, and controls inherit the font', () => {
+// Geist for everything; the kit's footer signature ("Made by hatethespurs") is the one place Instrument Serif appears.
+test('Geist only, plus the kit footer serif: no other face is named or shipped, and controls inherit the font', () => {
   assert.doesNotMatch(sources, /Cinzel|Rubik|Limelight/i);
-  assert.deepEqual(readdirSync('public/fonts').sort(), ['LICENSE-geist.txt', 'geist-var.woff2']);
+  assert.deepEqual(readdirSync('public/fonts').sort(), ['LICENSE-geist.txt', 'LICENSE-instrument-serif.txt', 'geist-var.woff2', 'instrument-serif-400.woff2']);
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/);
   assert.match(css, /font-synthesis:none/);
 });

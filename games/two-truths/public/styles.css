@@ -70,7 +70,6 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 
 /* the one hero surface on the home screen: the game's accent, ink outline, hard shadow */
 .hero{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
-.hero .mark-art{width:3rem;height:3rem;fill:currentColor}
 .hero .lede{font-weight:500}
 
 /* On a phone the actions sit at the bottom of the screen, in thumb reach. Where the panes sit side by side they are
@@ -116,7 +115,7 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .fill{height:100%;background:var(--f-ink);transform-origin:left center}
 
 /* the prompt card is the one hero surface on a play screen, and the one animated thing: it slides in once per round */
-.prompt-card{display:grid;align-content:center;gap:var(--f-s3);min-height:min(48svh,22rem);padding:var(--f-s5);background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
+.prompt-card{display:grid;align-content:center;gap:var(--f-s3);min-height:min(48svh,22rem);padding:var(--f-s5);background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 var(--f-shadow-x) var(--f-shadow-x) 0}
 .prompt-card.deal{animation:deal var(--f-dur-med) var(--f-ease) both}
 @keyframes deal{from{opacity:0;transform:translateY(var(--f-s5))}to{opacity:1;transform:none}}
 .card-kicker{margin:0;font-size:var(--f-fs-sm);font-weight:700}
@@ -139,3 +138,10 @@ button,label,a{-webkit-tap-highlight-color:transparent}
   .prompt-card.deal{animation:none}
   .f-btn{transition:none}
 }
+
+/* Fib, the home-screen mascot (js/mascot.js). It stands on the green hero in both schemes, so its colours are fixed:
+   a paper bubble, ink outline, eyes and bars. */
+.tt-bubble{fill:#F4EFE6;stroke:#1B1A17;stroke-width:4;stroke-linejoin:round}
+.tt-eye,.tt-truth{fill:#1B1A17}
+.tt-lie{fill:none;stroke:#1B1A17;stroke-width:3}
+.tt-leg{fill:#1B1A17}

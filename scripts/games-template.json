@@ -1,0 +1,8 @@
+{
+  "about": "Games that use the shared template (packages/game-kit/chrome.mjs and home.js; docs/design-standard.md). The template rules in scripts/design-standard-check.mjs apply to these games only. Add a game once it adopts the template; this list only grows, and when it holds every game the rules apply everywhere.",
+  "games": [
+    "games/bluff-dice",
+    "games/clue-board",
+    "games/two-truths"
+  ]
+}

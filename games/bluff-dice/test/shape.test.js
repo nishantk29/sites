@@ -29,3 +29,21 @@ test('deploy is blocked until the tests pass', () => {
   assert.ok(testAt !== -1 && testAt < tokenAt && tokenAt < wranglerAt);
   assert.match(src, /Deploy blocked: tests failed/);
 });
+
+// docs/design-standard.md: every page wears the kit's top bar and footer (the game's logo to its home, the Game Night
+// and Help icons; credits and the maker), and the home screen is the kit's template (js/home.js).
+test('the kit top bar, footer and home template are on every page', () => {
+  for (const page of ['public/index.html', 'public/help.html', 'public/404.html', 'public/credits.html']) {
+    const html = read(page);
+    assert.match(html, /<body class="f-std">/, page);
+    assert.match(html, /<!-- gk-header \{"name":"Bluff Dice"\} --><header class="f-header f-header--game">[\s\S]*class="f-header-home" href="\/"[\s\S]*class="f-header-gn" href="https:\/\/gamenight\.hatethespurs\.com\/" aria-label="Game Night"[\s\S]*class="f-header-help" href="\/help" aria-label="How to play and FAQ"/, page);
+    assert.match(html, /<footer class="f-footer f-footer--game">[\s\S]*href="\/credits"[\s\S]*href="https:\/\/sites\.hatethespurs\.com\/">Made by hatethespurs/, page);
+    assert.doesNotMatch(html, /All games/, page);
+  }
+  assert.match(read('public/index.html'), /<body class="f-std">\s*<a class="f-skip" href="#main">/);
+  const app = read('public/js/app.js');
+  assert.match(app, /from '\.\/home\.js'/);
+  assert.match(app, /homeHtml\(\{/);
+  assert.doesNotMatch(app, /All games|f-header--std/);
+  assert.doesNotMatch(read('public/js/online.js'), /headerHtml|header\(\)/);
+});
