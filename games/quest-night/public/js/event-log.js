@@ -41,6 +41,7 @@ export function commit(room, actor, msg, now = Date.now(), seed = newSeed()) {
   if (STEP_TYPES.has(msg.type) || room.phase !== phase) ev.s = 1;
   if (msg.type === 'skip') ev.p = phase; // a skip means something else in each phase (its label)
   if ((room.game?.results.length ?? 0) > quests) ev.q = 1;
+  if (msg.type === 'examine' && changed) ev.x = 1; // the Lantern holder saw a player's side: a secret look
   return { res, ev, changed };
 }
 
@@ -116,7 +117,7 @@ export const chunkOf = (i, snapEvery = SNAP_EVERY) => Math.floor(i / snapEvery);
 // Undo goes back to just before the last step; whatever happened after it (votes, cards, chat, tools) goes with it.
 // Redo goes forward over the next step and everything up to the step after it.
 // Undo is off in the lobby (it would drop players who joined), on the end screen unless UNDO_PAST_GAME_OVER, over a
-// shown quest result unless UNDO_PAST_RESULT, and over a seat change (see SEAT_TYPES).
+// shown quest result unless UNDO_PAST_RESULT, over a Lantern check, and over a seat change (see SEAT_TYPES).
 const isStep = (ev) => !!ev?.s;
 function firstStep(events, from) { for (let i = from; i < events.length; i++) if (isStep(events[i])) return i; return -1; }
 export function undoTarget(events, cursor, room, { pastOver = UNDO_PAST_GAME_OVER, pastResult = UNDO_PAST_RESULT } = {}) {
@@ -127,6 +128,8 @@ export function undoTarget(events, cursor, room, { pastOver = UNDO_PAST_GAME_OVE
   for (let j = i; j < cursor; j++) {
     if (SEAT_TYPES.has(events[j].m?.type)) return { i: null, why: 'Someone joined or changed seats since then, so Undo stops here.' };
     if (events[j].q && !pastResult) return { i: null, why: 'Everyone has seen that quest result.' };
+    // Never back over a Lantern check: the holder would get a second look (RULES R8: one player's side).
+    if (events[j].x) return { i: null, why: 'The Lantern holder has seen a side, so Undo stops here.' };
   }
   return { i, why: '' };
 }

@@ -36,7 +36,7 @@ test(`P1: a cold replay of the log gives the live room after every event, and st
   assert.ok(checked > GAMES * 10);
 });
 
-test(`P2: undo step by step lands just before each step, back to the lobby; redo step by step gives the end back (${GAMES} games)`, () => {
+test(`P2: undo step by step lands just before each step, back to the lobby (or a Lantern check); redo step by step gives the end back (${GAMES} games)`, () => {
   let steps = 0;
   games((seed) => {
     const seen = []; const G = newGame(seed); seen[G.log.cursor] = json(G.log.room);
@@ -51,7 +51,9 @@ test(`P2: undo step by step lands just before each step, back to the lobby; redo
       assert.ok(typeof label === 'string' && label.length);
       visited.push(log.cursor);
     }
-    assert.equal(log.room.phase, 'lobby', `${G.tag}: undo all the way stops in the lobby`);
+    // All the way back is the lobby, unless a Lantern check is in the way: the holder's look is never taken back.
+    const stop = log.room.phase === 'lobby' || /Lantern/.test(log.history().undoWhy);
+    assert.ok(stop, `${G.tag}: undo all the way stops in the lobby or at a Lantern check`);
     for (const i of visited.reverse().slice(1)) { assert.ok(log.redoStep() !== null); assert.equal(log.cursor, i, `${G.tag}: redo does not retrace undo`); }
     while (log.redoStep() !== null);
     assert.equal(log.cursor, len); assert.equal(json(log.room), end, `${G.tag}: redo to the end is not the same room`);

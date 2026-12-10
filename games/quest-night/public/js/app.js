@@ -63,7 +63,8 @@ const store = {
 };
 // A host action that changes the game carries the view's rev. The room refuses it when the game has moved on, so a
 // late or duplicate tap never lands on the next step. Players' own messages are not checked, so they go unchanged.
-const HOST_REV = new Set(['start', 'restart', 'again', 'skip', 'skipReveal', 'pick', 'move', 'shuffleSeats', 'propose', 'tally', 'questResult', 'strikeResult', 'examine']);
+// No 'pick': a pick says the state it wants (on), so a quick second tap is safe and must not be refused as stale.
+const HOST_REV = new Set(['start', 'restart', 'again', 'skip', 'skipReveal', 'move', 'shuffleSeats', 'propose', 'tally', 'questResult', 'strikeResult', 'examine']);
 const send = (a) => S.transport?.send(HOST_REV.has(a.type) && typeof S.view?.rev === 'number' ? { ...a, rev: S.view.rev } : a);
 let toastT;
 function toast(m) { $toast.textContent = String(m); $toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $toast.classList.remove('on'), 3200); }
