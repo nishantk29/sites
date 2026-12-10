@@ -51,7 +51,18 @@ export default {
       return new Response(JSON.stringify(r), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
     }
 
-    return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
+    // Static files first. Anything else gets the shared 404 page (public/404.html) with a 404 status.
+    if (!env.ASSETS) return new Response('Not found', { status: 404 });
+    const asset = await env.ASSETS.fetch(request);
+    if (asset.status !== 404) return asset;
+    // Workers Static Assets answers /404.html with a redirect to /404; the embedded build serves the file itself.
+    let page = null;
+    for (const path of ['/404.html', '/404']) {
+      const r = await env.ASSETS.fetch(new Request(new URL(path, url), { method: 'GET' }));
+      if (r.status === 200) { page = r; break; }
+    }
+    if (!page) return new Response('Not found', { status: 404 });
+    return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } });
   },
 };
 

@@ -156,7 +156,7 @@ const next = (label, act, { cls = '', dis = false, extra = '' } = {}) => `<butto
 
 // ---- screens ---------------------------------------------------------------
 function entryHTML() {
-  return `<main class="wrap"><div class="bar"><button class="iconbtn" data-pa="exit" aria-label="The Odd Card home">${icons.back()}</button><span class="grow"></span><button class="iconbtn" data-act="faq" aria-label="Rules and FAQ">?</button></div>
+  return `<main id="main" class="wrap"><div class="bar"><button class="iconbtn" data-pa="exit" aria-label="The Odd Card home">${icons.back()}</button><span class="grow"></span><button class="iconbtn" data-act="faq" aria-label="Rules and FAQ">?</button></div>
   <div class="screen">${stage('felt', `<span class="eyebrow">Join a game</span><h1 class="mid">Join on your own phone</h1>
     <label class="fld"><span>Your name</span><input data-pin="name" value="${esc(P.name)}" maxlength="20" autocomplete="off" autocapitalize="words" placeholder="Name"></label>
     <label class="fld"><span>Room code</span><input class="codein" data-pin="codeInput" value="${esc(P.codeInput)}" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDEF"></label>
@@ -165,8 +165,8 @@ function entryHTML() {
 }
 
 function joinHTML() {
-  if (P.gone) return `<main class="wrap"><div class="bar"><button class="iconbtn" data-pa="exit" aria-label="The Odd Card home">${icons.back()}</button></div><div class="screen">${stage('red', `<span class="eyebrow">Room ${esc(P.code)}</span><h1 class="mid">Room not found</h1>${err()}<p class="note">The Host may have ended the game, or the code is wrong.</p>`)}</div></main>`;
-  return `<main class="wrap"><div class="bar"><button class="iconbtn" data-pa="exit" aria-label="The Odd Card home">${icons.back()}</button><span class="grow"></span><button class="iconbtn" data-act="faq" aria-label="Rules and FAQ">?</button></div>
+  if (P.gone) return `<main id="main" class="wrap"><div class="bar"><button class="iconbtn" data-pa="exit" aria-label="The Odd Card home">${icons.back()}</button></div><div class="screen">${stage('red', `<span class="eyebrow">Room ${esc(P.code)}</span><h1 class="mid">Room not found</h1>${err()}<p class="note">The Host may have ended the game, or the code is wrong.</p>`)}</div></main>`;
+  return `<main id="main" class="wrap"><div class="bar"><button class="iconbtn" data-pa="exit" aria-label="The Odd Card home">${icons.back()}</button><span class="grow"></span><button class="iconbtn" data-act="faq" aria-label="Rules and FAQ">?</button></div>
   <div class="screen">${stage('felt', `<span class="eyebrow">Join room</span><div class="roomcode">${esc(P.code)}</div>
     <label class="fld"><span>Your name</span><input data-pin="name" value="${esc(P.name)}" maxlength="20" autocomplete="off" autocapitalize="words" placeholder="Name"></label>${err()}`)}</div>
   <div class="dock">${next('Join', 'join', { dis: P.wait })}</div></main>`;
@@ -312,12 +312,12 @@ function dockFor(v) {
 
 export function html() {
   if (P.step === 'entry') return entryHTML();
-  if (!P.view) return P.step === 'room' ? `<main class="wrap"><div class="screen">${stage('spy', `<span class="eyebrow">Room ${esc(P.code)}</span><h1 class="mid">${P.conn ? 'Joining the room…' : 'Connecting to the room…'}</h1>${err()}`)}</div><div class="dock"><button class="mbtn" data-pa="leave" style="justify-content:center">Leave game</button></div></main>` : joinHTML();
+  if (!P.view) return P.step === 'room' ? `<main id="main" class="wrap"><div class="screen">${stage('spy', `<span class="eyebrow">Room ${esc(P.code)}</span><h1 class="mid">${P.conn ? 'Joining the room…' : 'Connecting to the room…'}</h1>${err()}`)}</div><div class="dock"><button class="mbtn" data-pa="leave" style="justify-content:center">Leave game</button></div></main>` : joinHTML();
   const v = P.view, g = v.game;
   const body = { lobby: lobbyBody, pass: passBody, clues: cluesBody, table: tableBody, vote: voteBody, tievote: tieVoteBody, reveal: revealBody, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody, ended: endedBody }[v.phase]?.(v) || '';
   const dock = morePillHtml({ label: 'Menu', act: 'pmenu' }) + (v.phase === 'ended' ? `<button class="next" data-pa="leave">The Odd Card home</button>` : dockFor(v)); // the menu pill rides above Next
   const bar = `<div class="bar">${g ? `<span class="pill gold">Round ${g.round}</span>${g.play === 'deal' ? '<span class="pill">Deal only</span>' : `<span class="pill">First to ${g.target}</span>`}` : `<span class="pill gold">Room ${esc(v.code)}</span>`}${P.conn ? '' : '<span class="pill">Reconnecting…</span>'}</div>`;
-  return `<main class="wrap" data-phase="${v.phase}">${bar}<div class="screen">${P.err && v.phase !== 'lobby' ? err() : ''}${body}${v.phase === 'lobby' ? err() : ''}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
+  return `<main id="main" class="wrap" data-phase="${v.phase}">${bar}<div class="screen">${P.err && v.phase !== 'lobby' ? err() : ''}${body}${v.phase === 'lobby' ? err() : ''}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
 }
 
 export function menuSheet() {

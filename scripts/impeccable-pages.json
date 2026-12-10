@@ -1,7 +1,7 @@
 {
   "sites/front-page": ["/"],
   "sites/manuals": ["/", "/search?q=flx4", "/search?q=zzqq", "/brands", "/b/pioneer-dj", "/m/pioneer-dj/ddj-flx4", "/help"],
-  "sites/nyc-trains": ["/", "/help"],
+  "sites/nyc-trains": ["/", "/help", "/line/F", "/line/A"],
   "sites/promise-tracker": ["/", "/zohran-mamdani/", "/eric-adams/", "/bill-de-blasio/", "/bill-de-blasio/housing-new-york-200k/", "/methodology/", "/credits/"],
   "sites/reelmap": ["/", "/about", "/search?q=dune"],
   "sites/sites-hub": ["/", "/credits/", "/help/"]

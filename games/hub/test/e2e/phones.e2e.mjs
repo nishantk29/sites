@@ -23,6 +23,28 @@ try {
     L.check(`${dev}: one box per visible game, each linking to its game`, want.length > 0 && want.every((h) => got.includes(h)), `${got.length} boxes`);
     if (SHOTS) await p.shot(SHOTS, `hub-${dev}`);
   }
+  // Card anatomy, in light and dark on a phone and a desktop: the count line matches the cards, no card text sits within
+  // 12px of its bottom edge or crosses it, nothing scrolls sideways, and the last card is 48px or more above the footer.
+  for (const dev of ['p390', 'd1280']) for (const scheme of ['light', 'dark']) {
+    const ctx = await browser.newContext({ ...DEVICES[dev], colorScheme: scheme, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const pg = await ctx.newPage();
+    await pg.goto(srv.base + '/', { waitUntil: 'load' });
+    await pg.locator('#shelf a.box').first().waitFor({ timeout: 10000 });
+    const r = await pg.evaluate(() => {
+      const games = [...document.querySelectorAll('#shelf a.box')], helpers = [...document.querySelectorAll('#helpers a.box')], all = [...games, ...helpers];
+      const label = document.getElementById('count').textContent;
+      const worst = Math.min(...all.map((c) => { const cb = c.getBoundingClientRect().bottom - parseFloat(getComputedStyle(c).borderBottomWidth); return Math.min(...[...c.querySelectorAll('*')].filter((e) => !e.children.length).map((e) => cb - e.getBoundingClientRect().bottom)); }));
+      const footer = document.querySelector('footer').getBoundingClientRect().top, last = all.at(-1).getBoundingClientRect().bottom;
+      return { label, games: games.length, helpers: helpers.length, worst, gap: footer - last, sideways: document.documentElement.scrollWidth > innerWidth };
+    });
+    const n = Number((r.label.match(/^(\d+) games?/) || [])[1]);
+    L.check(`${dev} ${scheme}: the count line (${r.label}) matches the game cards (${r.games}) and the helper cards (${r.helpers})`, n === r.games && (!/plus/.test(r.label) || Number((r.label.match(/plus (\d+)/) || [])[1]) === r.helpers), r.label);
+    L.check(`${dev} ${scheme}: no card text within 12px of its card's bottom edge or past it`, r.worst >= 12, `${r.worst}px`);
+    L.check(`${dev} ${scheme}: no sideways scroll`, !r.sideways);
+    L.check(`${dev} ${scheme}: the last card is at least 48px above the footer`, r.gap >= 48, `${Math.round(r.gap)}px`);
+    await ctx.close();
+  }
+
   // A box is a plain link: no sheet, and its href is the game's own site (the tap itself is not followed off-site here).
   const p = all[0];
   const box = p.page.locator('#shelf a.box').first();
