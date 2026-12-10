@@ -90,14 +90,6 @@ export function lookupZip(zip, { zips, politicians, citywideSeats = ['nyc-mayor'
 
 // ---------- pieces ----------
 
-/** Score ring (.nk-ring). Size comes from a class, never an inline style. */
-function ring(score, size) {
-  const r = 44, c = 2 * Math.PI * r;
-  const f = score == null ? 0 : Math.max(0, Math.min(1, score / 10));
-  const label = score == null ? 'Promise score: not enough data yet' : `Promise score ${score.toFixed(1)} out of 10`;
-  return `<div class="nk-ring ring--${size}" role="img" aria-label="${label}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring__track" cx="50" cy="50" r="${r}" fill="none" stroke-width="9"/>${f > 0 ? `<circle class="ring__value" cx="50" cy="50" r="${r}" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(2)} ${c.toFixed(2)}"/>` : ''}</svg><div class="nk-ring__value" aria-hidden="true"><b>${score == null ? '–' : score.toFixed(1)}</b><span>out of 10</span></div></div>`;
-}
-
 const initials = (name) => {
   const w = String(name || '').replace(/[.,]/g, ' ').split(/\s+/).filter((x) => x && !/^(jr|sr|ii|iii|iv)$/i.test(x));
   return ((w[0]?.[0] || '') + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
@@ -179,16 +171,16 @@ function hero({ q, zip, zipOpts }) {
   </div>
   <div class="hero__find">
     ${siteSearch({ id: 'name-q', label: 'Search by name', placeholder: 'Zohran Mamdani', value: q, action: '/#people', button: 'Search' }).replace('class="nk-search"', 'class="nk-search hero__search"')}
-    <form class="hero__zip" method="get" action="/#find" id="find">
-      <div class="nk-field"><label for="zip">Or enter your NYC ZIP code</label><input id="zip" name="zip" class="num" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="11372" value="${esc(zip)}"></div>
-      <button class="nk-btn nk-btn--secondary" type="submit">Look up</button>
+    <form class="nk-search hero__zip" method="get" action="/#find" id="find">
+      <label class="nk-search__label" for="zip">Or enter your NYC ZIP code</label>
+      <div class="nk-search__row"><div class="nk-search__field"><input class="nk-search__input hero__zip-input num" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="11372" value="${esc(zip)}"></div><button class="nk-btn nk-btn--primary nk-search__btn" type="submit">Look up</button></div>
     </form>
     ${zipResult(zip, zipOpts)}
   </div>
 </div></section>`;
 }
 
-function featuredBlock(p, s, neu = s) {
+function featuredBlock(p, s) {
   if (!p) return '';
   const c = s.counts;
   const max = Math.max(1, ...STATUS_ORDER.map((k) => c[k]));
@@ -202,7 +194,6 @@ function featuredBlock(p, s, neu = s) {
   <article class="fcard">
     <div class="fcard__who">
       <div class="fcard__id">${thumb ? `<img src="${esc(thumb.src)}" width="${Number(thumb.width)}" height="${Number(thumb.height)}" alt="" loading="lazy">` : ''}<div><h3 class="title3">${esc(p.name)}</h3><p class="sub">${esc(officeLine(p))}${p.party ? ` · ${esc(p.party)}` : ''}</p></div></div>
-      ${ring(neu.score, 'lg')}
       <p class="fcard__note">${p.reviewedThrough ? `Checked through ${esc(formatDate(p.reviewedThrough))}.` : ''}${weight}</p>
       <a class="nk-btn nk-btn--secondary" href="/${esc(p.id)}/">See all ${s.total} promises ${ARROW}</a>
     </div>
@@ -287,11 +278,10 @@ export function renderIndex(people, { q = '', zip = '', office = 'all', scored =
   const mayors = sourced.filter((p) => p.seat === 'nyc-mayor');
   const featured = mayors.sort((a, b) => (b.termStart || '').localeCompare(a.termStart || ''))[0] || sourced[0] || null;
   const fs = featured ? promiseScore(featured) : null;
-  const neu = featured ? stagedScore(featured) : null;
   const roster = isRoster ?? people.some((p) => p.chamber === 'senate' || p.chamber === 'house');
   const body = [
     hero({ q: state.q, zip: String(zip).slice(0, 10), zipOpts: { zips, politicians: people, zctaCd } }),
-    featuredBlock(featured, fs, neu),
+    featuredBlock(featured, fs),
     peopleBlock(people, state, roster),
     howBlock(),
   ].join('\n');

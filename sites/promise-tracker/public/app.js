@@ -70,30 +70,36 @@
   var STEP = Number(counter && counter.getAttribute('data-step')) || 0;
   var limits = {};
   function limitOf(id) { return STEP ? (limits[id] || STEP) : Infinity; }
+  var nsShown = {};
   function apply(keepLimits) {
-    if (keepLimits !== true) limits = {};
+    if (keepLimits !== true) { limits = {}; nsShown = {}; }
     var f = values();
     var shown = 0;
+    var collapse = !f.status && !f.q && STEP > 0;
     blocks.forEach(function (block) {
       var id = block.getAttribute('data-section-block');
       var items = block.querySelectorAll('[data-item]');
       var limit = limitOf(id);
-      var visible = 0;
+      var okc = 0, nsn = 0;
       Array.prototype.forEach.call(items, function (row) {
-        var ok = matches(row, f);
-        row.hidden = !ok || visible >= limit;
-        if (ok) visible++;
+        if (!matches(row, f)) { row.hidden = true; return; }
+        if (collapse && row.getAttribute('data-status') === 'not_started') { nsn++; row.hidden = !nsShown[id]; return; }
+        row.hidden = okc >= limit;
+        okc++;
       });
+      var visible = okc + nsn;
       shown += visible;
       block.hidden = Boolean(f.section && f.section !== id) || visible === 0;
       var sc = block.querySelector('[data-section-count]');
       if (sc) sc.textContent = visible === items.length ? String(items.length) : visible + ' of ' + items.length;
       var more = block.querySelector('[data-more]');
       if (more) {
-        var left = visible - Math.min(visible, limit);
-        more.parentNode.hidden = left <= 0;
+        var left = okc - Math.min(okc, limit);
+        more.hidden = left <= 0;
         more.textContent = 'Show ' + Math.min(STEP, left) + ' more';
       }
+      var ns = block.querySelector('[data-ns]');
+      if (ns) { ns.hidden = nsn === 0 || Boolean(nsShown[id]); ns.textContent = 'Show ' + nsn + ' not started'; }
     });
     if (empty) empty.hidden = shown > 0;
     if (clear) clear.hidden = !(f.q || f.topic || f.status || f.section);
@@ -121,8 +127,35 @@
       apply(true);
       // Focus the first newly shown row, so keyboard and screen reader users carry on from there.
       var next = block.querySelectorAll('[data-item]:not([hidden])')[first];
-      var link = next && next.querySelector('.row-link');
+      var link = next && next.querySelector('summary');
       if (link) link.focus();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ns]'), function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var block = btn.closest('[data-section-block]');
+      var id = block.getAttribute('data-section-block');
+      var first = block.querySelectorAll('[data-item]:not([hidden])').length;
+      nsShown[id] = true;
+      apply(true);
+      var next = block.querySelectorAll('[data-item]:not([hidden])')[first];
+      var sum = next && next.querySelector('summary');
+      if (sum) sum.focus();
+    });
+  });
+
+  // Status chips set the status filter (without this script they are plain links).
+  var statusInput = form.elements.status;
+  Array.prototype.forEach.call(form.querySelectorAll('[data-chip]'), function (chip) {
+    chip.addEventListener('click', function (e) {
+      e.preventDefault();
+      statusInput.value = chip.getAttribute('data-chip');
+      Array.prototype.forEach.call(form.querySelectorAll('[data-chip]'), function (c) {
+        if (c === chip) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+      });
+      apply();
     });
   });
 
@@ -130,11 +163,16 @@
   function revealHash() {
     var id = decodeURIComponent(location.hash.slice(1));
     var row = id && document.getElementById(id);
+    if (row && row.hasAttribute('data-item')) { var d = row.querySelector('details'); if (d) d.open = true; }
     if (!row || !row.hasAttribute('data-item') || !row.hidden || !matches(row, values())) return;
     var block = row.closest('[data-section-block]');
     var bid = block.getAttribute('data-section-block');
-    var list = Array.prototype.filter.call(block.querySelectorAll('[data-item]'), function (r) { return matches(r, values()); });
-    limits[bid] = Math.max(limitOf(bid), Math.ceil((list.indexOf(row) + 1) / STEP) * STEP);
+    var f = values();
+    if (!f.status && !f.q && row.getAttribute('data-status') === 'not_started') nsShown[bid] = true;
+    else {
+      var list = Array.prototype.filter.call(block.querySelectorAll('[data-item]'), function (r) { return matches(r, f) && !(!f.status && !f.q && r.getAttribute('data-status') === 'not_started'); });
+      limits[bid] = Math.max(limitOf(bid), Math.ceil((list.indexOf(row) + 1) / STEP) * STEP);
+    }
     apply(true);
     row.scrollIntoView();
   }
@@ -151,6 +189,7 @@
   function reset(e) {
     e.preventDefault();
     form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll('[data-chip]'), function (c) { if (c.getAttribute('data-chip') === '') c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
     ['q', 'topic', 'status', 'section'].forEach(function (k) { if (form.elements[k]) form.elements[k].value = ''; });
     apply();
     form.elements.q.focus();

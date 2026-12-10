@@ -159,6 +159,14 @@ export function sourceLabel(u) {
 
 const hostPath = (u) => { try { const x = new URL(u); return (x.hostname.replace(/^www\./, '') + x.pathname).replace(/\/$/, ''); } catch { return u; } };
 
+function chipHref(p, f, status) {
+  const sp = new URLSearchParams();
+  for (const k of ['q', 'topic', 'section']) if (f[k]) sp.set(k, f[k]);
+  if (status) sp.set('status', status);
+  const qs = sp.toString();
+  return `/${p.id}/${qs ? `?${qs}` : ''}#all`;
+}
+
 function filterForm(p, f) {
   const opt = (value, label, sel) => `<option value="${esc(value)}"${sel === value ? ' selected' : ''}>${esc(label)}</option>`;
   const statuses = STATUSES.filter((s) => p.items.some((i) => i.status === s));
@@ -166,7 +174,7 @@ function filterForm(p, f) {
   const sections = SECTIONS.filter((s) => p.items.some((i) => i.section === s.id));
   return `<form class="filters" method="get" action="/${esc(p.id)}/#all" role="search" data-filter-form>
     <div class="filters__q">${searchRow({ id: 'f-q', label: 'Search', placeholder: 'Like rent or buses', value: f.q })}</div>
-    <div class="nk-field"><label for="f-status">Status</label><select id="f-status" name="status">${opt('', 'Any status', f.status)}${statuses.map((s) => opt(s, statusLabel(s), f.status)).join('')}</select></div>
+    <div class="nk-field filters__status"><span class="nk-search__label" id="f-status-l">Status</span><ul class="nk-filters" role="group" aria-labelledby="f-status-l"><li><a href="${esc(chipHref(p, f, ''))}" data-chip="" ${f.status ? '' : 'aria-current="true"'}>All <span class="num">${p.items.length}</span></a></li>${statuses.map((st) => `<li><a href="${esc(chipHref(p, f, st))}" data-chip="${esc(st)}" ${f.status === st ? 'aria-current="true"' : ''}>${esc(statusLabel(st))} <span class="num">${p.items.filter((i) => i.status === st).length}</span></a></li>`).join('')}</ul><input type="hidden" name="status" value="${esc(f.status)}"></div>
     <div class="nk-field"><label for="f-topic">Topic</label><select id="f-topic" name="topic">${opt('', 'All topics', f.topic)}${topics.map((t) => opt(t.id, t.label, f.topic)).join('')}</select></div>
     ${sections.length > 1 ? `<div class="nk-field"><label for="f-section">Type</label><select id="f-section" name="section">${opt('', 'Everything', f.section)}${sections.map((s) => opt(s.id, s.label, f.section)).join('')}</select></div>` : '<input type="hidden" name="section" value="">'}
     <div class="filters__actions"><button type="submit" class="nk-btn nk-btn--secondary" data-apply>Apply filters</button><a class="clear-link" href="/${esc(p.id)}/#all" data-clear${hasFilters(f) ? '' : ' hidden'}>Clear filters</a></div>
@@ -208,18 +216,23 @@ const sourceList = (item) => `<ol class="sources">${item.sources.map((s) => `<li
 const youLabel = (ctx) => (ctx.ended ? 'What it meant for you' : 'What this means for you');
 const itemHref = (p, item) => `/${esc(p.id)}/${esc(item.id)}/`;
 
+/** One promise as a compact row: title, status and a one-line summary; the rest opens on tap. */
+function compactRow({ status, title, line, body }) {
+  return `<details class="item-d"><summary class="item-d__sum"><span class="item-d__title">${esc(title)}</span><span class="item-d__line">${statusMark(status)}${line ? `<span class="item-d__text">${esc(line)}</span>` : ''}</span></summary><div class="item-d__body">${body}</div></details>`;
+}
+
 function renderItem(item, p, ctx, f, over = false) {
   const topics = item.topics.map((t) => p.topics.find((x) => x.id === t)?.label || t).join(', ');
   const link = (id) => `<a href="#${esc(id)}">${esc(ctx.byId.get(id) ? headline(ctx.byId.get(id)) : id)}</a>`;
   const rows = detailRows(item, p, ctx, link);
   rows.push(['Sources', sourceList(item)]);
   const visible = itemMatches(item, p, f) && !over;
-  return `<li class="item nk-row" id="${esc(item.id)}" data-item data-section="${esc(item.section)}" data-status="${esc(item.status)}" data-topics="${esc(item.topics.join(' '))}" data-search="${esc(searchText(item, p))}"${visible ? '' : ' hidden'}>
-      ${statusMark(item.status)}
-      <h4 class="nk-row__title"><a class="row-link" href="${itemHref(p, item)}">${esc(headline(item))}</a></h4>
-      ${item.forYou ? `<p class="nk-row__you"><b>${youLabel(ctx)}:</b> ${esc(item.forYou)}</p>` : ''}
+  const body = `${item.forYou ? `<p class="nk-row__you"><b>${youLabel(ctx)}:</b> ${esc(item.forYou)}</p>` : ''}
       <p class="nk-row__meta">${topics ? `${esc(topics)} · ` : ''}Updated ${time(item.dates.lastUpdated, formatShortDate)}</p>
-      <details class="nk-more"><summary>See the details</summary><div class="nk-more__body"><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div></details>
+      <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      <p><a class="row-link" href="${itemHref(p, item)}">Open the full page</a></p>`;
+  return `<li class="item nk-row item-row" id="${esc(item.id)}" data-item data-section="${esc(item.section)}" data-status="${esc(item.status)}" data-topics="${esc(item.topics.join(' '))}" data-search="${esc(searchText(item, p))}"${visible ? '' : ' hidden'}>
+      ${compactRow({ status: item.status, title: headline(item), line: item.forYou || item.summary, body })}
     </li>`;
 }
 
@@ -284,6 +297,7 @@ function header(p, on, { unsourced = false } = {}) {
 
 const termSource = (p) => (p.termStartSource ? `<p class="foot term-source">Term dates: <a href="${esc(p.termStartSource)}" rel="noopener">${esc(sourceLabel(p.termStartSource))}</a></p>` : '');
 
+const STATUS_RANK = (st) => { const i = STATUS_ORDER.indexOf(st); return i < 0 ? 99 : i; };
 const PRESENT = { kept: 'done', in_progress: 'being worked on', stalled: 'stuck', broken: 'broken', not_started: 'not started' };
 const PAST = { kept: ['was done', 'were done'], in_progress: ['was being worked on', 'were being worked on'], stalled: ['was stuck', 'were stuck'], broken: ['was broken', 'were broken'], not_started: ['hadn’t started', 'hadn’t started'] };
 const joinList = (parts) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
@@ -344,10 +358,11 @@ function bigPromises(p, ctx) {
   const items = (p.featured || []).map((id) => ctx.byId.get(id)).filter(Boolean);
   if (!items.length) return '';
   return `<section class="section big" aria-labelledby="big-h"><div class="wrap">
-  <div class="nk-head"><h2 class="title1" id="big-h">The big promises</h2><p>What was promised, in plain words, and where each one stands.</p></div>
+  <div class="nk-head"><h2 class="title1" id="big-h">The big promises</h2><p>What was promised, in plain words, and where each one stands. Tap one to open it.</p></div>
   <ul class="nk-rows big__grid">${items.map((it) => {
     const src = it.sources[it.sources.length - 1];
-    return `<li class="nk-row">${statusMark(it.status)}<h3 class="nk-row__title"><a class="row-link" href="${itemHref(p, it)}">${esc(headline(it))}</a></h3>${it.forYou ? `<p class="nk-row__you"><b>${youLabel(ctx)}:</b> ${esc(it.forYou)}</p>` : ''}<p class="nk-row__meta">Updated ${time(it.dates.lastUpdated, formatShortDate)}${src ? ` · <a href="${esc(src.url)}" rel="noopener">${esc(src.publisher)}</a>` : ''}</p></li>`;
+    const body = `${it.forYou ? `<p class="nk-row__you"><b>${youLabel(ctx)}:</b> ${esc(it.forYou)}</p>` : ''}<p class="nk-row__meta">Updated ${time(it.dates.lastUpdated, formatShortDate)}${src ? ` · <a href="${esc(src.url)}" rel="noopener">${esc(src.publisher)}</a>` : ''}</p><p><a class="row-link" href="${itemHref(p, it)}">Open the full page</a></p>`;
+    return `<li class="nk-row item-row">${compactRow({ status: it.status, title: headline(it), line: it.forYou || it.summary, body })}</li>`;
   }).join('')}</ul>
 </div></section>`;
 }
@@ -371,8 +386,7 @@ function chartsBlock(p, s, ended) {
     : 'Each promise counts from the dates its status changed.'}</p>
   ${months.length ? `<details class="nk-more"><summary>Show the numbers</summary><div class="nk-more__body">${tableRegion(progressLabel, prog.table)}</div></details>` : ''}</div>
   <div><div class="nk-head nk-head--tight"><h2 class="title2">By topic</h2><p>Promises by topic, the largest first. A promise can have more than one topic.</p></div>
-  ${topic.svg}
-  <details class="nk-more"><summary>Show the numbers</summary><div class="nk-more__body">${tableRegion(topicLabel, topic.table)}</div></details></div>
+  <details class="nk-more chart-d"><summary>Show the topics</summary><div class="nk-more__body">${topic.svg}${tableRegion(topicLabel, topic.table)}</div></details></div>
 </div></section>`;
 }
 
@@ -444,7 +458,7 @@ function compareBlock(p, seat, politicians, on) {
   const sources = [...new Set(seat.holders.map((h) => h.termSource).filter(Boolean))];
   return `<section class="section" aria-labelledby="cmp-h"><div class="wrap">
   <div class="nk-head"><h2 class="title1" id="cmp-h">Compared with ${esc(compareLabel(p, seat))}</h2><p>Everyone is scored at day ${num(day)} of their term, the day this page is checked through. Anyone who hasn’t reached that day yet is scored at their latest checked day.</p></div>
-  <ol class="cmp">${rows.map(row).join('')}</ol>
+  <details class="nk-more chart-d"><summary>Show the comparison</summary><div class="nk-more__body"><ol class="cmp">${rows.map(row).join('')}</ol></div></details>
   ${sources.length ? `<p class="chart-note">Term dates: ${sources.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(sourceLabel(u))}</a>`).join(', ')}.</p>` : ''}
 </div></section>`;
 }
@@ -461,8 +475,8 @@ function channelsBlock(p) {
   const isArchive = (u) => u.startsWith('https://web.archive.org/');
   return `<section class="section" aria-labelledby="ch-h"><div class="wrap two">
   <div class="nk-head"><h2 class="title2" id="ch-h">Official channels</h2><p>Each link was checked against the page named under its list.</p></div>
-  <div class="stack">${groups.map(([label, l]) => `<div class="stack-s"><h3 class="title3">${esc(label)}</h3><ul class="nk-links">${l.map((c) => `<li><span>${esc(c.kind)}</span><a href="${esc(c.url)}" rel="noopener">${esc(c.label)}</a></li>`).join('')}</ul>
-    ${verified(l).length ? `<p class="foot">Checked against ${verified(l).map((u) => `<a href="${esc(u)}" rel="noopener">${esc(isArchive(u) ? 'the archived campaign site' : sourceLabel(u))}</a>`).join(', ')}.</p>` : ''}</div>`).join('')}</div>
+  <details class="nk-more chart-d"><summary>Show the links</summary><div class="nk-more__body stack">${groups.map(([label, l]) => `<div class="stack-s"><h3 class="title3">${esc(label)}</h3><ul class="nk-links">${l.map((c) => `<li><span>${esc(c.kind)}</span><a href="${esc(c.url)}" rel="noopener">${esc(c.label)}</a></li>`).join('')}</ul>
+    ${verified(l).length ? `<p class="foot">Checked against ${verified(l).map((u) => `<a href="${esc(u)}" rel="noopener">${esc(isArchive(u) ? 'the archived campaign site' : sourceLabel(u))}</a>`).join(', ')}.</p>` : ''}</div>`).join('')}</div></details>
 </div></section>`;
 }
 
@@ -475,21 +489,29 @@ function showAllHref(p, f, sectionId) {
 
 function fullList(p, f, ctx) {
   const shown = p.items.filter((i) => itemMatches(i, p, f)).length;
-  const sortItems = (a, b) => (b.dates.taken || b.dates.promised || b.dates.lastUpdated).localeCompare(a.dates.taken || a.dates.promised || a.dates.lastUpdated) || a.title.localeCompare(b.title);
+  const rank = (i) => (i.status === 'not_started' ? 1 : 0);
+  const sortItems = (a, b) => rank(a) - rank(b) || STATUS_RANK(a.status) - STATUS_RANK(b.status) || (b.dates.taken || b.dates.promised || b.dates.lastUpdated).localeCompare(a.dates.taken || a.dates.promised || a.dates.lastUpdated) || a.title.localeCompare(b.title);
   const noun = listNoun(p.items);
+  const collapseNS = !f.status && !f.q && !f.all;
   const sections = SECTIONS.map((s) => {
     const items = p.items.filter((i) => i.section === s.id).sort(sortItems);
     if (!items.length) return '';
     const matching = items.filter((i) => itemMatches(i, p, f));
     const visible = matching.length;
     const hideBlock = (f.section && f.section !== s.id) || !visible;
-    // A long section shows its first rows and a Show more link; the rest stay in the page, hidden.
-    const over = new Set(f.all ? [] : matching.slice(LIST_STEP).map((i) => i.id));
-    const more = over.size ? `<p class="list-more"><a class="nk-btn nk-btn--secondary" href="${esc(showAllHref(p, f, s.id))}" data-more>Show all ${visible}</a></p>` : '';
+    // Rows done or underway come first; "Not started" rows wait behind their own button. A long section shows its first rows and a Show more link; the rest stay in the page, hidden.
+    const active = collapseNS ? matching.filter((i) => i.status !== 'not_started') : matching;
+    const parked = collapseNS ? matching.filter((i) => i.status === 'not_started') : [];
+    const over = new Set([...(f.all ? [] : active.slice(LIST_STEP)), ...parked].map((i) => i.id));
+    const more = [
+      active.length > LIST_STEP && !f.all ? `<a class="nk-btn nk-btn--secondary" href="${esc(showAllHref(p, f, s.id))}" data-more>Show ${Math.min(LIST_STEP, active.length - LIST_STEP)} more</a>` : '',
+      parked.length ? `<a class="nk-btn nk-btn--secondary" href="${esc(showAllHref(p, f, s.id))}" data-ns>Show ${parked.length} not started</a>` : '',
+    ].filter(Boolean);
+    const moreHtml = more.length ? `<p class="list-more">${more.join('')}</p>` : '';
     return `<section class="list-block" id="section-${s.id}" data-section-block="${s.id}" aria-labelledby="h-${s.id}"${hideBlock ? ' hidden' : ''}>
       <h3 id="h-${s.id}" class="title3 list-block__h">${esc(s.label)} <span class="list-block__count num" data-section-count>${sectionCountText(visible, items.length)}</span></h3>
       <ul class="nk-rows">${items.map((i) => renderItem(i, p, ctx, f, over.has(i.id))).join('\n')}</ul>
-      ${more}
+      ${moreHtml}
     </section>`;
   }).join('\n');
   const intro = noun === 'promises and actions'
