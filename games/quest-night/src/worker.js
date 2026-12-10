@@ -1,6 +1,7 @@
 // Cloudflare Worker: serves the API + WebSocket entry points. Static files come from Workers Static Assets.
 import { DurableObject } from 'cloudflare:workers';
 import { newRoom, viewForScreen } from '../public/js/room.js';
+import { takeoverCheck } from '../public/js/table.js';
 import { GameLog, KEY, LOG_VERSION, chunkOf } from '../public/js/event-log.js';
 import { NOTIFY_ON_UNDO } from '../public/js/config-defaults.js';
 import { fanout, seatStale } from './fanout.js';
@@ -16,6 +17,7 @@ const AI_GAME = 'Quest Night';
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I/O look-alikes
 const ROOM_TTL_MS = 12 * 60 * 60 * 1000;
 const MAX_MSG = 16 * 1024;
+const HOST_GONE = 'hostGoneAt'; // storage key: when the Host's phone last disconnected
 
 const randCode = () => {
   const b = crypto.getRandomValues(new Uint8Array(6));
@@ -197,18 +199,19 @@ export class Room extends DurableObject {
     return new Response(null, { status: 101, webSocket: pair[0] });
   }
 
-  connectedIds() {
+  connectedIds(skip = null) {
     const s = new Set();
-    for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (a?.playerId) s.add(a.playerId); }
+    for (const ws of this.ctx.getWebSockets()) { if (ws === skip) continue; const a = ws.deserializeAttachment(); if (a?.playerId) s.add(a.playerId); }
     return s;
   }
 
   send(ws, obj) { try { ws.send(JSON.stringify(obj)); } catch { /* socket gone */ } }
 
   // Each view carries the log's revision; the host's also says what Undo and Redo would do.
-  broadcast(wasOver = false) {
+  // `gone`: a socket that is closing but may still be listed, so its player shows as away at once.
+  broadcast(wasOver = false, gone = null) {
     if (!this.room) return;
-    fanout(this.room, this.ctx.getWebSockets().map((ws) => ({ ws, att: ws.deserializeAttachment() })), this.connectedIds(), wasOver, { rev: this.log.rev, hist: this.log.history() });
+    fanout(this.room, this.ctx.getWebSockets().filter((ws) => ws !== gone).map((ws) => ({ ws, att: ws.deserializeAttachment() })), this.connectedIds(gone), wasOver, { rev: this.log.rev, hist: this.log.history() });
   }
   hostSocket(att) { return att?.who === 'player' && !!this.room.players.find((p) => p.id === att.playerId)?.host; }
   resend(ws) { fanout(this.room, [{ ws, att: ws.deserializeAttachment() }], this.connectedIds(), true, { rev: this.log.rev, hist: this.log.history() }); }
@@ -273,7 +276,14 @@ export class Room extends DurableObject {
     // A host message sent against an older revision (a second phone, a late retry) is refused, never applied to a
     // later step. Messages that carry no `rev` are not checked.
     if (typeof msg.rev === 'number' && this.hostSocket(att) && msg.rev !== this.log.rev) { this.send(ws, { type: 'error', error: 'The game moved on. Showing the latest.' }); this.resend(ws); return; }
-    const { rev: _rev, ...intent } = msg;
+    let { rev: _rev, ...intent } = msg;
+    // Take over as Host: no host key on this phone, so the Worker checks that the Host's phone has been gone long enough
+    // and then sends the reducer's own claimHost with the room's key (the key never reaches a phone).
+    if (intent.type === 'takeover') {
+      const why = takeoverCheck(this.room, att.playerId, this.connectedIds(), (await this.ctx.storage.get(HOST_GONE)) || 0, Date.now());
+      if (why) { this.send(ws, { type: 'error', error: why }); return; }
+      intent = { type: 'claimHost', hostKey: this.room.hostKey };
+    }
     const wasOver = this.room.phase === 'over';
     const res = this.apply(actor, intent);
     if (res.error) { if (res.kept) await this.commit(ws); this.send(ws, { type: 'error', error: res.error }); return; }
@@ -290,7 +300,13 @@ export class Room extends DurableObject {
     await this.ctx.storage.deleteAll();
   }
 
-  async webSocketClose(ws) { try { ws.close(); } catch { /* already closed */ } await this.ready; this.broadcast(); }
+  async webSocketClose(ws) { try { ws.close(); } catch { /* already closed */ }
+    await this.ready;
+    // Remember when the Host's last phone went, for Take over as Host (takeoverCheck). Kept in storage so hibernation keeps it.
+    const id = ws.deserializeAttachment()?.playerId;
+    if (this.room && id && this.room.players.find((p) => p.id === id)?.host && !this.connectedIds(ws).has(id)) await this.ctx.storage.put(HOST_GONE, Date.now());
+    this.broadcast(false, ws);
+  }
   async webSocketError() { await this.ready; this.broadcast(); }
 }
 

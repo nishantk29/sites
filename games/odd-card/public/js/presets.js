@@ -1,5 +1,5 @@
 // Presets for the Odd Card. The engine fixes the Odd Card count by table size (spyCount), so a preset only sets the
-// mode (classic or grid), the target score and the clue laps (one or two; old presets without laps read as two). Plain data: { id, name, vibe, min, max, difficulty, settings }.
+// mode (classic or grid), the target score and the clue laps (1 to 5; old presets without laps read as two). Plain data: { id, name, vibe, min, max, difficulty, settings }.
 import * as E from './engine.js';
 import { DEFAULT_PRESET_ID, SAVED_PRESETS_KEY, MAX_SAVED_PRESETS } from './config-defaults.js';
 
@@ -17,14 +17,14 @@ export const PRESETS = [
 
 export const fits = (p, n) => n >= p.min && n <= p.max;
 export const settingsValid = (s) => !!s && E.MODES.includes(s.mode) && Number.isInteger(s.target) && s.target >= E.MIN_TARGET && s.target <= E.MAX_TARGET
-  && (s.laps === undefined || E.LAPS.includes(s.laps)) && (s.play === undefined || E.PLAYS.includes(s.play));
+  && (s.laps === undefined || E.validLaps(s.laps)) && (s.play === undefined || E.PLAYS.includes(s.play));
 // Settings with the newer fields filled in, so older saved setups and presets read as two laps, full game.
 export const norm = (s) => ({ mode: s.mode, target: s.target, laps: s.laps ?? E.DEFAULT_LAPS, play: s.play ?? 'full' });
 // One line for a set of settings: "Classic, first to 4, one lap." or "Grid, deal only."
 export const describe = (s) => {
   const n = norm(s), mode = n.mode === 'grid' ? 'Grid' : 'Classic';
   if (n.play === 'deal') return `${mode}, deal only`;
-  return `${mode}, first to ${n.target}${n.laps === 1 ? ', one lap' : ''}`;
+  return `${mode}, first to ${n.target}${n.laps === E.DEFAULT_LAPS ? '' : `, ${E.lapsLabel(n.laps)}`}`;
 };
 export const oddCards = (n) => E.spyCount(n);
 // One line saying what the preset sets, with the engine's Odd Card count for n players.

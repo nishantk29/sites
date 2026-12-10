@@ -8,6 +8,7 @@ import { glyph } from './glyphs.js';
 import { art } from './art.js';
 import { ROLES, QUEST_SIZES, EVIL_COUNT, roleList, MIN_PLAYERS, MAX_PLAYERS, LANTERN_AFTER } from './rules.js';
 import { makeTable, faqPage, wireFaqSearch } from './table_ui.js';
+import { TAKEOVER_MS } from './table.js';
 import { roleCards, ROLE_CARD, PIECES as CARD_PIECES } from './cards.js';
 import { FAQ } from './faq.js';
 import { fx, dur } from './fx.js';
@@ -165,6 +166,17 @@ const nothingShown = () => !$app.querySelector('main,.layout,.f-header');
 addEventListener('error', (ev) => { if (nothingShown()) crash(); });
 addEventListener('unhandledrejection', (ev) => { if (nothingShown()) crash(); });
 
+// Take over as Host: when the Host's phone has gone, anyone seated sees this, and the button wakes up after the same
+// 15 s the Worker waits (takeoverCheck), so a phone that only blinked gets the chance to come back first.
+function takeoverNote(v) {
+  const h = v.players.find((p) => p.host);
+  if (!h || h.online || v.me?.host || !v.me || v.me.open) { S.hostOff = null; return ''; }
+  if (S.hostOff?.id !== h.id) { S.hostOff = { id: h.id, since: Date.now() }; setTimeout(render, TAKEOVER_MS + 100); }
+  const wait = S.hostOff.since + TAKEOVER_MS - Date.now();
+  return `<div class="banner takeover" role="status">${ui('wifi-off')} ${esc(h.name)}’s phone is away. If they don’t come back, someone can take over as host.
+    <button type="button" class="f-btn f-btn--secondary" data-a="takeover"${wait > 0 ? ' disabled aria-disabled="true"' : ''}>Take over as host</button></div>`;
+}
+
 function screen() {
   if (S.ended) return errorScreen({ ...ENDED.host, icon: 'crown' });
   if (S.fatal) return errorScreen(S.fatal);
@@ -178,7 +190,7 @@ function screen() {
     return banner + joinForm() + siteFooter();
   }
   if (v.kind === 'screen') return banner + tableScreen(v);
-  return banner + appbar(v) + layout(v);
+  return banner + takeoverNote(v) + appbar(v) + layout(v);
 }
 
 
@@ -188,33 +200,33 @@ function siteFooter() {
     <details class="credits-box"><summary>Credits</summary><p>We drew the crown, chalice, lantern and crest icons. Role icons are from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, by Lorc, Delapouite and others (CC BY 3.0). Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></div></footer>`;
 }
 
-// Shield, the knight mascot on the home screen: a shield with a face. A tap wiggles it; the blink is one-shot, so nothing loops.
-function shieldMascot() {
-  return `<svg class="shield" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-    <path class="sh-body" d="M26 20 60 10 94 20V62Q94 96 60 110Q26 96 26 62Z"/>
-    <path class="sh-band" d="M34 46H86V54H34Z"/>
-    <ellipse class="sh-eye" cx="48" cy="50" rx="4" ry="4.6"/><ellipse class="sh-eye" cx="72" cy="50" rx="4" ry="4.6"/>
-    <path class="sh-mouth" d="M48 74Q60 84 72 74" fill="none" stroke-linecap="round"/></svg>`;
+// Home art, drawn as one set: a 24-unit grid, round joins, a stroke that renders about 3px (the kit's border weight).
+// The crest is the game in one mark: a quest standard over a shield split Loyal (chalice) and Evil (dagger).
+const CHALICE = '<path d="M7 4h10c0 5-2.2 8-5 8s-5-3-5-8zM12 12v6M8 20h8"/>';
+const DAGGER = '<path d="M12 3l2 3v9h-4V6zM7 15h10M12 15v4"/><circle cx="12" cy="21" r="1.2"/>';
+const lineIcon = (body) => `<svg class="qi" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${body}</svg>`;
+function crest() {
+  return `<svg class="home-crest" viewBox="0 0 48 60" aria-hidden="true" focusable="false">
+    <path class="crest-staff" d="M24 13V2"/><path class="pennant crest-flag" d="M24 3h12l-3 3.5 3 3.5H24z"/>
+    <path class="crest-loyal" d="M24 14H8v14c0 11 7.5 18 16 22z"/><path class="crest-evil" d="M24 14h16v14c0 11-7.5 18-16 22z"/>
+    <g class="crest-charge" transform="translate(9 19) scale(.62)">${CHALICE}</g>
+    <g class="crest-charge" transform="translate(24.6 18.4) scale(.62)">${DAGGER}</g>
+    <path class="crest-edge" d="M8 14h32v14c0 11-7.5 18-16 22-8.5-4-16-11-16-22zM24 14v36"/></svg>`;
 }
-const shieldPulse = (el, cls) => {
-  el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls);
-  el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
-};
-setInterval(() => document.querySelectorAll('.shield:not(.blink)').forEach((m) => shieldPulse(m, 'blink')), 5200);
-document.addEventListener('click', (e) => { const m = e.target.closest?.('.shield'); if (m) shieldPulse(m, 'wiggle'); });
 
 function home() {
   const mine = Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}.player.`)).map((k) => k.slice(KEY.length + 8));
-  // a sample quest track at 5 players: seal size follows party size, the last two show their quest's party size
-  const seals = QUEST_SIZES[5].map((n, i) => `<span class="hseal ${['ok', 'bad', 'ok', 'now', 'wait'][i]}" style="--n:${n}">${i < 3 ? art(['chalice', 'broken', 'chalice'][i]) : n}</span>`).join('');
+  // a sample quest track at 5 players, labelled: three played quests, then the next two with how many go on each
+  const LBL = ['Won', 'Failed', 'Won', 'Next', 'Last'];
+  const seals = QUEST_SIZES[5].map((n, i) => `<li class="hq"><span class="hseal ${['ok', 'bad', 'ok', 'now', 'wait'][i]}">${i < 3 ? lineIcon(i === 1 ? DAGGER : CHALICE) : `<span aria-hidden="true">${n}</span>`}</span><span class="hq-lbl">${LBL[i]}${i < 3 ? '' : `<span class="sr-only">, ${n} go</span>`}</span></li>`).join('');
   return `${stdHeader()}<main id="main" class="f-wrap home">
     <div class="f-pane f-pane--lead home-hero">
       <section class="f-hero">
-        <div class="home-brand">${shieldMascot()}<svg class="tower" viewBox="0 0 56 84" aria-hidden="true" focusable="false"><path d="M13 84V34h-3v-8h5v-4h4v4h4v-4h4v4h4v-4h4v4h4v8h-3v50z" fill="#1D1D68"/><path d="M19 84V58a6 6 0 0 1 12 0v26z" fill="#0B0B3A"/><rect x="21.5" y="38" width="4" height="9" rx="2" fill="#F6D98A"/><rect x="24.8" y="2" width="2.2" height="22" rx="1" fill="#B7A66C"/><path class="pennant" d="M27 3c8 3 13-3 22 1.5L44.5 11 49 18c-9-4-14 2-22-1z" fill="#1D1D68"/></svg></div>
+        <div class="home-brand">${crest()}</div>
         <h1 class="f-h1 wordmark">Quest Night</h1>
         <p class="f-lede lede">A party game of quests and hidden traitors, played on phones.</p>
         <p class="f-text home-count">5 to 10 players</p>
-        <div class="home-art" aria-hidden="true">${seals}</div>
+        <figure class="home-art"><ol class="hq-list">${seals}</ol><figcaption class="hq-cap">A sample game: three wins for Loyal, three fails for Evil. A number is how many go on that quest.</figcaption></figure>
       </section>
     </div>
     <div class="f-pane f-pane--side home-paths">
@@ -224,8 +236,8 @@ function home() {
         <button type="button" class="f-btn f-btn--primary" data-a="host">Host</button>
         ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Back to table <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary ico" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget table ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}</section>
       <section class="f-box f-card path"><h2 class="f-card__title path-title">Join</h2>
-        <div class="join-row"><div class="f-field"><label class="f-label" for="join-code">Room code</label><input id="join-code" class="f-input code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></div>
-        <button type="button" class="f-btn f-btn--secondary" data-a="goJoin">Join</button></div></section>
+        <div class="f-field"><label class="f-label" for="join-code">Room code</label><input id="join-code" class="f-input code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></div>
+        <button type="button" class="f-btn f-btn--secondary" data-a="goJoin">Join</button></section>
       <section class="f-box f-card how-sec"><h2 class="f-card__title">How to play</h2>
         <ol class="f-rules how">
           <li><b>Join.</b> Everyone joins on their own phone with the 6-letter code. Each player gets a secret card: Loyal or Evil.</li>
@@ -1077,6 +1089,7 @@ async function act(a, el) {
     }
     case 'skip': send({ type: 'skip', id: d.id }); return;
     // A pick says the state it wants, so a duplicate tap cannot undo the first one.
+    case 'takeover': send({ type: 'takeover' }); return;
     case 'pick': send({ type: 'pick', id: d.id, on: !S.view?.game?.team?.includes(d.id) }); return;
     case 'move': case 'ready': case 'skipReveal': case 'again': case 'shuffleSeats':
       send({ type: a, id: d.id, dir: d.dir }); return;

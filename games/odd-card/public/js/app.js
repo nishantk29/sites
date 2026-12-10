@@ -9,6 +9,8 @@ import { backClosesSheets } from './back-sheet.js';
 import { parseDeepLink } from './deep-link.js';
 import { morePillHtml, morphFrom, morphBack } from './more-pill.js';
 import { allGamesLink, creditsFooter } from './games.js';
+import { helpHTML, seatingHTML, afterSeatingRender } from './controls.js';
+import { moveSeat } from './seat-order.js';
 // Back (Android Back, the iOS edge swipe) closes the top sheet first, the same as a tap on its backdrop. The win and
 // round-over screens have no backdrop action, so Back leaves them alone.
 const backNav = backClosesSheets(() => {
@@ -28,7 +30,8 @@ const PHASES = ['deal', 'pass', 'grid', 'table', 'clues', 'vote', 'reveal', 'gue
 
 const validNames = v => Array.isArray(v) && v.length >= E.MIN_PLAYERS && v.length <= E.MAX_PLAYERS && v.every(x => typeof x === 'string');
 const validGame = g => !!g && validNames(g.names) && PHASES.includes(g.phase) && !!g.round && E.MODES.includes(g.round.mode) && Array.isArray(g.round.spies)
-  && Array.isArray(g.scores) && Array.isArray(g.undo) && Number.isInteger(g.round.pass);
+  && Array.isArray(g.scores) && Array.isArray(g.undo) && Number.isInteger(g.round.pass)
+  && (g.seats === undefined || (Array.isArray(g.seats) && g.seats.length === g.names.length && new Set(g.seats).size === g.seats.length));
 
 let S = { view: 'home', setup: { names: seats(5), target: E.DEFAULT_TARGET, mode: 'classic' }, game: null, anim: !lowEnd, haptics: true, wake: true };
 try {
@@ -91,8 +94,8 @@ function homeHTML() {
     <p class="who">One player taps <b>Host a game</b> and runs the game. They play too. Everyone else taps <b>Join a game</b> and types the room code, or the Host passes one phone around.</p>
     <ol aria-label="How to play, 5 steps">
       <li>Press and hold your card to see it, then let go to hide it. Word Holders see the category and the secret word. The Odd Card sees only the category. With 8 or more players there are 2 Odd Cards.</li>
-      <li>Take turns saying one word that hints at the secret word, without saying the word. The Odd Card has to bluff. The phone shows whose turn it is.</li>
-      <li>After one or two laps, vote. On one phone, count to three and point, then the Host taps the player with the most fingers. On your own phones, tap a name.</li>
+      <li>Take turns saying one word that hints at the secret word, without saying the word. The Odd Card has to bluff. Turns go round the table in seat order, which the Host can change. The phone shows whose turn it is.</li>
+      <li>After the clue laps (two unless the Host picks from 1 to 5), vote. On one phone, count to three and point, then the Host taps the player with the most fingers. On your own phones, tap a name.</li>
       <li>If the vote catches an Odd Card, they get one guess at the secret word. The Host taps <b>Right</b> or <b>Wrong</b>. In Grid mode, they tap the word instead.</li>
       <li>An Odd Card who isn’t caught scores 2. A caught Odd Card who guesses right scores 1. If they guess wrong, every Word Holder scores 1.</li></ol>
     <p class="example">For example, the category is Food and the word is Pizza. Mia is the Odd Card. Ben says “cheese”, Ava says “slice”, and Mia says “yummy”. Most people point at Mia, and she guesses “pasta”. That’s wrong, so every Word Holder scores 1.</p>
@@ -113,8 +116,9 @@ function dealBody(g) {
 
 function passBody(g) {
   const r = g.round;
-  return `<div class="cardslot"><p class="cardfor">Pass the phone to <b>${nameOf(r.pass)}</b> (${r.pass + 1} of ${g.names.length})</p>${holdCard('pass')}</div>`
-    + stage('spy', `<p class="note">Only ${nameOf(r.pass)} looks. Press and hold the card to see it. Let go to hide it, then tap the button below.</p>`);
+const who = E.passSeat(g);
+    return `<div class="cardslot"><p class="cardfor">Pass the phone to <b>${nameOf(who)}</b> (${r.pass + 1} of ${g.names.length})</p>${holdCard('pass')}</div>`
+    + stage('spy', `<p class="note">Only ${nameOf(who)} looks. Press and hold the card to see it. Let go to hide it, then tap the button below.</p>`);
 }
 
 function gridBody(g) {
@@ -140,7 +144,7 @@ function cluesBody(g) {
 
 function voteBody(g) {
   return stage('gold', `<span class="eyebrow">Vote</span>${lines(E.cueFor(g))}<p class="note"><b>Host:</b> tap the player with the most fingers pointing at them. If no one clearly has the most, tap <b>Tie</b>.</p>
-    <div class="players">${g.names.map((n, i) => `<button class="pbtn" data-act="vote" data-seat="${i}">${esc(n)}</button>`).join('')}<button class="pbtn tie" data-act="vote" data-seat="tie">Tie</button></div>`);
+    <div class="players">${E.seatsOf(g).map(i => `<button class="pbtn" data-act="vote" data-seat="${i}">${esc(g.names[i])}</button>`).join('')}<button class="pbtn tie" data-act="vote" data-seat="tie">Tie</button></div>`);
 }
 
 function revealBody(g) {
@@ -183,7 +187,7 @@ function gameHTML() {
   let dock = '';
   const next = (label, cls = '', dis = false) => `<button class="next ${cls}" data-act="next" ${dis ? 'disabled' : ''}>${label}</button>`;
   if (p === 'deal') dock = next('Start passing');
-  else if (p === 'pass') dock = next(r.pass === g.names.length - 1 ? (E.playOf(g) === 'deal' ? 'Go to the table' : r.mode === 'grid' ? 'Next: Word grid' : 'Start clues') : `Next: ${esc(g.names[r.pass + 1])}`, '', !T.revealed);
+  else if (p === 'pass') dock = next(r.pass === g.names.length - 1 ? (E.playOf(g) === 'deal' ? 'Go to the table' : r.mode === 'grid' ? 'Next: Word grid' : 'Start clues') : `Next: ${esc(g.names[E.passSeat(g, r.pass + 1)])}`, '', !T.revealed);
   else if (p === 'grid') dock = next('Start clues');
   else if (p === 'table') dock = next(r.tableRevealed ? `Next: Round ${r.no + 1}` : 'Reveal the cards');
   else if (p === 'clues') dock = next(r.turn === E.clueTurns(g) - 1 ? 'Go to vote' : `Next: ${esc(g.names[E.clueSeat(r, g.names.length, r.turn + 1)])}`);
@@ -203,10 +207,21 @@ function menuSheet() {
     <button class="mbtn" data-act="undo" ${g && E.canUndo(g) ? '' : 'disabled'}>Undo</button>
     ${g && E.playOf(g) === 'deal' ? '' : '<button class="mbtn" data-act="history">Round history</button>'}
     <button class="mbtn" data-act="faq">Rules &amp; FAQ</button>
+    <button class="mbtn" data-act="seating">Seat order</button>
     <button class="mbtn" data-act="settings">Settings</button>
     <button class="mbtn" data-act="home">The Odd Card home</button>
     <button class="mbtn danger" data-act="newGame">Restart game</button></div>${conf}
     <button class="mbtn" style="margin-top:14px;justify-content:center" data-act="close">Close</button>`;
+}
+
+// Seat order on the one shared phone, open from the Host menu at any point in the game (the rules are in engine.js, "reseating").
+function seatingSheet() {
+  const g = G();
+  if (!g) return '<h2>Seat order</h2><p class="note">No game yet.</p><button class="mbtn" style="margin-top:14px;justify-content:center" data-act="seatingback">Back</button>';
+  const seats = E.seatsOf(g).map(i => ({ id: String(i), name: g.names[i] }));
+  return `<h2>Seat order</h2>${helpHTML('app-help-sheet', 'Clue turns and passing the phone go round the table in this order. Move people to match how everyone is sitting.', 'The player whose turn it is keeps their turn. Clues already given stand, and players who have not had their turn this lap follow the new order.', 'seat order')}
+    <div class="sbody">${seatingHTML(seats, { attr: 'data-act="seatmove"' })}</div>
+    <button class="mbtn" style="margin-top:14px;justify-content:center" data-act="seatingback">Back</button>`;
 }
 
 function settingsSheet() {
@@ -256,7 +271,7 @@ function sheetsHTML() {
   if (P.active() && !T.sheet) return P.overHTML(isFlat());
   if (S.view === 'game' && g && g.phase === 'over' && T.sheet !== 'faq') return winPopup();
   if (!T.sheet) return '';
-  const body = { menu: menuSheet, pmenu: P.menuSheet, settings: settingsSheet, history: historySheet, faq: faqSheet }[T.sheet]();
+  const body = { menu: menuSheet, pmenu: P.menuSheet, seating: P.active() ? P.seatingSheet : seatingSheet, settings: settingsSheet, history: historySheet, faq: faqSheet }[T.sheet]();
   const title = /<h2>([^<"]*)<\/h2>/.exec(body)?.[1] || 'Menu'; // the dialog is named by its own title (already HTML-escaped)
   return `<div class="scrim" data-act="close"></div><div class="sheet${T.sheet === 'menu' || T.sheet === 'pmenu' ? ' s-spy' : ''}" role="dialog" aria-modal="true" aria-label="${title}"><span class="grab"><span></span></span>${body}</div>`;
 }
@@ -287,7 +302,7 @@ function render() {
   settle(shown);
   morphMenu(hadSheet, oldMenu, oldScrim);
   restoreFocus(kept);
-  if (inSetup) Su.afterRender();
+  if (inSetup) Su.afterRender(); else afterSeatingRender();
   document.body.classList.toggle('open', !!$sheets.firstChild);
   if (S.view === 'game' && G() && ['score', 'over'].includes(G().phase)) animateScore();
   wake();
@@ -338,8 +353,8 @@ function animateScore() {
 }
 
 // ---- events ------------------------------------------------------------
-const startGame = (names, { mode, target, laps, play }) => {
-  S.game = E.createGame({ names, target, mode, laps, play });
+const startGame = (names, { mode, target, laps, play, seats }) => {
+  S.game = E.createGame({ names, target, mode, laps, play, seats });
   S.view = 'game';
   T.sheet = null; T.revealed = false; T.animKey = ''; T.gridOpen = false;
 };
@@ -360,11 +375,18 @@ const actions = {
   haptics() { S.haptics = !S.haptics; },
   wake() { S.wake = !S.wake; },
   settings() { T.sheet = 'settings'; },
+  seating() { T.sheet = 'seating'; },
+  seatingback() { T.sheet = P.active() ? 'pmenu' : 'menu'; },
+  seatmove(el) { // a reseat is not a game step: it keeps the player's turn, so the card in hand stays revealed and Undo is untouched
+    const g = G(), i = +el.dataset.seatId, ring = moveSeat(E.seatsOf(g), i, +el.dataset.dir);
+    const next = E.apply(g, { type: 'RESEAT', seats: ring });
+    if (next !== g) S.game = next;
+  },
   undo() { T.sheet = null; dispatch({ type: 'UNDO' }); return 'done'; },
   newGame() { T.confirm = true; },
   newNo() { T.confirm = false; },
   newYes() { S.game = null; S.view = 'setup'; T.sheet = null; T.confirm = false; Su.enter(); },
-  again() { startGame(G().names, { mode: G().mode, target: G().target, laps: E.lapsOf(G()), play: E.playOf(G()) }); },
+  again() { startGame(G().names, { mode: G().mode, target: G().target, laps: E.lapsOf(G()), play: E.playOf(G()), seats: G().seats }); },
   winhome() { S.game = null; S.view = 'home'; },
   clearq() { T.q = ''; const i = document.getElementById('faqq'); i.value = ''; document.getElementById('faqres').innerHTML = faqResults(''); i.focus(); document.querySelector('.search .clear').hidden = true; return 'done'; },
   next() { dispatch({ type: 'NEXT' }); return 'done'; },
@@ -403,7 +425,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && T.sheet &&
 // The text is looked up here, in memory, only while a card is held; it is never in the page otherwise.
 function secretFor(key) {
   const g = G();
-  if (key === 'pass' && g) { const r = g.round; return { small: `Category: ${r.category}`, title: r.spies.includes(r.pass) ? ODD_TEXT : r.word }; }
+  if (key === 'pass' && g) { const r = g.round; return { small: `Category: ${r.category}`, title: r.spies.includes(E.passSeat(g)) ? ODD_TEXT : r.word }; }
   if (key === 'word' && g) return { small: `Category: ${g.round.category}`, title: g.round.word };
   return P.secretFor(key);
 }

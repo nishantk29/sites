@@ -132,6 +132,9 @@ function restart(st, room) {
   if (room.rulesVersion !== LATEST_RULES_VERSION) bad(`rulesVersion ${room.rulesVersion} after Restart`);
   if (room.gameNo !== gameNo + 1) bad('gameNo did not move on');
   if (room.phase !== 'reveal') bad(`phase ${room.phase} after Restart`);
+  const seated = room.players.filter((p) => !p.watch).length;
+  if (seated > MAX_PLAYERS) bad(`${seated} seats after Restart`);
+  if (room.players.some((p) => p.watch && !p.host)) st.stats.cappedRestarts++; // late watchers past 10 keep watching
   if (g.results.length || g.questFails.length || g.quest || g.rejects || g.history.length || g.team.length) bad('old quest results survived');
   if (Object.keys(g.ready).length) bad('old ready marks survived');
   if (room.log.some((e) => e.kind !== 'game')) bad('old log or chat survived');
@@ -403,7 +406,7 @@ let RESULT = null;
 function simulate() {
   if (RESULT) return RESULT;
   const rec = { impossible: [], leaks: [], knowledge: [], winner: [], restart: [],
-    stats: { games: 0, moves: 0, illegal: 0, restarts: 0, refusedRestarts: 0, views: 0, legacy: 0, reasons: {}, winners: {},
+    stats: { games: 0, moves: 0, illegal: 0, restarts: 0, refusedRestarts: 0, cappedRestarts: 0, views: 0, legacy: 0, reasons: {}, winners: {},
       percivalFirst: { merlin: 0, morgana: 0 } } };
   const rng = lcg(SEED);
   for (let g = 0; g < GAMES; g++) playGame(g, rng, rec);
@@ -440,5 +443,7 @@ test('sim: no leaks', () => {
 test('sim: restart resets', () => {
   const rec = simulate();
   assert.deepEqual(rec.restart.slice(0, 10), [], `${rec.restart.length} problems`);
-  assert.ok(rec.stats.restarts > 0 && rec.stats.refusedRestarts > 0, 'Restart was barely exercised, or never refused');
+  // Restart used to be refused when a late watcher made an 11th seat; it now seats up to 10 and the rest keep watching
+  // (mechanics audit B #6), so the sim checks that case was hit instead of a refusal.
+  assert.ok(rec.stats.restarts > 0 && rec.stats.cappedRestarts > 0, 'Restart was barely exercised, or never met a full table');
 });

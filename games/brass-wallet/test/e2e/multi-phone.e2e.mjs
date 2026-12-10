@@ -63,7 +63,7 @@ try {
   L.check('round 1 has 1 action', await visible(host, 'Action 1 of 1'));
   await click(host, 'Canal link'); L.check('canal link costs £3', await balIs(host, '£14'), await bal(host));
   await click(host, 'Take a loan'); L.check('loan adds £30', await balIs(host, '£44'), await bal(host));
-  await click(host, 'Merchant bonus'); L.check('merchant adds £5', await balIs(host, '£49'));
+  await click(host, 'Warrington bonus'); L.check('Warrington bonus adds £5', await balIs(host, '£49'));
   await host.page.getByRole('button', { name: /Change income/ }).click();
   await host.page.getByRole('button', { name: 'More spaces' }).click(); await click(host, 'Move income');
   await host.page.getByRole('button', { name: /Add VP/ }).click(); await host.page.getByRole('button', { name: 'More VP' }).click(); await click(host, 'Save VP');

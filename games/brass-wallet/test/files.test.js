@@ -30,7 +30,7 @@ test('files: home links every game, head has og: tags and a noscript line, h1 re
 });
 test('files: sheets are modal (screen inert, aria-modal, focus moves in) and tap sizes hold', () => {
   const app = fs.readFileSync('public/js/app.js', 'utf8'), css = fs.readFileSync('public/styles.css', 'utf8');
-  assert.ok(app.includes(`class="screen"\${v && A.sheet ? ' inert' : ''}`));
+  assert.ok(app.includes(`class="screen"\${A.sheet ? ' inert' : ''}`), 'any open sheet, the start screen’s confirm included, makes the screen inert');
   assert.match(app, /<dialog open class="sheet"[^>]*aria-modal="true"[^>]*tabindex="-1"/);
   assert.match(css, /\.field \.add\{min-height:44px/); assert.match(css, /\.more-pill\{[^}]*min-height:48px[^}]*font-weight:700/);
   assert.match(css, /\.credits summary\{[^}]*min-height:44px/);

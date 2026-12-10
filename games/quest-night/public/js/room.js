@@ -115,9 +115,11 @@ function gameReduce(room, actor, msg, rng, now) {
     case 'restart': { // host: a fresh deal for the same table, straight into the reveal
       if (!isHost) return err('Only the host can restart.');
       if (room.phase === 'lobby') return err('Nothing to restart yet.');
-      // Watchers who joined mid-game get a seat, exactly like Play again.
+      // Watchers who joined mid-game get a seat, exactly like Play again: never past the table limit, the rest keep watching.
+      // (Before, an 11th seat made Restart refuse; a refused message is never logged, so old logs replay the same.)
       const was = room.players.map((p) => p.watch);
-      for (const p of room.players) p.watch = !!(p.host && room.house.sitOut);
+      let seats = 0;
+      for (const p of room.players) { p.watch = !!(p.host && room.house.sitOut) || seats >= MAX_PLAYERS; if (!p.watch) seats++; }
       const res = startGame(room, rng, now, true);
       if (res.error) { room.players.forEach((p, i) => { p.watch = was[i]; }); return res; }
       return res;

@@ -31,9 +31,10 @@ test('FAQ scoring matches scoreRound', () => {
 });
 
 test('FAQ lap and deal-only copy follows the engine settings, and no screen hard-codes two laps', () => {
-  assert.deepEqual(E.LAPS, [1, 2]);
+  assert.deepEqual(E.LAPS, [1, 2, 3, 4, 5]);
   assert.ok(a(/clue laps/i).includes('Two laps is the default') && E.DEFAULT_LAPS === 2);
-  assert.ok(all(/How does a round work/).includes('One lap or two'));
+  assert.ok(all(/How does a round work/).includes('One to five laps'));
+  assert.ok(a(/clue laps/i).includes('from 1 to 5'));
   assert.ok(all(/How does the vote work/).includes('After the last lap'));
   assert.ok(all(/What are presets/).includes('Quick Lap is Classic, first to 4, with one lap'));
   assert.ok(all(/Deal only/).includes('no vote and no score'));
