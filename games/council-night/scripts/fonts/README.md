@@ -1,5 +1,10 @@
 # Web fonts: sources, subsetting and licences (FONTLOG)
 
+Since the design standard (2026-12-10) the game ships no font of its own: every page, the printable cards included,
+uses Geist from the Game Night kit (`public/fonts/geist-var.woff2`, synced by `npm run sync-kit`). The print-only
+subsets (Big Shoulders Display, Alegreya, Alegreya Sans, Special Elite) were removed, so `fonts.json` and
+`manifest.json` list nothing. The tooling and the notes below stay in case a subset font is ever needed again.
+
 The Alegreya and Alegreya Sans sources are shared with other games, so they live in `packages/game-kit/fonts/src/` and
 `fonts.json` points there.
 

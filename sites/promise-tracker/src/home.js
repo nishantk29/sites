@@ -234,7 +234,7 @@ function peopleBlock(people, state, isRoster) {
     ? `<p class="people__match" role="status">${total === 0 ? `No one we track matches “${esc(state.q)}”${state.office !== 'all' || state.scored ? ' with these filters' : ''}. <a href="${esc(homeHref(st, { q: '', page: 1 }))}">Clear the search</a>.` : `${total === 1 ? 'One person matches' : `${num(total)} people match`} “${esc(state.q)}”.`}</p>`
     : total === 0 ? '<p class="people__match" role="status">No one matches these filters.</p>' : '';
   const range = shown.length === 1 ? num(start + 1) : `${num(start + 1)} to ${num(start + shown.length)}`;
-  const showing = !total ? 'Nobody to show' : total === 1 ? 'Showing the only match' : `Showing <span class="num">${range}</span> of <span class="num">${num(total)}</span>`;
+  const showing = !total ? 'No one to show' : total === 1 ? 'Showing the only match' : `Showing <span class="num">${range}</span> of <span class="num">${num(total)}</span>`;
 
   const credits = [];
   if (shown.some((r) => /^https:\/\/unitedstates\.github\.io\//.test(cardPhoto(r.p)?.src || ''))) credits.push('Portraits of members of Congress: U.S. Government Publishing Office, public domain, via the <a href="https://github.com/unitedstates/images" rel="noopener">unitedstates/images</a> project.');

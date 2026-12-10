@@ -234,7 +234,7 @@ function winPopup() {
   const g = G(), r = g.round;
   const leaders = g.win.leaders;
   const spyWon = leaders.every(i => r.spies.includes(i));
-  const names = leaders.map(i => esc(g.names[i])).join(' & ');
+  const names = leaders.map(i => esc(g.names[i])).join(' and ');
   const pts = g.scores[leaders[0]];
   const reveal = g.names.map((n, i) => {
     const spy = r.spies.includes(i);
@@ -243,7 +243,7 @@ function winPopup() {
   const paper = isFlat() ? '' : confetti();
   return `<div class="win ${spyWon ? 'spy' : 'agent'}" role="dialog" aria-modal="true" aria-label="Game over">${paper}<div class="win-in">
     <span class="eyebrow">Game over after round ${r.no}</span>
-    <h1 class="headline">${names} win${leaders.length > 1 ? '' : 's'}.</h1>
+    <h1 class="headline">${names} win${leaders.length > 1 ? '' : 's'}!</h1>
     <p class="reason">${esc(g.names[leaders[0]])} reached ${pts} points (target ${g.target}). ${E.OUTCOME_TEXT[r.outcome]} The word was <b>${esc(r.word)}</b>.</p>
     <div class="reveal">${reveal}</div>
     <button class="next" data-act="again" style="margin-top:8px">Play again</button>

@@ -5,13 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Gilded Chamber: card guide and printable cards</title>
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/print.css">
 </head>
-<body>
-<div class="noprint bar"><a href="/">Back to The Gilded Chamber</a> <span>Print or save as PDF from your browser (portrait, no scaling).</span>
-  <a href="/print.html?part=designed">Designed cards</a> <a href="/print.html?part=guide">Playing-card key</a> <a href="/print.html?part=cards">Plain text cards</a> <a href="/print.html">All</a>
-  <a href="/print/gilded-chamber-designed-cards.pdf">Designed PDF</a> <a href="/print/gilded-chamber-card-guide.pdf">Key PDF</a> <a href="/print/gilded-chamber-cards.pdf">Plain text PDF</a> <button onclick="print()">Print</button></div>
-<div id="out"></div>
+<body class="f-std">
+<a class="f-skip" href="#main">Skip to content</a>
+<header class="f-header f-header--std">
+  <a class="f-header-home" href="https://gamenight.hatethespurs.com/">All games</a>
+  <span class="f-header-title">The Gilded Chamber</span>
+  <a class="f-header-help" href="/help">Help</a>
+</header>
+<nav class="noprint print-bar" aria-label="Print">
+  <p class="f-muted">Print or save as PDF from your browser (portrait, no scaling).</p>
+  <div class="f-btn-row"><button type="button" class="f-btn f-btn--primary" onclick="print()">Print</button><a class="f-btn f-btn--secondary" href="/">Back to Gilded Chamber home</a></div>
+  <div class="f-btn-row"><a class="f-btn f-btn--secondary" href="/print.html?part=designed">Designed cards</a><a class="f-btn f-btn--secondary" href="/print.html?part=guide">Playing-card key</a><a class="f-btn f-btn--secondary" href="/print.html?part=cards">Plain text cards</a><a class="f-btn f-btn--secondary" href="/print.html">All</a></div>
+  <div class="f-btn-row"><a class="f-btn f-btn--secondary" href="/print/gilded-chamber-designed-cards.pdf">Designed PDF</a><a class="f-btn f-btn--secondary" href="/print/gilded-chamber-card-guide.pdf">Key PDF</a><a class="f-btn f-btn--secondary" href="/print/gilded-chamber-cards.pdf">Plain text PDF</a></div>
+</nav>
+<main id="main"><div id="out"></div>
+</main>
 <script type="module" src="/js/print.js"></script>
 </body>
 </html>

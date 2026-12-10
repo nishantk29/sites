@@ -1,33 +1,31 @@
-@font-face{font-family:"Geist";src:url(/fonts/geist-var.woff2) format("woff2");font-weight:100 900}
-@font-face{font-family:"Big Shoulders Display";font-weight:100 900;src:url(/fonts/big-shoulders-display-core.woff2) format("woff2");unicode-range:U+20-7E,U+A0,U+B7,U+D7,U+200B,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026}@font-face{font-family:"Big Shoulders Display";font-weight:100 900;src:url(/fonts/big-shoulders-display-ext.woff2) format("woff2");unicode-range:U+A1-B6,U+B8-D6,U+D8-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+201A,U+201E,U+2032-2033,U+2039-203A,U+2044,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
-@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(/fonts/alegreya-sans-400-print.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(/fonts/alegreya-sans-700-print.woff2) format("woff2")}
-@font-face{font-family:"Alegreya";font-style:italic;font-weight:400 900;src:url(/fonts/alegreya-italic-print.woff2) format("woff2")}
-@font-face{font-family:"Special Elite";font-weight:400;src:url(/fonts/special-elite-400-print.woff2) format("woff2")}
+/* The Gilded Chamber print sheets: the card guide and the printable cards. The page around them is the standard shell
+   (family.css); the card faces keep their printed colours and use the kit faces (no fonts of their own). */
+/* the five per-game variables (print.html does not load styles.css) */
+:root{--f-accent:#E39A01;--f-on-accent:#1B1A17;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17}
+@media screen{body.f-std{background:var(--f-bg)}}
 @page{size:letter;margin:6mm 10mm}
 *{box-sizing:border-box}
-body{margin:0;font:400 11pt/1.4 "Alegreya Sans",sans-serif;color:#1F1B16;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.bar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:8px 16px;background:#F4EFE6;color:#1B1A17;font:500 15px/1.3 Geist,system-ui,sans-serif;border-bottom:3px solid #1B1A17}
-.bar a{display:inline-flex;align-items:center;min-height:44px;color:#1B1A17;font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}
-.bar button{min-height:44px;padding:0 16px;border:3px solid #1B1A17;border-radius:4px;background:#E39A01;color:#1B1A17;font:700 15px Geist,system-ui,sans-serif;cursor:pointer}
-@media print{.noprint{display:none}}
+body{margin:0;font:400 11pt/1.4 var(--f-ui-font);color:#1F1B16;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{.noprint,.f-header,.f-footer,.f-skip{display:none}}
+.print-bar{padding:var(--f-s4) var(--f-frame-pad);display:grid;gap:var(--f-s3)}
+.print-bar p{margin:0}
 .sheet{max-width:190mm;margin:0 auto;padding:4mm 0}
 .sheet.cardpage{padding:0}
 @media screen{.sheet{padding-left:16px;padding-right:16px}}
-h1{font:900 28pt/1.05 Geist,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 2mm;color:#1F1B16}
-h2{font:800 16pt/1.2 Geist,system-ui,sans-serif;letter-spacing:-.01em;margin:6mm 0 2mm;color:#1F1B16;border-bottom:2pt solid #1F1B16;padding-bottom:1mm}
-h3{font:800 11pt Geist,system-ui,sans-serif;margin:3mm 0 1mm}
+h1{font:900 28pt/1.05 var(--f-display-font);letter-spacing:-.02em;margin:0 0 2mm;color:#1F1B16}
+h2{font:800 16pt/1.2 var(--f-display-font);letter-spacing:-.01em;margin:6mm 0 2mm;color:#1F1B16;border-bottom:2pt solid #1F1B16;padding-bottom:1mm}
+h3{font:800 11pt var(--f-display-font);margin:3mm 0 1mm}
 p,li{margin:0 0 1.5mm}
 table{width:100%;border-collapse:collapse;font-size:10pt;margin:1mm 0 2mm}
 th,td{border:0.6pt solid #b5a888;padding:1.4mm 2mm;text-align:left;vertical-align:top}
 th{background:#F1E9D6}
 .red{color:#B23A1A;font-weight:700}.blk{color:#111;font-weight:700}
-.script li{font:italic 11pt/1.45 Alegreya,serif}
+.script li{font:italic 11pt/1.45 var(--f-ui-font)}
 .break{break-before:page}
 /* the two card sets on the landing (print.js chooser) */
 .choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4mm;margin:4mm 0 2mm}
 .choose a{display:grid;gap:1.5mm;padding:4mm;background:#F1E9D6;border:3px solid #1F1B16;border-radius:4px;box-shadow:4px 4px 0 #1F1B16;color:#1F1B16;text-decoration:none}
-.choose b{font:800 13pt/1.1 Geist,system-ui,sans-serif;color:#1F1B16}
+.choose b{font:800 13pt/1.1 var(--f-display-font);color:#1F1B16}
 .choose span{font-size:10.5pt;color:#5a5245}
 .choose a:focus-visible{outline:2px solid #B23A1A;outline-offset:2px}
 .cards{display:grid;grid-template-columns:repeat(3,63mm);grid-auto-rows:88mm;gap:0;justify-content:center}
@@ -40,12 +38,12 @@ th{background:#F1E9D6}
 .ci .ico{width:30mm;height:30mm;fill:currentColor;color:var(--ink)}
 .ci .crest{position:absolute;left:4mm;right:4mm;top:10mm;width:auto;height:52mm;color:var(--sun)!important}
 .ci > :not(.crest){position:relative}
-.ci b{font:800 15pt/1.05 "Big Shoulders Display",sans-serif;letter-spacing:.02em}
-.ci small{font:italic 8pt/1.25 Alegreya,serif;max-width:46mm}
-.ci .side{font:400 7.5pt "Special Elite",monospace;letter-spacing:.18em}
+.ci b{font:800 15pt/1.05 var(--f-display-font);letter-spacing:.02em}
+.ci small{font:italic 8pt/1.25 var(--f-ui-font);max-width:46mm}
+.ci .side{font:400 7.5pt var(--f-mono-font);letter-spacing:.18em}
 .back .ci{--bg:#1F1B16;--edge:#000;--ink:#ECE1C8;--line:#C4421F;justify-content:center;gap:4mm}
 .back .ci .ico{color:#C4421F;width:34mm;height:34mm}
-.back .ci b{font:800 13pt "Big Shoulders Display",sans-serif;text-transform:none}
+.back .ci b{font:800 13pt var(--f-display-font);text-transform:none}
 .note{font-size:9pt;color:#5a5245}
 /* designed card gallery (card_art.js) */
 .dgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:4mm}

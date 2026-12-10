@@ -96,13 +96,13 @@ export async function acceptPhoto(kv, cand, fetchFn = globalThis.fetch, approved
   try {
     res = await fetchFn(cand.imageUrl, { headers: { accept: cand.mime }, signal: AbortSignal.timeout(15_000) });
   } catch (e) {
-    return { ok: false, error: `image could not be fetched: ${String(e?.message || e).slice(0, 120)}` };
+    return { ok: false, error: `The image could not be fetched: ${String(e?.message || e).slice(0, 120)}` };
   }
-  if (!res.ok) return { ok: false, error: `image returned HTTP ${res.status}` };
+  if (!res.ok) return { ok: false, error: `The image returned HTTP ${res.status}.` };
   const type = (res.headers.get('content-type') || '').split(';')[0].trim();
-  if (!MIME_OK.has(type)) return { ok: false, error: `image type ${type || 'unknown'} is not allowed` };
+  if (!MIME_OK.has(type)) return { ok: false, error: `This image type (${type || 'unknown'}) isn’t allowed.` };
   const bytes = new Uint8Array(await res.arrayBuffer());
-  if (bytes.length === 0 || bytes.length > MAX_PHOTO_BYTES) return { ok: false, error: 'image is empty or larger than 2 MB' };
+  if (bytes.length === 0 || bytes.length > MAX_PHOTO_BYTES) return { ok: false, error: 'The image is empty or larger than 2 MB.' };
   const data = bytesToBase64(bytes);
   const meta = {
     src: `/photo/${cand.politicianId}`,

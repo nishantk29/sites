@@ -1,83 +1,68 @@
 /* The Gilded Chamber: type, page transitions, footer, FAQ, log, error pages and the Tools sheet. Loaded after motion.css.
    Paper and ink as the family (DESIGN.md). Motion: transform and opacity only, one easing, no layout shift.
    Off for reduced motion and html.fx-off. */
-:root{--gc-ease:cubic-bezier(.2,.8,.2,1);--display-gilded:"Geist",system-ui,sans-serif;}
 
-/* ---- type: Geist for the title, the headings and the reading text */
-.wordmark,.phase-title,.block-title,.path-title{font-family:var(--display-gilded);font-weight:900;letter-spacing:-.02em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
-.wordmark{line-height:1.04;text-transform:none}
-.block-title,.path-title{line-height:1.12}
-.rules-link b,.how h3{hyphens:none}
+/* ---- type: Geist for the title,.phase-title,.block-title{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.02em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
+.block-title{line-height:1.12}
 
-/* ---- footer: game links, then the low-light switch and a quiet Credits expander */
-.site-foot{width:min(100%,46rem);margin-inline:auto;padding-inline:var(--gutter,16px);display:grid;gap:var(--s3);padding-block:var(--s5) var(--s6);margin-top:var(--s4);border-top:2px solid var(--f-ink);max-width:100%}
-.foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
-.credits-box{color:var(--muted);font-size:var(--fs-sm)}
+/* ---- footer: game links{width:min(100%,46rem);margin-inline:auto;padding-inline:var(--f-s4);display:grid;gap:var(--f-s3);padding-block:var(--f-s5) var(--f-s6);margin-top:var(--f-s4);border-top:2px solid var(--f-ink);max-width:100%}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s3) var(--f-s5)}
+.credits-box{color:var(--f-muted);font-size:var(--f-fs-sm)}
 .credits-box summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--f-ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.credits-box p{max-width:70ch;line-height:1.55;margin:var(--s2) 0 0}
+.credits-box p{max-width:70ch;line-height:1.55;margin:var(--f-s2) 0 0}
 .credits-box a{color:inherit}
-.pane .site-foot{width:auto;padding-inline:0;margin-inline:0}
 
-/* ---- log entries and history: flat rows, no side stripes */
+/* ---- log entries and history: flat rows,no side stripes */
 .msg.k-claim,.msg.k-tool,.msg.k-host{box-shadow:none}
-.history li,.history li.ok,.history li.bad{border-left:0;border-radius:var(--f-r-inset);background:var(--wash)}
-.slot small,.gal-card figcaption,.rules-link small,.how p,.faq-q summary{hyphens:none;overflow-wrap:normal;text-wrap:balance}
-.how p,.rules-link small{text-wrap:pretty}
+.history li,.history li.ok,.history li.bad{border-left:0;border-radius:var(--f-r-inset);background:var(--f-wash)}
+.slot small,.gal-card figcaption,.faq-q summary{hyphens:none;overflow-wrap:normal;text-wrap:balance}
 
-/* ---- FAQ: scannable answers, role entries read as short cards */
+/* ---- FAQ: scannable answers,role entries read as short cards */
 .faq-a{line-height:1.6}
-.faq-a h4{margin:var(--s4) 0 var(--s1);font:800 .78rem/1.2 var(--font-ui,var(--font-display));letter-spacing:.1em;text-transform:none}
-.faq-a h4:first-child{margin-top:var(--s1)}
-.faq-a ul,.faq-a ol{display:grid;gap:var(--s2);padding-left:1.25em;margin:var(--s2) 0}
+.faq-a h4{margin:var(--f-s4) 0 var(--f-s1);font:800 .78rem/1.2 var(--f-ui-font);letter-spacing:.1em;text-transform:none}
+.faq-a h4:first-child{margin-top:var(--f-s1)}
+.faq-a ul,.faq-a ol{display:grid;gap:var(--f-s2);padding-left:1.25em;margin:var(--f-s2) 0}
 .faq-a li{line-height:1.5}
-.faq-a p{margin:var(--s2) 0}
+.faq-a p{margin:var(--f-s2) 0}
 .faq-group,.faq-q summary{hyphens:none}
 
 /* ---- game log: the header and filter stay put while the entries scroll; entries are spaced and scannable */
 .pane-sec[aria-label="Game log"]{position:relative}
-.pane-sec[aria-label="Game log"] > .block-title,.pane-sec[aria-label="Game log"] > .seg{position:sticky;z-index:3;background:var(--paper-2)}
-.pane-sec[aria-label="Game log"] > .block-title{top:var(--stk-top,0px);margin:0;padding:var(--s3) 0 var(--s2)}
-.pane-sec[aria-label="Game log"] > .seg{top:calc(var(--stk-top,0px) + 3.2rem);padding-bottom:var(--s2);border-radius:0}
-@media (max-width:1099px){.pane-sec[aria-label="Game log"]{--stk-top:var(--appbar-h,56px)}}
-.msgs.log{gap:var(--s2)}
-.msgs.log > .msg{display:grid;grid-template-columns:24px 1fr auto;align-items:start;gap:var(--s1) var(--s3);padding:var(--s3);line-height:1.5}
+.pane-sec[aria-label="Game log"] > .block-title,.pane-sec[aria-label="Game log"] > .seg{position:sticky;z-index:3;background:var(--f-surface)}
+.pane-sec[aria-label="Game log"] > .block-title{top:var(--stk-top,0px);margin:0;padding:var(--f-s3) 0 var(--f-s2)}
+.pane-sec[aria-label="Game log"] > .seg{top:calc(var(--stk-top,0px) + 3.2rem);padding-bottom:var(--f-s2);border-radius:0}
+@media (max-width:1099px){.pane-sec[aria-label="Game log"]{--stk-top:var(--f-header-h)}}
+.msgs.log{gap:var(--f-s2)}
+.msgs.log > .msg{display:grid;grid-template-columns:24px 1fr auto;align-items:start;gap:var(--f-s1) var(--f-s3);padding:var(--f-s3);line-height:1.5}
 .msgs.log > .msg .log-ico{grid-row:1;grid-column:1;display:grid;place-items:center;width:24px;height:24px;opacity:.85}
 .msgs.log > .msg .log-ico .ui-ico{width:18px;height:18px}
 .msgs.log > .msg .txt{grid-column:2;flex:none}
 .msgs.log > .msg time{grid-column:3;white-space:nowrap}
 .msgs.log > .msg .tag{grid-column:2;justify-self:start}
-/* in the narrow log column the time moves under the icon, so the line of text gets the width */
-@media (min-width:1100px){.col-log .msgs.log > .msg{grid-template-columns:24px 1fr}.col-log .msgs.log > .msg time{grid-column:2;grid-row:auto;font-size:var(--fs-xs)}}
+/* in the narrow log column the time moves under the icon,so the line of text gets the width */
+@media (min-width:1100px){.col-log .msgs.log > .msg{grid-template-columns:24px 1fr}.col-log .msgs.log > .msg time{grid-column:2;grid-row:auto;font-size:var(--f-fs-xs)}}
 .msg .pn{font-weight:800}
-
-/* ---- host close-room */
-.btn.danger{min-height:48px}
-.resume-row{display:flex;align-items:center;gap:var(--s2)}
+.resume-row{display:flex;align-items:center;gap:var(--f-s2)}
 .resume-row .resume{flex:1;min-width:0}
-.resume-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--f-r-round);background:transparent;color:inherit;cursor:pointer}
-.resume-x .ui-ico{width:18px;height:18px}
-@media (hover:hover){.resume-x:hover{background:var(--wash)}}
 .ended:not(.duo){text-align:center;justify-items:center}
 .ended .ico,.ended .ui-ico{width:72px;height:72px;color:currentColor}
-@media (min-width:60rem){.err-page .pane.side{justify-content:flex-end}}
 
-/* ---- page transitions (Mafia's slide, in the Chamber's easing): the old screen slips left, the new one glides in */
+/* ---- page transitions (Mafia's slide, in the Chamber's easing): the old screen slips left,the new one glides in */
 @supports (view-transition-name:none){
   #app > main.wrap{view-transition-name:step}
   ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-  ::view-transition-old(step){animation:gc-step-out 100ms var(--gc-ease) both}
-  ::view-transition-new(step){animation:gc-step-in var(--t-enter) var(--gc-ease) both}
+  ::view-transition-old(step){animation:gc-step-out 100ms var(--f-ease) both}
+  ::view-transition-new(step){animation:gc-step-in var(--f-dur-fast) var(--f-ease) both}
 }
 @keyframes gc-step-out{to{opacity:0;transform:translateX(-8px)}}
 @keyframes gc-step-in{from{opacity:0;transform:translateX(16px)}}
-/* the FAQ page opens on opacity + transform only, 220 ms, no view transition (app.js render) */
-.faq-in{animation:gc-step-in 220ms var(--gc-ease) both}
+/* the FAQ page opens on opacity + transform only,220 ms,no view transition (app.js render) */
+.faq-in{animation:gc-step-in 220ms var(--f-ease) both}
 .fx-off .faq-in{animation:none}
 @media (prefers-reduced-motion:reduce){.faq-in{animation:none}}
 
 /* ---- first-load entrance on the home screen only (html.boot is removed shortly after load) */
-.boot .home-hero,.boot .home-paths > *{animation:gc-rise var(--t-enter) var(--gc-ease) both}
-.boot .home-paths > :nth-child(1){animation-delay:40ms}.boot .home-paths > :nth-child(2){animation-delay:70ms}.boot .home-paths > :nth-child(n+3){animation-delay:100ms}
+.boot .home-hero{animation:gc-rise var(--f-dur-fast) var(--f-ease) both}
 @keyframes gc-rise{from{opacity:0;transform:translateY(8px)}}
 
 /* ---- reduced motion and the Animations switch */
@@ -85,42 +70,32 @@
   .boot .home-hero,.boot .home-paths > *{animation:none!important}
   ::view-transition-old(step),::view-transition-new(step){animation:none!important}
 }
-.fx-off.boot .home-hero,.fx-off.boot .home-paths > *{animation:none!important}
+.fx-off.boot .home-hero{animation:none!important}
 .fx-off ::view-transition-old(step),.fx-off ::view-transition-new(step){animation:none!important}
 
-/* ---- arriving from the hub (game end of the handoff): ONE opacity fade of the page, 300ms.
+/* ---- arriving from the hub (game end of the handoff): ONE opacity fade of the page,300ms.
    Nothing moves: no logo overlay flying in from the handoff pose (design review, Oct 28: "That logo moving on game night is kinda
-   janky") and the first-load entrance is skipped. html.handoff is set by the inline <head> script, never under reduced
-   motion, and stays for the page's life, so nothing replays when html.boot goes. */
-html.handoff #app{animation:gc-hub-fade 300ms var(--gc-ease) both}
-html.handoff.boot .home-hero,html.handoff.boot .home-paths > *{animation:none}
+   janky") and the first-load entrance is skipped. html.handoff is set by the inline <head> script,never under reduced
+   motion,and stays for the page's life,so nothing replays when html.boot goes. */
+html.handoff #app{animation:gc-hub-fade 300ms var(--f-ease) both}
+html.handoff.boot .home-hero{animation:none}
 @keyframes gc-hub-fade{from{opacity:0}to{opacity:1}}
 
-/* ---- error pages (shared with src/error-page.js): Geist title, Geist sentence-case body, two ways out */
-.err-title{font-family:var(--display-gilded);font-weight:900;font-size:clamp(1.7rem,1.3rem + 1.8vw,2.2rem);line-height:1.15;letter-spacing:-.02em;text-transform:none;text-wrap:balance;hyphens:none;color:var(--f-ink)}
-.err-page .muted{font-family:var(--font-ui);font-size:var(--fs-lg);color:var(--f-ink);text-transform:none;letter-spacing:0;max-width:26rem}
-.err-actions{display:grid;gap:var(--s3);width:100%;max-width:24rem;margin-top:var(--s3);justify-items:start}
-.err-actions .btn{min-height:52px;width:100%;white-space:nowrap;font-size:var(--fs-md)}
-.err-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font:600 var(--fs-md)/1.2 var(--font-ui);color:var(--f-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap}
+/* ---- error pages (shared with src/error-page.js): Geist title,Geist sentence-case body{font-family:var(--f-display-font);font-weight:900;font-size:clamp(1.7rem,1.3rem + 1.8vw,2.2rem);line-height:1.15;letter-spacing:-.02em;text-transform:none;text-wrap:balance;hyphens:none;color:var(--f-ink)}
 .banner.banner-lost{flex-wrap:wrap}
-.banner.banner-lost .err-actions{justify-items:stretch;align-items:center;gap:0;max-width:none;margin-top:0;flex-basis:100%}
-.banner.banner-lost .err-actions .btn{min-height:48px;padding:0 12px;font-size:var(--fs-sm)}
-.banner.banner-lost .err-link{min-height:44px;padding:0 var(--s1);font-size:var(--fs-sm);justify-self:center}
 
 /* 390px check: the room code in the app bar must never be cut off by the phase badge; dice sizes are 44px targets; the power labels sit inside their slots. */
-@media (max-width:430px){.appbar-title .ab-word{display:none}}
+@media (max-width:430px){.f-header-title .ab-word{display:none}}
 .seg.mini button{min-height:44px;min-width:44px}
 .slot-power small{font-size:.5rem;letter-spacing:0;overflow-wrap:normal;hyphens:none}
-/* Polish sweep (Oct 28). Long action-bar labels wrap onto two lines instead of running off both edges. */
-.dock .btn{white-space:normal;text-overflow:clip;line-height:1.15;text-wrap:balance;padding-block:var(--s2)}
-/* A one-word answer sits in the middle of its button, level with a two-line one beside it. */
+/* A one-word answer sits in the middle of its button,level with a two-line one beside it. */
 .choice{align-content:center}
-/* 44px targets: carousel dots (the dot itself stays small), log filters and side tabs, short text links. */
+/* 44px targets: carousel dots (the dot itself stays small),log filters and side tabs,short text links. */
 .car-dot{width:44px;height:44px}
 .car-dot::before{inset:17px}
 .seg button{min-height:44px}
 a.link{min-width:44px;justify-content:center}
-/* Phones: the tab bar and the game screen's fixed action button step aside while a field has focus, so they can't cover it above the
+/* Phones: the tab bar and the game screen's fixed action button step aside while a field has focus,so they can't cover it above the
    keyboard. A form's own submit button (Take Seat) stays. */
 @media (pointer:coarse) and (max-width:1099px){
   html:has(input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,textarea:focus) :is(.tabbar,.layout .sticky-act){display:none!important}
@@ -128,46 +103,46 @@ a.link{min-width:44px;justify-content:center}
 }
 
 /* ---- Rules & FAQ readability (design review, Oct 28: the FAQ is "super hard to read").
-   The answer box was display:grid, so every inline <b>, <i> or bare text run in an answer became its own grid row and
-   sentences broke apart mid-line ("The last / elected / Chancellor..."). Answers are normal flowing text again, the
-   questions are a size up from the answers, and the FAQ cards drop the decorative rays that ran behind the text.
-   Ink on paper, as every other page. */
+   The answer box was display:grid,so every inline <b>,<i> or bare text run in an answer became its own grid row and
+   sentences broke apart mid-line ("The last / elected / Chancellor..."). Answers are normal flowing text again,the
+   questions are a size up from the answers,and the FAQ cards drop the decorative rays that ran behind the text.
+   Ink on paper,as every other page. */
 .faq .faq-group{background-image:none}
-.faq-q summary{font-size:1.1875rem;line-height:1.3;padding:var(--s3) 0;text-wrap:pretty}
-.faq-a{display:block;font-size:var(--fs-md);line-height:1.6;padding:0 0 var(--s4) 1.4em}
-.faq-a > :is(p,ul,ol,h4,table){margin:var(--s3) 0 0}
+.faq-q summary{font-size:1.1875rem;line-height:1.3;padding:var(--f-s3) 0;text-wrap:pretty}
+.faq-a{display:block;font-size:var(--f-fs-md);line-height:1.6;padding:0 0 var(--f-s4) 1.4em}
+.faq-a > :is(p,ul,ol,h4,table){margin:var(--f-s3) 0 0}
 .faq-a > :is(p,ul,ol,h4,table):first-child{margin-top:0}
 .faq-a li{line-height:1.55}
 .faq-a .muted{font-size:inherit}
 .faq-a h4{font-size:1rem;letter-spacing:.06em}
 
 /* more-pill: on phones Tools is a pill in the tab bar (not a tab); Table Tools opens in a sheet that grows out of it
-   (js/more-pill.js, FLIP on transform + opacity). Opaque, no backdrop-filter. The sheet has no CSS entrance, so a live
+   (js/more-pill.js, FLIP on transform + opacity). Opaque,no backdrop-filter. The sheet has no CSS entrance,so a live
    update never replays one. `.tabbar .more-pill` because `.tabbar button` outranks a bare class; its press scale
    (transit.css) applies. While a field has focus the pill hides with the tab bar (the rule above). Wide screens keep
    Tools as a side tab. */
-.tabbar .more-pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);align-self:center;justify-self:center;min-width:44px;min-height:48px;max-width:100%;padding:0 var(--s2);
+.tabbar .more-pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--f-s1);align-self:center;justify-self:center;min-width:44px;min-height:48px;max-width:100%;padding:0 var(--f-s2);
   border-radius:var(--f-r-inset);background:transparent;color:var(--f-ink);font-weight:700;border:3px solid var(--f-ink);white-space:nowrap}
 .tabbar .more-pill .ui-ico{width:18px;height:18px;flex:none}
 .tabbar .more-pill[aria-expanded="true"]{opacity:0}
 html.fx-off .tabbar .more-pill{transform:none!important}
 @media (prefers-reduced-motion:reduce){.tabbar .more-pill{transform:none!important}}
 @media (max-width:359px){.tabbar .more-pill .ui-ico{display:none}}
-.tools-scrim{position:fixed;inset:0;z-index:40;background:var(--scrim)}
-.tools-sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;max-height:calc(100dvh - var(--appbar-h));margin-inline:auto;overflow:auto;overscroll-behavior:contain;
-  padding:var(--s3) var(--gutter-r) calc(var(--s4) + env(safe-area-inset-bottom)) var(--gutter-l);background:var(--f-bg);color:var(--f-ink);border:3px solid var(--f-ink);border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0}
+.tools-scrim{position:fixed;inset:0;z-index:40;background:rgba(27,26,23,.6)}
+.tools-sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;max-height:calc(100dvh - var(--f-header-h));margin-inline:auto;overflow:auto;overscroll-behavior:contain;
+  padding:var(--f-s3) max(var(--f-s4),env(safe-area-inset-right)) calc(var(--f-s4) + env(safe-area-inset-bottom)) max(var(--f-s4),env(safe-area-inset-left));background:var(--f-bg);color:var(--f-ink);border:3px solid var(--f-ink);border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0}
 .tools-sheet:focus{outline:none}
-.tools-sheet-top{position:sticky;top:calc(-1 * var(--s3));z-index:4;display:flex;justify-content:flex-end;margin:calc(-1 * var(--s3)) 0 0;padding:var(--s3) 0 var(--s2);background:var(--f-bg)}
+.tools-sheet-top{position:sticky;top:calc(-1 * var(--f-s3));z-index:4;display:flex;justify-content:flex-end;margin:calc(-1 * var(--f-s3)) 0 0;padding:var(--f-s3) 0 var(--f-s2);background:var(--f-bg)}
 .more-ghost{pointer-events:none}
 @media (min-width:1100px){.tools-sheet,.tools-scrim{display:none!important}}
 
-/* ---- Boss, the gilded mask in the home hero: a tap tilts it, a one-shot blink every few seconds, nothing loops ---- */
+/* ---- Boss,the gilded mask in the home hero: a tap tilts it,a one-shot blink every few seconds,nothing loops ---- */
 .gc-mask{display:block;width:clamp(4rem,16vw,6rem);height:auto;margin:0;cursor:pointer;touch-action:manipulation}
 .gm-face{fill:var(--on-fill);stroke:var(--f-on-accent);stroke-width:4;stroke-linejoin:round}
 .gm-eye{fill:var(--f-on-accent);transform-box:fill-box;transform-origin:center}
 .gm-smile{stroke:var(--f-on-accent);stroke-width:4}
-.gc-mask.tilt{animation:gc-tilt 380ms var(--ease-out,cubic-bezier(.2,.8,.2,1)) 1 both;transform-origin:50% 80%}
-.gc-mask.blink .gm-eye{animation:gc-blink 260ms var(--ease-out,cubic-bezier(.2,.8,.2,1)) 1 both}
+.gc-mask.tilt{animation:gc-tilt 380ms var(--f-ease) 1 both;transform-origin:50% 80%}
+.gc-mask.blink .gm-eye{animation:gc-blink 260ms var(--f-ease) 1 both}
 @keyframes gc-tilt{0%,100%{transform:rotate(0)}40%{transform:rotate(-8deg)}}
 @keyframes gc-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.gc-mask.tilt,.gc-mask.blink .gm-eye{animation:none !important}}
@@ -178,8 +153,8 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 .gc-mark .gm-smile{stroke:var(--f-ink);stroke-width:8}
 
 /* ---- Gilded scenery: the sun sways slowly behind the page. An ambient background may loop (decided 2026-12-05,
-   AGENTS.md): transform only, low opacity so text keeps its contrast, still under reduced motion and the effects-off
-   switch, hidden on the table screen. It takes the accent colour, so it follows the game's palette. ---- */
+   AGENTS.md): transform only,low opacity so text keeps its contrast,still under reduced motion and the effects-off
+   switch,hidden on the table screen. It takes the accent colour,so it follows the game's palette. ---- */
 .bg-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:var(--f-accent)}
 #app{position:relative;z-index:1}
 .bg-scene .bg-sun{position:absolute;right:-18vmin;top:-14vmin;width:min(90vmin,820px);height:auto;opacity:.12}

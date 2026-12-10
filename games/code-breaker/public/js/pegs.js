@@ -38,4 +38,4 @@ export function feedbackRow(exact, misplaced, slots) {
   return [...Array(exact).fill('exact'), ...Array(misplaced).fill('misplaced'), ...Array(none).fill('none')].map((k) => feedbackSvg(k)).join('');
 }
 
-export const feedbackLabel = (exact, misplaced) => exact + misplaced === 0 ? 'No pegs match' : `${exact} exact, ${misplaced} misplaced`;
+export const feedbackLabel = (exact, misplaced) => exact + misplaced === 0 ? 'No pegs match' : `${exact} in the right slot, ${misplaced} in the wrong slot`;

@@ -16,6 +16,7 @@ on:
         required: true
         options:
           - front-page
+          - manuals
           - nyc-trains
           - promise-tracker
           - reelmap

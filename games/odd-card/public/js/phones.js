@@ -291,7 +291,7 @@ function dockFor(v) {
 
 export function html() {
   if (P.step === 'entry') return entryHTML();
-  if (!P.view) return P.step === 'room' ? `<main class="wrap"><div class="screen">${stage('spy', `<span class="eyebrow">Room ${esc(P.code)}</span><h1 class="mid">${P.conn ? 'Joining…' : 'Connecting…'}</h1>${err()}`)}</div><div class="dock"><button class="mbtn" data-pa="leave" style="justify-content:center">Leave game</button></div></main>` : joinHTML();
+  if (!P.view) return P.step === 'room' ? `<main class="wrap"><div class="screen">${stage('spy', `<span class="eyebrow">Room ${esc(P.code)}</span><h1 class="mid">${P.conn ? 'Joining the room…' : 'Connecting to the room…'}</h1>${err()}`)}</div><div class="dock"><button class="mbtn" data-pa="leave" style="justify-content:center">Leave game</button></div></main>` : joinHTML();
   const v = P.view, g = v.game;
   const body = { lobby: lobbyBody, pass: passBody, clues: cluesBody, table: tableBody, vote: voteBody, reveal: revealBody, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody, ended: endedBody }[v.phase]?.(v) || '';
   const dock = morePillHtml({ label: 'Menu', act: 'pmenu' }) + (v.phase === 'ended' ? `<button class="next" data-pa="leave">The Odd Card home</button>` : dockFor(v)); // the menu pill rides above Next
@@ -313,7 +313,7 @@ export function overHTML(isFlat) {
   if (!v || v.phase !== 'over') return '';
   const g = v.game, r = g.result, leaders = g.win.leaders;
   const oddWon = leaders.every(id => r.odd.includes(id));
-  const names = leaders.map(id => nm(v, id)).join(' &amp; ');
+  const names = leaders.map(id => nm(v, id)).join(' and ');
   const rows = v.players.filter(p => p.seat >= 0).map(p => { const odd = r.odd.includes(p.id);
     return `<div class="rv${leaders.includes(p.id) ? ' me' : ''}"><span class="nm">${esc(p.name)}</span><span class="tag ${odd ? 'black' : 'red'}">${odd ? 'Odd Card' : 'Word Holder'}${r.delta[p.id] ? ` +${r.delta[p.id]}` : ''}</span><span class="tot">${g.scores[p.id]}</span></div>`; }).join('');
   const paper = isFlat ? '' : confetti();

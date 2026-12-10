@@ -1,17 +1,5 @@
 [
   {
-    "app": "games/bluff-dice",
-    "rule": "own-button",
-    "note": "js/app.js",
-    "count": 1
-  },
-  {
-    "app": "games/bluff-dice",
-    "rule": "own-button",
-    "note": "js/online.js",
-    "count": 1
-  },
-  {
     "app": "games/brass-wallet",
     "rule": "forbidden-root-var",
     "note": "styles.css",
@@ -76,66 +64,6 @@
     "rule": "own-header-link",
     "note": "index.html",
     "count": 3
-  },
-  {
-    "app": "games/council-night",
-    "rule": "forbidden-root-var",
-    "note": "styles.css",
-    "count": 7
-  },
-  {
-    "app": "games/council-night",
-    "rule": "own-button",
-    "note": "404.html",
-    "count": 1
-  },
-  {
-    "app": "games/council-night",
-    "rule": "own-button",
-    "note": "js/app.js",
-    "count": 27
-  },
-  {
-    "app": "games/council-night",
-    "rule": "own-button",
-    "note": "js/error-screen.js",
-    "count": 1
-  },
-  {
-    "app": "games/council-night",
-    "rule": "own-button",
-    "note": "js/fx.js",
-    "count": 3
-  },
-  {
-    "app": "games/council-night",
-    "rule": "own-button",
-    "note": "js/sheets.js",
-    "count": 3
-  },
-  {
-    "app": "games/council-night",
-    "rule": "own-button",
-    "note": "js/table_ui.js",
-    "count": 56
-  },
-  {
-    "app": "games/council-night",
-    "rule": "own-font",
-    "note": "print.css",
-    "count": 13
-  },
-  {
-    "app": "games/council-night",
-    "rule": "own-font",
-    "note": "styles.css",
-    "count": 1
-  },
-  {
-    "app": "games/council-night",
-    "rule": "own-header",
-    "note": "js/app.js",
-    "count": 2
   },
   {
     "app": "games/hub",
@@ -441,6 +369,18 @@
     "app": "sites/sites-hub",
     "rule": "own-header",
     "note": "index.html",
+    "count": 1
+  },
+  {
+    "app": "sites/manuals",
+    "rule": "forbidden-root-var",
+    "note": "ds/css/tokens.css",
+    "count": 26
+  },
+  {
+    "app": "sites/manuals",
+    "rule": "own-font",
+    "note": "ds/css/tokens.css",
     "count": 1
   }
 ]

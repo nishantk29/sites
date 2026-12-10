@@ -87,7 +87,7 @@ export class Room extends DurableObject {
   broadcast(except) {
     for (const ws of socketsToDrop(this.room, this.sockets(except))) {
       ws.serializeAttachment({ who: null });
-      this.send(ws, { type: 'fatal', error: 'The host changed your seat. Join again.', clear: true });
+      this.send(ws, { type: 'fatal', error: 'The Host changed your seat. Join again.', clear: true });
       try { ws.close(1008, 'seat gone'); } catch { /* already closed */ }
     }
     for (const { ws, msgs } of broadcastPlan(this.room, this.sockets(except), Date.now())) for (const m of msgs) this.send(ws, m);
@@ -103,7 +103,7 @@ export class Room extends DurableObject {
       if (c.error) { this.send(ws, { type: 'error', error: c.error }); return; }
       seatId = c.seatId;
     } else {
-      if (att.who !== 'host') { this.send(ws, { type: 'error', error: 'Only the host can do that.' }); return; }
+      if (att.who !== 'host') { this.send(ws, { type: 'error', error: 'Only the Host can do that.' }); return; }
       seatId = msg.seat;
       if (!socks.some((s) => s.who === 'seat' && s.seatId === seatId)) { this.send(ws, { type: 'error', error: 'That player’s phone isn’t connected right now.' }); return; }
     }
@@ -114,7 +114,7 @@ export class Room extends DurableObject {
     for (const s of socks) {
       if (s.who === 'host') { // the old host phone: its seats now live on the new host phone
         s.ws.serializeAttachment({ who: null });
-        this.send(s.ws, { type: 'fatal', error: `${res.data.name} is the host now. Thanks for hosting.`, clear: true });
+        this.send(s.ws, { type: 'fatal', error: `${res.data.name} is the Host now. Thanks for hosting.`, clear: true });
         try { s.ws.close(1000, 'host moved'); } catch { /* already closed */ }
       } else if (s.who === 'seat' && s.seatId === seatId) {
         s.ws.serializeAttachment({ who: 'host' });

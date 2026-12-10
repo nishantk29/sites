@@ -33,8 +33,8 @@ export const FAQ_GROUPS = [
   ] },
   { title: 'Ranks', items: DIFFICULTY_ORDER.map((id) => { const c = DIFFICULTIES[id]; return `${c.name} (${c.label.toLowerCase()}): ${difficultyLine(c)}.`; }) },
   { title: 'Telling pegs apart', items: [
-    `Each peg has its own colour, letter and shape: ${SYMBOLS.map((s) => `${s.letter} ${s.name.toLowerCase()} ${s.shape}`).join(', ')}.`,
-    'So you can play by letter or shape if the colours are hard to tell apart.',
+    `Each peg has its own color, letter and shape: ${SYMBOLS.map((s) => `${s.letter} ${s.name.toLowerCase()} ${s.shape}`).join(', ')}.`,
+    'So you can play by letter or shape if the colors are hard to tell apart.',
     'On a keyboard, press 1 to 8 or a peg\'s letter to place it. Backspace removes the last peg and Enter checks your guess.',
   ] },
   { title: 'Hints', items: [

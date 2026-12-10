@@ -27,7 +27,7 @@ function topBar(st, ctx) {
     const can = i <= Math.max(st.step, last);
     return `<li><button type="button" class="gs-dot ${i === st.step ? 'now' : i < st.step ? 'done' : ''}" data-a="gsGo" data-i="${i}" data-dot="${i}" ${i === st.step ? 'aria-current="step"' : ''} ${can ? '' : 'aria-disabled="true"'} aria-label="Step ${i + 1}, ${s.label}${i < st.step ? ', done' : ''}"><span aria-hidden="true">${i + 1}</span></button></li>`;
   }).join('');
-  return `<div class="gs-top">${st.step > 0 ? `<button type="button" class="gs-back" data-a="gsBack">${ui('back')}Back</button>` : '<span class="gs-sp"></span>'}
+  return `<div class="gs-top">${st.step > 0 ? `<button type="button" class="f-btn f-btn--secondary gs-back" data-a="gsBack">${ui('back')}Back</button>` : '<span class="gs-sp"></span>'}
     <ol class="gs-dots" role="group" aria-label="Setup steps">${dots}</ol><span class="gs-stepof">Step ${st.step + 1} of ${SETUP_STEPS.length}, ${SETUP_STEPS[st.step].label}</span></div>`;
 }
 
@@ -36,7 +36,7 @@ function dock(st, ctx, dealLabel) {
   const last = st.step === SETUP_STEPS.length - 1;
   const label = last ? dealLabel : `Next: ${SETUP_STEPS[st.step].next}`;
   const why = prob ? `<p class="gs-why" id="gs-why" role="note">${ctx.esc(prob.reason)} <button type="button" class="gs-link" data-a="gsFix" data-go="${prob.fix.go}">${ctx.esc(prob.fix.label)}</button></p>` : '';
-  return `<div class="gs-dock">${why}<button type="button" class="gs-pri" data-a="${last ? 'start' : 'gsNext'}" ${prob ? 'aria-disabled="true" aria-describedby="gs-why"' : ''}>${ctx.esc(label)}</button></div>`;
+  return `<div class="gs-dock">${why}<button type="button" class="f-btn f-btn--primary gs-pri" data-a="${last ? 'start' : 'gsNext'}" ${prob ? 'aria-disabled="true" aria-describedby="gs-why"' : ''}>${ctx.esc(label)}</button></div>`;
 }
 
 function chips(ctx) {
@@ -52,7 +52,7 @@ function stepPlayers(st, ctx) {
   return `<h1 class="gs-h" tabindex="-1">Who’s playing?</h1>
     <p class="gs-code">${ui('phone')}<span>Members join with code <b>${esc(v.code)}</b></span><button type="button" class="gs-link" data-a="qrFull" data-link="${esc(link)}" data-code="${esc(v.code)}">Show QR code</button></p>
     <section class="gs-block"><p class="gs-grp">${plural(n, 'member', 'members')}</p><ul class="gs-chips">${chips(ctx)}</ul></section>
-    <div class="gs-add"><input data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" enterkeyhint="done" value="${esc(draft.seatName || '')}"><button type="button" class="gs-sec" data-a="addSeat">Add</button></div>
+    <div class="gs-add"><input data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" enterkeyhint="done" value="${esc(draft.seatName || '')}"><button type="button" class="f-btn f-btn--secondary gs-sec" data-a="addSeat">Add</button></div>
     <p class="gs-callout">${ui('info')}Names are only kept for this room.</p>`;
 }
 
@@ -100,13 +100,13 @@ function advanced(ctx) {
   const { v, esc, ui } = ctx; const fx = Object.fromEntries(houseEffects(ctx.n, v.house).map((h) => [h.key, h.effect]));
   const sw = HOUSE_ROWS.map(([k, t, d]) => `<label class="gs-tg"><input type="checkbox" data-a="houseSet" data-k="${k}" ${v.house[k] ? 'checked' : ''}><span><b>${t}</b><span>${esc(fx[k] || d)}</span></span></label>`).join('');
   const sel = (k, opts) => `<select data-a="houseSel" data-k="${k}" aria-label="${k}">${opts.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
-  const seats = v.players.map((p, i) => `<li><span class="gs-nm">${i + 1}. ${esc(p.name)}</span><button type="button" class="gs-ib" data-a="move" data-id="${p.id}" data-dir="up" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>${ui('caret-down', 'flip-up')}</button><button type="button" class="gs-ib" data-a="move" data-id="${p.id}" data-dir="down" aria-label="Move ${esc(p.name)} down" ${i === v.players.length - 1 ? 'disabled' : ''}>${ui('caret-down')}</button></li>`).join('');
+  const seats = v.players.map((p, i) => `<li><span class="gs-nm">${i + 1}. ${esc(p.name)}</span><button type="button" class="f-btn f-btn--secondary gs-ib" data-a="move" data-id="${p.id}" data-dir="up" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>${ui('caret-down', 'flip-up')}</button><button type="button" class="f-btn f-btn--secondary gs-ib" data-a="move" data-id="${p.id}" data-dir="down" aria-label="Move ${esc(p.name)} down" ${i === v.players.length - 1 ? 'disabled' : ''}>${ui('caret-down')}</button></li>`).join('');
   return `<div class="gs-tgs">${sw}
     <label class="gs-tg"><span><b>Phase timer</b><span>A countdown runs in each phase. Nothing happens at zero. The host decides what to do.</span></span>${sel('turnTimer', TIMER_OPTS)}</label>
     <label class="gs-tg"><span><b>Vote reveal delay</b><span>A short pause before the votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 sec'], [5, '5 sec']])}</label>
     <label class="gs-tg"><span><b>First Speaker</b><span>Who holds the gavel first.</span></span>${sel('firstLeader', [['random', 'Random'], ['host', 'The host']])}</label></div>
     <p class="gs-grp">Seat order</p><p class="gs-note">The Speaker role passes in this order. Match it to how you are sitting.</p><ul class="gs-seatord">${seats}</ul>
-    <div class="gs-advact"><button type="button" class="gs-sec" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button><button type="button" class="gs-sec" data-a="gsSave">${ui('save')} Save preset</button></div>`;
+    <div class="gs-advact"><button type="button" class="f-btn f-btn--secondary gs-sec" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button><button type="button" class="f-btn f-btn--secondary gs-sec" data-a="gsSave">${ui('save')} Save preset</button></div>`;
 }
 
 // The host's whole setup. ctx: { v, st, n, preset, seating, esc, ui, art, link, draft }.
@@ -127,17 +127,17 @@ function presetCard(p, ctx, { cur, rec }) {
     <span class="gs-vibe">${esc(p.vibe)}</span>
     <span class="gs-meta"><span>${fits ? presetRange(p) : needsText(p, n)}</span><span>${esc(p.difficulty)} ${pips(p.difficulty)}</span></span>
     <span class="gs-sets">${esc(setsLine(p))}${rec ? '. Recommended' : ''}</span></button>
-    ${p.saved ? `<button type="button" class="gs-more" data-a="gsMenu" data-id="${esc(p.id)}" aria-label="More for ${esc(p.name)}">${ui('pencil')}</button>` : ''}</li>`;
+    ${p.saved ? `<button type="button" class="f-btn f-btn--secondary gs-more" data-a="gsMenu" data-id="${esc(p.id)}" aria-label="More for ${esc(p.name)}">${ui('pencil')}</button>` : ''}</li>`;
 }
 
 export function presetsPage(ctx) {
   const { st, n, saved, preset } = ctx; const rec = recommendedFor(n); const builtIn = PRESETS.filter((p) => p.id !== rec.id);
   const group = (title, list, o = {}) => list.length ? `<section class="gs-block"><h2 class="gs-grp">${title}</h2><ul class="gs-prelist">${list.map((p) => presetCard(p, ctx, { cur: p.id === st.presetId, rec: o.rec && p.id === rec.id })).join('')}</ul></section>` : '';
-  return `<section class="gs gs-page" aria-label="Presets"><div class="gs-top"><button type="button" class="gs-back" data-a="gsPresetsBack">${ctx.ui('back')}Back</button><span class="gs-sp"></span></div>
+  return `<section class="gs gs-page" aria-label="Presets"><div class="gs-top"><button type="button" class="f-btn f-btn--secondary gs-back" data-a="gsPresetsBack">${ctx.ui('back')}Back</button><span class="gs-sp"></span></div>
     <h1 class="gs-h" tabindex="-1">Presets</h1><p class="gs-sub">${plural(n, 'player', 'players')}. Tap one to see what it sets.</p>
     ${group(`Recommended for ${n}`, [rec], { rec: true })}${group('Built in', builtIn)}${group('Saved on this phone', saved)}
     <p class="gs-callout">${ctx.ui('info')}Saved presets stay on this phone only.</p>
-    <div class="gs-dock"><button type="button" class="gs-pri" data-a="gsPresetsBack">Use ${ctx.esc(preset.name)}</button></div></section>`;
+    <div class="gs-dock"><button type="button" class="f-btn f-btn--primary gs-pri" data-a="gsPresetsBack">Use ${ctx.esc(preset.name)}</button></div></section>`;
 }
 
 // The preview sheet body for one preset at n players.
