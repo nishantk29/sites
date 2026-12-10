@@ -89,10 +89,10 @@ const chip = (name, { phone, onX, label }) => `<li class="pchip"><span class="in
 function playersPanel(f) {
   const { info } = f;
   const roomLine = info.status === 'ready'
-    ? `<p class="roomline">${icons.qr()}<span>Join with code <b class="code" data-code="${esc(info.code)}">${esc(info.code)}</b></span><button class="link" data-su="qr">Show QR code</button></p>`
+    ? `<p class="roomline">${icons.qr()}<span>Join with code <b class="code" data-code="${esc(info.code)}">${esc(info.code)}</b></span><button class="f-btn f-btn--secondary" data-su="qr">Show QR code</button></p>`
     : info.status === 'connecting'
       ? `<p class="roomline">${icons.qr()}<span>Opening a room…</span></p>`
-      : `<p class="roomline">${icons.qr()}<span>${esc(info.error || 'No room yet.')} You can still play on one phone.</span><button class="link" data-su="retry">Try again</button></p>`;
+      : `<p class="roomline">${icons.qr()}<span>${esc(info.error || 'No room yet.')} You can still play on one phone.</span><button class="f-btn f-btn--secondary" data-su="retry">Try again</button></p>`;
   const rows = [
     chip(F.names[0], { phone: f.online }),
     ...f.locals.map((n, i) => chip(n, { onX: 'rmlocal', label: `data-i="${i + 1}"` })),
@@ -100,7 +100,7 @@ function playersPanel(f) {
   ].join('');
   return `<h1 class="disp" tabindex="-1">Who’s at the table?</h1>${roomLine}
     <section class="plist2"><p class="grp">${f.total} ${plural(f.total, 'player', 'players')}</p><ul class="pchips" aria-label="Players">${rows}</ul>
-    <form class="field" data-su-form="add"><input id="su-add" data-su-in="add" value="${esc(T.add)}" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="add" type="submit" ${f.total >= E.MAX_PLAYERS ? 'disabled' : ''}>Add player</button></form>
+    <form class="su-add" data-su-form="add"><input class="f-input" id="su-add" data-su-in="add" value="${esc(T.add)}" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="f-btn f-btn--secondary" type="submit" ${f.total >= E.MAX_PLAYERS ? 'disabled' : ''}>Add player</button></form>
     ${T.addErr ? `<p class="perr2" role="alert">${esc(T.addErr)}</p>` : ''}
     <p class="callout">${icons.lock()}Names are saved only on this device.</p></section>`;
 }
@@ -133,8 +133,8 @@ function roundPanel(f) {
   return `<h1 class="disp" tabindex="-1">Pick the round</h1>
     <ul class="presets one">${presetCard(p, f.total, { cur: true, tag: `<span class="sel">${icons.check()}${custom ? 'Edited' : 'Picked'}</span>` })}</ul>
     <p class="line2">${PR.describe(F.settings)}. ${k} Odd ${plural(k, 'Card', 'Cards')} at ${f.total} players${f.total === 1 ? '' : ''}.</p>
-    ${bad ? `<p class="perr2" role="alert">${esc(PR.needs(p, f.total))} <button class="link inl" data-su="step" data-i="0">Back to players</button></p>` : ''}
-    <button class="link" data-su="presets">Change preset</button>`;
+    ${bad ? `<p class="perr2" role="alert">${esc(PR.needs(p, f.total))} <button class="fix" data-su="step" data-i="0">Back to players</button></p>` : ''}
+    <button class="f-btn f-btn--secondary" data-su="presets">Change preset</button>`;
 }
 
 function seatingPanel(f) {
@@ -149,12 +149,12 @@ function seatingPanel(f) {
 
 function startPanel(f) {
   const p = f.preset, S = SEATINGS[f.seating];
-  const row = (k, v, i) => `<li class="sum"><span class="k">${k}</span><span class="v">${v}</span><button class="link" data-su="step" data-i="${i}" aria-label="Edit ${k.toLowerCase()}">Edit</button></li>`;
+  const row = (k, v, i) => `<li class="sum"><span class="k">${k}</span><span class="v">${v}</span><button class="f-btn f-btn--secondary" data-su="step" data-i="${i}" aria-label="Edit ${k.toLowerCase()}">Edit</button></li>`;
   const phonesN = f.remote.length;
   const cur = F.settings;
-  const mode = (m, t) => `<button class="chipb${cur.mode === m ? ' on' : ''}" data-su="mode" data-id="${m}" role="radio" aria-checked="${cur.mode === m}">${t}</button>`;
+  const mode = (m, t) => `<button class="f-btn f-btn--secondary" data-su="mode" data-id="${m}" role="radio" aria-checked="${cur.mode === m}">${t}</button>`;
   const dealOnly = cur.play === 'deal';
-  const play = (v, t) => `<button class="chipb${cur.play === v ? ' on' : ''}" data-su="play" data-id="${v}" role="radio" aria-checked="${cur.play === v}">${t}</button>`;
+  const play = (v, t) => `<button class="f-btn f-btn--secondary" data-su="play" data-id="${v}" role="radio" aria-checked="${cur.play === v}">${t}</button>`;
   return `<h1 class="disp" tabindex="-1">Ready?</h1>
     <ul class="sums">${row('Players', `${f.total}${phonesN || f.locals.length ? ` (${phonesN} on their phones, ${f.locals.length + 1} here)` : ''}`, 0)}${row('Round', `${esc(p.name)}<br><span class="tint">${PR.describe(cur)}</span>`, 1)}${row('Seating', S.name, 2)}</ul>
     <section class="seatsec" aria-labelledby="su-seat-h"><p class="grp" id="su-seat-h">Seat order</p>
@@ -165,11 +165,11 @@ function startPanel(f) {
       ${helpHTML('su-help-play', dealOnly ? 'The app deals the cards. You give clues and vote at the table, and the app keeps no score.' : 'The app runs the clues, the vote and the score.', 'Deal only works in Classic and Grid, on one phone or on many. The app deals the secret word, picks the Odd Card and shows the grid, then you give clues, vote and keep score the way you like.', 'how you play')}
       <p class="grp" id="su-mode-h">Mode</p><div class="chiprow" role="radiogroup" aria-labelledby="su-mode-h" aria-describedby="su-help-mode">${mode('classic', 'Classic')}${mode('grid', 'Grid')}</div>
       ${helpHTML('su-help-mode', cur.mode === 'grid' ? 'Everyone sees the same 16 words, and the secret word is one of them.' : 'The Odd Card sees only the category. Everyone else sees the word.', 'In Grid, the accused Odd Card taps one of the 16 words to guess. In Classic, the Host says whether the guess was right.', 'mode')}
-      ${dealOnly ? '' : `<p class="grp" id="su-laps-h">Clue laps</p><div class="stepper2" role="group" aria-labelledby="su-laps-h" aria-describedby="su-help-laps"><button data-su="lminus" aria-label="Fewer laps" ${cur.laps <= E.MIN_LAPS ? 'disabled' : ''}>−</button><output aria-live="polite">${cur.laps} ${lapsWord(cur.laps)}</output><button data-su="lplus" aria-label="More laps" ${cur.laps >= E.MAX_LAPS ? 'disabled' : ''}>+</button></div>
+      ${dealOnly ? '' : `<p class="grp" id="su-laps-h">Clue laps</p><div class="f-stepper" role="group" aria-labelledby="su-laps-h" aria-describedby="su-help-laps"><button class="f-stepper__btn" data-su="lminus" aria-label="Fewer laps" ${cur.laps <= E.MIN_LAPS ? 'disabled' : ''}>−</button><output class="f-stepper__value" aria-live="polite">${cur.laps} ${lapsWord(cur.laps)}</output><button class="f-stepper__btn" data-su="lplus" aria-label="More laps" ${cur.laps >= E.MAX_LAPS ? 'disabled' : ''}>+</button></div>
       ${helpHTML('su-help-laps', 'How many times the clues go round the table.', 'A lap is one clue from every player. More laps give everyone more to go on, and make the round longer. Pick as many as you like. Two is the default. During the clues you can also add a lap or go to the vote early.', 'clue laps')}
-      <p class="grp" id="su-target-h">Play to</p><div class="stepper2" role="group" aria-labelledby="su-target-h" aria-describedby="su-help-target"><button data-su="tminus" aria-label="Lower target" ${cur.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output aria-live="polite">${cur.target} points</output><button data-su="tplus" aria-label="Raise target" ${cur.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button></div>
+      <p class="grp" id="su-target-h">Play to</p><div class="f-stepper" role="group" aria-labelledby="su-target-h" aria-describedby="su-help-target"><button class="f-stepper__btn" data-su="tminus" aria-label="Lower target" ${cur.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output class="f-stepper__value" aria-live="polite">${cur.target} points</output><button class="f-stepper__btn" data-su="tplus" aria-label="Raise target" ${cur.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button></div>
       ${helpHTML('su-help-target', 'The first player to reach this score wins the game.', `The range is ${E.MIN_TARGET} to ${E.MAX_TARGET} points. If two players reach it together, the game goes on with a tiebreak round.`, 'the target score')}`}
-      <p class="grp">Save preset</p><form class="field" data-su-form="savepreset"><input data-su-in="saveName" value="${esc(T.saveName)}" maxlength="24" placeholder="Preset name" aria-label="Preset name" autocomplete="off"><button class="add" type="submit">Save</button></form>${T.saveErr ? `<p class="perr2" role="alert">${esc(T.saveErr)}</p>` : ''}</div></details>`;
+      <p class="grp">Save preset</p><form class="su-add" data-su-form="savepreset"><input class="f-input" data-su-in="saveName" value="${esc(T.saveName)}" maxlength="24" placeholder="Preset name" aria-label="Preset name" autocomplete="off"><button class="f-btn f-btn--secondary" type="submit">Save</button></form>${T.saveErr ? `<p class="perr2" role="alert">${esc(T.saveErr)}</p>` : ''}</div></details>`;
 }
 
 function dockFor(f) {
@@ -177,8 +177,9 @@ function dockFor(f) {
   const last = step === 3;
   const pr = last ? problem(f) : nextProblem(f, step);
   const label = last ? 'Start round 1' : `Next: ${STEPS[step + 1]}`;
-  const why = pr ? `<p class="why" id="su-why">${esc(pr[0])} <button class="link inl" data-su="step" data-i="${pr[1]}">${esc(pr[2])}</button></p>` : '<p class="why" id="su-why" hidden></p>';
-  return `<div class="dock">${why}<button class="btn pri" data-su="${last ? 'start' : 'next'}" ${pr ? 'disabled aria-disabled="true"' : ''} aria-describedby="su-why">${label}</button></div>`;
+  const why = pr ? `<p class="why" id="su-why">${esc(pr[0])} <button class="fix" data-su="step" data-i="${pr[1]}">${esc(pr[2])}</button></p>` : '<p class="why" id="su-why" hidden></p>';
+  const back = step === 0 ? '<button class="f-btn f-btn--secondary" data-su="home">Back</button>' : '<button class="f-btn f-btn--secondary" data-su="back">Back</button>';
+  return `<div class="dock">${why}<button class="f-btn f-btn--primary" data-su="${last ? 'start' : 'next'}" ${pr ? 'disabled aria-disabled="true"' : ''} aria-describedby="su-why">${label}</button>${back}</div>`;
 }
 
 export function html() {
@@ -189,10 +190,9 @@ export function html() {
     `<section class="panel" data-step="${i}" aria-label="Step ${i + 1} of 4, ${STEPS[i]}" ${i === F.step ? '' : 'inert aria-hidden="true"'}>${fn(f)}</section>`).join('');
   const from = T.slideFrom === null ? F.step : T.slideFrom;
   const dots = STEPS.map((s, i) => `<li><button class="dot2${i === F.step ? ' now' : i < F.step ? ' done' : ''}" data-su="step" data-i="${i}" ${i > F.step ? 'disabled' : ''} aria-label="Step ${i + 1}, ${s}" ${i === F.step ? 'aria-current="step"' : ''}>${i + 1}</button></li>`).join('');
-  return `<main class="su" data-step="${F.step}"><div class="top">${F.step === 0 ? `<button class="back" data-su="home" aria-label="The Odd Card home">${icons.back()}</button>` : `<button class="back" data-su="back">${icons.back()}Back</button>`}<span class="sp"></span>
-    <div class="prog"><ol aria-label="Steps" data-su-dots>${dots}</ol><span>Step ${F.step + 1} of 4: ${STEPS[F.step]}</span></div></div>
+  return `<main id="main" class="su" data-step="${F.step}"><div class="prog"><ol aria-label="Steps" data-su-dots>${dots}</ol><span>Step ${F.step + 1} of 4: ${STEPS[F.step]}</span></div>
     <div class="viewport" data-su-view><div class="track" style="--tx:${-from * 100}%" data-to="${F.step}">${panels}</div></div>${dockFor(f)}
-    <div class="sr" aria-live="polite" id="su-live">${esc(T.live)}</div></main>${T.sheet ? '' : ''}`;
+    <div class="sr" aria-live="polite" id="su-live">${esc(T.live)}</div></main>`;
 }
 
 function presetsPage() {
@@ -204,13 +204,12 @@ function presetsPage() {
   const savedCard = (p) => `<li class="pre${PR.fits(p, n) ? '' : ' off'}${p.id === sel ? ' cur' : ''}"><button class="pre-btn" data-su="preview" data-id="${esc(p.id)}"><h2 class="disp">${esc(p.name)}</h2><span class="sel star">${icons.star()}Saved${p.id === sel ? ', picked' : ''}</span><p class="vibe">${esc(p.vibe)}</p>
     <p class="meta"><span>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</span><span>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}${PR.norm(p.settings).laps === E.DEFAULT_LAPS ? '' : `, ${E.lapsLabel(PR.norm(p.settings).laps)}`}`}</span></p></button><button class="more" data-su="more" data-id="${esc(p.id)}" aria-label="Rename or delete ${esc(p.name)}">${icons.more()}</button></li>`;
   const cur = PR.findPreset(sel) || rec;
-  return `<main class="su pg"><div class="top"><button class="back" data-su="presetsback">${icons.back()}Back</button><span class="sp"></span></div>
-    <header class="mast"><h1 class="disp" tabindex="-1">Presets</h1><p class="sub">${n} ${plural(n, 'player', 'players')}. Tap one to see what it sets.</p></header>
+  return `<main id="main" class="su pg"><div class="mast"><h1 class="disp" tabindex="-1">Presets</h1><p class="sub">${n} ${plural(n, 'player', 'players')}. Tap one to see what it sets.</p></div>
     <div class="pgbody"><p class="grp">Recommended for ${n}</p><ul class="presets">${presetCard(rec, n, { cur: rec.id === sel, tag: tag(rec.id), tap: true })}</ul>
     <p class="grp">Built in</p><ul class="presets">${built.map(p => presetCard(p, n, { cur: p.id === sel, tag: tag(p.id), tap: true })).join('')}</ul>
     ${saved.length ? `<p class="grp">Saved on this phone</p><ul class="presets">${saved.map(savedCard).join('')}</ul>` : ''}
     <p class="callout">${icons.lock()}Saved only on this device.</p></div>
-    <div class="dock"><button class="btn pri" data-su="usecur">Use ${esc(cur.name)}</button></div></main>`;
+    <div class="dock"><button class="f-btn f-btn--primary" data-su="usecur">Use ${esc(cur.name)}</button><button class="f-btn f-btn--secondary" data-su="presetsback">Back</button></div></main>`;
 }
 
 const lapsItem = (laps) => { const w = E.lapsLabel(laps); return `<li><b>${w[0].toUpperCase() + w.slice(1)} of clues</b><span>${laps === 1 ? 'Each player gives one clue, then the vote.' : `Each player gives ${w.split(' ')[0]} clues, then the vote.`}</span></li>`; };
@@ -230,13 +229,13 @@ export function sheetHTML() {
       <li><b>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}`}</b><span>${PR.norm(p.settings).play === 'deal' ? 'The app deals the cards. You give clues and vote at the table.' : 'Points to win the game.'}</span></li>
       ${PR.norm(p.settings).play === 'deal' ? '' : lapsItem(PR.norm(p.settings).laps)}
       <li><b>${fit ? `${k} Odd ${plural(k, 'Card', 'Cards')}` : `${n} players`}</b><span>${fit ? `Set by the number of players, not the preset.` : esc(PR.needs(p, n))}</span></li></ul>
-      ${fit ? `<button class="btn pri" data-su="usepreset" data-id="${esc(p.id)}">Use this preset</button><button class="link" data-su="customize" data-id="${esc(p.id)}">Change its settings</button>`
-        : `<button class="btn pri" data-su="addplayers">Add players</button><button class="link" data-su="closesheet">Pick another</button>`}`);
+      ${fit ? `<button class="f-btn f-btn--primary" data-su="usepreset" data-id="${esc(p.id)}">Use this preset</button><button class="f-btn f-btn--secondary" data-su="customize" data-id="${esc(p.id)}">Change its settings</button>`
+        : `<button class="f-btn f-btn--primary" data-su="addplayers">Add players</button><button class="f-btn f-btn--secondary" data-su="closesheet">Pick another</button>`}`);
   }
   const p = PR.findPreset(s.id);
   if (!p) return '';
-  return wrap(`<h2 class="disp">${esc(p.name)}</h2><form class="field" data-su-form="rename"><input data-su-in="ren" value="${esc(T.ren)}" maxlength="24" aria-label="New name" autocomplete="off"><button class="add" type="submit">Rename</button></form>${T.saveErr ? `<p class="perr2" role="alert">${esc(T.saveErr)}</p>` : ''}
-    ${T.confirmDel ? `<p class="vibe">Delete ${esc(p.name)}? This can’t be undone.</p><button class="btn dng" data-su="delyes" data-id="${esc(p.id)}">Delete preset</button><button class="link" data-su="delno">Keep it</button>` : `<button class="btn sec" data-su="delask">Delete</button><button class="link" data-su="closesheet">Close</button>`}`);
+  return wrap(`<h2 class="disp">${esc(p.name)}</h2><form class="su-add" data-su-form="rename"><input class="f-input" data-su-in="ren" value="${esc(T.ren)}" maxlength="24" aria-label="New name" autocomplete="off"><button class="f-btn f-btn--secondary" type="submit">Rename</button></form>${T.saveErr ? `<p class="perr2" role="alert">${esc(T.saveErr)}</p>` : ''}
+    ${T.confirmDel ? `<p class="vibe">Delete ${esc(p.name)}? This can’t be undone.</p><button class="f-btn f-btn--danger" data-su="delyes" data-id="${esc(p.id)}">Delete preset</button><button class="f-btn f-btn--secondary" data-su="delno">Keep it</button>` : `<button class="f-btn f-btn--secondary" data-su="delask">Delete</button><button class="f-btn f-btn--secondary" data-su="closesheet">Close</button>`}`);
 }
 
 // ---- behaviour --------------------------------------------------------------------------------------------
@@ -403,8 +402,10 @@ export function init(d) {
 // ---- called by app.js ---------------------------------------------------------------------------------------
 let open = false;
 const isOpen = () => open;
-export function enter({ resume = false } = {}) {
+// seating: the home screen's choice (one phone or own phones); it sets Step 3 and keeps it until the Host changes it.
+export function enter({ resume = false, seating = '' } = {}) {
   open = true;
+  if (seating && SEATINGS[seating] && F) { F.seating = seating; F.touched = true; persist(); }
   if (!P.inSetup() && !resume) P.openSetup(F.names[0]);
 }
 export function leaveView() { open = false; T.page = null; T.sheet = null; }

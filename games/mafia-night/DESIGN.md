@@ -2,7 +2,7 @@
 
 Mafia Night follows the Game Night design standard in full: **[docs/design-standard.md](../../docs/design-standard.md)**.
 The shared kit (`public/family.css`, a synced copy of `packages/game-kit/family.css`; never edit the copy) owns the page
-shell, the standard top bar ("All games" on the left, "Help" on the right), buttons, forms, boxes, sheets, lists, type,
+shell, the kit top bar (logo and name to the game, Game Night and a help icon to `/help`; static markup in `index.html`, outside `#app`), buttons, forms, boxes, sheets, lists, type,
 the footer and the 404 / error / rules / print pages. `scripts/design-standard-check.mjs` and the root tests enforce it.
 
 The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retired; it is in git history
@@ -21,7 +21,7 @@ The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retir
 
 1. **One gold primary per screen** (`.f-btn--primary`); everything else is `.f-btn--secondary`, and `.f-btn--danger` is
    only for ending a game. `test/one-gold.test.js` checks it on the host screens.
-2. **Play screens put their tools in the top bar** (`topBar(title, actions)` in `js/flair.js`): room code, Undo / Redo,
+2. **Play screens put their tools in a play bar** (`div.f-playbar` above the console, sticky under the top bar): room code, Undo / Redo,
    roles, menu. On a phone the title gives way and the chips show icons only.
 3. **No leaks.** Day and night, living and dead, host and player show the same layout and no role or death info.
    Host-private notes are visibly marked private.
