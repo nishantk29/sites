@@ -364,7 +364,7 @@ html.flat .more-pill{transform:none!important}
 .helpline.has-more > p.f-help{padding-right:calc(var(--f-tap) + var(--f-s1));min-height:var(--f-tap);display:flex;align-items:center}
 .helpline > details > summary{position:absolute;top:0;right:0;margin:0;color:inherit}
 .helpline > details > summary > span{border-color:currentColor}
-.helpline > details[open] > summary > span{background:currentColor}
-.helpline > details[open] > summary > span{color:var(--f-bg)}
+/* open: a second ring rather than a fill, because the help sits on light and dark stages alike */
+.helpline > details[open] > summary > span{background:none;color:inherit;outline:2px solid currentColor;outline-offset:2px}
 .helpline > details > summary:focus-visible{outline:3px solid currentColor;outline-offset:-2px}
 .helpline > details > p{margin:var(--f-s2) 0 0;color:inherit}
