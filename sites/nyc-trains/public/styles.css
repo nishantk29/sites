@@ -122,6 +122,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .pick:hover:not(:disabled) { background: var(--fill); }
 .pick:disabled { cursor: default; color: var(--ink-3); }
 .pick-name { font-size: var(--fs-body); font-weight: var(--w-medium); }
+.pick-where { color: var(--ink-2); }
 .pick-sys { font-size: var(--fs-foot); color: var(--ink-3); font-weight: var(--w-medium); }
 .pick-bullets { display: flex; flex-wrap: wrap; gap: var(--s1); grid-column: 1; }
 .pick-state { grid-row: 1 / span 2; grid-column: 2; font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink-3); }
