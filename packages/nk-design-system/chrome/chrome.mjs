@@ -17,17 +17,18 @@ const FAMILY = {
   games: { ...LINKS.games, title: 'All the games on Game Night' },
 };
 
-// name: the app's name. icon: its own icon (default its favicon). home: its home path.
+// name: the app's name. icon: its own icon (default its favicon); darkIcon: the same logo drawn for the dark ground (default
+// the icon with -dark before .svg, which `npm run sync-logos` writes). home: its home path.
 // help: { href, label } for the app's FAQ and instructions ("Help and FAQ" on sites, "How to play" on games).
 // family: 'sites' (default), 'games', or 'none' (the sites hub itself, which would link to itself).
 // current: the path of the page shown.
-export function header({ name, icon = '/favicon.svg', home = '/', help, family = 'sites', current = '' }) {
+export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\.svg$/, '-dark.svg'), home = '/', help, family = 'sites', current = '' }) {
   if (!help?.href) throw new Error('the top bar needs a help link to the app\'s FAQ and instructions');
   const fam = family === 'none' ? null : FAMILY[family];
   if (fam === undefined) throw new Error(`unknown family "${family}"`);
   const label = help.label || 'Help and FAQ';
   return `<header class="nk-top"><div class="nk-top__in">`
-    + `<a class="nk-top__brand" href="${esc(home)}"${current === home ? ' aria-current="page"' : ''}><img class="nk-top__icon" src="${esc(icon)}" alt="" width="32" height="32"><span class="nk-top__name">${esc(name)}</span></a>`
+    + `<a class="nk-top__brand" href="${esc(home)}"${current === home ? ' aria-current="page"' : ''}><picture><source media="(prefers-color-scheme: dark)" srcset="${esc(darkIcon)}"><img class="nk-top__icon" src="${esc(icon)}" alt="" width="32" height="32"></picture><span class="nk-top__name">${esc(name)}</span></a>`
     + (fam ? `<a class="nk-top__family-link nk-family-link" href="${fam.href}" title="${fam.title}">${homeIcon('nk-family-link__icon')}<span class="nk-family-link__label">${fam.label}</span></a>` : '')
     + `<a class="nk-top__icon-link" href="${esc(help.href)}" aria-label="${esc(label)}" title="${esc(label)}"${current === help.href ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}</a>`
     + `</div></header>`;

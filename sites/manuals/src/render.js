@@ -21,6 +21,7 @@ function layout({ title, description, body, noindex = false, current = '' }) {
 <meta name="description" content="${esc(description)}">
 <meta name="color-scheme" content="light dark">${noindex ? '\n<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">

@@ -1,0 +1,42 @@
+// Every app has a dark-safe logo (docs/design-standard.md, "Logo tile"). No browser, no network.
+// For each app's favicon.svg, resolved the way a browser would in light and in dark (the SVG's own @media block):
+//  - the tile is the first shape; every other colour in the glyph (fills and strokes, except cutouts in the tile's own colour
+//    and shapes marked class="x", which sit on another shape) keeps 3:1 against the tile, in dark and in light;
+//  - the tile stands off the dark page ground (1.25:1 or more; the kits' 2px ring in the page ink does the rest);
+//  - both kits carry the one tile rule: 7px corners and a 2px ring in the page ink.
+// scripts/logo-known.json lists apps not migrated yet; the list only shrinks.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs';
+import path from 'node:path';
+import { contrast } from '../packages/nk-design-system/scripts/palettes.mjs';
+import { ROOT, DARK_GROUND, hex, resolve, apps, plan, known } from './logos.mjs';
+
+for (const app of apps()) {
+  if (known.includes(app.name)) continue;
+  test(`${app.name}: the logo is dark-safe`, () => {
+    for (const mode of ['light', 'dark']) {
+      const shapes = resolve(app.svg, mode);
+      const tile = hex(shapes[0].fill);
+      assert.ok(tile, `${app.name}: the first shape is the tile and needs a hex fill`);
+      for (const s of shapes.slice(1)) {
+        if (s.x) continue;
+        for (const c of [hex(s.fill), hex(s.stroke)].filter((c) => c && c !== tile)) {
+          assert.ok(contrast(c, tile) >= 3, `${app.name} (${mode}): ${c} on the tile ${tile} is ${contrast(c, tile).toFixed(2)}:1, under 3:1`);
+        }
+      }
+      if (mode === 'dark') assert.ok(contrast(tile, DARK_GROUND) >= 1.25, `${app.name}: the dark tile ${tile} sits on the dark ground at ${contrast(tile, DARK_GROUND).toFixed(2)}:1, under 1.25:1`);
+    }
+  });
+}
+
+test('every favicon.svg has its favicon-dark.svg beside it, current (npm run sync-logos)', () => {
+  assert.deepEqual(plan().map((p) => path.relative(ROOT, p.file)), []);
+});
+
+test('the shared kits draw the one logo tile: 7px corners and a 2px ring in the page ink', () => {
+  const nk = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/css/chrome.css'), 'utf8');
+  assert.match(nk, /--nk-logo-r: 7px/);
+  assert.match(nk, /--nk-logo-ring: 2px/);
+  assert.match(nk, /\.nk-top__icon \{[^}]*border-radius: var\(--nk-logo-r\);[^}]*box-shadow: 0 0 0 var\(--nk-logo-ring\) var\(--ink\)/);
+});

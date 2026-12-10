@@ -675,8 +675,6 @@ label.nk-search__field {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  margin-right: var(--s2);
-  vertical-align: middle;
 }
 .tmdb-logo {
   width: auto;
