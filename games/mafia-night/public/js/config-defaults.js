@@ -3,6 +3,9 @@ export const DEFAULT_PRESET_ID = 'speakeasy'; // preselected on the Presets page
 export const ROOM_CODE_STEP = 1; // the room code chip + QR sit on carousel step 1 (Players)
 export const SETUP_STEPS = ['Players', 'Preset', 'Seating', 'Deal'];
 export const ADVANCED_DEFAULTS = { dayTimer: false, cardOnDeath: false, hiddenSetup: false }; // cardOnDeath off (decided Oct 29): deaths never name a role unless the host turns it on; game over shows all
+// The setup page's Advanced switches: the room's advanced settings plus the rules it sends with them (doctorNoRepeat is
+// the room rule of that name, on by default since 2026-12-10).
+export const SETUP_ADVANCED_DEFAULTS = { ...ADVANCED_DEFAULTS, doctorNoRepeat: true };
 export const ADVANCED_SAVE_VERSION = 2; // Advanced saved before v2 had cardOnDeath:true by default, so its cardOnDeath is ignored
 export const HIDDEN_SETUP_SHOWS_BALANCE = true; // hidden setups still show "At least 1 Mafia, Mafia fewer than Town"
 export const SETUP_STORE_KEY = 'mafia.setup.v1';

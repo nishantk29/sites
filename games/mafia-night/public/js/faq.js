@@ -82,6 +82,11 @@ const GROUPS = () => [
       <p>The Cop is now called the Detective. The Insane Cop is the Insane Detective, and the Parity Cop is the Comparer.</p>
       <p>The old exact-role Detective is now the ${INVESTIGATOR_NAME}, an optional role. It learns a player’s exact role, and the Godfather shows as a Villager.</p>
       <p>A game already under way keeps its old roles and names. New games use the new ones.</p>`],
+    ['Can the Doctor protect the same player two nights in a row?', `
+      <p>No, unless the Host turns off “Doctor can’t protect the same player twice in a row” under Advanced before the deal. It’s on by default.</p>
+      <p>If the Doctor points at last night’s player anyway, that pick saves nobody. The Host’s screen warns them, so they can ask for someone else. After a night with no pick, anyone is fair game again.</p>`],
+    ['What happens if the day vote is a tie?', `
+      <p>A tie condemns nobody. The Host taps No one, or the table votes again.</p>`],
     ['The Hooker blocked one Mafia member. Does the kill still happen?', `
       <p>Yes, if any Mafia member is free to carry it out. It only stops when every Mafia member is blocked.</p>
       <p>Trackers and lookouts see one visitor, never the blocked one.</p>`],

@@ -273,7 +273,11 @@ function walletScreen(v) {
   const label = own ? `${esc(s.name)}’s money` : `${esc(s.name)}’s money${where}`;
   const acts = m.host ? actsHtml(v, s, ctl) : '';
   const stats = `<div class="sub2" style="margin-top:var(--s3)"><span>Spent <b>${money(s.spent)}</b></span><span>Income <b>${money(s.level)}</b></span><span>Loans <b>${s.loans}</b></span><span>VP <b>${s.vp}</b></span></div>`;
-  const below = ctl ? coinsHtml(v, s)
+  // A shortfall from income waits on the wallet until it is settled: tiles first, then VP (RULES.md, Turn order and income).
+  const owed = s.owed && (ctl || m.host)
+    ? `<section class="f-box" style="display:grid;gap:var(--s2)"><p class="sm"><b>${esc(s.name)} is ${money(s.owed)} short from income.</b> Sell industry tiles at the board for half their cost, rounded down. Each £1 still owed costs 1 VP.</p><button class="f-btn f-btn--secondary" data-act="shortSheet" data-seat="${s.id}">Settle the shortfall</button></section>` : '';
+  const below = ctl ? owed + coinsHtml(v, s)
+    : owed +
     : `<p class="xs tint">${esc(s.name)} plays on their own phone. ${m.host ? 'You can see and fix their wallet.' : ''}</p>`;
   const rowLabel = m.host ? `<p class="sm tint" style="display:flex;justify-content:space-between;align-items:center;min-height:44px">${label} ${acts}</p>` : `<p class="sm tint">${label}</p>`;
   const hostLinks = m.host ? `<p class="sm" style="display:flex;gap:var(--s5);flex-wrap:wrap"><button class="link" data-act="fixSheet" data-seat="${s.id}">${icon('pen', 'sm')}Fix wallet</button>${s.where === 'remote' && R.ALLOW_SEAT_TAKEOVER ? `<button class="link" data-act="takeSheet" data-seat="${s.id}">Move to this phone</button>` : ''}${A.mode === 'room' && s.where === 'remote' && !s.open && s.online ? `<button class="link" data-act="handoverSheet" data-seat="${s.id}">Make them the Host</button>` : ''}</p>` : '';
@@ -339,6 +343,7 @@ const HOW = `<h2 class="f-h3">Start a table</h2>
   <li>Take your turn at the board, then tap what you paid or gained: a link, <b>Other cost</b>, <b>Take a loan</b> or <b>Merchant bonus</b>.</li>
   <li>Tap <b>End my turn</b>. When every turn has ended, the round closes.</li>
   <li>The app shows the next turn order, least spent first, and what each player gets or pays. The Host taps <b>Pay income</b>.</li>
+  <li>Can’t pay your income? Sell industry tiles at the board, then tap <b>Settle the shortfall</b> on your wallet and type what they sold for. Each £1 still owed costs 1 VP, and VP stops at 0.</li>
  </ol>
  <h2 class="f-h3">End of an era</h2>
  <ol class="f-rules">
@@ -365,6 +370,11 @@ function logScreen(v) {
 function stepper(key, val, fmt, label) {
   return `<li><span class="t"><b>${label[0].toUpperCase() + label.slice(1)}</b></span><span class="stp"><button data-act="step" data-key="${key}" data-d="-1" aria-label="Less ${label}">−</button><b>${fmt(val)}</b><button data-act="step" data-key="${key}" data-d="1" aria-label="More ${label}">+</button></span></li>`;
 }
+// What settling a shortfall will do, as the player types what their tiles raised.
+function shortPreview(s, raw) {
+  const tiles = num(raw); const r = R.settleShortfall({ vp: s.vp, short: s.owed, tiles: tiles > 0 ? tiles : 0 });
+  return `${r.vpLost ? `Loses ${r.vpLost} VP` : 'Loses no VP'}${r.money ? `, keeps ${money(r.money)}` : ''}.${r.unpaid ? ` Only ${Math.max(0, s.vp)} VP to lose, so VP stops at 0.` : ''}`;
+}
 function sheetHtml(v) {
   const sh = A.sheet; if (!sh) return '';
   const s = sh.seat && v ? seatOf(sh.seat) : null;
@@ -377,6 +387,10 @@ function sheetHtml(v) {
   }
   if (sh.kind === 'other') return wrap('Other cost', `<h2 class="disp" style="font-size:var(--xl)">${esc(s.name)} spends</h2><p class="sm tint">Type the cost in £. It goes back to the bank.</p>
    <form data-form="other" style="display:grid;gap:var(--s3)"><input id="amt" class="well big-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Cost in pounds" placeholder="£0" value="${esc(sh.amount ?? '')}" data-in="amount"><button class="f-btn f-btn--primary" type="submit">Spend</button></form>`);
+  if (sh.kind === 'short') {
+    return wrap('Settle the shortfall', `<h2 class="disp" style="font-size:var(--xl)">${esc(s.name)} is ${money(s.owed)} short</h2><p class="sm tint">Type what the sold tiles raised in £. Type 0 if there are no tiles to sell.</p>
+   <form data-form="short" style="display:grid;gap:var(--s3)"><input id="tiles" class="well big-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Tiles sold for, in pounds" placeholder="£0" value="${esc(sh.amount ?? '')}" data-in="amount"><p class="sm" id="short-preview" aria-live="polite">${esc(shortPreview(s, sh.amount ?? ''))}</p><button class="f-btn f-btn--primary" type="submit">Settle</button></form>`);
+  }
   if (sh.kind === 'income') {
     const to = R.clampSpace(s.space + sh.n);
     return wrap('Income spaces', `<h2 class="disp" style="font-size:var(--xl)">Move ${esc(s.name)}’s income</h2><p class="sm tint">Income is £${s.level} now. Count the spaces on the board.</p>
@@ -481,6 +495,7 @@ document.addEventListener('click', (e) => {
     case 'undo': return send({ type: 'undo', seat });
     case 'action': { const s = seatOf(seat); return send({ type: 'action', seat, n: s.actions >= v.maxActions ? 0 : s.actions + 1 }); }
     case 'other': A.sheet = { kind: 'other', seat, focus: 'amt' }; return render();
+    case 'shortSheet': A.sheet = { kind: 'short', seat, focus: 'tiles' }; return render();
     case 'incomeSheet': A.sheet = { kind: 'income', seat, n: 1 }; return render();
     case 'vpSheet': A.sheet = { kind: 'vp', seat, n: 1 }; return render();
     case 'fixSheet': { const s = seatOf(seat); A.sheet = { kind: 'fix', seat, money: s.money, space: s.space, vp: s.vp, reason: '' }; return render(); }
@@ -525,6 +540,11 @@ document.addEventListener('submit', (e) => {
     if (!(n > 0)) return flash('Type a whole amount of £1 or more.');
     A.sheet = null; return send({ type: 'spend', seat: sh.seat, amount: n, kind: 'other' });
   }
+  if (kind === 'short') {
+    const raw = document.getElementById('tiles').value.trim(); const n = raw === '' ? 0 : num(raw); const sh = A.sheet;
+    if (!Number.isInteger(n) || n < 0) return flash('Type what the tiles sold for, £0 or more.');
+    A.sheet = null; return send({ type: 'settle', seat: sh.seat, tiles: n });
+  }
   if (kind === 'rename') { const sh = A.sheet; A.sheet = null; return send({ type: 'rename', seat: sh.seat, name: sh.name }); }
 });
 document.addEventListener('input', (e) => {
@@ -532,7 +552,11 @@ document.addEventListener('input', (e) => {
   const k = el.dataset.in;
   if (k === 'code') A.draft.code = el.value.toUpperCase();
   else if (k === 'name') A.draft.name = el.value;
-  else if (k === 'amount' && A.sheet) A.sheet.amount = el.value;
+  else if (k === 'amount' && A.sheet) {
+    A.sheet.amount = el.value;
+    const out = A.sheet.kind === 'short' && document.getElementById('short-preview');
+    if (out) out.textContent = shortPreview(seatOf(A.sheet.seat), el.value);
+  }
   else if (k === 'reason' && A.sheet) A.sheet.reason = el.value;
   else if (k === 'rename' && A.sheet) A.sheet.name = el.value;
   else if (k === 'score') { const raw = el.value.trim(); send({ type: 'score', seat: el.dataset.seat, [el.dataset.k]: raw === '' ? null : num(raw) }); }

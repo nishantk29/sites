@@ -268,12 +268,17 @@ describe('Doctor rules', () => {
     const rep = resolveNight(room, acts(room, ['doctor', 'Doc'], ['mafia', 'Doc']));
     assert.deepEqual(rep.deaths.map((d) => d.id), ['pDoc']);
   });
-  test('the same target two nights running is allowed (there is no such rule)', () => {
+  // Approved 2026-12-10: "Doctor can't protect the same player twice in a row" is a setting, on by default.
+  test('the same target two nights running: the second save fails by default, and works with the setting off', () => {
     const room = mk(spec);
+    room.night = 2; room.phase = 'night';
+    assert.deepEqual(resolveNight(room, acts(room, ['doctor', 'V1'], ['mafia', 'V1'])).deaths, [], 'night 2');
+    room.night = 3; room.phase = 'night';
+    assert.deepEqual(resolveNight(room, acts(room, ['doctor', 'V1'], ['mafia', 'V1'])).deaths.map((d) => d.id), ['pV1'], 'night 3');
+    const off = mk(spec, { rules: { doctorNoRepeat: false } });
     for (const night of [2, 3]) {
-      room.night = night; room.phase = 'night';
-      const rep = resolveNight(room, acts(room, ['doctor', 'V1'], ['mafia', 'V1']));
-      assert.deepEqual(rep.deaths, [], `night ${night}`);
+      off.night = night; off.phase = 'night';
+      assert.deepEqual(resolveNight(off, acts(off, ['doctor', 'V1'], ['mafia', 'V1'])).deaths, [], `off, night ${night}`);
     }
   });
   test('Doctor and Bodyguard on one target: the Bodyguard takes the hit first (rule decision pending)', () => {

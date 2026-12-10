@@ -48,7 +48,7 @@ function resetDeal(room) {
   for (const p of room.players) { p.roleId = null; p.card = null; p.alive = true; p.tags = []; p.deathCause = null; p.roleHidden = false; p.target = null; p.convertedFrom = null; p.wrongClaims = 0; delete p.note; delete p.becameJester; delete p.jesterSeen; }
   delete room.callNo; // fresh random Cop 1/2/... numbers each game
   room.copSalt = rand01(); // seeds the neutral "Cop 1/2/..." numbering for this game
-  room.deck = null; room.phase = 'lobby'; room.day = 0; room.night = 0; room.condemnedDay = null; room.usage = {}; room.dayUsed = {};
+  room.deck = null; room.phase = 'lobby'; room.day = 0; room.night = 0; room.condemnedDay = null; room.usage = {}; room.lastProtect = {}; room.dayUsed = {};
   room.pending = []; room.winner = null; room.sideWins = []; room.lastReport = null; room.results = []; room.shield = false; room.framed = [];
   delete room.graveyard; delete room.nightUi; delete room.dayStage;
 }
@@ -547,7 +547,7 @@ export function viewForHost(room, connected = new Set()) {
     nightUi: room.phase === 'night' && room.nightUi?.n === room.night ? room.nightUi : null,
     dayStage: room.phase === 'day' && room.dayStage?.day === room.day ? room.dayStage : null,
     report: room.lastReport, log: room.log.slice(-60), winner: room.winner, winners: over ? finalWinners(room) : [],
-    sideWins: room.sideWins, usage: room.usage, dayUsed: room.dayUsed, shield: room.shield,
+    sideWins: room.sideWins, usage: room.usage, lastProtect: room.lastProtect || {}, dayUsed: room.dayUsed, shield: room.shield,
     stalemate: stalemateOf(room),
     limits: { min: MIN_PLAYERS, max: MAX_PLAYERS },
   };
