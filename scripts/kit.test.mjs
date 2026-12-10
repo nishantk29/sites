@@ -34,7 +34,7 @@ test('the home template places every game the same way, on the sites\' spacing c
   assert.doesNotMatch(hero, /min-height|align-content:end/, 'the hero is as tall as its content');
   assert.match(css, /\.f-home__panel\{display:grid;gap:var\(--f-card-gap\);align-content:start/);
   // a short home screen on a laptop is centred between the top bar and the footer (no blank band above the footer)
-  assert.match(css, /@media \(min-width:60rem\)\{\s*\.f-std:has\(> \.f-footer--game\) > :has\(> \.f-home\)\{flex:1 0 auto;display:flex;flex-direction:column\}\s*\.f-std:has\(> \.f-footer--game\) \.f-home\{flex:1 0 auto;align-content:center\}/);
+  assert.match(css, /@media \(min-width:60rem\)\{\s*\.f-std:has\(> \.f-footer--game\) :has\(> \.f-home\),\.f-std:has\(> \.f-footer--game\) > :has\(\.f-home\)\{flex:1 0 auto;display:flex;flex-direction:column\}\s*\.f-std:has\(> \.f-footer--game\) \.f-home\{flex:1 0 auto;align-content:center\}/);
 });
 
 test('the kit home template and chrome render the fixed order', async () => {

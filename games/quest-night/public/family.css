@@ -348,7 +348,7 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 /* on a laptop a short home screen sits in the middle of the space between the top bar and the footer, not under the
    top bar with a blank band above the footer. The two columns stay top-aligned with each other. Phones are unchanged. */
 @media (min-width:60rem){
-  .f-std:has(> .f-footer--game) > :has(> .f-home){flex:1 0 auto;display:flex;flex-direction:column}
+  .f-std:has(> .f-footer--game) :has(> .f-home),.f-std:has(> .f-footer--game) > :has(.f-home){flex:1 0 auto;display:flex;flex-direction:column}
   .f-std:has(> .f-footer--game) .f-home{flex:1 0 auto;align-content:center}
 }
 @media (min-width:60rem){

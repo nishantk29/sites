@@ -1,4 +1,4 @@
-// Brass Wallet e2e: the home screen's top link, Credits footer and modal sheets. Home: "All games" is the top-left link
+// Brass Wallet e2e: the top bar's All games link, Credits footer and modal sheets. Home: "All games" is the top-left link
 // (44px or more), the footer holds Credits only, the h1 reads "Brass Wallet" as two words, Join is 44px tall, nothing
 // overflows at 390 or 1280. Sheets (Seat options, opened from the keyboard on a phone-only table, and the Menu pill):
 // the screen behind is inert, focus moves into the sheet and Tab stays there, Escape closes and a second Escape does
@@ -24,8 +24,8 @@ try {
     const w = dev === 'p390' ? 390 : 1280;
     await p.goto('/');
     await p.page.getByText('Join a game').waitFor();
-    const all = p.page.locator('nav.top a', { hasText: 'All games' });
-    L.check(`${w}: All games links to the hub, top-left`, (await all.getAttribute('href')) === 'https://gamenight.hatethespurs.com' && (await all.boundingBox()).x < 100);
+    const all = p.page.locator('.f-header-home', { hasText: 'All games' });
+    L.check(`${w}: All games links to the hub, top-left`, (await all.getAttribute('href')) === 'https://gamenight.hatethespurs.com/' && (await all.boundingBox()).x < 100);
     const links = await p.page.locator('footer.credits a').count();
     L.check(`${w}: footer has no links, only Credits`, links === 0 && (await p.page.locator('footer.credits summary').innerText()).trim() === 'Credits');
     const sumH = (await p.page.locator('footer.credits summary').boundingBox()).height;

@@ -29,9 +29,12 @@
 <script>if('serviceWorker'in navigator){var hadSW=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadSW||swReloaded)return;swReloaded=true;location.reload()});addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}</script>
 <!-- pwa:end -->
 </head>
-<body class="g-brass">
-<noscript><p style="padding:24px">Brass Wallet needs JavaScript. Turn it on and reload.</p></noscript>
+<body class="f-std">
+<a class="f-skip" href="#main">Skip to content</a>
+<!-- gk-header {"name":"Brass Wallet"} --><header class="f-header f-header--game"><div class="f-header__in"><a class="f-header-home" href="/"><img class="f-header-logo" src="/icons/favicon.svg" alt="" width="32" height="32"><span class="f-header-title">Brass Wallet</span></a><a class="f-header-gn" href="https://gamenight.hatethespurs.com/" aria-label="Game Night" title="Game Night"><svg class="f-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15.6 8.4A5 5 0 1 0 17 12h-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></a><a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ"><svg class="f-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1.1-1.5 2.1v.6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.5" fill="currentColor"/></svg></a></div></header><!-- /gk-header -->
+<noscript><main id="main" class="f-page f-page--narrow"><p>Brass Wallet needs JavaScript. Turn it on and reload.</p><p><a href="/help">How to play</a></p></main></noscript>
 <div id="app"></div>
+<!-- gk-footer {} --><footer class="f-footer f-footer--game"><link rel="stylesheet" href="/signature.css"><div class="f-footer__in"><a class="f-footer-credits" href="/credits">Credits</a><a class="f-footer-made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><!-- /gk-footer -->
 <script type="module" src="/js/app.js"></script>
 </body>
 </html>

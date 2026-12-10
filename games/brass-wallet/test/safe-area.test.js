@@ -1,7 +1,9 @@
 // viewport-fit=cover: every page container pads left/right by the safe-area inset (WebKit review item 1, SPACING.md 3).
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { audit, rules, sides, isContainer } from './kit/safe-area-gate.mjs';
-const REQUIRED = ['.top', 'main', '.dock', '.sheet', '.bar', '.banner'];
+// body.f-std (family.css) pads by the inset, so the page's own edges (.bar, .dock) pad inside it; the fixed layers
+// (.sheet, .banner) sit outside the body's padding and add the inset themselves.
+const REQUIRED = ['.f-std', '.dock', '.sheet', '.bar', '.banner'];
 test('every page container pads its left and right edges by the safe-area inset', () => {
   const { fails, checked } = audit(new URL('../public', import.meta.url).pathname, { required: REQUIRED });
   assert.deepEqual(fails, []); assert.ok(checked.length >= REQUIRED.length, checked.join('\n'));
