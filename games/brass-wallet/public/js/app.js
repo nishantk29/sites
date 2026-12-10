@@ -277,8 +277,7 @@ function walletScreen(v) {
   const owed = s.owed && (ctl || m.host)
     ? `<section class="f-box" style="display:grid;gap:var(--s2)"><p class="sm"><b>${esc(s.name)} is ${money(s.owed)} short from income.</b> Sell industry tiles at the board for half their cost, rounded down. Each £1 still owed costs 1 VP.</p><button class="f-btn f-btn--secondary" data-act="shortSheet" data-seat="${s.id}">Settle the shortfall</button></section>` : '';
   const below = ctl ? owed + coinsHtml(v, s)
-    : owed +
-    : `<p class="xs tint">${esc(s.name)} plays on their own phone. ${m.host ? 'You can see and fix their wallet.' : ''}</p>`;
+    : owed + `<p class="xs tint">${esc(s.name)} plays on their own phone. ${m.host ? 'You can see and fix their wallet.' : ''}</p>`;
   const rowLabel = m.host ? `<p class="sm tint" style="display:flex;justify-content:space-between;align-items:center;min-height:44px">${label} ${acts}</p>` : `<p class="sm tint">${label}</p>`;
   const hostLinks = m.host ? `<p class="sm" style="display:flex;gap:var(--s5);flex-wrap:wrap"><button class="link" data-act="fixSheet" data-seat="${s.id}">${icon('pen', 'sm')}Fix wallet</button>${s.where === 'remote' && R.ALLOW_SEAT_TAKEOVER ? `<button class="link" data-act="takeSheet" data-seat="${s.id}">Move to this phone</button>` : ''}${A.mode === 'room' && s.where === 'remote' && !s.open && s.online ? `<button class="link" data-act="handoverSheet" data-seat="${s.id}">Make them the Host</button>` : ''}</p>` : '';
   const ledger = `<section class="ledger" style="padding:var(--s2) 0"><p class="lg-row" style="font-weight:600;align-items:center">${esc(s.name)}’s log${s.canUndo && (ctl || m.host) ? `<button class="link" style="margin-left:auto" data-act="undo" data-seat="${s.id}">Undo last change</button>` : ''}</p>${logRows(v, s.id, 4)}</section>`;
