@@ -27,7 +27,7 @@ export function applyEvent(room, ev) {
 export const STEP_TYPES = new Set(['start', 'restart', 'skipReveal', 'propose', 'tally', 'questResult', 'examine', 'strike', 'strikeResult', 'skip', 'again', 'abandon']);
 // Events that change who sits where or who hosts. Going back over one would take a phone's seat or the host's
 // role away, so Undo stops there (Redo and every host fallback still work, so nothing locks).
-export const SEAT_TYPES = new Set(['join', 'kick', 'handoff', 'claimHost', 'addSeat']);
+export const SEAT_TYPES = new Set(['join', 'leave', 'kick', 'handoff', 'claimHost', 'addSeat']);
 
 // Runs a message against a live room as an event and reports whether the room changed. The caller keeps the
 // event only when it did: a refused message, or one that changed nothing, is not a step of undo.
