@@ -8,7 +8,7 @@
 // An action is { label, act, href, note, id, attrs }: act becomes data-act, href makes it a link. A button is
 // type="button" unless attrs sets its own type (attrs: 'type="submit" form="setup"' submits a setup form).
 export function homeHtml({ title, tagline, players, mascot = '', setup = '', primary, secondary = [] }) {
-  const art = mascot || '<img class="f-mascot__icon" src="/icons/favicon.svg" alt="" width="96" height="96">';
+  const art = mascot || '<picture><source media="(prefers-color-scheme: dark)" srcset="/icons/favicon-dark.svg"><img class="f-mascot__icon" src="/icons/favicon.svg" alt="" width="96" height="96"></picture>';
   return `<main id="main" class="f-home" tabindex="-1">
   <section class="f-home__hero" aria-labelledby="f-home-title">
     <div class="f-home__mascot f-mascot" aria-hidden="true">${art}</div>
