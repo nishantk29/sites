@@ -47,7 +47,7 @@ test('home is always reachable: the kit brand link in the header on every screen
   }
   assert.match(index, /<!-- gk-header \{"name":"Code Breaker"\} --><header class="f-header f-header--game">/);
   assert.ok(index.indexOf('<header') < index.indexOf('<main'), 'header sits above every screen');
-  assert.match(app, /closest\('\.f-header-home'\)/);
+  assert.match(app, /guardLeave\(\{[^}]*goHome \}\)/); // the kit's logo handler, with this game's goHome
   assert.match(app, /function goHome\(\)/);
 });
 
@@ -56,7 +56,7 @@ test('going home is clean: leaves the game, closes the sheet, resets the URL, ke
   assert.match(body, /state\.view = 'home'/);
   assert.match(body, /state\.game = null/);
   assert.match(body, /history\.replaceState/);
-  assert.match(app, /closest\('\.f-header-home'\)[\s\S]*?goHome\(\)/);
+  assert.match(app, /guardLeave\(\{[^}]*goHome \}\)/);
   assert.match(app, /Resume game/);
 });
 

@@ -25,6 +25,10 @@ let setupFail = ''; // why the setup carousel has no room (offline, server down)
 
 export const init = d => { deps = { ...deps, ...d }; };
 export const active = () => !!P && !P.setup; // while the setup carousel owns the screen, the room runs in the background
+// A deal is under way in the room this phone shows (not the lobby or the end); the Host can end it for everyone.
+export const inGame = () => active() && !!P.view?.game && !['lobby', 'over', 'ended'].includes(P.view.phase);
+export const iAmHost = () => !!P?.view?.me?.host;
+export const endForAll = () => send({ type: 'end' });
 export const lastRoom = () => { const c = store.get(K.last); return c && store.get(K.player(c)) ? c : null; };
 // Keep the screen on from the first deal to the winner screen (not in the lobby, not after the end).
 export const wantsWake = () => !!(P?.view?.game && !['lobby', 'over', 'ended'].includes(P.view.phase));
