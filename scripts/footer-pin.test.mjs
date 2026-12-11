@@ -33,7 +33,8 @@ function serve(dir) {
 }
 
 async function launch() {
-  const { chromium } = require('playwright-core');
+  let chromium;
+  try { ({ chromium } = require('playwright-core')); } catch { return null; } // not installed (CI's `npm test`): skip, as documented above
   const candidates = [process.env.PW_CHROMIUM, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', undefined];
   for (const executablePath of candidates) {
     if (executablePath === null || (executablePath && !existsSync(executablePath))) continue;
