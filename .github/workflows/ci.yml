@@ -97,6 +97,9 @@ jobs:
         env:
           APPS: ${{ steps.apps.outputs.list }}
         run: PW_DIR="$RUNNER_TEMP/pw" SHOTS_DIR="$RUNNER_TEMP/shots" node scripts/smoke-browser.mjs $APPS
+      - name: Light/dark button, accents kept and header wrap (Chromium, static apps)
+        if: ${{ steps.apps.outputs.list != '' }}
+        run: PW_DIR="$RUNNER_TEMP/pw" THEME_DYNAMIC=0 node --test scripts/theme-toggle.test.mjs
       - name: Keep the screenshots
         if: ${{ always() && steps.apps.outputs.list != '' }}
         uses: actions/upload-artifact@v4

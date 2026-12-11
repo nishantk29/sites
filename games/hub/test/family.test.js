@@ -20,7 +20,8 @@ for (const page of ['index.html', '404.html', 'error.html']) {
     const html = rd('public/' + page);
     const links = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].map((m) => m[0]);
     assert.match(links[0], /href="\/family\.css"/);
-    if (html.includes('<script')) assert.ok(html.indexOf('/family.css') < html.indexOf('<script'), 'before scripts');
+    const rest = html.replace(/<!-- gk-theme[\s\S]*?<!-- \/gk-theme -->/, ''); // the shared light/dark script runs first on purpose (no flash)
+    if (rest.includes('<script')) assert.ok(rest.indexOf('/family.css') < rest.indexOf('<script'), 'before scripts');
   });
   test(`${page}: the background colour is inlined in <head> before any stylesheet loads`, () => {
     const html = rd('public/' + page);

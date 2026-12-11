@@ -50,8 +50,6 @@ export function plan(pub) {
   else if (existsSync(join(pub, 'rooms'))) for (const f of ROOM_FILES) out.push([join(rooms, f), join(game, f)]);
   if (usesTemplate(pub)) {
     for (const [from, to] of TEMPLATE_FILES) out.push([join(kit, from), join(pub, to)]);
-    // the by-hand light/dark switch is opt-in: "themeToggle":true in the gk-header marker
-    if (headerArgs(readFileSync(join(pub, 'index.html'), 'utf8')).themeToggle) out.push([join(kit, 'theme.js'), join(pub, 'js/theme.js')]);
   }
   return out;
 }
@@ -83,7 +81,8 @@ export function generated(pub) {
   const folder = `games/${dirname(pub).split('/').at(-1)}`;
   const credits = JSON.parse(readFileSync(join(root, 'docs/credits.json'), 'utf8'));
   const entry = credits.apps.find((a) => a.app === folder);
-  out.push([creditsPage({ name: args.name, logo: args.logo, themeToggle: args.themeToggle, entry }), join(pub, 'credits.html')]);
+  const themeAuto = /<html[^>]*data-theme-auto="(\w+)"/.exec(readFileSync(join(pub, 'index.html'), 'utf8'))?.[1] || '';
+  out.push([creditsPage({ name: args.name, logo: args.logo, entry, themeAuto }), join(pub, 'credits.html')]);
   return out;
 }
 

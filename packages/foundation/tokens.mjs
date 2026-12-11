@@ -43,6 +43,8 @@ export function tokenBlock(prefix, ink) {
     '}',
     `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --${prefix}ground: ${GROUND_DARK}; --${prefix}ground-ink: ${GROUND_INK_DARK}; } }`,
     `:root[data-theme="dark"] { --${prefix}ground: ${GROUND_DARK}; --${prefix}ground-ink: ${GROUND_INK_DARK}; }`,
+    ':root[data-theme="light"] { color-scheme: light; }',
+    ':root[data-theme="dark"] { color-scheme: dark; }',
     `@media (min-width: ${DISPLAY_WIDE}) { :root { --${prefix}fs-display: var(--${prefix}fs-display-px); } }`,
     '/* foundation:end */',
   ];

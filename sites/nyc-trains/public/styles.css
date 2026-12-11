@@ -174,7 +174,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .line-none { color: var(--ink-2); }
 
 /* In dark the shared card shadow is black on a near-black ground and vanishes: use the light ink, as the outline does. */
-@media (prefers-color-scheme: dark) { .card, .stns { box-shadow: 5px 5px 0 var(--ink); } }
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])) .card,:where(:root:not([data-theme="light"])) .stns{ box-shadow: 5px 5px 0 var(--ink); }}:where(:root[data-theme="dark"]) .card,:where(:root[data-theme="dark"]) .stns{ box-shadow: 5px 5px 0 var(--ink); }
 
 /* Nearby stations: a self-drawn map (public/map.js) and the list that goes with it. */
 .nearby { display: grid; gap: var(--s2); margin: 0 var(--s4) var(--s2); }
