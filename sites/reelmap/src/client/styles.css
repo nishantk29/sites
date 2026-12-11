@@ -636,11 +636,6 @@ label.nk-search__field {
   --nk-ix-rest: 5px 5px 0;
   transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease);
 }
-.card-title:active .poster {
-  transform: scale(var(--nk-ix-press-scale));
-  box-shadow: var(--nk-ix-rest) var(--ink);
-  transition-duration: var(--nk-ix-press-ms);
-}
 @media (hover: hover) {
   .card-title:hover .poster {
     transform: var(--nk-ix-hover-move);
@@ -649,6 +644,12 @@ label.nk-search__field {
   .card-title:hover .card-name {
     text-decoration: underline;
   }
+}
+/* after the hover rule on purpose: both are (0,3,0), so the press state must come last to win while the pointer is still over the poster */
+.card-title:active .poster {
+  transform: scale(var(--nk-ix-press-scale));
+  box-shadow: var(--nk-ix-rest) var(--ink);
+  transition-duration: var(--nk-ix-press-ms);
 }
 .card-name {
   font-weight: var(--w-medium);
