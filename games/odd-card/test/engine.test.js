@@ -551,3 +551,17 @@ test('a round saved before tie votes and extra laps reads as no extra laps and n
   assert.equal(E.clueTurns(old), 10);
   assert.equal(A(toVote(old), 'VOTE', { seat: null }).phase, 'reveal');
 });
+
+test('SETTINGS: laps and target change from the next round, not the one being played, and Undo does not undo them', () => {
+  let g = E.createGame({ names: ['a', 'b', 'c', 'd'], laps: 2, target: 6 });
+  const before = g.round;
+  const g2 = E.apply(g, { type: 'SETTINGS', laps: 4, target: 9 });
+  assert.deepEqual(E.settingsOf(g2), { laps: 4, target: 9 });
+  assert.equal(E.lapsOf(g2), 2, 'this round keeps its laps');
+  assert.equal(g2.target, 6, 'and its target');
+  assert.deepEqual(g2.round, before);
+  assert.equal(E.apply(g2, { type: 'SETTINGS', laps: 0 }), g2, 'an invalid value is ignored');
+  assert.equal(E.apply(g2, { type: 'SETTINGS', target: 1000 }), g2);
+  const next = E.startRound(g2);
+  assert.equal(E.lapsOf(next), 4); assert.equal(next.target, 9); assert.equal(next.pend, null);
+});

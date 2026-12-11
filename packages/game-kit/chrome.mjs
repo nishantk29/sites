@@ -12,15 +12,16 @@ export { GAMES_URL, SITES_URL };
 export const GN_ICON = homeIcon('f-family-link__icon');
 export const HELP_ICON = helpIcon('f-help-link__icon');
 
-// name: the game's name. logo: its icon (default /icons/favicon.svg). The logo and name link to the game's home.
+// name: the game's name. logo: its icon (default /icons/favicon.svg); darkLogo: the same logo drawn for the dark ground (default the
+// logo with -dark before .svg, written by `npm run sync-logos`; Safari ignores the dark block inside an SVG, so the header picks it with <picture>). The logo and name link to the game's home.
 // family: false leaves out the Game Night link (the Game Night hub itself, which would link to itself);
 // family: 'sites' swaps it for the sites link ("All sites"), which is what the Game Night hub shows.
 // The Game Night link is the shared family link: an outlined house and the visible label "Game Night" (hidden under
 // 360px, where it stays the link's accessible name). Help is an icon with an accessible name.
-export function header({ name, logo = '/icons/favicon.svg', family = true }) {
+export function header({ name, logo = '/icons/favicon.svg', darkLogo = logo.replace(/\.svg$/, '-dark.svg'), family = true }) {
   const fam = family === 'sites' ? FAMILY.sites : FAMILY.games;
   return `<header class="f-header f-header--game"><div class="f-header__in">`
-    + `<a class="f-header-home" href="/"><img class="f-header-logo" src="${esc(logo)}" alt="" width="32" height="32"><span class="f-header-title">${esc(name)}</span></a>`
+    + `<a class="f-header-home" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="${esc(darkLogo)}"><img class="f-header-logo" src="${esc(logo)}" alt="" width="32" height="32"></picture><span class="f-header-title">${esc(name)}</span></a>`
     + (family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${GN_ICON}<span class="f-family-link__label">${fam.label}</span></a>` : '')
     + `<a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ">${HELP_ICON}</a>`
     + `</div></header>`;
@@ -82,6 +83,7 @@ export function creditsPage({ name, entry, logo }) {
 <meta name="description" content="What ${esc(name)} is inspired by, and the code and fonts it uses.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="${esc(logo || '/icons/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${esc((logo || '/icons/favicon.svg').replace(/\.svg$/, '-dark.svg'))}" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
 </head>

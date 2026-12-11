@@ -175,5 +175,33 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 
 /* In dark the shared card shadow is black on a near-black ground and vanishes: use the light ink, as the outline does. */
 @media (prefers-color-scheme: dark) { .card, .stns { box-shadow: 5px 5px 0 var(--ink); } }
+
+/* Nearby stations: a self-drawn map (public/map.js) and the list that goes with it. */
+.nearby { display: grid; gap: var(--s2); margin: 0 var(--s4) var(--s2); }
+.nearby > * { margin: 0; }
+.nearby .note { margin: 0; }
+.map { width: 100%; height: auto; display: block; background: var(--bg); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); touch-action: manipulation; }
+.map .tracks-case path { fill: none; stroke: var(--ink); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+.map .tracks path { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.map .mk { cursor: pointer; }
+.map .mk circle, .map .mk rect { fill: var(--surface); stroke: var(--ink); stroke-width: 3; }
+.map .mk .hit { fill: transparent; stroke: none; }
+.map .mk-n { font-size: var(--fs-sub); font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.map .mk.sel circle:not(.hit), .map .mk.sel rect { fill: var(--accent); }
+.map .mk.sel .mk-n { fill: var(--accent-ink); }
+.map .you-dot { fill: var(--accent); stroke: var(--ink); stroke-width: 2.5; }
+.map .you-ring { fill: none; stroke: var(--accent); stroke-width: 3; opacity: .7; }
+.map .scale path, .map .north path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.map .scale text, .map .north text { font-size: var(--fs-sub); font-weight: 700; fill: var(--ink); text-anchor: start; }
+.map .north text { text-anchor: middle; }
+.nearby-list { list-style: none; margin: var(--s2) 0 0; padding: 0; }
+.near { grid-template-columns: auto 1fr auto; }
+.near .pick-state { grid-column: 3; }
+.near-n { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink); }
+.near:disabled .near-n { color: var(--ink-3); border-color: var(--ink-3); }
+.near-d { color: var(--ink-2); }
+.near-row .pick-lines { padding-left: var(--s7); }
+.map .mk.off circle:not(.hit), .map .mk.off rect { stroke-dasharray: 4 3; }
+
 .nk-textpage a.nk-btn { text-decoration: none; }
 .nk-textpage a:not(.nk-btn) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

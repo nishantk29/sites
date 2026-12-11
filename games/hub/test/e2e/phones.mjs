@@ -6,15 +6,22 @@
 //   BASE=https://...  node test/e2e/multi-phone.e2e.mjs   # against a deployed site (read-only smoke; closes its rooms)
 //   node test/e2e/multi-phone.e2e.mjs                     # starts `wrangler dev` from this repo on a free port, stops it after
 //
-// Chromium only (system Chrome). The box has no WebKit runtime libraries. Browser tests stay out of the deploy gate
+// Chromium by default (CHROME=<path> picks Chrome or Brave), BROWSER=webkit for WebKit; PW_DIR=<playwright-core dir> if not in node_modules. Browser tests stay out of the deploy gate
 // (node --test); run them before opening a PR that touches the client or the Worker.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { join } from 'node:path';
 
-const PW = process.env.PW || '/workspace/forge/pw/node_modules/playwright-core';
+// Playwright: PW_DIR (the playwright-core folder; PW is the old name), else the repo's node_modules, else the CI box path.
+import { createRequire } from 'node:module';
+const PW = process.env.PW_DIR || process.env.PW || (() => {
+  try { return join(createRequire(import.meta.url).resolve('playwright-core/package.json'), '..'); } catch { return '/workspace/forge/pw/node_modules/playwright-core'; }
+})();
+// CHROME: a Chromium-family executable (Chrome, Brave). Unset and not at the CI path, Playwright's own Chromium is used.
 const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+// BROWSER=webkit runs the suite in WebKit (Chromium is the default).
+const BROWSER = process.env.BROWSER || 'chromium';
 
 /** Phone and desktop profiles used across the family (390 is the review size). */
 export const DEVICES = {
@@ -50,7 +57,7 @@ const freePort = () => new Promise((res, rej) => { const s = createServer(); s.l
  */
 export async function server(dir) {
   if (process.env.BASE) return { base: process.env.BASE.replace(/\/$/, ''), stop: () => {}, local: false };
-  const bin = join(dir, 'node_modules/.bin/wrangler');
+  const bin = [join(dir, 'node_modules/.bin/wrangler'), join(dir, '../../node_modules/.bin/wrangler')].find(existsSync) || join(dir, 'node_modules/.bin/wrangler');
   if (!existsSync(bin)) throw new Error(`no ${bin}: run npm install (or set BASE=...)`);
   const port = await freePort();
   const p = spawn(bin, ['dev', '--port', String(port), '--ip', '127.0.0.1', '--persist-to', join(dir, '.wrangler/e2e-state')], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'], detached: false });
@@ -65,8 +72,9 @@ export async function server(dir) {
 
 /** @param {{ headless?: boolean }} [o] */
 export async function launch(o = {}) {
-  const { chromium } = await import(`${PW}/index.mjs`);
-  return chromium.launch({ executablePath: CHROME, headless: o.headless ?? true, args: ['--no-sandbox'] });
+  const pw = await import(`${PW}/index.mjs`);
+  if (BROWSER === 'webkit') return pw.webkit.launch({ headless: o.headless ?? true });
+  return pw.chromium.launch({ ...(existsSync(CHROME) ? { executablePath: CHROME } : {}), headless: o.headless ?? true, args: ['--no-sandbox'] });
 }
 
 /**

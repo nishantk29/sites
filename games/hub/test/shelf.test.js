@@ -61,6 +61,6 @@ test('Gilded keeps its colours and its own copy; the shelf gives it the same box
   assert.equal(g.name, 'The Gilded Chamber');
   assert.equal(g.href, 'https://gildedchamber.hatethespurs.com');
   assert.equal(g.players, '5-10 players');
-  assert.equal(g.tag, 'Vote on laws and find the secret crime boss.');
+  assert.equal(g.tag, 'Pass Reforms and unmask the hidden Boss.');
   assert.equal(g.about, 'Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss. Vote in governments, pass Reforms or Decrees, and use the powers some Decrees give. The Loyalists win with five Reforms or by executing the Boss.');
 });

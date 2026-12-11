@@ -158,7 +158,12 @@ export function validateSettings(s) {
   return { names: names.map((x, i) => x || `Seat ${i + 1}`), target, mode, laps, play, seats: s.seats?.slice() };
 }
 
-function startRound(st) {
+export function startRound(st) {
+  if (st.pend) { // settings picked mid-game (Menu, Settings) apply from this round
+    if (st.pend.laps !== undefined) st.laps = st.pend.laps;
+    if (st.pend.target !== undefined) st.target = st.pend.target;
+    st.pend = null;
+  }
   const rnd = rngOf(st);
   const n = st.names.length;
   let pool = ALL_WORDS.filter(w => !st.used.includes(w.word));
@@ -325,12 +330,23 @@ function reseat(state, ring) {
 }
 
 // Returns a new state (the same object if the action is invalid or there is nothing to undo).
+// Settings changed in the middle of a game (laps and target score) wait in `pend` and apply from the next round, so the
+// round being played keeps the rules it started with. Not a game step: Undo does not touch it.
+function pending(state, a) {
+  const pend = { ...(state.pend || {}) };
+  if (a.laps !== undefined) { if (!validLaps(a.laps)) return state; pend.laps = a.laps; }
+  if (a.target !== undefined) { if (!Number.isInteger(a.target) || a.target < MIN_TARGET || a.target > MAX_TARGET) return state; pend.target = a.target; }
+  return { ...state, pend };
+}
+export const settingsOf = st => ({ laps: st.pend?.laps ?? lapsOf(st), target: st.pend?.target ?? st.target });
+
 export function apply(state, action) {
   if (action.type === 'RESEAT') return reseat(state, action.seats);
+  if (action.type === 'SETTINGS') return pending(state, action);
   if (action.type === 'UNDO') {
     if (!state.undo.length) return state;
     const prev = state.undo[state.undo.length - 1];
-    return { ...structuredClone(prev), undo: state.undo.slice(0, -1) };
+    return { ...structuredClone(prev), ...(state.pend ? { pend: state.pend } : {}), undo: state.undo.slice(0, -1) };
   }
   const { undo, ...rest } = state;
   const next = reduce(structuredClone(rest), action);

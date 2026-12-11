@@ -26,7 +26,7 @@ Every page has `<body class="f-std">`, a skip link, then the kit's top bar, the 
 <!-- gk-footer {} --><!-- /gk-footer -->
 ```
 
-- **Top bar** (56px, 3px ink rule): the game's logo (`/icons/favicon.svg`) and name on the left, linking to the game's home (`/`). On the right, the Game Night icon (to https://gamenight.hatethespurs.com/, accessible name "Game Night") and the help icon (to `/help`, accessible name "How to play and FAQ"). Both icons are 44px targets. A game may open How to play in place by handling the help icon's click, so a game in progress isn't lost. There is no "All games" link, button or menu anywhere.
+- **Top bar** (56px, 3px ink rule): the game's logo (`/icons/favicon.svg`) and name on the left, going to the game's HOME screen through the game's own router (`guardLeave({ goHome })`; a plain link to `/` does nothing in a single-page app that is already at `/`). On the right, the Game Night icon (to https://gamenight.hatethespurs.com/, accessible name "Game Night") and the help icon (to `/help`, accessible name "How to play and FAQ"). Both icons are 44px targets. A game may open How to play in place by handling the help icon's click, so a game in progress isn't lost. There is no "All games" link, button or menu anywhere.
 - **Footer**: "Credits" on the left (the game's own `/credits` page, which `sync-kit` writes from `docs/credits.json`), "Made by hatethespurs" on the right (to https://sites.hatethespurs.com/) in Instrument Serif 400, the one place a second face appears. It sits at the bottom of a short page.
 - The same pattern as the sites' chrome (`packages/nk-design-system/chrome/chrome.mjs`): brand left, family link right, credits and the maker in the footer.
 
@@ -76,11 +76,11 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 
 ## Logo tile
 
-Every app's logo is a full-bleed tile in the app's own colour (the app's `favicon.svg`), drawn the same way everywhere: shown at 32px in the top bar with 7px corners and a 2px ring in the page ink (`--ink`: dark ink on the paper ground, cream on the dark ground). The ring is the kit's job (`css/chrome.css`); an SVG never draws its own outer border or leaves its corners transparent.
+Every app's logo is a full-bleed tile in the app's own colour (the app's `favicon.svg`), drawn the same way everywhere: shown at 32px in the top bar with 7px corners and a 2px outline in the page ink (`--ink` on sites, `--f-ink` on games: dark ink on the paper ground, cream on the dark ground). The radius and the ring width are foundation tokens (`LOGO` in `packages/foundation/tokens.mjs`, `--nk-logo-r` and `--f-logo-r`, `-ring`); the outline is the kit's job (`.nk-top__icon`, `.f-header-logo`). An SVG never draws its own outer border or leaves its corners transparent.
 
-- Dark variant: a favicon that needs one holds it in its own `<style>` block under `@media (prefers-color-scheme: dark)`, with classes (`t` for the tile, `g` for the glyph). Only colours and outlines change, never the shapes. The same SVG then serves the tab, the top bar and the manifest.
+- Dark variant: a favicon that needs one holds it in its own `<style>` block under `@media (prefers-color-scheme: dark)`, with classes (`t` for the tile, `g` for the glyph). Only colours and outlines change, never the shapes. Safari ignores that block in `<img>` and tab icons, so `npm run sync-logos` writes a static `favicon-dark.svg` beside each favicon; the top bar and the home mascot pick it with `<picture><source media="(prefers-color-scheme: dark)">`, every page head adds `<link rel="icon" href="...favicon-dark.svg" media="(prefers-color-scheme: dark)">` after the plain icon link, and a game's service worker precaches both files.
 - Contrast: every glyph colour keeps 3:1 against the tile in light and in dark, and the dark tile stands off the dark ground (1.25:1). A shape that sits on another shape, such as an outline, takes `class="x"` and is not measured. A cutout in the tile's own colour is not measured either.
-- `scripts/logo-tiles.test.mjs` enforces this for every app; `scripts/logo-known.json` lists apps not migrated yet and only shrinks.
+- `scripts/logo-tiles.test.mjs` enforces this for every app; `scripts/logo-known.json` lists apps not migrated yet and only shrinks. PNG icons (apple-touch, manifest, maskable) are light-only by nature and are not part of the dark variant.
 
 ## Shared foundation
 
@@ -103,7 +103,7 @@ One scale for every game and site (owner decision, 2026-12-10). The source is `p
 
 - **`savedGame({ key, version })`** returns `{ save, load, clear, has }`. Versioned `localStorage` (a save of another version, or older than 12 hours, is dropped), safe when storage is blocked. Call `save(state)` after every move. `resumeAction(saved)` gives the "Resume game" primary action for `homeHtml()` when a save exists; New game calls `clear()` first.
 - **`backStack({ onBack })`** returns `{ push, layer, reset, depth }`. `push(screen)` on every in-game screen, so the browser's Back returns to the previous screen (and to home with Resume at the start); `layer(close)` for every sheet, so Back closes the sheet first.
-- **`guardLeave({ inProgress })`**: the header logo and Game Night link confirm before leaving a game in progress.
+- **`guardLeave({ inProgress, isHost, goHome, endForAll, saves })`**: the header logo goes to the game's home screen (the game registers `goHome`; the click is always prevented, so it works when the page is already at `/` and when the route is a hash). While a game or room is in progress it asks first: the Host "End the game for everyone?" (then `endForAll`), a player "Leave this game?", cancel button "Resume". The Game Night link leaves to the hub with the same question. `scripts/logo-home.e2e.mjs` proves it per game in WebKit at 390 and 1280.
 - **`confirmSheet()`**: the one confirm step (a kit `<dialog>`).
 - **`mountMenu({ mount, config, ctx, on, stack })`**: the Host menu. One Menu button at the end of the play bar on every in-game screen, opening a sheet with the items from `config.items`. Standard items, always in this order: Game home (a bare "Home" is banned by the games' label rule; confirms mid-game), Settings, New round (or `labels.newRound`: "Play again", "New game"), How to play, extras the game adds (`config.extra`, for example Odd Card's seat order), End game (confirms, red). `menuItems(config, ctx)` shows only items that do something now: no dead items (New round only when `ctx.roundOver`; a player on their own phone who is not the Host sees Game home and How to play only).
 
@@ -120,7 +120,7 @@ A game opts in only to the items that make sense. `x` = in the menu; the game's 
 | Two Truths and a Lie | x | x | Play again | x | x | |
 | Imposter Night | x | x (target score) | Play again | x | x | |
 | Clue Board | x | x | New game | x | x | |
-| Bluff Dice | x | x | Play again | x | x | |
+| Bluff Dice | x | | Play again | x | x | (no game settings; online adds Room and players) |
 | Brass Wallet | x | x | | x | x | (no new round: one long game) |
 | Last Letter | x | x | Play again | x | x | |
 | Table Questions | x | x | New round | x | x | |
@@ -129,6 +129,18 @@ A game opts in only to the items that make sense. `x` = in the menu; the game's 
 | Mafia Night | x | x | Play again | x | x | |
 | Quest Night | x | x | Play again | x | x | |
 | The Gilded Chamber | x | x | Play again | x | x | |
+
+## Host, join and lobby (Nishant, 2026-12-10)
+
+One standard for every room game, drawn by `packages/rooms/public/rooms/views.js` (copied into each game as `public/rooms/views.js`). The views take plain data and callbacks, so a game with its own room rules draws the same screens as one on `packages/rooms`. Mafia Night's, Brass Wallet's, Odd Card's and the others' hosting must look and read like Clue Board's.
+
+- **Home entry actions**, in this order: `Host a game` (primary), `Join a game`, `Play on one phone` (only where the game has it). A game with no rooms says `Start game`. Never "Play on everyone's phones", "Pass the phone" or "Play online".
+- **Host step** (`hostStep`): one card titled `Host a game`, the field `Your name` (Enter submits, in Safari too), the game's settings step on the same card if it has one, and the primary `Host a game`.
+- **Join step** (`joinStep`): `Room code` (letters only, upper-cased as you type, 6 letters, 4 for Brass Wallet) and `Your name`. A code from a link or QR hides the code field.
+- **Lobby** (`lobbyView`): the accent code card (big code, QR, link, `Copy link`, `Share link`); then `Players (n of max)`, one row style (a dot, the name, a `Host` badge, a `This phone` tag, `Remove` for the Host); the game's settings (Host only); one status line; `Start game` (Host only, disabled with `Waiting for N more players. This game needs a to b.` until there are enough); the game's extras (phone settings, How to play); `Leave game` (confirms in a kit sheet).
+- **Messages** (`MSG` in views.js): `There is no room CODE. Check the code with the Host.`, `That game has already started. Ask the Host to start a new one.`, `This room is full.`, `Connection lost. Trying to reconnect.`, `The room code is 6 letters.`, `Type your name to join.`. Games with their own room rules use these strings.
+- **Layout:** the host and join pages are one 34rem column, centred; the lobby is the code card on the left and everything you act on on the right from 60rem, one column on a phone. Nothing under 15px; the primary action sits directly under the content.
+- **Tests:** each room game has `test/e2e/lobby.e2e.mjs` calling `lobbyFlow` (scripts/e2e-lobby.mjs): Host creates a room, a second browser context joins by code, both lobbies list both people, the Host starts, the guest is in the game, a reload brings the Host and the guest back to the same room, and non-default settings reach the guest. Run it in WebKit and Brave at 390x844 and 1280x800 (`BROWSER=webkit W=1280 H=800`).
 
 ## Components
 
