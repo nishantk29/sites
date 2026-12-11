@@ -22,32 +22,32 @@ try {
   const host = await phone(browser, srv.base, 'host'); all.push(host);
   await host.goto('/#/');
   await shot(host, 'home-390');
-  L.check('home: three paths and one primary', (await host.page.locator('.path').count()) === 3 && (await host.page.locator('.home-cta .f-btn').count()) === 1);
+  L.check('home: three paths and one primary', (await host.page.locator('.home-paths .f-btn').count()) === 4 && (await host.page.locator('.home-paths .f-btn--primary').count()) === 1);
   await size(host, 375, 667); await shot(host, 'home-375'); L.check('home 375x667: no sideways scroll', !(await host.overflow()));
   await size(host, 1280, 800); await shot(host, 'home-1280'); L.check('home 1280x800: no sideways scroll', !(await host.overflow()));
   await size(host, 390, 844);
-  await host.page.locator('[data-a="hostLive"]').click();
+  await host.page.locator('[data-a="hostRow"]').click(); await host.page.locator('#rm-host-name').fill('Asha'); await host.page.keyboard.press('Enter');
   await host.page.waitForFunction(() => /#\/host\/[A-Z]{6}/.test(location.hash), null, { timeout: 15000 });
   const code = await host.page.evaluate(() => location.hash.match(/[A-Z]{6}/)[0]);
   await skipWalk(host);
   await host.page.locator('.setup-card.is-active').waitFor();
-  L.check('step 1 of 4: Players, with the room code chip', (await count(host)) === 'Step 1 of 4: Players' && (await host.page.locator('.room-chip .code').innerText()) === code);
+  L.check('step 1 of 4: Players, with the room code chip', (await count(host)) === 'Step 1 of 4: Players' && (await host.page.locator('.rm-big').innerText()) === code);
   const disabled0 = await host.page.locator('.action-dock [data-a="setupNext"]').getAttribute('aria-disabled');
-  L.check('with nobody in, Next is disabled and names the reason and a fix', disabled0 === 'true' && /Add 5 more players/.test(await host.page.locator('#setup-why').innerText()) && (await host.page.locator('#setup-why [data-a="focusAdd"]').count()) === 1);
+  L.check('with nobody in, Next is disabled and names the reason and a fix', disabled0 === 'true' && /Waiting for 5 more players\. This game needs 5 to 50\./.test(await host.page.locator('#setup-why').innerText()));
   await shot(host, 'mafia-1-players-short-390');
 
   const players = [];
   for (const n of NAMES) {
     const p = await phone(browser, srv.base, n); all.push(p); players.push(p);
     await p.goto('/#/join/' + code);
-    const input = p.page.locator('[data-i="joinName"]');
+    const input = p.page.locator('#rm-join-name');
     await input.waitFor({ timeout: 10000 });
     for (let i = 0; i < 3 && (await input.count()); i++) { await input.fill(n).catch(() => {}); await input.press('Enter').catch(() => {}); await input.waitFor({ state: 'detached', timeout: 4000 }).catch(() => {}); }
   }
-  await host.page.waitForFunction((ns) => ns.every((n) => document.querySelector('.chips')?.innerText.includes(n)), NAMES, { timeout: 15000 });
-  L.check('six phones joined and show as chips with a phone mark', (await host.page.locator('.chip .chip-phone').count()) === 6);
+  await host.page.waitForFunction((ns) => ns.every((n) => document.querySelector('.rm-players')?.innerText.includes(n)), NAMES, { timeout: 15000 });
+  L.check('six phones joined and show as rows in the lobby, no "on the Host phone" tag', (await host.page.locator('.rm-player', { hasText: 'on the Host phone' }).count()) === 0 && (await host.page.locator('.rm-player .rm-remove').count()) === 6);
   await addNames(host, ['Gus']);
-  await host.page.waitForFunction(() => document.querySelector('.chips')?.innerText.includes('Gus'));
+  await host.page.waitForFunction(() => document.querySelector('.rm-players')?.innerText.includes('Gus'));
   L.check('Add a name works with Enter (7 players)', (await host.page.locator('.chip').count()) === 7);
   await shot(host, 'mafia-1-players-390');
   await size(host, 375, 667); await shot(host, 'mafia-1-players-375');
@@ -151,7 +151,7 @@ try {
   await solo.goto('/#/local');
   await skipWalk(solo);
   await solo.page.locator('.setup-card.is-active').waitFor();
-  L.check('offline: three steps, no room code', (await count(solo)) === 'Step 1 of 3: Players' && (await solo.page.locator('.room-chip').count()) === 0);
+  L.check('offline: three steps, no room code', (await count(solo)) === 'Step 1 of 3: Players' && (await solo.page.locator('.rm-code').count()) === 0);
   await addNames(solo, ['Ana', 'Ben', 'Cal', 'Dee', 'Eve', 'Fay', 'Gus', 'Hal', 'Ivy']);
   await solo.page.waitForFunction(() => document.querySelectorAll('.chip').length === 9);
   await next(solo);

@@ -12,19 +12,14 @@ import { graveyardPanel } from './graveyard.js';
 import { castList } from './world.js';
 import { toolsButton, toolsPanel, phaseBadge } from './tools.js';
 import { mafiaMarkSvg } from './flair.js';
+import { entryMain, mount } from './lobby.js';
 
 const PHASE = { lobby: ['cards', 'Setting up'], dealt: ['cards', 'Roles dealt'], over: ['crown', 'Game over'] };
 const appbar = (title, badge = '') => `<div class="f-playbar"><span class="f-playbar-title">${title}</span>${badge}</div>`;
 const back = (cls = '') => `<span class="rcard-back ${cls}" aria-hidden="true"><span class="rcard-back-mark">${mafiaMarkSvg()}</span></span>`;
 
-export function joinForm(code) {
-  return `${appbar('Join a game')}
-  <main id="main" class="wrap join">
-    <h1 class="phase-title">Join room <span class="code">${esc(code)}</span></h1>
-    <label class="f-field field"><span class="f-label">Your name</span><input class="f-input" data-i="joinName" maxlength="20" autocomplete="given-name" enterkeyhint="go" value="${esc(S.ui.draft.joinName || '')}" placeholder="The name everyone calls you"></label>
-    <button type="button" class="f-btn f-btn--primary" data-a="join">Join</button>
-  </main>`;
-}
+// The join step is the shared one (lobby.js); a code from a link or QR code hides the code field.
+export function joinForm() { return entryMain('joinpage'); }
 
 export function playerScreen(v) {
   const me = v.me;
@@ -32,8 +27,8 @@ export function playerScreen(v) {
   let hand;
   if (v.phase === 'over') hand = over(v);
   else if (v.phase === 'lobby') {
-    hand = `<div class="waiting">${back()}<h2 class="phase-title">You’re in, ${esc(me.name)}</h2>
-      <p class="muted">Waiting for the Host to deal.</p><p class="meta">Room <b class="code">${esc(v.code)}</b></p></div>`;
+    return `${appbar(esc(me.name), phaseBadge(picon, plabel, ''))}
+  <main id="main" class="f-wrap rm-lobbypage">${mount('playerlobby')}</main>`;
   } else hand = playing(v);
   const dead = !me.alive && v.phase !== 'lobby';
   const handHtml = `<section class="hand${dead ? ' is-ghost' : ''}" aria-label="Your role">${hand}</section>`;

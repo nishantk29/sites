@@ -52,7 +52,7 @@ try {
   for (const n of ['E2E Ann', 'E2E Ben']) {
     const p = await phone(browser, srv.base, n); all.push(p); players.push(p);
     await p.goto('/#/join/' + code);
-    const input = p.page.locator('[data-i="joinName"]'); await input.waitFor({ timeout: 10000 });
+    const input = p.page.locator('#rm-join-name'); await input.waitFor({ timeout: 10000 });
     for (let i = 0; i < 3 && (await input.count()); i++) { await input.fill(n).catch(() => {}); await input.press('Enter').catch(() => {}); await input.waitFor({ state: 'detached', timeout: 4000 }).catch(() => {}); }
   }
   const D = await driver(code, hostKey);

@@ -18,7 +18,7 @@ const tapBackdrop = (p) => p.page.mouse.click(195, 30);
 try {
   const host = await phone(browser, srv.base, 'host'); all.push(host);
   await host.goto('/#/');
-  await host.page.locator('[data-a="hostLive"]').click();
+  await host.page.locator('[data-a="hostRow"]').click(); await host.page.locator('#rm-host-name').fill('Asha'); await host.page.keyboard.press('Enter');
   await host.page.waitForFunction(() => /#\/host\/[A-Z]{6}/.test(location.hash), null, { timeout: 15000 });
   const room = await hash(host); const code = room.match(/[A-Z]{6}/)[0];
   await host.page.locator('button[data-a="hhSkip"]').first().waitFor({ timeout: 8000 });
@@ -49,7 +49,7 @@ try {
     const p = await phone(browser, srv.base, n); all.push(p); players.push(p);
     await p.goto('/#/');
     await p.goto('/#/join/' + code);
-    const input = p.page.locator('[data-i="joinName"]'); await input.waitFor({ timeout: 10000 });
+    const input = p.page.locator('#rm-join-name'); await input.waitFor({ timeout: 10000 });
     for (let i = 0; i < 3 && (await input.count()); i++) { await input.fill(n).catch(() => {}); await input.press('Enter').catch(() => {}); await input.waitFor({ state: 'detached', timeout: 4000 }).catch(() => {}); }
   }
   await host.page.waitForFunction(() => document.body.innerText.includes('E2E Eve'), null, { timeout: 15000 }).catch(() => {});
