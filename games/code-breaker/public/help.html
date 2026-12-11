@@ -44,12 +44,12 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     <h2>Steps</h2>
     <ol class="f-rules">
       <li>You play alone, on one phone.</li>
-      <li>Pick a rank and tap <strong>Start new case</strong>. The game hides a code of 4 pegs (5 on Mastermind).</li>
-      <li>Tap a peg to put it in the next empty slot. To change a slot, tap it, then tap a peg.</li>
-      <li>When every slot is full, tap <strong>Check guess</strong>.</li>
-      <li>Read the dots beside your row. A solid dot means one peg is right and in the right slot. A ring means one peg is in the code but in the wrong slot.</li>
+      <li>Pick a difficulty and tap <strong>Start game</strong>. The game hides a code of 4 pegs (5 on Legend).</li>
+      <li>Tap a peg to put it in the next empty spot. To change a spot, tap it, then tap a peg.</li>
+      <li>When every spot is full, tap <strong>Check guess</strong>.</li>
+      <li>Read the dots beside your row. A solid dot means one peg is right and in the right spot. A ring means one peg is in the code but in the wrong spot.</li>
       <li>Use the dots to make a better guess. Stuck? Tap <strong>Hint</strong>.</li>
-      <li>Get every slot right to win. If you use up your guesses, the game shows you the code.</li>
+      <li>Get every spot right to win. If you use up your guesses, the game shows you the code.</li>
     </ol>
     <p>For example, the code is R G B Y and you guess R B P P. You get one solid dot for R and one ring for B. The two faint dots mean P is not in the code.</p>
   </section>
@@ -57,21 +57,21 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     <h2>Ranks</h2>
     <div class="f-table-wrap"><table class="f-table">
       <thead>
-    <tr><th scope="col">Rank</th><th scope="col">Slots</th><th scope="col">Kinds of peg</th><th scope="col">Repeats</th><th scope="col">Guesses</th></tr>
+    <tr><th scope="col">Difficulty</th><th scope="col">Spots</th><th scope="col">Colors</th><th scope="col">Repeats</th><th scope="col">Tries</th></tr>
       </thead>
       <tbody>
     <tr><th scope="row">Rookie (easy)</th><td>4</td><td>6</td><td>No</td><td>10</td></tr>
     <tr><th scope="row">Detective (medium)</th><td>4</td><td>6</td><td>Yes</td><td>10</td></tr>
     <tr><th scope="row">Inspector (hard)</th><td>4</td><td>8</td><td>Yes</td><td>10</td></tr>
-    <tr><th scope="row">Mastermind (expert)</th><td>5</td><td>8</td><td>Yes</td><td>12</td></tr>
+    <tr><th scope="row">Legend (expert)</th><td>5</td><td>8</td><td>Yes</td><td>12</td></tr>
       </tbody>
     </table></div>
   </section>
   <section class="f-textpage__section">
     <h2>Reading the dots</h2>
     <ul class="f-rules">
-      <li>Solid dot: one of your pegs is right and in the right slot.</li>
-      <li>Ring: one of your pegs is in the code, but in the wrong slot.</li>
+      <li>Solid dot: one of your pegs is right and in the right spot.</li>
+      <li>Ring: one of your pegs is in the code, but in the wrong spot.</li>
       <li>Faint dot: one of your pegs does not match.</li>
       <li>The dots never say which peg they belong to. Working that out is the puzzle.</li>
       <li>Each peg in the code matches only once. If the code has one R and you guess R three times, R earns one dot at most.</li>
@@ -89,9 +89,9 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     <h2>Hints</h2>
     <ul class="f-rules">
       <li>You get up to 3 hints in each case. You don't have to use them.</li>
-      <li>A hint either tells you one peg that is not in the code, or fills in one slot for you.</li>
+      <li>A hint either tells you one peg that is not in the code, or fills in one spot for you.</li>
       <li>Hints show up in the case file, but they never count against you.</li>
-      <li>A slot filled by a hint is locked, so you can focus on the rest.</li>
+      <li>A spot filled by a hint is locked, so you can focus on the rest.</li>
     </ul>
   </section>
   <section class="f-textpage__section">
@@ -113,10 +113,10 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <section class="f-textpage__section">
     <h2>Questions</h2>
     <div class="f-faq">
-        <details><summary>Can the code use the same peg twice?</summary><p>Yes on Detective, Inspector and Mastermind. Never on Rookie.</p></details>
+        <details><summary>Can the code use the same peg twice?</summary><p>Yes on Detective, Inspector and Legend. Never on Rookie.</p></details>
         <details><summary>Why did my guess get fewer dots than I expected?</summary><p>Each peg in the code matches only once. If you guess R three times and the code has one R, you get one dot for it.</p></details>
         <details><summary>Is my case saved?</summary><p>Yes. The case you are on stays on this device until you finish it or start a new one.</p></details>
-        <details><summary>Can I change rank in the middle of a case?</summary><p>Tap Code Breaker at the top to go home. Pick another rank and tap <strong>Start new case</strong>. You get a new code.</p></details>
+        <details><summary>Can I change the difficulty in the middle of a game?</summary><p>Tap Code Breaker at the top to go home. Pick another difficulty and tap <strong>Start game</strong>. You get a new code.</p></details>
     </div>
   </section>
 

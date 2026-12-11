@@ -143,15 +143,44 @@ export function confirmSheet({ title, body = '', ok = 'Yes', cancel = 'Cancel', 
 
 // ---- leaving mid-game -------------------------------------------------------------------------------------------------
 
-// The top bar's game logo (to the game's home) and Game Night link ask first while inProgress() is true. The game is
-// saved (savedGame), so the home screen offers Resume after. A click that opens a new tab loses nothing and passes.
-export function guardLeave({ inProgress, doc = globalThis.document, win = globalThis, confirm = confirmSheet, selector = '.f-header-home, .f-header-gn' }) {
+// The top bar's game logo goes to the game's HOME screen through the game's own router: goHome() (the game registers it),
+// never a plain link to "/", which does nothing in a single-page app that is already at "/". While a game or room is in
+// progress (inProgress()) it asks first: the Host "End the game for everyone?", a player "Leave this game?" (cancel is
+// "Resume"). endForAll() (optional) runs after the Host confirms, before goHome. The Game Night link leaves to the hub
+// with the same question. A click that opens a new tab loses nothing and passes. Without a goHome hook the logo
+// reloads the page, so the game still lands on its home. saves: false when leaving loses the game (the question says so).
+// A sheet that closes may be dropping its own history entry (history.back(), which lands a moment later). Going home before
+// that lands would be undone by it, so wait for that popstate (or a short while) first.
+const settleHistory = (win, ms = 150) => new Promise((resolve) => {
+  const done = () => { win.removeEventListener?.('popstate', done); clearTimeout(t); resolve(); };
+  const t = setTimeout(done, ms);
+  win.addEventListener?.('popstate', () => setTimeout(done, 0), { once: true });
+});
+
+export function guardLeave({ inProgress = () => false, isHost = () => false, goHome = null, endForAll = null, saves = true, doc = globalThis.document, win = globalThis, confirm = confirmSheet }) {
+  const ask = () => (isHost()
+    ? confirm({ title: 'End the game for everyone?', body: 'Everyone playing is taken out of the game. This can’t be undone.', ok: 'End game', cancel: 'Resume', danger: true })
+    : confirm({ title: 'Leave this game?', body: saves ? 'Your game is saved. Open it again to pick up where you left off.' : 'You will lose this game if you leave.', ok: 'Leave', cancel: 'Resume' }));
   doc.addEventListener('click', async (e) => {
-    const a = e.target.closest?.(selector);
-    if (!a || !inProgress() || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    const a = e.target.closest?.('.f-header-home, .f-header-gn');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    const logo = a.classList.contains('f-header-home');
+    const playing = inProgress();
+    if (!logo && !playing) return; // the Game Night link is a plain link when nothing is in progress
     e.preventDefault();
-    const yes = await confirm({ title: 'Leave this game?', body: 'Your game is saved. Open it again to pick up where you left off.', ok: 'Leave', cancel: 'Keep playing' });
-    if (yes) win.location.href = a.href;
+    if (playing) {
+      if (!(await ask())) return;
+      await settleHistory(win);
+    }
+    if (!logo) { win.location.href = a.href; return; }
+    if (playing && isHost() && endForAll) await endForAll();
+    if (goHome) {
+      await goHome();
+      // A path or query left over from the room (?room=CODE) goes; a hash route is the game's own to settle (goHome sets it).
+      if (win.location.pathname !== '/' || win.location.search) win.history.replaceState(win.history.state, '', '/' + win.location.hash);
+      win.scrollTo?.(0, 0);
+    } else if (win.location.pathname === '/' && !win.location.hash) win.location.reload();
+    else win.location.href = '/';
   }, true);
 }
 

@@ -11,7 +11,7 @@ test('the 404 sends people home', () => {
   assert.match(page, /Page not found/);
   assert.match(page, /href="https:\/\/gamenight\.hatethespurs\.com\/"/);
   assert.match(page, /href="\/"/);
-  assert.match(page, /Go to Game Night home/);
+  assert.match(page, /All the games on Game Night/);
 });
 
 test('the page follows the system color scheme unless the shared light/dark choice is set (no toggle of its own)', () => {

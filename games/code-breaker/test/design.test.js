@@ -78,7 +78,7 @@ test('buttons: exactly three looks, 3px ink outline, weight 700, sentence case l
 });
 
 test('surfaces: 3px ink outline, 4px corners, 5px hard ink shadow', () => {
-  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board,\.level\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:5px 5px 0 var\(--f-ink\)\}/);
+  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:5px 5px 0 var\(--f-ink\)\}/);
   assert.match(css, /\.hero,\.case-head,\.result-hero\{background:var\(--f-accent\);color:var\(--f-on-accent\)\}/);
 });
 
@@ -102,4 +102,11 @@ test('every control is at least 44px: header buttons and links, slots, pegs, lev
 test('public/ ships only what is used: no stale font, no theme assets', () => {
   const files = walk('public').map((f) => f.slice('public/'.length));
   assert.ok(!files.some((f) => /rubik|mafia-deco/i.test(f)), 'old font files removed');
+});
+
+test('difficulty rows carry no hard shadow and the top rank is Legend, not Mastermind', () => {
+  const level = /\.level\{[^}]*\}/.exec(css)[0];
+  assert.ok(!/box-shadow/.test(level), 'no shadow on .level');
+  assert.match(css, /\.level:has\(input:checked\) \.level-dot::after\{content:""/, 'a check marks the chosen row');
+  assert.ok(!/Mastermind/.test(read('public/js/engine.js') + read('public/help.html')), 'the old rank name is gone');
 });

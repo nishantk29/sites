@@ -12,7 +12,7 @@ const has = async (name) => (await buttons(page)).includes(name);
 const barText = () => page.locator('.f-playbar .round-count').innerText();
 
 // setup: four players, three turns each, first to seven points, Food
-await tap(page, 'Pass the phone');
+await tap(page, 'Play on one phone');
 const names = ['Ana', 'Ben', 'Cal', 'Dee'];
 await page.selectOption('#cfg-count', '4');
 for (let i = 0; i < names.length; i++) await page.locator(`#name-${i}`).fill(names[i]);

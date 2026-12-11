@@ -395,6 +395,8 @@ export const online = {
   // Back (the browser's) in a game in progress opens the Host menu, so it never drops the room; elsewhere it leaves the screen.
   get inPlay() { const v = client.S.view; return !!v?.game && v.phase !== 'lobby'; },
   back() { client.pause(); close(); },
+  get isHost() { return !!client.S.view?.me?.host; },
+  endForAll() { client.send({ type: 'lobby' }); },
   // `show` opens the room page, `redraw` draws it again if it is on screen, `home` goes back to the home screen,
   // `how` opens How to play from the top bar's Help.
   init(rest) {

@@ -102,9 +102,61 @@ test('a leaver’s open bid is withdrawn, since nobody can count their cup', () 
   assert.equal(state.bid, null);
 });
 
-test('the room holds two to four players', () => {
-  const t = seated(4);
-  assert.match(room.reduce(t.r, {}, { type: 'join', name: 'Fifth' }, 0, seq(0.5)).error, /full/);
+test('the room holds two to six players', () => {
+  const t = seated(6);
+  assert.match(room.reduce(t.r, {}, { type: 'join', name: 'Seventh' }, 0, seq(0.5)).error, /full/);
+  assert.equal(room.reduce(t.r, { playerId: t.ids[0], connected: t.all }, { type: 'start' }, 0, seq(0.1, 0.5, 0.9, 0.2, 0.7)).ok, true);
+  assert.equal(t.r.game.players.length, 6);
+  assert.ok(t.ids.every((id) => t.r.game.dice[id].length === 5));
   const two = seated(1);
   assert.match(room.reduce(two.r, { playerId: two.ids[0], connected: two.all }, { type: 'start' }, 0, seq(0.5)).error, /at least 2/);
+});
+
+test('Calza in a room: only the player to move, shows every cup, and the caller gains or loses a die', () => {
+  const t = started(3);
+  const g = t.r.game;
+  const [a, b, c] = t.ids;
+  g.dice[a] = [2, 2]; g.dice[b] = [5, 3]; g.dice[c] = [5, 1];
+  g.turn = a; g.bid = null;
+  assert.match(say(t, a, { type: 'calza' }).error, /first bid/);
+  assert.equal(say(t, a, { type: 'bid', qty: 1, face: 5 }).ok, true);
+  assert.match(say(t, c, { type: 'calza' }).error, /not your turn/);
+  const turn = t.r.game.turn;
+  const res = say(t, turn, { type: 'calza' });
+  assert.equal(res.ok, true);
+  assert.equal(t.r.game.phase, 'reveal');
+  const v = look(t, a).game;
+  assert.equal(v.reveal.kind, 'calza');
+  assert.ok(v.reveal.cups[b].length === 2);
+  say(t, turn, { type: 'continue' });
+  assert.equal(t.r.game.phase, 'bid');
+  assert.equal(t.r.game.turn, turn, 'the caller opens the next round');
+});
+
+test('a palifico round reaches every phone, and a bid that changes the locked face is refused', () => {
+  const t = started(3);
+  const g = t.r.game;
+  const [a, b, c] = t.ids;
+  g.dice[a] = [2, 2]; g.dice[b] = [3, 3]; g.dice[c] = [5, 5];
+  g.turn = c; g.bid = null; g.palifico = null; g.palificoUsed = [];
+  assert.equal(say(t, c, { type: 'bid', qty: 2, face: 5 }).ok, true);
+  assert.equal(say(t, a, { type: 'call' }).ok, true); // two fives: right, so a loses a die and drops to one
+  assert.equal(say(t, a, { type: 'continue' }).ok, true);
+  assert.equal(t.r.game.palifico, a);
+  assert.equal(look(t, b).game.palifico, a);
+  assert.equal(t.r.game.turn, a);
+  assert.equal(say(t, a, { type: 'bid', qty: 1, face: 4 }).ok, true);
+  assert.match(say(t, t.r.game.turn, { type: 'bid', qty: 2, face: 6 }).error, /higher/);
+  assert.equal(say(t, t.r.game.turn, { type: 'bid', qty: 2, face: 4 }).ok, true);
+});
+
+test('a room saved before palifico existed still plays', () => {
+  const t = started(2);
+  delete t.r.game.palifico;
+  delete t.r.game.palificoUsed;
+  const turn = t.r.game.turn;
+  const other = t.ids.find((id) => id !== turn);
+  assert.equal(say(t, turn, { type: 'bid', qty: 1, face: 2 }).ok, true);
+  assert.equal(say(t, other, { type: 'call' }).ok, true);
+  assert.equal(say(t, other, { type: 'continue' }).ok, true);
 });

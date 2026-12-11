@@ -7,6 +7,7 @@ import {
   pickPlayer, clampPeople,
 } from './engine.js';
 import { online } from './online.js';
+import { guardLeave } from './play.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 
@@ -281,6 +282,13 @@ function go(name, backTo = 'start', note = '') {
   // Move focus to the screen's heading so keyboard and screen reader users land at the top.
   app.querySelector('h1, h2')?.focus({ preventScroll: true });
 }
+
+// The logo goes to the start screen; it and the Game Night link ask first while questions are being played.
+guardLeave({
+  inProgress: () => (current === 'online' ? online.inGame : current === 'play' || current === 'level'),
+  saves: false,
+  goHome: () => (current === 'online' ? online.leave() : go('start')),
+});
 
 online.init({
   store: storage,

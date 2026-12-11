@@ -7,8 +7,7 @@
 // Usage: node scripts/build-lines.mjs [cacheDir]
 import fs from 'node:fs';
 import path from 'node:path';
-import { unzipSync } from 'fflate';
-import { csvFrom, PATH_CODES } from './gtfs-lib.mjs';
+import { csvFrom, PATH_CODES, getZip as gtfsZip } from './gtfs-lib.mjs';
 import { buildLine, buildLirrLine } from './lines-lib.mjs';
 
 export const SOURCES = {
@@ -23,15 +22,7 @@ const PREFIX = { subway: 'sub', lirr: 'lirr', path: 'path' };
 const root = process.cwd();
 const outFile = path.join(root, 'public', 'data', 'lines.json');
 
-async function getZip(cacheDir, name) {
-  const file = path.join(cacheDir, `${name}.zip`);
-  if (!fs.existsSync(file)) {
-    const res = await fetch(SOURCES[name]);
-    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-    fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
-  }
-  return unzipSync(new Uint8Array(fs.readFileSync(file)));
-}
+const getZip = (cacheDir, name) => gtfsZip(cacheDir, name, SOURCES[name]);
 
 /** route id -> [{seq, n}] with every trip running the same way (the other direction is reversed). */
 function patternsByRoute(z, stationOf, routeKey = (r) => r) {

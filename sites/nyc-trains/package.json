@@ -5,8 +5,8 @@
   "scripts": {
     "test": "vitest run",
     "dev": "wrangler dev --port 8787",
-    "data": "node scripts/build-data.mjs && node scripts/build-lines.mjs",
-    "data:lines": "node scripts/build-lines.mjs",
+    "data": "node scripts/build-data.mjs && node scripts/build-lines.mjs && node scripts/build-shapes.mjs",
+    "data:lines": "node scripts/build-lines.mjs && node scripts/build-shapes.mjs",
     "e2e": "playwright test",
     "test:quick": "vitest run",
     "test:e2e": "playwright test",
