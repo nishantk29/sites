@@ -11,6 +11,7 @@ const SHELL_TOP = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- gk-theme {} --><!-- /gk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How to play | Code Breaker</title>
 <meta name="description" content="How to play Code Breaker, a puzzle for one player.">
@@ -18,6 +19,7 @@ const SHELL_TOP = `<!doctype html>
 <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
 </head>

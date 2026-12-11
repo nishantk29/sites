@@ -65,12 +65,12 @@ test('every non-ASCII character the UI can print has a glyph in Geist (no per-gl
 test('flat paper look: no gradients, shadows, emoji, pills or all-caps; ink outlines and hard offset shadows', () => {
   const css = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
   assert.doesNotMatch(css, /gradient\(/);
-  for (const m of css.matchAll(/box-shadow:([^;}]+)/g)) assert.match(m[1].trim(), /^(\d+px \d+px 0 var\(--f-ink\)|none)$/, `shadow ${m[1]}`);
+  for (const m of css.matchAll(/box-shadow:([^;}]+)/g)) assert.match(m[1].trim(), /^(\d+px \d+px 0 var\(--f-ink\)|var\(--f-ix-(rest|hover-offset)\) var\(--f-ink\)|none)$/, `shadow ${m[1]}`);
   assert.doesNotMatch(css, /text-transform:\s*uppercase/);
   assert.doesNotMatch(css, /border-radius:\s*(999px|var\(--f-r-pill\))/);
   const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u;
   for (const f of walk(PUB).filter((p) => /\.(js|html|css|json)$/.test(p))) assert.doesNotMatch(readFileSync(f, 'utf8'), emoji, f);
-  assert.match(css, /\.tile\{[^}]*border:3px solid var\(--f-ink\)[^}]*box-shadow:3px 3px 0 var\(--f-ink\)/);
+  assert.match(css, /\.tile\{[^}]*border:3px solid var\(--f-ink\)[^}]*--f-ix-rest:5px 5px 0;box-shadow:var\(--f-ix-rest\) var\(--f-ink\)/);
   assert.match(css, /\.clue\{[^}]*box-shadow:5px 5px 0 var\(--f-ink\)/);
   assert.match(css, /\.f-btn\{border-width:3px;border-radius:var\(--f-r-inset\)/);
 });

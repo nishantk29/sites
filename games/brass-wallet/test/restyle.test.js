@@ -66,8 +66,8 @@ test('the five per-game variables are set on :root, in both palettes', () => {
 });
 
 test('colour: paper by default, the brown and gold palette in dark mode, guarded like the other games', () => {
-  assert.match(css, /@media \(prefers-color-scheme: dark\)\{\s*:root:not\(\[data-theme="light"\]\)\{/);
-  assert.doesNotMatch(css, /:root\[data-theme="dark"\]/, 'nothing sets data-theme, so there is no forced dark block (as on Last Letter)');
+  assert.match(css, /@media \(prefers-color-scheme:\s*dark\)\{\s*:root:not\(\[data-theme="light"\]\)\{/);
+  assert.match(css, /:root\[data-theme="dark"\]\{/, 'the shared light/dark choice can force dark');
   assert.match(html, /<meta name="color-scheme" content="light dark">/);
   assert.match(html, /<meta name="theme-color" content="#F6F1E7" media="\(prefers-color-scheme: light\)">/);
   assert.match(html, /<meta name="theme-color" content="#1C1A17" media="\(prefers-color-scheme: dark\)">/);
@@ -117,8 +117,8 @@ function palette(block) {
   for (const m of block.matchAll(/--([\w-]+):\s*var\(--([\w-]+)\)/g)) if (!(m[1] in vars)) vars[m[1]] = `var:${m[2]}`;
   return vars;
 }
-const lightBlock = css.slice(css.indexOf(':root{'), css.indexOf('@media (prefers-color-scheme: dark)'));
-const darkBlock = css.slice(css.indexOf('@media (prefers-color-scheme: dark)'), css.indexOf('/* the names the rest'));
+const lightBlock = css.slice(css.indexOf(':root{'), css.search(/@media \(prefers-color-scheme:\s*dark\)/));
+const darkBlock = css.slice(css.search(/@media \(prefers-color-scheme:\s*dark\)/), css.indexOf('/* the names the rest'));
 const parseC = (s) => { const m = s.match(/oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+)/); return oklch(Number(m[1]) / 100, Number(m[2]), Number(m[3])); };
 function resolve(vars, name) { let v = vars[name]; if (v && v.startsWith('var:')) v = vars[v.slice(4)]; return v; }
 for (const [label, block] of [['light', lightBlock], ['dark', darkBlock]]) {

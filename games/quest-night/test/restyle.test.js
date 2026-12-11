@@ -39,8 +39,8 @@ test('the five per-game variables are set on :root, and the light theme redefine
   const top = /:root\{([^}]*)\}/.exec(strip(rd('styles.css')))[1];
   for (const v of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.match(top, new RegExp(v + ':'), v);
   // only the five variables (and color-scheme) are set on :root, anywhere in the game's own CSS
-  for (const f of ['styles.css', 'theme.css', 'redesign.css', 'setup.css', 'fx.css', 'motion.css']) for (const m of strip(rd(f)).matchAll(/:root[^{]*\{([^}]*)\}/g)) for (const d of m[1].split(';').map((x) => x.trim()).filter(Boolean)) assert.match(d, /^(--f-accent|--f-on-accent|--f-display-font|--f-bg|--f-ink|color-scheme):/, `${f}: ${d}`);
-  assert.match(strip(rd('styles.css')), /@media \(prefers-color-scheme:light\)\{\s*:root\{--f-bg:#E9EEF9;--f-ink:#0E1F55;/);
+  for (const f of ['styles.css', 'theme.css', 'redesign.css', 'setup.css', 'fx.css', 'motion.css']) for (const m of strip(rd(f)).matchAll(/:root(?:\[[^\]]*\]|:not\([^)]*\))*\s*\{([^}]*)\}/g)) for (const d of m[1].split(';').map((x) => x.trim()).filter(Boolean)) assert.match(d, /^(--f-accent|--f-on-accent|--f-display-font|--f-bg|--f-ink|color-scheme):/, `${f}: ${d}`);
+  assert.match(strip(rd('styles.css')), /@media \(prefers-color-scheme:light\)\{\s*:root(?::not\(\[data-theme="dark"\]\))?\{--f-bg:#E9EEF9;--f-ink:#0E1F55;/);
   assert.match(rd('styles.css'), /--f-bg:#17317E/);
   assert.match(rd('styles.css'), /--f-bg:#E9EEF9/);
 });
@@ -79,11 +79,9 @@ test('no text is set in all caps, and no gradient sits on a button', () => {
 
 test('home: one primary "Host", "Join", "Questions and answers", and a one-line tagline with the player count', () => {
   const app = rd('js/app.js');
-  assert.match(app, /<h2 class="f-card__title path-title">Host<\/h2>/);
-  assert.match(app, /<h2 class="f-card__title path-title">Join<\/h2>/);
-  assert.match(app, /data-a="host">Host<\/button>/);
-  assert.match(app, /data-a="goJoin">Join<\/button>/);
-  assert.match(app, /<span class="f-row__main">Questions and answers<\/span>/);
+  assert.match(app, /data-a="goHost">Host a game<\/button>/);
+  assert.match(app, /data-a="goJoinStep">Join a game<\/button>/);
+  assert.match(app, /<span class="f-row__main">How to play<\/span>/);
   assert.match(app, /class="f-lede lede">A party game of quests and hidden traitors, played on phones\.</);
   assert.match(app, /class="f-text home-count">5 to 10 players</);
   const home = app.slice(app.indexOf('function home('), app.indexOf('function rulesPage('));

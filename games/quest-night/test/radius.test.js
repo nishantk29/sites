@@ -10,7 +10,7 @@ import { radiusAudit, okValue } from './kit/radius-gate.mjs';
 
 const PUB = fileURLToPath(new URL('../public/', import.meta.url));
 // Approved exemptions (game content and effects): fx particles
-const EXEMPT = [/\.fx-p\b/];
+const EXEMPT = [/\.fx-p\b/, /\.f-header-logo/]; // the logo tile's 7px corners are the kit's one logo token (docs/design-standard.md, "Logo tile")
 // Not scanned: print.css (paper sheets) and pwa-install.js (the shared install banner).
 const SKIP = new Set(['print.css', 'pwa-install.js', 'sw.js']);
 const SKIP_DIRS = new Set(['vendor', 'fonts', 'icons', 'art', 'img']);

@@ -19,7 +19,7 @@ const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * lin
 const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
 const vars = (block) => Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})\b/g)].map((m) => [m[1], m[2]]));
 const rootBlock = css.match(/:root\{([^}]*)\}/)[1];
-const darkBlock = css.match(/prefers-color-scheme:dark\)\{\s*:root\{([^}]*)\}/)[1];
+const darkBlock = css.match(/prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{([^}]*)\}/)[1];
 const light = vars(rootBlock);
 const dark = { ...light, ...vars(darkBlock) };
 

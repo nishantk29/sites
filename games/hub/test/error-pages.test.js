@@ -30,11 +30,11 @@ test('error.html: the message, one primary home link, no twin button', () => {
 for (const page of ['404.html', 'error.html']) {
   test(`${page}: the kit top bar and footer blocks, Geist, paper background and dark mode inlined, works with JS off`, () => {
     const html = rd('public/' + page);
-    assert.doesNotMatch(html, /<script/);
+    assert.doesNotMatch(html.replace(/<!-- gk-theme[\s\S]*?<!-- \/gk-theme -->/, ''), /<script/); // only the shared light/dark script
     assert.match(html, /<body class="f-std">\s*<a class="f-skip" href="#main">Skip to content<\/a>/);
     assert.match(html, /<!-- gk-header \{"name":"Game Night","family":"sites"\} -->/);
     assert.match(html, /<!-- gk-footer \{\} -->/);
-    assert.match(html, /<style>html\{background:#F4EFE6;color:#1B1A17;color-scheme:light\}@media \(prefers-color-scheme:dark\)\{html:not\(\[data-theme=\"light\"\]\)\{background:#171613;color:#F1EBDF;color-scheme:dark\}\}<\/style>/);
+    assert.match(html, /<style>html\{background:#F4EFE6;color:#1B1A17;color-scheme:light\}@media \(prefers-color-scheme:dark\)\{html:not\(\[data-theme="light"\]\)\{background:#171613;color:#F1EBDF;color-scheme:dark\}\}html\[data-theme="dark"\]\{background:#171613;color:#F1EBDF;color-scheme:dark\}<\/style>/);
     assert.match(html, /<link rel="stylesheet" href="\/family\.css">/);
     assert.doesNotMatch(html, /style="[^"]*font-family/);
   });

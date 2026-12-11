@@ -67,12 +67,12 @@ test('404 copy: plain title, sentence-case title in the kit\'s display face', ()
   assert.match(fs.readFileSync(new URL('../public/family.css', import.meta.url), 'utf8'), /\.f-std h1,\.f-std h2,\.f-std h3\{font-family:var\(--f-display-font\)/);
   assert.match(h, /<!-- gk-notfound \{"name":"The Gilded Chamber"\} --><main id="main" class="f-textpage f-notfound">/);
 });
-test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h, /<script/); assert.match(h, /styles\.css/); });
+test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h.replace(/<!-- gk-theme[\s\S]*?<!-- \/gk-theme -->/, ''), /<script/); assert.match(h, /styles\.css/); });
 
 test('client error screens: bad code, expired, ended, closed all carry both buttons', () => {
   const all = [FATAL.noRoom('ZZZZZZ'), FATAL.closed, FATAL.gone, ENDED.host];
   for (const e of all) { const h = errorBody(e); twoLinks(h); clean(h); assert.match(h, /f-btn f-btn--primary/); assert.match(h, /err-link/); assert.match(h, /<h1 class="f-h2 err-title">/); assert.doesNotMatch(h, /phase-title|(?<![\w-])btn(?![\w-])/); }
-  assert.match(errorBody(FATAL.noRoom('ZZZZZZ')), /no room with the code ZZZZZZ/); // plain words: a room, not a chamber (2026-12-09)
+  assert.match(errorBody(FATAL.noRoom('ZZZZZZ')), /There is no room ZZZZZZ\. Check the code with the Host\./); // MSG.notFound, the one standard wording
 });
 test('error text is escaped', () => assert.doesNotMatch(errorBody({ title: '<img onerror=1>', line: '<b>' }), /<img|<b>/));
 test('crash handler output never includes the error message or stack', () => {
@@ -86,7 +86,7 @@ test('crash handler output never includes the error message or stack', () => {
 
 test('long disconnect keeps the banner and adds both home buttons; labels never wrap', () => {
   const app = fs.readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
-  assert.match(app, /banner-lost' : ''\}" role="status">.*Reconnecting… Your seat and role are kept.\$\{S\.connLong \? errorButtons\(\) : ''\}/);
+  assert.match(app, /banner-lost' : ''\}" role="status">.*\$\{MSG\.lost\}\$\{S\.connLong \? errorButtons\(\) : ''\}/);
   assert.match(app, /setTimeout\(\(\) => \{ if \(!S\.conn && !closed\) \{ S\.connLong = true; render\(\); \} \}, 20000\)/);
   const css = fs.readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');
   assert.match(css, /\.err-actions \.f-btn\{[^}]*white-space:nowrap/);

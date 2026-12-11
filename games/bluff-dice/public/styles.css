@@ -15,7 +15,7 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{
+:root:not([data-theme="light"]){
     --f-bg:#171613;
     --f-ink:#F1EBDF;
     --f-line:#F1EBDF;
@@ -26,6 +26,16 @@
     color-scheme:dark;
   }
 }
+:root[data-theme="dark"]{
+    --f-bg:#171613;
+    --f-ink:#F1EBDF;
+    --f-line:#F1EBDF;
+    --muted:#B9B2A4;
+    --paper-2:#24221D;
+    --wash:rgba(241,235,223,.1);
+    --f-danger:#F26B66;
+    color-scheme:dark;
+  }
 
 *{box-sizing:border-box}
 html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%}
@@ -38,7 +48,6 @@ button,input,select,textarea,summary{font-family:inherit}
 .f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
 .f-btn--primary{border-color:var(--f-ink)}
 .f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
-.f-btn--secondary:hover{background:var(--wash)}
 .f-btn--danger{border-color:var(--f-danger);color:var(--f-danger)}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 .f-btn[disabled],.f-btn[aria-disabled="true"]{border:3px solid var(--f-ink);color:var(--f-ink)}

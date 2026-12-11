@@ -1,21 +1,15 @@
-// The Host's setup: a 4-step carousel (Players, Round, Seating, Start) plus the Presets page and its preview sheet.
-// Pure UI over three things: the Host's names on this phone (S below), the room in the lobby (phones.js, when online),
-// and presets.js. Nothing here can block: every disabled Next names its reason and links to the step that fixes it.
+// The Host's setup on one phone: a 3-step carousel (Players, Round, Start) plus the Presets page and its preview sheet.
+// Pure UI over the Host's names on this phone and presets.js. Hosting on everyone's phones has its own lobby (phones.js).
+// Nothing here can block: every disabled Next names its reason and links to the step that fixes it.
 import * as E from './engine.js';
 import { esc, icons } from './art.js';
-import { qrSvg } from './qr.js';
-import * as P from './phones.js';
 import * as PR from './presets.js';
 import { helpHTML, stepLaps, lapsWord, seatingHTML, afterSeatingRender } from './controls.js';
 import { moveSeat } from './seat-order.js';
-import { DEFAULT_PRESET_ID, DEFAULT_SEATING, SEATING_STEP_LABEL, SLIDE_MS, FADE_MS, SETUP_KEY, ROOM_CODE_STEP } from './config-defaults.js';
+import { DEFAULT_PRESET_ID, SLIDE_MS, FADE_MS, SETUP_KEY } from './config-defaults.js';
 
-const STEPS = ['Players', 'Round', SEATING_STEP_LABEL, 'Start'];
-const SEATINGS = {
-  one: { name: 'One phone', desc: 'Pass this phone around the table.', icon: 'phone' },
-  phones: { name: 'Own phones', desc: 'Everyone joins on their own phone.', icon: 'phone' },
-  mixed: { name: 'Mixed', desc: 'Some play on their own phones, and the rest share this one.', icon: 'phone' },
-};
+const LAST = 2; // the last step
+const STEPS = ['Players', 'Round', 'Start'];
 const initial = (name) => `${(name || '').trim().charAt(0).toUpperCase() || '?'}`;
 const plural = (n, one, many) => (n === 1 ? one : many);
 const hostName = () => { try { return (localStorage.getItem('oddcard.name') || '').trim().slice(0, 20) || 'Host'; } catch { return 'Host'; } };
@@ -26,7 +20,7 @@ const T = { page: null, sheet: null, add: '', addErr: '', focusAdd: false, slide
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---- state: load, map older setups, save ----------------------------------------------------------------
-const defaults = () => { const p = PR.PRESETS.find(x => x.id === DEFAULT_PRESET_ID); return { v: 1, step: 0, names: [hostName()], presetId: p.id, settings: PR.norm(p.settings), seating: DEFAULT_SEATING, touched: false, adv: false, order: [] }; };
+const defaults = () => { const p = PR.PRESETS.find(x => x.id === DEFAULT_PRESET_ID); return { v: 1, step: 0, names: [hostName()], presetId: p.id, settings: PR.norm(p.settings), adv: false, order: [] }; };
 function load(legacy) {
   const d = defaults();
   let f = null;
@@ -39,10 +33,10 @@ function load(legacy) {
   const names = Array.isArray(f.names) ? f.names.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0, 20)) : [];
   const settings = PR.settingsValid(f.settings) ? PR.norm(f.settings) : d.settings; // setups saved before laps and play read as two laps, full game
   return {
-    v: 1, step: Number.isInteger(f.step) && f.step >= 0 && f.step <= 3 ? f.step : 0,
+    v: 1, step: Number.isInteger(f.step) && f.step >= 0 && f.step <= LAST ? f.step : 0,
     names: names.length && names.length <= E.MAX_PLAYERS ? names : d.names,
     presetId: PR.findPreset(f.presetId) ? f.presetId : PR.presetIdFor(settings), settings,
-    seating: SEATINGS[f.seating] ? f.seating : DEFAULT_SEATING, touched: !!f.touched, adv: !!f.adv,
+    adv: !!f.adv,
     order: Array.isArray(f.order) ? f.order.filter(x => typeof x === 'string').slice(0, E.MAX_PLAYERS * 2) : [], // seat order as lower-case names; setups saved before it read as join order
   };
 }
@@ -51,32 +45,24 @@ export const flow = () => F;
 
 // ---- derived facts ----------------------------------------------------------------------------------------
 function facts() {
-  const info = P.setupInfo();
-  const remote = info.status === 'ready' ? info.players.filter(p => !p.local && p.id !== info.me) : [];
-  const locals = F.names.slice(1); // on this phone, besides the Host
-  const total = 1 + locals.length + remote.length;
-  const online = info.status === 'ready';
-  const auto = remote.length === 0 ? DEFAULT_SEATING : locals.length === 0 ? 'phones' : 'mixed';
-  const seating = F.touched ? F.seating : auto;
+  const locals = F.names.slice(1); // everyone sits on this phone, besides the Host
+  const total = F.names.length;
   const preset = PR.findPreset(F.presetId) || PR.PRESETS[0];
-  return { info, remote, locals, total, online, seating, preset, table: tableOf(info, remote, locals) };
+  return { locals, total, preset, table: tableOf(locals) };
 }
 // Everyone at the table in seat order: the Host's saved order first, then anyone it does not mention (new players sit at the end).
 const keyOf = n => n.toLowerCase();
-function tableOf(info, remote, locals) {
-  const all = [{ key: keyOf(F.names[0]), name: F.names[0] }, ...locals.map(n => ({ key: keyOf(n), name: n })), ...remote.map(p => ({ key: keyOf(p.name), name: p.name }))];
+function tableOf(locals) {
+  const all = [{ key: keyOf(F.names[0]), name: F.names[0] }, ...locals.map(n => ({ key: keyOf(n), name: n }))];
   const rank = x => { const i = F.order.indexOf(x.key); return i < 0 ? Infinity : i; };
   return all.map((x, i) => ({ x, i })).sort((a, b) => (rank(a.x) === rank(b.x) ? a.i - b.i : rank(a.x) - rank(b.x))).map(o => ({ id: o.x.key, name: o.x.name }));
 }
-// Why Start can't go yet: [text, step to fix, link label] or null.
+// Why Start can't go yet: [text, step to fix, link label] or null. The words are the lobby's (rooms/views.js startNote).
 function problem(f) {
-  if (f.total < E.MIN_PLAYERS) return [`Add ${E.MIN_PLAYERS - f.total} more ${plural(E.MIN_PLAYERS - f.total, 'player', 'players')} to start (${E.MIN_PLAYERS} minimum).`, 0, 'Add a name'];
+  if (f.total < E.MIN_PLAYERS) return [`Waiting for ${E.MIN_PLAYERS - f.total} more ${plural(E.MIN_PLAYERS - f.total, 'player', 'players')}. This game needs ${E.MIN_PLAYERS} to ${E.MAX_PLAYERS}.`, 0, 'Add a name'];
   if (!PR.fits(f.preset, f.total)) return [`${f.preset.name} ${f.total < f.preset.min ? `needs ${f.preset.min} or more players` : `fits up to ${f.preset.max} players`}.`, 1, 'Change preset'];
-  if (f.seating !== 'one' && !f.online) return ['Own phones needs a connection to the room.', 2, 'Pick One phone'];
-  if (f.seating === 'phones' && f.locals.length) return [`${f.locals[0]} plays on this phone. Own phones needs everyone on their own phone.`, 2, 'Pick Mixed'];
   return null;
 }
-const stepProblem = (f, step) => { const p = problem(f); return p && p[1] <= step ? p : null; };
 const nextProblem = (f, step) => { // reason Next is disabled on `step`
   if (step === 0 && f.total < E.MIN_PLAYERS) return problem(f);
   if (step === 1 && !PR.fits(f.preset, f.total)) return [`${f.preset.name} ${f.total < f.preset.min ? `needs ${f.preset.min} or more players` : `fits up to ${f.preset.max} players`}. Change the preset or add players.`, 1, 'Change preset'];
@@ -87,19 +73,12 @@ const nextProblem = (f, step) => { // reason Next is disabled on `step`
 const chip = (name, { phone, onX, label }) => `<li class="pchip"><span class="ini" aria-hidden="true">${esc(initial(name))}</span><span class="nm">${esc(name)}</span>${phone ? `<span class="tint" title="On their phone">${icons.phone()}<span class="sr">On their phone</span></span>` : ''}${onX ? `<button class="chx" data-su="${onX}" ${label} aria-label="Remove ${esc(name)}">${icons.close()}</button>` : '<span class="chpad"></span>'}</li>`;
 
 function playersPanel(f) {
-  const { info } = f;
-  const roomLine = info.status === 'ready'
-    ? `<p class="roomline">${icons.qr()}<span>Join with code <b class="code" data-code="${esc(info.code)}">${esc(info.code)}</b></span><button class="f-btn f-btn--secondary" data-su="qr">Show QR code</button></p>`
-    : info.status === 'connecting'
-      ? `<p class="roomline">${icons.qr()}<span>Opening a room…</span></p>`
-      : `<p class="roomline">${icons.qr()}<span>${esc(info.error || 'No room yet.')} You can still play on one phone.</span><button class="f-btn f-btn--secondary" data-su="retry">Try again</button></p>`;
   const rows = [
-    chip(F.names[0], { phone: f.online }),
+    chip(F.names[0], {}),
     ...f.locals.map((n, i) => chip(n, { onX: 'rmlocal', label: `data-i="${i + 1}"` })),
-    ...f.remote.map(p => chip(p.name, { phone: true, onX: 'rmremote', label: `data-id="${esc(p.id)}"` })),
   ].join('');
-  return `<h1 class="disp" tabindex="-1">Who’s at the table?</h1>${roomLine}
-    <section class="plist2"><p class="grp">${f.total} ${plural(f.total, 'player', 'players')}</p><ul class="pchips" aria-label="Players">${rows}</ul>
+  return `<h1 class="disp" tabindex="-1">Who’s at the table?</h1>
+    <section class="plist2"><p class="grp">${f.total} ${plural(f.total, 'player', 'players')}. The first name is the Host, who plays too.</p><ul class="pchips" aria-label="Players">${rows}</ul>
     <form class="su-add" data-su-form="add"><input class="f-input" id="su-add" data-su-in="add" value="${esc(T.add)}" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="f-btn f-btn--secondary" type="submit" ${f.total >= E.MAX_PLAYERS ? 'disabled' : ''}>Add player</button></form>
     ${T.addErr ? `<p class="perr2" role="alert">${esc(T.addErr)}</p>` : ''}
     <p class="callout">${icons.lock()}Names are saved only on this device.</p></section>`;
@@ -137,26 +116,15 @@ function roundPanel(f) {
     <button class="f-btn f-btn--secondary" data-su="presets">Change preset</button>`;
 }
 
-function seatingPanel(f) {
-  const opts = Object.entries(SEATINGS).map(([id, o]) => {
-    const need = id !== 'one' && !f.online;
-    return `<button class="opt${f.seating === id ? ' on' : ''}" data-su="seat" data-id="${id}" role="radio" aria-checked="${f.seating === id}" ${need ? 'disabled' : ''}>
-      <span class="ico">${icons.phone()}</span><span class="t"><b>${o.name}</b><span>${need ? 'Needs a connection. Try again on step 1.' : o.desc}</span></span><span class="radio" aria-hidden="true"></span></button>`;
-  }).join('');
-  return `<h1 class="disp" tabindex="-1">How is everyone playing?</h1><div class="opts" role="radiogroup" aria-label="Seating">${opts}</div>
-    ${f.seating === 'one' && f.remote.length ? `<p class="callout">${icons.phone()}${f.remote.length} ${plural(f.remote.length, 'phone', 'phones')} that joined will play on this phone instead.</p>` : ''}`;
-}
-
 function startPanel(f) {
-  const p = f.preset, S = SEATINGS[f.seating];
+  const p = f.preset;
   const row = (k, v, i) => `<li class="sum"><span class="k">${k}</span><span class="v">${v}</span><button class="f-btn f-btn--secondary" data-su="step" data-i="${i}" aria-label="Edit ${k.toLowerCase()}">Edit</button></li>`;
-  const phonesN = f.remote.length;
   const cur = F.settings;
   const mode = (m, t) => `<button class="f-btn f-btn--secondary" data-su="mode" data-id="${m}" role="radio" aria-checked="${cur.mode === m}">${t}</button>`;
   const dealOnly = cur.play === 'deal';
   const play = (v, t) => `<button class="f-btn f-btn--secondary" data-su="play" data-id="${v}" role="radio" aria-checked="${cur.play === v}">${t}</button>`;
   return `<h1 class="disp" tabindex="-1">Ready?</h1>
-    <ul class="sums">${row('Players', `${f.total}${phonesN || f.locals.length ? ` (${phonesN} on their phones, ${f.locals.length + 1} here)` : ''}`, 0)}${row('Round', `${esc(p.name)}<br><span class="tint">${PR.describe(cur)}</span>`, 1)}${row('Seating', S.name, 2)}</ul>
+    <ul class="sums">${row('Players', `${f.total}`, 0)}${row('Round', `${esc(p.name)}<br><span class="tint">${PR.describe(cur)}</span>`, 1)}</ul>
     <section class="seatsec" aria-labelledby="su-seat-h"><p class="grp" id="su-seat-h">Seat order</p>
       ${helpHTML('su-help-seats', 'Clue turns go round the table in this order. Match how everyone is sitting.', 'You can move people up or down at any time, even in the middle of a game, from the Host menu. The player whose turn it is keeps their turn, and clues already given stand.', 'seat order')}
       ${seatingHTML(f.table, { attr: 'data-su="seatmove"' })}</section>
@@ -174,10 +142,10 @@ function startPanel(f) {
 
 function dockFor(f) {
   const step = F.step;
-  const last = step === 3;
+  const last = step === LAST;
   const pr = last ? problem(f) : nextProblem(f, step);
   const label = last ? 'Start round 1' : `Next: ${STEPS[step + 1]}`;
-  const why = pr ? `<p class="why" id="su-why">${esc(pr[0])} <button class="fix" data-su="step" data-i="${pr[1]}">${esc(pr[2])}</button></p>` : '<p class="why" id="su-why" hidden></p>';
+  const why = pr ? `<p class="why rm-status" id="su-why">${esc(pr[0])} <button class="fix" data-su="step" data-i="${pr[1]}">${esc(pr[2])}</button></p>` : '<p class="why" id="su-why" hidden></p>';
   const back = step === 0 ? '<button class="f-btn f-btn--secondary" data-su="home">Back</button>' : '<button class="f-btn f-btn--secondary" data-su="back">Back</button>';
   return `<div class="dock">${why}<button class="f-btn f-btn--primary" data-su="${last ? 'start' : 'next'}" ${pr ? 'disabled aria-disabled="true"' : ''} aria-describedby="su-why">${label}</button>${back}</div>`;
 }
@@ -186,11 +154,11 @@ export function html() {
   if (!F) return '';
   if (T.page === 'presets') return presetsPage();
   const f = facts();
-  const panels = [playersPanel, roundPanel, seatingPanel, startPanel].map((fn, i) =>
-    `<section class="panel" data-step="${i}" aria-label="Step ${i + 1} of 4, ${STEPS[i]}" ${i === F.step ? '' : 'inert aria-hidden="true"'}>${fn(f)}</section>`).join('');
+  const panels = [playersPanel, roundPanel, startPanel].map((fn, i) =>
+    `<section class="panel" data-step="${i}" aria-label="Step ${i + 1} of 3, ${STEPS[i]}" ${i === F.step ? '' : 'inert aria-hidden="true"'}>${fn(f)}</section>`).join('');
   const from = T.slideFrom === null ? F.step : T.slideFrom;
   const dots = STEPS.map((s, i) => `<li><button class="dot2${i === F.step ? ' now' : i < F.step ? ' done' : ''}" data-su="step" data-i="${i}" ${i > F.step ? 'disabled' : ''} aria-label="Step ${i + 1}, ${s}" ${i === F.step ? 'aria-current="step"' : ''}>${i + 1}</button></li>`).join('');
-  return `<main id="main" class="su" data-step="${F.step}"><div class="prog"><ol aria-label="Steps" data-su-dots>${dots}</ol><span>Step ${F.step + 1} of 4: ${STEPS[F.step]}</span></div>
+  return `<main id="main" class="su" data-step="${F.step}"><div class="prog"><ol aria-label="Steps" data-su-dots>${dots}</ol><span>Step ${F.step + 1} of 3: ${STEPS[F.step]}</span></div>
     <div class="viewport" data-su-view><div class="track" style="--tx:${-from * 100}%" data-to="${F.step}">${panels}</div></div>${dockFor(f)}
     <div class="sr" aria-live="polite" id="su-live">${esc(T.live)}</div></main>`;
 }
@@ -241,31 +209,21 @@ export function sheetHTML() {
 // ---- behaviour --------------------------------------------------------------------------------------------
 const flat = () => mq.matches || document.documentElement.classList.contains('flat');
 function go(step, { announce = true } = {}) {
-  step = Math.max(0, Math.min(3, step));
+  step = Math.max(0, Math.min(LAST, step));
   if (step === F.step) return;
   T.slideFrom = F.step; F.step = step;
-  if (announce) T.live = `Step ${step + 1} of 4, ${STEPS[step]}`;
+  if (announce) T.live = `Step ${step + 1} of 3, ${STEPS[step]}`;
   T.focusStep = true;
   commit();
-}
-// Keep the room in line with the names and settings picked here (phones.js ignores it when there is no room).
-function syncRoom() {
-  P.syncLocals(F.names.slice(1));
-  const f = facts();
-  if (f.online) { P.applySettings(F.settings); P.syncSeating(f.table.map(x => x.name)); }
 }
 function commit() { persist(); deps.render(); }
 
 const acts = {
-  home() { endRoom(); deps.home(); },
+  home() { deps.home(); },
   back() { go(F.step - 1); },
   next() { const f = facts(); const pr = nextProblem(f, F.step); if (pr) { T.nudge++; return flashWhy(); } go(F.step + 1); },
   step(el) { go(+el.dataset.i); if (+el.dataset.i === 0) T.focusAdd = true; },
-  qr() { P.showQr(); },
-  retry() { P.resetSetupFail(); P.openSetup(F.names[0]); },
   rmlocal(el) { F.names.splice(+el.dataset.i, 1); commit(); },
-  rmremote(el) { P.kickPlayer(el.dataset.id); },
-  seat(el) { F.seating = el.dataset.id; F.touched = true; commit(); },
   mode(el) { F.settings.mode = el.dataset.id; commit(); },
   play(el) { F.settings.play = el.dataset.id; commit(); },
   seatmove(el) { F.order = moveSeat(facts().table.map(x => x.id), el.dataset.seatId, +el.dataset.dir); commit(); },
@@ -279,7 +237,7 @@ const acts = {
   preview(el) { T.sheet = { kind: 'preview', id: el.dataset.id }; deps.render(); },
   closesheet() { T.sheet = null; T.confirmDel = false; T.saveErr = ''; deps.render(); },
   usepreset(el) { pick(el.dataset.id); T.page = null; T.sheet = null; commit(); },
-  customize(el) { pick(el.dataset.id); F.adv = true; T.page = null; T.sheet = null; T.slideFrom = F.step; F.step = 3; T.focusStep = true; commit(); },
+  customize(el) { pick(el.dataset.id); F.adv = true; T.page = null; T.sheet = null; T.slideFrom = F.step; F.step = LAST; T.focusStep = true; commit(); },
   addplayers() { T.page = null; T.sheet = null; T.slideFrom = F.step; F.step = 0; T.focusAdd = true; commit(); },
   more(el) { const p = PR.findPreset(el.dataset.id); T.ren = p?.name || ''; T.confirmDel = false; T.saveErr = ''; T.sheet = { kind: 'manage', id: el.dataset.id }; deps.render(); },
   delask() { T.confirmDel = true; deps.render(); },
@@ -294,17 +252,8 @@ function startNow() {
   const f = facts();
   const pr = problem(f);
   if (pr) { T.nudge++; flashWhy(); return; }
-  const settings = PR.norm(F.settings);
-  if (f.seating === 'one') {
-    const names = f.table.map(x => x.name); // seat order
-    endRoom();
-    deps.startLocal(names, settings);
-  } else {
-    P.syncSeating(f.table.map(x => x.name));
-    P.startRoom(settings);
-  }
+  deps.startLocal(f.table.map(x => x.name), PR.norm(F.settings)); // seat order
 }
-function endRoom() { P.endSetup(); }
 
 const forms = {
   add() {
@@ -315,7 +264,7 @@ const forms = {
     T.focusAdd = true;
     if (!name) { T.addErr = 'Type a name first.'; return deps.render(); }
     if (f.total >= E.MAX_PLAYERS) { T.addErr = `The table is full (${E.MAX_PLAYERS} players).`; return deps.render(); }
-    const all = [...F.names, ...f.remote.map(p => p.name)].map(x => x.toLowerCase());
+    const all = F.names.map(x => x.toLowerCase());
     if (all.includes(name.toLowerCase())) { T.addErr = 'Someone already has that name. Pick another.'; return deps.render(); }
     F.names.push(name.slice(0, 20)); T.add = ''; T.addErr = ''; commit();
   },
@@ -403,21 +352,17 @@ export function init(d) {
 let open = false;
 const isOpen = () => open;
 // seating: the home screen's choice (one phone or own phones); it sets Step 3 and keeps it until the Host changes it.
-export function enter({ resume = false, seating = '' } = {}) {
-  open = true;
-  if (seating && SEATINGS[seating] && F) { F.seating = seating; F.touched = true; persist(); }
-  if (!P.inSetup() && !resume) P.openSetup(F.names[0]);
-}
+export function enter() { open = true; }
 export function leaveView() { open = false; T.page = null; T.sheet = null; }
-export function hostLobby() { open = true; if (F) { T.slideFrom = null; F.step = 3; persist(); } }
-export function resumeIfAny() { const c = P.lastRoom(); if (c && !P.inSetup()) { open = true; P.resumeSetup(c); } else enter(); }
+// The presets page and its sheets are layers: the browser's Back closes the top one (app.js asks, then calls closeLayer).
+export const hasLayer = () => open && (T.page === 'presets' || !!T.sheet);
+export function closeLayer() { if (T.sheet) { T.sheet = null; T.confirmDel = false; T.saveErr = ''; } else T.page = null; }
 export const isPage = () => T.page === 'presets';
 export function showPresets() { T.page = 'presets'; T.sheet = null; } // the #/presets deep link
 
 // After each render: put the slide, focus and caret where they belong.
 export function afterRender() {
   if (!open || !F) return;
-  syncRoom();
   const track = document.querySelector('.su .track');
   if (track && T.slideFrom !== null) {
     const from = T.slideFrom; T.slideFrom = null;

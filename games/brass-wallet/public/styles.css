@@ -20,8 +20,8 @@
   --copper:oklch(72% 0.11 60); --coin-line:oklch(45% 0.07 70);
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
     --f-bg:oklch(21.9% 0.007 78);
     --f-ink:oklch(93.7% 0.025 81);
     --f-accent:oklch(75.1% 0.130 80);
@@ -37,6 +37,21 @@
     color-scheme:dark;
   }
 }
+:root[data-theme="dark"]{
+    --f-bg:oklch(21.9% 0.007 78);
+    --f-ink:oklch(93.7% 0.025 81);
+    --f-accent:oklch(75.1% 0.130 80);
+    --f-on-accent:oklch(21.9% 0.007 78);
+    --f-line:oklch(93.7% 0.025 81 / .5);
+    --f-danger:oklch(72% 0.14 25);
+    --tint:oklch(77.2% 0.030 79); --tint2:oklch(66% 0.028 81);
+    --hair:rgba(243,233,216,.13); --hair2:rgba(243,233,216,.3);
+    --well:oklch(18.4% 0.005 67); --sheet:oklch(25.8% 0.009 75);
+    --acc-text:oklch(75.1% 0.130 80);
+    --tok-bg:oklch(27.2% 0.009 67); --tok-rim:oklch(39.8% 0.017 74);
+    --copper:oklch(67.5% 0.121 67); --coin-line:oklch(53% 0.096 78);
+    color-scheme:dark;
+  }
 /* the names the rest of this file uses */
 :root{
   /* safe areas (viewport-fit=cover): body.f-std pads by the inset, so edges inside the page pad by --pad-l/-r alone.

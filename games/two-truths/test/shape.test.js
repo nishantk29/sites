@@ -4,6 +4,8 @@ import test from 'node:test';
 
 const read = (p) => readFileSync(p, 'utf8');
 
+const SHARED = /<!-- (gk|nk)-(header|theme)[\s\S]*?<!-- \/\1-\2 -->/g; // the shared light/dark button and script (packages/foundation/theme.mjs) are not an app's own toggle
+
 test('the 404 sends people home', () => {
   const page = read('public/404.html');
   assert.match(page, /Page not found/);
@@ -11,12 +13,12 @@ test('the 404 sends people home', () => {
   assert.match(page, /href="https:\/\/gamenight\.hatethespurs\.com\/"/);
 });
 
-test('follows the system colour scheme with no toggle', () => {
+test('follows the system colour scheme unless the shared light/dark choice is set (no toggle of its own)', () => {
   const css = read('public/styles.css');
-  const all = `${read('public/index.html')}\n${read('public/js/app.js')}\n${css}`;
+  const all = `${read('public/index.html')}\n${read('public/js/app.js')}`;
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(read('public/index.html'), /color-scheme" content="light dark"/);
-  assert.doesNotMatch(all, /dark mode|theme toggle|data-theme/i);
+  assert.doesNotMatch(all.replace(SHARED, '').replace(/<style>[\s\S]*?<\/style>/g, ''), /theme toggle|data-theme/i);
 });
 
 // Updated from "ships Rubik": the game is on the Game Night look, so Geist (from the kit) is the only face.

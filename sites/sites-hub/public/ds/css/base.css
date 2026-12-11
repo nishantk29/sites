@@ -15,7 +15,7 @@ h3, h4 { margin: 0; font-family: var(--font-display); font-weight: var(--w-mediu
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: var(--nk-ix-ring) var(--ink); outline-offset: var(--nk-ix-ring-offset); }
 .display { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); }
 .title1 { font-size: var(--fs-title1); line-height: var(--lh-title1); letter-spacing: var(--tr-title1); }
 .title2 { font-size: var(--fs-title2); line-height: var(--lh-title2); letter-spacing: var(--tr-title2); }

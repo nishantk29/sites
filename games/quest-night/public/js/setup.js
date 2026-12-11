@@ -2,6 +2,7 @@
 //   steps:   Players, Preset, Seating, Deal
 //   Next is disabled with one plain reason and a fix; nothing ever blocks (every reason names a way out).
 import { MIN_PLAYERS, MAX_PLAYERS, roleList } from './rules.js';
+import { startNote } from '../rooms/views.js';
 import { DEFAULT_PRESET_ID, SETUP_STEPS, SETUP_KEY } from './config-defaults.js';
 import { findPreset, presetForSettings, presetSettings, sameSettings, misfit, fits } from './presets.js';
 
@@ -51,7 +52,7 @@ export function setupState(v, saved = [], local = {}) {
   const preset = mine || presetForSettings(room, n, saved);
   const list = roleList(Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, n)), room);
   const problems = {
-    0: n < MIN_PLAYERS ? { text: `Add ${MIN_PLAYERS - n} more ${MIN_PLAYERS - n === 1 ? 'player' : 'players'} to start (${MIN_PLAYERS} minimum).`, fix: { label: 'Add a name', go: 0, focus: 'name' } }
+    0: n < MIN_PLAYERS ? { text: startNote({ count: n, min: MIN_PLAYERS, max: MAX_PLAYERS, isHost: true }), fix: { label: 'Add a name', go: 0, focus: 'name' } }
       : n > MAX_PLAYERS ? { text: `Quest Night seats ${MAX_PLAYERS} at most. Remove ${n - MAX_PLAYERS} to start.`, fix: { label: 'Remove a player', go: 0 } } : null,
     1: n < MIN_PLAYERS ? { text: `Add more players first. Quest Night needs at least ${MIN_PLAYERS}.`, fix: { label: 'Back to players', go: 0 } }
       : preset && !fits(preset, n) ? { text: `${preset.name}: ${misfit(preset, n).replace(/\.$/, '')}. Change preset or add players.`, fix: { label: 'Change preset', go: 'presets' } }

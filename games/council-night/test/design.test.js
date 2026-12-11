@@ -9,9 +9,9 @@ const read = (f) => fs.readFileSync(new URL(`../public/${f}`, import.meta.url), 
 const WEB_CSS = ['styles.css', 'transit.css', 'fx.css', 'motion.css', 'redesign.css', 'setup.css'];
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 
-test('every text pair is at least 4.5:1 in light, dark and low light', () => {
+test('every text pair is at least 4.5:1 in light and dark', () => {
   const rows = check();
-  assert.equal(new Set(rows.map((r) => r.mode)).size, 3);
+  assert.equal(new Set(rows.map((r) => r.mode)).size, 2);
   assert.deepEqual(rows.filter((r) => !(r.r >= 4.5)).map((r) => `${r.mode}: ${r.pair} ${r.r.toFixed(2)}`), []);
 });
 
@@ -23,7 +23,7 @@ test('the kit is linked first, and the page is paper in light and dark', () => {
     assert.match(h, /color-scheme:light dark|name="color-scheme" content="light dark"/, f);
   }
   const s = read('styles.css');
-  assert.match(s, /@media \(prefers-color-scheme:dark\)\{\s*:root\{\s*--f-bg:#171613; --f-ink:#F1EBDF;/);
+  assert.match(s, /@media \(prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{\s*--f-bg:#171613; --f-ink:#F1EBDF;/);
 });
 
 test('the accent is set once, on :root, and nowhere else in the web CSS', () => {
@@ -46,10 +46,11 @@ test('surfaces: the kit\'s 3px ink outline, 4px corners and hard ink shadow; no 
 
 test('every page is the kit\'s lead pane and side pane (f-wrap), and a game is a lead and a side pane too', () => {
   const app = read('js/app.js');
-  for (const fn of ['home', 'rulesPage', 'joinForm']) {
+  for (const fn of ['home', 'rulesPage']) {
     const body = app.match(new RegExp(`function ${fn}\\([^)]*\\) \\{[\\s\\S]*?\\n\\}`))?.[0] || '';
     assert.match(body, /<main id="main" class="f-wrap/, fn); assert.match(body, /f-pane f-pane--lead/, fn); assert.match(body, /f-pane f-pane--side/, fn);
   }
+  assert.match(app, /const entryPage = [^\n]*<main id="main" class="f-wrap rm-entrypage"><div class="f-pane f-pane--lead">/); // Host and Join: the shared views in one lead pane
   assert.match(app.match(/function gameMain\([^)]*\) \{[\s\S]*?\n\}/)[0], /pane lead[\s\S]*pane side/);
   assert.match(read('js/table_ui.js'), /class="f-wrap faq"[\s\S]*f-pane--lead[\s\S]*f-pane--side/);
   assert.match(read('js/error-screen.js'), /class="f-error-page err-page"><section class="f-box f-card">/);

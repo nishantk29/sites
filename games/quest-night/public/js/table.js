@@ -5,6 +5,8 @@
 // the room's event log (event-log.js), not a reducer action; `room.undo` stays an empty list so an older build
 // reading the room still finds one.
 
+import { MSG } from '../rooms/views.js';
+
 export const MAX_NAME = 20;
 export const MAX_CHAT = 280;
 export const MAX_LOG = 300;
@@ -111,16 +113,16 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
   switch (T) {
     case 'join': {
       const nm = cleanName(msg.name);
-      if (!nm) return err('Type your name first.');
+      if (!nm) return err(MSG.name);
       const open = room.phase !== 'lobby' ? room.players.find((p) => p.open && p.name.toLowerCase() === nm.toLowerCase()) || room.players.find((p) => p.open) : null;
-      if (room.players.some((p) => p !== open && p.name.toLowerCase() === nm.toLowerCase())) return err('Someone at the table already has that name.');
+      if (room.players.some((p) => p !== open && p.name.toLowerCase() === nm.toLowerCase())) return err(MSG.nameTaken);
       if (open) { // takes over a seat the host opened
         const old = open.name; open.name = nm; open.token = randToken(rng); open.open = false; open.phoneless = false;
         log(room, 'host', `${nm} took over ${old}’s seat.`, null, now);
         return ok({ playerId: open.id, token: open.token });
       }
       const watch = room.phase !== 'lobby';
-      if (!watch && seated(room).length >= hooks.maxPlayers) return err(`The table is full (${hooks.maxPlayers} players).`);
+      if (!watch && seated(room).length >= hooks.maxPlayers) return err(MSG.full);
       const host = !!msg.hostKey && msg.hostKey === room.hostKey && !room.players.some((p) => p.host);
       const p = { id: `p${room.nextId++}`, name: nm, token: randToken(rng), host, watch: watch || (host && room.house.sitOut) };
       room.players.push(p);
@@ -131,9 +133,16 @@ export function reduceTable(room, actor, msg, rng, now, hooks) {
       const e = hostOnly() || lobbyOnly(); if (e) return e;
       const nm = cleanName(msg.name);
       if (!nm) return err('Type a name for the seat.');
-      if (room.players.some((p) => p.name.toLowerCase() === nm.toLowerCase())) return err('Someone at the table already has that name.');
-      if (seated(room).length >= hooks.maxPlayers) return err(`The table is full (${hooks.maxPlayers} players).`);
+      if (room.players.some((p) => p.name.toLowerCase() === nm.toLowerCase())) return err(MSG.nameTaken);
+      if (seated(room).length >= hooks.maxPlayers) return err(MSG.full);
       room.players.push({ id: `p${room.nextId++}`, name: nm, token: null, host: false, phoneless: true });
+      return ok();
+    }
+    case 'leave': { // a guest leaves from the lobby; the Host closes the room or hands it off instead
+      if (!me) return err('Join the table first.');
+      if (me.host) return err('The Host closes the room instead.');
+      if (room.phase !== 'lobby' && !me.watch) return err('A game is on. Ask the Host to open your seat.');
+      room.players = room.players.filter((p) => p.id !== me.id);
       return ok();
     }
     case 'kick': {

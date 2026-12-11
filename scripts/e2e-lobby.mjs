@@ -8,7 +8,8 @@
 //   the Host starts; the guest is in the game; reloading the Host and then the guest brings each back to the same room
 import { launch, openPhone, tap, BASE, assert, reload } from './e2e-lib.mjs';
 
-export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, hostSettings = async () => {}, guestSees = async () => {}, inGame = async (page) => (await page.locator('.rm-qr').count()) === 0, guests = 1, codeLen = 6, beforeStart = async () => {} }) {
+export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, hostSettings = async () => {}, guestSees = async () => {}, inGame = async (page) => (await page.locator('.rm-qr').count()) === 0, guests = 1, codeLen = 6, beforeStart = async () => {}, joinPath = (code) => `/?room=${code}`, start = null }) {
+  const startRe = startLabel instanceof RegExp ? startLabel : new RegExp(`^\\s*${startLabel}\\s*$`);
   const browser = await launch();
   const host = await openPhone(browser, { url: BASE });
   await tap(host, 'Host a game');
@@ -19,7 +20,7 @@ export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, host
   const code = (await host.locator('.rm-big').first().innerText()).trim();
   assert.match(code, new RegExp(`^[A-Z]{${codeLen}}$`), 'a room code shows, big');
 
-  const startBtn = host.locator('button:visible').filter({ hasText: new RegExp(`^\\s*${startLabel}\\s*$`) }).first();
+  const startBtn = host.locator('button:visible').filter({ hasText: startRe }).first();
   assert.equal(await startBtn.isDisabled(), true, 'Start is disabled with one player');
   assert.match(await host.locator('.rm-status').innerText(), /Waiting for \d more players?\. This game needs/, 'and says how many more');
   await hostSettings(host);
@@ -51,17 +52,18 @@ export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, host
   }
   await guestSees(guest);
   for (let i = 1; i < guests; i++) {
-    const more = await openPhone(browser, { url: `${BASE}/?room=${code}` });
+    const more = await openPhone(browser, { url: `${BASE}${joinPath(code)}` });
     await more.locator('#rm-join-name').fill(`Guest${i}`);
     await more.keyboard.press('Enter');
     await more.locator('.rm-qr').first().waitFor({ timeout: 10000 });
   }
   await host.waitForTimeout(600);
   await beforeStart(host);
-  assert.equal(await guest.locator('button:visible').filter({ hasText: new RegExp(`^\\s*${startLabel}\\s*$`) }).count(), 0, 'a guest has no Start');
+  assert.equal(await guest.locator('button:visible').filter({ hasText: startRe }).count(), 0, 'a guest has no Start');
   assert.ok(!(await startBtn.isDisabled()), 'Start is on with enough players');
 
-  await startBtn.click();
+  if (start) await start(host); // a game whose Host sets up in steps (Quest Night, The Gilded Chamber) walks them here
+  else await startBtn.click();
   await guest.waitForFunction(() => !document.querySelector('.rm-qr'), null, { timeout: 8000 });
   await host.waitForFunction(() => !document.querySelector('.rm-qr'), null, { timeout: 8000 });
   assert.ok(await inGame(guest), 'the guest sees the game');

@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '9415e1a5a8';
+const VERSION = 'b82b4c1da7';
 const PREFIX = 'quest-';
 const CACHE = PREFIX + VERSION;
 
@@ -21,6 +21,7 @@ const PRECACHE = [
   '/help.html',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',
+  '/icons/favicon-dark.svg',
   '/icons/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
@@ -66,6 +67,10 @@ const PRECACHE = [
   '/print.html',
   '/pwa-install.js',
   '/redesign.css',
+  '/rooms/device.js',
+  '/rooms/qr.js',
+  '/rooms/rooms.css',
+  '/rooms/views.js',
   '/setup.css',
   '/signature.css',
   '/styles.css',

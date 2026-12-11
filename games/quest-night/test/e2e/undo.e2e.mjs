@@ -19,8 +19,8 @@ const phaseOf = (p) => p.page.evaluate(() => document.querySelector('.phase-badg
 try {
   const host = await phone(browser, srv.base, 'host'); all.push(host);
   await host.goto('/#/');
-  await host.page.locator('[data-i="hostName"]').fill('E2E Ana');
-  await host.page.locator('[data-a="host"]').click();
+  await host.page.locator('[data-a="goHost"]').click(); await host.page.locator('[data-i="hostName"]').fill('E2E Ana');
+  await host.page.locator('button[type="submit"]').click();
   await host.page.waitForFunction(() => /#\/play\/[A-Z]{6}/.test(location.hash), null, { timeout: 15000 });
   const code = await host.page.evaluate(() => location.hash.match(/[A-Z]{6}/)[0]);
   const players = [];
@@ -30,7 +30,7 @@ try {
     const input = p.page.locator('[data-i="joinName"]');
     await input.waitFor({ timeout: 10000 });
     for (let i = 0; i < 3 && (await input.count()); i++) {
-      await input.fill(n).catch(() => {}); await p.page.locator('[data-a="join"]').click({ timeout: 3000 }).catch(() => {});
+      await input.fill(n).catch(() => {}); await p.page.locator('button[type="submit"]').click({ timeout: 3000 }).catch(() => {});
       await input.waitFor({ state: 'detached', timeout: 4000 }).catch(() => {});
     }
   }

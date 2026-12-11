@@ -48,7 +48,7 @@ test('the kit top bar is static in index.html, outside #app, and no JS file writ
 test('boxes and buttons are the kit: f-box/f-card and f-btn; no gradients in the kit layer', () => {
   const app = rd('public/js/app.js');
   assert.match(app, /class="f-box f-card home-hero/);
-  assert.match(app, /class="f-box f-card home-how"/);
+  assert.doesNotMatch(app, /home-how"/); // the rules live on /help, not on the front page
   assert.doesNotMatch(pub, /class="btn[ "]/);
   const raw = rd('public/redesign.css');
   assert.doesNotMatch(strip(raw.slice(raw.indexOf("Kit components inside Mafia's screens"))), /gradient/);
@@ -61,10 +61,12 @@ test('footer is the kit footer: Credits and Made by hatethespurs', () => {
   assert.match(foot, /Made by hatethespurs/);
 });
 
-test('home: one primary action in the hero box, How to play in a box, nothing sticky', () => {
+test('home: a headline card and one action set (Host a game, Join a game, Play on one phone), no rules, a How to play link, nothing sticky', () => {
   const app = rd('public/js/app.js');
-  assert.match(app, /<div class="home-cta"><button type="button" class="f-btn f-btn--primary" data-a="hostLive">Host a game<\/button><\/div>/);
-  assert.equal((app.match(/f-btn--primary/g) || []).length >= 1, true);
+  const home = app.slice(app.indexOf('function home()'), app.indexOf('// Role search and team filter'));
+  assert.deepEqual([...home.matchAll(/class="f-btn f-btn--(?:primary|secondary)" (?:data-a="\w+"|href="#\/local")>([^<]+)</g)].map((m) => m[1]), ['Host a game', 'Join a game', 'Play on one phone']);
+  assert.doesNotMatch(home, /Host on phones|f-rules|<ol/);
+  assert.match(home, /href="\/help">How to play</);
   const raw = rd('public/redesign.css');
   // the play bar (.f-playbar) is sticky under the top bar on play screens; the home screen has none
   assert.doesNotMatch(strip(raw.slice(raw.indexOf("Kit components inside Mafia's screens"))).replace(/\.f-playbar\{[^}]*\}/, ''), /position:sticky|position:fixed/);

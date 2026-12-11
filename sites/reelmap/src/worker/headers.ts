@@ -3,7 +3,8 @@
 export const CSP = [
   "default-src 'self'",
   // Cloudflare Web Analytics is injected at the edge for this zone.
-  "script-src 'self' https://static.cloudflareinsights.com",
+  // The sha256 is the family's shared head script (packages/foundation/theme-hash.mjs); a root test fails when it drifts.
+  "script-src 'self' 'sha256-LaPaXAXJboHhPNymSWcCLV6DEes6uOAUS3MjhOEK6WE=' https://static.cloudflareinsights.com",
   "style-src 'self'",
   "img-src 'self' https://image.tmdb.org data:",
   "font-src 'self'",

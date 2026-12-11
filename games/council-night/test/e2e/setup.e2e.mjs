@@ -14,7 +14,7 @@ const text = (p, sel) => p.page.locator(sel).first().innerText();
 try {
   const host = await phone(browser, srv.base, 'Host', 'p390');
   await host.goto('/');
-  await host.page.fill('[data-i=hostName]', 'Ada'); await host.page.click('[data-a=host]');
+  await host.page.click('[data-a="goHost"]'); await host.page.fill('[data-i="hostName"]', 'Ada'); await host.page.click('button[type="submit"]');
   await host.page.waitForSelector('.gs');
   const code = (await host.page.url()).split('/').pop();
   L.check('host lands on step 1 of 4', /Step 1 of 4: Members/.test(await text(host, '.gs-stepof')));
@@ -31,7 +31,7 @@ try {
     await p.goto(`/#/play/${code}`);
     // Live rooms: the socket may still be opening, so retry the join until the guest lobby shows (max 4 tries).
     for (let t = 0; t < 4; t++) {
-      await p.page.fill('[data-i=joinName]', nm).catch(() => {}); await p.page.click('[data-a=join]', { timeout: 3000 }).catch(() => {});
+      await p.page.fill('[data-i=joinName]', nm).catch(() => {}); await p.page.click('button[type="submit"]', { timeout: 3000 }).catch(() => {});
       if (await p.page.waitForSelector('.gs-guest', { timeout: 5000 }).then(() => true, () => false)) break;
     }
   }
@@ -120,7 +120,7 @@ try {
   // other viewports: step 2 and step 4 shots and overflow
   for (const [dev, tag] of [['p375', '375'], ['d1280', '1280']]) {
     const h = await phone(browser, srv.base, `Host${tag}`, dev);
-    await h.goto('/'); await h.page.fill('[data-i=hostName]', 'Ada'); await h.page.click('[data-a=host]'); await h.page.waitForSelector('.gs');
+    await h.goto('/'); await h.page.click('[data-a="goHost"]'); await h.page.fill('[data-i="hostName"]', 'Ada'); await h.page.click('button[type="submit"]'); await h.page.waitForSelector('.gs');
     for (const nm of ['Bea', 'Cy', 'Dov', 'Eli', 'Flo', 'Gil']) { await h.page.fill('[data-i=seatName]', nm); await h.page.click('[data-a=addSeat]'); await h.page.waitForTimeout(120); }
     await h.page.waitForFunction(() => document.querySelectorAll('.gs-chip').length === 7);
     await shot(h, `gilded-1-members-${tag}`);

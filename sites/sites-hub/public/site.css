@@ -19,16 +19,15 @@
 .card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "desc desc" "host arrow";grid-template-rows:auto auto 1fr;align-items:start;column-gap:var(--s4);
   margin:0 var(--s1) var(--s1) 0;padding:var(--card-pad);background:var(--surface);color:var(--ink);
   border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:var(--shadow);
-  transition:transform var(--dur-press) var(--ease),box-shadow var(--dur-press) var(--ease)}
-.card:hover{text-decoration:none;transform:translate(-2px,-2px);box-shadow:var(--shadow-lift)}
-.card:active{transform:translate(2px,2px);box-shadow:var(--shadow-press)}
-.card:focus-visible{outline:var(--line) solid var(--ink);outline-offset:3px;border-radius:var(--r-control)}
+  --nk-ix-rest:5px 5px 0;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
+/* the shared interaction states (docs/design-standard.md): hover lifts, press sinks */
+@media (hover:hover){.card:hover{text-decoration:none;transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
+.card:active{transform:scale(var(--nk-ix-press-scale));box-shadow:var(--nk-ix-rest) var(--ink);transition-duration:var(--nk-ix-press-ms)}
 .card__name{grid-area:name;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
 .card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
 .card__host{grid-area:host;align-self:end;padding-top:var(--s4);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
 .card__arrow{grid-area:arrow;width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
-  align-self:end;transition:transform var(--dur-press) var(--ease)}
-.card:hover .card__arrow{transform:translateX(var(--s1))}
+  align-self:end}
 
 
 @media (min-width:740px){
@@ -44,8 +43,8 @@
   .hero{padding:var(--s8) var(--s7)}
 }
 @media (prefers-reduced-motion:reduce){
-  .card,.card__arrow{transition:none}
-  .card:hover,.card:active,.card:hover .card__arrow{transform:none}
+  .card{transition:none}
+  .card:active{transform:none}
 }
 
 /* Credits, help and 404 use the shared text page (.nk-textpage in the design system). Credits adds only the groups inside a

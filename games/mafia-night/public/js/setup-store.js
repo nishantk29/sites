@@ -2,7 +2,7 @@
 // Storage is passed in ({ get, set }) so tests can use a Map.
 import { SETUP_STORE_KEY, SAVED_PRESETS_KEY, ADVANCED_STORE_KEY, ADVANCED_DEFAULTS, SETUP_ADVANCED_DEFAULTS, ADVANCED_SAVE_VERSION, DEFAULT_PRESET_ID, DEFAULT_OFFLINE_DEAL, MAX_SAVED_PRESETS, SETUP_STEPS, OFFLINE_STEPS } from './config-defaults.js';
 import { MAFIA_PRESETS, mafiaPresetById, inRange } from './preset-mixes.js';
-import { setupWarnings } from './engine.js';
+import { setupWarnings, MAX_PLAYERS } from './engine.js';
 import { ownDeckFor, NEEDS_PRINTABLE } from './deck-key.js';
 
 export const STEPS = {
@@ -12,6 +12,8 @@ export const STEPS = {
 export const stepsOf = (local) => (local ? STEPS.local : STEPS.host);
 
 const read = (storage, key, fallback) => { try { const v = JSON.parse(storage.get(key) || 'null'); return v ?? fallback; } catch { return fallback; } };
+// The one status line of every room game (the shared startNote in public/rooms/views.js).
+const waiting = (more, min) => `Waiting for ${more} more player${more === 1 ? '' : 's'}. This game needs ${min} to ${MAX_PLAYERS}.`;
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
 // ---- step state, one entry per room (or LOCAL) inside mafia.setup.v1 ----
@@ -74,7 +76,7 @@ export const seatingOf = (st, players) => st.seating || seatingAuto(players);
 export function stepProblem(key, c) {
   const { n, min, roles, preset, st, local } = c;
   const toPlayers = { label: 'Back to players', a: 'setupGo', v: '0' };
-  if (key === 'players') return n < min ? { reason: `Add ${plural(min - n, 'more player')} to start (${min} minimum).`, fixes: [{ label: 'Add a name', a: 'focusAdd' }] } : null;
+  if (key === 'players') return n < min ? { reason: waiting(min - n, min), fixes: [{ label: 'Add a name', a: 'focusAdd' }] } : null;
   if (key === 'preset') {
     if (st.source === 'custom' || inRange(preset, n)) return null;
     const why = n < preset.min ? `${preset.name} needs ${preset.min}+ players. Change preset or add players.` : `${preset.name} is made for up to ${preset.max} players. Change preset or remove players.`;
@@ -82,7 +84,7 @@ export function stepProblem(key, c) {
   }
   if (key === 'seating') return null;
   // deal / cards: everything that could stop the deal, each with the step that fixes it
-  if (n < min) return { reason: `Add ${plural(min - n, 'more player')} to start (${min} minimum).`, fixes: [toPlayers] };
+  if (n < min) return { reason: waiting(min - n, min), fixes: [toPlayers] };
   if (roles.length !== n) return { reason: `You have ${plural(n, 'player')} and ${plural(roles.length, 'role')}. They need to match.`, fixes: [{ label: 'Change roles', a: 'setupCustomize' }, { label: 'Change preset', a: 'setupPresets' }] };
   const err = setupWarnings(roles, n).find((w) => w.level === 'error');
   if (err) return { reason: `Can't start yet: ${err.text}`, fixes: [{ label: 'Change roles', a: 'setupCustomize' }] };

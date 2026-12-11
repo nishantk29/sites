@@ -2,6 +2,7 @@
   "name": "quest-night",
   "private": true,
   "type": "module",
+  "roomKit": "views",
   "scripts": {
     "dev": "wrangler dev --local",
     "test": "node --test test/*.test.js",

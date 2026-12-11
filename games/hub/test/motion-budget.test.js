@@ -18,7 +18,7 @@ test('no animation or transition resolves above 400ms (duration, and delay + dur
 
 test('press feedback is 100-150ms and scales to .97 (the family press), on the boxes too', () => {
   assert.deepEqual(mb.pressProblems(mb.cssSources(pub), { rowSelectors: ['.search input'] }), []);
-  assert.match(rd('public/styles.css'), /\.box:active\{transition-duration:var\(--f-press\);transform:scale\(var\(--f-press-scale\)\)\}/);
+  assert.match(rd('public/styles.css'), /\.box:active\{transform:scale\(var\(--f-press-scale\)\);box-shadow:var\(--f-ix-rest\) var\(--f-ink\);transition-duration:var\(--f-press\)\}/);
 });
 
 test('JS motion stays within 400ms', () => {
