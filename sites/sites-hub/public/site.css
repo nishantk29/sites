@@ -10,6 +10,8 @@
   border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:var(--shadow-lift)}
 .hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
 .hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:30ch;text-wrap:balance}
+/* the heading for the list of sites is only for screen readers; it still sits on the type scale */
+#sites-title{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
 
 /* the sites: one card each, stacked, the whole card is the link (its name is an h3 for heading navigation) */
 .cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--card-gap)}

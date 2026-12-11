@@ -1,7 +1,7 @@
 {
   "name": "Bluff Dice",
   "short_name": "Bluff Dice",
-  "description": "Liar’s dice for 2 to 4 players. Pass one phone around, or play on everyone’s phones.",
+  "description": "Liar’s dice for 2 to 6 players. Pass one phone around, or play on everyone’s phones.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4EFE6",

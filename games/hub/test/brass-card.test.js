@@ -8,7 +8,7 @@ test('Brass Wallet card: visible, links to brasswallet.hatethespurs.com, and the
   assert.ok(b && b.visible, 'brass card is visible');
   assert.equal(b.href, 'https://brasswallet.hatethespurs.com');
   assert.equal(b.name, 'Brass Wallet');
-  assert.equal(b.players, '2 to 4 players');
+  assert.equal(b.players, '2-4 players');
   assert.equal(b.kind, 'helper', 'Brass Wallet is a helper tool, not a game');
   assert.equal(b.kicker, 'Helper tool for Brass: Birmingham');
   const games2 = games.filter((g) => g.visible && g.kind === 'game').map((g) => g.id);

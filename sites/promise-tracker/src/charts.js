@@ -42,7 +42,7 @@ const pct = (v) => `${(Math.round(v * 1000) / 1000)}%`;
 /*
  * The charts below have no viewBox: SVG units are CSS pixels and x positions are
  * percentages of the chart's width. Text therefore renders at its real size on
- * every screen (never shrunk below 12px or blown up), and bars still fill the column.
+ * every screen (never shrunk below 15px or blown up), and bars still fill the column.
  */
 
 /**
@@ -69,7 +69,7 @@ export function progressOverTime(months, { label = 'Promises with progress, by m
   const nice = Math.ceil(max / 10) * 10; const n = Math.max(1, months.length); const bw = 100 / n;
   const y = (v) => top + (H - top - bottom) * (1 - v / nice);
   const steps = [0, nice / 2, nice];
-  const axis = `<svg class="pchart__y" width="36" height="${H}" aria-hidden="true" focusable="false">${steps.map((v) => `<text class="c-ink2" x="30" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="12">${v}</text>`).join('')}</svg>`;
+  const axis = `<svg class="pchart__y" width="36" height="${H}" aria-hidden="true" focusable="false">${steps.map((v) => `<text class="c-ink2" x="30" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="15">${v}</text>`).join('')}</svg>`;
   const grid = steps.map((v) => `<line class="c-hair" x1="0" x2="100%" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>`).join('');
   const cols = months.map((m, i) => {
     let acc = 0; const x = i * bw + bw * 0.18; const w = bw * 0.64;
@@ -77,7 +77,7 @@ export function progressOverTime(months, { label = 'Promises with progress, by m
   }).join('');
   const ticks = monthTicks(months).map((t) => {
     const at = t.i === 0 ? 'x="0" text-anchor="start"' : `x="${pct((t.i + 0.5) * bw)}" text-anchor="middle"`;
-    return `<text class="c-ink2${t.alt ? ' tick-alt' : ''}" ${at} y="${H - 8}" font-size="12">${esc(t.text)}</text>`;
+    return `<text class="c-ink2${t.alt ? ' tick-alt' : ''}" ${at} y="${H - 8}" font-size="15">${esc(t.text)}</text>`;
   }).join('');
   const last = months[months.length - 1];
   const summary = last ? `${label}. At the end of ${monthName(last)}: ${PROGRESS_KEYS.map((k) => `${STATUS_LABEL[k]} ${last[k] || 0}`).join(', ')}.` : `${label}. No months yet.`;

@@ -2,6 +2,7 @@
 // need a browser and a running dev server (`npx wrangler dev` in the game's folder, or any static server of its public/).
 //   BASE      the game's address (default http://localhost:8787)
 //   PW_CHROMIUM  path to a Chromium or Chrome for Testing binary (default: Playwright's own)
+//   PW_ENGINE    webkit to run in WebKit instead of Chromium
 // Playwright comes from the repo's node_modules (or PW_DIR, as scripts/smoke-browser.mjs).
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
@@ -14,7 +15,8 @@ export { assert };
 
 // BROWSER=webkit runs Safari's engine (npx playwright install webkit); BROWSER=brave runs Brave (Chromium) from
 // /Applications; the default is Playwright's Chromium (or PW_CHROMIUM). Nishant uses Safari: run both.
-export const BROWSER = process.env.BROWSER || 'chromium';
+// (PW_ENGINE=webkit is the same as BROWSER=webkit.)
+export const BROWSER = process.env.BROWSER || (process.env.PW_ENGINE === 'webkit' ? 'webkit' : 'chromium');
 export async function launch() {
   if (BROWSER === 'webkit') return webkit.launch();
   if (BROWSER === 'brave') return chromium.launch({ executablePath: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' });

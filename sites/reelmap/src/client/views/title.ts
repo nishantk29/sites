@@ -368,7 +368,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
               : h(
                   'li',
                   null,
-                  h('button', { class: 'cc cc-more', type: 'button', onclick: () => { expanded.add(key); renderList(); } }, `Show ${list.length - CHIP_LIMIT} more`),
+                  h('button', { class: 'nk-btn nk-btn--secondary cc-more', type: 'button', onclick: () => { expanded.add(key); renderList(); } }, `Show ${list.length - CHIP_LIMIT} more`),
                 ),
           ),
         );
