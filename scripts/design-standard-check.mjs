@@ -84,7 +84,7 @@ export function headerLinks(file, text) {
 export function ownHeaderLink(file, text) {
   if (!file.endsWith('.html')) return 0;
   let n = 0;
-  const slot = /\bf-header-(home|help|gn|title|actions)\b/;
+  const slot = /\bf-header-(home|help|gn|title|actions|theme)\b/;
   for (const m of text.matchAll(/<header\b[^>]*class\s*=\s*["'][^"']*\bf-header\b[^"']*["'][^>]*>([\s\S]*?)<\/header>/gi)) {
     for (const a of m[1].matchAll(/<(a|button)\b([^>]*)>/gi)) {
       const cls = /class\s*=\s*["']([^"']*)["']/i.exec(a[2]);

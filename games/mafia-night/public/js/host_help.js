@@ -68,12 +68,18 @@ export function currentStep(view) {
 }
 
 const walk = () => S.ui.hhWalk;
-// Rendered by host.js with the other overlays. First lobby visit opens the walkthrough once per device.
+// Rendered by host.js with the other overlays. The walkthrough never opens by itself: a modal over the add-player form
+// blocked typing (Nishant, 2026-12-10). It opens from the hint below or from Settings ("How hosting works").
 export function hostHelpOverlay(view) {
-  if (!S.ui.hhAuto && view.phase === 'lobby' && !helpSeen(SEEN_KEY)) { S.ui.hhAuto = true; S.ui.hhWalk = { i: 0, dir: 1 }; }
   if (walk()) return walkthrough(WALKTHROUGH, walk().i, { dir: walk().dir });
   if (S.ui.hhSheet) return helpSheet(hostHelp(view, currentStep(view)), { icons: { x: ui('x') } });
   return '';
+}
+// One quiet line at the top of the first lobby, in the page flow (it covers nothing and never takes focus). It goes away
+// for good when dismissed or used.
+export function hostHelpHint(view) {
+  if (view.phase !== 'lobby' || S.ui.hhHintGone || helpSeen(SEEN_KEY)) return '';
+  return `<p class="hh-hint" role="note"><span>First time hosting?</span><button type="button" class="f-btn f-btn--secondary" data-a="hhReplay">How hosting works</button><button type="button" class="f-btn f-btn--secondary icon-only" data-a="hhHintOff" aria-label="Dismiss this tip" title="Dismiss">${ui('x')}</button></p>`;
 }
 export const hostHelpButton = () => helpButton(ui('question'));
 // A row for the settings sheet that replays the walkthrough.
@@ -84,8 +90,9 @@ const done = () => { S.ui.hhWalk = null; markHelpSeen(SEEN_KEY); S.render(); };
 export const HOST_HELP_ACTIONS = {
   openHostHelp() { S.ui.hhSheet = true; S.ui.anim = 'sheet'; S.render(); },
   closeHostHelp() { S.ui.hhSheet = false; S.render(); },
-  hhReplay() { S.ui.hhSheet = false; S.ui.settings = false; S.ui.hhWalk = { i: 0, dir: 1 }; S.ui.anim = 'sheet'; S.render(); },
+  hhReplay() { S.ui.hhHintGone = true; S.ui.hhSheet = false; S.ui.settings = false; S.ui.hhWalk = { i: 0, dir: 1 }; S.ui.anim = 'sheet'; S.render(); },
   hhNext() { const w = walk(); if (!w) return; if (w.i >= WALKTHROUGH.length - 1) return done(); S.ui.hhWalk = { i: w.i + 1, dir: 1 }; S.render(); },
   hhBack() { const w = walk(); if (!w) return; S.ui.hhWalk = { i: Math.max(0, w.i - 1), dir: -1 }; S.render(); },
   hhSkip: done,
+  hhHintOff() { S.ui.hhHintGone = true; markHelpSeen(SEEN_KEY); S.render(); },
 };

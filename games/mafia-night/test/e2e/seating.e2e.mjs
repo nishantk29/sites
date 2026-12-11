@@ -27,26 +27,26 @@ const addNames = async (p, names) => { for (const n of names) { await p.page.loc
 const join = async (code, name) => {
   const p = await phone(browser, srv.base, name); all.push(p);
   await p.goto('/#/join/' + code);
-  const input = p.page.locator('[data-i="joinName"]'); await input.waitFor({ timeout: 10000 });
+  const input = p.page.locator('#rm-join-name'); await input.waitFor({ timeout: 10000 });
   for (let i = 0; i < 3 && (await input.count()); i++) { await input.fill(name).catch(() => {}); await input.press('Enter').catch(() => {}); await input.waitFor({ state: 'detached', timeout: 4000 }).catch(() => {}); }
   return p;
 };
-const rowOf = (p, name) => p.page.locator('.seat-row', { hasText: name });
+const rowOf = (p, name) => p.page.locator('.rm-player', { hasText: name });
 try {
   const host = await phone(browser, srv.base, 'host'); all.push(host);
   await host.goto('/#/');
-  await host.page.locator('[data-a="hostLive"]').click();
+  await host.page.locator('[data-a="hostRow"]').click(); await host.page.locator('#rm-host-name').fill('Asha'); await host.page.keyboard.press('Enter');
   await host.page.waitForFunction(() => /#\/host\/[A-Z]{6}/.test(location.hash), null, { timeout: 15000 });
   const code = await host.page.evaluate(() => location.hash.match(/[A-Z]{6}/)[0]);
   await skipWalk(host);
   const roleNames = await host.page.evaluate(async () => (await import('/js/roles.js')).ROLES.map((r) => r.name));
   const phones = []; for (const n of PHONES) phones.push(await join(code, n));
   await addNames(host, ['Ben', 'Gus']);
-  await host.page.waitForFunction((ns) => ns.every((n) => document.querySelector('.seat-rows')?.innerText.includes(n)), [...PHONES, 'Ben', 'Gus'], { timeout: 15000 });
+  await host.page.waitForFunction((ns) => ns.every((n) => document.querySelector('.rm-players')?.innerText.includes(n)), [...PHONES, 'Ben', 'Gus'], { timeout: 15000 });
 
   // ---- lobby rows ----
-  const where = async (n) => (await rowOf(host, n).locator('.seat-where').innerText()).trim();
-  L.check('five rows: three on their phone, two on this phone', (await host.page.locator('.seat-row').count()) === 5 && (await where('Ana')) === 'On their phone' && (await where('Ben')) === 'This phone' && (await where('Gus')) === 'This phone');
+  const where = async (n) => (await rowOf(host, n).locator('.rm-tag').allInnerTexts()).join(' ').trim();
+  L.check('five rows: three on their phone, two on this phone', (await host.page.locator('.rm-player').count()) === 6 && (await where('Ana')) === 'on their phone' && (await where('Ben')) === 'on the Host phone' && (await where('Gus')) === 'on the Host phone');
   L.check('"Seat on this phone" button is on the Players step', (await host.page.locator('[data-a="addNames"]').innerText()).trim() === 'Seat on this phone');
   await shot(host, 'lobby-390');
   await size(host, 375, 667); await shot(host, 'lobby-375'); L.check('375x667: lobby has no sideways scroll', !(await host.overflow()));
@@ -55,30 +55,30 @@ try {
   await phones[1].page.goto('about:blank'); // Cal's phone goes away: the socket closes
   await wait(host, 800);
   await addNames(host, ['Zed']); // the room only re-counts open sockets on its next broadcast, so an action nudges it
-  await host.page.waitForFunction(() => /Reconnecting/.test(document.querySelector('.seat-rows')?.innerText || ''), null, { timeout: 15000 });
-  L.check('a dropped phone reads "Reconnecting…"', (await where('Cal')) === 'Reconnecting…');
+  await host.page.waitForFunction(() => /phone away/.test(document.querySelector('.rm-players')?.innerText || ''), null, { timeout: 15000 });
+  L.check('a dropped phone reads "Reconnecting…"', /phone away/.test(await where('Cal')));
   await phones[1].goto('/#/join/' + code); // the same phone comes back and rejoins with its saved token
-  await host.page.waitForFunction(() => !/Reconnecting/.test(document.querySelector('.seat-rows')?.innerText || ''), null, { timeout: 20000 });
-  await rowOf(host, 'Zed').locator('.seat-pick').click(); await host.page.locator('[data-a="seatRemove"]').click();
-  await host.page.waitForFunction(() => !document.querySelector('.seat-rows')?.innerText.includes('Zed'));
-  L.check('a seat is removed from its sheet in the lobby', (await host.page.locator('.seat-row').count()) === 5);
+  await host.page.waitForFunction(() => !/phone away/.test(document.querySelector('.rm-players')?.innerText || ''), null, { timeout: 20000 });
+  await rowOf(host, 'Zed').locator('.rm-seat').click(); await host.page.locator('[data-a="seatRemove"]').click();
+  await host.page.waitForFunction(() => !document.querySelector('.rm-players')?.innerText.includes('Zed'));
+  L.check('a seat is removed from its sheet in the lobby', (await host.page.locator('.rm-player').count()) === 6);
 
   // ---- seat sheet: rename, release for takeover, take over, pull back after a confirm ----
-  await rowOf(host, 'Gus').locator('.seat-pick').click(); await host.page.locator('#seat-title').waitFor();
+  await rowOf(host, 'Gus').locator('.rm-seat').click(); await host.page.locator('#seat-title').waitFor();
   await shot(host, 'seat-sheet-390');
   await host.page.locator('[data-i="seatName"]').fill('Gil'); await host.page.locator('[data-a="seatRename"]').click();
-  await host.page.waitForFunction(() => document.querySelector('.seat-rows')?.innerText.includes('Gil'));
+  await host.page.waitForFunction(() => document.querySelector('.rm-players')?.innerText.includes('Gil'));
   L.check('a seat renames from its sheet', (await rowOf(host, 'Gil').count()) === 1 && (await rowOf(host, 'Gus').count()) === 0);
-  await rowOf(host, 'Gil').locator('.seat-pick').click(); await host.page.locator('[data-a="seatRelease"]').click();
-  await host.page.waitForFunction(() => /Open seat/.test(document.querySelector('.seat-rows')?.innerText || ''));
+  await rowOf(host, 'Gil').locator('.rm-seat').click(); await host.page.locator('[data-a="seatRelease"]').click();
+  await host.page.waitForFunction(() => /open seat/.test(document.querySelector('.rm-players')?.innerText || ''));
   const taker = await join(code, 'Gil'); // same name, own phone
-  await host.page.waitForFunction(() => /On their phone/.test([...document.querySelectorAll('.seat-row')].find((r) => /Gil/.test(r.innerText))?.innerText || ''), null, { timeout: 15000 });
-  L.check('someone joining with a released seat’s name takes it over', (await where('Gil')) === 'On their phone' && (await host.page.locator('.seat-row').count()) === 5);
-  await rowOf(host, 'Gil').locator('.seat-pick').click(); await host.page.locator('[data-a="seatPull"]').click();
+  await host.page.waitForFunction(() => /on their phone/.test([...document.querySelectorAll('.rm-player')].find((r) => /Gil/.test(r.innerText))?.innerText || ''), null, { timeout: 15000 });
+  L.check('someone joining with a released seat’s name takes it over', (await where('Gil')) === 'on their phone' && (await host.page.locator('.rm-player').count()) === 6);
+  await rowOf(host, 'Gil').locator('.rm-seat').click(); await host.page.locator('[data-a="seatPull"]').click();
   L.check('moving a seat off a phone asks first', /Move Gil to this phone\?/.test(await host.page.locator('#seat-title').innerText()));
   await shot(host, 'seat-pull-confirm-390');
   await host.page.locator('[data-a="seatLocal"]').click();
-  await host.page.waitForFunction(() => /This phone/.test([...document.querySelectorAll('.seat-row')].find((r) => /Gil/.test(r.innerText))?.innerText || ''));
+  await host.page.waitForFunction(() => /on the Host phone/.test([...document.querySelectorAll('.rm-player')].find((r) => /Gil/.test(r.innerText))?.innerText || ''));
   await taker.page.locator('.gone').waitFor({ timeout: 10000 });
   L.check('the old phone for a moved seat sees nothing of the game', (await taker.page.locator('.gone').count()) === 1 && !/Town|Mafia(?! Night)/.test(await taker.text()));
 
@@ -159,13 +159,13 @@ try {
   L.check('night 1 ran to the morning', await host.page.evaluate(() => /Day 1/.test(document.querySelector('.phase-title')?.textContent || '')), steps + ' steps');
   // ---- One phone: a phone that joined moves to this phone at the deal, and every seat is in the pass queue ----
   const h2 = await phone(browser, srv.base, 'host2'); all.push(h2);
-  await h2.goto('/#/'); await h2.page.locator('[data-a="hostLive"]').click();
+  await h2.goto('/#/'); await h2.page.locator('[data-a="hostRow"]').click(); await h2.page.locator('#rm-host-name').fill('Asha'); await h2.page.keyboard.press('Enter');
   await h2.page.waitForFunction(() => /#\/host\/[A-Z]{6}/.test(location.hash), null, { timeout: 15000 });
   const code2 = await h2.page.evaluate(() => location.hash.match(/[A-Z]{6}/)[0]);
   await skipWalk(h2);
   const solo = await join(code2, 'Uma');
   await addNames(h2, ['Vic', 'Wes', 'Xan', 'Yul']);
-  await h2.page.waitForFunction(() => document.querySelector('.seat-rows')?.innerText.includes('Yul'));
+  await h2.page.waitForFunction(() => document.querySelector('.rm-players')?.innerText.includes('Yul'));
   await next(h2); await next(h2);
   await h2.page.locator('.setup-choice', { hasText: 'One phone' }).click(); await wait(h2, 150);
   L.check('One phone says joined phones move to this phone at the deal', /Uma joined on their own phone.*that seat moves to this phone/.test(await h2.page.locator('.setup-card.is-active .callout').innerText()));

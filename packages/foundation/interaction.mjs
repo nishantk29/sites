@@ -16,7 +16,7 @@
 const LISTS = {
   'f-': {
     raised: ['.f-btn', '.f-tap', '.f-sheet__close', '.f-toggle input'],
-    quiet: ['a.f-row', 'button.f-row', '.f-stepper__btn', '.f-seg__opt', '.f-header-help', '.f-family-link', '.f-help > summary'],
+    quiet: ['a.f-row', 'button.f-row', '.f-stepper__btn', '.f-seg__opt', '.f-header-help', '.f-header-theme', '.f-family-link', '.f-help > summary'],
     field: ['.f-input', '.f-select', '.f-textarea', '.f-search__input'],
     rest: ['.f-box', '.f-hero', '.f-tap'], flat: ['.f-box--flat'],
     ink: 'var(--f-ink)',

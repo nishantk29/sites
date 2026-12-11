@@ -206,3 +206,11 @@ One standard for every room game, drawn by `packages/rooms/public/rooms/views.js
 5. Run `npm run sync-kit` if the kit changed, restamp the app's service worker, and commit.
 
 Do not add new entries to the known list; `node scripts/design-standard-check.mjs --write-known` exists for a deliberate change only.
+
+## Hash-routed games (Mafia Night, Quest Night, The Gilded Chamber)
+
+- The home is a headline card and a few actions. No rules block and no settings form (`homeContent` in `scripts/foundation-check.mjs` fails one); the rules are one tap away under How to play.
+- Enter in the host name or the room code does the same as its button: the focused field is blurred first, so the screen changes with the URL.
+- The Host has the kit's menu (Game home, Settings, Play again, How to play, End game) in the play bar.
+- A game that offers light and dark by hand does it with the header's sun/moon icon (`themeToggle` in the `gk-header` marker, `packages/game-kit/theme.js`); the default follows the system and a tap is remembered on the device.
+- `scripts/hash-games.e2e.mjs` proves these in WebKit at 390 and 1280.

@@ -171,6 +171,17 @@ export function playHelpers(jsFiles) {
   return Object.fromEntries(Object.entries(PLAY_CALLS).map(([rule, fn]) => [rule, imports.some(({ text }) => new RegExp(`\\b${fn}\\(`).test(text)) ? 0 : 1]));
 }
 
+// ---- home content -----------------------------------------------------------------------------------------------------
+// A game's home is a headline card and a few actions: no rules block and no settings form (the rules are one tap away on the help
+// page). Checked for the three hash-routed games so far; the home() function of js/app.js is what is read.
+export const HOME_CHECKED = ['games/mafia-night', 'games/quest-night', 'games/council-night'];
+export function homeContent(jsFiles) {
+  const app = jsFiles.find(({ rel }) => rel === 'js/app.js');
+  const m = app && /\nfunction home\(\) \{([\s\S]*?)\n\}\n/.exec(app.text);
+  if (!m) return 0;
+  return /class="f-rules|<ol class="(?!hq-list)|<select\b|type="checkbox"|f-switch|class="[^"]*settings/i.test(m[1]) ? 1 : 0;
+}
+
 // ---- scanning ---------------------------------------------------------------------------------------------------------
 
 function walk(dir, out = []) {
@@ -232,9 +243,16 @@ export function comparePending(found, pending) {
   return problems;
 }
 
+// The home-content rule, for the apps in HOME_CHECKED (whether or not they are on the template list yet).
+export function scanHomeContent(app, root = ROOT) {
+  const f = join(root, app, 'public/js/app.js');
+  if (!existsSync(f)) return [];
+  return homeContent([{ rel: 'js/app.js', text: readFileSync(f, 'utf8') }]) > 0 ? [{ app, rule: 'home-content', note: 'public/js/app.js' }] : [];
+}
+
 export function checkFoundation(root = ROOT) {
   const { apps } = foundationApps(root);
-  return apps.flatMap((app) => scanFoundation(app, root));
+  return [...apps.flatMap((app) => scanFoundation(app, root)), ...HOME_CHECKED.flatMap((app) => scanHomeContent(app, root))];
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

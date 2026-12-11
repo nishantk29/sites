@@ -87,3 +87,11 @@ a{color:inherit}
   .page:last-child{break-after:auto}
   .sheet{margin:0 auto}
 }
+
+/* On screen the page column never grows past the window: grid children may shrink, and long table cells wrap. */
+@media screen{
+  .print-main{max-width:100%}
+  .print-main > *{min-width:0;max-width:100%}
+  .key .c,.script .cards{white-space:normal}
+  .key,.suggest{table-layout:auto;overflow-wrap:anywhere}
+}

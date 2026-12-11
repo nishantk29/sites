@@ -20,6 +20,8 @@ const DEFAULT_LEGEND = {
 };
 const MAX_WRONG_CLAIMS = 5;
 
+// The words a joiner meets when a room refuses them. Same as MSG in the shared views (public/rooms/views.js); test/lobby-messages.test.js keeps them equal.
+const MSG = { full: 'This room is full.', started: 'That game has already started. Ask the Host to start a new one.', nameTaken: 'Someone already has that name. Add a letter.' };
 const rid = (n = 6) => [...randBytes(n)].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 export function newRoom(code, hostKey) {
@@ -32,13 +34,13 @@ export function newRoom(code, hostKey) {
   };
 }
 
-const cleanName = (s) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
+export const cleanName = (s) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
 
 function addPlayer(room, name, offline) {
   name = cleanName(name);
   if (!name) return { error: 'Enter a name.' };
-  if (room.players.length >= MAX_PLAYERS) return { error: `Room is full (${MAX_PLAYERS} players).` };
-  if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return { error: 'That name is taken.' };
+  if (room.players.length >= MAX_PLAYERS) return { error: MSG.full };
+  if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return { error: MSG.nameTaken };
   const p = { id: 'p' + rid(4), name, token: rid(12), offline: !!offline, roleId: null, card: null, alive: true, tags: [], note: '', wrongClaims: 0 };
   room.players.push(p);
   return { ok: true, player: p };
@@ -107,7 +109,7 @@ export function reduce(room, actor, a) {
     // Taking over a released seat: the same name, on a new phone, in any phase. The seat keeps its secret; the old token stops working.
     const open = ALLOW_SEAT_TAKEOVER && room.players.find((p) => p.open && !p.offline && p.name.toLowerCase() === cleanName(a.name).toLowerCase());
     if (open) { open.open = false; open.token = rid(12); return { ok: true, data: { playerId: open.id, token: open.token } }; }
-    if (room.phase !== 'lobby') return err('The game has already started.');
+    if (room.phase !== 'lobby') return err(MSG.started);
     const r = addPlayer(room, a.name, false);
     return r.error ? r : { ok: true, data: { playerId: r.player.id, token: r.player.token } };
   }
@@ -537,7 +539,7 @@ export function viewForHost(room, connected = new Set()) {
   const over = room.phase === 'over';
   return {
     story: storyOf(room),
-    kind: 'host', code: room.code, gameNo: room.gameNo || 1, nightVersion: room.nightVersion || 1, upgradeNext: room.upgradeNext || null, phase: room.phase, day: room.day, night: room.night, config: { ...room.config, rules: rulesOf(room) }, advanced: advancedOf(room), // effective rules: an old room's stored reveal:true reads as off
+    kind: 'host', code: room.code, hostName: room.hostName || null, gameNo: room.gameNo || 1, nightVersion: room.nightVersion || 1, upgradeNext: room.upgradeNext || null, phase: room.phase, day: room.day, night: room.night, config: { ...room.config, rules: rulesOf(room) }, advanced: advancedOf(room), // effective rules: an old room's stored reveal:true reads as off
     players: room.players.map((p) => ({
       id: p.id, name: p.name, offline: p.offline, open: !!p.open, connected: p.offline || (!p.open && connected.has(p.id)), alive: p.alive,
       roleId: p.roleId, card: p.card, tags: p.tags, note: p.note, target: p.target || null,
@@ -610,7 +612,7 @@ export function viewForPlayer(room, playerId, connected = new Set()) {
   }
   const visible = (q) => over || (rulesOf(room).revealOnDeath && !q.alive && !q.roleHidden);
   return {
-    kind: 'player', code: room.code, gameNo: room.gameNo || 1, phase: room.phase, day: room.day, night: room.night, mode: room.config.mode, theme: room.config.theme || 'city',
+    kind: 'player', code: room.code, hostName: room.hostName || null, gameNo: room.gameNo || 1, phase: room.phase, day: room.day, night: room.night, mode: room.config.mode, theme: room.config.theme || 'city',
     me: {
       id: me.id, name: me.name, alive: me.alive, card: me.card,
       callName: callNo && room.phase !== 'lobby' && (room.config.mode === 'app' || room.phase !== 'dealt') ? `${callNo.family} ${callNo.n}` : null,
