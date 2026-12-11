@@ -3,6 +3,7 @@
 // (Phones / Hybrid / Host-only) and the house rules rebalance, exile, anonVotes and turnTimer. Nothing here is a new rule,
 // so no rulesVersion bump is needed: rooms pin house rules and mode when the deal happens, as before.
 import { TEAMS, MIN_PLAYERS, MAX_PLAYERS } from './rules.js';
+import { startNote } from '../rooms/views.js';
 import { DEFAULT_PRESET_ID, GAVEL_TURN_TIMER, MAX_SAVED_PRESETS, SETUP_FIRST_STEP, MIXED_PIECES_PHONELESS, MIXED_PIECES_ALL_PHONES } from './config-defaults.js';
 
 // The four house rules a preset owns. Applying a preset resets all four, so "no house rules" really means none.
@@ -96,7 +97,7 @@ export function cleanSetup(raw, code, saved = []) {
 // Seating never blocks. Step 4's "Deal" is blocked by the same two things as steps 1 and 2.
 export function stepProblem(step, n, preset, modeIssue = '') {
   if (step === 0 || step === 3) {
-    if (n < MIN_PLAYERS) { const k = MIN_PLAYERS - n; return { reason: `Add ${k} more ${k === 1 ? 'member' : 'members'} to start (${MIN_PLAYERS} minimum).`, fix: { label: 'Add a name', go: step === 0 ? 'add' : 0 } }; }
+    if (n < MIN_PLAYERS) { const k = MIN_PLAYERS - n; return { reason: startNote({ count: n, min: MIN_PLAYERS, max: MAX_PLAYERS, isHost: true }), fix: { label: 'Add a name', go: step === 0 ? 'add' : 0 } }; }
     if (n > MAX_PLAYERS) { const k = n - MAX_PLAYERS; return { reason: `Too many members: ${MAX_PLAYERS} at most. Remove ${k}.`, fix: { label: 'Remove members', go: step === 0 ? 'add' : 0 } }; }
   }
   if ((step === 1 || step === 3) && preset && !presetFits(preset, n)) return { reason: `${preset.name} ${n < preset.min ? `needs ${preset.min}+ players` : `seats up to ${preset.max}`}. Change preset or add players.`, fix: { label: 'Change preset', go: 'presets' } };

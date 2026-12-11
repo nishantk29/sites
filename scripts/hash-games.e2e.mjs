@@ -50,6 +50,7 @@ async function run(game, base, [w, h]) {
     await pr.goto(`${base}/print.html`, { waitUntil: 'networkidle' });
     assert.equal(await pr.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `mafia print ${w}: scrolls sideways`);
   } else {
+    await page.locator('[data-a=goHost]').click();
     const name = page.locator('input[data-i=hostName]');
     await name.fill('Ana'); await name.press('Enter');
     await page.waitForFunction(() => /#\/(play|host)\/[A-Z]{6}/.test(location.hash) && !document.querySelector('input[data-i=hostName]'), null, { timeout: 8000 });

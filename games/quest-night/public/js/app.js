@@ -18,6 +18,7 @@ import { wakeReconnect } from './wake.js';
 import { haptic, createWakeLock, wantsWakeLock, canFullscreen, enterFullscreen } from './device.js';
 import { screenKey, canTransition } from './motion.js';
 import { qrSvg } from './qr.js';
+import { hostStep, joinStep, codeCard, playerRows, startNote, MSG, ask, h, btn } from '../rooms/views.js';
 import { pruneClosedRooms } from './flair.js';
 import { rolesInGame, rolesSeats, rolesSheetBody } from './roles_sheet.js';
 import { setupSteppers, stepMessage } from './steppers.js';
@@ -118,7 +119,7 @@ function render() {
     for (const p of [vt.ready, vt.updateCallbackDone, vt.finished]) p.catch(() => {});
   } catch { clearTimeout(guard); once(); }
 }
-const TITLES = { home: 'Quest Night', rules: 'How to play | Quest Night', faq: 'Questions and answers | Quest Night', screen: 'Table screen | Quest Night' };
+const TITLES = { home: 'Quest Night', hostStep: 'Host a game | Quest Night', joinStep: 'Join a game | Quest Night', rules: 'How to play | Quest Night', faq: 'Questions and answers | Quest Night', screen: 'Table screen | Quest Night' };
 function paint() {
   document.title = S.ended ? 'Game ended | Quest Night' : S.mode === 'play' && S.code ? `Table ${S.code} | Quest Night` : TITLES[S.mode] || 'Quest Night';
   const y = window.scrollY;
@@ -130,6 +131,7 @@ function paint() {
   const oldSheet = $app.querySelector('.tools-sheet'); const oldScrim = $app.querySelector('.tools-scrim');
   try { morph($app, screen()); } catch (e) { console.error(e); crash(); return; }
   toolsMorph(oldSheet, oldScrim);
+  mountSlots();
   mountHostMenu();
   S.ui.fresh = {}; S.ui.flip = false;
   // Same screen: keep the reader's place. New screen: start at the top (playtest feedback, 2026-10-28: "open to the top", card still hidden).
@@ -187,12 +189,14 @@ function screen() {
   if (S.ended) return errorScreen({ ...ENDED.host, icon: 'crown' });
   if (S.fatal) return errorScreen(S.fatal);
   if (S.mode === 'home') return home();
+  if (S.mode === 'hostStep') return entryPage('Host a game');
+  if (S.mode === 'joinStep') return entryPage('Join a game');
   if (S.mode === 'rules') return rulesPage();
   if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Questions and answers');
-  const banner = !S.conn ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status">${ui('wifi-off')} Reconnecting… Your seat and role are kept.${S.connLong ? errorButtons() : ''}</div>` : '';
+  const banner = !S.conn ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status">${ui('wifi-off')} ${MSG.lost}${S.connLong ? errorButtons() : ''}</div>` : '';
   const v = S.view;
   if (!v) {
-    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + `<main id="main" class="f-page f-page--narrow"><div class="f-empty">${art('table')}<p>Joining the table…</p></div></main>`;
+    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin || S.joining) return banner + `<main id="main" class="f-page f-page--narrow"><div class="f-empty">${art('table')}<p>Joining the table…</p></div></main>`;
     return banner + joinForm();
   }
   if (v.kind === 'screen') return banner + tableScreen(v);
@@ -230,19 +234,11 @@ function home() {
       </section>
     </div>
     <div class="f-pane f-pane--side home-paths">
-      <section class="f-box f-card path"><h2 class="f-card__title path-title">Host</h2>
-        <p class="f-muted">Start a room on this phone. You can play too, or sit out and run the game. Everyone else joins with the 6-letter code.</p>
-        <div class="f-field"><label class="f-label" for="host-name">Your name</label><input id="host-name" class="f-input" data-i="hostName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.hostName || store.get(`${KEY}.name`) || '')}"></div>
-        <button type="button" class="f-btn f-btn--primary" data-a="host">Host</button>
+      <section class="f-box f-card path home-actions">
+        <button type="button" class="f-btn f-btn--primary" data-a="goHost">Host a game</button>
+        <button type="button" class="f-btn f-btn--secondary" data-a="goJoinStep">Join a game</button>
         ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Back to table <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary ico" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget table ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}</section>
-      <section class="f-box f-card path"><h2 class="f-card__title path-title">Join</h2>
-        <div class="f-field"><label class="f-label" for="join-code">Room code</label><input id="join-code" class="f-input code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></div>
-        <button type="button" class="f-btn f-btn--secondary" data-a="goJoin">Join</button></section>
-      <ul class="f-list home-links">
-        <li><a class="f-row" href="#/rules"><span class="f-row__main">How to play</span><span class="f-row__meta">Steps, table sizes, roles</span></a></li>
-        <li><a class="f-row" href="#/faq"><span class="f-row__main">Questions and answers</span><span class="f-row__meta">What each role does</span></a></li>
-        <li><a class="f-row" href="/print.html" target="_blank" rel="noopener"><span class="f-row__main">Print the card guide</span><span class="f-row__meta">For a regular deck</span></a></li>
-      </ul>
+      <ul class="f-list home-links"><li><a class="f-row" href="#/rules"><span class="f-row__main">How to play</span><span class="f-row__meta">Steps, table sizes, roles</span></a></li></ul>
     </div>
   </main>`;
 }
@@ -284,12 +280,9 @@ function rulesPage() {
   </main>`;
 }
 
-function joinForm() {
-  return `<main id="main" class="f-page f-page--narrow join"><h1 class="f-h1">Join table <span class="code">${esc(S.code)}</span></h1>
-    <section class="f-box f-card"><div class="f-field"><label class="f-label" for="join-name">Your name</label><input id="join-name" class="f-input" data-i="joinName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.joinName || store.get(`${KEY}.name`) || '')}"></div>
-    <button type="button" class="f-btn f-btn--primary" data-a="join">Join</button>
-    <p class="f-muted">If the game has started, you’ll watch unless the Host opens a seat for you. <a href="#/">Back</a></p></section></main>`;
-}
+// Host a game and Join a game are the shared views (rooms/views.js), mounted into a slot (see "slots" below).
+const entryPage = (title) => `<main id="main" class="f-wrap rm-entrypage"><div class="f-pane f-pane--lead"><h1 class="sr-only">${esc(title)}</h1><div class="rm-slot" data-slot="entry"></div></div></main>`;
+function joinForm() { return entryPage(S.code ? `Join room ${S.code}` : 'Join a game'); }
 
 // Phase badges use the icons drawn for Quest Night (art.js), not the stock set.
 const PHASE = { lobby: ['Lobby', 'table'], reveal: ['Secret cards', 'good'], propose: ['Picking a party', 'crown'], vote: ['Vote', 'approve'],
@@ -346,18 +339,11 @@ const HOUSE = [
   ['sitOut', 'Host sits out', 'The Host doesn’t get a card and sees the whole deal on their own phone.'],
 ];
 function lobbyPlain(v) {
-  const me = v.me; const seatedP = v.players.filter((p) => !p.watch); const n = seatedP.length; const host = me.host;
-  const link = `${location.origin}/#/play/${v.code}`;
+  const n = v.players.filter((p) => !p.watch).length;
   const list = roleList(Math.max(5, Math.min(10, n)), v.settings);
-  const status = n < MIN_PLAYERS ? `<p class="note is-warn">${ui('info')} ${MIN_PLAYERS - n} more to start (5 to 10 players).</p>`
-    : list.error ? `<p class="note is-warn">${ui('warning')} ${esc(list.error)}</p>`
-      : `<p class="note">${ui('check')} ${n - EVIL_COUNT[n]} Loyal and ${EVIL_COUNT[n]} Evil. Parties of ${QUEST_SIZES[n].join(', ')}${n >= 7 ? ' (quest 4 needs two Sabotage cards)' : ''}.</p>`;
-  const balance = n >= 5 && !list.error ? balanceTips(n, v.settings) : '';
-  const seats = v.players.map((p, i) => `<li><span class="n">${p.watch ? '–' : i + 1}</span><span class="dot ${p.online || p.phoneless ? 'on' : ''}" title="${p.phoneless ? 'No phone' : p.online ? 'Connected' : 'Not connected'}"></span>
-      <span class="who">${esc(p.name)}${p.host ? ' <small class="muted">Host</small>' : ''}${p.watch ? ' <small class="muted">watching</small>' : ''}${p.phoneless ? ' <small class="muted">no phone</small>' : ''}${p.id === me.id ? ' <small class="muted">you</small>' : ''}</span>
-      ${host ? `<button class="f-btn f-btn--secondary ico" data-a="move" data-id="${p.id}" data-dir="up" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>${ui('caret-down', 'flip-up')}</button>
-      <button class="f-btn f-btn--secondary ico" data-a="move" data-id="${p.id}" data-dir="down" aria-label="Move ${esc(p.name)} down" ${i === v.players.length - 1 ? 'disabled' : ''}>${ui('caret-down')}</button>
-      ${p.host ? '' : `<button class="f-btn f-btn--secondary ico" data-a="kick" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ui('x')}</button>`}` : ''}</li>`).join('');
+  const status = n < MIN_PLAYERS ? '' : list.error ? `<p class="note is-warn">${ui('warning')} ${esc(list.error)}</p>`
+    : `<p class="note">${ui('check')} ${n - EVIL_COUNT[n]} Loyal and ${EVIL_COUNT[n]} Evil. Parties of ${QUEST_SIZES[n].join(', ')}${n >= 7 ? ' (quest 4 needs two Sabotage cards)' : ''}.</p>`;
+  const host = false;
   const opts = steppersHtml(n, v.settings, host);
   const m = v.mode;
   const modes = MODES.map(([k, t, d]) => `<label class="toggle radio ${m.play === k ? 'is-on' : ''}"><input type="radio" name="play" data-a="modeSet" data-k="play" value="${k}" ${m.play === k ? 'checked' : ''} ${host ? '' : 'disabled'}><span><b>${t}</b><span class="muted">${d}</span></span></label>`).join('');
@@ -365,16 +351,11 @@ function lobbyPlain(v) {
   const house = HOUSE.map(([k, t, d]) => `<label class="toggle ${v.house[k] ? 'is-on' : ''}"><input type="checkbox" data-a="houseSet" data-k="${k}" ${v.house[k] ? 'checked' : ''} ${host ? '' : 'disabled'}><span><b>${t}</b><span class="muted">${d}</span></span></label>`).join('');
   const sel = (k, opts2) => `<select class="f-select" data-a="houseSel" data-k="${k}" ${host ? '' : 'disabled'}>${opts2.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const guide = m.roles === 'physical' && n >= 5 && !list.error ? cardGuideBlock(n, v.settings, v.house) : '';
-  return `<section class="join-code"><p class="muted">Room code</p><p class="room-code">${esc(v.code)}</p>
-      <p class="muted join-link">${esc(link)}</p>
-      ${host ? `<button type="button" class="qr-tap" data-a="qrFull" data-link="${esc(link)}" data-code="${esc(v.code)}" aria-label="Show the join QR code full screen">${qrSvg(link, `QR code to join room ${v.code}`)}<span>Full screen</span></button>` : ''}
-      <div class="f-btn-row"><button class="f-btn f-btn--secondary" data-a="copy" data-link="${esc(link)}">${ui('copy')} Copy link</button>
-      ${navigator.share ? `<button class="f-btn f-btn--secondary" data-a="share" data-link="${esc(link)}">Share</button>` : ''}</div></section>
-    <section class="stage"><h2 class="block-title">At the table (${n})</h2>
-      <p class="muted">The crown moves in seat order. ${host ? 'Match it to how everyone is sitting.' : ''}</p>
-      <ul class="seat-list">${seats}</ul>${status}${balance}
-      ${host ? `<div class="add-seat"><label class="f-field"><span class="f-label">Add a seat without a phone</span><input class="f-input" data-i="seatName" maxlength="20" placeholder="Name" enterkeyhint="done" value="${esc(S.ui.draft.seatName || '')}"></label><button class="f-btn f-btn--secondary" data-a="addSeat">Add seat</button></div>
-      <div class="f-btn-row"><button class="f-btn f-btn--secondary" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button></div>` : ''}</section>
+  return `<div class="rm rm-step"><div class="rm-slot" data-slot="code"></div>
+      <h2 class="rm-title">Players (${n} of ${MAX_PLAYERS})</h2>
+      <div class="rm-slot" data-slot="players"></div>
+      <p class="rm-status" role="status">${esc(startNote({ count: n, min: MIN_PLAYERS, max: MAX_PLAYERS, isHost: false }))}</p></div>
+    ${status}
     <section class="stage"><h2 class="block-title">How you’re playing</h2><div class="settings">${modes}</div>${pieces}
       ${m.play !== 'phone' ? `<p class="muted">Real cards: <a href="/print.html" target="_blank" rel="noopener">print the card guide or the Quest Night cards</a>. The Host enters anything physical and never sees a secret.</p>` : ''}</section>
     <section class="stage"><h2 class="block-title">Special roles</h2>${host ? '' : '<p class="muted">The Host picks these.</p>'}
@@ -385,8 +366,7 @@ function lobbyPlain(v) {
       <label class="toggle"><span><b>Vote reveal delay</b><span class="muted">A short pause before the votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 s'], [5, '5 s']])}</label>
       <label class="toggle"><span><b>First leader</b><span class="muted">Who wears the crown first.</span></span>${sel('firstLeader', [['random', 'Random'], ['host', 'The Host']])}</label></div></section>
     ${guide}
-    ${host ? `<div class="sticky-act"><button class="f-btn f-btn--primary${n < 5 || list.error ? " is-off" : ""}" data-a="start"${n < 5 || list.error ? " aria-disabled=\"true\"" : ""}>${m.roles === 'app' ? `Deal ${n} roles` : 'Start game'}</button></div>`
-    : '<div class="empty">Waiting for the Host to start…</div>'}`;
+    <div class="rm rm-step"><div class="rm-slot" data-slot="leave"></div></div>`;
 }
 
 // ---------------------------------------------------------------- setup carousel (host): Players, Preset, Seating, Deal
@@ -397,8 +377,9 @@ const setupCtx = (v) => {
   const setup = setupFor(v);
   const n = v.players.filter((p) => !p.watch).length;
   const st = setupState(v, S.saved, setup);
+  const status = st.problems[0]?.text || `Everyone in? Tap Next to pick roles. This game takes ${MIN_PLAYERS} to ${MAX_PLAYERS} players.`;
   const seating = setup.seatingChosen && setup.seating ? setup.seating : defaultSeating(v.players);
-  return { v, esc, ui, glyph, st, n, step: setup.step, seating, advanced: setup.advancedOpen, draft: S.ui.draft, link: `${location.origin}/#/play/${v.code}`, dir: S.ui.slide || '',
+  return { v, esc, ui, glyph, st, n, status, step: setup.step, seating, advanced: setup.advancedOpen, draft: S.ui.draft, link: `${location.origin}/#/play/${v.code}`, dir: S.ui.slide || '',
     advancedHtml: advancedBlock(v, n), advSummary: !v.house.turnTimer && !houseCount(v) ? 'Classic rules, no timer' : `${TIMER_TEXT[v.house.turnTimer] || 'no phase timer'}, ${houseCount(v)} house ${houseCount(v) === 1 ? 'rule' : 'rules'} on`,
     saved: S.saved, savedList: S.saved.map(savedPreset), pickedId: st.preset?.id || null, steppers: steppersHtml(n, v.settings, true) };
 };
@@ -429,6 +410,70 @@ function advancedBlock(v, n) {
     ${m.play !== 'phone' ? '<p class="muted">Real cards: <a href="/print.html" target="_blank" rel="noopener">print the card guide or the Quest Night cards</a>. The Host enters anything physical and never sees a secret.</p>' : ''}
     <h3 class="cs-adv-h">Seat order</h3><p class="muted">The crown moves in seat order. Match it to how everyone is sitting.</p>
     <ul class="seat-list">${seats}</ul><div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="shuffleSeats">${ui('shuffle')} Shuffle seats</button></div>${guide}`;
+}
+
+// ---- the shared host, join and lobby views (rooms/views.js, the one standard) ----------------------------------------------
+// The views are DOM nodes; this page is markup that morph() patches. A page leaves an empty <div class="rm-slot" data-slot="x">
+// and paint() fills it after morph, with a cached node when nothing it shows has changed (so a form keeps what is typed).
+const nodeCache = new Map();
+const cachedNode = (name, key, build) => { const c = nodeCache.get(name); if (c && c.key === key) return c.node; const node = build(); nodeCache.set(name, { key, node }); return node; };
+const joinLink = (code) => `${location.origin}/#/play/${code}`;
+const lobbyRows = (v) => v.players.map((p) => ({ id: p.id, name: p.name, host: p.host, me: p.id === v.me?.id, away: !p.online && !p.phoneless,
+  tag: p.watch ? (p.host ? 'sits out' : 'watching') : p.phoneless ? 'no phone' : null }));
+function entryNode() {
+  const draft = S.ui.draft; const err = S.entryErr || '';
+  if (S.mode === 'hostStep') {
+    return cachedNode('entry', `host|${S.busy}|${err}`, () => {
+      const node = hostStep({ name: draft.hostName ?? store.get(`${KEY}.name`) ?? '', busy: S.busy, error: err, onSubmit: createRoom, onBack: () => { location.hash = '#/'; },
+        note: 'You can play too, or sit out and run the game. Everyone else joins on their own phone with a 6-letter code.' });
+      node.querySelector('#rm-host-name').dataset.i = 'hostName';
+      return node;
+    });
+  }
+  const code = S.mode === 'play' ? S.code : null;
+  return cachedNode('entry', `join|${code}|${S.busy}|${err}`, () => {
+    const node = joinStep({ code, codeValue: draft.joinCode || '', name: draft.joinName ?? store.get(`${KEY}.name`) ?? '', busy: S.busy, error: err, onSubmit: submitJoin, onBack: () => { location.hash = '#/'; } });
+    node.querySelector('#rm-join-name').dataset.i = 'joinName';
+    const c = node.querySelector('#rm-join-code'); if (c) c.dataset.i = 'joinCode';
+    node.querySelector('form').insertBefore(h('p', { class: 'rm-note' }, 'If the game has started, you’ll watch unless the Host opens a seat for you.'), node.querySelector('button[type=submit]'));
+    return node;
+  });
+}
+const SLOTS = {
+  entry: entryNode,
+  code: () => { const v = S.view; if (!v) return null; return cachedNode('code', v.code, () => codeCard({ code: v.code, url: joinLink(v.code), gameName: 'Quest Night' })); },
+  players: () => { const v = S.view; if (!v) return null; const host = !!v.me?.host; const rows = lobbyRows(v);
+    return cachedNode('players', JSON.stringify([rows, host]), () => playerRows(rows, { onRemove: host ? (p) => send({ type: 'kick', id: p.id }) : null })); },
+  leave: () => { const v = S.view; if (!v) return null;
+    return cachedNode('leave', `${v.code}|${v.me?.host}`, () => btn('Leave game', async () => {
+      const host = !!S.view?.me?.host;
+      if (!(await ask({ title: 'Leave this game?', body: host ? 'The room stays open. Come back from the home screen with Back to table.' : 'Your seat is given up.', ok: 'Leave', danger: true }))) return;
+      if (!host) { send({ type: 'leave' }); store.del(`${KEY}.player.${S.code}`); }
+      setTimeout(() => { location.hash = '#/'; }, host ? 0 : 150);
+    })); },
+};
+function mountSlots() { for (const el of $app.querySelectorAll('[data-slot]')) { const node = SLOTS[el.dataset.slot]?.(); if (node && el.firstChild !== node) el.replaceChildren(node); } }
+
+// Host: make the room, then the room's own page opens (the hash changes, so the focused field is let go first).
+async function createRoom(name) {
+  leaveField(); store.set(`${KEY}.name`, name); S.ui.draft.hostName = name; S.busy = true; S.entryErr = ''; render();
+  const r = await fetch('/api/create', { method: 'POST' }).then((x) => x.json()).catch(() => ({ error: MSG.offline }));
+  S.busy = false;
+  if (r.error || !r.code) { S.entryErr = r.error === MSG.offline ? MSG.offline : MSG.noRoom; render(); return; }
+  store.set(`${KEY}.host.${r.code}`, r.hostKey);
+  sessionStorage.setItem(`${KEY}.pendingJoin`, name);
+  location.hash = `#/play/${r.code}`;
+}
+// Join: the code field (or the code from the link) and the name. A code with no room says so here, in the form.
+async function submitJoin(code, name) {
+  leaveField(); store.set(`${KEY}.name`, name); S.ui.draft.joinName = name; S.ui.draft.joinCode = code; S.entryErr = '';
+  if (S.mode === 'play' && S.code === code) { S.joining = true; render(); rawSend({ type: 'hello', join: name, hostKey: store.get(`${KEY}.host.${code}`) || undefined }); return; } // from a link: the room is already open
+  S.busy = true; render();
+  const ex = await fetch(`/api/room/${code}`).then((r) => (r.ok ? r.json() : null)).then((j) => (j ? j.exists === true : false), () => null).catch(() => null);
+  S.busy = false;
+  if (ex !== true) { S.entryErr = ex === null ? MSG.offline : MSG.notFound(code); render(); return; }
+  sessionStorage.setItem(`${KEY}.pendingJoin`, name);
+  location.hash = `#/play/${code}`;
 }
 
 // ---- carousel actions
@@ -869,15 +914,15 @@ function wsTransport(code, asScreen) {
     ws.onopen = () => { if (s !== ws) return s.close(); tries = 0; S.conn = true; S.connLong = false; clearTimeout(longTimer); longTimer = null; const c = creds();
       if (asScreen) ws.send(JSON.stringify({ type: 'hello', screen: true }));
       else if (c) ws.send(JSON.stringify({ type: 'hello', ...c }));
-      else if (S.pendingJoin) { ws.send(JSON.stringify({ type: 'hello', join: S.pendingJoin, hostKey: store.get(`${KEY}.host.${code}`) || undefined })); S.pendingJoin = null; }
+      else if (S.pendingJoin) { ws.send(JSON.stringify({ type: 'hello', join: S.pendingJoin, hostKey: store.get(`${KEY}.host.${code}`) || undefined })); S.pendingJoin = null; S.joining = true; }
       render(); };
     ws.onmessage = (ev) => {
       let m; try { m = JSON.parse(ev.data); } catch { return; }
       if (m.type === 'view') onView(m.view);
       else if (m.type === 'gameover') onGameOver(m);
-      else if (m.type === 'error') toast(m.error);
+      else if (m.type === 'error') { if (S.view) toast(m.error); else { S.joining = false; S.entryErr = m.error; S.ui.draft.joinCode = code; render(); } }
       else if (m.type === 'stepped') toast(m.host ? `${m.dir === 'undo' ? 'Undone' : 'Redone'}: ${m.label}` : m.dir === 'undo' ? 'The host went back a step.' : 'The host redid a step.');
-      else if (m.type === 'joined') store.set(`${KEY}.player.${code}`, JSON.stringify({ playerId: m.playerId, token: m.token }));
+      else if (m.type === 'joined') { S.joining = false; S.entryErr = ''; store.set(`${KEY}.player.${code}`, JSON.stringify({ playerId: m.playerId, token: m.token })); }
       else if (m.type === 'closed') { closed = true; store.del(`${KEY}.player.${code}`); store.del(`${KEY}.host.${code}`); S.ended = true; S.view = null; render(); }
       else if (m.type === 'fatal') { if (m.clear) { store.del(`${KEY}.player.${code}`); S.view = null; toast(m.error); render(); } else { closed = true; S.fatal = /expired/i.test(m.error) ? FATAL.gone : FATAL.closed; render(); } }
     };
@@ -951,18 +996,21 @@ function mountHostMenu() {
 // ---------------------------------------------------------------- routing
 async function route() {
   leaveField();
+  S.entryErr = ''; S.busy = false; S.joining = false;
   S.transport?.close(); S.transport = null; S.view = null; S.ui.toolsOpen = false; fx.closeVictory(); S.fatal = null; S.ended = false; S.pruned = false; S.conn = true; S.connLong = false; rv.hide(); S.ui.showCard = false;
   const [kind, arg] = location.hash.replace(/^#\/?/, '').split('/');
   if ((kind === 'play' || kind === 'join' || kind === 'screen') && /^[A-Za-z]{6}$/.test(arg || '')) {
     S.mode = kind === 'screen' ? 'screen' : 'play'; S.code = arg.toUpperCase();
     const ex = await fetch(`/api/room/${S.code}`).then((r) => (r.ok ? r.json() : null)).then((j) => j?.exists === true).catch(() => false);
-    if (!ex) { store.del(`${KEY}.player.${S.code}`); S.fatal = FATAL.noRoom(S.code); }
+    if (!ex) { store.del(`${KEY}.player.${S.code}`); S.fatal = FATAL.noRoom(S.code); S.pendingJoin = null; sessionStorage.removeItem(`${KEY}.pendingJoin`); }
     else {
       S.pendingJoin = sessionStorage.getItem(`${KEY}.pendingJoin`);
       sessionStorage.removeItem(`${KEY}.pendingJoin`);
       S.transport = wsTransport(S.code, S.mode === 'screen');
     }
-  } else if (kind === 'rules') S.mode = 'rules';
+  } else if (kind === 'host') S.mode = 'hostStep';
+  else if (kind === 'join') S.mode = 'joinStep';
+  else if (kind === 'rules') S.mode = 'rules';
   else if (kind === 'faq') S.mode = 'faq';
   else S.mode = 'home';
   render();
@@ -990,8 +1038,7 @@ $app.addEventListener('input', (e) => { const k = e.target.dataset.i; if (k) S.u
 $app.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter') return;
   const k = e.target.dataset.i;
-  if (k === 'hostName') act('host'); else if (k === 'joinCode') act('goJoin'); else if (k === 'joinName') act('join');
-  else if (k === 'chat') { e.preventDefault(); T.handle('chat'); } else if (k === 'seatName') act('addSeat');
+  if (k === 'chat') { e.preventDefault(); T.handle('chat'); } else if (k === 'seatName') act('addSeat');
 });
 $app.addEventListener('submit', (e) => e.preventDefault());
 $app.addEventListener('change', (e) => {
@@ -1045,32 +1092,9 @@ function restartAsk() {
 async function act(a, el) {
   const d = el?.dataset || {};
   switch (a) {
-    case 'host': {
-      const name = (S.ui.draft.hostName ?? store.get(`${KEY}.name`) ?? '').trim();
-      if (!name) { toast('Type your name first.'); return; }
-      store.set(`${KEY}.name`, name);
-      const r = await fetch('/api/create', { method: 'POST' }).then((x) => x.json()).catch(() => ({ error: 'Couldn’t reach the server. Check your connection and try again.' }));
-      if (r.error) { toast(r.error); return; }
-      store.set(`${KEY}.host.${r.code}`, r.hostKey);
-      sessionStorage.setItem(`${KEY}.pendingJoin`, name);
-      leaveField();
-      location.hash = `#/play/${r.code}`;
-      return;
-    }
+    case 'goHost': location.hash = '#/host'; return;
+    case 'goJoinStep': location.hash = '#/join'; return;
     case 'forgetRoom': store.del(`${KEY}.player.${d.v}`); store.del(`${KEY}.host.${d.v}`); el.closest('.resume-row')?.remove(); return;
-    case 'goJoin': {
-      const c = (S.ui.draft.joinCode || '').trim().toUpperCase();
-      if (!/^[A-Z]{6}$/.test(c)) { toast('Room codes are 6 letters.'); return; }
-      leaveField();
-      location.hash = `#/play/${c}`; return;
-    }
-    case 'join': {
-      leaveField();
-      const name = (S.ui.draft.joinName ?? store.get(`${KEY}.name`) ?? '').trim();
-      if (!name) { toast('Type your name first.'); return; }
-      store.set(`${KEY}.name`, name);
-      rawSend({ type: 'hello', join: name, hostKey: store.get(`${KEY}.host.${S.code}`) || undefined }); return;
-    }
     case 'addSeat': { const n = (S.ui.draft.seatName || '').trim(); if (!n) { toast('Type a name for the seat.'); return; } send({ type: 'addSeat', name: n }); S.ui.draft.seatName = ''; document.activeElement?.blur?.(); return; }
     case 'copy': try { await navigator.clipboard.writeText(d.link); toast('Invite link copied.'); } catch { toast(d.link); } return;
     case 'share': try { await navigator.share({ title: 'Quest Night', text: 'Join my Quest Night table', url: d.link }); } catch { /* cancelled */ } return;
