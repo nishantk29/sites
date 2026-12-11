@@ -8,7 +8,9 @@
 //   the Host starts; the guest is in the game; reloading the Host and then the guest brings each back to the same room
 import { launch, openPhone, tap, BASE, assert, reload } from './e2e-lib.mjs';
 
-export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, hostSettings = async () => {}, guestSees = async () => {}, inGame = async (page) => (await page.locator('.rm-qr').count()) === 0, guests = 1, codeLen = 6, beforeStart = async () => {}, joinPath = (code) => `/?room=${code}`, start = null }) {
+// `hostPlays: false` (Clue Board, Mafia Night): the Host judges and is not listed or counted. `countListed: true` asserts that the
+// "Players (n of max)" heading equals the number of player rows, on every lobby the flow looks at.
+export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, hostSettings = async () => {}, guestSees = async () => {}, inGame = async (page) => (await page.locator('.rm-qr').count()) === 0, guests = 1, codeLen = 6, beforeStart = async () => {}, joinPath = (code) => `/?room=${code}`, start = null, hostPlays = true, countListed = false }) {
   const startRe = startLabel instanceof RegExp ? startLabel : new RegExp(`^\\s*${startLabel}\\s*$`);
   const browser = await launch();
   const host = await openPhone(browser, { url: BASE });
@@ -44,9 +46,21 @@ export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, host
   for (const [who, page] of [['host', host], ['guest', guest]]) {
     await page.locator('.rm-player', { hasText: 'Ben' }).waitFor({ timeout: 8000 });
     const names = await page.locator('.rm-player .rm-name').allInnerTexts();
-    assert.ok(names.includes('Asha') && names.includes('Ben'), `the ${who}'s lobby lists both players`);
-    assert.equal(await page.locator('.rm-player .rm-tag', { hasText: 'This phone' }).count(), 1, `${who}: one "This phone" tag`);
-    assert.equal(await page.locator('.rm-badge', { hasText: 'Host' }).count(), 1, `${who}: one Host badge`);
+    if (hostPlays) {
+      assert.ok(names.includes('Asha') && names.includes('Ben'), `the ${who}'s lobby lists both players`);
+      assert.equal(await page.locator('.rm-player .rm-tag', { hasText: 'This phone' }).count(), 1, `${who}: one "This phone" tag`);
+      assert.equal(await page.locator('.rm-badge', { hasText: 'Host' }).count(), 1, `${who}: one Host badge`);
+    } else {
+      assert.ok(names.includes('Ben') && !names.includes('Asha'), `the ${who}'s lobby lists the players, not the Host who judges`);
+      assert.equal(await page.locator('.rm-badge', { hasText: 'Host' }).count(), 0, `${who}: no Host row, so no Host badge`);
+    }
+    if (countListed) {
+      // the heading's number is the number of rows under it (Clue Board and Mafia Night list only the people who play)
+      const heading = (await page.locator('.rm-side .rm-title').first().innerText()).trim();
+      const m = heading.match(/^Players \((\d+) of \d+\)$/);
+      assert.ok(m, `${who}: the heading counts players, got "${heading}"`);
+      assert.equal(Number(m[1]), await page.locator('.rm-side .rm-player').count(), `${who}: the heading's count equals the players listed`);
+    }
     const small = await page.evaluate(() => [...document.querySelectorAll('.rm *')].filter((e) => e.children.length === 0 && e.textContent.trim() && getComputedStyle(e).display !== 'none' && parseFloat(getComputedStyle(e).fontSize) < 15).map((e) => e.className + ':' + e.textContent.trim().slice(0, 20)));
     assert.deepEqual(small, [], `${who}: nothing under 15px in the lobby`);
   }

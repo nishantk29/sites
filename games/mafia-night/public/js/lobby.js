@@ -24,7 +24,6 @@ function cardFor(code) {
   return cards.get(code);
 }
 
-const hostRow = (v) => ({ id: 'host', name: v.hostName || 'Host', host: true, me: S.mode === 'host' });
 // Seats the Host added by name play on the Host's phone: the row says so (the tag "This phone" is the Host's own row).
 const seatTag = (p) => { const w = whereOf(p); return w === 'local' ? 'on the Host phone' : w === 'open' ? 'open seat' : w === 'remote' ? 'on their phone' : w === 'dropped' ? 'phone away' : null; };
 const seatNode = (p) => h('button', { type: 'button', class: 'f-btn f-btn--secondary rm-seat', 'data-a': 'seatOpen', 'data-id': p.id, 'aria-label': `Seat options for ${p.name}` }, 'Seat');
@@ -32,20 +31,23 @@ const seatNode = (p) => h('button', { type: 'button', class: 'f-btn f-btn--secon
 // ---- the Host's lobby: step 1 of the setup ("Who's playing?") ---------------------------------------------------------------
 function hostLobby() {
   const v = S.view; const n = v.players.length;
-  const rows = [hostRow(v), ...v.players.map((p) => ({ id: p.id, name: p.name, away: whereOf(p) === 'dropped', tag: seatTag(p), node: seatNode(p) }))];
+  // The Host runs the night and does not play, so the Host is not listed: the heading counts exactly the rows below it.
+  const rows = v.players.map((p) => ({ id: p.id, name: p.name, away: whereOf(p) === 'dropped', tag: seatTag(p), node: seatNode(p) }));
   const status = h('p', { class: 'rm-status', role: 'status', id: 'setup-why' }, startNote({ count: n, min: v.limits.min, max: v.limits.max, isHost: true, reason: 'Everyone in? Tap Next to pick the roles.' }));
   return h('div', { class: 'rm rm-lobby rm-lobby--setup' },
     h('div', { class: 'rm-lead' }, cardFor(v.code)),
     h('div', { class: 'rm-side' },
       h('h3', { class: 'rm-title' }, `Players (${n} of ${v.limits.max})`),
       playerRows(rows, { onRemove: (p) => S.send({ type: 'removePlayer', playerId: p.id }) }),
+      h('p', { class: 'rm-note' }, 'You run the night and don’t play, so you aren’t in the count.'),
       status));
 }
 
 // ---- a player's lobby: the shared lobby, before the deal -------------------------------------------------------------------
 function playerLobby() {
   const v = S.view; const me = v.me; const n = v.players.length;
-  const players = [{ id: 'host', name: v.hostName || 'Host', host: true }, ...v.players.map((p) => ({ id: p.id, name: p.name, me: p.id === me.id, away: !p.connected }))];
+  // The Host does not play, so only the players are listed; the heading counts those rows.
+  const players = v.players.map((p) => ({ id: p.id, name: p.name, me: p.id === me.id, away: !p.connected }));
   return lobbyView({
     code: v.code, url: joinUrl(location.origin, v.code), gameName: 'Mafia Night', players, count: n, min: MIN_PLAYERS, max: MAX_PLAYERS, isHost: false,
     countLabel: `Players (${n} of ${MAX_PLAYERS})`, blurb: `You’re in, ${me.name}. The Host deals the roles when everyone is in.`,

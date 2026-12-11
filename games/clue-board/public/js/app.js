@@ -217,14 +217,16 @@ function roomLobby() {
     h('p', { class: 'muted', role: 'status' }, freshLine(S.freshState)),
     btn('Edit clues', () => { S.screen = 'editor'; render(); }),
     h('p', { class: 'muted' }, `To show the board on a TV, open ${location.origin}/#tv=${code} on a laptop connected to it. The TV never shows an answer.`));
-  const players = L.players.map((p) => ({ id: p.id, name: p.name, host: p.host, me: p.id === st.me?.id, away: !p.connected, waiting: p.waiting, tag: p.host ? 'judges, does not play' : null,
-    node: teams && !p.host ? h('select', { 'aria-label': `Team for ${p.name}`, disabled: !host && p.id !== st.me?.id, onchange: (e) => api.send({ type: 'team', id: p.id, team: Number(e.target.value) }) },
+  // The Host judges and does not play, so the Host is not listed: the heading counts exactly the rows below it.
+  const seatedPlayers = L.players.filter((p) => !p.host);
+  const players = seatedPlayers.map((p) => ({ id: p.id, name: p.name, me: p.id === st.me?.id, away: !p.connected, waiting: p.waiting,
+    node: teams ? h('select', { 'aria-label': `Team for ${p.name}`, disabled: !host && p.id !== st.me?.id, onchange: (e) => api.send({ type: 'team', id: p.id, team: Number(e.target.value) }) },
       [...Array(L.settings.teams).keys()].map((i) => h('option', { value: i + 1, selected: p.team === i + 1 }, `Team ${i + 1}`))) : null }));
-  const seated = L.players.filter((p) => !p.host).length;
+  const seated = seatedPlayers.length;
   const view = lobbyView({
     code, url: joinUrl(code), gameName: 'Clue Board', players, count: seated, min: 2, max: MAX_PLAYERS, isHost: host,
     settings: host ? settings : null, countLabel: `Players (${seated} of ${MAX_PLAYERS})`, bar: roomBar(shim()), error: S.error,
-    blurb: host ? null : `You’re in room ${code}. The game starts when the Host taps Start game.`,
+    blurb: host ? 'You judge the answers and don’t play, so you aren’t in the count.' : `You’re in room ${code}. The game starts when the Host taps Start game.`,
     startLabel: 'Start game', onStart: () => startGame(api, poolNow, rounds), onRemove: (p) => api.send({ type: 'kick', id: p.id }),
     onLeave: leave, after: [settingsPanel({ only: PREFS })] });
   return screen(view.querySelector('.rm-lead'), view.querySelector('.rm-side'), { cls: 'rm lobby' });

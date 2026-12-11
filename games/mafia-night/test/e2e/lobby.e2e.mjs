@@ -10,6 +10,8 @@ await lobbyFlow({
   startLabel: '(?:Next: Pick roles|Deal \\d+ roles)',
   min: 5,
   guests: 4, // Ben and three more, plus Cara added by the Host: five players
+  hostPlays: false, // the Host runs the night and is not in the count
+  countListed: true,
   // the Host seats Cara by name on the Host phone (Enter adds it, in Safari too); every lobby lists her
   hostSettings: async (host) => {
     await host.locator('#add-name').fill('Cara');
