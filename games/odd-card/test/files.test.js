@@ -128,9 +128,9 @@ test('platform: wake lock re-acquired on visibility, v2 storage key, overflow-x 
 });
 
 test('animations toggle lives in Settings, not the Host menu', () => {
-  const menu = appSrc.slice(appSrc.indexOf('function menuSheet'), appSrc.indexOf('function settingsSheet'));
+  const menu = appSrc.slice(appSrc.indexOf('const menuConfig'), appSrc.indexOf('const menuCtx'));
   assert.ok(!/data-act="anim"/.test(menu));
-  assert.match(appSrc.slice(appSrc.indexOf('function settingsSheet')), /sw\('anim'/);
+  assert.match(appSrc.slice(appSrc.indexOf('const prefsBody')), /sw\('anim'/);
 });
 
 test('home is the Game Night one-home template: hero with the mascot, one primary, and no rules on the front page', () => {
@@ -138,9 +138,9 @@ test('home is the Game Night one-home template: hero with the mascot, one primar
   const home = app.slice(app.indexOf('function homeHTML'), app.indexOf('function dealBody'));
   assert.match(app, /import \{ homeHtml \} from '\.\/home\.js'/);
   assert.match(home, /label: 'Play on one phone', act: 'play'/);
-  assert.match(home, /act: 'playonline'/);
-  assert.match(home, /act: 'phones'/);
-  assert.match(home, /act: 'settings'/);
+  assert.match(home, /label: 'Host a game', act: 'host'/);
+  assert.match(home, /label: 'Join a game', act: 'phones'/);
+  assert.doesNotMatch(home, /act: 'settings'|playonline/);
   assert.match(home, /mascot: oddMascot\(\)/);
   assert.match(home, /players: 'For 4 to 12 players'/);
   assert.doesNotMatch(home, /Rules|How to play|<li>|goal|example/, 'the rules live on /help');
