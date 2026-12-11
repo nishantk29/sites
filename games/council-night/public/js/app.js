@@ -2,7 +2,7 @@
 // then morph() patches only what changed into the live page (no full rebuild, so no restyle of every node, no replayed
 // animations, no lost scroll inside lists); focus and typed text survive because inputs pause re-renders.
 // Table things (chat, log, tools, host dashboard frame) come from table_ui.js.
-import { guardLeave } from './play.js';
+import { guardLeave, mountMenu } from './play.js';
 import { ui } from './ui_icons.js';
 import { art, ROLE_ART, POWER_ART } from './art.js';
 import { cardArt, ROLE_CARD, PARTY_CARD, POLICY_CARD } from './card_art.js';
@@ -136,6 +136,7 @@ function paint() {
   const oldSheet = $app.querySelector('.tools-sheet'); const oldScrim = $app.querySelector('.tools-scrim');
   try { morph($app, screen()); } catch (e) { console.error(e); crash(); return; }
   toolsMorph(oldSheet, oldScrim);
+  mountHostMenu();
   S.ui.fresh = {};
   // Same screen: keep the reader's place. New screen: start at the top (design review, 2026-10-28: "open to the top", card still hidden).
   if (toTop) window.scrollTo(0, 0); else if (window.scrollY !== y) window.scrollTo(0, y);
@@ -290,7 +291,7 @@ const rolesChipBtn = (v) => { const c = rolesChip(v); return `<button type="butt
 function appbar(v) {
   const [label, icon] = PHASE[v.phase] || ['', 'game'];
   return playBar(`<span class="ab-word">Room </span><span class="code">${esc(v.code)}</span>`,
-    `${T.timerChip(v)}${rolesChipBtn(v)}<span class="phase-badge">${ui(icon)}<span class="pb-t">${label}</span></span>`);
+    `${T.timerChip(v)}${rolesChipBtn(v)}<span class="phase-badge">${ui(icon)}<span class="pb-t">${label}</span></span>${v.me?.host ? '<span class="menu-mount"></span>' : ''}`);
 }
 // The play bar: the room and its status chips in one row at the top of the page (the kit header holds only the name, the home link and Help).
 const playBar = (title, actions) => `<div class="f-playbar play-bar"><p class="play-room">${title}</p>${actions}</div>`;
@@ -755,6 +756,29 @@ function onView(v) {
   setup.onView(v);
   fx.onView(p, v);
   S.view = v; render();
+}
+
+// ---- Host menu: the kit's standard sheet (Game home, Settings, Play again, How to play, End game), in the play bar for the Host ----
+const HOST_MENU = {
+  items: ['home', 'settings', 'newRound', 'help', 'end'], room: true,
+  labels: { newRound: 'Play again', settings: 'Host tools and roles' },
+  hints: { settings: 'Pause, undo, roles and players', newRound: 'Same players, new deal', home: 'Leave the table; the room stays open' },
+  confirm: { end: { title: 'End the game for everyone?', body: 'Closes the room. Everyone playing is taken out of the game. This can’t be undone.', ok: 'End game', cancel: 'Resume' } },
+};
+function mountHostMenu() {
+  const mount = $app.querySelector('.menu-mount');
+  if (!mount || !S.view?.me?.host) return;
+  mountMenu({
+    mount, config: HOST_MENU,
+    ctx: () => ({ host: true, inProgress: !['lobby', 'over'].includes(S.view?.phase), roundOver: S.view?.phase === 'over' }),
+    on: {
+      home: () => { location.hash = '#/'; },
+      settings: () => { S.ui.tab = 'host'; render(); window.scrollTo(0, 0); },
+      newRound: () => restartAsk(),
+      help: () => { location.hash = '#/rules'; },
+      end: () => send({ type: 'close' }),
+    },
+  });
 }
 
 // ---------------------------------------------------------------- routing

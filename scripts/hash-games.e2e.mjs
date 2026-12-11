@@ -55,7 +55,13 @@ async function run(game, base, [w, h]) {
     await page.waitForFunction(() => /#\/(play|host)\/[A-Z]{6}/.test(location.hash) && !document.querySelector('input[data-i=hostName]'), null, { timeout: 8000 });
     // add players, then look at the Host tab
     for (const n of ['Ben', 'Cal', 'Dee']) { await page.getByPlaceholder(/add a name/i).fill(n); await page.getByRole('button', { name: /^Add$/ }).click(); await page.waitForTimeout(250); }
-    await page.locator('[data-a="tab"][data-v="host"]').first().click().catch(() => {});
+    // the Host menu: the kit's sheet in the play bar, Settings opens the Host tab, Game home leaves the table
+    await page.locator('.f-menu-btn').click();
+    const items = await page.locator('dialog.f-menu .f-menu__label').allInnerTexts();
+    for (const want of ['Game home', 'Host tools and roles', 'How to play', 'End game']) assert.ok(items.includes(want), `${game} ${w}: menu lacks ${want} (${items})`);
+    await page.locator('dialog.f-menu [data-menu="settings"]').click();
+    await page.waitForTimeout(400);
+    assert.ok(await page.locator('text=Host dashboard').first().isVisible(), `${game} ${w}: Settings did not open the host tools`);
     await page.waitForTimeout(500);
     const d = await overflow(page);
     assert.equal(d.sideways, 0, `${game} ${w}: room scrolls sideways`);
