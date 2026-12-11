@@ -597,8 +597,12 @@ function render() {
 
 // The kit top bar is static (index.html). Its help icon opens How to play in place, so a game in progress isn't lost.
 document.querySelector('.f-header-help')?.addEventListener('click', (e) => { e.preventDefault(); openHelp(); });
-// The logo and the Game Night link ask before leaving a game in progress (it is saved, so Resume brings it back).
-guardLeave({ inProgress });
+// The logo goes home (the Host ends an online game for everyone first); it and the Game Night link ask before leaving a game in progress (it is saved, so Resume brings it back).
+guardLeave({
+  inProgress, isHost: () => inRoom() && isHost(),
+  endForAll: () => client.send({ type: 'lobby' }),
+  goHome: async () => { await stack.reset(); goHome(); },
+});
 startMascot();
 
 // Opened from a room's link or QR: straight to joining it. Otherwise, a phone that was in a room goes back in.

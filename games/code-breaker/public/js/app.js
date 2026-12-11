@@ -5,6 +5,7 @@ import {
 } from './engine.js';
 import { emptyPegSvg, feedbackLabel, feedbackRow, pegSvg } from './pegs.js';
 import { difficultyLine } from './faq.js';
+import { guardLeave } from './play.js';
 
 const root = document.documentElement;
 const main = document.getElementById('main');
@@ -324,11 +325,9 @@ main.addEventListener('click', (e) => {
   }
 });
 
-// The header's brand link (.f-header-home, from the kit) goes home inside the app. The help icon is a plain link to /help.
-document.addEventListener('click', (e) => {
-  const home = e.target.closest('.f-header-home');
-  if (home && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); goHome(); }
-});
+// The header's logo goes home inside the app, and it and the Game Night link ask first while a case is open (the case is
+// saved, so home offers it again). The help icon is a plain link to /help.
+guardLeave({ inProgress: () => state.view === 'play' && state.game?.status === 'playing', goHome });
 
 // ---- keyboard ----
 const KEY_PEG = Object.fromEntries(SYMBOLS.flatMap((s) => [[String(s.id + 1), s.id], [s.letter.toLowerCase(), s.id]]));

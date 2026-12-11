@@ -1,4 +1,5 @@
 // App shell: routing, transports (live WebSocket / local), event handling.
+import { guardLeave } from './play.js';
 import { S, esc, store, loadLibrary, saveLibrary, buzz } from './state.js';
 import { newRoom, viewForHost, migrateRoleIds } from './room.js';
 import { registerRoles, ROLE_BY_ID } from './roles.js';
@@ -397,6 +398,12 @@ async function route() {
   S.render();
 }
 window.addEventListener('hashchange', route);
+// The logo goes to the home screen (the hash route); it and the Game Night link ask first while a table is open. Rooms and
+// one-phone games are kept (home lists them to resume).
+guardLeave({
+  inProgress: () => ['host', 'play', 'screen', 'local'].includes(S.mode) && !S.fatal,
+  goHome: () => { if (location.hash && location.hash !== '#/') location.hash = '#/'; else S.render?.(); },
+});
 // The browser must not put back an old scroll position on reload or Back: the app decides (see paintScreen).
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 

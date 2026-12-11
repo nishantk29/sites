@@ -16,14 +16,12 @@
     "games/bluff-dice": [
       "js: back-stack",
       "js: host-menu",
-      "js: leave-guard",
       "js: save-resume",
       "public/styles.css: type-scale"
     ],
     "games/brass-wallet": [
       "js: back-stack",
       "js: host-menu",
-      "js: leave-guard",
       "js: save-resume",
       "public/styles.css: control-height",
       "public/styles.css: control-shadow",
@@ -33,7 +31,6 @@
     "games/clue-board": [
       "js: back-stack",
       "js: host-menu",
-      "js: leave-guard",
       "js: save-resume",
       "public/styles.css: control-height",
       "public/styles.css: type-scale"
@@ -41,7 +38,6 @@
     "games/last-letter": [
       "js: back-stack",
       "js: host-menu",
-      "js: leave-guard",
       "js: save-resume",
       "public/styles.css: control-height",
       "public/styles.css: type-scale"
@@ -49,7 +45,6 @@
     "games/table-questions": [
       "js: back-stack",
       "js: host-menu",
-      "js: leave-guard",
       "js: save-resume",
       "public/styles.css: control-height",
       "public/styles.css: type-scale"

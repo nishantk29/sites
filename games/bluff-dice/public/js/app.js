@@ -4,6 +4,7 @@ import { bidWords, diceHtml, dieHtml, esc, faceName } from './dice.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 import { online } from './online.js';
+import { guardLeave } from './play.js';
 import { addGuest, blankSetup, cupParam, handsToShow, moveSeat, parseCup, problemFor, removeGuest, seatsForTable } from './table.js';
 
 // Every screen is a lead pane (the hero, or the line of play) and a side pane (everything you act on).
@@ -574,6 +575,18 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// The logo goes to the home screen; it and the Game Night link ask first while a game is on (a room keeps your seat).
+guardLeave({
+  inProgress: () => !cupOnly && (online.showing ? online.inGame : view.screen === 'play' || (view.screen === 'how' && view.howFrom === 'play')),
+  saves: false,
+  goHome: () => {
+    if (online.showing) { online.leave(); return; }
+    view.screen = 'home'; view.game = null; view.menu = false; view.beat = 'handoff'; view.look = 'pass'; view.pick = null;
+    save();
+    render();
+    window.scrollTo(0, 0);
+  },
+});
 if (!cupOnly) online.init(() => render());
 render('none');
 

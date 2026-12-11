@@ -12,6 +12,7 @@ import { loadStarter, pool, editorScreen } from './editor.js';
 import { gameScreen } from './game-ui.js';
 import { COLS } from './engine.js';
 import { deal } from './content.js';
+import { guardLeave } from './play.js';
 import { loadFresh, freshLine } from './fresh.js';
 import { codeCard, roomBar, waitingNote, settingsPanel } from '../rooms/lobby.js';
 import { codeFromLink } from '../rooms/client.js';
@@ -285,6 +286,13 @@ function render() {
   device.awake(S.screen === 'play' && S.kind !== null);
 }
 document.addEventListener('cb-redraw', render);
+
+// The logo goes to the home screen (leave() frees the seat when the rules allow, and keeps a one-phone game for Resume);
+// it and the Game Night link ask first while a game or room is on.
+guardLeave({
+  inProgress: () => S.screen === 'play' || (S.kind === 'room' && S.screen === 'lobby') || (S.screen === 'how' && S.back === 'play'),
+  goHome: leave,
+});
 
 // ---- boot ----
 function route() {

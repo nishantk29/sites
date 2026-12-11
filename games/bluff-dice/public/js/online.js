@@ -247,6 +247,9 @@ function onClick(event) {
 
 export const online = {
   get showing() { return showing; },
+  // A game is under way on this phone (not the lobby or the final screen); leave() goes back to the home screen, seat kept.
+  get inGame() { const v = client.S.view; return !!v?.game && v.phase !== 'lobby' && !v.over; },
+  leave() { client.pause(); close(); },
   // Start listening and pick up a room link or a room this phone was already in. `render` redraws the page.
   init(render) {
     redraw = render;
