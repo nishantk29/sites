@@ -105,3 +105,22 @@ jobs:
           path: ${{ runner.temp }}/shots
           retention-days: 14
           if-no-files-found: ignore
+
+  # Hover, press and focus on every kind of element, in Chromium and WebKit, light and dark (scripts/interaction-states.test.mjs).
+  # `npm test` skips it because it has no browsers; here it must run, so a missing browser fails the job.
+  interaction-states:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Playwright with Chromium and WebKit
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i playwright >/dev/null
+          npx playwright install chromium webkit >/dev/null
+          npx playwright install-deps chromium webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
+      - name: Interaction states
+        run: INTERACTION_REQUIRED=1 PW_DIR="$RUNNER_TEMP/pw" node --test scripts/interaction-states.test.mjs

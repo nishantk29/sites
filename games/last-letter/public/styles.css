@@ -53,8 +53,6 @@ a{color:inherit;text-underline-offset:3px}
 .f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
 .f-btn--primary{border-color:var(--f-ink)}
 .f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
-.f-btn--secondary:hover{background:var(--wash)}
-.f-btn--danger:hover{background:var(--wash)}
 .f-btn[disabled],.f-btn[aria-disabled="true"]{border-width:3px;border-color:var(--f-ink)}
 .f-btn--block{width:100%}
 .f-btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}

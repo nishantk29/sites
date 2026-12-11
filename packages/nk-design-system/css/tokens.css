@@ -79,8 +79,7 @@
   /* Outline and shadow: the hub's look. Boxes get a 3px ink outline and a hard offset shadow. */
   --line: var(--nk-border-w);
   --shadow: var(--nk-card-shadow); /* cards only: 5px 5px 0 ink. Never on a control. */
-  --shadow-lift: 6px 6px 0 var(--ink);
-  --shadow-press: 2px 2px 0 var(--ink);
+  --shadow-lift: var(--nk-ix-hover-offset) var(--ink);
 
   /* Space (4/8 base). v2 adds 64, 96, 128 and drops 72 and 120. */
   --s1: var(--nk-space-s1); --s2: var(--nk-space-s2); --s3: var(--nk-space-s3); --s4: var(--nk-space-s4); --s5: var(--nk-space-s5);
@@ -151,7 +150,19 @@
   --nk-border-w: 3px;
   --nk-radius: 4px;
   --nk-card-shadow: 5px 5px 0 var(--ink);
+  --nk-ix-ease: cubic-bezier(.2, .8, .2, 1);
+  --nk-ix-hover-move: translate(-2px, -2px);
+  --nk-ix-hover-offset: 6px 6px 0;
+  --nk-ix-press-scale: .97;
+  --nk-ix-hover-ms: 160ms;
+  --nk-ix-press-ms: 120ms;
+  --nk-ix-ring: 3px solid;
+  --nk-ix-ring-offset: 3px;
+  --nk-ix-disabled: .5;
+  --nk-ix-wash-hover: 8%;
+  --nk-ix-wash-press: 14%;
 }
+@media (prefers-reduced-motion: reduce) { :root { --nk-ix-hover-move: none; --nk-ix-hover-ms: 0s; --nk-ix-press-ms: 0s; } }
 @media (min-width: 48rem) { :root { --nk-fs-display: var(--nk-fs-display-px); } }
 /* foundation:end */
 @media (min-width: 740px) {
@@ -165,7 +176,6 @@
     --st-done: #30d158; --st-working: #409cff; --st-stuck: #ffb340; --st-broken: #ff453a; --st-none: #6b665a;
     --st-done-text: #30d158; --st-working-text: #7ab8ff; --st-stuck-text: #ffb340; --st-broken-text: #ff8a80; --st-none-text: #bdb5a1;
     --glass: rgb(27 26 23 / 1); --glass-line: rgb(244 239 230 / 1);
-    --shadow: 5px 5px 0 #000;
   }
 }
 :root[data-theme="dark"] {
@@ -175,5 +185,4 @@
   --st-done: #30d158; --st-working: #409cff; --st-stuck: #ffb340; --st-broken: #ff453a; --st-none: #6b665a;
   --st-done-text: #30d158; --st-working-text: #7ab8ff; --st-stuck-text: #ffb340; --st-broken-text: #ff8a80; --st-none-text: #bdb5a1;
   --glass: rgb(27 26 23 / 1); --glass-line: rgb(244 239 230 / 1);
-  --shadow: 5px 5px 0 #000;
 }

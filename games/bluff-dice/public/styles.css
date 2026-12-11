@@ -38,7 +38,6 @@ button,input,select,textarea,summary{font-family:inherit}
 .f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
 .f-btn--primary{border-color:var(--f-ink)}
 .f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
-.f-btn--secondary:hover{background:var(--wash)}
 .f-btn--danger{border-color:var(--f-danger);color:var(--f-danger)}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 .f-btn[disabled],.f-btn[aria-disabled="true"]{border:3px solid var(--f-ink);color:var(--f-ink)}

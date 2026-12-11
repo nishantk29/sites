@@ -112,7 +112,8 @@ export function controls(file, text) {
       // a square icon button (44 x 44) is a tap target, not a text control
       if (!HEIGHT_OK.has(d.value) && !width.includes(d.value)) height++;
     }
-    for (const d of decls(body, 'box-shadow')) if (isDropShadow(d.value)) shadow++;
+    // a hover or press rule is the interaction spec's lift shadow (docs/design-standard.md, "Interaction states"), not a resting drop shadow
+    if (!parts.every((x) => /:(hover|active)\b/.test(x))) for (const d of decls(body, 'box-shadow')) if (isDropShadow(d.value)) shadow++;
   }
   return { 'control-height': height, 'control-shadow': shadow };
 }

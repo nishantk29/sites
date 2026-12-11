@@ -156,9 +156,10 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .stns { list-style: none; margin: 0; padding: 0; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); box-shadow: var(--shadow); }
 .stns li + li { border-top: 1px solid var(--rule); }
 .stn { width: 100%; min-height: 56px; padding: var(--s2) var(--s4); display: grid; grid-template-columns: 1fr auto; gap: var(--s3); align-items: center; text-align: left; background: transparent; border: 0; cursor: pointer; }
-.stn:hover { background: var(--fill); }
+.stn:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent); }
+.stn:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), transparent); }
 .stn[aria-disabled="true"] { cursor: default; color: var(--ink-3); }
-.stn[aria-disabled="true"]:hover { background: transparent; }
+.stn[aria-disabled="true"]:hover, .stn[aria-disabled="true"]:active { background: transparent; }
 .stn-name { display: block; font-size: var(--fs-body); font-weight: var(--w-medium); }
 .stn-note { display: block; font-size: var(--fs-foot); color: var(--ink-3); margin-top: var(--s1); }
 .stn-lines { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s2); }
@@ -168,5 +169,3 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .stn[aria-disabled="true"] .stn-state { color: var(--ink-3); }
 .line-none { color: var(--ink-2); }
 
-/* In dark the shared card shadow is black on a near-black ground and vanishes: use the light ink, as the outline does. */
-@media (prefers-color-scheme: dark) { .card, .stns { box-shadow: 5px 5px 0 var(--ink); } }

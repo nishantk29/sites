@@ -22,7 +22,6 @@ body{min-height:100vh;min-height:100svh;background:var(--f-bg);color:var(--f-ink
 .f-btn{min-height:var(--f-btn-h);border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
 .f-btn--primary{border-color:var(--f-ink)}
 .f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
-.f-btn--secondary:hover{background:var(--wash)}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 /* a pressed filter chip reads as selected: the same look as the primary, so it never shows a second outline style */
 .f-btn[aria-pressed="true"]{background:var(--f-accent);border-color:var(--f-accent);color:var(--f-on-accent)}
@@ -61,7 +60,6 @@ button:disabled{opacity:.5;cursor:default}
 .flabel{font-weight:700;font-size:var(--f-fs-sm);margin-bottom:var(--f-s2)}
 .tags{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .tags .f-btn{min-height:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-sm);font-weight:600}
-.tags .f-btn[aria-pressed="false"]:hover{background:var(--wash)}
 
 .count{margin-top:var(--f-s4);font-size:var(--f-fs-sm);font-weight:600;color:var(--muted);line-height:1.4}
 .empty{margin-top:var(--f-s4);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}
@@ -86,12 +84,11 @@ button:disabled{opacity:.5;cursor:default}
 .box .name{margin-top:auto;min-height:2.1em;font-weight:900;font-size:var(--f-fs-h3);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;hyphens:none}
 .box .tag-line{font-size:var(--f-fs-small);line-height:1.35;font-weight:500}
 .box .meta{display:flex;flex-direction:column;gap:var(--f-s1);margin-top:var(--f-s1);padding-top:var(--f-s2);border-top:2px solid currentColor;font-size:var(--f-fs-small);font-weight:600;line-height:1.35}
-/* motion: one short ease, moves only on hover-capable pointers, press is a small shift, all off under reduced motion */
-@media (prefers-reduced-motion:no-preference){
-  .box{transition:transform 160ms var(--f-ease)}
-  .box:active{transition-duration:var(--f-press);transform:scale(var(--f-press-scale))}
-}
-@media (prefers-reduced-motion:no-preference) and (hover:hover){.box:hover{transform:translate(-2px,-2px)}}
+/* motion: the shared interaction states (docs/design-standard.md): hover lifts, press sinks, off under reduced motion */
+.box{--f-ix-rest:5px 5px 0;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
+@media (hover:hover){.box:hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}
+.box:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest) var(--f-ink);transition-duration:var(--f-press)}
+@media (prefers-reduced-motion:reduce){.box{transition:none}.box:active{transform:none}}
 
 .noscript{margin:var(--f-s4) 0 0;color:var(--muted);font-size:var(--f-fs-sm)}
 
