@@ -159,7 +159,7 @@ async function check(t, page, sel, tier, ink, label, { reduced = false } = {}) {
       // Odd Card turns its own animations off on low-end devices (html.flat), which is its documented choice
       const flat = await page.evaluate(() => document.documentElement.classList.contains('flat'));
       if (!flat) assert.equal(hov.tdur, SPEC.hoverMs, `${at}: hover transition ${SPEC.hoverMs}`);
-      assert.equal(prs.tdur, SPEC.pressMs, `${at}: press transition ${SPEC.pressMs}`);
+      if (!flat) assert.equal(prs.tdur, SPEC.pressMs, `${at}: press transition ${SPEC.pressMs}`);
     }
     const hs = shadow(hov.shadow);
     assert.ok(hs, `${at}: hover has a hard shadow`);
