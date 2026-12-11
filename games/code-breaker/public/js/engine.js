@@ -18,7 +18,7 @@ export const DIFFICULTIES = {
   easy: { id: 'easy', label: 'Easy', name: 'Rookie', slots: 4, symbols: 6, duplicates: false, guesses: 10 },
   medium: { id: 'medium', label: 'Medium', name: 'Detective', slots: 4, symbols: 6, duplicates: true, guesses: 10 },
   hard: { id: 'hard', label: 'Hard', name: 'Inspector', slots: 4, symbols: 8, duplicates: true, guesses: 10 },
-  expert: { id: 'expert', label: 'Expert', name: 'Mastermind', slots: 5, symbols: 8, duplicates: true, guesses: 12 },
+  expert: { id: 'expert', label: 'Expert', name: 'Legend', slots: 5, symbols: 8, duplicates: true, guesses: 12 },
 };
 export const DIFFICULTY_ORDER = ['easy', 'medium', 'hard', 'expert'];
 export const DEFAULT_DIFFICULTY = 'medium';
@@ -46,7 +46,7 @@ export function makeRng(seed) { // mulberry32, for tests and repeatable sims
 }
 
 // ---- feedback ----
-// exact: right symbol in the right slot. misplaced: right symbol, wrong slot. Duplicates are matched one for one:
+// exact: right symbol in the right spot. misplaced: right symbol, wrong slot. Duplicates are matched one for one:
 // a symbol the code holds twice can earn at most two pegs, however many times you guess it.
 export function scoreGuess(secret, guess) {
   const n = secret.length;
@@ -63,7 +63,7 @@ export function scoreGuess(secret, guess) {
 
 export function validateGuess(difficulty, guess) {
   const c = config(difficulty);
-  if (!Array.isArray(guess) || guess.length !== c.slots) return { ok: false, error: `Fill all ${c.slots} slots, then check your guess.` };
+  if (!Array.isArray(guess) || guess.length !== c.slots) return { ok: false, error: `Fill all ${c.slots} spots, then check your guess.` };
   for (const s of guess) if (!Number.isInteger(s) || s < 0 || s >= c.symbols) return { ok: false, error: 'That peg is not used at this rank. Pick another one.' };
   if (!c.duplicates && new Set(guess).size !== guess.length) return { ok: false, error: 'On Rookie, each peg can only be used once. Swap out the repeat.' };
   return { ok: true };
@@ -243,16 +243,16 @@ export function deductionNotes(game, index) {
   const g = game.guesses[index];
   const total = g.exact + g.misplaced;
   const notes = [];
-  if (g.exact === c.slots) return ['Every peg is in the right slot. You cracked it.'];
+  if (g.exact === c.slots) return ['Every peg is in the right spot. You cracked it.'];
   if (total === 0) notes.push(new Set(g.guess).size === 1 ? `${letters(g.guess)} is not in the code. You can rule it out.` : `None of ${letters(g.guess)} are in the code. You can rule them out.`);
   else if (total === c.slots) notes.push(`All ${c.slots} pegs are in the code. Only the order is wrong.`);
   else {
     const lead = `${total} of your ${c.slots} pegs ${total === 1 ? 'is' : 'are'} in the code`;
-    if (!g.misplaced) notes.push(`${lead}, in the right slot.`);
-    else if (!g.exact) notes.push(`${lead}, but in the wrong slot.`);
-    else notes.push(`${lead}: ${g.exact} in the right slot, ${g.misplaced} in the wrong slot.`);
+    if (!g.misplaced) notes.push(`${lead}, in the right spot.`);
+    else if (!g.exact) notes.push(`${lead}, but in the wrong spot.`);
+    else notes.push(`${lead}: ${g.exact} in the right spot, ${g.misplaced} in the wrong spot.`);
   }
-  if (g.exact === 0 && total > 0 && total < c.slots) notes.push('Try them in other slots.');
+  if (g.exact === 0 && total > 0 && total < c.slots) notes.push('Try them in other spots.');
   return notes;
 }
 
@@ -289,7 +289,7 @@ export const possibilitiesLeft = (game) => { const c = possibilityCurve(game); r
 
 export function hintText(game, hint) {
   const s = SYMBOLS[hint.symbol];
-  return hint.kind === 'eliminate' ? `${s.name} (${s.letter}) is not in the code.` : `Slot ${hint.slot + 1} is ${s.name} (${s.letter}).`;
+  return hint.kind === 'eliminate' ? `${s.name} (${s.letter}) is not in the code.` : `Spot ${hint.slot + 1} is ${s.name} (${s.letter}).`;
 }
 
 // The case file: every step in order, with the deductions the clues allow. Safe to show during play and after the reveal.
@@ -297,7 +297,7 @@ export function actionLog(game) {
   const c = config(game.difficulty);
   const list = constraintsOf(game);
   const curve = possibilityCurve(game);
-  const log = [{ type: 'open', text: `${game.dossier.codename}: ${c.slots} slots, ${c.symbols} kinds of peg, ${c.duplicates ? 'repeats allowed' : 'no repeats'}, ${c.guesses} guesses.` }];
+  const log = [{ type: 'open', text: `${game.dossier.codename}: ${c.slots} spots, ${c.symbols} colors, ${c.duplicates ? 'repeats allowed' : 'no repeats'}, ${c.guesses} tries.` }];
   let gi = 0, hn = 0;
   list.forEach((item, k) => {
     const left = curve[k + 1];

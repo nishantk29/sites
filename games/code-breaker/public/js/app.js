@@ -63,7 +63,7 @@ const draftFull = () => state.draft.every((s) => s !== null);
 function levelCard(id) {
   const c = DIFFICULTIES[id];
   return `<label class="level"><input type="radio" name="level" value="${id}" data-act="pick"${state.difficulty === id ? ' checked' : ''}>
-    <span class="level-body"><span class="level-name">${c.name}<small>${c.label}</small></span><span class="level-meta">${difficultyLine(c)}</span></span></label>`;
+    <span class="level-dot" aria-hidden="true"></span><span class="level-body"><span class="level-name">${c.name}<small>${c.label}</small></span><span class="level-meta">${difficultyLine(c)}</span></span></label>`;
 }
 
 /* Dial, the safe mascot. Its pose follows the game: idle, happy on a win, oops on a loss. A tap makes it wiggle. */
@@ -96,13 +96,13 @@ function renderHome() {
     <div class="hero"><div class="hero-top">${dial()}
       <div class="hero-pegs" aria-hidden="true">${heroPegs}</div></div>
       <h1 id="home-title" class="hero-title">Code Breaker</h1>
-      <p class="lede">Work out the secret code of colored pegs. Each guess gives you clues about how close you are.</p></div>
-    <fieldset class="levels"><legend>Pick a rank</legend>${DIFFICULTY_ORDER.map(levelCard).join('')}</fieldset>
+      <p class="lede">Crack the secret color code. Each guess tells you how close you are.</p></div>
+    <fieldset class="levels"><legend>Choose a difficulty</legend>${DIFFICULTY_ORDER.map(levelCard).join('')}</fieldset>
     <div class="home-actions">
-      ${saved ? `<button class="f-btn f-btn--primary cb-wide" type="button" data-act="resume">Resume case</button>
-        <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="start">Start new case</button>
-        <p class="note">You have a ${sc.name} case going, on guess ${saved.guesses.length + 1} of ${sc.guesses}.</p>`
-    : '<button class="f-btn f-btn--primary cb-wide" type="button" data-act="start">Start new case</button>'}
+      ${saved ? `<button class="f-btn f-btn--primary cb-wide" type="button" data-act="resume">Resume game</button>
+        <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="start">Start game</button>
+        <p class="note">You have a ${sc.name} game going, on try ${saved.guesses.length + 1} of ${sc.guesses}.</p>`
+    : '<button class="f-btn f-btn--primary cb-wide" type="button" data-act="start">Start game</button>'}
     </div></section>`;
 }
 
@@ -122,7 +122,7 @@ function boardHtml() {
     const locked = isLocked(i), sel = i === state.selected && !locked;
     const name = s === null ? 'empty' : `${SYMBOLS[s].name} ${SYMBOLS[s].letter}`;
     return `<button type="button" class="slot${sel ? ' is-sel' : ''}${locked ? ' is-locked' : ''}${i === state.popSlot ? ' pop' : ''}" data-act="slot" data-i="${i}"
-      aria-label="Slot ${i + 1}, ${name}${locked ? ', revealed by hint' : ''}" aria-pressed="${sel}"${locked ? ' aria-disabled="true"' : ''}>${s === null ? emptyPegSvg(40) : pegSvg(s, { size: 40 })}${locked ? '<span class="lock" aria-hidden="true">Hint</span>' : ''}</button>`;
+      aria-label="Spot ${i + 1}, ${name}${locked ? ', revealed by hint' : ''}" aria-pressed="${sel}"${locked ? ' aria-disabled="true"' : ''}>${s === null ? emptyPegSvg(40) : pegSvg(s, { size: 40 })}${locked ? '<span class="lock" aria-hidden="true">Hint</span>' : ''}</button>`;
   }).join('');
   return `${rows}<li class="row row--active" aria-label="Guess ${g.guesses.length + 1}, your turn"><span class="row-n">${g.guesses.length + 1}</span><span class="row-slots">${slots}</span><span class="fb fb--ghost" aria-hidden="true"></span></li>`;
 }
@@ -138,7 +138,7 @@ function trayHtml() {
       aria-label="${s.name}, letter ${s.letter}, ${s.shape}${out.has(s.id) ? ', ruled out' : ''}${blocked ? ', already in this row' : ''}" title="${s.name} (${s.letter}), press ${s.id + 1}">${pegSvg(s.id, { size: 44 })}<span class="peg-key" aria-hidden="true">${s.id + 1}</span></button>`;
   }).join('');
   const empty = state.draft.filter((s) => s === null).length;
-  const msg = empty ? `Fill ${plural(empty, 'more slot')}.` : 'Your row is full. Tap <strong>Check guess</strong>.';
+  const msg = empty ? `Fill ${plural(empty, 'more spot')}.` : 'Your row is full. Tap <strong>Check guess</strong>.';
   const left = hintsLeft(g);
   return `<div class="palette" data-n="${c.symbols}" role="group" aria-label="Pegs">${palette}</div>
     <p class="tray-msg" id="tray-msg" aria-live="polite">${msg}</p>
@@ -170,10 +170,10 @@ function renderPlay() {
   main.innerHTML = `<section class="play" aria-labelledby="case-title">
     <div class="case-head"><p class="eyebrow">${c.name} (${c.label.toLowerCase()})</p><h1 id="case-title" class="case-title">${esc(g.dossier.codename)}</h1>
       <p class="vault">${esc(g.dossier.vault)}. <span>${esc(g.dossier.brief)}</span></p>
-      <p class="case-stats"><span>Guess <b id="stat-guess">${Math.min(g.guesses.length + 1, c.guesses)}</b> of ${c.guesses}</span><span>Hints used <b id="stat-hints">${g.hints.length}</b> of ${MAX_HINTS}</span></p></div>
+      <p class="case-stats"><span>Try <b id="stat-guess">${Math.min(g.guesses.length + 1, c.guesses)}</b> of ${c.guesses}</span><span>Hints used <b id="stat-hints">${g.hints.length}</b> of ${MAX_HINTS}</span></p></div>
     <ol class="board" id="board" aria-label="Your guesses">${boardHtml()}</ol>
     <div id="casefile-wrap">${logHtml(g, { newestFirst: true })}</div>
-    ${g.status === 'playing' ? `<div class="tray" id="tray">${trayHtml()}</div>` : `<p class="tray-msg tray-end" role="status">${g.status === 'won' ? 'You cracked it.' : 'Out of guesses.'}</p>`}
+    ${g.status === 'playing' ? `<div class="tray" id="tray">${trayHtml()}</div>` : `<p class="tray-msg tray-end" role="status">${g.status === 'won' ? 'You cracked it.' : 'Out of tries.'}</p>`}
   </section>`;
 }
 
@@ -184,11 +184,11 @@ function renderResult() {
     <div class="result-hero">${dial(won ? 'happy' : 'oops')}
     <p class="eyebrow">${c.name} (${c.label.toLowerCase()})</p>
     <h1 id="result-title" class="result-title">${won ? 'Case closed' : 'The vault held'}</h1>
-    <p class="lede">${won ? `You cracked it in ${g.guesses.length} of ${c.guesses} guesses.` : 'Out of guesses. Here is the code.'} ${g.hints.length ? `${plural(g.hints.length, 'hint')} used.` : 'No hints used.'}</p></div>
+    <p class="lede">${won ? `You cracked it in ${g.guesses.length} of ${c.guesses} tries.` : 'Out of tries. Here is the code.'} ${g.hints.length ? `${plural(g.hints.length, 'hint')} used.` : 'No hints used.'}</p></div>
     <div class="reveal" role="img" aria-label="The code: ${g.secret.map((s) => SYMBOLS[s].name).join(', ')}">${reveal}</div>
     <div class="dossier"><p class="dossier-name">${esc(g.dossier.codename)}</p><p class="vault">${esc(g.dossier.vault)}. ${esc(g.dossier.brief)}</p></div>
-    <div class="result-actions"><button class="f-btn f-btn--primary cb-wide" type="button" data-act="again">New ${c.name} case</button>
-      <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="home">Change rank</button></div>
+    <div class="result-actions"><button class="f-btn f-btn--primary cb-wide" type="button" data-act="again">Play again</button>
+      <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="home">Change difficulty</button></div>
     ${logHtml(g)}
   </section>`;
 }
@@ -252,7 +252,7 @@ function placePeg(id) {
 }
 
 function selectSlot(i) {
-  if (isLocked(i)) { toast('A hint filled this slot, so it can\'t be changed.'); return; }
+  if (isLocked(i)) { toast('A hint filled this spot, so it can\'t be changed.'); return; }
   if (state.draft[i] !== null && state.selected === i) state.draft[i] = null;
   state.selected = i;
   refreshPlay();
@@ -292,7 +292,7 @@ function hint() {
   state.game = r.game;
   saveGame(storage, state.game);
   const s = SYMBOLS[r.hint.symbol];
-  toast(r.hint.kind === 'eliminate' ? `Hint: ${s.name} (${s.letter}) is not in the code.` : `Hint: slot ${r.hint.slot + 1} is ${s.name} (${s.letter}).`);
+  toast(r.hint.kind === 'eliminate' ? `Hint: ${s.name} (${s.letter}) is not in the code.` : `Hint: spot ${r.hint.slot + 1} is ${s.name} (${s.letter}).`);
   if (r.hint.kind === 'reveal') {
     if (!config(g.difficulty).duplicates) state.draft = state.draft.map((x, i) => (x === r.hint.symbol && i !== r.hint.slot && !isLocked(i) ? null : x));
     state.draft[r.hint.slot] = r.hint.symbol;
