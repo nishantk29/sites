@@ -23,6 +23,7 @@ Read this before a change, then open only the files listed for the feature.
 | Route colours, stop names | `public/data/routes.json`, `src/data/stop-names.json`, `scripts/build-data.mjs` | `unit/logic.test.js` |
 | Line bullets with readable text (4.5:1) on every line colour | `public/contrast.js`, `public/app.js` | `unit/audit.test.js` |
 | Line pages `/line/<key>`: every station on a subway, LIRR or PATH line in order, branches, "some trains", skips; tap a station to save it; bullets on cards and in the picker link here | `public/line.html`, `public/line.js`, `public/shared.js`, `public/data/lines.json`, `scripts/build-lines.mjs`, `scripts/lines-lib.mjs`, `src/worker.js` | `unit/lines.test.js`, `e2e/lines.spec.js` |
+| Nearby map on Add stop: "Use my location" (opt-in), nearest subway, LIRR and PATH on a self-drawn SVG map with a numbered list; "Show these on a map" for a search | `public/near.js`, `public/map.js`, `public/data/shapes.json`, `scripts/build-shapes.mjs`, `scripts/shapes-lib.mjs`, `public/index.html` | `unit/map.test.js`, `e2e/near.spec.js` |
 | Back to the tab: refetch at once, 10 s request timeout, error message | `public/app.js` | `e2e/wake.spec.js` (Chrome and WebKit) |
 | Help and FAQ page | `public/help.html` | `e2e/app.spec.js` |
 | Tooltips on icon buttons | `public/tip.js` | `e2e/app.spec.js` |

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  addGuest, blankSetup, cupParam, handsToShow, moveSeat, parseCup, problemFor, seatsForTable,
+  addGuest, blankSetup, cupParam, handsToShow, moveSeat, parseCup, previewSeats, problemFor, seatProblem, seatsForTable,
 } from '../public/js/table.js';
 
 test('the host can take a seat, and sitting out leaves them off the deal', () => {
@@ -46,7 +46,7 @@ test('a cup link carries one player’s dice and nothing else', () => {
   assert.equal(parseCup(cupParam('Ada', [1, 9], 1)).error, true);
 });
 
-test('adding a player rejects an empty name, a duplicate, and a fifth seat', () => {
+test('adding a player rejects an empty name, a duplicate, and a seventh seat', () => {
   let setup = blankSetup();
   setup.hostName = 'Ada';
   assert.equal(addGuest(setup, '  ', 'g1').error, 'Type a name first.');
@@ -54,5 +54,9 @@ test('adding a player rejects an empty name, a duplicate, and a fifth seat', () 
   assert.equal(addGuest(setup, 'ada', 'g2').error, 'Someone already has that name.');
   setup = addGuest(setup, 'Cy', 'g2');
   setup = addGuest(setup, 'Di', 'g3');
-  assert.equal(addGuest(setup, 'Ev', 'g4').error, 'This table seats 4 at most.');
+  setup = addGuest(setup, 'Ev', 'g4');
+  setup = addGuest(setup, 'Fay', 'g5');
+  assert.equal(previewSeats(setup).length, 6);
+  assert.equal(addGuest(setup, 'Gus', 'g6').error, 'This table seats 6 at most.');
+  assert.equal(seatProblem(previewSeats(setup), setup), '');
 });
