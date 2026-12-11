@@ -1,6 +1,6 @@
 // Offline cache so the pass-the-phone game works with no signal. VERSION is a content hash of public/ (npm run stamp).
 // Rooms need the network: /api/* and /ws/* never touch the cache. Pages and scripts are network-first, cached copy offline.
-const VERSION = '47810a9681';
+const VERSION = '474ea05007';
 const CACHE = `imposter-night-${VERSION}`;
 const FILES = ['/', '/styles.css', '/family.css', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/icons/favicon-dark.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/404.html', '/manifest.webmanifest', '/help.html', '/credits.html', '/signature.css', '/fonts/instrument-serif-400.woff2',
   '/js/app.js', '/js/board.js', '/js/dom.js', '/js/engine.js', '/js/home.js', '/js/play.js', '/js/mascot.js', '/js/room.js', '/js/shapes.js', '/js/store.js', '/js/words.js',
