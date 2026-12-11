@@ -2,7 +2,7 @@
 const VERSION = 'two-truths-v14';
 const FILES = ['/', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/prompts.js', '/js/online.js', '/js/room.js', '/js/home.js', '/js/play.js', '/js/mascot.js', '/help.html', '/credits.html', '/signature.css',
   '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/views.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css',
-  '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
+  '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/icons/favicon-dark.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

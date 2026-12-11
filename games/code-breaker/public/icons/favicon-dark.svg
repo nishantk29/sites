@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+<!-- Code Breaker mark: four pegs (circle, square, triangle, ring) on a walnut tile (lifted in dark). Same art as scripts/make-icons.mjs. -->
+<style>.t{fill:#3a2e25}</style>
+<rect class="t" width="32" height="32" rx="7"/>
+<circle cx="10" cy="10" r="4.4" fill="#F2605F"/>
+<rect x="17.6" y="5.6" width="8.8" height="8.8" rx="2" fill="#5B97FF"/>
+<path d="M10 17.4 14.6 26H5.4z" fill="#43C783"/>
+<circle cx="22" cy="22" r="4.4" fill="none" stroke="#E0AE52" stroke-width="2.4"/>
+</svg>

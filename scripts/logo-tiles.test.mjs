@@ -37,12 +37,13 @@ test('every favicon.svg has its favicon-dark.svg beside it, current (npm run syn
 test('every page that links the favicon also links its dark one', () => {
   const missing = [];
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.name === 'node_modules' || e.name === 'dist' ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-  for (const kind of ['sites']) for (const app of fs.readdirSync(path.join(ROOT, kind))) {
+  for (const kind of ['sites', 'games']) for (const app of fs.readdirSync(path.join(ROOT, kind))) {
+    if (!fs.existsSync(path.join(ROOT, kind, app, 'public'))) continue;
     if (known.includes(`${kind}/${app}`)) continue;
     for (const f of walk(path.join(ROOT, kind, app)).filter((f) => /\.(html|js|mjs|ts)$/.test(f) && !/[\\/]test[\\/]/.test(f))) {
       const text = fs.readFileSync(f, 'utf8');
-      const links = (text.match(/<link rel="icon" href="\/favicon\.svg"/g) || []).length;
-      const dark = (text.match(/<link rel="icon" href="\/favicon-dark\.svg"[^>]*prefers-color-scheme: dark/g) || []).length;
+      const links = (text.match(/<link rel="icon" href="(?:\/icons)?\/favicon\.svg"/g) || []).length;
+      const dark = (text.match(/<link rel="icon" href="(?:\/icons)?\/favicon-dark\.svg"[^>]*prefers-color-scheme: dark/g) || []).length;
       if (links && links !== dark) missing.push(path.relative(ROOT, f));
     }
   }
@@ -51,7 +52,11 @@ test('every page that links the favicon also links its dark one', () => {
 
 test('the shared kits draw the one logo tile: 7px corners and a 2px ring in the page ink', () => {
   const nk = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/css/chrome.css'), 'utf8');
-  assert.match(nk, /--nk-logo-r: 7px/);
-  assert.match(nk, /--nk-logo-ring: 2px/);
-  assert.match(nk, /\.nk-top__icon \{[^}]*border-radius: var\(--nk-logo-r\);[^}]*box-shadow: 0 0 0 var\(--nk-logo-ring\) var\(--ink\)/);
+  const kit = fs.readFileSync(path.join(ROOT, 'packages/game-kit/family.css'), 'utf8');
+  for (const [css, p] of [[fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/css/tokens.css'), 'utf8'), 'nk'], [kit, 'f']]) {
+    assert.match(css, new RegExp(`--${p}-logo-r: 7px`));
+    assert.match(css, new RegExp(`--${p}-logo-ring: 2px`));
+  }
+  assert.match(nk, /\.nk-top__icon \{[^}]*border-radius: var\(--nk-logo-r, 7px\);[^}]*outline: var\(--nk-logo-ring, 2px\) solid var\(--ink\)/);
+  assert.match(kit, /\.f-header-logo\{[^}]*border-radius:var\(--f-logo-r\);outline:var\(--f-logo-ring\) solid var\(--f-ink\)\}/);
 });
