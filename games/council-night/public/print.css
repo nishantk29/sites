@@ -24,7 +24,7 @@ th{background:#F1E9D6}
 .break{break-before:page}
 /* the two card sets on the landing (print.js chooser) */
 .choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4mm;margin:4mm 0 2mm}
-.choose a{display:grid;gap:1.5mm;padding:4mm;background:#F1E9D6;border:3px solid #1F1B16;border-radius:4px;box-shadow:4px 4px 0 #1F1B16;color:#1F1B16;text-decoration:none}
+.choose a{display:grid;gap:1.5mm;padding:4mm;background:#F1E9D6;border:3px solid #1F1B16;border-radius:4px;box-shadow:none;color:#1F1B16;text-decoration:none}
 .choose b{font:800 13pt/1.1 var(--f-display-font);color:#1F1B16}
 .choose span{font-size:10.5pt;color:#5a5245}
 .choose a:focus-visible{outline:2px solid #B23A1A;outline-offset:2px}

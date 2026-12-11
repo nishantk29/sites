@@ -30,7 +30,8 @@ const skip = !pw && !REQUIRED ? 'playwright is not installed here; CI runs this 
 export const SPEC = {
   hoverMove: 'matrix(1, 0, 0, 1, -2, -2)', // lift 2px up and left
   hoverShadow: [6, 6, 0],                  // 6px hard shadow, no blur
-  press: 'matrix(0.97, 0, 0, 0.97, 0, 0)',  // sink back to rest and scale .97
+  press: 'matrix(0.97, 0, 0, 0.97, 0, 0)',  // sink and scale .97
+  pressCardShadow: [5, 5, 0],              // a tappable card or tile shows its 5px offset shadow on press; a control shows none
   hoverMs: '0.16s', pressMs: '0.12s',
   wash: { hover: 0.08, press: 0.14 },
   ring: { width: '3px', style: 'solid', offset: '3px' },
@@ -158,15 +159,20 @@ async function check(t, page, sel, tier, ink, label, { reduced = false } = {}) {
       // Odd Card turns its own animations off on low-end devices (html.flat), which is its documented choice
       const flat = await page.evaluate(() => document.documentElement.classList.contains('flat'));
       if (!flat) assert.equal(hov.tdur, SPEC.hoverMs, `${at}: hover transition ${SPEC.hoverMs}`);
-      assert.equal(prs.tdur, SPEC.pressMs, `${at}: press transition ${SPEC.pressMs}`);
+      if (!flat) assert.equal(prs.tdur, SPEC.pressMs, `${at}: press transition ${SPEC.pressMs}`);
     }
     const hs = shadow(hov.shadow);
     assert.ok(hs, `${at}: hover has a hard shadow`);
     assert.deepEqual([hs.x, hs.y, hs.blur], SPEC.hoverShadow, `${at}: hover shadow 6px 6px 0`);
     assert.equal(hs.color, ink, `${at}: hover shadow is the page ink (light on dark)`);
-    if (restShadow) assert.equal(restShadow.color, hs.color, `${at}: rest and hover shadow are the same colour`);
-    assert.deepEqual(shadow(prs.shadow), restShadow, `${at}: press returns to the rest shadow`);
-    if (restShadow) assert.equal(restShadow.x, 5, `${at}: a card rests at 5px`);
+    // no box or control has a shadow at rest: the offset shadow is the hover / press state only
+    assert.equal(restShadow, null, `${at}: no shadow at rest (${rest.shadow})`);
+    if (/(#(card|tile)|\s\.(box|card|official|fcard))$/.test(label)) {
+      const ps = shadow(prs.shadow);
+      assert.ok(ps, `${at}: a tappable card shows its shadow on press`);
+      assert.deepEqual([ps.x, ps.y, ps.blur], SPEC.pressCardShadow, `${at}: press shadow 5px 5px 0`);
+      assert.equal(ps.color, ink, `${at}: press shadow is the page ink`);
+    } else assert.equal(shadow(prs.shadow), null, `${at}: a control shows no shadow on press`);
   } else if (tier === 'quiet') {
     assert.equal(hov.transform, 'none', `${at}: a quiet element never moves`);
     assert.equal(prs.transform, 'none', `${at}: a quiet element never sinks`);
@@ -177,6 +183,7 @@ async function check(t, page, sel, tier, ink, label, { reduced = false } = {}) {
     assert.ok(Math.abs(pw2.alpha - SPEC.wash.press) < 0.011, `${at}: press wash ${pw2.alpha}`);
   } else if (tier === 'field') {
     assert.equal(hov.transform, 'none', `${at}: no hover movement`);
+    assert.equal(rest.shadow, 'none', `${at}: no shadow at rest`);
     assert.equal(hov.shadow, rest.shadow, `${at}: no hover shadow`);
     assert.equal(hov.border, rest.border, `${at}: no hover border change`);
   } else if (tier === 'disabled') {
@@ -185,7 +192,9 @@ async function check(t, page, sel, tier, ink, label, { reduced = false } = {}) {
     assert.equal(hov.shadow, 'none', `${at}: no shadow`);
   } else if (tier === 'display') {
     assert.equal(hov.transform, 'none', `${at}: a display-only card does not animate`);
-    assert.equal(hov.shadow, rest.shadow, `${at}: nor change its shadow`);
+    assert.equal(rest.shadow, 'none', `${at}: a display-only card has no shadow at rest`);
+    assert.equal(hov.shadow, 'none', `${at}: nor on hover`);
+    assert.equal(prs.shadow, 'none', `${at}: nor on press`);
   }
 
   if (tier !== 'disabled' && tier !== 'display' && !reduced) {

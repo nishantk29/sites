@@ -93,7 +93,7 @@ test('no emoji or symbols used as UI, no gradients, only hard ink shadows', () =
   const all = [css, ui.replace(/\/\/.*$/gm, ''), ...pages].join('\n');
   assert.doesNotMatch(all, /\p{Extended_Pictographic}/u);
   assert.doesNotMatch(css, /gradient\(/);
-  for (const m of css.matchAll(/box-shadow:\s*([^;}]+)/g)) assert.match(m[1], /^\d+px \d+px 0 var\(--f-ink\)$/, m[0]);
+  for (const m of css.matchAll(/box-shadow:\s*([^;}]+)/g)) assert.match(m[1], /^(\d+px \d+px 0 var\(--f-ink\)|none)$/, m[0]);
   assert.doesNotMatch(css, /blur\(|text-shadow|filter:/);
 });
 

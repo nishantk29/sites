@@ -101,7 +101,7 @@ a{color:inherit;text-underline-offset:3px}
   background:var(--paper-2)}
 .life-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s2);min-height:var(--f-btn-h-sm);min-width:0}
 .life-name{overflow-wrap:anywhere;min-width:0;font-size:var(--f-fs-sm);font-weight:600}
-.life-row.is-turn{background:var(--wash);box-shadow:-8px 0 0 var(--wash),8px 0 0 var(--wash);border-radius:var(--f-r-inset)}
+.life-row.is-turn{background:var(--wash);box-shadow:none;border-radius:var(--f-r-inset)}
 .life-row.is-turn .life-name{font-weight:900}
 .life-row.is-out .life-name{color:var(--muted);text-decoration:line-through}
 .pips{display:flex;gap:var(--f-s2);flex:0 0 auto}

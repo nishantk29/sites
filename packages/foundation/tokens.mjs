@@ -15,7 +15,7 @@ export const CONTROL_H = 52; // every input, select, search field and button
 export const BORDER = 3;     // outlines of boxes, buttons and fields
 export const RADIUS = 4;     // every box and control
 export const LOGO = { size: 32, radius: 7, ring: 2 }; // the app's logo tile in the top bar: 32px, 7px corners, a 2px ring in the page ink (cream in dark)
-export const SHADOW_X = 5;   // the card shadow: 5px 5px 0 ink, never a blur, never on a control
+export const SHADOW_X = 5;   // the card's HOVER/PRESS shadow: 5px 5px 0 ink, never a blur, never at rest, never on a control
 export const GROUND = '#F4EFE6'; // the warm paper every page stands on (light)
 export const GROUND_INK = '#1B1A17';
 // Interaction states (docs/design-standard.md, "Interaction states"): the numbers behind hover, press, focus and disabled.
@@ -23,7 +23,7 @@ export const GROUND_INK = '#1B1A17';
 // page that recolours its ink inside <main> (Quest, Mafia) gets the same hue at rest, hover and press.
 export const IX = {
   'hover-move': 'translate(-2px, -2px)',  // hover: lift up and left
-  'hover-offset': '6px 6px 0',            // hover: hard shadow, same colour as the rest shadow (cards rest at 5px 5px 0)
+  'hover-offset': '6px 6px 0',            // hover: hard shadow, same colour as the rest shadow (a tappable card shows 5px 5px 0 on press; nothing has a resting shadow)
   'press-scale': '.97',                   // press: the element settles back to its rest shadow and sinks 3%
   'hover-ms': '160ms', 'press-ms': '120ms',
   'ring': '3px solid', 'ring-offset': '3px', // keyboard focus: one outline, never a second ring on the border

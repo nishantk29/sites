@@ -32,9 +32,10 @@ test('the accent is set once, on :root, and nowhere else in the web CSS', () => 
   assert.equal((all.match(/--f-accent:/g) || []).length, 1);
 });
 
-test('surfaces: the kit\'s 3px ink outline, 4px corners and hard ink shadow; no blur, glow or soft shadow anywhere', () => {
+test('surfaces: the kit\'s 3px ink outline, 4px corners and no shadow at rest; no blur, glow or soft shadow anywhere', () => {
   const kit = read('family.css');
-  assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:var\(--f-shadow\)/);
+  assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);/);
+  assert.doesNotMatch(kit.match(/\.f-box,\.f-hero\{[^}]*\}/)[0], /box-shadow/); // no shadow at rest
   assert.match(read('js/app.js'), /<section class="f-hero home-hero">/);
   assert.doesNotMatch(read('styles.css'), /--lift-[12]:/); // the kit's --f-shadow and --f-shadow-sm only
   for (const f of WEB_CSS) {

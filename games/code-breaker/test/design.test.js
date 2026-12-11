@@ -77,8 +77,8 @@ test('buttons: exactly three looks, 3px ink outline, weight 700, sentence case l
   for (const m of app.matchAll(/data-act="[a-z]+">([^<$]+)</g)) assert.ok(!/^[A-Z][a-z]*(\s[A-Z][a-z]+)+$/.test(m[1]), `title case label: ${m[1]}`);
 });
 
-test('surfaces: 3px ink outline, 4px corners, 5px hard ink shadow', () => {
-  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:5px 5px 0 var\(--f-ink\)\}/);
+test('surfaces: 3px ink outline, 4px corners, no shadow at rest', () => {
+  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:none\}/);
   assert.match(css, /\.hero,\.case-head,\.result-hero\{background:var\(--f-accent\);color:var\(--f-on-accent\)\}/);
 });
 

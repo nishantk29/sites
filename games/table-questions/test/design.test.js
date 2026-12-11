@@ -79,10 +79,10 @@ test('no gradients, no blur, shadows are hard ink offsets', () => {
   assert.doesNotMatch(everyCss, /gradient|backdrop-filter|filter:\s*blur|text-shadow/);
   const shadows = [...everyCss.matchAll(/box-shadow:([^;}]+)/g)].map((m) => m[1].trim());
   assert.ok(shadows.length >= 1);
-  for (const s of shadows) assert.match(s, /^\d+px \d+px 0 var\(--f-ink\)$/, s);
+  for (const s of shadows) assert.match(s, /^(\d+px \d+px 0 var\(--f-ink\)|none)$/, s);
   // The 404 and help pages take their card shadow from the kit, which is the same hard ink offset.
   assert.match(read('public/family.css'), /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\)/);
-  assert.match(css, /\.hero,\.qcard,\.saved-item\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:5px 5px 0 var\(--f-ink\)\}/);
+  assert.match(css, /\.hero,\.qcard,\.saved-item\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:none\}/);
 });
 
 test('text contrast is at least 4.5:1 in light and dark; outlines 3:1', () => {

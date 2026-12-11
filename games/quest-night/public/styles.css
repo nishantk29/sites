@@ -186,9 +186,9 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 .rcard{container-type:inline-size;position:relative;width:min(100%,360px);margin-inline:auto;perspective:1400px}
 .rcard-inner{position:relative;display:grid;aspect-ratio:63/88;transform-style:preserve-3d;transform-origin:50% 50%}
 .rcard-face{grid-area:1 / 1;position:relative;overflow:hidden;border-radius:var(--f-r-face);
-  -webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:var(--f-shadow)}
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:none}
 .rcard-front{display:flex;flex-direction:column;padding:13% 8% 11%;background:var(--lacquer);color:var(--f-ink);
-  box-shadow:inset 0 0 0 10px var(--lacquer), inset 0 0 0 11px rgba(224,174,82,.55), var(--f-shadow)}
+  box-shadow:inset 0 0 0 10px var(--lacquer), inset 0 0 0 11px rgba(224,174,82,.55)}
 .rcard-face.rcard-back{transform:rotateY(180deg)}
 .rcard[data-face="back"] .rcard-inner{transform:rotateY(180deg)}
 .rcard-index{position:absolute;z-index:2;display:grid;place-items:center;color:var(--team,var(--town));line-height:1}
@@ -218,12 +218,12 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
     repeating-linear-gradient(-45deg, rgba(224,174,82,.10) 0 1px, transparent 1px 9px),
     var(--lacquer);
   box-shadow:inset 0 0 0 10px var(--lacquer), inset 0 0 0 11px rgba(224,174,82,.55)}
-.rcard-face.rcard-back{aspect-ratio:auto;box-shadow:inset 0 0 0 10px var(--lacquer), inset 0 0 0 11px rgba(224,174,82,.55), var(--f-shadow)}
+.rcard-face.rcard-back{aspect-ratio:auto;box-shadow:inset 0 0 0 10px var(--lacquer), inset 0 0 0 11px rgba(224,174,82,.55)}
 .rcard-back-mark,.rcard-back > .ui-ico{display:grid;place-items:center;width:40%;color:var(--f-ink)}
 .rcard-back-mark .ui-ico,.rcard-back > .ui-ico{width:100%;height:auto;aspect-ratio:1;vertical-align:0}
 .rcard-back:empty::after{content:"";width:30%;aspect-ratio:1;transform:rotate(45deg);border:2px solid rgba(224,174,82,.75);
   box-shadow:inset 0 0 0 5px var(--lacquer), inset 0 0 0 6.5px rgba(224,174,82,.5)}
-.waiting .rcard-back{box-shadow:inset 0 0 0 6px var(--lacquer), inset 0 0 0 7px rgba(224,174,82,.6), 0 0 0 1px rgba(224,174,82,.22), var(--f-shadow)}
+.waiting .rcard-back{box-shadow:inset 0 0 0 6px var(--lacquer), inset 0 0 0 7px rgba(224,174,82,.6), 0 0 0 1px rgba(224,174,82,.22)}
 
 /* the one orchestrated moment: role-card turn-over */
 .rcard.is-flipping .rcard-inner{animation:rc-flip var(--f-dur-slow) var(--f-ease) both}
@@ -245,7 +245,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 .waiting{display:grid;justify-items:center;gap:var(--f-s3);text-align:center;padding:var(--f-s4) 0}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;max-width:min(90vw,32rem);padding:12px 20px;
   border-radius:var(--f-r-inset);background:var(--card);color:var(--card-ink);font-weight:700;font-size:var(--f-fs-md);line-height:1.3;text-align:center;
-  box-shadow:var(--f-shadow);opacity:0;pointer-events:none;transform:translate(-50%, 12px);transition:opacity var(--f-dur-slow),transform var(--f-dur-slow) var(--f-ease)}
+  box-shadow:none;opacity:0;pointer-events:none;transform:translate(-50%, 12px);transition:opacity var(--f-dur-slow),transform var(--f-dur-slow) var(--f-ease)}
 #toast.on{opacity:1;transform:translate(-50%, 0)}
 
 /* ======================================================= Quest Night extras */
@@ -267,7 +267,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 .track{display:grid;gap:var(--f-s3)}
 .seals{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,2vw,14px);padding:clamp(12px,3vw,20px);border-radius:var(--f-r-inset);
   background:radial-gradient(120% 140% at 50% 0%, var(--baize-lit), var(--baize) 55%, var(--baize-deep));
-  box-shadow:inset 0 0 0 3px var(--rail), inset 0 0 0 4px rgba(224,174,82,.35), var(--f-shadow-sm)}
+  box-shadow:inset 0 0 0 3px var(--rail), inset 0 0 0 4px rgba(224,174,82,.35)}
 .seal{position:relative;aspect-ratio:1;border-radius:var(--f-r-round);display:grid;place-items:center;text-align:center;
   background:radial-gradient(circle at 40% 35%, #2a2018, #140e0a);border:2px solid rgba(241,230,210,.25);color:var(--felt-muted)}
 .seal b{font-family:var(--f-display-font);font-weight:800;font-size:clamp(1.4rem,6vw,2.4rem);line-height:1;color:var(--f-ink)}
@@ -289,7 +289,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 .round{position:relative;width:min(100%,460px);aspect-ratio:1;margin-inline:auto}
 .round-felt{position:absolute;inset:16%;border-radius:var(--f-r-round);display:grid;place-items:center;text-align:center;padding:12%;
   background:radial-gradient(circle at 50% 40%, var(--baize-lit), var(--baize) 60%, var(--baize-deep));
-  box-shadow:inset 0 0 0 10px var(--rail), inset 0 0 0 11px rgba(224,174,82,.4), var(--f-shadow)}
+  box-shadow:inset 0 0 0 10px var(--rail), inset 0 0 0 11px rgba(224,174,82,.4)}
 .round-felt .ico{width:34%;height:34%;color:rgba(241,230,210,.18);position:absolute}
 .round-felt p{position:relative;font-family:var(--f-ui-font);font-style:italic;color:var(--felt-muted);font-size:var(--f-fs-sm);line-height:1.35}
 .round-felt p b{font-family:var(--f-ui-font);font-style:normal;color:var(--f-ink)}
@@ -409,7 +409,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
   .layout > .col-log{grid-area:log} .layout > .col-side{grid-area:side}
   /* the two side rails are kit boxes (3px ink edge, hard shadow) of one fixed height, so log and chat line up with each other */
   .col-log,.col-side{box-sizing:border-box;position:sticky;top:calc(var(--f-header-h) + var(--f-s5));height:calc(100dvh - var(--f-header-h) - var(--f-s5) * 2 - var(--f-shadow-x));overflow:auto;padding:var(--f-s4);
-    background:var(--f-surface);border:var(--f-border) solid var(--f-ink);box-shadow:var(--f-shadow);border-radius:var(--f-r-inset);margin-top:var(--f-s5)}
+    background:var(--f-surface);border:var(--f-border) solid var(--f-ink);box-shadow:none;border-radius:var(--f-r-inset);margin-top:var(--f-s5)}
   .tabbar{display:none!important}
   .side-seg{margin-bottom:var(--f-s4)}}
 @media (min-width:1500px){.layout.is-screen{grid-template-columns:minmax(300px,1fr) minmax(0,56rem) minmax(320px,1fr)}}

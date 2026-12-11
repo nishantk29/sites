@@ -11,7 +11,7 @@ a{color:inherit}
 .controls .f-field{min-width:10rem}
 .fine{font-size:var(--f-fs-sm);color:var(--f-muted);margin:0}
 
-.page{margin:0;padding:var(--f-s5) var(--f-s4);background:#fff;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow)}
+.page{margin:0;padding:var(--f-s5) var(--f-s4);background:#fff;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 .guide h2{font-size:2rem}
 .guide h2 small{font-size:1rem;font-weight:400;color:#4A3A2C;margin-left:8px}
 .guide h3{font-size:1.15rem;margin:18px 0 6px;border-bottom:2px solid #1B1410}

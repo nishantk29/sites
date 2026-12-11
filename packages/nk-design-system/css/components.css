@@ -96,7 +96,7 @@
 .nk-row__you b { font-weight: var(--w-medium); }
 
 /* Official card (people grid). */
-.nk-official { display: grid; grid-template-columns: auto 1fr; gap: var(--s3) var(--s4); align-items: center; padding: var(--s4); border: var(--line) solid var(--hairline); box-shadow: var(--shadow); border-radius: var(--r-media); background: var(--surface); color: var(--ink); text-decoration: none; }
+.nk-official { display: grid; grid-template-columns: auto 1fr; gap: var(--s3) var(--s4); align-items: center; padding: var(--s4); border: var(--line) solid var(--hairline); border-radius: var(--r-media); background: var(--surface); color: var(--ink); text-decoration: none; }
 .nk-official__photo, .nk-official__initials { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--fill); flex: none; }
 .nk-official__photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .nk-official__initials { display: grid; place-items: center; font-size: var(--fs-sub); font-weight: var(--w-medium); color: var(--ink-2); letter-spacing: 0.02em; }
@@ -144,7 +144,7 @@
 .nk-tile { display: grid; gap: var(--s4); color: var(--ink); }
 .nk-tile:hover { text-decoration: none; }
 .nk-tile:hover .nk-tile__name { text-decoration: underline; text-underline-offset: .18em; }
-.nk-tile .nk-media { aspect-ratio: 16 / 10; box-shadow: var(--shadow); }
+.nk-tile .nk-media { aspect-ratio: 16 / 10; }
 /* the tile's picture is the raised element: the shared lift on hover of the whole tile, the shared sink on press */
 .nk-tile .nk-media { --nk-ix-rest: 5px 5px 0; transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease); }
 @media (hover: hover) { .nk-tile:hover .nk-media { transform: var(--nk-ix-hover-move); box-shadow: var(--nk-ix-hover-offset) var(--ink); } }

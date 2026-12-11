@@ -50,9 +50,9 @@ describe('house style', () => {
       expect(sheet).not.toMatch(/gradient\(/);
       expect(sheet).not.toMatch(/backdrop-filter|filter:\s*blur/);
       expect(sheet).not.toMatch(/font-style:\s*italic/);
-      // The one shadow is the shared card shadow (a design-system token), and its hover and press states are the shared
-      // interaction tokens in the same ink; controls and everything else stay flat.
-      expect(sheet.replace(/box-shadow:\s*var\(--(shadow|nk-ix-rest|nk-ix-hover-offset)\)(\s+var\(--ink\))?/g, '')).not.toMatch(/box-shadow/);
+      // Nothing has a shadow at rest (none); a tappable card shows the shared interaction tokens on hover and press, in the
+      // same ink; controls and everything else stay flat.
+      expect(sheet.replace(/box-shadow:\s*(none|var\(--(shadow|nk-ix-rest|nk-ix-hover-offset)\)(\s+var\(--ink\))?)/g, '')).not.toMatch(/box-shadow/);
       expect(sheet).not.toMatch(/font-weight:\s*(700|bold)/);
     }
   });

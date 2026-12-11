@@ -81,7 +81,7 @@ button:disabled{opacity:.5;cursor:default}
 .helpers-title{font-weight:900;font-size:var(--f-fs-h2);line-height:var(--f-lh-heading);letter-spacing:-.02em;margin-bottom:var(--f-s5)}
 /* a card: icon and name in one row, one description, then small tags. 16px padding on every side (24 from 740px). */
 .box{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--f-s2);padding:var(--f-card-pad);min-width:0;
-  background:var(--c);color:var(--t);border:var(--f-border-w) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-card-shadow);
+  background:var(--c);color:var(--t);border:var(--f-border-w) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;
   text-decoration:none;touch-action:manipulation}
 .box:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 .box.picked{outline:4px solid var(--f-ink);outline-offset:4px}
@@ -109,7 +109,7 @@ button:disabled{opacity:.5;cursor:default}
 /* install banner (pwa-install.js injects its own style; these win on specificity): paper card, ink outline and
    hard shadow like the boxes; the primary is ink, the secondary outlined */
 :root{--pwa-bg:var(--f-bg);--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
-.pwa-bar{flex-wrap:wrap;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.pwa-bar{flex-wrap:wrap;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 .pwa-bar span{flex:1 1 12rem}
 .pwa-bar button{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:700;white-space:nowrap;border-radius:var(--f-r-inset);min-height:var(--f-btn-h)}
 .pwa-bar button.pwa-go{background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-accent)}

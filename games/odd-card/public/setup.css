@@ -117,7 +117,7 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .note2{margin:0;font-size:var(--f-fs-small);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.su-sheet{animation:none}}
 /* the small playing-card mark in presets (letters on an ivory card) */
-.pc{display:inline-grid;place-items:center;width:30px;height:42px;border-radius:var(--f-r-inset);background:#FFF7E6;color:#111114;font:600 var(--f-fs-small)/1 var(--f-ui-font);box-shadow:0 1px 0 #0003,0 2px 0 #B5B09F}
+.pc{display:inline-grid;place-items:center;width:30px;height:42px;border-radius:var(--f-r-inset);background:#FFF7E6;color:#111114;font:600 var(--f-fs-small)/1 var(--f-ui-font);box-shadow:none}
 .pc.r{color:#B42318}
 .pc i{font-style:normal;display:block}
 .pre .mix{align-items:center}

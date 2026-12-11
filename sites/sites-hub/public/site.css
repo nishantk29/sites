@@ -7,7 +7,7 @@
 
 /* hero: the page's one accent surface and its one standout moment */
 .hero{display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0 var(--s1) var(--s1) 0;background:var(--accent);color:var(--accent-ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:var(--shadow-lift)}
+  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
 .hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
 .hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:30ch;text-wrap:balance}
 /* the heading for the list of sites is only for screen readers; it still sits on the type scale */
@@ -18,7 +18,7 @@
 /* The text takes the card's full width; the arrow sits on the address line, so a phone never squeezes the description. */
 .card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "desc desc" "host arrow";grid-template-rows:auto auto 1fr;align-items:start;column-gap:var(--s4);
   margin:0 var(--s1) var(--s1) 0;padding:var(--card-pad);background:var(--surface);color:var(--ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:var(--shadow);
+  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none;
   --nk-ix-rest:5px 5px 0;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
 /* the shared interaction states (docs/design-standard.md): hover lifts, press sinks */
 @media (hover:hover){.card:hover{text-decoration:none;transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}

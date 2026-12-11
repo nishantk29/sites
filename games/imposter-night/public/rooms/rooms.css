@@ -14,7 +14,7 @@
 .rm .f-btn,.rm-barwrap .f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700;min-height:var(--f-btn-h);width:100%}
 
 /* forms: make a room, join a room */
-.rm-card{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
+.rm-card{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);margin:0 5px 5px 0}
 .rm-field{display:grid;gap:var(--f-s2)}
 .rm-field label{font-weight:700;font-size:var(--f-fs-sm)}
 .rm-field input{font:inherit;font-size:var(--f-fs-md);min-height:var(--f-btn-h);padding:0 var(--f-s3);color:var(--f-ink);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);width:100%}
@@ -23,7 +23,7 @@
 
 /* the code card: the one accent surface in the lobby */
 .rm-code{display:grid;gap:var(--f-s3);justify-items:center;text-align:center;padding:var(--f-s5) var(--f-s4);background:var(--f-accent);color:var(--f-on-accent);
-  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);margin:0 5px 5px 0}
 .rm-code .rm-note{color:inherit}
 .rm-big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-2xl);letter-spacing:.12em;line-height:1;margin:0;font-variant-numeric:tabular-nums}
 .rm-qr{width:min(100%,13rem);aspect-ratio:1;background:#fff;border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}

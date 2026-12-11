@@ -4,13 +4,16 @@
 //
 // Three tiers, so an element never has to guess:
 //   raised  stands alone: buttons, chips, tappable cards and tiles, option pickers, switches, icon buttons.
-//           hover (hover:hover only): lift up-left 2px and a 6px hard shadow in the SAME ink as the rest shadow.
-//           press: sink back to the rest shadow and scale .97. Focus: one 3px ring.
+//           rest: NO shadow, ever (boxes and cards are flat; the 3px ink border is the box). The offset shadow is the hover/press state only.
+//           hover (hover:hover only): lift up-left 2px and a 6px hard shadow in the element's own ink.
+//           press: sink and scale .97; a tappable card/tile shows its 5px shadow, a control (button, chip, icon) shows none. Focus: one 3px ring.
+//   display-only boxes (cards, heroes, sheets, modals, code/score/result/QR boxes) have no shadow and no animation in any state.
 //   quiet   sits inside a shared outline or on the bar, so it cannot lift: list rows, menu items, tabs, segmented options,
 //           stepper halves, icon links. hover: an 8% ink wash; press: 14%. Never moves.
 //   field   inputs, selects, search fields. No hover. Focus: the one ring. The border never changes colour.
 // Colours and shadows change at once; only transform animates (160ms hover, 120ms press, var(--ease)).
 // Reduced motion: nothing moves or animates; the shadow and wash still show the state.
+// Only resting shadows allowed anywhere: focus rings and the nav-current inset underline (scripts/no-resting-shadow.e2e.mjs).
 // Each rule composes its shadow from the element's own ink, so a page that recolours ink inside <main> keeps one hue.
 
 const LISTS = {
@@ -18,7 +21,7 @@ const LISTS = {
     raised: ['.f-btn', '.f-tap', '.f-sheet__close', '.f-toggle input'],
     quiet: ['a.f-row', 'button.f-row', '.f-stepper__btn', '.f-seg__opt', '.f-header-help', '.f-header-theme', '.f-family-link', '.f-help > summary'],
     field: ['.f-input', '.f-select', '.f-textarea', '.f-search__input'],
-    rest: ['.f-box', '.f-hero', '.f-tap'], flat: ['.f-box--flat'],
+    rest: ['.f-tap'], flat: ['.f-box--flat'],
     ink: 'var(--f-ink)',
     pressScale: 'scale(var(--f-press-scale))', pressMs: 'var(--f-press)',
   },
@@ -26,7 +29,7 @@ const LISTS = {
     raised: ['.nk-btn', '.nk-tap', '.nk-sheet__close', '.nk-toggle input', '.nk-filters a', '.nk-filters button', '.nk-pager a', '.nk-pager button', '.nk-cz-arrow'],
     quiet: ['.nk-stepper__btn', '.nk-seg__opt', '.nk-top__icon-link', '.nk-family-link', '.nk-help > summary'],
     field: ['.nk-input', '.nk-select', '.nk-textarea', '.nk-search__input', '.nk-search input', '.nk-field input', '.nk-field select'],
-    rest: ['.nk-card', '.nk-tap'], flat: ['.nk-card--flat'],
+    rest: ['.nk-tap'], flat: ['.nk-card--flat'],
     ink: 'var(--ink)',
     pressScale: 'scale(var(--nk-ix-press-scale))', pressMs: 'var(--nk-ix-press-ms)',
   },

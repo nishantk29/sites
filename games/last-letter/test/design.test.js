@@ -90,7 +90,8 @@ test('no emoji or symbol glyphs as UI; no gradients; only hard offset shadows', 
   for (const s of shadows) assert.match(s, /^-?\d+px 0 0 var\(--(f-ink|wash)\)|^(-?\d+px 0 0 var\(--wash\)(,|$))|^5px 5px 0 var\(--f-ink\)|^var\(--f-shadow\)$|^var\(--f-ix-(rest|hover-offset)(,0 0 0)?\) var\(--f-ink\)$|^none$/, s);
   assert.match(kit, /--f-shadow-x:5px;/);
   assert.match(kit, /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\);/);
-  assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:var\(--f-shadow\)/);
+  assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);/);
+  assert.doesNotMatch(kit.match(/\.f-box,\.f-hero\{[^}]*\}/)[0], /box-shadow/); // no shadow at rest
   assert.match(kit, /--f-border:3px;/);
   for (const [sel, cls] of [['the hero', /class: 'f-hero'/], ['the letter card', /class: 'f-box letter-stage'/], ['the lives panel', /class: 'lives f-box'/]]) {
     assert.match(read('public/js/app.js'), cls, sel);

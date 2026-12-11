@@ -181,7 +181,7 @@
 
 /* ---- boxes: paper with an ink outline, 4px corners and the hard offset shadow. The margin keeps the shadow
    inside the box's own space, so a parent never clips it. .f-hero is the page's one accent surface. ---- */
-.f-box,.f-hero{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow);
+.f-box,.f-hero{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);
   margin-right:var(--f-shadow-x);margin-bottom:var(--f-shadow-x)}
 .f-box{background:var(--f-bg);color:var(--f-ink)}
 .f-hero{display:grid;gap:var(--f-s3);padding:var(--f-box-pad);background:var(--f-accent);color:var(--f-on-accent)}
@@ -303,9 +303,9 @@
 .f-help > p{margin:var(--f-s2) 0 0;color:var(--f-ink)}
 
 /* sheet and dialog: <dialog class="f-sheet">. Bottom sheet on phones, centred panel from 48rem. */
-.f-sheet{box-sizing:border-box;width:100%;max-width:none;margin:auto 0 0;padding:var(--f-s4) max(var(--f-s4),env(safe-area-inset-right)) calc(var(--f-s5) + env(safe-area-inset-bottom)) max(var(--f-s4),env(safe-area-inset-left));border:var(--f-border) solid var(--f-ink);border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0;background:var(--f-bg);color:var(--f-ink);box-shadow:var(--f-shadow);max-height:90svh;overflow:auto}
+.f-sheet{box-sizing:border-box;width:100%;max-width:none;margin:auto 0 0;padding:var(--f-s4) max(var(--f-s4),env(safe-area-inset-right)) calc(var(--f-s5) + env(safe-area-inset-bottom)) max(var(--f-s4),env(safe-area-inset-left));border:var(--f-border) solid var(--f-ink);border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0;background:var(--f-bg);color:var(--f-ink);max-height:90svh;overflow:auto}
 .f-sheet::backdrop{background:color-mix(in srgb,var(--f-ink) 55%,transparent)}
-@media (min-width:48rem){.f-sheet{width:min(100% - 2rem,34rem);margin:auto;padding:var(--f-s5);border-bottom:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow)}}
+@media (min-width:48rem){.f-sheet{width:min(100% - 2rem,34rem);margin:auto;padding:var(--f-s5);border-bottom:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);}}
 .f-sheet__head{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);margin-bottom:var(--f-s4)}
 .f-sheet__title{font:700 var(--f-fs-h3)/1.15 var(--f-display-font);letter-spacing:-.02em;margin:0}
 .f-sheet__close{min-width:var(--f-btn-h);min-height:var(--f-btn-h);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:transparent;color:var(--f-ink);font:700 var(--f-fs-md)/1 var(--f-ui-font);cursor:pointer}
@@ -386,7 +386,7 @@
 .f-home{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-card-gap);align-items:start;padding:var(--f-page-top) 0 var(--f-page-bottom)}
 .f-home:focus{outline:none}
 .f-home__hero{box-sizing:border-box;display:grid;justify-items:start;gap:var(--f-s3);min-width:0;padding:var(--f-card-pad);
-  border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow);
+  border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);
   margin:0 var(--f-shadow-x) var(--f-shadow-x) 0;background:var(--f-accent);color:var(--f-on-accent)}
 .f-home__mascot{width:5rem;height:5rem;margin-bottom:var(--f-s1)}
 .f-home__title{margin:0;font:900 var(--f-fs-display)/1 var(--f-display-font);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:none;text-wrap:balance}
@@ -512,7 +512,7 @@
 .f-notfound__list a{display:inline-flex;align-items:center;min-height:var(--f-tap);font-weight:var(--f-w-bold)}
 
 /* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
-:is(.f-box,.f-hero,.f-tap){--f-ix-rest:5px 5px 0}
+:is(.f-tap){--f-ix-rest:5px 5px 0}
 :is(.f-box--flat){--f-ix-rest:0 0 0}
 /* a control inside a card must not inherit the card's rest shadow */
 :is(.f-btn,.f-sheet__close,.f-toggle input){--f-ix-rest:0 0 0}

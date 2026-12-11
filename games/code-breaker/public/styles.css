@@ -52,7 +52,7 @@ b{font-weight:700}
 .cb-noscript{padding:var(--f-s4);text-align:center}
 
 /* ---- surfaces: 3px ink outline, 4px corners, hard offset shadow (no blur anywhere) ---- */
-.hero,.case-head,.result-hero,.casefile,.dossier,.board{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.hero,.case-head,.result-hero,.casefile,.dossier,.board{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 .hero,.case-head,.result-hero{background:var(--f-accent);color:var(--f-on-accent)}
 
 /* ---- home ---- */
@@ -103,7 +103,7 @@ b{font-weight:700}
 .slot{position:relative;flex:none;width:44px;height:44px;padding:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--muted);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
 .slot:active{transform:scale(var(--f-press-scale))}
 .slot .peg-art{width:32px;height:32px}
-.slot.is-sel{background:var(--wash);box-shadow:3px 3px 0 var(--f-ink)}
+.slot.is-sel{background:var(--wash);box-shadow:none}
 .slot.is-locked{cursor:default}
 .lock{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);padding:0 4px;border-radius:var(--f-r-inset);background:var(--f-ink);color:var(--f-bg);font-size:.625rem;line-height:14px;font-weight:700}
 .fb{flex:none;display:grid;grid-template-columns:repeat(var(--cols,2),16px);gap:2px;align-content:center;justify-content:end;min-width:calc(var(--cols,2) * 18px)}
@@ -116,7 +116,7 @@ b{font-weight:700}
 .fb-none circle{fill:var(--muted)}
 
 /* palette tray: a full-width ink rule above it, drawn as a hard shadow so the tray needs no one-sided border */
-.tray{position:sticky;bottom:0;z-index:5;display:grid;gap:var(--f-s2);margin:0 calc(-1 * var(--f-s4));padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg);box-shadow:0px -3px 0 var(--f-ink)}
+.tray{position:sticky;bottom:0;z-index:5;display:grid;gap:var(--f-s2);margin:0 calc(-1 * var(--f-s4));padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg);box-shadow:none}
 .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--f-s2) var(--f-s1);justify-items:center}
 .palette[data-n="8"]{grid-template-columns:repeat(4,1fr)}
 .peg-btn{position:relative;width:52px;height:48px;padding:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}

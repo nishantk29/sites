@@ -50,7 +50,7 @@ html[data-gs] .layout .col-main{color:var(--f-ink)}
 .gs-callout .ui-ico{width:18px;height:18px;flex:none}
 
 /* ballot paper: the selected preset */
-.gs-stock{display:grid;gap:var(--f-s2);padding:var(--f-s4);border-radius:var(--f-r-inset);background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);box-shadow:5px 5px 0 var(--f-ink);margin:0 5px 5px 0}
+.gs-stock{display:grid;gap:var(--f-s2);padding:var(--f-s4);border-radius:var(--f-r-inset);background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);box-shadow:none;margin:0 5px 5px 0}
 .gs-stock .gs-small{color:var(--f-muted)} .gs-stock .gs-small.is-warn{color:var(--f-ink);font-weight:700}
 .gs-stock-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--f-s3)}
 .gs-stock .gs-disp{font-size:1.75rem}

@@ -4,7 +4,7 @@
    Sites own no card, form, sheet or table CSS: use these classes and set only --accent and --accent-ink. */
 
 .nk-card { box-sizing: border-box; display: grid; gap: var(--s3); align-content: start; min-width: 0; padding: var(--s4); background: var(--surface); color: var(--ink);
-  border: var(--line) solid var(--hairline); border-radius: var(--r-panel); box-shadow: var(--shadow); }
+  border: var(--line) solid var(--hairline); border-radius: var(--r-panel); }
 .nk-card--accent { background: var(--accent); color: var(--accent-ink); }
 .nk-card--flat { box-shadow: none; }
 .nk-card__title { margin: 0; font: var(--w-heavy) var(--fs-title3)/var(--lh-title3) var(--font-display); letter-spacing: var(--tr-title3); }
@@ -40,7 +40,7 @@
 .nk-seg__opt:has(input:checked) { background: var(--ink); color: var(--bg); }
 .nk-seg__opt:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: -6px; }
 
-.nk-sheet { box-sizing: border-box; width: min(100% - 2rem, 34rem); margin: auto; padding: var(--s5); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); background: var(--bg); color: var(--ink); box-shadow: var(--shadow); max-height: 90svh; overflow: auto; }
+.nk-sheet { box-sizing: border-box; width: min(100% - 2rem, 34rem); margin: auto; padding: var(--s5); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); background: var(--bg); color: var(--ink); max-height: 90svh; overflow: auto; }
 .nk-sheet::backdrop { background: color-mix(in srgb, var(--ink) 55%, transparent); }
 .nk-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s4); }
 .nk-sheet__title { margin: 0; font: var(--w-heavy) var(--fs-title3)/var(--lh-title3) var(--font-display); }
