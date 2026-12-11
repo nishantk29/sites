@@ -19,20 +19,6 @@
       "js: save-resume",
       "public/styles.css: control-height",
       "public/styles.css: type-scale"
-    ],
-    "games/last-letter": [
-      "js: back-stack",
-      "js: host-menu",
-      "js: save-resume",
-      "public/styles.css: control-height",
-      "public/styles.css: type-scale"
-    ],
-    "games/table-questions": [
-      "js: back-stack",
-      "js: host-menu",
-      "js: save-resume",
-      "public/styles.css: control-height",
-      "public/styles.css: type-scale"
     ]
   }
 }

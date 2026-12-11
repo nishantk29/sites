@@ -9,7 +9,8 @@ const SHARED = /<!-- (gk|nk)-(header|theme)[\s\S]*?<!-- \/\1-\2 -->/g; // the sh
 test('the 404 sends people home', () => {
   const page = read('public/404.html');
   assert.match(page, /href="https:\/\/gamenight\.hatethespurs\.com\/"/);
-  assert.match(page, /Go to Game Night home/);
+  assert.match(page, /Page not found/);
+  assert.match(page, /href="\/">Back to Last Letter/);
 });
 
 test('follows the system colour scheme unless the shared light/dark choice is set (no toggle of its own)', () => {

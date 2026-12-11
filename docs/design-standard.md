@@ -60,8 +60,8 @@ homeHtml({ title, tagline, players, mascot, setup, primary, secondary: [] })
 ```
 
 - **Hero** (the page's one accent surface): mascot (or the game's icon), title, a one-line tagline, the player count, always in that order and place, and as tall as its content (never stretched, title never pinned to the bottom).
-- **Action panel**: an optional short setup form (only when setup is a few fields, as on Last Letter), then the primary action, then the other ways to play. Each action may have a one-line note under it.
-- **No How to play, rules or FAQ** on the home screen: they live on `/help`, behind the top bar's help icon. A long setup form goes on the next screen, after the primary action.
+- **Action panel**: the primary action (Start game), then the other ways to play. Each action may have a one-line note under it. **No settings form on the home screen**, however short (no `setup`, inputs, selects or textareas): Start game opens the setup step. The `home-form` foundation rule fails a game whose `homeHtml()` call passes `setup:`.
+- **No How to play, rules or FAQ** on the home screen: they live on `/help`, behind the top bar's help icon.
 - **Layout**: one column on phones (hero, then panel, 16px apart). From 60rem, and on a phone held sideways, two equal columns that start on the same top line under the header. Inputs and buttons share one height (52px).
 - **Mascot**: a small character per game, in the spirit of Odd Card's Odd: an SVG with `.f-mascot__body` and `.f-mascot__eye`. The kit blinks it every few seconds and wiggles it when tapped. Both are one-shot classes (never loops), transform only, and off under reduced motion and `data-fx="off"`. A game with no character shows its icon.
 - Placement can't drift: `family.css` fixes it, `scripts/kit.test.mjs` checks the values, and the checker fails a template game whose own CSS names `.f-home`, `.f-header`, `.f-footer` or `.f-mascot` (`template-restyle`).

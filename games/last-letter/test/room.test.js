@@ -107,6 +107,48 @@ test('a challenge is only open until the next turn ends', () => {
   assert.equal(viewGame(s, 'p0').challenge, null);
 });
 
+test('a player who is out sees the game but cannot challenge', () => {
+  let s = play(game(), 'p0', 'Ant').state;
+  const key = s.lastWord.key;
+  s = { ...s, players: s.players.map((p) => (p.id === 'p2' ? { ...p, lives: 0 } : p)) };
+  assert.equal(viewGame(s, 'p2').challenge, null, 'no challenge offered to an out player');
+  assert.equal(viewGame(s, 'p2').turnName, 'Ben', 'they still see whose turn it is');
+  assert.match(act(s, { type: 'challenge', by: 'p2', word: key }, { now: 3000 }).error, /You are out, so you cannot challenge\./);
+  assert.ok(viewGame(s, 'p1').challenge, 'a player with lives can still challenge');
+  assert.equal(act(s, { type: 'challenge', by: 'p1', word: key }, { now: 3000 }).state.players[0].lives, 2);
+});
+
+test('through the room: an out player gets the refusal, not a challenge', () => {
+  const r = room.newRoom('ABCDEF', 'key');
+  const ids = ['Ana', 'Ben', 'Cal'].map((name, i) => room.reduce(r, {}, { type: 'join', name, hostKey: i ? undefined : 'key' }, 0, rng).data.playerId);
+  const all = new Set(ids);
+  const say = (id, msg, now = 1000) => room.reduce(r, { playerId: id, connected: all }, msg, now, rng);
+  assert.equal(say(ids[0], { type: 'start' }).ok, true);
+  r.game.players[2].lives = 0; // Cal is out
+  assert.equal(say(ids[0], { type: 'word', word: 'Ant', seq: r.game.seq }).ok, true);
+  const key = r.game.lastWord.key;
+  assert.equal(room.viewFor(r, { playerId: ids[2] }, all, 1000).game.challenge, null);
+  assert.match(say(ids[2], { type: 'challenge', word: key }).error, /You are out, so you cannot challenge\./);
+});
+
+test('through the room: the Host changes settings mid-game; the game keeps its clock and the next game uses them', () => {
+  const r = room.newRoom('ABCDEF', 'key');
+  const ids = ['Ana', 'Ben'].map((name, i) => room.reduce(r, {}, { type: 'join', name, hostKey: i ? undefined : 'key' }, 0, rng).data.playerId);
+  const all = new Set(ids);
+  const say = (id, msg, now = 1000) => room.reduce(r, { playerId: id, connected: all }, msg, now, rng);
+  assert.equal(say(ids[0], { type: 'start' }).ok, true);
+  assert.match(say(ids[1], { type: 'settings', settings: { timer: 30 } }).error, /Only the Host/);
+  assert.equal(say(ids[0], { type: 'settings', settings: { timer: 30, category: 'Food' } }).ok, true);
+  assert.equal(r.game.timer, ROOM_DEFAULT_TIMER, 'the game in progress keeps its turn length');
+  assert.equal(r.game.category, CATEGORIES[0]);
+  assert.equal(r.settings.timer, 30);
+  assert.equal(room.viewFor(r, { playerId: ids[1] }, all, 1000).lobby.settingsMidGame, true);
+  while (r.game.status === 'playing') assert.equal(say(ids[r.game.turn], { type: 'pass', seq: r.game.seq }).ok, true);
+  assert.equal(say(ids[0], { type: 'start' }).ok, true);
+  assert.equal(r.game.timer, 30);
+  assert.equal(r.game.category, 'Food');
+});
+
 test('the last player with lives wins', () => {
   let s = game(2);
   for (const tail of ['bc', 'de']) {
