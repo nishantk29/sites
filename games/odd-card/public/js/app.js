@@ -5,19 +5,12 @@ import { faqResults } from './faq.js';
 import { holdCard, holdEnd, initHold, ODD_TEXT } from './holdcard.js';
 import * as P from './phones.js';
 import * as Su from './setup.js';
-import { backClosesSheets } from './back-sheet.js';
 import { parseDeepLink } from './deep-link.js';
-import { morePillHtml, morphFrom, morphBack } from './more-pill.js';
 import { homeHtml } from './home.js';
-import { helpHTML, seatingHTML, afterSeatingRender } from './controls.js';
+import { helpHTML, seatingHTML, afterSeatingRender, stepLaps, lapsWord } from './controls.js';
 import { moveSeat } from './seat-order.js';
-// Back (Android Back, the iOS edge swipe) closes the top sheet first, the same as a tap on its backdrop. The win and
-// round-over screens have no backdrop action, so Back leaves them alone.
-const backNav = backClosesSheets(() => {
-  const d = [...document.querySelectorAll('#sheets [aria-modal="true"]')].filter((x) => x.getClientRects().length).at(-1);
-  const scrim = d?.previousElementSibling?.matches('[data-act="close"], [data-su="closesheet"]') ? d.previousElementSibling : null;
-  return scrim ? { key: `${d.className}|${d.getAttribute('aria-label') || (d.querySelector('h2') || d).textContent.trim().slice(0, 40)}`, close: () => scrim.click() } : null;
-});
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, settingsSheet } from './play.js';
+import { MSG } from '../rooms/views.js';
 
 const KEY = 'oddcard.v2';
 const OLD_KEY = 'oddcard.v1'; // earlier format (eyes-open night, physical deck): only the setup is carried over
@@ -47,11 +40,18 @@ try {
 } catch { /* fresh start */ }
 if (!validNames(S.setup.names)) S.setup.names = seats(5);
 if (!E.MODES.includes(S.setup.mode)) S.setup.mode = 'classic';
+// The game in progress is the kit's saved game (versioned, expires), saved after every move; a game saved the old way (inside
+// oddcard.v2) is carried over once. A reload or an accidental close opens home, which offers Resume.
+const saved = savedGame({ key: 'odd-card', version: 1 });
+S.game = saved.load() ?? S.game;
 if (!validGame(S.game)) S.game = null;
-if (S.view === 'game' && !S.game) S.view = 'home';
-const T = { sheet: null, confirm: false, q: '', animKey: '', revealed: false, gridOpen: false, tie: null }; // transient UI state; tie: seats picked as tied, while the Host marks a tie
+S.view = 'home';
+const T = { sheet: null, q: '', animKey: '', revealed: false, gridOpen: false, tie: null }; // transient UI state; tie: seats picked as tied, while the Host marks a tie
 
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* storage full or blocked */ } };
+const save = () => {
+  try { const { game, view, ...rest } = S; localStorage.setItem(KEY, JSON.stringify(rest)); } catch { /* storage full or blocked */ }
+  if (S.game) saved.save(S.game); else saved.clear();
+};
 const isFlat = () => mq.matches || !S.anim;
 const G = () => S.game;
 
@@ -81,23 +81,23 @@ const gridBox = g => (g.round.mode === 'grid' ? `<details class="gridbox" data-g
 function homeHTML() {
   const g = G();
   const lastRoom = P.lastRoom();
-  const resume = !!g && g.phase !== 'over';
-  const one = { label: 'Play on one phone', act: 'play', note: 'Pass one phone around the table. The Host sets the round up.' };
-  const primary = resume ? { label: 'Resume game', act: 'resume', note: `Round ${g.round.no}, ${g.names.length} players` } : one;
-  const secondary = [
-    ...(resume ? [one] : []),
-    { label: 'Play on everyone’s phones', act: 'playonline', note: 'Everyone joins with a room code and plays on their own phone.' },
+  const resume = resumeAction(saved, { note: g ? `Round ${g.round.no}, ${g.names.length} players` : '' });
+  const live = !!resume && !!g && g.phase !== 'over';
+  const rows = [
+    { label: 'Host a game', act: 'host', note: 'Everyone plays on their own phone. You get a room code to share.' },
     { label: 'Join a game', act: 'phones', note: 'Type the room code or scan the QR code.' },
-    ...(lastRoom ? [{ label: 'Rejoin', act: 'rejoin', note: `Room ${esc(lastRoom)}` }] : []),
-    { label: 'Settings', act: 'settings', note: 'Animations, vibration and keeping the screen on.' },
+    { label: 'Play on one phone', act: 'play', note: 'Pass one phone around the table. The Host sets the round up.' },
   ];
+  const rejoin = lastRoom ? { label: 'Rejoin', act: 'rejoin', note: `Room ${esc(lastRoom)}` } : null;
+  // Resume and Rejoin come first when there is something to pick up; Host a game is the primary otherwise.
+  const [primary, ...rest] = [...(live ? [resume] : []), ...(rejoin ? [rejoin] : []), ...rows];
   return homeHtml({
     title: 'The Odd Card',
     tagline: 'Everyone knows the secret word except the Odd Card. Find out who it is.',
     players: 'For 4 to 12 players',
     mascot: oddMascot(),
     primary,
-    secondary,
+    secondary: rest,
   });
 }
 
@@ -209,54 +209,61 @@ function gameHTML() {
   else if (p === 'guess' && r.mode === 'classic') dock = `<div class="row2"><button class="next teal" data-act="guess" data-right="1">Right</button><button class="next red" data-act="guess" data-right="0">Wrong</button></div>`;
   else if (p === 'flip') dock = next('Show scores');
   else if (p === 'score') dock = next(g.win.status === 'win' ? 'Show the winner' : g.win.status === 'tie' ? 'Next: Tiebreak round' : `Next: Round ${r.no + 1}`);
-  dock = morePillHtml({ label: 'Host menu', act: 'menu', open: T.sheet === 'menu' }) + dock; // the menu pill rides above Next
   return `<main id="main" class="wrap"><div class="bar"><span class="pill gold">Round ${r.no}</span>${E.playOf(g) === 'deal' ? '<span class="pill">Deal only</span>' : `<span class="pill">First to ${g.target}</span>`}</div><div class="screen">${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
 }
 
 // ---- sheets ------------------------------------------------------------
-function menuSheet() {
+// Every sheet is the kit's (a <dialog> from play.js): Settings, seat order, round history and the rules. Back closes it first.
+// The winner screen and the pass-the-phone screen are not sheets: they are the game.
+const nodes = html => { const t = document.createElement('template'); t.innerHTML = html; return [...t.content.childNodes]; };
+let sheet = null; // the open sheet: { live, refill }
+function openSheet(title, html, { note = '', done = 'Done', live = false } = {}) {
+  if (sheet) return;
+  const s = settingsSheet({ title, note, body: () => nodes(html()), done, stack });
+  sheet = { live, refill: s.refill };
+  s.then(() => { sheet = null; });
+}
+const inRoom = () => P.active() && !!P.view();
+
+function seatingBody() {
+  const intro = (host) => (host ? helpHTML('app-help-sheet', 'Clue turns and passing the phone go round the table in this order. Move people to match how everyone is sitting.', 'The player whose turn it is keeps their turn. Clues already given stand, and players who have not had their turn this lap follow the new order.', 'seat order') : '<p class="f-help">Clue turns go round the table in this order. Only the Host can change it.</p>');
+  if (inRoom()) { const v = P.view(), host = v.me.host && v.phase !== 'ended'; return `${intro(host)}${seatingHTML(v.players, { attr: host ? 'data-pa="seatmove"' : '', who: v.me.id })}`; }
   const g = G();
-  const conf = T.confirm ? `<div class="confirm"><p>Restart the game? Scores will be lost, and you go back to setup.</p><div class="row2"><button class="mbtn danger" data-act="newYes">Restart game</button><button class="mbtn" data-act="newNo">Keep playing</button></div></div>` : '';
-  return `<h2>Host menu</h2><div class="menu">
-    <button class="mbtn" data-act="undo" ${g && E.canUndo(g) ? '' : 'disabled'}>Undo</button>
-    ${g && E.playOf(g) === 'deal' ? '' : '<button class="mbtn" data-act="history">Round history</button>'}
-    <button class="mbtn" data-act="faq">Rules &amp; FAQ</button>
-    <button class="mbtn" data-act="seating">Seat order</button>
-    <button class="mbtn" data-act="settings">Settings</button>
-    <button class="mbtn" data-act="home">The Odd Card home</button>
-    <button class="mbtn danger" data-act="newGame">Restart game</button></div>${conf}
-    <button class="mbtn" style="margin-top:14px;justify-content:center" data-act="close">Close</button>`;
+  if (!g) return '<p class="f-help">No game yet.</p>';
+  return `${intro(true)}${seatingHTML(E.seatsOf(g).map(i => ({ id: String(i), name: g.names[i] })), { attr: 'data-act="seatmove"' })}`;
 }
 
-// Seat order on the one shared phone, open from the Host menu at any point in the game (the rules are in engine.js, "reseating").
-function seatingSheet() {
-  const g = G();
-  if (!g) return '<h2>Seat order</h2><p class="note">No game yet.</p><button class="mbtn" style="margin-top:14px;justify-content:center" data-act="seatingback">Back</button>';
-  const seats = E.seatsOf(g).map(i => ({ id: String(i), name: g.names[i] }));
-  return `<h2>Seat order</h2>${helpHTML('app-help-sheet', 'Clue turns and passing the phone go round the table in this order. Move people to match how everyone is sitting.', 'The player whose turn it is keeps their turn. Clues already given stand, and players who have not had their turn this lap follow the new order.', 'seat order')}
-    <div class="sbody">${seatingHTML(seats, { attr: 'data-act="seatmove"' })}</div>
-    <button class="mbtn" style="margin-top:14px;justify-content:center" data-act="seatingback">Back</button>`;
+const prefsBody = () => {
+  const sw = (act, label, on) => `<div class="rm-pref"><input type="checkbox" id="pref-${act}" data-act="${act}" ${on ? 'checked' : ''}><label for="pref-${act}">${label}</label></div>`;
+  return `<p class="grp">This phone</p>${sw('anim', 'Animations', S.anim)}${sw('haptics', 'Vibration', S.haptics)}${sw('wake', 'Keep screen on', S.wake)}
+    <p class="f-help">Animations follow your phone’s reduced motion setting too. Vibration and keeping the screen on only work in some browsers.</p>`;
+};
+// Settings in the middle of a game: laps and the target score, from the next round (room.js and engine.js, "SETTINGS").
+function settingsBody() {
+  const room = inRoom(), cur = room ? P.view().settings : E.settingsOf(G());
+  const step = (id, label, a, b, value, unit, lo, hi) => `<p class="grp" id="${id}-h">${label}</p><div class="f-stepper" role="group" aria-labelledby="${id}-h"><button type="button" class="f-stepper__btn" ${a} aria-label="Fewer ${label.toLowerCase()}" ${lo ? 'disabled' : ''}>−</button><output class="f-stepper__value" aria-live="polite">${value} ${unit}</output><button type="button" class="f-stepper__btn" ${b} aria-label="More ${label.toLowerCase()}" ${hi ? 'disabled' : ''}>+</button></div>`;
+  const lapAttr = by => (room ? `data-pa="${by < 0 ? 'lminus' : 'lplus'}"` : `data-act="glaps" data-by="${by}"`);
+  const tgtAttr = by => (room ? `data-pa="${by < 0 ? 'tminus' : 'tplus'}"` : `data-act="gtarget" data-by="${by}"`);
+  const deal = (room ? cur.play : E.playOf(G())) === 'deal';
+  return `${deal ? '<p class="f-help">This game is deal only: the app keeps no clue laps or score.</p>' : `${step('set-laps', 'Clue laps', lapAttr(-1), lapAttr(1), cur.laps, lapsWord(cur.laps), cur.laps <= E.MIN_LAPS, cur.laps >= E.MAX_LAPS)}
+    ${helpHTML('set-laps-help', 'How many times the clues go round the table.', 'A lap is one clue from every player. During the clues you can also add a lap or go to the vote early.', 'clue laps')}
+    ${step('set-target', 'Play to', tgtAttr(-1), tgtAttr(1), cur.target, 'points', cur.target <= E.MIN_TARGET, cur.target >= E.MAX_TARGET)}
+    ${helpHTML('set-target-help', 'The first player to reach this score wins the game.', `The range is ${E.MIN_TARGET} to ${E.MAX_TARGET} points.`, 'the target score')}`}${prefsBody()}`;
 }
-
-function settingsSheet() {
-  const sw = (act, label, on) => `<button class="mbtn" data-act="${act}" role="switch" aria-checked="${on}">${label}<span class="switch${on ? ' on' : ''}"></span></button>`;
-  return `<h2>Settings</h2><div class="menu">${sw('anim', 'Animations', S.anim)}${sw('haptics', 'Vibration', S.haptics)}${sw('wake', 'Keep screen on', S.wake)}</div>
-    <p class="note">Animations follow your phone’s reduced motion setting too. Vibration and keeping the screen on only work in some browsers.</p>
-    <button class="mbtn" style="margin-top:14px;justify-content:center" data-act="close">Close</button>`;
-}
-
-function historySheet() {
-  const g = G();
-  const items = g ? [...g.history].reverse().map(h => `<div class="hist"><span class="w">Round ${h.no}: ${esc(h.word)}</span> <span class="pill">${esc(h.category)}</span><br>
-    <b>Odd ${h.spies.length > 1 ? 'Cards' : 'Card'}:</b> ${h.spies.map(esc).join(', ')}. <b>Accused:</b> ${h.accused === null ? 'no one' : esc(h.accused)}${h.tied ? ` (tie vote between ${h.tied.map(esc).join(', ')})` : ''}<br>${E.OUTCOME_TEXT[h.outcome]}<br>
-    <b>Points:</b> ${g.names.map((n, i) => h.delta[i] ? `${esc(n)} +${h.delta[i]}` : '').filter(Boolean).join(', ') || 'none'}${h.tiebreak ? `<br><b>Tiebreak round</b> (${h.tiebreak.map(esc).join(', ')})` : ''}</div>`).join('') : '';
-  return `<h2>Round history</h2><div class="sbody">${items || '<p class="nomatch">No rounds played yet.</p>'}</div><button class="mbtn" style="margin-top:14px;justify-content:center" data-act="back">Back</button>`;
-}
-
-function faqSheet() {
-  return `<h2>Rules &amp; FAQ</h2><div class="search"><svg class="mag" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+const openSettings = () => openSheet('Settings', settingsBody, { note: 'Laps and the target score apply from the next round. The round you are playing keeps its rules.', live: true });
+const openPhone = () => openSheet('This phone', prefsBody, { live: true });
+const openSeating = () => openSheet('Seat order', seatingBody, { live: true });
+const openFaq = () => openSheet('How to play', () => `<div class="search"><svg class="mag" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
     <input id="faqq" type="search" placeholder="Search the rules" value="${esc(T.q)}" aria-label="Search the rules" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="clear" data-act="clearq" aria-label="Clear search" ${T.q ? '' : 'hidden'}>${icons.close()}</button></div>
-    <div class="sbody" id="faqres">${faqResults(T.q)}</div><button class="mbtn" style="margin-top:14px;justify-content:center" data-act="close">Close</button>`;
+    <div class="sbody" id="faqres">${faqResults(T.q)}</div>`, { done: 'Close' });
+function openHistory() {
+  openSheet('Round history', () => {
+    const g = G();
+    const items = g ? [...g.history].reverse().map(h => `<div class="hist"><span class="w">Round ${h.no}: ${esc(h.word)}</span> <span class="pill">${esc(h.category)}</span><br>
+      <b>Odd ${h.spies.length > 1 ? 'Cards' : 'Card'}:</b> ${h.spies.map(esc).join(', ')}. <b>Accused:</b> ${h.accused === null ? 'no one' : esc(h.accused)}${h.tied ? ` (tie vote between ${h.tied.map(esc).join(', ')})` : ''}<br>${E.OUTCOME_TEXT[h.outcome]}<br>
+      <b>Points:</b> ${g.names.map((n, i) => h.delta[i] ? `${esc(n)} +${h.delta[i]}` : '').filter(Boolean).join(', ') || 'none'}${h.tiebreak ? `<br><b>Tiebreak round</b> (${h.tiebreak.map(esc).join(', ')})` : ''}</div>`).join('') : '';
+    return items || '<p class="f-help">No rounds played yet.</p>';
+  });
 }
 
 function winPopup() {
@@ -276,18 +283,62 @@ function winPopup() {
     <p class="reason">${esc(g.names[leaders[0]])} reached ${pts} points (target ${g.target}). ${E.OUTCOME_TEXT[r.outcome]} The word was <b>${esc(r.word)}</b>.</p>
     <div class="reveal">${reveal}</div>
     <button class="next" data-act="again" style="margin-top:8px">Play again</button>
-    <button class="mbtn" data-act="winhome" style="justify-content:center">The Odd Card home</button></div></div>`;
+    <button class="mbtn" data-act="winhome" style="justify-content:center">Game home</button></div></div>`;
 }
 
 function sheetsHTML() {
   const g = G();
-  if (S.view === 'setup' && !P.active() && !T.sheet) return Su.sheetHTML();
-  if (P.active() && !T.sheet) return P.overHTML(isFlat());
-  if (S.view === 'game' && g && g.phase === 'over' && T.sheet !== 'faq') return winPopup();
-  if (!T.sheet) return '';
-  const body = { menu: menuSheet, pmenu: P.menuSheet, seating: P.active() ? P.seatingSheet : seatingSheet, settings: settingsSheet, history: historySheet, faq: faqSheet }[T.sheet]();
-  const title = /<h2>([^<"]*)<\/h2>/.exec(body)?.[1] || 'Menu'; // the dialog is named by its own title (already HTML-escaped)
-  return `<div class="scrim" data-act="close"></div><div class="sheet${T.sheet === 'menu' || T.sheet === 'pmenu' ? ' s-spy' : ''}" role="dialog" aria-modal="true" aria-label="${title}"><span class="grab"><span></span></span>${body}</div>`;
+  if (S.view === 'setup' && !P.active()) return Su.sheetHTML();
+  if (P.active()) return P.overHTML(isFlat());
+  if (S.view === 'game' && g && g.phase === 'over') return winPopup();
+  return '';
+}
+
+// ---- the Host menu (play.js mountMenu), on every in-game screen -------------------------------------------------------------
+// One phone: the Host runs everything. In a room: the Host gets every item, the other players Game home, How to play, the seat order,
+// this phone's settings and Leave game. Only items that do something now are shown.
+const phaseNow = () => (inRoom() ? P.view().phase : G()?.phase);
+const menuConfig = () => {
+  const room = inRoom(), host = room ? P.isHostNow() : true, phase = phaseNow();
+  return {
+    room,
+    items: ['home', 'settings', 'newRound', 'help', 'end'],
+    labels: { newRound: 'Play again', home: 'Game home' },
+    hints: { home: room ? 'Leave the game screen. Your seat is kept' : 'Your game is saved', settings: 'Laps and target, from the next round', newRound: 'Same players', help: 'Rules and FAQ' },
+    confirm: {
+      home: room ? { title: 'Leave the game screen?', body: 'Your seat is kept. Open the game again to come back to it.', ok: 'Leave', cancel: 'Keep playing' } : undefined,
+      end: { body: room ? 'The game ends for everyone. Scores are lost.' : 'Scores are lost. This can’t be undone.' },
+      leave: { title: 'Leave this game?', body: 'You leave the room for good.', ok: 'Leave', cancel: 'Keep playing', danger: true },
+    },
+    extra: [
+      { id: 'seats', label: 'Seat order', hint: host ? 'Who sits where' : 'Clue turn order', all: true },
+      ...(host && phase === 'clues' ? [{ id: 'morelap', label: 'One more lap', hint: 'Add a lap of clues' }] : []),
+      ...(!room && G() && E.canUndo(G()) ? [{ id: 'undo', label: 'Undo', hint: 'Take back the last step' }] : []),
+      ...(!room && G() && E.playOf(G()) !== 'deal' ? [{ id: 'history', label: 'Round history', hint: 'What happened so far' }] : []),
+      ...(room && !host ? [{ id: 'phone', label: 'This phone', hint: 'Animations, vibration, screen on', all: true }] : []),
+      ...(room ? [{ id: 'leave', label: 'Leave game', hint: 'You leave the room for good', all: true, confirm: true }] : []),
+    ],
+  };
+}
+const menuCtx = () => ({ host: inRoom() ? P.isHostNow() : true, inProgress: true, roundOver: phaseNow() === 'over' });
+const menuOn = () => ({
+  home: () => stack.reset().then(goHome),
+  settings: openSettings,
+  newRound: () => (inRoom() ? P.sendMsg({ type: 'again' }) : actions.again()),
+  help: openFaq,
+  end: () => { if (inRoom()) { P.sendMsg({ type: 'end' }); } else { S.game = null; save(); stack.reset().then(() => { S.view = 'home'; render(); }); } },
+  seats: openSeating,
+  morelap: () => (inRoom() ? P.sendMsg({ type: 'moreLap' }) : dispatch({ type: 'MORE_LAP' })),
+  undo: () => dispatch({ type: 'UNDO' }),
+  history: openHistory,
+  phone: openPhone,
+  leave: () => { P.leave(); },
+});
+// After each paint of a play screen: the kit's Menu button, at the end of the play bar.
+function mountPlayMenu() {
+  const bar = $app.querySelector('.bar');
+  const play = (S.view === 'game' && G() && !P.active()) || (inRoom() && P.view().phase !== 'lobby');
+  if (bar && play) mountMenu({ mount: bar, config: menuConfig(), ctx: menuCtx, on: menuOn(), stack });
 }
 
 // ---- render ------------------------------------------------------------
@@ -300,55 +351,55 @@ function settle(before) {
   for (const el of [...$app.querySelectorAll(ENTER_SEL), ...$sheets.querySelectorAll(ENTER_SEL)]) if (before.has(enterKey(el))) el.classList.add('is-settled');
 }
 
-let setupShown = ''; // the setup page as last painted, so a room update that changes nothing on it doesn't repaint it
+let setupShown = ''; // the setup page as last painted, so a repaint that changes nothing on it doesn't replace it
+let formShown = ''; // the host or join form as last painted: a form stays as it is, with what is typed in it, until its inputs change
+
+// Fields a repaint must not lose: typed text and the caret in a field with an id (Add player, the answer to a guess), and the focus.
+function keepFields() {
+  const a = document.activeElement;
+  const fields = [...$app.querySelectorAll('input[id], textarea[id]')].map(el => ({ id: el.id, value: el.value, from: el.selectionStart, to: el.selectionEnd, focus: el === a }));
+  return fields.length ? fields : null;
+}
+function restoreFields(kept) {
+  for (const f of kept || []) {
+    const el = document.getElementById(f.id);
+    if (!el || !$app.contains(el)) continue;
+    if (el.value !== f.value && !el.defaultValue) el.value = f.value;
+    if (f.focus) { el.focus({ preventScroll: true }); try { el.setSelectionRange(f.from, f.to); } catch { /* not a text field */ } }
+  }
+}
+// The kit's host and join forms are DOM nodes with state of their own, so they are not rebuilt unless something they show changed.
+
 function render() {
   if (P.active() && P.busy()) { P.defer(); return; } // a card is showing under a finger: update when it's let go
-  if (!P.active() && S.view === 'setup' && Su.composingNow()) return; // a word is being typed: paint when it's done
+  if (S.view === 'setup' && !P.active() && Su.composingNow()) return; // a word is being typed: paint when it's done
   holdEnd();
   document.documentElement.classList.toggle('flat', isFlat());
   const active = P.active();
-  const kept = keepFocus();
   const inSetup = !active && S.view === 'setup';
   document.body.classList.toggle('v2', inSetup);
   if (inSetup) Su.captureFocus();
-  const shown = enterKeys(); // entrances already on screen do not replay on this repaint (Phones mode repaints on every room update)
-  // The room sends the Host's setup an update whenever any phone connects or reconnects. Most change nothing on this
-  // page, so the page is only replaced when it changed: typing, focus and open help stay put.
+  const shown = enterKeys(); // entrances already on screen do not replay on this repaint
+  const fk = P.formKey();
+  if (fk && fk === formShown && $app.querySelector('.rm-entry')) { sheet?.live && sheet.refill(); backSync(); return; }
+  formShown = fk || '';
   const page = active ? P.html() : inSetup ? Su.html() : S.view === 'game' && G() ? gameHTML() : homeHTML();
-  if (!(inSetup && page === setupShown && $app.querySelector('main.su'))) $app.innerHTML = page;
-  setupShown = inSetup ? page : '';
-  const hadSheet = !!$sheets.querySelector('.sheet'), oldMenu = $sheets.querySelector('.sheet.s-spy'), oldScrim = oldMenu?.previousElementSibling;
+  const kept = typeof page === 'string' ? null : keepFields();
+  if (typeof page !== 'string') $app.replaceChildren(page);
+  else if (!(inSetup && page === setupShown && $app.querySelector('main.su'))) $app.innerHTML = page;
+  setupShown = inSetup && typeof page === 'string' ? page : '';
+  restoreFields(kept);
   $sheets.innerHTML = sheetsHTML();
   settle(shown);
-  morphMenu(hadSheet, oldMenu, oldScrim);
-  restoreFocus(kept);
+  if (sheet?.live) sheet.refill();
+  mountPlayMenu();
   if (inSetup) Su.afterRender(); else afterSeatingRender();
   document.body.classList.toggle('open', !!$sheets.firstChild);
   if (S.view === 'game' && G() && ['score', 'over'].includes(G().phase)) animateScore();
   wake();
-  backNav.sync();
-}
-
-// The menu sheet grows out of the bottom pill when it opens from no sheet, and shrinks back into it when it closes to none.
-function morphMenu(hadSheet, oldMenu, oldScrim) {
-  const pill = $app.querySelector('.more-pill'), menu = $sheets.querySelector('.sheet.s-spy');
-  pill?.setAttribute('aria-expanded', String(!!menu));
-  if (menu && !hadSheet) morphFrom(pill, menu);
-  else if (oldMenu && !$sheets.querySelector('.sheet')) morphBack(pill, oldMenu, oldScrim);
-}
-
-// Phones mode re-renders on every update from the room; keep what the player is typing.
-function keepFocus() {
-  const a = document.activeElement;
-  if (!P.active() || !a?.matches?.('[data-pin]')) return null;
-  return { pin: a.dataset.pin, from: a.selectionStart, to: a.selectionEnd };
-}
-function restoreFocus(k) {
-  if (!k) return;
-  const el = document.querySelector(`[data-pin="${k.pin}"]`);
-  if (!el) return;
-  el.focus();
-  try { el.setSelectionRange(k.from, k.to); } catch { /* not a text field */ }
+  backSync();
+  const focusMe = $app.querySelector('#rm-host-name, #rm-join-code, #rm-join-name');
+  if (focusMe && !document.activeElement?.closest?.('#app') && fk) focusMe.focus({ preventScroll: true });
 }
 
 function animateScore() {
@@ -376,39 +427,56 @@ function animateScore() {
 const startGame = (names, { mode, target, laps, play, seats }) => {
   S.game = E.createGame({ names, target, mode, laps, play, seats });
   S.view = 'game';
-  T.sheet = null; T.revealed = false; T.animKey = ''; T.gridOpen = false;
+  T.revealed = false; T.animKey = ''; T.gridOpen = false;
 };
 
+// ---- moving between screens (play.js backStack) ----------------------------------------------------------------------
+// Home, Host a game, Join a game, Play on one phone and Resume each open one history entry, so Back returns to the screen
+// before. In a room's game Back opens the Host menu (so it never drops the room); everywhere else it goes home, and a game or
+// a seat in progress stays (home offers Resume or Rejoin).
+const stack = backStack({ onBack: (depth) => backTo(depth) });
+const enter = (screen, fn) => stack.reset().then(() => { stack.push(screen); fn(); save(); render(); });
+function closeSheets() {
+  for (const d of document.querySelectorAll('dialog.f-sheet[open]')) { d.close(); d.remove(); }
+  sheet = null;
+}
+function goHome() {
+  if (P.active()) P.exit();
+  closeSheets();
+  Su.leaveView();
+  S.view = 'home';
+  render();
+}
+function backTo() {
+  if (P.active() && P.inGame() && P.view().phase !== 'ended') { stack.push('room'); document.querySelector('.f-menu-btn')?.click(); return; }
+  goHome();
+}
+// The setup's own layers (the presets page and its sheets) hold one history entry while they are open.
+let suRelease = null;
+function backSync() {
+  const open = S.view === 'setup' && !P.active() && Su.hasLayer();
+  if (open && !suRelease) suRelease = stack.layer(() => { suRelease = null; Su.closeLayer(); render(); });
+  else if (!open && suRelease) { const r = suRelease; suRelease = null; r(); }
+}
+
 const actions = {
-  play() { S.view = 'setup'; Su.enter({ seating: 'one' }); },
-  playonline() { S.view = 'setup'; Su.enter({ seating: 'phones' }); },
-  phones() { P.open(); },
-  rejoin() { P.open(P.lastRoom()); },
-  pmenu() { T.sheet = 'pmenu'; P.resetMenu(); },
-  resume() { S.view = 'game'; },
-  home() { S.view = 'home'; T.sheet = null; T.confirm = false; Su.leaveView(); },
-  faq() { T.sheet = 'faq'; },
-  menu() { T.sheet = 'menu'; T.confirm = false; },
-  close() { T.sheet = null; T.confirm = false; },
-  back() { T.sheet = 'menu'; },
-  history() { T.sheet = 'history'; },
+  host() { enter('host', () => P.openHost()); },
+  phones() { enter('join', () => P.open()); },
+  rejoin() { const c = P.lastRoom(); enter('room', () => P.open(c)); },
+  play() { enter('setup', () => { S.view = 'setup'; Su.enter(); }); },
+  resume() { enter('game', () => { S.view = 'game'; }); },
   anim() { S.anim = !S.anim; },
   haptics() { S.haptics = !S.haptics; },
   wake() { S.wake = !S.wake; },
-  settings() { T.sheet = 'settings'; },
-  seating() { T.sheet = 'seating'; },
-  seatingback() { T.sheet = P.active() ? 'pmenu' : 'menu'; },
+  glaps(el) { const g = G(), next = E.apply(g, { type: 'SETTINGS', laps: stepLaps(E.settingsOf(g).laps, +el.dataset.by) }); if (next !== g) S.game = next; },
+  gtarget(el) { const g = G(), next = E.apply(g, { type: 'SETTINGS', target: E.settingsOf(g).target + +el.dataset.by }); if (next !== g) S.game = next; },
   seatmove(el) { // a reseat is not a game step: it keeps the player's turn, so the card in hand stays revealed and Undo is untouched
     const g = G(), i = +el.dataset.seatId, ring = moveSeat(E.seatsOf(g), i, +el.dataset.dir);
     const next = E.apply(g, { type: 'RESEAT', seats: ring });
     if (next !== g) S.game = next;
   },
-  undo() { T.sheet = null; dispatch({ type: 'UNDO' }); return 'done'; },
-  newGame() { T.confirm = true; },
-  newNo() { T.confirm = false; },
-  newYes() { S.game = null; S.view = 'setup'; T.sheet = null; T.confirm = false; Su.enter(); },
-  again() { startGame(G().names, { mode: G().mode, target: G().target, laps: E.lapsOf(G()), play: E.playOf(G()), seats: G().seats }); },
-  winhome() { S.game = null; S.view = 'home'; },
+  again() { const g = G(), cur = E.settingsOf(g); startGame(g.names, { mode: g.mode, target: cur.target, laps: cur.laps, play: E.playOf(g), seats: g.seats }); },
+  winhome() { S.game = null; stack.reset().then(() => { S.view = 'home'; render(); }); },
   clearq() { T.q = ''; const i = document.getElementById('faqq'); i.value = ''; document.getElementById('faqres').innerHTML = faqResults(''); i.focus(); document.querySelector('.search .clear').hidden = true; return 'done'; },
   next() { dispatch({ type: 'NEXT' }); return 'done'; },
   gridguess(el) { dispatch({ type: 'GUESS', word: el.dataset.word }); return 'done'; },
@@ -447,7 +515,6 @@ document.addEventListener('input', e => {
     document.querySelector('.search .clear').hidden = !T.q;
   }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && T.sheet && !(S.view === 'setup')) { T.sheet = null; T.confirm = false; render(); } });
 
 // ---- press-and-hold card: shared with Phones mode (holdcard.js) ----------
 // The text is looked up here, in memory, only while a card is held; it is never in the page otherwise.
@@ -478,14 +545,15 @@ async function wake() {
 document.addEventListener('visibilitychange', () => { wake(); });
 
 mq.addEventListener?.('change', render);
-Su.init({ render, legacy: S.setup, home: () => actions.home(), startLocal: (names, settings) => { startGame(names, settings); save(); render(); } });
-P.init({ render, haptics: () => S.haptics, closeSheet() { T.sheet = null; render(); }, hostLobby() { S.view = 'setup'; Su.hostLobby(); } });
-// A deep link (#/faq, #/presets, #/join/CODE...) opens the page it names, not the last saved view. The hash is dropped
-// once read, so a reload or the back-sheet history entries restore normally.
+Su.init({ render, legacy: S.setup, home: () => stack.reset().then(goHome), startLocal: (names, settings) => { startGame(names, settings); save(); enter('game', () => {}); } });
+P.init({ render, haptics: () => S.haptics, stack, faq: openFaq, phoneSheet: openPhone, onLeft() { S.view = 'home'; stack.reset(); } });
+// Leaving a game in progress from the header logo or the Game Night link asks first; the game is saved, so home offers Resume.
+guardLeave({ inProgress: () => (S.view === 'game' && !!G() && G().phase !== 'over' && !P.active()) || (P.active() && P.inGame() && P.view().phase !== 'ended') });
+// A deep link (#/faq, #/presets, #/join/CODE...) opens the page it names. The hash is dropped once read, so a reload restores normally.
 const dropHash = () => { try { history.replaceState(history.state, '', location.pathname + location.search); } catch { /* sandboxed */ } };
 function applyLink(link) {
-  if (link.to === 'faq') { T.sheet = 'faq'; T.confirm = false; return; }
-  if (S.view !== 'setup') { S.view = 'setup'; Su.enter(); }
+  if (link.to === 'faq') { openFaq(); return; }
+  S.view = 'setup'; Su.enter(); stack.push('setup');
   Su.showPresets();
 }
 const link = parseDeepLink(location.hash);
@@ -493,10 +561,8 @@ if (link) dropHash();
 const room = link?.to === 'room' ? link.code : new URLSearchParams(location.search).get('room');
 if (room && /^[A-Za-z]{6}$/.test(room)) P.open(room.toUpperCase()); // a join link goes straight to the join screen
 else {
-  if (link?.to === 'presets') S.view = 'setup';
-  if (S.view === 'setup') Su.resumeIfAny();
-  if (link) applyLink(link);
   render();
+  if (link) { applyLink(link); render(); }
 }
 addEventListener('hashchange', () => {
   const l = parseDeepLink(location.hash);

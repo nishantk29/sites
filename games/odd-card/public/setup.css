@@ -6,7 +6,7 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
   --acc:var(--f-accent);--on:var(--f-on-accent);--sheet:#17171c;--ease:cubic-bezier(.2,.8,.2,1);
   background:var(--bg);color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.su{max-width:var(--page-max);margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;font-size:var(--f-fs-body);line-height:1.45;font-weight:400}
+.su{max-width:min(36rem,var(--page-max));margin:0 auto;display:flex;flex-direction:column;font-size:var(--f-fs-body);line-height:1.45;font-weight:400}
 .su h1,.su h2{font-weight:700;letter-spacing:0;margin:0}
 .su .disp{font-family:var(--f-display-font);font-weight:700;line-height:1.08;text-wrap:balance}
 /* step dots: the progress line at the top of the content (no header bar) */
@@ -21,8 +21,9 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .dot2[disabled]{cursor:default;opacity:.6}
 /* the steps slide sideways; every panel is as tall as the tallest, so the page scrolls as one and the dock stays at the foot */
 .viewport{flex:none;overflow:clip;touch-action:pan-y}
-.track{display:flex;align-items:stretch;transform:translateX(var(--tx,0))}
+.track{display:flex;align-items:flex-start;transform:translateX(var(--tx,0))}
 .panel{flex:0 0 100%;min-width:0;padding:var(--f-s4) calc(var(--f-s4) + var(--inset-r)) var(--f-s5) calc(var(--f-s4) + var(--inset-l));display:flex;flex-direction:column;gap:var(--f-s4)}
+.panel[inert]{height:0;overflow:hidden;padding-block:0}
 .panel h1{font-size:var(--f-fs-h2)}
 .panel h1:focus{outline:none}
 .roomline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s2);font-size:var(--f-fs-small);color:var(--tint);min-height:var(--f-btn-h)}
