@@ -8,6 +8,7 @@ import {
   createSession, setLevel, currentCard, nextQuestion, passQuestion,
   readFavorites, keepCard, unkeepCard, readNames, writeNames, parseNames,
   pickPlayer, clampPeople,
+  reshuffle, setCrowd, sessionToJSON, sessionFromJSON,
 } from '../public/js/engine.js';
 import { QUESTIONS } from '../public/js/cards.js';
 
@@ -216,6 +217,74 @@ test('pick someone chooses a name, or a numbered seat when there are no names', 
   assert.equal(clampPeople(1), 2);
   assert.equal(clampPeople(99), 12);
   assert.equal(clampPeople('nonsense'), 4);
+});
+
+// Nishant, 2026-12-10 audit: Pick someone repeated one person five times running. It must never name the same person twice
+// in a row while there is anyone else to name.
+test('pick someone never repeats the last person picked (names or numbered seats)', () => {
+  for (const [names, count] of [[['Ana', 'Ben'], 4], [['Ana', 'Ben', 'Cy', 'Di'], 4], [[], 2], [[], 5]]) {
+    const rng = mulberry32(3);
+    let last = null;
+    for (let i = 0; i < 400; i++) {
+      const next = pickPlayer(names, count, rng, last);
+      assert.notEqual(next, last, `repeat after ${last}`);
+      last = next;
+    }
+  }
+  // A single name is still picked, even though it is the last one.
+  assert.equal(pickPlayer(['Ana'], 4, mulberry32(1), 'Ana'), 'Ana');
+});
+
+test('a saved game brings back the audience, the level, the deck order and the card on screen', () => {
+  const session = createSession({ crowd: 'friends', rng: mulberry32(7) });
+  setLevel(session, 'stories');
+  nextQuestion(session);
+  passQuestion(session);
+  nextQuestion(session);
+  const card = currentCard(session).id;
+  // what a reload does: plain JSON out, then back in with a new random source
+  const data = JSON.parse(JSON.stringify(sessionToJSON(session)));
+  const back = sessionFromJSON(data, mulberry32(99));
+  assert.equal(back.crowd, 'friends');
+  assert.equal(back.level, 'stories');
+  assert.equal(currentCard(back).id, card);
+  // the rest of the deck comes in the same order as before the reload
+  for (let i = 0; i < 4; i++) assert.equal(nextQuestion(back).id, nextQuestion(session).id);
+});
+
+test('a saved game that is not readable is refused, and unknown card ids are dropped', () => {
+  assert.equal(sessionFromJSON(null), null);
+  assert.equal(sessionFromJSON({ crowd: 'aliens', level: 'warmup' }), null);
+  assert.equal(sessionFromJSON({ crowd: 'family', level: 'spicy' }), null);
+  const back = sessionFromJSON({ crowd: 'family', level: 'warmup', decks: { warmup: { queue: ['nope', 'family-warmup-01'], current: 'gone' } } }, mulberry32(1));
+  assert.equal(back.decks.warmup.current, null);
+  assert.deepEqual(back.decks.warmup.queue, ['family-warmup-01']);
+  assert.ok(currentCard(back));
+});
+
+test('a new round reshuffles the same deck and never starts on the card just shown', () => {
+  const session = createSession({ crowd: 'family', rng: mulberry32(5) });
+  setLevel(session, 'silly');
+  for (let i = 0; i < 10; i++) {
+    const before = currentCard(session).id;
+    const after = reshuffle(session).id;
+    assert.notEqual(after, before);
+    assert.equal(cardsFor('family', 'silly').some((c) => c.id === after), true);
+  }
+});
+
+test('an audience change starts a fresh deck for that audience, and no change keeps the place', () => {
+  const session = createSession({ crowd: 'family', rng: mulberry32(2) });
+  setLevel(session, 'warmup');
+  nextQuestion(session);
+  const same = currentCard(session).id;
+  assert.equal(setCrowd(session, 'family').id, same);
+  const friends = setCrowd(session, 'friends');
+  assert.equal(friends.crowd, 'friends');
+  assert.equal(session.crowd, 'friends');
+  // the old deck is gone: the warm-up deck is rebuilt from the Friends cards only
+  assert.deepEqual(Object.keys(session.decks), ['warmup']);
+  assert.ok(session.decks.warmup.ids.every((id) => id.startsWith('friends-')));
 });
 
 test('the engine never touches the DOM', () => {

@@ -4,7 +4,7 @@ The Gilded Chamber is on the Game Night design standard (`docs/design-standard.m
 
 ## Tokens
 
-The game sets the kit's five variables on `:root` in the theme block at the end of `public/styles.css`, and nothing else on `:root`. Dark follows the system scheme by default. The sun/moon icon in the kit top bar (`theme.js`, opted in with `"themeToggle":true` in the `gk-header` marker) sets light or dark by hand (`html[data-theme="light" | "dark"]`), remembered on the device. An old stored low-light setting becomes dark. Those blocks override only `--f-bg` and `--f-ink`.
+The game sets the kit's five variables on `:root` in the theme block at the end of `public/styles.css`, and nothing else on `:root`. Dark follows the system scheme by default. The shared sun/moon icon in the kit top bar (`packages/foundation/theme.mjs`; Gilded moves an old "low light" choice into it once, in `js/app.js`) sets light or dark by hand (`html[data-theme="light" | "dark"]`), remembered on the device. An old stored low-light setting becomes dark. Those blocks override only `--f-bg` and `--f-ink`.
 
 | Variable | Light | Dark |
 | --- | --- | --- |

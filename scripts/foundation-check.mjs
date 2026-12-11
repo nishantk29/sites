@@ -24,6 +24,7 @@ export const PLAY_RULES = {
   'save-resume': 'The game does not save after every move and offer Resume (savedGame from js/play.js).',
   'back-stack': 'In-game screens add no history entries, so Back leaves the game (backStack from js/play.js).',
   'leave-guard': 'The header links leave a game in progress without asking (guardLeave from js/play.js).',
+  'home-form': 'The game home holds a settings form (a setup slot in homeHtml, or inputs, selects or textareas in index.html). Home is the headline card, the tagline and the buttons; settings are their own step.',
 };
 
 // ---- font sizes -------------------------------------------------------------------------------------------------------
@@ -171,6 +172,24 @@ export function playHelpers(jsFiles) {
   return Object.fromEntries(Object.entries(PLAY_CALLS).map(([rule, fn]) => [rule, imports.some(({ text }) => new RegExp(`\\b${fn}\\(`).test(text)) ? 0 : 1]));
 }
 
+// The game home is the short template: no setup form on it. A `setup:` option on a homeHtml(...) call, or a form control
+// in index.html outside <noscript>, counts. (A join form that sits on the front page is the same problem.)
+export function homeForm(jsFiles, indexHtml = '') {
+  let n = 0;
+  for (const { rel, text } of jsFiles) {
+    if (rel === 'js/home.js' || rel === 'js/play.js' || rel.startsWith('rooms/')) continue;
+    for (const m of text.matchAll(/\bhomeHtml\(/g)) {
+      let depth = 0, i = m.index + m[0].length - 1;
+      const start = i;
+      for (; i < text.length; i++) { if (text[i] === '(') depth++; else if (text[i] === ')' && --depth === 0) break; }
+      if (/\bsetup\s*:(?!\s*(['"`])\1)/.test(text.slice(start, i))) n++;
+    }
+  }
+  const body = indexHtml.replace(/<noscript[\s\S]*?<\/noscript>/gi, '');
+  if (/<(input|select|textarea)\b/i.test(body)) n++;
+  return n;
+}
+
 // ---- home content -----------------------------------------------------------------------------------------------------
 // A game's home is a headline card and a few actions: no rules block and no settings form (the rules are one tap away on the help
 // page). Checked for the three hash-routed games so far; the home() function of js/app.js is what is read.
@@ -214,6 +233,10 @@ export function scanFoundation(app, root = ROOT) {
     }
   }
   if (app.startsWith('games/') && !hubs(root).includes(app)) for (const [rule, n] of Object.entries(playHelpers(js))) if (n > 0) out.push({ app, rule, note: 'js' });
+  if (app.startsWith('games/') && !hubs(root).includes(app)) {
+    const idx = join(base, 'public/index.html');
+    if (homeForm(js, existsSync(idx) ? readFileSync(idx, 'utf8') : '') > 0) out.push({ app, rule: 'home-form', note: 'js' });
+  }
   return out;
 }
 

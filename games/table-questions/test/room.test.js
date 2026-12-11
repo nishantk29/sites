@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { room, cardOf } from '../public/js/room.js';
-import { cardsFor } from '../public/js/engine.js';
+import { cardsFor, mulberry32 } from '../public/js/engine.js';
 
 const seq = (...values) => { let i = 0; return () => values[i++ % values.length]; };
 
@@ -145,4 +145,34 @@ test('the stored game is plain data, so the room server can keep it', () => {
   say(t, t.ids[0], { type: 'pass', card: cardOf(t.r.game) });
   say(t, t.ids[0], { type: 'level', level: 'mix' });
   assert.deepEqual(JSON.parse(JSON.stringify(t.r)), t.r);
+});
+
+test('Pick someone never names the same person twice running', () => {
+  const t = started(3);
+  const rng = mulberry32(11);
+  let last = null;
+  for (let i = 0; i < 60; i++) {
+    assert.equal(room.reduce(t.r, { playerId: t.ids[0], connected: t.all }, { type: 'pick' }, 0, rng).ok, true);
+    const { id } = t.r.game.picked;
+    assert.notEqual(id, last, `repeat at pick ${i}`);
+    last = id;
+  }
+});
+
+test('only the Host starts a new round, and it clears the pick', () => {
+  const t = started(3);
+  say(t, t.ids[1], { type: 'pick' });
+  assert.match(say(t, t.ids[1], { type: 'reshuffle' }).error, /Only the Host/);
+  assert.equal(say(t, t.ids[0], { type: 'reshuffle' }).ok, true);
+  assert.equal(t.r.game.picked, null);
+  assert.ok(cardOf(t.r.game));
+});
+
+test('Settings during a game keep the game going; the new audience waits for the next game', () => {
+  const t = started(3);
+  const card = cardOf(t.r.game);
+  assert.equal(say(t, t.ids[0], { type: 'settings', settings: { crowd: 'friends' } }).ok, true);
+  assert.equal(look(t, t.ids[1]).game.crowd, 'family');
+  assert.equal(cardOf(t.r.game), card);
+  assert.equal(look(t, t.ids[1]).lobby.settings.crowd, 'friends');
 });

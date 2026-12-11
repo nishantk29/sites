@@ -18,7 +18,7 @@ function block(re) {
 }
 const vars = (body) => Object.fromEntries([...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 const light = vars(block(/^:root\{([^}]*)\}/m));
-const dark = { ...light, ...vars(block(/prefers-color-scheme:dark\)\{\s*:root\{([^}]*)\}/)) };
+const dark = { ...light, ...vars(block(/prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{([^}]*)\}/)) };
 
 const lum = (hex) => {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -64,8 +64,10 @@ test('buttons: three looks, 3px ink outline, 4px corners, no pills, sentence cas
 });
 
 test('one primary button per screen', () => {
+  // The start screen's primary action is the kit's home template (homeHtml), Resume or Start game.
   const body = app.slice(app.indexOf('function startScreen'));
-  for (const fn of ['startScreen', 'playScreen', 'levelScreen', 'savedScreen', 'howScreen']) {
+  assert.match(body.slice(0, body.indexOf('\nfunction ', 5)), /primary: resumeAction\(saved\)/);
+  for (const fn of ['playScreen', 'savedScreen', 'howScreen']) {
     const start = body.indexOf(`function ${fn}`);
     const end = body.indexOf('\nfunction ', start + 5);
     const src = body.slice(start, end < 0 ? undefined : end);
@@ -118,7 +120,7 @@ test('motion is short, uses the kit ease, and turns off under reduced motion; no
   for (const m of everyCss.matchAll(/(\d+)ms/g)) assert.ok(+m[1] <= 400);
 });
 
-test('404 uses the standard shell: the game tokens, the top bar, a card and one primary button', () => {
+test('404 uses the standard shell: the game tokens, the top bar, the shared not-found block and one primary button', () => {
   const page = read('public/404.html');
   // The paper, dark palette and hard shadow come from styles.css and the kit, not from tokens repeated in the page.
   assert.match(page, /href="\/family\.css"/);
@@ -126,7 +128,9 @@ test('404 uses the standard shell: the game tokens, the top bar, a card and one 
   assert.doesNotMatch(page, /<style>|:root/);
   assert.match(page, /<body class="f-std">/);
   assert.match(page, /class="f-header f-header--game"/); // the kit top bar (games template, 2026-12-10)
-  assert.match(page, /class="f-box f-card"/);
+  // The shared 404 (sync-kit fills this block): a text page with one primary button and a Game Night link.
+  assert.match(page, /<!-- gk-notfound \{"name":"Table Questions"\} -->/);
+  assert.match(page, /class="f-textpage f-notfound"/);
   assert.equal((page.match(/f-btn--primary/g) || []).length, 1);
   assert.match(page, /f-btn--secondary/);
 });

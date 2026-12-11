@@ -16,7 +16,7 @@ const pages = ['public/index.html', 'public/404.html'].map(read);
 
 // the :root blocks, split into the light one and the prefers-color-scheme:dark one
 const lightRoot = css.match(/^:root\{([^}]*)\}/m)[1];
-const darkRoot = css.match(/prefers-color-scheme:dark\)\{\s*:root\{([^}]*)\}/)[1];
+const darkRoot = css.match(/prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{([^}]*)\}/)[1];
 const token = (block, name) => block.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim();
 const theme = (dark) => (name) => token(dark ? darkRoot : lightRoot, name) ?? token(lightRoot, name);
 

@@ -5,6 +5,9 @@
 // "How to play" help link. Styles live in css/chrome.css and use only tokens.css values.
 
 import { SITES_URL, GAMES_URL, FAMILY as LINKS, esc, homeIcon, helpIcon, searchField, notFoundMain } from '../../foundation/components.mjs';
+import { themeButton, THEME_HEAD } from '../../foundation/theme.mjs';
+
+export { THEME_HEAD };
 
 export { SITES_URL, GAMES_URL };
 export const CREDITS_URL = `${SITES_URL}credits/`;
@@ -30,6 +33,7 @@ export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\
   return `<header class="nk-top"><div class="nk-top__in">`
     + `<a class="nk-top__brand" href="${esc(home)}"${current === home ? ' aria-current="page"' : ''}><picture><source media="(prefers-color-scheme: dark)" srcset="${esc(darkIcon)}"><img class="nk-top__icon" src="${esc(icon)}" alt="" width="32" height="32"></picture><span class="nk-top__name">${esc(name)}</span></a>`
     + (fam ? `<a class="nk-top__family-link nk-family-link" href="${fam.href}" title="${fam.title}">${homeIcon('nk-family-link__icon')}<span class="nk-family-link__label">${fam.label}</span></a>` : '')
+    + themeButton('nk-')
     + `<a class="nk-top__icon-link" href="${esc(help.href)}" aria-label="${esc(label)}" title="${esc(label)}"${current === help.href ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}</a>`
     + `</div></header>`;
 }
@@ -53,8 +57,8 @@ export const notFound = ({ name, home = '/' }) => notFoundMain({ p: 'nk-', btn: 
 
 // Static pages: <!-- nk-header {json} -->…<!-- /nk-header --> and <!-- nk-footer {json} -->…<!-- /nk-footer -->.
 // The JSON is the argument to header() or footer(); fill() rewrites what sits between the markers.
-const BLOCK = /<!-- nk-(header|footer|notfound) (\{[\s\S]*?\}) -->[\s\S]*?<!-- \/nk-\1 -->/g;
-const RENDER = { header, footer, notfound: (a) => notFound(a) };
+const BLOCK = /<!-- nk-(header|footer|notfound|theme) (\{[\s\S]*?\}) -->[\s\S]*?<!-- \/nk-\1 -->/g;
+const RENDER = { header, footer, notfound: (a) => notFound(a), theme: () => THEME_HEAD };
 
 export function fill(html) {
   return html.replace(BLOCK, (_, kind, json) => {

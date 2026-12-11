@@ -1,10 +1,10 @@
-// Last Letter screens. Game rules live in engine.js; this file only draws and wires them.
+// Screens for Last Letter. Game rules live in engine.js; this file only draws and wires them.
 // Keep: sentence-case labels, one primary button per screen, primary action at the bottom.
 import * as E from './engine.js';
 import { online } from './online.js';
-import { guardLeave } from './play.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, settingsSheet } from './play.js';
 
 const app = document.getElementById('app');
 const TICK_MS = 100;
@@ -33,18 +33,18 @@ const remember = {
   },
 };
 
-const saved = remember.get(KEY_SETTINGS, {});
+const savedSettings = remember.get(KEY_SETTINGS, {});
 const savedNames = remember.get(KEY_NAMES, null);
 const setup = {
   names: Array.isArray(savedNames) && savedNames.length >= E.MIN_PLAYERS && savedNames.length <= E.MAX_PLAYERS
     ? savedNames.map(String) : ['', ''],
-  category: E.normaliseCategory(saved.category),
-  timer: E.normaliseTimer(saved.timer),
-  readAloud: SPEECH_OK && saved.readAloud === true,
+  category: E.normaliseCategory(savedSettings.category),
+  timer: E.normaliseTimer(savedSettings.timer),
+  readAloud: SPEECH_OK && savedSettings.readAloud === true,
   error: '',
 };
 
-let screen = 'home';   // home | how | play | over | online (a room, drawn by online.js)
+let screen = 'home';   // home | setup | how | play | over | online (a room, drawn by online.js)
 let game = null;       // engine state while a game is on
 let step = 'listen';   // listen: timer running; pick: referee picks the last letter
 let clock = null;      // { elapsed, runningSince } for the current turn
@@ -53,14 +53,40 @@ let wakeLock = null;
 let shownLetter = null; // to animate the letter only when it changes
 let notice = '';        // one line about the last thing that happened
 let view = {};          // live nodes the timer paints every tick
+let helpBack = 'home';  // where How to play's Back button returns to
+
+// The game saves after every move, so a reload or an accidental close loses nothing and home offers Resume.
+// A finished game has nothing to resume, so its save is dropped.
+const saved = savedGame({ key: 'last-letter', version: 1 });
+const persist = () => {
+  if (!game) return;
+  if (game.status !== 'playing') return saved.clear();
+  saved.save({ game, step, notice, elapsed: clock ? elapsedNow() : 0 });
+};
+window.addEventListener('pagehide', persist);
+
+// Back steps back through the screens (home, How to play, the game) and closes an open sheet first; it never drops a game.
+const stack = backStack({ onBack: (depth, name) => backTo(depth === 0 ? 'home' : name) });
+// The logo and the Game Night link ask before leaving a game in progress (it is saved, so Resume brings it back).
+guardLeave({ inProgress: () => !!game && game.status === 'playing' && screen !== 'home' });
+
+// The Host menu at the end of the play bar. Play again is offered once the game is over.
+const MENU = {
+  items: ['home', 'settings', 'newRound', 'help', 'end'],
+  labels: { newRound: 'Play again' },
+  hints: { settings: 'Applies from the next game', newRound: 'Same players' },
+  confirm: {
+    end: { title: 'End this game?', body: 'The lives and letters so far will be lost. This can’t be undone.', ok: 'End game', cancel: 'Keep playing' },
+  },
+};
 
 const plural = (n) => (n === 1 ? '' : 's');
 
 // ---- timer: counts only while listening, so the referee can judge without losing time ----
 const elapsedNow = () => clock.elapsed + (clock.runningSince == null ? 0 : performance.now() - clock.runningSince);
 
-function startTurnClock() {
-  clock = { elapsed: 0, runningSince: performance.now() };
+function startTurnClock(elapsed = 0, running = true) {
+  clock = { elapsed, runningSince: running ? performance.now() : null };
   if (!ticker) ticker = setInterval(tick, TICK_MS);
 }
 const pauseClock = () => {
@@ -75,6 +101,9 @@ function stopTicker() {
 
 function tick() {
   if (!game || game.status !== 'playing' || screen !== 'play') return stopTicker();
+  // The clock stops while a sheet (the Menu, Settings, a confirm) is open, so opening the menu never costs a life.
+  if (document.querySelector('dialog[open]')) pauseClock();
+  else if (step === 'listen') resumeClock();
   const left = E.turnTimeLeft(game.timer, elapsedNow());
   if (clock.runningSince != null && left === 0) return lifeLost('timeout');
   paintTimer(left);
@@ -133,6 +162,7 @@ function eventText(last) {
   return `${why}. ${last.eliminated ? `${last.player} is out.` : `${last.player} loses a life.`}`;
 }
 
+// Starts a game from home, or from the Play again item. Back history is kept at one play entry per game.
 function startGame() {
   const cleaned = E.cleanNames(setup.names);
   if (cleaned.error) {
@@ -143,40 +173,91 @@ function startGame() {
   setup.names = cleaned.names;
   remember.set(KEY_NAMES, cleaned.names);
   game = E.newGame({ names: cleaned.names, category: setup.category, timer: setup.timer });
-  screen = 'play';
   step = 'listen';
   notice = '';
   shownLetter = null;
-  startTurnClock();
-  acquireWakeLock();
-  speak(E.speechLine(game));
-  render('.turn-line');
+  // home's history entry goes first, so Back from a game lands on home (with Resume), never on a page with no game
+  stack.reset().then(() => {
+    stack.push('play');
+    startTurnClock();
+    acquireWakeLock();
+    speak(E.speechLine(game));
+    go('play');
+  });
 }
 
+// Same players, with the settings as they stand now (the Settings sheet may have changed them since the game began).
 function playAgain() {
-  game = E.playAgain(game);
-  screen = 'play';
+  game = E.newGame({ names: game.players.map((p) => p.name), category: setup.category, timer: setup.timer });
   step = 'listen';
   notice = '';
   shownLetter = null;
   startTurnClock();
   acquireWakeLock();
   speak(E.speechLine(game));
-  render('.turn-line');
+  go('play');
 }
 
-function quit() {
-  if (!confirm('End this game? The lives and letters so far will be lost.')) return;
+// Resume: the saved game comes back on the step it was on, with the turn's time already used.
+function resume() {
+  const s = saved.load();
+  if (!s) return go('home');
+  game = s.game;
+  step = s.step || 'listen';
+  notice = s.notice || '';
+  shownLetter = null;
+  stack.push('play');
+  startTurnClock(s.elapsed || 0, step === 'listen');
+  acquireWakeLock();
+  go('play');
+}
+
+// End game (from the menu, after its confirm step): the lives and letters are gone, and so is the save.
+async function endGame() {
+  saved.clear();
   stopTicker();
   releaseWakeLock();
   cancelSpeech();
   game = null;
+  await stack.reset();
   go('home');
 }
 
-function go(name) {
+// Game home from the menu: the game stays saved, so home offers Resume.
+async function goHome() {
+  await stack.reset();
+  go('home');
+}
+
+// ---- Back and screens ----
+
+// Where Back (the browser's, or a Back button) lands: the screen the history entry names.
+function backTo(name) {
+  if (screen === 'online') {
+    if (online.inPlay) { stack.push('online'); document.querySelector('.f-menu-btn')?.click(); } else online.back();
+    return;
+  }
+  if (name === 'online') return go('online');
+  if (name === 'how') return go('how');
+  if (name === 'setup') return go('setup');
+  if (name === 'play' && game) return go(game.status === 'over' ? 'over' : 'play');
+  go('home');
+}
+
+// An on-screen Back button is the browser's Back, so history and screens stay in step.
+const goBack = (fallback) => (stack.depth > 0 ? history.back() : go(fallback));
+
+// Help in the top bar opens How to play in place; Back returns to the screen it came from, game and all.
+function openHelp() {
+  if (screen === 'how') return;
+  helpBack = screen;
+  stack.push('how');
+  go('how');
+}
+
+function go(name, focus) {
   screen = name;
-  render();
+  render(focus);
   window.scrollTo(0, 0);
 }
 
@@ -232,56 +313,97 @@ function saveSettings() {
   remember.set(KEY_SETTINGS, { category: setup.category, timer: setup.timer, readAloud: setup.readAloud });
 }
 
+// The category, turn length and (where speech works) read aloud. The home form and the Settings sheet both use these.
+function settingRows() {
+  return [
+    h('div', { class: 'setting' },
+      h('label', { class: 'field-label', for: 'category' }, 'Category'),
+      h('select', {
+        id: 'category', class: 'field', onchange: (e) => { setup.category = e.target.value; saveSettings(); },
+      }, E.CATEGORIES.map((c) => h('option', { value: c, selected: c === setup.category }, c)))),
+    h('div', { class: 'setting' },
+      h('label', { class: 'field-label', for: 'timer' }, 'Seconds per turn'),
+      h('select', {
+        id: 'timer', class: 'field', onchange: (e) => { setup.timer = E.normaliseTimer(e.target.value); saveSettings(); },
+      }, E.TIMER_CHOICES.map((t) => h('option', { value: t, selected: t === setup.timer }, `${t} seconds`)))),
+    SPEECH_OK
+      ? h('label', { class: 'check-row' },
+        h('input', {
+          type: 'checkbox', checked: setup.readAloud,
+          onchange: (e) => { setup.readAloud = e.target.checked; saveSettings(); },
+        }),
+        h('span', {}, 'Read aloud'))
+      : null,
+  ];
+}
+
+// Settings from the menu: the same controls in a sheet, so the game and its players stay. Category and turn length
+// apply from the next game; read aloud applies at once.
+function openSettings() {
+  settingsSheet({
+    title: 'Settings',
+    note: 'Category and seconds per turn apply from the next game. The turn in progress keeps its time.',
+    body: () => settingRows(),
+    stack,
+  });
+}
+
+// Home is the short template: the hero, Start game, and the other ways to play. The players and settings are the next
+// step (setupPage), so the front page never holds a form.
 function homePage() {
-  // The kit's home template (packages/game-kit/home.js), with the setup form in the panel. Start game sits with the
-  // other actions and submits the form (form="ll-setup"). How to play lives behind the top bar's help icon.
-  const form = h('form', { id: 'll-setup', class: 'll-setup', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
-      h('div', { class: 'stack' },
-        h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
-        setup.names.map((name, i) => h('div', { class: 'name-row' },
-          h('label', { class: 'sr-only', for: `p${i}` }, `Player ${i + 1} name`),
-          h('input', {
-            id: `p${i}`, class: 'field', value: name, placeholder: `Player ${i + 1}`,
-            maxlength: E.NAME_MAX, autocomplete: 'off', autocapitalize: 'words',
-            oninput: (e) => setName(i, e.target.value),
-          }),
-          setup.names.length > E.MIN_PLAYERS
-            ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => removeName(i) }, 'Remove')
-            : null)),
-        setup.names.length < E.MAX_PLAYERS
-          ? h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: addName }, 'Add player')
-          : null),
-      h('div', { class: 'setting' },
-        h('label', { class: 'field-label', for: 'category' }, 'Category'),
-        h('select', {
-          id: 'category', class: 'field', onchange: (e) => { setup.category = e.target.value; saveSettings(); },
-        }, E.CATEGORIES.map((c) => h('option', { value: c, selected: c === setup.category }, c)))),
-      h('div', { class: 'setting' },
-        h('label', { class: 'field-label', for: 'timer' }, 'Seconds per turn'),
-        h('select', {
-          id: 'timer', class: 'field', onchange: (e) => { setup.timer = E.normaliseTimer(e.target.value); saveSettings(); },
-        }, E.TIMER_CHOICES.map((t) => h('option', { value: t, selected: t === setup.timer }, `${t} seconds`)))),
-      SPEECH_OK
-        ? h('label', { class: 'check-row' },
-          h('input', {
-            type: 'checkbox', checked: setup.readAloud,
-            onchange: (e) => { setup.readAloud = e.target.checked; saveSettings(); },
-          }),
-          h('span', {}, 'Read aloud'))
-        : null,
-      setup.error ? h('p', { class: 'error', role: 'alert' }, setup.error) : null);
+  const resumeAct = resumeAction(saved);
   const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
     title: 'Last Letter',
     tagline: 'A word game for the car. Each word starts with the last letter of the one before.',
     players: `For ${E.MIN_PLAYERS} to ${E.MAX_PLAYERS} players`,
     mascot: MASCOT,
-    setup: '<div data-slot="setup"></div>',
-    primary: { label: 'Start game', attrs: 'type="submit" form="ll-setup"' },
-    secondary: [{ label: 'Play on everyone’s phones', act: 'online', note: 'Everyone types their word on their own phone.' }],
+    primary: resumeAct || { label: 'Start game', act: 'new' },
+    secondary: [
+      ...(resumeAct ? [{ label: 'New game', act: 'new', note: 'Starts over. The game in progress is lost.' }] : []),
+      { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone types their word on their own phone.' },
+    ],
   }), 'text/html').body.firstElementChild);
-  main.querySelector('[data-slot="setup"]').replaceWith(form);
-  main.querySelector('[data-act="online"]').addEventListener('click', () => online.open());
+  main.querySelectorAll('[data-act="new"]').forEach((b) => b.addEventListener('click', newGame));
+  main.querySelector('[data-act="resume"]')?.addEventListener('click', resume);
+  main.querySelector('[data-act="online"]').addEventListener('click', () => { stack.push('online'); online.open(); });
   return main;
+}
+
+// New game: drops any saved game and opens the players and settings step.
+function newGame() {
+  saved.clear();
+  game = null;
+  stack.push('setup');
+  go('setup');
+}
+
+// The setup step: who is playing, then the category and turn length.
+function setupPage() {
+  const form = h('form', { id: 'll-setup', class: 'll-setup stack', novalidate: true, onsubmit: (e) => { e.preventDefault(); startGame(); } },
+    h('div', { class: 'stack' },
+      h('p', { class: 'field-label' }, `Players (${E.MIN_PLAYERS} to ${E.MAX_PLAYERS})`),
+      setup.names.map((name, i) => h('div', { class: 'name-row' },
+        h('label', { class: 'sr-only', for: `p${i}` }, `Player ${i + 1} name`),
+        h('input', {
+          id: `p${i}`, class: 'field', value: name, placeholder: `Player ${i + 1}`,
+          maxlength: E.NAME_MAX, autocomplete: 'off', autocapitalize: 'words',
+          oninput: (e) => setName(i, e.target.value),
+        }),
+        setup.names.length > E.MIN_PLAYERS
+          ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => removeName(i) }, 'Remove')
+          : null)),
+      setup.names.length < E.MAX_PLAYERS
+        ? h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: addName }, 'Add player')
+        : null),
+    h('div', { class: 'stack' }, settingRows()),
+    setup.error ? h('p', { class: 'error', role: 'alert' }, setup.error) : null,
+    h('div', { class: 'actions' },
+      h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Start game'),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => goBack('home') }, 'Back')));
+  return h('main', { id: 'main', class: 'f-page f-page--narrow' },
+    h('h1', { class: 'screen-title', tabindex: '-1', 'data-focus': '' }, 'Who is playing?'),
+    h('p', { class: 'lede' }, `${E.MIN_PLAYERS} to ${E.MAX_PLAYERS} people can play. Pick a category and how long each turn lasts.`),
+    form);
 }
 
 function howPage() {
@@ -297,10 +419,10 @@ function howPage() {
         h('li', {}, 'If the word counts, the referee taps ', h('strong', {}, 'Good word'), ', then taps its last letter. That is the next player\'s letter.'),
         h('li', {}, 'If time runs out, or the referee taps ', h('strong', {}, 'Not a word'), ' or ', h('strong', {}, 'Already said'), ', you lose a life. The next player gets the same letter.'),
         h('li', {}, 'Lose all three lives and you are out.'),
-        h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and tap ', h('strong', {}, 'Host a game'), '. Each player types their word on their own phone, and anyone can challenge a word that does not count.')),
-      h('p', { class: 'note example' }, 'For example, the category is Animals and the letter is T. You say \u201ctiger\u201d, so the next player needs an animal that starts with R.'),
+        h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and tap ', h('strong', {}, 'Host a game'), '. Each player types their word on their own phone. Anyone still in the game can challenge a word that does not count. A player who is out cannot.')),
+      h('p', { class: 'note example' }, 'For example, the category is Animals and the letter is T. You say “tiger”, so the next player needs an animal that starts with R.'),
       h('div', { class: 'spacer' }),
-      h('button', { class: 'f-btn f-btn--primary f-btn--block', onclick: () => go('home') }, 'Back')));
+      h('button', { class: 'f-btn f-btn--primary f-btn--block', onclick: () => goBack(helpBack) }, 'Back')));
 }
 
 function livesList() {
@@ -315,6 +437,25 @@ function livesList() {
             h('span', { class: 'sr-only' }, `${p.lives} of ${E.LIVES} lives`),
             Array.from({ length: E.LIVES }, (_, k) => h('span', { class: `pip${k < p.lives ? ' on' : ''}`, 'aria-hidden': 'true' }))));
     }));
+}
+
+// The play bar above every in-game screen: how many are left, and the Host menu at its end.
+function playBar() {
+  const over = game.status === 'over';
+  const bar = h('div', { class: 'play-bar f-playbar' },
+    h('p', { class: 'round-count' }, over ? 'Final result' : `${game.players.filter((p) => p.lives > 0).length} players left`));
+  mountMenu({
+    mount: bar, config: MENU, stack,
+    ctx: () => ({ inProgress: !!game && game.status === 'playing' && screen === 'play', roundOver: screen === 'over' }),
+    on: {
+      home: goHome,
+      settings: openSettings,
+      newRound: playAgain,
+      help: openHelp,
+      end: endGame,
+    },
+  });
+  return bar;
 }
 
 function playPage() {
@@ -357,9 +498,7 @@ function playPage() {
       h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: backToListen }, 'Back'));
 
   return h('div', { class: 'play-wrap' },
-    // The game's own bar under the kit top bar: just End game (the name is already in the top bar).
-    h('div', { class: 'play-bar' },
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: quit }, 'End game')),
+    playBar(),
     h('main', { class: 'f-wrap f-wrap--play' },
       h('div', { class: 'f-pane f-pane--lead' },
         h('p', { class: 'note' }, `${game.category}, ${game.timer} seconds a turn`),
@@ -377,17 +516,22 @@ function playPage() {
 
 function overPage() {
   const winner = E.winnerName(game);
-  return h('main', { class: 'f-wrap' },
-    h('div', { class: 'f-pane f-pane--lead' },
-      h('header', { class: 'f-hero' },
-        h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins` : 'No one wins'),
-        h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.'))),
-    h('div', { class: 'f-pane f-pane--side' },
-      livesList(),
-      h('div', { class: 'spacer' }),
-      h('div', { class: 'actions' },
-        h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => go('home') }, 'Change players'),
-        h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again'))));
+  return h('div', { class: 'play-wrap' },
+    playBar(),
+    h('main', { class: 'f-wrap f-wrap--play' },
+      h('div', { class: 'f-pane f-pane--lead' },
+        h('header', { class: 'f-hero' },
+          h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins` : 'No one wins'),
+          h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.'))),
+      h('div', { class: 'f-pane f-pane--side' },
+        livesList(),
+        h('div', { class: 'spacer' }),
+        h('div', { class: 'actions' },
+          h('button', {
+            type: 'button', class: 'f-btn f-btn--secondary f-btn--block',
+            onclick: () => stack.reset().then(() => { saved.clear(); game = null; stack.push('setup'); go('setup'); }),
+          }, 'Change players'),
+          h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again')))));
 }
 
 function render(focus) {
@@ -395,10 +539,12 @@ function render(focus) {
     view = {};
     return online.draw(app, { fresh: focus === 'fresh' });
   }
+  persist();
   const page = screen === 'play' ? playPage()
     : screen === 'over' ? overPage()
       : screen === 'how' ? howPage()
-        : homePage();
+        : screen === 'setup' ? setupPage()
+          : homePage();
   if (screen !== 'play') view = {};
   app.replaceChildren(page);
   if (focus) app.querySelector(focus)?.focus();
@@ -408,23 +554,13 @@ function render(focus) {
 online.init({
   show() { screen = 'online'; render('fresh'); window.scrollTo(0, 0); },
   redraw() { if (screen === 'online') render(); },
-  home() { go('home'); },
+  home: async () => { await stack.reset(); go('home'); },
+  how() { helpBack = 'online'; stack.push('how'); go('how'); },
+  stack,
 });
-if (online.showing) screen = 'online';
-// The logo goes to the home screen; it and the Game Night link ask first while a game is on (a room keeps your seat).
-guardLeave({
-  inProgress: () => (screen === 'online' ? online.inGame : screen === 'play'),
-  saves: false,
-  goHome: () => {
-    if (screen === 'online') return online.leave();
-    stopTicker(); releaseWakeLock(); cancelSpeech();
-    game = null;
-    go('home');
-  },
-});
-// The kit top bar is static (index.html). Its help icon opens How to play in place, so a game in progress isn't lost;
-// in a room it goes to /help, and the room is picked up again on the way back.
-document.querySelector('.f-header-help')?.addEventListener('click', (e) => { if (screen !== 'online') { e.preventDefault(); go('how'); } });
+if (online.showing) { screen = 'online'; stack.push('online'); }
+// The kit top bar is static (index.html). Its help icon opens How to play in place, so a game in progress isn't lost.
+document.querySelector('.f-header-help')?.addEventListener('click', (e) => { e.preventDefault(); openHelp(); });
 render(screen === 'online' ? 'fresh' : undefined);
 startMascot();
 

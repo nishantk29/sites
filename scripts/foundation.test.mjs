@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { TYPE, TYPE_SCALE, SPACE, CONTROL_H, BORDER, RADIUS, SHADOW_X, GROUND, GROUND_INK, tokenBlock, readBlock } from '../packages/foundation/tokens.mjs';
 import { componentBlock, readComponents, SITES } from '../packages/foundation/components.mjs';
 import { plan, ROOT } from './sync-foundation.mjs';
-import { judgeSize, shorthandSize, fontSizes, controls, isDropShadow, isSharedChrome, chromeMarkup, playHelpers,
+import { judgeSize, shorthandSize, fontSizes, controls, isDropShadow, isSharedChrome, chromeMarkup, playHelpers, homeForm,
   checkFoundation, foundationApps, comparePending, homeContent } from './foundation-check.mjs';
 import * as games from '../packages/game-kit/chrome.mjs';
 import * as sites from '../packages/nk-design-system/chrome/chrome.mjs';
@@ -111,6 +111,15 @@ test('play rules: a game imports the kit play helpers and calls each one', () =>
   assert.deepEqual(playHelpers([{ rel: 'js/app.js', text: 'localStorage.setItem("x", 1)' }]), { 'host-menu': 1, 'save-resume': 1, 'back-stack': 1, 'leave-guard': 1 });
 });
 
+test('home rule: no settings form on a game home (a setup slot or form controls in index.html)', () => {
+  const ok = { rel: 'js/app.js', text: "homeHtml({ title: 'A', primary: { label: 'Start game' }, secondary: [{ label: 'x' }] })" };
+  assert.equal(homeForm([ok], '<body><noscript><input></noscript></body>'), 0);
+  assert.equal(homeForm([{ rel: 'js/app.js', text: "homeHtml({ title: 'A', setup: '<div></div>', primary: {} })" }]), 1);
+  assert.equal(homeForm([{ rel: 'js/app.js', text: "homeHtml({ title: 'A', setup: join, primary: {} })" }]), 1);
+  assert.equal(homeForm([ok], '<body><select></select></body>'), 1);
+  assert.equal(homeForm([{ rel: 'js/home.js', text: "export function homeHtml({ setup = '' })" }]), 0);
+});
+
 test('every game and site in the template lists has no foundation violation beyond its pending list, and fixed ones are removed', () => {
   const { pending } = foundationApps();
   assert.deepEqual(comparePending(checkFoundation(), pending), []);
@@ -179,4 +188,13 @@ test('a game home has no rules block and no settings form (mafia, quest, gilded)
   assert.equal(homeContent(home('return `<select data-i="mode"></select>`;')), 1);
   assert.equal(homeContent(home('return `<ol class="hq-list"></ol><a href="#/rules">How to play</a>`;')), 0);
   assert.deepEqual(checkFoundation().filter((v) => v.rule === 'home-content'), []);
+});
+
+test('the ground and its ink flip in dark, for the system setting and the by-hand switch, in both families', async () => {
+  const { tokenBlock, GROUND_DARK, GROUND_INK_DARK } = await import('../packages/foundation/tokens.mjs');
+  for (const prefix of ['f-', 'nk-']) {
+    const css = tokenBlock(prefix, '--ink');
+    assert.match(css, new RegExp(`@media \\(prefers-color-scheme: dark\\) \\{ :root:not\\(\\[data-theme="light"\\]\\) \\{ --${prefix}ground: ${GROUND_DARK}; --${prefix}ground-ink: ${GROUND_INK_DARK};`));
+    assert.match(css, new RegExp(`:root\\[data-theme="dark"\\] \\{ --${prefix}ground: ${GROUND_DARK};`));
+  }
 });

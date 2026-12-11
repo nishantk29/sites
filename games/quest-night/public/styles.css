@@ -14,7 +14,9 @@
   color-scheme:dark;
 }
 @media (prefers-color-scheme:light){
-  :root{--f-bg:#E9EEF9;--f-ink:#0E1F55;color-scheme:light}}
+:root:not([data-theme="dark"]){--f-bg:#E9EEF9;--f-ink:#0E1F55;color-scheme:light}
+}
+:root[data-theme="light"]{--f-bg:#E9EEF9;--f-ink:#0E1F55;color-scheme:light}
 
 /* Quest Night art: the side colours of the role cards and seats (blue Loyal, red Evil), the card faces and the table
    felt. These colour the game art only, never the UI (that is the kit), so they live on the page body, not :root. */
@@ -26,8 +28,11 @@ body{
   --d-green:#5BD68A;
 }
 @media (prefers-color-scheme:light){
-  body{--town:#2B5BB8; --mafia:#B3262E; --town-dim:#D6E3F7; --mafia-dim:#F6D9D9;
-    --baize:#E9EEF9; --baize-lit:#DCE4F5; --baize-deep:#C9D5EE; --rail:#C9D5EE; --felt-muted:#2F4276}}
+:where(:root:not([data-theme="dark"])) body{--town:#2B5BB8; --mafia:#B3262E; --town-dim:#D6E3F7; --mafia-dim:#F6D9D9;
+    --baize:#E9EEF9; --baize-lit:#DCE4F5; --baize-deep:#C9D5EE; --rail:#C9D5EE; --felt-muted:#2F4276}
+}
+:where(:root[data-theme="light"]) body{--town:#2B5BB8; --mafia:#B3262E; --town-dim:#D6E3F7; --mafia-dim:#F6D9D9;
+    --baize:#E9EEF9; --baize-lit:#DCE4F5; --baize-deep:#C9D5EE; --rail:#C9D5EE; --felt-muted:#2F4276}
 
 /* Team ink: one custom property per team so components read var(--team). */
 .a-town{--team:var(--town);--team-dim:var(--town-dim)}

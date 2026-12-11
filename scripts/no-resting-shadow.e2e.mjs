@@ -5,7 +5,7 @@
 // page it also opens the app's own buttons one by one (host, one phone, menus) and scans what they render.
 //   node scripts/no-resting-shadow.e2e.mjs [games/two-truths sites/reelmap ...]     default: every app
 // Env: PW_DIR (folder with playwright installed), PW_CHROMIUM (Chromium-family binary, for example Brave), SHADOW_ENGINES (default chromium,webkit),
-//      SHADOW_CLICKS (buttons opened per app home page, default 14), SHADOW_FULL=1 (all four viewport/scheme combinations; default 390 light + 1280 dark)
+//      SHADOW_CLICKS (buttons opened per app home page, default 14), SHARD=i/n (every n-th app from i), SHADOW_FULL=1 (all four viewport/scheme combinations; default 390 light + 1280 dark)
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
@@ -27,7 +27,9 @@ const GAME_PAGES = ['/', '/help', '/credits', '/nope-404'];
 const apps = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const all = [...fs.readdirSync(path.join(ROOT, 'games')).map((g) => `games/${g}`), ...fs.readdirSync(path.join(ROOT, 'sites')).map((s) => `sites/${s}`)]
   .filter((a) => fs.existsSync(path.join(ROOT, a, 'wrangler.jsonc')));
-const todo = apps.length ? apps : all;
+// SHARD=i/n runs every n-th app starting at i (CI runs two shards in parallel)
+const [shardI, shardN] = (process.env.SHARD || '0/1').split('/').map(Number);
+const todo = (apps.length ? apps : all).filter((_, i) => i % shardN === shardI);
 
 const freePort = () => new Promise((r) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
 async function startApp(app) {

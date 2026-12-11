@@ -2,7 +2,7 @@
 // pass it, or pick someone; the Host changes the level. Keep stays on each phone. Nobody scores.
 // The state is plain data (no functions), because the room server stores it between messages.
 import { makeRoom } from '../rooms/core.js';
-import { CROWDS, LEVEL_OPTIONS, MAX_PEOPLE, MIN_PEOPLE, cardById, cardsFor, createDeck, drawFromDeck, skipInDeck } from './engine.js';
+import { CROWDS, LEVEL_OPTIONS, MAX_PEOPLE, MIN_PEOPLE, cardById, cardsFor, createDeck, drawFromDeck, reshuffleDeck, skipInDeck } from './engine.js';
 
 export const DEFAULTS = { crowd: 'family', level: 'warmup' };
 
@@ -34,7 +34,7 @@ export function settings(current, input) {
 export function startGame({ players, settings: s, rng }) {
   const crowd = CROWDS.includes(s.crowd) ? s.crowd : DEFAULTS.crowd;
   const level = LEVEL_OPTIONS.includes(s.level) ? s.level : DEFAULTS.level;
-  const state = { crowd, level, decks: {}, players: players.map((p) => ({ id: p.id, name: p.name })), picked: null, turn: 0 };
+  const state = { crowd, level, decks: {}, players: players.map((p) => ({ id: p.id, name: p.name })), picked: null, last: null, turn: 0 };
   return { state: withDeck(state, level, rng) };
 }
 
@@ -50,9 +50,14 @@ export function act(state, action, { rng }) {
       if (stale(state, action)) return { state };
       return { state: { ...withDeck(state, state.level, rng, skipInDeck), picked: null, turn: state.turn + 1 } };
     case 'pick': {
-      const p = state.players[Math.floor(rng() * state.players.length)];
-      return { state: { ...state, picked: { id: p.id, name: p.name, n: (state.picked?.n || 0) + 1 } } };
+      // Never the same person twice running, while there is anyone else to pick (the last pick is kept across cards).
+      const others = state.players.length > 1 ? state.players.filter((p) => p.id !== state.last) : state.players;
+      const p = others[Math.floor(rng() * others.length)];
+      return { state: { ...state, picked: { id: p.id, name: p.name, n: (state.picked?.n || 0) + 1 }, last: p.id } };
     }
+    case 'reshuffle':
+      if (!action.host) return { error: 'Only the Host can start a new round.' };
+      return { state: { ...withDeck(state, state.level, rng, reshuffleDeck), picked: null, turn: state.turn + 1 } };
     case 'level':
       if (!action.host) return { error: 'Only the Host can change the level.' };
       if (!LEVEL_OPTIONS.includes(action.level)) return { error: 'Pick a level.' };
@@ -99,4 +104,7 @@ export const room = makeRoom({
   isOver: () => false,
   lateJoin: (state, player) => joinGame(state, player),
   leave: (state, id) => leaveGame(state, id),
+  // The Host menu's Settings: the room, its code and every seat stay. The game in progress keeps its deck; the
+  // audience and level apply from the next game (Play again), as the menu says.
+  settingsMidGame: true,
 });

@@ -14,7 +14,7 @@ const css = strip(read('public/styles.css'));
 const kit = strip(read('public/family.css')); // the kit copy: the shared boxes, frame and header live here now
 const SHIPPED = ['public/index.html', 'public/404.html', 'public/js/app.js', 'public/js/online.js', 'public/js/room.js', 'public/styles.css', 'public/manifest.webmanifest', 'public/icons/favicon.svg'];
 
-const rootBlocks = () => [...css.matchAll(/:root\s*\{([^}]*)\}/g)].map((m) => m[1]);
+const rootBlocks = () => [...css.matchAll(/:root(?::not\(\[data-theme="light"\]\))?\s*\{([^}]*)\}/g)].map((m) => m[1]);
 const decls = (body) => Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 const light = decls(rootBlocks()[0]);
 const dark = { ...light, ...decls(rootBlocks()[1]) };
@@ -136,7 +136,7 @@ test('44px taps, 52px primary, visible 3px ink focus ring', () => {
   assert.match(k, /--f-btn-h-sm:44px/);
   assert.match(k, /--f-tap:44px/);
   assert.match(css, /\.field\{[^}]*min-height:var\(--f-btn-h\)/);
-  assert.match(css, /\.pad \.f-btn\{[^}]*min-height:var\(--f-btn-h-sm\)/);
+  assert.match(css, /\.pad \.f-btn\{[^}]*min-height:var\(--f-btn-h\)/);
   assert.match(css, /\.check-row\{[^}]*min-height:var\(--f-tap\)/);
   assert.match(css, /\.life-row\{[^}]*min-height:var\(--f-btn-h-sm\)/);
   assert.match(css, /\.f-btn:focus-visible,input:focus-visible,select:focus-visible\{outline:3px solid var\(--f-ink\);outline-offset:3px\}/);
@@ -171,10 +171,10 @@ test('service worker: stamp fresh, FILES lists every served file, manifest prese
   assert.equal(man.theme_color, '#F4EFE6');
 });
 
-test('404 uses the same stylesheet, ink-outlined hero and the two button looks', () => {
+test('404 uses the same stylesheet, the shared not-found block and the two button looks', () => {
   const page = read('public/404.html');
   assert.match(page, /href="\/family\.css"[\s\S]*href="\/styles\.css"/);
-  assert.match(page, /class="f-hero"/);
+  assert.match(page, /class="f-textpage f-notfound"/);
   assert.equal((page.match(/f-btn--primary/g) || []).length, 1);
   assert.doesNotMatch(page, /<style>[^<]*font-family/);
 });

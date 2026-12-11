@@ -114,6 +114,8 @@ export function act(state, action, { now }) {
       if (!lw || action.word !== lw.key) return { error: 'That word can no longer be challenged.' };
       if (lw.by === action.by) return { error: 'You cannot challenge your own word.' };
       if (meIndex === -1) return { error: 'Only players can challenge.' };
+      // Out players (no lives left) still see the game, but they cannot challenge (RULES.md, Challenging a word).
+      if (state.players[meIndex].lives === 0) return { error: 'You are out, so you cannot challenge.' };
       const byIndex = state.players.findIndex((p) => p.id === lw.by);
       // Take the word back: it was never said, and the letter goes back to the one before it.
       const undone = {
@@ -129,11 +131,12 @@ export function act(state, action, { now }) {
   }
 }
 
-// Everyone sees the same game. Someone sitting out (playerId null) sees it too but cannot act.
+// Everyone sees the same game. Someone sitting out (playerId null) sees it too but cannot act; a player who is out
+// (no lives left) sees it and cannot challenge either.
 export function viewGame(state, playerId) {
   const current = state.players[state.turn];
   const lw = state.lastWord;
-  const seated = state.players.some((p) => p.id === playerId);
+  const viewer = state.players.find((p) => p.id === playerId);
   const winner = state.players.find((p) => p.id === state.winner);
   return {
     status: state.status,
@@ -147,7 +150,7 @@ export function viewGame(state, playerId) {
     deadline: state.deadline,
     words: state.words,
     last: state.last,
-    challenge: lw && seated && lw.by !== playerId && state.status === 'playing'
+    challenge: lw && viewer && viewer.lives > 0 && lw.by !== playerId && state.status === 'playing'
       ? { word: lw.word, key: lw.key, name: state.players.find((p) => p.id === lw.by)?.name || 'Someone' }
       : null,
     winner: winner ? winner.name : null,
@@ -175,6 +178,7 @@ export const room = makeRoom({
   max: MAX_PLAYERS,
   defaults: { category: CATEGORIES[0], timer: ROOM_DEFAULT_TIMER },
   settings,
+  settingsMidGame: true, // the Host menu's Settings: the game in progress keeps its clock; the next game uses the new settings
   start: startGame,
   act(state, action, ctx) {
     const r = act(state, action, ctx);

@@ -23,7 +23,7 @@ test('the kit is linked first, and the page is paper in light and dark', () => {
     assert.match(h, /color-scheme:light dark|name="color-scheme" content="light dark"/, f);
   }
   const s = read('styles.css');
-  assert.match(s, /@media \(prefers-color-scheme:dark\)\{\s*:root\{\s*--f-bg:#171613; --f-ink:#F1EBDF;/);
+  assert.match(s, /@media \(prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{\s*--f-bg:#171613; --f-ink:#F1EBDF;/);
 });
 
 test('the accent is set once, on :root, and nowhere else in the web CSS', () => {
@@ -58,7 +58,7 @@ test('every page is the kit\'s lead pane and side pane (f-wrap), and a game is a
 
 test('one header and footer: the kit markers in index.html, outside #app; the app draws neither', () => {
   const idx = read('index.html');
-  assert.match(idx, /<!-- gk-header \{"name":"The Gilded Chamber","themeToggle":true\} --><header class="f-header f-header--game">/);
+  assert.match(idx, /<!-- gk-header \{"name":"The Gilded Chamber"\} --><header class="f-header f-header--game">/);
   assert.match(idx, /<a class="f-header-help" href="\/help"/);
   assert.match(idx, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">/);
   assert.doesNotMatch(read('js/error-screen.js'), /topBar|<header/);

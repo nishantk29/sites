@@ -36,7 +36,11 @@ Each level keeps its own deck and its own place in it. Changing level shows that
 
 Changing level never changes the place in any other level's deck.
 
-Decks last for the current game. Starting a new game from the start screen shuffles fresh decks.
+Decks last for the current game. Starting a new game from the start screen shuffles fresh decks. Menu, then New round, shuffles the current level's deck again with the same people and settings.
+
+Changing the crowd in Settings starts a fresh deck for that crowd. Changing the level in Settings shows that level's current card at once.
+
+A saved game is kept on this phone for 12 hours. Reloading or leaving brings it back with Resume game: the crowd, the level, the place in each deck, the card on screen, the names and the people.
 
 ## Keep and saved questions
 
@@ -48,14 +52,15 @@ Favorites are stored in this phone's local storage. If storage is blocked or mis
 
 ## Pick someone
 
-Pick someone chooses one name at random from the names list. With no names, it picks Player 1 up to the number of people at the table.
+Pick someone chooses one name at random from the names list. With no names, it picks Player 1 up to the number of people at the table. It never names the same person twice running, while there is anyone else to name.
 
 ## Playing on everyone's phones
 
 Play on everyone’s phones makes a room. Everyone else joins with its six-letter code, the QR code or the link, and types a name. The Host picks the crowd and the starting level in the room.
 
 - Every phone shows the same card. Anyone can tap Next question or Pass. If two phones tap at once on the same card, the table moves on by one card, not two.
-- Pick someone chooses one person in the room at random. Every phone shows who, and the picked phone buzzes if vibration is on.
+- Pick someone chooses one person in the room at random, never the same one twice running. Every phone shows who, and the picked phone buzzes if vibration is on.
+- Menu, then Settings, sets the crowd and level for the next game (the room keeps its deck until then). Menu, then New round, is the Host's: a fresh shuffle of the current level.
 - Only the Host changes the level. Every phone switches to the new level's card.
 - Keep and Saved questions stay on each phone.
 - People can join at any time and see the current card straight away. Anyone can leave, and the Host can remove someone. If the Host's phone is away for 15 seconds, someone else can take over as Host.
