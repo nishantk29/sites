@@ -103,7 +103,7 @@ test('the three button looks: filled primary, outlined secondary, red-outlined d
   // setup uses the kit's own button classes (family.css), never its own look
   assert.match(read('js/setup.js'), /class="f-btn f-btn--primary" data-su="\$\{last \? 'start' : 'next'\}"/);
   assert.doesNotMatch(read('setup.css'), /\.btn\b|\.link\b|\.chipb|\.stepper2|\.field \.add/);
-  for (const sel of ['.next', '.pbtn', '.mbtn', '.more-pill', '.addbtn', '.iconbtn']) {
+  for (const sel of ['.next', '.pbtn', '.mbtn', '.addbtn', '.iconbtn']) {
     const body = ruleBody(CSS, sel);
     assert.ok(body !== null, `${sel} is styled`);
     assert.doesNotMatch(body, /--f-r-pill|999px/, `${sel} is not a pill`);

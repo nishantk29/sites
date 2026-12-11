@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '6c8677bbf3';
+const VERSION = 'fb93c26da8';
 const PREFIX = 'odd-card-';
 const CACHE = PREFIX + VERSION;
 
@@ -27,7 +27,6 @@ const PRECACHE = [
   '/icons/icon-maskable-512.png',
   '/js/app.js',
   '/js/art.js',
-  '/js/back-sheet.js',
   '/js/config-defaults.js',
   '/js/controls.js',
   '/js/deep-link.js',
@@ -35,7 +34,6 @@ const PRECACHE = [
   '/js/faq.js',
   '/js/holdcard.js',
   '/js/home.js',
-  '/js/more-pill.js',
   '/js/phones.js',
   '/js/play.js',
   '/js/presets.js',
@@ -46,6 +44,14 @@ const PRECACHE = [
   '/js/words.js',
   '/manifest.webmanifest',
   '/pwa-install.js',
+  '/rooms/client.js',
+  '/rooms/core.js',
+  '/rooms/device.js',
+  '/rooms/lobby.js',
+  '/rooms/net.js',
+  '/rooms/qr.js',
+  '/rooms/rooms.css',
+  '/rooms/views.js',
   '/setup.css',
   '/signature.css',
   '/styles.css',

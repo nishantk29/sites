@@ -30,13 +30,14 @@ export const lapsWord = n => (n === 1 ? 'lap' : 'laps');
 // Without `attr` the list is read-only (a phone that is not the Host's). Each player has an up and a down button
 // (outlined, 44px), so the order can be changed by touch or keyboard.
 const MOVE = { '-1': ['up', 'up'], 1: ['down', 'down'] };
+// One up or down button. Exported so the lobby can put the same two buttons on each player's row.
+export function seatMoveButton(p, i, n, dir, attr) {
+  const off = dir === -1 ? i === 0 : i === n - 1, [word, icon] = MOVE[dir];
+  return `<button type="button" class="f-btn f-btn--secondary seat-move" ${attr} data-seat-id="${esc(p.id)}" data-dir="${dir}" aria-label="Move ${esc(p.name)} ${word}" ${off ? 'disabled' : ''}>${icons[icon]()}</button>`;
+}
 export function seatingHTML(seats, { attr = '', label = 'Seat order', who = '' } = {}) {
   const n = seats.length;
-  const btn = (p, i, dir) => {
-    const off = dir === -1 ? i === 0 : i === n - 1, [word, icon] = MOVE[dir];
-    return `<button type="button" class="f-btn f-btn--secondary seat-move" ${attr} data-seat-id="${esc(p.id)}" data-dir="${dir}" aria-label="Move ${esc(p.name)} ${word}" ${off ? 'disabled' : ''}>${icons[icon]()}</button>`;
-  };
-  const rows = seats.map((p, i) => `<li class="seat-row"><span class="seat-no" aria-hidden="true">${i + 1}</span><span class="seat-name">${esc(p.name)}${who && p.id === who ? ' <span class="seat-you">(you)</span>' : ''}</span>${attr ? btn(p, i, -1) + btn(p, i, 1) : ''}</li>`).join('');
+  const rows = seats.map((p, i) => `<li class="seat-row"><span class="seat-no" aria-hidden="true">${i + 1}</span><span class="seat-name">${esc(p.name)}${who && p.id === who ? ' <span class="seat-you">(you)</span>' : ''}</span>${attr ? seatMoveButton(p, i, n, -1, attr) + seatMoveButton(p, i, n, 1, attr) : ''}</li>`).join('');
   return `<ol class="f-list seat-list" aria-label="${esc(label)}">${rows}</ol>`;
 }
 
