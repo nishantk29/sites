@@ -142,7 +142,7 @@ thead th { vertical-align: bottom; }
 .sec-h .lead { margin-top: var(--s3); max-width: 46ch; }
 
 /* Featured scorecard */
-.fcard { display: grid; gap: var(--s6); background: var(--surface); border: var(--line) solid var(--ink); border-radius: var(--r-panel); box-shadow: var(--shadow); padding: var(--card-pad); }
+.fcard { display: grid; gap: var(--s6); background: var(--surface); border: var(--line) solid var(--ink); border-radius: var(--r-panel); box-shadow: none; padding: var(--card-pad); }
 .fcard > * { min-width: 0; }
 .fcard__who { display: flex; flex-direction: column; align-items: flex-start; }
 .fcard__id { display: flex; gap: var(--s4); align-items: center; }
@@ -179,7 +179,7 @@ thead th { vertical-align: bottom; }
 .people__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 .official { height: 100%; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: start; column-gap: var(--s4); row-gap: 0; padding: var(--s4) var(--s5); border: var(--line) solid var(--ink); border-radius: var(--r-media); background: var(--surface); }
 /* One card anatomy for scored and not-scored, and the shared interaction states (docs/design-standard.md): rest 5px, hover lifts to 6px in the same ink, press scales. */
-.official { --nk-ix-rest: 5px 5px 0; box-shadow: var(--nk-ix-rest) var(--ink); transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease); }
+.official { --nk-ix-rest: 5px 5px 0; box-shadow: none; transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease); }
 @media (hover: hover) { .official:hover { transform: var(--nk-ix-hover-move); box-shadow: var(--nk-ix-hover-offset) var(--ink); background: var(--surface); } }
 .official:active { transform: scale(var(--nk-ix-press-scale)); box-shadow: var(--nk-ix-rest) var(--ink); transition-duration: var(--nk-ix-press-ms); }
 @media (prefers-reduced-motion: reduce) { .official, .official:hover, .official:active { transition: none; transform: none; } }

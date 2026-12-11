@@ -165,7 +165,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 .waiting{display:grid;justify-items:center;gap:var(--f-s3);text-align:center;padding:var(--f-s4) 0}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;max-width:min(90vw,32rem);padding:12px 20px;
   border-radius:var(--f-r-inset);background:var(--f-surface);color:var(--f-ink);font-weight:700;font-size:var(--f-fs-md);line-height:1.3;text-align:center;
-  box-shadow:var(--f-shadow);opacity:0;pointer-events:none;transform:translate(-50%, 12px);transition:opacity var(--f-dur-med),transform var(--f-dur-med) var(--f-ease)}
+  box-shadow:none;opacity:0;pointer-events:none;transform:translate(-50%, 12px);transition:opacity var(--f-dur-med),transform var(--f-dur-med) var(--f-ease)}
 #toast.on{opacity:1;transform:translate(-50%, 0)}
 
 /* ======================================================= Quest Night extras */
@@ -191,7 +191,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 /* the round table */
 .round{position:relative;width:min(100%,460px);aspect-ratio:1;margin-inline:auto}
 .round-felt{position:absolute;inset:16%;border-radius:var(--f-r-round);display:grid;place-items:center;text-align:center;padding:12%;
-  background:var(--f-surface);border:3px solid var(--f-ink);box-shadow:var(--f-shadow)}
+  background:var(--f-surface);border:3px solid var(--f-ink);box-shadow:none}
 .round-felt .ico{width:34%;height:34%;color:var(--f-ink);opacity:.12;position:absolute}
 .round-felt p{position:relative;font-family:var(--f-ui-font);font-style:italic;color:var(--f-muted);font-size:var(--f-fs-sm);line-height:1.35}
 .round-felt p b{font-family:var(--f-ui-font);font-style:normal;color:var(--f-ink)}
@@ -462,7 +462,7 @@ html{color-scheme:light}
 .round-felt p{color:var(--f-muted)}
 .round-felt p b{color:var(--f-ink)}
 .knight-disc{font-family:var(--f-display-font);font-weight:900;background:var(--f-bg);border-color:var(--f-ink);color:var(--f-ink)}
-.knight.on-team .knight-disc{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink);box-shadow:var(--f-shadow-sm)}
+.knight.on-team .knight-disc{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink);box-shadow:none}
 .knight.is-out .knight-disc{background:var(--f-bg);color:var(--f-muted);border-style:dashed}
 .knight.is-out .knight-disc .ico{width:60%;height:60%}
 .knight.is-out .knight-name{text-decoration:line-through;color:var(--f-muted)}
@@ -476,7 +476,7 @@ html{color-scheme:light}
 /* policies */
 .tiles{display:flex;flex-wrap:wrap;gap:var(--f-s3);justify-content:center}
 .tile{display:grid;justify-items:center;align-content:center;gap:var(--f-s2);width:clamp(92px,26vw,128px);aspect-ratio:3/4;border-radius:var(--f-r-inset);background:var(--fill);color:var(--on-fill);
-  font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-md);border:3px solid var(--f-ink);box-shadow:var(--f-shadow-sm)}
+  font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-md);border:3px solid var(--f-ink);box-shadow:none}
 .tile.is-reform{--fill:var(--reform-fill)} .tile.is-decree{--fill:var(--cabal-fill)}
 .tile .ico{width:52%;height:auto;aspect-ratio:1}
 .tile.flip{animation:card-flip var(--f-dur-med) var(--f-ease) both}
@@ -504,7 +504,7 @@ html{color-scheme:light}
 
 /* ---- designed card art (card_art.js): app / Phones mode cards ---- */
 .dcard{display:block;width:100%;height:auto}
-.dc{display:block;width:clamp(92px,26vw,128px);aspect-ratio:63/88;border-radius:var(--f-r-inset);box-shadow:var(--f-shadow-sm);transition:transform var(--f-release) var(--f-ease)}
+.dc{display:block;width:clamp(92px,26vw,128px);aspect-ratio:63/88;border-radius:var(--f-r-inset);box-shadow:none;transition:transform var(--f-release) var(--f-ease)}
 .dc.flip{animation:dc-flip 400ms var(--f-ease) both}
 .tile-pick:nth-child(2) .dc.flip{animation-delay:120ms}.tile-pick:nth-child(3) .dc.flip{animation-delay:240ms}
 @keyframes dc-flip{from{transform:perspective(700px) rotateY(-90deg)}to{transform:perspective(700px) rotateY(0)}}
@@ -512,11 +512,11 @@ html{color-scheme:light}
 @media (hover:hover){.tile-pick:hover .dc{transform:translateY(-3px)}}
 .rcard-face.dface{padding:0;background:none;box-shadow:none;aspect-ratio:auto}
 .rcard-face.dface .dcard{height:100%}
-.choice.ballot{min-height:0;padding:0;border:0;background:none;box-shadow:none;border-radius:var(--f-r-inset);box-shadow:var(--f-shadow-sm)}
+.choice.ballot{min-height:0;padding:0;border:0;background:none;box-shadow:none;border-radius:var(--f-r-inset);box-shadow:none}
 .choice.ballot .dcard{width:100%}
 .choice.ballot:focus-visible{outline:3px solid var(--f-ink);outline-offset:4px}
 .choice-pair:has(.ballot){max-width:340px;margin-inline:auto}
-.mini{flex:none;width:44px;display:block;border-radius:var(--f-r-inset);box-shadow:2px 2px 0 var(--f-ink)}
+.mini{flex:none;width:44px;display:block;border-radius:var(--f-r-inset);box-shadow:none}
 .placards{display:flex;gap:var(--f-s4);justify-content:center;margin:var(--f-s3) 0}
 .placards figure{margin:0;display:grid;justify-items:center;gap:var(--f-s1);font-weight:700;font-size:var(--f-fs-xs)}
 .placards .mini{width:70px}
@@ -554,7 +554,7 @@ html.fx-off .dc.flip,html[data-fxlite] .dc.flip{animation:none}
 /* The host-nav dock (big button naming the missing choice, plus a skip chip) and the picked state of a choice */
 .dock{display:flex;flex-direction:column;gap:var(--f-s2)}
 .dock .dock-skip{box-shadow:none}
-.knight.is-picked .knight-disc{background:var(--f-ink);color:var(--f-bg);border-color:var(--f-ink);box-shadow:var(--f-shadow-sm)}
+.knight.is-picked .knight-disc{background:var(--f-ink);color:var(--f-bg);border-color:var(--f-ink);box-shadow:none}
 .choice.is-picked,.tile-pick.is-picked{outline:3px solid var(--f-ink);outline-offset:3px;transform:translateY(-2px)}
 @media (prefers-reduced-motion:reduce){.choice.is-picked,.tile-pick.is-picked{transform:none}}
 

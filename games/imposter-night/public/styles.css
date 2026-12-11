@@ -38,7 +38,7 @@ a{color:inherit;text-underline-offset:3px}
 .screen-title{font-size:var(--f-fs-xl);line-height:1.05;letter-spacing:-.03em}
 .lede{font-size:var(--f-fs-md);line-height:1.5;margin:0;max-width:36ch}
 .muted{color:var(--muted);font-size:var(--f-fs-sm);line-height:1.45;margin:0;font-weight:500}
-.error{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);font-weight:700}
+.error{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;font-weight:700}
 .stack{display:grid;gap:var(--f-s3);align-content:start}
 .spacer{flex:1}
 .label{margin:0;font-size:var(--f-fs-xs);font-weight:700;letter-spacing:0}
@@ -51,7 +51,7 @@ a{color:inherit;text-underline-offset:3px}
 
 .hero{justify-items:start;gap:var(--f-s4)}
 .hero .lede{font-weight:500}
-.hero-mark{width:5rem;height:5rem;padding:var(--f-s2);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);box-shadow:5px 5px 0 var(--f-ink);fill:var(--f-ink);stroke:none}
+.hero-mark{width:5rem;height:5rem;padding:var(--f-s2);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);box-shadow:none;fill:var(--f-ink);stroke:none}
 .hero-mark .mk-paper{fill:#FFFDF7;stroke:var(--f-ink);stroke-width:2.5}
 .hero-mark .mk-line{fill:none;stroke:var(--f-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 /* on the accent hero the mark drops its own box, so the page keeps one accent surface */
@@ -69,7 +69,7 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .tools .rm-actions{padding-top:var(--f-s1)}
 
 /* role and result cards: hub boxes. The imposter's and the winner's card takes the accent, and says so in words. */
-.card{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:5px 5px 0 var(--f-ink)}
+.card{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:none}
 .card.imposter{background:var(--f-accent);color:var(--f-on-accent)}
 .role-big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-2xl);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:var(--f-s1) var(--f-s4);margin:0}
@@ -77,7 +77,7 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .facts dd{margin:0;font-weight:900;font-size:var(--f-fs-lg);overflow-wrap:anywhere}
 
 /* the canvas: paper with the hub's outline and shadow. It is light in both schemes, so mark colours stay readable. */
-.canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);background:#FFFDF7;user-select:none;-webkit-user-select:none}
+.canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;background:#FFFDF7;user-select:none;-webkit-user-select:none}
 .canvas.live{touch-action:none;cursor:crosshair}
 .canvas .paper{fill:#FFFDF7}
 .canvas .line{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
@@ -106,12 +106,12 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 
 /* scores */
 .scores{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.score{display:grid;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);min-width:6.5rem;box-shadow:3px 3px 0 var(--f-ink)}
+.score{display:grid;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);min-width:6.5rem;box-shadow:none}
 .score-name{font-weight:700;font-size:var(--f-fs-sm);overflow-wrap:anywhere}
 .score-val{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.02em}
 .score-tag{font-size:var(--f-fs-xs);font-weight:700;min-height:1em}
 
-.tools{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);padding:0 var(--f-s3);margin-top:auto}
+.tools{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;padding:0 var(--f-s3);margin-top:auto}
 .tools summary{min-height:var(--f-tap);display:flex;align-items:center;font-weight:700;cursor:pointer}
 .tools .stack,.tools .plain{padding-bottom:var(--f-s3)}
 .tools.confirm{padding:var(--f-s3);display:grid;gap:var(--f-s3)}

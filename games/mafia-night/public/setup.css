@@ -137,7 +137,7 @@ html[data-fx="off"] .setup-track{transition:none}
 .pass-hold{margin:var(--f-s3) 0 0;padding:0;border:0;background:none;cursor:pointer;position:relative;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
   width:min(72vw,300px,calc((100dvh - 300px) * 0.7159))}
 .pass-hold:focus-visible{outline:2px solid var(--f-ink);outline-offset:6px;border-radius:var(--f-r-inset)}
-.pass-back{display:grid;width:100%;border-radius:var(--f-r-face);box-shadow:inset 0 0 0 7px #3a0a12,inset 0 0 0 9px #8f1520,0 0 0 6px #EFE3CB,0 12px 24px -10px #000}
+.pass-back{display:grid;width:100%;border-radius:var(--f-r-face);box-shadow:inset 0 0 0 7px #3a0a12, inset 0 0 0 9px #8f1520, 0 0 0 6px #EFE3CB}
 .pass-face{position:absolute;inset:0;display:grid;border-radius:var(--f-r-face)}.pass-front{min-height:0;overflow:hidden}
 .pass-front{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--f-s2);padding:12% 9%;text-align:center;border-radius:var(--f-r-face);background:#f3e8d2;color:#1B1410;box-shadow:0 0 0 6px #EFE3CB}
 .pass-glyph svg{width:44px;height:44px}.pass-role{font-family:var(--f-display-font);font-size:1.75rem;line-height:1.05}

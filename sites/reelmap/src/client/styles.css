@@ -459,7 +459,7 @@ label.nk-search__field {
   background: var(--surface);
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-control);
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 .results-status {
   padding: var(--s4);
@@ -555,13 +555,13 @@ label.nk-search__field {
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-media);
   background: var(--fill);
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 .lead-poster {
   width: min(12rem, 50%);
 }
 .lead-poster .poster {
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 
 .logo {
@@ -623,7 +623,7 @@ label.nk-search__field {
 }
 .card-title .poster {
   margin-bottom: var(--s2);
-  box-shadow: var(--shadow);
+  box-shadow: none;
   --nk-ix-rest: 5px 5px 0;
   transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease);
 }
@@ -781,7 +781,7 @@ label.nk-search__field {
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-panel);
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 .panel-h {
   font-size: var(--fs-body);
@@ -862,7 +862,7 @@ label.nk-search__field {
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-panel);
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 .service.is-mine {
   border-color: var(--accent);
@@ -1012,7 +1012,7 @@ label.nk-search__field {
     margin: auto;
     border: var(--line) solid var(--hairline);
     border-radius: var(--r-panel);
-    box-shadow: var(--shadow);
+    box-shadow: none;
   }
 }
 @media (min-width: 60rem) {

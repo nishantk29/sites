@@ -69,7 +69,7 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .goal{font-weight:700}
 
 /* the one hero surface on the home screen: the game's accent, ink outline, hard shadow */
-.hero{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.hero{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 .hero .lede{font-weight:500}
 
 /* On a phone the actions sit at the bottom of the screen, in thumb reach. Where the panes sit side by side they are
@@ -113,7 +113,7 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .fill{height:100%;background:var(--f-ink);transform-origin:left center}
 
 /* the prompt card is the one hero surface on a play screen, and the one animated thing: it slides in once per round */
-.prompt-card{display:grid;align-content:center;gap:var(--f-s3);min-height:min(48svh,22rem);padding:var(--f-s5);background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink);margin:0 var(--f-shadow-x) var(--f-shadow-x) 0}
+.prompt-card{display:grid;align-content:center;gap:var(--f-s3);min-height:min(48svh,22rem);padding:var(--f-s5);background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;margin:0 var(--f-shadow-x) var(--f-shadow-x) 0}
 .prompt-card.deal{animation:deal var(--f-dur-med) var(--f-ease) both}
 @keyframes deal{from{opacity:0;transform:translateY(var(--f-s5))}to{opacity:1;transform:none}}
 .card-kicker{margin:0;font-size:var(--f-fs-sm);font-weight:700}

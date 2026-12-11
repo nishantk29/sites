@@ -215,7 +215,7 @@ p{text-wrap:pretty}
 .credits p{padding:var(--s1) 0 var(--s2);max-width:40rem}
 
 /* the hub's box look on the join field: a heavy ink edge and a hard shadow */
-.field{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.field{border:3px solid var(--ink);box-shadow:none}
 
 /* take over as host: a strip at the top of a table screen on a player's own phone, while the host phone is gone */
 .hostbar{display:grid;gap:var(--s2);margin:var(--s3) var(--pad-r) 0 var(--pad-l);padding:var(--s3) var(--s4);border:2px solid var(--hair2);border-radius:var(--r-sm);background:var(--well);color:var(--ink);font-size:var(--sm)}

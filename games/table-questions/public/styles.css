@@ -59,7 +59,7 @@ h1:focus,h2:focus{outline:none}
 .row .f-btn{flex:1 1 auto}
 
 /* hard-offset ink shadow, no blur: the hub's card look */
-.hero,.qcard,.saved-item{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.hero,.qcard,.saved-item{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 
 /* Start screen: radio inputs stay in the tab order; the label is the 44px+ target. */
 .choice{border:0;margin:0;padding:0;display:grid;gap:var(--f-s2);min-width:0}

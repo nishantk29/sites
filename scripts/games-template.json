@@ -18,7 +18,6 @@
       "js: host-menu",
       "js: save-resume",
       "public/styles.css: control-height",
-      "public/styles.css: control-shadow",
       "public/styles.css: small-text",
       "public/styles.css: type-scale"
     ],

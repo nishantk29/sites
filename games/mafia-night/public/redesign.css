@@ -10,7 +10,7 @@ html{background:var(--f-bg);hyphens:manual}
 /* ---- role picker: tokens, not stripes ---- */
 .role-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .role-tile,.role-group{--ts:#1B1B1F;--tn:#FFF4E6;--ta:#C9C9D6;--tt:#8DB6E8;border:1px solid var(--f-line);border-left:1px solid var(--f-line);border-radius:var(--f-r-inset);
-  background:var(--ts);color:var(--tn);min-height:132px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 12px -6px rgba(0,0,0,.6);
+  background:var(--ts);color:var(--tn);min-height:132px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
   transform:perspective(800px) translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 400ms var(--f-ease)}
 .role-tile[data-tilting],.role-group[data-tilting]{transition:transform 180ms linear}
 .role-tile.a-mafia,.role-tile.a-third,.role-tile.a-town{border-left:1px solid var(--f-line)}
@@ -47,7 +47,7 @@ html{background:var(--f-bg);hyphens:manual}
 
 /* ---- game log ---- */
 .log-head{position:sticky;top:calc(var(--f-header-h) + env(safe-area-inset-top));z-index:3;display:grid;grid-template-columns:2rem 1fr;gap:var(--f-s2);align-items:center;
-  padding:10px var(--f-s3);background:#0B0B0D;color:#C9C9D6;font-family:var(--f-display-font);font-weight:800;font-size:.95rem;letter-spacing:0;text-transform:none;border-radius:var(--f-r-inset);box-shadow:0 8px 10px -8px rgba(0,0,0,.8)}
+  padding:10px var(--f-s3);background:#0B0B0D;color:#C9C9D6;font-family:var(--f-display-font);font-weight:800;font-size:.95rem;letter-spacing:0;text-transform:none;border-radius:var(--f-r-inset);box-shadow:none}
 @media (min-width:900px){.log-head{top:0}}
 .log{gap:0;padding-top:var(--f-s2)}
 .log-round{display:flex;align-items:center;gap:8px;padding:14px var(--f-s3) 6px;font-weight:800;font-size:1.25rem;letter-spacing:0;text-transform:none;color:#FFF4E6}
@@ -308,7 +308,7 @@ html[data-shell="host"]{scroll-padding-bottom:calc(64px + 104px + env(safe-area-
 .rcard.a-mafia{--card-team:oklch(46% 0.16 25)}
 .rcard.a-third{--card-team:oklch(42% 0.12 305)}
 .rcard-front{background:var(--stock);color:var(--stock-ink);padding:8% 8% 9%;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 rgba(0,0,0,.27),0 3px 0 #A8977A,var(--f-shadow)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 .rcard-front .rcard-index{display:none}
 .rcard-team{align-self:flex-start;font-family:var(--f-ui-font);font-weight:600;font-size:var(--f-fs-sm);color:var(--card-team)}
 .rcard-front .cardart{background:none;box-shadow:none;border-radius:0;aspect-ratio:auto}
@@ -348,14 +348,14 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 
 /* boxes: the kit box (3px ink outline, inset corners, the hard offset shadow) */
 .whisper,.guide,.role-tile,.role-group,.followup,.note.is-private,.sheet,.callout{
-  border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow)}
+  border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 .role-tile.a-mafia{border-left:4px double #F26B66}
 .role-tile.a-third{border-left:3px dashed #B996F0}
 
 /* header: the app bar is the hub's header (ink rule under a solid band); the home mark is the one red accent box */
 .mafia-mark{display:block;fill:currentColor}
 .mark-box{display:inline-grid;place-items:center;flex:none;width:64px;height:64px;background:#B3121F;
-  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 .mark-box .mafia-mark{width:38px;height:38px;color:var(--f-ink)}
 .wordmark{display:flex;align-items:center;gap:var(--f-s4);width:auto;margin:0 0 var(--f-s3);font-size:clamp(2.5rem,1.6rem + 4vw,4.5rem)}
 .wordmark-text{display:block}
@@ -371,7 +371,7 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 /* ---- hub components on the home, Rules, Host and Join pages (follow-up 2): one flat box per block, one per action.
    Dark palette kept; no solid red panels; the primary action sits in the page flow, not over the text. ---- */
 .block,.whisper,.guide{
-  background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+  background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 /* the primary action is in the page flow: never a sticky band over the text */
 /* the sticky dock on other screens: solid room colour, no fade over the content */
 .action-dock{background:var(--f-bg);border-top:3px solid var(--f-ink)}

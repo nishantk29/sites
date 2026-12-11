@@ -89,12 +89,12 @@ button,input,select,textarea,summary{font-family:inherit}
 
 /* dice keep a paper face and ink pips in both schemes; the pips are true dots */
 .dice{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
-.die{width:52px;height:52px;border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);display:inline-grid;flex:0 0 auto;border:3px solid var(--f-ink);box-shadow:3px 3px 0 var(--f-ink)}
+.die{width:52px;height:52px;border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);display:inline-grid;flex:0 0 auto;border:3px solid var(--f-ink);box-shadow:none}
 .pips{display:grid;grid-template-columns:repeat(3,1fr);padding:var(--f-s1);height:100%}
 .pips i{width:7px;height:7px;border-radius:var(--f-r-round);background:transparent;justify-self:center;align-self:center}
 .pips i.on{background:var(--f-ink)}
 /* the small die beside a face word on the bid buttons */
-.die.small{width:22px;height:22px;border-width:2px;box-shadow:2px 2px 0 var(--f-ink)}
+.die.small{width:22px;height:22px;border-width:2px;box-shadow:none}
 .die.small .pips{padding:0}
 .die.small .pips i{width:4px;height:4px}
 /* a player's own phone shows their cup larger */
@@ -112,7 +112,7 @@ button,input,select,textarea,summary{font-family:inherit}
 
 .qr-wrap{display:grid;justify-items:center;gap:var(--f-s3)}
 /* the code stays black on white so scanners read it; the ink outline and shadow match the other surfaces */
-.qr{width:min(100%,220px);height:auto;padding:var(--f-s2);background:#fff;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow)}
+.qr{width:min(100%,220px);height:auto;padding:var(--f-s2);background:#fff;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 .qr-wrap .f-btn{width:min(100%,20rem)}
 
 /* the menu is a kit .f-box on the second paper */

@@ -21,14 +21,14 @@ h1,h2,h3{font-weight:900;letter-spacing:-.025em}
 
 /* ---------------------------------------------------------------- surfaces: paper card,ink outline,hard shadow */
 :is(.stage,.reveal,.panel,.pane-sec,.join-code){position:relative;min-width:0;padding:var(--f-s5) var(--f-s4);
-  background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow);margin:0 5px 5px 0}
+  background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;margin:0 5px 5px 0}
 :is(.stage,.reveal,.pane-sec,.join-code){gap:var(--f-s4);grid-template-columns:minmax(0,1fr)}
 .stage .say{max-width:none}
 .layout .col-main > * + *,.wrap.game > * + *{margin-top:18px}
 .boards{display:grid;gap:18px;padding:0;background:none}
 
 /* team surfaces: the boards,the winner and a revealed role,filled in the team colour with ink outlines */
-.board,.winner{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:var(--f-shadow);margin:0 5px 5px 0}
+.board,.winner{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;margin:0 5px 5px 0}
 .board-h b{font-size:clamp(2.4rem,10vw,3.4rem);line-height:.9;font-weight:900;letter-spacing:-.04em}
 .winner{background:var(--fill);color:var(--on-fill)}
 .winner .ico{color:var(--on-fill);filter:none}
@@ -71,7 +71,7 @@ body:has(.sticky-act) #toast{bottom:calc(64px + 104px + env(safe-area-inset-bott
 
 /* Aye / Nay and policy choices: team colour blocks with ink outlines */
 .choice{min-height:128px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:900;font-size:clamp(1.4rem,1.1rem + 1.2vw,1.8rem);letter-spacing:-.02em;
-  box-shadow:var(--f-shadow-sm);transition:transform var(--f-release) var(--f-ease)}
+  box-shadow:none;transition:transform var(--f-release) var(--f-ease)}
 .choice.yes,.choice.reform{background:var(--reform-fill);color:var(--on-fill)}
 .choice.no,.choice.decree{background:var(--cabal-fill);color:var(--on-fill)}
 .choice:active:not([aria-disabled="true"]){transform:scale(var(--f-press-scale))}

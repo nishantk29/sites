@@ -9,7 +9,7 @@ One design for every Game Night game and every site. The source of truth is this
 - **Colour roles.** Apps set only `--f-accent` (the one primary action and hero fill), `--f-on-accent` (text on the accent), `--f-bg` (the paper ground), `--f-ink` (text and outlines) and `--f-display-font`. Every other colour is derived in the kit (`--f-muted`, `--f-wash`, `--f-surface`, `--f-danger-ink`). Dark mode is handled by the kit.
 - **Spacing.** 4px base: `--f-s1` 4, `--f-s2` 8, `--f-s3` 12, `--f-s4` 16, `--f-s5` 24, `--f-s6` 32, `--f-s7` 48, `--f-s8` 64.
 - **Borders.** `--f-border` 3px ink outline on boxes, buttons, fields and the header rule.
-- **Shadow.** `--f-shadow` 5px hard offset, ink, no blur. `--f-shadow-sm` 3px for small controls.
+- **Shadow.** `--f-shadow` is the 5px hard offset, ink, no blur, used ONLY for the hover and press state of a tappable card. Nothing has a shadow at rest (see "No resting shadow" under Interaction states).
 - **Radius.** `--f-r-inset` (`--f-r-std`) 4px. Sheets and pills keep their own kit tokens.
 - **Type.** Geist (`--f-ui-font`) for text and controls; `--f-display-font` for titles. Scale: `--f-fs-sm`, `--f-fs-md`, `--f-fs-lg`, plus the `.f-h1` to `.f-h3` and `.f-lede` classes. Sentence case everywhere, never all caps.
 - **Layout.** `--f-frame` 76rem is the widest content frame, `--f-col` 40rem the phone column, `--f-frame-pad` the side padding that lines content up with the frame. Breakpoints: 48rem (two columns), 60rem (two panes), and a phone held sideways.
@@ -88,7 +88,7 @@ One scale for every game and site (owner decision, 2026-12-10). The source is `p
 
 - **Type (Geist, px):** small 15, body 17, lead 20, h3 22, h2 28, h1 40, display 64 (44 on phones, home title only). Nothing under 15. Weights 400 body, 700 headings, buttons and labels, 900 display only. Line height 1.5 body, 1.15 headings.
 - **Ground** `#F4EFE6` (ink `#1B1A17`). Mafia keeps its dark page and Quest its colour inside `main`, under the same header and footer.
-- **Controls:** inputs and buttons are 52px tall, 3px border, 4px radius, never a drop shadow. Cards keep the 5px offset shadow. Square 44px icon buttons are allowed.
+- **Controls:** inputs and buttons are 52px tall, 3px border, 4px radius, never a drop shadow. Boxes and cards have no shadow at rest either; they show the 5px offset shadow only on hover and press when they are tappable. Square 44px icon buttons are allowed.
 - **Header:** logo and name left; on the right a labelled home link (outlined house icon and "All sites" on sites, "Game Night" on games; the label hides visually under 360px but stays the link's name) and the help icon. No "All games" button. A game in progress asks before the logo or the home link leaves it (`guardLeave`).
 - **Footer:** one row (about 44px on a laptop, at most 110px on a phone): Credits left, "Made by hatethespurs" in Instrument Serif right. Attribution lines go on the Credits page or one 15px line.
 - **Search field:** `searchField()` from `components.mjs`: the icon sits inside the field with real left padding, an optional button sits outside at the same 52px.
@@ -137,16 +137,17 @@ Every interactive element is in exactly one tier:
 
 | Tier | Elements | Rest | Hover (`hover:hover` only) | Press | Keyboard focus | Disabled |
 |---|---|---|---|---|---|---|
-| Raised | primary, secondary, danger buttons; chips and toggle buttons; links styled as buttons; icon buttons; switches; tappable cards, tiles, posters; option pickers; tappable game tokens and cards | 3px ink border, 4px radius, 52px controls with no shadow, cards `5px 5px 0` ink | `translate(-2px,-2px)` and shadow `6px 6px 0` in the same ink as the rest shadow, 160ms | back to the rest shadow and `scale(.97)`, 120ms | one ring | 50% opacity, no motion |
+| Raised | primary, secondary, danger buttons; chips and toggle buttons; links styled as buttons; icon buttons; switches; tappable cards, tiles, posters; option pickers; tappable game tokens and cards | 3px ink border, 4px radius, 52px controls; no shadow (cards too) | `translate(-2px,-2px)` and shadow `6px 6px 0` in the element's ink, 160ms | `scale(.97)`, 120ms; a tappable card or tile shows `5px 5px 0`, a control shows none | one ring | 50% opacity, no motion |
 | Quiet | list rows, menu items, tabs and pills in a bar, segmented options, stepper halves, header icon links | no change | 8% ink wash | 14% ink wash | one ring (inset where the parent clips) | 50% opacity |
 | Field | inputs, selects, textareas, search fields | 3px ink border | none | none | one ring; the border never changes colour and there is no glow | 50% opacity |
-| Display | cards, panels, hero, prompt cards that are not tappable | cards `5px 5px 0` | none | none | none | none |
+| Display | cards, panels, hero, prompt cards, sheets, modals, toasts, code, score, result and QR boxes that are not tappable | 3px ink border, no shadow | none | none | none | none |
 
 - **Ring:** `outline: 3px solid ink; outline-offset: 3px`, one outline, never a second ring or a border-colour change on top. Inside a box that clips it (segmented control), the same ring sits inset.
 - **Motion:** only `transform` animates (160ms hover, 120ms press, `var(--ease)`). Colours and shadows change at once. Under `prefers-reduced-motion: reduce` nothing moves or transitions; the shadow and the wash still show the state.
-- **Dark:** the shadow, ring and wash are the page ink, which is light on the dark ground, so the shadow has one hue at rest, hover and press. Never a black shadow.
+- **Dark:** the shadow, ring and wash are the page ink, which is light on the dark ground, so the hover and press shadow is light on the dark ground. Never a black shadow.
 - **Shadows are composed in the rule** from the element's own ink (`box-shadow: var(--f-ix-hover-offset) var(--f-ink)`), never from a token that holds a colour, so pages that recolour ink inside `main` keep one hue.
 - **App-specific tappable cards** (a game tile, a poster) write the same three rules with the tokens: `--f-ix-rest` (the card's rest offset), `transition: transform var(--f-ix-hover-ms) var(--f-ix-ease)`, `:hover { transform: var(--f-ix-hover-move); box-shadow: var(--f-ix-hover-offset) <ink> }` inside `@media (hover:hover)`, `:active { transform: scale(var(--f-press-scale)); box-shadow: var(--f-ix-rest) <ink>; transition-duration: var(--f-press) }`. On sites the names are `--nk-ix-*`. Shared classes `.f-tap` and `.nk-tap` do this for any tappable card.
+- **No resting shadow (owner decision 2026-12-10, replaces "cards keep a 5px offset shadow").** Boxes, cards, heroes, sheets, modals, toasts, popovers, menus, code, score, result and QR boxes and tables have the 3px ink border and NO box-shadow at rest, in every app, page and state. A tappable card or tile shows `6px 6px 0` on hover (`hover:hover` only) and `5px 5px 0` on press; a display-only box never has a shadow and never animates. Sheets and modals have none. Reduced motion: no movement, the shadow still appears. The only resting shadows allowed are focus rings and the nav-current inset underline (and spread-only rings that mark a selected state). Enforced by `scripts/no-resting-shadow.test.mjs` (source scan of every app, in `npm test`) and `scripts/no-resting-shadow.e2e.mjs` (every route of every app, computed style, Chromium and WebKit, CI job `no-resting-shadow`).
 - Press is scale .97 (not a shift) because the games' motion budget already enforces it and a scale is defined for elements with and without a shadow.
 
 ## Host, join and lobby (Nishant, 2026-12-10)
