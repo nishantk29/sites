@@ -12,7 +12,8 @@ export { GAMES_URL, SITES_URL };
 export const GN_ICON = homeIcon('f-family-link__icon');
 export const HELP_ICON = helpIcon('f-help-link__icon');
 
-// name: the game's name. logo: its icon (default /icons/favicon.svg). The logo and name link to the game's home.
+// name: the game's name. logo: its icon (default /icons/favicon.svg); darkLogo: the same logo drawn for the dark ground (default the
+// logo with -dark before .svg, written by `npm run sync-logos`; Safari ignores the dark block inside an SVG, so the header picks it with <picture>). The logo and name link to the game's home.
 // family: false leaves out the Game Night link (the Game Night hub itself, which would link to itself);
 // family: 'sites' swaps it for the sites link ("All sites"), which is what the Game Night hub shows.
 // The Game Night link is the shared family link: an outlined house and the visible label "Game Night" (hidden under
@@ -22,10 +23,10 @@ export const HELP_ICON = helpIcon('f-help-link__icon');
 const ICON = (cls, inner) => `<svg class="${cls}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
 export const SUN_ICON = ICON('f-theme-link__sun', '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>');
 export const MOON_ICON = ICON('f-theme-link__moon', '<path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6z"/>');
-export function header({ name, logo = '/icons/favicon.svg', family = true, themeToggle = false }) {
+export function header({ name, logo = '/icons/favicon.svg', darkLogo = logo.replace(/\.svg$/, '-dark.svg'), family = true, themeToggle = false }) {
   const fam = family === 'sites' ? FAMILY.sites : FAMILY.games;
   return `<header class="f-header f-header--game"><div class="f-header__in">`
-    + `<a class="f-header-home" href="/"><img class="f-header-logo" src="${esc(logo)}" alt="" width="32" height="32"><span class="f-header-title">${esc(name)}</span></a>`
+    + `<a class="f-header-home" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="${esc(darkLogo)}"><img class="f-header-logo" src="${esc(logo)}" alt="" width="32" height="32"></picture><span class="f-header-title">${esc(name)}</span></a>`
     + (family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${GN_ICON}<span class="f-family-link__label">${fam.label}</span></a>` : '')
     + (themeToggle ? `<button type="button" class="f-header-theme" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">${MOON_ICON}${SUN_ICON}</button>` : '')
     + `<a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ">${HELP_ICON}</a>`
@@ -88,6 +89,7 @@ export function creditsPage({ name, entry, logo, themeToggle = false }) {
 <meta name="description" content="What ${esc(name)} is inspired by, and the code and fonts it uses.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="${esc(logo || '/icons/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${esc((logo || '/icons/favicon.svg').replace(/\.svg$/, '-dark.svg'))}" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
 </head>

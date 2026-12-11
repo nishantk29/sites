@@ -13,7 +13,7 @@ import { fill, headerArgs, creditsPage } from '../packages/game-kit/chrome.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const kit = join(root, 'packages/game-kit');
 const rooms = join(root, 'packages/rooms');
-export const ROOM_FILES = ['public/rooms/core.js', 'public/rooms/net.js', 'public/rooms/client.js', 'public/rooms/lobby.js',
+export const ROOM_FILES = ['public/rooms/core.js', 'public/rooms/net.js', 'public/rooms/client.js', 'public/rooms/lobby.js', 'public/rooms/views.js',
   'public/rooms/device.js', 'public/rooms/qr.js', 'public/rooms/rooms.css', 'src/rooms/worker.js'];
 const check = process.argv.includes('--check');
 

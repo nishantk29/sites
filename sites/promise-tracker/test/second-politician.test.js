@@ -37,7 +37,7 @@ describe('second politician by data only', () => {
     expect(html).not.toContain('class="hero__photo"');
 
     const filtered = await (await app.fetch(new Request('https://x.example/dummy-official/?topic=roads'))).text();
-    expect(filtered).toContain('Showing 1 of 3 promises and actions.');
+    expect(filtered).toContain('Showing 0 of 3 promises and actions. 1 match.');
   });
 
   it('a minimal member with no items, photo or channels gets the "not sourced yet" state, no score, no charts', async () => {

@@ -9,6 +9,7 @@ import { backClosesSheets } from './back-sheet.js';
 import { parseDeepLink } from './deep-link.js';
 import { morePillHtml, morphFrom, morphBack } from './more-pill.js';
 import { homeHtml } from './home.js';
+import { guardLeave } from './play.js';
 import { helpHTML, seatingHTML, afterSeatingRender } from './controls.js';
 import { moveSeat } from './seat-order.js';
 // Back (Android Back, the iOS edge swipe) closes the top sheet first, the same as a tap on its backdrop. The win and
@@ -480,6 +481,14 @@ document.addEventListener('visibilitychange', () => { wake(); });
 mq.addEventListener?.('change', render);
 Su.init({ render, legacy: S.setup, home: () => actions.home(), startLocal: (names, settings) => { startGame(names, settings); save(); render(); } });
 P.init({ render, haptics: () => S.haptics, closeSheet() { T.sheet = null; render(); }, hostLobby() { S.view = 'setup'; Su.hostLobby(); } });
+// The logo goes to the home screen; it and the Game Night link ask first while a game is on (the Host ends a room's game
+// for everyone; a one-phone game is saved, so home offers Resume).
+guardLeave({
+  inProgress: () => (P.active() ? P.inGame() : S.view === 'game' && !!S.game && S.game.phase !== 'over'),
+  isHost: () => P.active() && P.iAmHost(),
+  endForAll: () => P.endForAll(),
+  goHome: () => { if (P.active()) P.exit(); else { actions.home(); save(); render(); } window.scrollTo(0, 0); },
+});
 // A deep link (#/faq, #/presets, #/join/CODE...) opens the page it names, not the last saved view. The hash is dropped
 // once read, so a reload or the back-sheet history entries restore normally.
 const dropHash = () => { try { history.replaceState(history.state, '', location.pathname + location.search); } catch { /* sandboxed */ } };

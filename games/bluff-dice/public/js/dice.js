@@ -1,5 +1,5 @@
 // How dice and bids look and read, shared by the pass-the-phone table (app.js) and rooms (online.js).
-import { faceWord } from './rules.js';
+import { START_DICE, faceWord, nextStarter } from './rules.js';
 
 export const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
@@ -26,3 +26,40 @@ export function bidWords(bid) {
   return `${bid.qty} ${faceName(bid.qty, bid.face)}`;
 }
 
+
+// What a call shows, as one line to say and one line of detail. `state` is the table as it stands when the call is
+// made (rules.js shape: players, dice, palifico, reveal; a phone in a room fills dice with just the right lengths).
+// nameOf(id) gives a name; `me` is this phone's player in a room (so it can say "You lose a die"), or null on one phone.
+export function revealLines(state, nameOf, me = null) {
+  const r = state.reveal;
+  const lost = r.loserId;
+  const youLose = lost && lost === me;
+  const callerName = nameOf(r.challengerId);
+  const you = r.challengerId === me;
+  const wild = r.bid.face !== 1 && !state.palifico;
+  const counted = `${r.actual} ${faceName(r.actual, r.bid.face)}${wild ? ', counting ones' : ''}`;
+  let say;
+  let result;
+  if (r.kind === 'calza') {
+    if (r.exact) {
+      say = `${callerName} called exact. The bid was exactly right.`;
+      const have = state.dice[r.challengerId].length;
+      result = have < START_DICE
+        ? `${you ? 'You win' : `${callerName} wins`} a die back.`
+        : `${you ? 'You already have' : `${callerName} already has`} ${START_DICE} dice, so nothing changes.`;
+    } else {
+      say = `${callerName} called exact. The bid was ${r.actual > r.bid.qty ? 'too low' : 'too high'}.`;
+    }
+  } else {
+    say = r.bidTrue ? `${callerName} called liar. The bid was right.` : `${callerName} called liar. The bid was too high.`;
+  }
+  if (lost) {
+    const out = state.dice[lost].length - 1 <= 0;
+    if (youLose) result = out ? 'You lose your last die and are out.' : 'You lose a die.';
+    else result = out ? `${nameOf(lost)} loses their last die and is out.` : `${nameOf(lost)} loses a die.`;
+  }
+  const alive = state.players.filter((p) => state.dice[p.id].length - (p.id === lost ? 1 : 0) > 0).length;
+  const starter = alive > 1 ? nextStarter(state) : null;
+  const opens = starter ? ` ${starter === me ? 'You bid' : `${nameOf(starter)} bids`} first next round.` : '';
+  return { say, note: `${nameOf(r.bid.playerId)} bid ${bidWords(r.bid)}. The table has ${counted}. ${result}${opens}` };
+}

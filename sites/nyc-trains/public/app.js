@@ -1,5 +1,6 @@
 // NYC Trains front end. No dependencies, no build step.
 import { initTips } from './tip.js';
+import { initNearby } from './near.js';
 import { esc, readStops, writeStops, loadJson, MAX_STOPS, SYS_WORD, bulletLink, railLink, lineName, paint } from './shared.js';
 
 const FETCH_MS = 20000;
@@ -243,6 +244,7 @@ function schedule() {
 // ---------- picker ----------
 function openPicker() {
   els.search.value = '';
+  near.reset();
   renderResults();
   els.picker.showModal();
   els.search.focus();
@@ -288,6 +290,16 @@ function lineBulletsFor(s) {
   return (state.pathLines.get(s.id) || []).map((l) => bulletLink('path', 'PATH', undefined, l.color, `PATH ${l.name}`));
 }
 
+const near = initNearby({
+  stations: () => [...state.stations.values()],
+  saved: (id) => state.stops.includes(id),
+  full: () => state.stops.length >= MAX_STOPS,
+  add: (id) => addStop(id),
+  bullets: (s) => lineBulletsFor(s),
+  linesText: (s) => linesText(s),
+  refresh: () => renderResults(),
+});
+
 function renderResults() {
   const full = state.stops.length >= MAX_STOPS;
   els.pickerNote.hidden = !full;
@@ -303,7 +315,10 @@ function renderResults() {
     }
     return a.name.localeCompare(b.name, 'en', { numeric: true }) || a.id.localeCompare(b.id);
   });
+  const matches = list;
   list = list.slice(0, 30);
+  els.results.hidden = near.sync(q, matches);
+  if (els.results.hidden) return;
   if (!state.stations.size) {
     els.results.innerHTML = state.stationsFailed
       ? '<li class="none">Couldn’t load the station list. Trying again…</li>'

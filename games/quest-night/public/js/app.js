@@ -2,6 +2,7 @@
 // then morph() patches only what changed into the live page (no full rebuild, so no restyle of every node, no replayed
 // animations, no lost scroll inside lists); focus and typed text survive because inputs pause re-renders.
 // Table things (chat, log, tools, host dashboard frame) come from table_ui.js.
+import { guardLeave } from './play.js';
 import { ui } from './ui_icons.js';
 import { hostNav } from './host-nav.js';
 import { glyph } from './glyphs.js';
@@ -944,6 +945,12 @@ async function route() {
   if (S.mode === 'faq' || S.mode === 'rules') window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
+// The logo goes to the home screen (the hash route); it and the Game Night link ask first while a table is open. Rooms and
+// one-phone games are kept (home lists them to resume).
+guardLeave({
+  inProgress: () => ['host', 'play', 'screen', 'local'].includes(S.mode) && !S.fatal,
+  goHome: () => { if (location.hash && location.hash !== '#/') location.hash = '#/'; else S.render?.(); },
+});
 const rawSend = (msg) => S.transport?.send(msg);
 
 // ---------------------------------------------------------------- events

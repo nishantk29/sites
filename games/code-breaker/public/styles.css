@@ -26,6 +26,9 @@ html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--f-bg);color:var(--f-ink);font:400 var(--f-fs-md)/1.45 var(--f-ui-font);overflow-x:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
+.f-textpage ul{list-style:disc}
+.f-textpage ol{list-style:decimal}
+.f-textpage .f-faq{list-style:none}
 button,input,select,textarea,summary{font-family:inherit}
 b{font-weight:700}
 [hidden]{display:none!important}
@@ -49,7 +52,7 @@ b{font-weight:700}
 .cb-noscript{padding:var(--f-s4);text-align:center}
 
 /* ---- surfaces: 3px ink outline, 4px corners, hard offset shadow (no blur anywhere) ---- */
-.hero,.case-head,.result-hero,.casefile,.dossier,.board,.level{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.hero,.case-head,.result-hero,.casefile,.dossier,.board{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
 .hero,.case-head,.result-hero{background:var(--f-accent);color:var(--f-on-accent)}
 
 /* ---- home ---- */
@@ -67,13 +70,14 @@ b{font-weight:700}
 .hero .lede{max-width:30ch}
 .levels{border:0;margin:0;padding:0;display:grid;gap:var(--f-s3)}
 .levels legend{padding:0;margin-bottom:var(--f-s3);font-weight:700;font-size:var(--f-fs-md)}
-.level{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:64px;padding:var(--f-s3) var(--f-s4);background:var(--f-bg);cursor:pointer;touch-action:manipulation}
+.level{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:64px;padding:var(--f-s3) var(--f-s4);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);cursor:pointer;touch-action:manipulation}
 .level:active{transform:scale(var(--f-press-scale))}
-.level input{color:inherit;appearance:none;flex:none;width:22px;height:22px;margin:0;border:3px solid currentColor;border-radius:var(--f-r-round);background:transparent;display:grid;place-content:center}
-.level input::before{content:"";width:8px;height:8px;border-radius:var(--f-r-round);background:currentColor;transform:scale(0)}
-.level input:checked::before{transform:scale(1)}
-/* the chosen rank takes the primary-chip look of the hub's pressed filter: ink fill, paper text, so gold stays on the one primary */
-.level:has(input:checked){background:var(--f-ink);color:var(--f-bg)}
+.level input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.level .level-dot{flex:none;width:1.5rem;height:1.5rem;display:grid;place-items:center;border:3px solid var(--f-ink);border-radius:var(--f-r-round);background:var(--f-bg)}
+/* the chosen difficulty: a second ink ring inside the border (an outline, not a shadow), a filled gold mark with a check, and the row on the raised paper tone */
+.level:has(input:checked){background:var(--paper-2);outline:3px solid var(--f-ink);outline-offset:-6px}
+.level:has(input:checked) .level-dot{background:var(--f-accent)}
+.level:has(input:checked) .level-dot::after{content:"";width:.4rem;height:.75rem;border:solid var(--f-on-accent);border-width:0 .2rem .2rem 0;transform:rotate(45deg) translate(-.05rem,-.1rem)}
 .level:has(input:focus-visible){outline:3px solid var(--f-ink);outline-offset:3px}
 .level-body{display:grid;gap:2px;min-width:0}
 .level-name{font-weight:900;font-size:var(--f-fs-md);letter-spacing:-.01em}
