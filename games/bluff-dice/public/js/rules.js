@@ -1,5 +1,5 @@
 export const MIN_PLAYERS = 2;
-export const MAX_PLAYERS = 4;
+export const MAX_PLAYERS = 6;
 export const START_DICE = 5;
 
 const FACE = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
@@ -13,7 +13,7 @@ export function faceWord(qty, face) {
 export function rosterProblem(players) {
   if (!Array.isArray(players)) return 'Add the players first.';
   if (players.length < MIN_PLAYERS) return 'You need at least 2 players.';
-  if (players.length > MAX_PLAYERS) return 'This table seats 4 at most.';
+  if (players.length > MAX_PLAYERS) return 'This table seats 6 at most.';
   const ids = new Set();
   const names = new Set();
   for (const player of players) {
@@ -32,7 +32,7 @@ function roll(rng) {
   return 1 + Math.floor(rng() * 6);
 }
 
-export function makeState({ players, dice, turn, bid = null, round = 1, phase = 'bid', reveal = null, winnerId = null, log = [] }) {
+export function makeState({ players, dice, turn, bid = null, round = 1, phase = 'bid', reveal = null, winnerId = null, log = [], palifico = null, palificoUsed = [] }) {
   return {
     players: players.map((player) => ({ id: player.id, name: player.name })),
     dice,
@@ -43,6 +43,10 @@ export function makeState({ players, dice, turn, bid = null, round = 1, phase = 
     winnerId,
     round,
     log,
+    // palifico: the player whose one die makes this a palifico round (ones are not wild and the face is locked), or null.
+    // palificoUsed: everyone who has already had their palifico round; each player gets one per game.
+    palifico,
+    palificoUsed,
   };
 }
 
@@ -77,10 +81,11 @@ export function nextLivingId(state, afterId) {
 }
 
 export function countFace(state, face) {
+  const wild = face !== 1 && !state.palifico; // a palifico round has no wild ones
   let count = 0;
   for (const player of state.players) {
     for (const die of state.dice[player.id]) {
-      if (die === face || (face !== 1 && die === 1)) count += 1;
+      if (die === face || (wild && die === 1)) count += 1;
     }
   }
   return count;
@@ -93,7 +98,11 @@ export function bidLegal(state, qty, face) {
   const total = totalDice(state);
   if (qty < 1 || qty > total) return false;
   const previous = state.bid;
-  if (!previous) return true;
+  // The opening bid can't be on ones, unless it is a palifico round (ones are ordinary dice then).
+  if (!previous) return face !== 1 || Boolean(state.palifico);
+  // Palifico: the opener's face is locked for the round, so every raise is a higher quantity of that face.
+  // Nobody may change it, not even a player holding one die.
+  if (state.palifico) return face === previous.face && qty > previous.qty;
   if (previous.face !== 1 && face !== 1) {
     return qty > previous.qty || (qty === previous.qty && face > previous.face);
   }
@@ -104,6 +113,7 @@ export function bidLegal(state, qty, face) {
 
 export function suggestedBid(state) {
   const total = totalDice(state);
+  if (!state.bid) return { qty: 1, face: 2 };
   let best = null;
   for (let qty = 1; qty <= total; qty += 1) {
     for (let face = 1; face <= 6; face += 1) {
@@ -142,6 +152,7 @@ export function challenge(state, playerId) {
   const next = structuredClone(state);
   next.phase = 'reveal';
   next.reveal = {
+    kind: 'liar',
     actual,
     bid: { ...state.bid },
     challengerId: playerId,
@@ -153,26 +164,80 @@ export function challenge(state, playerId) {
   return { ok: true, state: next };
 }
 
+// Calza: "the bid is exactly right". Only the player to move may call it, and never on their own bid.
+// Exactly right: the caller wins a die back (never above the 5 they started with) and nobody else's cup changes.
+// Not exactly right, over or under: the caller loses a die.
+export function calza(state, playerId) {
+  if (state.phase !== 'bid') return { ok: false, error: 'There is nothing to call right now.' };
+  if (state.turn !== playerId) return { ok: false, error: 'It’s not your turn.' };
+  if (!state.bid) return { ok: false, error: 'Nobody has bid yet. Make the first bid.' };
+  if (state.bid.playerId === playerId) return { ok: false, error: 'You can’t call your own bid.' };
+  const actual = countFace(state, state.bid.face);
+  const exact = actual === state.bid.qty;
+  const next = structuredClone(state);
+  next.phase = 'reveal';
+  next.reveal = {
+    kind: 'calza',
+    actual,
+    bid: { ...state.bid },
+    challengerId: playerId,
+    bidTrue: actual >= state.bid.qty,
+    exact,
+    loserId: exact ? null : playerId,
+    gainerId: exact ? playerId : null,
+    cups: snapshot(state),
+  };
+  next.log = next.log.concat({ type: 'calza', playerId, actual, exact });
+  return { ok: true, state: next };
+}
+
+// Who opens the next round, read from a state that is showing a call: the player who lost a die, or the caller of
+// Calza (right or wrong). If that player is out, the next player still in. Null when there is no call to settle.
+export function nextStarter(state) {
+  const reveal = state.reveal;
+  if (!reveal) return null;
+  const id = reveal.loserId || reveal.challengerId;
+  const left = state.dice[id].length - (reveal.loserId ? 1 : 0);
+  return left > 0 ? id : nextLivingId(state, id);
+}
+
 export function continueRound(state, rng) {
   if (state.phase !== 'reveal' || !state.reveal) return { ok: false, error: 'There’s no call to settle.' };
   const next = structuredClone(state);
-  const loserId = next.reveal.loserId;
-  next.dice[loserId] = next.dice[loserId].slice(0, -1);
+  const { loserId, gainerId } = next.reveal;
+  const starter = loserId || gainerId;
+  const used = next.palificoUsed || [];
+  next.palifico = null;
+  if (loserId) {
+    next.dice[loserId] = next.dice[loserId].slice(0, -1);
+    next.log = next.log.concat({ type: 'loss', playerId: loserId, left: next.dice[loserId].length });
+  }
+  if (gainerId && next.dice[gainerId].length > 0 && next.dice[gainerId].length < START_DICE) {
+    next.dice[gainerId] = next.dice[gainerId].concat(0); // rolled below with everyone else's
+    next.log = next.log.concat({ type: 'gain', playerId: gainerId, left: next.dice[gainerId].length });
+  }
   const alive = next.players.filter((player) => next.dice[player.id].length > 0);
-  next.log = next.log.concat({ type: 'loss', playerId: loserId, left: next.dice[loserId].length });
+  // Down to one die: a palifico round, once per player per game, and never with only two players left.
+  if (loserId && next.dice[loserId].length === 1 && !used.includes(loserId) && alive.length >= 3) {
+    next.palifico = loserId;
+    next.palificoUsed = used.concat(loserId);
+  } else {
+    next.palificoUsed = used;
+  }
   next.reveal = null;
   next.bid = null;
   if (alive.length <= 1) {
     next.phase = 'done';
     next.winnerId = alive[0] ? alive[0].id : null;
     next.turn = null;
+    next.palifico = null;
     return { ok: true, state: next };
   }
   for (const player of alive) {
     next.dice[player.id] = next.dice[player.id].map(() => roll(rng));
   }
   next.phase = 'bid';
-  next.turn = nextLivingId(next, loserId);
+  next.turn = next.dice[starter].length > 0 ? starter : nextLivingId(next, starter);
   next.round += 1;
   return { ok: true, state: next };
 }

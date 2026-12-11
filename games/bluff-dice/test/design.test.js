@@ -116,7 +116,7 @@ test('surfaces use a 3px ink outline and a hard shadow', () => {
   assert.match(qr, /border:var\(--f-border\) solid var\(--f-ink\)/);
   assert.match(qr, /box-shadow:var\(--f-shadow\)/);
   assert.match(app, /class="f-hero"/);
-  assert.match(app, /class="f-box sheet"/);
+  assert.match(readFileSync('public/js/online.js', 'utf8'), /class="f-box sheet"/);
 });
 
 // ---- touch, focus, motion ----

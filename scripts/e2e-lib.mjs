@@ -2,17 +2,20 @@
 // need a browser and a running dev server (`npx wrangler dev` in the game's folder, or any static server of its public/).
 //   BASE      the game's address (default http://localhost:8787)
 //   PW_CHROMIUM  path to a Chromium or Chrome for Testing binary (default: Playwright's own)
+//   PW_ENGINE    webkit to run in WebKit instead of Chromium
 // Playwright comes from the repo's node_modules (or PW_DIR, as scripts/smoke-browser.mjs).
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PW_DIR ? `${process.env.PW_DIR}/node_modules/playwright` : 'playwright');
+const { chromium, webkit } = require(process.env.PW_DIR ? `${process.env.PW_DIR}/node_modules/playwright` : 'playwright');
 
 export const BASE = process.env.BASE || 'http://localhost:8787';
 export { assert };
 
+// PW_ENGINE=webkit runs the same script in Playwright's WebKit (Safari's engine); every script should pass in both.
 export async function launch() {
+  if (process.env.PW_ENGINE === 'webkit') return webkit.launch();
   return chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
 }
 

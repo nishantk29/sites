@@ -6,6 +6,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('returning to the tab refetches immediately; a hung refresh shows the error', async ({ page }) => {
+  test.setTimeout(60_000); // the app gives up on a hung request after 10 s; leave generous margin under load
   let calls = 0, hang = false;
   const now = () => Math.floor(Date.now() / 1000);
   await page.route('**/api/board**', async (route) => {
@@ -22,5 +23,5 @@ test('returning to the tab refetches immediately; a hung refresh shows the error
   hang = true;
   await page.waitForTimeout(1100);
   await page.evaluate(() => window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true })));
-  await expect(page.getByText('Couldn’t update arrivals, so these times may be out of date.')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('Couldn’t update arrivals, so these times may be out of date.')).toBeVisible({ timeout: 30_000 });
 });

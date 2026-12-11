@@ -80,7 +80,7 @@ describe('home page', () => {
     const html = await res.text();
     expect(html).toMatch(/<h1 class="display">What did they promise\? <span class="hero__accent">What got done\?<\/span><\/h1>/);
     expect(html).toMatch(/<form class="nk-search hero__search" role="search" action="\/#people" method="get"/);
-    expect(html).toMatch(/<label for="zip">Or enter your NYC ZIP code<\/label><input id="zip" name="zip"/);
+    expect(html).toMatch(/<label class="nk-search__label" for="zip">Or enter your NYC ZIP code<\/label>[\s\S]*?<input class="nk-search__input hero__zip-input num" id="zip" name="zip"/);
     expect(html).toContain('The first full scorecard');
     expect(html).toContain('People we track');
     expect(html).toContain('How it works');
@@ -106,14 +106,14 @@ describe('home page', () => {
     expect(html).not.toContain('mamdani-inauguration.jpg');
   });
 
-  it('featured scorecard: ring at the live score, promise counts from the data, real days in office, no invented party', async () => {
+  it('featured scorecard: no score ring, promise counts from the data, real days in office, no invented party', async () => {
     const mamdani = realPoliticians.find((p) => p.id === 'zohran-mamdani');
     const s = promiseScore(mamdani);
     const neu = stagedScore(mamdani);
     const html = await getReal('/');
     const feat = html.slice(html.indexOf('id="feat-h"'), html.indexOf('id="people"'));
-    expect(feat).toContain(`aria-label="Promise score ${neu.score.toFixed(1)} out of 10"`);
-    expect(feat).toContain('class="nk-ring ring--lg"');
+    expect(neu.score).toBeGreaterThan(0);
+    expect(feat).not.toContain('nk-ring');
     for (const [k, label] of Object.entries(STATUS_LABEL)) {
       expect(feat).toMatch(new RegExp(`<span class="bars__l">${label}</span>.*?<span class="bars__n num">${s.counts[k]}</span>`));
     }
@@ -253,7 +253,7 @@ describe('politician page (seed data)', () => {
       expect(html).toContain(`id="${id}"`);
       expect(html).toContain(`href="/zohran-mamdani/${id}/"`);
     }
-    expect(html).toContain('>Freeze the rent for rent-stabilized tenants</a></h4>');
+    expect(html).toContain('item-d__title">Freeze the rent for rent-stabilized tenants</span>');
     expect(html).not.toContain('noindex');
     expect(html).not.toContain('data-theme-toggle');
   });
@@ -336,21 +336,22 @@ describe('server-side filters (no JS)', () => {
 });
 
 describe('politician page (real data)', () => {
-  it('the full list shows 10 rows per section with Show all; the rest stay in the page, hidden, and filters still count them', async () => {
+  it('the full list shows 5 rows per section with Show all; the rest stay in the page, hidden, and filters still count them', async () => {
     const html = await getReal('/zohran-mamdani/');
     const m = realPoliticians.find((p) => p.id === 'zohran-mamdani');
-    const rows = [...html.matchAll(/<li class="item nk-row" id="([^"]+)"[^>]*?(\shidden)?>/g)];
+    const rows = [...html.matchAll(/<li class="item nk-row item-row" id="([^"]+)"[^>]*?(\shidden)?>/g)];
     expect(rows).toHaveLength(m.items.length);
     for (const sec of ['platform', 'promise', 'action']) {
       const n = m.items.filter((i) => i.section === sec).length;
       const block = html.slice(html.indexOf(`id="section-${sec}"`), html.indexOf('</section>', html.indexOf(`id="section-${sec}"`)));
-      const shown = [...block.matchAll(/<li class="item nk-row"[^>]*>/g)].filter((r) => !/\shidden>$/.test(r[0])).length;
-      expect(shown, sec).toBe(Math.min(10, n));
-      if (n > 10) expect(block).toContain(`href="/zohran-mamdani/?show=all#section-${sec}" data-more>Show all ${n}</a>`);
+      const shown = [...block.matchAll(/<li class="item nk-row item-row"[^>]*>/g)].filter((r) => !/\shidden>$/.test(r[0])).length;
+      expect(shown, sec).toBe(Math.min(5, m.items.filter((x) => x.section === sec && x.status !== 'not_started').length));
+      const active = m.items.filter((x) => x.section === sec && x.status !== 'not_started').length;
+      if (active > 5) expect(block).toContain(`href="/zohran-mamdani/?show=all#section-${sec}" data-more>Show `);
     }
-    expect(html).toContain(`Showing all ${m.items.length} promises and actions.`);
+    expect(html).toMatch(new RegExp(`Showing \\d+ of ${m.items.length} promises and actions\\.`));
     const all = await getReal('/zohran-mamdani/?show=all');
-    expect(all).not.toMatch(/<li class="item nk-row"[^>]*\shidden>/);
+    expect(all).not.toMatch(/<li class="item nk-row item-row"[^>]*\shidden>/);
     expect(all).not.toContain('data-more');
     const filtered = await getReal('/zohran-mamdani/?status=kept&show=all');
     expect(filtered).not.toContain('data-more');
@@ -369,7 +370,7 @@ describe('politician page (real data)', () => {
 
   it('renders every item, with headlines that never start with a bill or order number', async () => {
     const html = await getReal('/zohran-mamdani/');
-    const heads = [...html.matchAll(/<li class="item nk-row" id="([^"]+)" data-item[\s\S]*?<a class="row-link" href="[^"]+">([^<]+)<\/a><\/h4>/g)].map((m) => [m[1], m[2]]);
+    const heads = [...html.matchAll(/<li class="item nk-row item-row" id="([^"]+)" data-item[\s\S]*?<span class="item-d__title">([^<]+)<\/span>/g)].map((m) => [m[1], m[2]]);
     const ids = heads.map(([id]) => id);
     expect(ids).toEqual(expect.arrayContaining(p.items.map((i) => i.id)));
     expect(new Set(ids).size).toBe(p.items.length);
@@ -384,7 +385,7 @@ describe('politician page (real data)', () => {
     expect(html).toContain('<p class="foot">Scored at day 327 of 1,461.</p>');
     expect(html).toContain('href="/about-the-score/">How the score works');
     expect(html).toContain('Compared with past mayors');
-    expect(html).toContain('Progress so far');
+    expect(html).toContain('Progress over time');
     expect(html).toContain('id="all"');
     expect(html).not.toContain('Previous formula');
   });
@@ -399,7 +400,7 @@ describe('politician page (real data)', () => {
 
   it('compare section scores everyone at day 327, gives whole terms, and cites the Green Book', async () => {
     const html = await getReal('/zohran-mamdani/');
-    expect(html).toContain('<h2 class="title1" id="cmp-h">Compared with past mayors</h2>');
+    expect(html).toContain('id="cmp-h">Compared with past mayors</h2>');
     expect(html).toContain('Everyone is scored at day 327 of their term, the day this page is checked through.');
     expect(html).toContain('<time datetime="2022-01-01">Jan 1, 2022</time> to <time datetime="2025-12-31">Dec 31, 2025</time>');
     expect(html).toContain('<time datetime="2014-01-01">Jan 1, 2014</time> to <time datetime="2021-12-31">Dec 31, 2021</time>');

@@ -29,7 +29,7 @@ export function seatsForTable(setup) {
 export function seatProblem(seats, { hostPlays = false, hostName = '' } = {}) {
   if (hostPlays && !String(hostName).trim()) return 'Add your name, or turn off I’m playing too.';
   if (seats.length < MIN_PLAYERS) return 'You need at least 2 players.';
-  if (seats.length > MAX_PLAYERS) return 'This table seats 4 at most.';
+  if (seats.length > MAX_PLAYERS) return 'This table seats 6 at most.';
   if (seats.some((seat) => !seat.name)) return 'Every seat needs a name.';
   const names = seats.map((seat) => seat.name.toLowerCase());
   if (new Set(names).size !== names.length) return 'Two players have the same name. Change one of them.';
@@ -60,7 +60,7 @@ export function addGuest(setup, raw, id) {
     return next;
   }
   if (previewSeats(next).length >= MAX_PLAYERS) {
-    next.error = 'This table seats 4 at most.';
+    next.error = 'This table seats 6 at most.';
     return next;
   }
   next.guests = next.guests.concat({ id, name });
