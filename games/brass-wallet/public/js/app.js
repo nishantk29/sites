@@ -11,6 +11,7 @@ import * as device from '../rooms/device.js';
 import { settingsPanel } from '../rooms/lobby.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
+import { guardLeave } from './play.js';
 
 const PREFS = ['fx', 'buzz', 'awake']; // no timers here, so no sound setting
 
@@ -561,6 +562,18 @@ document.addEventListener('input', (e) => {
   else if (k === 'score') { const raw = el.value.trim(); send({ type: 'score', seat: el.dataset.seat, [el.dataset.k]: raw === '' ? null : num(raw) }); }
 });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && A.sheet) { A.sheet = null; render(); } });
+
+// ---- the top bar ----
+// The logo goes to the start screen (a one-phone table is saved, so start offers it again; a room is left, the seat opens
+// for a player). It and the Game Night link ask first while a table is open.
+guardLeave({
+  inProgress: () => !!A.view && (['table', 'log'].includes(A.page) || (A.page === 'help' && ['table', 'log'].includes(A.back))),
+  goHome: () => {
+    if (A.mode === 'room') return leaveTable();
+    A.mode = null; A.view = null; A.page = 'start'; A.sheet = null; A.err = ''; T = null;
+    render(); scrollTo(0, 0);
+  },
+});
 
 // ---- boot --------------------------------------------------------------------------------------------------------------
 (function boot() {

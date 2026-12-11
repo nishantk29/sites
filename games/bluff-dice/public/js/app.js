@@ -379,6 +379,8 @@ guardLeave({
     if (online.showing) return online.inPlay;
     return Boolean(view.game) && view.game.phase !== 'done' && view.screen !== 'home';
   },
+  // the logo goes to the home screen; in a room it leaves the room screen (the seat is kept), which ends at goHome too
+  goHome: async () => { if (online.showing) online.back(); else await goHome(); },
 });
 
 // Bluff Dice has no game settings, so no Settings item on one phone. Play again is offered once there is a winner.
