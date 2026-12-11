@@ -218,6 +218,9 @@ function onClick(event) {
 
 export const online = {
   get showing() { return showing; },
+  // A game is under way on this phone (not the lobby); leave() goes back to the home screen, seat kept.
+  get inGame() { const v = client.S.view; return !!v?.game && v.phase !== 'lobby'; },
+  leave() { client.pause(); close(); },
   // `show` opens the room page, `redraw` draws it again if it is on screen, `home` goes back to the start screen,
   // `saved` and `how` open those screens with a way back here. `store` is this phone's storage (or null).
   init({ store, ...rest }) {
