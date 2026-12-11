@@ -18,6 +18,10 @@ export const LOGO = { size: 32, radius: 7, ring: 2 }; // the app's logo tile in 
 export const SHADOW_X = 5;   // the card shadow: 5px 5px 0 ink, never a blur, never on a control
 export const GROUND = '#F4EFE6'; // the warm paper every page stands on (light)
 export const GROUND_INK = '#1B1A17';
+// Dark: the same two tokens flip, so anything built on them keeps the auto dark mode (system setting) and the by-hand switch
+// (data-theme, theme.js). The ground is the near-black rgb(27,26,23) the sites' dark palette already used; the ink is the paper.
+export const GROUND_DARK = '#1B1A17';
+export const GROUND_INK_DARK = '#F4EFE6';
 export const DISPLAY_WIDE = '48rem'; // from here the display size is 64
 
 // The block as CSS. prefix: 'f-' (games) or 'nk-' (sites). ink: the family's ink variable, for the card shadow.
@@ -37,6 +41,8 @@ export function tokenBlock(prefix, ink) {
     v('logo-r', `${LOGO.radius}px`), v('logo-ring', `${LOGO.ring}px`),
     v('card-shadow', `${SHADOW_X}px ${SHADOW_X}px 0 var(${ink})`),
     '}',
+    `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --${prefix}ground: ${GROUND_DARK}; --${prefix}ground-ink: ${GROUND_INK_DARK}; } }`,
+    `:root[data-theme="dark"] { --${prefix}ground: ${GROUND_DARK}; --${prefix}ground-ink: ${GROUND_INK_DARK}; }`,
     `@media (min-width: ${DISPLAY_WIDE}) { :root { --${prefix}fs-display: var(--${prefix}fs-display-px); } }`,
     '/* foundation:end */',
   ];

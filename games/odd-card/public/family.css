@@ -126,6 +126,8 @@
   --f-logo-ring: 2px;
   --f-card-shadow: 5px 5px 0 var(--f-ink);
 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --f-ground: #1B1A17; --f-ground-ink: #F4EFE6; } }
+:root[data-theme="dark"] { --f-ground: #1B1A17; --f-ground-ink: #F4EFE6; }
 @media (min-width: 48rem) { :root { --f-fs-display: var(--f-fs-display-px); } }
 /* foundation:end */
 @media (min-width:46.25rem){:root{--f-margin:var(--f-s6);--f-card-pad:var(--f-s5)}}
