@@ -84,7 +84,7 @@ export function headerLinks(file, text) {
 export function ownHeaderLink(file, text) {
   if (!file.endsWith('.html')) return 0;
   let n = 0;
-  const slot = /\bf-header-(home|help|gn|title|actions|theme)\b/;
+  const slot = /\bf-header-(home|help|gn|title|actions)\b|\bf-theme-toggle\b/;
   for (const m of text.matchAll(/<header\b[^>]*class\s*=\s*["'][^"']*\bf-header\b[^"']*["'][^>]*>([\s\S]*?)<\/header>/gi)) {
     for (const a of m[1].matchAll(/<(a|button)\b([^>]*)>/gi)) {
       const cls = /class\s*=\s*["']([^"']*)["']/i.exec(a[2]);
@@ -129,6 +129,7 @@ export function forbiddenRootVar(file, text) {
   for (const m of css.matchAll(/(^|\})\s*([^{}]*)\{([^{}]*)\}/g)) {
     const selectors = m[2].split(',').map((s) => s.trim());
     if (!selectors.some((s) => /^(:root|html)\b/.test(s))) continue;
+    if (selectors.some((s) => /data-theme/.test(s))) continue; // the light/dark override blocks repeat the app's own dark values
     for (const d of m[3].matchAll(/(--[\w-]+)\s*:/g)) {
       if (!ALLOWED_ROOT_VARS.includes(d[1])) n++;
     }

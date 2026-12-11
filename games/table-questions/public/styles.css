@@ -17,7 +17,7 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{
+:root:not([data-theme="light"]){
     --f-bg:#171613;
     --f-ink:#F1EBDF;
     --f-line:#F1EBDF;
@@ -28,6 +28,16 @@
     color-scheme:dark;
   }
 }
+:root[data-theme="dark"]{
+    --f-bg:#171613;
+    --f-ink:#F1EBDF;
+    --f-line:#F1EBDF;
+    --paper-2:#24221D;
+    --muted:#B9B2A4;
+    --wash:rgba(241,235,223,.1);
+    --f-danger:#F26B66;
+    color-scheme:dark;
+  }
 /* The peach cards keep dark ink text on the dark palette too (--f-on-accent is not overridden there); their outline follows the page ink. */
 .hero,.qcard{color:var(--f-on-accent)}
 

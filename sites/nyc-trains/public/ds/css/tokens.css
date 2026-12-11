@@ -154,6 +154,8 @@
   --nk-logo-ring: 2px;
   --nk-card-shadow: 5px 5px 0 var(--ink);
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 @media (min-width: 48rem) { :root { --nk-fs-display: var(--nk-fs-display-px); } }
 /* foundation:end */
 @media (min-width: 740px) {
