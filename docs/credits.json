@@ -236,7 +236,7 @@
       "title": "Policy Receipts",
       "inspiredBy": [],
       "reusedCode": [
-        { "name": "Politician photos (Wikimedia Commons and the NYC Mayor's Office)", "licence": "CC BY 4.0 and CC BY 2.0, per photo (see public/img/CREDITS.md)", "url": "https://commons.wikimedia.org", "files": ["public/img/CREDITS.md", "public/img/mamdani-portrait.jpg", "public/img/mamdani-inauguration.jpg", "public/img/adams-portrait.jpg", "public/img/deblasio-portrait.jpg"] },
+        { "name": "Politician photos (Wikimedia Commons and the NYC Mayor's Office)", "licence": "CC BY 4.0 and CC BY 2.0, depending on the photo", "url": "https://commons.wikimedia.org", "files": ["public/img/CREDITS.md", "public/img/mamdani-portrait.jpg", "public/img/mamdani-inauguration.jpg", "public/img/adams-portrait.jpg", "public/img/deblasio-portrait.jpg"] },
         { "name": "Congressional member photos (unitedstates/images)", "licence": "Public domain (U.S. Government Publishing Office Member Guide photos)", "url": "https://github.com/unitedstates/images", "files": ["data/roster/"] },
         { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] },
         { "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/ds/fonts/instrument-serif-400.woff2", "public/ds/fonts/instrument-serif-OFL.txt"] }
