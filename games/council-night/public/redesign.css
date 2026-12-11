@@ -159,3 +159,7 @@ html[data-screen="1"] .bg-scene{display:none}
 html:not(.fx-off) .bg-scene .sun-spin{animation:gc-sun-sway 16s ease-in-out infinite alternate}
 @keyframes gc-sun-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 @media (prefers-reduced-motion:reduce){.bg-scene .sun-spin{animation:none !important}}
+/* Host dashboard player rows: the name on its own line, then the row of small buttons wrapping inside the row (never past the right edge). */
+.dash-list li{min-width:0}
+.dash-list .f-btn-row{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;flex:1 1 100%;min-width:0}
+.dash-list .f-btn-row .f-btn,.dash-list li > .f-btn{width:auto;flex:1 1 auto;min-width:0}

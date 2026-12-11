@@ -2,7 +2,7 @@
 // then morph() patches only what changed into the live page (no full rebuild, so no restyle of every node, no replayed
 // animations, no lost scroll inside lists); focus and typed text survive because inputs pause re-renders.
 // Table things (chat, log, tools, host dashboard frame) come from table_ui.js.
-import { guardLeave } from './play.js';
+import { guardLeave, mountMenu } from './play.js';
 import { ui } from './ui_icons.js';
 import { hostNav } from './host-nav.js';
 import { glyph } from './glyphs.js';
@@ -79,6 +79,9 @@ let fieldDown = false;
 addEventListener('pointerdown', (e) => { if (e.target.closest?.('input,textarea,select,label.field') || (e.target.closest?.('#app button') && document.activeElement?.matches?.('input,textarea'))) fieldDown = true; }, true);
 addEventListener('pointerup', () => { if (!fieldDown) return; setTimeout(() => { fieldDown = false; if (pending) render(); }, 350); }, true);
 addEventListener('pointercancel', () => { fieldDown = false; }, true);
+// A route change is a new screen: a text field still focused from the old one (Enter in "Your name" opens the room) would make
+// render() skip painting it, leaving the home screen up with the name still typed. Let go of the field first.
+const leaveField = () => { fieldDown = false; const a = document.activeElement; if (a && $app.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) a.blur(); };
 let toTop = false;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // hash routes must not restore an old offset
 const isFaqKey = (k) => typeof k === 'string' && k.startsWith('faq|');
@@ -127,6 +130,7 @@ function paint() {
   const oldSheet = $app.querySelector('.tools-sheet'); const oldScrim = $app.querySelector('.tools-scrim');
   try { morph($app, screen()); } catch (e) { console.error(e); crash(); return; }
   toolsMorph(oldSheet, oldScrim);
+  mountHostMenu();
   S.ui.fresh = {}; S.ui.flip = false;
   // Same screen: keep the reader's place. New screen: start at the top (playtest feedback, 2026-10-28: "open to the top", card still hidden).
   if (toTop) window.scrollTo(0, 0); else if (window.scrollY !== y) window.scrollTo(0, y);
@@ -297,7 +301,7 @@ const playbar = (title, actions = '') => `<div class="f-playbar"><p class="f-pla
 function appbar(v) {
   const [label, icon] = PHASE[v.phase] || ['', 'crown'];
   return playbar(`<span class="appbar-word">Table</span> <span class="code">${esc(v.code)}</span>`,
-    `${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(icon)}<span class="pb-t">${label}</span></span>`);
+    `${T.timerChip(v)}${rolesChip(v)}<span class="phase-badge">${art(icon)}<span class="pb-t">${label}</span></span>${v.me?.host ? '<span class="menu-mount"></span>' : ''}`);
 }
 
 const nameOf = (v, id) => v.players.find((p) => p.id === id)?.name || '?';
@@ -921,8 +925,32 @@ function onView(v) {
   S.view = v; render();
 }
 
+// ---- Host menu: the kit's standard sheet (Game home, Settings, Play again, How to play, End game), in the play bar for the Host ----
+const HOST_MENU = {
+  items: ['home', 'settings', 'newRound', 'help', 'end'], room: true,
+  labels: { newRound: 'Play again', settings: 'Host tools and roles' },
+  hints: { settings: 'Pause, undo, roles and players', newRound: 'Same players, new deal', home: 'Leave the table; the room stays open' },
+  confirm: { end: { title: 'End the game for everyone?', body: 'Closes the room. Everyone playing is taken out of the game. This can’t be undone.', ok: 'End game', cancel: 'Resume' } },
+};
+function mountHostMenu() {
+  const mount = $app.querySelector('.menu-mount');
+  if (!mount || !S.view?.me?.host) return;
+  mountMenu({
+    mount, config: HOST_MENU,
+    ctx: () => ({ host: true, inProgress: !['lobby', 'over'].includes(S.view?.phase), roundOver: S.view?.phase === 'over' }),
+    on: {
+      home: () => { location.hash = '#/'; },
+      settings: () => { S.ui.tab = 'host'; render(); window.scrollTo(0, 0); },
+      newRound: () => restartAsk(),
+      help: () => { location.hash = '#/rules'; },
+      end: () => send({ type: 'close' }),
+    },
+  });
+}
+
 // ---------------------------------------------------------------- routing
 async function route() {
+  leaveField();
   S.transport?.close(); S.transport = null; S.view = null; S.ui.toolsOpen = false; fx.closeVictory(); S.fatal = null; S.ended = false; S.pruned = false; S.conn = true; S.connLong = false; rv.hide(); S.ui.showCard = false;
   const [kind, arg] = location.hash.replace(/^#\/?/, '').split('/');
   if ((kind === 'play' || kind === 'join' || kind === 'screen') && /^[A-Za-z]{6}$/.test(arg || '')) {
@@ -1025,6 +1053,7 @@ async function act(a, el) {
       if (r.error) { toast(r.error); return; }
       store.set(`${KEY}.host.${r.code}`, r.hostKey);
       sessionStorage.setItem(`${KEY}.pendingJoin`, name);
+      leaveField();
       location.hash = `#/play/${r.code}`;
       return;
     }
@@ -1032,9 +1061,11 @@ async function act(a, el) {
     case 'goJoin': {
       const c = (S.ui.draft.joinCode || '').trim().toUpperCase();
       if (!/^[A-Z]{6}$/.test(c)) { toast('Room codes are 6 letters.'); return; }
+      leaveField();
       location.hash = `#/play/${c}`; return;
     }
     case 'join': {
+      leaveField();
       const name = (S.ui.draft.joinName ?? store.get(`${KEY}.name`) ?? '').trim();
       if (!name) { toast('Type your name first.'); return; }
       store.set(`${KEY}.name`, name);
