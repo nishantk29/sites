@@ -9,7 +9,7 @@ const css = fs.readFileSync('public/styles.css', 'utf8');
 const app = fs.readFileSync('public/js/app.js', 'utf8');
 const html = fs.readFileSync('public/index.html', 'utf8');
 const sw = fs.readFileSync('public/sw.js', 'utf8');
-const shipped = ['public/styles.css', 'public/js/app.js', 'public/index.html', 'public/js/more-pill.js', 'public/js/table.js'].map((f) => [f, fs.readFileSync(f, 'utf8')]);
+const shipped = ['public/styles.css', 'public/js/app.js', 'public/index.html', 'public/js/table.js'].map((f) => [f, fs.readFileSync(f, 'utf8')]);
 
 // The home screen's markup: the start screen function, from its header to the next top-level function.
 const startScreen = app.slice(app.indexOf('function startScreen()'), app.indexOf('function joinScreen'));
@@ -54,7 +54,7 @@ test('buttons: only the kit looks (f-btn primary, secondary, danger), sentence c
 });
 
 test('no emoji or pill badges in the UI', () => {
-  assert.match(css, /\.more-pill\{[^}]*border-radius:var\(--r-sm\)/, 'the Menu button is a rectangle, not a pill');
+  assert.doesNotMatch(css, /\.more-pill/, 'the Menu button is the kit’s rectangle (mountMenu), not a pill');
   assert.doesNotMatch(css, /border-radius:\s*(999px|var\(--f-r-pill\))/, 'no pill corners');
   assert.doesNotMatch(app, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, 'no emoji in the UI');
 });
@@ -144,10 +144,10 @@ test('copy: the redone wording is shipped, and the earlier and first-draft phras
   const tbl = fs.readFileSync('public/js/table.js', 'utf8');
   const html2 = fs.readFileSync('public/index.html', 'utf8');
   const all = [app, tbl, html2];
-  for (const s of ['Keeps the money straight for your Brass: Birmingham game. The board can stay on the table.', 'Everyone starts with', 'no income.', 'Pick up the saved table', 'The Host will start once everyone has a seat.', 'This table lives on this phone. No code needed.', 'Pick colours if you like.', 'No changes yet.', 'It goes back to the bank.', 'Can’t reach the server.', 'That name’s taken. Try another.', 'You can’t do that right now.', 'The last round pays no income.', 'Brass Wallet needs JavaScript. Turn it on and reload.', 'Ask the Host to check it.', 'Ties go to income first, then money.', 'The app doesn’t use Roxley’s art']) {
+  for (const s of ['Keeps the money straight for your Brass: Birmingham game. The board can stay on the table.', 'Everyone starts with', 'no income.', 'Resume game', 'This table lives on this phone. No code needed.', 'Pick colours if you like.', 'No changes yet.', 'It goes back to the bank.', 'Someone already has that name. Add a letter.', 'You can’t do that right now.', 'The last round pays no income.', 'Brass Wallet needs JavaScript. Turn it on and reload.', 'Ties go to income first, then money.', 'The app doesn’t use Roxley’s art']) {
     assert.ok(all.some((t) => t.includes(s)), 'missing: ' + s);
   }
-  for (const old of ['Money, loans, income and turn order for', 'Each player starts with', 'Resume the saved table', 'Someone already has that name', 'Not now.', 'Nothing yet.', 'Couldn’t reach the server', 'Actions done', 'Pick the colour of your player mat', 'It uses no Roxley art', 'Ties keep this round', 'Check the letters with the host', 'Turn it on, then reload', 'That name is taken', 'host starts the game once', 'There is no room code', 'Pick each player’s colour', 'Enter the cost in £', 'The money goes back to the bank', 'Use this when', 'cut off from this seat', 'Open seat, waiting for a player', 'highest income, then the most money', 'Numbers come from the Roxley rulebook']) {
+  for (const old of ['Money, loans, income and turn order for', 'Each player starts with', 'Resume the saved table', 'Not now.', 'Nothing yet.', 'Couldn’t reach the server', 'Actions done', 'Pick the colour of your player mat', 'It uses no Roxley art', 'Ties keep this round', 'Check the letters with the host', 'Turn it on, then reload', 'That name is taken', 'host starts the game once', 'There is no room code', 'Pick each player’s colour', 'Enter the cost in £', 'The money goes back to the bank', 'Use this when', 'cut off from this seat', 'Open seat, waiting for a player', 'highest income, then the most money', 'Numbers come from the Roxley rulebook']) {
     assert.ok(!all.some((t) => t.includes(old)), 'old copy still shipped: ' + old);
   }
 });

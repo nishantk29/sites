@@ -27,29 +27,26 @@ try {
   L.check('start screen shows the title and both entry points', await visible(host, 'Brass') && await visible(host, 'Join a game'));
   await host.shot(SHOTS, 'start-390');
   await click(host, 'Host a game');
-  await host.page.getByText('Players join with code').waitFor();
-  const code = (await host.page.locator('p b').first().innerText()).trim();
+  await host.page.locator('#rm-host-name').fill('Ana'); await host.page.keyboard.press('Enter'); // the Host step: Your name
+  await host.page.locator('.rm-big').waitFor();
+  const code = (await host.page.locator('.rm-big').first().innerText()).trim();
   L.check('host gets a 4 letter room code', /^[A-Z]{4}$/.test(code), code);
-  // rename the host seat, add a local seat
-  await host.page.getByRole('button', { name: /Seat options for Player 1/ }).click();
-  await host.page.locator('#rn').fill('Ana'); await host.page.getByRole('button', { name: 'Save name' }).click();
+  // add a local seat and rename it
   await click(host, 'Add a seat on this phone');
   await host.page.getByRole('button', { name: /Seat options for Player 2/ }).click();
   await host.page.locator('#rn').fill('Ben'); await host.page.getByRole('button', { name: 'Save name' }).click();
   L.check('start is enabled with two seats', !(await host.page.getByRole('button', { name: 'Start the canal era' }).isDisabled()));
-  await click(host, 'Show QR code');
-  L.check('QR shows', await host.page.locator('.qrbox svg').isVisible());
-  await click(host, 'Hide QR code');
+  L.check('QR shows in the lobby', await host.page.locator('.rm-qr svg').isVisible());
 
   for (const [p, nm] of [[cal, 'Cal'], [dee, 'Dee']]) {
     await p.goto('/');
-    await p.page.locator('#code').fill(code.toLowerCase());
-    await click(p, 'Join');
-    await p.page.locator('#nm').fill(nm);
-    await click(p, 'Join');
-    L.check(`${nm} joins on their own phone`, await visible(p, 'Waiting for the Host'));
+    await click(p, 'Join a game');
+    await p.page.locator('#rm-join-code').fill(code.toLowerCase());
+    await p.page.locator('#rm-join-name').fill(nm);
+    await p.page.keyboard.press('Enter');
+    L.check(`${nm} joins on their own phone`, await visible(p, 'when everyone is in'));
   }
-  L.check('host sees 4 seats with two on their own phone', (await host.page.getByText('Their own phone').count()) === 2);
+  L.check('host sees 4 seats with two on their own phone', (await host.page.locator('.rm-player').count()) === 4 && (await host.page.locator('.rm-tag', { hasText: 'This phone' }).count()) === 2);
   await host.shot(SHOTS, 'setup-390');
   await cal.shot(SHOTS, 'player-lobby-390');
   await checkPhones(L, phones, 'setup');
@@ -157,14 +154,14 @@ try {
   L.check('game over screen shows a winner', await visible(host, 'wins') && await visible(cal, 'wins'));
   await host.shot(SHOTS, 'over-390');
   await checkPhones(L, phones, 'end of game');
-  await click(host, 'Play again with the same seats');
+  await click(host, 'Play again');
   L.check('play again returns to setup', await visible(host, 'Start the canal era'));
 
   // ---- pass and play, offline (no room)
   const solo = await phone(browser, srv.base, 'Solo', 'p390');
   await solo.goto('/');
-  await solo.page.getByRole('button', { name: 'Play on this phone only' }).click();
-  await solo.page.getByText('No room code').waitFor();
+  await solo.page.getByRole('button', { name: 'Play on one phone' }).click();
+  await solo.page.getByText('No code needed').waitFor();
   await click(solo, 'Add a seat on this phone');
   await solo.shot(SHOTS, 'setup-local-390');
   await click(solo, 'Start the canal era');
@@ -173,7 +170,7 @@ try {
   L.check('pass-and-play works offline', await balIs(solo, '£14'));
   await solo.ctx.setOffline(false);
   await solo.page.reload({ waitUntil: 'domcontentloaded' });
-  await solo.page.getByRole('button', { name: 'Pick up the saved table' }).click();
+  await solo.page.getByRole('button', { name: 'Resume game' }).click();
   L.check('pass-and-play resumes after a reload', await balIs(solo, '£14'));
   await checkPhones(L, [solo], 'pass-and-play');
 } catch (e) {
