@@ -21,7 +21,8 @@ test('help: every setting it explains points at it with aria-describedby', () =>
     const src = read(f);
     for (const m of src.matchAll(/helpHTML\('([a-z-]+)'/g)) {
       if (/seats|sheet/.test(m[1])) continue; // seat order help sits above a list, not a single control
-      assert.match(src, new RegExp(`aria-describedby="${m[1]}"`), `${f}: ${m[1]} is linked to its control`);
+      const viaStep = /^(pl-[a-z]+)-help$/.test(m[1]) && src.includes('aria-describedby="${id}-help"'); // the lobby's stepper helper links its own help
+      assert.ok(viaStep || new RegExp(`aria-describedby="${m[1]}"`).test(src), `${f}: ${m[1]} is linked to its control`);
     }
   }
 });
@@ -40,16 +41,16 @@ test('laps: the stepper goes past the old cap of 5 and never below 1; the defaul
 test('laps is a number stepper on both setup screens, not a group of buttons or a text box, and Deal only hides it', () => {
   for (const [f, attr] of [['public/js/setup.js', 'data-su'], ['public/js/phones.js', 'data-pa']]) {
     const src = read(f);
-    if (attr === 'data-su') { // the setup uses the kit stepper
+    if (attr === 'data-su') { // the one-phone setup uses the kit stepper
       assert.match(src, /<button class="f-stepper__btn" data-su="lminus" aria-label="Fewer laps"/);
       assert.match(src, /<button class="f-stepper__btn" data-su="lplus" aria-label="More laps"/);
-    } else {
-      assert.match(src, new RegExp(`<button ${attr}="lminus" aria-label="Fewer laps"`));
-      assert.match(src, new RegExp(`<button ${attr}="lplus" aria-label="More laps"`));
+    } else { // the lobby builds its steppers from one helper
+      assert.match(src, /class="f-stepper__btn" data-pa="\$\{dec\}" aria-label="\$\{minus\.label\}"/);
+      assert.match(src, /'lminus', 'lplus'[\s\S]*?label: 'Fewer laps'[\s\S]*?label: 'More laps'/);
     }
     assert.doesNotMatch(src, /type="number"/);
     assert.doesNotMatch(src, /data-(su|pa)="laps"/, 'no one-lap / two-lap buttons');
-    assert.match(src, /\$\{(dealOnly|deal) \? '' : `<(p|h2) class="[a-z]+" id="(su|pl)-laps-h">Clue laps/, 'Deal only has no clue turns, so no laps');
+    assert.match(src, /\$\{(dealOnly|deal) \? '' : `(<(p|h2) class="[a-z]+" id="su-laps-h">Clue laps|\$\{step\('pl-laps', 'Clue laps')/, 'Deal only has no clue turns, so no laps');
   }
 });
 
@@ -82,8 +83,8 @@ test('seat order: moving keeps every player once (the kit copy in seat-order.js)
 });
 
 test('seat order is in the menu on one phone and on every phone, and keyboard focus follows a moved player', () => {
-  assert.match(read('public/js/app.js'), /data-act="seating">Seat order<\/button>/);
-  assert.match(read('public/js/phones.js'), /data-act="seating">Seat order<\/button>/);
+  assert.match(read('public/js/app.js'), /id: 'seats', label: 'Seat order'/); // a Menu row, on one phone and in a room
+  assert.match(read('public/js/phones.js'), /seatMoveButton\(p, i, v\.players\.length, -1/); // and the arrows on each lobby row
   assert.match(read('public/js/controls.js'), /\.focus\(\{ preventScroll: true \}\)/);
   assert.match(read('public/index.html'), /<div id="seat-live" class="sr" aria-live="polite"><\/div>/);
 });

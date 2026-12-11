@@ -23,14 +23,10 @@ test('the 404 page is the shared kit page, and the Worker serves it for any othe
   assert.match(worker, /\/404\.html/);
 });
 
-test('menu sheets: role=dialog takes its aria-label from the sheet title', () => {
-  const src = app.slice(app.indexOf('function sheetsHTML'));
-  const m = /const title = (\/.*\/)\.exec\(body\)/.exec(src);
-  assert.ok(m, 'title is read from the sheet body');
-  assert.match(src, /role="dialog" aria-modal="true" aria-label="\$\{title\}"/);
-  const re = new RegExp(m[1].slice(1, -1));
-  assert.equal(re.exec('<h2>Host menu</h2><div class="menu">')[1], 'Host menu');
-  assert.equal(re.exec('<h2>Rules &amp; FAQ</h2><div>')[1], 'Rules &amp; FAQ');
+test("menu and sheets are the kit's own dialogs (play.js), which name themselves from their title", () => {
+  assert.match(app, /mountMenu\(/);
+  assert.match(app, /settingsSheet\(/);
+  assert.doesNotMatch(app, /function sheetsHTML[\s\S]*role="dialog" aria-modal="true" aria-label="\$\{title\}"/);
 });
 
 test('focus ring: :focus-visible on every focusable, 3px, offset 3px (inset where .qa clips)', () => {
@@ -42,10 +38,6 @@ test('focus ring: :focus-visible on every focusable, 3px, offset 3px (inset wher
   assert.match(css, /\.qa summary:focus-visible\{outline-offset:-3px\}/);
 });
 
-test('menu pill: weight 700, min-height 48px, press scale only under prefers-reduced-motion:no-preference', () => {
-  const rule = /\n\.more-pill\{([^}]*)\}/.exec(css)[1];
-  assert.match(rule, /font-weight:700/);
-  assert.match(rule, /min-height:48px/);
-  assert.equal((css.match(/\.more-pill:active\{transform/g) || []).length, 1);
-  assert.match(css, /\n@media \(prefers-reduced-motion:no-preference\)\{\.more-pill:active\{transform:scale\(var\(--f-press-scale\)\)\}\}/);
+test('menu button: the kit .f-menu-btn sits at the right of the game bar', () => {
+  assert.match(css, /\.bar \.f-menu-btn\{[^}]*margin-left:auto/);
 });
