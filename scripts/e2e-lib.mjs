@@ -7,18 +7,23 @@ import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PW_DIR ? `${process.env.PW_DIR}/node_modules/playwright` : 'playwright');
+const { chromium, webkit } = require(process.env.PW_DIR ? `${process.env.PW_DIR}/node_modules/playwright` : 'playwright');
 
 export const BASE = process.env.BASE || 'http://localhost:8787';
 export { assert };
 
+// BROWSER=webkit runs Safari's engine (npx playwright install webkit); BROWSER=brave runs Brave (Chromium) from
+// /Applications; the default is Playwright's Chromium (or PW_CHROMIUM). Nishant uses Safari: run both.
+export const BROWSER = process.env.BROWSER || 'chromium';
 export async function launch() {
+  if (BROWSER === 'webkit') return webkit.launch();
+  if (BROWSER === 'brave') return chromium.launch({ executablePath: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' });
   return chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
 }
 
 // A phone-sized page. Dialogs (window.confirm) are recorded and accepted, so a leftover confirm shows up in `page.dialogs`.
-export async function openPhone(browser, { url = BASE, width = 390, height = 844, context = null } = {}) {
-  const ctx = context || await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block' });
+export async function openPhone(browser, { url = BASE, width = Number(process.env.W || 390), height = Number(process.env.H || 844), scheme = process.env.SCHEME || 'light', context = null } = {}) {
+  const ctx = context || await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', colorScheme: scheme });
   const page = await ctx.newPage();
   page.dialogs = [];
   page.errors = [];

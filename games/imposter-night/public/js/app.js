@@ -16,7 +16,7 @@ import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 
 const app = document.getElementById('app');
-const S = {
+const S = { entry: 'host',
   screen: 'home', mode: null, error: '', offset: 0,
   cfg: { count: 5, turns: 2, seconds: 20, category: '', target: E.DEFAULTS.target, ...prefs.load() },
   names: nameStore.load(), game: null, scores: {}, round: 1, ui: { show: false, pick: null }, draft: null, draftKey: null,
@@ -188,8 +188,8 @@ function resume() {
 }
 
 // ---- rooms ----------------------------------------------------------------------------------
-function openRooms(code = null) {
-  S.mode = 'room'; S.link = code; S.error = ''; client.clearError();
+function openRooms(code = null, entry = 'host') {
+  S.mode = 'room'; S.link = code; S.entry = code ? 'join' : entry; S.error = ''; client.clearError();
   go(client.S.view ? (client.S.view.phase === 'lobby' ? 'lobby' : 'play') : 'rooms');
 }
 
@@ -197,13 +197,15 @@ function openRooms(code = null) {
 // Every screen is the kit's frame (docs/design-standard.md): a lead pane (the hero, the role, the drawing) and a side
 // pane (everything you act on). They stack on a phone and sit side by side on a laptop or a phone held sideways.
 // A play screen puts the turn and the timer in a row across the top, and gives the drawing the wider pane.
-function screen(lead, side, { play = false, top = null, h1 = true, cls = '' } = {}) {
+function screen(lead, side, { play = false, top = null, h1 = true, cls = '', wrap = '' } = {}) {
   const pane = (kind) => `f-pane f-pane--${kind}${cls ? ` ${cls}` : ''}`;
   const heading = h1 ? h('h1', { class: 'f-sr-only' }, 'Imposter Night') : null;
-  return h('main', { id: 'main', class: `f-wrap${play ? ' f-wrap--play' : ''}` },
+  const main = h('main', { id: 'main', class: `f-wrap${play ? ' f-wrap--play' : ''}` },
     top ? h('div', { class: 'play-top' }, heading, top) : null,
     h('div', { class: pane('lead') }, top ? null : heading, lead),
     h('div', { class: pane('side') }, side));
+  if (wrap) main.classList.add(wrap);
+  return main;
 }
 // Every in-game screen starts with the play bar: the round, and the Host menu at its end (docs/design-standard.md).
 const playScreen = (top, lead, side) => screen(lead, side, { play: true, top: [playBar(), ...top] });
@@ -339,23 +341,22 @@ const timerBox = () => { const t = h('p', { class: 'timer' }), f = h('div', { cl
 // How to play lives on /help, behind the top bar's help icon. Fixed text only, so it is safe to parse.
 function home() {
   const resumeOffer = resumeAction(saved);
-  const secondary = [];
-  if (resumeOffer) secondary.push({ label: 'Start over', act: 'local' });
-  secondary.push({ label: 'Play on everyone’s phones', act: 'rooms', note: 'Host a game, and everyone joins with the room code or by scanning it. Needs a connection.' });
   const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
     title: 'Imposter Night',
     tagline: 'Everyone draws the same secret word, except the imposter. Add one mark each, then vote on who was faking it.',
     players: `For ${E.MIN_PLAYERS} to ${E.MAX_PLAYERS} players`,
     mascot: MASCOT,
-    primary: resumeOffer || { label: 'Pass the phone', act: 'local', note: 'Play on one phone that goes around the table. Works without a signal.' },
-    secondary,
+    primary: resumeOffer || { label: 'Host a game', act: 'host', note: 'Everyone joins with the room code or by scanning it, and plays on their own phone. Needs a connection.' },
+    secondary: [...(resumeOffer ? [{ label: 'Host a game', act: 'host' }] : []), { label: 'Join a game', act: 'join', note: 'Type the room code from the Host’s screen.' },
+      ...(resumeOffer ? [{ label: 'Start over', act: 'local' }] : [{ label: 'Play on one phone', act: 'local', note: 'One phone goes around the table. Works without a signal.' }])],
   }), 'text/html').body.firstElementChild);
   const err = errorBox();
   if (err) main.querySelector('.f-home__panel').prepend(err);
   const acts = {
     local: () => newGame(),
     resume: () => resume(),
-    rooms: () => openRooms(),
+    host: () => openRooms(null, 'host'),
+    join: () => openRooms(null, 'join'),
   };
   for (const b of main.querySelectorAll('[data-act]')) b.addEventListener('click', () => acts[b.dataset.act]());
   return main;
@@ -399,10 +400,7 @@ function setup() {
 }
 
 function roomsPage() {
-  return screen(
-    h('section', { class: 'f-hero hero', 'aria-label': 'Imposter Night' }, mark('hero-mark'), h('h1', { class: 'wordmark' }, S.link ? 'Join a game' : 'Play on everyone’s phones'),
-      h('p', { class: 'lede' }, S.link ? 'Type your name to join. You see your role and draw on your own phone.' : 'Host a game, then everyone joins with the room code. Each player sees their role and draws on their own phone.')),
-    roomsScreen(client, { code: S.link, onBack: roomsBack, hostNote: 'You play too. 4 to 10 players, and everyone needs an internet connection.' }), { h1: false });
+  return screen(roomsScreen(client, { code: S.link, mode: S.entry, onBack: roomsBack, hostNote: '4 to 10 players. You play too. Everyone needs an internet connection.' }), null, { cls: 'rm', wrap: 'rm-entrypage' });
 }
 
 function lobby() {
@@ -414,8 +412,8 @@ function lobby() {
     labelled('Category', select('cfg-cat', [['', 'Random'], ...CATEGORIES.map((x) => [x, x])], L.settings.category || '', (v) => set({ category: v || null })), 'The crew sees the word and its category. The imposter sees only the category.'),
     labelled('Play to', select('cfg-target', E.TARGET_CHOICES.map((n) => [n, plural(n, 'point')]), E.targetOf(L.settings), (v) => set({ target: Number(v) })), TARGET_NOTE));
   const blurb = `${plural(L.settings.turns, 'turn')} each, ${L.settings.seconds} seconds per turn, ${L.settings.category ? `category ${L.settings.category}` : 'random category'}, first to ${plural(E.targetOf(L.settings), 'point')} wins.`;
-  const room = lobbyScreen(client, { settings: pickers, startLabel: 'Start game', blurb, onLeave: leave });
-  return screen(room.querySelector('.rm-lead'), [room.querySelector('.rm-side'), btn('How to play', openHelp), settingsPanel({ only: PHONE })], { cls: 'rm' });
+  const room = lobbyScreen(client, { settings: pickers, startLabel: 'Start game', blurb, onLeave: leave, after: [btn('How to play', openHelp), settingsPanel({ only: PHONE })] });
+  return screen(room.querySelector('.rm-lead'), room.querySelector('.rm-side'), { cls: 'rm' });
 }
 
 // Someone who joined mid-round watches the drawing and plays from the next round.

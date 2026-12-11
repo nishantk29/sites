@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'f0876b987a';
+const VERSION = 'b753d15809';
 const PREFIX = 'brass-wallet-';
 const CACHE = PREFIX + VERSION;
 
@@ -38,7 +38,7 @@ const PRECACHE = [
   '/pwa-install.js',
   '/rooms/client.js',
   '/rooms/device.js',
-  '/rooms/lobby.js',
+  '/rooms/lobby.js', '/rooms/views.js',
   '/rooms/net.js',
   '/rooms/qr.js',
   '/rooms/rooms.css',
