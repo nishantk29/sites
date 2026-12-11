@@ -34,6 +34,8 @@ import { errorBody, errorButtons, crashHtml, FATAL, ENDED } from './error-screen
 import { wordmark } from './flair.js';
 import { wakeReconnect } from './wake.js';
 import { backClosesSheets } from './back-sheet.js';
+import { mountViews, entryMain, entry, resetEntry, trackTyping, MSG, rememberName } from './lobby.js';
+import { ask } from '../rooms/views.js';
 
 const $app = document.getElementById('app');
 const $toast = document.getElementById('toast');
@@ -73,7 +75,7 @@ const endHold = (all) => { if (all) hold.cancel(); else hold.release(); if (pend
 S.render = function render() {
   if (drag || hold.pressed || hold.shown) { pendingRender = true; return; } // a seat is being dragged or the role card is held: the end renders
   const a = document.activeElement;
-  if (a && $app.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !S.ui.addFlush) { pendingRender = true; if (a.dataset.i === 'gyText') patchGraveyard(); return; }
+  if (a && $app.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !S.ui.addFlush && !(a.dataset.i === 'names' && S.mode === 'host')) { pendingRender = true; if (a.dataset.i === 'gyText') patchGraveyard(); return; }
   pendingRender = false; S.ui.addFlush = false;
   try { syncSetup(); step(paint); } catch (e) { crash(e); }
 };
@@ -117,6 +119,7 @@ function paintScreen() {
   const keepMark = $app.querySelector('.splash .wordmark'); // the static splash logo stays (the hub handoff keeps playing)
   const shown = enterKeys($app); // entrances already on screen do not replay on this repaint
   $app.innerHTML = screen();
+  mountViews($app);
   settle($app, shown);
   if (keepMark) $app.querySelector('.home-hero .wordmark')?.replaceWith(keepMark);
   themeDom($app, themeOf(S.view), seatNames());
@@ -141,12 +144,12 @@ function paintScreen() {
 function refocus(sel, cls) {
   const all = [...$app.querySelectorAll(sel)].filter((x) => x.getClientRects().length);
   const el = all.find((x) => x.className === cls) || all[0];
-  if (el) el.focus({ preventScroll: true });
+  if (el) { el.focus({ preventScroll: true }); if (el.dataset.i === 'names' && el.setSelectionRange) el.setSelectionRange(el.value.length, el.value.length); } // the add-a-name field keeps typing while the lobby updates
 }
 document.addEventListener('focusout', () => { if (pendingRender) setTimeout(() => S.render(), 50); });
 
 function shellAttrs() {
-  if (S.fatal || S.ended || S.mode === 'home' || S.mode === 'faq') return { phase: 'home', shell: 'home' };
+  if (S.fatal || S.ended || S.mode === 'home' || S.mode === 'faq' || S.mode === 'enter') return { phase: 'home', shell: 'home' };
   if (S.mode === 'host' || S.mode === 'local') return { phase: S.view?.phase || 'lobby', shell: 'host' };
   if (S.mode === 'play') return { phase: S.view?.kind === 'player' ? S.view.phase : 'lobby', shell: 'player' };
   return { phase: 'home', shell: 'home' };
@@ -160,10 +163,11 @@ const connecting = (text) => `<main id="main" class="wrap"><div class="empty">${
 
 function screen() {
   const lost = !S.conn && (S.mode === 'host' || S.mode === 'play');
-  const banner = lost ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status"><span>${ui('wifi-off')} Reconnecting to the room…</span>${S.connLong ? errorButtons() : ''}</div>` : pausedBanner();
+  const banner = lost ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status"><span>${ui('wifi-off')} ${MSG.lost}</span>${S.connLong ? errorButtons() : ''}</div>` : pausedBanner();
   if (S.fatal) return errorScreen(S.fatal);
   if (S.ended) return endedScreen(S.ended);
   if (S.mode === 'home') return home();
+  if (S.mode === 'enter') return entryMain(S.ui.entryKind === 'host' ? 'hostpage' : 'joinpage');
   if (S.mode === 'faq') return faqScreen();
   if (S.mode === 'local') return S.view ? hostScreen(S.view, true) : '';
   if (S.mode === 'host') return banner + (S.view ? hostScreen(S.view, false) : connecting('Connecting to your room…'));
@@ -202,15 +206,13 @@ function home() {
       </section>
     </div>
     <div class="f-pane f-pane--side home-paths">
-      <ul class="f-list path-list" aria-label="How do you want to play?">
-        <li class="path path-host"><button type="button" class="f-row path-row" data-a="hostRow">${ui('phone', 'path-ico')}<span class="f-row__main"><b class="path-title">Host a game</b><span class="f-row__meta">Players join with a code, and you run the night.</span></span></button>
-          ${hostCodes.map((c) => resume(`#/host/${esc(c)}`, 'Resume room', c, `mafia.host.${esc(c)}`)).join('')}</li>
-        <li class="path path-join"><details ${S.ui.draft.joinCode || playCodes.length ? 'open' : ''}><summary class="f-row path-row">${ui('expand', 'path-ico')}<span class="f-row__main"><b class="path-title">Join a game</b><span class="f-row__meta">Got a code from the host?</span></span></summary>
-          <div class="join-row"><label class="f-field"><span class="f-label">Code from the host</span><input class="f-input code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></label>
-          <button type="button" class="f-btn f-btn--secondary" data-a="goJoin">Join</button></div>
-          ${playCodes.map((c) => resume(`#/play/${esc(c)}`, 'Rejoin', c, `mafia.player.${esc(c)}`)).join('')}</details></li>
-        <li class="path path-local"><a class="f-row path-row" href="#/local">${ui('cards', 'path-ico')}<span class="f-row__main"><b class="path-title">Play offline</b><span class="f-row__meta">One phone, with or without cards.</span></span></a></li>
-      </ul>
+      <div class="f-home__actions" aria-label="How do you want to play?">
+        <div class="f-home__action"><button type="button" class="f-btn f-btn--primary" data-a="hostRow">Host a game</button><p class="f-home__note">Players join with a code, and you run the night.</p>
+          ${hostCodes.map((c) => resume(`#/host/${esc(c)}`, 'Resume room', c, `mafia.host.${esc(c)}`)).join('')}</div>
+        <div class="f-home__action"><button type="button" class="f-btn f-btn--secondary" data-a="joinRow">Join a game</button><p class="f-home__note">Got a code from the Host?</p>
+          ${playCodes.map((c) => resume(`#/play/${esc(c)}`, 'Rejoin', c, `mafia.player.${esc(c)}`)).join('')}</div>
+        <div class="f-home__action"><a class="f-btn f-btn--secondary" href="#/local">Play on one phone</a><p class="f-home__note">One phone, with or without cards.</p></div>
+      </div>
       <p class="home-how-link"><a class="f-btn f-btn--secondary" href="/help">How to play</a></p>
     </div>
   </main>`;
@@ -235,6 +237,26 @@ function applyRoleSearch() {
 let toastT;
 S.toast = (m) => { $toast.textContent = themeText(String(m), themeOf(S.view), seatNames()); $toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $toast.classList.remove('on'), 3200); };
 
+// A joiner leaves: the seat is forgotten on this phone and home comes back.
+S.leave = () => { if (S.code) store.del(`mafia.player.${S.code}`); location.hash = '#/'; S.render(); };
+// Host a game: the name, then a room. The field is left first so the screen can change (a render waits while a field has focus).
+S.hostSubmit = async (name) => {
+  leaveField(); const e = entry(); e.name = name; e.busy = true; e.error = ''; rememberName(name); S.render();
+  const res = await fetch('/api/create', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) }).then((r) => r.json()).catch(() => null);
+  if (!res?.code) { e.busy = false; e.error = navigator.onLine === false ? MSG.offline : MSG.noRoom; return S.render(); }
+  store.set(`mafia.host.${res.code}`, res.hostKey);
+  location.replace(`#/host/${res.code}`); // the name step is not a Back stop
+};
+// Join a game: the code and the name. The room must exist; the name goes with the join once the socket opens.
+S.joinSubmit = async (code, name) => {
+  leaveField(); const e = entry(); e.name = name; e.code = code; e.busy = true; e.error = ''; rememberName(name); S.render();
+  if (S.mode === 'play' && S.transport && S.code === code) { S.transport.send({ type: 'hello', join: name }); return; } // the code came from a link: the room is already open
+  const ok = await fetch(`/api/room/${code}`).then((r) => (r.ok ? r.json() : null)).then((j) => j?.exists === true).catch(() => null);
+  if (ok !== true) { e.busy = false; e.error = ok === null ? MSG.offline : MSG.notFound(code); return S.render(); }
+  S.ui.autoJoin = name; e.busy = false;
+  location.replace(`#/join/${code}`);
+};
+
 // ---------------- transports ----------------
 function closeTransport() { closeVictory(); S.transport?.close?.(); S.transport = null; S.view = null; S.fatal = null; S.ended = null; S.conn = true; S.connLong = false; }
 
@@ -253,7 +275,7 @@ function wsTransport(code, helloFn) {
       }
       else if (m.type === 'graveyard') { S.graveyard = m.entries; S.render(); }
       else if (m.type === 'gameOver') showVictory(m); // sent by the room to every connected client at once
-      else if (m.type === 'error') S.toast(m.error);
+      else if (m.type === 'error') { if (S.mode === 'play' && !S.view) { const e = entry(); e.busy = false; e.error = m.error; leaveField(); S.render(); } else S.toast(m.error); }
       else if (m.type === 'stepped') stepped(m);
       else if (m.type === 'changed') S.toast(m.host ? m.label : 'The host changed an earlier step');
       else if (m.type === 'paused') S.toast(m.error);
@@ -363,13 +385,15 @@ async function route() {
     else { S.transport = wsTransport(S.code, () => ({ type: 'hello', hostKey: key })); S.send = (a) => S.transport.send(a); }
   } else if ((kind === 'play' || kind === 'join') && /^[A-Za-z]{6}$/.test(arg || '')) {
     S.mode = 'play'; S.code = arg.toUpperCase();
+    resetEntry({ link: S.code, name: S.ui.autoJoin || entry().name, busy: !!S.ui.autoJoin }); // the join page keeps the code from the link
     const ex = await fetch(`/api/room/${S.code}`).then((r) => (r.ok ? r.json() : null)).then((j) => j?.exists === true).catch(() => false);
     if (!ex) { S.fatal = FATAL.noRoom(S.code); }
     else {
-      S.transport = wsTransport(S.code, () => { try { const c = JSON.parse(store.get(`mafia.player.${S.code}`) || 'null'); return c ? { type: 'hello', ...c } : null; } catch { return null; } });
+      S.transport = wsTransport(S.code, () => { try { const c = JSON.parse(store.get(`mafia.player.${S.code}`) || 'null'); if (c) return { type: 'hello', ...c }; const n = S.ui.autoJoin; S.ui.autoJoin = null; return n ? { type: 'hello', join: n } : null; } catch { return null; } });
       S.send = (a) => S.transport.send(a);
     }
-  } else if (kind === 'faq') S.mode = 'faq';
+  } else if ((kind === 'host' || kind === 'join') && !arg) { S.mode = 'enter'; S.ui.entryKind = kind; resetEntry({ name: entry().name }); }
+  else if (kind === 'faq') S.mode = 'faq';
   else {
     S.mode = 'home';
     // Drop resume links for rooms that have closed.
@@ -383,6 +407,9 @@ async function route() {
   S.render();
 }
 window.addEventListener('hashchange', route);
+// A link or QR code of the form /?room=CODE joins that room.
+{ const q = new URLSearchParams(location.search).get('room'); if (q && /^[A-Za-z]{6}$/.test(q) && !location.hash) history.replaceState(null, '', `${location.pathname}#/join/${q.toUpperCase()}`); }
+trackTyping();
 // The logo goes to the home screen (the hash route); it and the Game Night link ask first while a table is open. Rooms and
 // one-phone games are kept (home lists them to resume).
 guardLeave({
@@ -455,16 +482,8 @@ const A = {
     if (el) el.value = ''; S.ui.draft.gyText = '';
     setTimeout(scrollGraveyard, 0);
   },
-  hostRow() { return A.hostLive(); },
-  async hostLive() {
-    leaveField();
-    const res = await fetch('/api/create', { method: 'POST' }).then((r) => r.json()).catch(() => null);
-    if (!res?.code) return S.toast('Couldn’t create a room. Check your connection and try again.');
-    store.set(`mafia.host.${res.code}`, res.hostKey);
-    location.hash = `#/host/${res.code}`;
-  },
-  goJoin() { leaveField(); const c = (S.ui.draft.joinCode || '').toUpperCase().replace(/[^A-Z]/g, ''); if (c.length !== 6) return S.toast('Room codes have 6 letters.'); location.hash = `#/join/${c}`; },
-  join() { leaveField(); const n = (S.ui.draft.joinName || '').trim(); if (!n) return S.toast('Type your name to join.'); S.transport?.send({ type: 'hello', join: n }); },
+  hostRow() { location.hash = '#/host'; },
+  joinRow() { location.hash = '#/join'; },
   tab(el) { S.ui.tab = el.dataset.v; S.render(); window.scrollTo(0, 0); },
   side(el) { S.ui.sideTab = el.dataset.v; S.render(); },
   toggleUi(el) { const k = el.dataset.k; S.ui[k] = !S.ui[k]; S.render(); },
@@ -500,9 +519,13 @@ const A = {
   },
   hideKey() { S.ui.showKey = false; S.render(); },
   resetLocal() { if (confirm('Remove every player and role and start a fresh game on this device?')) { S.ui.deckShown = []; S.ui.night = { n: 0, actions: {}, picks: {} }; send({ type: 'resetLocal' }); } },
-  leaveGame() {
-    if (!confirm('Leave this game on this phone? You can join again with the room code, but the Host may need to remove your old seat.')) return;
-    store.del(`mafia.player.${S.code}`); location.hash = '#/';
+  async leaveGame() {
+    if (!(await ask({ title: 'Leave this game?', body: 'You can join again with the room code, but the Host may need to remove your old seat.', ok: 'Leave', danger: true }))) return;
+    S.leave();
+  },
+  async leaveHost() {
+    if (!(await ask({ title: 'Leave this game?', body: 'The room stays open. Resume it from the home screen.', ok: 'Leave', danger: true }))) return;
+    location.hash = '#/';
   },
   showCode() { S.ui.showCode = true; S.ui.anim = 'modal'; S.render(); },
   hideCode() { S.ui.showCode = false; S.render(); },
@@ -764,11 +787,8 @@ document.addEventListener('keydown', (ev) => {
     if (S.ui.sheet) { const id = S.ui.sheet; A.closeSheet(); refocus(`[data-a="seat"][data-id="${CSS.escape(id)}"]`, ''); return; }
     return;
   }
-  // Enter in the home code field and the join name field submits.
   if (ev.key === 'Enter' && ev.target.dataset?.i === 'gyText' && !ev.isComposing) { ev.preventDefault(); A.gySend(); return; }
   if (ev.key === 'Enter' && ev.target.dataset?.i === 'names') { ev.preventDefault(); A.addNames(); return; }
-  if (ev.key === 'Enter' && ev.target.dataset?.i === 'joinCode') { ev.preventDefault(); A.goJoin(); return; }
-  if (ev.key === 'Enter' && ev.target.dataset?.i === 'joinName') { ev.preventDefault(); A.join(); return; }
   // Arrow keys move through radiogroups and tablists (roving tabindex); the newly focused option is chosen.
   const item = ev.target.closest?.('[role="radio"], [role="tab"]');
   if (!item || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(ev.key)) return;
@@ -797,8 +817,6 @@ document.addEventListener('input', (ev) => {
   else if (i === 'gyText') S.ui.draft.gyText = el.value;
   else if (i === 'presetName') S.ui.draft.presetName = el.value;
   else if (i === 'seatName') S.ui.draft.seatName = el.value;
-  else if (i === 'joinName') S.ui.draft.joinName = el.value;
-  else if (i === 'joinCode') S.ui.draft.joinCode = el.value.toUpperCase();
   else if (i === 'search') { S.ui.search = el.value; applyRoleSearch(); }
   else if (i === 'note') send({ type: 'setNote', playerId: el.dataset.id, note: el.value });
   else if (i === 'myNotes' && S.view?.me) store.set(notesKey(S.view), el.value);

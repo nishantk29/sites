@@ -18,7 +18,7 @@ try {
   // Host creates a live room from the home screen.
   const host = await phone(browser, srv.base, 'host'); all.push(host);
   await host.goto('/#/');
-  await host.page.locator('[data-a="hostLive"]').click();
+  await host.page.locator('[data-a="hostRow"]').click(); await host.page.locator('#rm-host-name').fill('Asha'); await host.page.keyboard.press('Enter');
   await host.page.waitForFunction(() => /#\/host\/[A-Z]{6}/.test(location.hash), null, { timeout: 15000 });
   const code = await host.page.evaluate(() => location.hash.match(/[A-Z]{6}/)[0]);
   L.check('host made a room with a 6-letter code', /^[A-Z]{6}$/.test(code), code);
@@ -34,7 +34,7 @@ try {
     // The join form renders before the room socket is open; a name sent then only gets "Not connected to the room yet"
     // (by design). So wait for the form and retry until it is gone (live run, Oct 28: 0/5 joined without this; locally
     // 1 run in 5 lost one name).
-    const input = p.page.locator('[data-i="joinName"]');
+    const input = p.page.locator('#rm-join-name');
     await input.waitFor({ timeout: 10000 });
     for (let i = 0; i < 3 && (await input.count()); i++) {
       await input.fill(n).catch(() => {}); await input.press('Enter').catch(() => {});
