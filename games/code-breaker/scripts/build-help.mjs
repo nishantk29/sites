@@ -11,6 +11,7 @@ const SHELL_TOP = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- gk-theme {} --><!-- /gk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How to play | Code Breaker</title>
 <meta name="description" content="How to play Code Breaker, a puzzle for one player.">

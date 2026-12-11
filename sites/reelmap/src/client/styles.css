@@ -11,14 +11,20 @@
   --link: #a3321f;
 }
 /* Same selector as tokens.css so the site accent wins in dark mode too. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
     --accent: #e8735c;
     --accent-ink: #1b1a17;
     --accent-tint: #3b231c;
     --link: #f08a74;
   }
 }
+:root[data-theme="dark"]{
+    --accent: #e8735c;
+    --accent-ink: #1b1a17;
+    --accent-tint: #3b231c;
+    --link: #f08a74;
+  }
 
 /* ---------- base ---------- */
 
@@ -209,11 +215,14 @@ kbd {
   background-position: right 12px center;
   background-size: 16px;
 }
-@media (prefers-color-scheme: dark) {
-  .select {
+@media (prefers-color-scheme:dark){
+:where(:root:not([data-theme="light"])) .select{
     background-image: url('/img/chevron-light.svg');
   }
 }
+:where(:root[data-theme="dark"]) .select{
+    background-image: url('/img/chevron-light.svg');
+  }
 .field {
   display: grid;
   gap: var(--s2);

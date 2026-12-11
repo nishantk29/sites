@@ -72,7 +72,8 @@ export function generated(pub) {
   const folder = `games/${dirname(pub).split('/').at(-1)}`;
   const credits = JSON.parse(readFileSync(join(root, 'docs/credits.json'), 'utf8'));
   const entry = credits.apps.find((a) => a.app === folder);
-  out.push([creditsPage({ name: args.name, logo: args.logo, entry }), join(pub, 'credits.html')]);
+  const themeAuto = /<html[^>]*data-theme-auto="(\w+)"/.exec(readFileSync(join(pub, 'index.html'), 'utf8'))?.[1] || '';
+  out.push([creditsPage({ name: args.name, logo: args.logo, entry, themeAuto }), join(pub, 'credits.html')]);
   return out;
 }
 

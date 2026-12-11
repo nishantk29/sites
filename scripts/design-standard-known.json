@@ -1,17 +1,5 @@
 [
   {
-    "app": "games/hub",
-    "rule": "forbidden-root-var",
-    "note": "styles.css",
-    "count": 4
-  },
-  {
-    "app": "games/odd-card",
-    "rule": "forbidden-root-var",
-    "note": "styles.css",
-    "count": 4
-  },
-  {
     "app": "games/odd-card",
     "rule": "own-button",
     "note": "js/phones.js",

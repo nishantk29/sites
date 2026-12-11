@@ -75,7 +75,7 @@ test('the error title is at least 4.5:1 on the light, dark and low-light page', 
   const s = read('styles.css');
   const pick = (block, name) => block.match(new RegExp(`--${name}:(#[0-9A-Fa-f]{6})`))?.[1];
   const light = s.match(/The Gilded Chamber theme[\s\S]*?:root\{[\s\S]*?\n\}/)?.[0];
-  const dark = s.match(/@media \(prefers-color-scheme:dark\)\{\s*:root\{[\s\S]*?\}\s*\}/)?.[0];
+  const dark = s.match(/@media \(prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{[\s\S]*?\}\s*\}/)?.[0];
   const dim = s.match(/html\[data-dim="1"\]\{[\s\S]*?\}/)?.[0];
   for (const [name, block] of [['light', light], ['dark', dark], ['low light', dim]]) {
     assert.ok(block, `${name} tokens not found`);

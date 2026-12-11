@@ -60,12 +60,13 @@ test('going home is clean: leaves the game, closes the sheet, resets the URL, ke
   assert.match(app, /Resume case/);
 });
 
-test('dark mode follows the system: prefers-color-scheme, no toggle, no saved theme, no flash on load', () => {
-  assert.match(css, /@media \(prefers-color-scheme:dark\)\{\s*:root\{[^}]*--f-bg:[^}]*--f-ink:/);
-  assert.ok(!/data-theme/.test(css + index + notFound + app), 'no data-theme anywhere');
-  assert.ok(!/theme-toggle|cb:theme/.test(index + notFound + app), 'no theme toggle');
+test('dark mode follows the system unless the shared light/dark choice is set; no toggle or saved theme of its own, no flash on load', () => {
+  const SHARED = /<!-- (gk|nk)-(header|theme)[\s\S]*?<!-- \/\1-\2 -->/g; // the shared button and script (packages/foundation/theme.mjs)
+  assert.match(css, /@media \(prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{[^}]*--f-bg:[^}]*--f-ink:/);
+  assert.match(css, /:root\[data-theme="dark"\]\{[^}]*--f-bg:/, 'the shared choice can force dark');
+  assert.ok(!/data-theme|theme-toggle|cb:theme/.test((index + notFound + app).replace(SHARED, '').replace(/<style>[\s\S]*?<\/style>/g, '')), 'no theme code of its own');
   assert.match(index, /<meta name="color-scheme" content="light dark">/);
-  assert.match(index, /<style>html\{background:#F4EFE6\}@media \(prefers-color-scheme:dark\)\{html\{background:#171613\}\}<\/style>/);
+  assert.match(index, /<style>html\{background:#F4EFE6\}@media \(prefers-color-scheme:dark\)\{html:not\(\[data-theme="light"\]\)\{background:#171613\}\}html\[data-theme="dark"\]\{background:#171613\}<\/style>/);
   assert.match(notFound, /prefers-color-scheme:dark/);
 });
 

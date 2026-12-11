@@ -412,15 +412,18 @@ html[data-screen="1"] .round{width:min(100%,620px)}
   --f-accent:#E39A01; --f-on-accent:#1B1A17; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#F4EFE6; --f-ink:#1B1A17;
 }
 @media (prefers-color-scheme:dark){
-  :root{
+:root:not([data-theme="light"]){
     --f-bg:#171613; --f-ink:#F1EBDF;
   }
 }
+:root[data-theme="dark"]{
+    --f-bg:#171613; --f-ink:#F1EBDF;
+  }
 html[data-dim="1"]{
   --f-bg:#0E0D0B; --f-ink:#D9D2C4;
 }
 html{color-scheme:light}
-@media (prefers-color-scheme:dark){html{color-scheme:dark}}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){color-scheme:dark}}html[data-theme="dark"]{color-scheme:dark}
 html[data-dim="1"]{color-scheme:dark}
 /* Card and board art: the Loyalist blue and the Syndicate red fill the boards,the policy tiles and the team marks.
    They are the game's printed colours,not UI tokens,so they live with the art (the game's own markup),not on :root.

@@ -2,7 +2,7 @@
 // value goes through esc(). Markup follows the approved redesign mockups and
 // the shared design system classes in public/ds/ (nk-*). Site-only layout
 // lives in public/styles.css. No inline styles (the CSP forbids them).
-import { header as siteHeader, footer as siteFooter, search as siteSearch, notFound as siteNotFound } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header as siteHeader, footer as siteFooter, search as siteSearch, notFound as siteNotFound , THEME_HEAD } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { SECTIONS, STATUSES, esc, formatDate, formatShortDate, isoDay, lastUpdated, maxDate, statusLabel } from './lib.js';
 import { LIST_STEP, hasFilters, itemMatches, searchText } from './filters.js';
 import { ACTION_WEIGHT_SHARE_CAP, MIN_REVIEWED, PROMISE_SECTIONS, SCOPE_WEIGHT, STAGE_CREDIT, STAGE_LABEL, STATUS_LABEL, STATUS_ORDER, dateOfDay, dayOfTerm, inferredStage, promiseScore, stagedScore, termLength } from './score.js';
@@ -91,6 +91,7 @@ export function layout({ title, description = '', body, noindex = false, current
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}${noindex ? '<meta name="robots" content="noindex">\n' : ''}${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<meta name="color-scheme" content="light dark">

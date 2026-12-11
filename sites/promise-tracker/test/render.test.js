@@ -1,3 +1,4 @@
+import { THEME_SCRIPT_HASH } from '../../../packages/foundation/theme-hash.mjs';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createApp } from '../src/app.js';
@@ -28,7 +29,7 @@ describe('content-security-policy', () => {
     const res = await get('/');
     const csp = res.headers.get('content-security-policy');
     const dir = (name) => csp.split(';').map((s) => s.trim()).find((s) => s.startsWith(`${name} `));
-    expect(dir('script-src')).toBe("script-src 'self' https://static.cloudflareinsights.com");
+    expect(dir('script-src')).toBe(`script-src 'self' ${THEME_SCRIPT_HASH} https://static.cloudflareinsights.com`); // the hash is the shared light/dark script
     expect(dir('connect-src')).toBe("connect-src 'self' https://cloudflareinsights.com");
     expect(dir('img-src')).toBe("img-src 'self' data:");
     expect(dir('style-src')).toBe("style-src 'self'");
@@ -36,13 +37,13 @@ describe('content-security-policy', () => {
       const html = await getReal(path);
       expect(html, path).not.toMatch(/\sstyle="/);
       expect(html, path).not.toMatch(/<style/);
-      expect(html, path).not.toMatch(/<script>(?!<)/);
+      expect(html.replace(/<script>\(function\(\)\{var d=document\.documentElement,K='theme'[\s\S]*?<\/script>/, ''), path).not.toMatch(/<script>(?!<)/); // only the shared light/dark script
     }
   });
 });
 
 describe('layout', () => {
-  it('every page links the design system first, then the site stylesheet, with the shared top bar and footer, and no Dark toggle', async () => {
+  it('every page links the design system first, then the site stylesheet, with the shared top bar and footer, and the one shared light/dark button', async () => {
     for (const path of ['/', '/methodology/', '/about-the-score/', '/nobody/']) {
       const html = await getReal(path);
       const order = ['/ds/css/tokens.css', '/ds/css/base.css', '/ds/css/components.css', '/ds/css/chrome.css', '/styles.css'].map((h) => html.indexOf(`href="${h}"`));
@@ -52,7 +53,7 @@ describe('layout', () => {
       expect(html).toMatch(/<footer class="nk-foot">[\s\S]*Made by hatethespurs/);
       expect(html).toContain('<a class="skip" href="#main">');
       expect(html).not.toMatch(/newsreader|public-sans/i);
-      expect(html).not.toContain('data-theme-toggle');
+      expect(html.match(/<button[^>]*data-theme-toggle/g) || []).toHaveLength(1); // the shared light/dark button, once
     }
   });
 
@@ -255,7 +256,7 @@ describe('politician page (seed data)', () => {
     }
     expect(html).toContain('>Freeze the rent for rent-stabilized tenants</a></h4>');
     expect(html).not.toContain('noindex');
-    expect(html).not.toContain('data-theme-toggle');
+    expect(html.match(/<button[^>]*data-theme-toggle/g) || []).toHaveLength(1); // the shared light/dark button, once
   });
 
   it('/zohran-mamdani redirects to the trailing-slash URL', async () => {
@@ -330,7 +331,7 @@ describe('server-side filters (no JS)', () => {
   it('ignores unknown filter values and escapes the query', () => {
     expect(rows('?status=bogus&section=nope').length).toBe(3);
     const html = page('?q=%3Cscript%3E');
-    expect(html).not.toContain('<script>');
+    expect(html.replace(/<script>\(function\(\)\{var d=document[\s\S]*?<\/script>/, '')).not.toContain('<script>'); // the shared light/dark script is the only one
     expect(html).toContain('value="&lt;script&gt;"');
   });
 });
@@ -439,7 +440,7 @@ describe('politician page (real data)', () => {
     expect(html).not.toMatch(/ios[-.]/);
     expect(html).toContain('https://x.com/NYCMayor/status/2124864353702998131');
     expect(html).toContain('/img/nyc-citi-bikes-42nd.jpg');
-    expect(html).not.toContain('data-theme-toggle');
+    expect(html.match(/<button[^>]*data-theme-toggle/g) || []).toHaveLength(1); // the shared light/dark button, once
     const redirect = await real.fetch(new Request('https://promises.example/zohran-mamdani/act-citi-bike-member-cap'));
     expect(redirect.status).toBe(301);
   });

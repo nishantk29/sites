@@ -40,7 +40,7 @@ test('the five per-game variables are set on :root, and the light theme redefine
   for (const v of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.match(top, new RegExp(v + ':'), v);
   // only the five variables (and color-scheme) are set on :root, anywhere in the game's own CSS
   for (const f of ['styles.css', 'theme.css', 'redesign.css', 'setup.css', 'fx.css', 'motion.css']) for (const m of strip(rd(f)).matchAll(/:root[^{]*\{([^}]*)\}/g)) for (const d of m[1].split(';').map((x) => x.trim()).filter(Boolean)) assert.match(d, /^(--f-accent|--f-on-accent|--f-display-font|--f-bg|--f-ink|color-scheme):/, `${f}: ${d}`);
-  assert.match(strip(rd('styles.css')), /@media \(prefers-color-scheme:light\)\{\s*:root\{--f-bg:#E9EEF9;--f-ink:#0E1F55;/);
+  assert.match(strip(rd('styles.css')), /@media \(prefers-color-scheme:light\)\{\s*:root(?::not\(\[data-theme="dark"\]\))?\{--f-bg:#E9EEF9;--f-ink:#0E1F55;/);
   assert.match(rd('styles.css'), /--f-bg:#17317E/);
   assert.match(rd('styles.css'), /--f-bg:#E9EEF9/);
 });

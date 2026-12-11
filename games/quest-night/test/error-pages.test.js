@@ -72,7 +72,7 @@ test('404 copy and shell: plain sentence-case title in the kit error template (d
   assert.doesNotMatch(h, /f-header--std|f-box f-card/);
   assert.ok(h.indexOf('href="/family.css"') > -1 && h.indexOf('href="/family.css"') < h.indexOf('href="/styles.css"'), 'the kit loads first');
 });
-test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h, /<script/); assert.match(h, /styles\.css/); });
+test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h.replace(/<!-- gk-theme[\s\S]*?<!-- \/gk-theme -->/, ''), /<script/); assert.match(h, /styles\.css/); });
 
 test('client error screens: bad code, expired, ended, closed all carry both buttons', () => {
   const all = [FATAL.noRoom('ZZZZZZ'), FATAL.closed, FATAL.gone, ENDED.host];

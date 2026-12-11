@@ -23,7 +23,7 @@ export function palettes(css = readFileSync(new URL('../public/styles.css', impo
   const derive = (t) => ({ ...FILLS, ...t,
     'f-muted': mix(t['f-ink'], t['f-bg'], 0.72), 'f-surface': mix(t['f-ink'], t['f-bg'], 0.05), 'f-danger-ink': mix(DANGER, t['f-ink'], 0.62),
     town: mix(FILLS['reform-fill'], t['f-ink'], 0.55), mafia: mix(FILLS['cabal-fill'], t['f-ink'], 0.45) });
-  const dark = { ...light, ...vars(theme.match(/@media \(prefers-color-scheme:dark\)\{\s*:root\{[\s\S]*?\}\s*\}/)?.[0]) };
+  const dark = { ...light, ...vars(theme.match(/@media \(prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{[\s\S]*?\}\s*\}/)?.[0]) };
   const dim = { ...light, ...vars(theme.match(/html\[data-dim="1"\]\{[\s\S]*?\}/)?.[0]) };
   return { light: derive(light), dark: derive(dark), 'low light': derive(dim) };
 }

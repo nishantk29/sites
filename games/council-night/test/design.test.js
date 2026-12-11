@@ -23,7 +23,7 @@ test('the kit is linked first, and the page is paper in light and dark', () => {
     assert.match(h, /color-scheme:light dark|name="color-scheme" content="light dark"/, f);
   }
   const s = read('styles.css');
-  assert.match(s, /@media \(prefers-color-scheme:dark\)\{\s*:root\{\s*--f-bg:#171613; --f-ink:#F1EBDF;/);
+  assert.match(s, /@media \(prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{\s*--f-bg:#171613; --f-ink:#F1EBDF;/);
 });
 
 test('the accent is set once, on :root, and nowhere else in the web CSS', () => {

@@ -18,7 +18,7 @@ function block(re) {
 }
 const vars = (body) => Object.fromEntries([...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 const light = vars(block(/^:root\{([^}]*)\}/m));
-const dark = { ...light, ...vars(block(/prefers-color-scheme:dark\)\{\s*:root\{([^}]*)\}/)) };
+const dark = { ...light, ...vars(block(/prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{([^}]*)\}/)) };
 
 const lum = (hex) => {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));

@@ -14,7 +14,7 @@ const css = strip(read('public/styles.css'));
 const kit = strip(read('public/family.css')); // the kit copy: the shared boxes, frame and header live here now
 const SHIPPED = ['public/index.html', 'public/404.html', 'public/js/app.js', 'public/js/online.js', 'public/js/room.js', 'public/styles.css', 'public/manifest.webmanifest', 'public/icons/favicon.svg'];
 
-const rootBlocks = () => [...css.matchAll(/:root\s*\{([^}]*)\}/g)].map((m) => m[1]);
+const rootBlocks = () => [...css.matchAll(/:root(?::not\(\[data-theme="light"\]\))?\s*\{([^}]*)\}/g)].map((m) => m[1]);
 const decls = (body) => Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 const light = decls(rootBlocks()[0]);
 const dark = { ...light, ...decls(rootBlocks()[1]) };

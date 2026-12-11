@@ -70,7 +70,7 @@ test('404 copy and shell: the kit 404 body (notfound, plain title) between the k
   assert.match(h, /<header class="f-header f-header--game">/);
   assert.match(h, /<footer class="f-footer f-footer--game">/);
 });
-test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h, /<script/); assert.match(h, /styles\.css/); });
+test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h.replace(/<!-- gk-theme[\s\S]*?<!-- \/gk-theme -->/, ''), /<script/); assert.match(h, /styles\.css/); });
 
 test('client error screens: bad code, expired, ended, host, not hosting all carry both buttons', () => {
   const all = [FATAL.noRoom('ZZZZZZ'), FATAL.notHost, FATAL.closed, ENDED.expired, ENDED.host, ENDED.ended];
