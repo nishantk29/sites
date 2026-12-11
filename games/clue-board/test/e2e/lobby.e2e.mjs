@@ -7,6 +7,8 @@ await lobbyFlow({
   game: 'clue-board',
   min: 2,
   guests: 2,
+  hostPlays: false, // the Host judges and is not in the count
+  countListed: true,
   beforeStart: async (host) => { await tap(host, 'Everyone for themselves'); await tap(host, 'One round'); },
   hostSettings: async (host) => { await tap(host, 'Teams'); },
   guestSees: async (guest) => { assert.equal(await guest.locator('select[aria-label^="Team for"]').count() > 0, true, 'the guest sees the Host’s Teams setting'); },
