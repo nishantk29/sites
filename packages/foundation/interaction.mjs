@@ -43,6 +43,8 @@ export function interactionCss(p) {
   return `/* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
 ${is(L.rest)}{--${p}ix-rest:5px 5px 0}
 ${is(L.flat)}{--${p}ix-rest:0 0 0}
+/* a control inside a card must not inherit the card's rest shadow */
+${is(L.raised.filter((x) => !L.rest.includes(x)))}{--${p}ix-rest:0 0 0}
 ${raised}{cursor:pointer;transition:transform ${t('hover-ms')} ${t('ease')}}
 .${p}tap{text-decoration:none;color:inherit}
 @media (hover:hover){${raised}${live}:hover{transform:${t('hover-move')};box-shadow:${t('hover-offset')} ${L.ink}}}

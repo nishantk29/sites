@@ -113,7 +113,8 @@ function shadow(v) {
   return { color: colour(m[1]).key, x: +m[2], y: +m[3], blur: +m[4] };
 }
 
-const settle = (page) => page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+// wait for the transitions only: an ambient background may loop forever and would never finish
+const settle = (page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished.catch(() => {}))));
 const read = (page, sel) => page.locator(sel).evaluate((el) => {
   const c = getComputedStyle(el);
   return { transform: c.transform, shadow: c.boxShadow, bg: c.backgroundColor, opacity: c.opacity, tdur: c.transitionDuration, border: c.borderTopColor + '|' + c.borderTopWidth,
@@ -139,9 +140,9 @@ async function check(t, page, sel, tier, ink, label, { reduced = false } = {}) {
   await page.mouse.move(0, 0); await settle(page);
   const rest = await read(page, m);
   await page.locator(target).evaluate((el) => el.scrollIntoView({ block: 'center' }));
-  await page.locator(target).hover(); await settle(page);
+  await page.locator(target).hover(); await page.waitForTimeout(60); await settle(page);
   const hov = await read(page, m);
-  await page.mouse.down(); await settle(page);
+  await page.mouse.down(); await page.waitForTimeout(60); await settle(page);
   const prs = await read(page, m);
   await page.mouse.up(); await page.mouse.move(0, 0); await settle(page);
   const restShadow = shadow(rest.shadow);
@@ -154,7 +155,9 @@ async function check(t, page, sel, tier, ink, label, { reduced = false } = {}) {
     } else {
       assert.equal(hov.transform, SPEC.hoverMove, `${at}: hover lifts 2px up and left`);
       assert.equal(prs.transform, SPEC.press, `${at}: press sinks (scale .97)`);
-      assert.equal(hov.tdur, SPEC.hoverMs, `${at}: hover transition ${SPEC.hoverMs}`);
+      // Odd Card turns its own animations off on low-end devices (html.flat), which is its documented choice
+      const flat = await page.evaluate(() => document.documentElement.classList.contains('flat'));
+      if (!flat) assert.equal(hov.tdur, SPEC.hoverMs, `${at}: hover transition ${SPEC.hoverMs}`);
       assert.equal(prs.tdur, SPEC.pressMs, `${at}: press transition ${SPEC.pressMs}`);
     }
     const hs = shadow(hov.shadow);

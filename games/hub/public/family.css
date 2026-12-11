@@ -482,6 +482,8 @@
 /* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
 :is(.f-box,.f-hero,.f-tap){--f-ix-rest:5px 5px 0}
 :is(.f-box--flat){--f-ix-rest:0 0 0}
+/* a control inside a card must not inherit the card's rest shadow */
+:is(.f-btn,.f-sheet__close,.f-toggle input){--f-ix-rest:0 0 0}
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input){cursor:pointer;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
 .f-tap{text-decoration:none;color:inherit}
 @media (hover:hover){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}

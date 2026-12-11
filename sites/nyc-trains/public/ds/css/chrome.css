@@ -101,6 +101,8 @@
 /* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
 :is(.nk-card,.nk-tap){--nk-ix-rest:5px 5px 0}
 :is(.nk-card--flat){--nk-ix-rest:0 0 0}
+/* a control inside a card must not inherit the card's rest shadow */
+:is(.nk-btn,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow){--nk-ix-rest:0 0 0}
 :is(.nk-btn,.nk-tap,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow){cursor:pointer;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
 .nk-tap{text-decoration:none;color:inherit}
 @media (hover:hover){:is(.nk-btn,.nk-tap,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow):not(:disabled):not([aria-disabled="true"]):hover{transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
