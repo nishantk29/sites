@@ -24,7 +24,7 @@ test('the help page uses the kit shell: brand and Help icon in the header, credi
 test('the help page is one column with the steps under their own heading and a readable rank table', () => {
   assert.match(page, /<h2>Steps<\/h2>\s*<ol class="f-rules">/);
   assert.match(page, /<div class="f-table-wrap"><table class="f-table">/);
-  assert.match(page, /<th scope="col">Rank<\/th><th scope="col">Slots<\/th>/);
+  assert.match(page, /<th scope="col">Difficulty<\/th><th scope="col">Spots<\/th>/);
   assert.equal((page.match(/<tr>/g) || []).length, 5, 'header row and four ranks');
   assert.doesNotMatch(page, /<div class="f-page|f-page--narrow/, 'no two-column page wrapper');
 });

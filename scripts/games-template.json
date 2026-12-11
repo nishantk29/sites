@@ -13,12 +13,6 @@
     "games/hub"
   ],
   "pending": {
-    "games/bluff-dice": [
-      "js: back-stack",
-      "js: host-menu",
-      "js: save-resume",
-      "public/styles.css: type-scale"
-    ],
     "games/brass-wallet": [
       "js: back-stack",
       "js: host-menu",

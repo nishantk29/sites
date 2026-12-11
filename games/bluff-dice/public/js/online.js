@@ -5,7 +5,8 @@ import { codeFromLink, roomClient } from '../rooms/client.js';
 import { againRow, lobbyScreen, roomBar, roomMenu, roomsScreen, settingsPanel, waitingNote } from '../rooms/lobby.js';
 import * as device from '../rooms/device.js';
 import { bidLegal, suggestedBid } from './rules.js';
-import { bidWords, diceHtml, dieHtml, esc, faceName } from './dice.js';
+import { bidWords, diceHtml, dieHtml, esc, faceName, revealLines } from './dice.js';
+import { mountMenu } from './play.js';
 
 let showing = false;
 let linkCode = null;
@@ -13,18 +14,18 @@ let pick = null;
 let menu = false;
 let shownKey = '';
 let wasMyTurn = false;
-let redraw = () => {};
+let hooks = { show() {}, redraw() {}, home() {}, how() {}, stack: null };
 
 // The phone settings that matter here: Bluff Dice has no timer, so no sound.
 const SETTINGS = ['fx', 'buzz', 'awake'];
 
-const client = roomClient({ key: 'bluff-dice', onChange: () => redraw() });
+const client = roomClient({ key: 'bluff-dice', onChange: () => hooks.redraw() });
 
 // rules.js works on full cups; a phone only knows how many dice each cup holds, which is all bidLegal needs.
 function asState(g) {
   const dice = {};
   for (const p of g.players) dice[p.id] = Array(g.counts[p.id]).fill(0);
-  return { players: g.players, dice, bid: g.bid, phase: g.phase };
+  return { players: g.players, dice, bid: g.bid, phase: g.phase, palifico: g.palifico ?? null, reveal: g.reveal ?? null };
 }
 
 const total = (g) => Object.values(g.counts).reduce((a, b) => a + b, 0);
@@ -56,7 +57,7 @@ function close() {
   pick = null;
   menu = false;
   device.awake(false);
-  redraw();
+  hooks.home();
 }
 
 function entry() {
@@ -70,7 +71,7 @@ function entry() {
   }
   return main(
     node(`<section class="f-hero"><h1 class="screen-title" tabindex="-1">${linkCode ? 'Join the table' : 'Play on everyone’s phones'}</h1>
-      <p class="lede">${linkCode ? 'Type your name to take a seat. Your dice show only on your phone.' : 'Host a game and share the room code. 2 to 4 players can join, and each phone shows only its own dice.'}</p></section>`),
+      <p class="lede">${linkCode ? 'Type your name to take a seat. Your dice show only on your phone.' : 'Host a game and share the room code. 2 to 6 players can join, and each phone shows only its own dice.'}</p></section>`),
     roomsScreen(client, { code: linkCode, onBack: back, hostNote: 'You play too. Everyone needs an internet connection.' }),
   );
 }
@@ -96,8 +97,14 @@ function bidder(g) {
   const state = asState(g);
   if (!pick) pick = suggestedBid(state) || { qty: 1, face: 2 };
   const max = total(g);
-  const opening = g.bid ? '' : '<p class="bid-now">No bid yet. Open with any face.</p>';
-  const faces = [1, 2, 3, 4, 5, 6].map((face) => `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="on-face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}">${dieHtml(face, { small: true, hidden: true })}${esc(faceName(2, face))}</button>`).join('');
+  const locked = g.palifico && g.bid ? g.bid.face : 0; // a palifico round keeps the first face
+  let opening = '';
+  if (!g.bid) opening = `<p class="bid-now">${g.palifico ? 'You open this palifico round, so you pick the face. Ones aren’t wild.' : 'No bid yet. Open with any face except ones.'}</p>`;
+  else if (locked) opening = `<p class="bid-now">Palifico: keep the face, bid more ${esc(faceName(2, locked))}.</p>`;
+  const faces = [1, 2, 3, 4, 5, 6].map((face) => {
+    const off = (locked && face !== locked) || (!g.bid && face === 1 && !g.palifico);
+    return `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="on-face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}" ${off ? 'disabled' : ''}>${dieHtml(face, { small: true, hidden: true })}${esc(faceName(2, face))}</button>`;
+  }).join('');
   return `<div class="bidder">
     ${opening}
     <div class="stepper">
@@ -112,33 +119,60 @@ function bidder(g) {
 // The line at the top of the table: what is happening and whose move it is, from this phone's seat.
 function sayLine(v, g) {
   const me = v.me?.id;
-  if (g.phase === 'reveal') {
-    const r = g.reveal;
-    const caller = nameIn(g, r.challengerId);
-    const out = g.counts[r.loserId] - 1 <= 0;
-    let loss;
-    if (r.loserId === me) loss = out ? 'You lose your last die and are out.' : 'You lose a die.';
-    else loss = out ? `${nameIn(g, r.loserId)} loses their last die and is out.` : `${nameIn(g, r.loserId)} loses a die.`;
-    const counted = `${r.actual} ${faceName(r.actual, r.bid.face)}${r.bid.face === 1 ? '' : ', counting ones'}`;
-    return {
-      say: r.bidTrue ? `${caller} called liar. The bid was right.` : `${caller} called liar. The bid was too high.`,
-      note: `${nameIn(g, r.bid.playerId)} bid ${bidWords(r.bid)}. The table has ${counted}. ${loss}`,
-    };
-  }
+  if (g.phase === 'reveal') return revealLines(asState(g), (id) => nameIn(g, id), me);
   if (v.me?.waiting) return { say: `${nameIn(g, g.turn)} is bidding.`, note: '' };
-  if (g.turn === me) return { say: g.bid ? 'Your turn. Bid higher or call liar.' : 'Your turn. Make the first bid.', note: '' };
+  if (g.turn === me) return { say: g.bid ? 'Your turn. Bid higher, call liar or call exact.' : 'Your turn. Make the first bid.', note: '' };
   if (g.mine && !g.mine.length) return { say: `${nameIn(g, g.turn)} is bidding.`, note: 'You’re out. You can watch the rest.' };
   return { say: `${nameIn(g, g.turn)} is bidding.`, note: 'Only you can see your dice.' };
 }
 
+// The Host menu (js/play.js). Bluff Dice has no game settings, so there is no Settings item; "Room and players" opens
+// the room's player list and this phone's own sound and vibration.
+const MENU = {
+  room: true,
+  items: ['home', 'newRound', 'help', 'end'],
+  labels: { newRound: 'Play again' },
+  hints: { home: 'Leave the room screen. Your seat is kept', newRound: 'Same room, same players, new dice' },
+  confirm: {
+    home: { title: 'Leave the room screen?', body: 'Your seat is kept. Open the game again to come back to it.', ok: 'Leave', cancel: 'Keep playing' },
+    end: { title: 'End this game?', body: 'Everyone goes back to the lobby and the dice are lost.', ok: 'End game', cancel: 'Keep playing' },
+  },
+  extra: [{ id: 'room', label: 'Room and players', hint: 'Who is here, sound and vibration', all: true }],
+};
+
+// The play bar: which round it is, and the Host menu.
+function playBar(label) {
+  const bar = document.createElement('div');
+  bar.className = 'round-row f-playbar';
+  const p = document.createElement('p');
+  p.className = 'progress';
+  p.textContent = label;
+  bar.append(p);
+  mountMenu({
+    mount: bar, config: MENU, stack: hooks.stack,
+    ctx: () => {
+      const cur = client.S.view;
+      return { host: !!cur?.me?.host, inProgress: !cur?.over, roundOver: !!cur?.over };
+    },
+    on: {
+      home: () => { client.pause(); close(); },
+      newRound: () => client.send({ type: 'start' }),
+      help: () => hooks.how(),
+      end: () => client.send({ type: 'lobby' }),
+      room: () => { menu = true; hooks.redraw(); },
+    },
+  });
+  return bar;
+}
+
 function menuSheet() {
-  const sheet = node(`<section class="f-box sheet" aria-label="Menu">
-      <h2>Quick rules</h2>
+  const sheet = node(`<section class="f-box sheet" aria-label="Room and players">
+      <h2>Room and players</h2>
       <ul class="rules">
-        <li>Bid more dice, or the same number of a higher face.</li>
-        <li>Ones are wild, unless the bid is ones.</li>
-        <li>Call liar to show every cup. If the bid was too high, the bidder loses a die. If not, the caller does.</li>
+        <li>Bid more dice, or the same number of a higher face. Ones are wild, unless the bid is ones or it is a palifico round.</li>
+        <li>Call liar to show every cup, or call exact if you think the bid is exactly right.</li>
       </ul>
+      <button type="button" class="f-btn f-btn--primary" data-act="on-menu">Back to the game</button>
     </section>`);
   const s = sheet.querySelector('.sheet');
   s.append(roomMenu(client, { onLeave: close }), settingsPanel({ only: SETTINGS }));
@@ -164,18 +198,19 @@ function table(v) {
   let dock = '';
   if (myTurn) {
     const raise = canRaise ? `<button type="button" class="f-btn f-btn--primary" data-act="on-bid" ${legal ? '' : 'aria-disabled="true"'}>Bid ${esc(bidWords(pick))}</button>` : '';
-    const call = g.bid ? `<button type="button" class="f-btn ${canRaise ? 'f-btn--secondary' : 'f-btn--primary'}" data-act="on-call">Call liar</button>` : '';
+    const call = g.bid ? `<div class="calls"><button type="button" class="f-btn ${canRaise ? 'f-btn--secondary' : 'f-btn--primary'}" data-act="on-call">Call liar</button>
+      <button type="button" class="f-btn f-btn--secondary" data-act="on-calza">Call exact</button></div>` : '';
     const why = `<p class="why" aria-live="polite">${!canRaise ? 'There is no higher bid. Call liar.' : legal ? '' : 'Go higher than the current bid.'}</p>`;
     dock = `<div class="dock">${why}${raise}${call}</div>`;
   } else if (g.phase === 'reveal' && !v.me?.waiting) {
     dock = '<div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="on-continue">Next round</button></div>';
   }
-  const menuButton = `<button type="button" class="f-btn f-btn--secondary mini menu-toggle" data-act="on-menu" aria-expanded="${menu ? 'true' : 'false'}">${menu ? 'Close' : 'Menu'}</button>`;
+  const palifico = g.palifico ? `<p class="lede palifico">Palifico round: ${esc(nameIn(g, g.palifico))} is down to one die. Ones aren’t wild, and every bid keeps the first face.</p>` : '';
   const frag = document.createDocumentFragment();
   const side = [roomBar(client), waitingNote(client)];
   if (menu) side.push(menuSheet());
   else side.push(node(`${counts(g)}${line.note ? `<p class="note">${esc(line.note)}</p>` : ''}${myTurn && canRaise ? bidder(g) : ''}<div class="spacer"></div>${dock}`));
-  frag.append(main(node(`<div class="round-row"><p class="progress">Round ${g.round}</p>${menuButton}</div><section class="f-hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}</section>${dice}`), side, true));
+  frag.append(main([playBar(`Round ${g.round}`), node(`<section class="f-hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}${palifico}</section>${dice}`)], side, true));
   return frag;
 }
 
@@ -185,7 +220,7 @@ function over(v) {
   const cups = `<ul class="cups" aria-label="Final cups">${g.players.map((p) => `<li><span>${esc(p.name)}</span>${g.cups[p.id]?.length ? diceHtml(g.cups[p.id]) : '<span class="out">Out</span>'}</li>`).join('')}</ul>`;
   const scores = v.lobby.players.map((p) => `<li>${esc(p.name)} <b>${p.score}</b></li>`).join('');
   return main(
-    node(`<section class="f-hero"><h1 class="wordmark" tabindex="-1">${esc(winner)}</h1><p class="lede">Last cup still standing.</p></section>`),
+    [playBar('Game over'), node(`<section class="f-hero"><h1 class="wordmark" tabindex="-1">${esc(winner)}</h1><p class="lede">Last cup still standing.</p></section>`)],
     [roomBar(client), node(`${cups}<p class="progress">Games won in this room</p><ul class="counts" aria-label="Games won">${scores}</ul><div class="spacer"></div>`),
       againRow(client, { againLabel: 'Play again' }), roomMenu(client, { onLeave: close })],
   );
@@ -234,25 +269,29 @@ function onClick(event) {
   const g = v?.game;
   const act = b.dataset.act;
   if (act === 'on-back') { client.pause(); close(); return; }
-  if (act === 'on-menu') menu = !menu;
+  if (act === 'on-menu') menu = false;
   else if (act === 'on-qty' && g) {
     pick = { ...pick, qty: Math.min(total(g), Math.max(1, pick.qty + Number(b.dataset.delta))) };
   } else if (act === 'on-face' && g) pick = { ...pick, face: Number(b.dataset.face) };
   else if (act === 'on-bid' && pick) { client.send({ type: 'bid', qty: pick.qty, face: pick.face }); return; }
   else if (act === 'on-call') { client.send({ type: 'call' }); return; }
+  else if (act === 'on-calza') { client.send({ type: 'calza' }); return; }
   else if (act === 'on-continue') { client.send({ type: 'continue' }); return; }
   else return;
-  redraw();
+  hooks.redraw();
 }
 
 export const online = {
   get showing() { return showing; },
-  // A game is under way on this phone (not the lobby or the final screen); leave() goes back to the home screen, seat kept.
-  get inGame() { const v = client.S.view; return !!v?.game && v.phase !== 'lobby' && !v.over; },
-  leave() { client.pause(); close(); },
-  // Start listening and pick up a room link or a room this phone was already in. `render` redraws the page.
-  init(render) {
-    redraw = render;
+  // Back (the browser's) in a game in progress opens the Host menu, so it never drops the room; elsewhere it leaves the screen.
+  get inPlay() { const v = client.S.view; return !!v?.game && v.phase !== 'lobby'; },
+  back() { client.pause(); close(); },
+  // Opens How to play from the top bar's Help.
+  how() { hooks.how(); },
+  // `show` redraws the page, `redraw` draws it again if it is on screen, `home` goes back to the home screen,
+  // `how` opens How to play, `stack` is the page's backStack.
+  init(rest) {
+    hooks = { ...hooks, ...rest };
     device.apply();
     document.addEventListener('click', onClick);
     linkCode = codeFromLink();
@@ -261,13 +300,13 @@ export const online = {
       const saved = client.saved();
       if (saved?.code === linkCode && saved.playerId) client.resume();
     } else {
-      client.resume().then((back) => { if (back) { showing = true; redraw(); } });
+      client.resume().then((back) => { if (back) { showing = true; hooks.show(); } });
     }
   },
   open() {
     showing = true;
     menu = false;
-    redraw();
+    hooks.show();
   },
   draw,
 };
