@@ -177,10 +177,11 @@ thead th { vertical-align: bottom; }
 .people__sort { display: none; }
 .people__match { margin-bottom: var(--s5); }
 .people__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
-.official { height: 100%; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: start; column-gap: var(--s4); row-gap: 0; padding: var(--s4) var(--s5); border: var(--line) solid var(--ink); border-radius: var(--r-media); background: var(--surface); --shadow: 5px 5px 0 var(--ink); box-shadow: var(--shadow); transition: transform var(--dur-press) var(--ease); }
-/* One card anatomy for scored and not-scored: same border, same shadow colour at rest and on hover. */
-@media (hover: hover) { .official:hover { --shadow: 6px 6px 0 var(--ink); transform: translate(-2px, -2px); box-shadow: var(--shadow); background: var(--surface); } }
-.official:active { --shadow: 2px 2px 0 var(--ink); transform: translate(3px, 3px); box-shadow: var(--shadow); }
+.official { height: 100%; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: start; column-gap: var(--s4); row-gap: 0; padding: var(--s4) var(--s5); border: var(--line) solid var(--ink); border-radius: var(--r-media); background: var(--surface); }
+/* One card anatomy for scored and not-scored, and the shared interaction states (docs/design-standard.md): rest 5px, hover lifts to 6px in the same ink, press scales. */
+.official { --nk-ix-rest: 5px 5px 0; box-shadow: var(--nk-ix-rest) var(--ink); transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease); }
+@media (hover: hover) { .official:hover { transform: var(--nk-ix-hover-move); box-shadow: var(--nk-ix-hover-offset) var(--ink); background: var(--surface); } }
+.official:active { transform: scale(var(--nk-ix-press-scale)); box-shadow: var(--nk-ix-rest) var(--ink); transition-duration: var(--nk-ix-press-ms); }
 @media (prefers-reduced-motion: reduce) { .official, .official:hover, .official:active { transition: none; transform: none; } }
 .official .nk-official__photo img { object-position: 50% 15%; }
 .official__text { display: grid; gap: var(--s1); min-width: 0; align-self: center; }
