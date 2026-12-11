@@ -8,7 +8,7 @@ import { launch, openPhone, tap, BASE, assert, reload, back, buttons } from '../
 
 const browser = await launch();
 const host = await openPhone(browser, { url: BASE });
-await tap(host, 'Play on everyone’s phones');
+await tap(host, 'Host a game');
 await host.locator('input[type=text]').first().fill('Asha');
 await tap(host, 'Host a game');
 await host.locator('.rm-qr').first().waitFor({ timeout: 8000 });

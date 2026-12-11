@@ -10,7 +10,7 @@ const shipped = ['public/index.html', 'public/404.html', 'public/js/app.js', 'pu
 const lum = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const light = Object.fromEntries([...(/:root\{([^}]*)\}/.exec(css)[1]).matchAll(/(--[\w-]+):(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
-const dark = { ...light, ...Object.fromEntries([...(/prefers-color-scheme:dark\)\{\s*:root\{([^}]*)\}/.exec(css)[1]).matchAll(/(--[\w-]+):(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]])) };
+const dark = { ...light, ...Object.fromEntries([...(/prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{([^}]*)\}/.exec(css)[1]).matchAll(/(--[\w-]+):(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]])) };
 
 test('contrast: every text pair is at least 4.5:1 in light and dark, outlines at least 3:1', () => {
   for (const [mode, v] of [['light', light], ['dark', dark]]) {
@@ -78,7 +78,7 @@ test('buttons: exactly three looks, 3px ink outline, weight 700, sentence case l
 });
 
 test('surfaces: 3px ink outline, 4px corners, 5px hard ink shadow', () => {
-  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board,\.level\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:5px 5px 0 var\(--f-ink\)\}/);
+  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:5px 5px 0 var\(--f-ink\)\}/);
   assert.match(css, /\.hero,\.case-head,\.result-hero\{background:var\(--f-accent\);color:var\(--f-on-accent\)\}/);
 });
 
@@ -102,4 +102,11 @@ test('every control is at least 44px: header buttons and links, slots, pegs, lev
 test('public/ ships only what is used: no stale font, no theme assets', () => {
   const files = walk('public').map((f) => f.slice('public/'.length));
   assert.ok(!files.some((f) => /rubik|mafia-deco/i.test(f)), 'old font files removed');
+});
+
+test('difficulty rows carry no hard shadow and the top rank is Legend, not Mastermind', () => {
+  const level = /\.level\{[^}]*\}/.exec(css)[0];
+  assert.ok(!/box-shadow/.test(level), 'no shadow on .level');
+  assert.match(css, /\.level:has\(input:checked\) \.level-dot::after\{content:""/, 'a check marks the chosen row');
+  assert.ok(!/Mastermind/.test(read('public/js/engine.js') + read('public/help.html')), 'the old rank name is gone');
 });

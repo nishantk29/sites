@@ -29,10 +29,9 @@ test('partitions use the opaque divider token, resolved per surface (page ink in
   assert.doesNotMatch(s, /border[\w-]*:[^;}]*var\(--hair\)/);
 });
 
-test('starting a room keeps setup on screen until the game view arrives (no empty lobby flash)', () => {
+test('starting a room keeps the lobby on screen until the game view arrives (no empty flash)', () => {
   const p = fs.readFileSync(new URL('../public/js/phones.js', import.meta.url), 'utf8');
-  const i = p.indexOf('export function startRoom');
-  const body = p.slice(i, p.indexOf('\n}', i));
-  assert.ok(!/P\.setup = false/.test(body), 'startRoom must not drop setup before the room confirms');
-  assert.match(p, /if \(v\.phase !== 'lobby'\) \{ P\.starting = false; if \(P\.setup\) P\.setup = false; \}/);
+  // the Host starts from the lobby itself now: the lobby stays until the first game view arrives, and there is no setup behind it
+  assert.doesNotMatch(p, /P\.setup|startRoom|resumeSetup/);
+  assert.match(p, /start: \(\) => send\(\{ type: 'start' \}\)/);
 });

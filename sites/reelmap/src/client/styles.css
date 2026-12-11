@@ -11,14 +11,23 @@
   --link: #a3321f;
 }
 /* Same selector as tokens.css so the site accent wins in dark mode too. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
+    --accent: #e8735c;
+    --accent-ink: #1b1a17;
+    --accent-tint: #3b231c;
+    --link: #f08a74;
+    /* The shared hard black shadow vanishes on the dark ground: use the light ink, as the outlines do. */
+    --shadow: 5px 5px 0 var(--ink);
+    --shadow-lift: 6px 6px 0 var(--ink);
+  }
+}
+:root[data-theme="dark"]{
     --accent: #e8735c;
     --accent-ink: #1b1a17;
     --accent-tint: #3b231c;
     --link: #f08a74;
   }
-}
 
 /* ---------- base ---------- */
 
@@ -138,9 +147,9 @@ kbd {
   height: 18px;
 }
 .btn-icon {
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
+  width: var(--control-h);
+  height: var(--control-h);
+  min-height: var(--control-h);
   padding: 0;
 }
 
@@ -154,8 +163,8 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
-  min-height: 44px;
-  padding: 0 var(--s3);
+  min-height: var(--control-h);
+  padding: 0 var(--s4);
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-button);
   background: var(--surface);
@@ -163,8 +172,20 @@ kbd {
   font-size: var(--fs-sub);
   font-weight: var(--w-medium);
 }
-.chip:hover {
-  background: var(--bg-alt);
+.chip {
+  --nk-ix-rest: 0 0 0;
+  transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease);
+}
+@media (hover: hover) {
+  .chip:hover {
+    transform: var(--nk-ix-hover-move);
+    box-shadow: var(--nk-ix-hover-offset) var(--ink);
+  }
+}
+.chip:active {
+  transform: scale(var(--nk-ix-press-scale));
+  box-shadow: var(--nk-ix-rest) var(--ink);
+  transition-duration: var(--nk-ix-press-ms);
 }
 .chip-check {
   display: none;
@@ -209,11 +230,14 @@ kbd {
   background-position: right 12px center;
   background-size: 16px;
 }
-@media (prefers-color-scheme: dark) {
-  .select {
+@media (prefers-color-scheme:dark){
+:where(:root:not([data-theme="light"])) .select{
     background-image: url('/img/chevron-light.svg');
   }
 }
+:where(:root[data-theme="dark"]) .select{
+    background-image: url('/img/chevron-light.svg');
+  }
 .field {
   display: grid;
   gap: var(--s2);
@@ -269,20 +293,20 @@ kbd {
 .nav-btn[aria-expanded='true'] {
   background: var(--fill);
 }
-/* Phones show the icons only; the label stays as the accessible name. */
+/* On phones the two buttons share one compact row, each with its text label. */
 @media (max-width: 37.49rem) {
-  .nav-btn {
-    width: var(--control-h);
-    padding: 0;
+  .prefs-row {
+    justify-content: stretch;
   }
-  .nav-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .masthead-nav {
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: var(--s2);
+  }
+  .nav-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 var(--s2);
   }
 }
 
@@ -426,7 +450,8 @@ label.nk-search__field {
   font-size: var(--fs-sub);
   color: var(--ink-3);
 }
-@media (pointer: coarse) {
+/* The keyboard hint is for a laptop: hidden on touch screens and narrow windows. */
+@media (pointer: coarse), (max-width: 47.99rem) {
   .search-hint {
     display: none;
   }
@@ -469,7 +494,10 @@ label.nk-search__field {
   border-width: 2px;
 }
 .result:hover {
-  background: var(--bg-alt);
+  background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent);
+}
+.result:active {
+  background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), transparent);
 }
 .result[aria-selected='true'] {
   background: var(--fill);
@@ -605,14 +633,18 @@ label.nk-search__field {
 .card-title .poster {
   margin-bottom: var(--s2);
   box-shadow: var(--shadow);
-  transition:
-    transform var(--dur-press) var(--ease),
-    box-shadow var(--dur-press) var(--ease);
+  --nk-ix-rest: 5px 5px 0;
+  transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease);
+}
+.card-title:active .poster {
+  transform: scale(var(--nk-ix-press-scale));
+  box-shadow: var(--nk-ix-rest) var(--ink);
+  transition-duration: var(--nk-ix-press-ms);
 }
 @media (hover: hover) {
   .card-title:hover .poster {
-    transform: translate(-2px, -2px);
-    box-shadow: var(--shadow-lift);
+    transform: var(--nk-ix-hover-move);
+    box-shadow: var(--nk-ix-hover-offset) var(--ink);
   }
   .card-title:hover .card-name {
     text-decoration: underline;
@@ -822,8 +854,8 @@ label.nk-search__field {
 }
 .country-field {
   position: relative;
-  flex: 1 1 12rem;
-  max-width: 20rem;
+  flex: 1 1 100%;
+  min-width: 0;
 }
 .country-hint:empty {
   display: none;
@@ -911,8 +943,8 @@ label.nk-search__field {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--control-h);
+  min-width: var(--control-h);
   padding: 0 var(--s3);
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-control);
@@ -922,16 +954,24 @@ label.nk-search__field {
   font-weight: var(--w-medium);
   font-variant-numeric: tabular-nums;
 }
-.cc:hover {
-  background: var(--bg-alt);
+.cc {
+  --nk-ix-rest: 0 0 0;
+  transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease);
+}
+@media (hover: hover) {
+  .cc:hover {
+    transform: var(--nk-ix-hover-move);
+    box-shadow: var(--nk-ix-hover-offset) var(--ink);
+  }
+}
+.cc:active {
+  transform: scale(var(--nk-ix-press-scale));
+  box-shadow: var(--nk-ix-rest) var(--ink);
+  transition-duration: var(--nk-ix-press-ms);
 }
 .cc.is-here {
   border-color: var(--accent);
   background: var(--accent-tint);
-}
-.cc-more {
-  color: var(--link);
-  border-style: dashed;
 }
 .flag {
   font-size: var(--fs-sub);
@@ -1206,7 +1246,10 @@ label.nk-search__field {
   cursor: pointer;
 }
 .pick:hover {
-  background: var(--bg-alt);
+  background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent);
+}
+.pick:active {
+  background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), transparent);
 }
 .check,
 .radio {
@@ -1335,14 +1378,15 @@ label.nk-search__field {
     animation: none;
   }
   .card-title .poster,
-  .nk-btn,
+  .chip,
+  .cc,
   .tooltip,
   .tooltip.is-on {
     transition: none;
   }
-  .card-title:hover .poster,
-  .nk-btn:hover,
-  .nk-btn:active {
+  .card-title:active .poster,
+  .chip:active,
+  .cc:active {
     transform: none;
   }
 }

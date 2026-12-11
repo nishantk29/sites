@@ -61,9 +61,11 @@ const out = {
   'favicon-32.png': png(32, { rounded: true, scale: 1 }),
 };
 for (const [name, buf] of Object.entries(out)) { fs.writeFileSync(`public/icons/${name}`, buf); console.log(name, buf.length, 'bytes'); }
+// The favicon is the light and dark tile (`npm run sync-logos` writes favicon-dark.svg beside it for Safari).
 fs.writeFileSync('public/icons/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
-<!-- Code Breaker mark: four pegs (circle, square, triangle, ring) on a walnut tile. Same art as scripts/make-icons.mjs. -->
-<rect width="32" height="32" rx="8" fill="#1B1410"/>
+<!-- Code Breaker mark: four pegs (circle, square, triangle, ring) on a walnut tile (lifted in dark). Same art as scripts/make-icons.mjs. -->
+<style>.t{fill:#1B1410}@media (prefers-color-scheme:dark){.t{fill:#3a2e25}}</style>
+<rect class="t" width="32" height="32" rx="7"/>
 <circle cx="10" cy="10" r="4.4" fill="#F2605F"/>
 <rect x="17.6" y="5.6" width="8.8" height="8.8" rx="2" fill="#5B97FF"/>
 <path d="M10 17.4 14.6 26H5.4z" fill="#43C783"/>

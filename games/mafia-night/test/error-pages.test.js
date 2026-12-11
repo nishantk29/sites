@@ -70,12 +70,12 @@ test('404 copy and shell: the kit 404 body (notfound, plain title) between the k
   assert.match(h, /<header class="f-header f-header--game">/);
   assert.match(h, /<footer class="f-footer f-footer--game">/);
 });
-test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h, /<script/); assert.match(h, /styles\.css/); });
+test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h.replace(/<!-- gk-theme[\s\S]*?<!-- \/gk-theme -->/, ''), /<script/); assert.match(h, /styles\.css/); });
 
 test('client error screens: bad code, expired, ended, host, not hosting all carry both buttons', () => {
   const all = [FATAL.noRoom('ZZZZZZ'), FATAL.notHost, FATAL.closed, ENDED.expired, ENDED.host, ENDED.ended];
   for (const e of all) { const h = errorBody(e); twoLinks(h); clean(h); assert.match(h, /class="f-btn f-btn--primary"/); assert.match(h, /err-link/); assert.match(h, /<h1 class="f-h2 err-title">/); assert.doesNotMatch(h, /phase-title|class="btn/); }
-  assert.match(errorBody(FATAL.noRoom('ZZZZZZ')), /no room with the code ZZZZZZ/);
+  assert.match(errorBody(FATAL.noRoom('ZZZZZZ')), /There is no room ZZZZZZ\. Check the code with the Host\./);
 });
 test('error text is escaped', () => assert.doesNotMatch(errorBody({ title: '<img onerror=1>', line: '<b>' }), /<img|<b>/));
 test('crash handler output never includes the error message or stack', () => {

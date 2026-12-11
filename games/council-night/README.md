@@ -26,7 +26,7 @@ A hidden-role voting game for 5 to 10 people in the same room, played on their o
   each stay at the table or move into the app.
 - Host tools: pause, undo and redo, skip, replace a player, hand off host, and a script to read aloud. Undo never
   steps back over a secret look.
-- House rules and table presets, a public chat with a claims log, a TV table screen, low-light mode and an FAQ.
+- House rules and table presets, a public chat with a claims log, a TV table screen, a light/dark switch (sun and moon icon) and an FAQ.
 - Installable PWA that works offline, plus printable cards for groups that want physical play.
 - The Game Night family look: warm paper, ink outlines and one orange accent, light or dark with the system, and two
   panes side by side on tablets, laptops and phones held sideways. See [DESIGN.md](DESIGN.md).

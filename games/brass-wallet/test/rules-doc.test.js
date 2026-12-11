@@ -37,7 +37,7 @@ test('a socket whose seat moved to the host phone or was opened is stale and dro
 test('after the start a new name can’t join, but a phone can take an open seat', () => {
   const x = table();
   go(x.t, H, { type: 'start' });
-  assert.match(reduce(x.t, { host: false }, { type: 'join', name: 'Dee' }, rng, 3).error, /has started/);
+  assert.match(reduce(x.t, { host: false }, { type: 'join', name: 'Dee' }, rng, 3).error, /already started/);
   assert.ok(go(x.t, H, { type: 'release', seat: x.ben }).ok);
   const lobby = hello(x.t, {}, rng, 3).lobby;
   assert.deepEqual(lobby.open, [{ id: x.ben, name: 'Ben' }]); assert.equal(lobby.started, true);

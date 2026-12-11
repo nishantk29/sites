@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { lintCopy } from './kit/copy-lint.mjs';
 import { setupScreen, presetsPage, previewBody } from '../public/js/setup_ui.js';
-import { PRESETS, SETUP_STEPS, recommendedFor, addSaved, seatingDefault } from '../public/js/presets.js';
+import { stepProblem, PRESETS, SETUP_STEPS, recommendedFor, addSaved, seatingDefault } from '../public/js/presets.js';
 import { ui } from '../public/js/ui_icons.js';
 import { art } from '../public/js/art.js';
 import { newRoom, reduce, viewForPlayer, viewForScreen } from '../public/js/room.js';
@@ -23,7 +23,7 @@ const fakeView = (n) => ({ code: 'UIT', phase: 'lobby', me: { id: 'p0', host: tr
   players: Array.from({ length: n }, (_, i) => ({ id: `p${i}`, name: `Zed${i}`, host: i === 0, phoneless: false, online: true })) });
 const ctxFor = (n, step, preset = recommendedFor(), over = {}) => {
   const v = fakeView(n);
-  return { v, st: { code: 'UIT', step, presetId: preset.id, seating: null, adv: false, ...over.st }, n, preset, saved: [], seating: seatingDefault(v.players), modeIssue: '', modeNames: MODE_NAMES,
+  return { status: stepProblem(0, n, preset)?.reason || 'Everyone in?', v, st: { code: 'UIT', step, presetId: preset.id, seating: null, adv: false, ...over.st }, n, preset, saved: [], seating: seatingDefault(v.players), modeIssue: '', modeNames: MODE_NAMES,
     esc, ui, art, link: 'http://x/#/play/UIT', draft: {}, ...over.ctx };
 };
 const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, '’').replace(/\s+/g, ' ');
@@ -39,8 +39,8 @@ test('every step, at every table size: one primary, 4 dots, heading focusable, a
     assert.equal((html.match(/aria-current="step"/g) || []).length, 1);
     const blocked = /class="f-btn f-btn--primary gs-pri"[^>]*aria-disabled="true"/.test(html);
     if (blocked) {
-      assert.match(html, /aria-describedby="gs-why"/); assert.match(html, /id="gs-why" role="note"/); assert.match(html, /data-a="gsFix"/, `n=${n} step=${step}: a fix link`);
-    } else assert.ok(!html.includes('gs-why'), 'no reason when open');
+      assert.match(html, /aria-describedby="gs-why"/); assert.match(html, step === 0 ? /id="gs-why" role="status"/ : /id="gs-why" role="note"/); if (step !== 0) assert.match(html, /data-a="gsFix"/, `n=${n} step=${step}: a fix link`); // step 1 has the add field right under the standard status line
+    } else if (step !== 0) assert.ok(!html.includes('gs-why'), 'no reason when open');
     if (step === 2) assert.ok(!blocked, 'Seating never blocks');
     if (n >= 5 && n <= 10) assert.ok(!blocked, `a valid table is never blocked (n=${n}, step=${step})`);
   }
@@ -48,9 +48,8 @@ test('every step, at every table size: one primary, 4 dots, heading focusable, a
 
 test('step 1 has the room code, Show QR, one add field, and the 5-minimum reason; the Deal button names the count', () => {
   const s1 = setupScreen(ctxFor(3, 0));
-  assert.match(text(s1), /Add 2 more members to start \(5 minimum\)\./);
-  assert.match(s1, /data-a="qrFull"/); assert.match(s1, /data-i="seatName"/); assert.ok(s1.includes('UIT'));
-  assert.ok(!/class="gs-x"/.test(setupScreen(ctxFor(5, 0)).split('Zed0')[1].split('</li>')[0]), 'the host has no remove button on their own chip');
+  assert.match(text(s1), /Waiting for 2 more players\. This game needs 5 to 10\./);
+  assert.match(s1, /data-slot="code"/); assert.match(s1, /data-slot="players"/); assert.match(s1, /data-slot="leave"/); assert.match(s1, /data-i="seatName"/); 
   const s4 = setupScreen(ctxFor(8, 3)); assert.match(text(s4), /Deal 8 roles/);
   assert.match(s4, /aria-expanded="false"/); assert.ok(/id="gs-adv-body"[^>]*\bhidden\b/.test(s4), 'Advanced is collapsed');
   assert.equal((s4.match(/data-a="gsGo"[^>]*>Edit</g) || []).length, 3);

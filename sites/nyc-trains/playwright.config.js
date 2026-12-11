@@ -13,8 +13,11 @@ export default defineConfig({
   reporter: [['failures'], ['html', { onlyFailures: true, open: 'never' }]],
   use: { baseURL, ...chrome, trace: 'retain-on-failure' },
   projects: [
-    // Safari's engine: the foreground-return refetch matters most there.
-    { name: 'webkit-dark', testMatch: /wake\.spec\.js/, use: { browserName: 'webkit', launchOptions: {}, ...phone, colorScheme: 'dark' } },
+    // Safari's engine: foreground-return refetch, the map SVG, sheet scrolling and the line pages.
+    ...['light', 'dark'].flatMap((colorScheme) => [
+      { name: `webkit-phone-${colorScheme}`, testMatch: /(wake|near|lines)\.spec\.js/, use: { browserName: 'webkit', launchOptions: {}, ...phone, colorScheme } },
+      { name: `webkit-desktop-${colorScheme}`, testMatch: /(near|lines)\.spec\.js/, use: { browserName: 'webkit', launchOptions: {}, ...desktop, colorScheme } },
+    ]),
     { name: 'phone-light', use: { ...phone, colorScheme: 'light' } },
     { name: 'phone-dark', use: { ...phone, colorScheme: 'dark' } },
     { name: 'desktop-light', use: { ...desktop, colorScheme: 'light' } },

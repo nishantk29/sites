@@ -406,7 +406,11 @@ test('room: host-only laps and play settings are validated, in the lobby only', 
   must(act(t.room, t.host, { type: 'settings', laps: 1, play: 'deal' }));
   assert.deepEqual(viewForPlayer(t.room, t.ids[2]).settings, { mode: 'classic', target: 6, laps: 1, play: 'deal' });
   must(act(t.room, t.host, { type: 'start' }, t.rng));
-  assert.match(act(t.room, t.host, { type: 'settings', laps: 2 }).error, /lobby/);
+  // after the start the Host can still change laps and the target (they apply from the next round); mode and how you play stay in the lobby
+  must(act(t.room, t.host, { type: 'settings', laps: 3, target: 8 }));
+  assert.match(act(t.room, t.host, { type: 'settings', play: 'full' }).error, /lobby/);
+  assert.match(act(t.room, t.host, { type: 'settings', mode: 'grid' }).error, /lobby/);
+  assert.match(act(t.room, t.ids[1], { type: 'settings', laps: 2 }).error, /Host/);
 });
 
 test('room: each lap adds n turns, then the vote', () => {

@@ -19,13 +19,14 @@ test('app.js starts no Web Animation and runs no timers for motion (the page is 
 });
 test('the box motion is a short lift on hover and a press, both behind reduced motion', () => {
   const s = stripCss(rd('public/styles.css'));
-  assert.match(s, /@media \(prefers-reduced-motion:no-preference\)\{\s*\.box\{transition:/);
-  assert.match(s, /@media \(prefers-reduced-motion:no-preference\) and \(hover:hover\)\{\.box:hover\{transform:translate\(-2px,-2px\)/);
+  assert.match(s, /\.box\{--f-ix-rest:5px 5px 0;transition:transform var\(--f-ix-hover-ms\) var\(--f-ix-ease\)\}/);
+  assert.match(s, /@media \(hover:hover\)\{\.box:hover\{transform:var\(--f-ix-hover-move\);box-shadow:var\(--f-ix-hover-offset\) var\(--f-ink\)\}\}/);
+  assert.match(s, /@media \(prefers-reduced-motion:reduce\)\{\.box\{transition:none\}/);
 });
 test('reduced motion: styles.css carries a prefers-reduced-motion block; family turns button motion off', () => {
   const s = rd('public/styles.css');
   assert.match(s, /@media \(prefers-reduced-motion:reduce\)/);
-  assert.match(rd('public/family.css'), /@media \(prefers-reduced-motion:reduce\)\{\.f-btn\{transition:none\}/);
+  assert.match(rd('public/family.css'), /@media \(prefers-reduced-motion:reduce\)\{:is\(\.f-btn,/);
 });
 test('the shelf has no knife, spiral, tilt or pennant animation (flat marks, still boxes)', () => {
   const s = stripCss(rd('public/styles.css'));

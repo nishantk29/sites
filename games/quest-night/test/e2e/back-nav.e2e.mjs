@@ -18,8 +18,8 @@ const roles = (p) => p.page.locator('[data-a="roles"]:visible').first().click({ 
 try {
   const host = await phone(browser, srv.base, 'host'); all.push(host);
   await host.goto('/#/');
-  await host.page.locator('[data-i="hostName"]').fill('E2E Ana');
-  await host.page.locator('[data-a="host"]').click();
+  await host.page.locator('[data-a="goHost"]').click(); await host.page.locator('[data-i="hostName"]').fill('E2E Ana');
+  await host.page.locator('button[type="submit"]').click();
   await host.page.waitForFunction(() => /#\/play\/[A-Z]{6}/.test(location.hash), null, { timeout: 15000 });
   const room = await hash(host); const code = room.match(/[A-Z]{6}/)[0];
   await host.page.waitForTimeout(1000);
@@ -44,7 +44,7 @@ try {
     const p = await phone(browser, srv.base, n); all.push(p); players.push(p);
     await p.goto('/#/'); await p.goto('/#/play/' + code);
     const input = p.page.locator('[data-i="joinName"]'); await input.waitFor({ timeout: 10000 });
-    for (let i = 0; i < 3 && (await input.count()); i++) { await input.fill(n).catch(() => {}); await p.page.locator('[data-a="join"]').click({ timeout: 3000 }).catch(() => {}); await input.waitFor({ state: 'detached', timeout: 4000 }).catch(() => {}); }
+    for (let i = 0; i < 3 && (await input.count()); i++) { await input.fill(n).catch(() => {}); await p.page.locator('button[type="submit"]').click({ timeout: 3000 }).catch(() => {}); await input.waitFor({ state: 'detached', timeout: 4000 }).catch(() => {}); }
   }
   await host.page.waitForFunction(() => document.body.innerText.includes('E2E Eve'), null, { timeout: 15000 }).catch(() => {});
   for (let i = 1; i <= 3; i++) { await host.page.locator('.cs-btn').click({ timeout: 10000 }); await host.page.waitForSelector(`.cs[data-step="${i}"]`, { timeout: 5000 }); }

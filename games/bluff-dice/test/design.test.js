@@ -19,7 +19,7 @@ const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * lin
 const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
 const vars = (block) => Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})\b/g)].map((m) => [m[1], m[2]]));
 const rootBlock = css.match(/:root\{([^}]*)\}/)[1];
-const darkBlock = css.match(/prefers-color-scheme:dark\)\{\s*:root\{([^}]*)\}/)[1];
+const darkBlock = css.match(/prefers-color-scheme:dark\)\{\s*:root(?::not\(\[data-theme="light"\]\))?\{([^}]*)\}/)[1];
 const light = vars(rootBlock);
 const dark = { ...light, ...vars(darkBlock) };
 
@@ -116,7 +116,7 @@ test('surfaces use a 3px ink outline and a hard shadow', () => {
   assert.match(qr, /border:var\(--f-border\) solid var\(--f-ink\)/);
   assert.match(qr, /box-shadow:var\(--f-shadow\)/);
   assert.match(app, /class="f-hero"/);
-  assert.match(app, /class="f-box sheet"/);
+  assert.match(readFileSync('public/js/online.js', 'utf8'), /class="f-box sheet"/);
 });
 
 // ---- touch, focus, motion ----

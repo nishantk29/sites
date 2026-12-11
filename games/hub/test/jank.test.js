@@ -12,9 +12,9 @@ test('every box shadow is a hard offset with no blur radius (the boxes and the i
   for (const m of css.matchAll(/box-shadow:([^;}]*)/g)) {
     const v = m[1].trim();
     if (v === 'none') continue;
-    assert.match(v, /^(-?\d+px -?\d+px 0 var\(--f-ink\)|var\(--f-card-shadow\))$/, v);
+    assert.match(v, /^(-?\d+px -?\d+px 0 var\(--f-ink\)|var\(--f-card-shadow\)|var\(--f-ix-(rest|hover-offset)\) var\(--f-ink\))$/, v);
   }
 });
 test('the box moves on transform only, on the one short ease (the hard shadow stays put)', () => {
-  assert.match(css, /\.box\{transition:transform 160ms var\(--f-ease\)\}/);
+  assert.match(css, /\.box\{--f-ix-rest:5px 5px 0;transition:transform var\(--f-ix-hover-ms\) var\(--f-ix-ease\)\}/);
 });

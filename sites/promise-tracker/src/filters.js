@@ -41,4 +41,4 @@ export function itemMatches(item, politician, f) {
 }
 
 /** Rows shown per section before "Show more" (the rest are in the page, hidden, so filters and links still find them). */
-export const LIST_STEP = 10;
+export const LIST_STEP = 5;

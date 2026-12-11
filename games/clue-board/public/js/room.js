@@ -58,7 +58,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
 
   if (msg.type === 'join') {
     const name = cleanName(msg.name);
-    if (!name) return err('Type a name to join.');
+    if (!name) return err('Type your name to join.');
     if (msg.hostKey) {
       if (msg.hostKey !== room.hostKey) return err('This device isn’t the Host of that room.');
       // The device that made the room gets its own seat back, even if someone took over as Host meanwhile.
@@ -66,8 +66,8 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       const existing = room.players.find((p) => p.creator) || (room.players.some((p) => 'creator' in p) ? null : hostOf(room));
       if (existing) { existing.token = randToken(rng); existing.creator = true; return ok({ playerId: existing.id, token: existing.token, host: !!existing.host }); }
     }
-    if (!msg.hostKey && room.players.filter((p) => !p.host).length >= MAX_PLAYERS) return err(`This room is full. It holds ${MAX_PLAYERS} players.`);
-    if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Pick a different one.');
+    if (!msg.hostKey && room.players.filter((p) => !p.host).length >= MAX_PLAYERS) return err('This room is full.');
+    if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Add a letter.');
     const host = !!msg.hostKey && !hostOf(room);
     const p = { id: `p${room.nextId++}`, name, token: randToken(rng), host, team: 1 };
     if (msg.hostKey) p.creator = true;
@@ -82,7 +82,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
   switch (msg.type) {
     case 'settings': {
       const no = hostOnly(); if (no) return no;
-      if (room.phase !== 'lobby') return err('The game already started.');
+      if (room.phase !== 'lobby') return err('That game has already started. Ask the Host to start a new one.');
       if (msg.mode === 'players' || msg.mode === 'teams') room.settings.mode = msg.mode;
       if (Number.isInteger(msg.teams) && msg.teams >= 2 && msg.teams <= MAX_TEAMS) room.settings.teams = msg.teams;
       for (const p of room.players) if (p.team > room.settings.teams) p.team = 1;
@@ -130,7 +130,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     }
     case 'start': {
       const no = hostOnly(); if (no) return no;
-      if (room.phase !== 'lobby') return err('The game already started.');
+      if (room.phase !== 'lobby') return err('That game has already started. Ask the Host to start a new one.');
       return start(room, msg, rng);
     }
     case 'again': {

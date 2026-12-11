@@ -2,6 +2,7 @@
 // One per game page. `onChange()` runs whenever there is something new to draw.
 // Copied from packages/rooms; edit it there.
 import { connect } from './net.js';
+import { MSG } from './views.js';
 
 const read = (k) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch { return null; } };
 const write = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
@@ -59,11 +60,11 @@ export function roomClient({ key, onChange = () => {} }) {
       try {
         const r = await fetch('/api/create', { method: 'POST' });
         const d = await r.json();
-        if (!r.ok) throw new Error(d.error || 'Couldn’t make a room. Try again.');
+        if (!r.ok) throw new Error(d.error || MSG.noRoom);
         open({ code: d.code, hostKey: d.hostKey, name });
       } catch (e) {
         S.busy = false;
-        S.error = navigator.onLine === false ? 'Rooms need an internet connection.' : (e.message || 'Couldn’t make a room. Try again.');
+        S.error = navigator.onLine === false ? MSG.offline : (e.message || MSG.noRoom);
         changed();
       }
     },
@@ -71,14 +72,14 @@ export function roomClient({ key, onChange = () => {} }) {
     // Join someone else's room by its code.
     async join(code, name) {
       code = cleanCode(code);
-      if (!CODE_RE.test(code)) { S.error = 'The room code is 6 letters.'; changed(); return; }
+      if (!CODE_RE.test(code)) { S.error = MSG.badCode(6); changed(); return; }
       S.busy = true; S.error = ''; changed();
       write(NKEY, name);
       try {
         const d = await (await fetch(`/api/room/${code}`)).json();
-        if (!d.exists) { S.busy = false; S.error = `There is no room ${code}. Check the code with the Host.`; changed(); return; }
+        if (!d.exists) { S.busy = false; S.error = MSG.notFound(code); changed(); return; }
       } catch {
-        S.busy = false; S.error = 'Rooms need an internet connection.'; changed(); return;
+        S.busy = false; S.error = MSG.offline; changed(); return;
       }
       const same = sess && sess.code === code && sess.playerId ? sess : null;
       open(same || { code, name });

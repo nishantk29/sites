@@ -13,8 +13,16 @@ import { fill, headerArgs, creditsPage } from '../packages/game-kit/chrome.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const kit = join(root, 'packages/game-kit');
 const rooms = join(root, 'packages/rooms');
-export const ROOM_FILES = ['public/rooms/core.js', 'public/rooms/net.js', 'public/rooms/client.js', 'public/rooms/lobby.js',
+export const ROOM_FILES = ['public/rooms/core.js', 'public/rooms/net.js', 'public/rooms/client.js', 'public/rooms/lobby.js', 'public/rooms/views.js',
   'public/rooms/device.js', 'public/rooms/qr.js', 'public/rooms/rooms.css', 'src/rooms/worker.js'];
+// Games with their own room and Durable Object (no packages/rooms core) that draw the shared host, join and lobby screens:
+// they get only the views and what the views need, never core.js, worker.js or the client.
+export const VIEW_FILES = ['public/rooms/views.js', 'public/rooms/qr.js', 'public/rooms/rooms.css', 'public/rooms/device.js'];
+export const VIEWS_ONLY = ['mafia-night'];
+// A game with its own room rules (Quest Night, The Gilded Chamber) takes only the shared screens: its package.json says
+// "roomKit": "views", and it gets views.js, qr.js and rooms.css, not the room core, client or worker.
+export const ROOM_VIEW_FILES = VIEW_FILES;
+const roomKitOf = (game) => { try { return JSON.parse(readFileSync(join(game, 'package.json'), 'utf8')).roomKit || null; } catch { return null; } };
 const check = process.argv.includes('--check');
 
 const same = (a, b) => existsSync(b) && Buffer.compare(readFileSync(a), readFileSync(b)) === 0;
@@ -38,7 +46,8 @@ export function plan(pub) {
   if (existsSync(join(pub, 'js/seat-order.js'))) files.push(['seating.js', 'js/seat-order.js']);
   const out = files.map(([from, to]) => [join(kit, from), join(pub, to)]);
   const game = dirname(pub);
-  if (existsSync(join(pub, 'rooms'))) for (const f of ROOM_FILES) out.push([join(rooms, f), join(game, f)]);
+  if (roomKitOf(game) === 'views' || VIEWS_ONLY.includes(game.split('/').at(-1))) for (const f of ROOM_VIEW_FILES) out.push([join(rooms, f), join(game, f)]);
+  else if (existsSync(join(pub, 'rooms'))) for (const f of ROOM_FILES) out.push([join(rooms, f), join(game, f)]);
   if (usesTemplate(pub)) {
     for (const [from, to] of TEMPLATE_FILES) out.push([join(kit, from), join(pub, to)]);
   }
@@ -72,7 +81,8 @@ export function generated(pub) {
   const folder = `games/${dirname(pub).split('/').at(-1)}`;
   const credits = JSON.parse(readFileSync(join(root, 'docs/credits.json'), 'utf8'));
   const entry = credits.apps.find((a) => a.app === folder);
-  out.push([creditsPage({ name: args.name, logo: args.logo, entry }), join(pub, 'credits.html')]);
+  const themeAuto = /<html[^>]*data-theme-auto="(\w+)"/.exec(readFileSync(join(pub, 'index.html'), 'utf8'))?.[1] || '';
+  out.push([creditsPage({ name: args.name, logo: args.logo, entry, themeAuto }), join(pub, 'credits.html')]);
   return out;
 }
 

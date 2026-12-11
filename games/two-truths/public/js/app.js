@@ -47,8 +47,19 @@ const persist = () => {
 };
 // Back steps back through the screens (home, setup, the game, How to play) and closes the menu first; it never drops a game.
 const stack = backStack({ onBack: (depth, screen) => backTo(depth === 0 ? 'home' : screen) });
-// The logo and the Game Night link ask before leaving a game in progress (it is saved, so Resume brings it back).
-guardLeave({ inProgress: () => !!state.game && state.view !== 'home' && state.step !== 'final' && !isFinished(state.game) });
+// The logo goes to the home screen and, with the Game Night link, asks first while a game is in progress (it is saved, so
+// Resume brings it back). Online, the Host ends the game for everyone; a player only leaves the room screen (seat kept).
+const gameOn = () => (state.view === 'online' ? online.inPlay : !!state.game && state.view !== 'home' && state.step !== 'final' && !isFinished(state.game));
+guardLeave({
+  inProgress: gameOn,
+  isHost: () => state.view === 'online' && online.isHost,
+  endForAll: () => online.endForAll(),
+  goHome: async () => {
+    if (state.view === 'online') online.back();
+    await stack.reset();
+    show('home');
+  },
+});
 
 const MENU = {
   items: ['home', 'settings', 'newRound', 'help', 'end'],

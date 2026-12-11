@@ -12,7 +12,7 @@ These rules are the single source of truth. `public/js/engine.js` and `test/engi
 | Rookie | Easy | 4 | 6 | no | 10 |
 | Detective | Medium | 4 | 6 | yes | 10 |
 | Inspector | Hard | 4 | 8 | yes | 10 |
-| Mastermind | Expert | 5 | 8 | yes | 12 |
+| Legend | Expert | 5 | 8 | yes | 12 |
 
 3. The default rank is Detective. The last rank you chose is remembered on this device.
 4. The game deals a secret code of symbols (pegs) and a vault dossier (a codename and a short brief). There are eight pegs, each with its own colour, letter and shape: Ruby R circle, Blue B square, Green G triangle, Yellow Y diamond, Purple P hexagon, Amber A star, Teal T cross, Pink M pentagon. A rank uses the first 6 or 8 of them.

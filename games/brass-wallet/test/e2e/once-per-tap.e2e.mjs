@@ -24,18 +24,19 @@ try {
 
   await host.goto('/');
   await click(host, 'Host a game');
-  await host.page.getByText('Players join with code').waitFor();
-  const code = (await host.page.locator('p b').first().innerText()).trim();
+  await host.page.locator('#rm-host-name').fill('Ana'); await host.page.keyboard.press('Enter');
+  await host.page.locator('.rm-big').waitFor();
+  const code = (await host.page.locator('.rm-big').first().innerText()).trim();
   for (const [p, nm] of [[cal, 'Cal'], [dee, 'Dee']]) {
     await p.goto('/');
-    await p.page.locator('#code').fill(code.toLowerCase());
-    await click(p, 'Join');
-    await p.page.locator('#nm').fill(nm);
-    await click(p, 'Join');
-    L.check(`${nm} joins`, await visible(p, 'Waiting for the Host'));
+    await click(p, 'Join a game');
+    await p.page.locator('#rm-join-code').fill(code.toLowerCase());
+    await p.page.locator('#rm-join-name').fill(nm);
+    await p.page.keyboard.press('Enter');
+    L.check(`${nm} joins`, await visible(p, 'when everyone is in'));
   }
   await sleep(1000);
-  L.check('a join that reaches the table twice makes one seat', (await host.page.getByText('Their own phone').count()) === 2, String(await host.page.getByText('Their own phone').count()));
+  L.check('a join that reaches the table twice makes one seat', (await host.page.locator('.rm-player').count()) === 3, String(await host.page.locator('.rm-player').count()));
   await click(host, 'Start the canal era');
   L.check('game starts (3 players: 9 rounds)', await visible(cal, 'Canal era, round 1 of 9') && await visible(dee, 'Canal era, round 1 of 9'));
 
@@ -69,8 +70,8 @@ try {
   // pass-and-play
   const solo = await phone(browser, srv.base, 'Solo', 'p390');
   await solo.goto('/');
-  await solo.page.getByRole('button', { name: 'Play on this phone only' }).click();
-  await solo.page.getByText('No room code').waitFor();
+  await solo.page.getByRole('button', { name: 'Play on one phone' }).click();
+  await solo.page.getByText('No code needed').waitFor();
   await click(solo, 'Add a seat on this phone');
   await click(solo, 'Start the canal era');
   await solo.page.getByRole('button', { name: 'Canal link' }).first().dblclick(); await sleep(300);

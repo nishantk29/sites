@@ -41,6 +41,7 @@ noscript p{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--pad-r
 .pill.gold{color:var(--f-ink)}
 .bar{display:flex;align-items:center;gap:var(--s2);padding:4px 0 14px}
 .bar .grow{flex:1}
+.bar .f-menu-btn{margin-left:auto}
 /* icon-only secondary button */
 .iconbtn{width:48px;height:48px;border:2px solid var(--f-line);border-radius:var(--f-r-field);background:transparent;color:var(--f-ink);display:grid;place-items:center;font-size:22px;font-weight:600}
 .iconbtn svg{width:22px;height:22px}
@@ -78,8 +79,9 @@ noscript p{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--pad-r
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 /* word, picker, players */
-.wordcard{display:block;width:100%;margin-top:16px;padding:var(--s5) var(--s4);border-radius:var(--f-r-field);background:var(--ivory);color:var(--ink);text-align:left;transition:transform var(--f-release) var(--ease-pop)}
-.wordcard:active{transform:scale(var(--f-press-scale))}
+.wordcard{display:block;width:100%;margin-top:16px;padding:var(--s5) var(--s4);border-radius:var(--f-r-field);background:var(--ivory);color:var(--ink);text-align:left;--f-ix-rest:0 0 0;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
+@media (hover:hover){.wordcard:hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}
+.wordcard:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest) var(--f-ink)}
 .wordcard small{display:block;font-weight:700;font-size:16px;color:#4d4d57}
 .wordcard strong{display:block;font-size:clamp(44px,14vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:var(--s2) 0 var(--s3);overflow-wrap:anywhere;color:var(--felt-dk)}
 .wordcard em{font-style:normal;font-weight:600;font-size:15px;color:#4d4d57}
@@ -267,20 +269,14 @@ button.gw:active{background:var(--gold)}
 #qrfs .qr-hint{margin:0;font-weight:600;font-size:16px;color:#4d4d57}
 @media (max-width:360px){.chip{width:54px;height:78px}}
 /* press feedback lands on press-in in --f-press (not scaled); release runs in --f-release (about 0.7x) */
-@media (prefers-reduced-motion:no-preference){html:not(.flat) :is(.next,.wordcard,.pbtn,.more-pill):active{transition-duration:var(--f-press)}}
-
-/* more-pill: the menu button at the foot of a game screen, above Next; the menu sheet grows out of it (js/more-pill.js) */
-.more-pill{justify-self:center;display:inline-flex;align-items:center;gap:var(--s2);min-width:44px;min-height:48px;padding:0 var(--s5) 0 var(--s4);border:2px solid var(--f-line);border-radius:var(--f-r-field);background:transparent;color:var(--f-ink);font-weight:700;font-size:17px;
-  transition:transform var(--f-release) var(--ease-pop)}
-.more-pill svg{width:20px;height:20px;flex:none}
-@media (prefers-reduced-motion:no-preference){.more-pill:active{transform:scale(var(--f-press-scale))}}
-.more-pill[aria-expanded="true"]{opacity:0}
-.more-ghost{pointer-events:none}
-html.flat .more-pill{transform:none!important}
+@media (prefers-reduced-motion:no-preference){html:not(.flat) :is(.next,.wordcard,.pbtn):active{transition-duration:var(--f-press)}}
 
 /* ---- Odd, the card mascot, and the speech-bubble scenery ---- */
 .wrap{position:relative;z-index:1}
-.bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:var(--f-ink);opacity:.07}
+.bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:var(--f-ink);opacity:.05}
+/* the scenery sits behind every page, only where there is room for it, and never under text on a phone */
+#app,#sheets{position:relative;z-index:1}
+@media (max-width:47.99rem){.bg-scene{display:none}}
 .bg-scene .od-bubble{position:absolute;width:8rem;height:auto;animation:od-drift 12s ease-in-out infinite alternate}
 .bg-scene .od-bubble.b1{top:8%;left:-3%;width:9rem}
 .bg-scene .od-bubble.b2{top:30%;right:-2%;width:7rem;animation-duration:15s}
@@ -329,3 +325,16 @@ html.flat .more-pill{transform:none!important}
 @media (min-width:48rem){
   .screen{width:100%;max-width:40rem;margin-inline:auto}
 }
+
+/* ---- the lobby and its Host controls (rooms/views.js draws the page; these are Odd Card's own pieces inside it) ---- */
+.rm .f-btn[aria-pressed="true"]{background:var(--f-accent);border-color:var(--f-ink);color:var(--f-on-accent)}
+.rm-settings .f-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s2)}
+.rm-settings .f-stepper{justify-self:start;width:min(100%,20rem)}
+.rm-settings .grp{margin:var(--f-s2) 0 0;color:var(--f-ink)}
+.rm-settings .f-help{color:var(--rm-muted)}
+.rm-addlocal{display:grid;gap:var(--f-s2)}
+.rm-addlocal .f-btn-row{grid-template-columns:minmax(0,1fr) auto}
+.rm-addlocal .f-btn-row .f-btn{width:auto}
+.rm-move{display:inline-flex;gap:var(--f-s1);margin-left:auto}
+.rm-player .seat-move{width:var(--f-tap);min-width:var(--f-tap);min-height:var(--f-tap);padding:0}
+.rm-player .rm-remove{margin-left:0}

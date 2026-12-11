@@ -1,5 +1,5 @@
 // Builds the front page HTML from data/groups.json. Pure function, so the tests can check the output.
-import { header, footer } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header, footer , THEME_HEAD } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const tile = (s) => `<li><a class="row" href="${esc(s.href)}"><span class="row__text"><span class="row__name">${esc(s.name)}</span><span class="row__desc">${esc(s.desc)}</span></span><span class="row__host">${esc(s.host)}</span><svg class="row__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>`;
@@ -9,6 +9,7 @@ export function render(data) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hate the Spurs</title>
 <meta name="description" content="Party games and small websites made by Hate the Spurs. All free to use, with no sign-up.">

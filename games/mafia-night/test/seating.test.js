@@ -53,12 +53,12 @@ test('release for takeover, then a join with the same name takes the seat and it
   assert.ok(reduce(room, HOST, { type: 'seatWhere', playerId: id('Gil'), where: 'open' }).ok);
   assert.equal(gil.offline, false); assert.equal(gil.open, true);
   assert.equal(viewForHost(room).players.find((p) => p.name === 'Gil').connected, false);
-  assert.equal(reduce(room, { anon: true }, { type: 'join', name: 'Nobody' }).error, 'The game has already started.');
+  assert.equal(reduce(room, { anon: true }, { type: 'join', name: 'Nobody' }).error, 'That game has already started. Ask the Host to start a new one.');
   const r = reduce(room, { anon: true }, { type: 'join', name: 'gil' });
   assert.ok(r.ok); assert.equal(r.data.playerId, gil.id); assert.notEqual(r.data.token, oldTok);
   assert.equal(gil.open, false); assert.equal(gil.roleId, role);
   assert.ok(viewForPlayer(room, gil.id).me.role, 'the new phone gets the seat’s own role');
-  assert.equal(reduce(room, { anon: true }, { type: 'join', name: 'Gil' }).error, 'The game has already started.', 'a taken seat is not open again');
+  assert.equal(reduce(room, { anon: true }, { type: 'join', name: 'Gil' }).error, 'That game has already started. Ask the Host to start a new one.', 'a taken seat is not open again');
 });
 
 test('a released seat is open, not on a phone: the old phone sees nothing', () => {

@@ -48,7 +48,7 @@
   --f-r-sm:var(--f-r-field); --f-r-md:var(--f-r-field); --f-r-lg:var(--f-r-card);
 
   /* sizes */
-  --f-btn-h:52px; --f-btn-h-sm:44px; --f-tap:44px; --f-header-h:56px;
+  --f-btn-h:52px; --f-btn-h-sm:44px; --f-tap:44px; --f-header-h:56px; --f-foot-h:48px;
 
   /* motion (2026-10-29): presses are snappy and nothing runs over 400ms.
      Durations are written as seen (no scale knob); reduced motion turns movement off.
@@ -122,8 +122,26 @@
   --f-control-h: 52px;
   --f-border-w: 3px;
   --f-radius: 4px;
+  --f-logo-r: 7px;
+  --f-logo-ring: 2px;
   --f-card-shadow: 5px 5px 0 var(--f-ink);
+  --f-ix-ease: cubic-bezier(.2, .8, .2, 1);
+  --f-ix-hover-move: translate(-2px, -2px);
+  --f-ix-hover-offset: 6px 6px 0;
+  --f-ix-press-scale: .97;
+  --f-ix-hover-ms: 160ms;
+  --f-ix-press-ms: 120ms;
+  --f-ix-ring: 3px solid;
+  --f-ix-ring-offset: 3px;
+  --f-ix-disabled: .5;
+  --f-ix-wash-hover: 8%;
+  --f-ix-wash-press: 14%;
 }
+@media (prefers-reduced-motion: reduce) { :root { --f-ix-hover-move: none; --f-ix-hover-ms: 0s; --f-ix-press-ms: 0s; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --f-ground: #1B1A17; --f-ground-ink: #F4EFE6; } }
+:root[data-theme="dark"] { --f-ground: #1B1A17; --f-ground-ink: #F4EFE6; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 @media (min-width: 48rem) { :root { --f-fs-display: var(--f-fs-display-px); } }
 /* foundation:end */
 @media (min-width:46.25rem){:root{--f-margin:var(--f-s6);--f-card-pad:var(--f-s5)}}
@@ -132,19 +150,14 @@
 .f-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--f-s2);box-sizing:border-box;
   min-height:var(--f-btn-h);padding:0 var(--f-s5);border:2px solid var(--f-line);border-radius:var(--f-r-field);
   background:transparent;color:var(--f-ink);font:700 var(--f-fs-md)/1.2 var(--f-ui-font);letter-spacing:0;text-transform:none;
-  text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;
-  transition:transform var(--f-release) var(--f-ease)}
-.f-btn:active{transform:scale(var(--f-press-scale))}
+  text-align:center;text-decoration:none;white-space:nowrap}
 .f-btn--primary{min-height:var(--f-btn-h);background:var(--f-accent);border-color:var(--f-accent);color:var(--f-on-accent)}
 .f-btn--secondary{background:transparent;border-color:var(--f-line);color:var(--f-ink)}
 .f-btn--danger{background:transparent;border-color:var(--f-danger);color:var(--f-danger)}
-.f-btn[disabled],.f-btn[aria-disabled="true"]{background:transparent;border:2px solid var(--f-line);color:var(--f-ink);opacity:.5;cursor:not-allowed;transform:none}
-.f-btn:focus-visible{outline:3px solid var(--f-accent);outline-offset:3px}
+.f-btn[disabled],.f-btn[aria-disabled="true"]{background:transparent;border:2px solid var(--f-line);color:var(--f-ink)}
 .f-btn-row{display:flex;flex-wrap:wrap;gap:var(--f-s2);container-type:inline-size}
 .f-btn-row > .f-btn{flex:1 1 auto}
 @container (max-width:30rem){.f-btn-row > .f-btn{flex-basis:100%}}
-@media (prefers-reduced-motion:reduce){.f-btn{transition:none}.f-btn:active{transform:none}}
-@media (prefers-reduced-motion:no-preference){.f-btn:active{transition-duration:var(--f-press)}}
 
 /* ---- header: one bar for every game, as on Last Letter. It sits full width, lines its contents up with the
    76rem frame on a laptop, keeps the safe-area insets on a phone and has a 3px ink rule underneath (no radius).
@@ -161,7 +174,7 @@
    On a phone they stack in reading order in one 40rem column. From 60rem wide, and on a phone held sideways,
    they sit side by side inside the 76rem frame and fill the height. .f-wrap--play swaps the widths for a play
    screen under a header, so the board gets the wider pane. */
-.f-wrap{width:min(100%,var(--f-col));margin:0 auto;padding:var(--f-s4) var(--f-s4) var(--f-s5);min-height:100svh;display:flex;flex-direction:column;gap:var(--f-s4)}
+.f-wrap{width:min(100%,var(--f-col));margin:0 auto;padding:var(--f-s4) var(--f-s4) var(--f-s5);display:flex;flex-direction:column;gap:var(--f-s4)}
 .f-wrap--play{min-height:0}
 .f-pane{display:flex;flex-direction:column;gap:var(--f-s4);min-width:0}
 .f-pane--side{flex:1 1 auto}
@@ -184,8 +197,8 @@
 @media (min-width:60rem){
   .f-wrap{padding:var(--f-s6)}
   /* the hero fills the lead pane's height and sets its text at the bottom */
-  .f-pane--lead .f-hero{min-height:calc(100svh - var(--f-s6) * 2 - var(--f-shadow-x));align-content:end;padding:var(--f-box-pad-wide)}
-  .f-wrap--play{min-height:calc(100svh - var(--f-header-h))}
+  .f-pane--lead .f-hero{min-height:calc(100vh - var(--f-s6) * 2 - var(--f-shadow-x) - var(--f-header-h) - var(--f-border) - var(--f-foot-h));min-height:calc(100dvh - var(--f-s6) * 2 - var(--f-shadow-x) - var(--f-header-h) - var(--f-border) - var(--f-foot-h));align-content:end;padding:var(--f-box-pad-wide)}
+  .f-wrap--play{min-height:calc(100vh - var(--f-header-h) - var(--f-border) - var(--f-foot-h));min-height:calc(100dvh - var(--f-header-h) - var(--f-border) - var(--f-foot-h))}
 }
 @media (orientation:landscape) and (max-height:36rem){
   .f-wrap{padding:var(--f-s3) var(--f-s4)}
@@ -227,7 +240,7 @@
 .f-header--std .f-header-home{margin-right:auto;font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .f-header--std .f-header-title{flex:0 1 auto;min-width:0;font-size:var(--f-fs-md);font-weight:var(--f-w-bold);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .f-header--std .f-header-help{margin-left:auto;font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.f-page{box-sizing:border-box;width:100%;max-width:var(--f-frame);margin:0 auto;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s7) max(var(--f-s4),env(safe-area-inset-left));display:grid;gap:var(--f-s5);align-content:start;min-height:calc(100svh - var(--f-header-h))}
+.f-page{box-sizing:border-box;width:100%;max-width:var(--f-frame);margin:0 auto;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s7) max(var(--f-s4),env(safe-area-inset-left));display:grid;gap:var(--f-s5);align-content:start}
 .f-page--narrow{max-width:var(--f-col)}
 .f-grid{display:grid;gap:var(--f-s4);grid-template-columns:minmax(0,1fr)}
 @media (min-width:48rem){.f-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -240,7 +253,6 @@
 .f-std .f-btn{min-height:var(--f-btn-h);border-width:var(--f-border);border-radius:var(--f-r-inset);font-weight:var(--f-w-bold);box-shadow:none}
 .f-std .f-btn--primary,.f-std .f-btn--secondary{border-color:var(--f-ink)}
 .f-std .f-btn--secondary{color:var(--f-ink)}
-.f-std .f-btn--secondary:hover{background:var(--f-wash)}
 .f-std .f-btn--danger{color:var(--f-danger-ink);border-color:var(--f-danger-ink)}
 .f-std .f-btn[disabled],.f-std .f-btn[aria-disabled="true"]{border-width:var(--f-border);border-style:dashed;border-color:var(--f-ink)}
 .f-std .f-btn[aria-pressed="true"]{background:var(--f-ink);border-color:var(--f-ink);color:var(--f-bg)}
@@ -263,7 +275,6 @@
 /* number stepper: the control for every numeric setting (players, rounds, seconds). Never a segmented control. */
 .f-stepper{display:inline-grid;grid-template-columns:var(--f-btn-h) minmax(4rem,auto) var(--f-btn-h);align-items:stretch;min-height:var(--f-btn-h);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);overflow:hidden}
 .f-stepper__btn{border:0;background:transparent;color:var(--f-ink);font:700 var(--f-fs-h3)/1 var(--f-ui-font);min-width:var(--f-tap);cursor:pointer}
-.f-stepper__btn:hover{background:var(--f-wash)}
 .f-stepper__btn:disabled{opacity:.35;cursor:not-allowed}
 .f-stepper__value{display:grid;place-items:center;padding:0 var(--f-s3);border-inline:var(--f-border) solid var(--f-ink);font:700 var(--f-fs-md)/1 var(--f-ui-font);font-variant-numeric:tabular-nums}
 
@@ -303,8 +314,6 @@
 .f-list{list-style:none;margin:0;padding:0;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg)}
 .f-row{display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);color:inherit;text-decoration:none;font-size:var(--f-fs-md);font-weight:700}
 .f-list > li + li{border-top:1px solid var(--f-ink)}
-a.f-row:hover,button.f-row:hover{background:var(--f-wash)}
-a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 .f-row__main{flex:1;min-width:0}
 .f-row__meta{color:var(--f-muted);font-size:var(--f-fs-sm);font-weight:400}
 
@@ -323,7 +332,7 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 .f-notice--error .f-btn{color:var(--f-ink)}
 
 /* 404 and error page template: a centred card with the shell around it. */
-.f-error-page{min-height:calc(100svh - var(--f-header-h));display:grid;place-items:center;padding:var(--f-s5) var(--f-s4)}
+.f-error-page{display:grid;place-items:center;padding:var(--f-s5) var(--f-s4)}
 .f-error-page .f-box{width:min(100%,32rem);text-align:left}
 
 /* rules and FAQ page template: one narrow column, short grouped lists, one <details> per question. */
@@ -344,19 +353,24 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 
 /* top bar: the game's logo and name on the left (to its home), Game Night and Help icons on the right. 56px, 3px ink rule. */
 .f-header--game{display:block;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-.f-header__in{display:flex;align-items:center;gap:var(--f-s2);min-height:var(--f-header-h)}
-.f-header--game .f-header-home{justify-content:flex-start;gap:var(--f-s3);min-width:0;margin-right:auto;padding-right:var(--f-s2)}
-.f-header-logo{flex:none;width:32px;height:32px;border-radius:var(--f-r-inset)}
-.f-header--game .f-header-title{min-width:0;font:700 var(--f-fs-body)/1.15 var(--f-display-font);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-header__in{display:flex;align-items:center;gap:var(--f-s1);min-height:var(--f-header-h)}
+.f-header--game .f-header-home{justify-content:flex-start;gap:var(--f-s2);min-width:0;margin-right:auto;padding-right:var(--f-s1)}
+.f-header-home picture{display:flex;flex:none}
+/* the one logo tile (docs/design-standard.md, "Logo tile"): own colour, 7px corners, 2px ring in the page ink (cream in dark) */
+.f-header-logo{flex:none;width:32px;height:32px;border-radius:var(--f-logo-r);outline:var(--f-logo-ring) solid var(--f-ink)}
+.f-header--game .f-header-title{min-width:0;font:700 var(--f-fs-body)/1.15 var(--f-display-font);letter-spacing:-.01em;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
 /* the Game Night link is the shared family link (.f-family-link, generated below): house icon and "Game Night" */
 .f-header--game .f-header-gn{min-width:var(--f-tap);justify-content:flex-start}
 .f-header--game .f-header-help{flex:none;width:var(--f-tap);height:var(--f-tap);border-radius:var(--f-r-inset);margin-left:0;padding:0;text-decoration:none}
+/* the by-hand light/dark switch (theme.js): an icon like Help's, the moon while light, the sun while dark */
+.f-header--game .f-header-theme{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--f-tap);height:var(--f-tap);padding:0;border:0;border-radius:var(--f-r-inset);background:none;color:var(--f-ink);cursor:pointer;font:inherit}
+.f-header-theme .f-theme-link__sun,.f-header-theme.is-dark .f-theme-link__moon{display:none}
+.f-header-theme.is-dark .f-theme-link__sun{display:block}
+.f-theme-link__moon,.f-theme-link__sun{flex:none;width:24px;height:24px;display:block}
 .f-header--game .f-header-help:hover{background:var(--f-wash)}
 .f-header-icon{width:24px;height:24px}
 
-/* a page with the kit footer fills the screen, so a short page keeps the footer at the bottom */
-.f-std:has(> .f-footer--game){display:flex;flex-direction:column;min-height:100svh}
-.f-std:has(> .f-footer--game) > .f-footer--game{margin-top:auto}
+/* a page with the kit footer fills the screen: see the page shell in the foundation block at the end of this file */
 /* footer: credits on the left, "Made by hatethespurs" on the right in Instrument Serif. Both are 44px tall links. */
 .f-footer--game{display:block;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)} /* one row: the two 44px links are the height */
 .f-std .f-footer--game{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
@@ -429,13 +443,36 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 @media (min-width:30rem){.f-confirm__actions{grid-template-columns:1fr 1fr}}
 
 /* foundation-components:begin (generated by packages/foundation/components.mjs: run npm run sync-foundation, do not edit) */
+/* page shell: the footer sits at the bottom of a short page, with no blank strip under it and no extra scroll */
+.f-std:has(> .f-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.f-std:has(> .f-footer) > *{flex-shrink:0}
+.f-std:has(> .f-footer) > main{flex:1 0 auto}
+.f-std:has(> .f-footer) > .f-footer{margin-top:auto}
+
+
 /* the family home link in the top bar: an outlined house and a short visible label ("All sites" or "Game Night").
    Under 360px the label is hidden visually but stays the link's name. */
-.f-family-link{flex:none;display:inline-flex;align-items:center;gap:var(--f-s2);min-height:var(--f-tap);padding:0 var(--f-s2);border-radius:var(--f-r-inset);
+.f-family-link{flex:none;display:inline-flex;align-items:center;gap:var(--f-s1);min-height:var(--f-tap);padding:0 var(--f-s1);border-radius:var(--f-r-inset);
   color:inherit;text-decoration:none;font-size:var(--f-fs-small);font-weight:var(--f-w-bold);line-height:1;white-space:nowrap}
-.f-family-link:hover{background:var(--f-wash)}
 .f-family-link__icon,.f-help-link__icon{flex:none;width:24px;height:24px;display:block}
 @media (max-width:359.98px){.f-family-link__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* the light/dark button (packages/foundation/theme.mjs): icon only, 52px target, same 24px outlined icon as help, ink
+   colour. A moon while the page is light, a sun while it is dark; the shown icon follows data-theme, or the system
+   setting when nothing is chosen (CSS only, so there is no flash). */
+.f-theme-toggle{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:var(--f-btn-h);height:var(--f-btn-h);margin:0 calc(-1 * var(--f-s1));padding:0;
+  border:0;border-radius:var(--f-r-inset);background:none;color:inherit;cursor:pointer;font:inherit;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.f-theme-toggle:hover{background:var(--f-wash)}
+.f-theme-toggle:active{background:color-mix(in srgb,var(--f-ink) 16%,var(--f-bg))}
+.f-theme-toggle:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+.f-theme-toggle svg{grid-area:1/1;width:24px;height:24px}
+.f-theme-toggle__moon{display:block}
+.f-theme-toggle__sun{display:none}
+:root[data-theme="dark"] .f-theme-toggle__moon,:root[data-theme-auto="dark"]:not([data-theme="light"]) .f-theme-toggle__moon{display:none}
+:root[data-theme="dark"] .f-theme-toggle__sun,:root[data-theme-auto="dark"]:not([data-theme="light"]) .f-theme-toggle__sun{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .f-theme-toggle__moon{display:none}
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .f-theme-toggle__sun{display:block}}
+@media print{.f-theme-toggle{display:none}}
 
 /* search field: icon inside with real left padding (text starts 48px in, clear of the 20px icon at 16px), the optional
    button outside at the same 52px. No shadow on either. */
@@ -473,4 +510,20 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 .f-notfound__actions{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
 .f-notfound__list{list-style:none;padding:0}
 .f-notfound__list a{display:inline-flex;align-items:center;min-height:var(--f-tap);font-weight:var(--f-w-bold)}
+
+/* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
+:is(.f-box,.f-hero,.f-tap){--f-ix-rest:5px 5px 0}
+:is(.f-box--flat){--f-ix-rest:0 0 0}
+/* a control inside a card must not inherit the card's rest shadow */
+:is(.f-btn,.f-sheet__close,.f-toggle input){--f-ix-rest:0 0 0}
+:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input){cursor:pointer;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
+.f-tap{text-decoration:none;color:inherit}
+@media (hover:hover){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}
+:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest,0 0 0) var(--f-ink);transition-duration:var(--f-press)}
+:is(a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary){cursor:pointer}
+@media (hover:hover){:is(a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary):not(:disabled):not([aria-disabled="true"]):not(:has(input:checked)):hover{background-color:color-mix(in srgb,var(--f-ink) var(--f-ix-wash-hover),transparent)}}
+:is(a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary):not(:disabled):not([aria-disabled="true"]):not(:has(input:checked)):active{background-color:color-mix(in srgb,var(--f-ink) var(--f-ix-wash-press),transparent)}
+:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input,a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary,.f-input,.f-select,.f-textarea,.f-search__input):focus-visible{outline:var(--f-ix-ring) var(--f-ink);outline-offset:var(--f-ix-ring-offset)}
+:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input,a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary,.f-input,.f-select,.f-textarea,.f-search__input):is(:disabled,[aria-disabled="true"]){opacity:var(--f-ix-disabled);cursor:not-allowed;transform:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input){transition:none}:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:none}}
 /* foundation-components:end */

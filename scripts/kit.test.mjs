@@ -55,7 +55,7 @@ test('the kit home template and chrome render the fixed order', async () => {
   assert.match(html, /<button type="button" class="f-btn f-btn--primary" data-act="p">P<\/button>/);
   const { header, footer } = await import('../packages/game-kit/chrome.mjs');
   const top = header({ name: 'T' });
-  assert.match(top, /class="f-header-home" href="\/"><img class="f-header-logo" src="\/icons\/favicon\.svg" alt=""/);
+  assert.match(top, /class="f-header-home" href="\/"><picture><source media="\(prefers-color-scheme: dark\)" srcset="\/icons\/favicon-dark\.svg"><img class="f-header-logo" src="\/icons\/favicon\.svg" alt=""/);
   // the family link reads as home: an outlined house and the visible label, which is also its accessible name
   assert.match(top, /<a class="f-header-gn f-family-link" href="https:\/\/gamenight\.hatethespurs\.com\/" title="[^"]+"><svg class="f-family-link__icon"[^>]*>[\s\S]*?<\/svg><span class="f-family-link__label">Game Night<\/span><\/a>/);
   assert.doesNotMatch(header({ name: 'Hub', family: false }), /f-family-link/);

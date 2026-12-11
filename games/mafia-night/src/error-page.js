@@ -2,7 +2,7 @@
 // No error text ever reaches the page: only the fixed title and line passed in.
 import { errorBody } from '../public/js/error-screen.js';
 // The kit's top bar, footer and 404 body (packages/game-kit/chrome.mjs), so the Worker's pages match the static ones.
-import { header, footer, notFound } from '../../../packages/game-kit/chrome.mjs';
+import { header, footer, notFound, THEME_HEAD } from '../../../packages/game-kit/chrome.mjs';
 
 const NAME = 'Mafia Night';
 
@@ -15,9 +15,10 @@ export const ERRORS = {
 export const errorPage = ({ status = 404, title, line } = {}) => {
   const d = ERRORS[status] || ERRORS[500];
   return `<!doctype html>
-<html lang="en" data-fx="on">
+<html lang="en" data-fx="on" data-theme-auto="dark">
 <head>
 <meta charset="utf-8">
+<!-- gk-theme {} -->${THEME_HEAD}<!-- /gk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title || d.title} | Mafia Night</title>
 <meta name="robots" content="noindex">
@@ -26,6 +27,7 @@ export const errorPage = ({ status = 404, title, line } = {}) => {
 <style>html{background:#1B1410;color-scheme:dark}</style>
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
 </head>

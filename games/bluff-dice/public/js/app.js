@@ -1,45 +1,23 @@
 import { qrSvg } from './qr.js';
-import { bidLegal, challenge, continueRound, createGame, placeBid, suggestedBid, totalDice } from './rules.js';
-import { bidWords, diceHtml, dieHtml, esc, faceName } from './dice.js';
+import { MAX_PLAYERS, MIN_PLAYERS, bidLegal, calza, challenge, continueRound, createGame, placeBid, suggestedBid, totalDice } from './rules.js';
+import { bidWords, diceHtml, dieHtml, esc, faceName, revealLines } from './dice.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 import { online } from './online.js';
+import { backStack, confirmSheet, guardLeave, mountMenu, resumeAction, savedGame } from './play.js';
 import { addGuest, blankSetup, cupParam, handsToShow, moveSeat, parseCup, problemFor, removeGuest, seatsForTable } from './table.js';
 
 // Every screen is a lead pane (the hero, or the line of play) and a side pane (everything you act on).
 // They stack on phones and sit side by side on wide screens; styles.css has the layout.
 const STEPS = ['Players', 'Seats', 'Deal'];
 
-function loadView() {
-  try {
-    const raw = localStorage.getItem('bluff-dice-v1');
-    if (!raw) return null;
-    const data = JSON.parse(raw);
-    if (!data?.setup) return null;
-    const setup = { ...blankSetup(), ...data.setup };
-    let screen = data.screen || 'home';
-    // How to play is a page over another screen; a reload goes back to that screen.
-    if (screen === 'how') screen = data.howFrom || 'home';
-    if ((screen === 'play' || screen === 'over') && !data.game) screen = 'home';
-    return {
-      screen,
-      setup,
-      game: data.game || null,
-      beat: data.beat || 'handoff',
-      look: data.look || 'pass',
-      pick: data.pick || null,
-      menu: false,
-      howFrom: data.howFrom || '',
-      guestSeq: data.guestSeq || 1,
-    };
-  } catch {
-    return null;
-  }
-}
-
-let view = loadView() || {
-  screen: 'home', setup: blankSetup(), game: null, beat: 'handoff', look: 'pass', pick: null, menu: false, guestSeq: 1,
-};
+// The table saves after every move (kit savedGame), so a reload or an accidental close loses nothing and home offers
+// Resume game. Only a game being played is saved: setup is quick to redo, and a finished game has nothing to resume.
+const saved = savedGame({ key: 'bluff-dice', version: 2 });
+const fresh = () => ({
+  screen: 'home', setup: blankSetup(), game: null, beat: 'handoff', look: 'pass', pick: null, guestSeq: 1, howFrom: '',
+});
+let view = fresh();
 let cupOnly = readCupPage();
 
 function readCupPage() {
@@ -51,18 +29,10 @@ function readCupPage() {
 
 function save() {
   if (cupOnly) return;
-  try {
-    localStorage.setItem('bluff-dice-v1', JSON.stringify({
-      screen: view.screen,
-      setup: view.setup,
-      game: view.game,
-      beat: view.beat,
-      look: view.look,
-      pick: view.pick,
-      guestSeq: view.guestSeq,
-    }));
-  } catch {
-    // Private mode can refuse storage. The table still plays in this tab.
+  if (view.game && view.game.phase !== 'done') {
+    saved.save({ game: view.game, setup: view.setup, beat: view.beat, look: view.look, pick: view.pick, guestSeq: view.guestSeq });
+  } else {
+    saved.clear();
   }
 }
 
@@ -84,15 +54,18 @@ function homeScreen() {
   return homeHtml({
     title: 'Bluff Dice',
     tagline: 'Liar’s dice. Bid on what’s under everyone’s cups, or call liar.',
-    players: 'For 2 to 4 players',
+    players: `For ${MIN_PLAYERS} to ${MAX_PLAYERS} players`,
     mascot: MASCOT,
-    primary: { label: 'New game', act: 'start', note: 'Pass one phone around. Each player peeks at their own dice.' },
-    secondary: [{ label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and keeps their dice on their own phone.' }],
+    primary: resumeAction(saved) || { label: 'New game', act: 'start', note: 'Pass one phone around. Each player peeks at their own dice.' },
+    secondary: [
+      ...(saved.has() ? [{ label: 'New game', act: 'start' }] : []),
+      { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and keeps their dice on their own phone.' },
+    ],
   });
 }
 
 const STEP_TEXT = [
-  { title: 'Who’s playing?', lede: 'Add 2 to 4 players. If you’re holding the phone but not playing, turn off <strong>I’m playing too</strong>.' },
+  { title: 'Who’s playing?', lede: `Add ${MIN_PLAYERS} to ${MAX_PLAYERS} players. If you’re holding the phone but not playing, turn off <strong>I’m playing too</strong>.` },
   { title: 'Seat order', lede: 'Use <strong>Up</strong> and <strong>Down</strong> to match where everyone sits. Turns go in this order, starting with a random player.' },
   { title: 'Ready to deal?', lede: 'Pass this phone to whoever’s turn it is. Their dice stay hidden until they tap <strong>Show my dice</strong>. Or tap <strong>Show a QR code</strong> so they see their dice on their own phone.' },
 ];
@@ -115,7 +88,6 @@ function setupScreen() {
     </div>
     <div class="f-pane f-pane--side">
       ${step === 0 ? namesStep(setup) : step === 1 ? orderStep(setup) : reviewStep(setup)}
-      <div class="spacer"></div>
       <div class="dock"><p class="why" id="why" aria-live="polite">${esc(why)}</p>${back}${next}</div>
     </div>
   </main>`;
@@ -126,7 +98,7 @@ function namesStep(setup) {
   const hostField = setup.hostPlays
     ? `<label class="field" for="host-name">Your name<input id="host-name" data-field="host" maxlength="20" autocomplete="off" enterkeyhint="done" value="${esc(setup.hostName)}"></label>`
     : '';
-  return `<button type="button" class="f-btn f-btn--secondary host-toggle" data-act="host" aria-pressed="${setup.hostPlays ? 'true' : 'false'}"><span class="box" aria-hidden="true"></span>I’m playing too</button>
+  return `<label class="f-toggle host-toggle"><input type="checkbox" role="switch" data-field="host-plays" ${setup.hostPlays ? 'checked' : ''}><span>I’m playing too</span></label>
     ${hostField}
     ${guests ? `<ul class="seats" aria-label="Players">${guests}</ul>` : ''}
     <div class="add-row">
@@ -179,19 +151,8 @@ function script() {
   if (view.beat === 'cover') {
     return { say: 'Your bid is in. Pass the phone on.', note: 'Tap Next player once they have it.', primary: 'Next player', act: 'next-player' };
   }
-  const reveal = game.reveal;
-  const bidder = nameOf(reveal.bid.playerId);
-  const caller = nameOf(reveal.challengerId);
-  const loser = nameOf(reveal.loserId);
-  const left = game.dice[reveal.loserId].length - 1;
-  const loss = left <= 0 ? `${loser} is out.` : `${loser} loses a die.`;
-  const counted = `${reveal.actual} ${faceName(reveal.actual, reveal.bid.face)}${reveal.bid.face === 1 ? '' : ', counting ones'}`;
-  return {
-    say: reveal.bidTrue ? `${caller} called liar. The bid was right.` : `${caller} called liar. The bid was too high.`,
-    note: `${bidder} bid ${bidWords(reveal.bid)}. The table has ${counted}. ${loss}`,
-    primary: 'Next round',
-    act: 'continue',
-  };
+  const lines = revealLines(game, nameOf);
+  return { say: lines.say, note: lines.note, primary: 'Next round', act: 'continue' };
 }
 
 function playScreen() {
@@ -217,7 +178,8 @@ function playScreen() {
     ? `<p class="lede">${esc(nameOf(game.bid.playerId))} bid ${bidWords(game.bid)}.</p>`
     : '';
   const call = view.beat === 'turn' && game.bid
-    ? `<button type="button" class="f-btn ${line.act === 'raise' && suggestedBid(game) ? 'f-btn--secondary' : 'f-btn--primary'}" data-act="call">Call liar</button>`
+    ? `<div class="calls"><button type="button" class="f-btn ${line.act === 'raise' && suggestedBid(game) ? 'f-btn--secondary' : 'f-btn--primary'}" data-act="call">Call liar</button>
+      <button type="button" class="f-btn f-btn--secondary" data-act="calza">Call exact</button></div>`
     : '';
   const label = turn && view.pick ? `Bid ${bidWords(view.pick)}` : line.primary;
   const primary = turn && !canRaise
@@ -231,21 +193,18 @@ function playScreen() {
   const secondary = line.secondary
     ? `<button type="button" class="f-btn f-btn--secondary" data-act="${line.secondaryAct}">${esc(line.secondary)}</button>`
     : '';
-  const menu = view.menu ? `<section class="f-box sheet" aria-label="Menu">
-      <button type="button" class="f-btn f-btn--secondary" data-act="how">How to play</button>
-      <button type="button" class="f-btn f-btn--danger" data-act="end">End game</button>
-    </section>` : '';
-  const dock = view.menu ? '' : `<div class="dock">${why}${primary}${call}${secondary}</div>`;
-  const menuButton = `<button type="button" class="f-btn f-btn--secondary mini menu-toggle" data-act="menu" aria-expanded="${view.menu ? 'true' : 'false'}">${view.menu ? 'Close' : 'Menu'}</button>`;
+  const dock = `<div class="dock">${why}${primary}${call}${secondary}</div>`;
+  const palifico = game.palifico
+    ? `<p class="lede palifico">Palifico round: ${esc(nameOf(game.palifico))} is down to one die. Ones aren’t wild, and every bid keeps the first face.</p>`
+    : '';
   return `<main id="main" class="f-wrap f-wrap--play under-head">
     <div class="f-pane f-pane--lead">
-      <div class="round-row"><p class="progress">Round ${game.round}</p>${menuButton}</div>
-      <section class="f-hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}</section>
+      <div class="round-row f-playbar"><p class="progress">Round ${game.round}</p></div>
+      <section class="f-hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}${palifico}</section>
       ${dice}
       ${qr}
     </div>
     <div class="f-pane f-pane--side">
-      ${menu}
       ${countsHtml(game)}
       <p class="note">${esc(line.note)}</p>
       ${bidder}
@@ -259,8 +218,14 @@ function bidControls(game) {
   const pick = view.pick || suggestedBid(game) || { qty: 1, face: 2 };
   view.pick = pick;
   const total = totalDice(game);
-  const opening = game.bid ? '' : '<p class="bid-now">No bid yet. Start with any number and face.</p>';
-  const faces = [1, 2, 3, 4, 5, 6].map((face) => `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}">${dieHtml(face, { small: true, hidden: true })}${esc(faceName(2, face))}</button>`).join('');
+  const locked = game.palifico && game.bid ? game.bid.face : 0; // a palifico round keeps the first face
+  let opening = '';
+  if (!game.bid) opening = `<p class="bid-now">${game.palifico ? 'You open this palifico round, so you pick the face. Ones aren’t wild.' : 'No bid yet. Start with any number and face except ones.'}</p>`;
+  else if (locked) opening = `<p class="bid-now">Palifico: keep the face, bid more ${esc(faceName(2, locked))}.</p>`;
+  const faces = [1, 2, 3, 4, 5, 6].map((face) => {
+    const off = (locked && face !== locked) || (!game.bid && face === 1 && !game.palifico);
+    return `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}" ${off ? 'disabled' : ''}>${dieHtml(face, { small: true, hidden: true })}${esc(faceName(2, face))}</button>`;
+  }).join('');
   return `<div class="bidder">
     ${opening}
     <div class="stepper">
@@ -276,8 +241,9 @@ function overScreen() {
   const game = view.game;
   const winner = nameOf(game.winnerId);
   const cups = `<ul class="cups" aria-label="Final cups">${game.players.map((player) => `<li><span>${esc(player.name)}</span>${game.dice[player.id].length ? diceHtml(game.dice[player.id]) : '<span class="out">Out</span>'}</li>`).join('')}</ul>`;
-  return `<main id="main" class="f-wrap under-head">
+  return `<main id="main" class="f-wrap f-wrap--play under-head">
     <div class="f-pane f-pane--lead">
+      <div class="round-row f-playbar"><p class="progress">Game over</p></div>
       <section class="f-hero">
         <h1 class="wordmark" tabindex="-1">${esc(winner)} wins</h1>
         <p class="lede">Last cup still standing.</p>
@@ -331,13 +297,14 @@ function render(focus) {
   const key = focusKey(document.activeElement);
   const before = shownPage;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = matchMedia('(prefers-color-scheme: dark)').matches ? '#171613' : '#F4EFE6';
-  if (!cupOnly && online.showing) {
+  if (meta && !document.documentElement.dataset.theme) meta.content = matchMedia('(prefers-color-scheme: dark)').matches ? '#171613' : '#F4EFE6';
+  if (!cupOnly && online.showing && view.screen !== 'how') {
     online.draw(root);
     shownPage = 'online';
     return;
   }
   root.innerHTML = cupOnly ? cupScreen(cupOnly) : screenHtml();
+  if (!cupOnly) mountPlayMenu();
   shownPage = pageKey();
   if (focus === 'none') return;
   const target = (focus && root.querySelector(focus)) || (key && before === shownPage && root.querySelector(key));
@@ -351,10 +318,10 @@ const HOW_STEPS = [
   'Everyone starts with 5 dice. Only you can see yours.',
   'On your turn, guess how many dice on the whole table show one face. Ones are wild, so they count as that face too.',
   'Pick a number with <strong>Fewer</strong> and <strong>More</strong>, tap a face, then tap the bid button, such as <strong>Bid 4 fives</strong>.',
-  'Each bid must go higher: more dice, or the same number of a higher face.',
-  'If you think the last bid is too high, tap <strong>Call liar</strong> instead. Every cup is shown.',
-  'If the table has fewer than the bid, the bidder loses a die. If not, the caller loses one.',
-  'Tap <strong>Next round</strong>. Everyone rolls again, and the player after the one who lost a die bids first.',
+  'Each bid must go higher: more dice, or the same number of a higher face. The first bid of a round can be any face except ones.',
+  'If you think the last bid is too high, tap <strong>Call liar</strong> instead. Every cup is shown. If the table has fewer than the bid, the bidder loses a die. If not, the caller loses one.',
+  'If you think the last bid is exactly right, tap <strong>Call exact</strong> (Calza in the real game). If the table has exactly that many, you win a die back, up to the 5 you started with. If it has more or fewer, you lose a die.',
+  'Tap <strong>Next round</strong>. Everyone rolls again. The player who lost a die bids first, or the player who called exact, right or wrong.',
 ];
 
 function howScreen() {
@@ -371,7 +338,8 @@ function howScreen() {
       </ul>
       <ol class="rules how-steps">${HOW_STEPS.map((step) => `<li>${step}</li>`).join('')}</ol>
       <p class="note">For example, Sam bids 4 fives. You have two fives and a one, so you bid 5 fives. Ana calls liar. The table has 6 fives counting ones, so Ana loses a die.</p>
-      <p class="note">Bids on ones work differently, because ones aren’t wild then. To switch to ones, bid at least half as many dice, rounded up. To switch back, bid more than twice as many.</p>
+      <p class="note">Bids on ones work differently, because ones aren’t wild then. You can’t open a round on ones. To switch to ones, bid at least half as many dice, rounded up. To switch back, bid more than twice as many.</p>
+      <p class="note">Palifico: once per game, when you are down to one die and at least three players are still in, the next round is palifico. You bid first, ones aren’t wild, and everyone must keep your face, so bids only raise the number. A player on one die can’t change the face either.</p>
       <p class="lede">Lose your last die and you’re out. The last player with dice wins.</p>
       <div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="how-back">${back}</button></div>
     </div>
@@ -400,12 +368,114 @@ function commitGuest() {
   render('#guest-name');
 }
 
+// ---- navigation: Back, the leave guard and the Host menu (js/play.js) ----
+
+// Back steps back through the screens (setup steps, How to play, the table) and closes the menu first; it never drops a game.
+const stack = backStack({ onBack: (depth, screen) => backTo(depth, screen) });
+// The logo and the Game Night link ask before leaving a game in progress (it is saved, so Resume brings it back).
+guardLeave({
+  inProgress: () => {
+    if (cupOnly) return false;
+    if (online.showing) return online.inPlay;
+    return Boolean(view.game) && view.game.phase !== 'done' && view.screen !== 'home';
+  },
+  // the logo goes to the home screen; in a room it leaves the room screen (the seat is kept), which ends at goHome too
+  goHome: async () => { if (online.showing) online.back(); else await goHome(); },
+});
+
+// Bluff Dice has no game settings, so no Settings item on one phone. Play again is offered once there is a winner.
+const MENU = {
+  items: ['home', 'newRound', 'help', 'end'],
+  labels: { newRound: 'Play again' },
+  hints: { newRound: 'Same players, new dice' },
+};
+
+function backTo(depth, screen) {
+  if (online.showing) {
+    if (online.inPlay) { stack.push('online'); document.querySelector('.f-menu-btn')?.click(); } else online.back();
+    return;
+  }
+  if (depth === 0) {
+    view.screen = 'home';
+  } else if (screen === 'setup') {
+    view.screen = 'setup';
+    view.setup.step = Math.max(0, Math.min(2, depth - 1));
+  } else if (screen === 'how') {
+    view.screen = 'how';
+  } else if (screen === 'play' && view.game) {
+    view.screen = view.game.phase === 'done' ? 'over' : 'play';
+  } else {
+    view.screen = 'home';
+  }
+  render();
+}
+
+// An on-screen Back button is the browser's Back, so history and screens stay in step.
+const goBack = (fallback) => {
+  if (stack.depth > 0) history.back();
+  else { view.screen = fallback; render(); }
+};
+
+function openHelp() {
+  if (view.screen === 'how') return;
+  view.howFrom = view.screen;
+  stack.push('how');
+  view.screen = 'how';
+  render();
+}
+
+async function goHome() {
+  await stack.reset();
+  view.screen = 'home';
+  render();
+}
+
+async function endGame() {
+  saved.clear();
+  view.game = null;
+  view.setup = blankSetup();
+  await stack.reset();
+  view.screen = 'home';
+  render();
+}
+
+// Same players, new dice. Settings are the table (players and seats), so there is nothing else to carry over.
+async function playAgain() {
+  const dealt = createGame(view.game.players, rng());
+  if (!dealt.ok) return;
+  view.game = dealt.state;
+  view.beat = 'handoff';
+  view.look = 'pass';
+  view.pick = null;
+  save();
+  await stack.reset();
+  stack.push('play');
+  view.screen = 'play';
+  render();
+}
+
+function mountPlayMenu() {
+  const mount = document.querySelector('#app .f-playbar');
+  if (!mount) return;
+  mountMenu({
+    mount, config: MENU, stack,
+    ctx: () => ({ inProgress: view.game?.phase !== 'done', roundOver: view.screen === 'over' }),
+    on: { home: goHome, newRound: playAgain, help: openHelp, end: endGame },
+  });
+}
+
+function resume() {
+  const data = saved.load();
+  if (!data) { view.screen = 'setup'; return; }
+  Object.assign(view, fresh(), data, { screen: 'play' });
+  view.setup = { ...blankSetup(), ...data.setup };
+  stack.push('play');
+}
+
 function onClick(event) {
   const button = event.target.closest('[data-act]');
   if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return;
   const act = button.dataset.act;
-  // The top bar's Help opens How to play in the page (without JavaScript, and in a room, it goes to /help).
-  if (act === 'how' && online.showing) return;
   if (button.tagName === 'A') event.preventDefault();
   let focus;
   if (act === 'hide-cup') {
@@ -414,35 +484,33 @@ function onClick(event) {
     return;
   }
   if (act === 'online') {
+    stack.push('online');
     online.open();
     return;
   }
-  if (act === 'start') {
-    view.screen = 'setup';
-    view.setup.step = 0;
-    view.setup.error = '';
-  } else if (act === 'host') {
-    view.setup.hostPlays = !view.setup.hostPlays;
-    view.setup.error = '';
+  if (act === 'resume') {
+    resume();
+  } else if (act === 'start') {
+    saved.clear();
+    view = { ...fresh(), screen: 'setup' };
+    stack.push('setup');
   } else if (act === 'add') {
     commitGuest();
     return;
   } else if (act === 'remove') {
     view.setup = removeGuest(view.setup, button.dataset.id);
   } else if (act === 'back') {
-    view.setup.step = Math.max(0, view.setup.step - 1);
-    view.setup.error = '';
+    goBack('home');
+    return;
   } else if (act === 'setup-next') {
     const problem = problemFor(view.setup, view.setup.step);
     if (problem) {
       view.setup.error = problem;
-    } else if (view.setup.step === 0) {
-      view.setup.seats = seatsForTable(view.setup);
-      view.setup.step = 1;
-      view.setup.error = '';
     } else {
-      view.setup.step = 2;
+      if (view.setup.step === 0) view.setup.seats = seatsForTable(view.setup);
+      view.setup.step += 1;
       view.setup.error = '';
+      stack.push('setup');
     }
   } else if (act === 'move') {
     const index = Number(button.dataset.index);
@@ -452,18 +520,19 @@ function onClick(event) {
     const moved = index + delta;
     const edge = moved === 0 || moved === view.setup.seats.length - 1;
     focus = `[data-act="move"][data-index="${moved}"][data-delta="${edge ? -delta : delta}"]`;
-  } else if (act === 'deal' || act === 'again') {
-    const players = act === 'again' ? view.game.players : view.setup.seats;
-    const dealt = createGame(players, rng());
+  } else if (act === 'deal') {
+    const dealt = createGame(view.setup.seats, rng());
     if (!dealt.ok) {
       view.setup.error = dealt.error;
     } else {
       view.game = dealt.state;
-      view.screen = 'play';
       view.beat = 'handoff';
       view.look = 'pass';
       view.pick = null;
-      view.menu = false;
+      save();
+      // The setup entries go: Back from the table returns home (with Resume), not to a setup with no game behind it.
+      stack.reset().then(() => { stack.push('play'); view.screen = 'play'; render(); });
+      return;
     }
   } else if (act === 'have') {
     view.beat = 'turn';
@@ -490,8 +559,8 @@ function onClick(event) {
       view.pick = null;
       view.beat = view.look === 'pass' ? 'cover' : 'handoff';
     }
-  } else if (act === 'call') {
-    const called = challenge(view.game, view.game.turn);
+  } else if (act === 'call' || act === 'calza') {
+    const called = (act === 'calza' ? calza : challenge)(view.game, view.game.turn);
     if (called.ok) {
       view.game = called.state;
       view.beat = 'result';
@@ -515,24 +584,18 @@ function onClick(event) {
     view.beat = 'handoff';
     view.look = 'pass';
     view.pick = null;
-  } else if (act === 'how') {
-    if (view.screen !== 'how') view.howFrom = view.screen;
-    view.screen = 'how';
-    view.menu = false;
   } else if (act === 'how-back') {
-    view.screen = view.howFrom || 'home';
-  } else if (act === 'menu') {
-    view.menu = !view.menu;
-  } else if (act === 'end') {
-    view.screen = 'setup';
-    view.setup.step = 2;
-    view.game = null;
-    view.menu = false;
-    view.beat = 'handoff';
+    goBack(view.howFrom || 'home');
+    return;
+  } else if (act === 'again') {
+    playAgain();
+    return;
   } else if (act === 'retake') {
-    view.screen = 'setup';
     view.setup.step = 0;
     view.game = null;
+    saved.clear();
+    stack.reset().then(() => { stack.push('setup'); view.screen = 'setup'; render(); });
+    return;
   } else if (act === 'copy') {
     const url = button.dataset.url || '';
     const note = document.querySelector('#copy-note');
@@ -551,7 +614,7 @@ function onClick(event) {
 
 function onInput(event) {
   const field = event.target.dataset.field;
-  if (!field) return;
+  if (!field || field === 'host-plays') return;
   if (field === 'host') view.setup.hostName = event.target.value;
   if (field === 'guest') view.setup.draft = event.target.value;
   view.setup.error = '';
@@ -563,18 +626,41 @@ function onInput(event) {
 }
 
 document.addEventListener('click', onClick);
-// The static top bar's Help opens How to play in place, so a game in progress isn't lost.
-if (!cupOnly) document.querySelector('.f-header-help')?.setAttribute('data-act', 'how');
-startMascot();
 document.addEventListener('input', onInput);
+// "I'm playing too" is a switch (the kit's .f-toggle), so it is a change, not a click.
+document.addEventListener('change', (event) => {
+  if (event.target.dataset?.field !== 'host-plays') return;
+  view.setup.hostPlays = event.target.checked;
+  view.setup.error = '';
+  save();
+  render('[data-field="host-plays"]');
+});
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' && event.target.dataset?.field === 'guest') {
     event.preventDefault();
     commitGuest();
   }
 });
+// The static top bar's Help opens How to play in place, so a game in progress isn't lost (in a room too).
+if (!cupOnly) {
+  document.querySelector('.f-header-help')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (online.showing) online.how();
+    else openHelp();
+  });
+}
+startMascot();
 
-if (!cupOnly) online.init(() => render());
+if (!cupOnly) {
+  online.init({
+    show: () => render(),
+    redraw: () => render(),
+    home: goHome,
+    how: () => { view.howFrom = 'online'; stack.push('how'); view.screen = 'how'; render(); },
+    stack,
+  });
+  if (online.showing) stack.push('online');
+}
 render('none');
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

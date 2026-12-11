@@ -4,11 +4,12 @@ import './icons.js';
 import * as R from './rules.js';
 import { newTable, reduce, viewFor, scoreTotal, midStamper, fixMessage, describeTable } from './table.js';
 import { TAKEOVER_MS, takeoverBar } from './room.js';
-import { qrSvg, joinUrl } from './qr.js';
+import { joinUrl } from './qr.js';
 import { wakeReconnect } from './wake.js';
-import { morePillHtml, morphFrom, morphBack } from './more-pill.js';
 import * as device from '../rooms/device.js';
 import { settingsPanel } from '../rooms/lobby.js';
+import { h, hostStep, joinStep, lobbyView, codeCard, MSG } from '../rooms/views.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, settingsSheet, confirmSheet } from './play.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 
@@ -23,16 +24,20 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
   del: (k) => { try { localStorage.removeItem(k); } catch { /* private mode */ } },
 };
-const K = { local: 'brass.local', last: 'brass.last', host: (c) => `brass.host.${c}`, seat: (c) => `brass.seat.${c}`, name: 'brass.name', sel: 'brass.sel' };
+// The one-phone table: saved after every move (kit savedGame), 3 days not 12 hours, because a Brass game can run long.
+// A table an older version saved under brass.local moves over once.
+const saved = savedGame({ key: 'brass-wallet', version: 1, maxAgeMs: 3 * 24 * 60 * 60 * 1000 });
+const K = { local: 'brass.local', last: 'brass.last', host: (c) => `brass.host.${c}`, seat: (c) => `brass.seat.${c}`, name: 'brass.name', sel: 'brass.sel', paused: 'brass.paused' };
 const icon = (id, cls = '') => `<svg class="i ${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const ordinal = (n) => ['1st', '2nd', '3rd', '4th'][n - 1] || `${n}th`;
 const clock = (t) => { const d = new Date(t); const m = String(d.getMinutes()).padStart(2, '0'); return `${d.getHours() % 12 || 12}:${m}`; };
 const money = R.fmtMoney;
 
 // ---- state -------------------------------------------------------------------------------------------------------------
-const A = { page: 'start', mode: null, code: '', view: null, sel: null, sheet: null, conn: false, lobby: null, err: '', flash: '', draft: {}, qr: false, busy: false, got: 0 };
+const A = { page: 'start', mode: null, code: '', view: null, sel: null, sheet: null, conn: false, lobby: null, err: '', flash: '', draft: {}, busy: false, got: 0, pendingName: null, linkCode: '' };
 let T = null; // local table (pass-and-play)
-let ws = null, timer = null, tries = 0, stopWake = null, wanted = false, hostSeated = false;
+let ws = null, timer = null, tries = 0, stopWake = null, wanted = false, hostSeated = false, gotOpen = false;
+let settings = null; // the open phone-settings sheet, refilled when the room sends a new view
 
 const seatOf = (id) => A.view?.seats.find((s) => s.id === id);
 const me = () => A.view?.me;
@@ -43,7 +48,12 @@ const canControl = (s) => !!s && ((me().host && s.where === 'local') || me().sea
 function flash(msg) { A.flash = msg; render(); clearTimeout(flash.t); flash.t = setTimeout(() => { A.flash = ''; render(); }, 4500); }
 
 // ---- transport ---------------------------------------------------------------------------------------------------------
-function saveLocal() { store.set(K.local, JSON.stringify(T)); }
+function saveLocal() { saved.save(T); }
+function migrateLocal() {
+  const old = store.get(K.local); if (!old) return;
+  if (!saved.has()) { try { saved.save(JSON.parse(old)); } catch { /* unreadable: drop it */ } }
+  store.del(K.local);
+}
 function localView() { A.view = viewFor(T, { host: true }); }
 // Each change carries a message id, so the table applies it once (see midStamper in table.js).
 const newMid = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), (b) => b.toString(36).padStart(2, '0')).join('');
@@ -68,7 +78,7 @@ function connect() {
   const s = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/${code}`);
   ws = s;
   s.onopen = () => {
-    tries = 0; A.conn = true;
+    tries = 0; A.conn = true; gotOpen = true;
     const hostKey = store.get(K.host(code));
     const seat = (() => { try { return JSON.parse(store.get(K.seat(code)) || 'null'); } catch { return null; } })();
     if (hostKey) s.send(JSON.stringify({ type: 'hello', hostKey }));
@@ -80,19 +90,45 @@ function connect() {
     let m; try { m = JSON.parse(ev.data); } catch { return; }
     if (s !== ws) return;
     if (m.type === 'view') onView(m.view);
-    else if (m.type === 'lobby') { A.lobby = m; if (A.page === 'help') A.back = 'join'; else A.page = 'join'; render(); }
-    else if (m.type === 'joined') { store.set(K.seat(code), JSON.stringify({ seatId: m.seatId, token: m.token })); store.set(K.last, code); A.err = ''; }
+    else if (m.type === 'lobby') onLobby(m);
+    else if (m.type === 'joined') { store.set(K.seat(code), JSON.stringify({ seatId: m.seatId, token: m.token })); store.set(K.last, code); A.err = ''; A.pendingName = null; }
     else if (m.type === 'host') { store.set(K.host(code), m.hostKey); store.del(K.seat(code)); flash('You’re the Host now. The seats from the Host phone are on this phone.'); }
-    else if (m.type === 'error') { if (A.page === 'join') { A.err = m.error; render(); } else flash(m.error); }
+    else if (m.type === 'error') onError(m.error);
     else if (m.type === 'fatal') {
       if (m.clear) { store.del(K.seat(code)); store.del(K.host(code)); }
       leaveRoom(m.error);
     }
   };
-  s.onclose = () => { if (s !== ws || !wanted) return; A.conn = false; render(); timer = setTimeout(connect, Math.min(8000, 400 * 2 ** tries++)); };
+  s.onclose = () => {
+    if (s !== ws || !wanted) return; A.conn = false;
+    if (!gotOpen && tries >= 3) { leaveRoom(MSG.notFound(code)); return; } // never got in: the room is gone
+    render(); timer = setTimeout(connect, Math.min(8000, 400 * 2 ** tries++)); };
+}
+// What the table said about itself before this phone sat down: who is in, and which seats are open.
+// A name typed on the join step sits at the table straight away, unless a seat is open (then the phone picks one).
+function onLobby(m) {
+  A.lobby = m;
+  if (A.pendingName != null && !m.open.length) {
+    if (m.started) return backToJoin(MSG.started);
+    return doJoin(undefined, A.pendingName);
+  }
+  if (m.started && !m.open.length) return backToJoin(MSG.started);
+  if (A.pendingName != null) { A.draft.name = A.pendingName; A.pendingName = null; }
+  if (A.page === 'help') render(); else { A.page = 'join'; render(); }
+}
+function onError(error) {
+  if (A.pendingName != null) return backToJoin(error); // the table would not seat the name typed on the join step (full, started)
+  if (A.page === 'join') { A.err = error; return render(); }
+  flash(error);
+}
+// Back to the join step with a message (the room is not found, full or started): the socket is dropped.
+function backToJoin(error) {
+  wanted = false; closeSocket(); A.mode = null; A.conn = false; A.pendingName = null; A.err = error; A.busy = false;
+  A.page = 'joinstep';
+  render();
 }
 function openRoom(code) {
-  A.mode = 'room'; A.code = code; wanted = true; hostSeated = false; A.conn = false;
+  A.mode = 'room'; A.code = code; wanted = true; hostSeated = false; A.conn = false; gotOpen = false;
   if (!stopWake) stopWake = wakeReconnect({ getSocket: () => ws, isStopped: () => !wanted, reconnect: () => { clearTimeout(timer); tries = 0; connect(); } });
   connect();
 }
@@ -104,11 +140,15 @@ function leaveTable() {
     ws.send(JSON.stringify(stampMid({ type: 'leave' })));
     store.del(K.seat(A.code));
   }
-  leaveRoom();
+  return leaveRoom();
 }
-function leaveRoom(error = '') {
-  wanted = false; closeSocket(); A.mode = null; A.view = null; A.page = 'start'; A.err = error; A.conn = false; A.sheet = null; T = null; store.del(K.last);
-  try { history.replaceState(null, '', '/'); } catch { /* sandboxed */ }
+async function leaveRoom(error = '') {
+  wanted = false; closeSocket(); A.mode = null; A.view = null; A.err = error; A.conn = false; A.pendingName = null; T = null; store.del(K.last); store.del(K.paused);
+  A.sheet = null;
+  await resetHistory();
+  A.page = 'start';
+  try { history.replaceState(history.state, '', '/'); } catch { /* sandboxed */ }
+  device.awake(false);
   render();
 }
 // The seat whose turn it is: the first seat in the turn order that hasn't ended its turn.
@@ -117,11 +157,13 @@ function onView(v) {
   const was = A.view?.phase;
   // A short buzz when the turn comes to this player's own phone (the host phone holds every local seat, so it stays quiet).
   if (!v.me.host && v.me.seatId && turnOf(v) === v.me.seatId && turnOf(A.view) !== v.me.seatId) device.buzz([60, 40, 60]);
-  A.view = v; A.got = Date.now(); if (A.page === 'help') A.back = 'table'; else A.page = A.page === 'log' ? 'log' : 'table'; A.err = '';
+  A.view = v; A.got = Date.now(); A.err = ''; A.pendingName = null;
+  if (!['table', 'log', 'help'].includes(A.page)) { A.page = 'table'; enter('table'); }
   if (me().host && v.seats.length === 0 && v.phase === 'setup' && !hostSeated) { hostSeated = true; send({ type: 'addSeat', name: store.get(K.name) || '', isHost: true }); }
   if (!A.sel || !seatOf(A.sel) || (was === 'setup' && v.phase === 'turns')) A.sel = defaultSeat()?.id ?? null;
-  store.set(K.last, A.code);
+  store.set(K.last, A.code); store.del(K.paused);
   render();
+  settings?.refill?.();
 }
 function defaultSeat() {
   const v = A.view; if (!v) return null;
@@ -130,33 +172,94 @@ function defaultSeat() {
   return cur || v.seats.find((s) => s.where === 'local') || v.seats[0];
 }
 
-async function startTable() {
-  if (A.busy) return; A.busy = true; A.err = ''; render();
+// Make a room: the Host's name is saved, the room is made, and the first view of it opens the table.
+async function startTable(name) {
+  if (A.busy) return; A.busy = true; A.err = ''; store.set(K.name, name); render();
   try {
     const res = await fetch('/api/create', { method: 'POST' });
     if (!res.ok) throw new Error('create');
     const { code, hostKey } = await res.json();
     store.set(K.host(code), hostKey);
-    try { history.replaceState(null, '', `/?room=${code}`); } catch { /* sandboxed */ }
+    try { history.replaceState(history.state, '', `/?room=${code}`); } catch { /* sandboxed */ }
     A.busy = false; openRoom(code);
-  } catch { A.busy = false; A.err = 'Can’t reach the server. Check your connection, or play on this phone.'; render(); }
+  } catch { A.busy = false; A.err = MSG.noRoom; render(); }
 }
 function startLocal(resume) {
-  if (resume) { try { T = JSON.parse(store.get(K.local)); } catch { T = null; } }
+  if (resume) T = saved.load(); else T = null;
   if (!T) { T = newTable(); reduce(T, { host: true }, { type: 'addSeat', name: store.get(K.name) || '', isHost: true }, Math.random, Date.now()); }
-  A.mode = 'local'; A.code = ''; A.page = 'table'; A.sel = null; saveLocal(); localView(); A.sel = (resume && seatOf(store.get(K.sel))?.id) || defaultSeat()?.id; render();
+  A.mode = 'local'; A.code = ''; A.page = 'table'; A.sel = null; saveLocal(); localView(); A.sel = (resume && seatOf(store.get(K.sel))?.id) || defaultSeat()?.id;
+  enter('table'); render();
 }
-async function joinCode(raw) {
+// The join step: the code is checked, the name is kept, and the table seats it as soon as it answers (see onLobby).
+async function joinCode(raw, name) {
   const code = String(raw || '').toUpperCase().replace(/[^A-Z]/g, '');
-  if (code.length !== 4) { A.err = 'A room code has 4 letters.'; return render(); }
-  A.busy = true; A.err = ''; render();
+  A.busy = true; A.err = ''; A.pendingName = name; store.set(K.name, name); render();
   try {
     const res = await fetch(`/api/room/${code}`);
     A.busy = false;
-    if (!res.ok) { A.err = 'No game has that room code. Ask the Host to check it.'; return render(); }
-  } catch { A.busy = false; A.err = 'Can’t reach the server. Check your connection.'; return render(); }
+    if (!res.ok) { A.pendingName = null; A.err = MSG.notFound(code); return render(); }
+  } catch { A.busy = false; A.pendingName = null; A.err = MSG.offline; return render(); }
+  A.linkCode = A.linkCode && A.linkCode === code ? code : '';
   openRoom(code);
 }
+
+// ---- Back, history and leaving ------------------------------------------------------------------------------------------
+// Every screen after home adds a history entry, and every open sheet holds one, so Back closes the sheet, then steps to the
+// screen before; it never drops a table (kit backStack, js/play.js).
+const stack = backStack({ onBack: (depth, screen) => backTo(depth, screen) });
+let releasing = Promise.resolve(); // the history entry of a closing sheet is still going: wait before the next push or reset
+const settled = () => releasing;
+let sheetNow = null, release = null;
+Object.defineProperty(A, 'sheet', {
+  enumerable: true,
+  get: () => sheetNow,
+  set(v) {
+    const was = !!sheetNow; sheetNow = v;
+    if (v && !was) release = stack.layer(() => { release = null; sheetNow = null; render(); });
+    else if (!v && was && release) { const r = release; release = null; releasing = r(); }
+  },
+});
+async function resetHistory() { await settled(); await stack.reset(); }
+// A screen the player opens: one history entry, so Back returns to the one before.
+async function go(page) {
+  if (page === A.page) return;
+  await settled();
+  stack.push(page); A.page = page; A.err = ''; render(); scrollTo(0, 0);
+}
+// A game's first screen: the history is reset to the page the game was opened on, so Back from it reaches home, never a blank page.
+async function enter(page) { await resetHistory(); stack.push(page); }
+const goBack = () => { if (stack.depth > 0) history.back(); else { A.page = A.view ? 'table' : 'start'; render(); } };
+const SCREENS = { table: () => !!A.view, log: () => !!A.view, help: () => true, host: () => true, joinstep: () => true };
+function backTo(depth, screen) {
+  if (A.view && (!screen || depth === 0)) {
+    // Back out of the table itself: a room stays open (its Menu opens), a one-phone table is saved and home offers it back.
+    if (A.mode === 'room') { A.page = 'table'; stack.push('table'); render(); document.querySelector('.f-menu-btn')?.click(); return; }
+    return goHome();
+  }
+  A.page = screen && SCREENS[screen]?.() ? screen : 'start'; A.err = ''; render();
+}
+// Kit sheets (the Menu, Settings, a confirm step) that the screen underneath no longer belongs to.
+function closeKitSheets() { for (const d of document.querySelectorAll('dialog.f-sheet[open]')) { d.close(); d.remove(); } settings = null; }
+// Home, keeping what home offers: a one-phone table (Resume) and a room this phone sits in (Rejoin; its seat is kept).
+async function goHome() {
+  if (A.mode === 'room' && A.code) store.set(K.paused, A.code);
+  store.del(K.last);
+  wanted = false; closeSocket(); clearTimeout(hostTimer);
+  A.mode = null; A.view = null; A.err = ''; A.conn = false; A.pendingName = null; A.sheet = null; T = null;
+  await resetHistory();
+  closeKitSheets(); A.page = 'start';
+  try { history.replaceState(history.state, '', '/'); } catch { /* sandboxed */ }
+  device.awake(false);
+  render();
+}
+// End the one-phone game: the table and its save go.
+async function endLocal() {
+  saved.clear(); store.del(K.sel); T = null; A.mode = null; A.view = null; A.sel = null; A.sheet = null;
+  await resetHistory(); closeKitSheets(); A.page = 'start'; device.awake(false); render();
+}
+const askLeave = (o) => confirmSheet({ ...o, stack });
+// The header logo and the Game Night link ask first while a table is open. The logo's own page is this page: it goes home in place.
+const leaveWin = { location: { set href(u) { let same = false; try { same = new URL(u, location.href).origin === location.origin; } catch { /* odd link */ } if (same) goHome(); else location.href = u; } } };
 
 // ---- take over as host --------------------------------------------------------------------------------------------------
 // A player on their own phone sees this when the host phone drops. After a short wait they can take over: the seats on the
@@ -176,67 +279,98 @@ function hostBar(v) {
 }
 
 // ---- screens -----------------------------------------------------------------------------------------------------------
-const dock = (inner) => `<div class="dock">${inner}</div>`;
-// Table screens (setup, wallet, end of round, scoring, game over): the Menu pill sits at the top of the dock.
-const tableDock = (inner = '') => dock(morePillHtml({ label: 'Menu', act: 'more', open: A.sheet?.kind === 'more' }) + inner);
-const qrBox = (code) => `<div class="qrbox">${qrSvg(joinUrl(location.origin, code), 'QR code to join room ' + code)}</div>`;
+const dock = (inner) => (inner ? `<div class="dock">${inner}</div>` : '');
+const tableDock = (inner = '') => dock(inner);
+// The shared views are DOM nodes; this page is built from strings. A screen leaves a slot where a view goes, and render()
+// swaps the node in after the markup is set.
+let slots = {};
+const slot = (id, make) => { slots[id] = make; return `<div data-slot="${id}"></div>`; };
 // A screen's body: the lead pane (the thing at hand) and the side pane (the rest). They stack on a phone and sit side by
 // side from 60rem wide, or on a phone held sideways (family.css .f-wrap).
-const panes = (lead, side = '') => `<main id="main" class="f-wrap"><div class="f-pane f-pane--lead">${lead}</div><div class="f-pane f-pane--side">${side}</div></main>`;
-const barHtml = (title, sub, right = '') => `<div class="bar"><div style="flex:1"><h1 class="disp">${esc(title)}</h1><p>${esc(sub)}</p></div>${right}</div>`;
+const panes = (lead, side = '', cls = '') => `<main id="main" class="f-wrap${cls ? ` ${cls}` : ''}"><div class="f-pane f-pane--lead">${lead}</div><div class="f-pane f-pane--side">${side}</div></main>`;
+// The title bar of a table screen. The Host menu (kit mountMenu) takes the slot at its end.
+const barHtml = (title, sub, right = '', menu = true) => `<div class="bar"><div style="flex:1"><h1 class="disp">${esc(title)}</h1><p>${esc(sub)}</p></div>${right}${menu ? '<div class="bar-menu" data-menu-slot></div>' : ''}</div>`;
 
 // The kit's home template (packages/game-kit/home.js): the hero and one action panel, placed like every other game.
-// The short join form sits in the panel, as on Last Letter. How to play lives on /help, behind the top bar's help icon.
+// Entry actions in the standard order: Host a game, Join a game, Play on one phone. A saved table (or a room this phone left
+// through Game home) is offered first, as Resume. How to play lives on /help, behind the top bar's help icon.
+function pausedRoom() {
+  const code = store.get(K.paused);
+  return code && (store.get(K.host(code)) || store.get(K.seat(code))) ? code : null;
+}
 function startScreen() {
-  const saved = store.get(K.local);
-  const join = `<section class="join-box"><p class="grp">Join a game</p><form class="field${A.err && A.page === 'start' ? ' err' : ''}" data-form="join"><input id="code" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Room code" aria-label="Room code" value="${esc(A.draft.code || '')}" data-in="code"><button class="add" type="submit"${A.busy ? ' disabled' : ''}>Join</button></form>
- ${A.err ? `<p class="why err-text" role="alert">${esc(A.err)}</p>` : ''}</section>`;
-  const secondary = [{ label: 'Play on this phone only', act: 'local', note: 'No internet needed. The table is saved on this phone.' }];
-  if (saved) secondary.push({ label: 'Pick up the saved table', act: 'resume' });
+  const table = saved.load();
+  const room = pausedRoom();
+  const resumes = [
+    table ? resumeAction(saved, { label: 'Resume game', note: describeTable(table) }) : null,
+    room ? { label: `Rejoin room ${room}`, act: 'rejoin', note: 'Back to your seat at the table.' } : null,
+  ].filter(Boolean);
+  const hostAct = { label: 'Host a game', act: 'host', note: 'Make a room with a code. Players join on their own phones.' };
   return homeHtml({
     title: 'Brass Wallet',
     tagline: 'Keeps the money straight for your Brass: Birmingham game. The board can stay on the table.',
     players: `For ${R.MIN_PLAYERS} to ${R.MAX_PLAYERS} players. Everyone starts with £${R.START_MONEY} and no income.`,
     mascot: MASCOT,
-    primary: { label: 'Host a game', act: 'create', note: 'Make a room with a code. Players join on their own phones.', attrs: A.busy ? 'disabled' : '' },
-    setup: join,
-    secondary,
+    primary: resumes[0] || hostAct,
+    secondary: [...resumes.slice(1), ...(resumes.length ? [hostAct] : []),
+      { label: 'Join a game', act: 'joinstep', note: 'Type the room code from the Host’s screen.' },
+      { label: 'Play on one phone', act: 'local', note: 'No internet needed. The table is saved on this phone.' }],
   });
 }
 
+// Host a game: one card, "Your name" (Enter submits, in Safari too).
+function hostPage() {
+  return panes(slot('host', () => hostStep({ name: store.get(K.name) || '', busy: A.busy, error: A.err,
+    note: 'Players join on their own phones. You can also add seats on this phone.', onSubmit: (n) => startTable(n), onBack: goBack })), '', 'rm-entrypage');
+}
+// Join a game: the room code (from the link, then only the name) and your name.
+function joinPage() {
+  return panes(slot('join', () => joinStep({ code: A.linkCode || null, codeValue: A.draft.code || '', name: store.get(K.name) || '', busy: A.busy, error: A.err, codeLen: 4,
+    onSubmit: (c, n) => joinCode(c, n), onBack: goBack })), '', 'rm-entrypage');
+}
+// The table has open seats (a player left, or the Host opened one for a phone): pick one, or sit at a new seat.
 function joinScreen() {
   const l = A.lobby || {};
   const open = l.open || [];
-  return `${barHtml('Join table ' + A.code, l.started ? 'The game has started' : 'Pick a name for your seat')}
+  return `${barHtml('Join table ' + A.code, l.started ? 'The game has started' : 'Take an open seat or pick a name', '', false)}
 ${panes(`${open.length ? `<section><p class="grp">Take an open seat</p><ul class="rows">${open.map((o) => `<li><button class="rowmain" data-act="claim" data-seat="${o.id}"><span class="t"><b>${esc(o.name)}</b><span>Open seat</span></span></button></li>`).join('')}</ul></section>` : ''}
- ${l.started && !open.length ? `<p class="sm tint">This game has started and no seat is open. Ask the Host to open one.</p>` : ''}
  ${!l.started ? `<form data-form="name" style="display:grid;gap:var(--s2)"><label class="grp" for="nm">Your name</label><input id="nm" class="well" maxlength="${R.NAME_MAX}" autocomplete="off" value="${esc(A.draft.name ?? store.get(K.name) ?? '')}" data-in="name" placeholder="Your name"></form>` : ''}
  ${A.err ? `<p class="why err-text" role="alert">${esc(A.err)}</p>` : ''}`,
- `<p class="sm"><button class="link" data-act="leave">Back</button></p>`)}${!l.started ? dock(`<button class="f-btn f-btn--primary" data-act="join">Join</button>`) : ''}`;
+ `<button class="f-btn f-btn--secondary" data-act="home">Back</button>`)}${!l.started ? dock(`<button class="f-btn f-btn--primary" data-act="join">Join</button>`) : ''}`;
+}
+// Getting back into a room after a reload or Game home.
+function waitScreen() {
+  return `${barHtml('Back to the table', `Room ${A.code}`, '', false)}${panes(`<p class="sm" role="status">${A.conn ? 'Connected. Getting your seat.' : MSG.lost}</p>`, `<button class="f-btn f-btn--secondary" data-act="home">Game home</button>`)}`;
 }
 
-function setupScreen(v) {
-  const m = me(); const n = v.seats.length;
-  if (!m.host) {
-    return `${barHtml('Table ' + v.code, 'Waiting for the Host to start')}${panes(`<ul class="rows">${v.seats.map((s) => `<li>${tok(s, 's')}<span class="t"><b>${esc(s.name)}${s.id === m.seatId ? ' (you)' : ''}</b><span>${seatWhere(s)}</span></span></li>`).join('')}</ul>`,
- `<p class="sm tint">You’re in. The Host will start once everyone has a seat.</p>`)}${tableDock()}`;
-  }
-  const open = v.seats.find((s) => s.open);
-  let why = '', fix = '';
-  if (n < R.MIN_PLAYERS) { why = 'Add a second player to start.'; fix = `<button class="link" data-act="addSeat">Add a seat on this phone</button>`; }
-  else if (open) { why = `${open.name}’s seat is still open.`; fix = `<button class="link" data-act="menu" data-seat="${open.id}">Seat options</button>`; }
-  const qr = v.code && A.qr ? qrBox(v.code) : '';
-  return `${barHtml('Your table', `${R.MIN_PLAYERS} to ${R.MAX_PLAYERS} players`)}
-${panes(`<ul class="rows">${v.seats.map((s) => `<li>${tok(s, 's')}<span class="t"><b>${esc(s.name)}</b><span>${seatWhere(s)}</span></span><button class="more" data-act="menu" data-seat="${s.id}" aria-label="Seat options for ${esc(s.name)}">${icon('more')}</button></li>`).join('')}</ul>
- ${n < R.MAX_PLAYERS ? `<p><button class="link" data-act="addSeat">${icon('users', 'sm')}Add a seat on this phone</button></p>` : ''}`,
- `${v.code ? `<p class="sm tint" style="display:flex;align-items:center;gap:8px">${icon('qr-f', 'sm')}Players join with code <b style="color:var(--ink);letter-spacing:.08em">${esc(v.code)}</b><button class="link" style="margin-left:auto" data-act="qr">${A.qr ? 'Hide QR code' : 'Show QR code'}</button></p>${qr}`
-   : `<p class="sm tint" style="display:flex;align-items:center;gap:8px">${icon('phone', 'sm')}This table lives on this phone. No code needed.</p>`}
- <p class="xs tint">Pick colours if you like. The first turn order is random.</p>`)}${tableDock(`${why ? `<p class="why" id="why">${esc(why)} ${fix}</p>` : ''}<button class="f-btn f-btn--primary" data-act="start"${why ? ' disabled aria-describedby="why"' : ''}>Start the canal era</button>`)}`;
+const seatColour = (s) => R.colourOf(s.colour);
+// One row of the lobby: the colour, and for the Host the seat's options (rename, colour, move, remove).
+function seatControls(s, host) {
+  const c = seatColour(s);
+  const frag = document.createDocumentFragment();
+  frag.append(h('span', { class: 'tok xs', 'data-colour': s.colour, title: c.label, style: `--tok-bg:${c.css};--tok-rim:${c.css}` }));
+  if (host) frag.append(h('button', { type: 'button', class: 'f-btn f-btn--secondary rm-remove', 'data-act': 'menu', 'data-seat': s.id, 'aria-label': `Seat options for ${s.name}` }, 'Edit'));
+  return frag;
 }
-function seatWhere(s) {
-  if (s.open) return 'Open seat. Waiting for someone to join.';
-  if (s.where === 'local') return s.host ? 'This phone, host' : 'This phone';
-  return s.online ? 'Their own phone' : 'Their own phone, reconnecting…';
+// The lobby: the shared code card, the players, Start. Used by the Host and by every player waiting for the start.
+function setupScreen(v) {
+  const m = me(); const n = v.seats.length; const room = A.mode === 'room';
+  const open = v.seats.find((s) => s.open);
+  const mine = (s) => (m.host ? s.where === 'local' : s.id === m.seatId);
+  const players = v.seats.map((s) => ({ id: s.id, name: s.name, host: room && s.host, me: room && mine(s), away: s.where === 'remote' && !s.open && !s.online, tag: s.open ? 'Open seat' : null, node: seatControls(s, m.host) }));
+  const add = m.host ? h('div', { class: 'rm-add' },
+    n < R.MAX_PLAYERS ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'data-act': 'addSeat' }, 'Add a seat on this phone') : null,
+    h('p', { class: 'rm-note' }, room ? 'Pick colours if you like. The first turn order is random.' : 'This table lives on this phone. No code needed. Pick colours if you like. The first turn order is random.')) : null;
+  const leaveBody = !room ? 'The table on this phone is deleted.' : m.host ? 'The table stays open for the other phones, and a player can take over as Host.' : 'Your seat opens for someone else.';
+  const view = lobbyView({
+    code: v.code, url: v.code ? joinUrl(location.origin, v.code) : '', gameName: 'Brass Wallet', players, min: R.MIN_PLAYERS, max: R.MAX_PLAYERS, isHost: m.host,
+    reason: open ? `${open.name}’s seat is still open. Remove it or give it to a phone.` : null, settings: add,
+    startLabel: 'Start the canal era', onStart: () => send({ type: 'start' }), onLeave: () => (room ? leaveTable() : endLocal()),
+    after: [settingsPanel({ only: PREFS }), h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'data-act': 'help' }, 'How to play')],
+    showCode: !!v.code, countLabel: `Players (${n} of ${R.MAX_PLAYERS})`, askFn: (o) => askLeave({ ...o, title: 'Leave this game?', body: leaveBody }),
+  });
+  // one phone: no code card, so one centred column; a room: the code on the left and what you act on on the right
+  return panes(slot('lead', () => view.querySelector('.rm-lead')), slot('side', () => view.querySelector('.rm-side')), `rm lobby${v.code ? '' : ' rm-entrypage'}`);
 }
 
 const eraName = (v) => (v.era === 'canal' ? 'Canal era' : 'Rail era');
@@ -333,8 +467,8 @@ ${panes(`<div><p class="sm tint">${tie ? 'Tied on VP, so income decides, then mo
 // help.html has the same steps for a phone with no JavaScript.
 const HOW = `<h2 class="f-h3">Start a table</h2>
  <ol class="f-rules">
-  <li>Tap <b>Host a game</b> to make a room with a code. Players join on their own phones, or the Host adds seats with <b>Add a seat on this phone</b>.</li>
-  <li>No signal? Tap <b>Play on this phone only</b>. The table is saved on this phone.</li>
+  <li>Tap <b>Host a game</b> to make a room with a code. Players tap <b>Join a game</b> and type the code, or the Host adds seats with <b>Add a seat on this phone</b>.</li>
+  <li>No signal? Tap <b>Play on one phone</b>. The table is saved on this phone.</li>
   <li>When everyone has a seat, the Host taps <b>Start the canal era</b>. Everyone starts with £${R.START_MONEY} and no income.</li>
  </ol>
  <h2 class="f-h3">Each round</h2>
@@ -357,11 +491,11 @@ const HOW = `<h2 class="f-h3">Start a table</h2>
  </div>`;
 function helpScreen() {
   return panes(`<section class="f-hero hero"><h1 class="disp">How to play</h1><p class="f-lede">Brass Wallet keeps the money for Brass: Birmingham, for 2 to 4 players. The board stays on the table, and you tap what you paid or gained.</p></section>`,
-    `${HOW}<button class="f-btn f-btn--primary" data-act="helpBack">Back</button>`);
+    `${HOW}<button class="f-btn f-btn--primary" data-act="back">Back</button>`);
 }
 
 function logScreen(v) {
-  return `${barHtml('Table log', 'Every change, newest first', `<button class="link q" data-act="page" data-page="table">Back</button>`)}
+  return `${barHtml('Table log', 'Every change, newest first', `<button class="link q" data-act="back">Back</button>`, false)}
 <main id="main" class="f-page"><section class="ledger" style="padding:var(--s2) 0">${logRows(v, null, R.LOG_MAX)}</section></main>`;
 }
 
@@ -378,7 +512,7 @@ function sheetHtml(v) {
   const sh = A.sheet; if (!sh) return '';
   const s = sh.seat && v ? seatOf(sh.seat) : null;
   const fresh = !sh.shown; sh.shown = true;
-  const wrap = (label, body, cls = '') => `<div class="${[fresh ? 'anim' : '', cls].join(' ').trim()}"><div class="scrim" data-act="closeSheet"></div><dialog open class="sheet" style="border:0;color:var(--ink);width:auto;margin:0" aria-modal="true" aria-label="${esc(label)}" tabindex="-1">${body}</dialog></div>`;
+  const wrap = (label, body, cls = '') => `<div class="${[fresh ? 'anim' : '', cls].join(' ').trim()}"><div class="scrim" data-act="closeSheet"></div><dialog open class="sheet" style="color:var(--ink);width:auto;margin:0" aria-modal="true" aria-label="${esc(label)}" tabindex="-1">${body}</dialog></div>`;
   if (sh.kind === 'overwrite') {
     const saved = (() => { try { return describeTable(JSON.parse(store.get(K.local))); } catch { return 'the saved table'; } })();
     return wrap('Start a new table', `<h2 class="disp" style="font-size:var(--xl)">Start a new table?</h2><p class="sm tint">This phone has a saved table: ${esc(saved)}. A new table replaces it, and the saved wallets and log are lost.</p>
@@ -406,15 +540,6 @@ function sheetHtml(v) {
    <div style="display:grid;gap:var(--s2)"><button class="f-btn f-btn--primary" data-act="takeConfirm" data-seat="${s.id}">Move ${esc(s.name)} here</button><button class="f-btn f-btn--secondary" data-act="closeSheet">Cancel</button></div>`);
   if (sh.kind === 'handover') return wrap('Make host', `<h2 class="disp" style="font-size:var(--xl)">Make ${esc(s.name)} the Host?</h2><p class="sm tint">${esc(s.name)}’s phone gets every seat on this phone, yours included, and runs the table from now on. This phone leaves the table.</p>
    <div style="display:grid;gap:var(--s2)"><button class="f-btn f-btn--primary" data-act="handoverConfirm" data-seat="${s.id}">Make ${esc(s.name)} the Host</button><button class="f-btn f-btn--secondary" data-act="closeSheet">Cancel</button></div>`);
-  if (sh.kind === 'more') {
-    // The Menu (from the pill): only actions Brass already has. Show QR / Hide QR is host, room mode, after setup.
-    const row = (act, ic, label, extra = '') => `<li><button class="rowmain" data-act="${act}"${extra}>${icon(ic)}<span class="t"><b>${label}</b></span></button></li>`;
-    const qrRow = me().host && A.mode === 'room' && v.code && v.phase !== 'setup';
-    return wrap('Menu', `<h2 class="disp" style="font-size:var(--xl)">Menu</h2>
-   <ul class="rows">${row('page', 'book', 'Table log', ' data-page="log"')}${qrRow ? row('qr', 'qr-f', A.qr ? 'Hide QR code' : 'Show QR code') : ''}${row('leave', 'left', 'Leave game')}</ul>
-   ${qrRow && A.qr ? `<p class="sm tint">Players join with code <b style="color:var(--ink);letter-spacing:.08em">${esc(v.code)}</b></p>${qrBox(v.code)}` : ''}
-   <div class="rm" id="prefs"></div>`, 'menu-sh');
-  }
   if (sh.kind === 'menu') {
     const online = A.mode === 'room';
     return wrap('Seat options', `<div style="display:flex;gap:var(--s3);align-items:center">${tok(s, 's')}<h2 class="disp" style="font-size:var(--xl)">${esc(s.name)}</h2></div>
@@ -426,13 +551,53 @@ function sheetHtml(v) {
   return '';
 }
 
+// ---- the Host menu ----------------------------------------------------------------------------------------------------------
+// Game home, How to play, then Brass's own items, then End game (one phone) or Leave game (a room). No New round (one long
+// game) and no Settings item: Brass has no game settings, only this phone's own (Phone settings).
+function menuConfig() {
+  const room = A.mode === 'room'; const host = !!me()?.host;
+  const extra = [
+    { id: 'log', label: 'Table log', hint: 'Every change, newest first', all: true },
+    { id: 'phone', label: 'Phone settings', hint: 'Animations, vibration, keep the screen on', all: true },
+  ];
+  if (room) extra.push({ id: 'room', label: 'Room code', hint: 'The code and QR for late joiners', all: true });
+  if (room && !host) extra.push({ id: 'leave', label: 'Leave game', hint: 'Your seat opens for someone else', all: true, confirm: true });
+  const gone = { cancel: 'Keep playing', danger: true };
+  return {
+    room, items: room && !host ? ['home', 'help'] : ['home', 'help', 'end'],
+    labels: room ? { end: 'Leave game' } : {},
+    hints: { home: room ? 'Your seat is kept: rejoin from the home page' : 'The table is saved: resume from the home page', help: 'The steps and the rules', end: room ? 'The table stays open for the other phones' : 'Delete this table' },
+    extra,
+    confirm: {
+      end: room ? { title: 'Leave this game?', body: 'The table stays open for the other phones, and a player can take over as Host.', ok: 'Leave', ...gone }
+        : { title: 'End the game?', body: 'The table on this phone is deleted: every wallet and the log. This can’t be undone.', ok: 'End game', ...gone },
+      leave: { title: 'Leave this game?', body: 'Your seat opens for someone else.', ok: 'Leave', ...gone },
+    },
+  };
+}
+const menuCtx = () => ({ host: !!me()?.host, inProgress: true, roundOver: false });
+function openPhone() {
+  settings = settingsSheet({ title: 'Phone settings', note: 'These apply to this phone only.', body: () => [settingsPanel({ only: PREFS })], stack });
+  const mine = settings; mine.then(() => { if (settings === mine) settings = null; });
+}
+function openRoomSheet() {
+  const v = A.view; if (!v?.code) return;
+  settingsSheet({ title: `Room ${v.code}`, note: 'Players tap Join a game and type the code, or scan the QR code.', body: () => [h('div', { class: 'rm' }, codeCard({ code: v.code, url: joinUrl(location.origin, v.code), gameName: 'Brass Wallet', note: '' }))], stack });
+}
+const menuOn = () => ({
+  home: goHome, help: () => go('help'), end: () => (A.mode === 'room' ? leaveTable() : endLocal()), leave: leaveTable,
+  log: () => go('log'), phone: openPhone, room: openRoomSheet,
+});
+
 // ---- render ------------------------------------------------------------------------------------------------------------
 function body() {
   const v = A.view;
   if (A.page === 'help') return helpScreen();
-  if (A.page === 'start' || (!v && A.page !== 'join')) return startScreen();
+  if (A.page === 'host') return hostPage();
+  if (A.page === 'joinstep') return joinPage();
+  if (A.page === 'wait' && !v) return waitScreen();
   if (A.page === 'join') return joinScreen();
-  if (!v) return startScreen();
+  if (A.page === 'start' || !v) return startScreen();
   if (A.page === 'log') return logScreen(v);
   if (v.phase === 'setup') return setupScreen(v);
   if (v.phase === 'endround') return roundScreen(v);
@@ -440,24 +605,21 @@ function body() {
   if (v.phase === 'over') return overScreen(v);
   return walletScreen(v);
 }
+const isHome = () => A.page === 'start' || (!A.view && !['join', 'help', 'host', 'joinstep', 'wait'].includes(A.page));
 function render() {
   const active = document.activeElement;
   const keep = active && active.id && $app.contains(active) && active.tagName === 'INPUT' ? { id: active.id, val: active.value, s: active.selectionStart, e: active.selectionEnd } : null;
   const v = A.view;
-  // Menu morph: the sheet grows out of the pill only when it first appears and shrinks back only when it goes. A re-render
-  // while it is open (room update, Show QR) swaps the nodes with no motion and keeps focus on the same row.
-  const oldMenu = $app.querySelector('.menu-sh');
-  const menuFocus = oldMenu && oldMenu.contains(active) ? [...oldMenu.querySelectorAll('button')].indexOf(active) : -1;
-  $app.innerHTML = `${A.mode === 'room' && !A.conn ? `<p class="banner" role="status" id="reconnecting">Reconnecting…</p>` : ''}<div class="screen${A.page === 'start' || (!v && A.page !== 'join' && A.page !== 'help') ? ' screen--home' : ''}"${A.sheet ? ' inert' : ''}>${['start', 'join', 'help'].includes(A.page) ? '' : hostBar(v)}${body()}</div>${v || A.sheet?.kind === 'overwrite' ? sheetHtml(v) : ''}${A.flash ? `<p class="flash" role="status">${esc(A.flash)}</p>` : ''}`;
-  const prefs = document.getElementById('prefs');
-  if (prefs) prefs.append(settingsPanel({ only: PREFS }));
+  slots = {};
+  const html = body();
+  $app.innerHTML = `${A.mode === 'room' && !A.conn && A.page !== 'wait' ? `<p class="banner" role="status" id="reconnecting">${MSG.lost}</p>` : ''}<div class="screen${isHome() ? ' screen--home' : ''}"${A.sheet ? ' inert' : ''}>${['start', 'join', 'help', 'host', 'joinstep', 'wait'].includes(A.page) ? '' : hostBar(v)}${html}</div>${v || A.sheet?.kind === 'overwrite' ? sheetHtml(v) : ''}${A.flash ? `<p class="flash" role="status">${esc(A.flash)}</p>` : ''}`;
+  for (const [id, make] of Object.entries(slots)) { const at = $app.querySelector(`[data-slot="${id}"]`); const node = make(); if (node) at?.replaceWith(node); else at?.remove(); }
+  if (isHome() && A.err) { const panel = $app.querySelector('.f-home__panel'); if (panel) panel.prepend(h('p', { class: 'f-notice f-notice--error', role: 'alert' }, A.err)); }
+  const menuSlot = $app.querySelector('[data-menu-slot]');
+  if (menuSlot && v) mountMenu({ mount: menuSlot, config: menuConfig(), ctx: menuCtx, on: menuOn(), stack });
   device.awake(!!v && ['turns', 'endround', 'scoring'].includes(v.phase) && A.page !== 'start');
   if (keep) { const el = document.getElementById(keep.id); if (el) { el.value = keep.val; el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch { /* not text */ } } }
   else if (A.sheet?.focus) { const el = document.getElementById(A.sheet.focus); A.sheet.focus = null; el?.focus(); }
-  const menu = $app.querySelector('.menu-sh'), pill = $app.querySelector('.more-pill');
-  if (menu && !oldMenu) morphFrom(pill, menu.querySelector('.sheet'));
-  else if (menu && menuFocus >= 0) (menu.querySelectorAll('button')[menuFocus] || menu.querySelector('button'))?.focus({ preventScroll: true });
-  else if (!menu && oldMenu) morphBack(pill, oldMenu.querySelector('.sheet'), oldMenu.querySelector('.scrim'));
   // A sheet is modal: the screen behind it is inert, so focus that is not already in the sheet moves to the sheet itself.
   const sheet = $app.querySelector('dialog.sheet');
   if (sheet && !sheet.contains(document.activeElement)) sheet.focus({ preventScroll: true });
@@ -466,23 +628,27 @@ function render() {
 
 // ---- events ------------------------------------------------------------------------------------------------------------
 const num = (x) => { const n = Number(String(x).replace(/[£\s]/g, '')); return Number.isInteger(n) ? n : NaN; };
+function rejoin() {
+  const code = store.get(K.paused); if (!code) return;
+  A.page = 'wait'; store.set(K.last, code); store.del(K.paused); openRoom(code); render();
+}
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const d = el.dataset; const v = A.view;
   const seat = d.seat;
   switch (d.act) {
-    case 'create': return startTable();
-    case 'local': if (store.get(K.local)) { A.sheet = { kind: 'overwrite' }; return render(); } return startLocal(false);
+    case 'host': return go('host');
+    case 'joinstep': A.linkCode = ''; return go('joinstep');
+    case 'local': if (saved.has()) { A.sheet = { kind: 'overwrite' }; return render(); } return startLocal(false);
     case 'localConfirm': A.sheet = null; return startLocal(false);
     case 'resume': A.sheet = null; return startLocal(true);
+    case 'rejoin': return rejoin();
     case 'leave': return leaveTable();
+    case 'home': return goHome();
     case 'join': return doJoin();
     case 'claim': return doJoin(seat);
-    case 'qr': A.qr = !A.qr; return render();
-    case 'page': A.sheet = null; A.page = d.page; return render();
-    case 'help': e.preventDefault(); if (A.page !== 'help') A.back = A.page; A.page = 'help'; A.sheet = null; render(); return scrollTo(0, 0);
-    case 'helpBack': A.page = A.back || 'start'; render(); return scrollTo(0, 0);
-    case 'more': A.sheet = { kind: 'more' }; return render();
+    case 'back': return goBack();
+    case 'help': e.preventDefault(); A.sheet = null; return go('help');
     case 'pick': A.sel = seat; return render();
     case 'closeSheet': A.sheet = null; return render();
     case 'start': case 'collect': case 'again': case 'endRound': return send({ type: d.act });
@@ -521,10 +687,10 @@ document.addEventListener('click', (e) => {
     default: break;
   }
 });
-function doJoin(seat) {
-  const name = (A.draft.name ?? store.get(K.name) ?? '').trim();
-  if (!seat && !name) { A.err = 'Type your name first.'; return render(); }
-  if (!ws || ws.readyState !== 1) { A.err = 'Not connected yet. Try again in a second.'; return render(); }
+function doJoin(seat, typed) {
+  const name = (typed ?? A.draft.name ?? store.get(K.name) ?? '').trim();
+  if (!seat && !name) { A.err = MSG.name; return render(); }
+  if (!ws || ws.readyState !== 1) { A.err = MSG.lost; return render(); }
   if (name) store.set(K.name, name);
   ws.send(JSON.stringify(stampMid({ type: 'hello', join: name || 'Player', seat })));
 }
@@ -532,7 +698,6 @@ document.addEventListener('submit', (e) => {
   const f = e.target.closest('[data-form]'); if (!f) return;
   e.preventDefault();
   const kind = f.dataset.form;
-  if (kind === 'join') return joinCode(document.getElementById('code').value);
   if (kind === 'name') return doJoin();
   if (kind === 'other') {
     const n = num(document.getElementById('amt').value); const sh = A.sheet;
@@ -560,17 +725,22 @@ document.addEventListener('input', (e) => {
   else if (k === 'rename' && A.sheet) A.sheet.name = el.value;
   else if (k === 'score') { const raw = el.value.trim(); send({ type: 'score', seat: el.dataset.seat, [el.dataset.k]: raw === '' ? null : num(raw) }); }
 });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && A.sheet) { A.sheet = null; render(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && A.sheet && !document.querySelector('dialog.f-sheet[open]')) { A.sheet = null; render(); } });
 
 // ---- boot --------------------------------------------------------------------------------------------------------------
 (function boot() {
   device.apply();
+  migrateLocal();
   // the kit top bar is static (index.html); its help icon opens How to play in place, so a game in progress keeps its socket
   document.querySelector('.f-header-help')?.setAttribute('data-act', 'help');
+  // The logo and the Game Night link ask before leaving a table (it is kept: home offers it back).
+  guardLeave({ inProgress: () => !!A.view, win: leaveWin, confirm: askLeave });
   startMascot();
-  const q = new URLSearchParams(location.search).get('room');
+  const q = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
   const last = store.get(K.last);
   const code = (q || last || '').toUpperCase();
-  if (/^[A-Z]{4}$/.test(code) && (store.get(K.host(code)) || store.get(K.seat(code)) || q)) { render(); return openRoom(code); }
+  const known = /^[A-Z]{4}$/.test(code) && (store.get(K.host(code)) || store.get(K.seat(code)));
+  if (known) { A.page = 'wait'; A.code = code; render(); return openRoom(code); } // a reload goes back to the same room, seat and phase
+  if (/^[A-Z]{4}$/.test(q)) { A.page = 'joinstep'; A.linkCode = q; } // a link or QR: only the name is asked
   render();
 })();

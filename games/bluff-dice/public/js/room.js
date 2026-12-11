@@ -1,7 +1,7 @@
 // Bluff Dice as a room: everyone plays on their own phone, and each phone sees only its own cup.
 // The server runs this file (src/worker.js) and so do the tests. The rules themselves are in rules.js.
 import { makeRoom } from '../rooms/core.js';
-import { MAX_PLAYERS, MIN_PLAYERS, challenge, continueRound, createGame, nextLivingId, placeBid } from './rules.js';
+import { MAX_PLAYERS, MIN_PLAYERS, calza, challenge, continueRound, createGame, nextLivingId, placeBid } from './rules.js';
 
 const fail = (r) => ({ error: r.error || 'That move didn’t go through. Try again.' });
 
@@ -20,6 +20,7 @@ export function viewGame(state, playerId) {
     reveal: state.reveal,
     winnerId: state.winnerId,
     round: state.round,
+    palifico: state.palifico ?? null,
     // At the end every cup is on the table.
     cups: state.phase === 'done' ? Object.fromEntries(state.players.map((p) => [p.id, state.dice[p.id].slice()])) : null,
   };
@@ -61,6 +62,10 @@ export const room = makeRoom({
     }
     if (action.type === 'call') {
       const r = challenge(state, action.by);
+      return r.ok ? { state: r.state } : fail(r);
+    }
+    if (action.type === 'calza') {
+      const r = calza(state, action.by);
       return r.ok ? { state: r.state } : fail(r);
     }
     if (action.type === 'continue') {
