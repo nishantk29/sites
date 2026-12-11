@@ -292,3 +292,12 @@ body:has(main.home,.layout:not(.is-screen)) :is(.bg-art,.bg-scene){display:none}
 /* Take over as host: in the page flow above the top bar (not fixed over it), opaque, the button beside the line */
 .banner.takeover{position:relative;top:auto;z-index:1;flex-wrap:wrap;justify-content:space-between;gap:var(--f-s2) var(--f-s3);padding:var(--f-s2) max(var(--f-s4),env(safe-area-inset-left));font-size:var(--f-fs-sm);background:var(--f-bg);border-bottom:var(--f-border) solid var(--f-ink)}
 .banner.takeover .f-btn{flex:none}
+/* Quest home on a laptop: the hero starts at the top and is as tall as its content (no empty band above the crest); the sample-game
+   caption and helper lines are at least 15px at full ink contrast. */
+.home-hero.f-pane--lead .f-hero{min-height:0;align-content:start}
+.hq-cap{font-size:max(var(--f-fs-sm),.9375rem);line-height:1.45}
+.home-paths .f-muted,.home-links .f-row__meta{font-size:max(var(--f-fs-sm),.9375rem);color:var(--f-ink-soft,var(--f-ink))}
+/* Host dashboard player rows: the name on its own line, then the row of small buttons wrapping inside the row (never past the right edge). */
+.dash-list li{min-width:0}
+.dash-list .f-btn-row{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;flex:1 1 100%;min-width:0}
+.dash-list .f-btn-row .f-btn,.dash-list li > .f-btn{width:auto;flex:1 1 auto;min-width:0}

@@ -60,24 +60,20 @@ test('the board shows its counts as one line, not three stat boxes', () => {
   assert.doesNotMatch(read('transit.css'), /\.stat\s*\{/);
 });
 
-test('the footer is the kit footer; the low-light switch sits in the page bar, no list of games', () => {
+test('the footer is the kit footer, no list of games, no page bar', () => {
   const js = read('js/app.js');
-  const fn = js.match(/const pageBar = [\s\S]*?;\n/)?.[0];
-  assert.ok(fn, 'pageBar not found');
-  assert.doesNotMatch(fn, /<nav|hatethespurs\.com/);
+  assert.doesNotMatch(js, /pageBar|dimBtn/);
   assert.match(read('index.html'), /<a class="f-footer-credits" href="\/credits">Credits<\/a>/);
-  assert.match(fn, /dimBtn\(/);
 });
 
-test('the error title is at least 4.5:1 on the light, dark and low-light page', () => {
+test('the error title is at least 4.5:1 on the light and dark page', () => {
   // the title is the kit's ink on the kit's card (f-box), so ink on paper is the pair that matters
   for (const f of WEB_CSS) assert.doesNotMatch(read(f), /\.err-title\{[^}]*color:/, f);
   const s = read('styles.css');
   const pick = (block, name) => block.match(new RegExp(`--${name}:(#[0-9A-Fa-f]{6})`))?.[1];
   const light = s.match(/The Gilded Chamber theme[\s\S]*?:root\{[\s\S]*?\n\}/)?.[0];
   const dark = s.match(/@media \(prefers-color-scheme:dark\)\{\s*:root\{[\s\S]*?\}\s*\}/)?.[0];
-  const dim = s.match(/html\[data-dim="1"\]\{[\s\S]*?\}/)?.[0];
-  for (const [name, block] of [['light', light], ['dark', dark], ['low light', dim]]) {
+  for (const [name, block] of [['light', light], ['dark', dark]]) {
     assert.ok(block, `${name} tokens not found`);
     const ink = pick(block, 'f-ink'), bg = pick(block, 'f-bg');
     assert.ok(ink && bg, name);

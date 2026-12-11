@@ -352,6 +352,14 @@ a.f-row:active,button.f-row:active{background:var(--f-press-row)}
 .f-header--game .f-header-gn{min-width:var(--f-tap);justify-content:flex-start}
 .f-header--game .f-header-help{flex:none;width:var(--f-tap);height:var(--f-tap);border-radius:var(--f-r-inset);margin-left:0;padding:0;text-decoration:none}
 .f-header--game .f-header-help:hover{background:var(--f-wash)}
+/* the by-hand light/dark switch (theme.js): an icon like Help's, the moon while light, the sun while dark */
+.f-header--game .f-header-theme{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--f-tap);height:var(--f-tap);padding:0;border:0;border-radius:var(--f-r-inset);background:none;color:var(--f-ink);cursor:pointer;font:inherit}
+.f-header--game .f-header-theme:hover{background:var(--f-wash)}
+.f-header--game .f-header-theme:active{transform:scale(var(--f-press-scale))}
+.f-header--game .f-header-theme:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+.f-header-theme .f-theme-link__sun,.f-header-theme.is-dark .f-theme-link__moon{display:none}
+.f-header-theme.is-dark .f-theme-link__sun{display:block}
+.f-theme-link__moon,.f-theme-link__sun{flex:none;width:24px;height:24px;display:block}
 .f-header-icon{width:24px;height:24px}
 
 /* a page with the kit footer fills the screen, so a short page keeps the footer at the bottom */

@@ -25,7 +25,7 @@ import { maskedLocal } from './seat-model.js';
 import { callNum, checkCaption, balanceSplit, declareSides, SIDE_GROUPS } from './host_v2.js';
 import { byTeamType } from './role-types.js';
 import { qrSvg, joinUrl } from './qr.js';
-import { hostHelpOverlay, hostHelpSettingsRow } from './host_help.js';
+import { hostHelpOverlay, hostHelpHint, hostHelpSettingsRow } from './host_help.js';
 import { mafiaMarkSvg } from './flair.js';
 
 const qrCache = new Map();
@@ -57,7 +57,7 @@ export function hostScreen(v, local) {
   const tabs = [['game', 'Game'], ['table', 'Table'], ['log', 'Log']];
   const hist = historyButtons(v); // during a game Undo and Redo take the Help spot (Help stays in the menu: How hosting works)
   return `<div class="f-playbar">${local ? '<span class="f-playbar-title">On this device</span>' : ''}${`${title}${['night', 'day'].includes(v.phase) ? '' : phaseBadge(picon, plabel, '')}${v.phase !== 'lobby' && (timerRunning() || turnRunning()) ? toolsButton() : ''}
-    ${v.phase !== 'lobby' ? rolesChip(rolesModel(v)) : ''}${hist}<button type="button" class="f-btn f-btn--secondary icon-only" data-a="openSettings" aria-label="Menu" title="Menu">${ui('gear')}</button>`}</div>${bar}
+    ${v.phase !== 'lobby' ? rolesChip(rolesModel(v)) : ''}${hist}<button type="button" class="f-btn f-btn--secondary icon-only" data-a="openSettings" aria-label="Menu" title="Menu">${ui('gear')}</button>`}</div>${bar}${hostHelpHint(v)}
   <main id="main" class="console" data-tab="${tab}" data-side="${side}">
     <section class="pane pane-game" aria-label="Game">${v.stalemate ? `<section class="block stalemate"><p class="note">${ui('crown')} ${esc(v.stalemate.reason)}</p><div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="declare">Declare a winner</button></div></section>` : ''}${body}
       <div class="action-dock">${dock}</div>

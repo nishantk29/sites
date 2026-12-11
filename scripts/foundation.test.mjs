@@ -9,7 +9,7 @@ import { TYPE, TYPE_SCALE, SPACE, CONTROL_H, BORDER, RADIUS, SHADOW_X, GROUND, G
 import { componentBlock, readComponents, SITES } from '../packages/foundation/components.mjs';
 import { plan, ROOT } from './sync-foundation.mjs';
 import { judgeSize, shorthandSize, fontSizes, controls, isDropShadow, isSharedChrome, chromeMarkup, playHelpers,
-  checkFoundation, foundationApps, comparePending } from './foundation-check.mjs';
+  checkFoundation, foundationApps, comparePending, homeContent } from './foundation-check.mjs';
 import * as games from '../packages/game-kit/chrome.mjs';
 import * as sites from '../packages/nk-design-system/chrome/chrome.mjs';
 
@@ -171,4 +171,12 @@ test('one 404 for every app: page not found, one line, one primary button home, 
   assert.ok(SITES.some((x) => x.name === 'Manuals'));
   assert.equal(sites.fill('<!-- nk-notfound {"name":"Reelmap"} --><!-- /nk-notfound -->'), `<!-- nk-notfound {"name":"Reelmap"} -->${s}<!-- /nk-notfound -->`);
   assert.equal(games.fill('<!-- gk-notfound {"name":"Two Truths"} --><!-- /gk-notfound -->'), `<!-- gk-notfound {"name":"Two Truths"} -->${g}<!-- /gk-notfound -->`);
+});
+
+test('a game home has no rules block and no settings form (mafia, quest, gilded)', () => {
+  const home = (body) => [{ rel: 'js/app.js', text: `\nfunction home() {\n${body}\n}\n` }];
+  assert.equal(homeContent(home('return `<ol class="f-rules"><li>Step</li></ol>`;')), 1);
+  assert.equal(homeContent(home('return `<select data-i="mode"></select>`;')), 1);
+  assert.equal(homeContent(home('return `<ol class="hq-list"></ol><a href="#/rules">How to play</a>`;')), 0);
+  assert.deepEqual(checkFoundation().filter((v) => v.rule === 'home-content'), []);
 });

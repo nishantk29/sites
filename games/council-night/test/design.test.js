@@ -9,9 +9,9 @@ const read = (f) => fs.readFileSync(new URL(`../public/${f}`, import.meta.url), 
 const WEB_CSS = ['styles.css', 'transit.css', 'fx.css', 'motion.css', 'redesign.css', 'setup.css'];
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 
-test('every text pair is at least 4.5:1 in light, dark and low light', () => {
+test('every text pair is at least 4.5:1 in light and dark', () => {
   const rows = check();
-  assert.equal(new Set(rows.map((r) => r.mode)).size, 3);
+  assert.equal(new Set(rows.map((r) => r.mode)).size, 2);
   assert.deepEqual(rows.filter((r) => !(r.r >= 4.5)).map((r) => `${r.mode}: ${r.pair} ${r.r.toFixed(2)}`), []);
 });
 
@@ -57,7 +57,7 @@ test('every page is the kit\'s lead pane and side pane (f-wrap), and a game is a
 
 test('one header and footer: the kit markers in index.html, outside #app; the app draws neither', () => {
   const idx = read('index.html');
-  assert.match(idx, /<!-- gk-header \{"name":"The Gilded Chamber"\} --><header class="f-header f-header--game">/);
+  assert.match(idx, /<!-- gk-header \{"name":"The Gilded Chamber","themeToggle":true\} --><header class="f-header f-header--game">/);
   assert.match(idx, /<a class="f-header-help" href="\/help"/);
   assert.match(idx, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">/);
   assert.doesNotMatch(read('js/error-screen.js'), /topBar|<header/);

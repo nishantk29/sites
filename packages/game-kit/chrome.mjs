@@ -17,11 +17,17 @@ export const HELP_ICON = helpIcon('f-help-link__icon');
 // family: 'sites' swaps it for the sites link ("All sites"), which is what the Game Night hub shows.
 // The Game Night link is the shared family link: an outlined house and the visible label "Game Night" (hidden under
 // 360px, where it stays the link's accessible name). Help is an icon with an accessible name.
-export function header({ name, logo = '/icons/favicon.svg', family = true }) {
+// themeToggle: true adds an icon button between the family link and Help that switches light and dark by hand (theme.js
+// wires it). Off by default: a game opts in by writing "themeToggle":true in its gk-header marker.
+const ICON = (cls, inner) => `<svg class="${cls}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+export const SUN_ICON = ICON('f-theme-link__sun', '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>');
+export const MOON_ICON = ICON('f-theme-link__moon', '<path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6z"/>');
+export function header({ name, logo = '/icons/favicon.svg', family = true, themeToggle = false }) {
   const fam = family === 'sites' ? FAMILY.sites : FAMILY.games;
   return `<header class="f-header f-header--game"><div class="f-header__in">`
     + `<a class="f-header-home" href="/"><img class="f-header-logo" src="${esc(logo)}" alt="" width="32" height="32"><span class="f-header-title">${esc(name)}</span></a>`
     + (family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${GN_ICON}<span class="f-family-link__label">${fam.label}</span></a>` : '')
+    + (themeToggle ? `<button type="button" class="f-header-theme" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">${MOON_ICON}${SUN_ICON}</button>` : '')
     + `<a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ">${HELP_ICON}</a>`
     + `</div></header>`;
 }
@@ -66,13 +72,13 @@ export const KIT_FONTS = [
   { name: 'Instrument Serif (typeface)', licence: 'SIL Open Font License 1.1', url: 'https://github.com/Instrument/instrument-serif' },
 ];
 
-export function creditsPage({ name, entry, logo }) {
+export function creditsPage({ name, entry, logo, themeToggle = false }) {
   const link = (n, href) => (href ? `<a href="${esc(href)}">${esc(n)}</a>` : esc(n));
   const inspired = (entry?.inspiredBy || []).map((i) => `<li>${link(i.name, i.url)}${i.by ? `, ${esc(i.by)}` : ''}</li>`).join('');
   const used = [...(entry?.reusedCode || [])];
   for (const f of KIT_FONTS) if (!used.some((u) => u.name.split(' ')[0] === f.name.split(' ')[0])) used.push(f);
   const reused = used.map((r) => `<li>${link(r.name, r.url)}, ${esc(r.licence)}</li>`).join('');
-  const hj = JSON.stringify(logo ? { name, logo } : { name });
+  const hj = JSON.stringify({ name, ...(logo ? { logo } : {}), ...(themeToggle ? { themeToggle: true } : {}) });
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -95,7 +101,7 @@ ${fill(`<!-- gk-header ${hj} --><!-- /gk-header -->`)}
   <section class="f-textpage__section"><h2>Code and fonts used</h2><ul>${reused}</ul></section>
 </main>
 ${fill('<!-- gk-footer {} --><!-- /gk-footer -->')}
-</body>
+${themeToggle ? '<script type="module" src="/js/theme.js"></script>\n' : ''}</body>
 </html>
 `;
 }

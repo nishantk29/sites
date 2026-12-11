@@ -431,3 +431,7 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 }
 /* rules page: room between a group's title and its first question */
 .faq-group > .f-h3{margin:var(--f-s6) 0 var(--f-s3)}
+
+/* the first-time hosting tip: one line in the page flow above the console, never over the add-player form */
+.hh-hint{display:flex;align-items:center;gap:var(--f-s3);flex-wrap:wrap;margin:var(--f-s3) var(--f-s4) 0;padding:var(--f-s3) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);font-size:var(--f-fs-sm);color:var(--f-ink)}
+.hh-hint span{font-weight:700;margin-right:auto}

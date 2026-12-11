@@ -406,8 +406,8 @@ html[data-screen="1"] .round{width:min(100%,620px)}
 
 /* ================================================= The Gilded Chamber theme
    The five per-game variables (docs/design-standard.md); every other colour is derived in the kit (--f-muted, --f-surface,
-   --f-wash, --f-danger-ink). Dark follows the system scheme; low-light mode (html[data-dim]) is a darker paper for dim
-   rooms,whatever the system scheme. Every text pair is at least 4.5:1 in all three (scripts/contrast.mjs). */
+   --f-wash, --f-danger-ink). Dark follows the system scheme unless the sun/moon icon in the top bar set it by hand
+   (html[data-theme="light" | "dark"], theme.js). Every text pair is at least 4.5:1 in both (scripts/contrast.mjs). */
 :root{
   --f-accent:#E39A01; --f-on-accent:#1B1A17; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#F4EFE6; --f-ink:#1B1A17;
 }
@@ -416,15 +416,17 @@ html[data-screen="1"] .round{width:min(100%,620px)}
     --f-bg:#171613; --f-ink:#F1EBDF;
   }
 }
-html[data-dim="1"]{
-  --f-bg:#0E0D0B; --f-ink:#D9D2C4;
+html[data-theme="dark"]{
+  --f-bg:#171613; --f-ink:#F1EBDF; color-scheme:dark;
+}
+html[data-theme="light"]{
+  --f-bg:#F4EFE6; --f-ink:#1B1A17; color-scheme:light;
 }
 html{color-scheme:light}
 @media (prefers-color-scheme:dark){html{color-scheme:dark}}
-html[data-dim="1"]{color-scheme:dark}
 /* Card and board art: the Loyalist blue and the Syndicate red fill the boards,the policy tiles and the team marks.
    They are the game's printed colours,not UI tokens,so they live with the art (the game's own markup),not on :root.
-   Team text is the fill mixed with the ink,so it reads on the paper in light,dark and low light. */
+   Team text is the fill mixed with the ink,so it reads on the paper in light and dark. */
 #app,#fx,#fx-over,#qrfs,dialog,.more-ghost{
   --reform-fill:#2F5A8A; --cabal-fill:#8A1913; --on-fill:#FFF8EC;
   --town:color-mix(in srgb,#2F5A8A 55%,var(--f-ink)); --mafia:color-mix(in srgb,#8A1913 45%,var(--f-ink));
@@ -582,7 +584,6 @@ html.fx-off .dc.flip,html[data-fxlite] .dc.flip{animation:none}
 .f-row .f-row__main b{display:block}
 .f-row svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .play-bar .f-btn{min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-sm)}
-.dim-glyph{width:20px;height:20px}
 .err-page .ui-ico.is-big,.err-page .ico{width:48px;height:48px}
 .faq-group{display:grid;gap:var(--f-s3)}
 .tool{display:grid;justify-items:center;align-content:center;gap:var(--f-s2);min-height:96px;text-align:center;white-space:normal}
@@ -592,8 +593,7 @@ html.fx-off .dc.flip,html[data-fxlite] .dc.flip{animation:none}
 .play-bar{min-width:0;flex-wrap:wrap;row-gap:var(--f-s2);box-sizing:border-box;padding:var(--f-s3) var(--f-s4) 0}
 .play-room{margin:0;font-weight:700;white-space:nowrap}
 .play-title{font-weight:700}
-.page-bar{justify-content:flex-end;box-sizing:border-box;padding:var(--f-s3) var(--f-s4) 0}
-.play-bar .phase-badge,.play-bar .dim-switch{margin-left:0}
+.play-bar .phase-badge{margin-left:0}
 .play-bar .phase-badge{margin-left:auto;display:inline-flex;align-items:center;gap:var(--f-s1);font-weight:700;font-size:var(--f-fs-sm);white-space:nowrap}
 .play-bar .phase-badge .ui-ico{width:18px;height:18px}
 .err-actions .f-btn{white-space:nowrap}
