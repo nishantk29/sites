@@ -8,7 +8,7 @@ Play at [imposternight.hatethespurs.com](https://imposternight.hatethespurs.com)
 
 ## Ways to play
 
-- **Pass the phone.** One phone, no network, works offline.
+- **Play on one phone.** One phone, no network, works offline.
 - **Rooms.** Everyone on their own phone with a 6-letter code, a QR code or a link. The shared Game Night rooms (packages/rooms): a Cloudflare Worker with one SQLite Durable Object per room (WebSocket Hibernation), take over as Host, late joiners and per-phone settings. The word is only ever sent to crew phones.
 
 ## Rules and design

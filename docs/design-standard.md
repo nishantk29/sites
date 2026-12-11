@@ -129,6 +129,18 @@ A game opts in only to the items that make sense. `x` = in the menu; the game's 
 | Quest Night | x | x | Play again | x | x | |
 | The Gilded Chamber | x | x | Play again | x | x | |
 
+## Host, join and lobby (Nishant, 2026-12-10)
+
+One standard for every room game, drawn by `packages/rooms/public/rooms/views.js` (copied into each game as `public/rooms/views.js`). The views take plain data and callbacks, so a game with its own room rules draws the same screens as one on `packages/rooms`. Mafia Night's, Brass Wallet's, Odd Card's and the others' hosting must look and read like Clue Board's.
+
+- **Home entry actions**, in this order: `Host a game` (primary), `Join a game`, `Play on one phone` (only where the game has it). A game with no rooms says `Start game`. Never "Play on everyone's phones", "Pass the phone" or "Play online".
+- **Host step** (`hostStep`): one card titled `Host a game`, the field `Your name` (Enter submits, in Safari too), the game's settings step on the same card if it has one, and the primary `Host a game`.
+- **Join step** (`joinStep`): `Room code` (letters only, upper-cased as you type, 6 letters, 4 for Brass Wallet) and `Your name`. A code from a link or QR hides the code field.
+- **Lobby** (`lobbyView`): the accent code card (big code, QR, link, `Copy link`, `Share link`); then `Players (n of max)`, one row style (a dot, the name, a `Host` badge, a `This phone` tag, `Remove` for the Host); the game's settings (Host only); one status line; `Start game` (Host only, disabled with `Waiting for N more players. This game needs a to b.` until there are enough); the game's extras (phone settings, How to play); `Leave game` (confirms in a kit sheet).
+- **Messages** (`MSG` in views.js): `There is no room CODE. Check the code with the Host.`, `That game has already started. Ask the Host to start a new one.`, `This room is full.`, `Connection lost. Trying to reconnect.`, `The room code is 6 letters.`, `Type your name to join.`. Games with their own room rules use these strings.
+- **Layout:** the host and join pages are one 34rem column, centred; the lobby is the code card on the left and everything you act on on the right from 60rem, one column on a phone. Nothing under 15px; the primary action sits directly under the content.
+- **Tests:** each room game has `test/e2e/lobby.e2e.mjs` calling `lobbyFlow` (scripts/e2e-lobby.mjs): Host creates a room, a second browser context joins by code, both lobbies list both people, the Host starts, the guest is in the game, a reload brings the Host and the guest back to the same room, and non-default settings reach the guest. Run it in WebKit and Brave at 390x844 and 1280x800 (`BROWSER=webkit W=1280 H=800`).
+
 ## Components
 
 - **Card (box).** `class="f-box f-card"`: paper surface, 3px outline, hard shadow. `.f-hero` is the page's one accent surface. `.f-box--flat` for nested content with no shadow.
