@@ -142,6 +142,26 @@ A game opts in only to the items that make sense. `x` = in the menu; the game's 
 | Quest Night | x | x | Play again | x | x | |
 | The Gilded Chamber | x | x | Play again | x | x | |
 
+## Interaction states
+
+One spec for every game and site (owner decision 2026-12-10: "the hover animations are very inconsistent across the pages"). Source: `packages/foundation/tokens.mjs` (the `ix-` tokens) and `packages/foundation/interaction.mjs` (the rules), written by `npm run sync-foundation` into `family.css` (`--f-ix-*`) and `chrome.css` (`--nk-ix-*`). `scripts/interaction-states.test.mjs` drives Chromium and WebKit, light and dark, and fails when any element kind drifts.
+
+Every interactive element is in exactly one tier:
+
+| Tier | Elements | Rest | Hover (`hover:hover` only) | Press | Keyboard focus | Disabled |
+|---|---|---|---|---|---|---|
+| Raised | primary, secondary, danger buttons; chips and toggle buttons; links styled as buttons; icon buttons; switches; tappable cards, tiles, posters; option pickers; tappable game tokens and cards | 3px ink border, 4px radius, 52px controls with no shadow, cards `5px 5px 0` ink | `translate(-2px,-2px)` and shadow `6px 6px 0` in the same ink as the rest shadow, 160ms | back to the rest shadow and `scale(.97)`, 120ms | one ring | 50% opacity, no motion |
+| Quiet | list rows, menu items, tabs and pills in a bar, segmented options, stepper halves, header icon links | no change | 8% ink wash | 14% ink wash | one ring (inset where the parent clips) | 50% opacity |
+| Field | inputs, selects, textareas, search fields | 3px ink border | none | none | one ring; the border never changes colour and there is no glow | 50% opacity |
+| Display | cards, panels, hero, prompt cards that are not tappable | cards `5px 5px 0` | none | none | none | none |
+
+- **Ring:** `outline: 3px solid ink; outline-offset: 3px`, one outline, never a second ring or a border-colour change on top. Inside a box that clips it (segmented control), the same ring sits inset.
+- **Motion:** only `transform` animates (160ms hover, 120ms press, `var(--ease)`). Colours and shadows change at once. Under `prefers-reduced-motion: reduce` nothing moves or transitions; the shadow and the wash still show the state.
+- **Dark:** the shadow, ring and wash are the page ink, which is light on the dark ground, so the shadow has one hue at rest, hover and press. Never a black shadow.
+- **Shadows are composed in the rule** from the element's own ink (`box-shadow: var(--f-ix-hover-offset) var(--f-ink)`), never from a token that holds a colour, so pages that recolour ink inside `main` keep one hue.
+- **App-specific tappable cards** (a game tile, a poster) write the same three rules with the tokens: `--f-ix-rest` (the card's rest offset), `transition: transform var(--f-ix-hover-ms) var(--f-ix-ease)`, `:hover { transform: var(--f-ix-hover-move); box-shadow: var(--f-ix-hover-offset) <ink> }` inside `@media (hover:hover)`, `:active { transform: scale(var(--f-press-scale)); box-shadow: var(--f-ix-rest) <ink>; transition-duration: var(--f-press) }`. On sites the names are `--nk-ix-*`. Shared classes `.f-tap` and `.nk-tap` do this for any tappable card.
+- Press is scale .97 (not a shift) because the games' motion budget already enforces it and a scale is defined for elements with and without a shadow.
+
 ## Host, join and lobby (Nishant, 2026-12-10)
 
 One standard for every room game, drawn by `packages/rooms/public/rooms/views.js` (copied into each game as `public/rooms/views.js`). The views take plain data and callbacks, so a game with its own room rules draws the same screens as one on `packages/rooms`. Mafia Night's, Brass Wallet's, Odd Card's and the others' hosting must look and read like Clue Board's.

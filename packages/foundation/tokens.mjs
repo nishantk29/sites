@@ -18,6 +18,18 @@ export const LOGO = { size: 32, radius: 7, ring: 2 }; // the app's logo tile in 
 export const SHADOW_X = 5;   // the card shadow: 5px 5px 0 ink, never a blur, never on a control
 export const GROUND = '#F4EFE6'; // the warm paper every page stands on (light)
 export const GROUND_INK = '#1B1A17';
+// Interaction states (docs/design-standard.md, "Interaction states"): the numbers behind hover, press, focus and disabled.
+// Shadow colours are never in a token: each rule writes `box-shadow: var(--x-ix-hover-offset) <the element's own ink>`, so a
+// page that recolours its ink inside <main> (Quest, Mafia) gets the same hue at rest, hover and press.
+export const IX = {
+  'hover-move': 'translate(-2px, -2px)',  // hover: lift up and left
+  'hover-offset': '6px 6px 0',            // hover: hard shadow, same colour as the rest shadow (cards rest at 5px 5px 0)
+  'press-scale': '.97',                   // press: the element settles back to its rest shadow and sinks 3%
+  'hover-ms': '160ms', 'press-ms': '120ms',
+  'ring': '3px solid', 'ring-offset': '3px', // keyboard focus: one outline, never a second ring on the border
+  'disabled': '.5',
+  'wash-hover': '8%', 'wash-press': '14%',   // ink wash on rows, menu items, tabs, steppers and icon links
+};
 // Dark: the same two tokens flip, so anything built on them keeps the auto dark mode (system setting) and the by-hand switch
 // (data-theme, theme.js). The ground is the near-black rgb(27,26,23) the sites' dark palette already used; the ink is the paper.
 export const GROUND_DARK = '#1B1A17';
@@ -40,7 +52,11 @@ export function tokenBlock(prefix, ink) {
     v('control-h', `${CONTROL_H}px`), v('border-w', `${BORDER}px`), v('radius', `${RADIUS}px`),
     v('logo-r', `${LOGO.radius}px`), v('logo-ring', `${LOGO.ring}px`),
     v('card-shadow', `${SHADOW_X}px ${SHADOW_X}px 0 var(${ink})`),
+    v('ix-ease', 'cubic-bezier(.2, .8, .2, 1)'),
+    ...Object.entries(IX).map(([k, val]) => v(`ix-${k}`, val)),
     '}',
+    // reduced motion: no movement and no transitions anywhere; the hard shadow and wash still show the state
+    `@media (prefers-reduced-motion: reduce) { :root { --${prefix}ix-hover-move: none; --${prefix}ix-hover-ms: 0s; --${prefix}ix-press-ms: 0s; } }`,
     `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --${prefix}ground: ${GROUND_DARK}; --${prefix}ground-ink: ${GROUND_INK_DARK}; } }`,
     `:root[data-theme="dark"] { --${prefix}ground: ${GROUND_DARK}; --${prefix}ground-ink: ${GROUND_INK_DARK}; }`,
     ':root[data-theme="light"] { color-scheme: light; }',

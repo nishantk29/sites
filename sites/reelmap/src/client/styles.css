@@ -172,8 +172,20 @@ kbd {
   font-size: var(--fs-sub);
   font-weight: var(--w-medium);
 }
-.chip:hover {
-  background: var(--bg-alt);
+.chip {
+  --nk-ix-rest: 0 0 0;
+  transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease);
+}
+@media (hover: hover) {
+  .chip:hover {
+    transform: var(--nk-ix-hover-move);
+    box-shadow: var(--nk-ix-hover-offset) var(--ink);
+  }
+}
+.chip:active {
+  transform: scale(var(--nk-ix-press-scale));
+  box-shadow: var(--nk-ix-rest) var(--ink);
+  transition-duration: var(--nk-ix-press-ms);
 }
 .chip-check {
   display: none;
@@ -482,7 +494,10 @@ label.nk-search__field {
   border-width: 2px;
 }
 .result:hover {
-  background: var(--bg-alt);
+  background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent);
+}
+.result:active {
+  background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), transparent);
 }
 .result[aria-selected='true'] {
   background: var(--fill);
@@ -618,14 +633,18 @@ label.nk-search__field {
 .card-title .poster {
   margin-bottom: var(--s2);
   box-shadow: var(--shadow);
-  transition:
-    transform var(--dur-press) var(--ease),
-    box-shadow var(--dur-press) var(--ease);
+  --nk-ix-rest: 5px 5px 0;
+  transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease);
+}
+.card-title:active .poster {
+  transform: scale(var(--nk-ix-press-scale));
+  box-shadow: var(--nk-ix-rest) var(--ink);
+  transition-duration: var(--nk-ix-press-ms);
 }
 @media (hover: hover) {
   .card-title:hover .poster {
-    transform: translate(-2px, -2px);
-    box-shadow: var(--shadow-lift);
+    transform: var(--nk-ix-hover-move);
+    box-shadow: var(--nk-ix-hover-offset) var(--ink);
   }
   .card-title:hover .card-name {
     text-decoration: underline;
@@ -935,8 +954,20 @@ label.nk-search__field {
   font-weight: var(--w-medium);
   font-variant-numeric: tabular-nums;
 }
-.cc:hover {
-  background: var(--bg-alt);
+.cc {
+  --nk-ix-rest: 0 0 0;
+  transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease);
+}
+@media (hover: hover) {
+  .cc:hover {
+    transform: var(--nk-ix-hover-move);
+    box-shadow: var(--nk-ix-hover-offset) var(--ink);
+  }
+}
+.cc:active {
+  transform: scale(var(--nk-ix-press-scale));
+  box-shadow: var(--nk-ix-rest) var(--ink);
+  transition-duration: var(--nk-ix-press-ms);
 }
 .cc.is-here {
   border-color: var(--accent);
@@ -1215,7 +1246,10 @@ label.nk-search__field {
   cursor: pointer;
 }
 .pick:hover {
-  background: var(--bg-alt);
+  background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent);
+}
+.pick:active {
+  background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), transparent);
 }
 .check,
 .radio {
@@ -1344,14 +1378,15 @@ label.nk-search__field {
     animation: none;
   }
   .card-title .poster,
-  .nk-btn,
+  .chip,
+  .cc,
   .tooltip,
   .tooltip.is-on {
     transition: none;
   }
-  .card-title:hover .poster,
-  .nk-btn:hover,
-  .nk-btn:active {
+  .card-title:active .poster,
+  .chip:active,
+  .cc:active {
     transform: none;
   }
 }

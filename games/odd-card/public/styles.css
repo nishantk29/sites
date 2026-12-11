@@ -79,8 +79,9 @@ noscript p{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--pad-r
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 /* word, picker, players */
-.wordcard{display:block;width:100%;margin-top:16px;padding:var(--s5) var(--s4);border-radius:var(--f-r-field);background:var(--ivory);color:var(--ink);text-align:left;transition:transform var(--f-release) var(--ease-pop)}
-.wordcard:active{transform:scale(var(--f-press-scale))}
+.wordcard{display:block;width:100%;margin-top:16px;padding:var(--s5) var(--s4);border-radius:var(--f-r-field);background:var(--ivory);color:var(--ink);text-align:left;--f-ix-rest:0 0 0;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
+@media (hover:hover){.wordcard:hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}
+.wordcard:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest) var(--f-ink)}
 .wordcard small{display:block;font-weight:700;font-size:16px;color:#4d4d57}
 .wordcard strong{display:block;font-size:clamp(44px,14vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:var(--s2) 0 var(--s3);overflow-wrap:anywhere;color:var(--felt-dk)}
 .wordcard em{font-style:normal;font-weight:600;font-size:15px;color:#4d4d57}

@@ -1,0 +1,58 @@
+// Interaction states: the one hover / press / focus / disabled spec for every game and site
+// (docs/design-standard.md, "Interaction states"). Rendered with the games' f- names and the sites' nk- names, and written by
+// `npm run sync-foundation` into the generated components block of family.css and chrome.css.
+//
+// Three tiers, so an element never has to guess:
+//   raised  stands alone: buttons, chips, tappable cards and tiles, option pickers, switches, icon buttons.
+//           hover (hover:hover only): lift up-left 2px and a 6px hard shadow in the SAME ink as the rest shadow.
+//           press: sink back to the rest shadow and scale .97. Focus: one 3px ring.
+//   quiet   sits inside a shared outline or on the bar, so it cannot lift: list rows, menu items, tabs, segmented options,
+//           stepper halves, icon links. hover: an 8% ink wash; press: 14%. Never moves.
+//   field   inputs, selects, search fields. No hover. Focus: the one ring. The border never changes colour.
+// Colours and shadows change at once; only transform animates (160ms hover, 120ms press, var(--ease)).
+// Reduced motion: nothing moves or animates; the shadow and wash still show the state.
+// Each rule composes its shadow from the element's own ink, so a page that recolours ink inside <main> keeps one hue.
+
+const LISTS = {
+  'f-': {
+    raised: ['.f-btn', '.f-tap', '.f-sheet__close', '.f-toggle input'],
+    quiet: ['a.f-row', 'button.f-row', '.f-stepper__btn', '.f-seg__opt', '.f-header-help', '.f-header-theme', '.f-family-link', '.f-help > summary'],
+    field: ['.f-input', '.f-select', '.f-textarea', '.f-search__input'],
+    rest: ['.f-box', '.f-hero', '.f-tap'], flat: ['.f-box--flat'],
+    ink: 'var(--f-ink)',
+    pressScale: 'scale(var(--f-press-scale))', pressMs: 'var(--f-press)',
+  },
+  'nk-': {
+    raised: ['.nk-btn', '.nk-tap', '.nk-sheet__close', '.nk-toggle input', '.nk-filters a', '.nk-filters button', '.nk-pager a', '.nk-pager button', '.nk-cz-arrow'],
+    quiet: ['.nk-stepper__btn', '.nk-seg__opt', '.nk-top__icon-link', '.nk-family-link', '.nk-help > summary'],
+    field: ['.nk-input', '.nk-select', '.nk-textarea', '.nk-search__input', '.nk-search input', '.nk-field input', '.nk-field select'],
+    rest: ['.nk-card', '.nk-tap'], flat: ['.nk-card--flat'],
+    ink: 'var(--ink)',
+    pressScale: 'scale(var(--nk-ix-press-scale))', pressMs: 'var(--nk-ix-press-ms)',
+  },
+};
+
+export function interactionCss(p) {
+  const L = LISTS[p];
+  if (!L) throw new Error(`unknown prefix ${p}`);
+  const t = (n) => `var(--${p}ix-${n})`;
+  const is = (list) => `:is(${list.join(',')})`;
+  const live = ':not(:disabled):not([aria-disabled="true"])';
+  const dead = ':is(:disabled,[aria-disabled="true"])';
+  const raised = is(L.raised), quiet = is(L.quiet), field = is(L.field);
+  return `/* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
+${is(L.rest)}{--${p}ix-rest:5px 5px 0}
+${is(L.flat)}{--${p}ix-rest:0 0 0}
+/* a control inside a card must not inherit the card's rest shadow */
+${is(L.raised.filter((x) => !L.rest.includes(x)))}{--${p}ix-rest:0 0 0}
+${raised}{cursor:pointer;transition:transform ${t('hover-ms')} ${t('ease')}}
+.${p}tap{text-decoration:none;color:inherit}
+@media (hover:hover){${raised}${live}:hover{transform:${t('hover-move')};box-shadow:${t('hover-offset')} ${L.ink}}}
+${raised}${live}:active{transform:${L.pressScale};box-shadow:var(--${p}ix-rest,0 0 0) ${L.ink};transition-duration:${L.pressMs}}
+${quiet}{cursor:pointer}
+@media (hover:hover){${quiet}${live}:not(:has(input:checked)):hover{background-color:color-mix(in srgb,${L.ink} ${t('wash-hover')},transparent)}}
+${quiet}${live}:not(:has(input:checked)):active{background-color:color-mix(in srgb,${L.ink} ${t('wash-press')},transparent)}
+${is([...L.raised, ...L.quiet, ...L.field])}:focus-visible{outline:${t('ring')} ${L.ink};outline-offset:${t('ring-offset')}}
+${is([...L.raised, ...L.quiet, ...L.field])}${dead}{opacity:${t('disabled')};cursor:not-allowed;transform:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){${raised}{transition:none}${raised}${live}:active{transform:none}}`;
+}

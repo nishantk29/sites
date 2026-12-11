@@ -4,6 +4,8 @@
 // f- names into packages/game-kit/family.css and with the sites' nk- names into packages/nk-design-system/css/chrome.css
 // (`npm run sync-foundation`). scripts/foundation.test.mjs fails when a copy drifts.
 
+import { interactionCss } from './interaction.mjs';
+
 export const SITES_URL = 'https://sites.hatethespurs.com/';
 export const GAMES_URL = 'https://gamenight.hatethespurs.com/';
 
@@ -97,7 +99,6 @@ const TEMPLATE = `
    Under 360px the label is hidden visually but stays the link's name. */
 .$pfamily-link{flex:none;display:inline-flex;align-items:center;gap:$s1;min-height:$tap;padding:0 $s1;border-radius:$radius;
   color:inherit;text-decoration:none;font-size:$fs-small;font-weight:$w-bold;line-height:1;white-space:nowrap}
-.$pfamily-link:hover{background:$wash}
 .$pfamily-link__icon,.$phelp-link__icon{flex:none;width:24px;height:24px;display:block}
 @media (max-width:359.98px){.$pfamily-link__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
@@ -161,7 +162,7 @@ export function componentCss(p) {
   const vars = VARS[p];
   if (!vars) throw new Error(`unknown prefix ${p}`);
   const shell = SHELL_CSS.replace(/\$gap/, SHELL[p].gap).replace(/\$body/g, SHELL[p].body).replace(/\$foot/g, SHELL[p].foot);
-  return (shell + '\n' + TEMPLATE).replace(/\.\$p/g, '.' + p).replace(/\$([a-z][a-z0-9-]*)/g, (_, name) => vars[name] ?? `var(--${p}${name})`).trim();
+  return (shell + '\n' + TEMPLATE).replace(/\.\$p/g, '.' + p).replace(/\$([a-z][a-z0-9-]*)/g, (_, name) => vars[name] ?? `var(--${p}${name})`).trim() + '\n\n' + interactionCss(p);
 }
 
 export function componentBlock(p) {

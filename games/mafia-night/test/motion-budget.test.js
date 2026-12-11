@@ -42,7 +42,7 @@ test('the error page fits the budget too: no motion of its own, only family.css 
 test('press feedback is 100-150ms, not scaled, scale .97; choice rows highlight instead of scaling', () => {
   assert.deepEqual(mb.pressProblems(mb.cssSources(pub), { rowSelectors: ['.choice'] }), []);
   assert.match(read('styles.css'), /\.choice:active\{background-image:linear-gradient\(var\(--f-press-row\),var\(--f-press-row\)\)\}/);
-  assert.match(read('family.css'), /\.f-btn:active\{transform:scale\(var\(--f-press-scale\)\)\}/);
+  assert.match(read('family.css'), /:active\{transform:scale\(var\(--f-press-scale\)\)/);
   assert.match(read('styles.css'), /\.block:active,\.whisper:active,\.guide:active\{scale:var\(--f-press-scale\)\}/);
   assert.match(read('family.css'), /--f-press:120ms;/);
 });

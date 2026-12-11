@@ -9,16 +9,17 @@
 .rows li+li .row{margin-top:calc(var(--line) * -1)}
 .row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"text arrow" "host arrow";align-items:center;gap:var(--s2) var(--s4);
   min-height:88px;padding:var(--card-pad);background:var(--bg);color:var(--ink);border:var(--line) solid var(--hairline);
-  transition:background var(--dur-press) var(--ease),color var(--dur-press) var(--ease)}
+  }
 .row:hover{text-decoration:none}
 .row__text{grid-area:text;display:grid;gap:var(--s1)}
 .row__name{font-size:var(--fs-title3);font-weight:var(--w-heavy);letter-spacing:var(--tr-title3);line-height:var(--lh-title3)}
 .row__desc{font-size:var(--fs-body);color:inherit}
 .row__host{grid-area:host;font-size:var(--fs-foot)}
 .row__arrow{grid-area:arrow;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.row:hover,.row:focus-visible{background:var(--ink);color:var(--bg)}
-.row:hover .row__arrow,.row:focus-visible .row__arrow{stroke:var(--accent)}
-.row:focus-visible{outline:var(--line) solid var(--accent);outline-offset:3px;position:relative;z-index:1}
+/* a row inside a shared outline: the quiet states (ink wash on hover and press, one ring on focus) */
+@media (hover:hover){.row:hover{background-color:color-mix(in srgb,var(--ink) var(--nk-ix-wash-hover),transparent)}}
+.row:active{background-color:color-mix(in srgb,var(--ink) var(--nk-ix-wash-press),transparent)}
+.row:focus-visible{position:relative;z-index:1}
 /* Laptops: two columns of rows across the full frame. */
 @media (min-width:64rem){
   .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--card-gap)}
