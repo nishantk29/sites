@@ -548,7 +548,12 @@ mq.addEventListener?.('change', render);
 Su.init({ render, legacy: S.setup, home: () => stack.reset().then(goHome), startLocal: (names, settings) => { startGame(names, settings); save(); enter('game', () => {}); } });
 P.init({ render, haptics: () => S.haptics, stack, faq: openFaq, phoneSheet: openPhone, onLeft() { S.view = 'home'; stack.reset(); } });
 // Leaving a game in progress from the header logo or the Game Night link asks first; the game is saved, so home offers Resume.
-guardLeave({ inProgress: () => (S.view === 'game' && !!G() && G().phase !== 'over' && !P.active()) || (P.active() && P.inGame() && P.view().phase !== 'ended') });
+guardLeave({
+  inProgress: () => (S.view === 'game' && !!G() && G().phase !== 'over' && !P.active()) || (P.active() && P.inGame() && P.view().phase !== 'ended'),
+  isHost: () => P.active() && P.isHostNow(),
+  endForAll: () => P.sendMsg({ type: 'end' }),
+  goHome: () => stack.reset().then(goHome),
+});
 // A deep link (#/faq, #/presets, #/join/CODE...) opens the page it names. The hash is dropped once read, so a reload restores normally.
 const dropHash = () => { try { history.replaceState(history.state, '', location.pathname + location.search); } catch { /* sandboxed */ } };
 function applyLink(link) {

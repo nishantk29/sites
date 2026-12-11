@@ -2,7 +2,7 @@
 const VERSION = 'table-questions-v16';
 const FILES = ['/', '/styles.css', '/family.css', '/help.html', '/js/app.js', '/js/home.js', '/js/play.js', '/js/mascot.js', '/credits.html', '/signature.css', '/fonts/instrument-serif-400.woff2', '/fonts/LICENSE-instrument-serif.txt', '/js/engine.js', '/js/cards.js', '/js/online.js', '/js/room.js',
   '/rooms/client.js', '/rooms/core.js', '/rooms/device.js', '/rooms/lobby.js', '/rooms/views.js', '/rooms/net.js', '/rooms/qr.js', '/rooms/rooms.css',
-  '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest'];
+  '/fonts/geist-var.woff2', '/icons/favicon.svg', '/icons/favicon-dark.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

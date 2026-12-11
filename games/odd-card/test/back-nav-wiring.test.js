@@ -10,7 +10,7 @@ test('app.js: one backStack, a layer for the setup pages, backSync is the last s
   assert.match(app, /const stack = backStack\(/);
   const render = app.slice(app.indexOf('function render() {'));
   assert.match(render.slice(0, render.indexOf('\n}\n')), /backSync\(\);/);
-  assert.match(app, /guardLeave\(\{ inProgress/);
+  assert.match(app, /guardLeave\(\{\s+inProgress/);
   assert.match(phones, /deps\.stack/);
 });
 test('the old hand-made back and more-pill modules are gone', () => {

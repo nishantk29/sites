@@ -27,7 +27,7 @@
   font-size: var(--nk-fs-body); font-weight: var(--nk-w-bold); line-height: var(--nk-lh-heading); letter-spacing: -0.01em; white-space: nowrap; }
 .nk-top__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .nk-top__brand picture { display: flex; flex: none; }
-.nk-top__icon { flex: none; width: 32px; height: 32px; border-radius: var(--nk-logo-r); box-shadow: 0 0 0 var(--nk-logo-ring) var(--ink); }
+.nk-top__icon { flex: none; width: 32px; height: 32px; border-radius: var(--nk-logo-r, 7px); outline: var(--nk-logo-ring, 2px) solid var(--ink); }
 .nk-top__icon-link { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-control);
   color: var(--ink); transition: background-color var(--dur-press) var(--ease); }
 .nk-top__icon-link:hover { background: color-mix(in srgb, var(--ink) 8%, var(--bg)); }
@@ -37,7 +37,6 @@
 .nk-top__family-link[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--accent); }
 /* The one logo tile (docs/design-standard.md, "Logo tile"): the app's own colour, 7px corners and a 2px ring in the page ink, so it
    reads on the paper ground (ink ring) and on the dark ground (cream ring). The favicon.svg carries its own dark colours. */
-:root { --nk-logo-r: 7px; --nk-logo-ring: 2px; }
 
 /* Footer: one compact row, the same as the games': Credits on the left, "Made by hatethespurs" on the right (Instrument
    Serif, 22px). An optional attribution is one 15px line under the row. About 80px tall, never over ~110px on a phone. */
