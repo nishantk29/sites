@@ -67,7 +67,7 @@ test('404 copy: plain title, sentence-case title in the kit\'s display face', ()
   assert.match(fs.readFileSync(new URL('../public/family.css', import.meta.url), 'utf8'), /\.f-std h1,\.f-std h2,\.f-std h3\{font-family:var\(--f-display-font\)/);
   assert.match(h, /<!-- gk-notfound \{"name":"The Gilded Chamber"\} --><main id="main" class="f-textpage f-notfound">/);
 });
-test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h, /<script/); assert.match(h, /styles\.css/); });
+test('404.html is self-contained: works with JS off', () => { const h = errorPage({ status: 404 }); assert.doesNotMatch(h.replace(/<!-- gk-theme[\s\S]*?<!-- \/gk-theme -->/, ''), /<script/); assert.match(h, /styles\.css/); });
 
 test('client error screens: bad code, expired, ended, closed all carry both buttons', () => {
   const all = [FATAL.noRoom('ZZZZZZ'), FATAL.closed, FATAL.gone, ENDED.host];

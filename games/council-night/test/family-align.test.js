@@ -7,10 +7,11 @@ const read = (f) => fs.readFileSync(new URL(`../public/${f}`, import.meta.url), 
 
 test('the footer is the kit footer (Credits, Made by hatethespurs); the light/dark switch is an icon in the kit top bar, no page-bar row', () => {
   assert.match(read('index.html'), /<a class="f-footer-credits" href="\/credits">Credits<\/a>/);
-  assert.match(read('index.html'), /<button type="button" class="f-header-theme" data-theme-toggle aria-label="Switch to dark mode"/);
+  assert.match(read('index.html'), /<button type="button" class="f-theme-toggle" data-theme-toggle aria-label="Switch to dark mode"/);
   const js = read('js/app.js');
   assert.doesNotMatch(js, /pageBar|dimBtn|data-dim|Low light/);
-  assert.match(js, /themeToggle\(\{ legacy: \[`\$\{KEY\}\.dim`\] \}\)/);
+  assert.doesNotMatch(js, /themeToggle|\/js\/theme\.js/);
+  assert.match(js, /localStorage\.removeItem\(`\$\{KEY\}\.dim`\)/);
 });
 
 test('Tools pill: min-height 48px, font-weight 700, no press transform under reduced motion or Animations off', () => {

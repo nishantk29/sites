@@ -4,6 +4,8 @@ import test from 'node:test';
 
 const read = (path) => readFileSync(path, 'utf8');
 
+const SHARED = /<!-- (gk|nk)-(header|theme)[\s\S]*?<!-- \/\1-\2 -->/g; // the shared light/dark button and script (packages/foundation/theme.mjs) are not an app's own toggle
+
 test('the 404 sends people home', () => {
   const page = read('public/404.html');
   assert.match(page, /Page not found/);
@@ -12,13 +14,13 @@ test('the 404 sends people home', () => {
   assert.match(page, /All the games on Game Night/);
 });
 
-test('the page follows the system color scheme and has no theme toggle', () => {
+test('the page follows the system color scheme unless the shared light/dark choice is set (no toggle of its own)', () => {
   const css = read('public/styles.css');
   const html = read('public/index.html');
   const app = read('public/js/app.js');
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(html, /color-scheme" content="light dark"/);
-  assert.doesNotMatch(`${html}\n${app}\n${css}`, /dark mode|theme toggle|data-theme/i);
+  assert.doesNotMatch(`${html}\n${app}`.replace(SHARED, '').replace(/<style>[\s\S]*?<\/style>/g, ''), /theme toggle|data-theme/i);
 });
 
 test('deploy is blocked until the tests pass', () => {

@@ -180,3 +180,12 @@ test('a game home has no rules block and no settings form (mafia, quest, gilded)
   assert.equal(homeContent(home('return `<ol class="hq-list"></ol><a href="#/rules">How to play</a>`;')), 0);
   assert.deepEqual(checkFoundation().filter((v) => v.rule === 'home-content'), []);
 });
+
+test('the ground and its ink flip in dark, for the system setting and the by-hand switch, in both families', async () => {
+  const { tokenBlock, GROUND_DARK, GROUND_INK_DARK } = await import('../packages/foundation/tokens.mjs');
+  for (const prefix of ['f-', 'nk-']) {
+    const css = tokenBlock(prefix, '--ink');
+    assert.match(css, new RegExp(`@media \\(prefers-color-scheme: dark\\) \\{ :root:not\\(\\[data-theme="light"\\]\\) \\{ --${prefix}ground: ${GROUND_DARK}; --${prefix}ground-ink: ${GROUND_INK_DARK};`));
+    assert.match(css, new RegExp(`:root\\[data-theme="dark"\\] \\{ --${prefix}ground: ${GROUND_DARK};`));
+  }
+});

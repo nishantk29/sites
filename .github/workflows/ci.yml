@@ -97,6 +97,9 @@ jobs:
         env:
           APPS: ${{ steps.apps.outputs.list }}
         run: PW_DIR="$RUNNER_TEMP/pw" SHOTS_DIR="$RUNNER_TEMP/shots" node scripts/smoke-browser.mjs $APPS
+      - name: Light/dark button, accents kept and header wrap (Chromium, static apps)
+        if: ${{ steps.apps.outputs.list != '' }}
+        run: PW_DIR="$RUNNER_TEMP/pw" THEME_DYNAMIC=0 node --test scripts/theme-toggle.test.mjs
       - name: Keep the screenshots
         if: ${{ always() && steps.apps.outputs.list != '' }}
         uses: actions/upload-artifact@v4
@@ -124,3 +127,21 @@ jobs:
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
       - name: Interaction states
         run: INTERACTION_REQUIRED=1 PW_DIR="$RUNNER_TEMP/pw" node --test scripts/interaction-states.test.mjs
+
+  # Dark mode on every app's home, help, credits and 404 in Chromium and WebKit (scripts/dark-mode.test.mjs).
+  dark-mode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Playwright with Chromium and WebKit
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i playwright >/dev/null
+          npx playwright install chromium webkit >/dev/null
+          npx playwright install-deps chromium webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
+      - name: Dark mode
+        run: DARK_REQUIRED=1 PW_DIR="$RUNNER_TEMP/pw" node --test scripts/dark-mode.test.mjs

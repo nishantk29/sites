@@ -2,7 +2,7 @@
 // - CSS and JS: network-first (cache only offline). Fonts, icons, images: cache-first from a versioned cache.
 // - Navigations: network-first, falling back to the cached app shell, so the game works offline.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '3f1fced4d4';
+const VERSION = 'f1069f9eb1';
 const PREFIX = 'code-breaker-';
 const CACHE = PREFIX + VERSION;
 

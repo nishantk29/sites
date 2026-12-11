@@ -8,7 +8,6 @@ import { art, ROLE_ART, POWER_ART } from './art.js';
 import { cardArt, ROLE_CARD, PARTY_CARD, POLICY_CARD } from './card_art.js';
 import { ROLES, TEAMS, POWERS, POWER_TEXT, roleList, MIN_PLAYERS, MAX_PLAYERS, REFORM_TO_WIN, DECREE_TO_WIN, VETO_AT, PRETENDER_DANGER, TRACKER_MAX, startingDeck } from './rules.js';
 import { pruneClosedRooms } from './flair.js';
-import { themeToggle } from './theme.js';
 import { makeTable, askConfirm, faqPage, wireFaqSearch } from './table_ui.js';
 import { makeFx } from './fx.js';
 import { qrSvg } from './qr.js';
@@ -62,8 +61,23 @@ function hostSend(a) {
 }
 let toastT;
 function toast(m) { $toast.textContent = String(m); $toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $toast.classList.remove('on'), 3200); }
-// Light or dark by hand: the sun/moon icon in the kit top bar (theme.js). The old three-state low-light setting is dark now.
-themeToggle({ legacy: [`${KEY}.dim`] });
+// Light or dark by hand is the shared sun/moon icon in the kit top bar (packages/foundation/theme.mjs). One-time move of an old
+// Gilded choice into the shared one: the three-state "low light" setting (this game's .dim key, or the short-lived gk:theme key)
+// becomes the shared cookie, dim -> dark; the old keys go. Nothing is written when the visitor already chose.
+(() => {
+  try {
+    const had = /(?:^|; )theme=(?:light|dark)(?:;|$)/.test(document.cookie) || ['light', 'dark'].includes(localStorage.getItem('theme'));
+    const old = localStorage.getItem('gk:theme'); const dim = localStorage.getItem(`${KEY}.dim`);
+    const v = old === 'light' || old === 'dark' ? old : dim === '1' ? 'dark' : '';
+    if (v && !had) {
+      const host = /(^|\.)hatethespurs\.com$/.test(location.hostname) ? '; Domain=.hatethespurs.com' : '';
+      document.cookie = `theme=${v}${host}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+      localStorage.setItem('theme', v);
+      document.documentElement.dataset.theme = v;
+    }
+    localStorage.removeItem('gk:theme'); localStorage.removeItem(`${KEY}.dim`);
+  } catch { /* storage blocked: nothing to move */ }
+})();
 
 // ---------------------------------------------------------------- render
 let pending = false; let lastKey = null; let vtBusy = false;

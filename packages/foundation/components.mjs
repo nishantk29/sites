@@ -65,25 +65,59 @@ export function notFoundMain({ p, btn, btn2, family, name, home = '/' }) {
 const VARS = {
   'f-': {
     ink: 'var(--f-ink)', bg: 'var(--f-bg)', muted: 'var(--f-muted)', wash: 'var(--f-wash)',
-    s2: 'var(--f-s2)', s3: 'var(--f-s3)', s4: 'var(--f-s4)', s5: 'var(--f-s5)',
+    s1: 'var(--f-s1)', s2: 'var(--f-s2)', s3: 'var(--f-s3)', s4: 'var(--f-s4)', s5: 'var(--f-s5)',
     margin: 'var(--f-margin)', 'page-top': 'var(--f-page-top)', 'page-bottom': 'var(--f-page-bottom)', 'section-gap': 'var(--f-section-gap)',
     tap: 'var(--f-tap)', col: 'var(--f-col)', radius: 'var(--f-r-inset)', 'border-w': 'var(--f-border)', 'control-h': 'var(--f-btn-h)',
   },
   'nk-': {
     ink: 'var(--ink)', bg: 'var(--bg)', muted: 'var(--ink-3)', wash: 'color-mix(in srgb, var(--ink) 7%, var(--bg))',
-    s2: 'var(--s2)', s3: 'var(--s3)', s4: 'var(--s4)', s5: 'var(--s5)',
+    s1: 'var(--s1)', s2: 'var(--s2)', s3: 'var(--s3)', s4: 'var(--s4)', s5: 'var(--s5)',
     margin: 'var(--margin)', 'page-top': 'var(--page-top)', 'page-bottom': 'var(--page-bottom)', 'section-gap': 'var(--section-gap)',
     tap: 'var(--tap)', col: '40rem', radius: 'var(--r-control)', 'border-w': 'var(--line)', 'control-h': 'var(--control-h)',
   },
 };
 
+// The page shell (bug: short pages left the footer floating with a blank strip below it). A page whose <body> holds the
+// shared footer is a column at least one dynamic viewport tall (100vh first for browsers without dvh; 100dvh follows
+// iOS Safari's toolbars), and the footer's auto top margin takes up the slack, so a short page ends at the footer and a
+// long page grows with no extra scroll. The footer is a direct child of <body> on every page, whatever the app root
+// (main, #app, .wrap) is, so no content element needs a rule. Only the `:has()` guard changes layout: a body with no
+// footer (the games' unmigrated shells) is untouched. $body is the page's body selector, $foot the footer's class.
+const SHELL = {
+  'f-': { body: '.f-std:has(> .f-footer)', foot: '.f-footer', gap: '' },
+  'nk-': { body: 'body:has(> .nk-foot)', foot: '.nk-foot', gap: '$body > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}\n' },
+};
+const SHELL_CSS = `/* page shell: the footer sits at the bottom of a short page, with no blank strip under it and no extra scroll */
+$body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+$body > *{flex-shrink:0}
+$body > main{flex:1 0 auto}
+$body > $foot{margin-top:auto}
+$gap`;
+
 const TEMPLATE = `
 /* the family home link in the top bar: an outlined house and a short visible label ("All sites" or "Game Night").
    Under 360px the label is hidden visually but stays the link's name. */
-.$pfamily-link{flex:none;display:inline-flex;align-items:center;gap:$s2;min-height:$tap;padding:0 $s2;border-radius:$radius;
+.$pfamily-link{flex:none;display:inline-flex;align-items:center;gap:$s1;min-height:$tap;padding:0 $s1;border-radius:$radius;
   color:inherit;text-decoration:none;font-size:$fs-small;font-weight:$w-bold;line-height:1;white-space:nowrap}
 .$pfamily-link__icon,.$phelp-link__icon{flex:none;width:24px;height:24px;display:block}
 @media (max-width:359.98px){.$pfamily-link__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* the light/dark button (packages/foundation/theme.mjs): icon only, 52px target, same 24px outlined icon as help, ink
+   colour. A moon while the page is light, a sun while it is dark; the shown icon follows data-theme, or the system
+   setting when nothing is chosen (CSS only, so there is no flash). */
+.$ptheme-toggle{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:$control-h;height:$control-h;margin:0 calc(-1 * $s1);padding:0;
+  border:0;border-radius:$radius;background:none;color:inherit;cursor:pointer;font:inherit;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.$ptheme-toggle:hover{background:$wash}
+.$ptheme-toggle:active{background:color-mix(in srgb,$ink 16%,$bg)}
+.$ptheme-toggle:focus-visible{outline:3px solid $ink;outline-offset:2px}
+.$ptheme-toggle svg{grid-area:1/1;width:24px;height:24px}
+.$ptheme-toggle__moon{display:block}
+.$ptheme-toggle__sun{display:none}
+:root[data-theme="dark"] .$ptheme-toggle__moon,:root[data-theme-auto="dark"]:not([data-theme="light"]) .$ptheme-toggle__moon{display:none}
+:root[data-theme="dark"] .$ptheme-toggle__sun,:root[data-theme-auto="dark"]:not([data-theme="light"]) .$ptheme-toggle__sun{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .$ptheme-toggle__moon{display:none}
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .$ptheme-toggle__sun{display:block}}
+@media print{.$ptheme-toggle{display:none}}
 
 /* search field: icon inside with real left padding (text starts 48px in, clear of the 20px icon at 16px), the optional
    button outside at the same 52px. No shadow on either. */
@@ -127,7 +161,8 @@ const TEMPLATE = `
 export function componentCss(p) {
   const vars = VARS[p];
   if (!vars) throw new Error(`unknown prefix ${p}`);
-  return TEMPLATE.replace(/\.\$p/g, '.' + p).replace(/\$([a-z][a-z0-9-]*)/g, (_, name) => vars[name] ?? `var(--${p}${name})`).trim() + '\n\n' + interactionCss(p);
+  const shell = SHELL_CSS.replace(/\$gap/, SHELL[p].gap).replace(/\$body/g, SHELL[p].body).replace(/\$foot/g, SHELL[p].foot);
+  return (shell + '\n' + TEMPLATE).replace(/\.\$p/g, '.' + p).replace(/\$([a-z][a-z0-9-]*)/g, (_, name) => vars[name] ?? `var(--${p}${name})`).trim() + '\n\n' + interactionCss(p);
 }
 
 export function componentBlock(p) {

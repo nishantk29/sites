@@ -22,7 +22,7 @@ test('the page lists every site once, in file order, with no screenshots or scri
   assert.deepEqual(links, sites.map((s) => `https://${s.host}.hatethespurs.com/`));
   // The shared top bar carries the app icon as an <img>; the page itself has no screenshots.
   assert.doesNotMatch(html.replace(/<header class="nk-top">[\s\S]*?<\/header>/, ""), /<img /);
-  assert.doesNotMatch(html, /<script/);
+  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>/, ''), /<script/); // only the shared light/dark script
   assert.equal((html.match(/<h1/g) || []).length, 1);
 });
 
@@ -45,7 +45,7 @@ test('the not-found page is the shared one: a button home and every site, so a l
 });
 
 test('the copy follows the writing rules: no em dashes, no all-caps words, no exclamation marks', () => {
-  const text = (html + fs.readFileSync('public/404.html', 'utf8')).replace(/<[^>]+>/g, ' ');
+  const text = (html + fs.readFileSync('public/404.html', 'utf8')).replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /\u2014/);
   assert.doesNotMatch(text, /!/);
   assert.doesNotMatch(text.replace(/\b(NYC|LIRR|PATH)\b/g, ''), /\b[A-Z]{3,}\b/);
