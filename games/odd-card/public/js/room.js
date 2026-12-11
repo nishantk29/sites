@@ -118,10 +118,10 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
         return ok({ playerId: hostSeat.id, token: hostSeat.token, host: true, reclaimed: true });
       }
       const name = cleanName(msg.name);
-      if (!name) return err('Type your name first.');
+      if (!name) return err('Type your name to join.');
       if (room.phase !== 'lobby') return err('That game has already started. Ask the Host to start a new one.');
-      if (room.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Pick another.');
-      if (room.players.length >= MAX_PLAYERS) return err(`The room is full (${MAX_PLAYERS} players).`);
+      if (room.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Add a letter.');
+      if (room.players.length >= MAX_PLAYERS) return err('This room is full.');
       const host = !!msg.hostKey && msg.hostKey === room.hostKey && !room.players.some(p => p.host);
       const p = { id: `p${room.nextId++}`, name, token: randToken(rng), host };
       room.players.push(p); room.seats.push(p.id);
@@ -132,8 +132,8 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       if (room.phase !== 'lobby') return err('Players can only be added in the lobby.');
       const name = cleanName(msg.name);
       if (!name) return err('Type a name first.');
-      if (room.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Pick another.');
-      if (room.players.length >= MAX_PLAYERS) return err(`The room is full (${MAX_PLAYERS} players).`);
+      if (room.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Add a letter.');
+      if (room.players.length >= MAX_PLAYERS) return err('This room is full.');
       const p = { id: `p${room.nextId++}`, name, token: null, host: false, local: true };
       room.players.push(p); room.seats.push(p.id);
       return ok({ playerId: p.id });
@@ -157,7 +157,13 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
     }
     case 'settings': {
       const e = hostOnly(); if (e) return e;
-      if (room.phase !== 'lobby') return err('Settings can only be changed in the lobby.');
+      if (room.phase !== 'lobby') { // in a game: laps and the target score, which apply from the next round
+        if (msg.mode !== undefined || msg.play !== undefined) return err('Mode and how you play can only be changed in the lobby.');
+        const bad = applySettings(room, msg);
+        if (bad) return bad;
+        if (room.game) step(room, { type: 'SETTINGS', laps: msg.laps, target: msg.target });
+        return ok();
+      }
       return applySettings(room, msg) || ok();
     }
     case 'moveSeat': { // the Host moves a player one seat up or down, in the lobby or at any point in the game

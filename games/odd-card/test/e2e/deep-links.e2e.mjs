@@ -29,14 +29,14 @@ async function newPage(browser, errors) {
   await page.routeWebSocket(/\/ws\//, () => {}); // accepted, silent
   return { ctx, page };
 }
-const state = (view) => ({ view, setup: { names: ['Ana', 'Bo', 'Cleo', 'Dev'], target: 6, mode: 'classic' } });
+const state = (view) => ({ view, setup: { names: ['Ana', 'Bo', 'Cleo', 'Dev'], target: 6, mode: 'classic' } }); // the app always opens at home now; a saved view is not restored
 async function open(page, saved, hash) {
   await page.goto(`${ORIGIN}/404-blank`); // same origin, so localStorage can be primed before the app boots
   await page.evaluate((s) => { localStorage.clear(); if (s) localStorage.setItem('oddcard.v2', JSON.stringify(s)); }, saved);
   await page.goto(`${ORIGIN}/${hash}`);
   await page.waitForTimeout(500);
 }
-const faqOpen = (page) => page.locator('#sheets .sheet h2', { hasText: 'Rules & FAQ' }).isVisible();
+const faqOpen = (page) => page.locator('dialog.f-sheet[open] h2', { hasText: 'How to play' }).isVisible();
 const h1 = (page) => page.locator('#app h1').first().innerText().catch(() => '');
 const hash = (page) => page.evaluate(() => location.hash);
 
@@ -62,7 +62,7 @@ async function run(engine, browser) {
   }
   for (const r of ['join', 'play', 'host']) {
     await open(page, state('setup'), `#/${r}/abcdef`);
-    const name = await page.locator('[data-pin="name"]').isVisible().catch(() => false);
+    const name = await page.locator('#rm-join-name').isVisible().catch(() => false);
     check(t(`#/${r}/CODE opens the join screen for that room`), name && (await page.content()).includes('ABCDEF'), await h1(page));
   }
   await open(page, state('home'), '');
