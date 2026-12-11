@@ -1,6 +1,6 @@
 # Code Breaker
 
-A Mastermind puzzle for one player, part of Game Night. Pick a rank and work out a secret code of pegs. Every case has a new random code, and there is no daily puzzle, streak or timer.
+A Mastermind-style puzzle for one player, part of Game Night. Pick a rank and work out a secret code of pegs. Every case has a new random code, and there is no daily puzzle, streak or timer.
 
 All games: [gamenight.hatethespurs.com](https://gamenight.hatethespurs.com/)
 
@@ -11,7 +11,7 @@ All games: [gamenight.hatethespurs.com](https://gamenight.hatethespurs.com/)
 | Rookie | Easy | 4 | 6 | no | 10 |
 | Detective | Medium | 4 | 6 | yes | 10 |
 | Inspector | Hard | 4 | 8 | yes | 10 |
-| Mastermind | Expert | 5 | 8 | yes | 12 |
+| Legend | Expert | 5 | 8 | yes | 12 |
 
 Every peg has its own color, letter and shape, so color is never the only clue. Hints are optional and never penalised. The case file logs every guess, hint and deduction during play and in the final reveal. Codes you played in the last four hours are never dealt again.
 
