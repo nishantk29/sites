@@ -87,11 +87,11 @@ Every game and site follows the system setting (`prefers-color-scheme`) until th
 
 ## Logo tile
 
-Every app's logo is a full-bleed tile in the app's own colour (the app's `favicon.svg`), drawn the same way everywhere: shown at 32px in the top bar with 7px corners and a 2px ring in the page ink (`--ink`: dark ink on the paper ground, cream on the dark ground). The ring is the kit's job (`css/chrome.css`); an SVG never draws its own outer border or leaves its corners transparent.
+Every app's logo is a full-bleed tile in the app's own colour (the app's `favicon.svg`), drawn the same way everywhere: shown at 32px in the top bar with 7px corners and a 2px outline in the page ink (`--ink` on sites, `--f-ink` on games: dark ink on the paper ground, cream on the dark ground). The radius and the ring width are foundation tokens (`LOGO` in `packages/foundation/tokens.mjs`, `--nk-logo-r` and `--f-logo-r`, `-ring`); the outline is the kit's job (`.nk-top__icon`, `.f-header-logo`). An SVG never draws its own outer border or leaves its corners transparent.
 
-- Dark variant: a favicon that needs one holds it in its own `<style>` block under `@media (prefers-color-scheme: dark)`, with classes (`t` for the tile, `g` for the glyph). Only colours and outlines change, never the shapes. The same SVG then serves the tab, the top bar and the manifest.
+- Dark variant: a favicon that needs one holds it in its own `<style>` block under `@media (prefers-color-scheme: dark)`, with classes (`t` for the tile, `g` for the glyph). Only colours and outlines change, never the shapes. Safari ignores that block in `<img>` and tab icons, so `npm run sync-logos` writes a static `favicon-dark.svg` beside each favicon; the top bar and the home mascot pick it with `<picture><source media="(prefers-color-scheme: dark)">`, every page head adds `<link rel="icon" href="...favicon-dark.svg" media="(prefers-color-scheme: dark)">` after the plain icon link, and a game's service worker precaches both files.
 - Contrast: every glyph colour keeps 3:1 against the tile in light and in dark, and the dark tile stands off the dark ground (1.25:1). A shape that sits on another shape, such as an outline, takes `class="x"` and is not measured. A cutout in the tile's own colour is not measured either.
-- `scripts/logo-tiles.test.mjs` enforces this for every app; `scripts/logo-known.json` lists apps not migrated yet and only shrinks.
+- `scripts/logo-tiles.test.mjs` enforces this for every app; `scripts/logo-known.json` lists apps not migrated yet and only shrinks. PNG icons (apple-touch, manifest, maskable) are light-only by nature and are not part of the dark variant.
 
 ## Shared foundation
 

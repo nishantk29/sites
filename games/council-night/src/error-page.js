@@ -37,6 +37,7 @@ export const errorPage = ({ status = 404, title, line } = {}) => {
 <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
 <style>${CSS}</style>

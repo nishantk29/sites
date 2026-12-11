@@ -6,7 +6,7 @@
 //   older builds named differently ('mafia-<time>' before 2026-10-24), which used to win caches.match.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of public/ (scripts/sw-version.mjs), so it changes whenever a file does.
-const VERSION = 'd87c0ca0da';
+const VERSION = '5b47617e3c';
 const PREFIX = 'mafia-night-';
 const CACHE = PREFIX + VERSION;
 
@@ -21,6 +21,7 @@ const PRECACHE = [
   '/help.html',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',
+  '/icons/favicon-dark.svg',
   '/icons/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',

@@ -150,6 +150,8 @@
   --nk-control-h: 52px;
   --nk-border-w: 3px;
   --nk-radius: 4px;
+  --nk-logo-r: 7px;
+  --nk-logo-ring: 2px;
   --nk-card-shadow: 5px 5px 0 var(--ink);
 }
 :root[data-theme="light"] { color-scheme: light; }

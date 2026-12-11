@@ -14,6 +14,7 @@ export const SPACE = { s1: 4, s2: 8, s3: 12, s4: 16, s5: 24, s6: 32, s7: 48, s8:
 export const CONTROL_H = 52; // every input, select, search field and button
 export const BORDER = 3;     // outlines of boxes, buttons and fields
 export const RADIUS = 4;     // every box and control
+export const LOGO = { size: 32, radius: 7, ring: 2 }; // the app's logo tile in the top bar: 32px, 7px corners, a 2px ring in the page ink (cream in dark)
 export const SHADOW_X = 5;   // the card shadow: 5px 5px 0 ink, never a blur, never on a control
 export const GROUND = '#F4EFE6'; // the warm paper every page stands on (light)
 export const GROUND_INK = '#1B1A17';
@@ -33,6 +34,7 @@ export function tokenBlock(prefix, ink) {
     ...Object.entries(LINE).map(([k, l]) => v(`lh-${k}`, l)),
     ...Object.entries(SPACE).map(([k, px]) => v(`space-${k}`, `${px}px`)),
     v('control-h', `${CONTROL_H}px`), v('border-w', `${BORDER}px`), v('radius', `${RADIUS}px`),
+    v('logo-r', `${LOGO.radius}px`), v('logo-ring', `${LOGO.ring}px`),
     v('card-shadow', `${SHADOW_X}px ${SHADOW_X}px 0 var(${ink})`),
     '}',
     ':root[data-theme="light"] { color-scheme: light; }',
