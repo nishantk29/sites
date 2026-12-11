@@ -85,7 +85,7 @@ function reduceOnce(t, actor, msg, rng, now) {
 
   if (msg.type === 'join') { // a player on their own phone
     const name = cleanName(msg.name);
-    if (!name) return err('Type your name first.');
+    if (!name) return err('Type your name to join.');
     if (msg.seat) { // take an open seat
       const s = seatById(t, msg.seat);
       if (!s || !s.open) return err('That seat is taken.');
@@ -93,9 +93,9 @@ function reduceOnce(t, actor, msg, rng, now) {
       log(t, now, s, `${s.name} joined on their own phone.`);
       return ok({ seatId: s.id, token: s.token });
     }
-    if (t.phase !== 'setup') return err('That game has started. Ask the Host for an open seat.');
-    if (t.seats.length >= R.MAX_PLAYERS) return err(`The table is full (${R.MAX_PLAYERS} players).`);
-    if (nameTaken(t, name)) return err('That name’s taken. Try another.');
+    if (t.phase !== 'setup') return err('That game has already started. Ask the Host to start a new one.');
+    if (t.seats.length >= R.MAX_PLAYERS) return err('This room is full.');
+    if (nameTaken(t, name)) return err('Someone already has that name. Add a letter.');
     const s = newSeat(t, name, 'remote', rng); t.seats.push(s);
     return ok({ seatId: s.id, token: s.token });
   }
@@ -115,10 +115,10 @@ function reduceOnce(t, actor, msg, rng, now) {
     case 'addSeat': {
       const e = hostOnly(); if (e) return e;
       if (t.phase !== 'setup') return err('Seats can only be added before the game starts.');
-      if (t.seats.length >= R.MAX_PLAYERS) return err(`The table is full (${R.MAX_PLAYERS} players).`);
+      if (t.seats.length >= R.MAX_PLAYERS) return err('This room is full.');
       let name = cleanName(msg.name);
       if (!name) { let n = t.seats.length + 1; while (nameTaken(t, `Player ${n}`)) n++; name = `Player ${n}`; }
-      if (nameTaken(t, name)) return err('That name’s taken. Try another.');
+      if (nameTaken(t, name)) return err('Someone already has that name. Add a letter.');
       const s = newSeat(t, name, 'local', rng, msg.isHost ? { host: true } : {}); t.seats.push(s);
       return ok({ seatId: s.id });
     }
@@ -127,7 +127,7 @@ function reduceOnce(t, actor, msg, rng, now) {
       const name = cleanName(msg.name);
       if (!seat) return err('Pick a seat.');
       if (!name) return err('Type a name first.');
-      if (nameTaken(t, name, seat.id)) return err('That name’s taken. Try another.');
+      if (nameTaken(t, name, seat.id)) return err('Someone already has that name. Add a letter.');
       const old = seat.name; seat.name = name;
       if (t.phase !== 'setup') log(t, now, seat, `Host renamed ${old} to ${name}.`);
       return ok();

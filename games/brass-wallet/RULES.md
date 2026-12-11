@@ -9,8 +9,8 @@ A table keeps the `RULES_VERSION` it started with (`newTable`). Today there is o
 ## Two ways to play
 
 - **Host a game** makes a room with a four-letter code and a QR code (`src/worker.js` `/api/create`). Each seat plays on the Host's phone or on its own phone. A room is deleted 24 hours after its last change (`Room.save`, `alarm`).
-- **Play on this phone only** runs the whole table on one phone with no room. It is saved on the phone, and **Pick up the saved table** resumes it (`public/js/app.js` `startLocal`). On this phone the player always acts as the Host.
-- A phone keeps one saved table. If one is saved, **Play on this phone only** asks first: the sheet names the saved table (its players and where it got to) and says its wallets and log will be lost. The choices are **Pick up the saved table**, **Start a new table** or **Cancel** (`table.js` `describeTable`). Tests: fixes `3. ...`.
+- **Play on one phone** runs the whole table on one phone with no room. It is saved on the phone, and **Resume game** resumes it (`public/js/app.js` `startLocal`). On this phone the player always acts as the Host.
+- A phone keeps one saved table. If one is saved, **Play on one phone** asks first: the sheet names the saved table (its players and where it got to) and says its wallets and log will be lost. The choices are **Resume game**, **Start a new table** or **Cancel** (`table.js` `describeTable`). Tests: fixes `3. ...`.
 
 ## Who does what
 

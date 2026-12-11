@@ -17,7 +17,7 @@ test('files: service worker VERSION matches the precached files (restamp with ma
 test('files: touch targets, input and body sizes stay in the stylesheet rules', () => {
   const css = fs.readFileSync('public/styles.css', 'utf8');
   // Buttons are the kit's f-btn; the dock and sheets keep them full width at the kit's 52px primary height.
-  assert.match(css, /\.dock \.f-btn,\.sheet \.f-btn\{width:100%;min-height:var\(--f-btn-h\)\}/); assert.match(css, /--xs:\.8125rem/);
+  assert.match(css, /\.dock \.f-btn,\.sheet \.f-btn\{width:100%;min-height:var\(--f-btn-h\)\}/); assert.match(css, /--xs:var\(--f-fs-sm\)/, 'no step below the 15px small size');
   assert.match(fs.readFileSync('public/family.css', 'utf8'), /--f-btn-h:52px/);
 });
 test('files: home links every game, head has og: tags and a noscript line, h1 reads as two words', () => {
@@ -35,7 +35,8 @@ test('files: sheets are modal (screen inert, aria-modal, focus moves in) and tap
   const app = fs.readFileSync('public/js/app.js', 'utf8'), css = fs.readFileSync('public/styles.css', 'utf8');
   assert.ok(/class="screen[^"]*"\$\{A\.sheet \? ' inert' : ''\}/.test(app), 'any open sheet, the start screen’s confirm included, makes the screen inert');
   assert.match(app, /<dialog open class="sheet"[^>]*aria-modal="true"[^>]*tabindex="-1"/);
-  assert.match(css, /\.field \.add\{min-height:44px/); assert.match(css, /\.more-pill\{[^}]*min-height:48px[^}]*font-weight:700/);
+  assert.doesNotMatch(css, /\.field\b|\.more-pill/, 'the old join field and Menu pill are gone: the kit views and kit Menu draw those now');
+  assert.match(css, /\.well\{[^}]*min-height:var\(--f-btn-h\)/, 'fields are 52px');
   assert.match(css, /\.credits summary\{[^}]*min-height:44px/);
   assert.ok(!/Not shipped/.test(css), 'stale mockup comment is gone');
 });

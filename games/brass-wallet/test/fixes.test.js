@@ -59,7 +59,7 @@ test('3. the confirm before a new one-phone table names the saved table that wou
   const solo = newTable(); go(solo, H, { type: 'addSeat', name: 'Ana', isHost: true });
   assert.equal(describeTable(solo), 'Ana (not started yet)');
   const app = fs.readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
-  assert.match(app, /case 'local': if \(store\.get\(K\.local\)\) \{ A\.sheet = \{ kind: 'overwrite' \}/, 'Play on this phone only asks first when a table is saved');
+  assert.match(app, /case 'local': if \(saved\.has\(\)\) \{ A\.sheet = \{ kind: 'overwrite' \}/, 'Play on one phone asks first when a table is saved');
 });
 
 test('4. a fix made during era scoring can be undone', () => {

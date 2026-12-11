@@ -8,7 +8,7 @@
 //   the Host starts; the guest is in the game; reloading the Host and then the guest brings each back to the same room
 import { launch, openPhone, tap, BASE, assert, reload } from './e2e-lib.mjs';
 
-export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, hostSettings = async () => {}, guestSees = async () => {}, inGame = async (page) => (await page.locator('.rm-qr').count()) === 0, guests = 1, beforeStart = async () => {}, joinPath = (code) => `/?room=${code}`, start = null }) {
+export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, hostSettings = async () => {}, guestSees = async () => {}, inGame = async (page) => (await page.locator('.rm-qr').count()) === 0, guests = 1, codeLen = 6, beforeStart = async () => {}, joinPath = (code) => `/?room=${code}`, start = null }) {
   const startRe = startLabel instanceof RegExp ? startLabel : new RegExp(`^\\s*${startLabel}\\s*$`);
   const browser = await launch();
   const host = await openPhone(browser, { url: BASE });
@@ -18,7 +18,7 @@ export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, host
   await host.keyboard.press('Enter'); // Enter submits, in Safari too
   await host.locator('.rm-qr').first().waitFor({ timeout: 10000 });
   const code = (await host.locator('.rm-big').first().innerText()).trim();
-  assert.match(code, /^[A-Z]{4,6}$/, 'a room code shows, big');
+  assert.match(code, new RegExp(`^[A-Z]{${codeLen}}$`), 'a room code shows, big');
 
   const startBtn = host.locator('button:visible').filter({ hasText: startRe }).first();
   assert.equal(await startBtn.isDisabled(), true, 'Start is disabled with one player');
@@ -32,9 +32,10 @@ export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, host
   await guest.locator('#rm-join-name').fill('Ben');
   await guest.keyboard.press('Enter');
   assert.match(await guest.locator('.rm-error').innerText(), /code is \d letters/, 'a short code says so');
-  await guest.locator('#rm-join-code').fill('ZZZZZZ');
+  const nope = 'Z'.repeat(codeLen);
+  await guest.locator('#rm-join-code').fill(nope);
   await guest.keyboard.press('Enter');
-  await guest.locator('.rm-error', { hasText: /There is no room ZZZZZZ/ }).waitFor({ timeout: 5000 });
+  await guest.locator('.rm-error', { hasText: new RegExp(`There is no room ${nope}`) }).waitFor({ timeout: 5000 });
   await guest.locator('#rm-join-code').fill(code.toLowerCase());
   assert.equal(await guest.locator('#rm-join-code').inputValue(), code, 'the code field upper-cases');
   await guest.keyboard.press('Enter');
