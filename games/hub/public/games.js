@@ -9,7 +9,7 @@ window.GAMES = [
     name: "Mafia Night",
     href: "https://mafianight.hatethespurs.com",
     players: "5+ players", min: 5, max: null,
-    situations: ["big-group", "living-room"], styles: ["secret-roles"],
+    situations: ["big-group", "living-room"], styles: ["secret-roles", "own-phones"],
     tag: "Find the Mafia before they take over the town.",
     about: "Every player gets a secret role, on their phone or from a regular deck of playing cards. The Host runs the night from a console: who wakes up, who dies and what the town learns at dawn.",
     alt: ["Mafia", "Werewolf", "Black Aces", "Simple", "Black Aces simple mode"],
