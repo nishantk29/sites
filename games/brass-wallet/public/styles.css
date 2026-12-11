@@ -190,7 +190,7 @@ h1,h2,h3,th,b,strong{font-weight:700} li{list-style:none}
 @media (prefers-reduced-motion:no-preference){.anim .sheet{animation:up 240ms var(--ease)}.anim .scrim{animation:fade 200ms linear}}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@media (min-width:700px){.sheet{max-width:520px;margin:0 auto;border-bottom:3px solid var(--ink);bottom:var(--s5);border-radius:var(--r-btn)}}
+@media (min-width:700px){.sheet{max-width:520px;margin:0 auto;bottom:var(--s5);border-radius:var(--r-btn)}}
 /* laptop and a phone on its side: the bar, wallet chips and dock line up with the 76rem frame the panes sit in */
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
   .bar,.seats,.dock{box-sizing:border-box;width:min(100%,var(--f-frame));margin-inline:auto}
