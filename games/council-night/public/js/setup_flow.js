@@ -2,7 +2,9 @@
 // four-step carousel and the Presets page. Rendering is in setup_ui.js, the rules are in presets.js, every default is in
 // config-defaults.js. Nothing here can block: a blocked step shows why and offers the fix.
 import { SETUP_STEPS, PRESETS, presetById, presetMessages, presetFits, recommendedFor, seatingDefault, seatingOfMode, modeFor, seatingProblem,
-  cleanSetup, cleanSaved, addSaved, renameSaved, deleteSaved, stepProblem, furthestStep, houseMatches } from './presets.js';
+  cleanSetup, cleanSaved, addSaved, renameSaved, deleteSaved, stepProblem, furthestStep, houseMatches, advancedSummary } from './presets.js';
+import { MIN_PLAYERS, MAX_PLAYERS } from './rules.js';
+import { startNote } from '../rooms/views.js';
 import { SETUP_STORE_KEY, PRESETS_STORE_KEY, SLIDE_MS, REDUCED_FADE_MS, SWIPE_MIN_PX, ADVANCED_OPEN_DEFAULT, DEFAULT_PRESET_ID } from './config-defaults.js';
 import { setupScreen, presetsPage, previewBody } from './setup_ui.js';
 import { planSeats } from './steppers.js';
@@ -27,7 +29,8 @@ export function makeSetup({ S, send, store, render, esc, ui, art, toast, openShe
   const presetOf = (st) => presetById(st.presetId, savedList()) || recommendedFor();
   function ctxOf(v, st) {
     const n = seated(v).length; const preset = presetOf(st);
-    return { v, st, n, preset, saved: savedList(), seating: st.seating || seatingDefault(v.players), modeIssue: seatingProblem(v.mode, v.players), esc, ui, art, modeNames, link: `${location.origin}/#/play/${v.code}`, draft: S.ui.draft };
+    const status = stepProblem(0, n, preset)?.reason || `Everyone in? Tap Next to pick the table rules. This game takes ${MIN_PLAYERS} to ${MAX_PLAYERS} players.`;
+    return { v, st, n, status, preset, saved: savedList(), seating: st.seating || seatingDefault(v.players), modeIssue: seatingProblem(v.mode, v.players), esc, ui, art, modeNames, link: `${location.origin}/#/play/${v.code}`, draft: S.ui.draft };
   }
 
   function announce(text) {
@@ -81,12 +84,17 @@ export function makeSetup({ S, send, store, render, esc, ui, art, toast, openShe
   }
 
   function guestLobby(v) {
-    const me = v.me; const n = seated(v).length;
-    const list = v.players.map((p) => `<li class="gs-chip"><span class="gs-ini" aria-hidden="true">${esc(([...String(p.name).trim()][0] || '?').toUpperCase())}</span><span class="gs-nm">${esc(p.name)}${p.host ? ' <small>Host</small>' : p.id === me.id ? ' <small>You</small>' : ''}${p.watch ? ' <small>sitting out</small>' : ''}</span></li>`).join('');
-    return `<section class="gs gs-guest" aria-label="Setup"><h1 class="gs-h" tabindex="-1">Who’s playing?</h1><p class="gs-code"><span>Room <b>${esc(v.code)}</b></span></p>
-      <section class="gs-block"><p class="gs-grp">${n} ${n === 1 ? 'member' : 'members'}</p><ul class="gs-chips">${list}</ul></section>
+    const n = seated(v).length;
+    return `<section class="gs gs-guest" aria-label="Setup"><h1 class="gs-h" tabindex="-1">Who’s playing?</h1>
+      <div class="rm rm-step">
+        <div class="rm-slot" data-slot="code"></div>
+        <h2 class="rm-title">Players (${n} of ${MAX_PLAYERS})</h2>
+        <div class="rm-slot" data-slot="players"></div>
+        <p class="rm-status" role="status">${esc(startNote({ count: n, min: MIN_PLAYERS, max: MAX_PLAYERS, isHost: false }))}</p></div>
       <p class="gs-note">The host is choosing the table rules and will deal when everyone is here.</p>
-      <button type="button" class="f-btn f-btn--secondary gs-sec" data-a="roles">Roles in this game</button><p class="gs-callout">Waiting for the host to start…</p></section>`;
+      <p class="gs-note">Table rules: ${esc(advancedSummary(v.house))}</p>
+      <button type="button" class="f-btn f-btn--secondary gs-sec" data-a="roles">Roles in this game</button>
+      <div class="rm rm-step"><div class="rm-slot" data-slot="leave"></div></div></section>`;
   }
 
   function html(v) {

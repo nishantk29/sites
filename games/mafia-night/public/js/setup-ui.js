@@ -12,6 +12,7 @@ import { OFFLINE_DEALS } from './modes.js';
 import { ownDeckFor, KEY, CORE_KEY, EXTRA_KEY, NEEDS_PRINTABLE } from './deck-key.js';
 import { seatRows } from './seating.js';
 import { byTeamType } from './role-types.js';
+import { mount } from './lobby.js';
 import { stepsOf, stepProblem, presetOf, seatingOf, counts, savedAsPreset } from './setup-store.js';
 
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -67,7 +68,7 @@ export function dock(c) {
   const last = st.step === steps.length - 1;
   const p = stepProblem(c.key, c);
   const fixes = p ? ` ${p.fixes.map((f) => `<button type="button" class="linkish" data-a="${f.a}" ${f.v != null ? `data-v="${f.v}"` : ''}>${esc(f.label)}</button>`).join('')}` : '';
-  const why = p ? `<p class="dock-why" id="setup-why">${esc(p.reason)}${fixes}</p>` : '';
+  const why = p && !(c.key === 'players' && !local) ? `<p class="dock-why" id="setup-why">${esc(p.reason)}${fixes}</p>` : '';
   const label = last ? `Deal ${c.n} role${c.n === 1 ? '' : 's'}` : (local && c.key === 'preset' ? 'Next: How to deal' : NEXT_LABEL[c.key]);
   const a = last ? 'setupDeal2' : 'setupNext';
   const next = `<button type="button" class="f-btn f-btn--primary" data-a="${a}" ${p ? `aria-disabled="true" aria-describedby="setup-why" data-why="${esc(p.reason)}"` : ''}>${label}</button>`;
@@ -84,12 +85,16 @@ function cardBody(k, c) {
 }
 
 function playersCard({ v, local, n }) {
-  const chips = v.players.map((p) => `<li class="chip"><span class="chip-i">${initial(p.name)}</span><span class="chip-name">${esc(p.name)}</span>${!local && !p.offline && p.connected ? `<span class="chip-phone" title="Joined on their own phone">${ui('phone')}<span class="sr-only">joined on their own phone</span></span>` : ''}<button type="button" class="chip-x" data-a="rmPlayer" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ui('x')}</button></li>`).join('');
-  const anyPhone = !local && v.players.some((p) => !p.offline && p.connected);
-  return `${local ? '' : `<p class="room-chip">${ui('expand')} <span>Players join with code <b class="code">${esc(v.code)}</b></span><button type="button" class="linkish" data-a="showQr">Show QR code</button></p>`}
-    <div class="tally-row"><b data-tick="players">${plural(n, 'player')}</b>${anyPhone ? `<span class="legend-phone">${ui('phone')} joined on their own phone</span>` : ''}</div>
-    ${n ? (local ? `<ul class="chips">${chips}</ul>` : seatRows(v)) : `<p class="muted setup-empty">${local ? 'Nobody’s here yet. Add everyone’s names below.' : 'Nobody’s here yet. Share the code, or add names for people without phones.'}</p>`}
-    <form class="add-name" data-a-submit="addNames"><input class="f-input add-input" data-i="names" id="add-name" placeholder="Add a name" aria-label="Add a name" autocomplete="off" enterkeyhint="done" value="${esc(S.ui.draft.names || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="addNames">${local ? 'Add' : 'Seat on this phone'}</button></form>
+  if (!local) { // a room: the shared lobby (code card, players, status), then the add-a-name form and Leave game
+    return `${mount('hostlobby')}
+    <form class="add-name" data-a-submit="addNames"><input class="f-input add-input" data-i="names" id="add-name" placeholder="Add a name" aria-label="Add a name for a player without a phone" autocomplete="off" enterkeyhint="done" value="${esc(S.ui.draft.names || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="addNames">Seat on this phone</button></form>
+    <p class="callout local-note" role="note">${ui('info')} <span>Names are saved only on this device.</span></p>
+    <div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="leaveHost">Leave game</button></div>`;
+  }
+  const chips = v.players.map((p) => `<li class="chip"><span class="chip-i">${initial(p.name)}</span><span class="chip-name">${esc(p.name)}</span><button type="button" class="chip-x" data-a="rmPlayer" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ui('x')}</button></li>`).join('');
+  return `<div class="tally-row"><b data-tick="players">${plural(n, 'player')}</b></div>
+    ${n ? `<ul class="chips">${chips}</ul>` : '<p class="muted setup-empty">Nobody’s here yet. Add everyone’s names below.</p>'}
+    <form class="add-name" data-a-submit="addNames"><input class="f-input add-input" data-i="names" id="add-name" placeholder="Add a name" aria-label="Add a name" autocomplete="off" enterkeyhint="done" value="${esc(S.ui.draft.names || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="addNames">Add</button></form>
     <p class="callout local-note" role="note">${ui('info')} <span>Names are saved only on this device.</span></p>`;
 }
 

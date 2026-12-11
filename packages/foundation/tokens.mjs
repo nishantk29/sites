@@ -37,6 +37,8 @@ export function tokenBlock(prefix, ink) {
     v('logo-r', `${LOGO.radius}px`), v('logo-ring', `${LOGO.ring}px`),
     v('card-shadow', `${SHADOW_X}px ${SHADOW_X}px 0 var(${ink})`),
     '}',
+    ':root[data-theme="light"] { color-scheme: light; }',
+    ':root[data-theme="dark"] { color-scheme: dark; }',
     `@media (min-width: ${DISPLAY_WIDE}) { :root { --${prefix}fs-display: var(--${prefix}fs-display-px); } }`,
     '/* foundation:end */',
   ];

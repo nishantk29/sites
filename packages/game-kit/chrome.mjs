@@ -5,8 +5,9 @@
 // right, credits and the maker in the footer, so games and sites read as one family.
 
 import { GAMES_URL, SITES_URL, FAMILY, esc, homeIcon, helpIcon, searchField, notFoundMain } from '../foundation/components.mjs';
+import { themeButton, THEME_HEAD } from '../foundation/theme.mjs';
 
-export { GAMES_URL, SITES_URL };
+export { GAMES_URL, SITES_URL, THEME_HEAD };
 
 // The icons come from the shared foundation (packages/foundation/components.mjs), so games and sites draw them alike.
 export const GN_ICON = homeIcon('f-family-link__icon');
@@ -23,6 +24,7 @@ export function header({ name, logo = '/icons/favicon.svg', darkLogo = logo.repl
   return `<header class="f-header f-header--game"><div class="f-header__in">`
     + `<a class="f-header-home" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="${esc(darkLogo)}"><img class="f-header-logo" src="${esc(logo)}" alt="" width="32" height="32"></picture><span class="f-header-title">${esc(name)}</span></a>`
     + (family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${GN_ICON}<span class="f-family-link__label">${fam.label}</span></a>` : '')
+    + themeButton('f-')
     + `<a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ">${HELP_ICON}</a>`
     + `</div></header>`;
 }
@@ -43,8 +45,8 @@ export const search = (opts) => searchField({ p: 'f-', btn: 'f-btn f-btn--primar
 // The shared 404 page's <main>: "Page not found", one line, a primary button back to the game, and Game Night.
 export const notFound = ({ name }) => notFoundMain({ p: 'f-', btn: 'f-btn f-btn--primary', btn2: 'f-btn f-btn--secondary', family: 'games', name });
 
-const BLOCK = /<!-- gk-(header|footer|notfound) (\{[\s\S]*?\}) -->[\s\S]*?<!-- \/gk-\1 -->/g;
-const RENDER = { header, footer, notfound: (a) => notFound(a) };
+const BLOCK = /<!-- gk-(header|footer|notfound|theme) (\{[\s\S]*?\}) -->[\s\S]*?<!-- \/gk-\1 -->/g;
+const RENDER = { header, footer, notfound: (a) => notFound(a), theme: () => THEME_HEAD };
 
 // Rewrites what sits between each pair of markers. The JSON is the argument to header() or footer().
 export function fill(html) {
@@ -67,21 +69,22 @@ export const KIT_FONTS = [
   { name: 'Instrument Serif (typeface)', licence: 'SIL Open Font License 1.1', url: 'https://github.com/Instrument/instrument-serif' },
 ];
 
-export function creditsPage({ name, entry, logo }) {
+export function creditsPage({ name, entry, logo, themeAuto = '' }) {
   const link = (n, href) => (href ? `<a href="${esc(href)}">${esc(n)}</a>` : esc(n));
   const inspired = (entry?.inspiredBy || []).map((i) => `<li>${link(i.name, i.url)}${i.by ? `, ${esc(i.by)}` : ''}</li>`).join('');
   const used = [...(entry?.reusedCode || [])];
   for (const f of KIT_FONTS) if (!used.some((u) => u.name.split(' ')[0] === f.name.split(' ')[0])) used.push(f);
   const reused = used.map((r) => `<li>${link(r.name, r.url)}, ${esc(r.licence)}</li>`).join('');
-  const hj = JSON.stringify(logo ? { name, logo } : { name });
+  const hj = JSON.stringify({ name, ...(logo ? { logo } : {}) });
   return `<!doctype html>
-<html lang="en">
+<html lang="en"${themeAuto ? ` data-theme-auto="${themeAuto}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Credits | ${esc(name)}</title>
 <meta name="description" content="What ${esc(name)} is inspired by, and the code and fonts it uses.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="${themeAuto === 'dark' ? 'dark light' : 'light dark'}">
+<!-- gk-theme {} -->${THEME_HEAD}<!-- /gk-theme -->
 <link rel="icon" href="${esc(logo || '/icons/favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${esc((logo || '/icons/favicon.svg').replace(/\.svg$/, '-dark.svg'))}" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">

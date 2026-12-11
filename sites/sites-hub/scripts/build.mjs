@@ -2,7 +2,7 @@
 // The layout follows Last Letter: the accent only on the hero, outlined cards with hard shadows. The 404 lists the same cards,
 // so a lost visitor is one tap from any site.
 import fs from 'node:fs';
-import { header, footer, notFound } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header, footer, notFound, THEME_HEAD } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
@@ -18,6 +18,7 @@ const page = ({ title, description, h1, lede }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<meta name="color-scheme" content="light dark">
@@ -61,6 +62,7 @@ fs.writeFileSync('public/404.html', `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found - Hate the Spurs</title>
 <meta name="color-scheme" content="light dark">
@@ -106,6 +108,7 @@ fs.writeFileSync('public/credits/index.html', `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Credits - Hate the Spurs</title>
 <meta name="description" content="Where the data, code and fonts on each Hate the Spurs site come from.">
@@ -146,6 +149,7 @@ fs.writeFileSync('public/help/index.html', `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Help and FAQ - Hate the Spurs</title>
 <meta name="description" content="What the Hate the Spurs sites are and where their data comes from.">

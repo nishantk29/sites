@@ -30,8 +30,8 @@ try {
   const host = await phone(browser, srv.base, 'Host', 'p390');
   const hp = host.page;
   await host.goto('/');
-  await hp.fill('[data-i="hostName"]', 'Hal');
-  await hp.click('[data-a="host"]');
+  await hp.click('[data-a="goHost"]'); await hp.fill('[data-i="hostName"]', 'Hal');
+  await hp.click('button[type="submit"]');
   await hp.waitForSelector('.cs[data-step="0"]');
   const code = (await hp.textContent('.cs-code-v')).trim();
   L.check('host lands on step 1 with a room code', /^[A-Z]{6}$/.test(code), code);
@@ -48,7 +48,7 @@ try {
     // Live rooms: the socket may still be opening, so retry the join until the lobby shows (max 4 tries).
     for (let t = 0; t < 4; t++) {
       await p.page.fill('[data-i="joinName"]', nm).catch(() => {});
-      await p.page.click('[data-a="join"]', { timeout: 3000 }).catch(() => {});
+      await p.page.click('button[type="submit"]', { timeout: 3000 }).catch(() => {});
       if (await p.page.waitForSelector('.layout', { timeout: 5000 }).then(() => true, () => false)) break;
     }
     phones.push(p);
@@ -176,7 +176,7 @@ try {
   // 375x667 and 1280x800 on a fresh room: the key screens, with names added on the host phone
   for (const dev of ['p375', 'd1280']) {
     const h = await phone(browser, srv.base, `Host-${dev}`, dev);
-    await h.goto('/'); await h.page.fill('[data-i="hostName"]', 'Hal'); await h.page.click('[data-a="host"]');
+    await h.goto('/'); await h.page.click('[data-a="goHost"]'); await h.page.fill('[data-i="hostName"]', 'Hal'); await h.page.click('button[type="submit"]');
     await h.page.waitForSelector('.cs[data-step="0"]');
     const tag = dev === 'p375' ? '375' : '1280';
     const extra = ['Ann', 'Bo', 'Cy', 'Di'];

@@ -4,7 +4,7 @@
    the one primary button; the Loyalist blue and the Syndicate red fill the boards, the policy tiles and the team marks.
    Every page is a lead pane and a side pane: stacked on phones, side by side from 60rem and on a phone held sideways.
    Motion: only transform and opacity move, only on a press or a real state change, and none under reduced motion.
-   Colours come from the tokens in styles.css; test/design.test.js checks the contrast in light, dark and low light. */
+   Colours come from the tokens in styles.css; test/design.test.js checks the contrast in light and dark. */
 
 /* ---------------------------------------------------------------- page and type */
 html{background:var(--f-bg)}
@@ -44,10 +44,6 @@ h1,h2,h3{font-weight:900;letter-spacing:-.025em}
 /* The family .f-header (packages/game-kit) gives the 56px bar; the page frame already pads the sides{display:flex;align-items:center;min-height:var(--f-header-h);padding:0;background:none}
 .phase-badge{color:var(--f-ink);font-weight:800}
 .phase-badge .ui-ico,html[data-phase="night"] .phase-badge .ui-ico{color:var(--f-ink)}
-/* the low-light switch: a half-filled disc drawn here,with its word beside it */
-.dim-glyph{display:block;width:20px;height:20px;flex:none}
-.dim-switch .dim-glyph .lamp,.dim-switch[aria-pressed="true"] .dim-glyph .moon{display:none}
-.dim-switch[aria-pressed="true"] .dim-glyph .lamp{display:inline}
 .tabbar{background:var(--f-bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:3px solid var(--f-ink);gap:4px}
 .tabbar button{color:var(--f-ink);border-radius:var(--f-r-inset);font-weight:700;transition:transform var(--f-release) var(--f-ease)}
 .tabbar button[aria-current="page"]{background:var(--f-ink);color:var(--f-bg)}

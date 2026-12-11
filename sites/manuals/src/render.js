@@ -1,6 +1,6 @@
 // Server-rendered pages. Plain HTML, no client JavaScript: search is a GET form and every download is a link.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
-import { header, footer, notFound as siteNotFound } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header, footer, notFound as siteNotFound , THEME_HEAD } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 
 const SITE = 'Manuals';
 
@@ -16,6 +16,7 @@ function layout({ title, description, body, noindex = false, current = '' }) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">

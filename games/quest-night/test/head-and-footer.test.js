@@ -9,17 +9,19 @@ const html = rd('index.html');
 const css = rd('redesign.css').replace(/\/\*[\s\S]*?\*\//g, '');
 
 // Static imports reachable from app.js (`import ... from './x.js'`, `export ... from`, bare `import './x.js'`).
-function graph(entry = 'app.js', seen = new Set()) {
+function graph(entry = 'js/app.js', seen = new Set()) {
   if (seen.has(entry)) return seen;
   seen.add(entry);
-  const src = rd('js/' + entry);
-  for (const m of src.matchAll(/(?:^|\n)\s*(?:import|export)\s[^;]*?from\s*['"]\.\/([^'"]+)['"]/g)) graph(m[1], seen);
-  for (const m of src.matchAll(/(?:^|\n)\s*import\s*['"]\.\/([^'"]+)['"]/g)) graph(m[1], seen);
+  const src = rd(entry);
+  const dir = entry.slice(0, entry.lastIndexOf('/'));
+  const at = (rel) => new URL(rel, `http://x/${dir}/`).pathname.slice(1); // './x.js' and '../rooms/x.js', public-relative
+  for (const m of src.matchAll(/(?:^|\n)\s*(?:import|export)\s[^;]*?from\s*['"](\.\.?\/[^'"]+)['"]/g)) graph(at(m[1]), seen);
+  for (const m of src.matchAll(/(?:^|\n)\s*import\s*['"](\.\.?\/[^'"]+)['"]/g)) graph(at(m[1]), seen);
   return seen;
 }
 
 test('index.html modulepreloads exactly the modules app.js imports (no more, no fewer)', () => {
-  const want = [...graph()].map((f) => '/js/' + f).sort();
+  const want = [...graph()].map((f) => '/' + f).sort();
   const have = [...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map((m) => m[1]);
   assert.ok(want.length > 20, 'the walk found the graph');
   assert.equal(new Set(have).size, have.length, 'no duplicates');

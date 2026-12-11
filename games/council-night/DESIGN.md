@@ -4,15 +4,15 @@ The Gilded Chamber is on the Game Night design standard (`docs/design-standard.m
 
 ## Tokens
 
-The game sets the kit's five variables on `:root` in the theme block at the end of `public/styles.css`, and nothing else on `:root`. Dark follows the system scheme; low-light mode (`html[data-dim="1"]`, the switch in the page bar above each page and in the play bar) is a darker paper for dim rooms, whatever the system says. Those two override only `--f-bg` and `--f-ink`.
+The game sets the kit's five variables on `:root` in the theme block at the end of `public/styles.css`, and nothing else on `:root`. Dark follows the system scheme by default. The shared sun/moon icon in the kit top bar (`packages/foundation/theme.mjs`; Gilded moves an old "low light" choice into it once, in `js/app.js`) sets light or dark by hand (`html[data-theme="light" | "dark"]`), remembered on the device. An old stored low-light setting becomes dark. Those blocks override only `--f-bg` and `--f-ink`.
 
-| Variable | Light | Dark | Low light |
-| --- | --- | --- | --- |
-| `--f-accent` | `#E39A01` | same | same |
-| `--f-on-accent` | `#1B1A17` | same | same |
-| `--f-display-font` | `"Geist"` | same | same |
-| `--f-bg` | `#F4EFE6` | `#171613` | `#0E0D0B` |
-| `--f-ink` | `#1B1A17` | `#F1EBDF` | `#D9D2C4` |
+| Variable | Light | Dark |
+| --- | --- | --- |
+| `--f-accent` | `#E39A01` | same |
+| `--f-on-accent` | `#1B1A17` | same |
+| `--f-display-font` | `"Geist"` | same |
+| `--f-bg` | `#F4EFE6` | `#171613` |
+| `--f-ink` | `#1B1A17` | `#F1EBDF` |
 
 Everything else is the kit's: `--f-muted`, `--f-surface`, `--f-wash`, `--f-danger-ink`, spacing, type sizes, shadows and motion. The two team colours belong to the card art: `--reform-fill` (`#2F5A8A`) and `--cabal-fill` (`#8A1913`) with `--on-fill` text are set on the game's own containers, not `:root`, and the team text colours `--town` and `--mafia` are those fills mixed with the ink. `scripts/contrast.mjs` (also run by `test/design.test.js`) computes the same mixes and checks every text pair at 4.5:1 or better in all three modes.
 
@@ -21,7 +21,7 @@ Everything else is the kit's: `--f-muted`, `--f-surface`, `--f-wash`, `--f-dange
 - Every page is the kit's: the standard header, `f-wrap` with a lead pane (the gold `f-hero`) and a side pane of `f-box f-card` sections, and the kit footer with Credits and the maker. The header and footer are static markup in `public/index.html` (kit marker blocks, filled by `npm run sync-kit`), outside `#app`.
 - Buttons are `f-btn` with one of the three looks: primary (one per screen), secondary, danger. Old hook classes (`gs-pri`, `roles-chip`, `err-link`) stay only as hooks for behaviour and tests; they never restyle the button.
 - Fields are `f-field`, `f-label`, `f-input`; steppers are `f-stepper`; sheets are `f-sheet`; the FAQ is `f-faq`; the rules are `f-rules`; tables are `f-table`.
-- In a game, the play bar (`.f-playbar.play-bar`, at the top of the page) holds the room code, the timer, the Roles chip, the low-light switch and the phase. It wraps on a phone.
+- In a game, the play bar (`.f-playbar.play-bar`, at the top of the page) holds the room code, the timer, the Roles chip and the phase. It wraps on a phone.
 - The card art (role cards, ballots, policy tiles, card backs) is drawn in `card_art.js` and keeps its own colours and sunburst so the phone cards match the printed deck.
 - The sun behind the page (`.bg-scene` in `redesign.css`) is the ambient background: low opacity, transform only, off under reduced motion and on the table screen.
 

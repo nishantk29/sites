@@ -13,7 +13,7 @@ export const CRASH = { title: 'Something went wrong', line: 'The game hit an err
 // Last resort when the app itself can't draw: fixed words only, never the error's own message or stack.
 export const crashHtml = () => errorBody(CRASH);
 export const FATAL = {
-  noRoom: (code) => ({ title: 'No table with that code', line: `There’s no table with the code ${code}. Check the letters and try again.` }),
+  noRoom: (code) => ({ title: 'No table with that code', line: `There is no room ${code}. Check the code with the Host.` }),
   closed: { title: 'Can’t open that table', line: 'It may have expired, or this phone isn’t its Host. Go back and start again.' },
   gone: { title: 'This table has expired', line: 'Nobody used it for 12 hours, so it was closed.' },
 };

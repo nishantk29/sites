@@ -6,7 +6,7 @@
 //   older builds named differently ('mafia-<time>' before 2026-10-24), which used to win caches.match.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of public/ (scripts/sw-version.mjs), so it changes whenever a file does.
-const VERSION = '5ad7952efb';
+const VERSION = '6e4ba43f9f';
 const PREFIX = 'mafia-night-';
 const CACHE = PREFIX + VERSION;
 
@@ -52,6 +52,7 @@ const PRECACHE = [
   '/js/host_help.js',
   '/js/host_help_core.js',
   '/js/host_v2.js',
+  '/js/lobby.js',
   '/js/modes.js',
   '/js/motion.js',
   '/js/night-nav.js',
@@ -88,6 +89,10 @@ const PRECACHE = [
   '/print.html',
   '/pwa-install.js',
   '/redesign.css',
+  '/rooms/device.js',
+  '/rooms/qr.js',
+  '/rooms/rooms.css',
+  '/rooms/views.js',
   '/setup.css',
   '/signature.css',
   '/story.css',

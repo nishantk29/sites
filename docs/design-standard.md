@@ -74,6 +74,17 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 - **Footer** (`footer({ credits, note })`): on the left **Credits** (the app's anchor on sites.hatethespurs.com/credits/, built from `docs/credits.json`); on the right **Made by hatethespurs**, linking to sites.hatethespurs.com, set in Instrument Serif 400 (SIL OFL, bundled in the design system's `fonts/`; the only use of a second face). One row at every width (Credits left, the sign-off right), about 47px with its rule, spanning the container like the top bar. A long attribution or disclaimer note moves to the app's Credits page; a short one may stay as one 15px line under the row.
 - **Use it.** Server and build code import the two functions. Static pages hold `<!-- nk-header {json} --><!-- /nk-header -->` and `<!-- nk-footer {json} --><!-- /nk-footer -->`; `npm run sync-ds` fills them and copies `chrome.css` (and the rest of the system) into each site's `public/ds/`. `scripts/site-chrome.test.mjs` fails when a copy or a block drifts, and the `site-chrome` rule in `scripts/design-standard-check.mjs` fails a site page without them or with its own `<header>` or `<footer>`.
 
+## Light and dark
+
+Every game and site follows the system setting (`prefers-color-scheme`) until the visitor taps the one shared sun/moon button in the top bar. Source: `packages/foundation/theme.mjs`.
+
+- **Button.** Icon only, in the top bar's right group between the family link and help (the Game Night hub and the sites hub: before help; the logo side is unchanged). 52px tap target, the help icon's 24px outline in the page ink, the 3px focus ring, hover and pressed washes from the foundation. `aria-label` is "Switch to dark mode" or "Switch to light mode" and `aria-pressed` is true while dark. A moon shows while the page is light, a sun while it is dark.
+- **Choice.** A tap sets an explicit choice, kept in one cookie for every app on `*.hatethespurs.com` (`theme=light|dark`, `Domain=.hatethespurs.com; Path=/; Max-Age=31536000; SameSite=Lax`, nothing personal), with `localStorage` as the fallback. Browsers shorten script-set cookies (Brave to about six months, Safari sooner); the page asks for a year. Navigation, service-worker updates and deploys never reset it: nothing server-side or cached holds it.
+- **No flash.** A tiny inline script (`<!-- gk-theme {} -->` on games, `<!-- nk-theme {} -->` on sites, filled by `npm run sync-kit` and `npm run sync-ds`, or `THEME_HEAD` in a page built in code) sits first in `<head>`, reads the choice and sets `<html data-theme="light|dark">` before the body exists. It also updates `<meta name="theme-color">` and the dark favicon and logo variants.
+- **CSS.** Dark tokens live under both `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ... } }` and `:root[data-theme="dark"] { ... }`. An app that is dark by design (Mafia Night) sets `data-theme-auto="dark"` on `<html>` and has a light override under `:root[data-theme="light"]`.
+- **Colour identity.** The choice swaps ground, ink and surface tokens only. Accent colours stay the app's own in both themes (an app may tune an accent's lightness for the dark ground, never its hue). `scripts/theme-toggle.test.mjs` checks this in Chromium and WebKit on every app.
+- **Content-Security-Policy.** A Worker that allows only hashed inline scripts lists the hash from `packages/foundation/theme-hash.mjs`; the same test fails when one drifts.
+
 ## Logo tile
 
 Every app's logo is a full-bleed tile in the app's own colour (the app's `favicon.svg`), drawn the same way everywhere: shown at 32px in the top bar with 7px corners and a 2px outline in the page ink (`--ink` on sites, `--f-ink` on games: dark ink on the paper ground, cream on the dark ground). The radius and the ring width are foundation tokens (`LOGO` in `packages/foundation/tokens.mjs`, `--nk-logo-r` and `--f-logo-r`, `-ring`); the outline is the kit's job (`.nk-top__icon`, `.f-header-logo`). An SVG never draws its own outer border or leaves its corners transparent.
@@ -187,3 +198,11 @@ One standard for every room game, drawn by `packages/rooms/public/rooms/views.js
 5. Run `npm run sync-kit` if the kit changed, restamp the app's service worker, and commit.
 
 Do not add new entries to the known list; `node scripts/design-standard-check.mjs --write-known` exists for a deliberate change only.
+
+## Hash-routed games (Mafia Night, Quest Night, The Gilded Chamber)
+
+- The home is a headline card and a few actions. No rules block and no settings form (`homeContent` in `scripts/foundation-check.mjs` fails one); the rules are one tap away under How to play.
+- Enter in the host name or the room code does the same as its button: the focused field is blurred first, so the screen changes with the URL.
+- The Host has the kit's menu (Game home, Settings, Play again, How to play, End game) in the play bar.
+- A game that offers light and dark by hand does it with the header's shared sun/moon icon (every game has it; see Light and dark); the default follows the system and a tap is remembered on the device.
+- `scripts/hash-games.e2e.mjs` proves these in WebKit at 390 and 1280.
