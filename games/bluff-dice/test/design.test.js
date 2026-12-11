@@ -87,7 +87,7 @@ test('every box-shadow is a hard offset with no blur', () => {
   // A shadow is a hard pixel offset or the kit's --f-shadow token, which is a 5px hard offset (checked above).
   const shadows = [...css.matchAll(/box-shadow:([^;}]+)/g)].map((m) => m[1].trim());
   assert.ok(shadows.length >= 3);
-  for (const s of shadows) assert.match(s, /^(\d+px \d+px 0 var\(--f-ink\)|var\(--f-shadow\))$/, s);
+  for (const s of shadows) assert.match(s, /^(\d+px \d+px 0 var\(--f-ink\)|var\(--f-shadow\)|none)$/, s);
   assert.doesNotMatch(sources, /text-shadow|drop-shadow|filter:\s*blur|backdrop-filter/);
 });
 
@@ -105,16 +105,17 @@ test('one primary button per screen state: the template renders at most one f-bt
   assert.match(app, /\$\{line\.act === 'raise' && suggestedBid\(game\) \? 'f-btn--secondary' : 'f-btn--primary'\}/);
 });
 
-test('surfaces use a 3px ink outline and a hard shadow', () => {
+test('surfaces use a 3px ink outline and no shadow at rest', () => {
   // The hero and the menu are the kit's .f-hero and .f-box; the QR frame uses the same tokens.
   const kit = read('public/family.css');
   assert.match(kit, /--f-border:3px/);
   assert.match(kit, /--f-shadow-x:5px/);
   assert.match(kit, /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\)/);
-  assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);[^}]*box-shadow:var\(--f-shadow\)/);
+  assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);/);
+  assert.doesNotMatch(kit.match(/\.f-box,\.f-hero\{[^}]*\}/)[0], /box-shadow/); // no shadow at rest
   const qr = css.match(/\.qr\{[^}]*\}/)[0];
   assert.match(qr, /border:var\(--f-border\) solid var\(--f-ink\)/);
-  assert.match(qr, /box-shadow:var\(--f-shadow\)/);
+  assert.match(qr, /box-shadow:none/);
   assert.match(app, /class="f-hero"/);
   assert.match(readFileSync('public/js/online.js', 'utf8'), /class="f-box sheet"/);
 });

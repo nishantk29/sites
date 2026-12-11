@@ -55,7 +55,7 @@ test('the room view replacing the connecting placeholder does not start a second
   assert.match(m, /changed = last !== null && key !== last && !settling/);
 });
 
-test('callouts are kit boxes: the kit border and shadow tokens, not their own line', () => {
-  assert.match(read('redesign.css'), /,\.callout\{\n?\s*border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:var\(--f-shadow\)\}/);
+test('callouts are kit boxes: the kit border token and no shadow at rest, not their own line', () => {
+  assert.match(read('redesign.css'), /,\.callout\{\n?\s*border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:none\}/);
   assert.doesNotMatch(read('redesign.css').match(/\n\.callout\{[^}]*\}/)[0], /border:/);
 });

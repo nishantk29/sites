@@ -79,8 +79,8 @@ test('flat paper look: no gradients, shadows, emoji, pills or all-caps; ink outl
   assert.doesNotMatch(css, /border-radius:\s*(999px|var\(--f-r-pill\))/);
   const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u;
   for (const f of walk(PUB).filter((p) => /\.(js|html|css|json)$/.test(p))) assert.doesNotMatch(readFileSync(f, 'utf8'), emoji, f);
-  assert.match(css, /\.canvas\{[^}]*border:3px solid var\(--f-ink\)[^}]*box-shadow:5px 5px 0 var\(--f-ink\)/);
-  assert.match(css, /\.card\{[^}]*box-shadow:5px 5px 0 var\(--f-ink\)/);
+  assert.match(css, /\.canvas\{[^}]*border:3px solid var\(--f-ink\)[^}]*box-shadow:none/);
+  assert.match(css, /\.card\{[^}]*box-shadow:none/);
   assert.match(css, /\.f-btn\{border-width:3px;border-radius:var\(--f-r-inset\)/);
 });
 
