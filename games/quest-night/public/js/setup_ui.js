@@ -1,6 +1,6 @@
 // Setup carousel, presets page and customize page: markup only. app.js owns state, events and sending.
 // Everything returns HTML strings; every user-supplied string goes through esc().
-import { ROLES, MIN_PLAYERS, EVIL_COUNT, QUEST_SIZES } from './rules.js';
+import { ROLES, MIN_PLAYERS, MAX_PLAYERS, EVIL_COUNT, QUEST_SIZES } from './rules.js';
 import { SETUP_STEPS } from './config-defaults.js';
 import { SEATING, SEATING_IDS, seatingLabel, nextLabel } from './setup.js';
 import { PRESETS, countsOf, rangeText, misfit, fits, ROLE_LINE, ROLE_ORDER, DIFFICULTY_PIPS } from './presets.js';
@@ -24,7 +24,7 @@ export function roleRows(roles, glyph, esc) {
 
 // The reason line and Next button. A disabled Next stays focusable and names why through aria-describedby.
 function dock(step, problem, esc, label) {
-  const why = problem ? `<p class="cs-why" id="cs-why" role="note">${esc(problem.text)} ${problem.fix ? `<button type="button" class="cs-link" data-a="csFix" data-go="${problem.fix.go}" ${problem.fix.focus ? `data-focus="${problem.fix.focus}"` : ''}>${esc(problem.fix.label)}</button>` : ''}</p>` : '';
+  const why = problem && step !== 0 ? `<p class="cs-why" id="cs-why" role="note">${esc(problem.text)} ${problem.fix ? `<button type="button" class="cs-link" data-a="csFix" data-go="${problem.fix.go}" ${problem.fix.focus ? `data-focus="${problem.fix.focus}"` : ''}>${esc(problem.fix.label)}</button>` : ''}</p>` : '';
   return `<div class="cs-dock">${why}<button type="button" class="f-btn f-btn--primary cs-go" data-a="${step === 3 ? 'csDeal' : 'csNext'}" ${problem ? 'aria-disabled="true" aria-describedby="cs-why"' : ''}>${esc(label || nextLabel(step))}</button></div>`;
 }
 
@@ -36,17 +36,21 @@ export function progress(step) {
 const hd = (t, sub, esc) => `<div class="cs-head"><h1 class="cs-h" tabindex="-1" id="cs-h">${esc(t)}</h1>${sub ? `<p class="cs-sub">${esc(sub)}</p>` : ''}</div>`;
 
 // ---- step 1: Players
+// The room code card and the player rows are the shared host/join/lobby views (rooms/views.js). app.js mounts them into the
+// two slots below (they are DOM nodes); the status line uses the same words as every room game.
 function stepPlayers(c) {
-  const { v, esc, ui, glyph, draft, link } = c;
-  const seats = v.players;
-  const chips = seats.map((p) => `<li class="cs-chip ${p.watch ? 'is-off' : ''}"><span class="cs-ini">${esc((p.name[0] || '?').toUpperCase())}</span><span class="cs-nm">${esc(p.name)}${p.host ? '<small>Host</small>' : ''}${p.watch ? '<small>sits out</small>' : ''}</span>${p.phoneless ? '' : `<span class="cs-dev" title="On their own phone" role="img" aria-label="on their own phone">${ui('phone')}</span>`}${p.host ? '' : `<button type="button" class="f-btn f-btn--secondary ico cs-x" data-a="kick" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ui('x')}</button>`}</li>`).join('');
-  const n = seats.filter((p) => !p.watch).length;
+  const { v, esc, ui, draft } = c;
+  const n = v.players.filter((p) => !p.watch).length;
   return `${hd('Who’s playing?', '', esc)}
-    <div class="cs-code"><span>Players join with code <b class="cs-code-v">${esc(v.code)}</b></span><span class="cs-code-act"><button type="button" class="cs-link" data-a="qrFull" data-link="${esc(link)}" data-code="${esc(v.code)}">Show QR code</button><button type="button" class="cs-link" data-a="copy" data-link="${esc(link)}">Copy link</button></span></div>
-    <div class="cs-count"><b>${n} ${plural(n, 'player', 'players')}</b><span>${ui('phone')} joined on their own phone</span></div>
-    <ul class="cs-chips">${chips}</ul>
+    <div class="rm rm-step">
+      <div class="rm-slot" data-slot="code"></div>
+      <h2 class="rm-title">Players (${n} of ${MAX_PLAYERS})</h2>
+      <div class="rm-slot" data-slot="players"></div>
+      <p class="rm-status" id="cs-why" role="status">${esc(c.status)}</p>
+    </div>
     <div class="cs-add"><input id="cs-name" class="f-input" data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" enterkeyhint="done" autocomplete="off" value="${esc(draft.seatName || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="addSeat">Add</button></div>
-    <p class="cs-callout">${ui('phone')} A name you add here plays on this phone.</p>`;
+    <p class="cs-callout">${ui('phone')} A name you add here plays on this phone.</p>
+    <div class="rm rm-step"><div class="rm-slot" data-slot="leave"></div></div>`;
 }
 
 // ---- step 2: Preset

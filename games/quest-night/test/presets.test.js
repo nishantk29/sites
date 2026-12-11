@@ -68,7 +68,7 @@ const view = (n, settings = DEFAULT_SETTINGS, phoneless = 0) => ({
 test('carousel: Next is blocked with a reason and a fix when something is wrong, and never otherwise', () => {
   assert.equal(SETUP_STEPS.length, 4);
   const few = setupState(view(4), [], { presetId: DEFAULT_PRESET_ID });
-  assert.match(few.problems[0].text, /Add 1 more player to start \(5 minimum\)/);
+  assert.match(few.problems[0].text, /^Waiting for 1 more player\. This game needs 5 to 10\.$/);
   assert.ok(few.problems[0].fix.label);
   assert.equal(firstBlocked(few, 3), 0);
   const ok = setupState(view(6), [], { presetId: DEFAULT_PRESET_ID });
