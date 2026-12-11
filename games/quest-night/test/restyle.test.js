@@ -15,13 +15,13 @@ const rule = (src, sel) => {
 
 test('one display face: Geist. No other face is declared or named in the game', () => {
   const faces = [...css().matchAll(/@font-face\s*\{[^}]*font-family:\s*"?([^";}]+)/g)].map((m) => m[1].trim());
-  assert.deepEqual([...new Set(faces)], ['Geist']);
+  assert.deepEqual([...new Set(faces)].filter((f) => f !== 'Instrument Serif'), ['Geist']); // Instrument Serif is the kit signature face (signature.css)
   const named = new Set();
   for (const m of strip([...fs.readdirSync(pub).filter((f) => f.endsWith('.css')).map(rd)].join('\n')).matchAll(/font(?:-family)?:[^;}]*/g)) {
     for (const f of m[0].matchAll(/"([^"]+)"/g)) named.add(f[1]);
   }
   // 'Segoe UI' is only a system fallback at the end of a stack, never a declared face
-  for (const f of named) assert.ok(['Geist', 'Segoe UI'].includes(f), `unexpected font name: ${f}`);
+  for (const f of named) assert.ok(['Geist', 'Segoe UI', 'Instrument Serif'].includes(f), `unexpected font name: ${f}`);
   // the game names no face of its own: the display font is the kit's Geist UI stack
   assert.match(rd('styles.css'), /--f-display-font:var\(--f-ui-font\)/);
   assert.match(rd('family.css'), /--f-ui-font:"Geist"/);
@@ -91,11 +91,13 @@ test('home: one primary "Host", "Join", "Questions and answers", and a one-line 
   assert.equal((home.match(/class="f-btn f-btn--primary"/g) || []).length, 1, 'one primary on the home screen');
 });
 
-test('home: the back link to All games is still there, at the top left (the standard header)', () => {
+test('home: the Game Night link is still there, at the top (the kit header is static markup in index.html)', () => {
   const app = rd('js/app.js');
-  assert.match(app, /return `\$\{stdHeader\(\)\}<main id="main" class="f-wrap home">/);
+  assert.match(app, /return `<main id="main" class="f-wrap home">/);
+  const idx = rd('index.html');
+  assert.match(idx, /<!-- gk-header \{"name":"Quest Night"\} --><header class="f-header f-header--game">[\s\S]*class="f-header-gn f-family-link" href="https:\/\/gamenight\.hatethespurs\.com\/"/);
+  assert.ok(idx.indexOf('<!-- gk-header') < idx.indexOf('<div id="app">'), 'the top bar sits outside the app container, so re-renders never rebuild it');
   const hdr = rd('js/error-screen.js');
-  assert.match(hdr, /<header class="f-header f-header--std">\n  <a class="f-header-home" href="\$\{HUB_URL\}\/">All games<\/a>/);
   assert.match(hdr, /export const HUB_URL = 'https:\/\/gamenight\.hatethespurs\.com';/);
 });
 

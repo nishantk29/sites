@@ -316,7 +316,7 @@ Reused code, fonts and data:
 - [pbf (protobuf decoder)](https://github.com/mapbox/pbf), BSD-3-Clause. Files: `src/lib/gtfs-realtime.gen.js`
 - [GTFS-realtime protocol (google/transit)](https://github.com/google/transit), Apache License 2.0. Files: `src/lib/gtfs-realtime.gen.js`
 - [MTA subway and LIRR GTFS and GTFS-realtime feeds (data)](https://api.mta.info), MTA data terms; redistributed as obtained, no MTA endorsement. Files: `public/data/routes.json`
-- [MTA subway and LIRR static GTFS, and the Port Authority PATH GTFS (RAPID/NationalRTAP, Mobility Database mdb-3696): station order for the line pages (data)](https://rrgtfsfeeds.s3.amazonaws.com), MTA and Port Authority open data terms; redistributed as obtained, no MTA or PANYNJ endorsement. Files: `public/data/lines.json`
+- [MTA subway and LIRR static GTFS, and the Port Authority PATH GTFS (RAPID/NationalRTAP, Mobility Database mdb-3696): station order for the line pages (data)](https://rrgtfsfeeds.s3.amazonaws.com), MTA and Port Authority open data terms; redistributed as obtained, no MTA or PANYNJ endorsement. Files: `public/data/lines.json`, `public/data/shapes.json`
 - [PATH GTFS schedule via Mobility Database feed mdb-517 (data)](https://database.mobilitydata.org), To confirm against the feed's own licence. Files: `public/data/path-schedule/`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
@@ -333,7 +333,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Politician photos (Wikimedia Commons and the NYC Mayor's Office)](https://commons.wikimedia.org), CC BY 4.0 and CC BY 2.0, per photo (see public/img/CREDITS.md). Files: `public/img/CREDITS.md`, `public/img/mamdani-portrait.jpg`, `public/img/mamdani-inauguration.jpg`, `public/img/adams-portrait.jpg`, `public/img/deblasio-portrait.jpg`
+- [Politician photos (Wikimedia Commons and the NYC Mayor's Office)](https://commons.wikimedia.org), CC BY 4.0 and CC BY 2.0, depending on the photo. Files: `public/img/CREDITS.md`, `public/img/mamdani-portrait.jpg`, `public/img/mamdani-inauguration.jpg`, `public/img/adams-portrait.jpg`, `public/img/deblasio-portrait.jpg`
 - [Congressional member photos (unitedstates/images)](https://github.com/unitedstates/images), Public domain (U.S. Government Publishing Office Member Guide photos). Files: `data/roster/`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`

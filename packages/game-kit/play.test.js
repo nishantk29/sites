@@ -2,7 +2,7 @@
 // in-memory storage and history stand in for the browser's.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { savedGame, resumeAction, backStack, menuItems, menuView, menuButton, mountMenu } from './play.js';
+import { savedGame, resumeAction, backStack, guardLeave, menuItems, menuView, menuButton, mountMenu } from './play.js';
 
 const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
 
@@ -159,4 +159,64 @@ test('mountMenu: a redraw keeps the one sheet (open or not) and moves only the b
   assert.equal(second.dialog.open, true, 'an open menu stays open through a redraw');
   assert.equal(second.isOpen, true);
   assert.notEqual(second.button, first.button);
+});
+
+// guardLeave: the logo goes to the game's own home screen (a plain link to "/" does nothing in a single-page app that is
+// already at "/"), and asks first while a game is on.
+function leaveRig({ inProgress = false, host = false, answer = true, goHome = true } = {}) {
+  const handlers = [];
+  const log = { asked: [], home: 0, ended: 0, url: null, replaced: null, reloaded: 0 };
+  const doc = { addEventListener: (t, f) => handlers.push(f) };
+  const win = { location: { pathname: '/', search: '', hash: '', set href(v) { log.url = v; }, reload() { log.reloaded++; } }, history: { state: null, replaceState: (a, b, c) => { log.replaced = c; } }, scrollTo() {} };
+  const confirm = async (o) => { log.asked.push(o.title + '|' + o.cancel); return answer; };
+  guardLeave({ inProgress: () => inProgress, isHost: () => host, endForAll: async () => { log.ended++; }, goHome: goHome ? async () => { log.home++; } : null, doc, win, confirm });
+  const click = async (cls, mods = {}) => {
+    const el = { classList: { contains: (c) => c === cls }, href: 'https://gamenight.hatethespurs.com/' };
+    const e = { target: { closest: (sel) => (sel.includes(cls) ? el : null) }, prevented: false, preventDefault() { this.prevented = true; }, ...mods };
+    for (const f of handlers) await f(e);
+    return e;
+  };
+  return { log, click, win };
+}
+
+test('guardLeave: the logo goes home through the game, with no question when nothing is in progress', async () => {
+  const { log, click } = leaveRig();
+  const e = await click('f-header-home');
+  assert.equal(e.prevented, true);
+  assert.equal(log.home, 1);
+  assert.deepEqual(log.asked, []);
+});
+
+test('guardLeave: a game in progress asks first (Resume keeps playing), a player leaves, the Host ends it for everyone', async () => {
+  let r = leaveRig({ inProgress: true, answer: false });
+  await r.click('f-header-home');
+  assert.deepEqual(r.log.asked, ['Leave this game?|Resume']);
+  assert.equal(r.log.home, 0, 'Resume stays in the game');
+  r = leaveRig({ inProgress: true });
+  await r.click('f-header-home');
+  assert.equal(r.log.home, 1);
+  assert.equal(r.log.ended, 0);
+  r = leaveRig({ inProgress: true, host: true });
+  await r.click('f-header-home');
+  assert.deepEqual(r.log.asked, ['End the game for everyone?|Resume']);
+  assert.equal(r.log.ended, 1);
+  assert.equal(r.log.home, 1);
+});
+
+test('guardLeave: the Game Night link is a plain link until a game is on, then asks and leaves to the hub', async () => {
+  let r = leaveRig();
+  assert.equal((await r.click('f-header-gn')).prevented, false);
+  r = leaveRig({ inProgress: true });
+  await r.click('f-header-gn');
+  assert.equal(r.log.asked.length, 1);
+  assert.equal(r.log.url, 'https://gamenight.hatethespurs.com/');
+  assert.equal(r.log.home, 0);
+});
+
+test('guardLeave: a modified click (new tab) passes, and a game without a home hook still lands on its home', async () => {
+  let r = leaveRig({ inProgress: true });
+  assert.equal((await r.click('f-header-home', { metaKey: true })).prevented, false);
+  r = leaveRig({ goHome: false });
+  await r.click('f-header-home');
+  assert.equal(r.log.reloaded, 1);
 });

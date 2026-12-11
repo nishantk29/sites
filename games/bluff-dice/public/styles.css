@@ -49,7 +49,7 @@ button,input,select,textarea,summary{font-family:inherit}
 .wordmark,.screen-title,.say,h1,h2{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.035em;line-height:1;overflow-wrap:break-word;hyphens:none;margin:0}
 /* headings take focus after each screen change so a screen reader starts there; the move itself needs no ring */
 [tabindex="-1"]:focus{outline:none}
-.wordmark{font-size:clamp(2.5rem,1.6rem + 6vw,4.5rem)}
+.wordmark{font-size:var(--f-fs-2xl)}
 .screen-title{font-size:var(--f-fs-xl)}
 .lede,.note,.bid-now,.why{font-size:var(--f-fs-md);line-height:1.4;margin:0}
 .note,.bid-now{color:var(--muted)}
@@ -68,10 +68,7 @@ button,input,select,textarea,summary{font-family:inherit}
 /* on a phone the actions stay in reach at the bottom of the screen */
 .dock{position:sticky;bottom:0;display:grid;gap:var(--f-s2);padding:var(--f-s3) 0 calc(var(--f-s5) + env(safe-area-inset-bottom));background:var(--f-bg)}
 .dock .f-btn,a.f-btn{width:100%}
-.host-toggle{width:100%;justify-content:flex-start;gap:var(--f-s3)}
-/* the toggle's state: an empty box when off, filled with ink when on */
-.box{flex:0 0 auto;width:20px;height:20px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}
-.host-toggle[aria-pressed="true"] .box{background:var(--f-ink)}
+.host-toggle{width:100%}
 
 .field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:700}
 .field input{font:inherit;font-weight:500;font-size:var(--f-fs-md);color:var(--f-ink);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);min-height:var(--f-btn-h);padding:0 var(--f-s4);width:100%;-webkit-appearance:none;appearance:none}
@@ -129,15 +126,14 @@ button,input,select,textarea,summary{font-family:inherit}
   .dock{position:static;padding:0}
 }
 @media (min-width:60rem){
-  .f-pane--lead .wordmark{font-size:clamp(4rem,1rem + 4.5vw,6rem)}
   .screen-title{font-size:var(--f-fs-2xl)}
+  .spacer{display:none} /* the action sits right under the content on a wide screen, not at the foot of a tall pane */
   .f-wrap--play .f-hero{min-height:14rem;align-content:end;padding:var(--f-box-pad-wide)}
   .say{font-size:var(--f-fs-2xl)}
 }
 /* a phone on its side: short screen, so the titles shrink to fit beside the controls */
 @media (orientation:landscape) and (max-height:36rem){
   .f-hero{padding:var(--f-s4)}
-  .wordmark{font-size:clamp(2.5rem,1.5rem + 3vw,3.5rem)}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -150,3 +146,10 @@ button,input,select,textarea,summary{font-family:inherit}
    a paper die, ink outline and pips. */
 .bd-face{fill:#F4EFE6;stroke:#1B1A17;stroke-width:4}
 .bd-pip,.bd-leg{fill:#1B1A17}
+
+/* a palifico round: the line under the bid, in the hero */
+.palifico{margin-top:var(--f-s3)}
+
+/* Call liar and Call exact sit side by side, so the dock stays short on a phone */
+.calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
+.dock .calls .f-btn{width:100%}

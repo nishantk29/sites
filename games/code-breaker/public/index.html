@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-fx="on">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,34 +20,16 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 </head>
 <body class="f-std">
 <a class="f-skip" href="#main">Skip to the game</a>
-<header class="f-header f-header--std" id="site-header">
-  <a class="f-header-home" id="all-games" href="https://gamenight.hatethespurs.com/">All games</a>
-  <a class="f-header-title" id="home-link" href="/" data-home>Code Breaker</a>
-  <a class="f-header-help" id="rules-btn" href="/help" data-rules aria-haspopup="dialog">Help</a>
-</header>
+<!-- gk-header {"name":"Code Breaker"} --><header class="f-header f-header--game"><div class="f-header__in"><a class="f-header-home" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/icons/favicon-dark.svg"><img class="f-header-logo" src="/icons/favicon.svg" alt="" width="32" height="32"></picture><span class="f-header-title">Code Breaker</span></a><a class="f-header-gn f-family-link" href="https://gamenight.hatethespurs.com/" title="All the games on Game Night"><svg class="f-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span class="f-family-link__label">Game Night</span></a><a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ"><svg class="f-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg></a></div></header><!-- /gk-header -->
 
 <main id="main" class="cb-main" tabindex="-1"></main>
 
-<footer class="f-footer cb-footer">
-  <ul>
-    <li><a href="https://gamenight.hatethespurs.com/">All games</a></li>
-    <li><a href="/" data-home>Code Breaker home</a></li>
-    <li><a href="/help" data-rules>How to play</a></li>
-  </ul>
-  <p class="cb-credit">A Game Night game by Hate the Spurs. For one player, any time.</p>
-</footer>
-
-<dialog class="cb-sheet" id="rules-sheet" aria-labelledby="rules-title">
-  <div class="cb-sheet-head">
-    <h2 id="rules-title">How to play</h2>
-    <button class="f-btn f-btn--secondary" id="rules-close" type="button">Close</button>
-  </div>
-  <div class="cb-sheet-body" id="rules-body"></div>
-</dialog>
+<!-- gk-footer {} --><footer class="f-footer f-footer--game"><link rel="stylesheet" href="/signature.css"><div class="f-footer__in"><a class="f-footer-credits" href="/credits">Credits</a><a class="f-footer-made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><!-- /gk-footer -->
 
 <div class="cb-toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="cb-noscript">Code Breaker needs JavaScript. Turn it on, then reload the page.</p></noscript>

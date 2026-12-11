@@ -17,6 +17,9 @@
     --accent-ink: #1b1a17;
     --accent-tint: #3b231c;
     --link: #f08a74;
+    /* The shared hard black shadow vanishes on the dark ground: use the light ink, as the outlines do. */
+    --shadow: 5px 5px 0 var(--ink);
+    --shadow-lift: 6px 6px 0 var(--ink);
   }
 }
 
@@ -138,9 +141,9 @@ kbd {
   height: 18px;
 }
 .btn-icon {
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
+  width: var(--control-h);
+  height: var(--control-h);
+  min-height: var(--control-h);
   padding: 0;
 }
 
@@ -154,8 +157,8 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
-  min-height: 44px;
-  padding: 0 var(--s3);
+  min-height: var(--control-h);
+  padding: 0 var(--s4);
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-button);
   background: var(--surface);
@@ -281,20 +284,20 @@ kbd {
 .nav-btn[aria-expanded='true'] {
   background: var(--fill);
 }
-/* Phones show the icons only; the label stays as the accessible name. */
+/* On phones the two buttons share one compact row, each with its text label. */
 @media (max-width: 37.49rem) {
-  .nav-btn {
-    width: var(--control-h);
-    padding: 0;
+  .prefs-row {
+    justify-content: stretch;
   }
-  .nav-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .masthead-nav {
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: var(--s2);
+  }
+  .nav-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 var(--s2);
   }
 }
 
@@ -438,7 +441,8 @@ label.nk-search__field {
   font-size: var(--fs-sub);
   color: var(--ink-3);
 }
-@media (pointer: coarse) {
+/* The keyboard hint is for a laptop: hidden on touch screens and narrow windows. */
+@media (pointer: coarse), (max-width: 47.99rem) {
   .search-hint {
     display: none;
   }
@@ -694,8 +698,6 @@ label.nk-search__field {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  margin-right: var(--s2);
-  vertical-align: middle;
 }
 .tmdb-logo {
   width: auto;
@@ -843,8 +845,8 @@ label.nk-search__field {
 }
 .country-field {
   position: relative;
-  flex: 1 1 12rem;
-  max-width: 20rem;
+  flex: 1 1 100%;
+  min-width: 0;
 }
 .country-hint:empty {
   display: none;
@@ -932,8 +934,8 @@ label.nk-search__field {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--control-h);
+  min-width: var(--control-h);
   padding: 0 var(--s3);
   border: var(--line) solid var(--hairline);
   border-radius: var(--r-control);
@@ -961,10 +963,6 @@ label.nk-search__field {
 .cc.is-here {
   border-color: var(--accent);
   background: var(--accent-tint);
-}
-.cc-more {
-  color: var(--link);
-  border-style: dashed;
 }
 .flag {
   font-size: var(--fs-sub);

@@ -2,6 +2,7 @@
 // then morph() patches only what changed into the live page (no full rebuild, so no restyle of every node, no replayed
 // animations, no lost scroll inside lists); focus and typed text survive because inputs pause re-renders.
 // Table things (chat, log, tools, host dashboard frame) come from table_ui.js.
+import { guardLeave } from './play.js';
 import { ui } from './ui_icons.js';
 import { art, ROLE_ART, POWER_ART } from './art.js';
 import { cardArt, ROLE_CARD, PARTY_CARD, POLICY_CARD } from './card_art.js';
@@ -16,7 +17,7 @@ import { rolesInGame, rolesSeats, rolesSheetBody, rolesChip } from './roles_shee
 import { makeSetup } from './setup_flow.js';
 import { openSheet, closeSheets } from './sheets.js';
 import { hostNav } from './host-nav.js';
-import { errorBody, errorButtons, crashHtml, FATAL, ENDED, topBar } from './error-screen.js';
+import { errorBody, errorButtons, crashHtml, FATAL, ENDED } from './error-screen.js';
 import { wakeReconnect } from './wake.js';
 import { backClosesSheets } from './back-sheet.js';
 import { morph } from './morph.js';
@@ -171,7 +172,7 @@ const errorScreen = ({ title, line, icon = 'warning' }) => errorBody({ title, li
 function crash() {
   try { $html.dataset.phase = 'home'; $app.innerHTML = crashHtml(); } catch { /* nothing more to do */ }
 }
-const nothingShown = () => !$app.querySelector('main,.layout,.f-header');
+const nothingShown = () => !$app.querySelector('main,.layout');
 addEventListener('error', () => { if (nothingShown()) crash(); });
 addEventListener('unhandledrejection', () => { if (nothingShown()) crash(); });
 
@@ -180,11 +181,11 @@ function screen() {
   if (S.fatal) return errorScreen(S.fatal);
   if (S.mode === 'home') return home();
   if (S.mode === 'rules') return rulesPage();
-  if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Questions and answers', topBar(), siteFooter());
+  if (S.mode === 'faq') return faqPage(FAQ, esc, ui, 'Questions and answers', pageBar(), '');
   const banner = !S.conn ? `<div class="banner${S.connLong ? ' banner-lost' : ''}" role="status">${ui('wifi-off')} Reconnecting… Your seat and role are kept.${S.connLong ? errorButtons() : ''}</div>` : '';
   const v = S.view;
   if (!v) {
-    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + `${topBar()}<main id="main" class="wrap"><div class="empty">${art('table')}<p>Opening the room…</p></div></main>`;
+    if (S.mode === 'screen' || store.get(`${KEY}.player.${S.code}`) || S.pendingJoin) return banner + `<main id="main" class="wrap"><div class="empty">${art('table')}<p>Opening the room…</p></div></main>`;
     return banner + joinForm();
   }
   if (v.kind === 'screen') return banner + tableScreen(v);
@@ -197,10 +198,8 @@ const carousel = (cls, label, slides) => `<div class="car" role="group" aria-rol
   <div class="car-dots">${slides.map((_, i) => `<button type="button" class="car-dot${i ? '' : ' on'}" data-a="slide" data-i="${i}" aria-label="Go to ${i + 1} of ${slides.length}"></button>`).join('')}</div></div>`;
 const dimBtn = (label = '') => `<button type="button" class="f-btn f-btn--secondary dim-switch${label ? ' has-label' : ''}" data-a="dim" aria-pressed="${$html.dataset.dim === '1'}" aria-label="Low-light mode" title="Low-light mode"><svg class="dim-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path class="moon" d="M20 15.5A9 9 0 0 1 8.5 4a9 9 0 1 0 11.5 11.5z"/><g class="lamp"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" fill="none"/></g></svg>${label}</button>`;
 
-// One footer for every page: the low-light switch, then the licences behind a Credits link. The game list lives on the hub.
-function siteFooter() {
-  return `<footer class="f-footer"><div class="f-footer__in foot-row">${dimBtn("Low light")}<details class="credits-box"><summary>Credits</summary><p class="f-muted">Every board icon in this game was drawn for it. Interface icons are from <a href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor</a> (MIT). The font is Geist (SIL OFL 1.1).</p></details></div></footer>`;
-}
+// The low-light switch, on every page: a play bar row above the page content (the kit header and footer are static).
+const pageBar = () => `<div class="f-playbar page-bar">${dimBtn("Low light")}</div>`;
 // Boss, the gilded mask on the home screen: the Boss hides behind it. A tap tilts it; the blink is one-shot, so nothing loops.
 function bossMask() {
   return `<svg class="gc-mask" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
@@ -217,7 +216,7 @@ document.addEventListener('click', (e) => { const m = e.target.closest?.('.gc-ma
 
 function home() {
   const mine = Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}.player.`)).map((k) => k.slice(KEY.length + 8));
-  return `${topBar()}<main id="main" class="f-wrap home">
+  return `${pageBar()}<main id="main" class="f-wrap home">
     <div class="f-pane f-pane--lead"><section class="f-hero home-hero">${bossMask()}
       <p class="home-meta">5 to 10 players, one phone each</p><h1 class="f-h1">The Gilded Chamber</h1>
       <p class="f-lede">Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss.</p>
@@ -241,7 +240,7 @@ function home() {
         '<h3>Win</h3><p>Loyalists win with five Reforms or by executing the Boss. The Syndicate win with six Decrees, or by electing the Boss as Chancellor after three Decrees.</p>'].map((x) => `<li>${x}</li>`).join('')}</ol></section>
       <ul class="f-list"><li><a class="f-row" href="#/faq"><span class="f-row__main"><b>Questions and answers</b><br><span class="f-row__meta">How each role works, plus the edge cases.</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></a></li></ul>
     </div>
-  </main>${siteFooter()}`;
+  </main>`;
 }
 
 const powerRow = (n) => POWERS[n].map((p) => (p ? POWER_TEXT[p][0] : 'No power')).join(', ');
@@ -249,7 +248,7 @@ const CARD_GALLERY = [['loyalistRole', 'Loyalist', 'Most of the table. Knows not
   ['reform', 'Reform', 'Five win it for the Loyalists.'], ['decree', 'Decree', 'Six win it for the Syndicate.'], ['loyalistParty', 'Loyalist party', 'What an Inquiry shows.'], ['syndicateParty', 'Syndicate party', 'The Boss shows this too.']];
 function rulesPage() {
   const rows = Object.keys(TEAMS).map((n) => `<tr><td>${n}</td><td>${TEAMS[n][0]}</td><td>${TEAMS[n][1]} + the Boss</td><td>${powerRow(n)}</td></tr>`).join('');
-  return `${topBar()}<main id="main" class="f-wrap rules">
+  return `${pageBar()}<main id="main" class="f-wrap rules">
     <div class="f-pane f-pane--lead"><section class="f-hero"><h1 class="f-h1" tabindex="-1">How to play</h1>
       <p class="f-lede">Pass your side’s policies: five Reforms for the Loyalists, six Decrees for the Syndicate.</p></section>
       <div class="f-btn-row"><a class="f-btn f-btn--secondary" href="#/">${ui('back')} Gilded Chamber home</a><a class="f-btn f-btn--secondary" href="#/faq">Questions and answers</a></div></div>
@@ -278,17 +277,17 @@ function rulesPage() {
       <div class="f-table-wrap"><table class="f-table sizes"><thead><tr><th>Players</th><th>Loyalists</th><th>Syndicate</th><th>Decrees 1 to 5</th></tr></thead><tbody>${rows}</tbody></table></div>
       <ul class="tips">${Object.entries(POWER_TEXT).map(([k, [t, d]]) => `<li>${art(POWER_ART[k])} <b>${t}.</b> ${esc(d)}</li>`).join('')}</ul></section>
     </div>
-  </main>${siteFooter()}`;
+  </main>`;
 }
 
 function joinForm() {
-  return `${topBar()}<main id="main" class="f-wrap join">
+  return `${pageBar()}<main id="main" class="f-wrap join">
     <div class="f-pane f-pane--lead"><section class="f-hero"><p class="home-meta">The Gilded Chamber</p><h1 class="f-h1" tabindex="-1">Join room <span class="code">${esc(S.code)}</span></h1></section></div>
     <div class="f-pane f-pane--side"><section class="f-box f-card">
       <label class="f-field"><span class="f-label">Your name</span><input class="f-input" data-i="joinName" maxlength="20" autocomplete="nickname" enterkeyhint="go" value="${esc(S.ui.draft.joinName || store.get(`${KEY}.name`) || '')}"></label>
       <p class="f-muted">If the game has started, you’ll watch unless the host opens a seat for you.</p>
       <div class="f-btn-row"><button type="button" class="f-btn f-btn--primary" data-a="join">Join</button><a class="f-btn f-btn--secondary" href="#/">Back</a></div>
-    </section></div></main>${siteFooter()}`;
+    </section></div></main>`;
 }
 
 const PHASE = { lobby: ['Gathering', 'table'], reveal: ['Secret roles', 'cards'], nominate: ['Nomination', 'gavel'], vote: ['Election', 'hand'],
@@ -296,9 +295,11 @@ const PHASE = { lobby: ['Gathering', 'table'], reveal: ['Secret roles', 'cards']
 const rolesChipBtn = (v) => { const c = rolesChip(v); return `<button type="button" class="f-btn f-btn--secondary roles-chip" data-a="roles" aria-label="${esc(c.label)}">${esc(c.text)}</button>`; };
 function appbar(v) {
   const [label, icon] = PHASE[v.phase] || ['', 'game'];
-  return topBar(`<span class="ab-word">Room </span><span class="code">${esc(v.code)}</span>`,
+  return playBar(`<span class="ab-word">Room </span><span class="code">${esc(v.code)}</span>`,
     `${T.timerChip(v)}${rolesChipBtn(v)}${dimBtn()}<span class="phase-badge">${ui(icon)}<span class="pb-t">${label}</span></span>`);
 }
+// The play bar: the room and its status chips in one row at the top of the page (the kit header holds only the name, the home link and Help).
+const playBar = (title, actions) => `<div class="f-playbar play-bar"><p class="play-room">${title}</p>${actions}</div>`;
 
 const nameOf = (v, id) => v.players.find((p) => p.id === id)?.name || '?';
 const names = (v, ids) => ids.map((id) => esc(nameOf(v, id))).join(', ');
@@ -671,7 +672,7 @@ function hostPane(v) {
 // ---------------------------------------------------------------- shared table screen (TV / laptop)
 function tableScreen(v) {
   const g = v.game;
-  const head = topBar(`The Gilded Chamber <span class="code">${esc(v.code)}</span>`, `${T.timerChip(v)}${dimBtn()}<span class="phase-badge">${ui(PHASE[v.phase]?.[1] || 'game')}${PHASE[v.phase]?.[0] || ''}</span>`);
+  const head = playBar(`<span class="play-title">The Gilded Chamber</span> <span class="code">${esc(v.code)}</span>`, `${T.timerChip(v)}${dimBtn()}<span class="phase-badge">${ui(PHASE[v.phase]?.[1] || 'game')}${PHASE[v.phase]?.[0] || ''}</span>`);
   if (!g) return `${head}<main id="main" class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><div class="qr-tap is-static">${qrSvg(`${location.origin}/#/play/${v.code}`, `QR code to join room ${v.code}`)}</div><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(', ') || 'No one has joined yet.'}</p></main>`;
   const lines = phaseScript(v).slice(0, 2);
   return `${head}<div class="layout is-screen"><main id="main" class="col col-main wrap game">${board(v)}${roundTable({ ...v, me: null })}${v.phase === 'over' ? overHero(v) + overSide(v) : `<section class="stage"><p class="say">${esc(lines.join(' '))}</p><div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="roles">Roles in this game</button></div></section>`}${lastReveals(v)}</main>
@@ -783,6 +784,12 @@ async function route() {
   if (S.mode === 'faq' || S.mode === 'rules') window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
+// The logo goes to the home screen (the hash route); it and the Game Night link ask first while a table is open. Rooms and
+// one-phone games are kept (home lists them to resume).
+guardLeave({
+  inProgress: () => ['host', 'play', 'screen', 'local'].includes(S.mode) && !S.fatal,
+  goHome: () => { if (location.hash && location.hash !== '#/') location.hash = '#/'; else S.render?.(); },
+});
 const rawSend = (msg) => S.transport?.send(msg);
 
 // ---------------------------------------------------------------- events

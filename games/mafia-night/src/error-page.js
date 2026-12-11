@@ -1,6 +1,10 @@
 // Styled error pages (the kit's 404 template: docs/design-standard.md) for the Worker (404, 500, 426) and the static public/404.html (scripts/build-404.mjs).
 // No error text ever reaches the page: only the fixed title and line passed in.
 import { errorBody } from '../public/js/error-screen.js';
+// The kit's top bar, footer and 404 body (packages/game-kit/chrome.mjs), so the Worker's pages match the static ones.
+import { header, footer, notFound } from '../../../packages/game-kit/chrome.mjs';
+
+const NAME = 'Mafia Night';
 
 export const ERRORS = {
   404: { title: 'Page not found', line: 'The page you wanted isn’t here. Head back to the games.' },
@@ -22,13 +26,15 @@ export const errorPage = ({ status = 404, title, line } = {}) => {
 <style>html{background:#1B1410;color-scheme:dark}</style>
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="f-std">
 <a class="f-skip" href="#main">Skip to content</a>
-${errorBody({ title: title || d.title, line: line || d.line })}
-<footer class="f-footer"><div class="f-footer__in"><p class="f-muted">A Game Night game. Font: Geist, SIL Open Font License.</p></div></footer>
+${header({ name: NAME })}
+${status === 404 && !title ? notFound({ name: NAME }) : errorBody({ title: title || d.title, line: line || d.line })}
+${footer()}
 </body>
 </html>
 `;

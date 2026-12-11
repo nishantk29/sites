@@ -3,34 +3,39 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'c22ee038d2';
+const VERSION = 'fb93c26da8';
 const PREFIX = 'odd-card-';
 const CACHE = PREFIX + VERSION;
 
 const SHELL = '/';
 const PRECACHE = [
   '/',
+  '/404.html',
+  '/credits.html',
   '/family.css',
   '/fonts/LICENSE-geist.txt',
+  '/fonts/LICENSE-instrument-serif.txt',
   '/fonts/geist-var.woff2',
+  '/fonts/instrument-serif-400.woff2',
+  '/help.html',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',
+  '/icons/favicon-dark.svg',
   '/icons/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-maskable-512.png',
   '/js/app.js',
   '/js/art.js',
-  '/js/back-sheet.js',
   '/js/config-defaults.js',
   '/js/controls.js',
   '/js/deep-link.js',
   '/js/engine.js',
   '/js/faq.js',
-  '/js/games.js',
   '/js/holdcard.js',
-  '/js/more-pill.js',
+  '/js/home.js',
   '/js/phones.js',
+  '/js/play.js',
   '/js/presets.js',
   '/js/qr.js',
   '/js/room.js',
@@ -39,7 +44,16 @@ const PRECACHE = [
   '/js/words.js',
   '/manifest.webmanifest',
   '/pwa-install.js',
+  '/rooms/client.js',
+  '/rooms/core.js',
+  '/rooms/device.js',
+  '/rooms/lobby.js',
+  '/rooms/net.js',
+  '/rooms/qr.js',
+  '/rooms/rooms.css',
+  '/rooms/views.js',
   '/setup.css',
+  '/signature.css',
   '/styles.css',
 ];
 

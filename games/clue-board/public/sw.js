@@ -1,11 +1,11 @@
 // Offline cache so the one-phone game works with no signal. VERSION is a content hash of public/ (npm run stamp).
 // The starter clues (answers included) are not precached: only a Host's device fetches them, and the fetch handler below keeps that copy for offline.
 // Rooms need the network: /api/* and /ws/* never touch the cache. Pages and scripts are network-first, cached copy offline.
-const VERSION = '04281aa4e5';
+const VERSION = 'a9794df3b0';
 const CACHE = `clue-board-${VERSION}`;
-const FILES = ['/', '/styles.css', '/family.css', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/icons/icon-192.png', '/manifest.webmanifest', '/pwa-install.js', '/help.html', '/credits.html', '/signature.css',
+const FILES = ['/', '/styles.css', '/family.css', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/icons/favicon-dark.svg', '/icons/icon-192.png', '/manifest.webmanifest', '/pwa-install.js', '/help.html', '/credits.html', '/signature.css',
   '/js/app.js', '/js/content.js', '/js/dom.js', '/js/editor.js', '/js/engine.js', '/js/fresh.js', '/js/game-ui.js', '/js/home.js', '/js/play.js', '/js/mascot.js', '/js/net.js', '/js/room.js', '/js/store.js',
-  '/rooms/rooms.css', '/rooms/lobby.js', '/rooms/client.js', '/rooms/net.js', '/rooms/device.js', '/rooms/qr.js'];
+  '/rooms/rooms.css', '/rooms/lobby.js', '/rooms/views.js', '/rooms/client.js', '/rooms/net.js', '/rooms/device.js', '/rooms/qr.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

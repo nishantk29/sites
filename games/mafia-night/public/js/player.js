@@ -11,10 +11,10 @@ import { rolesModel, rolesChip, rolesLayer } from './roles_sheet.js';
 import { graveyardPanel } from './graveyard.js';
 import { castList } from './world.js';
 import { toolsButton, toolsPanel, phaseBadge } from './tools.js';
-import { mafiaMarkSvg, topBar } from './flair.js';
+import { mafiaMarkSvg } from './flair.js';
 
 const PHASE = { lobby: ['cards', 'Setting up'], dealt: ['cards', 'Roles dealt'], over: ['crown', 'Game over'] };
-const appbar = (title, badge = '') => topBar(title, badge);
+const appbar = (title, badge = '') => `<div class="f-playbar"><span class="f-playbar-title">${title}</span>${badge}</div>`;
 const back = (cls = '') => `<span class="rcard-back ${cls}" aria-hidden="true"><span class="rcard-back-mark">${mafiaMarkSvg()}</span></span>`;
 
 export function joinForm(code) {

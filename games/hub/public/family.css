@@ -122,6 +122,8 @@
   --f-control-h: 52px;
   --f-border-w: 3px;
   --f-radius: 4px;
+  --f-logo-r: 7px;
+  --f-logo-ring: 2px;
   --f-card-shadow: 5px 5px 0 var(--f-ink);
   --f-ix-ease: cubic-bezier(.2, .8, .2, 1);
   --f-ix-hover-move: translate(-2px, -2px);
@@ -349,7 +351,9 @@
 .f-header--game{display:block;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .f-header__in{display:flex;align-items:center;gap:var(--f-s2);min-height:var(--f-header-h)}
 .f-header--game .f-header-home{justify-content:flex-start;gap:var(--f-s3);min-width:0;margin-right:auto;padding-right:var(--f-s2)}
-.f-header-logo{flex:none;width:32px;height:32px;border-radius:var(--f-r-inset)}
+.f-header-home picture{display:flex;flex:none}
+/* the one logo tile (docs/design-standard.md, "Logo tile"): own colour, 7px corners, 2px ring in the page ink (cream in dark) */
+.f-header-logo{flex:none;width:32px;height:32px;border-radius:var(--f-logo-r);outline:var(--f-logo-ring) solid var(--f-ink)}
 .f-header--game .f-header-title{min-width:0;font:700 var(--f-fs-body)/1.15 var(--f-display-font);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the Game Night link is the shared family link (.f-family-link, generated below): house icon and "Game Night" */
 .f-header--game .f-header-gn{min-width:var(--f-tap);justify-content:flex-start}

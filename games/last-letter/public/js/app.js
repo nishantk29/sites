@@ -2,6 +2,7 @@
 // Keep: sentence-case labels, one primary button per screen, primary action at the bottom.
 import * as E from './engine.js';
 import { online } from './online.js';
+import { guardLeave } from './play.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 
@@ -410,6 +411,17 @@ online.init({
   home() { go('home'); },
 });
 if (online.showing) screen = 'online';
+// The logo goes to the home screen; it and the Game Night link ask first while a game is on (a room keeps your seat).
+guardLeave({
+  inProgress: () => (screen === 'online' ? online.inGame : screen === 'play'),
+  saves: false,
+  goHome: () => {
+    if (screen === 'online') return online.leave();
+    stopTicker(); releaseWakeLock(); cancelSpeech();
+    game = null;
+    go('home');
+  },
+});
 // The kit top bar is static (index.html). Its help icon opens How to play in place, so a game in progress isn't lost;
 // in a room it goes to /help, and the room is picked up again on the way back.
 document.querySelector('.f-header-help')?.addEventListener('click', (e) => { if (screen !== 'online') { e.preventDefault(); go('how'); } });

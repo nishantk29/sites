@@ -100,9 +100,10 @@ test('the three button looks: filled primary, outlined secondary, red-outlined d
   assert.match(ruleBody(CSS, '.next.red'), /color:var\(--f-danger\)/, 'danger');
   assert.match(ruleBody(CSS, '.mbtn'), /border:2px solid var\(--f-line\)/, 'secondary outline');
   assert.match(ruleBody(CSS, '.mbtn.danger'), /border-color:var\(--f-danger\)/);
-  assert.match(read('setup.css'), /\.btn\.pri\{background:var\(--acc\)/);
-  assert.match(read('setup.css'), /\.btn\.dng\{background:transparent;border-color:var\(--f-danger\)/);
-  for (const sel of ['.next', '.pbtn', '.mbtn', '.more-pill', '.addbtn', '.iconbtn', '.link', '.btn', '.stepper button', '.stepper2 button', '.field .add', '.chipb']) {
+  // setup uses the kit's own button classes (family.css), never its own look
+  assert.match(read('js/setup.js'), /class="f-btn f-btn--primary" data-su="\$\{last \? 'start' : 'next'\}"/);
+  assert.doesNotMatch(read('setup.css'), /\.btn\b|\.link\b|\.chipb|\.stepper2|\.field \.add/);
+  for (const sel of ['.next', '.pbtn', '.mbtn', '.addbtn', '.iconbtn']) {
     const body = ruleBody(CSS, sel);
     assert.ok(body !== null, `${sel} is styled`);
     assert.doesNotMatch(body, /--f-r-pill|999px/, `${sel} is not a pill`);
@@ -113,18 +114,8 @@ test('no gradients anywhere in the game styles (flat look)', () => {
   assert.doesNotMatch(CSS, /(linear|radial|conic)-gradient/);
 });
 
-test('the front page: three main actions in order, one primary, and the footer is Credits only', () => {
-  const app = read('js/app.js');
-  const i = (s) => app.indexOf(s);
-  assert.ok(i("action('play'") < i("action('phones'") && i("action('phones'") < i("action('faq'") && i("action('faq'") < i("action('settings'"));
-  assert.equal((app.match(/'primary'\)/g) || []).length, 1, 'exactly one primary on the front page');
-  assert.match(app, /For 4 to 12 players/);
-});
-
-test('desktop: one centred column on tablets and laptops, a two-column home from 900px', () => {
+test('desktop: one centred column on tablets and laptops', () => {
   assert.match(CSS, /@media \(min-width:760px\)\{:root\{--page-max:720px\}\}/);
-  assert.match(CSS, /@media \(min-width:900px\)\{\s*:root\{--page-max:960px\}\s*\/\*[^*]*\*\/\s*main\.wrap\.home\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/);
-  assert.match(CSS, /main\.wrap\.home > \.home-grid\{display:contents\}/);
 });
 
 test('service worker: the precache lists the kit font and stylesheet, and its VERSION matches the files', () => {

@@ -9,9 +9,9 @@ import { lintLabel, extractLabels, lintLiteral } from './kit/labels.mjs';
 
 const PUB = fileURLToPath(new URL('../public/', import.meta.url));
 // Words that may be capitalised inside a label: game, place and role names.
-const PROPER = ["Odd", "Card", "Night", "Game", "Host", "Word", "Holder"];
+const PROPER = ["Odd", "Card", "Night", "Game", "Host", "Word", "Holder", "The"];
 // Strings that are not plain labels: keyboard keys, data values, prose, and named house rules.
-const NOT_LABELS = new Set([]);
+const NOT_LABELS = new Set(['js/phones.js|begin']); // a message type, caught by the quote pairing
 const SKIP_DIRS = new Set(['vendor', 'fonts', 'icons', 'art', 'img']);
 function shipped(dir = PUB) {
   return readdirSync(dir).flatMap((f) => { const p = join(dir, f); if (statSync(p).isDirectory()) return SKIP_DIRS.has(f) ? [] : shipped(p); return /\.(js|html)$/.test(f) && f !== 'sw.js' ? [p] : []; });

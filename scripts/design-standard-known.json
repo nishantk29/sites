@@ -14,25 +14,7 @@
   {
     "app": "games/odd-card",
     "rule": "own-button",
-    "note": "js/phones.js",
-    "count": 1
-  },
-  {
-    "app": "games/odd-card",
-    "rule": "own-button",
     "note": "js/setup.js",
-    "count": 8
-  },
-  {
-    "app": "games/odd-card",
-    "rule": "own-header",
-    "note": "js/app.js",
-    "count": 1
-  },
-  {
-    "app": "games/odd-card",
-    "rule": "own-header",
-    "note": "js/setup.js",
-    "count": 1
+    "count": 2
   }
 ]

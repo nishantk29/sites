@@ -11,7 +11,7 @@ const html = readFileSync(join(pub, 'index.html'), 'utf8');
 test('index.html references only existing local files', () => {
   const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]).filter(u => u.startsWith('/'));
   assert.ok(refs.length >= 3);
-  for (const u of refs) assert.ok(existsSync(join(pub, u)), `missing ${u}`);
+  for (const u of refs) assert.ok(existsSync(join(pub, u)) || existsSync(join(pub, u + '.html')), `missing ${u}`); // /help is help.html
   const css = readFileSync(join(pub, 'styles.css'), 'utf8');
   for (const m of css.matchAll(/url\("([^"]+)"\)/g)) assert.ok(existsSync(join(pub, m[1])), `missing ${m[1]}`);
 });
@@ -23,7 +23,7 @@ test('every public/js module is imported somewhere (or is the html entry)', () =
   for (const f of mods) {
     for (const m of readFileSync(join(jsDir, f), 'utf8').matchAll(/from\s+'(\.[^']+)'/g)) imported.add(resolve(jsDir, m[1]));
   }
-  for (const f of mods) assert.ok(imported.has(join(jsDir, f)), `${f} is not imported anywhere`);
+  for (const f of mods) assert.ok(f === 'play.js' || imported.has(join(jsDir, f)), `${f} is not imported anywhere`); // play.js is the shared kit copy, wired in when the Host menu lands
   for (const p of imported) assert.ok(existsSync(p), `import target missing: ${p}`);
 });
 
@@ -31,16 +31,12 @@ test('no network calls or external resources in the app', () => {
   for (const f of readdirSync(jsDir)) {
     if (f === 'phones.js') continue; // Phones mode: the only module that talks to the room server (same-origin /api and /ws)
     const src = readFileSync(join(jsDir, f), 'utf8');
-    if (f === 'games.js') { // the family links: plain <a href> targets, never fetched
-      assert.ok(!/fetch\(|XMLHttpRequest|WebSocket|<img|<script|src=/.test(src), 'games.js only links');
-      for (const [u] of src.matchAll(/https?:\/\/[^'"`\s]+/g)) assert.match(u, /^https:\/\/[a-z]+\.hatethespurs\.com$/, u);
-      continue;
-    }
     assert.ok(!/fetch\(|XMLHttpRequest|WebSocket|https?:\/\//.test(src.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), `${f} touches the network`);
   }
   // The share-preview image must be absolute; it is a meta value for link unfurlers, not a resource the page loads.
   const noOg = html.replace(/<meta property="og:image" content="https:\/\/oddcard\.hatethespurs\.com\/icons\/icon-512\.png">/, '');
-  assert.ok(!/https?:\/\//.test(noOg.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')));
+  // The kit's header and footer link to the Game Night and sites home pages (plain anchors, never fetched).
+  assert.ok(!/https?:\/\/(?!gamenight\.hatethespurs\.com\/|sites\.hatethespurs\.com\/)/.test(noOg.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')));
 });
 
 test('head: og: title, description and the 512 icon as image; a one-line <noscript>', () => {
@@ -132,21 +128,22 @@ test('platform: wake lock re-acquired on visibility, v2 storage key, overflow-x 
 });
 
 test('animations toggle lives in Settings, not the Host menu', () => {
-  const menu = appSrc.slice(appSrc.indexOf('function menuSheet'), appSrc.indexOf('function settingsSheet'));
+  const menu = appSrc.slice(appSrc.indexOf('const menuConfig'), appSrc.indexOf('const menuCtx'));
   assert.ok(!/data-act="anim"/.test(menu));
-  assert.match(appSrc.slice(appSrc.indexOf('function settingsSheet')), /sw\('anim'/);
+  assert.match(appSrc.slice(appSrc.indexOf('const prefsBody')), /sw\('anim'/);
 });
 
-test('home has Host, Join, Rules & FAQ and Settings as kit buttons, and a How to play with a goal, 5 steps and an example', () => {
-  const home = appSrc.slice(appSrc.indexOf('function homeHTML'), appSrc.indexOf('function dealBody'));
-  assert.match(appSrc, /const action = \(act, label, cap, look = 'secondary'\) => `<div class="action"><button class="f-btn f-btn--\$\{look\}" data-act="\$\{act\}">\$\{label\}<\/button>/);
-  assert.match(home, /action\('play', 'Host a game', [^)]*, 'primary'\)/);
-  assert.match(home, /action\('phones', 'Join a game'/);
-  assert.match(home, /action\('faq', 'Rules &amp; FAQ'/);
-  assert.match(home, /action\('settings', 'Settings'/);
-  assert.match(home, /<p class="goal">Catch the Odd Card/);
-  assert.equal((home.match(/<li>/g) || []).length, 5);
-  assert.match(home, /<p class="example">For example, /);
+test('home is the Game Night one-home template: hero with the mascot, one primary, and no rules on the front page', () => {
+  const app = readFileSync(join(pub, 'js', 'app.js'), 'utf8');
+  const home = app.slice(app.indexOf('function homeHTML'), app.indexOf('function dealBody'));
+  assert.match(app, /import \{ homeHtml \} from '\.\/home\.js'/);
+  assert.match(home, /label: 'Play on one phone', act: 'play'/);
+  assert.match(home, /label: 'Host a game', act: 'host'/);
+  assert.match(home, /label: 'Join a game', act: 'phones'/);
+  assert.doesNotMatch(home, /act: 'settings'|playonline/);
+  assert.match(home, /mascot: oddMascot\(\)/);
+  assert.match(home, /players: 'For 4 to 12 players'/);
+  assert.doesNotMatch(home, /Rules|How to play|<li>|goal|example/, 'the rules live on /help');
 });
 
 test('every public file except sw.js is precached, so the app opens offline', () => {

@@ -26,6 +26,9 @@ html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--f-bg);color:var(--f-ink);font:400 var(--f-fs-md)/1.45 var(--f-ui-font);overflow-x:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
+.f-textpage ul{list-style:disc}
+.f-textpage ol{list-style:decimal}
+.f-textpage .f-faq{list-style:none}
 button,input,select,textarea,summary{font-family:inherit}
 b{font-weight:700}
 [hidden]{display:none!important}
@@ -42,20 +45,13 @@ b{font-weight:700}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 .f-btn[disabled],.f-btn[aria-disabled="true"]{border-width:3px}
 
-/* ---- header ---- */
-/* The title links home here. A link in the bar is an inline flex box whose text cannot show an ellipsis; as a block
-   a long title ellipsizes like the kit's plain title. */
-.f-header--std a.f-header-title{display:block;line-height:var(--f-tap)}
+/* ---- header: the kit's bar (family.css) sits above <main>; only the page body is styled here ---- */
 .cb-main{flex:1 0 auto;width:100%;max-width:34rem;margin:0 auto;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-left)) var(--f-s6);outline:none}
 .cb-wide{width:100%}
-.cb-footer{border-top:2px solid var(--f-ink)}
-.cb-footer ul{gap:0 var(--f-s4)}
-.cb-footer a:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px;border-radius:var(--f-r-inset)}
-.cb-credit{color:var(--muted);font-size:var(--f-fs-xs)}
 .cb-noscript{padding:var(--f-s4);text-align:center}
 
 /* ---- surfaces: 3px ink outline, 4px corners, hard offset shadow (no blur anywhere) ---- */
-.hero,.case-head,.result-hero,.casefile,.dossier,.board,.level,.cb-sheet{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
+.hero,.case-head,.result-hero,.casefile,.dossier,.board{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:5px 5px 0 var(--f-ink)}
 .hero,.case-head,.result-hero{background:var(--f-accent);color:var(--f-on-accent)}
 
 /* ---- home ---- */
@@ -73,13 +69,14 @@ b{font-weight:700}
 .hero .lede{max-width:30ch}
 .levels{border:0;margin:0;padding:0;display:grid;gap:var(--f-s3)}
 .levels legend{padding:0;margin-bottom:var(--f-s3);font-weight:700;font-size:var(--f-fs-md)}
-.level{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:64px;padding:var(--f-s3) var(--f-s4);background:var(--f-bg);cursor:pointer;touch-action:manipulation}
+.level{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:64px;padding:var(--f-s3) var(--f-s4);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);cursor:pointer;touch-action:manipulation}
 .level:active{transform:scale(var(--f-press-scale))}
-.level input{color:inherit;appearance:none;flex:none;width:22px;height:22px;margin:0;border:3px solid currentColor;border-radius:var(--f-r-round);background:transparent;display:grid;place-content:center}
-.level input::before{content:"";width:8px;height:8px;border-radius:var(--f-r-round);background:currentColor;transform:scale(0)}
-.level input:checked::before{transform:scale(1)}
-/* the chosen rank takes the primary-chip look of the hub's pressed filter: ink fill, paper text, so gold stays on the one primary */
-.level:has(input:checked){background:var(--f-ink);color:var(--f-bg)}
+.level input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.level .level-dot{flex:none;width:1.5rem;height:1.5rem;display:grid;place-items:center;border:3px solid var(--f-ink);border-radius:var(--f-r-round);background:var(--f-bg)}
+/* the chosen difficulty: a second ink ring inside the border (an outline, not a shadow), a filled gold mark with a check, and the row on the raised paper tone */
+.level:has(input:checked){background:var(--paper-2);outline:3px solid var(--f-ink);outline-offset:-6px}
+.level:has(input:checked) .level-dot{background:var(--f-accent)}
+.level:has(input:checked) .level-dot::after{content:"";width:.4rem;height:.75rem;border:solid var(--f-on-accent);border-width:0 .2rem .2rem 0;transform:rotate(45deg) translate(-.05rem,-.1rem)}
 .level:has(input:focus-visible){outline:3px solid var(--f-ink);outline-offset:3px}
 .level-body{display:grid;gap:2px;min-width:0}
 .level-name{font-weight:900;font-size:var(--f-fs-md);letter-spacing:-.01em}
@@ -161,26 +158,9 @@ b{font-weight:700}
 .dossier-name{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.03em}
 .result-actions{display:grid;gap:var(--f-s3)}
 
-/* ---- rules sheet ---- */
-.cb-sheet{width:min(34rem,calc(100% - 2 * var(--f-s4)));max-width:100%;max-height:min(88svh,46rem);margin:auto;padding:0;background:var(--f-bg);color:var(--f-ink);overflow:hidden}
-.cb-sheet::backdrop{background:rgba(0,0,0,.66)}
-.cb-sheet[open]{display:flex;flex-direction:column}
-.cb-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);padding:var(--f-s4);border-bottom:3px solid var(--f-ink)}
-.cb-sheet-head h2{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.03em}
-.cb-sheet-body{overflow:auto;padding:var(--f-s4) var(--f-s4) var(--f-s6);display:grid;gap:var(--f-s5)}
-.faq-group{display:grid;gap:var(--f-s2)}
-.faq-group h3{font-size:var(--f-fs-md);font-weight:900}
-.faq-group li{position:relative;padding-left:var(--f-s4);font-size:var(--f-fs-sm);color:var(--muted)}
-.faq-group li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:var(--f-r-round);background:var(--f-ink)}
-.steps{margin:0;padding-left:1.4em;list-style:decimal;display:grid;gap:var(--f-s2);font-size:var(--f-fs-md);font-weight:500;line-height:1.45}
-.faq-group .steps li{padding-left:0;color:var(--f-ink);font-size:inherit}
-.faq-group .steps li::before{content:none}
-.steps strong{font-weight:800}
-.goal{font-weight:700}
-.example{font-size:var(--f-fs-sm);color:var(--muted)}
-.faq-q{border-top:2px solid var(--f-ink)}
-.faq-q summary{min-height:var(--f-tap);display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:var(--f-fs-sm)}
-.faq-q p{padding-bottom:var(--f-s3);font-size:var(--f-fs-sm);color:var(--muted)}
+/* ---- help page (public/help.html, a kit text page): one body size; the rank table keeps that size, with tighter cells for 390px ---- */
+.f-textpage .f-table{font-size:var(--f-fs-body)}
+.f-textpage .f-table th,.f-textpage .f-table td{padding:var(--f-s2) var(--f-s3)}
 
 /* ---- toast ---- */
 .cb-toast{position:fixed;left:50%;top:calc(var(--f-header-h) + var(--f-s3) + env(safe-area-inset-top));z-index:30;max-width:min(22rem,calc(100vw - 32px));padding:var(--f-s3) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-ink);color:var(--f-bg);font-size:var(--f-fs-sm);font-weight:700;opacity:0;transform:translate(-50%,-8px);pointer-events:none}
@@ -200,7 +180,7 @@ b{font-weight:700}
 .cb-mascot[data-mood="oops"] .cb-eye{transform:scaleY(1.35)}
 .cb-mascot[data-mood="happy"] .cb-needle{transform:rotate(0deg)}
 
-/* ---- motion: feedback only (a peg placed, a guess scored, the code revealed, a sheet opening). No looping or
+/* ---- motion: feedback only (a peg placed, a guess scored, the code revealed). No looping or
    entrance motion: the mascot and the home and result screens hold still. Transform and opacity, 400ms or less, one ease. ---- */
 /* ---- laptop and a phone on its side: use the width ----
    Same breakpoint as the kit's two panes. Home: the hero on the left, ranks and actions on the right. Play: the case,
@@ -223,14 +203,11 @@ b{font-weight:700}
   html[data-fx="on"] .row--fresh .rpeg{animation:cb-drop 200ms var(--f-ease) both;animation-delay:calc(var(--k) * 40ms)}
   html[data-fx="on"] .row--fresh .fb{animation:cb-rise 240ms var(--f-ease) 220ms both}
   html[data-fx="on"] .reveal-peg{animation:cb-drop 300ms var(--f-ease) both;animation-delay:calc(var(--i) * 100ms)}
-  html[data-fx="on"] .cb-sheet[open]{animation:cb-rise 220ms var(--f-ease) both}
-  html[data-fx="on"] .cb-sheet[open]::backdrop{animation:cb-fade 220ms var(--f-ease) both}
   .cb-toast{transition:opacity 160ms var(--f-ease),transform 160ms var(--f-ease)}
 }
 @keyframes cb-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes cb-drop{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes cb-pop{from{transform:scale(.7);opacity:.4}to{transform:none;opacity:1}}
-@keyframes cb-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .cb-toast{transform:translate(-50%,0)}
