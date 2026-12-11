@@ -152,3 +152,12 @@ html[data-fx="off"] .setup-track{transition:none}
 /* home, desktop: one centred container in two uneven columns. The masthead and the one primary lead on the left;
    the ways to play and the rules sit beside them; How to play sits below.
    .home-paths dissolves so its children take grid areas; the DOM (and the phone layout) stays as it is. */
+/* ---- the shared lobby inside the setup, and the player lobby page (rooms.css has the rest) ---- */
+.setup .rm-lobby{grid-template-columns:minmax(0,1fr);gap:var(--f-s4)}
+.setup .rm-lobby .rm-lead{position:static}
+.rm .rm-seat{width:auto;min-height:var(--f-btn-h-sm);padding:0 var(--f-s3);margin-left:auto}
+.rm-player .rm-seat + .rm-remove{margin-left:0}
+.f-wrap.rm-lobbypage{display:grid;grid-template-columns:minmax(0,1fr)}
+.f-wrap.rm-lobbypage .rm-lobby{width:100%;max-width:60rem;margin-inline:auto}
+@media (max-width:59.99rem){.f-wrap.rm-lobbypage .rm-lobby{max-width:34rem}}
+@media (min-width:60rem){.setup .rm-lobby{grid-template-columns:17rem minmax(0,1fr);align-items:start}.setup .rm-code{padding:var(--f-s4) var(--f-s3)}.setup .rm-big{font-size:var(--f-fs-xl)}}

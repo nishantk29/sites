@@ -44,7 +44,7 @@ const logLeaks = (p) => p.frames.filter((m) => m.type === 'view' && m.view?.kind
 async function table() {
   const host = await phone('host');
   await host.page.goto(BASE + '/#/', { waitUntil: 'domcontentloaded' });
-  await host.page.locator('[data-a="hostLive"]').first().click();
+  await host.page.locator('[data-a="hostRow"]').click(); await host.page.locator('#rm-host-name').fill('Asha'); await host.page.keyboard.press('Enter');
   await host.page.waitForFunction(() => /#\/host\/[A-Z]{6}/.test(location.hash), null, { timeout: 15000 });
   const code = await host.page.evaluate(() => location.hash.match(/[A-Z]{6}/)[0]);
   const skipWalk = () => host.page.locator('button[data-a="hhSkip"]').first().click({ timeout: 4000 }).catch(() => {});
@@ -53,7 +53,7 @@ async function table() {
   for (const n of NAMES) {
     const p = await phone(n); players.push(p);
     await p.page.goto(BASE + '/#/join/' + code, { waitUntil: 'domcontentloaded' });
-    const input = p.page.locator('[data-i="joinName"]'); await input.waitFor({ timeout: 10000 });
+    const input = p.page.locator('#rm-join-name'); await input.waitFor({ timeout: 10000 });
     for (let i = 0; i < 3 && (await input.count()); i++) { await input.fill(n).catch(() => {}); await input.press('Enter').catch(() => {}); await input.waitFor({ state: 'detached', timeout: 4000 }).catch(() => {}); }
   }
   await host.page.waitForFunction((ns) => ns.every((n) => document.body.innerText.includes(n)), NAMES, { timeout: 15000 }).catch(() => {});
@@ -110,7 +110,7 @@ try {
     await host.page.locator('.st-card .st-kicker:text("Morning")').waitFor({ timeout: 15000 }).catch(() => {});
     L.check('after the new build: the host comes back to the same room, day 1 morning', (await host.page.evaluate(() => location.hash)).includes(saved.code) && /open your eyes/.test(await morningSay(host)), await morningSay(host));
     for (const p of players) await p.page.waitForFunction(() => document.body.innerText.length > 40, null, { timeout: 15000 }).catch(() => {});
-    L.check('after the new build: every phone is back in the room (not on the join screen)', (await Promise.all(players.map((p) => p.page.locator('[data-i="joinName"]').count()))).every((c) => c === 0));
+    L.check('after the new build: every phone is back in the room (not on the join screen)', (await Promise.all(players.map((p) => p.page.locator('#rm-join-name').count()))).every((c) => c === 0));
     L.check('before the new build the morning line DID name the role (old default), so this is a real switch', /They were/.test(saved.say) || saved.say === '', saved.say);
     await checkMorning(host, players, 'after the new build');
     if (SHOTS) await host.shot('resume-morning-390');
