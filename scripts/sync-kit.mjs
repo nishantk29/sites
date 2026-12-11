@@ -15,6 +15,10 @@ const kit = join(root, 'packages/game-kit');
 const rooms = join(root, 'packages/rooms');
 export const ROOM_FILES = ['public/rooms/core.js', 'public/rooms/net.js', 'public/rooms/client.js', 'public/rooms/lobby.js', 'public/rooms/views.js',
   'public/rooms/device.js', 'public/rooms/qr.js', 'public/rooms/rooms.css', 'src/rooms/worker.js'];
+// Games with their own room and Durable Object (no packages/rooms core) that draw the shared host, join and lobby screens:
+// they get only the views and what the views need, never core.js, worker.js or the client.
+export const VIEW_FILES = ['public/rooms/views.js', 'public/rooms/qr.js', 'public/rooms/rooms.css', 'public/rooms/device.js'];
+export const VIEWS_ONLY = ['mafia-night'];
 const check = process.argv.includes('--check');
 
 const same = (a, b) => existsSync(b) && Buffer.compare(readFileSync(a), readFileSync(b)) === 0;
@@ -38,7 +42,7 @@ export function plan(pub) {
   if (existsSync(join(pub, 'js/seat-order.js'))) files.push(['seating.js', 'js/seat-order.js']);
   const out = files.map(([from, to]) => [join(kit, from), join(pub, to)]);
   const game = dirname(pub);
-  if (existsSync(join(pub, 'rooms'))) for (const f of ROOM_FILES) out.push([join(rooms, f), join(game, f)]);
+  if (existsSync(join(pub, 'rooms'))) for (const f of VIEWS_ONLY.includes(game.split('/').at(-1)) ? VIEW_FILES : ROOM_FILES) out.push([join(rooms, f), join(game, f)]);
   if (usesTemplate(pub)) {
     for (const [from, to] of TEMPLATE_FILES) out.push([join(kit, from), join(pub, to)]);
     // the by-hand light/dark switch is opt-in: "themeToggle":true in the gk-header marker

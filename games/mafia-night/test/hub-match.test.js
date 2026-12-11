@@ -61,11 +61,11 @@ test('footer is the kit footer: Credits and Made by hatethespurs', () => {
   assert.match(foot, /Made by hatethespurs/);
 });
 
-test('home: a headline card and one action set (Host a game, Join a game, Play offline), no rules, a How to play link, nothing sticky', () => {
+test('home: a headline card and one action set (Host a game, Join a game, Play on one phone), no rules, a How to play link, nothing sticky', () => {
   const app = rd('public/js/app.js');
   const home = app.slice(app.indexOf('function home()'), app.indexOf('// Role search and team filter'));
-  assert.deepEqual([...home.matchAll(/class="path-title">([^<]+)</g)].map((m) => m[1]), ['Host a game', 'Join a game', 'Play offline']);
-  assert.doesNotMatch(home, /Host on phones|data-a="hostLive"|f-rules|<ol/);
+  assert.deepEqual([...home.matchAll(/class="f-btn f-btn--(?:primary|secondary)" (?:data-a="\w+"|href="#\/local")>([^<]+)</g)].map((m) => m[1]), ['Host a game', 'Join a game', 'Play on one phone']);
+  assert.doesNotMatch(home, /Host on phones|f-rules|<ol/);
   assert.match(home, /href="\/help">How to play</);
   const raw = rd('public/redesign.css');
   // the play bar (.f-playbar) is sticky under the top bar on play screens; the home screen has none

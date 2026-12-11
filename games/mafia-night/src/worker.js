@@ -1,7 +1,7 @@
 // Cloudflare Worker: serves the API + WebSocket entry points. Static files come from Workers Static Assets.
 import { DurableObject } from 'cloudflare:workers';
 import { errorResponse } from './error-page.js';
-import { newRoom, migrateRoleIds, messagesFor, justEnded } from '../public/js/room.js';
+import { newRoom, migrateRoleIds, messagesFor, justEnded, cleanName } from '../public/js/room.js';
 import { GameLog, KEY, LOG_VERSION, chunkOf, META } from '../public/js/event-log.js';
 import { NOTIFY_ON_UNDO } from '../public/js/config-defaults.js';
 import { handleAiInternal } from './ai.js';
@@ -41,10 +41,11 @@ async function route(request, env) {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/create' && request.method === 'POST') {
+      let name = ''; try { name = String((await request.json())?.name ?? ''); } catch { /* no body: the Host has no name yet */ }
       for (let i = 0; i < 5; i++) {
         const code = randCode();
         const stub = env.ROOM.get(env.ROOM.idFromName(code));
-        const res = await stub.fetch('https://room/init', { method: 'POST', body: JSON.stringify({ code, hostKey: randKey() }) });
+        const res = await stub.fetch('https://room/init', { method: 'POST', body: JSON.stringify({ code, hostKey: randKey(), name }) });
         if (res.status === 200) return json(await res.json());
       }
       return json({ error: 'Could not create a room. Try again.' }, 503);
@@ -188,8 +189,9 @@ export class Room extends DurableObject {
     const url = new URL(request.url);
     if (url.pathname === '/init') {
       if (this.room) return new Response('exists', { status: 409 });
-      const { code, hostKey } = await request.json();
+      const { code, hostKey, name } = await request.json();
       this.room = newRoom(code, hostKey);
+      const hostName = cleanName(name); if (hostName) this.room.hostName = hostName; // shown to everyone as the Host's row in the lobby
       this.room.updated = Date.now();
       this.startLog();
       if (!(await this.save())) { this.room = null; this.log = null; return new Response('storage', { status: 503 }); } // the caller tries another code

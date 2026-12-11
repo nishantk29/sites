@@ -46,7 +46,7 @@ async function run(engine, motion) {
   try {
     const host = await phone('host');
     await host.page.goto(BASE + '/#/', { waitUntil: 'domcontentloaded' });
-    await host.page.locator('[data-a="hostLive"]').first().click();
+    await host.page.locator('[data-a="hostRow"]').click(); await host.page.locator('#rm-host-name').fill('Asha'); await host.page.keyboard.press('Enter');
     await host.page.waitForFunction(() => /#\/host\/[A-Z]{6}/.test(location.hash), null, { timeout: 15000 });
     const code = await host.page.evaluate(() => location.hash.match(/[A-Z]{6}/)[0]);
     const skipWalk = () => host.page.locator('button[data-a="hhSkip"]').first().click({ timeout: 4000 }).catch(() => {});
@@ -55,7 +55,7 @@ async function run(engine, motion) {
     for (const n of NAMES) {
       const p = await phone(n); players.push(p);
       await p.page.goto(BASE + '/#/join/' + code, { waitUntil: 'domcontentloaded' });
-      const input = p.page.locator('[data-i="joinName"]'); await input.waitFor({ timeout: 10000 });
+      const input = p.page.locator('#rm-join-name'); await input.waitFor({ timeout: 10000 });
       for (let i = 0; i < 3 && (await input.count()); i++) { await input.fill(n).catch(() => {}); await input.press('Enter').catch(() => {}); await input.waitFor({ state: 'detached', timeout: 4000 }).catch(() => {}); }
     }
     await host.page.waitForFunction((ns) => ns.every((n) => document.body.innerText.includes(n)), NAMES, { timeout: 15000 }).catch(() => {});

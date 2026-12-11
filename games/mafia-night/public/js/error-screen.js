@@ -14,7 +14,7 @@ export const CRASH = { title: 'Something broke', line: 'The app hit a problem an
 export const crashHtml = () => errorBody(CRASH);
 export const FATAL = {
   notHost: { title: 'Not your room', line: 'This device isn’t hosting that room. Open it on the device that created it.' },
-  noRoom: (code) => ({ title: 'No room with that code', line: `There’s no room with the code ${code}. Check the letters and try again.` }),
+  noRoom: (code) => ({ title: 'No room with that code', line: `There is no room ${code}. Check the code with the Host.` }),
   closed: { title: 'Can’t open that room', line: 'It may have expired, or this device isn’t its Host. Head back and start again.' },
 };
 export const ENDED = {
