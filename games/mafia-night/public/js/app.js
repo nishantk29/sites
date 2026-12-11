@@ -199,12 +199,11 @@ function home() {
         <div class="card-fan" aria-hidden="true"><span class="rcard-back"><span class="rcard-back-mark">${ui('brand')}</span></span></div>
         <h1 class="f-h1 wordmark">${wordmark()}</h1>
         <p class="f-lede">Secret roles for Mafia and Werewolf, dealt to each phone. Choose how you want to play.</p>
-        <div class="home-cta"><button type="button" class="f-btn f-btn--primary" data-a="hostLive">Host a game</button></div>
       </section>
     </div>
     <div class="f-pane f-pane--side home-paths">
       <ul class="f-list path-list" aria-label="How do you want to play?">
-        <li class="path path-host"><button type="button" class="f-row path-row" data-a="hostRow">${ui('phone', 'path-ico')}<span class="f-row__main"><b class="path-title">Host on phones</b><span class="f-row__meta">Players join with a code, and you run the night.</span></span></button>
+        <li class="path path-host"><button type="button" class="f-row path-row" data-a="hostRow">${ui('phone', 'path-ico')}<span class="f-row__main"><b class="path-title">Host a game</b><span class="f-row__meta">Players join with a code, and you run the night.</span></span></button>
           ${hostCodes.map((c) => resume(`#/host/${esc(c)}`, 'Resume room', c, `mafia.host.${esc(c)}`)).join('')}</li>
         <li class="path path-join"><details ${S.ui.draft.joinCode || playCodes.length ? 'open' : ''}><summary class="f-row path-row">${ui('expand', 'path-ico')}<span class="f-row__main"><b class="path-title">Join a game</b><span class="f-row__meta">Got a code from the host?</span></span></summary>
           <div class="join-row"><label class="f-field"><span class="f-label">Code from the host</span><input class="f-input code-input" data-i="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="6 letters" value="${esc(S.ui.draft.joinCode || '')}"></label>
@@ -212,21 +211,7 @@ function home() {
           ${playCodes.map((c) => resume(`#/play/${esc(c)}`, 'Rejoin', c, `mafia.player.${esc(c)}`)).join('')}</details></li>
         <li class="path path-local"><a class="f-row path-row" href="#/local">${ui('cards', 'path-ico')}<span class="f-row__main"><b class="path-title">Play offline</b><span class="f-row__meta">One phone, with or without cards.</span></span></a></li>
       </ul>
-      <section class="f-box f-card home-how"><h2 class="f-h3 home-how-title">How to play</h2>
-        <p class="f-lede">Town tries to find the Mafia and vote them out before the Mafia take over.</p>
-        <p class="f-text">One person is the Host. The Host doesn’t play: they run the game from their phone. Everyone else gets a secret role on their own phone. No phones? Tap <b>Play offline</b> and deal from one phone or a deck of cards.</p>
-        <ol class="f-rules">
-          <li>The Host taps <b>Host a game</b>. Everyone else taps <b>Join a game</b> and types the 6-letter code from the Host’s screen.</li>
-          <li>The Host picks the roles and deals them, for example with <b>Deal 7 roles</b>.</li>
-          <li>On your phone, press and hold <b>Hold to reveal</b> to see your role. Keep it secret. The Mafia also see who their teammates are.</li>
-          <li>The Host taps <b>Start night 1</b> and reads each line out loud. Everyone closes their eyes.</li>
-          <li>When the Host calls your role, open your eyes and point at a player. The Host taps who you picked, then <b>Next</b>.</li>
-          <li>In the morning the Host says who died. Talk it over, then everyone points at who they want out. The Host taps that player and votes them out. A tie? The Host taps <b>No one</b>, or you vote again.</li>
-          <li>The Host taps <b>Start night 2</b>, and the rounds go on until one side wins.</li>
-        </ol>
-        <p class="f-text">For example, on night 1 the Mafia point at Sam, and the Doctor points at Sam too, so nobody dies. The Detective points at Leo, and the Host shows them a card that says MAFIA. By day the Detective talks the table into voting Leo out, and the Host taps <b>Vote Leo out</b>.</p>
-        <p class="f-text">Town wins once every Mafia member and every other killer is gone. The Mafia win once they match or outnumber everyone else. The app calls the winner and shows every role.</p>
-        <p><a class="f-btn f-btn--secondary home-rules" href="#/faq">Every role and the tricky calls</a></p></section>
+      <p class="home-how-link"><a class="f-btn f-btn--secondary" href="/help">How to play</a></p>
     </div>
   </main>`;
 }

@@ -75,7 +75,7 @@ export function creditsPage({ name, entry, logo, themeAuto = '' }) {
   const used = [...(entry?.reusedCode || [])];
   for (const f of KIT_FONTS) if (!used.some((u) => u.name.split(' ')[0] === f.name.split(' ')[0])) used.push(f);
   const reused = used.map((r) => `<li>${link(r.name, r.url)}, ${esc(r.licence)}</li>`).join('');
-  const hj = JSON.stringify(logo ? { name, logo } : { name });
+  const hj = JSON.stringify({ name, ...(logo ? { logo } : {}) });
   return `<!doctype html>
 <html lang="en"${themeAuto ? ` data-theme-auto="${themeAuto}"` : ''}>
 <head>
