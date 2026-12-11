@@ -101,8 +101,8 @@ test('no step can block: every table size has a valid default, and every blocked
     if (s === 2) assert.equal(pr, null, 'Seating never blocks');
     if (n >= MIN_PLAYERS && n <= MAX_PLAYERS) assert.equal(pr, null, `${p.name} at ${n} step ${s} is open`);
   }
-  assert.match(stepProblem(0, 3, PRESETS[0]).reason, /Add 2 more members to start \(5 minimum\)\./);
-  assert.match(stepProblem(0, 4, PRESETS[0]).reason, /Add 1 more member to start/);
+  assert.match(stepProblem(0, 3, PRESETS[0]).reason, /^Waiting for 2 more players\. This game needs 5 to 10\.$/);
+  assert.match(stepProblem(0, 4, PRESETS[0]).reason, /^Waiting for 1 more player\. This game needs 5 to 10\./);
   assert.equal(stepProblem(0, 11, PRESETS[0]).fix.label, 'Remove members');
   assert.equal(stepProblem(3, 4, PRESETS[0]).fix.go, 0);
   assert.equal(furthestStep(8, PRESETS[0]), 3); assert.equal(furthestStep(3, PRESETS[0]), 0);

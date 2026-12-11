@@ -5,6 +5,7 @@ import { SETUP_STEPS, SEATINGS, SEATING_TEXT, SEATING_MODE, PRESETS, presetFits,
   houseMatches, advancedSummary, playersLine, recommendedFor, DIFFICULTY } from './presets.js';
 import { setupComposition, houseEffects } from './steppers.js';
 import { ROLE_ART } from './art.js';
+import { MAX_PLAYERS } from './rules.js';
 
 // The advanced switches (moved here from the old long setup screen). Same keys and words as before.
 export const HOUSE_ROWS = [
@@ -35,25 +36,24 @@ function dock(st, ctx, dealLabel) {
   const prob = stepProblem(st.step, ctx.n, ctx.preset, ctx.modeIssue);
   const last = st.step === SETUP_STEPS.length - 1;
   const label = last ? dealLabel : `Next: ${SETUP_STEPS[st.step].next}`;
-  const why = prob ? `<p class="gs-why" id="gs-why" role="note">${ctx.esc(prob.reason)} <button type="button" class="gs-link" data-a="gsFix" data-go="${prob.fix.go}">${ctx.esc(prob.fix.label)}</button></p>` : '';
+  const why = prob && st.step !== 0 ? `<p class="gs-why" id="gs-why" role="note">${ctx.esc(prob.reason)} <button type="button" class="gs-link" data-a="gsFix" data-go="${prob.fix.go}">${ctx.esc(prob.fix.label)}</button></p>` : '';
   return `<div class="gs-dock">${why}<button type="button" class="f-btn f-btn--primary gs-pri" data-a="${last ? 'start' : 'gsNext'}" ${prob ? 'aria-disabled="true" aria-describedby="gs-why"' : ''}>${ctx.esc(label)}</button></div>`;
 }
 
-function chips(ctx) {
-  const { v, esc, ui } = ctx; const me = v.me; const host = me.host;
-  return v.players.map((p) => {
-    const mark = p.host ? 'Host' : p.id === me.id ? 'You' : '';
-    return `<li class="gs-chip"><span class="gs-ini" aria-hidden="true">${esc(([...String(p.name).trim()][0] || '?').toUpperCase())}</span><span class="gs-nm">${esc(p.name)}${p.watch ? ' <small>sitting out</small>' : ''}${mark ? ` <small>${mark}</small>` : ''}</span>${p.phoneless ? '' : `<span class="gs-dev" title="On their own phone" role="img" aria-label="On their own phone">${ui('phone')}</span>`}${host && !p.host ? `<button type="button" class="gs-x" data-a="kick" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ui('x')}</button>` : ''}</li>`;
-  }).join('');
-}
-
+// The room code card and the player rows are the shared host/join/lobby views (rooms/views.js). app.js mounts them into the
+// slots below (they are DOM nodes); the status line uses the same words as every room game.
 function stepPlayers(st, ctx) {
-  const { v, esc, ui, link, draft } = ctx; const n = ctx.n;
+  const { v, esc, ui, draft } = ctx; const n = ctx.n;
   return `<h1 class="gs-h" tabindex="-1">Who’s playing?</h1>
-    <p class="gs-code">${ui('phone')}<span>Members join with code <b>${esc(v.code)}</b></span><button type="button" class="gs-link" data-a="qrFull" data-link="${esc(link)}" data-code="${esc(v.code)}">Show QR code</button></p>
-    <section class="gs-block"><p class="gs-grp">${plural(n, 'member', 'members')}</p><ul class="gs-chips">${chips(ctx)}</ul></section>
+    <div class="rm rm-step">
+      <div class="rm-slot" data-slot="code"></div>
+      <h2 class="rm-title">Players (${n} of ${MAX_PLAYERS})</h2>
+      <div class="rm-slot" data-slot="players"></div>
+      <p class="rm-status" id="gs-why" role="status">${esc(ctx.status)}</p>
+    </div>
     <div class="gs-add"><input data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" enterkeyhint="done" value="${esc(draft.seatName || '')}"><button type="button" class="f-btn f-btn--secondary gs-sec" data-a="addSeat">Add</button></div>
-    <p class="gs-callout">${ui('info')}Names are only kept for this room.</p>`;
+    <p class="gs-callout">${ui('info')}Names are only kept for this room.</p>
+    <div class="rm rm-step"><div class="rm-slot" data-slot="leave"></div></div>`;
 }
 
 function stepRules(st, ctx) {

@@ -79,11 +79,9 @@ test('no text is set in all caps, and no gradient sits on a button', () => {
 
 test('home: one primary "Host", "Join", "Questions and answers", and a one-line tagline with the player count', () => {
   const app = rd('js/app.js');
-  assert.match(app, /<h2 class="f-card__title path-title">Host<\/h2>/);
-  assert.match(app, /<h2 class="f-card__title path-title">Join<\/h2>/);
-  assert.match(app, /data-a="host">Host<\/button>/);
-  assert.match(app, /data-a="goJoin">Join<\/button>/);
-  assert.match(app, /<span class="f-row__main">Questions and answers<\/span>/);
+  assert.match(app, /data-a="goHost">Host a game<\/button>/);
+  assert.match(app, /data-a="goJoinStep">Join a game<\/button>/);
+  assert.match(app, /<span class="f-row__main">How to play<\/span>/);
   assert.match(app, /class="f-lede lede">A party game of quests and hidden traitors, played on phones\.</);
   assert.match(app, /class="f-text home-count">5 to 10 players</);
   const home = app.slice(app.indexOf('function home('), app.indexOf('function rulesPage('));

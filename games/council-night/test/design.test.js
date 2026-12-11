@@ -46,10 +46,11 @@ test('surfaces: the kit\'s 3px ink outline, 4px corners and hard ink shadow; no 
 
 test('every page is the kit\'s lead pane and side pane (f-wrap), and a game is a lead and a side pane too', () => {
   const app = read('js/app.js');
-  for (const fn of ['home', 'rulesPage', 'joinForm']) {
+  for (const fn of ['home', 'rulesPage']) {
     const body = app.match(new RegExp(`function ${fn}\\([^)]*\\) \\{[\\s\\S]*?\\n\\}`))?.[0] || '';
     assert.match(body, /<main id="main" class="f-wrap/, fn); assert.match(body, /f-pane f-pane--lead/, fn); assert.match(body, /f-pane f-pane--side/, fn);
   }
+  assert.match(app, /const entryPage = [^\n]*<main id="main" class="f-wrap rm-entrypage"><div class="f-pane f-pane--lead">/); // Host and Join: the shared views in one lead pane
   assert.match(app.match(/function gameMain\([^)]*\) \{[\s\S]*?\n\}/)[0], /pane lead[\s\S]*pane side/);
   assert.match(read('js/table_ui.js'), /class="f-wrap faq"[\s\S]*f-pane--lead[\s\S]*f-pane--side/);
   assert.match(read('js/error-screen.js'), /class="f-error-page err-page"><section class="f-box f-card">/);
