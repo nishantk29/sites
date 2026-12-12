@@ -43,7 +43,7 @@ describe('station order', () => {
   });
   it('says which order is active, and why when it is the fallback', () => {
     expect(orderNote(BROOKLYN)).toMatch(/Nearest first/);
-    expect(orderNote(null)).toMatch(/grouped by trunk/);
+    expect(orderNote(null)).toMatch(/north to south/);
     expect(orderNote(null, 'Location is off.')).toMatch(/^Location is off\./);
   });
   it('orders lines by the nearest station on each line, nearest first', () => {
@@ -55,7 +55,7 @@ describe('station order', () => {
     expect(o.map((x) => x.key)).toEqual(['near', 'far']);
     expect(o[0].d).toBeLessThan(o[1].d);
   });
-  it('without a location, orders lines north to south by where they run', () => {
+  it('without a location, orders non-subway lines north to south by where they run', () => {
     const items = [
       { key: 'south', stations: [{ lat: 40.6, lon: -73.9 }] },
       { key: 'north', stations: [{ lat: 40.9, lon: -73.9 }] },
