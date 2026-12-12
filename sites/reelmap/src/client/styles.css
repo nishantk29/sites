@@ -673,6 +673,20 @@ label.nk-search__field {
 .home-help {
   color: var(--ink-2);
 }
+/* Three short steps under the search box: a row on a laptop, a stack on a phone. */
+.home-steps {
+  display: grid;
+  gap: var(--s1) var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  font-size: var(--fs-sub);
+  color: var(--ink-2);
+}
+.home-steps li { counter-increment: step; }
+.home-steps li::before { content: counter(step) ". "; font-weight: var(--w-heavy); color: var(--ink); }
+@media (min-width: 640px) { .home-steps { grid-auto-flow: column; justify-content: start; } }
 
 /* ---------- about: the shared text page (.nk-textpage) with Reelmap's steps and tips inside ---------- */
 
