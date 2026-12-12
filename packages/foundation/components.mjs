@@ -100,7 +100,7 @@ const TEMPLATE = `
 .$pfamily-link{flex:none;display:inline-flex;align-items:center;gap:$s1;min-height:$tap;padding:0 $s1;border-radius:$radius;
   color:inherit;text-decoration:none;font-size:$fs-small;font-weight:$w-bold;line-height:1;white-space:nowrap}
 .$pfamily-link__icon,.$phelp-link__icon{flex:none;width:24px;height:24px;display:block}
-@media (max-width:359.98px){.$pfamily-link__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (max-width:440px){.$pfamily-link__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
 /* the light/dark button (packages/foundation/theme.mjs): icon only, 52px target, same 24px outlined icon as help, ink
    colour. A moon while the page is light, a sun while it is dark; the shown icon follows data-theme, or the system
