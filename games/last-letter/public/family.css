@@ -354,13 +354,13 @@
 /* top bar: the game's logo and name on the left (to its home), Game Night and Help icons on the right. 56px, 3px ink rule. */
 .f-header--game{display:block;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .f-header__in{display:flex;align-items:center;gap:var(--f-s1);min-height:var(--f-header-h)}
-.f-header--game .f-header-home{justify-content:flex-start;gap:var(--f-s2);min-width:0;margin-right:auto;padding-right:var(--f-s1)}
+.f-header--game .f-header-home{justify-content:flex-start;gap:var(--f-s1);min-width:0;margin-right:auto;padding-right:0}
 .f-header-home picture{display:flex;flex:none}
 /* the one logo tile (docs/design-standard.md, "Logo tile"): own colour, 7px corners, 2px ring in the page ink (cream in dark) */
 .f-header-logo{flex:none;width:32px;height:32px;border-radius:var(--f-logo-r);outline:var(--f-logo-ring) solid var(--f-ink)}
 .f-header--game .f-header-title{min-width:0;font:700 var(--f-fs-body)/1.15 var(--f-display-font);letter-spacing:-.01em;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
 /* the Game Night link is the shared family link (.f-family-link, generated below): house icon and "Game Night" */
-.f-header--game .f-header-gn{min-width:var(--f-tap);justify-content:flex-start}
+.f-header--game .f-header-gn{min-width:var(--f-tap);justify-content:flex-start;padding:0}
 .f-header--game .f-header-help{flex:none;width:var(--f-tap);height:var(--f-tap);border-radius:var(--f-r-inset);margin-left:0;padding:0;text-decoration:none}
 /* the by-hand light/dark switch (theme.js): an icon like Help's, the moon while light, the sun while dark */
 .f-header--game .f-header-theme{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--f-tap);height:var(--f-tap);padding:0;border:0;border-radius:var(--f-r-inset);background:none;color:var(--f-ink);cursor:pointer;font:inherit}
@@ -527,5 +527,3 @@
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input,a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary,.f-input,.f-select,.f-textarea,.f-search__input):is(:disabled,[aria-disabled="true"]){opacity:var(--f-ix-disabled);cursor:not-allowed;transform:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input){transition:none}:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:none}}
 /* foundation-components:end */
-/* Quest Night and the other games: at 390px the family label is visually hidden too, so the game title stays on one line. Kept outside the shared block: the sites keep their label. */
-@media (max-width:440px){.f-header--game .f-family-link__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
