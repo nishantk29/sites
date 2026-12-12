@@ -20,7 +20,8 @@
   color-scheme:dark;
 }
 
-.rare-game .f-pane{gap:var(--f-s4)}
+.rare-game{box-sizing:border-box;width:100%;max-width:var(--f-frame)}
+.rare-game .f-pane{gap:var(--f-s4);min-width:0;box-sizing:border-box}
 .rare-game .f-pane--lead{padding:var(--f-s5) var(--f-s4)}
 .rare-prompt{margin:0;overflow-wrap:anywhere}
 .rare-category{margin:0;overflow-wrap:anywhere}
@@ -32,10 +33,10 @@
 .rare-share-text{font:400 var(--f-fs-sm)/1.4 var(--f-ui-font)}
 .rare-share-text[hidden]{display:none}
 
-.rare-results{display:flex;flex-direction:column;gap:var(--f-s4);width:min(100%,var(--f-col));margin:0 auto;padding:var(--f-s5) var(--f-s4)}
+.rare-results{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--f-s4);width:min(100%,var(--f-col));margin:0 auto;padding:var(--f-s5) var(--f-s4)}
 .rare-results h1{margin:0}
 .rare-total{margin:0}
-.rare-tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--f-s2)}
+.rare-tiers{min-width:0;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--f-s2)}
 .rare-tier{display:grid;justify-items:center;gap:var(--f-s1);padding:var(--f-s2) 0;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset)}
 .rare-tier__n{font-size:var(--f-fs-md);font-weight:700}
 .rare-tier__pts{font-size:var(--f-fs-sm)}
