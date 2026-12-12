@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '67692eca72';
+const VERSION = '6c14c0b655';
 const PREFIX = 'quest-';
 const CACHE = PREFIX + VERSION;
 
@@ -45,6 +45,7 @@ const PRECACHE = [
   '/js/morph.js',
   '/js/motion.js',
   '/js/play.js',
+  '/js/prefetch.js',
   '/js/presets.js',
   '/js/print-guide.js',
   '/js/print.js',
