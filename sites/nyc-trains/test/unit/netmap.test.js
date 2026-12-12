@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { project, unproject, toScreen, toWorld, boundsOf, fitView, zoomAt, panBy, hitTest, priority, minPriority, dotRadius, placeLabels, LIMITS } from '../../public/netmap.js';
+import { project, unproject, toScreen, toWorld, boundsOf, fitView, zoomAt, panBy, hitTest, priority, minPriority, dotRadius, dotStroke, thinDots, THIN_BELOW, openBox, mix, placeLabels, LIMITS } from '../../public/netmap.js';
 
 const stations = JSON.parse(fs.readFileSync(new URL('../../public/data/stations.json', import.meta.url))).stations;
 const W = 390, H = 500;
@@ -119,5 +119,87 @@ describe('labels', () => {
   it('dots grow as you zoom in', () => {
     expect(dotRadius(0.001)).toBeLessThan(dotRadius(0.1));
     expect(dotRadius(LIMITS.max)).toBeLessThanOrEqual(8.1);
+  });
+});
+
+describe('dots at every zoom', () => {
+  it('are specks across the whole network and clear dots up close, with a hairline outline zoomed out', () => {
+    expect(dotRadius(0.0073)).toBeLessThan(3);
+    expect(dotRadius(0.15)).toBeGreaterThanOrEqual(7.9);
+    expect(dotStroke(0.0073)).toBeLessThan(1.3);
+    expect(dotStroke(0.2)).toBeGreaterThanOrEqual(2.4);
+  });
+  it('size and outline never shrink as you zoom in', () => {
+    let r = 0, w = 0;
+    for (let s = LIMITS.min; s <= LIMITS.max; s *= 1.2) { expect(dotRadius(s)).toBeGreaterThanOrEqual(r); expect(dotStroke(s)).toBeGreaterThanOrEqual(w); r = dotRadius(s); w = dotStroke(s); }
+  });
+  it('thinning keeps one of a cluster, the busiest, and always keeps saved stops', () => {
+    const items = [
+      { id: 'a', sx: 10, sy: 10, keep: false, prio: 2 },
+      { id: 'b', sx: 12, sy: 10, keep: false, prio: 5 },
+      { id: 'c', sx: 40, sy: 10, keep: false, prio: 1 },
+      { id: 'd', sx: 11, sy: 11, keep: true, prio: 1 },
+    ];
+    const ids = thinDots(items, 6).map((i) => i.id).sort();
+    expect(ids).toEqual(['c', 'd']);
+    expect(thinDots(items.slice(0, 2), 6).map((i) => i.id)).toEqual(['b']);
+  });
+  it('thinning drops nothing once dots are further apart than the gap', () => {
+    const pts = Array.from({ length: 30 }, (_, i) => ({ sx: i * 9, sy: (i % 3) * 9, keep: false, prio: 1 }));
+    expect(thinDots(pts, 8)).toHaveLength(30);
+  });
+  it('on the real network, the whole-city view thins hundreds of dots', () => {
+    const pts = stations.map((s) => ({ s, ...project(s.lat, s.lon) })).filter((p) => p.s.sys !== 'lirr');
+    const city = fitView(boundsOf(pts), W, H, 20);
+    const at = (v) => pts.map((p) => ({ ...toScreen(v, W, H, p.x, p.y), keep: false, prio: 1 }));
+    const far = thinDots(at(city), dotRadius(city.scale) * 2 + 1.5).length;
+    expect(far).toBeLessThan(pts.length * 0.9);
+    // Zoomed in, the app does not thin at all: stations of one interchange stay separate.
+    expect(THIN_BELOW).toBeLessThan(0.1);
+    expect(THIN_BELOW).toBeGreaterThan(city.scale);
+  });
+});
+
+describe('where the map opens', () => {
+  const city = { x0: -20000, x1: 20000, y0: -20000, y1: 20000 };
+  it('is the whole city when there are no saved stops', () => {
+    expect(openBox([], city)).toBe(city);
+  });
+  it('is the saved stops, never tighter than the minimum span, centred on them', () => {
+    const b = openBox([{ x: 1000, y: 2000 }], city, 6000);
+    expect(b).toEqual({ x0: -2000, x1: 4000, y0: -1000, y1: 5000 });
+    const wide = openBox([{ x: 0, y: 0 }, { x: 20000, y: 4000 }], city, 6000);
+    expect(wide.x1 - wide.x0).toBe(20000);
+  });
+  it('every box fits inside the canvas, with the margin, at phone, rotated and laptop sizes', () => {
+    const pts = stations.map((s) => ({ s, ...project(s.lat, s.lon) })).filter((p) => p.s.sys !== 'lirr');
+    const box = boundsOf(pts);
+    for (const [w, h] of [[358, 430], [430, 280], [700, 600], [1100, 700]]) {
+      const v = fitView(box, w, h, 20);
+      const a = toScreen(v, w, h, box.x0, box.y1), c = toScreen(v, w, h, box.x1, box.y0);
+      expect(a.sx).toBeGreaterThanOrEqual(19.9); expect(a.sy).toBeGreaterThanOrEqual(19.9);
+      expect(c.sx).toBeLessThanOrEqual(w - 19.9); expect(c.sy).toBeLessThanOrEqual(h - 19.9);
+    }
+  });
+  it('keeps a wider margin on the right for the zoom buttons, and still fits the box inside it', () => {
+    const box = { x0: -5000, x1: 5000, y0: -4000, y1: 4000 };
+    const v = fitView(box, 358, 430, 36, LIMITS, 100);
+    const l = toScreen(v, 358, 430, box.x0, 0).sx, r = toScreen(v, 358, 430, box.x1, 0).sx;
+    expect(l).toBeGreaterThanOrEqual(35.9);
+    expect(r).toBeLessThanOrEqual(358 - 99.9);
+  });
+  it('fitting is a pure function of the box and the size: there and back again gives the same view', () => {
+    const box = { x0: -9000, x1: 11000, y0: -2000, y1: 9000 };
+    const a = fitView(box, 358, 430, 36, LIMITS, 100);
+    fitView(box, 430, 280, 36, LIMITS, 100);
+    expect(fitView(box, 358, 430, 36, LIMITS, 100)).toEqual(a);
+  });
+});
+
+describe('colour mixing for the land', () => {
+  it('blends two hex colours and leaves anything else alone', () => {
+    expect(mix('#000000', '#ffffff', 0.5)).toBe('#808080');
+    expect(mix('#f4efe6', '#1b1a17', 0)).toBe('#f4efe6');
+    expect(mix('red', '#ffffff', 0.5)).toBe('red');
   });
 });

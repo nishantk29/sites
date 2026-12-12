@@ -22,10 +22,11 @@ export function boundsOf(pts) {
 
 export const clampScale = (s, lim = LIMITS) => Math.min(lim.max, Math.max(lim.min, s));
 
-/** A view that shows the whole box with a margin. */
-export function fitView(b, w, h, pad = 24, lim = LIMITS) {
-  const scale = clampScale(Math.min((w - 2 * pad) / Math.max(b.x1 - b.x0, 1), (h - 2 * pad) / Math.max(b.y1 - b.y0, 1)), lim);
-  return { cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, scale };
+/** A view that shows the whole box with a margin; padR is a wider margin on the right (room for the zoom buttons). */
+export function fitView(b, w, h, pad = 24, lim = LIMITS, padR = pad) {
+  const scale = clampScale(Math.min((w - pad - padR) / Math.max(b.x1 - b.x0, 1), (h - 2 * pad) / Math.max(b.y1 - b.y0, 1)), lim);
+  // The box sits in the middle of what is left after the margins, so the view centre moves right by half the difference.
+  return { cx: (b.x0 + b.x1) / 2 + (padR - pad) / (2 * scale), cy: (b.y0 + b.y1) / 2, scale };
 }
 
 /** Zoom by a factor, keeping the world point under the screen point (sx, sy) where it is. */
@@ -73,10 +74,59 @@ export function minPriority(scale) {
   return 0;
 }
 
-/** Dot radius in px for a zoom level: small when zoomed out, bigger when you can tell them apart. */
+const zoomT = (scale) => Math.min(1, Math.max(0, Math.log(scale / 0.006) / Math.log(0.15 / 0.006)));
+
+/** Dot radius in px for a zoom level: a speck across the whole network, a clear dot once you can tell stations apart. */
 export function dotRadius(scale) {
-  const t = Math.log(scale / LIMITS.min) / Math.log(LIMITS.max / LIMITS.min);
-  return 2.5 + 5.5 * Math.min(1, Math.max(0, t * 1.3));
+  return 1.8 + 6.2 * zoomT(scale);
+}
+
+/** Dot outline width in px: hairline when zoomed out so neighbours do not merge into a blob. */
+export function dotStroke(scale) {
+  return 0.8 + 1.7 * zoomT(scale);
+}
+
+/** Below this zoom (px per metre) overlapping dots are thinned; above it every station is drawn. */
+export const THIN_BELOW = 0.05;
+
+/**
+ * Thin dots that would sit on top of each other. items: [{ sx, sy, keep, prio }] in screen px; the most important come first and
+ * `keep` items (saved, selected) always stay. Returns the items to draw. Only used when zoomed out; zoomed in nothing is dropped.
+ */
+export function thinDots(items, minDist) {
+  const cell = Math.max(1, minDist), seen = new Map(), out = [];
+  const order = [...items].sort((a, b) => (b.keep - a.keep) || (b.prio - a.prio));
+  for (const it of order) {
+    const cx = Math.floor(it.sx / cell), cy = Math.floor(it.sy / cell);
+    let clash = false;
+    if (!it.keep) {
+      for (let x = cx - 1; x <= cx + 1 && !clash; x++) for (let y = cy - 1; y <= cy + 1 && !clash; y++) {
+        for (const o of seen.get(x + ',' + y) || []) if ((o.sx - it.sx) ** 2 + (o.sy - it.sy) ** 2 < minDist * minDist) { clash = true; break; }
+      }
+    }
+    if (clash) continue;
+    const k = cx + ',' + cy;
+    if (!seen.has(k)) seen.set(k, []);
+    seen.get(k).push(it);
+    out.push(it);
+  }
+  return out;
+}
+
+/** The box the map opens on: your saved stops (never tighter than minSpan metres across), else the whole city box. pts: [{ x, y }]. */
+export function openBox(saved, city, minSpan = 6000) {
+  if (!saved.length) return city;
+  const b = boundsOf(saved), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+  const hw = Math.max((b.x1 - b.x0) / 2, minSpan / 2), hh = Math.max((b.y1 - b.y0) / 2, minSpan / 2);
+  return { x0: cx - hw, x1: cx + hw, y0: cy - hh, y1: cy + hh };
+}
+
+const hex = (c) => { const m = /^#?([0-9a-f]{6})$/i.exec(String(c).trim()); return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : null; };
+/** Blend two #rrggbb colours (t = share of b); falls back to a when either is not a plain hex. */
+export function mix(a, b, t) {
+  const x = hex(a), y = hex(b);
+  if (!x || !y) return a;
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;

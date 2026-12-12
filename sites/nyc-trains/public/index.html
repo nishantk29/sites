@@ -117,6 +117,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     </div>
     <ul id="map-found" class="map-found" hidden></ul>
     <div class="mapv-body">
+      <div class="mapcol">
       <div class="mapstage" id="map-stage">
         <canvas id="net-map" tabindex="0" role="application" aria-roledescription="map" aria-label="Map of every subway, LIRR and PATH station. Arrow keys move the map, plus and minus zoom, Enter opens the station nearest the middle." data-testid="net-map"></canvas>
         <div class="mapctl">
@@ -124,7 +125,12 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
           <button type="button" class="nk-btn nk-btn--secondary icon-only" id="zoom-out" aria-label="Zoom out" data-tip><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
           <button type="button" class="nk-btn nk-btn--secondary icon-only" id="zoom-fit" aria-label="Show the whole city" data-tip><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         </div>
-        <p class="maplegend" aria-hidden="true">Circles are subway, squares LIRR, diamonds PATH</p>
+      </div>
+      <ul class="maplegend" aria-label="Key">
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg>Subway</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/></svg>LIRR</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z"/></svg>PATH</li>
+      </ul>
       </div>
       <aside id="map-detail" class="mapdetail" aria-label="Station details" aria-live="polite"></aside>
     </div>

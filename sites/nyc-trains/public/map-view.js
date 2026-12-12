@@ -1,9 +1,10 @@
 // The network map: every station on one pannable, zoomable canvas drawn from stations.json and shapes.json.
 // No tiles and no library. The geometry lives in netmap.js (tested); this file draws it and listens for fingers, wheel and keys.
 import { loadJson, esc } from './shared.js';
-import { loadShapes } from './map.js';
-import { project, unproject, toScreen, toWorld, boundsOf, fitView, zoomAt, panBy, hitTest, priority, minPriority, dotRadius, placeLabels, LIMITS } from './netmap.js';
+import { loadShapes, unpack } from './map.js';
+import { project, unproject, toScreen, toWorld, boundsOf, fitView, zoomAt, panBy, hitTest, priority, minPriority, dotRadius, dotStroke, thinDots, THIN_BELOW, openBox, mix, placeLabels, LIMITS } from './netmap.js';
 
+const FIT_PAD = 36, FIT_PAD_R = 100; // px kept clear around the box, wider on the right where the zoom buttons sit, so nothing at the edge is cut or covered
 const FONT = '700 15px Geist, system-ui, sans-serif';
 const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
@@ -15,7 +16,7 @@ export function initMapView(ctx) {
   const $ = (id) => document.getElementById(id);
   const canvas = $('net-map'), stage = $('map-stage'), status = $('map-status'), find = $('map-search'), found = $('map-found');
   const g = canvas.getContext('2d');
-  const S = { w: 0, h: 0, dpr: 1, view: null, pts: [], bounds: null, shapes: null, built: -1, raf: 0, fitted: false };
+  const S = { w: 0, h: 0, dpr: 1, view: null, pts: [], bounds: null, shapes: null, geo: null, built: -1, raf: 0, mode: 'open' };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   const say = (t) => { status.textContent = t; status.hidden = !t; };
@@ -31,6 +32,11 @@ export function initMapView(ctx) {
     S.fitBox = boundsOf(S.pts.filter((p) => p.s.sys !== 'lirr')); // the city; the rest of Long Island is a pan away
   }
 
+  // Your saved stops if you have any, else the whole city.
+  const opening = () => openBox(S.pts.filter((p) => ctx.saved(p.id)), S.fitBox);
+
+  const refit = () => { S.view = fitView(S.mode === 'city' ? S.fitBox : opening(), S.w, S.h, FIT_PAD, LIMITS, FIT_PAD_R); };
+
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return false;
@@ -38,8 +44,11 @@ export function initMapView(ctx) {
     if (w !== S.w || h !== S.h || dpr !== S.dpr) {
       Object.assign(S, { w, h, dpr });
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      // Until you move the map it keeps fitting the box it last fitted (your stops, or the whole city after the fit button), so a
+      // resize or a turn of the phone never leaves it cropped. A map you have moved keeps its zoom.
+      if (S.mode) refit();
     }
-    if (!S.view && S.fitBox) S.view = fitView(S.fitBox, w, h, 16);
+    if (!S.view && S.fitBox) refit();
     return true;
   }
 
@@ -48,15 +57,16 @@ export function initMapView(ctx) {
   function colours() {
     const cs = getComputedStyle(document.documentElement);
     const c = (n) => cs.getPropertyValue(n).trim();
-    return { bg: c('--bg'), ink: c('--ink'), surface: c('--surface'), accent: c('--accent') };
+    const bg = c('--bg'), ink = c('--ink');
+    return { bg, ink, surface: c('--surface'), accent: c('--accent'), land: mix(bg, ink, 0.07), coast: mix(bg, ink, 0.3) };
   }
 
-  function drawShape(p, r, fill, ink) {
+  function drawShape(p, r, fill, ink, lw) {
     g.beginPath();
     if (p.s.sys === 'subway') g.arc(p.sx, p.sy, r, 0, Math.PI * 2);
     else if (p.s.sys === 'lirr') g.roundRect(p.sx - r * 0.9, p.sy - r * 0.9, r * 1.8, r * 1.8, 2);
     else { const d = r * 1.3; g.moveTo(p.sx, p.sy - d); g.lineTo(p.sx + d, p.sy); g.lineTo(p.sx, p.sy + d); g.lineTo(p.sx - d, p.sy); g.closePath(); }
-    g.fillStyle = fill; g.fill(); g.lineWidth = 2; g.strokeStyle = ink; g.stroke();
+    g.fillStyle = fill; g.fill(); g.lineWidth = lw; g.strokeStyle = ink; g.stroke();
   }
 
   function draw() {
@@ -66,6 +76,24 @@ export function initMapView(ctx) {
     g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     g.clearRect(0, 0, w, h);
     g.lineCap = 'round'; g.lineJoin = 'round';
+
+    // Land: a quiet outline so you can tell where the rivers and boroughs are
+    if (S.geo) {
+      // Two groups, each filled on its own: the coarse county outlines overlap the sharper borough ones, and filling them
+      // together would punch holes where they overlap.
+      g.lineWidth = 1; g.fillStyle = col.land; g.strokeStyle = col.coast;
+      for (const group of S.geo) {
+        g.beginPath();
+        for (const r of group) {
+          for (let i = 0; i < r.xs.length; i++) {
+            const sx = w / 2 + (r.xs[i] - v.cx) * v.scale, sy = h / 2 - (r.ys[i] - v.cy) * v.scale;
+            if (i) g.lineTo(sx, sy); else g.moveTo(sx, sy);
+          }
+          g.closePath();
+        }
+        g.fill(); g.stroke();
+      }
+    }
 
     // Tracks
     if (S.shapes) {
@@ -93,9 +121,12 @@ export function initMapView(ctx) {
       if (sx < -30 || sx > w + 30 || sy < -30 || sy > h + 30) continue;
       vis.push({ ...p, sx, sy, saved: ctx.saved(p.id), sel: p.id === sel });
     }
-    const r0 = dotRadius(v.scale);
+    const r0 = dotRadius(v.scale), lw = dotStroke(v.scale);
     vis.sort((a, b) => (a.sel - b.sel) || (a.saved - b.saved) || (a.s.routes || []).length - (b.s.routes || []).length);
-    for (const p of vis) {
+    // Zoomed out, stations a few metres apart would be one blob: draw the busiest of each cluster and leave the rest out
+    const drawn = v.scale < THIN_BELOW ? thinDots(vis.map((p) => ({ ...p, keep: p.sel || p.saved, prio: priority(p.s) })), r0 * 2 + 1.5) : vis;
+    drawn.sort((a, b) => (a.sel - b.sel) || (a.saved - b.saved) || (a.s.routes || []).length - (b.s.routes || []).length);
+    for (const p of drawn) {
       const r = r0 * ((p.s.routes || []).length >= 4 && p.s.sys === 'subway' ? 1.25 : 1);
       p.r = r;
       if (p.sel || p.saved) {
@@ -103,7 +134,7 @@ export function initMapView(ctx) {
         g.strokeStyle = col.surface; g.beginPath(); g.arc(p.sx, p.sy, r + 4, 0, Math.PI * 2); g.stroke();
         g.strokeStyle = p.sel ? col.ink : col.accent; g.beginPath(); g.arc(p.sx, p.sy, r + 7, 0, Math.PI * 2); g.stroke();
       }
-      drawShape(p, r, `#${ctx.routeColor(p.s)}`, col.ink);
+      drawShape(p, r, `#${ctx.routeColor(p.s)}`, col.ink, lw);
     }
 
     // You
@@ -117,21 +148,27 @@ export function initMapView(ctx) {
     // Labels: only as many as fit without touching
     g.font = FONT; g.textBaseline = 'middle';
     const min = minPriority(v.scale);
-    const cands = vis.map((p) => ({ id: p.id, sx: p.sx, sy: p.sy, r: p.r + (p.saved || p.sel ? 7 : 0), text: p.s.name, prio: priority(p.s, { saved: p.saved, selected: p.sel }) })).filter((c) => c.prio >= min);
-    for (const l of placeLabels(cands, (t) => g.measureText(t).width, { w, h }, { height: 18, gap: 4 })) {
+    const cands = drawn.map((p) => ({ id: p.id, sx: p.sx, sy: p.sy, r: p.r + (p.saved || p.sel ? 7 : 0), text: p.s.name, prio: priority(p.s, { saved: p.saved, selected: p.sel }) })).filter((c) => c.prio >= min);
+    // A name under the zoom buttons would be half hidden, so it is left off
+    const cr = $('map-stage').querySelector('.mapctl').getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    const ctl = { x: cr.left - sr.left - 6, y: cr.top - sr.top - 6, w: cr.width + 12, h: cr.height + 12 };
+    const underCtl = (l) => l.x < ctl.x + ctl.w && ctl.x < l.x + l.w && l.y < ctl.y + ctl.h && ctl.y < l.y + l.h;
+    for (const l of placeLabels(cands, (t) => g.measureText(t).width, { w, h }, { height: 18, gap: 4 }).filter((l) => !underCtl(l))) {
       g.lineWidth = 4; g.strokeStyle = col.bg; g.strokeText(l.text, l.x, l.y + l.h / 2);
       g.fillStyle = col.ink; g.fillText(l.text, l.x, l.y + l.h / 2);
     }
     // Scale of the current view for tests and screen readers
     canvas.dataset.scale = v.scale.toFixed(5);
+    canvas.dataset.dot = r0.toFixed(2);
+    if (S.geo) canvas.dataset.geo = '1';
   }
 
   // ---------- moving the map ----------
-  const set = (v) => { S.view = v; invalidate(); };
+  const set = (v) => { S.view = v; S.mode = null; invalidate(); };
   const rect = () => canvas.getBoundingClientRect();
   const zoomBy = (f, sx = S.w / 2, sy = S.h / 2) => set(zoomAt(S.view, f, sx, sy, S.w, S.h));
   const panPx = (dx, dy) => set(panBy(S.view, dx, dy, S.bounds));
-  const fit = () => { S.view = fitView(S.fitBox, S.w, S.h, 16); invalidate(); };
+  const fit = () => { S.mode = 'city'; refit(); invalidate(); };
 
   const ptrs = new Map();
   let tap = null, pinch = 0;
@@ -251,6 +288,16 @@ export function initMapView(ctx) {
   new MutationObserver(invalidate).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', invalidate);
 
+  async function loadGeo() {
+    const raw = await loadJson('/data/geo.json').catch(() => null);
+    if (!raw) return;
+    S.geo = [raw.region, raw.nyc].map((group) => group.map((a) => {
+      const q = unpack(a).map(([lon, lat]) => project(lat, lon));
+      return { xs: Float64Array.from(q, (p) => p.x), ys: Float64Array.from(q, (p) => p.y) };
+    }));
+    invalidate();
+  }
+
   async function loadTracks() {
     const raw = await loadShapes(loadJson);
     if (!raw) return;
@@ -262,7 +309,7 @@ export function initMapView(ctx) {
   }
 
   return {
-    show() { build(); if (!S.shapes) loadTracks(); renderFound(); requestAnimationFrame(() => { build(); invalidate(); }); canvas.dataset.ready = '1'; },
+    show() { build(); if (!S.shapes) { loadTracks(); loadGeo(); } renderFound(); requestAnimationFrame(() => { build(); invalidate(); }); canvas.dataset.ready = '1'; },
     refresh() { build(); invalidate(); },
     unproject,
   };
