@@ -11,12 +11,10 @@ test('the 404 sends people home', () => {
   assert.match(page, /All the games on Game Night/);
 });
 
-test('follows the system colour scheme with no toggle', () => {
+test('follows the system colour scheme by default (the kit header adds the sun/moon toggle)', () => {
   const css = read('public/styles.css');
-  const all = `${read('public/index.html')}\n${read('public/js/app.js')}\n${css}`;
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(read('public/index.html'), /color-scheme" content="light dark"/);
-  assert.doesNotMatch(all, /dark mode|theme toggle|data-theme/i);
 });
 
 test('uses the family kit and ships Geist', () => {
