@@ -246,6 +246,8 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .linelist--subway .pick-sys:not(.pick-keep) { display: none; } /* shown only where two lines share a name (the three S shuttles) */
 .linelist--subway .pick-keep { display: block; }
 .linelist--subway .pick-wide { grid-column: span 2; }
+.linelist--subway li { display: flex; } /* every card in a row is as tall as the tallest, so a wrapped name (W train, FX train) does not leave its neighbours short */
+.linelist--subway .linepick { height: 100%; }
 .linepick { width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s3); display: flex; align-items: center; gap: var(--s3); text-align: left; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-control); cursor: pointer; }
 .linepick:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), var(--surface)); }
 .linepick:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), var(--surface)); }
