@@ -132,7 +132,7 @@ test('the top bar reads the same on games and sites: house icon and a visible fa
   assert.match(g, /<span class="f-family-link__label">Game Night<\/span>/);
   assert.match(s, /<span class="nk-family-link__label">All sites<\/span>/);
   assert.doesNotMatch(g + s, /aria-label="(Game Night|All sites|Hate the Spurs sites)"/, 'the visible label is the accessible name');
-  for (const css of [KIT, CHROME]) assert.match(css, /@media \(max-width:440px\)\{\.(f|nk)-family-link__label\{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect\(0 0 0 0\)/);
+  for (const css of [KIT, CHROME]) assert.match(css, /@media \(max-width:359\.98px\)\{\.(f|nk)-family-link__label\{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect\(0 0 0 0\)/);
   assert.match(KIT, /\.f-header--game \.f-header-title\{min-width:0;font:700 var\(--f-fs-body\)\/1\.15/);
   assert.match(CHROME, /\.nk-top__brand \{[^}]*font-size: var\(--nk-fs-body\); font-weight: var\(--nk-w-bold\)/);
 });
