@@ -163,3 +163,9 @@ html:not(.fx-off) .bg-scene .sun-spin{animation:gc-sun-sway 16s ease-in-out infi
 .dash-list li{min-width:0}
 .dash-list .f-btn-row{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;flex:1 1 100%;min-width:0}
 .dash-list .f-btn-row .f-btn,.dash-list li > .f-btn{width:auto;flex:1 1 auto;min-width:0}
+/* Host dashboard text uses the card's full width (WebKit's text-wrap:pretty shortened lines to about 75%) */
+.pane-sec.dash p,.pane-sec.dash li,.tools-sheet .pane-sec p{text-wrap:wrap;max-width:none}
+.pane-sec.dash > p.muted{margin:0}
+/* The help link under the table-screen button is a 52px target, one per line */
+.linkrow{display:grid;gap:var(--f-s1);margin:0}
+.linkrow a{display:flex;align-items:center;min-height:var(--f-btn-h);color:var(--f-ink);font-size:var(--f-fs-md);text-decoration:underline;text-underline-offset:.2em}

@@ -221,8 +221,28 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 .sticky-act .f-btn,.dock .f-btn,.cs-dock .f-btn,.hand > .f-btn--primary{width:100%}
 .f-btn-row{margin-top:var(--f-s3)}
 .f-card > .f-btn-row,.f-page > .f-btn-row,.f-sheet .f-btn-row{margin-top:0}
-.tool-box{display:grid;justify-items:center;gap:var(--f-s2);padding:var(--f-s3);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset)}
-.tool-box > .ui-ico{width:32px;height:32px}
+/* Tool cards: one column that may shrink (minmax(0,1fr)), icon and title on top, content and buttons stretched to the card.
+   .f-btn-row sets container-type:inline-size, which gives it no intrinsic width, so it must be stretched or it collapses
+   to nothing and its buttons spill out of the card (the bug on iPhone). Every card in a row is as tall as the tallest. */
+.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.tool-box,.f-btn.tool{box-shadow:none;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);min-width:0;box-sizing:border-box;text-align:center}
+.tool-box{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;align-content:start;gap:var(--f-s2);padding:var(--f-s3)}
+.tool-box > .ui-ico{width:32px;height:32px;justify-self:center}
+.tool-box > span{justify-self:center;font-weight:var(--f-w-bold,700)}
+.tool-box > .f-btn,.tool-box > .f-btn-row{width:100%;margin:0;min-width:0}
+.tool-box .f-btn-row > .f-btn{min-width:0;flex:1 1 100%}
+.tool-box .dice-row{display:grid;gap:var(--f-s2);justify-items:stretch;min-width:0}
+.tool-box .dice-row .f-stepper{display:grid;grid-template-columns:var(--f-tap) minmax(0,1fr) var(--f-tap);justify-self:stretch}
+.tool-box .dice-row .f-stepper__value{padding:0}
+.tool-box .dice-row .seg{display:grid;grid-template-columns:1fr 1fr;justify-self:stretch}
+.tool-box .dice-row .seg button{min-height:var(--f-btn-h-sm)}
+.priv-out{margin:0;text-align:center}
+/* Host dashboard text uses the card's full width (WebKit's text-wrap:pretty shortened lines to about 75%) */
+.pane-sec.dash p,.pane-sec.dash li,.tools-sheet .pane-sec p{text-wrap:wrap;max-width:none}
+.pane-sec.dash > p.muted{margin:0}
+/* The help links under the table-screen button: one per line, each a 52px target */
+.linkrow{display:grid;gap:var(--f-s1);margin:0}
+.linkrow a{display:flex;align-items:center;min-height:var(--f-btn-h);color:var(--f-ink);font-size:var(--f-fs-md);text-decoration:underline;text-underline-offset:.2em}
 
 /* play cards: every stage is a standard box */
 .stage{border:var(--f-border) solid var(--f-ink);box-shadow:none;margin-right:var(--f-shadow-x);margin-bottom:var(--f-shadow-x)}

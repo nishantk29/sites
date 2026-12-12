@@ -148,13 +148,13 @@ export function makeTable(ctx) {
         <button class="f-btn f-btn--secondary" data-a="abandon">End game</button></div>` : ''}
       ${gameControls || ''}
       ${script ? `<h3 class="sub">Host script</h3><div class="script">${script}</div>` : ''}
-      <h3 class="sub">Players</h3><ul class="dash-list">${players || '<li class="muted">No one else has joined yet.</li>'}</ul>
+      <h3 class="sub">Players</h3>${players ? `<ul class="dash-list">${players}</ul>` : '<p class="muted">No one else has joined yet.</p>'}
       <p class="muted"><b>Replace</b> opens a seat mid-game. The next person who joins takes it over, with the same secret card. <b>Make host</b> hands the host role to that player.</p>
       <h3 class="sub">Table screen</h3><p class="muted">Open this on a TV or laptop everyone can see. It never shows anything secret.</p>
       <p><a class="f-btn f-btn--secondary" href="#/screen/${esc(v.code)}" target="_blank" rel="noopener">${ui('expand')} Open the table screen</a></p>
       <h3 class="sub">Close the room</h3><p class="muted">Ends the game for everyone and deletes the room. The code stops working.</p>
       <p><button type="button" class="f-btn f-btn--danger" data-a="closeRoom">Close room</button></p>
-      <p class="muted"><a href="#/faq">Questions and answers</a></p>
+      <nav class="linkrow" aria-label="More help"><a href="#/faq">Questions and answers</a></nav>
     </section>`;
   }
 
