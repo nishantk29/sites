@@ -62,7 +62,8 @@ export function roomBar(client) {
     takeover = h('div', { class: 'rm-away', role: 'status' }, h('p', {}, `${hostName}’s phone is away. If they don’t come back, someone can take over as Host.`), b);
   }
   return h('div', { class: 'rm-barwrap' },
-    h('p', { class: 'rm-bar' }, h('span', {}, `Room ${v.lobby.code}`), S.net === 'online' ? null : h('span', { class: 'rm-offline', role: 'status' }, MSG.lost)),
+    // The code is already big on this screen and in the link, so the bar only speaks up when this phone is offline.
+    S.net === 'online' ? null : h('p', { class: 'rm-bar' }, h('span', { class: 'rm-offline', role: 'status' }, MSG.lost)),
     takeover);
 }
 
