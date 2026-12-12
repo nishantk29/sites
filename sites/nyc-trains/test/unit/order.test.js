@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { northToSouth, nearestFirst, orderStations, orderStops, orderNote, orderLines, orderLinesNote } from '../../public/order.js';
+import { northToSouth, nearestFirst, orderStations, orderStops, orderNote, orderLines, orderLinesNote, subwayRank } from '../../public/order.js';
 
 const stations = JSON.parse(fs.readFileSync(new URL('../../public/data/stations.json', import.meta.url))).stations;
 const BROOKLYN = { lat: 40.6906, lon: -73.9818 };
@@ -43,7 +43,7 @@ describe('station order', () => {
   });
   it('says which order is active, and why when it is the fallback', () => {
     expect(orderNote(BROOKLYN)).toMatch(/Nearest first/);
-    expect(orderNote(null)).toMatch(/north to south/);
+    expect(orderNote(null)).toMatch(/grouped by trunk/);
     expect(orderNote(null, 'Location is off.')).toMatch(/^Location is off\./);
   });
   it('orders lines by the nearest station on each line, nearest first', () => {
@@ -63,9 +63,13 @@ describe('station order', () => {
     expect(orderLines(items, null).map((x) => x.key)).toEqual(['north', 'south']);
     expect(orderLines(items, null)[0].d).toBeNull();
   });
+  it('without a location, puts subway lines that share a trunk together', () => {
+    const items = ['E', '4', 'A', '1', '6', 'C', '2'].map((key, i) => ({ key, rank: subwayRank(key), stations: [{ lat: 40.6 + i / 10, lon: -73.9 }] }));
+    expect(orderLines(items, null).map((x) => x.key)).toEqual(['1', '2', '4', '6', 'A', 'C', 'E']);
+  });
   it('says which line order is active', () => {
     expect(orderLinesNote(BROOKLYN)).toMatch(/Lines nearest first/);
-    expect(orderLinesNote(null)).toMatch(/north to south/);
+    expect(orderLinesNote(null)).toMatch(/grouped by trunk/);
     expect(orderLinesNote(null, 'Location is off.')).toMatch(/^Location is off\./);
   });
 });

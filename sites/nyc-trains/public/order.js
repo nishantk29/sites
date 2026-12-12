@@ -39,6 +39,10 @@ export function orderNote(here, problem = '') {
  * each line runs (the middle of its stations) without a location. items: [{ stations: [{ lat, lon }] }], any extra keys kept.
  * Returns the same items, sorted, each with `d` (metres to the nearest station, or null).
  */
+// The subway in the order of the MTA's own map: lines that share a trunk sit together (1 2 3, 4 5 6, A C E ...).
+const SUBWAY_ORDER = ['1', '2', '3', '4', '5', '6', '6X', '7', '7X', 'A', 'C', 'E', 'B', 'D', 'F', 'FX', 'M', 'G', 'J', 'Z', 'L', 'N', 'Q', 'R', 'W', 'GS', 'FS', 'H', 'SI'];
+export const subwayRank = (key) => { const i = SUBWAY_ORDER.indexOf(key); return i < 0 ? null : i; };
+
 export function orderLines(items, here) {
   const withD = items.map((it) => {
     const pts = it.stations;
@@ -47,11 +51,12 @@ export function orderLines(items, here) {
     return { it, d, lat };
   });
   if (here) return withD.sort((a, b) => a.d - b.d || a.it.key.localeCompare(b.it.key)).map((x) => ({ ...x.it, d: x.d }));
-  return withD.sort((a, b) => b.lat - a.lat || a.it.key.localeCompare(b.it.key)).map((x) => ({ ...x.it, d: null }));
+  // Without a location: subway lines by trunk, everything else (LIRR, PATH) north to south.
+  return withD.sort((a, b) => (a.it.rank != null && b.it.rank != null ? a.it.rank - b.it.rank : b.lat - a.lat) || a.it.key.localeCompare(b.it.key)).map((x) => ({ ...x.it, d: null }));
 }
 
 export function orderLinesNote(here, problem = '') {
   if (here) return 'Lines nearest first, from where you are. Your location stays on this phone.';
-  const base = 'Lines run north to south. Stations on a line keep their running order.';
+  const base = 'Subway lines are grouped by trunk, as on the map. Stations on a line keep their running order.';
   return problem ? `${problem} ${base}` : base;
 }
