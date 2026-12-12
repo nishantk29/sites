@@ -63,7 +63,8 @@ export function checkApp(app) {
   const has404 = fs.existsSync(path.join(pub, '404.html')) && served;
   if (!has404 && !workerSrc.some((s) => /Page not found/.test(s))) gap('not-found', 'no 404 page (public/404.html that the assets setting or the Worker serves, or one the Worker renders)');
 
-  for (const f of css) for (const r of rules(read(f))) {
+  // Third-party CSS under /vendor/ is not ours to restyle.
+  for (const f of css.filter((f) => !f.includes(`${path.sep}vendor${path.sep}`))) for (const r of rules(read(f))) {
     if (/\binfinite\b/.test(r.body) && /animation/.test(r.body) && !/\.bg-scene\b/.test(r.sel)) gap('motion', `${path.relative(app, f)}: "${r.sel}" loops forever outside .bg-scene`);
     if (/text-transform\s*:\s*uppercase/.test(r.body) && !/code/i.test(r.sel)) gap('all-caps', `${path.relative(app, f)}: "${r.sel}" is all caps`);
   }

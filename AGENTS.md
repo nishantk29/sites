@@ -65,6 +65,12 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Don't deploy or run `wrangler deploy` unless asked.
 - Never commit secrets: `.env`, `.dev.vars`, tokens or keys. Keep them in `.gitignore`.
 - In the PR, say which tests you ran.
+- Subagent model: use Haiku for mechanical work and most tasks. Use Sonnet only for design or logic judgment, and only when the owner approves. Don't use Opus.
+- Time cap: every agent brief sets a time cap of about 20 to 60 minutes and says what to do at the cap: report the PR link and what is still pending.
+- Don't wait on slow local runs: run the app's own tests and the one check you touched, push, and let CI be the full check. The root `npm test` and long browser runs time out under load.
+- Usage budget: run one agent at a time unless the owner says otherwise. Keep briefs short, don't rerun work that is already green in CI, and stop and ask before going over a stated budget.
+- Look at what you ship: open every screenshot you cite, say what you did not view, and never report "checks pass" as "it looks right".
+- Worktrees: work in your own `git worktree` and never in the main checkout. Finished worktrees move to a timestamped `.backups/` folder outside the repo; they are never deleted.
 
 ## Run and test
 

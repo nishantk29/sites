@@ -42,13 +42,11 @@ test.describe('next three, then Show all', () => {
   });
 
   test('the station list opens Next trains for a station with the same three and Show all', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#stations');
     await page.getByLabel('Search all stations').fill('grand central-42');
     const row = page.locator('[data-testid=station-row]', { hasText: 'Grand Central-42 St' }).first();
-    const times = row.getByRole('button', { name: /Next trains at/ });
-    await expect(times).toHaveAttribute('aria-expanded', 'false');
-    await times.click();
-    await expect(times).toHaveAttribute('aria-expanded', 'true');
+    // No Next trains button: the next three are in the row, and Show all opens the rest.
+    await expect(row.getByRole('button', { name: /Next trains at/ })).toHaveCount(0);
     await expect(row.getByTestId('arrival')).toHaveCount(3);
     await row.getByRole('button', { name: 'Show all (6)' }).click();
     await expect(row.getByTestId('arrival')).toHaveCount(6);
@@ -62,47 +60,51 @@ test.describe('next three, then Show all', () => {
     await expect(d.getByTestId('arrival')).toHaveCount(3);
     await d.getByRole('button', { name: 'Show all (6)' }).click();
     await expect(d.getByTestId('arrival')).toHaveCount(6);
-    await page.goto('/');
+    await page.goto('/#stations');
     await page.getByRole('button', { name: 'By line' }).click();
     await page.locator('[data-line="F"]').click();
     const row = page.locator('#line-body-view [data-testid=station-row]').first();
-    await row.getByRole('button', { name: /Next trains at/ }).click();
     await expect(row.getByTestId('arrival')).toHaveCount(3);
   });
 });
 
 test.describe('all stations, by station', () => {
-  test('lists every station, saved ones first, north to south until you ask', async ({ page }) => {
-    await page.goto('/');
+  test('lists every station once, north to south; a saved station keeps its place and shows a marker', async ({ page }) => {
+    await page.goto('/#stations');
     await expect(page.getByText('600 stations')).toBeVisible();
     await expect(page.locator('#order-note')).toContainText('north to south');
     await loaded(page);
     await loaded(page);
     const names = await rowNames(page);
-    expect(names.slice(0, 3).sort()).toEqual(['Hoboken', 'Penn Station', 'Times Sq-42 St']);
-    await expect(page.locator('[data-testid=station-row]').first().locator('.pick-state')).toHaveText('Saved');
+    expect(names.slice(0, 1)).not.toEqual(['Hoboken']); // not pinned to the top
+    await page.getByLabel('Search all stations').fill('hoboken');
+    await expect(page.locator('[data-testid=station-row]')).toHaveCount(1);
+    await expect(page.locator('[data-testid=station-row] .pick-state')).toHaveText('Saved');
+    await page.getByLabel('Search all stations').fill('');
     // Subway, LIRR and PATH all appear in the list
     const sys = await page.locator('[data-testid=station-row] .pick-sys').allTextContents();
     expect(sys.some((t) => t.startsWith('Subway'))).toBe(true);
     expect(sys.some((t) => t.startsWith('LIRR'))).toBe(true);
-    expect(sys.some((t) => t.startsWith('PATH'))).toBe(true);
+    await page.getByLabel('Search all stations').fill('hoboken');
+    await expect(page.locator('[data-testid=station-row] .pick-sys').first()).toHaveText(/^PATH/);
+    await page.getByLabel('Search all stations').fill('');
   });
 
   test('shows 40 at a time and Show more adds the next 40', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#stations');
     await expect(page.locator('[data-testid=station-row]')).toHaveCount(40);
     await page.getByRole('button', { name: /^Show 40 more/ }).click();
     await expect(page.locator('[data-testid=station-row]')).toHaveCount(80);
   });
 
   test('search filters the whole list', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#stations');
     await page.getByLabel('Search all stations').fill('dekalb');
     await expect(page.locator('[data-testid=station-row]')).toHaveCount(2);
   });
 
   test('add and remove from the list update the cards and keep the row where it is', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#stations');
     await page.getByLabel('Search all stations').fill('dekalb');
     const row = page.locator('[data-testid=station-row]').first();
     const name = (await row.locator('.pick-name').textContent()).trim();
@@ -118,13 +120,13 @@ test.describe('all stations, by station', () => {
 test.describe('order by location', () => {
   test.use({ geolocation: BROOKLYN, permissions: [] });
 
-  test('nothing asks for location until Sort by nearest is tapped; then nearest first, saved pinned, and the note says so', async ({ page, context }) => {
+  test('nothing asks for location until Sort by nearest is tapped; then nearest first, and the note says so', async ({ page, context }) => {
     await page.addInitScript(() => {
       const g = navigator.geolocation, orig = g.getCurrentPosition.bind(g);
       window.__geo = 0;
       g.getCurrentPosition = (...a) => { window.__geo++; return orig(...a); };
     });
-    await page.goto('/');
+    await page.goto('/#stations');
     await loaded(page);
     expect(await page.evaluate(() => window.__geo)).toBe(0);
     await context.grantPermissions(['geolocation']);
@@ -133,9 +135,7 @@ test.describe('order by location', () => {
     expect(await page.evaluate(() => window.__geo)).toBe(1);
     await expect(page.locator('#station-list [data-testid=station-row]').first().locator('.pick-sys')).toContainText(/mi|ft/);
     const names = await rowNames(page);
-    expect(names.slice(0, 3)).toEqual(['Hoboken', 'Penn Station', 'Times Sq-42 St']); // saved, nearest first
-    await expect(page.locator('#station-list [data-testid=station-row]').first().locator('.pick-sys')).toContainText(/mi|ft/);
-    expect(names[3]).toBe('DeKalb Av'); // then the rest, nearest first
+    expect(names[0]).toBe('DeKalb Av'); // nearest first, saved stations in their place
     await expect(page.locator('[data-testid=station-row]').first().locator('.pick-sys')).toContainText(/mi|ft/);
     // The cards follow the same order
     const cards = await page.locator('[data-testid=card] h2').allTextContents();
@@ -148,7 +148,7 @@ test.describe('order by location', () => {
     await page.addInitScript(() => {
       navigator.geolocation.getCurrentPosition = (_ok, err) => err({ code: 1 });
     });
-    await page.goto('/');
+    await page.goto('/#stations');
     await loaded(page);
     await loaded(page);
     const before = await rowNames(page);
@@ -162,7 +162,7 @@ test.describe('order by location', () => {
     const urls = [];
     page.on('request', (r) => urls.push(r.url() + (r.postData() || '')));
     await context.grantPermissions(['geolocation']);
-    await page.goto('/');
+    await page.goto('/#stations');
     await page.getByTestId('sort-near').click();
     await expect(page.locator('#order-note')).toContainText('Nearest first');
     expect(urls.filter((u) => /40\.69|73\.98/.test(u))).toEqual([]);
@@ -171,7 +171,7 @@ test.describe('order by location', () => {
 
 test.describe('by line', () => {
   test('lists the lines, opens one in running order, and adds a station from it', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#stations');
     await page.getByRole('button', { name: 'By line' }).click();
     await expect(page.getByRole('button', { name: 'By line' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-line]')).not.toHaveCount(0);
@@ -184,6 +184,27 @@ test.describe('by line', () => {
     await expect(page.locator('[data-line="F"]')).toBeFocused();
     await page.getByRole('button', { name: 'By station' }).click();
     await expect(page.getByLabel('Search all stations')).toBeVisible();
+  });
+});
+
+test.describe('by line, by location', () => {
+  test('lines run north to south until Sort by nearest is tapped, then nearest first; the note says which', async ({ page, context }) => {
+    await page.goto('/#stations');
+    await page.getByRole('button', { name: 'By line' }).click();
+    await expect(page.locator('#order-note')).toContainText('north to south');
+    await expect(page.locator('#line-body-view .linepick').first()).toBeVisible();
+    const before = await page.locator('#line-body-view .linepick .pick-name').allTextContents();
+    await context.grantPermissions(['geolocation']);
+    await context.setGeolocation(BROOKLYN);
+    await page.getByTestId('sort-near').click();
+    await expect(page.locator('#order-note')).toContainText('Lines nearest first');
+    await expect(page.locator('#line-body-view .linepick').first().locator('.pick-sys').last()).toContainText(/mi|ft/);
+    const after = await page.locator('#line-body-view .linepick .pick-name').allTextContents();
+    expect(after).not.toEqual(before);
+    // The nearest station on an opened line is marked
+    await page.locator('#line-body-view .linepick').first().click();
+    await expect(page.locator('#line-body-view .is-nearest')).toHaveCount(1);
+    await expect(page.locator('#line-body-view .is-nearest')).toContainText('Nearest to you');
   });
 });
 
@@ -204,7 +225,7 @@ test.describe('clear all', () => {
     await expect(page.locator('[data-testid=card]')).toHaveCount(0);
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('nyc-trains:stops')))).toEqual([]);
     await expect(page.getByTestId('clear-all')).toBeHidden();
-    await expect(page.getByText('No stops saved.')).toBeVisible();
+    await expect(page.getByText('Add a stop to see its trains here.')).toBeVisible();
   });
 
   test('Escape closes the confirm and keeps the stops', async ({ page }) => {
@@ -221,14 +242,16 @@ test.describe('map', () => {
   const zoom = (page) => page.evaluate(() => document.getElementById('net-map').map?.getZoom() ?? null);
   const ready = (page) => page.waitForFunction(() => document.getElementById('net-map').dataset.ready === '1');
 
-  test('is reachable from the home page and back', async ({ page }) => {
+  test('the Map tab opens the map and Your stops comes back; the hash names the tab', async ({ page }) => {
     await page.goto('/');
-    await page.getByTestId('map-link').click();
+    await expect(page.getByRole('tab', { name: 'Your stops' })).toHaveAttribute('aria-selected', 'true');
+    await page.getByRole('tab', { name: 'Map' }).click();
     await expect(page).toHaveURL(/#map$/);
-    await expect(page.getByRole('heading', { name: 'Map', level: 1 })).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Map' })).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByTestId('net-map')).toBeVisible();
-    await page.getByTestId('map-back').click();
-    await expect(page.getByRole('heading', { name: 'Your stops' })).toBeVisible();
+    await page.getByRole('tab', { name: 'Your stops' }).click();
+    await expect(page).toHaveURL(/#stops$/);
+    await expect(page.getByTestId('net-map')).toBeHidden();
   });
 
   test('zooms with the buttons and the keyboard, and the buttons are 52px', async ({ page }) => {

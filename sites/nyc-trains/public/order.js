@@ -14,13 +14,11 @@ export function nearestFirst(stations, here) {
 }
 
 /**
- * The all-stations list: saved stations pinned first, then the rest. Nearest first with a location, north to south without.
- * Returns [{ s, d }] (d is null without a location).
+ * The Stations list: every station in its place, nearest first with a location, north to south without.
+ * Saved stations keep their place; they only get a marker. Returns [{ s, d }] (d is null without a location).
  */
-export function orderStations(stations, here, savedIds = []) {
-  const saved = new Set(savedIds);
-  const rank = (list) => (here ? nearestFirst(list, here) : northToSouth(list).map((s) => ({ s, d: null })));
-  return [...rank(stations.filter((s) => saved.has(s.id))), ...rank(stations.filter((s) => !saved.has(s.id)))];
+export function orderStations(stations, here) {
+  return here ? nearestFirst(stations, here) : northToSouth(stations).map((s) => ({ s, d: null }));
 }
 
 /** Saved stop ids, nearest first with a location; as they were added without one. */
@@ -33,5 +31,27 @@ export function orderStops(stopIds, stationById, here) {
 export function orderNote(here, problem = '') {
   if (here) return 'Nearest first, from where you are. Your location stays on this phone.';
   const base = 'Stations run north to south. Your stops stay in the order you added them.';
+  return problem ? `${problem} ${base}` : base;
+}
+
+/**
+ * The By line list: lines nearest first from `here` (by the nearest station on each line), or north to south by where
+ * each line runs (the middle of its stations) without a location. items: [{ stations: [{ lat, lon }] }], any extra keys kept.
+ * Returns the same items, sorted, each with `d` (metres to the nearest station, or null).
+ */
+export function orderLines(items, here) {
+  const withD = items.map((it) => {
+    const pts = it.stations;
+    const d = here && pts.length ? Math.min(...pts.map((s) => distanceM(here.lat, here.lon, s.lat, s.lon))) : null;
+    const lat = pts.length ? pts.reduce((a, s) => a + s.lat, 0) / pts.length : -Infinity;
+    return { it, d, lat };
+  });
+  if (here) return withD.sort((a, b) => a.d - b.d || a.it.key.localeCompare(b.it.key)).map((x) => ({ ...x.it, d: x.d }));
+  return withD.sort((a, b) => b.lat - a.lat || a.it.key.localeCompare(b.it.key)).map((x) => ({ ...x.it, d: null }));
+}
+
+export function orderLinesNote(here, problem = '') {
+  if (here) return 'Lines nearest first, from where you are. Your location stays on this phone.';
+  const base = 'Lines run north to south. Stations on a line keep their running order.';
   return problem ? `${problem} ${base}` : base;
 }
