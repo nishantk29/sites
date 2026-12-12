@@ -59,7 +59,7 @@ test('every page is the kit\'s lead pane and side pane (f-wrap), and a game is a
 
 test('one header and footer: the kit markers in index.html, outside #app; the app draws neither', () => {
   const idx = read('index.html');
-  assert.match(idx, /<!-- gk-header \{"name":"The Gilded Chamber"\} --><header class="f-header f-header--game">/);
+  assert.match(idx, /<!-- gk-header \{"name":"Gilded Chamber"\} --><header class="f-header f-header--game">/);
   assert.match(idx, /<a class="f-header-help" href="\/help"/);
   assert.match(idx, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">/);
   assert.doesNotMatch(read('js/error-screen.js'), /topBar|<header/);
