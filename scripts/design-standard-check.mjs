@@ -249,7 +249,8 @@ export function scanApp(app, pub, { template = false } = {}) {
   const out = [];
   const checks = template ? { ...CHECKS, ...TEMPLATE_CHECKS } : CHECKS;
   let home = false;
-  const files = walk(pub).filter((f) => /\.(html|js|css)$/.test(f) && f !== join(pub, 'family.css') && f !== join(pub, 'signature.css') && !f.includes(`${sep}fonts${sep}`)
+  // public/vendor/ holds third-party libraries shipped as they are (MapLibre); their own styles are not ours to restyle.
+  const files = walk(pub).filter((f) => /\.(html|js|css)$/.test(f) && f !== join(pub, 'family.css') && f !== join(pub, 'signature.css') && !f.includes(`${sep}fonts${sep}`) && !f.includes(`${sep}vendor${sep}`)
     // A site's public/ds/ is the pinned copy of packages/nk-design-system (checked by sync-ds), not the site's own code.
     && !(app.startsWith('sites/') && f.startsWith(join(pub, 'ds') + sep)));
   for (const f of files) {
