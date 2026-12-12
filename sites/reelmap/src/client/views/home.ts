@@ -17,7 +17,7 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
     onSubmit: (text) => navigate(`/search?q=${encodeURIComponent(text)}`),
   });
   const ctrl = new AbortController();
-  const heading = h('h1', { class: 'page-h', tabindex: -1 }, 'Where is it streaming?');
+  const heading = h('h1', { class: 'page-h', tabindex: -1 }, 'Watch any show from anywhere');
   const side: HTMLElement[] = [];
   let status: HTMLElement | null = null;
 
@@ -59,7 +59,8 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
     panes(
       [
         heading,
-        q ? null : h('p', { class: 'lede' }, 'Search a movie or show to see which streaming services carry it in each country. Then pick a country and get the steps to watch from there.'),
+        q ? null : h('p', { class: 'lede' }, 'Find where any show or movie is streaming, in any country. Use the VPN and subscriptions you already have to watch it.'),
+        q ? null : h('ol', { class: 'home-steps', 'aria-label': 'How it works' }, h('li', null, 'Search for a title.'), h('li', null, 'Pick your country.'), h('li', null, 'Watch it with your VPN.')),
         box,
         status,
         q ? null : h('p', { class: 'home-help' }, 'New here? ', h('a', { href: '/about' }, 'See how it works'), '.'),

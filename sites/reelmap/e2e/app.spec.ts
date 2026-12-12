@@ -14,7 +14,8 @@ test.beforeEach(async ({ page }) => {
 
 test('home shows the preview banner and samples', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where is it streaming?');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Watch any show from anywhere');
+  await expect(page.getByRole('list', { name: 'How it works' })).toContainText('Pick your country.');
   if (preview) {
     await expect(page.getByTestId('preview-banner')).toContainText('Preview mode: these are sample titles until live data is connected.');
     await expect(page.getByTestId('featured-grid').locator('li')).toHaveCount(8);
@@ -129,7 +130,7 @@ test('search with keyboard: slash, arrows, escape, enter', async ({ page }) => {
   await expect(page.getByTestId('title-heading')).toHaveText('The Lantern Keepers');
 
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where is it streaming?');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Watch any show from anywhere');
   await expect(page.getByTestId('recent-grid')).toContainText('The Lantern Keepers');
 });
 
