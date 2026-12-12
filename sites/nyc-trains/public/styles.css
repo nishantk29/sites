@@ -268,9 +268,9 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .detail-foot .note { margin: 0; }
 .map-find { margin: 0; }
 .map-found { list-style: none; margin: 0; padding: var(--s1) 0; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); }
-.found-btn { width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s4); background: transparent; border: 0; text-align: left; font-size: var(--fs-body); font-weight: var(--w-medium); cursor: pointer; }
-.found-btn:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent); }
-.found-btn:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), transparent); }
+.found-row { width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s4); background: transparent; border: 0; text-align: left; font-size: var(--fs-body); font-weight: var(--w-medium); cursor: pointer; }
+.found-row:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent); }
+.found-row:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), transparent); }
 @media (min-width: 900px) {
   .mapv-body { grid-template-columns: minmax(0, 1fr) 24rem; align-items: start; }
   .mapstage { height: clamp(480px, calc(100dvh - 22rem), 760px); }

@@ -223,7 +223,7 @@ export function initMapView(ctx) {
     const hits = ctx.stations().filter((s) => { const n = norm(s.name); return words.every((w) => n.includes(w)); }).slice(0, 6);
     found.hidden = false;
     found.innerHTML = hits.length
-      ? hits.map((s) => `<li><button type="button" class="found-btn" data-find="${esc(s.id)}">${esc(s.name)} <span class="pick-sys">${{ subway: 'Subway', lirr: 'LIRR', path: 'PATH' }[s.sys]}${(s.routes || []).length && s.sys === 'subway' ? `, ${s.routes.join(' ')}` : ''}</span></button></li>`).join('')
+      ? hits.map((s) => `<li><button type="button" class="found-row" data-find="${esc(s.id)}">${esc(s.name)} <span class="pick-sys">${{ subway: 'Subway', lirr: 'LIRR', path: 'PATH' }[s.sys]}${(s.routes || []).length && s.sys === 'subway' ? `, ${s.routes.join(' ')}` : ''}</span></button></li>`).join('')
       : '<li class="none" role="status">No stations match.</li>';
   }
   find.addEventListener('input', renderFound);
