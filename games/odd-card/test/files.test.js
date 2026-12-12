@@ -23,7 +23,8 @@ test('every public/js module is imported somewhere (or is the html entry)', () =
   for (const f of mods) {
     for (const m of readFileSync(join(jsDir, f), 'utf8').matchAll(/from\s+'(\.[^']+)'/g)) imported.add(resolve(jsDir, m[1]));
   }
-  for (const f of mods) assert.ok(f === 'play.js' || imported.has(join(jsDir, f)), `${f} is not imported anywhere`); // play.js is the shared kit copy, wired in when the Host menu lands
+  // play.js is the shared kit copy, wired in when the Host menu lands; prefetch.js is the kit copy play.js imports, so it waits with it.
+for (const f of mods) assert.ok(f === 'play.js' || f === 'prefetch.js' || imported.has(join(jsDir, f)), `${f} is not imported anywhere`);
   for (const p of imported) assert.ok(existsSync(p), `import target missing: ${p}`);
 });
 

@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '36258ec197';
+const VERSION = 'ab51c337f6';
 const PREFIX = 'brass-wallet-';
 const CACHE = PREFIX + VERSION;
 
@@ -27,6 +27,7 @@ const PRECACHE = [
   '/icons/icon-maskable-512.png',
   '/js/app.js',
   '/js/home.js', '/js/play.js',
+  '/js/prefetch.js',
   '/js/icons.js',
   '/js/mascot.js',
   '/js/qr.js',

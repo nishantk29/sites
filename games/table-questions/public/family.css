@@ -528,4 +528,7 @@
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input,a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary,.f-input,.f-select,.f-textarea,.f-search__input):focus-visible{outline:var(--f-ix-ring) var(--f-ink);outline-offset:var(--f-ix-ring-offset)}
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input,a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary,.f-input,.f-select,.f-textarea,.f-search__input):is(:disabled,[aria-disabled="true"]){opacity:var(--f-ix-disabled);cursor:not-allowed;transform:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input){transition:none}:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:none}}
+/* Cross-document view transitions: a short cross-fade between pages, one ease, off under reduced motion (AGENTS.md, Motion). */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--f-ix-hover-ms);animation-timing-function:var(--f-ix-ease)}
 /* foundation-components:end */

@@ -6,7 +6,7 @@
 //   older builds named differently ('mafia-<time>' before 2026-10-24), which used to win caches.match.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of public/ (scripts/sw-version.mjs), so it changes whenever a file does.
-const VERSION = 'be87c892a8';
+const VERSION = 'b6bfa488ce';
 const PREFIX = 'mafia-night-';
 const CACHE = PREFIX + VERSION;
 
@@ -57,6 +57,7 @@ const PRECACHE = [
   '/js/motion.js',
   '/js/night-nav.js',
   '/js/play.js',
+  '/js/prefetch.js',
   '/js/player.js',
   '/js/preset-mixes.js',
   '/js/presets.js',
