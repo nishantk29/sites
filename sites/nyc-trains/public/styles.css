@@ -240,8 +240,22 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .line-group { margin: var(--s3) 0 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); }
 .linelist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
 /* Subway: short bullets, so a compact grid (about three across on a phone); the service name stays in the line page and the accessible name. */
-.linelist--subway { grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); }
-.linelist--subway .linepick { padding: var(--s2); gap: var(--s2); }
+.linelist--subway { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Every subway card is the same height: the bullet says the line, so the card shows only it and, sorted by nearest, the distance beneath. The full name is in the button's accessible label. */
+.linelist li { display: flex; }
+.linelist--subway .linepick { height: 100%; min-height: 4.5rem; padding: var(--s2); flex-direction: column; justify-content: center; gap: var(--s1); }
+.linelist--subway .linepick-bullet { min-width: 0; }
+.linelist--subway .linepick > span:last-child { text-align: center; }
+.linelist--subway .pick-name, .linelist--subway .pick-sys:not(.pick-dist) { display: none; }
+.linelist--subway .pick-dist { display: block; font-size: var(--fs-foot); }
+/* The three S shuttles share a name, so they keep their service name and take two columns, at the same height */
+.linelist--subway .pick-wide { grid-column: span 2; }
+.linelist--subway .pick-wide .linepick { flex-direction: row; justify-content: flex-start; gap: var(--s2); }
+.linelist--subway .pick-wide .pick-sys:not(.pick-dist) { display: block; font-size: var(--fs-foot); line-height: 1.2; }
+.linelist--subway .pick-wide .linepick > span:last-child { text-align: left; }
+/* LIRR and PATH: the coloured name already says the branch, so the card shows that and the distance only */
+.linelist:not(.linelist--subway) .pick-name, .linelist:not(.linelist--subway) .pick-sys:not(.pick-dist) { display: none; }
+.linepick { padding: var(--s2); gap: var(--s2); }
 .linelist--subway .linepick-bullet { min-width: 0; }
 .linelist--subway .pick-sys:not(.pick-keep) { display: none; } /* shown only where two lines share a name (the three S shuttles) */
 .linelist--subway .pick-keep { display: block; }
@@ -333,3 +347,4 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
   .views[data-tab="stations"] .mapv-body, .views[data-tab="map"] .mapv-body { grid-template-columns: minmax(0, 1fr); }
   .views[data-tab="stations"] .mapdetail, .views[data-tab="map"] .mapdetail { position: static; max-height: none; }
 }
+.linelist + .linelist { margin-top: var(--s2); }

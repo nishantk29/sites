@@ -57,5 +57,8 @@ ${quiet}{cursor:pointer}
 ${quiet}${live}:not(:has(input:checked)):active{background-color:color-mix(in srgb,${L.ink} ${t('wash-press')},transparent)}
 ${is([...L.raised, ...L.quiet, ...L.field])}:focus-visible{outline:${t('ring')} ${L.ink};outline-offset:${t('ring-offset')}}
 ${is([...L.raised, ...L.quiet, ...L.field])}${dead}{opacity:${t('disabled')};cursor:not-allowed;transform:none;box-shadow:none}
-@media (prefers-reduced-motion:reduce){${raised}{transition:none}${raised}${live}:active{transform:none}}`;
+@media (prefers-reduced-motion:reduce){${raised}{transition:none}${raised}${live}:active{transform:none}}
+/* Cross-document view transitions: a short cross-fade between pages, one ease, off under reduced motion (AGENTS.md, Motion). */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:${t('hover-ms')};animation-timing-function:${t('ease')}}`;
 }
