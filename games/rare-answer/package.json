@@ -1,0 +1,14 @@
+{
+  "name": "rare-answer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "deploy": "node scripts/deploy.mjs",
+    "stamp": "node scripts/stamp-sw.mjs",
+    "check-answers": "node scripts/check-answers.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.0"
+  }
+}

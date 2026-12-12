@@ -1,0 +1,136 @@
+{
+  "prompts": [
+    {
+      "id": "sea-animal", "text": "Name an animal that lives in the sea.", "category": "animals",
+      "answers": [
+        { "a": "Fish", "tier": 1 }, { "a": "Dolphin", "tier": 1 }, { "a": "Whale", "tier": 1 }, { "a": "Shark", "tier": 1 }, { "a": "Octopus", "tier": 1 },
+        { "a": "Crab", "tier": 2 }, { "a": "Jellyfish", "tier": 2 }, { "a": "Starfish", "tier": 2 }, { "a": "Seahorse", "tier": 2 }, { "a": "Lobster", "tier": 2 }, { "a": "Seal", "tier": 2 },
+        { "a": "Sea turtle", "alias": ["Turtle"], "tier": 3 }, { "a": "Stingray", "tier": 3 }, { "a": "Manatee", "tier": 3 }, { "a": "Walrus", "tier": 3 }, { "a": "Sea otter", "alias": ["Otter"], "tier": 3 }, { "a": "Pufferfish", "tier": 3 }, { "a": "Clownfish", "tier": 3 },
+        { "a": "Narwhal", "tier": 4 }, { "a": "Orca", "tier": 4 }, { "a": "Sea urchin", "alias": ["Urchin"], "tier": 4 }, { "a": "Cuttlefish", "tier": 4 }, { "a": "Hermit crab", "tier": 4 }, { "a": "Barracuda", "tier": 4 }, { "a": "Anglerfish", "tier": 4 },
+        { "a": "Mantis shrimp", "tier": 5 }, { "a": "Nautilus", "tier": 5 }, { "a": "Sea cucumber", "tier": 5 }, { "a": "Moray eel", "tier": 5 }, { "a": "Coelacanth", "tier": 5 }, { "a": "Frilled shark", "tier": 5 },
+        { "a": "Blobfish", "tier": 6 }, { "a": "Vampire squid", "tier": 6 }, { "a": "Goblin shark", "tier": 6 }, { "a": "Leafy seadragon", "tier": 6 }, { "a": "Ocean sunfish", "alias": ["Mola"], "tier": 6 }, { "a": "Giant isopod", "tier": 6 }
+      ]
+    },
+    {
+      "id": "africa-country", "text": "Name a country in Africa.", "category": "geography",
+      "answers": [
+        { "a": "Egypt", "tier": 1 }, { "a": "Kenya", "tier": 1 }, { "a": "Nigeria", "tier": 1 }, { "a": "Morocco", "tier": 1 }, { "a": "South Africa", "tier": 1 },
+        { "a": "Ghana", "tier": 2 }, { "a": "Ethiopia", "tier": 2 }, { "a": "Tanzania", "tier": 2 }, { "a": "Uganda", "tier": 2 }, { "a": "Algeria", "tier": 2 }, { "a": "Libya", "tier": 2 },
+        { "a": "Senegal", "tier": 3 }, { "a": "Rwanda", "tier": 3 }, { "a": "Zimbabwe", "tier": 3 }, { "a": "Madagascar", "tier": 3 }, { "a": "Sudan", "tier": 3 }, { "a": "Mozambique", "tier": 3 }, { "a": "Tunisia", "tier": 3 },
+        { "a": "Eritrea", "tier": 4 }, { "a": "Malawi", "tier": 4 }, { "a": "Zambia", "tier": 4 }, { "a": "Botswana", "tier": 4 }, { "a": "Namibia", "tier": 4 }, { "a": "Gabon", "tier": 4 }, { "a": "Cameroon", "tier": 4 },
+        { "a": "Burkina Faso", "tier": 5 }, { "a": "Djibouti", "tier": 5 }, { "a": "Lesotho", "tier": 5 }, { "a": "Eswatini", "alias": ["Swaziland"], "tier": 5 }, { "a": "Guinea-Bissau", "tier": 5 }, { "a": "Gambia", "tier": 5 },
+        { "a": "Seychelles", "tier": 6 }, { "a": "São Tomé and Príncipe", "tier": 6 }, { "a": "Cape Verde", "tier": 6 }, { "a": "Mauritius", "tier": 6 }, { "a": "Equatorial Guinea", "tier": 6 }, { "a": "Comoros", "tier": 6 }
+      ]
+    },
+    {
+      "id": "spice", "text": "Name a spice.", "category": "food",
+      "answers": [
+        { "a": "Pepper", "tier": 1 }, { "a": "Cinnamon", "tier": 1 }, { "a": "Cumin", "tier": 1 }, { "a": "Ginger", "tier": 1 }, { "a": "Chilli", "alias": ["Chili"], "tier": 1 },
+        { "a": "Nutmeg", "tier": 2 }, { "a": "Turmeric", "tier": 2 }, { "a": "Paprika", "tier": 2 }, { "a": "Saffron", "tier": 2 }, { "a": "Cardamom", "tier": 2 }, { "a": "Clove", "tier": 2 },
+        { "a": "Coriander seed", "alias": ["Coriander"], "tier": 3 }, { "a": "Fenugreek", "tier": 3 }, { "a": "Star anise", "tier": 3 }, { "a": "Sumac", "tier": 3 }, { "a": "Mace", "tier": 3 }, { "a": "Caraway", "tier": 3 }, { "a": "Fennel seed", "tier": 3 },
+        { "a": "Asafoetida", "alias": ["Hing"], "tier": 4 }, { "a": "Ajwain", "tier": 4 }, { "a": "Nigella seed", "alias": ["Kalonji"], "tier": 4 }, { "a": "Amchur", "alias": ["Mango powder"], "tier": 4 }, { "a": "Galangal", "tier": 4 }, { "a": "Grains of paradise", "tier": 4 }, { "a": "Long pepper", "tier": 4 },
+        { "a": "Sichuan pepper", "alias": ["Szechuan pepper"], "tier": 5 }, { "a": "Mahlab", "tier": 5 }, { "a": "Juniper berry", "tier": 5 }, { "a": "Allspice", "tier": 5 }, { "a": "Wattleseed", "tier": 5 }, { "a": "Cubeb", "tier": 5 },
+        { "a": "Sansho", "tier": 6 }, { "a": "Dukkah", "tier": 6 }, { "a": "Ras el hanout", "alias": ["Ras al hanout"], "tier": 6 }, { "a": "Baharat", "tier": 6 }, { "a": "Berbere", "tier": 6 }, { "a": "Vadouvan", "tier": 6 }
+      ]
+    },
+    {
+      "id": "board-game", "text": "Name a board game.", "category": "games",
+      "answers": [
+        { "a": "Monopoly", "tier": 1 }, { "a": "Chess", "tier": 1 }, { "a": "Scrabble", "tier": 1 }, { "a": "Battleship", "tier": 1 }, { "a": "Checkers", "alias": ["Draughts"], "tier": 1 },
+        { "a": "Clue", "alias": ["Cluedo"], "tier": 2 }, { "a": "Risk", "tier": 2 }, { "a": "Trivial Pursuit", "tier": 2 }, { "a": "Connect Four", "tier": 2 }, { "a": "Yahtzee", "tier": 2 }, { "a": "Jenga", "tier": 2 },
+        { "a": "Pictionary", "tier": 3 }, { "a": "Boggle", "tier": 3 }, { "a": "Othello", "tier": 3 }, { "a": "Mastermind", "tier": 3 }, { "a": "Guess Who", "tier": 3 }, { "a": "Stratego", "tier": 3 }, { "a": "Backgammon", "tier": 3 },
+        { "a": "Go", "tier": 4 }, { "a": "Mancala", "tier": 4 }, { "a": "Carcassonne", "tier": 4 }, { "a": "Ticket to Ride", "tier": 4 }, { "a": "Catan", "alias": ["Settlers of Catan"], "tier": 4 }, { "a": "Pandemic", "tier": 4 }, { "a": "Azul", "tier": 4 },
+        { "a": "Hive", "tier": 5 }, { "a": "Tichu", "tier": 5 }, { "a": "Dominion", "tier": 5 }, { "a": "Puerto Rico", "tier": 5 }, { "a": "Agricola", "tier": 5 }, { "a": "Mahjong", "alias": ["Mah Jongg"], "tier": 5 },
+        { "a": "Tsuro", "tier": 6 }, { "a": "Quoridor", "tier": 6 }, { "a": "Dixit", "tier": 6 }, { "a": "Tak", "tier": 6 }, { "a": "Hnefatafl", "tier": 6 }, { "a": "Senet", "tier": 6 }
+      ]
+    },
+    {
+      "id": "dog-breed", "text": "Name a dog breed.", "category": "animals",
+      "answers": [
+        { "a": "Labrador", "alias": ["Labrador retriever"], "tier": 1 }, { "a": "Poodle", "tier": 1 }, { "a": "Beagle", "tier": 1 }, { "a": "Bulldog", "tier": 1 }, { "a": "German shepherd", "alias": ["Alsatian"], "tier": 1 },
+        { "a": "Dachshund", "tier": 2 }, { "a": "Boxer", "tier": 2 }, { "a": "Chihuahua", "tier": 2 }, { "a": "Husky", "alias": ["Siberian husky"], "tier": 2 }, { "a": "Corgi", "tier": 2 }, { "a": "Dalmatian", "tier": 2 },
+        { "a": "Shih tzu", "tier": 3 }, { "a": "Border collie", "tier": 3 }, { "a": "Rottweiler", "tier": 3 }, { "a": "Great Dane", "tier": 3 }, { "a": "Pug", "tier": 3 }, { "a": "Shetland sheepdog", "tier": 3 },
+        { "a": "Basset hound", "tier": 4 }, { "a": "Vizsla", "tier": 4 }, { "a": "Weimaraner", "tier": 4 }, { "a": "Whippet", "tier": 4 }, { "a": "Saluki", "tier": 4 }, { "a": "Akita", "tier": 4 },
+        { "a": "Lagotto romagnolo", "tier": 5 }, { "a": "Kerry blue terrier", "tier": 5 }, { "a": "Otterhound", "tier": 5 }, { "a": "Harrier", "tier": 5 }, { "a": "Keeshond", "tier": 5 }, { "a": "Komondor", "tier": 5 },
+        { "a": "Azawakh", "tier": 6 }, { "a": "Sloughi", "tier": 6 }, { "a": "Mudi", "tier": 6 }, { "a": "Lundehund", "alias": ["Norwegian Lundehund"], "tier": 6 }, { "a": "Xoloitzcuintli", "alias": ["Xolo"], "tier": 6 }, { "a": "Thai Ridgeback", "tier": 6 }
+      ]
+    },
+    {
+      "id": "bone", "text": "Name a bone in the human body.", "category": "science",
+      "answers": [
+        { "a": "Skull", "tier": 1 }, { "a": "Rib", "tier": 1 }, { "a": "Spine", "alias": ["Backbone"], "tier": 1 }, { "a": "Femur", "tier": 1 }, { "a": "Kneecap", "alias": ["Patella"], "tier": 1 },
+        { "a": "Humerus", "tier": 2 }, { "a": "Pelvis", "tier": 2 }, { "a": "Collarbone", "alias": ["Clavicle"], "tier": 2 }, { "a": "Shoulder blade", "alias": ["Scapula"], "tier": 2 }, { "a": "Jawbone", "alias": ["Mandible"], "tier": 2 }, { "a": "Tailbone", "alias": ["Coccyx"], "tier": 2 },
+        { "a": "Ulna", "tier": 3 }, { "a": "Radius", "tier": 3 }, { "a": "Tibia", "tier": 3 }, { "a": "Fibula", "tier": 3 }, { "a": "Sternum", "alias": ["Breastbone"], "tier": 3 }, { "a": "Hip bone", "alias": ["Ilium"], "tier": 3 },
+        { "a": "Stirrup", "alias": ["Stapes"], "tier": 4 }, { "a": "Anvil", "alias": ["Incus"], "tier": 4 }, { "a": "Hammer", "alias": ["Malleus"], "tier": 4 }, { "a": "Hyoid", "tier": 4 }, { "a": "Talus", "tier": 4 }, { "a": "Scaphoid", "tier": 4 },
+        { "a": "Cuboid", "tier": 5 }, { "a": "Trapezium", "tier": 5 }, { "a": "Pisiform", "tier": 5 }, { "a": "Lunate", "tier": 5 }, { "a": "Calcaneus", "alias": ["Heel bone"], "tier": 5 }, { "a": "Vomer", "tier": 5 },
+        { "a": "Sesamoid", "tier": 6 }, { "a": "Ethmoid", "tier": 6 }, { "a": "Zygomatic", "alias": ["Cheekbone"], "tier": 6 }, { "a": "Palatine", "tier": 6 }, { "a": "Lacrimal", "alias": ["Tear bone"], "tier": 6 }, { "a": "Pterygoid", "tier": 6 }
+      ]
+    },
+    {
+      "id": "element", "text": "Name a chemical element.", "category": "science",
+      "answers": [
+        { "a": "Oxygen", "tier": 1 }, { "a": "Gold", "tier": 1 }, { "a": "Iron", "tier": 1 }, { "a": "Carbon", "tier": 1 }, { "a": "Hydrogen", "tier": 1 },
+        { "a": "Helium", "tier": 2 }, { "a": "Silver", "tier": 2 }, { "a": "Copper", "tier": 2 }, { "a": "Sodium", "tier": 2 }, { "a": "Nitrogen", "tier": 2 }, { "a": "Neon", "tier": 2 },
+        { "a": "Lead", "tier": 3 }, { "a": "Mercury", "tier": 3 }, { "a": "Tin", "tier": 3 }, { "a": "Zinc", "tier": 3 }, { "a": "Calcium", "tier": 3 }, { "a": "Uranium", "tier": 3 },
+        { "a": "Platinum", "tier": 4 }, { "a": "Potassium", "tier": 4 }, { "a": "Argon", "tier": 4 }, { "a": "Radon", "tier": 4 }, { "a": "Iodine", "tier": 4 }, { "a": "Chlorine", "tier": 4 },
+        { "a": "Tungsten", "alias": ["Wolfram"], "tier": 5 }, { "a": "Cobalt", "tier": 5 }, { "a": "Cesium", "alias": ["Caesium"], "tier": 5 }, { "a": "Osmium", "tier": 5 }, { "a": "Iridium", "tier": 5 }, { "a": "Germanium", "tier": 5 },
+        { "a": "Rhenium", "tier": 6 }, { "a": "Gallium", "tier": 6 }, { "a": "Lutetium", "tier": 6 }, { "a": "Thallium", "tier": 6 }, { "a": "Promethium", "tier": 6 }, { "a": "Hassium", "tier": 6 }
+      ]
+    },
+    {
+      "id": "instrument", "text": "Name a musical instrument.", "category": "music",
+      "answers": [
+        { "a": "Piano", "tier": 1 }, { "a": "Guitar", "tier": 1 }, { "a": "Drum", "tier": 1 }, { "a": "Violin", "tier": 1 }, { "a": "Trumpet", "tier": 1 },
+        { "a": "Flute", "tier": 2 }, { "a": "Saxophone", "alias": ["Sax"], "tier": 2 }, { "a": "Clarinet", "tier": 2 }, { "a": "Harp", "tier": 2 }, { "a": "Accordion", "tier": 2 }, { "a": "Trombone", "tier": 2 },
+        { "a": "Cello", "tier": 3 }, { "a": "Oboe", "tier": 3 }, { "a": "Tuba", "tier": 3 }, { "a": "Ukulele", "alias": ["Uke"], "tier": 3 }, { "a": "Banjo", "tier": 3 }, { "a": "Bagpipes", "tier": 3 },
+        { "a": "Mandolin", "tier": 4 }, { "a": "Harmonica", "tier": 4 }, { "a": "Xylophone", "tier": 4 }, { "a": "Glockenspiel", "tier": 4 }, { "a": "Bassoon", "tier": 4 }, { "a": "Triangle", "tier": 4 },
+        { "a": "Theremin", "tier": 5 }, { "a": "Sitar", "tier": 5 }, { "a": "Didgeridoo", "tier": 5 }, { "a": "Balalaika", "tier": 5 }, { "a": "Marimba", "tier": 5 }, { "a": "Ocarina", "tier": 5 },
+        { "a": "Hurdy-gurdy", "tier": 6 }, { "a": "Kalimba", "tier": 6 }, { "a": "Shakuhachi", "tier": 6 }, { "a": "Serpent", "tier": 6 }, { "a": "Crumhorn", "tier": 6 }, { "a": "Sackbut", "tier": 6 }
+      ]
+    },
+    {
+      "id": "cheese", "text": "Name a type of cheese.", "category": "food",
+      "answers": [
+        { "a": "Cheddar", "tier": 1 }, { "a": "Mozzarella", "tier": 1 }, { "a": "Gouda", "tier": 1 }, { "a": "Brie", "tier": 1 }, { "a": "Parmesan", "alias": ["Parmigiano"], "tier": 1 },
+        { "a": "Feta", "tier": 2 }, { "a": "Swiss", "tier": 2 }, { "a": "Camembert", "tier": 2 }, { "a": "Ricotta", "tier": 2 }, { "a": "Gruyère", "tier": 2 }, { "a": "Halloumi", "tier": 2 },
+        { "a": "Provolone", "tier": 3 }, { "a": "Stilton", "tier": 3 }, { "a": "Manchego", "tier": 3 }, { "a": "Roquefort", "tier": 3 }, { "a": "Edam", "tier": 3 }, { "a": "Monterey Jack", "alias": ["Jack"], "tier": 3 },
+        { "a": "Gorgonzola", "tier": 4 }, { "a": "Havarti", "tier": 4 }, { "a": "Pecorino", "tier": 4 }, { "a": "Emmental", "tier": 4 }, { "a": "Asiago", "tier": 4 }, { "a": "Taleggio", "tier": 4 },
+        { "a": "Comté", "tier": 5 }, { "a": "Époisses", "tier": 5 }, { "a": "Reblochon", "tier": 5 }, { "a": "Cotija", "tier": 5 }, { "a": "Paneer", "tier": 5 }, { "a": "Mascarpone", "tier": 5 },
+        { "a": "Caciocavallo", "tier": 6 }, { "a": "Quark", "tier": 6 }, { "a": "Vacherin", "tier": 6 }, { "a": "Cantal", "tier": 6 }, { "a": "Morbier", "tier": 6 }, { "a": "Bel Paese", "tier": 6 }
+      ]
+    },
+    {
+      "id": "european-capital", "text": "Name a capital city in Europe.", "category": "geography",
+      "answers": [
+        { "a": "Paris", "tier": 1 }, { "a": "London", "tier": 1 }, { "a": "Rome", "tier": 1 }, { "a": "Berlin", "tier": 1 }, { "a": "Madrid", "tier": 1 },
+        { "a": "Lisbon", "tier": 2 }, { "a": "Vienna", "tier": 2 }, { "a": "Athens", "tier": 2 }, { "a": "Dublin", "tier": 2 }, { "a": "Amsterdam", "tier": 2 }, { "a": "Prague", "tier": 2 },
+        { "a": "Budapest", "tier": 3 }, { "a": "Warsaw", "tier": 3 }, { "a": "Oslo", "tier": 3 }, { "a": "Stockholm", "tier": 3 }, { "a": "Helsinki", "tier": 3 }, { "a": "Copenhagen", "tier": 3 },
+        { "a": "Bratislava", "tier": 4 }, { "a": "Ljubljana", "tier": 4 }, { "a": "Zagreb", "tier": 4 }, { "a": "Riga", "tier": 4 }, { "a": "Tallinn", "tier": 4 }, { "a": "Vilnius", "tier": 4 },
+        { "a": "Valletta", "tier": 5 }, { "a": "Chișinău", "alias": ["Chisinau"], "tier": 5 }, { "a": "Andorra la Vella", "alias": ["Andorra"], "tier": 5 }, { "a": "Bern", "alias": ["Berne"], "tier": 5 }, { "a": "Sarajevo", "tier": 5 }, { "a": "Podgorica", "tier": 5 },
+        { "a": "Skopje", "tier": 6 }, { "a": "Tirana", "tier": 6 }, { "a": "Pristina", "tier": 6 }, { "a": "Monaco", "tier": 6 }, { "a": "Nicosia", "tier": 6 }, { "a": "Vaduz", "tier": 6 }
+      ]
+    },
+    {
+      "id": "famous-painting", "text": "Name a famous painting.", "category": "art",
+      "answers": [
+        { "a": "Mona Lisa", "alias": ["La Gioconda"], "tier": 1 }, { "a": "Starry Night", "alias": ["The Starry Night"], "tier": 1 }, { "a": "The Scream", "tier": 1 }, { "a": "Sunflowers", "tier": 1 }, { "a": "The Kiss", "tier": 1 },
+        { "a": "Girl with a Pearl Earring", "tier": 2 }, { "a": "Guernica", "tier": 2 }, { "a": "The Birth of Venus", "tier": 2 }, { "a": "American Gothic", "tier": 2 }, { "a": "The Night Watch", "tier": 2 }, { "a": "Water Lilies", "tier": 2 },
+        { "a": "The Persistence of Memory", "tier": 3 }, { "a": "The Great Wave off Kanagawa", "tier": 3 }, { "a": "Las Meninas", "tier": 3 }, { "a": "Nighthawks", "tier": 3 }, { "a": "Christina's World", "tier": 3 }, { "a": "Whistler's Mother", "tier": 3 },
+        { "a": "The Garden of Earthly Delights", "tier": 4 }, { "a": "Liberty Leading the People", "tier": 4 }, { "a": "Olympia", "tier": 4 }, { "a": "The Hay Wain", "tier": 4 }, { "a": "Arnolfini Portrait", "tier": 4 }, { "a": "Les Demoiselles d'Avignon", "tier": 4 },
+        { "a": "Lady with an Ermine", "tier": 5 }, { "a": "Judith Beheading Holofernes", "tier": 5 }, { "a": "The Ambassadors", "tier": 5 }, { "a": "Saturn Devouring His Son", "tier": 5 }, { "a": "Wanderer above the Sea of Fog", "tier": 5 }, { "a": "Bathers at Asnières", "tier": 5 },
+        { "a": "Impression Sunrise", "tier": 6 }, { "a": "The Anatomy Lesson of Dr Nicolaes Tulp", "tier": 6 }, { "a": "Ophelia", "tier": 6 }, { "a": "The Last Judgment", "tier": 6 }, { "a": "Madonna of the Rocks", "tier": 6 }, { "a": "Ecce Homo", "tier": 6 }
+      ]
+    },
+    {
+      "id": "citrus-fruit", "text": "Name a citrus fruit.", "category": "food",
+      "answers": [
+        { "a": "Orange", "tier": 1 }, { "a": "Lemon", "tier": 1 }, { "a": "Lime", "tier": 1 }, { "a": "Grapefruit", "tier": 1 }, { "a": "Mandarin", "tier": 1 },
+        { "a": "Tangerine", "tier": 2 }, { "a": "Clementine", "tier": 2 }, { "a": "Kumquat", "tier": 2 }, { "a": "Satsuma", "tier": 2 }, { "a": "Pomelo", "tier": 2 }, { "a": "Citron", "tier": 2 },
+        { "a": "Blood orange", "tier": 3 }, { "a": "Bergamot", "tier": 3 }, { "a": "Yuzu", "tier": 3 }, { "a": "Key lime", "tier": 3 }, { "a": "Ugli fruit", "tier": 3 }, { "a": "Calamondin", "tier": 3 },
+        { "a": "Kaffir lime", "alias": ["Makrut lime"], "tier": 4 }, { "a": "Sudachi", "tier": 4 }, { "a": "Finger lime", "tier": 4 }, { "a": "Buddha's hand", "tier": 4 }, { "a": "Etrog", "tier": 4 }, { "a": "Rangpur", "tier": 4 },
+        { "a": "Sour orange", "tier": 5 }, { "a": "Trifoliate orange", "tier": 5 }, { "a": "Papeda", "tier": 5 }, { "a": "Kabosu", "tier": 5 }, { "a": "Sweet lime", "tier": 5 }, { "a": "Oroblanco", "tier": 5 },
+        { "a": "Limequat", "tier": 6 }, { "a": "Citrange", "tier": 6 }, { "a": "Ichang papeda", "tier": 6 }, { "a": "Rough lemon", "tier": 6 }, { "a": "Jambhiri", "tier": 6 }, { "a": "Sweetie", "tier": 6 }
+      ]
+    }
+  ]
+}
