@@ -31,6 +31,8 @@ const SECURITY_HEADERS = {
   'strict-transport-security': 'max-age=31536000',
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
+  // geolocation stays allowed: the map's "near me" uses it
+  'permissions-policy': 'camera=(), microphone=(), payment=()',
   'content-security-policy': CSP,
 };
 

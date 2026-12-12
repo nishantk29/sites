@@ -1,0 +1,11 @@
+{
+  "known": [
+    { "app": "games/bluff-dice", "missing": ["Strict-Transport-Security", "X-Content-Type-Options nosniff", "Referrer-Policy", "Content-Security-Policy frame-ancestors"], "reason": "No worker or _headers sets headers; it is served as static assets with the Cloudflare defaults." },
+    { "app": "games/clue-board", "missing": ["Strict-Transport-Security", "X-Content-Type-Options nosniff", "Referrer-Policy", "Content-Security-Policy frame-ancestors"], "reason": "No worker or _headers sets headers; it is served as static assets with the Cloudflare defaults." },
+    { "app": "games/imposter-night", "missing": ["Strict-Transport-Security", "X-Content-Type-Options nosniff", "Referrer-Policy", "Content-Security-Policy frame-ancestors"], "reason": "No worker or _headers sets headers; it is served as static assets with the Cloudflare defaults." },
+    { "app": "games/last-letter", "missing": ["Strict-Transport-Security", "X-Content-Type-Options nosniff", "Referrer-Policy", "Content-Security-Policy frame-ancestors"], "reason": "No worker or _headers sets headers; it is served as static assets with the Cloudflare defaults." },
+    { "app": "games/mafia-night", "missing": ["Strict-Transport-Security", "X-Content-Type-Options nosniff", "Referrer-Policy", "Content-Security-Policy frame-ancestors"], "reason": "public/_headers only sets caching; the security headers are not set anywhere yet." },
+    { "app": "games/table-questions", "missing": ["Strict-Transport-Security", "X-Content-Type-Options nosniff", "Referrer-Policy", "Content-Security-Policy frame-ancestors"], "reason": "No worker or _headers sets headers; it is served as static assets with the Cloudflare defaults." },
+    { "app": "games/two-truths", "missing": ["Strict-Transport-Security", "X-Content-Type-Options nosniff", "Referrer-Policy", "Content-Security-Policy frame-ancestors"], "reason": "No worker or _headers sets headers; it is served as static assets with the Cloudflare defaults." }
+  ]
+}
