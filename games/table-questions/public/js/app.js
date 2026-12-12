@@ -92,12 +92,14 @@ function startScreen() {
     secondary: [
       ...(resuming ? [{ label: 'Start new game', act: 'new', note: 'Starts over. The game in progress is lost.' }] : []),
       { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and answers on their own phone.' },
+      { label: 'Join a game', act: 'online-join' },
       { label: 'Saved questions', act: 'saved' },
     ],
   }), 'text/html').body.firstElementChild);
   main.querySelectorAll('[data-act="new"]').forEach((b) => b.addEventListener('click', () => visit('setup')));
   main.querySelector('[data-act="resume"]')?.addEventListener('click', resume);
   main.querySelector('[data-act="online"]').addEventListener('click', () => online.open());
+  main.querySelector('[data-act="online-join"]').addEventListener('click', () => online.open({ join: true }));
   main.querySelector('[data-act="saved"]').addEventListener('click', () => visit('saved'));
   return [main];
 }

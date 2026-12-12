@@ -13,6 +13,7 @@ const SETTINGS = ['fx', 'buzz', 'sound', 'awake'];
 
 let showing = false;
 let linkCode = null;
+let joinOnly = false; // the Join a game button opens the join form alone
 let menu = false;
 let shownKey = '';
 let draft = { round: 0, statements: ['', '', ''], lie: null };
@@ -55,6 +56,7 @@ const bottom = (...kids) => h('div', { class: 'bottom' }, kids);
 function close() {
   showing = false;
   linkCode = null;
+  joinOnly = false;
   menu = false;
   shownKey = '';
   stopClock();
@@ -75,11 +77,11 @@ function entry() {
   }
   return frame(
     h('section', { class: 'f-hero hero' },
-      h('h2', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, linkCode ? 'Join a game' : 'Play on everyone’s phones'),
+      h('h2', { class: 'wordmark', tabindex: '-1', 'data-title': '' }, linkCode || joinOnly ? 'Join a game' : 'Play on everyone’s phones'),
       h('p', { class: 'lede' }, linkCode
         ? 'Type your name to join. You vote on your own phone.'
-        : 'Host a game, then everyone joins with the room code. Each guesser votes on their own phone, and the phone keeps score.')),
-    roomsScreen(client, { code: linkCode, onBack: () => { client.pause(); close(); }, hostNote: 'You play too. Everyone needs an internet connection.' }));
+        : joinOnly ? 'Type the room code from the Host’s screen, then your name.' : 'Share the room code with everyone. Each guesser votes on their own phone, and the phone keeps score.')),
+    roomsScreen(client, { code: linkCode, mode: joinOnly ? 'join' : 'host', onBack: () => { client.pause(); close(); }, hostNote: 'You play too. Everyone needs an internet connection.' }));
 }
 
 function radios(legend, name, options, current, onPick) {
@@ -412,8 +414,9 @@ export const online = {
       client.resume().then((back) => { if (back) { showing = true; hooks.show(); } });
     }
   },
-  open() {
+  open({ join = false } = {}) {
     showing = true;
+    joinOnly = join;
     menu = false;
     hooks.show();
   },
