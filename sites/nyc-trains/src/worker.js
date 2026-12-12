@@ -8,6 +8,7 @@ import { FEEDS } from './lib/feeds.js';
 import stationsFile from '../public/data/stations.json';
 import linesFile from '../public/data/lines.json';
 import names from './data/stop-names.json';
+import { CSP } from './lib/csp.js';
 import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
 const STATIONS = new Map(stationsFile.stations.map((s) => [s.id, s]));
@@ -30,7 +31,7 @@ const SECURITY_HEADERS = {
   'strict-transport-security': 'max-age=31536000',
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
-  'content-security-policy': "frame-ancestors 'none'",
+  'content-security-policy': CSP,
 };
 
 export default {
