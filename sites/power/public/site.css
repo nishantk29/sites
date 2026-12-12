@@ -65,6 +65,8 @@
 .note,.method p{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
 .method{gap:var(--s3)}
 .method a,.src,.det a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
+.note + table{margin-top:var(--s3)}
 
 .inputs{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:var(--card-pad);background:var(--surface);
   border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
