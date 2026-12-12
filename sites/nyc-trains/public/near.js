@@ -38,10 +38,12 @@ export function initNearby(ctx) {
       const saved = ctx.saved(s.id);
       const where = twins.has(s.name) ? `, ${esc(ctx.linesText(s))}` : '';
       const dist = d != null ? ` <span class="near-d">${distanceText(d)}</span>` : '';
+      // The closest station is the first row when the list is sorted by distance (d is null for a search).
+      const nearest = n === 1 && d != null ? '<span class="pick-nearest">Nearest</span>' : '';
       return `<li class="pick-row near-row" data-id="${esc(s.id)}">
         <button type="button" class="pick near" data-add="${esc(s.id)}" ${saved || full ? 'disabled' : ''}>
           <span class="near-n" aria-hidden="true">${n}</span>
-          <span class="near-text"><span class="pick-name">${esc(s.name)}</span> <span class="pick-sys">${SYS_WORD[s.sys] || ''}${where}${dist}</span></span>
+          <span class="near-text">${nearest}<span class="pick-name">${esc(s.name)}</span> <span class="pick-sys">${SYS_WORD[s.sys] || ''}${where}${dist}</span></span>
           ${saved ? '<span class="pick-state">Saved</span>' : ''}
         </button>
         <div class="pick-lines">${ctx.bullets(s).join('')}</div>

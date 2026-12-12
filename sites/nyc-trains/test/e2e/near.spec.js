@@ -41,6 +41,13 @@ test.describe('with location allowed', () => {
     const rows = picker.locator('.near-row');
     await expect(rows.first()).toBeVisible();
     await expect(rows.first()).toContainText('DeKalb Av');
+    // The closest station is labelled in words, not by its colour; the key sits under the map.
+    await expect(rows.first().locator('.pick-nearest')).toHaveText('Nearest');
+    await expect(rows.nth(1).locator('.pick-nearest')).toHaveCount(0);
+    for (const word of ['Subway', 'LIRR', 'PATH']) await expect(picker.locator('svg.map + .picker-legend')).toContainText(word);
+    // The bullets share the station's line when they fit: they start in the top half of the row.
+    const rowBox = await rows.first().locator('button.near').boundingBox(), bulletBox = await rows.first().locator('.pick-lines').boundingBox();
+    expect(bulletBox.y).toBeLessThan(rowBox.y + rowBox.height / 2);
     await expect(rows.first()).toContainText(/\d+ ft/);
     await expect(picker.locator('svg.map .mk')).toHaveCount(await rows.count());
     await expect(picker.locator('svg.map')).toHaveAttribute('aria-label', /Map of \d+ stations near you\. The list below/);
