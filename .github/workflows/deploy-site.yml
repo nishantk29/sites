@@ -18,6 +18,7 @@ on:
           - front-page
           - manuals
           - nyc-trains
+          - power
           - promise-tracker
           - reelmap
           - sites-hub

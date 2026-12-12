@@ -1,0 +1,1083 @@
+{
+ "checked": "2026-12-12",
+ "defaults": {
+  "rate": "fin.default",
+  "life": "life.pjm",
+  "gas": "gas.henryhub"
+ },
+ "cases": {
+  "ccgt": {
+   "name": "Combined cycle (CCGT)",
+   "gas": true,
+   "pjm": {
+    "capex": [
+     "capex.ccgt.pjme.eia",
+     "capex.ccgt.pjmw.eia",
+     "capex.ccgt.pjmc.eia",
+     "capex.ccgt.pjmd.eia",
+     "capex.ccgt.pjm.brattle_lo",
+     "capex.ccgt.pjm.brattle_hi"
+    ],
+    "fom": [
+     "fom.ccgt.eia",
+     "fom.ccgt.pjm.pjm"
+    ],
+    "vom": "vom.ccgt.eia",
+    "hr": "hr.ccgt.eia",
+    "cf": "cf.ccgt.epm",
+    "net": "netcone.pjm.ccgt"
+   },
+   "ercot": {
+    "capex": [
+     "capex.ccgt.tre.eia",
+     "capex.ccgt.tre.modo"
+    ],
+    "fom": [
+     "fom.ccgt.eia"
+    ],
+    "vom": "vom.ccgt.eia",
+    "hr": "hr.ccgt.eia",
+    "cf": "cf.ccgt.epm",
+    "net": "netcone.ercot"
+   }
+  },
+  "ct": {
+   "name": "Simple cycle peaker (CT)",
+   "gas": true,
+   "pjm": {
+    "capex": [
+     "capex.ct.pjme.eia",
+     "capex.ct.pjmw.eia",
+     "capex.ct.pjmc.eia",
+     "capex.ct.pjmd.eia",
+     "capex.ct.pjm.brattle_lo",
+     "capex.ct.pjm.brattle_hi"
+    ],
+    "fom": [
+     "fom.ct.eia",
+     "fom.ct.pjm.pjm"
+    ],
+    "vom": "vom.ct.eia",
+    "hr": "hr.ct.eia",
+    "cf": "cf.ct.epm",
+    "net": "cone.pjm.net_ucap"
+   },
+   "ercot": {
+    "capex": [
+     "capex.ct.tre.eia",
+     "capex.ct.tre.modo",
+     "capex.ct.tre.brattle"
+    ],
+    "fom": [
+     "fom.ct.eia",
+     "fom.ct.tre.brattle"
+    ],
+    "vom": "vom.ct.eia",
+    "hr": "hr.ct.eia",
+    "cf": "cf.ct.epm",
+    "net": "netcone.ercot"
+   }
+  },
+  "solar": {
+   "name": "Utility solar",
+   "gas": false,
+   "pjm": {
+    "capex": [
+     "capex.solar.pjme.eia",
+     "capex.solar.pjmw.eia",
+     "capex.solar.pjmc.eia",
+     "capex.solar.pjmd.eia"
+    ],
+    "fom": [
+     "fom.solar.eia"
+    ],
+    "vom": "vom.solar.eia",
+    "hr": null,
+    "cf": "cf.solar.epm",
+    "net": "netcone.pjm.solar"
+   },
+   "ercot": {
+    "capex": [
+     "capex.solar.tre.eia"
+    ],
+    "fom": [
+     "fom.solar.eia"
+    ],
+    "vom": "vom.solar.eia",
+    "hr": null,
+    "cf": "cf.solar.epm",
+    "net": "netcone.ercot"
+   }
+  },
+  "bess": {
+   "name": "4-hour battery storage",
+   "gas": false,
+   "pjm": {
+    "capex": [
+     "capex.bess.pjme.eia",
+     "capex.bess.pjmw.eia",
+     "capex.bess.pjmc.eia",
+     "capex.bess.pjmd.eia",
+     "capex.bess.pjm.brattle_lo",
+     "capex.bess.pjm.brattle_hi"
+    ],
+    "fom": [
+     "fom.bess.eia",
+     "fom.bess.pjm.pjm"
+    ],
+    "vom": "vom.bess.eia",
+    "hr": null,
+    "cf": "cf.bess",
+    "net": "netcone.pjm.bess"
+   },
+   "ercot": {
+    "capex": [
+     "capex.bess.tre.eia"
+    ],
+    "fom": [
+     "fom.bess.eia"
+    ],
+    "vom": "vom.bess.eia",
+    "hr": null,
+    "cf": "cf.bess",
+    "net": "netcone.ercot"
+   }
+  }
+ },
+ "figures": {
+  "capex.ccgt.tre.eia": {
+   "id": "capex.ccgt.tre.eia",
+   "label": "Overnight capital cost, combined cycle, multi-shaft, Texas (ERCOT)",
+   "value": 930,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.ccgt.pjme.eia": {
+   "id": "capex.ccgt.pjme.eia",
+   "label": "Overnight capital cost, combined cycle, multi-shaft, PJM East",
+   "value": 1138,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.ccgt.pjmw.eia": {
+   "id": "capex.ccgt.pjmw.eia",
+   "label": "Overnight capital cost, combined cycle, multi-shaft, PJM West",
+   "value": 1002,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.ccgt.pjmc.eia": {
+   "id": "capex.ccgt.pjmc.eia",
+   "label": "Overnight capital cost, combined cycle, multi-shaft, PJM ComEd",
+   "value": 1262,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.ccgt.pjmd.eia": {
+   "id": "capex.ccgt.pjmd.eia",
+   "label": "Overnight capital cost, combined cycle, multi-shaft, PJM Dominion",
+   "value": 1044,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.ct.tre.eia": {
+   "id": "capex.ct.tre.eia",
+   "label": "Overnight capital cost, simple cycle, industrial frame, Texas (ERCOT)",
+   "value": 1033,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.ct.pjme.eia": {
+   "id": "capex.ct.pjme.eia",
+   "label": "Overnight capital cost, simple cycle, industrial frame, PJM East",
+   "value": 1272,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.ct.pjmw.eia": {
+   "id": "capex.ct.pjmw.eia",
+   "label": "Overnight capital cost, simple cycle, industrial frame, PJM West",
+   "value": 1131,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.ct.pjmc.eia": {
+   "id": "capex.ct.pjmc.eia",
+   "label": "Overnight capital cost, simple cycle, industrial frame, PJM ComEd",
+   "value": 1408,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.ct.pjmd.eia": {
+   "id": "capex.ct.pjmd.eia",
+   "label": "Overnight capital cost, simple cycle, industrial frame, PJM Dominion",
+   "value": 1170,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.solar.tre.eia": {
+   "id": "capex.solar.tre.eia",
+   "label": "Overnight capital cost, solar PV with tracking, Texas (ERCOT)",
+   "value": 1342,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.solar.pjme.eia": {
+   "id": "capex.solar.pjme.eia",
+   "label": "Overnight capital cost, solar PV with tracking, PJM East",
+   "value": 1623,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.solar.pjmw.eia": {
+   "id": "capex.solar.pjmw.eia",
+   "label": "Overnight capital cost, solar PV with tracking, PJM West",
+   "value": 1738,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.solar.pjmc.eia": {
+   "id": "capex.solar.pjmc.eia",
+   "label": "Overnight capital cost, solar PV with tracking, PJM ComEd",
+   "value": 1583,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.solar.pjmd.eia": {
+   "id": "capex.solar.pjmd.eia",
+   "label": "Overnight capital cost, solar PV with tracking, PJM Dominion",
+   "value": 1754,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.bess.tre.eia": {
+   "id": "capex.bess.tre.eia",
+   "label": "Overnight capital cost, four-hour battery storage, Texas (ERCOT)",
+   "value": 1500,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.bess.pjme.eia": {
+   "id": "capex.bess.pjme.eia",
+   "label": "Overnight capital cost, four-hour battery storage, PJM East",
+   "value": 1565,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.bess.pjmw.eia": {
+   "id": "capex.bess.pjmw.eia",
+   "label": "Overnight capital cost, four-hour battery storage, PJM West",
+   "value": 1513,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.bess.pjmc.eia": {
+   "id": "capex.bess.pjmc.eia",
+   "label": "Overnight capital cost, four-hour battery storage, PJM ComEd",
+   "value": 1626,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.bess.pjmd.eia": {
+   "id": "capex.bess.pjmd.eia",
+   "label": "Overnight capital cost, four-hour battery storage, PJM Dominion",
+   "value": 1538,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 4, total overnight capital costs by region, 2025 dollars. Before tax credits for solar and storage.",
+   "basis": "2025 dollars, overnight"
+  },
+  "capex.ccgt.pjm.brattle_lo": {
+   "id": "capex.ccgt.pjm.brattle_lo",
+   "label": "Overnight capital cost, combined cycle, PJM CONE area SWMAAC (lowest of five areas)",
+   "value": 1354,
+   "unit": "$/kW",
+   "source": "Brattle Group and Sargent & Lundy for PJM, affidavit in FERC docket ER26-455, Attachment E, Table 1 (final CONE results)",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf",
+   "date": "2025-11-07",
+   "tag": "Brattle for PJM",
+   "kind": "published",
+   "note": "Table 1, final CONE results, column Overnight Capital Cost, June 2028 online year.",
+   "basis": "nominal dollars for a 2028 online year, overnight"
+  },
+  "capex.ccgt.pjm.brattle_hi": {
+   "id": "capex.ccgt.pjm.brattle_hi",
+   "label": "Overnight capital cost, combined cycle, PJM CONE area ComEd (highest of five areas)",
+   "value": 1579,
+   "unit": "$/kW",
+   "source": "Brattle Group and Sargent & Lundy for PJM, affidavit in FERC docket ER26-455, Attachment E, Table 1 (final CONE results)",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf",
+   "date": "2025-11-07",
+   "tag": "Brattle for PJM",
+   "kind": "published",
+   "note": "Table 1, final CONE results, column Overnight Capital Cost, June 2028 online year.",
+   "basis": "nominal dollars for a 2028 online year, overnight"
+  },
+  "capex.ct.pjm.brattle_lo": {
+   "id": "capex.ct.pjm.brattle_lo",
+   "label": "Overnight capital cost, simple cycle, PJM CONE area SWMAAC (lowest of five areas)",
+   "value": 1235,
+   "unit": "$/kW",
+   "source": "Brattle Group and Sargent & Lundy for PJM, affidavit in FERC docket ER26-455, Attachment E, Table 1 (final CONE results)",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf",
+   "date": "2025-11-07",
+   "tag": "Brattle for PJM",
+   "kind": "published",
+   "note": "Table 1, final CONE results, column Overnight Capital Cost, June 2028 online year.",
+   "basis": "nominal dollars for a 2028 online year, overnight"
+  },
+  "capex.ct.pjm.brattle_hi": {
+   "id": "capex.ct.pjm.brattle_hi",
+   "label": "Overnight capital cost, simple cycle, PJM CONE area ComEd (highest of five areas)",
+   "value": 1369,
+   "unit": "$/kW",
+   "source": "Brattle Group and Sargent & Lundy for PJM, affidavit in FERC docket ER26-455, Attachment E, Table 1 (final CONE results)",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf",
+   "date": "2025-11-07",
+   "tag": "Brattle for PJM",
+   "kind": "published",
+   "note": "Table 1, final CONE results, column Overnight Capital Cost, June 2028 online year.",
+   "basis": "nominal dollars for a 2028 online year, overnight"
+  },
+  "capex.bess.pjm.brattle_lo": {
+   "id": "capex.bess.pjm.brattle_lo",
+   "label": "Overnight capital cost, four-hour battery, PJM CONE area Rest of RTO (lowest of five areas)",
+   "value": 1750,
+   "unit": "$/kW",
+   "source": "Brattle Group and Sargent & Lundy for PJM, affidavit in FERC docket ER26-455, Attachment E, Table 1 (final CONE results)",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf",
+   "date": "2025-11-07",
+   "tag": "Brattle for PJM",
+   "kind": "published",
+   "note": "Table 1, final CONE results, column Overnight Capital Cost, June 2028 online year.",
+   "basis": "nominal dollars for a 2028 online year, overnight"
+  },
+  "capex.bess.pjm.brattle_hi": {
+   "id": "capex.bess.pjm.brattle_hi",
+   "label": "Overnight capital cost, four-hour battery, PJM CONE area ComEd (highest of five areas)",
+   "value": 1980,
+   "unit": "$/kW",
+   "source": "Brattle Group and Sargent & Lundy for PJM, affidavit in FERC docket ER26-455, Attachment E, Table 1 (final CONE results)",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf",
+   "date": "2025-11-07",
+   "tag": "Brattle for PJM",
+   "kind": "published",
+   "note": "Table 1, final CONE results, column Overnight Capital Cost, June 2028 online year.",
+   "basis": "nominal dollars for a 2028 online year, overnight"
+  },
+  "capex.ct.tre.brattle": {
+   "id": "capex.ct.tre.brattle",
+   "label": "Overnight capital cost, simple cycle H-class frame CT, 444 MW, Harris County Texas",
+   "value": 1843,
+   "unit": "$/kW",
+   "source": "Brattle Group and Sargent & Lundy for ERCOT, 2026 ERCOT CONE Study",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf",
+   "date": "2026-10-23",
+   "tag": "Brattle for ERCOT",
+   "kind": "published",
+   "note": "Executive summary: $1,843/kW overnight and $2,353/kW installed capital cost (July 2026 estimate).",
+   "basis": "2026 dollars, overnight"
+  },
+  "capex.ct.tre.modo": {
+   "id": "capex.ct.tre.modo",
+   "label": "Median overnight capital cost, frame CT, disclosed Texas projects, projected for a 2030 online year",
+   "value": 1359,
+   "unit": "$/kW",
+   "source": "Modo Energy, ERCOT: TEF yields its first live projects, but the turbine supply chain will limit gas buildout",
+   "url": "https://modoenergy.com/research/en/ercot-tef-gas-turbine-buildout-capex-2026",
+   "date": "2026-06-12",
+   "tag": "Modo Energy",
+   "kind": "published",
+   "note": "Key takeaways: frame CT median projected $1,359/kW (2030).",
+   "basis": "dollars of the source, projected 2030"
+  },
+  "capex.ccgt.tre.modo": {
+   "id": "capex.ccgt.tre.modo",
+   "label": "Median overnight capital cost, H and J class combined cycle, disclosed Texas projects",
+   "value": 1852,
+   "unit": "$/kW",
+   "source": "Modo Energy, ERCOT: TEF yields its first live projects, but the turbine supply chain will limit gas buildout",
+   "url": "https://modoenergy.com/research/en/ercot-tef-gas-turbine-buildout-capex-2026",
+   "date": "2026-06-12",
+   "tag": "Modo Energy",
+   "kind": "published",
+   "note": "Key takeaways: H/J-class CCGT moved from $898/kW to $1,852/kW. The summary does not state the dollar year.",
+   "basis": "dollars of the source, year not stated"
+  },
+  "fom.ccgt.eia": {
+   "id": "fom.ccgt.eia",
+   "label": "Fixed O&M, combined cycle, multi-shaft, national",
+   "value": 12.69,
+   "unit": "$/kW-year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3, cost and performance characteristics of new central station generating technologies, 2025 dollars.",
+   "basis": "2025 dollars"
+  },
+  "vom.ccgt.eia": {
+   "id": "vom.ccgt.eia",
+   "label": "Variable O&M, combined cycle, multi-shaft, national",
+   "value": 3.57,
+   "unit": "$/MWh",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3, 2025 dollars.",
+   "basis": "2025 dollars"
+  },
+  "fom.ct.eia": {
+   "id": "fom.ct.eia",
+   "label": "Fixed O&M, simple cycle, industrial frame, national",
+   "value": 7.18,
+   "unit": "$/kW-year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3, cost and performance characteristics of new central station generating technologies, 2025 dollars.",
+   "basis": "2025 dollars"
+  },
+  "vom.ct.eia": {
+   "id": "vom.ct.eia",
+   "label": "Variable O&M, simple cycle, industrial frame, national",
+   "value": 4.17,
+   "unit": "$/MWh",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3, 2025 dollars.",
+   "basis": "2025 dollars"
+  },
+  "fom.solar.eia": {
+   "id": "fom.solar.eia",
+   "label": "Fixed O&M, solar PV with tracking, national",
+   "value": 23.6,
+   "unit": "$/kW-year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3, cost and performance characteristics of new central station generating technologies, 2025 dollars.",
+   "basis": "2025 dollars"
+  },
+  "vom.solar.eia": {
+   "id": "vom.solar.eia",
+   "label": "Variable O&M, solar PV with tracking, national",
+   "value": 0,
+   "unit": "$/MWh",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3, 2025 dollars.",
+   "basis": "2025 dollars"
+  },
+  "fom.bess.eia": {
+   "id": "fom.bess.eia",
+   "label": "Fixed O&M, four-hour battery storage, national",
+   "value": 41.84,
+   "unit": "$/kW-year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3, cost and performance characteristics of new central station generating technologies, 2025 dollars.",
+   "basis": "2025 dollars"
+  },
+  "vom.bess.eia": {
+   "id": "vom.bess.eia",
+   "label": "Variable O&M, four-hour battery storage, national",
+   "value": 0,
+   "unit": "$/MWh",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3, 2025 dollars.",
+   "basis": "2025 dollars"
+  },
+  "fom.ccgt.pjm.pjm": {
+   "id": "fom.ccgt.pjm.pjm",
+   "label": "Fixed O&M, combined cycle, PJM reference plant",
+   "value": 47,
+   "unit": "$/kW-year",
+   "source": "PJM, Periodic Review of Default Gross CONE and Gross ACR Values, Markets and Reliability Committee, slide 12",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260819/20260819-item-01a---1-periodic-review-of-default-cone-and-acr-values---presentation.pdf",
+   "date": "2026-08-19",
+   "tag": "PJM review",
+   "kind": "published",
+   "note": "Description and cost by resource types, rows labelled approved Quadrennial Review; CT, CC and battery in 2028 dollars.",
+   "basis": "2028 dollars"
+  },
+  "fom.ct.pjm.pjm": {
+   "id": "fom.ct.pjm.pjm",
+   "label": "Fixed O&M, simple cycle, PJM reference plant",
+   "value": 25,
+   "unit": "$/kW-year",
+   "source": "PJM, Periodic Review of Default Gross CONE and Gross ACR Values, Markets and Reliability Committee, slide 12",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260819/20260819-item-01a---1-periodic-review-of-default-cone-and-acr-values---presentation.pdf",
+   "date": "2026-08-19",
+   "tag": "PJM review",
+   "kind": "published",
+   "note": "Description and cost by resource types, rows labelled approved Quadrennial Review; CT, CC and battery in 2028 dollars.",
+   "basis": "2028 dollars"
+  },
+  "fom.bess.pjm.pjm": {
+   "id": "fom.bess.pjm.pjm",
+   "label": "Fixed O&M, four-hour battery, PJM reference plant",
+   "value": 73,
+   "unit": "$/kW-year",
+   "source": "PJM, Periodic Review of Default Gross CONE and Gross ACR Values, Markets and Reliability Committee, slide 12",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260819/20260819-item-01a---1-periodic-review-of-default-cone-and-acr-values---presentation.pdf",
+   "date": "2026-08-19",
+   "tag": "PJM review",
+   "kind": "published",
+   "note": "Description and cost by resource types, rows labelled approved Quadrennial Review; CT, CC and battery in 2028 dollars.",
+   "basis": "2028 dollars"
+  },
+  "fom.ct.tre.brattle": {
+   "id": "fom.ct.tre.brattle",
+   "label": "Levelized fixed O&M, frame CT, Harris County Texas",
+   "value": 47,
+   "unit": "$/kW-year",
+   "source": "Brattle Group and Sargent & Lundy for ERCOT, 2026 ERCOT CONE Study",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf",
+   "date": "2026-10-23",
+   "tag": "Brattle for ERCOT",
+   "kind": "published",
+   "note": "Executive summary: levelized FOM is $47/kW-year (first-year about $52/kW-year, firm gas contract).",
+   "basis": "nominal dollars for a 2030 online year, levelized"
+  },
+  "hr.ccgt.eia": {
+   "id": "hr.ccgt.eia",
+   "label": "Heat rate, combined cycle, multi-shaft",
+   "value": 6226,
+   "unit": "Btu/kWh",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3."
+  },
+  "hr.ct.eia": {
+   "id": "hr.ct.eia",
+   "label": "Heat rate, simple cycle, industrial frame",
+   "value": 9142,
+   "unit": "Btu/kWh",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3."
+  },
+  "cf.ccgt.epm": {
+   "id": "cf.ccgt.epm",
+   "label": "Capacity factor, natural gas combined cycle fleet, 2025",
+   "value": 58.7,
+   "unit": "percent",
+   "source": "EIA, Electric Power Monthly, Table 6.07.A and 6.07.B, capacity factors, annual 2025 (United States)",
+   "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_a",
+   "date": "2026-11-24",
+   "tag": "EIA EPM, US average",
+   "kind": "published",
+   "note": "Table 6.07.A, annual 2025, natural gas, combined cycle. United States, not PJM or ERCOT."
+  },
+  "cf.ct.epm": {
+   "id": "cf.ct.epm",
+   "label": "Capacity factor, natural gas gas turbine fleet, 2025",
+   "value": 13.6,
+   "unit": "percent",
+   "source": "EIA, Electric Power Monthly, Table 6.07.A and 6.07.B, capacity factors, annual 2025 (United States)",
+   "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_a",
+   "date": "2026-11-24",
+   "tag": "EIA EPM, US average",
+   "kind": "published",
+   "note": "Table 6.07.A, annual 2025, natural gas, gas turbine. United States, not PJM or ERCOT."
+  },
+  "cf.solar.epm": {
+   "id": "cf.solar.epm",
+   "label": "Capacity factor, solar photovoltaic fleet, 2025",
+   "value": 24,
+   "unit": "percent",
+   "source": "EIA, Electric Power Monthly, Table 6.07.A and 6.07.B, capacity factors, annual 2025 (United States)",
+   "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_b",
+   "date": "2026-11-24",
+   "tag": "EIA EPM, US average",
+   "kind": "published",
+   "note": "Table 6.07.B, annual 2025, solar photovoltaic. United States, not PJM or ERCOT."
+  },
+  "cf.bess": {
+   "id": "cf.bess",
+   "label": "Capacity factor for a four-hour battery, one full cycle a day",
+   "value": 16.7,
+   "unit": "percent",
+   "kind": "estimate",
+   "source": "Estimate derived from a stated assumption",
+   "url": "https://power.hatethespurs.com/help/",
+   "date": "2026-12-12",
+   "tag": "One cycle a day",
+   "basis": "No public capacity factor for new storage was found. Assumes one full 4-hour discharge every day: 4 hours x 365 days / 8,760 hours = 16.7 percent. Charging cost is not included."
+  },
+  "cf.ccgt.pjm.local": {
+   "id": "cf.ccgt.pjm.local",
+   "label": "Capacity factor for a new combined cycle in PJM",
+   "value": null,
+   "unit": "percent",
+   "kind": "not found",
+   "searched": "Only the national fleet average was found."
+  },
+  "cf.ccgt.tre.local": {
+   "id": "cf.ccgt.tre.local",
+   "label": "Capacity factor for a new combined cycle in ERCOT",
+   "value": null,
+   "unit": "percent",
+   "kind": "not found",
+   "searched": "Only the national fleet average was found."
+  },
+  "gas.henryhub": {
+   "id": "gas.henryhub",
+   "label": "Henry Hub natural gas price, 2027 projected",
+   "value": 2.91,
+   "unit": "$/MMBtu",
+   "source": "EIA, Short-Term Energy Outlook, natural gas price at Henry Hub, 2027 projected",
+   "url": "https://www.eia.gov/outlooks/steo/report/natgas.php",
+   "date": "2026-12-08",
+   "tag": "EIA STEO",
+   "kind": "published",
+   "note": "Natural gas price at Henry Hub, 2027 projected, December 2026 outlook. Hub price only, no basis or transport to PJM or ERCOT."
+  },
+  "fin.default": {
+   "id": "fin.default",
+   "label": "Cost of capital, site default",
+   "value": 8,
+   "unit": "percent",
+   "source": "Site default",
+   "url": "https://power.hatethespurs.com/help/",
+   "date": "2026-12-12",
+   "kind": "my calculation",
+   "formula": "Chosen default, editable. Not a published figure.",
+   "tag": "Site default"
+  },
+  "fin.eia": {
+   "id": "fin.eia",
+   "label": "Cost of capital used by EIA, after-tax weighted average, 60 percent debt and 40 percent equity",
+   "value": 7.1,
+   "unit": "percent",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "New construction financing section: average discount rate 2025 to 2050."
+  },
+  "fin.pjm": {
+   "id": "fin.pjm",
+   "label": "After-tax weighted average cost of capital used for PJM CONE",
+   "value": 9.506,
+   "unit": "percent",
+   "source": "PJM, Periodic Review of Default Gross CONE and Gross ACR Values, Markets and Reliability Committee, slide 12",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260819/20260819-item-01a---1-periodic-review-of-default-cone-and-acr-values---presentation.pdf",
+   "date": "2026-08-19",
+   "tag": "PJM review",
+   "kind": "published",
+   "note": "Financial assumptions slide 11: ATWACC 9.506 percent, debt 55 percent, equity rate 16.0 percent."
+  },
+  "fin.ercot": {
+   "id": "fin.ercot",
+   "label": "After-tax weighted average cost of capital used for the ERCOT CONE study",
+   "value": 9.71,
+   "unit": "percent",
+   "source": "Brattle Group and Sargent & Lundy for ERCOT, 2026 ERCOT CONE Study",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf",
+   "date": "2026-10-23",
+   "tag": "Brattle for ERCOT",
+   "kind": "published",
+   "note": "Merchant ATWACC, 20-year life."
+  },
+  "life.pjm": {
+   "id": "life.pjm",
+   "label": "Expected economic life used for PJM CONE",
+   "value": 20,
+   "unit": "years",
+   "source": "PJM, Periodic Review of Default Gross CONE and Gross ACR Values, Markets and Reliability Committee, slide 12",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260819/20260819-item-01a---1-periodic-review-of-default-cone-and-acr-values---presentation.pdf",
+   "date": "2026-08-19",
+   "tag": "PJM review",
+   "kind": "published",
+   "note": "Financial assumptions slide 11."
+  },
+  "cone.pjm.gross": {
+   "id": "cone.pjm.gross",
+   "label": "PJM RTO gross CONE, reference resource (simple cycle), 2028/2029 delivery year",
+   "value": 223800,
+   "unit": "$/MW-year ICAP",
+   "source": "PJM, 2028/2029 RPM Base Residual Auction Planning Period Parameters, Table 3",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-report.pdf",
+   "date": "2026-05-12",
+   "tag": "PJM BRA parameters",
+   "kind": "published",
+   "note": "Table 3, RTO row, 2028/2029 BRA, Gross CONE ICAP terms.",
+   "basis": "nameplate (ICAP) terms"
+  },
+  "cone.pjm.eas": {
+   "id": "cone.pjm.eas",
+   "label": "PJM RTO energy and ancillary services revenue offset, 2028/2029",
+   "value": 129887,
+   "unit": "$/MW-year ICAP",
+   "source": "PJM, 2028/2029 RPM Base Residual Auction Planning Period Parameters, Table 3",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-report.pdf",
+   "date": "2026-05-12",
+   "tag": "PJM BRA parameters",
+   "kind": "published",
+   "note": "Table 3, RTO row, E&AS offset ICAP terms.",
+   "basis": "nameplate (ICAP) terms"
+  },
+  "cone.pjm.net_icap": {
+   "id": "cone.pjm.net_icap",
+   "label": "PJM RTO net CONE, 2028/2029, ICAP terms",
+   "value": 93913,
+   "unit": "$/MW-year ICAP",
+   "source": "PJM, 2028/2029 RPM Base Residual Auction Planning Period Parameters, Table 3",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-report.pdf",
+   "date": "2026-05-12",
+   "tag": "PJM BRA parameters",
+   "kind": "published",
+   "note": "Table 3, RTO row.",
+   "basis": "nameplate (ICAP) terms"
+  },
+  "cone.pjm.net_ucap": {
+   "id": "cone.pjm.net_ucap",
+   "label": "PJM RTO net CONE, 2028/2029, UCAP terms",
+   "value": 325.69,
+   "unit": "$/MW-day UCAP",
+   "source": "PJM, 2028/2029 RPM Base Residual Auction Planning Period Parameters, Table 3",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-report.pdf",
+   "date": "2026-05-12",
+   "tag": "PJM BRA parameters",
+   "kind": "published",
+   "note": "Table 3, RTO row, Net CONE UCAP terms. The reference resource is a simple cycle gas turbine (FERC order in docket ER26-455, 21 January 2026).",
+   "basis": "accredited (UCAP) terms, reference resource factor 79 percent"
+  },
+  "cone.pjm.price": {
+   "id": "cone.pjm.price",
+   "label": "PJM RTO capacity price cleared in the 2028/2029 auction",
+   "value": 325,
+   "unit": "$/MW-day UCAP",
+   "source": "PJM, 2028/2029 Base Residual Auction Report",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf",
+   "date": "2026-07-14",
+   "tag": "PJM BRA results",
+   "kind": "published",
+   "note": "Resource clearing price, RTO. The auction price cap is $325.00/MW-day.",
+   "dec": 2,
+   "basis": "accredited (UCAP) terms"
+  },
+  "cone.ercot.real": {
+   "id": "cone.ercot.real",
+   "label": "ERCOT gross CONE, frame CT, level-real, 2030 online year",
+   "value": 288,
+   "unit": "$/kW-year",
+   "source": "Brattle Group and Sargent & Lundy for ERCOT, 2026 ERCOT CONE Study",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf",
+   "date": "2026-10-23",
+   "tag": "Brattle for ERCOT",
+   "kind": "published",
+   "note": "Executive summary: $288/kW-year, 9.71 percent ATWACC, 20-year life, $1,869/kW escalated overnight cost.",
+   "basis": "nominal dollars for a 2030 online year, gross (no revenue offset)"
+  },
+  "cone.ercot.nominal": {
+   "id": "cone.ercot.nominal",
+   "label": "ERCOT gross CONE, frame CT, level-nominal, 2030 online year, about",
+   "value": 340,
+   "unit": "$/kW-year",
+   "source": "Brattle Group, Cost of New Entry Study for ERCOT finds higher costs and longer timelines (summary page)",
+   "url": "https://www.brattle.com/insights-events/publications/brattles-cost-of-new-entry-study-for-ercot-finds-higher-costs-and-longer-timelines-for-new-gas-fired-generation",
+   "date": "2026-11-20",
+   "tag": "Brattle summary",
+   "kind": "published",
+   "note": "Summary page: about $340/kW-year assuming constant nominal revenues over 20 years.",
+   "basis": "nominal dollars, gross (no revenue offset)"
+  },
+  "cone.ercot.puct": {
+   "id": "cone.ercot.puct",
+   "label": "ERCOT administrative CONE value adopted by the Public Utility Commission of Texas in July 2024",
+   "value": 140,
+   "unit": "$/kW-year",
+   "source": "Brattle Group and Sargent & Lundy for ERCOT, 2026 ERCOT CONE Study",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf",
+   "date": "2026-10-23",
+   "tag": "Brattle for ERCOT",
+   "kind": "published",
+   "note": "Current administrative CONE value, planning purposes.",
+   "basis": "2024 decision, gross"
+  },
+  "netcone.ercot": {
+   "id": "netcone.ercot",
+   "label": "ERCOT net CONE",
+   "value": null,
+   "unit": "$/MW-day",
+   "kind": "not found",
+   "searched": "ERCOT has no capacity market and publishes no energy and ancillary revenue offset. Brattle shows gross CONE only."
+  },
+  "netcone.pjm.ccgt": {
+   "id": "netcone.pjm.ccgt",
+   "label": "PJM net CONE for a combined cycle, 2028/2029",
+   "value": null,
+   "unit": "$/MW-day UCAP",
+   "kind": "not found",
+   "searched": "PJM approved only the simple cycle reference resource for 2028/2029. An April 2025 draft by Brattle showed other technologies but was superseded."
+  },
+  "netcone.pjm.solar": {
+   "id": "netcone.pjm.solar",
+   "label": "PJM net CONE for solar, 2028/2029",
+   "value": null,
+   "unit": "$/MW-day UCAP",
+   "kind": "not found",
+   "searched": "No approved figure found."
+  },
+  "netcone.pjm.bess": {
+   "id": "netcone.pjm.bess",
+   "label": "PJM net CONE for a four-hour battery, 2028/2029",
+   "value": null,
+   "unit": "$/MW-day UCAP",
+   "kind": "not found",
+   "searched": "No approved figure found. Brattle evaluated a battery but PJM kept the simple cycle as reference."
+  },
+  "deal.jack": {
+   "id": "deal.jack",
+   "label": "Recent Texas combined cycle acquisition (1.2 GW, existing plant), implied value, about",
+   "value": 1400,
+   "unit": "$/kW",
+   "source": "Utility Dive, article on a Texas and Northeast gas plant sale (quotes the seller's CEO on a 9 November 2026 earnings call)",
+   "url": "https://www.utilitydive.com/news/nrg-energy-gas-plants-ls-power-4b/874761/",
+   "date": "2026-11-16",
+   "tag": "Utility Dive",
+   "kind": "published",
+   "note": "Seller's CEO on the 9 November 2026 earnings call: implied value of approximately $1,400/kW for the plant. A statement by the seller, not an audited price.",
+   "basis": "purchase of an existing plant, nominal"
+  },
+  "deal.newbuild": {
+   "id": "deal.newbuild",
+   "label": "Stated cost of a large generator to develop 1.5 GW of new gas generation in Texas, just above",
+   "value": 1000,
+   "unit": "$/kW",
+   "source": "Utility Dive, article on a Texas and Northeast gas plant sale (quotes the seller's CEO on a 9 November 2026 earnings call)",
+   "url": "https://www.utilitydive.com/news/nrg-energy-gas-plants-ls-power-4b/874761/",
+   "date": "2026-11-16",
+   "tag": "Utility Dive",
+   "kind": "published",
+   "note": "Same call: just above $1,000/kW. A company statement, not an audited project cost.",
+   "basis": "company statement, nominal"
+  },
+  "proj.lonestar": {
+   "id": "proj.lonestar",
+   "label": "Texas utility simple cycle project, estimated overnight cost, online 2028",
+   "value": 1589,
+   "unit": "$/kW",
+   "source": "Brattle Group and Sargent & Lundy for ERCOT, 2026 ERCOT CONE Study",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf",
+   "date": "2026-10-23",
+   "tag": "Brattle for ERCOT",
+   "kind": "published",
+   "note": "Slide 18, escalated to July 2026 dollars.",
+   "basis": "2026 dollars, overnight"
+  },
+  "proj.chesterfield": {
+   "id": "proj.chesterfield",
+   "label": "Virginia utility simple cycle project, estimated overnight cost, online 2029",
+   "value": 1619,
+   "unit": "$/kW",
+   "source": "Brattle Group and Sargent & Lundy for ERCOT, 2026 ERCOT CONE Study",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf",
+   "date": "2026-10-23",
+   "tag": "Brattle for ERCOT",
+   "kind": "published",
+   "note": "Slide 18, escalated to July 2026 dollars.",
+   "basis": "2026 dollars, overnight"
+  },
+  "proj.valmy": {
+   "id": "proj.valmy",
+   "label": "Nevada utility simple cycle project, estimated overnight cost, online 2028",
+   "value": 1881,
+   "unit": "$/kW",
+   "source": "Brattle Group and Sargent & Lundy for ERCOT, 2026 ERCOT CONE Study",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf",
+   "date": "2026-10-23",
+   "tag": "Brattle for ERCOT",
+   "kind": "published",
+   "note": "Slide 18, escalated to July 2026 dollars.",
+   "basis": "2026 dollars, overnight"
+  },
+  "turbine.year": {
+   "id": "turbine.year",
+   "label": "Earliest online year for a gas plant that reserves turbines today",
+   "value": 2032,
+   "unit": "year",
+   "source": "Brattle Group and Sargent & Lundy for ERCOT, 2026 ERCOT CONE Study",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf",
+   "date": "2026-10-23",
+   "tag": "Brattle for ERCOT",
+   "kind": "published",
+   "note": "Slide 10: gas-fired plants that reserve turbines with OEMs today would not come online until 2032 or later.",
+   "basis": "Brattle statement"
+  },
+  "turbine.backlog": {
+   "id": "turbine.backlog",
+   "label": "Order backlog of the three large gas turbine makers, second quarter 2026",
+   "value": 246,
+   "unit": "GW",
+   "source": "Brattle Group and Sargent & Lundy for ERCOT, 2026 ERCOT CONE Study",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf",
+   "date": "2026-10-23",
+   "tag": "Brattle for ERCOT",
+   "kind": "published",
+   "note": "Slide 10 and 14: backlog 246 GW against annual production capacity of about 60 GW.",
+   "basis": "Brattle statement"
+  },
+  "turbine.prereserved": {
+   "id": "turbine.prereserved",
+   "label": "Earliest online year for a project that already holds reserved turbines, late",
+   "value": 2030,
+   "unit": "year",
+   "source": "Brattle Group, Cost of New Entry Study for ERCOT finds higher costs and longer timelines (summary page)",
+   "url": "https://www.brattle.com/insights-events/publications/brattles-cost-of-new-entry-study-for-ercot-finds-higher-costs-and-longer-timelines-for-new-gas-fired-generation",
+   "date": "2026-11-20",
+   "tag": "Brattle summary",
+   "kind": "published",
+   "note": "Summary page: projects using pre-reserved turbines could achieve commercial operation by late 2030.",
+   "basis": "Brattle statement"
+  }
+ }
+}

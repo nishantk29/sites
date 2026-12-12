@@ -1,0 +1,108 @@
+/* Power, in the sites hub's look: the accent only on the hero card, and one outlined card per site.
+   Phones get one column; from 740px the hero spans the top and the sites sit in a two-by-two grid that uses the width.
+   The shared warm paper, page frame and spacing rhythm (--page-top, --section-gap, --card-gap, --card-pad) come from the
+   design system, as on every site; light and dark follow the system scheme. Surfaces have a 3px ink border, 4px corners and a hard offset shadow with no blur. */
+.page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top)}
+.page>main{display:grid;gap:var(--section-gap)}
+
+/* hero: the page's one accent surface and its one standout moment */
+.hero{display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0 var(--s1) var(--s1) 0;background:var(--accent);color:var(--accent-ink);
+  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
+.hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
+.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:30ch;text-wrap:balance}
+/* the heading for the list of sites is only for screen readers; it still sits on the type scale */
+#sites-title{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
+
+/* the sites: one card each, stacked, the whole card is the link (its name is an h3 for heading navigation) */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--card-gap)}
+/* The text takes the card's full width; the arrow sits on the address line, so a phone never squeezes the description. */
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "desc desc" "host arrow";grid-template-rows:auto auto 1fr;align-items:start;column-gap:var(--s4);
+  margin:0 var(--s1) var(--s1) 0;padding:var(--card-pad);background:var(--surface);color:var(--ink);
+  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none;
+  --nk-ix-rest:5px 5px 0;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
+/* the shared interaction states (docs/design-standard.md): hover lifts, press sinks */
+@media (hover:hover){.card:hover{text-decoration:none;transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
+.card:active{transform:scale(var(--nk-ix-press-scale));box-shadow:var(--nk-ix-rest) var(--ink);transition-duration:var(--nk-ix-press-ms)}
+.card__name{grid-area:name;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
+.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
+.card__host{grid-area:host;align-self:end;padding-top:var(--s4);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
+.card__arrow{grid-area:arrow;width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+  align-self:end}
+
+
+@media (min-width:740px){
+  /* the title keeps its one-line width; the lede sits beside it when both fit and drops under it when they don't */
+  .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s7);padding:var(--s7) var(--s6)}
+  .hero__title{flex:0 1 auto}
+  .hero__lede{flex:0 1 22rem}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards>li{display:grid}
+  .cards>li:last-child:nth-child(odd){grid-column:1 / -1} /* an odd last site spans the row instead of leaving a hole */
+}
+@media (min-width:1100px){
+  .hero{padding:var(--s8) var(--s7)}
+}
+@media (prefers-reduced-motion:reduce){
+  .card{transition:none}
+  .card:active{transform:none}
+}
+
+
+.nk-textpage a:not(.nk-btn){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* this site's one accent: teal, the same in light and dark */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--accent:#0f766e;--accent-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#0f766e;--accent-ink:#fff}}
+.dash__head{display:grid;gap:var(--s3)}
+
+/* cost to build */
+.dash{display:grid;gap:var(--section-gap)}
+.dash__title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);font-weight:var(--w-heavy);text-wrap:balance}
+.dash__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);max-width:var(--measure)}
+.block{display:grid;gap:var(--s4)}
+.block h2{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
+.sub-h{font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:var(--w-heavy);margin-top:var(--s4)}
+.note,.method p{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
+.method{gap:var(--s3)}
+.method a,.src,.det a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+.inputs{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:var(--card-pad);background:var(--surface);
+  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
+.inputs .nk-field input,.inputs .nk-field select{height:52px;min-height:52px;border:3px solid var(--ink);border-radius:4px;color:var(--ink);font-family:inherit;width:100%;box-sizing:border-box}
+.inputs .nk-field input:disabled{opacity:.5}
+.inputs__note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);font-size:var(--fs-sub);color:var(--ink-2)}
+.result{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:var(--card-pad);background:var(--accent);color:var(--accent-ink);
+  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
+.stat__v{font-size:var(--fs-title1);line-height:var(--lh-title1);font-weight:var(--w-heavy)}
+.stat__l{font-size:var(--fs-body);font-weight:var(--w-heavy)}
+.stat__u{display:block;font-size:var(--fs-sub);font-weight:var(--w-regular)}
+.result__note{grid-column:1/-1;font-size:var(--fs-sub)}
+.result .nf{color:inherit}
+
+.dt{width:100%;border-collapse:collapse;font-size:var(--fs-body);line-height:var(--lh-body);background:var(--surface);border:var(--line) solid var(--ink);box-shadow:none}
+.dt th,.dt td{padding:var(--s3);text-align:left;vertical-align:top;border-bottom:var(--line) solid var(--ink)}
+.dt thead th{font-size:var(--fs-sub);font-weight:var(--w-heavy);background:var(--bg-alt)}
+.dt tbody th{font-weight:var(--w-heavy)}
+.dt .be{font-weight:var(--w-heavy)}
+.dt .det-row td{padding-top:0}
+.dt tr:has(+ .det-row) th,.dt tr:has(+ .det-row) td{border-bottom:0}
+.sub{display:block;font-size:var(--fs-sub);color:var(--ink-2)}
+.nf{color:var(--ink-2);font-style:italic}
+.est{font-size:var(--fs-sub);font-weight:var(--w-heavy);border-bottom:2px dashed currentColor;cursor:help}
+.det{font-size:var(--fs-sub);color:var(--ink-2)}
+.det summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.det ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2)}
+
+@media (max-width:760px){
+  .dt,.dt tbody,.dt tr,.dt th,.dt td{display:block}
+  .dt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .dt{border:0;background:none}
+  .dt tr{border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface);margin-bottom:var(--s4);padding:var(--s2) var(--s4)}
+  .dt tr.det-row{margin-top:calc(var(--s4) * -1 - var(--line));border-top:0;border-radius:0 0 var(--r-control) var(--r-control);padding-top:0}
+  .dt tr:has(+ .det-row){margin-bottom:0;border-bottom:0;border-radius:var(--r-control) var(--r-control) 0 0}
+  .dt th,.dt td{border:0;padding:var(--s2) 0}
+  .dt td[data-label]::before,.dt th[data-label]::before{content:attr(data-label);display:block;font-size:var(--fs-sub);font-weight:var(--w-regular);color:var(--ink-2)}
+}
+@media (min-width:1100px){
+  .inputs{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
