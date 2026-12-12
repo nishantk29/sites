@@ -12,8 +12,10 @@ import { withOverlays } from './overlays.js';
 import { servePhoto } from './photos.js';
 
 const SECURITY_HEADERS = {
+  'strict-transport-security': 'max-age=31536000',
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), payment=(), geolocation=()',
   'x-frame-options': 'DENY',
   'content-security-policy': "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'sha256-LaPaXAXJboHhPNymSWcCLV6DEes6uOAUS3MjhOEK6WE=' https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
 };
