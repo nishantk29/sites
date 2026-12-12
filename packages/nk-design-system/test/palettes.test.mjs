@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { build, css, contrast, PAPER, INK, DARK, DARK_INK, PALETTES } from '../scripts/palettes.mjs';
+import { build, css, contrast, PAPER, SITE_PAPER, INK, DARK, DARK_INK, PALETTES } from '../scripts/palettes.mjs';
 
 const sets = build();
 const file = readFileSync(new URL('../css/palettes.css', import.meta.url), 'utf8');
@@ -19,8 +19,9 @@ test('text contrast: ink on fill and tint, deep on paper and dark, paper on dark
   for (const s of sets) {
     assert.ok(contrast(INK, s.fill) >= 4.5, `${s.slug}: ink on fill ${contrast(INK, s.fill).toFixed(2)}`);
     assert.ok(contrast(INK, s.tint) >= 4.5, `${s.slug}: ink on tint`);
-    assert.ok(contrast(s.deep, PAPER) >= 4.5, `${s.slug}: deep on paper`);
-    assert.ok(contrast(PAPER, s.deep) >= 4.5, `${s.slug}: paper text on deep`);
+    const paper = s.kind === 'game' ? PAPER : SITE_PAPER;
+    assert.ok(contrast(s.deep, paper) >= 4.5, `${s.slug}: deep on paper`);
+    assert.ok(contrast(paper, s.deep) >= 4.5, `${s.slug}: paper text on deep`);
     assert.ok(contrast(s.deepDark, DARK) >= 4.5, `${s.slug}: deep on the dark ground`);
     assert.ok(contrast(DARK_INK, s.tintDark) >= 4.5, `${s.slug}: paper text on dark tint`);
   }
