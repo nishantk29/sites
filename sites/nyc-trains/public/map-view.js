@@ -77,7 +77,7 @@ export function initMapView(ctx) {
     for (const { rank, minzoom } of [...RANKS].reverse()) {
       m.addLayer({
         id: `label-${rank}`, type: 'symbol', source: 'stations', minzoom: Math.max(minzoom, rank === 3 ? 9 : 0), filter: ['==', ['get', 'rank'], rank],
-        layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 15, 'text-variable-anchor': ['top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.9, 'text-max-width': 8, 'text-padding': 2 },
+        layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 15, 'text-variable-anchor': ['top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.9, 'text-max-width': 8, 'text-padding': 6, 'symbol-sort-key': ['-', 4, ['get', 'rank']] },
         paint: { 'text-color': ink, 'text-halo-color': bg, 'text-halo-width': 2 },
       });
     }
@@ -109,7 +109,7 @@ export function initMapView(ctx) {
       maxBounds: [[-75.6, 39.7], [-71.5, 41.8]], cooperativeGestures: false,
     });
     m.touchZoomRotate.disableRotation();
-    m.addControl(new maplibregl.AttributionControl({ compact: false }), 'bottom-left');
+    m.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
     S.styleDark = theme();
     box.map = m; // lets tests read the camera and project a station to a pixel
     const cv = m.getCanvas();

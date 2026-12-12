@@ -109,19 +109,17 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   </section>
 
   <section id="map-view" class="mapv panel" role="tabpanel" aria-labelledby="tab-map" hidden>
-    <div class="toolbar toolbar--end">
-      <h1 class="title vh" id="map-title" tabindex="-1">Map</h1>
-      <div class="toolbar-actions">
-        <button type="button" class="nk-btn nk-btn--secondary" id="map-near" data-testid="map-near">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
-          <span>Near me</span>
-        </button>
-      </div>
-    </div>
+    <h1 class="title vh" id="map-title" tabindex="-1">Map</h1>
     <p id="map-status" class="note-flat" role="status" hidden></p>
-    <div class="nk-search__field map-find">
-      <svg class="nk-search__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-      <input class="nk-search__input" id="map-search" type="search" aria-label="Find a station on the map" placeholder="Find a station" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="map-found">
+    <div class="map-find-row">
+      <div class="nk-search__field map-find">
+        <svg class="nk-search__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input class="nk-search__input" id="map-search" type="search" aria-label="Find a station on the map" placeholder="Find a station" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="map-found">
+      </div>
+      <button type="button" class="nk-btn nk-btn--secondary" id="map-near" data-testid="map-near">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
+        <span>Near me</span>
+      </button>
     </div>
     <ul id="map-found" class="map-found" hidden></ul>
     <div class="mapv-body">
