@@ -263,7 +263,13 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .netmap canvas:focus-visible { outline: var(--line) solid var(--accent); outline-offset: calc(-1 * var(--line)); }
 /* MapLibre's attribution (required by OpenFreeMap, OpenMapTiles and OpenStreetMap) stays visible, set in the page's own type and colours. */
 .netmap .maplibregl-ctrl-bottom-left { left: var(--s2); bottom: var(--s2); max-width: calc(100% - 7rem); }
-.netmap .maplibregl-ctrl-attrib { background: var(--surface); color: var(--ink-2); font-family: inherit; font-weight: var(--w-medium); font-size: var(--fs-sub); line-height: 1.3; border: var(--line) solid var(--hairline); border-radius: var(--r-panel); padding: var(--s1) var(--s2); margin: 0; }
+.netmap .maplibregl-ctrl-attrib { color: var(--ink-2); font-family: inherit; font-weight: var(--w-medium); font-size: var(--fs-sub); line-height: 1.3; margin: 0; }
+.netmap .maplibregl-ctrl-attrib.maplibregl-compact-show { background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); }
+.netmap .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) { background: none; border: 0; padding: 0; }
+.netmap .maplibregl-ctrl-attrib-button { background-color: var(--surface); border: var(--line) solid var(--hairline); border-radius: 50%; box-sizing: border-box; }
+.netmap .maplibregl-ctrl-attrib-button { background-image: none; }
+.netmap .maplibregl-ctrl-attrib-button::before { content: ''; position: absolute; inset: 0; background: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E%3C/svg%3E") center / contain no-repeat; }
+.netmap .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button { background-color: var(--surface); }
 .netmap .maplibregl-ctrl-attrib a { color: var(--ink); text-decoration: underline; }
 .netmap .maplibregl-ctrl-attrib a:focus-visible { outline: var(--line) solid var(--accent); outline-offset: 2px; }
 .mapctl { position: absolute; right: var(--s3); bottom: var(--s3); display: grid; gap: var(--s2); }
@@ -277,6 +283,9 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .detail-foot { display: grid; gap: var(--s2); margin-top: var(--s4); }
 .detail-foot .note { margin: 0; }
 .map-find { margin: 0; }
+.map-find-row { display: flex; gap: var(--s2); align-items: stretch; }
+.map-find-row .map-find { flex: 1 1 auto; min-width: 0; }
+.map-find-row .nk-btn { flex: none; }
 .map-found { list-style: none; margin: 0; padding: var(--s1) 0; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); }
 .found-row { width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s4); background: transparent; border: 0; text-align: left; font-size: var(--fs-body); font-weight: var(--w-medium); cursor: pointer; }
 .found-row:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent); }
@@ -289,7 +298,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 
 /* Tabs: Your stops, Stations and Map. The selected tab joins the panel below it. */
 .tabbar { display: flex; gap: var(--s1); margin: 0 0 var(--s4); border-bottom: var(--line) solid var(--ink); }
-.tab { flex: 1 1 0; min-height: var(--control-h); padding: 0 var(--s3); background: var(--fill); color: var(--ink-2); border: var(--line) solid var(--ink); border-bottom: 0; border-radius: var(--r-inset) var(--r-inset) 0 0; font-weight: var(--w-heavy); cursor: pointer; }
+.tab { flex: 1 1 0; min-width: 0; min-height: var(--control-h); padding: 0 var(--s1); white-space: nowrap; background: var(--fill); color: var(--ink-2); border: var(--line) solid var(--ink); border-bottom: 0; border-radius: var(--r-inset) var(--r-inset) 0 0; font-weight: var(--w-heavy); cursor: pointer; }
 .tab[aria-selected="true"] { background: var(--surface); color: var(--ink); margin-bottom: calc(-1 * var(--line)); }
 .tab:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), var(--fill)); }
 .tab:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), var(--fill)); }
