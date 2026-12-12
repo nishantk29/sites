@@ -140,7 +140,7 @@ export function initBrowse(ctx) {
           const names = items.map((x) => lineTitle(x, ctx.routes).h1);
           return items.length ? `<h3 class="line-group">${label}</h3><ul class="linelist${sys === 'subway' ? ' linelist--subway' : ''}">${items.map((x) => {
             const t = lineTitle(x, ctx.routes);
-            const dist = x.d != null ? `<span class="pick-sys">${distanceText(x.d)}</span>` : '';
+            const dist = x.d != null ? `<span class="pick-sys pick-dist">${distanceText(x.d)}</span>` : '';
             const dup = names.filter((n) => n === t.h1).length > 1;
             return `<li${dup ? ' class="pick-wide"' : ''}><button type="button" class="linepick" data-line="${esc(x.key)}" aria-label="${esc(`${t.h1}, ${t.sub}`)}"><span class="linepick-bullet" aria-hidden="true">${t.bullet}</span><span><span class="pick-name">${esc(t.h1)}</span> <span class="pick-sys${dup ? ' pick-keep' : ''}">${esc(t.sub)}</span>${dist ? ` ${dist}` : ''}</span></button></li>`;
           }).join('')}</ul>` : '';
