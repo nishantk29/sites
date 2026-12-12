@@ -6,7 +6,7 @@ import { header, footer, notFound, THEME_HEAD } from '../../../packages/game-kit
 import { errorBody, CRASH } from '../public/js/error-screen.js';
 import { SECURITY_HEADERS } from './embedded-assets.js';
 
-const HEADER = `<!-- gk-header {"name":"The Gilded Chamber"} -->${header({ name: 'The Gilded Chamber' })}<!-- /gk-header -->`;
+const HEADER = `<!-- gk-header {"name":"Gilded Chamber"} -->${header({ name: 'Gilded Chamber' })}<!-- /gk-header -->`;
 const FOOTER = `<!-- gk-footer {} -->${footer()}<!-- /gk-footer -->`;
 const NOTFOUND = `<!-- gk-notfound {"name":"The Gilded Chamber"} -->${notFound({ name: 'The Gilded Chamber' })}<!-- /gk-notfound -->`;
 
