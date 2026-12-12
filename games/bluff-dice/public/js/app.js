@@ -59,7 +59,8 @@ function homeScreen() {
     primary: resumeAction(saved) || { label: 'New game', act: 'start', note: 'Pass one phone around. Each player peeks at their own dice.' },
     secondary: [
       ...(saved.has() ? [{ label: 'New game', act: 'start' }] : []),
-      { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and keeps their dice on their own phone.' },
+      { label: 'Play on everyone’s phones', act: 'online', note: 'Make a room and share its code. Everyone keeps their dice on their own phone.' },
+      { label: 'Join a game', act: 'online-join' },
     ],
   });
 }
@@ -486,6 +487,11 @@ function onClick(event) {
   if (act === 'online') {
     stack.push('online');
     online.open();
+    return;
+  }
+  if (act === 'online-join') {
+    stack.push('online');
+    online.open({ join: true });
     return;
   }
   if (act === 'resume') {

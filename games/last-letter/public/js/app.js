@@ -361,11 +361,13 @@ function homePage() {
     secondary: [
       ...(resumeAct ? [{ label: 'New game', act: 'new', note: 'Starts over. The game in progress is lost.' }] : []),
       { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone types their word on their own phone.' },
+      { label: 'Join a game', act: 'online-join' },
     ],
   }), 'text/html').body.firstElementChild);
   main.querySelectorAll('[data-act="new"]').forEach((b) => b.addEventListener('click', newGame));
   main.querySelector('[data-act="resume"]')?.addEventListener('click', resume);
   main.querySelector('[data-act="online"]').addEventListener('click', () => { stack.push('online'); online.open(); });
+  main.querySelector('[data-act="online-join"]').addEventListener('click', () => { stack.push('online'); online.open({ join: true }); });
   return main;
 }
 
