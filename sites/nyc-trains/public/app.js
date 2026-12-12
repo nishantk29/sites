@@ -557,6 +557,7 @@ const browse = initBrowse({
   full: () => state.stops.length >= MAX_STOPS,
   here: () => state.here,
   note: () => orderNote(state.here, state.orderProblem),
+  problem: () => state.orderProblem,
   toggle: (id) => toggleStop(id),
   sortNearest: () => sortNearest(),
   bullets: (s) => lineBulletsFor(s),

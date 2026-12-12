@@ -81,17 +81,19 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
           <button type="button" data-view="station" aria-pressed="true">By station</button>
           <button type="button" data-view="line" aria-pressed="false">By line</button>
         </div>
-        <div id="browse-station">
+        <div id="browse-find-wrap">
           <div class="browse-find">
             <div class="nk-search__field">
               <svg class="nk-search__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
               <input class="nk-search__input" id="browse-search" type="search" aria-label="Search all stations" placeholder="Station name" autocomplete="off" autocapitalize="off" spellcheck="false">
             </div>
-            <button type="button" class="nk-btn nk-btn--secondary" id="sort-near" data-testid="sort-near" aria-pressed="false">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
-              <span>Sort by nearest</span>
-            </button>
           </div>
+        </div>
+        <div class="browse-order">
+          <button type="button" class="nk-btn nk-btn--secondary" id="sort-near" data-testid="sort-near" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
+            <span>Sort by nearest</span>
+          </button>
           <p id="order-note" class="note-flat" role="status" tabindex="-1"></p>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { northToSouth, nearestFirst, orderStations, orderStops, orderNote } from '../../public/order.js';
+import { northToSouth, nearestFirst, orderStations, orderStops, orderNote, orderLines, orderLinesNote } from '../../public/order.js';
 
 const stations = JSON.parse(fs.readFileSync(new URL('../../public/data/stations.json', import.meta.url))).stations;
 const BROOKLYN = { lat: 40.6906, lon: -73.9818 };
@@ -45,5 +45,27 @@ describe('station order', () => {
     expect(orderNote(BROOKLYN)).toMatch(/Nearest first/);
     expect(orderNote(null)).toMatch(/north to south/);
     expect(orderNote(null, 'Location is off.')).toMatch(/^Location is off\./);
+  });
+  it('orders lines by the nearest station on each line, nearest first', () => {
+    const items = [
+      { key: 'far', stations: [{ lat: 40.9, lon: -74.2 }] },
+      { key: 'near', stations: [{ lat: 40.7, lon: -73.99 }, { lat: 40.9, lon: -74.2 }] },
+    ];
+    const o = orderLines(items, BROOKLYN);
+    expect(o.map((x) => x.key)).toEqual(['near', 'far']);
+    expect(o[0].d).toBeLessThan(o[1].d);
+  });
+  it('without a location, orders lines north to south by where they run', () => {
+    const items = [
+      { key: 'south', stations: [{ lat: 40.6, lon: -73.9 }] },
+      { key: 'north', stations: [{ lat: 40.9, lon: -73.9 }] },
+    ];
+    expect(orderLines(items, null).map((x) => x.key)).toEqual(['north', 'south']);
+    expect(orderLines(items, null)[0].d).toBeNull();
+  });
+  it('says which line order is active', () => {
+    expect(orderLinesNote(BROOKLYN)).toMatch(/Lines nearest first/);
+    expect(orderLinesNote(null)).toMatch(/north to south/);
+    expect(orderLinesNote(null, 'Location is off.')).toMatch(/^Location is off\./);
   });
 });

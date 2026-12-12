@@ -227,7 +227,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .stlist > li.strow { padding: var(--s3) var(--s4); display: grid; gap: var(--s2); }
 .strow-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-width: 0; }
 .strow-name { margin: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); }
-.strow-btn { flex: none; min-width: 6.5rem; }
+.strow-action { flex: none; min-width: 6.5rem; }
 .strow-times:empty { display: none; }
 .strow-times .arrivals { margin: 0; }
 .strow-times .expand { margin-top: var(--s2); }
@@ -295,6 +295,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* The search and Sort by nearest stay in view while the list scrolls under them. */
 .browse-top { position: sticky; top: var(--bar-h); z-index: 5; background: var(--bg); display: grid; gap: var(--s2); padding: var(--s2) 0; }
+.browse-order { display: grid; gap: var(--s2); }
 .browse-find { display: flex; gap: var(--s2); align-items: stretch; }
 .browse-find .nk-search__field { flex: 1 1 auto; min-width: 0; }
 .browse-find .nk-btn { flex: none; }

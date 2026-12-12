@@ -187,6 +187,27 @@ test.describe('by line', () => {
   });
 });
 
+test.describe('by line, by location', () => {
+  test('lines run north to south until Sort by nearest is tapped, then nearest first; the note says which', async ({ page, context }) => {
+    await page.goto('/#stations');
+    await page.getByRole('button', { name: 'By line' }).click();
+    await expect(page.locator('#order-note')).toContainText('north to south');
+    await expect(page.locator('#line-body-view .linepick').first()).toBeVisible();
+    const before = await page.locator('#line-body-view .linepick .pick-name').allTextContents();
+    await context.grantPermissions(['geolocation']);
+    await context.setGeolocation(BROOKLYN);
+    await page.getByTestId('sort-near').click();
+    await expect(page.locator('#order-note')).toContainText('Lines nearest first');
+    await expect(page.locator('#line-body-view .linepick').first().locator('.pick-sys').last()).toContainText(/mi|ft/);
+    const after = await page.locator('#line-body-view .linepick .pick-name').allTextContents();
+    expect(after).not.toEqual(before);
+    // The nearest station on an opened line is marked
+    await page.locator('#line-body-view .linepick').first().click();
+    await expect(page.locator('#line-body-view .is-nearest')).toHaveCount(1);
+    await expect(page.locator('#line-body-view .is-nearest')).toContainText('Nearest to you');
+  });
+});
+
 test.describe('clear all', () => {
   test('asks first; Keep them changes nothing; Remove all empties the list', async ({ page }) => {
     await page.goto('/');
