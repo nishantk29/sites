@@ -70,7 +70,7 @@ function entry() {
   }
   return frame(
     h('section', { class: 'f-hero hero' },
-      h('h1', { class: 'screen-title', tabindex: '-1' }, linkCode || joinOnly ? 'Join a game' : 'Play on everyone’s phones'),
+      h('h1', { class: 'screen-title', tabindex: '-1' }, linkCode || joinOnly ? 'Join the table' : 'Play on everyone’s phones'),
       h('p', { class: 'lede' }, linkCode
         ? 'Type your name to join. The questions show on your phone.'
         : joinOnly ? 'Type the room code from the Host’s screen, then your name.' : 'Share the room code with everyone. The same question shows on every phone, so nobody has to pass one around.')),

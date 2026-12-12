@@ -74,7 +74,7 @@ function entry() {
   }
   return frame(
     h('header', { class: 'f-hero' },
-      h('h1', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, linkCode || joinOnly ? 'Join a game' : 'Play on everyone’s phones'),
+      h('h1', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, linkCode || joinOnly ? 'Join the table' : 'Play on everyone’s phones'),
       h('p', { class: 'lede' }, linkCode
         ? 'Type your name to join. You type your words on your own phone.'
         : joinOnly ? 'Type the room code from the Host’s screen, then your name.' : 'Share the room code with everyone. Each player types their words on their own phone, and the room keeps the lives.')),

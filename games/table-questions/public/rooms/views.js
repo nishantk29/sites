@@ -92,7 +92,7 @@ export function joinStep({ code = null, codeValue = '', name = '', busy = false,
     if (!n) { local = MSG.name; nm.focus(); return fail(); }
     onSubmit(c, n);
   } },
-  h('h2', { class: 'rm-title' }, title || (code ? `Join room ${code}` : 'Join a game')),
+  h('h2', { class: 'rm-title' }, title || (code ? `Join room ${code}` : 'Room code and name')),
   code ? null : field('Room code', { id: 'rm-join-code', type: 'text', maxlength: codeLen, autocomplete: 'off', autocapitalize: 'characters', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'next', required: true,
     value: cleanCodeOf(codeValue, codeLen), oninput: (e) => { e.target.value = cleanCodeOf(e.target.value, codeLen); } }, note),
   nameInput('rm-join-name', name),
