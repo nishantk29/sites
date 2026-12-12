@@ -3,7 +3,7 @@
 import { esc, loadJson, SYS_WORD, paint } from './shared.js';
 import { nearbyStations, distanceText, mapSvg, loadShapes } from './map.js';
 
-const MSG = {
+export const MSG = {
   locating: 'Finding your location…',
   denied: 'Location is off for this site in your browser, so we can’t show nearby stations. Search by name instead, or allow location for this site in your browser settings.',
   unavailable: 'We couldn’t find your location. Check that location services are on and try again, or search by name.',

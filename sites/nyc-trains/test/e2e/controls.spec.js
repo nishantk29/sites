@@ -13,7 +13,7 @@ test('remove and picker-close buttons are 52px, the title stays on one line, no 
   await page.goto('/');
   await expect(page.locator('[data-testid="card"]').first()).toBeVisible();
   for (const b of await sizes(page, '[data-remove]')) { expect(b.w, b.t).toBeGreaterThanOrEqual(52); expect(b.h, b.t).toBeGreaterThanOrEqual(52); }
-  const title = await page.locator('.title').evaluate((el) => {
+  const title = await page.locator('#home .title').evaluate((el) => {
     const lh = parseFloat(getComputedStyle(el).lineHeight);
     return { lines: Math.round(el.getBoundingClientRect().height / lh), btnTop: document.getElementById('add-btn').getBoundingClientRect().top, titleBottom: el.getBoundingClientRect().bottom };
   });
@@ -75,11 +75,9 @@ test('404: the site links are ink links with an underline, not default blue', as
   expect(btn).toBe('none');
 });
 
-test('stop card shadow stays visible in dark (light ink, 5px offset)', async ({ page }, info) => {
+test('stop cards have no shadow at rest, light or dark (the offset shadow is for hover and press)', async ({ page }) => {
   await page.goto('/');
   const card = page.locator('[data-testid="card"]').first();
   await expect(card).toBeVisible();
-  const shadow = () => page.locator('[data-testid="card"]').first().evaluate((el) => getComputedStyle(el).boxShadow);
-  await expect.poll(shadow).toMatch(/5px 5px/); // cards re-render as arrivals load, so poll
-  if (info.project.name.endsWith('dark')) expect(await shadow()).not.toMatch(/rgb\(0, 0, 0\)/);
+  await expect.poll(() => card.evaluate((el) => getComputedStyle(el).boxShadow)).toBe('none');
 });

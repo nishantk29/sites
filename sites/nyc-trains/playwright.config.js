@@ -15,8 +15,8 @@ export default defineConfig({
   projects: [
     // Safari's engine: foreground-return refetch, the map SVG, sheet scrolling and the line pages.
     ...['light', 'dark'].flatMap((colorScheme) => [
-      { name: `webkit-phone-${colorScheme}`, testMatch: /(wake|near|lines)\.spec\.js/, use: { browserName: 'webkit', launchOptions: {}, ...phone, colorScheme } },
-      { name: `webkit-desktop-${colorScheme}`, testMatch: /(near|lines)\.spec\.js/, use: { browserName: 'webkit', launchOptions: {}, ...desktop, colorScheme } },
+      { name: `webkit-phone-${colorScheme}`, testMatch: /(wake|near|lines|browse)\.spec\.js/, use: { browserName: 'webkit', launchOptions: {}, ...phone, colorScheme } },
+      { name: `webkit-desktop-${colorScheme}`, testMatch: /(near|lines|browse)\.spec\.js/, use: { browserName: 'webkit', launchOptions: {}, ...desktop, colorScheme } },
     ]),
     { name: 'phone-light', use: { ...phone, colorScheme: 'light' } },
     { name: 'phone-dark', use: { ...phone, colorScheme: 'dark' } },

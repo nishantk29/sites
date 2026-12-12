@@ -1,32 +1,15 @@
 // NYC Trains line page: every station on one line, in order; tap a station to save it as a stop.
-import { esc, readStops, writeStops, loadJson, MAX_STOPS, bulletHtml, paint, PATH_LINE_BY_COLOR } from './shared.js';
+import { esc, readStops, writeStops, loadJson, MAX_STOPS, bulletHtml, paint, SYS_PREFIX, listOf, lineTitle, skipNote } from './shared.js';
 
 const $ = (id) => document.getElementById(id);
 const head = $('line-head'), body = $('line-body'), status = $('line-status');
 const key = decodeURIComponent(location.pathname.replace(/^\/line\//, '').replace(/\/+$/, ''));
-const PREFIX = { subway: 'sub', lirr: 'lirr', path: 'path' };
+const PREFIX = SYS_PREFIX;
 let stops = readStops();
 let data = null; // { line, stations, routes }
 
-const listOf = (arr, word) => (arr.length > 1 ? `${arr.slice(0, -1).join(', ')} and ${arr.at(-1)}` : arr[0] || word);
-
-function titleOf(l, routes) {
-  if (l.sys === 'subway') {
-    const short = routes.get(`subway:${l.key}`)?.short || l.route;
-    return { h1: `${short} train`, sub: l.name, bullet: bulletHtml('subway', l.key, routes.get(`subway:${l.key}`)) };
-  }
-  if (l.sys === 'lirr') return { h1: l.name, sub: 'Long Island Rail Road', bullet: bulletHtml('lirr', l.route, { short: l.route, color: l.color, text: l.text }) };
-  const color = Object.keys(PATH_LINE_BY_COLOR).find((c) => PATH_LINE_BY_COLOR[c].key === l.key) || l.color;
-  return { h1: `PATH ${l.name}`, sub: 'Port Authority Trans-Hudson', bullet: bulletHtml('path', 'PATH', undefined, color) };
-}
-
-function noteFor(entry, stations, sys) {
-  const [, skipped, some] = entry;
-  const bits = [];
-  if (some) bits.push('Some trains stop here.');
-  if (skipped?.length) bits.push(`Express: skips ${listOf(skipped.map((id) => stations.get(`${PREFIX[sys]}:${id}`)?.name || id), '')}.`);
-  return bits.join(' ');
-}
+const titleOf = lineTitle;
+const noteFor = skipNote;
 
 function rowHtml(entry, l, stations) {
   const id = `${PREFIX[l.sys]}:${entry[0]}`;
