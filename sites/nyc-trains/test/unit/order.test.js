@@ -20,19 +20,18 @@ describe('station order', () => {
     for (let i = 1; i < o.length; i++) expect(o[i - 1].d).toBeLessThanOrEqual(o[i].d);
   });
   it('lists every station, subway, LIRR and PATH, once', () => {
-    const o = orderStations(stations, null, []);
+    const o = orderStations(stations, null);
     expect(new Set(o.map((r) => r.s.id)).size).toBe(stations.length);
     expect(new Set(o.map((r) => r.s.sys))).toEqual(new Set(['subway', 'lirr', 'path']));
     expect(o.every((r) => r.d === null)).toBe(true);
   });
-  it('pins saved stations first, in the active order', () => {
-    const saved = ['path:HOB', 'sub:127'];
-    const o = orderStations(stations, BROOKLYN, saved);
-    expect(o.slice(0, 2).map((r) => r.s.id).sort()).toEqual([...saved].sort());
+  it('keeps a saved station in its normal place (no pinning to the top)', () => {
+    const plain = orderStations(stations, BROOKLYN);
+    const o = orderStations(stations, BROOKLYN);
+    expect(o.map((r) => r.s.id)).toEqual(plain.map((r) => r.s.id));
+    const n = orderStations(stations, null).map((r) => r.s.id);
+    expect(n).toEqual(northToSouth(stations).map((s) => s.id));
     expect(o[0].d).toBeLessThanOrEqual(o[1].d);
-    expect(o[2].s.id).not.toBe(o[0].s.id);
-    const rest = o.slice(2);
-    for (let i = 1; i < rest.length; i++) expect(rest[i - 1].d).toBeLessThanOrEqual(rest[i].d);
   });
   it('saved stops keep the order added without a location, nearest first with one', () => {
     const by = new Map(stations.map((s) => [s.id, s]));

@@ -275,11 +275,26 @@ async function refreshDetail() {
   try { const d = await fetchBoard([detail.id]); if (seq !== detail.seq) return; detail.payload = d; detail.failed = false; } catch { if (seq !== detail.seq) return; detail.failed = true; }
   renderDetail();
 }
+// The stations in view on the Stations tab, 8 per request (the board's limit).
 async function refreshRows() {
   if (!rowTimes.ids.length) { rowTimes.payload = null; browse.paintTimes(); return; }
   const seq = ++rowTimes.seq;
-  try { const d = await fetchBoard(rowTimes.ids); if (seq !== rowTimes.seq) return; rowTimes.payload = d; rowTimes.failed = false; } catch { if (seq !== rowTimes.seq) return; rowTimes.failed = true; }
+  const ids = rowTimes.ids;
+  try {
+    const parts = await Promise.all(Array.from({ length: Math.ceil(ids.length / 8) }, (_, i) => fetchBoard(ids.slice(i * 8, i * 8 + 8))));
+    if (seq !== rowTimes.seq) return;
+    rowTimes.payload = { now: Math.max(...parts.map((p) => p.now)), stations: parts.flatMap((p) => p.stations) };
+    rowTimes.failed = false;
+  } catch { if (seq !== rowTimes.seq) return; rowTimes.failed = true; }
   browse.paintTimes();
+}
+// The next three trains for one station row on the Stations tab (Show all opens the rest, as on a card).
+function rowTimesHtml(id) {
+  const st = rowTimes.payload?.stations?.find((s) => s.id === id);
+  if (!st) return rowTimes.failed ? `<p class="unavailable">${NO_TIMES}</p>` : '<p class="loading">Loading arrivals…</p>';
+  if (st.status === 'unavailable') return `<p class="unavailable">${st.reason === 'unknown' ? esc(UNKNOWN_STOP) : NO_TIMES}</p>`;
+  const sys = state.stations.get(id)?.sys || id.split(':')[0];
+  return groupsHtml(st, sys, rowTimes.payload.now, `row:${id}`);
 }
 
 function schedule() {
@@ -488,19 +503,42 @@ function selectStation(id) {
 }
 function deselectStation() { detail.id = null; detail.seq++; renderDetail(); mapApi?.refresh(); }
 
-// ---------- views: your stops, and the map ----------
+// ---------- tabs: Your stops, Stations and Map ----------
+// The hash names the tab (#stops, #stations, #map) and the last tab is remembered on this phone.
+// From 1000px wide, Stations and Map sit side by side (the Map tab shows both); Your stops is always full width.
+const TABS = ['stops', 'stations', 'map'];
+const wide = window.matchMedia('(min-width: 1000px)');
 let mapApi = null, mapLoad = null;
-async function showView() {
-  const onMap = location.hash === '#map';
-  $('home').hidden = onMap;
-  $('map-view').hidden = !onMap;
-  document.title = onMap ? 'Map - NYC Trains' : 'NYC Trains';
-  if (!onMap) return;
-  window.scrollTo(0, 0);
+let tab = 'stops';
+const tabBtns = [...document.querySelectorAll('[role="tab"]')];
+const tabFromHash = () => (TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : null);
+function rememberedTab() { try { return localStorage.getItem('nyc-tab'); } catch { return null; } }
+
+async function showView(scroll = false, first = false) {
+  tab = tabFromHash() || tab;
+  try { localStorage.setItem('nyc-tab', tab); } catch { /* private mode: the hash still works */ }
+  for (const b of tabBtns) {
+    const on = b.dataset.tab === tab;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+  }
+  const both = wide.matches && tab !== 'stops';
+  $('panel-stops').hidden = tab !== 'stops';
+  $('panel-stations').hidden = !(tab === 'stations' || both);
+  $('map-view').hidden = !(tab === 'map' || both);
+  $('views').dataset.tab = tab;
+  document.title = { stops: 'NYC Trains', stations: 'Stations - NYC Trains', map: 'Map - NYC Trains' }[tab];
+  if (scroll) window.scrollTo(0, 0);
+  if ($('map-view').hidden) return;
   mapLoad ??= import('./map-view.js').then((m) => { mapApi = m.initMapView(mapCtx); }).catch(() => { mapLoad = null; });
   await mapLoad;
   mapApi?.show();
-  $('map-title').focus({ preventScroll: true });
+  if (scroll || first) $('map-title').focus({ preventScroll: true }); // a screen reader hears the tab's heading
+}
+// Setting the hash runs showView through hashchange, so Back and typed links both work.
+function go(t) {
+  if (location.hash !== '#' + t) location.hash = t;
+  else showView(true);
 }
 const mapCtx = {
   stations: () => [...state.stations.values()],
@@ -526,8 +564,8 @@ const browse = initBrowse({
   routes: state.routes,
   loadJson,
   expanded: state.expanded,
-  timesHtml: (id) => cardHtml(id, { src: rowTimes, scope: 'row', testid: 'row-card', actions: '' }),
-  setTimes: (ids) => { rowTimes.ids = ids; rowTimes.payload = null; rowTimes.failed = false; if (ids.length) refreshRows(); },
+  timesHtml: (id) => rowTimesHtml(id),
+  setTimes: (ids) => { rowTimes.ids = ids; refreshRows(); },
   paintRoot: (root) => paint(root),
 });
 
@@ -535,7 +573,19 @@ const browse = initBrowse({
 function wire() {
   $('add-btn').addEventListener('click', openPicker);
   $('clear-all').addEventListener('click', clearAll);
-  window.addEventListener('hashchange', showView);
+  window.addEventListener('hashchange', () => showView(true));
+  wide.addEventListener('change', () => showView());
+  const tablist = document.querySelector('[role="tablist"]');
+  tablist.addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
+  tablist.addEventListener('keydown', (e) => {
+    const i = tabBtns.indexOf(document.activeElement);
+    if (i < 0) return;
+    const j = { ArrowRight: (i + 1) % tabBtns.length, ArrowLeft: (i + tabBtns.length - 1) % tabBtns.length, Home: 0, End: tabBtns.length - 1 }[e.key];
+    if (j === undefined) return;
+    e.preventDefault();
+    tabBtns[j].focus();
+    go(tabBtns[j].dataset.tab);
+  });
   const toggleExpand = (e) => {
     const b = e.target.closest('[data-expand]');
     if (!b) return false;
@@ -585,7 +635,9 @@ async function init() {
   wire();
   renderDetail();
   render();
-  showView();
+  tab = tabFromHash() || (TABS.includes(rememberedTab()) ? rememberedTab() : 'stops');
+  history.replaceState(null, '', '#' + tab);
+  showView(false, true);
   schedule();
   refresh();
   await loadStations();

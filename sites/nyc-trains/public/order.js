@@ -14,13 +14,11 @@ export function nearestFirst(stations, here) {
 }
 
 /**
- * The all-stations list: saved stations pinned first, then the rest. Nearest first with a location, north to south without.
- * Returns [{ s, d }] (d is null without a location).
+ * The Stations list: every station in its place, nearest first with a location, north to south without.
+ * Saved stations keep their place; they only get a marker. Returns [{ s, d }] (d is null without a location).
  */
-export function orderStations(stations, here, savedIds = []) {
-  const saved = new Set(savedIds);
-  const rank = (list) => (here ? nearestFirst(list, here) : northToSouth(list).map((s) => ({ s, d: null })));
-  return [...rank(stations.filter((s) => saved.has(s.id))), ...rank(stations.filter((s) => !saved.has(s.id)))];
+export function orderStations(stations, here) {
+  return here ? nearestFirst(stations, here) : northToSouth(stations).map((s) => ({ s, d: null }));
 }
 
 /** Saved stop ids, nearest first with a location; as they were added without one. */

@@ -1,18 +1,19 @@
-// "All stations": every subway, LIRR and PATH station in one list (By station), or one line at a time in running order (By line).
-// Saved stops are pinned first. The order is nearest first once you tap Sort by nearest, north to south until then.
+// "Stations": every subway, LIRR and PATH station in one list (By station), or one line at a time in running order (By line).
+// Each row shows its lines and its next three trains, loaded only for rows on screen. Stations keep their place in the
+// order (north to south, or nearest first once you tap Sort by nearest); a saved one only gets a small "Saved" marker.
 import { esc, SYS_WORD, SYS_PREFIX, lineTitle, skipNote } from './shared.js';
 import { orderStations } from './order.js';
 import { distanceText } from './map.js';
 
 const CHUNK = 40;
-const MAX_OPEN = 8; // the board endpoint answers for up to 8 stations at once
+const MAX_BADGES = 6;   // line badges shown on a row before "+N"
+const MAX_VISIBLE = 24; // rows whose arrivals are loaded at once (the board takes 8 per request)
 const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const camel = (k) => k.replace(/-(.)/g, (_, c) => c.toUpperCase());
-const safeId = (id) => id.replace(/[^a-z0-9]/gi, '-');
 
 /**
  * ctx: { stations(), stops(), full(), here(), note(), toggle(id), sortNearest(), bullets(s) -> [html], linesText(s), routes: Map,
- *        loadJson(url), expanded: Set, timesHtml(id), setTimes(ids), paintRoot(el) }
+ *        loadJson(url), timesHtml(id), setTimes(ids), paintRoot(el) }
  * Returns { rebuild(), refresh(), paintTimes() }.
  */
 export function initBrowse(ctx) {
@@ -22,7 +23,9 @@ export function initBrowse(ctx) {
     station: $('browse-station'), line: $('browse-line'), count: $('browse-count'),
     views: [...document.querySelectorAll('[data-view]')], lineBody: $('line-body-view'),
   };
-  const st = { view: 'station', order: [], shown: CHUNK, built: -1, open: [], lines: null, line: null, loadingLines: false, failed: false };
+  const st = { view: 'station', order: [], shown: CHUNK, built: -1, line: null, lines: null, loadingLines: false, failed: false };
+  const seen = new Map(); // station id -> is on screen (rows on the Stations tab only)
+  let io = null, ioTimer = null;
 
   const matches = (s, words) => { const n = norm(s.name); return words.every((w) => n.includes(w)); };
 
@@ -30,36 +33,40 @@ export function initBrowse(ctx) {
     const words = norm(el.search.value).split(' ').filter(Boolean);
     const all = ctx.stations();
     st.built = all.length;
-    st.order = orderStations(words.length ? all.filter((s) => matches(s, words)) : all, ctx.here(), ctx.stops());
+    st.order = orderStations(words.length ? all.filter((s) => matches(s, words)) : all, ctx.here());
     st.shown = CHUNK;
     paint();
     paintLine();
   }
 
+  // Line badges, capped; a LIRR station's branches collapse to a count.
+  function linesHtml(s) {
+    const all = ctx.bullets(s);
+    if (s.sys === 'lirr' && all.length > 1) return `<span class="more-lines">${all.length} branches</span>`;
+    const more = all.length - MAX_BADGES;
+    return all.slice(0, MAX_BADGES).join('') + (more > 0 ? `<span class="more-lines">+${more}</span>` : '');
+  }
+
   function rowHtml({ s, d }, noteText = '') {
     const saved = ctx.stops().includes(s.id);
     const full = !saved && ctx.full();
-    const open = st.open.includes(s.id);
     const name = esc(s.name);
     const dist = d != null ? `, ${distanceText(d)}` : '';
     return `<li class="strow" data-id="${esc(s.id)}" data-testid="station-row">
-      <div class="strow-main">
-        <div><span class="pick-name">${name}</span> <span class="pick-sys">${SYS_WORD[s.sys] || ''}${dist}</span>${saved ? ' <span class="pick-state">Saved</span>' : ''}</div>
-        <div class="pick-lines">${ctx.bullets(s).join('')}</div>
-        ${noteText ? `<p class="stn-note">${esc(noteText)}</p>` : ''}
+      <div class="strow-head">
+        <p class="strow-name"><span class="pick-name">${name}</span> <span class="pick-sys">${SYS_WORD[s.sys] || ''}${dist}</span>${saved ? ' <span class="pick-state">Saved</span>' : ''}</p>
+        <button type="button" class="nk-btn nk-btn--secondary strow-btn" data-toggle="${esc(s.id)}" ${full ? 'aria-disabled="true"' : ''} aria-label="${saved ? `Remove ${name} from your stops` : `Add ${name} to your stops`}">${saved ? 'Remove' : 'Add'}</button>
       </div>
-      <div class="strow-actions">
-        <button type="button" class="nk-btn nk-btn--secondary" data-times="${esc(s.id)}" aria-expanded="${open}" aria-controls="times-${esc(safeId(s.id))}" aria-label="Next trains at ${name}">Next trains</button>
-        <button type="button" class="nk-btn ${saved ? 'nk-btn--danger' : 'nk-btn--secondary'}" data-toggle="${esc(s.id)}" ${full ? 'aria-disabled="true"' : ''} aria-label="${saved ? `Remove ${name} from your stops` : `Add ${name} to your stops`}">${saved ? 'Remove' : 'Add'}</button>
-      </div>
-      <div class="strow-times" id="times-${esc(safeId(s.id))}" data-times-box="${esc(s.id)}" ${open ? '' : 'hidden'}></div>
+      <div class="pick-lines">${linesHtml(s)}</div>
+      ${noteText ? `<p class="stn-note">${esc(noteText)}</p>` : ''}
+      <div class="strow-times" data-times-box="${esc(s.id)}"></div>
     </li>`;
   }
 
   // Repainting replaces the buttons, so put keyboard focus back on the one that had it.
   function keep(root, fn) {
     const a = document.activeElement;
-    const k = a && root.contains(a) ? ['toggle', 'times', 'expand', 'line', 'line-back'].find((n) => a.dataset?.[camel(n)] != null) : null;
+    const k = a && root.contains(a) ? ['toggle', 'expand', 'line', 'line-back', 'line-retry'].find((n) => a.dataset?.[camel(n)] != null) : null;
     const v = k ? a.dataset[camel(k)] : null;
     fn();
     if (k) root.querySelector(`[data-${k}="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
@@ -67,7 +74,7 @@ export function initBrowse(ctx) {
 
   function paint() {
     el.note.textContent = ctx.note();
-    el.near.querySelector('span').textContent = ctx.here() ? 'Update my location' : 'Sort by nearest';
+    el.near.setAttribute('aria-pressed', String(!!ctx.here()));
     const shown = st.order.slice(0, st.shown);
     el.count.textContent = st.order.length ? `${st.order.length} ${st.order.length === 1 ? 'station' : 'stations'}` : '';
     keep(el.list, () => {
@@ -78,6 +85,7 @@ export function initBrowse(ctx) {
     const left = st.order.length - shown.length;
     el.more.hidden = left <= 0;
     el.more.textContent = `Show ${Math.min(CHUNK, left)} more`;
+    watchRows();
   }
 
   /** Repaint in place after a stop is added or removed: same order, so nothing jumps under your finger. */
@@ -87,11 +95,23 @@ export function initBrowse(ctx) {
     paintLine();
   }
 
+  // Arrivals are asked for only for rows on screen (an observer, so scrolling loads the next rows).
+  function watchRows() {
+    io?.disconnect();
+    seen.clear();
+    if (!('IntersectionObserver' in window)) { ctx.setTimes([...el.list.querySelectorAll('.strow')].slice(0, MAX_VISIBLE).map((r) => r.dataset.id)); return; }
+    io = new IntersectionObserver((entries) => {
+      for (const e of entries) seen.set(e.target.dataset.id, e.isIntersecting);
+      clearTimeout(ioTimer);
+      ioTimer = setTimeout(() => ctx.setTimes([...seen].filter(([, on]) => on).map(([id]) => id).slice(0, MAX_VISIBLE)), 150);
+    }, { rootMargin: '200px 0px' });
+    for (const row of document.querySelectorAll('#browse .strow')) io.observe(row);
+  }
+
   function paintTimes() {
     for (const box of document.querySelectorAll('#browse [data-times-box]')) {
       const id = box.dataset.timesBox;
-      if (!st.open.includes(id)) { box.hidden = true; continue; }
-      box.hidden = false;
+      if (!seen.get(id)) { box.innerHTML = ''; continue; }
       keep(box, () => { box.innerHTML = ctx.timesHtml(id); ctx.paintRoot(box); });
     }
   }
@@ -133,22 +153,14 @@ export function initBrowse(ctx) {
           }).join('')}</ul></section>`).join('')}`;
       }
       ctx.paintRoot(el.lineBody);
-      paintTimes();
     });
+    watchRows();
   }
 
   // ---------- events ----------
   const onRows = (root) => root.addEventListener('click', (e) => {
     const t = e.target.closest('[data-toggle]');
-    if (t) { if (t.getAttribute('aria-disabled') !== 'true') ctx.toggle(t.dataset.toggle); return; }
-    const tm = e.target.closest('[data-times]');
-    if (tm) {
-      const id = tm.dataset.times;
-      st.open = st.open.includes(id) ? st.open.filter((x) => x !== id) : [...st.open, id].slice(-MAX_OPEN);
-      ctx.setTimes(st.open);
-      for (const b of document.querySelectorAll(`#browse [data-times="${CSS.escape(id)}"]`)) b.setAttribute('aria-expanded', String(st.open.includes(id)));
-      paintTimes();
-    }
+    if (t && t.getAttribute('aria-disabled') !== 'true') ctx.toggle(t.dataset.toggle);
   });
   onRows(el.list);
   onRows(el.lineBody);
