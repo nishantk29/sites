@@ -17,6 +17,7 @@ export const EXTRA = {
   'sites/reelmap': ['/search?q=dune'],
   'sites/manuals': ['/search?q=flx4'],
   'sites/nyc-trains': ['/help'],
+  'sites/power': ['/cost/'],
   'sites/sites-hub': ['/help/'],
 };
 export const DYNAMIC = ['sites/manuals', 'sites/promise-tracker', 'sites/reelmap'];

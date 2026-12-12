@@ -1,0 +1,14 @@
+{
+  "name": "power",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "What it costs to build new power plants in PJM and ERCOT, with a source for every number.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev --port 8790"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
