@@ -527,3 +527,5 @@
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input,a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary,.f-input,.f-select,.f-textarea,.f-search__input):is(:disabled,[aria-disabled="true"]){opacity:var(--f-ix-disabled);cursor:not-allowed;transform:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input){transition:none}:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:none}}
 /* foundation-components:end */
+/* Quest Night and the other games: at 390px the family label is visually hidden too, so the game title stays on one line. Kept outside the shared block: the sites keep their label. */
+@media (max-width:440px){.f-header--game .f-family-link__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}

@@ -30,7 +30,7 @@ function dock(step, problem, esc, label) {
 
 export function progress(step) {
   const dots = SETUP_STEPS.map((name, i) => `<li><button type="button" class="cs-dot ${i === step ? 'now' : i < step ? 'done' : ''}" data-a="csGo" data-s="${i}" aria-label="${name}, step ${i + 1}${i === step ? ', current' : i < step ? ', done' : ''}" ${i === step ? 'aria-current="step"' : ''} ${i > step ? 'aria-disabled="true" tabindex="-1"' : ''}>${i + 1}</button></li>`).join('');
-  return `<div class="cs-top">${step > 0 ? `<button type="button" class="f-btn f-btn--secondary sm cs-back" data-a="csBack">${CHEV_L}Back</button>` : '<span></span>'}<div class="cs-prog"><ol>${dots}</ol><span>Step ${step + 1} of ${SETUP_STEPS.length}: ${SETUP_STEPS[step]}</span></div></div>`;
+  return `<div class="cs-top">${step > 0 ? `<button type="button" class="f-btn f-btn--secondary sm cs-back" data-a="csBack">${CHEV_L}Back</button>` : '<span></span>'}<div class="cs-prog"><ol>${dots}</ol><span>${step + 1} of ${SETUP_STEPS.length}</span></div></div>`;
 }
 
 const hd = (t, sub, esc) => `<div class="cs-head"><h1 class="cs-h" tabindex="-1" id="cs-h">${esc(t)}</h1>${sub ? `<p class="cs-sub">${esc(sub)}</p>` : ''}</div>`;
