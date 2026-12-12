@@ -289,11 +289,11 @@ test.describe('map', () => {
     await page.goto('/#map');
     await ready(page);
     expect(await page.evaluate(() => { const m = document.getElementById('net-map').map; return ['dot-0', 'dot-4', 'tracks', 'label-4'].every((id) => !!m.getLayer(id)); })).toBe(true);
-    const stage = await page.locator('#map-stage').boundingBox(), key = await page.locator('.maplegend').boundingBox();
+    const stage = await page.locator('#map-stage').boundingBox(), key = await page.locator('#map-view .maplegend').boundingBox();
     expect(key.y).toBeGreaterThanOrEqual(stage.y + stage.height - 1);
-    await expect(page.locator('.maplegend')).toContainText('Subway');
-    await expect(page.locator('.maplegend')).toContainText('LIRR');
-    await expect(page.locator('.maplegend')).toContainText('PATH');
+    await expect(page.locator('#map-view .maplegend')).toContainText('Subway');
+    await expect(page.locator('#map-view .maplegend')).toContainText('LIRR');
+    await expect(page.locator('#map-view .maplegend')).toContainText('PATH');
     const h = page.locator('#map-title');
     await expect(h).toBeFocused(); // focus still moves to the heading for screen readers
     expect(await h.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe('none');

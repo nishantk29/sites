@@ -178,6 +178,11 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     <p id="nearby-status" class="note" role="status" hidden></p>
     <div id="nearby-out" hidden>
       <svg id="map" class="map" viewBox="0 0 320 280" role="img" aria-label="Map of nearby stations"></svg>
+      <ul class="maplegend picker-legend" aria-label="Key">
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg>Subway</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/></svg>LIRR</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z"/></svg>PATH</li>
+      </ul>
       <ol id="nearby-list" class="nearby-list"></ol>
     </div>
     <button type="button" class="nk-btn nk-btn--secondary" id="show-map" hidden>Show these on a map</button>

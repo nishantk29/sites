@@ -106,14 +106,15 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .search .nk-search__input:focus-visible { outline: var(--line) solid var(--accent); outline-offset: calc(-1 * var(--line)); }
 .note { margin: 0 var(--s4) var(--s2); font-size: var(--fs-sub); color: var(--ink-2); }
 .results { list-style: none; margin: 0; padding: 0 var(--s2) var(--s4); }
-.pick-row { border-radius: var(--r-control); }
+.pick-row { display: flex; flex-wrap: wrap; align-items: center; border-radius: var(--r-control); }
 .pick-row:hover:has(.pick:not(:disabled)) { background: var(--fill); }
-.pick-lines { display: flex; flex-wrap: wrap; padding: 0 var(--s2) var(--s1); }
+/* The bullets sit on the station's line when they fit, and wrap under the name only when they don't. */
+.pick-lines { flex: 0 1 auto; max-width: 100%; display: flex; flex-wrap: wrap; padding: 0 var(--s2) var(--s1); }
 /* A line bullet is a link to that line's page: the bullet stays small, the target is 44px. */
 .bullet-link { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); min-height: var(--tap); border-radius: var(--r-control); text-decoration: none; }
 .bullet-link:hover .bullet { outline: 2px solid var(--ink); outline-offset: 2px; }
 .pick {
-  width: 100%; min-height: 56px; padding: var(--s2); display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s3); align-items: center;
+  flex: 1 1 0; min-height: 56px; padding: var(--s2); display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s3); align-items: center;
   background: transparent; border: 0; border-radius: var(--r-control); text-align: left; cursor: pointer;
 }
 .pick:disabled { cursor: default; color: var(--ink-3); }
@@ -124,7 +125,9 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .pick-lines .bullet.circle { width: 24px; height: 24px; font-size: var(--fs-sub); }
 .pick-lines .bullet.diamond { width: 28px; height: 28px; font-size: var(--fs-sub); }
 .pick-lines { gap: var(--s1); }
-.pick-lines .bullet-link:has(.bullet.pill) { min-width: 0; min-height: 32px; }
+/* Inside the picker a bullet takes its drawn size in the row; the 44px tap area is drawn over the space around it. */
+.pick-lines .bullet-link { position: relative; min-width: 0; min-height: 0; }
+.pick-lines .bullet-link::after { content: ''; position: absolute; inset: calc(var(--s3) * -1); }
 .pick-lines .bullet.pill { min-height: 22px; padding: 0 var(--s2); line-height: 1.2; letter-spacing: 0; }
 .none { padding: var(--s4) var(--s2); color: var(--ink); font-size: var(--fs-body); }
 .none strong { font-weight: var(--w-heavy); overflow-wrap: anywhere; }
@@ -194,11 +197,12 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .map .north text { text-anchor: middle; }
 .nearby-list { list-style: none; margin: var(--s2) 0 0; padding: 0; }
 .near { grid-template-columns: auto 1fr auto; }
+.near-text { display: block; min-width: 0; }
 .near .pick-state { grid-column: 3; }
 .near-n { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink); }
 .near:disabled .near-n { color: var(--ink-3); border-color: var(--ink-3); }
 .near-d { color: var(--ink-2); }
-.near-row .pick-lines { padding-left: var(--s7); }
+.pick-nearest { display: block; font-size: var(--fs-foot); font-weight: var(--w-heavy); color: var(--ink); }
 .map .mk.off circle:not(.hit), .map .mk.off rect { stroke-dasharray: 4 3; }
 
 .nk-textpage a.nk-btn { text-decoration: none; }
