@@ -61,7 +61,11 @@ export function normalizeProviderRef(raw: unknown): Provider | null {
 }
 
 /** Same real service: TMDB sometimes lists one service under several ids (Prime Video is 9 and 119). */
-const serviceKey = (name: string): string => name.trim().toLowerCase().replace(/\s+/g, ' ');
+const serviceKey = (name: string): string => {
+  const k = name.trim().toLowerCase().replace(/\s+/g, ' ');
+  // Spelling variants of one service (TMDB lists Disney+ as 122 and Disney Plus as 337).
+  return k === 'disney+' ? 'disney plus' : k;
+};
 
 /**
  * Collapses providers with the same name into one entry. The lowest id wins and `ids` keeps all of them,
