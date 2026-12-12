@@ -338,34 +338,20 @@ const HOUSE = [
   ['noClaims', 'No claims', 'No claims in the chat. Make claims out loud.'],
   ['sitOut', 'Host sits out', 'The Host doesn’t get a card and sees the whole deal on their own phone.'],
 ];
+// Players never see the Host's controls: a short wait screen with a read-only summary of the setup.
 function lobbyPlain(v) {
   const n = v.players.filter((p) => !p.watch).length;
   const list = roleList(Math.max(5, Math.min(10, n)), v.settings);
-  const status = n < MIN_PLAYERS ? '' : list.error ? `<p class="note is-warn">${ui('warning')} ${esc(list.error)}</p>`
-    : `<p class="note">${ui('check')} ${n - EVIL_COUNT[n]} Loyal and ${EVIL_COUNT[n]} Evil. Parties of ${QUEST_SIZES[n].join(', ')}${n >= 7 ? ' (quest 4 needs two Sabotage cards)' : ''}.</p>`;
-  const host = false;
-  const opts = steppersHtml(n, v.settings, host);
-  const m = v.mode;
-  const modes = MODES.map(([k, t, d]) => `<label class="toggle radio ${m.play === k ? 'is-on' : ''}"><input type="radio" name="play" data-a="modeSet" data-k="play" value="${k}" ${m.play === k ? 'checked' : ''} ${host ? '' : 'disabled'}><span><b>${t}</b><span class="muted">${d}</span></span></label>`).join('');
-  const pieces = m.play === 'hybrid' ? `<div class="pieces">${Object.entries(PIECE_TEXT).map(([k, [t]]) => `<div class="piece"><span>${t}</span><span class="seg mini">${['app', 'physical'].map((x) => `<button type="button" data-a="piece" data-k="${k}" data-v="${x}" aria-pressed="${m[k] === x}" ${host ? '' : 'disabled'}>${x === 'app' ? 'In the app' : 'Physical'}</button>`).join('')}</span></div>`).join('')}</div>` : '';
-  const house = HOUSE.map(([k, t, d]) => `<label class="toggle ${v.house[k] ? 'is-on' : ''}"><input type="checkbox" data-a="houseSet" data-k="${k}" ${v.house[k] ? 'checked' : ''} ${host ? '' : 'disabled'}><span><b>${t}</b><span class="muted">${d}</span></span></label>`).join('');
-  const sel = (k, opts2) => `<select class="f-select" data-a="houseSel" data-k="${k}" ${host ? '' : 'disabled'}>${opts2.map(([val, l]) => `<option value="${val}" ${String(v.house[k]) === String(val) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
-  const guide = m.roles === 'physical' && n >= 5 && !list.error ? cardGuideBlock(n, v.settings, v.house) : '';
-  return `<div class="rm rm-step"><div class="rm-slot" data-slot="code"></div>
-      <h2 class="rm-title">Players (${n} of ${MAX_PLAYERS})</h2>
-      <div class="rm-slot" data-slot="players"></div>
-      <p class="rm-status" role="status">${esc(startNote({ count: n, min: MIN_PLAYERS, max: MAX_PLAYERS, isHost: false }))}</p></div>
-    ${status}
-    <section class="stage"><h2 class="block-title">How you’re playing</h2><div class="settings">${modes}</div>${pieces}
-      ${m.play !== 'phone' ? `<p class="muted">Real cards: <a href="/print.html" target="_blank" rel="noopener">print the card guide or the Quest Night cards</a>. The Host enters anything physical and never sees a secret.</p>` : ''}</section>
-    <section class="stage"><h2 class="block-title">Special roles</h2>${host ? '' : '<p class="muted">The Host picks these.</p>'}
-      ${opts}</section>
-    <section class="stage"><h2 class="block-title">House rules</h2><p class="muted">All off unless the Host turns them on. With them off, you play the classic game.</p>
-      <div class="settings">${house}
-      <label class="toggle"><span><b>Phase timer</b><span class="muted">A countdown for each phase. Nothing happens at zero. The Host decides what to do.</span></span>${sel('turnTimer', [[0, 'Off'], [60, '1 min'], [90, '1:30'], [120, '2 min'], [180, '3 min'], [300, '5 min']])}</label>
-      <label class="toggle"><span><b>Vote reveal delay</b><span class="muted">A short pause before the votes are shown.</span></span>${sel('revealDelay', [[0, 'Off'], [3, '3 s'], [5, '5 s']])}</label>
-      <label class="toggle"><span><b>First leader</b><span class="muted">Who wears the crown first.</span></span>${sel('firstLeader', [['random', 'Random'], ['host', 'The Host']])}</label></div></section>
-    ${guide}
+  const special = (list.roles || []).filter((id) => id !== 'servant' && id !== 'minion').map((id) => ROLES[id].name);
+  const modeName = (MODES.find(([k]) => k === v.mode.play) || MODES[0])[1];
+  const rolesText = special.length ? special.join(', ') : 'None, only Loyal Servants and Minions';
+  return `<div class="rm rm-step"><div class="rm-slot" data-slot="players"></div></div>
+    <section class="stage"><h1 class="phase-title">Waiting for the Host</h1>
+      <p class="say">The Host is setting up the game. Your card comes when it starts.</p>
+      <p><b>Mode:</b> ${esc(modeName)}</p>
+      <p><b>Players:</b> ${n} of ${MAX_PLAYERS}</p>
+      <p><b>Special roles:</b> ${esc(rolesText)}</p>
+      <p><b>House rules:</b> ${houseCount(v) ? houseCount(v) + ' on' : 'Classic game'}</p></section>
     <div class="rm rm-step"><div class="rm-slot" data-slot="leave"></div></div>`;
 }
 
