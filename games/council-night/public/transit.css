@@ -100,7 +100,7 @@ body:has(.sticky-act) #toast{bottom:calc(64px + 104px + env(safe-area-inset-bott
 .home-hero{gap:var(--f-s3)}
 /* the policy pile as a bar drawn to scale: 6 Reforms to 11 Decrees */
 .pile{display:flex;width:100%;gap:4px;margin-top:var(--f-s2)}
-.pile > span{display:grid;align-content:center;gap:2px;min-width:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);color:var(--on-fill);font-weight:800;font-size:.85rem;line-height:1}
+.pile > span{display:grid;align-content:center;gap:2px;min-width:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);color:var(--on-fill);font-weight:800;font-size:var(--f-fs-sm);line-height:1}
 .pile b{font-size:2rem;font-weight:900;letter-spacing:-.04em;color:var(--on-fill)}
 .pile-r{flex:6 1 0;background:var(--reform-fill)}
 .pile-d{flex:11 1 0;background:var(--cabal-fill)}
