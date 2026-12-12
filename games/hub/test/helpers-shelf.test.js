@@ -41,10 +41,15 @@ test('one rendering path per shelf: both shelves use the same box template and t
   assert.match(css, /\.shelf\{[^}]*display:grid/, 'the helper shelf uses the shared .shelf grid');
   assert.match(idx, /<ul class="shelf" id="helpers"/);
 });
-test('the helper tools shelf is never filtered: the filter controls only act on the games shelf', () => {
+test('the helper tools shelf leaves the page while a search or filter is on, and the filters act on the games shelf only', () => {
   assert.match(app, /const shelf = document\.getElementById\('shelf'\)/);
-  assert.ok(!/helperShelf[^;]*\.hidden/.test(app), 'the helper shelf is not hidden by filters');
+  // A search or filter hides the helper section (helpers are never filtered one by one, the whole shelf steps aside).
+  assert.match(app, /helperShelf\.closest\('\.helpers'\)\.hidden = filtering\(\)/, 'the helper section hides while filtering');
   assert.ok(!/boxes\s*=\s*[^;]*helper/.test(app), 'the filter boxes are games only');
+});
+test('a no-match search shows one message: the count line is hidden, the empty box carries the Clear action', () => {
+  assert.match(app, /count\.hidden = shown === 0/);
+  assert.match(idx, /<div class="empty" id="empty" hidden>/);
 });
 test('a helper tool and a hidden game never reach the shelves when hidden', () => {
   for (const g of loadGames().filter((x) => !x.visible)) assert.ok(!idx.includes(g.href), g.name);
