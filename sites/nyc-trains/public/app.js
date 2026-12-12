@@ -516,6 +516,7 @@ function deselectStation() { detail.id = null; detail.seq++; renderDetail(); map
 // From 1000px wide, Stations and Map sit side by side (the Map tab shows both); Your stops is always full width.
 const TABS = ['stops', 'stations', 'map'];
 const wide = window.matchMedia('(min-width: 1000px)');
+const mapWide = window.matchMedia('(min-width: 768px)'); // the Map tab puts the map first from tablet width up
 let mapApi = null, mapLoad = null;
 let tab = 'stops';
 const tabBtns = [...document.querySelectorAll('[role="tab"]')];
@@ -530,7 +531,7 @@ async function showView(scroll = false, first = false) {
     b.setAttribute('aria-selected', String(on));
     b.tabIndex = on ? 0 : -1;
   }
-  const both = wide.matches && tab !== 'stops';
+  const both = (wide.matches && tab !== 'stops') || (mapWide.matches && tab === 'map');
   $('panel-stops').hidden = tab !== 'stops';
   $('panel-stations').hidden = !(tab === 'stations' || both);
   $('map-view').hidden = !(tab === 'map' || both);
@@ -584,6 +585,7 @@ function wire() {
   $('clear-all').addEventListener('click', clearAll);
   window.addEventListener('hashchange', () => showView(true));
   wide.addEventListener('change', () => showView());
+  mapWide.addEventListener('change', () => showView());
   const tablist = document.querySelector('[role="tablist"]');
   tablist.addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
   tablist.addEventListener('keydown', (e) => {
