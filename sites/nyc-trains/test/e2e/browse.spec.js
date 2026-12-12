@@ -247,7 +247,80 @@ test.describe('map', () => {
     await page.keyboard.press('+'); await page.keyboard.press('+');
     await expect.poll(scale).toBeGreaterThan(s1);
     await page.locator('#zoom-fit').click();
-    await expect.poll(scale).toBeCloseTo(s0, 4);
+    await expect.poll(scale).toBeLessThan(s0); // the button shows the whole city, further out than the opening view of your stops
+  });
+
+  test('opens fitted to your saved stops, or the whole city when there are none, and refits when the screen changes', async ({ page }) => {
+    const map = page.getByTestId('net-map');
+    const scale = async () => Number(await map.getAttribute('data-scale'));
+    await page.goto('/#map');
+    await page.waitForFunction(() => document.getElementById('net-map').dataset.scale);
+    const saved = await scale();
+    await page.locator('#zoom-fit').click();
+    await expect.poll(scale).toBeLessThan(saved * 0.5); // the whole city is much further out than three stops
+    const city = await scale();
+    await page.evaluate(() => localStorage.setItem('nyc-trains:stops', '[]'));
+    await page.reload();
+    await page.waitForFunction(() => document.getElementById('net-map').dataset.scale);
+    expect(await scale()).toBeCloseTo(city, 4);
+    // A wider canvas fits the same ground at a larger scale, and nothing is left cropped.
+    const before = await scale();
+    const vp = page.viewportSize();
+    await page.setViewportSize({ width: vp.width === 390 ? 844 : 1000, height: vp.width === 390 ? 390 : 700 });
+    await expect.poll(scale).not.toBe(before);
+    await page.setViewportSize(vp);
+    await expect.poll(scale).toBeCloseTo(before, 4);
+    // The same after the fit button, and a map you have moved keeps its zoom through a resize.
+    await page.locator('#zoom-fit').click();
+    const fitted = await scale();
+    await page.setViewportSize({ width: 844, height: 390 }); await page.setViewportSize(vp);
+    await expect.poll(scale).toBeCloseTo(fitted, 4);
+    await page.locator('#zoom-in').click();
+    await expect.poll(scale).toBeGreaterThan(fitted * 1.1);
+    const moved = await scale();
+    await page.setViewportSize({ width: 844, height: 390 }); await page.setViewportSize(vp);
+    await page.waitForTimeout(300);
+    expect(await scale()).toBeCloseTo(moved, 5);
+  });
+
+  test('dots are specks across the whole city and grow as you zoom in', async ({ page }) => {
+    await page.goto('/#map');
+    const map = page.getByTestId('net-map');
+    await page.waitForFunction(() => document.getElementById('net-map').dataset.dot);
+    await page.locator('#zoom-fit').click();
+    await expect.poll(async () => Number(await map.getAttribute('data-dot'))).toBeLessThan(3.5);
+    for (let i = 0; i < 5; i++) await page.locator('#zoom-in').click();
+    await expect.poll(async () => Number(await map.getAttribute('data-dot'))).toBeGreaterThan(6);
+  });
+
+  test('draws the land outline, keeps the key under the map, and the heading shows no focus box', async ({ page }) => {
+    await page.goto('/#map');
+    await expect(page.getByTestId('net-map')).toHaveAttribute('data-geo', '1');
+    const stage = await page.locator('#map-stage').boundingBox(), key = await page.locator('.maplegend').boundingBox();
+    expect(key.y).toBeGreaterThanOrEqual(stage.y + stage.height - 1);
+    await expect(page.locator('.maplegend')).toContainText('Subway');
+    await expect(page.locator('.maplegend')).toContainText('LIRR');
+    await expect(page.locator('.maplegend')).toContainText('PATH');
+    const h = page.locator('#map-title');
+    await expect(h).toBeFocused(); // focus still moves to the heading for screen readers
+    expect(await h.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe('none');
+  });
+
+  test('a synthetic two-finger pinch zooms (real touch cannot be driven here)', async ({ page }) => {
+    await page.goto('/#map');
+    const map = page.getByTestId('net-map');
+    await page.waitForFunction(() => document.getElementById('net-map').dataset.scale);
+    const s0 = Number(await map.getAttribute('data-scale'));
+    // Synthetic pointer events (real touch cannot be driven here): two pointers moving apart.
+    await map.evaluate((el) => {
+      el.setPointerCapture = () => {}; // a synthetic pointer id is not a live pointer, so the browser would refuse to capture it
+      const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const ev = (type, id, x) => el.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x, clientY: cy, bubbles: true, isPrimary: id === 1 }));
+      ev('pointerdown', 1, cx - 30); ev('pointerdown', 2, cx + 30);
+      for (let i = 1; i <= 6; i++) { ev('pointermove', 1, cx - 30 - i * 12); ev('pointermove', 2, cx + 30 + i * 12); }
+      ev('pointerup', 1, cx - 100); ev('pointerup', 2, cx + 100);
+    });
+    await expect.poll(async () => Number(await map.getAttribute('data-scale'))).toBeGreaterThan(s0 * 1.5);
   });
 
   test('wheel zooms and dragging pans', async ({ page, isMobile }) => {

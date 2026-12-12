@@ -241,7 +241,8 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .linepick { width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s3); display: flex; align-items: center; gap: var(--s3); text-align: left; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-control); cursor: pointer; }
 .linepick:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), var(--surface)); }
 .linepick:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), var(--surface)); }
-.linepick-bullet { min-width: 3rem; display: inline-flex; justify-content: center; }
+.linepick-bullet { flex: none; min-width: 3rem; display: inline-flex; justify-content: center; } /* never shrinks, so a long branch name in its pill cannot spill over the text */
+.linepick > span:last-child { min-width: 0; }
 .linepick-head { margin: var(--s3) 0 0; }
 .linepick-head h3 { margin: 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--w-heavy); }
 .seg-title { margin: var(--s3) 0 var(--s2); font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink-2); }
@@ -256,12 +257,18 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .mapv { display: grid; gap: var(--s3); }
 .mapv > * { margin: 0; }
 .mapv-body { display: grid; gap: var(--s3); }
+/* The map and its key share one column, so the key sits under the map beside the station panel on a laptop. */
+.mapcol { display: grid; gap: var(--s2); min-width: 0; }
 .mapstage { position: relative; height: clamp(320px, 52dvh, 640px); background: var(--bg); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); overflow: hidden; }
 .mapstage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .mapstage canvas:active { cursor: grabbing; }
 .mapstage canvas:focus-visible { outline: var(--line) solid var(--accent); outline-offset: calc(-1 * var(--line)); }
 .mapctl { position: absolute; right: var(--s3); bottom: var(--s3); display: grid; gap: var(--s2); }
-.maplegend { position: absolute; left: var(--s3); bottom: var(--s2); margin: 0; padding: 0 var(--s2); font-size: var(--fs-sub); font-weight: var(--w-medium); color: var(--ink-2); background: var(--bg); border-radius: var(--r-control); max-width: calc(100% - 7rem); }
+.maplegend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: 0; padding: 0; font-size: var(--fs-sub); font-weight: var(--w-medium); color: var(--ink-2); }
+.maplegend li { display: flex; align-items: center; gap: var(--s2); }
+.maplegend svg { width: 16px; height: 16px; fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+/* The heading takes focus when the map opens, for screen readers; it is not a control, so it gets no ring. */
+.mapv .title:focus, .mapv .title:focus-visible { outline: none; }
 .mapdetail { min-width: 0; }
 .detail-empty { margin: 0; padding: var(--s4); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); background: var(--surface); color: var(--ink-2); }
 .detail-foot { display: grid; gap: var(--s2); margin-top: var(--s4); }
