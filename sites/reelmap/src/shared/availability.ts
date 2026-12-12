@@ -3,7 +3,7 @@
  * applies the offer-type, My services and country filters, and sorts.
  * Pure functions, no DOM, so they are unit tested directly.
  */
-import { OFFER_TYPES, type OfferType, type Provider, type RegionOffers, type TitleDetail } from './types';
+import { isMineProvider, OFFER_TYPES, type OfferType, type Provider, type RegionOffers, type TitleDetail } from './types';
 
 export interface ServiceGroup {
   provider: Provider;
@@ -71,7 +71,7 @@ export function buildGroups(
         if (!provider) continue;
         let g = map.get(pid);
         if (!g) {
-          g = { provider, mine: mine.has(pid), byType: {}, countries: [] };
+          g = { provider, mine: isMineProvider(provider, mine), byType: {}, countries: [] };
           map.set(pid, g);
         }
         const list = (g.byType[type] ??= []);
@@ -144,7 +144,7 @@ export function regionSummary(
       const provider = detail.providers[pid];
       if (!provider) continue;
       let e = map.get(pid);
-      if (!e) map.set(pid, (e = { provider, mine: mine.has(pid), types: [] }));
+      if (!e) map.set(pid, (e = { provider, mine: isMineProvider(provider, mine), types: [] }));
       e.types.push(t);
     }
   }

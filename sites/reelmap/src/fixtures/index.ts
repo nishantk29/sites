@@ -34,7 +34,7 @@ export const FIXTURE_TITLES: FixtureTitle[] = [
     id: 900102, type: 'tv', title: 'Saltwater Hymn', date: '2021-03-12', runtime: 52, seasons: 3, episodes: 24,
     genres: ['Drama', 'Crime'], tagline: 'The tide keeps every secret for a while.',
     overview: 'A harbour town choir becomes the unlikely centre of a smuggling inquiry. Detective Ines Calloway joins as an alto and stays for the harmonies.',
-    popularity: 92, homes: [[9, 0.8], [1899, 0.6]], freeOrAds: [73], rentBuy: true,
+    popularity: 92, homes: [[9, 0.8], [1899, 0.6], [119, 1]], freeOrAds: [73], rentBuy: true,
   },
   {
     id: 900103, type: 'movie', title: 'Northbound Static', date: '2023-06-23', runtime: 104,
@@ -107,7 +107,9 @@ const except = (...cc: string[]) => ALL.filter((c) => !cc.includes(c));
 /** Provider id, name, display priority and the regions it operates in. */
 export const FIXTURE_PROVIDERS: [number, string, number, string[]][] = [
   [8, 'Netflix', 1, ALL],
-  [9, 'Amazon Prime Video', 2, except('IR')],
+  [9, 'Amazon Prime Video', 2, except('IR', 'IN', 'JP')],
+  // TMDB lists some regions under a second id for the same service; the app must show one row.
+  [119, 'Amazon Prime Video', 2, ['IR', 'IN', 'JP']],
   [337, 'Disney Plus', 3, except('GR', 'IS', 'LT', 'LV', 'EE', 'RO', 'ID', 'TH', 'MY', 'PH', 'IN')],
   [1899, 'Max', 4, ['US', 'SE', 'NO', 'DK', 'FI', 'ES', 'PT', 'NL', 'PL', 'CZ', 'HU', 'RO', 'BR', 'MX', 'AR', 'CL', 'CO', 'FR', 'BE', 'SG', 'MY', 'TH', 'ID', 'PH']],
   [350, 'Apple TV+', 5, ALL],

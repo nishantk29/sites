@@ -109,3 +109,31 @@ describe('regionSummary', () => {
     expect(regionSummary(detail, 'ZZ', new Set())).toEqual({ link: null, entries: [] });
   });
 });
+
+describe('merged providers and saved ids', () => {
+  const merged: Record<string, Provider> = {
+    9: { id: 9, name: 'Amazon Prime Video', logo: null, ids: [9, 119] },
+    10: { id: 10, name: 'Amazon Video', logo: null },
+  };
+  const rs: RegionOffers[] = [
+    { cc: 'US', link: null, offers: { stream: [9], buy: [10] } },
+    { cc: 'GB', link: null, offers: { stream: [9] } },
+    { cc: 'DE', link: null, offers: { stream: [9] } },
+  ];
+
+  it('shows one Prime Video group with the union of countries', () => {
+    const groups = buildGroups(rs, merged, new Set());
+    expect(groups.filter((g) => g.provider.name === 'Amazon Prime Video')).toHaveLength(1);
+    expect(groups.find((g) => g.provider.id === 9)!.countries.sort()).toEqual(['DE', 'GB', 'US']);
+    expect(groups.find((g) => g.provider.id === 10)!.mine).toBe(false);
+  });
+
+  it.each([[9], [119]])('a service saved as id %i still counts as mine', (saved) => {
+    const groups = buildGroups(rs, merged, new Set([saved]));
+    expect(groups.find((g) => g.provider.id === 9)!.mine).toBe(true);
+    expect(groups.find((g) => g.provider.id === 10)!.mine).toBe(false);
+    const r = groupAvailability({ regions: rs, providers: merged }, { ...emptyFilters(countryName), onlyMine: true, mine: new Set([saved]) });
+    expect(r.groups.map((g) => g.provider.id)).toEqual([9]);
+    expect(regionSummary({ regions: rs, providers: merged }, 'US', new Set([saved])).entries[0]!.provider.id).toBe(9);
+  });
+});
