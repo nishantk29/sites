@@ -127,6 +127,7 @@ export function initBrowse(ctx) {
 
   // Lines that share a trunk on the subway map; a line not listed (a new service) gets a row of its own.
   const TRUNKS = [['1', '2', '3'], ['4', '5', '6', '6X'], ['7', '7X'], ['A', 'C', 'E'], ['B', 'D', 'F', 'FX', 'M'], ['G'], ['J', 'Z'], ['L'], ['N', 'Q', 'R', 'W'], ['GS', 'FS', 'H'], ['SI']];
+  const EXPRESS = new Set(['FX', '6X', '7X']);
   const trunks = (items) => {
     const rows = [];
     for (const x of items) {
@@ -148,7 +149,8 @@ export function initBrowse(ctx) {
         // Lines ordered by location (nearest first, or north to south without one); each system keeps its own heading.
         const ranked = orderLines(st.lines.map((x) => ({ ...x, key: x.key, rank: x.sys === 'subway' ? subwayRank(x.key) : null, stations: x.segs.flatMap((g) => g.st.map((e) => stations.get(`${SYS_PREFIX[x.sys]}:${e[0]}`))).filter(Boolean) })), ctx.here());
         const group = (sys, label) => {
-          const items = ranked.filter((x) => x.sys === sys);
+          // FX, 6X and 7X are the express runs of F, 6 and 7 and stop only where those do, so they are not cards of their own (their pages still open from a bullet).
+          const items = ranked.filter((x) => x.sys === sys && !(sys === 'subway' && EXPRESS.has(x.key)));
           const names = items.map((x) => lineTitle(x, ctx.routes).h1);
           const card = (x) => {
             const t = lineTitle(x, ctx.routes);
