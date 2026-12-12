@@ -17,8 +17,9 @@ Read this before a change, then open only the files listed for the feature.
 |---|---|---|
 | Routes: home, search, title, about, not found | `src/client/router.ts`, `src/client/views/*.ts`, `src/client/main.ts` | `e2e/app.spec.ts` |
 | Instant search with keyboard support | `src/client/search.ts`, `src/client/api.ts` | `e2e/app.spec.ts` |
+| Same service under several TMDB ids (Prime Video 9 and 119) is one row: merged by identical name, lowest id wins, `Provider.ids` keeps all; Amazon Video, "with Ads" and Channel add-ons stay separate | `src/shared/normalize.ts` (`mergeProviders`), `src/shared/types.ts` (`isMineProvider`) | `normalize.test.ts`, `availability.test.ts` |
 | Availability by service and country, filters | `src/shared/availability.ts`, `src/client/views/title.ts`, `src/client/countries.ts` | `availability.test.ts` |
-| My services | `src/client/services-sheet.ts`, `src/client/store.ts` | `e2e/app.spec.ts` |
+| My services (saved ids stay as TMDB ids; a saved 9 or 119 both match the merged service, ticking saves every id) | `src/client/services-sheet.ts`, `src/client/store.ts` | `e2e/app.spec.ts` |
 | My VPN and "Watch it" steps | `src/client/settings-sheet.ts`, `src/client/watch-sheet.ts`, `src/shared/watch.ts` | `watch.test.ts` |
 | Masthead, tooltips, sheets | `src/client/main.ts`, `src/client/tooltip.ts`, `src/client/sheet.ts`, `src/shared/geometry.ts` | `chrome.test.ts`, `e2e/app.spec.ts` |
 | Page layout: lead and side panes | `src/client/views/panes.ts`, `src/client/styles.css` | `e2e/app.spec.ts` (layout) |

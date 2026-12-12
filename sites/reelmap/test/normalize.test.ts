@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeProviderList, normalizeRegions, normalizeSearch, normalizeTitle } from '../src/shared/normalize';
+import { mergeProviders, normalizeProviderList, normalizeRegions, normalizeSearch, normalizeTitle } from '../src/shared/normalize';
 import { fixtureProviders, fixtureRegions, fixtureSearch, fixtureTitle } from '../src/fixtures';
 
 describe('normalizeSearch', () => {
@@ -76,5 +76,58 @@ describe('lists', () => {
     );
     expect(merged.map((p) => [p.id, p.priority])).toEqual([[8, 1], [9, 2]]);
     expect(normalizeProviderList(fixtureProviders()).length).toBeGreaterThan(10);
+  });
+});
+
+describe('same service under several TMDB ids', () => {
+  const ref = (id: number, name: string, extra: Record<string, unknown> = {}) => ({ provider_id: id, provider_name: name, logo_path: `/${id}.png`, ...extra });
+  const raw = {
+    id: 1,
+    'watch/providers': {
+      results: {
+        US: { link: 'https://www.themoviedb.org/tv/1/watch?locale=US', flatrate: [ref(9, 'Amazon Prime Video')], buy: [ref(10, 'Amazon Video')], ads: [ref(2100, 'Amazon Prime Video with Ads')] },
+        GB: { flatrate: [ref(119, 'amazon prime video '), ref(582, 'Paramount+ Amazon Channel')] },
+        CA: { flatrate: [ref(9, 'Amazon Prime Video'), ref(119, 'Amazon Prime Video')] },
+      },
+    },
+  };
+
+  it('merges same-name ids into one provider with the lowest id and all ids', () => {
+    const d = normalizeTitle(raw, 'tv');
+    expect(d.providers['9']).toMatchObject({ id: 9, name: 'Amazon Prime Video', ids: [9, 119] });
+    expect(d.providers['119']).toBeUndefined();
+    const gb = d.regions.find((r) => r.cc === 'GB')!;
+    expect(gb.offers.stream).toEqual([9, 582]);
+    expect(d.regions.find((r) => r.cc === 'CA')!.offers.stream).toEqual([9]);
+  });
+
+  it('keeps the buy store, the ads tier and channel add-ons separate', () => {
+    const d = normalizeTitle(raw, 'tv');
+    expect(Object.keys(d.providers).sort((a, b) => +a - +b)).toEqual(['9', '10', '582', '2100']);
+    expect(d.providers['10']!.ids).toBeUndefined();
+  });
+
+  it('merges a provider list the same way', () => {
+    const list = normalizeProviderList({ results: [ref(119, 'Amazon Prime Video', { display_priority: 2 }), ref(10, 'Amazon Video', { display_priority: 5 })] }, { results: [ref(9, 'Amazon Prime Video', { display_priority: 7 })] });
+    expect(list.map((p) => [p.id, p.name, p.ids])).toEqual([
+      [9, 'Amazon Prime Video', [9, 119]],
+      [10, 'Amazon Video', undefined],
+    ]);
+    expect(list[0]!.priority).toBe(2);
+  });
+
+  it('mergeProviders folds a title provider into a list entry by name', () => {
+    const merged = mergeProviders([{ id: 119, name: 'Amazon Prime Video', logo: null }, { id: 9, name: 'Amazon Prime Video', logo: '/a.png', ids: [9] }]);
+    expect(merged).toEqual([{ id: 9, name: 'Amazon Prime Video', logo: '/a.png', ids: [9, 119] }]);
+  });
+});
+
+describe('fixtures', () => {
+  it('list Prime Video under two ids but show one provider with the union of countries', () => {
+    const d = normalizeTitle(fixtureTitle('tv', 900102), 'tv');
+    const prime = Object.values(d.providers).filter((p) => p.name === 'Amazon Prime Video');
+    expect(prime).toHaveLength(1);
+    expect(prime[0]!.ids).toEqual([9, 119]);
+    expect(normalizeProviderList(fixtureProviders()).filter((p) => p.name === 'Amazon Prime Video')).toHaveLength(1);
   });
 });

@@ -3,7 +3,7 @@
  * The Worker runs this on live data and the preview mode runs it on fixtures,
  * so both paths share one code path.
  */
-import type { MediaType, OfferType, Provider, Region, RegionOffers, SearchItem, TitleDetail } from './types';
+import { providerIds, type MediaType, OfferType, Provider, Region, RegionOffers, SearchItem, TitleDetail } from './types';
 
 type Json = Record<string, unknown>;
 
@@ -60,28 +60,64 @@ export function normalizeProviderRef(raw: unknown): Provider | null {
   return p;
 }
 
+/** Same real service: TMDB sometimes lists one service under several ids (Prime Video is 9 and 119). */
+const serviceKey = (name: string): string => name.trim().toLowerCase().replace(/\s+/g, ' ');
+
+/**
+ * Collapses providers with the same name into one entry. The lowest id wins and `ids` keeps all of them,
+ * so a service saved under either id still matches. Distinct names (Amazon Video, "... with Ads",
+ * "... Amazon Channel") are never merged. Keeps the first-seen order of the winners.
+ */
+export function mergeProviders(list: readonly Provider[]): Provider[] {
+  const groups = new Map<string, Provider[]>();
+  for (const p of list) {
+    const k = serviceKey(p.name);
+    const g = groups.get(k);
+    if (g) g.push(p);
+    else groups.set(k, [p]);
+  }
+  return [...groups.values()].map((g) => {
+    if (g.length === 1 && !g[0]!.ids) return g[0]!;
+    const ids = [...new Set(g.flatMap(providerIds))].sort((a, b) => a - b);
+    const best = g.reduce((a, b) => ((b.priority ?? 999) < (a.priority ?? 999) ? b : a));
+    const merged: Provider = { id: ids[0]!, name: best.name.trim(), logo: best.logo ?? g.find((p) => p.logo)?.logo ?? null };
+    if (best.priority !== undefined) merged.priority = best.priority;
+    if (ids.length > 1) merged.ids = ids;
+    return merged;
+  });
+}
+
 export function normalizeWatchProviders(raw: unknown): { providers: Record<string, Provider>; regions: RegionOffers[] } {
-  const providers: Record<string, Provider> = {};
-  const regions: RegionOffers[] = [];
   const results = obj(obj(raw).results);
+  const seen = new Map<number, Provider>();
+  const parsed: { cc: string; link: string; offers: [OfferType, number[]][] }[] = [];
   for (const cc of Object.keys(results).sort()) {
     if (!/^[A-Z]{2}$/.test(cc)) continue;
     const r = obj(results[cc]);
-    const offers: RegionOffers['offers'] = {};
+    const offers: [OfferType, number[]][] = [];
     for (const [key, type] of Object.entries(OFFER_KEYS)) {
       const ids: number[] = [];
       for (const pr of arr(r[key])) {
         const p = normalizeProviderRef(pr);
         if (!p) continue;
-        if (!providers[p.id]) providers[p.id] = { id: p.id, name: p.name, logo: p.logo };
+        if (!seen.has(p.id)) seen.set(p.id, { id: p.id, name: p.name, logo: p.logo });
         if (!ids.includes(p.id)) ids.push(p.id);
       }
-      if (ids.length) offers[type] = ids;
+      if (ids.length) offers.push([type, ids]);
     }
-    if (Object.keys(offers).length === 0) continue;
-    const link = str(r.link);
-    regions.push({ cc, link: /^https:\/\/www\.themoviedb\.org\//.test(link) ? link : null, offers });
+    if (offers.length) parsed.push({ cc, link: str(r.link), offers });
   }
+  const providers: Record<string, Provider> = {};
+  const canon = new Map<number, number>();
+  for (const m of mergeProviders([...seen.values()])) {
+    providers[m.id] = m;
+    for (const id of providerIds(m)) canon.set(id, m.id);
+  }
+  const regions: RegionOffers[] = parsed.map(({ cc, link, offers }) => {
+    const out: RegionOffers['offers'] = {};
+    for (const [type, ids] of offers) out[type] = [...new Set(ids.map((id) => canon.get(id)!))];
+    return { cc, link: /^https:\/\/www\.themoviedb\.org\//.test(link) ? link : null, offers: out };
+  });
   return { providers, regions };
 }
 
@@ -118,16 +154,14 @@ export function normalizeRegions(raw: unknown): Region[] {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** Merges one or more provider-list payloads, deduped by id, ordered by priority then name. */
+/** Merges one or more provider-list payloads, same-name ids merged, ordered by priority then name. */
 export function normalizeProviderList(...raws: unknown[]): Provider[] {
-  const byId = new Map<number, Provider>();
+  const all: Provider[] = [];
   for (const raw of raws) {
     for (const r of arr(obj(raw).results)) {
       const p = normalizeProviderRef(r);
-      if (!p) continue;
-      const prev = byId.get(p.id);
-      if (!prev || (p.priority ?? 999) < (prev.priority ?? 999)) byId.set(p.id, p);
+      if (p) all.push(p);
     }
   }
-  return [...byId.values()].sort((a, b) => (a.priority ?? 999) - (b.priority ?? 999) || a.name.localeCompare(b.name));
+  return mergeProviders(all).sort((a, b) => (a.priority ?? 999) - (b.priority ?? 999) || a.name.localeCompare(b.name));
 }

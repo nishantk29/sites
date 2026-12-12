@@ -4,7 +4,8 @@ import { icon } from './icons';
 import { providerLogo } from './poster';
 import { openSheet, type Sheet } from './sheet';
 import { prefs } from './store';
-import type { Provider } from '../shared/types';
+import { mergeProviders } from '../shared/normalize';
+import { isMineProvider, providerIds, type Provider } from '../shared/types';
 
 export function openServicesSheet(extra: Provider[] = []): Sheet {
   return openSheet(
@@ -24,7 +25,8 @@ export function openServicesSheet(extra: Provider[] = []): Sheet {
       let all: Provider[] = [];
       const initial = prefs.myServices();
       const updateCount = () => {
-        const n = prefs.myServices().size;
+        const saved = prefs.myServices();
+        const n = all.filter((p) => isMineProvider(p, saved)).length;
         count.textContent = n ? `${n} selected` : 'None selected';
       };
       const render = () => {
@@ -35,9 +37,15 @@ export function openServicesSheet(extra: Provider[] = []): Sheet {
         clear(
           list,
           shown.slice(0, 120).map((p) => {
-            const box = h('input', { type: 'checkbox', class: 'check', value: String(p.id), checked: mine.has(p.id) });
+            const box = h('input', { type: 'checkbox', class: 'check', value: String(p.id), checked: isMineProvider(p, mine) });
             box.addEventListener('change', () => {
-              prefs.toggleService(p.id);
+              const ids = providerIds(p);
+              const saved = prefs.myServices();
+              for (const id of ids) {
+                if (box.checked) saved.add(id);
+                else saved.delete(id);
+              }
+              prefs.setMyServices(saved);
               updateCount();
             });
             return h('li', null, h('label', { class: 'pick' }, box, providerLogo(p.name, p.logo, getMode() === 'live'), h('span', null, p.name)));
@@ -48,9 +56,7 @@ export function openServicesSheet(extra: Provider[] = []): Sheet {
       api
         .providers()
         .then((ps) => {
-          const byId = new Map<number, Provider>();
-          for (const p of [...extra, ...ps]) if (!byId.has(p.id)) byId.set(p.id, p);
-          all = [...byId.values()].sort((a, b) => Number(initial.has(b.id)) - Number(initial.has(a.id)));
+          all = mergeProviders([...extra, ...ps]).sort((a, b) => Number(isMineProvider(b, initial)) - Number(isMineProvider(a, initial)));
           render();
           updateCount();
           input.focus();
