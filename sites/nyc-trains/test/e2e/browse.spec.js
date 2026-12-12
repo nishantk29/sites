@@ -188,10 +188,10 @@ test.describe('by line', () => {
 });
 
 test.describe('by line, by location', () => {
-  test('lines run north to south until Sort by nearest is tapped, then nearest first; the note says which', async ({ page, context }) => {
+  test('subway lines sit in trunk groups until Sort by nearest is tapped, then nearest first; the note says which', async ({ page, context }) => {
     await page.goto('/#stations');
     await page.getByRole('button', { name: 'By line' }).click();
-    await expect(page.locator('#order-note')).toContainText('north to south');
+    await expect(page.locator('#order-note')).toContainText('grouped by trunk');
     await expect(page.locator('#line-body-view .linepick').first()).toBeVisible();
     const before = await page.locator('#line-body-view .linepick .pick-name').allTextContents();
     await context.grantPermissions(['geolocation']);

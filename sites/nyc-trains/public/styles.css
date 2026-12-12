@@ -235,6 +235,13 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .more-lines { font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink-2); align-self: center; }
 .line-group { margin: var(--s3) 0 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); }
 .linelist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+/* Subway: short bullets, so a compact grid (about three across on a phone); the service name stays in the line page and the accessible name. */
+.linelist--subway { grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); }
+.linelist--subway .linepick { padding: var(--s2); gap: var(--s2); }
+.linelist--subway .linepick-bullet { min-width: 0; }
+.linelist--subway .pick-sys:not(.pick-keep) { display: none; } /* shown only where two lines share a name (the three S shuttles) */
+.linelist--subway .pick-keep { display: block; }
+.linelist--subway .pick-wide { grid-column: span 2; }
 .linepick { width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s3); display: flex; align-items: center; gap: var(--s3); text-align: left; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-control); cursor: pointer; }
 .linepick:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), var(--surface)); }
 .linepick:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), var(--surface)); }

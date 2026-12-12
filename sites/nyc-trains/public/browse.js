@@ -2,7 +2,7 @@
 // Each row shows its lines and its next three trains, loaded only for rows on screen. Stations keep their place in the
 // order (north to south, or nearest first once you tap Sort by nearest); a saved one only gets a small "Saved" marker.
 import { esc, SYS_WORD, SYS_PREFIX, lineTitle, skipNote } from './shared.js';
-import { orderStations, orderLines, orderLinesNote } from './order.js';
+import { orderStations, orderLines, orderLinesNote, subwayRank } from './order.js';
 import { distanceText, distanceM } from './map.js';
 
 const CHUNK = 40;
@@ -134,13 +134,15 @@ export function initBrowse(ctx) {
       const l = st.line && st.lines.find((x) => x.key === st.line);
       if (!l) {
         // Lines ordered by location (nearest first, or north to south without one); each system keeps its own heading.
-        const ranked = orderLines(st.lines.map((x) => ({ ...x, key: x.key, stations: x.segs.flatMap((g) => g.st.map((e) => stations.get(`${SYS_PREFIX[x.sys]}:${e[0]}`))).filter(Boolean) })), ctx.here());
+        const ranked = orderLines(st.lines.map((x) => ({ ...x, key: x.key, rank: x.sys === 'subway' ? subwayRank(x.key) : null, stations: x.segs.flatMap((g) => g.st.map((e) => stations.get(`${SYS_PREFIX[x.sys]}:${e[0]}`))).filter(Boolean) })), ctx.here());
         const group = (sys, label) => {
           const items = ranked.filter((x) => x.sys === sys);
-          return items.length ? `<h3 class="line-group">${label}</h3><ul class="linelist">${items.map((x) => {
+          const names = items.map((x) => lineTitle(x, ctx.routes).h1);
+          return items.length ? `<h3 class="line-group">${label}</h3><ul class="linelist${sys === 'subway' ? ' linelist--subway' : ''}">${items.map((x) => {
             const t = lineTitle(x, ctx.routes);
             const dist = x.d != null ? `<span class="pick-sys">${distanceText(x.d)}</span>` : '';
-            return `<li><button type="button" class="linepick" data-line="${esc(x.key)}"><span class="linepick-bullet" aria-hidden="true">${t.bullet}</span><span><span class="pick-name">${esc(t.h1)}</span> <span class="pick-sys">${esc(t.sub)}</span>${dist ? ` ${dist}` : ''}</span></button></li>`;
+            const dup = names.filter((n) => n === t.h1).length > 1;
+            return `<li${dup ? ' class="pick-wide"' : ''}><button type="button" class="linepick" data-line="${esc(x.key)}" aria-label="${esc(`${t.h1}, ${t.sub}`)}"><span class="linepick-bullet" aria-hidden="true">${t.bullet}</span><span><span class="pick-name">${esc(t.h1)}</span> <span class="pick-sys${dup ? ' pick-keep' : ''}">${esc(t.sub)}</span>${dist ? ` ${dist}` : ''}</span></button></li>`;
           }).join('')}</ul>` : '';
         };
         el.lineBody.innerHTML = group('subway', 'Subway') + group('lirr', 'Long Island Rail Road') + group('path', 'PATH');
