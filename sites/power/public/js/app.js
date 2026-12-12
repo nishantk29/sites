@@ -154,7 +154,19 @@ function realitySection() {
   return `<p class="note">Deal and project prices against the model. The deal figures are statements by a company, reported by the press, for one existing plant and one set of new projects.</p>${figureTable(['deal.jack', 'deal.newbuild', 'proj.lonestar', 'proj.chesterfield', 'proj.valmy', 'turbine.year', 'turbine.prereserved', 'turbine.backlog'])}`;
 }
 
+// The short answer: breakeven by plant and market, in one small table. Everything behind it sits in the folds below.
+function summaryTable() {
+  const be = (plant, mk) => {
+    const d = defaults(plant, mk);
+    const v = breakeven({ capex: d.capex.mid, fom: d.fom.mid, vom: d.vom, heatRate: data.cases[plant].gas ? d.hr : 0, gas: data.cases[plant].gas ? state.gas : 0, cf: d.cf, r: pct(state.rate), n: state.life });
+    return v === null ? NF : `${fmt(v, 2)}${fig(d.c.cf).kind === 'estimate' ? ' <span class="est">est.</span>' : ''}`;
+  };
+  const rows = Object.entries(data.cases).map(([plant, pc]) => `<tr><th scope="row" data-label="Plant">${esc(pc.name)}</th>${Object.entries(MARKETS).map(([mk, n]) => `<td data-label="${n}, $/MWh" class="be">${be(plant, mk)}</td>`).join('')}</tr>`).join('');
+  return `<p class="note">Breakeven price in $/MWh at the midpoint of the sources, with your cost of capital, life and gas price. Open a market below for the inputs and links behind each number.</p><table class="dt dt--sum"><thead><tr><th scope="col">Plant</th>${Object.values(MARKETS).map((n) => `<th scope="col">${n}, $/MWh</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
 function renderTables() {
+  document.getElementById('summary').innerHTML = summaryTable();
   document.getElementById('table-pjm').innerHTML = marketTable('pjm');
   document.getElementById('table-ercot').innerHTML = marketTable('ercot');
   document.getElementById('cone').innerHTML = coneSection();

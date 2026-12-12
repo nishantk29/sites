@@ -53,19 +53,19 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <div class="inputs" id="inputs"></div>
   <div class="result" id="result" aria-live="polite"></div>
 </section>
-<section class="block" aria-labelledby="pjm-title"><h2 id="pjm-title">PJM</h2><div id="table-pjm"></div></section>
-<section class="block" aria-labelledby="ercot-title"><h2 id="ercot-title">ERCOT</h2><div id="table-ercot"></div></section>
-<section class="block" aria-labelledby="cone-title"><h2 id="cone-title">Net CONE and the capacity price</h2><div id="cone"></div></section>
-<section class="block" aria-labelledby="reality-title"><h2 id="reality-title">Reality check</h2><div id="reality"></div></section>
-<section class="block method" aria-labelledby="method-title">
-  <h2 id="method-title">Method</h2>
-  <p>Capital recovery factor = r(1+r)^n / ((1+r)^n - 1), where r is the cost of capital and n the asset life.</p>
+<section class="block" aria-labelledby="sum-title"><h2 id="sum-title">Breakeven price by market</h2><div id="summary"></div></section>
+<details class="fold" id="fold-pjm"><summary><h2>PJM, every input and source</h2></summary><div id="table-pjm"></div></details>
+<details class="fold" id="fold-ercot"><summary><h2>ERCOT, every input and source</h2></summary><div id="table-ercot"></div></details>
+<details class="fold" id="fold-cone"><summary><h2>Net CONE and the capacity price</h2></summary><div id="cone"></div></details>
+<details class="fold" id="fold-reality"><summary><h2>Reality check</h2></summary><div id="reality"></div></details>
+<details class="fold method" id="fold-method"><summary><h2>Method</h2></summary>
+<p>Capital recovery factor = r(1+r)^n / ((1+r)^n - 1), where r is the cost of capital and n the asset life.</p>
   <p>Revenue needed, $/kW-year = capital recovery factor x overnight capital cost + fixed O&amp;M.</p>
   <p>Breakeven, $/MWh = revenue needed / (8.76 x capacity factor) + variable O&amp;M + heat rate x gas price. Solar and batteries have no fuel term. Battery breakeven is per MWh discharged and leaves out the cost of charging.</p>
   <p>Gross CONE, $/MW-day = revenue needed x 1,000 / 365, on a nameplate (ICAP) basis. It has no tax, no financing during construction and no revenue offset, so it will differ from the published studies, which are after tax. Net CONE is gross CONE minus expected energy and ancillary revenue. Only PJM publishes it, and only for its simple cycle reference plant; the auction price and net CONE are in accredited (UCAP) terms. Elsewhere the page says not found.</p>
   <p>Capital cost midpoint = (lowest + highest) / 2 of the sources listed, a calculation by this site. Dollar years differ between sources (2025, 2026 and nominal 2028 dollars) and are not adjusted. Fixed O&amp;M midpoints are made the same way. Variable O&amp;M, heat rate and capacity factor come from one source each. Capacity factors are United States fleet averages for 2025, not PJM or ERCOT values.</p>
   <p>Each number is tagged published (copied from the source), my calculation, or est. (an estimate, with its basis in the data file and never presented as published). Not found means no source was found. The default cost of capital of 8 percent and the 20-year life are choices, not published values. All figures are in <a href="/data/inputs.json">/data/inputs.json</a> with their dates.</p>
-</section>
+</details>
 </main>
 </div>
 <!-- nk-footer {"credits":"power"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#power">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><!-- /nk-footer -->

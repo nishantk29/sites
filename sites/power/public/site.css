@@ -94,15 +94,30 @@
 .det ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2)}
 
 @media (max-width:760px){
-  .dt,.dt tbody,.dt tr,.dt th,.dt td{display:block}
-  .dt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .dt{border:0;background:none}
-  .dt tr{border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface);margin-bottom:var(--s4);padding:var(--s2) var(--s4)}
-  .dt tr.det-row{margin-top:calc(var(--s4) * -1 - var(--line));border-top:0;border-radius:0 0 var(--r-control) var(--r-control);padding-top:0}
-  .dt tr:has(+ .det-row){margin-bottom:0;border-bottom:0;border-radius:var(--r-control) var(--r-control) 0 0}
-  .dt th,.dt td{border:0;padding:var(--s2) 0}
-  .dt td[data-label]::before,.dt th[data-label]::before{content:attr(data-label);display:block;font-size:var(--fs-sub);font-weight:var(--w-regular);color:var(--ink-2)}
+  .dt:not(.dt--sum),.dt:not(.dt--sum) tbody,.dt:not(.dt--sum) tr,.dt:not(.dt--sum) th,.dt:not(.dt--sum) td{display:block}
+  .dt:not(.dt--sum) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .dt:not(.dt--sum){border:0;background:none}
+  .dt:not(.dt--sum) tr{border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface);margin-bottom:var(--s4);padding:var(--s2) var(--s4)}
+  .dt:not(.dt--sum) tr.det-row{margin-top:calc(var(--s4) * -1 - var(--line));border-top:0;border-radius:0 0 var(--r-control) var(--r-control);padding-top:0}
+  .dt:not(.dt--sum) tr:has(+ .det-row){margin-bottom:0;border-bottom:0;border-radius:var(--r-control) var(--r-control) 0 0}
+  .dt:not(.dt--sum) th,.dt:not(.dt--sum) td{border:0;padding:var(--s2) 0}
+  .dt:not(.dt--sum) td[data-label]::before,.dt:not(.dt--sum) th[data-label]::before{content:attr(data-label);display:block;font-size:var(--fs-sub);font-weight:var(--w-regular);color:var(--ink-2)}
 }
 @media (min-width:1100px){
   .inputs{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Folds: every long section starts closed, so the page opens as inputs, the answer, and a short list of headings. */
+.fold{border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface);box-shadow:none}
+.fold>summary{list-style:none;cursor:pointer;min-height:var(--control-h);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--s4)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:.6rem;height:.6rem;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.fold[open]>summary::after{transform:rotate(225deg)}
+.fold>summary h2{margin:0;font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:var(--w-heavy)}
+.fold[open]>summary{border-bottom:var(--line) solid var(--ink)}
+.fold>:not(summary){margin:var(--s4)}
+.fold>summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.fold>summary::after{transition:transform .15s ease}}
+
+.dt--sum th,.dt--sum td{padding:var(--s2) var(--s3)}
+.dt--sum td,.dt--sum thead th:not(:first-child){text-align:right}
