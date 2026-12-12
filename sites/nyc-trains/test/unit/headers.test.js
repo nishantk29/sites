@@ -1,12 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import worker from '../../src/worker.js';
+import { CSP } from '../../src/lib/csp.js';
 import { tipText } from '../../public/tip.js';
 
 const SECURITY = {
   'strict-transport-security': 'max-age=31536000',
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
-  'content-security-policy': "frame-ancestors 'none'",
+  'content-security-policy': CSP,
 };
 // Stands in for both Workers Static Assets and the deploy's embedded entry module.
 const env = {
@@ -42,6 +43,20 @@ describe('security headers', () => {
       expect(r.status).toBe(status);
       for (const [k, v] of Object.entries(SECURITY)) expect(r.headers.get(k)).toBe(v);
     }
+  });
+});
+
+describe('content security policy (MapLibre)', () => {
+  const directives = Object.fromEntries(CSP.split('; ').map((d) => { const [name, ...v] = d.split(' '); return [name, v]; }));
+  it('allows only our own workers and the OpenFreeMap tile host, with no eval and no blob', () => {
+    expect(directives['worker-src']).toEqual(["'self'"]);
+    expect(directives['child-src']).toEqual(["'self'"]);
+    expect(directives['connect-src']).toEqual(["'self'", 'https://tiles.openfreemap.org']);
+    expect(directives['img-src']).toEqual(["'self'", 'data:', 'https://tiles.openfreemap.org']);
+    expect(CSP).not.toMatch(/unsafe-eval|blob:|\*/);
+  });
+  it('keeps the other directives that protect every page', () => {
+    expect(directives['frame-ancestors']).toEqual(["'none'"]);
   });
 });
 

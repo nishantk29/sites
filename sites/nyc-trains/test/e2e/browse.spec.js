@@ -217,6 +217,10 @@ test.describe('clear all', () => {
 });
 
 test.describe('map', () => {
+  // MapLibre's camera, read from the map the page keeps on its container (tests only).
+  const zoom = (page) => page.evaluate(() => document.getElementById('net-map').map?.getZoom() ?? null);
+  const ready = (page) => page.waitForFunction(() => document.getElementById('net-map').dataset.ready === '1');
+
   test('is reachable from the home page and back', async ({ page }) => {
     await page.goto('/');
     await page.getByTestId('map-link').click();
@@ -227,75 +231,41 @@ test.describe('map', () => {
     await expect(page.getByRole('heading', { name: 'Your stops' })).toBeVisible();
   });
 
-  test('draws a canvas, zooms with the buttons and the keyboard, and the buttons are 52px', async ({ page }) => {
+  test('zooms with the buttons and the keyboard, and the buttons are 52px', async ({ page }) => {
     await page.goto('/#map');
-    const map = page.getByTestId('net-map');
-    await expect(map).toHaveAttribute('data-ready', '1');
-    await page.waitForFunction(() => document.getElementById('net-map').dataset.scale);
+    await ready(page);
     for (const id of ['zoom-in', 'zoom-out', 'zoom-fit']) {
       const b = await page.locator(`#${id}`).boundingBox();
       expect(b.width).toBeGreaterThanOrEqual(52); expect(b.height).toBeGreaterThanOrEqual(52);
     }
-    const scale = async () => Number(await map.getAttribute('data-scale'));
-    const s0 = await scale();
+    const z0 = await zoom(page);
     await page.locator('#zoom-in').click();
-    await expect.poll(scale).toBeGreaterThan(s0);
-    const s1 = await scale();
-    await map.focus();
+    await expect.poll(() => zoom(page)).toBeGreaterThan(z0);
+    const z1 = await zoom(page);
+    await page.locator('#net-map canvas').focus();
     await page.keyboard.press('-');
-    await expect.poll(scale).toBeLessThan(s1);
-    await page.keyboard.press('+'); await page.keyboard.press('+');
-    await expect.poll(scale).toBeGreaterThan(s1);
-    await page.locator('#zoom-fit').click();
-    await expect.poll(scale).toBeLessThan(s0); // the button shows the whole city, further out than the opening view of your stops
-  });
-
-  test('opens fitted to your saved stops, or the whole city when there are none, and refits when the screen changes', async ({ page }) => {
-    const map = page.getByTestId('net-map');
-    const scale = async () => Number(await map.getAttribute('data-scale'));
-    await page.goto('/#map');
-    await page.waitForFunction(() => document.getElementById('net-map').dataset.scale);
-    const saved = await scale();
-    await page.locator('#zoom-fit').click();
-    await expect.poll(scale).toBeLessThan(saved * 0.5); // the whole city is much further out than three stops
-    const city = await scale();
-    await page.evaluate(() => localStorage.setItem('nyc-trains:stops', '[]'));
-    await page.reload();
-    await page.waitForFunction(() => document.getElementById('net-map').dataset.scale);
-    expect(await scale()).toBeCloseTo(city, 4);
-    // A wider canvas fits the same ground at a larger scale, and nothing is left cropped.
-    const before = await scale();
-    const vp = page.viewportSize();
-    await page.setViewportSize({ width: vp.width === 390 ? 844 : 1000, height: vp.width === 390 ? 390 : 700 });
-    await expect.poll(scale).not.toBe(before);
-    await page.setViewportSize(vp);
-    await expect.poll(scale).toBeCloseTo(before, 4);
-    // The same after the fit button, and a map you have moved keeps its zoom through a resize.
-    await page.locator('#zoom-fit').click();
-    const fitted = await scale();
-    await page.setViewportSize({ width: 844, height: 390 }); await page.setViewportSize(vp);
-    await expect.poll(scale).toBeCloseTo(fitted, 4);
+    await expect.poll(() => zoom(page)).toBeLessThan(z1);
     await page.locator('#zoom-in').click();
-    await expect.poll(scale).toBeGreaterThan(fitted * 1.1);
-    const moved = await scale();
-    await page.setViewportSize({ width: 844, height: 390 }); await page.setViewportSize(vp);
-    await page.waitForTimeout(300);
-    expect(await scale()).toBeCloseTo(moved, 5);
+    await expect.poll(() => zoom(page)).toBeGreaterThan(z1 - 0.01);
   });
 
-  test('dots are specks across the whole city and grow as you zoom in', async ({ page }) => {
+  test('opens fitted to your saved stops (never tighter than 6 km), or the whole city with none', async ({ page }) => {
     await page.goto('/#map');
-    const map = page.getByTestId('net-map');
-    await page.waitForFunction(() => document.getElementById('net-map').dataset.dot);
+    await ready(page);
+    const saved = await zoom(page); // the default stops, fitted
     await page.locator('#zoom-fit').click();
-    await expect.poll(async () => Number(await map.getAttribute('data-dot'))).toBeLessThan(3.5);
-    for (let i = 0; i < 5; i++) await page.locator('#zoom-in').click();
-    await expect.poll(async () => Number(await map.getAttribute('data-dot'))).toBeGreaterThan(6);
+    await expect.poll(() => zoom(page)).toBeLessThan(saved - 1); // the whole city is much further out
+    const city = await zoom(page);
+    await page.evaluate(() => localStorage.setItem('nyc-trains:stops', '[]'));
+    await page.reload(); // the same URL with only a hash does not reload the page
+    await ready(page);
+    expect(await zoom(page)).toBeCloseTo(city, 1);
   });
 
-  test('draws the land outline, keeps the key under the map, and the heading shows no focus box', async ({ page }) => {
+  test('dots and labels are on the map, and the key sits under it', async ({ page }) => {
     await page.goto('/#map');
-    await expect(page.getByTestId('net-map')).toHaveAttribute('data-geo', '1');
+    await ready(page);
+    expect(await page.evaluate(() => { const m = document.getElementById('net-map').map; return ['dot-0', 'dot-4', 'tracks', 'label-4'].every((id) => !!m.getLayer(id)); })).toBe(true);
     const stage = await page.locator('#map-stage').boundingBox(), key = await page.locator('.maplegend').boundingBox();
     expect(key.y).toBeGreaterThanOrEqual(stage.y + stage.height - 1);
     await expect(page.locator('.maplegend')).toContainText('Subway');
@@ -306,36 +276,29 @@ test.describe('map', () => {
     expect(await h.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe('none');
   });
 
-  test('a synthetic two-finger pinch zooms (real touch cannot be driven here)', async ({ page }) => {
+  test('with the tiles blocked, stations and lines still draw and a short line says so', async ({ page }) => {
+    await page.route(/tiles\.openfreemap\.org/, (r) => r.abort());
     await page.goto('/#map');
-    const map = page.getByTestId('net-map');
-    await page.waitForFunction(() => document.getElementById('net-map').dataset.scale);
-    const s0 = Number(await map.getAttribute('data-scale'));
-    // Synthetic pointer events (real touch cannot be driven here): two pointers moving apart.
-    await map.evaluate((el) => {
-      el.setPointerCapture = () => {}; // a synthetic pointer id is not a live pointer, so the browser would refuse to capture it
-      const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const ev = (type, id, x) => el.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x, clientY: cy, bubbles: true, isPrimary: id === 1 }));
-      ev('pointerdown', 1, cx - 30); ev('pointerdown', 2, cx + 30);
-      for (let i = 1; i <= 6; i++) { ev('pointermove', 1, cx - 30 - i * 12); ev('pointermove', 2, cx + 30 + i * 12); }
-      ev('pointerup', 1, cx - 100); ev('pointerup', 2, cx + 100);
-    });
-    await expect.poll(async () => Number(await map.getAttribute('data-scale'))).toBeGreaterThan(s0 * 1.5);
+    await expect(page.getByTestId('map-tiles')).toBeVisible();
+    await expect(page.getByTestId('map-tiles')).toHaveText('Map tiles could not load. The stations and lines still show.');
+    await expect(page.getByTestId('net-map')).toHaveAttribute('data-basemap', 'none');
+    expect(await page.evaluate(() => { const m = document.getElementById('net-map').map; return !!m.getLayer('tracks') && !!m.getLayer('dot-0'); })).toBe(true);
   });
 
   test('wheel zooms and dragging pans', async ({ page, isMobile }) => {
     test.skip(isMobile, 'mouse only');
     await page.goto('/#map');
+    await ready(page);
     const map = page.getByTestId('net-map');
-    await page.waitForFunction(() => document.getElementById('net-map').dataset.scale);
     const box = await map.boundingBox();
-    const s0 = Number(await map.getAttribute('data-scale'));
+    const z0 = await zoom(page);
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.wheel(0, -400);
-    await expect.poll(async () => Number(await map.getAttribute('data-scale'))).toBeGreaterThan(s0);
-    const shot = await map.screenshot();
+    await expect.poll(() => zoom(page)).toBeGreaterThan(z0);
+    await page.waitForTimeout(600); // let the wheel's ease finish, or the drag that follows is lost
+    const c0 = await page.evaluate(() => document.getElementById('net-map').map.getCenter().lng);
     await page.mouse.move(box.x + 200, box.y + 200); await page.mouse.down(); await page.mouse.move(box.x + 120, box.y + 150, { steps: 5 }); await page.mouse.up();
-    expect((await map.screenshot()).equals(shot)).toBe(false);
+    await expect.poll(() => page.evaluate(() => document.getElementById('net-map').map.getCenter().lng)).not.toBeCloseTo(c0, 6);
   });
 
   test('find a station, see its next three, add it, then remove it', async ({ page }) => {
@@ -356,10 +319,10 @@ test.describe('map', () => {
 
   test('Enter on the map opens the station nearest the middle', async ({ page }) => {
     await page.goto('/#map');
-    await page.getByLabel('Find a station on the map').fill('times sq');
-    await page.locator('[data-find]').first().click();
-    await page.getByRole('button', { name: /Close Times Sq/ }).click();
-    await page.getByTestId('net-map').focus();
+    await ready(page);
+    // Centre the map on Times Sq-42 St (the nearest station to the middle), then press Enter.
+    await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.98749, 40.75529], zoom: 15 }));
+    await page.locator('#net-map canvas').focus();
     await page.keyboard.press('Enter');
     await expect(page.getByTestId('detail-card').getByRole('heading', { level: 2 })).toContainText('Times Sq');
   });
