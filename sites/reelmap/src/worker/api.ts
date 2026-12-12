@@ -25,7 +25,8 @@ export const TTL = {
 /** Title responses carry watch providers too, so they use the shorter providers TTL. */
 export const TITLE_TTL = Math.min(TTL.details, TTL.providers);
 
-const CACHE_ORIGIN = 'https://cache.reelmap.internal/v1';
+// Bump the version to drop every cached API answer (for example after a normalisation change like merging same-name providers).
+const CACHE_ORIGIN = 'https://cache.reelmap.internal/v2';
 
 export function json(body: unknown, status = 200, cacheControl = 'no-store', extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
