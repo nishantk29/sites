@@ -1,6 +1,8 @@
 // NYC Trains front end. No dependencies, no build step.
 import { initTips } from './tip.js';
-import { initNearby } from './near.js';
+import { initNearby, MSG } from './near.js';
+import { initBrowse } from './browse.js';
+import { orderStops, orderNote } from './order.js';
 import { esc, readStops, writeStops, loadJson, MAX_STOPS, SYS_WORD, bulletLink, railLink, lineName, paint } from './shared.js';
 
 const FETCH_MS = 20000;
@@ -10,6 +12,7 @@ const STALE_S = 60;
 // Uptown/To New York first; lines with their own direction names (7N, LS…) sort by their letter.
 const DIR_ORDER = ['N', 'ToNY', 'W', 'S', 'ToNJ', 'E', ''];
 const dirRank = (d) => { const i = DIR_ORDER.indexOf(d); return i >= 0 ? i : DIR_ORDER.indexOf(d.slice(-1)) + 0.5; };
+const SHOW_N = 3;       // arrivals shown before "Show all"
 const LIRR_ROWS = 6; // a big LIRR hub has dozens of destinations; show the soonest per direction
 
 const $ = (id) => document.getElementById(id);
@@ -25,6 +28,9 @@ const state = {
   payload: null,          // last good /api/board response
   receivedAt: 0,          // client clock (s) when payload arrived
   failed: false,
+  here: null,              // { lat, lon } once someone taps a locate button; lives in this page only
+  orderProblem: '',       // why we are not ordering by location (denied, unavailable)
+  expanded: new Set(),    // arrival lists opened with Show all, by "scope:station id"; survives refreshes
   rejected: false,        // the server answered with an error (not a connection problem)
   pathLines: new Map(),   // PATH station id -> [{ color, name }], from lines.json once the picker has loaded it
   stationsFailed: false,  // stations.json / routes.json didn't load; retried
@@ -37,6 +43,7 @@ const nowS = () => Date.now() / 1000;
 const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 const saveStops = () => writeStops(state.stops);
+const orderedStops = () => orderStops(state.stops, state.stations, state.here);
 
 function fmtDate(yyyymmdd) {
   const m = /^(\d{4})(\d{2})(\d{2})$/.exec(yyyymmdd || '');
@@ -106,24 +113,29 @@ function rowHtml(g, sys, rem) {
   </li>`;
 }
 
-function groupsHtml(st, sys, base) {
-  const order = [];
+function groupsHtml(st, sys, base, ek) {
   const byDir = new Map();
   for (const g of st.groups || []) {
     const rem = liveTimes(g, base);
     if (!rem.length) continue;
-    if (!byDir.has(g.dir)) { byDir.set(g.dir, { label: g.dirLabel, rows: [] }); order.push(g.dir); }
-    byDir.get(g.dir).rows.push({ g, rem });
+    if (!byDir.has(g.dir)) byDir.set(g.dir, { label: g.dirLabel, rows: [] });
+    byDir.get(g.dir).rows.push({ g, rem, dir: g.dir });
   }
-  if (!order.length) return '<p class="unavailable">No upcoming trains right now.</p>';
-  order.sort((a, b) => dirRank(a) - dirRank(b) || a.localeCompare(b));
-  return order.map((d) => {
-    const { label, rows } = byDir.get(d);
-    rows.sort((a, b) => a.rem[0] - b.rem[0]);
-    const shown = sys === 'lirr' ? rows.slice(0, LIRR_ROWS) : rows;
-    const head = label ? `<h3 class="dir">${esc(label)}</h3>` : '';
-    return head + `<ul class="rows">${shown.map((r) => rowHtml(r.g, sys, r.rem)).join('')}</ul>`;
+  if (!byDir.size) return '<p class="unavailable">No upcoming trains right now.</p>';
+  // A big LIRR hub has dozens of destinations: keep the soonest few per direction, then the soonest overall.
+  const all = [...byDir.values()].flatMap((d) => (sys === 'lirr' ? d.rows.sort((a, b) => a.rem[0] - b.rem[0]).slice(0, LIRR_ROWS) : d.rows))
+    .sort((a, b) => a.rem[0] - b.rem[0]);
+  const open = state.expanded.has(ek);
+  const shown = open ? all : all.slice(0, SHOW_N);
+  const dirs = [...new Set(shown.map((r) => r.dir))].sort((a, b) => dirRank(a) - dirRank(b) || a.localeCompare(b));
+  const listId = `arr-${ek.replace(/[^a-z0-9]/gi, '-')}`;
+  const body = dirs.map((d) => {
+    const head = byDir.get(d).label ? `<h3 class="dir">${esc(byDir.get(d).label)}</h3>` : '';
+    return head + `<ul class="rows">${shown.filter((r) => r.dir === d).map((r) => rowHtml(r.g, sys, r.rem)).join('')}</ul>`;
   }).join('');
+  const toggle = all.length > SHOW_N
+    ? `<button type="button" class="nk-btn nk-btn--secondary expand" data-expand="${esc(ek)}" aria-expanded="${open}" aria-controls="${listId}">${open ? 'Show fewer' : `Show all (${all.length})`}</button>` : '';
+  return `<div id="${listId}" class="arrivals">${body}</div>${toggle}`;
 }
 
 // ---------- cards ----------
@@ -142,17 +154,25 @@ function sourceHtml(st, sys) {
   return { word, sub };
 }
 
-function cardHtml(id) {
+// A card for a station. o: { src, scope, testid, actions, foot }; foot (the map's Add/Remove button) goes last in every state.
+function cardHtml(id, o = {}) {
+  const h = cardInner(id, o);
+  return o.foot ? h.replace(/<\/section>$/, `${o.foot}</section>`) : h;
+}
+function cardInner(id, o) {
+  const src = o.src || state;
+  const scope = o.scope || 'card';
   const station = state.stations.get(id);
   const name = station?.name || id;
   const sys = station?.sys || id.split(':')[0];
-  const st = state.payload?.stations?.find((s) => s.id === id);
+  const st = src.payload?.stations?.find((s) => s.id === id);
+  const removeBtn = `<button type="button" class="nk-btn nk-btn--danger icon-only remove" data-remove="${esc(id)}" aria-label="${esc('Remove ' + name)}" data-tip>${ICON.trash}</button>`;
   const head = (extra = '') => `<div class="card-head"><h2>${esc(name)}</h2>
-      <button type="button" class="nk-btn nk-btn--danger icon-only remove" data-remove="${esc(id)}" aria-label="${esc('Remove ' + name)}" data-tip>${ICON.trash}</button></div>${extra}`;
-  const open = (status, source) => `<section class="card" data-testid="card" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
+      ${o.actions ?? removeBtn}</div>${extra}`;
+  const open = (status, source) => `<section class="card" data-testid="${o.testid || 'card'}" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
 
   if (!st) {
-    if (state.payload && !state.failed) return open('unavailable', 'none') + head() + `<p class="unavailable" data-testid="unavailable">${NO_TIMES}</p></section>`;
+    if (src.payload && !src.failed) return open('unavailable', 'none') + head() + `<p class="unavailable" data-testid="unavailable">${NO_TIMES}</p></section>`;
     return open('loading', 'none') + head() + '<p class="loading">Loading arrivals…</p></section>';
   }
   if (st.status === 'unavailable' && st.reason === 'unknown') {
@@ -172,7 +192,7 @@ function cardHtml(id) {
     if (age > (st.fresh?.staleAfterS || STALE_S)) banner = `<p class="banner" data-testid="stale">May not be real time. The last update was ${Math.max(1, Math.floor(age / 60))} min ago.</p>`;
   }
   const note = st.status === 'partial' ? '<p class="note-line">Some lines at this stop have no times right now.</p>' : '';
-  const body = groupsHtml(st, sys, state.payload.now);
+  const body = groupsHtml(st, sys, src.payload.now, `${scope}:${id}`);
   return open(st.status, st.source) + head(`<p class="meta">${meta}</p>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}`) + banner + note + body + '</section>';
 }
 
@@ -197,6 +217,7 @@ function layoutCards(htmls) {
 function render() {
   const active = document.activeElement?.dataset?.remove;
   const was = document.activeElement;
+  const expandKey = was?.dataset?.expand && els.cards.contains(was) ? was.dataset.expand : null;
   const link = was?.classList?.contains('bullet-link') && els.cards.contains(was)
     ? { id: was.closest('[data-station-id]')?.dataset.stationId, href: was.getAttribute('href') } : null;
   els.empty.hidden = state.stops.length > 0;
@@ -207,38 +228,63 @@ function render() {
   els.callout.textContent = state.payload
     ? `Couldn’t update arrivals, so these times may be out of date. ${why} Trying again every 20 seconds.`
     : `Couldn’t load arrivals. ${why} Trying again every 20 seconds.`;
-  layoutCards(state.stops.map(cardHtml));
+  $('clear-row').hidden = state.stops.length === 0;
+  layoutCards(orderedStops().map((id) => cardHtml(id)));
   paint(els.cards);
-  if (active) els.cards.querySelector(`[data-remove="${CSS.escape(active)}"]`)?.focus({ preventScroll: true });
+  if (expandKey) els.cards.querySelector(`[data-expand="${CSS.escape(expandKey)}"]`)?.focus({ preventScroll: true });
+  else if (active) els.cards.querySelector(`[data-remove="${CSS.escape(active)}"]`)?.focus({ preventScroll: true });
   else if (link?.id) els.cards.querySelector(`[data-station-id="${CSS.escape(link.id)}"] a[href="${CSS.escape(link.href)}"]`)?.focus({ preventScroll: true });
 }
 
 // ---------- fetching ----------
+// One request for up to 8 stations. Throws "HTTP 500" for an answer that is an error, "bad payload" for one that is not a board.
+async function fetchBoard(ids) {
+  // A request that never answers (a tab Safari froze in the background) must end in the error message, not a stale card.
+  const res = await fetch('/api/board?ids=' + encodeURIComponent(ids.join(',')), { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  if (!data || !Array.isArray(data.stations)) throw new Error('bad payload');
+  return data;
+}
+
 async function refresh() {
   if (!state.stops.length) { state.payload = null; state.failed = false; render(); return; }
   const seq = ++state.seq;
   try {
-    // A request that never answers (a tab Safari froze in the background) must end in the error message, not a stale card.
-    const res = await fetch('/api/board?ids=' + encodeURIComponent(state.stops.join(',')), { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
-    if (!res.ok) { state.rejected = true; throw new Error('HTTP ' + res.status); }
-    const data = await res.json();
+    const data = await fetchBoard(orderedStops());
     if (seq !== state.seq) return;
-    if (!data || !Array.isArray(data.stations)) throw new Error('bad payload');
     state.payload = data;
     state.receivedAt = nowS();
     state.failed = false;
     state.rejected = false;
   } catch (e) {
-    if (!/^HTTP /.test(e?.message || '')) state.rejected = e?.message === 'bad payload';
+    state.rejected = /^HTTP /.test(e?.message || '') || e?.message === 'bad payload';
     if (seq !== state.seq) return;
     state.failed = true;   // keep the last payload on screen
   }
   render();
 }
 
+// Arrivals for stations that are not saved stops: the one open on the map, and the rows opened in the station list.
+const detail = { id: null, payload: null, failed: false, seq: 0 };
+const rowTimes = { ids: [], payload: null, failed: false, seq: 0 };
+
+async function refreshDetail() {
+  if (!detail.id) return;
+  const seq = ++detail.seq;
+  try { const d = await fetchBoard([detail.id]); if (seq !== detail.seq) return; detail.payload = d; detail.failed = false; } catch { if (seq !== detail.seq) return; detail.failed = true; }
+  renderDetail();
+}
+async function refreshRows() {
+  if (!rowTimes.ids.length) { rowTimes.payload = null; browse.paintTimes(); return; }
+  const seq = ++rowTimes.seq;
+  try { const d = await fetchBoard(rowTimes.ids); if (seq !== rowTimes.seq) return; rowTimes.payload = d; rowTimes.failed = false; } catch { if (seq !== rowTimes.seq) return; rowTimes.failed = true; }
+  browse.paintTimes();
+}
+
 function schedule() {
   clearInterval(state.timer);
-  state.timer = setInterval(() => { if (!document.hidden) refresh(); }, FETCH_MS);
+  state.timer = setInterval(() => { if (document.hidden) return; refresh(); if (detail.id) refreshDetail(); if (rowTimes.ids.length) refreshRows(); }, FETCH_MS);
 }
 
 // ---------- picker ----------
@@ -344,25 +390,166 @@ function renderResults() {
   paint(els.results);
 }
 
+// Anything that changes the saved stops or where you are redraws every surface that shows them.
+function changed() {
+  render();
+  refresh();
+  browse.refresh();
+  mapApi?.refresh();
+  renderDetail();
+}
+
 function addStop(id) {
   if (state.stops.includes(id) || state.stops.length >= MAX_STOPS) return;
   state.stops.push(id);
   saveStops();
   els.picker.close();
-  render();
-  refresh();
+  changed();
 }
 
 function removeStop(id) {
   state.stops = state.stops.filter((s) => s !== id);
   saveStops();
+  changed();
+}
+
+const toggleStop = (id) => (state.stops.includes(id) ? removeStop(id) : addStop(id));
+
+async function clearAll() {
+  const go = await askConfirm({ title: 'Remove all your stops?', body: `This takes ${state.stops.length === 1 ? 'your 1 stop' : `all ${state.stops.length} of your stops`} off this phone. You can add them again any time.`, ok: 'Remove all', cancel: 'Keep them' });
+  if (!go) return;
+  state.stops = [];
+  saveStops();
+  changed();
+}
+
+// One confirm step for destructive actions: a sheet with a red-outlined action and a plain way out.
+function askConfirm({ title, body, ok, cancel }) {
+  const d = $('confirm');
+  $('confirm-title').textContent = title;
+  $('confirm-body').textContent = body;
+  $('confirm-ok').textContent = ok;
+  $('confirm-cancel').textContent = cancel;
+  return new Promise((resolve) => {
+    const done = (yes) => { d.removeEventListener('close', onClose); d.close(); resolve(yes); };
+    const onClose = () => resolve(false);
+    d.addEventListener('close', onClose, { once: true });
+    $('confirm-ok').onclick = () => done(true);
+    $('confirm-cancel').onclick = () => done(false);
+    d.showModal();
+    $('confirm-cancel').focus();
+  });
+}
+
+// ---------- where you are ----------
+// Asked for only when someone taps a locate button. The coordinates stay in this page: not stored, not in a URL, not sent.
+let locating = null;
+function locate() {
+  if (locating) return locating;
+  locating = new Promise((resolve) => {
+    const fail = (code) => { state.here = null; state.orderProblem = code === 1 ? MSG.denied : MSG.unavailable; resolve({ error: state.orderProblem }); };
+    if (!navigator.geolocation) { fail(0); return; }
+    navigator.geolocation.getCurrentPosition((pos) => {
+      state.here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      state.orderProblem = '';
+      resolve({ here: state.here });
+    }, (err) => fail(err && err.code), { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
+  }).finally(() => { locating = null; });
+  return locating;
+}
+async function sortNearest() {
+  const r = await locate();
+  browse.rebuild();
   render();
   refresh();
+  mapApi?.refresh();
+  return r;
 }
+
+// ---------- the map's station panel ----------
+function renderDetail() {
+  const box = $('map-detail');
+  if (!box) return;
+  if (!detail.id) { box.innerHTML = '<p class="detail-empty">Tap a station on the map to see its next trains.</p>'; return; }
+  const saved = state.stops.includes(detail.id);
+  const full = !saved && state.stops.length >= MAX_STOPS;
+  const name = state.stations.get(detail.id)?.name || detail.id;
+  const close = `<button type="button" class="nk-btn nk-btn--secondary icon-only" data-detail-close aria-label="Close ${esc(name)}" data-tip><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+  const foot = `<div class="detail-foot"><button type="button" class="nk-btn ${saved ? 'nk-btn--danger' : 'nk-btn--primary'}" data-detail-toggle ${full ? 'aria-disabled="true"' : ''}>${saved ? 'Remove stop' : 'Add stop'}</button>${full ? `<p class="note">You can save up to ${MAX_STOPS} stops. Remove one to add another.</p>` : ''}</div>`;
+  const was = document.activeElement;
+  const key = was && box.contains(was) ? (was.dataset.expand ? ['expand', was.dataset.expand] : was.hasAttribute('data-detail-toggle') ? ['detail-toggle', ''] : null) : null;
+  box.innerHTML = cardHtml(detail.id, { src: detail, scope: 'detail', testid: 'detail-card', actions: close, foot });
+  paint(box);
+  if (key) box.querySelector(key[0] === 'expand' ? `[data-expand="${CSS.escape(key[1])}"]` : '[data-detail-toggle]')?.focus({ preventScroll: true });
+}
+function selectStation(id) {
+  if (detail.id !== id) { Object.assign(detail, { id, payload: null, failed: false }); renderDetail(); }
+  refreshDetail();
+}
+function deselectStation() { detail.id = null; detail.seq++; renderDetail(); mapApi?.refresh(); }
+
+// ---------- views: your stops, and the map ----------
+let mapApi = null, mapLoad = null;
+async function showView() {
+  const onMap = location.hash === '#map';
+  $('home').hidden = onMap;
+  $('map-view').hidden = !onMap;
+  document.title = onMap ? 'Map - NYC Trains' : 'NYC Trains';
+  if (!onMap) return;
+  window.scrollTo(0, 0);
+  mapLoad ??= import('./map-view.js').then((m) => { mapApi = m.initMapView(mapCtx); }).catch(() => { mapLoad = null; });
+  await mapLoad;
+  mapApi?.show();
+  $('map-title').focus({ preventScroll: true });
+}
+const mapCtx = {
+  stations: () => [...state.stations.values()],
+  routeColor: (s) => { const r = routeFor(s.sys, s.routes?.[0]); return r?.color || (s.sys === 'path' ? '004A97' : '5a6b80'); },
+  saved: (id) => state.stops.includes(id),
+  selected: () => detail.id,
+  here: () => state.here,
+  select: (id) => (id ? selectStation(id) : deselectStation()),
+  locate: async () => { const r = await locate(); browse.rebuild(); render(); refresh(); return r; },
+};
+
+// ---------- the all-stations list ----------
+const browse = initBrowse({
+  stations: () => [...state.stations.values()],
+  stops: () => state.stops,
+  full: () => state.stops.length >= MAX_STOPS,
+  here: () => state.here,
+  note: () => orderNote(state.here, state.orderProblem),
+  toggle: (id) => toggleStop(id),
+  sortNearest: () => sortNearest(),
+  bullets: (s) => lineBulletsFor(s),
+  linesText: (s) => linesText(s),
+  routes: state.routes,
+  loadJson,
+  expanded: state.expanded,
+  timesHtml: (id) => cardHtml(id, { src: rowTimes, scope: 'row', testid: 'row-card', actions: '' }),
+  setTimes: (ids) => { rowTimes.ids = ids; rowTimes.payload = null; rowTimes.failed = false; if (ids.length) refreshRows(); },
+  paintRoot: (root) => paint(root),
+});
 
 // ---------- boot ----------
 function wire() {
   $('add-btn').addEventListener('click', openPicker);
+  $('clear-all').addEventListener('click', clearAll);
+  window.addEventListener('hashchange', showView);
+  const toggleExpand = (e) => {
+    const b = e.target.closest('[data-expand]');
+    if (!b) return false;
+    const k = b.dataset.expand;
+    if (state.expanded.has(k)) state.expanded.delete(k); else state.expanded.add(k);
+    return true;
+  };
+  els.cards.addEventListener('click', (e) => { if (toggleExpand(e)) render(); });
+  $('map-detail').addEventListener('click', (e) => {
+    if (toggleExpand(e)) renderDetail();
+    else if (e.target.closest('[data-detail-toggle]')) { if (e.target.closest('[aria-disabled="true"]')) return; toggleStop(detail.id); }
+    else if (e.target.closest('[data-detail-close]')) deselectStation();
+  });
+  $('browse').addEventListener('click', (e) => { if (toggleExpand(e)) browse.paintTimes(); });
   $('empty-add').addEventListener('click', openPicker);
   $('picker-close').addEventListener('click', () => els.picker.close());
   els.search.addEventListener('input', renderResults);
@@ -390,13 +577,15 @@ function wire() {
   document.addEventListener('visibilitychange', wake);
   window.addEventListener('focus', wake);
   window.addEventListener('pageshow', wake);
-  setInterval(() => { if (!document.hidden && state.payload) render(); }, TICK_MS);
+  setInterval(() => { if (document.hidden) return; if (state.payload) render(); if (detail.id) renderDetail(); }, TICK_MS);
 }
 
 async function init() {
   initTips($('tip'));
   wire();
+  renderDetail();
   render();
+  showView();
   schedule();
   refresh();
   await loadStations();
@@ -415,6 +604,8 @@ async function loadStations(attempt = 0) {
     setTimeout(() => loadStations(attempt + 1), Math.min(60000, 5000 * 2 ** attempt));
   }
   render();
+  browse.refresh();
+  mapApi?.refresh();
   if (els.picker.open) renderResults();
 }
 

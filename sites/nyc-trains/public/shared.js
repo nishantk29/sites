@@ -82,3 +82,27 @@ export function paint(root) {
     el.style.setProperty('--fg-c', '#' + readableOn(el.dataset.bg, el.dataset.fg));
   });
 }
+
+// ---------- line data, used by the line page and the By line view ----------
+export const SYS_PREFIX = { subway: 'sub', lirr: 'lirr', path: 'path' };
+export const listOf = (arr, word) => (arr.length > 1 ? `${arr.slice(0, -1).join(', ')} and ${arr.at(-1)}` : arr[0] || word);
+
+/** Heading, subtitle and bullet for a lines.json line. routes: Map of "sys:id" -> route. */
+export function lineTitle(l, routes) {
+  if (l.sys === 'subway') {
+    const short = routes.get(`subway:${l.key}`)?.short || l.route;
+    return { h1: `${short} train`, sub: l.name, bullet: bulletHtml('subway', l.key, routes.get(`subway:${l.key}`)) };
+  }
+  if (l.sys === 'lirr') return { h1: l.name, sub: 'Long Island Rail Road', bullet: bulletHtml('lirr', l.route, { short: l.route, color: l.color, text: l.text }) };
+  const color = Object.keys(PATH_LINE_BY_COLOR).find((c) => PATH_LINE_BY_COLOR[c].key === l.key) || l.color;
+  return { h1: `PATH ${l.name}`, sub: 'Port Authority Trans-Hudson', bullet: bulletHtml('path', 'PATH', undefined, color) };
+}
+
+/** "Some trains stop here. Express: skips ..." for one station entry of a line segment. */
+export function skipNote(entry, stations, sys) {
+  const [, skipped, some] = entry;
+  const bits = [];
+  if (some) bits.push('Some trains stop here.');
+  if (skipped?.length) bits.push(`Express: skips ${listOf(skipped.map((id) => stations.get(`${SYS_PREFIX[sys]}:${id}`)?.name || id), '')}.`);
+  return bits.join(' ');
+}

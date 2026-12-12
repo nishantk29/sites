@@ -218,7 +218,7 @@
     {
       "app": "sites/nyc-trains",
       "title": "NYC Trains",
-      "attribution": "Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY & NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ. The nearby map is drawn from the same MTA and PANYNJ line data, with no map tiles; your location is worked out on your device and never sent to us or anyone else.",
+      "attribution": "Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY & NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ. The nearby map and the network map are drawn from the same MTA and PANYNJ line data, with no map tiles; your location is worked out on your device and never sent to us or anyone else.",
       "inspiredBy": [],
       "reusedCode": [
         { "name": "pbf (protobuf decoder)", "licence": "BSD-3-Clause", "url": "https://github.com/mapbox/pbf", "files": ["src/lib/gtfs-realtime.gen.js"] },
