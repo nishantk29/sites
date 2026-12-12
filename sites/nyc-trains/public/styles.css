@@ -347,3 +347,4 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
   .views[data-tab="stations"] .mapv-body, .views[data-tab="map"] .mapv-body { grid-template-columns: minmax(0, 1fr); }
   .views[data-tab="stations"] .mapdetail, .views[data-tab="map"] .mapdetail { position: static; max-height: none; }
 }
+.linelist + .linelist { margin-top: var(--s2); }
