@@ -67,7 +67,7 @@ Exactly the family's three looks: the filled primary, the outlined secondary and
 
 ## Helper tools shelf
 
-Each entry in `public/games.js` has a `kind`. `"game"` puts the box on the games shelf, where the filters, the count line and "Pick a game" act. `"helper"` puts it on a second shelf, under a "Helper tools" heading, which shows every visible helper and is never filtered or picked. A helper may set `kicker`, a short line shown on its box ("Helper tool for Brass: Birmingham"). Both shelves render through one template (`box()` in `public/shelf.js`), so the boxes match. The shelf filter in `shelf.js` (`matches`, `pick`) only accepts `kind: "game"`. Brass Wallet is the first helper.
+Each entry in `public/games.js` has a `kind`. `"game"` puts the box on the games shelf, where the filters, the count line and "Pick a game" act. `"helper"` puts it on a second shelf, under a "Helper tools" heading, which shows every visible helper. It leaves the page while a search or filter is on, and it is never picked. A helper may set `kicker`, a short line shown on its box ("Helper tool for Brass: Birmingham"). Both shelves render through one template (`box()` in `public/shelf.js`), so the boxes match. The shelf filter in `shelf.js` (`matches`, `pick`) only accepts `kind: "game"`. Brass Wallet is the first helper.
 
 ## Gilded Chamber
 

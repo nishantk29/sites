@@ -110,6 +110,9 @@ export function initMapView(ctx) {
     });
     m.touchZoomRotate.disableRotation();
     m.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
+    // MapLibre opens the compact credit until the first drag; start it closed so it never covers station names (the credit stays one tap away).
+    const closeCredit = () => { const c = box.querySelector('.maplibregl-ctrl-attrib'); if (c) { c.classList.remove('maplibregl-compact-show'); c.removeAttribute('open'); } };
+    closeCredit(); m.once('idle', closeCredit);
     S.styleDark = theme();
     box.map = m; // lets tests read the camera and project a station to a pixel
     const cv = m.getCanvas();

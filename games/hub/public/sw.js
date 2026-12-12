@@ -4,7 +4,11 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'f10d0d4397';
+<<<<<<< HEAD
+const VERSION = 'd9a8711e4b';
+=======
+const VERSION = '3f7b885347';
+>>>>>>> origin/main
 const PREFIX = 'game-night-home-';
 const CACHE = PREFIX + VERSION;
 

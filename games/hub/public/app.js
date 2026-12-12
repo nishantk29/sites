@@ -42,6 +42,8 @@
   }
   if (typeof ResizeObserver === 'function') new ResizeObserver(fitLast).observe(shelf);
 
+  const filtering = () => (state.sit && state.sit !== 'all') || (state.style && state.style !== 'all') || state.n != null || String(state.q || '').trim() !== '';
+
   function apply() {
     let shown = 0;
     boxes.forEach((a, i) => {
@@ -51,6 +53,10 @@
       else a.classList.remove('picked'); // a pick that a filter hides is no longer the pick
     });
     count.textContent = S.describe(shown, state, helpers.length);
+    // one message when nothing matches: the empty box below, not the count line too
+    count.hidden = shown === 0;
+    // the helper tools are never filtered, so they leave the page while a search or filter is on
+    if (helperShelf) helperShelf.closest('.helpers').hidden = filtering();
     fitLast();
     empty.hidden = shown > 0;
     pickBtn.disabled = shown === 0;
