@@ -174,11 +174,13 @@ const views = {
       secondary: [
         ...(saved.has() ? [{ label: 'New game', act: 'new' }] : []),
         { label: 'Play on everyone’s phones', act: 'online', note: 'Everyone joins with a room code and votes on their own phone.' },
+        { label: 'Join a game', act: 'online-join' },
       ],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="new"]').addEventListener('click', newGame);
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resume);
     main.querySelector('[data-act="online"]').addEventListener('click', () => { stack.push('online'); online.open(); });
+    main.querySelector('[data-act="online-join"]').addEventListener('click', () => { stack.push('online'); online.open({ join: true }); });
     return main;
   },
 

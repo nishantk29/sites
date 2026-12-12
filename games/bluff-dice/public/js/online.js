@@ -10,6 +10,7 @@ import { mountMenu } from './play.js';
 
 let showing = false;
 let linkCode = null;
+let joinOnly = false; // the Join a game button opens the join form alone
 let pick = null;
 let menu = false;
 let shownKey = '';
@@ -54,6 +55,7 @@ function main(lead, side, play = false) {
 function close() {
   showing = false;
   linkCode = null;
+  joinOnly = false;
   pick = null;
   menu = false;
   device.awake(false);
@@ -70,9 +72,9 @@ function entry() {
     );
   }
   return main(
-    node(`<section class="f-hero"><h1 class="screen-title" tabindex="-1">${linkCode ? 'Join the table' : 'Play on everyone’s phones'}</h1>
-      <p class="lede">${linkCode ? 'Type your name to take a seat. Your dice show only on your phone.' : 'Host a game and share the room code. 2 to 6 players can join, and each phone shows only its own dice.'}</p></section>`),
-    roomsScreen(client, { code: linkCode, onBack: back, hostNote: 'You play too. Everyone needs an internet connection.' }),
+    node(`<section class="f-hero"><h1 class="screen-title" tabindex="-1">${linkCode || joinOnly ? 'Join the table' : 'Play on everyone’s phones'}</h1>
+      <p class="lede">${linkCode ? 'Type your name to take a seat. Your dice show only on your phone.' : joinOnly ? 'Type the room code from the Host’s screen, then your name. Your dice show only on your phone.' : 'Share the room code with everyone. 2 to 6 players can join, and each phone shows only its own dice.'}</p></section>`),
+    roomsScreen(client, { code: linkCode, mode: joinOnly ? 'join' : 'host', onBack: back, hostNote: 'You play too. Everyone needs an internet connection.' }),
   );
 }
 
@@ -303,9 +305,10 @@ export const online = {
       client.resume().then((back) => { if (back) { showing = true; hooks.show(); } });
     }
   },
-  open() {
+  open({ join = false } = {}) {
     showing = true;
     menu = false;
+    joinOnly = join;
     hooks.show();
   },
   draw,

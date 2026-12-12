@@ -14,6 +14,7 @@ const TICK_MS = 100;
 
 let showing = false;
 let linkCode = null;
+let joinOnly = false; // the Join a game button opens the join form alone
 let sheet = false; // the Room sheet in place of the turn controls
 let shownKey = '';
 let shownLetter = null;
@@ -54,6 +55,7 @@ function header(extra = null) {
 function close() {
   showing = false;
   linkCode = null;
+  joinOnly = false;
   sheet = false;
   shownKey = '';
   stopTicker();
@@ -72,11 +74,11 @@ function entry() {
   }
   return frame(
     h('header', { class: 'f-hero' },
-      h('h1', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, linkCode ? 'Join a game' : 'Play on everyone’s phones'),
+      h('h1', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, linkCode || joinOnly ? 'Join a game' : 'Play on everyone’s phones'),
       h('p', { class: 'lede' }, linkCode
         ? 'Type your name to join. You type your words on your own phone.'
-        : 'Host a game, then everyone joins with the room code. Each player types their words on their own phone, and the room keeps the lives.')),
-    roomsScreen(client, { code: linkCode, onBack: () => { client.pause(); close(); }, hostNote: 'You play too. Everyone needs an internet connection.' }));
+        : joinOnly ? 'Type the room code from the Host’s screen, then your name.' : 'Share the room code with everyone. Each player types their words on their own phone, and the room keeps the lives.')),
+    roomsScreen(client, { code: linkCode, mode: joinOnly ? 'join' : 'host', onBack: () => { client.pause(); close(); }, hostNote: 'You play too. Everyone needs an internet connection.' }));
 }
 
 // The room's category and turn length, for the lobby and the Settings sheet. Each change goes to the room.
@@ -412,8 +414,9 @@ export const online = {
       client.resume().then((back) => { if (back) { showing = true; hooks.show(); } });
     }
   },
-  open() {
+  open({ join = false } = {}) {
     showing = true;
+    joinOnly = join;
     sheet = false;
     hooks.show();
   },
