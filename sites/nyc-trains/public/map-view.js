@@ -78,8 +78,13 @@ export function initMapView(ctx) {
       m.addLayer({
         id: `label-${rank}`, type: 'symbol', source: 'stations', minzoom: Math.max(minzoom, rank === 3 ? 9 : 0), filter: ['==', ['get', 'rank'], rank],
         layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 15, 'text-variable-anchor': ['top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.9, 'text-max-width': 8, 'text-padding': 6, 'symbol-sort-key': ['-', 4, ['get', 'rank']] },
-        paint: { 'text-color': ink, 'text-halo-color': bg, 'text-halo-width': 2 },
+        paint: { 'text-color': ink, 'text-halo-color': bg, 'text-halo-width': 3, 'text-halo-blur': 0.5 },
       });
+    }
+    // Invisible dot blockers above the labels: MapLibre places higher layers first, so every name steps around every dot it would cover.
+    for (const { rank, minzoom } of RANKS) {
+      const icon = ['match', ['get', 'sys'], 'lirr', 'dot-lirr', 'path', 'dot-path', 'dot-subway'];
+      m.addLayer({ id: `block-${rank}`, type: 'symbol', source: 'stations', minzoom, filter: ['==', ['get', 'rank'], rank], layout: { 'icon-image': icon, 'icon-size': ['interpolate', ['linear'], ['zoom'], 8, 0.5, 12, 0.8, 16, 1.1], 'icon-allow-overlap': false, 'icon-ignore-placement': false, 'icon-padding': 2 }, paint: { 'icon-opacity': 0 } });
     }
     m.addLayer({ id: 'you-ring', type: 'circle', source: 'you', paint: { 'circle-radius': 20, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': accent, 'circle-stroke-width': 3, 'circle-stroke-opacity': 0.5 } });
     m.addLayer({ id: 'you', type: 'circle', source: 'you', paint: { 'circle-radius': 7, 'circle-color': accent, 'circle-stroke-color': ink, 'circle-stroke-width': 2.5 } });
