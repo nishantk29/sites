@@ -13,6 +13,9 @@
 //
 // Each game opts into the menu items that make sense for it; the matrix is in docs/design-standard.md.
 
+// Hover and touch prefetch of same-origin pages. Importing it is enough: it wires itself up in a browser.
+import './prefetch.js';
+
 // ---- saving and resuming ----------------------------------------------------------------------------------------------
 
 // localStorage, or null where the browser refuses it (private mode). The game still plays; it just can't resume.

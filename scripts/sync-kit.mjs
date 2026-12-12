@@ -60,6 +60,7 @@ export function plan(pub) {
 export const TEMPLATE_FILES = [
   ['home.js', 'js/home.js'],
   ['play.js', 'js/play.js'],
+  ['prefetch.js', 'js/prefetch.js'],
   ['signature.css', 'signature.css'],
   ['fonts/instrument-serif-400.woff2', 'fonts/instrument-serif-400.woff2'],
   ['fonts/LICENSE-instrument-serif.txt', 'fonts/LICENSE-instrument-serif.txt'],
