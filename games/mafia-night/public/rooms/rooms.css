@@ -2,7 +2,7 @@
    Geist. Colours are the game's own: --f-accent, --f-on-accent, --f-bg, --f-ink, --f-line, --f-danger, so each game
    keeps its palette. --muted and --wash fall back to ink at lower strength when a game does not set them.
    Copied from packages/rooms; edit it there and run `npm run sync-kit`. */
-.rm{--rm-muted:var(--muted,color-mix(in srgb,var(--f-ink) 72%,var(--f-bg)));--rm-wash:var(--wash,color-mix(in srgb,var(--f-ink) 8%,transparent));
+.rm{align-content:start;--rm-muted:var(--muted,color-mix(in srgb,var(--f-ink) 72%,var(--f-bg)));--rm-wash:var(--wash,color-mix(in srgb,var(--f-ink) 8%,transparent));
   display:grid;gap:var(--f-s4);color:var(--f-ink);font-family:inherit}
 .rm *{box-sizing:border-box}
 .rm-title{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);letter-spacing:-.04em;line-height:1;margin:0}
