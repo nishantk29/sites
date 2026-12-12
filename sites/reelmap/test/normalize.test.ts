@@ -116,6 +116,13 @@ describe('same service under several TMDB ids', () => {
     expect(list[0]!.priority).toBe(2);
   });
 
+  it('mergeProviders treats Disney+ and Disney Plus as one service', () => {
+    const merged = mergeProviders([{ id: 122, name: 'Disney+', logo: null, priority: 5 }, { id: 337, name: 'Disney Plus', logo: '/d.png', priority: 3 }]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0]!.ids).toEqual([122, 337]);
+    expect(merged[0]!.name).toBe('Disney Plus');
+  });
+
   it('mergeProviders folds a title provider into a list entry by name', () => {
     const merged = mergeProviders([{ id: 119, name: 'Amazon Prime Video', logo: null }, { id: 9, name: 'Amazon Prime Video', logo: '/a.png', ids: [9] }]);
     expect(merged).toEqual([{ id: 9, name: 'Amazon Prime Video', logo: '/a.png', ids: [9, 119] }]);

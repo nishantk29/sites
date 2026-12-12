@@ -26,7 +26,7 @@ export const TTL = {
 export const TITLE_TTL = Math.min(TTL.details, TTL.providers);
 
 // Bump the version to drop every cached API answer (for example after a normalisation change like merging same-name providers).
-const CACHE_ORIGIN = 'https://cache.reelmap.internal/v2';
+const CACHE_ORIGIN = 'https://cache.reelmap.internal/v3';
 
 export function json(body: unknown, status = 200, cacheControl = 'no-store', extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
