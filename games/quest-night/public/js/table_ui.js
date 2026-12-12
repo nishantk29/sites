@@ -86,7 +86,7 @@ export function makeTable(ctx) {
       <div class="tool-grid">
         <button type="button" class="f-btn f-btn--secondary tool" data-a="coin">${ui('coin')}<span>Flip a coin</span></button>
         <div class="tool-box">${ui('dice')}<span>Roll</span>
-          <div class="dice-row f-stepper"><button class="f-stepper__btn" data-a="dCount" data-v="-1" aria-label="Fewer dice">${ui('minus')}</button><b class="f-stepper__value">${d.count}</b><button class="f-stepper__btn" data-a="dCount" data-v="1" aria-label="More dice">${ui('plus')}</button>
+          <div class="dice-row"><span class="f-stepper"><button type="button" class="f-stepper__btn" data-a="dCount" data-v="-1" aria-label="Fewer dice">${ui('minus')}</button><b class="f-stepper__value">${d.count}</b><button type="button" class="f-stepper__btn" data-a="dCount" data-v="1" aria-label="More dice">${ui('plus')}</button></span>
           <span class="seg mini">${[6, 20].map((s) => `<button type="button" data-a="dSides" data-v="${s}" aria-pressed="${d.sides === s}">d${s}</button>`).join('')}</span></div>
           <button type="button" class="f-btn f-btn--secondary" data-a="dice">Roll ${d.count}d${d.sides}</button></div>
         <button type="button" class="f-btn f-btn--secondary tool" data-a="pickPlayer">${ui('pick')}<span>Pick a random player</span></button>
@@ -137,11 +137,11 @@ export function makeTable(ctx) {
         <button class="f-btn f-btn--secondary" data-a="abandon">End game</button></div>` : ''}
       ${gameControls || ''}
       ${script ? `<h3 class="sub">Host script</h3><div class="script">${script}</div>` : ''}
-      <h3 class="sub">Players</h3><ul class="dash-list">${players || '<li class="muted">Nobody else yet.</li>'}</ul>
+      <h3 class="sub">Players</h3>${players ? `<ul class="dash-list">${players}</ul>` : '<p class="muted">Nobody else yet.</p>'}
       <p class="muted"><b>Replace</b> opens a seat mid-game. The next person to join takes it over, with the same secret card. <b>Make host</b> hands the Host role to that player.</p>
       <h3 class="sub">Table screen</h3><p class="muted">Open this on a TV or laptop everyone can see. It never shows anything secret.</p>
       <p><a class="f-btn f-btn--secondary" href="#/screen/${esc(v.code)}" target="_blank" rel="noopener">${ui('expand')} Open the table screen</a></p>
-      <p class="muted linkrow"><a href="#/faq">Questions and answers</a><a href="/print.html" target="_blank" rel="noopener">Print the card guide</a></p>
+      <nav class="linkrow" aria-label="More help"><a href="#/faq">Questions and answers</a><a href="/print.html" target="_blank" rel="noopener">Print the card guide</a></nav>
       <h3 class="sub">Close the room</h3><p class="muted">Ends the table for everyone, deletes the room and frees the code.</p>
       <p><button type="button" class="f-btn f-btn--danger" data-a="closeRoom">Close room</button></p>
     </section>`;
