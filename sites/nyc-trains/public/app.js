@@ -299,7 +299,13 @@ function rowTimesHtml(id) {
 
 function schedule() {
   clearInterval(state.timer);
-  state.timer = setInterval(() => { if (document.hidden) return; refresh(); if (detail.id) refreshDetail(); if (rowTimes.ids.length) refreshRows(); }, FETCH_MS);
+  state.timer = setInterval(() => { if (!document.hidden) refreshAll(); }, FETCH_MS);
+}
+// Everything on screen that shows arrivals: the saved stops, the station open on the map and the rows open in the list.
+function refreshAll() {
+  refresh();
+  if (detail.id) refreshDetail();
+  if (rowTimes.ids.length) refreshRows();
 }
 
 // ---------- picker ----------
@@ -494,6 +500,8 @@ function renderDetail() {
   const was = document.activeElement;
   const key = was && box.contains(was) ? (was.dataset.expand ? ['expand', was.dataset.expand] : was.hasAttribute('data-detail-toggle') ? ['detail-toggle', ''] : null) : null;
   box.innerHTML = cardHtml(detail.id, { src: detail, scope: 'detail', testid: 'detail-card', actions: close, foot });
+  // A failed refresh keeps the old times on screen; say so, as the saved stops do.
+  if (detail.failed) box.querySelector('.card')?.querySelector('.meta')?.insertAdjacentHTML('afterend', '<p class="banner" data-testid="detail-failed">Couldn’t update arrivals, so these times may be out of date. Trying again every 20 seconds.</p>');
   paint(box);
   if (key) box.querySelector(key[0] === 'expand' ? `[data-expand="${CSS.escape(key[1])}"]` : '[data-detail-toggle]')?.focus({ preventScroll: true });
 }
@@ -623,7 +631,7 @@ function wire() {
     if (document.hidden || (e.type !== 'visibilitychange' && Date.now() - lastWake < 1000) || (e.type === 'pageshow' && !e.persisted)) return;
     lastWake = Date.now();
     schedule();
-    refresh();
+    refreshAll();
   };
   document.addEventListener('visibilitychange', wake);
   window.addEventListener('focus', wake);
