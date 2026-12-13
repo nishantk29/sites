@@ -277,6 +277,32 @@
         { "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/ds/fonts/instrument-serif-400.woff2", "public/ds/fonts/instrument-serif-OFL.txt"] }
       ],
       "note": "The layout follows Last Letter, which is first-party. The design-system copy in public/ds is first-party."
+    },
+  {
+   "app": "games/number-path",
+   "title": "Number path",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "Geist (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/vercel/geist-font",
+     "files": [
+      "public/fonts/geist-var.woff2",
+      "public/fonts/LICENSE-geist.txt"
+     ]
+    },
+    {
+     "name": "Instrument Serif (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Instrument/instrument-serif",
+     "files": [
+      "public/fonts/instrument-serif-400.woff2",
+      "public/fonts/LICENSE-instrument-serif.txt"
+     ]
     }
-  ]
+   ],
+   "note": "An original game. The puzzle rules, generator and solver were written for this game. Geist and Instrument Serif are the only third-party faces."
+  }
+ ]
 }

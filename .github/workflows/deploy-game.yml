@@ -25,6 +25,7 @@ on:
           - council-night
           - imposter-night
           - last-letter
+          - number-path
           - odd-card
           - quest-night
           - table-questions
