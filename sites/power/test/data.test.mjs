@@ -47,7 +47,7 @@ test('every market has a name and a figure set for every plant, with a lead time
   for (const [mk, m] of Object.entries(data.markets)) assert.ok(m.name, mk);
   for (const [plant, pc] of Object.entries(data.cases)) for (const mk of Object.keys(data.markets)) {
     const c = pc[mk];
-    assert.ok(c.capex.length > 0, `${plant} ${mk} has no capital cost`);
+    // A market with no regional capital cost is allowed: the page shows No sourced figure for it.
     assert.ok(c.fom.length > 0, `${plant} ${mk} has no fixed O&M`);
     assert.ok(c.cf, `${plant} ${mk} has no capacity factor`);
     assert.ok(c.lead, `${plant} ${mk} has no lead time`);
@@ -68,6 +68,7 @@ test('the breakeven total computes for every plant and market', async () => {
   const mid = (ids) => { const v = ids.map(val); return midpoint(Math.min(...v), Math.max(...v)); };
   for (const [plant, pc] of Object.entries(data.cases)) for (const mk of Object.keys(data.markets)) {
     const c = pc[mk];
+    if (c.capex.length === 0) continue; // No sourced figure: nothing to compute.
     const be = breakeven({
       capex: mid(c.capex), fom: mid(c.fom), vom: val(c.vom), heatRate: c.hr ? val(c.hr) / 1000 : 0,
       gas: pc.gas ? gas : 0, cf: val(c.cf) / 100, r: rate, n: life,
@@ -80,4 +81,20 @@ test('no em dash and no company names anywhere in the data', () => {
   assert.ok(!raw.includes('—'), 'em dash found');
   const labels = figs.map((f) => `${f.label} ${f.source} ${f.note ?? ''} ${f.basis ?? ''}`).join('\n');
   assert.ok(!/NRG|LS Power|Jack County|Entergy|Dominion Energy|NV Energy/.test(labels), 'company name in a label');
+});
+
+test('no market shows a figure without its own source, date and label', () => {
+  for (const [plant, pc] of Object.entries(data.cases)) for (const [mk, c] of Object.entries(pc).filter(([k]) => k in data.markets)) {
+    for (const id of c.capex) {
+      const f = data.figures[id];
+      assert.ok(f && f.value !== null, `${plant} ${mk} capital cost ${id} has no value`);
+      assert.ok(!id.includes('.us.'), `${plant} ${mk} uses a US national capital cost ${id} as if it were the market's`);
+      assert.ok(f.source && f.url && f.date && f.tag, `${plant} ${mk} ${id} lacks source, url, date or label`);
+    }
+    for (const id of [...c.fom, c.vom, c.cf, c.lead, c.hr].filter(Boolean)) {
+      const f = data.figures[id];
+      assert.ok(f && f.value !== null && f.source && f.url && f.date && f.tag, `${plant} ${mk} ${id} lacks source, url, date or label`);
+      if (id.includes('.us.') || f.kind === 'my calculation') assert.ok(/US|national/i.test(f.label) || f.formula, `${id} is not labelled as US`);
+    }
+  }
 });

@@ -3,7 +3,7 @@ import { breakeven, revenueRequirement, grossConePerMwDay, midpoint } from './ca
 
 let MARKETS = {};
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const NF = '<span class="nf">Not found</span>';
+const NF = '<span class="nf">No sourced figure</span>';
 
 function fmt(n, d = 0) {
   return n === null || n === undefined || !Number.isFinite(n) ? null : n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -183,9 +183,7 @@ function summaryTable() {
 const usesNational = (mk) => Object.values(data.cases).some((pc) => (pc[mk]?.capex ?? []).some((id) => id.includes('.us.')));
 function renderMarketFolds() {
   document.getElementById('markets').innerHTML = Object.entries(MARKETS).map(([mk, name]) => {
-    const note = usesNational(mk)
-      ? `<p class="note">Some rows use US national figures (Lazard 2026 or EIA AEO 2026), not figures for ${esc(name)} alone. The source beside each number says which.</p>`
-      : `<p class="note">Figures specific to ${esc(name)}, with the source beside each number.</p>`;
+    const note = `<p class="note">Capital cost is ${esc(name)}-specific where a regional figure is listed (EIA AEO 2026 Table 4). Fixed O&amp;M, variable O&amp;M, heat rate and capacity factor are US national figures for every market, marked as such. No sourced figure means nothing was found for that market.</p>`;
     return `<details class="fold" id="fold-${mk}"><summary><h2>${esc(name)}, every input and source</h2></summary>${note}<div id="table-${mk}"></div></details>`;
   }).join('');
 }
