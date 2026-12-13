@@ -630,6 +630,33 @@
       "check": "scripts/header-align.e2e.mjs",
       "status": "enforced",
       "note": "WebKit at 390, 768, 1280 and 1600; reading pages (help, credits) match the left edge only. Pure logic: scripts/header-align.test.mjs. Runs in CI browser-states and no-resting-shadow jobs."
+    },
+    {
+      "id": "R-071",
+      "rule": "Four groups has a hand-written bank of at least 150 categories in 4 tiers and at least 100 daily puzzles, every puzzle fair: 16 unique words, 4 groups of 4, exactly one solution, no word fitting two groups, no banned or crude word, deterministic date to puzzle mapping",
+      "source": "owner ask 2026-12-13 (Four groups)",
+      "scope": "all",
+      "check": "games/four-groups/test/bank.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-072",
+      "rule": "Four groups shows each group's difficulty by colour, a name and a shape (never colour alone), and its content never uses the names of other word games",
+      "source": "owner ask 2026-12-13 (Four groups)",
+      "scope": "all",
+      "check": "games/four-groups/test/bank.test.js",
+      "status": "enforced",
+      "note": "Tier shape, name and letter are checked in bank.test.js. Keyboard play (arrow keys, one tab stop, focus kept after redraw), focus rings, 44px taps, 15px text and reduced motion were checked by hand in WebKit, not by a test."
+    },
+    {
+      "id": "R-073",
+      "rule": "Four groups play screen is never wider than the viewport at 390 and 1280",
+      "source": "owner ask 2026-12-13 (Four groups)",
+      "scope": "all",
+      "check": "games/four-groups/scripts/e2e-overflow.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

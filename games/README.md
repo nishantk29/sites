@@ -16,6 +16,7 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 | `council-night` | Live (The Gilded Chamber) |
 | `deduce` | Placeholder (README only) |
 | `eights-wild` | Built, not live yet (pass the phone or play the computer; rooms later; hub entry hidden until deploy) |
+| `four-groups` | Built, not live yet (solo daily word-grouping puzzle; hub entry hidden until approved) |
 | `hub` | Live: Game Night front page |
 | `imposter-night` | Built, deploy pending (drawing imposter game, rooms and pass the phone) |
 | `last-letter` | Live |
