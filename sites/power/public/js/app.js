@@ -114,7 +114,9 @@ function marketTable(mk) {
     const rr = revenueRequirement({ capex: d.capex.mid, fom: d.fom.mid, r: pct(state.rate), n: state.life });
     const be = breakeven({ capex: d.capex.mid, fom: d.fom.mid, vom: d.vom, heatRate: gasPlant ? d.hr : 0, gas: gasPlant ? state.gas : 0, cf: d.cf, r: pct(state.rate), n: state.life });
     const range = (r, dec) => (r.mid === null ? NF : r.lo === r.hi ? fmt(r.mid, dec) : `${fmt(r.lo, dec)} to ${fmt(r.hi, dec)}`);
-    const mid = (r, dec) => (r.mid === null || r.lo === r.hi ? '' : `<span class="sub">Midpoint ${fmt(r.mid, dec)}</span>`);
+    // The midpoint is this site's calculation. When the listed figures use different dollar years, the cell says so.
+    const mixed = (ids) => new Set(ids.map(fig).filter((f) => f && f.value !== null).map((f) => f.basis ?? f.note ?? '')).size > 1;
+    const mid = (r, dec, ids = []) => (r.mid === null || r.lo === r.hi ? '' : `<span class="sub">Midpoint ${fmt(r.mid, dec)}, my calculation${mixed(ids) ? ', mixes sources with different dollar years or plant designs' : ''}</span>`);
     const cfFig = fig(c.cf);
     const all = [...c.capex, ...c.fom, c.vom, c.hr, c.cf, c.lead].filter(Boolean);
     const lead = fig(c.lead);
@@ -124,8 +126,8 @@ function marketTable(mk) {
       ? `<span class="sub">Local interconnection adder, not in breakeven: ${fmt(adder.value, 0)} $/kW ${link(adder)}</span>`
       : '<span class="sub">Local adder: no sourced figure</span>';
     return `<tr><th scope="row" data-label="Plant">${esc(pc.name)}<span class="sub">${lead && lead.value !== null ? `Lead time ${lead.value} years ${link(lead)}` : ''}</span>${adderLine}</th>
-<td data-label="Capital cost, $/kW">${range(d.capex, 0)}${mid(d.capex, 0)}<span class="sub">${links(c.capex)}</span></td>
-<td data-label="Fixed O&amp;M, $/kW-year">${range(d.fom, 2)}${mid(d.fom, 2)}<span class="sub">${links(c.fom)}</span></td>
+<td data-label="Capital cost, $/kW">${range(d.capex, 0)}${mid(d.capex, 0, c.capex)}<span class="sub">${links(c.capex)}</span></td>
+<td data-label="Fixed O&amp;M, $/kW-year">${range(d.fom, 2)}${mid(d.fom, 2, c.fom)}<span class="sub">${links(c.fom)}</span></td>
 <td data-label="Variable O&amp;M, $/MWh">${fmt(d.vom, 2)}<span class="sub">${links([c.vom])}</span></td>
 <td data-label="Heat rate, MMBtu/MWh">${gasPlant ? fmt(d.hr, 3) : 'None'}<span class="sub">${gasPlant ? links([c.hr]) : ''}</span></td>
 <td data-label="Capacity factor">${d.cf === null ? NF : `${fmt(d.cf * 100, 1)} percent`}<span class="sub">${cfFig.value === null ? '' : links([c.cf])}</span></td>

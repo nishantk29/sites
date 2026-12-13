@@ -53,7 +53,7 @@
      "fom.ccgt.us.lazard_lo",
      "fom.ccgt.us.lazard_hi"
     ],
-    "vom": "vom.ccgt.eia",
+    "vom": "vom.ccgt.ss.eia",
     "hr": "hr.ccgt.eia",
     "cf": "cf.ccgt.epm",
     "lead": "lead.ccgt.eia",
@@ -68,7 +68,7 @@
      "fom.ccgt.us.lazard_lo",
      "fom.ccgt.us.lazard_hi"
     ],
-    "vom": "vom.ccgt.eia",
+    "vom": "vom.ccgt.ss.eia",
     "hr": "hr.ccgt.eia",
     "cf": "cf.ccgt.epm",
     "lead": "lead.ccgt.eia",
@@ -83,7 +83,7 @@
      "fom.ccgt.us.lazard_lo",
      "fom.ccgt.us.lazard_hi"
     ],
-    "vom": "vom.ccgt.eia",
+    "vom": "vom.ccgt.ss.eia",
     "hr": "hr.ccgt.eia",
     "cf": "cf.ccgt.epm",
     "lead": "lead.ccgt.eia",
@@ -97,7 +97,7 @@
      "fom.ccgt.us.lazard_lo",
      "fom.ccgt.us.lazard_hi"
     ],
-    "vom": "vom.ccgt.eia",
+    "vom": "vom.ccgt.ss.eia",
     "hr": "hr.ccgt.eia",
     "cf": "cf.ccgt.epm",
     "lead": "lead.ccgt.eia",
@@ -113,7 +113,7 @@
      "fom.ccgt.us.lazard_lo",
      "fom.ccgt.us.lazard_hi"
     ],
-    "vom": "vom.ccgt.eia",
+    "vom": "vom.ccgt.ss.eia",
     "hr": "hr.ccgt.eia",
     "cf": "cf.ccgt.epm",
     "lead": "lead.ccgt.eia",
@@ -129,7 +129,7 @@
      "fom.ccgt.us.lazard_lo",
      "fom.ccgt.us.lazard_hi"
     ],
-    "vom": "vom.ccgt.eia",
+    "vom": "vom.ccgt.ss.eia",
     "hr": "hr.ccgt.eia",
     "cf": "cf.ccgt.epm",
     "lead": "lead.ccgt.eia",
@@ -1238,7 +1238,7 @@
   },
   "capex.ccgt.tre.modo": {
    "id": "capex.ccgt.tre.modo",
-   "label": "Median overnight capital cost, H and J class combined cycle, disclosed Texas projects",
+   "label": "H and J class combined cycle, overnight capital cost, Texas projects, 2027 to 2030 cohort (about)",
    "value": 1852,
    "unit": "$/kW",
    "source": "Modo Energy, ERCOT: TEF yields its first live projects, but the turbine supply chain will limit gas buildout",
@@ -1246,7 +1246,7 @@
    "date": "2026-06-12",
    "tag": "Modo Energy",
    "kind": "published",
-   "note": "Key takeaways: H/J-class CCGT moved from $898/kW to $1,852/kW. The summary does not state the dollar year.",
+   "note": "Key takeaways: H/J-class CCGT moved from $898/kW (2023) to $1,852/kW; the body text says roughly $1,850/kW for the 2027 to 2030 cohort. Not stated as a median. The summary does not state the dollar year.",
    "basis": "dollars of the source, year not stated"
   },
   "fom.ccgt.eia": {
@@ -1407,7 +1407,7 @@
   },
   "hr.ccgt.eia": {
    "id": "hr.ccgt.eia",
-   "label": "Heat rate, combined cycle, multi-shaft",
+   "label": "Heat rate, combined cycle, single-shaft and multi-shaft (same value), national",
    "value": 6226,
    "unit": "Btu/kWh",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
@@ -1415,7 +1415,7 @@
    "date": "2026-04",
    "tag": "EIA AEO2026",
    "kind": "published",
-   "note": "Table 3."
+   "note": "Table 3; both configurations list 6,226 Btu/kWh."
   },
   "hr.ct.eia": {
    "id": "hr.ct.eia",
@@ -1812,11 +1812,11 @@
    "value": 1450,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market. Lazard lists 1,450 to 2,100 $/kW."
+   "note": "US national range, not specific to a market. Lazard lists 1,450 to 2,100 $/kW. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "capex.ccgt.us.lazard_hi": {
    "id": "capex.ccgt.us.lazard_hi",
@@ -1824,11 +1824,11 @@
    "value": 2100,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market."
+   "note": "US national range, not specific to a market. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "capex.ct.us.lazard_lo": {
    "id": "capex.ct.us.lazard_lo",
@@ -1836,11 +1836,11 @@
    "value": 1100,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market."
+   "note": "US national range, not specific to a market. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "capex.ct.us.lazard_hi": {
    "id": "capex.ct.us.lazard_hi",
@@ -1848,11 +1848,11 @@
    "value": 1650,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market."
+   "note": "US national range, not specific to a market. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "capex.solar.us.lazard_lo": {
    "id": "capex.solar.us.lazard_lo",
@@ -1860,11 +1860,11 @@
    "value": 1250,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market."
+   "note": "US national range, not specific to a market. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF pages 26 and 27. Lazard does not state a dollar year."
   },
   "capex.solar.us.lazard_hi": {
    "id": "capex.solar.us.lazard_hi",
@@ -1872,11 +1872,11 @@
    "value": 1850,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market."
+   "note": "US national range, not specific to a market. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF pages 26 and 27. Lazard does not state a dollar year."
   },
   "capex.wind.us.lazard_lo": {
    "id": "capex.wind.us.lazard_lo",
@@ -1884,11 +1884,11 @@
    "value": 1900,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market."
+   "note": "US national range, not specific to a market. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF pages 26 and 27. Lazard does not state a dollar year."
   },
   "capex.wind.us.lazard_hi": {
    "id": "capex.wind.us.lazard_hi",
@@ -1896,11 +1896,11 @@
    "value": 2750,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market."
+   "note": "US national range, not specific to a market. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF pages 26 and 27. Lazard does not state a dollar year."
   },
   "capex.woff.us.lazard_lo": {
    "id": "capex.woff.us.lazard_lo",
@@ -1908,11 +1908,11 @@
    "value": 5600,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market."
+   "note": "US national range, not specific to a market. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 26. Lazard does not state a dollar year."
   },
   "capex.woff.us.lazard_hi": {
    "id": "capex.woff.us.lazard_hi",
@@ -1920,11 +1920,11 @@
    "value": 7100,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market."
+   "note": "US national range, not specific to a market. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 26. Lazard does not state a dollar year."
   },
   "capex.nuc.us.lazard_lo": {
    "id": "capex.nuc.us.lazard_lo",
@@ -1932,11 +1932,11 @@
    "value": 12300,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market. Vogtle 3 and 4 actuals were higher."
+   "note": "US national range, not specific to a market. Vogtle 3 and 4 actuals were higher. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "capex.nuc.us.lazard_hi": {
    "id": "capex.nuc.us.lazard_hi",
@@ -1944,11 +1944,11 @@
    "value": 17570,
    "unit": "$/kW",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
    "tag": "Lazard 2026",
-   "note": "US national range, not specific to a market."
+   "note": "US national range, not specific to a market. Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "capex.bess.us.eia": {
    "id": "capex.bess.us.eia",
@@ -1957,7 +1957,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026",
    "note": "EIA table row for battery storage, 150 MW. The table does not state the storage duration in this excerpt."
@@ -1968,10 +1968,11 @@
    "value": 10,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "fom.ccgt.us.lazard_hi": {
    "id": "fom.ccgt.us.lazard_hi",
@@ -1979,10 +1980,11 @@
    "value": 25.5,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "fom.ct.us.lazard_lo": {
    "id": "fom.ct.us.lazard_lo",
@@ -1990,10 +1992,11 @@
    "value": 10,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "fom.ct.us.lazard_hi": {
    "id": "fom.ct.us.lazard_hi",
@@ -2001,10 +2004,11 @@
    "value": 17,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "fom.solar.us.lazard_lo": {
    "id": "fom.solar.us.lazard_lo",
@@ -2012,10 +2016,11 @@
    "value": 8.25,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF pages 26 and 27. Lazard does not state a dollar year."
   },
   "fom.solar.us.lazard_hi": {
    "id": "fom.solar.us.lazard_hi",
@@ -2023,10 +2028,11 @@
    "value": 26.25,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF pages 26 and 27. Lazard does not state a dollar year."
   },
   "fom.wind.us.lazard_lo": {
    "id": "fom.wind.us.lazard_lo",
@@ -2034,10 +2040,11 @@
    "value": 24.5,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF pages 26 and 27. Lazard does not state a dollar year."
   },
   "fom.wind.us.lazard_hi": {
    "id": "fom.wind.us.lazard_hi",
@@ -2045,10 +2052,11 @@
    "value": 40,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF pages 26 and 27. Lazard does not state a dollar year."
   },
   "fom.woff.us.lazard_lo": {
    "id": "fom.woff.us.lazard_lo",
@@ -2056,10 +2064,11 @@
    "value": 60,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 26. Lazard does not state a dollar year."
   },
   "fom.woff.us.lazard_hi": {
    "id": "fom.woff.us.lazard_hi",
@@ -2067,10 +2076,11 @@
    "value": 91.5,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 26. Lazard does not state a dollar year."
   },
   "fom.nuc.us.lazard_lo": {
    "id": "fom.nuc.us.lazard_lo",
@@ -2078,10 +2088,11 @@
    "value": 136,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "fom.nuc.us.lazard_hi": {
    "id": "fom.nuc.us.lazard_hi",
@@ -2089,10 +2100,11 @@
    "value": 158,
    "unit": "$/kW-year",
    "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-07-10",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "published",
-   "tag": "Lazard 2026"
+   "tag": "Lazard 2026",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "vom.nuc.eia": {
    "id": "vom.nuc.eia",
@@ -2101,7 +2113,7 @@
    "unit": "$/MWh",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026"
   },
@@ -2112,7 +2124,7 @@
    "unit": "$/MWh",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026"
   },
@@ -2122,11 +2134,12 @@
    "value": 42.5,
    "unit": "percent",
    "source": "Lazard LCOE+ v19.0 (2026), midpoint calculated by this site",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-12-13",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "my calculation",
    "tag": "Lazard 2026",
-   "formula": "midpoint of 55 and 30 percent, Lazard LCOE+ v19.0 (2026) utility onshore wind range"
+   "formula": "midpoint of 55 and 30 percent, Lazard LCOE+ v19.0 (2026) utility onshore wind range",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF pages 26 and 27. Lazard does not state a dollar year."
   },
   "cf.woff.us": {
    "id": "cf.woff.us",
@@ -2134,11 +2147,12 @@
    "value": 50,
    "unit": "percent",
    "source": "Lazard LCOE+ v19.0 (2026), midpoint calculated by this site",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-12-13",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "my calculation",
    "tag": "Lazard 2026",
-   "formula": "midpoint of 55 and 45 percent, Lazard LCOE+ v19.0 (2026) offshore wind range"
+   "formula": "midpoint of 55 and 45 percent, Lazard LCOE+ v19.0 (2026) offshore wind range",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 26. Lazard does not state a dollar year."
   },
   "cf.nuc.us": {
    "id": "cf.nuc.us",
@@ -2146,11 +2160,12 @@
    "value": 91.5,
    "unit": "percent",
    "source": "Lazard LCOE+ v19.0 (2026), midpoint calculated by this site",
-   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
-   "date": "2026-12-13",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07",
    "kind": "my calculation",
    "tag": "Lazard 2026",
-   "formula": "midpoint of 94 and 89 percent, Lazard LCOE+ v19.0 (2026) nuclear range"
+   "formula": "midpoint of 94 and 89 percent, Lazard LCOE+ v19.0 (2026) nuclear range",
+   "note": "Lazard LCOE+ v19.0 (July 2026), Levelized Cost of Energy assumptions table, PDF page 28. Lazard does not state a dollar year."
   },
   "lead.ccgt.eia": {
    "id": "lead.ccgt.eia",
@@ -2159,7 +2174,7 @@
    "unit": "year",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026",
    "note": "Lead time column in EIA table, combined cycle, first available 2028."
@@ -2171,7 +2186,7 @@
    "unit": "year",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026"
   },
@@ -2182,7 +2197,7 @@
    "unit": "year",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026"
   },
@@ -2193,7 +2208,7 @@
    "unit": "year",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026"
   },
@@ -2204,7 +2219,7 @@
    "unit": "year",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026"
   },
@@ -2215,7 +2230,7 @@
    "unit": "year",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026"
   },
@@ -2226,7 +2241,7 @@
    "unit": "year",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026"
   },
@@ -2235,19 +2250,19 @@
    "label": "Interconnection cost, gas plants, MISO, recent projects (average)",
    "value": 108,
    "unit": "$/kW",
-   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, projects 2019-2021)",
+   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, recent projects)",
    "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing",
    "date": "2022-10-07",
    "kind": "published",
    "tag": "Berkeley Lab (MISO)",
-   "note": "Local adder, not in the breakeven. Average of recent MISO requests, irrespective of status."
+   "note": "Local adder, not in the breakeven. Average of recent MISO projects, irrespective of request status (Berkeley Lab, 7 October 2022)."
   },
   "adder.miso.solar": {
    "id": "adder.miso.solar",
    "label": "Interconnection cost, solar, MISO, recent projects (average)",
    "value": 209,
    "unit": "$/kW",
-   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, projects 2019-2021)",
+   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, recent projects)",
    "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing",
    "date": "2022-10-07",
    "kind": "published",
@@ -2259,7 +2274,7 @@
    "label": "Interconnection cost, wind, MISO, recent projects (average)",
    "value": 399,
    "unit": "$/kW",
-   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, projects 2019-2021)",
+   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, recent projects)",
    "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing",
    "date": "2022-10-07",
    "kind": "published",
@@ -2271,7 +2286,7 @@
    "label": "Interconnection cost, storage, MISO, recent projects (average)",
    "value": 248,
    "unit": "$/kW",
-   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, projects 2019-2021)",
+   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, recent projects)",
    "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing",
    "date": "2022-10-07",
    "kind": "published",
@@ -2285,7 +2300,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2297,7 +2312,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2309,7 +2324,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2321,7 +2336,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2333,7 +2348,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2345,7 +2360,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2357,7 +2372,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2369,7 +2384,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2381,7 +2396,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2393,7 +2408,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2405,7 +2420,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2417,7 +2432,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2429,7 +2444,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2441,7 +2456,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2453,7 +2468,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2465,7 +2480,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2477,7 +2492,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2489,7 +2504,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2501,7 +2516,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2513,7 +2528,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2525,7 +2540,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2537,7 +2552,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2549,7 +2564,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2561,7 +2576,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2573,7 +2588,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2585,7 +2600,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2597,7 +2612,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2609,7 +2624,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2617,11 +2632,11 @@
   "capex.ct.pjme.t4": {
    "id": "capex.ct.pjme.t4",
    "label": "Overnight capital cost, industrial frame combustion turbine, EMM region PJME",
-   "value": 1131,
+   "value": 1272,
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2629,11 +2644,11 @@
   "capex.ct.pjmw.t4": {
    "id": "capex.ct.pjmw.t4",
    "label": "Overnight capital cost, industrial frame combustion turbine, EMM region PJMW",
-   "value": 1408,
+   "value": 1131,
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2641,11 +2656,11 @@
   "capex.ct.pjmc.t4": {
    "id": "capex.ct.pjmc.t4",
    "label": "Overnight capital cost, industrial frame combustion turbine, EMM region PJMC",
-   "value": 1272,
+   "value": 1408,
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2657,7 +2672,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2669,7 +2684,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2681,7 +2696,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2693,7 +2708,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2705,7 +2720,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2717,7 +2732,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2729,7 +2744,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2741,7 +2756,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2753,7 +2768,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2765,7 +2780,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2777,7 +2792,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2789,7 +2804,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2801,7 +2816,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2813,7 +2828,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2825,7 +2840,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2837,7 +2852,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2849,7 +2864,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2861,7 +2876,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2873,7 +2888,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2885,7 +2900,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2897,7 +2912,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2909,7 +2924,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2921,7 +2936,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2933,7 +2948,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2945,7 +2960,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2957,7 +2972,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2969,7 +2984,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2981,7 +2996,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -2993,7 +3008,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3005,7 +3020,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3017,7 +3032,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3029,7 +3044,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3041,7 +3056,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3053,7 +3068,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3065,7 +3080,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3077,7 +3092,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3089,7 +3104,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3101,7 +3116,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3113,7 +3128,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3125,7 +3140,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3137,7 +3152,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3149,7 +3164,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3161,7 +3176,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3173,7 +3188,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3185,7 +3200,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3197,7 +3212,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3209,7 +3224,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3221,7 +3236,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3233,7 +3248,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3245,7 +3260,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3257,7 +3272,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3269,7 +3284,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3281,7 +3296,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3293,7 +3308,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3305,7 +3320,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3317,7 +3332,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3329,7 +3344,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3341,7 +3356,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3353,7 +3368,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3365,7 +3380,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3377,7 +3392,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3389,7 +3404,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3401,7 +3416,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3413,7 +3428,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3425,7 +3440,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3437,7 +3452,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3449,7 +3464,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3461,7 +3476,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3473,7 +3488,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3485,7 +3500,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3497,7 +3512,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3509,7 +3524,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3521,7 +3536,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3533,7 +3548,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3545,7 +3560,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3557,7 +3572,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3569,7 +3584,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3581,7 +3596,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3593,7 +3608,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3605,7 +3620,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3617,7 +3632,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3629,7 +3644,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3641,7 +3656,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3653,7 +3668,7 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
@@ -3665,10 +3680,23 @@
    "unit": "$/kW",
    "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
    "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
-   "date": "2026-04-06",
+   "date": "2026-04",
    "kind": "published",
    "tag": "EIA AEO 2026 Table 4",
    "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "vom.ccgt.ss.eia": {
+   "id": "vom.ccgt.ss.eia",
+   "label": "Variable O&M, combined cycle, single-shaft, national",
+   "value": 3.49,
+   "unit": "$/MWh",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04",
+   "tag": "EIA AEO2026",
+   "kind": "published",
+   "note": "Table 3, cost and performance characteristics of new central station generating technologies, 2025 dollars.",
+   "basis": "2025 dollars"
   }
  },
  "markets": {
