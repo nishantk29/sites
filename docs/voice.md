@@ -87,7 +87,7 @@ These read as filler or as machine-written. Cut them.
 - Check that every button named in the text exists with that exact name.
 - Check long player names and the longest values (8 players, 20 seconds) don't break a line badly.
 - Run the design detector (`node scripts/check-impeccable.mjs <app>`); it flags marketing buzzwords, em-dash overuse, aphorism cadence and kicker labels.
-- Rebuild the app's service-worker stamp if you changed anything in `public/`.
+- Rebuild the app's service-worker stamp if you changed anything in `public/` and the app still commits its stamp (build-time-stamped games need nothing).
 
 ## Examples
 

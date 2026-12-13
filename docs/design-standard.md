@@ -217,7 +217,7 @@ One standard for every room game, drawn by `packages/rooms/public/rooms/views.js
 2. Remove the app's entries from `scripts/design-standard-known.json`, then run `npm test`.
 3. If the app has zero Impeccable findings, add it to `scripts/ci-strict.json`.
 4. Adopt the template: put the marker blocks on `index.html`, `help.html` and `404.html`, build home with `homeHtml()`, move How to play and the FAQ to `/help`, remove every "All games" link, add the game to `scripts/games-template.json`, and add `/credits`, `/js/home.js` and the serif font to the service worker's list.
-5. Run `npm run sync-kit` if the kit changed, restamp the app's service worker, and commit.
+5. Run `npm run sync-kit` if the kit changed, restamp the app's service worker if it still commits its stamp (`docs/deploying.md`, "Service-worker stamps"), and commit.
 
 Do not add new entries to the known list; `node scripts/design-standard-check.mjs --write-known` exists for a deliberate change only.
 

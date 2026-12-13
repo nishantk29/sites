@@ -79,15 +79,21 @@ These pieces are not, because they are zone or account settings rather than Work
 
 Changing any of these is a dashboard change, so it needs Nishant's yes first.
 
-## Before you deploy a change to a game's `public/` folder
+## Service-worker stamps
 
-Rebuild that game's service-worker stamp first. Follow the game's README for the exact command. If the stamp is stale, the deploy gate fails, and installed apps would keep old files.
+A game's service worker names its cache after `VERSION`. When any file changes, `VERSION` must change, or installed apps keep the old files.
+
+**Stamped at build time (most plain games, and every new game).** The committed `public/sw.js` holds `const VERSION = 'dev';` and never changes for a content edit. `wrangler.jsonc` runs `scripts/stamp-assets.mjs` as its custom build (`"build": { "command": "node ../../scripts/stamp-assets.mjs", "watch_dir": ["./public"] }`) and serves `./dist/public`. On every `wrangler deploy` and `wrangler dev` the script copies `public/` to `dist/public/` (gitignored) and writes `<folder>-<10 hex>` into `dist/public/sw.js`: the first 10 hex of a SHA-256 over every file in `public/` (sorted path and bytes, `sw.js` included). Nothing to run or commit by hand, and nothing in a commit can go stale.
+
+It fails closed. The build stops, and so does the deploy, when `public/sw.js` has no placeholder (or two), or when the output still holds it. `scripts/stamp-assets.test.mjs` pins this and checks every such app's wiring; after each deploy, the `Service-worker stamp check` step in `deploy-on-merge.yml` and `deploy-game.yml` fetches the live `sw.js` and fails unless it carries a real stamp. Games on this scheme: bluff-dice, eights-wild, last-letter, number-path, property-deal, rare-answer, table-questions, two-truths, whodunit-grid, word-ladder.
+
+**Still committed (not migrated yet).** The hub, Mafia Night, Council Night, Quest Night, Code Breaker, Odd Card, Brass Wallet, Clue Board and Imposter Night still commit their stamp: after a change in `public/`, restamp as the game's README says (or `npm run precheck -- --fix-stamps`). These have their own build or upload step (`build-deploy.mjs`, `build-embedded.mjs`) or their own `sw-version.mjs`, so moving them is a separate change.
 
 ## Precheck: run the quick checks before you push
 
 `npm run precheck` runs exactly what CI's `quick` job runs, for the apps you changed against `origin/main` (commits, staged, unstaged and new files), in a few seconds:
 
-- service-worker stamps of the changed games (the hub included),
+- service-worker stamps of the changed games (the hub included): a build-time-stamped game must stamp cleanly, any other must be fresh,
 - kit, design-system, foundation and logo copies (drift),
 - the registration and marker tests (credits, security headers, the theme head script, cache policy, shared chrome),
 - the site checklist, the lockfile when a `package.json` changed, and each changed app's unit tests.

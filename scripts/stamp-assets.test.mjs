@@ -127,3 +127,13 @@ test('the game-kit template starts new games on build-time stamps', () => {
   assert.equal(cfg.assets?.directory, './dist/public');
   assert.match(readFileSync(join(t, '_gitignore'), 'utf8'), /^dist\/$/m);
 });
+
+test('both game deploy workflows check the served sw.js for a real stamp after deploying', () => {
+  for (const wf of ['deploy-on-merge.yml', 'deploy-game.yml']) {
+    const src = readFileSync(join(root, '.github/workflows', wf), 'utf8');
+    assert.match(src, /- name: Service-worker stamp check\n/, wf);
+    assert.ok(src.includes(`grep -q "^const VERSION = 'dev';"`), `${wf}: the check must pick the build-time-stamped apps`);
+    assert.match(src, /want="\^const VERSION = '.+-\[0-9a-f\]\{10\}';"/, `${wf}: the check must require <folder>-<10 hex>`);
+    assert.ok(src.indexOf('- name: Service-worker stamp check') > src.indexOf('wrangler@'), `${wf}: the check runs after the deploy`);
+  }
+});

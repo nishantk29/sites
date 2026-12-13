@@ -105,6 +105,22 @@ jobs:
             first=0
           done
           exit $bad
+      # Stamp check: an app on build-time stamps (committed sw.js holds const VERSION = 'dev') must serve a stamped
+      # sw.js, '<folder>-<10 hex>'. The build already refuses to deploy without one (scripts/stamp-assets.mjs); this
+      # proves it live, because an installed app that gets the placeholder would never pick up another deploy.
+      - name: Service-worker stamp check
+        run: |
+          if ! grep -q "^const VERSION = 'dev';" "$APP/public/sw.js" 2>/dev/null; then echo "$APP does not stamp at build time; skipping."; exit 0; fi
+          host=$(grep -o '"pattern": *"[^"]*"' "$APP/wrangler.jsonc" | head -1 | sed 's/.*: *"\(.*\)"/\1/')
+          if [ -z "$host" ]; then echo "No custom domain for $APP; skipping."; exit 0; fi
+          want="^const VERSION = '$(basename "$APP")-[0-9a-f]{10}';"
+          for i in $(seq 1 12); do
+            v=$(curl -s "https://$host/sw.js" | grep -m1 '^const VERSION = ' || true)
+            echo "$v" | grep -Eq "$want" && break
+            sleep 10
+          done
+          echo "https://$host/sw.js: $v"
+          echo "$v" | grep -Eq "$want"
       # Room check: a game with rooms must make a room and seat a host and a guest on every address
       # (scripts/room-smoke.mjs), so a deploy that breaks rooms turns red. Games without rooms skip it.
       - name: Room check
