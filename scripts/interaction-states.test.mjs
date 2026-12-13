@@ -290,7 +290,10 @@ for (const engine of ENGINES) {
     test(`interaction states: each app's key page, ${engine}, ${scheme}`, { skip: skip || (!FULL && 'set INTERACTION_FULL=1 (CI runs it)'), timeout: 300000 }, async (t) => {
       const browser = await launch(engine, t); if (!browser) return;
       try {
-        const apps = [...APP_PAGES, ...appsWithPrimary().map((g) => [g, [['.f-btn--primary:not([disabled])', 'raised']]])];
+        // CHECK_APPS="games/x sites/y" limits the key pages to those apps (CI sets it when a pull request changes only those apps'
+        // folders); the family specimens above always run.
+        const only = process.env.CHECK_APPS ? process.env.CHECK_APPS.split(/[\s,]+/) : null;
+        const apps = [...APP_PAGES, ...appsWithPrimary().map((g) => [g, [['.f-btn--primary:not([disabled])', 'raised']]])].filter(([a]) => !only || only.includes(a));
         for (const [app, selectors] of apps) {
           const srv = await fileServer(path.join(ROOT, app, 'public')); const base = `http://127.0.0.1:${srv.address().port}`;
           const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, serviceWorkers: 'block' });
