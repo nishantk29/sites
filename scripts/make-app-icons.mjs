@@ -1,5 +1,6 @@
 // Renders a game's PNG icons from its own public/icons/favicon.svg, so the PNGs can never drift from the logo.
-//   usage: PW_DIR=<folder with playwright or playwright-core> node scripts/make-app-icons.mjs <game> [<game> ...]
+//   usage: PW_DIR=<folder with playwright or playwright-core> node scripts/make-app-icons.mjs <game> [<game> ...] [sites/<site> ...]
+// A site (sites/<name>) gets only apple-touch-icon.png at its root: iOS fetches /apple-touch-icon.png on its own, so no page needs a link.
 // Writes apple-touch-icon.png (180, full-bleed tile, iOS rounds it), icon-192.png and icon-512.png (the rounded tile on
 // transparent), icon-maskable-512.png (full-bleed tile colour, glyph at 62% so it stays inside the 80% safe circle) and
 // favicon-32.png. WebKit draws the SVG at each target size, so edges are crisp.
@@ -16,7 +17,8 @@ const games = process.argv.slice(2);
 if (!games.length) { console.error('usage: node scripts/make-app-icons.mjs <game> ...'); process.exit(1); }
 const browser = await pw.webkit.launch();
 for (const game of games) {
-  const dir = path.join(ROOT, 'games', game, 'public/icons');
+  const site = game.startsWith('sites/');
+  const dir = site ? path.join(ROOT, game, 'public') : path.join(ROOT, 'games', game, 'public/icons');
   const svg = fs.readFileSync(path.join(dir, 'favicon.svg'), 'utf8').replace(/<svg ([^>]*)>/, (m, attrs) => `<svg width="100%" height="100%" ${attrs.replace(/\s(width|height)="[^"]*"/g, '')}>`);
   const tile = resolve(svg, 'light')[0].fill;
   const uri = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
@@ -29,6 +31,7 @@ for (const game of games) {
     await page.close();
   };
   await make('apple-touch-icon.png', 180, { bg: tile });
+  if (site) { console.log(game, tile); continue; }
   await make('icon-192.png', 192, {});
   await make('icon-512.png', 512, {});
   await make('icon-maskable-512.png', 512, { bg: tile, scale: 0.62 });

@@ -111,6 +111,7 @@ thead th { vertical-align: bottom; }
 .item-photo { margin: 0; max-width: var(--measure); }
 .item-photo .nk-media { aspect-ratio: 16 / 9; }
 .item-photo .nk-credit { margin-top: var(--s2); }
+.nk-credit a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .item-dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1) var(--s5); }
 .item-dl dt { font-weight: var(--w-medium); }
 .item-dl dd { margin: 0 0 var(--s3); overflow-wrap: anywhere; }
@@ -174,6 +175,7 @@ thead th { vertical-align: bottom; }
 .people__filters .nk-filters a:hover { color: var(--ink); }
 .people__filters .nk-filters a[aria-current="true"] { background: none; color: var(--ink); border-bottom-color: var(--ink); }
 .people__filters .nk-filters a:focus-visible { outline-offset: -3px; border-radius: 4px; }
+.people__filters .nk-filters a { min-height: var(--tap); min-width: var(--tap); justify-content: center; }
 .people__meta { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); margin: var(--s4) 0 var(--s5); }
 .people__sort { display: none; }
 .people__match { margin-bottom: var(--s5); }
