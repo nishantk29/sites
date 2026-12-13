@@ -1,6 +1,6 @@
 # Checks on every pull request, so a PR shows a real green or red before it is merged. It deploys nothing.
-#  1. Repo tests (kit drift, workflow rules).
-#  2. Each changed app's own tests.
+#  1. Quick checks first (scripts/precheck.mjs, the `quick` job): stamps, kit drift, markers, checklist, lockfile.
+#  2. Each changed app's own tests (in `quick`), then the full repo tests (kit drift, workflow rules) in `checks`.
 #  3. Basics (scripts/check-basics.mjs): JS parses, page/manifest/icons/service worker present, links resolve.
 #  4. Site checklist (scripts/check-checklist.mjs), over every app on every PR: How to play, family header, laptop
 #     layout, a 404 page, no endless motion outside ambient backgrounds, no all caps, rooms only with a Durable
@@ -14,7 +14,12 @@
 # If a check script or ci.yml changes, every app is checked, to prove the change on real apps. Editing a deploy
 # workflow (a new game registers itself in deploy-game.yml) does not: those files cannot change what these checks see.
 #
-# Speed (docs/deploying.md, CI): the jobs run side by side, npm and the Playwright browsers are cached, and the browser checks that
+# Fail fast (docs/deploying.md, CI): the `quick` job (scripts/precheck.mjs, about a minute, no browsers) runs the cheap checks
+# that catch most red PRs: service-worker stamps, kit/design-system/foundation/logo drift, the registration and marker
+# tests, the site checklist, the lockfile and each changed app's unit tests. Every browser job waits for it, so a red PR goes
+# red in about a minute and burns no browser minutes. `npm run precheck` runs the same set before you push.
+# The `audits` job (unslop-anything and Lighthouse) is report-only: it is not part of `test` and never blocks a merge.
+# Speed: the jobs run side by side, npm and the Playwright browsers are cached, and the browser checks that
 # used to cover every app on every PR (interaction states, dark mode, no resting shadow) cover only the apps a PR changes
 # when every changed file is inside games/<app>/ or sites/<app>/ (those checks load only that app's own folder). Any other
 # change (packages/, scripts/, workflows, root files) runs them on every app. The required check is `test`: it waits for
@@ -44,6 +49,7 @@ jobs:
       browser: ${{ steps.apps.outputs.browser }}
       browser_all: ${{ steps.apps.outputs.browser_all }}
       shadow_apps: ${{ steps.apps.outputs.shadow_apps }}
+      audit_parts: ${{ steps.apps.outputs.audit_parts }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -78,17 +84,34 @@ jobs:
           rendered=$(printf '%s\n' $apps | grep '^sites/' | jq -R . | jq -sc 'map(select(length>0)) | to_entries | group_by(.key % 2) | map(map(.value) | join(" "))')
           echo "Unit tests for: $touched"; echo "Basics and browser checks for: $apps"
           # The per-app checks job splits into two halves when it covers more than six apps.
-          if [ "$(printf '%s\n' $apps | grep -c .)" -gt 6 ]; then parts='["0/2","1/2"]'; else parts='["0/1"]'; fi
+          if [ "$(printf '%s\n' $apps | grep -c .)" -gt 6 ]; then parts='["0/2","1/2"]'; audit_parts='["0/4","1/4","2/4","3/4"]'; else parts='["0/1"]'; audit_parts='["0/1"]'; fi
           echo "Rendered scan groups: $rendered; checks parts: $parts"
           echo "Interaction states, dark mode, no resting shadow for: $browser"
           [ -n "$shared" ] && { echo "Because these shared files changed:"; echo "$shared"; }
           { echo "list<<EOF"; echo "$apps"; echo "EOF"; echo "touched<<EOF"; echo "$touched"; echo "EOF"
-            echo "rendered=$rendered"; echo "parts=$parts"; echo "browser=$browser"; echo "browser_all=$browser_all"; echo "shadow_apps=$shadow_apps"; } >> "$GITHUB_OUTPUT"
+            echo "rendered=$rendered"; echo "parts=$parts"; echo "audit_parts=$audit_parts"; echo "browser=$browser"; echo "browser_all=$browser_all"; echo "shadow_apps=$shadow_apps"; } >> "$GITHUB_OUTPUT"
 
-  # Repo tests, the checklist, each changed app's own tests, basics, the source design scan, browser smoke and the light/dark button.
+  # The cheap checks first (scripts/precheck.mjs, the same set as `npm run precheck`). No browsers, no npm install at the root.
+  # Every slower job needs this one, so a stale stamp or kit drift fails the PR in about a minute.
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - name: Quick checks (stamps, drift, markers, checklist, lockfile, changed apps' unit tests)
+        run: node scripts/precheck.mjs --base "${{ github.event.pull_request.base.sha }}"
+
+  # Repo tests, basics, the source design scan, browser smoke and the light/dark button.
   # With more than six apps it runs as two halves (part i/n takes every n-th app); the repo-wide steps run in part 0 only.
   checks:
-    needs: plan
+    needs: [plan, quick]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -119,21 +142,6 @@ jobs:
       - name: Repo tests (kit drift, workflows)
         if: ${{ startsWith(matrix.part, '0/') }}
         run: npm test
-      - name: Site checklist (every app)
-        if: ${{ startsWith(matrix.part, '0/') }}
-        run: node scripts/check-checklist.mjs
-      - name: Tests for each changed app
-        env:
-          APPS: ${{ steps.part.outputs.touched }}
-        run: |
-          set -e
-          for app in $APPS; do
-            echo "::group::$app"
-            if node -e 'process.exit(require("./'"$app"'/package.json").scripts?.test?0:1)' 2>/dev/null; then
-              (cd "$app" && { [ -f package-lock.json ] && npm ci --no-workspaces || true; } && npm test)
-            else echo "No test script in $app; skipping."; fi
-            echo "::endgroup::"
-          done
       - name: Basics
         env:
           APPS: ${{ steps.part.outputs.list }}
@@ -167,14 +175,14 @@ jobs:
           npx playwright install chromium >/dev/null
           npx playwright install-deps chromium >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed on this runner image; using the image's own libraries"
           node -e "require('playwright').chromium.launch().then(b => b.close())"
+      - name: Light/dark button, accents kept and header wrap (Chromium, static apps; before the long smoke run)
+        if: ${{ steps.part.outputs.list != '' && startsWith(matrix.part, '0/') }}
+        run: PW_DIR="$RUNNER_TEMP/pw" THEME_DYNAMIC=0 node --test scripts/theme-toggle.test.mjs
       - name: Browser smoke, design guide and accessibility
         if: ${{ steps.part.outputs.list != '' }}
         env:
           APPS: ${{ steps.part.outputs.list }}
         run: PW_DIR="$RUNNER_TEMP/pw" SHOTS_DIR="$RUNNER_TEMP/shots" node scripts/smoke-browser.mjs $APPS
-      - name: Light/dark button, accents kept and header wrap (Chromium, static apps)
-        if: ${{ steps.part.outputs.list != '' && startsWith(matrix.part, '0/') }}
-        run: PW_DIR="$RUNNER_TEMP/pw" THEME_DYNAMIC=0 node --test scripts/theme-toggle.test.mjs
       - name: Keep the screenshots
         if: ${{ always() && steps.part.outputs.list != '' }}
         uses: actions/upload-artifact@v4
@@ -187,7 +195,7 @@ jobs:
   # Design detector on rendered site pages (wrangler dev --local; strict apps fail), up to two groups of sites side by side.
   # The root `npm ci` installs wrangler for every site, so sites without their own lockfile are really scanned.
   rendered:
-    needs: plan
+    needs: [plan, quick]
     if: ${{ needs.plan.outputs.rendered != '[]' && needs.plan.outputs.rendered != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -215,7 +223,7 @@ jobs:
   # they must run, so a missing browser fails the job. When the PR changes only some apps' folders, no resting shadow for
   # those apps runs here too; otherwise it runs for every app in the no-resting-shadow job below.
   browser-states:
-    needs: plan
+    needs: [plan, quick]
     if: ${{ needs.plan.outputs.browser != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -260,7 +268,7 @@ jobs:
   # The source scan (scripts/no-resting-shadow.test.mjs) runs in `npm test` above. This job covers every app, so it runs when a
   # shared file changed; a PR that changes only some apps runs it for those apps in browser-states.
   no-resting-shadow:
-    needs: plan
+    needs: [plan, quick]
     if: ${{ needs.plan.outputs.browser_all == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -296,10 +304,68 @@ jobs:
       - name: No resting shadow, every route of every app (shard ${{ matrix.shard }})
         run: SHARD=${{ matrix.shard }} PW_DIR="$RUNNER_TEMP/pw" node scripts/no-resting-shadow.e2e.mjs
 
-  # The required check. It waits for every job above and fails if any failed or was cancelled; a job skipped because the PR
-  # does not touch what it checks counts as passed. `always()` keeps it from being skipped (a skipped required check would pass).
+  # Report-only audits (scripts/audits.mjs): unslop-anything over the source and Lighthouse (mobile and desktop) against each
+  # app under wrangler dev, for the same apps as basics (every app, in four shards, when a shared check changed). Not in `test`'s
+  # needs and continue-on-error, so it never blocks a merge; results are in the job summary and the audits-* artifacts.
+  # docs/deploying.md ("Audits") says how to make one of them blocking.
+  audits:
+    needs: plan
+    if: ${{ needs.plan.outputs.list != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.audit_parts) }}
+    env:
+      PART: ${{ matrix.part }}
+      ALL_LIST: ${{ needs.plan.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - name: Install dependencies (wrangler)
+        run: npm ci
+      - name: Install Playwright
+        id: pw
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i playwright >/dev/null
+          echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
+      - name: Cache the browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+      - name: Install the browser
+        run: |
+          cd "$RUNNER_TEMP/pw"
+          npx playwright install chromium >/dev/null
+          npx playwright install-deps chromium >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
+          echo "CHROME_PATH=$(node -p 'require("playwright").chromium.executablePath()')" >> "$GITHUB_ENV"
+      - name: unslop-anything and Lighthouse (report-only)
+        run: |
+          i=${PART%/*}; n=${PART#*/}
+          apps=$(printf '%s\n' $ALL_LIST | grep . | awk -v i="$i" -v n="$n" '(NR-1)%n==i' | tr '\n' ' ')
+          OUT="$RUNNER_TEMP/audits" node scripts/audits.mjs $apps
+      - name: Keep the audit JSON
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: audits-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/audits
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # The required check. It waits for every job above except `audits` (report-only) and fails if any failed or was cancelled,
+  # or if `quick` did not pass (then the browser jobs are skipped, and those skips must not read as a pass). A job skipped
+  # because the PR does not touch what it checks counts as passed. `always()` keeps it from being skipped (a skipped required check would pass).
   test:
-    needs: [plan, checks, rendered, browser-states, no-resting-shadow]
+    needs: [plan, quick, checks, rendered, browser-states, no-resting-shadow]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -311,3 +377,4 @@ jobs:
           echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
           bad=$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result == "failure" or .value.result == "cancelled")] | length')
           [ "$bad" = 0 ] || { echo "::error::$bad check job(s) failed or were cancelled"; exit 1; }
+          for j in plan quick; do [ "$(echo "$RESULTS" | jq -r ".$j.result")" = success ] || { echo "::error::$j did not pass, so the other checks did not run"; exit 1; }; done

@@ -1,0 +1,9 @@
+{
+  "comment": "unslop-anything rules that are noisy on these apps today (audits job, report-only). Findings for these rules are shown in a separate column so real findings stand out. Remove a rule here when it is fixed or proven useful, then it counts as a real finding.",
+  "noisy": {
+    "focus-removed": "false positives where the focus ring comes from the kit's :focus-visible rule",
+    "hover-only": "flags hover styles that have a tap equivalent on touch",
+    "heavy-weight": "flags the family display weight chosen on purpose",
+    "oops-error": "flags the playful error copy in docs/voice.md"
+  }
+}

@@ -83,6 +83,29 @@ Changing any of these is a dashboard change, so it needs Nishant's yes first.
 
 Rebuild that game's service-worker stamp first. Follow the game's README for the exact command. If the stamp is stale, the deploy gate fails, and installed apps would keep old files.
 
+## Precheck: run the quick checks before you push
+
+`npm run precheck` runs exactly what CI's `quick` job runs, for the apps you changed against `origin/main` (commits, staged, unstaged and new files), in a few seconds:
+
+- service-worker stamps of the changed games (the hub included),
+- kit, design-system, foundation and logo copies (drift),
+- the registration and marker tests (credits, security headers, the theme head script, cache policy, shared chrome),
+- the site checklist, the lockfile when a `package.json` changed, and each changed app's unit tests.
+
+It runs every check even after one fails and ends with a list: each problem and the command that fixes it (`npm run sync-kit`, `npm run sync-ds`, `npm run precheck -- --fix-stamps` and so on). `--base <ref>` compares with another ref and `--apps "games/hub sites/power"` names the apps. It changes no file unless you pass `--fix-stamps`.
+
+In CI the `quick` job runs first and every browser job waits for it, so a PR with a stale stamp or kit drift goes red in about a minute instead of after the full run. The required check `test` fails when `quick` did not pass.
+
+## Audits (report-only)
+
+The `audits` job in `ci.yml` runs `scripts/audits.mjs` for the same apps as the basics check: unslop-anything over the source (version pinned in the script; rules listed in `scripts/unslop-known.json` are counted as known noise) and Lighthouse, mobile and desktop, against each app under `wrangler dev --local` (performance, accessibility, best practices, SEO, LCP, CLS, TBT; budgets in `scripts/audit-budgets.json`). Results are in the job summary and the `audits-*` artifacts. The job is not part of `test` and is `continue-on-error`, so it never blocks a merge.
+
+To make one of these checks blocking:
+
+1. Bring the apps to zero findings for that rule or under that budget, and remove the rule from `scripts/unslop-known.json`.
+2. Make the check exit non-zero on a finding: in `scripts/audits.mjs`, collect the misses for that rule or budget and `process.exit(1)` when there are any.
+3. Move that step to a job that `test` needs (or add `audits` to `test`'s `needs` and drop `continue-on-error`), and say so in the PR. Then a failure blocks the merge like any other check.
+
 ## Keeping this page in step
 
 `docs/deploying.md` describes `.github/workflows/deploy-game.yml`. When you change the workflow (its choice list, its steps or its secrets), update this page in the same change. The test in `scripts/deploy-game-workflow.test.mjs` checks the trigger, the concurrency block and that the choice list matches the games that have a `wrangler.jsonc`.
@@ -91,7 +114,7 @@ Rebuild that game's service-worker stamp first. Follow the game's README for the
 
 Two workflows run entirely on GitHub, so nothing depends on anyone's computer.
 
-- **CI** (`.github/workflows/ci.yml`): every pull request gets a real check. It runs the repo tests, then the tests of each app the PR changes. It deploys nothing.
+- **CI** (`.github/workflows/ci.yml`): every pull request gets a real check. The `quick` job (the same set as `npm run precheck`) runs first; the repo tests, basics, design and browser jobs wait for it. It deploys nothing.
   - Jobs, side by side: `plan` (which apps each check covers), `checks` (repo tests, checklist, app tests, basics, design scan, browser smoke; two halves when it covers more than six apps), `rendered` (rendered design scan of changed sites, up to two groups), `browser-states` (interaction states and dark mode, plus no resting shadow for the changed apps), `no-resting-shadow` (every app, two shards, only when a shared file changed) and `test`.
   - `test` is the one required check. It waits for the others and fails if any failed or was cancelled; a job skipped because the PR does not touch what it checks counts as passed.
   - A PR whose changed files all sit inside `games/<app>/` or `sites/<app>/` (docs, root `.md` files and the deploy workflows aside) runs the browser checks for those apps only. Any other change (packages/, scripts/, `ci.yml`, root files) runs them on every app. Editing a deploy workflow does not make every app run.
