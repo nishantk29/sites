@@ -35,6 +35,12 @@ const MARKER_TESTS = {
   'scripts/design-standard.test.mjs': 'follow docs/design-standard.md for the listed page',
   'scripts/site-chrome.test.mjs': 'use the shared top bar and footer: npm run sync-ds',
   'scripts/logo-tiles.test.mjs': 'npm run sync-logos',
+  'scripts/banned-names.test.mjs': 'remove the banned game name, or list the file in scripts/banned-names-known.json with a reason',
+  'scripts/secrets.test.mjs': 'remove and rotate the secret, or list a false positive in scripts/secrets-known.json',
+  'scripts/logo-distinct.test.mjs': 'give each game its own favicon.svg (a different glyph, not a recolour)',
+  'scripts/coyg.test.mjs': 'npm run sync-kit / sync-ds, import ./egg.js once in play.js, or carry the egg script tag once per page',
+  'scripts/skip-link.test.mjs': 'add the shared skip link (<a class="skip" href="#main">) and an id="main" target to the page template',
+  'scripts/rules-md.test.mjs': 'add a RULES.md (at least five lines) to the game',
 };
 const DRIFT = [
   ['registry lists (app.json)', ['scripts/registry.mjs', '--check'], 'npm run build-registry'],

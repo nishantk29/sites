@@ -143,7 +143,7 @@
       "scope": "all",
       "check": null,
       "status": "gap",
-      "note": "scripts/smoke-browser.mjs only warns on small taps at 390px; it never fails."
+      "note": "scripts/smoke-browser.mjs fails on small taps only for apps in scripts/ci-strict.json (7 of 26 apps); the rest warn. Needs a browser run per app to list the failing ones, which was not possible here."
     },
     {
       "id": "R-017",
@@ -242,7 +242,7 @@
       "scope": "games",
       "check": null,
       "status": "gap",
-      "note": "No TV viewport anywhere in the checks; list which games need it first."
+      "note": "No TV viewport in any check and no list of which games are TV games. Needs the owner to name them first; then add a 1920x1080 case to smoke-browser."
     },
     {
       "id": "R-028",
@@ -267,9 +267,9 @@
       "rule": "Each game has its own distinct logo and favicon (no two games share one)",
       "source": "owner ask 2026-12-13",
       "scope": "games",
-      "check": null,
-      "status": "gap",
-      "note": "logo-tiles checks the tile rules, not that logos differ from each other."
+      "check": "scripts/logo-distinct.test.mjs",
+      "status": "enforced",
+      "note": "Fails on byte-identical favicon.svg files or the same glyph recoloured (tile, colours and style stripped). Covers every game and site."
     },
     {
       "id": "R-031",
@@ -303,9 +303,9 @@
       "rule": "Every site and game carries the coyg module exactly once",
       "source": "owner ask 2026-12",
       "scope": "all",
-      "check": null,
-      "status": "gap",
-      "note": "Only the sites hub build test looks; no repo-wide check."
+      "check": "scripts/coyg.test.mjs",
+      "status": "enforced",
+      "note": "Kit copy identical, play.js imports it once (games), one egg script tag per static page with a footer and EGG_SCRIPT in Worker renderers (sites). Gaps: scripts/coyg-known.json."
     },
     {
       "id": "R-035",
@@ -321,9 +321,9 @@
       "rule": "No Wordle, Connections, Murdoku, Cluedo, Catan, Hasbro or Monopoly names or art anywhere",
       "source": "owner ask 2026-12",
       "scope": "all",
-      "check": null,
-      "status": "gap",
-      "note": "No scan exists. Add a banned-names test over games, sites, docs and credits."
+      "check": "scripts/banned-names.test.mjs",
+      "status": "enforced",
+      "note": "Scans every tracked text file and file name; documented exceptions in scripts/banned-names-known.json (shrink-only). Open: rare-answer quiz prompts name Monopoly, Cluedo and Catan as answers."
     },
     {
       "id": "R-037",
@@ -350,7 +350,7 @@
       "scope": "games",
       "check": null,
       "status": "gap",
-      "note": "check-basics only warns when RULES.md is missing. Only Brass Wallet (rules-doc.test.js) and Council Night (rules-gate.test.js) test theirs."
+      "note": "File half enforced by scripts/rules-md.test.mjs (every game but the hub has a RULES.md). Not checkable yet: that the rules were checked against a named source (no convention; only 8 of 18 RULES.md mention one)."
     },
     {
       "id": "R-040",
@@ -474,9 +474,9 @@
       "rule": "Skip link and full keyboard operation on every page",
       "source": "design standard (Accessibility floor)",
       "scope": "all",
-      "check": null,
-      "status": "gap",
-      "note": "Skip link is in the shell template; no test confirms it on every page."
+      "check": "scripts/skip-link.test.mjs",
+      "status": "enforced",
+      "note": "Skip link with a live target on every static page and every Worker page template. Full keyboard operation is covered by interaction-states and design-standard, not by this check."
     },
     {
       "id": "R-054",
@@ -510,9 +510,9 @@
       "rule": "No secrets (.env, .dev.vars, keys, tokens) are committed",
       "source": "AGENTS.md (Working rules)",
       "scope": "all",
-      "check": null,
-      "status": "gap",
-      "note": "No secret scanner in CI; only the workflows are tested to hold no inline secrets."
+      "check": "scripts/secrets.test.mjs",
+      "status": "enforced",
+      "note": "Scans tracked files for key shapes (sk-, AKIA, GitHub, Slack, Google, private key blocks), quoted high-entropy key/token/secret values, and committed .env, .dev.vars, .pem files. False positives: scripts/secrets-known.json."
     },
     {
       "id": "R-058",
