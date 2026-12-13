@@ -1,6 +1,6 @@
 // Solo daily and practice as pure functions: no DOM, no clock of its own (every call takes `now`), so node can test it.
 // The screens live in app.js. Times are stored as deadlines, never as "seconds left", so a reload cannot buy time.
-import { dailyPrompts, randomPrompts, matchAnswer, resolveSuggestion, checkBasics, TIERS, PROMPT_COUNT, UNLISTED_TIER } from './engine.js';
+import { dailyPrompts, randomPrompts, matchAnswer, resolveSuggestion, checkBasics, TIERS, PROMPT_COUNT, UNLISTED_TIER, UNLISTED_LABEL } from './engine.js';
 
 export const PREVIEW_MS = 3000;
 export const ANSWER_MS = 25000;
@@ -139,7 +139,13 @@ export function shareText({ mode, date, results }) {
 
 // What is kept for the day once the daily is finished: the total and each tier, no answers.
 export function playedRecord(session) {
-  return { v: 1, date: session.date, total: total(session.results), tiers: session.results.map((r) => r.tier), points: session.results.map((r) => r.points) };
+  return { v: 1, date: session.date, total: total(session.results), tiers: session.results.map((r) => r.tier), points: session.results.map((r) => r.points), unlisted: session.results.map((r) => r.status === 'unlisted') };
+}
+
+// The name shown beside a prompt's points on the results screen. Tier 0 is a blank or timed-out answer.
+export function tierLabel(tier, unlisted = false) {
+  if (unlisted) return UNLISTED_LABEL;
+  return TIERS[tier] ? TIERS[tier].name : 'No answer';
 }
 
 export function readPlayed(storage, date) {
