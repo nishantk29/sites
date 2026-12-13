@@ -155,6 +155,17 @@ window.GAMES = [
     mark: '<rect x="6" y="8" width="36" height="32" rx="3" opacity=".55"/><path d="M11 32C16 16 22 36 28 22S35 15 38 13" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/><circle cx="34" cy="33" r="5"/>'
   },
   {
+    id: "propertydeal", visible: false, kind: "game",
+    name: "Property Deal",
+    href: "https://propertydeal.hatethespurs.com",
+    players: "2 to 5", min: 2, max: 5,
+    situations: ["group", "solo"], styles: ["one-phone", "no-setup"],
+    tag: "Collect three full sets of colour before anyone else.",
+    about: "A card game of plots, rent and takeovers. Pass one phone, or play the computer. Original rules and cards.",
+    color: "#F2C14E", ink: "#111113",
+    mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><rect x="12" y="12" width="10" height="14" rx="2" style="fill:var(--c)"/><rect x="26" y="22" width="10" height="14" rx="2" style="fill:var(--c)"/>'
+  },
+  {
     id: "eightswild", visible: false, kind: "game",
     name: "Eights Wild",
     href: "https://eightswild.hatethespurs.com",

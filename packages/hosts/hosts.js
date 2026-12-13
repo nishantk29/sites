@@ -24,6 +24,7 @@ export const APPS = {
   'games/clue-board': { canonical: 'clueboard.hatethespurs.com', old: [] },
   'games/code-breaker': { canonical: 'codebreaker.hatethespurs.com', old: [] },
   'games/last-letter': { canonical: 'lastletter.hatethespurs.com', old: [] },
+  'games/property-deal': { canonical: 'propertydeal.hatethespurs.com', old: [] },
   'games/eights-wild': { canonical: 'eightswild.hatethespurs.com', old: [] },
   'games/number-path': { canonical: 'numberpath.hatethespurs.com', old: [] },
   'games/rare-answer': { canonical: 'rareanswer.hatethespurs.com', old: [] },
