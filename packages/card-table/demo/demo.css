@@ -1,0 +1,32 @@
+/* Demo page only. The kit's own rules live in ../cards.css. Five game variables set here, as a game would. */
+:root { --f-bg: #F4EFE6; --f-ink: #1B1A17; --f-accent: #B5812C; --f-on-accent: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --f-bg: #1B1A17; --f-ink: #F4EFE6; --f-accent: #E0AE52; --f-on-accent: #1B1410; }
+}
+:root[data-theme="dark"] { --f-bg: #1B1A17; --f-ink: #F4EFE6; --f-accent: #E0AE52; --f-on-accent: #1B1410; }
+
+html, body { margin: 0; background: var(--f-bg); color: var(--f-ink); font-family: var(--f-ui-font); }
+.demo { display: grid; gap: 32px; padding: 16px; box-sizing: border-box; max-width: 1920px; margin: 0 auto; }
+.demo__title { margin: 0; font-size: 28px; line-height: 1.15; }
+.demo__lede { margin: 0; font-size: 17px; }
+.frame { display: grid; gap: 12px; }
+.frame__title { margin: 0; font-size: 22px; }
+.frame__table {
+  display: grid; gap: 16px; padding: 16px; box-sizing: border-box;
+  border: 3px solid var(--f-ink); border-radius: 4px; width: 100%;
+}
+.frame--phone { max-width: 390px; }
+.frame--laptop { max-width: 1280px; }
+.frame--tv { max-width: 1920px; }
+.frame--laptop .frame__table, .frame--tv .frame__table { grid-template-columns: 1fr; }
+.piles { display: flex; gap: 24px; }
+.hand-label { margin: 0; font-size: 17px; }
+.hand-label span { font-size: 15px; color: var(--f-ink); opacity: 0.8; }
+.hand { position: relative; width: 100%; }
+.curtain { min-height: 0; }
+.curtain:empty { display: none; }
+@media (min-width: 900px) {
+  .frame__table { padding: 24px; }
+  .piles { gap: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
