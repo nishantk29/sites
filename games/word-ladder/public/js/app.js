@@ -130,7 +130,7 @@ function ladder() {
   const rows = path.map((w, k) => {
     let changed = -1;
     if (k > 0) for (let i = 0; i < LEN; i++) if (w[i] !== path[k - 1][i]) changed = i;
-    const letters = [...w].map((L, i) => h('span', { class: i === changed ? 'wl-letter is-changed' : 'wl-letter' }, L));
+    const letters = [...w].map((L, i) => h('span', { class: i === changed ? 'wl-letter is-changed' : 'wl-letter' }, L.toUpperCase()));
     return h('li', { class: 'wl-rung' + (k === path.length - 1 ? ' is-current' : '') }, h('span', { class: 'wl-step', 'aria-hidden': 'true' }, k), h('span', { class: 'wl-word', 'aria-label': `${w}` }, letters));
   });
   return h('ol', { class: 'wl-ladder', 'aria-label': 'Your ladder' }, rows);
