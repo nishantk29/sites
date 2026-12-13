@@ -25,6 +25,7 @@ export const APPS = {
   'games/code-breaker': { canonical: 'codebreaker.hatethespurs.com', old: [] },
   'games/last-letter': { canonical: 'lastletter.hatethespurs.com', old: [] },
   'games/number-path': { canonical: 'numberpath.hatethespurs.com', old: [] },
+  'games/rare-answer': { canonical: 'rareanswer.hatethespurs.com', old: [] },
   'sites/power': { canonical: 'power.hatethespurs.com', old: [] },
   'sites/sites-hub': { canonical: 'sites.hatethespurs.com', old: [] },
 };
