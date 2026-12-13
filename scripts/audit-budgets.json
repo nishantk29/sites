@@ -1,0 +1,5 @@
+{
+  "comment": "Lighthouse budgets for the audits job. Report-only: a miss is marked in the summary, it does not fail CI. docs/deploying.md says how to make one blocking.",
+  "mobile": { "performance": 0.8, "accessibility": 0.95, "best-practices": 0.9, "seo": 0.9, "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 300 },
+  "desktop": { "performance": 0.9, "accessibility": 0.95, "best-practices": 0.9, "seo": 0.9, "lcp_ms": 1500, "cls": 0.1, "tbt_ms": 200 }
+}

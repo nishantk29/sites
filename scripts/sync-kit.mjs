@@ -97,7 +97,7 @@ export function generated(pub) {
 }
 
 // A changed public/ makes each game's service-worker stamp stale. Restamp it the way that game does.
-async function restamp(pub, makePwaFresh) {
+export async function restamp(pub, makePwaFresh) {
   const game = dirname(pub);
   if (existsSync(join(game, 'scripts/stamp-sw.mjs'))) {
     const r = spawnSync(process.execPath, ['scripts/stamp-sw.mjs'], { cwd: game, stdio: 'inherit' });
@@ -136,7 +136,7 @@ function makePwaStamp(pub) {
   return old ? { sw, src, old } : null;
 }
 
-function makePwaFresh(pub) {
+export function makePwaFresh(pub) {
   const s = makePwaStamp(pub);
   try { return Boolean(s && makePwaVersion(pub, s.src) === s.old); } catch { return false; } // a missing file: not ours to fix
 }
