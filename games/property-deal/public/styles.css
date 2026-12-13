@@ -1,4 +1,4 @@
-/* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
+/* The five per-game variables. Everything else (fonts, buttons, shell, forms) comes from family.css:
    do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
 :root{
   --f-accent:#F2C14E;
@@ -16,58 +16,103 @@
   }
 }
 
-/* game layout. Type scale 15 / 17 / 20 / 22 / 28 / 40 / 64. Controls 52px, 3px border, 4px radius, 44px minimum taps. */
-.screen{width:100%;max-width:1120px;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);box-sizing:border-box;font-size:17px;line-height:1.45}
+/* Game tokens. Text on the disabled state keeps 4.5:1 against the background in both schemes. */
+.screen{--pd-paper:#FFFDF6;--pd-muted:#4B5160;--pd-w:88px;width:100%;max-width:1120px;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);box-sizing:border-box;font-size:17px;line-height:1.45}
+@media (prefers-color-scheme:dark){
+  .screen{--pd-paper:#1C1D21;--pd-muted:#A3A9B6}
+}
 .pd-h1{font-family:var(--f-display-font);font-weight:900;font-size:40px;line-height:1.1;margin:0}
 .pd-h2{font-family:var(--f-display-font);font-weight:800;font-size:22px;line-height:1.2;margin:0}
-.pd-eyebrow{font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:0}
-.pd-status{font-size:17px;margin:0}
-.pd-piles{font-size:15px;margin:0}
+.pd-eyebrow{font-size:15px;font-weight:700;margin:0}
 .pd-error{font-size:17px;font-weight:700;margin:0;padding:var(--f-s3);border:3px solid currentColor;border-radius:4px}
 .pd-modes,.pd-options{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .pd-names{display:grid;gap:var(--f-s3)}
 .pd-field{display:grid;gap:var(--f-s1);font-size:15px}
 .pd-input,.pd-select{font:inherit;font-size:17px;min-height:52px;padding:0 var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);box-sizing:border-box;width:100%}
-.pd-btn{min-height:52px;min-width:44px;padding:0 var(--f-s4);font-size:17px;font-weight:700;border:3px solid var(--f-ink);border-radius:4px;cursor:pointer;box-sizing:border-box}
+
+/* Buttons: 52px, 3px border, 4px radius. Disabled is a grey outline with grey text, never a tinted block. */
+.pd-btn{min-height:52px;min-width:44px;padding:0 var(--f-s4);font-size:17px;font-weight:700;border:3px solid var(--f-ink);border-radius:4px;cursor:pointer;box-sizing:border-box;background:var(--f-bg);color:var(--f-ink)}
 .pd-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-accent)}
 .pd-btn.f-btn--secondary{background:var(--f-bg);color:var(--f-ink)}
 .pd-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
-.pd-btn:disabled{opacity:.5;cursor:not-allowed}
-.pd-btn:focus-visible,.pd-input:focus-visible,.pd-select:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
-.pd-btn:hover:not(:disabled){box-shadow:3px 3px 0 currentColor}
-.pd-btn:active:not(:disabled){transform:translate(1px,1px)}
+.pd-btn:disabled,.pd-btn.f-btn--primary:disabled{background:var(--f-bg);color:var(--pd-muted);border:3px solid var(--pd-muted);border-style:solid;cursor:not-allowed;opacity:1}
+.pd-btn:focus-visible,.pd-input:focus-visible,.pd-select:focus-visible,.pd-face:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+.pd-btn:not(:disabled):hover{box-shadow:3px 3px 0 currentColor}
+.pd-btn:not(:disabled):active{transform:translate(1px,1px)}
+.pd-counter{margin:0;font-size:17px;font-weight:700}
 
 .pd-curtain{justify-content:center;align-items:flex-start;min-height:70svh}
+.pd-pass{margin:0}
 
-.pd-table-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s3)}
-.pd-player{border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s3) var(--f-s3);display:grid;gap:var(--f-s1)}
-.pd-player--turn{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
-.pd-player p{margin:0}
-.pd-chips{display:flex;flex-wrap:wrap;gap:var(--f-s1)}
-.pd-chip{font-size:15px;padding:var(--f-s1) var(--f-s2);border:2px solid currentColor;border-radius:4px}
-.pd-chip--full{font-weight:800;text-decoration:underline}
+/* Card faces. A colour is shown by its letter and pattern as well as its colour. */
+.pd-fan{display:flex;flex-wrap:wrap;justify-content:center;row-gap:var(--f-s3);padding:0 var(--f-s5) var(--f-s2) var(--f-s5);min-height:calc(var(--pd-w) * 1.45)}
+.pd-face{position:relative;width:var(--pd-w);min-height:calc(var(--pd-w) * 1.45);display:flex;flex-direction:column;align-items:stretch;gap:var(--f-s1);padding:0 0 var(--f-s2);margin:0 0 0 calc(var(--f-s5) * -1 + var(--f-s1));background:var(--pd-paper);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:4px;text-align:left;font:inherit;font-size:15px;line-height:1.2;overflow:hidden;cursor:pointer;box-sizing:border-box;transition:transform 120ms ease}
+.pd-fan > .pd-face:first-child{margin-left:0}
+.pd-face--selected,.pd-face[aria-pressed="true"]{transform:translateY(-14px);outline:3px solid var(--f-ink);outline-offset:2px}
+.pd-face:not(:disabled):hover{box-shadow:3px 3px 0 currentColor}
+.pd-face__kind{padding:0 var(--f-s2);font-size:15px;font-weight:700}
+.pd-face__name{padding:0 var(--f-s2);font-weight:700;overflow-wrap:break-word;hyphens:auto}
+.pd-face__amount{padding:0 var(--f-s2);font-size:15px}
+.pd-face__note{padding:0 var(--f-s2);font-size:15px;color:var(--pd-muted)}
+.pd-band{display:flex;justify-content:center;align-items:center;gap:var(--f-s1);min-height:34px;padding:0 var(--f-s2);background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);color:var(--fg);border-bottom:3px solid var(--f-ink)}
+.pd-letter{font-family:var(--f-display-font);font-weight:900;font-size:20px;line-height:1}
+.pd-kind{font-size:15px;font-weight:700}
+.pd-pat-stripes{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.22) 0 4px,transparent 4px 9px),linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
+.pd-pat-dots{background-image:radial-gradient(rgba(0,0,0,.28) 1.6px,transparent 1.8px),linear-gradient(90deg,var(--a) 50%,var(--b) 50%);background-size:8px 8px,auto}
+.pd-pat-grid{background-image:linear-gradient(rgba(0,0,0,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.2) 1px,transparent 1px),linear-gradient(90deg,var(--a) 50%,var(--b) 50%);background-size:7px 7px,7px 7px,auto}
 
-.pd-hand{display:grid;gap:var(--f-s3)}
-.pd-card{border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s3) var(--f-s3);display:grid;gap:var(--f-s2)}
-.pd-card p{margin:0}
-.pd-card__name{font-size:20px;font-weight:800}
-.pd-card__kind{font-size:15px}
+/* Table layout. Phone: stacked. Wider: opponents across the top, the table centre, the prompt docked beside it, the hand below. */
+.pd-table{display:flex;flex-direction:column;gap:var(--f-s4)}
+.pd-opps{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.pd-opp{border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s2) var(--f-s3);display:grid;gap:var(--f-s1);min-width:0}
+.pd-opp--turn{background:var(--f-accent);color:var(--f-on-accent)}
+.pd-opp p{margin:0}
+.pd-opp__name{font-size:17px}
+.pd-opp__meta{font-size:15px}
+.pd-none{font-size:15px;margin:0}
+.pd-centre{display:grid;gap:var(--f-s3)}
+.pd-pile{display:flex;align-items:flex-start;gap:var(--f-s3)}
+.pd-pile__stock,.pd-pile__none{margin:0;font-size:15px}
+.pd-pile .pd-face{margin:0;transform:none}
+.pd-status{font-size:17px;margin:0}
+.pd-own{display:grid;gap:var(--f-s1)}
+.pd-own__title{margin:0;font-weight:700}
+.pd-tracker{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.pd-mini{display:inline-flex;align-items:center;gap:var(--f-s1);font-size:15px;border:2px solid var(--f-ink);border-radius:4px;padding:var(--f-s1) var(--f-s1) var(--f-s1) var(--f-s1);background:var(--pd-paper)}
+.pd-mini--full{font-weight:800}
+.pd-mini__letter{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:2px;background:var(--band);color:var(--fg);font-weight:900;font-size:15px}
+.pd-dots{display:inline-flex;gap:var(--f-s1)}
+.pd-dot{width:8px;height:8px;border:1.5px solid var(--f-ink);border-radius:1px}
+.pd-dot--on{background:var(--f-ink)}
+.pd-panel{display:grid;gap:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s3)}
+.pd-panel p{margin:0}
+.pd-pick[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
+.pd-bar{display:grid;gap:var(--f-s2)}
+.pd-bar__hint{margin:0;font-size:17px}
+.pd-bar__global{margin-top:var(--f-s1)}
+.pd-hand{display:grid;gap:var(--f-s2)}
 
-.pd-table .pd-table-list{grid-template-columns:1fr}
 @media (min-width:768px){
-  .pd-table-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .screen{--pd-w:100px;max-width:960px}
+  .pd-opps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pd-table--prompt .pd-panel{align-self:start}
 }
 @media (min-width:1100px){
-  .pd-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--f-s4) var(--f-s6);align-items:start}
-  .pd-table > .pd-table-list,.pd-table > .pd-status,.pd-table > .pd-piles,.pd-table > .pd-error{grid-column:1}
-  .pd-table > .pd-hand,.pd-table > .f-text,.pd-table > .pd-btn{grid-column:2}
-  .pd-table .pd-table-list{grid-template-columns:1fr}
+  .screen{--pd-w:112px;max-width:1280px}
+  .pd-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);grid-template-areas:"opps opps" "centre centre" "hand hand";gap:var(--f-s4) var(--f-s5);align-items:start}
+  .pd-table--prompt{grid-template-areas:"opps opps" "centre prompt" "hand hand"}
+  .pd-opps{grid-area:opps;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pd-centre{grid-area:centre}
+  .pd-table > .pd-prompt,.pd-table > .pd-panel{grid-area:prompt}
+  .pd-hand{grid-area:hand}
+  .pd-table > .pd-error,.pd-table > .pd-pass{grid-column:1 / -1}
 }
 @media (min-width:1600px){
-  .screen{max-width:1440px;font-size:20px}
+  .screen{--pd-w:128px;max-width:1600px;font-size:20px}
   .pd-h1{font-size:64px}
   .pd-h2{font-size:28px}
+  .pd-face__name{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){
-  .pd-btn{transition:none}
+  .pd-face,.pd-btn{transition:none}
 }
