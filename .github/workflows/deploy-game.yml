@@ -25,8 +25,10 @@ on:
           - council-night
           - imposter-night
           - last-letter
+          - number-path
           - odd-card
           - quest-night
+          - rare-answer
           - table-questions
           - word-ladder
           - two-truths

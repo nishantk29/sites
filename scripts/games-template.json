@@ -8,7 +8,9 @@
     "games/brass-wallet",
     "games/last-letter",
     "games/table-questions",
-    "games/word-ladder"
+    "games/word-ladder",
+    "games/number-path",
+    "games/rare-answer"
   ],
   "hubs": [
     "games/hub"

@@ -1,0 +1,46 @@
+/* The five per-game variables are set by family.css's contract; this file adds only the board and play layout. */
+:root{
+  --f-accent:#F2C14E;
+  --f-on-accent:#111113;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#F3F4F6;
+  --f-ink:#111113;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#111113;
+    --f-ink:#F3F4F6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --f-bg:#111113;
+  --f-ink:#F3F4F6;
+  color-scheme:dark;
+}
+
+/* Type scale: 15 / 17 / 20 / 22 / 28 / 40 / 64. Controls are 52px tall (kit --f-btn-h). */
+.np-play .f-btn{min-height:52px}
+.np-play .f-btn:disabled{opacity:.5}
+.np-layout{padding-top:var(--f-s4)}
+.np-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);flex-wrap:wrap}
+.np-bar .f-text{font-size:17px;margin:0}
+.np-timer{font-variant-numeric:tabular-nums;font-weight:700}
+.np-status{font-size:20px;font-weight:700;margin:0}
+.np-board{position:relative;display:grid;grid-template-columns:repeat(var(--np-size),1fr);width:min(100%,40rem);aspect-ratio:1;margin:0 auto;border:3px solid var(--f-ink);border-radius:4px;box-sizing:border-box;background:var(--f-bg)}
+.np-cell{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;margin:0;padding:0;border:0;border-right:1px solid var(--f-wash,rgba(128,128,128,.25));border-bottom:1px solid var(--f-wash,rgba(128,128,128,.25));background:transparent;color:var(--f-ink);font:700 17px/1 var(--f-ui-font);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.np-cell:nth-child(5n){border-right:0}
+.np-cell:nth-last-child(-n+5){border-bottom:0}
+.np-cell:focus-visible{outline:3px solid var(--f-ink);outline-offset:-6px}
+.np-cell:disabled{cursor:default}
+.np-num{position:relative;z-index:2;min-width:1.6em;padding:0;text-align:center;font-size:28px;line-height:1.1}
+.np-cell.is-clue .np-num{font-weight:900;font-size:28px}
+.np-line{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.np-line polyline{fill:none;stroke:var(--f-accent);stroke-width:.14;stroke-linecap:round;stroke-linejoin:round}
+.np-status[role=status]{min-height:3em}
+@media (min-width:60rem){
+  .np-num,.np-cell.is-clue .np-num{font-size:40px}
+  .np-bar .f-text{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){ .np-cell{transition:none} }

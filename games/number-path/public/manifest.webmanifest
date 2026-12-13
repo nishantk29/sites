@@ -1,0 +1,10 @@
+{
+  "name": "Number path",
+  "short_name": "Number path",
+  "description": "Draw one path through every number, in order, from 1 to the end.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [{ "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
