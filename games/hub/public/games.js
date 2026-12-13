@@ -164,5 +164,38 @@ window.GAMES = [
     about: "A five by five mansion plan and five suspects. Solve the logic grid from the clues. A daily puzzle and unlimited practice.",
     color: "#E8B04B", ink: "#111113",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M14 14h8v8h-8zM26 14h8v8h-8zM14 26h8v8h-8z" style="fill:none;stroke:var(--c);stroke-width:3"/><circle cx="30" cy="30" r="4" style="fill:var(--c)"/>'
+  },
+  {
+    id: "wordladder", visible: false, kind: "game",
+    name: "Word ladder",
+    href: "https://wordladder.hatethespurs.com",
+    players: "Solo", min: 1, max: 1,
+    situations: ["solo"], styles: ["one-phone", "no-setup"],
+    tag: "Change one letter at a time, from one word to another.",
+    about: "Climb from one four-letter word to another, one letter at a time. A daily ladder and unlimited practice.",
+    color: "#7FD1AE", ink: "#111113",
+    mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M12 38V30h8v-8h8v-8h8" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>'
+  },
+  {
+    id: "numberpath", visible: false, kind: "game",
+    name: "Number path",
+    href: "https://numberpath.hatethespurs.com",
+    players: "Solo", min: 1, max: 1,
+    situations: ["solo"], styles: ["one-phone", "no-setup"],
+    tag: "Draw one path through every number, in order.",
+    about: "Draw one path from 1 to the last number, visiting every cell once. A daily puzzle and unlimited practice.",
+    color: "#F2C14E", ink: "#111113",
+    mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M12 36V12h24v24H24V24" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="12" cy="36" r="3"/>'
+  },
+  {
+    id: "rare", visible: false, kind: "game",
+    name: "Rare answer",
+    href: "https://rareanswer.hatethespurs.com",
+    players: "2-12 players", min: 2, max: 12,
+    situations: ["big-group", "dinner"], styles: ["own-phones"],
+    tag: "Seven prompts. Say something few others would.",
+    about: "Name a thing that few others would say. Each prompt gets one answer; answers that match another player's score nothing, and unique ones score more the rarer they are.",
+    color: "#4A9FE0", ink: "#111113",
+    mark: '<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6" style="fill:var(--c)"/>'
   }
 ];
