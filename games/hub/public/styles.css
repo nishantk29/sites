@@ -30,7 +30,8 @@ button:disabled{opacity:.5;cursor:default}
 /* page: one column on phones; from 64rem a left rail (headline, search, filters) beside the shelf. Both start on the
    same top line, so the first screen shows games. */
 /* width:100% matters: the kit makes the body a flex column (.f-std:has(> .f-footer--game)), which would shrink the page to its content */
-.wrap{width:100%;max-width:76rem;margin:0 auto;padding:0 var(--f-margin)}
+:root{--f-maxw:76rem}
+.wrap{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:0}
 .page{display:grid;gap:var(--f-s5);padding-top:var(--f-page-top)}
 /* a laptop: the headline and the search sit in one band over the shelf, so the games start high on the page */
 @media (min-width:64rem){
@@ -40,10 +41,10 @@ button:disabled{opacity:.5;cursor:default}
 .rail{min-width:0}
 .main{container-type:inline-size;min-width:0}
 
-.rail h1{font-weight:900;font-size:var(--f-fs-display);line-height:1;letter-spacing:-.035em;overflow-wrap:break-word;text-wrap:balance}
-.intro{margin-top:var(--f-s4);font-size:var(--f-fs-lead);line-height:1.4;max-width:32ch}
+.rail h1{font-weight:900;font-size:var(--f-fs-h1);line-height:1;letter-spacing:-.035em;overflow-wrap:break-word;text-wrap:balance}
+.intro{margin-top:var(--f-s2);font-size:var(--f-fs-lead);line-height:1.4;max-width:32ch}
 
-.search{margin-top:var(--f-s5)}
+.search{margin-top:var(--f-s3)}
 .search input{display:block;width:100%;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:var(--f-fs-md);font-weight:500;line-height:1;-webkit-appearance:none;appearance:none}
 .search input::placeholder{color:var(--muted)}
 .search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
