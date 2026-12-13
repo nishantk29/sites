@@ -447,3 +447,17 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 An original game. The puzzle generator, the solver, the clues and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces.
+
+## Eights Wild
+
+`games/eights-wild`
+
+Inspired by:
+
+- Shedding card games (traditional, public domain) (game)
+
+Reused code, fonts and data:
+
+- None.
+
+An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit.

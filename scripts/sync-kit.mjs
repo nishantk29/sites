@@ -51,8 +51,16 @@ export function plan(pub) {
   if (usesTemplate(pub)) {
     for (const [from, to] of TEMPLATE_FILES) out.push([join(kit, from), join(pub, to)]);
   }
+  // The card-table logic (packages/card-table) is opt-in: a game with public/js/card-table/ gets its modules, under the same names.
+  if (existsSync(join(pub, 'js/card-table'))) {
+    for (const f of CARD_TABLE_LOGIC) out.push([join(root, 'packages/card-table', f), join(pub, 'js/card-table', f)]);
+    out.push([join(root, 'packages/card-table/cards.css'), join(pub, 'card-table.css')]);
+  }
   return out;
 }
+
+// The card-table logic modules a game gets (no DOM renderer: a game draws its own cards).
+export const CARD_TABLE_LOGIC = ['cards.js', 'piles.js', 'machine.js', 'curtain.js', 'scoring.js', 'layout.js', 'index.js'];
 
 // A game uses the template (packages/game-kit/chrome.mjs and home.js) once its index.html holds the top-bar marker.
 // Those games also get the home-screen module and the footer's serif, and their marker blocks and /credits page are

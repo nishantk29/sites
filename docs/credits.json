@@ -852,6 +852,18 @@
     }
    ],
    "note": "An original game. The puzzle generator, the solver, the clues and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces."
+  },
+  {
+   "app": "games/eights-wild",
+   "title": "Eights Wild",
+   "inspiredBy": [
+    {
+     "name": "Shedding card games (traditional, public domain)",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit."
   }
  ]
 }

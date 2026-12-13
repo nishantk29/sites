@@ -23,6 +23,7 @@ on:
           - clue-board
           - code-breaker
           - council-night
+          - eights-wild
           - imposter-night
           - last-letter
           - number-path
@@ -30,9 +31,9 @@ on:
           - quest-night
           - rare-answer
           - table-questions
-          - word-ladder
           - two-truths
           - whodunit-grid
+          - word-ladder
 
 # Two deploys of the same game never overlap. A queued deploy waits instead of cancelling a running one.
 concurrency:
