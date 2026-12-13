@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
 import { fill, headerArgs, creditsPage } from '../packages/game-kit/chrome.mjs';
+import { usesBuildStamp } from './stamp-assets.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const kit = join(root, 'packages/game-kit');
@@ -97,8 +98,10 @@ export function generated(pub) {
 }
 
 // A changed public/ makes each game's service-worker stamp stale. Restamp it the way that game does.
+// Games on build-time stamps (sw.js holds const VERSION = 'dev') have nothing to restamp: the deploy build stamps them.
 export async function restamp(pub, makePwaFresh) {
   const game = dirname(pub);
+  if (usesBuildStamp(game)) return;
   if (existsSync(join(game, 'scripts/stamp-sw.mjs'))) {
     const r = spawnSync(process.execPath, ['scripts/stamp-sw.mjs'], { cwd: game, stdio: 'inherit' });
     if (r.status !== 0) throw new Error(`stamp-sw failed in ${game}`);
