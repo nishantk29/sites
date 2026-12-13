@@ -1,0 +1,626 @@
+{
+  "about": "Requirements ledger. Edit this file, then run npm run build-requirements. Rules: see AGENTS.md, \"Requirements ledger\".",
+  "entries": [
+    {
+      "id": "R-001",
+      "rule": "Header: app logo and name on the left, linking to the app home",
+      "source": "design standard (Page shell)",
+      "scope": "all",
+      "check": "scripts/site-chrome.test.mjs",
+      "status": "enforced",
+      "note": "Games: scripts/foundation.test.mjs and design-standard.test.mjs template-shell."
+    },
+    {
+      "id": "R-002",
+      "rule": "Header right side: family link with a visible text label (\"All sites\" on sites, \"Game Night\" on games and the sites hub), 17px bold",
+      "source": "owner ask 2026-12-10",
+      "scope": "all",
+      "check": "scripts/foundation.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-003",
+      "rule": "Header has the sun/moon theme icon between the family link and help",
+      "source": "owner ask 2026-12-10",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-004",
+      "rule": "Header has a help icon to /help on every game and site",
+      "source": "owner ask 2026-12-10",
+      "scope": "all",
+      "check": "scripts/design-standard.test.mjs",
+      "status": "enforced",
+      "note": "header-links rule."
+    },
+    {
+      "id": "R-005",
+      "rule": "Footer: \"Credits\" on the left, one compact row",
+      "source": "owner ask 2026-12-10",
+      "scope": "all",
+      "check": "scripts/foundation.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-006",
+      "rule": "Footer: \"Made by hatethespurs\" on the right in Instrument Serif, the only second face",
+      "source": "owner ask 2026-12-10",
+      "scope": "all",
+      "check": "scripts/foundation.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-007",
+      "rule": "Every page uses the shared top bar and footer, never its own header or footer",
+      "source": "design standard (Sites)",
+      "scope": "sites",
+      "check": "scripts/site-chrome.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-008",
+      "rule": "Games get the kit top bar and footer through the sync-kit marker blocks, with no drift",
+      "source": "design standard (Page shell)",
+      "scope": "games",
+      "check": "scripts/kit.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-009",
+      "rule": "One home template per game, built by homeHtml(): hero then one action panel",
+      "source": "owner ask 2026-12-10",
+      "scope": "games",
+      "check": "scripts/design-standard.test.mjs",
+      "status": "enforced",
+      "note": "home-template and template-restyle rules."
+    },
+    {
+      "id": "R-010",
+      "rule": "No settings form, rules or FAQ on a game home; they live on /help",
+      "source": "design standard (Home screen)",
+      "scope": "games",
+      "check": "scripts/foundation.test.mjs",
+      "status": "enforced",
+      "note": "home-form and home-content rules."
+    },
+    {
+      "id": "R-011",
+      "rule": "No \"All games\" links; the Game Night icon replaces them",
+      "source": "design standard (Template rules)",
+      "scope": "games",
+      "check": "scripts/design-standard.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-012",
+      "rule": "Room games use the shared host, join and lobby views with the standard wording",
+      "source": "design standard (Host, join and lobby)",
+      "scope": "games",
+      "check": "scripts/e2e-lobby.mjs",
+      "status": "enforced",
+      "note": "Each room game has test/e2e/lobby.e2e.mjs calling lobbyFlow."
+    },
+    {
+      "id": "R-013",
+      "rule": "Type scale 15/17/20/22/28/40/64 px; sizes off the scale fail",
+      "source": "design standard (Shared foundation)",
+      "scope": "all",
+      "check": "scripts/foundation.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-014",
+      "rule": "Nothing under 15px text",
+      "source": "owner ask 2026-12-10",
+      "scope": "all",
+      "check": "scripts/foundation.test.mjs",
+      "status": "enforced",
+      "note": "Type rule fails anything under 15px in CSS."
+    },
+    {
+      "id": "R-015",
+      "rule": "Controls (inputs, selects, buttons) are 52px tall with a 3px border and 4px radius",
+      "source": "design standard (Tokens)",
+      "scope": "all",
+      "check": "scripts/foundation.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-016",
+      "rule": "Every tappable element measures at least 44px in the browser",
+      "source": "design standard (Accessibility floor)",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": "scripts/smoke-browser.mjs only warns on small taps at 390px; it never fails."
+    },
+    {
+      "id": "R-017",
+      "rule": "No resting box-shadow on any box; offset shadow only on hover and press",
+      "source": "owner ask 2026-12-10",
+      "scope": "all",
+      "check": "scripts/no-resting-shadow.test.mjs",
+      "status": "enforced",
+      "note": "Source scan; scripts/no-resting-shadow.e2e.mjs checks the rendered pages."
+    },
+    {
+      "id": "R-018",
+      "rule": "Interaction states follow one spec: hover, press, focus ring, disabled",
+      "source": "design standard (Interaction states)",
+      "scope": "all",
+      "check": "scripts/interaction-states.test.mjs",
+      "status": "enforced",
+      "note": "Chromium and WebKit, light and dark, reduced motion."
+    },
+    {
+      "id": "R-019",
+      "rule": "Dark mode: the data-theme toggle works and the system setting is followed",
+      "source": "design standard (Light and dark)",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-020",
+      "rule": "Dark mode: every app stands on the dark ground with no light patches and 4.5:1 text",
+      "source": "design standard (Light and dark)",
+      "scope": "all",
+      "check": "scripts/dark-mode.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-021",
+      "rule": "Accent colours stay the app's own in dark; only ground, ink and surface swap",
+      "source": "design standard (Light and dark)",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-022",
+      "rule": "No horizontal overflow at 390px wide",
+      "source": "owner ask 2026-12-13",
+      "scope": "all",
+      "check": "scripts/smoke-browser.mjs",
+      "status": "enforced",
+      "note": "Fails the run if the page scrolls sideways."
+    },
+    {
+      "id": "R-023",
+      "rule": "No horizontal overflow at 1280px wide",
+      "source": "owner ask 2026-12-13",
+      "scope": "all",
+      "check": "scripts/smoke-browser.mjs",
+      "status": "enforced",
+      "note": "Also 360, landscape and 768."
+    },
+    {
+      "id": "R-024",
+      "rule": "Short pages pin the footer to the bottom at laptop and phone size",
+      "source": "bug fix 2026-12",
+      "scope": "all",
+      "check": "scripts/footer-pin.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-025",
+      "rule": "Every site and game has a laptop layout that uses the width, not a phone strip",
+      "source": "AGENTS.md (Design rules)",
+      "scope": "all",
+      "check": "scripts/check-checklist.mjs",
+      "status": "enforced",
+      "note": "laptop check; checks for a wide-screen layout in the CSS."
+    },
+    {
+      "id": "R-026",
+      "rule": "Every site and game works on phone, tablet and laptop",
+      "source": "owner ask 2026-12-13",
+      "scope": "all",
+      "check": "scripts/smoke-browser.mjs",
+      "status": "manual",
+      "note": "Smoke covers 360, 390, landscape, 768 and 1280 for load and overflow, not for playing; look at each screen."
+    },
+    {
+      "id": "R-027",
+      "rule": "Games meant for a TV (shared screen) have a TV layout and were looked at on a TV-size screen",
+      "source": "owner ask 2026-12-13",
+      "scope": "games",
+      "check": null,
+      "status": "gap",
+      "note": "No TV viewport anywhere in the checks; list which games need it first."
+    },
+    {
+      "id": "R-028",
+      "rule": "Each game has a favicon and manifest icons, and the app files exist",
+      "source": "AGENTS.md",
+      "scope": "all",
+      "check": "scripts/check-basics.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-029",
+      "rule": "Every logo is a full-bleed dark-safe tile with enough glyph contrast",
+      "source": "design standard (Logo tile)",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-030",
+      "rule": "Each game has its own distinct logo and favicon (no two games share one)",
+      "source": "owner ask 2026-12-13",
+      "scope": "games",
+      "check": null,
+      "status": "gap",
+      "note": "logo-tiles checks the tile rules, not that logos differ from each other."
+    },
+    {
+      "id": "R-031",
+      "rule": "Hidden games never reach the hub page; the prerender skips them",
+      "source": "owner ask 2026-12",
+      "scope": "games",
+      "check": "games/hub/test/design.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-032",
+      "rule": "A new game stays hidden in the hub (visible: false) until the owner approves that game",
+      "source": "owner ask 2026-12",
+      "scope": "games",
+      "check": "games/hub/test/design.test.js",
+      "status": "manual",
+      "note": "The mechanism is tested; the approval itself is the owner's call. Never flip visible without it."
+    },
+    {
+      "id": "R-033",
+      "rule": "One small shared \"coyg\" Arsenal toast script per site",
+      "source": "owner ask 2026-12",
+      "scope": "all",
+      "check": "packages/game-kit/egg.test.js",
+      "status": "enforced",
+      "note": "Covers the module (fires once, case-insensitive). The sites hub build test pins it as the only footer script."
+    },
+    {
+      "id": "R-034",
+      "rule": "Every site and game carries the coyg module exactly once",
+      "source": "owner ask 2026-12",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": "Only the sites hub build test looks; no repo-wide check."
+    },
+    {
+      "id": "R-035",
+      "rule": "The Rare Answer game has no Krillion name, link or credit",
+      "source": "owner ask 2026-12",
+      "scope": "games/rare-answer",
+      "check": "games/rare-answer/test/daily.test.js",
+      "status": "enforced",
+      "note": "Asserts the daily text has no \"krillion\"; the app files and credits are not scanned."
+    },
+    {
+      "id": "R-036",
+      "rule": "No Wordle, Connections, Murdoku, Cluedo, Catan, Hasbro or Monopoly names or art anywhere",
+      "source": "owner ask 2026-12",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": "No scan exists. Add a banned-names test over games, sites, docs and credits."
+    },
+    {
+      "id": "R-037",
+      "rule": "sw.js VERSION stays the placeholder 'dev'; the real stamp is written at deploy",
+      "source": "AGENTS.md (Coding rules)",
+      "scope": "games",
+      "check": "scripts/stamp-assets.test.mjs",
+      "status": "enforced",
+      "note": "Migrated apps only; precheck also restamps and compares."
+    },
+    {
+      "id": "R-038",
+      "rule": "Apps not yet migrated to build-time stamps restamp sw.js after a change in public/",
+      "source": "docs/deploying.md",
+      "scope": "games",
+      "check": "scripts/precheck.mjs",
+      "status": "manual",
+      "note": "precheck --fix-stamps does it; the list of unmigrated apps is in docs/deploying.md."
+    },
+    {
+      "id": "R-039",
+      "rule": "Each game has a RULES.md, and its rules were checked against a named source",
+      "source": "docs/voice.md and owner ask 2026-12-13",
+      "scope": "games",
+      "check": null,
+      "status": "gap",
+      "note": "check-basics only warns when RULES.md is missing. Only Brass Wallet (rules-doc.test.js) and Council Night (rules-gate.test.js) test theirs."
+    },
+    {
+      "id": "R-040",
+      "rule": "How to play follows the voice guide: goal, who does what, numbered steps, example, how it ends",
+      "source": "docs/voice.md",
+      "scope": "games",
+      "check": "scripts/check-checklist.mjs",
+      "status": "manual",
+      "note": "Read it out loud and check every button name against the screen."
+    },
+    {
+      "id": "R-041",
+      "rule": "Every game has a How to play page or button",
+      "source": "AGENTS.md (Design rules)",
+      "scope": "games",
+      "check": "scripts/check-checklist.mjs",
+      "status": "enforced",
+      "note": "how-to-play check."
+    },
+    {
+      "id": "R-042",
+      "rule": "Every app has a 404 page with one way back",
+      "source": "design standard (Components)",
+      "scope": "all",
+      "check": "scripts/check-checklist.mjs",
+      "status": "enforced",
+      "note": "The shared 404 text is also pinned in scripts/foundation.test.mjs."
+    },
+    {
+      "id": "R-043",
+      "rule": "No em dashes, NaN or undefined in visible page text",
+      "source": "docs/voice.md",
+      "scope": "all",
+      "check": "scripts/check-checklist.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-044",
+      "rule": "No all-caps text, in the text or by CSS",
+      "source": "docs/voice.md",
+      "scope": "all",
+      "check": "scripts/check-checklist.mjs",
+      "status": "enforced",
+      "note": "all-caps check; a join-code input is the one exception."
+    },
+    {
+      "id": "R-045",
+      "rule": "No marketing buzzwords, aphorism cadence, kicker labels or emoji as UI",
+      "source": "docs/voice.md",
+      "scope": "all",
+      "check": "scripts/check-impeccable.mjs",
+      "status": "enforced",
+      "note": "The design detector; every app should have zero findings."
+    },
+    {
+      "id": "R-046",
+      "rule": "Sentence case, plain words, short sentences, verb-first button labels",
+      "source": "docs/voice.md",
+      "scope": "all",
+      "check": null,
+      "status": "manual",
+      "note": "Only the all-caps part is machine-checked; read each screen."
+    },
+    {
+      "id": "R-047",
+      "rule": "Apps set only five :root variables and use no own header, button classes or fonts",
+      "source": "design standard (Apps may set only)",
+      "scope": "all",
+      "check": "scripts/design-standard.test.mjs",
+      "status": "enforced",
+      "note": "Known violations are listed in design-standard-known.json and can only shrink."
+    },
+    {
+      "id": "R-048",
+      "rule": "Geist is the only face besides the footer sign-off",
+      "source": "AGENTS.md (Design rules)",
+      "scope": "all",
+      "check": "scripts/design-standard.test.mjs",
+      "status": "enforced",
+      "note": "own-font rule."
+    },
+    {
+      "id": "R-049",
+      "rule": "No gradients on content, no pill badges",
+      "source": "AGENTS.md (Design rules)",
+      "scope": "all",
+      "check": "scripts/check-impeccable.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-050",
+      "rule": "Nothing loops forever except an ambient background that turns off under reduced motion",
+      "source": "AGENTS.md (Design rules)",
+      "scope": "all",
+      "check": "scripts/check-checklist.mjs",
+      "status": "enforced",
+      "note": "motion check; interaction-states.test.mjs covers reduced motion on states."
+    },
+    {
+      "id": "R-051",
+      "rule": "Contrast of at least 4.5:1 in light and dark",
+      "source": "design standard (Accessibility floor)",
+      "scope": "all",
+      "check": "scripts/dark-mode.test.mjs",
+      "status": "enforced",
+      "note": "Dark and light; also the logo contrast in logo-tiles.test.mjs."
+    },
+    {
+      "id": "R-052",
+      "rule": "Visible focus ring on every control, keyboard works",
+      "source": "design standard (Accessibility floor)",
+      "scope": "all",
+      "check": "scripts/interaction-states.test.mjs",
+      "status": "enforced",
+      "note": "Focus ring only; full keyboard operation of every control is not tested."
+    },
+    {
+      "id": "R-053",
+      "rule": "Skip link and full keyboard operation on every page",
+      "source": "design standard (Accessibility floor)",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": "Skip link is in the shell template; no test confirms it on every page."
+    },
+    {
+      "id": "R-054",
+      "rule": "Hover prefetch and view transitions are progressive enhancements and respect reduced motion",
+      "source": "design standard (Speed)",
+      "scope": "all",
+      "check": "scripts/web-nav-speed.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-055",
+      "rule": "HTML, CSS, JS and sw.js revalidate on every load; only hashed files, fonts and icons cache long",
+      "source": "AGENTS.md (Coding rules)",
+      "scope": "all",
+      "check": "scripts/cache-policy.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-056",
+      "rule": "Every app sends the baseline security headers",
+      "source": "design standard (Security headers)",
+      "scope": "all",
+      "check": "scripts/security-headers.test.mjs",
+      "status": "enforced",
+      "note": "Exceptions in security-headers-known.json with a reason."
+    },
+    {
+      "id": "R-057",
+      "rule": "No secrets (.env, .dev.vars, keys, tokens) are committed",
+      "source": "AGENTS.md (Working rules)",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": "No secret scanner in CI; only the workflows are tested to hold no inline secrets."
+    },
+    {
+      "id": "R-058",
+      "rule": "Every app credits its inspirations and reused code, built from docs/credits.json",
+      "source": "owner ask 2026-12",
+      "scope": "all",
+      "check": "scripts/credits.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-059",
+      "rule": "Each app registers itself in its own app.json; shared lists are generated and not stale",
+      "source": "docs/deploying.md",
+      "scope": "all",
+      "check": "scripts/registry.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-060",
+      "rule": "Foundation, kit and design-system copies match their source",
+      "source": "design standard (Shared foundation)",
+      "scope": "all",
+      "check": "scripts/foundation.test.mjs",
+      "status": "enforced",
+      "note": "sync-kit and sync-ds drift checks also run in precheck."
+    },
+    {
+      "id": "R-061",
+      "rule": "Deploy workflows: games deploy on merge to main only, PRs deploy nothing, no deploy by hand",
+      "source": "owner decision 2026-12-09",
+      "scope": "all",
+      "check": "scripts/auto-deploy-workflows.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-062",
+      "rule": "A deployed game answers its room smoke test",
+      "source": "docs/deploying.md",
+      "scope": "games",
+      "check": "scripts/room-smoke.mjs",
+      "status": "enforced",
+      "note": "Runs after each deploy; the test checks what it visits."
+    },
+    {
+      "id": "R-063",
+      "rule": "Every game is played end to end on the live site before it is called ready",
+      "source": "owner ask 2026-12-13",
+      "scope": "games",
+      "check": "scripts/room-smoke.mjs",
+      "status": "manual",
+      "note": "Start, play a full round and finish on a phone, plus a second phone for room games. Say in the PR what you played."
+    },
+    {
+      "id": "R-064",
+      "rule": "Look at what you ship: open every screenshot you cite and say what you did not view",
+      "source": "AGENTS.md (Working rules)",
+      "scope": "all",
+      "check": null,
+      "status": "manual",
+      "note": "Evidence goes in the PR template."
+    },
+    {
+      "id": "R-065",
+      "rule": "Work on a branch and a PR; never push to main, force-push or deploy by hand",
+      "source": "AGENTS.md (Working rules)",
+      "scope": "all",
+      "check": null,
+      "status": "manual",
+      "note": "Branch protection holds the line; nothing in the repo tests it."
+    },
+    {
+      "id": "R-066",
+      "rule": "Do not change wrangler.jsonc names, routes, domains or Durable Object bindings unless asked",
+      "source": "AGENTS.md (Working rules)",
+      "scope": "all",
+      "check": null,
+      "status": "manual",
+      "note": "Review item."
+    },
+    {
+      "id": "R-067",
+      "rule": "Read the app's own DESIGN.md before changing its UI",
+      "source": "AGENTS.md (Design rules)",
+      "scope": "all",
+      "check": null,
+      "status": "manual",
+      "note": "Review item."
+    },
+    {
+      "id": "R-068",
+      "rule": "Policy Receipts shows one status per promise and no numeric score",
+      "source": "PRODUCT.md",
+      "scope": "sites/promise-tracker",
+      "check": "sites/promise-tracker/test/pages.test.js",
+      "status": "enforced",
+      "note": "Charts and pages tests; ended-term rule is in second-politician.test.js."
+    },
+    {
+      "id": "R-069",
+      "rule": "Every PR runs the quick checks first (stamps, drift, markers, checklist, requirements ledger)",
+      "source": "docs/deploying.md",
+      "scope": "all",
+      "check": "scripts/precheck.mjs",
+      "status": "enforced",
+      "note": ""
+    }
+  ]
+}
