@@ -44,8 +44,10 @@
    },
    "miso": {
     "capex": [
-     "capex.ccgt.us.lazard_lo",
-     "capex.ccgt.us.lazard_hi"
+     "capex.ccgt.misw.t4",
+     "capex.ccgt.misc.t4",
+     "capex.ccgt.mise.t4",
+     "capex.ccgt.miss.t4"
     ],
     "fom": [
      "fom.ccgt.us.lazard_lo",
@@ -59,8 +61,8 @@
    },
    "caiso": {
     "capex": [
-     "capex.ccgt.us.lazard_lo",
-     "capex.ccgt.us.lazard_hi"
+     "capex.ccgt.cano.t4",
+     "capex.ccgt.caso.t4"
     ],
     "fom": [
      "fom.ccgt.us.lazard_lo",
@@ -74,8 +76,8 @@
    },
    "nyiso": {
     "capex": [
-     "capex.ccgt.us.lazard_lo",
-     "capex.ccgt.us.lazard_hi"
+     "capex.ccgt.nycw.t4",
+     "capex.ccgt.nyup.t4"
     ],
     "fom": [
      "fom.ccgt.us.lazard_lo",
@@ -89,8 +91,7 @@
    },
    "isone": {
     "capex": [
-     "capex.ccgt.us.lazard_lo",
-     "capex.ccgt.us.lazard_hi"
+     "capex.ccgt.isne.t4"
     ],
     "fom": [
      "fom.ccgt.us.lazard_lo",
@@ -104,8 +105,9 @@
    },
    "spp": {
     "capex": [
-     "capex.ccgt.us.lazard_lo",
-     "capex.ccgt.us.lazard_hi"
+     "capex.ccgt.spps.t4",
+     "capex.ccgt.sppc.t4",
+     "capex.ccgt.sppn.t4"
     ],
     "fom": [
      "fom.ccgt.us.lazard_lo",
@@ -119,8 +121,9 @@
    },
    "serc": {
     "capex": [
-     "capex.ccgt.us.lazard_lo",
-     "capex.ccgt.us.lazard_hi"
+     "capex.ccgt.srca.t4",
+     "capex.ccgt.srse.t4",
+     "capex.ccgt.srce.t4"
     ],
     "fom": [
      "fom.ccgt.us.lazard_lo",
@@ -173,8 +176,10 @@
    },
    "miso": {
     "capex": [
-     "capex.ct.us.lazard_lo",
-     "capex.ct.us.lazard_hi"
+     "capex.ct.misw.t4",
+     "capex.ct.misc.t4",
+     "capex.ct.mise.t4",
+     "capex.ct.miss.t4"
     ],
     "fom": [
      "fom.ct.us.lazard_lo",
@@ -188,8 +193,8 @@
    },
    "caiso": {
     "capex": [
-     "capex.ct.us.lazard_lo",
-     "capex.ct.us.lazard_hi"
+     "capex.ct.cano.t4",
+     "capex.ct.caso.t4"
     ],
     "fom": [
      "fom.ct.us.lazard_lo",
@@ -203,8 +208,8 @@
    },
    "nyiso": {
     "capex": [
-     "capex.ct.us.lazard_lo",
-     "capex.ct.us.lazard_hi"
+     "capex.ct.nycw.t4",
+     "capex.ct.nyup.t4"
     ],
     "fom": [
      "fom.ct.us.lazard_lo",
@@ -218,8 +223,7 @@
    },
    "isone": {
     "capex": [
-     "capex.ct.us.lazard_lo",
-     "capex.ct.us.lazard_hi"
+     "capex.ct.isne.t4"
     ],
     "fom": [
      "fom.ct.us.lazard_lo",
@@ -233,8 +237,9 @@
    },
    "spp": {
     "capex": [
-     "capex.ct.us.lazard_lo",
-     "capex.ct.us.lazard_hi"
+     "capex.ct.spps.t4",
+     "capex.ct.sppc.t4",
+     "capex.ct.sppn.t4"
     ],
     "fom": [
      "fom.ct.us.lazard_lo",
@@ -248,8 +253,9 @@
    },
    "serc": {
     "capex": [
-     "capex.ct.us.lazard_lo",
-     "capex.ct.us.lazard_hi"
+     "capex.ct.srca.t4",
+     "capex.ct.srse.t4",
+     "capex.ct.srce.t4"
     ],
     "fom": [
      "fom.ct.us.lazard_lo",
@@ -296,8 +302,10 @@
    },
    "miso": {
     "capex": [
-     "capex.solar.us.lazard_lo",
-     "capex.solar.us.lazard_hi"
+     "capex.solar.misw.t4",
+     "capex.solar.misc.t4",
+     "capex.solar.mise.t4",
+     "capex.solar.miss.t4"
     ],
     "fom": [
      "fom.solar.us.lazard_lo",
@@ -311,8 +319,8 @@
    },
    "caiso": {
     "capex": [
-     "capex.solar.us.lazard_lo",
-     "capex.solar.us.lazard_hi"
+     "capex.solar.cano.t4",
+     "capex.solar.caso.t4"
     ],
     "fom": [
      "fom.solar.us.lazard_lo",
@@ -326,8 +334,8 @@
    },
    "nyiso": {
     "capex": [
-     "capex.solar.us.lazard_lo",
-     "capex.solar.us.lazard_hi"
+     "capex.solar.nycw.t4",
+     "capex.solar.nyup.t4"
     ],
     "fom": [
      "fom.solar.us.lazard_lo",
@@ -341,8 +349,7 @@
    },
    "isone": {
     "capex": [
-     "capex.solar.us.lazard_lo",
-     "capex.solar.us.lazard_hi"
+     "capex.solar.isne.t4"
     ],
     "fom": [
      "fom.solar.us.lazard_lo",
@@ -356,8 +363,9 @@
    },
    "spp": {
     "capex": [
-     "capex.solar.us.lazard_lo",
-     "capex.solar.us.lazard_hi"
+     "capex.solar.spps.t4",
+     "capex.solar.sppc.t4",
+     "capex.solar.sppn.t4"
     ],
     "fom": [
      "fom.solar.us.lazard_lo",
@@ -371,8 +379,9 @@
    },
    "serc": {
     "capex": [
-     "capex.solar.us.lazard_lo",
-     "capex.solar.us.lazard_hi"
+     "capex.solar.srca.t4",
+     "capex.solar.srse.t4",
+     "capex.solar.srce.t4"
     ],
     "fom": [
      "fom.solar.us.lazard_lo",
@@ -422,7 +431,10 @@
    },
    "miso": {
     "capex": [
-     "capex.bess.us.eia"
+     "capex.bess.misw.t4",
+     "capex.bess.misc.t4",
+     "capex.bess.mise.t4",
+     "capex.bess.miss.t4"
     ],
     "fom": [
      "fom.bess.eia"
@@ -435,7 +447,8 @@
    },
    "caiso": {
     "capex": [
-     "capex.bess.us.eia"
+     "capex.bess.cano.t4",
+     "capex.bess.caso.t4"
     ],
     "fom": [
      "fom.bess.eia"
@@ -448,7 +461,8 @@
    },
    "nyiso": {
     "capex": [
-     "capex.bess.us.eia"
+     "capex.bess.nycw.t4",
+     "capex.bess.nyup.t4"
     ],
     "fom": [
      "fom.bess.eia"
@@ -461,7 +475,7 @@
    },
    "isone": {
     "capex": [
-     "capex.bess.us.eia"
+     "capex.bess.isne.t4"
     ],
     "fom": [
      "fom.bess.eia"
@@ -474,7 +488,9 @@
    },
    "spp": {
     "capex": [
-     "capex.bess.us.eia"
+     "capex.bess.spps.t4",
+     "capex.bess.sppc.t4",
+     "capex.bess.sppn.t4"
     ],
     "fom": [
      "fom.bess.eia"
@@ -487,7 +503,9 @@
    },
    "serc": {
     "capex": [
-     "capex.bess.us.eia"
+     "capex.bess.srca.t4",
+     "capex.bess.srse.t4",
+     "capex.bess.srce.t4"
     ],
     "fom": [
      "fom.bess.eia"
@@ -504,8 +522,10 @@
    "gas": false,
    "pjm": {
     "capex": [
-     "capex.wind.us.lazard_lo",
-     "capex.wind.us.lazard_hi"
+     "capex.wind_on.pjme.t4",
+     "capex.wind_on.pjmw.t4",
+     "capex.wind_on.pjmc.t4",
+     "capex.wind_on.pjmd.t4"
     ],
     "fom": [
      "fom.wind.us.lazard_lo",
@@ -519,8 +539,7 @@
    },
    "ercot": {
     "capex": [
-     "capex.wind.us.lazard_lo",
-     "capex.wind.us.lazard_hi"
+     "capex.wind_on.tre.t4"
     ],
     "fom": [
      "fom.wind.us.lazard_lo",
@@ -534,8 +553,10 @@
    },
    "miso": {
     "capex": [
-     "capex.wind.us.lazard_lo",
-     "capex.wind.us.lazard_hi"
+     "capex.wind_on.misw.t4",
+     "capex.wind_on.misc.t4",
+     "capex.wind_on.mise.t4",
+     "capex.wind_on.miss.t4"
     ],
     "fom": [
      "fom.wind.us.lazard_lo",
@@ -548,10 +569,7 @@
     "net": null
    },
    "caiso": {
-    "capex": [
-     "capex.wind.us.lazard_lo",
-     "capex.wind.us.lazard_hi"
-    ],
+    "capex": [],
     "fom": [
      "fom.wind.us.lazard_lo",
      "fom.wind.us.lazard_hi"
@@ -564,8 +582,8 @@
    },
    "nyiso": {
     "capex": [
-     "capex.wind.us.lazard_lo",
-     "capex.wind.us.lazard_hi"
+     "capex.wind_on.nycw.t4",
+     "capex.wind_on.nyup.t4"
     ],
     "fom": [
      "fom.wind.us.lazard_lo",
@@ -579,8 +597,7 @@
    },
    "isone": {
     "capex": [
-     "capex.wind.us.lazard_lo",
-     "capex.wind.us.lazard_hi"
+     "capex.wind_on.isne.t4"
     ],
     "fom": [
      "fom.wind.us.lazard_lo",
@@ -593,10 +610,7 @@
     "net": null
    },
    "spp": {
-    "capex": [
-     "capex.wind.us.lazard_lo",
-     "capex.wind.us.lazard_hi"
-    ],
+    "capex": [],
     "fom": [
      "fom.wind.us.lazard_lo",
      "fom.wind.us.lazard_hi"
@@ -608,10 +622,7 @@
     "net": null
    },
    "serc": {
-    "capex": [
-     "capex.wind.us.lazard_lo",
-     "capex.wind.us.lazard_hi"
-    ],
+    "capex": [],
     "fom": [
      "fom.wind.us.lazard_lo",
      "fom.wind.us.lazard_hi"
@@ -628,8 +639,10 @@
    "gas": false,
    "pjm": {
     "capex": [
-     "capex.woff.us.lazard_lo",
-     "capex.woff.us.lazard_hi"
+     "capex.wind_off.pjme.t4",
+     "capex.wind_off.pjmw.t4",
+     "capex.wind_off.pjmc.t4",
+     "capex.wind_off.pjmd.t4"
     ],
     "fom": [
      "fom.woff.us.lazard_lo",
@@ -643,8 +656,7 @@
    },
    "ercot": {
     "capex": [
-     "capex.woff.us.lazard_lo",
-     "capex.woff.us.lazard_hi"
+     "capex.wind_off.tre.t4"
     ],
     "fom": [
      "fom.woff.us.lazard_lo",
@@ -658,8 +670,8 @@
    },
    "miso": {
     "capex": [
-     "capex.woff.us.lazard_lo",
-     "capex.woff.us.lazard_hi"
+     "capex.wind_off.misw.t4",
+     "capex.wind_off.mise.t4"
     ],
     "fom": [
      "fom.woff.us.lazard_lo",
@@ -673,8 +685,8 @@
    },
    "caiso": {
     "capex": [
-     "capex.woff.us.lazard_lo",
-     "capex.woff.us.lazard_hi"
+     "capex.wind_off.cano.t4",
+     "capex.wind_off.caso.t4"
     ],
     "fom": [
      "fom.woff.us.lazard_lo",
@@ -688,8 +700,8 @@
    },
    "nyiso": {
     "capex": [
-     "capex.woff.us.lazard_lo",
-     "capex.woff.us.lazard_hi"
+     "capex.wind_off.nycw.t4",
+     "capex.wind_off.nyup.t4"
     ],
     "fom": [
      "fom.woff.us.lazard_lo",
@@ -703,8 +715,7 @@
    },
    "isone": {
     "capex": [
-     "capex.woff.us.lazard_lo",
-     "capex.woff.us.lazard_hi"
+     "capex.wind_off.isne.t4"
     ],
     "fom": [
      "fom.woff.us.lazard_lo",
@@ -717,10 +728,7 @@
     "net": null
    },
    "spp": {
-    "capex": [
-     "capex.woff.us.lazard_lo",
-     "capex.woff.us.lazard_hi"
-    ],
+    "capex": [],
     "fom": [
      "fom.woff.us.lazard_lo",
      "fom.woff.us.lazard_hi"
@@ -733,8 +741,7 @@
    },
    "serc": {
     "capex": [
-     "capex.woff.us.lazard_lo",
-     "capex.woff.us.lazard_hi"
+     "capex.wind_off.srca.t4"
     ],
     "fom": [
      "fom.woff.us.lazard_lo",
@@ -752,8 +759,10 @@
    "gas": false,
    "pjm": {
     "capex": [
-     "capex.nuc.us.lazard_lo",
-     "capex.nuc.us.lazard_hi"
+     "capex.nuclear.pjme.t4",
+     "capex.nuclear.pjmw.t4",
+     "capex.nuclear.pjmc.t4",
+     "capex.nuclear.pjmd.t4"
     ],
     "fom": [
      "fom.nuc.us.lazard_lo",
@@ -767,8 +776,7 @@
    },
    "ercot": {
     "capex": [
-     "capex.nuc.us.lazard_lo",
-     "capex.nuc.us.lazard_hi"
+     "capex.nuclear.tre.t4"
     ],
     "fom": [
      "fom.nuc.us.lazard_lo",
@@ -782,8 +790,10 @@
    },
    "miso": {
     "capex": [
-     "capex.nuc.us.lazard_lo",
-     "capex.nuc.us.lazard_hi"
+     "capex.nuclear.misw.t4",
+     "capex.nuclear.misc.t4",
+     "capex.nuclear.mise.t4",
+     "capex.nuclear.miss.t4"
     ],
     "fom": [
      "fom.nuc.us.lazard_lo",
@@ -796,10 +806,7 @@
     "net": null
    },
    "caiso": {
-    "capex": [
-     "capex.nuc.us.lazard_lo",
-     "capex.nuc.us.lazard_hi"
-    ],
+    "capex": [],
     "fom": [
      "fom.nuc.us.lazard_lo",
      "fom.nuc.us.lazard_hi"
@@ -812,8 +819,7 @@
    },
    "nyiso": {
     "capex": [
-     "capex.nuc.us.lazard_lo",
-     "capex.nuc.us.lazard_hi"
+     "capex.nuclear.nyup.t4"
     ],
     "fom": [
      "fom.nuc.us.lazard_lo",
@@ -827,8 +833,7 @@
    },
    "isone": {
     "capex": [
-     "capex.nuc.us.lazard_lo",
-     "capex.nuc.us.lazard_hi"
+     "capex.nuclear.isne.t4"
     ],
     "fom": [
      "fom.nuc.us.lazard_lo",
@@ -841,10 +846,7 @@
     "net": null
    },
    "spp": {
-    "capex": [
-     "capex.nuc.us.lazard_lo",
-     "capex.nuc.us.lazard_hi"
-    ],
+    "capex": [],
     "fom": [
      "fom.nuc.us.lazard_lo",
      "fom.nuc.us.lazard_hi"
@@ -856,10 +858,7 @@
     "net": null
    },
    "serc": {
-    "capex": [
-     "capex.nuc.us.lazard_lo",
-     "capex.nuc.us.lazard_hi"
-    ],
+    "capex": [],
     "fom": [
      "fom.nuc.us.lazard_lo",
      "fom.nuc.us.lazard_hi"
@@ -2278,6 +2277,1398 @@
    "kind": "published",
    "tag": "Berkeley Lab (MISO)",
    "note": "Local adder, not in the breakeven."
+  },
+  "capex.ccgt.tre.t4": {
+   "id": "capex.ccgt.tre.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region TRE",
+   "value": 980,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.misw.t4": {
+   "id": "capex.ccgt.misw.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region MISW",
+   "value": 1122,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.misc.t4": {
+   "id": "capex.ccgt.misc.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region MISC",
+   "value": 1108,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.mise.t4": {
+   "id": "capex.ccgt.mise.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region MISE",
+   "value": 1124,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.miss.t4": {
+   "id": "capex.ccgt.miss.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region MISS",
+   "value": 1036,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.isne.t4": {
+   "id": "capex.ccgt.isne.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region ISNE",
+   "value": 1194,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.nycw.t4": {
+   "id": "capex.ccgt.nycw.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region NYCW",
+   "value": 1513,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.nyup.t4": {
+   "id": "capex.ccgt.nyup.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region NYUP",
+   "value": 1150,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.pjme.t4": {
+   "id": "capex.ccgt.pjme.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region PJME",
+   "value": 1196,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.pjmw.t4": {
+   "id": "capex.ccgt.pjmw.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region PJMW",
+   "value": 1055,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.pjmc.t4": {
+   "id": "capex.ccgt.pjmc.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region PJMC",
+   "value": 1325,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.pjmd.t4": {
+   "id": "capex.ccgt.pjmd.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region PJMD",
+   "value": 1098,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.srca.t4": {
+   "id": "capex.ccgt.srca.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region SRCA",
+   "value": 1011,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.srse.t4": {
+   "id": "capex.ccgt.srse.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region SRSE",
+   "value": 1020,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.srce.t4": {
+   "id": "capex.ccgt.srce.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region SRCE",
+   "value": 1050,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.spps.t4": {
+   "id": "capex.ccgt.spps.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region SPPS",
+   "value": 1003,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.sppc.t4": {
+   "id": "capex.ccgt.sppc.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region SPPC",
+   "value": 1064,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.sppn.t4": {
+   "id": "capex.ccgt.sppn.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region SPPN",
+   "value": 1012,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.cano.t4": {
+   "id": "capex.ccgt.cano.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region CANO",
+   "value": 1280,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ccgt.caso.t4": {
+   "id": "capex.ccgt.caso.t4",
+   "label": "Overnight capital cost, combined cycle, single-shaft, EMM region CASO",
+   "value": 1252,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.tre.t4": {
+   "id": "capex.ct.tre.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region TRE",
+   "value": 1033,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.misw.t4": {
+   "id": "capex.ct.misw.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region MISW",
+   "value": 1212,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.misc.t4": {
+   "id": "capex.ct.misc.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region MISC",
+   "value": 1188,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.mise.t4": {
+   "id": "capex.ct.mise.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region MISE",
+   "value": 1210,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.miss.t4": {
+   "id": "capex.ct.miss.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region MISS",
+   "value": 1101,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.isne.t4": {
+   "id": "capex.ct.isne.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region ISNE",
+   "value": 1287,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.nycw.t4": {
+   "id": "capex.ct.nycw.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region NYCW",
+   "value": 1585,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.nyup.t4": {
+   "id": "capex.ct.nyup.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region NYUP",
+   "value": 1240,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.pjme.t4": {
+   "id": "capex.ct.pjme.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region PJME",
+   "value": 1131,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.pjmw.t4": {
+   "id": "capex.ct.pjmw.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region PJMW",
+   "value": 1408,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.pjmc.t4": {
+   "id": "capex.ct.pjmc.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region PJMC",
+   "value": 1272,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.pjmd.t4": {
+   "id": "capex.ct.pjmd.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region PJMD",
+   "value": 1170,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.srca.t4": {
+   "id": "capex.ct.srca.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region SRCA",
+   "value": 1082,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.srse.t4": {
+   "id": "capex.ct.srse.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region SRSE",
+   "value": 1086,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.srce.t4": {
+   "id": "capex.ct.srce.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region SRCE",
+   "value": 1124,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.spps.t4": {
+   "id": "capex.ct.spps.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region SPPS",
+   "value": 1069,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.sppc.t4": {
+   "id": "capex.ct.sppc.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region SPPC",
+   "value": 1135,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.sppn.t4": {
+   "id": "capex.ct.sppn.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region SPPN",
+   "value": 1093,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.cano.t4": {
+   "id": "capex.ct.cano.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region CANO",
+   "value": 1345,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.ct.caso.t4": {
+   "id": "capex.ct.caso.t4",
+   "label": "Overnight capital cost, industrial frame combustion turbine, EMM region CASO",
+   "value": 1315,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.tre.t4": {
+   "id": "capex.solar.tre.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region TRE",
+   "value": 1342,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.misw.t4": {
+   "id": "capex.solar.misw.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region MISW",
+   "value": 1426,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.misc.t4": {
+   "id": "capex.solar.misc.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region MISC",
+   "value": 1430,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.mise.t4": {
+   "id": "capex.solar.mise.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region MISE",
+   "value": 1428,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.miss.t4": {
+   "id": "capex.solar.miss.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region MISS",
+   "value": 1385,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.isne.t4": {
+   "id": "capex.solar.isne.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region ISNE",
+   "value": 1466,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.nycw.t4": {
+   "id": "capex.solar.nycw.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region NYCW",
+   "value": 1885,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.nyup.t4": {
+   "id": "capex.solar.nyup.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region NYUP",
+   "value": 1579,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.pjme.t4": {
+   "id": "capex.solar.pjme.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region PJME",
+   "value": 1623,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.pjmw.t4": {
+   "id": "capex.solar.pjmw.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region PJMW",
+   "value": 1738,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.pjmc.t4": {
+   "id": "capex.solar.pjmc.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region PJMC",
+   "value": 1583,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.pjmd.t4": {
+   "id": "capex.solar.pjmd.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region PJMD",
+   "value": 1754,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.srca.t4": {
+   "id": "capex.solar.srca.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region SRCA",
+   "value": 1378,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.srse.t4": {
+   "id": "capex.solar.srse.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region SRSE",
+   "value": 1381,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.srce.t4": {
+   "id": "capex.solar.srce.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region SRCE",
+   "value": 1395,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.spps.t4": {
+   "id": "capex.solar.spps.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region SPPS",
+   "value": 1367,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.sppc.t4": {
+   "id": "capex.solar.sppc.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region SPPC",
+   "value": 1409,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.sppn.t4": {
+   "id": "capex.solar.sppn.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region SPPN",
+   "value": 1387,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.cano.t4": {
+   "id": "capex.solar.cano.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region CANO",
+   "value": 1949,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.solar.caso.t4": {
+   "id": "capex.solar.caso.t4",
+   "label": "Overnight capital cost, solar PV with single-axis tracking, EMM region CASO",
+   "value": 1920,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.tre.t4": {
+   "id": "capex.bess.tre.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region TRE",
+   "value": 1500,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.misw.t4": {
+   "id": "capex.bess.misw.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region MISW",
+   "value": 1519,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.misc.t4": {
+   "id": "capex.bess.misc.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region MISC",
+   "value": 1589,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.mise.t4": {
+   "id": "capex.bess.mise.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region MISE",
+   "value": 1535,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.miss.t4": {
+   "id": "capex.bess.miss.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region MISS",
+   "value": 1570,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.isne.t4": {
+   "id": "capex.bess.isne.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region ISNE",
+   "value": 1593,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.nycw.t4": {
+   "id": "capex.bess.nycw.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region NYCW",
+   "value": 1698,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.nyup.t4": {
+   "id": "capex.bess.nyup.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region NYUP",
+   "value": 1550,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.pjme.t4": {
+   "id": "capex.bess.pjme.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region PJME",
+   "value": 1565,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.pjmw.t4": {
+   "id": "capex.bess.pjmw.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region PJMW",
+   "value": 1513,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.pjmc.t4": {
+   "id": "capex.bess.pjmc.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region PJMC",
+   "value": 1626,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.pjmd.t4": {
+   "id": "capex.bess.pjmd.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region PJMD",
+   "value": 1538,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.srca.t4": {
+   "id": "capex.bess.srca.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region SRCA",
+   "value": 1570,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.srse.t4": {
+   "id": "capex.bess.srse.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region SRSE",
+   "value": 1531,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.srce.t4": {
+   "id": "capex.bess.srce.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region SRCE",
+   "value": 1564,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.spps.t4": {
+   "id": "capex.bess.spps.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region SPPS",
+   "value": 1504,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.sppc.t4": {
+   "id": "capex.bess.sppc.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region SPPC",
+   "value": 1529,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.sppn.t4": {
+   "id": "capex.bess.sppn.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region SPPN",
+   "value": 1503,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.cano.t4": {
+   "id": "capex.bess.cano.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region CANO",
+   "value": 1646,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.bess.caso.t4": {
+   "id": "capex.bess.caso.t4",
+   "label": "Overnight capital cost, four-hour battery storage, EMM region CASO",
+   "value": 1650,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.tre.t4": {
+   "id": "capex.wind_on.tre.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region TRE",
+   "value": 1562,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.misw.t4": {
+   "id": "capex.wind_on.misw.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region MISW",
+   "value": 1693,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.misc.t4": {
+   "id": "capex.wind_on.misc.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region MISC",
+   "value": 1592,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.mise.t4": {
+   "id": "capex.wind_on.mise.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region MISE",
+   "value": 1704,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.miss.t4": {
+   "id": "capex.wind_on.miss.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region MISS",
+   "value": 1516,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.isne.t4": {
+   "id": "capex.wind_on.isne.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region ISNE",
+   "value": 2205,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.nycw.t4": {
+   "id": "capex.wind_on.nycw.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region NYCW",
+   "value": 2383,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.nyup.t4": {
+   "id": "capex.wind_on.nyup.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region NYUP",
+   "value": 2445,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.pjme.t4": {
+   "id": "capex.wind_on.pjme.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region PJME",
+   "value": 2203,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.pjmw.t4": {
+   "id": "capex.wind_on.pjmw.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region PJMW",
+   "value": 1633,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.pjmc.t4": {
+   "id": "capex.wind_on.pjmc.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region PJMC",
+   "value": 2261,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_on.pjmd.t4": {
+   "id": "capex.wind_on.pjmd.t4",
+   "label": "Overnight capital cost, onshore wind, EMM region PJMD",
+   "value": 2378,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.tre.t4": {
+   "id": "capex.wind_off.tre.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region TRE",
+   "value": 3526,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.misw.t4": {
+   "id": "capex.wind_off.misw.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region MISW",
+   "value": 3895,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.mise.t4": {
+   "id": "capex.wind_off.mise.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region MISE",
+   "value": 3818,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.isne.t4": {
+   "id": "capex.wind_off.isne.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region ISNE",
+   "value": 4072,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.nycw.t4": {
+   "id": "capex.wind_off.nycw.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region NYCW",
+   "value": 4886,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.nyup.t4": {
+   "id": "capex.wind_off.nyup.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region NYUP",
+   "value": 3894,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.pjme.t4": {
+   "id": "capex.wind_off.pjme.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region PJME",
+   "value": 4021,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.pjmw.t4": {
+   "id": "capex.wind_off.pjmw.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region PJMW",
+   "value": 3655,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.pjmc.t4": {
+   "id": "capex.wind_off.pjmc.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region PJMC",
+   "value": 4419,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.pjmd.t4": {
+   "id": "capex.wind_off.pjmd.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region PJMD",
+   "value": 3775,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.srca.t4": {
+   "id": "capex.wind_off.srca.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region SRCA",
+   "value": 3754,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.cano.t4": {
+   "id": "capex.wind_off.cano.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region CANO",
+   "value": 4421,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.wind_off.caso.t4": {
+   "id": "capex.wind_off.caso.t4",
+   "label": "Overnight capital cost, offshore wind, EMM region CASO",
+   "value": 4390,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.tre.t4": {
+   "id": "capex.nuclear.tre.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region TRE",
+   "value": 7866,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.misw.t4": {
+   "id": "capex.nuclear.misw.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region MISW",
+   "value": 8344,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.misc.t4": {
+   "id": "capex.nuclear.misc.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region MISC",
+   "value": 8971,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.mise.t4": {
+   "id": "capex.nuclear.mise.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region MISE",
+   "value": 8518,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.miss.t4": {
+   "id": "capex.nuclear.miss.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region MISS",
+   "value": 8625,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.isne.t4": {
+   "id": "capex.nuclear.isne.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region ISNE",
+   "value": 9165,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.nyup.t4": {
+   "id": "capex.nuclear.nyup.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region NYUP",
+   "value": 8575,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.pjme.t4": {
+   "id": "capex.nuclear.pjme.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region PJME",
+   "value": 8898,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.pjmw.t4": {
+   "id": "capex.nuclear.pjmw.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region PJMW",
+   "value": 8195,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.pjmc.t4": {
+   "id": "capex.nuclear.pjmc.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region PJMC",
+   "value": 9792,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
+  },
+  "capex.nuclear.pjmd.t4": {
+   "id": "capex.nuclear.pjmd.t4",
+   "label": "Overnight capital cost, large light water reactor, EMM region PJMD",
+   "value": 8366,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026: Electricity Market Module, Table 4",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026 Table 4",
+   "note": "EIA AEO 2026 Table 4, total overnight capital costs by EMM region (2025 dollars per kW, includes regional multipliers)"
   }
  },
  "markets": {
