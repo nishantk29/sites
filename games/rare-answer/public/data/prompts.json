@@ -3129,14 +3129,6 @@
           "tier": 6
         },
         {
-          "a": "Bambara groundnut",
-          "tier": 6
-        },
-        {
-          "a": "Engkilili",
-          "tier": 6
-        },
-        {
           "a": "Pracaxi",
           "tier": 6
         },
@@ -9800,10 +9792,6 @@
           "tier": 6
         },
         {
-          "a": "Sossusvlei",
-          "tier": 6
-        },
-        {
           "a": "Hamadah",
           "tier": 6
         },
@@ -11031,14 +11019,6 @@
         },
         {
           "a": "Pala",
-          "tier": 5
-        },
-        {
-          "a": "Taraxo",
-          "tier": 6
-        },
-        {
-          "a": "Eton fives",
           "tier": 6
         },
         {
@@ -11046,15 +11026,11 @@
           "tier": 6
         },
         {
-          "a": "Raquette",
-          "tier": 6
-        },
-        {
-          "a": "Rebound ball",
-          "tier": 6
-        },
-        {
           "a": "Frontenis",
+          "tier": 6
+        },
+        {
+          "a": "Paleta",
           "tier": 6
         }
       ]
@@ -13852,7 +13828,7 @@
           "tier": 6
         },
         {
-          "a": "Intercal",
+          "a": "INTERCAL",
           "tier": 6
         },
         {
@@ -16705,15 +16681,7 @@
           "tier": 5
         },
         {
-          "a": "Lipoic acid",
-          "tier": 5
-        },
-        {
           "a": "Ergocalciferol",
-          "tier": 5
-        },
-        {
-          "a": "Lycopene",
           "tier": 5
         },
         {
@@ -16721,23 +16689,23 @@
           "tier": 6
         },
         {
-          "a": "Pangamic acid",
+          "a": "Pyridoxal",
           "tier": 6
         },
         {
-          "a": "Carnitine",
+          "a": "Nicotinamide",
           "tier": 6
         },
         {
-          "a": "Orotic acid",
+          "a": "Tocotrienol",
           "tier": 6
         },
         {
-          "a": "Para-aminobenzoic acid",
+          "a": "Menadione",
           "tier": 6
         },
         {
-          "a": "Ubiquinone",
+          "a": "Pyridoxamine",
           "tier": 6
         }
       ]
@@ -16822,10 +16790,6 @@
           "tier": 3
         },
         {
-          "a": "Freon",
-          "tier": 3
-        },
-        {
           "a": "Chlorofluorocarbon",
           "alias": [
             "CFC"
@@ -16841,18 +16805,6 @@
           "tier": 4
         },
         {
-          "a": "Acetylene",
-          "tier": 4
-        },
-        {
-          "a": "Propane",
-          "tier": 4
-        },
-        {
-          "a": "Butane",
-          "tier": 4
-        },
-        {
           "a": "Nitric oxide",
           "tier": 5
         },
@@ -16861,19 +16813,7 @@
           "tier": 5
         },
         {
-          "a": "Deuterium",
-          "tier": 5
-        },
-        {
           "a": "Krypton-85",
-          "tier": 5
-        },
-        {
-          "a": "Iodine vapour",
-          "tier": 5
-        },
-        {
-          "a": "Ethane",
           "tier": 5
         },
         {
@@ -16897,8 +16837,12 @@
           "tier": 6
         },
         {
-          "a": "Hydroxyl radical",
-          "tier": 6
+          "a": "Sulfur hexafluoride",
+          "tier": 5
+        },
+        {
+          "a": "Methyl chloride",
+          "tier": 4
         }
       ]
     },
@@ -19062,27 +19006,27 @@
           "tier": 5
         },
         {
-          "a": "Ikigai",
-          "tier": 6
-        },
-        {
-          "a": "Wabi-sabi",
-          "tier": 6
-        },
-        {
-          "a": "Dolce far niente",
-          "tier": 6
-        },
-        {
-          "a": "Kilig",
-          "tier": 6
-        },
-        {
           "a": "Fernweh",
           "tier": 6
         },
         {
-          "a": "Litost",
+          "a": "Lassitude",
+          "tier": 6
+        },
+        {
+          "a": "Trepidation",
+          "tier": 6
+        },
+        {
+          "a": "Exuberance",
+          "tier": 6
+        },
+        {
+          "a": "Remorse",
+          "tier": 6
+        },
+        {
+          "a": "Rapture",
           "tier": 6
         }
       ]
