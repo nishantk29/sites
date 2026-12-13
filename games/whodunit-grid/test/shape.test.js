@@ -14,8 +14,11 @@ test('the 404 sends people home', () => {
 test('follows the system colour scheme with no toggle', () => {
   const css = read('public/styles.css');
   // The kit's top bar carries the theme toggle (the spec asks for it); the game's own code has none.
-  const all = `${read('public/js/app.js')}\n${read('public/js/engine.js')}\n${css}`;
+  const all = `${read('public/js/app.js')}\n${read('public/js/engine.js')}`;
   assert.match(css, /prefers-color-scheme:\s*dark/);
+  // The kit's toggle sets data-theme on <html>; the game's CSS must follow it, not only the system setting.
+  assert.match(css, /:root\[data-theme="dark"\]/);
+  assert.match(css, /:root:not\(\[data-theme="light"\]\)/);
   assert.match(read('public/index.html'), /color-scheme" content="light dark"/);
   assert.doesNotMatch(all, /dark mode|theme toggle|data-theme/i);
 });
