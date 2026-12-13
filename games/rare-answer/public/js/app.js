@@ -314,7 +314,7 @@ function finish() {
 // showResult takes a played record (tiers and points) or a finished session (with the prompt text it was played with).
 function showResult(rec) {
   if (!rec) return toHome();
-  const results = rec.results || rec.tiers.map((tier, i) => ({ tier, points: rec.points[i] }));
+  const results = rec.results || rec.tiers.map((tier, i) => ({ tier, points: rec.points[i], status: rec.unlisted?.[i] ? 'unlisted' : undefined }));
   const total = D.total(results);
   const isPractice = rec.mode === 'practice';
   const sharing = D.shareText({ mode: isPractice ? 'practice' : 'daily', date: rec.date, results });
@@ -336,7 +336,8 @@ function showResult(rec) {
   const tiers = h('ol', { class: 'rare-tiers', 'aria-label': 'Points per prompt' },
     results.map((r, i) => h('li', { class: 'rare-tier' },
       h('span', { class: 'rare-tier__n' }, String(i + 1)),
-      h('span', { class: 'rare-tier__pts' }, String(r.points)))));
+      h('span', { class: 'rare-tier__name' }, D.tierLabel(r.tier, r.status === 'unlisted')),
+      h('span', { class: 'rare-tier__pts' }, POINTS_WORD(r.points)))));
   const rows = results.filter((r) => r.text).map((r) => h('li', { class: 'rare-row' },
     h('p', { class: 'f-text rare-row__prompt' }, r.text),
     h('p', { class: 'f-text' }, r.answer ? `${r.answer}: ${TIER_NAME(r.tier, r.status)}, ${POINTS_WORD(r.points)}` : `No answer: 0 points`)));
