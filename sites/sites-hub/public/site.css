@@ -6,7 +6,7 @@
 .page>main{display:grid;gap:var(--section-gap)}
 
 /* hero: the page's one accent surface and its one standout moment */
-.hero{display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0 var(--s1) var(--s1) 0;background:var(--accent);color:var(--accent-ink);
+.hero{display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0;background:var(--accent);color:var(--accent-ink);
   border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
 .hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
 .hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:30ch;text-wrap:balance}

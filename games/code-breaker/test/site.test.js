@@ -118,7 +118,7 @@ test('phone first: 44px tap targets everywhere, 52px primary, one primary per sc
 
 test('390px: nothing can force horizontal overflow', () => {
   assert.match(css, /body\{[^}]*overflow-x:hidden/);
-  assert.match(css, /\.cb-main\{[^}]*max-width:34rem/);
+  assert.match(css, /\.cb-main\{[^}]*width:min\(var\(--f-maxw\),100% - 2 \* var\(--f-margin\)\)/); // the page container, as the header and footer
   assert.match(index, /width=device-width, initial-scale=1, viewport-fit=cover/);
   assert.match(css, /\.tray\{[^}]*margin:0 calc\(-1 \* var\(--f-s4\)\)/);
   assert.match(read('public/family.css'), /\.f-header--std \.f-header-title\{[^}]*white-space:nowrap[^}]*text-overflow:ellipsis/);

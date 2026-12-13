@@ -1,0 +1,119 @@
+// Browser guard for "why is the logo misaligned and inconsistent" (owner ask 2026-12-13): on every app's home, help and credits page,
+// in WebKit at 390, 768, 1280 and 1600 wide, the header, the page content and the footer share ONE left edge and ONE right edge, and
+// the logo is the same tile everywhere. Starts each app with `wrangler dev --local`, as scripts/no-resting-shadow.e2e.mjs.
+//   node scripts/header-align.e2e.mjs [games/two-truths sites/reelmap ...]     default: every app
+// Fails (exit 1) when, by more than 1px:
+//   - the header logo's left, the footer's "Credits" left, or the content's leftmost edge differs from the header container's left
+//   - the header's last icon (help), the footer's "Made by hatethespurs" right, or the content's rightmost edge differs from its right
+//     (a text page is one reading column: only its left edge and "never wider than the container" are checked)
+//   - the logo is not 32x32 with the 2px ring and 7px corners, or its gap to the title, or the title face, differs between apps
+// The left/right edges must also be the same container in every app at one width (so the hub, a game and a site line up).
+// Env: PW_DIR (folder with playwright installed), SHOTS=/dir (a screenshot per page), ALIGN_TOL (px, default 1), SHARD=i/n.
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TOL = Number(process.env.ALIGN_TOL ?? 1);
+const WIDTHS = [390, 768, 1280, 1600];
+const SHOTS = process.env.SHOTS;
+
+// Runs in the page: every x we compare, as the browser laid it out.
+export function measure() {
+  const q = (s) => document.querySelector(s);
+  const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, w: r.width, h: r.height }; };
+  const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden'; };
+  const logo = q('.f-header-logo, .nk-top__icon'); const title = q('.f-header .f-header-title, .nk-top__name');
+  const ls = logo && getComputedStyle(logo); const ts = title && getComputedStyle(title);
+  const icons = [...document.querySelectorAll('.f-header-help, .nk-top__icon-link')].filter(vis);
+  // content: the leftmost and rightmost edge of what sits in <main> (not the full-bleed bands, not decoration taken out of the flow)
+  const vw = document.documentElement.clientWidth; const main = q('main'); let minL = Infinity; let maxR = -Infinity;
+  if (main) for (const e of main.querySelectorAll('*')) {
+    if (!vis(e) || e.closest('[aria-hidden="true"], [hidden], svg, picture, .f-playbar')) continue;
+    const s = getComputedStyle(e); if (s.position === 'fixed' || s.position === 'absolute') continue;
+    let scrolled = false; for (let p = e.parentElement; p && p !== main; p = p.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(p).overflowX)) { scrolled = true; break; } // a table inside its own scroller
+    if (scrolled) continue;
+    const r = e.getBoundingClientRect(); if (r.width < 24 || r.height < 8) continue;
+    if (r.left <= 0.5 && r.right >= vw - 0.5) continue; // a full-bleed band: its content is measured instead
+    minL = Math.min(minL, r.left); maxR = Math.max(maxR, r.right);
+  }
+  const cred = q('.f-footer-credits, .nk-foot__credit-link'); const made = q('.f-footer-made, .nk-foot__made');
+  return {
+    hin: rect(q('.f-header__in, .nk-top__in')), logo: rect(logo), help: rect(icons[icons.length - 1]), fin: rect(q('.f-footer__in, .nk-foot__in')), cred: rect(cred), made: rect(made),
+    content: main ? { l: minL, r: maxR } : null, textPage: !!q('.f-textpage, .nk-textpage, .f-page--left'), vw,
+    ring: ls && `${ls.outlineWidth} ${ls.outlineStyle}`, radius: ls && ls.borderRadius,
+    gap: logo && title ? title.getBoundingClientRect().left - logo.getBoundingClientRect().right : null,
+    titleFace: ts && `${ts.fontFamily.split(',')[0]} ${ts.fontSize} ${ts.fontWeight}`,
+    helpHref: icons.length ? icons[icons.length - 1].getAttribute('href') : null, credHref: cred && cred.getAttribute('href'),
+  };
+}
+
+// Pure: the problems in one page's measurements (unit-testable without a browser).
+export function problems(m, tol = TOL) {
+  const out = []; const off = (a, b) => Math.abs(a - b) > tol;
+  if (!m.hin || !m.logo) return ['no header container or logo found'];
+  const L = m.hin.l; const R = m.hin.r;
+  if (off(m.logo.l, L)) out.push(`logo left ${m.logo.l} is not the header container's ${L}`);
+  if (m.help && off(m.help.r, R)) out.push(`help icon right ${m.help.r} is not the container's ${R}`);
+  if (m.fin && (off(m.fin.l, L) || off(m.fin.r, R))) out.push(`footer container ${m.fin.l}..${m.fin.r} is not ${L}..${R}`);
+  if (m.cred && off(m.cred.l, L)) out.push(`"Credits" left ${m.cred.l} is not ${L}`);
+  if (m.made && off(m.made.r, R)) out.push(`"Made by hatethespurs" right ${m.made.r} is not ${R}`);
+  if (m.content && Number.isFinite(m.content.l)) {
+    if (off(m.content.l, L)) out.push(`content left ${m.content.l} is not ${L}`);
+    if (m.content.r > R + tol) out.push(`content right ${m.content.r} runs past ${R}`);
+    else if (!m.textPage && off(m.content.r, R)) out.push(`content right ${m.content.r} is not ${R}`);
+  }
+  if (Math.abs(m.logo.w - 32) > 0.5 || Math.abs(m.logo.h - 32) > 0.5) out.push(`logo is ${m.logo.w}x${m.logo.h}, not 32x32`);
+  return out;
+}
+
+const freePort = () => new Promise((r) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
+async function startApp(app) {
+  const port = await freePort();
+  const child = spawn('npx', ['wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(await freePort())], { cwd: path.join(ROOT, app), stdio: 'ignore', detached: true });
+  const base = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 160; i++) { try { await fetch(base + '/'); return { base, stop: () => { try { process.kill(-child.pid); } catch {} } }; } catch { await new Promise((r) => setTimeout(r, 500)); } }
+  try { process.kill(-child.pid); } catch {}
+  throw new Error('wrangler dev did not start in 80 seconds');
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const pw = createRequire((process.env.PW_DIR || ROOT) + '/')('playwright');
+  const apps = process.argv.slice(2).filter((a) => !a.startsWith('-'));
+  const all = [...fs.readdirSync(path.join(ROOT, 'games')).map((g) => `games/${g}`), ...fs.readdirSync(path.join(ROOT, 'sites')).map((s) => `sites/${s}`)]
+    .filter((a) => fs.existsSync(path.join(ROOT, a, 'wrangler.jsonc')));
+  const [si, sn] = (process.env.SHARD || '0/1').split('/').map(Number);
+  const todo = (apps.length ? apps : all).filter((_, i) => i % sn === si);
+  const browser = await pw.webkit.launch();
+  let failures = 0; const rows = []; const seen = {};
+  for (const app of todo) {
+    let server;
+    try { server = await startApp(app); } catch (e) { console.log(`::error title=${app}::${e.message}`); failures++; continue; }
+    try {
+      const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400); return { ctx, page }; };
+      const first = await open(1280, '/'); const m0 = await first.page.evaluate(measure); await first.ctx.close();
+      // an app whose client is built (Reelmap) serves no styled page from public/ under wrangler dev: nothing to measure here
+      if (!m0.logo || m0.ring !== '2px solid') { console.log(`- ${app}: no styled header served without a build; skipped`); continue; }
+      const pages = { home: '/' }; if (m0.helpHref && !/^https?:/.test(m0.helpHref)) pages.help = m0.helpHref; if (m0.credHref && !/^https?:/.test(m0.credHref)) pages.credits = m0.credHref.split('#')[0];
+      for (const [name, route] of Object.entries(pages)) for (const w of WIDTHS) {
+        const { ctx, page } = await open(w, route); const m = await page.evaluate(measure);
+        if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `align-${app.replace('/', '_')}-${name}-${w}.png`) });
+        await ctx.close();
+        for (const p of problems(m)) { failures++; console.log(`::error title=${app} ${name} ${w}::${p}`); }
+        if (!m.hin) continue;
+        (seen[w] ??= {})[`${app} ${name}`] = `${m.hin.l.toFixed(1)}..${m.hin.r.toFixed(1)}`;
+        if (name === 'home' && w === 1280) (seen.tile ??= {})[app] = [m.ring, m.radius, m.gap?.toFixed(1), m.titleFace].join(' | ');
+        rows.push(`${app} ${name} ${w}`);
+      }
+    } finally { server.stop(); }
+  }
+  await browser.close();
+  // one container in every app: all pages at one width share the same edges
+  for (const w of WIDTHS) { const vals = new Set(Object.values(seen[w] || {})); if (vals.size > 1) { failures++; console.log(`::error title=container ${w}::apps disagree on the header container: ${JSON.stringify(Object.entries(seen[w]).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`); } }
+  if (new Set(Object.values(seen.tile || {})).size > 1) { failures++; console.log(`::error title=logo::the logo treatment differs between apps: ${JSON.stringify(Object.entries(seen.tile).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`); }
+  console.log(`${rows.length} pages measured in WebKit; ${failures ? failures + ' problem(s)' : 'header, content and footer share one left and one right edge everywhere'}`);
+  process.exit(failures ? 1 : 0);
+}

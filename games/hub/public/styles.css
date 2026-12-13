@@ -30,7 +30,7 @@ button:disabled{opacity:.5;cursor:default}
 /* page: one column on phones; from 64rem a left rail (headline, search, filters) beside the shelf. Both start on the
    same top line, so the first screen shows games. */
 /* width:100% matters: the kit makes the body a flex column (.f-std:has(> .f-footer--game)), which would shrink the page to its content */
-:root{--f-maxw:76rem}
+/* the container is the kit's --f-maxw, as every other app's header, content and footer (scripts/header-align.e2e.mjs) */
 .wrap{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:0}
 .page{display:grid;gap:var(--f-s5);padding-top:var(--f-page-top)}
 /* a laptop: the headline and the search sit in one band over the shelf, so the games start high on the page */

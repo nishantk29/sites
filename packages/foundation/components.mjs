@@ -67,13 +67,13 @@ const VARS = {
   'f-': {
     ink: 'var(--f-ink)', bg: 'var(--f-bg)', muted: 'var(--f-muted)', wash: 'var(--f-wash)',
     s1: 'var(--f-s1)', s2: 'var(--f-s2)', s3: 'var(--f-s3)', s4: 'var(--f-s4)', s5: 'var(--f-s5)',
-    margin: 'var(--f-margin)', 'page-top': 'var(--f-page-top)', 'page-bottom': 'var(--f-page-bottom)', 'section-gap': 'var(--f-section-gap)',
+    margin: 'var(--f-margin)', maxw: 'var(--f-maxw)', 'page-top': 'var(--f-page-top)', 'page-bottom': 'var(--f-page-bottom)', 'section-gap': 'var(--f-section-gap)',
     tap: 'var(--f-tap)', col: 'var(--f-col)', radius: 'var(--f-r-inset)', 'border-w': 'var(--f-border)', 'control-h': 'var(--f-btn-h)',
   },
   'nk-': {
     ink: 'var(--ink)', bg: 'var(--bg)', muted: 'var(--ink-3)', wash: 'color-mix(in srgb, var(--ink) 7%, var(--bg))',
     s1: 'var(--s1)', s2: 'var(--s2)', s3: 'var(--s3)', s4: 'var(--s4)', s5: 'var(--s5)',
-    margin: 'var(--margin)', 'page-top': 'var(--page-top)', 'page-bottom': 'var(--page-bottom)', 'section-gap': 'var(--section-gap)',
+    margin: 'var(--margin)', maxw: 'var(--maxw)', 'page-top': 'var(--page-top)', 'page-bottom': 'var(--page-bottom)', 'section-gap': 'var(--section-gap)',
     tap: 'var(--tap)', col: '40rem', radius: 'var(--r-control)', 'border-w': 'var(--line)', 'control-h': 'var(--control-h)',
   },
 };
@@ -135,9 +135,9 @@ const TEMPLATE = `
 .$psearch__input::-webkit-search-decoration{-webkit-appearance:none}
 .$psearch__btn{flex:none;height:$control-h;min-height:$control-h;box-shadow:none}
 
-/* text page (help, credits, about, methodology, 404): one column; each heading grouped with its text (12px), a section
+/* text page (help, credits, about, methodology, 404): one column, its left edge on the page container's (the logo, the footer's Credits); each heading grouped with its text (12px), a section
    gap between groups, a medium gap (24px) under the h1. One body size; examples go in a callout, never smaller text. */
-.$ptextpage{box-sizing:border-box;width:min($col,100% - 2 * $margin);margin-inline:auto;padding:$page-top 0 $page-bottom;
+.$ptextpage{box-sizing:border-box;width:min($col,100% - 2 * $margin);margin-left:max($margin,calc((100% - $maxw) / 2));margin-right:auto;padding:$page-top 0 $page-bottom;
   display:flex;flex-direction:column;font-size:$fs-body;line-height:$lh-body}
 .$ptextpage > *{margin:0}
 .$ptextpage > * + *{margin-top:$section-gap}
