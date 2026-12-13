@@ -13,7 +13,7 @@
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
-  padding: var(--f-s1);
+  padding: 4px;
   min-width: 44px;
   min-height: 44px;
   border: 3px solid var(--ct-ink);
@@ -31,7 +31,7 @@
 .ct-card:focus-visible { outline: 3px solid var(--f-accent); outline-offset: 2px; }
 .ct-card:hover, .ct-card:active { box-shadow: 4px 4px 0 var(--ct-ink); }
 .ct-card:active { transform: scale(0.97); }
-.ct-card--selected { transform: translateY(-12px); box-shadow: inset 0 0 0 3px var(--ct-ink); }
+.ct-card--selected { transform: translateY(-12px); }
 .ct-card--static { cursor: default; }
 .ct-card--back {
   background: var(--f-wash);
@@ -48,7 +48,7 @@
 /* the hand: an absolutely placed fan inside a relative box */
 .ct-hand { position: relative; width: 100%; }
 
-.ct-pile { display: grid; gap: var(--f-s2); justify-items: start; }
+.ct-pile { display: grid; gap: 8px; justify-items: start; }
 .ct-pile__label, .ct-pile__empty { margin: 0; font-size: 15px; }
 .ct-pile__slot { position: relative; width: 64px; height: 96px; }
 .ct-pile__slot .ct-card { position: absolute; left: 0; top: 0; width: 64px; height: 96px; }
@@ -56,15 +56,16 @@
 
 /* curtain: one panel, one primary action */
 .ct-curtain {
-  display: grid; gap: var(--f-s4); justify-items: center; text-align: center;
-  padding: var(--f-s6) var(--f-s4); border: 3px solid var(--f-ink); border-radius: 4px;
+  display: grid; gap: 16px; justify-items: center; text-align: center;
+  padding: 32px 16px; border: 3px solid var(--f-ink); border-radius: 4px;
   background: var(--f-bg);
 }
 .ct-curtain__title { margin: 0; font-size: 28px; line-height: 1.15; }
 .ct-curtain__note { margin: 0; font-size: 17px; }
 .ct-curtain__go {
-  min-height: 52px; padding: 0 var(--f-s5); border: 3px solid var(--f-accent); border-radius: 4px;
-  background: var(--f-accent); color: var(--f-on-accent); font: inherit; font-size: 17px; font-weight: 700;
+  --ct-on-accent: #1B1410; /* ink on the amber accent in both themes (white on amber fails contrast) */
+  min-height: 52px; padding: 0 24px; border: 3px solid var(--f-accent); border-radius: 4px;
+  background: var(--f-accent); color: var(--ct-on-accent); font: inherit; font-size: 17px; font-weight: 700;
   cursor: pointer;
 }
 .ct-curtain__go:hover, .ct-curtain__go:active { box-shadow: 4px 4px 0 var(--f-ink); }
