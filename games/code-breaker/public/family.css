@@ -508,6 +508,8 @@
 .f-textpage__section > *{margin:0}
 .f-textpage p,.f-textpage li{font-size:var(--f-fs-body);line-height:var(--f-lh-body)}
 .f-textpage ul,.f-textpage ol{display:grid;gap:var(--f-s2);margin:0;padding:0 0 0 var(--f-s5)}
+/* links in lists (credits, sources) are tap targets: 44px tall, the text after them stays on the baseline */
+.f-textpage li > a{display:inline-flex;align-items:center;min-height:var(--f-tap)}
 .f-callout{box-sizing:border-box;padding:var(--f-s4);border-radius:var(--f-r-inset);background:var(--f-wash);font-size:var(--f-fs-body);line-height:var(--f-lh-body)}
 
 /* 404: the text page, with one primary button home and the family under it */

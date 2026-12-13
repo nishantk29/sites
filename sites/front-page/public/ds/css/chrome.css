@@ -116,6 +116,8 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-textpage__section > *{margin:0}
 .nk-textpage p,.nk-textpage li{font-size:var(--nk-fs-body);line-height:var(--nk-lh-body)}
 .nk-textpage ul,.nk-textpage ol{display:grid;gap:var(--s2);margin:0;padding:0 0 0 var(--s5)}
+/* links in lists (credits, sources) are tap targets: 44px tall, the text after them stays on the baseline */
+.nk-textpage li > a{display:inline-flex;align-items:center;min-height:var(--tap)}
 .nk-callout{box-sizing:border-box;padding:var(--s4);border-radius:var(--r-control);background:color-mix(in srgb, var(--ink) 7%, var(--bg));font-size:var(--nk-fs-body);line-height:var(--nk-lh-body)}
 
 /* 404: the text page, with one primary button home and the family under it */
