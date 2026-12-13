@@ -91,12 +91,13 @@ console.log('public/index.html and public/404.html', sites.length, 'sites');
 // The JSON's note field is a maintainer's note (file paths, review state), so the public page shows only the lists.
 const credits = JSON.parse(fs.readFileSync('../../docs/credits.json', 'utf8')).apps.filter((a) => a.app.startsWith('sites/'));
 const link = (name, href) => href ? `<a href="${esc(href)}">${esc(name)}</a>` : esc(name);
+// A credits entry with "hidden": true (an app the owner has not approved yet) is kept in the page so its footer link has a target, but not shown.
 const creditItem = (a) => {
   const slug = a.app.slice('sites/'.length);
   const inspired = a.inspiredBy.map((i) => `<li>${link(i.name, i.url)}${i.by ? `, ${esc(i.by)}` : ''}</li>`).join('');
   const reused = a.reusedCode.map((r) => `<li>${link(r.name, r.url)}, ${esc(r.licence)}</li>`).join('');
   const group = (head, items) => (items ? `<div class="credit__group"><h3>${head}</h3><ul>${items}</ul></div>` : '');
-  return `<section class="nk-textpage__section credit" id="${slug}" aria-labelledby="${slug}-title">
+  return `<section class="nk-textpage__section credit" id="${slug}" aria-labelledby="${slug}-title"${a.hidden ? ' hidden' : ''}>
   <h2 id="${slug}-title">${esc(a.title)}</h2>
   ${a.attribution ? `<p>${esc(a.attribution)}</p>` : ''}
   ${group('Inspired by', inspired)}

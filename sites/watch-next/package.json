@@ -1,0 +1,15 @@
+{
+  "name": "watch-next",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Name a few movies or shows you like and get ranked picks with plain reasons. Works with sample data and no key; uses TMDB when the Worker has a token.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev --port 8791",
+    "e2e": "node scripts/e2e-overflow.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

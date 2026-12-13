@@ -657,6 +657,51 @@
       "check": "games/four-groups/scripts/e2e-overflow.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-074",
+      "rule": "Watch Next stays hidden: not in the sites hub list, the front page or the shared 404 list until the owner approves a reveal; its robots.txt disallows crawlers",
+      "source": "owner ask 2026-12-13 (recommendations site)",
+      "scope": "sites/watch-next",
+      "check": null,
+      "status": "manual",
+      "note": "Its credits section on the hub credits page carries the hidden attribute (a test requires the anchor). Reveal is the owner's call."
+    },
+    {
+      "id": "R-075",
+      "rule": "Watch Next's ranking is Trakt's own (recommendations and related lists); the client only merges, filters by mood and type, hides and explains, in a pure unit-tested module",
+      "source": "owner ask 2026-12-13 (recommendations site)",
+      "scope": "sites/watch-next",
+      "check": "sites/watch-next/test/picks.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-076",
+      "rule": "Watch Next works with no keys on a small hand-written demo list (about 30 titles, our own descriptions) and says 'Demo mode'",
+      "source": "owner ask 2026-12-13 (recommendations site)",
+      "scope": "sites/watch-next",
+      "check": "sites/watch-next/test/picks.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-077",
+      "rule": "Watch Next signs in with Trakt OAuth in the Worker: TRAKT_CLIENT_ID and TRAKT_CLIENT_SECRET are Worker secrets, the session is an encrypted HttpOnly cookie, only fixed API routes exist, and Trakt's version and key headers are sent",
+      "source": "owner ask 2026-12-13 (recommendations site)",
+      "scope": "sites/watch-next",
+      "check": "sites/watch-next/test/worker.test.mjs",
+      "status": "enforced",
+      "note": "Not tested against the real Trakt API (the owner creates the app and secrets). The Trakt logo and brand rules were not checked."
+    },
+    {
+      "id": "R-078",
+      "rule": "Watch Next is never wider than the viewport at 390 and 1280, empty or with picks",
+      "source": "owner ask 2026-12-13 (recommendations site)",
+      "scope": "sites/watch-next",
+      "check": "sites/watch-next/scripts/e2e-overflow.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

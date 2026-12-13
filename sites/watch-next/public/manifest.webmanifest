@@ -1,0 +1,10 @@
+{
+  "name": "Watch Next",
+  "short_name": "Watch Next",
+  "description": "Name a few movies or shows you like and get picks with a reason for each.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -22,6 +22,7 @@ on:
           - promise-tracker
           - reelmap
           - sites-hub
+          - watch-next
 
 # Two deploys of the same site never overlap. A queued deploy waits instead of cancelling a running one.
 concurrency:
