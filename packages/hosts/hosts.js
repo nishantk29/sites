@@ -27,6 +27,7 @@ export const APPS = {
   'games/number-path': { canonical: 'numberpath.hatethespurs.com', old: [] },
   'games/rare-answer': { canonical: 'rareanswer.hatethespurs.com', old: [] },
   'games/word-ladder': { canonical: 'wordladder.hatethespurs.com', old: [] },
+  'games/whodunit-grid': { canonical: 'whodunit.hatethespurs.com', old: [] },
   'sites/power': { canonical: 'power.hatethespurs.com', old: [] },
   'sites/sites-hub': { canonical: 'sites.hatethespurs.com', old: [] },
 };
