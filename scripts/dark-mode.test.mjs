@@ -26,7 +26,9 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 
 // every app that ships static pages; worker-rendered sites (Reelmap, Receipts, Manuals) have no HTML on disk and are not covered here
 const apps = ['games', 'sites'].flatMap((kind) => fs.readdirSync(path.join(ROOT, kind)).map((n) => ({ id: `${kind}/${n}`, pub: path.join(ROOT, kind, n, 'public') })))
-  .filter((a) => PAGES.some((p) => fs.existsSync(path.join(a.pub, p))));
+  .filter((a) => PAGES.some((p) => fs.existsSync(path.join(a.pub, p))))
+  // CHECK_APPS="games/x sites/y" limits the run to those apps (CI sets it when a pull request changes only those apps' folders).
+  .filter((a) => !process.env.CHECK_APPS || process.env.CHECK_APPS.split(/[\s,]+/).includes(a.id));
 
 function serve(dir) {
   return new Promise((resolve) => {

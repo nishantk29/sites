@@ -1,9 +1,9 @@
 // The cost to build page. Reads /data/inputs.json and recalculates in the browser; nothing leaves the page.
 import { breakeven, revenueRequirement, grossConePerMwDay, midpoint } from './calc.js';
 
-const MARKETS = { pjm: 'PJM', ercot: 'ERCOT' };
+let MARKETS = {};
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const NF = '<span class="nf">Not found</span>';
+const NF = '<span class="nf">No sourced figure</span>';
 
 function fmt(n, d = 0) {
   return n === null || n === undefined || !Number.isFinite(n) ? null : n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -11,6 +11,7 @@ function fmt(n, d = 0) {
 
 const show = (f) => (f.unit === 'year' ? String(f.value) : fmt(f.value, f.dec ?? (f.value % 1 ? 2 : 0)));
 const data = await fetch('/data/inputs.json').then((r) => r.json());
+MARKETS = Object.fromEntries(Object.entries(data.markets).map(([k, m]) => [k, m.name]));
 const fig = (id) => (id ? data.figures[id] : null);
 const val = (id) => fig(id)?.value ?? null;
 
@@ -29,7 +30,13 @@ const details = (ids) => `<details class="det"><summary>Details</summary><ul>${i
 
 function defaults(plant, mk) {
   const c = data.cases[plant][mk];
-  const range = (ids) => { const v = ids.map(val).filter((x) => x !== null); return { lo: Math.min(...v), hi: Math.max(...v), mid: midpoint(Math.min(...v), Math.max(...v)) }; };
+  // A list with no sourced value gives null, so the page shows Not found instead of Infinity.
+  const range = (ids) => {
+    const v = ids.map(val).filter((x) => x !== null);
+    if (!v.length) return { lo: null, hi: null, mid: null };
+    const lo = Math.min(...v); const hi = Math.max(...v);
+    return { lo, hi, mid: midpoint(lo, hi) };
+  };
   const hr = c.hr ? val(c.hr) / 1000 : 0;
   const cf = val(c.cf);
   return { c, capex: range(c.capex), fom: range(c.fom), vom: val(c.vom), hr, cf: cf === null ? null : cf / 100 };
@@ -106,11 +113,17 @@ function marketTable(mk) {
     const gasPlant = pc.gas;
     const rr = revenueRequirement({ capex: d.capex.mid, fom: d.fom.mid, r: pct(state.rate), n: state.life });
     const be = breakeven({ capex: d.capex.mid, fom: d.fom.mid, vom: d.vom, heatRate: gasPlant ? d.hr : 0, gas: gasPlant ? state.gas : 0, cf: d.cf, r: pct(state.rate), n: state.life });
-    const range = (r, dec) => (r.lo === r.hi ? fmt(r.mid, dec) : `${fmt(r.lo, dec)} to ${fmt(r.hi, dec)}`);
-    const mid = (r, dec) => (r.lo === r.hi ? '' : `<span class="sub">Midpoint ${fmt(r.mid, dec)}</span>`);
+    const range = (r, dec) => (r.mid === null ? NF : r.lo === r.hi ? fmt(r.mid, dec) : `${fmt(r.lo, dec)} to ${fmt(r.hi, dec)}`);
+    const mid = (r, dec) => (r.mid === null || r.lo === r.hi ? '' : `<span class="sub">Midpoint ${fmt(r.mid, dec)}</span>`);
     const cfFig = fig(c.cf);
-    const all = [...c.capex, ...c.fom, c.vom, c.hr, c.cf].filter(Boolean);
-    return `<tr><th scope="row" data-label="Plant">${esc(pc.name)}</th>
+    const all = [...c.capex, ...c.fom, c.vom, c.hr, c.cf, c.lead].filter(Boolean);
+    const lead = fig(c.lead);
+    const adderId = data.adders?.[mk]?.[plant];
+    const adder = fig(adderId);
+    const adderLine = adder && adder.value !== null
+      ? `<span class="sub">Local interconnection adder, not in breakeven: ${fmt(adder.value, 0)} $/kW ${link(adder)}</span>`
+      : '<span class="sub">Local adder: no sourced figure</span>';
+    return `<tr><th scope="row" data-label="Plant">${esc(pc.name)}<span class="sub">${lead && lead.value !== null ? `Lead time ${lead.value} years ${link(lead)}` : ''}</span>${adderLine}</th>
 <td data-label="Capital cost, $/kW">${range(d.capex, 0)}${mid(d.capex, 0)}<span class="sub">${links(c.capex)}</span></td>
 <td data-label="Fixed O&amp;M, $/kW-year">${range(d.fom, 2)}${mid(d.fom, 2)}<span class="sub">${links(c.fom)}</span></td>
 <td data-label="Variable O&amp;M, $/MWh">${fmt(d.vom, 2)}<span class="sub">${links([c.vom])}</span></td>
@@ -141,7 +154,7 @@ function coneSection() {
     const net = fig(d.c.net);
     rows.push(`<tr><th scope="row" data-label="Plant">${esc(pc.name)}</th><td data-label="Market">${MARKETS[mk]}</td>
 <td data-label="Gross CONE, my calculation, $/MW-day nameplate">${g === null ? NF : fmt(g, 0)}</td>
-<td data-label="Net CONE, published">${net.value === null || plant !== 'ct' || mk !== 'pjm' ? NF : `${fmt(net.value, 2)} $/MW-day accredited ${link(net)}`}</td></tr>`);
+<td data-label="Net CONE, published">${!net || net.value === null || plant !== 'ct' || mk !== 'pjm' ? NF : `${fmt(net.value, 2)} $/MW-day accredited ${link(net)}`}</td></tr>`);
   }
   const table = `<table class="dt"><thead><tr><th scope="col">Plant</th><th scope="col">Market</th><th scope="col">Gross CONE, my calculation, $/MW-day nameplate</th><th scope="col">Net CONE, published</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
   const daily = (id) => val(id) / 365;
@@ -165,10 +178,19 @@ function summaryTable() {
   return `<p class="note">Breakeven price in $/MWh at the midpoint of the sources, with your cost of capital, life and gas price. Open a market below for the inputs and links behind each number.</p><table class="dt dt--sum"><thead><tr><th scope="col">Plant</th>${Object.values(MARKETS).map((n) => `<th scope="col">${n}, $/MWh</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 
+// Each market gets its own fold. Where a market has no market-specific figure, the US national figure is used and the fold says so.
+// A figure with ".us." in its id is a US national figure, not specific to the market it sits under.
+const usesNational = (mk) => Object.values(data.cases).some((pc) => (pc[mk]?.capex ?? []).some((id) => id.includes('.us.')));
+function renderMarketFolds() {
+  document.getElementById('markets').innerHTML = Object.entries(MARKETS).map(([mk, name]) => {
+    const note = `<p class="note">Capital cost is ${esc(name)}-specific where a regional figure is listed (EIA AEO 2026 Table 4). Fixed O&amp;M, variable O&amp;M, heat rate and capacity factor are US national figures for every market, marked as such. No sourced figure means nothing was found for that market.</p>`;
+    return `<details class="fold" id="fold-${mk}"><summary><h2>${esc(name)}, every input and source</h2></summary>${note}<div id="table-${mk}"></div></details>`;
+  }).join('');
+}
+
 function renderTables() {
   document.getElementById('summary').innerHTML = summaryTable();
-  document.getElementById('table-pjm').innerHTML = marketTable('pjm');
-  document.getElementById('table-ercot').innerHTML = marketTable('ercot');
+  for (const mk of Object.keys(MARKETS)) document.getElementById(`table-${mk}`).innerHTML = marketTable(mk);
   document.getElementById('cone').innerHTML = coneSection();
 }
 
@@ -192,6 +214,7 @@ function reset() {
 loadScenario();
 buildInputs();
 renderResult();
+renderMarketFolds();
 renderTables();
 document.getElementById('reality').innerHTML = realitySection();
 document.getElementById('inputs').addEventListener('input', onChange);
