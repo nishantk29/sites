@@ -15,6 +15,8 @@
 
 // Hover and touch prefetch of same-origin pages. Importing it is enough: it wires itself up in a browser.
 import './prefetch.js';
+// The hidden Arsenal easter egg (type "coyg"); it wires itself up in a browser, like prefetch.
+import './egg.js';
 
 // ---- saving and resuming ----------------------------------------------------------------------------------------------
 

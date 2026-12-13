@@ -37,7 +37,8 @@ export function plan(root = ROOT) {
   const version = JSON.parse(fs.readFileSync(path.join(pkg, 'package.json'), 'utf8')).version;
   for (const site of sites(root)) {
     const ds = path.join(site, 'public/ds');
-    if (fs.existsSync(ds)) {
+    // A site opts into the design-system copy by holding ds.lock (the egg below may create ds/ alone).
+    if (fs.existsSync(path.join(ds, 'ds.lock'))) {
       for (const rel of ['css', 'fonts'].flatMap((d) => fs.readdirSync(path.join(pkg, d)).map((f) => `${d}/${f}`))) {
         const file = path.join(ds, rel);
         if (!CHROME_FILES.includes(rel) && !fs.existsSync(file)) continue;
@@ -51,7 +52,14 @@ export function plan(root = ROOT) {
         out.push({ file: lock, want: `nk-design-system v${version} ${sha}\n` });
       }
     }
-    for (const file of [...walk(path.join(site, 'public')), ...walk(path.join(site, 'src'))].filter((f) => f.endsWith('.html'))) {
+    const htmls = [...walk(path.join(site, 'public')), ...walk(path.join(site, 'src'))].filter((f) => f.endsWith('.html'));
+    // The hidden 'coyg' easter egg: one source in game-kit, served as /ds/js/egg.js by every site that holds a ds/ copy (reelmap copies it at build).
+    if (fs.existsSync(path.join(ds, 'ds.lock'))) {
+      const egg = path.join(ds, 'js/egg.js');
+      const eggWant = fs.readFileSync(path.join(root, 'packages/game-kit/egg.js'));
+      if (!fs.existsSync(egg) || !fs.readFileSync(egg).equals(eggWant)) out.push({ file: egg, want: eggWant });
+    }
+    for (const file of htmls) {
       const text = fs.readFileSync(file, 'utf8');
       const want = fill(text);
       if (want !== text) out.push({ file, want });
@@ -66,7 +74,7 @@ function main() {
   for (const { file, want } of todo) {
     const rel = path.relative(ROOT, file);
     if (check) console.log(`drifted: ${rel}`);
-    else { fs.writeFileSync(file, want); console.log(`wrote ${rel}`); }
+    else { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, want); console.log(`wrote ${rel}`); }
   }
   if (check && todo.length) { console.log('run npm run sync-ds'); process.exit(1); }
   if (!todo.length) console.log('site chrome is in sync');
