@@ -18,4 +18,8 @@ Every Game Night game lives here, one folder each. Live apps keep their own `wra
 | `imposter-night` | Built, deploy pending (drawing imposter game, rooms and pass the phone) |
 | `code-breaker` | Live (solo Mastermind) |
 | `eights-wild` | Built, not live yet (pass the phone or play the computer; rooms later; hub entry hidden until deploy) |
+| `whodunit-grid` | Built, not live yet (solo daily logic grid; hub entry hidden until deploy) |
+| `word-ladder` | Built, not live yet (solo daily word ladder; hub entry hidden until deploy) |
+| `number-path` | Built, not live yet (solo daily path puzzle; hub entry hidden until deploy) |
+| `rare-answer` | Built, not live yet (step 1: engine and prompt bank; no UI) |
 | `spark`, `code-duel`, `deduce`, `odd-one-out` | Placeholders (README only) |

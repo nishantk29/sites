@@ -121,20 +121,6 @@ Reused code, fonts and data:
 
 Placeholder: the folder has only a README, with no game code yet.
 
-## Eights Wild
-
-`games/eights-wild`
-
-Inspired by:
-
-- Shedding card games (traditional, public domain) (game)
-
-Reused code, fonts and data:
-
-- None.
-
-An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit.
-
 ## Game Night
 
 `games/hub`
@@ -317,6 +303,21 @@ Reused code, fonts and data:
 
 Manuals are the makers' own PDFs, linked or fetched from the makers' sites and not redistributed. The design-system copy in public/ds is first-party.
 
+## Power
+
+`sites/power`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+
+Cost figures come from public EIA, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json. Nothing is redistributed beyond the figures quoted.
+
 ## NYC Trains
 
 `sites/nyc-trains`
@@ -340,21 +341,6 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
 Live MTA and PATH times. PATH live times come from an unofficial ridepath.json, which is not licensed for reuse. The PATH timetable is labelled as older when it is shown. The PATH feed licence is listed in needsReview.
-
-## Power
-
-`sites/power`
-
-Inspired by:
-
-- None recorded.
-
-Reused code, fonts and data:
-
-- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
-- [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
-
-Cost figures come from public EIA, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json. Nothing is redistributed beyond the figures quoted.
 
 ## Policy Receipts
 
@@ -402,3 +388,76 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
 The layout follows Last Letter, which is first-party. The design-system copy in public/ds is first-party.
+
+## Rare answer
+
+`games/rare-answer`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `games/rare-answer/public/fonts/geist-var.woff2`, `games/rare-answer/public/fonts/LICENSE-geist.txt`
+
+An original game. Its prompts, answer tables and tiers were written for this game. Geist is the only third-party face.
+
+## Number path
+
+`games/number-path`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
+
+An original game. The puzzle rules, generator and solver were written for this game. Geist and Instrument Serif are the only third-party faces.
+
+## Word ladder
+
+`games/word-ladder`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
+
+An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Geist and Instrument Serif are the only third-party faces.
+
+## Whodunit grid
+
+`games/whodunit-grid`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
+
+An original game. The puzzle generator, the solver, the clues and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces.
+
+## Eights Wild
+
+`games/eights-wild`
+
+Inspired by:
+
+- Shedding card games (traditional, public domain) (game)
+
+Reused code, fonts and data:
+
+- None.
+
+An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit.

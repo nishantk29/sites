@@ -8,7 +8,11 @@
     "games/brass-wallet",
     "games/last-letter",
     "games/table-questions",
-    "games/eights-wild"
+    "games/eights-wild",
+    "games/whodunit-grid",
+    "games/word-ladder",
+    "games/number-path",
+    "games/rare-answer"
   ],
   "hubs": [
     "games/hub"

@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 const require = createRequire(import.meta.url);
 const { webkit } = require('playwright');
 const ROOT = join(import.meta.dirname, '..');
-const GAMES = ['bluff-dice', 'brass-wallet', 'clue-board', 'code-breaker', 'council-night', 'imposter-night', 'last-letter', 'mafia-night', 'odd-card', 'quest-night', 'table-questions', 'two-truths', 'eights-wild'];
+const GAMES = ['bluff-dice', 'brass-wallet', 'clue-board', 'code-breaker', 'council-night', 'eights-wild', 'imposter-night', 'last-letter', 'mafia-night', 'number-path', 'odd-card', 'quest-night', 'rare-answer', 'table-questions', 'two-truths', 'whodunit-grid', 'word-ladder'];
 const want = process.argv.slice(2);
 const SHOTS = process.env.SHOTS;
 const SIZES = [[390, 844], [1280, 800]];
