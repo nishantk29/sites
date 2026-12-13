@@ -1,0 +1,16 @@
+{
+  "name": "card-table",
+  "private": true,
+  "type": "module",
+  "description": "Shared card-table kit for Game Night card games: deck, seeded shuffle, piles, turns, undo log, pass-the-phone curtain, scoring interface and card rendering. No dependencies.",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./dom.js": "./dom.js",
+    "./layout.js": "./layout.js",
+    "./cards.css": "./cards.css"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
