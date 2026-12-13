@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- nk-theme {} --><script>(function(){var d=document.documentElement,K='theme',ls=null;try{ls=localStorage}catch(e){}
+function ok(t){return t==='light'||t==='dark'?t:null}
+function saved(){var m=/(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie),t=m&&m[1];if(!t&&ls)try{t=ls.getItem(K)}catch(e){}return ok(t)}
+function save(t){var h=location.hostname,dom=/(^|\.)hatethespurs\.com$/.test(h)?'; Domain=.hatethespurs.com':'';
+document.cookie=K+'='+t+dom+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');if(ls)try{ls.setItem(K,t)}catch(e){}}
+function cur(){return d.getAttribute('data-theme')||d.getAttribute('data-theme-auto')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function apply(t){if(t&&t!==d.getAttribute('data-theme'))d.setAttribute('data-theme',t)}
+function sync(){var c=cur(),o=d.getAttribute('data-theme'),i,n,s=document.querySelectorAll('[data-theme-toggle]');
+for(i=0;i<s.length;i++){n=c==='dark'?'Switch to light mode':'Switch to dark mode';s[i].setAttribute('aria-label',n);s[i].setAttribute('title',n);s[i].setAttribute('aria-pressed',c==='dark'?'true':'false')}
+if(!o)return;
+s=document.querySelectorAll('link[rel~=icon][media],picture source[media]');
+for(i=0;i<s.length;i++){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));if(n)s[i].setAttribute('media',n[1]===o?'all':'not all')}
+s=document.querySelectorAll('meta[name=theme-color]');var bg=getComputedStyle(d).backgroundColor;
+if(!s.length){var m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);s=[m]}
+for(i=0;i<s.length;i++){s[i].setAttribute('content',bg);s[i].removeAttribute('media')}}
+var t=saved();apply(t);if(t&&ls)try{if(!/(?:^|; )theme=/.test(document.cookie))save(t)}catch(e){}
+document.addEventListener('DOMContentLoaded',sync);
+addEventListener('pageshow',function(e){if(e.persisted){apply(saved());sync()}});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync)}catch(e){}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
+var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync()});
+})();</script><!-- /nk-theme -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help and FAQ - Watch Next</title>
+<meta name="description" content="How Watch Next works and where its titles come from.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/base.css">
+<link rel="stylesheet" href="/ds/css/components.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- nk-header {"name":"Watch Next","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"current":"/help/"} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Watch Next</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span class="nk-family-link__label">All sites</span></a><button type="button" class="nk-theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="nk-theme-toggle__moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6z"/></svg><svg class="nk-theme-toggle__sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg></button><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ" aria-current="page"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg></a></div></header><!-- /nk-header -->
+<main id="main" class="nk-textpage">
+<h1>Help and FAQ</h1>
+<section class="nk-textpage__section"><h2>What is this?</h2>
+<p>Name a few movies or shows you like. Watch Next ranks other titles by how much they have in common with yours, and tells you why in a short line.</p></section>
+<section class="nk-textpage__section"><h2>How do I use it?</h2>
+<ol>
+<li>Type a title in the search box and tap it to add it to your likes. Add up to 8.</li>
+<li>Pick a mood: any, cozy, tense, funny or epic.</li>
+<li>Choose movies, shows or both.</li>
+<li>Read your picks. Each one has up to two reasons, like "Shares Crime and Drama with Heat".</li>
+<li>Tap <strong>Hide</strong> on a pick you do not want. It goes away and the list re-ranks, so titles that look like it drop down.</li>
+<li>Tap <strong>Like</strong> to add a pick to your likes. Tap <strong>Share list</strong> to copy your list as text.</li>
+</ol></section>
+<section class="nk-textpage__section"><h2>How are picks ranked?</h2>
+<p>Mostly by shared genres with your likes. The mood you choose pushes matching titles up and others down. When a title has a rating, a high one helps a little. Hidden titles push similar ones down. There is no hidden popularity boost and nothing is sponsored.</p></section>
+<section class="nk-textpage__section"><h2>What is sample data?</h2>
+<p>Without a live key the site uses a list of about 400 titles written by hand for this site. It is a small list, so some titles you know will be missing. The page says "Sample data" when it is in this mode. Years and genres are plain facts and may have small mistakes.</p></section>
+<section class="nk-textpage__section"><h2>What is live mode?</h2>
+<p>When the site's owner adds a TMDB key, search and picks come from TMDB instead, and the page shows the TMDB notice. Your likes are sent to the site's server only to look up similar titles. Nothing is stored there.</p></section>
+<section class="nk-textpage__section"><h2>Where is my list saved?</h2>
+<p>On this device only, in your browser. Clearing your browser data removes it. There is no account.</p></section>
+<section class="nk-textpage__section"><h2>Where can I watch something?</h2>
+<p>Watch Next does not know. Reelmap shows which streaming services carry a title in each country.</p></section>
+</main>
+<!-- nk-footer {"credits":"watch-next"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#watch-next">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->
+</body>
+</html>

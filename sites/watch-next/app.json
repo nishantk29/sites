@@ -1,0 +1,34 @@
+{
+  "host": {
+    "canonical": "watchnext.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Watch Next",
+    "hidden": true,
+    "attribution": "The sample list was written by hand for this site. Live mode uses TMDB. This site uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.",
+    "inspiredBy": [],
+    "reusedCode": [
+      {
+        "name": "Geist (typeface, via the nk design system)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/ds/fonts/geist-var.woff2",
+          "public/ds/fonts/geist-OFL.txt"
+        ]
+      },
+      {
+        "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Instrument/instrument-serif",
+        "files": [
+          "public/ds/fonts/instrument-serif-400.woff2",
+          "public/ds/fonts/instrument-serif-OFL.txt"
+        ]
+      }
+    ],
+    "note": "This site uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. TMDB data appears only in live mode, when the site's owner has set a TMDB key; without one the site uses a sample list of titles written by hand for this site (title, year, genres, mood and a one-line description in our own words). Needs the owner's review: the TMDB logo is not added yet.",
+    "needsReview": true
+  }
+}

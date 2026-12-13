@@ -5,5 +5,6 @@
   "sites/power": ["/", "/cost/", "/prices/", "/help/"],
   "sites/promise-tracker": ["/", "/zohran-mamdani/", "/eric-adams/", "/bill-de-blasio/", "/bill-de-blasio/housing-new-york-200k/", "/methodology/", "/credits/"],
   "sites/reelmap": ["/", "/about", "/search?q=dune"],
-  "sites/sites-hub": ["/", "/credits/", "/help/"]
+  "sites/sites-hub": ["/", "/credits/", "/help/"],
+  "sites/watch-next": ["/", "/help/"]
 }

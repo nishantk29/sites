@@ -19,6 +19,7 @@ export const EXTRA = {
   'sites/nyc-trains': ['/help'],
   'sites/power': ['/cost/'],
   'sites/sites-hub': ['/help/'],
+  'sites/watch-next': ['/help/'],
 };
 export const DYNAMIC = ['sites/manuals', 'sites/promise-tracker', 'sites/reelmap'];
 

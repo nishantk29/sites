@@ -30,6 +30,7 @@ export const APPS = {
   'sites/promise-tracker': { canonical: 'receipts.hatethespurs.com', old: ['promises.hatethespurs.com'] },
   'sites/reelmap': { canonical: 'reelmap.hatethespurs.com', old: ['watch.hatethespurs.com'] },
   'sites/sites-hub': { canonical: 'sites.hatethespurs.com', old: [] },
+  'sites/watch-next': { canonical: 'watchnext.hatethespurs.com', old: [] },
 };
 
 const NEW_HOST = new Map();

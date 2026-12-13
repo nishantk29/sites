@@ -15,6 +15,7 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/spark`
 - `games/table-questions`
 - `sites/nyc-trains`
+- `sites/watch-next`
 
 ## Bluff Dice
 
@@ -492,3 +493,18 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
 The layout follows Last Letter, which is first-party. The design-system copy in public/ds is first-party.
+
+## Watch Next
+
+`sites/watch-next`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+
+This site uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. TMDB data appears only in live mode, when the site's owner has set a TMDB key; without one the site uses a sample list of titles written by hand for this site (title, year, genres, mood and a one-line description in our own words). Needs the owner's review: the TMDB logo is not added yet.

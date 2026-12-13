@@ -657,6 +657,51 @@
       "check": "games/four-groups/scripts/e2e-overflow.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-074",
+      "rule": "Watch Next stays hidden: not in the sites hub list, the front page or the shared 404 list until the owner approves a reveal; its robots.txt disallows crawlers",
+      "source": "owner ask 2026-12-13 (recommendations site)",
+      "scope": "sites/watch-next",
+      "check": null,
+      "status": "manual",
+      "note": "Its credits section on the hub credits page carries the hidden attribute (a test requires the anchor). Reveal is the owner's call."
+    },
+    {
+      "id": "R-075",
+      "rule": "Watch Next ranking is a pure, unit-tested module: likes, mood and type change the order, a thumbs down re-ranks, every pick has one or two plain reasons",
+      "source": "owner ask 2026-12-13 (recommendations site)",
+      "scope": "sites/watch-next",
+      "check": "sites/watch-next/test/recommend.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-076",
+      "rule": "Watch Next has a hand-written sample list of at least 300 titles (our own one-line descriptions, no scraped data) and works with no API key",
+      "source": "owner ask 2026-12-13 (recommendations site)",
+      "scope": "sites/watch-next",
+      "check": "sites/watch-next/test/data.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-077",
+      "rule": "Watch Next live mode goes through the Worker with the secret TMDB_READ_ACCESS_TOKEN, never in the repo or browser, only three fixed API routes, and shows the TMDB notice only when live",
+      "source": "owner ask 2026-12-13 (recommendations site)",
+      "scope": "sites/watch-next",
+      "check": "sites/watch-next/test/worker.test.mjs",
+      "status": "enforced",
+      "note": "Live mode untested against real TMDB (owner creates the key). TMDB logo not added yet; their terms require it before live."
+    },
+    {
+      "id": "R-078",
+      "rule": "Watch Next is never wider than the viewport at 390 and 1280, empty or with picks",
+      "source": "owner ask 2026-12-13 (recommendations site)",
+      "scope": "sites/watch-next",
+      "check": "sites/watch-next/scripts/e2e-overflow.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

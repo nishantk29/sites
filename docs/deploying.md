@@ -47,7 +47,7 @@ Set them in the repo on GitHub under **Settings > Secrets and variables > Action
 
 Workflow file: `.github/workflows/deploy-site.yml`, named **Deploy site** in the Actions tab. It works like **Deploy game**: start it by hand, pick the site, and it runs the site's tests if it has any, installs packages if it has a lockfile, then runs `wrangler deploy` from that site's folder. It uses the same two secrets.
 
-Sites in the list: `front-page`, `manuals`, `nyc-trains`, `power`, `promise-tracker`, `sites-hub`.
+Sites in the list: `front-page`, `manuals`, `nyc-trains`, `power`, `promise-tracker`, `sites-hub`, `watch-next`.
 
 - `manuals` is preview only, like `front-page`: no route, `workers_dev: true`. It first needs its catalog built (`npm run build` does that, and the deploy runs the tests, which build it). A domain needs Nishant's explicit yes.
 - `front-page` is preview only. Its `wrangler.jsonc` has no route and `workers_dev: true`, so it deploys to its `workers.dev` address and does not touch hatethespurs.com. Taking over the bare domain needs Nishant's explicit yes and a route change.
