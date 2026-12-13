@@ -818,5 +818,200 @@
     "fetched_at": "2026-11-23T10:23:58-0500",
     "http_status": 200,
     "title": "We're capping 45-minute Citi Bike rides at $3.65. 365 days a year."
+  },
+  "https://web.archive.org/web/20071012003808/http://nyc.gov/html/nyc100/html/classroom/hist_info/mayors.html": {
+    "title": "NYC 100 -- NYC Mayors - The First 100 Years",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.archives.nyc/dinkins-gallery": {
+    "title": "David N. Dinkins, 106th Mayor of the City of New York",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/site/ccrb/about/history.page": {
+    "title": "History - CCRB",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.hrw.org/legacy/reports98/police/uspo1015.htm": {
+    "title": "Shielded from Justice: New York: Civilian Complaint Review Board",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://citylimits.org/flashback-how-the-mayoral-candidates-said-theyd-fix-nyc-housing-1989/": {
+    "title": "How The Mayoral Candidates Said They'd Fix NYC Housing, 1989 (Flashback)",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/site/dycd/about/about-dycd/history.page": {
+    "title": "History - DYCD",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/html/dycd/downloads/pdf/2012/Beacon_CP_10-09-12.pdf": {
+    "title": "Concept Paper for Beacon Community Centers, October 9, 2012",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://childrensdefense.org/wonderful-new-york-city-mayor-david-dinkins/": {
+    "title": "Wonderful New York City Mayor David Dinkins",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.centernyc.org/publications-collection/david-dinkins-unfinished-work-just-and-effective-policing": {
+    "title": "David Dinkins' Unfinished Work: Just and Effective Policing",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.vitalcitynyc.org/echoes-of-1977-shape-2025-mayoral-politics-in-new-york/": {
+    "title": "Echoes of 1977 Shape 2025 Mayoral Politics in New York",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://rosselliotbarkan.com/p/when-a-major-political-candidate": {
+    "title": "When a Major Political Candidate Took on the PBA and Won.",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.baruch.cuny.edu/mac/Office_Chron/JUN1986.pdf": {
+    "title": "A Short History of New York City's Financial Crisis",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.empirecenter.org/publications/koch-as-remarkable-if-temporary-new-york-savior/": {
+    "title": "Koch as Remarkable, If Temporary, New York Savior",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://citylimits.org/in-his-own-words-ed-koch-on-housing-and-homelessness/": {
+    "title": "In His Own Words: Ed Koch on Housing and Homelessness",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://chpcny.org/remembering-the-koch-housing-plan/": {
+    "title": "Remembering the Koch Housing Plan",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.furmancenter.org/publication/revitalizing-inner-city-neighborhoods-new-york-citys-ten-year-plan-for/": {
+    "title": "Revitalizing Inner City Neighborhoods: New York City's Ten Year Plan For Housing",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/site/records/historical-records/koch.page": {
+    "title": "Executive Orders - Records",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/assets/charter/downloads/pdf/1989_final_post-election_report.pdf": {
+    "title": "Final Report of the New York City Charter Revision Commission",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page": {
+    "title": "Mayors of the City of New York",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nytimes.com/1993/11/19/nyregion/giuliani-s-labor-puzzle-no-debts-but-little-room.html": {
+    "title": "Giuliani's Labor Puzzle: No Debts but Little Room",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nytimes.com/1993/12/26/nyregion/giuliani-moves-on-privatization-pledge.html": {
+    "title": "Giuliani Moves on 'Privatization' Pledge",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.latimes.com/archives/la-xpm-1993-11-04-mn-53219-story.html": {
+    "title": "NEWS ANALYSIS : Big City Voters Forge New Era of Pragmatic Mayors",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.latimes.com/archives/la-xpm-1993-11-03-mn-52626-story.html": {
+    "title": "New York Voters Choose Mayor in Watershed Race",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.latimes.com/archives/la-xpm-1993-10-17-tm-46577-story.html": {
+    "title": "New York, New York: It's a Helluva Mayor's Race",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/html/om/html/97/sp086-97.html": {
+    "title": "Mayor Giuliani Releases the Mayor's Management Report (Press Release #086-97)",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/assets/operations/downloads/pdf/mmr/0901_reengineering.pdf": {
+    "title": "Reengineering Municipal Services 1994-2001, Mayor's Management Report Fiscal 2001 Supplement",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/assets/records/pdf/mayoral-collections/rudolph-w-giuliani-records-1994-2001.pdf": {
+    "title": "Rudolph W. Giuliani, 107th Mayor of New York City: Finding Aid 1994-2001",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.urban.org/sites/default/files/publication/60521/410542-Work-and-Welfare-Reform-in-New-York-City-During-the-Giuliani-Administration.PDF": {
+    "title": "Work and Welfare Reform in New York City During the Giuliani Administration",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://nytimes.com/1995/06/14/nyregion/new-york-city-s-budget-overview-council-leaders-mayor-reach-accord-budget.html": {
+    "title": "New York City's Budget: The Overview; Council Leaders and Mayor Reach Accord on Budget",
+    "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/html/om/html/2002b/pr344-02.html": {
+    "title": "Mayor Michael R. Bloomberg Signs Smoke Free Air Act of 2002 (PR-344-02)",
+    "fetched_at": "2026-12-13T13:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/html/om/html/2007a/pr120-07.html": {
+    "title": "Mayor Bloomberg Delivers PlaNYC: A Greener, Greater New York (PR-120-07)",
+    "fetched_at": "2026-12-13T13:00:00-0500",
+    "http_status": 200
+  },
+  "https://classsizematters.org/wp-content/uploads/2016/05/bloomberg-campaign-flyer-2001.pdf": {
+    "title": "Better Schools Now! Action Plan for New York Families (campaign flyer, June 12, 2001)",
+    "fetched_at": "2026-12-13T13:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/html/om/html/2002b/pr201-02.html": {
+    "title": "Mayor Michael R. Bloomberg Appoints Joel Klein as Schools Chancellor (PR-201-02)",
+    "fetched_at": "2026-12-13T13:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.edweek.org/leadership/n-y-c-mayoral-candidates-eye-school-changes/2001/10": {
+    "title": "N.Y.C. Mayoral Candidates Eye School Changes",
+    "fetched_at": "2026-12-13T13:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.edweek.org/leadership/n-y-c-mayor-gains-control-over-schools/2002/06": {
+    "title": "N.Y.C. Mayor Gains Control Over Schools",
+    "fetched_at": "2026-12-13T13:00:00-0500",
+    "http_status": 200
+  },
+  "https://citylimits.org/bloomberg-housing-plan-hits-milestones-obstacles/": {
+    "title": "Bloomberg Housing Plan Hits Milestones, Obstacles",
+    "fetched_at": "2026-12-13T13:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.govtech.com/magazines/gt/Dialed-In.html": {
+    "title": "Dialed In",
+    "fetched_at": "2026-12-13T13:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.dnainfo.com/new-york/20151120/concourse/bette-midler-bloomberg-de-blasio-team-up-plant-1-millionth-tree": {
+    "title": "Bette Midler, Bloomberg, de Blasio team up to plant 1 millionth tree",
+    "fetched_at": "2026-12-13T13:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nbcnews.com/id/wbna24016172": {
+    "title": "Idea of N.Y. City traffic fee runs into dead end",
+    "fetched_at": "2026-12-13T13:00:00-0500",
+    "http_status": 200
   }
 }

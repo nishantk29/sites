@@ -184,7 +184,7 @@ describe('home page: NYC officials grouped by position', () => {
     const mayors = await getFull('/?office=mayor');
     expect(heads(mayors)).toEqual(['mayor', 'former-mayors']);
     expect(mayors).toMatch(/<a href="\/\?office=mayor#people" aria-current="true">Mayor<\/a>/);
-    expect(cards(mayors)).toEqual(['zohran-mamdani', 'bill-de-blasio', 'eric-adams']);
+    expect(cards(mayors)).toEqual(['zohran-mamdani', 'bill-de-blasio', 'eric-adams', 'david-dinkins', 'ed-koch', 'michael-bloomberg', 'rudy-giuliani']);
     const borough = await getFull('/?office=borough');
     expect(heads(borough)).toEqual(['borough']);
     expect(cards(borough)).toHaveLength(5);

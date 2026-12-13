@@ -1,0 +1,551 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "michael-bloomberg",
+  "name": "Michael Bloomberg",
+  "office": "Mayor of New York City",
+  "jurisdiction": "New York City",
+  "termStart": "2002-01-01",
+  "termStartSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+  "termEnd": "2013-12-31",
+  "seat": "nyc-mayor",
+  "reviewedThrough": "2013-12-31",
+  "featured": [
+    "abolish-board-of-education",
+    "planyc-million-trees",
+    "housing-165000-units"
+  ],
+  "topics": [
+    {
+      "id": "housing",
+      "label": "Housing",
+      "keywords": [
+        "housing",
+        "affordable housing",
+        "affordable homes",
+        "NYCHA",
+        "homeless",
+        "shelter",
+        "supportive housing",
+        "zoning"
+      ]
+    },
+    {
+      "id": "rent",
+      "label": "Rent and tenants",
+      "keywords": [
+        "rent",
+        "tenant",
+        "tenants",
+        "landlord",
+        "rent-stabilized",
+        "rent guidelines board",
+        "eviction",
+        "repairs"
+      ]
+    },
+    {
+      "id": "homeowners",
+      "label": "Homeowners",
+      "keywords": [
+        "homeowner",
+        "homeowners",
+        "deed theft",
+        "tax lien",
+        "foreclosure",
+        "home insurance"
+      ]
+    },
+    {
+      "id": "transit",
+      "label": "Transit and streets",
+      "keywords": [
+        "bus",
+        "buses",
+        "busway",
+        "bus lane",
+        "transit",
+        "MTA",
+        "subway",
+        "fare",
+        "bike lane",
+        "street safety"
+      ]
+    },
+    {
+      "id": "childcare",
+      "label": "Childcare",
+      "keywords": [
+        "childcare",
+        "child care",
+        "2-K",
+        "3-K",
+        "pre-K",
+        "early childhood",
+        "baby"
+      ]
+    },
+    {
+      "id": "groceries",
+      "label": "Groceries and food",
+      "keywords": [
+        "grocery",
+        "groceries",
+        "grocery store",
+        "SNAP",
+        "food assistance",
+        "produce"
+      ]
+    },
+    {
+      "id": "consumer-protection",
+      "label": "Consumer protection",
+      "keywords": [
+        "junk fee",
+        "junk fees",
+        "hidden fee",
+        "hidden fees",
+        "click to cancel",
+        "subscription",
+        "DCWP",
+        "consumer"
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Community safety",
+      "keywords": [
+        "NYPD",
+        "police",
+        "public safety",
+        "community safety",
+        "crisis response",
+        "gun violence",
+        "violence prevention"
+      ]
+    },
+    {
+      "id": "justice",
+      "label": "Justice and jails",
+      "keywords": [
+        "Rikers",
+        "jail",
+        "jails",
+        "correction",
+        "probation",
+        "CCRB",
+        "judges"
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "keywords": [
+        "health care",
+        "hospital",
+        "clinic",
+        "public health",
+        "mental health",
+        "Medicaid",
+        "Health + Hospitals"
+      ]
+    },
+    {
+      "id": "lgbtq",
+      "label": "LGBTQIA+",
+      "keywords": [
+        "LGBTQIA+",
+        "LGBTQ",
+        "transgender",
+        "trans",
+        "gender-affirming",
+        "queer"
+      ]
+    },
+    {
+      "id": "labor",
+      "label": "Labor and wages",
+      "keywords": [
+        "worker",
+        "workers",
+        "labor",
+        "union",
+        "delivery worker",
+        "deliverista",
+        "wage",
+        "minimum wage"
+      ]
+    },
+    {
+      "id": "taxes",
+      "label": "Taxes and revenue",
+      "keywords": [
+        "tax",
+        "taxes",
+        "property tax",
+        "income tax",
+        "corporate tax",
+        "revenue"
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "keywords": [
+        "budget",
+        "financial plan",
+        "savings plan",
+        "budget gap",
+        "fiscal year"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "keywords": [
+        "school",
+        "schools",
+        "students",
+        "education",
+        "teacher",
+        "teachers",
+        "CUNY",
+        "class size"
+      ]
+    },
+    {
+      "id": "libraries",
+      "label": "Libraries",
+      "keywords": [
+        "library",
+        "libraries",
+        "public library"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration",
+      "keywords": [
+        "immigrant",
+        "immigrants",
+        "immigration",
+        "Immigration and Customs Enforcement",
+        "sanctuary",
+        "asylum",
+        "TPS"
+      ]
+    },
+    {
+      "id": "climate",
+      "label": "Climate and resilience",
+      "keywords": [
+        "climate",
+        "emissions",
+        "solar",
+        "resiliency",
+        "resilience",
+        "flood",
+        "flooding",
+        "extreme heat",
+        "Local Law 97"
+      ]
+    },
+    {
+      "id": "small-business",
+      "label": "Small business",
+      "keywords": [
+        "small business",
+        "small businesses",
+        "street vendor",
+        "permit",
+        "permitting",
+        "fines"
+      ]
+    },
+    {
+      "id": "sanitation",
+      "label": "Sanitation and cleanliness",
+      "keywords": [
+        "sanitation",
+        "trash",
+        "garbage",
+        "containerization",
+        "Empire Bin",
+        "DSNY",
+        "wheelie",
+        "clean streets"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "abolish-board-of-education",
+      "section": "platform",
+      "title": "Abolish the Board of Education and put schools under the Mayor",
+      "plainTitle": "Mayor takes control of the schools",
+      "summary": "The 2001 campaign flyer said the candidate would support state legislation to abolish the Board of Education and appoint a schools commissioner reporting directly to the Mayor. In June 2002 a state law gave the Mayor control of the school system.",
+      "topics": [
+        "education"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "promised": "2001-06-12",
+        "lastUpdated": "2002-07-29"
+      },
+      "rationale": "The campaign flyer and Education Week both record the pledge. Education Week reports the June 2002 law and nyc.gov reports the Chancellor reporting to the Mayor under it.",
+      "sources": [
+        {
+          "url": "https://classsizematters.org/wp-content/uploads/2016/05/bloomberg-campaign-flyer-2001.pdf",
+          "title": "Better Schools Now! Action Plan for New York Families (campaign flyer, June 12, 2001)",
+          "publisher": "Bloomberg for Mayor campaign, via Class Size Matters",
+          "date": "2001-06-12"
+        },
+        {
+          "url": "https://www.edweek.org/leadership/n-y-c-mayoral-candidates-eye-school-changes/2001/10",
+          "title": "N.Y.C. Mayoral Candidates Eye School Changes",
+          "publisher": "Education Week",
+          "date": "2001-10-03"
+        },
+        {
+          "url": "https://www.edweek.org/leadership/n-y-c-mayor-gains-control-over-schools/2002/06",
+          "title": "N.Y.C. Mayor Gains Control Over Schools",
+          "publisher": "Education Week",
+          "date": "2002-06-19"
+        },
+        {
+          "url": "https://www.nyc.gov/html/om/html/2002b/pr201-02.html",
+          "title": "Mayor Michael R. Bloomberg Appoints Joel Klein as Schools Chancellor (PR-201-02)",
+          "publisher": "NYC Mayor's Office",
+          "date": "2002-07-29"
+        }
+      ]
+    },
+    {
+      "id": "state-law-mayoral-school-control",
+      "section": "action",
+      "title": "State law gives the Mayor control of New York City schools",
+      "summary": "Education Week reports that the governor signed a state law on June 12, 2002. It expanded the school board, raised the Mayor's appointments from two to eight and set the 32 community school boards to be abolished by June 2003.",
+      "topics": [
+        "education"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "taken": "2002-06-12",
+        "lastUpdated": "2002-06-19"
+      },
+      "rationale": "Education Week reports the signing date and the contents of the law.",
+      "sources": [
+        {
+          "url": "https://www.edweek.org/leadership/n-y-c-mayor-gains-control-over-schools/2002/06",
+          "title": "N.Y.C. Mayor Gains Control Over Schools",
+          "publisher": "Education Week",
+          "date": "2002-06-19"
+        }
+      ],
+      "advances": [
+        "abolish-board-of-education"
+      ]
+    },
+    {
+      "id": "appoint-klein-chancellor",
+      "section": "action",
+      "title": "Joel Klein appointed Schools Chancellor under the new law",
+      "summary": "The Mayor's Office announced Joel Klein as the first Schools Chancellor under the new governance law, reporting directly to the Mayor. The release says the appointment awaited a waiver from the State Education Commissioner.",
+      "topics": [
+        "education"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "major",
+      "dates": {
+        "taken": "2002-07-29",
+        "lastUpdated": "2002-07-29"
+      },
+      "rationale": "The release records the appointment and the reporting line to the Mayor.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/html/om/html/2002b/pr201-02.html",
+          "title": "Mayor Michael R. Bloomberg Appoints Joel Klein as Schools Chancellor (PR-201-02)",
+          "publisher": "NYC Mayor's Office",
+          "date": "2002-07-29"
+        }
+      ],
+      "advances": [
+        "abolish-board-of-education"
+      ]
+    },
+    {
+      "id": "smoke-free-air-act-2002",
+      "section": "action",
+      "title": "Mayor signs the Smoke Free Air Act of 2002",
+      "plainTitle": "Smoking banned in bars, restaurants and most workplaces",
+      "summary": "The Mayor's Office reported that the Mayor signed a law amending the 1995 Smoke-Free Air Act to cover public places including bars, nightclubs and restaurants.",
+      "topics": [
+        "health"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "taken": "2002-12-30",
+        "lastUpdated": "2002-12-30"
+      },
+      "rationale": "The release records the signing and what the law extends. The page does not state an effective date.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/html/om/html/2002b/pr344-02.html",
+          "title": "Mayor Michael R. Bloomberg Signs Smoke Free Air Act of 2002 (PR-344-02)",
+          "publisher": "NYC Mayor's Office",
+          "date": "2002-12-30"
+        }
+      ],
+      "advances": []
+    },
+    {
+      "id": "nyc311-launch",
+      "section": "action",
+      "title": "Launch of the 311 non-emergency call center",
+      "summary": "Government Technology reports that the city's 311 center was centralizing 40 call centers into one three-digit number, following a January 2002 announcement. The article does not give a single launch date.",
+      "topics": [
+        "sanitation"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2010-08-11"
+      },
+      "rationale": "A trade-press account records the consolidation. No official launch release was read, so the exact start date is not stated.",
+      "sources": [
+        {
+          "url": "https://www.govtech.com/magazines/gt/Dialed-In.html",
+          "title": "Dialed In",
+          "publisher": "Government Technology",
+          "date": "2010-08-11"
+        }
+      ],
+      "advances": []
+    },
+    {
+      "id": "planyc-announced",
+      "section": "action",
+      "title": "PlaNYC long-term sustainability plan announced",
+      "summary": "On April 22, 2007 the Mayor's Office released PlaNYC. Its goals include planting one million trees, a 30 percent cut in the city's carbon footprint by 2030, more land for housing and a proposed congestion fee.",
+      "topics": [
+        "climate",
+        "transit"
+      ],
+      "status": "in_progress",
+      "stage": "announced",
+      "scope": "citywide",
+      "dates": {
+        "taken": "2007-04-22",
+        "lastUpdated": "2007-04-22"
+      },
+      "rationale": "The release records the plan and its goals. Delivery is tracked on separate rows.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/html/om/html/2007a/pr120-07.html",
+          "title": "Mayor Bloomberg Delivers PlaNYC: A Greener, Greater New York (PR-120-07)",
+          "publisher": "NYC Mayor's Office",
+          "date": "2007-04-22"
+        }
+      ],
+      "advances": [
+        "planyc-million-trees",
+        "planyc-congestion-pricing"
+      ]
+    },
+    {
+      "id": "planyc-million-trees",
+      "section": "promise",
+      "title": "Plant one million trees across the five boroughs (PlaNYC)",
+      "plainTitle": "One million new trees",
+      "summary": "PlaNYC pledged to plant one million trees across the five boroughs. DNAinfo reported on November 20, 2015 that the project reached its millionth tree, about two years ahead of its original 2017 end.",
+      "topics": [
+        "climate"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "major",
+      "dates": {
+        "promised": "2007-04-22",
+        "lastUpdated": "2015-11-20"
+      },
+      "rationale": "The 2007 release records the pledge. A 2015 news report records completion of MillionTreesNYC.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/html/om/html/2007a/pr120-07.html",
+          "title": "Mayor Bloomberg Delivers PlaNYC: A Greener, Greater New York (PR-120-07)",
+          "publisher": "NYC Mayor's Office",
+          "date": "2007-04-22"
+        },
+        {
+          "url": "https://www.dnainfo.com/new-york/20151120/concourse/bette-midler-bloomberg-de-blasio-team-up-plant-1-millionth-tree",
+          "title": "Bette Midler, Bloomberg, de Blasio team up to plant 1 millionth tree",
+          "publisher": "DNAinfo",
+          "date": "2015-11-20"
+        }
+      ]
+    },
+    {
+      "id": "planyc-congestion-pricing",
+      "section": "promise",
+      "title": "Charge cars entering Manhattan below 86th Street (PlaNYC)",
+      "summary": "PlaNYC proposed an $8 weekday charge for cars entering Manhattan south of 86th Street, as a three-year pilot. On April 7, 2008 the Assembly Speaker said the Assembly would not take it up, and the state missed a deadline tied to $354 million in federal money.",
+      "topics": [
+        "transit"
+      ],
+      "status": "stalled",
+      "stage": "announced",
+      "scope": "major",
+      "dates": {
+        "promised": "2007-04-22",
+        "lastUpdated": "2008-04-08"
+      },
+      "rationale": "The proposal needed state approval and did not get a vote. No evidence of its adoption during the term was found.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/html/om/html/2007a/pr120-07.html",
+          "title": "Mayor Bloomberg Delivers PlaNYC: A Greener, Greater New York (PR-120-07)",
+          "publisher": "NYC Mayor's Office",
+          "date": "2007-04-22"
+        },
+        {
+          "url": "https://www.nbcnews.com/id/wbna24016172",
+          "title": "Idea of N.Y. City traffic fee runs into dead end",
+          "publisher": "NBC News (Associated Press)",
+          "date": "2008-04-08"
+        }
+      ]
+    },
+    {
+      "id": "housing-165000-units",
+      "section": "promise",
+      "title": "Finance 165,000 affordable homes under the New Housing Marketplace plan",
+      "summary": "City Limits reports the plan began with a goal of 65,000 units by 2008, grew in 2006 to 165,000 homes and by summer 2011 the city said it was three-quarters of the way to the goal, with the deadline later set at the end of 2014.",
+      "topics": [
+        "housing"
+      ],
+      "status": "in_progress",
+      "stage": "rolling_out",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "2011-09-15"
+      },
+      "rationale": "The latest evidence read is a 2011 report of three-quarters progress. No final tally was read, so it is rated partial.",
+      "sources": [
+        {
+          "url": "https://citylimits.org/bloomberg-housing-plan-hits-milestones-obstacles/",
+          "title": "Bloomberg Housing Plan Hits Milestones, Obstacles",
+          "publisher": "City Limits",
+          "date": "2011-09-15"
+        }
+      ]
+    }
+  ]
+}

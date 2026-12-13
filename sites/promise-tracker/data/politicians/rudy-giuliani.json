@@ -1,0 +1,476 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "rudy-giuliani",
+  "name": "Rudy Giuliani",
+  "office": "Mayor of New York City",
+  "jurisdiction": "New York City",
+  "termStart": "1994-01-01",
+  "termStartSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+  "termEnd": "2001-12-31",
+  "seat": "nyc-mayor",
+  "reviewedThrough": "2001-12-31",
+  "topics": [
+    {
+      "id": "safety",
+      "label": "Community safety",
+      "keywords": [
+        "NYPD",
+        "police",
+        "crime",
+        "public safety"
+      ]
+    },
+    {
+      "id": "taxes",
+      "label": "Taxes and revenue",
+      "keywords": [
+        "tax",
+        "taxes",
+        "hotel tax",
+        "commercial rent tax"
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "keywords": [
+        "budget",
+        "spending",
+        "deficit",
+        "financial plan"
+      ]
+    },
+    {
+      "id": "labor",
+      "label": "Labor and workforce",
+      "keywords": [
+        "workforce",
+        "jobs",
+        "union",
+        "civil service"
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "keywords": [
+        "hospital",
+        "hospitals",
+        "Health and Hospitals"
+      ]
+    },
+    {
+      "id": "welfare",
+      "label": "Welfare and homeless services",
+      "keywords": [
+        "welfare",
+        "public assistance",
+        "workfare",
+        "homeless",
+        "shelter"
+      ]
+    },
+    {
+      "id": "government-operations",
+      "label": "Government operations",
+      "keywords": [
+        "privatization",
+        "contracting",
+        "merger",
+        "agency"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "cut-city-workforce",
+      "section": "platform",
+      "title": "Shrink the city workforce, mostly through attrition",
+      "summary": "During the 1993 campaign Giuliani proposed eliminating about 30,000 city jobs, 14 percent of the workforce, per the New York Times. He said most reductions would come through attrition and made vague commitments to avoid police and fire cuts. A Los Angeles Times analysis put his pledge at 35,000 jobs over a first term.",
+      "topics": [
+        "budget",
+        "labor"
+      ],
+      "status": "in_progress",
+      "stage": "rolling_out",
+      "scope": "citywide",
+      "dates": {
+        "promised": "1993-11-19",
+        "lastUpdated": "1997-02-13"
+      },
+      "rationale": "The city's own February 1997 report cites nearly 21,000 fewer jobs, short of the 30,000 to 35,000 campaign figures. No final end-of-term count was read, so status stays in progress.",
+      "sources": [
+        {
+          "url": "https://www.nytimes.com/1993/11/19/nyregion/giuliani-s-labor-puzzle-no-debts-but-little-room.html",
+          "title": "Giuliani's Labor Puzzle: No Debts but Little Room",
+          "publisher": "The New York Times",
+          "date": "1993-11-19"
+        },
+        {
+          "url": "https://www.latimes.com/archives/la-xpm-1993-11-04-mn-53219-story.html",
+          "title": "NEWS ANALYSIS : Big City Voters Forge New Era of Pragmatic Mayors",
+          "publisher": "Los Angeles Times",
+          "date": "1993-11-04"
+        }
+      ]
+    },
+    {
+      "id": "workforce-reduction-1997",
+      "section": "action",
+      "title": "City reports government cut by nearly 21,000 jobs since January 1994",
+      "summary": "A February 1997 press release on the Mayor's Management Report says the size of city government fell by nearly 21,000 jobs since the start of 1994 and that expenditures were reduced by $8.9 billion. These are the administration's own figures.",
+      "topics": [
+        "budget",
+        "labor"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "taken": "1997-02-13",
+        "lastUpdated": "1997-02-13"
+      },
+      "advances": [
+        "cut-city-workforce",
+        "cut-taxes-and-spending"
+      ],
+      "rationale": "Official release records the reduction. It is the administration's self-reported figure and is not independently verified here.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/html/om/html/97/sp086-97.html",
+          "title": "Mayor Giuliani Releases the Mayor's Management Report (Press Release #086-97)",
+          "publisher": "NYC Mayor's Press Office",
+          "date": "1997-02-13"
+        }
+      ]
+    },
+    {
+      "id": "privatize-city-services",
+      "section": "platform",
+      "title": "Shrink government by privatizing city agencies and functions",
+      "summary": "As mayor-elect Giuliani and aides said they would move quickly on campaign pledges to shrink government through privatization, per the New York Times. The Times reported that he offered few details during the campaign and planned to exempt few services from consideration.",
+      "topics": [
+        "budget",
+        "government-operations"
+      ],
+      "status": "in_progress",
+      "stage": "rolling_out",
+      "scope": "citywide",
+      "dates": {
+        "promised": "1993-12-26",
+        "lastUpdated": "2001-11-01"
+      },
+      "rationale": "Some functions were contracted out, but the hospital lease plan was halted by a court ruling. Mixed result, so in progress.",
+      "sources": [
+        {
+          "url": "https://www.nytimes.com/1993/12/26/nyregion/giuliani-moves-on-privatization-pledge.html",
+          "title": "Giuliani Moves on 'Privatization' Pledge",
+          "publisher": "The New York Times",
+          "date": "1993-12-26"
+        },
+        {
+          "url": "https://www.latimes.com/archives/la-xpm-1993-11-03-mn-52626-story.html",
+          "title": "New York Voters Choose Mayor in Watershed Race",
+          "publisher": "Los Angeles Times",
+          "date": "1993-11-03"
+        }
+      ]
+    },
+    {
+      "id": "hospital-privatization-blocked",
+      "section": "action",
+      "title": "Plan to lease city hospitals stopped by court ruling requiring Council approval",
+      "summary": "Giuliani's administration pursued privatizing public hospitals, including Coney Island, Queens and Elmhurst. The Municipal Archives finding aid says the State Supreme Court ruled that leasing public hospitals required City Council approval, and the Mayor lacked the Council backing needed.",
+      "topics": [
+        "health",
+        "budget"
+      ],
+      "status": "stalled",
+      "stage": "announced",
+      "scope": "major",
+      "dates": {
+        "taken": "1996-01-01",
+        "lastUpdated": "2006-02-01"
+      },
+      "advances": [
+        "privatize-city-services"
+      ],
+      "rationale": "The Municipal Archives says the court ruling effectively ended the idea. No formal abandonment statement was read, so stalled rather than broken.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/assets/records/pdf/mayoral-collections/rudolph-w-giuliani-records-1994-2001.pdf",
+          "title": "Rudolph W. Giuliani, 107th Mayor of New York City: Finding Aid 1994-2001",
+          "publisher": "NYC Municipal Archives",
+          "date": "2006-02-01"
+        },
+        {
+          "url": "https://www.nytimes.com/1993/12/26/nyregion/giuliani-moves-on-privatization-pledge.html",
+          "title": "Giuliani Moves on 'Privatization' Pledge",
+          "publisher": "The New York Times",
+          "date": "1993-12-26"
+        }
+      ]
+    },
+    {
+      "id": "homeless-services-contracting",
+      "section": "action",
+      "title": "Homeless services shifted to contracted providers",
+      "summary": "The Fiscal 2001 Mayor's Management Report supplement says that since 1994 the Department of Homeless Services moved from running facilities to overseeing contracts. As of August 2001 it ran six family facilities directly, contracted out 70, and contracted out 37 of 44 adult facilities.",
+      "topics": [
+        "welfare",
+        "government-operations"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "major",
+      "dates": {
+        "taken": "2001-08-01",
+        "lastUpdated": "2001-11-01"
+      },
+      "advances": [
+        "privatize-city-services"
+      ],
+      "rationale": "Official city report documents the contracting counts as of August 2001. Savings figures in the report are the city's own estimates.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr/0901_reengineering.pdf",
+          "title": "Reengineering Municipal Services 1994-2001, Mayor's Management Report Fiscal 2001 Supplement",
+          "publisher": "NYC Mayor's Office of Operations",
+          "date": "2001-11-01"
+        }
+      ]
+    },
+    {
+      "id": "tougher-on-crime",
+      "section": "platform",
+      "title": "Be tougher on crime and arrest more street-level drug dealers",
+      "summary": "Press accounts of the 1993 campaign say Giuliani promised to be tougher on crime than Dinkins and to arrest more street-level drug dealers. The Los Angeles Times also described a pledge to crack down on street-level dealers.",
+      "topics": [
+        "safety"
+      ],
+      "status": "in_progress",
+      "stage": "rolling_out",
+      "scope": "citywide",
+      "dates": {
+        "promised": "1993-10-17",
+        "lastUpdated": "2001-11-01"
+      },
+      "rationale": "City reports show new strategies and falling recorded crime, but arrest counts for street-level dealers were not checked, so the pledge is rated partial.",
+      "sources": [
+        {
+          "url": "https://www.latimes.com/archives/la-xpm-1993-10-17-tm-46577-story.html",
+          "title": "New York, New York: It's a Helluva Mayor's Race",
+          "publisher": "Los Angeles Times",
+          "date": "1993-10-17"
+        },
+        {
+          "url": "https://www.latimes.com/archives/la-xpm-1993-11-04-mn-53219-story.html",
+          "title": "NEWS ANALYSIS : Big City Voters Forge New Era of Pragmatic Mayors",
+          "publisher": "Los Angeles Times",
+          "date": "1993-11-04"
+        }
+      ]
+    },
+    {
+      "id": "crime-strategies-and-decline",
+      "section": "action",
+      "title": "Citywide crime strategies released April 1994; city reports large crime decline",
+      "summary": "The city's Fiscal 2001 supplement dates the first citywide crime control strategies to April 1994 and reports major felonies down 12.3 percent from 1993 to 1994. A 1997 release reports overall crime down 38.8 percent in 1996 versus 1993. The 2001 report cites 63 percent over 1993 to mid-2001.",
+      "topics": [
+        "safety"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "taken": "1994-04-01",
+        "lastUpdated": "2001-11-01"
+      },
+      "advances": [
+        "tougher-on-crime"
+      ],
+      "rationale": "Figures are the city's own reports. The sources do not address what caused the decline or complaints about policing practices.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr/0901_reengineering.pdf",
+          "title": "Reengineering Municipal Services 1994-2001, Mayor's Management Report Fiscal 2001 Supplement",
+          "publisher": "NYC Mayor's Office of Operations",
+          "date": "2001-11-01"
+        },
+        {
+          "url": "https://www.nyc.gov/html/om/html/97/sp086-97.html",
+          "title": "Mayor Giuliani Releases the Mayor's Management Report (Press Release #086-97)",
+          "publisher": "NYC Mayor's Press Office",
+          "date": "1997-02-13"
+        }
+      ]
+    },
+    {
+      "id": "merge-police-forces",
+      "section": "action",
+      "title": "Housing and Transit police merged into NYPD in April 1995",
+      "summary": "The Fiscal 2001 supplement lists the April 1995 merger of the Housing Police and Transit Police with the NYPD. The Municipal Archives finding aid also notes the 1995 merger of the Transit Authority police and NYPD.",
+      "topics": [
+        "safety",
+        "government-operations"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "major",
+      "dates": {
+        "taken": "1995-04-01",
+        "lastUpdated": "2006-02-01"
+      },
+      "advances": [],
+      "rationale": "Two city records date the merger to 1995. The sources read here do not say whether it was a campaign pledge.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr/0901_reengineering.pdf",
+          "title": "Reengineering Municipal Services 1994-2001, Mayor's Management Report Fiscal 2001 Supplement",
+          "publisher": "NYC Mayor's Office of Operations",
+          "date": "2001-11-01"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/records/pdf/mayoral-collections/rudolph-w-giuliani-records-1994-2001.pdf",
+          "title": "Rudolph W. Giuliani, 107th Mayor of New York City: Finding Aid 1994-2001",
+          "publisher": "NYC Municipal Archives",
+          "date": "2006-02-01"
+        }
+      ]
+    },
+    {
+      "id": "cut-taxes-and-spending",
+      "section": "platform",
+      "title": "Cut taxes and reduce city spending",
+      "summary": "A Los Angeles Times profile of the 1993 race said Giuliani would cut taxes and reduce city spending. He proposed no specific tax list in the source read here.",
+      "topics": [
+        "taxes",
+        "budget"
+      ],
+      "status": "in_progress",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "promised": "1993-10-17",
+        "lastUpdated": "2001-11-01"
+      },
+      "rationale": "City reports document tax cuts and spending reductions, but spending claims are self-reported and tax totals vary between city sources. Rated in progress.",
+      "sources": [
+        {
+          "url": "https://www.latimes.com/archives/la-xpm-1993-10-17-tm-46577-story.html",
+          "title": "New York, New York: It's a Helluva Mayor's Race",
+          "publisher": "Los Angeles Times",
+          "date": "1993-10-17"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr/0901_reengineering.pdf",
+          "title": "Reengineering Municipal Services 1994-2001, Mayor's Management Report Fiscal 2001 Supplement",
+          "publisher": "NYC Mayor's Office of Operations",
+          "date": "2001-11-01"
+        },
+        {
+          "url": "https://www.nyc.gov/html/om/html/97/sp086-97.html",
+          "title": "Mayor Giuliani Releases the Mayor's Management Report (Press Release #086-97)",
+          "publisher": "NYC Mayor's Press Office",
+          "date": "1997-02-13"
+        }
+      ]
+    },
+    {
+      "id": "tax-reductions",
+      "section": "action",
+      "title": "Hotel, commercial rent and clothing sales taxes reduced",
+      "summary": "The Fiscal 2001 supplement says the city and state cut hotel taxes in 1994, narrowing the effective rate on a $150 room from 20.6 to 14.6 percent. It also says the commercial rent tax was eliminated in the other boroughs and Manhattan north of 96th Street and sales tax on clothing under $110 ended March 1, 2000.",
+      "topics": [
+        "taxes"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "taken": "1994-12-01",
+        "lastUpdated": "2001-11-01"
+      },
+      "advances": [
+        "cut-taxes-and-spending"
+      ],
+      "rationale": "Official city report describes enacted reductions with dates. Several relied on State action.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr/0901_reengineering.pdf",
+          "title": "Reengineering Municipal Services 1994-2001, Mayor's Management Report Fiscal 2001 Supplement",
+          "publisher": "NYC Mayor's Office of Operations",
+          "date": "2001-11-01"
+        }
+      ]
+    },
+    {
+      "id": "work-experience-program",
+      "section": "action",
+      "title": "Work Experience Program for welfare recipients launched March 1995",
+      "summary": "The city says its welfare-to-work effort began in March 1995 and public assistance recipients fell from 1,161,000 to 925,200 by January 1997. A 2002 Urban Institute study says caseloads fell by over 50 percent from 1993 to 2001, and says it did not assess effects on recipients.",
+      "topics": [
+        "welfare",
+        "labor"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "taken": "1995-03-01",
+        "lastUpdated": "2002-07-19"
+      },
+      "advances": [],
+      "rationale": "City and Urban Institute sources confirm the program launched and caseloads fell. Neither source evaluates the effect on recipients, so impact is not rated.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr/0901_reengineering.pdf",
+          "title": "Reengineering Municipal Services 1994-2001, Mayor's Management Report Fiscal 2001 Supplement",
+          "publisher": "NYC Mayor's Office of Operations",
+          "date": "2001-11-01"
+        },
+        {
+          "url": "https://www.nyc.gov/html/om/html/97/sp086-97.html",
+          "title": "Mayor Giuliani Releases the Mayor's Management Report (Press Release #086-97)",
+          "publisher": "NYC Mayor's Press Office",
+          "date": "1997-02-13"
+        },
+        {
+          "url": "https://www.urban.org/sites/default/files/publication/60521/410542-Work-and-Welfare-Reform-in-New-York-City-During-the-Giuliani-Administration.PDF",
+          "title": "Work and Welfare Reform in New York City During the Giuliani Administration",
+          "publisher": "Urban Institute",
+          "date": "2002-07-19"
+        }
+      ]
+    },
+    {
+      "id": "fy1996-budget-accord",
+      "section": "action",
+      "title": "1995 budget deal with Council included largest postwar spending cut",
+      "summary": "The New York Times reported on June 14, 1995 that the mayor and Council leaders agreed a $31.1 billion budget with the largest spending cut since World War II. It left most of his cuts intact, but the Council blocked deeper cuts for schools and hospitals.",
+      "topics": [
+        "budget"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "taken": "1995-06-14",
+        "lastUpdated": "1995-06-14"
+      },
+      "advances": [
+        "cut-taxes-and-spending"
+      ],
+      "rationale": "News report records the agreement. Council changes scaled back some of the mayor's proposals.",
+      "sources": [
+        {
+          "url": "https://nytimes.com/1995/06/14/nyregion/new-york-city-s-budget-overview-council-leaders-mayor-reach-accord-budget.html",
+          "title": "New York City's Budget: The Overview; Council Leaders and Mayor Reach Accord on Budget",
+          "publisher": "The New York Times",
+          "date": "1995-06-14"
+        }
+      ]
+    }
+  ]
+}
