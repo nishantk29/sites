@@ -7,7 +7,8 @@
     "games/imposter-night",
     "games/brass-wallet",
     "games/last-letter",
-    "games/table-questions"
+    "games/table-questions",
+    "games/whodunit-grid"
   ],
   "hubs": [
     "games/hub"

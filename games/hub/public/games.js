@@ -153,5 +153,16 @@ window.GAMES = [
     alt: ["Drawing", "Draw", "Sketch", "Fake Artist", "Imposter"],
     color: "#F0488C", ink: "#2A0615",
     mark: '<rect x="6" y="8" width="36" height="32" rx="3" opacity=".55"/><path d="M11 32C16 16 22 36 28 22S35 15 38 13" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/><circle cx="34" cy="33" r="5"/>'
+  },
+  {
+    id: "whodunit", visible: false, kind: "game",
+    name: "Whodunit grid",
+    href: "https://whodunit.hatethespurs.com",
+    players: "Solo", min: 1, max: 1,
+    situations: ["solo"], styles: ["one-phone", "no-setup"],
+    tag: "Place the suspects in the mansion. Every clue must hold.",
+    about: "A five by five mansion plan and five suspects. Solve the logic grid from the clues. A daily puzzle and unlimited practice.",
+    color: "#E8B04B", ink: "#111113",
+    mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M14 14h8v8h-8zM26 14h8v8h-8zM14 26h8v8h-8z" style="fill:none;stroke:var(--c);stroke-width:3"/><circle cx="30" cy="30" r="4" style="fill:var(--c)"/>'
   }
 ];

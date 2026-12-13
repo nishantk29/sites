@@ -1,0 +1,57 @@
+/* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
+   do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
+:root{
+  --f-accent:#E8B04B;
+  --f-on-accent:#111113;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#F3F4F6;
+  --f-ink:#111113;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --f-bg:#111113;
+    --f-ink:#F3F4F6;
+    color-scheme:dark;
+  }
+}
+
+/* game-only layout, using kit tokens */
+.screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
+.stack{display:grid;gap:var(--f-s3)}
+.spacer{flex:1}
+.big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
+
+/* Mansion plan. Rooms are told apart by colour, a letter and a pattern, so colour is never the only cue. */
+:root{
+  --wd-r0:#F6E3B4;--wd-r1:#CFE8F5;--wd-r2:#E3D5F2;--wd-r3:#D5EED2;--wd-r4:#F5D5D5;
+  --wd-line:rgba(17,17,19,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --wd-r0:#4A3B1A;--wd-r1:#1B3A4A;--wd-r2:#3A2B4D;--wd-r3:#213F24;--wd-r4:#4D2626;
+    --wd-line:rgba(243,244,246,.35);
+  }
+}
+.wd-board{display:grid;gap:var(--f-s4);width:100%}
+@media (min-width:720px){.wd-board{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}}
+.wd-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:420px;aspect-ratio:1;border:3px solid var(--f-ink);border-radius:4px;overflow:hidden;box-sizing:border-box}
+.wd-cell{position:relative;min-height:52px;min-width:44px;margin:0;padding:0;border:0;border-radius:0;background-color:var(--wd-r0);color:var(--f-ink);font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--wd-line)}
+.wd-cell[data-room="1"]{background-color:var(--wd-r1);background-image:radial-gradient(var(--wd-line) 1.5px,transparent 1.6px);background-size:10px 10px}
+.wd-cell[data-room="2"]{background-color:var(--wd-r2);background-image:repeating-linear-gradient(45deg,var(--wd-line) 0 1px,transparent 1px 8px)}
+.wd-cell[data-room="3"]{background-color:var(--wd-r3);background-image:repeating-linear-gradient(0deg,var(--wd-line) 0 1px,transparent 1px 8px)}
+.wd-cell[data-room="4"]{background-color:var(--wd-r4);background-image:repeating-linear-gradient(-45deg,var(--wd-line) 0 1px,transparent 1px 8px)}
+.wd-cell:disabled{cursor:default}
+.wd-letter{position:absolute;top:4px;left:6px;font-size:15px;font-weight:700;line-height:1}
+.wd-mark{display:grid;place-items:center;height:100%;font-size:28px;font-weight:700;line-height:1}
+.wd-rooms{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2);font-size:15px}
+.wd-rooms li{display:flex;align-items:center;gap:var(--f-s2)}
+.wd-rooms .wd-letter{position:static;display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:4px}
+.wd-picks{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.wd-pick{min-height:52px;border-width:3px}
+.wd-pick[aria-checked="true"]{outline:3px solid var(--f-ink);outline-offset:2px}
+.wd-h{font-size:22px;margin:0}
+.wd-clues{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s2);font-size:17px}
+.wd-actions{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
+.wd-actions .f-btn{min-height:52px}
+.wd-done{display:grid;gap:var(--f-s3)}

@@ -29,6 +29,7 @@ on:
           - quest-night
           - table-questions
           - two-truths
+          - whodunit-grid
 
 # Two deploys of the same game never overlap. A queued deploy waits instead of cancelling a running one.
 concurrency:
