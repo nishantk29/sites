@@ -54,6 +54,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <div class="result" id="result" aria-live="polite"></div>
 </section>
 <section class="block" aria-labelledby="sum-title"><h2 id="sum-title">Breakeven price by market</h2><div id="summary"></div></section>
+<div class="folds">
 <div id="markets"></div>
 <details class="fold" id="fold-cone"><summary><h2>Net CONE and the capacity price</h2></summary><div id="cone"></div></details>
 <details class="fold" id="fold-reality"><summary><h2>Reality check</h2></summary><div id="reality"></div></details>
@@ -67,6 +68,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <p>Federal tax credits, as of 13 December 2026. A wind or solar project gets the clean electricity credit only if construction began by 4 July 2026, or it is placed in service by 31 December 2027 (26 U.S.C. 45Y(d)(4) and 48E(e)(4), <a href="https://uscode.house.gov/us/usc/119-120/t26/s45Y" rel="noopener">45Y text</a>). Storage is not subject to that cutoff. The breakeven prices here do not include any credit. Guidance: <a href="https://www.irs.gov/instructions/i7211" rel="noopener">IRS Form 7211 instructions (December 2025)</a>.</p>
   <p>Each number is tagged published (copied from the source), my calculation, or est. (an estimate, with its basis in the data file and never presented as published). Not found means no source was found. The default cost of capital of 8 percent and the 20-year life are choices, not published values. All figures are in <a href="/data/inputs.json">/data/inputs.json</a> with their dates.</p>
 </details>
+</div>
 </main>
 </div>
 <!-- nk-footer {"credits":"power"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#power">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->
