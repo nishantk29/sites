@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   TIERS, normalise, checkBasics, matchAnswer, resolveSuggestion, scoreRound, challengeOutcome,
-  dailyPrompts, randomPrompts, mulberry32, utcDate,
+  dailyPrompts, randomPrompts, mulberry32, utcDate, UNLISTED_TIER,
 } from '../public/js/engine.js';
 
 const bank = JSON.parse(readFileSync('data/prompts.json', 'utf8')).prompts;
@@ -64,6 +64,12 @@ test('canonical and alias answers match with their tier points', () => {
   assert.equal(alias.answer, 'Snow leopard', 'an alias reports its canonical answer');
   assert.equal(alias.tier, 5);
   assert.equal(alias.points, 85);
+});
+
+test('tier names are plain, distinct and run from most common to rarest', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map((t) => TIERS[t].name), ['Very common', 'Common', 'Uncommon', 'Rare', 'Very rare', 'Extremely rare']);
+  assert.equal(TIERS[UNLISTED_TIER].name, 'Uncommon');
+  assert.equal(TIERS[UNLISTED_TIER].points, 30);
 });
 
 test('tier points are 10, 15, 30, 60, 85 and 100', () => {

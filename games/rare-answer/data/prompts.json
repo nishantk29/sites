@@ -4297,10 +4297,6 @@
           "tier": 6
         },
         {
-          "a": "Tsire",
-          "tier": 6
-        },
-        {
           "a": "Lukanka",
           "tier": 6
         },
@@ -5319,7 +5315,7 @@
           "alias": [
             "Sea salt caramel"
           ],
-          "tier": 6
+          "tier": 3
         },
         {
           "a": "Sugared almond",
@@ -7749,121 +7745,104 @@
       ]
     },
     {
-      "id": "canadian-province",
-      "text": "Name a Canadian province or territory.",
+      "id": "canadian-city",
+      "text": "Name a city in Canada.",
       "category": "geography",
       "answers": [
         {
-          "a": "Ontario",
+          "a": "Toronto",
           "tier": 1
         },
         {
-          "a": "Quebec",
+          "a": "Vancouver",
           "tier": 1
         },
         {
-          "a": "Alberta",
+          "a": "Montreal",
           "tier": 1
         },
         {
-          "a": "British Columbia",
+          "a": "Ottawa",
           "tier": 1
         },
         {
-          "a": "Manitoba",
+          "a": "Calgary",
           "tier": 1
         },
         {
-          "a": "Nova Scotia",
-          "tier": 1
-        },
-        {
-          "a": "Saskatchewan",
+          "a": "Edmonton",
           "tier": 2
         },
         {
-          "a": "New Brunswick",
+          "a": "Winnipeg",
           "tier": 2
         },
         {
-          "a": "Newfoundland and Labrador",
-          "alias": [
-            "Newfoundland"
-          ],
+          "a": "Quebec City",
           "tier": 2
         },
         {
-          "a": "Yukon",
+          "a": "Halifax",
           "tier": 2
         },
         {
-          "a": "Nunavut",
+          "a": "Victoria",
           "tier": 2
         },
         {
-          "a": "Prince Edward Island",
+          "a": "Hamilton",
           "tier": 2
         },
         {
-          "a": "Northwest Territories",
+          "a": "Saskatoon",
           "tier": 3
         },
         {
-          "a": "Labrador",
+          "a": "Regina",
           "tier": 3
         },
         {
-          "a": "Cape Breton",
+          "a": "London",
           "tier": 3
         },
         {
-          "a": "Acadia",
-          "alias": [
-            "Acadie"
-          ],
+          "a": "Kitchener",
           "tier": 3
         },
         {
-          "a": "Vancouver Island",
+          "a": "Windsor",
           "tier": 3
         },
         {
-          "a": "Haida Gwaii",
+          "a": "St. John's",
           "tier": 3
         },
         {
-          "a": "Baffin Island",
+          "a": "Whitehorse",
           "tier": 4
         },
         {
-          "a": "Ellesmere Island",
+          "a": "Yellowknife",
           "tier": 4
         },
         {
-          "a": "Anticosti",
+          "a": "Fredericton",
           "tier": 4
         },
         {
-          "a": "Magdalen Islands",
+          "a": "Charlottetown",
           "tier": 4
         },
         {
-          "a": "Victoria Island",
+          "a": "Kelowna",
           "tier": 4
         },
         {
-          "a": "Banks Island",
+          "a": "Moncton",
           "tier": 4
         },
         {
-          "a": "Gaspésie",
-          "alias": [
-            "Gaspesie"
-          ],
-          "tier": 5
-        },
-        {
-          "a": "Nunavik",
+          "a": "Iqaluit",
           "tier": 5
         },
         {
@@ -7871,39 +7850,47 @@
           "tier": 5
         },
         {
-          "a": "Kootenay",
+          "a": "Sudbury",
           "tier": 5
         },
         {
-          "a": "Okanagan",
+          "a": "Kamloops",
           "tier": 5
         },
         {
-          "a": "Muskoka",
+          "a": "Lethbridge",
           "tier": 5
         },
         {
-          "a": "Hudson Bay",
+          "a": "Sherbrooke",
+          "tier": 5
+        },
+        {
+          "a": "Dawson City",
           "tier": 6
         },
         {
-          "a": "Cariboo",
+          "a": "Inuvik",
           "tier": 6
         },
         {
-          "a": "Peace River",
+          "a": "Churchill",
           "tier": 6
         },
         {
-          "a": "Caribou Mountains",
+          "a": "Corner Brook",
           "tier": 6
         },
         {
-          "a": "Mackenzie Delta",
+          "a": "Medicine Hat",
           "tier": 6
         },
         {
-          "a": "Kluane",
+          "a": "Flin Flon",
+          "tier": 6
+        },
+        {
+          "a": "Moose Jaw",
           "tier": 6
         }
       ]
@@ -16376,10 +16363,6 @@
         {
           "a": "Mesentery",
           "tier": 6
-        },
-        {
-          "a": "Coccyx",
-          "tier": 6
         }
       ]
     },
@@ -17323,10 +17306,6 @@
         },
         {
           "a": "Apeirogon",
-          "tier": 6
-        },
-        {
-          "a": "Gon",
           "tier": 6
         },
         {
