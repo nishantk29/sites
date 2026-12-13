@@ -774,6 +774,32 @@
     }
    ],
    "note": "An original game. Its prompts, answer tables and tiers were written for this game. Geist is the only third-party face."
+  },
+  {
+   "app": "games/number-path",
+   "title": "Number path",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "Geist (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/vercel/geist-font",
+     "files": [
+      "public/fonts/geist-var.woff2",
+      "public/fonts/LICENSE-geist.txt"
+     ]
+    },
+    {
+     "name": "Instrument Serif (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Instrument/instrument-serif",
+     "files": [
+      "public/fonts/instrument-serif-400.woff2",
+      "public/fonts/LICENSE-instrument-serif.txt"
+     ]
+    }
+   ],
+   "note": "An original game. The puzzle rules, generator and solver were written for this game. Geist and Instrument Serif are the only third-party faces."
   }
  ]
 }

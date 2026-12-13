@@ -402,3 +402,18 @@ Reused code, fonts and data:
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `games/rare-answer/public/fonts/geist-var.woff2`, `games/rare-answer/public/fonts/LICENSE-geist.txt`
 
 An original game. Its prompts, answer tables and tiers were written for this game. Geist is the only third-party face.
+
+## Number path
+
+`games/number-path`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
+
+An original game. The puzzle rules, generator and solver were written for this game. Geist and Instrument Serif are the only third-party faces.
