@@ -1,0 +1,361 @@
+// Eights Wild screens: home, setup (pass the phone or play the computer), the table, the curtain, the suit picker and the
+// round result. Rules live in engine.js; this file draws the state and sends moves. The curtain draws no cards, so no card
+// id or face is on screen while the phone is passed.
+import { homeHtml } from './home.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
+import { fanLayout, SUIT_GLYPH, cardName, SUITS } from './card-table/index.js';
+import { newGame, apply, legalMoves, botMove, publicView, playableCards, InvalidMove, TARGET, MIN_PLAYERS, MAX_PLAYERS } from './engine.js';
+
+const app = document.getElementById('app');
+const saved = savedGame({ key: 'eights-wild', version: 1 });
+
+// The game in progress: { game, mode, names, shownFor, selected, message }. game is null on the home screen.
+let session = null;
+let botTimer = null;
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const SUIT_WORD = { clubs: 'clubs', diamonds: 'diamonds', hearts: 'hearts', spades: 'spades' };
+
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat().filter((x) => x != null));
+  return el;
+};
+const btn = (label, onclick, kind = 'primary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${kind} ew-btn`, onclick, ...extra }, label);
+
+const stack = backStack({ onBack: (depth, screen) => show(depth === 0 ? 'home' : screen || 'home') });
+guardLeave({ inProgress: () => session !== null && session.game.phase !== 'game-over' });
+
+const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { newRound: 'New game', end: 'End game' } };
+
+function persist() {
+  if (session) saved.save({ game: session.game, mode: session.mode, names: session.names, shownFor: null });
+}
+
+function startGame(mode, names) {
+  saved.clear();
+  const list = mode === 'bot' ? ['You', ...names] : names;
+  session = { game: newGame({ names: list, seed: `${Date.now()}` }), mode, names: list, shownFor: null, selected: null, message: '', lastMove: '' };
+  persist();
+  go('table');
+}
+
+function resumeGame() {
+  const rec = saved.load();
+  if (!rec || !rec.game) return go('home');
+  session = { game: rec.game, mode: rec.mode, names: rec.names, shownFor: null, selected: null, message: '', lastMove: '' };
+  go('table');
+}
+
+function dispatch(move) {
+  if (!session) return;
+  try {
+    const who = session.names[session.game.turn];
+    const playedCard = move.type === 'play' ? session.game.hands[session.game.turn].find((c) => c.id === move.id) : null;
+    session.game = apply(session.game, move);
+    session.lastMove = move.type === 'play'
+      ? `${who} played the ${cardName(playedCard)}${playedCard.rank === '8' ? ` and named ${SUIT_WORD[move.suit]}` : ''}.`
+      : move.type === 'draw' ? `${who} drew a card.` : move.type === 'pass' ? `${who} passed.` : '';
+    session.message = '';
+    session.selected = null;
+    // Every move ends a turn, so the next player gets the curtain again and nobody sees the last hand.
+    session.shownFor = null;
+  } catch (err) {
+    if (!(err instanceof InvalidMove)) throw err;
+    session.message = err.message;
+  }
+  persist();
+  draw();
+}
+
+// The seat whose hand is on screen, and whether the phone must be passed to them first.
+const actor = () => session.game.turn;
+const isBotTurn = () => session.mode === 'bot' && session.game.phase === 'play' && actor() !== 0;
+const needsCurtain = () => session.mode === 'pass' && session.game.phase === 'play' && actor() !== session.shownFor;
+
+// ---------- screens ----------
+
+const screens = {
+  home: () => {
+    const resume = resumeAction(saved);
+    const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
+      title: 'Eights Wild',
+      tagline: 'Match the suit or the rank. Eights are wild.',
+      players: `For ${MIN_PLAYERS} to ${MAX_PLAYERS} players, or you and the computer`,
+      primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
+      secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
+    }), 'text/html').body.firstElementChild);
+    main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
+    main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
+    return main;
+  },
+
+  setup: () => {
+    let mode = 'pass';
+    let seats = 3;
+    const names = h('div', { class: 'ew-names' });
+    const inputs = [];
+    const drawNames = () => {
+      names.replaceChildren();
+      inputs.length = 0;
+      const howMany = mode === 'bot' ? seats - 1 : seats;
+      for (let i = 0; i < howMany; i += 1) {
+        const label = mode === 'bot' ? `Computer ${i + 1}` : `Player ${i + 1}`;
+        const input = h('input', { class: 'ew-input', type: 'text', maxlength: 20, value: label, 'aria-label': `Name for seat ${i + 1}`, autocomplete: 'off' });
+        inputs.push(input);
+        names.append(h('label', { class: 'ew-field' }, h('span', { class: 'f-text' }, mode === 'bot' ? `Opponent ${i + 1}` : `Name ${i + 1}`), input));
+      }
+    };
+    const modeRow = h('div', { class: 'ew-modes', role: 'group', 'aria-label': 'How to play' });
+    const paintModes = () => {
+      modeRow.replaceChildren(
+        btn('Pass the phone', () => { mode = 'pass'; paintModes(); drawNames(); }, mode === 'pass' ? 'primary' : 'secondary', { 'aria-pressed': mode === 'pass' }),
+        btn('Play the computer', () => { mode = 'bot'; paintModes(); drawNames(); }, mode === 'bot' ? 'primary' : 'secondary', { 'aria-pressed': mode === 'bot' }),
+      );
+    };
+    const count = h('select', { class: 'ew-select', 'aria-label': 'Number of players', onchange: (e) => { seats = Number(e.target.value); drawNames(); } },
+      ...[2, 3, 4, 5, 6].map((n) => h('option', { value: n, selected: n === seats ? true : null }, `${n} players`)));
+    paintModes();
+    drawNames();
+    return h('main', { class: 'screen', id: 'main' },
+      h('h1', { class: 'ew-h1' }, 'Set up the game'),
+      h('p', { class: 'f-text' }, 'Pass the phone between players, or play one seat against the computer.'),
+      modeRow,
+      h('label', { class: 'ew-field' }, h('span', { class: 'f-text' }, 'How many seats'), count),
+      names,
+      btn('Deal the cards', () => startGame(mode, inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`))));
+  },
+
+  table: () => {
+    const g = session.game;
+    if (g.phase === 'game-over') return resultScreen();
+    if (g.phase === 'round-over') return resultScreen();
+    if (needsCurtain()) return curtainScreen(actor());
+    return tableScreen();
+  },
+};
+
+// The curtain is the only thing on screen while the phone is passed. It shows the name, the last move (a played card is on
+// the table anyway) and card counts, never a card from anyone's hand.
+function curtainScreen(seat) {
+  const name = session.names[seat];
+  return h('main', { class: 'screen ew-curtain', id: 'main' },
+    h('div', { class: 'ew-curtain__panel' },
+      h('p', { class: 'ew-eyebrow' }, 'Pass the phone'),
+      h('h1', { class: 'ew-h1' }, `Hand to ${name}`),
+      h('p', { class: 'f-text' }, 'Everyone else look away. Your cards show once you lift the curtain.'),
+      session.lastMove ? h('p', { class: 'ew-last', role: 'status' }, session.lastMove) : null,
+      btn(`I am ${name}, show my cards`, () => {
+        session.shownFor = seat;
+        draw();
+      })));
+}
+
+// Bot turns keep the table on screen (your hand stays put, the buttons rest) so the game never flashes to a blank page.
+function scheduleBot() {
+  if (botTimer) clearTimeout(botTimer);
+  botTimer = setTimeout(() => {
+    botTimer = null;
+    if (!session || !isBotTurn()) return;
+    dispatch(botMove(session.game));
+  }, 900);
+}
+
+const isRed = (suit) => suit === 'hearts' || suit === 'diamonds';
+
+// Card faces are real buttons with the kit's card classes. A card is tapped to select it, then Play sends it.
+function cardNode(card, { selected = false, state = '', onTap = null } = {}) {
+  const node = h(onTap ? 'button' : 'div', {
+    ...(onTap ? { type: 'button', onclick: () => onTap(card.id), 'aria-pressed': selected ? 'true' : 'false' } : { role: 'img' }),
+    class: `ct-card ew-card${isRed(card.suit) ? ' ct-card--red' : ''}${selected ? ' ct-card--selected' : ''}${state ? ` ew-card--${state}` : ''}${onTap ? '' : ' ct-card--static'}`,
+    'data-id': card.id,
+    'aria-label': cardName(card),
+  });
+  const corner = (cls) => h('span', { class: `ct-card__corner ${cls}`, 'aria-hidden': 'true' },
+    h('span', { class: 'ct-card__rank' }, card.rank), h('span', { class: 'ct-card__suit' }, SUIT_GLYPH[card.suit]));
+  node.append(corner('ct-card__corner--top'), h('span', { class: 'ew-pip', 'aria-hidden': 'true' }, SUIT_GLYPH[card.suit]), corner('ct-card__corner--bottom'));
+  return node;
+}
+
+// Place the fan from the box's real width. Runs on load and on every resize, so phone, tablet and laptop all get a layout that
+// keeps every card's exposed strip at 44px or more (wrapping onto a second row rather than squeezing).
+function placeFan(box, nodes) {
+  const width = box.clientWidth;
+  if (!width) return;
+  const cw = parseFloat(getComputedStyle(box).getPropertyValue('--ew-cw')) || 72;
+  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw });
+  box.style.height = `${layout.height}px`;
+  nodes.forEach((node, i) => {
+    const p = layout.positions[i];
+    Object.assign(node.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
+  });
+}
+
+function handFan(seat, resting) {
+  const g = session.game;
+  const hand = g.hands[seat];
+  const mine = new Set(playableCards(g, seat).map((c) => c.id));
+  const box = h('div', { class: 'ew-hand ct-hand', role: 'group', 'aria-label': 'Your hand' });
+  const nodes = hand.map((card) => cardNode(card, {
+    selected: session.selected === card.id,
+    state: resting ? '' : mine.has(card.id) ? 'ok' : 'rest',
+    onTap: resting ? null : (id) => {
+      session.selected = session.selected === id ? null : id;
+      session.message = '';
+      draw();
+    },
+  }));
+  box.append(...nodes);
+  if (resting) nodes.forEach((n) => { n.removeAttribute('aria-pressed'); });
+  new ResizeObserver(() => placeFan(box, nodes)).observe(box);
+  queueMicrotask(() => placeFan(box, nodes));
+  return box;
+}
+
+function suitBadge(suit) {
+  return h('div', { class: `ew-suitbadge${isRed(suit) ? ' ew-suitbadge--red' : ''}`, 'aria-live': 'polite' },
+    h('span', { class: 'ew-suitbadge__glyph', 'aria-hidden': 'true' }, SUIT_GLYPH[suit]),
+    h('span', { class: 'ew-suitbadge__text' }, h('span', { class: 'ew-cap' }, 'Suit in play'), h('strong', {}, SUIT_WORD[suit])));
+}
+
+// The table: stock (face down) and the top card (face up) side by side, with the suit in play beside them.
+function board() {
+  const g = session.game;
+  const top = publicView(g).top;
+  const stockCard = h('div', { class: 'ct-card ct-card--back ct-card--static ew-card ew-back', role: 'img', 'aria-label': `Stock, ${plural(g.stock.length, 'card')}` },
+    h('span', { class: 'ew-back__n' }, String(g.stock.length)));
+  return h('div', { class: 'ew-board' },
+    h('div', { class: 'ew-pile' }, stockCard, h('p', { class: 'ew-cap' }, `Stock, ${plural(g.stock.length, 'card')}`)),
+    h('div', { class: 'ew-pile' }, cardNode(top), h('p', { class: 'ew-cap' }, 'Top card')),
+    suitBadge(g.suit));
+}
+
+function playerRow() {
+  const g = session.game;
+  const v = publicView(g);
+  return h('ul', { class: 'ew-players', 'aria-label': 'Players' },
+    ...session.names.map((name, seat) => h('li', { class: `ew-player${seat === g.turn ? ' ew-player--turn' : ''}`, 'aria-current': seat === g.turn ? 'true' : null },
+      h('span', { class: 'ew-player__name' }, name),
+      h('span', { class: 'ew-player__meta' }, `${plural(v.counts[seat], 'card')} in hand`),
+      h('span', { class: 'ew-player__meta' }, plural(g.scores[seat], 'point')))));
+}
+
+function tableScreen() {
+  const g = session.game;
+  const resting = isBotTurn();
+  const seat = session.mode === 'pass' ? actor() : 0;
+  const myPlays = new Set(playableCards(g, seat).map((c) => c.id));
+  const selected = session.selected;
+  const canPlay = !resting && selected && myPlays.has(selected);
+  const legal = resting ? [] : legalMoves(g);
+  const canDraw = legal.some((m) => m.type === 'draw');
+  const canPass = legal.some((m) => m.type === 'pass');
+  if (resting) scheduleBot();
+
+  const bar = h('div', { class: 'ew-bar' });
+  mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: true }), on: {
+    home: () => { session = null; show('home'); stack.reset(); },
+    newRound: () => go('setup'),
+    end: () => { saved.clear(); session = null; stack.reset(); show('home'); },
+  } });
+
+  const hint = resting ? `${session.names[g.turn]} is thinking.`
+    : canDraw ? 'Nothing in your hand matches. Draw a card.'
+    : canPass ? 'Nothing to play and the stock is empty. Pass.'
+    : canPlay ? 'Press Play, or tap another card.'
+    : 'Tap a card that matches the suit or the rank. Eights match anything.';
+  const actions = h('div', { class: 'ew-actions' },
+    btn('Play', () => playSelected(seat), 'primary', { disabled: canPlay ? null : true }),
+    btn('Draw a card', () => dispatch({ type: 'draw' }), 'secondary', { disabled: canDraw ? null : true }),
+    canPass ? btn('Pass', () => dispatch({ type: 'pass' }), 'secondary') : null);
+
+  return h('main', { class: 'screen ew-table', id: 'main' },
+    bar,
+    h('div', { class: 'ew-layout' },
+      h('section', { class: 'ew-centre', 'aria-label': 'The table' },
+        h('h1', { class: 'ew-h1 ew-turn' }, resting ? `${session.names[g.turn]} is playing` : `${session.names[g.turn]} to play`),
+        session.lastMove ? h('p', { class: 'ew-last', role: 'status' }, session.lastMove) : null,
+        board(),
+        playerRow()),
+      h('section', { class: 'ew-mine' },
+        h('h2', { class: 'ew-h2' }, `${session.names[seat]}, your hand (${g.hands[seat].length})`),
+        handFan(seat, resting),
+        session.message ? h('p', { class: 'ew-message', role: 'alert' }, session.message) : h('p', { class: 'ew-hint', role: 'status' }, hint),
+        actions)));
+}
+
+function playSelected(seat) {
+  const g = session.game;
+  const card = g.hands[seat].find((c) => c.id === session.selected);
+  if (!card) return;
+  if (card.rank === '8') return suitSheet(card.id);
+  dispatch({ type: 'play', id: card.id });
+}
+
+// The suit picker for an eight. The eight is only played once a suit is named.
+function suitSheet(id) {
+  const close = () => { sheet.close(); sheet.remove(); };
+  const sheet = h('dialog', { class: 'f-sheet ew-sheet', 'aria-labelledby': 'ew-sheet-title' },
+    h('h2', { class: 'ew-h2', id: 'ew-sheet-title' }, 'Name the suit'),
+    h('p', { class: 'f-text' }, 'The next card must match this suit, or be an eight.'),
+    h('div', { class: 'ew-suits' }, ...SUITS.map((suit) => h('button', {
+      type: 'button',
+      class: `f-btn f-btn--secondary ew-btn ew-suitbtn${isRed(suit) ? ' ew-suitbtn--red' : ''}`,
+      onclick: () => { close(); dispatch({ type: 'play', id, suit }); },
+    }, h('span', { class: 'ew-suitbtn__glyph', 'aria-hidden': 'true' }, SUIT_GLYPH[suit]), SUIT_WORD[suit]))),
+    btn('Cancel', close, 'secondary', { class: 'f-btn f-btn--secondary ew-btn ew-cancel' }));
+  document.body.append(sheet);
+  sheet.addEventListener('cancel', () => sheet.remove());
+  sheet.showModal();
+}
+
+function resultScreen() {
+  const g = session.game;
+  const over = g.phase === 'game-over';
+  const last = g.last;
+  const winnerName = over ? session.names[g.winner] : session.names[last.winner];
+  const roundWinner = last ? last.winner : null;
+  const rows = h('ul', { class: 'ew-scores' },
+    ...session.names.map((name, seat) => h('li', { class: `ew-score${seat === (over ? g.winner : roundWinner) ? ' ew-score--win' : ''}` },
+      h('span', { class: 'ew-score__name' }, name),
+      h('span', { class: 'ew-score__left' }, last ? (seat === roundWinner ? (last.reason === 'blocked' ? `Lowest hand, ${plural(last.left[seat], 'point')} left` : 'Emptied their hand') : `${plural(last.left[seat], 'point')} left in hand`) : ''),
+      h('span', { class: 'ew-score__total' }, plural(g.scores[seat], 'point')))));
+  const why = last && last.reason === 'blocked' ? 'Nobody could play or draw, so the lowest hand won the round.' : 'Emptied their hand first.';
+  return h('main', { class: 'screen ew-result', id: 'main' },
+    h('p', { class: 'ew-eyebrow' }, over ? `Game over after ${plural(g.round, 'round')}` : `Round ${g.round} over`),
+    h('h1', { class: 'ew-h1' }, over ? `${winnerName} wins the game` : `${winnerName} wins the round`),
+    last ? h('p', { class: 'f-text' }, `${why} ${winnerName} scores ${plural(last.gain, 'point')} from the other hands.`) : null,
+    h('p', { class: 'f-text' }, over ? `${winnerName} reached ${TARGET} points first.` : `First to ${TARGET} points wins the game.`),
+    rows,
+    over
+      ? btn('New game', () => { saved.clear(); session = null; go('setup'); })
+      : btn('Next round', () => dispatch({ type: 'nextRound' })));
+}
+
+// ---------- routing ----------
+
+function show(name) {
+  if (botTimer) { clearTimeout(botTimer); botTimer = null; }
+  const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
+  app.replaceChildren(build());
+  const main = app.querySelector('main');
+  if (main) main.setAttribute('tabindex', '-1');
+}
+
+// show() draws a screen; go() also adds a history entry, so Back returns to the screen before it.
+function go(name) {
+  show(name);
+  if (name !== 'home') stack.push(name);
+}
+
+function draw() {
+  if (!session) return show('home');
+  show('table');
+}
+
+show('home');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

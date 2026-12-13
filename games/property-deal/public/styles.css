@@ -9,18 +9,24 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
     --f-bg:#111113;
     --f-ink:#F3F4F6;
     color-scheme:dark;
   }
 }
+:root[data-theme="dark"]{
+  --f-bg:#111113;
+  --f-ink:#F3F4F6;
+  color-scheme:dark;
+}
 
 /* Game tokens. Text on the disabled state keeps 4.5:1 against the background in both schemes. */
 .screen{--pd-paper:#FFFDF6;--pd-muted:#4B5160;--pd-w:88px;width:100%;max-width:1120px;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);box-sizing:border-box;font-size:17px;line-height:1.45}
 @media (prefers-color-scheme:dark){
-  .screen{--pd-paper:#1C1D21;--pd-muted:#A3A9B6}
+  :root:not([data-theme="light"]) .screen{--pd-paper:#1C1D21;--pd-muted:#A3A9B6}
 }
+:root[data-theme="dark"] .screen{--pd-paper:#1C1D21;--pd-muted:#A3A9B6}
 .pd-h1{font-family:var(--f-display-font);font-weight:900;font-size:40px;line-height:1.1;margin:0}
 .pd-h2{font-family:var(--f-display-font);font-weight:800;font-size:22px;line-height:1.2;margin:0}
 .pd-eyebrow{font-size:15px;font-weight:700;margin:0}

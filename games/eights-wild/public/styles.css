@@ -1,0 +1,128 @@
+/* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
+   do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
+:root{
+  --f-accent:#F2C14E;
+  --f-on-accent:#111113;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#F3F4F6;
+  --f-ink:#111113;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#111113;
+    --f-ink:#F3F4F6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --f-bg:#111113;
+  --f-ink:#F3F4F6;
+  color-scheme:dark;
+}
+
+/* game-only layout, using kit tokens */
+.screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
+.stack{display:grid;gap:var(--f-s3)}
+.spacer{flex:1}
+.big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
+
+/* Eights Wild: the table, the fan and the curtain. Controls are 52px with a 3px border and 4px radius; taps stay 44px or more.
+   Type scale 15/17/20/22/28/40/64. Nothing has a shadow at rest. */
+.ew-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s5);cursor:pointer;box-shadow:none}
+.ew-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
+.ew-btn:hover,.ew-btn:active{box-shadow:4px 4px 0 var(--f-ink)}
+/* resting buttons: a dashed outline in ink on the page colour, full-strength text, no fade (the family's disabled look) */
+.ew-btn.f-btn:disabled,.ew-btn.f-btn--primary:disabled,.ew-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:3px dashed var(--f-ink);opacity:1;cursor:not-allowed;box-shadow:none}
+.ew-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
+.ew-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
+.ew-eyebrow,.ew-cap{margin:0;font-size:15px;line-height:1.3}
+.ew-field{display:grid;gap:var(--f-s2);font-size:15px}
+.ew-input,.ew-select{min-height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.ew-modes{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
+.ew-modes .ew-btn{padding:0 var(--f-s3)}
+.ew-names{display:grid;gap:var(--f-s3)}
+.ew-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--f-s3)}
+.ew-hint,.ew-last,.ew-message{margin:0;font-size:17px;line-height:1.35}
+.ew-message{font-weight:700;color:var(--f-danger-ink)}
+.ew-last{font-weight:700}
+.ew-bar{display:flex}
+
+/* players: a name, the cards in hand and the points; whose turn it is gets the accent with ink text */
+.ew-players{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--f-s2)}
+.ew-player{display:grid;gap:0;min-height:44px;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.ew-player--turn{background:var(--f-accent);color:var(--f-on-accent)}
+.ew-player__name{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.ew-player__meta{font-size:15px;line-height:1.25}
+
+/* the board: stock, top card and the suit in play on one panel */
+.ew-board{display:grid;grid-template-columns:auto auto 1fr;gap:var(--f-s4);align-items:start;padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.ew-pile{display:grid;gap:var(--f-s2);justify-items:center;--ew-pw:72px}
+.ew-pile .ct-card{position:relative;width:var(--ew-pw);height:calc(var(--ew-pw) * 1.5)}
+.ew-back{align-items:center;justify-content:center;background:var(--f-wash)}
+.ew-back__n{font-size:28px;font-weight:700}
+.ew-suitbadge{display:grid;gap:var(--f-s1);justify-items:center;align-self:stretch;align-content:center;text-align:center;min-width:0}
+.ew-suitbadge__glyph{font-size:64px;line-height:1}
+.ew-suitbadge--red .ew-suitbadge__glyph{color:var(--f-danger-ink)}
+.ew-suitbadge__text{display:grid;gap:0;font-size:17px}
+.ew-suitbadge__text strong{font-size:20px}
+
+/* cards: the index (rank and suit) sits in the top-left strip that stays exposed in the fan; the centre pip shows on a card
+   that is fully visible (the top card and the last card of the hand) */
+.ew-card .ct-card__corner--bottom{display:none}
+.ew-card{overflow:hidden}
+.ct-card .ct-card__rank{font-size:22px;line-height:1}
+.ct-card .ct-card__suit{font-size:22px;line-height:1.1}
+.ew-pip{display:none;position:absolute;right:var(--f-s2);bottom:var(--f-s2);font-size:28px;line-height:1}
+.ew-pile .ew-card .ew-pip,.ew-hand .ew-card:last-child .ew-pip{display:block}
+.ew-hand .ew-card--rest{--ct-face:var(--f-bg);--ct-ink:color-mix(in srgb,var(--f-ink) 55%,var(--f-bg));color:color-mix(in srgb,var(--f-ink) 78%,var(--f-bg))}
+.ew-hand .ew-card--rest.ct-card--red{color:color-mix(in srgb,var(--f-danger-ink) 85%,var(--f-bg))}
+/* a card you can play is tinted with the accent (ink type stays 4.5:1 or better on it); cards that do not match sit back on the page colour */
+.ew-hand .ew-card--ok{--ct-face:color-mix(in srgb,var(--f-accent) 32%,var(--f-bg))}
+.ew-card.ct-card--selected{border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0}
+.ew-hand{position:relative;width:100%;margin-top:var(--f-s3);--ew-cw:72px}
+.ew-hand .ct-card{position:absolute}
+.ew-mine,.ew-centre{display:grid;gap:var(--f-s3);align-content:start}
+.ew-layout{display:grid;gap:var(--f-s5)}
+.ew-table{max-width:var(--f-col)}
+
+/* scores */
+.ew-scores{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.ew-score{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name total" "left total";gap:var(--f-s1) var(--f-s3);align-items:center;min-height:44px;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.ew-score--win{background:var(--f-accent);color:var(--f-on-accent)}
+.ew-score__name{grid-area:name;font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.ew-score__left{grid-area:left;font-size:15px}
+.ew-score__total{grid-area:total;font-size:20px;font-weight:700;white-space:nowrap}
+
+/* the suit picker: a bottom sheet on phones (the kit's f-sheet), two big buttons per row */
+.ew-sheet{display:grid;gap:var(--f-s3)}
+.ew-sheet p{margin:0}
+.ew-suits{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
+.ew-suitbtn{gap:var(--f-s2)}
+.ew-suitbtn__glyph{font-size:28px;line-height:1}
+.ew-suitbtn--red .ew-suitbtn__glyph{color:var(--f-danger-ink)}
+
+/* the curtain: one panel in the middle of the screen */
+.ew-curtain{justify-content:center}
+.ew-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.ew-curtain__panel .ew-btn{width:100%}
+.ew-result .ew-btn{margin-top:var(--f-s2)}
+
+@media (min-width:48rem){
+  .ew-table{max-width:64rem}
+  .ew-layout{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--f-s7);align-items:start}
+  .ew-hand{--ew-cw:88px}
+  .ew-pile{--ew-pw:88px}
+  .ew-h1{font-size:40px}
+  .ew-players{grid-template-columns:1fr 1fr}
+  .ew-curtain__panel{max-width:36rem;margin:0 auto;padding:var(--f-s7) var(--f-s6)}
+  .ew-result{max-width:44rem}
+}
+/* a tablet's left column is narrow: the suit in play drops under the two piles, glyph beside its label */
+@media (min-width:48rem) and (max-width:63.99rem){
+  .ew-board{grid-template-columns:auto auto;justify-content:space-around}
+  .ew-suitbadge{grid-column:1 / -1;grid-auto-flow:column;justify-content:center;align-items:center;gap:var(--f-s4)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ew-btn{transition:none}
+}

@@ -1,0 +1,5 @@
+/* The footer's "Made by hatethespurs" signature in Instrument Serif 400 (SIL OFL 1.1, fonts/LICENSE-instrument-serif.txt),
+   the one place a second face appears (Nishant, 2026-12-10). Kept out of family.css so only template games load it:
+   the kit footer (chrome.mjs) links this file. Source of truth: packages/game-kit/signature.css; never edit a copy. */
+@font-face{font-family:"Instrument Serif";src:url("/fonts/instrument-serif-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+.f-footer-made{font-family:"Instrument Serif",Georgia,serif}

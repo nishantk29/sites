@@ -23,13 +23,18 @@ on:
           - clue-board
           - code-breaker
           - council-night
+          - eights-wild
           - imposter-night
           - last-letter
+          - number-path
           - odd-card
           - quest-night
+          - rare-answer
           - table-questions
           - property-deal
           - two-truths
+          - whodunit-grid
+          - word-ladder
 
 # Two deploys of the same game never overlap. A queued deploy waits instead of cancelling a running one.
 concurrency:

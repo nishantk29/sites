@@ -1,0 +1,10 @@
+{
+  "name": "Word ladder",
+  "short_name": "Word ladder",
+  "description": "Change one letter at a time, from one word to another.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [{ "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
