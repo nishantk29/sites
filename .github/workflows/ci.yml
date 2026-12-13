@@ -10,7 +10,14 @@
 #  5. Browser smoke (scripts/smoke-browser.mjs): opens the app at phone size in light and dark; fails on script
 #     errors, 404s and sideways scroll; checks the design guide and the family look from computed styles, and axe
 #     (WCAG A/AA). Those design and accessibility findings are warnings unless the app is in scripts/ci-strict.json.
+#  6. Interaction states, dark mode and no resting shadow in Chromium and WebKit.
 # If a check script or workflow changes, every app is checked, to prove the change on real apps.
+#
+# Speed (docs/ci.md): the jobs run side by side, npm and the Playwright browsers are cached, and the browser checks that
+# used to cover every app on every PR (interaction states, dark mode, no resting shadow) cover only the apps a PR changes
+# when every changed file is inside games/<app>/ or sites/<app>/ (those checks load only that app's own folder). Any other
+# change (packages/, scripts/, workflows, root files) runs them on every app. The required check is `test`: it waits for
+# every other job and fails if any of them failed or was cancelled.
 name: CI
 
 on:
@@ -24,7 +31,58 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  # Works out which apps each check covers. About 10 seconds.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      touched: ${{ steps.apps.outputs.touched }}
+      list: ${{ steps.apps.outputs.list }}
+      rendered: ${{ steps.apps.outputs.rendered }}
+      browser: ${{ steps.apps.outputs.browser }}
+      browser_all: ${{ steps.apps.outputs.browser_all }}
+      shadow_apps: ${{ steps.apps.outputs.shadow_apps }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Find the apps to check
+        id: apps
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          changed=$(git diff --name-only "$base"...HEAD)
+          touched=$(echo "$changed" | awk -F/ '($1=="games"||$1=="sites")&&NF>2{print $1"/"$2}' | sort -u)
+          touched=$(for a in $touched; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
+          every=$(ls -d games/*/ sites/*/ | sed 's#/$##'); every=$(for a in $every; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
+          # Unit tests: the changed apps. Basics, design detector and smoke: the changed apps, or every app when one of
+          # their scripts or a workflow changed.
+          if echo "$changed" | grep -qE '^(scripts/(check-basics|smoke-browser|ci-strict|check-impeccable|impeccable-pages)|\.github/workflows/)'; then
+            apps="$every"
+          else
+            apps="$touched"
+          fi
+          # Interaction states, dark mode, no resting shadow: only the changed apps when every changed file sits in an app's
+          # own folder (docs and root .md files aside); anything shared changed means every app.
+          shared=$(echo "$changed" | grep -vE '^(games|sites)/[^/]+/' | grep -vE '^(docs/|[^/]+\.md$)' | grep -v '^$' || true)
+          if [ -n "$shared" ]; then
+            browser_all=true; browser=all; shadow_apps=""
+          else
+            browser_all=false
+            browser=$(echo "$changed" | awk -F/ '($1=="games"||$1=="sites")&&NF>2{print $1"/"$2}' | sort -u | while read -r a; do [ -d "$a" ] && echo "$a"; done | tr '\n' ' ' | sed 's/ *$//')
+            shadow_apps=$(for a in $browser; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done | tr '\n' ' ' | sed 's/ *$//')
+          fi
+          # Rendered design scan: sites only, split over up to two jobs.
+          rendered=$(printf '%s\n' $apps | grep '^sites/' | jq -R . | jq -sc 'map(select(length>0)) | to_entries | group_by(.key % 2) | map(map(.value) | join(" "))')
+          echo "Unit tests for: $touched"; echo "Basics and browser checks for: $apps"
+          echo "Rendered scan groups: $rendered"
+          echo "Interaction states, dark mode, no resting shadow for: $browser"
+          [ -n "$shared" ] && { echo "Because these shared files changed:"; echo "$shared"; }
+          { echo "list<<EOF"; echo "$apps"; echo "EOF"; echo "touched<<EOF"; echo "$touched"; echo "EOF"
+            echo "rendered=$rendered"; echo "browser=$browser"; echo "browser_all=$browser_all"; echo "shadow_apps=$shadow_apps"; } >> "$GITHUB_OUTPUT"
+
+  # Repo tests, the checklist, each changed app's own tests, basics, the source design scan, browser smoke and the light/dark button.
+  checks:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -34,27 +92,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
       - name: Repo tests (kit drift, workflows)
         run: npm test
       - name: Site checklist (every app)
         run: node scripts/check-checklist.mjs
-      - name: Find the apps to check
-        id: apps
-        run: |
-          base="${{ github.event.pull_request.base.sha }}"
-          changed=$(git diff --name-only "$base"...HEAD)
-          touched=$(echo "$changed" | awk -F/ '($1=="games"||$1=="sites")&&NF>2{print $1"/"$2}' | sort -u)
-          touched=$(for a in $touched; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
-          if echo "$changed" | grep -qE '^(scripts/(check-basics|smoke-browser|ci-strict)|\.github/workflows/)'; then
-            apps=$(ls -d games/*/ sites/*/ | sed 's#/$##'); apps=$(for a in $apps; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
-          else
-            apps="$touched"
-          fi
-          echo "Unit tests for: $touched"; echo "Basics and browser checks for: $apps"
-          { echo "list<<EOF"; echo "$apps"; echo "EOF"; echo "touched<<EOF"; echo "$touched"; echo "EOF"; } >> "$GITHUB_OUTPUT"
       - name: Tests for each changed app
         env:
-          APPS: ${{ steps.apps.outputs.touched }}
+          APPS: ${{ needs.plan.outputs.touched }}
         run: |
           set -e
           for app in $APPS; do
@@ -66,42 +112,47 @@ jobs:
           done
       - name: Basics
         env:
-          APPS: ${{ steps.apps.outputs.list }}
+          APPS: ${{ needs.plan.outputs.list }}
         run: '[ -z "$APPS" ] || node scripts/check-basics.mjs $APPS'
       - name: Design detector (Impeccable, warnings; strict apps fail)
-        if: ${{ steps.apps.outputs.list != '' }}
+        if: ${{ needs.plan.outputs.list != '' }}
         env:
-          APPS: ${{ steps.apps.outputs.list }}
+          APPS: ${{ needs.plan.outputs.list }}
         run: '[ -z "$APPS" ] || node scripts/check-impeccable.mjs $APPS'
-      - name: Install the browser
-        if: ${{ steps.apps.outputs.list != '' }}
+      - name: Install Playwright
+        id: pw
+        if: ${{ needs.plan.outputs.list != '' }}
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
           npm i playwright @axe-core/playwright >/dev/null
-          # The browser itself, then its system libraries. Runner images change which font packages exist
-          # (image 20261207 dropped some that --with-deps asks for), and the stock image already has what Chromium
-          # needs to start. So a failed library install is a warning, not a stop; the last line launches Chromium
+          echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
+      - name: Cache the browser
+        if: ${{ needs.plan.outputs.list != '' }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+      - name: Install the browser
+        if: ${{ needs.plan.outputs.list != '' }}
+        run: |
+          cd "$RUNNER_TEMP/pw"
+          # The browser itself (skipped when the cache restored it), then its system libraries. Runner images change which
+          # font packages exist (image 20261207 dropped some that --with-deps asks for), and the stock image already has what
+          # Chromium needs to start. So a failed library install is a warning, not a stop; the last line launches Chromium
           # once, so the step still fails if the browser can't start.
           npx playwright install chromium >/dev/null
           npx playwright install-deps chromium >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed on this runner image; using the image's own libraries"
           node -e "require('playwright').chromium.launch().then(b => b.close())"
-      - name: Design detector on rendered site pages (Impeccable, wrangler dev --local; strict apps fail)
-        if: ${{ steps.apps.outputs.list != '' }}
-        env:
-          APPS: ${{ steps.apps.outputs.list }}
-        run: |
-          sites=$(printf '%s\n' $APPS | grep '^sites/' || true)
-          [ -z "$sites" ] || node scripts/check-impeccable.mjs --rendered $sites
       - name: Browser smoke, design guide and accessibility
-        if: ${{ steps.apps.outputs.list != '' }}
+        if: ${{ needs.plan.outputs.list != '' }}
         env:
-          APPS: ${{ steps.apps.outputs.list }}
+          APPS: ${{ needs.plan.outputs.list }}
         run: PW_DIR="$RUNNER_TEMP/pw" SHOTS_DIR="$RUNNER_TEMP/shots" node scripts/smoke-browser.mjs $APPS
       - name: Light/dark button, accents kept and header wrap (Chromium, static apps)
-        if: ${{ steps.apps.outputs.list != '' }}
+        if: ${{ needs.plan.outputs.list != '' }}
         run: PW_DIR="$RUNNER_TEMP/pw" THEME_DYNAMIC=0 node --test scripts/theme-toggle.test.mjs
       - name: Keep the screenshots
-        if: ${{ always() && steps.apps.outputs.list != '' }}
+        if: ${{ always() && needs.plan.outputs.list != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: screenshots
@@ -109,47 +160,84 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-  # Hover, press and focus on every kind of element, in Chromium and WebKit, light and dark (scripts/interaction-states.test.mjs).
-  # `npm test` skips it because it has no browsers; here it must run, so a missing browser fails the job.
-  interaction-states:
+  # Design detector on rendered site pages (wrangler dev --local; strict apps fail), up to two groups of sites side by side.
+  # The root `npm ci` installs wrangler for every site, so sites without their own lockfile are really scanned.
+  rendered:
+    needs: plan
+    if: ${{ needs.plan.outputs.rendered != '[]' && needs.plan.outputs.rendered != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        sites: ${{ fromJSON(needs.plan.outputs.rendered) }}
+    name: rendered (${{ matrix.sites }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Install Playwright with Chromium and WebKit
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - name: Install dependencies (wrangler)
         run: |
-          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
-          npm i playwright >/dev/null
-          npx playwright install chromium webkit >/dev/null
-          npx playwright install-deps chromium webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
-      - name: Interaction states
-        run: INTERACTION_REQUIRED=1 PW_DIR="$RUNNER_TEMP/pw" node --test scripts/interaction-states.test.mjs
+          npm ci
+          for app in ${{ matrix.sites }}; do [ -f "$app/package-lock.json" ] && (cd "$app" && npm ci --no-workspaces); done; true
+      - name: Design detector on rendered site pages (Impeccable, wrangler dev --local; strict apps fail)
+        run: node scripts/check-impeccable.mjs --rendered ${{ matrix.sites }}
 
-  # Dark mode on every app's home, help, credits and 404 in Chromium and WebKit (scripts/dark-mode.test.mjs).
-  dark-mode:
+  # Interaction states (scripts/interaction-states.test.mjs) and dark mode (scripts/dark-mode.test.mjs), side by side in one
+  # `node --test` run with one browser install, in Chromium and WebKit. `npm test` skips them because it has no browsers; here
+  # they must run, so a missing browser fails the job. When the PR changes only some apps' folders, no resting shadow for
+  # those apps runs here too; otherwise it runs for every app in the no-resting-shadow job below.
+  browser-states:
+    needs: plan
+    if: ${{ needs.plan.outputs.browser != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    env:
+      CHECK_APPS: ${{ needs.plan.outputs.browser_all != 'true' && needs.plan.outputs.browser || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Install Playwright with Chromium and WebKit
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - name: Install dependencies (wrangler)
+        if: ${{ needs.plan.outputs.shadow_apps != '' }}
+        run: npm ci
+      - name: Install Playwright
+        id: pw
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
           npm i playwright >/dev/null
+          echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
+      - name: Cache the browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-webkit
+      - name: Install Chromium and WebKit
+        run: |
+          cd "$RUNNER_TEMP/pw"
           npx playwright install chromium webkit >/dev/null
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
-      - name: Dark mode
-        run: DARK_REQUIRED=1 PW_DIR="$RUNNER_TEMP/pw" node --test scripts/dark-mode.test.mjs
+      - name: Interaction states and dark mode
+        run: |
+          echo "Apps: ${CHECK_APPS:-every app}"
+          INTERACTION_REQUIRED=1 DARK_REQUIRED=1 PW_DIR="$RUNNER_TEMP/pw" node --test scripts/interaction-states.test.mjs scripts/dark-mode.test.mjs
+      - name: No resting shadow, the changed apps
+        if: ${{ needs.plan.outputs.shadow_apps != '' }}
+        run: PW_DIR="$RUNNER_TEMP/pw" node scripts/no-resting-shadow.e2e.mjs ${{ needs.plan.outputs.shadow_apps }}
 
   # No box has a shadow at rest (scripts/no-resting-shadow.e2e.mjs): every route of every app, started with wrangler dev --local, in
   # Chromium and WebKit at 390 and 1280, light and dark, plus the states the app's own buttons open. Hover/press shadows are allowed.
-  # The source scan (scripts/no-resting-shadow.test.mjs) runs in `npm test` above.
+  # The source scan (scripts/no-resting-shadow.test.mjs) runs in `npm test` above. This job covers every app, so it runs when a
+  # shared file changed; a PR that changes only some apps runs it for those apps in browser-states.
   no-resting-shadow:
+    needs: plan
+    if: ${{ needs.plan.outputs.browser_all == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -161,13 +249,41 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
       - name: Install dependencies (wrangler)
         run: npm ci
-      - name: Install Playwright with Chromium and WebKit
+      - name: Install Playwright
+        id: pw
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
           npm i playwright >/dev/null
+          echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
+      - name: Cache the browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-webkit
+      - name: Install Chromium and WebKit
+        run: |
+          cd "$RUNNER_TEMP/pw"
           npx playwright install chromium webkit >/dev/null
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
       - name: No resting shadow, every route of every app (shard ${{ matrix.shard }})
         run: SHARD=${{ matrix.shard }} PW_DIR="$RUNNER_TEMP/pw" node scripts/no-resting-shadow.e2e.mjs
+
+  # The required check. It waits for every job above and fails if any failed or was cancelled; a job skipped because the PR
+  # does not touch what it checks counts as passed. `always()` keeps it from being skipped (a skipped required check would pass).
+  test:
+    needs: [plan, checks, rendered, browser-states, no-resting-shadow]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every check passed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          bad=$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result == "failure" or .value.result == "cancelled")] | length')
+          [ "$bad" = 0 ] || { echo "::error::$bad check job(s) failed or were cancelled"; exit 1; }
