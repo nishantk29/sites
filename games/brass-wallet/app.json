@@ -1,0 +1,73 @@
+{
+  "hub": [
+    {
+      "order": 40,
+      "id": "brass",
+      "visible": true,
+      "kind": "helper",
+      "name": "Brass Wallet",
+      "href": "https://brasswallet.hatethespurs.com",
+      "players": "2-4 players",
+      "min": 2,
+      "max": 4,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "one-phone",
+        "own-phones"
+      ],
+      "tag": "Keep every player's money, income and loans on a phone.",
+      "kicker": "Helper tool for Brass: Birmingham",
+      "about": "A wallet for a game of Brass: Birmingham on your own table. Each player keeps their money, loans, income and victory points on their phone, or the Host keeps everyone's on one phone. At the end of each round it sets the next turn order and pays income.",
+      "color": "#2A2620",
+      "ink": "#F3E9D8",
+      "mark": "<circle cx=\"18\" cy=\"30\" r=\"12\"/><circle cx=\"32\" cy=\"17\" r=\"12\" style=\"fill:#D9A441\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "brasswallet.hatethespurs.com",
+    "old": [
+      "brass.hatethespurs.com"
+    ]
+  },
+  "credits": {
+    "title": "Brass Wallet",
+    "inspiredBy": [
+      {
+        "name": "Brass: Birmingham",
+        "by": "Roxley (publisher)",
+        "url": "https://en.wikipedia.org/wiki/Brass:_Birmingham",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [
+      {
+        "name": "Geist (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/fonts/geist-var.woff2",
+          "public/fonts/LICENSE-geist.txt"
+        ]
+      },
+      {
+        "name": "Instrument Serif (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Instrument/instrument-serif",
+        "files": [
+          "public/fonts/instrument-serif-400.woff2",
+          "public/fonts/LICENSE-instrument-serif.txt"
+        ]
+      }
+    ],
+    "note": "An unofficial companion app. It uses no Roxley art and copies no rules text; the numbers come from the Roxley rulebook v2018.11 (per the README). scripts/fonts/src holds Bitter, which is not shipped in public/."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Live",
+  "e2e": {
+    "logoHome": true
+  }
+}

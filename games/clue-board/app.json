@@ -1,0 +1,79 @@
+{
+  "hub": [
+    {
+      "order": 70,
+      "id": "clue",
+      "visible": true,
+      "kind": "game",
+      "name": "Clue Board",
+      "href": "https://clueboard.hatethespurs.com",
+      "players": "2-10 players plus a Host",
+      "min": 2,
+      "max": 10,
+      "situations": [
+        "big-group",
+        "living-room"
+      ],
+      "styles": [
+        "one-phone",
+        "own-phones"
+      ],
+      "tag": "Buzz in from your phone and answer the clues.",
+      "about": "A trivia game with a board of six categories and five clues each. Pick a clue, buzz in on your phone, and the Host judges your answer. There are wager clues, a second round worth double and a final clue with secret wagers. Play alone or in teams, with a room code or on one phone, and put the board on a TV if you like.",
+      "alt": [
+        "Trivia",
+        "Quiz",
+        "Quiz show",
+        "Trivia board",
+        "Buzzer"
+      ],
+      "color": "#6B3FA0",
+      "ink": "#FFFFFF",
+      "mark": "<rect x=\"4\" y=\"6\" width=\"12\" height=\"10\" rx=\"2\"/><rect x=\"18\" y=\"6\" width=\"12\" height=\"10\" rx=\"2\"/><rect x=\"32\" y=\"6\" width=\"12\" height=\"10\" rx=\"2\"/><rect x=\"4\" y=\"19\" width=\"12\" height=\"10\" rx=\"2\" opacity=\".55\"/><rect x=\"18\" y=\"19\" width=\"12\" height=\"10\" rx=\"2\"/><rect x=\"32\" y=\"19\" width=\"12\" height=\"10\" rx=\"2\" opacity=\".55\"/><rect x=\"4\" y=\"32\" width=\"12\" height=\"10\" rx=\"2\"/><rect x=\"18\" y=\"32\" width=\"12\" height=\"10\" rx=\"2\" opacity=\".55\"/><rect x=\"32\" y=\"32\" width=\"12\" height=\"10\" rx=\"2\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "clueboard.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Clue Board",
+    "inspiredBy": [],
+    "reusedCode": [
+      {
+        "name": "Geist (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/fonts/geist-var.woff2",
+          "public/fonts/LICENSE-geist.txt"
+        ]
+      },
+      {
+        "name": "Instrument Serif (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Instrument/instrument-serif",
+        "files": [
+          "public/fonts/instrument-serif-400.woff2",
+          "public/fonts/LICENSE-instrument-serif.txt"
+        ]
+      }
+    ],
+    "note": "A trivia board in the style of a TV quiz board. The repo does not name a source format, so no inspiration is recorded until the author confirms one.",
+    "needsReview": true
+  },
+  "template": {
+    "kind": "game",
+    "pending": [
+      "js: back-stack",
+      "js: host-menu",
+      "js: save-resume",
+      "public/styles.css: control-height",
+      "public/styles.css: type-scale"
+    ]
+  },
+  "readme": "Live",
+  "e2e": {
+    "logoHome": true
+  }
+}

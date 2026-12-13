@@ -18,6 +18,8 @@
     "check-foundation": "node scripts/foundation-check.mjs",
     "sync-logos": "node scripts/logos.mjs",
     "check-logos": "node scripts/logos.mjs --check",
-    "precheck": "node scripts/precheck.mjs"
+    "precheck": "node scripts/precheck.mjs",
+    "build-registry": "node scripts/registry.mjs",
+    "check-registry": "node scripts/registry.mjs --check"
   }
 }

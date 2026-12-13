@@ -1,0 +1,81 @@
+{
+  "hub": [
+    {
+      "order": 20,
+      "id": "quest",
+      "visible": true,
+      "kind": "game",
+      "name": "Quest Night",
+      "href": "https://questnight.hatethespurs.com",
+      "players": "5-10 players",
+      "min": 5,
+      "max": 10,
+      "situations": [
+        "big-group",
+        "living-room"
+      ],
+      "styles": [
+        "secret-roles",
+        "own-phones"
+      ],
+      "tag": "Pick quest parties and catch the traitors.",
+      "about": "Each round, a leader picks a party and everyone votes on it. Any traitor in the party can secretly sabotage the quest. Three clean quests win it for Good, unless the Assassin then names Merlin. Everyone plays on their own phone.",
+      "alt": [
+        "Avalon",
+        "The Resistance"
+      ],
+      "color": "#17317E",
+      "ink": "#FFFFFF",
+      "mark": "<rect x=\"9\" y=\"5\" width=\"4\" height=\"38\" rx=\"2\"/><path d=\"M13 7H38L31 16L38 25H13Z\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "questnight.hatethespurs.com",
+    "old": [
+      "avalon.hatethespurs.com"
+    ]
+  },
+  "credits": {
+    "title": "Quest Night",
+    "inspiredBy": [
+      {
+        "name": "The Resistance: Avalon",
+        "by": "Don Eskridge (Indie Boards & Cards)",
+        "url": "https://en.wikipedia.org/wiki/The_Resistance:_Avalon",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [
+      {
+        "name": "game-icons.net role icons (via @iconify-json/game-icons)",
+        "licence": "CC BY 3.0",
+        "url": "https://game-icons.net",
+        "files": [
+          "public/js/glyphs.js"
+        ]
+      },
+      {
+        "name": "Phosphor Icons and game-icons.net brand icons",
+        "licence": "MIT (Phosphor); CC BY 3.0 (game-icons.net)",
+        "url": "https://phosphoricons.com",
+        "files": [
+          "public/js/ui_icons.js"
+        ]
+      },
+      {
+        "name": "Geist (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/fonts/geist-var.woff2",
+          "public/fonts/LICENSE-geist.txt"
+        ]
+      }
+    ],
+    "note": "RULES.md refers to the Avalon roles (Merlin, Mordred, Oberon), so the Avalon game is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/."
+  },
+  "readme": "Live",
+  "e2e": {
+    "logoHome": true
+  }
+}

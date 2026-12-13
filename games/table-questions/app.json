@@ -1,0 +1,68 @@
+{
+  "hub": [
+    {
+      "order": 120,
+      "id": "table",
+      "visible": true,
+      "kind": "game",
+      "name": "Table Questions",
+      "href": "https://tablequestions.hatethespurs.com",
+      "players": "2-12 players",
+      "min": 2,
+      "max": 12,
+      "situations": [
+        "dinner",
+        "big-group"
+      ],
+      "styles": [
+        "one-phone",
+        "own-phones",
+        "no-setup"
+      ],
+      "tag": "Take turns answering conversation cards at dinner.",
+      "about": "One phone sits in the middle of the table and shows one question at a time. Pick Family or Friends, then a level, or Mix to use every level. Nobody scores or wins. Tap the Keep button to save a question you like on that phone. Or open a room so everyone reads the questions on their own phone.",
+      "color": "#F59E6C",
+      "ink": "#2A1606",
+      "mark": "<rect x=\"11\" y=\"6\" width=\"24\" height=\"34\" rx=\"4\" opacity=\".55\"/><rect x=\"19\" y=\"10\" width=\"24\" height=\"34\" rx=\"4\"/><circle cx=\"31\" cy=\"26\" r=\"2.6\" style=\"fill:var(--c)\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "tablequestions.hatethespurs.com",
+    "old": [
+      "table.hatethespurs.com"
+    ]
+  },
+  "credits": {
+    "title": "Table Questions",
+    "inspiredBy": [],
+    "reusedCode": [
+      {
+        "name": "Geist (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/fonts/geist-var.woff2",
+          "public/fonts/LICENSE-geist.txt"
+        ]
+      },
+      {
+        "name": "Instrument Serif (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Instrument/instrument-serif",
+        "files": [
+          "public/fonts/instrument-serif-400.woff2",
+          "public/fonts/LICENSE-instrument-serif.txt"
+        ]
+      }
+    ],
+    "note": "Conversation cards for dinner. The question bank is original to the app. No source deck is named, so none is recorded.",
+    "needsReview": true
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Live",
+  "e2e": {
+    "logoHome": true
+  }
+}
