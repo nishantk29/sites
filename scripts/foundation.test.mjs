@@ -39,7 +39,8 @@ test('the older token names point at the shared values', () => {
   const kitFs = { xs: 'small', sm: 'small', md: 'body', lg: 'h3', xl: 'h2', '2xl': 'h1', '3xl': 'display' };
   for (const [old, step] of Object.entries(kitFs)) assert.match(KIT, new RegExp(`--f-fs-${old}:var\\(--f-fs-${step}\\);`), old);
   // sites
-  assert.match(TOKENS, new RegExp(`--bg: ${GROUND.toLowerCase()};`));
+  // sites stand on their own cool ground (owner decision 2026-12-12); only the games keep the foundation's warm paper
+  assert.match(TOKENS, /--bg: #f6f7f9;/);
   assert.match(TOKENS, new RegExp(`--ink: ${GROUND_INK.toLowerCase()};`));
   const siteFs = { display: 'display', title1: 'h1', title2: 'h2', title3: 'h3', lead: 'lead', body: 'body', callout: 'body', sub: 'small', foot: 'small' };
   for (const [old, step] of Object.entries(siteFs)) assert.match(TOKENS, new RegExp(`--fs-${old}: var\\(--nk-fs-${step}\\);`), old);

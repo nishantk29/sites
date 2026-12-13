@@ -431,8 +431,7 @@ section.cue::before{display:none}
 .seat.is-me .seat-glyph{color:#1B1410}
 .seat.a-town .seat-glyph,.seat.a-mafia .seat-glyph,.seat.a-third .seat-glyph{color:var(--team)}
 .seat.is-dead .seat-card{opacity:.6;background:
-  repeating-linear-gradient(45deg, rgba(224,174,82,.16) 0 1px, transparent 1px 7px),
-  repeating-linear-gradient(-45deg, rgba(224,174,82,.16) 0 1px, transparent 1px 7px), #20150F}
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M0 0L8 8M0 8L8 0' stroke='%23E0AE52' stroke-opacity='.16'/%3E%3C/svg%3E"), #20150F}
 .seat.is-dead .seat-glyph{visibility:hidden}
 .seat.is-dead .seat-name{color:#DDD1BC;font-weight:500;text-decoration:line-through;text-decoration-thickness:1px}
 .seat.is-selected .seat-card{outline:2px solid var(--f-accent);outline-offset:3px;box-shadow:0 0 0 3px var(--f-accent)}
@@ -573,8 +572,7 @@ section.cue::before{display:none}
 /* card back: the hidden role card, home fan, waiting state */
 .rcard-back{display:grid;place-items:center;aspect-ratio:63/88;border-radius:var(--f-r-face);color:var(--f-accent);
   background:
-    repeating-linear-gradient(45deg, rgba(224,174,82,.10) 0 1px, transparent 1px 9px),
-    repeating-linear-gradient(-45deg, rgba(224,174,82,.10) 0 1px, transparent 1px 9px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M0 0L8 8M0 8L8 0' stroke='%23E0AE52' stroke-opacity='.10'/%3E%3C/svg%3E"),
     #20150F;
   box-shadow:inset 0 0 0 10px #20150F, inset 0 0 0 11px rgba(224,174,82,.55)}
 .rcard-face.rcard-back{aspect-ratio:auto;box-shadow:inset 0 0 0 10px #20150F, inset 0 0 0 11px rgba(224,174,82,.55)}
@@ -1006,8 +1004,7 @@ html[data-noblur="1"] .glass::after{display:none}
   background:radial-gradient(circle,#FFF4C2 0 38%,#F7D58A 62%,#E0AE52);animation:fx-sun 400ms var(--f-ease) both;will-change:transform,opacity}
 @keyframes fx-sun{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.18);opacity:1}65%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:0}}
 .fx-rays,.fx-v-sun::after{content:"";position:absolute;left:50%;top:38%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;
-  background:repeating-conic-gradient(rgba(247,213,138,.6) 0 6deg,transparent 6deg 18deg);
-  -webkit-mask:radial-gradient(circle,#000,transparent 55%);mask:radial-gradient(circle,#000,transparent 55%);
+  background:url("/art/sun-rays.svg") center/100% 100% no-repeat;
   animation:fx-rays 400ms var(--f-ease) both;will-change:transform,opacity}
 @keyframes fx-rays{0%{transform:scale(.15) rotate(0);opacity:0}30%{opacity:1}100%{transform:scale(1) rotate(28deg);opacity:0}}
 
