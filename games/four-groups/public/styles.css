@@ -1,0 +1,81 @@
+/* The five per-game variables are set by family.css's contract; this file adds only the board and play layout. */
+:root{
+  --f-accent:#8A6CFF;
+  --f-on-accent:#111113;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#F3F4F6;
+  --f-ink:#111113;
+  color-scheme:light;
+  /* The four tier colours stay the same in light and dark, with dark text on each (never colour alone: see .fg-group__head). */
+  --fg-t0:#F2C14E;
+  --fg-t1:#7FD1AE;
+  --fg-t2:#7FB4F2;
+  --fg-t3:#C4A6F5;
+  --fg-on-tier:#111113;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#111113;
+    --f-ink:#F3F4F6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --f-bg:#111113;
+  --f-ink:#F3F4F6;
+  color-scheme:dark;
+}
+
+/* family.css's .f-wrap sets width + padding without border-box, so it overflowed the viewport by its own padding. */
+.f-wrap{box-sizing:border-box}
+
+.fg-play .f-btn{min-height:52px}
+.fg-layout{padding-top:var(--f-s4)}
+.fg-lead{gap:var(--f-s3)}
+.fg-bar{justify-content:space-between}
+.fg-label{font-size:17px;font-weight:700;margin:0}
+.fg-status{font-size:17px;font-weight:700;margin:0;min-height:3em}
+.fg-board{display:grid;gap:var(--f-s2)}
+
+/* Groups found so far. Each has a shape, the tier name and the category as well as its colour. */
+.fg-group{border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s3) var(--f-s4);color:var(--fg-on-tier);box-sizing:border-box}
+.fg-group p{margin:0}
+.fg-t0{background:var(--fg-t0)}
+.fg-t1{background:var(--fg-t1)}
+.fg-t2{background:var(--fg-t2)}
+.fg-t3{background:var(--fg-t3)}
+.fg-group__head{display:flex;align-items:center;gap:var(--f-s2);flex-wrap:wrap;font-size:17px;font-weight:700}
+.fg-group__tier{font-weight:900}
+.fg-group__title{font-weight:700}
+.fg-group__words{font-size:17px;line-height:1.4;overflow-wrap:anywhere;margin-top:var(--f-s1)}
+.fg-shape{flex:none;width:20px;height:20px;fill:var(--fg-on-tier);stroke:var(--fg-on-tier);stroke-width:2}
+
+/* The sixteen words: two columns on a phone so longer words fit at 15px or more, four from 36rem. */
+.fg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
+.fg-tile{min-height:56px;padding:var(--f-s2);box-sizing:border-box;font:700 17px/1.2 var(--f-ui-font);text-align:center;overflow-wrap:anywhere;color:var(--f-ink);background:var(--f-surface,var(--f-bg));border:3px solid var(--f-ink);border-radius:4px;cursor:pointer;touch-action:manipulation}
+.fg-tile.is-on{background:var(--f-ink);color:var(--f-bg)}
+.fg-tile:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+@media (hover:hover){.fg-tile:not(.is-on):hover{background:color-mix(in srgb,var(--f-ink) 10%,var(--f-bg))}}
+.fg-tile.is-wrong{animation:fg-shake .3s var(--f-ease,ease-out) 1}
+@keyframes fg-shake{20%{transform:translateX(-4px)}60%{transform:translateX(4px)}100%{transform:none}}
+
+/* Mistakes left: filled dots are left, rings are used. The count is always written too. */
+.fg-mistakes{display:flex;align-items:center;gap:var(--f-s3);margin:0;font-size:17px;font-weight:700}
+.fg-dots{display:inline-flex;gap:var(--f-s2)}
+.fg-dot{width:16px;height:16px;border:3px solid var(--f-ink);border-radius:50%;box-sizing:border-box}
+.fg-dot.is-left{background:var(--f-ink)}
+.fg-side{gap:var(--f-s3)}
+.fg-share{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;font:400 15px/1.4 var(--f-ui-font);white-space:pre-wrap;overflow-wrap:anywhere}
+
+@media (min-width:36rem){
+  .fg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fg-tile{min-height:72px;font-size:17px}
+}
+@media (min-width:60rem){
+  .fg-tile{min-height:80px;font-size:20px}
+  .fg-group__head,.fg-group__words{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fg-tile.is-wrong{animation:none}
+  .fg-tile{transition:none}
+}

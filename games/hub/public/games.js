@@ -220,5 +220,16 @@ window.GAMES = [
     about: "Name a thing that few others would say. Each prompt gets one answer; answers that match another player's score nothing, and unique ones score more the rarer they are.",
     color: "#4A9FE0", ink: "#111113",
     mark: '<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6" style="fill:var(--c)"/>'
+  },
+  {
+    id: "fourgroups", visible: false, kind: "game",
+    name: "Four groups",
+    href: "https://fourgroups.hatethespurs.com",
+    players: "Solo", min: 1, max: 1,
+    situations: ["solo"], styles: ["one-phone", "no-setup"],
+    tag: "Sixteen words, four hidden groups. Four mistakes allowed.",
+    about: "Sort sixteen words into four groups of four. Each group has a difficulty, shown by colour, name and shape. A daily puzzle, unlimited practice, and a shareable result with no spoilers.",
+    color: "#8A6CFF", ink: "#111113",
+    mark: '<rect x="6" y="7" width="8" height="8" rx="2"/><rect x="16" y="7" width="8" height="8" rx="2"/><rect x="26" y="7" width="8" height="8" rx="2"/><rect x="36" y="7" width="8" height="8" rx="2"/><g style="fill:none;stroke:var(--c);stroke-width:2.5"><rect x="7.5" y="20" width="5" height="5" rx="1"/><rect x="17.5" y="20" width="5" height="5" rx="1"/><rect x="27.5" y="20" width="5" height="5" rx="1"/><rect x="37.5" y="20" width="5" height="5" rx="1"/><rect x="7.5" y="33" width="5" height="5" rx="1"/><rect x="17.5" y="33" width="5" height="5" rx="1"/><rect x="27.5" y="33" width="5" height="5" rx="1"/><rect x="37.5" y="33" width="5" height="5" rx="1"/></g>'
   }
 ];
