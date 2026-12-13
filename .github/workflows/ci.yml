@@ -10,7 +10,8 @@
 #  5. Browser smoke (scripts/smoke-browser.mjs): opens the app at phone size in light and dark; fails on script
 #     errors, 404s and sideways scroll; checks the design guide and the family look from computed styles, and axe
 #     (WCAG A/AA). Those design and accessibility findings are warnings unless the app is in scripts/ci-strict.json.
-# If a check script or workflow changes, every app is checked, to prove the change on real apps.
+# If a check script or ci.yml changes, every app is checked, to prove the change on real apps. Editing a deploy
+# workflow (a new game registers itself in deploy-game.yml) does not: those files cannot change what these checks see.
 name: CI
 
 on:
@@ -45,7 +46,7 @@ jobs:
           changed=$(git diff --name-only "$base"...HEAD)
           touched=$(echo "$changed" | awk -F/ '($1=="games"||$1=="sites")&&NF>2{print $1"/"$2}' | sort -u)
           touched=$(for a in $touched; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
-          if echo "$changed" | grep -qE '^(scripts/(check-basics|smoke-browser|ci-strict)|\.github/workflows/)'; then
+          if echo "$changed" | grep -qE '^(scripts/(check-basics|smoke-browser|ci-strict)|\.github/workflows/ci\.yml)'; then
             apps=$(ls -d games/*/ sites/*/ | sed 's#/$##'); apps=$(for a in $apps; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
           else
             apps="$touched"
