@@ -16,7 +16,7 @@ h1,h2,.phase-title,.block-title{font-weight:900;letter-spacing:-.025em;overflow-
 .room-code{font-size:clamp(3.4rem,17vw,6.5rem)}
 /* links: tinted thick underline that firms up on hover, not the browser default */
 a{text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:2px;text-underline-offset:4px}
-@media (hover:hover){a:hover{text-decoration-color:#fff}}
+@media (hover:hover){a:is(:hover,:focus-visible){text-decoration-color:#fff}}
 .muted.center,.say.center{text-align:left}
 
 /* ---- chrome: solid, no blur */

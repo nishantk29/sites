@@ -20,6 +20,7 @@
 /* role card: flip (existing) + spring pop with a little lift */
 .rcard-tap.fx-pop{animation:fx-pop var(--f-dur-slow) var(--f-ease) both}
 @keyframes fx-pop{from{transform:translateY(14px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.rcard-tap.fx-pop{animation:none}}
 .rcard-tap[data-tilt] .rcard{transition:transform var(--f-dur-slow) var(--f-ease)}
 .rcard-tap[data-tilt] .rcard{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 

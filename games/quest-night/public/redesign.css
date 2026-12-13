@@ -259,7 +259,7 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 /* home: the hero is the one accent surface; the side pane holds Host, Join, How to play and the links */
 .home-brand{display:flex;align-items:flex-end;gap:var(--f-s3)}
 .home-paths .f-card > .f-btn{justify-self:stretch}
-.code-input{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:700;font-size:var(--f-fs-lg)}
+.code-input{letter-spacing:.3em;text-align:center;font-weight:700;font-size:var(--f-fs-lg)}
 .resume-row{display:flex;align-items:center;gap:var(--f-s2);margin:0}
 .resume{flex:1;display:inline-flex;align-items:center;gap:var(--f-s2);min-height:var(--f-tap);color:var(--f-ink)}
 

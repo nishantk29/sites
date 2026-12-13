@@ -17,7 +17,7 @@ html{background:var(--f-bg);hyphens:manual}
 .role-tile.a-mafia{--tt:#FF7B73}
 .role-tile.a-third{--tt:#C8A8FF}
 .role-tile{display:block;padding:0;position:relative}
-.role-tile.is-picked,.role-group.is-picked{background:var(--ts);border:2px solid #B3121F;outline:0}
+.role-tile.is-picked,.role-group.is-picked{background:var(--ts);border:2px solid #B3121F}
 @media (hover:hover){.role-tile:hover,.role-group:hover{background:#232329}}
 .role-add{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:100%;height:100%;min-height:130px;padding:14px 12px 12px;border-radius:var(--f-r-inset);text-align:center;color:var(--tn);background:none}
 .role-glyph{width:56px;height:56px;border-radius:var(--f-r-round);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--tt) 60%,transparent);color:var(--tt)}

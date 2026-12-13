@@ -122,8 +122,8 @@
 .nk-cz-arrow svg { width: 18px; height: 18px; }
 .nk-cz-dots { display: flex; gap: var(--s1); align-items: center; list-style: none; margin: 0; padding: 0; }
 .nk-cz-dots button { width: 44px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer; position: relative; }
-.nk-cz-dots button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 8px; background: var(--st-none); transform: translate(-50%, -50%); transition: width var(--dur-ui) var(--ease); }
-.nk-cz-dots button[aria-current="true"]::before { width: 28px; background: var(--ink); }
+.nk-cz-dots button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 8px; border-radius: 999px; background: var(--st-none); transform: translate(-50%, -50%) scaleX(0.2857); transition: transform var(--dur-ui) var(--ease); }
+.nk-cz-dots button[aria-current="true"]::before { transform: translate(-50%, -50%) scaleX(1); background: var(--ink); }
 
 /* Disclosure. */
 .nk-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; color: var(--link); font-size: var(--fs-sub); }
