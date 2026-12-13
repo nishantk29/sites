@@ -42,7 +42,7 @@ function headerSources(app, base = root) {
   const walk = (dir, pick) => {
     if (!existsSync(dir)) return;
     for (const e of readdirSync(dir, { withFileTypes: true })) {
-      if (e.name === 'node_modules' || e.name.startsWith('.') || e.name === 'test' || e.name === 'e2e') continue;
+      if (e.name === 'node_modules' || e.name === 'dist' || e.name.startsWith('.') || e.name === 'test' || e.name === 'e2e') continue;
       const p = join(dir, e.name);
       if (e.isDirectory()) walk(p, pick);
       else if (pick(p)) files.push(p);

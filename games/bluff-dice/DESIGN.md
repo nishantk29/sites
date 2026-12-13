@@ -58,7 +58,7 @@ Each page follows the shared design standard (`docs/design-standard.md`): a lead
 
 ## Offline
 
-`public/sw.js` caches every served file except licence text, so the game plays with no signal. `VERSION` is a content hash. After any change under `public/`, run `node scripts/stamp-sw.mjs` (`test/design.test.js` fails on a stale stamp or a missing file in `FILES`). `public/manifest.webmanifest` makes it installable.
+`public/sw.js` caches every served file except licence text, so the game plays with no signal. `VERSION` is a content hash stamped at deploy time by `scripts/stamp-assets.mjs` (the committed file keeps `'dev'`). `public/manifest.webmanifest` makes it installable.
 
 ## Tests
 

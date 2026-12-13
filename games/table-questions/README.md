@@ -39,7 +39,7 @@ node test/e2e/room.e2e.mjs
 
 ## Offline cache
 
-After any change under `public/`, bump `VERSION` in `public/sw.js` (`table-questions-vN`) and keep `FILES` in step with the files served.
+After any change under `public/`, keep `FILES` in step with the files served.
 
 ## Live questions
 

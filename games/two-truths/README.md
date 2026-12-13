@@ -22,7 +22,7 @@ See [RULES.md](RULES.md).
 
 ## Offline and updates
 
-The service worker caches the game on first visit, so it works with no signal. After any change in `public/`, bump `VERSION` in `public/sw.js` (for example `two-truths-v4` to `two-truths-v5`). Add any new file to `FILES`. The offline test fails if a listed file is missing or a module in `public/js` is not cached.
+The service worker caches the game on first visit, so it works with no signal. `VERSION` in `public/sw.js` stays `'dev'`; the deploy build stamps a content hash (`scripts/stamp-assets.mjs`). Add any new file to `FILES`. The offline test fails if a listed file is missing or a module in `public/js` is not cached.
 
 ## Tests
 

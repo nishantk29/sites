@@ -4,12 +4,14 @@
 //   npm run precheck                     apps changed vs origin/main (commits, staged, unstaged and new files)
 //   npm run precheck -- --base <ref>     compare with another ref
 //   npm run precheck -- --apps "games/hub sites/power"
-//   npm run precheck -- --fix-stamps     restamp the stale service workers it finds, then check again
+//   npm run precheck -- --fix-stamps     restamp the stale service workers it finds, then check again (games that still
+//                                        commit their stamp; build-time-stamped games need nothing)
 //
 // Every check runs even after one fails, and the end lists each failure with the command that fixes it.
 // It never edits files unless --fix-stamps is given (the stamp check restores sw.js after comparing).
 import { execFileSync, spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +25,7 @@ const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8' }).tr
 // tokens, cache policy, the shared chrome). Each runs in well under a second. The rest of `npm test` runs in CI's checks job.
 const MARKER_TESTS = {
   'scripts/kit.test.mjs': 'npm run sync-kit (then commit the copies and the restamped sw.js)',
+  'scripts/stamp-assets.test.mjs': 'keep const VERSION = \'dev\'; in public/sw.js and the stamp-assets build step in wrangler.jsonc (docs/deploying.md, "Service-worker stamps")',
   'scripts/credits.test.mjs': 'add "credits" to the app\'s app.json, then npm run build-registry and npm run sync-kit',
   'scripts/registry.test.mjs': 'edit the app\'s app.json, then npm run build-registry',
   'scripts/security-headers.test.mjs': 'add the baseline headers to the app (public/_headers or the Worker), or list it in scripts/security-headers-known.json with a reason',
@@ -73,13 +76,25 @@ const run = (title, cmd, cmdArgs, cwd = root) => {
   return { ok: r.status === 0, out };
 };
 
-// Service-worker stamps: restamp each changed game the way sync-kit does, compare, and put sw.js back.
+// Service-worker stamps. A game on build-time stamps (committed sw.js holds const VERSION = 'dev') must stamp cleanly:
+// run scripts/stamp-assets.mjs into a temp folder, the same step wrangler runs on deploy. Any other game still commits
+// its stamp: restamp it the way sync-kit does, compare, and put sw.js back.
 async function stamps(apps) {
   const { restamp } = await import('./sync-kit.mjs');
+  const { stampAssets, usesBuildStamp } = await import('./stamp-assets.mjs');
   console.log('\n== Service-worker stamps');
   for (const app of apps) {
     const sw = join(root, app, 'public/sw.js');
     if (!existsSync(sw) || !app.startsWith('games/')) continue;
+    if (usesBuildStamp(join(root, app))) {
+      try {
+        const v = stampAssets(join(root, app), { out: join(mkdtempSync(join(tmpdir(), 'precheck-stamp-')), 'public') });
+        console.log(`ok ${app} (stamped at deploy: ${v})`);
+      } catch (e) {
+        fail(`${app}: the deploy build cannot stamp sw.js (${e.message})`, `keep exactly one const VERSION = 'dev'; in ${app}/public/sw.js (see docs/deploying.md, "Service-worker stamps")`);
+      }
+      continue;
+    }
     const before = readFileSync(sw, 'utf8');
     try {
       await restamp(join(root, app, 'public'), true);

@@ -1,12 +1,13 @@
 // The hub look, enforced: tokens, Geist only, three button looks, no pills/gradients/emoji, hard shadows,
 // contrast computed in light and dark, 44px taps, reduced motion, fresh service worker, 404 in the same look.
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync, mkdtempSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import test from 'node:test';
 import { cmapCodepoints } from './woff2-lib.mjs';
-import { computeVersion } from '../scripts/stamp-sw.mjs';
+import { tmpdir } from 'node:os';
+import { stampAssets, PLACEHOLDER } from '../../../scripts/stamp-assets.mjs';
 
 const read = (p) => readFileSync(p, 'utf8');
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -152,9 +153,14 @@ test('reduced motion turns off every animation; nothing loops; one ease', () => 
   for (const m of css.matchAll(/animation:([^;}]+)/g)) if (!/none/.test(m[1])) assert.match(m[1], /var\(--f-dur-med\) var\(--f-ease\)/);
 });
 
-test('service worker: stamp fresh, FILES lists every served file, manifest present', () => {
+test('service worker: stamped at build time, FILES lists every served file, manifest present', () => {
   const sw = read('public/sw.js');
-  assert.equal(sw.match(/const VERSION = '([^']*)'/)[1], `last-letter-${computeVersion('public')}`, 'run: node scripts/stamp-sw.mjs');
+  // Committed sw.js keeps the placeholder; the deploy build (wrangler build.command) writes the content hash.
+  assert.ok(sw.includes(PLACEHOLDER));
+  const out = mkdtempSync(path.join(tmpdir(), 'last-letter-sw-'));
+  const version = stampAssets('.', { out, name: 'last-letter' });
+  assert.match(version, /^last-letter-[0-9a-f]{10}$/);
+  assert.ok(read(path.join(out, 'sw.js')).includes(`const VERSION = '${version}';`));
   const files = [...sw.match(/const FILES = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   const served = [];
   (function walk(d) {

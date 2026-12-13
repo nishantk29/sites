@@ -2,7 +2,8 @@
 # (Deploy game, Run workflow, type the game folder), or with
 # `gh workflow run deploy-game.yml --repo nishantk29/sites -f game=<folder>`.
 # It never runs on push, on a pull request or on a schedule.
-# Tests run first; a failing test stops the deploy. No live smoke test runs here.
+# Tests run first; a failing test stops the deploy. No live smoke test runs here; a build-time-stamped game's
+# served sw.js is checked for a real stamp after the deploy.
 # Repo secrets it needs: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 # The hub (games/hub) is not listed: its live deploy uses scripts/build-deploy.mjs
 # (a Cloudflare API upload), not `wrangler deploy`. Deploy it by hand as its README says.
@@ -84,3 +85,20 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # Stamp check: an app on build-time stamps (committed sw.js holds const VERSION = 'dev') must serve a stamped
+      # sw.js, '<folder>-<10 hex>'. The build already refuses to deploy without one (scripts/stamp-assets.mjs); this
+      # proves it live, because an installed app that gets the placeholder would never pick up another deploy.
+      - name: Service-worker stamp check
+        run: |
+          if ! grep -q "^const VERSION = 'dev';" "games/$GAME/public/sw.js" 2>/dev/null; then echo "games/$GAME does not stamp at build time; skipping."; exit 0; fi
+          host=$(grep -o '"pattern": *"[^"]*"' "games/$GAME/wrangler.jsonc" | head -1 | sed 's/.*: *"\(.*\)"/\1/')
+          if [ -z "$host" ]; then echo "No custom domain for games/$GAME; skipping."; exit 0; fi
+          want="^const VERSION = '$GAME-[0-9a-f]{10}';"
+          for i in $(seq 1 12); do
+            v=$(curl -s "https://$host/sw.js" | grep -m1 '^const VERSION = ' || true)
+            echo "$v" | grep -Eq "$want" && break
+            sleep 10
+          done
+          echo "https://$host/sw.js: $v"
+          echo "$v" | grep -Eq "$want"

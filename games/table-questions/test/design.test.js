@@ -140,9 +140,9 @@ test('theme-color and manifest use the paper colours', () => {
   assert.match(read('public/manifest.webmanifest'), /"background_color": "#F4EFE6"/);
 });
 
-test('sw.js cache name is stamped for this build and names the Geist font', () => {
+test('sw.js keeps the build-time placeholder (stamped on deploy) and names the Geist font', () => {
   const sw = read('public/sw.js');
-  assert.match(sw, /table-questions-v([4-9]|\d{2,})'/);
+  assert.match(sw, /^const VERSION = 'dev';$/m);
   assert.match(sw, /'\/fonts\/geist-var\.woff2'/);
   assert.ok(readdirSync('public/fonts').includes('geist-var.woff2'));
 });

@@ -22,6 +22,6 @@ To play a room end to end over real WebSockets: run `npx wrangler dev`, then `no
 npm test
 ```
 
-After any change under `public/`, restamp the service worker: `node scripts/stamp-sw.mjs`. The suite fails on a stale stamp.
+The service worker's `VERSION` stays `'dev'` in `public/sw.js`; the deploy build (`scripts/stamp-assets.mjs`, run by wrangler) stamps a content hash into `dist/public/sw.js`. Nothing to restamp by hand.
 
 `npm run deploy` runs that suite first and will not call Wrangler if a test fails. Deploy also needs `CLOUDFLARE_API_TOKEN` in the environment. The custom domain is `bluffdice.hatethespurs.com`.

@@ -1,5 +1,5 @@
-// Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'eights-wild-441464443b';
+// Offline cache so the game works with no signal. Keep VERSION as 'dev' here: the deploy build (scripts/stamp-assets.mjs) stamps a content hash into dist/public/sw.js.
+const VERSION = 'dev';
 const FILES = ['/', '/help', '/credits', '/signature.css', '/styles.css', '/family.css', '/js/app.js', '/js/home.js', '/js/play.js', '/js/engine.js', '/js/egg.js', '/js/prefetch.js', '/card-table.css', '/js/card-table/index.js', '/js/card-table/cards.js', '/js/card-table/piles.js', '/js/card-table/machine.js', '/js/card-table/curtain.js', '/js/card-table/scoring.js', '/js/card-table/layout.js', '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/icons/favicon-dark.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
