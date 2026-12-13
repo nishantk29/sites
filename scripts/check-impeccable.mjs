@@ -41,11 +41,14 @@ async function startApp(app) {
   const child = spawn('npx', ['wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(await freePort())],
     { cwd: path.join(ROOT, app), stdio: 'ignore', detached: true });
   const base = `http://127.0.0.1:${port}`;
-  for (let i = 0; i < 120; i++) {
-    try { await fetch(base + '/'); return { base, stop: () => process.kill(-child.pid) }; } catch { await new Promise((r) => setTimeout(r, 500)); }
+  // If wrangler exits (for example `npx wrangler` with no wrangler installed), stop waiting at once instead of after 60 seconds.
+  let exited = null;
+  child.on('exit', (code) => { exited = code; });
+  for (let i = 0; i < 120 && exited === null; i++) {
+    try { await fetch(base + '/'); return { base, stop: () => { try { process.kill(-child.pid); } catch {} } }; } catch { await new Promise((r) => setTimeout(r, 500)); }
   }
-  process.kill(-child.pid);
-  throw new Error('wrangler dev did not start in 60 seconds');
+  try { process.kill(-child.pid); } catch {}
+  throw new Error(exited !== null ? `wrangler dev exited (code ${exited}) before it answered` : 'wrangler dev did not start in 60 seconds');
 }
 
 function report(app, cwd, findings, where = '') {
