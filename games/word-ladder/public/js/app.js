@@ -3,7 +3,7 @@
 // The daily puzzle comes first; practice is unlimited.
 import { homeHtml, startMascot } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, safeStorage } from './play.js';
-import { LEN, generate, dailySeed, dateKey, dayDiff, checkStep, isSolved, shareText, nextStreak, scoreText } from './engine.js';
+import { LEN, generate, dailySeed, dateKey, dayDiff, checkStep, isSolved, shareText, nextStreak } from './engine.js';
 
 const LAUNCH = '2026-12-13'; // puzzle #1
 const app = document.getElementById('app');
@@ -84,7 +84,7 @@ function recordSolve() {
 
 function submit(word) {
   if (game.solved) return;
-  const w = (word || '').trim().toLowerCase();
+  const w = (word || '').replace(/\s+/g, '').toLowerCase();
   const r = checkStep(game.path, w);
   if (!r.ok) {
     const cur = game.path[game.path.length - 1];
@@ -103,7 +103,7 @@ function submit(word) {
     game.solved = true;
     saved.clear();
     recordSolve();
-    message = `Solved in ${game.path.length - 1} steps.`;
+    message = '';
   } else persist();
   show('play');
 }
@@ -138,9 +138,14 @@ function ladder() {
 
 function wordForm(initial = '') {
   const input = h('input', {
-    class: 'wl-input', id: 'wl-word', name: 'word', type: 'text', maxlength: LEN, autocomplete: 'off',
+    class: 'wl-input', id: 'wl-word', name: 'word', type: 'text', autocomplete: 'off',
     autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', inputmode: 'text', value: initial,
     placeholder: 'Next word', 'aria-label': 'Next word, four letters', required: true,
+  });
+  // Strip spaces (a pasted " LOOP ") first, then cap the length, so a pasted word is never cut short by its own spaces.
+  input.addEventListener('input', () => {
+    const v = input.value.replace(/\s+/g, '').slice(0, LEN);
+    if (v !== input.value) input.value = v;
   });
   const form = h('form', { class: 'wl-form', id: 'wl-form', onsubmit: (e) => { e.preventDefault(); submit(input.value); } },
     input,
@@ -193,11 +198,15 @@ const screens = {
         end: () => { saved.clear(); game = null; show('home'); stack.reset(); },
       },
     });
-    const ends = h('div', { class: 'wl-ends' },
-      h('p', { class: 'f-text wl-end' }, h('span', { class: 'wl-end-label' }, 'From'), h('strong', { class: 'wl-end-word' }, p.start.toUpperCase())),
-      h('p', { class: 'f-text wl-end' }, h('span', { class: 'wl-end-label' }, 'To'), h('strong', { class: 'wl-end-word' }, p.end.toUpperCase())));
+    const ends = h('p', { class: 'f-text wl-ends' },
+      h('span', { class: 'f-sr-only' }, 'From '),
+      h('strong', { class: 'wl-end-word' }, p.start.toUpperCase()),
+      h('span', { class: 'wl-arrow', 'aria-hidden': 'true' }, '\u2192'),
+      h('span', { class: 'f-sr-only' }, ' to '),
+      h('strong', { class: 'wl-end-word' }, p.end.toUpperCase()));
+    const solvedLine = `Solved in ${steps} steps (par ${p.par}${steps > p.par ? `, +${steps - p.par}` : ''}).`;
     const status = game.solved
-      ? h('p', { class: 'f-text wl-status', role: 'status' }, `${message || 'Solved.'} ${scoreText(steps, p.par)} · ${steps} steps, par ${p.par}.`)
+      ? h('p', { class: 'f-text wl-status', role: 'status' }, message ? `${solvedLine} ${message}` : solvedLine)
       : h('p', { class: 'f-text wl-status', role: 'status' }, message || `Change one letter. ${steps} step${steps === 1 ? '' : 's'} so far.`);
     const controls = game.solved
       ? h('div', { class: 'f-btn-row' }, shareButton(),

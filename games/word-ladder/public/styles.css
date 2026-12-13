@@ -20,6 +20,9 @@
   color-scheme:dark;
 }
 
+/* family.css's .f-wrap sets width + padding without border-box, so it overflowed the viewport by its own padding (422px on a 390px phone). */
+.f-wrap{box-sizing:border-box}
+
 /* Type scale: 15 / 17 / 20 / 22 / 28 / 40 / 64. Controls are 52px tall with a 3px border and 4px radius. */
 .wl-play .f-btn{min-height:52px}
 .wl-play .f-btn:disabled{opacity:.5}
@@ -27,10 +30,9 @@
 .wl-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);flex-wrap:wrap}
 .wl-bar .f-text{font-size:17px;margin:0}
 .wl-par{font-weight:700;font-variant-numeric:tabular-nums}
-.wl-ends{display:flex;gap:var(--f-s3);flex-wrap:wrap}
-.wl-end{display:flex;flex-direction:column;margin:0;font-size:15px}
-.wl-end-label{letter-spacing:.06em}
+.wl-ends{display:flex;align-items:center;gap:var(--f-s3);flex-wrap:wrap;margin:0}
 .wl-end-word{font-size:40px;line-height:1.1;letter-spacing:.08em}
+.wl-arrow{font-size:28px;font-weight:700;line-height:1}
 .wl-ladder{list-style:none;margin:0;display:grid;gap:var(--f-s2);border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s3);max-height:60vh;overflow:auto;box-sizing:border-box}
 .wl-rung{display:flex;align-items:center;gap:var(--f-s3);min-height:44px}
 .wl-step{font-size:15px;min-width:2ch;text-align:right;opacity:.6;font-variant-numeric:tabular-nums}
@@ -38,7 +40,7 @@
 .wl-letter{display:inline-grid;place-items:center;width:44px;height:52px;font-size:28px;font-weight:700;border:3px solid var(--f-ink);border-radius:4px;box-sizing:border-box}
 .wl-letter.is-changed{background:var(--f-accent);color:var(--f-on-accent)}
 .wl-form{display:flex;gap:var(--f-s2);flex-wrap:wrap}
-.wl-input{flex:1 1 9rem;min-height:52px;padding:0 var(--f-s3);font:700 28px/1 var(--f-ui-font);letter-spacing:.2em;text-transform:lowercase;color:var(--f-ink);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:4px;box-sizing:border-box}
+.wl-input{flex:1 1 9rem;min-width:0;min-height:52px;padding:0 var(--f-s3);font:700 28px/1 var(--f-ui-font);letter-spacing:.2em;text-transform:lowercase;color:var(--f-ink);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:4px;box-sizing:border-box}
 .wl-input:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 .wl-submit{min-width:9rem}
 .wl-status{font-size:20px;font-weight:700;margin:0;min-height:3em}
