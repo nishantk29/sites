@@ -27,6 +27,7 @@ on:
           - last-letter
           - odd-card
           - quest-night
+          - rare-answer
           - table-questions
           - two-truths
 

@@ -388,3 +388,17 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
 The layout follows Last Letter, which is first-party. The design-system copy in public/ds is first-party.
+
+## Rare answer
+
+`games/rare-answer`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `games/rare-answer/public/fonts/geist-var.woff2`, `games/rare-answer/public/fonts/LICENSE-geist.txt`
+
+An original game. Its prompts, answer tables and tiers were written for this game. Geist is the only third-party face.

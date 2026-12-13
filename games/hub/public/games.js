@@ -153,5 +153,16 @@ window.GAMES = [
     alt: ["Drawing", "Draw", "Sketch", "Fake Artist", "Imposter"],
     color: "#F0488C", ink: "#2A0615",
     mark: '<rect x="6" y="8" width="36" height="32" rx="3" opacity=".55"/><path d="M11 32C16 16 22 36 28 22S35 15 38 13" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/><circle cx="34" cy="33" r="5"/>'
+  },
+  {
+    id: "rare", visible: false, kind: "game",
+    name: "Rare answer",
+    href: "https://rareanswer.hatethespurs.com",
+    players: "2-12 players", min: 2, max: 12,
+    situations: ["big-group", "dinner"], styles: ["own-phones"],
+    tag: "Seven prompts. Say something few others would.",
+    about: "Name a thing that few others would say. Each prompt gets one answer; answers that match another player's score nothing, and unique ones score more the rarer they are.",
+    color: "#4A9FE0", ink: "#111113",
+    mark: '<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6" style="fill:var(--c)"/>'
   }
 ];
