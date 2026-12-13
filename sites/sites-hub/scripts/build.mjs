@@ -22,7 +22,7 @@ ${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#f6f7f9">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -66,7 +66,7 @@ ${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found - Hate the Spurs</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#f6f7f9">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -113,7 +113,7 @@ ${THEME_HEAD}
 <title>Credits - Hate the Spurs</title>
 <meta name="description" content="Where the data, code and fonts on each Hate the Spurs site come from.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#f6f7f9">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">

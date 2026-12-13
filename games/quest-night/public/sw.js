@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '925e9c8bb1';
+const VERSION = 'db5e21177c';
 const PREFIX = 'quest-';
 const CACHE = PREFIX + VERSION;
 
@@ -11,6 +11,7 @@ const SHELL = '/';
 const PRECACHE = [
   '/',
   '/404.html',
+  '/art/castle-sky.svg',
   '/credits.html',
   '/family.css',
   '/fonts/LICENSE-geist.txt',
@@ -75,7 +76,7 @@ const PRECACHE = [
   '/setup.css',
   '/signature.css',
   '/styles.css',
-  '/theme.css',
+  '/theme.css'
 ];
 
 const isLive = (url) => url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/');
