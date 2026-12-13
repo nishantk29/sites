@@ -9,7 +9,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const PAPER = '#f4efe6', INK = '#1b1a17', DARK = '#1b1a17', DARK_INK = '#f4efe6';
+// Games keep the warm paper; sites sit on the cool ground (owner decision 2026-12-12), so their sets are checked against it.
+export const PAPER = '#f4efe6', SITE_PAPER = '#f6f7f9', INK = '#1b1a17', DARK = '#1b1a17', DARK_INK = '#f4efe6';
 
 // Hues in OKLCH degrees: the 12 games about 30 degrees apart. Each site sits next to a light game, where its deeper fill stands apart.
 export const PALETTES = [
@@ -64,8 +65,9 @@ export function build() {
     // Neighbouring games alternate light and mid fills, so hues next to each other on the wheel still look apart.
     const Lf = kind === 'game' ? (g++ % 2 ? 0.74 : 0.86) : 0.7;
     const fill = pick(Lf, h, kind === 'game' ? 0.17 : 0.16);
+    const paper = kind === 'game' ? PAPER : SITE_PAPER;
     let L = 0.5, deep = pick(L, h, 0.17);
-    while (contrast(deep, PAPER) < 5 && L > 0.2) deep = pick((L -= 0.01), h, 0.17);
+    while (contrast(deep, paper) < 5 && L > 0.2) deep = pick((L -= 0.01), h, 0.17);
     let Ld = 0.78, deepDark = pick(Ld, h, 0.14);
     while (contrast(deepDark, DARK) < 6 && Ld < 0.98) deepDark = pick((Ld += 0.01), h, 0.14);
     const tint = pick(0.935, h, 0.04), tintDark = pick(0.3, h, 0.05);
@@ -112,6 +114,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else {
     writeFileSync(file, next);
     for (const s of build()) console.log(s.slug.padEnd(16), s.fill, s.deep, s.deepDark, s.tint, s.tintDark,
-      'ink/fill', contrast(INK, s.fill).toFixed(1), 'deep/paper', contrast(s.deep, PAPER).toFixed(1), 'deepDark/dark', contrast(s.deepDark, DARK).toFixed(1));
+      'ink/fill', contrast(INK, s.fill).toFixed(1), 'deep/paper', contrast(s.deep, s.kind === 'game' ? PAPER : SITE_PAPER).toFixed(1), 'deepDark/dark', contrast(s.deepDark, DARK).toFixed(1));
   }
 }

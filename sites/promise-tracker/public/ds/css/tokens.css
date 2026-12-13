@@ -44,17 +44,18 @@
   --w-strong: var(--nk-w-bold);
   --w-heavy: var(--nk-w-bold);   /* headings and big labels, as on the hub */
 
-  /* Neutrals (light). The shared warm paper ground of every game and site (#F4EFE6, owner decision 2026-12-10) and its ink.
-     ink-2 is lead / secondary; ink-3 is muted meta (at least 6.5:1 on paper and bg-alt). */
-  --bg: #f4efe6;        /* = --nk-ground */
-  --bg-alt: #eae4d7;
-  --surface: #faf7f1;
+  /* Neutrals (light). Sites use a cool white ground with white surfaces (owner decision 2026-12-12). The games keep the
+     warm paper (#F4EFE6, --nk-ground), so the sites' ground is its own value here, not --nk-ground. Ink stays the same.
+     ink-2 is lead / secondary; ink-3 is muted meta (6.8:1 on bg-alt, 7.4:1 on bg). */
+  --bg: #f6f7f9;
+  --bg-alt: #eceef2;
+  --surface: #ffffff;
   --ink: #1b1a17;       /* = --nk-ground-ink */
   --ink-2: #3b3832;
   --ink-3: #55514a;
   --hairline: #1b1a17;  /* outlines: boxes, buttons, fields. Ink, not grey. */
-  --rule: #d6d2cb;      /* soft dividers between list rows only */
-  --fill: #e7e4df;
+  --rule: #d5d8de;      /* soft dividers between list rows only */
+  --fill: #e6e8ec;
   /* The one accent. Each site overrides it in its own site.css. */
   --accent: #c8102e;
   --accent-ink: #fdfcfa;
