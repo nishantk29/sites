@@ -50,3 +50,19 @@ test('wears the kit top bar and footer, and builds home from the kit template', 
   assert.match(read('public/js/app.js'), /homeHtml\(\{/);
   for (const fn of ['savedGame', 'backStack', 'guardLeave', 'mountMenu']) assert.match(read('public/js/app.js'), new RegExp(`\\b${fn}\\(`), fn);
 });
+
+test('regression: native selects get a real 52px height (WebKit ignores min-height on them)', () => {
+  assert.match(read('public/styles.css'), /\.pd-input,\.pd-select\{[^}]*\bheight:52px/);
+});
+
+test('regression: the in-game Menu bar is attached to the table, not left detached', () => {
+  const src = read('public/js/app.js');
+  assert.match(src, /screen\.prepend\(bar\)/);
+  assert.ok(src.indexOf('screen.prepend(bar)') < src.indexOf('mountMenu({ mount: bar'));
+});
+
+test('regression: the hand never overlaps cards, so no card text is clipped', () => {
+  const css = read('public/styles.css');
+  assert.match(css, /\.pd-fan\{display:grid;/);
+  assert.doesNotMatch(css, /margin:0 0 0 calc\(var\(--f-s5\) \* -1/);
+});

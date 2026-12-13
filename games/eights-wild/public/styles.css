@@ -38,7 +38,7 @@
 .ew-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
 .ew-eyebrow,.ew-cap{margin:0;font-size:15px;line-height:1.3}
 .ew-field{display:grid;gap:var(--f-s2);font-size:15px}
-.ew-input,.ew-select{min-height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.ew-input,.ew-select{min-height:52px;height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
 .ew-modes{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
 .ew-modes .ew-btn{padding:0 var(--f-s3)}
 .ew-names{display:grid;gap:var(--f-s3)}
@@ -79,8 +79,8 @@
 .ew-hand .ew-card--rest.ct-card--red{color:color-mix(in srgb,var(--f-danger-ink) 85%,var(--f-bg))}
 /* a card you can play is tinted with the accent (ink type stays 4.5:1 or better on it); cards that do not match sit back on the page colour */
 .ew-hand .ew-card--ok{--ct-face:color-mix(in srgb,var(--f-accent) 32%,var(--f-bg))}
-.ew-card.ct-card--selected{border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0}
-.ew-hand{position:relative;width:100%;margin-top:var(--f-s3);--ew-cw:72px}
+.ew-card.ct-card--selected{border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
+.ew-hand{position:relative;width:100%;margin-top:var(--f-s4);--ew-cw:72px}
 .ew-hand .ct-card{position:absolute}
 .ew-mine,.ew-centre{display:grid;gap:var(--f-s3);align-content:start}
 .ew-layout{display:grid;gap:var(--f-s5)}
@@ -122,6 +122,12 @@
 @media (min-width:48rem) and (max-width:63.99rem){
   .ew-board{grid-template-columns:auto auto;justify-content:space-around}
   .ew-suitbadge{grid-column:1 / -1;grid-auto-flow:column;justify-content:center;align-items:center;gap:var(--f-s4)}
+}
+@media (min-width:64rem){
+  .ew-table{max-width:76rem}
+  .ew-hand{--ew-cw:112px}
+  .ew-pile{--ew-pw:112px}
+  .ew-layout{padding-top:var(--f-s5)}
 }
 @media (prefers-reduced-motion:reduce){
   .ew-btn{transition:none}

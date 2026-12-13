@@ -22,7 +22,7 @@
 }
 
 /* Game tokens. Text on the disabled state keeps 4.5:1 against the background in both schemes. */
-.screen{--pd-paper:#FFFDF6;--pd-muted:#4B5160;--pd-w:88px;width:100%;max-width:1120px;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);box-sizing:border-box;font-size:17px;line-height:1.45}
+.screen{--pd-paper:#FFFDF6;--pd-muted:#4B5160;--pd-w:104px;width:100%;max-width:1120px;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);box-sizing:border-box;font-size:17px;line-height:1.45}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .screen{--pd-paper:#1C1D21;--pd-muted:#A3A9B6}
 }
@@ -34,7 +34,7 @@
 .pd-modes,.pd-options{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .pd-names{display:grid;gap:var(--f-s3)}
 .pd-field{display:grid;gap:var(--f-s1);font-size:15px}
-.pd-input,.pd-select{font:inherit;font-size:17px;min-height:52px;padding:0 var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);box-sizing:border-box;width:100%}
+.pd-input,.pd-select{font:inherit;font-size:17px;min-height:52px;height:52px;padding:0 var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);box-sizing:border-box;width:100%}
 
 /* Buttons: 52px, 3px border, 4px radius. Disabled is a grey outline with grey text, never a tinted block. */
 .pd-btn{min-height:52px;min-width:44px;padding:0 var(--f-s4);font-size:17px;font-weight:700;border:3px solid var(--f-ink);border-radius:4px;cursor:pointer;box-sizing:border-box;background:var(--f-bg);color:var(--f-ink)}
@@ -51,9 +51,8 @@
 .pd-pass{margin:0}
 
 /* Card faces. A colour is shown by its letter and pattern as well as its colour. */
-.pd-fan{display:flex;flex-wrap:wrap;justify-content:center;row-gap:var(--f-s3);padding:0 var(--f-s5) var(--f-s2) var(--f-s5);min-height:calc(var(--pd-w) * 1.45)}
-.pd-face{position:relative;width:var(--pd-w);min-height:calc(var(--pd-w) * 1.45);display:flex;flex-direction:column;align-items:stretch;gap:var(--f-s1);padding:0 0 var(--f-s2);margin:0 0 0 calc(var(--f-s5) * -1 + var(--f-s1));background:var(--pd-paper);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:4px;text-align:left;font:inherit;font-size:15px;line-height:1.2;overflow:hidden;cursor:pointer;box-sizing:border-box;transition:transform 120ms ease}
-.pd-fan > .pd-face:first-child{margin-left:0}
+.pd-fan{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--pd-w),1fr));gap:var(--f-s5) var(--f-s3);padding:var(--f-s3) 0 var(--f-s2)}
+.pd-face{position:relative;min-width:0;min-height:calc(var(--pd-w) * 1.45);display:flex;flex-direction:column;align-items:stretch;gap:var(--f-s1);padding:0 0 var(--f-s2);margin:0;background:var(--pd-paper);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:4px;text-align:left;font:inherit;font-size:15px;line-height:1.2;overflow:hidden;cursor:pointer;box-sizing:border-box;transition:transform 120ms ease}
 .pd-face--selected,.pd-face[aria-pressed="true"]{transform:translateY(-14px);outline:3px solid var(--f-ink);outline-offset:2px}
 .pd-face:not(:disabled):hover{box-shadow:3px 3px 0 currentColor}
 .pd-face__kind{padding:0 var(--f-s2);font-size:15px;font-weight:700}
@@ -79,7 +78,7 @@
 .pd-centre{display:grid;gap:var(--f-s3)}
 .pd-pile{display:flex;align-items:flex-start;gap:var(--f-s3)}
 .pd-pile__stock,.pd-pile__none{margin:0;font-size:15px}
-.pd-pile .pd-face{margin:0;transform:none}
+.pd-pile .pd-face{margin:0;transform:none;width:var(--pd-w)}
 .pd-status{font-size:17px;margin:0}
 .pd-own{display:grid;gap:var(--f-s1)}
 .pd-own__title{margin:0;font-weight:700}
@@ -105,12 +104,13 @@
 }
 @media (min-width:1100px){
   .screen{--pd-w:112px;max-width:1280px}
-  .pd-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);grid-template-areas:"opps opps" "centre centre" "hand hand";gap:var(--f-s4) var(--f-s5);align-items:start}
-  .pd-table--prompt{grid-template-areas:"opps opps" "centre prompt" "hand hand"}
+  .pd-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);grid-template-areas:"bar bar" "opps opps" "centre centre" "hand hand";gap:var(--f-s4) var(--f-s5);align-items:start}
+  .pd-table--prompt{grid-template-areas:"bar bar" "opps opps" "centre prompt" "hand hand"}
   .pd-opps{grid-area:opps;grid-template-columns:repeat(3,minmax(0,1fr))}
   .pd-centre{grid-area:centre}
   .pd-table > .pd-prompt,.pd-table > .pd-panel{grid-area:prompt}
   .pd-hand{grid-area:hand}
+  .pd-table > .f-playbar{grid-area:bar}
   .pd-table > .pd-error,.pd-table > .pd-pass{grid-column:1 / -1}
 }
 @media (min-width:1600px){

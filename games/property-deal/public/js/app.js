@@ -443,7 +443,9 @@ function go(name) {
 function draw() {
   if (!session) return show('home');
   const bar = h('div', { class: 'f-playbar' });
-  app.replaceChildren(screens.play());
+  const screen = screens.play();
+  screen.prepend(bar);
+  app.replaceChildren(screen);
   mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: !session?.game.over, roundOver: session?.game.over }),
     on: { home: () => { session = null; show('home'); stack.reset(); }, newRound: () => go('setup'), end: () => { saved.clear(); session = null; stack.reset(); show('home'); } } });
   scheduleBot();
