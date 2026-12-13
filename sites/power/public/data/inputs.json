@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "defaults": {
   "rate": "fin.default",
   "life": "life.pjm",
@@ -25,7 +25,8 @@
     "vom": "vom.ccgt.eia",
     "hr": "hr.ccgt.eia",
     "cf": "cf.ccgt.epm",
-    "net": "netcone.pjm.ccgt"
+    "net": "netcone.pjm.ccgt",
+    "lead": "lead.ccgt.eia"
    },
    "ercot": {
     "capex": [
@@ -38,7 +39,98 @@
     "vom": "vom.ccgt.eia",
     "hr": "hr.ccgt.eia",
     "cf": "cf.ccgt.epm",
-    "net": "netcone.ercot"
+    "net": "netcone.ercot",
+    "lead": "lead.ccgt.eia"
+   },
+   "miso": {
+    "capex": [
+     "capex.ccgt.us.lazard_lo",
+     "capex.ccgt.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ccgt.us.lazard_lo",
+     "fom.ccgt.us.lazard_hi"
+    ],
+    "vom": "vom.ccgt.eia",
+    "hr": "hr.ccgt.eia",
+    "cf": "cf.ccgt.epm",
+    "lead": "lead.ccgt.eia",
+    "net": null
+   },
+   "caiso": {
+    "capex": [
+     "capex.ccgt.us.lazard_lo",
+     "capex.ccgt.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ccgt.us.lazard_lo",
+     "fom.ccgt.us.lazard_hi"
+    ],
+    "vom": "vom.ccgt.eia",
+    "hr": "hr.ccgt.eia",
+    "cf": "cf.ccgt.epm",
+    "lead": "lead.ccgt.eia",
+    "net": null
+   },
+   "nyiso": {
+    "capex": [
+     "capex.ccgt.us.lazard_lo",
+     "capex.ccgt.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ccgt.us.lazard_lo",
+     "fom.ccgt.us.lazard_hi"
+    ],
+    "vom": "vom.ccgt.eia",
+    "hr": "hr.ccgt.eia",
+    "cf": "cf.ccgt.epm",
+    "lead": "lead.ccgt.eia",
+    "net": null
+   },
+   "isone": {
+    "capex": [
+     "capex.ccgt.us.lazard_lo",
+     "capex.ccgt.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ccgt.us.lazard_lo",
+     "fom.ccgt.us.lazard_hi"
+    ],
+    "vom": "vom.ccgt.eia",
+    "hr": "hr.ccgt.eia",
+    "cf": "cf.ccgt.epm",
+    "lead": "lead.ccgt.eia",
+    "net": null
+   },
+   "spp": {
+    "capex": [
+     "capex.ccgt.us.lazard_lo",
+     "capex.ccgt.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ccgt.us.lazard_lo",
+     "fom.ccgt.us.lazard_hi"
+    ],
+    "vom": "vom.ccgt.eia",
+    "hr": "hr.ccgt.eia",
+    "cf": "cf.ccgt.epm",
+    "lead": "lead.ccgt.eia",
+    "net": null
+   },
+   "serc": {
+    "capex": [
+     "capex.ccgt.us.lazard_lo",
+     "capex.ccgt.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ccgt.us.lazard_lo",
+     "fom.ccgt.us.lazard_hi"
+    ],
+    "vom": "vom.ccgt.eia",
+    "hr": "hr.ccgt.eia",
+    "cf": "cf.ccgt.epm",
+    "lead": "lead.ccgt.eia",
+    "net": null
    }
   },
   "ct": {
@@ -60,7 +152,8 @@
     "vom": "vom.ct.eia",
     "hr": "hr.ct.eia",
     "cf": "cf.ct.epm",
-    "net": "cone.pjm.net_ucap"
+    "net": "cone.pjm.net_ucap",
+    "lead": "lead.ct.eia"
    },
    "ercot": {
     "capex": [
@@ -75,7 +168,98 @@
     "vom": "vom.ct.eia",
     "hr": "hr.ct.eia",
     "cf": "cf.ct.epm",
-    "net": "netcone.ercot"
+    "net": "netcone.ercot",
+    "lead": "lead.ct.eia"
+   },
+   "miso": {
+    "capex": [
+     "capex.ct.us.lazard_lo",
+     "capex.ct.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ct.us.lazard_lo",
+     "fom.ct.us.lazard_hi"
+    ],
+    "vom": "vom.ct.eia",
+    "hr": "hr.ct.eia",
+    "cf": "cf.ct.epm",
+    "lead": "lead.ct.eia",
+    "net": null
+   },
+   "caiso": {
+    "capex": [
+     "capex.ct.us.lazard_lo",
+     "capex.ct.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ct.us.lazard_lo",
+     "fom.ct.us.lazard_hi"
+    ],
+    "vom": "vom.ct.eia",
+    "hr": "hr.ct.eia",
+    "cf": "cf.ct.epm",
+    "lead": "lead.ct.eia",
+    "net": null
+   },
+   "nyiso": {
+    "capex": [
+     "capex.ct.us.lazard_lo",
+     "capex.ct.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ct.us.lazard_lo",
+     "fom.ct.us.lazard_hi"
+    ],
+    "vom": "vom.ct.eia",
+    "hr": "hr.ct.eia",
+    "cf": "cf.ct.epm",
+    "lead": "lead.ct.eia",
+    "net": null
+   },
+   "isone": {
+    "capex": [
+     "capex.ct.us.lazard_lo",
+     "capex.ct.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ct.us.lazard_lo",
+     "fom.ct.us.lazard_hi"
+    ],
+    "vom": "vom.ct.eia",
+    "hr": "hr.ct.eia",
+    "cf": "cf.ct.epm",
+    "lead": "lead.ct.eia",
+    "net": null
+   },
+   "spp": {
+    "capex": [
+     "capex.ct.us.lazard_lo",
+     "capex.ct.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ct.us.lazard_lo",
+     "fom.ct.us.lazard_hi"
+    ],
+    "vom": "vom.ct.eia",
+    "hr": "hr.ct.eia",
+    "cf": "cf.ct.epm",
+    "lead": "lead.ct.eia",
+    "net": null
+   },
+   "serc": {
+    "capex": [
+     "capex.ct.us.lazard_lo",
+     "capex.ct.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.ct.us.lazard_lo",
+     "fom.ct.us.lazard_hi"
+    ],
+    "vom": "vom.ct.eia",
+    "hr": "hr.ct.eia",
+    "cf": "cf.ct.epm",
+    "lead": "lead.ct.eia",
+    "net": null
    }
   },
   "solar": {
@@ -94,7 +278,8 @@
     "vom": "vom.solar.eia",
     "hr": null,
     "cf": "cf.solar.epm",
-    "net": "netcone.pjm.solar"
+    "net": "netcone.pjm.solar",
+    "lead": "lead.solar.eia"
    },
    "ercot": {
     "capex": [
@@ -106,7 +291,98 @@
     "vom": "vom.solar.eia",
     "hr": null,
     "cf": "cf.solar.epm",
-    "net": "netcone.ercot"
+    "net": "netcone.ercot",
+    "lead": "lead.solar.eia"
+   },
+   "miso": {
+    "capex": [
+     "capex.solar.us.lazard_lo",
+     "capex.solar.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.solar.us.lazard_lo",
+     "fom.solar.us.lazard_hi"
+    ],
+    "vom": "vom.solar.eia",
+    "hr": null,
+    "cf": "cf.solar.epm",
+    "lead": "lead.solar.eia",
+    "net": null
+   },
+   "caiso": {
+    "capex": [
+     "capex.solar.us.lazard_lo",
+     "capex.solar.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.solar.us.lazard_lo",
+     "fom.solar.us.lazard_hi"
+    ],
+    "vom": "vom.solar.eia",
+    "hr": null,
+    "cf": "cf.solar.epm",
+    "lead": "lead.solar.eia",
+    "net": null
+   },
+   "nyiso": {
+    "capex": [
+     "capex.solar.us.lazard_lo",
+     "capex.solar.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.solar.us.lazard_lo",
+     "fom.solar.us.lazard_hi"
+    ],
+    "vom": "vom.solar.eia",
+    "hr": null,
+    "cf": "cf.solar.epm",
+    "lead": "lead.solar.eia",
+    "net": null
+   },
+   "isone": {
+    "capex": [
+     "capex.solar.us.lazard_lo",
+     "capex.solar.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.solar.us.lazard_lo",
+     "fom.solar.us.lazard_hi"
+    ],
+    "vom": "vom.solar.eia",
+    "hr": null,
+    "cf": "cf.solar.epm",
+    "lead": "lead.solar.eia",
+    "net": null
+   },
+   "spp": {
+    "capex": [
+     "capex.solar.us.lazard_lo",
+     "capex.solar.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.solar.us.lazard_lo",
+     "fom.solar.us.lazard_hi"
+    ],
+    "vom": "vom.solar.eia",
+    "hr": null,
+    "cf": "cf.solar.epm",
+    "lead": "lead.solar.eia",
+    "net": null
+   },
+   "serc": {
+    "capex": [
+     "capex.solar.us.lazard_lo",
+     "capex.solar.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.solar.us.lazard_lo",
+     "fom.solar.us.lazard_hi"
+    ],
+    "vom": "vom.solar.eia",
+    "hr": null,
+    "cf": "cf.solar.epm",
+    "lead": "lead.solar.eia",
+    "net": null
    }
   },
   "bess": {
@@ -128,7 +404,8 @@
     "vom": "vom.bess.eia",
     "hr": null,
     "cf": "cf.bess",
-    "net": "netcone.pjm.bess"
+    "net": "netcone.pjm.bess",
+    "lead": "lead.bess.eia"
    },
    "ercot": {
     "capex": [
@@ -140,7 +417,458 @@
     "vom": "vom.bess.eia",
     "hr": null,
     "cf": "cf.bess",
-    "net": "netcone.ercot"
+    "net": "netcone.ercot",
+    "lead": "lead.bess.eia"
+   },
+   "miso": {
+    "capex": [
+     "capex.bess.us.eia"
+    ],
+    "fom": [
+     "fom.bess.eia"
+    ],
+    "vom": "vom.bess.eia",
+    "hr": null,
+    "cf": "cf.bess",
+    "lead": "lead.bess.eia",
+    "net": null
+   },
+   "caiso": {
+    "capex": [
+     "capex.bess.us.eia"
+    ],
+    "fom": [
+     "fom.bess.eia"
+    ],
+    "vom": "vom.bess.eia",
+    "hr": null,
+    "cf": "cf.bess",
+    "lead": "lead.bess.eia",
+    "net": null
+   },
+   "nyiso": {
+    "capex": [
+     "capex.bess.us.eia"
+    ],
+    "fom": [
+     "fom.bess.eia"
+    ],
+    "vom": "vom.bess.eia",
+    "hr": null,
+    "cf": "cf.bess",
+    "lead": "lead.bess.eia",
+    "net": null
+   },
+   "isone": {
+    "capex": [
+     "capex.bess.us.eia"
+    ],
+    "fom": [
+     "fom.bess.eia"
+    ],
+    "vom": "vom.bess.eia",
+    "hr": null,
+    "cf": "cf.bess",
+    "lead": "lead.bess.eia",
+    "net": null
+   },
+   "spp": {
+    "capex": [
+     "capex.bess.us.eia"
+    ],
+    "fom": [
+     "fom.bess.eia"
+    ],
+    "vom": "vom.bess.eia",
+    "hr": null,
+    "cf": "cf.bess",
+    "lead": "lead.bess.eia",
+    "net": null
+   },
+   "serc": {
+    "capex": [
+     "capex.bess.us.eia"
+    ],
+    "fom": [
+     "fom.bess.eia"
+    ],
+    "vom": "vom.bess.eia",
+    "hr": null,
+    "cf": "cf.bess",
+    "lead": "lead.bess.eia",
+    "net": null
+   }
+  },
+  "wind_on": {
+   "name": "Onshore wind",
+   "gas": false,
+   "pjm": {
+    "capex": [
+     "capex.wind.us.lazard_lo",
+     "capex.wind.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.wind.us.lazard_lo",
+     "fom.wind.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.wind.us",
+    "lead": "lead.wind.eia",
+    "net": null
+   },
+   "ercot": {
+    "capex": [
+     "capex.wind.us.lazard_lo",
+     "capex.wind.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.wind.us.lazard_lo",
+     "fom.wind.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.wind.us",
+    "lead": "lead.wind.eia",
+    "net": null
+   },
+   "miso": {
+    "capex": [
+     "capex.wind.us.lazard_lo",
+     "capex.wind.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.wind.us.lazard_lo",
+     "fom.wind.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.wind.us",
+    "lead": "lead.wind.eia",
+    "net": null
+   },
+   "caiso": {
+    "capex": [
+     "capex.wind.us.lazard_lo",
+     "capex.wind.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.wind.us.lazard_lo",
+     "fom.wind.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.wind.us",
+    "lead": "lead.wind.eia",
+    "net": null
+   },
+   "nyiso": {
+    "capex": [
+     "capex.wind.us.lazard_lo",
+     "capex.wind.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.wind.us.lazard_lo",
+     "fom.wind.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.wind.us",
+    "lead": "lead.wind.eia",
+    "net": null
+   },
+   "isone": {
+    "capex": [
+     "capex.wind.us.lazard_lo",
+     "capex.wind.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.wind.us.lazard_lo",
+     "fom.wind.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.wind.us",
+    "lead": "lead.wind.eia",
+    "net": null
+   },
+   "spp": {
+    "capex": [
+     "capex.wind.us.lazard_lo",
+     "capex.wind.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.wind.us.lazard_lo",
+     "fom.wind.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.wind.us",
+    "lead": "lead.wind.eia",
+    "net": null
+   },
+   "serc": {
+    "capex": [
+     "capex.wind.us.lazard_lo",
+     "capex.wind.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.wind.us.lazard_lo",
+     "fom.wind.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.wind.us",
+    "lead": "lead.wind.eia",
+    "net": null
+   }
+  },
+  "wind_off": {
+   "name": "Offshore wind",
+   "gas": false,
+   "pjm": {
+    "capex": [
+     "capex.woff.us.lazard_lo",
+     "capex.woff.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.woff.us.lazard_lo",
+     "fom.woff.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.woff.us",
+    "lead": "lead.woff.eia",
+    "net": null
+   },
+   "ercot": {
+    "capex": [
+     "capex.woff.us.lazard_lo",
+     "capex.woff.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.woff.us.lazard_lo",
+     "fom.woff.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.woff.us",
+    "lead": "lead.woff.eia",
+    "net": null
+   },
+   "miso": {
+    "capex": [
+     "capex.woff.us.lazard_lo",
+     "capex.woff.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.woff.us.lazard_lo",
+     "fom.woff.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.woff.us",
+    "lead": "lead.woff.eia",
+    "net": null
+   },
+   "caiso": {
+    "capex": [
+     "capex.woff.us.lazard_lo",
+     "capex.woff.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.woff.us.lazard_lo",
+     "fom.woff.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.woff.us",
+    "lead": "lead.woff.eia",
+    "net": null
+   },
+   "nyiso": {
+    "capex": [
+     "capex.woff.us.lazard_lo",
+     "capex.woff.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.woff.us.lazard_lo",
+     "fom.woff.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.woff.us",
+    "lead": "lead.woff.eia",
+    "net": null
+   },
+   "isone": {
+    "capex": [
+     "capex.woff.us.lazard_lo",
+     "capex.woff.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.woff.us.lazard_lo",
+     "fom.woff.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.woff.us",
+    "lead": "lead.woff.eia",
+    "net": null
+   },
+   "spp": {
+    "capex": [
+     "capex.woff.us.lazard_lo",
+     "capex.woff.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.woff.us.lazard_lo",
+     "fom.woff.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.woff.us",
+    "lead": "lead.woff.eia",
+    "net": null
+   },
+   "serc": {
+    "capex": [
+     "capex.woff.us.lazard_lo",
+     "capex.woff.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.woff.us.lazard_lo",
+     "fom.woff.us.lazard_hi"
+    ],
+    "vom": "vom.wind.eia",
+    "hr": null,
+    "cf": "cf.woff.us",
+    "lead": "lead.woff.eia",
+    "net": null
+   }
+  },
+  "nuclear": {
+   "name": "New nuclear (large light water reactor)",
+   "gas": false,
+   "pjm": {
+    "capex": [
+     "capex.nuc.us.lazard_lo",
+     "capex.nuc.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.nuc.us.lazard_lo",
+     "fom.nuc.us.lazard_hi"
+    ],
+    "vom": "vom.nuc.eia",
+    "hr": null,
+    "cf": "cf.nuc.us",
+    "lead": "lead.nuc.eia",
+    "net": null
+   },
+   "ercot": {
+    "capex": [
+     "capex.nuc.us.lazard_lo",
+     "capex.nuc.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.nuc.us.lazard_lo",
+     "fom.nuc.us.lazard_hi"
+    ],
+    "vom": "vom.nuc.eia",
+    "hr": null,
+    "cf": "cf.nuc.us",
+    "lead": "lead.nuc.eia",
+    "net": null
+   },
+   "miso": {
+    "capex": [
+     "capex.nuc.us.lazard_lo",
+     "capex.nuc.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.nuc.us.lazard_lo",
+     "fom.nuc.us.lazard_hi"
+    ],
+    "vom": "vom.nuc.eia",
+    "hr": null,
+    "cf": "cf.nuc.us",
+    "lead": "lead.nuc.eia",
+    "net": null
+   },
+   "caiso": {
+    "capex": [
+     "capex.nuc.us.lazard_lo",
+     "capex.nuc.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.nuc.us.lazard_lo",
+     "fom.nuc.us.lazard_hi"
+    ],
+    "vom": "vom.nuc.eia",
+    "hr": null,
+    "cf": "cf.nuc.us",
+    "lead": "lead.nuc.eia",
+    "net": null
+   },
+   "nyiso": {
+    "capex": [
+     "capex.nuc.us.lazard_lo",
+     "capex.nuc.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.nuc.us.lazard_lo",
+     "fom.nuc.us.lazard_hi"
+    ],
+    "vom": "vom.nuc.eia",
+    "hr": null,
+    "cf": "cf.nuc.us",
+    "lead": "lead.nuc.eia",
+    "net": null
+   },
+   "isone": {
+    "capex": [
+     "capex.nuc.us.lazard_lo",
+     "capex.nuc.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.nuc.us.lazard_lo",
+     "fom.nuc.us.lazard_hi"
+    ],
+    "vom": "vom.nuc.eia",
+    "hr": null,
+    "cf": "cf.nuc.us",
+    "lead": "lead.nuc.eia",
+    "net": null
+   },
+   "spp": {
+    "capex": [
+     "capex.nuc.us.lazard_lo",
+     "capex.nuc.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.nuc.us.lazard_lo",
+     "fom.nuc.us.lazard_hi"
+    ],
+    "vom": "vom.nuc.eia",
+    "hr": null,
+    "cf": "cf.nuc.us",
+    "lead": "lead.nuc.eia",
+    "net": null
+   },
+   "serc": {
+    "capex": [
+     "capex.nuc.us.lazard_lo",
+     "capex.nuc.us.lazard_hi"
+    ],
+    "fom": [
+     "fom.nuc.us.lazard_lo",
+     "fom.nuc.us.lazard_hi"
+    ],
+    "vom": "vom.nuc.eia",
+    "hr": null,
+    "cf": "cf.nuc.us",
+    "lead": "lead.nuc.eia",
+    "net": null
    }
   }
  },
@@ -1078,6 +1806,512 @@
    "kind": "published",
    "note": "Summary page: projects using pre-reserved turbines could achieve commercial operation by late 2030.",
    "basis": "Brattle statement"
+  },
+  "capex.ccgt.us.lazard_lo": {
+   "id": "capex.ccgt.us.lazard_lo",
+   "label": "Overnight capital cost, gas combined cycle, US, low end",
+   "value": 1450,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market. Lazard lists 1,450 to 2,100 $/kW."
+  },
+  "capex.ccgt.us.lazard_hi": {
+   "id": "capex.ccgt.us.lazard_hi",
+   "label": "Overnight capital cost, gas combined cycle, US, high end",
+   "value": 2100,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market."
+  },
+  "capex.ct.us.lazard_lo": {
+   "id": "capex.ct.us.lazard_lo",
+   "label": "Overnight capital cost, gas peaker, US, low end",
+   "value": 1100,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market."
+  },
+  "capex.ct.us.lazard_hi": {
+   "id": "capex.ct.us.lazard_hi",
+   "label": "Overnight capital cost, gas peaker, US, high end",
+   "value": 1650,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market."
+  },
+  "capex.solar.us.lazard_lo": {
+   "id": "capex.solar.us.lazard_lo",
+   "label": "Overnight capital cost, utility solar, US, low end",
+   "value": 1250,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market."
+  },
+  "capex.solar.us.lazard_hi": {
+   "id": "capex.solar.us.lazard_hi",
+   "label": "Overnight capital cost, utility solar, US, high end",
+   "value": 1850,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market."
+  },
+  "capex.wind.us.lazard_lo": {
+   "id": "capex.wind.us.lazard_lo",
+   "label": "Overnight capital cost, onshore wind, US, low end",
+   "value": 1900,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market."
+  },
+  "capex.wind.us.lazard_hi": {
+   "id": "capex.wind.us.lazard_hi",
+   "label": "Overnight capital cost, onshore wind, US, high end",
+   "value": 2750,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market."
+  },
+  "capex.woff.us.lazard_lo": {
+   "id": "capex.woff.us.lazard_lo",
+   "label": "Overnight capital cost, offshore wind, US, low end",
+   "value": 5600,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market."
+  },
+  "capex.woff.us.lazard_hi": {
+   "id": "capex.woff.us.lazard_hi",
+   "label": "Overnight capital cost, offshore wind, US, high end",
+   "value": 7100,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market."
+  },
+  "capex.nuc.us.lazard_lo": {
+   "id": "capex.nuc.us.lazard_lo",
+   "label": "Overnight capital cost, new nuclear, US, low end",
+   "value": 12300,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market. Vogtle 3 and 4 actuals were higher."
+  },
+  "capex.nuc.us.lazard_hi": {
+   "id": "capex.nuc.us.lazard_hi",
+   "label": "Overnight capital cost, new nuclear, US, high end",
+   "value": 17570,
+   "unit": "$/kW",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026",
+   "note": "US national range, not specific to a market."
+  },
+  "capex.bess.us.eia": {
+   "id": "capex.bess.us.eia",
+   "label": "Overnight capital cost, battery storage, US benchmark",
+   "value": 1521,
+   "unit": "$/kW",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026",
+   "note": "EIA table row for battery storage, 150 MW. The table does not state the storage duration in this excerpt."
+  },
+  "fom.ccgt.us.lazard_lo": {
+   "id": "fom.ccgt.us.lazard_lo",
+   "label": "Fixed O&M, gas combined cycle, US, low end",
+   "value": 10,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.ccgt.us.lazard_hi": {
+   "id": "fom.ccgt.us.lazard_hi",
+   "label": "Fixed O&M, gas combined cycle, US, high end",
+   "value": 25.5,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.ct.us.lazard_lo": {
+   "id": "fom.ct.us.lazard_lo",
+   "label": "Fixed O&M, gas peaker, US, low end",
+   "value": 10,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.ct.us.lazard_hi": {
+   "id": "fom.ct.us.lazard_hi",
+   "label": "Fixed O&M, gas peaker, US, high end",
+   "value": 17,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.solar.us.lazard_lo": {
+   "id": "fom.solar.us.lazard_lo",
+   "label": "Fixed O&M, utility solar, US, low end",
+   "value": 8.25,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.solar.us.lazard_hi": {
+   "id": "fom.solar.us.lazard_hi",
+   "label": "Fixed O&M, utility solar, US, high end",
+   "value": 26.25,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.wind.us.lazard_lo": {
+   "id": "fom.wind.us.lazard_lo",
+   "label": "Fixed O&M, onshore wind, US, low end",
+   "value": 24.5,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.wind.us.lazard_hi": {
+   "id": "fom.wind.us.lazard_hi",
+   "label": "Fixed O&M, onshore wind, US, high end",
+   "value": 40,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.woff.us.lazard_lo": {
+   "id": "fom.woff.us.lazard_lo",
+   "label": "Fixed O&M, offshore wind, US, low end",
+   "value": 60,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.woff.us.lazard_hi": {
+   "id": "fom.woff.us.lazard_hi",
+   "label": "Fixed O&M, offshore wind, US, high end",
+   "value": 91.5,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.nuc.us.lazard_lo": {
+   "id": "fom.nuc.us.lazard_lo",
+   "label": "Fixed O&M, new nuclear, US, low end",
+   "value": 136,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "fom.nuc.us.lazard_hi": {
+   "id": "fom.nuc.us.lazard_hi",
+   "label": "Fixed O&M, new nuclear, US, high end",
+   "value": 158,
+   "unit": "$/kW-year",
+   "source": "Lazard LCOE+ v19.0 (2026), Levelized Cost of Energy, Assumptions tables",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-07-10",
+   "kind": "published",
+   "tag": "Lazard 2026"
+  },
+  "vom.nuc.eia": {
+   "id": "vom.nuc.eia",
+   "label": "Variable O&M, nuclear light water reactor, US",
+   "value": 2.62,
+   "unit": "$/MWh",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026"
+  },
+  "vom.wind.eia": {
+   "id": "vom.wind.eia",
+   "label": "Variable O&M, wind, US",
+   "value": 0,
+   "unit": "$/MWh",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026"
+  },
+  "cf.wind.us": {
+   "id": "cf.wind.us",
+   "label": "Capacity factor, onshore wind, US (midpoint of Lazard range 55 to 30 percent)",
+   "value": 42.5,
+   "unit": "percent",
+   "source": "Lazard LCOE+ v19.0 (2026), midpoint calculated by this site",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-12-13",
+   "kind": "my calculation",
+   "tag": "Lazard 2026",
+   "formula": "midpoint of 55 and 30 percent, Lazard LCOE+ v19.0 (2026) utility onshore wind range"
+  },
+  "cf.woff.us": {
+   "id": "cf.woff.us",
+   "label": "Capacity factor, offshore wind, US (midpoint of Lazard range 55 to 45 percent)",
+   "value": 50,
+   "unit": "percent",
+   "source": "Lazard LCOE+ v19.0 (2026), midpoint calculated by this site",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-12-13",
+   "kind": "my calculation",
+   "tag": "Lazard 2026",
+   "formula": "midpoint of 55 and 45 percent, Lazard LCOE+ v19.0 (2026) offshore wind range"
+  },
+  "cf.nuc.us": {
+   "id": "cf.nuc.us",
+   "label": "Capacity factor, nuclear, US (midpoint of Lazard range 94 to 89 percent)",
+   "value": 91.5,
+   "unit": "percent",
+   "source": "Lazard LCOE+ v19.0 (2026), midpoint calculated by this site",
+   "url": "https://www.lazard.com/media/sdvdrvc5/lazards-lcoeplus_vf.pdf",
+   "date": "2026-12-13",
+   "kind": "my calculation",
+   "tag": "Lazard 2026",
+   "formula": "midpoint of 94 and 89 percent, Lazard LCOE+ v19.0 (2026) nuclear range"
+  },
+  "lead.ccgt.eia": {
+   "id": "lead.ccgt.eia",
+   "label": "Lead time, combined cycle",
+   "value": 3,
+   "unit": "year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026",
+   "note": "Lead time column in EIA table, combined cycle, first available 2028."
+  },
+  "lead.ct.eia": {
+   "id": "lead.ct.eia",
+   "label": "Lead time, industrial frame combustion turbine",
+   "value": 2,
+   "unit": "year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026"
+  },
+  "lead.solar.eia": {
+   "id": "lead.solar.eia",
+   "label": "Lead time, solar PV with tracking",
+   "value": 2,
+   "unit": "year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026"
+  },
+  "lead.wind.eia": {
+   "id": "lead.wind.eia",
+   "label": "Lead time, onshore wind",
+   "value": 3,
+   "unit": "year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026"
+  },
+  "lead.woff.eia": {
+   "id": "lead.woff.eia",
+   "label": "Lead time, offshore wind",
+   "value": 4,
+   "unit": "year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026"
+  },
+  "lead.bess.eia": {
+   "id": "lead.bess.eia",
+   "label": "Lead time, battery storage",
+   "value": 1,
+   "unit": "year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026"
+  },
+  "lead.nuc.eia": {
+   "id": "lead.nuc.eia",
+   "label": "Lead time, nuclear light water reactor",
+   "value": 6,
+   "unit": "year",
+   "source": "EIA, Assumptions to the Annual Energy Outlook 2026, Electricity Market Module, Table 3 (2025 dollars)",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf",
+   "date": "2026-04-06",
+   "kind": "published",
+   "tag": "EIA AEO 2026"
+  },
+  "adder.miso.ccgt": {
+   "id": "adder.miso.ccgt",
+   "label": "Interconnection cost, gas plants, MISO, recent projects (average)",
+   "value": 108,
+   "unit": "$/kW",
+   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, projects 2019-2021)",
+   "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing",
+   "date": "2022-10-07",
+   "kind": "published",
+   "tag": "Berkeley Lab (MISO)",
+   "note": "Local adder, not in the breakeven. Average of recent MISO requests, irrespective of status."
+  },
+  "adder.miso.solar": {
+   "id": "adder.miso.solar",
+   "label": "Interconnection cost, solar, MISO, recent projects (average)",
+   "value": 209,
+   "unit": "$/kW",
+   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, projects 2019-2021)",
+   "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing",
+   "date": "2022-10-07",
+   "kind": "published",
+   "tag": "Berkeley Lab (MISO)",
+   "note": "Local adder, not in the breakeven."
+  },
+  "adder.miso.wind": {
+   "id": "adder.miso.wind",
+   "label": "Interconnection cost, wind, MISO, recent projects (average)",
+   "value": 399,
+   "unit": "$/kW",
+   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, projects 2019-2021)",
+   "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing",
+   "date": "2022-10-07",
+   "kind": "published",
+   "tag": "Berkeley Lab (MISO)",
+   "note": "Local adder, not in the breakeven."
+  },
+  "adder.miso.bess": {
+   "id": "adder.miso.bess",
+   "label": "Interconnection cost, storage, MISO, recent projects (average)",
+   "value": 248,
+   "unit": "$/kW",
+   "source": "Berkeley Lab, MISO interconnection cost analysis (Queued Up cost data, projects 2019-2021)",
+   "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing",
+   "date": "2022-10-07",
+   "kind": "published",
+   "tag": "Berkeley Lab (MISO)",
+   "note": "Local adder, not in the breakeven."
+  }
+ },
+ "markets": {
+  "pjm": {
+   "name": "PJM"
+  },
+  "ercot": {
+   "name": "ERCOT"
+  },
+  "miso": {
+   "name": "MISO"
+  },
+  "caiso": {
+   "name": "CAISO"
+  },
+  "nyiso": {
+   "name": "NYISO"
+  },
+  "isone": {
+   "name": "ISO-NE"
+  },
+  "spp": {
+   "name": "SPP"
+  },
+  "serc": {
+   "name": "Southeast (SERC)"
+  }
+ },
+ "adders": {
+  "miso": {
+   "ccgt": "adder.miso.ccgt",
+   "solar": "adder.miso.solar",
+   "wind_on": "adder.miso.wind",
+   "bess": "adder.miso.bess"
   }
  }
 }

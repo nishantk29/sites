@@ -33,12 +33,47 @@ test('a missing figure is null and says what was searched', () => {
 });
 
 test('every id used by a case exists', () => {
-  for (const plant of Object.values(data.cases)) for (const mk of ['pjm', 'ercot']) {
+  for (const plant of Object.values(data.cases)) for (const mk of Object.keys(data.markets)) {
     const c = plant[mk];
-    const ids = [...c.capex, ...c.fom, c.vom, c.hr, c.cf, c.net].filter(Boolean);
+    assert.ok(c, `${mk} missing a case`);
+    const ids = [...c.capex, ...c.fom, c.vom, c.hr, c.cf, c.net, c.lead].filter(Boolean);
     for (const id of ids) assert.ok(data.figures[id], `missing figure ${id}`);
   }
   for (const id of Object.values(data.defaults)) assert.ok(data.figures[id], id);
+  for (const byPlant of Object.values(data.adders ?? {})) for (const id of Object.values(byPlant)) assert.ok(data.figures[id], id);
+});
+
+test('every market has a name and a figure set for every plant, with a lead time', () => {
+  for (const [mk, m] of Object.entries(data.markets)) assert.ok(m.name, mk);
+  for (const [plant, pc] of Object.entries(data.cases)) for (const mk of Object.keys(data.markets)) {
+    const c = pc[mk];
+    assert.ok(c.capex.length > 0, `${plant} ${mk} has no capital cost`);
+    assert.ok(c.fom.length > 0, `${plant} ${mk} has no fixed O&M`);
+    assert.ok(c.cf, `${plant} ${mk} has no capacity factor`);
+    assert.ok(c.lead, `${plant} ${mk} has no lead time`);
+    assert.equal(c.hr === null, !pc.gas, `${plant} ${mk} heat rate must match gas`);
+  }
+});
+
+test('a US national figure is labelled as national in its label', () => {
+  for (const f of figs.filter((x) => x.id.includes('.us.'))) assert.match(f.label, /US/, f.id);
+});
+
+test('the breakeven total computes for every plant and market', async () => {
+  const { breakeven, midpoint } = await import('../public/js/calc.js');
+  const val = (id) => data.figures[id].value;
+  const gas = val(data.defaults.gas);
+  const rate = val(data.defaults.rate) / 100;
+  const life = val(data.defaults.life);
+  const mid = (ids) => { const v = ids.map(val); return midpoint(Math.min(...v), Math.max(...v)); };
+  for (const [plant, pc] of Object.entries(data.cases)) for (const mk of Object.keys(data.markets)) {
+    const c = pc[mk];
+    const be = breakeven({
+      capex: mid(c.capex), fom: mid(c.fom), vom: val(c.vom), heatRate: c.hr ? val(c.hr) / 1000 : 0,
+      gas: pc.gas ? gas : 0, cf: val(c.cf) / 100, r: rate, n: life,
+    });
+    assert.ok(Number.isFinite(be) && be > 0, `${plant} ${mk} breakeven ${be}`);
+  }
 });
 
 test('no em dash and no company names anywhere in the data', () => {
