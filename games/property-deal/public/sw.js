@@ -1,6 +1,10 @@
-// Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'property-deal-v1';
-const FILES = ['/', '/help', '/credits', '/signature.css', '/styles.css', '/family.css', '/js/app.js', '/js/home.js', '/js/play.js', '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/icons/favicon-dark.svg', '/manifest.webmanifest'];
+// Offline cache so the game works with no signal. The VERSION is restamped from the content of public/ by
+// `node scripts/stamp-sw.mjs`; run it after ANY change under public/.
+const VERSION = 'property-deal-a97b2e88f4';
+const FILES = ['/', '/help', '/credits', '/signature.css', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/cards-data.js',
+  '/js/card-table/cards.js', '/js/card-table/piles.js', '/js/card-table/machine.js', '/js/card-table/curtain.js', '/js/card-table/scoring.js',
+  '/js/card-table/layout.js', '/js/card-table/index.js', '/card-table.css', '/js/home.js', '/js/play.js', '/js/prefetch.js', '/js/egg.js',
+  '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/icons/favicon-dark.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
