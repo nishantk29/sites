@@ -11,9 +11,10 @@
 #     errors, 404s and sideways scroll; checks the design guide and the family look from computed styles, and axe
 #     (WCAG A/AA). Those design and accessibility findings are warnings unless the app is in scripts/ci-strict.json.
 #  6. Interaction states, dark mode and no resting shadow in Chromium and WebKit.
-# If a check script or workflow changes, every app is checked, to prove the change on real apps.
+# If a check script or ci.yml changes, every app is checked, to prove the change on real apps. Editing a deploy
+# workflow (a new game registers itself in deploy-game.yml) does not: those files cannot change what these checks see.
 #
-# Speed (docs/ci.md): the jobs run side by side, npm and the Playwright browsers are cached, and the browser checks that
+# Speed (docs/deploying.md, CI): the jobs run side by side, npm and the Playwright browsers are cached, and the browser checks that
 # used to cover every app on every PR (interaction states, dark mode, no resting shadow) cover only the apps a PR changes
 # when every changed file is inside games/<app>/ or sites/<app>/ (those checks load only that app's own folder). Any other
 # change (packages/, scripts/, workflows, root files) runs them on every app. The required check is `test`: it waits for
@@ -39,6 +40,7 @@ jobs:
       touched: ${{ steps.apps.outputs.touched }}
       list: ${{ steps.apps.outputs.list }}
       rendered: ${{ steps.apps.outputs.rendered }}
+      parts: ${{ steps.apps.outputs.parts }}
       browser: ${{ steps.apps.outputs.browser }}
       browser_all: ${{ steps.apps.outputs.browser_all }}
       shadow_apps: ${{ steps.apps.outputs.shadow_apps }}
@@ -56,14 +58,15 @@ jobs:
           every=$(ls -d games/*/ sites/*/ | sed 's#/$##'); every=$(for a in $every; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
           # Unit tests: the changed apps. Basics, design detector and smoke: the changed apps, or every app when one of
           # their scripts or a workflow changed.
-          if echo "$changed" | grep -qE '^(scripts/(check-basics|smoke-browser|ci-strict|check-impeccable|impeccable-pages)|\.github/workflows/)'; then
+          if echo "$changed" | grep -qE '^(scripts/(check-basics|smoke-browser|ci-strict|check-impeccable|impeccable-pages)|\.github/workflows/ci\.yml)'; then
             apps="$every"
           else
             apps="$touched"
           fi
           # Interaction states, dark mode, no resting shadow: only the changed apps when every changed file sits in an app's
-          # own folder (docs and root .md files aside); anything shared changed means every app.
-          shared=$(echo "$changed" | grep -vE '^(games|sites)/[^/]+/' | grep -vE '^(docs/|[^/]+\.md$)' | grep -v '^$' || true)
+          # own folder (docs, root .md files and the other workflows aside: none of them is loaded by these checks); anything
+          # else shared (packages/, scripts/, ci.yml, root files) means every app.
+          shared=$(echo "$changed" | grep -vE '^(games|sites)/[^/]+/' | grep -vE '^(docs/|[^/]+\.md$|\.github/workflows/(deploy-|automerge|capture-screens))' | grep -v '^$' || true)
           if [ -n "$shared" ]; then
             browser_all=true; browser=all; shadow_apps=""
           else
@@ -74,17 +77,28 @@ jobs:
           # Rendered design scan: sites only, split over up to two jobs.
           rendered=$(printf '%s\n' $apps | grep '^sites/' | jq -R . | jq -sc 'map(select(length>0)) | to_entries | group_by(.key % 2) | map(map(.value) | join(" "))')
           echo "Unit tests for: $touched"; echo "Basics and browser checks for: $apps"
-          echo "Rendered scan groups: $rendered"
+          # The per-app checks job splits into two halves when it covers more than six apps.
+          if [ "$(printf '%s\n' $apps | grep -c .)" -gt 6 ]; then parts='["0/2","1/2"]'; else parts='["0/1"]'; fi
+          echo "Rendered scan groups: $rendered; checks parts: $parts"
           echo "Interaction states, dark mode, no resting shadow for: $browser"
           [ -n "$shared" ] && { echo "Because these shared files changed:"; echo "$shared"; }
           { echo "list<<EOF"; echo "$apps"; echo "EOF"; echo "touched<<EOF"; echo "$touched"; echo "EOF"
-            echo "rendered=$rendered"; echo "browser=$browser"; echo "browser_all=$browser_all"; echo "shadow_apps=$shadow_apps"; } >> "$GITHUB_OUTPUT"
+            echo "rendered=$rendered"; echo "parts=$parts"; echo "browser=$browser"; echo "browser_all=$browser_all"; echo "shadow_apps=$shadow_apps"; } >> "$GITHUB_OUTPUT"
 
   # Repo tests, the checklist, each changed app's own tests, basics, the source design scan, browser smoke and the light/dark button.
+  # With more than six apps it runs as two halves (part i/n takes every n-th app); the repo-wide steps run in part 0 only.
   checks:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    env:
+      PART: ${{ matrix.part }}
+      ALL_TOUCHED: ${{ needs.plan.outputs.touched }}
+      ALL_LIST: ${{ needs.plan.outputs.list }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -94,13 +108,23 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: '**/package-lock.json'
+      - name: This part's apps
+        id: part
+        run: |
+          i=${PART%/*}; n=${PART#*/}
+          pick() { printf '%s\n' $1 | grep . | awk -v i="$i" -v n="$n" '(NR-1)%n==i' | tr '\n' ' ' | sed 's/ *$//'; }
+          echo "touched=$(pick "$ALL_TOUCHED")" >> "$GITHUB_OUTPUT"
+          echo "list=$(pick "$ALL_LIST")" >> "$GITHUB_OUTPUT"
+          echo "Part $PART: unit tests for $(pick "$ALL_TOUCHED"); basics, design and smoke for $(pick "$ALL_LIST")"
       - name: Repo tests (kit drift, workflows)
+        if: ${{ startsWith(matrix.part, '0/') }}
         run: npm test
       - name: Site checklist (every app)
+        if: ${{ startsWith(matrix.part, '0/') }}
         run: node scripts/check-checklist.mjs
       - name: Tests for each changed app
         env:
-          APPS: ${{ needs.plan.outputs.touched }}
+          APPS: ${{ steps.part.outputs.touched }}
         run: |
           set -e
           for app in $APPS; do
@@ -112,28 +136,28 @@ jobs:
           done
       - name: Basics
         env:
-          APPS: ${{ needs.plan.outputs.list }}
+          APPS: ${{ steps.part.outputs.list }}
         run: '[ -z "$APPS" ] || node scripts/check-basics.mjs $APPS'
       - name: Design detector (Impeccable, warnings; strict apps fail)
-        if: ${{ needs.plan.outputs.list != '' }}
+        if: ${{ steps.part.outputs.list != '' }}
         env:
-          APPS: ${{ needs.plan.outputs.list }}
+          APPS: ${{ steps.part.outputs.list }}
         run: '[ -z "$APPS" ] || node scripts/check-impeccable.mjs $APPS'
       - name: Install Playwright
         id: pw
-        if: ${{ needs.plan.outputs.list != '' }}
+        if: ${{ steps.part.outputs.list != '' }}
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
           npm i playwright @axe-core/playwright >/dev/null
           echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
       - name: Cache the browser
-        if: ${{ needs.plan.outputs.list != '' }}
+        if: ${{ steps.part.outputs.list != '' }}
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
       - name: Install the browser
-        if: ${{ needs.plan.outputs.list != '' }}
+        if: ${{ steps.part.outputs.list != '' }}
         run: |
           cd "$RUNNER_TEMP/pw"
           # The browser itself (skipped when the cache restored it), then its system libraries. Runner images change which
@@ -144,18 +168,18 @@ jobs:
           npx playwright install-deps chromium >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed on this runner image; using the image's own libraries"
           node -e "require('playwright').chromium.launch().then(b => b.close())"
       - name: Browser smoke, design guide and accessibility
-        if: ${{ needs.plan.outputs.list != '' }}
+        if: ${{ steps.part.outputs.list != '' }}
         env:
-          APPS: ${{ needs.plan.outputs.list }}
+          APPS: ${{ steps.part.outputs.list }}
         run: PW_DIR="$RUNNER_TEMP/pw" SHOTS_DIR="$RUNNER_TEMP/shots" node scripts/smoke-browser.mjs $APPS
       - name: Light/dark button, accents kept and header wrap (Chromium, static apps)
-        if: ${{ needs.plan.outputs.list != '' }}
+        if: ${{ steps.part.outputs.list != '' && startsWith(matrix.part, '0/') }}
         run: PW_DIR="$RUNNER_TEMP/pw" THEME_DYNAMIC=0 node --test scripts/theme-toggle.test.mjs
       - name: Keep the screenshots
-        if: ${{ always() && needs.plan.outputs.list != '' }}
+        if: ${{ always() && steps.part.outputs.list != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: screenshots
+          name: screenshots-${{ strategy.job-index }}
           path: ${{ runner.temp }}/shots
           retention-days: 14
           if-no-files-found: ignore
