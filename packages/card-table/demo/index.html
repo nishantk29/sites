@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card table kit demo</title>
+  <link rel="stylesheet" href="../../game-kit/family.css">
+  <link rel="stylesheet" href="../cards.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="demo">
+    <h1 class="demo__title">Card table kit</h1>
+    <p class="demo__lede">One hand, one discard, one stock and the pass-the-phone curtain, at three sizes. Tap cards to select them.</p>
+
+    <section class="frame frame--phone" aria-labelledby="h-phone">
+      <h2 id="h-phone" class="frame__title">Phone (390px)</h2>
+      <div class="frame__table" data-size="phone">
+        <div class="piles">
+          <div class="pile" data-pile="stock"></div>
+          <div class="pile" data-pile="discard"></div>
+        </div>
+        <p class="hand-label">Your hand <span data-count="phone">0 selected</span></p>
+        <div class="hand" data-hand="phone"></div>
+        <div class="curtain" data-curtain="phone"></div>
+      </div>
+    </section>
+
+    <section class="frame frame--laptop" aria-labelledby="h-laptop">
+      <h2 id="h-laptop" class="frame__title">Laptop (1280px)</h2>
+      <div class="frame__table" data-size="laptop">
+        <div class="piles">
+          <div class="pile" data-pile="stock"></div>
+          <div class="pile" data-pile="discard"></div>
+        </div>
+        <p class="hand-label">Your hand <span data-count="laptop">0 selected</span></p>
+        <div class="hand" data-hand="laptop"></div>
+        <div class="curtain" data-curtain="laptop"></div>
+      </div>
+    </section>
+
+    <section class="frame frame--tv" aria-labelledby="h-tv">
+      <h2 id="h-tv" class="frame__title">TV (1920px)</h2>
+      <div class="frame__table" data-size="tv">
+        <div class="piles">
+          <div class="pile" data-pile="stock"></div>
+          <div class="pile" data-pile="discard"></div>
+        </div>
+        <p class="hand-label">Your hand <span data-count="tv">0 selected</span></p>
+        <div class="hand" data-hand="tv"></div>
+        <div class="curtain" data-curtain="tv"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>
