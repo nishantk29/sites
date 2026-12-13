@@ -1,0 +1,1351 @@
+{
+ "note": "Each entry records the value read from the cited source table, with its table name, location and URL. Numbers only; no table is reproduced. Checked 2026-12-13. test/source-values.test.mjs asserts that every published figure in inputs.json equals its entry here.",
+ "figures": {
+  "capex.ccgt.tre.eia": {
+   "value": 930,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—multi-shaft, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.pjme.eia": {
+   "value": 1138,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—multi-shaft, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.pjmw.eia": {
+   "value": 1002,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—multi-shaft, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.pjmc.eia": {
+   "value": 1262,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—multi-shaft, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.pjmd.eia": {
+   "value": 1044,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—multi-shaft, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.tre.eia": {
+   "value": 1033,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.pjme.eia": {
+   "value": 1272,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.pjmw.eia": {
+   "value": 1131,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.pjmc.eia": {
+   "value": 1408,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.pjmd.eia": {
+   "value": 1170,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.tre.eia": {
+   "value": 1342,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.pjme.eia": {
+   "value": 1623,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.pjmw.eia": {
+   "value": 1738,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.pjmc.eia": {
+   "value": 1583,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.pjmd.eia": {
+   "value": 1754,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.tre.eia": {
+   "value": 1500,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.pjme.eia": {
+   "value": 1565,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.pjmw.eia": {
+   "value": 1513,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.pjmc.eia": {
+   "value": 1626,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.pjmd.eia": {
+   "value": 1538,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.pjm.brattle_lo": {
+   "value": 1354,
+   "source": "Brattle PJM affidavit Attachment E",
+   "where": "Table 1, Gas CC overnight capital cost, CONE area SWMAAC (nominal 2028 dollars)",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf"
+  },
+  "capex.ccgt.pjm.brattle_hi": {
+   "value": 1579,
+   "source": "Brattle PJM affidavit Attachment E",
+   "where": "Table 1, Gas CC overnight capital cost, CONE area COMED (nominal 2028 dollars)",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf"
+  },
+  "capex.ct.pjm.brattle_lo": {
+   "value": 1235,
+   "source": "Brattle PJM affidavit Attachment E",
+   "where": "Table 1, Gas CT overnight capital cost, SWMAAC",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf"
+  },
+  "capex.ct.pjm.brattle_hi": {
+   "value": 1369,
+   "source": "Brattle PJM affidavit Attachment E",
+   "where": "Table 1, Gas CT overnight capital cost, COMED",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf"
+  },
+  "capex.bess.pjm.brattle_lo": {
+   "value": 1750,
+   "source": "Brattle PJM affidavit Attachment E",
+   "where": "Table 1, BESS 4-hr overnight capital cost, Rest of RTO",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf"
+  },
+  "capex.bess.pjm.brattle_hi": {
+   "value": 1980,
+   "source": "Brattle PJM affidavit Attachment E",
+   "where": "Table 1, BESS 4-hr overnight capital cost, COMED",
+   "url": "https://www.brattle.com/wp-content/uploads/2025/11/Newell-Thompson-and-Zhou-Affidavit_Attachment-E.pdf"
+  },
+  "capex.ct.tre.brattle": {
+   "value": 1843,
+   "source": "Brattle 2026 ERCOT CONE Study",
+   "where": "Executive summary, frame CT overnight capital cost, 2026 dollars",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf"
+  },
+  "capex.ct.tre.modo": {
+   "value": 1359,
+   "source": "Modo Energy ERCOT TEF article",
+   "where": "Key takeaways, frame CT median projected 2030",
+   "url": "https://modoenergy.com/research/en/ercot-tef-gas-turbine-buildout-capex-2026"
+  },
+  "capex.ccgt.tre.modo": {
+   "value": 1852,
+   "source": "Modo Energy ERCOT TEF article",
+   "where": "Key takeaways, H/J-class CCGT",
+   "url": "https://modoenergy.com/research/en/ercot-tef-gas-turbine-buildout-capex-2026"
+  },
+  "fom.ccgt.eia": {
+   "value": 12.69,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Combined-cycle—multi-shaft, column Fixed O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "vom.ccgt.eia": {
+   "value": 3.57,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Combined-cycle—multi-shaft, column Variable O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "fom.ct.eia": {
+   "value": 7.18,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Combustion turbine—industrial frame, column Fixed O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "vom.ct.eia": {
+   "value": 4.17,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Combustion turbine—industrial frame, column Variable O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "fom.solar.eia": {
+   "value": 23.6,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Solar PV with tracking, column Fixed O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "vom.solar.eia": {
+   "value": 0,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Solar PV with tracking, column Variable O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "fom.bess.eia": {
+   "value": 41.84,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Battery storage, column Fixed O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "vom.bess.eia": {
+   "value": 0,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Battery storage, column Variable O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "fom.ccgt.pjm.pjm": {
+   "value": 47,
+   "source": "PJM Periodic Review of Default Gross CONE (19 Aug 2026)",
+   "where": "Description and cost by resource type, Combined Cycle fixed O&M",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260819/20260819-item-01a---1-periodic-review-of-default-cone-and-acr-values---presentation.pdf"
+  },
+  "fom.ct.pjm.pjm": {
+   "value": 25,
+   "source": "PJM Periodic Review of Default Gross CONE (19 Aug 2026)",
+   "where": "Description and cost by resource type, Combustion Turbine fixed O&M",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260819/20260819-item-01a---1-periodic-review-of-default-cone-and-acr-values---presentation.pdf"
+  },
+  "fom.bess.pjm.pjm": {
+   "value": 73,
+   "source": "PJM Periodic Review of Default Gross CONE (19 Aug 2026)",
+   "where": "Description and cost by resource type, Battery fixed O&M",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260819/20260819-item-01a---1-periodic-review-of-default-cone-and-acr-values---presentation.pdf"
+  },
+  "fom.ct.tre.brattle": {
+   "value": 47,
+   "source": "Brattle 2026 ERCOT CONE Study",
+   "where": "Executive summary, levelized fixed O&M",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf"
+  },
+  "hr.ccgt.eia": {
+   "value": 6226,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Combined-cycle (both), column Heat rate",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "hr.ct.eia": {
+   "value": 9142,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Combustion turbine—industrial frame, column Heat rate",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "cf.ccgt.epm": {
+   "value": 58.7,
+   "source": "EIA Electric Power Monthly, Nov 2026 release",
+   "where": "Table 6.07.A, annual 2025, natural gas combined cycle",
+   "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_a"
+  },
+  "cf.ct.epm": {
+   "value": 13.6,
+   "source": "EIA Electric Power Monthly, Nov 2026 release",
+   "where": "Table 6.07.A, annual 2025, natural gas gas turbine",
+   "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_a"
+  },
+  "cf.solar.epm": {
+   "value": 24,
+   "source": "EIA Electric Power Monthly, Nov 2026 release",
+   "where": "Table 6.07.B, annual 2025, solar photovoltaic",
+   "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_b"
+  },
+  "gas.henryhub": {
+   "value": 2.91,
+   "source": "EIA Short-Term Energy Outlook, 8 Dec 2026",
+   "where": "Natural gas, Henry Hub price, 2027 projected",
+   "url": "https://www.eia.gov/outlooks/steo/report/natgas.php"
+  },
+  "fin.eia": {
+   "value": 7.1,
+   "source": "AEO2026 EMM Assumptions",
+   "where": "New construction financing section, discount rate 7.1 percent",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "fin.pjm": {
+   "value": 9.506,
+   "source": "PJM Periodic Review of Default Gross CONE (19 Aug 2026)",
+   "where": "Slide 11, ATWACC",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260819/20260819-item-01a---1-periodic-review-of-default-cone-and-acr-values---presentation.pdf"
+  },
+  "life.pjm": {
+   "value": 20,
+   "source": "PJM Periodic Review of Default Gross CONE (19 Aug 2026)",
+   "where": "Slide 11, expected life",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260819/20260819-item-01a---1-periodic-review-of-default-cone-and-acr-values---presentation.pdf"
+  },
+  "cone.pjm.gross": {
+   "value": 223800,
+   "source": "PJM 2028/2029 BRA Planning Parameters (12 May 2026)",
+   "where": "Table 3, RTO row, Gross CONE ICAP $/MW-year",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-report.pdf"
+  },
+  "cone.pjm.eas": {
+   "value": 129887,
+   "source": "PJM 2028/2029 BRA Planning Parameters (12 May 2026)",
+   "where": "Table 3, RTO row, E&AS offset ICAP $/MW-year",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-report.pdf"
+  },
+  "cone.pjm.net_icap": {
+   "value": 93913,
+   "source": "PJM 2028/2029 BRA Planning Parameters (12 May 2026)",
+   "where": "Table 3, RTO row, Net CONE ICAP $/MW-year",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-report.pdf"
+  },
+  "cone.pjm.net_ucap": {
+   "value": 325.69,
+   "source": "PJM 2028/2029 BRA Planning Parameters (12 May 2026)",
+   "where": "Table 3, RTO row, Net CONE UCAP $/MW-day",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-report.pdf"
+  },
+  "cone.pjm.price": {
+   "value": 325,
+   "source": "PJM 2028/2029 BRA Report (14 Jul 2026)",
+   "where": "RTO resource clearing price, $325.00/MW-day",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf"
+  },
+  "cone.ercot.real": {
+   "value": 288,
+   "source": "Brattle 2026 ERCOT CONE Study",
+   "where": "Executive summary, level-real CONE for 2030 entry",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf"
+  },
+  "cone.ercot.nominal": {
+   "value": 340,
+   "source": "Brattle ERCOT CONE summary page (20 Nov 2026)",
+   "where": "Summary bullets, CONE about $340/kW-year, level-nominal",
+   "url": "https://www.brattle.com/insights-events/publications/brattles-cost-of-new-entry-study-for-ercot-finds-higher-costs-and-longer-timelines-for-new-gas-fired-generation"
+  },
+  "cone.ercot.puct": {
+   "value": 140,
+   "source": "Brattle 2026 ERCOT CONE Study",
+   "where": "Current administrative CONE value section",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf"
+  },
+  "deal.jack": {
+   "value": 1400,
+   "source": "Utility Dive, 16 Nov 2026",
+   "where": "Quote of the seller CEO, implied value about $1,400/kW",
+   "url": "https://www.utilitydive.com/news/nrg-energy-gas-plants-ls-power-4b/874761/"
+  },
+  "deal.newbuild": {
+   "value": 1000,
+   "source": "Utility Dive, 16 Nov 2026",
+   "where": "Quote of the seller CEO, just above $1,000/kW",
+   "url": "https://www.utilitydive.com/news/nrg-energy-gas-plants-ls-power-4b/874761/"
+  },
+  "proj.lonestar": {
+   "value": 1589,
+   "source": "Brattle 2026 ERCOT CONE Study",
+   "where": "Slide 18, Lone Star CT overnight cost, 2026 dollars",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf"
+  },
+  "proj.chesterfield": {
+   "value": 1619,
+   "source": "Brattle 2026 ERCOT CONE Study",
+   "where": "Slide 18, Chesterfield CT overnight cost, 2026 dollars",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf"
+  },
+  "proj.valmy": {
+   "value": 1881,
+   "source": "Brattle 2026 ERCOT CONE Study",
+   "where": "Slide 18, North Valmy CT overnight cost, 2026 dollars",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf"
+  },
+  "turbine.year": {
+   "value": 2032,
+   "source": "Brattle 2026 ERCOT CONE Study",
+   "where": "Slide 10, earliest online year for turbines reserved today",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf"
+  },
+  "turbine.backlog": {
+   "value": 246,
+   "source": "Brattle 2026 ERCOT CONE Study",
+   "where": "Slides 10 and 14, order backlog in GW, Q2 2026",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf"
+  },
+  "turbine.prereserved": {
+   "value": 2030,
+   "source": "Brattle ERCOT CONE summary page (20 Nov 2026)",
+   "where": "Summary bullets, commercial operation by late 2030",
+   "url": "https://www.brattle.com/insights-events/publications/brattles-cost-of-new-entry-study-for-ercot-finds-higher-costs-and-longer-timelines-for-new-gas-fired-generation"
+  },
+  "capex.ccgt.us.lazard_lo": {
+   "value": 1450,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Gas Combined Cycle, Capital Cost low end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.ccgt.us.lazard_hi": {
+   "value": 2100,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Gas Combined Cycle, Capital Cost high end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.ct.us.lazard_lo": {
+   "value": 1100,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Gas Peaking, Capital Cost low end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.ct.us.lazard_hi": {
+   "value": 1650,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Gas Peaking, Capital Cost high end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.solar.us.lazard_lo": {
+   "value": 1250,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Solar PV Utility, Capital Cost low end, PDF pages 26 and 27",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.solar.us.lazard_hi": {
+   "value": 1850,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Solar PV Utility, Capital Cost high end, PDF pages 26 and 27",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.wind.us.lazard_lo": {
+   "value": 1900,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Wind Onshore, Capital Cost low end, PDF pages 26 and 27",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.wind.us.lazard_hi": {
+   "value": 2750,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Wind Onshore, Capital Cost high end, PDF pages 26 and 27",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.woff.us.lazard_lo": {
+   "value": 5600,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Wind Offshore, Capital Cost low end, PDF page 26",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.woff.us.lazard_hi": {
+   "value": 7100,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Wind Offshore, Capital Cost high end, PDF page 26",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.nuc.us.lazard_lo": {
+   "value": 12300,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, U.S. Nuclear, Capital Cost low end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.nuc.us.lazard_hi": {
+   "value": 17570,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, U.S. Nuclear, Capital Cost high end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "capex.bess.us.eia": {
+   "value": 1521,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Battery storage, column Total overnight cost",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "fom.ccgt.us.lazard_lo": {
+   "value": 10,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Gas Combined Cycle, Fixed O&M low end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.ccgt.us.lazard_hi": {
+   "value": 25.5,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Gas Combined Cycle, Fixed O&M high end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.ct.us.lazard_lo": {
+   "value": 10,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Gas Peaking, Fixed O&M low end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.ct.us.lazard_hi": {
+   "value": 17,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Gas Peaking, Fixed O&M high end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.solar.us.lazard_lo": {
+   "value": 8.25,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Solar PV Utility, Fixed O&M low end, PDF pages 26 and 27",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.solar.us.lazard_hi": {
+   "value": 26.25,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Solar PV Utility, Fixed O&M high end, PDF pages 26 and 27",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.wind.us.lazard_lo": {
+   "value": 24.5,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Wind Onshore, Fixed O&M low end, PDF pages 26 and 27",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.wind.us.lazard_hi": {
+   "value": 40,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Wind Onshore, Fixed O&M high end, PDF pages 26 and 27",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.woff.us.lazard_lo": {
+   "value": 60,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Wind Offshore, Fixed O&M low end, PDF page 26",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.woff.us.lazard_hi": {
+   "value": 91.5,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, Wind Offshore, Fixed O&M high end, PDF page 26",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.nuc.us.lazard_lo": {
+   "value": 136,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, U.S. Nuclear, Fixed O&M low end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "fom.nuc.us.lazard_hi": {
+   "value": 158,
+   "source": "Lazard LCOE+ v19.0 (July 2026)",
+   "where": "Levelized Cost of Energy Assumptions, U.S. Nuclear, Fixed O&M high end, PDF page 28",
+   "url": "https://lazard.com/media/kcfconhf/lazards-lcoeplus_vf.pdf"
+  },
+  "vom.nuc.eia": {
+   "value": 2.62,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Nuclear—light water reactor, column Variable O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "vom.wind.eia": {
+   "value": 0,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Wind, column Variable O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "lead.ccgt.eia": {
+   "value": 3,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Combined-cycle, column Lead time",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "lead.ct.eia": {
+   "value": 2,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Combustion turbine—industrial frame, column Lead time",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "lead.solar.eia": {
+   "value": 2,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Solar PV with tracking, column Lead time",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "lead.wind.eia": {
+   "value": 3,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Wind, column Lead time",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "lead.woff.eia": {
+   "value": 4,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Wind offshore, column Lead time",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "lead.bess.eia": {
+   "value": 1,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Battery storage, column Lead time",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "lead.nuc.eia": {
+   "value": 6,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Nuclear—light water reactor, column Lead time",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "adder.miso.ccgt": {
+   "value": 108,
+   "source": "Berkeley Lab MISO interconnection cost news item (7 Oct 2022)",
+   "where": "Natural gas, recent projects, $/kW",
+   "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing"
+  },
+  "adder.miso.solar": {
+   "value": 209,
+   "source": "Berkeley Lab MISO interconnection cost news item (7 Oct 2022)",
+   "where": "Solar, recent projects, $/kW",
+   "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing"
+  },
+  "adder.miso.wind": {
+   "value": 399,
+   "source": "Berkeley Lab MISO interconnection cost news item (7 Oct 2022)",
+   "where": "Wind, recent projects, $/kW",
+   "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing"
+  },
+  "adder.miso.bess": {
+   "value": 248,
+   "source": "Berkeley Lab MISO interconnection cost news item (7 Oct 2022)",
+   "where": "Storage, recent projects, $/kW",
+   "url": "https://emp.lbl.gov/news/data-miso-show-rapidly-growing"
+  },
+  "capex.ccgt.tre.t4": {
+   "value": 980,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.misw.t4": {
+   "value": 1122,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column MISW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.misc.t4": {
+   "value": 1108,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column MISC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.mise.t4": {
+   "value": 1124,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column MISE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.miss.t4": {
+   "value": 1036,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column MISS",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.isne.t4": {
+   "value": 1194,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column ISNE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.nycw.t4": {
+   "value": 1513,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column NYCW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.nyup.t4": {
+   "value": 1150,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column NYUP",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.pjme.t4": {
+   "value": 1196,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.pjmw.t4": {
+   "value": 1055,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.pjmc.t4": {
+   "value": 1325,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.pjmd.t4": {
+   "value": 1098,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.srca.t4": {
+   "value": 1011,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column SRCA",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.srse.t4": {
+   "value": 1020,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column SRSE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.srce.t4": {
+   "value": 1050,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column SRCE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.spps.t4": {
+   "value": 1003,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column SPPS",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.sppc.t4": {
+   "value": 1064,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column SPPC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.sppn.t4": {
+   "value": 1012,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column SPPN",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.cano.t4": {
+   "value": 1280,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column CANO",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ccgt.caso.t4": {
+   "value": 1252,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CC—single-shaft, column CASO",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.tre.t4": {
+   "value": 1033,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.misw.t4": {
+   "value": 1212,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column MISW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.misc.t4": {
+   "value": 1188,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column MISC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.mise.t4": {
+   "value": 1210,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column MISE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.miss.t4": {
+   "value": 1101,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column MISS",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.isne.t4": {
+   "value": 1287,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column ISNE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.nycw.t4": {
+   "value": 1585,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column NYCW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.nyup.t4": {
+   "value": 1240,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column NYUP",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.pjme.t4": {
+   "value": 1272,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.pjmw.t4": {
+   "value": 1131,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.pjmc.t4": {
+   "value": 1408,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.pjmd.t4": {
+   "value": 1170,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.srca.t4": {
+   "value": 1082,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column SRCA",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.srse.t4": {
+   "value": 1086,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column SRSE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.srce.t4": {
+   "value": 1124,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column SRCE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.spps.t4": {
+   "value": 1069,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column SPPS",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.sppc.t4": {
+   "value": 1135,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column SPPC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.sppn.t4": {
+   "value": 1093,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column SPPN",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.cano.t4": {
+   "value": 1345,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column CANO",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.ct.caso.t4": {
+   "value": 1315,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row CT—industrial frame, column CASO",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.tre.t4": {
+   "value": 1342,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.misw.t4": {
+   "value": 1426,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column MISW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.misc.t4": {
+   "value": 1430,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column MISC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.mise.t4": {
+   "value": 1428,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column MISE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.miss.t4": {
+   "value": 1385,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column MISS",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.isne.t4": {
+   "value": 1466,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column ISNE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.nycw.t4": {
+   "value": 1885,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column NYCW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.nyup.t4": {
+   "value": 1579,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column NYUP",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.pjme.t4": {
+   "value": 1623,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.pjmw.t4": {
+   "value": 1738,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.pjmc.t4": {
+   "value": 1583,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.pjmd.t4": {
+   "value": 1754,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.srca.t4": {
+   "value": 1378,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column SRCA",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.srse.t4": {
+   "value": 1381,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column SRSE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.srce.t4": {
+   "value": 1395,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column SRCE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.spps.t4": {
+   "value": 1367,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column SPPS",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.sppc.t4": {
+   "value": 1409,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column SPPC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.sppn.t4": {
+   "value": 1387,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column SPPN",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.cano.t4": {
+   "value": 1949,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column CANO",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.solar.caso.t4": {
+   "value": 1920,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Solar PV with tracking, column CASO",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.tre.t4": {
+   "value": 1500,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.misw.t4": {
+   "value": 1519,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column MISW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.misc.t4": {
+   "value": 1589,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column MISC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.mise.t4": {
+   "value": 1535,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column MISE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.miss.t4": {
+   "value": 1570,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column MISS",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.isne.t4": {
+   "value": 1593,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column ISNE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.nycw.t4": {
+   "value": 1698,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column NYCW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.nyup.t4": {
+   "value": 1550,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column NYUP",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.pjme.t4": {
+   "value": 1565,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.pjmw.t4": {
+   "value": 1513,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.pjmc.t4": {
+   "value": 1626,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.pjmd.t4": {
+   "value": 1538,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.srca.t4": {
+   "value": 1570,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column SRCA",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.srse.t4": {
+   "value": 1531,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column SRSE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.srce.t4": {
+   "value": 1564,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column SRCE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.spps.t4": {
+   "value": 1504,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column SPPS",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.sppc.t4": {
+   "value": 1529,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column SPPC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.sppn.t4": {
+   "value": 1503,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column SPPN",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.cano.t4": {
+   "value": 1646,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column CANO",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.bess.caso.t4": {
+   "value": 1650,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Battery storage, column CASO",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.tre.t4": {
+   "value": 1562,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.misw.t4": {
+   "value": 1693,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column MISW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.misc.t4": {
+   "value": 1592,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column MISC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.mise.t4": {
+   "value": 1704,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column MISE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.miss.t4": {
+   "value": 1516,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column MISS",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.isne.t4": {
+   "value": 2205,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column ISNE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.nycw.t4": {
+   "value": 2383,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column NYCW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.nyup.t4": {
+   "value": 2445,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column NYUP",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.pjme.t4": {
+   "value": 2203,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.pjmw.t4": {
+   "value": 1633,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.pjmc.t4": {
+   "value": 2261,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_on.pjmd.t4": {
+   "value": 2378,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.tre.t4": {
+   "value": 3526,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.misw.t4": {
+   "value": 3895,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column MISW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.mise.t4": {
+   "value": 3818,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column MISE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.isne.t4": {
+   "value": 4072,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column ISNE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.nycw.t4": {
+   "value": 4886,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column NYCW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.nyup.t4": {
+   "value": 3894,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column NYUP",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.pjme.t4": {
+   "value": 4021,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.pjmw.t4": {
+   "value": 3655,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.pjmc.t4": {
+   "value": 4419,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.pjmd.t4": {
+   "value": 3775,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.srca.t4": {
+   "value": 3754,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column SRCA",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.cano.t4": {
+   "value": 4421,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column CANO",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.wind_off.caso.t4": {
+   "value": 4390,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Wind offshore, column CASO",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.tre.t4": {
+   "value": 7866,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column TRE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.misw.t4": {
+   "value": 8344,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column MISW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.misc.t4": {
+   "value": 8971,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column MISC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.mise.t4": {
+   "value": 8518,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column MISE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.miss.t4": {
+   "value": 8625,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column MISS",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.isne.t4": {
+   "value": 9165,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column ISNE",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.nyup.t4": {
+   "value": 8575,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column NYUP",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.pjme.t4": {
+   "value": 8898,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column PJME",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.pjmw.t4": {
+   "value": 8195,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column PJMW",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.pjmc.t4": {
+   "value": 9792,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column PJMC",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "capex.nuclear.pjmd.t4": {
+   "value": 8366,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 4, row Nuclear—light water, column PJMD",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "vom.ccgt.ss.eia": {
+   "value": 3.49,
+   "source": "AEO2026 EMM Assumptions (April 2026)",
+   "where": "Table 3, row Combined-cycle—single-shaft, column Variable O&M",
+   "url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf"
+  },
+  "fin.ercot": {
+   "value": 9.71,
+   "source": "Brattle 2026 ERCOT CONE Study",
+   "where": "Executive summary and appendix, merchant ATWACC 9.71 percent, 20-year life",
+   "url": "https://www.brattle.com/wp-content/uploads/2026/11/2026-ERCOT-CONE-Study.pdf"
+  }
+ },
+ "derived": {
+  "cf.wind.us": {
+   "value": 42.5,
+   "from": "Lazard onshore wind capacity factor range 55% to 30%, PDF pages 26 and 27"
+  },
+  "cf.woff.us": {
+   "value": 50,
+   "from": "Lazard offshore wind capacity factor range 55% to 45%, PDF page 26"
+  },
+  "cf.nuc.us": {
+   "value": 91.5,
+   "from": "Lazard nuclear capacity factor range 94% to 89%, PDF page 28"
+  }
+ }
+}
