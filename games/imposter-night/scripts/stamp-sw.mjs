@@ -1,6 +1,3 @@
-// Rewrites VERSION in public/sw.js to the content hash of everything in public/. Run after any change in public/.
-import fs from 'node:fs';
-import { computeVersion } from './sw-version.mjs';
-const p = 'public/sw.js';
-fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/const VERSION = '[^']*'/, `const VERSION = '${computeVersion()}'`));
-console.log('sw.js stamped', computeVersion());
+// Retired: the service-worker version is stamped at build time (scripts/stamp-assets.mjs, run by wrangler), never committed.
+console.error('Nothing to stamp by hand: keep const VERSION = \'dev\'; in public/sw.js. See docs/deploying.md, "Service-worker stamps".');
+process.exit(1);

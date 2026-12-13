@@ -39,7 +39,7 @@ Set them in the repo on GitHub under **Settings > Secrets and variables > Action
 
 ## Games not in the list
 
-- **Hub (`games/hub`)** is not in this list. It has its own workflow, `.github/workflows/deploy-hub.yml`, named **Deploy hub** in the Actions tab. It runs the hub's tests, a build check, and then `wrangler deploy`. It uses the same two secrets. `scripts/build-deploy.mjs` only writes an upload file as a check; the workflow never uploads that file.
+- **Hub (`games/hub`)** is not in this list. It has its own workflow, `.github/workflows/deploy-hub.yml`, named **Deploy hub** in the Actions tab. It runs the hub's tests, a build check (the test gate and the service-worker stamp), `wrangler deploy` and a live check that `sw.js` carries a stamp. It uses the same two secrets. `scripts/build-deploy.mjs` only writes an upload file as a check; the workflow never uploads that file.
 - **Mafia Night** is not in the list. It has its own workflow, `.github/workflows/deploy-mafia-night.yml`, which runs the same steps and then a live smoke test. It runs by itself when a change under `games/mafia-night` merges to main, and can also be started from its own entry in the Actions tab. The file `games/mafia-night/.github/workflows/deploy.yml` is an old, inactive copy.
 - Folders with only a README (no `wrangler.jsonc`) have nothing to deploy and are not in the list.
 
@@ -85,9 +85,9 @@ A game's service worker names its cache after `VERSION`. When any file changes, 
 
 **Stamped at build time (most plain games, and every new game).** The committed `public/sw.js` holds `const VERSION = 'dev';` and never changes for a content edit. `wrangler.jsonc` runs `scripts/stamp-assets.mjs` as its custom build (`"build": { "command": "node ../../scripts/stamp-assets.mjs", "watch_dir": ["./public"] }`) and serves `./dist/public`. On every `wrangler deploy` and `wrangler dev` the script copies `public/` to `dist/public/` (gitignored) and writes `<folder>-<10 hex>` into `dist/public/sw.js`: the first 10 hex of a SHA-256 over every file in `public/` (sorted path and bytes, `sw.js` included). Nothing to run or commit by hand, and nothing in a commit can go stale.
 
-It fails closed. The build stops, and so does the deploy, when `public/sw.js` has no placeholder (or two), or when the output still holds it. `scripts/stamp-assets.test.mjs` pins this and checks every such app's wiring; after each deploy, the `Service-worker stamp check` step in `deploy-on-merge.yml` and `deploy-game.yml` fetches the live `sw.js` and fails unless it carries a real stamp. Games on this scheme: bluff-dice, eights-wild, last-letter, number-path, property-deal, rare-answer, table-questions, two-truths, whodunit-grid, word-ladder.
+It fails closed. The build stops, and so does the deploy, when `public/sw.js` has no placeholder (or two), or when the output still holds it. `scripts/stamp-assets.test.mjs` pins this and checks every such app's wiring; after each deploy, the `Service-worker stamp check` step in `deploy-on-merge.yml` and `deploy-game.yml` fetches the live `sw.js` and fails unless it carries a real stamp. Apps on this scheme: the hub (`games/hub`; `build-deploy.mjs` stamps `dist/public` first and embeds that copy), clue-board, imposter-night, bluff-dice, eights-wild, last-letter, number-path, property-deal, rare-answer, table-questions, two-truths, whodunit-grid, word-ladder.
 
-**Still committed (not migrated yet).** The hub, Mafia Night, Council Night, Quest Night, Code Breaker, Odd Card, Brass Wallet, Clue Board and Imposter Night still commit their stamp: after a change in `public/`, restamp as the game's README says (or `npm run precheck -- --fix-stamps`). These have their own build or upload step (`build-deploy.mjs`, `build-embedded.mjs`) or their own `sw-version.mjs`, so moving them is a separate change.
+**Still committed (not migrated yet).** Mafia Night, Council Night, Quest Night, Code Breaker, Odd Card and Brass Wallet still commit their stamp: after a change in `public/`, restamp as the game's README says (or `npm run precheck -- --fix-stamps`). Their `build-embedded.mjs` / `build-deploy.mjs` inline `public/` into one worker file, and each has its own stamp script (some hash only the precached files in PRECACHE order) and tests that pin that hash, so moving them is a separate change.
 
 ## Precheck: run the quick checks before you push
 
@@ -134,7 +134,7 @@ The generated files stay committed (the hub serves `games.js`, Workers import `h
 games rarely touch the same lines. If two game PRs still collide in a generated file, don't hand-merge it: take either
 side and run `npm run build-registry`. `npm run check-registry` (in precheck and `scripts/registry.test.mjs`) fails when a
 generated file is stale. Not covered: `package-lock.json` gains a workspace entry for a game with a `package.json`; fix a
-conflict there with `npm install` at the root. The hub's own `public/sw.js` stamp still changes when `games.js` does.
+conflict there with `npm install` at the root. The hub's `public/sw.js` no longer carries a committed stamp, so `games.js` changes never conflict there.
 
 ## Hosted flow: no laptop needed
 

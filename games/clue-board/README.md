@@ -26,7 +26,7 @@ public/
                               with Take over as Host, the late-joiner note and the phone settings. The room rules stay
                               in js/room.js, because here the Host judges and doesn't play, and there are teams and a TV.
   data/categories.json        14 original starter categories and 6 final clues
-  sw.js                       offline cache (stamp with npm run stamp)
+  sw.js                       offline cache (VERSION stays 'dev'; the deploy build stamps it)
 src/fresh.js                  live trivia from Open Trivia DB: convert, validate, cache (Worker only)
 src/worker.js                 routes and the SQLite-backed Room Durable Object (WebSocket Hibernation)
 test/                         unit tests (node:test);  test/e2e/room.e2e.mjs  plays a room over real sockets, with a late
@@ -50,7 +50,7 @@ The Host's lobby asks `GET /api/fresh` in the background and adds up to 10 extra
 npm run dev       # wrangler dev --local, then open http://localhost:8787
 npm test          # unit tests
 npm run e2e       # needs `npm run dev` running; BASE=http://localhost:8787 by default
-npm run stamp     # after ANY change in public/: rewrites VERSION in public/sw.js (a stale stamp fails npm test)
+# no stamp step: VERSION stays 'dev' in public/sw.js and the deploy build (scripts/stamp-assets.mjs, run by wrangler) stamps dist/public/sw.js
 ```
 
 Do not deploy from here without the go-ahead; see `AGENTS.md` at the repo root.

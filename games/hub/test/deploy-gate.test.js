@@ -49,8 +49,9 @@ test('deploy gate: build-deploy has no bypass flag or env switch, and runs the g
   assert.match(src, /Deploy file NOT written: \$\{gate\.fail\} test\(s\) failed/);
   assert.ok(!/process\.env|--skip|--force|--no-test/.test(src));
 });
-test('deploy gate: build-deploy refuses a stale sw.js (checked after the gate, before writing)', () => {
+test('deploy gate: build-deploy stamps sw.js and refuses a missing placeholder (checked after the gate, before writing)', () => {
   const src = fs.readFileSync(path.join(REPO, 'scripts', 'build-deploy.mjs'), 'utf8');
-  assert.ok(src.indexOf('swVersion() !== computeVersion()') > src.indexOf('runGate('));
-  assert.ok(src.indexOf('swVersion() !== computeVersion()') < src.indexOf('writeFileSync'));
+  assert.ok(src.indexOf('stampAssets(') > src.indexOf('runGate('));
+  assert.ok(src.indexOf('stampAssets(') < src.indexOf('writeFileSync'));
+  assert.ok(src.indexOf('stampAssets(') < src.indexOf('workerCode('));
 });

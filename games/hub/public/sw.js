@@ -3,8 +3,8 @@
 // - No forced reloads on update (hub-local change; keep it if make-pwa regenerates this file: test/sw-noreload.test.js).
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
-// VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'c61eaab566';
+// VERSION stays 'dev' here: the deploy build (scripts/stamp-assets.mjs) stamps a content hash into dist/public/sw.js.
+const VERSION = 'dev';
 const PREFIX = 'game-night-home-';
 const CACHE = PREFIX + VERSION;
 
