@@ -73,6 +73,14 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Look at what you ship: open every screenshot you cite, say what you did not view, and never report "checks pass" as "it looks right".
 - Worktrees: work in your own `git worktree` and never in the main checkout. Finished worktrees move to a timestamped `.backups/` folder outside the repo; they are never deleted.
 
+## Requirements ledger
+
+`docs/requirements.json` lists every standing rule and owner ask (view: `docs/requirements.md`), with the check that enforces it, or an honest `gap` or `manual`.
+
+- Every new owner ask or standing rule gets an entry in the same change: `node scripts/requirements.mjs --add "<rule>" --source "owner ask <date>" --check <path>`, then `npm run build-requirements`. No check yet? Leave `--check` out and it is recorded as a gap.
+- `npm run check-requirements` (part of `precheck` and the CI `quick` job) fails on a malformed entry, an `enforced` entry whose check path is missing, or a stale `.md`.
+- Do not mark a game ready, and do not flip it visible in the hub, until the PR's Done checklist (`.github/pull_request_template.md`) is filled in: ledger IDs touched, what you viewed live (phone, laptop, TV, dark, rules source), and what you did not verify.
+
 ## Run and test
 
 Each app has its own scripts. Read that app's `package.json` and README first. For example, in `games/hub`:
