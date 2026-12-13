@@ -13,7 +13,7 @@ button, input { font: inherit; color: inherit; }
 :focus-visible { outline: var(--line) solid var(--accent); outline-offset: 3px; }
 
 /* The shared top bar (ds/css/chrome.css) sits above; the page title and its one primary action open the page. */
-.skip { position: absolute; left: var(--s2); top: var(--s2); z-index: 100; transform: translateY(-200%); background: var(--ink); color: var(--bg); padding: var(--s2) var(--s3); border-radius: var(--r-control); }
+.skip { position: absolute; left: var(--s2); top: var(--s2); z-index: 100; transform: translateY(-200%); display: inline-flex; align-items: center; min-height: 44px; background: var(--ink); color: var(--bg); padding: var(--s2) var(--s3); border-radius: var(--r-control); }
 .skip:focus { transform: none; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin: 0 0 var(--s5); }
 .title { margin: 0; white-space: nowrap; font-size: var(--fs-title1); line-height: var(--lh-title1); font-weight: var(--w-heavy); letter-spacing: var(--tr-title1); }
