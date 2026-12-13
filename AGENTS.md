@@ -15,6 +15,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - `games/<name>/`: party games. Each has its own `wrangler.jsonc` and deploys from its own folder with `npx wrangler deploy`. `games/hub` is the Game Night front page. Folders with only a README are placeholders.
 - `sites/<name>/`: other websites (reelmap, nyc-trains, promise-tracker, sites-hub).
 - `packages/nk-design-system`: the shared design language for the sites.
+- `packages/card-table`: the shared card-table kit (deck, seeded shuffle, piles, turns, undo log, pass-the-phone curtain, scoring interface, card rendering). Plain ES modules, no dependencies; see its README and `demo/`.
 - `packages/foundation`: the one token set and shared components (type scale, 52px controls, search, text pages, 404) behind both the games' kit and the sites' design system. Edit it, run `npm run sync-foundation`, then `npm run sync-kit` and `npm run sync-ds`.
 - `archive/<name>/`: apps that are no longer live, kept with their history (Black Aces). Not deployed, tested or checked.
 - Root `package.json` is an npm workspace over `games/*`, `sites/*` and `packages/*`.
