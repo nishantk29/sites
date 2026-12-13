@@ -123,3 +123,15 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 
 .dt--sum th,.dt--sum td{padding:var(--s2) var(--s3)}
 .dt--sum td,.dt--sum thead th:not(:first-child){text-align:right}
+
+/* Phones: the summary becomes one card per plant, with the markets in two columns; from 760px it stays a table. */
+@media (max-width:760px){
+  .dt--sum{border:0;background:none}
+  .dt--sum thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .dt--sum tbody{display:grid;gap:var(--s4)}
+  .dt--sum tr{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) var(--s4);border:var(--line) solid var(--ink);background:var(--surface);border-radius:var(--r-control);padding:var(--s3) var(--s4)}
+  .dt--sum tbody th{grid-column:1/-1;border:0;padding:0;text-align:left}
+  .dt--sum td{border:0;padding:0;text-align:left}
+  .dt--sum td::before{content:attr(data-label);display:block;font-size:var(--fs-sub);color:var(--ink-2);font-weight:var(--w-regular)}
+}
+.method a{display:inline-flex;align-items:center;min-height:var(--tap)}
