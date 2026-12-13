@@ -8,11 +8,16 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
     --f-bg:#111113;
     --f-ink:#F3F4F6;
     color-scheme:dark;
   }
+}
+:root[data-theme="dark"]{
+  --f-bg:#111113;
+  --f-ink:#F3F4F6;
+  color-scheme:dark;
 }
 
 /* Type scale: 15 / 17 / 20 / 22 / 28 / 40 / 64. Controls are 52px tall with a 3px border and 4px radius. */
