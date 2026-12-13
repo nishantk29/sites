@@ -52,6 +52,10 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <div class="app">
 <section class="panel" aria-labelledby="likes-title">
   <h2 class="panel__title" id="likes-title">What you like</h2>
+  <div class="account" id="account">
+    <p class="hint mode" id="mode-note">Checking for Trakt.</p>
+    <div class="actions" id="account-actions"></div>
+  </div>
   <div class="nk-field">
     <label for="q">Add a movie or show you like</label>
     <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="search-help" placeholder="Start typing a title">
@@ -62,6 +66,10 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <div class="starters" id="starters" hidden>
     <p class="hint">Not sure? Try one of these.</p>
     <ul class="starters__list" id="starters-list"></ul>
+  </div>
+  <div id="trakt-likes-box" hidden>
+    <h3 class="panel__sub">Rated 8 or higher on Trakt</h3>
+    <ul class="likes likes--plain" id="trakt-likes"></ul>
   </div>
   <h3 class="panel__sub" id="liked-title">Your likes</h3>
   <p class="hint" id="likes-empty">Nothing yet. Add a title above and the picks appear on this page.</p>
@@ -74,10 +82,10 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     <legend>Show me</legend>
     <div class="choice-row" id="type-row"></div>
   </fieldset>
-  <p class="hint mode" id="mode-note">Checking for live data.</p>
 </section>
 <section class="panel" aria-labelledby="picks-title">
   <h2 class="panel__title" id="picks-title" tabindex="-1">Your picks</h2>
+  <p class="hint" id="picks-intro" hidden></p>
   <p class="hint" id="picks-empty">Add at least one title you like and your picks show up here.</p>
   <p class="hint" id="picks-error" hidden></p>
   <ol class="picks" id="picks"></ol>
@@ -93,7 +101,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
       <button type="button" class="nk-btn nk-btn--secondary" id="send-btn" hidden>Send with another app</button>
     </div>
   </div>
-  <p class="hint tmdb" id="tmdb-note" hidden>This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
+  <p class="hint trakt-note" id="trakt-note" hidden>Powered by <a href="https://trakt.tv">Trakt</a>. Watch Next is not affiliated with or endorsed by Trakt.</p>
 </section>
 </div>
 <p class="visually-hidden" id="live" role="status"></p>

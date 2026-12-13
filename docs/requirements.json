@@ -669,30 +669,30 @@
     },
     {
       "id": "R-075",
-      "rule": "Watch Next ranking is a pure, unit-tested module: likes, mood and type change the order, a thumbs down re-ranks, every pick has one or two plain reasons",
+      "rule": "Watch Next's ranking is Trakt's own (recommendations and related lists); the client only merges, filters by mood and type, hides and explains, in a pure unit-tested module",
       "source": "owner ask 2026-12-13 (recommendations site)",
       "scope": "sites/watch-next",
-      "check": "sites/watch-next/test/recommend.test.mjs",
+      "check": "sites/watch-next/test/picks.test.mjs",
       "status": "enforced",
       "note": ""
     },
     {
       "id": "R-076",
-      "rule": "Watch Next has a hand-written sample list of at least 300 titles (our own one-line descriptions, no scraped data) and works with no API key",
+      "rule": "Watch Next works with no keys on a small hand-written demo list (about 30 titles, our own descriptions) and says 'Demo mode'",
       "source": "owner ask 2026-12-13 (recommendations site)",
       "scope": "sites/watch-next",
-      "check": "sites/watch-next/test/data.test.mjs",
+      "check": "sites/watch-next/test/picks.test.mjs",
       "status": "enforced",
       "note": ""
     },
     {
       "id": "R-077",
-      "rule": "Watch Next live mode goes through the Worker with the secret TMDB_READ_ACCESS_TOKEN, never in the repo or browser, only three fixed API routes, and shows the TMDB notice only when live",
+      "rule": "Watch Next signs in with Trakt OAuth in the Worker: TRAKT_CLIENT_ID and TRAKT_CLIENT_SECRET are Worker secrets, the session is an encrypted HttpOnly cookie, only fixed API routes exist, and Trakt's version and key headers are sent",
       "source": "owner ask 2026-12-13 (recommendations site)",
       "scope": "sites/watch-next",
       "check": "sites/watch-next/test/worker.test.mjs",
       "status": "enforced",
-      "note": "Live mode untested against real TMDB (owner creates the key). TMDB logo not added yet; their terms require it before live."
+      "note": "Not tested against the real Trakt API (the owner creates the app and secrets). The Trakt logo and brand rules were not checked."
     },
     {
       "id": "R-078",

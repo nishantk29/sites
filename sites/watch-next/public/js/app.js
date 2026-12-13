@@ -1,21 +1,23 @@
-// Watch Next: the page. Ranking is in recommend.js; this file reads the page, keeps your likes and draws the lists.
+// Watch Next: the page. The ranking is Trakt's; picks.js merges and filters what Trakt returns; this file reads the page, keeps your likes and draws the lists.
 // Every title comes from data, so text goes in with textContent, never innerHTML.
-import { recommend, searchTitles, shareText, MOODS, MAX_LIKES } from './recommend.js';
-import { TITLES } from './titles.js';
+import { buildPicks, shareText, MOODS, MAX_LIKES } from './picks.js';
+import { DEMO, demoRelated, searchDemo } from './demo.js';
 
 const $ = (id) => document.getElementById(id);
 const MOOD_LABELS = [['any', 'Any'], ...MOODS.map((m) => [m, m[0].toUpperCase() + m.slice(1)])];
 const TYPE_LABELS = [['both', 'Movies and shows'], ['movie', 'Movies'], ['show', 'Shows']];
 const STARTERS = ['Heat', 'Paddington 2', 'Severance'];
+// mode: 'demo' (no Trakt keys), 'public' (Trakt on, not signed in), 'user' (signed in)
 
-const state = { live: false, likes: [], hidden: [], mood: 'any', type: 'both', pool: [], poolKey: '', matches: [], poolError: '' };
+const state = { mode: 'demo', user: '', likes: [], hidden: [], mood: 'any', type: 'both', sources: [], sourceKey: '', me: null, trending: [], matches: [], poolError: '' };
+const live = () => state.mode !== 'demo';
 let memory = null;
 
 function el(tag, text, cls) { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; }
 function say(msg) { $('live').textContent = ''; setTimeout(() => { $('live').textContent = msg; }, 30); }
 
 // ---- saved on this device only ----
-const key = () => `watchnext:v1:${state.live ? 'live' : 'sample'}`;
+const key = () => `watchnext:v2:${live() ? 'trakt' : 'demo'}`;
 function load() {
   let raw = null;
   try { raw = localStorage.getItem(key()); } catch { raw = memory; }
@@ -46,7 +48,6 @@ function buildChoices(rowId, name, options, current, onPick) {
 }
 
 const meta = (t) => [t.year || null, t.type === 'show' ? 'Show' : 'Movie', t.genres.join(', ')].filter(Boolean).join(' · ');
-const candidates = () => (state.live ? state.pool : TITLES);
 
 // ---- search ----
 let searchTimer = 0, searchSeq = 0;
@@ -56,15 +57,15 @@ async function runSearch() {
   const status = $('search-status');
   if (!q) { state.matches = []; status.textContent = ''; return drawMatches(); }
   const exclude = state.likes.map((l) => l.id);
-  if (!state.live) {
-    state.matches = searchTitles(TITLES, q, { exclude });
-    status.textContent = state.matches.length ? `${state.matches.length} found. Tap one to add it.` : `No title called "${q}" in the sample list. Try another spelling or a shorter word.`;
+  if (!live()) {
+    state.matches = searchDemo(q, { exclude });
+    status.textContent = state.matches.length ? `${state.matches.length} found. Tap one to add it.` : `No title called "${q}" in the demo list. Try another spelling or a shorter word.`;
     return drawMatches();
   }
   if (q.length < 2) { status.textContent = 'Keep typing.'; return; }
   status.textContent = 'Searching.';
   try {
-    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&type=both`);
+    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
     if (!res.ok) throw new Error('bad');
     const data = await res.json();
     if (seq !== searchSeq) return;
@@ -119,7 +120,7 @@ function removeLike(t) {
 function drawLikes() {
   const ul = $('likes');
   ul.replaceChildren();
-  $('likes-empty').hidden = state.likes.length > 0;
+  $('likes-empty').hidden = state.likes.length > 0 || !!state.me?.likes.length;
   for (const t of state.likes) {
     const li = el('li', undefined, 'like');
     const text = el('span', undefined, 'like__text');
@@ -131,13 +132,16 @@ function drawLikes() {
     li.append(text, b);
     ul.append(li);
   }
-  $('starters').hidden = state.live || state.likes.length > 0;
+  $('starters').hidden = live() || state.likes.length > 0;
+  $('trakt-likes-box').hidden = !(state.me && state.me.likes.length);
+  const tl = $('trakt-likes'); tl.replaceChildren();
+  for (const t of state.me?.likes || []) { const li = el('li', undefined, 'like'); const text = el('span', undefined, 'like__text'); text.append(el('span', t.title, 'like__title'), el('span', meta(t), 'like__meta')); li.append(text); tl.append(li); }
 }
 function drawStarters() {
   const ul = $('starters-list');
   ul.replaceChildren();
   for (const name of STARTERS) {
-    const t = TITLES.find((x) => x.title === name);
+    const t = DEMO.find((x) => x.title === name);
     if (!t) continue;
     const li = el('li');
     const b = el('button', name, 'nk-btn nk-btn--secondary');
@@ -163,14 +167,18 @@ function icon(kind) {
   return svg;
 }
 function picksNow() {
-  return recommend({ likes: state.likes, candidates: candidates(), hidden: state.hidden, mood: state.mood, type: state.type, limit: 12 });
+  const sources = state.sources.length ? state.sources : (state.mode === 'public' && !state.likes.length ? [{ kind: 'trending', items: state.trending }] : []);
+  return buildPicks({ sources, likes: state.likes, watched: state.me?.watched || [], hidden: state.hidden, mood: state.mood, type: state.type, limit: 12 });
 }
 let lastPicks = [];
 function drawPicks(focusIndex) {
   const ol = $('picks');
   ol.replaceChildren();
-  const hasLikes = state.likes.length > 0;
+  const hasLikes = state.likes.length > 0 || state.mode === 'user' || (state.mode === 'public' && state.trending.length > 0);
   const picks = hasLikes ? picksNow() : [];
+  const intro = $('picks-intro');
+  intro.hidden = !(state.mode === 'public' && !state.likes.length && picks.length);
+  intro.textContent = 'Trending on Trakt right now. Add a title you like, or sign in, to get picks for you.';
   lastPicks = picks;
   $('picks-empty').hidden = hasLikes && !state.poolError;
   $('picks-empty').textContent = hasLikes ? 'No picks match yet. Try the mood "Any" or add another title you like.' : 'Add at least one title you like and your picks show up here.';
@@ -216,13 +224,14 @@ function drawPicks(focusIndex) {
 function hidePick(t, index) {
   state.hidden.push(t);
   save();
+  if (state.mode === 'user') fetch('/api/hide', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: t.id }) }).catch(() => {});
   say(`Hid ${t.title}. Your picks are updated.`);
   drawPicks(index);
 }
 
 // ---- share ----
 function fillShare() {
-  $('share-text').value = shareText({ likes: state.likes, picks: lastPicks, mood: state.mood, type: state.type, url: location.origin + '/' });
+  $('share-text').value = shareText({ likes: state.likes.length ? state.likes : (state.me?.likes || []), picks: lastPicks, mood: state.mood, type: state.type, url: location.origin + '/' });
 }
 function toggleShare() {
   const box = $('share-box');
@@ -237,37 +246,68 @@ async function copyShare() {
   catch { $('share-text').focus(); $('share-text').select(); say('Could not copy for you. The text is selected, so copy it from your keyboard.'); }
 }
 
-// ---- pool for live mode ----
-async function refreshPool() {
-  if (!state.live) return;
-  const ids = state.likes.slice(0, 5).map((l) => l.id);
-  const k = ids.join(',');
-  if (!ids.length) { state.pool = []; state.poolKey = ''; return; }
-  if (k === state.poolKey) return;
+// ---- the lists Trakt returned ----
+async function api(path) {
+  const res = await fetch(path);
+  if (!res.ok) { const e = new Error('bad'); e.status = res.status; throw e; }
+  return res.json();
+}
+async function refreshSources() {
+  state.poolError = '';
+  if (state.mode === 'demo') { state.sources = state.likes.map((l) => ({ kind: 'demo', like: l, items: demoRelated(l) })); return; }
   try {
-    const res = await fetch(`/api/pool?likes=${encodeURIComponent(k)}`);
-    if (!res.ok) throw new Error('bad');
-    state.pool = (await res.json()).results;
-    state.poolKey = k;
-    state.poolError = '';
-  } catch { state.poolError = 'Live picks are not available right now. Try again in a moment.'; }
+    const sources = [];
+    if (state.mode === 'user') {
+      if (!state.me) state.me = await api('/api/me');
+      sources.push({ kind: 'rec', items: state.me.recommended });
+      for (const r of state.me.related) sources.push({ kind: 'related', like: r.like, items: r.items });
+    } else if (!state.trending.length) state.trending = (await api('/api/trending')).results;
+    const ids = state.likes.slice(0, 5).map((l) => l.id).join(',');
+    if (ids) {
+      const lists = (await api(`/api/related?ids=${ids}`)).lists;
+      for (const l of lists) sources.push({ kind: 'related', like: state.likes.find((x) => x.id === l.from), items: l.items });
+    }
+    state.sources = sources;
+  } catch (e) {
+    state.sources = [];
+    state.poolError = e.status === 401 ? 'Your Trakt sign-in ended. Sign in again.' : e.status === 429 ? 'Trakt asked us to slow down. Try again in a minute.' : 'Trakt did not answer. Try again in a moment.';
+  }
 }
 
 let renderSeq = 0;
 async function render() {
   const seq = ++renderSeq;
   drawLikes(); drawMatches();
-  await refreshPool();
+  await refreshSources();
   if (seq !== renderSeq) return;
+  drawLikes();
   drawPicks();
 }
 
-function setMode(live) {
-  state.live = live;
-  $('mode-note').textContent = live ? 'Live data from TMDB.' : 'Sample data: a list of about 400 titles written by hand. Live search turns on when the site has a TMDB key.';
-  $('mode-note').dataset.mode = live ? 'live' : 'sample';
-  $('tmdb-note').hidden = !live;
-  document.documentElement.dataset.mode = live ? 'live' : 'sample';
+function drawAccount() {
+  const note = $('mode-note'), box = $('account-actions');
+  box.replaceChildren();
+  const button = (label, onClick, href) => {
+    const b = href ? el('a', label, 'nk-btn nk-btn--secondary') : el('button', label, 'nk-btn nk-btn--secondary');
+    if (href) b.href = href; else { b.type = 'button'; b.addEventListener('click', onClick); }
+    box.append(b);
+  };
+  if (state.mode === 'demo') {
+    note.textContent = 'Demo mode: a list of 30 titles written by hand. Search, picks and Trakt sign-in turn on when the site has its Trakt keys.';
+  } else if (state.mode === 'public') {
+    note.textContent = 'Not signed in. Sign in with Trakt for picks made from your own history, or just add titles you like.';
+    button('Sign in with Trakt', null, '/auth/login');
+  } else {
+    note.textContent = `Signed in to Trakt${state.user ? ` as ${state.user}` : ''}.`;
+    button('Sign out', async () => { await fetch('/auth/logout', { method: 'POST' }).catch(() => {}); state.me = null; setMode('public'); start(); });
+  }
+  note.dataset.mode = state.mode;
+  $('trakt-note').hidden = !live();
+  document.documentElement.dataset.mode = state.mode;
+}
+function setMode(mode, user = '') {
+  state.mode = mode; state.user = user; state.sources = []; state.me = null;
+  drawAccount();
 }
 function start() {
   load();
@@ -277,7 +317,7 @@ function start() {
   render();
 }
 
-$('q').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, state.live ? 250 : 60); });
+$('q').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, live() ? 250 : 60); });
 $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); runSearch().then(() => { if (state.matches[0]) addLike(state.matches[0], true); }); } });
 $('share-btn').addEventListener('click', toggleShare);
 $('copy-btn').addEventListener('click', copyShare);
@@ -287,9 +327,11 @@ if (navigator.share) {
   $('send-btn').addEventListener('click', () => { fillShare(); navigator.share({ text: $('share-text').value }).catch(() => {}); });
 }
 
-setMode(false);
+setMode('demo');
 start();
-fetch('/api/status').then((r) => (r.ok ? r.json() : { live: false })).then((s) => {
-  if (s.live) { setMode(true); state.pool = []; state.poolKey = ''; start(); }
+const flag = new URLSearchParams(location.search).get('signin');
+if (flag) { $('live').textContent = flag === 'failed' ? 'Trakt sign-in did not finish. Try again.' : ''; history.replaceState(null, '', '/'); }
+fetch('/api/status').then((r) => (r.ok ? r.json() : { configured: false })).then((s) => {
+  if (s.configured) { setMode(s.signedIn ? 'user' : 'public', s.user || ''); start(); }
 }).catch(() => {});
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});

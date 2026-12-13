@@ -1,6 +1,6 @@
 // Offline cache so the picker works with no signal. Keep VERSION as 'dev' here: the deploy build (scripts/stamp-assets.mjs) stamps a content hash into dist/public/sw.js.
 const VERSION = 'dev';
-const FILES = ['/', '/help/', '/site.css', '/js/app.js', '/js/recommend.js', '/js/titles.js', '/js/titles-movies.js', '/js/titles-shows.js', '/ds/css/tokens.css', '/ds/css/base.css', '/ds/css/components.css', '/ds/css/chrome.css', '/ds/js/egg.js', '/ds/fonts/geist-var.woff2', '/ds/fonts/instrument-serif-400.woff2', '/favicon.svg', '/favicon-dark.svg', '/manifest.webmanifest'];
+const FILES = ['/', '/help/', '/site.css', '/js/app.js', '/js/picks.js', '/js/demo.js', '/ds/css/tokens.css', '/ds/css/base.css', '/ds/css/components.css', '/ds/css/chrome.css', '/ds/js/egg.js', '/ds/fonts/geist-var.woff2', '/ds/fonts/instrument-serif-400.woff2', '/favicon.svg', '/favicon-dark.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

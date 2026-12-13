@@ -26,7 +26,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 })();</script><!-- /nk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Help and FAQ - Watch Next</title>
-<meta name="description" content="How Watch Next works and where its titles come from.">
+<meta name="description" content="How Watch Next works, how Trakt sign-in works, and how to set it up.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
@@ -46,24 +46,32 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <main id="main" class="nk-textpage">
 <h1>Help and FAQ</h1>
 <section class="nk-textpage__section"><h2>What is this?</h2>
-<p>Name a few movies or shows you like. Watch Next ranks other titles by how much they have in common with yours, and tells you why in a short line.</p></section>
+<p>Watch Next finds movies and shows to watch. The picks come from Trakt, which keeps lists of what people watch and rate. Name a few titles you like, or sign in with Trakt, and every pick says why it is there.</p></section>
 <section class="nk-textpage__section"><h2>How do I use it?</h2>
 <ol>
 <li>Type a title in the search box and tap it to add it to your likes. Add up to 8.</li>
-<li>Pick a mood: any, cozy, tense, funny or epic.</li>
+<li>Pick a mood: any, cozy, tense, funny or epic. Trakt has no moods, so this filters by genre.</li>
 <li>Choose movies, shows or both.</li>
 <li>Read your picks. Each one has up to two reasons, like "Shares Crime and Drama with Heat".</li>
-<li>Tap <strong>Hide</strong> on a pick you do not want. It goes away and the list re-ranks, so titles that look like it drop down.</li>
+<li>Tap <strong>Hide</strong> on a pick you do not want. It goes away. When you are signed in, Trakt hides it from your recommendations too.</li>
 <li>Tap <strong>Like</strong> to add a pick to your likes. Tap <strong>Share list</strong> to copy your list as text.</li>
 </ol></section>
+<section class="nk-textpage__section"><h2>What happens when I sign in?</h2>
+<p>Tap <strong>Sign in with Trakt</strong> and approve the request on trakt.tv. Then the picks are Trakt's own recommendations for you, plus titles related to the ones you rated 8 or higher. Titles you have already watched are left out. Your ratings and watchlist are read and never changed, except that hiding a pick asks Trakt to stop recommending it. Tap <strong>Sign out</strong> to leave. You never give this site your Trakt password.</p></section>
 <section class="nk-textpage__section"><h2>How are picks ranked?</h2>
-<p>Mostly by shared genres with your likes. The mood you choose pushes matching titles up and others down. When a title has a rating, a high one helps a little. Hidden titles push similar ones down. There is no hidden popularity boost and nothing is sponsored.</p></section>
-<section class="nk-textpage__section"><h2>What is sample data?</h2>
-<p>Without a live key the site uses a list of about 400 titles written by hand for this site. It is a small list, so some titles you know will be missing. The page says "Sample data" when it is in this mode. Years and genres are plain facts and may have small mistakes.</p></section>
-<section class="nk-textpage__section"><h2>What is live mode?</h2>
-<p>When the site's owner adds a TMDB key, search and picks come from TMDB instead, and the page shows the TMDB notice. Your likes are sent to the site's server only to look up similar titles. Nothing is stored there.</p></section>
+<p>By Trakt. Without signing in, a pick is on the list because Trakt lists it as related to a title you added. The mood and type filters, your hidden titles and the reasons are added here. Nothing is sponsored.</p></section>
+<section class="nk-textpage__section"><h2>What is demo mode?</h2>
+<p>If the site has no Trakt keys yet, it shows a demo with 30 titles written by hand, and the page says "Demo mode". Search covers only those titles and there is no sign-in.</p></section>
 <section class="nk-textpage__section"><h2>Where is my list saved?</h2>
-<p>On this device only, in your browser. Clearing your browser data removes it. There is no account.</p></section>
+<p>The titles you add and hide are saved on this device only, in your browser. When you sign in, the site keeps your Trakt sign-in in a cookie that scripts cannot read. There is no account here.</p></section>
+<section class="nk-textpage__section"><h2>Setting up Trakt (for the site's owner)</h2>
+<ol>
+<li>Sign in at trakt.tv and open trakt.tv/oauth/applications, then choose New application.</li>
+<li>Set the redirect URI to https://watchnext.hatethespurs.com/auth/callback and save.</li>
+<li>In the sites/watch-next folder, run <code>npx wrangler secret put TRAKT_CLIENT_ID</code> and paste the client ID at the prompt.</li>
+<li>Run <code>npx wrangler secret put TRAKT_CLIENT_SECRET</code> and paste the client secret at the prompt.</li>
+</ol>
+<p>Nothing is committed or deployed with the keys. The page switches out of demo mode by itself.</p></section>
 <section class="nk-textpage__section"><h2>Where can I watch something?</h2>
 <p>Watch Next does not know. Reelmap shows which streaming services carry a title in each country.</p></section>
 </main>

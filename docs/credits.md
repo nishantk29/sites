@@ -500,11 +500,15 @@ The layout follows Last Letter, which is first-party. The design-system copy in 
 
 Inspired by:
 
-- None recorded.
+- [kud/mcp-trakt (MIT): which Trakt API v2 endpoints cover recommendations, related titles, ratings, watched and watchlist](https://github.com/kud/mcp-trakt) (library)
+- [hmoghani/trakt-ai: how a single-page app uses Trakt API v2 (no licence file, so no code copied)](https://github.com/hmoghani/trakt-ai) (library)
+- [aayushrautela/trakt-ai-recommendation-engine: how Trakt history can drive recommendations (no code copied)](https://github.com/aayushrautela/trakt-ai-recommendation-engine) (library)
+- [swack-tools/trakt-ai-plugin (GPL-3.0): endpoint coverage only, no code copied](https://github.com/swack-tools/trakt-ai-plugin) (library)
 
 Reused code, fonts and data:
 
+- [Trakt API v2 (data, sign-in and recommendations, live mode)](https://trakt.docs.apiary.io), Trakt API terms. Files: `src/worker.js`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
-This site uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. TMDB data appears only in live mode, when the site's owner has set a TMDB key; without one the site uses a sample list of titles written by hand for this site (title, year, genres, mood and a one-line description in our own words). Needs the owner's review: the TMDB logo is not added yet.
+Recommendations, related titles, ratings, watch history and search come from the Trakt API; sign-in is Trakt OAuth, handled by this site's Worker, which keeps the client secret. Watch Next is not affiliated with or endorsed by Trakt. Without Trakt keys the site runs a demo with 30 titles written by hand (our own one-line descriptions). The projects under 'inspired by' were read for how they call the Trakt API; no code was copied from any of them, because only one has a permissive licence file and its tools are not code we needed. Needs the owner's review: the Trakt brand and logo guidelines.
