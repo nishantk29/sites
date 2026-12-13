@@ -183,11 +183,12 @@ function cardNode(card, { selected = false, state = '', onTap = null } = {}) {
 
 // Place the fan from the box's real width. Runs on load and on every resize, so phone, tablet and laptop all get a layout that
 // keeps every card's exposed strip at 44px or more (wrapping onto a second row rather than squeezing).
+const ROW_GAP = 24; // a lifted (selected) card must clear the row above it
 function placeFan(box, nodes) {
   const width = box.clientWidth;
   if (!width) return;
   const cw = parseFloat(getComputedStyle(box).getPropertyValue('--ew-cw')) || 72;
-  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw });
+  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw, rowGap: ROW_GAP });
   box.style.height = `${layout.height}px`;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];

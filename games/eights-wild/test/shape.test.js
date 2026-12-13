@@ -50,3 +50,22 @@ test('wears the kit top bar and footer, and builds home from the kit template', 
   assert.match(read('public/js/app.js'), /homeHtml\(\{/);
   for (const fn of ['savedGame', 'backStack', 'guardLeave', 'mountMenu']) assert.match(read('public/js/app.js'), new RegExp(`\\b${fn}\\(`), fn);
 });
+
+test('regression: native selects get a real 52px height (WebKit ignores min-height on them)', () => {
+  assert.match(read('public/styles.css'), /\.ew-input,\.ew-select\{[^}]*\bheight:52px/);
+});
+
+test('regression: a lifted selected card clears the row above it', () => {
+  const css = read('public/styles.css');
+  const lift = Number(/\.ew-card\.ct-card--selected\{[^}]*translateY\(-(\d+)px\)/.exec(css)?.[1]);
+  const gap = Number(/const ROW_GAP = (\d+)/.exec(read('public/js/app.js'))?.[1]);
+  assert.ok(lift > 0 && gap >= lift + 3 + 4, `row gap ${gap} must exceed lift ${lift} plus the 3px outline`);
+  assert.match(read('public/js/app.js'), /rowGap: ROW_GAP/);
+});
+
+test('regression: help says a starting eight is buried, as RULES.md does', () => {
+  const help = read('public/help.html');
+  assert.match(help, /buried at the bottom of the stock/);
+  assert.doesNotMatch(help, /its own suit is the one in play/);
+  assert.match(read('RULES.md'), /buried at the bottom of the stock/);
+});
