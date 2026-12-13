@@ -6,7 +6,6 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cmapCodepoints } from './woff2-lib.mjs';
-import { computeVersion, swVersion } from '../scripts/sw-version.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PUB = join(ROOT, 'public');
@@ -99,10 +98,10 @@ test('names and clue text are put on the page as text, never as HTML', () => {
   }
 });
 
-test('offline and install: manifest, icon, service worker stamp matches public/, API and sockets never cached', () => {
+test('offline and install: manifest, icon, service worker keeps the build-time stamp placeholder, API and sockets never cached', () => {
   const m = JSON.parse(read('manifest.webmanifest'));
   assert.equal(m.display, 'standalone'); assert.equal(m.start_url, '/'); assert.ok(m.icons.length);
-  assert.equal(swVersion(PUB), computeVersion(PUB), 'public/sw.js is stale: run npm run stamp');
+  assert.match(read('sw.js'), /^const VERSION = 'dev';$/m, "public/sw.js keeps the 'dev' placeholder; the deploy build stamps it (scripts/stamp-assets.mjs)");
   const sw = read('sw.js');
   assert.match(sw, /\/api\//); assert.match(sw, /\/ws\//);
   for (const f of ['/js/app.js', '/js/engine.js', '/js/room.js', '/js/content.js', '/fonts/geist-var.woff2']) assert.ok(sw.includes(`'${f}'`), f);

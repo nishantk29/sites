@@ -137,3 +137,11 @@ test('both game deploy workflows check the served sw.js for a real stamp after d
     assert.ok(src.indexOf('- name: Service-worker stamp check') > src.indexOf('wrangler@'), `${wf}: the check runs after the deploy`);
   }
 });
+
+test('the hub workflow checks the served sw.js for hub-<10 hex> after deploying, and the hub build embeds the stamped copy', () => {
+  const src = readFileSync(join(root, '.github/workflows/deploy-hub.yml'), 'utf8');
+  assert.match(src, /- name: Service-worker stamp check\n/);
+  assert.ok(src.includes("want=\"^const VERSION = 'hub-[0-9a-f]{10}';\""));
+  assert.ok(src.indexOf('- name: Service-worker stamp check') > src.indexOf('wrangler@'));
+  assert.match(readFileSync(join(root, 'games/hub/scripts/build-deploy.mjs'), 'utf8'), /workerCode\('dist\/public'\)/);
+});

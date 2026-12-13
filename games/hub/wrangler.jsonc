@@ -12,8 +12,10 @@
     { "pattern": "gamenight.hatethespurs.com", "custom_domain": true },
     { "pattern": "games.hatethespurs.com", "custom_domain": true }
   ],
+  // The service-worker version is stamped at build time into dist/public (scripts/stamp-assets.mjs), never committed.
+  "build": { "command": "node ../../scripts/stamp-assets.mjs", "watch_dir": ["./public"] },
   "assets": {
-    "directory": "./public",
+    "directory": "./dist/public",
     "binding": "ASSETS",
     "run_worker_first": true
   }

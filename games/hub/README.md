@@ -19,7 +19,7 @@ Game Night is the home page for a set of party and board-game companion apps tha
 
 ## Helper tools
 
-Each entry in `public/games.js` has a `kind`: `"game"` puts it on the games shelf (and in the filters, the count line and "Pick a game"), and `"helper"` puts it on the Helper tools shelf under the games. A helper may also set `kicker`, a short line such as "Helper tool for Brass: Birmingham" that shows on its box. Both shelves use the same box template (`box()` in `public/shelf.js`), so a new helper tool needs only one new entry with `kind: "helper"`, then the prerender step (`node scripts/prerender-games.mjs`) and a restamp of `public/sw.js`. Helper tools stay out of the filters, the count and the pick, and hidden entries stay off both shelves.
+Each entry in `public/games.js` has a `kind`: `"game"` puts it on the games shelf (and in the filters, the count line and "Pick a game"), and `"helper"` puts it on the Helper tools shelf under the games. A helper may also set `kicker`, a short line such as "Helper tool for Brass: Birmingham" that shows on its box. Both shelves use the same box template (`box()` in `public/shelf.js`), so a new helper tool needs only one new entry with `kind: "helper"`, then the prerender step (`node scripts/prerender-games.mjs`) (no restamp needed). Helper tools stay out of the filters, the count and the pick, and hidden entries stay off both shelves.
 
 ## Unlocking hidden games
 
@@ -28,7 +28,7 @@ Last Letter, Two Truths, Table Questions and Bluff Dice are listed in `public/ga
 1. Set that game's `visible` to `true` in `public/games.js`.
 2. Run `node scripts/prerender-games.mjs` to refresh the shelf and footer markup in `public/index.html`.
 3. Update the description meta tag in `public/index.html` so it names every visible game (`test/prerender.test.js` checks this).
-4. Restamp the `VERSION` in `public/sw.js` with `computeVersion()` from `scripts/sw-version.mjs`.
+4. Nothing to restamp: `VERSION` stays `'dev'` in `public/sw.js`; the deploy build (`scripts/stamp-assets.mjs`, run by wrangler) stamps `dist/public/sw.js`.
 5. Run `npm test`. `test/brass-card.test.js` pins the exact visible list and order, so update it on purpose. Check `filter.test.js` too if the new game changes a filter's answer.
 
 A game's filter data lives in the same entry: `min` and `max` (the players it runs with; `max: null` means no upper limit), `situations` (`living-room`, `road-trip`, `dinner`, `big-group`) and `styles` (`one-phone`, `own-phones`, `secret-roles`, `no-setup`). The ids are defined in `public/shelf.js`.

@@ -35,6 +35,6 @@ npm run dev     # wrangler dev --local, for rooms; pass the phone only needs a s
 npm test
 ```
 
-After any change in `public/`, run `npm run stamp` to restamp `public/sw.js` (the test fails when it is stale).
+`VERSION` stays `'dev'` in `public/sw.js`; the deploy build (`scripts/stamp-assets.mjs`, run by wrangler) stamps a content hash into `dist/public/sw.js`. Nothing to restamp by hand.
 
 `npm run deploy` runs the tests first and will not call Wrangler if one fails. Deploy also needs `CLOUDFLARE_API_TOKEN`. Only Nishant starts a deploy.
