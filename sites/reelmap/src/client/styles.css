@@ -673,6 +673,7 @@ label.nk-search__field {
 .home-help {
   color: var(--ink-2);
 }
+.home-help a { display: inline-flex; align-items: center; min-height: var(--tap); }
 /* Three short steps under the search box: a row on a laptop, a stack on a phone. */
 .home-steps {
   display: grid;
