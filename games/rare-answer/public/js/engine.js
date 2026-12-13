@@ -4,19 +4,19 @@
 export const PROMPT_COUNT = 7;
 export const MIN_LENGTH = 2;
 export const MAX_LENGTH = 40;
-// An answer the bank does not list scores the median tier (Schooler, 30), not a rare one: otherwise typing nonsense
+// An answer the bank does not list scores the median tier (Uncommon, 30), not a rare one: otherwise typing nonsense
 // would beat every real answer. It is labelled "Not in our list" and never called a tier.
 export const UNLISTED_TIER = 3;
 export const UNLISTED_LABEL = 'Not in our list';
 
 // Points per tier. Tier 3 is also the score for an answer the bank does not list.
 export const TIERS = {
-  1: { name: 'Plankton', points: 10 },
-  2: { name: 'Familiar', points: 15 },
-  3: { name: 'Schooler', points: 30 },
+  1: { name: 'Very common', points: 10 },
+  2: { name: 'Common', points: 15 },
+  3: { name: 'Uncommon', points: 30 },
   4: { name: 'Rare', points: 60 },
-  5: { name: 'Deep cut', points: 85 },
-  6: { name: 'One in a thousand', points: 100 },
+  5: { name: 'Very rare', points: 85 },
+  6: { name: 'Extremely rare', points: 100 },
 };
 
 const ARTICLES = ['a', 'an', 'the'];
