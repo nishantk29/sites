@@ -1,0 +1,67 @@
+/* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
+   do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
+:root{
+  --f-accent:#F2C14E;
+  --f-on-accent:#111113;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#F3F4F6;
+  --f-ink:#111113;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --f-bg:#111113;
+    --f-ink:#F3F4F6;
+    color-scheme:dark;
+  }
+}
+
+/* game-only layout, using kit tokens */
+.screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
+.stack{display:grid;gap:var(--f-s3)}
+.spacer{flex:1}
+.big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
+
+/* Eights Wild: the table, the fan and the curtain. Controls are 52px with a 3px border and 4px radius; taps stay 44px or more. */
+.ew-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s5);cursor:pointer;box-shadow:none}
+.ew-btn:hover,.ew-btn:active{box-shadow:4px 4px 0 var(--f-ink)}
+.ew-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ew-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-accent)}
+.ew-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
+.ew-h2{margin:0;font-size:20px;font-weight:700}
+.ew-eyebrow{margin:0;font-size:15px}
+.ew-field{display:grid;gap:var(--f-s2);font-size:15px}
+.ew-input,.ew-select{min-height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.ew-modes,.ew-actions,.ew-suits{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
+.ew-names{display:grid;gap:var(--f-s3)}
+.ew-players{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.ew-player{display:grid;gap:var(--f-s1);min-width:120px;min-height:44px;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.ew-player--turn{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-accent)}
+.ew-player__name{font-size:17px;font-weight:700}
+.ew-player__meta{font-size:15px}
+.ew-suit,.ew-stock,.ew-message{margin:0;font-size:17px}
+.ew-message{font-weight:700}
+.ew-piles{display:flex;gap:var(--f-s4);align-items:flex-start;flex-wrap:wrap}
+.ew-top{display:grid;gap:var(--f-s2);justify-items:start}
+.ew-top .ct-card{position:relative;width:64px;height:96px}
+.ew-hand{position:relative;width:100%;max-width:640px}
+.ew-hand .ct-card{position:absolute}
+.ew-scores{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.ew-score{display:grid;grid-template-columns:1fr auto auto;gap:var(--f-s3);align-items:center;min-height:44px;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.ew-score__total{font-weight:700}
+.ew-sheet{max-width:420px;width:calc(100% - 2 * var(--f-s4));border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s5);background:var(--f-bg);color:var(--f-ink)}
+.ew-sheet::backdrop{background:rgba(0,0,0,.5)}
+.ew-curtain{align-content:center;text-align:center;justify-items:center}
+.ew-curtain .ew-btn{margin-top:var(--f-s2)}
+.ew-layout{display:grid;gap:var(--f-s5)}
+.ew-mine{display:grid;gap:var(--f-s3)}
+.ew-centre{display:grid;gap:var(--f-s3);align-content:start}
+
+@media (min-width:48rem){
+  .ew-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}
+  .ew-hand{max-width:none}
+  .ew-h1{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ew-btn{transition:none}
+}

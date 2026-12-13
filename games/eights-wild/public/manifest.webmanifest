@@ -1,0 +1,10 @@
+{
+  "name": "Eights Wild",
+  "short_name": "Eights Wild",
+  "description": "Match suit or rank, play eights wild, empty your hand first.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [{ "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
