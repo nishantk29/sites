@@ -66,7 +66,11 @@
 .method{gap:var(--s3)}
 .method a,.src,.det a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
-.note + table{margin-top:var(--s3)}
+/* Blocks of the same kind keep one gap: the sections of the page are --section-gap apart; what sits inside a section (a note and its
+   table, a heading and its table) is --card-gap apart; and every fold, market or not, is --card-gap from the next. */
+#summary,#cone,#reality{display:grid;gap:var(--card-gap)}
+.folds{display:grid;gap:var(--card-gap)}
+#markets{display:contents}
 
 .inputs{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:var(--card-pad);background:var(--surface);
   border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
