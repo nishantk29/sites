@@ -2,7 +2,8 @@
 // "Come on you Gunners" for 3 seconds. Nothing shows until it is used. Source of truth: packages/game-kit/egg.js;
 // `npm run sync-kit` copies it into each template game as public/js/egg.js, and play.js imports it (like prefetch.js).
 // Sites load it as /egg.js with a module script. Text only: no crest, no kit art, no trademarked fonts.
-// Skipped inside iframes, under reduced motion the toast still shows but nothing animates, and it never takes focus.
+// Sits just under the top bar (72px down) so it never covers the footer. Skipped inside iframes; under reduced motion the
+// toast still shows but nothing animates; it never takes focus.
 
 export const WORD = 'coyg';
 export const MESSAGE = 'Come on you Gunners';
@@ -42,11 +43,11 @@ export function wireEgg(win = globalThis, doc = win.document) {
     toast.setAttribute('aria-live', 'polite');
     toast.textContent = MESSAGE;
     Object.assign(toast.style, {
-      position: 'fixed', left: '50%', bottom: '24px', transform: 'translateX(-50%)', zIndex: '2147483000',
+      position: 'fixed', left: '50%', top: 'calc(env(safe-area-inset-top, 0px) + 72px)', transform: 'translateX(-50%)', zIndex: '2147483000',
       maxWidth: 'calc(100vw - 32px)', boxSizing: 'border-box', padding: '12px 18px', margin: '0',
       border: `3px solid ${RED}`, borderRadius: '4px', boxShadow: 'none', pointerEvents: 'none',
-      background: 'var(--f-bg, var(--paper, #fff))', color: 'var(--f-ink, var(--ink, #1b1a17))',
-      font: '600 15px/1.3 var(--f-font, system-ui, sans-serif)', textAlign: 'center',
+      background: 'var(--f-bg, var(--bg, var(--paper, #fff)))', color: 'var(--f-ink, var(--ink, #1b1a17))',
+      fontFamily: 'inherit', fontSize: '15px', fontWeight: '600', lineHeight: '1.3', textAlign: 'center',
     });
     doc.body.appendChild(toast);
     if (!reduced && typeof toast.animate === 'function') {

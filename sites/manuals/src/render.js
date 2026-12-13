@@ -1,6 +1,6 @@
 // Server-rendered pages. Plain HTML, no client JavaScript: search is a GET form and every download is a link.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
-import { header, footer, notFound as siteNotFound , THEME_HEAD } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header, footer, notFound as siteNotFound , THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 
 const SITE = 'Manuals';
 
@@ -34,7 +34,7 @@ ${THEME_HEAD}
 <a class="skip" href="#main">Skip to content</a>
 ${header({ name: SITE, help: { href: '/help', label: 'Help and FAQ' }, current })}
 ${body.startsWith('<main') ? body : `<main id="main">\n${body}\n</main>`}
-${footer({ credits: 'manuals' })}
+${footer({ credits: 'manuals' })}${EGG_SCRIPT}
 </body>
 </html>`;
 }

@@ -22,7 +22,8 @@ test('the page lists every site once, in file order, with no screenshots or scri
   assert.deepEqual(links, sites.map((s) => `https://${s.host}.hatethespurs.com/`));
   // The shared top bar carries the app icon as an <img>; the page itself has no screenshots.
   assert.doesNotMatch(html.replace(/<header class="nk-top">[\s\S]*?<\/header>/, ""), /<img /);
-  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>/, ''), /<script/); // only the shared light/dark script
+  // The shared light/dark script and the hidden 'coyg' egg module (the one footer script every site carries) are the only scripts.
+  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>/g, ''), /<script/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
 });
 

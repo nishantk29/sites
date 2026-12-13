@@ -18,6 +18,9 @@ const ds = path.resolve(root, '../../packages/nk-design-system');
 for (const dir of JSON.parse(await readFile(path.join(ds, 'package.json'), 'utf8')).files) {
   await cp(path.join(ds, dir), path.join(out, 'ds', dir), { recursive: true });
 }
+// The hidden 'coyg' egg (the shared footer loads /ds/js/egg.js). Copied at build time, never pasted into the source tree.
+await mkdir(path.join(out, 'ds', 'js'), { recursive: true });
+await cp(path.resolve(root, '../../packages/game-kit/egg.js'), path.join(out, 'ds', 'js', 'egg.js'));
 
 const result = await build({
   absWorkingDir: root,
