@@ -45,7 +45,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .card { background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); box-shadow: none; padding: var(--card-pad); }
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s2); }
 .card h2 { margin: var(--s1) 0 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); overflow-wrap: anywhere; }
-.remove:hover { background: var(--fill); }
+.remove:hover , .remove:focus-visible { background: var(--fill); }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin: var(--s1) 0 0; font-size: var(--fs-foot); color: var(--ink-3); }
 .source { font-weight: var(--w-heavy); color: var(--ink-2); padding: 0 var(--s2); border: 2px solid var(--rule); border-radius: var(--r-control); line-height: 1.5; }
 .sub { margin: var(--s1) 0 0; font-size: var(--fs-foot); color: var(--ink-3); }
@@ -107,12 +107,12 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .note { margin: 0 var(--s4) var(--s2); font-size: var(--fs-sub); color: var(--ink-2); }
 .results { list-style: none; margin: 0; padding: 0 var(--s2) var(--s4); }
 .pick-row { display: flex; flex-wrap: wrap; align-items: center; border-radius: var(--r-control); }
-.pick-row:hover:has(.pick:not(:disabled)) { background: var(--fill); }
+.pick-row:hover:has(.pick:not(:disabled)) , .pick-row:focus-visible:has(.pick:not(:disabled)) { background: var(--fill); }
 /* The bullets sit on the station's line when they fit, and wrap under the name only when they don't. */
 .pick-lines { flex: 0 1 auto; max-width: 100%; display: flex; flex-wrap: wrap; padding: 0 var(--s2) var(--s1); }
 /* A line bullet is a link to that line's page: the bullet stays small, the target is 44px. */
 .bullet-link { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); min-height: var(--tap); border-radius: var(--r-control); text-decoration: none; }
-.bullet-link:hover .bullet { outline: 2px solid var(--ink); outline-offset: 2px; }
+.bullet-link:hover .bullet , .bullet-link:focus-visible .bullet { outline: 2px solid var(--ink); outline-offset: 2px; }
 .pick {
   flex: 1 1 0; min-height: 56px; padding: var(--s2); display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s3); align-items: center;
   background: transparent; border: 0; border-radius: var(--r-control); text-align: left; cursor: pointer;
@@ -164,10 +164,10 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .stns { list-style: none; margin: 0; padding: 0; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); box-shadow: none; }
 .stns li + li { border-top: 1px solid var(--rule); }
 .stn { width: 100%; min-height: 56px; padding: var(--s2) var(--s4); display: grid; grid-template-columns: 1fr auto; gap: var(--s3); align-items: center; text-align: left; background: transparent; border: 0; cursor: pointer; }
-.stn:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent); }
+.stn:hover , .stn:focus-visible { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent); }
 .stn:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), transparent); }
 .stn[aria-disabled="true"] { cursor: default; color: var(--ink-3); }
-.stn[aria-disabled="true"]:hover, .stn[aria-disabled="true"]:active { background: transparent; }
+.stn[aria-disabled="true"]:hover, .stn[aria-disabled="true"]:focus-visible, .stn[aria-disabled="true"]:active { background: transparent; }
 .stn-name { display: block; font-size: var(--fs-body); font-weight: var(--w-medium); }
 .stn-note { display: block; font-size: var(--fs-foot); color: var(--ink-3); margin-top: var(--s1); }
 .stn-lines { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s2); }
@@ -261,7 +261,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .linelist--subway .pick-keep { display: block; }
 .linelist--subway .pick-wide { grid-column: span 2; }
 .linepick { width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s3); display: flex; align-items: center; gap: var(--s3); text-align: left; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-control); cursor: pointer; }
-.linepick:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), var(--surface)); }
+.linepick:hover , .linepick:focus-visible { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), var(--surface)); }
 .linepick:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), var(--surface)); }
 .linepick-bullet { flex: none; min-width: 3rem; display: inline-flex; justify-content: center; } /* never shrinks, so a long branch name in its pill cannot spill over the text */
 .linepick > span:last-child { min-width: 0; }
@@ -317,7 +317,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .map-find-row .nk-btn { flex: none; }
 .map-found { list-style: none; margin: 0; padding: var(--s1) 0; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); }
 .found-row { width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s4); background: transparent; border: 0; text-align: left; font-size: var(--fs-body); font-weight: var(--w-medium); cursor: pointer; }
-.found-row:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent); }
+.found-row:hover , .found-row:focus-visible { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent); }
 .found-row:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), transparent); }
 @media (min-width: 900px) {
   .mapv-body { grid-template-columns: minmax(0, 1fr) 24rem; align-items: start; }
@@ -329,7 +329,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .tabbar { display: flex; gap: var(--s1); margin: 0 0 var(--s4); border-bottom: var(--line) solid var(--ink); }
 .tab { flex: 1 1 0; min-width: 0; min-height: var(--control-h); padding: 0 var(--s1); white-space: nowrap; background: var(--fill); color: var(--ink-2); border: var(--line) solid var(--ink); border-bottom: 0; border-radius: var(--r-inset) var(--r-inset) 0 0; font-weight: var(--w-heavy); cursor: pointer; }
 .tab[aria-selected="true"] { background: var(--surface); color: var(--ink); margin-bottom: calc(-1 * var(--line)); }
-.tab:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), var(--fill)); }
+.tab:hover , .tab:focus-visible { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), var(--fill)); }
 .tab:active { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-press), var(--fill)); }
 .views { display: grid; gap: var(--s5); }
 .views > .panel { min-width: 0; }

@@ -25,7 +25,7 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .panel{flex:0 0 100%;min-width:0;padding:var(--f-s4) calc(var(--f-s4) + var(--inset-r)) var(--f-s5) calc(var(--f-s4) + var(--inset-l));display:flex;flex-direction:column;gap:var(--f-s4)}
 .panel[inert]{height:0;overflow:hidden;padding-block:0}
 .panel h1{font-size:var(--f-fs-h2)}
-.panel h1:focus{outline:none}
+.panel h1:focus:not(:focus-visible){outline:none}
 .roomline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s2);font-size:var(--f-fs-small);color:var(--tint);min-height:var(--f-btn-h)}
 .roomline svg{width:20px;height:20px;flex:none}
 .roomline .code{color:var(--ink);letter-spacing:.08em;font-weight:600;font-size:var(--f-fs-body);margin-left:4px}

@@ -243,7 +243,7 @@ button.gw:active{background:var(--gold)}
 .fld{display:grid;gap:6px;margin-top:var(--s4)}
 .fld span{font-weight:600;font-size:16px;color:var(--dim)}
 .fld input{min-width:0;width:100%;min-height:56px;padding:0 16px;border-radius:var(--f-r-field);border:0;background:var(--well);color:var(--f-ink);font:inherit;font-size:20px;font-weight:600}
-.fld .codein{letter-spacing:.3em;text-transform:uppercase}
+.fld .codein{letter-spacing:.3em}
 .fld input::placeholder{color:var(--dim)}
 .stage .next{margin-top:var(--s4)}
 .stage .addbtn{margin-top:var(--s3)}

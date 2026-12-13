@@ -44,9 +44,11 @@ body {
 }
 main {
   flex: 1;
+}
+main:focus:not(:focus-visible) {
   outline: none;
 }
-[tabindex='-1']:focus {
+[tabindex='-1']:focus:not(:focus-visible) {
   outline: none;
 }
 ::selection {

@@ -120,7 +120,7 @@ b{font-weight:700}
 .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--f-s2) var(--f-s1);justify-items:center}
 .palette[data-n="8"]{grid-template-columns:repeat(4,1fr)}
 .peg-btn{position:relative;width:52px;height:48px;padding:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
-.peg-btn:hover{background:var(--wash)}
+.peg-btn:hover, .peg-btn:focus-visible{background:var(--wash)}
 .peg-btn:active{transform:scale(var(--f-press-scale))}
 .peg-btn .peg-art{width:34px;height:34px}
 .peg-key{position:absolute;right:-5px;bottom:-5px;min-width:16px;height:16px;padding:0 3px;border-radius:var(--f-r-inset);background:var(--f-ink);color:var(--f-bg);font-size:.625rem;line-height:16px;font-weight:700;text-align:center}

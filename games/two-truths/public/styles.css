@@ -56,7 +56,7 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
 .f-btn--primary{border-color:var(--f-ink)}
 .f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
-.f-btn--secondary:hover{background:var(--wash)}
+.f-btn--secondary:hover, .f-btn--secondary:focus-visible{background:var(--wash)}
 .f-btn[disabled]{border-width:3px;border-color:var(--f-ink);opacity:.5}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 

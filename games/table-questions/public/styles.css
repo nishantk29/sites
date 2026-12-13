@@ -58,7 +58,8 @@ button:disabled{opacity:.5;cursor:default}
 /* Layout, the top bar and the boxes' outline and shadow come from the kit (.f-wrap, .f-pane, .f-header--std, .f-box, .f-hero). */
 .f-wrap{min-height:calc(100svh - var(--f-header-h))}
 .screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:anywhere}
-h1:focus,h2:focus{outline:none}
+h1:focus:not(:focus-visible){outline:none}
+h2:focus:not(:focus-visible){outline:none}
 .screen-title{font-size:var(--f-fs-xl);line-height:1;letter-spacing:-.035em}
 .lede{font-size:var(--f-fs-md);line-height:1.45}
 .note{font-size:var(--f-fs-sm);color:var(--muted);line-height:1.4}
