@@ -2,7 +2,7 @@
 // The layout follows Last Letter: the accent only on the hero, outlined cards with hard shadows. The 404 lists the same cards,
 // so a lost visitor is one tap from any site.
 import fs from 'node:fs';
-import { header, footer, notFound, THEME_HEAD } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header, footer, notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
@@ -12,7 +12,7 @@ const names = sites.map((s) => s.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('');
 
 const TOP = header({ name: 'Hate the Spurs', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, family: 'none' });
-const FOOT = footer({ credits: 'sites-hub' });
+const FOOT = footer({ credits: 'sites-hub' }) + EGG_SCRIPT;
 
 const page = ({ title, description, h1, lede }) => `<!doctype html>
 <html lang="en">

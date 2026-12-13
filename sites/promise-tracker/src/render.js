@@ -2,7 +2,7 @@
 // value goes through esc(). Markup follows the approved redesign mockups and
 // the shared design system classes in public/ds/ (nk-*). Site-only layout
 // lives in public/styles.css. No inline styles (the CSP forbids them).
-import { header as siteHeader, footer as siteFooter, search as siteSearch, notFound as siteNotFound , THEME_HEAD } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header as siteHeader, footer as siteFooter, search as siteSearch, notFound as siteNotFound , THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { SECTIONS, STATUSES, esc, formatDate, formatShortDate, isoDay, lastUpdated, maxDate, statusLabel } from './lib.js';
 import { LIST_STEP, hasFilters, itemMatches, searchText } from './filters.js';
 import { ACTION_WEIGHT_SHARE_CAP, MIN_REVIEWED, PROMISE_SECTIONS, SCOPE_WEIGHT, STAGE_CREDIT, STAGE_LABEL, STATUS_LABEL, STATUS_ORDER, dateOfDay, dayOfTerm, inferredStage, promiseScore, stagedScore, termLength } from './score.js';
@@ -108,7 +108,7 @@ ${ogTags(og)}<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type
 <a class="skip" href="#main">Skip to content</a>
 ${siteHeader({ name: SITE_NAME, help: { href: '/methodology/', label: 'Method, sources and FAQ' }, current })}
 ${body.startsWith('<main') ? body : `<main id="main" tabindex="-1">\n${body}\n</main>`}
-${siteFooter({ credits: 'promise-tracker' })}
+${siteFooter({ credits: 'promise-tracker' })}${EGG_SCRIPT}
 <script src="/app.js" defer></script>
 </body>
 </html>`;

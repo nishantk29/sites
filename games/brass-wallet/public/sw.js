@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'ab51c337f6';
+const VERSION = 'fa3fbd4939';
 const PREFIX = 'brass-wallet-';
 const CACHE = PREFIX + VERSION;
 
@@ -27,7 +27,7 @@ const PRECACHE = [
   '/icons/icon-maskable-512.png',
   '/js/app.js',
   '/js/home.js', '/js/play.js',
-  '/js/prefetch.js',
+  '/js/prefetch.js', '/js/egg.js',
   '/js/icons.js',
   '/js/mascot.js',
   '/js/qr.js',
@@ -44,8 +44,7 @@ const PRECACHE = [
   '/rooms/qr.js',
   '/rooms/rooms.css',
   '/signature.css',
-  '/styles.css',
-];
+  '/styles.css', '/rooms/core.js'];
 
 const isLive = (url) => url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/');
 // A redirected response cannot answer a navigation, so only plain 200s are stored.

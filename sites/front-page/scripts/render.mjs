@@ -1,5 +1,5 @@
 // Builds the front page HTML from data/groups.json. Pure function, so the tests can check the output.
-import { header, footer , THEME_HEAD } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header, footer , THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const tile = (s) => `<li><a class="row" href="${esc(s.href)}"><span class="row__text"><span class="row__name">${esc(s.name)}</span><span class="row__desc">${esc(s.desc)}</span></span><span class="row__host">${esc(s.host)}</span><svg class="row__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>`;
@@ -33,7 +33,7 @@ ${header({ name: 'Hate the Spurs', help: { href: 'https://sites.hatethespurs.com
 </div></section>
 <section class="list" aria-label="All sites"><div class="wrap"><ul class="rows">${[...data.games, ...data.sites].map(tile).join('')}</ul></div></section>
 </main>
-${footer({ credits: 'front-page', note: 'Built and hosted on Cloudflare.' })}
+${footer({ credits: 'front-page', note: 'Built and hosted on Cloudflare.' })}${EGG_SCRIPT}
 </body>
 </html>
 `;
