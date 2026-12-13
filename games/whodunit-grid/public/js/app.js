@@ -1,7 +1,7 @@
 // Whodunit grid: home, the daily puzzle, unlimited practice, and a local streak. The puzzle is built from the seed by engine.js.
 import { homeHtml, startMascot } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, safeStorage } from './play.js';
-import { generate, utcDay, isSolved, shareText, ROOM_LETTERS } from './engine.js';
+import { generate, utcDay, isSolved, shareText, ROOM_LETTERS, DIFFICULTY_LABEL } from './engine.js';
 
 const app = document.getElementById('app');
 const store = safeStorage() || { getItem: () => null, setItem: () => {} };
@@ -99,8 +99,11 @@ function check() {
 function share() {
   const stats = readStats();
   const text = shareText({ date: state.date, mode: state.mode, difficulty: puzzle.difficulty, seconds: Math.round(state.elapsed / 1000), checks: state.checks, streak: stats.streak || 0 });
-  if (navigator.share) navigator.share({ text }).catch(() => {});
-  else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { state.feedback = 'Copied. Correct.'; show('play'); }).catch(() => {});
+  // Native share if the device has it; otherwise copy; if copy is blocked, show the text on screen so it can be selected.
+  const shown = (msg) => { state.feedback = msg; state.shareText = text; show('play'); };
+  if (navigator.share) navigator.share({ text }).catch(() => shown('Share cancelled. The text is below.'));
+  else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => { state.feedback = 'Copied to the clipboard.'; state.shareText = null; show('play'); }, () => shown('Copy blocked. The text is below.'));
+  else shown('The text is below.');
 }
 
 function undo() {
@@ -146,7 +149,7 @@ const screens = {
     return main;
   },
   play: () => {
-    const bar = h('div', { class: 'f-playbar' }, h('p', { class: 'f-text' }, state.mode === 'daily' ? `Daily · ${puzzle.difficulty}` : `Practice · ${puzzle.difficulty}`));
+    const bar = h('div', { class: 'f-playbar' }, h('p', { class: 'f-text' }, `${state.mode === 'daily' ? 'Daily' : 'Practice'} · ${DIFFICULTY_LABEL[puzzle.difficulty]}`));
     mountMenu({
       mount: bar, config: MENU, stack,
       ctx: () => ({ inProgress: !state.solved, roundOver: state.solved }),
@@ -183,11 +186,13 @@ const screens = {
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: undo, disabled: !state.history || state.solved || null }, 'Undo'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: restart }, 'Restart'));
     const feedback = state.solved
-      ? h('div', { class: 'wd-done', role: 'status' }, h('p', { class: 'f-text' }, `Correct. Solved in ${fmt(state.elapsed)}.`), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: share }, 'Share result'))
+      ? h('div', { class: 'wd-done' }, h('p', { class: 'f-text', role: 'status' }, `Correct. Solved in ${fmt(state.elapsed)}.`), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: share }, 'Share result'), state.feedback && state.feedback !== 'Correct.' ? h('p', { class: 'f-text', role: 'status' }, state.feedback) : null)
       : h('p', { class: 'f-text', role: 'status' }, state.feedback);
+    const shareBox = state.shareText ? h('pre', { class: 'wd-share', tabindex: '0' }, state.shareText) : null;
     return h('main', { class: 'screen', id: 'main' }, bar,
-      h('div', { class: 'wd-board' }, grid, legend),
-      picks, h('h2', { class: 'wd-h' }, 'Clues'), clues, actions, feedback);
+      h('div', { class: 'wd-board' },
+        h('div', { class: 'wd-left' }, grid, legend, picks),
+        h('div', { class: 'wd-right' }, h('h2', { class: 'wd-h' }, 'Clues'), clues, actions, feedback, shareBox)));
   },
 };
 

@@ -9,11 +9,12 @@ test('share text is spoiler-free: no suspect or room names, no grid', () => {
   for (const r of p.roomNames) assert.ok(!text.includes(r), r);
   assert.match(text, /^Whodunit grid 2026-12-13/);
   assert.match(text, /4:14 · 2 checks/);
+  assert.match(text, /^Whodunit grid 2026-12-13\n(Direct|Linked|Counting) ·/m);
   assert.match(text, /Streak: 4 days/);
 });
 
 test('practice share text has no streak line', () => {
-  const text = shareText({ date: '2026-12-13', mode: 'practice', difficulty: 'hard', seconds: 60, checks: 1, streak: 9 });
+  const text = shareText({ date: '2026-12-13', mode: 'practice', difficulty: 'counting', seconds: 60, checks: 1, streak: 9 });
   assert.match(text, /practice/);
   assert.doesNotMatch(text, /Streak/);
 });

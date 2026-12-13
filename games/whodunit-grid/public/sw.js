@@ -1,5 +1,5 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'whodunit-grid-9cafd12357';
+const VERSION = 'whodunit-grid-34fef38e93';
 const FILES = ['/', '/help', '/credits', '/signature.css', '/styles.css', '/family.css', '/js/app.js', '/js/engine.js', '/js/home.js', '/js/play.js', '/js/prefetch.js', '/js/egg.js', '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/icons/favicon-dark.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

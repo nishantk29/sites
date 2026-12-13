@@ -147,12 +147,16 @@ export function clueLevel(clues, maxLevel) {
   return clues.filter((c) => LEVEL[c.t] <= maxLevel);
 }
 
+// Rating is the lowest clue level that already gives one answer: direct (single-suspect clues only),
+// linked (pairs of suspects needed) or counting (room counts needed). The labels say exactly that.
+export const DIFFICULTY_LABEL = { direct: 'Direct', linked: 'Linked', counting: 'Counting' };
+
 export function rate(clues, rooms) {
   const adj = adjacency(rooms);
   const all = [...Array(PLACEMENTS).keys()];
-  if (filterAll(all, clueLevel(clues, 1), rooms, adj).length === 1) return 'easy';
-  if (filterAll(all, clueLevel(clues, 2), rooms, adj).length === 1) return 'medium';
-  return 'hard';
+  if (filterAll(all, clueLevel(clues, 1), rooms, adj).length === 1) return 'direct';
+  if (filterAll(all, clueLevel(clues, 2), rooms, adj).length === 1) return 'linked';
+  return 'counting';
 }
 
 // Build one puzzle from a seed string. Same seed, same puzzle, always.
@@ -258,7 +262,7 @@ export function isSolved(puzzle, marks) {
 
 export function shareText({ date, mode, difficulty, seconds, checks, streak }) {
   const mm = Math.floor(seconds / 60), ss = String(seconds % 60).padStart(2, '0');
-  const lines = [`Whodunit grid ${date}${mode === 'daily' ? '' : ' (practice)'}`, `${difficulty[0].toUpperCase()}${difficulty.slice(1)} · ${mm}:${ss} · ${checks} ${checks === 1 ? 'check' : 'checks'}`];
+  const lines = [`Whodunit grid ${date}${mode === 'daily' ? '' : ' (practice)'}`, `${DIFFICULTY_LABEL[difficulty]} · ${mm}:${ss} · ${checks} ${checks === 1 ? 'check' : 'checks'}`];
   if (mode === 'daily') lines.push(`Streak: ${streak} ${streak === 1 ? 'day' : 'days'}`);
   return lines.join('\n');
 }

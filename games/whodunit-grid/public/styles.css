@@ -34,7 +34,8 @@
   }
 }
 .wd-board{display:grid;gap:var(--f-s4);width:100%}
-@media (min-width:720px){.wd-board{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}}
+.wd-left,.wd-right{display:grid;gap:var(--f-s3);align-content:start;min-width:0}
+@media (min-width:720px){.wd-board{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:var(--f-s5);align-items:start}}
 .wd-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:420px;aspect-ratio:1;border:3px solid var(--f-ink);border-radius:4px;overflow:hidden;box-sizing:border-box}
 .wd-cell{position:relative;min-height:52px;min-width:44px;margin:0;padding:0;border:0;border-radius:0;background-color:var(--wd-r0);color:var(--f-ink);font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--wd-line)}
 .wd-cell[data-room="1"]{background-color:var(--wd-r1);background-image:radial-gradient(var(--wd-line) 1.5px,transparent 1.6px);background-size:10px 10px}
@@ -44,9 +45,10 @@
 .wd-cell:disabled{cursor:default}
 .wd-letter{position:absolute;top:4px;left:6px;font-size:15px;font-weight:700;line-height:1}
 .wd-mark{display:grid;place-items:center;height:100%;font-size:28px;font-weight:700;line-height:1}
-.wd-rooms{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2);font-size:15px}
-.wd-rooms li{display:flex;align-items:center;gap:var(--f-s2)}
-.wd-rooms .wd-letter{position:static;display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:4px}
+.wd-rooms{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s1) var(--f-s3);font-size:15px}
+.wd-rooms li{display:flex;align-items:center;gap:var(--f-s1)}
+.wd-rooms .wd-letter{position:static;display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid currentColor;border-radius:4px;font-size:15px}
+.wd-share{margin:0;padding:var(--f-s3);border:1px solid currentColor;border-radius:4px;white-space:pre-wrap;font:inherit;font-size:15px}
 .wd-picks{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .wd-pick{min-height:52px;border-width:3px}
 .wd-pick[aria-checked="true"]{outline:3px solid var(--f-ink);outline-offset:2px}

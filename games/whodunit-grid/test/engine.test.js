@@ -42,16 +42,17 @@ test('clues are short and make sense: 3 to 14 clues, text for each, every room h
   }
 });
 
-test('difficulty is one of easy, medium, hard and follows the clue kinds needed', () => {
+test('difficulty is one of direct, linked, counting and matches the highest clue kind needed', () => {
   const seen = new Set();
   for (const day of DAYS) {
     const p = generate(`daily:${day}`);
-    assert.ok(['easy', 'medium', 'hard'].includes(p.difficulty));
+    assert.ok(['direct', 'linked', 'counting'].includes(p.difficulty));
     seen.add(p.difficulty);
     const maxLevel = Math.max(...p.clues.map((c) => LEVEL[c.t]));
-    if (p.difficulty === 'hard') assert.equal(maxLevel, 3);
+    if (p.difficulty === 'counting') assert.equal(maxLevel, 3);
+    if (p.difficulty === 'linked') assert.equal(maxLevel, 2);
   }
-  assert.ok(seen.has('medium') || seen.has('hard'));
+  assert.ok(seen.has('linked') || seen.has('counting'));
 });
 
 test('placements enumerate 5 factorial squared, each with five distinct cells', () => {
