@@ -78,6 +78,8 @@ thead th { vertical-align: bottom; }
 .nk-row__meta { font-size: var(--fs-sub); }
 .row-link { color: var(--ink); }
 .row-link, .sources a, .nk-links a, .nk-link-more { display: inline-flex; align-items: center; min-height: var(--tap); }
+/* Links inside running text stay inline (the line does not move): vertical padding makes the tap area 44px tall, and the negative margin keeps the text where it was. */
+:is(p, dd, dt, h1, h2, h3, h4, figcaption, td, th) > a:not([class]) { padding-block: calc(var(--tap) / 3); margin-block: calc(var(--tap) / -3); }
 .big .nk-row__title a, .row-link:hover { text-decoration-color: var(--hairline); }
 .nk-more__body dd { overflow-wrap: anywhere; }
 .sources { margin: 0; padding-left: var(--s5); display: grid; gap: var(--s1); }
@@ -168,7 +170,7 @@ thead th { vertical-align: bottom; }
 .people__ctl { display: grid; gap: var(--s4); }
 .people__form { display: grid; gap: var(--s3); min-width: 0; }
 .people__scored { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; font-size: var(--fs-sub); color: var(--ink-2); justify-self: start; cursor: pointer; }
-.people__scored input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.people__scored input { width: 44px; height: 44px; margin: 0; accent-color: var(--accent); }
 .people__filters { min-width: 0; border-bottom: 1px solid var(--hairline); }
 .people__filters .nk-filters { list-style: none; margin: 0; padding: 0 var(--s1); flex-wrap: wrap; column-gap: var(--s5); row-gap: 0; }
 .people__filters .nk-filters a { padding: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; font-size: var(--fs-body); color: var(--ink-3); white-space: nowrap; }
