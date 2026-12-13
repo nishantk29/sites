@@ -153,5 +153,16 @@ window.GAMES = [
     alt: ["Drawing", "Draw", "Sketch", "Fake Artist", "Imposter"],
     color: "#F0488C", ink: "#2A0615",
     mark: '<rect x="6" y="8" width="36" height="32" rx="3" opacity=".55"/><path d="M11 32C16 16 22 36 28 22S35 15 38 13" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/><circle cx="34" cy="33" r="5"/>'
+  },
+  {
+    id: "wordladder", visible: false, kind: "game",
+    name: "Word ladder",
+    href: "https://wordladder.hatethespurs.com",
+    players: "Solo", min: 1, max: 1,
+    situations: ["solo"], styles: ["one-phone", "no-setup"],
+    tag: "Change one letter at a time, from one word to another.",
+    about: "Climb from one four-letter word to another, one letter at a time. A daily ladder and unlimited practice.",
+    color: "#7FD1AE", ink: "#111113",
+    mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M12 38V30h8v-8h8v-8h8" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>'
   }
 ];
