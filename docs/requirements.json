@@ -666,6 +666,15 @@
       "check": "scripts/check-meta-hosts.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-075",
+      "rule": "Policy Receipts covers earlier NYC mayors (Koch to Adams) with sourced items, seat history and comparison, via data files only",
+      "source": "owner ask 2026-12-13",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/seats-og.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

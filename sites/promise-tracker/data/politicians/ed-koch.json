@@ -1,0 +1,324 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "ed-koch",
+  "name": "Ed Koch",
+  "office": "Mayor of New York City",
+  "jurisdiction": "New York City",
+  "termStart": "1978-01-01",
+  "termStartSource": "https://www.baruch.cuny.edu/mac/Office_Chron/JUN1986.pdf",
+  "termEnd": "1989-12-31",
+  "seat": "nyc-mayor",
+  "reviewedThrough": "1989-12-31",
+  "featured": [
+    "ten-year-housing-plan"
+  ],
+  "topics": [
+    {
+      "id": "budget",
+      "label": "Budget and fiscal recovery",
+      "keywords": [
+        "budget",
+        "financial plan",
+        "balanced budget",
+        "GAAP",
+        "fiscal crisis",
+        "Financial Control Board",
+        "loan guarantees",
+        "bonds"
+      ]
+    },
+    {
+      "id": "housing",
+      "label": "Housing and homelessness",
+      "keywords": [
+        "housing",
+        "affordable housing",
+        "ten-year plan",
+        "homeless",
+        "shelter",
+        "SRO",
+        "vacant buildings",
+        "rehabilitation"
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Policing and public safety",
+      "keywords": [
+        "NYPD",
+        "police",
+        "PBA",
+        "public safety",
+        "law and order",
+        "patrol"
+      ]
+    },
+    {
+      "id": "justice",
+      "label": "Death penalty and justice",
+      "keywords": [
+        "death penalty",
+        "capital punishment",
+        "electric chair",
+        "sentencing"
+      ]
+    },
+    {
+      "id": "civil-rights",
+      "label": "Civil rights and equal treatment",
+      "keywords": [
+        "discrimination",
+        "sexual orientation",
+        "equal employment",
+        "minority representation",
+        "civil rights"
+      ]
+    },
+    {
+      "id": "government-reform",
+      "label": "Government reform and oversight",
+      "keywords": [
+        "charter",
+        "Board of Estimate",
+        "City Council",
+        "contracts",
+        "corruption",
+        "investigation",
+        "reform"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "death-penalty-support-1977",
+      "section": "platform",
+      "title": "Support for restoring the death penalty (1977 campaign)",
+      "summary": "In the 1977 campaign Koch repeatedly called for legalizing the death penalty in New York, and promoted his support after the July 1977 blackout. Both sources note that the penalty is set by state law, not by the mayor.",
+      "topics": [
+        "justice",
+        "safety"
+      ],
+      "status": "not_started",
+      "stage": "none",
+      "scope": "major",
+      "dates": {
+        "promised": "1977-09-01",
+        "lastUpdated": "2025-04-09"
+      },
+      "rationale": "Outside the mayor's authority under state law. The sources reviewed record no city-level step toward it, so no delivery credit is given.",
+      "sources": [
+        {
+          "url": "https://www.vitalcitynyc.org/echoes-of-1977-shape-2025-mayoral-politics-in-new-york/",
+          "title": "Echoes of 1977 Shape 2025 Mayoral Politics in New York",
+          "publisher": "Vital City",
+          "date": "2025-04-09"
+        },
+        {
+          "url": "https://rosselliotbarkan.com/p/when-a-major-political-candidate",
+          "title": "When a Major Political Candidate Took on the PBA and Won.",
+          "publisher": "Ross Barkan",
+          "date": "2020-07-14"
+        }
+      ]
+    },
+    {
+      "id": "balanced-budget-gaap-fy1981",
+      "section": "action",
+      "title": "Balanced the city budget under GAAP in fiscal 1981, a year before the state deadline",
+      "summary": "The city's 1986 history says Koch and advisors chose a GAAP-balanced budget for fiscal 1981 instead of waiting until 1982, as state law allowed. The city ended that year with a $128 million surplus and gained an investment-grade rating from S&P in March 1981. An Empire Center analysis credits outside factors too.",
+      "topics": [
+        "budget"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "taken": "1981-03-01",
+        "lastUpdated": "2013-02-02"
+      },
+      "rationale": "The city's own 1986 report documents the result. Independent analysis says inflation, federal loan guarantees and state cost takeovers also helped.",
+      "sources": [
+        {
+          "url": "https://www.baruch.cuny.edu/mac/Office_Chron/JUN1986.pdf",
+          "title": "A Short History of New York City's Financial Crisis",
+          "publisher": "City of New York, Mayor Edward I. Koch (June 30, 1986; hosted by Baruch College)",
+          "date": "1986-06-30"
+        },
+        {
+          "url": "https://www.empirecenter.org/publications/koch-as-remarkable-if-temporary-new-york-savior/",
+          "title": "Koch as Remarkable, If Temporary, New York Savior",
+          "publisher": "Empire Center for Public Policy (originally Bloomberg)",
+          "date": "2013-02-02"
+        }
+      ],
+      "advances": []
+    },
+    {
+      "id": "federal-loan-guarantees-1978",
+      "section": "action",
+      "title": "Led the 1978 push for $1.65 billion in federal loan guarantees",
+      "summary": "The 1986 city history says Koch led a coalition of city officials and business and labor leaders lobbying Washington, which agreed to $1.65 billion in loan guarantees, after the state extended the Control Board and required a GAAP-balanced budget by fiscal 1982. The city kept its promise not to ask for more.",
+      "topics": [
+        "budget"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "taken": "1978-01-01",
+        "lastUpdated": "1986-06-30"
+      },
+      "rationale": "Described in a city-published account, with no independent source reviewed, and the date is approximate (1978). The guarantee was granted.",
+      "sources": [
+        {
+          "url": "https://www.baruch.cuny.edu/mac/Office_Chron/JUN1986.pdf",
+          "title": "A Short History of New York City's Financial Crisis",
+          "publisher": "City of New York, Mayor Edward I. Koch (June 30, 1986; hosted by Baruch College)",
+          "date": "1986-06-30"
+        }
+      ],
+      "advances": []
+    },
+    {
+      "id": "ten-year-housing-plan",
+      "section": "promise",
+      "title": "Ten-year, $5.1 billion plan for new and rehabilitated housing",
+      "summary": "Koch announced housing initiatives in his 1985 State of the City speech, later called the Ten-Year Plan. In 1989 he described a $5.1 billion plan for 252,000 units, including 15,000 apartments for homeless people, and said goals were being met. A 2002 study found nearby property values rose relative to comparable areas.",
+      "topics": [
+        "housing"
+      ],
+      "status": "in_progress",
+      "stage": "rolling_out",
+      "scope": "citywide",
+      "dates": {
+        "promised": "1985-01-01",
+        "lastUpdated": "2013-02-02"
+      },
+      "rationale": "Progress figures come from the mayor's own 1989 statements. The plan ran past his term and no end-of-term unit count was reviewed, so it is not rated Kept.",
+      "sources": [
+        {
+          "url": "https://citylimits.org/in-his-own-words-ed-koch-on-housing-and-homelessness/",
+          "title": "In His Own Words: Ed Koch on Housing and Homelessness",
+          "publisher": "City Limits (1989 piece republished)",
+          "date": "2013-02-02"
+        },
+        {
+          "url": "https://chpcny.org/remembering-the-koch-housing-plan/",
+          "title": "Remembering the Koch Housing Plan",
+          "publisher": "Citizens Housing and Planning Council"
+        },
+        {
+          "url": "https://www.furmancenter.org/publication/revitalizing-inner-city-neighborhoods-new-york-citys-ten-year-plan-for/",
+          "title": "Revitalizing Inner City Neighborhoods: New York City's Ten Year Plan For Housing",
+          "publisher": "NYU Furman Center (Housing Policy Debate, 2002)",
+          "date": "2002-07-01"
+        }
+      ]
+    },
+    {
+      "id": "eo-4-sexual-orientation-1978",
+      "section": "action",
+      "title": "Executive Order 4 on discrimination based on sexual orientation (January 1978)",
+      "summary": "The city's executive order list for Koch's administration includes Executive Order 4, dated January 23, 1978, titled for discrimination based on sexual orientation or affectional preference. The listing gives only the title and date, not the order's text.",
+      "topics": [
+        "civil-rights"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "major",
+      "dates": {
+        "taken": "1978-01-23",
+        "lastUpdated": "1978-01-23"
+      },
+      "rationale": "The order's existence is on the official list. Its provisions and enforcement were not reviewed, so scope is limited.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/site/records/historical-records/koch.page",
+          "title": "Executive Orders - Records (Mayor Edward I. Koch, 1978-1989)",
+          "publisher": "NYC Department of Records and Information Services"
+        }
+      ],
+      "advances": []
+    },
+    {
+      "id": "eo-89-contracts-commission-1986",
+      "section": "action",
+      "title": "Executive Order 89 created a Special Commission to Investigate City Contracts (March 1986)",
+      "summary": "The city's executive order list shows Executive Order 89, dated March 3, 1986, creating a Special Commission to Investigate City Contracts. The listing gives only the title and date; the commission's findings were not reviewed.",
+      "topics": [
+        "government-reform"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "narrow",
+      "dates": {
+        "taken": "1986-03-03",
+        "lastUpdated": "1986-03-03"
+      },
+      "rationale": "Issuance is on the official list. Outcomes of the commission's work are not covered here.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/site/records/historical-records/koch.page",
+          "title": "Executive Orders - Records (Mayor Edward I. Koch, 1978-1989)",
+          "publisher": "NYC Department of Records and Information Services"
+        }
+      ],
+      "advances": []
+    },
+    {
+      "id": "eo-110-homeless-office-1987",
+      "section": "action",
+      "title": "Executive Order 110 established the Mayor's Office for the Homeless and SRO Housing Services (February 1987)",
+      "summary": "The city's executive order list shows Executive Order 110, dated February 23, 1987, establishing the Mayor's Office for the Homeless and SRO Housing Services. The listing gives only the title and date, so the office's work and results are not described.",
+      "topics": [
+        "housing"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "narrow",
+      "dates": {
+        "taken": "1987-02-23",
+        "lastUpdated": "1987-02-23"
+      },
+      "rationale": "Issuance is on the official list. Results of the office were not reviewed.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/site/records/historical-records/koch.page",
+          "title": "Executive Orders - Records (Mayor Edward I. Koch, 1978-1989)",
+          "publisher": "NYC Department of Records and Information Services"
+        }
+      ],
+      "advances": [
+        "ten-year-housing-plan"
+      ]
+    },
+    {
+      "id": "charter-revision-board-of-estimate-1989",
+      "section": "action",
+      "title": "Appointed charter commissions; voters in 1989 abolished the Board of Estimate",
+      "summary": "After a 1986 federal ruling against the Board of Estimate's voting structure, Koch appointed a charter revision commission in December 1986 (chaired by Richard Ravitch) and a new one in January 1989. On November 7, 1989, voters approved its revisions 55% to 45%, ending the Board and enlarging the City Council.",
+      "topics": [
+        "government-reform",
+        "civil-rights"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "taken": "1989-11-07",
+        "lastUpdated": "1990-03-01"
+      },
+      "rationale": "The commission's final report documents the appointments and the vote. The report calls the commission independent and says the court ruling drove the change.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/assets/charter/downloads/pdf/1989_final_post-election_report.pdf",
+          "title": "Final Report of the New York City Charter Revision Commission",
+          "publisher": "NYC Charter Revision Commission (March 1990)",
+          "date": "1990-03-01"
+        }
+      ],
+      "advances": []
+    }
+  ]
+}

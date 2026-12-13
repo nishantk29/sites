@@ -1,0 +1,553 @@
+{
+  "$schema": "../../schema/politician.schema.json",
+  "id": "david-dinkins",
+  "name": "David Dinkins",
+  "office": "Mayor of New York City",
+  "jurisdiction": "New York City",
+  "termStart": "1990-01-01",
+  "termStartSource": "https://web.archive.org/web/20071012003808/http://nyc.gov/html/nyc100/html/classroom/hist_info/mayors.html",
+  "termEnd": "1993-12-31",
+  "seat": "nyc-mayor",
+  "reviewedThrough": "1993-12-31",
+  "topics": [
+    {
+      "id": "housing",
+      "label": "Housing",
+      "keywords": [
+        "housing",
+        "affordable housing",
+        "affordable homes",
+        "NYCHA",
+        "homeless",
+        "shelter",
+        "supportive housing",
+        "zoning"
+      ]
+    },
+    {
+      "id": "rent",
+      "label": "Rent and tenants",
+      "keywords": [
+        "rent",
+        "tenant",
+        "tenants",
+        "landlord",
+        "rent-stabilized",
+        "rent guidelines board",
+        "eviction",
+        "repairs"
+      ]
+    },
+    {
+      "id": "homeowners",
+      "label": "Homeowners",
+      "keywords": [
+        "homeowner",
+        "homeowners",
+        "deed theft",
+        "tax lien",
+        "foreclosure",
+        "home insurance"
+      ]
+    },
+    {
+      "id": "transit",
+      "label": "Transit and streets",
+      "keywords": [
+        "bus",
+        "buses",
+        "busway",
+        "bus lane",
+        "transit",
+        "MTA",
+        "subway",
+        "fare",
+        "bike lane",
+        "street safety"
+      ]
+    },
+    {
+      "id": "childcare",
+      "label": "Childcare",
+      "keywords": [
+        "childcare",
+        "child care",
+        "2-K",
+        "3-K",
+        "pre-K",
+        "early childhood",
+        "baby"
+      ]
+    },
+    {
+      "id": "groceries",
+      "label": "Groceries and food",
+      "keywords": [
+        "grocery",
+        "groceries",
+        "grocery store",
+        "SNAP",
+        "food assistance",
+        "produce"
+      ]
+    },
+    {
+      "id": "consumer-protection",
+      "label": "Consumer protection",
+      "keywords": [
+        "junk fee",
+        "junk fees",
+        "hidden fee",
+        "hidden fees",
+        "click to cancel",
+        "subscription",
+        "DCWP",
+        "consumer"
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Community safety",
+      "keywords": [
+        "NYPD",
+        "police",
+        "public safety",
+        "community safety",
+        "crisis response",
+        "gun violence",
+        "violence prevention"
+      ]
+    },
+    {
+      "id": "justice",
+      "label": "Justice and jails",
+      "keywords": [
+        "Rikers",
+        "jail",
+        "jails",
+        "correction",
+        "probation",
+        "CCRB",
+        "judges"
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "keywords": [
+        "health care",
+        "hospital",
+        "clinic",
+        "public health",
+        "mental health",
+        "Medicaid",
+        "Health + Hospitals"
+      ]
+    },
+    {
+      "id": "lgbtq",
+      "label": "LGBTQIA+",
+      "keywords": [
+        "LGBTQIA+",
+        "LGBTQ",
+        "transgender",
+        "trans",
+        "gender-affirming",
+        "queer"
+      ]
+    },
+    {
+      "id": "labor",
+      "label": "Labor and wages",
+      "keywords": [
+        "worker",
+        "workers",
+        "labor",
+        "union",
+        "delivery worker",
+        "deliverista",
+        "wage",
+        "minimum wage"
+      ]
+    },
+    {
+      "id": "taxes",
+      "label": "Taxes and revenue",
+      "keywords": [
+        "tax",
+        "taxes",
+        "property tax",
+        "income tax",
+        "corporate tax",
+        "revenue"
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "keywords": [
+        "budget",
+        "financial plan",
+        "savings plan",
+        "budget gap",
+        "fiscal year"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "keywords": [
+        "school",
+        "schools",
+        "students",
+        "education",
+        "teacher",
+        "teachers",
+        "CUNY",
+        "class size"
+      ]
+    },
+    {
+      "id": "libraries",
+      "label": "Libraries",
+      "keywords": [
+        "library",
+        "libraries",
+        "public library"
+      ]
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration",
+      "keywords": [
+        "immigrant",
+        "immigrants",
+        "immigration",
+        "Immigration and Customs Enforcement",
+        "sanctuary",
+        "asylum",
+        "TPS"
+      ]
+    },
+    {
+      "id": "climate",
+      "label": "Climate and resilience",
+      "keywords": [
+        "climate",
+        "emissions",
+        "solar",
+        "resiliency",
+        "resilience",
+        "flood",
+        "flooding",
+        "extreme heat",
+        "Local Law 97"
+      ]
+    },
+    {
+      "id": "small-business",
+      "label": "Small business",
+      "keywords": [
+        "small business",
+        "small businesses",
+        "street vendor",
+        "permit",
+        "permitting",
+        "fines"
+      ]
+    },
+    {
+      "id": "sanitation",
+      "label": "Sanitation and cleanliness",
+      "keywords": [
+        "sanitation",
+        "trash",
+        "garbage",
+        "containerization",
+        "Empire Bin",
+        "DSNY",
+        "wheelie",
+        "clean streets"
+      ]
+    }
+  ],
+  "sourceAdapters": [],
+  "items": [
+    {
+      "id": "housing-production-1989",
+      "section": "platform",
+      "title": "Speed up housing production by at least 1,000 units a year for five years",
+      "summary": "In a 1989 candidate response published by City Limits, Dinkins pledged to speed housing production by at least 1,000 units per year for five years, to oppose luxury-only projects on city land, and to reserve units for homeless families in city-sponsored housing.",
+      "topics": [
+        "housing"
+      ],
+      "status": "in_progress",
+      "stage": "announced",
+      "scope": "major",
+      "dates": {
+        "promised": "1989-07-01",
+        "lastUpdated": "1993-12-31"
+      },
+      "rationale": "Municipal Archives says his administration committed billions to affordable housing and rehabilitation. No source read gives unit counts against the 1,000-per-year pledge, so it is rated partial.",
+      "sources": [
+        {
+          "url": "https://citylimits.org/flashback-how-the-mayoral-candidates-said-theyd-fix-nyc-housing-1989/",
+          "title": "How The Mayoral Candidates Said They'd Fix NYC Housing, 1989 (Flashback)",
+          "publisher": "City Limits",
+          "date": "2021-10-25"
+        },
+        {
+          "url": "https://www.archives.nyc/dinkins-gallery",
+          "title": "David N. Dinkins, 106th Mayor of the City of New York",
+          "publisher": "NYC Municipal Archives"
+        }
+      ]
+    },
+    {
+      "id": "ccrb-civilian-board-support",
+      "section": "promise",
+      "title": "Support an independent, civilian-run police complaint review board",
+      "summary": "In September 1992 Dinkins supported an independent civilian review board for police complaints, which drew a large police union protest at City Hall, according to Human Rights Watch. The city's NYC100 history lists working toward an all-civilian board among his accomplishments.",
+      "topics": [
+        "justice",
+        "safety"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "major",
+      "dates": {
+        "promised": "1992-09-01",
+        "lastUpdated": "1993-12-31"
+      },
+      "rationale": "The board was created in all-civilian form in 1993 with Council action, per the CCRB's own history page.",
+      "sources": [
+        {
+          "url": "https://www.hrw.org/legacy/reports98/police/uspo1015.htm",
+          "title": "Shielded from Justice: New York: Civilian Complaint Review Board",
+          "publisher": "Human Rights Watch"
+        },
+        {
+          "url": "https://web.archive.org/web/20071012003808/http://nyc.gov/html/nyc100/html/classroom/hist_info/mayors.html",
+          "title": "NYC 100 -- NYC Mayors - The First 100 Years",
+          "publisher": "NYC.gov (NYC100), via Internet Archive",
+          "date": "2007-10-12"
+        },
+        {
+          "url": "https://www.nyc.gov/site/ccrb/about/history.page",
+          "title": "History - CCRB",
+          "publisher": "NYC Civilian Complaint Review Board"
+        }
+      ]
+    },
+    {
+      "id": "ccrb-all-civilian-1993",
+      "section": "action",
+      "title": "Mayor and Council create the all-civilian Civilian Complaint Review Board (1993)",
+      "summary": "The CCRB says Dinkins and the City Council created the board in its current form in 1993 after extended debate, with subpoena power and authority to recommend discipline, though it was underfunded. Human Rights Watch dates the reorganization to July 1993. Center for NYC Affairs notes police opposition and later criticism that the board was weak.",
+      "topics": [
+        "justice",
+        "safety"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "major",
+      "dates": {
+        "taken": "1993-07-01",
+        "lastUpdated": "1993-12-31"
+      },
+      "rationale": "Official CCRB history confirms creation in 1993; reported funding shortfalls and later weakness criticism are noted but do not reverse the action.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/site/ccrb/about/history.page",
+          "title": "History - CCRB",
+          "publisher": "NYC Civilian Complaint Review Board"
+        },
+        {
+          "url": "https://www.hrw.org/legacy/reports98/police/uspo1015.htm",
+          "title": "Shielded from Justice: New York: Civilian Complaint Review Board",
+          "publisher": "Human Rights Watch"
+        },
+        {
+          "url": "https://www.centernyc.org/publications-collection/david-dinkins-unfinished-work-just-and-effective-policing",
+          "title": "David Dinkins' Unfinished Work: Just and Effective Policing",
+          "publisher": "Center for NYC Affairs"
+        }
+      ],
+      "advances": [
+        "ccrb-civilian-board-support"
+      ]
+    },
+    {
+      "id": "safe-streets-safe-city",
+      "section": "action",
+      "title": "Launch the Safe Streets, Safe City crime plan with state-funded police hiring",
+      "summary": "The Municipal Archives describes Safe Streets, Safe City as his criminal justice plan, assigning thousands of officers to neighborhood patrols after 1990 saw nearly 2,200 homicides. Children's Defense Fund says he persuaded the state to fund more officers, raising street police by 54%.",
+      "topics": [
+        "safety"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "1993-12-31"
+      },
+      "rationale": "Two secondary or archival descriptions agree on the plan and state-funded hiring. The 54% figure is from an advocacy group and not independently checked here.",
+      "sources": [
+        {
+          "url": "https://www.archives.nyc/dinkins-gallery",
+          "title": "David N. Dinkins, 106th Mayor of the City of New York",
+          "publisher": "NYC Municipal Archives"
+        },
+        {
+          "url": "https://childrensdefense.org/wonderful-new-york-city-mayor-david-dinkins/",
+          "title": "Wonderful New York City Mayor David Dinkins",
+          "publisher": "Children's Defense Fund"
+        }
+      ],
+      "advances": []
+    },
+    {
+      "id": "beacons-1991",
+      "section": "action",
+      "title": "Open Beacon school-based community centers (1991)",
+      "summary": "DYCD's history says the Beacon Initiative was launched in 1991 to complement Safe Streets, Safe City, with community groups selected to run the first ten sites. A DYCD concept paper says the first Beacons were funded from that initiative.",
+      "topics": [
+        "safety",
+        "education"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "major",
+      "dates": {
+        "taken": "1991-01-01",
+        "lastUpdated": "1991-12-31"
+      },
+      "rationale": "Two official DYCD documents record the 1991 launch and first sites.",
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/site/dycd/about/about-dycd/history.page",
+          "title": "History - DYCD",
+          "publisher": "NYC Department of Youth and Community Development"
+        },
+        {
+          "url": "https://www.nyc.gov/html/dycd/downloads/pdf/2012/Beacon_CP_10-09-12.pdf",
+          "title": "Concept Paper for Beacon Community Centers, October 9, 2012",
+          "publisher": "NYC Department of Youth and Community Development",
+          "date": "2012-10-09"
+        }
+      ],
+      "advances": []
+    },
+    {
+      "id": "budget-deficit-1990-92",
+      "section": "action",
+      "title": "Close a combined $6.8 billion budget gap for fiscal 1991 and 1992",
+      "summary": "The Municipal Archives says budget cuts and a tax increase closed a combined $6.8 billion deficit for fiscal years 1991 and 1992. The NYC100 history says he faced a $1.8 billion deficit on entering office that grew to $2.2 billion by his departure.",
+      "topics": [
+        "budget",
+        "taxes"
+      ],
+      "status": "in_progress",
+      "stage": "in_effect",
+      "scope": "citywide",
+      "dates": {
+        "lastUpdated": "1993-12-31"
+      },
+      "rationale": "The gap was closed for those two years, but NYC100 reports the deficit was larger at term end, so it is rated partial.",
+      "sources": [
+        {
+          "url": "https://www.archives.nyc/dinkins-gallery",
+          "title": "David N. Dinkins, 106th Mayor of the City of New York",
+          "publisher": "NYC Municipal Archives"
+        },
+        {
+          "url": "https://web.archive.org/web/20071012003808/http://nyc.gov/html/nyc100/html/classroom/hist_info/mayors.html",
+          "title": "NYC 100 -- NYC Mayors - The First 100 Years",
+          "publisher": "NYC.gov (NYC100), via Internet Archive",
+          "date": "2007-10-12"
+        }
+      ],
+      "advances": []
+    },
+    {
+      "id": "housing-commitment-rehab",
+      "section": "action",
+      "title": "Commit billions to affordable housing and rehabilitation; expand housing for homeless people",
+      "summary": "The Municipal Archives says Dinkins committed billions to affordable housing, calls rehabilitation a major achievement, and says the administration, with Governor Cuomo, created housing for mentally ill homeless people and cut the shelter population to a 20-year low.",
+      "topics": [
+        "housing"
+      ],
+      "status": "in_progress",
+      "stage": "funded",
+      "scope": "major",
+      "dates": {
+        "lastUpdated": "1993-12-31"
+      },
+      "rationale": "One archival summary; no unit totals read, so the link to the 1989 pledge is partial.",
+      "sources": [
+        {
+          "url": "https://www.archives.nyc/dinkins-gallery",
+          "title": "David N. Dinkins, 106th Mayor of the City of New York",
+          "publisher": "NYC Municipal Archives"
+        }
+      ],
+      "advances": [
+        "housing-production-1989"
+      ]
+    },
+    {
+      "id": "communicare-managed-medicare",
+      "section": "action",
+      "title": "Create Communi-care and Managed Medicare preventive care programs",
+      "summary": "The Municipal Archives says Dinkins created the Communi-care and Managed Medicare programs to give the poorest New Yorkers access to preventive care in their communities. No enrollment or outcome data was read.",
+      "topics": [
+        "health"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "major",
+      "dates": {
+        "lastUpdated": "1993-12-31"
+      },
+      "rationale": "Creation is stated by the city archive; reach and results were not verified.",
+      "sources": [
+        {
+          "url": "https://www.archives.nyc/dinkins-gallery",
+          "title": "David N. Dinkins, 106th Mayor of the City of New York",
+          "publisher": "NYC Municipal Archives"
+        }
+      ],
+      "advances": []
+    },
+    {
+      "id": "south-africa-divestment",
+      "section": "action",
+      "title": "Push pension fund divestment from South Africa and city bank ratings on apartheid",
+      "summary": "NYC100 says Dinkins fought to have the city divest $500 million of pension fund stock tied to South Africa and secured a bill letting the city rate banks on opposition to apartheid. The Municipal Archives says he signed strict anti-apartheid legislation after Nelson Mandela's 1990 visit.",
+      "topics": [
+        "budget"
+      ],
+      "status": "kept",
+      "stage": "in_effect",
+      "scope": "major",
+      "dates": {
+        "lastUpdated": "1993-12-31"
+      },
+      "rationale": "Legislation passage is stated by both city sources; full divestment of the $500 million is described as a fight, not confirmed complete.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20071012003808/http://nyc.gov/html/nyc100/html/classroom/hist_info/mayors.html",
+          "title": "NYC 100 -- NYC Mayors - The First 100 Years",
+          "publisher": "NYC.gov (NYC100), via Internet Archive",
+          "date": "2007-10-12"
+        },
+        {
+          "url": "https://www.archives.nyc/dinkins-gallery",
+          "title": "David N. Dinkins, 106th Mayor of the City of New York",
+          "publisher": "NYC Municipal Archives"
+        }
+      ],
+      "advances": []
+    }
+  ]
+}

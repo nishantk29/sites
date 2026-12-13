@@ -24,6 +24,34 @@
       "termEnd": "2021-12-31",
       "termSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
       "politicianId": "bill-de-blasio"
+    },
+    {
+      "name": "Michael Bloomberg",
+      "termStart": "2002-01-01",
+      "termEnd": "2013-12-31",
+      "termSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+      "politicianId": "michael-bloomberg"
+    },
+    {
+      "name": "Rudy Giuliani",
+      "termStart": "1994-01-01",
+      "termEnd": "2001-12-31",
+      "termSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+      "politicianId": "rudy-giuliani"
+    },
+    {
+      "name": "David Dinkins",
+      "termStart": "1990-01-01",
+      "termEnd": "1993-12-31",
+      "termSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+      "politicianId": "david-dinkins"
+    },
+    {
+      "name": "Ed Koch",
+      "termStart": "1978-01-01",
+      "termEnd": "1989-12-31",
+      "termSource": "https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page",
+      "politicianId": "ed-koch"
     }
   ]
 }

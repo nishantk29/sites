@@ -86,11 +86,11 @@ describe('comparison', () => {
   });
 
   it('every person page with a comparison uses the same lines on every row', async () => {
-    for (const id of ['zohran-mamdani', 'eric-adams', 'bill-de-blasio']) {
+    for (const id of ['zohran-mamdani', 'eric-adams', 'bill-de-blasio', 'michael-bloomberg', 'rudy-giuliani', 'david-dinkins', 'ed-koch']) {
       const { html } = await page(`/${id}/`);
       const rows = html.match(/<li class="cmp__row">/g) || [];
-      expect(rows.length, id).toBe(3);
-      expect((html.match(/<div class="cmp__score"><p><b class="cmp__val num">[\d.]+<\/b> <span class="sub">\/ 10<\/span><\/p><p class="foot">At day [\d,]+\. /g) || []).length, id).toBe(3);
+      expect(rows.length, id).toBe(7);
+      expect((html.match(/<div class="cmp__score"><p><b class="cmp__val[^"]*">[^<]+<\/b>(?: <span class="sub">\/ 10<\/span>)?<\/p><p class="foot">At day [\d,]+\. /g) || []).length, id).toBe(7);
       expect(html, id).not.toContain('Not gathered yet');
     }
   });

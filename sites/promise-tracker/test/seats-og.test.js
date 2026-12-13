@@ -11,13 +11,17 @@ const ids = new Set(politicians.map((p) => p.data.id));
 const seats = loadSeatFiles();
 
 describe('seat files', () => {
-  it('nyc-mayor lists Mamdani, Adams and de Blasio newest first with cited terms', () => {
+  it('nyc-mayor lists every NYC mayor since 1978 newest first with cited terms', () => {
     const seat = seats.find((s) => s.data.id === 'nyc-mayor');
     expect(validateSeat(seat.data, seat.file, ids)).toEqual([]);
     expect(seat.data.holders.map((h) => [h.name, h.politicianId, h.termStart, h.termEnd])).toEqual([
       ['Zohran Mamdani', 'zohran-mamdani', '2026-01-01', '2029-12-31'],
       ['Eric Adams', 'eric-adams', '2022-01-01', '2025-12-31'],
       ['Bill de Blasio', 'bill-de-blasio', '2014-01-01', '2021-12-31'],
+      ['Michael Bloomberg', 'michael-bloomberg', '2002-01-01', '2013-12-31'],
+      ['Rudy Giuliani', 'rudy-giuliani', '1994-01-01', '2001-12-31'],
+      ['David Dinkins', 'david-dinkins', '1990-01-01', '1993-12-31'],
+      ['Ed Koch', 'ed-koch', '1978-01-01', '1989-12-31'],
     ]);
     for (const h of seat.data.holders) expect(h.termSource).toBe('https://www.nyc.gov/site/dcas/about/green-book-mayors-of-the-city-of-new-york.page');
   });
