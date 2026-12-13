@@ -131,7 +131,8 @@ function restart() {
 const screens = {
   home: () => {
     const stats = readStats();
-    const resume = resumeAction(saved, { label: 'Resume puzzle', note: 'Pick up where you left off.' });
+    // A finished puzzle is saved too (so Back and reload show it), but there is nothing to resume.
+    const resume = saved.load()?.solved ? null : resumeAction(saved, { label: 'Resume puzzle', note: 'Pick up where you left off.' });
     const today = utcDay();
     const solvedToday = stats.last === today;
     const streakNote = stats.streak ? `Streak: ${stats.streak} ${stats.streak === 1 ? 'day' : 'days'}` : 'Solve today to start a streak';
@@ -140,7 +141,7 @@ const screens = {
       tagline: 'Place the suspects in the mansion. Every clue must hold.',
       players: 'Solo · one daily puzzle',
       primary: resume || { label: solvedToday ? 'Practice puzzle' : "Today's puzzle", act: solvedToday ? 'practice' : 'daily' },
-      secondary: resume ? [{ label: solvedToday ? 'Practice puzzle' : "Today's puzzle", act: solvedToday ? 'practice' : 'daily' }, { label: 'Practice puzzle', act: 'practice' }] : (solvedToday ? [] : [{ label: 'Practice puzzle', act: 'practice' }]),
+      secondary: solvedToday ? (resume ? [{ label: 'Practice puzzle', act: 'practice' }] : []) : (resume ? [{ label: "Today's puzzle", act: 'daily' }] : []).concat([{ label: 'Practice puzzle', act: 'practice' }]),
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="daily"]')?.addEventListener('click', () => startPuzzle('daily'));
     main.querySelector('[data-act="practice"]')?.addEventListener('click', () => startPuzzle('practice'));
@@ -185,14 +186,16 @@ const screens = {
       h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: check, disabled: state.solved || null }, 'Check'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: undo, disabled: !state.history || state.solved || null }, 'Undo'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: restart }, 'Restart'));
-    const feedback = state.solved
-      ? h('div', { class: 'wd-done' }, h('p', { class: 'f-text', role: 'status' }, `Correct. Solved in ${fmt(state.elapsed)}.`), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: share }, 'Share result'), state.feedback && state.feedback !== 'Correct.' ? h('p', { class: 'f-text', role: 'status' }, state.feedback) : null)
-      : h('p', { class: 'f-text', role: 'status' }, state.feedback);
     const shareBox = state.shareText ? h('pre', { class: 'wd-share', tabindex: '0' }, state.shareText) : null;
-    return h('main', { class: 'screen', id: 'main' }, bar,
+    // Solved: the result and Share sit at the top of the screen, above the board, so they are in view without scrolling.
+    const done = state.solved
+      ? h('div', { class: 'wd-done' }, h('p', { class: 'f-text wd-result', role: 'status' }, `Correct. Solved in ${fmt(state.elapsed)}.`), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: share }, 'Share result'), state.feedback && state.feedback !== 'Correct.' ? h('p', { class: 'f-text', role: 'status' }, state.feedback) : null, shareBox)
+      : null;
+    const feedback = state.solved ? null : h('p', { class: 'f-text', role: 'status' }, state.feedback);
+    return h('main', { class: 'screen', id: 'main' }, bar, done,
       h('div', { class: 'wd-board' },
         h('div', { class: 'wd-left' }, grid, legend, picks),
-        h('div', { class: 'wd-right' }, h('h2', { class: 'wd-h' }, 'Clues'), clues, actions, feedback, shareBox)));
+        h('div', { class: 'wd-right' }, h('h2', { class: 'wd-h' }, 'Clues'), clues, actions, feedback, state.solved ? null : shareBox)));
   },
 };
 

@@ -96,11 +96,12 @@ test('two letters off is not a suggestion', () => {
   assert.equal(matchAnswer(prompt, 'Snwo leopart').status, 'unlisted', 'two changes');
 });
 
-test('an answer the bank does not list is unlisted: tier 4, flagged unverified', () => {
+test('an answer the bank does not list is unlisted: median tier 3 (30 points), not Rare, flagged unverified', () => {
   const r = matchAnswer(prompt, 'Giraffe');
   assert.equal(r.status, 'unlisted');
-  assert.equal(r.tier, 4);
-  assert.equal(r.points, 60);
+  assert.equal(r.tier, 3);
+  assert.equal(r.points, 30);
+  assert.ok(r.points < TIERS[4].points, 'nonsense never beats a Rare listed answer');
   assert.equal(r.unverified, true);
 });
 
@@ -134,7 +135,7 @@ test('room scoring groups aliases with the canonical answer, and unlisted answer
     { player: 'e', result: matchAnswer(prompt, 'Gnu') },
   ]);
   const points = Object.fromEntries(round.map((r) => [r.player, r.points]));
-  assert.deepEqual(points, { a: 0, b: 0, c: 0, d: 0, e: 60 });
+  assert.deepEqual(points, { a: 0, b: 0, c: 0, d: 0, e: 30 });
 });
 
 test('room scoring: an unconfirmed suggestion scores 0 until resolved', () => {
