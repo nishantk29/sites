@@ -40,7 +40,7 @@ test('a valid typed answer is submitted at zero; an unconfirmed typo scores 0 at
   assert.equal(sub.results[0].status, 'timeout');
   assert.equal(sub.results[0].points, POINTS[prompt.answers[0].tier]);
   // a typo that was never confirmed is a zero at the timer
-  const typo = prompt.answers.find((e) => e.a.replace(/[^a-z]/gi, '').length >= 7);
+  const typo = prompt.answers.find((e) => /^[a-z]{7,}$/i.test(e.a));
   const bad = D.tick(s, end, bank, typo.a.replace(/[^a-z]/gi, '').slice(0, -1));
   assert.equal(bad.results[0].points, 0);
   const blank = D.tick(s, end, bank, '');
@@ -52,7 +52,7 @@ const POINTS = { 1: 10, 2: 15, 3: 30, 4: 60, 5: 85, 6: 100 };
 test('the typo confirm: No keeps the answer open, Yes scores the listed answer', () => {
   const s0 = D.dailySession({ bank, date: DATE, now: T0 });
   const prompt = D.promptAt(s0, bank);
-  const listed = prompt.answers.find((e) => e.a.replace(/[^a-z]/gi, '').length >= 7);
+  const listed = prompt.answers.find((e) => /^[a-z]{7,}$/i.test(e.a));
   const typed = listed.a.replace(/[^a-z]/gi, '').slice(0, -1); // one letter missing
   const c = D.checkTyped(prompt, typed);
   assert.equal(c.kind, 'suggest', 'one letter off must be a suggestion, never scored silently');
