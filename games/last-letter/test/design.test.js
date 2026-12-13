@@ -197,6 +197,6 @@ test('DESIGN.md and RULES.md exist and describe the hub look', () => {
 test('phone first: no fixed widths that can overflow 390px', () => {
   assert.doesNotMatch(css, /(^|[;{\s])(width|min-width):\s*\d{3,}px/);
   assert.match(kit, /--f-col:40rem;/);
-  assert.match(kit, /\.f-wrap\{width:min\(100%,var\(--f-col\)\)/);
+  assert.match(kit, /\.f-wrap\{[^}]*width:min\(var\(--f-maxw\),100% - 2 \* var\(--f-margin\)\)/); // the page container, as the header and footer
   assert.match(read('public/js/app.js'), /class: 'f-wrap'/);
 });

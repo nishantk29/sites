@@ -93,6 +93,10 @@ Every app's logo is a full-bleed tile in the app's own colour (the app's `favico
 - Contrast: every glyph colour keeps 3:1 against the tile in light and in dark, and the dark tile stands off the dark ground (1.25:1). A shape that sits on another shape, such as an outline, takes `class="x"` and is not measured. A cutout in the tile's own colour is not measured either.
 - `scripts/logo-tiles.test.mjs` enforces this for every app; `scripts/logo-known.json` lists apps not migrated yet and only shrinks. PNG icons (apple-touch, manifest, maskable) are light-only by nature and are not part of the dark variant.
 
+## One left edge, one right edge
+
+The header, the page content and the footer all sit in the one container (`--f-maxw` / `--maxw`, `--f-margin` / `--margin` from each edge): the logo, the footer's Credits and the content start on its left edge; the help icon, "Made by hatethespurs" and the content end on its right. An app never sets its own `--f-maxw` or its own content width on a page under the top bar. A reading page (help, credits, 404) is one 40rem column that starts on the same left edge (`.f-textpage`, `.nk-textpage`, `.f-page--left`), never centred under a wider header. The logo tile and its gap to the title (8px) are the same in every app. `scripts/header-align.e2e.mjs` measures it in WebKit at 390, 768, 1280 and 1600 wide and fails past 1px; the logo's 2px ring sits outside its 32px box by design and is not counted.
+
 ## Shared foundation
 
 One scale for every game and site (owner decision, 2026-12-10). The source is `packages/foundation/tokens.mjs` (values) and `packages/foundation/components.mjs` (markup helpers and the shared CSS). `npm run sync-foundation` writes them between the `foundation:begin/end` markers of `packages/game-kit/family.css` (`--f-` names) and `packages/nk-design-system/css/tokens.css` and `chrome.css` (`--nk-` names); then `npm run sync-kit` and `npm run sync-ds` copy those into every app. `scripts/foundation.test.mjs` fails when a copy drifts.

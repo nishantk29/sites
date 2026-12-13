@@ -262,6 +262,10 @@ jobs:
       - name: No resting shadow, the changed apps
         if: ${{ needs.plan.outputs.shadow_apps != '' }}
         run: PW_DIR="$RUNNER_TEMP/pw" node scripts/no-resting-shadow.e2e.mjs ${{ needs.plan.outputs.shadow_apps }}
+      # Header, content and footer share one left and one right edge, and the logo is one tile (scripts/header-align.e2e.mjs; R-ledger entry).
+      - name: Header, content and footer edges line up, the changed apps
+        if: ${{ needs.plan.outputs.shadow_apps != '' }}
+        run: PW_DIR="$RUNNER_TEMP/pw" node scripts/header-align.e2e.mjs ${{ needs.plan.outputs.shadow_apps }}
 
   # No box has a shadow at rest (scripts/no-resting-shadow.e2e.mjs): every route of every app, started with wrangler dev --local, in
   # Chromium and WebKit at 390 and 1280, light and dark, plus the states the app's own buttons open. Hover/press shadows are allowed.
@@ -271,7 +275,7 @@ jobs:
     needs: [plan, quick]
     if: ${{ needs.plan.outputs.browser_all == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -303,6 +307,8 @@ jobs:
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
       - name: No resting shadow, every route of every app (shard ${{ matrix.shard }})
         run: SHARD=${{ matrix.shard }} PW_DIR="$RUNNER_TEMP/pw" node scripts/no-resting-shadow.e2e.mjs
+      - name: Header, content and footer edges line up, every app (shard ${{ matrix.shard }})
+        run: SHARD=${{ matrix.shard }} PW_DIR="$RUNNER_TEMP/pw" node scripts/header-align.e2e.mjs
 
   # Report-only audits (scripts/audits.mjs): unslop-anything over the source and Lighthouse (mobile and desktop) against each
   # app under wrangler dev, for the same apps as basics (every app, in four shards, when a shared check changed). Not in `test`'s

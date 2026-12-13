@@ -47,7 +47,7 @@ b{font-weight:700}
 .f-btn[disabled],.f-btn[aria-disabled="true"]{border-width:3px}
 
 /* ---- header: the kit's bar (family.css) sits above <main>; only the page body is styled here ---- */
-.cb-main{flex:1 0 auto;width:100%;max-width:34rem;margin:0 auto;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-left)) var(--f-s6);outline:none}
+.cb-main{box-sizing:border-box;flex:1 0 auto;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:var(--f-s5) 0 var(--f-s6);outline:none}
 .cb-wide{width:100%}
 .cb-noscript{padding:var(--f-s4);text-align:center}
 
@@ -187,7 +187,6 @@ b{font-weight:700}
    Same breakpoint as the kit's two panes. Home: the hero on the left, ranks and actions on the right. Play: the case,
    board and tray on the left, the case file beside them. Result: the verdict on the left, the case file on the right. */
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .cb-main{max-width:none;padding-left:var(--f-frame-pad);padding-right:var(--f-frame-pad)}
   .home,.play,.result{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s6);align-items:start}
   .home>.hero{grid-column:1;grid-row:1 / span 2}
   .home>.levels,.home>.home-actions{grid-column:2}

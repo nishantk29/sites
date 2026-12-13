@@ -101,9 +101,9 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-search__input::-webkit-search-decoration{-webkit-appearance:none}
 .nk-search__btn{flex:none;height:var(--control-h);min-height:var(--control-h);box-shadow:none}
 
-/* text page (help, credits, about, methodology, 404): one column; each heading grouped with its text (12px), a section
+/* text page (help, credits, about, methodology, 404): one column, its left edge on the page container's (the logo, the footer's Credits); each heading grouped with its text (12px), a section
    gap between groups, a medium gap (24px) under the h1. One body size; examples go in a callout, never smaller text. */
-.nk-textpage{box-sizing:border-box;width:min(40rem,100% - 2 * var(--margin));margin-inline:auto;padding:var(--page-top) 0 var(--page-bottom);
+.nk-textpage{box-sizing:border-box;width:min(40rem,100% - 2 * var(--margin));margin-left:max(var(--margin),calc((100% - var(--maxw)) / 2));margin-right:auto;padding:var(--page-top) 0 var(--page-bottom);
   display:flex;flex-direction:column;font-size:var(--nk-fs-body);line-height:var(--nk-lh-body)}
 .nk-textpage > *{margin:0}
 .nk-textpage > * + *{margin-top:var(--section-gap)}

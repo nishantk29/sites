@@ -174,7 +174,7 @@
    On a phone they stack in reading order in one 40rem column. From 60rem wide, and on a phone held sideways,
    they sit side by side inside the 76rem frame and fill the height. .f-wrap--play swaps the widths for a play
    screen under a header, so the board gets the wider pane. */
-.f-wrap{width:min(100%,var(--f-col));margin:0 auto;padding:var(--f-s4) var(--f-s4) var(--f-s5);display:flex;flex-direction:column;gap:var(--f-s4)}
+.f-wrap{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:var(--f-s4) 0 var(--f-s5);display:flex;flex-direction:column;gap:var(--f-s4)}
 .f-wrap--play{min-height:0}
 .f-pane{display:flex;flex-direction:column;gap:var(--f-s4);min-width:0}
 .f-pane--side{flex:1 1 auto}
@@ -188,20 +188,20 @@
 
 /* breakpoints can't read custom properties, so these are written out: 60rem, and a phone on its side */
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .f-wrap{width:min(100%,var(--f-frame));display:grid;grid-template-columns:minmax(0,var(--f-pane-lead)) minmax(0,var(--f-pane-side));column-gap:var(--f-pane-gap);align-items:start}
+  .f-wrap{display:grid;grid-template-columns:minmax(0,var(--f-pane-lead)) minmax(0,var(--f-pane-side));column-gap:var(--f-pane-gap);align-items:start}
   .f-wrap--play{grid-template-columns:minmax(0,var(--f-pane-side)) minmax(0,var(--f-pane-lead));align-items:stretch}
   .f-pane--lead{position:sticky;top:var(--f-s4)}
   .f-wrap--play .f-pane--lead{position:static}
   .f-pane--side{min-height:100%}
 }
 @media (min-width:60rem){
-  .f-wrap{padding:var(--f-s6)}
+  .f-wrap{padding-block:var(--f-s6)}
   /* the hero fills the lead pane's height and sets its text at the bottom */
   .f-pane--lead .f-hero{min-height:calc(100vh - var(--f-s6) * 2 - var(--f-shadow-x) - var(--f-header-h) - var(--f-border) - var(--f-foot-h));min-height:calc(100dvh - var(--f-s6) * 2 - var(--f-shadow-x) - var(--f-header-h) - var(--f-border) - var(--f-foot-h));align-content:end;padding:var(--f-box-pad-wide)}
   .f-wrap--play{min-height:calc(100vh - var(--f-header-h) - var(--f-border) - var(--f-foot-h));min-height:calc(100dvh - var(--f-header-h) - var(--f-border) - var(--f-foot-h))}
 }
 @media (orientation:landscape) and (max-height:36rem){
-  .f-wrap{padding:var(--f-s3) var(--f-s4)}
+  .f-wrap{padding-block:var(--f-s3)}
 }
 
 /* ---- footer: links always have a 44px tap area ---- */
@@ -242,6 +242,8 @@
 .f-header--std .f-header-help{margin-left:auto;font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .f-page{box-sizing:border-box;width:100%;max-width:var(--f-frame);margin:0 auto;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s7) max(var(--f-s4),env(safe-area-inset-left));display:grid;gap:var(--f-s5);align-content:start}
 .f-page--narrow{max-width:var(--f-col)}
+/* a reading page (help): the column starts on the page container's left edge, under the logo, not centred (scripts/header-align.e2e.mjs) */
+.f-page--left{margin-left:max(var(--f-margin),calc((100% - var(--f-maxw)) / 2));margin-right:auto;width:min(var(--f-col),100% - 2 * var(--f-margin));padding-inline:0}
 .f-grid{display:grid;gap:var(--f-s4);grid-template-columns:minmax(0,1fr)}
 @media (min-width:48rem){.f-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:64rem){.f-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.f-split{display:grid;grid-template-columns:minmax(16rem,20rem) minmax(0,1fr);gap:var(--f-s6);align-items:start}}
@@ -354,7 +356,7 @@
 /* top bar: the game's logo and name on the left (to its home), Game Night and Help icons on the right. 56px, 3px ink rule. */
 .f-header--game{display:block;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .f-header__in{display:flex;align-items:center;gap:var(--f-s1);min-height:var(--f-header-h)}
-.f-header--game .f-header-home{justify-content:flex-start;gap:var(--f-s1);min-width:0;margin-right:auto;padding-right:0}
+.f-header--game .f-header-home{justify-content:flex-start;gap:var(--f-s2);min-width:0;margin-right:auto;padding-right:0}
 .f-header-home picture{display:flex;flex:none}
 /* the one logo tile (docs/design-standard.md, "Logo tile"): own colour, 7px corners, 2px ring in the page ink (cream in dark) */
 .f-header-logo{flex:none;width:32px;height:32px;border-radius:var(--f-logo-r);outline:var(--f-logo-ring) solid var(--f-ink)}
@@ -491,9 +493,9 @@
 .f-search__input::-webkit-search-decoration{-webkit-appearance:none}
 .f-search__btn{flex:none;height:var(--f-btn-h);min-height:var(--f-btn-h);box-shadow:none}
 
-/* text page (help, credits, about, methodology, 404): one column; each heading grouped with its text (12px), a section
+/* text page (help, credits, about, methodology, 404): one column, its left edge on the page container's (the logo, the footer's Credits); each heading grouped with its text (12px), a section
    gap between groups, a medium gap (24px) under the h1. One body size; examples go in a callout, never smaller text. */
-.f-textpage{box-sizing:border-box;width:min(var(--f-col),100% - 2 * var(--f-margin));margin-inline:auto;padding:var(--f-page-top) 0 var(--f-page-bottom);
+.f-textpage{box-sizing:border-box;width:min(var(--f-col),100% - 2 * var(--f-margin));margin-left:max(var(--f-margin),calc((100% - var(--f-maxw)) / 2));margin-right:auto;padding:var(--f-page-top) 0 var(--f-page-bottom);
   display:flex;flex-direction:column;font-size:var(--f-fs-body);line-height:var(--f-lh-body)}
 .f-textpage > *{margin:0}
 .f-textpage > * + *{margin-top:var(--f-section-gap)}
