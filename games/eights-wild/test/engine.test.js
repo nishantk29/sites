@@ -162,10 +162,12 @@ test('the next round deals again, moves the first seat on, and keeps the scores'
   assert.equal(next.hands[0].length, 7);
 });
 
-test('a starting eight keeps its own suit in play and is not wild', () => {
-  for (let i = 0; i < 40; i += 1) {
+test('the starting card is never an eight: an eight turned up is buried and the next card is used', () => {
+  for (let i = 0; i < 400; i += 1) {
     const g = newGame({ names: ['a', 'b'], seed: `start-${i}` });
+    assert.notEqual(g.discard[0].rank, '8');
     assert.equal(g.suit, g.discard[0].suit);
+    assert.equal(cardCount(g), 52);
   }
 });
 

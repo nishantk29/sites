@@ -3,11 +3,17 @@
 Eights Wild is a shedding card game for 2 to 6 players, played with one standard 52-card deck. It is an original
 set of rules in the public-domain family of "Crazy Eights" games. The name is ours.
 
+Checked on 2026-12-13 against the published basic Crazy Eights rules on Pagat (pagat.com/eights/crazy8s.html), read as rules text
+only: the deal (5 each, 7 with two players), one draw when you cannot play, the discard reshuffled when the stock runs out, and
+the card points (eights 50, face cards 10, aces 1, others face value) all match. Where we differ on purpose: a starting eight is
+buried (Pagat has the dealer name its suit); a blocked round goes to the lowest hand (Pagat's variants simply score the cards held);
+and the game runs to 100 points (Pagat's basic game sets no target).
+
 ## Deal and start
 
 1. Two players get 7 cards each. Three to six players get 5 each.
 2. The rest of the deck is the stock. The first card off the stock is turned up to start the discard.
-3. The starting card is never wild. If it is an eight, its own suit is the suit in play.
+3. The starting card is never an eight. If an eight comes up, it is buried at the bottom of the stock and the next card is turned instead.
 4. Player 1 moves first. Play passes clockwise.
 
 ## On your turn

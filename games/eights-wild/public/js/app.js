@@ -13,8 +13,8 @@ const saved = savedGame({ key: 'eights-wild', version: 1 });
 let session = null;
 let botTimer = null;
 
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const SUIT_WORD = { clubs: 'clubs', diamonds: 'diamonds', hearts: 'hearts', spades: 'spades' };
-const RANK_WORD = { A: 'Ace', J: 'Jack', Q: 'Queen', K: 'King' };
 
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -39,7 +39,7 @@ function persist() {
 function startGame(mode, names) {
   saved.clear();
   const list = mode === 'bot' ? ['You', ...names] : names;
-  session = { game: newGame({ names: list, seed: `${Date.now()}` }), mode, names: list, shownFor: null, selected: null, message: '' };
+  session = { game: newGame({ names: list, seed: `${Date.now()}` }), mode, names: list, shownFor: null, selected: null, message: '', lastMove: '' };
   persist();
   go('table');
 }
@@ -47,14 +47,19 @@ function startGame(mode, names) {
 function resumeGame() {
   const rec = saved.load();
   if (!rec || !rec.game) return go('home');
-  session = { game: rec.game, mode: rec.mode, names: rec.names, shownFor: null, selected: null, message: '' };
+  session = { game: rec.game, mode: rec.mode, names: rec.names, shownFor: null, selected: null, message: '', lastMove: '' };
   go('table');
 }
 
 function dispatch(move) {
   if (!session) return;
   try {
+    const who = session.names[session.game.turn];
+    const playedCard = move.type === 'play' ? session.game.hands[session.game.turn].find((c) => c.id === move.id) : null;
     session.game = apply(session.game, move);
+    session.lastMove = move.type === 'play'
+      ? `${who} played the ${cardName(playedCard)}${playedCard.rank === '8' ? ` and named ${SUIT_WORD[move.suit]}` : ''}.`
+      : move.type === 'draw' ? `${who} drew a card.` : move.type === 'pass' ? `${who} passed.` : '';
     session.message = '';
     session.selected = null;
     // Every move ends a turn, so the next player gets the curtain again and nobody sees the last hand.
@@ -129,108 +134,127 @@ const screens = {
     const g = session.game;
     if (g.phase === 'game-over') return resultScreen();
     if (g.phase === 'round-over') return resultScreen();
-    if (isBotTurn()) return botWaitScreen();
     if (needsCurtain()) return curtainScreen(actor());
     return tableScreen();
   },
 };
 
-// The curtain is the only thing on screen while the phone is passed. It shows the name and counts, never a card.
+// The curtain is the only thing on screen while the phone is passed. It shows the name, the last move (a played card is on
+// the table anyway) and card counts, never a card from anyone's hand.
 function curtainScreen(seat) {
   const name = session.names[seat];
   return h('main', { class: 'screen ew-curtain', id: 'main' },
-    h('p', { class: 'f-text ew-eyebrow' }, 'Pass the phone'),
-    h('h1', { class: 'ew-h1' }, `Hand to ${name}`),
-    h('p', { class: 'f-text' }, 'Everyone else look away. Your cards show once you lift the curtain.'),
-    btn(`I am ${name}, show my cards`, () => {
-      session.shownFor = seat;
-      draw();
-    }));
+    h('div', { class: 'ew-curtain__panel' },
+      h('p', { class: 'ew-eyebrow' }, 'Pass the phone'),
+      h('h1', { class: 'ew-h1' }, `Hand to ${name}`),
+      h('p', { class: 'f-text' }, 'Everyone else look away. Your cards show once you lift the curtain.'),
+      session.lastMove ? h('p', { class: 'ew-last', role: 'status' }, session.lastMove) : null,
+      btn(`I am ${name}, show my cards`, () => {
+        session.shownFor = seat;
+        draw();
+      })));
 }
 
-function botWaitScreen() {
-  scheduleBot();
-  return h('main', { class: 'screen', id: 'main' },
-    h('h1', { class: 'ew-h1' }, `${session.names[actor()]} is playing`),
-    h('p', { class: 'f-text', role: 'status' }, 'Waiting for the computer.'));
-}
-
+// Bot turns keep the table on screen (your hand stays put, the buttons rest) so the game never flashes to a blank page.
 function scheduleBot() {
   if (botTimer) clearTimeout(botTimer);
   botTimer = setTimeout(() => {
     botTimer = null;
     if (!session || !isBotTurn()) return;
     dispatch(botMove(session.game));
-  }, 700);
+  }, 900);
 }
 
+const isRed = (suit) => suit === 'hearts' || suit === 'diamonds';
+
 // Card faces are real buttons with the kit's card classes. A card is tapped to select it, then Play sends it.
-function cardNode(card, selected, onTap) {
-  const red = card.suit === 'hearts' || card.suit === 'diamonds';
-  const node = h('button', {
-    type: 'button',
-    class: `ct-card${red ? ' ct-card--red' : ''}${selected ? ' ct-card--selected' : ''}`,
+function cardNode(card, { selected = false, state = '', onTap = null } = {}) {
+  const node = h(onTap ? 'button' : 'div', {
+    ...(onTap ? { type: 'button', onclick: () => onTap(card.id), 'aria-pressed': selected ? 'true' : 'false' } : { role: 'img' }),
+    class: `ct-card ew-card${isRed(card.suit) ? ' ct-card--red' : ''}${selected ? ' ct-card--selected' : ''}${state ? ` ew-card--${state}` : ''}${onTap ? '' : ' ct-card--static'}`,
     'data-id': card.id,
     'aria-label': cardName(card),
-    'aria-pressed': selected ? 'true' : 'false',
-    onclick: () => onTap(card.id),
   });
   const corner = (cls) => h('span', { class: `ct-card__corner ${cls}`, 'aria-hidden': 'true' },
     h('span', { class: 'ct-card__rank' }, card.rank), h('span', { class: 'ct-card__suit' }, SUIT_GLYPH[card.suit]));
-  node.append(corner('ct-card__corner--top'), corner('ct-card__corner--bottom'));
+  node.append(corner('ct-card__corner--top'), h('span', { class: 'ew-pip', 'aria-hidden': 'true' }, SUIT_GLYPH[card.suit]), corner('ct-card__corner--bottom'));
   return node;
 }
 
-function handFan(seat) {
+// Place the fan from the box's real width. Runs on load and on every resize, so phone, tablet and laptop all get a layout that
+// keeps every card's exposed strip at 44px or more (wrapping onto a second row rather than squeezing).
+function placeFan(box, nodes) {
+  const width = box.clientWidth;
+  if (!width) return;
+  const cw = parseFloat(getComputedStyle(box).getPropertyValue('--ew-cw')) || 72;
+  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw });
+  box.style.height = `${layout.height}px`;
+  nodes.forEach((node, i) => {
+    const p = layout.positions[i];
+    Object.assign(node.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
+  });
+}
+
+function handFan(seat, resting) {
   const g = session.game;
   const hand = g.hands[seat];
+  const mine = new Set(playableCards(g, seat).map((c) => c.id));
   const box = h('div', { class: 'ew-hand ct-hand', role: 'group', 'aria-label': 'Your hand' });
-  const width = Math.min(640, Math.max(200, (typeof window !== 'undefined' && window.innerWidth ? window.innerWidth - 40 : 350)));
-  const layout = fanLayout({ count: hand.length, width, cardWidth: 64 });
-  box.style.height = `${layout.height}px`;
-  hand.forEach((card, i) => {
-    const node = cardNode(card, session.selected === card.id, (id) => {
+  const nodes = hand.map((card) => cardNode(card, {
+    selected: session.selected === card.id,
+    state: resting ? '' : mine.has(card.id) ? 'ok' : 'rest',
+    onTap: resting ? null : (id) => {
       session.selected = session.selected === id ? null : id;
       session.message = '';
       draw();
-    });
-    const p = layout.positions[i];
-    Object.assign(node.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px` });
-    box.append(node);
-  });
+    },
+  }));
+  box.append(...nodes);
+  if (resting) nodes.forEach((n) => { n.removeAttribute('aria-pressed'); });
+  new ResizeObserver(() => placeFan(box, nodes)).observe(box);
+  queueMicrotask(() => placeFan(box, nodes));
   return box;
 }
 
-function topCardNode() {
-  const top = publicView(session.game).top;
-  if (!top) return h('p', { class: 'f-text' }, 'Empty');
-  return h('div', { class: 'ew-top' }, cardNode(top, false, () => {}), h('p', { class: 'f-text' }, `On the table: ${RANK_WORD[top.rank] ?? top.rank} of ${SUIT_WORD[top.suit]}`));
+function suitBadge(suit) {
+  return h('div', { class: `ew-suitbadge${isRed(suit) ? ' ew-suitbadge--red' : ''}`, 'aria-live': 'polite' },
+    h('span', { class: 'ew-suitbadge__glyph', 'aria-hidden': 'true' }, SUIT_GLYPH[suit]),
+    h('span', { class: 'ew-suitbadge__text' }, h('span', { class: 'ew-cap' }, 'Suit in play'), h('strong', {}, SUIT_WORD[suit])));
 }
 
-function suitLine() {
+// The table: stock (face down) and the top card (face up) side by side, with the suit in play beside them.
+function board() {
   const g = session.game;
-  const word = SUIT_WORD[g.suit];
-  return h('p', { class: 'ew-suit f-text', 'aria-live': 'polite' }, `Play ${word} ${SUIT_GLYPH[g.suit]}, a matching rank, or an eight.`);
+  const top = publicView(g).top;
+  const stockCard = h('div', { class: 'ct-card ct-card--back ct-card--static ew-card ew-back', role: 'img', 'aria-label': `Stock, ${plural(g.stock.length, 'card')}` },
+    h('span', { class: 'ew-back__n' }, String(g.stock.length)));
+  return h('div', { class: 'ew-board' },
+    h('div', { class: 'ew-pile' }, stockCard, h('p', { class: 'ew-cap' }, `Stock, ${plural(g.stock.length, 'card')}`)),
+    h('div', { class: 'ew-pile' }, cardNode(top), h('p', { class: 'ew-cap' }, 'Top card')),
+    suitBadge(g.suit));
 }
 
 function playerRow() {
   const g = session.game;
   const v = publicView(g);
-  return h('ul', { class: 'ew-players' },
-    ...session.names.map((name, seat) => h('li', { class: `ew-player${seat === g.turn ? ' ew-player--turn' : ''}` },
+  return h('ul', { class: 'ew-players', 'aria-label': 'Players' },
+    ...session.names.map((name, seat) => h('li', { class: `ew-player${seat === g.turn ? ' ew-player--turn' : ''}`, 'aria-current': seat === g.turn ? 'true' : null },
       h('span', { class: 'ew-player__name' }, name),
-      h('span', { class: 'ew-player__meta f-text' }, `${v.counts[seat]} ${v.counts[seat] === 1 ? 'card' : 'cards'}, ${g.scores[seat]} pts`))));
+      h('span', { class: 'ew-player__meta' }, `${plural(v.counts[seat], 'card')} in hand`),
+      h('span', { class: 'ew-player__meta' }, plural(g.scores[seat], 'point')))));
 }
 
 function tableScreen() {
   const g = session.game;
+  const resting = isBotTurn();
   const seat = session.mode === 'pass' ? actor() : 0;
   const myPlays = new Set(playableCards(g, seat).map((c) => c.id));
   const selected = session.selected;
-  const canPlay = selected && myPlays.has(selected);
-  const legal = legalMoves(g);
+  const canPlay = !resting && selected && myPlays.has(selected);
+  const legal = resting ? [] : legalMoves(g);
   const canDraw = legal.some((m) => m.type === 'draw');
   const canPass = legal.some((m) => m.type === 'pass');
+  if (resting) scheduleBot();
 
   const bar = h('div', { class: 'ew-bar' });
   mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: true }), on: {
@@ -239,25 +263,28 @@ function tableScreen() {
     end: () => { saved.clear(); session = null; stack.reset(); show('home'); },
   } });
 
+  const hint = resting ? `${session.names[g.turn]} is thinking.`
+    : canDraw ? 'Nothing in your hand matches. Draw a card.'
+    : canPass ? 'Nothing to play and the stock is empty. Pass.'
+    : canPlay ? 'Press Play, or tap another card.'
+    : 'Tap a card that matches the suit or the rank. Eights match anything.';
   const actions = h('div', { class: 'ew-actions' },
     btn('Play', () => playSelected(seat), 'primary', { disabled: canPlay ? null : true }),
-    canDraw ? btn('Draw one', () => dispatch({ type: 'draw' }), 'secondary') : null,
+    btn('Draw a card', () => dispatch({ type: 'draw' }), 'secondary', { disabled: canDraw ? null : true }),
     canPass ? btn('Pass', () => dispatch({ type: 'pass' }), 'secondary') : null);
 
   return h('main', { class: 'screen ew-table', id: 'main' },
     bar,
     h('div', { class: 'ew-layout' },
-      h('section', { class: 'ew-centre' },
-        h('h1', { class: 'ew-h1 ew-turn' }, `${session.names[g.turn]} to play`),
-        suitLine(),
-        h('div', { class: 'ew-piles' },
-          topCardNode(),
-          h('p', { class: 'f-text ew-stock' }, `Stock: ${g.stock.length} ${g.stock.length === 1 ? 'card' : 'cards'} left`)),
-        playerRow(),
-        session.message ? h('p', { class: 'ew-message', role: 'alert' }, session.message) : null),
+      h('section', { class: 'ew-centre', 'aria-label': 'The table' },
+        h('h1', { class: 'ew-h1 ew-turn' }, resting ? `${session.names[g.turn]} is playing` : `${session.names[g.turn]} to play`),
+        session.lastMove ? h('p', { class: 'ew-last', role: 'status' }, session.lastMove) : null,
+        board(),
+        playerRow()),
       h('section', { class: 'ew-mine' },
-        h('h2', { class: 'ew-h2' }, `${session.names[seat]}, your hand`),
-        handFan(seat),
+        h('h2', { class: 'ew-h2' }, `${session.names[seat]}, your hand (${g.hands[seat].length})`),
+        handFan(seat, resting),
+        session.message ? h('p', { class: 'ew-message', role: 'alert' }, session.message) : h('p', { class: 'ew-hint', role: 'status' }, hint),
         actions)));
 }
 
@@ -271,16 +298,18 @@ function playSelected(seat) {
 
 // The suit picker for an eight. The eight is only played once a suit is named.
 function suitSheet(id) {
+  const close = () => { sheet.close(); sheet.remove(); };
   const sheet = h('dialog', { class: 'f-sheet ew-sheet', 'aria-labelledby': 'ew-sheet-title' },
     h('h2', { class: 'ew-h2', id: 'ew-sheet-title' }, 'Name the suit'),
     h('p', { class: 'f-text' }, 'The next card must match this suit, or be an eight.'),
-    h('div', { class: 'ew-suits' }, ...SUITS.map((suit) => btn(`${SUIT_GLYPH[suit]} ${SUIT_WORD[suit]}`, () => {
-      sheet.close();
-      sheet.remove();
-      dispatch({ type: 'play', id, suit });
-    }, 'secondary'))),
-    btn('Cancel', () => { sheet.close(); sheet.remove(); }, 'secondary'));
+    h('div', { class: 'ew-suits' }, ...SUITS.map((suit) => h('button', {
+      type: 'button',
+      class: `f-btn f-btn--secondary ew-btn ew-suitbtn${isRed(suit) ? ' ew-suitbtn--red' : ''}`,
+      onclick: () => { close(); dispatch({ type: 'play', id, suit }); },
+    }, h('span', { class: 'ew-suitbtn__glyph', 'aria-hidden': 'true' }, SUIT_GLYPH[suit]), SUIT_WORD[suit]))),
+    btn('Cancel', close, 'secondary', { class: 'f-btn f-btn--secondary ew-btn ew-cancel' }));
   document.body.append(sheet);
+  sheet.addEventListener('cancel', () => sheet.remove());
   sheet.showModal();
 }
 
@@ -289,16 +318,18 @@ function resultScreen() {
   const over = g.phase === 'game-over';
   const last = g.last;
   const winnerName = over ? session.names[g.winner] : session.names[last.winner];
+  const roundWinner = last ? last.winner : null;
   const rows = h('ul', { class: 'ew-scores' },
-    ...session.names.map((name, seat) => h('li', { class: 'ew-score' },
+    ...session.names.map((name, seat) => h('li', { class: `ew-score${seat === (over ? g.winner : roundWinner) ? ' ew-score--win' : ''}` },
       h('span', { class: 'ew-score__name' }, name),
-      h('span', { class: 'f-text' }, last ? `${last.left[seat]} left in hand` : ''),
-      h('span', { class: 'ew-score__total' }, `${g.scores[seat]} pts`))));
+      h('span', { class: 'ew-score__left' }, last ? (seat === roundWinner ? (last.reason === 'blocked' ? `Lowest hand, ${plural(last.left[seat], 'point')} left` : 'Emptied their hand') : `${plural(last.left[seat], 'point')} left in hand`) : ''),
+      h('span', { class: 'ew-score__total' }, plural(g.scores[seat], 'point')))));
+  const why = last && last.reason === 'blocked' ? 'Nobody could play or draw, so the lowest hand won the round.' : 'Emptied their hand first.';
   return h('main', { class: 'screen ew-result', id: 'main' },
+    h('p', { class: 'ew-eyebrow' }, over ? `Game over after ${plural(g.round, 'round')}` : `Round ${g.round} over`),
     h('h1', { class: 'ew-h1' }, over ? `${winnerName} wins the game` : `${winnerName} wins the round`),
-    h('p', { class: 'f-text' }, last && !over
-      ? `${last.reason === 'blocked' ? 'Nobody could play or draw, so the lowest hand won.' : 'Hand emptied.'} ${last.gain} points added.`
-      : `First to ${TARGET} points.`),
+    last ? h('p', { class: 'f-text' }, `${why} ${winnerName} scores ${plural(last.gain, 'point')} from the other hands.`) : null,
+    h('p', { class: 'f-text' }, over ? `${winnerName} reached ${TARGET} points first.` : `First to ${TARGET} points wins the game.`),
     rows,
     over
       ? btn('New game', () => { saved.clear(); session = null; go('setup'); })

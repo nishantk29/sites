@@ -33,11 +33,14 @@ export function handPoints(hand) {
 function startRound(names, seed, round) {
   const n = names.length;
   const { hands, rest } = deal(shuffle(standardDeck(), `${seed}:deal${round}`), { players: n, perHand: handSize(n) });
-  // The top of the stock is its last card. The first card turned up starts the discard; its suit is in play, even an eight.
-  const starter = topCard(rest);
+  // The top of the stock is its last card. The first card turned up starts the discard. A starting eight is buried at the
+  // bottom of the stock and the next card is turned instead, so the first player always has a real card to match.
+  const pool = rest.slice();
+  while (topCard(pool).rank === '8') pool.unshift(pool.pop());
+  const starter = topCard(pool);
   return {
     hands,
-    stock: rest.slice(0, -1),
+    stock: pool.slice(0, -1),
     discard: [starter],
     suit: starter.suit,
     turn: (round - 1) % n,

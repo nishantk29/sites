@@ -1,6 +1,6 @@
 // Offline cache so the game works with no signal (road trips). Bump VERSION when files change.
-const VERSION = 'eights-wild-6c9907f1ef';
-const FILES = ['/', '/help', '/credits', '/signature.css', '/styles.css', '/family.css', '/js/app.js', '/js/home.js', '/js/play.js', '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/icons/favicon-dark.svg', '/manifest.webmanifest'];
+const VERSION = 'eights-wild-4868c49f8c';
+const FILES = ['/', '/help', '/credits', '/signature.css', '/styles.css', '/family.css', '/js/app.js', '/js/home.js', '/js/play.js', '/js/engine.js', '/js/egg.js', '/js/prefetch.js', '/card-table.css', '/js/card-table/index.js', '/js/card-table/cards.js', '/js/card-table/piles.js', '/js/card-table/machine.js', '/js/card-table/curtain.js', '/js/card-table/scoring.js', '/js/card-table/layout.js', '/fonts/geist-var.woff2', '/fonts/instrument-serif-400.woff2', '/icons/favicon.svg', '/icons/favicon-dark.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
