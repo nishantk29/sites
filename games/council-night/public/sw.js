@@ -3,7 +3,7 @@
 // - Navigations: network-first, falling back to the cached app shell.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'b1e11021e0';
+const VERSION = '8b312fb46a';
 const PREFIX = 'council-';
 const CACHE = PREFIX + VERSION;
 
@@ -32,6 +32,7 @@ const PRECACHE = [
   '/js/card_art.js',
   '/js/cards.js',
   '/js/config-defaults.js',
+  '/js/egg.js',
   '/js/entropy.js',
   '/js/error-screen.js',
   '/js/event-log.js',
@@ -73,7 +74,7 @@ const PRECACHE = [
   '/setup.css',
   '/signature.css',
   '/styles.css',
-  '/transit.css',
+  '/transit.css'
 ];
 
 const isLive = (url) => url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/');
