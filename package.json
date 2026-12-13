@@ -20,6 +20,7 @@
     "check-logos": "node scripts/logos.mjs --check",
     "precheck": "node scripts/precheck.mjs",
     "build-registry": "node scripts/registry.mjs",
+    "check-meta-hosts": "node scripts/check-meta-hosts.mjs",
     "check-registry": "node scripts/registry.mjs --check",
     "build-requirements": "node scripts/requirements.mjs",
     "check-requirements": "node scripts/requirements.mjs --check"

@@ -150,6 +150,8 @@ const TEMPLATE = `
 .$ptextpage__section > *{margin:0}
 .$ptextpage p,.$ptextpage li{font-size:$fs-body;line-height:$lh-body}
 .$ptextpage ul,.$ptextpage ol{display:grid;gap:$s2;margin:0;padding:0 0 0 $s5}
+/* links in lists (credits, sources) are tap targets: 44px tall, the text after them stays on the baseline */
+.$ptextpage li > a{display:inline-flex;align-items:center;min-height:$tap}
 .$pcallout{box-sizing:border-box;padding:$s4;border-radius:$radius;background:$wash;font-size:$fs-body;line-height:$lh-body}
 
 /* 404: the text page, with one primary button home and the family under it */

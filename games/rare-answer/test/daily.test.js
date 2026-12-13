@@ -133,3 +133,12 @@ test('practice draws seven different prompts and is not a daily', () => {
   assert.equal(s.mode, 'practice');
   assert.equal(s.date, null);
 });
+
+test('results show a tier name beside each prompt, and "Not in our list" for unlisted answers', () => {
+  const names = [1, 2, 3, 4, 5, 6].map((t) => D.tierLabel(t));
+  assert.deepEqual(names, ['Very common', 'Common', 'Uncommon', 'Rare', 'Very rare', 'Extremely rare']);
+  assert.equal(D.tierLabel(3, true), 'Not in our list');
+  assert.equal(D.tierLabel(0), 'No answer');
+  const rec = D.playedRecord({ date: DATE, results: [{ tier: 3, points: 30, status: 'unlisted' }, { tier: 4, points: 60, status: 'match' }] });
+  assert.deepEqual(rec.unlisted, [true, false]);
+});
