@@ -1,0 +1,109 @@
+{
+  "hub": [
+    {
+      "order": 30,
+      "id": "gilded",
+      "visible": true,
+      "kind": "game",
+      "name": "The Gilded Chamber",
+      "href": "https://gildedchamber.hatethespurs.com",
+      "players": "5-10 players",
+      "min": 5,
+      "max": 10,
+      "situations": [
+        "big-group",
+        "living-room"
+      ],
+      "styles": [
+        "secret-roles",
+        "own-phones"
+      ],
+      "tag": "Pass Reforms and unmask the hidden Boss.",
+      "about": "Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss. Vote in governments, pass Reforms or Decrees, and use the powers some Decrees give. The Loyalists win with five Reforms or by executing the Boss.",
+      "alt": [
+        "Secret Hitler",
+        "Gilded"
+      ],
+      "color": "#F07A22",
+      "ink": "#2A0606",
+      "mark": "<path d=\"M24 4L44 16H4Z\"/><rect x=\"8\" y=\"19\" width=\"6\" height=\"19\"/><rect x=\"21\" y=\"19\" width=\"6\" height=\"19\"/><rect x=\"34\" y=\"19\" width=\"6\" height=\"19\"/><rect x=\"4\" y=\"40\" width=\"40\" height=\"4\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "gildedchamber.hatethespurs.com",
+    "old": [
+      "gilded.hatethespurs.com",
+      "secrethitler.hatethespurs.com"
+    ]
+  },
+  "credits": {
+    "title": "The Gilded Chamber",
+    "inspiredBy": [
+      {
+        "name": "Secret Hitler",
+        "by": "Max Temkin, Mike Boxleiter and Tommy Maranges (Goat Wolf Games)",
+        "url": "https://en.wikipedia.org/wiki/Secret_Hitler",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [
+      {
+        "name": "Big Shoulders Display (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fonts.google.com/specimen/Big+Shoulders+Display",
+        "files": [
+          "public/fonts/big-shoulders-display-core.woff2",
+          "public/fonts/big-shoulders-display-ext.woff2"
+        ]
+      },
+      {
+        "name": "Alegreya (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fonts.google.com/specimen/Alegreya",
+        "files": [
+          "public/fonts/alegreya-italic-print.woff2"
+        ]
+      },
+      {
+        "name": "Alegreya Sans (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fonts.google.com/specimen/Alegreya+Sans",
+        "files": [
+          "public/fonts/alegreya-sans-400-print.woff2",
+          "public/fonts/alegreya-sans-700-print.woff2"
+        ]
+      },
+      {
+        "name": "Special Elite (typeface)",
+        "licence": "Apache License 2.0",
+        "url": "https://fonts.google.com/specimen/Special+Elite",
+        "files": [
+          "public/fonts/special-elite-400-print.woff2"
+        ]
+      },
+      {
+        "name": "Geist (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/fonts/geist-var.woff2",
+          "public/fonts/LICENSE-geist.txt"
+        ]
+      },
+      {
+        "name": "Phosphor Icons",
+        "licence": "MIT",
+        "url": "https://phosphoricons.com",
+        "files": [
+          "public/js/ui_icons.js"
+        ]
+      }
+    ],
+    "note": "The README calls this an original game in the hidden-role policy family, and its names, wording and art are its own. But the mechanics closely follow Secret Hitler: a President and Chancellor, two policy tracks, a Boss, and executive powers by table size on three boards. Secret Hitler is licensed CC BY-NC-SA 4.0. Mechanics are not copyright, but the derivation must be reviewed before the game is treated as fully original, and any reuse of Secret Hitler text or art would need the non-commercial, share-alike terms. Listed in needsReview.",
+    "needsReview": true
+  },
+  "readme": "Live (The Gilded Chamber)",
+  "e2e": {
+    "logoHome": true
+  }
+}

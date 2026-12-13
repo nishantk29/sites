@@ -13,7 +13,7 @@ This page explains how to put a game live on Cloudflare using the shared deploy 
 
 1. Open the repo on GitHub and click the **Actions** tab.
 2. In the list on the left, click **Deploy game**.
-3. Click **Run workflow**, pick the game from the **game** list, and click the green **Run workflow** button.
+3. Click **Run workflow**, type the game's folder name (for example `odd-card`) in the **game** box, and click the green **Run workflow** button. The first step refuses a name that is not a deployable game and lists the ones that are.
 
 The deploy only runs when you do this. Nothing deploys on a push, a pull request or a timer.
 
@@ -108,7 +108,27 @@ To make one of these checks blocking:
 
 ## Keeping this page in step
 
-`docs/deploying.md` describes `.github/workflows/deploy-game.yml`. When you change the workflow (its choice list, its steps or its secrets), update this page in the same change. The test in `scripts/deploy-game-workflow.test.mjs` checks the trigger, the concurrency block and that the choice list matches the games that have a `wrangler.jsonc`.
+`docs/deploying.md` describes `.github/workflows/deploy-game.yml`. When you change the workflow (its steps or its secrets), update this page in the same change. The test in `scripts/deploy-game-workflow.test.mjs` checks the trigger, the concurrency block and that the free-form game name is validated (`node scripts/registry.mjs --deployable`) before anything else runs. There is no choice list to keep in step: any `games/<folder>` with a `wrangler.jsonc` (minus hub and mafia-night) is deployable.
+
+## Adding a game: one folder only
+
+A game registers itself in its own `games/<folder>/app.json`; the shared lists are generated from those files by
+`npm run build-registry` (`scripts/registry.mjs`). `npm run new-game` writes a starter `app.json`. The fields:
+
+| Field | Feeds |
+| --- | --- |
+| `hub` | the hub's boxes, `games/hub/public/games.js` (`order` is the shelf position; boxes with no folder live in `games/hub/app.json`) |
+| `host` | `packages/hosts/hosts.js` (canonical and old addresses) |
+| `credits` | `docs/credits.json` and `docs/credits.md` (`"needsReview": true` lists it for review) |
+| `template` | `scripts/games-template.json` (`"kind": "game"`, and `pending` items) |
+| `readme` | the status table in `games/README.md` |
+| `e2e` | `{ "logoHome": true }` puts it in `scripts/logo-home.e2e.mjs` (read at run time, nothing generated) |
+
+The generated files stay committed (the hub serves `games.js`, Workers import `hosts.js`), sorted by folder so two new
+games rarely touch the same lines. If two game PRs still collide in a generated file, don't hand-merge it: take either
+side and run `npm run build-registry`. `npm run check-registry` (in precheck and `scripts/registry.test.mjs`) fails when a
+generated file is stale. Not covered: `package-lock.json` gains a workspace entry for a game with a `package.json`; fix a
+conflict there with `npm install` at the root. The hub's own `public/sw.js` stamp still changes when `games.js` does.
 
 ## Hosted flow: no laptop needed
 

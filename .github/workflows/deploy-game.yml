@@ -1,5 +1,5 @@
 # Deploy one game to Cloudflare. Manual only: start it from the Actions tab
-# (Deploy game, Run workflow, pick the game), or with
+# (Deploy game, Run workflow, type the game folder), or with
 # `gh workflow run deploy-game.yml --repo nishantk29/sites -f game=<folder>`.
 # It never runs on push, on a pull request or on a schedule.
 # Tests run first; a failing test stops the deploy. No live smoke test runs here.
@@ -7,7 +7,8 @@
 # The hub (games/hub) is not listed: its live deploy uses scripts/build-deploy.mjs
 # (a Cloudflare API upload), not `wrangler deploy`. Deploy it by hand as its README says.
 # Mafia Night is not listed: it keeps its own workflow, deploy-mafia-night.yml, which runs a live smoke test.
-# See docs/deploying.md. Keep the choice list in step with the games that have a wrangler.jsonc.
+# See docs/deploying.md. The game is typed, not picked: there is no list to keep in step. The first step checks it is a
+# games/<folder> with a wrangler.jsonc (minus hub and mafia-night), via scripts/registry.mjs --deployable.
 name: Deploy game
 
 on:
@@ -15,26 +16,8 @@ on:
     inputs:
       game:
         description: Game folder under games/ to deploy
-        type: choice
+        type: string
         required: true
-        options:
-          - bluff-dice
-          - brass-wallet
-          - clue-board
-          - code-breaker
-          - council-night
-          - eights-wild
-          - imposter-night
-          - last-letter
-          - number-path
-          - odd-card
-          - quest-night
-          - rare-answer
-          - table-questions
-          - property-deal
-          - two-truths
-          - whodunit-grid
-          - word-ladder
 
 # Two deploys of the same game never overlap. A queued deploy waits instead of cancelling a running one.
 concurrency:
@@ -52,6 +35,10 @@ jobs:
       GAME: ${{ inputs.game }}
     steps:
       - uses: actions/checkout@v4
+
+      # Free-form input: refuse anything that is not a deployable game folder before it reaches a path or a shell.
+      - name: Check the game name
+        run: node scripts/registry.mjs --deployable "$GAME"
 
       # setup-node fails if its cache file is missing, so cache only when the game has a lockfile.
       - name: Set up Node (with npm cache)

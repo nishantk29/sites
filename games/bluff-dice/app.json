@@ -1,0 +1,73 @@
+{
+  "hub": [
+    {
+      "order": 90,
+      "id": "bluff",
+      "visible": true,
+      "kind": "game",
+      "name": "Bluff Dice",
+      "href": "https://bluffdice.hatethespurs.com",
+      "players": "2-6 players",
+      "min": 2,
+      "max": 6,
+      "situations": [
+        "dinner",
+        "road-trip"
+      ],
+      "styles": [
+        "one-phone",
+        "own-phones"
+      ],
+      "tag": "Bid on the dice under the cups and call bluffs.",
+      "about": "Liar's dice for 2 to 6 players at one table. Everyone rolls 5 hidden dice, and you take turns raising a bid on how many of one face are on the table. Ones are wild. If you think a bid is too high, call it: whoever was wrong loses a die. The last player with dice wins. Pass one phone, or let the current player scan a code that shows only their dice.",
+      "color": "#E0AE52",
+      "ink": "#1B1410",
+      "mark": "<rect x=\"7\" y=\"7\" width=\"34\" height=\"34\" rx=\"7\"/><g style=\"fill:var(--c)\"><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"24\" cy=\"24\" r=\"3\"/><circle cx=\"31\" cy=\"31\" r=\"3\"/></g>"
+    }
+  ],
+  "host": {
+    "canonical": "bluffdice.hatethespurs.com",
+    "old": [
+      "bluff.hatethespurs.com"
+    ]
+  },
+  "credits": {
+    "title": "Bluff Dice",
+    "inspiredBy": [
+      {
+        "name": "Liar's dice",
+        "by": "Traditional",
+        "url": "https://en.wikipedia.org/wiki/Liar%27s_dice",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [
+      {
+        "name": "Geist (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/fonts/geist-var.woff2",
+          "public/fonts/LICENSE-geist.txt"
+        ]
+      },
+      {
+        "name": "Instrument Serif (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Instrument/instrument-serif",
+        "files": [
+          "public/fonts/instrument-serif-400.woff2",
+          "public/fonts/LICENSE-instrument-serif.txt"
+        ]
+      }
+    ],
+    "note": "Game rules and the table are original code. The bidding and calling-liar rules follow the traditional game."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Live",
+  "e2e": {
+    "logoHome": true
+  }
+}

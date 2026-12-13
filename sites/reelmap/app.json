@@ -1,0 +1,32 @@
+{
+  "host": {
+    "canonical": "reelmap.hatethespurs.com",
+    "old": [
+      "watch.hatethespurs.com"
+    ]
+  },
+  "credits": {
+    "title": "Reelmap",
+    "inspiredBy": [],
+    "reusedCode": [
+      {
+        "name": "TMDB API v3 (movie and TV data, posters)",
+        "licence": "TMDB API terms of use",
+        "url": "https://www.themoviedb.org",
+        "files": [
+          "src"
+        ]
+      },
+      {
+        "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Instrument/instrument-serif",
+        "files": [
+          "ds/fonts (built from packages/nk-design-system)/instrument-serif-400.woff2",
+          "ds/fonts (built from packages/nk-design-system)/instrument-serif-OFL.txt"
+        ]
+      }
+    ],
+    "note": "Uses TMDB data and image.tmdb.org images through a validated proxy. The README says the typeface is Geist, but no font file is found in public/, so none is listed."
+  }
+}

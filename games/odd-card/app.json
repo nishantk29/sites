@@ -1,0 +1,53 @@
+{
+  "hub": [
+    {
+      "order": 60,
+      "id": "odd",
+      "visible": true,
+      "kind": "game",
+      "name": "The Odd Card",
+      "href": "https://oddcard.hatethespurs.com",
+      "players": "4-12 players",
+      "min": 4,
+      "max": 12,
+      "situations": [
+        "big-group",
+        "dinner"
+      ],
+      "styles": [
+        "one-phone",
+        "own-phones"
+      ],
+      "tag": "Give one-word clues and find the Odd Card.",
+      "about": "Everyone sees the same secret word except the Odd Card, who only sees the category and has to bluff. Take turns giving one-word clues, then vote on who the Odd Card is. Play on one phone passed around, or on everyone's own phone with a room code. The app keeps score.",
+      "color": "#0E7A4B",
+      "ink": "#FFF7E6",
+      "mark": "<rect x=\"6\" y=\"11\" width=\"22\" height=\"30\" rx=\"3\" opacity=\".55\"/><rect x=\"18\" y=\"6\" width=\"22\" height=\"32\" rx=\"3\"/><circle cx=\"29\" cy=\"15\" r=\"2.6\" style=\"fill:var(--c)\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "oddcard.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "The Odd Card",
+    "inspiredBy": [],
+    "reusedCode": [
+      {
+        "name": "Geist (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/fonts/geist-var.woff2",
+          "public/fonts/LICENSE-geist.txt"
+        ]
+      }
+    ],
+    "note": "Card art is original inline SVG in public/js/art.js. The repo does not name a source game for the secret-word and odd-one-out mechanic, so none is recorded.",
+    "needsReview": true
+  },
+  "readme": "Live",
+  "e2e": {
+    "logoHome": true
+  }
+}

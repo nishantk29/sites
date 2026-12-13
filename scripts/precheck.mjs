@@ -23,7 +23,8 @@ const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8' }).tr
 // tokens, cache policy, the shared chrome). Each runs in well under a second. The rest of `npm test` runs in CI's checks job.
 const MARKER_TESTS = {
   'scripts/kit.test.mjs': 'npm run sync-kit (then commit the copies and the restamped sw.js)',
-  'scripts/credits.test.mjs': 'add the app to the credits list (see scripts/build-credits.mjs), then npm run sync-kit',
+  'scripts/credits.test.mjs': 'add "credits" to the app\'s app.json, then npm run build-registry and npm run sync-kit',
+  'scripts/registry.test.mjs': 'edit the app\'s app.json, then npm run build-registry',
   'scripts/security-headers.test.mjs': 'add the baseline headers to the app (public/_headers or the Worker), or list it in scripts/security-headers-known.json with a reason',
   'scripts/theme-toggle.test.mjs': 'put the theme head script before any stylesheet and the light/dark button once (npm run sync-ds for sites, npm run sync-kit for games)',
   'scripts/foundation.test.mjs': 'npm run sync-foundation, then npm run sync-kit and npm run sync-ds',
@@ -33,6 +34,7 @@ const MARKER_TESTS = {
   'scripts/logo-tiles.test.mjs': 'npm run sync-logos',
 };
 const DRIFT = [
+  ['registry lists (app.json)', ['scripts/registry.mjs', '--check'], 'npm run build-registry'],
   ['kit copies', ['scripts/sync-kit.mjs', '--check'], 'npm run sync-kit'],
   ['design-system copies', ['scripts/sync-ds.mjs', '--check'], 'npm run sync-ds'],
   ['foundation copies', ['scripts/sync-foundation.mjs', '--check'], 'npm run sync-foundation && npm run sync-kit && npm run sync-ds'],

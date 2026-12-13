@@ -8,11 +8,13 @@ import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { logoHomeGames } from './registry.mjs';
 
 const require = createRequire(import.meta.url);
 const { webkit } = require('playwright');
 const ROOT = join(import.meta.dirname, '..');
-const GAMES = ['bluff-dice', 'brass-wallet', 'clue-board', 'code-breaker', 'council-night', 'eights-wild', 'imposter-night', 'last-letter', 'mafia-night', 'number-path', 'odd-card', 'property-deal', 'quest-night', 'rare-answer', 'table-questions', 'two-truths', 'whodunit-grid', 'word-ladder'];
+// The games come from each game's app.json ("e2e": { "logoHome": true }), so adding one touches only its folder.
+const GAMES = logoHomeGames();
 const want = process.argv.slice(2);
 const SHOTS = process.env.SHOTS;
 const SIZES = [[390, 844], [1280, 800]];

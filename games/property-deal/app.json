@@ -1,0 +1,64 @@
+{
+  "hub": [
+    {
+      "order": 140,
+      "id": "propertydeal",
+      "visible": false,
+      "kind": "game",
+      "name": "Property Deal",
+      "href": "https://propertydeal.hatethespurs.com",
+      "players": "2 to 5",
+      "min": 2,
+      "max": 5,
+      "situations": [
+        "group",
+        "solo"
+      ],
+      "styles": [
+        "one-phone",
+        "no-setup"
+      ],
+      "tag": "Collect three full sets of colour before anyone else.",
+      "about": "A card game of plots, rent and takeovers. Pass one phone, or play the computer. Original rules and cards.",
+      "color": "#F2C14E",
+      "ink": "#111113",
+      "mark": "<rect x=\"6\" y=\"6\" width=\"36\" height=\"36\" rx=\"3\" opacity=\".55\"/><rect x=\"12\" y=\"12\" width=\"10\" height=\"14\" rx=\"2\" style=\"fill:var(--c)\"/><rect x=\"26\" y=\"22\" width=\"10\" height=\"14\" rx=\"2\" style=\"fill:var(--c)\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "propertydeal.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Property Deal",
+    "inspiredBy": [],
+    "reusedCode": [
+      {
+        "name": "Geist (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/fonts/geist-var.woff2",
+          "public/fonts/LICENSE-geist.txt"
+        ]
+      },
+      {
+        "name": "Instrument Serif (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Instrument/instrument-serif",
+        "files": [
+          "public/fonts/instrument-serif-400.woff2",
+          "public/fonts/LICENSE-instrument-serif.txt"
+        ]
+      }
+    ],
+    "note": "An original card game. The rules, the 100-card list, the card names and the computer opponent were written for this game. Geist and Instrument Serif are the only third-party faces. The card-table logic in public/js/card-table is first-party (packages/card-table)."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (pass the phone or play the computer; rooms come later; hub entry hidden until deploy)",
+  "e2e": {
+    "logoHome": true
+  }
+}
