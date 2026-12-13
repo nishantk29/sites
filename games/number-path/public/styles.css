@@ -20,6 +20,9 @@
   color-scheme:dark;
 }
 
+/* family.css's .f-wrap sets width + padding without border-box, so it overflowed the viewport by its own padding (422px on a 390px phone). */
+.f-wrap{box-sizing:border-box}
+
 /* Type scale: 15 / 17 / 20 / 22 / 28 / 40 / 64. Controls are 52px tall (kit --f-btn-h). */
 .np-play .f-btn{min-height:52px}
 .np-play .f-btn:disabled{opacity:.5}
@@ -34,10 +37,16 @@
 .np-cell:nth-last-child(-n+5){border-bottom:0}
 .np-cell:focus-visible{outline:3px solid var(--f-ink);outline-offset:-6px}
 .np-cell:disabled{cursor:default}
-.np-num{position:relative;z-index:2;min-width:1.6em;padding:0;text-align:center;font-size:28px;line-height:1.1}
+.np-num{position:relative;z-index:2;min-width:1.6em;padding:0;display:grid;place-items:center;aspect-ratio:1;text-align:center;font-size:28px;line-height:1.1}
 .np-cell.is-clue .np-num{font-weight:900;font-size:28px}
 .np-line{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
 .np-line polyline{fill:none;stroke:var(--f-accent);stroke-width:.14;stroke-linecap:round;stroke-linejoin:round}
+.np-num{border-radius:50%}
+/* Dark mode: the path is a yellow line, so a number it passes under sits on a yellow disc with dark ink (11:1), never white on yellow. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .np-cell.is-on .np-num{background:var(--f-accent);color:var(--f-on-accent)}
+}
+:root[data-theme="dark"] .np-cell.is-on .np-num{background:var(--f-accent);color:var(--f-on-accent)}
 .np-status[role=status]{min-height:3em}
 @media (min-width:60rem){
   .np-num,.np-cell.is-clue .np-num{font-size:40px}

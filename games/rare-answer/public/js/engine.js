@@ -4,9 +4,12 @@
 export const PROMPT_COUNT = 7;
 export const MIN_LENGTH = 2;
 export const MAX_LENGTH = 40;
-export const UNLISTED_TIER = 4;
+// An answer the bank does not list scores the median tier (Schooler, 30), not a rare one: otherwise typing nonsense
+// would beat every real answer. It is labelled "Not in our list" and never called a tier.
+export const UNLISTED_TIER = 3;
+export const UNLISTED_LABEL = 'Not in our list';
 
-// Points per tier. Tier 4 is also the score for an answer the bank does not list.
+// Points per tier. Tier 3 is also the score for an answer the bank does not list.
 export const TIERS = {
   1: { name: 'Plankton', points: 10 },
   2: { name: 'Familiar', points: 15 },
@@ -103,7 +106,7 @@ function listed(entry) {
 // invalid: fails the basic rules, 0 points.
 // match: a canonical or alias answer, tier points.
 // suggest: one letter off a listed answer (6+ letters). Not scored until the player confirms (resolveSuggestion).
-// unlisted: not in the bank. Tier 4 points, flagged unverified; room players can challenge it.
+// unlisted: not in the bank. Median tier (3) points, flagged unverified; room players can challenge it.
 export function matchAnswer(prompt, raw) {
   const basics = checkBasics(raw);
   if (!basics.ok) return { status: 'invalid', reason: basics.reason, points: 0 };

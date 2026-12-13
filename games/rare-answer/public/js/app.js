@@ -3,7 +3,7 @@
 // The top bar and footer are static (index.html, filled by `npm run sync-kit`). Help is /help, behind the top bar's icon.
 import { homeHtml, startMascot } from './home.js';
 import { savedGame, backStack, guardLeave, mountMenu, confirmSheet, safeStorage } from './play.js';
-import { utcDate, TIERS, PROMPT_COUNT } from './engine.js';
+import { utcDate, TIERS, PROMPT_COUNT, UNLISTED_LABEL } from './engine.js';
 import * as D from './daily.js';
 
 const app = document.getElementById('app');
@@ -33,7 +33,7 @@ const h = (tag, attrs = {}, ...kids) => {
   return el;
 };
 
-const TIER_NAME = (tier) => (TIERS[tier] ? TIERS[tier].name : 'No points');
+const TIER_NAME = (tier, status) => (status === 'unlisted' ? UNLISTED_LABEL : TIERS[tier] ? TIERS[tier].name : 'No points');
 const POINTS_WORD = (n) => (n === 1 ? '1 point' : `${n} points`);
 const today = () => utcDate();
 
@@ -57,7 +57,7 @@ function homeView() {
   const html = homeHtml({
     title: 'Rare answer',
     tagline: 'Seven prompts. Say something few others would.',
-    players: 'Play alone, or with 2 to 12 players',
+    players: 'Play alone. Rooms for 2 to 12 players are coming.',
     primary: homeAction(),
     secondary: [
       { label: 'Practice', act: 'practice', note: 'Random prompts, as many as you like. Not saved.' },
@@ -179,7 +179,7 @@ function render() {
   } else if (session.phase === 'flash') {
     const last = session.results[session.results.length - 1];
     lead.append(h('h2', { class: 'f-h2 rare-prompt' }, prompt.text));
-    lead.append(h('p', { class: 'f-h1 rare-flash', role: 'status' }, last.points === 0 ? 'No points' : `${TIER_NAME(last.tier)}, ${POINTS_WORD(last.points)}`));
+    lead.append(h('p', { class: 'f-h1 rare-flash', role: 'status' }, last.points === 0 ? 'No points' : `${TIER_NAME(last.tier, last.status)}, ${POINTS_WORD(last.points)}`));
     lead.append(h('p', { class: 'f-text' }, flashLine(last)));
     const last6 = session.index === PROMPT_COUNT - 1;
     side.append(
@@ -192,7 +192,7 @@ function render() {
 
 function flashLine(entry) {
   if (entry.status === 'timeout') return 'Time ran out. Nothing was typed in time, so this prompt scores 0.';
-  if (entry.status === 'unlisted') return `"${entry.answer}" is not in our list yet, so it is unverified.`;
+  if (entry.status === 'unlisted') return `"${entry.answer}" is not in our list yet, so it scores a fixed ${POINTS_WORD(entry.points)} and is unverified.`;
   if (entry.status === 'match') return `${entry.answer} is on our list.`;
   return 'No answer. This prompt scores 0.';
 }
@@ -339,7 +339,7 @@ function showResult(rec) {
       h('span', { class: 'rare-tier__pts' }, String(r.points)))));
   const rows = results.filter((r) => r.text).map((r) => h('li', { class: 'rare-row' },
     h('p', { class: 'f-text rare-row__prompt' }, r.text),
-    h('p', { class: 'f-text' }, r.answer ? `${r.answer}: ${TIER_NAME(r.tier)}, ${POINTS_WORD(r.points)}` : `No answer: 0 points`)));
+    h('p', { class: 'f-text' }, r.answer ? `${r.answer}: ${TIER_NAME(r.tier, r.status)}, ${POINTS_WORD(r.points)}` : `No answer: 0 points`)));
   const back = h('button', { class: 'f-btn f-btn--primary', type: 'button' }, 'Back to home');
   back.addEventListener('click', () => toHome());
   const again = isPractice ? h('button', { class: 'f-btn f-btn--secondary', type: 'button' }, 'New practice set') : null;

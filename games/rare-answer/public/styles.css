@@ -43,7 +43,7 @@
 .rare-rows{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s3)}
 .rare-row{display:grid;gap:var(--f-s1);padding:var(--f-s3) 0;border-bottom:var(--f-border) solid var(--f-ink)}
 .rare-row__prompt{font-weight:700}
-.rare-share{display:grid;gap:var(--f-s3)}
+.rare-share{display:grid;gap:var(--f-s3);padding:var(--f-s4);box-sizing:border-box}
 .rare-share h2{margin:0}
 @media (max-width:359px){
   .rare-tiers{gap:var(--f-s1)}
