@@ -1,0 +1,76 @@
+/* Card-table kit. Link family.css FIRST (game-kit), then this file. Uses the family tokens so light and dark follow the
+   game's own --f-bg and --f-ink. Rules: 3px ink outline, 4px radius, no shadow at rest, 15px minimum text, 44px taps. */
+
+.ct-hand, .ct-pile, .ct-curtain { font-family: var(--f-ui-font); color: var(--f-ink); }
+
+/* a card: the face is a light card in both themes, with ink type and a red suit that holds 4.5:1 on it */
+.ct-card {
+  --ct-face: var(--f-surface);
+  --ct-ink: var(--f-ink);
+  --ct-red: var(--f-danger-ink);
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 3px solid var(--ct-ink);
+  border-radius: 4px;
+  background: var(--ct-face);
+  color: var(--ct-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform 120ms var(--f-ease, ease), box-shadow 120ms var(--f-ease, ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.ct-card--red { color: var(--ct-red); }
+.ct-card:focus-visible { outline: 3px solid var(--f-accent); outline-offset: 2px; }
+.ct-card:hover, .ct-card:active { box-shadow: 4px 4px 0 var(--ct-ink); }
+.ct-card:active { transform: scale(0.97); }
+.ct-card--selected { transform: translateY(-12px); box-shadow: 4px 4px 0 var(--ct-ink); }
+.ct-card--static { cursor: default; }
+.ct-card--back {
+  background: var(--f-wash);
+  cursor: default;
+}
+.ct-card__corner { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+.ct-card__corner--bottom { align-self: flex-end; transform: rotate(180deg); }
+.ct-card__rank { font-size: 22px; font-weight: 700; }
+.ct-card__suit { font-size: 17px; }
+.ct-card__centre { display: none; }
+.ct-card__joker { align-self: center; margin: auto; font-size: 15px; font-weight: 700; }
+.ct-card--joker { justify-content: center; }
+
+/* the hand: an absolutely placed fan inside a relative box */
+.ct-hand { position: relative; width: 100%; }
+
+.ct-pile { display: grid; gap: 8px; justify-items: start; }
+.ct-pile__label, .ct-pile__empty { margin: 0; font-size: 15px; }
+.ct-pile__slot { position: relative; width: 64px; height: 96px; }
+.ct-pile__slot .ct-card { position: absolute; left: 0; top: 0; width: 64px; height: 96px; }
+.ct-pile__empty { display: grid; place-items: center; width: 64px; height: 96px; border: 3px dashed var(--f-ink); border-radius: 4px; box-sizing: border-box; }
+
+/* curtain: one panel, one primary action */
+.ct-curtain {
+  display: grid; gap: 16px; justify-items: center; text-align: center;
+  padding: 32px 16px; border: 3px solid var(--f-ink); border-radius: 4px;
+  background: var(--f-bg);
+}
+.ct-curtain__title { margin: 0; font-size: 28px; line-height: 1.15; }
+.ct-curtain__note { margin: 0; font-size: 17px; }
+.ct-curtain__go {
+  min-height: 52px; padding: 0 24px; border: 3px solid var(--f-accent); border-radius: 4px;
+  background: var(--f-accent); color: var(--f-on-accent); font: inherit; font-size: 17px; font-weight: 700;
+  cursor: pointer;
+}
+.ct-curtain__go:hover, .ct-curtain__go:active { box-shadow: 4px 4px 0 var(--f-ink); }
+.ct-curtain__go:focus-visible { outline: 3px solid var(--f-accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-card, .ct-card:active, .ct-card--selected { transition: none; transform: none; }
+  .ct-card--selected { transform: none; }
+}
