@@ -6,7 +6,6 @@
     "test": "node --test test/*.test.js",
     "sync-data": "node scripts/sync-data.mjs",
     "deploy": "node scripts/deploy.mjs",
-    "stamp": "node scripts/stamp-sw.mjs",
     "check-answers": "node scripts/check-answers.mjs"
   },
   "devDependencies": {

@@ -6,8 +6,10 @@
   "routes": [
     { "pattern": "__SUB__.hatethespurs.com", "custom_domain": true }
   ],
+  // The service-worker version is stamped at build time into dist/public (scripts/stamp-assets.mjs), never committed.
+  "build": { "command": "node ../../scripts/stamp-assets.mjs", "watch_dir": ["./public"] },
   "assets": {
-    "directory": "./public",
+    "directory": "./dist/public",
     "not_found_handling": "404-page"
   }
 }

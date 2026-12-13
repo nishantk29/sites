@@ -50,7 +50,7 @@ The room screens (make, join, lobby, room bar, phone settings) come from `packag
 
 ## Offline
 
-`public/sw.js` precaches every served file. `VERSION` is a content hash: run `node scripts/stamp-sw.mjs` from this folder after any change under `public/`. The test fails when it is stale or a served file is missing from `FILES`. The 404 page uses the same stylesheet and hero.
+`public/sw.js` precaches every served file. `VERSION` is a content hash stamped at deploy time by `scripts/stamp-assets.mjs` (the committed file keeps `'dev'`). The test fails when it is stale or a served file is missing from `FILES`. The 404 page uses the same stylesheet and hero.
 
 ## Exceptions
 

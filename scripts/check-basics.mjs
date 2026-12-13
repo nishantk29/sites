@@ -18,7 +18,7 @@ const flag = (app, check, msg) => {
 };
 const jsFiles = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
   const f = path.join(d, e.name);
-  if (e.isDirectory()) return e.name === 'node_modules' || e.name === 'fonts' ? [] : jsFiles(f);
+  if (e.isDirectory()) return ['node_modules', 'fonts', 'dist'].includes(e.name) ? [] : jsFiles(f);
   return /\.(m?js)$/.test(e.name) ? [f] : [];
 }) : [];
 

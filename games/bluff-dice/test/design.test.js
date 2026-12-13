@@ -4,7 +4,9 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import test from 'node:test';
 import { cmapCodepoints } from './woff2-lib.mjs';
-import { computeVersion } from '../scripts/stamp-sw.mjs';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { stampAssets, PLACEHOLDER } from '../../../scripts/stamp-assets.mjs';
 
 const read = (p) => readFileSync(p, 'utf8');
 const css = read('public/styles.css');
@@ -146,7 +148,7 @@ test('manifest is present, paper-coloured and linked; the service worker is regi
   assert.match(app, /serviceWorker\.register\('\/sw\.js'\)/);
 });
 
-test('sw.js lists every served file and its VERSION is fresh (run: node scripts/stamp-sw.mjs)', () => {
+test('sw.js lists every served file and VERSION is stamped at build time', () => {
   const sw = read('public/sw.js');
   const files = JSON.parse(sw.match(/const FILES = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
   const served = [];
@@ -161,7 +163,10 @@ test('sw.js lists every served file and its VERSION is fresh (run: node scripts/
   const expected = served.filter((u) => u !== '/sw.js' && !u.endsWith('.txt')).map((u) => (u === '/index.html' ? '/' : u)).sort();
   assert.deepEqual([...files].sort(), expected);
   for (const u of files) assert.ok(existsSync(join('public', u === '/' ? 'index.html' : u)), u);
-  const version = sw.match(/const VERSION = '([^']*)'/)[1];
-  assert.equal(version, `bluff-dice-${computeVersion('public')}`);
+  // Committed sw.js keeps the placeholder; the deploy build (wrangler build.command) writes the content hash.
+  assert.ok(sw.includes(PLACEHOLDER));
+  const out = mkdtempSync(join(tmpdir(), 'bluff-dice-sw-'));
+  const version = stampAssets('.', { out, name: 'bluff-dice' });
   assert.match(version, /^bluff-dice-[0-9a-f]{10}$/);
+  assert.ok(readFileSync(join(out, 'sw.js'), 'utf8').includes(`const VERSION = '${version}';`));
 });
