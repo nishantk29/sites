@@ -312,7 +312,7 @@ function passScreen(seat, resting) {
       h('section', { class: 'ht-centre', 'aria-label': 'The pass' },
         h('p', { class: 'ht-eyebrow' }, `Hand ${g.round}`),
         h('h1', { class: 'ht-h1' }, resting ? `${nameOf(g.turn)} is passing` : `Pass three cards ${DIRECTION_WORD[g.direction]}`),
-        h('p', { class: 'f-text' }, `${nameOf(seat)} passes to ${target}. Keep the low cards and send away the Queen of Spades, high spades and high hearts.`),
+        h('p', { class: 'f-text' }, `${session.mode === 'bot' ? 'You pass' : `${nameOf(seat)} passes`} to ${target}. Keep the low cards and send away the Queen of Spades, high spades and high hearts.`),
         session.lastMove ? h('p', { class: 'ht-last', role: 'status' }, session.lastMove) : null,
         h('p', { class: 'ht-facts' }, `Scores: ${session.names.map((n, i) => `${n} ${g.scores[i]}`).join(', ')}.`)),
       h('section', { class: 'ht-mine' },

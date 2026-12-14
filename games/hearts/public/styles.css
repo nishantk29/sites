@@ -68,7 +68,7 @@
 .ht-slot .ht-card .ht-pip,.ht-hand .ht-card:last-child .ht-pip{display:block}
 .ht-hand .ht-card--rest{--ct-face:var(--f-bg);--ct-ink:color-mix(in srgb,var(--f-ink) 55%,var(--f-bg));color:color-mix(in srgb,var(--f-ink) 78%,var(--f-bg))}
 .ht-hand .ht-card--rest.ct-card--red{color:color-mix(in srgb,var(--f-danger-ink) 85%,var(--f-bg))}
-.ht-hand .ht-card--ok{--ct-face:color-mix(in srgb,var(--f-accent) 14%,var(--f-bg))}
+.ht-hand .ht-card--ok{--ct-face:color-mix(in srgb,var(--f-accent) 24%,var(--f-bg))}
 .ht-card.ct-card--selected{border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
 .ht-hand{position:relative;width:100%;margin-top:var(--f-s4);--ht-cw:72px}
 .ht-hand .ct-card{position:absolute}
