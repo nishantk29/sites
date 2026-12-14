@@ -3,17 +3,14 @@
     {
       "order": 210,
       "id": "hearts",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Hearts",
       "href": "https://hearts.hatethespurs.com",
       "players": "4",
       "min": 4,
       "max": 4,
-      "situations": [
-        "group",
-        "solo"
-      ],
+      "situations": ["living-room", "road-trip"],
       "styles": [
         "one-phone",
         "no-setup"

@@ -73,7 +73,7 @@ test('help and RULES.md agree on the choices: no first-trick points, moon adds 2
   assert.match(rules, /each of\s+the other three players adds 26/);
 });
 
-test('the hub entry stays hidden until the owner approves', () => {
+test('the hub entry is visible (owner approved 2026-12-14)', () => {
   const app = JSON.parse(read('app.json'));
-  assert.equal(app.hub[0].visible, false);
+  assert.equal(app.hub[0].visible, true);
 });

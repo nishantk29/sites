@@ -3,7 +3,7 @@
     {
       "order": 190,
       "id": "rare",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Rare answer",
       "href": "https://rareanswer.hatethespurs.com",

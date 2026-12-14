@@ -3,17 +3,14 @@
     {
       "order": 220,
       "id": "spades",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Spades",
       "href": "https://spades.hatethespurs.com",
       "players": "4",
       "min": 4,
       "max": 4,
-      "situations": [
-        "group",
-        "solo"
-      ],
+      "situations": ["living-room", "road-trip"],
       "styles": [
         "one-phone",
         "no-setup"

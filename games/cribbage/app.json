@@ -3,17 +3,14 @@
     {
       "order": 240,
       "id": "cribbage",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Cribbage",
       "href": "https://cribbage.hatethespurs.com",
       "players": "2",
       "min": 2,
       "max": 2,
-      "situations": [
-        "solo",
-        "group"
-      ],
+      "situations": ["road-trip", "dinner"],
       "styles": [
         "one-phone",
         "no-setup"
