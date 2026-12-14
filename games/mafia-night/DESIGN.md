@@ -30,6 +30,10 @@ The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retir
 5. **Motion** uses the kit durations and easing, transform and opacity only, nothing over 400 ms, and none under reduced
    motion or with Animations off.
 
+## TV view
+
+`#/tv/CODE` (`public/tv.css`, `public/js/tv.js`) is the one screen that leaves the kit's page shell: it hides the top bar, footer and scenery so the room fits, is always dark, has no controls, and uses only the 28 / 40 / 64px steps (20 / 28 / 40 under 700px). It draws only what `viewForTv` sends. Rules: `test/tv-view.test.js` (no secret) and `test/tv-layout.test.js`; measure it with `test/e2e/tv-layout.e2e.mjs`.
+
 ## QA checklist
 
 - [ ] `node scripts/design-standard-check.mjs` reports nothing for games/mafia-night.

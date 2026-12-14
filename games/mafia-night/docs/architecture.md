@@ -15,6 +15,7 @@ Product decisions, the code's ground rules, and the rules decisions behind them.
 - **Projections:** `room.js` exports the reducer (`reduce(room, actor, action)`) and two views:
   - `viewForHost` (sees everything).
   - `viewForPlayer` (sees only what that player may know).
+  - `viewForTv` (the TV screen at `#/tv/CODE`: day-only, public facts, built field by field; at night and while dealing it is one fixed shape with no player in it). A TV socket says `{type:'hello', tv:true}` with the room code only, gets this view and nothing else (no graveyard, no game-over card), and the Worker ignores everything it sends. Up to 6 per room. Votes are device-local, so the TV shows the condemned player, not counts. `test/tv-view.test.js` guards it.
 - **Client:** `app.js` (router, transport, action table, render loop), `host.js` (storyteller console), `player.js` (phone), `board.js` (table), `tools.js`, `theme.js`, `role_guide.js`, `faq.js`.
 - **PWA:** service worker that fetches HTML, JS and CSS network-first (the cache is the offline fallback, so a deploy never mixes old and new code) and fonts and images cache-first. `VERSION` in `public/sw.js` is a content hash of `public/`, so clients update when files change (see deploying.md).
 

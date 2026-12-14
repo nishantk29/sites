@@ -36,6 +36,7 @@ import { wakeReconnect } from './wake.js';
 import { backClosesSheets } from './back-sheet.js';
 import { mountViews, entryMain, entry, resetEntry, trackTyping, MSG, rememberName } from './lobby.js';
 import { ask } from '../rooms/views.js';
+import { startTv } from './tv.js';
 
 const $app = document.getElementById('app');
 const $toast = document.getElementById('toast');
@@ -73,6 +74,7 @@ const hold = createHold((on) => {
 });
 const endHold = (all) => { if (all) hold.cancel(); else hold.release(); if (pendingRender && !drag) setTimeout(() => S.render(), 0); };
 S.render = function render() {
+  if (S.mode === 'tv') return; // the TV screen paints itself (tv.js) from its own view
   if (drag || hold.pressed || hold.shown) { pendingRender = true; return; } // a seat is being dragged or the role card is held: the end renders
   const a = document.activeElement;
   if (a && $app.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !S.ui.addFlush && !(a.dataset.i === 'names' && S.mode === 'host')) { pendingRender = true; if (a.dataset.i === 'gyText') patchGraveyard(); return; }
@@ -393,6 +395,7 @@ async function route() {
       S.send = (a) => S.transport.send(a);
     }
   } else if ((kind === 'host' || kind === 'join') && !arg) { S.mode = 'enter'; S.ui.entryKind = kind; resetEntry({ name: entry().name }); }
+  else if (kind === 'tv' && /^[A-Za-z]{6}$/.test(arg || '')) { S.mode = 'tv'; S.code = arg.toUpperCase(); S.transport = startTv(S.code, $app); return; }
   else if (kind === 'faq') S.mode = 'faq';
   else {
     S.mode = 'home';
@@ -487,7 +490,7 @@ const A = {
   tab(el) { S.ui.tab = el.dataset.v; S.render(); window.scrollTo(0, 0); },
   side(el) { S.ui.sideTab = el.dataset.v; S.render(); },
   toggleUi(el) { const k = el.dataset.k; S.ui[k] = !S.ui[k]; S.render(); },
-  copy(el) { navigator.clipboard?.writeText(el.dataset.v).then(() => S.toast('Join link copied'), () => S.toast(el.dataset.v)); },
+  copy(el) { navigator.clipboard?.writeText(el.dataset.v).then(() => S.toast(el.dataset.done || 'Join link copied'), () => S.toast(el.dataset.v)); },
   // lobby
   addNames() {
     const names = (S.ui.draft.names || '').split(/[\n,]/).map((x) => x.trim()).filter(Boolean);
@@ -634,6 +637,8 @@ const A = {
   ...HOST_HELP_ACTIONS,
   openRoles() { S.ui.roles = true; S.ui.anim = 'sheet'; S.render(); },
   closeRoles() { S.ui.roles = false; S.ui.rolesOpen = null; S.render(); },
+  // The TV screen opens in its own tab (cast or mirror that tab), or its link goes to a laptop. It needs only the room code.
+  openTv() { S.ui.settings = false; window.open(`#/tv/${S.code}`, '_blank', 'noopener'); S.render(); },
   openSettings() { S.ui.settings = true; S.ui.anim = 'modal'; S.render(); },
   closeSettings() { S.ui.settings = false; S.render(); },
   endGameAsk() { S.ui.settings = false; S.ui.endConfirm = true; S.ui.anim = 'modal'; S.render(); },

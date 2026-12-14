@@ -305,6 +305,10 @@ export class Room extends DurableObject {
       if (msg.hostKey) {
         if (msg.hostKey !== this.room.hostKey) { this.send(ws, { type: 'fatal', error: 'Bad host key.' }); ws.close(1008, 'bad key'); return; }
         ws.serializeAttachment({ who: 'host' });
+      } else if (msg.tv === true) {
+        const tvs = this.ctx.getWebSockets().filter((x) => x !== ws && x.deserializeAttachment()?.who === 'tv').length;
+        if (tvs >= MAX_TV) { this.send(ws, { type: 'fatal', error: 'Too many TV screens are open for this room.' }); ws.close(1008, 'tv limit'); return; }
+        ws.serializeAttachment({ who: 'tv' }); // the TV screen: read-only, gets viewForTv and nothing else (room.js)
       } else if (msg.playerId) {
         const p = this.room.players.find((x) => x.id === msg.playerId);
         if (!p || p.token !== msg.token) { this.send(ws, { type: 'fatal', error: 'Could not rejoin. Join again with a new name.', clear: true }); ws.close(1008, 'bad token'); return; }
@@ -323,6 +327,7 @@ export class Room extends DurableObject {
       return;
     }
     if (!att.who) return;
+    if (att.who === 'tv') return; // the TV screen only listens: it can send nothing that reaches the room
 
     // ---- end the game (host only) ----
     if (msg.type === 'endGame') {
@@ -373,4 +378,5 @@ export class Room extends DurableObject {
 // that changes none of it (a night pick, a note) is not announced to players.
 const publicFace = (r) => JSON.stringify([r.phase, r.day, r.night, r.players.map((p) => [p.id, p.alive]), r.winner?.side || null]);
 const MAX_EVENTS = 6000;
+const MAX_TV = 6; // TV screens per room (the code is all it takes to open one)
 const PAUSED = 'The host is fixing an earlier step. Hold on.';
