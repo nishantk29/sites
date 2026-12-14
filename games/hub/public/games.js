@@ -264,5 +264,16 @@ window.GAMES = [
     about: "Two-player Gin Rummy. Play the computer, or pass one phone. Standard rules, original look.",
     color: "#2E9E78", ink: "#111113",
     mark: '<path fill-rule="evenodd" d="M24 4 40 24 24 44 8 24zM24 14 32 24 24 34 16 24z"/>'
+  },
+  {
+    id: "cribbage", visible: false, kind: "game",
+    name: "Cribbage",
+    href: "https://cribbage.hatethespurs.com",
+    players: "2", min: 2, max: 2,
+    situations: ["solo", "group"], styles: ["one-phone", "no-setup"],
+    tag: "Peg your way round to 121.",
+    about: "Two-player Cribbage. Play the computer, or pass one phone. Standard six-card rules with automatic counting, and an original board.",
+    color: "#2BB3A3", ink: "#15171A",
+    mark: '<circle cx="11" cy="17" r="2.500"/><circle cx="21" cy="17" r="2.500"/><circle cx="31" cy="17" r="2.500"/><circle cx="39" cy="17" r="5"/><circle cx="9" cy="31" r="5"/><circle cx="19" cy="31" r="2.500"/><circle cx="29" cy="31" r="2.500"/><circle cx="39" cy="31" r="2.500"/><path d="M8 40h32v3H8z"/>'
   }
 ];

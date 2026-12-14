@@ -1,0 +1,50 @@
+{
+  "hub": [
+    {
+      "order": 240,
+      "id": "cribbage",
+      "visible": false,
+      "kind": "game",
+      "name": "Cribbage",
+      "href": "https://cribbage.hatethespurs.com",
+      "players": "2",
+      "min": 2,
+      "max": 2,
+      "situations": [
+        "solo",
+        "group"
+      ],
+      "styles": [
+        "one-phone",
+        "no-setup"
+      ],
+      "tag": "Peg your way round to 121.",
+      "about": "Two-player Cribbage. Play the computer, or pass one phone. Standard six-card rules with automatic counting, and an original board.",
+      "color": "#2BB3A3",
+      "ink": "#15171A",
+      "mark": "<circle cx=\"11\" cy=\"17\" r=\"2.500\"/><circle cx=\"21\" cy=\"17\" r=\"2.500\"/><circle cx=\"31\" cy=\"17\" r=\"2.500\"/><circle cx=\"39\" cy=\"17\" r=\"5\"/><circle cx=\"9\" cy=\"31\" r=\"5\"/><circle cx=\"19\" cy=\"31\" r=\"2.500\"/><circle cx=\"29\" cy=\"31\" r=\"2.500\"/><circle cx=\"39\" cy=\"31\" r=\"2.500\"/><path d=\"M8 40h32v3H8z\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "cribbage.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Cribbage",
+    "inspiredBy": [
+      {
+        "name": "Cribbage (traditional card game, public domain rules)",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [],
+    "note": "Standard two-player six-card Cribbage, checked against the Pagat rules page. The name is a traditional one; the scoring track, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (you against the computer, or pass the phone; rooms later; hub entry hidden until approved)",
+  "e2e": {
+    "logoHome": true
+  }
+}
