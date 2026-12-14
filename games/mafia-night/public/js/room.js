@@ -510,6 +510,7 @@ export const justEnded = (phaseBefore, room) => phaseBefore !== 'over' && room.p
 // Everything the room sends one socket after a change: its view, plus the game-over event when the game just ended.
 export function messagesFor(room, att, connected = new Set(), announce = false) {
   if (!att?.who) return [];
+  if (att.who === 'tv') return [{ type: 'view', view: viewForTv(room) }]; // the TV screen: public, day-only facts; never a graveyard, never a game-over card with roles
   const host = att.who === 'host';
   const moved = !host && !!playerById(room, att.playerId)?.offline; // a socket still holding a seat that now plays on the host phone gets nothing of it
   const out = [{ type: 'view', view: host ? viewForHost(room, connected) : moved ? { kind: 'gone' } : viewForPlayer(room, att.playerId, connected) }];
@@ -553,6 +554,34 @@ export function viewForHost(room, connected = new Set()) {
     stalemate: stalemateOf(room),
     limits: { min: MIN_PLAYERS, max: MAX_PLAYERS },
   };
+}
+
+// The TV screen (a third projection beside the Host's and each player's): only what the whole room may see by day. It is
+// built field by field, never spread from the room, a player or a view, so a field added to the room later cannot leak
+// onto the TV by accident. At night, and while roles are being dealt, it is one fixed shape with no player in it.
+// There are no roles, cards, causes of death, picks, notes, tags or counts of any role here, in any phase.
+const TV_SIDES = ['town', 'mafia', 'killer', 'cult', 'none', 'draw'];
+export function viewForTv(room) {
+  const tv = { kind: 'tv', code: room.code, gameNo: room.gameNo || 1, phase: room.phase, theme: room.config?.theme === 'village' ? 'village' : 'city' };
+  if (room.phase === 'night' || room.phase === 'dealt') return tv;
+  if (room.phase === 'lobby') return { ...tv, names: room.players.map((p) => String(p.name)) };
+  const out = room.phase === 'over';
+  const seats = room.players.map((p) => ({ name: String(p.name), alive: !!p.alive }));
+  const down = (p) => !p.alive; // alive or out is public: every phone shows it
+  const nightDead = new Set(room.phase === 'day' ? (room.lastReport?.deaths || []).map((d) => d.id) : []);
+  const view = {
+    ...tv, day: room.day, players: seats,
+    alive: seats.filter((p) => p.alive).length,
+    // Named in seat order, so the order of the report (who the night picked first) is not shown.
+    nightDeaths: room.phase === 'day' && room.lastReport ? room.players.filter((p) => down(p) && nightDead.has(p.id)).map((p) => String(p.name)) : null,
+    dawn: room.phase === 'day' && !!room.lastReport,
+    condemned: room.phase === 'day' ? room.players.filter((p) => down(p) && p.deathCause === 'condemned' && p.deathDay === room.day).map((p) => String(p.name)) : [],
+  };
+  const d = room.phase === 'day' && room.dayStage?.day === room.day ? room.dayStage : null;
+  if (d) view.stage = { step: d.stage === 'talk' || d.stage === 'vote' ? d.stage : 'morning', ...(d.stage === 'talk' ? { minutes: Number(d.minutes) || 0, startedAt: Number(d.startedAt) || 0 } : {}) };
+  if (d?.stage === 'talk') view.now = nowMs();
+  if (out) view.winner = TV_SIDES.includes(room.winner?.side) ? room.winner.side : 'other';
+  return view;
 }
 
 // Rebuilds enough of a room from the host's view to dry-run the night (live investigator results).

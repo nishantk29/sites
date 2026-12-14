@@ -23,6 +23,7 @@ A web app that runs an in-person game of Mafia or Werewolf: it deals secret role
 - **Undo and redo.** The room is an append-only event log, so the host can step back and forward from any phone.
 - **184 built-in roles** plus an in-app role editor. The server validates custom roles before a room accepts them.
 - **Three ways to deal.** Phones, a real deck of playing cards with an on-screen key, or one shared device with no server.
+- **TV view.** The Host menu opens a day-only screen for the room's TV: who is in or out, the day, the morning news and the talk timer, and at night just "close your eyes". It never shows roles or night picks. Open `/#/tv/CODE` on any laptop or cast the tab.
 - **Extras for the table.** Seating board with notes, graveyard chat for dead players, and a printable guide with cut-out role cards.
 - **Installable and offline.** A web manifest and service worker let it run with no connection once opened.
 

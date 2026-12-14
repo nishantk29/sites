@@ -106,6 +106,9 @@ function settingsSheet() {
       ${S.view?.phase && S.view.phase !== 'lobby' ? `<button type="button" class="f-btn f-btn--secondary" data-a="menuOpen" data-v="tools">${ui('tools')} Table tools</button>` : ''}
       ${S.mode === 'host' && S.view?.nightVersion >= 3 && S.view?.phase !== 'lobby' ? `<button type="button" class="f-btn f-btn--secondary" data-a="menuOpen" data-v="gy">${ui('skull')} Graveyard</button>` : ''}
       <button type="button" class="f-btn f-btn--secondary" data-a="menuOpen" data-v="roles">${ui('rules')} Roles in this game</button>
+      ${S.mode === 'host' && S.code ? `<button type="button" class="f-btn f-btn--secondary" data-a="openTv">${ui('expand')} TV view</button>
+      <button type="button" class="f-btn f-btn--secondary" data-a="copy" data-done="TV link copied" data-v="${esc(`${location.origin}/#/tv/${S.code}`)}">${ui('copy')} Copy TV link</button>
+      <p class="muted">The TV shows only what the whole table may see by day: who is in, the day, the morning news and the talk timer. At night it just says to close your eyes.</p>` : ''}
     </div>
     <div class="rules"><button type="button" class="rule" role="switch" aria-checked="${on}" data-a="toggleAnim">
       <span class="rule-text"><span class="rule-title">Animations</span><span class="rule-desc">Night and day scenes, card flips and the win screen. Off keeps everything still.</span></span>
