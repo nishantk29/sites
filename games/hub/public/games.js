@@ -242,5 +242,16 @@ window.GAMES = [
     about: "Four-player Hearts. Play three computers, or pass one phone. Standard rules, original look.",
     color: "#C8102E", ink: "#FFFFFF",
     mark: '<path d="M24 40C8 28 8 14 17 11c5-1.5 7 1.5 7 4 0-2.5 2-5.500 7-4 9 3 9 17-7 29z"/>'
+  },
+  {
+    id: "spades", visible: false, kind: "game",
+    name: "Spades",
+    href: "https://spades.hatethespurs.com",
+    players: "4", min: 4, max: 4,
+    situations: ["group", "solo"], styles: ["one-phone", "no-setup"],
+    tag: "Bid your tricks. Partners count together.",
+    about: "Partnership Spades for four. Play with a computer partner against two computers, or pass one phone. Standard rules, original look.",
+    color: "#5B8DEF", ink: "#111113",
+    mark: '<path d="M24 5C23 14 9 18 9 29c0 5.500 4 8.500 8 8.500 3 0 5-1.500 6-4-.3 4.500-1.500 8-4 10.500h10C26.500 41.500 25.300 38 25 33.500c1 2.500 3 4 6 4 4 0 8-3 8-8.500C39 18 25 14 24 5z"/>'
   }
 ];
