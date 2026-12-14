@@ -253,5 +253,16 @@ window.GAMES = [
     about: "Partnership Spades for four. Play with a computer partner against two computers, or pass one phone. Standard rules, original look.",
     color: "#5B8DEF", ink: "#111113",
     mark: '<path d="M24 5C23 14 9 18 9 29c0 5.500 4 8.500 8 8.500 3 0 5-1.500 6-4-.3 4.500-1.500 8-4 10.500h10C26.500 41.500 25.300 38 25 33.500c1 2.500 3 4 6 4 4 0 8-3 8-8.500C39 18 25 14 24 5z"/>'
+  },
+  {
+    id: "cribbage", visible: false, kind: "game",
+    name: "Cribbage",
+    href: "https://cribbage.hatethespurs.com",
+    players: "2", min: 2, max: 2,
+    situations: ["solo", "group"], styles: ["one-phone", "no-setup"],
+    tag: "Peg your way round to 121.",
+    about: "Two-player Cribbage. Play the computer, or pass one phone. Standard six-card rules with automatic counting, and an original board.",
+    color: "#2BB3A3", ink: "#15171A",
+    mark: '<circle cx="11" cy="17" r="2.500"/><circle cx="21" cy="17" r="2.500"/><circle cx="31" cy="17" r="2.500"/><circle cx="39" cy="17" r="5"/><circle cx="9" cy="31" r="5"/><circle cx="19" cy="31" r="2.500"/><circle cx="29" cy="31" r="2.500"/><circle cx="39" cy="31" r="2.500"/><path d="M8 40h32v3H8z"/>'
   }
 ];

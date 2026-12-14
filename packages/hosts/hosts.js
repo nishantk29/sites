@@ -10,6 +10,7 @@ export const APPS = {
   'games/clue-board': { canonical: 'clueboard.hatethespurs.com', old: [] },
   'games/code-breaker': { canonical: 'codebreaker.hatethespurs.com', old: [] },
   'games/council-night': { canonical: 'gildedchamber.hatethespurs.com', old: ['gilded.hatethespurs.com', 'secrethitler.hatethespurs.com'] },
+  'games/cribbage': { canonical: 'cribbage.hatethespurs.com', old: [] },
   'games/eights-wild': { canonical: 'eightswild.hatethespurs.com', old: [] },
   'games/four-groups': { canonical: 'fourgroups.hatethespurs.com', old: [] },
   'games/hearts': { canonical: 'hearts.hatethespurs.com', old: [] },

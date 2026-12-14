@@ -108,6 +108,20 @@ Reused code, fonts and data:
 
 The README calls this an original game in the hidden-role policy family, and its names, wording and art are its own. But the mechanics closely follow Secret Hitler: a President and Chancellor, two policy tracks, a Boss, and executive powers by table size on three boards. Secret Hitler is licensed CC BY-NC-SA 4.0. Mechanics are not copyright, but the derivation must be reviewed before the game is treated as fully original, and any reuse of Secret Hitler text or art would need the non-commercial, share-alike terms. Listed in needsReview.
 
+## Cribbage
+
+`games/cribbage`
+
+Inspired by:
+
+- Cribbage (traditional card game, public domain rules) (game)
+
+Reused code, fonts and data:
+
+- None.
+
+Standard two-player six-card Cribbage, checked against the Pagat rules page. The name is a traditional one; the scoring track, the logo and the code are ours. Cards and the shuffle come from the card-table kit.
+
 ## Deduce
 
 `games/deduce`
