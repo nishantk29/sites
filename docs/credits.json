@@ -249,6 +249,18 @@
    "note": "An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces."
   },
   {
+   "app": "games/gin-rummy",
+   "title": "Gin Rummy",
+   "inspiredBy": [
+    {
+     "name": "Gin Rummy (traditional card game, public domain rules)",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "Standard two-player Gin Rummy, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
+  },
+  {
    "app": "games/hearts",
    "title": "Hearts",
    "inspiredBy": [

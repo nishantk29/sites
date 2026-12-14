@@ -1,0 +1,513 @@
+// Gin Rummy screens: home, setup, the table, the curtain, the showdown (knock, layoff) and the hand and game score. Rules and the
+// computer player live in engine.js; this file draws the state and sends moves. The curtain draws no cards, so no hand is on
+// screen while the phone is passed.
+import { homeHtml, startMascot } from './home.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
+import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
+import {
+  newGame, apply, botMove, bestMelds, bestDiscard, discardChoices, layoffOptions, InvalidMove, sum,
+  TARGET, KNOCK_MAX, GIN_BONUS, UNDERCUT_BONUS, LINE_BONUS,
+} from './engine.js';
+
+const app = document.getElementById('app');
+const saved = savedGame({ key: 'gin-rummy', version: 1 });
+
+// The game in progress: { game, humans, names, shownFor, viewer, selected, message, lastMove }. null on the home screen.
+let session = null;
+let botTimer = null;
+
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const isRed = (suit) => suit === 'hearts' || suit === 'diamonds';
+const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
+
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat().filter((x) => x != null));
+  return el;
+};
+const btn = (label, onclick, kind = 'primary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${kind} gr-btn`, onclick, ...extra }, label);
+
+const stack = backStack({ onBack: (depth, screen) => show(depth === 0 ? 'home' : screen || 'home') });
+guardLeave({ inProgress: () => session !== null && !session.game.final });
+
+const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { newRound: 'New game', end: 'End game' } };
+
+const MODES = {
+  solo: { label: 'You and the computer', humans: [true, false], names: ['You', 'Computer'], note: 'You play the computer. It looks only at its own cards and the discard pile.' },
+  two: { label: 'Two players', humans: [true, true], names: ['Player 1', 'Player 2'], note: 'Pass the phone between turns. A curtain hides the cards until the right player lifts it.' },
+};
+
+const humanCount = () => session.humans.filter(Boolean).length;
+const solo = () => humanCount() === 1;
+const youName = (seat) => (solo() && seat === 0 ? 'You' : session.names[seat]);
+const poss = (seat) => (solo() && seat === 0 ? 'Your' : `${session.names[seat]}'s`);
+
+function persist() {
+  if (session) saved.save({ game: session.game, humans: session.humans, names: session.names, viewer: session.viewer, lastMove: session.lastMove });
+}
+
+function fresh(game, humans, names, extra = {}) {
+  return { game, humans, names, shownFor: null, viewer: humans.indexOf(true), selected: null, message: '', lastMove: '', ...extra };
+}
+
+function startGame(mode, names) {
+  saved.clear();
+  const m = MODES[mode];
+  session = fresh(newGame({ names, seed: `${Date.now()}`, dealer: 1 }), m.humans.slice(), names);
+  persist();
+  go('table');
+}
+
+function resumeGame() {
+  const rec = saved.load();
+  if (!rec || !rec.game) return go('home');
+  session = fresh(rec.game, rec.humans, rec.names, { viewer: rec.viewer ?? rec.humans.indexOf(true), lastMove: rec.lastMove || '' });
+  go('table');
+}
+
+function said(g, move) {
+  const who = youName(g.turn);
+  const you = solo() && g.turn === 0;
+  switch (move.type) {
+    case 'take': return `${who} ${you ? 'took' : 'took'} the ${cardName(g.upcard)}.`;
+    case 'pass': return `${who} passed on the first card.`;
+    case 'draw': return move.from === 'stock' ? `${who} ${you ? 'drew' : 'drew'} from the stock.` : `${who} took the ${cardName(g.discard.at(-1))}.`;
+    case 'discard': return `${who} discarded the ${cardName(g.hands[g.turn].find((c) => c.id === move.id))}.`;
+    case 'knock': return `${who} ${you ? 'knocked' : 'knocked'}.`;
+    default: return '';
+  }
+}
+
+function dispatch(move) {
+  if (!session) return;
+  const g = session.game;
+  try {
+    const text = said(g, move);
+    const next = apply(g, move);
+    session.game = next;
+    if (text) session.lastMove = text;
+    if (move.type === 'nextHand') session.lastMove = '';
+    session.message = '';
+    session.selected = null;
+    if (move.type !== 'layoff' && move.type !== 'done') session.shownFor = null;
+  } catch (err) {
+    if (!(err instanceof InvalidMove)) throw err;
+    session.message = err.message;
+  }
+  persist();
+  draw();
+}
+
+const live = () => ['offer', 'draw', 'discard', 'layoff'].includes(session.game.phase);
+const actor = () => session.game.turn;
+const isHuman = (seat) => session.humans[seat];
+const isBotTurn = () => live() && !isHuman(actor());
+const needsCurtain = () => live() && !solo() && isHuman(actor()) && session.shownFor !== actor();
+const handSeat = () => (solo() ? session.humans.indexOf(true) : session.shownFor);
+
+// ---------- screens ----------
+
+const screens = {
+  home: () => {
+    const resume = resumeAction(saved);
+    const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
+      title: 'Gin Rummy',
+      tagline: 'Make your melds. Knock first.',
+      players: 'Two players: you against the computer, or pass the phone.',
+      primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
+      secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
+    }), 'text/html').body.firstElementChild);
+    main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
+    main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
+    return main;
+  },
+
+  setup: () => {
+    let mode = 'solo';
+    const names = h('div', { class: 'gr-names' });
+    const note = h('p', { class: 'f-text gr-note' });
+    const modeRow = h('div', { class: 'gr-modes', role: 'group', 'aria-label': 'Who is playing' });
+    const inputs = [];
+    const paint = () => {
+      modeRow.replaceChildren(...Object.entries(MODES).map(([key, m]) => btn(m.label, () => { mode = key; paint(); }, 'secondary', { 'aria-pressed': String(mode === key) })));
+      note.textContent = MODES[mode].note;
+      names.replaceChildren();
+      inputs.length = 0;
+      if (mode === 'solo') return;
+      MODES[mode].humans.forEach((_, seat) => {
+        const input = h('input', { class: 'gr-input', type: 'text', maxlength: 14, value: MODES[mode].names[seat], 'aria-label': `Name for player ${seat + 1}`, autocomplete: 'off', 'data-seat': seat });
+        inputs.push(input);
+        names.append(h('label', { class: 'gr-field' }, h('span', { class: 'f-text' }, `Player ${seat + 1}`), input));
+      });
+    };
+    paint();
+    return h('main', { class: 'screen gr-setup', id: 'main' },
+      h('h1', { class: 'gr-h1' }, 'Set up the game'),
+      h('p', { class: 'f-text' }, `Ten cards each. First to ${TARGET} points wins the game.`),
+      modeRow, note, names,
+      btn('Deal the cards', () => {
+        const list = MODES[mode].names.slice();
+        inputs.forEach((i) => { list[Number(i.dataset.seat)] = i.value.trim() || list[Number(i.dataset.seat)]; });
+        startGame(mode, list);
+      }));
+  },
+
+  table: () => {
+    const g = session.game;
+    if (g.phase === 'hand-over') return scoreScreen();
+    if (needsCurtain()) return curtainScreen(actor());
+    return tableScreen();
+  },
+};
+
+function curtainScreen(seat) {
+  const name = session.names[seat];
+  return h('main', { class: 'screen gr-curtain', id: 'main' },
+    h('div', { class: 'gr-curtain__panel' },
+      h('p', { class: 'gr-cap' }, 'Pass the phone'),
+      h('h1', { class: 'gr-h1' }, `Hand to ${name}`),
+      h('p', { class: 'f-text' }, 'Your opponent looks away. Your cards show once you lift the curtain.'),
+      session.lastMove ? h('p', { class: 'gr-last', role: 'status' }, session.lastMove) : null,
+      btn(`I am ${name}, show my cards`, () => { session.shownFor = seat; session.viewer = seat; draw(); })));
+}
+
+function scheduleBot() {
+  if (botTimer) clearTimeout(botTimer);
+  const g = session.game;
+  const wait = calm() ? 80 : g.phase === 'layoff' ? 500 : g.phase === 'discard' ? 900 : 800;
+  botTimer = setTimeout(() => {
+    botTimer = null;
+    if (!session || !isBotTurn()) return;
+    dispatch(botMove(session.game));
+  }, wait);
+}
+
+// ---------- cards ----------
+
+function cardNode(card, { selected = false, tint = false, onTap = null, extra = '' } = {}) {
+  const node = h(onTap ? 'button' : 'div', {
+    ...(onTap ? { type: 'button', onclick: () => onTap(card.id), 'aria-pressed': selected ? 'true' : 'false' } : { role: 'img' }),
+    class: `ct-card gr-card${isRed(card.suit) ? ' ct-card--red' : ''}${selected ? ' ct-card--selected' : ''}${tint ? ' gr-card--meld' : ''}${onTap ? '' : ' ct-card--static'}${extra}`,
+    'data-id': card.id,
+    'aria-label': cardName(card),
+  });
+  const corner = (cls) => h('span', { class: `ct-card__corner ${cls}`, 'aria-hidden': 'true' },
+    h('span', { class: 'ct-card__rank' }, card.rank), h('span', { class: 'ct-card__suit' }, SUIT_GLYPH[card.suit]));
+  node.append(corner('ct-card__corner--top'), h('span', { class: 'gr-pip', 'aria-hidden': 'true' }, SUIT_GLYPH[card.suit]), corner('ct-card__corner--bottom'));
+  return node;
+}
+
+const backNode = (extra = '') => h('div', { class: `ct-card ct-card--back ct-card--static gr-card gr-back${extra}`, role: 'img', 'aria-label': 'Face-down card' });
+
+const ROW_GAP = 24; // a lifted (selected) card must clear the row above it
+function placeFan(box, nodes) {
+  const width = box.clientWidth;
+  if (!width) return;
+  const cw = parseFloat(getComputedStyle(box).getPropertyValue('--gr-cw')) || 72;
+  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw, rowGap: ROW_GAP });
+  box.style.height = `${layout.height}px`;
+  nodes.forEach((node, i) => {
+    const p = layout.positions[i];
+    Object.assign(node.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
+  });
+}
+
+// The hand, melds first and then the loose cards. Cards in a meld are tinted so you can see what you have.
+function arranged(cards) {
+  const m = bestMelds(cards);
+  const meldIds = new Set(m.melds.flat().map((c) => c.id));
+  return { order: [...m.melds.flat(), ...m.deadwood], meldIds, m };
+}
+
+function handFan(seat, pickable) {
+  const g = session.game;
+  const { order, meldIds } = arranged(g.hands[seat]);
+  const box = h('div', { class: 'gr-hand ct-hand', role: 'group', 'aria-label': 'Your hand' });
+  const nodes = order.map((card) => cardNode(card, {
+    selected: session.selected === card.id,
+    tint: meldIds.has(card.id),
+    onTap: pickable && card.id !== g.from ? (id) => { session.selected = session.selected === id ? null : id; session.message = ''; draw(); } : null,
+  }));
+  box.append(...nodes);
+  new ResizeObserver(() => placeFan(box, nodes)).observe(box);
+  queueMicrotask(() => placeFan(box, nodes));
+  return box;
+}
+
+const miniRow = (cards, { tint = false, pickable = false } = {}) => cards.map((card) => cardNode(card, {
+  extra: ' gr-mini', tint,
+  selected: pickable && session.selected === card.id,
+  onTap: pickable ? (id) => { session.selected = session.selected === id ? null : id; draw(); } : null,
+}));
+
+// ---------- the table ----------
+
+function seatStrip() {
+  const g = session.game;
+  return h('ul', { class: 'gr-seats', 'aria-label': 'Players' },
+    ...[0, 1].map((seat) => {
+      const turn = live() && seat === g.turn;
+      return h('li', { class: `gr-seat${turn ? ' gr-seat--turn' : ''}`, 'aria-current': turn ? 'true' : null },
+        h('span', { class: 'gr-seat__name' }, session.names[seat]),
+        h('span', { class: 'gr-seat__meta' }, `${plural(g.hands[seat].length, 'card')}, ${g.scores[seat]} points`),
+        h('span', { class: 'gr-seat__meta' }, g.dealer === seat ? 'Dealer' : 'Non-dealer'));
+    }));
+}
+
+function scoreboard() {
+  const g = session.game;
+  return h('section', { class: 'gr-board', 'aria-label': 'Score' },
+    h('h2', { class: 'gr-h2' }, `Deal ${g.deals}`),
+    h('ul', { class: 'gr-teams' }, ...[0, 1].map((s) => h('li', { class: 'gr-team' },
+      h('span', { class: 'gr-team__name' }, session.names[s]),
+      h('span', { class: 'gr-team__score' }, String(g.scores[s])),
+      h('span', { class: 'gr-team__meta' }, `${plural(g.handsWon[s], 'hand')} won`)))),
+    h('p', { class: 'gr-cap' }, `First to ${TARGET} points wins. Knock with ${KNOCK_MAX} or less deadwood.`),
+    h('p', { class: 'gr-cap' }, `The stock has ${plural(g.stock.length, 'card')}. At 2 cards the deal is a draw.`));
+}
+
+function pileArea(mine) {
+  const g = session.game;
+  const top = g.phase === 'offer' ? g.upcard : g.discard[g.discard.length - 1];
+  const canDraw = mine && g.phase === 'draw';
+  const canTake = canDraw && !g.stockOnly && top;
+  const stockCol = h('div', { class: 'gr-pile' },
+    backNode(),
+    h('p', { class: 'gr-cap' }, `Stock, ${g.stock.length} left`),
+    canDraw ? btn('Draw from stock', () => dispatch({ type: 'draw', from: 'stock' }), 'primary') : null);
+  let discardCol;
+  if (g.phase === 'offer') {
+    discardCol = h('div', { class: 'gr-pile' }, cardNode(top, { extra: ' gr-pilecard' }), h('p', { class: 'gr-cap' }, 'The first card'),
+      mine ? btn(`Take the ${top.rank}${SUIT_GLYPH[top.suit]}`, () => dispatch({ type: 'take' }), 'primary') : null,
+      mine ? btn('Pass', () => dispatch({ type: 'pass' }), 'secondary') : null);
+    return h('div', { class: 'gr-piles gr-piles--one', role: 'group', 'aria-label': 'The piles' }, discardCol);
+  }
+  discardCol = h('div', { class: 'gr-pile' },
+    top ? cardNode(top, { extra: ' gr-pilecard' }) : h('span', { class: 'gr-slot__empty', 'aria-hidden': 'true' }),
+    h('p', { class: 'gr-cap' }, 'Discard pile'),
+    canTake ? btn(`Take the ${top.rank}${SUIT_GLYPH[top.suit]}`, () => dispatch({ type: 'draw', from: 'discard' }), 'secondary') : null);
+  return h('div', { class: 'gr-piles', role: 'group', 'aria-label': 'The piles' }, stockCol, discardCol);
+}
+
+function tableScreen() {
+  const g = session.game;
+  const seat = handSeat();
+  const mine = live() && isHuman(actor()) && (solo() || session.shownFor === actor());
+  if (g.phase === 'layoff') return layoffScreen(mine);
+  if (isBotTurn()) scheduleBot();
+
+  const bar = h('div', { class: 'gr-bar' });
+  mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: true }), on: {
+    home: () => { session = null; show('home'); stack.reset(); },
+    newRound: () => go('setup'),
+    end: () => { saved.clear(); session = null; stack.reset(); show('home'); },
+  } });
+
+  const turnText = mine
+    ? ({ offer: 'Take the first card?', draw: 'Draw a card', discard: 'Discard or knock' }[g.phase])
+    : `${youName(g.turn)} ${g.phase === 'offer' ? 'is deciding' : g.phase === 'draw' ? 'is drawing' : 'is playing'}`;
+  const showHand = seat != null && (solo() || session.shownFor === seat);
+  let info = null;
+  let actions = null;
+  if (showHand) {
+    const { m } = arranged(g.hands[seat]);
+    const choices = g.phase === 'discard' && mine ? discardChoices(g, seat) : [];
+    const pick = session.selected ? choices.find((c) => c.card.id === session.selected) : null;
+    const hasHand = g.hands[seat].length === 11;
+    info = pick
+      ? `Discard the ${cardName(pick.card)} and you keep ${pick.deadwood} deadwood.${pick.deadwood <= KNOCK_MAX ? (pick.deadwood === 0 ? ' That is gin.' : ' You can knock.') : ''}`
+      : hasHand ? `Tinted cards are in melds. Deadwood now: ${m.total} (best discard leaves less). Tap a card to discard it.` : `Tinted cards are in melds. Deadwood: ${m.total}.`;
+    if (mine && g.phase === 'discard') {
+      const canKnock = pick && pick.deadwood <= KNOCK_MAX;
+      actions = h('div', { class: 'gr-actions' },
+        btn('Discard', () => dispatch({ type: 'discard', id: session.selected }), 'primary', { disabled: pick ? null : true }),
+        btn(pick && pick.deadwood === 0 ? 'Go gin' : 'Knock', () => dispatch({ type: 'knock', id: session.selected }), 'secondary', { disabled: canKnock ? null : true }),
+        btn('Hint', () => {
+          const best = bestDiscard(g, seat);
+          session.selected = best.card.id;
+          session.message = `Hint: discard the ${cardName(best.card)}. You keep ${best.deadwood} deadwood${best.deadwood <= KNOCK_MAX ? ', so you can knock' : ''}.`;
+          draw();
+        }, 'secondary'));
+    }
+  }
+
+  return h('main', { class: 'screen gr-table', id: 'main' },
+    bar,
+    h('div', { class: 'gr-layout' },
+      h('section', { class: 'gr-main', 'aria-label': 'The table' },
+        h('h1', { class: 'gr-h1 gr-turn' }, turnText),
+        session.lastMove ? h('p', { class: 'gr-last', role: 'status' }, session.lastMove) : null,
+        seatStrip(),
+        pileArea(mine),
+        showHand ? h('div', { class: 'gr-mine' },
+          h('h2', { class: 'gr-h2' }, `${solo() ? 'Your' : `${session.names[seat]}, your`} hand (${g.hands[seat].length})`),
+          handFan(seat, mine && g.phase === 'discard'),
+          session.message ? h('p', { class: 'gr-message', role: 'status' }, session.message) : null,
+          session.message ? null : h('p', { class: 'gr-hint', role: 'status' }, info),
+          actions) : null),
+      h('aside', { class: 'gr-side' }, scoreboard())));
+}
+
+// ---------- the showdown: knock, layoff, and the score ----------
+
+const handName = (r) => (r.kind === 'gin' ? 'went gin' : 'knocked');
+
+function meldGroup(meld, label, { target = null } = {}) {
+  return h('div', { class: 'gr-meld', role: 'group', 'aria-label': label },
+    h('div', { class: 'gr-row' }, ...miniRow(meld, { tint: true })),
+    target);
+}
+
+// Both hands laid out: melds, then loose cards. view carries knocker, melds, deadwood, defMelds, defDead and laid.
+function pane(view, seat, { role, interactive = false }) {
+  const knocker = seat === view.knocker;
+  const melds = knocker ? view.melds : view.defMelds;
+  const dead = knocker ? view.deadwood : view.defDead;
+  const g = session.game;
+  const opts = interactive && !knocker ? new Map(layoffOptions(g).map((o) => [o.card.id, o.melds])) : null;
+  return h('section', { class: 'gr-pane', 'aria-label': `${session.names[seat]}'s cards` },
+    h('h2', { class: 'gr-h2' }, `${youName(seat)}${role ? `, ${role}` : ''}`),
+    melds.length ? h('div', { class: 'gr-melds' }, ...melds.map((m, i) => {
+      const sel = session.selected;
+      const can = interactive && knocker && sel && (layoffOptions(g).find((o) => o.card.id === sel)?.melds || []).includes(i);
+      return meldGroup(m, `Meld ${i + 1}`, { target: can ? btn(`Add the ${sel.slice(0, -1)}`, () => dispatch({ type: 'layoff', id: sel, meld: i }), 'secondary', { class: 'f-btn f-btn--secondary gr-btn gr-add' }) : null });
+    })) : h('p', { class: 'gr-cap' }, 'No melds.'),
+    dead.length ? h('div', { class: 'gr-dead' },
+      h('p', { class: 'gr-cap' }, `Deadwood ${sum(dead)}`),
+      h('div', { class: 'gr-row' }, ...miniRow(dead, { pickable: !!opts && dead.some((c) => opts.has(c.id)) ? true : false }))) : h('p', { class: 'gr-cap' }, 'No deadwood.'),
+    !knocker && view.laid.length ? h('p', { class: 'gr-cap' }, `Laid off: ${view.laid.map((c) => `${c.rank}${SUIT_GLYPH[c.suit]}`).join(' ')}`) : null);
+}
+
+function layoffScreen(mine) {
+  const g = session.game;
+  const lo = g.layoff;
+  if (!mine) scheduleBot();
+  const options = layoffOptions(g);
+  const sel = session.selected;
+  const bar = h('div', { class: 'gr-bar' });
+  mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: true }), on: {
+    home: () => { session = null; show('home'); stack.reset(); },
+    newRound: () => go('setup'),
+    end: () => { saved.clear(); session = null; stack.reset(); show('home'); },
+  } });
+  const def = g.turn;
+  const view = lo;
+  // selectable deadwood: only cards that fit somewhere
+  const fits = new Set(options.map((o) => o.card.id));
+  const pickable = mine && fits.size > 0;
+  const kp = pane(view, lo.knocker, { role: 'knocked', interactive: mine });
+  const dp = h('section', { class: 'gr-pane', 'aria-label': `${session.names[def]}'s cards` },
+    h('h2', { class: 'gr-h2' }, `${youName(def)}, defending`),
+    lo.defMelds.length ? h('div', { class: 'gr-melds' }, ...lo.defMelds.map((m, i) => meldGroup(m, `Meld ${i + 1}`))) : h('p', { class: 'gr-cap' }, 'No melds.'),
+    lo.defDead.length ? h('div', { class: 'gr-dead' }, h('p', { class: 'gr-cap' }, `Deadwood ${sum(lo.defDead)}`),
+      h('div', { class: 'gr-row' }, ...lo.defDead.map((card) => cardNode(card, {
+        extra: ' gr-mini', selected: sel === card.id,
+        onTap: pickable && fits.has(card.id) ? (id) => { session.selected = sel === id ? null : id; draw(); } : null,
+      })))) : h('p', { class: 'gr-cap' }, 'No deadwood.'),
+    lo.laid.length ? h('p', { class: 'gr-cap' }, `Laid off: ${lo.laid.map((c) => `${c.rank}${SUIT_GLYPH[c.suit]}`).join(' ')}`) : null);
+  return h('main', { class: 'screen gr-show', id: 'main' },
+    bar,
+    h('p', { class: 'gr-cap' }, `${youName(lo.knocker)} knocked with ${sum(lo.deadwood)} deadwood`),
+    h('h1', { class: 'gr-h1' }, mine ? 'Lay off your loose cards' : `${youName(def)} is laying off`),
+    mine ? h('p', { class: 'f-text' }, options.length ? 'A loose card that fits the other player\'s melds can be added to them, which lowers your deadwood. Tap a card, then the meld.' : 'None of your loose cards fit the melds.') : null,
+    h('div', { class: 'gr-panes' }, kp, dp),
+    mine ? h('div', { class: 'gr-actions' },
+      btn('Done', () => dispatch({ type: 'done' }), 'primary'),
+      options.length ? btn('Lay off all that fit', () => {
+        let g2 = session.game;
+        for (let n = 0; n < 12; n += 1) {
+          const o = layoffOptions(g2)[0];
+          if (!o) break;
+          g2 = apply(g2, { type: 'layoff', id: o.card.id, meld: o.melds[0] });
+        }
+        session.game = g2; session.selected = null; persist(); draw();
+      }, 'secondary') : null) : null);
+}
+
+function scoreScreen() {
+  const g = session.game;
+  const s = g.summary;
+  const over = !!g.final;
+  const bar = h('div', { class: 'gr-bar' });
+  let headline;
+  let why;
+  if (s.kind === 'draw') {
+    headline = 'The stock ran out: no score';
+    why = `The stock fell to 2 cards after ${youName(s.discarder)} discarded, so nobody scores and the same dealer deals again.`;
+  } else {
+    const w = youName(s.winner);
+    const pw = solo() && s.winner === 0;
+    headline = s.kind === 'gin' ? `${w} ${pw ? 'went' : 'went'} gin: ${signed(s.gain)}` : s.kind === 'knock' ? `${w} ${pw ? 'win' : 'wins'} the hand: ${signed(s.gain)}` : `Undercut! ${w} ${pw ? 'score' : 'scores'} ${signed(s.gain)}`;
+    why = s.kind === 'gin' ? `${youName(s.knocker)} used every card. That is ${GIN_BONUS} for gin plus the other player's ${s.dd} deadwood.`
+      : s.kind === 'knock' ? `${youName(s.knocker)} knocked with ${s.kd}. ${youName(1 - s.knocker)} ${solo() && s.knocker === 1 ? 'had' : 'had'} ${s.dd} left after laying off. The difference is ${s.gain}.`
+        : `${youName(s.knocker)} knocked with ${s.kd}, but ${youName(1 - s.knocker)} had ${s.dd}. That is the ${s.kd - s.dd} difference plus a ${UNDERCUT_BONUS} bonus.`;
+  }
+  const rows = (s.kind === 'draw' ? [] : [
+    [`${poss(s.knocker)} deadwood`, String(s.kd)],
+    [`${poss(1 - s.knocker)} deadwood${s.laid.length ? ' after laying off' : ''}`, String(s.dd)],
+    s.bonus ? [s.kind === 'gin' ? 'Gin bonus' : 'Undercut bonus', signed(s.bonus)] : null,
+    ['Points this hand', signed(s.gain)],
+  ].filter(Boolean));
+  rows.push(...[0, 1].map((x) => [`${poss(x)} total`, `${g.scores[x]} of ${TARGET}`]));
+
+  const panes = s.kind === 'draw' ? null : h('div', { class: 'gr-panes' },
+    pane(s, 0, { role: s.knocker === 0 ? handName(s) : 'defending' }),
+    pane(s, 1, { role: s.knocker === 1 ? handName(s) : 'defending' }));
+
+  let tally = null;
+  if (over) {
+    const f = g.final;
+    tally = h('section', { class: 'gr-result gr-result--win', 'aria-label': 'Final score' },
+      h('h2', { class: 'gr-h2' }, 'Final score'),
+      h('dl', { class: 'gr-dl' }, ...[0, 1].flatMap((x) => [
+        h('dt', {}, `${poss(x)} hand points`), h('dd', {}, String(f.parts[x].score)),
+        f.parts[x].game ? [h('dt', {}, `${poss(x)} game bonus${f.shutout ? ' (shutout, doubled)' : ''}`), h('dd', {}, signed(f.parts[x].game))] : null,
+        h('dt', {}, `${poss(x)} line bonus (${LINE_BONUS} for each of ${plural(f.parts[x].hands, 'hand')} won)`), h('dd', {}, signed(f.parts[x].line)),
+        h('dt', {}, `${poss(x)} final total`), h('dd', {}, String(f.totals[x])),
+      ].flat().filter(Boolean))),
+      h('p', { class: 'gr-result__gain' }, `${youName(f.winner)} ${solo() && f.winner === 0 ? 'win' : 'wins'} by ${f.margin}`));
+  }
+
+  return h('main', { class: 'screen gr-result-screen', id: 'main' },
+    bar,
+    h('p', { class: 'gr-cap' }, over ? `Game over after ${plural(g.deals, 'deal')}` : `Deal ${g.deals} scored`),
+    h('h1', { class: 'gr-h1' }, over ? `${youName(g.final.winner)} ${solo() && g.final.winner === 0 ? 'win' : 'wins'} the game` : headline),
+    h('p', { class: 'f-text' }, over ? `${headline}. ${why}` : why),
+    panes,
+    h('section', { class: 'gr-result', 'aria-label': 'Score' },
+      h('dl', { class: 'gr-dl' }, ...rows.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))),
+    tally,
+    over ? btn('New game', () => { saved.clear(); session = null; go('setup'); }) : btn('Next deal', () => dispatch({ type: 'nextHand' })));
+}
+
+// ---------- routing ----------
+
+function show(name) {
+  if (botTimer) { clearTimeout(botTimer); botTimer = null; }
+  const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
+  app.replaceChildren(build());
+  const main = app.querySelector('main');
+  if (main) main.setAttribute('tabindex', '-1');
+  window.scrollTo(0, 0);
+}
+
+function go(name) {
+  show(name);
+  if (name !== 'home') stack.push(name);
+}
+
+function draw() {
+  if (!session) return show('home');
+  const y = window.scrollY;
+  show('table');
+  window.scrollTo(0, y);
+}
+
+startMascot();
+show('home');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

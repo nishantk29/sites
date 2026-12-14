@@ -253,5 +253,16 @@ window.GAMES = [
     about: "Partnership Spades for four. Play with a computer partner against two computers, or pass one phone. Standard rules, original look.",
     color: "#5B8DEF", ink: "#111113",
     mark: '<path d="M24 5C23 14 9 18 9 29c0 5.500 4 8.500 8 8.500 3 0 5-1.500 6-4-.3 4.500-1.500 8-4 10.500h10C26.500 41.500 25.300 38 25 33.500c1 2.500 3 4 6 4 4 0 8-3 8-8.500C39 18 25 14 24 5z"/>'
+  },
+  {
+    id: "gin-rummy", visible: false, kind: "game",
+    name: "Gin Rummy",
+    href: "https://ginrummy.hatethespurs.com",
+    players: "2", min: 2, max: 2,
+    situations: ["solo"], styles: ["one-phone", "no-setup"],
+    tag: "Make your melds. Knock first.",
+    about: "Two-player Gin Rummy. Play the computer, or pass one phone. Standard rules, original look.",
+    color: "#2E9E78", ink: "#111113",
+    mark: '<path fill-rule="evenodd" d="M24 4 40 24 24 44 8 24zM24 14 32 24 24 34 16 24z"/>'
   }
 ];
