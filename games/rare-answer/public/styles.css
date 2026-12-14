@@ -23,6 +23,7 @@
 .rare-game{box-sizing:border-box;width:100%;max-width:var(--f-frame)}
 .rare-game .f-pane{gap:var(--f-s4);min-width:0;box-sizing:border-box}
 .rare-game .f-pane--lead{padding:var(--f-s5) var(--f-s4)}
+.rare-game .f-pane--side{padding:var(--f-s5) var(--f-s4)}
 .rare-prompt{margin:0;overflow-wrap:anywhere}
 .rare-category{margin:0;overflow-wrap:anywhere}
 .rare-flash{margin:0}
