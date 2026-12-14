@@ -13,7 +13,7 @@
     { id: 'big-group', label: 'Big group' },
   ];
   // null is "Any". The last choice (12) means 12 or more: a game fits when 12 is inside its range.
-  const COUNTS = [null, 2, 3, 4, 5, 6, 8, 10, 12];
+  const COUNTS = [null, 1, 2, 3, 4, 5, 6, 8, 10, 12];
   const STYLES = [
     { id: 'all', label: 'All' },
     { id: 'one-phone', label: 'One phone' },
@@ -70,7 +70,7 @@
     let out = shown === 0 ? 'No games' : `${shown} ${shown === 1 ? 'game' : 'games'}`;
     if (s.n != null) {
       const who = s.n === 12 ? '12 or more' : String(s.n);
-      out += `${shown === 1 ? ' fits' : ' fit'} ${who} people`;
+      out += `${shown === 1 ? ' fits' : ' fit'} ${who} ${s.n === 1 ? "person" : "people"}`;
     }
     if (s.sit && s.sit !== 'all') out += ` for ${LABEL[s.sit].toLowerCase()}`;
     if (s.style && s.style !== 'all') out += ` with ${LABEL[s.style].toLowerCase()}`;
