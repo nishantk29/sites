@@ -1,0 +1,49 @@
+{
+  "hub": [
+    {
+      "order": 230,
+      "id": "gin-rummy",
+      "visible": false,
+      "kind": "game",
+      "name": "Gin Rummy",
+      "href": "https://ginrummy.hatethespurs.com",
+      "players": "2",
+      "min": 2,
+      "max": 2,
+      "situations": [
+        "solo"
+      ],
+      "styles": [
+        "one-phone",
+        "no-setup"
+      ],
+      "tag": "Make your melds. Knock first.",
+      "about": "Two-player Gin Rummy. Play the computer, or pass one phone. Standard rules, original look.",
+      "color": "#2E9E78",
+      "ink": "#111113",
+      "mark": "<path fill-rule=\"evenodd\" d=\"M24 4 40 24 24 44 8 24zM24 14 32 24 24 34 16 24z\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "ginrummy.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Gin Rummy",
+    "inspiredBy": [
+      {
+        "name": "Gin Rummy (traditional card game, public domain rules)",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [],
+    "note": "Standard two-player Gin Rummy, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (you against the computer or pass the phone; rooms later; hub entry hidden until approved)",
+  "e2e": {
+    "logoHome": true
+  }
+}
