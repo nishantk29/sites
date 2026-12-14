@@ -3,7 +3,7 @@
     {
       "order": 140,
       "id": "propertydeal",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Property Deal",
       "href": "https://propertydeal.hatethespurs.com",

@@ -3,7 +3,7 @@
     {
       "order": 150,
       "id": "eightswild",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Eights Wild",
       "href": "https://eightswild.hatethespurs.com",
