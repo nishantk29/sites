@@ -167,7 +167,7 @@ function colsNow() {
 
 function board() {
   const { game, puzzle, picked } = play;
-  const rows = game.solved.map(groupRow);
+  const rows = [...game.solved].sort((a, b) => a - b).map(groupRow); // rows run Easy to Tricky, whatever order they were solved in
   const tiles = game.order.map((id) => {
     const t = puzzle.tiles[id];
     const on = picked.includes(id);
