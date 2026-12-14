@@ -3,16 +3,14 @@
     {
       "order": 230,
       "id": "gin-rummy",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Gin Rummy",
       "href": "https://ginrummy.hatethespurs.com",
       "players": "2",
       "min": 2,
       "max": 2,
-      "situations": [
-        "solo"
-      ],
+      "situations": ["road-trip", "dinner"],
       "styles": [
         "one-phone",
         "no-setup"

@@ -10,10 +10,7 @@
       "players": "2 to 6",
       "min": 2,
       "max": 6,
-      "situations": [
-        "group",
-        "solo"
-      ],
+      "situations": ["living-room", "dinner"],
       "styles": [
         "one-phone",
         "no-setup"
