@@ -21,6 +21,7 @@ export const APPS = {
   'games/property-deal': { canonical: 'propertydeal.hatethespurs.com', old: [] },
   'games/quest-night': { canonical: 'questnight.hatethespurs.com', old: ['avalon.hatethespurs.com'] },
   'games/rare-answer': { canonical: 'rareanswer.hatethespurs.com', old: [] },
+  'games/spades': { canonical: 'spades.hatethespurs.com', old: [] },
   'games/table-questions': { canonical: 'tablequestions.hatethespurs.com', old: ['table.hatethespurs.com'] },
   'games/two-truths': { canonical: 'twotruths.hatethespurs.com', old: ['truths.hatethespurs.com'] },
   'games/whodunit-grid': { canonical: 'whodunit.hatethespurs.com', old: [] },

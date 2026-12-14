@@ -231,5 +231,16 @@ window.GAMES = [
     about: "Sort sixteen words into four groups of four. Each group has a difficulty, shown by colour, name and shape. A daily puzzle, unlimited practice, and a shareable result with no spoilers.",
     color: "#8A6CFF", ink: "#111113",
     mark: '<rect x="6" y="7" width="8" height="8" rx="2"/><rect x="16" y="7" width="8" height="8" rx="2"/><rect x="26" y="7" width="8" height="8" rx="2"/><rect x="36" y="7" width="8" height="8" rx="2"/><g style="fill:none;stroke:var(--c);stroke-width:2.5"><rect x="7.5" y="20" width="5" height="5" rx="1"/><rect x="17.5" y="20" width="5" height="5" rx="1"/><rect x="27.5" y="20" width="5" height="5" rx="1"/><rect x="37.5" y="20" width="5" height="5" rx="1"/><rect x="7.5" y="33" width="5" height="5" rx="1"/><rect x="17.5" y="33" width="5" height="5" rx="1"/><rect x="27.5" y="33" width="5" height="5" rx="1"/><rect x="37.5" y="33" width="5" height="5" rx="1"/></g>'
+  },
+  {
+    id: "spades", visible: false, kind: "game",
+    name: "Spades",
+    href: "https://spades.hatethespurs.com",
+    players: "4", min: 4, max: 4,
+    situations: ["group", "solo"], styles: ["one-phone", "no-setup"],
+    tag: "Bid your tricks. Partners count together.",
+    about: "Partnership Spades for four. Play with a computer partner against two computers, or pass one phone. Standard rules, original look.",
+    color: "#5B8DEF", ink: "#111113",
+    mark: '<path d="M24 5C23 14 9 18 9 29c0 5.500 4 8.500 8 8.500 3 0 5-1.500 6-4-.3 4.500-1.500 8-4 10.500h10C26.500 41.500 25.300 38 25 33.500c1 2.500 3 4 6 4 4 0 8-3 8-8.500C39 18 25 14 24 5z"/>'
   }
 ];

@@ -303,6 +303,20 @@ Reused code, fonts and data:
 
 An original game. Its prompts, answer tables and tiers were written for this game. Geist is the only third-party face.
 
+## Spades
+
+`games/spades`
+
+Inspired by:
+
+- Spades (traditional American trick-taking game, public domain rules) (game)
+
+Reused code, fonts and data:
+
+- None.
+
+Standard four-player partnership Spades, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit.
+
 ## Spark
 
 `games/spark`

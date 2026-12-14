@@ -1,0 +1,142 @@
+/* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
+   do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
+:root{
+  --f-accent:#5B8DEF;
+  --f-on-accent:#111113;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#F3F4F6;
+  --f-ink:#111113;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#111113;
+    --f-ink:#F3F4F6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --f-bg:#111113;
+  --f-ink:#F3F4F6;
+  color-scheme:dark;
+}
+
+/* game-only layout, using kit tokens */
+.screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
+
+/* Spades: the table, the hand and the curtain. Controls are 52px with a 3px border and 4px radius; taps stay 44px or more.
+   Type scale 15/17/20/22/28/40/64. Nothing has a shadow at rest. Every pane and button sits inside the screen's 16px inset. */
+.sp-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none}
+.sp-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
+.sp-btn:hover,.sp-btn:active{box-shadow:4px 4px 0 var(--f-ink)}
+.sp-btn.f-btn:disabled,.sp-btn.f-btn--primary:disabled,.sp-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:3px dashed var(--f-ink);opacity:1;cursor:not-allowed;box-shadow:none}
+.sp-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
+.sp-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
+.sp-cap{margin:0;font-size:15px;line-height:1.3}
+.sp-field{display:grid;gap:var(--f-s2);font-size:15px}
+.sp-input{min-height:52px;height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.sp-modes{display:grid;gap:var(--f-s3)}
+.sp-names{display:grid;gap:var(--f-s3)}
+.sp-note{margin:0}
+.sp-hint,.sp-last,.sp-message{margin:0;font-size:17px;line-height:1.35}
+.sp-message{font-weight:700;color:var(--f-danger-ink)}
+.sp-last{font-weight:700}
+.sp-bar{display:flex}
+.sp-setup{max-width:40rem}
+
+/* the four players: name, role, bid and tricks won; whose turn it is gets the accent with ink text */
+.sp-seats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s2)}
+.sp-seat{display:grid;gap:0;align-content:start;min-height:44px;padding:var(--f-s2);border:3px solid var(--f-ink);border-radius:4px;min-width:0}
+.sp-seat--mine{background:var(--f-wash)}
+.sp-seat--turn{background:var(--f-accent);color:var(--f-on-accent)}
+.sp-seat__name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-seat__meta{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* the trick: a card where each player sits, seen from the player whose cards are shown. --sp-tw is the card width. */
+.sp-trick{display:grid;gap:var(--f-s2);justify-items:center;padding:var(--f-s4) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface);--sp-tw:60px}
+.sp-trick__cards{position:relative;width:100%;max-width:26rem;height:calc(var(--sp-tw) * 3.1)}
+.sp-slot{position:absolute;display:grid;gap:2px;justify-items:center;width:var(--sp-tw)}
+.sp-slot .ct-card{position:relative;width:var(--sp-tw);height:calc(var(--sp-tw) * 1.5)}
+.sp-slot__empty{display:block;width:var(--sp-tw);height:calc(var(--sp-tw) * 1.5);border:3px dashed color-mix(in srgb,var(--f-ink) 45%,transparent);border-radius:4px;box-sizing:border-box}
+.sp-slot__name{font-size:15px;line-height:1.2;max-width:6rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-slot--top{left:calc(50% - var(--sp-tw) / 2);top:0}
+.sp-slot--bottom{left:calc(50% - var(--sp-tw) / 2);top:calc(var(--sp-tw) * 1.55)}
+.sp-slot--left{left:calc(50% - var(--sp-tw) * 1.45);top:calc(var(--sp-tw) * .8);z-index:1}
+.sp-slot--right{left:calc(50% + var(--sp-tw) * .45);top:calc(var(--sp-tw) * .8);z-index:1}
+.sp-slot--win .ct-card{outline:4px solid var(--f-accent);outline-offset:2px}
+.sp-slot--win .sp-slot__name{font-weight:700}
+.sp-trick--done .sp-trick__caption{font-weight:700;font-size:17px}
+.sp-trick__caption{text-align:center;min-height:1.3em}
+
+/* cards: the index sits in the top-left strip that stays exposed in the fan; the centre pip shows on a card that is fully visible */
+.sp-card .ct-card__corner--bottom{display:none}
+.sp-card{overflow:hidden}
+.ct-card .ct-card__rank{font-size:22px;line-height:1}
+.ct-card .ct-card__suit{font-size:22px;line-height:1.1}
+.sp-pip{display:none;position:absolute;right:var(--f-s2);bottom:var(--f-s2);font-size:28px;line-height:1}
+.sp-trickcard .sp-pip,.sp-hand .sp-card:last-child .sp-pip{display:block}
+.sp-trickcard .sp-pip{font-size:22px;right:var(--f-s1);bottom:var(--f-s1)}
+.sp-hand .sp-card--rest{--ct-face:var(--f-bg);--ct-ink:color-mix(in srgb,var(--f-ink) 55%,var(--f-bg));color:color-mix(in srgb,var(--f-ink) 78%,var(--f-bg))}
+.sp-hand .sp-card--rest.ct-card--red{color:color-mix(in srgb,var(--f-danger-ink) 85%,var(--f-bg))}
+.sp-hand .sp-card--ok{--ct-face:color-mix(in srgb,var(--f-accent) 32%,var(--f-bg))}
+.sp-card.ct-card--selected{border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
+.sp-hand{position:relative;width:100%;margin-top:var(--f-s4);--sp-cw:72px}
+.sp-hand .ct-card{position:absolute}
+.sp-mine,.sp-main{display:grid;gap:var(--f-s3);align-content:start;min-width:0}
+.sp-layout{display:grid;gap:var(--f-s5)}
+.sp-actions{display:grid}
+
+/* the bid: Nil and 1 to 13 as big buttons */
+.sp-bidpanel{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.sp-bids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s2)}
+.sp-bidbtn{padding:0 var(--f-s1)}
+
+/* the score side panel */
+.sp-board{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px}
+.sp-teams{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.sp-team{display:grid;grid-template-columns:1fr auto;gap:0 var(--f-s3);padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.sp-team--mine{background:var(--f-wash)}
+.sp-team__name{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.sp-team__score{font-size:28px;font-weight:700;grid-row:span 3;align-self:center}
+.sp-team__meta{font-size:15px;line-height:1.3}
+
+/* the hand score and game over */
+.sp-results{display:grid;gap:var(--f-s3)}
+.sp-result{display:grid;gap:var(--f-s2);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px}
+.sp-result--win{background:var(--f-accent);color:var(--f-on-accent)}
+.sp-dl{display:grid;grid-template-columns:1fr auto;gap:var(--f-s1) var(--f-s3);margin:0;font-size:15px}
+.sp-dl dt{margin:0}
+.sp-dl dd{margin:0;text-align:right;font-weight:700}
+.sp-result__gain{margin:0;font-size:22px;font-weight:700}
+.sp-result__total{margin:0;font-size:17px}
+.sp-result-screen .sp-btn{margin-top:var(--f-s2)}
+
+/* the curtain: one panel in the middle of the screen */
+.sp-curtain{justify-content:center}
+.sp-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.sp-curtain__panel .sp-btn{width:100%}
+
+@media (min-width:30rem){
+  .sp-trick{--sp-tw:72px}
+  .sp-modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:48rem){
+  .sp-table,.sp-result-screen{max-width:64rem}
+  .sp-hand{--sp-cw:88px}
+  .sp-trick{--sp-tw:88px}
+  .sp-bids{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .sp-h1{font-size:40px}
+  .sp-curtain__panel{max-width:36rem;margin:0 auto;padding:var(--f-s7) var(--f-s6)}
+  .sp-results{grid-template-columns:1fr 1fr}
+}
+@media (min-width:64rem){
+  .sp-table,.sp-result-screen{max-width:76rem}
+  .sp-layout{grid-template-columns:minmax(0,1fr) 22rem;gap:var(--f-s7);align-items:start;padding-top:var(--f-s4)}
+  .sp-hand{--sp-cw:104px}
+  .sp-trick{--sp-tw:104px}
+  .sp-trick__cards{max-width:34rem}
+  .sp-side{position:sticky;top:calc(var(--f-header-h) + var(--f-s4))}
+}
+@media (prefers-reduced-motion:reduce){
+  .sp-btn{transition:none}
+}
