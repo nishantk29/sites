@@ -36,7 +36,7 @@ button:disabled{opacity:.5;cursor:default}
 /* a laptop: the headline and the search sit in one band over the shelf, so the games start high on the page */
 @media (min-width:64rem){
   .page{gap:var(--f-section-gap)}
-  .rail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:var(--f-section-gap);align-items:end}
+  .rail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:var(--f-section-gap);align-items:start}
 }
 .rail{min-width:0}
 .main{container-type:inline-size;min-width:0}
