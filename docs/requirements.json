@@ -729,6 +729,24 @@
       "check": null,
       "status": "gap",
       "note": ""
+    },
+    {
+      "id": "R-082",
+      "rule": "Gin Rummy follows standard two-player rules (Pagat): 10 cards, sets and runs with ace low, knock at 10 or less, gin 25, undercut 25, layoff onto the knocker's melds, stock down to 2 is a draw, game to 100 plus a 100 game bonus and 20 per hand won; the computer plays legally and deterministically and beats a random player in at least 75% of 24 seeded games",
+      "source": "owner ask 2026-12-13 (Gin Rummy)",
+      "scope": "all",
+      "check": "games/gin-rummy/test/engine.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-083",
+      "rule": "Gin Rummy screens keep every button and pane inside the 16px phone inset and never scroll sideways at 390 (offer, draw, discard, knock and layoff, hand score, game over)",
+      "source": "owner ask 2026-12-13 (Gin Rummy)",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
     }
   ]
 }
