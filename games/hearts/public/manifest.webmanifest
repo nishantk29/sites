@@ -1,0 +1,10 @@
+{
+  "name": "Hearts",
+  "short_name": "Hearts",
+  "description": "Four-player Hearts: dodge the hearts and the Queen of Spades, lowest score wins.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [{ "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

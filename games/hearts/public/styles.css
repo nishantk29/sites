@@ -1,0 +1,110 @@
+/* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
+   do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
+:root{
+  --f-accent:#C8102E;
+  --f-on-accent:#FFFFFF;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#F3F4F6;
+  --f-ink:#111113;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#111113;
+    --f-ink:#F3F4F6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --f-bg:#111113;
+  --f-ink:#F3F4F6;
+  color-scheme:dark;
+}
+
+/* game-only layout, using kit tokens */
+.screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
+.stack{display:grid;gap:var(--f-s3)}
+.spacer{flex:1}
+.big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
+
+/* Hearts: the table, the fan and the curtain. Controls are 52px with a 3px border and 4px radius; taps stay 44px or more.
+   Type scale 15/17/20/22/28/40/64. Nothing has a shadow at rest. */
+.ht-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s5);cursor:pointer;box-shadow:none}
+.ht-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
+.ht-btn:hover,.ht-btn:active{box-shadow:4px 4px 0 var(--f-ink)}
+.ht-btn.f-btn:disabled,.ht-btn.f-btn--primary:disabled,.ht-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:3px dashed var(--f-ink);opacity:1;cursor:not-allowed;box-shadow:none}
+.ht-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
+.ht-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
+.ht-eyebrow,.ht-cap{margin:0;font-size:15px;line-height:1.3}
+.ht-field{display:grid;gap:var(--f-s2);font-size:15px}
+.ht-input{min-height:52px;height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.ht-modes{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
+.ht-modes .ht-btn{padding:0 var(--f-s3)}
+.ht-names{display:grid;gap:var(--f-s3)}
+.ht-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--f-s3)}
+.ht-hint,.ht-last,.ht-message{margin:0;font-size:17px;line-height:1.35}
+.ht-message{font-weight:700;color:var(--f-danger-ink)}
+.ht-last{font-weight:700}
+.ht-bar{display:flex}
+
+/* the table: the four cards of the trick in seat order, then a line about the hand */
+.ht-board{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.ht-trick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s2);justify-items:center}
+.ht-slot{display:grid;gap:var(--f-s2);justify-items:center;align-content:start;min-width:0;--ht-pw:56px}
+.ht-slot .ct-card{position:relative;width:var(--ht-pw);height:calc(var(--ht-pw) * 1.5)}
+.ht-slot__who{display:grid;gap:0;box-sizing:border-box;width:100%;padding:var(--f-s1);border:3px solid var(--f-ink);border-radius:4px;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.ht-slot__who strong{font-size:17px}
+.ht-slot__who--turn{background:var(--f-accent);color:var(--f-on-accent)}
+.ht-slot__empty{display:grid;place-items:center;width:var(--ht-pw);height:calc(var(--ht-pw) * 1.5);box-sizing:border-box;border:3px dashed var(--f-ink);border-radius:4px;font-size:15px}
+.ht-board--done .ct-card{opacity:.7}
+.ht-facts{margin:0;font-size:15px;line-height:1.4}
+
+/* cards: the index sits in the top-left strip that stays exposed in the fan; the centre pip shows on a card that is fully visible */
+.ht-card .ct-card__corner--bottom{display:none}
+.ht-card{overflow:hidden}
+.ct-card .ct-card__rank{font-size:22px;line-height:1}
+.ct-card .ct-card__suit{font-size:22px;line-height:1.1}
+.ht-pip{display:none;position:absolute;right:var(--f-s2);bottom:var(--f-s2);font-size:28px;line-height:1}
+.ht-slot .ht-card .ht-pip,.ht-hand .ht-card:last-child .ht-pip{display:block}
+.ht-hand .ht-card--rest{--ct-face:var(--f-bg);--ct-ink:color-mix(in srgb,var(--f-ink) 55%,var(--f-bg));color:color-mix(in srgb,var(--f-ink) 78%,var(--f-bg))}
+.ht-hand .ht-card--rest.ct-card--red{color:color-mix(in srgb,var(--f-danger-ink) 85%,var(--f-bg))}
+.ht-hand .ht-card--ok{--ct-face:color-mix(in srgb,var(--f-accent) 14%,var(--f-bg))}
+.ht-card.ct-card--selected{border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
+.ht-hand{position:relative;width:100%;margin-top:var(--f-s4);--ht-cw:72px}
+.ht-hand .ct-card{position:absolute}
+.ht-mine,.ht-centre{display:grid;gap:var(--f-s3);align-content:start}
+.ht-layout{display:grid;gap:var(--f-s5)}
+.ht-table{max-width:var(--f-col)}
+
+/* scores */
+.ht-scores{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.ht-score{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name total" "left total";gap:var(--f-s1) var(--f-s3);align-items:center;min-height:44px;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.ht-score--win{background:var(--f-accent);color:var(--f-on-accent)}
+.ht-score__name{grid-area:name;font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.ht-score__left{grid-area:left;font-size:15px}
+.ht-score__total{grid-area:total;font-size:20px;font-weight:700;white-space:nowrap}
+
+/* the curtain: one panel in the middle of the screen */
+.ht-curtain{justify-content:center}
+.ht-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.ht-curtain__panel .ht-btn{width:100%}
+.ht-result .ht-btn{margin-top:var(--f-s2)}
+
+@media (min-width:48rem){
+  .ht-table{max-width:64rem}
+  .ht-layout{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--f-s7);align-items:start}
+  .ht-hand{--ht-cw:88px}
+  .ht-slot{--ht-pw:72px}
+  .ht-h1{font-size:40px}
+  .ht-curtain__panel{max-width:36rem;margin:0 auto;padding:var(--f-s7) var(--f-s6)}
+  .ht-result{max-width:44rem}
+}
+@media (min-width:64rem){
+  .ht-table{max-width:76rem}
+  .ht-hand{--ht-cw:112px}
+  .ht-slot{--ht-pw:96px}
+  .ht-layout{padding-top:var(--f-s5)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ht-btn{transition:none}
+}
