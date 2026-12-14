@@ -759,6 +759,24 @@
     },
     {
       "id": "R-085",
+      "rule": "Cribbage follows standard two-player six-card rules (Pagat): deal 6, discard 2 to the dealer's crib, his heels, the play to 31 with go, last card, fifteens, pairs and runs, the show of hand then crib with fifteens, pairs, runs, flush (crib needs five) and nobs, first to 121 wins at once; counting is automatic (no muggins); the computer is deterministic from its seed and beats a random player in at least 75% of 24 seeded games",
+      "source": "owner ask 2026-12-13 (Cribbage)",
+      "scope": "all",
+      "check": "games/cribbage/test/engine.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-086",
+      "rule": "Cribbage screens keep every button and pane inside the 16px phone inset and never scroll sideways at 390 (discard, play, show breakdown, board, game over), and the show names the cards behind every score",
+      "source": "owner ask 2026-12-13 (Cribbage)",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-087",
       "rule": "Mafia Night's TV view is day-only and read-only: it shows only what the whole table may see by day (who is in or out, the day, the morning news, the talk timer, the winning side) and never a role, night pick, note or role count; at night it shows one neutral screen",
       "source": "owner ask 2026-12-13",
       "scope": "games",
@@ -767,7 +785,7 @@
       "note": "Unit test plays seeded games and checks the TV state in every phase (key allowlist, canaries, scramble of every secret). Not covered: votes (device-local, never in the room)."
     },
     {
-      "id": "R-086",
+      "id": "R-088",
       "rule": "Mafia Night's TV view is readable from 3m: body text 28px or more, key numbers 64px, no scrolling, nothing clipped at 1920x1080 and 1280x720 (4 to 20 players), and a smaller fallback on a phone",
       "source": "owner ask 2026-12-13",
       "scope": "games",
