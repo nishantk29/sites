@@ -151,6 +151,20 @@ Reused code, fonts and data:
 
 An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces.
 
+## Hearts
+
+`games/hearts`
+
+Inspired by:
+
+- Hearts (traditional trick-taking game, public domain rules) (game)
+
+Reused code, fonts and data:
+
+- None.
+
+Standard four-player Hearts rules, checked against Pagat. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit.
+
 ## Game Night
 
 `games/hub`

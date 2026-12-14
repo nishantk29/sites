@@ -1,0 +1,50 @@
+{
+  "hub": [
+    {
+      "order": 210,
+      "id": "hearts",
+      "visible": false,
+      "kind": "game",
+      "name": "Hearts",
+      "href": "https://hearts.hatethespurs.com",
+      "players": "4",
+      "min": 4,
+      "max": 4,
+      "situations": [
+        "group",
+        "solo"
+      ],
+      "styles": [
+        "one-phone",
+        "no-setup"
+      ],
+      "tag": "Dodge the hearts. Dump the Queen of Spades.",
+      "about": "Four-player Hearts. Play three computers, or pass one phone. Standard rules, original look.",
+      "color": "#C8102E",
+      "ink": "#FFFFFF",
+      "mark": "<path d=\"M24 40C8 28 8 14 17 11c5-1.5 7 1.5 7 4 0-2.5 2-5.500 7-4 9 3 9 17-7 29z\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "hearts.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Hearts",
+    "inspiredBy": [
+      {
+        "name": "Hearts (traditional trick-taking game, public domain rules)",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [],
+    "note": "Standard four-player Hearts rules, checked against Pagat. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (solo against 3 computers or pass the phone; rooms later; hub entry hidden until approved)",
+  "e2e": {
+    "logoHome": true
+  }
+}

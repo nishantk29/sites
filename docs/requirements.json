@@ -678,6 +678,42 @@
     },
     {
       "id": "R-076",
+      "rule": "Hearts (4 players, pass 3 left/right/across/hold, 2 of clubs leads, hearts broken before led, no points on the first trick, shoot the moon adds 26 to the others, game to 100 lowest wins, a tie for lowest plays on) follows RULES.md, which is checked against Pagat's published four-player Hearts rules, with the engine tests covering legal moves, passing, scoring, the moon and game end",
+      "source": "owner ask 2026-12-13 (Hearts)",
+      "scope": "games/hearts",
+      "check": "games/hearts/test/engine.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-077",
+      "rule": "Hearts stays hidden on the Game Night hub (visible:false) until the owner approves it",
+      "source": "owner ask 2026-12-13 (Hearts)",
+      "scope": "games/hearts",
+      "check": "games/hearts/test/shape.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-078",
+      "rule": "Hearts computer players are deterministic under the game seed (same state gives the same move) so tests replay whole games, and play sensibly: duck points, dump the queen of spades, pass the queen and high hearts, void suits",
+      "source": "owner ask 2026-12-13 (Hearts)",
+      "scope": "games/hearts",
+      "check": "games/hearts/test/engine.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-079",
+      "rule": "Hearts has original art: its own logo, card faces from the card-table kit, no assets copied from any existing Hearts game or Microsoft's",
+      "source": "owner ask 2026-12-13 (Hearts)",
+      "scope": "games/hearts",
+      "check": null,
+      "status": "manual",
+      "note": "Reviewed by eye on the home screen and logo tile"
+    },
+    {
+      "id": "R-080",
       "rule": "Spades follows standard partnership rules (Pagat): follow suit, spades lead only once broken, bids add, 10 per bid trick plus 1 per bag, 10 bags cost 100, Nil plus or minus 100, game to 500; blind nil is not included; the computer plays legally and deterministically from its own hand",
       "source": "owner ask 2026-12-13 (Spades)",
       "scope": "all",
@@ -686,7 +722,7 @@
       "note": ""
     },
     {
-      "id": "R-077",
+      "id": "R-081",
       "rule": "Spades screens keep every button and pane inside the 16px phone inset and never scroll sideways at 390 (bid, play, trick end, score, game over)",
       "source": "owner ask 2026-12-13 (Spades)",
       "scope": "all",

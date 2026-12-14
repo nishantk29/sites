@@ -12,6 +12,7 @@ export const APPS = {
   'games/council-night': { canonical: 'gildedchamber.hatethespurs.com', old: ['gilded.hatethespurs.com', 'secrethitler.hatethespurs.com'] },
   'games/eights-wild': { canonical: 'eightswild.hatethespurs.com', old: [] },
   'games/four-groups': { canonical: 'fourgroups.hatethespurs.com', old: [] },
+  'games/hearts': { canonical: 'hearts.hatethespurs.com', old: [] },
   'games/hub': { canonical: 'gamenight.hatethespurs.com', old: ['games.hatethespurs.com'] },
   'games/imposter-night': { canonical: 'imposternight.hatethespurs.com', old: ['imposter.hatethespurs.com'] },
   'games/last-letter': { canonical: 'lastletter.hatethespurs.com', old: [] },

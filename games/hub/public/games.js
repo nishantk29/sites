@@ -233,6 +233,17 @@ window.GAMES = [
     mark: '<rect x="6" y="7" width="8" height="8" rx="2"/><rect x="16" y="7" width="8" height="8" rx="2"/><rect x="26" y="7" width="8" height="8" rx="2"/><rect x="36" y="7" width="8" height="8" rx="2"/><g style="fill:none;stroke:var(--c);stroke-width:2.5"><rect x="7.5" y="20" width="5" height="5" rx="1"/><rect x="17.5" y="20" width="5" height="5" rx="1"/><rect x="27.5" y="20" width="5" height="5" rx="1"/><rect x="37.5" y="20" width="5" height="5" rx="1"/><rect x="7.5" y="33" width="5" height="5" rx="1"/><rect x="17.5" y="33" width="5" height="5" rx="1"/><rect x="27.5" y="33" width="5" height="5" rx="1"/><rect x="37.5" y="33" width="5" height="5" rx="1"/></g>'
   },
   {
+    id: "hearts", visible: false, kind: "game",
+    name: "Hearts",
+    href: "https://hearts.hatethespurs.com",
+    players: "4", min: 4, max: 4,
+    situations: ["group", "solo"], styles: ["one-phone", "no-setup"],
+    tag: "Dodge the hearts. Dump the Queen of Spades.",
+    about: "Four-player Hearts. Play three computers, or pass one phone. Standard rules, original look.",
+    color: "#C8102E", ink: "#FFFFFF",
+    mark: '<path d="M24 40C8 28 8 14 17 11c5-1.5 7 1.5 7 4 0-2.5 2-5.500 7-4 9 3 9 17-7 29z"/>'
+  },
+  {
     id: "spades", visible: false, kind: "game",
     name: "Spades",
     href: "https://spades.hatethespurs.com",
