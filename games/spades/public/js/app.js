@@ -125,7 +125,7 @@ const screens = {
     const modeRow = h('div', { class: 'sp-modes', role: 'group', 'aria-label': 'Who is playing' });
     const inputs = [];
     const paint = () => {
-      modeRow.replaceChildren(...Object.entries(MODES).map(([key, m]) => btn(m.label, () => { mode = key; paint(); }, mode === key ? 'primary' : 'secondary', { 'aria-pressed': String(mode === key) })));
+      modeRow.replaceChildren(...Object.entries(MODES).map(([key, m]) => btn(m.label, () => { mode = key; paint(); }, 'secondary', { 'aria-pressed': String(mode === key) })));
       note.textContent = MODES[mode].note;
       names.replaceChildren();
       inputs.length = 0;
@@ -226,9 +226,6 @@ function handFan(seat, mode) {
 
 // ---------- the table ----------
 
-// Where each seat sits on screen, seen from the seat whose cards are shown: you at the bottom, your partner across.
-const POS = ['bottom', 'left', 'top', 'right'];
-const rel = (seat, from) => POS[(seat - from + 4) % 4];
 
 function seatStrip(from) {
   const g = session.game;
@@ -253,11 +250,11 @@ function trickArea(from) {
   const g = session.game;
   const showing = g.trick.length ? g.trick : g.lastTrick && g.trickNo > 0 ? g.lastTrick.cards : [];
   const done = !g.trick.length && showing.length > 0;
-  const slots = POS.map((pos) => {
-    const seat = (from + POS.indexOf(pos)) % 4;
+  const slots = [0, 1, 2, 3].map((k) => {
+    const seat = (from + k) % 4;
     const play = showing.find((p) => p.seat === seat);
     const win = done && g.lastTrick.winner === seat;
-    return h('div', { class: `sp-slot sp-slot--${pos}${win ? ' sp-slot--win' : ''}` },
+    return h('div', { class: `sp-slot${win ? ' sp-slot--win' : ''}` },
       play ? cardNode(play.card, { extra: ' sp-trickcard' }) : h('span', { class: 'sp-slot__empty', 'aria-hidden': 'true' }),
       h('span', { class: 'sp-slot__name' }, session.names[seat]));
   });
@@ -293,7 +290,7 @@ function bidPanel(seat) {
   const partnerBid = g.bids[partnerOf(seat)];
   const grid = h('div', { class: 'sp-bids', role: 'group', 'aria-label': 'Choose your bid' },
     ...Array.from({ length: 14 }, (_, n) => h('button', {
-      type: 'button', class: `f-btn f-btn--${session.bid === n ? 'primary' : 'secondary'} sp-btn sp-bidbtn`, 'aria-pressed': String(session.bid === n),
+      type: 'button', class: 'f-btn f-btn--secondary sp-btn sp-bidbtn', 'aria-pressed': String(session.bid === n),
       onclick: () => { session.bid = n; session.message = ''; draw(); },
     }, n === 0 ? 'Nil' : String(n))));
   return h('section', { class: 'sp-bidpanel', 'aria-label': 'Your bid' },
@@ -320,7 +317,7 @@ function tableScreen() {
     end: () => { saved.clear(); session = null; stack.reset(); show('home'); },
   } });
 
-  const turnText = over ? 'The hand is over' : mine ? `${session.names[g.turn]}, your turn` : `${session.names[g.turn]} is ${g.phase === 'bid' ? 'bidding' : 'playing'}`;
+  const turnText = over ? 'The hand is over' : mine ? (solo() ? 'Your turn' : `${session.names[g.turn]}, your turn`) : `${session.names[g.turn]} is ${g.phase === 'bid' ? 'bidding' : 'playing'}`;
   const selected = session.selected;
   const canPlay = mine && g.phase === 'play' && selected && legalPlays(g, actor()).some((c) => c.id === selected);
   const hint = over ? '' : mine && g.phase === 'play'

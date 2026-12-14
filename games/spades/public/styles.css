@@ -29,6 +29,7 @@
 .sp-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none}
 .sp-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .sp-btn:hover,.sp-btn:active{box-shadow:4px 4px 0 var(--f-ink)}
+.sp-btn[aria-pressed="true"],.sp-btn[aria-pressed="true"]:hover{background:var(--f-accent);color:var(--f-on-accent);outline:3px solid var(--f-ink);outline-offset:-6px}
 .sp-btn.f-btn:disabled,.sp-btn.f-btn--primary:disabled,.sp-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:3px dashed var(--f-ink);opacity:1;cursor:not-allowed;box-shadow:none}
 .sp-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
 .sp-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
@@ -45,24 +46,20 @@
 .sp-setup{max-width:40rem}
 
 /* the four players: name, role, bid and tricks won; whose turn it is gets the accent with ink text */
-.sp-seats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s2)}
+.sp-seats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
 .sp-seat{display:grid;gap:0;align-content:start;min-height:44px;padding:var(--f-s2);border:3px solid var(--f-ink);border-radius:4px;min-width:0}
 .sp-seat--mine{background:var(--f-wash)}
 .sp-seat--turn{background:var(--f-accent);color:var(--f-on-accent)}
 .sp-seat__name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp-seat__meta{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* the trick: a card where each player sits, seen from the player whose cards are shown. --sp-tw is the card width. */
-.sp-trick{display:grid;gap:var(--f-s2);justify-items:center;padding:var(--f-s4) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface);--sp-tw:60px}
-.sp-trick__cards{position:relative;width:100%;max-width:26rem;height:calc(var(--sp-tw) * 3.1)}
-.sp-slot{position:absolute;display:grid;gap:2px;justify-items:center;width:var(--sp-tw)}
+/* the trick: one card per player in seat order, starting with the player whose cards are shown. --sp-tw is the card width. */
+.sp-trick{display:grid;gap:var(--f-s3);justify-items:center;padding:var(--f-s4) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface);--sp-tw:64px}
+.sp-trick__cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s2);width:100%;max-width:40rem}
+.sp-slot{display:grid;gap:var(--f-s1);justify-items:center;align-content:start;min-width:0}
 .sp-slot .ct-card{position:relative;width:var(--sp-tw);height:calc(var(--sp-tw) * 1.5)}
 .sp-slot__empty{display:block;width:var(--sp-tw);height:calc(var(--sp-tw) * 1.5);border:3px dashed color-mix(in srgb,var(--f-ink) 45%,transparent);border-radius:4px;box-sizing:border-box}
-.sp-slot__name{font-size:15px;line-height:1.2;max-width:6rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sp-slot--top{left:calc(50% - var(--sp-tw) / 2);top:0}
-.sp-slot--bottom{left:calc(50% - var(--sp-tw) / 2);top:calc(var(--sp-tw) * 1.55)}
-.sp-slot--left{left:calc(50% - var(--sp-tw) * 1.45);top:calc(var(--sp-tw) * .8);z-index:1}
-.sp-slot--right{left:calc(50% + var(--sp-tw) * .45);top:calc(var(--sp-tw) * .8);z-index:1}
+.sp-slot__name{font-size:15px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp-slot--win .ct-card{outline:4px solid var(--f-accent);outline-offset:2px}
 .sp-slot--win .sp-slot__name{font-weight:700}
 .sp-trick--done .sp-trick__caption{font-weight:700;font-size:17px}
@@ -118,7 +115,11 @@
 
 @media (min-width:30rem){
   .sp-trick{--sp-tw:72px}
+  .sp-seat{padding:var(--f-s2) var(--f-s3)}
   .sp-modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:40rem){
+  .sp-seats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (min-width:48rem){
   .sp-table,.sp-result-screen{max-width:64rem}
@@ -134,7 +135,6 @@
   .sp-layout{grid-template-columns:minmax(0,1fr) 22rem;gap:var(--f-s7);align-items:start;padding-top:var(--f-s4)}
   .sp-hand{--sp-cw:104px}
   .sp-trick{--sp-tw:104px}
-  .sp-trick__cards{max-width:34rem}
   .sp-side{position:sticky;top:calc(var(--f-header-h) + var(--f-s4))}
 }
 @media (prefers-reduced-motion:reduce){

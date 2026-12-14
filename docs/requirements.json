@@ -675,6 +675,24 @@
       "check": "sites/promise-tracker/test/seats-og.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-076",
+      "rule": "Spades follows standard partnership rules (Pagat): follow suit, spades lead only once broken, bids add, 10 per bid trick plus 1 per bag, 10 bags cost 100, Nil plus or minus 100, game to 500; blind nil is not included; the computer plays legally and deterministically from its own hand",
+      "source": "owner ask 2026-12-13 (Spades)",
+      "scope": "all",
+      "check": "games/spades/test/engine.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-077",
+      "rule": "Spades screens keep every button and pane inside the 16px phone inset and never scroll sideways at 390 (bid, play, trick end, score, game over)",
+      "source": "owner ask 2026-12-13 (Spades)",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
     }
   ]
 }
