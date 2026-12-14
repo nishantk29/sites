@@ -13,3 +13,7 @@ See [RULES.md](RULES.md).
 ```bash
 npm test
 ```
+
+## Deploy note
+
+The Worker name and route in `wrangler.jsonc` belong to this app only. `npm run check-deploy-names` fails if another app reuses them (Gin Rummy did on 2026-12-14 and overwrote the live Spades Worker until this redeploy).

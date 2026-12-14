@@ -750,6 +750,15 @@
     },
     {
       "id": "R-084",
+      "rule": "Every deployable app has its own Worker name and route, and the route is the host in its app.json",
+      "source": "incident 2026-12-14 (Gin Rummy deployed over Spades)",
+      "scope": "all",
+      "check": "scripts/check-deploy-names.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-085",
       "rule": "Cribbage follows standard two-player six-card rules (Pagat): deal 6, discard 2 to the dealer's crib, his heels, the play to 31 with go, last card, fifteens, pairs and runs, the show of hand then crib with fifteens, pairs, runs, flush (crib needs five) and nobs, first to 121 wins at once; counting is automatic (no muggins); the computer is deterministic from its seed and beats a random player in at least 75% of 24 seeded games",
       "source": "owner ask 2026-12-13 (Cribbage)",
       "scope": "all",
@@ -758,7 +767,7 @@
       "note": ""
     },
     {
-      "id": "R-085",
+      "id": "R-086",
       "rule": "Cribbage screens keep every button and pane inside the 16px phone inset and never scroll sideways at 390 (discard, play, show breakdown, board, game over), and the show names the cards behind every score",
       "source": "owner ask 2026-12-13 (Cribbage)",
       "scope": "all",
