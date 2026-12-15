@@ -107,7 +107,7 @@ const orient = () => (solo() ? handSeat() : session.shownFor ?? session.viewer);
 
 // ---------- screens ----------
 
-// Computer level: three buttons on the home screen, remembered for next time.
+// Computer level: three buttons on the setup screen (home holds no settings), remembered for next time.
 function paintLevels(box) {
   const now = level();
   box.replaceChildren(
@@ -116,6 +116,8 @@ function paintLevels(box) {
       ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('spades', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
 }
 
+const levelBox = () => { const box = h('div', { class: 'sp-level' }); paintLevels(box); return box; };
+
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
@@ -123,11 +125,9 @@ const screens = {
       title: 'Spades',
       tagline: 'Win your bid. Partners count together.',
       players: 'You and a partner against two others. The computer fills any empty seat.',
-      setup: '<div class="sp-level" id="level"></div>',
       primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
-    paintLevels(main.querySelector('#level'));
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
     return main;
@@ -155,7 +155,7 @@ const screens = {
     return h('main', { class: 'screen sp-setup', id: 'main' },
       h('h1', { class: 'sp-h1' }, 'Set up the game'),
       h('p', { class: 'f-text' }, `Four players, two teams. First side to ${TARGET} points wins.`),
-      modeRow, note, names,
+      modeRow, note, names, levelBox(),
       btn('Deal the cards', () => {
         const list = MODES[mode].names.slice();
         inputs.forEach((i) => { list[Number(i.dataset.seat)] = i.value.trim() || list[Number(i.dataset.seat)]; });
