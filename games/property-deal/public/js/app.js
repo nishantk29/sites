@@ -235,7 +235,7 @@ function tableScreen() {
       h('p', { class: 'f-text pd-pile__stock' }, `Stock ${view.stockCount}`),
       view.discardTop ? face(g.discard[g.discard.length - 1], {}) : h('p', { class: 'f-text pd-pile__none' }, 'Discard is empty')),
     h('p', { class: 'f-text pd-status', role: 'status' }, statusText(view, me, seat)),
-    h('div', { class: 'pd-own' }, h('p', { class: 'pd-own__title' }, `${me.name}'s sets`), trackerFor(view.players[seat])));
+    h('div', { class: 'pd-own' }, h('p', { class: 'pd-own__title' }, me.name === 'You' ? 'Your sets' : `${me.name}'s sets`), trackerFor(view.players[seat])));
   const parts = [opps, centre];
   if (view.phase === 'respond') parts.push(h('section', { class: 'pd-prompt', 'aria-label': 'Answer' }, responsePanel(seat)));
   if (view.phase === 'discard') parts.push(h('section', { class: 'pd-prompt', 'aria-label': 'Discard' }, discardPanel(seat)));

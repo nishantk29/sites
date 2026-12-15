@@ -4,20 +4,20 @@
   --f-accent:#2BB3A3;
   --f-on-accent:#15171A;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4F2EC;
-  --f-ink:#15171A;
+  --f-bg:#F4EFE6;
+  --f-ink:#1B1A17;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#14181A;
-    --f-ink:#F2F0EA;
+    --f-bg:#1B1A17;
+    --f-ink:#F4EFE6;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#14181A;
-  --f-ink:#F2F0EA;
+  --f-bg:#1B1A17;
+  --f-ink:#F4EFE6;
   color-scheme:dark;
 }
 
