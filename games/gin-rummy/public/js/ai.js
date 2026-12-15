@@ -257,7 +257,7 @@ function outs(a, b, gone) {
 
 function potential(dead, gone) {
   let v = 0;
-  for (let i = 0; i < dead.length; i += 1) for (let j = i + 1; j < dead.length; j += 1) v += outs(dead[i], dead[j], gone).length * 0.28;
+  for (let i = 0; i < dead.length; i += 1) for (let j = i + 1; j < dead.length; j += 1) v += outs(dead[i], dead[j], gone).length * TUNE.pot;
   return v;
 }
 
@@ -265,9 +265,9 @@ function danger(card, S, me) {
   let d = 0;
   for (const p of S.picked[other(me)]) {
     if (p === card || S.discard.includes(p)) continue;
-    if (rankOf(p) === rankOf(card) || (suitOf(p) === suitOf(card) && Math.abs(rankOf(p) - rankOf(card)) <= 2)) d += 1.2;
+    if (rankOf(p) === rankOf(card) || (suitOf(p) === suitOf(card) && Math.abs(rankOf(p) - rankOf(card)) <= 2)) d += TUNE.danger;
   }
-  return Math.min(d, 2.4);
+  return Math.min(d, TUNE.danger * 2);
 }
 
 function bestThrow(S, me) {
@@ -300,11 +300,32 @@ function wantsUp(S, me, up) {
   return best === cur && solve(bestRest).melds.some((m) => m.includes(up));
 }
 
+export const TUNE = { pot: 0.28, danger: 1.2, k1: 2, k2: 5, s2: 28, s3: 16 };
 export function knockOk(dw, stockLeft) {
   if (dw === 0) return true;
-  if (dw <= 2) return true;
-  if (dw <= 5) return stockLeft <= 28;
-  return stockLeft <= 16;
+  if (dw <= TUNE.k1) return true;
+  if (dw <= TUNE.k2) return stockLeft <= TUNE.s2;
+  return stockLeft <= TUNE.s3;
+}
+
+// The Easy player's rules: take a discard only when it completes a meld, throw whatever leaves least deadwood (no thought for
+// what is nearly a meld or what the opponent wants), and knock only late in the hand.
+export function easyPolicy(S) {
+  const me = S.turn;
+  const joins = (up) => {
+    const withUp = [...S.hands[me], up];
+    let best = null;
+    for (const c of withUp) { if (c === up) continue; const rest = withUp.filter((v) => v !== c); const r = solve(rest); if (!best || r.dw < best.dw) best = r; }
+    return best.dw < deadwood(S.hands[me]) && best.melds.some((m) => m.includes(up));
+  };
+  if (S.phase === 'offer') return { t: joins(S.up) ? 'take' : 'pass' };
+  if (S.phase === 'draw') { const up = S.discard[S.discard.length - 1]; return { t: 'draw', from: !S.stockOnly && up !== undefined && joins(up) ? 'discard' : 'stock' }; }
+  const cand = discardCandidates(S, me);
+  const gin = cand.find((x) => x.dw === 0);
+  if (gin) return { t: 'knock', c: gin.c };
+  cand.sort((a, b) => a.dw - b.dw || pts(b.c) - pts(a.c));
+  if (cand[0].dw <= KNOCK_MAX && S.stock.length <= 14) return { t: 'knock', c: cand[0].c };
+  return { t: 'discard', c: cand[0].c };
 }
 
 export function policy(S) {
@@ -326,7 +347,7 @@ export function policy(S) {
 }
 
 // ---------- engine glue ----------
-const toEngine = (m, g) => {
+export const toEngine = (m, g) => {
   if (m.t === 'take') return { type: 'take' };
   if (m.t === 'pass') return { type: 'pass' };
   if (m.t === 'draw') return { type: 'draw', from: m.from };
@@ -341,8 +362,8 @@ const handsActive = (g) => ['offer', 'draw', 'discard'].includes(g.phase);
 export function chooseMove(g, level = 'hard', { seed = 1, rng = createRng(`gin-ai-${seed}`), scale = 1, timed = true } = {}) {
   if (!handsActive(g)) return botMove(g);
   const cfg = levelConfig(level);
-  if (cfg.noise && rng() < cfg.noise) { const ms = engineMoves(g); return ms[Math.floor(rng() * ms.length)]; }
-  if (!cfg.useSearch) return botMove(g);
+  if (cfg.noise && rng() < cfg.noise * 1.25) { const ms = engineMoves(g); return ms[Math.floor(rng() * ms.length)]; }
+  if (!cfg.useSearch) return toEngine(easyPolicy(fromEngine(g)), g);
   const S = fromEngine(g);
   const r = search(adapter, S, {
     iterations: Math.max(1, Math.round(cfg.iterations * scale)), maxMillis: timed ? cfg.maxMillis : Infinity, seed: Math.floor(rng() * 2 ** 31),

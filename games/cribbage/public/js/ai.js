@@ -15,6 +15,8 @@ import { levelConfig } from './card-table/ai/levels.js';
 import { scoreHand, scorePlay, chooseDiscard as simpleDiscard, botMove, legalPlays, LIMIT } from './engine.js';
 
 export const GAME_KEY = 'cribbage';
+// Easy slips more here than the shared 20%: a cribbage computer that discards by exact value is hard to beat, so Easy plays 1 in 3 at random.
+const EASY_SLIP = 5 / 3;
 
 // cards as integers: rank (A=0 .. K=12) * 4 + suit
 const CARD = Array.from({ length: 52 }, (_, i) => makeCard(RANKS[i >> 2], SUITS[i & 3]));
@@ -159,13 +161,13 @@ export function chooseMove(g, level = 'hard', { seed = 1, rng = createRng(`crib-
   const cfg = levelConfig(level);
   if (g.phase === 'discard') {
     const hand = g.hands[g.turn];
-    if (cfg.noise && rng() < cfg.noise) { const a = Math.floor(rng() * hand.length); let b = Math.floor(rng() * (hand.length - 1)); if (b >= a) b += 1; return { type: 'discard', ids: [hand[a].id, hand[b].id] }; }
+    if (cfg.noise && rng() < cfg.noise * EASY_SLIP) { const a = Math.floor(rng() * hand.length); let b = Math.floor(rng() * (hand.length - 1)); if (b >= a) b += 1; return { type: 'discard', ids: [hand[a].id, hand[b].id] }; }
     if (!cfg.useSearch) return botMove(g);
     return { type: 'discard', ids: bestDiscard(hand, g.turn === g.dealer, { crib: level === 'hard' }).ids };
   }
   if (g.phase !== 'play') return botMove(g);
   const plays = legalPlays(g, g.turn);
-  if (cfg.noise && rng() < cfg.noise) return { type: 'play', id: plays[Math.floor(rng() * plays.length)].id };
+  if (cfg.noise && rng() < cfg.noise * EASY_SLIP) return { type: 'play', id: plays[Math.floor(rng() * plays.length)].id };
   if (!cfg.useSearch) return botMove(g);
   const S = fromEngine(g);
   if (level === 'medium') return { type: 'play', id: CARD[pegPolicy(S).c].id };

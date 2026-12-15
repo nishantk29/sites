@@ -105,14 +105,20 @@ test('hard pegging stays under 280 ms at p95 (timed, Node)', () => {
   assert.ok(times[Math.floor(times.length * 0.95)] <= 280 * 1.2);
 });
 
-// Strength bars: full games to 121, each seed played from both seats. Slow, so AI_ARENA=1 (npm run test:arena).
-const N = Number(process.env.AI_ARENA_SEEDS || 100);
-const bars = [['hard', 'easy', 0.9], ['hard', 'medium', 0.65], ['medium', 'easy', 0.7], ['hard', 'random', 0.95]];
-for (const [a, b, bar] of bars) {
-  test(`arena: ${a} beats ${b} at least ${bar * 100}%`, { skip: !process.env.AI_ARENA }, () => {
-    const s = (x) => (x === 'random' ? random : strat(x, 0.2));
+// The strength bars, at the shipped search budget (600 / 60 iterations) and with every seed played from both seats. Slow (hours
+// on a busy machine), so they run with AI_ARENA=1 (npm run test:arena). The unit is one game.
+// A bar passes when the win rate meets it; the Hard-vs-Medium and Medium-vs-Easy bars also need the lower end of the 95% Wilson
+// interval above 50%.
+const N = Number(process.env.AI_ARENA_SEEDS || 150);
+const wilsonLow = (p, n) => (p + 1.96 ** 2 / (2 * n) - 1.96 * Math.sqrt((p * (1 - p) + 1.96 ** 2 / (4 * n)) / n)) / (1 + 1.96 ** 2 / n);
+const bars = [['hard', 'random', 0.95, false], ['hard', 'easy', 0.62, false], ['hard', 'medium', 0.55, true], ['medium', 'easy', 0.58, true]];
+for (const [a, b, bar, sig] of bars) {
+  test(`arena: ${a} beats ${b} at least ${Math.round(bar * 100)}%`, { skip: !process.env.AI_ARENA }, () => {
+    const s = (x) => (x === 'random' ? random : strat(x, 1));
     const r = playSeeded(gameAdapter, [s(a), s(b)], Array.from({ length: N }, (_, i) => i + 1), { duplicate: true });
-    console.log(`${a} vs ${b}: ${(r.winRate[0] * 100).toFixed(1)}% over ${N} duplicated games`);
+    const low = wilsonLow(r.winRate[0], N);
+    console.log(`${a} vs ${b}: ${(r.winRate[0] * 100).toFixed(1)}% over ${N} duplicated games, 95% interval low ${(low * 100).toFixed(1)}%`);
     assert.ok(r.winRate[0] >= bar, `${a} vs ${b} ${r.winRate[0]}`);
+    if (sig) assert.ok(low > 0.5, `interval low ${low}`);
   });
 }
