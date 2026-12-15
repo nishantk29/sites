@@ -2,12 +2,16 @@
 // players live in engine.js; this file draws the state and sends moves. The curtain draws no cards, so no hand is on
 // screen while the phone is passed.
 import { homeHtml, startMascot } from './home.js';
+import { computerMove, computerMoveAsync } from './ai.js';
+import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
-import { newGame, apply, legalPlays, botMove, InvalidMove, TARGET, LOSE_AT, BAG_LIMIT, teamOf, partnerOf, dealerFor, publicView } from './engine.js';
+import { newGame, apply, legalPlays, InvalidMove, TARGET, LOSE_AT, BAG_LIMIT, teamOf, partnerOf, dealerFor, publicView } from './engine.js';
 
 const app = document.getElementById('app');
 const saved = savedGame({ key: 'spades', version: 1 });
+const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+const level = () => loadLevel('spades');
 
 // The game in progress: { game, humans, names, shownFor, viewer, selected, bid, message, lastMove, reveal }. null on the home screen.
 let session = null;
@@ -103,6 +107,15 @@ const orient = () => (solo() ? handSeat() : session.shownFor ?? session.viewer);
 
 // ---------- screens ----------
 
+// Computer level: three buttons on the home screen, remembered for next time.
+function paintLevels(box) {
+  const now = level();
+  box.replaceChildren(
+    h('p', { class: 'f-text sp-level__label', id: 'level-label' }, 'Computer level'),
+    h('div', { class: 'sp-level__row', role: 'group', 'aria-labelledby': 'level-label' },
+      ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('spades', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
+}
+
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
@@ -110,9 +123,11 @@ const screens = {
       title: 'Spades',
       tagline: 'Win your bid. Partners count together.',
       players: 'You and a partner against two others. The computer fills any empty seat.',
+      setup: '<div class="sp-level" id="level"></div>',
       primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
+    paintLevels(main.querySelector('#level'));
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
     return main;
@@ -176,7 +191,11 @@ function scheduleBot() {
   botTimer = setTimeout(() => {
     botTimer = null;
     if (!session || !isBotTurn()) return;
-    dispatch(botMove(session.game));
+    const game = session.game;
+    const lvl = level();
+    // The search runs in slices (computerMoveAsync) so the page stays responsive; a stale answer is dropped.
+    const ask = game.phase === 'play' ? computerMoveAsync(game, lvl) : Promise.resolve(computerMove(game, lvl));
+    ask.then((move) => { if (session && session.game === game && isBotTurn()) dispatch(move); });
   }, wait);
 }
 
@@ -338,6 +357,7 @@ function tableScreen() {
     h('div', { class: 'sp-layout' },
       h('section', { class: 'sp-main', 'aria-label': 'The table' },
         h('h1', { class: 'sp-h1 sp-turn' }, turnText),
+        humanCount() < 4 ? h('p', { class: 'sp-hint' }, `Computers: ${LEVEL_WORD[level()]}.`) : null,
         session.lastMove ? h('p', { class: 'sp-last', role: 'status' }, session.lastMove) : null,
         seatStrip(from),
         middle,

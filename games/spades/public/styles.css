@@ -140,3 +140,9 @@
 @media (prefers-reduced-motion:reduce){
   .sp-btn{transition:none}
 }
+
+/* Computer level picker on the home screen */
+.sp-level{display:grid;gap:var(--f-s2)}
+.sp-level__label{margin:0;font-weight:600}
+.sp-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
+.sp-level__row .sp-btn{padding:0 var(--f-s2)}
