@@ -792,6 +792,15 @@
       "check": "games/mafia-night/test/tv-layout.test.js",
       "status": "enforced",
       "note": "CSS rules enforced in the unit suite; the measured 1920x1080 / 1280x720 / 390 check is games/mafia-night/test/e2e/tv-layout.e2e.mjs, run by hand (Mafia browser tests are not in CI)."
+    },
+    {
+      "id": "R-089",
+      "rule": "Computer opponents share one search-AI core (packages/card-table/ai: ISMCTS, Easy/Medium/Hard levels, seeded arena); each game's AI PR must show Hard beats Easy at least 90%, Hard beats Medium at least 65%, Medium beats Easy at least 70% over 200 seeded games",
+      "source": "owner ask 2026-12-15",
+      "scope": "all",
+      "check": "packages/card-table/test/ai.test.mjs",
+      "status": "manual",
+      "note": "The core PR proves the bars on a toy game (packages/card-table/test/ai.test.mjs); each game PR adds its own test with its engine and reviewers check it."
     }
   ]
 }

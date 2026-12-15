@@ -8,6 +8,7 @@
     ".": "./index.js",
     "./dom.js": "./dom.js",
     "./layout.js": "./layout.js",
+    "./ai": "./ai/index.js",
     "./cards.css": "./cards.css"
   },
   "scripts": {
