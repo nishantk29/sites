@@ -143,6 +143,7 @@ Placeholder: the folder has only a README, with no game code yet.
 Inspired by:
 
 - Shedding card games (traditional, public domain) (game)
+- [Information Set Monte Carlo Tree Search](https://ieeexplore.ieee.org/document/6203567) by Cowling, Powley and Whitehouse (2012) (library)
 
 Reused code, fonts and data:
 
@@ -306,7 +307,7 @@ Placeholder: the folder has only a README, with no game code yet.
 
 Inspired by:
 
-- None recorded.
+- [Information Set Monte Carlo Tree Search](https://ieeexplore.ieee.org/document/6203567) by Cowling, Powley and Whitehouse (2012) (library)
 
 Reused code, fonts and data:
 

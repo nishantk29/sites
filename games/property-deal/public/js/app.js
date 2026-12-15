@@ -3,7 +3,9 @@
 // names of plots or card ids in it, so a hand is never on screen while the phone is passed.
 import { homeHtml, startMascot } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
-import { newGame, apply, legalMoves, viewFor, actorOf, rentFor, botMove as botPick, InvalidMove } from './engine.js';
+import { newGame, apply, legalMoves, viewFor, actorOf, rentFor, InvalidMove } from './engine.js';
+import { computerMoveAsync } from './ai.js';
+import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { COLOURS, ACTION_NAMES, HAND_LIMIT, PLAYS_PER_TURN, PLOT_VALUE } from './cards-data.js';
 
 const app = document.getElementById('app');
@@ -22,6 +24,8 @@ const h = (tag, attrs = {}, ...kids) => {
   el.append(...kids.flat().filter((x) => x != null));
   return el;
 };
+const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+const level = () => loadLevel('property-deal');
 const btn = (label, onclick, kind = 'primary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${kind} pd-btn`, onclick, ...extra }, label);
 
 const stack = backStack({ onBack: (depth, screen) => show(depth === 0 ? 'home' : screen || 'home') });
@@ -84,6 +88,15 @@ function dispatch(move) {
 
 // ---------- screens ----------
 
+// Computer level: three buttons on the home screen, remembered for next time.
+function paintLevels(box) {
+  const now = level();
+  box.replaceChildren(
+    h('p', { class: 'f-text pd-level__label', id: 'level-label' }, 'Computer level'),
+    h('div', { class: 'pd-level__row', role: 'group', 'aria-labelledby': 'level-label' },
+      ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('property-deal', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
+}
+
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
@@ -91,9 +104,11 @@ const screens = {
       title: 'Property Deal',
       tagline: 'Collect sets, pay rent, steal a set, win with three.',
       players: 'For 2 to 5 players, or you and the computer',
+      setup: '<div class="pd-level" id="level"></div>',
       primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
+    paintLevels(main.querySelector('#level'));
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
     return main;
@@ -249,7 +264,7 @@ function statusText(view, me, seat) {
   if (view.phase === 'respond') return `${me.name}, answer ${session.game.players[view.pending.from].name}'s card below.`;
   if (view.phase === 'discard') return `${me.name}: discard ${pluralCards(me.hand.length - HAND_LIMIT)} to get down to seven.`;
   const left = PLAYS_PER_TURN - session.game.plays;
-  return `${me.name}, ${left} ${left === 1 ? 'play' : 'plays'} left. Tap a card, then pick what to do with it.`;
+  return `${me.name}, ${left} ${left === 1 ? 'play' : 'plays'} left. Tap a card, then pick what to do with it.${session.mode === 'bot' ? ` Computers: ${LEVEL_WORD[level()]}.` : ''}`;
 }
 
 function oppRow(p, turn) {
@@ -460,15 +475,18 @@ function scheduleBot() {
   if (botTimer) clearTimeout(botTimer);
   botTimer = setTimeout(() => {
     botTimer = null;
-    const m = botPick(session.game);
-    if (!m) return;
-    try {
-      session.game = apply(session.game, m);
-    } catch (err) {
-      if (!(err instanceof InvalidMove)) throw err;
-    }
-    persist();
-    draw();
+    const game = session.game;
+    // The search runs in slices so the page stays responsive; an answer for a position that has moved on is dropped.
+    computerMoveAsync(game, level()).then((m) => {
+      if (!m || !session || session.game !== game) return;
+      try {
+        session.game = apply(session.game, m);
+      } catch (err) {
+        if (!(err instanceof InvalidMove)) throw err;
+      }
+      persist();
+      draw();
+    });
   }, 450);
 }
 

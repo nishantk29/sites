@@ -229,6 +229,12 @@
     {
      "name": "Shedding card games (traditional, public domain)",
      "kind": "game"
+    },
+    {
+     "name": "Information Set Monte Carlo Tree Search",
+     "by": "Cowling, Powley and Whitehouse (2012)",
+     "url": "https://ieeexplore.ieee.org/document/6203567",
+     "kind": "library"
     }
    ],
    "reusedCode": [],
@@ -478,7 +484,14 @@
   {
    "app": "games/property-deal",
    "title": "Property Deal",
-   "inspiredBy": [],
+   "inspiredBy": [
+    {
+     "name": "Information Set Monte Carlo Tree Search",
+     "by": "Cowling, Powley and Whitehouse (2012)",
+     "url": "https://ieeexplore.ieee.org/document/6203567",
+     "kind": "library"
+    }
+   ],
    "reusedCode": [
     {
      "name": "Geist (typeface)",

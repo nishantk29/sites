@@ -56,11 +56,15 @@ export function plan(pub) {
   if (existsSync(join(pub, 'js/card-table'))) {
     for (const f of CARD_TABLE_LOGIC) out.push([join(root, 'packages/card-table', f), join(pub, 'js/card-table', f)]);
     out.push([join(root, 'packages/card-table/cards.css'), join(pub, 'card-table.css')]);
+    // The search AI is opt-in per game (docs/ai-core.md): only games that ship a computer opponent get it.
+    if (AI_GAMES.includes(dirname(pub).split('/').at(-1))) for (const f of CARD_TABLE_AI) out.push([join(root, 'packages/card-table', f), join(pub, 'js/card-table', f)]);
   }
   return out;
 }
 
 // The card-table logic modules a game gets (no DOM renderer: a game draws its own cards).
+export const AI_GAMES = ['eights-wild', 'property-deal'];
+export const CARD_TABLE_AI = ['ai/ismcts.js', 'ai/levels.js'];
 export const CARD_TABLE_LOGIC = ['cards.js', 'piles.js', 'machine.js', 'curtain.js', 'scoring.js', 'layout.js', 'index.js'];
 
 // A game uses the template (packages/game-kit/chrome.mjs and home.js) once its index.html holds the top-bar marker.

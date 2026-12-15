@@ -45,6 +45,7 @@ function startRound(names, seed, round) {
     suit: starter.suit,
     turn: (round - 1) % n,
     passes: 0,
+    voids: names.map(() => []),
   };
 }
 
@@ -87,6 +88,7 @@ function copy(state) {
     stock: state.stock.slice(),
     discard: state.discard.slice(),
     scores: state.scores.slice(),
+    voids: (state.voids || state.hands.map(() => [])).map((v) => v.slice()),
   };
 }
 
@@ -163,6 +165,8 @@ export function apply(state, move) {
     } else {
       next.suit = card.suit;
     }
+    // A seat that plays the suit or rank it once could not match must have drawn that card: forget that clue.
+    next.voids[seat] = next.voids[seat].filter((v) => card.rank === '8' || (card.suit !== v.suit && card.rank !== v.rank));
     hand.splice(at, 1);
     next.discard.push(card);
     next.passes = 0;
@@ -177,6 +181,8 @@ export function apply(state, move) {
     next.stock = filled.stock;
     next.discard = filled.discard;
     if (!next.stock.length) throw new InvalidMove('nothing left to draw');
+    // Drawing proves the seat held no eight, no card of the live suit and none of the top rank: the computer uses it.
+    next.voids[seat].push({ suit: state.suit, rank: topCard(state.discard).rank });
     const { drawn, rest } = draw(next.stock, 1);
     next.stock = rest;
     hand.push(drawn[0]);

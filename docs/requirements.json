@@ -801,6 +801,24 @@
       "check": "packages/card-table/test/ai.test.mjs",
       "status": "manual",
       "note": "The core PR proves the bars on a toy game (packages/card-table/test/ai.test.mjs); each game PR adds its own test with its engine and reviewers check it."
+    },
+    {
+      "id": "R-096",
+      "rule": "Eights Wild has Easy, Medium and Hard computers chosen on the home screen (default Hard), searched offline, with strength and speed tested",
+      "source": "owner ask 2026-12-15",
+      "scope": "all",
+      "check": "games/eights-wild/test/ai-strength.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-097",
+      "rule": "Property Deal has Easy, Medium and Hard computers chosen on the home screen (default Hard), searched offline, with strength and speed tested",
+      "source": "owner ask 2026-12-15",
+      "scope": "all",
+      "check": "games/property-deal/test/ai-strength.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
