@@ -210,10 +210,14 @@
     {
      "name": "Cribbage (traditional card game, public domain rules)",
      "kind": "game"
+    },
+    {
+     "name": "Information Set Monte Carlo Tree Search (Cowling, Powley and Whitehouse, 2012)",
+     "kind": "rules"
     }
    ],
    "reusedCode": [],
-   "note": "Standard two-player six-card Cribbage, checked against the Pagat rules page. The name is a traditional one; the scoring track, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
+   "note": "Standard two-player six-card Cribbage, checked against the Pagat rules page. The name is a traditional one; the scoring track, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper."
   },
   {
    "app": "games/deduce",
@@ -267,10 +271,14 @@
     {
      "name": "Gin Rummy (traditional card game, public domain rules)",
      "kind": "game"
+    },
+    {
+     "name": "Information Set Monte Carlo Tree Search (Cowling, Powley and Whitehouse, 2012)",
+     "kind": "rules"
     }
    ],
    "reusedCode": [],
-   "note": "Standard two-player Gin Rummy, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
+   "note": "Standard two-player Gin Rummy, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper."
   },
   {
    "app": "games/hearts",

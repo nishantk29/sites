@@ -115,12 +115,13 @@ The README calls this an original game in the hidden-role policy family, and its
 Inspired by:
 
 - Cribbage (traditional card game, public domain rules) (game)
+- Information Set Monte Carlo Tree Search (Cowling, Powley and Whitehouse, 2012) (rules)
 
 Reused code, fonts and data:
 
 - None.
 
-Standard two-player six-card Cribbage, checked against the Pagat rules page. The name is a traditional one; the scoring track, the logo and the code are ours. Cards and the shuffle come from the card-table kit.
+Standard two-player six-card Cribbage, checked against the Pagat rules page. The name is a traditional one; the scoring track, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper.
 
 ## Deduce
 
@@ -172,12 +173,13 @@ An original game. Every group name and word in the bank, the puzzle list and the
 Inspired by:
 
 - Gin Rummy (traditional card game, public domain rules) (game)
+- Information Set Monte Carlo Tree Search (Cowling, Powley and Whitehouse, 2012) (rules)
 
 Reused code, fonts and data:
 
 - None.
 
-Standard two-player Gin Rummy, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit.
+Standard two-player Gin Rummy, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper.
 
 ## Hearts
 

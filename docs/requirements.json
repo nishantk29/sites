@@ -801,6 +801,24 @@
       "check": "packages/card-table/test/ai.test.mjs",
       "status": "manual",
       "note": "The core PR proves the bars on a toy game (packages/card-table/test/ai.test.mjs); each game PR adds its own test with its engine and reviewers check it."
+    },
+    {
+      "id": "R-090",
+      "rule": "Gin Rummy has Easy, Medium and Hard computers (exact deadwood solver, determinized search), picker on home, default Hard, remembered per game (games/gin-rummy/public/js/ai.js)",
+      "source": "owner ask 2026-12-15",
+      "scope": "all",
+      "check": "games/gin-rummy/test/ai.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-091",
+      "rule": "Cribbage has Easy, Medium and Hard computers (exact discard EV with crib estimate, ISMCTS pegging), picker on home, default Hard, remembered per game (games/cribbage/public/js/ai.js)",
+      "source": "owner ask 2026-12-15",
+      "scope": "all",
+      "check": "games/cribbage/test/ai.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

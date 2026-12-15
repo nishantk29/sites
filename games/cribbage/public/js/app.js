@@ -2,6 +2,8 @@
 // live in engine.js; this file draws the state and sends moves. The curtain draws no cards, so no hand is on screen while
 // the phone is passed.
 import { homeHtml, startMascot } from './home.js';
+import { chooseMove, GAME_KEY } from './ai.js';
+import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
 import { newGame, apply, legalPlays, botMove, InvalidMove, TARGET, LIMIT, pips } from './engine.js';
@@ -113,6 +115,13 @@ const needsCurtain = () => live() && !solo() && isHuman(actor()) && session.show
 const handSeat = () => (solo() ? session.humans.indexOf(true) : session.shownFor);
 const viewerSeat = () => (solo() ? 0 : session.shownFor ?? session.viewer);
 
+// The Easy / Medium / Hard picker on the home screen (kit segmented control). The level is remembered per game.
+const LEVEL_NAMES = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+function levelPicker() {
+  const now = loadLevel(GAME_KEY);
+  return `<p class="f-label" id="level-label">Computer level</p><div class="f-seg" role="radiogroup" aria-labelledby="level-label">${LEVELS.map((l) => `<label class="f-seg__opt"><input type="radio" name="level" value="${l}"${l === now ? ' checked' : ''}>${LEVEL_NAMES[l]}</label>`).join('')}</div>`;
+}
+
 // ---------- screens ----------
 
 const screens = {
@@ -122,9 +131,11 @@ const screens = {
       title: 'Cribbage',
       tagline: 'Peg your way round to 121.',
       players: 'Two players. Play the computer, or pass one phone.',
+      setup: levelPicker(),
       primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
+    main.querySelectorAll('input[name="level"]').forEach((i) => i.addEventListener('change', () => saveLevel(GAME_KEY, i.value)));
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
     return main;
@@ -183,11 +194,17 @@ function scheduleBot() {
   if (botTimer) clearTimeout(botTimer);
   const g = session.game;
   const wait = calm() ? 80 : g.phase === 'discard' ? 800 : g.count === 0 && g.seq.length === 0 && g.laid.length ? 1300 : 950;
+  // Think first (a search can take up to ~280 ms, so it runs right away, not at the tap that follows), then keep the usual pace.
   botTimer = setTimeout(() => {
-    botTimer = null;
-    if (!session || !isBotTurn()) return;
-    dispatch(botMove(session.game));
-  }, wait);
+    if (!session || !isBotTurn()) { botTimer = null; return; }
+    const t0 = performance.now();
+    const move = chooseMove(session.game, loadLevel(GAME_KEY));
+    botTimer = setTimeout(() => {
+      botTimer = null;
+      if (!session || !isBotTurn()) return;
+      dispatch(move);
+    }, Math.max(0, wait - (performance.now() - t0)));
+  }, 20);
 }
 
 // ---------- cards ----------
@@ -344,6 +361,7 @@ function tableScreen() {
       h('aside', { class: 'cb-side' }, board()),
       h('section', { class: 'cb-main', 'aria-label': 'The table' },
         h('h1', { class: 'cb-h1 cb-turn' }, turnText),
+        solo() ? h('p', { class: 'f-text', role: 'status' }, `Computer level: ${LEVEL_NAMES[loadLevel(GAME_KEY)]}`) : null,
         session.lastMove ? h('p', { class: 'cb-last', role: 'status' }, session.lastMove) : h('p', { class: 'cb-last', role: 'status' }, discarding ? 'Six cards each. Choose two for the crib.' : ''),
         tableInfo(),
         discarding ? null : playArea(),
