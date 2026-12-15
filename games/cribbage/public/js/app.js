@@ -131,10 +131,10 @@ const screens = {
       title: 'Cribbage',
       tagline: 'Peg your way round to 121.',
       players: 'Two players. Play the computer, or pass one phone.',
-      setup: levelPicker(),
       primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
+    main.querySelector('.f-home__actions')?.insertAdjacentHTML('beforebegin', `<div class="f-home__setup">${levelPicker()}</div>`);
     main.querySelectorAll('input[name="level"]').forEach((i) => i.addEventListener('change', () => saveLevel(GAME_KEY, i.value)));
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
