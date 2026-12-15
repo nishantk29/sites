@@ -298,13 +298,22 @@ function estimateFromInts(cards) {
 
 // ---------- choosing a card ----------
 
+// The budgets this game ships: Hard's 280 ms time cap is the limiter (a phone is several times slower than a laptop, so it
+// simply gets fewer iterations); the iteration counts are ceilings for fast machines. Medium stays small and quick.
+export const budget = (level) => {
+  const base = levelConfig(level);
+  if (level === 'hard') return { ...base, iterations: 3000, maxMillis: 280 };
+  if (level === 'medium') return { ...base, iterations: 400, maxMillis: 100 };
+  return base;
+};
+
 const rngFor = (game, tag) => createRng(`${game.seed}:${game.hand}:${game.moves}:${tag}`);
 
 export function computerMove(game, level = 'hard', { maxMillis } = {}) {
   if (game.phase === 'bid') return { type: 'bid', bid: chooseBid(game, game.turn, level) };
   if (game.phase !== 'play') return { type: 'nextHand' };
   const seat = game.turn;
-  const cfg = levelConfig(level);
+  const cfg = budget(level);
   const plays = legalPlays(game, seat);
   if (plays.length === 1) return { type: 'play', id: plays[0].id };
   const rng = rngFor(game, level);
@@ -319,7 +328,7 @@ export function computerMove(game, level = 'hard', { maxMillis } = {}) {
 // The browser's version: the search runs in slices with a yield between them so taps stay responsive on a slow phone. The
 // independent searches are combined by summing their root visit counts.
 export async function computerMoveAsync(game, level = 'hard', { yieldTo = (fn) => setTimeout(fn, 0), sliceMillis = 40 } = {}) {
-  const cfg = levelConfig(level);
+  const cfg = budget(level);
   if (game.phase !== 'play' || !cfg.useSearch) return computerMove(game, level);
   const seat = game.turn;
   const plays = legalPlays(game, seat);
