@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { search, levelConfig, loadLevel, saveLevel, playSeeded, randomStrategy, levelStrategy, LEVELS } from '../ai/index.js';
+import { search, createSearch, levelConfig, loadLevel, saveLevel, playSeeded, randomStrategy, levelStrategy, LEVELS } from '../ai/index.js';
 import { toy, ALL } from './toy-trick-game.mjs';
 
 const seeds = (n) => Array.from({ length: n }, (_, i) => i + 1);
@@ -79,4 +79,31 @@ test('on the toy game the levels are ordered: hard > medium > easy', () => {
   assert.ok(run('hard', 'easy') >= 0.85);
   assert.ok(run('hard', 'medium') >= 0.6);
   assert.ok(run('medium', 'easy') >= 0.7);
+});
+
+test('a search run in slices is the same search: same move, same stats, however it is cut up', () => {
+  for (const seed of [1, 2, 3, 4, 5]) {
+    const state = toy.initial(seed);
+    const whole = search(toy, state, { iterations: 250, seed });
+    for (const slice of [0, 0.2, 5, Infinity]) {
+      const s = createSearch(toy, state, { iterations: 250, seed });
+      let steps = 1;
+      while (!s.step(slice)) steps += 1;
+      const r = s.result();
+      assert.equal(r.move, whole.move);
+      assert.deepEqual(r.children, whole.children);
+      assert.equal(r.iterations, 250);
+      assert.ok(s.done);
+      if (slice === 0) assert.equal(steps, 250, 'a zero slice still runs one whole iteration per step');
+      if (slice === Infinity) assert.equal(steps, 1);
+    }
+  }
+});
+
+test('a sliced search keeps the overall time limit, counting the time between slices', async () => {
+  const s = createSearch(toy, toy.initial(3), { iterations: 1e9, maxMillis: 60, seed: 1 });
+  const t0 = performance.now();
+  while (!s.step(10)) await new Promise((res) => setTimeout(res, 5));
+  assert.ok(performance.now() - t0 <= 60 * 1.5, `took ${performance.now() - t0}`);
+  assert.ok(s.result().iterations > 0);
 });
