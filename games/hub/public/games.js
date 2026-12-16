@@ -275,5 +275,16 @@ window.GAMES = [
     about: "Two-player Cribbage. Play the computer, or pass one phone. Standard six-card rules with automatic counting, and an original board.",
     color: "#2BB3A3", ink: "#15171A",
     mark: '<circle cx="11" cy="17" r="2.500"/><circle cx="21" cy="17" r="2.500"/><circle cx="31" cy="17" r="2.500"/><circle cx="39" cy="17" r="5"/><circle cx="9" cy="31" r="5"/><circle cx="19" cy="31" r="2.500"/><circle cx="29" cy="31" r="2.500"/><circle cx="39" cy="31" r="2.500"/><path d="M8 40h32v3H8z"/>'
+  },
+  {
+    id: "waystone", visible: false, kind: "game",
+    name: "Waystone",
+    href: "https://waystone.hatethespurs.com",
+    players: "3 or 4", min: 3, max: 4,
+    situations: ["living-room", "dinner"], styles: ["one-phone"],
+    tag: "Trade, build and race to seven.",
+    about: "A quick resource-trading card game for three or four. Pass one phone, or play the computers. Original cards and art.",
+    color: "#8CC084", ink: "#111113",
+    mark: '<path d="M16 41 18 11 24 5 30 11 32 41Z"/><rect x="10" y="40" width="28" height="4" rx="2"/>'
   }
 ];

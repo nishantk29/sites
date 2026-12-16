@@ -658,6 +658,24 @@
    "note": "The storyteller's three statements, one lie, and the guessing round follow the party game."
   },
   {
+   "app": "games/waystone",
+   "title": "Waystone",
+   "inspiredBy": [
+    {
+     "name": "Travel resource-trading card games",
+     "kind": "game"
+    },
+    {
+     "name": "Information Set Monte Carlo Tree Search",
+     "by": "Cowling, Powley and Whitehouse (2012)",
+     "url": "https://ieeexplore.ieee.org/document/6203567",
+     "kind": "library"
+    }
+   ],
+   "reusedCode": [],
+   "note": "Mechanics follow a classic travel card game of trading and building; the name, card names, events, wording and art are ours. Cards and the shuffle come from the card-table kit."
+  },
+  {
    "app": "games/whodunit-grid",
    "title": "Whodunit grid",
    "inspiredBy": [],
