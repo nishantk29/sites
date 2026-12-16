@@ -20,7 +20,7 @@ const CHROME = read('packages/nk-design-system/css/chrome.css');
 
 test('one token set: the same numbers in the games (f-) and the sites (nk-), from one source', () => {
   assert.deepEqual(TYPE_SCALE, [15, 17, 20, 22, 28, 40, 44, 64]);
-  assert.deepEqual([CONTROL_H, BORDER, RADIUS, SHADOW_X, GROUND, GROUND_INK], [52, 3, 4, 5, '#F4EFE6', '#1B1A17']);
+  assert.deepEqual([CONTROL_H, BORDER, RADIUS, SHADOW_X, GROUND, GROUND_INK], [52, 2, 4, 5, '#F4EFE6', '#1B1A17']);
   assert.equal(readBlock(KIT), tokenBlock('f-', '--f-ink'));
   assert.equal(readBlock(TOKENS), tokenBlock('nk-', '--ink'));
   assert.equal(readComponents(KIT), componentBlock('f-'));
@@ -39,8 +39,14 @@ test('the older token names point at the shared values', () => {
   const kitFs = { xs: 'small', sm: 'small', md: 'body', lg: 'h3', xl: 'h2', '2xl': 'h1', '3xl': 'display' };
   for (const [old, step] of Object.entries(kitFs)) assert.match(KIT, new RegExp(`--f-fs-${old}:var\\(--f-fs-${step}\\);`), old);
   // sites
-  // sites stand on their own cool ground (owner decision 2026-12-12); only the games keep the foundation's warm paper
-  assert.match(TOKENS, /--bg: #f6f7f9;/);
+  // every site stands on the games' warm paper (owner ask 2026-12-16): the ground, a lighter surface and a darker wash, all warm
+  assert.match(TOKENS, new RegExp(`--bg: ${GROUND.toLowerCase()};`));
+  for (const name of ['bg', 'bg-alt', 'surface', 'rule', 'fill']) {
+    const [r, , b] = TOKENS.match(new RegExp(`--${name}: #([0-9a-f]{6});`))[1].match(/../g).map((h) => parseInt(h, 16));
+    assert.ok(r > b, `--${name} is a warm paper neutral (red above blue), not a cool grey`);
+  }
+  assert.match(TOKENS, /--bar-h: 58px;/);
+  assert.match(KIT, /--f-bar-h:58px;/);
   assert.match(TOKENS, new RegExp(`--ink: ${GROUND_INK.toLowerCase()};`));
   const siteFs = { display: 'display', title1: 'h1', title2: 'h2', title3: 'h3', lead: 'lead', body: 'body', callout: 'body', sub: 'small', foot: 'small' };
   for (const [old, step] of Object.entries(siteFs)) assert.match(TOKENS, new RegExp(`--fs-${old}: var\\(--nk-fs-${step}\\);`), old);
