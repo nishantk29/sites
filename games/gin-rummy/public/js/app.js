@@ -112,12 +112,16 @@ const isBotTurn = () => live() && !isHuman(actor());
 const needsCurtain = () => live() && !solo() && isHuman(actor()) && session.shownFor !== actor();
 const handSeat = () => (solo() ? session.humans.indexOf(true) : session.shownFor);
 
-// The Easy / Medium / Hard picker on the home screen (kit segmented control). The level is remembered per game.
+// Computer level: three buttons on the setup screen (home holds no settings), remembered for next time.
 const LEVEL_NAMES = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
-function levelPicker() {
+function paintLevels(box) {
   const now = loadLevel(GAME_KEY);
-  return `<p class="f-label" id="level-label">Computer level</p><div class="f-seg" role="radiogroup" aria-labelledby="level-label">${LEVELS.map((l) => `<label class="f-seg__opt"><input type="radio" name="level" value="${l}"${l === now ? ' checked' : ''}>${LEVEL_NAMES[l]}</label>`).join('')}</div>`;
+  box.replaceChildren(
+    h('p', { class: 'f-text gr-level__label', id: 'level-label' }, 'Computer level'),
+    h('div', { class: 'gr-level__row', role: 'group', 'aria-labelledby': 'level-label' },
+      ...LEVELS.map((l) => btn(LEVEL_NAMES[l], () => { saveLevel(GAME_KEY, l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
 }
+const levelBox = () => { const box = h('div', { class: 'gr-level' }); paintLevels(box); return box; };
 
 // ---------- screens ----------
 
@@ -131,8 +135,6 @@ const screens = {
       primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
-    main.querySelector('.f-home__actions')?.insertAdjacentHTML('beforebegin', `<div class="f-home__setup">${levelPicker()}</div>`);
-    main.querySelectorAll('input[name="level"]').forEach((i) => i.addEventListener('change', () => saveLevel(GAME_KEY, i.value)));
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
     return main;
@@ -161,6 +163,7 @@ const screens = {
       h('h1', { class: 'gr-h1' }, 'Set up the game'),
       h('p', { class: 'f-text' }, `Ten cards each. First to ${TARGET} points wins the game.`),
       modeRow, note, names,
+      levelBox(),
       btn('Deal the cards', () => {
         const list = MODES[mode].names.slice();
         inputs.forEach((i) => { list[Number(i.dataset.seat)] = i.value.trim() || list[Number(i.dataset.seat)]; });
