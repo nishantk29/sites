@@ -2,6 +2,8 @@
 // live in engine.js; this file draws the state and sends moves. The curtain draws no cards, so no hand is on screen while
 // the phone is passed.
 import { homeHtml, startMascot } from './home.js';
+import { chooseMove, GAME_KEY } from './ai.js';
+import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
 import { newGame, apply, legalPlays, botMove, InvalidMove, TARGET, LIMIT, pips } from './engine.js';
@@ -113,6 +115,17 @@ const needsCurtain = () => live() && !solo() && isHuman(actor()) && session.show
 const handSeat = () => (solo() ? session.humans.indexOf(true) : session.shownFor);
 const viewerSeat = () => (solo() ? 0 : session.shownFor ?? session.viewer);
 
+// Computer level: three buttons on the setup screen (home holds no settings), remembered for next time.
+const LEVEL_NAMES = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+function paintLevels(box) {
+  const now = loadLevel(GAME_KEY);
+  box.replaceChildren(
+    h('p', { class: 'f-text cb-level__label', id: 'level-label' }, 'Computer level'),
+    h('div', { class: 'cb-level__row', role: 'group', 'aria-labelledby': 'level-label' },
+      ...LEVELS.map((l) => btn(LEVEL_NAMES[l], () => { saveLevel(GAME_KEY, l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
+}
+const levelBox = () => { const box = h('div', { class: 'cb-level' }); paintLevels(box); return box; };
+
 // ---------- screens ----------
 
 const screens = {
@@ -153,6 +166,7 @@ const screens = {
       h('h1', { class: 'cb-h1' }, 'Set up the game'),
       h('p', { class: 'f-text' }, `Six cards each. First to ${TARGET} points wins.`),
       modeRow, note, names,
+      levelBox(),
       btn('Deal the cards', () => {
         const list = MODES[mode].names.slice();
         inputs.forEach((i) => { list[Number(i.dataset.seat)] = i.value.trim() || list[Number(i.dataset.seat)]; });
@@ -183,11 +197,17 @@ function scheduleBot() {
   if (botTimer) clearTimeout(botTimer);
   const g = session.game;
   const wait = calm() ? 80 : g.phase === 'discard' ? 800 : g.count === 0 && g.seq.length === 0 && g.laid.length ? 1300 : 950;
+  // Think first (a search can take up to ~280 ms, so it runs right away, not at the tap that follows), then keep the usual pace.
   botTimer = setTimeout(() => {
-    botTimer = null;
-    if (!session || !isBotTurn()) return;
-    dispatch(botMove(session.game));
-  }, wait);
+    if (!session || !isBotTurn()) { botTimer = null; return; }
+    const t0 = performance.now();
+    const move = chooseMove(session.game, loadLevel(GAME_KEY));
+    botTimer = setTimeout(() => {
+      botTimer = null;
+      if (!session || !isBotTurn()) return;
+      dispatch(move);
+    }, Math.max(0, wait - (performance.now() - t0)));
+  }, 20);
 }
 
 // ---------- cards ----------
@@ -344,6 +364,7 @@ function tableScreen() {
       h('aside', { class: 'cb-side' }, board()),
       h('section', { class: 'cb-main', 'aria-label': 'The table' },
         h('h1', { class: 'cb-h1 cb-turn' }, turnText),
+        solo() ? h('p', { class: 'f-text', role: 'status' }, `Computer level: ${LEVEL_NAMES[loadLevel(GAME_KEY)]}`) : null,
         session.lastMove ? h('p', { class: 'cb-last', role: 'status' }, session.lastMove) : h('p', { class: 'cb-last', role: 'status' }, discarding ? 'Six cards each. Choose two for the crib.' : ''),
         tableInfo(),
         discarding ? null : playArea(),

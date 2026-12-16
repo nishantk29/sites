@@ -58,6 +58,8 @@ export function plan(pub) {
     out.push([join(root, 'packages/card-table/cards.css'), join(pub, 'card-table.css')]);
     // The search AI is opt-in per game (docs/ai-core.md): only games that ship a computer opponent get it.
     if (AI_GAMES.includes(dirname(pub).split('/').at(-1))) for (const f of CARD_TABLE_AI) out.push([join(root, 'packages/card-table', f), join(pub, 'js/card-table', f)]);
+    // Gin Rummy and Cribbage also ship the arena helpers (docs/ai-core.md).
+    if (AI_FULL_GAMES.includes(dirname(pub).split('/').at(-1))) for (const f of CARD_TABLE_AI_FULL) out.push([join(root, 'packages/card-table/ai', f), join(pub, 'js/card-table/ai', f)]);
   }
   return out;
 }
@@ -66,6 +68,9 @@ export function plan(pub) {
 export const AI_GAMES = ['hearts', 'spades'];
 export const CARD_TABLE_AI = ['ai/ismcts.js', 'ai/levels.js'];
 export const CARD_TABLE_LOGIC = ['cards.js', 'piles.js', 'machine.js', 'curtain.js', 'scoring.js', 'layout.js', 'index.js'];
+
+export const AI_FULL_GAMES = ['gin-rummy', 'cribbage'];
+export const CARD_TABLE_AI_FULL = ['ismcts.js', 'levels.js', 'arena.js', 'index.js'];
 
 // A game uses the template (packages/game-kit/chrome.mjs and home.js) once its index.html holds the top-bar marker.
 // Those games also get the home-screen module and the footer's serif, and their marker blocks and /credits page are
