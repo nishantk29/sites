@@ -14,3 +14,12 @@ test('a pasted word with spaces is trimmed before the length cap', () => {
   assert.match(js, /replace\(\/\\s\+\/g, ''\)\.slice\(0, LEN\)/);
   assert.doesNotMatch(js, /maxlength/);
 });
+
+// Regression: "View today's result" showed the built-in shortest ladder, so the step count and share text were par,
+// not the player's own. The solve now saves the player's path and the result screen shows it.
+test("today's result shows the player's own ladder, and one step reads singular", () => {
+  const js = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
+  assert.match(js, /writeJson\('wordladder\.daily', \{[^}]*path: game\.path\.slice\(\)/);
+  assert.match(js, /isSolved\(game\.puzzle, done\.path\)/);
+  assert.match(js, /Solved in \$\{steps\} step\$\{steps === 1 \? '' : 's'\}/);
+});
