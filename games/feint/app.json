@@ -1,0 +1,48 @@
+{
+  "hub": [
+    {
+      "order": 250,
+      "id": "feint",
+      "visible": false,
+      "kind": "game",
+      "name": "Feint",
+      "href": "https://feint.hatethespurs.com",
+      "players": "2-6 players",
+      "min": 2,
+      "max": 6,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "one-phone"
+      ],
+      "tag": "Claim any role. Call any lie.",
+      "about": "Claim any role. Call any lie.",
+      "color": "#6B2D5C",
+      "ink": "#FFFFFF",
+      "mark": "<circle cx=\"24\" cy=\"24\" r=\"16\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "feint.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Feint",
+    "inspiredBy": [
+      {
+        "name": "Claim-and-challenge bluffing card games (mechanics only: hidden roles, coins, challenges and blocks)",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [],
+    "note": "Names, roles, wording and art are our own; mechanics are not copyright. The computer players use information-set Monte Carlo tree search (Cowling, Powley and Whitehouse, 2012), written by us."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hub entry hidden until approved)",
+  "e2e": {
+    "logoHome": true
+  }
+}

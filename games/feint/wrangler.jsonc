@@ -1,0 +1,15 @@
+{
+  "name": "feint",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "feint.hatethespurs.com", "custom_domain": true }
+  ],
+  // The service-worker version is stamped at build time into dist/public (scripts/stamp-assets.mjs), never committed.
+  "build": { "command": "node ../../scripts/stamp-assets.mjs", "watch_dir": ["./public"] },
+  "assets": {
+    "directory": "./dist/public",
+    "not_found_handling": "404-page"
+  }
+}

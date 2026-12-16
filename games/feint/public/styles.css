@@ -1,0 +1,93 @@
+/* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
+   do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
+:root{
+  --f-accent:#6B2D5C;
+  --f-on-accent:#FFFFFF;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#F4EFE6;
+  --f-ink:#1B1A17;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#1B1A17;
+    --f-ink:#F4EFE6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --f-bg:#1B1A17;
+  --f-ink:#F4EFE6;
+  color-scheme:dark;
+}
+
+/* game-only layout, using kit tokens */
+.screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
+
+/* Feint. Controls are 52px with a 3px border and 4px radius; taps stay 44px or more. Type scale 15/17/20/22/28/40/64. No resting shadow. */
+.fn-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none}
+.fn-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
+.fn-btn:hover,.fn-btn:active{box-shadow:4px 4px 0 var(--f-ink)}
+.fn-btn:disabled,.fn-btn.f-btn:disabled{background:transparent;color:var(--f-ink);border:3px dashed var(--f-ink);opacity:.6;cursor:not-allowed;box-shadow:none}
+.fn-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
+.fn-h2{margin:0;font-size:20px;line-height:1.25;font-weight:700}
+.fn-eyebrow,.fn-facts,.fn-label{margin:0;font-size:15px;line-height:1.3}
+.fn-label{font-weight:600}
+.fn-stack{display:grid;gap:var(--f-s3)}
+.fn-row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
+.fn-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
+.fn-counts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s2)}
+.fn-counts .fn-btn,.fn-row2 .fn-btn,.fn-row3 .fn-btn{padding:0 var(--f-s2)}
+.fn-level{display:grid;gap:var(--f-s2)}
+.fn-field{display:grid;gap:var(--f-s2);font-size:15px}
+.fn-input{min-height:52px;height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.fn-message{margin:0;font-size:17px;font-weight:700;color:var(--f-danger-ink)}
+.fn-last{margin:0;font-size:17px;font-weight:700}
+
+/* the table: players on one side, the prompt, the log and your cards on the other */
+.fn-table{max-width:var(--f-col)}
+.fn-layout{display:grid;gap:var(--f-s5)}
+.fn-side,.fn-main,.fn-mine{display:grid;gap:var(--f-s3);align-content:start}
+.fn-players{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.fn-player{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name coins" "cards cards";gap:var(--f-s1) var(--f-s3);padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.fn-player--turn{border-color:var(--f-accent);outline:3px solid var(--f-accent);outline-offset:0}
+.fn-player--out{opacity:.6}
+.fn-player__name{grid-area:name;font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.fn-player__tag{font-size:15px;font-weight:400}
+.fn-player__coins{grid-area:coins;font-size:17px;font-weight:700;white-space:nowrap}
+.fn-player__cards{grid-area:cards;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.fn-chip{display:inline-block;padding:var(--f-s1) var(--f-s2);border:2px dashed var(--f-ink);border-radius:4px;font-size:15px;line-height:1.3}
+.fn-chip--up{border-style:solid;text-decoration:line-through}
+.fn-prompt{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.fn-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:var(--f-s3)}
+.fn-actlist{display:grid;gap:var(--f-s3)}
+.fn-act{display:grid;grid-template-columns:8.5rem 1fr;gap:var(--f-s3);align-items:center}
+.fn-act__note{font-size:15px;line-height:1.3}
+.fn-log{margin:0;padding:0 0 0 var(--f-s5);display:grid;gap:var(--f-s1);font-size:15px;line-height:1.4}
+.fn-hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--f-s3)}
+.fn-card{display:grid;gap:var(--f-s2);justify-items:start;align-content:start;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.fn-card__name{font-size:20px;line-height:1.2}
+.fn-card__about{font-size:15px;line-height:1.35}
+.fn-icon{width:48px;height:48px;fill:none;stroke:var(--f-ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.fn-pool{display:grid;gap:var(--f-s2)}
+
+/* the privacy screen and the end */
+.fn-curtain{justify-content:center}
+.fn-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.fn-curtain__panel .fn-btn,.fn-result .fn-btn{width:100%}
+.fn-result{gap:var(--f-s3)}
+
+@media (min-width:48rem){
+  .fn-table{max-width:64rem}
+  .fn-layout{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--f-s6);align-items:start}
+  .fn-h1{font-size:40px}
+  .fn-curtain__panel{max-width:36rem;margin:0 auto;padding:var(--f-s7) var(--f-s6)}
+  .fn-result{max-width:44rem}
+}
+@media (min-width:64rem){
+  .fn-table{max-width:76rem}
+  .fn-layout{padding-top:var(--f-s4)}
+}
+@media (prefers-reduced-motion:reduce){
+  .fn-btn{transition:none}
+}
