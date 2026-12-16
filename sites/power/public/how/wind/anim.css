@@ -1,0 +1,124 @@
+/* Wind explainer: the flow diagram, the power curve and the key numbers. Self-contained for this page only.
+   Flat colours, 3px ink outlines, no resting shadows, no gradients. Motion is driven by anim.js and stops after one pass. */
+.wnd{--wnd-air:#0284c7;--wnd-gear:#f2b705;--wnd-gear-side:#b45309;--wnd-gen:#c2410c;--wnd-ac:#0f766e;--wnd-hv:#7c3aed;--wnd-dim:.28}
+:root[data-theme="dark"] .wnd{--wnd-air:#38bdf8;--wnd-gear:#facc15;--wnd-gear-side:#b45309;--wnd-gen:#fb923c;--wnd-ac:#2dd4bf;--wnd-hv:#c4b5fd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wnd{--wnd-air:#38bdf8;--wnd-gear:#facc15;--wnd-gear-side:#b45309;--wnd-gen:#fb923c;--wnd-ac:#2dd4bf;--wnd-hv:#c4b5fd}}
+
+.wnd__crumb{font-size:var(--fs-sub);color:var(--ink-2)}
+.wnd__crumb a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:var(--tap)}
+
+/* the diagram card */
+.wnd-fig{margin:0;display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.wnd-svg{display:block;width:100%;height:auto;background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.wnd-svg text{font-family:var(--font)}
+/* the isometric drawing: the anatomy kit's tone ramp, set on the site's surface in light and dark */
+.wnd-svg.iso{--anatomy-paper:var(--surface);--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#d3d6dc;--anatomy-shade-1:#dfe2e7;--anatomy-shade-2:#e9ebef;--anatomy-shade-3:#f3f4f6;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#1f2329;--anatomy-mid:#5b616b;--anatomy-lo:#9aa0aa;--anatomy-faint:#c9cdd3;--anatomy-dot:#2b3038;--anatomy-weight:1px}
+:root[data-theme="dark"] .wnd-svg.iso{--anatomy-face:#2a2925;--anatomy-top:#33322d;
+  --anatomy-shade-0:#1d1c19;--anatomy-shade-1:#22211d;--anatomy-shade-2:#272622;--anatomy-shade-3:#2c2b27;
+  --anatomy-lit-top:#3a3934;--anatomy-lit-shade:#2c2b27;
+  --anatomy-hi:#ecebe7;--anatomy-mid:#a3a29c;--anatomy-lo:#6f6e69;--anatomy-faint:#4a4945;--anatomy-dot:#ecebe7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wnd-svg.iso{--anatomy-face:#2a2925;--anatomy-top:#33322d;
+  --anatomy-shade-0:#1d1c19;--anatomy-shade-1:#22211d;--anatomy-shade-2:#272622;--anatomy-shade-3:#2c2b27;
+  --anatomy-lit-top:#3a3934;--anatomy-lit-shade:#2c2b27;
+  --anatomy-hi:#ecebe7;--anatomy-mid:#a3a29c;--anatomy-lo:#6f6e69;--anatomy-faint:#4a4945;--anatomy-dot:#ecebe7}}
+.wnd-svg .iso-fill{fill:var(--anatomy-paper);stroke:none}
+.wnd-svg .iso-shade,.wnd-svg .iso-top{stroke:none}
+.wnd-svg .iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.wnd-svg .iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.wnd-svg .iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.wnd-svg .iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.wnd-svg .iso-top{fill:var(--anatomy-top)}
+.wnd-svg .iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.wnd-svg .iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.wnd-svg .iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.wnd-svg .iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.wnd-svg .iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.wnd-svg .iso-dots circle{fill:var(--anatomy-dot);opacity:.4}
+.wnd-svg .iso-dots[data-tone="hi"] circle{opacity:.9}
+/* the subject: the rotor and the gears are the parts that move */
+.wnd-svg .blade{fill:var(--anatomy-top);stroke:var(--anatomy-hi);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.wnd-svg .blade-spar{stroke:var(--anatomy-lo);stroke-width:1;vector-effect:non-scaling-stroke}
+.wnd-svg .hubdisc{fill:var(--anatomy-shade-2);stroke:var(--anatomy-hi);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.wnd-svg .hubbolt{fill:var(--anatomy-hi)}
+.wnd-svg .gear{fill:var(--wnd-gear);stroke:var(--anatomy-hi);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.wnd-svg .gear-back{fill:var(--wnd-gear-side);stroke:var(--anatomy-hi);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.wnd-svg .gear-hub{fill:var(--anatomy-top);stroke:var(--anatomy-hi);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.wnd-svg .gear-mark,.wnd-svg .gen-spoke{stroke:var(--anatomy-hi);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.wnd-svg .gen-face{fill:var(--wnd-gen);stroke:var(--anatomy-hi);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.wnd-svg .air{stroke:var(--wnd-air);stroke-width:3;stroke-linecap:round}
+.wnd-svg .flow{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wnd-svg .flow--ac{stroke:var(--wnd-ac)}
+.wnd-svg .flow--hv{stroke:var(--wnd-hv);stroke-width:2}
+.wnd-svg .acdot{fill:var(--wnd-ac);stroke:var(--ink);stroke-width:1.5}
+.wnd-svg .pulse{fill:var(--wnd-hv);stroke:var(--ink);stroke-width:1.5}
+.wnd-svg .mk circle{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.wnd-svg .mk text{fill:var(--ink);font-size:15px;font-weight:var(--w-heavy);text-anchor:middle;dominant-baseline:central}
+.wnd-svg .mk.is-on circle{fill:var(--accent)}
+.wnd-svg .mk.is-on text{fill:var(--accent-ink)}
+/* parts of later steps sit back until their step comes up (only once the script runs) */
+.wnd.is-live .part.is-later{opacity:var(--wnd-dim)}
+.wnd .part{transition:opacity var(--dur-ui) var(--ease)}
+
+/* the caption under the diagram */
+.wnd-cap{display:grid;gap:var(--s2);min-height:5.5em}
+.wnd-cap__n{font-size:var(--fs-sub);color:var(--ink-2);font-weight:var(--w-heavy)}
+.wnd-cap__t{font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:var(--w-heavy)}
+.wnd-cap__d{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
+
+.wnd-ctl{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.wnd-ctl .nk-btn{min-width:7.5rem}
+.wnd-ctl [hidden]{display:none}
+
+/* the list of steps: every step is a button that jumps to it */
+.wnd-steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);counter-reset:wndstep}
+.wnd-steps button{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:var(--s3);width:100%;min-height:var(--control-h);padding:var(--s3);text-align:left;
+  font:inherit;color:var(--ink);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control);cursor:pointer}
+.wnd-steps button[aria-current="step"]{background:var(--accent);color:var(--accent-ink)}
+.wnd-steps button:focus-visible,.wnd-ctl .nk-btn:focus-visible,.wnd-curve input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wnd-steps__n{display:inline-grid;place-items:center;width:2rem;height:2rem;border:var(--line) solid currentColor;border-radius:50%;font-weight:var(--w-heavy)}
+.wnd-steps__t{font-weight:var(--w-heavy);display:block}
+.wnd-steps__d{display:block;font-size:var(--fs-sub);line-height:var(--lh-body)}
+@media (min-width:900px){.wnd-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.wnd-steps button{grid-template-columns:1fr;height:100%}}
+
+/* the power curve */
+.wnd-curve{margin:0;display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.wnd-chart{display:block;width:100%;height:auto;border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface)}
+.wnd-chart text{font-family:var(--font);fill:var(--ink)}
+.wnd-chart .axis{stroke:var(--ink);stroke-width:3;fill:none}
+.wnd-chart .grid{stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:4 6}
+.wnd-chart .curve{fill:none;stroke:var(--ink-3);stroke-width:4;stroke-linejoin:round}
+.wnd-chart .done{fill:none;stroke:var(--accent);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.wnd-chart .dot{fill:var(--wnd-air);stroke:var(--ink);stroke-width:3}
+.wnd-chart .pt circle{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.wnd-chart .pt text{font-size:17px;font-weight:var(--w-heavy)}
+.wnd-chart .tick{font-size:17px}
+.wnd-chart .axl{font-size:17px;font-weight:var(--w-heavy)}
+.wnd-curve__row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
+.wnd-curve__range{display:grid;gap:var(--s1);flex:1 1 16rem;font-weight:var(--w-heavy)}
+.wnd-curve__range input{width:100%;min-height:var(--tap);accent-color:var(--accent)}
+.wnd-curve__out{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
+.wnd-curve__out strong{color:var(--ink)}
+
+/* key numbers */
+/* one panel with a row per number (not a grid of equal cards) */
+.wnd-nums{display:grid;margin:0;background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.wnd-num{display:grid;align-content:start;gap:var(--s2);padding:var(--card-pad)}
+.wnd-num+.wnd-num{border-top:var(--line) solid var(--ink)}
+@media (min-width:740px){
+  .wnd-num{grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);column-gap:var(--s6);align-items:start}
+  .wnd-num dt{grid-column:1}
+  .wnd-num dd{grid-column:1}
+  .wnd-num .wnd-num__d{grid-column:2;grid-row:1 / span 3}
+}
+.wnd-num dt{font-size:var(--fs-body);font-weight:var(--w-heavy)}
+.wnd-num dd{margin:0}
+.wnd-num__v{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
+.wnd-num__d{font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink-2)}
+.wnd-num__d a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.wnd-bar{display:block;height:16px;border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--bg-alt);overflow:hidden}
+.wnd-bar__fill{display:block;height:100%;width:25%;margin-left:30%;background:var(--wnd-air);border-left:var(--line) solid var(--ink);border-right:var(--line) solid var(--ink)}
+
+@media (prefers-reduced-motion:reduce){.wnd .part{transition:none}}
