@@ -108,3 +108,9 @@
 @media (prefers-reduced-motion:reduce){
   .ht-btn{transition:none}
 }
+
+/* Computer level picker on the home screen */
+.ht-level{display:grid;gap:var(--f-s2)}
+.ht-level__label{margin:0;font-weight:600}
+.ht-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
+.ht-level__row .ht-btn{padding:0 var(--f-s2)}
