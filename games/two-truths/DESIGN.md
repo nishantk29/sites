@@ -6,7 +6,7 @@ Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px cor
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#00A651` (the game's green: the one primary button, the hero/prompt surface, a picked name; never text) |
+| `--f-accent` | `#8A9A2A` (the game's green: the one primary button, the hero/prompt surface, a picked name; never text) |
 | `--f-on-accent` | light `#1B1A17`; dark `#171613` (text on the green) |
 | `--f-display-font` | `"Geist"` |
 | `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`; follows the system colour scheme, no toggle |

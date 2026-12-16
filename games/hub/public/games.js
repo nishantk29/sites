@@ -72,7 +72,7 @@ window.GAMES = [
     situations: ["big-group", "dinner"], styles: ["one-phone", "own-phones"],
     tag: "Give one-word clues and find the Odd Card.",
     about: "Everyone sees the same secret word except the Odd Card, who only sees the category and has to bluff. Take turns giving one-word clues, then vote on who the Odd Card is. Play on one phone passed around, or on everyone's own phone with a room code. The app keeps score.",
-    color: "#0E7A4B", ink: "#FFF7E6",
+    color: "#0E7C7B", ink: "#FFF7E6",
     mark: '<rect x="6" y="11" width="22" height="30" rx="3" opacity=".55"/><rect x="18" y="6" width="22" height="32" rx="3"/><circle cx="29" cy="15" r="2.6" style="fill:var(--c)"/>'
   },
   {
@@ -84,7 +84,7 @@ window.GAMES = [
     tag: "Buzz in from your phone and answer the clues.",
     about: "A trivia game with a board of six categories and five clues each. Pick a clue, buzz in on your phone, and the Host judges your answer. There are wager clues, a second round worth double and a final clue with secret wagers. Play alone or in teams, with a room code or on one phone, and put the board on a TV if you like.",
     alt: ["Trivia", "Quiz", "Quiz show", "Trivia board", "Buzzer"],
-    color: "#6B3FA0", ink: "#FFFFFF",
+    color: "#4F6D8F", ink: "#FFFFFF",
     mark: '<rect x="4" y="6" width="12" height="10" rx="2"/><rect x="18" y="6" width="12" height="10" rx="2"/><rect x="32" y="6" width="12" height="10" rx="2"/><rect x="4" y="19" width="12" height="10" rx="2" opacity=".55"/><rect x="18" y="19" width="12" height="10" rx="2"/><rect x="32" y="19" width="12" height="10" rx="2" opacity=".55"/><rect x="4" y="32" width="12" height="10" rx="2"/><rect x="18" y="32" width="12" height="10" rx="2" opacity=".55"/><rect x="32" y="32" width="12" height="10" rx="2"/>'
   },
   {
@@ -129,7 +129,7 @@ window.GAMES = [
     situations: ["dinner", "big-group"], styles: ["one-phone", "own-phones", "no-setup"],
     tag: "Tell two truths and a lie, then spot the lie.",
     about: "One phone shows a prompt card, and the storyteller says three things out loud. One of them is a lie. Everyone asks questions, then guesses which one is the lie. Each right guess scores a point, and the storyteller scores a point for each wrong guess. Or play in a room on everyone's own phone and vote in secret.",
-    color: "#00A651", ink: "#1B1A17",
+    color: "#8A9A2A", ink: "#1B1A17",
     mark: '<rect x="4" y="6" width="26" height="18" rx="5"/><rect x="18" y="24" width="26" height="18" rx="5" opacity=".55"/>'
   },
   {
@@ -174,7 +174,7 @@ window.GAMES = [
     situations: ["living-room", "dinner"], styles: ["one-phone", "no-setup"],
     tag: "Match the suit or the rank. Eights are wild.",
     about: "A shedding card game for two to six. Pass one phone, or play the computer. Original rules.",
-    color: "#1E46A8", ink: "#FFFFFF",
+    color: "#3F36A8", ink: "#FFFFFF",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><text x="24" y="33" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--c)">8</text>'
   },
   {
@@ -229,7 +229,7 @@ window.GAMES = [
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
     tag: "Sixteen words, four hidden groups. Four mistakes allowed.",
     about: "Sort sixteen words into four groups of four. Each group has a difficulty, shown by colour, name and shape. A daily puzzle, unlimited practice, and a shareable result with no spoilers.",
-    color: "#9B2C8E", ink: "#FFFFFF",
+    color: "#7A2A6B", ink: "#FFFFFF",
     mark: '<rect x="6" y="7" width="8" height="8" rx="2"/><rect x="16" y="7" width="8" height="8" rx="2"/><rect x="26" y="7" width="8" height="8" rx="2"/><rect x="36" y="7" width="8" height="8" rx="2"/><g style="fill:none;stroke:var(--c);stroke-width:2.5"><rect x="7.5" y="20" width="5" height="5" rx="1"/><rect x="17.5" y="20" width="5" height="5" rx="1"/><rect x="27.5" y="20" width="5" height="5" rx="1"/><rect x="37.5" y="20" width="5" height="5" rx="1"/><rect x="7.5" y="33" width="5" height="5" rx="1"/><rect x="17.5" y="33" width="5" height="5" rx="1"/><rect x="27.5" y="33" width="5" height="5" rx="1"/><rect x="37.5" y="33" width="5" height="5" rx="1"/></g>'
   },
   {
@@ -240,7 +240,7 @@ window.GAMES = [
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
     tag: "Dodge the hearts. Dump the Queen of Spades.",
     about: "Four-player Hearts. Play three computers, or pass one phone. Standard rules, original look.",
-    color: "#C8102E", ink: "#FFFFFF",
+    color: "#FFBE98", ink: "#1B1A17",
     mark: '<path d="M24 40C8 28 8 14 17 11c5-1.5 7 1.5 7 4 0-2.5 2-5.500 7-4 9 3 9 17-7 29z"/>'
   },
   {
@@ -251,7 +251,7 @@ window.GAMES = [
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
     tag: "Bid your tricks. Partners count together.",
     about: "Partnership Spades for four. Play with a computer partner against two computers, or pass one phone. Standard rules, original look.",
-    color: "#2858D6", ink: "#FFFFFF",
+    color: "#8B9CF5", ink: "#1B1A17",
     mark: '<path d="M24 5C23 14 9 18 9 29c0 5.500 4 8.500 8 8.500 3 0 5-1.500 6-4-.3 4.500-1.500 8-4 10.500h10C26.500 41.500 25.300 38 25 33.500c1 2.500 3 4 6 4 4 0 8-3 8-8.500C39 18 25 14 24 5z"/>'
   },
   {
@@ -273,7 +273,7 @@ window.GAMES = [
     situations: ["road-trip", "dinner"], styles: ["one-phone", "no-setup"],
     tag: "Peg your way round to 121.",
     about: "Two-player Cribbage. Play the computer, or pass one phone. Standard six-card rules with automatic counting, and an original board.",
-    color: "#FF9E1B", ink: "#1B1A17",
+    color: "#D8C48A", ink: "#1B1A17",
     mark: '<circle cx="11" cy="17" r="2.500"/><circle cx="21" cy="17" r="2.500"/><circle cx="31" cy="17" r="2.500"/><circle cx="39" cy="17" r="5"/><circle cx="9" cy="31" r="5"/><circle cx="19" cy="31" r="2.500"/><circle cx="29" cy="31" r="2.500"/><circle cx="39" cy="31" r="2.500"/><path d="M8 40h32v3H8z"/>'
   }
 ];

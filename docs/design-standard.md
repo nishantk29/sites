@@ -102,25 +102,25 @@ Each game has one signature colour, picked like a transit map's line colours: bo
 | Mafia Night | `#A3101D` crimson | white | unchanged; dark-by-design page keeps its gold accent |
 | Quest Night | `#17317E` navy | white | unchanged; in-game gold accent kept |
 | The Gilded Chamber | `#F07A22` orange | `#2A0606` | unchanged; in-game amber `#E39A01` kept |
-| The Odd Card | `#0E7A4B` forest | `#FFF7E6` | unchanged |
-| Clue Board | `#6B3FA0` violet | white | unchanged |
+| The Odd Card | `#0E7C7B` teal | `#FFF7E6` | accent only; table felt keeps its green |
+| Clue Board | `#4F6D8F` steel blue | white |  |
 | Code Breaker | `#FFC20E` yellow | `#1B1A17` | walnut logo tile; only the ring takes the colour |
 | Bluff Dice | `#9A5A2B` brown | white | |
 | Last Letter | `#3CC8E6` aqua | `#1B1A17` | |
-| Two Truths | `#00A651` emerald | `#1B1A17` | |
+| Two Truths | `#8A9A2A` olive | `#1B1A17` |  |
 | Table Questions | `#A77BF0` lavender | `#1B1A17` | dark logo tile; the card on it takes the colour |
 | Imposter Night | `#D81E78` magenta | white | |
 | Property Deal | `#FF6B4A` coral | `#1B1A17` | |
-| Eights Wild | `#1E46A8` cobalt | white | |
+| Eights Wild | `#3F36A8` indigo | white |  |
 | Whodunit grid | `#8CC63F` lime | `#1B1A17` | |
 | Word ladder | `#1FA2E1` sky | `#1B1A17` | |
 | Number path | `#BFA600` deep lemon | `#1B1A17` | |
 | Rare answer | `#F37BB0` pink | `#1B1A17` | |
-| Four groups | `#9B2C8E` plum | white | cream glyph on the tile |
-| Hearts | `#C8102E` red | white | unchanged |
-| Spades | `#2858D6` blue | white | cream spade on the tile |
+| Four groups | `#7A2A6B` plum | white | cream glyph on the tile |
+| Hearts | `#FFBE98` peach | `#1B1A17` |  |
+| Spades | `#8B9CF5` periwinkle | `#1B1A17` | dark spade on the tile |
 | Gin Rummy | `#2DC08D` mint | `#1B1A17` | |
-| Cribbage | `#FF9E1B` tangerine | `#1B1A17` | |
+| Cribbage | `#D8C48A` sand | `#1B1A17` |  |
 | Black Aces (hidden) | `#00A79D` teal | `#1B1A17` | hub card only |
 
 A new game takes an unused colour from the same flat, saturated family, or a clearly different shade of a used hue placed far from its twin in hub order.
@@ -167,7 +167,7 @@ A game opts in only to the items that make sense. `x` = in the menu; the game's 
 |---|---|---|---|---|---|---|
 | Two Truths and a Lie | x | x | Play again | x | x | |
 | Imposter Night | x | x (target score) | Play again | x | x | |
-| Clue Board | x | x | New game | x | x | |
+| Clue Board | `#4F6D8F` steel blue | white |  |
 | Bluff Dice | x | | Play again | x | x | (no game settings; online adds Room and players) |
 | Brass Wallet | x | x | | x | x | (no new round: one long game) |
 | Last Letter | x | x | Play again | x | x | |

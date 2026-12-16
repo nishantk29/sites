@@ -6,7 +6,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#1E46A8` (the one primary action colour) |
+| `--f-accent` | `#3F36A8` (the one primary action colour) |
 | `--f-on-accent` | `#111113` |
 | `--f-display-font` | `var(--f-ui-font)` (Geist) |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css`; follows the system colour scheme, no toggle |
