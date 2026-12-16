@@ -1,12 +1,15 @@
 /* How it works: one animated diagram, its controls and the key numbers. Self-contained for this page.
-   Flat colour, 3px ink outlines, no resting shadows, no gradients. Motion is driven by anim.js on a finite timeline. */
+   Flat colour, 2px ink outlines, no resting shadows, no gradients. Motion is driven by anim.js on a finite timeline. */
+/* paper theme: neutrals come from the page's own paper and ink tokens, so they flip with light and dark; the
+   technology accent (battery) is a bright fill with ink text on it, and a deep tone for text and thin lines on paper */
 .how{display:grid;gap:var(--section-gap);
-  --h-water:#2f6fd6;--h-water-2:#9cc0f0;--h-hot:#d43d2a;--h-steam:#b9bec7;--h-elec:#f2b705;--h-good:#2e8b57;--h-bad:#d43d2a;
-  --h-metal:#c9ced6;--h-ground:#e3dccd;--h-sky:#dcecf9;--h-night:#28324a;--h-fuel:#f2b705}
-:root[data-theme="dark"] .how{--h-water:#5b93ea;--h-water-2:#2c4f80;--h-hot:#ef6a55;--h-steam:#8a919c;--h-elec:#f5c842;--h-good:#4fb37d;--h-bad:#ef6a55;
-  --h-metal:#5a6270;--h-ground:#3a362e;--h-sky:#24364b;--h-night:#0e1424;--h-fuel:#f5c842}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .how{--h-water:#5b93ea;--h-water-2:#2c4f80;--h-hot:#ef6a55;--h-steam:#8a919c;--h-elec:#f5c842;--h-good:#4fb37d;--h-bad:#ef6a55;
-  --h-metal:#5a6270;--h-ground:#3a362e;--h-sky:#24364b;--h-night:#0e1424;--h-fuel:#f5c842}}
+  --accent:#4DB86A;--accent-ink:#1B1A17;--tech-deep:#1D7438;
+  --h-water:#3A7FD8;--h-hot:#D9482B;--h-elec:#F5C21B;--h-good:#3FA35F;--h-fuel:#4DB86A;
+  --h-water-2:color-mix(in srgb,var(--h-water) 38%,var(--surface));--h-bad:var(--h-hot);
+  --h-steam:color-mix(in srgb,var(--ink) 20%,var(--surface));--h-metal:color-mix(in srgb,var(--ink) 34%,var(--surface));
+  --h-ground:var(--bg-alt);--h-sky:color-mix(in srgb,var(--h-water) 16%,var(--surface));--h-night:color-mix(in srgb,var(--h-water) 28%,#1B1A17)}
+:root[data-theme="dark"] .how{--tech-deep:#7DD597;--h-water:#6FA6EE;--h-hot:#F07A5E;--h-good:#6CCB88}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .how{--tech-deep:#7DD597;--h-water:#6FA6EE;--h-hot:#F07A5E;--h-good:#6CCB88}}
 
 .how__head{display:grid;gap:var(--s3)}
 .how__back{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:var(--fs-body)}
@@ -52,9 +55,9 @@
 
 /* diagram parts */
 .how__svg text{fill:var(--ink)}
-.how__svg .ol{stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.how__svg .ol{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
 .how__svg .lbl text{font-weight:700}
-.how__svg .lbl rect{fill:var(--surface);stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+.how__svg .lbl rect{fill:var(--surface);stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
 .how__svg .lbl.is-on rect{fill:var(--accent)}
 .how__svg .lbl.is-on text{fill:var(--accent-ink)}
 
@@ -92,36 +95,34 @@
 .how__svg .pipe.p-metal{stroke:var(--h-metal)}
 /* the isometric kit look (anatomy), light on paper by default, dark with the site theme */
 .how .iso-svg{--anatomy-weight:1px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
-  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
-  --anatomy-paper:var(--surface);--anatomy-face:#ffffff;--anatomy-top:#ffffff;
-  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
-  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
-  --anatomy-hi:#1b1a17;--anatomy-mid:#77777d;--anatomy-lo:#a2a2a7;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
-  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
-  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
-  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;}
+  --anatomy-page:var(--bg);--anatomy-card:var(--surface);--anatomy-text:var(--ink-2);--anatomy-strong:var(--ink);--anatomy-muted:var(--ink-3);
+  --anatomy-paper:var(--surface);--anatomy-face:var(--surface);--anatomy-top:var(--surface);
+  --anatomy-shade-0:color-mix(in srgb,var(--ink) 27%,var(--surface));--anatomy-shade-1:color-mix(in srgb,var(--ink) 19%,var(--surface));--anatomy-shade-2:color-mix(in srgb,var(--ink) 12%,var(--surface));--anatomy-shade-3:color-mix(in srgb,var(--ink) 6%,var(--surface));
+  --anatomy-lit-top:var(--surface);--anatomy-lit-shade:color-mix(in srgb,var(--ink) 8%,var(--surface));
+  --anatomy-hi:var(--ink);--anatomy-mid:color-mix(in srgb,var(--ink) 64%,var(--surface));--anatomy-lo:color-mix(in srgb,var(--ink) 46%,var(--surface));--anatomy-faint:color-mix(in srgb,var(--ink) 26%,var(--surface));--anatomy-lit:var(--ink);
+  --anatomy-halo:var(--ink);--anatomy-halo-opacity:0;--anatomy-dot:var(--ink);
+  --anatomy-red:var(--h-hot);--anatomy-green:var(--h-good);--anatomy-blue:var(--h-water);
+  --anatomy-lift:none;}
 :root[data-theme="dark"] .how .iso-svg{
-  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
-  --anatomy-paper:var(--surface);--anatomy-face:#2c2a25;--anatomy-top:#2e2c27;
-  --anatomy-shade-0:#1a1915;--anatomy-shade-1:#1f1d19;--anatomy-shade-2:#23211d;--anatomy-shade-3:#282621;
-  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
-  --anatomy-hi:#efe9dc;--anatomy-mid:#8d877a;--anatomy-lo:#5d584e;--anatomy-faint:#3d3a33;--anatomy-lit:#ffffff;
-  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
-  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
-  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
-  
-  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;}
+  --anatomy-page:var(--bg);--anatomy-card:var(--surface);--anatomy-text:var(--ink-2);--anatomy-strong:var(--ink);--anatomy-muted:var(--ink-3);
+  --anatomy-paper:var(--surface);--anatomy-face:var(--surface);--anatomy-top:var(--surface);
+  --anatomy-shade-0:color-mix(in srgb,var(--ink) 27%,var(--surface));--anatomy-shade-1:color-mix(in srgb,var(--ink) 19%,var(--surface));--anatomy-shade-2:color-mix(in srgb,var(--ink) 12%,var(--surface));--anatomy-shade-3:color-mix(in srgb,var(--ink) 6%,var(--surface));
+  --anatomy-lit-top:var(--surface);--anatomy-lit-shade:color-mix(in srgb,var(--ink) 8%,var(--surface));
+  --anatomy-hi:var(--ink);--anatomy-mid:color-mix(in srgb,var(--ink) 64%,var(--surface));--anatomy-lo:color-mix(in srgb,var(--ink) 46%,var(--surface));--anatomy-faint:color-mix(in srgb,var(--ink) 26%,var(--surface));--anatomy-lit:var(--ink);
+  --anatomy-halo:var(--ink);--anatomy-halo-opacity:0;--anatomy-dot:var(--ink);
+  --anatomy-red:var(--h-hot);--anatomy-green:var(--h-good);--anatomy-blue:var(--h-water);
+  --anatomy-weight:1px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-lift:none;}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .how .iso-svg{
-  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
-  --anatomy-paper:var(--surface);--anatomy-face:#2c2a25;--anatomy-top:#2e2c27;
-  --anatomy-shade-0:#1a1915;--anatomy-shade-1:#1f1d19;--anatomy-shade-2:#23211d;--anatomy-shade-3:#282621;
-  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
-  --anatomy-hi:#efe9dc;--anatomy-mid:#8d877a;--anatomy-lo:#5d584e;--anatomy-faint:#3d3a33;--anatomy-lit:#ffffff;
-  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
-  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
-  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
-  
-  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;}}
+  --anatomy-page:var(--bg);--anatomy-card:var(--surface);--anatomy-text:var(--ink-2);--anatomy-strong:var(--ink);--anatomy-muted:var(--ink-3);
+  --anatomy-paper:var(--surface);--anatomy-face:var(--surface);--anatomy-top:var(--surface);
+  --anatomy-shade-0:color-mix(in srgb,var(--ink) 27%,var(--surface));--anatomy-shade-1:color-mix(in srgb,var(--ink) 19%,var(--surface));--anatomy-shade-2:color-mix(in srgb,var(--ink) 12%,var(--surface));--anatomy-shade-3:color-mix(in srgb,var(--ink) 6%,var(--surface));
+  --anatomy-lit-top:var(--surface);--anatomy-lit-shade:color-mix(in srgb,var(--ink) 8%,var(--surface));
+  --anatomy-hi:var(--ink);--anatomy-mid:color-mix(in srgb,var(--ink) 64%,var(--surface));--anatomy-lo:color-mix(in srgb,var(--ink) 46%,var(--surface));--anatomy-faint:color-mix(in srgb,var(--ink) 26%,var(--surface));--anatomy-lit:var(--ink);
+  --anatomy-halo:var(--ink);--anatomy-halo-opacity:0;--anatomy-dot:var(--ink);
+  --anatomy-red:var(--h-hot);--anatomy-green:var(--h-good);--anatomy-blue:var(--h-water);
+  --anatomy-weight:1px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-lift:none;}}
 
 .iso-svg{display:block;width:100%;height:auto;overflow:visible}
 .iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
@@ -187,10 +188,10 @@
 .how__chart{display:block;width:100%;height:auto;border-top:var(--line) solid var(--ink)}
 .ch-frame{fill:none;stroke:none}
 .ch-t{font-weight:700;fill:var(--ink)}
-.ch-axis,.ch-ticks{stroke:var(--ink);stroke-width:3;fill:none}
+.ch-axis,.ch-ticks{stroke:var(--ink);stroke-width:2;fill:none}
 .ch-curve{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
 .ch-win{transition:opacity .3s}
 .ch-win--in{fill:var(--h-good);opacity:0;fill-opacity:.28}
 .ch-win--out{fill:var(--h-bad);opacity:0;fill-opacity:.28}
 .ch-cursor{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}
-.ch-dot{fill:var(--accent);stroke:var(--ink);stroke-width:3}
+.ch-dot{fill:var(--accent);stroke:var(--ink);stroke-width:2}

@@ -1,8 +1,10 @@
 /* Wind explainer: the flow diagram, the power curve and the key numbers. Self-contained for this page only.
-   Flat colours, 3px ink outlines, no resting shadows, no gradients. Motion is driven by anim.js and stops after one pass. */
-.wnd{--wnd-air:#0284c7;--wnd-gear:#f2b705;--wnd-gear-side:#b45309;--wnd-gen:#c2410c;--wnd-ac:#0f766e;--wnd-hv:#7c3aed;--wnd-dim:.28}
-:root[data-theme="dark"] .wnd{--wnd-air:#38bdf8;--wnd-gear:#facc15;--wnd-gear-side:#b45309;--wnd-gen:#fb923c;--wnd-ac:#2dd4bf;--wnd-hv:#c4b5fd}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wnd{--wnd-air:#38bdf8;--wnd-gear:#facc15;--wnd-gear-side:#b45309;--wnd-gen:#fb923c;--wnd-ac:#2dd4bf;--wnd-hv:#c4b5fd}}
+   Flat colours, 2px ink outlines, no resting shadows, no gradients. Motion is driven by anim.js and stops after one pass. */
+/* paper theme: sky teal is the accent (ink text on it); a deep teal is its text-safe tone on paper */
+.wnd{--accent:#38B2C8;--accent-ink:#1B1A17;--tech-deep:#0B6878;
+  --wnd-air:#38B2C8;--wnd-gear:#F5C21B;--wnd-gear-side:#A87A00;--wnd-gen:#E0741F;--wnd-ac:#3FA35F;--wnd-hv:#9C7CE3;--wnd-dim:.45}
+:root[data-theme="dark"] .wnd{--tech-deep:#6CD4E4;--wnd-air:#6CD4E4;--wnd-gen:#F0954A;--wnd-ac:#6CCB88;--wnd-hv:#BBA3F4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wnd{--tech-deep:#6CD4E4;--wnd-air:#6CD4E4;--wnd-gen:#F0954A;--wnd-ac:#6CCB88;--wnd-hv:#BBA3F4}}
 
 .wnd__crumb{font-size:var(--fs-sub);color:var(--ink-2)}
 .wnd__crumb a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:var(--tap)}
@@ -12,18 +14,18 @@
 .wnd-svg{display:block;width:100%;height:auto;background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
 .wnd-svg text{font-family:var(--font)}
 /* the isometric drawing: the anatomy kit's tone ramp, set on the site's surface in light and dark */
-.wnd-svg.iso{--anatomy-paper:var(--surface);--anatomy-face:#ffffff;--anatomy-top:#ffffff;
-  --anatomy-shade-0:#d3d6dc;--anatomy-shade-1:#dfe2e7;--anatomy-shade-2:#e9ebef;--anatomy-shade-3:#f3f4f6;
-  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
-  --anatomy-hi:#1f2329;--anatomy-mid:#5b616b;--anatomy-lo:#9aa0aa;--anatomy-faint:#c9cdd3;--anatomy-dot:#2b3038;--anatomy-weight:1px}
-:root[data-theme="dark"] .wnd-svg.iso{--anatomy-face:#2a2925;--anatomy-top:#33322d;
-  --anatomy-shade-0:#1d1c19;--anatomy-shade-1:#22211d;--anatomy-shade-2:#272622;--anatomy-shade-3:#2c2b27;
-  --anatomy-lit-top:#3a3934;--anatomy-lit-shade:#2c2b27;
-  --anatomy-hi:#ecebe7;--anatomy-mid:#a3a29c;--anatomy-lo:#6f6e69;--anatomy-faint:#4a4945;--anatomy-dot:#ecebe7}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wnd-svg.iso{--anatomy-face:#2a2925;--anatomy-top:#33322d;
-  --anatomy-shade-0:#1d1c19;--anatomy-shade-1:#22211d;--anatomy-shade-2:#272622;--anatomy-shade-3:#2c2b27;
-  --anatomy-lit-top:#3a3934;--anatomy-lit-shade:#2c2b27;
-  --anatomy-hi:#ecebe7;--anatomy-mid:#a3a29c;--anatomy-lo:#6f6e69;--anatomy-faint:#4a4945;--anatomy-dot:#ecebe7}}
+.wnd-svg.iso{--anatomy-paper:var(--surface);--anatomy-face:var(--surface);--anatomy-top:var(--surface);
+  --anatomy-shade-0:color-mix(in srgb,var(--ink) 27%,var(--surface));--anatomy-shade-1:color-mix(in srgb,var(--ink) 19%,var(--surface));--anatomy-shade-2:color-mix(in srgb,var(--ink) 12%,var(--surface));--anatomy-shade-3:color-mix(in srgb,var(--ink) 6%,var(--surface));
+  --anatomy-lit-top:var(--surface);--anatomy-lit-shade:color-mix(in srgb,var(--ink) 8%,var(--surface));
+  --anatomy-hi:var(--ink);--anatomy-mid:color-mix(in srgb,var(--ink) 64%,var(--surface));--anatomy-lo:color-mix(in srgb,var(--ink) 46%,var(--surface));--anatomy-faint:color-mix(in srgb,var(--ink) 26%,var(--surface));--anatomy-dot:var(--ink);--anatomy-weight:1px}
+:root[data-theme="dark"] .wnd-svg.iso{--anatomy-face:var(--surface);--anatomy-top:var(--surface);
+  --anatomy-shade-0:color-mix(in srgb,var(--ink) 27%,var(--surface));--anatomy-shade-1:color-mix(in srgb,var(--ink) 19%,var(--surface));--anatomy-shade-2:color-mix(in srgb,var(--ink) 12%,var(--surface));--anatomy-shade-3:color-mix(in srgb,var(--ink) 6%,var(--surface));
+  --anatomy-lit-top:var(--surface);--anatomy-lit-shade:color-mix(in srgb,var(--ink) 8%,var(--surface));
+  --anatomy-hi:var(--ink);--anatomy-mid:color-mix(in srgb,var(--ink) 64%,var(--surface));--anatomy-lo:color-mix(in srgb,var(--ink) 46%,var(--surface));--anatomy-faint:color-mix(in srgb,var(--ink) 26%,var(--surface));--anatomy-dot:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wnd-svg.iso{--anatomy-face:var(--surface);--anatomy-top:var(--surface);
+  --anatomy-shade-0:color-mix(in srgb,var(--ink) 27%,var(--surface));--anatomy-shade-1:color-mix(in srgb,var(--ink) 19%,var(--surface));--anatomy-shade-2:color-mix(in srgb,var(--ink) 12%,var(--surface));--anatomy-shade-3:color-mix(in srgb,var(--ink) 6%,var(--surface));
+  --anatomy-lit-top:var(--surface);--anatomy-lit-shade:color-mix(in srgb,var(--ink) 8%,var(--surface));
+  --anatomy-hi:var(--ink);--anatomy-mid:color-mix(in srgb,var(--ink) 64%,var(--surface));--anatomy-lo:color-mix(in srgb,var(--ink) 46%,var(--surface));--anatomy-faint:color-mix(in srgb,var(--ink) 26%,var(--surface));--anatomy-dot:var(--ink)}}
 .wnd-svg .iso-fill{fill:var(--anatomy-paper);stroke:none}
 .wnd-svg .iso-shade,.wnd-svg .iso-top{stroke:none}
 .wnd-svg .iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
@@ -48,13 +50,13 @@
 .wnd-svg .gear-hub{fill:var(--anatomy-top);stroke:var(--anatomy-hi);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .wnd-svg .gear-mark,.wnd-svg .gen-spoke{stroke:var(--anatomy-hi);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .wnd-svg .gen-face{fill:var(--wnd-gen);stroke:var(--anatomy-hi);stroke-width:1.2;vector-effect:non-scaling-stroke}
-.wnd-svg .air{stroke:var(--wnd-air);stroke-width:3;stroke-linecap:round}
-.wnd-svg .flow{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wnd-svg .air{stroke:var(--wnd-air);stroke-width:2;stroke-linecap:round}
+.wnd-svg .flow{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wnd-svg .flow--ac{stroke:var(--wnd-ac)}
 .wnd-svg .flow--hv{stroke:var(--wnd-hv);stroke-width:2}
 .wnd-svg .acdot{fill:var(--wnd-ac);stroke:var(--ink);stroke-width:1.5}
 .wnd-svg .pulse{fill:var(--wnd-hv);stroke:var(--ink);stroke-width:1.5}
-.wnd-svg .mk circle{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.wnd-svg .mk circle{fill:var(--surface);stroke:var(--ink);stroke-width:2}
 .wnd-svg .mk text{fill:var(--ink);font-size:15px;font-weight:var(--w-heavy);text-anchor:middle;dominant-baseline:central}
 .wnd-svg .mk.is-on circle{fill:var(--accent)}
 .wnd-svg .mk.is-on text{fill:var(--accent-ink)}
@@ -87,12 +89,12 @@
 .wnd-curve{margin:0;display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
 .wnd-chart{display:block;width:100%;height:auto;border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface)}
 .wnd-chart text{font-family:var(--font);fill:var(--ink)}
-.wnd-chart .axis{stroke:var(--ink);stroke-width:3;fill:none}
+.wnd-chart .axis{stroke:var(--ink);stroke-width:2;fill:none}
 .wnd-chart .grid{stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:4 6}
 .wnd-chart .curve{fill:none;stroke:var(--ink-3);stroke-width:4;stroke-linejoin:round}
-.wnd-chart .done{fill:none;stroke:var(--accent);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
-.wnd-chart .dot{fill:var(--wnd-air);stroke:var(--ink);stroke-width:3}
-.wnd-chart .pt circle{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.wnd-chart .done{fill:none;stroke:var(--tech-deep);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.wnd-chart .dot{fill:var(--wnd-air);stroke:var(--ink);stroke-width:2}
+.wnd-chart .pt circle{fill:var(--surface);stroke:var(--ink);stroke-width:2}
 .wnd-chart .pt text{font-size:17px;font-weight:var(--w-heavy)}
 .wnd-chart .tick{font-size:17px}
 .wnd-chart .axl{font-size:17px;font-weight:var(--w-heavy)}
@@ -124,4 +126,4 @@
 @media (prefers-reduced-motion:reduce){.wnd .part{transition:none}}
 
 /* phones: the drawing takes the full card width and the step markers grow so they stay readable */
-@media (max-width:600px){.wnd-fig{padding:var(--s3)}.wnd-svg .mk circle{r:24px}.wnd-svg .mk text{font-size:28px}}
+@media (max-width:600px){.wnd-fig{padding:var(--s3)}.wnd-svg .mk circle{r:27px}.wnd-svg .mk text{font-size:31px}.wnd-chart .pt text,.wnd-chart .tick,.wnd-chart .axl{font-size:31px}}

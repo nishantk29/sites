@@ -1,11 +1,13 @@
 /* How a gas peaker works: the diagram, its controls and the key numbers. Self-contained: nothing here is shared with
-   another technology's page. Flat colour, 3px ink strokes (non-scaling, so they stay 3px at any size), no resting shadow. */
+   another technology's page. Flat colour, 2px ink strokes (non-scaling, so they stay 2px at any size), no resting shadow. */
+/* paper theme: warm orange is the gas accent (ink text on it); a deep orange is its text-safe tone on paper */
 .sc{
-  --sc-air:#2f6fe0; --sc-hot:#e8590c; --sc-flame:#f59f00; --sc-fuel:#7c4dde; --sc-power:#f2c200;
-  --sc-hl:color-mix(in srgb,var(--accent) 24%,var(--surface));
+  --accent:#F08A24; --accent-ink:#1B1A17; --tech-deep:#A64B00;
+  --sc-air:#3A7FD8; --sc-hot:#D9482B; --sc-flame:#F5C21B; --sc-fuel:#9C7CE3; --sc-power:#F5C21B;
+  --sc-hl:color-mix(in srgb,var(--accent) 26%,var(--surface));
 }
-:root[data-theme="dark"] .sc{--sc-air:#6ea2ff; --sc-hot:#ff8a3d; --sc-fuel:#a98bff; --sc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sc{--sc-air:#6ea2ff; --sc-hot:#ff8a3d; --sc-fuel:#a98bff; --sc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}}
+:root[data-theme="dark"] .sc{--tech-deep:#FFA552; --sc-air:#6FA6EE; --sc-hot:#F07A5E; --sc-fuel:#BBA3F4; --sc-hl:color-mix(in srgb,var(--accent) 30%,var(--surface))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sc{--tech-deep:#FFA552; --sc-air:#6FA6EE; --sc-hot:#F07A5E; --sc-fuel:#BBA3F4; --sc-hl:color-mix(in srgb,var(--accent) 30%,var(--surface))}}
 
 .sc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sc-crumb{font-size:var(--fs-sub)}
@@ -36,10 +38,10 @@
 .sc-svg [data-seamless] path.iso-shade[data-shade="2"]{color:color-mix(in srgb,var(--gx-ink) 12%,var(--gx-base))}
 .sc-svg [data-seamless] path.iso-shade[data-shade="1"]{color:color-mix(in srgb,var(--gx-ink) 19%,var(--gx-base))}
 .sc-svg [data-seamless] path.iso-shade[data-shade="0"]{color:color-mix(in srgb,var(--gx-ink) 27%,var(--gx-base))}
-.sc-svg .iso-line{fill:none;stroke:color-mix(in srgb,var(--gx-ink) 30%,transparent);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.sc-svg .iso-line{fill:none;stroke:color-mix(in srgb,var(--gx-ink) 46%,var(--gx-base));stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .sc-svg .iso-line[data-tone="hi"]{stroke:var(--gx-ink);stroke-width:1.5px}
-.sc-svg .iso-line[data-tone="mid"]{stroke:color-mix(in srgb,var(--gx-ink) 55%,transparent)}
-.sc-svg .iso-line[data-tone="faint"]{stroke:color-mix(in srgb,var(--gx-ink) 18%,transparent)}
+.sc-svg .iso-line[data-tone="mid"]{stroke:color-mix(in srgb,var(--gx-ink) 64%,var(--gx-base))}
+.sc-svg .iso-line[data-tone="faint"]{stroke:color-mix(in srgb,var(--gx-ink) 28%,var(--gx-base))}
 .sc-svg .iso-line.gx-pipe{stroke-width:5px}
 .sc-svg .iso-wire-end{fill:var(--gx-base);stroke:var(--gx-ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
 .sc-svg .iso-dots circle{fill:var(--gx-ink);opacity:.7}
@@ -47,8 +49,8 @@
 .sc-svg .gx-label{fill:var(--ink);font-family:inherit;font-size:22px;font-weight:500;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
 .sc-svg .gx-label.sc-on{font-weight:800}
 .sc-svg .gx-blade{stroke:var(--gx-ink);stroke-width:2.4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.sc-svg .gx-blade.sc-back{stroke:color-mix(in srgb,var(--gx-ink) 35%,transparent)}
-.sc-svg .gx-blade.sc-on{stroke:var(--accent)}
+.sc-svg .gx-blade.sc-back{stroke:color-mix(in srgb,var(--gx-ink) 45%,var(--gx-base))}
+.sc-svg .gx-blade.sc-on{stroke:var(--tech-deep)}
 .sc-svg .gx-pole{stroke:var(--gx-ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
 .sc-svg .gx-pole--n{fill:var(--sc-hot)}
 .sc-svg .gx-pole--s{fill:var(--sc-air)}
@@ -71,7 +73,7 @@
 .sc-ctrl[hidden]{display:none}
 .sc-ctrl .nk-btn{min-width:var(--tap)}
 .sc-ib{padding-inline:var(--s3)}
-.sc-ib svg{width:var(--s5);height:var(--s5);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sc-ib svg{width:var(--s5);height:var(--s5);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sc-play{flex:1 1 7rem}
 .sc-reduced .sc-play{display:none}
 
@@ -104,3 +106,8 @@
 .sc-kn__l{font-weight:var(--w-heavy)}
 .sc-kn__s{margin-top:var(--s1);font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
 @media (min-width:740px){.sc-kn__row{grid-template-columns:16rem minmax(0,1fr)}}
+:root[data-theme="dark"] .sc-svg .gx-part.sc-on{--gx-base:color-mix(in srgb,var(--accent) 52%,var(--surface))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sc-svg .gx-part.sc-on{--gx-base:color-mix(in srgb,var(--accent) 52%,var(--surface))}}
+/* phones: the drawing shrinks to about a third, so its labels grow to stay at 12px or more */
+@media (max-width:600px){.sc-svg .gx-label{font-size:34px;stroke-width:7px}}
+@media (max-width:600px){.sc-svg .gx-label[data-part="gen"]{transform:translate(-40px,-34px)}.sc-svg .gx-label[data-part="comp"]{transform:translate(44px,0)}}

@@ -144,7 +144,7 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .pw-sections ul,.nk-textpage .pw-sections ul{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;margin:0;padding:0}
 .pw-sections li,.nk-textpage .pw-sections li{font-size:var(--fs-sub);line-height:var(--lh-body)}
 .pw-sections a,.nk-textpage .pw-sections a:not(.nk-btn){color:var(--ink);border-color:var(--ink);text-decoration:none;min-height:var(--control-h)}
-.pw-sections a[aria-current="page"],.nk-textpage .pw-sections a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pw-sections a[aria-current],.nk-textpage .pw-sections a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pw-sections a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 /* How it works: one card per technology, each with a small looping diagram. The still frame is the default; the loops run only

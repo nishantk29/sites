@@ -1,11 +1,13 @@
 /* How a combined cycle plant works: the diagram, its controls and the key numbers. Self-contained: nothing here is shared with
-   another technology's page. Flat colour, 3px ink strokes (non-scaling, so they stay 3px at any size), no resting shadow. */
+   another technology's page. Flat colour, 2px ink strokes (non-scaling, so they stay 2px at any size), no resting shadow. */
+/* paper theme: warm orange is the gas accent (ink text on it); a deep orange is its text-safe tone on paper */
 .cc{
-  --cc-air:#2f6fe0; --cc-hot:#e8590c; --cc-flame:#f59f00; --cc-fuel:#7c4dde; --cc-power:#f2c200;
-  --cc-hl:color-mix(in srgb,var(--accent) 24%,var(--surface));
+  --accent:#F08A24; --accent-ink:#1B1A17; --tech-deep:#A64B00;
+  --cc-air:#3A7FD8; --cc-hot:#D9482B; --cc-flame:#F5C21B; --cc-fuel:#9C7CE3; --cc-power:#F5C21B;
+  --cc-hl:color-mix(in srgb,var(--accent) 26%,var(--surface));
 }
-:root[data-theme="dark"] .cc{--cc-air:#6ea2ff; --cc-hot:#ff8a3d; --cc-fuel:#a98bff; --cc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc{--cc-air:#6ea2ff; --cc-hot:#ff8a3d; --cc-fuel:#a98bff; --cc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}}
+:root[data-theme="dark"] .cc{--tech-deep:#FFA552; --cc-air:#6FA6EE; --cc-hot:#F07A5E; --cc-fuel:#BBA3F4; --cc-hl:color-mix(in srgb,var(--accent) 30%,var(--surface))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc{--tech-deep:#FFA552; --cc-air:#6FA6EE; --cc-hot:#F07A5E; --cc-fuel:#BBA3F4; --cc-hl:color-mix(in srgb,var(--accent) 30%,var(--surface))}}
 
 .cc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cc-crumb{font-size:var(--fs-sub)}
@@ -36,10 +38,10 @@
 .cc-svg [data-seamless] path.iso-shade[data-shade="2"]{color:color-mix(in srgb,var(--gx-ink) 12%,var(--gx-base))}
 .cc-svg [data-seamless] path.iso-shade[data-shade="1"]{color:color-mix(in srgb,var(--gx-ink) 19%,var(--gx-base))}
 .cc-svg [data-seamless] path.iso-shade[data-shade="0"]{color:color-mix(in srgb,var(--gx-ink) 27%,var(--gx-base))}
-.cc-svg .iso-line{fill:none;stroke:color-mix(in srgb,var(--gx-ink) 30%,transparent);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cc-svg .iso-line{fill:none;stroke:color-mix(in srgb,var(--gx-ink) 46%,var(--gx-base));stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .cc-svg .iso-line[data-tone="hi"]{stroke:var(--gx-ink);stroke-width:1.5px}
-.cc-svg .iso-line[data-tone="mid"]{stroke:color-mix(in srgb,var(--gx-ink) 55%,transparent)}
-.cc-svg .iso-line[data-tone="faint"]{stroke:color-mix(in srgb,var(--gx-ink) 18%,transparent)}
+.cc-svg .iso-line[data-tone="mid"]{stroke:color-mix(in srgb,var(--gx-ink) 64%,var(--gx-base))}
+.cc-svg .iso-line[data-tone="faint"]{stroke:color-mix(in srgb,var(--gx-ink) 28%,var(--gx-base))}
 .cc-svg .iso-line.gx-pipe{stroke-width:5px}
 .cc-svg .iso-wire-end{fill:var(--gx-base);stroke:var(--gx-ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
 .cc-svg .iso-dots circle{fill:var(--gx-ink);opacity:.7}
@@ -47,8 +49,8 @@
 .cc-svg .gx-label{fill:var(--ink);font-family:inherit;font-size:22px;font-weight:500;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
 .cc-svg .gx-label.cc-on{font-weight:800}
 .cc-svg .gx-blade{stroke:var(--gx-ink);stroke-width:2.4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.cc-svg .gx-blade.cc-back{stroke:color-mix(in srgb,var(--gx-ink) 35%,transparent)}
-.cc-svg .gx-blade.cc-on{stroke:var(--accent)}
+.cc-svg .gx-blade.cc-back{stroke:color-mix(in srgb,var(--gx-ink) 45%,var(--gx-base))}
+.cc-svg .gx-blade.cc-on{stroke:var(--tech-deep)}
 .cc-svg .gx-pole{stroke:var(--gx-ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
 .cc-svg .gx-pole--n{fill:var(--cc-hot)}
 .cc-svg .gx-pole--s{fill:var(--cc-air)}
@@ -71,7 +73,7 @@
 .cc-ctrl[hidden]{display:none}
 .cc-ctrl .nk-btn{min-width:var(--tap)}
 .cc-ib{padding-inline:var(--s3)}
-.cc-ib svg{width:var(--s5);height:var(--s5);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cc-ib svg{width:var(--s5);height:var(--s5);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cc-play{flex:1 1 7rem}
 .cc-reduced .cc-play{display:none}
 
@@ -106,13 +108,26 @@
 @media (min-width:740px){.cc-kn__row{grid-template-columns:16rem minmax(0,1fr)}}
 
 /* combined cycle only: the boiler's inspection opening, its tube banks, and the steam and water loop */
-.cc{--cc-steam:#8c96a8;--cc-water:#1f8fd6}
+.cc{--cc-steam:color-mix(in srgb,var(--ink) 40%,var(--surface));--cc-water:var(--cc-air)}
 .cc-svg .gx-recess{fill:color-mix(in srgb,var(--gx-ink) 32%,var(--gx-base))}
 .cc-svg .gx-tubes{fill:none;stroke:var(--cc-hot);stroke-width:3px;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .cc-svg .iso-line.gx-pipe--water{stroke:var(--cc-water)}
 .cc-svg .iso-line.gx-pipe--steam{stroke:var(--cc-steam)}
-.cc-svg .cc-dot--steam{fill:#f4f6fa}
+.cc-svg .cc-dot--steam{fill:var(--surface)}
 .cc-svg .cc-dot--water{fill:var(--cc-water)}
 .cc-svg .cc-dot--warm{fill:var(--cc-flame)}
 .cc-meter__row{display:grid;gap:var(--s1)}
 .cc-meter__name{font-size:var(--fs-sub);font-weight:var(--w-heavy)}
+:root[data-theme="dark"] .cc-svg .gx-part.cc-on{--gx-base:color-mix(in srgb,var(--accent) 52%,var(--surface))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc-svg .gx-part.cc-on{--gx-base:color-mix(in srgb,var(--accent) 52%,var(--surface))}}
+/* phones: the drawing shrinks to about a third, so its labels grow to stay at 12px or more */
+@media (max-width:600px){.cc-svg .gx-label{font-size:34px;stroke-width:7px}}
+/* phones: the bigger labels would collide, so a few step aside (Generator 1 up, Compressor right, Gas in down,
+   the steam turbine label left, Generator 2 up onto its own line) */
+@media (max-width:600px){
+  .cc-svg .gx-label[data-part="gen"]{transform:translate(0,-46px)}
+  .cc-svg .gx-label[data-part="comp"]{transform:translate(34px,0)}
+  .cc-svg .gx-label[data-part="fuel"]{transform:translate(0,16px)}
+  .cc-svg .gx-label[data-part="st"]{transform:translate(-80px,8px)}
+  .cc-svg .gx-label[data-part="gen2"]{transform:translate(-30px,-58px)}
+}
