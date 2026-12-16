@@ -121,13 +121,14 @@
 :root[data-theme="dark"] .cc-svg .gx-part.cc-on{--gx-base:color-mix(in srgb,var(--accent) 52%,var(--surface))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc-svg .gx-part.cc-on{--gx-base:color-mix(in srgb,var(--accent) 52%,var(--surface))}}
 /* phones: the drawing shrinks to about a third, so its labels grow to stay at 12px or more */
-@media (max-width:600px){.cc-svg .gx-label{font-size:34px;stroke-width:7px}}
+@media (max-width:600px){.cc-svg .gx-label{font-size:40px;stroke-width:8px}}
 /* phones: the bigger labels would collide, so a few step aside (Generator 1 up, Compressor right, Gas in down,
    the steam turbine label left, Generator 2 up onto its own line) */
 @media (max-width:600px){
-  .cc-svg .gx-label[data-part="gen"]{transform:translate(0,-46px)}
-  .cc-svg .gx-label[data-part="comp"]{transform:translate(34px,0)}
-  .cc-svg .gx-label[data-part="fuel"]{transform:translate(0,16px)}
+  .cc-svg .gx-label[data-part="gen"]{transform:translate(0,-60px)}
+  .cc-svg .gx-label[data-part="comp"]{transform:translate(66px,-4px)}
+  .cc-svg .gx-label[data-part="fuel"]{transform:translate(-6px,26px)}
   .cc-svg .gx-label[data-part="st"]{transform:translate(-80px,8px)}
+  .cc-svg .gx-label[data-part="hrsg"]{transform:translate(-56px,-24px)}
   .cc-svg .gx-label[data-part="gen2"]{transform:translate(-30px,-58px)}
 }

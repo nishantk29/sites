@@ -127,4 +127,4 @@
 @media (prefers-reduced-motion:reduce){.sol .part{transition:none}}
 
 /* phones: the drawing takes the full card width and the step markers grow so they stay readable */
-@media (max-width:600px){.sol-fig{padding:var(--s3)}.sol-svg .mk circle{r:27px}.sol-svg .mk text{font-size:31px}.sol-day .sol-svg .tick,.sol-day .sol-svg .axl{font-size:31px}.sol-day .sol-svg .axl[text-anchor="middle"]{display:none}}
+@media (max-width:600px){.sol-fig{padding:var(--s3)}.sol-svg .mk circle{r:30px}.sol-svg .mk text{font-size:40px}}

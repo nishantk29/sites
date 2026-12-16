@@ -126,4 +126,4 @@
 @media (prefers-reduced-motion:reduce){.wnd .part{transition:none}}
 
 /* phones: the drawing takes the full card width and the step markers grow so they stay readable */
-@media (max-width:600px){.wnd-fig{padding:var(--s3)}.wnd-svg .mk circle{r:27px}.wnd-svg .mk text{font-size:31px}.wnd-chart .pt text,.wnd-chart .tick,.wnd-chart .axl{font-size:31px}}
+@media (max-width:600px){.wnd-fig{padding:var(--s3)}.wnd-svg .mk circle{r:30px}.wnd-svg .mk text{font-size:40px}}

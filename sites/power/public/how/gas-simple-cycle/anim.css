@@ -109,5 +109,5 @@
 :root[data-theme="dark"] .sc-svg .gx-part.sc-on{--gx-base:color-mix(in srgb,var(--accent) 52%,var(--surface))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sc-svg .gx-part.sc-on{--gx-base:color-mix(in srgb,var(--accent) 52%,var(--surface))}}
 /* phones: the drawing shrinks to about a third, so its labels grow to stay at 12px or more */
-@media (max-width:600px){.sc-svg .gx-label{font-size:34px;stroke-width:7px}}
-@media (max-width:600px){.sc-svg .gx-label[data-part="gen"]{transform:translate(-40px,-34px)}.sc-svg .gx-label[data-part="comp"]{transform:translate(44px,0)}}
+@media (max-width:600px){.sc-svg .gx-label{font-size:40px;stroke-width:8px}}
+@media (max-width:600px){.sc-svg .gx-label[data-part="gen"]{transform:translate(-40px,-34px)}.sc-svg .gx-label[data-part="comp"]{transform:translate(74px,0)}}
