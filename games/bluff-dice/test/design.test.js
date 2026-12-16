@@ -107,10 +107,10 @@ test('one primary button per screen state: the template renders at most one f-bt
   assert.match(app, /\$\{line\.act === 'raise' && suggestedBid\(game\) \? 'f-btn--secondary' : 'f-btn--primary'\}/);
 });
 
-test('surfaces use a 3px ink outline and no shadow at rest', () => {
+test('surfaces use a 2px ink outline and no shadow at rest', () => {
   // The hero and the menu are the kit's .f-hero and .f-box; the QR frame uses the same tokens.
   const kit = read('public/family.css');
-  assert.match(kit, /--f-border:3px/);
+  assert.match(kit, /--f-border:2px/); // thinner boxes, owner ask 2026-12-16
   assert.match(kit, /--f-shadow-x:5px/);
   assert.match(kit, /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\)/);
   assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);/);
