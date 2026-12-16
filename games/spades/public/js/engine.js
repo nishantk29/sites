@@ -54,6 +54,7 @@ function startHand(seed, hand) {
     broken: false,
     taken: [0, 0, 0, 0],
     played: [],
+    log: [],
     lastTrick: null,
     summary: null,
   };
@@ -242,6 +243,8 @@ export function apply(state, move) {
       return nextState;
     }
     const winner = trickWinner(nextState.trick);
+    // Every finished trick as [seat, card id] in play order; the computer reads it to learn who is out of a suit.
+    nextState.log = (state.log || []).concat([nextState.trick.map((p) => [p.seat, p.card.id])]);
     nextState.taken[winner] += 1;
     nextState.lastTrick = { cards: nextState.trick.slice(), winner, number: nextState.trickNo + 1 };
     nextState.trick = [];

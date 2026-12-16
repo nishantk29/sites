@@ -63,6 +63,7 @@ function startHand(seed, round) {
     trick: [],
     lastTrick: null,
     taken: [[], [], [], []],
+    log: [],
     broken: false,
     trickNo: 0,
     last: null,
@@ -165,6 +166,8 @@ function finishTrick(state) {
     if (play.card.suit === led && rankOf(play.card) > rankOf(best.card)) best = play;
   }
   const cards = state.trick.map((p) => p.card);
+  // A plain record of every finished trick ([seat, card id] in play order); the computer reads it to learn who is out of a suit.
+  state.log = (state.log || []).concat([state.trick.map((p) => [p.seat, p.card.id])]);
   state.taken[best.seat].push(...cards);
   state.lastTrick = { plays: state.trick, winner: best.seat, points: sumPoints(cards) };
   state.trick = [];

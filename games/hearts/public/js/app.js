@@ -4,10 +4,14 @@
 import { homeHtml } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
-import { newGame, apply, legalPlays, botMove, publicView, passTarget, InvalidMove, TARGET } from './engine.js';
+import { computerMove, computerMoveAsync } from './ai.js';
+import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
+import { newGame, apply, legalPlays, publicView, passTarget, InvalidMove, TARGET } from './engine.js';
 
 const app = document.getElementById('app');
 const saved = savedGame({ key: 'hearts', version: 1 });
+const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+const level = () => loadLevel('hearts');
 
 // The game in progress: { game, mode, names, shownFor, selected: [ids], message, lastMove }. game is null on the home screen.
 let session = null;
@@ -101,6 +105,17 @@ const needsCurtain = () => session.mode === 'pass' && (phase() === 'pass' || pha
 
 // ---------- screens ----------
 
+// Computer level: three buttons on the setup screen (home holds no settings), remembered for next time.
+function paintLevels(box) {
+  const now = level();
+  box.replaceChildren(
+    h('p', { class: 'f-text ht-level__label', id: 'level-label' }, 'Computer level'),
+    h('div', { class: 'ht-level__row', role: 'group', 'aria-labelledby': 'level-label' },
+      ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('hearts', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
+}
+
+const levelBox = () => { const box = h('div', { class: 'ht-level' }); paintLevels(box); return box; };
+
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
@@ -145,6 +160,7 @@ const screens = {
       h('p', { class: 'f-text' }, 'Hearts is for four. Play one seat against three computers, or pass the phone between four people.'),
       modeRow,
       names,
+      levelBox(),
       btn('Deal the cards', () => startGame(mode, inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`))));
   },
 
@@ -176,7 +192,11 @@ function scheduleBot() {
   botTimer = setTimeout(() => {
     botTimer = null;
     if (!session || !isBotTurn()) return;
-    dispatch(botMove(session.game));
+    const game = session.game;
+    const lvl = level();
+    // The search runs in slices (computerMoveAsync) so the page stays responsive; a stale answer is dropped.
+    const ask = game.phase === 'pass' ? Promise.resolve(computerMove(game, lvl)) : computerMoveAsync(game, lvl);
+    ask.then((move) => { if (session && session.game === game && isBotTurn()) dispatch(move); });
   }, slow ? 1400 : 900);
 }
 
@@ -254,7 +274,7 @@ function board() {
   const broken = g.broken ? 'Hearts are broken.' : 'Hearts are not broken yet.';
   return h('div', { class: `ht-board${showLast ? ' ht-board--done' : ''}`, 'aria-label': 'The trick' },
     h('div', { class: 'ht-trick' }, ...slots),
-    h('p', { class: 'ht-facts', 'aria-live': 'polite' }, `${caption} ${broken} Hand ${g.round}, pass: ${DIRECTION_WORD[g.direction]}.`));
+    h('p', { class: 'ht-facts', 'aria-live': 'polite' }, `${caption} ${broken} Hand ${g.round}, pass: ${DIRECTION_WORD[g.direction]}.${session.mode === 'bot' ? ` Computers: ${LEVEL_WORD[level()]}.` : ''}`));
 }
 
 function menuBar() {
