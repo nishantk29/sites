@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "test:arena": "AI_ARENA=1 node --test test/ai.test.js"
   },
   "devDependencies": {
     "wrangler": "^4.169.0"

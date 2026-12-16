@@ -131,3 +131,9 @@
 @media (prefers-reduced-motion:reduce){
   .gr-btn{transition:none}
 }
+
+/* Computer level picker on the setup screen */
+.gr-level{display:grid;gap:var(--f-s2)}
+.gr-level__label{margin:0;font-weight:600}
+.gr-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
+.gr-level__row .gr-btn{padding:0 var(--f-s2)}

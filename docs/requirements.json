@@ -822,6 +822,24 @@
     },
     {
       "id": "R-092",
+      "rule": "Gin Rummy has Easy, Medium and Hard computers (exact deadwood solver, determinized search), picker on the setup step, default Hard, remembered per game (games/gin-rummy/public/js/ai.js)",
+      "source": "owner ask 2026-12-15",
+      "scope": "all",
+      "check": "games/gin-rummy/test/ai.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-093",
+      "rule": "Cribbage has Easy, Medium and Hard computers (exact discard EV with crib estimate, ISMCTS pegging), picker on the setup step, default Hard, remembered per game (games/cribbage/public/js/ai.js)",
+      "source": "owner ask 2026-12-15",
+      "scope": "all",
+      "check": "games/cribbage/test/ai.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-094",
       "rule": "Eights Wild has Easy, Medium and Hard computers chosen on the setup step (default Hard), searched offline, with strength and speed tested",
       "source": "owner ask 2026-12-15",
       "scope": "all",
@@ -830,7 +848,7 @@
       "note": ""
     },
     {
-      "id": "R-093",
+      "id": "R-095",
       "rule": "Property Deal has Easy, Medium and Hard computers chosen on the setup step (default Hard), searched offline, with strength and speed tested",
       "source": "owner ask 2026-12-15",
       "scope": "all",

@@ -117,6 +117,7 @@ function deal(seed, deals, dealer, names) {
     stock: deck.slice(HAND * 2 + 1),
     discard: [],
     picked: [[], []], // public: ids each seat took from the discard pile
+    declined: [[], []], // public: ids of discard-pile cards each seat could have taken and left
     phase: 'offer',
     turn: first,
     passed: 0,
@@ -161,6 +162,7 @@ export function apply(game, move) {
       return g;
     }
     if (move.type !== 'pass') fail('Take the first card or pass.');
+    (g.declined ??= [[], []])[seat].push(g.upcard.id);
     g.passed += 1;
     if (g.passed === 1) { g.turn = other(seat); return g; }
     g.discard.push(g.upcard);
@@ -181,6 +183,8 @@ export function apply(game, move) {
       g.picked[seat].push(c.id);
       g.from = c.id;
     } else if (move.from === 'stock') {
+      const top = topDiscard();
+      if (top && !g.stockOnly) (g.declined ??= [[], []])[seat].push(top.id);
       const c = g.stock.pop();
       g.hands[seat] = sortHand([...g.hands[seat], c]);
       g.from = null;
