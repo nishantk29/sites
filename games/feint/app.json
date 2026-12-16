@@ -1,0 +1,44 @@
+{
+  "hub": [
+    {
+      "order": 250,
+      "id": "feint",
+      "visible": false,
+      "kind": "game",
+      "name": "Feint",
+      "href": "https://feint.hatethespurs.com",
+      "players": "2-8 players",
+      "min": 2,
+      "max": 8,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "one-phone"
+      ],
+      "tag": "Claim any role. Call any lie.",
+      "about": "Claim any role. Call any lie.",
+      "color": "#6B2D5C",
+      "ink": "#111113",
+      "mark": "<circle cx=\"24\" cy=\"24\" r=\"16\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "feint.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Feint",
+    "inspiredBy": [],
+    "reusedCode": [],
+    "note": "Game rules and code are original.",
+    "needsReview": true
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hub entry hidden until deploy)",
+  "e2e": {
+    "logoHome": true
+  }
+}

@@ -8,6 +8,7 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/code-duel`
 - `games/council-night`
 - `games/deduce`
+- `games/feint`
 - `games/four-groups`
 - `games/imposter-night`
 - `games/odd-card`
@@ -151,6 +152,20 @@ Reused code, fonts and data:
 - None.
 
 An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit.
+
+## Feint
+
+`games/feint`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Game rules and code are original.
 
 ## Four groups
 

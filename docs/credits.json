@@ -5,6 +5,7 @@
   "games/code-duel",
   "games/council-night",
   "games/deduce",
+  "games/feint",
   "games/four-groups",
   "games/imposter-night",
   "games/odd-card",
@@ -243,6 +244,13 @@
    ],
    "reusedCode": [],
    "note": "An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit."
+  },
+  {
+   "app": "games/feint",
+   "title": "Feint",
+   "inspiredBy": [],
+   "reusedCode": [],
+   "note": "Game rules and code are original."
   },
   {
    "app": "games/four-groups",
