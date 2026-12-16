@@ -123,3 +123,6 @@
 .sol-bar__fill{display:block;height:100%;width:24%;background:var(--sol-sun);border-right:var(--line) solid var(--ink)}
 
 @media (prefers-reduced-motion:reduce){.sol .part{transition:none}}
+
+/* phones: the drawing takes the full card width and the step markers grow so they stay readable */
+@media (max-width:600px){.sol-fig{padding:var(--s3)}.sol-svg .mk circle{r:24px}.sol-svg .mk text{font-size:28px}}
