@@ -132,3 +132,9 @@
 @media (prefers-reduced-motion:reduce){
   .ew-btn{transition:none}
 }
+
+/* Computer level picker on the home screen */
+.ew-level{display:grid;gap:var(--f-s2)}
+.ew-level__label{margin:0;font-weight:600}
+.ew-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
+.ew-level__row .ew-btn{padding:0 var(--f-s2)}

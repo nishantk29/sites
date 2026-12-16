@@ -122,3 +122,9 @@
 @media (prefers-reduced-motion:reduce){
   .pd-face,.pd-btn{transition:none}
 }
+
+/* Computer level picker on the home screen */
+.pd-level{display:grid;gap:var(--f-s2)}
+.pd-level__label{margin:0;font-weight:600}
+.pd-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
+.pd-level__row .pd-btn{padding:0 var(--f-s2)}

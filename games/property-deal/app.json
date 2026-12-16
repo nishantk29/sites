@@ -10,7 +10,10 @@
       "players": "2 to 5",
       "min": 2,
       "max": 5,
-      "situations": ["living-room", "dinner"],
+      "situations": [
+        "living-room",
+        "dinner"
+      ],
       "styles": [
         "one-phone",
         "no-setup"
@@ -28,7 +31,14 @@
   },
   "credits": {
     "title": "Property Deal",
-    "inspiredBy": [],
+    "inspiredBy": [
+      {
+        "name": "Information Set Monte Carlo Tree Search",
+        "by": "Cowling, Powley and Whitehouse (2012)",
+        "url": "https://ieeexplore.ieee.org/document/6203567",
+        "kind": "library"
+      }
+    ],
     "reusedCode": [
       {
         "name": "Geist (typeface)",

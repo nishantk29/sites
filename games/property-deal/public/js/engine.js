@@ -15,7 +15,15 @@ export class InvalidMove extends Error {
 const bad = (message) => {
   throw new InvalidMove(message);
 };
-const clone = (x) => structuredClone(x);
+// Cards are never changed once dealt, so a copy shares them: only the lists and the piece wrappers are copied. This is the
+// hot path of the computer's search (hundreds of copies per move), several times faster than structuredClone.
+const clone = (s) => ({
+  ...s,
+  players: s.players.map((p) => ({ ...p, hand: p.hand.slice(), bank: p.bank.slice(), pieces: p.pieces.map((x) => ({ ...x })) })),
+  stock: s.stock.slice(),
+  discard: s.discard.slice(),
+  pending: s.pending && { ...s.pending, arg: { ...s.pending.arg }, targets: s.pending.targets.slice() },
+});
 
 // Actions that the other players can answer with a Veto, and whether they ask for payment.
 const BLOCKABLE = new Set(['takeover', 'pickpocket', 'party', 'gift', 'toll']);

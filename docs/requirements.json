@@ -837,6 +837,24 @@
       "check": "games/cribbage/test/ai.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-094",
+      "rule": "Eights Wild has Easy, Medium and Hard computers chosen on the setup step (default Hard), searched offline, with strength and speed tested",
+      "source": "owner ask 2026-12-15",
+      "scope": "all",
+      "check": "games/eights-wild/test/ai-strength.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-095",
+      "rule": "Property Deal has Easy, Medium and Hard computers chosen on the setup step (default Hard), searched offline, with strength and speed tested",
+      "source": "owner ask 2026-12-15",
+      "scope": "all",
+      "check": "games/property-deal/test/ai-strength.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

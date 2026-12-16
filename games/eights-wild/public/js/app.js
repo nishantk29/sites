@@ -4,7 +4,9 @@
 import { homeHtml } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName, SUITS } from './card-table/index.js';
-import { newGame, apply, legalMoves, botMove, publicView, playableCards, InvalidMove, TARGET, MIN_PLAYERS, MAX_PLAYERS } from './engine.js';
+import { computerMoveAsync } from './ai.js';
+import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
+import { newGame, apply, legalMoves, publicView, playableCards, InvalidMove, TARGET, MIN_PLAYERS, MAX_PLAYERS } from './engine.js';
 
 const app = document.getElementById('app');
 const saved = savedGame({ key: 'eights-wild', version: 1 });
@@ -25,6 +27,8 @@ const h = (tag, attrs = {}, ...kids) => {
   el.append(...kids.flat().filter((x) => x != null));
   return el;
 };
+const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+const level = () => loadLevel('eights-wild');
 const btn = (label, onclick, kind = 'primary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${kind} ew-btn`, onclick, ...extra }, label);
 
 const stack = backStack({ onBack: (depth, screen) => show(depth === 0 ? 'home' : screen || 'home') });
@@ -79,6 +83,17 @@ const needsCurtain = () => session.mode === 'pass' && session.game.phase === 'pl
 
 // ---------- screens ----------
 
+// Computer level: three buttons on the setup screen (home holds no settings), remembered for next time.
+function paintLevels(box) {
+  const now = level();
+  box.replaceChildren(
+    h('p', { class: 'f-text ew-level__label', id: 'level-label' }, 'Computer level'),
+    h('div', { class: 'ew-level__row', role: 'group', 'aria-labelledby': 'level-label' },
+      ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('eights-wild', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
+}
+
+const levelBox = () => { const box = h('div', { class: 'ew-level' }); paintLevels(box); return box; };
+
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
@@ -127,6 +142,7 @@ const screens = {
       modeRow,
       h('label', { class: 'ew-field' }, h('span', { class: 'f-text' }, 'How many seats'), count),
       names,
+      levelBox(),
       btn('Deal the cards', () => startGame(mode, inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`))));
   },
 
@@ -161,7 +177,9 @@ function scheduleBot() {
   botTimer = setTimeout(() => {
     botTimer = null;
     if (!session || !isBotTurn()) return;
-    dispatch(botMove(session.game));
+    const game = session.game;
+    // The search runs in slices so the page stays responsive; an answer for a position that has moved on is dropped.
+    computerMoveAsync(game, level()).then((move) => { if (session && session.game === game && isBotTurn()) dispatch(move); });
   }, 900);
 }
 
@@ -264,7 +282,7 @@ function tableScreen() {
     end: () => { saved.clear(); session = null; stack.reset(); show('home'); },
   } });
 
-  const hint = resting ? `${session.names[g.turn]} is thinking.`
+  const hint = resting ? `${session.names[g.turn]} is thinking. Computers: ${LEVEL_WORD[level()]}.`
     : canDraw ? 'Nothing in your hand matches. Draw a card.'
     : canPass ? 'Nothing to play and the stock is empty. Pass.'
     : canPlay ? 'Press Play, or tap another card.'

@@ -10,7 +10,10 @@
       "players": "2 to 6",
       "min": 2,
       "max": 6,
-      "situations": ["living-room", "dinner"],
+      "situations": [
+        "living-room",
+        "dinner"
+      ],
       "styles": [
         "one-phone",
         "no-setup"
@@ -32,6 +35,12 @@
       {
         "name": "Shedding card games (traditional, public domain)",
         "kind": "game"
+      },
+      {
+        "name": "Information Set Monte Carlo Tree Search",
+        "by": "Cowling, Powley and Whitehouse (2012)",
+        "url": "https://ieeexplore.ieee.org/document/6203567",
+        "kind": "library"
       }
     ],
     "reusedCode": [],
