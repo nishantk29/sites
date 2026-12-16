@@ -1,0 +1,13 @@
+{
+  "name": "waystone",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:arena": "AI_ARENA=1 node --test test/ai-strength.test.js",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.0"
+  }
+}
