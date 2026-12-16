@@ -48,6 +48,8 @@ test('the miniatures only move when the device allows motion', () => {
   assert.ok(motion, 'the loops live in a no-preference block');
   const outside = css.replace(motion[0], '');
   assert.ok(!/\.how-th[^{]*\{[^}]*animation:/.test(outside), 'no .how-th animation outside the motion block');
+  assert.ok(!/infinite/.test(motion[0]), 'nothing loops forever (AGENTS.md)');
+  assert.match(read('how/index.html'), /<script type="module" src="\/js\/how\.js"><\/script>/);
 });
 
 test('the landing page has a key sources note with https links', () => {
