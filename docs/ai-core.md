@@ -12,6 +12,11 @@ hand for its size only. `opts`: `iterations`, `maxMillis`, `exploration` (UCB1, 
 It returns `{ move, iterations, ms, children }`. The deadline is checked inside rollouts too, so `maxMillis` is kept to within
 about 15%. A fixed seed with an iteration limit gives the same move every time; a time cut-off depends on the device.
 
+`createSearch(adapter, state, opts)` is the same search run a piece at a time, for the browser: `step(sliceMillis)` runs whole
+iterations for about that long and returns true when the search is finished, and `result()` is what `search` returns. A page
+calls `step(40)` and yields between calls so it never freezes. It is one tree and one random stream, so with an iteration limit
+the move is the same however the search is sliced (Gin Rummy and Cribbage use it as `chooseMoveAsync`).
+
 ## Levels
 
 `levelConfig(level)` in `ai/levels.js`: Easy has no search (the game uses its own heuristic) and plays a random legal move 20% of
