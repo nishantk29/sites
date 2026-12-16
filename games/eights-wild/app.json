@@ -20,8 +20,8 @@
       ],
       "tag": "Match the suit or the rank. Eights are wild.",
       "about": "A shedding card game for two to six. Pass one phone, or play the computer. Original rules.",
-      "color": "#F2C14E",
-      "ink": "#111113",
+      "color": "#1E46A8",
+      "ink": "#FFFFFF",
       "mark": "<rect x=\"6\" y=\"6\" width=\"36\" height=\"36\" rx=\"3\" opacity=\".55\"/><text x=\"24\" y=\"33\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" style=\"fill:var(--c)\">8</text>"
     }
   ],

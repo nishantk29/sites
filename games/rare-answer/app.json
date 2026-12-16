@@ -19,8 +19,8 @@
       ],
       "tag": "Seven prompts. Say something few others would.",
       "about": "Name a thing that few others would say. Each prompt gets one answer; answers that match another player's score nothing, and unique ones score more the rarer they are.",
-      "color": "#4A9FE0",
-      "ink": "#111113",
+      "color": "#F37BB0",
+      "ink": "#1B1A17",
       "mark": "<circle cx=\"24\" cy=\"24\" r=\"16\"/><circle cx=\"24\" cy=\"24\" r=\"6\" style=\"fill:var(--c)\"/>"
     }
   ],

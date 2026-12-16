@@ -20,8 +20,8 @@
       ],
       "tag": "Say a word starting with the last word's final letter.",
       "about": "A word game for the car. Take turns saying a word out loud that fits the category and starts with the last letter of the word before. One passenger holds the phone and is the referee: the phone shows the letter and the timer, and the referee judges each word. Everyone starts with three lives, and the last player with a life left wins. Or play in a room, each on your own phone: type your words and the phone keeps the clock.",
-      "color": "#5BD6C0",
-      "ink": "#0B2A26",
+      "color": "#3CC8E6",
+      "ink": "#1B1A17",
       "mark": "<path d=\"M6 8H42V32H22L12 41V32H6Z\"/>"
     }
   ],

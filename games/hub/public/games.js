@@ -61,7 +61,7 @@ window.GAMES = [
     situations: ["big-group", "living-room"], styles: ["secret-roles"],
     tag: "Play Werewolf with a regular deck of cards.",
     about: "Werewolf for a regular deck of cards. The app tells you which cards to deal: the black Aces are the wolves, the Queen of Hearts is the Seer, the King of Hearts is the Healer. You read the night aloud from the app, it tracks who is alive and the votes, and calls the win.",
-    color: "#13235B", ink: "#FFFFFF",
+    color: "#00A79D", ink: "#1B1A17",
     mark: '<rect x="12" y="6" width="40" height="52" rx="6"/>'
   },
   {
@@ -96,7 +96,7 @@ window.GAMES = [
     tag: "Crack the secret code before you run out of guesses.",
     about: "A puzzle for one player. Guess the secret row of pegs. After each guess you see how many pegs are in the right place, and how many are right but in the wrong place. Pick a rank from Rookie to Mastermind, and ask for up to 3 hints if you get stuck. There's no account and no timer, and it works offline.",
     alt: ["Mastermind", "Puzzle", "Solo", "Code", "Logic"],
-    color: "#E0AE52", ink: "#1B1A17",
+    color: "#FFC20E", ink: "#1B1A17",
     mark: '<circle cx="12" cy="13" r="7"/><rect x="26" y="6" width="14" height="14" rx="3" opacity=".55"/><path d="M12 28L21 43H3Z"/><circle cx="33" cy="35" r="8" opacity=".55"/><circle cx="33" cy="35" r="3" style="fill:var(--c)"/>'
   },
   {
@@ -107,7 +107,7 @@ window.GAMES = [
     situations: ["dinner", "road-trip"], styles: ["one-phone", "own-phones"],
     tag: "Bid on the dice under the cups and call bluffs.",
     about: "Liar's dice for 2 to 6 players at one table. Everyone rolls 5 hidden dice, and you take turns raising a bid on how many of one face are on the table. Ones are wild. If you think a bid is too high, call it: whoever was wrong loses a die. The last player with dice wins. Pass one phone, or let the current player scan a code that shows only their dice.",
-    color: "#E0AE52", ink: "#1B1410",
+    color: "#9A5A2B", ink: "#FFFFFF",
     mark: '<rect x="7" y="7" width="34" height="34" rx="7"/><g style="fill:var(--c)"><circle cx="17" cy="17" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="31" cy="31" r="3"/></g>'
   },
   {
@@ -118,7 +118,7 @@ window.GAMES = [
     situations: ["road-trip"], styles: ["one-phone", "own-phones", "no-setup"],
     tag: "Say a word starting with the last word's final letter.",
     about: "A word game for the car. Take turns saying a word out loud that fits the category and starts with the last letter of the word before. One passenger holds the phone and is the referee: the phone shows the letter and the timer, and the referee judges each word. Everyone starts with three lives, and the last player with a life left wins. Or play in a room, each on your own phone: type your words and the phone keeps the clock.",
-    color: "#5BD6C0", ink: "#0B2A26",
+    color: "#3CC8E6", ink: "#1B1A17",
     mark: '<path d="M6 8H42V32H22L12 41V32H6Z"/>'
   },
   {
@@ -129,7 +129,7 @@ window.GAMES = [
     situations: ["dinner", "big-group"], styles: ["one-phone", "own-phones", "no-setup"],
     tag: "Tell two truths and a lie, then spot the lie.",
     about: "One phone shows a prompt card, and the storyteller says three things out loud. One of them is a lie. Everyone asks questions, then guesses which one is the lie. Each right guess scores a point, and the storyteller scores a point for each wrong guess. Or play in a room on everyone's own phone and vote in secret.",
-    color: "#9BD67A", ink: "#13290B",
+    color: "#00A651", ink: "#1B1A17",
     mark: '<rect x="4" y="6" width="26" height="18" rx="5"/><rect x="18" y="24" width="26" height="18" rx="5" opacity=".55"/>'
   },
   {
@@ -140,7 +140,7 @@ window.GAMES = [
     situations: ["dinner", "big-group"], styles: ["one-phone", "own-phones", "no-setup"],
     tag: "Take turns answering conversation cards at dinner.",
     about: "One phone sits in the middle of the table and shows one question at a time. Pick Family or Friends, then a level, or Mix to use every level. Nobody scores or wins. Tap the Keep button to save a question you like on that phone. Or open a room so everyone reads the questions on their own phone.",
-    color: "#F59E6C", ink: "#2A1606",
+    color: "#A77BF0", ink: "#1B1A17",
     mark: '<rect x="11" y="6" width="24" height="34" rx="4" opacity=".55"/><rect x="19" y="10" width="24" height="34" rx="4"/><circle cx="31" cy="26" r="2.6" style="fill:var(--c)"/>'
   },
   {
@@ -152,7 +152,7 @@ window.GAMES = [
     tag: "Draw one picture together and vote out the imposter.",
     about: "Everyone gets the same secret word except one imposter, who only sees the category. Take turns adding one line or sticker to a shared drawing, then vote on who was faking it. A caught imposter can still win by guessing the word. Pass one phone around, or use your own phones with a room code.",
     alt: ["Drawing", "Draw", "Sketch", "Fake Artist", "Imposter"],
-    color: "#F0488C", ink: "#2A0615",
+    color: "#D81E78", ink: "#FFFFFF",
     mark: '<rect x="6" y="8" width="36" height="32" rx="3" opacity=".55"/><path d="M11 32C16 16 22 36 28 22S35 15 38 13" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/><circle cx="34" cy="33" r="5"/>'
   },
   {
@@ -163,7 +163,7 @@ window.GAMES = [
     situations: ["living-room", "dinner"], styles: ["one-phone", "no-setup"],
     tag: "Collect three full sets of colour before anyone else.",
     about: "A card game of plots, rent and takeovers. Pass one phone, or play the computer. Original rules and cards.",
-    color: "#F2C14E", ink: "#111113",
+    color: "#FF6B4A", ink: "#1B1A17",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><rect x="12" y="12" width="10" height="14" rx="2" style="fill:var(--c)"/><rect x="26" y="22" width="10" height="14" rx="2" style="fill:var(--c)"/>'
   },
   {
@@ -174,7 +174,7 @@ window.GAMES = [
     situations: ["living-room", "dinner"], styles: ["one-phone", "no-setup"],
     tag: "Match the suit or the rank. Eights are wild.",
     about: "A shedding card game for two to six. Pass one phone, or play the computer. Original rules.",
-    color: "#F2C14E", ink: "#111113",
+    color: "#1E46A8", ink: "#FFFFFF",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><text x="24" y="33" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--c)">8</text>'
   },
   {
@@ -185,7 +185,7 @@ window.GAMES = [
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
     tag: "Place the suspects in the mansion. Every clue must hold.",
     about: "A five by five mansion plan and five suspects. Solve the logic grid from the clues. A daily puzzle and unlimited practice.",
-    color: "#E8B04B", ink: "#111113",
+    color: "#8CC63F", ink: "#1B1A17",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M14 14h8v8h-8zM26 14h8v8h-8zM14 26h8v8h-8z" style="fill:none;stroke:var(--c);stroke-width:3"/><circle cx="30" cy="30" r="4" style="fill:var(--c)"/>'
   },
   {
@@ -196,7 +196,7 @@ window.GAMES = [
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
     tag: "Change one letter at a time, from one word to another.",
     about: "Climb from one four-letter word to another, one letter at a time. A daily ladder and unlimited practice.",
-    color: "#7FD1AE", ink: "#111113",
+    color: "#1FA2E1", ink: "#1B1A17",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M12 38V30h8v-8h8v-8h8" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>'
   },
   {
@@ -207,7 +207,7 @@ window.GAMES = [
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
     tag: "Draw one path through every number, in order.",
     about: "Draw one path from 1 to the last number, visiting every cell once. A daily puzzle and unlimited practice.",
-    color: "#F2C14E", ink: "#111113",
+    color: "#FFE14D", ink: "#1B1A17",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M12 36V12h24v24H24V24" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="12" cy="36" r="3"/>'
   },
   {
@@ -218,7 +218,7 @@ window.GAMES = [
     situations: ["big-group", "dinner"], styles: ["own-phones"],
     tag: "Seven prompts. Say something few others would.",
     about: "Name a thing that few others would say. Each prompt gets one answer; answers that match another player's score nothing, and unique ones score more the rarer they are.",
-    color: "#4A9FE0", ink: "#111113",
+    color: "#F37BB0", ink: "#1B1A17",
     mark: '<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6" style="fill:var(--c)"/>'
   },
   {
@@ -229,7 +229,7 @@ window.GAMES = [
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
     tag: "Sixteen words, four hidden groups. Four mistakes allowed.",
     about: "Sort sixteen words into four groups of four. Each group has a difficulty, shown by colour, name and shape. A daily puzzle, unlimited practice, and a shareable result with no spoilers.",
-    color: "#8A6CFF", ink: "#111113",
+    color: "#9B2C8E", ink: "#FFFFFF",
     mark: '<rect x="6" y="7" width="8" height="8" rx="2"/><rect x="16" y="7" width="8" height="8" rx="2"/><rect x="26" y="7" width="8" height="8" rx="2"/><rect x="36" y="7" width="8" height="8" rx="2"/><g style="fill:none;stroke:var(--c);stroke-width:2.5"><rect x="7.5" y="20" width="5" height="5" rx="1"/><rect x="17.5" y="20" width="5" height="5" rx="1"/><rect x="27.5" y="20" width="5" height="5" rx="1"/><rect x="37.5" y="20" width="5" height="5" rx="1"/><rect x="7.5" y="33" width="5" height="5" rx="1"/><rect x="17.5" y="33" width="5" height="5" rx="1"/><rect x="27.5" y="33" width="5" height="5" rx="1"/><rect x="37.5" y="33" width="5" height="5" rx="1"/></g>'
   },
   {
@@ -251,7 +251,7 @@ window.GAMES = [
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
     tag: "Bid your tricks. Partners count together.",
     about: "Partnership Spades for four. Play with a computer partner against two computers, or pass one phone. Standard rules, original look.",
-    color: "#5B8DEF", ink: "#111113",
+    color: "#2858D6", ink: "#FFFFFF",
     mark: '<path d="M24 5C23 14 9 18 9 29c0 5.500 4 8.500 8 8.500 3 0 5-1.500 6-4-.3 4.500-1.500 8-4 10.500h10C26.500 41.500 25.300 38 25 33.500c1 2.500 3 4 6 4 4 0 8-3 8-8.500C39 18 25 14 24 5z"/>'
   },
   {
@@ -262,7 +262,7 @@ window.GAMES = [
     situations: ["road-trip", "dinner"], styles: ["one-phone", "no-setup"],
     tag: "Make your melds. Knock first.",
     about: "Two-player Gin Rummy. Play the computer, or pass one phone. Standard rules, original look.",
-    color: "#2E9E78", ink: "#111113",
+    color: "#2DC08D", ink: "#1B1A17",
     mark: '<path fill-rule="evenodd" d="M24 4 40 24 24 44 8 24zM24 14 32 24 24 34 16 24z"/>'
   },
   {
@@ -273,7 +273,7 @@ window.GAMES = [
     situations: ["road-trip", "dinner"], styles: ["one-phone", "no-setup"],
     tag: "Peg your way round to 121.",
     about: "Two-player Cribbage. Play the computer, or pass one phone. Standard six-card rules with automatic counting, and an original board.",
-    color: "#2BB3A3", ink: "#15171A",
+    color: "#FF9E1B", ink: "#1B1A17",
     mark: '<circle cx="11" cy="17" r="2.500"/><circle cx="21" cy="17" r="2.500"/><circle cx="31" cy="17" r="2.500"/><circle cx="39" cy="17" r="5"/><circle cx="9" cy="31" r="5"/><circle cx="19" cy="31" r="2.500"/><circle cx="29" cy="31" r="2.500"/><circle cx="39" cy="31" r="2.500"/><path d="M8 40h32v3H8z"/>'
   }
 ];

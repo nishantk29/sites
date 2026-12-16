@@ -20,8 +20,8 @@
       ],
       "tag": "Bid on the dice under the cups and call bluffs.",
       "about": "Liar's dice for 2 to 6 players at one table. Everyone rolls 5 hidden dice, and you take turns raising a bid on how many of one face are on the table. Ones are wild. If you think a bid is too high, call it: whoever was wrong loses a die. The last player with dice wins. Pass one phone, or let the current player scan a code that shows only their dice.",
-      "color": "#E0AE52",
-      "ink": "#1B1410",
+      "color": "#9A5A2B",
+      "ink": "#FFFFFF",
       "mark": "<rect x=\"7\" y=\"7\" width=\"34\" height=\"34\" rx=\"7\"/><g style=\"fill:var(--c)\"><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"24\" cy=\"24\" r=\"3\"/><circle cx=\"31\" cy=\"31\" r=\"3\"/></g>"
     }
   ],

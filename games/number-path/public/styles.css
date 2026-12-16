@@ -1,7 +1,7 @@
 /* The five per-game variables are set by family.css's contract; this file adds only the board and play layout. */
 :root{
-  --f-accent:#F2C14E;
-  --f-on-accent:#111113;
+  --f-accent:#FFE14D;
+  --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
   --f-bg:#F4EFE6;
   --f-ink:#1B1A17;

@@ -1,7 +1,7 @@
 /* Rare answer's own look. Only the five per-game variables go on :root; everything else comes from family.css. */
 :root{
-  --f-accent:#4A9FE0;
-  --f-on-accent:#111113;
+  --f-accent:#F37BB0;
+  --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
   --f-bg:#F4EFE6;
   --f-ink:#1B1A17;
