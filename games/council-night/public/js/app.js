@@ -540,7 +540,7 @@ function dock(v) {
 function rolesPanel(v, withButton = true) {
   const info = rolesInGame(rolesSeats(v), v.house);
   return `<section class="stage roles-panel"><h1 class="phase-title" tabindex="-1">Roles in this game</h1><p class="say">${info.seats} players. Every phone shows this same list.</p>${rolesSheetBody(info, esc, art)}
-    <p class="muted">This is what’s in the game, not who has what.</p></section>${withButton ? '<div class="sticky-act roles-dock"><button type="button" class="gs-pri" data-a="rolesSeen">See my role</button></div>' : ''}`;
+    <p class="muted">This is what’s in the game, not who has what.</p></section>${withButton ? '<div class="sticky-act roles-dock"><button type="button" class="f-btn f-btn--primary gs-pri" data-a="rolesSeen">See my role</button></div>' : ''}`;
 }
 function stage(v) {
   const g = v.game; const me = v.me; const host = me.host;

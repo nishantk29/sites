@@ -98,12 +98,22 @@ function renderHome() {
       <div class="hero-pegs" aria-hidden="true">${heroPegs}</div></div>
       <h1 id="home-title" class="hero-title">Code Breaker</h1>
       <p class="lede">Crack the secret color code. Each guess tells you how close you are.</p></div>
-    <fieldset class="levels"><legend>Choose a difficulty</legend>${DIFFICULTY_ORDER.map(levelCard).join('')}</fieldset>
     <div class="home-actions">
       ${saved ? `<button class="f-btn f-btn--primary cb-wide" type="button" data-act="resume">Resume game</button>
-        <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="start">Start game</button>
+        <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="setup">Start game</button>
         <p class="note">You have a ${sc.name} game going, on try ${saved.guesses.length + 1} of ${sc.guesses}.</p>`
-    : '<button class="f-btn f-btn--primary cb-wide" type="button" data-act="start">Start game</button>'}
+    : '<button class="f-btn f-btn--primary cb-wide" type="button" data-act="setup">Start game</button>'}
+    </div></section>`;
+}
+
+// Settings are their own step (design standard: none on the home screen).
+function renderSetup() {
+  main.innerHTML = `<section class="home" aria-labelledby="setup-title">
+    <h1 id="setup-title" class="f-h2">New game</h1>
+    <fieldset class="levels"><legend>Choose a difficulty</legend>${DIFFICULTY_ORDER.map(levelCard).join('')}</fieldset>
+    <div class="home-actions">
+      <button class="f-btn f-btn--primary cb-wide" type="button" data-act="start">Start game</button>
+      <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="home">Back</button>
     </div></section>`;
 }
 
@@ -198,6 +208,7 @@ function render({ focus = true } = {}) {
   clearTimeout(state.timer);
   root.dataset.view = state.view;
   if (state.view === 'home') renderHome();
+  else if (state.view === 'setup') renderSetup();
   else if (state.view === 'play') renderPlay();
   else renderResult();
   if (focus) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
@@ -311,6 +322,7 @@ main.addEventListener('click', (e) => {
   if (!el) return;
   switch (el.dataset.act) {
     case 'pick': state.difficulty = el.value; try { storage.setItem('cb:difficulty', el.value); } catch { /* ignore */ } return;
+    case 'setup': state.view = 'setup'; return render();
     case 'start': return begin(state.difficulty);
     case 'resume': { const g = loadGame(storage); if (!g) return render(); state.game = g; state.difficulty = g.difficulty; state.view = 'play'; resetDraft(); return render(); }
     case 'again': return begin(state.game.difficulty);

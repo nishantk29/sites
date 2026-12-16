@@ -34,6 +34,7 @@ button,input,select,textarea,summary{font-family:inherit}
 b{font-weight:700}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
 .eyebrow{font-size:var(--f-fs-xs);font-weight:700}
 .muted,.note{color:var(--muted);font-size:var(--f-fs-sm)}
 .lede{font-size:var(--f-fs-md);line-height:1.5;text-wrap:balance}
@@ -193,6 +194,7 @@ b{font-weight:700}
   .play{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
   .play>*{grid-column:1}
   .play>#casefile-wrap{grid-column:2;grid-row:1 / span 4}
+  .result{align-content:start}
   .result>*{grid-column:1}
   .result>.casefile{grid-column:2;grid-row:1 / span 4}
 }
