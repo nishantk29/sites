@@ -275,5 +275,16 @@ window.GAMES = [
     about: "Two-player Cribbage. Play the computer, or pass one phone. Standard six-card rules with automatic counting, and an original board.",
     color: "#2BB3A3", ink: "#15171A",
     mark: '<circle cx="11" cy="17" r="2.500"/><circle cx="21" cy="17" r="2.500"/><circle cx="31" cy="17" r="2.500"/><circle cx="39" cy="17" r="5"/><circle cx="9" cy="31" r="5"/><circle cx="19" cy="31" r="2.500"/><circle cx="29" cy="31" r="2.500"/><circle cx="39" cy="31" r="2.500"/><path d="M8 40h32v3H8z"/>'
+  },
+  {
+    id: "rentday", visible: false, kind: "game",
+    name: "Rent Day",
+    href: "https://rentday.hatethespurs.com",
+    players: "2-6 players", min: 2, max: 6,
+    situations: ["living-room"], styles: ["one-phone", "no-setup"],
+    tag: "Buy the streets, collect the rent.",
+    about: "A property board game for two to six players. People or computers, one phone, no setup.",
+    color: "#0B7A8C", ink: "#FFFFFF",
+    mark: '<path d="M10 24 24 11l14 13v12H10z"/>'
   }
 ];

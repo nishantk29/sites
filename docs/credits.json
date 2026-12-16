@@ -9,6 +9,7 @@
   "games/imposter-night",
   "games/odd-card",
   "games/odd-one-out",
+  "games/rent-day",
   "games/spark",
   "games/table-questions",
   "sites/nyc-trains"
@@ -578,6 +579,18 @@
     }
    ],
    "note": "An original game. Its prompts, answer tables and tiers were written for this game. Geist is the only third-party face."
+  },
+  {
+   "app": "games/rent-day",
+   "title": "Rent Day",
+   "inspiredBy": [
+    {
+     "name": "Roll-and-move property games (the general genre; no names, art or text reused)",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "Rules, board, names, card text and code are original. The computers use the shared card-table search (our own code)."
   },
   {
    "app": "games/spades",

@@ -12,6 +12,7 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/imposter-night`
 - `games/odd-card`
 - `games/odd-one-out`
+- `games/rent-day`
 - `games/spark`
 - `games/table-questions`
 - `sites/nyc-trains`
@@ -347,6 +348,20 @@ Reused code, fonts and data:
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `games/rare-answer/public/fonts/geist-var.woff2`, `games/rare-answer/public/fonts/LICENSE-geist.txt`
 
 An original game. Its prompts, answer tables and tiers were written for this game. Geist is the only third-party face.
+
+## Rent Day
+
+`games/rent-day`
+
+Inspired by:
+
+- Roll-and-move property games (the general genre; no names, art or text reused) (game)
+
+Reused code, fonts and data:
+
+- None.
+
+Rules, board, names, card text and code are original. The computers use the shared card-table search (our own code).
 
 ## Spades
 
