@@ -27,17 +27,20 @@
   // the JavaScript-only controls appear now; without JavaScript they stay hidden and every box still shows
   for (const el of [search, pickBtn, toggle, count]) el.hidden = false;
 
-  // Even columns: the last visible card spans whatever is left of its row, so the right edge is never ragged. The column
-  // count comes from the grid itself (container queries set it); filtered-out cards are hidden, so this runs after every filter.
+  // Short last row: its cards are centred under the full rows (the shelf is a 12-cell grid, --per cards a row, each spanning
+  // 12/--per cells). Filtered-out cards are hidden, so this runs after every filter and when the width changes.
   function fitLast() {
     for (const list of [shelf, helperShelf]) {
       if (!list) continue;
       const lis = [...list.children].filter((li) => !li.hidden);
       list.dataset.fit = '';
       lis.forEach((li) => { li.style.gridColumn = ''; });
-      const cols = getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length;
-      const span = S.lastSpan(lis.length, cols);
-      if (span > 1) lis[lis.length - 1].style.gridColumn = `span ${span}`;
+      const per = Number(getComputedStyle(list).getPropertyValue('--per')) || 1;
+      const rest = lis.length % per;
+      if (per < 2 || rest === 0) continue;
+      const unit = 12 / per;
+      const start = 1 + (12 - rest * unit) / 2;
+      lis.slice(-rest).forEach((li, k) => { li.style.gridColumn = `${start + k * unit} / span ${unit}`; });
     }
   }
   if (typeof ResizeObserver === 'function') new ResizeObserver(fitLast).observe(shelf);
