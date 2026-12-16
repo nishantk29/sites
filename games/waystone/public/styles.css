@@ -57,12 +57,12 @@
 /* resource tiles: tint square with the icon, the name and the count */
 .ws-hand{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s2)}
 .ws-res{display:grid;justify-items:center;gap:var(--f-s1);padding:var(--f-s2) var(--f-s1);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface);min-width:0}
-.ws-res .ws-icon{width:44px;height:44px;padding:4px;border-radius:4px;color:#1B1A17;box-sizing:border-box}
+.ws-res .ws-icon{width:44px;height:44px;padding:var(--f-s1);border-radius:4px;color:#1B1A17;box-sizing:border-box}
 .ws-res__name{font-size:15px;line-height:1.2;overflow-wrap:anywhere;text-align:center}
 .ws-res__n{font-size:28px;font-weight:700;line-height:1}
 .ws-icon--clay{background:#E39A78}.ws-icon--pine{background:#9CCB8F}.ws-icon--fleece{background:#ECE6D6}.ws-icon--barley{background:#EFCB6A}.ws-icon--iron{background:#B9C2CC}
-.ws-pip{width:20px;height:20px;padding:1px;border-radius:3px;color:#1B1A17;box-sizing:border-box}
-.ws-step{display:grid;grid-template-columns:44px auto 44px;align-items:center;gap:2px;justify-items:center}
+.ws-pip{width:20px;height:20px;padding:0;border-radius:3px;color:#1B1A17;box-sizing:border-box}
+.ws-step{display:grid;grid-template-columns:44px auto 44px;align-items:center;gap:var(--f-s1);justify-items:center}
 .ws-stepbtn{min-width:44px;min-height:44px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:20px;font-weight:700;cursor:pointer;padding:0}
 .ws-stepbtn:disabled{border-style:dashed;cursor:not-allowed}
 .ws-step__n{font-size:17px;font-weight:700;min-width:1ch}
@@ -78,7 +78,7 @@ button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}
 .ws-bicon{width:40px;height:40px}
 .ws-bname{font-size:17px;font-weight:700}
 .ws-bnote{font-size:15px;line-height:1.25}
-.ws-cost{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.ws-cost{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--f-s1)}
 
 /* players */
 .ws-players{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
@@ -88,7 +88,7 @@ button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}
 .ws-player__name{font-size:17px;font-weight:700;overflow-wrap:anywhere}
 .ws-player__vp{font-size:20px;font-weight:700;white-space:nowrap}
 .ws-player__stats,.ws-banners{display:flex;flex-wrap:wrap;gap:var(--f-s1) var(--f-s3);font-size:15px;align-items:center}
-.ws-stat,.ws-banner{display:inline-flex;gap:4px;align-items:center}
+.ws-stat,.ws-banner{display:inline-flex;gap:var(--f-s1);align-items:center}
 .ws-banner{font-weight:700}
 
 /* panels: what the seat must decide now */
