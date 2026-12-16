@@ -102,7 +102,7 @@ const presetCard = (p, n, { cur = false, tag = '', tap = false } = {}) => {
   const body = `<h2 class="disp">${esc(p.name)}</h2>${tag}<p class="vibe">${esc(p.vibe)}</p>
     <p class="meta"><span>${off ? `Needs ${p.min} or more players` : `${p.min} to ${p.max} players`}</span><span class="diff">${esc(p.difficulty)} ${pips(p.difficulty)}</span></p>
     ${mixOf(p)}`;
-  return `<li class="pre${cur ? ' cur' : ''}${off ? ' off' : ''}">${tap ? `<button class="pre-btn" data-su="preview" data-id="${esc(p.id)}">${body}</button>` : body}</li>`;
+  return `<li class="pre${cur ? ' cur' : ''}${off ? ' off' : ''}">${tap ? `<button class="f-row pre-row" data-su="preview" data-id="${esc(p.id)}">${body}</button>` : body}</li>`;
 };
 
 function roundPanel(f) {
@@ -169,7 +169,7 @@ function presetsPage() {
   const tag = (id) => (id === sel ? `<span class="sel">${icons.check()}Picked</span>` : '');
   const built = PR.PRESETS.filter(p => p.id !== rec.id);
   const saved = PR.savedPresets();
-  const savedCard = (p) => `<li class="pre${PR.fits(p, n) ? '' : ' off'}${p.id === sel ? ' cur' : ''}"><button class="pre-btn" data-su="preview" data-id="${esc(p.id)}"><h2 class="disp">${esc(p.name)}</h2><span class="sel star">${icons.star()}Saved${p.id === sel ? ', picked' : ''}</span><p class="vibe">${esc(p.vibe)}</p>
+  const savedCard = (p) => `<li class="pre${PR.fits(p, n) ? '' : ' off'}${p.id === sel ? ' cur' : ''}"><button class="f-row pre-row" data-su="preview" data-id="${esc(p.id)}"><h2 class="disp">${esc(p.name)}</h2><span class="sel star">${icons.star()}Saved${p.id === sel ? ', picked' : ''}</span><p class="vibe">${esc(p.vibe)}</p>
     <p class="meta"><span>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</span><span>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}${PR.norm(p.settings).laps === E.DEFAULT_LAPS ? '' : `, ${E.lapsLabel(PR.norm(p.settings).laps)}`}`}</span></p></button><button class="more" data-su="more" data-id="${esc(p.id)}" aria-label="Rename or delete ${esc(p.name)}">${icons.more()}</button></li>`;
   const cur = PR.findPreset(sel) || rec;
   return `<main id="main" class="su pg"><div class="mast"><h1 class="disp" tabindex="-1">Presets</h1><p class="sub">${n} ${plural(n, 'player', 'players')}. Tap one to see what it sets.</p></div>
