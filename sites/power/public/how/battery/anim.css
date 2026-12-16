@@ -29,7 +29,7 @@
 .how__cap p{font-size:var(--fs-body);line-height:var(--lh-body)}
 
 .how__steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);counter-reset:st}
-.how__steps button{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:var(--tap);padding:var(--s2) var(--s3);text-align:left;
+.how__steps button{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:var(--control-h);padding:var(--s2) var(--s3);text-align:left;
   font:inherit;font-size:var(--fs-body);color:var(--ink);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control);cursor:pointer}
 .how__steps button::before{counter-increment:st;content:counter(st);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
   border:var(--line) solid var(--ink);font-size:var(--fs-sub);font-weight:var(--w-heavy)}
@@ -47,16 +47,16 @@
 .nums dd{margin:0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
 .nums dd strong{color:var(--ink)}
 .nums a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.how__note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .how__note{font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
 
 /* diagram parts */
-.how__svg text{font-family:var(--font-body,inherit);fill:var(--ink)}
+.how__svg text{fill:var(--ink)}
 .how__svg .ol{stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
-.how__svg .lbl text{font-size:27px;font-weight:700}
+.how__svg .lbl text{font-weight:700}
 .how__svg .lbl rect{fill:var(--surface);stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
 .how__svg .lbl.is-on rect{fill:var(--accent)}
 .how__svg .lbl.is-on text{fill:var(--accent-ink)}
-.how__svg .read{font-size:27px;font-weight:700;font-variant-numeric:tabular-nums}
 
 @media (min-width:960px){
   .how__stage{grid-template-columns:minmax(0,1.4fr) minmax(19rem,1fr)}
@@ -109,7 +109,7 @@
   --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
   --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
   --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
-  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  
   --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .how .iso-svg{
   --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
@@ -120,7 +120,7 @@
   --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
   --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
   --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
-  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  
   --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;}}
 
 .iso-svg{display:block;width:100%;height:auto;overflow:visible}
@@ -166,7 +166,7 @@
 .iso-dots[data-tone="mid"] circle{opacity:.45}
 .iso-dots[data-tone="lo"] circle{opacity:.22}
 .iso-dots[data-tone="faint"] circle{opacity:.12}
-.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text{fill:var(--anatomy-mid);letter-spacing:.04em}
 .iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
 .iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
 .iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
@@ -186,7 +186,7 @@
 .how__svg .mod.on{fill:var(--h-good);stroke:var(--ink)}
 .how__chart{display:block;width:100%;height:auto;border-top:var(--line) solid var(--ink)}
 .ch-frame{fill:none;stroke:none}
-.ch-t{font-size:27px;font-weight:700;fill:var(--ink)}
+.ch-t{font-weight:700;fill:var(--ink)}
 .ch-axis,.ch-ticks{stroke:var(--ink);stroke-width:3;fill:none}
 .ch-curve{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
 .ch-win{transition:opacity .3s}

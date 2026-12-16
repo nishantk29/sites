@@ -189,7 +189,7 @@ function draw(time, i, p) {
   setFlow('cool2', i >= 4, s * 0.35);
   for (const name of Object.keys(spins)) if (name.startsWith('fan')) setSpin(name, i >= 4 ? s * 5 : 0);
   setPuffs(i >= 4 ? Math.min(1, (i === 4 ? p * 3 : 1)) : 0, s * 0.45);
-  const heat = Math.round(lift * 100);
+  const heat = lift > 0.3 ? 100 : 0;
   rTemp.textContent = `${heat}`;
   rOut.textContent = i >= 3 ? '33' : '0';
   rLost.textContent = i >= 4 ? '67' : i >= 3 ? '67' : '0';
