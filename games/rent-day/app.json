@@ -1,0 +1,50 @@
+{
+  "hub": [
+    {
+      "order": 250,
+      "id": "rentday",
+      "visible": false,
+      "kind": "game",
+      "name": "Rent Day",
+      "href": "https://rentday.hatethespurs.com",
+      "players": "2-6 players",
+      "min": 2,
+      "max": 6,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "one-phone",
+        "no-setup"
+      ],
+      "tag": "Buy the streets, collect the rent.",
+      "about": "A property board game for two to six players. People or computers, one phone, no setup.",
+      "color": "#0B7A8C",
+      "ink": "#FFFFFF",
+      "mark": "<path d=\"M10 24 24 11l14 13v12H10z\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "rentday.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Rent Day",
+    "inspiredBy": [
+      {
+        "name": "Roll-and-move property games (the general genre; no names, art or text reused)",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [],
+    "note": "Rules, board, names, card text and code are original. The computers use the shared card-table search (our own code).",
+    "needsReview": true
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hub entry hidden until deploy)",
+  "e2e": {
+    "logoHome": true
+  }
+}

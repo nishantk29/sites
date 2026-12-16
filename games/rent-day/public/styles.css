@@ -1,0 +1,133 @@
+/* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
+   do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
+:root{
+  --f-accent:#0B7A8C;
+  --f-on-accent:#FFFFFF;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#F4EFE6;
+  --f-ink:#1B1A17;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#1B1A17;
+    --f-ink:#F4EFE6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --f-bg:#1B1A17;
+  --f-ink:#F4EFE6;
+  color-scheme:dark;
+}
+
+/* game-only layout, using kit tokens */
+.screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);box-sizing:border-box}
+.rd-hint{margin:0}
+.rd-fieldset{border:0;padding:0;margin:0;min-width:0}
+
+/* setup: one row per seat (piece, name, person or computer) */
+.rd-seats{display:grid;gap:var(--f-s3)}
+.rd-seat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--f-s3);align-items:end}
+.rd-seat__mark{display:grid;place-items:center;height:52px}
+.rd-seat__kind{grid-column:1 / -1}
+@media (min-width:40rem){.rd-seat{grid-template-columns:auto minmax(0,1fr) minmax(0,16rem)}.rd-seat__kind{grid-column:auto}}
+
+/* shapes: an ink outline, then the colour, then the number. The same markup is a piece, a set mark and an owner badge. */
+.rd-shape{--clip:none;position:relative;display:inline-grid;place-items:center;flex:none;width:24px;height:24px;background:var(--f-ink);clip-path:var(--clip);color:var(--ink);font-size:15px;font-weight:700;line-height:1}
+.rd-shape::before{content:"";position:absolute;inset:2px;background:var(--hex);clip-path:var(--clip)}
+.rd-shape{isolation:isolate}
+.rd-shape::before{z-index:-1}
+.rd-shape--circle{--clip:circle(50%)}
+.rd-shape--square{--clip:inset(0)}
+.rd-shape--triangle{--clip:polygon(50% 2%,98% 94%,2% 94%)}
+.rd-shape--diamond{--clip:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.rd-shape--hex{--clip:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.rd-shape--star{--clip:polygon(50% 0,62% 36%,100% 38%,70% 61%,80% 98%,50% 76%,20% 98%,30% 61%,0 38%,38% 36%)}
+.rd-piece{width:28px;height:28px}
+
+/* the board: an 8 by 8 grid, the ring of 28 spaces round the edge and the table in the middle */
+.rd-screen{display:flex;flex-direction:column;gap:var(--f-s3);width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:var(--f-s3) 0 var(--f-s5);box-sizing:border-box}
+.rd-bar-top__t{margin:0;font-weight:700}
+.rd-wrap{width:100%;padding:0;margin:0}
+.rd-lead{container-type:inline-size;align-items:center}
+.rd-board{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:min(100%,calc(100dvh - 150px));margin:0 auto;border:var(--f-border) solid var(--f-ink);border-radius:4px;background:var(--f-bg);box-sizing:border-box}
+.rd-cell{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;border:1px solid var(--f-ink);border-radius:0;background:var(--f-bg);color:var(--f-ink);font:inherit;text-align:center;cursor:pointer;overflow:hidden}
+.rd-cell--owned{outline:3px solid var(--own);outline-offset:-3px}
+.rd-cell--mort{opacity:.55;border-style:dashed}
+.rd-bar{display:flex;align-items:center;justify-content:space-between;flex:none;height:22px;background:var(--bar);color:var(--bar-ink);overflow:hidden}
+.rd-bar .rd-setmark{width:20px;height:20px;font-size:15px}
+.rd-bar--icon{justify-content:center}
+.rd-cell--corner .rd-bar{flex:1;height:auto}
+.rd-cell--corner .rd-body{flex:none}
+.rd-body{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-height:0;font-size:15px;line-height:1.1;padding:0}
+.rd-price{font-weight:700;font-size:15px}
+.rd-name{display:none;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.rd-pips{display:flex;align-items:center;flex:none;height:100%;padding-right:var(--f-s1)}
+.rd-house{display:block;width:6px;height:10px;border:1px solid transparent;background:#1FA05A;background-clip:content-box}
+.rd-hotel{display:block;width:14px;height:12px;background:#D6232A;border:2px solid var(--f-ink);box-sizing:border-box}
+.rd-owner{position:absolute;right:2px;bottom:2px;line-height:0}
+.rd-own{width:14px;height:14px}
+.rd-own::before{inset:2px}
+.rd-flash{animation:rd-flash .5s ease-out}
+@keyframes rd-flash{0%{opacity:.35}100%{opacity:1}}
+
+.rd-centre{grid-area:2 / 2 / 8 / 8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--f-s2);padding:var(--f-s2);min-width:0;background:var(--f-surface);border:1px solid var(--f-ink);text-align:center;overflow:hidden}
+.rd-title{margin:0;font-size:28px;line-height:1.1;font-weight:900;color:var(--f-ink)}
+.rd-round,.rd-note{margin:0;font-size:15px;line-height:1.3}
+.rd-note{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:92%}
+.rd-dice{display:flex;gap:var(--f-s3)}
+.rd-die{display:grid;place-items:center;width:52px;height:52px;border:var(--f-border) solid var(--f-ink);border-radius:4px;background:var(--f-bg);font-size:28px;font-weight:700;box-sizing:border-box}
+.rd-die--roll{animation:rd-roll .3s ease-out}
+@keyframes rd-roll{0%{transform:rotate(-24deg) scale(.8)}100%{transform:none}}
+.rd-tokens{position:absolute;inset:0;pointer-events:none}
+.rd-token{position:absolute;width:24px;height:24px;transform:translate(-50%,-50%);pointer-events:none}
+
+/* from a wide board, spaces show their names; 4px-high pips become houses you can count */
+@container (min-width:560px){
+  .rd-name{display:block}
+  .rd-bar{height:26px}
+  .rd-house{width:8px;height:14px}
+  .rd-token{width:28px;height:28px}
+  .rd-title{font-size:40px}
+  .rd-round,.rd-note{font-size:17px}
+}
+@container (min-width:400px){.rd-note{-webkit-line-clamp:2}}
+
+/* the side: whose move it is and what they can do, the players, the log */
+.rd-side{gap:var(--f-s4)}
+.rd-panel{display:flex;flex-direction:column;gap:var(--f-s4)}
+.rd-box{display:flex;flex-direction:column;gap:var(--f-s3);padding:var(--f-s4);box-sizing:border-box}
+.rd-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
+.rd-prompt{margin:0}
+.rd-think{margin:0;min-height:var(--f-s5)}
+.rd-btn{min-height:52px;min-width:44px}
+.rd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--f-s3)}
+.rd-group{display:grid;gap:var(--f-s2)}
+.rd-group__t{margin:0;font-size:15px;font-weight:700}
+.rd-players{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s3)}
+.rd-player,.rd-stand{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--f-s3);align-items:start;padding:var(--f-s2);border:var(--f-border) solid transparent;border-radius:4px}
+.rd-player--now,.rd-stand--win{border-color:var(--f-ink);background:var(--f-surface)}
+.rd-player--out{opacity:.55}
+.rd-player__main,.rd-stand__main{min-width:0}
+.rd-player__name{margin:0;font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.rd-player__sub{margin:0;font-size:15px}
+.rd-cash{margin:0;font-size:20px;font-weight:700}
+.rd-chips{display:flex;flex-wrap:wrap;gap:var(--f-s1);margin:var(--f-s1) 0 0}
+.rd-chip{display:inline-flex;align-items:center;gap:0;min-width:24px;height:24px;padding:0 var(--f-s1);box-sizing:border-box;border:2px solid var(--f-ink);border-radius:4px;background:var(--bar);color:var(--bar-ink);font:inherit;font-size:15px;font-weight:700;line-height:1;cursor:default}
+.rd-chip--mort{border-style:dashed;opacity:.6}
+.rd-chip__n{margin-left:var(--f-s1)}
+.rd-log{margin:0;padding:0 0 0 var(--f-s5);display:grid;gap:var(--f-s1);font-size:15px;line-height:1.35}
+.rd-log li:first-child{font-weight:700}
+.rd-standings{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s3)}
+.rd-end .rd-cash{align-self:center}
+.rd-rents{display:grid;grid-template-columns:1fr auto;gap:var(--f-s1) var(--f-s4);margin:0}
+.rd-rents dt,.rd-rents dd{margin:0;font-size:17px}
+.rd-rents__now{font-weight:700;text-decoration:underline}
+.rd-owned{font-weight:700}
+
+/* two panes from 60rem: the board gets the wider pane and the side holds everything you act on */
+@media (min-width:60rem){
+  .rd-board{width:min(100%,calc(100dvh - 170px))}
+}
+@media (prefers-reduced-motion:reduce){.rd-die--roll,.rd-flash{animation:none}}
