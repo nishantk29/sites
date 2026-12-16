@@ -64,10 +64,13 @@ function todayGame() {
   const done = readJson('wordladder.daily', null);
   saved.clear();
   if (done?.date === todayKey()) {
-    // Solved today: show the finished ladder, so the share text is there.
+    // Solved today: show the player's own finished ladder, so the steps and share text are theirs.
+    // Saves from before this kept no path; those fall back to the built-in ladder.
     startGame('daily', dailySeed(todayKey()), todayKey());
-    game.path = game.puzzle.solution.slice();
+    const own = Array.isArray(done.path) && isSolved(game.puzzle, done.path) ? done.path : null;
+    game.path = own ? done.path.slice() : game.puzzle.solution.slice();
     game.solved = true;
+    saved.clear();
   } else {
     startGame('daily', dailySeed(todayKey()), todayKey());
   }
@@ -78,7 +81,7 @@ function recordSolve() {
   const today = todayKey();
   if (game.mode !== 'daily' || readJson('wordladder.daily', {}).date === today) return;
   const steps = game.path.length - 1;
-  writeJson('wordladder.daily', { date: today, steps, par: game.puzzle.par });
+  writeJson('wordladder.daily', { date: today, steps, par: game.puzzle.par, path: game.path.slice() });
   writeJson('wordladder.streak', nextStreak(readJson('wordladder.streak', null), today));
 }
 
@@ -204,7 +207,7 @@ const screens = {
       h('span', { class: 'wl-arrow', 'aria-hidden': 'true' }, '\u2192'),
       h('span', { class: 'f-sr-only' }, ' to '),
       h('strong', { class: 'wl-end-word' }, p.end.toUpperCase()));
-    const solvedLine = `Solved in ${steps} steps (par ${p.par}${steps > p.par ? `, +${steps - p.par}` : ''}).`;
+    const solvedLine = `Solved in ${steps} step${steps === 1 ? '' : 's'} (par ${p.par}${steps > p.par ? `, +${steps - p.par}` : ''}).`;
     const status = game.solved
       ? h('p', { class: 'f-text wl-status', role: 'status' }, message ? `${solvedLine} ${message}` : solvedLine)
       : h('p', { class: 'f-text wl-status', role: 'status' }, message || `Change one letter. ${steps} step${steps === 1 ? '' : 's'} so far.`);
