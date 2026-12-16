@@ -65,7 +65,7 @@ export function plan(pub) {
 }
 
 // The card-table logic modules a game gets (no DOM renderer: a game draws its own cards).
-export const AI_GAMES = ['hearts', 'spades', 'eights-wild', 'property-deal'];
+export const AI_GAMES = ['hearts', 'spades', 'eights-wild', 'property-deal', 'feint'];
 export const CARD_TABLE_AI = ['ai/ismcts.js', 'ai/levels.js'];
 export const CARD_TABLE_LOGIC = ['cards.js', 'piles.js', 'machine.js', 'curtain.js', 'scoring.js', 'layout.js', 'index.js'];
 
