@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { makeCard, createRng } from '../public/js/card-table/cards.js';
 import { newGame, apply, scoreHand } from '../public/js/engine.js';
-import { chooseMove, bestDiscard, cribEstimate, fromEngine, adapter, intOf } from '../public/js/ai.js';
+import { chooseMove, chooseMoveAsync, bestDiscard, cribEstimate, fromEngine, adapter, intOf } from '../public/js/ai.js';
 import { loadLevel, saveLevel } from '../public/js/card-table/ai/levels.js';
 import { playSeeded } from '../public/js/card-table/ai/arena.js';
 import { gameAdapter, strat, random } from './arena-helpers.js';
@@ -122,3 +122,66 @@ for (const [a, b, bar, sig] of bars) {
     if (sig) assert.ok(low > 0.5, `interval low ${low}`);
   });
 }
+
+test('the computer knows its own two crib cards and never the other player\'s, whoever deals', () => {
+  const dealers = new Set();
+  for (let n = 1; n <= 24; n += 1) {
+    let g = newGame({ seed: `crib-own-${n}` });
+    const dealt = g.hands.map((h) => h.map((c) => c.id));
+    while (g.phase === 'discard') g = apply(g, chooseMove(g, n % 2 ? 'medium' : 'easy', { seed: n }));
+    dealers.add(g.dealer);
+    const S = fromEngine(g);
+    for (const seat of [0, 1]) {
+      const threw = dealt[seat].filter((id) => !g.kept[seat].some((c) => c.id === id));
+      assert.equal(threw.length, 2);
+      const mine = S.thrown[seat].map((c) => all.find((card) => intOf(card) === c).id);
+      assert.deepEqual(mine.sort(), threw.sort(), `seat ${seat}, dealer ${g.dealer}`);
+      // the deal the search makes for the other hand never uses the seat's own crib cards, and may use the other two
+      const pool = new Set();
+      for (let k = 0; k < 200; k += 1) for (const c of adapter.determinize(S, seat, createRng(`own-${n}-${k}`)).hands[1 - seat]) pool.add(c);
+      for (const c of S.thrown[seat]) assert.ok(!pool.has(c), 'own crib card dealt to the opponent');
+      assert.ok(S.thrown[1 - seat].some((c) => pool.has(c)), 'the other crib cards are unseen, so they can be dealt');
+    }
+  }
+  assert.equal(dealers.size, 2, 'both dealers covered');
+});
+
+test('the move never depends on the other player\'s hidden hand or crib cards', () => {
+  let checked = 0;
+  for (let n = 1; n <= 12; n += 1) {
+    let g = toPlay(`hidden-${n}`);
+    for (let k = 0; k < n % 4 && g.phase === 'play'; k += 1) g = apply(g, chooseMove(g, 'medium'));
+    if (g.phase !== 'play') continue;
+    const seat = g.turn, opp = 1 - seat;
+    const cribAt = opp === 1 - g.dealer ? 0 : 2;
+    const hidden = new Set([...g.hands[opp], g.crib[cribAt], g.crib[cribAt + 1]].map((c) => c.id));
+    const spare = g.stock.filter((c) => c.id !== g.starter.id);
+    const h = structuredClone(g);
+    h.hands[opp] = h.hands[opp].map(() => spare.pop());
+    h.crib[cribAt] = spare.pop(); h.crib[cribAt + 1] = spare.pop();
+    assert.ok([...h.hands[opp], h.crib[cribAt]].every((c) => !hidden.has(c.id)));
+    const o = { seed: n, scale: 0.3, timed: false };
+    assert.deepEqual(chooseMove(h, 'hard', o), chooseMove(g, 'hard', o));
+    checked += 1;
+  }
+  assert.ok(checked >= 6);
+});
+
+test('the sliced browser search gives the same move as the one-piece search for a seed, and yields while it thinks', async () => {
+  let yields = 0, searched = 0;
+  const yieldTo = (fn) => { yields += 1; fn(); };
+  for (let n = 1; n <= 6; n += 1) {
+    let g = newGame({ seed: `sliced-${n}` });
+    for (let k = 0; k < 40 && g.winner === null; k += 1) {
+      if (g.phase === 'show') { g = apply(g, { type: 'next' }); continue; }
+      const o = { seed: `${n}-${k}`, scale: 0.25, timed: false };
+      const before = yields;
+      const move = await chooseMoveAsync(g, 'hard', { ...o, sliceMillis: 0, yieldTo });
+      assert.deepEqual(move, chooseMove(g, 'hard', o));
+      if (yields > before) searched += 1;
+      for (const level of ['easy', 'medium']) assert.deepEqual(await chooseMoveAsync(g, level, { ...o, yieldTo }), chooseMove(g, level, o));
+      g = apply(g, move);
+    }
+  }
+  assert.ok(searched > 10 && yields > searched * 50, `searches ${searched}, yields ${yields}`);
+});
