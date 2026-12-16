@@ -1,0 +1,40 @@
+// Skins: names only. Each skin renames the ten colour sets and their plots; set sizes, rents and card counts never change.
+// Each set is [set name, ...one name per plot]. Classic has no entry: it uses the names in cards-data.js.
+export const SKINS = [
+  { id: 'new-york', title: 'New York', group: 'Cities', sets: {
+    brick: ['Bronx', 'Fordham', 'Riverdale'],
+    sky: ['Upper West', 'Lincoln Square', 'Morningside', 'Manhattan Valley'],
+    moss: ['Central Park', 'Sheep Meadow', 'The Ramble', 'Great Lawn'],
+    plum: ['Harlem', 'Sugar Hill', 'Hamilton Heights', 'Strivers Row'],
+    sand: ['Midtown', 'Times Square', 'Hell’s Kitchen', 'Murray Hill', 'Turtle Bay'],
+    ink: ['Financial District', 'Wall Street', 'Battery Park'],
+    rose: ['Village', 'SoHo', 'Tribeca', 'Chelsea'],
+    teal: ['Waterfront', 'DUMBO', 'Red Hook', 'Brooklyn Heights'],
+    ember: ['Queens', 'Astoria', 'Flushing', 'Long Island City'],
+    frost: ['Coast', 'Coney Island', 'Rockaway', 'Brighton Beach', 'Sheepshead Bay'],
+  } },
+  { id: 'aurelian-reach', title: 'The Aurelian Reach', group: 'Worlds', sets: {
+    brick: ['Cinder Marches', 'Ashgate', 'Kilnmoor'],
+    sky: ['Windspire', 'Gullcrest', 'High Vane', 'Cloudhold'],
+    moss: ['Thornwood', 'Mossmere', 'Briarhollow', 'Fernreach'],
+    plum: ['Duskvale', 'Gloamwick', 'Nightbarrow', 'Violet Keep'],
+    sand: ['Sunscour Flats', 'Dunewatch', 'Saltwell', 'Brasshaven', 'Mirage Ford'],
+    ink: ['Inkdeep', 'Blackwater Hold', 'Hollow Crown'],
+    rose: ['Petal Courts', 'Rosemantle', 'Bloomgard', 'Silkbridge'],
+    teal: ['Tidereach', 'Coralmouth', 'Kelpharbour', 'Pearlstrand'],
+    ember: ['Forgeheart', 'Anvilrun', 'Emberfell', 'Slagmouth'],
+    frost: ['Rimewild', 'Glacier Gate', 'Hoarfrost', 'Icewater', 'Whitepeak'],
+  } },
+  { id: 'stadiums', title: 'Stadium Circuit', group: 'Stadiums', sets: {
+    brick: ['Old Grounds', 'Brickyard Field', 'Founders Oval'],
+    sky: ['Skyline Domes', 'Summit Dome', 'Lakeside Dome', 'Northgate Dome'],
+    moss: ['Ballparks', 'Riverside Ballpark', 'Meadow Park', 'Elm Street Park'],
+    plum: ['Arenas', 'Harbour Arena', 'Civic Arena', 'Union Hall'],
+    sand: ['Track and Field', 'Westside Track', 'Sandpit Stadium', 'Mile Oval', 'Relay Ground'],
+    ink: ['Night Bowls', 'Midnight Bowl', 'Lantern Bowl'],
+    rose: ['Courts', 'Centre Court', 'Garden Courts', 'Clay Court'],
+    teal: ['Aquatics', 'Bayview Pool', 'Diving Hall', 'Rowing Basin'],
+    ember: ['Speedways', 'Red Mile Speedway', 'Canyon Circuit', 'Kart Ring'],
+    frost: ['Ice Rinks', 'Glacier Rink', 'Polar Centre', 'Frostbite Hall', 'Curling House'],
+  } },
+];
