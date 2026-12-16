@@ -93,6 +93,38 @@ Every app's logo is a full-bleed tile in the app's own colour (the app's `favico
 - Contrast: every glyph colour keeps 3:1 against the tile in light and in dark, and the dark tile stands off the dark ground (1.25:1). A shape that sits on another shape, such as an outline, takes `class="x"` and is not measured. A cutout in the tile's own colour is not measured either.
 - `scripts/logo-tiles.test.mjs` enforces this for every app; `scripts/logo-known.json` lists apps not migrated yet and only shrinks. PNG icons (apple-touch, manifest, maskable) are light-only by nature and are not part of the dark variant.
 
+## Game colours (transit palette, 2026-12-15)
+
+Each game has one signature colour, picked like a transit map's line colours: bold, flat, saturated, and easy to tell from its neighbours on the hub at one, two and three columns (no two games within four places of each other in hub order share a hue family). The set is our own, not any agency's. One colour sets the hub card (`color` in `app.json`), the logo tile (`favicon.svg`, its `favicon-dark.svg` and PNGs) and `--f-accent` in the game's `styles.css`; change them together, then run `npm run build-registry`, `node scripts/prerender-games.mjs` (in `games/hub`), `npm run sync-logos` and `scripts/make-app-icons.mjs`. The text colour on it (`ink` in `app.json`, `--f-on-accent`) is white or near-black, whichever passes WCAG AA (4.5:1). The colour stays the same in dark mode; every colour stands off the dark ground #1B1A17 by 1.4:1 or more, and on the paper ground the 3px ink outline carries the edge.
+
+| Game | Colour | Text on it | Notes |
+|---|---|---|---|
+| Mafia Night | `#A3101D` crimson | white | unchanged; dark-by-design page keeps its gold accent |
+| Quest Night | `#17317E` navy | white | unchanged; in-game gold accent kept |
+| The Gilded Chamber | `#F07A22` orange | `#2A0606` | unchanged; in-game amber `#E39A01` kept |
+| The Odd Card | `#0E7A4B` forest | `#FFF7E6` | unchanged |
+| Clue Board | `#6B3FA0` violet | white | unchanged |
+| Code Breaker | `#FFC20E` yellow | `#1B1A17` | walnut logo tile; only the ring takes the colour |
+| Bluff Dice | `#9A5A2B` brown | white | |
+| Last Letter | `#3CC8E6` aqua | `#1B1A17` | |
+| Two Truths | `#00A651` emerald | `#1B1A17` | |
+| Table Questions | `#A77BF0` lavender | `#1B1A17` | dark logo tile; the card on it takes the colour |
+| Imposter Night | `#D81E78` magenta | white | |
+| Property Deal | `#FF6B4A` coral | `#1B1A17` | |
+| Eights Wild | `#1E46A8` cobalt | white | |
+| Whodunit grid | `#8CC63F` lime | `#1B1A17` | |
+| Word ladder | `#1FA2E1` sky | `#1B1A17` | |
+| Number path | `#FFE14D` lemon | `#1B1A17` | |
+| Rare answer | `#F37BB0` pink | `#1B1A17` | |
+| Four groups | `#9B2C8E` plum | white | cream glyph on the tile |
+| Hearts | `#C8102E` red | white | unchanged |
+| Spades | `#2858D6` blue | white | cream spade on the tile |
+| Gin Rummy | `#2DC08D` mint | `#1B1A17` | |
+| Cribbage | `#FF9E1B` tangerine | `#1B1A17` | |
+| Black Aces (hidden) | `#00A79D` teal | `#1B1A17` | hub card only |
+
+A new game takes an unused colour from the same flat, saturated family, or a clearly different shade of a used hue placed far from its twin in hub order.
+
 ## One left edge, one right edge
 
 The header, the page content and the footer all sit in the one container (`--f-maxw` / `--maxw`, `--f-margin` / `--margin` from each edge): the logo, the footer's Credits and the content start on its left edge; the help icon, "Made by hatethespurs" and the content end on its right. An app never sets its own `--f-maxw` or its own content width on a page under the top bar. A reading page (help, credits, 404) is one 40rem column that starts on the same left edge (`.f-textpage`, `.nk-textpage`, `.f-page--left`), never centred under a wider header. The logo tile and its gap to the title (8px) are the same in every app. `scripts/header-align.e2e.mjs` measures it in WebKit at 390, 768, 1280 and 1600 wide and fails past 1px; the logo's 2px ring sits outside its 32px box by design and is not counted.
