@@ -198,7 +198,7 @@ function scheduleBot() {
   botTimer = setTimeout(() => {
     if (!session || !isBotTurn()) { botTimer = null; return; }
     const t0 = performance.now();
-    const move = chooseMove(session.game, loadLevel(GAME_KEY));
+    const move = chooseMove(session.game, loadLevel(GAME_KEY), { seed: `${Date.now()}-${Math.random()}` });
     botTimer = setTimeout(() => {
       botTimer = null;
       if (!session || !isBotTurn()) return;
