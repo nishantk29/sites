@@ -38,7 +38,7 @@ Set `data-palette="<app>"` on `<html>` to get the same three as `--pal`, `--pal-
 
 ## Rules
 - Headings 700 (`--w-heavy`), labels 500, body 400, numbers 500 tabular. Upright, never italic. Tracking tightens as type grows. Body is 17px; 13px is for credits and legal lines only.
-- Outlines are 3px ink (`--line`). Corners are 4px. Shadows are hard offsets with no blur.
+- Outlines are 2px ink (`--line`). Corners are 4px. Shadows are hard offsets with no blur, on hover and press only. Every site stands on the warm paper (`--bg` #F4EFE6, `--surface` #FBF8F1, `--bg-alt` #EAE3D5).
 - One accent per page. Status colours appear only in charts, glyphs and short labels. Use `--st-*-text` for label colour (fills are not always 4.5:1).
 - One container and one grid: every section uses `.wrap` (and `.grid` when a column layout is needed) so they share a left edge.
 - No gradients on content, no pill badges, no emoji, no equal card grids for stats.

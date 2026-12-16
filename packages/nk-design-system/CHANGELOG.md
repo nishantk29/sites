@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- Thinner borders and a paper theme (owner ask 2026-12-16): outlines (`--line`, `--nk-border-w`) are 2px, the top bar is 58px (56px row and a 2px rule); the focus ring stays 3px. Every site moves from the cool white ground to the games' warm paper: `--bg` #F4EFE6, `--surface` #FBF8F1, `--bg-alt` #EAE3D5, `--fill` #E2D9C8, `--rule` #D8CFBE. The palettes' site sets are checked against the paper.
 - Logo tile: the top bar's app icon is one tile for every site: 32px, 7px corners, a 2px ring in the page ink (ink on paper, cream in dark). Replaces the dark-only 1.5px outline. Each site's `favicon.svg` is a full-bleed tile in the app's own colour and carries its dark colours in an `@media (prefers-color-scheme: dark)` block. `scripts/logo-tiles.test.mjs` checks 3:1 glyph-on-tile contrast in light and dark.
 
 ## 4.0.0 (2026-12-10)

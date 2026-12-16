@@ -9,8 +9,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Games keep the warm paper; sites sit on the cool ground (owner decision 2026-12-12), so their sets are checked against it.
-export const PAPER = '#f4efe6', SITE_PAPER = '#f6f7f9', INK = '#1b1a17', DARK = '#1b1a17', DARK_INK = '#f4efe6';
+// Games and sites stand on the same warm paper (owner ask 2026-12-16; the sites' cool ground of 2026-12-12 is gone).
+// SITE_PAPER stays as a name so the sites' sets are still checked against the ground they really sit on.
+export const PAPER = '#f4efe6', SITE_PAPER = PAPER, INK = '#1b1a17', DARK = '#1b1a17', DARK_INK = '#f4efe6';
 
 // Hues in OKLCH degrees: the 12 games about 30 degrees apart. Each site sits next to a light game, where its deeper fill stands apart.
 export const PALETTES = [

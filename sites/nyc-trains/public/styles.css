@@ -102,8 +102,8 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: var(--s3) var(--s2) var(--s1) var(--s4); position: sticky; top: 0; background: var(--surface); z-index: 1; }
 .sheet-head h2 { margin: 0; font-size: var(--fs-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); }
 .search { margin: var(--s2) var(--s4); }
-/* One focus ring: the 3px outline sits on the 3px border and replaces it, never a ring around the border. */
-.search .nk-search__input:focus-visible { outline: var(--line) solid var(--accent); outline-offset: calc(-1 * var(--line)); }
+/* One focus ring: the 3px outline sits over the 2px border and replaces it, never a ring around the border. */
+.search .nk-search__input:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .note { margin: 0 var(--s4) var(--s2); font-size: var(--fs-sub); color: var(--ink-2); }
 .results { list-style: none; margin: 0; padding: 0 var(--s2) var(--s4); }
 .pick-row { display: flex; flex-wrap: wrap; align-items: center; border-radius: var(--r-control); }
@@ -199,7 +199,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .near { grid-template-columns: auto 1fr auto; }
 .near-text { display: block; min-width: 0; }
 .near .pick-state { grid-column: 3; }
-.near-n { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink); }
+.near-n { width: 32px; height: 32px; border-radius: 50%; border: var(--line) solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-sub); font-weight: var(--w-heavy); color: var(--ink); }
 .near:disabled .near-n { color: var(--ink-3); border-color: var(--ink-3); }
 .near-d { color: var(--ink-2); }
 .pick-nearest { display: block; font-size: var(--fs-foot); font-weight: var(--w-heavy); color: var(--ink); }

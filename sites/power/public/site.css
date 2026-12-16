@@ -1,7 +1,7 @@
 /* Power, in the sites hub's look: the accent only on the hero card, and one outlined card per site.
    Phones get one column; from 740px the hero spans the top and the sites sit in a two-by-two grid that uses the width.
    The shared warm paper, page frame and spacing rhythm (--page-top, --section-gap, --card-gap, --card-pad) come from the
-   design system, as on every site; light and dark follow the system scheme. Surfaces have a 3px ink border, 4px corners and a hard offset shadow with no blur. */
+   design system, as on every site; light and dark follow the system scheme. Surfaces have a 2px ink border, 4px corners and no shadow at rest. */
 .page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top)}
 .page>main{display:grid;gap:var(--section-gap)}
 
@@ -74,7 +74,7 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 
 .inputs{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:var(--card-pad);background:var(--surface);
   border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.inputs .nk-field input,.inputs .nk-field select{height:52px;min-height:52px;border:3px solid var(--ink);border-radius:4px;color:var(--ink);font-family:inherit;width:100%;box-sizing:border-box}
+.inputs .nk-field input,.inputs .nk-field select{height:52px;min-height:52px;border:var(--line) solid var(--ink);border-radius:4px;color:var(--ink);font-family:inherit;width:100%;box-sizing:border-box}
 .inputs .nk-field input:disabled{opacity:.5}
 .inputs__note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);font-size:var(--fs-sub);color:var(--ink-2)}
 .result{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:var(--card-pad);background:var(--accent);color:var(--accent-ink);
