@@ -280,11 +280,11 @@ window.GAMES = [
     id: "feint", visible: false, kind: "game",
     name: "Feint",
     href: "https://feint.hatethespurs.com",
-    players: "2-8 players", min: 2, max: 8,
+    players: "2-6 players", min: 2, max: 6,
     situations: ["living-room"], styles: ["one-phone"],
     tag: "Claim any role. Call any lie.",
     about: "Claim any role. Call any lie.",
-    color: "#6B2D5C", ink: "#111113",
+    color: "#6B2D5C", ink: "#FFFFFF",
     mark: '<circle cx="24" cy="24" r="16"/>'
   }
 ];

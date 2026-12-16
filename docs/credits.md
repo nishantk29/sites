@@ -8,7 +8,6 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/code-duel`
 - `games/council-night`
 - `games/deduce`
-- `games/feint`
 - `games/four-groups`
 - `games/imposter-night`
 - `games/odd-card`
@@ -159,13 +158,13 @@ An original set of rules for a shedding card game for two to six players. The na
 
 Inspired by:
 
-- None recorded.
+- Claim-and-challenge bluffing card games (mechanics only: hidden roles, coins, challenges and blocks) (game)
 
 Reused code, fonts and data:
 
 - None.
 
-Game rules and code are original.
+Names, roles, wording and art are our own; mechanics are not copyright. The computer players use information-set Monte Carlo tree search (Cowling, Powley and Whitehouse, 2012), written by us.
 
 ## Four groups
 

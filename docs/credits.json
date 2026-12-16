@@ -5,7 +5,6 @@
   "games/code-duel",
   "games/council-night",
   "games/deduce",
-  "games/feint",
   "games/four-groups",
   "games/imposter-night",
   "games/odd-card",
@@ -248,9 +247,14 @@
   {
    "app": "games/feint",
    "title": "Feint",
-   "inspiredBy": [],
+   "inspiredBy": [
+    {
+     "name": "Claim-and-challenge bluffing card games (mechanics only: hidden roles, coins, challenges and blocks)",
+     "kind": "game"
+    }
+   ],
    "reusedCode": [],
-   "note": "Game rules and code are original."
+   "note": "Names, roles, wording and art are our own; mechanics are not copyright. The computer players use information-set Monte Carlo tree search (Cowling, Powley and Whitehouse, 2012), written by us."
   },
   {
    "app": "games/four-groups",
