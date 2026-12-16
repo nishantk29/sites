@@ -7,6 +7,7 @@ import { newGame, apply, legalMoves, viewFor, actorOf, rentFor, InvalidMove } fr
 import { computerMoveAsync } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { COLOURS, ACTION_NAMES, HAND_LIMIT, PLAYS_PER_TURN, PLOT_VALUE } from './cards-data.js';
+import { SKIN_CHOICES, DEFAULT_SKIN, isSkin, loadSkin, saveSkin, cardName, setName } from './skins.js';
 
 const app = document.getElementById('app');
 const saved = savedGame({ key: 'property-deal', version: 1 });
@@ -26,6 +27,9 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 const level = () => loadLevel('property-deal');
+// Skins rename sets and plots on screen only; the engine and the computer players see the same cards in every skin.
+const nm = (card) => cardName(card, session?.skin);
+const sn = (colour) => setName(colour, session?.skin);
 const btn = (label, onclick, kind = 'primary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${kind} pd-btn`, onclick, ...extra }, label);
 
 const stack = backStack({ onBack: (depth, screen) => show(depth === 0 ? 'home' : screen || 'home') });
@@ -34,16 +38,17 @@ guardLeave({ inProgress: () => session !== null && !session.game.over });
 const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { newRound: 'New game', end: 'End game' } };
 
 function persist() {
-  if (session) saved.save({ game: session.game, mode: session.mode, names: session.names, shownFor: null });
+  if (session) saved.save({ game: session.game, mode: session.mode, names: session.names, skin: session.skin, shownFor: null });
 }
 
-function startGame(mode, names) {
+function startGame(mode, names, skin = DEFAULT_SKIN) {
   saved.clear();
   const seed = `${Date.now()}`;
   const list = mode === 'bot' ? ['You', ...names] : names;
   session = {
     game: newGame({ names: list, seed }),
     mode,
+    skin,
     names: list,
     humans: mode === 'bot' ? [0] : list.map((_, i) => i),
     shownFor: null,
@@ -57,7 +62,7 @@ function startGame(mode, names) {
 function resumeGame() {
   const rec = saved.load();
   if (!rec || !rec.game) return go('home');
-  session = { game: rec.game, mode: rec.mode, names: rec.names, humans: rec.mode === 'bot' ? [0] : rec.names.map((_, i) => i), shownFor: null, message: '', ...freshUi() };
+  session = { game: rec.game, mode: rec.mode, names: rec.names, skin: isSkin(rec.skin) ? rec.skin : DEFAULT_SKIN, humans: rec.mode === 'bot' ? [0] : rec.names.map((_, i) => i), shownFor: null, message: '', ...freshUi() };
   go('play');
 }
 
@@ -98,6 +103,22 @@ function paintLevels(box) {
 }
 
 const levelBox = () => { const box = h('div', { class: 'pd-level' }); paintLevels(box); return box; };
+
+// Skin: one list on the setup screen (too many for a row of buttons), grouped, remembered on this device for every mode.
+// A line under it shows three of the skin's names, so the pick is clear before the deal.
+function skinBox() {
+  const preview = h('p', { class: 'f-text pd-skin__preview', 'aria-live': 'polite' });
+  const groups = [...new Set(SKIN_CHOICES.map((s) => s.group))];
+  const select = h('select', { id: 'pd-skin', class: 'pd-select', 'aria-describedby': 'pd-skin-preview' },
+    ...groups.map((g) => h('optgroup', { label: g }, ...SKIN_CHOICES.filter((s) => s.group === g).map((s) => h('option', { value: s.id }, s.title)))));
+  select.value = loadSkin();
+  preview.id = 'pd-skin-preview';
+  const paint = () => { preview.textContent = `Sets like ${['brick', 'sand', 'frost'].map((c) => setName(c, select.value)).join(', ')}.`; };
+  select.addEventListener('change', () => { saveSkin(select.value); paint(); });
+  paint();
+  return h('div', { class: 'pd-level pd-skin' },
+    h('label', { class: 'f-text pd-level__label', for: 'pd-skin' }, 'Skin'), select, preview);
+}
 
 const screens = {
   home: () => {
@@ -148,10 +169,11 @@ const screens = {
       modeButtons,
       h('label', { class: 'pd-field' }, h('span', { class: 'f-text' }, 'How many seats'), count),
       names,
+      skinBox(),
       levelBox(),
       btn('Deal the cards', () => {
         const clean = inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`);
-        startGame(mode, clean);
+        startGame(mode, clean, loadSkin());
       }));
   },
 
@@ -205,7 +227,7 @@ function face(card, { selected = false, pressed = null, onclick = null, extra = 
     const b = colours[1] ?? colours[0];
     band = { a: HEX[a], b: HEX[b], fg: fgFor(HEX[a]) };
     letter = card.kind === 'wild' ? 'W' : LETTER[a];
-    label = card.kind === 'wild' ? 'Wild' : 'Plot';
+    label = card.kind === 'wild' ? 'Wild' : (session?.skin && session.skin !== DEFAULT_SKIN ? sn(a) : 'Plot');
   } else if (card.kind === 'money') {
     band = { a: '#2B3150', b: '#2B3150', fg: '#FFFFFF' };
     letter = String(card.value);
@@ -225,14 +247,14 @@ function face(card, { selected = false, pressed = null, onclick = null, extra = 
   }
   const kindPattern = card.kind === 'plot' ? patternOf(colours[0]) : (card.kind === 'wild' || card.kind === 'toll') ? 'pd-pat-stripes' : '';
   const amount = card.kind === 'plot' || card.kind === 'wild' ? `Worth ${card.value ?? 2}` : '';
-  const attrs = { type: 'button', class: `pd-face pd-face--${card.kind}${selected ? ' pd-face--selected' : ''}`, 'aria-label': `${card.name}${amount ? `, ${amount}` : ''}` };
+  const attrs = { type: 'button', class: `pd-face pd-face--${card.kind}${selected ? ' pd-face--selected' : ''}`, 'aria-label': `${nm(card)}${amount ? `, ${amount}` : ''}` };
   if (pressed !== null) attrs['aria-pressed'] = String(pressed);
   if (onclick) attrs.onclick = onclick;
   const bandEl = h('span', { class: `pd-band ${kindPattern}`, style: `--a:${band.a};--b:${band.b};--fg:${band.fg}`, 'aria-hidden': 'true' },
     h('span', { class: 'pd-letter' }, letter));
   return h('button', attrs, bandEl,
     h('span', { class: 'pd-face__kind' }, label),
-    h('span', { class: 'pd-face__name' }, card.name),
+    h('span', { class: 'pd-face__name' }, nm(card)),
     amount ? h('span', { class: 'pd-face__amount' }, amount) : null,
     extra);
 }
@@ -285,8 +307,9 @@ function trackerFor(p) {
     const size = COLOURS[c].size;
     const full = plots >= size;
     const dots = Array.from({ length: size }, (_, i) => h('span', { class: `pd-dot${i < plots ? ' pd-dot--on' : ''}`, 'aria-hidden': 'true' }));
-    return h('span', { class: `pd-mini${full ? ' pd-mini--full' : ''}`, 'aria-label': `${COLOURS[c].name} ${plots} of ${size}${full ? ', full' : ''}${built ? ', built' : ''}` },
+    return h('span', { class: `pd-mini${full ? ' pd-mini--full' : ''}`, 'aria-label': `${sn(c)} ${plots} of ${size}${full ? ', full' : ''}${built ? ', built' : ''}` },
       h('span', { class: 'pd-mini__letter', style: `--band:${HEX[c]};--fg:${luminous(HEX[c]) > 0.35 ? '#111113' : '#FFFFFF'}`, 'aria-hidden': 'true' }, LETTER[c]),
+      h('span', { class: 'pd-mini__name' }, sn(c)),
       h('span', { class: 'pd-dots' }, ...dots),
       h('span', { class: 'pd-mini__count' }, `${plots}/${size}${built ? ' +' : ''}`));
   }));
@@ -323,9 +346,9 @@ function actionBar(seat) {
   if (!card) {
     bar.append(h('p', { class: 'f-text pd-bar__hint' }, 'Tap a card to choose what to do with it.'));
   } else if (!options.length) {
-    bar.append(h('p', { class: 'f-text pd-bar__hint' }, `${card.name} cannot be played right now.`));
+    bar.append(h('p', { class: 'f-text pd-bar__hint' }, `${nm(card)} cannot be played right now.`));
   } else {
-    bar.append(h('p', { class: 'f-text pd-bar__hint' }, `${card.name}:`));
+    bar.append(h('p', { class: 'f-text pd-bar__hint' }, `${nm(card)}:`));
     const row = h('div', { class: 'pd-options' });
     for (const m of options.slice(0, 12)) row.append(btn(moveLabel(m, g), () => { session.selected = null; dispatch(m); }, 'secondary'));
     if (options.length > 12) row.append(h('p', { class: 'f-text' }, `${options.length - 12} more choices: pick a different target from the list.`));
@@ -385,7 +408,7 @@ function responsePanel(seat) {
         if (picked.has(a.id)) picked.delete(a.id); else picked.add(a.id);
         b.setAttribute('aria-pressed', String(picked.has(a.id)));
         sync();
-      } }, a.card.kind === 'money' ? `${a.card.value} million` : a.card.name);
+      } }, a.card.kind === 'money' ? `${a.card.value} million` : nm(a.card));
       list.append(b);
     }
     sync();
@@ -399,7 +422,7 @@ function responsePanel(seat) {
 
 function cardLabel(id) {
   const card = [...session.game.players.flatMap((p) => p.hand), ...session.game.discard].find((c) => c.id === id);
-  return card ? card.name : 'a card';
+  return card ? nm(card) : 'a card';
 }
 
 function moveLabel(m, g) {
@@ -409,22 +432,22 @@ function moveLabel(m, g) {
   switch (m.type) {
     case 'bank': return `Bank ${card.value} million`;
     case 'play':
-      return card.kind === 'building' ? `Build on ${COLOURS[m.colour].name}` : `Add to ${COLOURS[m.colour].name}`;
+      return card.kind === 'building' ? `Build on ${sn(m.colour)}` : `Add to ${sn(m.colour)}`;
     case 'act': {
-      if (card.kind === 'toll') return `Collect ${COLOURS[m.arg.colour].name} rent (${rentFor(me, m.arg.colour) * (g.double ? 2 : 1)})`;
+      if (card.kind === 'toll') return `Collect ${sn(m.arg.colour)} rent (${rentFor(me, m.arg.colour) * (g.double ? 2 : 1)})`;
       switch (card.action) {
         case 'pocket': return 'Draw two';
         case 'twice': return 'Double your next toll';
         case 'party': return 'Block Party: each pays 2';
         case 'gift': return `Gift Round: ${name(m.arg.seat)} pays 3`;
-        case 'takeover': return `Take ${COLOURS[m.arg.colour].name} from ${name(m.arg.seat)}`;
+        case 'takeover': return `Take ${sn(m.arg.colour)} from ${name(m.arg.seat)}`;
         case 'pickpocket': {
           const piece = g.players[m.arg.seat].pieces.find((x) => x.card.id === m.arg.piece);
-          return `Take ${piece ? piece.card.name : 'a plot'} from ${name(m.arg.seat)}`;
+          return `Take ${piece ? nm(piece.card) : 'a plot'} from ${name(m.arg.seat)}`;
         }
         case 'switch': {
           const theirs = g.players[m.arg.seat].pieces.find((x) => x.card.id === m.arg.theirs);
-          return `Swap with ${name(m.arg.seat)}'s ${theirs ? theirs.card.name : 'plot'}`;
+          return `Swap with ${name(m.arg.seat)}'s ${theirs ? nm(theirs.card) : 'plot'}`;
         }
         default: return ACTION_NAMES[card.action] ?? 'Play';
       }
