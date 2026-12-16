@@ -143,6 +143,9 @@ const screens = {
   },
 };
 
+// The log names the human "You" against the computers: keep it grammatical mid-sentence ("Ada offered you ...", "for your clay").
+const lastLine = (g) => g.log[g.log.length - 1].replace(/(\S) You's/g, '$1 your').replace(/(\S) You\b/g, '$1 you');
+
 // ---------- curtain ----------
 
 function whyTurn(seat) {
@@ -159,7 +162,7 @@ function curtainScreen(seat) {
       h('p', { class: 'ws-eyebrow' }, 'Pass the phone'),
       h('h1', { class: 'ws-h1' }, `Hand to ${g.names[seat]}`),
       h('p', { class: 'f-text' }, `${whyTurn(seat)} Everyone else look away.`),
-      g.log.length ? h('p', { class: 'ws-last', role: 'status' }, g.log[g.log.length - 1]) : null,
+      g.log.length ? h('p', { class: 'ws-last', role: 'status' }, lastLine(g)) : null,
       btn(`I am ${g.names[seat]}, show my cards`, () => { session.shownFor = seat; draw(); })));
 }
 
@@ -277,7 +280,7 @@ function actionPanel(seat) {
     h('p', { class: 'ws-hint', role: 'status' }, builds ? 'Tap a lit card in the market to build it.' : 'Nothing to build yet. Swap or trade with the bank, then end your turn.'),
     h('div', { class: 'ws-row2' },
       btn(g.traded ? 'Swapped this turn' : 'Swap a card', () => { session.sheet = 'swap'; draw(); }, 'secondary', { disabled: canSwap ? null : true }),
-      btn(g.banked ? 'Banked this turn' : rate ? `Bank trade ${rate} for 1` : 'Bank trade (needs a Trail)', () => { session.sheet = 'bank'; draw(); }, 'secondary', { disabled: canBank ? null : true })),
+      btn(g.banked ? 'Banked this turn' : rate ? `Bank ${rate} for 1` : 'Bank (needs a Trail)', () => { session.sheet = 'bank'; draw(); }, 'secondary', { disabled: canBank ? null : true })),
     btn('End turn', () => dispatch({ type: 'end' })));
 }
 
@@ -345,12 +348,12 @@ function tableScreen() {
     h('div', { class: 'ws-layout' },
       h('div', { class: 'ws-centre' },
         h('h1', { class: 'ws-h1 ws-turn' }, heading),
-        g.log.length ? h('p', { class: 'ws-last', role: 'status' }, g.log[g.log.length - 1]) : null,
+        g.log.length ? h('p', { class: 'ws-last', role: 'status' }, lastLine(g)) : null,
         eventNote(),
         market(seat, live),
         playerList()),
       h('div', { class: 'ws-mine' },
-        h('h2', { class: 'ws-h2' }, session.mode === 'bot' ? 'Your hand' : `${g.names[seat]}'s hand`, h('span', { class: 'ws-sub' }, ` ${handSize(p.hand)} cards, limit ${handLimit(p)}`)),
+        h('h2', { class: 'ws-h2' }, session.mode === 'bot' ? 'Your hand' : `${g.names[seat]}'s hand`, h('span', { class: 'ws-sub' }, ` ${plural(handSize(p.hand), 'card')}, limit ${handLimit(p)}`)),
         h('ul', { class: 'ws-hand', 'aria-label': 'Your cards' }, ...RESOURCES.map((r) => resourceTile(r, p.hand[r]))),
         session.message ? h('p', { class: 'ws-message', role: 'alert' }, session.message) : null,
         panel)));

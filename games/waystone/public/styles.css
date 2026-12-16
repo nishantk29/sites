@@ -32,7 +32,7 @@
    dark line work, so the icons read the same in light and dark. */
 .ws-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none}
 .ws-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
-.ws-btn:hover:not(:disabled){box-shadow:4px 4px 0 var(--f-ink)}
+@media (hover:hover){.ws-btn:hover:not(:disabled){box-shadow:4px 4px 0 var(--f-ink)}}
 .ws-btn.f-btn:disabled{background:transparent;color:var(--f-ink);border:3px dashed var(--f-ink);opacity:1;cursor:not-allowed;box-shadow:none}
 .ws-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
 .ws-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
@@ -42,7 +42,7 @@
 .ws-input{min-height:52px;height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
 .ws-row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
 .ws-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
-.ws-row2 .ws-btn,.ws-row3 .ws-btn{padding:0 var(--f-s2)}
+.ws-row2 .ws-btn,.ws-row3 .ws-btn{padding:var(--f-s2);line-height:1.15;overflow-wrap:anywhere}
 .ws-names,.ws-level{display:grid;gap:var(--f-s3)}
 .ws-hint,.ws-last,.ws-message,.ws-event{margin:0;font-size:17px;line-height:1.35}
 .ws-last{font-weight:700}
@@ -66,7 +66,7 @@
 .ws-stepbtn{min-width:44px;min-height:44px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:20px;font-weight:700;cursor:pointer;padding:0}
 .ws-stepbtn:disabled{border-style:dashed;cursor:not-allowed}
 .ws-step__n{font-size:17px;font-weight:700;min-width:1ch}
-.ws-hand--pick{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.ws-hand--pick{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
 
 /* the market: building cards; one you can afford is a lit button */
 .ws-market{display:grid;gap:var(--f-s3)}
@@ -74,7 +74,7 @@
 .ws-bcard{display:grid;justify-items:center;align-content:start;gap:var(--f-s1);padding:var(--f-s3) var(--f-s2);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface);color:var(--f-ink);font:inherit;text-align:center;min-width:0;min-height:44px}
 .ws-bcard--capital{border-style:double;border-width:5px}
 button.ws-bcard{cursor:pointer;background:var(--f-accent);color:var(--f-on-accent)}
-button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}
+@media (hover:hover){button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}}
 .ws-bicon{width:40px;height:40px}
 .ws-bname{font-size:17px;font-weight:700}
 .ws-bnote{font-size:15px;line-height:1.25}
@@ -121,6 +121,11 @@ button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}
   .ws-hand{grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s1)}
   .ws-res__name{display:none}
   .ws-res .ws-icon{width:36px;height:36px}
+  /* the card chooser is a list on a phone: one row per resource, with the stepper on the right */
+  .ws-hand--pick{grid-template-columns:1fr;gap:var(--f-s2)}
+  .ws-hand--pick .ws-res{grid-template-columns:44px 1fr 2ch auto;justify-items:start;align-items:center;gap:var(--f-s2);padding:var(--f-s2)}
+  .ws-hand--pick .ws-res__name{display:block;text-align:left}
+  .ws-hand--pick .ws-res__n{text-align:right;justify-self:end}
 }
 @media (min-width:30rem){
   .ws-market__row{grid-template-columns:repeat(6,minmax(0,1fr))}

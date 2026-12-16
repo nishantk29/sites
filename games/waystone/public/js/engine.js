@@ -357,7 +357,7 @@ export function apply(state, move) {
     if (handSize(s.players[to].hand) === 0) fail(`${s.names[to]} has no cards`);
     s.traded = true;
     s.offer = { from: seat, to, give: move.give, take: move.take };
-    say(s, `${who} offers ${s.names[to]} 1 ${move.give} for 1 ${move.take}.`);
+    say(s, `${who} offered ${s.names[to]} 1 ${move.give} for 1 ${move.take}.`);
     return s;
   }
   return fail('That move is not allowed now');
