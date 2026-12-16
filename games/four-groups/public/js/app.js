@@ -165,6 +165,29 @@ function colsNow() {
   return grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 4;
 }
 
+// A word of seven or more letters (or a long phrase) takes the smaller text size, so it fits a tile on a 4x4 board.
+const longWord = (text) => text.length > 12 || text.split(/\s+/).some((w) => w.length >= 7);
+
+// On a phone a 4x4 tile is about 70px wide. A word that is still wider than its tile at the CSS size is shrunk to fit
+// on one line (down to MIN_FIT px, owner ask 2026-12-15: "auto-shrink long words") instead of breaking mid-word.
+const MIN_FIT = 12;
+function fitTiles() {
+  for (const tile of document.querySelectorAll('.fg-tile')) {
+    tile.style.fontSize = '';
+    const cs = getComputedStyle(tile);
+    const room = tile.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit';
+    tile.append(probe);
+    let widest = 0;
+    for (const w of tile.firstChild.textContent.split(/\s+/)) { probe.textContent = w; widest = Math.max(widest, probe.getBoundingClientRect().width); }
+    probe.remove();
+    const base = parseFloat(cs.fontSize);
+    if (widest > room) tile.style.fontSize = `${Math.max(MIN_FIT, Math.floor(base * (room - 2) / widest * 0.97 * 10) / 10)}px`;
+  }
+}
+addEventListener('resize', () => requestAnimationFrame(fitTiles));
+
 function board() {
   const { game, puzzle, picked } = play;
   const rows = [...game.solved].sort((a, b) => a - b).map(groupRow); // rows run Easy to Tricky, whatever order they were solved in
@@ -172,7 +195,7 @@ function board() {
     const t = puzzle.tiles[id];
     const on = picked.includes(id);
     return h('button', {
-      type: 'button', class: 'fg-tile' + (on ? ' is-on' : '') + (play.wrong?.includes(id) ? ' is-wrong' : ''),
+      type: 'button', class: 'fg-tile' + (longWord(t.text) ? ' is-long' : '') + (on ? ' is-on' : '') + (play.wrong?.includes(id) ? ' is-wrong' : ''),
       'aria-pressed': on ? 'true' : 'false', 'data-tile': id, tabindex: id === focusTile ? '0' : '-1',
       onclick: () => toggle(id),
       onkeydown: (e) => {
@@ -267,6 +290,7 @@ function show(name) {
   const was = document.activeElement;
   const keep = was?.dataset?.tile ? `[data-tile="${was.dataset.tile}"]` : was?.dataset?.focus ? `[data-focus="${was.dataset.focus}"]` : null;
   app.replaceChildren(screens[name]());
+  if (name === 'play') fitTiles();
   if (name === 'home') window.scrollTo(0, 0);
   const again = keep && document.querySelector(keep);
   if (again && !again.disabled) again.focus({ preventScroll: true });

@@ -117,6 +117,7 @@ function undo() {
 }
 
 function restart() {
+  if (state.solved) return; // a solved puzzle stays solved; New practice puzzle is in the menu
   state.marks = Array(25).fill(null);
   state.history = null;
   state.checks = 0;
@@ -177,7 +178,6 @@ const screens = {
     const picks = h('div', { class: 'wd-picks', role: 'radiogroup', 'aria-label': 'Suspect to place' });
     puzzle.names.forEach((n, i) => picks.append(h('button', {
       type: 'button', class: 'f-btn f-btn--secondary wd-pick', role: 'radio', 'aria-checked': state.pick === i ? 'true' : 'false',
-      'aria-pressed': state.pick === i ? 'true' : 'false',
       onclick: () => { state.pick = i; persist(); show('play'); },
     }, `${n[0]} · ${n}`)));
     const legend = h('ul', { class: 'wd-rooms', 'aria-label': 'Rooms' }, puzzle.roomNames.map((name, i) => h('li', { 'data-room': i }, h('span', { class: 'wd-letter', 'aria-hidden': 'true' }, ROOM_LETTERS[i]), ` ${name}`)));
@@ -185,7 +185,7 @@ const screens = {
     const actions = h('div', { class: 'wd-actions' },
       h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: check, disabled: state.solved || null }, 'Check'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: undo, disabled: !state.history || state.solved || null }, 'Undo'),
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: restart }, 'Restart'));
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: restart, disabled: state.solved || null }, 'Restart'));
     const shareBox = state.shareText ? h('pre', { class: 'wd-share', tabindex: '0' }, state.shareText) : null;
     // Solved: the result and Share sit at the top of the screen, above the board, so they are in view without scrolling.
     const done = state.solved

@@ -85,6 +85,7 @@
 .pd-tracker{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .pd-mini{display:inline-flex;align-items:center;gap:var(--f-s1);font-size:15px;border:2px solid var(--f-ink);border-radius:4px;padding:var(--f-s1) var(--f-s1) var(--f-s1) var(--f-s1);background:var(--pd-paper)}
 .pd-mini--full{font-weight:800}
+.pd-mini__name{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pd-mini__letter{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:2px;background:var(--band);color:var(--fg);font-weight:900;font-size:15px}
 .pd-dots{display:inline-flex;gap:var(--f-s1)}
 .pd-dot{width:8px;height:8px;border:1.5px solid var(--f-ink);border-radius:1px}
@@ -128,3 +129,4 @@
 .pd-level__label{margin:0;font-weight:600}
 .pd-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
 .pd-level__row .pd-btn{padding:0 var(--f-s2)}
+.pd-skin__preview{margin:0;color:var(--f-ink)}
