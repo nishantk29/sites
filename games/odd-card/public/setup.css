@@ -60,7 +60,7 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 /* presets */
 .presets{list-style:none;padding:0;margin:0}
 .pre{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px var(--f-s3);padding:var(--f-s4) 0;border-bottom:1px solid var(--divider)}
-.pre-btn{display:contents;text-align:left;color:inherit}
+.pre .pre-row{display:contents;text-align:left;color:inherit;font:inherit;padding:0;min-height:0;background:none;border:0}
 .pre .disp{font-size:var(--f-fs-h3);grid-column:1;text-align:left}
 .pre .vibe{grid-column:1/-1;font-size:var(--f-fs-small);color:var(--tint)}
 .pre .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--f-s3);align-items:center;font-size:var(--f-fs-small);color:var(--tint)}
