@@ -88,7 +88,7 @@ function dispatch(move) {
 
 // ---------- screens ----------
 
-// Computer level: three buttons on the home screen, remembered for next time.
+// Computer level: three buttons on the setup screen (home holds no settings), remembered for next time.
 function paintLevels(box) {
   const now = level();
   box.replaceChildren(
@@ -97,6 +97,8 @@ function paintLevels(box) {
       ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('property-deal', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
 }
 
+const levelBox = () => { const box = h('div', { class: 'pd-level' }); paintLevels(box); return box; };
+
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
@@ -104,11 +106,9 @@ const screens = {
       title: 'Property Deal',
       tagline: 'Collect sets, pay rent, steal a set, win with three.',
       players: 'For 2 to 5 players, or you and the computer',
-      setup: '<div class="pd-level" id="level"></div>',
       primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
-    paintLevels(main.querySelector('#level'));
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
     return main;
@@ -148,6 +148,7 @@ const screens = {
       modeButtons,
       h('label', { class: 'pd-field' }, h('span', { class: 'f-text' }, 'How many seats'), count),
       names,
+      levelBox(),
       btn('Deal the cards', () => {
         const clean = inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`);
         startGame(mode, clean);

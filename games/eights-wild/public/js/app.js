@@ -83,7 +83,7 @@ const needsCurtain = () => session.mode === 'pass' && session.game.phase === 'pl
 
 // ---------- screens ----------
 
-// Computer level: three buttons on the home screen, remembered for next time.
+// Computer level: three buttons on the setup screen (home holds no settings), remembered for next time.
 function paintLevels(box) {
   const now = level();
   box.replaceChildren(
@@ -92,6 +92,8 @@ function paintLevels(box) {
       ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('eights-wild', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
 }
 
+const levelBox = () => { const box = h('div', { class: 'ew-level' }); paintLevels(box); return box; };
+
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
@@ -99,11 +101,9 @@ const screens = {
       title: 'Eights Wild',
       tagline: 'Match the suit or the rank. Eights are wild.',
       players: `For ${MIN_PLAYERS} to ${MAX_PLAYERS} players, or you and the computer`,
-      setup: '<div class="ew-level" id="level"></div>',
       primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
-    paintLevels(main.querySelector('#level'));
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
     return main;
@@ -142,6 +142,7 @@ const screens = {
       modeRow,
       h('label', { class: 'ew-field' }, h('span', { class: 'f-text' }, 'How many seats'), count),
       names,
+      levelBox(),
       btn('Deal the cards', () => startGame(mode, inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`))));
   },
 

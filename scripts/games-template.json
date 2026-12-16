@@ -30,12 +30,6 @@
       "js: save-resume",
       "public/styles.css: control-height",
       "public/styles.css: type-scale"
-    ],
-    "games/eights-wild": [
-      "js: home-form"
-    ],
-    "games/property-deal": [
-      "js: home-form"
     ]
   }
 }
