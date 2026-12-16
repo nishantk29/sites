@@ -10,7 +10,7 @@
 //   Cribbage has no muggins in this game: hands are scored for you, so there is nothing to claim.
 // Algorithm reference: Cowling, Powley and Whitehouse, "Information Set Monte Carlo Tree Search" (2012).
 import { standardDeck, makeCard, RANKS, SUITS, createRng } from './card-table/cards.js';
-import { search } from './card-table/ai/ismcts.js';
+import { search, createSearch } from './card-table/ai/ismcts.js';
 import { levelConfig } from './card-table/ai/levels.js';
 import { scoreHand, scorePlay, chooseDiscard as simpleDiscard, botMove, legalPlays, LIMIT } from './engine.js';
 
@@ -156,27 +156,48 @@ export function pegPolicy(S) {
 }
 
 // ---------- engine glue ----------
-// The move for the computer (g.turn) at a level. `seed` fixes the result; scale/timed are for tests.
-export function chooseMove(g, level = 'hard', { seed = 1, rng = createRng(`crib-ai-${seed}`), scale = 1, timed = true } = {}) {
+// Everything up to the search: either the move itself ({ move }), or the search to run and how to read its answer.
+function prepare(g, level, { seed = 1, rng = createRng(`crib-ai-${seed}`), scale = 1, timed = true } = {}) {
   const cfg = levelConfig(level);
+  const done = (move) => ({ move });
   if (g.phase === 'discard') {
     const hand = g.hands[g.turn];
-    if (cfg.noise && rng() < cfg.noise * EASY_SLIP) { const a = Math.floor(rng() * hand.length); let b = Math.floor(rng() * (hand.length - 1)); if (b >= a) b += 1; return { type: 'discard', ids: [hand[a].id, hand[b].id] }; }
-    if (!cfg.useSearch) return botMove(g);
-    return { type: 'discard', ids: bestDiscard(hand, g.turn === g.dealer, { crib: level === 'hard' }).ids };
+    if (cfg.noise && rng() < cfg.noise * EASY_SLIP) { const a = Math.floor(rng() * hand.length); let b = Math.floor(rng() * (hand.length - 1)); if (b >= a) b += 1; return done({ type: 'discard', ids: [hand[a].id, hand[b].id] }); }
+    if (!cfg.useSearch) return done(botMove(g));
+    return done({ type: 'discard', ids: bestDiscard(hand, g.turn === g.dealer, { crib: level === 'hard' }).ids });
   }
-  if (g.phase !== 'play') return botMove(g);
+  if (g.phase !== 'play') return done(botMove(g));
   const plays = legalPlays(g, g.turn);
-  if (cfg.noise && rng() < cfg.noise * EASY_SLIP) return { type: 'play', id: plays[Math.floor(rng() * plays.length)].id };
-  if (!cfg.useSearch) return botMove(g);
+  if (cfg.noise && rng() < cfg.noise * EASY_SLIP) return done({ type: 'play', id: plays[Math.floor(rng() * plays.length)].id });
+  if (!cfg.useSearch) return done(botMove(g));
   const S = fromEngine(g);
-  if (level === 'medium') return { type: 'play', id: CARD[pegPolicy(S).c].id };
-  if (plays.length === 1) return { type: 'play', id: plays[0].id };
-  const r = search(adapter, S, {
-    iterations: Math.max(1, Math.round(cfg.iterations * scale)), maxMillis: timed ? cfg.maxMillis : Infinity,
-    seed: Math.floor(rng() * 2 ** 31), rolloutPolicy: (s) => pegPolicy(s),
-  });
-  return { type: 'play', id: CARD[r.move.c].id };
+  if (level === 'medium') return done({ type: 'play', id: CARD[pegPolicy(S).c].id });
+  if (plays.length === 1) return done({ type: 'play', id: plays[0].id });
+  return {
+    state: S,
+    opts: {
+      iterations: Math.max(1, Math.round(cfg.iterations * scale)), maxMillis: timed ? cfg.maxMillis : Infinity,
+      seed: Math.floor(rng() * 2 ** 31), rolloutPolicy: (s) => pegPolicy(s),
+    },
+    toMove: (r) => ({ type: 'play', id: CARD[r.move.c].id }),
+  };
+}
+
+// The move for the computer (g.turn) at a level. `seed` fixes the result; scale/timed are for tests. Synchronous: Node and tests.
+export function chooseMove(g, level = 'hard', opts = {}) {
+  const p = prepare(g, level, opts);
+  return p.move || p.toMove(search(adapter, p.state, p.opts));
+}
+
+// The same choice for the browser: the one search runs in slices of about 40 ms with a yield between them, so the page never
+// freezes while the computer thinks. It is the same tree and the same random stream as chooseMove, so with `timed: false`
+// (an iteration limit) the two give the same move for the same seed.
+export async function chooseMoveAsync(g, level = 'hard', { yieldTo = (fn) => setTimeout(fn, 0), sliceMillis = 40, ...opts } = {}) {
+  const p = prepare(g, level, opts);
+  if (p.move) return p.move;
+  const s = createSearch(adapter, p.state, p.opts);
+  while (!s.step(sliceMillis)) await new Promise((res) => yieldTo(res));
+  return p.toMove(s.result());
 }
 
 export { intOf, simpleDiscard, standardDeck };

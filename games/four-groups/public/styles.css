@@ -50,9 +50,12 @@
 .fg-group__words{font-size:17px;line-height:1.4;overflow-wrap:anywhere;margin-top:var(--f-s1)}
 .fg-shape{flex:none;width:20px;height:20px;fill:var(--fg-on-tier);stroke:var(--fg-on-tier);stroke-width:2}
 
-/* The sixteen words: two columns on a phone so longer words fit at 15px or more, four from 36rem. */
-.fg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
-.fg-tile{min-height:56px;padding:var(--f-s2);box-sizing:border-box;font:700 17px/1.2 var(--f-ui-font);text-align:center;overflow-wrap:anywhere;color:var(--f-ink);background:var(--f-surface,var(--f-bg));border:3px solid var(--f-ink);border-radius:4px;cursor:pointer;touch-action:manipulation}
+/* The sixteen words: always a 4x4 board, phones included (Nishant, 2026-12-15). On a phone a tile is about 70px wide, so
+   the text uses the smallest scale step (15px) and tight padding, words with seven or more letters get .is-long (15px
+   everywhere), and a word that still does not fit breaks with a hyphen rather than spilling out of its tile. */
+.fg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s1)}
+.fg-tile{min-width:0;min-height:64px;aspect-ratio:1;letter-spacing:-0.01em;padding:var(--f-s1);box-sizing:border-box;font:700 15px/1.15 var(--f-ui-font);text-align:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;word-break:normal;color:var(--f-ink);background:var(--f-surface,var(--f-bg));border:3px solid var(--f-ink);border-radius:4px;cursor:pointer;touch-action:manipulation}
+.fg-tile.is-long{padding-inline:calc(var(--f-s1) / 2);font-weight:600;letter-spacing:-0.02em}
 .fg-tile.is-on{background:var(--f-ink);color:var(--f-bg)}
 .fg-tile:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 @media (hover:hover){.fg-tile:not(.is-on):hover{background:color-mix(in srgb,var(--f-ink) 10%,var(--f-bg))}}
@@ -67,12 +70,16 @@
 .fg-side{gap:var(--f-s3)}
 .fg-share{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;font:400 15px/1.4 var(--f-ui-font);white-space:pre-wrap;overflow-wrap:anywhere}
 
+@media (min-width:24rem){
+  .fg-grid{gap:var(--f-s2)}
+}
 @media (min-width:36rem){
-  .fg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .fg-tile{min-height:72px;font-size:17px}
+  .fg-tile{aspect-ratio:auto;min-height:72px;padding:var(--f-s2);font-size:17px;letter-spacing:normal}
+  .fg-tile.is-long{padding:var(--f-s2);font-size:15px;font-weight:700;letter-spacing:normal}
 }
 @media (min-width:60rem){
   .fg-tile{min-height:80px;font-size:20px}
+  .fg-tile.is-long{font-size:17px}
   .fg-group__head,.fg-group__words{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){

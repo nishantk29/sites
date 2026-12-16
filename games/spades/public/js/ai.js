@@ -85,14 +85,55 @@ function reward(s, seat) {
   return Math.max(0, Math.min(1, 0.5 + diff / 300));
 }
 
+// The sure way to deal the unseen cards when the quick random deals above all fail: every unseen card lands in exactly one
+// hand and every hand is the right size, so an iteration never runs on placeholder cards. A card goes to a seat not known
+// to be out of its suit; when those seats are full, a card already placed there is moved on to make room (an augmenting
+// path), which finds a deal that honours every void whenever one exists. Only a card that fits nowhere is placed against a void.
+export function fillDeal(s, seat, pool, need, rng) {
+  const hands = [[], [], [], []];
+  const fixed = new Set();
+  for (let i = 0; i < 4; i += 1) {
+    if (i === seat || !s.known) continue;
+    for (const c of s.known[i]) if (pool.includes(c) && hands[i].length < need[i]) { hands[i].push(c); fixed.add(c); }
+  }
+  const free = pool.filter((c) => !fixed.has(c));
+  for (let i = free.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [free[i], free[j]] = [free[j], free[i]];
+  }
+  const allowed = (c, i) => i !== seat && !(s.voids[i] & (1 << suitOf(c)));
+  const place = (c, seen) => {
+    for (let i = 0; i < 4; i += 1) if (allowed(c, i) && hands[i].length < need[i]) { hands[i].push(c); return true; }
+    for (let i = 0; i < 4; i += 1) {
+      if (!allowed(c, i) || seen.has(i)) continue;
+      seen.add(i);
+      for (const d of hands[i].slice()) {
+        if (fixed.has(d) || !place(d, seen)) continue;
+        hands[i].splice(hands[i].indexOf(d), 1);
+        hands[i].push(c);
+        return true;
+      }
+    }
+    return false;
+  };
+  const stuck = free.filter((c) => !place(c, new Set()));
+  for (const c of stuck) {
+    let pick = -1;
+    for (let i = 0; i < 4; i += 1) if (i !== seat && (pick < 0 || need[i] - hands[i].length > need[pick] - hands[pick].length)) pick = i;
+    hands[pick].push(c);
+  }
+  const out = s.hands.slice();
+  for (let i = 0; i < 4; i += 1) if (i !== seat) out[i] = hands[i];
+  return { ...s, hands: out };
+}
+
 function determinize(s, seat, rng) {
   const mine = new Set(s.hands[seat]);
   const pool = [];
   for (let n = 0; n < 52; n += 1) if (!isPlayed(s, n) && !mine.has(n)) pool.push(n);
   const need = s.hands.map((h, i) => (i === seat ? 0 : h.length));
   const out = s.hands.slice();
-  for (let attempt = 0; attempt < 12; attempt += 1) {
-    const respect = attempt < 10;
+  for (let attempt = 0; attempt < 10; attempt += 1) {
     const left = need.slice();
     const hands = [[], [], [], []];
     const free = pool.slice();
@@ -102,7 +143,7 @@ function determinize(s, seat, rng) {
     }
     const homes = (c) => {
       let n = 0;
-      for (let i = 0; i < 4; i += 1) if (i !== seat && left[i] > 0 && (!respect || !(s.voids[i] & (1 << suitOf(c))))) n += 1;
+      for (let i = 0; i < 4; i += 1) if (i !== seat && left[i] > 0 && !(s.voids[i] & (1 << suitOf(c)))) n += 1;
       return n;
     };
     free.sort((a, b) => homes(a) - homes(b));
@@ -110,7 +151,7 @@ function determinize(s, seat, rng) {
     for (const c of free) {
       const seats = [];
       let total = 0;
-      for (let i = 0; i < 4; i += 1) if (i !== seat && left[i] > 0 && (!respect || !(s.voids[i] & (1 << suitOf(c))))) { seats.push(i); total += left[i]; }
+      for (let i = 0; i < 4; i += 1) if (i !== seat && left[i] > 0 && !(s.voids[i] & (1 << suitOf(c)))) { seats.push(i); total += left[i]; }
       if (!seats.length) { ok = false; break; }
       let r = rng() * total;
       let pick = seats[0];
@@ -123,7 +164,7 @@ function determinize(s, seat, rng) {
       return { ...s, hands: out };
     }
   }
-  return s;
+  return fillDeal(s, seat, pool, need, rng);
 }
 
 export const spadesAdapter = {
@@ -298,6 +339,17 @@ function estimateFromInts(cards) {
 
 // ---------- choosing a card ----------
 
+// The search plays by its own compact copy of the rules. The engine has the last word: a card it would refuse is never
+// returned. `ranked` is the search's root moves; the most visited one the engine allows is played, or else the simple computer's card.
+export function enginePlay(game, seat, plays, move, ranked) {
+  const ok = new Set(plays.map((c) => c.id));
+  if (move !== null && move !== undefined && ok.has(toId(move))) return toId(move);
+  const order = ranked.slice().sort((a, b) => b.visits - a.visits || b.value - a.value);
+  for (const c of order) if (ok.has(toId(c.move))) return toId(c.move);
+  const bot = botPlay(game, seat).id;
+  return ok.has(bot) ? bot : plays[0].id;
+}
+
 // The budgets this game ships: Hard's 280 ms time cap is the limiter (a phone is several times slower than a laptop, so it
 // simply gets fewer iterations); the iteration counts are ceilings for fast machines. Medium stays small and quick.
 export const budget = (level) => {
@@ -309,7 +361,7 @@ export const budget = (level) => {
 
 const rngFor = (game, tag) => createRng(`${game.seed}:${game.hand}:${game.moves}:${tag}`);
 
-export function computerMove(game, level = 'hard', { maxMillis } = {}) {
+export function computerMove(game, level = 'hard', { maxMillis, iterations } = {}) {
   if (game.phase === 'bid') return { type: 'bid', bid: chooseBid(game, game.turn, level) };
   if (game.phase !== 'play') return { type: 'nextHand' };
   const seat = game.turn;
@@ -320,9 +372,9 @@ export function computerMove(game, level = 'hard', { maxMillis } = {}) {
   if (cfg.noise && rng() < cfg.noise) return { type: 'play', id: plays[Math.floor(rng() * plays.length)].id };
   if (!cfg.useSearch) return botPlay(game, seat);
   const r = search(spadesAdapter, toSearchState(game, seat), {
-    iterations: cfg.iterations, maxMillis: maxMillis ?? cfg.maxMillis, seed: Math.floor(rng() * 2 ** 31), rolloutPolicy: heuristicPlay,
+    iterations: iterations ?? cfg.iterations, maxMillis: maxMillis ?? cfg.maxMillis, seed: Math.floor(rng() * 2 ** 31), rolloutPolicy: heuristicPlay,
   });
-  return { type: 'play', id: toId(r.move) };
+  return { type: 'play', id: enginePlay(game, seat, plays, r.move, r.children) };
 }
 
 // The browser's version: the search runs in slices with a yield between them so taps stay responsive on a slow phone. The
@@ -356,7 +408,8 @@ export async function computerMoveAsync(game, level = 'hard', { yieldTo = (fn) =
   }
   let best = null;
   for (const [move, t] of totals) if (!best || t.visits > best.visits || (t.visits === best.visits && t.sum > best.sum)) best = { move, ...t };
-  return { type: 'play', id: best ? toId(best.move) : plays[0].id };
+  const ranked = [...totals].map(([move, t]) => ({ move, visits: t.visits, value: t.sum }));
+  return { type: 'play', id: enginePlay(game, seat, plays, best ? best.move : null, ranked) };
 }
 
 // ---------- measuring (tests and tools) ----------

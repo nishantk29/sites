@@ -2,7 +2,7 @@
 // computer player live in engine.js; this file draws the state and sends moves. The curtain draws no cards, so no hand is on
 // screen while the phone is passed.
 import { homeHtml, startMascot } from './home.js';
-import { chooseMove, GAME_KEY } from './ai.js';
+import { chooseMoveAsync, GAME_KEY } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
@@ -17,6 +17,7 @@ const saved = savedGame({ key: 'gin-rummy', version: 1 });
 // The game in progress: { game, humans, names, shownFor, viewer, selected, message, lastMove }. null on the home screen.
 let session = null;
 let botTimer = null;
+let botTicket = 0;
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -194,16 +195,22 @@ function scheduleBot() {
   if (botTimer) clearTimeout(botTimer);
   const g = session.game;
   const wait = calm() ? 80 : g.phase === 'layoff' ? 500 : g.phase === 'discard' ? 900 : 800;
-  // Think first (a search can take up to ~280 ms, so it runs right away, not at the tap that follows), then keep the usual pace.
+  const ticket = (botTicket += 1);
+  // Think first (a search can take up to ~280 ms, so it starts right away, not at the tap that follows), then keep the usual pace.
+  // The search runs in slices (chooseMoveAsync) so the page stays responsive; an answer for a position that has moved on is dropped.
   botTimer = setTimeout(() => {
-    if (!session || !isBotTurn()) { botTimer = null; return; }
+    botTimer = null;
+    if (!session || !isBotTurn()) return;
     const t0 = performance.now();
-    const move = chooseMove(session.game, loadLevel(GAME_KEY));
-    botTimer = setTimeout(() => {
-      botTimer = null;
-      if (!session || !isBotTurn()) return;
-      dispatch(move);
-    }, Math.max(0, wait - (performance.now() - t0)));
+    const game = session.game;
+    const fresh = () => ticket === botTicket && session && session.game === game && isBotTurn();
+    chooseMoveAsync(game, loadLevel(GAME_KEY), { seed: `${Date.now()}-${Math.random()}` }).then((move) => {
+      if (!fresh()) return;
+      botTimer = setTimeout(() => {
+        botTimer = null;
+        if (fresh()) dispatch(move);
+      }, Math.max(0, wait - (performance.now() - t0)));
+    });
   }, 20);
 }
 

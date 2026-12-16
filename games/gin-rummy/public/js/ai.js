@@ -11,7 +11,7 @@
 //   chooseMove(g, level, opts)  the engine move for the computer at a level.
 // Algorithm reference: Cowling, Powley and Whitehouse, "Information Set Monte Carlo Tree Search" (2012).
 import { RANKS, SUITS, createRng } from './card-table/cards.js';
-import { search } from './card-table/ai/ismcts.js';
+import { search, createSearch } from './card-table/ai/ismcts.js';
 import { levelConfig } from './card-table/ai/levels.js';
 import { botMove, legalMoves as engineMoves, KNOCK_MAX, GIN_BONUS, UNDERCUT_BONUS, STOCK_STOP } from './engine.js';
 
@@ -359,17 +359,36 @@ const handsActive = (g) => ['offer', 'draw', 'discard'].includes(g.phase);
 
 // The move for the computer (g.turn) at a level. Easy: the simple computer with a 20% random legal move. Medium and Hard:
 // the heuristic player plus search over determinized opponent hands (Hard searches more). `seed` fixes the result.
-export function chooseMove(g, level = 'hard', { seed = 1, rng = createRng(`gin-ai-${seed}`), scale = 1, timed = true } = {}) {
-  if (!handsActive(g)) return botMove(g);
+export function chooseMove(g, level = 'hard', opts = {}) {
+  const p = prepare(g, level, opts);
+  return p.move || p.toMove(search(adapter, p.state, p.opts));
+}
+
+// Everything up to the search: either the move itself ({ move }), or the search to run and how to read its answer.
+function prepare(g, level, { seed = 1, rng = createRng(`gin-ai-${seed}`), scale = 1, timed = true } = {}) {
+  if (!handsActive(g)) return { move: botMove(g) };
   const cfg = levelConfig(level);
-  if (cfg.noise && rng() < cfg.noise * 1.25) { const ms = engineMoves(g); return ms[Math.floor(rng() * ms.length)]; }
-  if (!cfg.useSearch) return toEngine(easyPolicy(fromEngine(g)), g);
-  const S = fromEngine(g);
-  const r = search(adapter, S, {
-    iterations: Math.max(1, Math.round(cfg.iterations * scale)), maxMillis: timed ? cfg.maxMillis : Infinity, seed: Math.floor(rng() * 2 ** 31),
-    rolloutPolicy: (s) => policy(s),
-  });
-  return toEngine(r.move, g);
+  if (cfg.noise && rng() < cfg.noise * 1.25) { const ms = engineMoves(g); return { move: ms[Math.floor(rng() * ms.length)] }; }
+  if (!cfg.useSearch) return { move: toEngine(easyPolicy(fromEngine(g)), g) };
+  return {
+    state: fromEngine(g),
+    opts: {
+      iterations: Math.max(1, Math.round(cfg.iterations * scale)), maxMillis: timed ? cfg.maxMillis : Infinity, seed: Math.floor(rng() * 2 ** 31),
+      rolloutPolicy: (s) => policy(s),
+    },
+    toMove: (r) => toEngine(r.move, g),
+  };
+}
+
+// The same choice for the browser: the one search runs in slices of about 40 ms with a yield between them, so the page never
+// freezes while the computer thinks. It is the same tree and the same random stream as chooseMove, so with `timed: false`
+// (an iteration limit) the two give the same move for the same seed.
+export async function chooseMoveAsync(g, level = 'hard', { yieldTo = (fn) => setTimeout(fn, 0), sliceMillis = 40, ...opts } = {}) {
+  const p = prepare(g, level, opts);
+  if (p.move) return p.move;
+  const s = createSearch(adapter, p.state, p.opts);
+  while (!s.step(sliceMillis)) await new Promise((res) => yieldTo(res));
+  return p.toMove(s.result());
 }
 
 export { intOf, idOf };

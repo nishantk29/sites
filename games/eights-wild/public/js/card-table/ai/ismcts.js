@@ -17,12 +17,17 @@
 //         seed (default 1), rolloutPolicy(state, moves, rng) -> move (default uniform random), maxRolloutSteps (500).
 // The state passed in is the searching seat's real state and the seat must be to move. A fixed seed and an
 // iteration limit give the same move every time; a maxMillis cut-off depends on the machine's speed.
+//
+// createSearch(adapter, state, opts) -> { step(sliceMillis), result(), done } is the same search, run a piece at a time
+// so a page can yield between pieces: step() runs whole iterations for about sliceMillis and returns true when the
+// search is finished; result() is what search() returns. It is one tree and one random stream, so with an iteration
+// limit the answer is the same however it is sliced. maxMillis counts from createSearch(), time between steps included.
 import { createRng } from '../cards.js';
 
 const now = () => globalThis.performance.now();
 const pickOne = (list, rng) => list[Math.floor(rng() * list.length)];
 
-export function search(adapter, state, opts = {}) {
+export function createSearch(adapter, state, opts = {}) {
   const { iterations = 200, maxMillis = Infinity, exploration = 0.7, seed = 1, maxRolloutSteps = 500 } = opts;
   const rollout = opts.rolloutPolicy || ((s, moves, r) => pickOne(moves, r));
   const keyOf = adapter.moveKey || ((m) => JSON.stringify(m));
@@ -31,12 +36,13 @@ export function search(adapter, state, opts = {}) {
   const deadline = t0 + maxMillis;
   const seat = adapter.currentSeat(state);
   const rootMoves = adapter.legalMoves(state, seat);
-  const done = (move, its, children = []) => ({ move, iterations: its, ms: now() - t0, children });
-  if (rootMoves.length <= 1) return done(rootMoves[0] ?? null, 0);
-
+  const single = rootMoves.length <= 1;
   const root = { kids: new Map() };
   let its = 0;
-  while (its < iterations && now() < deadline) {
+  let finished = single;
+
+  // One iteration. Returns false when the deadline cut the rollout short (the iteration is then discarded).
+  const iterate = () => {
     let s = adapter.determinize(state, seat, rng);
     let node = root;
     const path = [];
@@ -74,16 +80,42 @@ export function search(adapter, state, opts = {}) {
       if (!moves.length) break;
       s = adapter.apply(s, rollout(s, moves, rng));
     }
-    if (aborted) break;
+    if (aborted) return false;
     for (const k of path) { k.visits += 1; k.value += adapter.reward(s, k.seat); }
     its += 1;
-  }
+    return true;
+  };
 
-  const children = rootMoves.map((m) => {
-    const c = root.kids.get(keyOf(m));
-    return { move: m, visits: c ? c.visits : 0, value: c && c.visits ? c.value / c.visits : 0 };
-  });
-  let best = children[0];
-  for (const c of children) if (c.visits > best.visits || (c.visits === best.visits && c.value > best.value)) best = c;
-  return done(best.move, its, children);
+  // Runs whole iterations until the slice is used up (a slice never cuts an iteration short, so slicing cannot change
+  // the answer), the iteration limit is reached or the overall deadline passes. Returns true when the search is finished.
+  const step = (sliceMillis = Infinity) => {
+    if (finished) return true;
+    const sliceEnd = now() + sliceMillis;
+    for (;;) {
+      if (its >= iterations || now() >= deadline) { finished = true; break; }
+      if (!iterate()) { finished = true; break; }
+      if (now() >= sliceEnd) break;
+    }
+    if (its >= iterations) finished = true;
+    return finished;
+  };
+
+  const result = () => {
+    if (single) return { move: rootMoves[0] ?? null, iterations: 0, ms: now() - t0, children: [] };
+    const children = rootMoves.map((m) => {
+      const c = root.kids.get(keyOf(m));
+      return { move: m, visits: c ? c.visits : 0, value: c && c.visits ? c.value / c.visits : 0 };
+    });
+    let best = children[0];
+    for (const c of children) if (c.visits > best.visits || (c.visits === best.visits && c.value > best.value)) best = c;
+    return { move: best.move, iterations: its, ms: now() - t0, children };
+  };
+
+  return { step, result, get done() { return finished; } };
+}
+
+export function search(adapter, state, opts = {}) {
+  const s = createSearch(adapter, state, opts);
+  s.step(Infinity);
+  return s.result();
 }

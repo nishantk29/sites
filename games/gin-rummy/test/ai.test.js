@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { makeCard, createRng } from '../public/js/card-table/cards.js';
 import { newGame, apply, legalMoves } from '../public/js/engine.js';
-import { solve, deadwood, chooseMove, fromEngine, adapter, intOf } from '../public/js/ai.js';
+import { solve, deadwood, chooseMove, chooseMoveAsync, fromEngine, adapter, intOf } from '../public/js/ai.js';
 import { loadLevel, saveLevel } from '../public/js/card-table/ai/levels.js';
 import { playSeeded } from '../public/js/card-table/ai/arena.js';
 import { handAdapter, strat, random } from './arena-helpers.js';
@@ -106,3 +106,21 @@ for (const [a, b, bar, sig] of bars) {
     if (sig) assert.ok(low > 0.5, `interval low ${low}`);
   });
 }
+
+test('the sliced browser search gives the same move as the one-piece search for a seed, and yields while it thinks', async () => {
+  let yields = 0, searched = 0;
+  const yieldTo = (fn) => { yields += 1; fn(); };
+  for (let n = 1; n <= 3; n += 1) {
+    let g = newGame({ seed: `sliced-${n}` });
+    for (let k = 0; k < 24 && g.phase !== 'hand-over'; k += 1) {
+      const o = { seed: `${n}-${k}`, scale: 0.1, timed: false };
+      const before = yields;
+      const move = await chooseMoveAsync(g, 'hard', { ...o, sliceMillis: 0, yieldTo });
+      assert.deepEqual(move, chooseMove(g, 'hard', o));
+      if (yields > before) searched += 1;
+      for (const level of ['easy', 'medium']) assert.deepEqual(await chooseMoveAsync(g, level, { ...o, sliceMillis: 0, yieldTo }), chooseMove(g, level, o));
+      g = apply(g, move);
+    }
+  }
+  assert.ok(searched > 10 && yields > searched * 20, `searches ${searched}, yields ${yields}`);
+});
