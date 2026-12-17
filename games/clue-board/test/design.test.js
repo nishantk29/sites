@@ -69,9 +69,9 @@ test('flat paper look: no gradients, shadows, emoji, pills or all-caps; ink outl
   assert.doesNotMatch(css, /border-radius:\s*(999px|var\(--f-r-pill\))/);
   const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u;
   for (const f of walk(PUB).filter((p) => /\.(js|html|css|json)$/.test(p))) assert.doesNotMatch(readFileSync(f, 'utf8'), emoji, f);
-  assert.match(css, /\.tile\{[^}]*border:3px solid var\(--f-ink\)[^}]*--f-ix-rest:5px 5px 0;box-shadow:none/);
+  assert.match(css, /\.tile\{[^}]*border:var\(--f-border\) solid var\(--f-ink\)[^}]*--f-ix-rest:5px 5px 0;box-shadow:none/);
   assert.match(css, /\.clue\{[^}]*box-shadow:none/);
-  assert.match(css, /\.f-btn\{border-width:3px;border-radius:var\(--f-r-inset\)/);
+  assert.match(css, /\.f-btn\{border-width:var\(--f-border\);border-radius:var\(--f-r-inset\)/);
 });
 test('buttons: only the three family looks, and sentence-case labels', () => {
   const src = readdirSync(join(PUB, 'js')).map((f) => read(`js/${f}`)).join('\n');

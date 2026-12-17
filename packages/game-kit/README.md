@@ -42,7 +42,7 @@ Tokens:
 
 Classes:
 
-- `.f-header`, with `.f-header-title` and `.f-header-actions` (right-aligned buttons): one bar, 56px, with a 3px ink rule underneath, its contents lined up with the frame on a laptop and clear of the notch on a phone.
+- `.f-header`, with `.f-header-title` and `.f-header-actions` (right-aligned buttons): one bar, 56px, with a 2px ink rule underneath, its contents lined up with the frame on a laptop and clear of the notch on a phone.
 - `.f-wrap`: the page. One 40rem column on phones; from 60rem wide, and on a phone held sideways, two panes in the 76rem frame.
 - `.f-wrap--play`: a play screen under the header. The panes swap to 6fr / 5fr and stretch to the height.
 - `.f-pane` with `.f-pane--lead` (the hero or the board; sticky on wide screens) or `.f-pane--side` (everything you act on).

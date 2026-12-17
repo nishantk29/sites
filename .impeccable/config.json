@@ -22,9 +22,10 @@
         "rule": "cream-palette",
         "value": "*",
         "files": [
-          "games/**"
+          "games/**",
+          "sites/**"
         ],
-        "reason": "Warm paper ground is the Game Night family look, kept by Nishant on 2026-12-09"
+        "reason": "Warm paper ground is the Game Night family look, kept by Nishant on 2026-12-09; every site moved onto the same paper on 2026-12-16 (owner ask)"
       },
       {
         "rule": "overused-font",
