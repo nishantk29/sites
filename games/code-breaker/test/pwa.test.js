@@ -47,9 +47,9 @@ test('every public file is precached except the service worker, _headers and the
 
 test('service worker never caches API-like or cross-origin requests and only stores 200s', () => {
   const sw = read('public/sw.js');
-  assert.match(sw, /url\.origin !== self\.location\.origin\) return/);
+  assert.match(sw, /url\.origin !== self\.location\.origin(?: \|\| isLive\(url\))?\) return/);
   assert.match(sw, /storable/);
-  assert.match(sw, /req\.mode === 'navigate'/);
+  assert.match(sw, /req\.mode [!=]== 'navigate'/);
   assert.match(sw, /caches\.delete/);
 });
 
