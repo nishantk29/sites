@@ -85,3 +85,26 @@ export function label(c, text, x, y, { size = 15, color = PAL.paper, align = 'le
   c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = color;
   c.fillText(text, x, y);
 }
+
+// Level progress per game, saved locally: stars and best score per cleared level; the next level opens when one is cleared.
+export const LEVELS = 300;
+export function levelProgress(store, id) {
+  const k = 'lv:' + id;
+  const get = () => store.get(k, { stars: {}, best: {}, last: 1 });
+  return {
+    get,
+    // the first level not yet cleared (at most LEVELS)
+    unlocked() { const p = get(); let n = 1; while (p.stars[n] && n < LEVELS) n++; return n; },
+    last() { return Math.min(get().last || 1, this.unlocked()); },
+    setLast(n) { const p = get(); p.last = n; store.set(k, p); },
+    record(n, stars, score) {
+      const p = get();
+      p.stars[n] = Math.max(p.stars[n] || 0, stars);
+      p.best[n] = Math.max(p.best[n] || 0, score);
+      p.last = Math.min(n + 1, LEVELS);
+      store.set(k, p);
+    },
+  };
+}
+// A stable seed for level n of a game.
+export const levelSeed = (id, n) => { let h = 2166136261; for (const c of `${id}:${n}`) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };

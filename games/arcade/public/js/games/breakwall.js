@@ -1,9 +1,10 @@
 // Breakwall: a paddle, a ball and a wall of bricks. Original rules text, art and tuning.
-import { W, H, PAL, clamp, rng, label } from '../engine.js';
+import { W, H, PAL, clamp, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'breakwall', name: 'Breakwall', accent: PAL.clay,
   how: ['Slide your finger or use the arrow keys to move the paddle.', 'Tap, press Space or use Launch to send the ball.', 'Catch falling capsules: W widens, M splits the ball, S slows it, L adds a life.'],
+  levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'], launch: [' ', 'ArrowUp', 'Enter'] },
   buttons: [{ act: 'left', label: 'Left', hold: true }, { act: 'launch', label: 'Launch' }, { act: 'right', label: 'Right', hold: true }],
 };
@@ -11,12 +12,29 @@ export const meta = {
 export const COLS = 8, BW = 40, BH = 16, TOP = 70, PAD_Y = 500;
 const ROW_COLORS = [PAL.clay, PAL.barley, PAL.pine, PAL.sky, PAL.lilac, PAL.iron, PAL.paper];
 
+// Level n is the same wall every time (seeded). Shapes change with the seed; two-hit bricks arrive at level 5, three-hit at 20,
+// unbreakable steel at 30 (never more than a third of a row, never a full row, so the ball can always get through).
+export const SHAPES = ['solid', 'checker', 'pyramid', 'stripes', 'arch', 'columns'];
 export function buildWall(level) {
-  const rows = Math.min(4 + level, 8), out = [];
-  for (let r = 0; r < rows; r++) for (let c = 0; c < COLS; c++) {
-    if (level > 2 && (r + c) % 7 === 3) continue; // gaps from level 3
-    out.push({ x: 20 + c * BW, y: TOP + r * (BH + 2), w: BW - 2, h: BH, hp: level >= 2 && r < Math.floor(level / 2) ? 2 : 1, row: r });
+  const r = rng(levelSeed('breakwall', level));
+  const rows = Math.min(4 + Math.floor(level / 6), 9), shape = SHAPES[Math.floor(r() * SHAPES.length)], out = [];
+  const steel = level >= 30 ? Math.min(0.3, 0.1 + (level - 30) / 800) : 0;
+  for (let row = 0; row < rows; row++) {
+    let steelInRow = 0;
+    for (let c = 0; c < COLS; c++) {
+      const mid = Math.abs(c - 3.5);
+      const keep = shape === 'solid' ? true : shape === 'checker' ? (row + c) % 2 === 0 : shape === 'pyramid' ? mid <= (rows - row) * 0.8 + 0.5
+        : shape === 'stripes' ? row % 2 === 0 || c % 3 !== 1 : shape === 'arch' ? !(row > 1 && mid < 1.5) : c % 3 !== 1;
+      if (!keep) continue;
+      let hp = level >= 20 && r() < 0.4 ? 3 : level >= 5 && r() < 0.5 ? 2 : 1;
+      let isSteel = false;
+      if (steel && row > 0 && steelInRow < 2 && r() < steel) { isSteel = true; steelInRow++; hp = 999; }
+      out.push({ x: 20 + c * BW, y: TOP + row * (BH + 2), w: BW - 2, h: BH, hp, row, steel: isSteel });
+    }
+    const mine = out.filter((b) => b.row === row);
+    if (mine.length && mine.every((b) => b.steel)) { const b = mine[mine.length - 1]; b.steel = false; b.hp = 1; }
   }
+  if (out.filter((b) => !b.steel).length < 8) for (let c = 0; c < COLS; c++) out.push({ x: 20 + c * BW, y: TOP + rows * (BH + 2), w: BW - 2, h: BH, hp: 1, row: rows, steel: false });
   return out;
 }
 export const brickScore = (b, level) => (b.row < 2 ? 20 : 10) * (1 + (level - 1) * 0.5) | 0;
@@ -40,10 +58,10 @@ export function paddleBounce(ball, paddle, speed) {
   return { vx: Math.sin(a) * speed, vy: -Math.cos(a) * speed };
 }
 
-export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = false, best = 0 } = {}) {
-  const g = { score: 0, over: false, level: 1, lives: 3, best };
-  let paddle = { x: W / 2, w: 64, h: 10 };
-  let balls = [], bricks = buildWall(1), caps = [], fx = { wide: 0, slow: 0 }, hits = [], banner = 90, shake = 0, held = { left: false, right: false };
+export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} }, calm = false, best = 0 } = {}) {
+  const g = { score: 0, over: false, level, lives: 3, best, cleared: false, stars: 0 };
+  let paddle = { x: W / 2, w: 64, h: 10 }, idle = 0;
+  let balls = [], bricks = buildWall(level), caps = [], fx = { wide: 0, slow: 0 }, hits = [], banner = 90, shake = 0, held = { left: false, right: false };
   const resetBall = () => { balls = [{ x: paddle.x, y: PAD_Y - 9, vx: 0, vy: 0, r: 6, stuck: true }]; };
   resetBall();
   g.info = () => `Level ${g.level}  ${'♥'.repeat(Math.max(0, g.lives))}`;
@@ -70,6 +88,9 @@ export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = fal
     if (shake > 0) shake--;
     hits = hits.filter((h) => --h.t > 0);
     const k = fx.slow > 0 ? 0.65 : 1;
+    // Anti-stall: a ball that bounces for ten seconds without breaking anything, or runs almost flat, is turned a little.
+    if (++idle > 600) { idle = 0; for (const b of balls) if (!b.stuck) { const sp = Math.hypot(b.vx, b.vy), a = Math.atan2(b.vy, b.vx) + (rand() - 0.5) * 0.5; b.vx = Math.cos(a) * sp; b.vy = Math.sin(a) * sp; } }
+    for (const b of balls) if (!b.stuck) { const sp = Math.hypot(b.vx, b.vy); if (sp && Math.abs(b.vy) < sp * 0.25) { b.vy = Math.sign(b.vy || 1) * sp * 0.25; const vx = Math.sqrt(sp * sp - b.vy * b.vy); b.vx = Math.sign(b.vx || 1) * vx; } }
     for (const b of balls) {
       if (b.stuck) { b.x = paddle.x; continue; }
       // sub-step so a fast ball cannot tunnel through a brick
@@ -87,9 +108,9 @@ export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = fal
           const ax = ballRect(b, br);
           if (!ax) continue;
           if (ax === 'x') b.vx = -b.vx; else b.vy = -b.vy;
-          br.hp--; hits.push({ x: br.x, y: br.y, w: br.w, h: br.h, t: 5 }); // an 80ms flash (5 frames)
+          if (!br.steel) br.hp--; hits.push({ x: br.x, y: br.y, w: br.w, h: br.h, t: 5 }); // an 80ms flash (5 frames)
           if (br.hp <= 0) {
-            g.score += brickScore(br, g.level);
+            idle = 0; g.score += brickScore(br, g.level);
             sfx.blip(700 + br.row * 40, 0.05);
             if (rand() < 0.14) caps.push({ x: br.x + br.w / 2, y: br.y, kind: 'WMSL'[Math.floor(rand() * 4)] });
           } else sfx.blip(260, 0.04);
@@ -120,15 +141,16 @@ export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = fal
       }
     }
     caps = caps.filter((c) => !c.dead && c.y < H + 10);
-    if (bricks.length === 0) { g.level++; bricks = buildWall(g.level); caps = []; banner = 90; resetBall(); sfx.blip(990, 0.15, 'triangle'); }
+    if (bricks.every((b) => b.steel)) { g.cleared = true; g.over = true; g.stars = Math.max(1, g.lives); sfx.blip(990, 0.15, 'triangle'); return; }
   };
   g.draw = (c) => {
     c.fillStyle = PAL.ink; c.fillRect(0, 0, W, H);
     c.save();
     if (shake > 0) c.translate((rand() - 0.5) * shake, (rand() - 0.5) * shake);
     for (const b of bricks) {
-      c.fillStyle = ROW_COLORS[b.row % ROW_COLORS.length]; c.fillRect(b.x, b.y, b.w, b.h);
-      if (b.hp > 1) { c.strokeStyle = PAL.ink; c.lineWidth = 2; c.strokeRect(b.x + 3, b.y + 3, b.w - 6, b.h - 6); }
+      c.fillStyle = b.steel ? PAL.iron : ROW_COLORS[b.row % ROW_COLORS.length]; c.fillRect(b.x, b.y, b.w, b.h);
+      if (b.steel) { c.fillStyle = PAL.ink; c.fillRect(b.x + 4, b.y + 6, b.w - 8, 4); }
+      if (b.hp > 1 && !b.steel) { c.strokeStyle = PAL.ink; c.lineWidth = 2; c.strokeRect(b.x + 3, b.y + 3, b.w - 6, b.h - 6); }
     }
     c.fillStyle = PAL.paper;
     for (const h of hits) c.fillRect(h.x, h.y, h.w, h.h);
@@ -139,6 +161,6 @@ export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = fal
     if (banner > 0 && !g.over) label(c, `Level ${g.level}`, W / 2, 330, { size: 28, align: 'center' });
     if (balls.some((b) => b.stuck) && banner <= 0) label(c, 'Tap to launch', W / 2, 330, { size: 17, align: 'center', color: PAL.iron });
   };
-  g.debug = () => ({ bricks: bricks.length, balls: balls.length });
+  g.debug = () => ({ bricks: bricks.length, balls: balls.length, ball: balls[0] });
   return g;
 }

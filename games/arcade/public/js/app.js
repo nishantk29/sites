@@ -3,7 +3,7 @@
 import { homeHtml } from './home.js';
 import { savedGame, backStack, guardLeave, mountMenu } from './play.js';
 import { GAMES, byId } from './registry.js';
-import { db, makeAudio, createLoop, calmMotion, W, H } from './engine.js';
+import { db, makeAudio, createLoop, calmMotion, levelProgress, LEVELS, W, H } from './engine.js';
 
 const app = document.getElementById('app');
 const saved = savedGame({ key: 'arcade', version: 1, maxAgeMs: 365 * 24 * 3600 * 1000 });
@@ -40,10 +40,12 @@ function home() {
   const status = h('p', { class: 'ar-status', id: 'ar-status', role: 'status' }, 'Checking what is saved on this device…');
   const grid = h('ul', { class: 'ar-grid' }, ...GAMES.map((d) => {
     const best = db.best(d.id);
+    const lp = d.levels ? levelProgress(db, d.id) : null;
+    const stars = lp ? Object.values(lp.get().stars).reduce((a, b) => a + b, 0) : 0;
     return h('li', { class: 'ar-tile', style: `--tile:${d.accent}` },
       h('div', { class: 'ar-tile__top' }, h('span', { class: 'ar-emblem', 'aria-hidden': 'true' }, svg(d.emblem)),
         h('div', {}, h('h2', { class: 'ar-tile__name' }, d.name), h('p', { class: 'ar-tile__tag' }, d.tag))),
-      h('p', { class: 'ar-tile__best' }, best ? `Best ${fmt(best)}` : 'No score yet', last === d.id ? ' · Last played' : ''),
+      h('p', { class: 'ar-tile__best' }, lp ? (stars ? `Level ${lp.unlocked()} of ${LEVELS} · ${stars} stars` : `${LEVELS} levels`) : best ? `Best ${fmt(best)}` : 'No score yet', last === d.id ? ' · Last played' : ''),
       h('button', { type: 'button', class: 'f-btn f-btn--primary', 'data-play': d.id, onclick: () => openGame(d.id) }, `Play ${d.name}`),
       h('details', { class: 'ar-how' }, h('summary', {}, 'How to play'), h('div', { 'data-how': d.id })));
   }));
@@ -75,6 +77,7 @@ async function openGame(id) {
   const opts = {};
   for (const o of mod.meta.options || []) opts[o.key] = db.get(`opt:${id}:${o.key}`, o.def);
   run = { def, mod, opts, state: 'ready', g: null, loop: null };
+  if (mod.meta.levels) { run.prog = levelProgress(db, id); run.level = run.prog.last(); }
   stack.push('game');
   saved.save({ last: id });
   draw();
@@ -146,8 +149,11 @@ function ready() {
     return h('div', { class: 'ar-opt' }, h('p', { class: 'ar-opt__label' }, o.label), group);
   });
   setBest();
+  const lv = run.prog;
+  if (lv) bestEl.textContent = `Level ${run.level} of ${LEVELS}${lv.get().best[run.level] ? ` · best ${fmt(lv.get().best[run.level])}` : ''}`;
   setOverlay(panel(h('h1', { class: 'ar-panel__title' }, def.name), ...rows, bestEl, howList(),
-    h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-start', onclick: begin }, 'Play')));
+    h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-start', onclick: begin }, lv ? (lv.get().stars[1] || run.level > 1 ? `Continue: level ${run.level}` : 'Play level 1') : 'Play'),
+    lv ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', id: 'ar-levels', onclick: () => levelSelect(Math.ceil(run.level / 30) - 1) }, 'Choose level') : null));
   document.getElementById('ar-score').textContent = 'Score 0';
   document.getElementById('ar-best').textContent = ''; document.getElementById('ar-info').textContent = '';
   run.g = null; paintOnce();
@@ -157,7 +163,8 @@ function begin() {
   const { mod, def } = run;
   run.loop?.stop();
   const key = keyFor(run);
-  run.g = mod.create({ opts: run.opts, sfx: audio, calm: calmMotion(), best: db.best(key) });
+  run.g = mod.create({ opts: run.opts, level: run.level, sfx: audio, calm: calmMotion(), best: run.prog ? (run.prog.get().best[run.level] || 0) : db.best(key) });
+  if (run.prog) run.prog.setLast(run.level);
   run.state = 'playing';
   setOverlay();
   const g = run.g;
@@ -176,13 +183,49 @@ function begin() {
 
 function finish() {
   run.state = 'over'; run.loop.stop();
-  const g = run.g, key = keyFor(run), record = db.submit(key, g.score);
-  const d = run.def; if (g.score > db.best(d.id)) db.set('best:' + d.id, g.score);
+  const g = run.g, key = keyFor(run);
   g.draw(run.ctx);
+  if (run.prog) {
+    const n = run.level, was = run.prog.get().best[n] || 0;
+    if (g.cleared) run.prog.record(n, g.stars, g.score);
+    const stars = '★'.repeat(g.stars || 0) + '☆'.repeat(3 - (g.stars || 0));
+    const next = () => { run.level = Math.min(n + 1, LEVELS); ready(); };
+    setOverlay(panel(h('h2', { class: 'ar-panel__title' }, g.cleared ? `Level ${n} cleared` : `Level ${n} failed`),
+      g.cleared ? h('p', { class: 'ar-panel__stars', 'aria-label': `${g.stars} of 3 stars` }, stars) : null,
+      h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, g.cleared && g.score > was ? 'New best for this level' : `Level best ${fmt(Math.max(was, g.score))}`),
+      g.cleared && n < LEVELS ? h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-next', onclick: next }, `Next level ${n + 1}`) : null,
+      h('button', { type: 'button', class: `f-btn f-btn--${g.cleared ? 'secondary' : 'primary'}`, id: 'ar-again', onclick: begin }, g.cleared ? 'Replay' : 'Try again'),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(Math.floor((n - 1) / 30)) }, 'Choose level'),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Back to the arcade'), updateWaiting ? updateBar() : null));
+    return;
+  }
+  const record = db.submit(key, g.score);
+  const d = run.def; if (g.score > db.best(d.id)) db.set('best:' + d.id, g.score);
   setOverlay(panel(h('h2', { class: 'ar-panel__title' }, g.won === true ? 'You win' : g.won === false ? 'You lose' : 'Game over'),
     h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, record ? 'New best score' : `Best ${fmt(db.best(key))}`),
     h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-again', onclick: ready }, 'Play again'),
     h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Back to the arcade'), updateWaiting ? updateBar() : null));
+}
+
+// The level map: 30 levels a page in a 5-wide grid. Cleared levels show stars; the next level is open; the rest are locked.
+function levelSelect(page = 0) {
+  const prog = run.prog, p = prog.get(), open = prog.unlocked(), pages = Math.ceil(LEVELS / 30);
+  page = Math.max(0, Math.min(pages - 1, page));
+  const cells = [];
+  for (let n = page * 30 + 1; n <= Math.min(LEVELS, page * 30 + 30); n++) {
+    const locked = n > open, st = p.stars[n] || 0;
+    const b = h('button', { type: 'button', class: 'ar-lv', 'data-level': n, disabled: locked, 'aria-label': locked ? `Level ${n}, locked` : `Level ${n}${st ? `, ${st} stars` : ''}`, 'data-state': locked ? 'locked' : st ? 'done' : 'open' },
+      h('span', { class: 'ar-lv__n' }, String(n)), h('span', { class: 'ar-lv__s', 'aria-hidden': 'true' }, locked ? '·' : '★'.repeat(st) || '–'));
+    b.addEventListener('click', () => { run.level = n; ready(); });
+    cells.push(h('li', {}, b));
+  }
+  setOverlay(panel(h('h2', { class: 'ar-panel__title' }, 'Levels'), h('p', { class: 'ar-panel__best' }, `${Math.min(open, LEVELS)} open of ${LEVELS}`),
+    h('ul', { class: 'ar-lvgrid' }, ...cells),
+    h('div', { class: 'ar-pager' },
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', disabled: page === 0, onclick: () => levelSelect(page - 1) }, 'Back'),
+      h('span', { class: 'ar-pager__n' }, `${page * 30 + 1}-${Math.min(LEVELS, page * 30 + 30)}`),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', disabled: page === pages - 1, onclick: () => levelSelect(page + 1) }, 'More')),
+    h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: ready }, `Play level ${run.level}`)));
 }
 
 function pause() {

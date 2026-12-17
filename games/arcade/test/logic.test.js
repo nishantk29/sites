@@ -33,7 +33,7 @@ test('breakwall: levels 1-300 build a fair wall (non-empty, inside the field, sp
   for (let l = 1; l <= 300; l++) {
     const w = bw.buildWall(l);
     assert.ok(w.length > 8, `level ${l}`);
-    for (const b of w) assert.ok(b.x >= 0 && b.x + b.w <= 360 && b.y >= bw.TOP && b.y + b.h < 400 && b.hp >= 1 && b.hp <= 150);
+    for (const b of w) assert.ok(b.x >= 0 && b.x + b.w <= 360 && b.y >= bw.TOP && b.y + b.h < 400 && b.hp >= 1 && (b.steel ? b.hp === 999 : b.hp <= 3));
     assert.ok(bw.ballSpeed(l) <= 7.5);
   }
 });
@@ -92,12 +92,10 @@ test('starfall: waves ramp, every fifth is a boss, shots and upgrades are well f
   assert.equal(sf.shotPattern(3).length, 3); assert.equal(sf.shotPattern(1).length, 1);
   assert.ok(rectsOverlap({ x: 0, y: 0, w: 10, h: 10 }, { x: 5, y: 5, w: 10, h: 10 }) && !rectsOverlap({ x: 0, y: 0, w: 4, h: 4 }, { x: 5, y: 5, w: 4, h: 4 }));
 });
-test('starfall: wave progression happens when a wave is cleared', () => {
-  const g = sf.create({ rand: rng(4) });
-  g.pointer(180, 400, 'down');
-  let maxWave = 1;
-  for (let i = 0; i < 6000 && !g.over; i++) { g.pointer(180 + Math.sin(i / 50) * 150, 480, 'move'); g.step(); maxWave = Math.max(maxWave, g.wave); }
-  assert.ok(g.score > 0 && maxWave >= 2, `score ${g.score} wave ${maxWave}`);
+test('starfall: clearing a wave clears the level and scores', () => {
+  const g = sf.create({ level: 1, rand: rng(4) });
+  for (let i = 0; i < 6000 && !g.over; i++) { g.pointer(180 + Math.sin(i / 50) * 150, 480, 'move'); g.step(); }
+  assert.ok(g.score > 0 && g.cleared && g.stars >= 1, `score ${g.score} cleared ${g.cleared}`);
 });
 
 test('rally: the computer gets better with the level, bounces fold off walls, speed is capped, match score', () => {

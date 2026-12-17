@@ -4,23 +4,27 @@ import { W, H, PAL, clamp, rng, rectsOverlap, label } from '../engine.js';
 export const meta = {
   id: 'starfall', name: 'Starfall', accent: PAL.lilac,
   how: ['Drag to steer your ship, or use the arrow keys or Left and Right. It fires by itself.', 'Clear each wave. Every fifth wave is a boss with a lot of armour.', 'Pick up what the enemies drop: P adds shots, R fires faster, S gives a shield.'],
+  levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'], up: ['ArrowUp', 'w'], down: ['ArrowDown', 's'] },
   buttons: [{ act: 'left', label: 'Left', hold: true }, { act: 'up', label: 'Up', hold: true }, { act: 'down', label: 'Down', hold: true }, { act: 'right', label: 'Right', hold: true }],
 };
 
 export const isBossWave = (n) => n % 5 === 0;
 export function waveSpec(n) {
-  if (isBossWave(n)) return { boss: true, count: 1, hp: 30 + n * 6, speed: 1 + n * 0.03, fireEvery: Math.max(40, 90 - n * 2) };
-  return { boss: false, count: Math.min(5 + n * 2, 18), hp: 1 + Math.floor(n / 4), speed: 0.7 + n * 0.08, fireEvery: Math.max(50, 140 - n * 8) };
+  if (isBossWave(n)) return { boss: true, count: 1, hp: Math.min(30 + n * 4, 300), speed: 1 + n * 0.03, fireEvery: Math.max(40, 90 - n * 2) };
+  return { boss: false, count: Math.min(5 + n * 2, 18), hp: Math.min(1 + Math.floor(n / 4), 10), speed: Math.min(0.7 + n * 0.08, 2.4), fireEvery: Math.max(50, 140 - n * 8) };
 }
 // Fraction of enemies that drop an upgrade.
 export const DROP_RATE = 0.12;
 export const shotPattern = (level) => (level <= 1 ? [0] : level === 2 ? [-0.12, 0.12] : [-0.2, 0, 0.2]);
 
-export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = false, best = 0 } = {}) {
-  const g = { score: 0, over: false, best, wave: 0, lives: 3 };
+// Level n is wave n: clear it to open the next. Your ship starts with more guns as the waves get harder (one more every 15 levels).
+export const startGun = (n) => Math.min(3, 1 + Math.floor(n / 15));
+
+export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} }, calm = false, best = 0 } = {}) {
+  const g = { score: 0, over: false, best, wave: level - 1, lives: 3, cleared: false, stars: 0 };
   const ship = { x: W / 2, y: 480, w: 26, h: 26 };
-  let enemies = [], shots = [], bullets = [], ups = [], stars = [], held = {}, fireT = 0, gun = 1, rate = 0, shield = 0, invuln = 0, banner = 0, flash = [], t = 0, shake = 0, target = null;
+  let enemies = [], shots = [], bullets = [], ups = [], stars = [], held = {}, fireT = 0, gun = startGun(level), rate = 0, shield = 0, invuln = 0, banner = 0, flash = [], t = 0, shake = 0, target = null;
   for (let i = 0; i < 40; i++) stars.push({ x: rand() * W, y: rand() * H, s: 0.4 + rand() * 1.2 });
   const startWave = () => {
     g.wave++; banner = 100;
@@ -90,7 +94,7 @@ export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = fal
       if (u.kind === 'P') gun = Math.min(3, gun + 1); else if (u.kind === 'R') rate = Math.min(3, rate + 1); else shield = 1; g.score += 25;
     }
     ups = ups.filter((u) => !u.dead && u.y < H + 10);
-    if (enemies.length === 0 && !g.over) { g.score += g.wave * 100; startWave(); }
+    if (enemies.length === 0 && !g.over) { g.score += g.wave * 100; g.cleared = true; g.over = true; g.stars = Math.max(1, g.lives); }
   };
   g.draw = (c) => {
     c.fillStyle = PAL.ink; c.fillRect(0, 0, W, H);

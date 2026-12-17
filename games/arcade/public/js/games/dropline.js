@@ -1,9 +1,10 @@
 // Dropline: falling blocks, a ghost piece, hold and levels. Original code and art.
-import { W, H, PAL, rng, label } from '../engine.js';
+import { W, H, PAL, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'dropline', name: 'Dropline', accent: PAL.sky,
   how: ['Drag sideways to move, tap to turn, flick down to drop. Or use the buttons or arrow keys.', 'Fill a row with no gaps to clear it. Clear more rows at once for more points.', 'Hold (C or the Hold button) saves a piece for later. The faint outline shows where it will land.'],
+  levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'], down: ['ArrowDown', 's'], rotate: ['ArrowUp', 'w', 'x'], drop: [' '], hold: ['c', 'Shift'] },
   buttons: [{ act: 'left', label: 'Left', hold: true }, { act: 'right', label: 'Right', hold: true }, { act: 'rotate', label: 'Turn' }, { act: 'down', label: 'Down', hold: true }, { act: 'drop', label: 'Drop' }, { act: 'hold', label: 'Hold' }],
 };
@@ -58,9 +59,29 @@ export function tryRotate(board, p) {
   return p;
 }
 
-export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = false, best = 0 } = {}) {
-  const g = { score: 0, over: false, best, lines: 0, level: 1 };
+// Level n: clear `goal` rows. Speed rises every 4 levels (capped), and from level 7 the board starts with garbage rows
+// (seeded, each with 1 to 3 holes, never full), up to 8 rows by level 43.
+export function levelSpec(n) {
+  const r = rng(levelSeed('dropline', n));
+  const garbage = n < 7 ? 0 : Math.min(8, 1 + Math.floor((n - 7) / 6));
+  const rows = [];
+  for (let i = 0; i < garbage; i++) {
+    const row = Array(COLS).fill(0).map(() => 1 + Math.floor(r() * 7));
+    const holes = 1 + Math.floor(r() * 3);
+    for (let h = 0; h < holes; h++) row[Math.floor(r() * COLS)] = 0;
+    if (row.every(Boolean)) row[Math.floor(r() * COLS)] = 0;
+    rows.push(row);
+  }
+  return { goal: Math.min(8 + Math.floor(n / 4), 30), gravity: gravityFrames(1 + Math.floor(n / 4)), garbage: rows, seed: levelSeed('dropline', n) };
+}
+export const starsFor = (score, goal) => (score >= goal * 140 ? 3 : score >= goal * 90 ? 2 : 1);
+
+export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} }, calm = false, best = 0 } = {}) {
+  const spec = levelSpec(level);
+  const g = { score: 0, over: false, best, lines: 0, level, cleared: false, stars: 0, goal: spec.goal };
+  rand = rng(spec.seed);
   const board = emptyBoard(), next = makeBag(rand);
+  spec.garbage.forEach((row, i) => { board[ROWS - 1 - i] = row.slice(); });
   let queue = [next(), next(), next()], cur = null, holdId = -1, canHold = true, grav = 0, lock = 0, flashRows = [], flashT = 0, held = {}, das = {}, drag = null;
   const spawn = (id = queue.shift()) => {
     if (id === undefined) id = next();
@@ -70,13 +91,14 @@ export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = fal
     if (collides(board, cur)) { cur.y = -2; if (collides(board, cur)) g.over = true; }
   };
   spawn();
-  g.info = () => `Level ${g.level}  Lines ${g.lines}`;
+  g.info = () => `Level ${level}  Lines ${g.lines}/${g.goal}`;
   const move = (dx) => { const q = { ...cur, x: cur.x + dx }; if (!collides(board, q)) { cur = q; lock = 0; sfx.blip(200, 0.02); return true; } return false; };
   const settle = () => {
     lockPiece(board, cur);
     const full = board.map((r, i) => (r.every(Boolean) ? i : -1)).filter((i) => i >= 0);
     const n = clearLines(board);
-    if (n) { g.lines += n; g.score += lineScore(n, g.level); g.level = levelFor(g.lines); flashRows = full; flashT = calm ? 0 : 5; sfx.blip(500 + n * 120, 0.12, 'triangle'); }
+    if (n) { g.lines += n; g.score += lineScore(n, 1 + Math.floor(level / 4)); if (g.lines >= g.goal) { g.cleared = true; g.over = true; g.stars = starsFor(g.score, g.goal); }
+    flashRows = full; flashT = calm ? 0 : 5; sfx.blip(500 + n * 120, 0.12, 'triangle'); }
     else sfx.blip(150, 0.04);
     spawn();
   };
@@ -111,7 +133,7 @@ export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = fal
     if (held.down && ++das.down % 2 === 0 && !collides(board, { ...cur, y: cur.y + 1 })) { cur.y++; g.score += 1; }
     const onFloor = collides(board, { ...cur, y: cur.y + 1 });
     if (onFloor) { if (++lock >= 30) settle(); }
-    else { lock = 0; if (++grav >= gravityFrames(g.level)) { grav = 0; cur.y++; } }
+    else { lock = 0; if (++grav >= spec.gravity) { grav = 0; cur.y++; } }
   };
   const box = (c, x, y, id, a = 1) => { c.globalAlpha = a; c.fillStyle = COLORS[id]; c.fillRect(x + 1, y + 1, CELL - 2, CELL - 2); c.globalAlpha = 1; };
   const mini = (c, id, cx, cy) => { const s = 14, cells = cellsOf(id, 0); const n = SHAPES[id].n; for (const [dx, dy] of cells) { c.fillStyle = COLORS[id]; c.fillRect(cx + (dx - n / 2) * s, cy + (dy - n / 2) * s, s - 2, s - 2); } };
@@ -136,8 +158,8 @@ export function create({ rand = rng(Date.now()), sfx = { blip() {} }, calm = fal
     queue.slice(0, 3).forEach((id, i) => mini(c, id, px + 36, 80 + i * 52));
     label(c, 'Hold', px, 250, { size: 15, color: canHold ? PAL.iron : '#6b675e' });
     if (holdId >= 0) mini(c, holdId, px + 36, 292);
-    label(c, 'Level', px, 360, { size: 15, color: PAL.iron }); label(c, String(g.level), px, 384, { size: 28 });
-    label(c, 'Lines', px, 430, { size: 15, color: PAL.iron }); label(c, String(g.lines), px, 454, { size: 28 });
+    label(c, 'Level', px, 360, { size: 15, color: PAL.iron }); label(c, String(level), px, 384, { size: 28 });
+    label(c, 'Goal', px, 430, { size: 15, color: PAL.iron }); label(c, `${g.lines}/${g.goal}`, px, 454, { size: 22 });
   };
   g.board = board;
   return g;

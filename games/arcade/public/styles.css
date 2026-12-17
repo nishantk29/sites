@@ -81,3 +81,14 @@ html.is-playing,html.is-playing body{overflow:hidden;overscroll-behavior:none}
   .ar-stage{grid-column:1;grid-row:1 / 4}.ar-stats{grid-column:2;grid-row:1}.ar-pad{grid-column:2;grid-row:2;align-self:end}.ar-bar{grid-column:2;grid-row:3}
 }
 @media (prefers-reduced-motion:reduce){.ar-tile .f-btn{transition:none}.ar-tile .f-btn:active{transform:none}}
+
+/* level map */
+.ar-lvgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--f-s1)}
+.ar-lv{width:100%;min-height:52px;display:grid;place-items:center;border:2px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:inherit;cursor:pointer;padding:0}
+.ar-lv__n{font-size:17px;font-weight:700;line-height:1.1}
+.ar-lv__s{font-size:15px;line-height:1}
+.ar-lv[data-state="done"]{background:var(--tile);color:#1B1A17}
+.ar-lv:disabled{border-style:dashed;cursor:not-allowed;opacity:.55}
+.ar-pager{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--f-s2);align-items:center}
+.ar-pager__n{font-size:15px;font-weight:600}
+.ar-panel__stars{margin:0;font-size:28px;letter-spacing:.1em}
