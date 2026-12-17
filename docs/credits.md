@@ -16,6 +16,20 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/table-questions`
 - `sites/nyc-trains`
 
+## Arcade
+
+`games/arcade`
+
+Inspired by:
+
+- Classic arcade genres: brick breaker, snake-like, falling-block stacker, vertical shooter, paddle duel (game)
+
+Reused code, fonts and data:
+
+- None.
+
+Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored.
+
 ## Bluff Dice
 
 `games/bluff-dice`
