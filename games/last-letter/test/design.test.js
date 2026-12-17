@@ -93,7 +93,7 @@ test('no emoji or symbol glyphs as UI; no gradients; only hard offset shadows', 
   assert.match(kit, /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\);/);
   assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);/);
   assert.doesNotMatch(kit.match(/\.f-box,\.f-hero\{[^}]*\}/)[0], /box-shadow/); // no shadow at rest
-  assert.match(kit, /--f-border:3px;/);
+  assert.match(kit, /--f-border:2px;/); // thinner boxes, owner ask 2026-12-16
   for (const [sel, cls] of [['the hero', /class: 'f-hero'/], ['the letter card', /class: 'f-box letter-stage'/], ['the lives panel', /class: 'lives f-box'/]]) {
     assert.match(read('public/js/app.js'), cls, sel);
   }

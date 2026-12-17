@@ -211,17 +211,6 @@ window.GAMES = [
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M12 36V12h24v24H24V24" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="12" cy="36" r="3"/>'
   },
   {
-    id: "rare", visible: true, kind: "game",
-    name: "Rare answer",
-    href: "https://rareanswer.hatethespurs.com",
-    players: "2-12 players", min: 2, max: 12,
-    situations: ["big-group", "dinner"], styles: ["own-phones"],
-    tag: "Seven prompts. Say something few others would.",
-    about: "Name a thing that few others would say. Each prompt gets one answer; answers that match another player's score nothing, and unique ones score more the rarer they are.",
-    color: "#F37BB0", ink: "#1B1A17",
-    mark: '<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6" style="fill:var(--c)"/>'
-  },
-  {
     id: "fourgroups", visible: true, kind: "game",
     name: "Four groups",
     href: "https://fourgroups.hatethespurs.com",

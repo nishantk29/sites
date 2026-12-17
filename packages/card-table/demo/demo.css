@@ -13,7 +13,7 @@ html, body { margin: 0; background: var(--f-bg); color: var(--f-ink); font-famil
 .frame__title { margin: 0; font-size: 22px; }
 .frame__table {
   display: grid; gap: 16px; padding: 16px; box-sizing: border-box;
-  border: 3px solid var(--f-ink); border-radius: 4px; width: 100%;
+  border: var(--f-border, 2px) solid var(--f-ink); border-radius: 4px; width: 100%;
 }
 .frame--phone { max-width: 390px; }
 .frame--laptop { max-width: 1280px; }

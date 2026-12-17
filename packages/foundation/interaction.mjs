@@ -48,6 +48,8 @@ ${is(L.rest)}{--${p}ix-rest:5px 5px 0}
 ${is(L.flat)}{--${p}ix-rest:0 0 0}
 /* a control inside a card must not inherit the card's rest shadow */
 ${is(L.raised.filter((x) => !L.rest.includes(x)))}{--${p}ix-rest:0 0 0}
+/* tap on press: no ~300ms tap delay and no double-tap zoom on anything tappable (the page can still pinch-zoom) */
+:is(a[href],button,summary,label,select,input,[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=menuitem]){touch-action:manipulation}
 ${raised}{cursor:pointer;transition:transform ${t('hover-ms')} ${t('ease')}}
 .${p}tap{text-decoration:none;color:inherit}
 @media (hover:hover){${raised}${live}:hover{transform:${t('hover-move')};box-shadow:${t('hover-offset')} ${L.ink}}}
