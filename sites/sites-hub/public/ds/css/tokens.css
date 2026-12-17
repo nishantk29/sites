@@ -119,14 +119,14 @@
 :root {
   --nk-ground: #F4EFE6;
   --nk-ground-ink: #1B1A17;
-  --nk-fs-small-px: 15px;
-  --nk-fs-body-px: 17px;
-  --nk-fs-lead-px: 20px;
-  --nk-fs-h3-px: 22px;
-  --nk-fs-h2-px: 28px;
-  --nk-fs-h1-px: 40px;
-  --nk-fs-display-px: 64px;
-  --nk-fs-display-phone-px: 44px;
+  --nk-fs-small-px: 0.9375rem;
+  --nk-fs-body-px: 1.0625rem;
+  --nk-fs-lead-px: 1.25rem;
+  --nk-fs-h3-px: 1.375rem;
+  --nk-fs-h2-px: 1.75rem;
+  --nk-fs-h1-px: 2.5rem;
+  --nk-fs-display-px: 4rem;
+  --nk-fs-display-phone-px: 2.75rem;
   --nk-fs-small: var(--nk-fs-small-px);
   --nk-fs-body: var(--nk-fs-body-px);
   --nk-fs-lead: var(--nk-fs-lead-px);
@@ -167,6 +167,7 @@
   --nk-ix-wash-press: 14%;
 }
 @media (prefers-reduced-motion: reduce) { :root { --nk-ix-hover-move: none; --nk-ix-hover-ms: 0s; --nk-ix-press-ms: 0s; } }
+@media (prefers-contrast: more) { :root { --nk-ix-ring: 4px solid; --nk-ix-disabled: .65; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nk-ground: #1B1A17; --nk-ground-ink: #F4EFE6; } }
 :root[data-theme="dark"] { --nk-ground: #1B1A17; --nk-ground-ink: #F4EFE6; }
 :root[data-theme="light"] { color-scheme: light; }
@@ -194,3 +195,6 @@
   --st-done-text: #30d158; --st-working-text: #7ab8ff; --st-stuck-text: #ffb340; --st-broken-text: #ff8a80; --st-none-text: #bdb5a1;
   --glass: rgb(27 26 23 / 1); --glass-line: rgb(244 239 230 / 1);
 }
+
+/* more contrast: secondary text goes to full ink */
+@media (prefers-contrast: more) { :root, :root[data-theme] { --ink-2: var(--ink); --ink-3: var(--ink); } }

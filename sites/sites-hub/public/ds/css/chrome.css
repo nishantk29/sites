@@ -130,6 +130,8 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 :is(.nk-card--flat){--nk-ix-rest:0 0 0}
 /* a control inside a card must not inherit the card's rest shadow */
 :is(.nk-btn,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow){--nk-ix-rest:0 0 0}
+/* tap on press: no ~300ms tap delay and no double-tap zoom on anything tappable (the page can still pinch-zoom) */
+:is(a[href],button,summary,label,select,input,[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=menuitem]){touch-action:manipulation}
 :is(.nk-btn,.nk-tap,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow){cursor:pointer;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
 .nk-tap{text-decoration:none;color:inherit}
 @media (hover:hover){:is(.nk-btn,.nk-tap,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow):not(:disabled):not([aria-disabled="true"]):hover{transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
