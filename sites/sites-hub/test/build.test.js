@@ -7,7 +7,7 @@ const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const html = fs.readFileSync('public/index.html', 'utf8');
 
 test('every site has a host, a name and a description, with no duplicate hosts', () => {
-  for (const s of sites) for (const k of ['host', 'name', 'desc']) assert.ok(String(s[k] ?? '').trim(), `${s.host}: ${k}`);
+  for (const s of sites) for (const k of ['host', 'name', 'desc', 'tag', 'try', 'color', 'emblem']) assert.ok(String(s[k] ?? '').trim(), `${s.host}: ${k}`);
   assert.equal(new Set(sites.map((s) => s.host)).size, sites.length);
 });
 
@@ -17,13 +17,13 @@ test('the built page links every site over https on the main domain', () => {
   for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/[a-z0-9-]+\.hatethespurs\.com\/(credits\/#[a-z-]+)?$/);
 });
 
-test('the page lists every site once, in file order, with no screenshots or scripts', () => {
-  const links = [...html.matchAll(/class="card" href="([^"]+)"/g)].map((m) => m[1]);
+test('the page lists every site once, in file order, with no screenshots and only the shared scripts plus pick.js', () => {
+  const links = [...html.matchAll(/class="card card--[a-z]+" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, sites.map((s) => `https://${s.host}.hatethespurs.com/`));
   // The shared top bar carries the app icon as an <img>; the page itself has no screenshots.
   assert.doesNotMatch(html.replace(/<header class="nk-top">[\s\S]*?<\/header>/, ""), /<img /);
   // The shared light/dark script and the hidden 'coyg' egg module (the one footer script every site carries) are the only scripts.
-  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>/g, ''), /<script/);
+  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>|<script src="\/pick\.js" defer><\/script>/g, ''), /<script/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
 });
 
@@ -57,4 +57,19 @@ test('the credits page has one section per site in docs/credits.json, and each s
   const apps = JSON.parse(fs.readFileSync('../../docs/credits.json', 'utf8')).apps.filter((a) => a.app.startsWith('sites/'));
   for (const a of apps) assert.ok(credits.includes(`id="${a.app.slice(6)}"`), a.app);
   assert.match(html, /href="https:\/\/sites\.hatethespurs\.com\/credits\/#sites-hub"/);
+});
+
+test('each card has its own colour class, an emblem, a tag and a try line from the data, and the page has a pick button', () => {
+  assert.equal(new Set(sites.map((s) => s.color)).size, sites.length, 'colours are distinct');
+  const css = fs.readFileSync('public/site.css', 'utf8');
+  for (const s of sites) {
+    assert.ok(css.includes(`.card--${s.color}{`), `${s.color} has a class in site.css`);
+    assert.ok(html.includes(`card--${s.color}"`), s.host);
+    assert.ok(html.includes(`>${s.tag.replace(/&/g, '&amp;')}<`), `${s.host}: tag`);
+    assert.ok(html.includes(`<b>Try</b> ${s.try}`), `${s.host}: try`);
+  }
+  assert.equal((html.match(/class="card__emblem"/g) || []).length, sites.length);
+  assert.equal((html.match(/class="card__desc"/g) || []).length, sites.length);
+  assert.match(html, /<button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>/);
+  assert.ok(fs.statSync('public/pick.js').size < 2000);
 });
