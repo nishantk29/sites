@@ -157,7 +157,7 @@ test('phone-first, two panes on a laptop: nothing forces horizontal scroll', () 
 
 test('the service worker lists every file served, and the 404 and manifest follow the paper look', () => {
   const sw = read('public/sw.js');
-  const files = [...sw.match(/const FILES = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const files = [...sw.match(/const (?:FILES|PRECACHE) = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   for (const f of ['/styles.css', '/family.css', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest']) assert.ok(files.includes(f), f);
   assert.ok(!files.some((f) => /rubik/i.test(f)));
   const served = (dir, base = '') => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? served(`${dir}/${e.name}`, `${base}/${e.name}`) : [`${base}/${e.name}`]));

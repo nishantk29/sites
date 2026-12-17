@@ -18,5 +18,5 @@ test('the PDFs still ship in public/print, and print.html links to them', () => 
   for (const f of pdfs) assert.ok(html.includes(`/print/${f}`), `print.html does not link ${f}`);
 });
 test('same-origin GETs that are not navigations are cached on first fetch (so an opened PDF stays available)', () => {
-  assert.match(sw, /const hit = await caches\.match\(req, \{ ignoreSearch: true \}\);[\s\S]*?caches\.open\(CACHE\)\.then\(\(c\) => c\.put\(req, copy\)\)/);
+  assert.match(sw, /const res = await timed\(req, \{\}, NET_CAP\);\s*save\(path, res\.clone\(\)\);/);
 });

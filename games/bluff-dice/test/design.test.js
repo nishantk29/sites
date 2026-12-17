@@ -150,7 +150,7 @@ test('manifest is present, paper-coloured and linked; the service worker is regi
 
 test('sw.js lists every served file and VERSION is stamped at build time', () => {
   const sw = read('public/sw.js');
-  const files = JSON.parse(sw.match(/const FILES = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
+  const files = [...sw.match(/const PRECACHE = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   const served = [];
   (function walk(d) {
     for (const f of readdirSync(d)) {

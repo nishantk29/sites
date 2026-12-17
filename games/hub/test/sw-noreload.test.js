@@ -15,17 +15,14 @@ test('no forced reload: the page never calls location.reload() and the SW never 
 test('the SW still registers with updateViaCache none and checks for an update on load', () => {
   assert.match(html, /navigator\.serviceWorker\.register\('\/sw\.js',\{scope:'\/',updateViaCache:'none'\}\)\.then\(function\(r\)\{r\.update\(\)\}\)/);
 });
-test('CSS and JS are network-first (revalidated) with the cache only as the offline fallback; navigations too', () => {
+test('cached pages, CSS and JS are served from the cache at once and revalidated in the background (2026-12-17: slow-link play outranks freshness)', () => {
   const s = code(sw);
-  const branch = s.match(/if \(\/\\\.\(css\|js\|mjs\|webmanifest\)\$\/\.test\(url\.pathname\)\) \{[\s\S]*?return;\n  \}/);
-  assert.ok(branch, 'css/js branch present');
-  assert.match(branch[0], /await fetch\(req, \{ cache: 'no-cache' \}\)/);
-  assert.match(branch[0], /catch \{\s*return \(await caches\.match\(/);
-  assert.ok(s.indexOf(branch[0]) < s.indexOf("const hit = await caches.match(req"), 'css/js branch runs before the cache-first branch');
-  assert.match(s, /if \(req\.mode === 'navigate'\)[\s\S]*?fetch\(req, \{ cache: 'no-cache' \}\)/);
+  assert.match(s, /const hit = await lookup\(path\);\s*if \(hit\) \{ event\.waitUntil\(revalidate\(path\)\); return hit; \}/);
+  assert.match(s, /cache: 'no-cache'/);
+  assert.match(s, /const NET_CAP = 3000;/);
 });
-test('activation still clears old caches and claims clients (so offline keeps working on the new build)', () => {
-  assert.match(sw, /stale\.map\(\(k\) => caches\.delete\(k\)\)/);
+test('activation still clears old caches and claims clients; a new build never skips waiting by itself', () => {
+  assert.match(sw, /caches\.delete\(k\)/);
   assert.match(sw, /self\.clients\.claim\(\)/);
-  assert.match(sw, /self\.skipWaiting\(\)/);
+  assert.doesNotMatch(code(sw), /install[\s\S]{0,900}skipWaiting\(\)[\s\S]*addEventListener\('activate'/);
 });
