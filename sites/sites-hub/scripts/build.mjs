@@ -7,7 +7,18 @@ const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
 const arrow = '<svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
-const card = (s) => `<li><a class="card" href="${url(s.host)}"><h3 class="card__name">${esc(s.name)}</h3><span class="card__desc">${esc(s.desc)}</span><span class="card__host">${s.host}.hatethespurs.com</span>${arrow}</a></li>`;
+const INK = '#1b1a17';
+const EMBLEMS = {
+  receipt: '<path d="M16 8h32v48l-5-4-5 4-6-4-6 4-5-4-5 4z" fill="#fff"/><path d="M23 20h18M23 28h18M23 36h10"/>',
+  train: '<rect x="14" y="10" width="36" height="38" rx="9" fill="#fff"/><rect x="20" y="17" width="24" height="12" rx="3"/><circle cx="23" cy="39" r="2.5" fill="' + INK + '"/><circle cx="41" cy="39" r="2.5" fill="' + INK + '"/><path d="M20 48l-6 8M44 48l6 8M10 56h44"/>',
+  reel: '<rect x="8" y="14" width="48" height="36" rx="4" fill="#fff"/><path d="M8 22h48M8 42h48M16 14v8M26 14v8M38 14v8M48 14v8M16 42v8M26 42v8M38 42v8M48 42v8"/><path d="M32 41c-6-5-8-8-8-11a8 8 0 0116 0c0 3-2 6-8 11z" fill="#ffd93d"/><circle cx="32" cy="30" r="3"/>',
+  manual: '<path d="M10 12h20a4 4 0 014 4v38a4 4 0 00-4-4H10z" fill="#fff"/><path d="M54 12H38a4 4 0 00-4 4v38a4 4 0 014-4h16z" fill="#fff"/><path d="M17 22h10M17 30h10M41 22h7M41 30h7"/>',
+  power: '<path d="M24 6v12M40 6v12"/><path d="M16 18h32v8a16 16 0 01-32 0z" fill="#fff"/><path d="M32 42v14"/><path d="M34 22l-7 9h6l-3 8 9-11h-6z" fill="#ffd93d"/>',
+  dice: '<g transform="rotate(-8 32 32)"><rect x="12" y="12" width="40" height="40" rx="8" fill="#fff"/><g fill="' + INK + '" stroke="none"><circle cx="22" cy="22" r="3"/><circle cx="42" cy="22" r="3"/><circle cx="32" cy="32" r="3"/><circle cx="22" cy="42" r="3"/><circle cx="42" cy="42" r="3"/></g></g>',
+};
+const emblem = (k) => `<svg class="card__emblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${EMBLEMS[k]}</svg>`;
+const card = (s) => `<li><a class="card card--${s.color}" href="${url(s.host)}" data-name="${esc(s.name)}" data-try="${esc(s.try)}">${emblem(s.emblem)}<h3 class="card__name">${esc(s.name)}</h3><span class="card__tag">${esc(s.tag)}</span><span class="card__desc">${esc(s.desc)}</span><span class="card__try"><b>Try</b> ${esc(s.try)}</span><span class="card__host">${s.host}.hatethespurs.com</span>${arrow}</a></li>`;
+const MASCOT = `<svg class="mascot" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="mascot__body"><path d="M60 14V4" /><circle cx="60" cy="4" r="4" fill="#fff"/><path d="M22 70c0-30 16-56 38-56s38 26 38 56c0 18-12 30-38 30S22 88 22 70z" fill="#ffd93d"/><g class="mascot__eyes"><ellipse cx="45" cy="60" rx="6" ry="9" fill="${INK}" stroke="none"/><ellipse cx="75" cy="60" rx="6" ry="9" fill="${INK}" stroke="none"/></g><path class="mascot__smile" d="M48 78q12 10 24 0"/><ellipse class="mascot__o" cx="60" cy="80" rx="7" ry="8" fill="${INK}"/><path d="M40 100l-4 10M80 100l4 10"/></g></svg>`;
 const names = sites.map((s) => s.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('');
 
@@ -30,6 +41,7 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body data-impeccable-ignore="hard-offset-shadow">
@@ -40,6 +52,9 @@ ${TOP}
 <div class="hero">
   <h1 class="hero__title">${esc(h1)}</h1>
   <p class="hero__lede">${esc(lede)}</p>
+  <span class="hero__stamp">free, no account</span>
+  <div class="bg-scene">${MASCOT}</div>
+  <div class="pick"><button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
 </div>
 <section class="sites" id="sites" aria-labelledby="sites-title">
   <h2 class="visually-hidden" id="sites-title">The sites</h2>
@@ -48,6 +63,7 @@ ${TOP}
 </main>
 </div>
 ${FOOT}
+<script src="/pick.js" defer></script>
 </body>
 </html>
 `;
@@ -56,7 +72,7 @@ fs.writeFileSync('public/index.html', page({
   title: 'Hate the Spurs',
   description: `Small free sites I made: ${list}.`,
   h1: 'Hate the Spurs',
-  lede: 'Small sites I made and use. They’re free, and none of them needs an account.',
+  lede: 'Small sites I made because I wanted them. Poke around, nothing here wants your email.',
 }));
 fs.writeFileSync('public/404.html', `<!doctype html>
 <html lang="en">

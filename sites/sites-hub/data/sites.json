@@ -2,31 +2,55 @@
   {
     "host": "receipts",
     "name": "Policy Receipts",
-    "desc": "What New York politicians promised and what they actually did, with a source for every item."
+    "desc": "What New York politicians promised and what they actually did, with a source for every item.",
+    "color": "peach",
+    "emblem": "receipt",
+    "tag": "Promises, with proof.",
+    "try": "look up a promise and read the source behind it."
   },
   {
     "host": "nyctrains",
     "name": "NYC Trains",
-    "desc": "Live arrival times for the subway, LIRR and PATH stations you save."
+    "desc": "Live arrival times for the subway, LIRR and PATH stations you save.",
+    "color": "yellow",
+    "emblem": "train",
+    "tag": "Your stop, your trains.",
+    "try": "save the station you walk to every morning."
   },
   {
     "host": "reelmap",
     "name": "Reelmap",
-    "desc": "Search for a movie or show to see which streaming services carry it in each country."
+    "desc": "Search for a movie or show to see which streaming services carry it in each country.",
+    "color": "sky",
+    "emblem": "reel",
+    "tag": "Where is it streaming?",
+    "try": "search a show you love and compare countries."
   },
   {
     "host": "manuals",
     "name": "Manuals",
-    "desc": "Find the official manual for a device and save it with a clean file name."
+    "desc": "Find the official manual for a device and save it with a clean file name.",
+    "color": "lilac",
+    "emblem": "manual",
+    "tag": "Lost the manual? Found.",
+    "try": "look up the manual for that gadget nobody can work out."
   },
   {
     "host": "power",
     "name": "Power",
-    "desc": "What it costs to build power plants, and what the power sells for."
+    "desc": "What it costs to build power plants, and what the power sells for.",
+    "color": "mint",
+    "emblem": "power",
+    "tag": "What a power plant costs.",
+    "try": "set the cost of building a plant next to the price of its power."
   },
   {
     "host": "gamenight",
     "name": "Game Night",
-    "desc": "Party games to play together in the same room. Most need only one phone."
+    "desc": "Party games to play together in the same room. Most need only one phone.",
+    "color": "pink",
+    "emblem": "dice",
+    "tag": "Phones out, group in.",
+    "try": "pass one phone around and play a round before dinner."
   }
 ]

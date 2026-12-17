@@ -5,46 +5,71 @@
 .page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top)}
 .page>main{display:grid;gap:var(--section-gap)}
 
-/* hero: the page's one accent surface and its one standout moment */
-.hero{display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0;background:var(--accent);color:var(--accent-ink);
+/* hero: the page's one accent surface, now with a small mascot, a stamp and a "pick one for me" button */
+.hero{position:relative;display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0;background:var(--accent);color:var(--accent-ink);
   border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
-.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:30ch;text-wrap:balance}
-/* the heading for the list of sites is only for screen readers; it still sits on the type scale */
+.hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word;max-width:9ch}
+.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:26ch;text-wrap:balance}
+.hero__stamp{justify-self:start;padding:var(--s1) var(--s3);border:var(--line) solid currentColor;border-radius:var(--r-control);font-size:var(--fs-sub);font-weight:var(--w-heavy);transform:rotate(-3deg)}
+.bg-scene{position:absolute;top:var(--s4);right:var(--s4);width:112px}
+.mascot{display:block;width:100%;height:auto;fill:none;stroke:#1b1a17;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.bg-scene .mascot__eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.bg-scene .mascot__body{animation:bob 3.2s ease-in-out infinite}
+.mascot__o{display:none}
+/* hovering or focusing a card makes the mascot gasp */
+.page:has(.card:hover,.card:focus-visible) .mascot__smile{display:none}
+.page:has(.card:hover,.card:focus-visible) .mascot__o{display:block}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.pick{min-height:var(--s8);display:grid;gap:var(--s2);align-content:start}
+.pick__go{justify-self:start}
+.pick__go[hidden]{display:none}
+.pick__go:focus-visible,.card:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
+.pick__out{font-size:var(--fs-body);font-weight:var(--w-medium);max-width:34ch}
 #sites-title{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
 
-/* the sites: one card each, stacked, the whole card is the link (its name is an h3 for heading navigation) */
-.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--card-gap)}
-/* The text takes the card's full width; the arrow sits on the address line, so a phone never squeezes the description. */
-.card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "desc desc" "host arrow";grid-template-rows:auto auto 1fr;align-items:start;column-gap:var(--s4);
-  margin:0 var(--s1) var(--s1) 0;padding:var(--card-pad);background:var(--surface);color:var(--ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none;
+/* the sites: one coloured sticker each; the whole card is the link (its name is an h3 for heading navigation).
+   The text colours are fixed ink on the pastel, so the stickers read the same in light and dark. */
+.cards{list-style:none;margin:0;padding:var(--s2) 0;display:grid;gap:var(--card-gap)}
+.card{--rot:-1.2deg;--c:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"emb name name" "emb tag tag" "desc desc desc" "try try try" "host host arrow";
+  align-items:start;column-gap:var(--s4);margin:0 var(--s1) var(--s1) 0;padding:var(--card-pad);background:var(--c);color:#1b1a17;
+  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none;transform:rotate(var(--rot));
   --nk-ix-rest:5px 5px 0;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
-/* the shared interaction states (docs/design-standard.md): hover lifts, press sinks */
-@media (hover:hover){.card:hover{text-decoration:none;transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
-.card:active{transform:scale(var(--nk-ix-press-scale));box-shadow:var(--nk-ix-rest) var(--ink);transition-duration:var(--nk-ix-press-ms)}
-.card__name{grid-area:name;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
-.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
-.card__host{grid-area:host;align-self:end;padding-top:var(--s4);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
-.card__arrow{grid-area:arrow;width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
-  align-self:end}
-
+.cards>li:nth-child(even) .card{--rot:1deg}
+.cards>li:nth-child(3n) .card{--rot:-.6deg}
+.card--peach{--c:#ffb86b}.card--yellow{--c:#ffd93d}.card--sky{--c:#7cc8ff}.card--lilac{--c:#b9a3ff}.card--mint{--c:#6fe0a6}.card--pink{--c:#ff93be}
+@media (hover:hover){.card:hover{text-decoration:none;transform:rotate(0) translate(-2px,-2px);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
+.card:active{transform:rotate(0) scale(var(--nk-ix-press-scale));box-shadow:var(--nk-ix-rest) var(--ink);transition-duration:var(--nk-ix-press-ms)}
+.card__emblem{grid-area:emb;width:64px;height:64px;fill:none;stroke:#1b1a17;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.card__name{grid-area:name;align-self:end;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
+.card__tag{grid-area:tag;font-size:var(--fs-body);font-weight:var(--w-heavy)}
+.card__desc{grid-area:desc;margin-top:var(--s3);font-size:var(--fs-body);line-height:var(--lh-body);color:#3b3832;max-width:var(--measure);text-wrap:pretty}
+.card__try{grid-area:try;margin-top:var(--s3);padding:var(--s2) var(--s3);background:rgba(255,255,255,.55);border:var(--line) dashed #1b1a17;border-radius:var(--r-control);font-size:var(--fs-sub);line-height:var(--lh-body)}
+.card__try b{font-weight:var(--w-heavy);margin-right:var(--s1)}
+.card__try b::after{content:":"}
+.card__host{grid-area:host;align-self:end;padding-top:var(--s4);font-size:var(--fs-sub);color:#3b3832;overflow-wrap:anywhere}
+.card__arrow{grid-area:arrow;width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;align-self:end}
+/* the card that "Pick one for me" chose: a bounce, then it stays offset so the choice is still clear */
+.card.is-pick{box-shadow:var(--nk-ix-hover-offset) var(--ink);animation:pop .7s var(--nk-ix-ease)}
+@keyframes pop{30%{transform:rotate(2deg) translateY(-14px)}60%{transform:rotate(-2deg) translateY(2px)}}
 
 @media (min-width:740px){
-  /* the title keeps its one-line width; the lede sits beside it when both fit and drops under it when they don't */
-  .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s7);padding:var(--s7) var(--s6)}
-  .hero__title{flex:0 1 auto}
-  .hero__lede{flex:0 1 22rem}
+  .hero{padding:var(--s7) var(--s6);grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .hero__title,.hero__lede,.hero__stamp,.pick{grid-column:1}
+  .hero__title{max-width:none}
+  .bg-scene{width:176px;top:var(--s6);right:var(--s7)}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cards>li{display:grid}
-  .cards>li:last-child:nth-child(odd){grid-column:1 / -1} /* an odd last site spans the row instead of leaving a hole */
 }
 @media (min-width:1100px){
   .hero{padding:var(--s8) var(--s7)}
+  .bg-scene{width:224px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
   .card{transition:none}
-  .card:active{transform:none}
+  .card:active{transform:rotate(var(--rot))}
+  .mascot__body,.mascot__eyes,.card.is-pick{animation:none}
 }
 
 /* Credits, help and 404 use the shared text page (.nk-textpage in the design system). Credits adds only the groups inside a
