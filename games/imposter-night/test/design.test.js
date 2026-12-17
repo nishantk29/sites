@@ -16,7 +16,7 @@ const block = (css, start) => { const i = css.indexOf(start); return css.slice(i
 const vars = (b) => Object.fromEntries([...b.matchAll(/(--[\w-]+):\s*([^;}]+)/g)].map((m) => [m[1], m[2].trim()]));
 const light = vars(block(CSS, ':root{'));
 const dark = { ...light, ...vars(block(CSS, ':root:not([data-theme="light"]){')) };
-const MINE = '#F0488C';
+const MINE = '#D81E78';
 
 test('the kit is linked first and the game sets the five hooks on :root', () => {
   const html = read('index.html');

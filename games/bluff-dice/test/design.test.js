@@ -31,22 +31,22 @@ for (const [name, v] of [['light', light], ['dark', dark]]) {
     assert.ok(ratio(v.muted, v['f-bg']) >= 4.5, 'muted on paper');
     assert.ok(ratio(v.muted, v['paper-2']) >= 4.5, 'muted on paper-2');
     assert.ok(ratio(v['f-ink'], v['paper-2']) >= 4.5, 'ink on paper-2');
-    assert.ok(ratio(v['f-on-accent'], v['f-accent']) >= 4.5, 'on-accent on the gold fill');
+    assert.ok(ratio(v['f-on-accent'], v['f-accent']) >= 4.5, 'on-accent on the brown fill');
     assert.ok(ratio(v['f-danger'], v['f-bg']) >= 4.5, 'danger on paper');
     assert.ok(ratio(v['f-ink'], v['f-bg']) >= 3, 'ink outline on paper');
   });
 }
 
-test('dark: the gold fill itself stands off the dark paper at 3:1 (light relies on the ink outline)', () => {
+test('dark: the brown fill itself stands off the dark paper at 3:1 (light relies on the ink outline)', () => {
   assert.ok(ratio(dark['f-accent'], dark['f-bg']) >= 3);
 });
 
-test('the hub paper and ink are used, and the game keeps its own gold accent', () => {
+test('the hub paper and ink are used, and the game keeps its own brown accent', () => {
   assert.equal(light['f-bg'], '#F4EFE6');
   assert.equal(light['f-ink'], '#1B1A17');
   assert.equal(dark['f-bg'], '#171613');
   assert.equal(dark['f-ink'], '#F1EBDF');
-  assert.equal(light['f-accent'], '#E0AE52');
+  assert.equal(light['f-accent'], '#9A5A2B');
   assert.equal(light['f-line'], light['f-ink']);
 });
 

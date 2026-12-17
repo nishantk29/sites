@@ -1,8 +1,8 @@
 /* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
    do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
 :root{
-  --f-accent:#2E9E78;
-  --f-on-accent:#111113;
+  --f-accent:#2DC08D;
+  --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
   --f-bg:#F4EFE6;
   --f-ink:#1B1A17;

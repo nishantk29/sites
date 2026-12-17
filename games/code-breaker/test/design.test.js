@@ -22,9 +22,9 @@ test('contrast: every text pair is at least 4.5:1 in light and dark, outlines at
   for (const v of [light, dark]) assert.ok(ratio(v['--f-ink'], v['--f-bg']) >= 7);
 });
 
-test('the primary button label passes on the gold accent in both modes, and the accent stays the same gold', () => {
-  assert.equal(light['--f-accent'], '#E0AE52');
-  assert.equal(dark['--f-accent'], '#E0AE52');
+test('the primary button label passes on the yellow accent in both modes, and the accent stays the same yellow', () => {
+  assert.equal(light['--f-accent'], '#FFC20E');
+  assert.equal(dark['--f-accent'], '#FFC20E');
   assert.ok(ratio(dark['--f-on-accent'], dark['--f-accent']) >= 4.5);
 });
 
