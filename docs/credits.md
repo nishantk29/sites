@@ -348,20 +348,6 @@ Reused code, fonts and data:
 
 RULES.md refers to the Avalon roles (Merlin, Mordred, Oberon), so the Avalon game is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/.
 
-## Rare answer
-
-`games/rare-answer`
-
-Inspired by:
-
-- None recorded.
-
-Reused code, fonts and data:
-
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `games/rare-answer/public/fonts/geist-var.woff2`, `games/rare-answer/public/fonts/LICENSE-geist.txt`
-
-An original game. Its prompts, answer tables and tiers were written for this game. Geist is the only third-party face.
-
 ## Spades
 
 `games/spades`

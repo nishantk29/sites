@@ -30,7 +30,6 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 | `odd-one-out` | Placeholder (README only) |
 | `property-deal` | Built, not live yet (pass the phone or play the computer; rooms come later; hub entry hidden until deploy) |
 | `quest-night` | Live |
-| `rare-answer` | Built, not live yet (step 1: engine and prompt bank; no UI) |
 | `spades` | Built, not live yet (you and a computer partner against two computers, or pass the phone; rooms later; hub entry hidden until approved) |
 | `spark` | Placeholder (README only) |
 | `table-questions` | Live |

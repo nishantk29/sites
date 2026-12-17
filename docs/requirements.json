@@ -308,22 +308,13 @@
       "note": "Kit copy identical, play.js imports it once (games), one egg script tag per static page with a footer and EGG_SCRIPT in Worker renderers (sites). Gaps: scripts/coyg-known.json."
     },
     {
-      "id": "R-035",
-      "rule": "The Rare Answer game has no Krillion name, link or credit",
-      "source": "owner ask 2026-12",
-      "scope": "games/rare-answer",
-      "check": "games/rare-answer/test/daily.test.js",
-      "status": "enforced",
-      "note": "Asserts the daily text has no \"krillion\"; the app files and credits are not scanned."
-    },
-    {
       "id": "R-036",
       "rule": "No Wordle, Connections, Murdoku, Cluedo, Catan, Hasbro or Monopoly names or art anywhere",
       "source": "owner ask 2026-12",
       "scope": "all",
       "check": "scripts/banned-names.test.mjs",
       "status": "enforced",
-      "note": "Scans every tracked text file and file name; documented exceptions in scripts/banned-names-known.json (shrink-only). Open: rare-answer quiz prompts name Monopoly, Cluedo and Catan as answers."
+      "note": "Scans every tracked text file and file name; documented exceptions in scripts/banned-names-known.json (shrink-only)."
     },
     {
       "id": "R-037",
