@@ -3,11 +3,7 @@
     { "file": "docs/requirements.json", "reason": "The ledger entry for this rule lists the banned names." },
     { "file": "docs/requirements.md", "reason": "Generated from the ledger, which lists the banned names." },
     { "file": "scripts/banned-names.test.mjs", "reason": "The check itself holds the list." },
-    { "file": "scripts/banned-names-known.json", "reason": "Reasons here may quote a name." },
     { "file": "games/property-deal/test/names.test.js", "reason": "Property Deal's own test bans these names; it has to spell them." },
-    { "file": "games/rare-answer/test/daily.test.js", "reason": "Test fixture about answer matching." },
-    { "file": "games/rare-answer/data/prompts.json", "reason": "Open violation: a 'Name a board game' quiz prompt lists real titles (Monopoly, Cluedo/Clue, Catan) as survey answers. Owner to decide: drop the prompt or keep it as trivia content." },
-    { "file": "games/rare-answer/public/data/prompts.json", "reason": "Synced copy of games/rare-answer/data/prompts.json (same open violation)." },
     { "file": "sites/promise-tracker/data/congress/bills.json", "reason": "Congressional bill titles from the public record; the word is not ours." },
     { "file": "sites/promise-tracker/data/congress/bills-summaries/part-0.json", "reason": "Congressional bill summaries from the public record." }
   ]

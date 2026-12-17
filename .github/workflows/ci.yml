@@ -60,8 +60,8 @@ jobs:
           base="${{ github.event.pull_request.base.sha }}"
           changed=$(git diff --name-only "$base"...HEAD)
           touched=$(echo "$changed" | awk -F/ '($1=="games"||$1=="sites")&&NF>2{print $1"/"$2}' | sort -u)
-          touched=$(for a in $touched; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
-          every=$(ls -d games/*/ sites/*/ | sed 's#/$##'); every=$(for a in $every; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
+          touched=$(for a in $touched; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done || true)
+          every=$(ls -d games/*/ sites/*/ | sed 's#/$##'); every=$(for a in $every; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done || true)
           # Unit tests: the changed apps. Basics, design detector and smoke: the changed apps, or every app when one of
           # their scripts or a workflow changed.
           if echo "$changed" | grep -qE '^(scripts/(check-basics|smoke-browser|ci-strict|check-impeccable|impeccable-pages)|\.github/workflows/ci\.yml)'; then
