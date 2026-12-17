@@ -24,12 +24,12 @@ test('Road trip with 4 people: the road-trip games that take 4: two talking game
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'road-trip', n: 4 })))), ['bluff', 'hearts', 'lastletter', 'spades']);
 });
 test('situation x player count x style combinations narrow the shelf together', () => {
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 4 })))), ['bluff', 'clue', 'eightswild', 'hearts', 'imposter', 'lastletter', 'odd', 'propertydeal', 'rare', 'spades', 'table', 'truths'], 'Brass Wallet is a helper tool, not a game: it never shows in the filters');
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'big-group', n: 5 })))), ['clue', 'gilded', 'imposter', 'mafia', 'odd', 'quest', 'rare', 'table', 'truths']);
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'dinner', style: 'own-phones' })))), ['bluff', 'odd', 'rare', 'table', 'truths'], 'Two Truths, Table Questions and Rare Answer have rooms on everyone\u2019s own phone');
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 4 })))), ['bluff', 'clue', 'eightswild', 'hearts', 'imposter', 'lastletter', 'odd', 'propertydeal', 'spades', 'table', 'truths'], 'Brass Wallet is a helper tool, not a game: it never shows in the filters');
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'big-group', n: 5 })))), ['clue', 'gilded', 'imposter', 'mafia', 'odd', 'quest', 'table', 'truths']);
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ sit: 'dinner', style: 'own-phones' })))), ['bluff', 'odd', 'table', 'truths'], 'Two Truths and Table Questions have rooms on everyone\u2019s own phone');
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ style: 'secret-roles', n: 6 })))), ['gilded', 'imposter', 'mafia', 'quest']);
   assert.deepEqual(ids(all.filter((g) => S.matches(g, st({ style: 'no-setup', n: 12 })))), ['table'], 'No setup for 12: Table Questions (2-12), Two Truths stops at 10');
-  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 12 })))), ['mafia', 'odd', 'rare', 'table'], '12 or more: Mafia has no upper limit, The Odd Card, Rare Answer and Table Questions go up to 12');
+  assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ n: 12 })))), ['mafia', 'odd', 'table'], '12 or more: Mafia has no upper limit, The Odd Card and Table Questions go up to 12');
 });
 test('the search matches the name and the alternate names, case-insensitively, and combines with the filters', () => {
   assert.deepEqual(ids(visibleGames().filter((g) => S.matches(g, st({ q: 'AVALON' })))), ['quest']);
