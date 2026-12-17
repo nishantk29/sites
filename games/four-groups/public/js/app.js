@@ -190,8 +190,7 @@ addEventListener('resize', () => requestAnimationFrame(fitTiles));
 
 function board() {
   const { game, puzzle, picked } = play;
-  const rows = [...game.solved].sort((a, b) => a - b).map(groupRow); // rows run Easy to Tricky, whatever order they were solved in
-  const tiles = game.order.map((id) => {
+  const tileBtn = (id) => {
     const t = puzzle.tiles[id];
     const on = picked.includes(id);
     return h('button', {
@@ -209,8 +208,17 @@ function board() {
         document.querySelector(`.fg-tile[data-tile="${next}"]`)?.focus();
       },
     }, t.text);
+  };
+  // Each solved group sits in the row of its own rank (Easy first, Tricky last), whatever order they
+  // were solved in. The words still in play fill the other rows, four to a row, in their current order.
+  let at = 0;
+  const slots = [0, 1, 2, 3].map((tier) => {
+    if (game.solved.includes(tier)) return groupRow(tier);
+    const ids = game.order.slice(at, at + 4);
+    at += 4;
+    return h('div', { class: 'fg-grid', role: 'group', 'aria-label': 'Words still in play' }, ids.map(tileBtn));
   });
-  return h('div', { class: 'fg-board' }, rows, tiles.length ? h('div', { class: 'fg-grid', role: 'group', 'aria-label': 'Sixteen words. Pick four that belong together.' }, tiles) : null);
+  return h('div', { class: 'fg-board' }, slots);
 }
 
 function mistakeMeter() {

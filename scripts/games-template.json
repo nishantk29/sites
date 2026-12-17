@@ -17,6 +17,7 @@
     "games/spades",
     "games/table-questions",
     "games/two-truths",
+    "games/waystone",
     "games/whodunit-grid",
     "games/word-ladder"
   ],

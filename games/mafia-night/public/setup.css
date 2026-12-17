@@ -2,6 +2,9 @@
 .setup-page,.setup{max-width:640px;margin-inline:auto}
 .dock-in{flex:1 1 auto;display:flex;flex-direction:column;gap:var(--f-s2);min-width:0}
 .dock-row{display:flex;gap:var(--f-s2)}.dock-row .dock-back{flex:0 0 auto}
+/* the dock's width:100% on every button made Back fill the row and pushed Next off the edge at 390 */
+.action-dock .dock-row .dock-back{width:auto;min-width:var(--f-s8)}
+.action-dock .dock-row .f-btn--primary{flex:1 1 0;min-width:0;width:auto}
 .dock-why{margin:0;font-size:.9375rem;line-height:1.35;color:var(--f-muted)}
 .dock-why .linkish{margin-left:var(--f-s2);color:var(--f-accent);min-height:44px}
 .setup-progress{display:flex;align-items:center;gap:var(--f-s3);flex-wrap:wrap;margin-bottom:var(--f-s2)}

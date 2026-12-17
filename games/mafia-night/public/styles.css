@@ -1240,9 +1240,11 @@ html[data-vt] .rcard,html[data-vt] .waiting .rcard-back{view-transition-name:rol
 .secret-hold:active{cursor:grabbing}
 .secret-veil{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:var(--f-s2);padding:var(--f-s4);text-align:center;border-radius:inherit;
   background:#0B0B0D;opacity:1;transition:opacity var(--f-dur-slow) var(--f-ease)}
+.secret-veil{color:#F1E6D2}
+.secret-veil small{color:#B9AE9A}
 .secret-veil .ui-ico{width:34px;height:34px;color:var(--f-accent);vertical-align:0}
 .secret-veil span{font-weight:800;font-size:var(--f-fs-lg);line-height:1.2}
-.secret-veil small{font-size:var(--f-fs-sm);color:var(--f-muted)}
+.secret-veil small{font-size:var(--f-fs-sm)}
 .secret.is-open .secret-veil{opacity:0}
 @media (min-width:1024px){.secret-card{width:min(100%,420px)}}
 @media (prefers-reduced-motion:reduce){
@@ -1361,3 +1363,5 @@ html[data-fx="off"] .reveal-rows .cast-row{animation:none}
 @keyframes fedora-tip{0%,100%{transform:rotate(0)}40%{transform:rotate(-12deg) translateY(-2px)}}
 @keyframes fedora-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.bg-scene .bg-fog{animation:none !important}}
+/* tap targets: icon-only buttons and the Edit links are at least 44px wide as well as tall */
+button.f-btn,button.linkish{min-width:var(--f-tap)}

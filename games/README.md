@@ -34,5 +34,6 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 | `spark` | Placeholder (README only) |
 | `table-questions` | Live |
 | `two-truths` | Live |
+| `waystone` | Built, not live yet (play the computers or pass the phone; hub entry hidden until approved) |
 | `whodunit-grid` | Built, not live yet (solo daily logic grid; hub entry hidden until deploy) |
 | `word-ladder` | Built, not live yet (solo daily word ladder; hub entry hidden until deploy) |

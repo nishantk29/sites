@@ -241,7 +241,9 @@ One standard for every room game, drawn by `packages/rooms/public/rooms/views.js
 
 ## Exceptions
 
-`scripts/design-standard-exceptions.json` lists an app and a rule that the app keeps on purpose, with a reason. It is empty: the user chose full adoption for Mafia Night, Quest Night and The Gilded Chamber. Adding an exception needs the user's approval.
+`scripts/design-standard-exceptions.json` lists an app and a rule that the app keeps on purpose, with a reason. The user chose full adoption for Mafia Night, Quest Night and The Gilded Chamber. Adding an exception needs the user's approval. Current exceptions:
+
+- **Four groups, `small-text`:** the user approved its phone tiles shrinking the word text to 12px minimum, so sixteen words fit a 390px screen. The standing minimum of 15px applies everywhere else, including the rest of Four groups.
 
 ## Template rules
 
