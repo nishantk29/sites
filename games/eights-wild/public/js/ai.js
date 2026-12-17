@@ -29,6 +29,10 @@ const unseenBySuit = (s, hand) => {
   return seen; // cards of the suit already in view; 13 - seen is how many are hidden
 };
 
+// What holding back an eight is worth, by the smallest other hand: an eight left in hand costs 50 points, so the nearer
+// someone is to going out the cheaper it is to spend one (two eights cannot both be dumped on the last turn).
+const EIGHT_COST = [6, 6, 10, 16, 24, 32, 40];
+
 // Picks one move for the seat to act. `rng` (optional) adds a little variety inside rollouts.
 export function heuristicMove(s, moves, rng) {
   if (moves[0].type !== 'play') return moves[0];
@@ -53,7 +57,7 @@ export function heuristicMove(s, moves, rng) {
     }
     let score = follow * 3 + (hand.length === 1 ? 1000 : 0);
     if (eight) {
-      score -= threat ? 6 : 40;
+      score -= EIGHT_COST[Math.min(minOpp, EIGHT_COST.length - 1)];
       score += hand.filter((c) => c.suit === suit && c.rank !== '8').length;
     } else {
       score += points(card) * 0.6 - sameRank * 0.5;
@@ -88,14 +92,19 @@ function determinize(s, seat, rng) {
     if (o === seat) continue;
     const need = s.hands[o].length;
     const voids = (s.voids && s.voids[o]) || [];
-    const quota = voids.length;
-    const bad = (c) => c.rank === '8' || voids.some((v) => c.suit === v.suit || c.rank === v.rank);
+    // Draw i proved the seat then held no eight and nothing matching that draw's suit or rank, so any such card it
+    // holds now came from that draw or a later one: at most (draws on record - i) of them, the newest draw allowing one.
+    const k = voids.length;
+    const count = new Array(k).fill(0);
     const hand = [];
-    let used = 0;
     for (let i = 0; i < pool.length && hand.length < need; i += 1) {
       if (taken[i]) continue;
-      if (quota !== undefined && voids.length && bad(pool[i])) { if (used >= quota) continue; used += 1; }
-      taken[i] = true; hand.push(pool[i]);
+      const c = pool[i];
+      let ok = true;
+      for (let v = 0; v < k && ok; v += 1) if ((c.rank === '8' || c.suit === voids[v].suit || c.rank === voids[v].rank) && count[v] >= k - v) ok = false;
+      if (!ok) continue;
+      for (let v = 0; v < k; v += 1) if (c.rank === '8' || c.suit === voids[v].suit || c.rank === voids[v].rank) count[v] += 1;
+      taken[i] = true; hand.push(c);
     }
     for (let i = 0; i < pool.length && hand.length < need; i += 1) if (!taken[i]) { taken[i] = true; hand.push(pool[i]); }
     hands[o] = hand;
@@ -104,15 +113,21 @@ function determinize(s, seat, rng) {
   return { ...s, hands, stock };
 }
 
-// Reward in [0, 1] for `seat`. At a round end the winner scores 1; a loser keeps a little credit for a light hand.
-// Mid-round (a search that stops early) a heuristic reads the hand sizes and points.
+// Reward in [0, 1] for `seat`: a reading of its chance to win the GAME, not the round. The round winner takes the points
+// left in the other hands and the game runs to 100, so a round lost with a light hand is worth far more than one lost
+// holding an eight. A finished game scores 1 or 0; otherwise the lead over the best other seat sets the value, 0.5 when level.
+// Mid-round (a search that stops early) the points still in hand stand in for the round's result.
+const SCALE = 120; // a 60-point lead reads as a near-certain game
+const lead = (s, seat, inHand) => {
+  const standing = (o) => s.scores[o] - inHand * handPoints(s.hands[o]);
+  let other = -Infinity;
+  for (let o = 0; o < s.scores.length; o += 1) if (o !== seat && standing(o) > other) other = standing(o);
+  return standing(seat) - other;
+};
 function reward(s, seat) {
-  if (s.phase !== 'play') {
-    if (s.last && s.last.winner === seat) return 1;
-    return 0.25 * (1 - Math.min(1, handPoints(s.hands[seat]) / 60));
-  }
-  const mine = s.hands[seat];
-  return 0.2 * (1 - Math.min(1, handPoints(mine) / 80)) + 0.05 * (1 - mine.length / 8);
+  if (s.phase === 'game-over') return s.winner === seat ? 1 : 0;
+  const d = s.phase === 'play' ? lead(s, seat, 0.5) : lead(s, seat, 0);
+  return Math.max(0.02, Math.min(0.98, 0.5 + d / SCALE));
 }
 
 export const eightsAdapter = {

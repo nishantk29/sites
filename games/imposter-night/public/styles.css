@@ -61,7 +61,8 @@ a{color:inherit;text-underline-offset:3px}
 
 /* inputs: the hub's search box look */
 input,select,textarea{min-height:52px;padding:0 var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font-size:var(--f-fs-md);font-weight:500;width:100%}
-select{min-height:52px}
+select{min-height:52px;-webkit-appearance:none;appearance:none;padding-right:var(--f-s7);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231B1A17' stroke-width='3'/%3E%3C/svg%3E");background-position:right var(--f-s4) center;background-repeat:no-repeat}
+:root:not([data-theme="light"]) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F1EBDF' stroke-width='3'/%3E%3C/svg%3E")}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 label{font-weight:700;font-size:var(--f-fs-sm)}
 .pair{display:grid;gap:var(--f-s1)}

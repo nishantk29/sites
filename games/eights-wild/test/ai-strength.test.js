@@ -20,7 +20,7 @@ const bar = (name, a, b, floor) => test(`${name}: lower 95% bound above ${floor 
   console.log(`  ${name}: ${(r.winRate * 100).toFixed(1)}% (n=${N} seeds, ${r.games} games, W/T/L ${r.wtl.join('/')}, 95% interval ${(r.low * 100).toFixed(1)}-${(r.high * 100).toFixed(1)}, mean rank ${r.meanRank.toFixed(2)})`);
   assert.ok(r.low > floor, `${name} lower bound ${r.low}`);
 });
-bar('hard vs random', mk('hard'), rand, 0.8);
+bar('hard vs random', mk('hard'), rand, 0.85);
 bar('hard vs easy', mk('hard'), mk('easy'), 0.55);
 bar('hard vs medium', mk('hard'), mk('medium'), 0.5);
 bar('medium vs easy', mk('medium'), mk('easy'), 0.5);
