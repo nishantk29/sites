@@ -861,7 +861,7 @@
       "rule": "Every game with an engine plays seeded full games with bots in its own npm test (50 a run; npm run playthrough -- --games=500 for deep runs): the game ends, a winner or score comes out, no exception, the state stays plain JSON, a save resumes to the same finish, and the game's own invariants hold",
       "source": "owner ask 2026-12-21",
       "scope": "games",
-      "check": "packages/playthrough/test/harness.test.mjs",
+      "check": "packages/playthrough/test/coverage.test.mjs",
       "status": "enforced",
       "note": "Adapters in games/<game>/test/playthrough.adapter.js; Quest Night, Council Night, Mafia Night and Brass Wallet keep their own seeded sim-invariants suites"
     }
