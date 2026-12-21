@@ -194,7 +194,7 @@ test('leaving: refused mid-round (and the phone is told so), allowed on the resu
 test('the offline cache holds every file the pages and manifest point at', async () => {
   const { readFileSync } = await import('node:fs');
   const read = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
-  const files = read('sw.js').match(/const FILES = \[([^\]]*)\]/)[1];
+  const files = read('sw.js').match(/const (?:FILES|PRECACHE) = \[([^\]]*)\]/)[1];
   const refs = [...JSON.parse(read('manifest.webmanifest')).icons.map((i) => i.src),
     ...[...read('index.html').matchAll(/(?:href|src)="(\/[^"#?]+\.[a-z0-9]+)"/g)].map((m) => m[1]), '/404.html'];
   for (const f of refs) assert.ok(files.includes(`'${f.startsWith('/') ? f : `/${f}`}'`), `${f} is precached`);

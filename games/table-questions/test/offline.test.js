@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 const sw = readFileSync('public/sw.js', 'utf8');
-const listed = new Set([...sw.matchAll(/'(\/[^']*)'/g)].map((m) => m[1]));
+const listed = new Set([...sw.split('const PRECACHE = [')[1].split('];')[0].matchAll(/'(\/[^']*)'/g)].map((m) => m[1]));
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -34,5 +34,5 @@ test('the cache version is the build-time placeholder; the deploy build stamps t
 
 test('the service worker caches only good responses, never a 404 or a server error', () => {
   const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
-  assert.match(sw, /if \(res\.ok\) \{[^}]*c\.put\(/);
+  assert.match(sw, /const storable = \(res\) => res && res\.ok && res\.status === 200/);
 });

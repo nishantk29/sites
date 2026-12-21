@@ -1,5 +1,5 @@
-/* nk design system v4.0.0: tokens. Warm white paper, ink outlines, flat shapes, one accent per site.
-   The look matches the Game Night hub: Geist everywhere, 3px ink outlines, 4px corners, hard offset shadows.
+/* nk design system v4.1.0: tokens. Warm paper, ink outlines, flat shapes, one accent per site.
+   The look matches the Game Night hub: Geist everywhere, 2px ink outlines, 4px corners, no resting shadows.
    Light and dark both keep the paper feel. One container (1200px, 20/40 margin) is shared by every section. */
 @font-face {
   font-family: "Geist";
@@ -44,18 +44,19 @@
   --w-strong: var(--nk-w-bold);
   --w-heavy: var(--nk-w-bold);   /* headings and big labels, as on the hub */
 
-  /* Neutrals (light). Sites use a cool white ground with white surfaces (owner decision 2026-12-12). The games keep the
-     warm paper (#F4EFE6, --nk-ground), so the sites' ground is its own value here, not --nk-ground. Ink stays the same.
-     ink-2 is lead / secondary; ink-3 is muted meta (6.8:1 on bg-alt, 7.4:1 on bg). */
-  --bg: #f6f7f9;
-  --bg-alt: #eceef2;
-  --surface: #ffffff;
+  /* Neutrals (light). Every site stands on the games' warm paper (owner ask 2026-12-16, replaces the cool white of
+     2026-12-12): the ground is the foundation's --nk-ground (#F4EFE6), surfaces are a lighter sheet of the same paper and
+     washes a darker one, so nothing reads cool grey. ink-2 is lead / secondary; ink-3 is muted meta (6.1:1 on bg-alt,
+     6.8:1 on bg, 7.4:1 on surface). */
+  --bg: #f4efe6;        /* = --nk-ground */
+  --bg-alt: #eae3d5;    /* wash: table stripes, code, quiet panels */
+  --surface: #fbf8f1;   /* a lighter sheet: cards, inputs */
   --ink: #1b1a17;       /* = --nk-ground-ink */
   --ink-2: #3b3832;
   --ink-3: #55514a;
   --hairline: #1b1a17;  /* outlines: boxes, buttons, fields. Ink, not grey. */
-  --rule: #d5d8de;      /* soft dividers between list rows only */
-  --fill: #e6e8ec;
+  --rule: #d8cfbe;      /* soft dividers between list rows only (warm) */
+  --fill: #e2d9c8;
   /* The one accent. Each site overrides it in its own site.css. */
   --accent: #c8102e;
   --accent-ink: #fdfcfa;
@@ -77,7 +78,7 @@
   --glass-line: #1b1a17;
   --blur: 0px;
 
-  /* Outline and shadow: the hub's look. Boxes get a 3px ink outline and a hard offset shadow. */
+  /* Outline and shadow: the hub's look. Boxes get a 2px ink outline; the hard offset shadow shows on hover and press only. */
   --line: var(--nk-border-w);
   --shadow: var(--nk-card-shadow); /* cards only: 5px 5px 0 ink. Never on a control. */
   --shadow-lift: var(--nk-ix-hover-offset) var(--ink);
@@ -97,7 +98,7 @@
   --card-gap: var(--s4);                          /* between cards in a list or grid */
   --card-pad: var(--s4);                          /* inside a card; var(--s5) from 740px */
   --tap: 44px;                                    /* the smallest touch target */
-  --bar-h: 59px;                                  /* the shared top bar: 56px row and its 3px rule */
+  --bar-h: 58px;                                  /* the shared top bar: 56px row and its 2px rule */
   --cols: 4;
   --gutter: 16px;
   --measure: 38em;
@@ -118,14 +119,14 @@
 :root {
   --nk-ground: #F4EFE6;
   --nk-ground-ink: #1B1A17;
-  --nk-fs-small-px: 15px;
-  --nk-fs-body-px: 17px;
-  --nk-fs-lead-px: 20px;
-  --nk-fs-h3-px: 22px;
-  --nk-fs-h2-px: 28px;
-  --nk-fs-h1-px: 40px;
-  --nk-fs-display-px: 64px;
-  --nk-fs-display-phone-px: 44px;
+  --nk-fs-small-px: 0.9375rem;
+  --nk-fs-body-px: 1.0625rem;
+  --nk-fs-lead-px: 1.25rem;
+  --nk-fs-h3-px: 1.375rem;
+  --nk-fs-h2-px: 1.75rem;
+  --nk-fs-h1-px: 2.5rem;
+  --nk-fs-display-px: 4rem;
+  --nk-fs-display-phone-px: 2.75rem;
   --nk-fs-small: var(--nk-fs-small-px);
   --nk-fs-body: var(--nk-fs-body-px);
   --nk-fs-lead: var(--nk-fs-lead-px);
@@ -148,7 +149,7 @@
   --nk-space-s7: 48px;
   --nk-space-s8: 64px;
   --nk-control-h: 52px;
-  --nk-border-w: 3px;
+  --nk-border-w: 2px;
   --nk-radius: 4px;
   --nk-logo-r: 7px;
   --nk-logo-ring: 2px;
@@ -166,6 +167,7 @@
   --nk-ix-wash-press: 14%;
 }
 @media (prefers-reduced-motion: reduce) { :root { --nk-ix-hover-move: none; --nk-ix-hover-ms: 0s; --nk-ix-press-ms: 0s; } }
+@media (prefers-contrast: more) { :root { --nk-ix-ring: 4px solid; --nk-ix-disabled: .65; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nk-ground: #1B1A17; --nk-ground-ink: #F4EFE6; } }
 :root[data-theme="dark"] { --nk-ground: #1B1A17; --nk-ground-ink: #F4EFE6; }
 :root[data-theme="light"] { color-scheme: light; }
@@ -193,3 +195,6 @@
   --st-done-text: #30d158; --st-working-text: #7ab8ff; --st-stuck-text: #ffb340; --st-broken-text: #ff8a80; --st-none-text: #bdb5a1;
   --glass: rgb(27 26 23 / 1); --glass-line: rgb(244 239 230 / 1);
 }
+
+/* more contrast: secondary text goes to full ink */
+@media (prefers-contrast: more) { :root, :root[data-theme] { --ink-2: var(--ink); --ink-3: var(--ink); } }

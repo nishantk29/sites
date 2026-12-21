@@ -68,12 +68,15 @@ button:disabled{opacity:.5;cursor:default}
 
 /* the shelf: cards size to their content (no fixed height), so text can never touch or cross the border; a grid row is as
    tall as its tallest card. Columns follow the room the shelf gets (container queries on .main), 1 on phones, 2 on tablets,
-   3 on desktop. The last card spans the leftover cells (app.js sets it for the filtered shelf; the rules below do it for the
-   unfiltered page before JavaScript runs), so there is never an empty slot at the right. */
-.shelf{list-style:none;margin:0;padding:0 var(--f-shadow-x) var(--f-shadow-x) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-card-gap)}
-@container (min-width:34rem){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf:not([data-fit]) .item:last-child:nth-child(odd){grid-column:span 2}}
-@container (min-width:48rem){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.shelf:not([data-fit]) .item:last-child:nth-child(odd){grid-column:auto}
-  .shelf:not([data-fit]) .item:last-child:nth-child(3n+2){grid-column:span 2}.shelf:not([data-fit]) .item:last-child:nth-child(3n+1){grid-column:span 3}}
+   3 on desktop. Cards sit on a 12-cell grid (--per cards a row, each spans 12/--per cells) so a short last row is CENTRED
+   under the full rows instead of one card stretching across; app.js places the last row for the filtered shelf, the rules
+   below do it for the unfiltered page before JavaScript runs. */
+.shelf{--per:1;list-style:none;margin:0;padding:0 var(--f-shadow-x) var(--f-shadow-x) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-card-gap)}
+@container (min-width:34rem){.shelf{--per:2;grid-template-columns:repeat(12,minmax(0,1fr))}.shelf>.item{grid-column:span 6}
+  .shelf:not([data-fit]) .item:last-child:nth-child(odd){grid-column:4/10}}
+@container (min-width:48rem){.shelf{--per:3}.shelf>.item{grid-column:span 4}
+  .shelf:not([data-fit]) .item:last-child:nth-child(3n){grid-column:span 4}.shelf:not([data-fit]) .item:last-child:nth-child(3n+1){grid-column:5/9}
+  .shelf:not([data-fit]) .item:nth-last-child(2):nth-child(3n+1){grid-column:3/7}.shelf:not([data-fit]) .item:last-child:nth-child(3n+2){grid-column:7/11}}
 .item{min-width:0;display:flex}
 .item>.box{flex:1 1 auto}
 /* the main column ends 48px above the footer; the helper tools shelf sits 48px below the games, its heading 20px above its card */

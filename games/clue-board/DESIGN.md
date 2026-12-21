@@ -1,12 +1,12 @@
 # Clue Board design
 
-Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root. The look is the hub's **flat paper**: warm paper ground, ink type, 3px ink outlines, hard offset ink shadows with no blur, and one accent. `games/hub/DESIGN.md` is the reference; the clue tiles are the hub's boxes.
+Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root. The look is the hub's **flat paper**: warm paper ground, ink type, 2px ink outlines, hard offset ink shadows with no blur, and one accent. `games/hub/DESIGN.md` is the reference; the clue tiles are the hub's boxes.
 
 ## What this game sets
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#6B3FA0` (violet; a fill only: tiles, the clue card, the player in control) |
+| `--f-accent` | `#4F6D8F` (violet; a fill only: tiles, the clue card, the player in control) |
 | `--f-on-accent` | `#FFFFFF` (7.4:1 on the accent) |
 | `--f-display-font` | `"Geist"` |
 | `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`. Follows the phone, no toggle |
@@ -21,13 +21,13 @@ Every screen is the kit's frame (`screen()` in `public/js/dom.js`): a lead pane 
 
 ## The pieces
 
-- **Board.** On phones each category is a row: its name, then five tiles. From 48rem it is six columns of five. A tile is the hub's box in small: accent fill, 3px ink outline, `3px 3px 0` ink shadow, the value in Geist 900. A played tile is a dashed empty outline. Tiles are real buttons only for whoever may pick.
+- **Board.** On phones each category is a row: its name, then five tiles. From 48rem it is six columns of five. A tile is the hub's box in small: accent fill, 2px ink outline, `3px 3px 0` ink shadow, the value in Geist 900. A played tile is a dashed empty outline. Tiles are real buttons only for whoever may pick.
 - **Clue card.** One big hub box in the accent with a `5px 5px 0` shadow: category and value, then the clue in Geist 800. Buttons inside it sit on paper so they keep their contrast.
 - **Answer box.** Paper-2 with a dashed outline while hidden, a solid outline and shadow when shown.
 - **Scores.** A wrapping strip of small outlined boxes. The player in control takes the accent and says "Picks" in words, so colour is never the only signal.
 - **Buzz button.** The one primary on a player's phone, at least 40% of the screen high. Someone watching until the next game has none.
 - **Rooms.** The room code card (code, QR code, share link), the room bar with Take over as Host, the late-joiner note and the phone settings come from `packages/rooms` (`public/rooms/`). Don't edit those copies; change the package and run `npm run sync-kit`.
-- **Buttons.** The kit's three looks only (filled primary, outlined secondary, red-outlined danger), with the hub's 3px outline and 4px corners. One primary per screen. Sentence case.
+- **Buttons.** The kit's three looks only (filled primary, outlined secondary, red-outlined danger), with the kit's 2px outline and 4px corners. One primary per screen. Sentence case.
 - **Mark.** A flat SVG of a 3 by 3 board of tiles, one accent fill.
 
 ## Motion

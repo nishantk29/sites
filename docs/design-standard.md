@@ -8,7 +8,7 @@ One design for every Game Night game and every site. The source of truth is this
 
 - **Colour roles.** Apps set only `--f-accent` (the one primary action and hero fill), `--f-on-accent` (text on the accent), `--f-bg` (the paper ground), `--f-ink` (text and outlines) and `--f-display-font`. Every other colour is derived in the kit (`--f-muted`, `--f-wash`, `--f-surface`, `--f-danger-ink`). Dark mode is handled by the kit.
 - **Spacing.** 4px base: `--f-s1` 4, `--f-s2` 8, `--f-s3` 12, `--f-s4` 16, `--f-s5` 24, `--f-s6` 32, `--f-s7` 48, `--f-s8` 64.
-- **Borders.** `--f-border` 3px ink outline on boxes, buttons, fields and the header rule.
+- **Borders.** `--f-border` 2px ink outline on boxes, buttons, fields and the header rule (owner ask 2026-12-16: thinner boxes; was 3px). The focus ring stays 3px.
 - **Shadow.** `--f-shadow` is the 5px hard offset, ink, no blur, used ONLY for the hover and press state of a tappable card. Nothing has a shadow at rest (see "No resting shadow" under Interaction states).
 - **Radius.** `--f-r-inset` (`--f-r-std`) 4px. Sheets and pills keep their own kit tokens.
 - **Type.** Geist (`--f-ui-font`) for text and controls; `--f-display-font` for titles. Scale: `--f-fs-sm`, `--f-fs-md`, `--f-fs-lg`, plus the `.f-h1` to `.f-h3` and `.f-lede` classes. Sentence case everywhere, never all caps.
@@ -26,7 +26,7 @@ Every page has `<body class="f-std">`, a skip link, then the kit's top bar, the 
 <!-- gk-footer {} --><!-- /gk-footer -->
 ```
 
-- **Top bar** (56px, 3px ink rule): the game's logo (`/icons/favicon.svg`) and name on the left, going to the game's HOME screen through the game's own router (`guardLeave({ goHome })`; a plain link to `/` does nothing in a single-page app that is already at `/`). On the right, the Game Night icon (to https://gamenight.hatethespurs.com/, accessible name "Game Night") and the help icon (to `/help`, accessible name "How to play and FAQ"). Both icons are 44px targets. A game may open How to play in place by handling the help icon's click, so a game in progress isn't lost. There is no "All games" link, button or menu anywhere.
+- **Top bar** (56px, 2px ink rule): the game's logo (`/icons/favicon.svg`) and name on the left, going to the game's HOME screen through the game's own router (`guardLeave({ goHome })`; a plain link to `/` does nothing in a single-page app that is already at `/`). On the right, the Game Night icon (to https://gamenight.hatethespurs.com/, accessible name "Game Night") and the help icon (to `/help`, accessible name "How to play and FAQ"). Both icons are 44px targets. A game may open How to play in place by handling the help icon's click, so a game in progress isn't lost. There is no "All games" link, button or menu anywhere.
 - **Footer**: "Credits" on the left (the game's own `/credits` page, which `sync-kit` writes from `docs/credits.json`), "Made by hatethespurs" on the right (to https://sites.hatethespurs.com/) in Instrument Serif 400, the one place a second face appears. It sits at the bottom of a short page.
 - The same pattern as the sites' chrome (`packages/nk-design-system/chrome/chrome.mjs`): brand left, family link right, credits and the maker in the footer.
 
@@ -47,7 +47,7 @@ The games use the sites' spacing contract (`packages/nk-design-system/css/tokens
 | `--f-card-gap` | `--card-gap` | 16px: between cards and groups in a column |
 | `--f-card-pad` | `--card-pad` | 16px inside a card or the hero, 24px from 740px |
 | `--f-tap` | `--tap` | 44px |
-| `--f-bar-h` | `--bar-h` | 59px: the 56px top bar and its 3px rule |
+| `--f-bar-h` | `--bar-h` | 58px: the 56px top bar and its 2px rule |
 
 The 4px scale `--f-s1` to `--f-s7` matches `--s1` to `--s7`. Spacing is always one of these tokens. In a template game, a raw `margin`, `padding` or `gap` length fails the checker (`raw-spacing`).
 
@@ -70,7 +70,7 @@ homeHtml({ title, tagline, players, mascot, setup, primary, secondary: [] })
 
 Every page of every site (`sites/*`) uses the same top bar and footer from `packages/nk-design-system/chrome/chrome.mjs`, styled by `css/chrome.css` (tokens only). They follow the Game Night top bar above, so games and sites read as one family; games can adopt the same markup later by mapping the classes onto `family.css`.
 
-- **Top bar** (`header({ name, icon, home, help, family, current })`), to Nishant's spec of 2026-12-10: on the left the app's own icon and name, linking to its home. On the right two icons only: the family mark (the Hate the Spurs sites mark, to sites.hatethespurs.com; on games the Game Night mark, `family: 'games'`) and help, which opens the app's FAQ and instructions (How to play on games). Each icon has an accessible name, a 44px target and the 3px focus ring. 56px row, 3px ink rule, sticky. No site links, buttons or dropdowns in the bar: a site's own actions (Add stop, My services) and pages (Brands, People) sit in the page.
+- **Top bar** (`header({ name, icon, home, help, family, current })`), to Nishant's spec of 2026-12-10: on the left the app's own icon and name, linking to its home. On the right two icons only: the family mark (the Hate the Spurs sites mark, to sites.hatethespurs.com; on games the Game Night mark, `family: 'games'`) and help, which opens the app's FAQ and instructions (How to play on games). Each icon has an accessible name, a 44px target and the 3px focus ring. 56px row, 2px ink rule, sticky. No site links, buttons or dropdowns in the bar: a site's own actions (Add stop, My services) and pages (Brands, People) sit in the page.
 - **Footer** (`footer({ credits, note })`): on the left **Credits** (the app's anchor on sites.hatethespurs.com/credits/, built from `docs/credits.json`); on the right **Made by hatethespurs**, linking to sites.hatethespurs.com, set in Instrument Serif 400 (SIL OFL, bundled in the design system's `fonts/`; the only use of a second face). One row at every width (Credits left, the sign-off right), about 47px with its rule, spanning the container like the top bar. A long attribution or disclaimer note moves to the app's Credits page; a short one may stay as one 15px line under the row.
 - **Use it.** Server and build code import the two functions. Static pages hold `<!-- nk-header {json} --><!-- /nk-header -->` and `<!-- nk-footer {json} --><!-- /nk-footer -->`; `npm run sync-ds` fills them and copies `chrome.css` (and the rest of the system) into each site's `public/ds/`. `scripts/site-chrome.test.mjs` fails when a copy or a block drifts, and the `site-chrome` rule in `scripts/design-standard-check.mjs` fails a site page without them or with its own `<header>` or `<footer>`.
 
@@ -93,6 +93,38 @@ Every app's logo is a full-bleed tile in the app's own colour (the app's `favico
 - Contrast: every glyph colour keeps 3:1 against the tile in light and in dark, and the dark tile stands off the dark ground (1.25:1). A shape that sits on another shape, such as an outline, takes `class="x"` and is not measured. A cutout in the tile's own colour is not measured either.
 - `scripts/logo-tiles.test.mjs` enforces this for every app; `scripts/logo-known.json` lists apps not migrated yet and only shrinks. PNG icons (apple-touch, manifest, maskable) are light-only by nature and are not part of the dark variant.
 
+## Game colours (transit palette, 2026-12-15)
+
+Each game has one signature colour, picked like a transit map's line colours: bold, flat, saturated, and easy to tell from its neighbours on the hub at one, two and three columns (no two games within four places of each other in hub order share a hue family). The set is our own, not any agency's. One colour sets the hub card (`color` in `app.json`), the logo tile (`favicon.svg`, its `favicon-dark.svg` and PNGs) and `--f-accent` in the game's `styles.css`; change them together, then run `npm run build-registry`, `node scripts/prerender-games.mjs` (in `games/hub`), `npm run sync-logos` and `scripts/make-app-icons.mjs`. The text colour on it (`ink` in `app.json`, `--f-on-accent`) is white or near-black, whichever passes WCAG AA (4.5:1). The colour stays the same in dark mode; every colour stands off the dark ground #1B1A17 by 1.4:1 or more, and on the paper ground the 3px ink outline carries the edge.
+
+| Game | Colour | Text on it | Notes |
+|---|---|---|---|
+| Mafia Night | `#A3101D` crimson | white | unchanged; dark-by-design page keeps its gold accent |
+| Quest Night | `#17317E` navy | white | unchanged; in-game gold accent kept |
+| The Gilded Chamber | `#F07A22` orange | `#2A0606` | unchanged; in-game amber `#E39A01` kept |
+| The Odd Card | `#0E7C7B` teal | `#FFF7E6` | accent only; table felt keeps its green |
+| Clue Board | `#4F6D8F` steel blue | white |  |
+| Code Breaker | `#FFC20E` yellow | `#1B1A17` | walnut logo tile; only the ring takes the colour |
+| Bluff Dice | `#9A5A2B` brown | white | |
+| Last Letter | `#3CC8E6` aqua | `#1B1A17` | |
+| Two Truths | `#8A9A2A` olive | `#1B1A17` |  |
+| Table Questions | `#A77BF0` lavender | `#1B1A17` | dark logo tile; the card on it takes the colour |
+| Imposter Night | `#D81E78` magenta | white | |
+| Property Deal | `#FF6B4A` coral | `#1B1A17` | |
+| Eights Wild | `#3F36A8` indigo | white |  |
+| Whodunit grid | `#8CC63F` lime | `#1B1A17` | |
+| Word ladder | `#1FA2E1` sky | `#1B1A17` | |
+| Number path | `#BFA600` deep lemon | `#1B1A17` | |
+| Rare answer | `#F37BB0` pink | `#1B1A17` | |
+| Four groups | `#7A2A6B` plum | white | cream glyph on the tile |
+| Hearts | `#FFBE98` peach | `#1B1A17` |  |
+| Spades | `#8B9CF5` periwinkle | `#1B1A17` | dark spade on the tile |
+| Gin Rummy | `#2DC08D` mint | `#1B1A17` | |
+| Cribbage | `#D8C48A` sand | `#1B1A17` |  |
+| Black Aces (hidden) | `#00A79D` teal | `#1B1A17` | hub card only |
+
+A new game takes an unused colour from the same flat, saturated family, or a clearly different shade of a used hue placed far from its twin in hub order.
+
 ## One left edge, one right edge
 
 The header, the page content and the footer all sit in the one container (`--f-maxw` / `--maxw`, `--f-margin` / `--margin` from each edge): the logo, the footer's Credits and the content start on its left edge; the help icon, "Made by hatethespurs" and the content end on its right. An app never sets its own `--f-maxw` or its own content width on a page under the top bar. A reading page (help, credits, 404) is one 40rem column that starts on the same left edge (`.f-textpage`, `.nk-textpage`, `.f-page--left`), never centred under a wider header. The logo tile and its gap to the title (8px) are the same in every app. `scripts/header-align.e2e.mjs` measures it in WebKit at 390, 768, 1280 and 1600 wide and fails past 1px; the logo's 2px ring sits outside its 32px box by design and is not counted.
@@ -102,9 +134,9 @@ The header, the page content and the footer all sit in the one container (`--f-m
 One scale for every game and site (owner decision, 2026-12-10). The source is `packages/foundation/tokens.mjs` (values) and `packages/foundation/components.mjs` (markup helpers and the shared CSS). `npm run sync-foundation` writes them between the `foundation:begin/end` markers of `packages/game-kit/family.css` (`--f-` names) and `packages/nk-design-system/css/tokens.css` and `chrome.css` (`--nk-` names); then `npm run sync-kit` and `npm run sync-ds` copy those into every app. `scripts/foundation.test.mjs` fails when a copy drifts.
 
 - **Type (Geist, px):** small 15, body 17, lead 20, h3 22, h2 28, h1 40, display 64 (44 on phones, home title only). Nothing under 15. Weights 400 body, 700 headings, buttons and labels, 900 display only. Line height 1.5 body, 1.15 headings.
-- **Ground** `#F4EFE6` (ink `#1B1A17`). Mafia keeps its dark page and Quest its colour inside `main`, under the same header and footer.
+- **Ground** `#F4EFE6` (ink `#1B1A17`), for every game and every site (owner ask 2026-12-16: all sites move from the cool white of 2026-12-12 to the games' warm paper). Sites derive their neutrals from it: `--bg` is the ground, `--surface` a lighter sheet `#FBF8F1`, `--bg-alt` (washes, table stripes, code) a darker one `#EAE3D5`, `--fill` `#E2D9C8`, `--rule` `#D8CFBE`; muted text (`--ink-2` `#3B3832`, `--ink-3` `#55514A`) is a warm grey that keeps 4.5:1 on all of them. No cool or blue-grey neutral anywhere: flat, warm, ink outlines, no gradients, no resting shadows. `scripts/foundation.test.mjs` checks the site neutrals are warm. Mafia keeps its dark page and Quest its colour inside `main`, under the same header and footer.
 - **Dark ground** `#1B1A17` (ink `#F4EFE6`): `--f-ground` / `--nk-ground` and their `-ink` partners are generated by `packages/foundation/tokens.mjs` with the dark values under `prefers-color-scheme: dark` (unless `data-theme="light"`) and under `data-theme="dark"`, so a page built on them keeps the auto dark mode and the by-hand switch. Fix a dark problem in those shared tokens, not in one app. `scripts/dark-mode.test.mjs` (Chromium and WebKit, CI job `browser-states`) checks that every app's home, help, credits and 404 stand on a near-black ground, have no light panels and keep text at 4.5:1 (3:1 for large text).
-- **Controls:** inputs and buttons are 52px tall, 3px border, 4px radius, never a drop shadow. Boxes and cards have no shadow at rest either; they show the 5px offset shadow only on hover and press when they are tappable. Square 44px icon buttons are allowed.
+- **Controls:** inputs and buttons are 52px tall, 2px border, 4px radius, never a drop shadow. Boxes and cards have no shadow at rest either; they show the 5px offset shadow only on hover and press when they are tappable. Square 44px icon buttons are allowed.
 - **Header:** logo and name left; on the right a labelled home link (outlined house icon and "All sites" on sites, "Game Night" on games; the label hides visually under 360px but stays the link's name) and the help icon. No "All games" button. A game in progress asks before the logo or the home link leaves it (`guardLeave`).
 - **Footer:** one row (about 44px on a laptop, at most 110px on a phone): Credits left, "Made by hatethespurs" in Instrument Serif right. Attribution lines go on the Credits page or one 15px line.
 - **Search field:** `searchField()` from `components.mjs`: the icon sits inside the field with real left padding, an optional button sits outside at the same 52px.
@@ -135,7 +167,7 @@ A game opts in only to the items that make sense. `x` = in the menu; the game's 
 |---|---|---|---|---|---|---|
 | Two Truths and a Lie | x | x | Play again | x | x | |
 | Imposter Night | x | x (target score) | Play again | x | x | |
-| Clue Board | x | x | New game | x | x | |
+| Clue Board | `#4F6D8F` steel blue | white |  |
 | Bluff Dice | x | | Play again | x | x | (no game settings; online adds Room and players) |
 | Brass Wallet | x | x | | x | x | (no new round: one long game) |
 | Last Letter | x | x | Play again | x | x | |
@@ -154,17 +186,17 @@ Every interactive element is in exactly one tier:
 
 | Tier | Elements | Rest | Hover (`hover:hover` only) | Press | Keyboard focus | Disabled |
 |---|---|---|---|---|---|---|
-| Raised | primary, secondary, danger buttons; chips and toggle buttons; links styled as buttons; icon buttons; switches; tappable cards, tiles, posters; option pickers; tappable game tokens and cards | 3px ink border, 4px radius, 52px controls; no shadow (cards too) | `translate(-2px,-2px)` and shadow `6px 6px 0` in the element's ink, 160ms | `scale(.97)`, 120ms; a tappable card or tile shows `5px 5px 0`, a control shows none | one ring | 50% opacity, no motion |
+| Raised | primary, secondary, danger buttons; chips and toggle buttons; links styled as buttons; icon buttons; switches; tappable cards, tiles, posters; option pickers; tappable game tokens and cards | 2px ink border, 4px radius, 52px controls; no shadow (cards too) | `translate(-2px,-2px)` and shadow `6px 6px 0` in the element's ink, 160ms | `scale(.97)`, 120ms; a tappable card or tile shows `5px 5px 0`, a control shows none | one ring | 50% opacity, no motion |
 | Quiet | list rows, menu items, tabs and pills in a bar, segmented options, stepper halves, header icon links | no change | 8% ink wash | 14% ink wash | one ring (inset where the parent clips) | 50% opacity |
-| Field | inputs, selects, textareas, search fields | 3px ink border | none | none | one ring; the border never changes colour and there is no glow | 50% opacity |
-| Display | cards, panels, hero, prompt cards, sheets, modals, toasts, code, score, result and QR boxes that are not tappable | 3px ink border, no shadow | none | none | none | none |
+| Field | inputs, selects, textareas, search fields | 2px ink border | none | none | one ring; the border never changes colour and there is no glow | 50% opacity |
+| Display | cards, panels, hero, prompt cards, sheets, modals, toasts, code, score, result and QR boxes that are not tappable | 2px ink border, no shadow | none | none | none | none |
 
 - **Ring:** `outline: 3px solid ink; outline-offset: 3px`, one outline, never a second ring or a border-colour change on top. Inside a box that clips it (segmented control), the same ring sits inset.
 - **Motion:** only `transform` animates (160ms hover, 120ms press, `var(--ease)`). Colours and shadows change at once. Under `prefers-reduced-motion: reduce` nothing moves or transitions; the shadow and the wash still show the state.
 - **Dark:** the shadow, ring and wash are the page ink, which is light on the dark ground, so the hover and press shadow is light on the dark ground. Never a black shadow.
 - **Shadows are composed in the rule** from the element's own ink (`box-shadow: var(--f-ix-hover-offset) var(--f-ink)`), never from a token that holds a colour, so pages that recolour ink inside `main` keep one hue.
 - **App-specific tappable cards** (a game tile, a poster) write the same three rules with the tokens: `--f-ix-rest` (the card's rest offset), `transition: transform var(--f-ix-hover-ms) var(--f-ix-ease)`, `:hover { transform: var(--f-ix-hover-move); box-shadow: var(--f-ix-hover-offset) <ink> }` inside `@media (hover:hover)`, `:active { transform: scale(var(--f-press-scale)); box-shadow: var(--f-ix-rest) <ink>; transition-duration: var(--f-press) }`. On sites the names are `--nk-ix-*`. Shared classes `.f-tap` and `.nk-tap` do this for any tappable card.
-- **No resting shadow (owner decision 2026-12-10, replaces "cards keep a 5px offset shadow").** Boxes, cards, heroes, sheets, modals, toasts, popovers, menus, code, score, result and QR boxes and tables have the 3px ink border and NO box-shadow at rest, in every app, page and state. A tappable card or tile shows `6px 6px 0` on hover (`hover:hover` only) and `5px 5px 0` on press; a display-only box never has a shadow and never animates. Sheets and modals have none. Reduced motion: no movement, the shadow still appears. The only resting shadows allowed are focus rings and the nav-current inset underline (and spread-only rings that mark a selected state). Enforced by `scripts/no-resting-shadow.test.mjs` (source scan of every app, in `npm test`) and `scripts/no-resting-shadow.e2e.mjs` (every route of every app, computed style, Chromium and WebKit; CI job `no-resting-shadow` when shared files change, otherwise `browser-states` for the changed apps).
+- **No resting shadow (owner decision 2026-12-10, replaces "cards keep a 5px offset shadow").** Boxes, cards, heroes, sheets, modals, toasts, popovers, menus, code, score, result and QR boxes and tables have the 2px ink border and NO box-shadow at rest, in every app, page and state. A tappable card or tile shows `6px 6px 0` on hover (`hover:hover` only) and `5px 5px 0` on press; a display-only box never has a shadow and never animates. Sheets and modals have none. Reduced motion: no movement, the shadow still appears. The only resting shadows allowed are focus rings and the nav-current inset underline (and spread-only rings that mark a selected state). Enforced by `scripts/no-resting-shadow.test.mjs` (source scan of every app, in `npm test`) and `scripts/no-resting-shadow.e2e.mjs` (every route of every app, computed style, Chromium and WebKit; CI job `no-resting-shadow` when shared files change, otherwise `browser-states` for the changed apps).
 - Press is scale .97 (not a shift) because the games' motion budget already enforces it and a scale is defined for elements with and without a shadow.
 
 ## Host, join and lobby (Nishant, 2026-12-10)
@@ -181,7 +213,7 @@ One standard for every room game, drawn by `packages/rooms/public/rooms/views.js
 
 ## Components
 
-- **Card (box).** `class="f-box f-card"`: paper surface, 3px outline, hard shadow. `.f-hero` is the page's one accent surface. `.f-box--flat` for nested content with no shadow.
+- **Card (box).** `class="f-box f-card"`: paper surface, 2px outline, no shadow at rest. `.f-hero` is the page's one accent surface. `.f-box--flat` for nested content with no shadow.
 - **Buttons.** Three looks only: `f-btn f-btn--primary` (filled with the accent), `f-btn f-btn--secondary` (outlined), `f-btn f-btn--danger` (red-outlined). Group them with `f-btn-row`. Disabled buttons use a dashed outline. One primary button per page.
 - **Form controls.** `f-field` with `f-label`, `f-input`, `f-select`, `f-textarea`, `f-toggle`. One 52px height, one outline, one focus ring.
 - **Numeric settings.** Always a number field: `f-stepper` (minus, value, plus). Never a button group (`f-seg`) for a number.

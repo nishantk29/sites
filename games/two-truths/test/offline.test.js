@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
 const sw = readFileSync('public/sw.js', 'utf8');
-const files = [...sw.match(/const FILES = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+const files = [...sw.match(/const (?:FILES|PRECACHE) = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
 
 test('every file the service worker caches exists (the root is the index page)', () => {
   for (const f of files) {
@@ -24,5 +24,5 @@ test('the cache version changed from the starter', () => {
 
 test('the service worker caches only good responses, never a 404 or a server error', () => {
   const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
-  assert.match(sw, /if \(res\.ok\) \{[^}]*c\.put\(/);
+  assert.match(sw, /const storable = \(res\) => res && res\.ok && res\.status === 200/);
 });
