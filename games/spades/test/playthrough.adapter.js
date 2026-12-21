@@ -1,7 +1,7 @@
 // Spades for the seeded playthrough harness (packages/playthrough). Bots: the engine's own computer, mixed with
 // random legal bids and plays on some seeds.
-import { newGame, apply, legalMoves, legalPlays, botMove, InvalidMove, SEATS, HAND, TARGET, LOSE_AT } from '../public/js/engine.js';
-import { deckProblem, refuses, pickOne, wildness } from '../../../packages/playthrough/index.mjs';
+import { newGame, apply, legalMoves, legalPlays, botMove, publicView, InvalidMove, SEATS, HAND, TARGET, LOSE_AT } from '../public/js/engine.js';
+import { deckProblem, refuses, pickOne, wildness, leaks } from '../../../packages/playthrough/index.mjs';
 
 export default {
   name: 'spades',
@@ -28,6 +28,8 @@ export default {
       const t = s.lastTrick;
       if (!t || t.cards.length !== SEATS || new Set(t.cards.map((p) => p.seat)).size !== SEATS) return 'a trick did not take one card from each seat';
     }
+    const leak = leaks(publicView(s), s.hands.flat().map((c) => c.id));
+    if (leak) return `the shared screen shows ${leak} from a hand`;
     if (s.phase === 'play') {
       const legal = new Set(legalPlays(s).map((c) => c.id));
       const illegal = s.hands[s.turn].find((c) => !legal.has(c.id));

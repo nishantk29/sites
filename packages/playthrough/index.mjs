@@ -184,3 +184,9 @@ export function wildness(seed) {
   const n = Number(String(seed).split('-').pop());
   return Number.isFinite(n) && n % 3 === 0 ? 1 : 0.25;
 }
+
+// Hidden information: returns the first of `ids` (card ids in hands, say) that shows up in a view meant for others.
+export function leaks(view, ids) {
+  const text = JSON.stringify(view);
+  return ids.find((id) => text.includes(JSON.stringify(id))) ?? null;
+}

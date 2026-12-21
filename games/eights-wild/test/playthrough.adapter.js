@@ -1,7 +1,7 @@
 // Eights Wild for the seeded playthrough harness (packages/playthrough). Two to six players by seed; bots are the
 // engine's own computer, mixed with random legal moves on some seeds.
-import { newGame, apply, legalMoves, playable, botMove, handPoints, InvalidMove, MIN_PLAYERS, MAX_PLAYERS, TARGET } from '../public/js/engine.js';
-import { deckProblem, refuses, pickOne, wildness } from '../../../packages/playthrough/index.mjs';
+import { newGame, apply, legalMoves, playable, botMove, publicView, handPoints, InvalidMove, MIN_PLAYERS, MAX_PLAYERS, TARGET } from '../public/js/engine.js';
+import { deckProblem, refuses, pickOne, wildness, leaks } from '../../../packages/playthrough/index.mjs';
 
 const players = (seed) => MIN_PLAYERS + (Number(seed.split('-').pop()) % (MAX_PLAYERS - MIN_PLAYERS + 1));
 
@@ -25,6 +25,8 @@ export default {
       if (s.scores.reduce((a, b) => a + b, 0) !== prev.scores.reduce((a, b) => a + b, 0) + s.last.gain) return 'scores moved by more than the round gain';
     }
     if (s.phase === 'game-over' && (s.scores[s.winner] < TARGET || s.scores[s.winner] !== Math.max(...s.scores))) return 'the winner is not the top score past the target';
+    const leak = leaks(publicView(s), [...s.hands.flat(), ...s.stock].map((c) => c.id));
+    if (leak) return `the shared screen shows ${leak} from a hand or the stock`;
     if (s.phase === 'play') {
       const bad = s.hands[s.turn].find((c) => !playable(c, s));
       if (bad) { const r = refuses(apply, s, { type: 'play', id: bad.id }, InvalidMove); if (r) return r; }

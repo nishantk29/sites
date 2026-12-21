@@ -1,7 +1,7 @@
 // Hearts for the seeded playthrough harness (packages/playthrough). Bots: the engine's own computer, mixed with
 // random legal plays on some seeds so odd lines get played too.
-import { newGame, apply, legalMoves, legalPlays, botMove, sumPoints, InvalidMove, MOON, PLAYERS } from '../public/js/engine.js';
-import { deckProblem, refuses, pickOne, wildness } from '../../../packages/playthrough/index.mjs';
+import { newGame, apply, legalMoves, legalPlays, botMove, publicView, sumPoints, InvalidMove, MOON, PLAYERS } from '../public/js/engine.js';
+import { deckProblem, refuses, pickOne, wildness, leaks } from '../../../packages/playthrough/index.mjs';
 
 const cards = (s) => [...s.hands.flat(), ...s.taken.flat(), ...s.trick.map((p) => p.card)];
 
@@ -36,6 +36,8 @@ export default {
       if (!t || t.plays.length !== PLAYERS || new Set(t.plays.map((p) => p.seat)).size !== PLAYERS) return 'a trick did not take one card from each seat';
       if (sumPoints(t.plays.map((p) => p.card)) !== t.points) return 'trick points do not match its cards';
     }
+    const leak = leaks(publicView(s), s.hands.flat().map((c) => c.id));
+    if (leak) return `the shared screen shows ${leak} from a hand`;
     if (s.phase === 'play') {
       const legal = new Set(legalPlays(s).map((c) => c.id));
       const illegal = s.hands[s.turn].find((c) => !legal.has(c.id));
