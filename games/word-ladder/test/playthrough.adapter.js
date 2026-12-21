@@ -4,6 +4,22 @@
 import { generate, bfs, checkStep, isSolved, isWord, oneLetterApart, neighborsOf, hashString, PAR_MIN, PAR_MAX, DIFFICULTY } from '../public/js/engine.js';
 import { pickOne } from '../../../packages/playthrough/index.mjs';
 
+// The next word on the shortest ladder from `from` to `to` that skips the words already used, or null.
+function routeAvoiding(from, to, used) {
+  const prev = new Map([[from, null]]);
+  const queue = [from];
+  while (queue.length) {
+    const w = queue.shift();
+    if (w === to) {
+      let step = w;
+      while (prev.get(step) !== from) step = prev.get(step);
+      return step;
+    }
+    for (const n of neighborsOf(w)) if (!prev.has(n) && (n === to || !used.has(n))) { prev.set(n, w); queue.push(n); }
+  }
+  return null;
+}
+
 export default {
   name: 'word-ladder',
   stepCap: 2000,
@@ -21,13 +37,12 @@ export default {
   pick(s, rng) {
     const cur = s.path[s.path.length - 1];
     const ok = neighborsOf(cur).filter((w) => checkStep(s.path, w).ok);
-    const route = bfs(cur, s.puzzle.end);
-    const best = route && route[1];
-    if (best && ok.includes(best) && rng() < 0.75) return { type: 'step', word: best };
-    // Off the shortest route (its next word already used, or a long detour): back up more often than not.
-    if (s.path.length > 1 && (!ok.length || !ok.includes(best) || s.path.length > 8) && rng() < 0.6) return { type: 'undo' };
-    if (!ok.length) return { type: 'undo' };
-    return { type: 'step', word: pickOne(ok, rng) };
+    const next = routeAvoiding(cur, s.puzzle.end, new Set(s.path));
+    // Wander off the route now and then while the ladder is short; otherwise take the shortest way that is still open,
+    // and back up when there is none.
+    if (ok.length && s.path.length <= s.puzzle.par + 3 && rng() < 0.25) return { type: 'step', word: pickOne(ok, rng) };
+    if (next) return { type: 'step', word: next };
+    return { type: 'undo' };
   },
   result: (s) => ({ steps: s.path.length - 1, par: s.puzzle.par }),
   check(s, { prev }) {
