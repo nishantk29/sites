@@ -134,7 +134,6 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
           <button type="button" class="nk-btn nk-btn--secondary icon-only" id="zoom-fit" aria-label="Show the whole city" data-tip><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         </div>
         <p id="map-live" class="map-live" data-testid="map-live" data-state="loading">Loading live trains…</p>
-        <div id="train-sheet" class="train-sheet" data-testid="train-sheet" aria-live="polite" hidden></div>
       </div>
       <div class="mapctl" aria-label="Map controls">
         <button type="button" class="nk-btn nk-btn--secondary" id="map-lines" aria-expanded="false" aria-controls="line-pick" data-testid="map-lines"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Lines</span></button>
@@ -149,7 +148,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
         <li><svg class="k-saved" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/></svg>Saved stop</li>
       </ul>
       </div>
-      <aside id="map-detail" class="mapdetail" aria-label="Station details" aria-live="polite"></aside>
+      <aside id="map-detail" class="mapdetail" aria-label="Details" aria-live="polite"></aside>
     </div>
   </section>
   </div>

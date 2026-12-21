@@ -488,6 +488,8 @@ async function sortNearest() {
 function renderDetail() {
   const box = $('map-detail');
   if (!box) return;
+  $('views').dataset.picked = detail.id || detail.card ? '1' : '';
+  if (!detail.id && detail.card) { paintCard(box, detail.card); return; }
   if (!detail.id) { box.innerHTML = '<p class="detail-empty">Tap a station on the map to see its next trains.</p>'; return; }
   const saved = state.stops.includes(detail.id);
   const full = !saved && state.stops.length >= MAX_STOPS;
@@ -503,6 +505,13 @@ function renderDetail() {
   if (detail.failed) box.querySelector('.card')?.querySelector('.meta')?.insertAdjacentHTML('afterend', '<p class="banner" data-testid="detail-failed">Couldn’t update arrivals, so these times may be out of date. Trying again every 20 seconds.</p>');
   paint(box);
   if (key) box.querySelector(key[0] === 'expand' ? `[data-expand="${CSS.escape(key[1])}"]` : '[data-detail-toggle]')?.focus({ preventScroll: true });
+}
+// A dock's or a train's card, drawn by the map. Its counts refresh while it is open, so focus stays on the same button.
+function paintCard(box, html) {
+  const was = box.contains(document.activeElement) ? document.activeElement : null;
+  const attr = was && ['data-dock-save', 'data-trip-from', 'data-card-close', 'data-app'].find((a) => was.hasAttribute(a));
+  box.innerHTML = html;
+  if (attr) (box.querySelector(`[${attr}="${CSS.escape(was.getAttribute(attr))}"]`) || box.querySelector(`[${attr}]`))?.focus({ preventScroll: true });
 }
 function selectStation(id) {
   if (detail.id !== id) { Object.assign(detail, { id, payload: null, failed: false }); renderDetail(); }
@@ -536,6 +545,10 @@ async function showView(scroll = false, first = false) {
   $('panel-stations').hidden = !(tab === 'stations' || both);
   $('map-view').hidden = !(tab === 'map' || both);
   $('views').dataset.tab = tab;
+  // From tablet width the Map tab shows the picked stop, dock or train in the side column; otherwise it sits under the map.
+  const side = tab === 'map' && mapWide.matches, box = $('map-detail');
+  if (side && box.parentElement !== $('panel-stations')) $('panel-stations').prepend(box);
+  else if (!side && box.parentElement === $('panel-stations')) document.querySelector('.mapv-body').append(box);
   document.title = { stops: 'NYC Trains', stations: 'Stations - NYC Trains', map: 'Map - NYC Trains' }[tab];
   if (scroll) window.scrollTo(0, 0);
   if (tab === 'stops') dockCards.refresh();
@@ -558,6 +571,7 @@ const mapCtx = {
   selected: () => detail.id,
   here: () => state.here,
   select: (id) => (id ? selectStation(id) : deselectStation()),
+  card: (html) => { detail.card = html; if (!detail.id) renderDetail(); },
   docksChanged: () => dockCards.refresh(),
   locate: async () => { const r = await locate(); browse.rebuild(); render(); refresh(); return r; },
 };
@@ -612,7 +626,7 @@ function wire() {
     if (toggleExpand(e)) renderDetail();
     else if (e.target.closest('[data-detail-toggle]')) { if (e.target.closest('[aria-disabled="true"]')) return; toggleStop(detail.id); }
     else if (e.target.closest('[data-detail-close]')) deselectStation();
-    else if (e.target.closest('[data-trip-from]')) {
+    else if (detail.id && e.target.closest('[data-trip-from]')) {
       const st = state.stations.get(detail.id);
       setTripFrom(e.target.closest('[data-trip-from]').dataset.tripFrom === 'set' && st ? { lat: st.lat, lon: st.lon, name: st.name } : null);
       renderDetail();

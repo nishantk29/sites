@@ -33,7 +33,7 @@ export function dockLine(b, e, free, open) {
 }
 
 export function initBikeLayer({ map, onChange }) {
-  const S = { docks: null, v: 0, status: null, on: false, timer: 0, failed: false, at: 0 };
+  const S = { docks: null, v: 0, status: null, sel: null, on: false, timer: 0, failed: false, at: 0 };
   try { const c = JSON.parse(localStorage.getItem(DOCKS_KEY) || 'null'); if (c) { S.docks = c.docks; S.v = c.v; } } catch { /* none kept */ }
 
   async function loadDocks() {
@@ -59,6 +59,7 @@ export function initBikeLayer({ map, onChange }) {
     S.timer = setTimeout(poll, POLL_MS);
   }
 
+  const selFilter = () => ['==', ['get', 'id'], S.sel || ''];
   function addLayers() {
     if (!map.getSource('bikes')) map.addSource('bikes', { type: 'geojson', data: dockFeatures(S.docks || [], S.status) });
     if (map.getLayer('bike-docks')) return;
@@ -77,8 +78,10 @@ export function initBikeLayer({ map, onChange }) {
       layout: { 'text-field': ['to-string', ['get', 'n']], 'text-font': ['Noto Sans Bold'], 'text-size': 11, 'text-allow-overlap': true },
       paint: { 'text-color': ['case', ['>', ['get', 'n'], 0], `#${readableOn(css('--st-working').slice(1), 'FFFFFF')}`, css('--ink')] },
     }, before);
+    // The picked dock, ringed like a picked station.
+    map.addLayer({ id: 'bike-sel', type: 'circle', source: 'bikes', filter: selFilter(), paint: { 'circle-radius': 18, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': css('--ink'), 'circle-stroke-width': 4 } }, before);
   }
-  function removeLayers() { for (const id of ['bike-count', 'bike-docks']) if (map.getLayer(id)) map.removeLayer(id); }
+  function removeLayers() { for (const id of ['bike-sel', 'bike-count', 'bike-docks']) if (map.getLayer(id)) map.removeLayer(id); }
   function paint() {
     // Not gated on isStyleLoaded(): that stays false while any tiles are loading, which would hide the docks until the
     // next poll. Only a style that has not loaded at all throws, and then the docks are added once the map settles.
@@ -91,6 +94,7 @@ export function initBikeLayer({ map, onChange }) {
   return {
     set(on) { S.on = on; if (on) { paint(); poll(); } else { clearTimeout(S.timer); removeLayers(); onChange?.(); } },
     on: () => S.on,
+    select(id) { S.sel = id; if (map.getLayer('bike-sel')) map.setFilter('bike-sel', selFilter()); },
     restyle() { if (S.on) { addLayers(); paint(); } },
     wake() { if (S.on) poll(); },
     layer: 'bike-docks',

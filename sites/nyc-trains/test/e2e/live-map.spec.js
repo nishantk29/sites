@@ -36,7 +36,7 @@ test('every train is on the map in 2D, moving along the track; tap one for its s
   if (p) {
     const box = await page.locator('#net-map canvas.maplibregl-canvas').boundingBox();
     await page.mouse.click(box.x + p.x, box.y + p.y);
-    const sheet = page.getByTestId('train-sheet');
+    const sheet = page.getByTestId('train-card');
     await expect(sheet).toBeVisible();
     await expect(sheet).toContainText(/^To /);
     await expect(sheet.locator('.train-next li').first()).toContainText(/(Now|\d+ min)$/);

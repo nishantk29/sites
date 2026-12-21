@@ -30,7 +30,7 @@ test('Bikes shows docks with live counts; a dock can be saved to Your stops', as
   await expect.poll(() => page.evaluate(() => !!document.getElementById('net-map').map.getLayer('bike-docks'))).toBe(true);
   await page.waitForTimeout(500);
   await openDock(page, 0);
-  const sheet = page.getByTestId('train-sheet');
+  const sheet = page.getByTestId('dock-detail');
   await expect(sheet).toContainText('Test Dock & E 15 St');
   await expect(sheet.getByTestId('dock-line')).toHaveText('6 bikes, 2 e-bikes, 20 free docks');
   const handoff = sheet.getByTestId('handoff');
@@ -59,7 +59,7 @@ test('from here to there: a chosen start goes into every app link', async ({ pag
   await expect.poll(() => page.evaluate(() => !!document.getElementById('net-map').map.getLayer('bike-docks'))).toBe(true);
   await page.waitForTimeout(500);
   await openDock(page, 0);
-  const sheet = page.getByTestId('train-sheet');
+  const sheet = page.getByTestId('dock-detail');
   await sheet.getByRole('button', { name: 'Start trips here' }).click();
   await expect(sheet).toContainText('Trips start here');
   await page.getByLabel('Find a station on the map').fill('grand central-42');
@@ -81,7 +81,35 @@ test('with Bikes on, Near me opens the nearest dock that has a bike, and search 
   await page.getByTestId('map-near').click();
   // The closest dock (E 13 St) is empty, so the one with bikes (E 15 St) opens.
   await expect(page.locator('#map-status')).toContainText('Nearest bikes: Test Dock & E 15 St');
-  await expect(page.getByTestId('train-sheet')).toContainText('Test Dock & E 15 St');
+  await expect(page.getByTestId('dock-detail')).toContainText('Test Dock & E 15 St');
   await page.getByLabel('Find a station on the map').fill('sample dock');
   await expect(page.locator('[data-find-dock]')).toHaveText(/Sample Dock & E 17 St/);
+});
+
+test('the dock card sits in the details panel: whole, never over the map, ringed on the map', async ({ page }) => {
+  for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1280, 800], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/#map');
+    await page.reload();
+    await ready(page);
+    await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.9893, 40.7350], zoom: 16 }));
+    if ((await page.getByTestId('map-bikes').getAttribute('aria-pressed')) !== 'true') await page.getByTestId('map-bikes').click();
+    await expect.poll(() => page.evaluate(() => document.getElementById('net-map').bikes.info().known)).toBe(true);
+    await page.waitForTimeout(400);
+    await openDock(page, 0);
+    const card = page.getByTestId('dock-detail');
+    await expect(card.getByRole('button', { name: 'Close dock details' })).toBeVisible();
+    await expect(page.locator('#map-detail').getByTestId('dock-detail')).toHaveCount(1);
+    const c = await card.boundingBox(), m = await page.locator('#map-stage').boundingBox();
+    const apart = c.x >= m.x + m.width || c.y >= m.y + m.height;
+    expect(apart, `card clear of the map at ${width}`).toBe(true);
+    // Nothing between the card and the page scrolls or clips it.
+    expect(await card.evaluate((e) => { for (let n = e; n && n !== document.body; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && getComputedStyle(n).overflowY !== 'visible') return n.id || n.className; return ''; }), `no inner scrolling at ${width}`).toBe('');
+    expect(await page.evaluate(() => document.getElementById('net-map').map.getFilter('bike-sel')[2])).toBe('6001.01');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    if (width >= 1280) { expect(m.width).toBeGreaterThan(width === 1280 ? 780 : 1250); expect(m.height).toBeGreaterThan(height * 0.55); }
+    await card.getByRole('button', { name: 'Close dock details' }).click();
+    await expect(card).toHaveCount(0);
+    await expect(page.getByText('Tap a station on the map')).toBeVisible();
+  }
 });
