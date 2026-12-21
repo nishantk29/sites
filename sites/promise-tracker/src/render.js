@@ -378,10 +378,10 @@ export function renderMethodology(people) {
   <p>The rule is printed on the item’s page. For an executive order it reads: done while the City’s page for the order is live on nyc.gov and names the order. Other kinds of rule compare a number in NYC Open Data or Checkbook NYC with a target.</p>
 
   <h2 id="held">What is held back</h2>
-  <p>${held ? `${num(held)} promises and actions are on file without a rule.` : 'Nothing is held back right now.'} Deciding whether a promise like “freeze the rent” is done takes a person’s judgment, and this site has no one doing that every week. So those items are not shown and the current mayor has no score. An item returns when someone writes a rule for it that a public record can settle.</p>
+  <p>${held ? `${num(held)} promises and actions are on file without a rule.` : 'Nothing is held back right now.'} Deciding whether a promise like “freeze the rent” is done takes a person’s judgment, and nobody is doing that on a schedule here. So those items are not shown and the current mayor has no score. An item returns when someone writes a rule for it that a public record can settle.</p>
 
   <h2 id="check">How the check runs</h2>
-  <p>A small program reads each rule, fetches the source and compares. It uses no AI and no paid service. It runs once a week and can be run by hand. Its results are saved to a file in the site’s code, and a person looks at the change before it is published.</p>
+  <p>A small program reads each rule, fetches the source and compares. It uses no AI and no paid service. It can be run at any time, and the date on each page says when it last was. Its results are saved to a file in the site’s code, and a person looks at the change before it is published.</p>
   <p>The “Last checked” date on every page is copied from that file. If the program cannot reach a source, it saves nothing, so a failed run never moves a date forward. If a source is reached and no longer agrees with the rule, the item comes off the site until a person looks.</p>
 
   <h2 id="statuses">Statuses</h2>
@@ -407,7 +407,7 @@ export function renderMethodology(people) {
 
   <h2 id="about">Who runs this</h2>
   <p>This is an independent project. It is not affiliated with any government, campaign or party.</p>`);
-  return layout({ title: `How items are checked | ${SITE_NAME}`, description: 'What is shown on Policy Receipts, the rule behind each item, how the weekly check runs and what is held back.', body, current: '/methodology/', canonical: `${SITE_ORIGIN}/methodology/` });
+  return layout({ title: `How items are checked | ${SITE_NAME}`, description: 'What is shown on Policy Receipts, the rule behind each item, how the check runs and what is held back.', body, current: '/methodology/', canonical: `${SITE_ORIGIN}/methodology/` });
 }
 
 // ---------- settings ----------

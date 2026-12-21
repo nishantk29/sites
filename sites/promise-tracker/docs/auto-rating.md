@@ -1,5 +1,7 @@
 # Auto-rating
 
+The same rules and sources also decide what the public site shows: `npm run check:records` (`scripts/check-records.mjs`) runs every item's `criteria` once, with no Worker and no key, and writes the result to `data/checks.json`. An item is public only while that file says its source agrees with its status. See the README, "Updating the record". The rest of this page covers the rule format, the sources and the daily suggestion on `/review`.
+
 A daily check reads official data for the items that say how they can be measured, and suggests a status. A person approves almost every change. The check never edits a data file.
 
 ## What it does
