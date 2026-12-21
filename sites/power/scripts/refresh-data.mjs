@@ -149,7 +149,8 @@ export function apply(data, recorded, { atb, atbMeta, gas, today }) {
 // ---- downloading ------------------------------------------------------------------------------------------------------
 
 async function get(url) {
-  const res = await fetch(url);
+  // EIA answers 403 to a request with no named client, so name this one (a generic name, no contact details).
+  const res = await fetch(url, { headers: { 'user-agent': 'power-data-refresh/1.0', accept: '*/*' } });
   if (!res.ok) throw new Error(`${url} answered ${res.status}`);
   return res;
 }

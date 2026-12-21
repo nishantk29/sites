@@ -87,7 +87,7 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 /* The legend is also the stepper: each key shows the price built up to that cost. */
 .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
 @media (min-width:740px){.steps{grid-template-columns:repeat(4,minmax(0,1fr));max-width:52rem}}
-.steps button{display:flex;align-items:center;gap:var(--s2);min-height:var(--control-h);padding:0 var(--s3);background:none;border:1px solid var(--rule);border-radius:var(--r-control);font-size:var(--fs-sub);line-height:var(--lh-heading);text-align:left;color:var(--ink-3);cursor:pointer}
+.steps button{display:flex;align-items:center;gap:var(--s2);min-height:var(--control-h);padding:0 var(--s3);background:none;border:1px solid var(--rule);border-radius:var(--r-control);font-size:var(--fs-sub);line-height:var(--lh-title3);text-align:left;color:var(--ink-3);cursor:pointer}
 .steps button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 .steps button[aria-current="step"]{background:var(--bg-alt)}
 .key{flex:none;width:var(--s3);height:var(--s3);border-radius:2px;background:var(--ink-3)}
@@ -161,6 +161,14 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .est{font-size:var(--fs-sub);font-weight:400;color:var(--ink-3);white-space:nowrap}
 .foot{font-size:var(--fs-sub);color:var(--ink-3);max-width:var(--measure)}
 
+/* The notes under a plant row: one quiet line that opens to the dates and bases. */
+.det-row td{padding-top:0}
+.det>summary{display:inline-flex;align-items:center;min-height:var(--tap);font-size:var(--fs-sub);color:var(--ink-3);cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.det>summary::-webkit-details-marker{display:none}
+.det>summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.det ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2);font-size:var(--fs-sub);color:var(--ink-2);text-align:left;max-width:var(--measure)}
+.dt tr:has(+.det-row)>*{border-bottom:0}
+
 /* Market switcher: two tabs over one sources table. */
 .tabs{display:flex;gap:var(--s2)}
 .tabs button{min-height:var(--control-h);padding:0 var(--s4);background:none;border:1px solid var(--rule);border-radius:var(--r-control);font-size:var(--fs-sub);color:var(--ink-3);cursor:pointer}
@@ -174,6 +182,9 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
   .dt--wide th,.dt--wide td{border:0;padding:var(--s1) 0}
   .dt--wide tbody th{font-size:var(--fs-body)}
   .dt--wide td{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s3);text-align:right}
+  .dt--wide .det-row{padding:0;border-top:0}
+  .dt--wide .det-row td{display:block;text-align:left}
+  .dt--wide .det-row td::before{content:none}
   .dt--wide td::before{content:attr(data-label);grid-row:1 / span 3;text-align:left;color:var(--ink-3)}
   .dt--wide td>*{grid-column:2}
   .dt--wide .n{white-space:normal}
@@ -186,7 +197,7 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>summary::after{content:"";flex:none;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
 .fold[open]>summary::after{transform:rotate(225deg)}
-.fold>summary h2,.fold>summary h3{margin:0;font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh-heading);font-weight:600}
+.fold>summary h2,.fold>summary h3{margin:0;font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh-title3);font-weight:600}
 .fold>:not(summary){margin:0 0 var(--s4)}
 .fold>div{display:grid;gap:var(--s4)}
 .fold>summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}

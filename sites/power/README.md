@@ -4,7 +4,7 @@ Live at https://power.hatethespurs.com (custom domain on the Worker; workers.dev
 
 What it costs to build a new power plant in PJM and ERCOT, and the price its power has to sell for to pay that back.
 
-The site does not show what power sells for. It has no price data, and the empty Prices page that used to promise it was removed on 2026-12-21. If price data is added later, change `public/scope.txt` and the places the test names.
+The site has no price data, so it cannot say what power goes for today. The empty Prices page that used to promise it was removed on 2026-12-21. If price data is added later, change `public/scope.txt` and the places the test names.
 
 ## Pages
 
