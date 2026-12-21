@@ -84,8 +84,10 @@ test('Settings: Dark, Light and Automatic each take effect and stick; there is n
   await page.goto('/');
   await expect(page.locator('[data-theme-toggle]')).toHaveCount(0);
   await page.locator('.nk-foot').getByRole('link', { name: 'Settings' }).click();
-  const ground = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  const save = async (label) => { await page.getByLabel(label, { exact: false }).first().check(); await page.getByRole('button', { name: 'Save' }).click(); await expect(page.getByRole('status')).toHaveText('Saved.'); };
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  await page.waitForLoadState('load');
+  const ground = () => page.evaluate(() => { for (const el of [document.body, document.documentElement]) { const c = getComputedStyle(el).backgroundColor; if (c !== 'rgba(0, 0, 0, 0)') return c; } return ''; });
+  const save = async (label) => { await page.getByLabel(label, { exact: false }).first().check(); await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Save' }).click()]); await expect(page.getByRole('status')).toHaveText('Saved.'); };
   const system = await ground();
   await save('Dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

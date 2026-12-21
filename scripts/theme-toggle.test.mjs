@@ -177,7 +177,8 @@ async function settingsChoice(browser, app, pagePath, where) {
     assert.equal(sys[scheme].dataTheme, null, `${where}: ${scheme} system, no data-theme`);
   }
   assert.ok(lum(sys.light.bg) > 0.6 && lum(sys.dark.bg) < 0.08, `${where}: system light ${sys.light.bg} dark ${sys.dark.bg}`);
-  const ctx = await newCtx(browser, OPTS('light'));
+  // A plain context: newCtx's route (for Reelmap's policy) answers a form post with the page after the redirect, which hides the 303.
+  const ctx = await browser.newContext(OPTS('light'));
   await ctx.addInitScript(FLASH);
   const page = await ctx.newPage();
   const pick = async (label) => { await page.goto(app.base + '/settings', { waitUntil: 'load' }); await page.getByLabel(label, { exact: false }).first().check(); await page.getByRole('button', { name: 'Save' }).click(); await page.waitForURL(/\/settings\?saved=1/); };
@@ -198,7 +199,7 @@ async function settingsChoice(browser, app, pagePath, where) {
   const a = await page.evaluate(INSPECT);
   assert.equal(a.dataTheme, null, `${where}: back to the system`);
   near(sys.light.bg, a.bg, `${where}: light again on a light device`);
-  await ctx.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {}); await ctx.close();
+  await ctx.close();
 }
 
 for (const [engine, browser] of launched) {

@@ -739,7 +739,7 @@
   {
    "app": "sites/manuals",
    "title": "Manuals",
-   "attribution": "Every file comes straight from the maker's own site. We keep no copies.",
+   "attribution": "Every file is the maker's own, fetched from the maker's site when you ask for it.",
    "inspiredBy": [],
    "reusedCode": [
     {
@@ -761,7 +761,7 @@
      ]
     }
    ],
-   "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites and not redistributed. The design-system copy in public/ds is first-party."
+   "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party."
   },
   {
    "app": "sites/nyc-trains",
