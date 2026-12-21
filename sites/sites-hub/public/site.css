@@ -32,8 +32,8 @@
 @media (hover:hover){
   .card:hover .card__arrow{transform:translateX(3px)}
 }
-/* the card "Pick one for me" chose keeps the hover state, so the choice stays visible */
-.card.is-pick{transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}
+/* the card "Pick one for me" chose gets an accent ring, so the choice stays visible */
+.card.is-pick{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 
 /* Banners (scripts/banners.mjs): each site's own paper look, 2px ink frame, its own colours, light and dark like the site */
 .card__banner{grid-area:banner;display:block;margin-bottom:var(--s4);border:2px solid var(--b-ink);border-radius:6px;overflow:hidden;aspect-ratio:400/250;
@@ -57,7 +57,7 @@
 .b-red{fill:var(--b-red)}.b-teal{fill:var(--b-teal)}.b-accent{fill:var(--b-accent)}
 .b-st-done{fill:var(--b-done)}.b-st-working{fill:var(--b-working)}.b-st-stuck{fill:var(--b-stuck)}.b-st-broken{fill:var(--b-broken)}.b-st-none{fill:var(--b-none)}
 
-/* from 740px each site is one row: number, words, and the preview on the right */
+/* from 740px each site is one row: number, words, and the banner on the right */
 @media (min-width:740px){
   .page>main{gap:var(--s8)}
   .hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
@@ -68,7 +68,7 @@
 }
 @media (prefers-reduced-motion:reduce){
   .card__arrow{transition:none}
-  .card.is-pick,.card:hover .card__arrow{transform:none}
+  .card:hover .card__arrow{transform:none}
 }
 
 /* Credits, help and 404 use the shared text page (.nk-textpage in the design system). Credits adds only the groups inside a

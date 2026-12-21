@@ -34,10 +34,10 @@ const FACTS = {
     return `${Object.keys(d.cases).length} plant types, costs last checked ${day(d.checked)}`;
   },
   gamenight() {
-    // Games on the Game Night shelf: listed (visible) entries of kind "game", less the ones being unlisted (UNLISTING_GAMES).
+    // Games on the Game Night shelf: listed (visible) entries of kind "game".
     const js = fs.readFileSync('../../games/hub/public/games.js', 'utf8');
     const games = [...js.matchAll(/id: "([a-z0-9-]+)", visible: (true|false), kind: "([a-z]+)",[\s\S]*?name: "([^"]+)"/g)]
-      .filter((m) => m[2] === 'true' && m[3] === 'game' && !UNLISTING_GAMES.has(m[1])).map((m) => m[4]);
+      .filter((m) => m[2] === 'true' && m[3] === 'game').map((m) => m[4]);
     return `${games.length} games, from ${games[0]} to ${games.at(-1)}`;
   },
   };
@@ -46,10 +46,7 @@ const fact = (s) => {
   return s.fact || '';
 };
 // Banners: a redrawn piece of each site's real screen, built from its data (scripts/banners.mjs).
-// The owner is unlisting these four games in a separate change; they are left out here so the count and the banner are right
-// before and after it lands (drop this once it has).
-const UNLISTING_GAMES = new Set(['quest', 'gilded', 'truths', 'table']);
-const BANNERS = await banners({ listedGame: (id) => !UNLISTING_GAMES.has(id) });
+const BANNERS = await banners();
 const banner = (s) => `<span class="card__banner">${BANNERS[s.host] || ''}</span>`;
 const card = (s, i) => {
   const f = fact(s);

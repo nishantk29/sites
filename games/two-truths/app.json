@@ -3,7 +3,7 @@
     {
       "order": 110,
       "id": "truths",
-      "visible": true,
+      "visible": false,
       "kind": "game",
       "name": "Two Truths",
       "href": "https://twotruths.hatethespurs.com",

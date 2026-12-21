@@ -32,6 +32,7 @@ function receipts() {
 const wrap = (s, n) => s.split(' ').reduce((ls, w) => { const l = ls[ls.length - 1]; if (l && (l + ' ' + w).length <= n) ls[ls.length - 1] = l + ' ' + w; else ls.push(w); return ls; }, []);
 
 // NYC Trains: a saved stop as the site shows it: the station card, the live badge and arrival rows with real route colours.
+// The minutes are not live (the build never fetches the feeds), so the card says Sample times.
 function nyctrains() {
   const routes = read('sites/nyc-trains/public/data/routes.json').routes;
   const station = read('sites/nyc-trains/public/data/stations.json').stations.find((s) => s.name === 'Times Sq-42 St');
@@ -41,7 +42,7 @@ function nyctrains() {
     const y = 132 + i * 38;
     return `<circle cx="44" cy="${y - 5}" r="12" fill="#${r.color}"/><text x="44" y="${y}" class="b-t b-strong" fill="#${r.text}" text-anchor="middle">${esc(r.short)}</text>${t(66, y, r.name.split(' - ').pop(), 'b-t b-strong')}${t(366, y - 6, mins[i][0], 'b-t b-strong', 'end')}${t(366, y + 12, mins[i][1], 'b-t b-tiny b-muted', 'end')}`;
   }).join('');
-  return frame(`<rect class="b-card" x="16" y="16" width="368" height="218" rx="4"/>${t(32, 46, station.name, 'b-t b-head')}<rect class="b-badge" x="32" y="58" width="40" height="22" rx="3"/>${t(52, 74, 'Live', 'b-t b-small b-strong', 'middle')}${t(82, 74, 'Updated 5 sec ago', 'b-t b-small b-muted')}${t(32, 102, 'Uptown', 'b-t b-small b-strong')}${rows}`);
+  return frame(`<rect class="b-card" x="16" y="16" width="368" height="218" rx="4"/>${t(32, 46, station.name, 'b-t b-head')}<rect class="b-badge" x="32" y="58" width="40" height="22" rx="3"/>${t(52, 74, 'Live', 'b-t b-small b-strong', 'middle')}${t(82, 74, 'Sample times', 'b-t b-small b-muted')}${t(32, 102, 'Uptown', 'b-t b-small b-strong')}${rows}`);
 }
 
 // Reelmap: the watch sheet's "Step by step" list, in the site's own words: the step strings are read from its
