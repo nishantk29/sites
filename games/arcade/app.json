@@ -1,0 +1,48 @@
+{
+  "hub": [
+    {
+      "order": 260,
+      "id": "arcade",
+      "visible": false,
+      "kind": "game",
+      "name": "Arcade",
+      "href": "https://arcade.hatethespurs.com",
+      "players": "1 player",
+      "min": 1,
+      "max": 1,
+      "situations": [
+        "on-the-go"
+      ],
+      "styles": [
+        "one-phone"
+      ],
+      "tag": "Original arcade games that play offline.",
+      "about": "Original arcade games saved on your phone. They work with no signal, on a car trip or a plane.",
+      "color": "#EFCB6A",
+      "ink": "#111113",
+      "mark": "<rect x=\"8\" y=\"10\" width=\"10\" height=\"6\"/><rect x=\"19\" y=\"10\" width=\"10\" height=\"6\"/><rect x=\"30\" y=\"10\" width=\"10\" height=\"6\"/><circle cx=\"24\" cy=\"26\" r=\"3.500\"/><rect x=\"14\" y=\"38\" width=\"20\" height=\"5\" rx=\"2\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "arcade.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Arcade",
+    "inspiredBy": [
+      {
+        "name": "Classic arcade genres: brick breaker, snake-like, falling-block stacker, vertical shooter, paddle duel",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [],
+    "note": "Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (five offline arcade games; hub entry hidden until approved)",
+  "e2e": {
+    "logoHome": true
+  }
+}
