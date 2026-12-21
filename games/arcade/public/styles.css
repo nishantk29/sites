@@ -28,7 +28,7 @@
 .big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
 
 /* ---- Arcade. Phone first: 390px portrait, thumb-reachable controls at the bottom, safe-area insets, dvh. ---- */
-.ar-home{width:100%;max-width:64rem;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);box-sizing:border-box;display:grid;gap:var(--f-s5)}
+.ar-home{width:100%;margin:0;padding:var(--f-s5) 0 var(--f-s7);box-sizing:border-box;display:grid;gap:var(--f-s5)}
 .ar-hero{display:grid;gap:var(--f-s2)}
 .ar-h1{margin:0;font-size:40px;line-height:1.05;font-weight:700}
 .ar-lede{margin:0;font-size:17px;line-height:1.4}

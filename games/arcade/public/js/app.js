@@ -272,27 +272,15 @@ function show(name) {
 // Offline status: asks the Cache API what is really saved; never assumes.
 async function readCache() {
   if (!('serviceWorker' in navigator) || !window.caches) return { unsupported: true };
-  let name = null;
-  const ctl = navigator.serviceWorker.controller;
-  if (ctl) {
-    name = await new Promise((resolve) => {
-      const t = setTimeout(() => resolve(null), 1500);
-      const on = (e) => { if (e.data?.version) { clearTimeout(t); navigator.serviceWorker.removeEventListener('message', on); resolve(e.data.version); } };
-      navigator.serviceWorker.addEventListener('message', on); ctl.postMessage('version');
-    });
-  }
-  if (!name) name = (await caches.keys()).filter((k) => k.startsWith('arcade-')).sort().pop();
+  // The shared offline worker (packages/game-kit/sw-core.js) keeps one cache named game-night-<version>; the newest is current.
+  const name = (await caches.keys()).filter((k) => k.startsWith('game-night-')).sort().pop();
   if (!name) return { total: 0, done: 0 };
   const cache = await caches.open(name);
-  const mf = await cache.match('/__manifest.json');
-  if (!mf) return { total: 0, done: 0 };
-  const m = await mf.json();
+  const need = ['/', ...GAMES.map((d) => `/js/games/${d.id}.js`)];
   let done = 0, games = 0, bytes = 0;
-  for (const u of [...m.shell, ...m.games]) {
-    const r = await cache.match(u);
-    if (r) { done++; if (m.games.includes(u)) games++; bytes += (await r.clone().blob()).size; }
-  }
-  return { total: m.shell.length + m.games.length, done, games, gamesTotal: m.games.length, shellTotal: m.shell.length, bytes };
+  for (const u of need) { if (await cache.match(u)) { done++; if (u !== '/') games++; } }
+  for (const req of await cache.keys()) { const r = await cache.match(req); if (r) bytes += (await r.clone().blob()).size; }
+  return { total: need.length, done, games, gamesTotal: GAMES.length, shellTotal: 1, bytes };
 }
 let polls = 0;
 async function refreshStatus() {
@@ -305,12 +293,12 @@ async function refreshStatus() {
   if (s.total && s.done === s.total) { el.textContent = `Ready offline, ${Math.max(1, Math.round(s.bytes / 1024))} KB`; el.dataset.state = 'ready'; return; }
   if (s.total) { el.textContent = s.done - s.games < s.shellTotal ? 'Saving the app…' : `Saving… ${s.games} of ${s.gamesTotal} games`; el.dataset.state = 'saving'; }
   else { el.textContent = 'Not saved yet. Stay connected a moment.'; el.dataset.state = 'none'; }
-  if (++polls === 12) navigator.serviceWorker?.controller?.postMessage('retry');
+  ++polls;
   if (polls < 120) setTimeout(refreshStatus, 1000);
 }
 
 function updateBar() {
-  return h('p', { class: 'ar-update__in' }, 'New version ready, reload ', h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => updateWaiting.postMessage('skip') }, 'Reload'));
+  return h('p', { class: 'ar-update__in' }, 'New version ready, reload ', h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => updateWaiting.postMessage({ type: 'skip-waiting' }) }, 'Reload'));
 }
 function paintUpdate() {
   const el = document.getElementById('ar-update');
