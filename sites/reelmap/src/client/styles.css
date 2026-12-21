@@ -193,7 +193,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
-  min-height: var(--tap);
+  min-height: var(--control-h);
   padding: 0 var(--s2);
   margin-left: calc(-1 * var(--s2));
   border: 0;
@@ -213,8 +213,8 @@ a {
 .close {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--control-h);
+  height: var(--control-h);
   flex: none;
   border: 0;
   border-radius: var(--r-control);
@@ -286,7 +286,7 @@ a {
   font-size: var(--nk-fs-h2);
   line-height: var(--nk-lh-heading);
   letter-spacing: -0.025em;
-  font-weight: 800;
+  font-weight: 700;
   outline: none;
 }
 .section-h {
@@ -388,7 +388,7 @@ a {
   font-size: var(--fs-sub);
   color: var(--ink-3);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 48rem) and (hover: hover) {
   .search-hint {
     display: block;
   }
@@ -485,11 +485,11 @@ kbd {
 }
 .art-title {
   font-family: var(--font);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 .art-meta {
-  font: 500 var(--fs-sub) / 1.2 var(--font);
+  font: 400 var(--fs-sub) / 1.2 var(--font);
 }
 .logo {
   width: 32px;
@@ -1068,7 +1068,7 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
-  min-height: var(--tap);
+  min-height: var(--control-h);
   padding: 0 var(--s3);
   border: 1px solid var(--hairline);
   border-radius: var(--r-control);
@@ -1183,7 +1183,7 @@ kbd {
   justify-content: center;
   gap: var(--s1);
   width: 100%;
-  min-height: var(--tap);
+  min-height: var(--control-h);
   padding: 0 var(--s1);
   border: 1px solid var(--rule);
   border-radius: 8px;

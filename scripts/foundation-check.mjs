@@ -139,7 +139,10 @@ export function isSharedChrome(el) {
       const help = { href: attr(el, /<a class="nk-top__icon-link" href="([^"]*)"/), label: attr(el, /<a class="nk-top__icon-link" href="[^"]*" aria-label="([^"]*)"/) };
       const home = attr(el, /<a class="nk-top__brand" href="([^"]*)"/);
       const current = /nk-top__brand" href="[^"]*" aria-current/.test(el) ? home : /aria-current="page">/.test(el) ? help.href : '';
-      const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), icon: attr(el, /<img class="nk-top__icon" src="([^"]*)"/), home, help, current,
+      // a site that keeps the light/dark choice on its own settings page links to it where the button would be (chrome.mjs, header({ settings }))
+      const sHref = attr(el, /<a class="nk-top__icon-link nk-top__settings" href="([^"]*)"/);
+      const settings = sHref ? { href: sHref, label: attr(el, /<a class="nk-top__icon-link nk-top__settings" href="[^"]*" aria-label="([^"]*)"/) } : null;
+      const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), icon: attr(el, /<img class="nk-top__icon" src="([^"]*)"/), home, help, current, settings,
         family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none' };
       return sites.header(args) === el;
     }

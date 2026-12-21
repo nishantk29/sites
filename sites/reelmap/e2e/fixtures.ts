@@ -5,8 +5,22 @@ export const test = base.extend<{ consoleGuard: void; allowConsole: RegExp | nul
   /** A pattern for console lines a test expects (for example a deliberate 404). */
   allowConsole: [null, { option: true }],
   consoleGuard: [
-    async ({ page, allowConsole }, use) => {
+    async ({ page, allowConsole, browserName }, use) => {
       const problems: string[] = [];
+      // WebKit applies upgrade-insecure-requests to localhost too, which the plain http test server cannot answer.
+      if (browserName === 'webkit') {
+        await page.context().route('**/*', async (route) => {
+          if (route.request().resourceType() !== 'document') return route.continue();
+          try {
+            const res = await route.fetch();
+            const headers = { ...res.headers() };
+            if (headers['content-security-policy']) headers['content-security-policy'] = headers['content-security-policy'].replace(/upgrade-insecure-requests;?\s*/, '');
+            await route.fulfill({ response: res, headers });
+          } catch {
+            /* the page closed while the request was in flight */
+          }
+        });
+      }
       page.on('console', (m) => {
         if ((m.type() === 'error' || m.type() === 'warning') && !(allowConsole && allowConsole.test(m.text()))) problems.push(`${m.type()}: ${m.text()}`);
       });
@@ -19,3 +33,17 @@ export const test = base.extend<{ consoleGuard: void; allowConsole: RegExp | nul
 });
 
 export { expect };
+
+/** Marks the first-run questions as answered, with these services ticked, so a test starts on the search. */
+export async function setUp(page: import('@playwright/test').Page, services: number[] = [], vpn?: string): Promise<void> {
+  await page.goto('/about');
+  await page.evaluate(
+    ([ids, v]) => {
+      localStorage.clear();
+      localStorage.setItem('reelmap:v1:setup', 'true');
+      localStorage.setItem('reelmap:v1:services', JSON.stringify(ids));
+      if (v) localStorage.setItem('reelmap:v1:vpn', JSON.stringify(v));
+    },
+    [services, vpn ?? null] as const,
+  );
+}

@@ -1,39 +1,38 @@
 # Reelmap
 
-Search any movie or show and see which streaming services carry it in each country, then get the steps to watch from there.
+Watch any show with the subscriptions and VPN you already have. Pick a show; Reelmap finds a country where a service you pay for has it and gives you the steps to switch your VPN there.
 
 **Live:** https://reelmap.hatethespurs.com
 
-| Phone, light | Phone, dark |
+| First run, phone | Title page, phone, dark |
 |---|---|
-| <img src="docs/screenshots/title-phone-light.png" width="300" alt="Title page on a phone, light theme"> | <img src="docs/screenshots/watch-phone-dark.png" width="300" alt="Watch it sheet on a phone, dark theme"> |
+| <img src="docs/screenshots/first-run-390-light.png" width="300" alt="First run on a phone: which services do you pay for"> | <img src="docs/screenshots/title-390-dark.png" width="300" alt="Title page on a phone in dark mode, leading with the watch button"> |
 
-| Desktop, light | Desktop, dark |
+| Title page, laptop | Settings, laptop, dark |
 |---|---|
-| <img src="docs/screenshots/home-desktop-light.png" alt="Home page on desktop, light theme"> | <img src="docs/screenshots/title-desktop-dark.png" alt="Title page on desktop, dark theme"> |
+| <img src="docs/screenshots/title-1280-light.png" alt="Title page on a laptop"> | <img src="docs/screenshots/settings-1280-dark.png" alt="Settings on a laptop in dark mode"> |
 
-All screenshots are in [docs/screenshots](docs/screenshots). They show the look before the move to the shared design system; regenerate them with `npm run screenshots` (360 and 390 px phones, a phone on its side at 844x390, a 768 px tablet and a 1280 px laptop, light and dark).
+Regenerate them with `npm run screenshots` (WebKit, 390 and 1280 px, light and dark). `node scripts/shots.mjs <dir>` takes every width from 320 to 1920.
 
 ## Features
 
-- **Instant search.** Debounced (200 ms) as you type, stale requests aborted, posters, year and type in the list. Full keyboard support: `/` focuses search, arrow keys move, Enter opens, Escape closes. Built on the ARIA combobox pattern.
-- **Availability by service.** Each service lists the countries that carry the title as flag and code chips, split into stream, free, with ads, rent and buy. Services are sorted by country count, with your services first.
-- **Filters.** Multi-select type chips with live counts, "Only my services", and a country filter that matches codes or names.
-- **Watch from a country.** Pick a country to see every service that has the title there, with the TMDB watch link as "More options".
-- **My services.** Searchable provider picker. Saved in localStorage, highlighted and sorted first.
-- **My VPN.** Saved in localStorage, ExpressVPN by default. Watch it uses that VPN's own help pages for its steps.
-- **Watch it.** One sheet per service and country: a Shortcuts link, the official CLI command with a copy button, plain manual steps, and a link to the service. On a laptop the sheet has two columns: country, VPN and the service link on the left, the ways to switch on the right. See [Watch it](#watch-it).
-- **Preview mode.** With no TMDB token the API returns `503 {"error":"not_configured"}` and the app says so plainly, then serves fictional sample titles with generated typographic posters. Every feature works in preview.
-- **Family look.** Built on the shared nk design system (taken from `packages/nk-design-system` in this repo at build time and served under `/ds`): warm paper, Geist, 3 px ink outlines, 4 px corners, hard offset shadows, and Reelmap's brick red as the one accent.
-- **Two panes.** Every page is a lead pane (the search, or the title with its picture and region choice) and a side pane (recent and sample titles, results, or the services). They stack on phones and sit side by side from 60rem and on a phone held sideways; a title's lead stays in view while the services scroll.
-- **Themes.** Light and dark follow the system setting only; there is no switch, and a theme saved by an older version is ignored. AA contrast, accent focus rings, 44 px targets, and all motion off under reduced motion.
-- **Small.** Vanilla TypeScript and esbuild, no framework. About 58 kB of JS and 20 kB of app CSS before compression, plus the design system's CSS and the Geist variable font.
+- **First run.** The first visit asks which services you pay for and which VPN you use. Both are saved in the browser (localStorage), can be skipped, and can be changed on Settings.
+- **Instant search.** Debounced (200 ms) as you type, stale requests aborted, posters, year and type in the list. `/` focuses search, arrow keys move, Enter opens, Escape closes. Built on the ARIA combobox pattern.
+- **The watch action.** A title page leads with one button, such as "Watch on Netflix via Japan", chosen from your services, with the steps under it. The country you are in comes first (no VPN step), then the last country you chose, then common VPN countries. Other services of yours that carry it are listed below.
+- **Watch sheet.** Country and VPN pickers, the steps as a list you tick off, a link that opens the service, and a recipe for a one-tap Apple shortcut. See [Watch it](#watch-it).
+- **Every service and country.** Behind one disclosure: each service with its countries as flag chips, split into stream, free, with ads, rent and buy, with type chips, "Only my services" and a country filter.
+- **Settings.** Appearance (Automatic, Light, Dark), my services, my VPN.
+- **Preview mode.** With no TMDB token the API returns `503 {"error":"not_configured"}` and the app says so, then serves fictional sample titles with generated posters. Every feature works in preview.
+- **Its own look.** A streaming guide: Figtree, cool neutral grounds, 12 px corners, hairlines, no offset shadows, posters carry the colour, brick red only on the watch button. It is built as token overrides on the shared nk design system (`packages/nk-design-system`, served under `/ds`), so the shared top bar and footer stay shared.
+- **Motion.** Sheets slide up in 240 ms, results settle with a 30 ms stagger, steps tick. Under reduced motion everything is a short cross-fade.
+- **Themes.** Light and dark follow the device. The manual choice is on Settings, not in the header, and uses the family's shared `theme` cookie so it applies to the other sites too.
+- **Small.** Vanilla TypeScript and esbuild, no framework. About 57 kB of JS and 21 kB of app CSS before compression, plus the design system's CSS and 30 kB of Figtree.
 
 ## Stack
 
 - Cloudflare Worker (TypeScript) serving static assets and a validated TMDB proxy under `/api/*`
 - Client: vanilla TypeScript, bundled with esbuild, code-split preview data
-- Tests: Vitest for logic, the Worker and the design system copy; Playwright for end-to-end flows at 390 and 1280 px, plus layout checks at 360, 844x390 and 1280 px
+- Tests: Vitest for logic, the Worker and the design system copy; Playwright for end-to-end flows at 390 and 1280 px, plus layout checks from 320 to 1920 px
 
 ## Architecture
 
@@ -82,24 +81,29 @@ For `wrangler dev`, put it in `.dev.vars` (git-ignored) as `TMDB_READ_ACCESS_TOK
 
 ```sh
 npm test            # Vitest: grouping, filters, validation, Watch it builders, Worker proxy, design system import
-npm run e2e         # Playwright, Chromium at 390x844 and 1280x800
+npm run e2e         # Playwright, Chrome at 390x844 and 1280x800
+PW_BROWSER=webkit npm run e2e   # the same suite in WebKit
 BASE_URL=https://reelmap.hatethespurs.com npm run e2e   # same suite against a live site
 PREVIEW=1 BASE_URL=https://reelmap.hatethespurs.com npm run e2e   # live site still in preview mode (no token)
 npm run typecheck
 npm run lint
-npm run screenshots # regenerate docs/screenshots from local preview mode
+npm run screenshots # regenerate docs/screenshots from local preview mode (WebKit)
+npm run check:links # ask each service search link whether it still exists
 ```
 
 The e2e run starts two local servers: one in preview mode and one in live mode against a mocked TMDB. Every test fails on any console error or warning.
 
 ## Watch it
 
-A website cannot connect or switch a VPN, and Reelmap says so in the sheet. What it does:
+A website cannot connect or switch a VPN, so Reelmap gives the steps and you do them:
 
-1. **Shortcut (iPhone, iPad or Mac).** You build one shortcut called "Reelmap Watch" once, following the numbered recipe in the sheet. The Run button opens `shortcuts://run-shortcut?name=Reelmap%20Watch&input=text&text=<CC>|<url>`. The shortcut splits the input, switches the VPN (Proton VPN's "Connect to region" action takes a country; for the others it uses Apple's Set VPN with per-country configurations you installed, or asks you to pick the country), waits, and opens the link. Reelmap does not ship a `.shortcut` file, because Apple only signs them with `shortcuts sign` on macOS.
-2. **Command line.** The official CLI command for your VPN and the country, with a copy button: `expressvpnctl` (Linux), `nordvpn` (Linux), `protonvpn connect --country` (Linux), `mullvad relay set location` (Linux, macOS, Windows). Surfshark and Norton VPN document no scriptable country option, so the sheet says so.
-3. **Step by step.** Plain manual steps for any VPN, always including "Fully close and reopen the streaming app so it re-detects your region."
-4. **Open the service.** TMDB gives no per-service title ids, so the link opens the service's own search for the title, or the TMDB watch page when there is no known search URL. The label says which.
+1. **Steps.** Plain steps for your VPN and the country, as a list you tick off, always including "Fully close and reopen the streaming app so it re-detects your region." When the title is on your service in the country you are in, there is no VPN step.
+2. **Open the service.** TMDB gives no per-service title ids, so the link opens the service's own search for the title, or the TMDB watch page when there is no known search URL. The label says which.
+3. **Shortcut (iPhone, iPad or Mac).** You build one shortcut called "Reelmap Watch" once, following the recipe in the sheet. The Run button opens `shortcuts://run-shortcut?name=Reelmap%20Watch&input=text&text=<CC>|<url>`. The shortcut switches the VPN (Proton VPN's "Connect to region" takes a country; for the others it uses Apple's Set VPN with per-country configurations you installed, or asks you to pick the country), waits, and opens the link. Reelmap does not ship a `.shortcut` file, because Apple only signs them with `shortcuts sign` on macOS.
+
+There are no command-line commands. They were removed on 2026-12-21 because vendors change them and nothing checked them.
+
+The service search URLs are in `src/shared/service-search.json`. A weekly GitHub Action (`.github/workflows/reelmap-service-links.yml`, no AI) asks each one whether it still exists and opens a pull request that drops any that answer 404 or 410 twice. A dropped service falls back to the TMDB watch page.
 
 Every VPN claim, with its official source and the date checked, is in [docs/vpn-support.md](docs/vpn-support.md). No affiliate links, and no promises about any service's terms.
 
@@ -111,7 +115,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 Streaming availability data is provided by [JustWatch](https://www.justwatch.com).
 
-The typeface is Geist, under the SIL Open Font License (see `packages/nk-design-system/fonts/geist-OFL.txt`).
+The typeface is Figtree, under the SIL Open Font License (see `public/fonts/figtree-OFL.txt`).
 
 ## License
 
