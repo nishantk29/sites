@@ -118,3 +118,9 @@ test('no em dashes in the new or changed pages', () => {
   for (const file of Object.keys(PAGES)) assert.ok(!read(file).includes('—'), file);
   assert.ok(!css.includes('—'));
 });
+
+test('no page carries an inline style attribute, which the content policy would refuse', () => {
+  const pages = ['index.html', 'cost/index.html', 'help/index.html', 'settings/index.html', 'how/index.html', '404.html',
+    ...fs.readdirSync(path.join(PUBLIC, 'how'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `how/${d.name}/index.html`)];
+  for (const p of pages) assert.equal((read(p).match(/\sstyle="/g) || []).length, 0, `${p} has an inline style attribute`);
+});

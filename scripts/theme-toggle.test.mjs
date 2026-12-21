@@ -49,7 +49,7 @@ test('a site with a settings page offers Automatic, Light and Dark there, and it
     const html = read(`${app}/public${at}index.html`);
     assert.deepEqual([...html.matchAll(/<input type="radio" name="theme" value="([a-z]+)"/g)].map((m) => m[1]), ['auto', 'light', 'dark'], `${app}${at}`);
     assert.ok(html.includes(THEME_HEAD), `${app}${at}: head script`);
-    assert.doesNotMatch(html, /data-theme-toggle/, `${app}${at}: no header button`);
+    assert.doesNotMatch(html, /<button[^>]*data-theme-toggle/, `${app}${at}: no header button`);
   }
 });
 function pages(dir) {

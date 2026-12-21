@@ -32,3 +32,9 @@
   .how__svg .flow{transition:opacity .5s ease}
   .how__svg [data-core],.how__svg .is-hot{transition:fill .6s ease,opacity .4s ease}
 }
+
+/* Pipes carry their width as an attribute (the content policy refuses inline styles) and scale with the drawing. */
+.how__svg .pipe,.how__svg .pipe-ink{vector-effect:none}
+.sc-meter__fill[data-w="37"],.cc-meter__fill[data-w="37"]{width:37%}
+.cc-meter__fill[data-w="55"]{width:55%}
+.sc-meter__fill,.cc-meter__fill{background:var(--c-capital)}
