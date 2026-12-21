@@ -30,6 +30,7 @@ const PRECACHE = [
   '/js/card-table/index.js',
   '/js/card-table/layout.js',
   '/js/card-table/machine.js',
+  '/js/card-table/motion.js',
   '/js/card-table/piles.js',
   '/js/card-table/scoring.js',
   '/js/egg.js',

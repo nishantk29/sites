@@ -52,6 +52,8 @@ export function plan(pub) {
   if (usesTemplate(pub)) {
     for (const [from, to] of TEMPLATE_FILES) out.push([join(kit, from), join(pub, to)]);
   }
+  // Card motion (packages/card-table/motion.js, DOM only, so not in the Worker-safe logic list) is opt-in per game.
+  if (CARD_MOTION_GAMES.includes(dirname(pub).split('/').at(-1))) out.push([join(root, 'packages/card-table/motion.js'), join(pub, 'js/card-table/motion.js')]);
   // The card-table logic (packages/card-table) is opt-in: a game with public/js/card-table/ gets its modules, under the same names.
   if (existsSync(join(pub, 'js/card-table'))) {
     for (const f of CARD_TABLE_LOGIC) out.push([join(root, 'packages/card-table', f), join(pub, 'js/card-table', f)]);
@@ -70,6 +72,8 @@ export const CARD_TABLE_AI = ['ai/ismcts.js', 'ai/levels.js'];
 export const CARD_TABLE_LOGIC = ['cards.js', 'piles.js', 'machine.js', 'curtain.js', 'scoring.js', 'layout.js', 'index.js'];
 
 export const AI_FULL_GAMES = ['gin-rummy', 'cribbage'];
+// Games that animate their cards with packages/card-table/motion.js (deal, draw, play, trick sweep, score tally).
+export const CARD_MOTION_GAMES = ['gin-rummy', 'hearts'];
 export const CARD_TABLE_AI_FULL = ['ismcts.js', 'levels.js', 'arena.js', 'index.js'];
 
 // A game uses the template (packages/game-kit/chrome.mjs and home.js) once its index.html holds the top-bar marker.

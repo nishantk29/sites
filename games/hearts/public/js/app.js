@@ -10,6 +10,8 @@ import { newGame, apply, legalPlays, publicView, passTarget, InvalidMove, TARGET
 
 const app = document.getElementById('app');
 const saved = savedGame({ key: 'hearts', version: 1 });
+// Card motion (packages/card-table/motion.js). Kept apart from the imports above so card-drag (#326) merges cleanly.
+import { snapshot, play } from './card-table/motion.js';
 const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 const level = () => loadLevel('hearts');
 
@@ -47,6 +49,7 @@ function startGame(mode, names) {
   saved.clear();
   const list = mode === 'bot' ? ['You', ...names] : names;
   session = freshSession(newGame({ names: list, seed: `${Date.now()}` }), mode, list);
+  session.motion = dealMotion();
   persist();
   go('table');
 }
@@ -81,6 +84,7 @@ function dispatch(move) {
   try {
     const before = session.game;
     session.game = apply(before, move);
+    session.motion = motionFor(before, session.game, move);
     session.lastMove = describe(before, session.game, move);
     if (before.phase === 'pass' && session.game.phase === 'play') {
       const got = session.game.received?.[0];
@@ -96,6 +100,28 @@ function dispatch(move) {
   }
   persist();
   draw();
+}
+
+// ---------- motion ----------
+// Your cards glide by id (hand to trick); a computer's card flies in from its seat; a finished trick sweeps to the
+// winner's seat when the next one starts; a new hand is dealt from the middle. Only moves animate, never a select tap.
+const seatZone = (seat) => `seat-${seat}`;
+const dealMotion = () => ({ deal: true, enter: (el) => (el.closest('.ht-hand') ? 'deck' : null) });
+
+function motionFor(before, after, move) {
+  if (move.type === 'nextRound') return dealMotion();
+  if (move.type === 'passCards') {
+    const to = seatZone(passTarget(before.turn, before.direction));
+    return { leave: (id) => (move.ids.includes(id) ? to : null) };
+  }
+  if (move.type !== 'play') return null;
+  const shown = session.mode === 'bot' && before.turn === 0;
+  const swept = !before.trick.length && before.lastTrick ? before.lastTrick : null;
+  const sweptIds = swept ? swept.plays.map((p) => p.card.id) : [];
+  return {
+    enter: (el) => (!shown && el.dataset.id === move.id ? seatZone(before.turn) : null),
+    leave: (id) => (sweptIds.includes(id) ? seatZone(swept.winner) : null),
+  };
 }
 
 const actor = () => session.game.turn;
@@ -265,15 +291,15 @@ function board() {
     const c = bySeat.get(seat);
     return h('div', { class: `ht-slot${showLast && g.lastTrick.winner === seat ? ' ht-slot--won' : ''}` },
       c ? cardNode(c) : h('div', { class: 'ht-slot__empty', 'aria-hidden': 'true' }, ''),
-      h('span', { class: `ht-slot__who${seat === g.turn && g.phase === 'play' ? ' ht-slot__who--turn' : ''}` },
-        h('strong', {}, name), h('span', {}, `${g.scores[seat]} pts`), h('span', {}, `+${v.taken[seat]} now`)));
+      h('span', { class: `ht-slot__who${seat === g.turn && g.phase === 'play' ? ' ht-slot__who--turn' : ''}`, 'data-zone': seatZone(seat) },
+        h('strong', {}, name), h('span', {}, `${g.scores[seat]} pts`), h('span', { 'data-count': `taken-${seat}` }, `+${v.taken[seat]} now`)));
   });
   const caption = showLast
     ? `Last trick: ${nameOf(g.lastTrick.winner)} took it${g.lastTrick.points ? `, ${plural(g.lastTrick.points, 'point')}` : ''}.`
     : g.trickNo === 0 && !g.trick.length ? 'The 2 of clubs leads the first trick.' : `Trick ${g.trickNo + 1} of 13.`;
   const broken = g.broken ? 'Hearts are broken.' : 'Hearts are not broken yet.';
   return h('div', { class: `ht-board${showLast ? ' ht-board--done' : ''}`, 'aria-label': 'The trick' },
-    h('div', { class: 'ht-trick' }, ...slots),
+    h('div', { class: 'ht-trick', 'data-zone': 'deck' }, ...slots),
     h('p', { class: 'ht-facts', 'aria-live': 'polite' }, `${caption} ${broken} Hand ${g.round}, pass: ${DIRECTION_WORD[g.direction]}.${session.mode === 'bot' ? ` Computers: ${LEVEL_WORD[level()]}.` : ''}`));
 }
 
@@ -330,7 +356,7 @@ function passScreen(seat, resting) {
     menuBar(),
     h('div', { class: 'ht-layout' },
       h('section', { class: 'ht-centre', 'aria-label': 'The pass' },
-        h('p', { class: 'ht-eyebrow' }, `Hand ${g.round}`),
+        h('p', { class: 'ht-eyebrow', 'data-zone': 'deck' }, `Hand ${g.round}`),
         h('h1', { class: 'ht-h1' }, resting ? `${nameOf(g.turn)} is passing` : `Pass three cards ${DIRECTION_WORD[g.direction]}`),
         h('p', { class: 'f-text' }, `${session.mode === 'bot' ? 'You pass' : `${nameOf(seat)} passes`} to ${target}. Keep the low cards and send away the Queen of Spades, high spades and high hearts.`),
         session.lastMove ? h('p', { class: 'ht-last', role: 'status' }, session.lastMove) : null,
@@ -375,9 +401,13 @@ function resultScreen() {
 function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
   const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
+  const hints = session?.motion || {};
+  if (session) session.motion = null;
+  const snap = snapshot(app);
   app.replaceChildren(build());
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
+  play(app, snap, hints);
 }
 
 // show() draws a screen; go() also adds a history entry, so Back returns to the screen before it.
