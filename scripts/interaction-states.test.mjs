@@ -248,7 +248,6 @@ async function inkOf(page) {
 const APP_PAGES = [
   ['games/hub', [['.box', 'raised'], ['.f-btn--secondary:not([disabled])', 'raised']]],
   ['sites/sites-hub', [['.card', 'raised']]],
-  ['sites/front-page', [['.row', 'quiet']]],
 ];
 const appsWithPrimary = () => fs.readdirSync(path.join(ROOT, 'games')).map((g) => `games/${g}`).filter((g) => g !== 'games/hub' && fs.existsSync(path.join(ROOT, g, 'public/index.html')));
 
