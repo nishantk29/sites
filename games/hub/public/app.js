@@ -2,119 +2,120 @@
   'use strict';
   const S = window.gnShelf;
   const visible = (window.GAMES || []).filter((g) => g.visible); // hidden games never reach the DOM
-  const games = S.gamesOf(visible); // the games shelf, filters and Pick
-  const helpers = S.helpersOf(visible); // the helper tools shelf: always shown in full, never filtered
   const byId = Object.fromEntries(visible.map((g) => [g.id, g]));
+  const $ = (id) => document.getElementById(id);
+  let store = null;
+  try { store = window.localStorage; } catch { /* private mode: no memory, everything else works */ }
+  const read = (k, d) => { try { return JSON.parse(store.getItem(k)) ?? d; } catch { return d; } };
+  const write = (k, v) => { try { store.setItem(k, JSON.stringify(v)); } catch { /* full or refused: fine */ } };
 
-  // ---- render both shelves from games.js (the no-JavaScript markup is the same, from scripts/prerender-games.mjs) ----
-  const shelf = document.getElementById('shelf');
-  shelf.innerHTML = games.map(S.box).join('');
-  const helperShelf = document.getElementById('helpers');
-  if (helperShelf) helperShelf.innerHTML = helpers.map(S.box).join('');
+  // The shelves are pre-rendered (scripts/prerender-games.mjs); re-render them from games.js so a stale cache never disagrees.
+  $('shelves').innerHTML = S.shelves(visible).map(S.shelf).join('');
+  const helpers = S.helpersOf(visible);
+  $('helpers').innerHTML = helpers.length ? S.shelf({ id: 'helpers', title: 'Helpers', blurb: 'For board games on your own table.', games: helpers }) : '';
 
-  const items = [...shelf.querySelectorAll('.item')];
-  const boxes = items.map((li) => li.querySelector('.box'));
-  const state = { ...S.ANY };
+  // ---- players: one row of chips filters every shelf and the pick; remembered on this device ----
+  const state = { players: read('gn-players', 'any'), turn: 0 };
+  if (!S.PLAYERS.some((p) => p.id === state.players)) state.players = 'any';
+  const chips = [...document.querySelectorAll('[data-players]')];
+  $('players').hidden = false;
 
-  // ---- controls ----
-  const q = document.getElementById('q');
-  const count = document.getElementById('count');
-  const empty = document.getElementById('empty');
-  const pickBtn = document.getElementById('pick');
-  const toggle = document.getElementById('toggle');
-  const panel = document.getElementById('filters');
-  const search = document.getElementById('search');
-  // the JavaScript-only controls appear now; without JavaScript they stay hidden and every box still shows
-  for (const el of [search, pickBtn, toggle, count]) el.hidden = false;
-
-  // Short last row: its cards are centred under the full rows (the shelf is a 12-cell grid, --per cards a row, each spanning
-  // 12/--per cells). Filtered-out cards are hidden, so this runs after every filter and when the width changes.
-  function fitLast() {
-    for (const list of [shelf, helperShelf]) {
-      if (!list) continue;
-      const lis = [...list.children].filter((li) => !li.hidden);
-      list.dataset.fit = '';
-      lis.forEach((li) => { li.style.gridColumn = ''; });
-      const per = Number(getComputedStyle(list).getPropertyValue('--per')) || 1;
-      const rest = lis.length % per;
-      if (per < 2 || rest === 0) continue;
-      const unit = 12 / per;
-      const start = 1 + (12 - rest * unit) / 2;
-      lis.slice(-rest).forEach((li, k) => { li.style.gridColumn = `${start + k * unit} / span ${unit}`; });
-    }
+  // ---- recently played: the games opened from this page, newest first (games live on their own sites, so this page cannot
+  // see their saved rounds; it remembers what was opened here) ----
+  function remember(id) {
+    if (!byId[id]) return;
+    write('gn-recent', [id, ...read('gn-recent', []).filter((x) => x !== id)].slice(0, 6));
   }
-  if (typeof ResizeObserver === 'function') new ResizeObserver(fitLast).observe(shelf);
+  function renderRecent() {
+    const ids = read('gn-recent', []).filter((id) => byId[id]);
+    $('recent-list').innerHTML = ids.map((id) => S.tile(byId[id])).join('');
+    $('recent').hidden = !ids.length;
+  }
 
-  const filtering = () => (state.sit && state.sit !== 'all') || (state.style && state.style !== 'all') || state.n != null || String(state.q || '').trim() !== '';
+  // ---- tonight's pick: the same pick for everyone on a given day; "Another pick" steps through the rest ----
+  const now = new Date();
+  const day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+  const title = now.getHours() < 17 ? "Today's pick" : "Tonight's pick";
+  function renderPick() {
+    const g = S.tonight(visible, state.players, day, state.turn);
+    const host = document.querySelector('.tonight');
+    host.hidden = !g;
+    if (!g) return;
+    host.innerHTML = S.hero(g, title);
+    $('pick-info').hidden = false;
+    $('pick-next').hidden = false;
+  }
 
   function apply() {
-    let shown = 0;
-    boxes.forEach((a, i) => {
-      const ok = S.matches(byId[a.dataset.id], state);
-      items[i].hidden = !ok;
-      if (ok) shown++;
-      else a.classList.remove('picked'); // a pick that a filter hides is no longer the pick
-    });
-    count.textContent = S.describe(shown, state, helpers.length);
-    // one message when nothing matches: the empty box below, not the count line too
-    count.hidden = shown === 0;
-    // the helper tools are never filtered, so they leave the page while a search or filter is on
-    if (helperShelf) helperShelf.closest('.helpers').hidden = filtering();
-    fitLast();
-    empty.hidden = shown > 0;
-    pickBtn.disabled = shown === 0;
+    chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.players === state.players)));
+    let games = 0;
+    const seen = new Set();
+    for (const sec of document.querySelectorAll('.shelf-sec')) {
+      let shown = 0;
+      for (const li of sec.querySelectorAll('.item')) {
+        const g = byId[li.firstElementChild.dataset.id];
+        const ok = !!g && S.fits(g, state.players);
+        li.hidden = !ok;
+        if (ok) { shown++; if (S.isGame(g) && sec.dataset.shelf !== 'recent') seen.add(g.id); }
+      }
+      sec.hidden = shown === 0;
+    }
+    games = seen.size;
+    const who = state.players === 'any' ? '' : ` for ${state.players} ${state.players === '1' ? 'player' : 'players'}`;
+    $('count').textContent = `${games} ${games === 1 ? 'game' : 'games'}${who}`;
+    $('empty').hidden = games > 0;
+    renderPick();
   }
 
-  // every filter button says which choice is on (aria-pressed); the buttons are the only source of truth for the look
-  function syncPressed() {
-    document.querySelectorAll('[data-group="sit"] button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === state.sit)));
-    document.querySelectorAll('[data-group="style"] button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === state.style)));
-    document.querySelectorAll('[data-group="n"] button').forEach((b) => {
-      const v = b.dataset.value === 'any' ? null : Number(b.dataset.value);
-      b.setAttribute('aria-pressed', String(v === state.n));
-    });
-  }
-
-  document.querySelectorAll('[data-group]').forEach((group) => {
-    group.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      const key = group.dataset.group;
-      if (key === 'n') state.n = b.dataset.value === 'any' ? null : Number(b.dataset.value);
-      else if (key === 'sit') state.sit = b.dataset.value;
-      else state.style = b.dataset.value;
-      syncPressed();
-      apply();
-    });
-  });
-
-  toggle.addEventListener('click', () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-
-  q.addEventListener('input', () => { state.q = q.value; apply(); });
-
-  function clearAll() {
-    Object.assign(state, S.ANY);
-    q.value = '';
-    syncPressed();
+  document.getElementById('players').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-players]');
+    if (!b) return;
+    state.players = b.dataset.players;
+    state.turn = 0;
+    write('gn-players', state.players);
     apply();
-  }
-  document.getElementById('clear').addEventListener('click', clearAll);
-
-  // pick one for us: a random visible box is marked, focused and brought into view (the box itself is the link)
-  pickBtn.addEventListener('click', () => {
-    const vis = boxes.filter((a) => !a.parentElement.hidden);
-    const chosen = S.pickBox(vis, games);
-    boxes.forEach((a) => a.classList.remove('picked'));
-    if (!chosen) return;
-    chosen.classList.add('picked');
-    chosen.focus();
-    chosen.scrollIntoView({ block: 'center' });
   });
 
-  syncPressed();
+  // ---- the details sheet: a native modal <dialog> (it traps focus, closes on Escape and makes the page inert). The phone's
+  // Back button closes it too: opening pushes one history entry, closing pops it. ----
+  const sheet = $('sheet'), body = $('sheet-body');
+  let opener = null, pushed = false;
+  function openSheet(g, from) {
+    body.innerHTML = S.details(g);
+    opener = from;
+    if (!sheet.open) sheet.showModal();
+    if (!pushed) { history.pushState({ gnDetails: g.id }, ''); pushed = true; }
+  }
+  sheet.addEventListener('close', () => {
+    if (pushed) { pushed = false; history.back(); }
+    if (opener && opener.isConnected) opener.focus();
+  });
+  addEventListener('popstate', () => {
+    if (!pushed) return;
+    pushed = false;
+    if (sheet.open) sheet.close();
+  });
+  $('sheet-close').addEventListener('click', () => sheet.close());
+  // a tap on the dimmed page around the sheet closes it
+  sheet.addEventListener('click', (e) => {
+    if (e.target !== sheet) return;
+    const r = sheet.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close();
+  });
+
+  document.addEventListener('click', (e) => {
+    const play = e.target.closest('[data-play], #pick-play');
+    if (play) { remember(play.dataset.play || play.closest('.pick').dataset.id); return; }
+    if (e.target.closest('#pick-info')) { openSheet(byId[document.querySelector('.pick').dataset.id], e.target.closest('button')); return; }
+    if (e.target.closest('#pick-next')) { state.turn++; renderPick(); $('pick-next').focus(); return; }
+    const box = e.target.closest('a.box');
+    if (!box || !byId[box.dataset.id]) return;
+    // a new-tab or download click keeps its normal meaning; a plain tap shows the details first
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { remember(box.dataset.id); return; }
+    e.preventDefault();
+    openSheet(byId[box.dataset.id], box);
+  });
+
+  renderRecent();
   apply();
 })();

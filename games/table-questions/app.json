@@ -3,7 +3,7 @@
     {
       "order": 120,
       "id": "table",
-      "visible": true,
+      "visible": false,
       "kind": "game",
       "name": "Table Questions",
       "href": "https://tablequestions.hatethespurs.com",

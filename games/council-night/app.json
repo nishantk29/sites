@@ -3,7 +3,7 @@
     {
       "order": 30,
       "id": "gilded",
-      "visible": true,
+      "visible": false,
       "kind": "game",
       "name": "The Gilded Chamber",
       "href": "https://gildedchamber.hatethespurs.com",
