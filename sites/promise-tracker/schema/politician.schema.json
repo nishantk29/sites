@@ -91,10 +91,7 @@
               "nycgov-news",
               "legistar",
               "rss",
-              "congress-gov",
-              "openstates",
-              "firecrawl-search",
-              "parallel-search"
+              "congress-gov"
             ]
           },
           "id": {

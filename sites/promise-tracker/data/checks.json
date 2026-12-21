@@ -1,0 +1,61 @@
+{
+  "about": "Written by scripts/check-records.mjs. Do not edit by hand. One record per item that has a written rule.",
+  "items": {
+    "zohran-mamdani/act-eo13-signed": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/02/executive-order-13"
+    },
+    "zohran-mamdani/act-eo15-office-community-safety": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/03/executive-order-no--15"
+    },
+    "zohran-mamdani/eo-08-rental-ripoff-hearings": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-08"
+    },
+    "zohran-mamdani/eo-09-junk-fee-task-force": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-09"
+    },
+    "zohran-mamdani/eo-10-subscription-traps": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-10"
+    },
+    "zohran-mamdani/eo-11-small-business-fines": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-11"
+    },
+    "zohran-mamdani/executive-order-03-tenant-office": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-03"
+    },
+    "zohran-mamdani/executive-order-16-deed-theft-office": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/04/executive-order-no--16"
+    }
+  }
+}

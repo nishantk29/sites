@@ -1,0 +1,105 @@
+/* Policy Receipts: this site's own palette and type, layered over the family tokens (/ds/css/tokens.css) by name, so the
+   shared top bar, footer and controls pick them up. Owner decision 2026-12-21: sites do not share one look. This one reads
+   like a public record: neutral paper, ink, hairline rules, one blue for links. Newsreader sets headings and item
+   titles; Public Sans sets text, labels and figures. Both are SIL OFL 1.1 (licences in /fonts/). */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/public-sans-var.woff2") format("woff2");
+}
+:root {
+  --font: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --tr-display: -0.015em;
+  --tr-title1: -0.012em;
+  --tr-title2: -0.008em;
+  --tr-title3: 0em;
+  --tr-lead: 0em;
+  --tr-body: 0em;
+  --w-serif: 500;
+  --w-label: 600;
+  --line: 1px;
+  --measure: 36em;
+
+  --nk-ground: #f7f6f2;
+  --nk-ground-ink: #16181c;
+  --bg: #f7f6f2;
+  --bg-alt: #eeede8;
+  --surface: #ffffff;
+  --ink: #16181c;
+  --ink-2: #3a3e45;
+  --ink-3: #5a5f68;
+  --hairline: #16181c;
+  --rule: #d6d4cc;
+  --fill: #e4e2da;
+  --accent: #1f4e8c;
+  --accent-ink: #ffffff;
+  --accent-tint: #dfe8f5;
+  --link: #1b4680;
+  --st-done-text: #17662e;
+  --st-working-text: #1857a8;
+  --st-stuck-text: #8a4a00;
+  --st-broken-text: #8c1626;
+  --st-none-text: #4d5057;
+  --glass: #f7f6f2;
+  --glass-line: #16181c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --nk-ground: #131518;
+    --nk-ground-ink: #edebe5;
+    --bg: #131518;
+    --bg-alt: #1b1e22;
+    --surface: #1f2327;
+    --ink: #edebe5;
+    --ink-2: #cdcbc4;
+    --ink-3: #a9a79f;
+    --hairline: #edebe5;
+    --rule: #343840;
+    --fill: #2a2e34;
+    --accent: #9ebcf0;
+    --accent-ink: #131518;
+    --accent-tint: #1c2a40;
+    --link: #a9c4f2;
+    --st-done-text: #5fd07f;
+    --st-working-text: #8fbcf5;
+    --st-stuck-text: #f0b45a;
+    --st-broken-text: #ff9a90;
+    --st-none-text: #b9b7af;
+    --glass: #131518;
+    --glass-line: #edebe5;
+  }
+}
+:root[data-theme="dark"] {
+  --nk-ground: #131518;
+  --nk-ground-ink: #edebe5;
+  --bg: #131518;
+  --bg-alt: #1b1e22;
+  --surface: #1f2327;
+  --ink: #edebe5;
+  --ink-2: #cdcbc4;
+  --ink-3: #a9a79f;
+  --hairline: #edebe5;
+  --rule: #343840;
+  --fill: #2a2e34;
+  --accent: #9ebcf0;
+  --accent-ink: #131518;
+  --accent-tint: #1c2a40;
+  --link: #a9c4f2;
+  --st-done-text: #5fd07f;
+  --st-working-text: #8fbcf5;
+  --st-stuck-text: #f0b45a;
+  --st-broken-text: #ff9a90;
+  --st-none-text: #b9b7af;
+  --glass: #131518;
+  --glass-line: #edebe5;
+}
