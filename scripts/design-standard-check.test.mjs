@@ -52,7 +52,7 @@ test('compareKnown reports new, changed and fixed violations', () => {
 test('exceptions file has the schema, and exceptions cover only their app and rule', () => {
   const file = JSON.parse(readFileSync(join(C.ROOT, 'scripts/design-standard-exceptions.json'), 'utf8'));
   assert.ok(file.schema && typeof file.schema.app === 'string' && typeof file.schema.rule === 'string' && typeof file.schema.reason === 'string');
-  assert.deepEqual(file.exceptions.map((e) => `${e.app}:${e.rule}`), ['games/four-groups:small-text']);
+  assert.deepEqual(file.exceptions.map((e) => `${e.app}:${e.rule}`), ['games/four-groups:small-text', 'games/arcade:home-template']);
   const v = [{ app: 'games/a', rule: 'own-font', note: 'x.css', count: 1 }, { app: 'games/b', rule: 'own-font', note: 'x.css', count: 1 }];
   assert.deepEqual(C.applyExceptions(v, [{ app: 'games/a', rule: 'own-font', reason: 'r' }]), [v[1]]);
 });
