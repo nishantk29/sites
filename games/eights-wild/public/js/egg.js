@@ -45,7 +45,7 @@ export function wireEgg(win = globalThis, doc = win.document) {
     Object.assign(toast.style, {
       position: 'fixed', left: '50%', top: 'calc(env(safe-area-inset-top, 0px) + 72px)', transform: 'translateX(-50%)', zIndex: '2147483000',
       maxWidth: 'calc(100vw - 32px)', boxSizing: 'border-box', padding: '12px 18px', margin: '0',
-      border: `3px solid ${RED}`, borderRadius: '4px', boxShadow: 'none', pointerEvents: 'none',
+      border: `2px solid ${RED}`, borderRadius: '4px', boxShadow: 'none', pointerEvents: 'none',
       background: 'var(--f-bg, var(--bg, var(--paper, #fff)))', color: 'var(--f-ink, var(--ink, #1b1a17))',
       fontFamily: 'inherit', fontSize: '15px', fontWeight: '600', lineHeight: '1.3', textAlign: 'center',
     });

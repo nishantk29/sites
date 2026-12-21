@@ -56,7 +56,7 @@ test('the kit is linked first, and the game sets exactly the five per-site hooks
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'), 'family.css before styles.css');
   const root = vars(rootBlock(CSS));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(root[k], k);
-  assert.equal(root['--f-accent'], '#0E7A4B');
+  assert.equal(root['--f-accent'], '#0E7C7B');
   assert.equal(root['--f-on-accent'], '#FFF7E6');
 });
 

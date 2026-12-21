@@ -1,7 +1,7 @@
 /* Clue Board: the Game Night flat paper look (see ../DESIGN.md). family.css is linked first and brings Geist and the three
    button looks. The five per-game variables are on :root; --f-line is set to ink because the outlined button uses it.
    Dark follows the phone. Every text pair is 4.5:1 or better. */
-:root{--f-accent:#6B3FA0;--f-on-accent:#FFFFFF;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17;
+:root{--f-accent:#4F6D8F;--f-on-accent:#FFFFFF;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17;
   --f-line:#1B1A17;--f-danger:#A4161A;--paper-2:#EAE4D7;--muted:#4D4A42;--wash:rgba(27,26,23,.08);color-scheme:light}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){--f-danger:#FF8F88;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
@@ -16,10 +16,10 @@ body{margin:0;min-height:100svh;background:var(--f-bg);color:var(--f-ink);paddin
 a{color:inherit;text-underline-offset:3px}
 
 /* buttons: the three family looks with the hub's 3px ink outline and 4px corners */
-.f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
+.f-btn{border-width:var(--f-border);border-radius:var(--f-r-inset);font-weight:700}
 .f-btn--primary{border-color:var(--f-ink)}
 .f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
-.f-btn--danger{border-width:3px}
+.f-btn--danger{border-width:var(--f-border)}
 .f-btn:focus-visible,.tile:focus-visible,summary:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 .f-btn[aria-pressed="true"]{background:var(--f-accent);border-color:var(--f-ink);color:var(--f-on-accent)}
 .f-btn[disabled]{opacity:.5}
@@ -44,7 +44,7 @@ a{color:inherit;text-underline-offset:3px}
 .goal{font-weight:700}
 .steps{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s2);font-size:var(--f-fs-md);font-weight:500;line-height:1.45;max-width:34ch}
 .steps strong,.lede strong,.muted strong{font-weight:800}
-.error{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;font-weight:700}
+.error{margin:0;padding:var(--f-s3);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;font-weight:700}
 .stack{display:grid;gap:var(--f-s3);align-content:start}
 .spacer{flex:1}
 /* Clue, the home-screen mascot (js/mascot.js). It stands on the purple hero in both schemes, so its colours are fixed:
@@ -52,11 +52,11 @@ a{color:inherit;text-underline-offset:3px}
 .cb-tile{fill:#F4EFE6;stroke:#1B1A17;stroke-width:4}
 .cb-eye{fill:#1B1A17}
 .cb-leg{fill:#E0AE52;stroke:#1B1A17;stroke-width:3}
-.cb-value{font:900 26px/1 var(--f-ui-font);letter-spacing:-.03em;fill:#6B3FA0}
+.cb-value{font:900 26px/1 var(--f-ui-font);letter-spacing:-.03em;fill:#4F6D8F}
 .label{margin:0;font-size:var(--f-fs-xs);font-weight:700;letter-spacing:0}
 
 /* inputs: the hub's search box look */
-input,select,textarea{min-height:52px;padding:0 var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font-size:var(--f-fs-md);font-weight:500;width:100%}
+input,select,textarea{min-height:52px;padding:0 var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font-size:var(--f-fs-md);font-weight:500;width:100%}
 textarea{padding:var(--f-s3) var(--f-s4);min-height:8rem}
 select{width:auto;min-height:var(--f-tap);padding:0 var(--f-s3)}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
@@ -65,19 +65,19 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 
 /* lobby */
 .plist,.elist,.results,.ranks{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.prow,.erow{display:flex;align-items:center;gap:var(--f-s2);flex-wrap:wrap;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:none}
+.prow,.erow{display:flex;align-items:center;gap:var(--f-s2);flex-wrap:wrap;padding:var(--f-s2) var(--f-s3);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:none}
 .pname{flex:1 1 8rem;font-weight:700;overflow-wrap:anywhere}
 .addrow{display:flex;gap:var(--f-s2)}
 .addrow input{flex:1;min-width:0}
 .echeck{display:flex;align-items:center;gap:var(--f-s3);flex:1 1 10rem;min-height:var(--f-tap)}
 .echeck small{display:block;color:var(--muted);font-weight:500}
-.eform{display:grid;gap:var(--f-s2);padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
+.eform{display:grid;gap:var(--f-s2);padding:var(--f-s3);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 .pair{display:grid;gap:var(--f-s1)}
 
 /* scores */
 .round{margin:0;font-size:var(--f-fs-sm);font-weight:700;color:var(--muted)}
 .scores{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.score{display:grid;gap:0;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);min-width:6rem;box-shadow:none}
+.score{display:grid;gap:0;padding:var(--f-s2) var(--f-s3);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);min-width:6rem;box-shadow:none}
 .score.control{background:var(--f-accent);color:var(--f-on-accent)}
 .score-name{font-weight:700;font-size:var(--f-fs-sm);overflow-wrap:anywhere}
 .score-val{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.02em}
@@ -90,7 +90,7 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .cat{display:grid;gap:var(--f-s2);min-width:0;align-content:start}
 .cat-name{font-size:var(--f-fs-sm);line-height:1.15;letter-spacing:-.01em;text-transform:none}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s2)}
-.tile{display:flex;align-items:center;justify-content:center;min-height:var(--f-tap);padding:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);
+.tile{display:flex;align-items:center;justify-content:center;min-height:var(--f-tap);padding:0;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);
   --f-ix-rest:5px 5px 0;box-shadow:none;font:900 var(--f-fs-sm)/1 var(--f-ui-font);touch-action:manipulation;cursor:pointer}
 div.tile{cursor:default}
 .tile.used{background:transparent;border-style:dashed;box-shadow:none;cursor:default}
@@ -103,7 +103,7 @@ div.tile{cursor:default}
 @media (min-width:48rem) and (max-height:760px){.tile{min-height:3.25rem}}
 
 /* clue: a big hub box */
-.clue{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);box-shadow:none}
+.clue{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);box-shadow:none}
 .clue .muted{color:var(--f-on-accent)}
 .clue-meta{margin:0;font-weight:700;font-size:var(--f-fs-sm)}
 .clue-text{margin:0;font-weight:800;font-size:clamp(1.5rem,1.1rem + 2.2vw,3rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
@@ -111,7 +111,7 @@ div.tile{cursor:default}
 .clue .f-btn--danger{background:var(--f-bg)}
 .clue .f-btn--primary{background:var(--f-bg);color:var(--f-ink)}
 .clue .status{font-size:var(--f-fs-md)}
-.answer{padding:var(--f-s3) var(--f-s4);border:3px dashed var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2)}
+.answer{padding:var(--f-s3) var(--f-s4);border:var(--f-border) dashed var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2)}
 .answer.shown{border-style:solid;box-shadow:none}
 .answer p{margin:var(--f-s1) 0 0;font-weight:900;font-size:var(--f-fs-xl);letter-spacing:-.02em}
 .buzz{min-height:min(40svh,20rem);font-size:clamp(2rem,10vw,3.5rem);font-weight:900;box-shadow:none}
@@ -119,8 +119,8 @@ div.tile{cursor:default}
 .buzzers{display:grid;gap:var(--f-s2)}
 .wager{display:grid;gap:var(--f-s2)}
 .clue .wager label{color:var(--f-on-accent)}
-.ranks li{display:flex;justify-content:space-between;gap:var(--f-s3);padding:var(--f-s3) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);font-size:var(--f-fs-lg)}
-.tools{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;padding:0 var(--f-s3);margin-top:auto}
+.ranks li{display:flex;justify-content:space-between;gap:var(--f-s3);padding:var(--f-s3) var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);font-size:var(--f-fs-lg)}
+.tools{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;padding:0 var(--f-s3);margin-top:auto}
 .tools summary{min-height:var(--f-tap);display:flex;align-items:center;font-weight:700;cursor:pointer}
 .tools .stack{padding-bottom:var(--f-s3)}
 .adjust{display:flex;gap:var(--f-s2);flex-wrap:wrap}
@@ -138,5 +138,5 @@ button.tile:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-r
 /* the TV screen: bigger type, nothing to tap */
 .role-screen .scores{gap:var(--f-s3)}
 .role-screen .score-val{font-size:var(--f-fs-xl)}
-.pwa-bar{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
+.pwa-bar{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 :root{--pwa-bg:var(--f-bg);--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}

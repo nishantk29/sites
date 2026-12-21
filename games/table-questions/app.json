@@ -21,8 +21,8 @@
       ],
       "tag": "Take turns answering conversation cards at dinner.",
       "about": "One phone sits in the middle of the table and shows one question at a time. Pick Family or Friends, then a level, or Mix to use every level. Nobody scores or wins. Tap the Keep button to save a question you like on that phone. Or open a room so everyone reads the questions on their own phone.",
-      "color": "#F59E6C",
-      "ink": "#2A1606",
+      "color": "#A77BF0",
+      "ink": "#1B1A17",
       "mark": "<rect x=\"11\" y=\"6\" width=\"24\" height=\"34\" rx=\"4\" opacity=\".55\"/><rect x=\"19\" y=\"10\" width=\"24\" height=\"34\" rx=\"4\"/><circle cx=\"31\" cy=\"26\" r=\"2.6\" style=\"fill:var(--c)\"/>"
     }
   ],

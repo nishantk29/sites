@@ -31,22 +31,22 @@ for (const [name, v] of [['light', light], ['dark', dark]]) {
     assert.ok(ratio(v.muted, v['f-bg']) >= 4.5, 'muted on paper');
     assert.ok(ratio(v.muted, v['paper-2']) >= 4.5, 'muted on paper-2');
     assert.ok(ratio(v['f-ink'], v['paper-2']) >= 4.5, 'ink on paper-2');
-    assert.ok(ratio(v['f-on-accent'], v['f-accent']) >= 4.5, 'on-accent on the gold fill');
+    assert.ok(ratio(v['f-on-accent'], v['f-accent']) >= 4.5, 'on-accent on the brown fill');
     assert.ok(ratio(v['f-danger'], v['f-bg']) >= 4.5, 'danger on paper');
     assert.ok(ratio(v['f-ink'], v['f-bg']) >= 3, 'ink outline on paper');
   });
 }
 
-test('dark: the gold fill itself stands off the dark paper at 3:1 (light relies on the ink outline)', () => {
+test('dark: the brown fill itself stands off the dark paper at 3:1 (light relies on the ink outline)', () => {
   assert.ok(ratio(dark['f-accent'], dark['f-bg']) >= 3);
 });
 
-test('the hub paper and ink are used, and the game keeps its own gold accent', () => {
+test('the hub paper and ink are used, and the game keeps its own brown accent', () => {
   assert.equal(light['f-bg'], '#F4EFE6');
   assert.equal(light['f-ink'], '#1B1A17');
   assert.equal(dark['f-bg'], '#171613');
   assert.equal(dark['f-ink'], '#F1EBDF');
-  assert.equal(light['f-accent'], '#E0AE52');
+  assert.equal(light['f-accent'], '#9A5A2B');
   assert.equal(light['f-line'], light['f-ink']);
 });
 
@@ -107,10 +107,10 @@ test('one primary button per screen state: the template renders at most one f-bt
   assert.match(app, /\$\{line\.act === 'raise' && suggestedBid\(game\) \? 'f-btn--secondary' : 'f-btn--primary'\}/);
 });
 
-test('surfaces use a 3px ink outline and no shadow at rest', () => {
+test('surfaces use a 2px ink outline and no shadow at rest', () => {
   // The hero and the menu are the kit's .f-hero and .f-box; the QR frame uses the same tokens.
   const kit = read('public/family.css');
-  assert.match(kit, /--f-border:3px/);
+  assert.match(kit, /--f-border:2px/); // thinner boxes, owner ask 2026-12-16
   assert.match(kit, /--f-shadow-x:5px/);
   assert.match(kit, /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\)/);
   assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);/);
@@ -150,7 +150,7 @@ test('manifest is present, paper-coloured and linked; the service worker is regi
 
 test('sw.js lists every served file and VERSION is stamped at build time', () => {
   const sw = read('public/sw.js');
-  const files = JSON.parse(sw.match(/const FILES = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
+  const files = [...sw.match(/const PRECACHE = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   const served = [];
   (function walk(d) {
     for (const f of readdirSync(d)) {
