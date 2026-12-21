@@ -39,8 +39,9 @@ button:disabled{opacity:.5;cursor:default}
 @media (min-width:48rem){.top h1{font-size:var(--f-fs-h1)}}
 /* players: the one quick filter, as a row of chips (the family secondary button; pressed takes the primary look) */
 .players{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s2);margin-top:var(--f-s4)}
-.players-label{font-size:var(--f-fs-small);font-weight:700;color:var(--muted);margin-right:var(--f-s1)}
-.players .f-btn{min-height:var(--f-tap);min-width:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-small);border-width:2px}
+.players-label{flex-basis:100%;font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
+@media (min-width:40rem){.players-label{flex-basis:auto;margin-right:var(--f-s1)}}
+.players .f-btn{min-height:var(--f-btn-h);min-width:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-small);border-width:2px}
 .count{margin-top:var(--f-s3);font-size:var(--f-fs-small);font-weight:600;color:var(--muted);line-height:1.4;min-height:1.4em}
 .empty{padding:var(--f-s4);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:700}
 
@@ -59,7 +60,7 @@ button:disabled{opacity:.5;cursor:default}
 .pick-body{padding:var(--f-card-pad);display:flex;flex-direction:column;gap:var(--f-s2);min-width:0}
 .pick-top{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s2)}
 .pick-kicker{font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
-.pick-top .f-btn{min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-small);border-width:2px}
+.pick-top .f-btn{min-height:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-small);border-width:2px}
 .pick-name{font-weight:800;font-size:var(--f-fs-h2);line-height:1.05;letter-spacing:-.03em}
 .pick-tag{font-size:var(--f-fs-body);line-height:1.4}
 .facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
@@ -68,8 +69,8 @@ button:disabled{opacity:.5;cursor:default}
 .pick-actions .f-btn{flex:1 1 auto;text-decoration:none}
 @media (min-width:48rem){
   .pick{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-  .cover--hero{aspect-ratio:auto;min-height:18rem;border-bottom:0;border-right:2px solid var(--f-ink)}
-  .cover--hero .mark{height:auto;width:42%}
+  .cover--hero{aspect-ratio:auto;min-height:15rem;border-bottom:0;border-right:2px solid var(--f-ink)}
+  .cover--hero .mark{height:auto;width:30%}
   .pick-body{justify-content:center;padding:var(--f-s6)}
   .pick-name{font-size:var(--f-fs-h1)}
   .pick-actions .f-btn{flex:0 0 auto}
