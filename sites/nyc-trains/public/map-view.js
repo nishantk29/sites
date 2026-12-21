@@ -285,9 +285,11 @@ export function initMapView(ctx) {
   // ---------- find a station, and near me ----------
   function focusOn(id) {
     const s = stationsNow().find((x) => x.id === id);
-    if (!s || !S.map) return;
+    if (!s) return;
     S.mode = null;
-    S.map.easeTo({ center: [s.lon, s.lat], zoom: Math.max(S.map.getZoom(), 14), duration: reduce.matches ? 0 : 400 });
+    // Picked before the map has started: open the station now and move the camera once the map is ready.
+    if (S.map) S.map.easeTo({ center: [s.lon, s.lat], zoom: Math.max(S.map.getZoom(), 14), duration: reduce.matches ? 0 : 400 });
+    else S.pending = [s.lon, s.lat];
     choose(id);
   }
   function renderFound() {
@@ -328,7 +330,7 @@ export function initMapView(ctx) {
   return {
     show() {
       if (!S.map && !starting) {
-        starting = Promise.all([loadLib(), loadShapes(loadJson)]).then(([maplibregl, shapes]) => { S.shapes = shapes; create(maplibregl); })
+        starting = Promise.all([loadLib(), loadShapes(loadJson)]).then(([maplibregl, shapes]) => { S.shapes = shapes; create(maplibregl); if (S.pending) { S.map.jumpTo({ center: S.pending, zoom: 14 }); S.pending = null; } })
           .then(() => { S.trains.setLines(lines); set3d(S.three, false); })
           .catch(() => { starting = null; say('The map could not start. Check your connection and reopen the map.'); });
       }
