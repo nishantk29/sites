@@ -1,17 +1,18 @@
 /** Bottom sheet on phones, centred panel on wider screens. Built on <dialog>. */
-import { h, nextId, type Child } from './dom';
+import { h, nextId } from './dom';
 import { icon } from './icons';
 
 export interface Sheet {
   el: HTMLDialogElement;
   body: HTMLElement;
   close(): void;
+  setTitle(text: string): void;
 }
 
 export function openSheet(title: string, build: (body: HTMLElement, sheet: Sheet) => void, opts: { size?: 'medium' | 'wide'; testid?: string; onClose?: () => void } = {}): Sheet {
   const titleId = nextId('sheet-title');
   const body = h('div', { class: 'sheet-body' });
-  const closeBtn = h('button', { class: 'nk-btn nk-btn--secondary btn-icon', type: 'button', 'aria-label': 'Close' }, icon('close'));
+  const closeBtn = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close' }, icon('close'));
   const el = h(
     'dialog',
     { class: ['sheet', opts.size && `sheet-${opts.size}`], 'aria-labelledby': titleId, 'data-testid': opts.testid ?? null },
@@ -24,6 +25,7 @@ export function openSheet(title: string, build: (body: HTMLElement, sheet: Sheet
     close() {
       if (el.open) el.close();
     },
+    setTitle() {},
   };
   closeBtn.addEventListener('click', () => sheet.close());
   // Clicking the backdrop (the dialog box itself, outside the content) closes it.
@@ -34,12 +36,11 @@ export function openSheet(title: string, build: (body: HTMLElement, sheet: Sheet
     opts.onClose?.();
     el.remove();
   });
+  const heading = el.querySelector('.sheet-title') as HTMLElement;
+  sheet.setTitle = (text) => (heading.textContent = text);
   build(body, sheet);
   document.body.append(el);
   el.showModal();
   return sheet;
 }
 
-export function section(heading: string, ...children: Child[]): HTMLElement {
-  return h('section', { class: 'sheet-section' }, h('h3', { class: 'sheet-h' }, heading), ...children);
-}

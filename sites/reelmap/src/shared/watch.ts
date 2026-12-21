@@ -1,8 +1,9 @@
 /**
- * "Watch it" builders. Everything here is a pure string builder so it can be
+ * Watch builders. Everything here is a pure string builder so it can be
  * unit tested. Sources for every VPN fact are in docs/vpn-support.md
  * (checked 2026-11-12).
  */
+import SEARCH_URLS from './service-search.json';
 
 export type VpnId = 'expressvpn' | 'nordvpn' | 'protonvpn' | 'norton' | 'surfshark' | 'mullvad' | 'other';
 
@@ -11,8 +12,6 @@ export interface VpnInfo {
   name: string;
   /** Vendor Shortcuts action, as documented. */
   shortcuts: { action: string | null; takesLocation: boolean; platforms: string };
-  /** Where the official CLI runs, or null when there is none to script. */
-  cliOs: string | null;
   source: string;
 }
 
@@ -21,54 +20,48 @@ export const VPNS: readonly VpnInfo[] = [
     id: 'expressvpn',
     name: 'ExpressVPN',
     shortcuts: { action: 'Connect (ExpressVPN)', takesLocation: false, platforms: 'iPhone and iPad' },
-    cliOs: 'Linux',
-    source: 'https://www.expressvpn.com/support/vpn-setup/app-for-linux-cli/',
+    source: 'https://www.expressvpn.com/support/vpn-setup/app-for-ios/',
   },
   {
     id: 'nordvpn',
     name: 'NordVPN',
     shortcuts: { action: 'Secure my connection', takesLocation: false, platforms: 'iPhone and iPad' },
-    cliOs: 'Linux',
-    source: 'https://support.nordvpn.com/hc/en-us/articles/20196094470929-Installing-NordVPN-on-Linux-distributions',
+    source: 'https://support.nordvpn.com/hc/en-us/articles/20278320217873',
   },
   {
     id: 'protonvpn',
     name: 'Proton VPN',
     shortcuts: { action: 'Connect to region', takesLocation: true, platforms: 'iPhone and iPad (paid plan)' },
-    cliOs: 'Linux',
     source: 'https://protonvpn.com/support/ios-shortcuts',
   },
   {
     id: 'surfshark',
     name: 'Surfshark',
     shortcuts: { action: null, takesLocation: false, platforms: 'iPhone and iPad' },
-    cliOs: null,
-    source: 'https://support.surfshark.com/hc/en-us/articles/360017418334',
+    source: 'https://support.surfshark.com/hc/en-us/articles/360010801220-How-to-set-up-Surfshark-on-iOS',
   },
   {
     id: 'norton',
     name: 'Norton VPN',
     shortcuts: { action: null, takesLocation: false, platforms: '' },
-    cliOs: null,
     source: 'https://support.norton.com/',
   },
   {
     id: 'mullvad',
     name: 'Mullvad',
     shortcuts: { action: null, takesLocation: false, platforms: '' },
-    cliOs: 'Linux, macOS and Windows',
-    source: 'https://mullvad.net/en/help/how-use-mullvad-cli',
+    source: 'https://mullvad.net/en/help/using-mullvad-app-on-ios',
   },
   {
     id: 'other',
     name: 'Another VPN',
     shortcuts: { action: null, takesLocation: false, platforms: '' },
-    cliOs: null,
     source: 'https://support.apple.com/en-us/101583',
   },
 ];
 
-export const DEFAULT_VPN: VpnId = 'expressvpn';
+/** Until you pick one, steps say "your VPN app". */
+export const DEFAULT_VPN: VpnId = 'other';
 export const SHORTCUT_NAME = 'Reelmap Watch';
 export const REOPEN_STEP = 'Fully close and reopen the streaming app so it re-detects your region.';
 
@@ -134,83 +127,15 @@ export function shortcutRecipe(vpnId: VpnId): RecipeStep[] {
   return steps;
 }
 
-/* ---------------- Desktop CLI ---------------- */
-
-export interface CliPlan {
-  os: string;
-  /** Commands to run in order. Placeholders are written as <like this>. */
-  lines: string[];
-  notes: string[];
-  source: string;
-}
-
-/** NordVPN uses "uk" for the United Kingdom in its server names (e.g. uk715). */
-const nordCode = (cc: string) => (cc.toUpperCase() === 'GB' ? 'uk' : cc.toLowerCase());
-/** NordVPN city and country arguments use lower case with underscores. */
-const nordName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-
-export function cliPlan(vpnId: VpnId, cc: string, countryName: string): CliPlan | null {
-  const vpn = vpnById(vpnId);
-  const code = cc.toUpperCase();
-  switch (vpn.id) {
-    case 'expressvpn':
-      return {
-        os: 'Linux',
-        lines: [
-          'expressvpnctl background enable',
-          'expressvpnctl get regions',
-          `expressvpnctl connect "<a ${countryName.replace(/["\\$`]/g, '')} location from the list>"`,
-        ],
-        notes: [
-          'ExpressVPN documents connecting by exact location name, such as "Germany - Frankfurt - 1". It does not document connecting by country alone, so pick a location from the list. Location names can be short forms, such as UK or USA.',
-          'The first line is only needed when the ExpressVPN app is not running.',
-        ],
-        source: vpn.source,
-      };
-    case 'nordvpn':
-      return {
-        os: 'Linux',
-        lines: ['nordvpn countries', `nordvpn cities ${nordName(countryName)}`, `nordvpn connect ${nordCode(code)}<server number>`],
-        notes: [
-          `NordVPN documents connecting to a specific server as country code plus server number, for example "nordvpn connect uk715". Find a ${countryName} server number in the NordVPN app.`,
-        ],
-        source: vpn.source,
-      };
-    case 'protonvpn':
-      return {
-        os: 'Linux',
-        lines: [`protonvpn connect --country ${code}`],
-        notes: ['The Proton VPN CLI cannot run while the Proton VPN desktop app is open.'],
-        source: 'https://protonvpn.com/support/use-linux-cli',
-      };
-    case 'mullvad':
-      return {
-        os: 'Linux, macOS and Windows',
-        lines: [`mullvad relay set location ${code.toLowerCase()}`, 'mullvad connect'],
-        notes: [],
-        source: vpn.source,
-      };
-    default:
-      return null;
-  }
-}
-
-/** Joins plan lines for the copy button. Placeholder lines are left as-is. */
-export function cliCopyText(plan: CliPlan): string {
-  return plan.lines.join('\n');
-}
-
 /* ---------------- Manual steps (always available) ---------------- */
 
-export function manualSteps(vpnId: VpnId, countryName: string, serviceName: string): string[] {
+/** The steps for one service and country. With no VPN switch needed (the title is in the country you are in), it is one step. */
+export function manualSteps(vpnId: VpnId, countryName: string, serviceName: string, needsVpn = true): string[] {
+  const open = `Open ${serviceName} and search for the title.`;
+  if (!needsVpn) return [open];
   const vpn = vpnById(vpnId);
   const app = vpn.id === 'other' ? 'your VPN app' : `the ${vpn.name} app`;
-  return [
-    `Open ${app} and connect to a server in ${countryName}.`,
-    `Check that it says you are connected to ${countryName}.`,
-    REOPEN_STEP,
-    `Open ${serviceName} and search for the title.`,
-  ];
+  return [`Open ${app} and connect to a server in ${countryName}.`, `Check that it says you are connected to ${countryName}.`, REOPEN_STEP, open];
 }
 
 export const SYSTEM_VPN_STEPS: string[] = [
@@ -228,33 +153,25 @@ export interface ServiceLink {
   kind: 'search' | 'tmdb' | 'none';
 }
 
-type Builder = (q: string) => string;
-
 /**
- * Public search pages, keyed by TMDB provider id. TMDB does not give
- * per-service title ids, so these open the service's own search for the
- * title, which the service app takes over where it supports universal links.
+ * Public search pages by TMDB provider id, from service-search.json. TMDB does not give per-service title ids, so these
+ * open the service's own search for the title, which the service app takes over where it supports universal links.
+ * The list is data, not code, so the weekly link check (scripts/check-service-links.mjs) can drop an entry that has died;
+ * a service with no entry falls back to the TMDB watch page.
  */
-export const SERVICE_SEARCH: Record<number, { name: string; build: Builder }> = {
-  8: { name: 'Netflix', build: (q) => `https://www.netflix.com/search?q=${q}` },
-  1796: { name: 'Netflix', build: (q) => `https://www.netflix.com/search?q=${q}` },
-  9: { name: 'Prime Video', build: (q) => `https://www.primevideo.com/search/?phrase=${q}` },
-  119: { name: 'Prime Video', build: (q) => `https://www.primevideo.com/search/?phrase=${q}` },
-  10: { name: 'Prime Video', build: (q) => `https://www.primevideo.com/search/?phrase=${q}` },
-  350: { name: 'Apple TV', build: (q) => `https://tv.apple.com/search?term=${q}` },
-  2: { name: 'Apple TV', build: (q) => `https://tv.apple.com/search?term=${q}` },
-  15: { name: 'Hulu', build: (q) => `https://www.hulu.com/search?q=${q}` },
-  11: { name: 'MUBI', build: (q) => `https://mubi.com/en/search/films?query=${q}` },
-  3: { name: 'Google Play', build: (q) => `https://play.google.com/store/search?q=${q}&c=movies` },
-  192: { name: 'YouTube', build: (q) => `https://www.youtube.com/results?search_query=${q}` },
-  73: { name: 'Tubi', build: (q) => `https://tubitv.com/search/${q}` },
-};
+export interface SearchEntry {
+  ids: number[];
+  name: string;
+  /** The search page, with {q} where the URL-encoded title goes. */
+  url: string;
+}
+export const SERVICE_SEARCH: readonly SearchEntry[] = SEARCH_URLS;
 
 export function serviceLink(providerId: number, providerName: string, title: string, tmdbLink: string | null): ServiceLink {
-  const entry = SERVICE_SEARCH[providerId];
+  const entry = SERVICE_SEARCH.find((e) => e.ids.includes(providerId));
   if (entry) {
     return {
-      url: entry.build(encodeURIComponent(title)),
+      url: entry.url.replace('{q}', encodeURIComponent(title)),
       label: `Opens ${entry.name} search for this title`,
       kind: 'search',
     };
