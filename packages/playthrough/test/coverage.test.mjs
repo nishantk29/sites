@@ -12,6 +12,7 @@ const EXEMPT = {
   'council-night': 'its own seeded whole-game sims with invariant oracles (test/sim-invariants.test.js)',
   'mafia-night': 'its own seeded whole-game sims with invariant oracles (test/sim-invariants.test.js, test/sim-oracles.test.js)',
   'brass-wallet': 'its own seeded table sims under the shared game-invariants kit (test/game-invariants.test.js)',
+  arcade: 'real-time games on 1/60 s steps, played by its own seeded bots (test/playthrough.test.js)',
 };
 
 test('every game with an engine has seeded playthroughs, or a reason it does not', () => {
