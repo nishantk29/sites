@@ -379,7 +379,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .map-live[data-state="partial"]::before { background: var(--st-stuck); }
 .map-live[data-state="offline"]::before { background: none; border: var(--line) solid var(--ink); width: 6px; height: 6px; }
 .netmap[data-view="3d"] .maplibregl-ctrl-bottom-left { display: none; }
-.train-sheet { position: absolute; left: var(--s2); right: var(--s2); bottom: var(--s2); max-width: 26rem; margin-left: auto; padding: var(--s3); background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); display: grid; gap: var(--s2); max-height: 60%; overflow: auto; }
+.train-sheet { z-index: 3; position: absolute; left: var(--s2); right: var(--s2); bottom: var(--s2); max-width: 26rem; margin-left: auto; padding: var(--s3); background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); display: grid; gap: var(--s2); max-height: 60%; overflow: auto; }
 .train-sheet[hidden] { display: none; }
 .train-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s3); align-items: center; }
 .bullet.tb { width: 32px; height: 32px; border-radius: 50%; font-size: var(--fs-sub); font-weight: var(--w-strong); display: inline-flex; align-items: center; justify-content: center; border: var(--line) solid var(--ink); }
