@@ -36,7 +36,7 @@ test('the head script is the one place that reads the choice: cookie first, loca
 });
 
 test('the Workers whose Content-Security-Policy allows only hashed inline scripts carry the current hash', () => {
-  for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/src/worker.js', 'sites/manuals/src/worker.js', 'sites/front-page/src/worker.js']) {
+  for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/src/worker.js', 'sites/manuals/src/worker.js']) {
     assert.ok(read(f).includes(THEME_SCRIPT_HASH), `${f} needs ${THEME_SCRIPT_HASH} in script-src (packages/foundation/theme-hash.mjs)`);
   }
 });
@@ -208,7 +208,7 @@ for (const [engine, browser] of launched) {
         assert.ok(s0.has, `${where}: the button exists`);
         assert.ok(s0.w >= 51.5 && s0.h >= 51.5, `${where}: 52px target, got ${s0.w}x${s0.h}`);
         assert.equal(s0.text, '', `${where}: icon only`);
-        assert.deepEqual(s0.order, [app.id === 'games/hub' || app.id === 'sites/sites-hub' || app.id === 'sites/front-page' ? s0.order[0] : 'fam<btn', 'btn<help'], `${where}: between the family link and help`);
+        assert.deepEqual(s0.order, [app.id === 'games/hub' || app.id === 'sites/sites-hub' ? s0.order[0] : 'fam<btn', 'btn<help'], `${where}: between the family link and help`);
         const startDark = AUTO_DARK.has(app.id);
         assert.equal(s0.pressed, String(startDark), `${where}: aria-pressed at rest`);
         assert.equal(s0.label, startDark ? 'Switch to light mode' : 'Switch to dark mode', `${where}: label at rest`);

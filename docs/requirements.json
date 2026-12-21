@@ -912,6 +912,15 @@
     },
     {
       "id": "R-103",
+      "rule": "Sites hub cards lead with a real preview of each site (light and dark, AVIF with WebP fallback, lazy below the first) and one fact line read from that site's data",
+      "source": "owner ask 2026-12-21 (make the hub more interesting; leverage existing projects)",
+      "scope": "sites/sites-hub",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-104",
       "rule": "Power has its own look (Source Serif 4 and IBM Plex Sans, thin rules, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -920,7 +929,7 @@
       "note": ""
     },
     {
-      "id": "R-104",
+      "id": "R-105",
       "rule": "Power's light or dark choice is on its Settings page, with no theme button in its header",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -929,7 +938,7 @@
       "note": ""
     },
     {
-      "id": "R-105",
+      "id": "R-106",
       "rule": "Power states its scope once (public/scope.txt) and uses the same words on the home page, its description, the help page, package.json, app.json and the README; it does not promise price data",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -938,7 +947,7 @@
       "note": ""
     },
     {
-      "id": "R-106",
+      "id": "R-107",
       "rule": "Power has no empty Prices page, no Lazard figures and no atb.nrel.gov link; the calculator has one sources table with a market switcher and units only in column headings",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -947,7 +956,7 @@
       "note": ""
     },
     {
-      "id": "R-107",
+      "id": "R-108",
       "rule": "Power's machine-readable figures (NLR ATB, EIA STEO) are refreshed by a yearly GitHub Action with no model, which validates them and opens a pull request; hand-read sources show a last-checked date",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
