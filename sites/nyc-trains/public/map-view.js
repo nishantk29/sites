@@ -252,7 +252,7 @@ export function initMapView(ctx) {
   function renderLines() {
     pick.innerHTML = `<div class="line-pick-all"><button type="button" class="nk-btn nk-btn--secondary" data-lines="all">All lines</button><button type="button" class="nk-btn nk-btn--secondary" data-lines="none">None</button></div>`
       + `<div class="line-pick-grid">${LINES.map((l) => { const c = ctx.routeColorOf(l === 'S' ? 'GS' : l); return `<button type="button" class="line-chip" data-pick-line="${l}" aria-pressed="${lines.includes(l)}" aria-label="${l === 'S' ? 'Shuttles' : l === 'SI' ? 'Staten Island Railway' : `${l} train`}"><span class="bullet tb" style="background:#${c.bg};color:#${readableOn(c.bg, c.fg)}">${l}</span></button>`; }).join('')}</div>`;
-    linesBtn.querySelector('span').textContent = lines.length === LINES.length ? 'All lines' : lines.length ? `${lines.length} line${lines.length === 1 ? '' : 's'}` : 'No lines';
+    linesBtn.querySelector('span').textContent = lines.length === LINES.length ? 'Lines' : lines.length ? `${lines.length} line${lines.length === 1 ? '' : 's'}` : 'No lines';
   }
   function setLines(next) {
     lines = next;
