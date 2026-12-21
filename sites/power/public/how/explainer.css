@@ -1,0 +1,25 @@
+/* The plant pages, in the site's look. Each page keeps its own anim.css for its drawing; this file, loaded after it,
+   sets what the seven pages share: quiet frames, plain step rows, one set of flow colours and small part labels. */
+.sol-fig,.sol-svg,.sol-day,.sol-nums,.wnd-fig,.wnd-svg,.wnd-curve,.wnd-nums,.sc-fig,.sc-now,.cc-fig,.cc-now,.how__fig,.nums,.how__chart,.sc-kn,.cc-kn{border-color:var(--rule)}
+.sol-fig,.wnd-fig{padding:0;border:0;background:none}
+.sol-steps button,.wnd-steps button,.sc-step,.cc-step,.how__steps button{border-color:var(--rule);background:none}
+.sol-steps button[aria-current],.wnd-steps button[aria-current],.sc-step[aria-current],.cc-step[aria-current],.how__steps button[aria-current="step"]{border-color:var(--ink);background:var(--bg-alt)}
+.nums__row,.sol-num,.wnd-num,.sc-kn__row,.cc-kn__row{border-color:var(--rule)}
+.how__cap{background:none;color:var(--ink);border:0;border-top:1px solid var(--ink);border-radius:0;padding:var(--s4) 0 0}
+.how__title,.how__cap h2,.how__nums h2{font-weight:600}
+.how__lede{font-family:var(--font-display)}
+.nums dt,.sol-num__v,.wnd-num__v,.sc-kn__v,.cc-kn__v{font-family:var(--font);font-variant-numeric:tabular-nums lining-nums}
+
+/* Flow colours: the same four everywhere. Heat and fuel in the warm pair, water and air in the cool pair, power in ink. */
+.how{--h-water:var(--c-capital);--h-water-2:color-mix(in srgb,var(--c-capital) 30%,var(--surface));--h-hot:var(--c-fuel);--h-fuel:var(--c-variable);--h-elec:var(--c-variable);--h-steam:var(--ink-3)}
+
+/* Part labels: a small name beside its dot, no leader line. Only the parts of the step on show are named. */
+.how__svg .lbl text{font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.how__svg .lbl.is-on text{fill:var(--ink)}
+.how__svg .lbl-dot{fill:var(--surface);stroke:var(--ink)}
+.how__svg .lbl.is-on .lbl-dot{fill:var(--ink)}
+.how.is-ready .lbl{opacity:0}
+.how.is-ready .lbl.is-on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.how.is-ready .lbl{transition:opacity .3s ease}}
+@media (min-width:740px){.how__svg .lbl text{font-size:17px}}
+.how__svg .lbl rect{display:none}
