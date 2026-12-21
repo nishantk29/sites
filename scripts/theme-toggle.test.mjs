@@ -257,4 +257,25 @@ for (const [engine, browser] of launched) {
   });
 }
 
+// The dark logo and favicon must follow every press, not just the first: the script rewrites each <source>/<link> media to
+// all / not all, so it has to remember which scheme each one was for (found 2026-12-21: a second press stopped switching).
+for (const [engine, browser] of launched) {
+  test(`${engine}: the dark logo and favicon switch back and forth on every press`, async () => {
+    const page = await browser.newPage();
+    const html = `<!doctype html><html><head><script>${THEME_SCRIPT}</script>
+      <link rel="icon" href="/l.svg" media="(prefers-color-scheme: light)"><link rel="icon" href="/d.svg" media="(prefers-color-scheme: dark)"></head>
+      <body><picture><source id="sd" media="(prefers-color-scheme: dark)" srcset="/d.svg"><img src="/l.svg" alt=""></picture>
+      <button data-theme-toggle>t</button></body></html>`;
+    // a real-looking origin (served by the test, never fetched), so the cookie and localStorage work as on the live sites
+    await page.route('https://toggle-test.hatethespurs.com/**', (r) => r.fulfill({ contentType: 'text/html', body: html }));
+    await page.goto('https://toggle-test.hatethespurs.com/');
+    const media = () => page.evaluate(() => [document.documentElement.getAttribute('data-theme'), document.getElementById('sd').getAttribute('media')]);
+    const seen = [];
+    for (let i = 0; i < 4; i++) { await page.click('[data-theme-toggle]'); seen.push(await media()); }
+    for (const [theme, m] of seen) assert.equal(m, theme === 'dark' ? 'all' : 'not all', JSON.stringify(seen));
+    assert.deepEqual(new Set(seen.map((x) => x[0])), new Set(['light', 'dark']), JSON.stringify(seen));
+    await page.close();
+  });
+}
+
 test('no browser was available, so the browser checks did not run', { skip: launched.length > 0 }, () => {});
