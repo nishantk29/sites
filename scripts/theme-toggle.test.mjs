@@ -36,9 +36,21 @@ test('the head script is the one place that reads the choice: cookie first, loca
 });
 
 test('the Workers whose Content-Security-Policy allows only hashed inline scripts carry the current hash', () => {
-  for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/src/worker.js', 'sites/manuals/src/worker.js']) {
+  for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/src/worker.js']) {
     assert.ok(read(f).includes(THEME_SCRIPT_HASH), `${f} needs ${THEME_SCRIPT_HASH} in script-src (packages/foundation/theme-hash.mjs)`);
   }
+});
+
+// Manuals follows the system and keeps the choice on its own Settings page (owner ask 2026-12-21): no header button and
+// no inline script, so no hash. Its Worker reads the same cookie and writes data-theme on <html>; sites/manuals/test/
+// worker.test.mjs covers the page and the cookie, and the browser part below checks the result in both engines.
+const NO_BUTTON = new Set(['sites/manuals']);
+test('Manuals has no header button: its Worker reads the family cookie and carries no inline-script hash', () => {
+  const worker = read('sites/manuals/src/worker.js'), render = read('sites/manuals/src/render.js');
+  assert.ok(!worker.includes('sha256-'), 'no script hash in the policy');
+  assert.match(worker, /themeCookie/, 'saves through the shared cookie');
+  assert.match(render, /theme: false/, 'asks the shared header for no button');
+  assert.doesNotMatch(render, /THEME_HEAD/);
 });
 
 const PAGE_DIRS = ['games', 'sites'];
@@ -154,12 +166,49 @@ async function newCtx(browser, opts) {
 }
 const OPTS = (colorScheme, width = 390, height = 844) => ({ viewport: { width, height }, colorScheme, serviceWorkers: 'block' });
 
+// A site with no header button (Manuals): the system decides until Settings saves a choice; the saved choice is on <html>
+// before the body exists, survives a reload, matches the system look, and Automatic hands control back to the system.
+async function settingsChoice(browser, app, pagePath, where) {
+  const sys = {};
+  for (const scheme of ['light', 'dark']) {
+    const c = await newCtx(browser, OPTS(scheme)); const p = await c.newPage(); await p.goto(app.base + pagePath, { waitUntil: 'load' });
+    sys[scheme] = await p.evaluate(INSPECT); await c.close();
+    assert.ok(!sys[scheme].has, `${where}: no header button`);
+    assert.equal(sys[scheme].dataTheme, null, `${where}: ${scheme} system, no data-theme`);
+  }
+  assert.ok(lum(sys.light.bg) > 0.6 && lum(sys.dark.bg) < 0.08, `${where}: system light ${sys.light.bg} dark ${sys.dark.bg}`);
+  // A plain context: newCtx's route (for Reelmap's policy) answers a form post with the page after the redirect, which hides the 303.
+  const ctx = await browser.newContext(OPTS('light'));
+  await ctx.addInitScript(FLASH);
+  const page = await ctx.newPage();
+  const pick = async (label) => { await page.goto(app.base + '/settings', { waitUntil: 'load' }); await page.getByLabel(label, { exact: false }).first().check(); await page.getByRole('button', { name: 'Save' }).click(); await page.waitForURL(/\/settings\?saved=1/); };
+  await pick('Dark');
+  const ck = (await ctx.cookies()).find((c) => c.name === 'theme');
+  assert.equal(ck?.value, 'dark', `${where}: Settings writes the cookie`);
+  assert.ok(ck.expires > Date.now() / 1000 + 150 * 86400, `${where}: kept for months`);
+  await page.goto(app.base + pagePath, { waitUntil: 'load' });
+  const d = await page.evaluate(INSPECT);
+  assert.equal(d.dataTheme, 'dark', `${where}: the saved choice is on <html>`);
+  assert.equal(d.seen, 'dark', `${where}: set before the body was parsed (no flash)`);
+  near(sys.dark.bg, d.bg, `${where}: explicit dark ground = system dark ground`);
+  near(sys.dark.ink, d.ink, `${where}: explicit dark ink = system dark ink`);
+  sameAccents(sys.light.accents, d.accents, where);
+  await pick('Automatic');
+  assert.ok(!(await ctx.cookies()).some((c) => c.name === 'theme'), `${where}: Automatic removes the cookie`);
+  await page.goto(app.base + pagePath, { waitUntil: 'load' });
+  const a = await page.evaluate(INSPECT);
+  assert.equal(a.dataTheme, null, `${where}: back to the system`);
+  near(sys.light.bg, a.bg, `${where}: light again on a light device`);
+  await ctx.close();
+}
+
 for (const [engine, browser] of launched) {
   test(`${engine}: every app's button, tap, reload, second app, no flash, accents (390x844)`, async (t) => {
     const hub = byId['games/hub'];
     for (const app of apps) {
       for (const pagePath of app.pages) {
         const where = `${engine} ${app.id}${pagePath}`;
+        if (NO_BUTTON.has(app.id)) { await settingsChoice(browser, app, pagePath, where); continue; }
         const ctx = await newCtx(browser, OPTS('light'));
         await ctx.addInitScript(FLASH);
         const page = await ctx.newPage();

@@ -1,6 +1,6 @@
 # Manuals
 
-Find a device's official manual and download the PDF under a clean file name, like `Pioneer DJ DDJ-FLX4 - User manual (EN).pdf`. No ads, no sign-up, no AI, no JavaScript on the page.
+Type a brand or model, get the maker's own manual, saved under a clear file name like `Pioneer DJ DDJ-FLX4 - User manual (EN).pdf`. The pages are plain HTML and work with scripts off.
 
 Live at https://manuals.hatethespurs.com (custom domain on the Worker; the workers.dev address is off).
 
@@ -8,10 +8,11 @@ Live at https://manuals.hatethespurs.com (custom domain on the Worker; the worke
 
 - `data/catalog/*.json` is the catalog: brand, model, aliases, category, a support page, and the maker's own PDF links. Every link is on the maker's own domain.
 - `scripts/build-catalog.mjs` checks the data and writes `src/generated/catalog.js`. It refuses duplicates, non-https links and unknown document types.
-- `src/worker.js` serves the pages. Search is a plain GET form (`/search?q=`), so it works without JavaScript.
+- `src/worker.js` serves the pages. Search is a plain GET form (`/search?q=`), so it works without JavaScript. A query that names one model or one brand exactly goes straight to that page; anything else lists matching brands, then models.
+- `/settings` holds the light or dark choice (Automatic, Light, Dark). Saving sets or clears the family `theme` cookie; the Worker reads it and writes `data-theme` on `<html>`. There is no header button and no inline script, so the Content-Security-Policy needs no hash.
 - `/dl/<brand>/<model>/<doc>` (save) and `/v/<brand>/<model>/<doc>` (view in the browser) is the download. It looks the document up in the catalog, fetches the maker's PDF, checks it starts with `%PDF`, and streams it with `Content-Disposition` set to the clean name. The route takes no URL from the request, so it can't be used as an open proxy.
 - If the maker's server refuses (a bot block, an error, an HTML page), the visitor gets a redirect to the maker's own file instead of an error. The reason is in the `x-manuals-fallback` header.
-- Nothing is stored. Cloudflare's edge cache keeps a fetched file for a day so a second download is fast.
+- We keep no library of files. Cloudflare's edge cache may hold a fetched file for up to a day so a second download is fast.
 
 ## File names
 
@@ -23,12 +24,17 @@ Live at https://manuals.hatethespurs.com (custom domain on the Worker; the worke
 2. `npm run verify` fetches every link the same way the download route does and reports dead or non-PDF links. `npm run verify:prune` removes them and stamps `checked` and `bytes` on the good ones.
 3. `npm test` rebuilds the catalog and runs the tests.
 
+## Dead links
+
+Makers move their PDFs. `.github/workflows/manuals-links.yml` runs every Monday (and by hand from the Actions tab): `node scripts/verify.mjs --prune-dead` removes only the links a maker answers 404 or 410 for, twice, and opens a pull request that lists each one. A refusal, a timeout or a bot wall is listed but kept. If more than a fifth of the links fail, the run changes nothing, because that is a blocked runner and not a dead catalog. The job needs the repository setting that lets Actions open pull requests.
+
 ## Commands
 
 ```sh
 npm test            # build the catalog, run the unit tests (no network)
 npm run dev         # wrangler dev on http://localhost:8788
 npm run verify      # network: check every catalog link
+npm run e2e         # browser layout checks: start `npm run dev` first (BASE_URL and CHROME_PATH override the defaults)
 ```
 
 ## Not done yet

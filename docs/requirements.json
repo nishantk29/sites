@@ -954,6 +954,33 @@
       "check": "packages/playthrough/test/coverage.test.mjs",
       "status": "enforced",
       "note": "Adapters in games/<game>/test/playthrough.adapter.js; Quest Night, Council Night, Mafia Night and Brass Wallet keep their own seeded sim-invariants suites"
+    },
+    {
+      "id": "R-108",
+      "rule": "Manuals has its own utility look: device fonts with no web font loaded, one plain brand list (no letter grid or accordions), whole-row results, an ink primary button",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-109",
+      "rule": "Manuals follows the device for light and dark; the choice (Automatic, Light, Dark) is on its Settings page, not a header button",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-110",
+      "rule": "Manuals dead links are pruned by a weekly GitHub Action (no model) that opens a pull request; only 404 or 410 links are removed",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/verify.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
