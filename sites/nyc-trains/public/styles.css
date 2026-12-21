@@ -44,7 +44,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 /* Card: flat, opaque, outlined */
 .card { background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); box-shadow: none; padding: var(--card-pad); }
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s2); }
-.card h2 { margin: var(--s1) 0 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); overflow-wrap: anywhere; }
+.card h2 { margin: var(--s1) 0 0; font-size: var(--fs-title3); line-height: var(--lh-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); overflow-wrap: break-word; }
 .remove:hover { background: var(--fill); }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin: var(--s1) 0 0; font-size: var(--fs-foot); color: var(--ink-3); }
 .source { font-weight: var(--w-heavy); color: var(--ink-2); padding: 0 var(--s2); border: 2px solid var(--rule); border-radius: var(--r-control); line-height: 1.5; }
@@ -61,7 +61,8 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .rows { list-style: none; margin: 0; padding: 0; }
 .row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s3); padding: var(--s2) 0; min-height: 48px; }
 .row + .row { border-top: 1px solid var(--rule); }
-.dest { min-width: 0; font-size: var(--fs-body); font-weight: var(--w-medium); line-height: 1.25; overflow-wrap: break-word; hyphens: manual; }
+/* Names break at spaces and after a hyphen (a <wbr>), never inside a word. */
+.dest { min-width: 0; font-size: var(--fs-body); font-weight: var(--w-medium); line-height: 1.25; overflow-wrap: normal; hyphens: manual; }
 .dest .branch { display: block; font-size: var(--fs-foot); font-weight: var(--w-regular); color: var(--ink-3); margin-top: var(--s1); }
 .bullet.rail { width: 6px; height: 32px; border-radius: 3px; justify-self: center; }
 /* Next train big; the two after it on a small line beneath, right-aligned, so the column stays narrow. */
@@ -130,7 +131,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .pick-lines .bullet-link::after { content: ''; position: absolute; inset: calc(var(--s3) * -1); }
 .pick-lines .bullet.pill { min-height: 22px; padding: 0 var(--s2); line-height: 1.2; letter-spacing: 0; }
 .none { padding: var(--s4) var(--s2); color: var(--ink); font-size: var(--fs-body); }
-.none strong { font-weight: var(--w-heavy); overflow-wrap: anywhere; }
+.none strong { font-weight: var(--w-heavy); overflow-wrap: break-word; }
 
 /* Tooltip: one shared element (#tip), flat and opaque, in the top layer so it sits over sheets. */
 .tip {
