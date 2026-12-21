@@ -17,10 +17,3 @@ button.addEventListener('click', () => {
   card.focus({ preventScroll: true });
 });
 
-// Previews follow a hand-picked theme on every toggle. The shared theme script rewrites a source's media to "all" or
-// "not all" the first time, then no longer recognises it, so each dark source carries data-scheme and is set here.
-const shots = [...document.querySelectorAll('.card__shot source[data-scheme]')];
-new MutationObserver(() => {
-  const t = document.documentElement.dataset.theme;
-  if (t) for (const s of shots) s.media = s.dataset.scheme === t ? 'all' : 'not all';
-}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

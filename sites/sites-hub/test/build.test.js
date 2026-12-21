@@ -25,16 +25,22 @@ test('the page lists every site once, in file order, with only the shared script
   assert.equal((html.match(/<h1/g) || []).length, 1);
 });
 
-test('every card leads with a preview in light and dark, AVIF with WebP fallback, sized, lazy below the first, and the first preloaded', () => {
-  const imgs = [...html.matchAll(/<img src="\/previews\/([a-z0-9-]+)-light\.webp" width="(\d+)" height="(\d+)" alt="" decoding="async" ([^>]*)>/g)];
-  assert.deepEqual(imgs.map((m) => m[1]), sites.map((s) => s.host));
-  imgs.forEach((m, i) => assert.match(m[4], i === 0 ? /fetchpriority="high"/ : /loading="lazy"/, m[1]));
-  for (const s of sites) for (const scheme of ['light', 'dark']) for (const ext of ['avif', 'webp']) {
-    const f = `public/previews/${s.host}-${scheme}.${ext}`;
-    assert.ok(fs.existsSync(f) && fs.statSync(f).size < 40_000, `${f} exists and is under 40 KB`);
-    if (scheme === 'dark') assert.ok(html.includes(`<source type="image/${ext}" media="(prefers-color-scheme: dark)" data-scheme="dark" srcset="/${f.slice(7)}">`), f);
+test('every card leads with a banner redrawn from its site, built from that site\'s data, small and with no inline style', () => {
+  const banners = [...html.matchAll(/<span class="card__banner">(<svg class="banner__svg" viewBox="0 0 400 250" aria-hidden="true" focusable="false">[\s\S]*?<\/svg>)<\/span>/g)].map((m) => m[1]);
+  assert.equal(banners.length, sites.length, 'one banner per site');
+  for (const b of banners) {
+    assert.ok(b.length > 400, 'banner is drawn, not an empty frame');
+    assert.ok(b.length < 4000, `banner is small (${b.length} bytes)`);
+    assert.doesNotMatch(b, /style=|<script|<image|NaN|undefined/);
   }
-  assert.match(html, new RegExp(`<link rel="preload" as="image" type="image/avif" href="/previews/${sites[0].host}-light\\.avif" media="\\(prefers-color-scheme: light\\)"`));
+  assert.doesNotMatch(html, /\/previews\//, 'no screenshot previews left');
+  const all = banners.join('');
+  assert.match(all, /Where the \d+ promises stand/, 'Policy Receipts scorecard');
+  assert.match(all, /Times Sq-42 St/, 'NYC Trains station card');
+  assert.match(all, /Step by step/, 'Reelmap steps');
+  assert.match(all, / - User manual \(EN\)\.pdf/, 'Manuals file name');
+  assert.match(all, /\d+ plant types/, 'Power intro');
+  assert.match(all, /Mafia Night/, 'Game Night covers');
 });
 
 test('every card carries one fact line, read from the site data where it can be, never NaN or undefined', () => {
@@ -45,9 +51,15 @@ test('every card carries one fact line, read from the site data where it can be,
   assert.ok(facts.some((f) => /^\d+ games/.test(f)), 'Game Night game count');
 });
 
-test('the page weighs little: HTML, site CSS and pick.js under 24 KB before compression', () => {
-  const kb = (html.length + fs.statSync('public/site.css').size + fs.statSync('public/pick.js').size) / 1024;
-  assert.ok(kb < 24, `${kb.toFixed(1)} KB`);
+// The six banners are inline SVG (about 10 KB raw), which replaced about 60 KB of preview images, so the page has no
+// images at all; the budget counts them with the HTML and holds the whole first view to under 10 KB on the wire.
+test('the page weighs little: HTML (banners included), site CSS and pick.js under 32 KB raw and 10 KB gzipped', async () => {
+  const { gzipSync } = await import('node:zlib');
+  const all = html + fs.readFileSync('public/site.css', 'utf8') + fs.readFileSync('public/pick.js', 'utf8');
+  const kb = Buffer.byteLength(all) / 1024;
+  const gz = gzipSync(all).length / 1024;
+  assert.ok(kb < 32, `${kb.toFixed(1)} KB raw`);
+  assert.ok(gz < 10, `${gz.toFixed(1)} KB gzipped`);
 });
 
 test('the page is up to date with data/sites.json and credits the alias', () => {
