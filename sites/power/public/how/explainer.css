@@ -23,3 +23,11 @@
 @media (prefers-reduced-motion:no-preference){.how.is-ready .lbl{transition:opacity .3s ease}}
 @media (min-width:740px){.how__svg .lbl text{font-size:17px}}
 .how__svg .lbl rect{display:none}
+
+/* Calm changes of state: cells fill, flows and heat fade in and out rather than switching. */
+.how__svg .flow .bead{stroke-width:1}
+@media (prefers-reduced-motion:no-preference){
+  .how__svg .mod{transition:fill .35s ease,stroke .35s ease}
+  .how__svg .flow{transition:opacity .5s ease}
+  .how__svg [data-core],.how__svg .is-hot{transition:fill .6s ease,opacity .4s ease}
+}

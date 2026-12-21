@@ -173,23 +173,33 @@ const core = svg.querySelector('[data-core]');
 const upBy = (dz) => { const a = isoPt([0, 0, 0]), b = isoPt([0, 0, dz]); return `translate(${f1(b[0] - a[0])} ${f1(b[1] - a[1])})`; };
 const rTemp = root.querySelector('[data-r-heat]'), rOut = root.querySelector('[data-r-elec]'), rLost = root.querySelector('[data-r-lost]');
 
+// Rotors keep their own angle and speed, so they ease up and wind down instead of jumping between steps.
+const turning = {};
+let lastS = 0, stepDt = 0;
+function tickClock(s) { stepDt = Math.min(0.05, Math.abs(s - lastS)); lastS = s; }
+function spinAt(name, want, k = 2.2) {
+  const o = turning[name] || (turning[name] = { a: 0, v: 0 });
+  o.v += (want - o.v) * Math.min(1, stepDt * k);
+  o.a += o.v * stepDt;
+  setSpin(name, o.a);
+}
 function draw(time, i, p) {
   const s = time / 1000;
+  tickClock(s);
   const lift = i === 0 ? ease(p) : 1;
   rodsG.setAttribute('transform', upBy(lift * 14));
   core.style.opacity = (0.35 + 0.65 * lift).toFixed(2);
   core.classList.toggle('is-hot', lift > 0.5);
   setFlow('primary', i >= 1, s * 0.4);
   setFlow('steam', i >= 2, s * 0.35);
-  const spin = i >= 2 ? (i === 2 ? ease(p) : 1) : 0;
-  setSpin('rotor', s * 7 * spin);
+  spinAt('rotor', i >= 2 ? 7 : 0, 1.4);
   setFlow('grid', i >= 3, s * 0.4);
   setFlow('feed', i >= 4, s * 0.3);
   setFlow('cool', i >= 4, s * 0.35);
   setFlow('cool2', i >= 4, s * 0.35);
-  for (const name of Object.keys(spins)) if (name.startsWith('fan')) setSpin(name, i >= 4 ? s * 5 : 0);
+  for (const name of Object.keys(spins)) if (name.startsWith('fan')) spinAt(name, i >= 4 ? 5 : 0);
   setPuffs(i >= 4 ? Math.min(1, (i === 4 ? p * 3 : 1)) : 0, s * 0.45);
-  const heat = lift > 0.3 ? 100 : 0;
+  const heat = Math.round(lift * 100);
   rTemp.textContent = `${heat}`;
   rOut.textContent = i >= 3 ? '33' : '0';
   rLost.textContent = i >= 4 ? '67' : i >= 3 ? '67' : '0';

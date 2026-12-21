@@ -1,11 +1,11 @@
 /* How a gas peaker works: the diagram, its controls and the key numbers. Self-contained: nothing here is shared with
    another technology's page. Flat colour, 3px ink strokes (non-scaling, so they stay 3px at any size), no resting shadow. */
 .sc{
-  --sc-air:#2f6fe0; --sc-hot:#e8590c; --sc-flame:#f59f00; --sc-fuel:#7c4dde; --sc-power:#f2c200;
+  --sc-air:var(--c-capital); --sc-hot:var(--c-fuel); --sc-flame:var(--c-variable); --sc-fuel:var(--c-fixed); --sc-power:var(--ink);
   --sc-hl:color-mix(in srgb,var(--accent) 24%,var(--surface));
 }
-:root[data-theme="dark"] .sc{--sc-air:#6ea2ff; --sc-hot:#ff8a3d; --sc-fuel:#a98bff; --sc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sc{--sc-air:#6ea2ff; --sc-hot:#ff8a3d; --sc-fuel:#a98bff; --sc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}}
+:root[data-theme="dark"] .sc{--sc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sc{--sc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}}
 
 .sc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sc-crumb{font-size:var(--fs-sub)}
