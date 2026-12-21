@@ -222,7 +222,7 @@ describe('approval flow through the app', () => {
     expect(kv.store.has('overlay:zohran-mamdani')).toBe(false);
   });
 
-  it('publishes approvals for a former official on that official\'s page', async () => {
+  it('saves approvals for a former official, whose record is no longer on the site', async () => {
     const kv = await seededKv();
     const dB = politicians.find((p) => p.id === 'bill-de-blasio');
     const title = 'Mayor de Blasio announces a test release';
@@ -230,8 +230,10 @@ describe('approval flow through the app', () => {
     kv.store.set(key, JSON.stringify({ politicianId: 'bill-de-blasio', url: 'https://www.nyc.gov/mayors-office/news/2019/05/test-release', title, publisher: 'NYC', status: 'new' }));
     const res = await approve(kv, { key, itemId: dB.items[0].id, status: 'kept', stage: 'in_effect', date: '2019-05-01', rationale: 'Official release confirms it.' }, { fetchFn: pageFor(title) });
     expect(res.status).toBe(303);
-    const data = await (await app.fetch(req('/bill-de-blasio/data.json'), { QUEUE: kv })).json();
-    expect(data.items.find((i) => i.id === dB.items[0].id).status).toBe('kept');
+    // Past mayors were dropped from the site on 2026-12-21, so the approval is saved on the record and no page shows it.
+    const people = await withOverlays(politicians, { QUEUE: kv });
+    expect(people.find((p) => p.id === dB.id).items.find((i) => i.id === dB.items[0].id).status).toBe('kept');
+    expect((await app.fetch(req('/bill-de-blasio/data.json'), { QUEUE: kv })).status).toBe(404);
   });
 
   it('leaves pages unchanged when no KV is bound', async () => {

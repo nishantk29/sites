@@ -16,14 +16,14 @@ Read this before a change, then open only the files listed for the feature.
 
 | Feature (user's view) | Route | Files | Tests |
 |---|---|---|---|
-| What is shown: items with a written rule and an agreeing check; closed records | every public route | `src/visible.js`, `data/checks.json` | `pages.test.js`, `second-politician.test.js` |
+| What is shown: items with a written rule, either checked by program (agreeing check) or set by hand (dated) | every public route | `src/visible.js`, `data/checks.json` | `pages.test.js`, `second-politician.test.js` |
 | The recheck that writes the check dates | n/a (script, weekly Action) | `scripts/check-records.mjs`, `src/metrics/`, `src/autorate-score.js`, `.github/workflows/receipts-check.yml` (repo root) | `check-records.test.js`, `autorate.test.js` |
-| Home: the current mayor's checked items, what is held back, closed records | `/` | `src/render.js` (`renderIndex`), `src/app.js` | `pages.test.js` |
+| Home: the biggest campaign promises, promises by status, the score, what is held back | `/` | `src/render.js` (`renderIndex`), `src/app.js` | `pages.test.js` |
 | Person page | `/:id/`, `/:id/data.json` | `src/render.js` (`renderPerson`) | `pages.test.js` |
-| Item page: rule, last check, what was done, sources | `/:id/:item/` | `src/render.js` (`renderItemPage`) | `pages.test.js` |
+| Item page: the rule for all five statuses, the deciding record, last check or hand-set date, sources | `/:id/:item/` | `src/render.js` (`renderItemPage`) | `pages.test.js` |
 | How items are checked, credits | `/methodology/`, `/credits/` | `src/render.js` | `pages.test.js` |
 | Settings: Automatic, Light, Dark | `/settings/` | `src/render.js` (`renderSettings`), `public/app.js` | `pages.test.js`, repo `scripts/theme-toggle.test.mjs` |
-| Score for closed records | on closed person pages | `src/score.js` | `score.test.js` |
+| Score: plain formula over promises with a rule, withheld under 40 | home, person page, `/methodology/#score` | `src/score.js` (`ruleScore`) | `pages.test.js`, `score.test.js` |
 | Share cards (OG images), shown people only | `/og/*` | `scripts/build-og.mjs` | `seats-og.test.js` |
 | Private review queue | `/review`, `/review.json` | `src/review.js`, `src/access-jwt.js` | `review.test.js` |
 | Politician photos (Commons candidates, approved copies in KV) | `/photo/:id`, `POST /review/photo`, `POST /review/photo/skip` | `src/photos.js`, `src/overlays.js`, `src/review.js` | `photos.test.js` |

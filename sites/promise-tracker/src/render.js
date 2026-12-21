@@ -386,7 +386,7 @@ export function renderItemPage(p, item) {
       ${hand ? `<p class="rc-fine">A person read that record and set this status by hand on ${time(item.rule.setOn)}. No program rechecks it.</p>` : checkedBy}</div>`
       : `<div class="rc-rule"><h2 class="rc-h3">The rule</h2><p>${esc(ruleText(item.criteria))}</p><p class="rc-fine">Checked against <a href="${esc(item.check.url)}" rel="noopener">${esc(sourceLabel(item.check.url))}</a></p></div>`;
   const moves = (item.advancesTitles || []).length
-    ? `<h2 class="rc-h3">The promise this moves forward</h2><ul class="rc-plain">${item.advancesTitles.map((t) => `<li><a href="/${esc(p.id)}/${esc(t.id)}/">${esc(t.title)}</a></li>`).join('')}</ul>` : '';
+    ? `<h2 class="rc-h3">The promise this moves forward</h2><ul class="rc-plain">${item.advancesTitles.map((t) => `<li>${t.shown ? `<a href="/${esc(p.id)}/${esc(t.id)}/">${esc(t.title)}</a>` : esc(t.title)}</li>`).join('')}</ul>${item.advancesTitles.some((t) => !t.shown) ? '<p class="rc-fine">A promise listed without a link has no written rule yet, so it has no status here.</p>' : ''}` : '';
   const body = `<section class="rc-mast rc-mast--item"><div class="wrap">
   <p class="rc-back"><a href="/${esc(p.id)}/#${esc(item.id)}">${esc(p.name)}</a></p>
   <p class="rc-kicker">${esc(section ? section.label : '')}${topics ? ` · ${esc(topics)}` : ''}</p>

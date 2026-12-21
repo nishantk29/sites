@@ -1,6 +1,10 @@
 #!/usr/bin/env node
-// Rechecks every item that has a written rule (`criteria`) against its public record and writes data/checks.json.
-// No keys, no model, no judgment: the same adapters and scorer the Worker's daily check uses.
+// Rechecks every item whose rule a program can settle (`criteria`) against its public record and writes
+// data/checks.json. No keys, no model, no judgment: the same adapters and scorer the Worker's daily check uses.
+//
+// Items with a `rule` and no `criteria` are set by hand: a person read the record the rule names and wrote the
+// date in rule.setOn. This script does not fetch those records and never changes those dates. It lists them, so
+// whoever runs it sees how old each reading is.
 //
 //   node scripts/check-records.mjs            check and write data/checks.json
 //   node scripts/check-records.mjs --dry-run  check and print, write nothing
@@ -60,6 +64,17 @@ export async function checkAll({ files = loadPoliticianFiles(), fetchFn = fetch,
   return { items, failures };
 }
 
+/** Items set by hand: [{ key, status, setOn, source }], oldest reading first. Pure; fetches nothing. */
+export function handSet(files = loadPoliticianFiles()) {
+  const out = [];
+  for (const { data: p } of files) {
+    for (const item of p.items || []) {
+      if (item.rule && !item.criteria) out.push({ key: checkKey(p.id, item.id), status: item.status, setOn: item.rule.setOn, source: item.rule.source.url });
+    }
+  }
+  return out.sort((a, b) => a.setOn.localeCompare(b.setOn) || a.key.localeCompare(b.key));
+}
+
 const sorted = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -76,6 +91,11 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (dry) console.log(`\ndry run: ${keys.length} item(s) checked, nothing written`);
   else if (existsSync(CHECKS_FILE) && readFileSync(CHECKS_FILE, 'utf8') === next) console.log(`\n${keys.length} item(s) checked, no change`);
   else { writeFileSync(CHECKS_FILE, next); console.log(`\n${keys.length} item(s) checked, data/checks.json written`); }
+  const byHand = handSet();
+  if (byHand.length) {
+    console.log(`\n${byHand.length} item(s) are set by hand and were not fetched. Oldest readings:`);
+    for (const h of byHand.slice(0, 10)) console.log(`  ${h.setOn}  ${h.status.padEnd(11)} ${h.key}  ${h.source}`);
+  }
   const differs = keys.filter((k) => !items[k].ok);
   if (differs.length) console.log(`${differs.length} item(s) no longer agree with the public record and will be hidden until a person looks.`);
 }

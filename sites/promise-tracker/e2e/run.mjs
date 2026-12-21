@@ -22,9 +22,11 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
 
 const person = JSON.parse(readFileSync(join(ROOT, 'data', 'politicians', 'zohran-mamdani.json'), 'utf8'));
 const checks = JSON.parse(readFileSync(join(ROOT, 'data', 'checks.json'), 'utf8'));
-const shown = person.items.filter((i) => i.criteria && checks.items[`${person.id}/${i.id}`]?.ok);
-const hidden = person.items.find((i) => !i.criteria);
-const PAGES = { home: '/', person: `/${person.id}/`, item: `/${person.id}/${shown[0].id}/`, closed: '/eric-adams/', closeditem: '/bill-de-blasio/housing-new-york-200k/', methods: '/methodology/', settings: '/settings/', credits: '/credits/' };
+const shown = person.items.filter((i) => (i.criteria ? checks.items[`${person.id}/${i.id}`]?.ok : i.rule));
+const hidden = person.items.find((i) => !i.criteria && !i.rule);
+const big = (person.featured || []).filter((id) => shown.some((i) => i.id === id));
+const pick = (status) => shown.find((i) => i.rule && !i.criteria && i.status === status).id;
+const PAGES = { home: '/', person: `/${person.id}/`, item: `/${person.id}/freeze-the-rent/`, working: `/${person.id}/${pick('in_progress')}/`, stuck: `/${person.id}/${pick('stalled')}/`, broken: `/${person.id}/${pick('broken')}/`, methods: '/methodology/', settings: '/settings/', credits: '/credits/' };
 
 // What a reader would trip over: sideways scroll, small text, small tap targets, unsized images.
 const MEASURE = () => {
@@ -83,11 +85,15 @@ try {
         });
       }
       if (width === 390) {
-        await check(`home lists the ${shown.length} checked items and none held back (${tag})`, async () => {
+        await check(`home lists the ${big.length} biggest promises and none held back (${tag})`, async () => {
           await page.goto(BASE + '/', { waitUntil: 'networkidle' });
           const hrefs = await page.$$eval('.rc-ledger:first-of-type .rc-row__link', (els) => els.map((e) => e.getAttribute('href')));
           const mine = hrefs.filter((h) => h.startsWith(`/${person.id}/`));
-          assert(mine.length === shown.length, `rows ${mine.length}, expected ${shown.length}`);
+          assert(mine.length === big.length, `rows ${mine.length}, expected ${big.length}`);
+          await page.goto(BASE + `/${person.id}/`, { waitUntil: 'networkidle' });
+          const entries = await page.locator('.rc-entry').count();
+          assert(entries === shown.length, `person page lists ${entries}, expected ${shown.length}`);
+          await page.goto(BASE + '/', { waitUntil: 'networkidle' });
           assert(!(await page.content()).includes(`/${hidden.id}/`), 'a held-back item is linked');
           assert((await page.goto(BASE + `/${person.id}/${hidden.id}/`)).status() === 404, 'held-back item has a page');
         });

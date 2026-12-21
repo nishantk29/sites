@@ -41,7 +41,7 @@ const isClosed = (p, today) => CLOSED_RECORDS.includes(p.id) && Boolean(p.termEn
  * The public view of one person, or null when nothing of theirs is shown.
  * Adds: closed (bool), lastChecked (oldest program check date among shown items, or null), heldBack (how many items
  * are on file but not shown), and on each item: basis, check (its record, or null when set by hand) and
- * advancesTitles (the shown promises it moves, as { id, title }).
+ * advancesTitles (the promises it moves, as { id, title, shown }).
  */
 export function publicPerson(person, checks, today) {
   const all = person.items || [];
@@ -55,7 +55,7 @@ export function publicPerson(person, checks, today) {
       ...i,
       basis,
       check: basis === 'checked' ? checkFor(checks, person.id, i.id) : null,
-      advancesTitles: (i.advances || []).map((id) => byId.get(id)).filter((t) => t && itemShown(person, t, checks)).map((t) => ({ id: t.id, title: t.plainTitle || t.title })),
+      advancesTitles: (i.advances || []).map((id) => byId.get(id)).filter(Boolean).map((t) => ({ id: t.id, title: t.plainTitle || t.title, shown: itemShown(person, t, checks) })),
     };
   });
   if (!items.length) return null;

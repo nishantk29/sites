@@ -2,14 +2,16 @@
 
 A public record of what New York City's mayor has done in office, checked against the City's own published record. It is live at https://receipts.hatethespurs.com.
 
-The site shows an item only when two things are true:
+The site shows an item only when it has a written rule. There are two kinds.
 
-1. The item has a written rule (`criteria` in its data file) that a script can check against an official source.
-2. `data/checks.json` has a check for it that read the source and agreed with the status on file.
+1. **Checked by program.** The item has `criteria` in its data file, and `data/checks.json` has a check that read the official source and agreed with the status on file. These pages say "Last checked" with the date from `data/checks.json`.
+2. **Set by hand.** The item has a `rule` block: what counts as Done, Working on it, Stuck, Broken and Not started, the public record that decides it, and `setOn`, the day a person read that record and set the status. These pages say "Set by hand on" with that date. No program rechecks them.
 
-The "Last checked" date on every page is the date in `data/checks.json`. Nothing on the site is dated by the build clock or by hand.
+Today that is 91 items by Mayor Zohran Mamdani: all 83 of his promises (59 platform pledges, 24 made in office) and 8 executive orders. 14 are checked by program and 77 are set by hand. His other 74 items, all smaller actions, have no written rule yet. They stay in `data/politicians/zohran-mamdani.json` and are not shown.
 
-Today that is 8 executive orders by Mayor Zohran Mamdani. His other 157 items (59 platform pledges, 24 promises in office, 74 actions) have no written rule yet. They stay in `data/politicians/zohran-mamdani.json` and are not shown. He has no score, because a score over promises nobody has checked would be a guess. Two finished terms (Eric Adams, Bill de Blasio) are shown as closed records: their items and end-of-term score were set by hand when the term ended and are labelled that way. The list of closed records is `CLOSED_RECORDS` in `src/visible.js`; remove an id there to take that person off the site. Files for four earlier mayors are in the repo and not shown.
+The score (`ruleScore` in `src/score.js`, explained on `/methodology/#score`) counts promises only: Done 1, Working on it 0.5, Stuck, Broken and Not started 0; the sum over the number of promises with a rule, times 10. It is shown only when at least 40 promises have a rule (`MIN_RULED`).
+
+Past mayors are not on the site. Their files are still in `data/politicians/`. `CLOSED_RECORDS` in `src/visible.js` is empty; adding an id there would show that file again as a closed record.
 
 ## Updating the record
 
@@ -22,11 +24,15 @@ npm run check:records      # reads each rule's official source and rewrites data
 npm run test:quick
 ```
 
-Commit `data/checks.json` and open a pull request. Merging it deploys the site with the new date. The script reads public pages only (today: the executive order pages on nyc.gov). If any source cannot be read it writes nothing and exits with an error, so an outage never moves a date. If a source no longer supports a status, that item's check is saved as not agreeing and the item comes off the site until a person looks at it.
+Commit `data/checks.json` and open a pull request. Merging it deploys the site with the new date. The script reads public pages only (today: executive order and release pages on nyc.gov, one Rent Guidelines Board order, one NYC Rules page and one City Council bill page). It does not fetch the sources of hand-set items. If any source cannot be read it writes nothing and exits with an error, so an outage never moves a date. If a source no longer supports a status, that item's check is saved as not agreeing and the item comes off the site until a person looks at it.
 
 The GitHub Action `.github/workflows/receipts-check.yml` runs the same command every Monday and opens a pull request when the file changed. A person reads and merges it.
 
-**Bring a held-back item onto the site.** Write its rule: add a `criteria` block to the item in `data/politicians/<id>.json` ([docs/auto-rating.md](docs/auto-rating.md) lists the sources and the fields). Run `npm run check:records`. If the source agrees with the item's status, the item appears. The public sources the rules can read: nyc.gov pages, NYC Open Data and NY Open Data (Socrata), Checkbook NYC, NYC Council Legistar, Congress.gov, MTA and NYCHA figures.
+**Change a hand-set status.** Read the record named in the item's `rule.source`. In `data/politicians/<id>.json` change `status`, `rationale`, add the source you read to `sources`, add a line to `history`, and set both `dates.lastUpdated` and `rule.setOn` to the day you read it (the two must match; `test/pages.test.js` checks). Never move `setOn` without reading the record. A new source must also be in `data/sources-log.json`: put `{ "<url>": { "title", "fetched_at", "http_status": 200 } }` in `.research/fetch-log.json` and run `npm run build`.
+
+**Write a rule for a promise.** Add a `rule` block (see `schema/politician.schema.json`). Each of the five statuses needs its own sentence that a reader could settle from the named record. If the City cannot do it alone, say so in `needsState`. If the record is a page that either says a thing or does not, also add `criteria` so the program checks it.
+
+**Bring a held-back item onto the site with a program check.** Add a `criteria` block to the item in `data/politicians/<id>.json` ([docs/auto-rating.md](docs/auto-rating.md) lists the sources and the fields). Run `npm run check:records`. If the source agrees with the item's status, the item appears. The public sources the rules can read: nyc.gov pages, NYC Open Data and NY Open Data (Socrata), Checkbook NYC, NYC Council Legistar, Congress.gov, MTA and NYCHA figures.
 
 **Change a status.** Edit `status`, `rationale` and `sources` on the item, then run the check. An item whose source disagrees with the new status is not shown.
 
@@ -125,7 +131,7 @@ Item fields:
 
 When the evidence is partial, use the lower status. The full text is on `/methodology/`. `data.json` keeps the stored values.
 
-Promise score (`src/score.js`, explained on `/methodology/#closed`; shown for closed records only): platform + promise items only, as of `reviewedThrough`. Done 1, Working on it 0.5, Stuck and Broken 0; Not started weighted by w = min(1, day of term / term length). score = 10 x (D + 0.5W) / (D + W + S + B + w x NS), one decimal. No score when fewer than 5 promises have a status other than Not started.
+The older weighted formulas in `src/score.js` (`promiseScore`, `stagedScore`) are kept for closed records and the review queue. The site shows `ruleScore` only.
 
 ## Weekly job and review queue
 

@@ -783,7 +783,7 @@
         "in_progress": "Booking or tracking is live for some inspections or as a pilot.",
         "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
         "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
-        "not_started": "No plan, funding or launch has been published.",
+        "not_started": "No booking or tracking tool has launched, even as a pilot.",
         "source": {
           "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-releases--block-by-block--the-housing-plan-for-a-n",
           "title": "Mayor Mamdani Releases “Block by Block: The Housing Plan for A New Era”"
@@ -1112,7 +1112,17 @@
           "title": "NYC Department of Finance: lien sales"
         },
         "setOn": "2026-12-21"
-      }
+      },
+      "history": [
+        {
+          "date": "2026-06-06",
+          "status": "in_progress"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "broken"
+        }
+      ]
     },
     {
       "id": "fare-free-buses",
@@ -1182,7 +1192,17 @@
         },
         "setOn": "2026-12-21",
         "needsState": "The buses are run by the MTA, a state authority. The City cannot remove the fare alone."
-      }
+      },
+      "history": [
+        {
+          "date": "2026-04-28",
+          "status": "not_started"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "stalled"
+        }
+      ]
     },
     {
       "id": "faster-buses",
@@ -3697,7 +3717,17 @@
         },
         "setOn": "2026-12-21",
         "needsState": "This needs action by New York State. The City cannot do it alone."
-      }
+      },
+      "history": [
+        {
+          "date": "2026-05-12",
+          "status": "stalled"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "stalled"
+        }
+      ]
     },
     {
       "id": "millionaire-tax-2-percent",
@@ -3767,7 +3797,17 @@
         },
         "setOn": "2026-12-21",
         "needsState": "This needs action by New York State. The City cannot do it alone."
-      }
+      },
+      "history": [
+        {
+          "date": "2026-05-12",
+          "status": "stalled"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "stalled"
+        }
+      ]
     },
     {
       "id": "procurement-reform-revenue",
@@ -3944,7 +3984,17 @@
           "title": "Transcript: Mayor Mamdani Holds Press Conference to Sign Intro 905-A"
         },
         "setOn": "2026-12-21"
-      }
+      },
+      "history": [
+        {
+          "date": "2026-06-06",
+          "status": "in_progress"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "kept"
+        }
+      ]
     },
     {
       "id": "rental-ripoff-23-actions",
@@ -3987,7 +4037,7 @@
       "rule": {
         "kind": "programme",
         "kept": "The City reports all 23 actions in the Rental Ripoff Report carried out.",
-        "in_progress": "The report is published and the City reports some actions carried out or under way.",
+        "in_progress": "The report is published and the City has not yet reported all 23 actions carried out.",
         "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
         "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
         "not_started": "No plan, funding or launch has been published.",
@@ -4210,7 +4260,7 @@
       "rule": {
         "kind": "target",
         "kept": "NYCHA reports 30 megawatts of rooftop solar installed.",
-        "in_progress": "The target is published and NYCHA reports some capacity installed or under contract.",
+        "in_progress": "The target is published and NYCHA has not yet reported it met.",
         "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
         "broken": "The target is lowered or dropped in an official statement.",
         "not_started": "No plan or count has been published.",
@@ -4450,12 +4500,12 @@
       "topics": [
         "justice"
       ],
-      "status": "in_progress",
+      "status": "stalled",
       "dates": {
         "promised": "2026-02-19",
-        "lastUpdated": "2026-02-19"
+        "lastUpdated": "2026-12-21"
       },
-      "rationale": "Plan issued Feb. 19, 2026 with spring 2026 shift deadline; no completion evidence found in the official releases reviewed.",
+      "rationale": "The February 19, 2026 plan said 12-hour shifts would end by spring 2026. No official record that they ended was found by December 21, 2026. The plan to end commingling is due by summer 2027.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/02/mayor-mamdani-provides-update-on-action-plan-for-jails--migrant-",
@@ -4478,16 +4528,26 @@
       "rule": {
         "kind": "programme",
         "kept": "The Department of Correction reports 12-hour shifts ended and publishes its plan to end commingling by summer 2027.",
-        "in_progress": "The 12-hour pilot is ended or ending and the commingling plan is not yet due.",
-        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "in_progress": "The City reports 12-hour shifts ended on time and the commingling plan is not yet due.",
+        "stalled": "The spring 2026 date for ending 12-hour shifts passed with no official record that they ended.",
         "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
         "not_started": "No plan, funding or launch has been published.",
         "source": {
           "url": "https://www.nyc.gov/mayors-office/news/2026/02/mayor-mamdani-provides-update-on-action-plan-for-jails--migrant-",
           "title": "Mayor Mamdani Provides Update on Action Plan for Jails, Migrant Shelters"
         },
-        "setOn": "2026-02-19"
-      }
+        "setOn": "2026-12-21"
+      },
+      "history": [
+        {
+          "date": "2026-02-19",
+          "status": "in_progress"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "stalled"
+        }
+      ]
     },
     {
       "id": "use-of-force-review",
@@ -5033,7 +5093,17 @@
         },
         "evidenceUrl": "https://rules.cityofnewyork.us/rule/junk-fees/",
         "cadence": "monthly"
-      }
+      },
+      "history": [
+        {
+          "date": "2026-07-10",
+          "status": "in_progress"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "in_progress"
+        }
+      ]
     },
     {
       "id": "power-act",
@@ -5098,7 +5168,17 @@
         },
         "evidenceUrl": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=8281387&GUID=0ED7DA7E-2B4A-4223-B0AF-BB232C59035C",
         "cadence": "yearly"
-      }
+      },
+      "history": [
+        {
+          "date": "2026-10-06",
+          "status": "not_started"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "kept"
+        }
+      ]
     },
     {
       "id": "open-small-business-reforms",
