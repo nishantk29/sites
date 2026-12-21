@@ -111,11 +111,11 @@ const numberIn = (el) => { const m = /-?\d+/.exec((el.textContent || '').replace
 const view = (r) => ({ left: r.left - window.scrollX, top: r.top - window.scrollY, width: r.width, height: r.height });
 
 // hints: { enter(el) -> zone | null, leave(id, el) -> zone | null, ghosts: [{ from, to, delay, back }], deal: bool,
-//          flip(el) -> bool, cards: selector the dealt cards share (default: all new cards) }
+//          flip(el, oldEl) -> bool }. Pass null (no move happened: a select tap, a resume, a lifted curtain) and nothing moves.
 // Call it right after the new screen is in the page; it waits a microtask so layout code queued by the build runs first.
-export function play(root, snap, hints = {}) {
+export function play(root, snap, hints) {
   settle();
-  if (!root || !snap || calm() || typeof root.animate !== 'function') return;
+  if (!hints || !root || !snap || calm() || typeof root.animate !== 'function') return;
   queueMicrotask(() => run(root, snap, hints));
 }
 
@@ -159,7 +159,10 @@ function run(root, snap, hints) {
 
 function fly(el, inv, { delay = 0, flip = false, fade = false } = {}) {
   // composite 'add' stacks the flight on the card's own resting transform (a lifted, selected card keeps its lift).
-  track(el.animate(frames(inv, { flip, fade }), { duration: DUR, delay, easing: EASE, fill: 'backwards', composite: 'add' }));
+  // Opacity is not added (it would brighten a dimmed card): a fade-in is its own plain animation.
+  const moves = frames(inv, { flip }).map(({ opacity, ...k }) => k);
+  track(el.animate(moves, { duration: DUR, delay, easing: EASE, fill: 'backwards', composite: 'add' }));
+  if (fade) track(el.animate([{ opacity: 0 }, { opacity: getComputedStyle(el).opacity }], { duration: Math.round(DUR * 0.6), delay, easing: EASE, fill: 'backwards' }));
 }
 
 // A copy that travels from `from` to `to` and fades (a face-down card, or a card leaving the table).

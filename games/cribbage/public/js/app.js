@@ -100,7 +100,7 @@ function dispatch(move) {
     const next = apply(g, move);
     session.lastMove = move.type === 'next' ? '' : describe(g, next, move, seat);
     session.game = next;
-    session.motion = motionFor(g, next, move, seat);
+    session.motion = motionFor(g, next, move, seat) || {};
     session.message = '';
     session.selected = [];
     session.reveal = false;
@@ -350,7 +350,7 @@ function playArea() {
   return h('section', { class: 'cb-play', 'aria-label': 'The play' },
     h('div', { class: 'cb-count' },
       h('span', { class: 'cb-count__label' }, 'Count'),
-      h('span', { class: 'cb-count__n', 'aria-live': 'polite', 'data-count': 'count' }, String(g.count)),
+      h('span', { class: 'cb-count__n', 'aria-live': 'polite' }, String(g.count)),
       h('span', { class: 'cb-count__max' }, `of ${LIMIT}`)),
     row,
     g.seq.length ? h('p', { class: 'cb-cap' }, solo() ? "Your cards sit high, the computer's sit low." : `${poss(0)} cards sit high, ${poss(1)} sit low.`) : null);
@@ -480,7 +480,7 @@ function show(name) {
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
   window.scrollTo(0, 0);
-  const hints = session?.motion || {};
+  const hints = session?.motion || null; // only a move animates
   if (session) session.motion = null;
   play(app, snap, hints);
 }

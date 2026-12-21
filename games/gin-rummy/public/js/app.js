@@ -98,7 +98,7 @@ function dispatch(move) {
     const text = said(g, move);
     const next = apply(g, move);
     session.game = next;
-    session.motion = motionFor(g, next, move);
+    session.motion = motionFor(g, next, move) || {};
     if (text) session.lastMove = text;
     if (move.type === 'nextHand') session.lastMove = '';
     session.message = '';
@@ -574,7 +574,7 @@ function show(name) {
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
   window.scrollTo(0, 0);
-  const hints = session?.motion || {};
+  const hints = session?.motion || null; // only a move animates
   if (session) session.motion = null;
   play(app, snap, hints);
 }

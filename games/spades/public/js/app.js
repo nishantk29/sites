@@ -87,7 +87,7 @@ function dispatch(move) {
     const next = apply(g, move);
     if (move.type === 'play' && next.lastTrick && next.lastTrick !== g.lastTrick) said += ` ${session.names[next.lastTrick.winner]} took the trick.`;
     session.game = next;
-    session.motion = motionFor(g, next, move);
+    session.motion = motionFor(g, next, move) || {};
     session.lastMove = said;
     session.message = '';
     session.selected = null;
@@ -444,7 +444,7 @@ function show(name) {
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
   window.scrollTo(0, 0);
-  const hints = session?.motion || {};
+  const hints = session?.motion || null; // only a move animates
   if (session) session.motion = null;
   play(app, snap, hints);
 }

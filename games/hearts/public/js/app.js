@@ -88,7 +88,7 @@ function dispatch(move) {
   try {
     const before = session.game;
     session.game = apply(before, move);
-    session.motion = motionFor(before, session.game, move);
+    session.motion = motionFor(before, session.game, move) || {};
     session.lastMove = describe(before, session.game, move);
     if (before.phase === 'pass' && session.game.phase === 'play') {
       const got = session.game.received?.[0];
@@ -418,7 +418,7 @@ function resultScreen() {
 function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
   const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
-  const hints = session?.motion || {};
+  const hints = session?.motion || null; // only a move animates
   if (session) session.motion = null;
   const snap = snapshot(app);
   app.replaceChildren(build());

@@ -3,8 +3,9 @@
 // so every game's emblem belongs to the family. The outer group is .f-mascot__body, so a tap wiggles it (home.js).
 // Source of truth: packages/game-kit/emblem.js. `npm run sync-kit` copies it to each template game's public/js/emblem.js.
 
-const INK = 'currentColor';
-// Cards stay light paper in dark mode too (they sit on the accent, whose ink is the outline).
+// Cards are objects with their own look: dark ink on light paper on every accent and in both themes (an accent whose own
+// text is white, such as Eights Wild's, would otherwise draw white lines on white cards).
+const INK = 'var(--f-emblem-ink, #1B1A17)';
 const PAPER = 'var(--f-emblem-paper, #FBF8F1)';
 const SW = 2.5;
 

@@ -67,7 +67,7 @@ function dispatch(move) {
     const playedCard = move.type === 'play' ? session.game.hands[session.game.turn].find((c) => c.id === move.id) : null;
     const before = session.game;
     session.game = apply(session.game, move);
-    session.motion = motionFor(before, session.game, move);
+    session.motion = motionFor(before, session.game, move) || {};
     session.lastMove = move.type === 'play'
       ? `${who} played the ${cardName(playedCard)}${playedCard.rank === '8' ? ` and named ${SUIT_WORD[move.suit]}` : ''}.`
       : move.type === 'draw' ? `${who} drew a card.` : move.type === 'pass' ? `${who} passed.` : '';
@@ -389,7 +389,7 @@ function resultScreen() {
 function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
   const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
-  const hints = session?.motion || {};
+  const hints = session?.motion || null; // only a move animates
   if (session) session.motion = null;
   const snap = snapshot(app);
   app.replaceChildren(build());
