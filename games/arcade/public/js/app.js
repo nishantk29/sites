@@ -1,6 +1,5 @@
 // Arcade shell: the home grid, one setup step per game, the play screen, and the offline status line.
 // Games live in js/games/<id>.js and are listed once in js/registry.js. Everything is saved on this device only.
-import { homeHtml } from './home.js';
 import { savedGame, backStack, guardLeave, mountMenu } from './play.js';
 import { GAMES, byId } from './registry.js';
 import { db, makeAudio, createLoop, calmMotion, levelProgress, LEVELS, W, H } from './engine.js';
@@ -49,16 +48,14 @@ function home() {
       h('button', { type: 'button', class: 'f-btn f-btn--primary', 'data-play': d.id, onclick: () => openGame(d.id) }, `Play ${d.name}`),
       h('details', { class: 'ar-how' }, h('summary', {}, 'How to play'), h('div', { 'data-how': d.id })));
   }));
-  const lastDef = byId(last) || GAMES[0];
-  const hero = document.adoptNode(new DOMParser().parseFromString(homeHtml({
-    title: 'Arcade',
-    tagline: 'Original arcade games. Saved on this device, so they play with no signal.',
-    players: '',
-    primary: { label: `${last ? 'Continue with' : 'Play'} ${lastDef.name}`, act: 'continue' },
-  }), 'text/html').body.firstElementChild);
-  hero.querySelector('[data-act="continue"]').addEventListener('click', () => openGame(lastDef.id));
-  hero.querySelector('.f-home__actions').after(status, h('div', { class: 'ar-update', id: 'ar-update', hidden: true }));
-  const main = h('div', { class: 'ar-home' }, hero, grid);
+  // A compact head, not the kit's hero card: on a phone the hero and its Play button (the same game as the first tile)
+  // pushed every game below the fold. Asked for on 2026-12-21: a title and the offline badge, then the games
+  // (a design-standard exception for home-template, pending the owner's approval in its PR).
+  const hero = h('header', { class: 'ar-head', id: 'main-head' },
+    h('h1', { class: 'ar-head__title' }, 'Arcade'),
+    h('p', { class: 'ar-head__tag' }, 'Original games, saved on this device.'),
+    status, h('div', { class: 'ar-update', id: 'ar-update', hidden: true }));
+  const main = h('main', { class: 'ar-home', id: 'main', tabindex: '-1' }, hero, grid);
   main.querySelectorAll('details.ar-how').forEach((d) => d.addEventListener('toggle', async () => {
     const box = d.querySelector('[data-how]');
     if (!d.open || box.childElementCount) return;
