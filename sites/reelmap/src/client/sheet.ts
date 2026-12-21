@@ -6,13 +6,12 @@ export interface Sheet {
   el: HTMLDialogElement;
   body: HTMLElement;
   close(): void;
-  setTitle(text: string): void;
 }
 
 export function openSheet(title: string, build: (body: HTMLElement, sheet: Sheet) => void, opts: { size?: 'medium' | 'wide'; testid?: string; onClose?: () => void } = {}): Sheet {
   const titleId = nextId('sheet-title');
   const body = h('div', { class: 'sheet-body' });
-  const closeBtn = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close' }, icon('close'));
+  const closeBtn = h('button', { class: 'close', type: 'button', 'aria-label': 'Close' }, icon('close'));
   const el = h(
     'dialog',
     { class: ['sheet', opts.size && `sheet-${opts.size}`], 'aria-labelledby': titleId, 'data-testid': opts.testid ?? null },
@@ -25,7 +24,6 @@ export function openSheet(title: string, build: (body: HTMLElement, sheet: Sheet
     close() {
       if (el.open) el.close();
     },
-    setTitle() {},
   };
   closeBtn.addEventListener('click', () => sheet.close());
   // Clicking the backdrop (the dialog box itself, outside the content) closes it.
@@ -36,8 +34,6 @@ export function openSheet(title: string, build: (body: HTMLElement, sheet: Sheet
     opts.onClose?.();
     el.remove();
   });
-  const heading = el.querySelector('.sheet-title') as HTMLElement;
-  sheet.setTitle = (text) => (heading.textContent = text);
   build(body, sheet);
   document.body.append(el);
   el.showModal();

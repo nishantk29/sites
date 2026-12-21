@@ -2,16 +2,17 @@ import { api, ApiError, getMode, visitorCountry } from '../api';
 import { countryName, flag } from '../countries';
 import { announce, clear, h, type Child } from '../dom';
 import { icon } from '../icons';
-import { backdrop, poster, providerLogo } from '../poster';
-import { navigate, setParam } from '../router';
+import { poster, providerLogo } from '../poster';
+import { navigate } from '../router';
 import { searchBox } from '../search';
-import { setTip, withTooltip } from '../tooltip';
 import { onChange, prefs } from '../store';
 import { openServicesSheet } from '../services-sheet';
 import { openWatchSheet } from '../watch-sheet';
-import { panes, recentSection } from './panes';
-import { countryMatcher, groupAvailability, regionSummary, type ServiceGroup } from '../../shared/availability';
+import { recentSection } from './grid';
+import { countryMatcher, groupAvailability, type ServiceGroup } from '../../shared/availability';
+import { otherServices, pickWatch, type WatchPick } from '../../shared/pick';
 import { OFFER_LABELS, OFFER_TYPES, type OfferType, type TitleDetail } from '../../shared/types';
+import { manualSteps } from '../../shared/watch';
 
 const CHIP_LIMIT = 16;
 
@@ -23,49 +24,56 @@ function metaLine(d: TitleDetail): string {
     parts.push(hrs ? `${hrs} h ${d.runtime % 60} min` : `${d.runtime} min`);
   }
   if (d.type === 'tv' && d.seasons) parts.push(`${d.seasons} season${d.seasons === 1 ? '' : 's'}`);
-  if (d.type === 'tv' && d.runtime) parts.push(`${d.runtime} min episodes`);
   return parts.join(' · ');
 }
 
-/** Copy link and Share (only where the browser can share) under the title. */
-function shareActions(title: string): HTMLElement {
+/** One button: the system share sheet where there is one, otherwise it copies the link. */
+function shareButton(title: string): HTMLElement {
+  const label = h('span', null, 'Share');
   let reset = 0;
-  const copy = withTooltip(h('button', { class: 'nk-btn nk-btn--secondary btn-icon', type: 'button', 'aria-label': 'Copy link', 'data-testid': 'copy-link' }, icon('link')));
-  copy.addEventListener('click', async () => {
-    let msg = 'Copied';
-    try {
-      await navigator.clipboard.writeText(location.href);
-    } catch {
-      msg = "Couldn't copy. Select the link and copy it.";
-    }
-    setTip(copy, msg);
+  const say = (msg: string) => {
+    label.textContent = msg;
     announce(msg);
     window.clearTimeout(reset);
-    reset = window.setTimeout(() => setTip(copy, null), 2000);
-  });
-  const canShare = typeof navigator.share === 'function';
-  const share = canShare ? withTooltip(h('button', { class: 'nk-btn nk-btn--secondary btn-icon', type: 'button', 'aria-label': 'Share', 'data-testid': 'share' }, icon('share'))) : null;
-  share?.addEventListener('click', () => {
-    navigator.share({ title, url: location.href }).catch(() => {});
-  });
-  return h('div', { class: 'share-actions' }, copy, share);
+    reset = window.setTimeout(() => (label.textContent = 'Share'), 2000);
+  };
+  return h(
+    'button',
+    {
+      class: 'quiet',
+      type: 'button',
+      'data-testid': 'share',
+      onclick: async () => {
+        if (typeof navigator.share === 'function') {
+          navigator.share({ title, url: location.href }).catch(() => {});
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(location.href);
+          say('Link copied');
+        } catch {
+          say("Couldn't copy the link");
+        }
+      },
+    },
+    icon('share'),
+    label,
+  );
 }
 
 function skeleton(): HTMLElement {
   return h(
     'div',
-    { 'aria-hidden': 'true' },
-    panes(
-      [h('span', { class: 'sk sk-media' }), h('span', { class: 'sk sk-h1' }), h('span', { class: 'sk-lines' }, h('span', { class: 'sk sk-line' }), h('span', { class: 'sk sk-line' }), h('span', { class: 'sk sk-line short' }))],
-      [h('span', { class: 'sk sk-h2' }), h('span', { class: 'sk sk-panel' }), h('span', { class: 'sk sk-panel' })],
-      'title-panes',
-    ),
+    { class: 'wrap title-layout', 'aria-hidden': 'true' },
+    h('span', { class: 'sk sk-art title-art' }),
+    h('div', { class: 'title-head' }, h('span', { class: 'sk sk-h1' }), h('span', { class: 'sk sk-line short' })),
+    h('div', { class: 'title-watch' }, h('span', { class: 'sk sk-panel' })),
   );
 }
 
-/** A failed title load: what happened and the next step, with recent titles beside it. */
+/** A failed title load: what happened and the next step, with recent titles under it. */
 function message(heading: string, text: string, action: Child): HTMLElement {
-  return panes([h('div', { class: 'msg', role: 'alert' }, h('h1', { class: 'page-h', tabindex: -1 }, heading), h('p', { class: 'lede' }, text), h('p', null, action))], [recentSection()]);
+  return h('div', { class: 'wrap home' }, h('div', { class: 'home-lead msg', role: 'alert' }, h('h1', { class: 'page-h', tabindex: -1 }, heading), h('p', { class: 'lede' }, text), h('p', null, action)), recentSection());
 }
 
 export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number): () => void {
@@ -73,7 +81,7 @@ export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number)
   const top = h(
     'div',
     { class: 'wrap title-top' },
-    h('a', { class: 'back', href: '/' }, icon('back'), 'Back to search'),
+    h('a', { class: 'back', href: '/', 'aria-label': 'Back to search' }, icon('back')),
     searchBox({
       compact: true,
       onPick: (it) => {
@@ -94,7 +102,7 @@ export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number)
       .title(type, id, ctrl.signal)
       .then((d) => {
         body.removeAttribute('aria-busy');
-        document.title = `${d.title}${d.year ? ` (${d.year})` : ''} · Where to watch · Reelmap`;
+        document.title = `${d.title}${d.year ? ` (${d.year})` : ''} · Reelmap`;
         prefs.addRecent({ id: d.id, type: d.type, title: d.title, year: d.year, poster: d.poster, overview: '' });
         off = mount(body, d);
       })
@@ -119,134 +127,111 @@ export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number)
 
 function mount(root: HTMLElement, d: TitleDetail): () => void {
   const live = getMode() === 'live';
-  const params = new URLSearchParams(location.search);
-  const available = d.regions.map((r) => r.cc).sort((a, b) => countryName(a).localeCompare(countryName(b)));
-  const pickDefault = (): string | null => {
-    for (const c of [params.get('in')?.toUpperCase(), prefs.region(), visitorCountry(), 'US', 'GB']) if (c && available.includes(c)) return c;
-    return available[0] ?? null;
-  };
-
+  const available = d.regions.map((r) => r.cc);
   const state = {
     types: new Set<OfferType>(),
     onlyMine: prefs.onlyMine(),
     query: '',
-    region: pickDefault(),
     mine: prefs.myServices(),
   };
+  const ctx = () => ({ mine: state.mine, home: visitorCountry(), preferred: prefs.region() });
+  const watch = (p: { provider: { id: number }; cc: string }) => openWatchSheet({ detail: d, providerId: p.provider.id, cc: p.cc });
+  const via = (p: WatchPick) => (p.needsVpn ? `${p.provider.name} via ${countryName(p.cc)}` : p.provider.name);
 
-  /* ---------- lead: picture, title, overview ---------- */
-  const picture =
-    d.backdrop || !d.poster
-      ? backdrop(d.title, d.backdrop)
-      : h('div', { class: 'lead-poster' }, poster({ title: d.title, year: d.year, type: d.type, path: d.poster, sizes: '12rem', eager: true }));
+  /* ---------- head ---------- */
+  const art = h('div', { class: 'title-art' }, poster({ title: d.title, year: d.year, type: d.type, path: d.poster, sizes: '(min-width: 60rem) 16rem, 6rem', eager: true }));
   const head = h(
     'div',
     { class: 'title-head' },
     h('h1', { class: 'page-h title-h', tabindex: -1, 'data-testid': 'title-heading' }, d.title),
     h('p', { class: 'title-meta tnum' }, metaLine(d)),
-    d.genres.length ? h('p', { class: 'genres' }, d.genres.join(', ')) : null,
-    shareActions(d.title),
   );
   const about = h(
     'div',
-    { class: 'overview' },
+    { class: 'title-about' },
     d.tagline ? h('p', { class: 'tagline' }, d.tagline) : null,
-    h('p', null, d.overview || 'No overview yet.'),
+    h('p', { class: 'overview' }, d.overview || 'No overview yet.'),
+    d.genres.length ? h('p', { class: 'genres' }, d.genres.join(', ')) : null,
+    shareButton(d.title),
   );
-  const lead: Child[] = [picture, head, about];
 
-  if (!d.regions.length) {
-    clear(
-      root,
-      panes(
-        lead,
-        [
-          h(
-            'section',
-            { class: 'block', 'aria-labelledby': 'where-h' },
-            h('h2', { id: 'where-h', class: 'section-h' }, 'Where to watch'),
-            h('p', { class: 'empty' }, 'No country lists this title on a streaming, rental or store service yet. New releases often appear a few weeks after cinemas.'),
-            jwLine(null),
-          ),
-        ],
-        'title-panes',
-      ),
+  /* ---------- the watch action ---------- */
+  const watchCard = h('section', { class: 'title-watch watch-card', 'aria-labelledby': 'watch-h', 'data-testid': 'watch-card' });
+  const altRow = (p: WatchPick, note: string) =>
+    h(
+      'li',
+      { class: 'alt' },
+      providerLogo(p.provider.name, p.provider.logo, live),
+      h('span', { class: 'alt-text' }, h('span', { class: 'alt-name' }, via(p)), h('span', { class: 'alt-note' }, note)),
+      h('button', { class: 'nk-btn nk-btn--secondary', type: 'button', 'aria-label': `Watch on ${via(p)}`, onclick: () => watch(p) }, 'Watch'),
     );
-    return () => {};
-  }
+  const countries = (n: number) => `${n} ${n === 1 ? 'country' : 'countries'}`;
 
-  /* ---------- region panel ---------- */
-  const regionSelect = h(
-    'select',
-    { id: 'region-select', class: 'select', 'data-testid': 'region-select' },
-    available.map((cc) => h('option', { value: cc }, `${flag(cc)} ${countryName(cc)}`)),
-  );
-  const regionList = h('div', { class: 'region-list', 'aria-live': 'polite' });
-  const regionPanel = h(
-    'section',
-    { class: 'panel region-panel', id: 'region', 'aria-labelledby': 'region-h', 'data-testid': 'region-panel' },
-    h('h2', { id: 'region-h', class: 'panel-h' }, h('label', { for: 'region-select' }, 'Watch from')),
-    regionSelect,
-    regionList,
-  );
-  regionSelect.addEventListener('change', () => setRegion(regionSelect.value, false));
-
-  const setRegion = (cc: string, scroll: boolean) => {
-    state.region = cc;
-    regionSelect.value = cc;
-    prefs.setRegion(cc);
-    setParam('in', cc);
-    renderRegion();
-    if (scroll) {
-      regionPanel.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      regionSelect.focus({ preventScroll: true });
+  const renderWatch = () => {
+    const heading = (text: string) => h('h2', { id: 'watch-h', class: 'watch-h' }, text);
+    if (!d.regions.length) {
+      clear(watchCard, heading('Not streaming yet'), h('p', { class: 'watch-note', 'data-testid': 'watch-none' }, 'No country lists this title on a streaming, rental or store service yet. New releases often appear a few weeks after cinemas.'));
+      return;
+    }
+    const picks = pickWatch(d, ctx());
+    if (picks.length) {
+      const best = picks[0]!;
+      const name = countryName(best.cc);
+      clear(
+        watchCard,
+        h(
+          'p',
+          { class: 'watch-where' },
+          providerLogo(best.provider.name, best.provider.logo, live),
+          h(
+            'span',
+            null,
+            h('span', { id: 'watch-h', class: 'watch-h' }, best.needsVpn ? `${best.provider.name} has it in ${name}` : `${best.provider.name} has it where you are`),
+            h('span', { class: 'watch-type' }, `${flag(best.cc)} ${name} · ${best.type === 'stream' ? 'In your subscription' : OFFER_LABELS[best.type]}`),
+          ),
+        ),
+        h(
+          'button',
+          { class: 'nk-btn nk-btn--primary watch-cta', type: 'button', 'data-testid': 'watch-primary', 'aria-haspopup': 'dialog', onclick: () => watch(best) },
+          icon('play'),
+          h('span', null, `Watch on ${via(best)}`),
+        ),
+        h('ol', { class: 'watch-steps', 'data-testid': 'watch-steps' }, manualSteps(prefs.vpn(), name, best.provider.name, best.needsVpn).map((s) => h('li', null, s))),
+        picks.length > 1
+          ? h(
+              'div',
+              { class: 'alts' },
+              h('h3', { class: 'alts-h' }, 'Also on your services'),
+              h('ul', { class: 'alt-list', 'data-testid': 'watch-alts' }, picks.slice(1).map((p) => altRow(p, countries(p.countries.length)))),
+            )
+          : null,
+      );
+      return;
+    }
+    const others = otherServices(d, ctx());
+    const list = others.length
+      ? h('div', { class: 'alts' }, h('h3', { class: 'alts-h' }, 'Services that have it'), h('ul', { class: 'alt-list', 'data-testid': 'watch-alts' }, others.map((p) => altRow(p, countries(p.countries.length)))))
+      : h('p', { class: 'watch-note' }, 'No subscription service lists it. The list below has the places to rent or buy it.');
+    if (!state.mine.size) {
+      clear(
+        watchCard,
+        heading('Which services do you pay for?'),
+        h('p', { class: 'watch-note' }, 'Tick them once and Reelmap picks the service and country for you.'),
+        h('button', { class: 'nk-btn nk-btn--primary watch-cta', type: 'button', 'data-testid': 'watch-setup', 'aria-haspopup': 'dialog', onclick: () => openServicesSheet(Object.values(d.providers)) }, 'Pick my services'),
+        list,
+      );
+    } else {
+      clear(
+        watchCard,
+        heading('None of your services has this'),
+        h('p', { class: 'watch-note', 'data-testid': 'watch-none' }, 'It is not in any of your subscriptions, in any country.'),
+        list,
+        h('p', null, h('button', { class: 'quiet', type: 'button', 'aria-haspopup': 'dialog', onclick: () => openServicesSheet(Object.values(d.providers)) }, 'Change my services')),
+      );
     }
   };
 
-  const renderRegion = () => {
-    const cc = state.region;
-    if (!cc) return clear(regionList, h('p', { class: 'empty' }, 'Pick a country.'));
-    regionSelect.value = cc;
-    const sum = regionSummary(d, cc, state.mine, state.types);
-    const name = countryName(cc);
-    clear(
-      regionList,
-      sum.entries.length
-        ? h(
-            'ul',
-            { class: 'region-entries' },
-            sum.entries.map((e, i) =>
-              h(
-                'li',
-                { class: ['region-entry', e.mine && 'is-mine'] },
-                providerLogo(e.provider.name, e.provider.logo, live),
-                h(
-                  'span',
-                  { class: 'region-entry-text' },
-                  h('span', { class: 'svc-name' }, e.provider.name, e.mine ? h('span', { class: 'mine-tag' }, 'Yours') : null),
-                  h('span', { class: 'svc-types' }, e.types.map((t) => OFFER_LABELS[t]).join(', ')),
-                ),
-                h(
-                  'button',
-                  {
-                    class: ['nk-btn', i === 0 ? 'nk-btn--primary' : 'nk-btn--secondary'],
-                    type: 'button',
-                    'data-testid': i === 0 ? 'watch-primary' : null,
-                    'aria-label': `Watch it on ${e.provider.name} from ${name}`,
-                    onclick: () => openWatchSheet({ detail: d, providerId: e.provider.id, cc }),
-                  },
-                  icon('play'),
-                  'Watch it',
-                ),
-              ),
-            ),
-          )
-        : h('p', { class: 'empty' }, state.types.size ? `Nothing in ${name} for the selected types. Clear the type filters to see more.` : `Nothing listed in ${name}. Pick another country.`),
-      sum.link ? h('p', { class: 'small more' }, h('a', { href: sum.link, rel: 'noopener', target: '_blank' }, `More options in ${name}`, icon('external', 'icon icon-inline'))) : null,
-    );
-  };
-
-  /* ---------- availability ---------- */
+  /* ---------- every service and country ---------- */
   const typeGroup = h('div', { class: 'chips', role: 'group', 'aria-label': 'Offer types' });
   const mineBtn = h('button', { class: 'chip chip-toggle', type: 'button', 'data-testid': 'only-mine', 'aria-pressed': String(state.onlyMine) }, icon('check', 'icon chip-check'), 'Only my services');
   const countryInput = h('input', {
@@ -260,7 +245,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
     'data-testid': 'country-filter',
   });
   const countryHint = h('div', { class: 'country-hint' });
-  const summary = h('p', { class: 'summary tnum', 'aria-live': 'polite', 'data-testid': 'summary' });
+  const summary = h('span', { class: 'summary tnum', 'data-testid': 'summary' });
   const cards = h('ul', { class: 'services', 'data-testid': 'services' });
 
   mineBtn.addEventListener('click', () => {
@@ -270,7 +255,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
     }
     state.onlyMine = !state.onlyMine;
     prefs.setOnlyMine(state.onlyMine);
-    renderAll();
+    renderList();
   });
   let qTimer = 0;
   countryInput.addEventListener('input', () => {
@@ -281,14 +266,13 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
     }, 120);
   });
 
-  const availability = h(
-    'section',
-    { class: 'availability', 'aria-labelledby': 'avail-h' },
-    h('div', { class: 'avail-head' }, h('h2', { id: 'avail-h', class: 'section-h' }, 'By service'), summary),
+  const everything = h(
+    'details',
+    { class: 'title-all everything', 'data-testid': 'everything' },
+    h('summary', { class: 'everything-sum' }, h('span', { class: 'everything-h' }, 'Every service and country'), summary, icon('chevron', 'icon everything-icon')),
     h('div', { class: 'toolbar' }, typeGroup, h('div', { class: 'toolbar-row' }, mineBtn, h('label', { class: 'nk-search__field country-field' }, icon('globe', 'icon nk-search__icon'), countryInput))),
     countryHint,
     cards,
-    jwLine(null),
   );
 
   // A type with nothing in it gets no chip (unless it is still switched on, so it can be switched off).
@@ -306,7 +290,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
             onclick: () => {
               if (state.types.has(t)) state.types.delete(t);
               else state.types.add(t);
-              renderAll();
+              renderList();
               (typeGroup.querySelector(`[data-type="${t}"]`) as HTMLElement | null)?.focus();
             },
           },
@@ -322,7 +306,6 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
 
   const card = (g: ServiceGroup) => {
     const pid = g.provider.id;
-    const firstCc = state.region && g.countries.includes(state.region) ? state.region : g.countries[0]!;
     return h(
       'li',
       { class: ['service', g.mine && 'is-mine'], 'data-provider': String(pid) },
@@ -331,7 +314,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
         { class: 'service-head' },
         providerLogo(g.provider.name, g.provider.logo, live),
         h('h3', { class: 'svc-name' }, g.provider.name, g.mine ? h('span', { class: 'mine-tag' }, 'Yours') : null),
-        h('span', { class: 'svc-count tnum' }, `${g.countries.length} ${g.countries.length === 1 ? 'country' : 'countries'}`),
+        h('span', { class: 'svc-count tnum' }, countries(g.countries.length)),
       ),
       OFFER_TYPES.filter((t) => g.byType[t]?.length).map((t) => {
         const list = g.byType[t]!;
@@ -351,38 +334,16 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
                 null,
                 h(
                   'button',
-                  {
-                    class: ['cc', cc === state.region && 'is-here'],
-                    type: 'button',
-                    title: countryName(cc),
-                    'aria-label': `${countryName(cc)}: watch on ${g.provider.name}`,
-                    onclick: () => openWatchSheet({ detail: d, providerId: pid, cc }),
-                  },
+                  { class: 'cc', type: 'button', title: countryName(cc), 'aria-label': `${countryName(cc)}: watch on ${g.provider.name}`, onclick: () => openWatchSheet({ detail: d, providerId: pid, cc }) },
                   h('span', { class: 'flag', 'aria-hidden': 'true' }, flag(cc)),
                   h('span', { class: 'cc-code' }, cc),
                 ),
               ),
             ),
-            open
-              ? null
-              : h(
-                  'li',
-                  null,
-                  h('button', { class: 'nk-btn nk-btn--secondary cc-more', type: 'button', onclick: () => { expanded.add(key); renderList(); } }, `Show ${list.length - CHIP_LIMIT} more`),
-                ),
+            open ? null : h('li', null, h('button', { class: 'cc cc-more', type: 'button', onclick: () => { expanded.add(key); renderList(); } }, `${list.length - CHIP_LIMIT} more`)),
           ),
         );
       }),
-      h(
-        'div',
-        { class: 'service-foot' },
-        h(
-          'button',
-          { class: 'nk-btn nk-btn--secondary', type: 'button', onclick: () => openWatchSheet({ detail: d, providerId: pid, cc: firstCc }) },
-          icon('play'),
-          `Watch it from ${countryName(firstCc)}`,
-        ),
-      ),
     );
   };
 
@@ -391,30 +352,18 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
     renderTypes(r.counts);
     mineBtn.setAttribute('aria-pressed', String(state.onlyMine));
     const n = r.groups.length;
-    summary.textContent = n ? `${n} ${n === 1 ? 'service' : 'services'} in ${r.countryCount} ${r.countryCount === 1 ? 'country' : 'countries'}` : 'No matches';
-
-    // Country search: when the text points at one country, offer its region view.
+    summary.textContent = n ? `${n} ${n === 1 ? 'service' : 'services'}, ${countries(r.countryCount)}` : 'No matches';
     clear(countryHint);
-    if (state.query) {
-      const match = countryMatcher(state.query, countryName);
-      const hits = available.filter(match);
-      if (hits.length === 1 || (hits.length > 1 && hits.some((c) => c.toLowerCase() === state.query.toLowerCase()))) {
-        const cc = hits.length === 1 ? hits[0]! : hits.find((c) => c.toLowerCase() === state.query.toLowerCase())!;
-        countryHint.append(
-          h('button', { class: 'nk-btn nk-btn--secondary', type: 'button', 'data-testid': 'country-jump', onclick: () => setRegion(cc, true) }, `See everything from ${countryName(cc)}`, icon('chevron')),
-        );
-      } else if (!hits.length) {
-        countryHint.append(h('p', { class: 'empty' }, `No country matching "${state.query}" carries this title.`));
-      }
+    if (state.query && !available.some(countryMatcher(state.query, countryName))) {
+      countryHint.append(h('p', { class: 'empty' }, `No country matching "${state.query}" has this title.`));
     }
-
     if (!n) {
       clear(
         cards,
         h(
           'li',
           { class: 'empty-card' },
-          h('p', null, state.onlyMine ? 'None of your services carry this title with these filters.' : 'No services match these filters.'),
+          h('p', null, state.onlyMine ? 'None of your services has this title with these filters.' : 'No services match these filters.'),
           h(
             'button',
             {
@@ -426,7 +375,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
                 prefs.setOnlyMine(false);
                 state.query = '';
                 countryInput.value = '';
-                renderAll();
+                renderList();
               },
             },
             'Clear filters',
@@ -436,31 +385,39 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
     } else clear(cards, r.groups.map(card));
   };
 
-  const renderAll = () => {
+  clear(
+    root,
+    h(
+      'div',
+      { class: 'wrap title-layout' },
+      art,
+      head,
+      watchCard,
+      about,
+      d.regions.length ? everything : null,
+      h(
+        'p',
+        { class: 'title-all small jw' },
+        'Streaming data from ',
+        h('a', { href: 'https://www.justwatch.com', rel: 'noopener', target: '_blank' }, 'JustWatch'),
+        ' via TMDB. Catalogs change often.',
+      ),
+    ),
+  );
+  renderWatch();
+  if (d.regions.length) {
     renderList();
-    renderRegion();
-  };
-
-  clear(root, panes([...lead, regionPanel], [availability], 'title-panes'));
-  renderAll();
+    // With nothing of yours to lead with, the full list is the page.
+    if (!pickWatch(d, ctx()).length) everything.open = true;
+  }
   announce(`${d.title} loaded.`);
 
   return onChange((name) => {
     if (name === 'services') {
       state.mine = prefs.myServices();
       if (!state.mine.size) state.onlyMine = false;
-      renderAll();
-    }
+      renderWatch();
+      if (d.regions.length) renderList();
+    } else if (name === 'vpn' || name === 'region') renderWatch();
   });
-}
-
-function jwLine(link: string | null): HTMLElement {
-  return h(
-    'p',
-    { class: 'small jw' },
-    'Streaming data from ',
-    h('a', { href: 'https://www.justwatch.com', rel: 'noopener', target: '_blank' }, 'JustWatch'),
-    ' via TMDB. Catalogs change often.',
-    link ? [' ', h('a', { href: link, rel: 'noopener', target: '_blank' }, 'More options')] : null,
-  );
 }
