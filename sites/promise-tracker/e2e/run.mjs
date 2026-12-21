@@ -37,7 +37,7 @@ const MEASURE = () => {
     const px = parseFloat(getComputedStyle(el).fontSize);
     if (px < 14.9) small.push(`${px}px "${n.textContent.trim().slice(0, 30)}"`);
   }
-  const taps = [...document.querySelectorAll('header a, header button, nav a, button, input[type=radio], .rc-row__title a')].filter(vis)
+  const taps = [...document.querySelectorAll('header a, header button, nav a, button, input[type=radio], .rc-row__link')].filter(vis)
     .map((e) => { const r = (e.matches('input') ? e.closest('label') || e : e).getBoundingClientRect(); return { h: r.height, w: r.width, t: (e.textContent || e.value || e.className).trim().slice(0, 24) }; })
     .filter((r) => r.h < 43.5).map((r) => `${Math.round(r.h)}px "${r.t}"`);
   const wide = [...document.body.querySelectorAll('*')].filter((e) => vis(e) && e.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map((e) => `${e.tagName.toLowerCase()}.${e.className}`);
@@ -69,8 +69,9 @@ try {
           assert(res.status() === 200, `status ${res.status()}`);
           await page.evaluate(() => document.fonts.ready);
           const m = await page.evaluate(MEASURE);
+          const seen = [...errors]; // read before the screenshot: WebKit's screenshot adds a style element, which the page's CSP refuses and logs
           await page.screenshot({ path: join(SHOTS, `${name}-${tag}.png`), fullPage: true });
-          assert(errors.length === 0, `console errors: ${errors.join(' | ')}`);
+          assert(seen.length === 0, `console errors: ${seen.join(' | ')}`);
           assert(m.sw <= m.cw, `sideways scroll ${m.sw} > ${m.cw}: ${m.wide.join(', ')}`);
           assert(m.small.length === 0, `text under 15px: ${m.small.join(', ')}`);
           assert(m.taps.length === 0, `tap targets under 44px: ${m.taps.join(', ')}`);
@@ -84,14 +85,15 @@ try {
       if (width === 390) {
         await check(`home lists the ${shown.length} checked items and none held back (${tag})`, async () => {
           await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-          const ids = await page.$$eval('.rc-row', (els) => els.map((e) => e.id));
-          assert(ids.length === shown.length, `rows ${ids.length}, expected ${shown.length}`);
-          assert(!ids.includes(hidden.id), 'a held-back item is listed');
+          const hrefs = await page.$$eval('.rc-ledger:first-of-type .rc-row__link', (els) => els.map((e) => e.getAttribute('href')));
+          const mine = hrefs.filter((h) => h.startsWith(`/${person.id}/`));
+          assert(mine.length === shown.length, `rows ${mine.length}, expected ${shown.length}`);
+          assert(!(await page.content()).includes(`/${hidden.id}/`), 'a held-back item is linked');
           assert((await page.goto(BASE + `/${person.id}/${hidden.id}/`)).status() === 404, 'held-back item has a page');
         });
         await check(`a row opens its item page and Back returns to the list (${tag})`, async () => {
           await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-          await page.locator('.rc-row__title a').first().click();
+          await page.locator('.rc-row__link').first().click();
           await page.waitForURL(new RegExp(`/${person.id}/[^/]+/$`));
           assert((await page.locator('h1').innerText()).length > 5, 'item page has no heading');
           await page.goBack();

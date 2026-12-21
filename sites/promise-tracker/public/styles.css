@@ -53,7 +53,7 @@ h1.rc-who__name { font-size: var(--fs-title1); line-height: var(--lh-title1); le
 
 /* Facts: label and value on one line, ruled */
 .rc-facts { margin: 0; display: grid; border-top: 1px solid var(--rule); }
-.rc-facts > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); font-size: var(--fs-sub); }
+.rc-facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); font-size: var(--fs-sub); }
 .rc-facts dt { color: var(--ink-3); }
 .rc-facts dd { margin: 0; font-weight: var(--w-label); font-variant-numeric: tabular-nums; }
 
