@@ -29,7 +29,8 @@
 
 /* the shared top bar, in this site's hand: a thin rule under it and the name in the serif */
 .nk-top{border-bottom-width:1px;border-bottom-color:var(--rule)}
-.nk-top__name{font-family:var(--font-display);font-weight:600}
+/* The shared top bar keeps the family wordmark, so the logo reads the same on every site. */
+.nk-top__name{font-family:"Geist",system-ui,sans-serif;font-weight:700}
 .nk-foot{border-top-color:var(--rule)}
 
 .page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--s4);padding-bottom:var(--page-bottom)}
