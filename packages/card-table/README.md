@@ -17,6 +17,7 @@ Step 1 of the card games. Property Deal is the first game to use it; syncing int
 | `scoring.js` | `defineScoring({ name, score, isOver })`, `scoreRound`, `leaderboard` |
 | `layout.js` | `fanLayout({ count, width, cardWidth })`, `TAP_MIN` (44) |
 | `dom.js` | `cardElement`, `renderHand`, `renderPile`, `renderCurtain` |
+| `drag.js` | Opt-in grab, throw and snap: `makeDraggable(card, { targets, onDrop, bounds })`, plus the pure `project`, `rubberband`, `soften`, `nearestTarget`, `spring`, `velocity` |
 | `cards.css` | Card and curtain rules on the family tokens (load `game-kit/family.css` first) |
 | `demo/` | Demo page: hand, stock, discard and curtain at phone, laptop and TV widths |
 
@@ -44,9 +45,32 @@ Card faces are drawn with text and plain suit glyphs (U+FE0E, so no colour emoji
 is the hover and press state. Type is on the scale (15px minimum), and controls are 44px or more. Light and dark follow
 the game's `--f-bg` and `--f-ink`. Reduced motion removes the transitions.
 
+## Drag to play (opt-in)
+
+`drag.js` adds a Pointer Events drag on top of tap-to-select. It is not re-exported from `index.js` (so no game's offline
+file list changes): a game imports `./card-table/drag.js` and is added to `CARD_DRAG_GAMES` in `scripts/sync-kit.mjs`,
+which then copies the file into its `public/js/card-table/` (and its sw.js file list needs `/js/card-table/drag.js`).
+
+```js
+import { makeDraggable } from './card-table/drag.js';
+makeDraggable(cardButton, {
+  targets: () => (isLegal(id) ? [trickAreaEl] : []), // valid drop zones right now; none means the card goes home
+  onDrop: () => play(id),                            // call the SAME handler a click would; never new rules
+  // bounds: () => ({ left, top, right, bottom })     // default: the viewport; past it the drag resists
+});
+```
+
+Only wire a card where its click-to-play action already exists. Feel: 10px before a drag starts (taps still select), the
+card keeps the offset it was grabbed at, release velocity over the last 80ms is projected with `(v/1000)*d/(1-d)`,
+d = 0.998, and the card springs (critically damped, no overshoot) to the nearest target or home from its live position
+and velocity. Grabbing a card in flight takes over from where it is. A cancelled pointer returns home. With
+`prefers-reduced-motion` the card just snaps. Cards that opt in get `touch-action: none` (class `ct-card--grab`), because
+a browser decides whether a touch scrolls before the first move; other cards keep `manipulation`. Keyboard, aria and the
+44px hit area are untouched.
+
 ## Not in step 1
 
-Drag to play (optional in the brief, not built), rooms and the Durable Object, the TV route, and copying into games
+Rooms and the Durable Object, the TV route, and copying into games
 with `sync-kit`. These land with Property Deal.
 
 ## Tests

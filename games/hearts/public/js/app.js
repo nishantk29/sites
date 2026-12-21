@@ -4,6 +4,7 @@
 import { homeHtml } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
+import { makeDraggable } from './card-table/drag.js';
 import { computerMove, computerMoveAsync } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { newGame, apply, legalPlays, publicView, passTarget, InvalidMove, TARGET } from './engine.js';
@@ -248,6 +249,13 @@ function handFan(seat, { resting, pick, legal }) {
     },
   }));
   box.append(...nodes);
+  // Drag a card onto the trick to play it: the drop is the Play button's own action, and only legal cards have a target.
+  if (!resting && g.phase === 'play') {
+    nodes.forEach((n) => makeDraggable(n, {
+      targets: () => (ok.has(n.dataset.id) ? [document.querySelector('.ht-board')] : []),
+      onDrop: () => dispatch({ type: 'play', id: n.dataset.id }),
+    }));
+  }
   if (resting) nodes.forEach((n) => n.removeAttribute('aria-pressed'));
   new ResizeObserver(() => placeFan(box, nodes)).observe(box);
   queueMicrotask(() => placeFan(box, nodes));
