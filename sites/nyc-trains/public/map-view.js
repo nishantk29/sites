@@ -329,6 +329,7 @@ export function initMapView(ctx) {
 
   function choose(id) {
     if (id && S.train) pickTrain(null);
+    if (id && S.dock) pickDock(null);
     ctx.select(id);
     if (innerWidth < 900) $('map-detail').scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
   }

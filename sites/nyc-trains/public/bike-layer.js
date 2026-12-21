@@ -80,7 +80,11 @@ export function initBikeLayer({ map, onChange }) {
   }
   function removeLayers() { for (const id of ['bike-count', 'bike-docks']) if (map.getLayer(id)) map.removeLayer(id); }
   function paint() {
-    if (S.on && map.isStyleLoaded()) { addLayers(); map.getSource('bikes')?.setData(dockFeatures(S.docks || [], S.status)); }
+    // Not gated on isStyleLoaded(): that stays false while any tiles are loading, which would hide the docks until the
+    // next poll. Only a style that has not loaded at all throws, and then the docks are added once the map settles.
+    if (S.on) {
+      try { addLayers(); map.getSource('bikes')?.setData(dockFeatures(S.docks || [], S.status)); } catch { map.once('idle', paint); }
+    }
     onChange?.();
   }
 
