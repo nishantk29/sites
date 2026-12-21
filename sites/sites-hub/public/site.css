@@ -1,75 +1,72 @@
-/* Sites hub in Last Letter's look: the accent only on the hero card, and one outlined card per site.
-   Phones get one column; from 740px the hero spans the top and the sites sit in a two-by-two grid that uses the width.
-   The shared warm paper, page frame and spacing rhythm (--page-top, --section-gap, --card-gap, --card-pad) come from the
-   design system, as on every site; light and dark follow the system scheme. Surfaces have a 3px ink border, 4px corners and a hard offset shadow with no blur. */
+/* Sites hub: the accent only on the hero card, then one card per site that leads with a preview of the site itself on that
+   site's colour (the colour is the mat; the card's text sits on the page's own surface, so light and dark both follow the theme).
+   Phones get one column, 740px two, 1100px three. Borders are the shared line, corners the control radius, no resting shadow. */
 .page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top)}
 .page>main{display:grid;gap:var(--section-gap)}
 
-/* hero: the page's one accent surface, now with a small mascot, a stamp and a "pick one for me" button */
-.hero{position:relative;display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0;background:var(--accent);color:var(--accent-ink);
+.hero{display:grid;gap:var(--s3);padding:var(--s6) var(--s4) var(--s5);margin:0;background:var(--accent);color:var(--accent-ink);
   border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word;max-width:9ch}
-.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:26ch;text-wrap:balance}
-.hero__stamp{justify-self:start;padding:var(--s1) var(--s3);border:var(--line) solid currentColor;border-radius:var(--r-control);font-size:var(--fs-sub);font-weight:var(--w-heavy);transform:rotate(-3deg)}
-.bg-scene{position:absolute;top:var(--s4);right:var(--s4);width:112px}
-.mascot{display:block;width:100%;height:auto;fill:none;stroke:#1b1a17;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.bg-scene .mascot__eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
-.bg-scene .mascot__body{animation:bob 3.2s ease-in-out infinite}
-.mascot__o{display:none}
-/* hovering or focusing a card makes the mascot gasp */
-.page:has(.card:hover,.card:focus-visible) .mascot__smile{display:none}
-.page:has(.card:hover,.card:focus-visible) .mascot__o{display:block}
-@keyframes bob{50%{transform:translateY(-6px)}}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.pick{min-height:var(--s8);display:grid;gap:var(--s2);align-content:start}
+.hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
+.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:30ch;text-wrap:balance}
+.hero__meta{font-size:var(--fs-sub);font-weight:var(--w-heavy)}
+.pick{display:grid;gap:var(--s2);align-content:start;margin-top:var(--s2)}
 .pick__go{justify-self:start}
 .pick__go[hidden]{display:none}
 .pick__go:focus-visible,.card:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
-.pick__out{font-size:var(--fs-body);font-weight:var(--w-medium);max-width:34ch}
-#sites-title{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
+.pick__out{font-size:var(--fs-body);font-weight:var(--w-medium);max-width:40ch}
+.pick__out:empty{display:none}
 
-/* the sites: one coloured sticker each; the whole card is the link (its name is an h3 for heading navigation).
-   The text colours are fixed ink on the pastel, so the stickers read the same in light and dark. */
-.cards{list-style:none;margin:0;padding:var(--s2) 0;display:grid;gap:var(--card-gap)}
-.card{--rot:-1.2deg;--c:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"emb name name" "emb tag tag" "desc desc desc" "try try try" "host host arrow";
-  align-items:start;column-gap:var(--s4);margin:0 var(--s1) var(--s1) 0;padding:var(--card-pad);background:var(--c);color:#1b1a17;
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none;transform:rotate(var(--rot));
-  --nk-ix-rest:5px 5px 0;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
-.cards>li:nth-child(even) .card{--rot:1deg}
-.cards>li:nth-child(3n) .card{--rot:-.6deg}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--card-gap)}
+.cards>li{display:grid}
+.card{--c:#ffd93d;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"shot shot" "name name" "desc desc" "fact fact" "host arrow";grid-template-rows:auto auto auto auto 1fr;
+  align-content:start;position:relative;overflow:hidden;background:var(--surface);color:var(--ink);
+  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none;
+  --nk-ix-rest:0 0 0;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease),box-shadow var(--nk-ix-hover-ms) var(--nk-ix-ease)}
 .card--peach{--c:#ffb86b}.card--yellow{--c:#ffd93d}.card--sky{--c:#7cc8ff}.card--lilac{--c:#b9a3ff}.card--mint{--c:#6fe0a6}.card--pink{--c:#ff93be}
-@media (hover:hover){.card:hover{text-decoration:none;transform:rotate(0) translate(-2px,-2px);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
-.card:active{transform:rotate(0) scale(var(--nk-ix-press-scale));box-shadow:var(--nk-ix-rest) var(--ink);transition-duration:var(--nk-ix-press-ms)}
-.card__emblem{grid-area:emb;width:64px;height:64px;fill:none;stroke:#1b1a17;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.card__name{grid-area:name;align-self:end;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
-.card__tag{grid-area:tag;font-size:var(--fs-body);font-weight:var(--w-heavy)}
-.card__desc{grid-area:desc;margin-top:var(--s3);font-size:var(--fs-body);line-height:var(--lh-body);color:#3b3832;max-width:var(--measure);text-wrap:pretty}
-.card__try{grid-area:try;margin-top:var(--s3);padding:var(--s2) var(--s3);background:rgba(255,255,255,.55);border:var(--line) dashed #1b1a17;border-radius:var(--r-control);font-size:var(--fs-sub);line-height:var(--lh-body)}
-.card__try b{font-weight:var(--w-heavy);margin-right:var(--s1)}
-.card__try b::after{content:":"}
-.card__host{grid-area:host;align-self:end;padding-top:var(--s4);font-size:var(--fs-sub);color:#3b3832;overflow-wrap:anywhere}
-.card__arrow{grid-area:arrow;width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;align-self:end}
-/* the card that "Pick one for me" chose: a bounce, then it stays offset so the choice is still clear */
-.card.is-pick{box-shadow:var(--nk-ix-hover-offset) var(--ink);animation:pop .7s var(--nk-ix-ease)}
-@keyframes pop{30%{transform:rotate(2deg) translateY(-14px)}60%{transform:rotate(-2deg) translateY(2px)}}
+.card>:not(.card__shot,.card__no){margin-inline:var(--card-pad)}
+.card__shot{grid-area:shot;display:flex;justify-content:center;height:212px;padding-top:var(--s5);background:var(--c);border-bottom:var(--line) solid var(--ink);overflow:hidden}
+.card__shot picture{display:block}
+.card__shot img{display:block;width:196px;height:auto;border:var(--line) solid #1b1a17;border-bottom:0;border-radius:10px 10px 0 0;background:#f4efe6;
+  transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
+.card__no{position:absolute;top:var(--s3);left:var(--s3);font-size:var(--fs-sub);font-weight:var(--w-heavy);color:#1b1a17;font-variant-numeric:tabular-nums}
+.card__name{grid-area:name;margin-top:var(--s4);font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
+.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
+.card__fact{grid-area:fact;display:flex;gap:var(--s2);align-items:baseline;margin-top:var(--s3);font-size:var(--fs-sub);line-height:var(--lh-body);font-weight:var(--w-heavy);font-variant-numeric:tabular-nums;text-wrap:pretty}
+.card__fact::before{content:"";flex:none;width:10px;height:10px;background:var(--c);border:2px solid var(--ink);border-radius:2px;transform:translateY(1px)}
+.card__host{grid-area:host;align-self:end;padding:var(--s4) 0 var(--card-pad);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
+.card__arrow{grid-area:arrow;align-self:end;margin-bottom:var(--card-pad);width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
+@media (hover:hover){
+  .card:hover{text-decoration:none;transform:translate(-2px,-2px);box-shadow:var(--nk-ix-hover-offset) var(--ink)}
+  .card:hover .card__shot img{transform:translateY(-6px)}
+  .card:hover .card__arrow{transform:translateX(3px)}
+}
+.card:active{transform:scale(var(--nk-ix-press-scale));box-shadow:none;transition-duration:var(--nk-ix-press-ms)}
+/* the card "Pick one for me" chose keeps the hover lift, so the choice stays visible */
+.card.is-pick{transform:translate(-2px,-2px);box-shadow:var(--nk-ix-hover-offset) var(--ink)}
+.card.is-pick .card__shot img{transform:translateY(-6px)}
+
+/* in dark the mats step down a little, so six bright blocks don't glare off the dark page */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card__shot{background:color-mix(in oklab,var(--c) 80%,#1b1a17)}}
+:root[data-theme=dark] .card__shot{background:color-mix(in oklab,var(--c) 80%,#1b1a17)}
 
 @media (min-width:740px){
-  .hero{padding:var(--s7) var(--s6);grid-template-columns:minmax(0,1fr) auto;align-items:end}
-  .hero__title,.hero__lede,.hero__stamp,.pick{grid-column:1}
-  .hero__title{max-width:none}
-  .bg-scene{width:176px;top:var(--s6);right:var(--s7)}
+  .hero{padding:var(--s7) var(--s6) var(--s6);grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s6);align-items:end}
+  .hero__title{grid-column:1/-1}
+  .hero__lede,.hero__meta{grid-column:1}
+  .pick{grid-column:2;grid-row:2/span 2;justify-items:end;margin-top:0}
+  .pick__out{text-align:right}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cards>li{display:grid}
+  .card__shot{height:232px}
+  .card__shot img{width:212px}
 }
 @media (min-width:1100px){
-  .hero{padding:var(--s8) var(--s7)}
-  .bg-scene{width:224px}
+  .hero{padding:var(--s8) var(--s7) var(--s7)}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
-  .card{transition:none}
-  .card:active{transform:rotate(var(--rot))}
-  .mascot__body,.mascot__eyes,.card.is-pick{animation:none}
+  .card,.card__shot img,.card__arrow{transition:none}
+  .card:hover,.card:active,.card.is-pick,.card:hover .card__shot img,.card.is-pick .card__shot img,.card:hover .card__arrow{transform:none}
 }
 
 /* Credits, help and 404 use the shared text page (.nk-textpage in the design system). Credits adds only the groups inside a

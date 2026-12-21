@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve('public');
 const ORIGIN = 'http://hub.test';
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain', '.js': 'text/javascript' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain', '.js': 'text/javascript', '.avif': 'image/avif', '.webp': 'image/webp' };
 const PAGES = ['/', '/help/', '/credits/', '/nope'];
 
 test.beforeEach(async ({ page }) => {
@@ -77,10 +77,16 @@ test('the hub is the family itself: its chrome never says "Game Night" or links 
   }
 });
 
-test('home: every card shows its description and try line, and Pick one for me moves focus to a card', async ({ page }) => {
+test('home: every card shows its preview, description and fact, and Pick one for me moves focus to a card', async ({ page }) => {
   await page.goto(`${ORIGIN}/`);
   await expect(page.locator('.card__desc')).toHaveCount(6);
-  await expect(page.locator('.card__try')).toHaveCount(6);
+  await expect(page.locator('.card__fact')).toHaveCount(6);
+  const first = page.locator('.card__shot img').first();
+  await expect.poll(() => first.evaluate((i) => i.complete && i.naturalWidth)).toBe(480);
+  for (const img of await page.locator('.card__shot img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth)).toBe(480);
+  }
   await page.locator('#pick').click();
   await expect(page.locator('#pick-out')).toContainText('How about');
   await expect(page.locator('.card.is-pick')).toHaveCount(1);
