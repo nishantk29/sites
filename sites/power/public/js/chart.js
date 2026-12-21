@@ -48,7 +48,7 @@ export function barsFigure(root, panels) {
   const reveal = () => { shown = true; draw(); };
   if (still() || !('IntersectionObserver' in window)) reveal();
   else {
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); requestAnimationFrame(() => requestAnimationFrame(reveal)); } }, { threshold: 0.15 });
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); requestAnimationFrame(() => requestAnimationFrame(reveal)); } }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     io.observe(root);
   }
   return { setStep(k) { step = k; draw(); } };

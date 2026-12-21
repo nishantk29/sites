@@ -112,12 +112,12 @@ function marketTable(mk) {
     const lead = fig(c.lead);
     const all = [...c.capex, ...c.fom, c.vom, c.hr, c.cf, c.lead].filter(Boolean);
     return `<tr><th scope="row">${esc(pc.name)}${lead && lead.value !== null ? `<span class="sub">${lead.value} years to build</span>` : ''}</th>
-<td class="n" data-label="Build cost, $/kW">${range(d.capex, 0)}${mid(d.capex, 0)}<span class="sub">${links(c.capex)}</span></td>
-<td class="n" data-label="Fixed O&amp;M, $/kW-year">${range(d.fom, 2)}${mid(d.fom, 2)}<span class="sub">${links(c.fom)}</span></td>
-<td class="n" data-label="Variable O&amp;M, $/MWh"><span class="v">${fmt(d.vom, 2)}</span><span class="sub">${links([c.vom])}</span></td>
-<td class="n" data-label="Heat rate, MMBtu/MWh"><span class="v">${pc.gas ? fmt(d.hr, 3) : 'none'}</span><span class="sub">${pc.gas ? links([c.hr]) : ''}</span></td>
-<td class="n" data-label="Capacity factor, %">${d.cf === null ? NF : `<span class="v">${fmt(d.cf * 100, 1)}${est(cfFig)}</span>`}<span class="sub">${cfFig.value === null || cfFig.kind === 'estimate' ? '' : links([c.cf])}</span></td>
-<td class="n be" data-label="Breakeven, $/MWh">${be === null ? NF : `<span class="v">${fmt(be, 2)}${cfFig.kind === 'estimate' ? ' <span class="est">est.</span>' : ''}</span>`}</td></tr>
+<td class="n" data-label="Build cost">${range(d.capex, 0)}${mid(d.capex, 0)}<span class="sub">${links(c.capex)}</span></td>
+<td class="n" data-label="Fixed O&amp;M">${range(d.fom, 2)}${mid(d.fom, 2)}<span class="sub">${links(c.fom)}</span></td>
+<td class="n" data-label="Variable O&amp;M"><span class="v">${fmt(d.vom, 2)}</span><span class="sub">${links([c.vom])}</span></td>
+<td class="n" data-label="Heat rate"><span class="v">${pc.gas ? fmt(d.hr, 3) : 'none'}</span><span class="sub">${pc.gas ? links([c.hr]) : ''}</span></td>
+<td class="n" data-label="Capacity factor">${d.cf === null ? NF : `<span class="v">${fmt(d.cf * 100, 1)}${est(cfFig)}</span>`}<span class="sub">${cfFig.value === null || cfFig.kind === 'estimate' ? '' : links([c.cf])}</span></td>
+<td class="n be" data-label="Breakeven">${be === null ? NF : `<span class="v">${fmt(be, 2)}${cfFig.kind === 'estimate' ? ' <span class="est">est.</span>' : ''}</span>`}</td></tr>
 <tr class="det-row"><td colspan="7">${details(all)}</td></tr>`;
   }).join('');
   return `<div class="tw"><table class="dt dt--wide"><thead><tr><th scope="col">Plant type</th><th scope="col" class="n">Build cost, $/kW</th><th scope="col" class="n">Fixed O&amp;M, $/kW-year</th><th scope="col" class="n">Variable O&amp;M, $/MWh</th><th scope="col" class="n">Heat rate, MMBtu/MWh</th><th scope="col" class="n">Capacity factor, %</th><th scope="col" class="n">Breakeven, $/MWh</th></tr></thead><tbody>${rows}</tbody></table></div>${DASH_NOTE}
