@@ -24,7 +24,7 @@ const person = JSON.parse(readFileSync(join(ROOT, 'data', 'politicians', 'zohran
 const checks = JSON.parse(readFileSync(join(ROOT, 'data', 'checks.json'), 'utf8'));
 const shown = person.items.filter((i) => i.criteria && checks.items[`${person.id}/${i.id}`]?.ok);
 const hidden = person.items.find((i) => !i.criteria);
-const PAGES = { home: '/', person: `/${person.id}/`, item: `/${person.id}/${shown[0].id}/`, closed: '/eric-adams/', methods: '/methodology/', settings: '/settings/', credits: '/credits/' };
+const PAGES = { home: '/', person: `/${person.id}/`, item: `/${person.id}/${shown[0].id}/`, closed: '/eric-adams/', closeditem: '/bill-de-blasio/housing-new-york-200k/', methods: '/methodology/', settings: '/settings/', credits: '/credits/' };
 
 // What a reader would trip over: sideways scroll, small text, small tap targets, unsized images.
 const MEASURE = () => {

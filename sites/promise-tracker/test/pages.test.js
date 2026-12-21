@@ -36,7 +36,8 @@ describe('what is shown (owner decision 2026-12-21)', () => {
       expect(item.check.ok, item.id).toBe(true);
       expect(item.check.checkedAt, item.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
-    expect(shown.items.length).toBe(mamdani.items.filter((i) => i.criteria).length);
+    // An item whose check stops agreeing drops out; that is the weekly check working, so count agreeing checks, not rules.
+    expect(shown.items.length).toBe(mamdani.items.filter((i) => i.criteria && checks.items[`zohran-mamdani/${i.id}`]?.ok && checks.items[`zohran-mamdani/${i.id}`].status === i.status).length);
     expect(shown.heldBack).toBe(mamdani.items.length - shown.items.length);
   });
 
