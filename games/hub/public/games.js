@@ -275,5 +275,16 @@ window.GAMES = [
     about: "A quick resource-trading card game for three or four. Pass one phone, or play the computers. Original cards and art.",
     color: "#8CC084", ink: "#111113",
     mark: '<path d="M16 41 18 11 24 5 30 11 32 41Z"/><rect x="10" y="40" width="28" height="4" rx="2"/>'
+  },
+  {
+    id: "arcade", visible: false, kind: "game",
+    name: "Arcade",
+    href: "https://arcade.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
+    tag: "Original arcade games that play offline.",
+    about: "Original arcade games saved on your phone. They work with no signal, on a car trip or a plane.",
+    color: "#EFCB6A", ink: "#111113",
+    mark: '<rect x="8" y="10" width="10" height="6"/><rect x="19" y="10" width="10" height="6"/><rect x="30" y="10" width="10" height="6"/><circle cx="24" cy="26" r="3.500"/><rect x="14" y="38" width="20" height="5" rx="2"/>'
   }
 ];
