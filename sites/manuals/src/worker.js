@@ -34,7 +34,8 @@ function themeOf(request) {
   return /(?:^|;\s*)theme=(light|dark)(?:;|$)/.exec(request.headers.get('cookie') ?? '')?.[1] ?? null;
 }
 
-// The Set-Cookie value for a choice: light or dark for a year, or (automatic) the cookie removed.
+// The Set-Cookie value for a choice: light or dark for a year, or (automatic) the cookie removed. On the live host it is
+// the cookie every hatethespurs site shares; anywhere else it belongs to that host alone.
 function themeSetCookie(value, url) {
   const secureFlag = url.protocol === 'https:';
   if (value === 'light' || value === 'dark') return themeCookie(value, url.hostname, secureFlag);

@@ -215,6 +215,8 @@ test('Settings: three choices, the saved one checked, and Save sets or clears th
   assert.equal(dark.headers.get('set-cookie'), 'theme=dark; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
   assert.equal((await post('light')).headers.get('set-cookie'), 'theme=light; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
   assert.equal((await post('auto')).headers.get('set-cookie'), 'theme=; Path=/; Max-Age=0; SameSite=Lax; Secure');
+  const local = await worker.fetch(new Request('http://localhost/settings', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'theme=dark' }), env);
+  assert.equal(local.headers.get('set-cookie'), 'theme=dark; Path=/; Max-Age=31536000; SameSite=Lax', 'a local run (wrangler.jsonc dev.host) gets a cookie localhost keeps');
   assert.equal((await post('blue')).status, 400);
   assert.equal((await get('/settings', { method: 'POST' })).status, 400);
   assert.match(await (await get('/settings?saved=1')).text(), /role="status">Saved\.</);

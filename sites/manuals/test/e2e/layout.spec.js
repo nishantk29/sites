@@ -120,6 +120,6 @@ test('home has the one search field and its Search button', async ({ page }) => 
   await expect(page.getByRole('button', { name: 'Search' })).toHaveCount(1);
   // the example text fits the box, down to a 320px phone
   await page.setViewportSize({ width: 320, height: 640 });
-  const fits = await page.locator('main input[type="search"]').evaluate((el) => { const c = document.createElement('canvas').getContext('2d'); const cs = getComputedStyle(el); c.font = `${cs.fontSize} ${cs.fontFamily}`; return c.measureText(el.placeholder).width <= el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); });
+  const fits = await page.locator('main input[type="search"]').evaluate((el) => { el.value = el.placeholder; return el.scrollWidth <= el.clientWidth; });
   expect(fits).toBe(true);
 });
