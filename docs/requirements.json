@@ -912,6 +912,15 @@
     },
     {
       "id": "R-103",
+      "rule": "Sites hub cards lead with a real preview of each site (light and dark, AVIF with WebP fallback, lazy below the first) and one fact line read from that site's data",
+      "source": "owner ask 2026-12-21 (make the hub more interesting; leverage existing projects)",
+      "scope": "sites/sites-hub",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-104",
       "rule": "Policy Receipts shows an item only with a written rule and an agreeing check in data/checks.json; nothing held back appears on a page, in data.json or on a share card; people with nothing to show have no page",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -920,7 +929,7 @@
       "note": ""
     },
     {
-      "id": "R-104",
+      "id": "R-105",
       "rule": "Policy Receipts prints a Last checked date taken from data/checks.json (written by scripts/check-records.mjs with no AI), never a hard-coded schedule or the clock; a source that cannot be read moves no date",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -929,7 +938,7 @@
       "note": "Weekly run: .github/workflows/receipts-check.yml opens a pull request."
     },
     {
-      "id": "R-105",
+      "id": "R-106",
       "rule": "Policy Receipts has its own design (Newsreader and Public Sans, own palette); light or dark follows the device and the manual choice is on its Settings page, not a header button",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
