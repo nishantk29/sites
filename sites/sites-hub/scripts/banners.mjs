@@ -39,10 +39,10 @@ function nyctrains() {
   const pick = ['1', '7', 'N'].filter((r) => station.routes.includes(r)).map((id) => routes.find((r) => r.id === id && r.sys === 'subway'));
   const mins = [['Now', '4 min · 9 min'], ['2 min', '6 min · 11 min'], ['5 min', '13 min · 21 min']];
   const rows = pick.map((r, i) => {
-    const y = 132 + i * 38;
-    return `<circle cx="44" cy="${y - 5}" r="12" fill="#${r.color}"/><text x="44" y="${y}" class="b-t b-strong" fill="#${r.text}" text-anchor="middle">${esc(r.short)}</text>${t(66, y, r.name.split(' - ').pop(), 'b-t b-strong')}${t(366, y - 6, mins[i][0], 'b-t b-strong', 'end')}${t(366, y + 12, mins[i][1], 'b-t b-tiny b-muted', 'end')}`;
+    const y = 124 + i * 40;
+    return `<circle cx="44" cy="${y - 5}" r="12" fill="#${r.color}"/><text x="44" y="${y}" class="b-t b-strong" fill="#${r.text}" text-anchor="middle">${esc(r.short)}</text>${t(66, y, r.name.split(' - ').pop(), 'b-t b-strong')}${t(366, y, mins[i][0], 'b-t b-strong', 'end')}${t(66, y + 18, `then ${mins[i][1]}`, 'b-t b-tiny b-muted')}`;
   }).join('');
-  return frame(`<rect class="b-card" x="16" y="16" width="368" height="218" rx="4"/>${t(32, 46, station.name, 'b-t b-head')}${t(32, 74, 'Sample times', 'b-t b-small b-muted')}${t(32, 102, 'Uptown', 'b-t b-small b-strong')}${rows}`);
+  return frame(`<rect class="b-card" x="16" y="16" width="368" height="218" rx="4"/>${t(32, 46, station.name, 'b-t b-head')}${t(32, 74, 'Sample times', 'b-t b-small b-muted')}${t(32, 100, 'Uptown', 'b-t b-small b-strong')}${rows}`);
 }
 
 // Reelmap: the watch sheet's "Step by step" list, in the site's own words: the step strings are read from its
