@@ -110,9 +110,12 @@
 
   function drawFlames(burning) {
     flames.forEach(function (F) {
-      if (!burning) { F.outer.style.display = F.core.style.display = 'none'; return; }
+      // the flame grows from nothing when the burners light and breathes slowly while they burn
+      F.lit = F.lit || 0;
+      F.lit = reduced || !playing ? (burning ? 1 : 0) : F.lit + ((burning ? 1 : 0) - F.lit) * 0.06;
+      if (F.lit < 0.03) { F.outer.style.display = F.core.style.display = 'none'; return; }
       F.outer.style.display = F.core.style.display = '';
-      var flick = reduced ? 1 : 0.85 + 0.15 * Math.sin(clock * 19 + F.seed) * Math.sin(clock * 7.1 + F.seed);
+      var flick = F.lit * (reduced ? 1 : 0.92 + 0.08 * Math.sin(clock * 5.3 + F.seed) * Math.sin(clock * 2.1 + F.seed));
       function tongue(scale) {
         var x = F.fl.x, base = AX + F.fl.r - 6, h = 26 * scale * flick, w = 7 * scale;
         var p = [at(x - w, 0, base), at(x - w * 0.8, 0, base + h * 0.55), at(x + w * 0.2, 0, base + h), at(x + w * 0.6, 0, base + h * 0.4), at(x + w, 0, base)];
