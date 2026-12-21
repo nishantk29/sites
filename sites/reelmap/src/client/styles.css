@@ -162,6 +162,12 @@ a {
 .nk-foot {
   border-top: 1px solid var(--rule);
 }
+/* The settings link stands where other sites have the light/dark button, at that button's size. */
+.nk-top__settings {
+  width: var(--control-h);
+  height: var(--control-h);
+  margin: 0 calc(-1 * var(--s1));
+}
 .nk-top__icon-link[aria-current='page'] {
   box-shadow: none;
   background: var(--fill);
@@ -170,6 +176,7 @@ a {
 /* ---------- buttons ---------- */
 .nk-btn {
   font-weight: 600;
+  text-decoration: none;
   border-color: var(--hairline);
   transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
@@ -243,7 +250,8 @@ a {
   width: 100%;
   height: var(--control-h);
   min-height: var(--control-h);
-  padding: 0 calc(var(--s6) + var(--s2)) 0 var(--s3);
+  padding: 0 var(--s6) 0 var(--s3);
+  text-overflow: ellipsis;
   border-radius: var(--r-control);
   color: var(--ink);
   font-size: var(--fs-body);
@@ -649,7 +657,7 @@ kbd {
 }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
   gap: var(--s2);
   list-style: none;
   margin: 0;
@@ -688,7 +696,7 @@ kbd {
   font-size: var(--fs-sub);
   font-weight: 600;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .tile-note {
   font-weight: 400;
@@ -717,6 +725,16 @@ kbd {
     border-color: var(--ink-3);
   }
 }
+@media (min-width: 48rem) {
+  .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  }
+  .setup > *,
+  .settings > * {
+    width: 100%;
+    margin-inline: auto;
+  }
+}
 @media (min-width: 30rem) {
   .tiles-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -734,7 +752,6 @@ kbd {
 }
 .setup-intro {
   color: var(--ink-2);
-  max-width: 34em;
 }
 .setup-q {
   display: grid;
@@ -1377,9 +1394,10 @@ dialog.sheet::backdrop {
   cursor: pointer;
 }
 .recipe[open] {
-  display: grid;
-  gap: var(--s3);
-  justify-items: start;
+  padding-bottom: var(--s3);
+}
+.recipe > * + * {
+  margin-top: var(--s3);
 }
 .recipe-inner {
   width: 100%;

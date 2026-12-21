@@ -14,7 +14,7 @@ const howItWorks = () =>
       { class: 'steps' },
       h('li', null, h('h3', null, 'Tell Reelmap what you have'), h('p', null, 'Tick the streaming services you pay for and pick your VPN. You do this once.')),
       h('li', null, h('h3', null, 'Search for a show or movie'), h('p', null, 'Reelmap checks every country and finds one where a service of yours has it.')),
-      h('li', null, h('h3', null, 'Switch your VPN and watch'), h('p', null, 'Tap ', h('strong', null, 'Watch'), ' for the steps: connect your VPN to that country, reopen the streaming app, and play.')),
+      h('li', null, h('h3', null, 'Switch your VPN and watch'), h('p', null, 'Tap ', h('strong', null, 'Watch'), ' for the steps: connect your VPN to that country, then close and reopen the streaming app.')),
     ),
   );
 
