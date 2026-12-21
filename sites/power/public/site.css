@@ -1,162 +1,229 @@
-/* Power, in the sites hub's look: the accent only on the hero card, and one outlined card per site.
-   Phones get one column; from 740px the hero spans the top and the sites sit in a two-by-two grid that uses the width.
-   The shared warm paper, page frame and spacing rhythm (--page-top, --section-gap, --card-gap, --card-pad) come from the
-   design system, as on every site; light and dark follow the system scheme. Surfaces have a 2px ink border, 4px corners and no shadow at rest. */
-.page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top)}
-.page>main{display:grid;gap:var(--section-gap)}
+/* Power. Its own look (owner direction, 2026-12-21; DESIGN.md): a data-journalism piece. A near-white ground, thin rules
+   instead of boxes, Source Serif 4 for headings and prose, IBM Plex Sans for tables, labels and inputs, tabular numerals,
+   and charts that build one cost at a time. Light and dark follow the system; the manual choice is on /settings/.
+   Sizes stay on the shared type scale and spacing on the shared tokens. */
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("/fonts/source-serif-4-latin-wght.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url("/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2")}
 
-/* hero: the page's one accent surface and its one standout moment */
-.hero{display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0;background:var(--accent);color:var(--accent-ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
-.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:56ch;text-wrap:pretty}
-/* the heading for the list of sites is only for screen readers; it still sits on the type scale */
-#sites-title{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
-
-/* the sites: one card each, stacked, the whole card is the link (its name is an h3 for heading navigation) */
-.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--card-gap)}
-/* The text takes the card's full width; the arrow sits on the address line, so a phone never squeezes the description. */
-.card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "desc desc" "host arrow";grid-template-rows:auto auto 1fr;align-items:start;column-gap:var(--s4);
-  margin:0 var(--s1) var(--s1) 0;padding:var(--card-pad);background:var(--surface);color:var(--ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none;
-  --nk-ix-rest:5px 5px 0;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
-/* the shared interaction states (docs/design-standard.md): hover lifts, press sinks */
-@media (hover:hover){.card:hover{text-decoration:none;transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
-.card:active{transform:scale(var(--nk-ix-press-scale));box-shadow:var(--nk-ix-rest) var(--ink);transition-duration:var(--nk-ix-press-ms)}
-.card__name{grid-area:name;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
-.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
-.card__host{grid-area:host;align-self:end;padding-top:var(--s4);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
-.card__arrow{grid-area:arrow;width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
-  align-self:end}
-
-
-@media (min-width:740px){
-  /* the title keeps its one-line width; the lede sits beside it when both fit and drops under it when they don't */
-  .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s7);padding:var(--s7) var(--s6)}
-  .hero__title{flex:0 1 auto}
-  .hero__lede{flex:0 1 22rem}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cards>li{display:grid}
-  .cards>li:last-child:nth-child(odd){grid-column:1 / -1} /* an odd last site spans the row instead of leaving a hole */
+:root{
+  --font:"IBM Plex Sans",system-ui,sans-serif;
+  --font-display:"Source Serif 4",serif;
+  --bg:#f8f7f3;--bg-alt:#efede6;--surface:#fff;--ink:#16181d;--ink-2:#3a3f47;--ink-3:#5b616b;--hairline:#16181d;--rule:#d6d3c9;--fill:#e6e3da;
+  --glass:#f8f7f3;--glass-line:#d6d3c9;--nk-ground:#f8f7f3;--nk-ground-ink:#16181d;
+  --accent:#23406e;--accent-ink:#fff;--link:#16181d;
+  --line:1px;--measure:40rem;
+  --tr-display:-0.02em;--tr-title1:-0.015em;--tr-title2:-0.01em;--tr-title3:0;--tr-lead:0;--tr-body:0;
+  /* the four parts of a breakeven price, the same colours on every chart */
+  --c-capital:#27457a;--c-fixed:#23867d;--c-variable:#b98420;--c-fuel:#c2513a;
 }
-@media (min-width:1100px){
-  .hero{padding:var(--s8) var(--s7)}
-}
-@media (prefers-reduced-motion:reduce){
-  .card{transition:none}
-  .card:active{transform:none}
-}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14161a;--bg-alt:#20242b;--surface:#1c1f25;--ink:#eceae4;--ink-2:#c9c6bd;--ink-3:#a4a199;--hairline:#eceae4;--rule:#383d46;--fill:#2b3038;
+  --glass:#14161a;--glass-line:#383d46;--nk-ground:#14161a;--nk-ground-ink:#eceae4;
+  --accent:#9dbdf2;--accent-ink:#10151d;--link:#eceae4;
+  --c-capital:#8fb0ea;--c-fixed:#5cc2b6;--c-variable:#e3bd62;--c-fuel:#ee8b72}}
+:root[data-theme="dark"]{
+  --bg:#14161a;--bg-alt:#20242b;--surface:#1c1f25;--ink:#eceae4;--ink-2:#c9c6bd;--ink-3:#a4a199;--hairline:#eceae4;--rule:#383d46;--fill:#2b3038;
+  --glass:#14161a;--glass-line:#383d46;--nk-ground:#14161a;--nk-ground-ink:#eceae4;
+  --accent:#9dbdf2;--accent-ink:#10151d;--link:#eceae4;
+  --c-capital:#8fb0ea;--c-fixed:#5cc2b6;--c-variable:#e3bd62;--c-fuel:#ee8b72}
 
+/* the shared top bar, in this site's hand: a thin rule under it and the name in the serif */
+.nk-top{border-bottom-width:1px;border-bottom-color:var(--rule)}
+.nk-top__name{font-family:var(--font-display);font-weight:600}
+.nk-foot{border-top-color:var(--rule)}
 
-.nk-textpage a:not(.nk-btn){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--s4);padding-bottom:var(--page-bottom)}
+.page>main{display:grid;gap:var(--section-gap);min-width:0}
+.page>main>*{min-width:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:600}
+.num,table,input,select,.bars,.answer{font-variant-numeric:tabular-nums lining-nums}
 
-/* this site's one accent: teal, the same in light and dark */
-:root,:root[data-theme="light"],:root[data-theme="dark"]{--accent:#0f766e;--accent-ink:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#0f766e;--accent-ink:#fff}}
-.dash__head{display:grid;gap:var(--s3)}
+/* Section links: one plain row under the top bar, the same on every page. */
+.pw-sections ul,.nk-textpage .pw-sections ul{display:flex;flex-wrap:wrap;gap:0 var(--s5);list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.pw-sections li,.nk-textpage .pw-sections li{font-size:var(--fs-sub);line-height:var(--lh-body);margin:0}
+.pw-sections a,.nk-textpage .pw-sections li a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink-3);text-decoration:none;border-bottom:2px solid transparent}
+.pw-sections a:hover{color:var(--ink)}
+.pw-sections a[aria-current],.nk-textpage .pw-sections li a[aria-current]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.pw-sections a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pw-end{display:flex;flex-wrap:wrap;gap:0 var(--s5);padding-top:var(--s3);border-top:1px solid var(--rule);font-size:var(--fs-sub);color:var(--ink-3)}
+.pw-end a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
-/* cost to build */
+/* headline block */
 .dash{display:grid;gap:var(--section-gap)}
-.dash__title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);font-weight:var(--w-heavy);text-wrap:balance}
-.dash__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);max-width:var(--measure)}
-.block{display:grid;gap:var(--s4)}
-.block h2{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
-.sub-h{font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:var(--w-heavy);margin-top:var(--s4)}
-.note,.method p{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
-.method{gap:var(--s3)}
-.method a,.src,.det a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.dash__head{display:grid;gap:var(--s3);max-width:46rem}
+.dash__title{font-size:var(--fs-title2);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);text-wrap:balance}
+.dash__lede{font-family:var(--font-display);font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);text-wrap:pretty}
+.dash__meta{font-size:var(--fs-sub);color:var(--ink-3)}
+@media (min-width:740px){.dash__title{font-size:var(--fs-title1)}}
+.block{display:grid;gap:var(--s4);min-width:0}
+.block>*{min-width:0}
+.block h2{font-size:var(--fs-title3);line-height:var(--lh-title2)}
+@media (min-width:740px){.block h2{font-size:var(--fs-title2)}}
+.sub-h{font-size:var(--fs-title3);line-height:var(--lh-title3);margin-top:var(--s4)}
+.note,.method p,.method li{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
+.prose{display:grid;gap:var(--s4);max-width:var(--measure)}
+.prose p,.prose li{font-family:var(--font-display);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink)}
+.prose ul,.method ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2)}
+.prose a,.note a,.method a,.src,.det a,.fig a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ink-3)}
 a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
-/* Blocks of the same kind keep one gap: the sections of the page are --section-gap apart; what sits inside a section (a note and its
-   table, a heading and its table) is --card-gap apart; and every fold, market or not, is --card-gap from the next. */
-#summary,#cone,#reality{display:grid;gap:var(--card-gap)}
-.folds{display:grid;gap:var(--card-gap)}
-#markets{display:contents}
+.method a{display:inline-flex;align-items:center;min-height:var(--tap)}
 
-.inputs{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:var(--card-pad);background:var(--surface);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.inputs .nk-field input,.inputs .nk-field select{height:52px;min-height:52px;border:var(--line) solid var(--ink);border-radius:4px;color:var(--ink);font-family:inherit;width:100%;box-sizing:border-box}
+/* The home page: the story on the left, the two onward links beside it once there is room. */
+.story{display:grid;gap:var(--section-gap)}
+@media (min-width:1100px){.story{grid-template-columns:minmax(0,var(--measure)) minmax(0,1fr);column-gap:var(--s8);align-items:start}}
+.onward{display:grid;gap:0;list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.onward a{display:grid;gap:var(--s1);padding:var(--s4) 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.onward a:hover .onward__t{text-decoration:underline;text-underline-offset:3px}
+.onward__t{font-family:var(--font-display);font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:600}
+.onward__d{font-size:var(--fs-sub);color:var(--ink-3)}
+
+/* Figures. A figure has a title, one line on how to read it, the chart, and a source line. */
+.fig{display:grid;gap:var(--s4);margin:0;padding-top:var(--s4);border-top:1px solid var(--ink);min-width:0}
+.fig__title{font-size:var(--fs-title3);line-height:var(--lh-title3)}
+.fig__read{font-size:var(--fs-sub);color:var(--ink-3);max-width:var(--measure)}
+.fig__src{font-size:var(--fs-sub);color:var(--ink-3)}
+.fig__step{font-family:var(--font-display);font-size:var(--fs-body);color:var(--ink);max-width:var(--measure);min-height:calc(2 * var(--lh-body) * 1em)}
+
+/* The legend is also the stepper: each key shows the price built up to that cost. */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+@media (min-width:740px){.steps{grid-template-columns:repeat(4,minmax(0,1fr));max-width:52rem}}
+.steps button{display:flex;align-items:center;gap:var(--s2);min-height:var(--control-h);padding:0 var(--s3);background:none;border:1px solid var(--rule);border-radius:var(--r-control);font-size:var(--fs-sub);line-height:var(--lh-heading);text-align:left;color:var(--ink-3);cursor:pointer}
+.steps button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.steps button[aria-current="step"]{background:var(--bg-alt)}
+.key{flex:none;width:var(--s3);height:var(--s3);border-radius:2px;background:var(--ink-3)}
+.steps button:not([aria-pressed="true"]) .key{opacity:.35}
+.key--capital,.seg--capital{background:var(--c-capital)}
+.key--fixed,.seg--fixed{background:var(--c-fixed)}
+.key--variable,.seg--variable{background:var(--c-variable)}
+.key--fuel,.seg--fuel{background:var(--c-fuel)}
+
+.panels{display:grid;gap:var(--s6)}
+@media (min-width:900px){.panels{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7)}}
+.panel{display:grid;gap:var(--s2);min-width:0}
+.panel__name{font-family:var(--font);font-size:var(--fs-body);font-weight:700}
+.panel__unit{font-weight:400;color:var(--ink-3);font-size:var(--fs-sub)}
+.bars{list-style:none;margin:0;padding:0;display:grid}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:center;padding:var(--s2) 0;border-top:1px solid var(--rule)}
+.bar__name{font-size:var(--fs-sub);color:var(--ink)}
+.bar__val{font-size:var(--fs-sub);font-weight:700;text-align:right;min-width:4ch}
+.bar__val small{font-size:inherit;font-weight:400;color:var(--ink-3)}
+.bar__track{grid-column:1/-1;display:flex;height:var(--s4)}
+.seg+.seg{box-sizing:border-box;border-left:1px solid var(--bg)}
+.seg{flex:0 0 auto;width:0;height:100%}
+.seg:first-child{border-radius:2px 0 0 2px}
+@media (prefers-reduced-motion:no-preference){.seg{transition:width var(--dur-reveal) var(--ease)}}
+@media (min-width:600px){
+  .bar{grid-template-columns:11rem minmax(0,1fr) auto}
+  .bar__track{grid-column:2;grid-row:1}
+  .bar__val{grid-column:3}
+}
+
+/* The calculator: inputs beside the answer on a wide screen, above it on a phone. */
+.calc{display:grid;gap:var(--s5);min-width:0}
+@media (min-width:1000px){.calc{grid-template-columns:minmax(0,24rem) minmax(0,1fr);column-gap:var(--s8);align-items:start}}
+.inputs{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.inputs .nk-field{min-width:0;display:grid;gap:var(--s1)}
+.inputs .nk-field--wide{grid-column:1/-1}
+.inputs .nk-field label{font-size:var(--fs-sub);color:var(--ink-2);font-weight:400}
+.inputs .nk-field input,.inputs .nk-field select{height:var(--control-h);min-height:var(--control-h);border:1px solid var(--ink-3);border-radius:var(--r-control);background:var(--surface);color:var(--ink);font-family:inherit;width:100%;min-width:0;box-sizing:border-box;padding:0 var(--s3)}
 .inputs .nk-field input:disabled{opacity:.5}
-.inputs__note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);font-size:var(--fs-sub);color:var(--ink-2)}
-.result{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:var(--card-pad);background:var(--accent);color:var(--accent-ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.stat__v{font-size:var(--fs-title1);line-height:var(--lh-title1);font-weight:var(--w-heavy)}
-.stat__l{font-size:var(--fs-body);font-weight:var(--w-heavy)}
-.stat__u{display:block;font-size:var(--fs-sub);font-weight:var(--w-regular)}
-.result__note{grid-column:1/-1;font-size:var(--fs-sub)}
-.result .nf{color:inherit}
+.inputs__note{grid-column:1/-1;display:grid;gap:var(--s3);justify-items:start;font-size:var(--fs-sub);color:var(--ink-3)}
+.answer{display:grid;gap:var(--s4);min-width:0}
+.answer__main{display:grid;gap:var(--s1)}
+.answer__label{font-size:var(--fs-sub);color:var(--ink-3)}
+.answer__v{font-family:var(--font);font-size:var(--fs-display);line-height:var(--lh-display);font-weight:700;letter-spacing:var(--tr-display)}
+.answer__v small{font-size:var(--fs-lead);font-weight:400;color:var(--ink-3);letter-spacing:0}
+.answer .bar__track{height:var(--s5)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s4);margin:0}
+@media (min-width:600px){.parts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.parts div{display:grid;gap:0}
+.parts dt{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-sub);color:var(--ink-3)}
+.parts dd{margin:0;font-size:var(--fs-body);font-weight:700}
+.also{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);margin:0;padding-top:var(--s3);border-top:1px solid var(--rule)}
+.also div{display:grid}
+.also dt{font-size:var(--fs-sub);color:var(--ink-3)}
+.also dd{margin:0;font-size:var(--fs-body);font-weight:700}
+.answer__note{font-size:var(--fs-sub);color:var(--ink-3);max-width:var(--measure)}
 
-.dt{width:100%;border-collapse:collapse;font-size:var(--fs-body);line-height:var(--lh-body);background:var(--surface);border:var(--line) solid var(--ink);box-shadow:none}
-.dt th,.dt td{padding:var(--s3);text-align:left;vertical-align:top;border-bottom:var(--line) solid var(--ink)}
-.dt thead th{font-size:var(--fs-sub);font-weight:var(--w-heavy);background:var(--bg-alt)}
-.dt tbody th{font-weight:var(--w-heavy)}
-.dt .be{font-weight:var(--w-heavy)}
-.dt .det-row td{padding-top:0}
-.dt tr:has(+ .det-row) th,.dt tr:has(+ .det-row) td{border-bottom:0}
-.sub{display:block;font-size:var(--fs-sub);color:var(--ink-2)}
-.nf{color:var(--ink-2);font-style:italic}
-.est{font-size:var(--fs-sub);font-weight:var(--w-heavy);border-bottom:2px dashed currentColor;cursor:help}
-.det{font-size:var(--fs-sub);color:var(--ink-2)}
-.det summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-.det ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2)}
+/* Tables: thin dividers, the unit once in the heading, numbers right-aligned in tabular figures. */
+.tw{overflow-x:auto;min-width:0}
+.dt{width:100%;border-collapse:collapse;font-size:var(--fs-sub);line-height:var(--lh-body);border-top:1px solid var(--ink)}
+.dt caption{caption-side:top;text-align:left;font-size:var(--fs-sub);color:var(--ink-3);padding-bottom:var(--s2)}
+.dt th,.dt td{padding:var(--s2) var(--s3) var(--s2) 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.dt th:last-child,.dt td:last-child{padding-right:0}
+.dt thead th{font-weight:400;color:var(--ink-3);vertical-align:bottom;border-bottom-color:var(--ink)}
+.dt tbody th{font-weight:600}
+.dt .n{text-align:right;white-space:nowrap}
+.dt .be{font-weight:700}
+.dt td .v{white-space:nowrap}
+.sub{display:block;font-size:var(--fs-sub);color:var(--ink-3);font-weight:400}
+.nf{color:var(--ink-3)}
+.est{font-size:var(--fs-sub);font-weight:400;color:var(--ink-3);white-space:nowrap}
+.foot{font-size:var(--fs-sub);color:var(--ink-3);max-width:var(--measure)}
 
-@media (max-width:760px){
-  .dt:not(.dt--sum),.dt:not(.dt--sum) tbody,.dt:not(.dt--sum) tr,.dt:not(.dt--sum) th,.dt:not(.dt--sum) td{display:block}
-  .dt:not(.dt--sum) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .dt:not(.dt--sum){border:0;background:none}
-  .dt:not(.dt--sum) tr{border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface);margin-bottom:var(--s4);padding:var(--s2) var(--s4)}
-  .dt:not(.dt--sum) tr.det-row{margin-top:calc(var(--s4) * -1 - var(--line));border-top:0;border-radius:0 0 var(--r-control) var(--r-control);padding-top:0}
-  .dt:not(.dt--sum) tr:has(+ .det-row){margin-bottom:0;border-bottom:0;border-radius:var(--r-control) var(--r-control) 0 0}
-  .dt:not(.dt--sum) th,.dt:not(.dt--sum) td{border:0;padding:var(--s2) 0}
-  .dt:not(.dt--sum) td[data-label]::before,.dt:not(.dt--sum) th[data-label]::before{content:attr(data-label);display:block;font-size:var(--fs-sub);font-weight:var(--w-regular);color:var(--ink-2)}
+/* Market switcher: two tabs over one sources table. */
+.tabs{display:flex;gap:var(--s2)}
+.tabs button{min-height:var(--control-h);padding:0 var(--s4);background:none;border:1px solid var(--rule);border-radius:var(--r-control);font-size:var(--fs-sub);color:var(--ink-3);cursor:pointer}
+.tabs button[aria-pressed="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink);font-weight:600}
+/* Below 900px a wide table becomes one block per plant: the label on the left, the figure on the right. */
+@media (max-width:899px){
+  .dt--wide,.dt--wide tbody,.dt--wide tr,.dt--wide th,.dt--wide td{display:block}
+  .dt--wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .dt--wide{border-top:0}
+  .dt--wide tr{padding:var(--s3) 0;border-top:1px solid var(--ink)}
+  .dt--wide th,.dt--wide td{border:0;padding:var(--s1) 0}
+  .dt--wide tbody th{font-size:var(--fs-body)}
+  .dt--wide td{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s3);text-align:right}
+  .dt--wide td::before{content:attr(data-label);grid-row:1 / span 3;text-align:left;color:var(--ink-3)}
+  .dt--wide td>*{grid-column:2}
+  .dt--wide .n{white-space:normal}
 }
-@media (min-width:1100px){
-  .inputs{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
 
-/* Folds: every long section starts closed, so the page opens as inputs, the answer, and a short list of headings. */
-.fold{border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface);box-shadow:none}
-.fold>summary{list-style:none;cursor:pointer;min-height:var(--control-h);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--s4)}
+/* Folds: plain rows with a rule above, not boxes. The title is body-sized so it never outweighs the data. */
+.folds{display:grid;gap:0;border-bottom:1px solid var(--rule)}
+.fold{border-top:1px solid var(--rule)}
+.fold>summary{list-style:none;cursor:pointer;min-height:var(--control-h);display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
 .fold>summary::-webkit-details-marker{display:none}
-.fold>summary::after{content:"";flex:none;width:.6rem;height:.6rem;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.fold>summary::after{content:"";flex:none;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
 .fold[open]>summary::after{transform:rotate(225deg)}
-.fold>summary h2{margin:0;font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:var(--w-heavy)}
-.fold[open]>summary{border-bottom:var(--line) solid var(--ink)}
-.fold>:not(summary){margin:var(--s4)}
+.fold>summary h2,.fold>summary h3{margin:0;font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh-heading);font-weight:600}
+.fold>:not(summary){margin:0 0 var(--s4)}
+.fold>div{display:grid;gap:var(--s4)}
 .fold>summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.fold>summary::after{transition:transform .15s ease}}
 
-.dt--sum th,.dt--sum td{padding:var(--s2) var(--s3)}
-.dt--sum td,.dt--sum thead th:not(:first-child){text-align:right}
+/* Sources: one row per source, with how it is kept up to date and when it was last checked. */
+.srcs{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.srcs li{display:grid;gap:var(--s1);padding:var(--s3) 0;border-bottom:1px solid var(--rule);font-size:var(--fs-sub)}
+.srcs__name{font-size:var(--fs-body);font-weight:600}
+.srcs__meta{color:var(--ink-3)}
+@media (min-width:900px){.srcs li{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--s6)}}
 
-/* Phones: the summary becomes one card per plant, with the markets in two columns; from 760px it stays a table. */
-@media (max-width:760px){
-  .dt--sum{border:0;background:none}
-  .dt--sum thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .dt--sum tbody{display:grid;gap:var(--s4)}
-  .dt--sum tr{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) var(--s4);border:var(--line) solid var(--ink);background:var(--surface);border-radius:var(--r-control);padding:var(--s3) var(--s4)}
-  .dt--sum tbody th{grid-column:1/-1;border:0;padding:0;text-align:left}
-  .dt--sum td{border:0;padding:0;text-align:left}
-  .dt--sum td::before{content:attr(data-label);display:block;font-size:var(--fs-sub);color:var(--ink-2);font-weight:var(--w-regular)}
-}
-.method a{display:inline-flex;align-items:center;min-height:var(--tap)}
+/* Settings and other text pages */
+.nk-textpage a:not(.nk-btn){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.nk-textpage h1,.nk-textpage h2{font-family:var(--font-display);font-weight:600}
+.nk-textpage p{font-family:var(--font-display)}
+.radio-list{display:grid;gap:0;margin:0;padding:0;border:0;border-top:1px solid var(--ink);max-width:var(--measure)}
+.radio-list legend{padding:0 0 var(--s3);font-family:var(--font-display);font-size:var(--fs-title3);font-weight:600}
+.radio-list label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--s3);align-items:center;min-height:var(--control-h);padding:var(--s2) 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.radio-list input[type="radio"]{width:var(--s5);height:var(--s5);margin:0;accent-color:var(--ink)}
+.radio-list .sub{grid-column:2}
 
-/* Section links: the same row at the top of every page (the shared top bar holds no site links, docs/design-standard.md). */
-.pw-sections ul,.nk-textpage .pw-sections ul{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;margin:0;padding:0}
-.pw-sections li,.nk-textpage .pw-sections li{font-size:var(--fs-sub);line-height:var(--lh-body)}
-.pw-sections a,.nk-textpage .pw-sections a:not(.nk-btn){color:var(--ink);border-color:var(--ink);text-decoration:none;min-height:var(--control-h)}
-.pw-sections a[aria-current="page"],.nk-textpage .pw-sections a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pw-sections a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-
-/* How it works: one card per technology, each with a small looping diagram. The still frame is the default; the loops run only
-   when the device allows motion. Flat fills, 3px ink strokes, no gradients. */
-.cards--how{grid-template-columns:minmax(0,1fr)}
-@media (min-width:740px){.cards--how{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.cards--how{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* How it works: a list of plant types, each with a small drawing that plays once when it scrolls into view. */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--ink)}
 .cards--how>li{display:grid}
-.cards--how>li:last-child:nth-child(odd){grid-column:auto}
-.card--how{grid-template-areas:"thumb thumb" "name name" "desc desc" "host arrow";grid-template-rows:auto auto auto 1fr}
-.how-th{grid-area:thumb;display:block;width:100%;height:auto;aspect-ratio:5/3;margin-bottom:var(--s4);background:var(--bg-alt);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-sizing:border-box;
+.card{color:var(--ink);text-decoration:none}
+.card--how{display:grid;grid-template-columns:7.5rem minmax(0,1fr);grid-template-areas:"thumb name" "thumb desc";column-gap:var(--s4);row-gap:var(--s1);align-content:center;padding:var(--s4) 0;border-bottom:1px solid var(--rule)}
+.card--how .how-th{grid-area:thumb}
+.card__name{grid-area:name;align-self:end;font-size:var(--fs-title3);line-height:var(--lh-title3)}
+.card__desc{grid-area:desc;align-self:start;font-size:var(--fs-sub);color:var(--ink-2);text-wrap:pretty}
+.card--how:hover .card__name{text-decoration:underline;text-underline-offset:3px}
+.card--how:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (min-width:740px){.card--how{grid-template-columns:11rem minmax(0,1fr);column-gap:var(--s5)}}
+@media (min-width:1100px){.how-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s7);align-items:start}
+  .how-groups .card--how{grid-template-columns:7.5rem minmax(0,1fr)}}
+.how-th{--how-hot:#f08c00;--how-sun:#f2b705;--how-water:#3b82c4}
+.how-th{display:block;width:100%;height:auto;aspect-ratio:5/3;background:var(--bg-alt);border-radius:var(--r-control);box-sizing:border-box;
   --how-hot:#f08c00;--how-sun:#f2b705;--how-water:#3b82c4}
 /* The miniatures are drawn with the anatomy kit: solids filled in the surface colour and shaded by facing with flat ink tints. */
 .how-th path,.how-th circle,.how-th rect{vector-effect:non-scaling-stroke}
@@ -197,7 +264,6 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .how-th .level{transform-origin:left center}
 .how-sources{gap:var(--s3)}
 .how-src{margin:0;padding-left:var(--s5);display:grid;gap:var(--s1)}
-.how-sources .note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
 /* No endless loops (AGENTS.md): each miniature plays for about ten seconds when its card comes into view (js/how.js adds .is-on)
    and plays again the next time it scrolls in. Every loop ends on its resting frame. */

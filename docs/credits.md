@@ -501,10 +501,12 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Geist (typeface of the shared footer, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [Source Serif 4 (typeface for headings and prose)](https://github.com/adobe-fonts/source-serif), SIL Open Font License 1.1. Files: `public/fonts/source-serif-4-latin-wght.woff2`, `public/fonts/source-serif-4-OFL.txt`
+- [IBM Plex Sans (typeface for tables, labels and inputs)](https://github.com/IBM/plex), SIL Open Font License 1.1. Files: `public/fonts/ibm-plex-sans-latin-wght.woff2`, `public/fonts/ibm-plex-sans-OFL.txt`
 
-Cost figures come from public EIA, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json. Nothing is redistributed beyond the figures quoted.
+Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted.
 
 ## Policy Receipts
 

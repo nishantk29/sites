@@ -867,11 +867,11 @@
   {
    "app": "sites/power",
    "title": "Power",
-   "attribution": "Every figure links to its public source.",
+   "attribution": "Each figure links to its public source.",
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface, via the nk design system)",
+     "name": "Geist (typeface of the shared footer, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
@@ -887,9 +887,27 @@
       "public/ds/fonts/instrument-serif-400.woff2",
       "public/ds/fonts/instrument-serif-OFL.txt"
      ]
+    },
+    {
+     "name": "Source Serif 4 (typeface for headings and prose)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/adobe-fonts/source-serif",
+     "files": [
+      "public/fonts/source-serif-4-latin-wght.woff2",
+      "public/fonts/source-serif-4-OFL.txt"
+     ]
+    },
+    {
+     "name": "IBM Plex Sans (typeface for tables, labels and inputs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/IBM/plex",
+     "files": [
+      "public/fonts/ibm-plex-sans-latin-wght.woff2",
+      "public/fonts/ibm-plex-sans-OFL.txt"
+     ]
     }
    ],
-   "note": "Cost figures come from public EIA, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json. Nothing is redistributed beyond the figures quoted."
+   "note": "Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted."
   },
   {
    "app": "sites/promise-tracker",
