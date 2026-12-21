@@ -597,12 +597,12 @@
     },
     {
       "id": "R-068",
-      "rule": "Policy Receipts shows one status per promise and no numeric score",
+      "rule": "Policy Receipts shows one status per item, and a score only on closed records (no score for the sitting mayor while promises are held back)",
       "source": "PRODUCT.md",
       "scope": "sites/promise-tracker",
       "check": "sites/promise-tracker/test/pages.test.js",
       "status": "enforced",
-      "note": "Charts and pages tests; ended-term rule is in second-politician.test.js."
+      "note": "Updated 2026-12-21 with the trim. pages.test.js: no score on the current mayor's pages; the closed-record score is in score.test.js."
     },
     {
       "id": "R-069",
@@ -660,12 +660,12 @@
     },
     {
       "id": "R-075",
-      "rule": "Policy Receipts covers earlier NYC mayors (Koch to Adams) with sourced items, seat history and comparison, via data files only",
+      "rule": "Policy Receipts keeps the data files for earlier NYC mayors (Koch to Adams) in the repo; only Adams and de Blasio are shown, as closed records",
       "source": "owner ask 2026-12-13",
       "scope": "all",
       "check": "sites/promise-tracker/test/seats-og.test.js",
       "status": "enforced",
-      "note": ""
+      "note": "Updated 2026-12-21 (owner: fix it, trimmed). seats-og.test.js checks the files and that only shown people get a share card."
     },
     {
       "id": "R-076",
@@ -909,6 +909,33 @@
       "check": "games/hub/test/shelf.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-103",
+      "rule": "Policy Receipts shows an item only with a written rule and an agreeing check in data/checks.json; nothing held back appears on a page, in data.json or on a share card; people with nothing to show have no page",
+      "source": "owner decision 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "sites/promise-tracker/test/pages.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-104",
+      "rule": "Policy Receipts prints a Last checked date taken from data/checks.json (written by scripts/check-records.mjs with no AI), never a hard-coded schedule or the clock; a source that cannot be read moves no date",
+      "source": "owner decision 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "sites/promise-tracker/test/check-records.test.js",
+      "status": "enforced",
+      "note": "Weekly run: .github/workflows/receipts-check.yml opens a pull request."
+    },
+    {
+      "id": "R-105",
+      "rule": "Policy Receipts has its own design (Newsreader and Public Sans, own palette); light or dark follows the device and the manual choice is on its Settings page, not a header button",
+      "source": "owner decision 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": "This site only. Exceptions for own-font and forbidden-root-var are in scripts/design-standard-exceptions.json."
     }
   ]
 }
