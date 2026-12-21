@@ -10,6 +10,7 @@ Game Night is the home page for a set of party, card and puzzle games that a gro
 - **Tonight's pick**: one game a day for the players chosen, with Play, Details and Another pick.
 - **Recently played**: games opened from this page, newest first, from the hub's own localStorage. The hub cannot see a game's saved round, because each game is on its own subdomain.
 - **Collections**: Party on one phone, Card table, Daily puzzles (compact rows) and Helpers. They are an id list in `public/shelf.js` (`COLLECTIONS`); a visible game that none names lands on "More games".
+- **Settings** (a sheet): Theme (Automatic, Light, Dark) on the family's shared theme cookie, Motion (Automatic, Reduce) and Clear recently played.
 - Every tile says **Works offline** (the room-only games are hidden).
 - Tap a tile for its **details sheet** (a native `<dialog>`): about, players, how it's played, Play and How to play. Back, Escape and Close shut it.
 - Every tile is a plain link to the game, so the page works without JavaScript: the pick and the shelves are pre-rendered into `public/index.html` by `scripts/prerender-games.mjs`.
@@ -64,7 +65,7 @@ Then open http://localhost:8787. Nothing else needs installing: the repo has no 
 ## Tests
 
 ```sh
-npm test        # 150 tests, node --test test/*.test.js, well under a second
+npm test        # 151 tests, node --test test/*.test.js, well under a second
 ```
 
 The unit suite checks the Worker's routing, the game list, the shelf and its uniform box size, the filter logic and count sentence, the pre-rendered markup, copy, button looks, the radius tokens, font coverage, motion limits, the service worker and the deploy builder. It needs no network and no browser.

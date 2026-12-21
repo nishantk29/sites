@@ -76,32 +76,78 @@
     apply();
   });
 
-  // ---- the details sheet: a native modal <dialog> (it traps focus, closes on Escape and makes the page inert). The phone's
-  // Back button closes it too: opening pushes one history entry, closing pops it. ----
-  const sheet = $('sheet'), body = $('sheet-body');
-  let opener = null, pushed = false;
-  function openSheet(g, from) {
-    body.innerHTML = S.details(g);
+  // ---- sheets: the details sheet and Settings are native modal <dialog>s (the browser traps focus, closes them on Escape and
+  // makes the page inert). The phone's Back button closes them too: opening pushes one history entry, closing pops it. ----
+  const sheet = $('sheet'), body = $('sheet-body'), settings = $('settings');
+  let opener = null, pushed = false, current = null;
+  function show(dlg, from, state) {
     opener = from;
-    if (!sheet.open) sheet.showModal();
-    if (!pushed) { history.pushState({ gnDetails: g.id }, ''); pushed = true; }
+    current = dlg;
+    if (!dlg.open) dlg.showModal();
+    if (!pushed) { history.pushState(state, ''); pushed = true; }
   }
-  sheet.addEventListener('close', () => {
-    if (pushed) { pushed = false; history.back(); }
-    if (opener && opener.isConnected) opener.focus();
-  });
+  const openSheet = (g, from) => { body.innerHTML = S.details(g); show(sheet, from, { gnDetails: g.id }); };
+  for (const dlg of [sheet, settings]) {
+    dlg.addEventListener('close', () => {
+      if (pushed) { pushed = false; history.back(); }
+      if (opener && opener.isConnected) opener.focus();
+    });
+    // a tap on the dimmed page around the sheet closes it
+    dlg.addEventListener('click', (e) => {
+      if (e.target !== dlg) return;
+      const r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    });
+  }
   addEventListener('popstate', () => {
     if (!pushed) return;
     pushed = false;
-    if (sheet.open) sheet.close();
+    if (current && current.open) current.close();
   });
   $('sheet-close').addEventListener('click', () => sheet.close());
-  // a tap on the dimmed page around the sheet closes it
-  sheet.addEventListener('click', (e) => {
-    if (e.target !== sheet) return;
-    const r = sheet.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close();
+  settings.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => settings.close()));
+
+  // ---- Settings: Theme (Automatic, Light, Dark) on the family's shared theme cookie and localStorage key, the ones the
+  // theme script in <head> reads on every Game Night page; Motion (Automatic follows the device, Reduce turns it off here);
+  // and clearing Recently played. ----
+  const root = document.documentElement;
+  const cookieTail = () => (/(^|\.)hatethespurs\.com$/.test(location.hostname) ? '; Domain=.hatethespurs.com' : '') + '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+  function themeNow() {
+    const m = /(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie);
+    if (m) return m[1];
+    try { const t = store && store.getItem('theme'); if (t === 'light' || t === 'dark') return t; } catch { /* refused */ }
+    return 'auto';
+  }
+  function setTheme(v) {
+    if (v === 'auto') {
+      document.cookie = 'theme=; Max-Age=0' + cookieTail();
+      try { store.removeItem('theme'); } catch { /* refused */ }
+      root.removeAttribute('data-theme');
+    } else {
+      document.cookie = `theme=${v}; Max-Age=31536000` + cookieTail();
+      try { store.setItem('theme', v); } catch { /* refused */ }
+      root.setAttribute('data-theme', v);
+    }
+  }
+  const setMotion = (v) => { if (v === 'reduce') root.dataset.motion = 'reduce'; else delete root.dataset.motion; };
+  setMotion(read('gn-motion', 'auto'));
+  function syncSettings() {
+    const now = { theme: themeNow(), motion: read('gn-motion', 'auto') };
+    settings.querySelectorAll('[data-setting]').forEach((g) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === now[g.dataset.setting]))));
+    $('recent-clear').disabled = !read('gn-recent', []).length;
+  }
+  settings.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-setting] button');
+    if (b) {
+      const key = b.closest('[data-setting]').dataset.setting;
+      if (key === 'theme') setTheme(b.dataset.value);
+      else { write('gn-motion', b.dataset.value); setMotion(b.dataset.value); }
+      syncSettings();
+    }
+    if (e.target.closest('#recent-clear')) { write('gn-recent', []); renderRecent(); apply(); syncSettings(); }
   });
+  $('settings-open').hidden = false;
+  $('settings-open').addEventListener('click', (e) => { syncSettings(); show(settings, e.currentTarget, { gnSettings: 1 }); });
 
   document.addEventListener('click', (e) => {
     const play = e.target.closest('[data-play], #pick-play');
@@ -116,6 +162,11 @@
     openSheet(byId[box.dataset.id], box);
   });
 
+  // Back from a game: a page restored from the back-forward cache re-reads what was opened; a reloaded page whose history
+  // entry is the sheet's reopens the sheet, so the next Back closes it instead of doing nothing.
+  addEventListener('pageshow', (e) => { if (e.persisted) { renderRecent(); apply(); } });
   renderRecent();
   apply();
+  const open = history.state && history.state.gnDetails;
+  if (open && byId[open]) { pushed = true; current = sheet; body.innerHTML = S.details(byId[open]); sheet.showModal(); }
 })();

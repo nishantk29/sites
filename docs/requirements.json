@@ -900,6 +900,15 @@
       "check": null,
       "status": "gap",
       "note": "Gap: each game lives on its own subdomain, so the hub cannot read its localStorage. The hub shows Recently played from its own storage instead. Needs a cross-subdomain signal from the kit's savedGame (for example a .hatethespurs.com cookie)."
+    },
+    {
+      "id": "R-102",
+      "rule": "Game Night hub has a Settings sheet: Theme (Automatic default, Light, Dark) on the shared theme cookie, Motion (Automatic, Reduce) and Clear recently played",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/shelf.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

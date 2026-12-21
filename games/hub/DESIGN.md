@@ -59,6 +59,10 @@ The kit's `<dialog class="f-sheet">`, opened with `showModal()`, so the browser 
 - Motion: a tile lifts 2px on hover (hover-capable pointers only) and presses to `.97` (`--f-press`, 120ms); the sheet rises 12px and fades in over 160ms. One ease. All motion is off under `prefers-reduced-motion`. Nothing loops; nothing animates layout.
 - Shadows are hard offsets with no blur, and the box moves on transform only, so the shadow stays put.
 
+## Settings
+
+Owner, 2026-12-21: simple automatic dark mode, with the choice behind a settings page. A **Settings** button by the count line opens a sheet (the same native dialog): **Theme** (Automatic, the default, then Light and Dark) writes the family's shared `theme` cookie (`Domain=.hatethespurs.com`) and localStorage key, the ones the head theme script reads on every Game Night page, and Automatic clears them; **Motion** (Automatic follows the device, Reduce sets `data-motion="reduce"`, which turns off the tile lift and the sheet slide here); **Clear recently played**. The header's sun and moon toggle stays until the family removes it centrally.
+
 ## Helper tools
 
 Each entry in `public/games.js` has a `kind`. `"game"` puts it on a collection shelf and makes it a candidate for Tonight's pick. `"helper"` puts it on the Helpers shelf, under the games, and it is never the pick. A helper may set `kicker`, its note line ("Helper tool for Brass: Birmingham"). Brass Wallet is the first helper.
