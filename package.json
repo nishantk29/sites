@@ -27,6 +27,7 @@
     "build-requirements": "node scripts/requirements.mjs",
     "check-requirements": "node scripts/requirements.mjs --check",
     "regen": "node scripts/regen.mjs",
-    "check-generated": "node scripts/regen.mjs --check"
+    "check-generated": "node scripts/regen.mjs --check",
+    "ready": "node scripts/ready.mjs"
   }
 }

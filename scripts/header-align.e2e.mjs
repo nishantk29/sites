@@ -15,6 +15,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { reporter } from './ci-report.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOL = Number(process.env.ALIGN_TOL ?? 1);
@@ -89,9 +90,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const todo = (apps.length ? apps : all).filter((_, i) => i % sn === si);
   const browser = await pw.webkit.launch();
   let failures = 0; const rows = []; const seen = {};
+  const rep = reporter('Header, content and footer edges', { docs: 'scripts/header-align.e2e.mjs (the header container sets the edges; content and footer must match it)' });
+  const cmd = (app) => `PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs ${app}`;
   for (const app of todo) {
     let server;
-    try { server = await startApp(app); } catch (e) { console.log(`::error title=${app}::${e.message}`); failures++; continue; }
+    try { server = await startApp(app); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
     try {
       const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400); return { ctx, page }; };
       const first = await open(1280, '/'); const m0 = await first.page.evaluate(measure); await first.ctx.close();
@@ -102,7 +105,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         const { ctx, page } = await open(w, route); const m = await page.evaluate(measure);
         if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `align-${app.replace('/', '_')}-${name}-${w}.png`) });
         await ctx.close();
-        for (const p of problems(m)) { failures++; console.log(`::error title=${app} ${name} ${w}::${p}`); }
+        for (const p of problems(m)) { failures++; rep.fail(`${app} ${name} (${route}) at ${w}px`, p, cmd(app)); }
         if (!m.hin) continue;
         (seen[w] ??= {})[`${app} ${name}`] = `${m.hin.l.toFixed(1)}..${m.hin.r.toFixed(1)}`;
         if (name === 'home' && w === 1280) (seen.tile ??= {})[app] = [m.ring, m.radius, m.gap?.toFixed(1), m.titleFace].join(' | ');
@@ -112,8 +115,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   await browser.close();
   // one container in every app: all pages at one width share the same edges
-  for (const w of WIDTHS) { const vals = new Set(Object.values(seen[w] || {})); if (vals.size > 1) { failures++; console.log(`::error title=container ${w}::apps disagree on the header container: ${JSON.stringify(Object.entries(seen[w]).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`); } }
-  if (new Set(Object.values(seen.tile || {})).size > 1) { failures++; console.log(`::error title=logo::the logo treatment differs between apps: ${JSON.stringify(Object.entries(seen.tile).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`); }
+  for (const w of WIDTHS) { const vals = new Set(Object.values(seen[w] || {})); if (vals.size > 1) { failures++; rep.fail(`every app at ${w}px`, `apps disagree on the header container: ${JSON.stringify(Object.entries(seen[w]).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`, 'PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs'); } }
+  if (new Set(Object.values(seen.tile || {})).size > 1) { failures++; rep.fail('every app, logo', `the logo treatment differs between apps: ${JSON.stringify(Object.entries(seen.tile).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`, 'PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs'); }
+  rep.done(`${rows.length} pages measured in WebKit.`);
   console.log(`${rows.length} pages measured in WebKit; ${failures ? failures + ' problem(s)' : 'header, content and footer share one left and one right edge everywhere'}`);
   process.exit(failures ? 1 : 0);
 }

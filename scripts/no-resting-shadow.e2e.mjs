@@ -13,6 +13,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { computedAllowed, layersOf } from './no-resting-shadow.mjs';
+import { reporter } from './ci-report.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pw = createRequire((process.env.PW_DIR || ROOT) + '/')('playwright');
@@ -63,11 +64,13 @@ async function scan(page, where, fails) {
 }
 
 let failures = 0; const summary = [];
+const rep = reporter('No resting shadow', { docs: 'a box may have a shadow only on hover or press (scripts/no-resting-shadow.mjs)' });
+const cmd = (app) => `PW_DIR=<playwright dir> node scripts/no-resting-shadow.e2e.mjs ${app}`;
 const launched = {};
 for (const e of ENGINES) launched[e] = await pw[e].launch(e === 'chromium' && process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 for (const app of todo) {
   let server;
-  try { server = await startApp(app); } catch (e) { console.log(`::error title=${app}::${e.message}`); failures++; continue; }
+  try { server = await startApp(app); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
   const routes = PAGES[app] || GAME_PAGES; const fails = []; let pagesScanned = 0, clicked = 0;
   try {
     for (const engine of ENGINES) {
@@ -95,9 +98,10 @@ for (const app of todo) {
   } finally { server.stop(); }
   const uniq = [...new Set(fails)];
   summary.push(`${app}: ${pagesScanned} page loads, ${clicked} opened states, ${uniq.length ? uniq.length + ' RESTING SHADOWS' : 'clean'}`);
-  for (const f of uniq.slice(0, 40)) console.log(`::error title=${app} resting shadow::${f}`);
+  for (const f of uniq.slice(0, 40)) { const i = f.indexOf(': '); rep.fail(`${app} ${i > 0 ? f.slice(0, i) : ''}`.trim(), i > 0 ? f.slice(i + 2) : f, cmd(app)); }
   if (uniq.length) failures++;
 }
 for (const e of ENGINES) await launched[e].close();
 console.log(summary.join('\n'));
+rep.done(summary.join('  \n'));
 process.exit(failures ? 1 : 0);
