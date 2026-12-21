@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rd, loadGames } from './lib.mjs';
-import { render, START, END, HELP_START, HELP_END } from '../scripts/prerender-games.mjs';
+import { render, START, END, HELP_START, HELP_END, PICK_START, PICK_END } from '../scripts/prerender-games.mjs';
 
 const html = rd('public/index.html');
 const games = loadGames();
@@ -14,22 +14,24 @@ const visHelpers = games.filter((g) => g.visible && g.kind === 'helper');
 test('with JavaScript off, every visible game is a real link with its name in the games shelf', () => {
   assert.ok(visGames.length >= 4);
   for (const g of visGames) {
-    assert.ok(shelf.includes(`<a class="box" href="${g.href}"`), `${g.name}: link missing (run: node scripts/prerender-games.mjs)`);
+    assert.ok(shelf.includes(`<a class="box" href="${g.href}"`) || shelf.includes(`<a class="box box--row" href="${g.href}"`), `${g.name}: link missing (run: node scripts/prerender-games.mjs)`);
     assert.ok(shelf.includes(`<span class="name">${g.name}</span>`), `${g.name}: name missing`);
   }
   assert.equal((shelf.match(/<li class="item">/g) || []).length, visGames.length, 'one list item per visible game, no more');
 });
-test('with JavaScript off, every visible helper tool is a real link in the helper tools shelf, under its own heading', () => {
+test('with JavaScript off, every visible helper tool is a real link on the Helpers shelf, under its own heading', () => {
   assert.ok(visHelpers.length >= 1);
-  assert.match(helpers, /<h2 class="helpers-title" id="helpers-title">Helper tools<\/h2>/);
-  assert.match(helpers, /<ul class="shelf" id="helpers" aria-label="Helper tools">/);
+  assert.match(helpers, /<h2 class="shelf-title" id="sh-helpers">Helpers<\/h2>/);
   for (const g of visHelpers) {
-    assert.ok(helpers.includes(`<a class="box" href="${g.href}"`), `${g.name}: link missing`);
+    assert.ok(helpers.includes(`<a class="box box--row" href="${g.href}"`), `${g.name}: link missing`);
     assert.ok(helpers.includes(`<span class="name">${g.name}</span>`), `${g.name}: name missing`);
-    assert.ok(helpers.includes(`<span class="kicker">${g.kicker}</span>`), `${g.name}: kicker missing`);
+    assert.ok(!shelf.includes(g.href), `${g.name} must not be on a game shelf`);
   }
   assert.equal((helpers.match(/<li class="item">/g) || []).length, visHelpers.length, 'one list item per visible helper, no more');
-  for (const g of visHelpers) assert.ok(!shelf.includes(g.href), `${g.name} must not be on the games shelf`);
+});
+test("with JavaScript off, Tonight's pick is there with its Play link (the one filled primary)", () => {
+  const pick = html.slice(html.indexOf(PICK_START), html.indexOf(PICK_END));
+  assert.match(pick, /<a class="f-btn f-btn--primary" id="pick-play" href="https:\/\/[a-z]+\.hatethespurs\.com">Play<\/a>/);
 });
 test('the header and footer are kit blocks (filled by sync-kit), not written by this generator', () => {
   assert.ok(html.includes('<!-- gk-header {"name":"Game Night","family":"sites"} -->'));

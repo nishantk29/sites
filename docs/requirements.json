@@ -855,6 +855,60 @@
       "check": "scripts/foundation.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-097",
+      "rule": "Quest Night, The Gilded Chamber, Two Truths and Table Questions are hidden from the Game Night hub (visible:false; code and sites kept)",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-098",
+      "rule": "Game Night hub is a launcher: Tonight's pick, a Players chip row (1, 2, 3-4, 5+) that filters every shelf, collection shelves (Party games, Card table, Daily puzzles, Helpers) that scroll sideways with snap on a phone, and a details sheet on a native dialog",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/shelf.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-099",
+      "rule": "Hub tiles share one border, one ink per theme and one lightness band for every cover in light and dark; no filled tag pills",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-100",
+      "rule": "Every hub tile for a game that works offline says Works offline",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-101",
+      "rule": "Hub shows a saved round (Continue) and today's puzzle done state per game",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": null,
+      "status": "gap",
+      "note": "Gap: each game lives on its own subdomain, so the hub cannot read its localStorage. The hub shows Recently played from its own storage instead. Needs a cross-subdomain signal from the kit's savedGame (for example a .hatethespurs.com cookie)."
+    },
+    {
+      "id": "R-102",
+      "rule": "Game Night hub has a Settings sheet: Theme (Automatic default, Light, Dark) on the shared theme cookie, Motion (Automatic, Reduce) and Clear recently played",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/shelf.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
