@@ -15,6 +15,18 @@
  ],
  "apps": [
   {
+   "app": "games/arcade",
+   "title": "Arcade",
+   "inspiredBy": [
+    {
+     "name": "Classic arcade genres: brick breaker, snake-like, falling-block stacker, vertical shooter, paddle duel",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored."
+  },
+  {
    "app": "games/bluff-dice",
    "title": "Bluff Dice",
    "inspiredBy": [
@@ -970,7 +982,7 @@
      ]
     }
    ],
-   "note": "The layout follows Last Letter, which is first-party. The design-system copy in public/ds is first-party."
+   "note": "The card banners are redrawn from our own sites (scripts/banners.mjs). The design-system copy in public/ds is first-party."
   }
  ]
 }

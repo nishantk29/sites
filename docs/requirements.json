@@ -927,6 +927,15 @@
       "check": "sites/reelmap/test/service-links.test.ts",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-105",
+      "rule": "Sites hub cards lead with a banner that resembles the actual site (a redrawn piece of its real screen in its own colours, light and dark, built from its data) and one fact line read from that site's data",
+      "source": "owner ask 2026-12-21 (make the hub more interesting; leverage existing projects; the banner should resemble the actual site)",
+      "scope": "sites/sites-hub",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

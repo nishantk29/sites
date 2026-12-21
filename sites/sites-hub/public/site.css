@@ -1,50 +1,74 @@
-/* Sites hub in Last Letter's look: the accent only on the hero card, and one outlined card per site.
-   Phones get one column; from 740px the hero spans the top and the sites sit in a two-by-two grid that uses the width.
-   The shared warm paper, page frame and spacing rhythm (--page-top, --section-gap, --card-gap, --card-pad) come from the
-   design system, as on every site; light and dark follow the system scheme. Surfaces have a 3px ink border, 4px corners and a hard offset shadow with no blur. */
+/* Sites hub: a quiet personal index with its own ground, not the games' warm paper. Neutral greys, one accent (the brand red,
+   on the index numbers only), strong type, and the live previews as the one visual. Light and dark follow the system or the
+   header toggle with the same selectors as tokens.css. Cards keep the family's raised hover and press (.nk-tap). */
+:root{--bg:#fafaf9;--bg-alt:#f0efed;--surface:#ffffff;--ink:#141414;--ink-2:#3d3d3b;--ink-3:#5f5e5b;--rule:#dedcd8;--link:#141414}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--bg-alt:#1b1b1a;--surface:#171717;--ink:#ededeb;--ink-2:#c9c8c4;--ink-3:#a3a29e;--rule:#2f2f2d;--link:#ededeb}}
+:root[data-theme="dark"]{--bg:#121212;--bg-alt:#1b1b1a;--surface:#171717;--ink:#ededeb;--ink-2:#c9c8c4;--ink-3:#a3a29e;--rule:#2f2f2d;--link:#ededeb}
+
 .page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top)}
-.page>main{display:grid;gap:var(--section-gap)}
+.page>main{display:grid;gap:var(--s7)}
 
-/* hero: the page's one accent surface and its one standout moment */
-.hero{display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0;background:var(--accent);color:var(--accent-ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
-.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:30ch;text-wrap:balance}
-/* the heading for the list of sites is only for screen readers; it still sits on the type scale */
-#sites-title{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
+.hero{display:grid;gap:var(--s4);justify-items:start;margin:0;padding:0}
+.hero__title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);font-weight:var(--w-heavy)}
+.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);color:var(--ink-2)}
+.pick{display:grid;gap:var(--s2);justify-items:start}
+.pick__go[hidden]{display:none}
+.pick__go:focus-visible,.card:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
+.pick__out{font-size:var(--fs-body);color:var(--ink-2);max-width:52ch}
+.pick__out:empty{display:none}
 
-/* the sites: one card each, stacked, the whole card is the link (its name is an h3 for heading navigation) */
-.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--card-gap)}
-/* The text takes the card's full width; the arrow sits on the address line, so a phone never squeezes the description. */
-.card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "desc desc" "host arrow";grid-template-rows:auto auto 1fr;align-items:start;column-gap:var(--s4);
-  margin:0 var(--s1) var(--s1) 0;padding:var(--card-pad);background:var(--surface);color:var(--ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none;
-  --nk-ix-rest:5px 5px 0;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
-/* the shared interaction states (docs/design-standard.md): hover lifts, press sinks */
-@media (hover:hover){.card:hover{text-decoration:none;transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
-.card:active{transform:scale(var(--nk-ix-press-scale));box-shadow:var(--nk-ix-rest) var(--ink);transition-duration:var(--nk-ix-press-ms)}
-.card__name{grid-area:name;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
-.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
-.card__host{grid-area:host;align-self:end;padding-top:var(--s4);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
-.card__arrow{grid-area:arrow;width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
-  align-self:end}
-
-
-@media (min-width:740px){
-  /* the title keeps its one-line width; the lede sits beside it when both fit and drops under it when they don't */
-  .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s7);padding:var(--s7) var(--s6)}
-  .hero__title{flex:0 1 auto}
-  .hero__lede{flex:0 1 22rem}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cards>li{display:grid}
-  .cards>li:last-child:nth-child(odd){grid-column:1 / -1} /* an odd last site spans the row instead of leaving a hole */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
+.cards>li{display:grid}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"banner banner" "no name" ". desc" ". fact" ". host";
+  column-gap:var(--s3);align-content:start;padding:var(--s4);background:var(--surface);color:var(--ink);
+  border:1px solid var(--rule);border-radius:var(--r-control);box-shadow:none}
+.card__no{grid-area:no;align-self:baseline;font-size:var(--fs-sub);font-weight:var(--w-heavy);color:var(--accent);font-variant-numeric:tabular-nums}
+.card__name{grid-area:name;align-self:baseline;font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy)}
+.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2)}
+.card__fact{grid-area:fact;margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--rule);font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.card__host{grid-area:host;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s3);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
+.card__arrow{flex:none;width:var(--s5);height:var(--s5);fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
+@media (hover:hover){
+  .card:hover .card__arrow{transform:translateX(3px)}
 }
-@media (min-width:1100px){
-  .hero{padding:var(--s8) var(--s7)}
+/* the card "Pick one for me" chose gets an accent ring, so the choice stays visible */
+.card.is-pick{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+
+/* Banners (scripts/banners.mjs): each site's own paper look, 2px ink frame, its own colours, light and dark like the site */
+.card__banner{grid-area:banner;display:block;margin-bottom:var(--s4);border:2px solid var(--b-ink);border-radius:6px;overflow:hidden;aspect-ratio:400/250;
+  --b-bg:#f4efe6;--b-ink:#1b1a17;--b-muted:#55514a;--b-surface:#fbf8f1;--b-rule:#d8cfbe;--b-red:#c8102e;--b-on-red:#fdfcfa;--b-teal:#0f766e;--b-accent:#a3321f;--b-on-accent:#ffffff;
+  --b-done:#1d7a3a;--b-working:#2f6fcf;--b-stuck:#b25e00;--b-broken:#7a0f1f;--b-none:#6b665a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card__banner{--b-bg:#1b1a17;--b-ink:#f4efe6;--b-muted:#bdb5a1;--b-surface:#23211d;--b-rule:#3a3832;--b-red:#ff574b;--b-on-red:#1b1a17;--b-teal:#14867d;--b-accent:#e8735c;--b-on-accent:#1b1a17;
+  --b-done:#30d158;--b-working:#409cff;--b-stuck:#ffb340;--b-broken:#ff453a;--b-none:#a39c8c}}
+:root[data-theme="dark"] .card__banner{--b-bg:#1b1a17;--b-ink:#f4efe6;--b-muted:#bdb5a1;--b-surface:#23211d;--b-rule:#3a3832;--b-red:#ff574b;--b-on-red:#1b1a17;--b-teal:#14867d;--b-accent:#e8735c;--b-on-accent:#1b1a17;
+  --b-done:#30d158;--b-working:#409cff;--b-stuck:#ffb340;--b-broken:#ff453a;--b-none:#a39c8c}
+.banner__svg{display:block;width:100%;height:auto}
+.b-bg{fill:var(--b-bg)}
+.b-t{font-family:inherit;font-size:17px;font-weight:400}
+.b-t:not([fill]){fill:var(--b-ink)}
+.b-head{font-size:22px;font-weight:900}.b-strong{font-weight:700}.b-small{font-size:15px}.b-tiny{font-size:15px}.b-big{font-size:40px;font-weight:900}
+.b-t.b-muted{fill:var(--b-muted)}.b-t.b-on-red{fill:var(--b-on-red)}.b-t.b-on-teal{fill:#fff}.b-t.b-on-accent{fill:var(--b-on-accent)}
+.b-card,.b-field{fill:var(--b-surface);stroke:var(--b-ink);stroke-width:2}
+.b-badge{fill:none;stroke:var(--b-ink);stroke-width:1.5}
+.b-tag{fill:var(--b-bg);stroke:var(--b-rule);stroke-width:1.5}
+.b-track{fill:var(--b-rule)}
+.b-line{fill:none;stroke:var(--b-ink);stroke-width:2;stroke-linecap:round}
+.b-red{fill:var(--b-red)}.b-teal{fill:var(--b-teal)}.b-accent{fill:var(--b-accent)}
+.b-st-done{fill:var(--b-done)}.b-st-working{fill:var(--b-working)}.b-st-stuck{fill:var(--b-stuck)}.b-st-broken{fill:var(--b-broken)}.b-st-none{fill:var(--b-none)}
+
+/* from 740px each site is one row: number, words, and the banner on the right */
+@media (min-width:740px){
+  .page>main{gap:var(--s8)}
+  .hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
+  .card{grid-template-columns:2.5rem minmax(0,1fr) minmax(0,44%);grid-template-rows:auto auto auto 1fr;grid-template-areas:"no name banner" ". desc banner" ". fact banner" ". host banner";
+    column-gap:var(--s5);padding:var(--s5)}
+  .card__banner{align-self:start;margin:0}
+  .card__host{align-self:end}
 }
 @media (prefers-reduced-motion:reduce){
-  .card{transition:none}
-  .card:active{transform:none}
+  .card__arrow{transition:none}
+  .card:hover .card__arrow{transform:none}
 }
 
 /* Credits, help and 404 use the shared text page (.nk-textpage in the design system). Credits adds only the groups inside a
