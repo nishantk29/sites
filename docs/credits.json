@@ -711,32 +711,6 @@
    "note": "An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Geist and Instrument Serif are the only third-party faces."
   },
   {
-   "app": "sites/front-page",
-   "title": "Hate the Spurs front page",
-   "inspiredBy": [],
-   "reusedCode": [
-    {
-     "name": "Geist (typeface, via the nk design system)",
-     "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
-     "files": [
-      "public/ds/fonts/geist-var.woff2",
-      "public/ds/fonts/geist-OFL.txt"
-     ]
-    },
-    {
-     "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
-     "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/Instrument/instrument-serif",
-     "files": [
-      "public/ds/fonts/instrument-serif-400.woff2",
-      "public/ds/fonts/instrument-serif-OFL.txt"
-     ]
-    }
-   ],
-   "note": "Preview page; the design-system copy in public/ds is first-party, from packages/nk-design-system."
-  },
-  {
    "app": "sites/manuals",
    "title": "Manuals",
    "attribution": "Every file comes straight from the maker's own site. We keep no copies.",

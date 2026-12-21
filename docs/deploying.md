@@ -47,10 +47,9 @@ Set them in the repo on GitHub under **Settings > Secrets and variables > Action
 
 Workflow file: `.github/workflows/deploy-site.yml`, named **Deploy site** in the Actions tab. It works like **Deploy game**: start it by hand, pick the site, and it runs the site's tests if it has any, installs packages if it has a lockfile, then runs `wrangler deploy` from that site's folder. It uses the same two secrets.
 
-Sites in the list: `front-page`, `manuals`, `nyc-trains`, `power`, `promise-tracker`, `sites-hub`.
+Sites in the list: `manuals`, `nyc-trains`, `power`, `promise-tracker`, `sites-hub`.
 
-- `manuals` is preview only, like `front-page`: no route, `workers_dev: true`. It first needs its catalog built (`npm run build` does that, and the deploy runs the tests, which build it). A domain needs Nishant's explicit yes.
-- `front-page` is preview only. Its `wrangler.jsonc` has no route and `workers_dev: true`, so it deploys to its `workers.dev` address and does not touch hatethespurs.com. Taking over the bare domain needs Nishant's explicit yes and a route change.
+- `manuals` is preview only: no route, `workers_dev: true`. It first needs its catalog built (`npm run build` does that, and the deploy runs the tests, which build it). A domain needs Nishant's explicit yes.
 - `reelmap` is not in the list. Its config is `wrangler.toml` (not `wrangler.jsonc`), and it routes to `reelmap.hatethespurs.com` (with the old `watch.hatethespurs.com` kept), so it needs its own decision before this workflow can deploy it.
 
 The test `scripts/deploy-site-workflow.test.mjs` checks the trigger is manual only and that the list matches the sites with a `wrangler.jsonc`.
@@ -146,7 +145,7 @@ Two workflows run entirely on GitHub, so nothing depends on anyone's computer.
   - A PR whose changed files all sit inside `games/<app>/` or `sites/<app>/` (docs, root `.md` files and the deploy workflows aside) runs the browser checks for those apps only. Any other change (packages/, scripts/, `ci.yml`, root files) runs them on every app. Editing a deploy workflow does not make every app run.
   - npm (`~/.npm`) and the Playwright browsers (`~/.cache/ms-playwright`, keyed on the Playwright version) are cached.
 - **Deploy on merge** (`.github/workflows/deploy-on-merge.yml`): when a change lands on `main`, each game folder it changed (and the hub) is tested, deployed and checked live at its own address. Merging the pull request is the approval. Games run in parallel and one app's failure does not stop the others.
-- Sites with a `wrangler.jsonc` deploy on merge too (front-page, nyc-trains, promise-tracker, sites-hub). Not covered on purpose: Mafia Night (its own workflow with a live smoke test, which also runs on merge) and reelmap (`wrangler.toml`, needs its own decision). The manual **Deploy game**, **Deploy hub** and **Deploy site** workflows still work for a redeploy.
+- Sites with a `wrangler.jsonc` deploy on merge too (nyc-trains, promise-tracker, sites-hub). Not covered on purpose: Mafia Night (its own workflow with a live smoke test, which also runs on merge) and reelmap (`wrangler.toml`, needs its own decision). The manual **Deploy game**, **Deploy hub** and **Deploy site** workflows still work for a redeploy.
 - A failed live check turns the run red. It does not roll back; redeploy the last good commit from the Actions tab.
 - Every game with rooms then gets a room check (`scripts/room-smoke.mjs`): it makes a room and seats a host and a guest on each of the game's addresses, old ones included. The deployed game's check fails its own deploy, and a last step checks every game with rooms, so a room that broke anywhere turns the run red. Mafia Night's workflow runs the same check. To run it by hand: `node scripts/room-smoke.mjs --all`.
 

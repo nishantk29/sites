@@ -15,7 +15,6 @@ on:
         type: choice
         required: true
         options:
-          - front-page
           - manuals
           - nyc-trains
           - power
