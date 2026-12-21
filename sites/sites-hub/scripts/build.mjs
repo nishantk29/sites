@@ -1,5 +1,5 @@
 // Builds public/index.html and public/404.html from data/sites.json: one hero card, then one card per site, in the order of the file.
-// The accent only on the hero; each card leads with a preview of the site on its own colour, then its name, purpose and one fact. The 404 lists the same cards,
+// A quiet index: a short intro, then one card per site with a preview of the site itself, its name, purpose and one fact. The 404 lists the same cards,
 // so a lost visitor is one tap from any site.
 import fs from 'node:fs';
 import { header, footer, notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
@@ -14,32 +14,37 @@ const num = (n) => n.toLocaleString('en-US');
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const FACTS = {
   receipts() {
+    // The site's scorecard, which the card preview shows, counts the current mayor's platform pledges and promises
+    // (recorded actions are not promises), so the fact line counts the same thing.
     const dir = '../../sites/promise-tracker/data/politicians';
     const people = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => read(`sites/promise-tracker/data/politicians/${f}`));
-    // the site counts platform pledges and promises as promises; recorded actions are not promises
-    const items = people.reduce((n, p) => n + p.items.filter((i) => i.section === 'platform' || i.section === 'promise').length, 0);
-    const latest = people.map((p) => p.reviewedThrough).sort().at(-1);
-    return `${num(items)} promises from ${people.length} mayors, reviewed to ${day(latest)}`;
+    const now = people.reduce((a, p) => (p.termStart > a.termStart ? p : a));
+    const n = now.items.filter((i) => i.section === 'platform' || i.section === 'promise').length;
+    return `${num(n)} promises tracked for ${now.name}, last checked ${day(now.reviewedThrough)}`;
   },
-  nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations across the subway, LIRR and PATH`,
+  nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations on the subway, LIRR and PATH`,
   manuals() {
     const dir = '../../sites/manuals/data/catalog';
-    const n = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).reduce((a, f) => a + read(`sites/manuals/data/catalog/${f}`).length, 0);
-    return `${num(n)} devices in the catalogue so far`;
+    const all = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => read(`sites/manuals/data/catalog/${f}`));
+    return `${num(all.length)} models from ${new Set(all.map((d) => d.brand)).size} brands so far`;
   },
   power() {
     const d = read('sites/power/public/data/inputs.json');
-    return `${Object.keys(d.cases).length} plant types, costs checked ${day(d.checked)}`;
+    return `${Object.keys(d.cases).length} plant types, costs last checked ${day(d.checked)}`;
   },
   gamenight() {
+    // Games on the Game Night shelf: listed (visible) entries of kind "game". The owner is also unlisting these four in a
+    // separate change; they are excluded here so the count is right before and after it lands (drop this once it has).
+    const UNLISTING = new Set(['quest', 'gilded', 'truths', 'table']);
     const js = fs.readFileSync('../../games/hub/public/games.js', 'utf8');
-    const games = [...js.matchAll(/visible: true, kind: "game",[\s\S]*?name: "([^"]+)"/g)].map((m) => m[1]);
-    return `${games.length} games, including ${games.slice(0, 2).join(', ')} and ${games[2]}`;
+    const games = [...js.matchAll(/id: "([a-z0-9-]+)", visible: (true|false), kind: "([a-z]+)",[\s\S]*?name: "([^"]+)"/g)]
+      .filter((m) => m[2] === 'true' && m[3] === 'game' && !UNLISTING.has(m[1])).map((m) => m[4]);
+    return `${games.length} games, from ${games[0]} to ${games.at(-1)}`;
   },
-};
+  };
 const fact = (s) => {
   try { const f = FACTS[s.host]?.(); if (f && !/NaN|undefined|Invalid/.test(f)) return f; } catch { /* fall through to the static line */ }
-  return s.fact;
+  return s.fact || '';
 };
 // Previews: phone-size captures of each live site (scripts/previews.mjs), AVIF with a WebP fallback, light and dark.
 // The shared theme script flips the dark <source> media on the first hand-picked theme; pick.js keeps it right on later toggles.
@@ -51,7 +56,10 @@ const preview = (s, i) => {
   const lazy = i === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
   return `<span class="card__shot"><picture><source type="image/avif" media="(prefers-color-scheme: dark)" data-scheme="dark" srcset="${src('dark', 'avif')}"><source type="image/webp" media="(prefers-color-scheme: dark)" data-scheme="dark" srcset="${src('dark', 'webp')}"><source type="image/avif" srcset="${src('light', 'avif')}"><img src="${src('light', 'webp')}" width="${PREVIEW.w}" height="${PREVIEW.h}" alt="" decoding="async" ${lazy}></picture></span>`;
 };
-const card = (s, i) => `<li><a class="card card--${s.color}" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">${preview(s, i)}<span class="card__no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3 class="card__name">${esc(s.name)}</h3><span class="card__desc">${esc(s.desc)}</span><span class="card__fact">${esc(fact(s))}</span><span class="card__host">${s.host}.hatethespurs.com</span>${arrow}</a></li>`;
+const card = (s, i) => {
+  const f = fact(s);
+  return `<li><a class="card nk-tap" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">${preview(s, i)}<span class="card__no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3 class="card__name">${esc(s.name)}</h3><span class="card__desc">${esc(s.desc)}</span>${f ? `<span class="card__fact">${esc(f)}</span>` : ''}<span class="card__host">${s.host}.hatethespurs.com${arrow}</span></a></li>`;
+};
 const names = sites.map((s) => s.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('');
 
@@ -66,8 +74,8 @@ ${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4efe6">
-<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf9">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -86,7 +94,6 @@ ${TOP}
 <div class="hero">
   <h1 class="hero__title">${esc(h1)}</h1>
   <p class="hero__lede">${esc(lede)}</p>
-  <p class="hero__meta">${sites.length} sites. Free, no sign-up, nothing to install.</p>
   <div class="pick"><button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
 </div>
 <section class="sites" id="sites" aria-labelledby="sites-title">
@@ -103,9 +110,9 @@ ${FOOT}
 
 fs.writeFileSync('public/index.html', page({
   title: 'Hate the Spurs',
-  description: `Small free sites I made: ${list}.`,
+  description: `Small websites I built: ${list}.`,
   h1: 'Hate the Spurs',
-  lede: 'Small sites I made because I wanted them. Poke around, nothing here wants your email.',
+  lede: 'Small websites I built for New York politics, subway times, streaming, manuals, power plant costs and party games.',
 }));
 fs.writeFileSync('public/404.html', `<!doctype html>
 <html lang="en">
@@ -115,8 +122,8 @@ ${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found - Hate the Spurs</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4efe6">
-<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf9">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -162,8 +169,8 @@ ${THEME_HEAD}
 <title>Credits - Hate the Spurs</title>
 <meta name="description" content="Where the data, code and fonts on each Hate the Spurs site come from.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4efe6">
-<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf9">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>

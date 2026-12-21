@@ -1,72 +1,58 @@
-/* Sites hub: the accent only on the hero card, then one card per site that leads with a preview of the site itself on that
-   site's colour (the colour is the mat; the card's text sits on the page's own surface, so light and dark both follow the theme).
-   Phones get one column, 740px two, 1100px three. Borders are the shared line, corners the control radius, no resting shadow. */
-.page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top)}
-.page>main{display:grid;gap:var(--section-gap)}
+/* Sites hub: a quiet personal index with its own ground, not the games' warm paper. Neutral greys, one accent (the brand red,
+   on the index numbers only), strong type, and the live previews as the one visual. Light and dark follow the system or the
+   header toggle with the same selectors as tokens.css. Cards keep the family's raised hover and press (.nk-tap). */
+:root{--bg:#fafaf9;--bg-alt:#f0efed;--surface:#ffffff;--ink:#141414;--ink-2:#3d3d3b;--ink-3:#5f5e5b;--rule:#dedcd8;--link:#141414}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--bg-alt:#1b1b1a;--surface:#171717;--ink:#ededeb;--ink-2:#c9c8c4;--ink-3:#a3a29e;--rule:#2f2f2d;--link:#ededeb}}
+:root[data-theme="dark"]{--bg:#121212;--bg-alt:#1b1b1a;--surface:#171717;--ink:#ededeb;--ink-2:#c9c8c4;--ink-3:#a3a29e;--rule:#2f2f2d;--link:#ededeb}
 
-.hero{display:grid;gap:var(--s3);padding:var(--s6) var(--s4) var(--s5);margin:0;background:var(--accent);color:var(--accent-ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
-.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:30ch;text-wrap:balance}
-.hero__meta{font-size:var(--fs-sub);font-weight:var(--w-heavy)}
-.pick{display:grid;gap:var(--s2);align-content:start;margin-top:var(--s2)}
-.pick__go{justify-self:start}
+.page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top)}
+.page>main{display:grid;gap:var(--s7)}
+
+.hero{display:grid;gap:var(--s4);justify-items:start;margin:0;padding:0}
+.hero__title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);font-weight:var(--w-heavy)}
+.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);color:var(--ink-2);max-width:52ch;text-wrap:pretty}
+.pick{display:grid;gap:var(--s2);justify-items:start}
 .pick__go[hidden]{display:none}
 .pick__go:focus-visible,.card:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
-.pick__out{font-size:var(--fs-body);font-weight:var(--w-medium);max-width:40ch}
+.pick__out{font-size:var(--fs-body);color:var(--ink-2);max-width:52ch}
 .pick__out:empty{display:none}
 
-.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--card-gap)}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
 .cards>li{display:grid}
-.card{--c:#ffd93d;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"shot shot" "name name" "desc desc" "fact fact" "host arrow";grid-template-rows:auto auto auto auto 1fr;
-  align-content:start;position:relative;overflow:hidden;background:var(--surface);color:var(--ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none;
-  --nk-ix-rest:0 0 0;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease),box-shadow var(--nk-ix-hover-ms) var(--nk-ix-ease)}
-.card--peach{--c:#ffb86b}.card--yellow{--c:#ffd93d}.card--sky{--c:#7cc8ff}.card--lilac{--c:#b9a3ff}.card--mint{--c:#6fe0a6}.card--pink{--c:#ff93be}
-.card>:not(.card__shot,.card__no){margin-inline:var(--card-pad)}
-.card__shot{grid-area:shot;display:flex;justify-content:center;height:212px;padding-top:var(--s5);background:var(--c);border-bottom:var(--line) solid var(--ink);overflow:hidden}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"shot shot" "no name" ". desc" ". fact" ". host";
+  column-gap:var(--s3);align-content:start;padding:var(--s4);background:var(--surface);color:var(--ink);
+  border:1px solid var(--rule);border-radius:var(--r-control);box-shadow:none}
+.card__shot{grid-area:shot;display:flex;justify-content:center;height:196px;margin-bottom:var(--s4);padding-top:var(--s5);background:var(--bg-alt);border:1px solid var(--rule);border-radius:calc(var(--r-control) - 1px);overflow:hidden}
 .card__shot picture{display:block}
-.card__shot img{display:block;width:196px;height:auto;border:var(--line) solid #1b1a17;border-bottom:0;border-radius:10px 10px 0 0;background:#f4efe6;
+.card__shot img{display:block;width:184px;height:auto;border:1px solid var(--rule);border-bottom:0;border-radius:10px 10px 0 0;background:#fafaf9;
   transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
-.card__no{position:absolute;top:var(--s3);left:var(--s3);font-size:var(--fs-sub);font-weight:var(--w-heavy);color:#1b1a17;font-variant-numeric:tabular-nums}
-.card__name{grid-area:name;margin-top:var(--s4);font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
-.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
-.card__fact{grid-area:fact;display:flex;gap:var(--s2);align-items:baseline;margin-top:var(--s3);font-size:var(--fs-sub);line-height:var(--lh-body);font-weight:var(--w-heavy);font-variant-numeric:tabular-nums;text-wrap:pretty}
-.card__fact::before{content:"";flex:none;width:10px;height:10px;background:var(--c);border:2px solid var(--ink);border-radius:2px;transform:translateY(1px)}
-.card__host{grid-area:host;align-self:end;padding:var(--s4) 0 var(--card-pad);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
-.card__arrow{grid-area:arrow;align-self:end;margin-bottom:var(--card-pad);width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+.card__no{grid-area:no;align-self:baseline;font-size:var(--fs-sub);font-weight:var(--w-heavy);color:var(--accent);font-variant-numeric:tabular-nums}
+.card__name{grid-area:name;align-self:baseline;font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy)}
+.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:52ch;text-wrap:pretty}
+.card__fact{grid-area:fact;margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--rule);font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink);font-variant-numeric:tabular-nums;text-wrap:pretty}
+.card__host{grid-area:host;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s3);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
+.card__arrow{flex:none;width:var(--s5);height:var(--s5);fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
   transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
 @media (hover:hover){
-  .card:hover{text-decoration:none;transform:translate(-2px,-2px);box-shadow:var(--nk-ix-hover-offset) var(--ink)}
   .card:hover .card__shot img{transform:translateY(-6px)}
   .card:hover .card__arrow{transform:translateX(3px)}
 }
-.card:active{transform:scale(var(--nk-ix-press-scale));box-shadow:none;transition-duration:var(--nk-ix-press-ms)}
-/* the card "Pick one for me" chose keeps the hover lift, so the choice stays visible */
-.card.is-pick{transform:translate(-2px,-2px);box-shadow:var(--nk-ix-hover-offset) var(--ink)}
+/* the card "Pick one for me" chose keeps the hover state, so the choice stays visible */
+.card.is-pick{transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}
 .card.is-pick .card__shot img{transform:translateY(-6px)}
 
-/* in dark the mats step down a little, so six bright blocks don't glare off the dark page */
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card__shot{background:color-mix(in oklab,var(--c) 80%,#1b1a17)}}
-:root[data-theme=dark] .card__shot{background:color-mix(in oklab,var(--c) 80%,#1b1a17)}
-
+/* from 740px each site is one row: number, words, and the preview on the right */
 @media (min-width:740px){
-  .hero{padding:var(--s7) var(--s6) var(--s6);grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s6);align-items:end}
-  .hero__title{grid-column:1/-1}
-  .hero__lede,.hero__meta{grid-column:1}
-  .pick{grid-column:2;grid-row:2/span 2;justify-items:end;margin-top:0}
-  .pick__out{text-align:right}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .card__shot{height:232px}
-  .card__shot img{width:212px}
-}
-@media (min-width:1100px){
-  .hero{padding:var(--s8) var(--s7) var(--s7)}
-  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .page>main{gap:var(--s8)}
+  .hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
+  .card{grid-template-columns:2.5rem minmax(0,1fr) 17rem;grid-template-rows:auto auto auto 1fr;grid-template-areas:"no name shot" ". desc shot" ". fact shot" ". host shot";
+    column-gap:var(--s5);padding:var(--s5)}
+  .card__shot{align-self:start;height:12.5rem;margin:0}
+  .card__host{align-self:end}
 }
 @media (prefers-reduced-motion:reduce){
-  .card,.card__shot img,.card__arrow{transition:none}
-  .card:hover,.card:active,.card.is-pick,.card:hover .card__shot img,.card.is-pick .card__shot img,.card:hover .card__arrow{transform:none}
+  .card__shot img,.card__arrow{transition:none}
+  .card.is-pick,.card:hover .card__shot img,.card.is-pick .card__shot img,.card:hover .card__arrow{transform:none}
 }
 
 /* Credits, help and 404 use the shared text page (.nk-textpage in the design system). Credits adds only the groups inside a

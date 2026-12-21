@@ -7,7 +7,7 @@ const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const html = fs.readFileSync('public/index.html', 'utf8');
 
 test('every site has a host, a name and a description, with no duplicate hosts', () => {
-  for (const s of sites) for (const k of ['host', 'name', 'desc', 'color', 'fact']) assert.ok(String(s[k] ?? '').trim(), `${s.host}: ${k}`);
+  for (const s of sites) for (const k of ['host', 'name', 'desc']) assert.ok(String(s[k] ?? '').trim(), `${s.host}: ${k}`);
   assert.equal(new Set(sites.map((s) => s.host)).size, sites.length);
 });
 
@@ -18,7 +18,7 @@ test('the built page links every site over https on the main domain', () => {
 });
 
 test('the page lists every site once, in file order, with only the shared scripts plus pick.js', () => {
-  const links = [...html.matchAll(/class="card card--[a-z]+" href="([^"]+)"/g)].map((m) => m[1]);
+  const links = [...html.matchAll(/class="card nk-tap" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, sites.map((s) => `https://${s.host}.hatethespurs.com/`));
   // The shared light/dark script and the hidden 'coyg' egg module (the one footer script every site carries) are the only scripts.
   assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>|<script src="\/pick\.js" defer><\/script>/g, ''), /<script/);
@@ -39,10 +39,10 @@ test('every card leads with a preview in light and dark, AVIF with WebP fallback
 
 test('every card carries one fact line, read from the site data where it can be, never NaN or undefined', () => {
   const facts = [...html.matchAll(/<span class="card__fact">([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.equal(facts.length, sites.length);
+  assert.equal(facts.length, sites.filter((s) => s.fact).length, 'one fact line per site that has a fallback fact');
   for (const f of facts) assert.doesNotMatch(f, /NaN|undefined|Invalid/);
-  assert.match(facts[sites.findIndex((s) => s.host === 'nyctrains')], /^\d[\d,]* stations/);
-  assert.match(facts[sites.findIndex((s) => s.host === 'gamenight')], /^\d+ games/);
+  assert.ok(facts.some((f) => /^\d[\d,]* stations/.test(f)), 'NYC Trains station count');
+  assert.ok(facts.some((f) => /^\d+ games/.test(f)), 'Game Night game count');
 });
 
 test('the page weighs little: HTML, site CSS and pick.js under 24 KB before compression', () => {
@@ -72,7 +72,7 @@ test('the copy follows the writing rules: no em dashes, no all-caps words, no ex
   const text = (html + fs.readFileSync('public/404.html', 'utf8')).replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /\u2014/);
   assert.doesNotMatch(text, /!/);
-  assert.doesNotMatch(text.replace(/\b(NYC|LIRR|PATH)\b/g, ''), /\b[A-Z]{3,}\b/);
+  assert.doesNotMatch(text.replace(/\b(NYC|LIRR|PATH|VPN)\b/g, ''), /\b[A-Z]{3,}\b/);
 });
 
 test('the credits page has one section per site in docs/credits.json, and each site footer anchor exists', () => {
@@ -82,14 +82,9 @@ test('the credits page has one section per site in docs/credits.json, and each s
   assert.match(html, /href="https:\/\/sites\.hatethespurs\.com\/credits\/#sites-hub"/);
 });
 
-test('each card has its own colour class and an index number, and the page has a pick button', () => {
-  assert.equal(new Set(sites.map((s) => s.color)).size, sites.length, 'colours are distinct');
-  const css = fs.readFileSync('public/site.css', 'utf8');
-  for (const s of sites) {
-    assert.ok(css.includes(`.card--${s.color}{`), `${s.color} has a class in site.css`);
-    assert.ok(html.includes(`card--${s.color}"`), s.host);
-  }
+test('each card has an index number and the family tap states, and the page has a pick button', () => {
   sites.forEach((s, i) => assert.ok(html.includes(`<span class="card__no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`), `${s.host}: number`));
+  assert.equal((html.match(/class="card nk-tap"/g) || []).length, sites.length);
   assert.equal((html.match(/class="card__desc"/g) || []).length, sites.length);
   assert.match(html, /<button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>/);
   assert.ok(fs.statSync('public/pick.js').size < 2000);

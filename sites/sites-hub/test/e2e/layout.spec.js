@@ -80,7 +80,7 @@ test('the hub is the family itself: its chrome never says "Game Night" or links 
 test('home: every card shows its preview, description and fact, and Pick one for me moves focus to a card', async ({ page }) => {
   await page.goto(`${ORIGIN}/`);
   await expect(page.locator('.card__desc')).toHaveCount(6);
-  await expect(page.locator('.card__fact')).toHaveCount(6);
+  await expect(page.locator('.card__fact')).toHaveCount(JSON.parse(fs.readFileSync('data/sites.json', 'utf8')).filter((s) => s.fact).length);
   const first = page.locator('.card__shot img').first();
   await expect.poll(() => first.evaluate((i) => i.complete && i.naturalWidth)).toBe(480);
   for (const img of await page.locator('.card__shot img').all()) {
