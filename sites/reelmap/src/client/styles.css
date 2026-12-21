@@ -1344,7 +1344,7 @@ dialog.sheet::backdrop {
   transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 .tick-text {
-  padding-top: 2px;
+  align-self: center;
   transition: color 160ms var(--ease-out);
 }
 .tick-input:checked + .tick-box {

@@ -909,6 +909,24 @@
       "check": "games/hub/test/shelf.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-103",
+      "rule": "Reelmap has no light/dark button in its header: it follows the device, and the manual choice (Automatic, Light, Dark) is on its Settings page, using the shared theme cookie. It is the one named exception to the button-in-every-header rule.",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/reelmap",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-104",
+      "rule": "Reelmap shows no VPN command-line commands, and its service search links are checked weekly by a GitHub Action (no AI) that opens a pull request dropping dead ones.",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/reelmap",
+      "check": "sites/reelmap/test/service-links.test.ts",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

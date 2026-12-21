@@ -519,9 +519,10 @@ Inspired by:
 Reused code, fonts and data:
 
 - [TMDB API v3 (movie and TV data, posters)](https://www.themoviedb.org), TMDB API terms of use. Files: `src`
+- [Figtree (the site's typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/figtree 5.3.1)](https://github.com/erikdkennedy/figtree), SIL Open Font License 1.1. Files: `public/fonts/figtree-latin-var.woff2`, `public/fonts/figtree-latin-ext-var.woff2`, `public/fonts/figtree-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `ds/fonts (built from packages/nk-design-system)/instrument-serif-400.woff2`, `ds/fonts (built from packages/nk-design-system)/instrument-serif-OFL.txt`
 
-Uses TMDB data and image.tmdb.org images through a validated proxy. The README says the typeface is Geist, but no font file is found in public/, so none is listed.
+Uses TMDB data and image.tmdb.org images through a validated proxy.
 
 ## Hate the Spurs sites
 

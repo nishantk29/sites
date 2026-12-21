@@ -925,6 +925,16 @@
      ]
     },
     {
+     "name": "Figtree (the site's typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/figtree 5.3.1)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/erikdkennedy/figtree",
+     "files": [
+      "public/fonts/figtree-latin-var.woff2",
+      "public/fonts/figtree-latin-ext-var.woff2",
+      "public/fonts/figtree-OFL.txt"
+     ]
+    },
+    {
      "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/Instrument/instrument-serif",
@@ -934,7 +944,7 @@
      ]
     }
    ],
-   "note": "Uses TMDB data and image.tmdb.org images through a validated proxy. The README says the typeface is Geist, but no font file is found in public/, so none is listed."
+   "note": "Uses TMDB data and image.tmdb.org images through a validated proxy."
   },
   {
    "app": "sites/sites-hub",
