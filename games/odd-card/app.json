@@ -20,7 +20,7 @@
       ],
       "tag": "Give one-word clues and find the Odd Card.",
       "about": "Everyone sees the same secret word except the Odd Card, who only sees the category and has to bluff. Take turns giving one-word clues, then vote on who the Odd Card is. Play on one phone passed around, or on everyone's own phone with a room code. The app keeps score.",
-      "color": "#0E7A4B",
+      "color": "#0E7C7B",
       "ink": "#FFF7E6",
       "mark": "<rect x=\"6\" y=\"11\" width=\"22\" height=\"30\" rx=\"3\" opacity=\".55\"/><rect x=\"18\" y=\"6\" width=\"22\" height=\"32\" rx=\"3\"/><circle cx=\"29\" cy=\"15\" r=\"2.6\" style=\"fill:var(--c)\"/>"
     }

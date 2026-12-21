@@ -21,14 +21,14 @@ test('the kit is linked first and the game sets the five hooks on :root', () => 
   const html = read('index.html');
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
-  assert.equal(light['--f-accent'], '#6B3FA0');
+  assert.equal(light['--f-accent'], '#4F6D8F');
   assert.match(light['--f-display-font'], /^"Geist"/);
   assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Geist');
   assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font"/);
 });
 test('the accent is distinct from every game already on the shelf', () => {
   const games = readFileSync(join(ROOT, '../hub/public/games.js'), 'utf8');
-  const mine = '#6B3FA0';
+  const mine = '#4F6D8F';
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   for (const m of games.matchAll(/color: "(#[0-9A-Fa-f]{6})"/g)) {
     if (m[1].toUpperCase() === mine) continue;

@@ -6,7 +6,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#6B3FA0` (violet; a fill only: tiles, the clue card, the player in control) |
+| `--f-accent` | `#4F6D8F` (violet; a fill only: tiles, the clue card, the player in control) |
 | `--f-on-accent` | `#FFFFFF` (7.4:1 on the accent) |
 | `--f-display-font` | `"Geist"` |
 | `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`. Follows the phone, no toggle |

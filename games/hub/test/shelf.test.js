@@ -37,8 +37,9 @@ test('every card text colour reaches 4.5:1 on its card, and the ink is whichever
 test('columns: one on phones, two from 34rem of shelf width, three from 48rem, never four', () => {
   const s = css;
   assert.match(s, /\.shelf\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
-  assert.match(s, /@container \(min-width:34rem\)\{\.shelf\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(s, /@container \(min-width:48rem\)\{\.shelf\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  // a 12-cell grid: 2 per row = span 6, 3 per row = span 4, so a short last row can be centred
+  assert.match(s, /@container \(min-width:34rem\)\{\.shelf\{--per:2;grid-template-columns:repeat\(12,minmax\(0,1fr\)\)\}\.shelf>\.item\{grid-column:span 6\}/);
+  assert.match(s, /@container \(min-width:48rem\)\{\.shelf\{--per:3\}\.shelf>\.item\{grid-column:span 4\}/);
   assert.doesNotMatch(s, /repeat\(4,/);
   assert.match(s, /\.main\{container-type:inline-size/, 'the columns follow the shelf width, not the screen');
 });

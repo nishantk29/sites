@@ -4,7 +4,7 @@
    --f-on-accent is ink so the text on the peach hits 8.3:1. The dark palette follows the system setting.
    Every text pair is checked by test/design.test.js (4.5:1 in light and dark). */
 :root{
-  --f-accent:#F59E6C;
+  --f-accent:#A77BF0;
   --f-on-accent:#1B1A17;
   --f-display-font:"Geist",system-ui,sans-serif;
   --f-bg:#F4EFE6;

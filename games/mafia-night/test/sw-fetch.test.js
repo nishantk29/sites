@@ -1,7 +1,7 @@
 // Runs public/sw.js in a fake service-worker scope, so the caching strategy is checked by behaviour, not by regex.
-// Bug it guards (2026-12-10): after #145 deployed, Safari showed the new stylesheets over the old app's markup
-// (an unstyled fedora mascot and a caret "All games" link). Code was served cache-first, and caches.match read
-// every cache on the origin, so cached code from an older build could meet newer files from the network.
+// Policy since 2026-12-17 (scripts/cache-policy.test.mjs): a cached page, script or stylesheet is served from the cache at
+// once and revalidated in the background; uncached requests go to the network; lookups read only this version's cache and
+// activation deletes every other cache (2026-12-10: cached code from an older build used to meet newer files).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -47,41 +47,45 @@ function scope({ online = true, network = (p) => `net:${p}` } = {}) {
     skipWaiting: async () => {},
     clients: { claim: async () => {}, matchAll: async () => [] },
   };
-  vm.runInNewContext(SRC, { self, caches, fetch, Response: FakeResponse, URL, Promise, console });
+  vm.runInNewContext(SRC, { self, caches, fetch, Response: FakeResponse, URL, Promise, console, Set, AbortController, setTimeout, clearTimeout });
   const get = async (p, mode = 'cors') => {
-    let out; const req = { method: 'GET', url: ORIGIN + p, mode };
-    handlers.fetch({ request: req, respondWith: (pr) => { out = pr; } });
-    const res = await out; await new Promise((r) => setTimeout(r, 0)); // let the background cache write land
+    let out; const req = { method: 'GET', url: ORIGIN + p, mode, headers: { has: () => false } };
+    handlers.fetch({ request: req, respondWith: (pr) => { out = pr; }, waitUntil: () => {} });
+    const res = await out; await new Promise((r) => setTimeout(r, 5)); // let the background cache write land
     return res;
   };
   const lifecycle = async (type) => { let w; handlers[type]({ waitUntil: (pr) => { w = pr; } }); await w; };
   return { stores, open, fetched, get, lifecycle, setOnline: (v) => { online = v; } };
 }
 
-test('a navigation goes to the network first, even when the shell is cached', async () => {
+test('a cached navigation is answered from the cache at once, then revalidated for the next visit', async () => {
   const sw = scope();
-  await (await sw.open(CACHE)).put('/', new FakeResponse('cached shell'));
+  const c = await sw.open(CACHE);
+  await c.put('/', new FakeResponse('cached shell'));
   const res = await sw.get('/', 'navigate');
-  assert.equal(res.body, 'net:/');
-  assert.deepEqual(sw.fetched, ['/']);
+  assert.equal(res.body, 'cached shell', 'the cached page is what the visitor sees now');
+  assert.deepEqual(sw.fetched, ['/'], 'one background revalidate');
+  assert.equal((await c.match('/')).body, 'net:/', 'and the next visit gets the fresh copy');
 });
 
-test('offline, a navigation falls back to the cached shell', async () => {
+test('offline, a navigation is the cached shell and an unknown navigation falls back to it', async () => {
   const sw = scope({ online: false });
   await (await sw.open(CACHE)).put('/', new FakeResponse('cached shell'));
   assert.equal((await sw.get('/', 'navigate')).body, 'cached shell');
+  assert.equal((await sw.get('/nowhere', 'navigate')).body, 'cached shell');
 });
 
-test('JS and CSS go to the network first, so new HTML never meets old cached code', async () => {
+test('cached JS and CSS are served from the cache at once and refreshed in the background; uncached ones use the network', async () => {
   const sw = scope();
   const c = await sw.open(CACHE);
   await c.put('/js/app.js', new FakeResponse('old app'));
-  await c.put('/styles.css', new FakeResponse('old css'));
-  assert.equal((await sw.get('/js/app.js')).body, 'net:/js/app.js');
-  assert.equal((await sw.get('/styles.css')).body, 'net:/styles.css');
-  assert.equal((await c.match('/js/app.js')).body, 'net:/js/app.js', 'the fresh copy replaces the cached one');
+  assert.equal((await sw.get('/js/app.js')).body, 'old app');
+  assert.equal((await c.match('/js/app.js')).body, 'net:/js/app.js', 'the fresh copy replaces the cached one for the next visit');
+  assert.equal((await sw.get('/js/new.js')).body, 'net:/js/new.js', 'not cached: network');
+  assert.equal((await c.match('/js/new.js')).body, 'net:/js/new.js');
   sw.setOnline(false);
-  assert.equal((await sw.get('/js/app.js')).body, 'net:/js/app.js', 'offline, the last fresh copy is served');
+  assert.equal((await sw.get('/js/app.js')).body, 'net:/js/app.js', 'offline, the last copy is served');
+  assert.equal((await sw.get('/js/missing.js')).status, 0, 'a missing script is a network error, never the HTML shell');
 });
 
 test('fonts and images are cache-first, from this version only', async () => {
@@ -89,7 +93,7 @@ test('fonts and images are cache-first, from this version only', async () => {
   await (await sw.open('mafia-1792581055234')).put('/icons/icon.svg', new FakeResponse('old build icon'));
   await (await sw.open(CACHE)).put('/icons/icon.svg', new FakeResponse('this build icon'));
   assert.equal((await sw.get('/icons/icon.svg')).body, 'this build icon');
-  assert.deepEqual(sw.fetched, []);
+  assert.deepEqual(sw.fetched, [], 'icons are not revalidated');
 });
 
 test('activation deletes every other cache, whatever an older build named it', async () => {
@@ -99,7 +103,7 @@ test('activation deletes every other cache, whatever an older build named it', a
   assert.deepEqual([...sw.stores.keys()], [CACHE]);
 });
 
-test('PRECACHE lists exactly the files in public/ (same exclusions as the VERSION hash)', () => {
+test('PRECACHE lists every file in public/ except the ones the VERSION hash and the precache leave out', () => {
   const pub = new URL('../public/', import.meta.url).pathname;
   const disk = [];
   (function walk(d) {
