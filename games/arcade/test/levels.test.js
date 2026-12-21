@@ -63,6 +63,11 @@ test('dropline 1-300: goals, speeds and garbage are bounded; garbage rows have h
   assert.ok(dl.levelSpec(300).gravity <= dl.levelSpec(1).gravity);
   assert.equal(dl.starsFor(10 * 150, 10), 3); assert.equal(dl.starsFor(1, 10), 1);
 });
+test('dropline: dropping pieces without clearing tops out and ends the run', () => {
+  const g = dl.create({ level: 1, rand: rng(1) });
+  for (let i = 0; i < 400 && !g.over; i++) g.act('drop', true);
+  assert.ok(g.over && !g.cleared);
+});
 test('dropline: every level starts playable and clears when the goal is reached', () => {
   for (const n of [1, 7, 50, 300]) {
     const g = dl.create({ level: n, rand: rng(n) });
