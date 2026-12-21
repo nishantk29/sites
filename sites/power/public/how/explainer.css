@@ -11,7 +11,8 @@
 .nums dt,.sol-num__v,.wnd-num__v,.sc-kn__v,.cc-kn__v{font-family:var(--font);font-variant-numeric:tabular-nums lining-nums}
 
 /* Flow colours: the same four everywhere. Heat and fuel in the warm pair, water and air in the cool pair, power in ink. */
-.how{--h-water:var(--c-capital);--h-water-2:color-mix(in srgb,var(--c-capital) 30%,var(--surface));--h-hot:var(--c-fuel);--h-fuel:var(--c-variable);--h-elec:var(--c-variable);--h-steam:var(--ink-3)}
+.how{--h-water:var(--c-capital);--h-water-2:color-mix(in srgb,var(--c-capital) 30%,var(--surface));--h-hot:var(--c-fuel);--h-fuel:var(--c-variable);--h-elec:var(--c-variable);--h-steam:var(--ink-3);--h-good:var(--c-fixed);--h-bad:var(--c-fuel);
+  --h-metal:color-mix(in srgb,var(--ink-3) 35%,var(--surface));--h-ground:var(--bg-alt);--h-sky:color-mix(in srgb,var(--c-capital) 12%,var(--surface));--h-night:#1b2130}
 
 /* Part labels: a small name beside its dot, no leader line. Only the parts of the step on show are named. */
 .how__svg .lbl text{font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
