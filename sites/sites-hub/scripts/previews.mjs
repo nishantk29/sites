@@ -1,7 +1,7 @@
 // Card previews: node scripts/previews.mjs (by hand, after a site's look changes; CI never runs it).
 // Opens each live site from data/sites.json at 390px wide in light and dark, keeps the top of the page, and writes
 // public/previews/<host>-<light|dark>.avif and .webp at 480px wide. The build only links the files; it never runs a browser.
-// A site's "shot" field in data/sites.json picks the path to capture (default "/").
+// A site's "shot" field in data/sites.json picks the path to capture (default "/"), and "shotY" how far down the page to start.
 // Needs playwright (WebKit) and sharp: set PW_DIR to a folder that has both installed, or have them resolvable from here.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -21,7 +21,7 @@ for (const s of sites) {
     const page = await ctx.newPage();
     await page.goto(`https://${s.host}.hatethespurs.com${s.shot || '/'}`, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {});
     await page.waitForTimeout(1500);
-    const png = await page.screenshot({ clip: { x: 0, y: 0, width: W, height: H } });
+    const png = await page.screenshot({ fullPage: true, clip: { x: 0, y: s.shotY || 0, width: W, height: H } });
     await ctx.close();
     const img = sharp(png).resize({ width: OUT_W });
     const base = `public/previews/${s.host}-${scheme}`;

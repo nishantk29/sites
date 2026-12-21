@@ -16,7 +16,8 @@ const FACTS = {
   receipts() {
     const dir = '../../sites/promise-tracker/data/politicians';
     const people = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => read(`sites/promise-tracker/data/politicians/${f}`));
-    const items = people.reduce((n, p) => n + p.items.length, 0);
+    // the site counts platform pledges and promises as promises; recorded actions are not promises
+    const items = people.reduce((n, p) => n + p.items.filter((i) => i.section === 'platform' || i.section === 'promise').length, 0);
     const latest = people.map((p) => p.reviewedThrough).sort().at(-1);
     return `${num(items)} promises from ${people.length} mayors, reviewed to ${day(latest)}`;
   },

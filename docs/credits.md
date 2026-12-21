@@ -551,4 +551,4 @@ Reused code, fonts and data:
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
-The layout follows Last Letter, which is first-party. The design-system copy in public/ds is first-party.
+The card previews are captures of our own sites (scripts/previews.mjs). The design-system copy in public/ds is first-party.

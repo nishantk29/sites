@@ -4,7 +4,8 @@
     "name": "Policy Receipts",
     "desc": "What New York politicians promised and what they actually did, with a source for every item.",
     "color": "peach",
-    "fact": "Promises from New York mayors, each with its sources"
+    "fact": "Promises from New York mayors, each with its sources",
+    "shotY": 1250
   },
   {
     "host": "nyctrains",
@@ -39,6 +40,7 @@
     "name": "Game Night",
     "desc": "Party games to play together in the same room. Most need only one phone.",
     "color": "pink",
-    "fact": "Party games for one shared phone"
+    "fact": "Party games for one shared phone",
+    "shotY": 378
   }
 ]
