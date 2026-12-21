@@ -960,7 +960,7 @@
      ]
     }
    ],
-   "note": "The layout follows Last Letter, which is first-party. The design-system copy in public/ds is first-party."
+   "note": "The card previews are captures of our own sites (scripts/previews.mjs). The design-system copy in public/ds is first-party."
   }
  ]
 }
