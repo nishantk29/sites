@@ -1,0 +1,6 @@
+{
+  "about": "Sites that keep their own identity instead of the family look (owner direction, 2026-12-21: sites do not share one design language; fonts and animations match the site). A site listed here may load its own typefaces (\"fonts\"), and may move the light/dark choice from the header button to a settings page (\"themeOn\", the path of that page; the header is rendered with \"theme\": false). Everything else still applies: the shared top bar and footer, the type scale, 52px controls, contrast, reduced motion. Add a site only on an owner ask.",
+  "sites": {
+    "sites/power": { "fonts": ["Source Serif 4", "IBM Plex Sans"], "themeOn": "/settings/" }
+  }
+}
