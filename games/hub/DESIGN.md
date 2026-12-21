@@ -1,6 +1,14 @@
 # Game Night hub: design
 
-The hub is the family's front door: a **flat game shelf** on warm paper. Each game is a coloured box with a 3px ink outline and a hard offset shadow, in one uniform grid. A left rail holds the headline, search and filters ("Pick a game" and "Filter"). Geist for everything. The games keep their own accent colour; the hub's own action colour is ink.
+The hub is the family's front door, laid out like a game launcher (owner, 2026-12-21: "more like a game hub"): a question and a Players chip row, a **Tonight's pick** card, **Recently played**, then **collection shelves** of game tiles (Party on one phone, Card table, Daily puzzles, Helpers). Tapping a tile opens a **details sheet** with Play and How to play. Warm paper, 2px ink borders, no resting shadows, Geist for everything. The games keep their own colour as each tile's cover; the hub's own action colour is ink.
+
+## Patterns borrowed (2026-12-21)
+
+- Featured tile at the top, chosen for you: Apple Games' featured game and Steam's library home. Ours is one game a day for the players chosen; "Another pick" steps on.
+- Recent shelf first: Steam's "Recent" shelf and the Switch HOME menu's most-recently-played order. Ours remembers what was opened from this page (the games are on other subdomains, so their saved rounds are out of reach).
+- Shelves per collection: Steam's custom shelves and Board Game Arena's "Family & Party games" groups.
+- A chip row for player count that answers at once: Ludoya's collection filter chips.
+- A compact daily set: the NYT Games feed of daily cards; the greeting changes with the time of day ("Today's pick" before 5pm, "Tonight's pick" after).
 
 ## Hub has no game rules
 
@@ -28,50 +36,36 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 
 ## Buttons
 
-Exactly the family's three looks: the filled primary, the outlined secondary and the red-outlined danger (the hub has no danger action). The hub gives them a 3px ink outline and a 4px corner (`--f-r-inset`), never a pill.
+Exactly the family's three looks (the hub has no danger action), 4px corners, never a pill. **Play** on Tonight's pick is the one filled primary in the page; the sheet has its own Play primary (it is a separate screen). Players chips are secondary buttons with `aria-pressed`; a pressed chip takes the primary look. Labels are sentence case.
 
-- **Pick a game** is the one filled primary on the page. It marks, focuses and scrolls to a random visible box; it does not navigate away, so a tap on the box itself does the opening.
-- **Filter** opens the panel (secondary, `aria-expanded`).
-- Filter choices are secondary buttons with `aria-pressed`. A pressed choice takes the primary look, so the panel shows which filters are on without a new style.
-- **Clear filters** (secondary) sits in the empty state.
-- Labels are sentence case, Geist, `white-space:nowrap`.
-- The install banner (`pwa-install.js`, a shared script we do not edit) is restyled in `styles.css`: a paper card with the ink outline and hard shadow, ink primary, outlined secondary.
+## Tiles and shelves
 
-## The shelf
+- One template, `tile()` in `public/shelf.js`, for every game and helper tool: a link (`a.box`, so the page works without JavaScript) holding a colour cover with the game's mark, the name, one note ("2-6 players", "Today's puzzle") and "Works offline". No pills.
+- One border: 2px ink on every tile, the pick card and the sheet cover, in both themes. No per-game outline.
+- Even covers: `tone()` in `shelf.js` moves each game's colour into one OKLab lightness band per theme (light 0.70 to 0.78, dark 0.50 to 0.57) and caps the loudest chroma, keeping the hue. The mark is ink on every light cover and cream on every dark one (3:1 or better, `test/filter.test.js`). The tile carries both pairs (`--cl/--tl`, `--cd/--td`) and `styles.css` picks one as `--c/--t`.
+- A shelf on a phone scrolls sideways under the thumb: it bleeds to the screen edge, snaps tile by tile (`scroll-snap-type:x mandatory`) and shows 42% wide tiles so the next one peeks in. From 64rem it lies flat, six across. The Daily puzzles and Helpers shelves are compact rows (`box--row`): stacked on a phone, two across from 40rem, five across from 64rem.
+- Collections are an id list in `shelf.js` (`COLLECTIONS`), not a games.js field. A visible game that no collection names lands on "More games", so unlocking a game never loses it.
+- Players chips: Any, 1, 2, 3-4, 5+. A game fits when its player range overlaps the choice. They filter every shelf and the pick; an emptied shelf hides; the choice is remembered on the device.
 
-- One template (`public/shelf.js`, `box(game)`): a link with a flat SVG mark, the name, the tag, and a meta block (players and situations). The game's about line is the link's `title`.
-- **Cards size to their content.** No fixed height: padding (`--f-card-pad`, 16px, 24px from 740px) on every side, so text never touches the border; a grid row is as tall as its tallest card. A card is a head row (32px mark + name), one description (17px), then tags pinned to the bottom: a filled players tag (`5-10 players`, `5+ players`) and one or two outlined lowercase context tags (`big group`, `living room`), 15px/700. Descriptions are one imperative sentence, 60 characters or fewer.
-- The last card on a shelf spans the cells left in its row (`lastSpan` in shelf.js, set by app.js; CSS does the same before JavaScript), so the right edge is never ragged. The main column ends 48px above the footer and the helper shelf sits 48px under the games.
-- In dark the card outline takes the card's own colour and the one cream hard shadow stays, so outline and shadow never read as a double edge.
-- Card text is ink or cream, whichever reads better on the card colour, in both themes (`test/shelf.test.js` checks 4.5:1 for every game).
-- Columns follow the room the shelf gets (container queries on `.main`): **1** under 34rem, **2** from 34rem, **3** from 48rem. There is no fourth column.
-- Colour arrives as two custom properties on each box (`--c` the fill, `--t` the text), from `games.js`. No per-game CSS.
-- Box type: the name is `clamp` sized and holds two lines; the tag and meta are fixed small sizes.
-- No planks, no tilt, no shelf-row lines: they would have to follow the column count, and the uniform grid does not need them.
+## Details sheet
 
-## Filters
-
-- Three groups: **Where** (All, Living room, Road trip, Dinner, Big group), **How many people?** (Any, 2, 3, 4, 5, 6, 8, 10, 12+) and **How it's played** (All, One phone, Everyone's own phone, Secret roles, No setup). The search is a text box that matches names and alternate names. All filters combine.
-- A game fits a group size when that size is inside its `min`..`max` (`max: null` means no upper limit). "12+" means a game fits when 12 is inside its range.
-- The **count line** is `aria-live="polite"` and reads as a sentence: "6 games fit 5 people", "2 games for dinner with one phone", "No games fit 4 people for road trip". With no filter on it also names the helper tool ("11 games, plus 1 helper tool"), so the number always matches the cards.
-- With no matches the empty state says so and offers **Clear filters**.
-- Without JavaScript the search, filters, pick button and count line are hidden (they carry the `hidden` attribute), and every visible box still shows as a link.
+The kit's `<dialog class="f-sheet">`, opened with `showModal()`, so the browser traps focus, closes it on Escape and makes the page inert. Opening pushes one history entry, so the phone's Back button closes it; closing returns focus to the tile. A tap outside closes it. Ctrl, Cmd, Shift and middle clicks on a tile keep their normal meaning (open the game in a new tab). It shows the cover, the about line, Players, How it's played, Good for, Offline, then Play and How to play (`<game>/help`).
 
 ## Accessibility and motion
 
 - Keyboard and focus: every control is a real button, link or input. Focus rings are 3px ink and sit 2-3px outside their control.
 - Text contrast is at least 4.5:1 on the paper and on every box colour.
 - Taps are at least 44px.
-- Motion: a box lifts 2px on hover (hover-capable pointers only) and presses to `.97` (`--f-press`, 120ms). One ease. All motion is off under `prefers-reduced-motion`. Nothing loops; nothing animates layout.
+- Motion: a tile lifts 2px on hover (hover-capable pointers only) and presses to `.97` (`--f-press`, 120ms); the sheet rises 12px and fades in over 160ms. One ease. All motion is off under `prefers-reduced-motion`. Nothing loops; nothing animates layout.
 - Shadows are hard offsets with no blur, and the box moves on transform only, so the shadow stays put.
 
-## Helper tools shelf
+## Helper tools
 
-Each entry in `public/games.js` has a `kind`. `"game"` puts the box on the games shelf, where the filters, the count line and "Pick a game" act. `"helper"` puts it on a second shelf, under a "Helper tools" heading, which shows every visible helper. It leaves the page while a search or filter is on, and it is never picked. A helper may set `kicker`, a short line shown on its box ("Helper tool for Brass: Birmingham"). Both shelves render through one template (`box()` in `public/shelf.js`), so the boxes match. The shelf filter in `shelf.js` (`matches`, `pick`) only accepts `kind: "game"`. Brass Wallet is the first helper.
+Each entry in `public/games.js` has a `kind`. `"game"` puts it on a collection shelf and makes it a candidate for Tonight's pick. `"helper"` puts it on the Helpers shelf, under the games, and it is never the pick. A helper may set `kicker`, its note line ("Helper tool for Brass: Birmingham"). Brass Wallet is the first helper.
 
-## Gilded Chamber
+## Hidden games
 
-The Gilded Chamber has no special look any more: it is a box like every game, in its own colours (`#F07A22` fill, `#2A0606` text) and its own copy. Its colours and copy are pinned word for word in `test/shelf.test.js`.
+Quest Night, The Gilded Chamber, Two Truths and Table Questions are hidden from the hub (owner, 2026-12-21: "too many games that are all kinda mid"); their code and sites stay. Black Aces and Waystone stay hidden too. Flip `visible` in the game's `app.json`, then `npm run build-registry` at the root and `node scripts/prerender-games.mjs` here.
 
 ## Footer
 
@@ -90,8 +84,8 @@ The Gilded Chamber has no special look any more: it is a box like every game, in
 
 ## QA checklist
 
-- [ ] 320, 390, 768, 1024 and 1440 px: no horizontal scroll; every box the same size at each width; no text clipped.
-- [ ] Road trip with 4 people: the filtered count and the empty state read correctly; "Clear filters" restores the shelf.
-- [ ] Keyboard only: Tab reaches search, Pick, Filter, every choice, each box, the footer; Enter and Space work on every button.
-- [ ] Reduced motion: no hover lift, no press shift, no transition.
-- [ ] Unknown path shows the 404 page with status 404; a forced error shows the error page with 500.
+- [ ] 360, 390, 768, 1280 px, light and dark: no page sideways scroll; shelves scroll on a phone with the next tile peeking; flat on a laptop.
+- [ ] Players 5+: only games for five or more; an emptied shelf hides; the pick changes to one that fits.
+- [ ] Tap a tile: the sheet opens; Escape, Close, a tap outside and the phone's Back each close it and focus returns to the tile.
+- [ ] Keyboard only: Tab reaches the chips, the pick's buttons, every tile and the footer.
+- [ ] Reduced motion: no hover lift, no press shift, no sheet slide.
