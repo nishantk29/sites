@@ -79,8 +79,8 @@ button:disabled{opacity:.5;cursor:default}
 }
 
 /* shelves: a heading, then a row of tiles. On a phone the row scrolls sideways under the thumb, bleeds to the screen edge and
-   snaps tile by tile, with the next tile peeking in. From 64rem the row lays out flat, every tile visible. The row keeps 8px of
-   room inside so a tile's hover lift, shadow and focus ring are never clipped. */
+   snaps tile by tile, with the next tile peeking in; its 8px of inner room keeps a tile's hover lift, shadow and focus ring
+   unclipped. From 64rem the row lays out flat with overflow visible, aligned to the page edges (scripts/header-align.e2e.mjs). */
 .shelves{display:grid;gap:var(--f-s6)}
 .shelves:empty{display:none}
 .shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--f-s3);margin-bottom:var(--f-s2)}
@@ -91,9 +91,9 @@ button:disabled{opacity:.5;cursor:default}
 .shelf>.item{scroll-snap-align:start;min-width:0;display:flex}
 .item>.box{flex:1 1 auto}
 @media (min-width:40rem){.shelf{grid-auto-columns:27%}}
-@media (min-width:64rem){.shelf{margin:0 calc(-1 * var(--f-s2));padding:var(--f-s2);grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;scroll-snap-type:none}}
+@media (min-width:64rem){.shelf{margin:0;padding:0;grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;scroll-snap-type:none}}
 /* the daily puzzles are one compact set: a stacked list on a phone, five across on a laptop */
-.shelf--rows{margin:0 calc(-1 * var(--f-s2));padding:var(--f-s2);grid-auto-flow:row;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none;gap:var(--f-s2)}
+.shelf--rows{margin:0;padding:0;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none;gap:var(--f-s2)}
 @media (min-width:40rem){.shelf--rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:64rem){.shelf--rows{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
