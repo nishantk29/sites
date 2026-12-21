@@ -117,21 +117,124 @@ test('HEAD on a download returns headers and no body', async () => {
   assert.equal(await res.text(), '');
 });
 
-test('search, model, brand and brands pages render, with the download link on each', async () => {
-  const home = await get('/');
-  assert.equal(home.status, 200);
-  assert.match(await home.text(), /<form class="find find--big" action="\/search" method="get"/);
+test('home is the search form, then every brand in one plain list with no groups to open', async () => {
+  const res = await get('/');
+  assert.equal(res.status, 200);
+  const text = await res.text();
+  assert.match(text, /<form class="find" action="\/search" method="get" role="search">/);
+  assert.doesNotMatch(text, /<details|class="jump"/);
+  const brandSlugs = new Set(catalog.map((e) => e.brandSlug));
+  for (const slug of brandSlugs) assert.match(text, new RegExp(`<a href="/b/${slug}">`), slug);
+  assert.equal((text.match(/<ul class="brands">/g) || []).length, 1);
+  // the browser offers brand and model names as you type, with no script
+  assert.match(text, /<input type="search" name="q"[^>]* list="names"/);
+  assert.match(text, new RegExp(`<option value="${entry.brand.replace(/&/g, '&amp;')}">`));
+  assert.match(text, new RegExp(`${catalog.length} models from ${brandSlugs.size} brands\\.`));
+});
 
-  const found = await (await get(`/search?q=${encodeURIComponent(entry.model)}`)).text();
-  assert.match(found, new RegExp(`/v/${entry.brandSlug}/${entry.modelSlug}/`));
+test('results are whole-row links to the model page; model, brand and brands pages render', async () => {
+  const brand = catalog.find((e) => catalog.filter((x) => x.brandSlug === e.brandSlug).length > 1);
+  const word = brand.brand.split(' ')[0];
+  const found = await (await get(`/search?q=${encodeURIComponent(word)}`)).text();
+  assert.match(found, new RegExp(`<a class="row" href="/m/${brand.brandSlug}/${brand.modelSlug}">`));
+  assert.doesNotMatch(found, /class="hit__name"|class="nk-btn nk-btn--secondary" href="\/v\//, 'no small link or button inside a row');
 
   const modelPage = await (await get(`/m/${entry.brandSlug}/${entry.modelSlug}`)).text();
-  assert.match(modelPage, /View PDF/);
-  assert.match(modelPage, new RegExp(`/dl/${entry.brandSlug}/${entry.modelSlug}/`));
-  assert.match(modelPage, /Download saves as/);
+  assert.match(modelPage, /Download PDF/);
+  assert.equal((modelPage.match(/nk-btn--primary/g) || []).length, 1, 'one filled button');
+  assert.match(modelPage, new RegExp(`class="nk-btn nk-btn--primary" href="/dl/${entry.brandSlug}/${entry.modelSlug}/`));
+  assert.match(modelPage, new RegExp(`href="/v/${entry.brandSlug}/${entry.modelSlug}/`));
+  assert.match(modelPage, /Saves as <span class="fn">[^<]+\.pdf<\/span>/);
 
   assert.equal((await get(`/b/${entry.brandSlug}`)).status, 200);
-  assert.equal((await get('/brands')).status, 200);
+  const all = await get('/brands');
+  assert.equal(all.status, 200);
+  assert.doesNotMatch(await all.text(), /<details/);
+});
+
+test('a query that names one model or one brand exactly goes straight to its page', async () => {
+  const m = await get(`/search?q=${encodeURIComponent(`${entry.brand} ${entry.model}`)}`);
+  assert.equal(m.status, 303);
+  assert.equal(m.headers.get('location'), `/m/${entry.brandSlug}/${entry.modelSlug}`);
+  const b = await get(`/search?q=${encodeURIComponent(entry.brand.toLowerCase())}`);
+  assert.equal(b.status, 303);
+  assert.equal(b.headers.get('location'), `/b/${entry.brandSlug}`);
+});
+
+test('a brand that matches part of the query is listed above the models', async () => {
+  const sonos = catalog.find((e) => e.brand === 'Sonos');
+  assert.ok(sonos, 'expected Sonos in the catalog');
+  const text = await (await get('/search?q=sono')).text();
+  assert.match(text, /<a class="row" href="\/b\/sonos">/);
+  assert.ok(text.indexOf('href="/b/sonos"') < text.indexOf('href="/m/sonos/'));
+});
+
+test('rekordbox is filed under its maker, not as a brand of its own', async () => {
+  assert.equal((await get('/b/rekordbox')).status, 404);
+  assert.ok(catalog.some((e) => e.brand === 'AlphaTheta' && e.model === 'rekordbox'));
+});
+
+const themed = (path, cookie, init = {}) => get(path, { ...init, headers: { ...(cookie ? { cookie } : {}), ...(init.headers ?? {}) } });
+
+test('no theme button and no inline script: with no choice the page follows the device', async () => {
+  for (const path of ['/', '/search?q=x', `/m/${entry.brandSlug}/${entry.modelSlug}`, '/help', '/settings', '/missing']) {
+    const res = await get(path);
+    const text = await res.text();
+    assert.doesNotMatch(text, /data-theme-toggle/, `${path}: no header button`);
+    assert.doesNotMatch(text, /<script>/, `${path}: no inline script`);
+    assert.match(text, /<html lang="en">/, `${path}: nothing forced`);
+    assert.match(text, /<meta name="color-scheme" content="light dark">/);
+    assert.match(text, /href="\/settings"/, `${path}: Settings is linked`);
+    assert.doesNotMatch(res.headers.get('content-security-policy'), /sha256-/, 'no script hash to keep in step');
+    assert.match(res.headers.get('vary') ?? '', /cookie/i, `${path}: pages vary by the theme cookie`);
+  }
+});
+
+test('a saved choice is read from the cookie and set on <html> by the server, with the matching icon', async () => {
+  const dark = await (await themed('/', 'a=1; theme=dark')).text();
+  assert.match(dark, /<html lang="en" data-theme="dark">/);
+  assert.match(dark, /<meta name="color-scheme" content="dark">/);
+  assert.match(dark, /<img class="nk-top__icon" src="\/favicon-dark\.svg"/);
+  const light = await (await themed('/', 'theme=light')).text();
+  assert.match(light, /<html lang="en" data-theme="light">/);
+  assert.match(light, /<source media="\(prefers-color-scheme: dark\)" srcset="\/favicon\.svg">/);
+  assert.match(await (await themed('/', 'theme=blue')).text(), /<html lang="en">/, 'anything else is ignored');
+});
+
+test('Settings: three choices, the saved one checked, and Save sets or clears the family cookie', async () => {
+  const fresh = await (await get('/settings')).text();
+  assert.match(fresh, /<form class="settings" action="\/settings" method="post">/);
+  assert.match(fresh, /value="auto" checked/);
+  for (const label of ['Automatic', 'Light', 'Dark']) assert.match(fresh, new RegExp(`<span class="choice__label">${label}</span>`));
+  assert.match(await (await themed('/settings', 'theme=dark')).text(), /value="dark" checked/);
+
+  const post = (theme) => get('/settings', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: `theme=${theme}` });
+  const dark = await post('dark');
+  assert.equal(dark.status, 303);
+  assert.equal(dark.headers.get('location'), '/settings?saved=1');
+  assert.equal(dark.headers.get('set-cookie'), 'theme=dark; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
+  assert.equal((await post('light')).headers.get('set-cookie'), 'theme=light; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
+  assert.equal((await post('auto')).headers.get('set-cookie'), 'theme=; Path=/; Max-Age=0; SameSite=Lax; Secure');
+  assert.equal((await post('blue')).status, 400);
+  assert.equal((await get('/settings', { method: 'POST' })).status, 400);
+  assert.match(await (await get('/settings?saved=1')).text(), /role="status">Saved\.</);
+
+  // on the live host the cookie is the one every hatethespurs site shares
+  const live = await worker.fetch(new Request('https://manuals.hatethespurs.com/settings', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'theme=dark' }), env);
+  assert.equal(live.headers.get('set-cookie'), 'theme=dark; Domain=.hatethespurs.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
+  const clear = await worker.fetch(new Request('https://manuals.hatethespurs.com/settings', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'theme=auto' }), env);
+  assert.equal(clear.headers.get('set-cookie'), 'theme=; Domain=.hatethespurs.com; Path=/; Max-Age=0; SameSite=Lax; Secure');
+});
+
+test('the help page says a file may be cached for a day, and does not claim nothing is stored', async () => {
+  const text = await (await get('/help')).text();
+  assert.match(text, /may hold a copy for up to a day/);
+  assert.doesNotMatch(text, /Nothing is stored|no copies|sign-up/i);
+});
+
+test('no web font is asked for: the type is the device\'s own', async () => {
+  const text = await (await get('/')).text();
+  assert.doesNotMatch(text, /woff2|rel="preload"/);
 });
 
 test('guide titles drop the language codes and name the languages in words', async () => {
@@ -191,7 +294,7 @@ test('user text is escaped', async () => {
 });
 
 test('pages have no em dash, no NaN and no all-caps styling; every page has a security header set', async () => {
-  for (const path of ['/', '/brands', `/m/${entry.brandSlug}/${entry.modelSlug}`, '/search?q=x', '/missing']) {
+  for (const path of ['/', '/brands', `/b/${entry.brandSlug}`, `/m/${entry.brandSlug}/${entry.modelSlug}`, '/search?q=x', '/settings', '/help', '/missing']) {
     const res = await get(path);
     const text = await res.text();
     assert.doesNotMatch(text.replace(/<[^>]+>/g, ' '), /—|NaN|undefined|\[object Object\]/, path);

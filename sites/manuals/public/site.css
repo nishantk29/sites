@@ -1,75 +1,139 @@
-/* Manuals: one search box, plain lists, big download buttons. Uses design-system tokens.
-   Own accent (a blue, so it reads apart from the red Spurs sites) on the shared warm paper, page frame and spacing rhythm. */
+/* Manuals: a reference utility. One search box, plain lists, file names in mono. See DESIGN.md.
+   The shared tokens supply the type scale, spacing and 52px controls; this file sets the site's own look on top:
+   the device's own fonts (no web font is loaded), a neutral ground, hairline rules and an ink primary button. */
+:root{
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:var(--font);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --tr-body:0;--tr-lead:0;
+  --bg:#fbfbfa;--bg-alt:#f0f0ee;--surface:#fff;--nk-ground:#fbfbfa;--nk-ground-ink:#17181a;
+  --ink:#17181a;--ink-2:#3d4045;--ink-3:#5e6269;
+  --hairline:#7b8087;--rule:#e2e2df;--fill:#e9e9e6;
+  --accent:#17181a;--accent-ink:#fbfbfa;--link:#0b57d0;
+  --glass:var(--bg);--glass-line:var(--rule);
+  --line:1px;--r-control:8px;--r-button:8px;--r-panel:8px;
+  --nk-logo-ring:0px;
+  --press:80ms;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121315;--bg-alt:#1c1e21;--surface:#191b1e;--nk-ground:#121315;--nk-ground-ink:#f1f1ef;
+  --ink:#f1f1ef;--ink-2:#cdcfd3;--ink-3:#a3a7ae;
+  --hairline:#7e838b;--rule:#2b2e32;--fill:#2b2e32;
+  --accent:#f1f1ef;--accent-ink:#121315;--link:#8ab4f8;
+  --glass:var(--bg);--glass-line:var(--rule);
+}}
+:root[data-theme="dark"]{
+  --bg:#121315;--bg-alt:#1c1e21;--surface:#191b1e;--nk-ground:#121315;--nk-ground-ink:#f1f1ef;
+  --ink:#f1f1ef;--ink-2:#cdcfd3;--ink-3:#a3a7ae;
+  --hairline:#7e838b;--rule:#2b2e32;--fill:#2b2e32;
+  --accent:#f1f1ef;--accent-ink:#121315;--link:#8ab4f8;
+  --glass:var(--bg);--glass-line:var(--rule);
+}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{font-synthesis:weight style}
+h1,h2{text-wrap:pretty}
 
-/* One frame on every site: .narrow is the shared container; text and the search box keep a readable measure inside it. */
-.narrow{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));max-width:none;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
-.hero .narrow>*{max-width:var(--measure)}
-.hero .narrow>.find{max-width:48rem}
+/* Top bar and footer: the shared markup, drawn quietly. */
+.nk-top{border-bottom:1px solid var(--rule)}
+.nk-foot{border-top:1px solid var(--rule)}
+.nk-top__brand{letter-spacing:0}
+.nk-foot .nk-foot__made{font-family:inherit;font-size:var(--fs-sub);color:var(--ink-3)}
+.nk-foot .nk-foot__credit-link{font-weight:var(--w-regular);text-decoration-thickness:1px;color:var(--ink-2)}
+.nk-foot__note{order:-1;padding-top:var(--s3)}
+.nk-foot .nk-foot__note a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink)}
 
-.hero{padding:var(--page-top) 0 var(--section-gap)}
-.hero--tight{padding-bottom:var(--s5)}
-.hero .narrow{display:grid;gap:var(--s4)}
-.hero .lead{color:var(--ink-2);margin:0}
-.section{padding:0 0 var(--section-gap);background:transparent}
-.section .narrow{display:grid;gap:var(--s6)}
+/* Page frame: one column inside the shared container, sections a steady gap apart. */
+.page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top);display:grid;gap:var(--s7);align-content:start}
+.page>*{min-width:0}
+.top{display:grid;gap:var(--s3)}
+.top h1,.nk-textpage h1{font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:-0.01em}
+.top .lead{max-width:34em;margin:0}
+.top .find{margin-top:var(--s2)}
+.block{display:grid;gap:var(--s4);align-content:start}
+.block h2{font-size:var(--fs-lead);line-height:var(--lh-title3);letter-spacing:0}
+.nk-textpage h2{font-size:var(--fs-lead);letter-spacing:0}
 .sub{color:var(--ink-3);margin:0}
-.crumbs{margin:0;font-weight:700}
-.crumbs a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:var(--control-h)}
+.crumbs{margin:0}
+.crumbs a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--hairline);text-underline-offset:3px}
+.icon{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* Search: one box, one primary button. */
-.find{display:grid;gap:var(--s3)}
+/* Controls. One filled button per page, in ink. The only motion on the site is the press. */
+.nk-btn{font-weight:var(--w-strong);letter-spacing:0;text-decoration:none;transition:transform var(--press) ease-out,background-color var(--press) ease-out}
+.nk-btn:hover{text-decoration:none}
+.nk-btn--primary{border-color:var(--accent)}
+.nk-btn--secondary{background:transparent;color:var(--ink)}
+.nk-btn--secondary:hover{background:var(--bg-alt)}
+.nk-btn:active{transform:translateY(1px)}
+.nk-search input{border-color:var(--hairline)}
+.nk-search input:focus-visible{border-color:var(--ink)}
+
+/* Search: the box and its button. Side by side once there is room for the example text. */
+.find{display:grid;gap:var(--s2);max-width:44rem}
 .find .nk-btn{width:100%}
-.find--bare{grid-template-columns:1fr}
-@media (min-width:640px){.find{grid-template-columns:1fr auto;align-items:start}.find--bare{grid-template-columns:1fr}.find .nk-btn{width:auto}}
+@media (min-width:30rem){.find{grid-template-columns:minmax(0,1fr) auto}.find .nk-btn{width:auto}}
 
-/* Result rows */
-.hits,.docs,.brandlist,.links{list-style:none;margin:0;padding:0}
-.hits,.docs{display:grid;gap:var(--card-gap)}
-.hit{display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--hairline)}
-.hit__text{display:grid;gap:var(--s2)}
-.hit__name{font-size:var(--fs-title3);font-weight:var(--w-heavy);letter-spacing:var(--tr-title3);line-height:var(--lh-title3);color:var(--ink)}
-.hit__meta{color:var(--ink-3);font-size:var(--fs-sub)}
-@media (min-width:640px){.hit{grid-template-columns:1fr auto;align-items:center;gap:var(--s5)}}
+/* Brands: one plain alphabetical list that reads down each column. */
+.brands{list-style:none;margin:0;padding:0;columns:2;column-gap:var(--s5)}
+.brands li{break-inside:avoid}
+.brands a{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:var(--tap);padding:var(--s2) 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.brands a:hover .brands__name{text-decoration:underline;text-underline-offset:3px}
+.brands__name{min-width:0;overflow-wrap:anywhere}
+.count{color:var(--ink-3);font-size:var(--fs-sub);font-variant-numeric:tabular-nums}
+@media (min-width:40rem){.brands{columns:3;column-gap:var(--s6)}}
+@media (min-width:64rem){.brands{columns:4}}
 
-/* A manual: what it is, the name it will save as, and the buttons */
-.doc{display:grid;gap:var(--s5);align-content:start;padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--hairline)}
-.doc__text{display:grid;gap:var(--s3)}
-.doc__name{margin:0;font-size:var(--fs-title3);font-weight:var(--w-heavy);letter-spacing:var(--tr-title3);line-height:var(--lh-title3)}
-.doc__meta{margin:0;color:var(--ink-3);font-size:var(--fs-sub)}
-.doc__file{margin:0;font-size:var(--fs-sub);color:var(--ink-2);overflow-wrap:anywhere}
-.doc__fn{font-weight:700;color:var(--ink)}
-.doc__maker{color:var(--ink-2);min-height:var(--control-h);display:inline-flex;align-items:center}
-.doc__actions{display:grid;gap:var(--s3)}
-@media (min-width:640px){.doc__actions{grid-auto-flow:column;justify-content:start;align-items:center;gap:var(--s4)}}
+/* Rows: search results and a brand's models. The whole row is the link. */
+.rows,.docs,.links{list-style:none;margin:0;padding:0}
+.rows{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name name go" "kind docs go";column-gap:var(--s2);row-gap:var(--s1);align-items:center;min-height:var(--control-h);padding:var(--s3) 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;transition:background-color var(--press) ease-out}
+.row:hover{background:var(--bg-alt);text-decoration:none}
+.row__name{grid-area:name;font-weight:var(--w-strong);overflow-wrap:anywhere}
+.row__kind,.row__docs{color:var(--ink-3);font-size:var(--fs-sub)}
+.row__kind{grid-area:kind}
+.row__docs{grid-area:docs;font-variant-numeric:tabular-nums}
+.row__kind:not(:empty)+.row__docs::before{content:"\00b7\00a0"}
+.row__go{grid-area:go;color:var(--ink-3)}
+@media (min-width:48rem){
+  .row{grid-template-columns:minmax(0,1fr) 14rem 6rem auto;grid-template-areas:"name kind docs go";column-gap:var(--s5);padding:var(--s3) var(--s3)}
+  .rows{margin-inline:calc(-1 * var(--s3))}
+  .row__docs{text-align:right}
+  .row__kind:not(:empty)+.row__docs::before{content:none}
+}
+
+/* A manual: what it is, the name it saves as, and the buttons. */
+.docs{border-top:1px solid var(--rule)}
+.doc{display:grid;gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
+.doc__text{display:grid;gap:var(--s2);min-width:0}
+.doc__name{margin:0;font-size:var(--fs-lead);line-height:var(--lh-title3);letter-spacing:0}
+.doc__meta,.doc__file{margin:0;color:var(--ink-3);font-size:var(--fs-sub)}
+.doc__file{margin-top:var(--s1)}
+.fn{font-family:var(--mono);font-size:var(--fs-sub);color:var(--ink);background:var(--bg-alt);border-radius:4px;padding:2px var(--s2);overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.doc__actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) var(--s3);align-items:center}
+.doc__actions .nk-btn:first-child{grid-column:1 / -1}
+.doc__maker{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-h);color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--hairline);text-underline-offset:3px}
+@media (min-width:48rem){
+  .doc{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s6)}
+  .doc__actions{display:flex;gap:var(--s3)}
+  .doc__maker{padding:0 var(--s2)}
+}
 .support{margin:0}
 .support a{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--control-h)}
-.support .icon{flex:none}
-.icon{width:1em;height:1em;vertical-align:-0.12em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* Brands: a letter jump row, then one collapsed group per letter. */
-.jump ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2)}
-.jump a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--control-h);min-height:var(--control-h);padding:0 var(--s2);border:var(--line) solid var(--hairline);border-radius:var(--r-control);background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none}
-.letters{display:grid;gap:var(--s2)}
-.letter{border:var(--line) solid var(--hairline);border-radius:var(--r-control);background:var(--surface)}
-.letter summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:var(--control-h);padding:0 var(--s4);cursor:pointer;list-style:none}
-.letter summary::-webkit-details-marker{display:none}
-.letter summary::after{content:"+";font-weight:700;font-size:var(--fs-title3);line-height:1}
-.letter[open] summary::after{content:"\2212"}
-.letter__mark{font-size:var(--fs-title3);font-weight:700;margin-right:auto}
-.letter .brandlist{padding:0 var(--s4) var(--s3);scroll-margin-top:calc(var(--bar-h) + var(--control-h) + var(--s3))}
-.letter summary:focus-visible,.jump a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.brandlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 var(--s5)}
-.brandlist li{display:flex;justify-content:space-between;gap:var(--s3);border-bottom:1px solid var(--rule);align-items:center}
-.brandlist a{flex:1;display:flex;align-items:center;min-height:var(--control-h);color:var(--ink);font-weight:700}
-.count{color:var(--ink-3);font-size:var(--fs-sub);font-variant-numeric:tabular-nums}
-
-.links{display:grid;gap:var(--s2)}
-.links a{display:inline-flex;min-height:44px;align-items:center}
+/* A miss: where else to look. */
+.links{display:grid;gap:var(--s1)}
+.links a{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap)}
 .empty{display:grid;gap:var(--s3)}
 .empty p{margin:0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Settings: three choices and Save. */
+.settings{display:grid;gap:var(--s4);justify-items:start;max-width:28rem}
+.choices{width:100%;margin:0;padding:0;border:0;min-width:0}
+.choices legend{padding:0;margin-bottom:var(--s2);font-size:var(--fs-lead);font-weight:var(--w-strong)}
+.choice{display:flex;align-items:center;gap:var(--s3);min-height:var(--control-h);border-bottom:1px solid var(--rule);cursor:pointer}
+.choice:first-of-type{border-top:1px solid var(--rule)}
+.choice input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ink)}
+.choice__hint{margin-left:auto;color:var(--ink-3);font-size:var(--fs-sub)}
 
 .nk-textpage .nk-notfound__list{padding:0}
-/* Laptops: results and a model's documents sit two to a row across the frame. */
-@media (min-width:64rem){.hits,.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.nk-btn,.row{transition:none}.nk-btn:active{transform:none}}
