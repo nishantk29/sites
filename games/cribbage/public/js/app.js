@@ -7,8 +7,12 @@ import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
 import { newGame, apply, legalPlays, botMove, InvalidMove, TARGET, LIMIT, pips } from './engine.js';
+import { emblem } from './emblem.js';
+import { snapshot, play } from './card-table/motion.js';
 
 const app = document.getElementById('app');
+// Player-typed names go into the home's HTML, so they are escaped.
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const saved = savedGame({ key: 'cribbage', version: 1 });
 
 // The game in progress: { game, humans, names, shownFor, viewer, selected, message, lastMove, reveal, hit }. null on the home screen.
@@ -64,6 +68,7 @@ function fresh(game, humans, names, extra = {}) {
 function startGame(mode, names) {
   saved.clear();
   session = fresh(newGame({ names, seed: `${Date.now()}` }), MODES[mode].humans.slice(), names);
+  session.motion = dealMotion();
   persist();
   go('table');
 }
@@ -95,6 +100,7 @@ function dispatch(move) {
     const next = apply(g, move);
     session.lastMove = move.type === 'next' ? '' : describe(g, next, move, seat);
     session.game = next;
+    session.motion = motionFor(g, next, move, seat);
     session.message = '';
     session.selected = [];
     session.reveal = false;
@@ -106,6 +112,22 @@ function dispatch(move) {
   }
   persist();
   draw();
+}
+
+// ---------- motion ----------
+// Your cards glide by id (hand to the count row); the computer's card flies in from its score row; cards for the crib
+// go to the crib, the computer's face down; a new hand is dealt from the starter. Select taps get no hints.
+const seatZone = (seat) => `seat-${seat}`;
+const dealMotion = () => ({ deal: true, enter: (el) => (el.closest('.cb-hand') ? 'deck' : null) });
+function motionFor(before, after, move, seat) {
+  if (after.phase === 'discard' && before.phase !== 'discard') return dealMotion();
+  const shown = solo() && seat === handSeat();
+  if (move.type === 'discard') {
+    if (shown) return { leave: (id) => (move.ids?.includes(id) ? 'crib' : null) };
+    return { ghosts: [{ from: seatZone(seat), to: 'crib' }, { from: seatZone(seat), to: 'crib', delay: 60 }] };
+  }
+  if (move.type === 'play' && !shown) return { enter: (el) => (el.dataset.id === move.id ? seatZone(seat) : null) };
+  return null;
 }
 
 const actor = () => session.game.turn;
@@ -132,11 +154,15 @@ const levelBox = () => { const box = h('div', { class: 'cb-level' }); paintLevel
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
+    const rec = resume && saved.load();
+    const at = rec && rec.game && rec.names ? `${esc(rec.names[0])} ${rec.game.scores[0]}, ${esc(rec.names[1])} ${rec.game.scores[1]} of ${TARGET}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Cribbage',
       tagline: 'Peg your way round to 121.',
-      players: 'Two players. Play the computer, or pass one phone.',
-      primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
+      emblem: emblem('cribbage'),
+      facts: ['2 players', 'Solo or pass the phone', `First to ${TARGET}`],
+      steps: [{ icon: 'deal', text: 'Six cards; two go to the crib' }, { icon: 'play', text: 'Play to 15 and 31' }, { icon: 'peg', text: 'Count your hand and peg' }],
+      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
@@ -304,9 +330,9 @@ function boardSvg(g) {
 
 function board() {
   const g = session.game;
-  const rows = [0, 1].map((seat) => h('li', { class: `cb-score cb-score--${seat}` },
+  const rows = [0, 1].map((seat) => h('li', { class: `cb-score cb-score--${seat}`, 'data-zone': seatZone(seat) },
     h('span', { class: 'cb-score__name' }, session.names[seat]),
-    h('span', { class: 'cb-score__n' }, String(g.scores[seat])),
+    h('span', { class: 'cb-score__n', 'data-count': `score-${seat}` }, String(g.scores[seat])),
     h('span', { class: 'cb-score__meta' }, `${g.dealer === seat ? 'Deals, owns the crib' : 'Plays first'} · ${TARGET - g.scores[seat]} to go`)));
   return h('section', { class: 'cb-board', 'aria-label': 'Score' },
     h('ul', { class: 'cb-scores' }, ...rows),
@@ -324,7 +350,7 @@ function playArea() {
   return h('section', { class: 'cb-play', 'aria-label': 'The play' },
     h('div', { class: 'cb-count' },
       h('span', { class: 'cb-count__label' }, 'Count'),
-      h('span', { class: 'cb-count__n', 'aria-live': 'polite' }, String(g.count)),
+      h('span', { class: 'cb-count__n', 'aria-live': 'polite', 'data-count': 'count' }, String(g.count)),
       h('span', { class: 'cb-count__max' }, `of ${LIMIT}`)),
     row,
     g.seq.length ? h('p', { class: 'cb-cap' }, solo() ? "Your cards sit high, the computer's sit low." : `${poss(0)} cards sit high, ${poss(1)} sit low.`) : null);
@@ -333,8 +359,8 @@ function playArea() {
 function tableInfo() {
   const g = session.game;
   const crib = g.crib.length;
-  return h('div', { class: 'cb-info' },
-    h('div', { class: 'cb-chip' }, h('span', { class: 'cb-chip__k' }, 'Crib'), h('span', {}, `${solo() && g.dealer === 0 ? 'Yours' : poss(g.dealer)}, ${plural(crib, 'card')}`)),
+  return h('div', { class: 'cb-info', 'data-zone': 'deck' },
+    h('div', { class: 'cb-chip', 'data-zone': 'crib' }, h('span', { class: 'cb-chip__k' }, 'Crib'), h('span', {}, `${solo() && g.dealer === 0 ? 'Yours' : poss(g.dealer)}, ${plural(crib, 'card')}`)),
     g.starter ? h('div', { class: 'cb-chip cb-chip--starter' }, h('span', { class: 'cb-chip__k' }, 'Starter'), cardNode(g.starter, { extra: ' cb-mini' })) : h('div', { class: 'cb-chip' }, h('span', { class: 'cb-chip__k' }, 'Starter'), h('span', {}, 'Cut after the discard')));
 }
 
@@ -449,10 +475,14 @@ function overScreen() {
 function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
   const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
+  const snap = snapshot(app);
   app.replaceChildren(build());
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
   window.scrollTo(0, 0);
+  const hints = session?.motion || {};
+  if (session) session.motion = null;
+  play(app, snap, hints);
 }
 
 function go(name) {
