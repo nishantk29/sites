@@ -855,6 +855,15 @@
       "check": "scripts/foundation.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-097",
+      "rule": "NYC Trains map shows every subway train live, moving along the track, 2D by default with a remembered 3D option (tilt, buildings from zoom 14), a line picker, and last-known trains with an 'as of' time when offline",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/nyc-trains",
+      "check": "sites/nyc-trains/test/e2e/live-map.spec.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

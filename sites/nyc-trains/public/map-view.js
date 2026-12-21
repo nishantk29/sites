@@ -112,7 +112,7 @@ export function initMapView(ctx) {
         'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
         'fill-extrusion-opacity': 0.85,
       },
-    });
+    }, m.getLayer('tracks-casing') ? 'tracks-casing' : undefined); // under our lines, stations and names
   }
 
   function set3d(on, animate = true) {
@@ -120,8 +120,6 @@ export function initMapView(ctx) {
     store.set(THREE_KEY, on ? '1' : '0');
     const b = $('map-3d');
     b.setAttribute('aria-pressed', String(on));
-    b.querySelector('span').textContent = on ? '2D' : '3D';
-    b.setAttribute('aria-label', on ? 'Flat map' : 'Tilt the map to 3D');
     box.dataset.view = on ? '3d' : '2d';
     const m = S.map;
     if (!m) return;
@@ -253,7 +251,7 @@ export function initMapView(ctx) {
   if (!lines.length) lines = [...LINES];
   function renderLines() {
     pick.innerHTML = `<div class="line-pick-all"><button type="button" class="nk-btn nk-btn--secondary" data-lines="all">All lines</button><button type="button" class="nk-btn nk-btn--secondary" data-lines="none">None</button></div>`
-      + `<div class="line-pick-grid">${LINES.map((l) => { const c = ctx.routeColorOf(l === 'S' ? 'GS' : l); return `<button type="button" class="line-chip" data-line="${l}" aria-pressed="${lines.includes(l)}" aria-label="${l === 'S' ? 'Shuttles' : l === 'SI' ? 'Staten Island Railway' : `${l} train`}"><span class="bullet tb" style="background:#${c.bg};color:#${readableOn(c.bg, c.fg)}">${l}</span></button>`; }).join('')}</div>`;
+      + `<div class="line-pick-grid">${LINES.map((l) => { const c = ctx.routeColorOf(l === 'S' ? 'GS' : l); return `<button type="button" class="line-chip" data-pick-line="${l}" aria-pressed="${lines.includes(l)}" aria-label="${l === 'S' ? 'Shuttles' : l === 'SI' ? 'Staten Island Railway' : `${l} train`}"><span class="bullet tb" style="background:#${c.bg};color:#${readableOn(c.bg, c.fg)}">${l}</span></button>`; }).join('')}</div>`;
     linesBtn.querySelector('span').textContent = lines.length === LINES.length ? 'All lines' : lines.length ? `${lines.length} line${lines.length === 1 ? '' : 's'}` : 'No lines';
   }
   function setLines(next) {
@@ -266,9 +264,9 @@ export function initMapView(ctx) {
   pick.addEventListener('click', (e) => {
     const all = e.target.closest('[data-lines]');
     if (all) { setLines(all.dataset.lines === 'all' ? [...LINES] : []); return; }
-    const b = e.target.closest('[data-line]');
+    const b = e.target.closest('[data-pick-line]');
     if (!b) return;
-    const l = b.dataset.line;
+    const l = b.dataset.pickLine;
     setLines(lines.includes(l) ? lines.filter((x) => x !== l) : LINES.filter((x) => x === l || lines.includes(x)));
   });
   renderLines();

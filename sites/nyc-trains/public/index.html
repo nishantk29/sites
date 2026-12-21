@@ -126,12 +126,12 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
       <div class="mapcol">
       <div class="mapstage" id="map-stage">
         <div id="net-map" class="netmap" data-testid="net-map"></div>
+        <button type="button" class="nk-btn nk-btn--secondary icon-only map-3d" id="map-3d" aria-pressed="false" aria-label="3D view" data-tip data-testid="map-3d"><span>3D</span></button>
         <p id="map-live" class="map-live" data-testid="map-live" data-state="loading">Loading live trains…</p>
         <div id="train-sheet" class="train-sheet" data-testid="train-sheet" aria-live="polite" hidden></div>
       </div>
       <div class="mapctl" aria-label="Map controls">
         <button type="button" class="nk-btn nk-btn--secondary" id="map-lines" aria-expanded="false" aria-controls="line-pick" data-testid="map-lines"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>All lines</span></button>
-        <button type="button" class="nk-btn nk-btn--secondary" id="map-3d" aria-pressed="false" aria-label="Tilt the map to 3D" data-testid="map-3d"><span>3D</span></button>
         <span class="mapctl-gap"></span>
         <button type="button" class="nk-btn nk-btn--secondary icon-only" id="zoom-in" aria-label="Zoom in" data-tip><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         <button type="button" class="nk-btn nk-btn--secondary icon-only" id="zoom-out" aria-label="Zoom out" data-tip><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
