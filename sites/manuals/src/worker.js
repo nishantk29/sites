@@ -43,6 +43,9 @@ function themeSetCookie(value, url) {
   return `${THEME_COOKIE}=${dom}; Path=/; Max-Age=0; SameSite=Lax${secureFlag ? '; Secure' : ''}`;
 }
 
+// Old brand slug -> the slug it is filed under now. Add a line whenever a brand in data/catalog is renamed.
+const MOVED_BRANDS = { rekordbox: 'alphatheta' };
+
 function redirect(location, headers = {}) {
   return secure(new Response(null, { status: 303, headers: { location, 'cache-control': 'no-store', ...headers } }));
 }
@@ -115,6 +118,10 @@ export default {
     if (a === 'help' && parts.length === 1) return html(pages.help());
     if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, saved: url.searchParams.has('saved') }));
     if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands }));
+    // A brand that was renamed keeps its old links: brand, model, download and view paths all move for good.
+    if (['b', 'm', 'dl', 'v'].includes(a) && MOVED_BRANDS[b]) {
+      return secure(new Response(null, { status: 301, headers: { location: `/${[a, MOVED_BRANDS[b], ...parts.slice(2)].join('/')}${url.search}` } }));
+    }
     if (a === 'b' && b && parts.length === 2) {
       const models = catalog.filter((e) => e.brandSlug === b);
       return models.length ? html(pages.brandPage({ name: models[0].brand, models })) : html(pages.notFound(), 404);

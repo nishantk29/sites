@@ -169,8 +169,14 @@ test('a brand that matches part of the query is listed above the models', async 
   assert.ok(text.indexOf('href="/b/sonos"') < text.indexOf('href="/m/sonos/'));
 });
 
-test('rekordbox is filed under its maker, not as a brand of its own', async () => {
-  assert.equal((await get('/b/rekordbox')).status, 404);
+test('rekordbox is filed under its maker, and its old links redirect there', async () => {
+  for (const [from, to] of [['/b/rekordbox', '/b/alphatheta'], ['/m/rekordbox/rekordbox', '/m/alphatheta/rekordbox']]) {
+    const r = await get(from);
+    assert.equal(r.status, 301, `${from} moves for good`);
+    assert.equal(r.headers.get('location'), to);
+    assert.equal((await get(to)).status, 200, `${to} is a real page`);
+  }
+  assert.equal((await get('/dl/rekordbox/rekordbox/x')).headers.get('location'), '/dl/alphatheta/rekordbox/x');
   assert.ok(catalog.some((e) => e.brand === 'AlphaTheta' && e.model === 'rekordbox'));
 });
 
