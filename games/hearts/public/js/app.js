@@ -13,6 +13,7 @@ const app = document.getElementById('app');
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const saved = savedGame({ key: 'hearts', version: 1 });
 import { emblem } from './emblem.js';
+import { lastSetup, enterStarts } from './play.js';
 // Card motion (packages/card-table/motion.js). Kept apart from the imports above so card-drag (#326) merges cleanly.
 import { snapshot, play } from './card-table/motion.js';
 const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
@@ -165,7 +166,10 @@ const screens = {
   },
 
   setup: () => {
-    let mode = 'bot';
+    // Opens as last time (mode and names); the names are optional and tucked away, so Deal is on screen without scrolling.
+    const setups = lastSetup('hearts');
+    const last = setups.load();
+    let mode = last && (last.mode === 'bot' || last.mode === 'pass') ? last.mode : 'bot';
     const names = h('div', { class: 'ht-names' });
     const inputs = [];
     const drawNames = () => {
@@ -174,10 +178,16 @@ const screens = {
       const howMany = mode === 'bot' ? 3 : 4;
       const defaults = mode === 'bot' ? ['Ada', 'Bo', 'Cy'] : ['Player 1', 'Player 2', 'Player 3', 'Player 4'];
       for (let i = 0; i < howMany; i += 1) {
-        const input = h('input', { class: 'ht-input', type: 'text', maxlength: 20, value: defaults[i], 'aria-label': `Name for seat ${i + (mode === 'bot' ? 2 : 1)}`, autocomplete: 'off' });
+        const input = h('input', { class: 'ht-input', type: 'text', maxlength: 20, value: (last?.mode === mode && last.names?.[i]) || defaults[i], 'aria-label': `Name for seat ${i + (mode === 'bot' ? 2 : 1)}`, autocomplete: 'off', enterkeyhint: 'go' });
         inputs.push(input);
         names.append(h('label', { class: 'ht-field' }, h('span', { class: 'f-text' }, mode === 'bot' ? `Computer ${i + 1}` : `Name ${i + 1}`), input));
       }
+      enterStarts(inputs, deal);
+    };
+    const deal = () => {
+      const list = inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`);
+      setups.save({ mode, names: list });
+      startGame(mode, list);
     };
     const modeRow = h('div', { class: 'ht-modes', role: 'group', 'aria-label': 'How to play' });
     const paintModes = () => {
@@ -190,11 +200,11 @@ const screens = {
     drawNames();
     return h('main', { class: 'screen', id: 'main' },
       h('h1', { class: 'ht-h1' }, 'Set up the game'),
-      h('p', { class: 'f-text' }, 'Hearts is for four. Play one seat against three computers, or pass the phone between four people.'),
+      h('p', { class: 'f-text' }, last ? 'Set up as last time. Change anything, or deal.' : 'Hearts is for four: you and three computers, or four people passing one phone.'),
       modeRow,
-      names,
+      h('details', { class: 'f-more' }, h('summary', {}, 'Names (optional)'), names),
       levelBox(),
-      btn('Deal the cards', () => startGame(mode, inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`))));
+      btn('Deal the cards', deal));
   },
 
   table: () => {

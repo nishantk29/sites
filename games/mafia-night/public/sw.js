@@ -3,7 +3,7 @@
 //   go to the network with a 3 s cap. A new build takes over at the next launch and never reloads an open window.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of public/ (scripts/sw-version.mjs), so it changes whenever a file does.
-const VERSION = 'fca9446a8e';
+const VERSION = 'dfbb78b3a1';
 const PREFIX = 'mafia-night-';
 const CACHE = PREFIX + VERSION;
 

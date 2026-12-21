@@ -3,7 +3,7 @@
 // names of plots or card ids in it, so a hand is never on screen while the phone is passed.
 import { homeHtml, startMascot } from './home.js';
 import { emblem } from './emblem.js';
-import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
 import { newGame, apply, legalMoves, viewFor, actorOf, rentFor, InvalidMove } from './engine.js';
 import { computerMoveAsync } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
@@ -143,22 +143,32 @@ const screens = {
   },
 
   setup: () => {
-    let mode = 'pass';
+    // Opens as last time (mode, seats, names). Seats are four chips, not a select; names and skin are optional and tucked
+    // away, so a returning player goes Start, Deal: two taps, and Deal is on screen without scrolling.
+    const setups = lastSetup('property-deal');
+    const last = setups.load();
+    let mode = last && (last.mode === 'bot' || last.mode === 'pass') ? last.mode : 'pass';
+    let seats = last && [2, 3, 4, 5].includes(last.seats) ? last.seats : 3;
     const names = h('div', { class: 'pd-names' });
-    const count = h('select', { id: 'pd-count', class: 'pd-select', 'aria-label': 'Number of players' },
-      ...[2, 3, 4, 5].map((n) => h('option', { value: n, selected: n === 3 ? true : null }, `${n} players`)));
+    const count = h('div', { class: 'pd-modes pd-seats', role: 'group', 'aria-labelledby': 'pd-seats-label' });
+    const paintSeats = () => count.replaceChildren(...[2, 3, 4, 5].map((n) => btn(String(n), () => { seats = n; paintSeats(); drawNames(); }, n === seats ? 'primary' : 'secondary', { 'aria-pressed': String(n === seats), 'aria-label': `${n} players` })));
     const inputs = [];
     const drawNames = () => {
       names.replaceChildren();
       inputs.length = 0;
-      const n = Number(count.value);
-      const howMany = mode === 'bot' ? n - 1 : n;
+      const howMany = mode === 'bot' ? seats - 1 : seats;
       for (let i = 0; i < howMany; i += 1) {
         const label = mode === 'bot' ? `Computer ${i + 1}` : `Player ${i + 1}`;
-        const input = h('input', { class: 'pd-input', type: 'text', maxlength: 20, value: label, 'aria-label': `Name for player ${i + 1}`, autocomplete: 'off' });
+        const input = h('input', { class: 'pd-input', type: 'text', maxlength: 20, value: (last?.mode === mode && last.names?.[i]) || label, 'aria-label': `Name for player ${i + 1}`, autocomplete: 'off', enterkeyhint: 'go' });
         inputs.push(input);
         names.append(h('label', { class: 'pd-field' }, h('span', { class: 'f-text' }, mode === 'bot' ? `Opponent ${i + 1}` : `Name ${i + 1}`), input));
       }
+      enterStarts(inputs, deal);
+    };
+    const deal = () => {
+      const clean = inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`);
+      setups.save({ mode, seats, names: clean });
+      startGame(mode, clean, loadSkin());
     };
     const modeButtons = h('div', { class: 'pd-modes', role: 'group', 'aria-label': 'How to play' });
     const paintModes = () => {
@@ -168,20 +178,16 @@ const screens = {
       );
     };
     paintModes();
-    count.addEventListener('change', drawNames);
+    paintSeats();
     drawNames();
     return h('main', { class: 'screen', id: 'main' },
       h('h1', { class: 'pd-h1' }, 'Set up the game'),
-      h('p', { class: 'f-text' }, 'Pass the phone between players, or play one seat against the computer.'),
+      last ? h('p', { class: 'f-text' }, 'Set up as last time. Change anything, or deal.') : null,
       modeButtons,
-      h('label', { class: 'pd-field' }, h('span', { class: 'f-text' }, 'How many seats'), count),
-      names,
-      skinBox(),
+      h('div', { class: 'pd-field' }, h('span', { class: 'f-text', id: 'pd-seats-label' }, 'How many seats'), count),
       levelBox(),
-      btn('Deal the cards', () => {
-        const clean = inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`);
-        startGame(mode, clean, loadSkin());
-      }));
+      btn('Deal the cards', deal),
+      h('details', { class: 'f-more' }, h('summary', {}, 'Names and skin (optional)'), names, skinBox()));
   },
 
   play: () => {

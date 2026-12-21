@@ -340,6 +340,13 @@
 
 /* rules and FAQ page template: one narrow column, short grouped lists, one <details> per question. */
 .f-faq{display:grid;gap:var(--f-s3)}
+/* setup: optional fields (names, skins) tucked under one disclosure so the common case fits a phone without scrolling */
+.f-more{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset)}
+.f-more > summary{display:flex;align-items:center;gap:var(--f-s2);min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);font-weight:700;cursor:pointer;list-style:none}
+.f-more > summary::-webkit-details-marker{display:none}
+.f-more > summary::after{content:"+";margin-left:auto;font-size:var(--f-fs-lg);line-height:1}
+.f-more[open] > summary::after{content:"\2212"}
+.f-more > :not(summary){margin:0;padding:0 var(--f-s4) var(--f-s4)}
 .f-faq details{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg)}
 .f-faq summary{display:flex;align-items:center;min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);font-weight:700;cursor:pointer}
 .f-faq details > :not(summary){margin:0;padding:0 var(--f-s4) var(--f-s4);font-size:var(--f-fs-body);line-height:var(--f-lh-body)}

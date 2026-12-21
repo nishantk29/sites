@@ -5,7 +5,7 @@ import { homeHtml, startMascot } from './home.js';
 import { emblem } from './emblem.js';
 import { chooseMoveAsync, GAME_KEY } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
-import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
 import {
   newGame, apply, botMove, bestMelds, bestDiscard, discardChoices, layoffOptions, InvalidMove, sum,
@@ -152,7 +152,10 @@ const screens = {
   },
 
   setup: () => {
-    let mode = 'solo';
+    // Opens as last time (mode and names), so a returning player goes Start, Deal: two taps to the table.
+    const setups = lastSetup('gin-rummy');
+    const last = setups.load();
+    let mode = last && MODES[last.mode] ? last.mode : 'solo';
     const names = h('div', { class: 'gr-names' });
     const note = h('p', { class: 'f-text gr-note' });
     const modeRow = h('div', { class: 'gr-modes', role: 'group', 'aria-label': 'Who is playing' });
@@ -164,22 +167,25 @@ const screens = {
       inputs.length = 0;
       if (mode === 'solo') return;
       MODES[mode].humans.forEach((_, seat) => {
-        const input = h('input', { class: 'gr-input', type: 'text', maxlength: 14, value: MODES[mode].names[seat], 'aria-label': `Name for player ${seat + 1}`, autocomplete: 'off', 'data-seat': seat });
+        const input = h('input', { class: 'gr-input', type: 'text', maxlength: 14, value: (last?.mode === mode && last.names?.[seat]) || MODES[mode].names[seat], 'aria-label': `Name for player ${seat + 1}`, autocomplete: 'off', enterkeyhint: 'go', 'data-seat': seat });
         inputs.push(input);
         names.append(h('label', { class: 'gr-field' }, h('span', { class: 'f-text' }, `Player ${seat + 1}`), input));
       });
+      enterStarts(inputs, deal);
+    };
+    const deal = () => {
+      const list = MODES[mode].names.slice();
+      inputs.forEach((i) => { list[Number(i.dataset.seat)] = i.value.trim() || list[Number(i.dataset.seat)]; });
+      setups.save({ mode, names: list });
+      startGame(mode, list);
     };
     paint();
     return h('main', { class: 'screen gr-setup', id: 'main' },
       h('h1', { class: 'gr-h1' }, 'Set up the game'),
-      h('p', { class: 'f-text' }, `Ten cards each. First to ${TARGET} points wins the game.`),
+      h('p', { class: 'f-text' }, last ? 'Set up as last time. Change anything, or deal.' : `Ten cards each. First to ${TARGET} points wins the game.`),
       modeRow, note, names,
       levelBox(),
-      btn('Deal the cards', () => {
-        const list = MODES[mode].names.slice();
-        inputs.forEach((i) => { list[Number(i.dataset.seat)] = i.value.trim() || list[Number(i.dataset.seat)]; });
-        startGame(mode, list);
-      }));
+      btn('Deal the cards', deal));
   },
 
   table: () => {

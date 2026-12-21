@@ -11,14 +11,15 @@
 // An action is { label, act, href, note, id, attrs }: act becomes data-act, href makes it a link. A button is
 // type="button" unless attrs sets its own type (attrs: 'type="submit" form="setup"' submits a setup form).
 // A primary { act: 'resume', detail } is drawn as the Continue card (a tappable card with the saved game's state on it);
-// without a detail it stays a plain Resume button.
+// without a detail it stays a plain Resume button. A returning player skips "How a round goes": the card takes its place.
 export function homeHtml({ title, tagline, players, mascot = '', emblem = '', facts = null, steps = [], setup = '', primary, secondary = [] }) {
   const art = emblem || mascot || '<picture><source media="(prefers-color-scheme: dark)" srcset="/icons/favicon-dark.svg"><img class="f-mascot__icon" src="/icons/favicon.svg" alt="" width="96" height="96"></picture>';
   const chips = facts && facts.length
     ? `<ul class="f-home__facts" aria-label="At a glance">${facts.map((f, i) => `<li class="f-home__fact${i === 0 ? ' f-home__players' : ''}">${f}</li>`).join('')}</ul>`
     : players ? `<p class="f-home__players">${players}</p>` : '';
-  const go = primary && primary.act === 'resume' && primary.detail ? continueCard(primary) : action(primary, 'primary');
-  const rest = primary && primary.act === 'resume' && primary.detail
+  const back = !!(primary && primary.act === 'resume' && primary.detail);
+  const go = back ? continueCard(primary) : action(primary, 'primary');
+  const rest = back
     ? secondary.map((a, i) => action(a, i === 0 ? 'primary' : 'secondary')) // the card is the way back in; New game is the one button
     : secondary.map((a) => action(a, 'secondary'));
   return `<main id="main" class="f-home" tabindex="-1">
@@ -29,7 +30,7 @@ export function homeHtml({ title, tagline, players, mascot = '', emblem = '', fa
     ${chips}
   </section>
   <section class="f-home__panel" aria-label="Play ${title}">
-    ${steps.length ? roundStrip(steps) : ''}
+    ${steps.length && !back ? roundStrip(steps) : ''}
     ${setup ? `<div class="f-home__setup">${setup}</div>` : ''}
     <div class="f-home__actions">
       ${go}
