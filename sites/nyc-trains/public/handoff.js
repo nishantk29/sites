@@ -9,7 +9,7 @@
 // Apps with only an app scheme get a web page to fall back to when the app is not installed.
 
 const ll = (p) => `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;
-const q = (o) => Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+const q = (o) => Object.entries(o).filter(([, v]) => v != null && v !== '').map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
 
 /**
  * to, from: { lat, lon, name }; from is optional (the app then starts from the phone's location).

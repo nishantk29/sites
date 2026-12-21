@@ -385,8 +385,8 @@ export function initMapView(ctx) {
     b.disabled = false; b.removeAttribute('aria-busy');
     if (r.error) { say(r.error); return; }
     const dock = S.bikes?.on() ? S.bikes.nearest(r.here, 1, true)[0] : null;
+    if (dock) pickDock(dock.id); // before say(): opening a dock clears the status line
     say(dock ? `Your location is on the map. Nearest bikes: ${S.bikes.dock(dock.id).name}, ${Math.round(dock.m / 10) * 10} m.` : 'Your location is on the map.');
-    if (dock) pickDock(dock.id);
     paintData();
     S.mode = null;
     S.map?.easeTo({ center: [r.here.lon, r.here.lat], zoom: Math.max(S.map.getZoom(), 13.5), duration: reduce.matches ? 0 : 400 });

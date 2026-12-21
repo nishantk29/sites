@@ -54,6 +54,9 @@ describe('Open in… links', () => {
     expect(l.apple.href).toBe('https://maps.apple.com/?daddr=40.75273%2C-73.97723&dirflg=r');
     expect(l.moovit.href).toBe('moovit://directions?dest_lat=40.75273&dest_lon=-73.97723&dest_name=Grand%20Central-42%20St');
   });
+  it('no start (null, as the page passes it) starts from the phone', () => {
+    for (const l of handoffLinks(to, null)) expect(l.href).not.toMatch(/null|startcoord|origin=|saddr|from=|orig_/);
+  });
   it('from here to there, with no tracking parameters', () => {
     const links = handoffLinks(to, from);
     expect(links.map((x) => x.name)).toEqual(['Citymapper', 'Transit', 'Google Maps', 'Apple Maps', 'Moovit']);
