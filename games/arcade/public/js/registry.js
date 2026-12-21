@@ -9,6 +9,6 @@ export const GAMES = [
   { id: 'rally', name: 'Rally', tag: 'A paddle duel with the computer.', accent: '#EFCB6A', emblem: e('<rect x="12" y="5" width="24" height="5" rx="2"/><circle cx="30" cy="24" r="4"/><rect x="12" y="38" width="24" height="5" rx="2"/><path d="M8 24h10" stroke="currentColor" stroke-width="3" stroke-dasharray="3 4"/>') },
 ];
 // The how-to-play text per game lives in each game module; the registry only names it and loads it on demand.
-const LEVELED = new Set(['breakwall', 'dropline', 'starfall']);
+const LEVELED = new Set(['breakwall', 'coil', 'dropline', 'starfall', 'rally']);
 GAMES.forEach((g) => { g.levels = LEVELED.has(g.id); g.load = () => import(`./games/${g.id}.js`); });
 export const byId = (id) => GAMES.find((g) => g.id === id) || null;

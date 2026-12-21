@@ -111,10 +111,10 @@ test('rally: the computer gets better with the level, bounces fold off walls, sp
 });
 test('rally: Hard default, a standing player loses, a tracking player can win on Easy', () => {
   assert.equal(ry.meta.options[0].def, 'hard');
-  const g = ry.create({ opts: { level: 'hard' }, rand: rng(2) });
+  const g = ry.create({ opts: { level: 'hard' }, level: 40, rand: rng(2) });
   for (let i = 0; i < 20000 && !g.over; i++) g.step();
-  assert.ok(g.over && g.cpu === 7);
-  const e = ry.create({ opts: { level: 'easy' }, rand: rng(8) });
+  assert.ok(g.over && g.cpu === g.target && !g.cleared);
+  const e = ry.create({ opts: { level: 'easy' }, level: 1, rand: rng(8) });
   for (let i = 0; i < 40000 && !e.over; i++) { const b = e.debug().ball; e.pointer(b.x, 500, 'move'); e.step(); }
-  assert.ok(e.over && e.me > e.cpu, `easy: ${e.me}-${e.cpu}`);
+  assert.ok(e.over && e.me > e.cpu && e.cleared && e.stars >= 1, `easy: ${e.me}-${e.cpu}`);
 });

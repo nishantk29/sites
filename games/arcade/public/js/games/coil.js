@@ -1,13 +1,13 @@
-// Coil: a growing line eats pellets. Choose walls (hit the edge and it is over) or wrap (the edges join). Original code and art.
-import { W, H, PAL, rng, label } from '../engine.js';
+// Coil: a growing line eats pellets. 300 seeded levels: a pellet goal, rising speed, walls of blocks from level 3,
+// gold pellets from level 5 and wrapped edges on every third level from 12. Original code and art.
+import { W, H, PAL, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'coil', name: 'Coil', accent: PAL.pine,
-  how: ['Swipe, press the arrow keys or use the buttons to turn.', 'Eat pellets to grow and speed up. Gold pellets are worth more and fade fast.', 'Do not touch your own line. In Walls mode the edge ends the run too; in Wrap mode it joins to the far side.'],
+  how: ['Swipe, press the arrow keys or use the buttons to turn.', 'Eat the number of pellets the level asks for. Gold pellets are worth more and fade fast.', 'Do not touch your own line or a block. A solid border ends the run at the edge; on wrap levels (no border) the edge joins the far side.'],
+  levels: true,
   keys: { up: ['ArrowUp', 'w'], down: ['ArrowDown', 's'], left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'] },
   buttons: [{ act: 'left', label: 'Left' }, { act: 'up', label: 'Up' }, { act: 'down', label: 'Down' }, { act: 'right', label: 'Right' }],
-  options: [{ key: 'edge', label: 'Edges', def: 'walls', choices: [{ v: 'walls', label: 'Walls' }, { v: 'wrap', label: 'Wrap' }] }],
-  scoreKey: (o) => `coil-${o.edge || 'walls'}`,
 };
 
 export const COLS = 18, ROWS = 27, CELL = 20;
@@ -15,14 +15,61 @@ const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const opposite = (a, b) => DIRS[a][0] + DIRS[b][0] === 0 && DIRS[a][1] + DIRS[b][1] === 0;
 export const intervalFor = (eaten) => Math.max(4, 9 - Math.floor(eaten / 4));
 
-export function newCoil(rand = rng(1)) {
+// The start lane: the line spawns at (6-8, 14) heading right; these cells never hold a block.
+export const SPAWN_SAFE = (x, y) => (Math.abs(y - 14) <= 1 && x >= 2) || (Math.abs(y - 14) <= 2 && x >= 2 && x <= 12);
+const key = (x, y) => x + ',' + y;
+// Neighbours of a cell; off-board counts as blocked unless the edges wrap.
+function around(x, y, wrap) {
+  return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => {
+    let nx = x + dx, ny = y + dy;
+    if (wrap) { nx = (nx + COLS) % COLS; ny = (ny + ROWS) % ROWS; }
+    return nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS ? null : [nx, ny];
+  });
+}
+// Free cells reachable from the spawn head.
+export function reachable(blocks, wrap) {
+  const seen = new Set([key(8, 14)]), todo = [[8, 14]];
+  while (todo.length) {
+    const [x, y] = todo.pop();
+    for (const n of around(x, y, wrap)) if (n && !blocks.has(key(n[0], n[1])) && !seen.has(key(n[0], n[1]))) { seen.add(key(n[0], n[1])); todo.push(n); }
+  }
+  return seen;
+}
+// Level n. Blocks come as short seeded bars; then every dead end (a free cell with one way out) and every pocket the
+// line cannot reach is filled in, so all free cells join up and no pellet can sit at the end of a one-wide corridor.
+export function levelSpec(n) {
+  const r = rng(levelSeed('coil', n));
+  const wrap = n >= 12 && n % 3 === 0;
+  const blocks = new Set();
+  const bars = n < 3 ? 0 : Math.min(26, 2 + Math.floor((n - 3) / 5));
+  for (let i = 0; i < bars; i++) {
+    const len = 2 + Math.floor(r() * 4), across = r() < 0.5;
+    const x0 = Math.floor(r() * COLS), y0 = Math.floor(r() * ROWS);
+    for (let k = 0; k < len; k++) { const x = across ? x0 + k : x0, y = across ? y0 : y0 + k; if (x < COLS && y < ROWS && !SPAWN_SAFE(x, y)) blocks.add(key(x, y)); }
+  }
+  for (let changed = true; changed;) {
+    changed = false;
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+      if (blocks.has(key(x, y)) || SPAWN_SAFE(x, y)) continue;
+      const open = around(x, y, wrap).filter((c) => c && !blocks.has(key(c[0], c[1]))).length;
+      if (open <= 1) { blocks.add(key(x, y)); changed = true; }
+    }
+  }
+  const live = reachable(blocks, wrap);
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!live.has(key(x, y))) blocks.add(key(x, y));
+  return { wrap, blocks, goal: Math.min(30, 6 + Math.floor(n / 6)), slow: Math.max(5, 10 - Math.floor(n / 30)), gold: n >= 5, seed: levelSeed('coil', n) };
+}
+// Moves per pellet for three stars; slower is two, any clear is one.
+export const starsFor = (moves, goal) => (moves <= goal * 16 ? 3 : moves <= goal * 26 ? 2 : 1);
+
+export function newCoil(rand = rng(1), blocks = new Set()) {
   const body = [{ x: 8, y: 14 }, { x: 7, y: 14 }, { x: 6, y: 14 }];
-  const s = { body, dir: 'right', grow: 0, pellet: null, bonus: null, eaten: 0, dead: false };
+  const s = { body, dir: 'right', grow: 0, pellet: null, bonus: null, eaten: 0, dead: false, blocks };
   s.pellet = placePellet(s, rand);
   return s;
 }
 export function placePellet(s, rand) {
-  const taken = new Set(s.body.map((p) => p.x + ',' + p.y));
+  const taken = new Set([...s.body.map((p) => p.x + ',' + p.y), ...(s.blocks || [])]);
   if (s.bonus) taken.add(s.bonus.x + ',' + s.bonus.y);
   const free = [];
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!taken.has(x + ',' + y)) free.push({ x, y });
@@ -36,25 +83,27 @@ export function advance(s, dir, wrap, rand = rng(2)) {
   if (wrap) { nx = (nx + COLS) % COLS; ny = (ny + ROWS) % ROWS; }
   else if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) { s.dead = true; return 'die'; }
   const tailLeaves = s.grow === 0 ? 1 : 0; // the tail cell is free if it moves away this tick
-  if (s.body.slice(0, s.body.length - tailLeaves).some((p) => p.x === nx && p.y === ny)) { s.dead = true; return 'die'; }
+  if (s.blocks?.has(key(nx, ny)) || s.body.slice(0, s.body.length - tailLeaves).some((p) => p.x === nx && p.y === ny)) { s.dead = true; return 'die'; }
   s.body.unshift({ x: nx, y: ny });
   let ev = 'move';
   if (s.grow > 0) s.grow--; else s.body.pop();
   if (s.pellet && s.pellet.x === nx && s.pellet.y === ny) {
     s.grow += 1; s.eaten++; ev = 'eat';
     s.pellet = placePellet(s, rand);
-    if (s.eaten % 5 === 0) { const b = placePellet(s, rand); if (b) s.bonus = { ...b, t: 80 }; }
+    if (s.eaten % 5 === 0 && s.gold !== false) { const b = placePellet(s, rand); if (b) s.bonus = { ...b, t: 80 }; }
   } else if (s.bonus && s.bonus.x === nx && s.bonus.y === ny) { s.grow += 2; s.bonus = null; ev = 'bonus'; }
   if (s.bonus && --s.bonus.t <= 0) s.bonus = null;
   return ev;
 }
 
-export function create({ opts = {}, rand = rng(Date.now()), sfx = { blip() {} }, calm = false, best = 0 } = {}) {
-  const wrap = opts.edge === 'wrap';
-  const g = { score: 0, over: false, best };
-  const s = newCoil(rand);
-  let queue = [], tick = 0, flash = 0, deathFlash = 0, swipe = null;
-  g.info = () => `Length ${s.body.length}`;
+export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} }, calm = false, best = 0 } = {}) {
+  const spec = levelSpec(level), wrap = spec.wrap;
+  rand = rng(spec.seed);
+  const g = { score: 0, over: false, best, level, cleared: false, stars: 0, goal: spec.goal };
+  const s = newCoil(rand, spec.blocks);
+  s.gold = spec.gold;
+  let queue = [], tick = 0, flash = 0, deathFlash = 0, swipe = null, moves = 0;
+  g.info = () => `Level ${level}  Pellets ${s.eaten}/${spec.goal}${wrap ? '  Wrap' : ''}`;
   const turn = (d) => { const last = queue.length ? queue[queue.length - 1] : s.dir; if (d !== last && !opposite(d, last) && queue.length < 2) queue.push(d); };
   g.act = (name, down) => { if (down && DIRS[name]) turn(name); };
   g.pointer = (x, y, phase) => {
@@ -67,10 +116,10 @@ export function create({ opts = {}, rand = rng(Date.now()), sfx = { blip() {} },
   g.step = () => {
     if (g.over) { if (deathFlash > 0) deathFlash--; return; }
     if (flash > 0) flash--;
-    if (++tick < intervalFor(s.eaten)) return;
-    tick = 0;
+    if (++tick < Math.max(4, spec.slow - Math.floor(s.eaten / 5))) return;
+    tick = 0; moves++;
     const ev = advance(s, queue.shift(), wrap, rand);
-    if (ev === 'eat') { g.score += 10; flash = 5; sfx.blip(660, 0.05); }
+    if (ev === 'eat') { g.score += 10; flash = 5; sfx.blip(660, 0.05); if (s.eaten >= spec.goal) { g.cleared = true; g.over = true; g.stars = starsFor(moves, spec.goal); g.score += g.stars * 50; } }
     else if (ev === 'bonus') { g.score += 50; flash = 5; sfx.blip(990, 0.1, 'triangle'); }
     else if (ev === 'die') { g.over = true; deathFlash = calm ? 0 : 20; sfx.blip(120, 0.3, 'sawtooth'); }
   };
@@ -80,6 +129,8 @@ export function create({ opts = {}, rand = rng(Date.now()), sfx = { blip() {} },
     for (let x = 1; x < COLS; x++) { c.beginPath(); c.moveTo(x * CELL + 0.5, 0); c.lineTo(x * CELL + 0.5, H); c.stroke(); }
     for (let y = 1; y < ROWS; y++) { c.beginPath(); c.moveTo(0, y * CELL + 0.5); c.lineTo(W, y * CELL + 0.5); c.stroke(); }
     if (!wrap) { c.strokeStyle = PAL.iron; c.lineWidth = 2; c.strokeRect(1, 1, W - 2, H - 2); }
+    c.fillStyle = '#4a4740';
+    for (const b of s.blocks) { const [x, y] = b.split(',').map(Number); c.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2); }
     if (s.pellet) { c.fillStyle = PAL.clay; c.beginPath(); c.arc(s.pellet.x * CELL + 10, s.pellet.y * CELL + 10, 6, 0, 7); c.fill(); }
     if (s.bonus) { c.fillStyle = PAL.barley; c.globalAlpha = s.bonus.t < 25 && s.bonus.t % 6 < 3 ? 0.4 : 1; c.beginPath(); c.arc(s.bonus.x * CELL + 10, s.bonus.y * CELL + 10, 8, 0, 7); c.fill(); c.globalAlpha = 1; }
     s.body.forEach((p, i) => {
