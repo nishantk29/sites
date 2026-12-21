@@ -18,7 +18,7 @@ window.GAMES = [
     mark: '<path d="M24 3L29 27H19Z"/><rect x="14" y="27" width="20" height="4" rx="2"/><rect x="21" y="31" width="6" height="14" rx="3"/>'
   },
   {
-    id: "quest", visible: true, kind: "game",
+    id: "quest", visible: false, kind: "game",
     name: "Quest Night",
     href: "https://questnight.hatethespurs.com",
     players: "5-10 players", min: 5, max: 10,
@@ -30,7 +30,7 @@ window.GAMES = [
     mark: '<rect x="9" y="5" width="4" height="38" rx="2"/><path d="M13 7H38L31 16L38 25H13Z"/>'
   },
   {
-    id: "gilded", visible: true, kind: "game",
+    id: "gilded", visible: false, kind: "game",
     name: "The Gilded Chamber",
     href: "https://gildedchamber.hatethespurs.com",
     players: "5-10 players", min: 5, max: 10,
@@ -122,7 +122,7 @@ window.GAMES = [
     mark: '<path d="M6 8H42V32H22L12 41V32H6Z"/>'
   },
   {
-    id: "truths", visible: true, kind: "game",
+    id: "truths", visible: false, kind: "game",
     name: "Two Truths",
     href: "https://twotruths.hatethespurs.com",
     players: "3-10 players", min: 3, max: 10,
@@ -133,7 +133,7 @@ window.GAMES = [
     mark: '<rect x="4" y="6" width="26" height="18" rx="5"/><rect x="18" y="24" width="26" height="18" rx="5" opacity=".55"/>'
   },
   {
-    id: "table", visible: true, kind: "game",
+    id: "table", visible: false, kind: "game",
     name: "Table Questions",
     href: "https://tablequestions.hatethespurs.com",
     players: "2-12 players", min: 2, max: 12,
