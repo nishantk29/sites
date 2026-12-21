@@ -39,3 +39,4 @@
 .cc-meter__fill[data-w="55"]{width:55%}
 .sc-meter__fill,.cc-meter__fill{background:var(--c-capital)}
 @media (max-width:600px){.sc-svg .gx-label,.cc-svg .gx-label{font-size:30px}}
+@media (min-width:740px){.how__chart .ch-t{font-size:17px}}
