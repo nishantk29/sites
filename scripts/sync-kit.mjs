@@ -75,9 +75,9 @@ export const CARD_TABLE_LOGIC = ['cards.js', 'piles.js', 'machine.js', 'curtain.
 
 export const AI_FULL_GAMES = ['gin-rummy', 'cribbage'];
 // Games that animate their cards with packages/card-table/motion.js (deal, draw, play, trick sweep, score tally).
-export const CARD_MOTION_GAMES = ['gin-rummy', 'hearts'];
+export const CARD_MOTION_GAMES = ['gin-rummy', 'hearts', 'spades'];
 // Games whose home hero shows a drawn emblem (packages/game-kit/emblem.js).
-export const EMBLEM_GAMES = ['property-deal', 'gin-rummy', 'hearts'];
+export const EMBLEM_GAMES = ['property-deal', 'gin-rummy', 'hearts', 'spades'];
 export const CARD_TABLE_AI_FULL = ['ismcts.js', 'levels.js', 'arena.js', 'index.js'];
 
 // A game uses the template (packages/game-kit/chrome.mjs and home.js) once its index.html holds the top-bar marker.

@@ -31,7 +31,7 @@ export function card({ x, y, w = 56, h = 80, rot = 0, px = null, py = null, rank
 // A fan of cards turning about a point below the middle card.
 export function fan(cards, { cx = 120, top = 26, spread = 13, w = 56, h = 80 } = {}) {
   const mid = (cards.length - 1) / 2;
-  return cards.map((c, i) => card({ ...c, x: cx - w / 2, y: top, w, h, rot: (i - mid) * spread, px: cx, py: top + h + 70 })).join('');
+  return cards.map((c, i) => card({ ...c, x: cx - w / 2, y: top, w, h, rot: (i - mid) * spread, px: cx, py: top + h + 110 })).join('');
 }
 
 const wrap = (body) => `<svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false"><g class="f-mascot__body">${body}</g></svg>`;
@@ -58,8 +58,8 @@ function board() {
 
 const EMBLEMS = {
   'gin-rummy': () => wrap(fan([{ rank: 'K', s: 'clubs' }, { rank: '7', s: 'hearts' }, { rank: '8', s: 'hearts' }, { rank: '9', s: 'hearts' }, { rank: 'K', s: 'spades' }], { spread: 12 })),
-  hearts: () => wrap(fan([{ rank: '2', s: 'clubs' }, { rank: 'Q', s: 'spades' }, { rank: 'A', s: 'hearts', big: true }, { rank: '5', s: 'hearts' }], { spread: 15 })),
-  spades: () => wrap(fan([{ rank: '4', s: 'diamonds' }, { rank: 'K', s: 'hearts' }, { rank: 'A', s: 'spades', big: true }, { rank: '9', s: 'spades' }, { rank: '2', s: 'spades' }], { spread: 11 })),
+  hearts: () => wrap(fan([{ rank: '2', s: 'clubs' }, { rank: '5', s: 'hearts' }, { rank: 'Q', s: 'spades' }, { rank: 'A', s: 'hearts', big: true }], { spread: 15 })),
+  spades: () => wrap(fan([{ rank: '4', s: 'diamonds' }, { rank: 'K', s: 'hearts' }, { rank: '9', s: 'spades' }, { rank: '2', s: 'spades' }, { rank: 'A', s: 'spades', big: true }], { spread: 11 })),
   'eights-wild': () => wrap(fan([{ rank: '8', s: 'clubs' }, { rank: '8', s: 'diamonds' }, { rank: '8', s: 'hearts' }, { rank: '8', s: 'spades' }], { spread: 16 })),
   cribbage: () => wrap(card({ x: 52, y: 6, rank: '5', s: 'hearts', rot: -10 }) + card({ x: 92, y: 4, rank: 'J', s: 'clubs', rot: 6 }) + board()),
   'property-deal': () => wrap(deed(22, 34, -8, 'lines', false) + deed(86, 22, 0, 'solid', true) + deed(150, 34, 8, 'dots', false) + coins(206, 128, 3)),
