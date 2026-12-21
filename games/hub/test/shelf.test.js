@@ -65,7 +65,7 @@ test('Gilded keeps its colours and its own copy in games.js while hidden', () =>
   assert.equal(g.tag, 'Pass Reforms and unmask the hidden Boss.');
 });
 test('Settings (owner, 2026-12-21): a page-level entry opens a sheet with Theme (Automatic, Light, Dark), Motion and Clear recently played', () => {
-  assert.match(idx, /<button class="f-btn f-btn--secondary settings-btn" id="settings-open" type="button" aria-haspopup="dialog" hidden>Settings<\/button>/);
+  assert.match(idx, /<button class="f-btn f-btn--secondary settings-entry" id="settings-open" type="button" aria-haspopup="dialog" hidden>Settings<\/button>/);
   assert.match(idx, /<dialog class="f-sheet sheet" id="settings" aria-labelledby="settings-title">/);
   const theme = idx.slice(idx.indexOf('data-setting="theme"'), idx.indexOf('data-setting="motion"'));
   assert.deepEqual([...theme.matchAll(/data-value="(\w+)">(\w+)</g)].map((m) => m.slice(1)), [['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']]);

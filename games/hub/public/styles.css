@@ -43,7 +43,7 @@ button:disabled{opacity:.5;cursor:default}
 @media (min-width:40rem){.players-label{flex-basis:auto;margin-right:var(--f-s1)}}
 .players .f-btn{min-height:var(--f-btn-h);min-width:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-small)}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);margin-top:var(--f-s3)}
-.settings-btn{padding:0 var(--f-s4);font-size:var(--f-fs-small)}
+.settings-entry{padding:0 var(--f-s4);font-size:var(--f-fs-small)}
 .count{font-size:var(--f-fs-small);font-weight:600;color:var(--muted);line-height:1.4;min-height:1.4em}
 .empty{padding:var(--f-s4);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:700}
 
