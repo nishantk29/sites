@@ -12,7 +12,7 @@ test('Brass Wallet card: visible, links to brasswallet.hatethespurs.com, and the
   assert.equal(b.kind, 'helper', 'Brass Wallet is a helper tool, not a game');
   assert.equal(b.kicker, 'Helper tool for Brass: Birmingham');
   const games2 = games.filter((g) => g.visible && g.kind === 'game').map((g) => g.id);
-  assert.deepEqual(games2, ['mafia', 'quest', 'gilded', 'odd', 'clue', 'breaker', 'bluff', 'lastletter', 'truths', 'table', 'imposter', 'propertydeal', 'eightswild', 'whodunit', 'wordladder', 'numberpath', 'fourgroups', 'hearts', 'spades', 'gin-rummy', 'cribbage'], 'the games shelf order; Brass is not on it');
+  assert.deepEqual(games2, ['mafia', 'odd', 'clue', 'breaker', 'bluff', 'lastletter', 'imposter', 'propertydeal', 'eightswild', 'whodunit', 'wordladder', 'numberpath', 'fourgroups', 'hearts', 'spades', 'gin-rummy', 'cribbage'], 'the visible games (Quest, Gilded, Two Truths and Table Questions hidden 2026-12-21); Brass is not one');
   assert.deepEqual(games.filter((g) => g.visible && g.kind === 'helper').map((g) => g.id), ['brass'], 'the helper shelf');
 });
 
