@@ -45,9 +45,9 @@
   --b-done:#30d158;--b-working:#409cff;--b-stuck:#ffb340;--b-broken:#ff453a;--b-none:#a39c8c}
 .banner__svg{display:block;width:100%;height:auto}
 .b-bg{fill:var(--b-bg)}
-.b-t{font-family:inherit;font-size:16px;font-weight:400}
+.b-t{font-family:inherit;font-size:17px;font-weight:400}
 .b-t:not([fill]){fill:var(--b-ink)}
-.b-head{font-size:22px;font-weight:900}.b-strong{font-weight:700}.b-small{font-size:15px}.b-tiny{font-size:15px}.b-big{font-size:36px;font-weight:900}
+.b-head{font-size:22px;font-weight:900}.b-strong{font-weight:700}.b-small{font-size:15px}.b-tiny{font-size:15px}.b-big{font-size:40px;font-weight:900}
 .b-t.b-muted{fill:var(--b-muted)}.b-t.b-on-red{fill:var(--b-on-red)}.b-t.b-on-teal{fill:#fff}.b-t.b-on-accent{fill:var(--b-on-accent)}
 .b-card,.b-field{fill:var(--b-surface);stroke:var(--b-ink);stroke-width:2}
 .b-badge{fill:none;stroke:var(--b-ink);stroke-width:1.5}
