@@ -2,6 +2,8 @@
 import { initTips } from './tip.js';
 import { initNearby, MSG } from './near.js';
 import { initBrowse } from './browse.js';
+import { tripBlock, setTripFrom, wireHandoff } from './handoff.js';
+import { initDockCards } from './docks.js';
 import { orderStops, orderNote } from './order.js';
 import { esc, readStops, writeStops, loadJson, MAX_STOPS, SYS_WORD, bulletLink, railLink, lineName, paint } from './shared.js';
 
@@ -497,7 +499,9 @@ function renderDetail() {
   const full = !saved && state.stops.length >= MAX_STOPS;
   const name = state.stations.get(detail.id)?.name || detail.id;
   const close = `<button type="button" class="nk-btn nk-btn--secondary icon-only" data-detail-close aria-label="Close ${esc(name)}" data-tip><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
-  const foot = `<div class="detail-foot"><button type="button" class="nk-btn ${saved ? 'nk-btn--danger' : 'nk-btn--primary'}" data-detail-toggle ${full ? 'aria-disabled="true"' : ''}>${saved ? 'Remove stop' : 'Add stop'}</button>${full ? `<p class="note">You can save up to ${MAX_STOPS} stops. Remove one to add another.</p>` : ''}</div>`;
+  const st = state.stations.get(detail.id);
+  const trip = st ? tripBlock({ lat: st.lat, lon: st.lon, name: st.name }, esc) : '';
+  const foot = `<div class="detail-foot"><button type="button" class="nk-btn ${saved ? 'nk-btn--danger' : 'nk-btn--primary'}" data-detail-toggle ${full ? 'aria-disabled="true"' : ''}>${saved ? 'Remove stop' : 'Add stop'}</button>${full ? `<p class="note">You can save up to ${MAX_STOPS} stops. Remove one to add another.</p>` : ''}</div>${trip}`;
   const was = document.activeElement;
   const key = was && box.contains(was) ? (was.dataset.expand ? ['expand', was.dataset.expand] : was.hasAttribute('data-detail-toggle') ? ['detail-toggle', ''] : null) : null;
   box.innerHTML = cardHtml(detail.id, { src: detail, scope: 'detail', testid: 'detail-card', actions: close, foot });
@@ -515,6 +519,7 @@ function deselectStation() { detail.id = null; detail.seq++; renderDetail(); map
 // ---------- tabs: Your stops, Stations and Map ----------
 // The hash names the tab (#stops, #stations, #map) and the last tab is remembered on this phone.
 // From 1000px wide, Stations and Map sit side by side (the Map tab shows both); Your stops is always full width.
+const dockCards = initDockCards(document.getElementById('dock-cards'), () => tab === 'stops');
 const TABS = ['stops', 'stations', 'map'];
 const wide = window.matchMedia('(min-width: 1000px)');
 const mapWide = window.matchMedia('(min-width: 768px)'); // the Map tab puts the map first from tablet width up
@@ -539,6 +544,7 @@ async function showView(scroll = false, first = false) {
   $('views').dataset.tab = tab;
   document.title = { stops: 'NYC Trains', stations: 'Stations - NYC Trains', map: 'Map - NYC Trains' }[tab];
   if (scroll) window.scrollTo(0, 0);
+  if (tab === 'stops') dockCards.refresh();
   if ($('map-view').hidden) { mapApi?.hide(); return; }
   mapLoad ??= import('./map-view.js').then((m) => { mapApi = m.initMapView(mapCtx); }).catch(() => { mapLoad = null; });
   await mapLoad;
@@ -558,6 +564,7 @@ const mapCtx = {
   selected: () => detail.id,
   here: () => state.here,
   select: (id) => (id ? selectStation(id) : deselectStation()),
+  docksChanged: () => dockCards.refresh(),
   locate: async () => { const r = await locate(); browse.rebuild(); render(); refresh(); return r; },
 };
 
@@ -611,8 +618,14 @@ function wire() {
     if (toggleExpand(e)) renderDetail();
     else if (e.target.closest('[data-detail-toggle]')) { if (e.target.closest('[aria-disabled="true"]')) return; toggleStop(detail.id); }
     else if (e.target.closest('[data-detail-close]')) deselectStation();
+    else if (e.target.closest('[data-trip-from]')) {
+      const st = state.stations.get(detail.id);
+      setTripFrom(e.target.closest('[data-trip-from]').dataset.tripFrom === 'set' && st ? { lat: st.lat, lon: st.lon, name: st.name } : null);
+      renderDetail();
+    }
   });
   $('browse').addEventListener('click', (e) => { if (toggleExpand(e)) browse.paintTimes(); });
+  wireHandoff($('map-detail'));
   $('empty-add').addEventListener('click', openPicker);
   $('picker-close').addEventListener('click', () => els.picker.close());
   els.search.addEventListener('input', renderResults);
