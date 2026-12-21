@@ -1,6 +1,6 @@
 # Game Night hub: design
 
-The hub is the family's front door, laid out like a game launcher (owner, 2026-12-21: "more like a game hub"): a question and a Players chip row, a **Tonight's pick** card, **Recently played**, then **collection shelves** of game tiles (Party on one phone, Card table, Daily puzzles, Helpers). Tapping a tile opens a **details sheet** with Play and How to play. Warm paper, 2px ink borders, no resting shadows, Geist for everything. The games keep their own colour as each tile's cover; the hub's own action colour is ink.
+The hub is the family's front door, laid out like a game launcher (owner, 2026-12-21: "more like a game hub"): a question and a Players chip row, a **Tonight's pick** card, **Recently played**, then **collection shelves** of game tiles (Party games, Card table, Daily puzzles, Helpers). Tapping a tile opens a **details sheet** with Play and How to play. Warm paper, 2px ink borders, no resting shadows, Geist for everything. The games keep their own colour as each tile's cover; the hub's own action colour is ink.
 
 ## Patterns borrowed (2026-12-21)
 

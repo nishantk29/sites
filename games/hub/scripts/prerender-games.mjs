@@ -26,7 +26,7 @@ export function loadPage() {
 
 const visibleOf = (win) => win.GAMES.filter((g) => g.visible);
 
-// The collection shelves (Party on one phone, Card table, Daily puzzles, then any game no collection names).
+// The collection shelves (Party games, Card table, Daily puzzles, then any game no collection names).
 export function renderShelf() {
   const win = loadPage();
   return win.gnShelf.shelves(visibleOf(win)).map(win.gnShelf.shelf).join('');

@@ -9,7 +9,7 @@ Game Night is the home page for a set of party, card and puzzle games that a gro
 - **Players** chips (Any, 1, 2, 3-4, 5+) filter every shelf and the pick. A game fits when its player range overlaps the choice. The choice is remembered on the device.
 - **Tonight's pick**: one game a day for the players chosen, with Play, Details and Another pick.
 - **Recently played**: games opened from this page, newest first, from the hub's own localStorage. The hub cannot see a game's saved round, because each game is on its own subdomain.
-- **Collections**: Party on one phone, Card table, Daily puzzles (compact rows) and Helpers. They are an id list in `public/shelf.js` (`COLLECTIONS`); a visible game that none names lands on "More games".
+- **Collections**: Party games, Card table, Daily puzzles (compact rows) and Helpers. They are an id list in `public/shelf.js` (`COLLECTIONS`); a visible game that none names lands on "More games".
 - **Settings** (a sheet): Theme (Automatic, Light, Dark) on the family's shared theme cookie, Motion (Automatic, Reduce) and Clear recently played.
 - Every tile says **Works offline** (the room-only games are hidden).
 - Tap a tile for its **details sheet** (a native `<dialog>`): about, players, how it's played, Play and How to play. Back, Escape and Close shut it.

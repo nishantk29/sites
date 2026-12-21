@@ -14,7 +14,7 @@
   // A visible entry that no collection names lands on "More games" (games) or "Helpers" (helper tools), so a newly unlocked
   // game always shows. test/collections.test.js checks that every visible entry sits on exactly one shelf.
   const COLLECTIONS = [
-    { id: 'party', title: 'Party on one phone', blurb: 'Pass the phone round the room.', ids: ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter'] },
+    { id: 'party', title: 'Party games', blurb: "For the whole room, on one phone passed round or everyone's own.", ids: ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter'] },
     { id: 'cards', title: 'Card table', blurb: 'Play the computer, or pass the phone.', ids: ['gin-rummy', 'hearts', 'spades', 'cribbage', 'eightswild', 'propertydeal'] },
     { id: 'daily', title: 'Daily puzzles', blurb: 'A new puzzle every day, for one.', ids: ['fourgroups', 'whodunit', 'numberpath', 'wordladder', 'breaker'] },
   ];

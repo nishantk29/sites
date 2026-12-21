@@ -27,10 +27,10 @@ test('players: the visible games each bucket shows', () => {
   assert.deepEqual(fitting('3-4'), ['bluff', 'clue', 'eightswild', 'hearts', 'imposter', 'lastletter', 'odd', 'propertydeal', 'spades']);
   assert.deepEqual(fitting('5+'), ['bluff', 'clue', 'eightswild', 'imposter', 'lastletter', 'mafia', 'odd', 'propertydeal']);
 });
-test('collections (owner, 2026-12-21): Party on one phone, Card table, Daily puzzles, then Helpers', () => {
+test('collections (owner, 2026-12-21): Party games, Card table, Daily puzzles, then Helpers', () => {
   const shelves = S.shelves(visibleGames());
   assert.deepEqual(plain(shelves.map((s) => [s.title, s.games.map((g) => g.id)])), [
-    ['Party on one phone', ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter']],
+    ['Party games', ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter']],
     ['Card table', ['gin-rummy', 'hearts', 'spades', 'cribbage', 'eightswild', 'propertydeal']],
     ['Daily puzzles', ['fourgroups', 'whodunit', 'numberpath', 'wordladder', 'breaker']],
   ]);
