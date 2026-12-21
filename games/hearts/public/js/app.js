@@ -9,7 +9,10 @@ import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { newGame, apply, legalPlays, publicView, passTarget, InvalidMove, TARGET } from './engine.js';
 
 const app = document.getElementById('app');
+// Player-typed names go into the home's HTML, so they are escaped.
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const saved = savedGame({ key: 'hearts', version: 1 });
+import { emblem } from './emblem.js';
 // Card motion (packages/card-table/motion.js). Kept apart from the imports above so card-drag (#326) merges cleanly.
 import { snapshot, play } from './card-table/motion.js';
 const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
@@ -145,11 +148,15 @@ const levelBox = () => { const box = h('div', { class: 'ht-level' }); paintLevel
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
+    const rec = resume && saved.load();
+    const at = rec && rec.game && rec.names ? `Hand ${rec.game.round}: ${rec.names.map((n, i) => `${esc(n)} ${rec.game.scores[i]}`).join(', ')}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Hearts',
       tagline: 'Dodge the hearts. Dump the Queen of Spades.',
-      players: 'Four players: you and three computers, or pass one phone',
-      primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start game', act: 'setup' },
+      emblem: emblem('hearts'),
+      facts: ['4 players', 'Solo or pass the phone', `Ends at ${TARGET}`],
+      steps: [{ icon: 'steal', text: 'Pass three cards' }, { icon: 'trick', text: 'Follow suit, win tricks' }, { icon: 'avoid', text: 'Fewest points wins' }],
+      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));

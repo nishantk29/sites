@@ -2,6 +2,7 @@
 // result. Rules live in engine.js; this file only draws the state and sends moves. The curtain renders with no cards,
 // names of plots or card ids in it, so a hand is never on screen while the phone is passed.
 import { homeHtml, startMascot } from './home.js';
+import { emblem } from './emblem.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { newGame, apply, legalMoves, viewFor, actorOf, rentFor, InvalidMove } from './engine.js';
 import { computerMoveAsync } from './ai.js';
@@ -10,6 +11,8 @@ import { COLOURS, ACTION_NAMES, HAND_LIMIT, PLAYS_PER_TURN, PLOT_VALUE } from '.
 import { SKIN_CHOICES, DEFAULT_SKIN, isSkin, loadSkin, saveSkin, cardName, setName } from './skins.js';
 
 const app = document.getElementById('app');
+// Player-typed names go into the home's HTML, so they are escaped.
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const saved = savedGame({ key: 'property-deal', version: 1 });
 
 // The game in progress: { game, mode, humans, shownFor, message }. game is the engine state; null on the home screen.
@@ -123,11 +126,15 @@ function skinBox() {
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
+    const rec = resume && saved.load();
+    const at = rec && rec.game && rec.names ? `Turn ${rec.game.turns}, ${esc(rec.names[rec.game.turn] ?? 'next player')} to play.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Property Deal',
       tagline: 'Collect sets, pay rent, steal a set, win with three.',
-      players: 'For 2 to 5 players, or you and the computer',
-      primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
+      emblem: emblem('property-deal'),
+      facts: ['2 to 5 players', 'Solo or pass the phone', 'First to three sets'],
+      steps: [{ icon: 'draw', text: 'Draw two, play up to three' }, { icon: 'cash', text: 'Bank money and charge rent' }, { icon: 'house', text: 'Complete three sets to win' }],
+      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));

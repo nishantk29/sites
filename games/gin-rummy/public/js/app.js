@@ -2,6 +2,7 @@
 // computer player live in engine.js; this file draws the state and sends moves. The curtain draws no cards, so no hand is on
 // screen while the phone is passed.
 import { homeHtml, startMascot } from './home.js';
+import { emblem } from './emblem.js';
 import { chooseMoveAsync, GAME_KEY } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
@@ -13,6 +14,8 @@ import {
 import { snapshot, play, dealDelays, STAGGER } from './card-table/motion.js';
 
 const app = document.getElementById('app');
+// Player-typed names go into the home's HTML, so they are escaped.
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const saved = savedGame({ key: 'gin-rummy', version: 1 });
 
 // The game in progress: { game, humans, names, shownFor, viewer, selected, message, lastMove }. null on the home screen.
@@ -132,11 +135,15 @@ const levelBox = () => { const box = h('div', { class: 'gr-level' }); paintLevel
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
+    const rec = resume && saved.load();
+    const at = rec && rec.game && rec.names ? `Deal ${rec.game.deals}: ${esc(rec.names[0])} ${rec.game.scores[0]}, ${esc(rec.names[1])} ${rec.game.scores[1]}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Gin Rummy',
       tagline: 'Make your melds. Knock first.',
-      players: 'Two players: you against the computer, or pass the phone.',
-      primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
+      emblem: emblem('gin-rummy'),
+      facts: ['2 players', 'Solo or pass the phone', `First to ${TARGET}`],
+      steps: [{ icon: 'draw', text: 'Draw from the stock or the discard' }, { icon: 'meld', text: 'Build runs and sets' }, { icon: 'knock', text: `Knock at ${KNOCK_MAX} or less` }],
+      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
