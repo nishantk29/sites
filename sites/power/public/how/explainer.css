@@ -22,7 +22,7 @@
 .how.is-ready .lbl{opacity:0}
 .how.is-ready .lbl.is-on{opacity:1}
 @media (prefers-reduced-motion:no-preference){.how.is-ready .lbl{transition:opacity .3s ease}}
-@media (min-width:740px){.how__svg .lbl text{font-size:17px}}
+@media (min-width:740px){.how__svg .lbl text{font-size:var(--fs-body)}}
 .how__svg .lbl rect{display:none}
 
 /* Calm changes of state: cells fill, flows and heat fade in and out rather than switching. */
@@ -38,5 +38,5 @@
 .sc-meter__fill[data-w="37"],.cc-meter__fill[data-w="37"]{width:37%}
 .cc-meter__fill[data-w="55"]{width:55%}
 .sc-meter__fill,.cc-meter__fill{background:var(--c-capital)}
-@media (max-width:600px){.sc-svg .gx-label,.cc-svg .gx-label{font-size:30px}}
-@media (min-width:740px){.how__chart .ch-t{font-size:17px}}
+@media (max-width:600px){.sc-svg .gx-label,.cc-svg .gx-label{font-size:var(--fs-title2)}}
+@media (min-width:740px){.how__chart .ch-t{font-size:var(--fs-body)}}

@@ -879,6 +879,16 @@
       "public/fonts/ibm-plex-sans-latin-wght.woff2",
       "public/fonts/ibm-plex-sans-OFL.txt"
      ]
+    },
+    {
+     "name": "Anatomy (isometric drawing kit; the plant drawings were built with it, and its drawing styles and camera maths are in the plant pages)",
+     "licence": "MIT",
+     "url": "https://github.com/wheresryan22/anatomy",
+     "files": [
+      "public/how/*/anim.css",
+      "public/how/*/anim.js",
+      "public/how/*/index.html"
+     ]
     }
    ],
    "note": "Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted."
