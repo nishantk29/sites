@@ -3,8 +3,7 @@
     "host": "receipts",
     "name": "Policy Receipts",
     "desc": "Tracks the promises New York mayors made and what came of each one. Every entry links to its sources.",
-    "fact": "Promises from New York mayors, each with its sources",
-    "shotAt": "promises stand"
+    "fact": "Promises from New York mayors, each with its sources"
   },
   {
     "host": "nyctrains",
@@ -33,7 +32,6 @@
     "host": "gamenight",
     "name": "Game Night",
     "desc": "Party games for people in the same room. Most run on one phone passed around.",
-    "fact": "Party games for one shared phone",
-    "shotAt": "The Odd Card"
+    "fact": "Party games for one shared phone"
   }
 ]
