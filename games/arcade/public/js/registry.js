@@ -9,8 +9,9 @@ export const GAMES = [
   { id: 'rally', name: 'Rally', tag: 'A paddle duel with the computer.', accent: '#EFCB6A', emblem: e('<rect x="12" y="5" width="24" height="5" rx="2"/><circle cx="30" cy="24" r="4"/><rect x="12" y="38" width="24" height="5" rx="2"/><path d="M8 24h10" stroke="currentColor" stroke-width="3" stroke-dasharray="3 4"/>') },
   { id: 'stackfall', name: 'Stackfall', tag: 'Dig through rock. Beat the rising floor.', accent: '#C9A27E', emblem: e('<rect x="19" y="4" width="10" height="10"/><rect x="30" y="4" width="10" height="10"/><rect x="30" y="15" width="10" height="10"/><rect x="6" y="28" width="36" height="7" opacity=".55"/><rect x="6" y="37" width="14" height="7" opacity=".55"/><rect x="28" y="37" width="14" height="7" opacity=".55"/>') },
   { id: 'volley', name: 'Volley', tag: 'Aim once. Send the whole volley.', accent: '#7FC6C0', emblem: e('<rect x="5" y="5" width="11" height="9" rx="1"/><rect x="18" y="5" width="11" height="9" rx="1"/><rect x="31" y="16" width="11" height="9" rx="1"/><circle cx="24" cy="42" r="3.500"/><circle cx="27" cy="34" r="1.800"/><circle cx="30" cy="27" r="1.800"/><circle cx="33" cy="20" r="1.800" opacity=".5"/>') },
+  { id: 'tilefit', name: 'Tilefit', tag: 'Fit the shapes. Clear the lines.', accent: '#D9A3C7', emblem: e('<rect x="5" y="5" width="11" height="11"/><rect x="18" y="5" width="11" height="11"/><rect x="5" y="18" width="11" height="11"/><rect x="31" y="18" width="11" height="11" opacity=".55"/><rect x="18" y="31" width="11" height="11" opacity=".55"/><rect x="31" y="31" width="11" height="11"/>') },
 ];
 // The how-to-play text per game lives in each game module; the registry only names it and loads it on demand.
-const LEVELED = new Set(['breakwall', 'coil', 'dropline', 'starfall', 'rally', 'stackfall', 'volley']);
+const LEVELED = new Set(['breakwall', 'coil', 'dropline', 'starfall', 'rally', 'stackfall', 'volley', 'tilefit']);
 GAMES.forEach((g) => { g.levels = LEVELED.has(g.id); g.load = () => import(`./games/${g.id}.js`); });
 export const byId = (id) => GAMES.find((g) => g.id === id) || null;

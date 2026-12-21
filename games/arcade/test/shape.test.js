@@ -38,7 +38,7 @@ test('deploy is blocked until the tests pass', () => {
 });
 
 test('every registered game has a module with meta and create, and the service worker will precache it', () => {
-  assert.equal(ids.length, 7);
+  assert.equal(ids.length, 8);
   const sw = read('public/sw.js');
   assert.match(sw, /\/js\/games\/\$\{m\[1\]\}\.js/);
   assert.match(sw, /const VERSION = 'dev';/);
