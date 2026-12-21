@@ -918,6 +918,33 @@
       "check": "sites/sites-hub/test/build.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-104",
+      "rule": "Card games animate every move (deal, draw, play, discard, trick sweep, score tally) through packages/card-table/motion.js: 150-250ms flights, transform and opacity only, a computer's play leaves its seat, nothing moves under reduced motion",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "packages/card-table/test/motion.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-105",
+      "rule": "Game homes are not boring: a drawn emblem, fact chips, a three-step How a round goes strip and a Continue card with the saved game's state, through the kit's homeHtml()",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "scripts/kit.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-106",
+      "rule": "Setup is one screen that opens as last time (Start, Deal: two taps), seats as chips, optional fields tucked away, Enter starts, Deal visible at 390x700",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "packages/game-kit/play.test.js",
+      "status": "enforced",
+      "note": "The helpers are unit tested; Deal on screen at 390x700 was measured by hand for Gin Rummy, Hearts and Property Deal (the other games are not migrated yet)."
     }
   ]
 }

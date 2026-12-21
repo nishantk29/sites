@@ -57,6 +57,21 @@ export function savedGame({ key, version = 1, storage = safeStorage(), maxAgeMs 
 
 // The home screen's Resume action (for homeHtml's primary slot), or null when there is nothing to resume.
 // New game must call saved.clear() before it starts.
+// The setup a game last started with (mode, seats, names), kept with no expiry so the setup step opens as "same as last
+// time": one tap from Start to the table. Shape is the game's own; anything unreadable comes back as null.
+export function lastSetup(key, storage = safeStorage()) {
+  const k = `${key}:last-setup`;
+  return {
+    load: () => { try { const v = JSON.parse(storage?.getItem(k) || 'null'); return v && typeof v === 'object' ? v : null; } catch { return null; } },
+    save: (v) => { try { storage?.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked: setup just starts fresh */ } },
+  };
+}
+
+// Enter in any setup field starts the game (a phone keyboard's Go key does the same).
+export function enterStarts(inputs, start) {
+  for (const i of inputs) i.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); start(); } });
+}
+
 export function resumeAction(saved, { label = 'Resume game', note = 'Pick up where you left off.' } = {}) {
   return saved.has() ? { label, act: 'resume', note } : null;
 }
