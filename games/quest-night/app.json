@@ -3,7 +3,7 @@
     {
       "order": 20,
       "id": "quest",
-      "visible": true,
+      "visible": false,
       "kind": "game",
       "name": "Quest Night",
       "href": "https://questnight.hatethespurs.com",
