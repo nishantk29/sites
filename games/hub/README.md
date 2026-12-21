@@ -1,37 +1,32 @@
 # Game Night
 
-Game Night is the home page for a set of party and board-game companion apps that a group plays together in one room, each person on their own phone. It is a flat, phone-first, installable hub: a shelf of game boxes on warm paper, with a left rail for the headline, search and filters. It is one Cloudflare Worker serving static assets with no framework and no runtime dependencies. It works offline as a PWA, and a Node suite (routing, layout, filters, font coverage, deploy gate) runs with nothing to install.
+Game Night is the home page for a set of party, card and puzzle games that a group plays together in one room, most on one phone. It is laid out like a game launcher: a Players chip row, Tonight's pick, Recently played, then collection shelves of game tiles, and a details sheet for each game. It is one Cloudflare Worker serving static assets with no framework and no runtime dependencies. It works offline as a PWA, and a Node suite runs with nothing to install.
 
 **Live:** https://gamenight.hatethespurs.com
 
 ## Features
 
-- One box per game (Mafia Night, Quest Night, The Gilded Chamber, The Odd Card). Each box has the game's colour, a flat SVG mark, its name, tagline, player count and situations. All boxes are the same size at any given width.
-- A second shelf, **Helper tools**, sits under the games. Brass Wallet is there: a helper for the board game Brass: Birmingham, not a game. Helper tools are not filtered and are not picked by "Pick a game"; the shelf shows every visible one. See "Helper tools" below.
-- **Filters:** situation (living room, road trip, dinner, big group), how many people (2 to 12+) and play style (one phone, everyone's own phone, secret roles, no setup). They combine. A live count line reads "6 games fit 5 people", and an empty state offers "Clear filters".
-- **Search** matches a game's name or an alternate name, as you type.
-- **Pick a game** marks and focuses a random visible game.
-- Every box is a plain link to the game's own site, so the page works without JavaScript: the shelf and footer are pre-rendered into `public/index.html`. Search, filters and the pick button need JavaScript and are hidden without it.
-- Installable PWA: a web app manifest, an install banner (an "Install app" button on Chromium, short how-to steps on iOS) and a service worker that keeps the page usable offline.
-- Respects `prefers-reduced-motion`. Keyboard works throughout: real buttons, real links, visible 3px focus rings.
-- Custom 404 and error pages. The old `games.hatethespurs.com` host 301-redirects to the canonical domain.
-- Games can be hidden behind a `visible` flag in `public/games.js`. Black Aces is listed there but hidden.
+- **Players** chips (Any, 1, 2, 3-4, 5+) filter every shelf and the pick. A game fits when its player range overlaps the choice. The choice is remembered on the device.
+- **Tonight's pick**: one game a day for the players chosen, with Play, Details and Another pick.
+- **Recently played**: games opened from this page, newest first, from the hub's own localStorage. The hub cannot see a game's saved round, because each game is on its own subdomain.
+- **Collections**: Party games, Card table, Daily puzzles (compact rows) and Helpers. They are an id list in `public/shelf.js` (`COLLECTIONS`); a visible game that none names lands on "More games".
+- **Settings** (a sheet): Theme (Automatic, Light, Dark) on the family's shared theme cookie, Motion (Automatic, Reduce) and Clear recently played.
+- Every tile says **Works offline** (the room-only games are hidden).
+- Tap a tile for its **details sheet** (a native `<dialog>`): about, players, how it's played, Play and How to play. Back, Escape and Close shut it.
+- Every tile is a plain link to the game, so the page works without JavaScript: the pick and the shelves are pre-rendered into `public/index.html` by `scripts/prerender-games.mjs`.
+- Installable PWA, `prefers-reduced-motion` respected, keyboard throughout, custom 404 and error pages. The old `games.hatethespurs.com` host 301-redirects to the canonical domain.
+- Games can be hidden with the `visible` flag. Hidden now: Quest Night, The Gilded Chamber, Two Truths, Table Questions (owner, 2026-12-21), Black Aces and Waystone.
 
 ## Helper tools
 
-Each entry in `public/games.js` has a `kind`: `"game"` puts it on the games shelf (and in the filters, the count line and "Pick a game"), and `"helper"` puts it on the Helper tools shelf under the games. A helper may also set `kicker`, a short line such as "Helper tool for Brass: Birmingham" that shows on its box. Both shelves use the same box template (`box()` in `public/shelf.js`), so a new helper tool needs only one new entry with `kind: "helper"`, then the prerender step (`node scripts/prerender-games.mjs`) (no restamp needed). Helper tools stay out of the filters, the count and the pick, and hidden entries stay off both shelves.
+Each entry in `public/games.js` has a `kind`: `"game"` puts it on a collection shelf and in the pick, and `"helper"` puts it on the Helpers shelf. A helper may set `kicker`, its note line. `public/games.js` is generated: edit the game's `app.json` (`"hub"`), run `npm run build-registry` at the repo root, then `node scripts/prerender-games.mjs` here.
 
 ## Unlocking hidden games
 
-Last Letter, Two Truths, Table Questions and Bluff Dice are listed in `public/games.js` with `visible: false`. Their domains (`lastletter`, `twotruths`, `tablequestions` and `bluffdice` `.hatethespurs.com`) do not resolve until each game is deployed. To show one on the shelf after its deploy:
-
-1. Set that game's `visible` to `true` in `public/games.js`.
-2. Run `node scripts/prerender-games.mjs` to refresh the shelf and footer markup in `public/index.html`.
-3. Update the description meta tag in `public/index.html` so it names every visible game (`test/prerender.test.js` checks this).
-4. Nothing to restamp: `VERSION` stays `'dev'` in `public/sw.js`; the deploy build (`scripts/stamp-assets.mjs`, run by wrangler) stamps `dist/public/sw.js`.
-5. Run `npm test`. `test/brass-card.test.js` pins the exact visible list and order, so update it on purpose. Check `filter.test.js` too if the new game changes a filter's answer.
-
-A game's filter data lives in the same entry: `min` and `max` (the players it runs with; `max: null` means no upper limit), `situations` (`living-room`, `road-trip`, `dinner`, `big-group`) and `styles` (`one-phone`, `own-phones`, `secret-roles`, `no-setup`). The ids are defined in `public/shelf.js`.
+1. Set that game's `visible` to `true` in its `app.json`, then `npm run build-registry` at the root.
+2. Add its id to a collection in `public/shelf.js` (or let it land on "More games").
+3. Run `node scripts/prerender-games.mjs` and update the description meta tags in `public/index.html` so they name every visible game (`test/prerender.test.js` checks this).
+4. Run `npm test`. `test/brass-card.test.js` and `test/filter.test.js` pin the visible list and the shelves, so update them on purpose.
 
 ## Stack
 
@@ -47,10 +42,10 @@ A game's filter data lives in the same entry: `min` and `max` (the players it ru
 src/worker.js                  Worker: 301 for the old host, else serve public/; unknown paths get 404.html, errors get error.html
 public/index.html              page shell; the shelf and footer are pre-rendered between the games and foot markers
 public/games.js                the game list (name, link, players, min/max, situations, styles, colours, mark, visible flag)
-public/shelf.js                pure shelf logic: filters, the count sentence, the pick, and the box markup (window.gnShelf)
+public/shelf.js                pure hub logic: players filter, collections, Tonight's pick, cover colours, tile/hero/sheet markup (window.gnShelf)
 public/footer.js               the footer: game links and the Credits expander (window.gnFooter)
-public/app.js                  renders the shelf and footer from games.js; wires search, the filter panel, the count and pick
-scripts/prerender-games.mjs    writes the shelf and footer into index.html (run after editing games.js)
+public/app.js                  renders the shelves, the pick and Recently played; wires the players chips and the details sheet
+scripts/prerender-games.mjs    writes the pick and the shelves into index.html (run after editing games.js)
 public/sw.js                   service worker: network-first pages and code, cache-first fonts and icons
 public/family.css              design tokens shared with the game sites (a copy: never edit it)
 scripts/                       deploy-file builder, test gate, service-worker version check, prerender
@@ -70,7 +65,7 @@ Then open http://localhost:8787. Nothing else needs installing: the repo has no 
 ## Tests
 
 ```sh
-npm test        # 150 tests, node --test test/*.test.js, well under a second
+npm test        # 151 tests, node --test test/*.test.js, well under a second
 ```
 
 The unit suite checks the Worker's routing, the game list, the shelf and its uniform box size, the filter logic and count sentence, the pre-rendered markup, copy, button looks, the radius tokens, font coverage, motion limits, the service worker and the deploy builder. It needs no network and no browser.
