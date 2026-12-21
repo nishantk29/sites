@@ -359,6 +359,7 @@ function lineBulletsFor(s) {
 
 const near = initNearby({
   stations: () => [...state.stations.values()],
+  routeColorOf: (route) => { const r = routeFor('subway', route); return { bg: r?.color || '7C858C', fg: r?.text || 'FFFFFF' }; },
   saved: (id) => state.stops.includes(id),
   full: () => state.stops.length >= MAX_STOPS,
   add: (id) => addStop(id),
@@ -538,7 +539,7 @@ async function showView(scroll = false, first = false) {
   $('views').dataset.tab = tab;
   document.title = { stops: 'NYC Trains', stations: 'Stations - NYC Trains', map: 'Map - NYC Trains' }[tab];
   if (scroll) window.scrollTo(0, 0);
-  if ($('map-view').hidden) return;
+  if ($('map-view').hidden) { mapApi?.hide(); return; }
   mapLoad ??= import('./map-view.js').then((m) => { mapApi = m.initMapView(mapCtx); }).catch(() => { mapLoad = null; });
   await mapLoad;
   mapApi?.show();
@@ -552,6 +553,7 @@ function go(t) {
 const mapCtx = {
   stations: () => [...state.stations.values()],
   routeColor: (s) => { const r = routeFor(s.sys, s.routes?.[0]); return r?.color || (s.sys === 'path' ? '004A97' : '5a6b80'); },
+  routeColorOf: (route) => { const r = routeFor('subway', route); return { bg: r?.color || '7C858C', fg: r?.text || 'FFFFFF' }; },
   saved: (id) => state.stops.includes(id),
   selected: () => detail.id,
   here: () => state.here,
