@@ -1,14 +1,18 @@
 // What the public site shows. One place, so no page, share card or data file can leak a hidden item.
 //
-// Owner decision, 2026-12-21:
-// - An item is shown only when it has a written rule (`criteria`) and the last run of scripts/check-records.mjs
-//   found the public record agreeing with the published status. That run's date is the item's "last checked" date.
-// - A person is shown only when they have at least one shown item, or their file is a closed record (below).
+// Owner decisions, 2026-12-21:
+// - An item is shown when it has a written rule. There are two kinds.
+//   Checked by program: the item has `criteria`, and the last run of scripts/check-records.mjs found the public
+//   record agreeing with the published status. That run's date is the item's "last checked" date. If the record
+//   stops agreeing, the item comes off the site until a person looks.
+//   Set by hand: the item has a `rule` (what each status means and the record that decides it) and no `criteria`.
+//   A person read that record and set the status on rule.setOn. The page says "Set by hand on <date>".
+// - A person is shown only when they have at least one shown item.
 // - Everything else stays in data/politicians/*.json for the review queue and comes back the day it gets a rule.
 //
-// Closed records: terms that have ended. Their statuses were set by hand from the linked sources when the term
-// ended and nothing rechecks them, so each page says so. Empty the list to hide them.
-export const CLOSED_RECORDS = ['eric-adams', 'bill-de-blasio'];
+// Closed records (terms that have ended, statuses set by hand at the end of the term) were dropped from the site
+// on the same day. The files stay in the repo; a name added here would bring its record back.
+export const CLOSED_RECORDS = [];
 
 export const checkKey = (personId, itemId) => `${personId}/${itemId}`;
 
@@ -17,19 +21,27 @@ export function checkFor(checks, personId, itemId) {
   return checks?.items?.[checkKey(personId, itemId)] || null;
 }
 
-/** True when the item has a rule and its last check agreed with the published status. */
-export function itemShown(person, item, checks) {
-  if (!item.criteria) return false;
-  const c = checkFor(checks, person.id, item.id);
-  return Boolean(c && c.ok && c.status === item.status && /^\d{4}-\d{2}-\d{2}$/.test(c.checkedAt || ''));
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+/** 'checked' (a program rechecks it), 'hand' (a person set it from the rule's record) or null (not shown). */
+export function itemBasis(person, item, checks) {
+  if (item.criteria) {
+    const c = checkFor(checks, person.id, item.id);
+    return c && c.ok && c.status === item.status && ISO.test(c.checkedAt || '') ? 'checked' : null;
+  }
+  return item.rule && ISO.test(item.rule.setOn || '') ? 'hand' : null;
 }
+
+/** True when the item is shown. */
+export const itemShown = (person, item, checks) => itemBasis(person, item, checks) !== null;
 
 const isClosed = (p, today) => CLOSED_RECORDS.includes(p.id) && Boolean(p.termEnd) && p.termEnd < today;
 
 /**
  * The public view of one person, or null when nothing of theirs is shown.
- * Adds: closed (bool), lastChecked (oldest check date among shown items), heldBack (how many items are on file
- * but not shown), and on each item: check (its record) and advancesTitles (the plain titles of the promises it moves).
+ * Adds: closed (bool), lastChecked (oldest program check date among shown items, or null), heldBack (how many items
+ * are on file but not shown), and on each item: basis, check (its record, or null when set by hand) and
+ * advancesTitles (the shown promises it moves, as { id, title }).
  */
 export function publicPerson(person, checks, today) {
   const all = person.items || [];
@@ -37,14 +49,19 @@ export function publicPerson(person, checks, today) {
     return { ...person, items: all, closed: true, lastChecked: person.termEnd, heldBack: 0 };
   }
   const byId = new Map(all.map((i) => [i.id, i]));
-  const items = all.filter((i) => itemShown(person, i, checks)).map((i) => ({
-    ...i,
-    check: checkFor(checks, person.id, i.id),
-    advancesTitles: (i.advances || []).map((id) => byId.get(id)).filter(Boolean).map((t) => t.plainTitle || t.title),
-  }));
+  const items = all.filter((i) => itemShown(person, i, checks)).map((i) => {
+    const basis = itemBasis(person, i, checks);
+    return {
+      ...i,
+      basis,
+      check: basis === 'checked' ? checkFor(checks, person.id, i.id) : null,
+      advancesTitles: (i.advances || []).map((id) => byId.get(id)).filter((t) => t && itemShown(person, t, checks)).map((t) => ({ id: t.id, title: t.plainTitle || t.title })),
+    };
+  });
   if (!items.length) return null;
   const shown = new Set(items.map((i) => i.id));
-  const lastChecked = items.map((i) => i.check.checkedAt).sort()[0];
+  // The date of the last program run, taken only from items a program checks. Hand-set items never move it.
+  const lastChecked = items.filter((i) => i.check).map((i) => i.check.checkedAt).sort()[0] || null;
   const featured = (person.featured || []).filter((id) => shown.has(id));
   return { ...person, items, featured, closed: false, lastChecked, heldBack: all.length - items.length };
 }

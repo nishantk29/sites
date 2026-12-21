@@ -29,7 +29,7 @@ export function createApp(politicians, { checks = { items: {} }, today = () => n
   const notFound = () => html(renderNotFound(), 404);
   const redirect = (to, url) => Response.redirect(new URL(to, url).toString(), 301);
   const PAGES = { '/methodology': renderMethodology, '/credits': renderCredits, '/settings': renderSettings };
-  const MOVED = { '/about-the-score': '/methodology/#closed', '/about-the-score/': '/methodology/#closed', '/help': '/methodology/', '/help/': '/methodology/' };
+  const MOVED = { '/about-the-score': '/methodology/#score', '/about-the-score/': '/methodology/#score', '/help': '/methodology/', '/help/': '/methodology/' };
 
   async function fetch(request, env = {}) {
     const url = new URL(request.url);

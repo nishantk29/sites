@@ -15,6 +15,13 @@
       "source": "nycgov-page",
       "url": "https://www.nyc.gov/mayors-office/news/2026/03/executive-order-no--15"
     },
+    "zohran-mamdani/all-in-pricing-rule": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "in_progress",
+      "source": "nycgov-page",
+      "url": "https://rules.cityofnewyork.us/rule/junk-fees/"
+    },
     "zohran-mamdani/eo-08-rental-ripoff-hearings": {
       "checkedAt": "2026-12-21",
       "ok": true,
@@ -56,6 +63,41 @@
       "status": "kept",
       "source": "nycgov-page",
       "url": "https://www.nyc.gov/mayors-office/news/2026/04/executive-order-no--16"
+    },
+    "zohran-mamdani/freeze-the-rent": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://rentguidelinesboard.cityofnewyork.us/2026-27-apartment-loft-order-58/"
+    },
+    "zohran-mamdani/mom-and-pop-czar": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-appoints-delia-awusi-as-mom-and-pop-czar"
+    },
+    "zohran-mamdani/office-deed-theft-prevention": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/04/executive-order-no--16"
+    },
+    "zohran-mamdani/office-lgbtqia-affairs": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/03/mayor-mamdani-signs-executive-order-establishing-the-mayor-s-off"
+    },
+    "zohran-mamdani/power-act": {
+      "checkedAt": "2026-12-21",
+      "ok": true,
+      "status": "kept",
+      "source": "nycgov-page",
+      "url": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=8281387&GUID=0ED7DA7E-2B4A-4223-B0AF-BB232C59035C"
     }
   }
 }

@@ -158,3 +158,19 @@ export function stagedScore(p, { asOf = p.reviewedThrough, items = p.items } = {
   return { ...base, score: Math.round((10 * num / den) * 10) / 10, reason: null };
 }
 
+
+// ---------- the score shown on the site ----------
+// Plain on purpose, so a reader can redo it from the page: each promise with a written rule counts once.
+// Done earns 1, Working on it earns half, and Stuck, Broken and Not started earn nothing. Orders and other
+// actions are not promises and are left out. No score is given until MIN_RULED promises have a rule.
+export const MIN_RULED = 40;
+export const RULE_CREDIT = { kept: 1, in_progress: 0.5, stalled: 0, broken: 0, not_started: 0 };
+
+/** items: the shown items of one person. Returns { score (0 to 10, one decimal) or null, counted, counts }. */
+export function ruleScore(items) {
+  const promises = (items || []).filter((i) => PROMISE_SECTIONS.has(i.section));
+  const counts = Object.fromEntries(STATUS_ORDER.map((st) => [st, promises.filter((i) => i.status === st).length]));
+  if (promises.length < MIN_RULED) return { score: null, counted: promises.length, counts };
+  const earned = promises.reduce((n, i) => n + (RULE_CREDIT[i.status] || 0), 0);
+  return { score: Math.round((earned / promises.length) * 100) / 10, counted: promises.length, counts };
+}

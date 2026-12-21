@@ -63,6 +63,17 @@ h1.rc-who__name { font-size: var(--fs-title1); line-height: var(--lh-title1); le
 .rc-rule { display: grid; gap: var(--s2); }
 .rc-rule p { color: var(--ink); font-size: var(--fs-body); }
 .rc-rule .rc-fine { color: var(--ink-3); font-size: var(--fs-sub); }
+.rc-rulelist { margin: 0; display: grid; }
+.rc-rulelist > div { display: grid; gap: var(--s1); padding: var(--s3) 0; border-top: 1px solid var(--rule); }
+.rc-rulelist > div:first-child { border-top: 0; padding-top: 0; }
+.rc-rulelist dt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.rc-rulelist dd { margin: 0; color: var(--ink-2); font-size: var(--fs-sub); }
+.rc-rulelist .is-now dd { color: var(--ink); }
+.rc-now { font-size: var(--fs-sub); color: var(--ink-3); }
+.rc-rule .rc-rule__state { font-size: var(--fs-sub); border-top: 1px solid var(--rule); padding-top: var(--s3); }
+.rc-tally__h { margin-top: var(--s5); margin-bottom: var(--s2); }
+.rc-tally > div { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.rc-tally dd a { display: inline-block; min-width: 44px; padding: var(--s3) 0; margin: calc(-1 * var(--s3)) 0; text-align: right; }
 
 /* Status: a glyph and a word */
 .rc-status { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--fs-sub); font-weight: var(--w-label); white-space: nowrap; }

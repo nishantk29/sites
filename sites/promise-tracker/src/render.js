@@ -5,7 +5,7 @@
 // No inline styles or scripts beyond the shared theme script (the CSP forbids them).
 import { header as siteHeader, footer as siteFooter, notFound as siteNotFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { SECTIONS, esc, formatDate, formatShortDate, statusLabel } from './lib.js';
-import { ACTION_WEIGHT_SHARE_CAP, MIN_REVIEWED, PROMISE_SECTIONS, SCOPE_WEIGHT, STAGE_CREDIT, STAGE_LABEL, STATUS_ORDER, dayOfTerm, stagedScore, termLength } from './score.js';
+import { MIN_RULED, PROMISE_SECTIONS, STATUS_ORDER, dayOfTerm, ruleScore, stagedScore, termLength } from './score.js';
 
 export const SITE_NAME = 'Policy Receipts';
 export const SITE_ORIGIN = 'https://receipts.hatethespurs.com';
@@ -58,14 +58,23 @@ export function countPhrase(items) {
   return [p ? one(p, 'promise') : '', a ? one(a, 'action') : ''].filter(Boolean).join(' and ') || '0 items';
 }
 
-/** The written rule for an item, in words, from its criteria. */
+const RECORD_PAGE = {
+  'rentguidelinesboard.cityofnewyork.us': 'the Rent Guidelines Board’s page for the order',
+  'rules.cityofnewyork.us': 'the City’s rules page for it',
+  'legistar.council.nyc.gov': 'the City Council’s page for the bill',
+};
+const hostOf = (u) => { try { return new URL(u).hostname; } catch { return ''; } };
+
+/** What the program checks for an item, in words, from its criteria. */
 export function ruleText(criteria) {
   if (!criteria) return '';
   const p = criteria.params || {};
   const by = criteria.deadline ? ` by ${formatDate(criteria.deadline)}` : '';
   if (criteria.kind === 'exists') {
-    const where = criteria.source === 'nycgov-page' ? 'the City’s page for it on nyc.gov' : criteria.source === 'congress-gov-bill' ? 'its record on congress.gov' : 'the official record';
-    return `Done while ${where} is live${p.phrase ? ` and names “${p.phrase}”` : ''}${by}. If the page goes away or stops naming it, this item comes off the site until a person looks.`;
+    const where = RECORD_PAGE[hostOf(criteria.evidenceUrl)] || (criteria.source === 'nycgov-page' ? 'the City’s page for it on nyc.gov' : criteria.source === 'congress-gov-bill' ? 'its record on congress.gov' : 'the official record');
+    const label = statusLabel(criteria.whenFound || 'kept');
+    const phrase = String(p.phrase || '').replace(/\s+:/g, ':');
+    return `${label} while ${where} is live${phrase ? ` and ${criteria.whenFound ? 'says' : 'names'} “${phrase}”` : ''}${by}. If the page goes away or stops ${criteria.whenFound ? 'saying so' : 'naming it'}, this item comes off the site until a person looks.`;
   }
   const cmp = criteria.comparator === 'lte' ? 'at or below' : 'at or above';
   const where = { 'nyc-open-data': 'NYC Open Data', 'ny-open-data': 'New York State Open Data', 'checkbook-nyc': 'Checkbook NYC' }[criteria.source] || 'the official data';
@@ -76,6 +85,9 @@ export function ruleText(criteria) {
 export function sourceLabel(u) {
   const url = String(u || '');
   if (url.includes('green-book-mayors')) return 'NYC Green Book, Mayors of the City of New York';
+  if (url.includes('legistar.council.nyc.gov')) return 'New York City Council legislation';
+  if (url.includes('rentguidelinesboard.')) return 'NYC Rent Guidelines Board';
+  if (url.includes('rules.cityofnewyork.us')) return 'NYC Rules';
   if (url.includes('wikipedia.org/wiki/')) return `${decodeURIComponent(url.split('/wiki/')[1]).replace(/_/g, ' ')}, Wikipedia`;
   if (/nyc\.gov\/mayors-office\//.test(url)) return 'Office of the Mayor, nyc.gov';
   try { const x = new URL(url); return (x.hostname.replace(/^www\./, '') + x.pathname).replace(/\/$/, ''); } catch { return url; }
@@ -160,9 +172,10 @@ function textPage(inner) {
 
 const itemHref = (p, item) => `/${esc(p.id)}/${esc(item.id)}/`;
 
-/** The dated line under a row: a real check date for an open record, the hand-set date for a closed one. */
+/** The dated line under a row: the program's check date, or the day a person set the status. */
 function checkedLine(p, item, fmt = formatShortDate) {
   if (p.closed) return `Set by hand, ${time(item.dates.lastUpdated, fmt)}`;
+  if (item.basis === 'hand') return `Set by hand on ${time(item.rule.setOn, fmt)}`;
   return `Last checked ${time(item.check.checkedAt, fmt)}`;
 }
 
@@ -178,7 +191,7 @@ function fullRow(p, item) {
   <h3 class="rc-entry__title"><a href="${itemHref(p, item)}">${esc(headline(item))}</a></h3>
   <p class="rc-entry__meta">${statusMark(item.status)}<span class="rc-row__date">${checkedLine(p, item)}</span></p>
   <p class="rc-entry__text">${esc(line)}</p>
-  ${item.criteria && !p.closed ? `<p class="rc-entry__rule"><b>Rule.</b> ${esc(ruleText(item.criteria))}</p>` : ''}
+  ${p.closed ? '' : item.rule ? `<p class="rc-entry__rule"><b>Counts as done.</b> ${esc(item.rule.kept)}</p>${item.rule.needsState ? `<p class="rc-entry__rule">${esc(item.rule.needsState)}</p>` : ''}` : item.criteria ? `<p class="rc-entry__rule"><b>Rule.</b> ${esc(ruleText(item.criteria))}</p>` : ''}
 </li>`;
 }
 
@@ -192,6 +205,10 @@ function scoreValue(p) {
   return s.score == null ? '' : `<span class="num">${s.score.toFixed(1)}</span> out of 10`;
 }
 
+const isPromise = (i) => PROMISE_SECTIONS.has(i.section);
+const byStatus = (items, st) => items.filter((i) => isPromise(i) && i.status === st);
+const plural = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
+
 function personFacts(p) {
   if (p.closed) {
     const score = scoreValue(p);
@@ -201,11 +218,22 @@ function personFacts(p) {
       ['Record closed', time(p.termEnd)],
     ]);
   }
+  const s = ruleScore(p.items);
+  const checked = p.items.filter((i) => i.basis === 'checked').length;
+  const hand = p.items.length - checked;
   return facts([
     ['Shown', esc(countPhrase(p.items))],
-    ['Last checked', time(p.lastChecked)],
+    s.score == null ? null : ['Score', `<span class="num">${s.score.toFixed(1)}</span> out of 10`],
+    checked ? ['Checked by program', `${num(checked)}, last on ${time(p.lastChecked, formatShortDate)}`] : null,
+    hand ? ['Set by hand', `${num(hand)}, each dated`] : null,
     ['Held back', p.heldBack ? `${num(p.heldBack)} with no written rule yet` : 'None'],
   ]);
+}
+
+/** Promises by status: the count for every status, zero included, each linked to its list on the person page. */
+function tally(p) {
+  const rows = STATUS_ORDER.map((st) => [statusMark(st), `<a href="/${esc(p.id)}/#s-${st}">${num(byStatus(p.items, st).length)}</a>`]);
+  return `<h2 class="rc-h3 rc-tally__h">Promises by status</h2>${facts(rows).replace('class="rc-facts"', 'class="rc-facts rc-tally"')}`;
 }
 
 function identity(p, { tag = 'h2', link = false } = {}) {
@@ -217,15 +245,22 @@ function identity(p, { tag = 'h2', link = false } = {}) {
 // ---------- home ----------
 
 function openRecord(p) {
+  const byId = new Map(p.items.map((i) => [i.id, i]));
+  const big = (p.featured || []).map((id) => byId.get(id)).filter(Boolean);
+  const promises = p.items.filter(isPromise);
+  const s = ruleScore(p.items);
   return `<section class="rc-section" aria-labelledby="rec-${esc(p.id)}"><div class="wrap rc-split">
   <div class="rc-split__side">
     ${identity(p, { link: true }).replace('class="rc-who__name"', `class="rc-who__name" id="rec-${esc(p.id)}"`)}
     <p class="rc-note">${esc(termLine(p))}</p>
     ${personFacts(p)}
+    ${s.score == null ? '' : '<p class="rc-fine"><a href="/methodology/#score">How the score is worked out</a></p>'}
   </div>
   <div class="rc-split__main">
-    <ol class="rc-ledger">${p.items.map((i) => shortRow(p, i)).join('')}</ol>
-    <p class="rc-more"><a href="/${esc(p.id)}/">Read the rule and the source for each one</a></p>
+    ${big.length ? `<h2 class="rc-h3" id="big-${esc(p.id)}">The biggest campaign promises</h2>
+    <ol class="rc-ledger" aria-labelledby="big-${esc(p.id)}">${big.map((i) => shortRow(p, i)).join('')}</ol>` : `<ol class="rc-ledger">${p.items.map((i) => shortRow(p, i)).join('')}</ol>`}
+    ${promises.length ? tally(p) : ''}
+    <p class="rc-more"><a href="/${esc(p.id)}/">${big.length ? `Read all ${esc(countPhrase(p.items))}, with the rule for each` : 'Read the rule and the source for each one'}</a></p>
   </div>
 </div></section>`;
 }
@@ -249,9 +284,15 @@ export function renderIndex(people) {
   const lead = open[0];
   const role = lead ? `${(lead.office || '').split(' of ')[0]} ${lead.name.split(' ').pop()}` : '';
   const h1 = lead ? `${role}’s ${listNoun(lead.items)}, checked against the record` : 'Public promises, checked against the record';
+  const checked = lead ? lead.items.filter((i) => i.basis === 'checked').length : 0;
+  const hand = lead ? lead.items.length - checked : 0;
+  const how = lead ? [
+    checked ? `A program rechecks ${num(checked)} of them against the public record${lead.lastChecked ? ` and last ran on ${formatDate(lead.lastChecked)}` : ''}.` : '',
+    hand ? `A person set the other ${num(hand)} by hand from the record its rule names, and each page gives the date.` : '',
+  ].filter(Boolean).join(' ') : '';
   const lede = lead
-    ? `${countPhrase(lead.items)} by ${lead.name} ${lead.items.length === 1 ? 'is' : 'are'} listed here. Each has a written rule and a public source. Last checked ${formatDate(lead.lastChecked)}.`
-    : 'Nothing is listed right now. An item appears here once it has a written rule and its public source has been checked.';
+    ? `${countPhrase(lead.items)} by ${lead.name} ${lead.items.length === 1 ? 'is' : 'are'} listed here, each with a written rule. ${hand ? how : `Last checked ${formatDate(lead.lastChecked)}.`}`
+    : 'Nothing is listed right now. An item appears here once it has a written rule.';
   const held = open.reduce((n, p) => n + p.heldBack, 0);
   const body = `<section class="rc-mast"><div class="wrap">
   <p class="rc-kicker">New York City</p>
@@ -261,10 +302,10 @@ export function renderIndex(people) {
 ${open.map(openRecord).join('\n')}
 ${held ? `<section class="rc-section" aria-labelledby="held-h"><div class="wrap rc-split">
   <div class="rc-split__side"><h2 class="rc-h2" id="held-h">What is held back</h2></div>
-  <div class="rc-split__main rc-prose"><p>${num(held)} more promises and actions are on file. They are not shown, and there is no score yet, because nobody has written a rule for them that a public record can settle. Each one comes back when it has a rule.</p><p><a href="/methodology/">How items are checked</a></p></div>
+  <div class="rc-split__main rc-prose"><p>${num(held)} more items are on file, mostly announcements and smaller actions. They are not shown because nobody has written a rule for them yet. Each one comes back when it has a rule.</p><p><a href="/methodology/">How items are checked</a></p></div>
 </div></section>` : ''}
 ${closedRecords(closed)}`;
-  const description = lead ? `${countPhrase(lead.items)} by ${lead.name}, each with a written rule and a public source. Last checked ${formatDate(lead.lastChecked)}.` : 'Public promises, checked against the record.';
+  const description = lead ? personDescription(lead) : 'Public promises, checked against the record.';
   return layout({ title: `${SITE_NAME}: ${h1}`, description, body, current: '/', canonical: `${SITE_ORIGIN}/`, og: lead ? { title: h1, description, url: `${SITE_ORIGIN}/`, image: `${SITE_ORIGIN}/og/${lead.id}.png`, alt: `${lead.name}, ${lead.office}.` } : null });
 }
 
@@ -275,18 +316,21 @@ export function personDescription(p) {
     const s = stagedScore(p);
     return `${p.name}, ${p.office}, ${p.termStart.slice(0, 4)} to ${p.termEnd.slice(0, 4)}. ${countPhrase(p.items)} on file${s.score == null ? '' : `, scored ${s.score.toFixed(1)} out of 10 at the end of the term`}. A closed record.`;
   }
-  return `${p.name}, ${p.office}. ${countPhrase(p.items)}, each with a written rule and a public source. Last checked ${formatDate(p.lastChecked)}.`;
+  const s = ruleScore(p.items);
+  const tallyText = s.counted ? ` ${STATUS_ORDER.filter((st) => s.counts[st]).map((st) => `${s.counts[st]} ${statusLabel(st).toLowerCase()}`).join(', ')}.` : '';
+  return `${p.name}, ${p.office}. ${countPhrase(p.items)}, each with a written rule.${tallyText}${s.score == null ? '' : ` Score ${s.score.toFixed(1)} out of 10.`}`;
 }
 
 export function renderPerson(p) {
   const notice = p.closed
     ? `<p class="rc-notice"><b>This record is closed.</b> The term ended on ${esc(formatDate(p.termEnd))}. The statuses were set by hand from the linked sources at that point, and nothing rechecks them. <a href="/methodology/#closed">How closed records are scored</a></p>`
-    : p.heldBack ? `<p class="rc-notice"><b>${num(p.heldBack)} more are held back.</b> They are on file for ${esc(p.name)} but have no written rule yet, so they are not shown and there is no score. <a href="/methodology/#held">Why</a></p>` : '';
-  const groups = SECTIONS.map((s) => {
-    const items = p.items.filter((i) => i.section === s.id);
-    if (!items.length) return '';
-    return `<section class="rc-group" aria-labelledby="g-${s.id}"><h2 class="rc-h2" id="g-${s.id}">${esc(s.label)} <span class="rc-count num">${items.length}</span></h2><ol class="rc-entries">${items.map((i) => fullRow(p, i)).join('\n')}</ol></section>`;
-  }).join('\n');
+    : p.heldBack ? `<p class="rc-notice"><b>${num(p.heldBack)} more are held back.</b> They are on file for ${esc(p.name)} but have no written rule yet, so they are not shown. <a href="/methodology/#held">Why</a></p>` : '';
+  const group = (id, label, items) => (items.length
+    ? `<section class="rc-group" aria-labelledby="${id}"><h2 class="rc-h2" id="${id}">${esc(label)} <span class="rc-count num">${items.length}</span></h2><ol class="rc-entries">${items.map((i) => fullRow(p, i)).join('\n')}</ol></section>` : '');
+  const groups = p.closed
+    ? SECTIONS.map((s) => group(`g-${s.id}`, s.label, p.items.filter((i) => i.section === s.id))).join('\n')
+    : [...STATUS_ORDER.map((st) => group(`s-${st}`, `Promises: ${statusLabel(st).toLowerCase()}`, byStatus(p.items, st))),
+      group('g-action', 'Orders and other actions', p.items.filter((i) => !isPromise(i)))].join('\n');
   const ph = portrait(p);
   const body = `<section class="rc-mast rc-mast--person"><div class="wrap">
   <p class="rc-back"><a href="/">All records</a></p>
@@ -296,6 +340,8 @@ export function renderPerson(p) {
   <div class="rc-split__side">
     <p class="rc-note">${esc(termLine(p))}</p>
     ${personFacts(p)}
+    ${!p.closed && ruleScore(p.items).score != null ? '<p class="rc-fine"><a href="/methodology/#score">How the score is worked out</a></p>' : ''}
+    ${!p.closed && p.items.some(isPromise) ? tally(p) : ''}
     ${notice}
     <p class="rc-fine"><a href="/${esc(p.id)}/data.json">This page as data (JSON)</a></p>
     ${p.termStartSource ? `<p class="rc-fine">Term dates: <a href="${esc(p.termStartSource)}" rel="noopener">${esc(sourceLabel(p.termStartSource))}</a></p>` : ''}
@@ -323,16 +369,24 @@ export function renderItemPage(p, item) {
   const section = SECTIONS.find((s) => s.id === item.section);
   const topics = item.topics.map((t) => (p.topics || []).find((x) => x.id === t)?.label || t).join(', ');
   const open = !p.closed;
+  const hand = item.basis === 'hand';
   const dates = [
     item.dates.promised ? ['Promised', time(item.dates.promised)] : null,
     item.dates.taken ? ['Action taken', time(item.dates.taken)] : null,
-    open ? ['Last checked', time(item.check.checkedAt)] : ['Status set', time(item.dates.lastUpdated)],
+    !open ? ['Status set', time(item.dates.lastUpdated)] : hand ? ['Set by hand', time(item.rule.setOn)] : ['Last checked', time(item.check.checkedAt)],
   ];
-  const rule = open
-    ? `<div class="rc-rule"><h2 class="rc-h3">The rule</h2><p>${esc(ruleText(item.criteria))}</p><p class="rc-fine">Checked against <a href="${esc(item.check.url)}" rel="noopener">${esc(sourceLabel(item.check.url))}</a></p></div>`
-    : `<div class="rc-rule"><h2 class="rc-h3">A closed record</h2><p>This status was set by hand from the sources listed on this page when the term ended on ${esc(formatDate(p.termEnd))}. Nothing rechecks it.</p></div>`;
+  const checkedBy = open && !hand ? `<p class="rc-fine">A program rechecks this. ${esc(ruleText(item.criteria))} Checked against <a href="${esc(item.check.url)}" rel="noopener">${esc(sourceLabel(item.check.url))}</a></p>` : '';
+  const rule = !open
+    ? `<div class="rc-rule"><h2 class="rc-h3">A closed record</h2><p>This status was set by hand from the sources listed on this page when the term ended on ${esc(formatDate(p.termEnd))}. Nothing rechecks it.</p></div>`
+    : item.rule
+      ? `<div class="rc-rule"><h2 class="rc-h3">The rule</h2>
+      <dl class="rc-rulelist">${STATUS_ORDER.map((st) => `<div${st === item.status ? ' class="is-now"' : ''}><dt>${statusMark(st)}${st === item.status ? '<span class="rc-now">Where it stands</span>' : ''}</dt><dd>${esc(item.rule[st])}</dd></div>`).join('')}</dl>
+      ${item.rule.needsState ? `<p class="rc-rule__state">${esc(item.rule.needsState)}</p>` : ''}
+      <p class="rc-fine">The record that decides it: <a href="${esc(item.rule.source.url)}" rel="noopener">${esc(plainDash(item.rule.source.title))}</a></p>
+      ${hand ? `<p class="rc-fine">A person read that record and set this status by hand on ${time(item.rule.setOn)}. No program rechecks it.</p>` : checkedBy}</div>`
+      : `<div class="rc-rule"><h2 class="rc-h3">The rule</h2><p>${esc(ruleText(item.criteria))}</p><p class="rc-fine">Checked against <a href="${esc(item.check.url)}" rel="noopener">${esc(sourceLabel(item.check.url))}</a></p></div>`;
   const moves = (item.advancesTitles || []).length
-    ? `<h2 class="rc-h3">The promise this moves forward</h2><ul class="rc-plain">${item.advancesTitles.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="rc-fine">That promise has no written rule yet, so it has no status here.</p>` : '';
+    ? `<h2 class="rc-h3">The promise this moves forward</h2><ul class="rc-plain">${item.advancesTitles.map((t) => `<li><a href="/${esc(p.id)}/${esc(t.id)}/">${esc(t.title)}</a></li>`).join('')}</ul>` : '';
   const body = `<section class="rc-mast rc-mast--item"><div class="wrap">
   <p class="rc-back"><a href="/${esc(p.id)}/#${esc(item.id)}">${esc(p.name)}</a></p>
   <p class="rc-kicker">${esc(section ? section.label : '')}${topics ? ` · ${esc(topics)}` : ''}</p>
@@ -367,49 +421,69 @@ export function renderItemPage(p, item) {
 export function renderMethodology(people) {
   const open = people.filter((p) => !p.closed);
   const closed = people.filter((p) => p.closed);
-  const shown = open.reduce((n, p) => n + p.items.length, 0);
+  const all = open.flatMap((p) => p.items);
+  const shown = all.length;
+  const checked = all.filter((i) => i.basis === 'checked').length;
+  const hand = shown - checked;
   const held = open.reduce((n, p) => n + p.heldBack, 0);
-  const last = open.map((p) => p.lastChecked).sort()[0];
+  const last = open.map((p) => p.lastChecked).filter(Boolean).sort()[0];
+  const scores = open.map((p) => [p, ruleScore(p.items)]);
   const def = (st, text) => `<li><span>${statusMark(st)}</span><p>${text}</p></li>`;
-  const stageRow = (st) => `<li><span>${esc(STAGE_LABEL[st])}</span><p>${Math.round(STAGE_CREDIT[st] * 100)}%</p></li>`;
+  const credit = (st, text) => `<li><span>${statusMark(st)}</span><p>${text}</p></li>`;
   const body = textPage(`<h1>How items are checked</h1>
-  <p class="nk-textpage__lede">An item is on this site only while a written rule says what would settle it and a public record agrees. ${last ? `The last check ran on ${time(last)}.` : ''}</p>
+  <p class="nk-textpage__lede">An item is on this site only when a rule written in advance says what each status would take and names the public record that decides it. ${last ? `The program that rechecks records last ran on ${time(last)}.` : ''}</p>
 
   <h2 id="shown">What is shown</h2>
-  <p>Each item has three things: a rule written down in advance, a public source the rule points at, and the date that source was last read. Today ${num(shown)} ${shown === 1 ? 'item meets' : 'items meet'} that bar.</p>
-  <p>The rule is printed on the item’s page. For an executive order it reads: done while the City’s page for the order is live on nyc.gov and names the order. Other kinds of rule compare a number in NYC Open Data or Checkbook NYC with a target.</p>
+  <p>Today ${num(shown)} ${shown === 1 ? 'item has' : 'items have'} a written rule. A program rechecks ${num(checked)} of them. A person set the other ${num(hand)} by hand.</p>
+  <p>The rule is printed on the item’s page. It says what counts as Done, Working on it, Stuck, Broken and Not started, and links the record that decides it: a City Council bill, an executive order, a Rent Guidelines Board order, a City rule, a budget document, a City dataset or a state bill.</p>
+  <p>Some promises cannot be kept by the City alone, because they need a state law, state money or a vote of the MTA board. The rule says so on those items.</p>
 
-  <h2 id="held">What is held back</h2>
-  <p>${held ? `${num(held)} promises and actions are on file without a rule.` : 'Nothing is held back right now.'} Deciding whether a promise like “freeze the rent” is done takes a person’s judgment, and nobody is doing that on a schedule here. So those items are not shown and the current mayor has no score. An item returns when someone writes a rule for it that a public record can settle.</p>
+  <h2 id="check">Checked by program</h2>
+  <p>Where the deciding record is a page that either says a thing or does not, a small program reads it. An executive order is Done while the City’s page for it is live and names the order. The rent freeze is Done while the Rent Guidelines Board’s order shows 0% for one-year leases. The program uses no AI and no paid service.</p>
+  <p>These items say “Last checked” with the date of the last run. If the program cannot reach a source, it saves nothing, so a failed run never moves a date forward. If a source is reached and no longer agrees with the published status, the item comes off the site until a person looks.</p>
 
-  <h2 id="check">How the check runs</h2>
-  <p>A small program reads each rule, fetches the source and compares. It uses no AI and no paid service. It can be run at any time, and the date on each page says when it last was. Its results are saved to a file in the site’s code, and a person looks at the change before it is published.</p>
-  <p>The “Last checked” date on every page is copied from that file. If the program cannot reach a source, it saves nothing, so a failed run never moves a date forward. If a source is reached and no longer agrees with the rule, the item comes off the site until a person looks.</p>
+  <h2 id="hand">Set by hand</h2>
+  <p>Most rules need a person to read the record: whether a budget line went up, whether a bill is still in committee, whether a program opened. For these a person read the record the rule names, set the status, and wrote down the date. The page says “Set by hand on” with that date, and no program rechecks it.</p>
+  <p>A hand-set status can be out of date. The date tells you how old the reading is. Some were last read months ago.</p>
 
   <h2 id="statuses">Statuses</h2>
+  <p>Each rule spells these out for its own promise. In general:</p>
   <ul class="nk-links score-table">
-    ${def('kept', 'The record shows it was fully delivered.')}
-    ${def('in_progress', 'The record shows real, partial progress.')}
-    ${def('stalled', 'Work started and then stopped.')}
-    ${def('broken', 'The record shows it was reversed or dropped.')}
-    ${def('not_started', 'No progress found.')}
+    ${def('kept', 'The record shows the promise was delivered in full.')}
+    ${def('in_progress', 'The record shows a real step, and the promise is not yet delivered.')}
+    ${def('stalled', 'A step was taken and then nothing followed for 12 months, a deadline passed, or the State said no.')}
+    ${def('broken', 'The record shows the opposite was done, or the pledge was dropped.')}
+    ${def('not_started', 'No step is on the record.')}
   </ul>
 
-  <h2 id="closed">Closed records</h2>
-  <p>${closed.length ? `${closed.map((p) => `<a href="/${esc(p.id)}/">${esc(p.name)}</a>`).join(' and ')} ${closed.length === 1 ? 'is a closed record' : 'are closed records'}.` : 'There are no closed records right now.'} A closed record covers a term that has ended. Its statuses were set by hand from the linked sources when the term ended, and nothing rechecks them. Each page says so.</p>
-  <p>A closed record has a score from 0 to 10. Each promise earns credit for the furthest stage an official source supports:</p>
-  <ul class="nk-links score-table">${['none', 'announced', 'funded', 'rolling_out', 'in_effect'].map(stageRow).join('')}</ul>
-  <p>A broken promise earns nothing and still counts. A citywide pledge weighs ${SCOPE_WEIGHT.citywide}, a major program ${SCOPE_WEIGHT.major} and a narrow item ${SCOPE_WEIGHT.narrow}. Actions count for at most ${Math.round(ACTION_WEIGHT_SHARE_CAP * 100)}% of the promise weight. The score is the points earned over the total weight, times 10. No score is given with fewer than ${MIN_REVIEWED} promises that moved.</p>
+  <h2 id="score">The score</h2>
+  <p>The score counts promises only. Executive orders and other actions are left out.</p>
+  <ul class="nk-links score-table">
+    ${credit('kept', '1 point')}
+    ${credit('in_progress', 'Half a point')}
+    ${credit('stalled', '0')}
+    ${credit('broken', '0')}
+    ${credit('not_started', '0')}
+  </ul>
+  <p>Add the points, divide by the number of promises that have a rule, and multiply by 10. Every promise counts the same. No score is shown until at least ${MIN_RULED} promises have a rule.</p>
+  ${scores.filter(([, sc]) => sc.score != null).map(([p, sc]) => `<p>For ${esc(p.name)} today: ${STATUS_ORDER.map((st) => `${num(sc.counts[st])} ${esc(statusLabel(st).toLowerCase())}`).join(', ')}. That is ${num(sc.counts.kept)} plus half of ${num(sc.counts.in_progress)}, over ${num(sc.counted)} promises, times 10, which gives <b class="num">${sc.score.toFixed(1)}</b>.</p>`).join('')}
+  <p>The score includes statuses set by hand, so it is only as current as those readings. A promise that is half done and one that has barely started both earn half a point.</p>
 
+  <h2 id="held">What is held back</h2>
+  <p>${held ? `${num(held)} more items are on file without a rule, mostly announcements and smaller actions.` : 'Nothing is held back right now.'} They are not shown and do not count toward the score. An item returns when someone writes a rule for it.</p>
+${closed.length ? `
+  <h2 id="closed">Closed records</h2>
+  <p>${closed.map((p) => `<a href="/${esc(p.id)}/">${esc(p.name)}</a>`).join(' and ')} ${closed.length === 1 ? 'is a closed record' : 'are closed records'}. A closed record covers a term that has ended. Its statuses were set by hand when the term ended, and nothing rechecks them.</p>
+` : ''}
   <h2 id="sources">Sources</h2>
-  <p>Rules point only at official records: nyc.gov, NYC Open Data, Checkbook NYC and City Council records. Campaign platforms are cited from archived copies so the text cannot change later.</p>
+  <p>Rules point at official records: nyc.gov, the City Council’s legislation pages, the Rent Guidelines Board, NYC Rules, NYC Open Data, City budget documents and state bill records. Campaign platforms are cited from archived copies so the text cannot change later. News reports are listed as sources on some items and never decide a status alone.</p>
 
   <h2 id="corrections">Corrections</h2>
-  <p>Every item links to its sources. If one is wrong, the fix is a change to the data file, and the next check confirms it.</p>
+  <p>Every item links to its sources. If a status is wrong, the fix is a change to the data file with a new date.</p>
 
   <h2 id="about">Who runs this</h2>
   <p>This is an independent project. It is not affiliated with any government, campaign or party.</p>`);
-  return layout({ title: `How items are checked | ${SITE_NAME}`, description: 'What is shown on Policy Receipts, the rule behind each item, how the check runs and what is held back.', body, current: '/methodology/', canonical: `${SITE_ORIGIN}/methodology/` });
+  return layout({ title: `How items are checked | ${SITE_NAME}`, description: 'What is shown on Policy Receipts, the rule behind each item, which items a program rechecks, which are set by hand, and how the score is worked out.', body, current: '/methodology/', canonical: `${SITE_ORIGIN}/methodology/` });
 }
 
 // ---------- settings ----------
@@ -442,7 +516,7 @@ export function renderCredits(people) {
   <h2>Type</h2>
   <p>Headings are set in <a href="https://github.com/productiontype/Newsreader" rel="noopener">Newsreader</a> by Production Type. Text and figures are set in <a href="https://github.com/uswds/public-sans" rel="noopener">Public Sans</a> by the United States Web Design System. Both are used under the SIL Open Font License 1.1.</p>
   <h2>Records</h2>
-  <p>Executive orders and press releases come from the Office of the Mayor at nyc.gov. Each item links to the pages it rests on.</p>`);
+  <p>Executive orders and press releases come from the Office of the Mayor at nyc.gov. Bills come from the City Council’s legislation pages, rent orders from the Rent Guidelines Board and proposed rules from NYC Rules. Each item links to the pages it rests on.</p>`);
   return layout({ title: `Credits | ${SITE_NAME}`, description: 'Photo, type and data credits for Policy Receipts.', body, current: '/credits/', canonical: `${SITE_ORIGIN}/credits/` });
 }
 

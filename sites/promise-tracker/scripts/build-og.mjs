@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DATA_DIR, ROOT, loadPoliticianFiles } from './validate.mjs';
-import { stagedScore } from '../src/score.js';
+import { ruleScore, stagedScore } from '../src/score.js';
 import { countPhrase } from '../src/render.js';
 import { publicPeople } from '../src/visible.js';
 import { ensureTtf } from './woff2-to-ttf.mjs';
@@ -36,10 +36,11 @@ export function ogSvg(p, { photoDataUri = null } = {}) {
   parts.push(`<text x="80" y="${y}" font-size="${nameSize}" font-weight="600" letter-spacing="-1.5" fill="${C.ink}">${esc(p.name)}</text>`);
   const s = p.closed ? stagedScore(p) : null;
   const big = p.closed ? (s.score == null ? 'Closed record' : `${s.score.toFixed(1)} out of 10`) : countPhrase(p.items);
-  const small = p.closed ? `${countPhrase(p.items)} on file. Term ended ${short(p.termEnd)}.` : 'Each has a written rule and a public source.';
+  const rs = p.closed ? null : ruleScore(p.items);
+  const small = p.closed ? `${countPhrase(p.items)} on file. Term ended ${short(p.termEnd)}.` : rs.score == null ? 'Each has a written rule.' : `Each has a written rule. Score ${rs.score.toFixed(1)} out of 10.`;
   parts.push(`<text x="80" y="${y + 110}" font-size="64" font-weight="600" letter-spacing="-1" fill="${C.ink}">${esc(big)}</text>`);
   parts.push(`<text x="80" y="${y + 160}" font-size="28" fill="${C.ink2}">${esc(small)}</text>`);
-  parts.push(`<text x="80" y="582" font-size="24" fill="${C.ink2}">receipts.hatethespurs.com · ${p.closed ? 'closed record' : `last checked ${esc(short(p.lastChecked))}`}</text>`);
+  parts.push(`<text x="80" y="582" font-size="24" fill="${C.ink2}">receipts.hatethespurs.com · ${p.closed ? 'closed record' : (p.lastChecked ? `last checked ${esc(short(p.lastChecked))}` : 'each status dated')}</text>`);
   if (photoDataUri) {
     parts.push(`<defs><clipPath id="ph"><rect x="840" y="80" width="280" height="350" rx="4"/></clipPath></defs>`);
     parts.push(`<rect x="840" y="80" width="280" height="350" rx="4" fill="${C.fill}"/>`);

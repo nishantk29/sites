@@ -468,6 +468,29 @@
           "stabilized lease",
           "0% lease adjustment"
         ]
+      },
+      "rule": {
+        "kind": "board",
+        "kept": "The Rent Guidelines Board order for the current guideline year sets 0% for one-year leases on rent-stabilized apartments. Looked at again after each June vote.",
+        "in_progress": "The Board has taken a preliminary vote whose range includes 0% and the final vote has not happened.",
+        "stalled": "The Board delays its final vote past July 1.",
+        "broken": "The Board order for the current guideline year raises one-year rents above 0%.",
+        "not_started": "No Board vote has been held in this term.",
+        "source": {
+          "url": "https://rentguidelinesboard.cityofnewyork.us/",
+          "title": "NYC Rent Guidelines Board orders"
+        },
+        "setOn": "2026-06-25"
+      },
+      "criteria": {
+        "metric": "rent-order-zero",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "on or before September 30, 2027 : 0%"
+        },
+        "evidenceUrl": "https://rentguidelinesboard.cityofnewyork.us/2026-27-apartment-loft-order-58/",
+        "cadence": "yearly"
       }
     },
     {
@@ -513,6 +536,19 @@
           "affordable housing production",
           "preserve another 200,000"
         ]
+      },
+      "rule": {
+        "kind": "target",
+        "kept": "City housing data count 200,000 new affordable homes started since January 1, 2026.",
+        "in_progress": "A plan with that target is published and the count is above zero and still short of it.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://data.cityofnewyork.us/Housing-Development/Affordable-Housing-Production-by-Building/hg8x-zxpr",
+          "title": "NYC Open Data: Affordable Housing Production by Building"
+        },
+        "setOn": "2026-08-11"
       }
     },
     {
@@ -564,7 +600,20 @@
         ]
       },
       "plainTitle": "Fast-track approval for 100% affordable housing",
-      "forYou": "So far one project has used the faster review, and a Fast Track for 12 districts is set to take effect in January 2027, but it doesn’t yet cover all fully affordable projects."
+      "forYou": "So far one project has used the faster review, and a Fast Track for 12 districts is set to take effect in January 2027, but it doesn’t yet cover all fully affordable projects.",
+      "rule": {
+        "kind": "programme",
+        "kept": "A City rule or law gives every 100% affordable project the faster review.",
+        "in_progress": "A faster review track exists and covers only some projects or districts.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/10/mamdani-administration-puts-12-neighborhoods-on-fast-track-for-a",
+          "title": "Mamdani Administration Puts 12 Neighborhoods on Fast Track for Affordable Housing"
+        },
+        "setOn": "2026-10-01"
+      }
     },
     {
       "id": "comprehensive-plan",
@@ -603,7 +652,20 @@
         ]
       },
       "plainTitle": "Start a citywide plan for affordability and growth",
-      "forYou": "No citywide Comprehensive Plan has been found; the May 2026 plan covers housing only."
+      "forYou": "No citywide Comprehensive Plan has been found; the May 2026 plan covers housing only.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City publishes a citywide Comprehensive Plan, or formally starts one by order or law.",
+        "in_progress": "A scope, timeline or public process for the plan is published.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news",
+          "title": "Office of the Mayor: official releases and executive orders"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "overhaul-tenant-office",
@@ -655,7 +717,20 @@
         ]
       },
       "plainTitle": "Overhaul the mayor’s tenant protection office",
-      "forYou": "The tenant protection office was re-established in January 2026 and agencies must cooperate with it, but no single consolidated code enforcement structure is reported."
+      "forYou": "The tenant protection office was re-established in January 2026 and agencies must cooperate with it, but no single consolidated code enforcement structure is reported.",
+      "rule": {
+        "kind": "order",
+        "kept": "An order or law puts housing code enforcement under the Mayor’s Office to Protect Tenants.",
+        "in_progress": "The office is re-established by order and code enforcement still sits in separate agencies.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-releases--rental-ripoff-report---outlining-new-act",
+          "title": "Mayor Mamdani Releases \"Rental Ripoff Report,\" Outlining New Actions to Crack Down on Hazardous Housing Violations and Deceptive Landlord Practices"
+        },
+        "setOn": "2026-07-16"
+      }
     },
     {
       "id": "revamp-311-inspections",
@@ -701,7 +776,20 @@
         ]
       },
       "plainTitle": "Let tenants schedule and track inspections through 311",
-      "forYou": "Letting tenants schedule some inspections is listed as planned, but tracking through 311 and a launched service are not reported."
+      "forYou": "Letting tenants schedule some inspections is listed as planned, but tracking through 311 and a launched service are not reported.",
+      "rule": {
+        "kind": "programme",
+        "kept": "Tenants can book and track a housing inspection through 311.",
+        "in_progress": "Booking or tracking is live for some inspections or as a pilot.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-releases--block-by-block--the-housing-plan-for-a-n",
+          "title": "Mayor Mamdani Releases “Block by Block: The Housing Plan for A New Era”"
+        },
+        "setOn": "2026-07-16"
+      }
     },
     {
       "id": "city-repairs-bill-landlords",
@@ -747,7 +835,20 @@
         ]
       },
       "plainTitle": "City makes repairs landlords refuse and bills them",
-      "forYou": "A city program already makes and bills for repairs in listed buildings, with 250 buildings named in February 2026, but coverage of every refusal isn’t shown."
+      "forYou": "A city program already makes and bills for repairs in listed buildings, with 250 buildings named in February 2026, but coverage of every refusal isn’t shown.",
+      "rule": {
+        "kind": "programme",
+        "kept": "A City rule or law makes repair-and-bill the standard response when a landlord refuses a required repair, not only in listed buildings.",
+        "in_progress": "The City makes and bills repairs only in buildings on an enforcement list.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/mamdani-administration-takes-notoriously-noncompliant-landlord-t",
+          "title": "Mamdani Administration Takes Notoriously Noncompliant Landlord to Court in First-of-Its-Kind Lawsuit, Seeks More Than $10 Million"
+        },
+        "setOn": "2026-11-18"
+      }
     },
     {
       "id": "take-over-worst-buildings",
@@ -799,7 +900,20 @@
         ]
       },
       "plainTitle": "Take control of the worst-neglected buildings",
-      "forYou": "The city has secured a court-appointed officer for Bronx properties and moved three Crown Heights buildings to a new owner with tenant oversight, but no city takeover of ownership is reported."
+      "forYou": "The city has secured a court-appointed officer for Bronx properties and moved three Crown Heights buildings to a new owner with tenant oversight, but no city takeover of ownership is reported.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City takes title to, or control of, at least one neglected building through a program set up for that purpose.",
+        "in_progress": "Courts or settlements have moved neglected buildings to new managers or owners, and the City has not taken control itself.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/08/mamdani-administration-applauds-launch-of-housing-court-fast-tra",
+          "title": "Mamdani Administration Applauds Launch of Housing Court Fast Track to Get Tenants Urgent Relief Faster"
+        },
+        "setOn": "2026-09-03"
+      }
     },
     {
       "id": "office-deed-theft-prevention",
@@ -844,7 +958,30 @@
         ]
       },
       "plainTitle": "Create an office to stop deed theft",
-      "forYou": "A mayor’s office to prevent deed theft was created in April 2026 and a director was appointed, though enforcement results are not yet reported."
+      "forYou": "A mayor’s office to prevent deed theft was created in April 2026 and a director was appointed, though enforcement results are not yet reported.",
+      "rule": {
+        "kind": "order",
+        "kept": "An executive order creates an Office of Deed Theft Prevention.",
+        "in_progress": "The office is announced and no order is published.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-establishes-mayor-s-office-of-deed-theft-preventio",
+          "title": "Mayor Mamdani Establishes Mayor’s Office of Deed Theft Prevention, Appoints Peter White as Director"
+        },
+        "setOn": "2026-04-24"
+      },
+      "criteria": {
+        "metric": "order-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Executive Order No. 16"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/04/executive-order-no--16",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "property-tax-reform",
@@ -884,22 +1021,36 @@
         ]
       },
       "plainTitle": "Fix property tax so the wealthiest areas pay their share",
-      "forYou": "No property tax reform has been found, and the May 2026 budget was described as not raising property taxes."
+      "forYou": "No property tax reform has been found, and the May 2026 budget was described as not raising property taxes.",
+      "rule": {
+        "kind": "state",
+        "kept": "A state law changes how New York City property is assessed or taxed by class.",
+        "in_progress": "A reform bill backed by the City is pending in Albany in the current session.",
+        "stalled": "The City asked Albany for it and a state budget or session ended without it.",
+        "broken": "The mayor withdraws the request or takes the opposite position in an official statement.",
+        "not_started": "The City has not sent Albany a bill or budget request for it.",
+        "source": {
+          "url": "https://nyassembly.gov/leg/",
+          "title": "New York State Assembly bill search"
+        },
+        "setOn": "2026-11-22",
+        "needsState": "This needs action by New York State. The City cannot do it alone."
+      }
     },
     {
       "id": "end-tax-lien-sale",
       "section": "platform",
       "title": "End the tax lien sale",
-      "summary": "The platform pledged to end the tax lien sale. In April 2026 the mayor said the city would pause the sale for six months while a study was done. The sale has not been reported as ended, and no study result was found in the official releases reviewed.",
+      "summary": "The platform pledged to end the tax lien sale. The City paused the 2026 sale for a review and then decided to hold another sale in 2027, with more outreach to owners, before a land bank takes over.",
       "topics": [
         "homeowners",
         "taxes"
       ],
-      "status": "in_progress",
+      "status": "broken",
       "dates": {
-        "lastUpdated": "2026-06-06"
+        "lastUpdated": "2026-12-21"
       },
-      "rationale": "Tax lien sale paused for six months from April 2026 pending a study; no study result or decision to end the sale found through November 2026.",
+      "rationale": "The City paused the 2026 sale for a six-month review, then said on November 10, 2026 that it will hold a lien sale in 2027 while a land bank is set up. The pledge was to end the sale.",
       "sources": [
         {
           "url": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform",
@@ -924,6 +1075,18 @@
           "title": "Transcript: Mayor Mamdani Appears on MS NOW’s the Weekend",
           "publisher": "Office of the Mayor of New York City",
           "date": "2026-06-06"
+        },
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/transcript--mayor-mamdani-holds-press-conference-to-sign-intro-9",
+          "title": "Transcript: Mayor Mamdani Holds Press Conference to Sign Intro 905-A",
+          "publisher": "NYC Mayor's Office",
+          "date": "2026-11-10"
+        },
+        {
+          "url": "https://www.thecityreporter.nyc/2026/11/09/foreclosure-water-sewer-tax-debt-cea-weaver",
+          "title": "Veering From Campaign Pledge, Mamdani Brings Back NYC Property Lien Sale for 2027",
+          "publisher": "The City Reporter",
+          "date": "2026-11-09"
         }
       ],
       "match": {
@@ -936,7 +1099,20 @@
         ]
       },
       "plainTitle": "End the tax lien sale",
-      "forYou": "The tax lien sale was paused for six months from April 2026 while a study was done, but it has not been reported as ended."
+      "forYou": "The tax lien sale was paused for six months from April 2026 while a study was done, but it has not been reported as ended.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City holds no further lien sale and the law that allows the sale is repealed or lapses.",
+        "in_progress": "The sale is paused and no new sale is scheduled.",
+        "stalled": "A pause ends with no decision published.",
+        "broken": "The City schedules or holds another lien sale.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/site/finance/property/property-lien-sales.page",
+          "title": "NYC Department of Finance: lien sales"
+        },
+        "setOn": "2026-12-21"
+      }
     },
     {
       "id": "fare-free-buses",
@@ -944,15 +1120,15 @@
       "title": "Fast, fare free buses",
       "plainTitle": "Make city buses free",
       "forYou": "Bus fares haven’t changed yet. A senior advisor for fast and free buses was named in April 2026.",
-      "summary": "Commits to permanently ending the fare on every city bus. The administration named a Senior Advisor for Fast and Free Buses in April 2026; no fare-elimination step or stated obstacle was found.",
+      "summary": "Commits to permanently ending the fare on every city bus. No fare has been removed. The State and the MTA have not funded it, and the mayor says it will happen before his term ends.",
       "topics": [
         "transit"
       ],
-      "status": "not_started",
+      "status": "stalled",
       "dates": {
-        "lastUpdated": "2026-04-28"
+        "lastUpdated": "2026-12-21"
       },
-      "rationale": "No bus fare has been removed; the only steps found are a Senior Advisor for Fast and Free Buses named Apr 28, 2026 and support for the state pilot extension.",
+      "rationale": "No bus fare has been removed. The state budget passed in 2026 did not fund free buses, and the MTA chair said in December 2026 that he is still not persuaded. The mayor renewed the request that month.",
       "sources": [
         {
           "url": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform",
@@ -971,6 +1147,18 @@
           "title": "Statement From Mayor Zohran Kwame Mamdani on One-House Budget Resolutions",
           "publisher": "Office of the Mayor of New York City",
           "date": "2026-03-10"
+        },
+        {
+          "url": "https://www.amny.com/nyc-transit/mta-lieber-free-bus-push-mamdani",
+          "title": "MTA boss Lieber still not sold on free buses amid new push by Mamdani, advocates",
+          "publisher": "amNewYork",
+          "date": "2026-12-17"
+        },
+        {
+          "url": "https://www.thecityreporter.nyc/2026/12/21/mamdani-report-card-buses-rent-taxes-rikers-nypd-budget",
+          "title": "How’s He Doing? Mamdani’s First-Year Report Card",
+          "publisher": "The City Reporter",
+          "date": "2026-12-21"
         }
       ],
       "match": {
@@ -980,6 +1168,20 @@
           "fare-free bus pilot",
           "Senior Advisor for Fast and Free Buses"
         ]
+      },
+      "rule": {
+        "kind": "state",
+        "kept": "Fares are removed on every New York City bus route.",
+        "in_progress": "A state budget or MTA board action funds free fares on some routes during this term.",
+        "stalled": "The City asked for free buses and a state budget passed without funding them.",
+        "broken": "The mayor withdraws the request or takes the opposite position in an official statement.",
+        "not_started": "The City has made no request to the State or the MTA.",
+        "source": {
+          "url": "https://nyassembly.gov/leg/",
+          "title": "New York State Assembly bill search"
+        },
+        "setOn": "2026-12-21",
+        "needsState": "The buses are run by the MTA, a state authority. The City cannot remove the fare alone."
       }
     },
     {
@@ -1031,7 +1233,20 @@
         ]
       },
       "plainTitle": "Faster buses with priority lanes and signals",
-      "forYou": "A plan covers 50 bus corridors and several bus lane projects are complete or under way, but the plan is not yet fully delivered."
+      "forYou": "A plan covers 50 bus corridors and several bus lane projects are complete or under way, but the plan is not yet fully delivered.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The bus priority projects on all 50 corridors named in the Next Stop plan are complete.",
+        "in_progress": "Some of the named corridor projects are complete or under construction.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/09/fast-buses--mayor-mamdani-completes-the-bronx-s-first-busway-on-",
+          "title": "Fast Buses: Mayor Mamdani Completes the Bronx’s First Busway on Tremont Avenue"
+        },
+        "setOn": "2026-11-17"
+      }
     },
     {
       "id": "renewables-on-public-land",
@@ -1082,7 +1297,20 @@
         ]
       },
       "plainTitle": "Build renewable energy on public land",
-      "forYou": "Solar installation is under way on city-owned buildings, but no completed public-land solar total is stated."
+      "forYou": "Solar installation is under way on city-owned buildings, but no completed public-land solar total is stated.",
+      "rule": {
+        "kind": "target",
+        "kept": "The City reports renewable energy capacity installed on public land that meets its own published targets.",
+        "in_progress": "Targets are published and installation is under way.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/09/95--of-large-buildings-meet-climate-emissions-limits-as-mamdani-",
+          "title": "95% of Large Buildings Meet Climate Emissions Limits as Mamdani Accelerates Climate Action"
+        },
+        "setOn": "2026-09-25"
+      }
     },
     {
       "id": "local-law-97-enforcement-assistance",
@@ -1128,7 +1356,20 @@
         ]
       },
       "plainTitle": "Enforce a city building law and help middle-income homeowners",
-      "forYou": "The city reports about 95% of covered private properties filed compliance reports and a free service has supported nearly 700 properties, but no program for middle-income homeowners is described."
+      "forYou": "The city reports about 95% of covered private properties filed compliance reports and a free service has supported nearly 700 properties, but no program for middle-income homeowners is described.",
+      "rule": {
+        "kind": "programme",
+        "kept": "A City program gives middle-income homeowners money or direct help to comply with Local Law 97, and the City publishes penalties issued under the law.",
+        "in_progress": "The City reports compliance figures and runs general help, with nothing aimed at middle-income homeowners.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/04/on-earth-day--mamdani-administration-releases-nycha-sustainabili",
+          "title": "On Earth Day, Mamdani Administration Releases NYCHA Sustainability Agenda and Marks Environmental Progress Across City Government"
+        },
+        "setOn": "2026-09-25"
+      }
     },
     {
       "id": "climate-resiliency-flood-protection",
@@ -1185,7 +1426,20 @@
         ]
       },
       "plainTitle": "Flood protection and disaster preparedness",
-      "forYou": "Several flood projects have been funded or completed, including the first phase of the Battery project, but the program is not yet complete."
+      "forYou": "Several flood projects have been funded or completed, including the first phase of the Battery project, but the program is not yet complete.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City publishes a disaster preparedness program covering housing, waterfronts and infrastructure, with its funded projects complete.",
+        "in_progress": "Individual flood protection projects are funded, under way or complete.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-announces--95-million-cloudburst-project-to-manage",
+          "title": "Mayor Mamdani Announces $95 Million Cloudburst Project to Manage Flooding in Homecrest, Brooklyn"
+        },
+        "setOn": "2026-10-26"
+      }
     },
     {
       "id": "extreme-heat-plan",
@@ -1237,7 +1491,20 @@
         ]
       },
       "plainTitle": "A citywide plan for extreme heat",
-      "forYou": "The city activated an expanded Heat Emergency Plan, signed an order on worker heat protection and piloted cooling bus shelters, but the plan is not described as complete."
+      "forYou": "The city activated an expanded Heat Emergency Plan, signed an order on worker heat protection and piloted cooling bus shelters, but the plan is not described as complete.",
+      "rule": {
+        "kind": "programme",
+        "kept": "A multi-agency heat plan is published and each of its dated steps is reported complete.",
+        "in_progress": "A heat order or plan is in effect with steps still due.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-announces-new-york-city-s-first-bus-shelter-with-a",
+          "title": "Mayor Mamdani Announces New York City’s First Bus Shelter With a Cooling Green Roof in Brownsville"
+        },
+        "setOn": "2026-09-16"
+      }
     },
     {
       "id": "oppose-con-ed-rate-hikes",
@@ -1277,7 +1544,21 @@
         ]
       },
       "plainTitle": "Oppose Con Edison rate hikes",
-      "forYou": "A Public Utility Advocate was appointed in July 2026 to push back on rate hikes, but no formal opposition to a Con Edison increase was found."
+      "forYou": "A Public Utility Advocate was appointed in July 2026 to push back on rate hikes, but no formal opposition to a Con Edison increase was found.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City files formal opposition to a Con Edison rate increase with the state Public Service Commission.",
+        "in_progress": "The City has named an advocate or stated its opposition and has filed nothing in a rate case.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani--chief-climate-officer-yeung-announce-appointment-",
+          "title": "Mayor Mamdani, Chief Climate Officer Yeung Announce Appointment of Annel Hernandez as Public Utility Advocate"
+        },
+        "setOn": "2026-07-15",
+        "needsState": "Rates are set by the state Public Service Commission, not the City."
+      }
     },
     {
       "id": "green-schools-500",
@@ -1311,7 +1592,20 @@
         ]
       },
       "plainTitle": "Upgrade 500 schools and transform 500 asphalt schoolyards",
-      "forYou": "No program action on the 500 school renovations, 500 schoolyards or 50 resilience hubs was found."
+      "forYou": "No program action on the 500 school renovations, 500 schoolyards or 50 resilience hubs was found.",
+      "rule": {
+        "kind": "target",
+        "kept": "The City reports 500 schools renovated and 500 schoolyards rebuilt under this program.",
+        "in_progress": "The program is funded in a capital plan and work at schools has started.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/site/omb/publications/publications.page",
+          "title": "NYC Office of Management and Budget: budget publications"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "department-of-community-safety",
@@ -1369,7 +1663,20 @@
         ]
       },
       "plainTitle": "Create a Department of Community Safety",
-      "forYou": "A Mayor’s Office of Community Safety was created in March 2026 and a commissioner was named in May, but it is an office, not a department."
+      "forYou": "A Mayor’s Office of Community Safety was created in March 2026 and a commissioner was named in May, but it is an office, not a department.",
+      "rule": {
+        "kind": "law",
+        "kept": "A local law or Charter change creates a Department of Community Safety.",
+        "in_progress": "An office with that mission exists by executive order and it is not yet a department.",
+        "stalled": "A bill was introduced and the Council has not voted on it within 12 months.",
+        "broken": "The mayor vetoes the bill, or says in an official statement that the pledge is dropped.",
+        "not_started": "No office, order or bill exists.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-launches-new-partnership-to-put-new-yorkers-to-wor",
+          "title": "Mayor Mamdani Launches New Partnership to Put New Yorkers to Work and Strengthen Community Safety"
+        },
+        "setOn": "2026-11-19"
+      }
     },
     {
       "id": "subway-station-outreach",
@@ -1403,7 +1710,20 @@
         ]
       },
       "plainTitle": "Outreach workers in 100 subway stations",
-      "forYou": "No launch, staffing or funding announcement for outreach workers in subway stations was found."
+      "forYou": "No launch, staffing or funding announcement for outreach workers in subway stations was found.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City reports outreach workers assigned to 100 subway stations.",
+        "in_progress": "The program is funded or staffed at fewer than 100 stations.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news",
+          "title": "Office of the Mayor: official releases and executive orders"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "expand-gun-violence-prevention",
@@ -1454,7 +1774,20 @@
         ]
       },
       "plainTitle": "Expand programs that prevent gun violence",
-      "forYou": "Bushwick, Harlem and Washington Heights/Inwood each got a new Crisis Management System area with $1.6 million in 2026, so expansion is partial."
+      "forYou": "Bushwick, Harlem and Washington Heights/Inwood each got a new Crisis Management System area with $1.6 million in 2026, so expansion is partial.",
+      "rule": {
+        "kind": "budget",
+        "kept": "The adopted budget funds the Crisis Management System above its level on January 1, 2026 and the City reports more service areas than the 46 it had.",
+        "in_progress": "New sites or funding are added and the total number of service areas is unchanged.",
+        "stalled": "It was proposed and the adopted budget left it out.",
+        "broken": "An adopted budget cuts this funding below where it stood when the term began.",
+        "not_started": "No City budget document proposes it.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-launches-new-partnership-to-put-new-yorkers-to-wor",
+          "title": "Mayor Mamdani Launches New Partnership to Put New Yorkers to Work and Strengthen Community Safety"
+        },
+        "setOn": "2026-11-19"
+      }
     },
     {
       "id": "hate-violence-prevention-funding",
@@ -1499,7 +1832,20 @@
         ]
       },
       "plainTitle": "Raise hate violence prevention funding by 800%",
-      "forYou": "The mayor says the adopted budget raised hate crime prevention funding by more than 800%, but the official releases reviewed give no line-item figures to verify it."
+      "forYou": "The mayor says the adopted budget raised hate crime prevention funding by more than 800%, but the official releases reviewed give no line-item figures to verify it.",
+      "rule": {
+        "kind": "budget",
+        "kept": "An adopted budget line shows hate violence prevention funding at nine times its fiscal 2026 level.",
+        "in_progress": "The City reports an increase and the budget line that would confirm 800% is not published.",
+        "stalled": "It was proposed and the adopted budget left it out.",
+        "broken": "An adopted budget cuts this funding below where it stood when the term began.",
+        "not_started": "No City budget document proposes it.",
+        "source": {
+          "url": "https://www.nyc.gov/site/omb/publications/publications.page",
+          "title": "NYC Office of Management and Budget: budget publications"
+        },
+        "setOn": "2026-09-29"
+      }
     },
     {
       "id": "ice-out-of-city-facilities",
@@ -1550,7 +1896,20 @@
         ]
       },
       "plainTitle": "Keep federal immigration agents out of city property",
-      "forYou": "An order bars federal entry to city property without a judicial warrant, but in November 2026 the mayor said federal immigration agents were still using city lots."
+      "forYou": "An order bars federal entry to city property without a judicial warrant, but in November 2026 the mayor said federal immigration agents were still using city lots.",
+      "rule": {
+        "kind": "order",
+        "kept": "An order bars federal immigration agents from City property without a judicial warrant, and the City reports no continuing use of City sites.",
+        "in_progress": "The order is in effect and the City itself reports agents still using City property.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-leads-more-than-100-elected-officials-in-calling-o",
+          "title": "Mayor Mamdani Leads More Than 100 Elected Officials in Calling on Parking Garage Owners and Operators to Keep ICE Off Their Property"
+        },
+        "setOn": "2026-11-02"
+      }
     },
     {
       "id": "immigrant-legal-support",
@@ -1595,7 +1954,20 @@
         ]
       },
       "plainTitle": "More legal help for immigrants",
-      "forYou": "The immigration legal support hotline began seven-day service in November 2026 with about $1.5 million in new funding."
+      "forYou": "The immigration legal support hotline began seven-day service in November 2026 with about $1.5 million in new funding.",
+      "rule": {
+        "kind": "budget",
+        "kept": "The adopted budget funds immigration legal services above the fiscal 2026 level, shown as a budget line.",
+        "in_progress": "New services or funding are announced and no comparison with the prior year is published.",
+        "stalled": "It was proposed and the adopted budget left it out.",
+        "broken": "An adopted budget cuts this funding below where it stood when the term began.",
+        "not_started": "No City budget document proposes it.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/08/remarks-as-prepared--mayor-mamdani-makes-an-announcement-on-stan",
+          "title": "Remarks as Prepared: Mayor Mamdani Makes an Announcement on Standing Up to Ice Overreach With Governor Hochul and Attorney General James"
+        },
+        "setOn": "2026-11-18"
+      }
     },
     {
       "id": "protect-immigrant-data",
@@ -1640,7 +2012,20 @@
         ]
       },
       "plainTitle": "Protect personal data, including immigrants’ data",
-      "forYou": "An order says information city agencies collect must stay protected and can’t be shared with federal immigration authorities except as required by law, though audit-based changes were still to follow."
+      "forYou": "An order says information city agencies collect must stay protected and can’t be shared with federal immigration authorities except as required by law, though audit-based changes were still to follow.",
+      "rule": {
+        "kind": "order",
+        "kept": "An order limits sharing of personal data with federal immigration authorities and agencies report it carried out.",
+        "in_progress": "The order is in effect and agencies have not yet reported it carried out.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-releases-executive-order-13-report-of-audit-findin",
+          "title": "Mayor Mamdani Releases Executive Order 13 Report of Audit Findings and Recommendations"
+        },
+        "setOn": "2026-05-22"
+      }
     },
     {
       "id": "universal-free-childcare",
@@ -1692,6 +2077,20 @@
           "CCAP waitlist",
           "free child care"
         ]
+      },
+      "rule": {
+        "kind": "programme",
+        "kept": "Free child care is open to every child from 6 weeks to 5 years old in all 32 school districts.",
+        "in_progress": "Free seats exist for some ages or some districts.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/08/mayor-mamdani-announces-city-will-cover-all-out-of-pocket-child-",
+          "title": "Mayor Mamdani Announces City Will Cover All Out-of-Pocket Child Care Costs for Families Receiving Child Care Subsidies"
+        },
+        "setOn": "2026-10-05",
+        "needsState": "Most of the funding comes from New York State."
       }
     },
     {
@@ -1732,7 +2131,20 @@
         ]
       },
       "plainTitle": "Pay child care workers the same as public school teachers",
-      "forYou": "No step setting child care worker pay at parity with teachers was found; the budget proposed about $40 million more for child care providers."
+      "forYou": "No step setting child care worker pay at parity with teachers was found; the budget proposed about $40 million more for child care providers.",
+      "rule": {
+        "kind": "budget",
+        "kept": "A City contract or budget sets child care worker pay equal to the public school teacher scale.",
+        "in_progress": "The budget raises provider pay and stops short of the teacher scale.",
+        "stalled": "It was proposed and the adopted budget left it out.",
+        "broken": "An adopted budget cuts this funding below where it stood when the term began.",
+        "not_started": "No City budget document proposes it.",
+        "source": {
+          "url": "https://www.nyc.gov/site/omb/publications/publications.page",
+          "title": "NYC Office of Management and Budget: budget publications"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "baby-baskets",
@@ -1766,7 +2178,20 @@
         ]
       },
       "plainTitle": "Baby baskets for newborns",
-      "forYou": "No baby basket program or official step was found."
+      "forYou": "No baby basket program or official step was found.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City gives a basket of supplies to the family of every newborn.",
+        "in_progress": "The program is funded or running as a pilot.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news",
+          "title": "Office of the Mayor: official releases and executive orders"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "community-to-classroom",
@@ -1799,7 +2224,20 @@
         ]
       },
       "plainTitle": "Train and hire teachers through Community to Classroom",
-      "forYou": "No Community to Classroom program was found."
+      "forYou": "No Community to Classroom program was found.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City runs a program that pays tuition for future teachers in exchange for service in City schools.",
+        "in_progress": "The program is funded or recruiting its first class.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news",
+          "title": "Office of the Mayor: official releases and executive orders"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "class-size-compliance",
@@ -1838,7 +2276,20 @@
         ]
       },
       "plainTitle": "Get classes in line with the state class size law",
-      "forYou": "As of November 13, 2026, 73.4% of city public school classes met the state class size law, above the state’s 70% target but short of full compliance."
+      "forYou": "As of November 13, 2026, 73.4% of city public school classes met the state class size law, above the state’s 70% target but short of full compliance.",
+      "rule": {
+        "kind": "target",
+        "kept": "City class size reports show every class within the state law’s limits.",
+        "in_progress": "The City meets the state’s yearly target and not yet 100%.",
+        "stalled": "The City misses the state’s yearly target.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No compliance figure has been published in this term.",
+        "source": {
+          "url": "https://infohub.nyced.org/reports/government-reports/class-size-reports",
+          "title": "NYC Public Schools class size reports"
+        },
+        "setOn": "2026-11-13"
+      }
     },
     {
       "id": "school-streets",
@@ -1879,7 +2330,20 @@
         ]
       },
       "plainTitle": "Car-free streets outside every school",
-      "forYou": "The city is expanding school street redesigns, 15 MPH school slow zones and a first gated school Open Street, but car-free School Streets at every school are not yet in place."
+      "forYou": "The city is expanding school street redesigns, 15 MPH school slow zones and a first gated school Open Street, but car-free School Streets at every school are not yet in place.",
+      "rule": {
+        "kind": "programme",
+        "kept": "Every school that asks for a car-free School Street has one.",
+        "in_progress": "School street redesigns and slow zones are being added at some schools.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-puts-kids-first-with-hundreds-of-new-15-mph-slow-z",
+          "title": "Mayor Mamdani Puts Kids First with Hundreds of New 15 MPH Slow Zones, Safer Streets Across NYC"
+        },
+        "setOn": "2026-09-09"
+      }
     },
     {
       "id": "end-mayoral-control",
@@ -1918,6 +2382,20 @@
           "school governance",
           "co-governance"
         ]
+      },
+      "rule": {
+        "kind": "state",
+        "kept": "State law ends mayoral control of the public schools, at the mayor’s request.",
+        "in_progress": "The City asks Albany to end or replace mayoral control.",
+        "stalled": "The City asked Albany for it and a state budget or session ended without it.",
+        "broken": "The mayor asks Albany to keep or extend mayoral control.",
+        "not_started": "The City has not sent Albany a bill or budget request for it.",
+        "source": {
+          "url": "https://nyassembly.gov/leg/",
+          "title": "New York State Assembly bill search"
+        },
+        "setOn": "2026-03-10",
+        "needsState": "This needs action by New York State. The City cannot do it alone."
       }
     },
     {
@@ -1952,7 +2430,20 @@
         ]
       },
       "plainTitle": "Take the Bronx Every Child and Family Is Known pilot citywide",
-      "forYou": "No expansion of the Bronx pilot has been found."
+      "forYou": "No expansion of the Bronx pilot has been found.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The Every Child and Family Is Known program runs in all five boroughs.",
+        "in_progress": "The program is funded or running in districts beyond the Bronx pilot.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news",
+          "title": "Office of the Mayor: official releases and executive orders"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "cuny-investment",
@@ -1992,7 +2483,21 @@
         ]
       },
       "plainTitle": "Invest in CUNY and make it tuition-free",
-      "forYou": "No tuition-free CUNY or free OMNY card step for students has been found, only a general mention of new CUNY funding in the May 2026 budget."
+      "forYou": "No tuition-free CUNY or free OMNY card step for students has been found, only a general mention of new CUNY funding in the May 2026 budget.",
+      "rule": {
+        "kind": "budget",
+        "kept": "CUNY tuition is free for City residents, set in state law or an adopted budget.",
+        "in_progress": "An adopted budget adds CUNY operating funding above the prior year, with tuition unchanged.",
+        "stalled": "It was proposed and the adopted budget left it out.",
+        "broken": "An adopted budget cuts this funding below where it stood when the term began.",
+        "not_started": "No City budget document proposes it.",
+        "source": {
+          "url": "https://www.nyc.gov/site/omb/publications/publications.page",
+          "title": "NYC Office of Management and Budget: budget publications"
+        },
+        "setOn": "2026-05-15",
+        "needsState": "CUNY tuition and most of its funding are set by New York State."
+      }
     },
     {
       "id": "libraries-half-percent-budget",
@@ -2032,7 +2537,20 @@
         ]
       },
       "plainTitle": "Put half a percent of the city budget into libraries",
-      "forYou": "The May 2026 budget permanently includes $31.7 million for the three library systems, which is just under 0.5% of the budget, so the benchmark is not yet reached."
+      "forYou": "The May 2026 budget permanently includes $31.7 million for the three library systems, which is just under 0.5% of the budget, so the benchmark is not yet reached.",
+      "rule": {
+        "kind": "budget",
+        "kept": "Library funding is at least 0.5% of the adopted City budget.",
+        "in_progress": "Library funding is raised or baselined and is still under 0.5%.",
+        "stalled": "It was proposed and the adopted budget left it out.",
+        "broken": "An adopted budget cuts this funding below where it stood when the term began.",
+        "not_started": "No City budget document proposes it.",
+        "source": {
+          "url": "https://www.nyc.gov/site/omb/publications/publications.page",
+          "title": "NYC Office of Management and Budget: budget publications"
+        },
+        "setOn": "2026-05-15"
+      }
     },
     {
       "id": "health-outreach-corps",
@@ -2065,7 +2583,20 @@
         ]
       },
       "plainTitle": "Send health care navigators to help New Yorkers get care",
-      "forYou": "No health care navigator or outreach corps has been found."
+      "forYou": "No health care navigator or outreach corps has been found.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City reports a health care outreach corps hired and working.",
+        "in_progress": "The corps is funded or hiring.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news",
+          "title": "Office of the Mayor: official releases and executive orders"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "fund-hh-end-hospital-closures",
@@ -2105,7 +2636,20 @@
         ]
       },
       "plainTitle": "More hospital funding and no more hospital closures",
-      "forYou": "No hospital funding increase or reversal of hospital closures has been found."
+      "forYou": "No hospital funding increase or reversal of hospital closures has been found.",
+      "rule": {
+        "kind": "budget",
+        "kept": "The adopted budget raises the City subsidy to NYC Health + Hospitals above the fiscal 2026 level and no public hospital closes.",
+        "in_progress": "A higher subsidy is proposed in a preliminary or executive budget.",
+        "stalled": "It was proposed and the adopted budget left it out.",
+        "broken": "A public hospital closes, or the adopted budget cuts the subsidy.",
+        "not_started": "No City budget document proposes it.",
+        "source": {
+          "url": "https://www.nyc.gov/site/omb/publications/publications.page",
+          "title": "NYC Office of Management and Budget: budget publications"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "reject-medicare-advantage",
@@ -2138,7 +2682,20 @@
         ]
       },
       "plainTitle": "Reject Medicare Advantage for retirees",
-      "forYou": "No city action on Medicare Advantage has been found."
+      "forYou": "No city action on Medicare Advantage has been found.",
+      "rule": {
+        "kind": "order",
+        "kept": "The City formally ends its plan to move retirees to Medicare Advantage, by agreement, order or law.",
+        "in_progress": "The City states in writing that it will not pursue the switch and no binding step has been taken.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The City moves retirees into a Medicare Advantage plan.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news",
+          "title": "Office of the Mayor: official releases and executive orders"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "reproductive-care-access",
@@ -2177,7 +2734,20 @@
         ]
       },
       "plainTitle": "Connect every New Yorker to affordable reproductive care",
-      "forYou": "Nearly $500,000 is going to expand a referral network for abortion access, but connecting everyone in need through outreach workers is not yet in place."
+      "forYou": "Nearly $500,000 is going to expand a referral network for abortion access, but connecting everyone in need through outreach workers is not yet in place.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City reports outreach workers connecting people to reproductive care in every borough.",
+        "in_progress": "Funding for referral or access programs is added without the outreach guarantee.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/06/on-anniversary-of-dobbs--mayor-mamdani-and-governor-hochul-annou",
+          "title": "On Anniversary of Dobbs, Mayor Mamdani and Governor Hochul Announce Major Expansion of Abortion Access Hub"
+        },
+        "setOn": "2026-06-24"
+      }
     },
     {
       "id": "office-lgbtqia-affairs",
@@ -2216,7 +2786,30 @@
         ]
       },
       "plainTitle": "Create a mayor’s office for LGBTQIA+ New Yorkers",
-      "forYou": "The mayor signed an order on March 13, 2026 creating the Mayor’s Office of LGBTQIA+ Affairs and appointed a director."
+      "forYou": "The mayor signed an order on March 13, 2026 creating the Mayor’s Office of LGBTQIA+ Affairs and appointed a director.",
+      "rule": {
+        "kind": "order",
+        "kept": "An executive order creates the Mayor’s Office of LGBTQIA+ Affairs and a director is named.",
+        "in_progress": "The office is announced and no order is published.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/03/mayor-mamdani-signs-executive-order-establishing-the-mayor-s-off",
+          "title": "Mayor Mamdani Signs Executive Order Establishing the Mayor’s Office of LGBTQIA+ Affairs; Appoints Taylor Brown as Director"
+        },
+        "setOn": "2026-03-13"
+      },
+      "criteria": {
+        "metric": "office-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Office of LGBTQIA+ Affairs"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/03/mayor-mamdani-signs-executive-order-establishing-the-mayor-s-off",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "gender-affirming-care",
@@ -2256,7 +2849,20 @@
         ]
       },
       "plainTitle": "Expand and protect gender-affirming care",
-      "forYou": "A $15 million plan announced June 26, 2026 includes a direct care access fund, a call and text line, and research, but it is under way, not complete."
+      "forYou": "A $15 million plan announced June 26, 2026 includes a direct care access fund, a call and text line, and research, but it is under way, not complete.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The care access fund, the call line and the research in the June 2026 plan are all reported running.",
+        "in_progress": "The plan is funded and its parts are not yet all running.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/06/standing-up-for-trans-new-yorkers--mayor-mamdani-launches--15-mi",
+          "title": "Standing Up for Trans New Yorkers: Mayor Mamdani Launches $15 Million Plan to Expand Access to Gender-Affirming Care"
+        },
+        "setOn": "2026-06-26"
+      }
     },
     {
       "id": "lgbtqia-sanctuary-city",
@@ -2296,7 +2902,20 @@
         ]
       },
       "plainTitle": "Make New York City an LGBTQIA+ sanctuary city",
-      "forYou": "The new LGBTQIA+ office is tasked with developing legal resources to uphold sanctuary protections, but no separate sanctuary designation has been found."
+      "forYou": "The new LGBTQIA+ office is tasked with developing legal resources to uphold sanctuary protections, but no separate sanctuary designation has been found.",
+      "rule": {
+        "kind": "law",
+        "kept": "A local law or executive order names New York City a sanctuary for LGBTQIA+ people and sets what agencies must do.",
+        "in_progress": "An office is assigned to develop the protections and no law or order sets them.",
+        "stalled": "A bill was introduced and the Council has not voted on it within 12 months.",
+        "broken": "The mayor vetoes the bill, or says in an official statement that the pledge is dropped.",
+        "not_started": "No office, order or bill addresses it.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/03/mayor-mamdani-signs-executive-order-establishing-the-mayor-s-off",
+          "title": "Mayor Mamdani Signs Executive Order Establishing the Mayor’s Office of LGBTQIA+ Affairs; Appoints Taylor Brown as Director"
+        },
+        "setOn": "2026-03-13"
+      }
     },
     {
       "id": "minimum-wage-30-by-2030",
@@ -2334,6 +2953,20 @@
           "wage floor",
           "Int 0757"
         ]
+      },
+      "rule": {
+        "kind": "law",
+        "kept": "A local or state law sets the New York City minimum wage to reach $30 an hour by 2030.",
+        "in_progress": "A bill doing so is introduced and pending.",
+        "stalled": "A bill was introduced and the Council has not voted on it within 12 months.",
+        "broken": "The mayor vetoes the bill, or says in an official statement that the pledge is dropped.",
+        "not_started": "No bill for this has been introduced.",
+        "source": {
+          "url": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=7944787&GUID=8A9D75D7-55AE-4F9A-B411-69904826532F",
+          "title": "NYC Council: Int 0757-2026"
+        },
+        "setOn": "2026-03-10",
+        "needsState": "State law may limit the City’s power to set its own wage floor."
       }
     },
     {
@@ -2366,7 +2999,20 @@
         ]
       },
       "plainTitle": "Fully staff consumer and worker protection and human rights offices",
-      "forYou": "No staffing or budget increase for either office has been found."
+      "forYou": "No staffing or budget increase for either office has been found.",
+      "rule": {
+        "kind": "budget",
+        "kept": "The adopted budget raises funded staff at both the Department of Consumer and Worker Protection and the Commission on Human Rights above fiscal 2026.",
+        "in_progress": "The adopted budget raises staff at one of the two agencies.",
+        "stalled": "It was proposed and the adopted budget left it out.",
+        "broken": "An adopted budget cuts this funding below where it stood when the term began.",
+        "not_started": "No City budget document proposes it.",
+        "source": {
+          "url": "https://www.nyc.gov/site/omb/publications/publications.page",
+          "title": "NYC Office of Management and Budget: budget publications"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "high-road-labor-standards",
@@ -2398,7 +3044,20 @@
         ]
       },
       "plainTitle": "Set fair labor standards for city contractors",
-      "forYou": "No rule, order or bill setting new labor standards for city contractors has been found."
+      "forYou": "No rule, order or bill setting new labor standards for city contractors has been found.",
+      "rule": {
+        "kind": "law",
+        "kept": "A law, rule or order sets labor standards and labor peace terms for City contractors and City-financed projects.",
+        "in_progress": "A bill or proposed rule is published.",
+        "stalled": "A bill was introduced and the Council has not voted on it within 12 months.",
+        "broken": "The mayor vetoes the bill, or says in an official statement that the pledge is dropped.",
+        "not_started": "No bill for this has been introduced.",
+        "source": {
+          "url": "https://legistar.council.nyc.gov/Legislation.aspx",
+          "title": "NYC Council legislation search (Legistar)"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "delivery-app-licensing",
@@ -2430,7 +3089,20 @@
         ]
       },
       "plainTitle": "Tougher licensing for delivery apps",
-      "forYou": "No change to delivery app licensing has been found, though the city has sued and settled with delivery apps."
+      "forYou": "No change to delivery app licensing has been found, though the city has sued and settled with delivery apps.",
+      "rule": {
+        "kind": "law",
+        "kept": "A local law or agency rule tightens the license terms for delivery apps.",
+        "in_progress": "A bill or proposed rule is published.",
+        "stalled": "A bill was introduced and the Council has not voted on it within 12 months.",
+        "broken": "The mayor vetoes the bill, or says in an official statement that the pledge is dropped.",
+        "not_started": "No bill for this has been introduced.",
+        "source": {
+          "url": "https://legistar.council.nyc.gov/Legislation.aspx",
+          "title": "NYC Council legislation search (Legistar)"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "deliverista-support",
@@ -2481,7 +3153,20 @@
         ]
       },
       "plainTitle": "More support and hubs for delivery workers",
-      "forYou": "A first hub for delivery workers was installed at City Hall Park in April 2026, but one hub is not a network."
+      "forYou": "A first hub for delivery workers was installed at City Hall Park in April 2026, but one hub is not a network.",
+      "rule": {
+        "kind": "programme",
+        "kept": "Delivery worker hubs are open in more than one borough and the City reports funding for delivery worker programs above fiscal 2026.",
+        "in_progress": "One hub is open.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/01/mayor-mamdani-announces--5-million-settlement--reinstatement-of-",
+          "title": "Mayor Mamdani Announces $5 Million Settlement, Reinstatement of as Many as 10,000 Wrongfully Deactivated Food Delivery Workers"
+        },
+        "setOn": "2026-09-22"
+      }
     },
     {
       "id": "ban-hidden-fees",
@@ -2532,7 +3217,20 @@
         ]
       },
       "plainTitle": "Ban hidden fees and misleading pricing",
-      "forYou": "Hotel junk fees are banned and a click-to-cancel rule took effect October 1, 2026, but a citywide all-in pricing rule is only proposed."
+      "forYou": "Hotel junk fees are banned and a click-to-cancel rule took effect October 1, 2026, but a citywide all-in pricing rule is only proposed.",
+      "rule": {
+        "kind": "order",
+        "kept": "A final City rule requires the full price up front for goods and services citywide.",
+        "in_progress": "Rules cover some industries and the citywide rule is only proposed.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://rules.cityofnewyork.us/rule/junk-fees/",
+          "title": "NYC Rules: Junk Fees rule page"
+        },
+        "setOn": "2026-10-01"
+      }
     },
     {
       "id": "ban-non-competes",
@@ -2564,7 +3262,21 @@
         ]
       },
       "plainTitle": "Ban non-compete clauses",
-      "forYou": "No action on non-compete clauses has been found."
+      "forYou": "No action on non-compete clauses has been found.",
+      "rule": {
+        "kind": "law",
+        "kept": "A local or state law bans non-compete clauses for people working in New York City.",
+        "in_progress": "A bill backed by the mayor is introduced and pending.",
+        "stalled": "A bill was introduced and the Council has not voted on it within 12 months.",
+        "broken": "The mayor vetoes the bill, or says in an official statement that the pledge is dropped.",
+        "not_started": "No bill for this has been introduced.",
+        "source": {
+          "url": "https://legistar.council.nyc.gov/Legislation.aspx",
+          "title": "NYC Council legislation search (Legistar)"
+        },
+        "setOn": "2026-11-22",
+        "needsState": "A full ban may need a state law."
+      }
     },
     {
       "id": "end-secret-corporate-subsidies",
@@ -2597,7 +3309,20 @@
         ]
       },
       "plainTitle": "End secret subsidy deals for corporations",
-      "forYou": "No policy on non-disclosure agreements in city subsidy deals has been found."
+      "forYou": "No policy on non-disclosure agreements in city subsidy deals has been found.",
+      "rule": {
+        "kind": "law",
+        "kept": "A law, rule or order bars non-disclosure agreements in City subsidy deals.",
+        "in_progress": "A bill or proposed rule is published.",
+        "stalled": "A bill was introduced and the Council has not voted on it within 12 months.",
+        "broken": "The mayor vetoes the bill, or says in an official statement that the pledge is dropped.",
+        "not_started": "No bill for this has been introduced.",
+        "source": {
+          "url": "https://legistar.council.nyc.gov/Legislation.aspx",
+          "title": "NYC Council legislation search (Legistar)"
+        },
+        "setOn": "2026-11-22"
+      }
     },
     {
       "id": "cut-small-business-fines",
@@ -2647,7 +3372,20 @@
         ]
       },
       "plainTitle": "Cut small business fines in half",
-      "forYou": "An order in January 2026 started a review of fines and fees, but no cut in fines has been reported."
+      "forYou": "An order in January 2026 started a review of fines and fees, but no cut in fines has been reported.",
+      "rule": {
+        "kind": "order",
+        "kept": "Adopted rules or laws cut the fines in the City’s own small business inventory by half.",
+        "in_progress": "The inventory is ordered or published and cuts are proposed, with no halving in effect.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-takes-aim-at-red-tape--delivers-one-on-one-support",
+          "title": "Mayor Mamdani Takes Aim at Red Tape, Delivers One-on-One Support for More Than 3,000 Small Businesses"
+        },
+        "setOn": "2026-11-05"
+      }
     },
     {
       "id": "faster-permitting-online",
@@ -2697,7 +3435,20 @@
         ]
       },
       "plainTitle": "Faster permits and simpler online applications for small businesses",
-      "forYou": "A package of more than 50 reforms and an executive order began cutting permits and paperwork, and the city reports helping more than 3,000 businesses with licenses and permits."
+      "forYou": "A package of more than 50 reforms and an executive order began cutting permits and paperwork, and the city reports helping more than 3,000 businesses with licenses and permits.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City publishes permit processing times that are shorter than in fiscal 2026, and small business applications can be filed online.",
+        "in_progress": "Reforms to cut permits and paperwork are ordered and no processing times are published.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-takes-aim-at-red-tape--delivers-one-on-one-support",
+          "title": "Mayor Mamdani Takes Aim at Red Tape, Delivers One-on-One Support for More Than 3,000 Small Businesses"
+        },
+        "setOn": "2026-11-05"
+      }
     },
     {
       "id": "small-business-support-500",
@@ -2741,7 +3492,20 @@
         ]
       },
       "plainTitle": "Boost one-on-one small business support by 500%",
-      "forYou": "The city has more than doubled its team of small business advisors, but no 500% funding increase is reported."
+      "forYou": "The city has more than doubled its team of small business advisors, but no 500% funding increase is reported.",
+      "rule": {
+        "kind": "budget",
+        "kept": "An adopted budget line shows one-on-one small business support at six times its fiscal 2026 level.",
+        "in_progress": "Staff or funding is raised by less than that.",
+        "stalled": "It was proposed and the adopted budget left it out.",
+        "broken": "An adopted budget cuts this funding below where it stood when the term began.",
+        "not_started": "No City budget document proposes it.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-celebrates-small-business-month-as-nyc-best-saves-",
+          "title": "Mayor Mamdani Celebrates Small Business Month as NYC BEST Saves Small Businesses More Than $6 Million Since Taking Office"
+        },
+        "setOn": "2026-11-05"
+      }
     },
     {
       "id": "mom-and-pop-czar",
@@ -2778,7 +3542,30 @@
         ]
       },
       "plainTitle": "Appoint a Mom-and-Pop Czar for small business",
-      "forYou": "A Mom-and-Pop Czar was appointed in April 2026 to drive small business reforms."
+      "forYou": "A Mom-and-Pop Czar was appointed in April 2026 to drive small business reforms.",
+      "rule": {
+        "kind": "order",
+        "kept": "A person is appointed to the Mom-and-Pop Czar role.",
+        "in_progress": "The role is announced and nobody is appointed.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-appoints-delia-awusi-as-mom-and-pop-czar",
+          "title": "Mayor Mamdani Appoints Delia Awusi as Mom-and-Pop Czar"
+        },
+        "setOn": "2026-04-07"
+      },
+      "criteria": {
+        "metric": "appointment-exists",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Mom-and-Pop Czar"
+        },
+        "evidenceUrl": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-appoints-delia-awusi-as-mom-and-pop-czar",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "city-owned-grocery-stores",
@@ -2828,6 +3615,19 @@
           "city-owned grocery",
           "La Marqueta"
         ]
+      },
+      "rule": {
+        "kind": "programme",
+        "kept": "At least one City-owned grocery store is open to shoppers.",
+        "in_progress": "Sites are named or an operator is being chosen and no store is open.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-unveils-30--discount---including-all-produce--all-",
+          "title": "Mayor Mamdani Unveils 30% Discount — Including All Produce, All Meat and Key Pantry Staples — at New Municipal Grocery Stores"
+        },
+        "setOn": "2026-07-27"
       }
     },
     {
@@ -2840,9 +3640,9 @@
       ],
       "status": "stalled",
       "dates": {
-        "lastUpdated": "2026-05-12"
+        "lastUpdated": "2026-12-21"
       },
-      "rationale": "Sought in the Feb 17, 2026 preliminary budget; requires Albany, and the May 12, 2026 budget relied on state aid and the pied-a-terre tax; no corporate tax rise found.",
+      "rationale": "The 2026 state session ended with no corporate tax increase for the City. On December 8, 2026 the mayor asked again, this time for a top rate of 10.85% (11% for financial firms), below the 11.5% pledged.",
       "sources": [
         {
           "url": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform",
@@ -2867,6 +3667,12 @@
           "title": "Governor Hochul and Mayor Mamdani Announce Additional Aid and State Actions to Stabilize New York City’s Budget",
           "publisher": "Office of the Mayor of New York City",
           "date": "2026-05-12"
+        },
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-calls-to-tax-the-rich-to-cut-our-costs--",
+          "title": "Mayor Mamdani Calls to Tax The Rich to Cut Our Costs",
+          "publisher": "NYC Mayor's Office",
+          "date": "2026-12-08"
         }
       ],
       "match": {
@@ -2877,7 +3683,21 @@
         ]
       },
       "plainTitle": "Raise the corporate tax rate to 11.5%",
-      "forYou": "No corporate tax increase has been found; the budget closed the gap with state aid and a pied-a-terre tax instead."
+      "forYou": "No corporate tax increase has been found; the budget closed the gap with state aid and a pied-a-terre tax instead.",
+      "rule": {
+        "kind": "state",
+        "kept": "State law raises the City’s top corporate tax rate to 11.5%.",
+        "in_progress": "A corporate tax increase requested by the City is pending in Albany in the current session.",
+        "stalled": "The City asked Albany for it and a state budget or session ended without it.",
+        "broken": "The mayor withdraws the request or takes the opposite position in an official statement.",
+        "not_started": "The City has not sent Albany a bill or budget request for it.",
+        "source": {
+          "url": "https://nyassembly.gov/leg/",
+          "title": "New York State Assembly bill search"
+        },
+        "setOn": "2026-12-21",
+        "needsState": "This needs action by New York State. The City cannot do it alone."
+      }
     },
     {
       "id": "millionaire-tax-2-percent",
@@ -2891,9 +3711,9 @@
       ],
       "status": "stalled",
       "dates": {
-        "lastUpdated": "2026-05-12"
+        "lastUpdated": "2026-12-21"
       },
-      "rationale": "Proposed as the preferred solution on Feb 17, 2026; the May 12, 2026 budget closed the gap with state aid and a pied-a-terre tax; no income tax change found.",
+      "rationale": "The 2026 state session ended with no City income tax increase. On December 8, 2026 the mayor asked again: 2 points more on income from $1 million to $2.5 million and 3 points above that. Albany has not acted.",
       "sources": [
         {
           "url": "https://web.archive.org/web/20251101195506/https://www.zohranfornyc.com/platform",
@@ -2918,6 +3738,12 @@
           "title": "Governor Hochul and Mayor Mamdani Announce Additional Aid and State Actions to Stabilize New York City’s Budget",
           "publisher": "Office of the Mayor of New York City",
           "date": "2026-05-12"
+        },
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-calls-to-tax-the-rich-to-cut-our-costs--",
+          "title": "Mayor Mamdani Calls to Tax The Rich to Cut Our Costs",
+          "publisher": "NYC Mayor's Office",
+          "date": "2026-12-08"
         }
       ],
       "match": {
@@ -2927,6 +3753,20 @@
           "tax the rich",
           "earning more than $1 million"
         ]
+      },
+      "rule": {
+        "kind": "state",
+        "kept": "State law adds a 2-point City income tax on income above $1 million.",
+        "in_progress": "The increase requested by the City is pending in Albany in the current session.",
+        "stalled": "The City asked Albany for it and a state budget or session ended without it.",
+        "broken": "The mayor withdraws the request or takes the opposite position in an official statement.",
+        "not_started": "The City has not sent Albany a bill or budget request for it.",
+        "source": {
+          "url": "https://nyassembly.gov/leg/",
+          "title": "New York State Assembly bill search"
+        },
+        "setOn": "2026-12-21",
+        "needsState": "This needs action by New York State. The City cannot do it alone."
       }
     },
     {
@@ -2966,7 +3806,20 @@
         ]
       },
       "plainTitle": "Reform city contracting, end no-bid deals, hire more tax auditors",
-      "forYou": "The school system’s purchasing was overhauled in September 2026, but no citywide change on no-bid contracts or tax auditors has been found."
+      "forYou": "The school system’s purchasing was overhauled in September 2026, but no citywide change on no-bid contracts or tax auditors has been found.",
+      "rule": {
+        "kind": "programme",
+        "kept": "Citywide procurement rules end no-bid contracts and the adopted budget adds tax auditors.",
+        "in_progress": "Procurement changes are made at one agency.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-brings-nyc-public-schools-procurement-into-the-21s",
+          "title": "Mayor Mamdani Brings NYC Public Schools Procurement into the 21st Century, Saving More than $100 Million"
+        },
+        "setOn": "2026-09-10"
+      }
     },
     {
       "id": "block-by-block-200k-homes",
@@ -3009,23 +3862,36 @@
         ]
       },
       "plainTitle": "Build 200,000 new and preserve 200,000 more affordable homes",
-      "forYou": "The housing plan sets targets of 200,000 new and 200,000 preserved affordable homes over the next decade, and the only progress count found is 12,491 homes financed in January to June 2026."
+      "forYou": "The housing plan sets targets of 200,000 new and 200,000 preserved affordable homes over the next decade, and the only progress count found is 12,491 homes financed in January to June 2026.",
+      "rule": {
+        "kind": "target",
+        "kept": "City housing data count 200,000 new and 200,000 preserved affordable homes since the plan was published.",
+        "in_progress": "The plan is published and the City reports homes financed under it.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://data.cityofnewyork.us/Housing-Development/Affordable-Housing-Production-by-Building/hg8x-zxpr",
+          "title": "NYC Open Data: Affordable Housing Production by Building"
+        },
+        "setOn": "2026-08-11"
+      }
     },
     {
       "id": "tax-lien-study-pause",
       "section": "promise",
       "title": "Pause the tax lien sale and study equitable alternatives",
-      "summary": "The mayor said the city would pause the tax lien sale for six months and pursue a full study of how to keep homeowners in their homes while collecting what they owe. No study result or follow-up decision appears in the official releases reviewed.",
+      "summary": "The mayor said the City would pause the tax lien sale for six months and study alternatives. The sale was paused for 2026 and the review finished in November 2026.",
       "topics": [
         "homeowners",
         "taxes"
       ],
-      "status": "in_progress",
+      "status": "kept",
       "dates": {
         "promised": "2026-04-08",
-        "lastUpdated": "2026-06-06"
+        "lastUpdated": "2026-12-21"
       },
-      "rationale": "Six-month pause and full study announced April 2026; a June 2026 remark still refers to the pause, and no study output was found.",
+      "rationale": "The 2026 sale was paused and the six-month review finished; the mayor described its result on November 10, 2026. What the review led to is tracked under the pledge to end the sale.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/04/transcript--mayor-mamdani-joins-rev--sharpton-to-deliver-remarks",
@@ -3044,6 +3910,12 @@
           "title": "Transcript: Mayor Mamdani Appears on MS NOW’s the Weekend",
           "publisher": "Office of the Mayor of New York City",
           "date": "2026-06-06"
+        },
+        {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/transcript--mayor-mamdani-holds-press-conference-to-sign-intro-9",
+          "title": "Transcript: Mayor Mamdani Holds Press Conference to Sign Intro 905-A",
+          "publisher": "NYC Mayor's Office",
+          "date": "2026-11-10"
         }
       ],
       "relatedTo": [
@@ -3059,7 +3931,20 @@
         ]
       },
       "plainTitle": "Pause the tax lien sale and study fairer options",
-      "forYou": "The city said in April 2026 it would pause the tax lien sale for six months and study how to keep homeowners in their homes, but no study result has been found."
+      "forYou": "The city said in April 2026 it would pause the tax lien sale for six months and study how to keep homeowners in their homes, but no study result has been found.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The sale was paused for six months and the City published or announced the result of its review.",
+        "in_progress": "The pause is in effect and the review has not reported.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/transcript--mayor-mamdani-holds-press-conference-to-sign-intro-9",
+          "title": "Transcript: Mayor Mamdani Holds Press Conference to Sign Intro 905-A"
+        },
+        "setOn": "2026-12-21"
+      }
     },
     {
       "id": "rental-ripoff-23-actions",
@@ -3098,7 +3983,20 @@
         ]
       },
       "plainTitle": "Carry out the 23 actions in the Rental Ripoff Report",
-      "forYou": "No implementation of the 23 listed actions is reported yet."
+      "forYou": "No implementation of the 23 listed actions is reported yet.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City reports all 23 actions in the Rental Ripoff Report carried out.",
+        "in_progress": "The report is published and the City reports some actions carried out or under way.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-releases--rental-ripoff-report---outlining-new-act",
+          "title": "Mayor Mamdani Releases \"Rental Ripoff Report,\" Outlining New Actions to Crack Down on Hazardous Housing Violations and Deceptive Landlord Practices"
+        },
+        "setOn": "2026-07-16"
+      }
     },
     {
       "id": "city-backed-housing-insurance",
@@ -3142,7 +4040,20 @@
         ]
       },
       "plainTitle": "City-backed insurance for 100,000 homes by 2030",
-      "forYou": "The city says coverage will begin in 2027, and a request to help design the program was issued in June 2026."
+      "forYou": "The city says coverage will begin in 2027, and a request to help design the program was issued in June 2026.",
+      "rule": {
+        "kind": "target",
+        "kept": "The program reports policies covering 100,000 homes by the end of 2030.",
+        "in_progress": "The program is being designed or has begun writing policies.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/06/mamdani-administration-takes-on-skyrocketing-insurance-costs-wit",
+          "title": "Mamdani Administration Takes on Skyrocketing Insurance Costs with First-of-its-Kind City-Backed Housing Insurance Program"
+        },
+        "setOn": "2026-06-24"
+      }
     },
     {
       "id": "next-stop-50-corridors-20-percent",
@@ -3184,7 +4095,20 @@
         ]
       },
       "plainTitle": "Faster buses on 50 corridors, aiming for 20% faster",
-      "forYou": "Some named bus lane projects are finished, including Flatbush and Madison/Lexington, but the 20% speed target has not been measured yet."
+      "forYou": "Some named bus lane projects are finished, including Flatbush and Madison/Lexington, but the 20% speed target has not been measured yet.",
+      "rule": {
+        "kind": "target",
+        "kept": "Published bus speed data show a 20% gain on the 50 named corridors.",
+        "in_progress": "Corridor projects are being built and speed results are not yet published.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-delivers-faster-buses-on-flatbush-avenue--laying-g",
+          "title": "Mayor Mamdani Delivers Faster Buses on Flatbush Avenue, Laying Groundwork for City’s First Bus Rapid Transit Corridor"
+        },
+        "setOn": "2026-11-17"
+      }
     },
     {
       "id": "flatbush-brt-by-2030",
@@ -3226,7 +4150,20 @@
         ]
       },
       "plainTitle": "Rapid bus route on Flatbush Avenue by 2030",
-      "forYou": "The November 2026 Flatbush Avenue redesign is described as the first step, but the full rapid bus service is not yet built."
+      "forYou": "The November 2026 Flatbush Avenue redesign is described as the first step, but the full rapid bus service is not yet built.",
+      "rule": {
+        "kind": "programme",
+        "kept": "Bus rapid transit service runs on Flatbush Avenue by the end of 2030.",
+        "in_progress": "Bus lanes or other first phases on Flatbush Avenue are built.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-delivers-faster-buses-on-flatbush-avenue--laying-g",
+          "title": "Mayor Mamdani Delivers Faster Buses on Flatbush Avenue, Laying Groundwork for City’s First Bus Rapid Transit Corridor"
+        },
+        "setOn": "2026-11-17"
+      }
     },
     {
       "id": "nycha-30mw-rooftop-solar",
@@ -3269,7 +4206,20 @@
         ]
       },
       "plainTitle": "Rooftop solar goal of 30 megawatts over five years",
-      "forYou": "The agenda sets a target of 30 megawatts of rooftop solar over five years, but no installed amount is reported."
+      "forYou": "The agenda sets a target of 30 megawatts of rooftop solar over five years, but no installed amount is reported.",
+      "rule": {
+        "kind": "target",
+        "kept": "NYCHA reports 30 megawatts of rooftop solar installed.",
+        "in_progress": "The target is published and NYCHA reports some capacity installed or under contract.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/04/on-earth-day--mamdani-administration-releases-nycha-sustainabili",
+          "title": "On Earth Day, Mamdani Administration Releases NYCHA Sustainability Agenda and Marks Environmental Progress Across City Government"
+        },
+        "setOn": "2026-04-22"
+      }
     },
     {
       "id": "coastline-roadmap-520-miles",
@@ -3305,7 +4255,20 @@
         ]
       },
       "plainTitle": "Plan to protect all 520 miles of the city’s coastline",
-      "forYou": "Funding for studies that include a roadmap for the 520 miles of coastline was announced in July 2026, but no roadmap has been published in the releases reviewed."
+      "forYou": "Funding for studies that include a roadmap for the 520 miles of coastline was announced in July 2026, but no roadmap has been published in the releases reviewed.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City publishes the roadmap for all 520 miles of coastline.",
+        "in_progress": "The study that will produce the roadmap is funded.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-announces-major-expansion-of-the-bureau-of-coastal",
+          "title": "Mayor Mamdani Announces Major Expansion of the Bureau of Coastal Resilience to Protect City from Future Storm Surges and Coastal Flooding Events"
+        },
+        "setOn": "2026-07-24"
+      }
     },
     {
       "id": "heat-worker-eo-deadlines",
@@ -3342,7 +4305,20 @@
         ]
       },
       "plainTitle": "Deadlines for protecting workers from heat",
-      "forYou": "An order sets deadlines for guidance, heat illness prevention plans and construction-site heat rules, with several due by March 1, 2027."
+      "forYou": "An order sets deadlines for guidance, heat illness prevention plans and construction-site heat rules, with several due by March 1, 2027.",
+      "rule": {
+        "kind": "order",
+        "kept": "Every deadline in the June 22, 2026 worker heat order has a published result, the last being March 1, 2027.",
+        "in_progress": "The order is in effect and deadlines are still ahead.",
+        "stalled": "A deadline in the order passes with no published result.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-signs-executive-order-protecting-workers-from-extr",
+          "title": "Mayor Mamdani Signs Executive Order Protecting Workers from Extreme Heat"
+        },
+        "setOn": "2026-06-22"
+      }
     },
     {
       "id": "eo13-audit-and-protocols",
@@ -3392,7 +4368,20 @@
         ]
       },
       "plainTitle": "Audit how city agencies deal with federal immigration authorities",
-      "forYou": "Audit findings were released May 22, 2026, with changes to be implemented in the coming months."
+      "forYou": "Audit findings were released May 22, 2026, with changes to be implemented in the coming months.",
+      "rule": {
+        "kind": "order",
+        "kept": "The audit under Executive Order 13 is published and agencies report the new protocols and training in place.",
+        "in_progress": "The audit is published and the protocol changes are not yet reported complete.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-releases-executive-order-13-report-of-audit-findin",
+          "title": "Mayor Mamdani Releases Executive Order 13 Report of Audit Findings and Recommendations"
+        },
+        "setOn": "2026-05-22"
+      }
     },
     {
       "id": "close-rikers-by-2032",
@@ -3438,7 +4427,20 @@
         ]
       },
       "plainTitle": "Four borough jails by 2032 to close Rikers",
-      "forYou": "The plan commits to four borough-based jails by the end of 2032, starting with Brooklyn in 2029, but Rikers is not yet closed."
+      "forYou": "The plan commits to four borough-based jails by the end of 2032, starting with Brooklyn in 2029, but Rikers is not yet closed.",
+      "rule": {
+        "kind": "programme",
+        "kept": "All four borough jails are open and Rikers Island holds no one, by the end of 2032.",
+        "in_progress": "A dated plan is published and jail construction is under way.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani-permanently-closes-a-rikers-facility--marking-a-ma",
+          "title": "Mayor Mamdani Permanently Closes a Rikers Facility, Marking a Major Milestone Toward Closing the Jail Complex"
+        },
+        "setOn": "2026-11-20"
+      }
     },
     {
       "id": "jail-shift-and-commingling-plan",
@@ -3472,7 +4474,20 @@
         ]
       },
       "plainTitle": "End 12-hour shifts for jail staff",
-      "forYou": "The plan committed to ending 12-hour shifts for correctional staff by spring 2026, but no evidence shows that change was completed."
+      "forYou": "The plan committed to ending 12-hour shifts for correctional staff by spring 2026, but no evidence shows that change was completed.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The Department of Correction reports 12-hour shifts ended and publishes its plan to end commingling by summer 2027.",
+        "in_progress": "The 12-hour pilot is ended or ending and the commingling plan is not yet due.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/02/mayor-mamdani-provides-update-on-action-plan-for-jails--migrant-",
+          "title": "Mayor Mamdani Provides Update on Action Plan for Jails, Migrant Shelters"
+        },
+        "setOn": "2026-02-19"
+      }
     },
     {
       "id": "use-of-force-review",
@@ -3507,7 +4522,20 @@
         ]
       },
       "plainTitle": "Review how police use force",
-      "forYou": "The mayor directed the police to review their use-of-force policies, with community engagement over the coming months, and no completed review has been found."
+      "forYou": "The mayor directed the police to review their use-of-force policies, with community engagement over the coming months, and no completed review has been found.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The NYPD use-of-force review is published.",
+        "in_progress": "The review is ordered and under way.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-directs-first-comprehensive-review-of-nypd-use-of-",
+          "title": "Mayor Mamdani Directs First Comprehensive Review of NYPD Use of Force in a Decade, Announces New Accountability Reforms"
+        },
+        "setOn": "2026-10-12"
+      }
     },
     {
       "id": "outposted-therapeutic-beds-236",
@@ -3548,7 +4576,20 @@
         ]
       },
       "plainTitle": "Add 236 more therapeutic housing beds in Brooklyn and the Bronx",
-      "forYou": "The first 104-bed unit opened at Bellevue in April 2026 and 236 more beds are committed in Brooklyn and the Bronx, but no further units are confirmed open."
+      "forYou": "The first 104-bed unit opened at Bellevue in April 2026 and 236 more beds are committed in Brooklyn and the Bronx, but no further units are confirmed open.",
+      "rule": {
+        "kind": "target",
+        "kept": "All 340 outposted therapeutic beds are reported open.",
+        "in_progress": "The first unit is open and the others are planned.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-announces-opening-of-first-of-its-kind-outposted-t",
+          "title": "Mayor Mamdani Announces Opening of First-of-Its-Kind Outposted Therapeutic Housing Unit as Part of Plan to Close Rikers Island"
+        },
+        "setOn": "2026-11-20"
+      }
     },
     {
       "id": "promise-2k-citywide-by-year-four",
@@ -3591,7 +4632,21 @@
         ]
       },
       "plainTitle": "Offer 2-K to all interested families by year four",
-      "forYou": "First 2-K offers went out in August 2026, but citywide access is not yet reached."
+      "forYou": "First 2-K offers went out in August 2026, but citywide access is not yet reached.",
+      "rule": {
+        "kind": "programme",
+        "kept": "Free 2-K has a seat for every family that applies, in all 32 districts, by the 2029 school year.",
+        "in_progress": "2-K is open in some districts.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/08/mayor-mamdani-and-governor-hochul-extend-2-k-offers-to-more-than",
+          "title": "Mayor Mamdani and Governor Hochul Extend 2-K Offers to More Than 2,000 Children, Announce More Than 5,700 Applications Submitted"
+        },
+        "setOn": "2026-08-04",
+        "needsState": "The program is funded with New York State."
+      }
     },
     {
       "id": "promise-libraries-0-5-percent",
@@ -3628,7 +4683,20 @@
         ]
       },
       "plainTitle": "Reach half a percent of the budget for libraries",
-      "forYou": "Library funding is just under 0.5% of the budget, so the benchmark is not reached yet."
+      "forYou": "Library funding is just under 0.5% of the budget, so the benchmark is not reached yet.",
+      "rule": {
+        "kind": "budget",
+        "kept": "Library funding is at least 0.5% of the adopted City budget.",
+        "in_progress": "The mayor has committed to the benchmark and funding is still under 0.5%.",
+        "stalled": "It was proposed and the adopted budget left it out.",
+        "broken": "An adopted budget cuts this funding below where it stood when the term began.",
+        "not_started": "No City budget document proposes it.",
+        "source": {
+          "url": "https://www.nyc.gov/site/omb/publications/publications.page",
+          "title": "NYC Office of Management and Budget: budget publications"
+        },
+        "setOn": "2026-05-15"
+      }
     },
     {
       "id": "promise-15-mph-school-zones",
@@ -3672,7 +4740,20 @@
         ]
       },
       "plainTitle": "15 MPH limits at every eligible school by end of first term",
-      "forYou": "Hundreds of new school slow zones were announced by September 9, 2026, but not all eligible schools are covered yet."
+      "forYou": "Hundreds of new school slow zones were announced by September 9, 2026, but not all eligible schools are covered yet.",
+      "rule": {
+        "kind": "target",
+        "kept": "The City reports a 15 MPH limit at every eligible K-12 school by December 31, 2029.",
+        "in_progress": "Zones are being added and the City reports only some schools covered.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-puts-kids-first-with-hundreds-of-new-15-mph-slow-z",
+          "title": "Mayor Mamdani Puts Kids First with Hundreds of New 15 MPH Slow Zones, Safer Streets Across NYC"
+        },
+        "setOn": "2026-09-09"
+      }
     },
     {
       "id": "promise-hire-1000-teachers",
@@ -3716,7 +4797,20 @@
         ]
       },
       "plainTitle": "Hire 1,000 more teachers to meet class size rules",
-      "forYou": "The budget includes a $244 million teacher hiring investment, but no hiring headcount has been confirmed."
+      "forYou": "The budget includes a $244 million teacher hiring investment, but no hiring headcount has been confirmed.",
+      "rule": {
+        "kind": "target",
+        "kept": "The City reports 1,000 added teachers hired for the class size mandate.",
+        "in_progress": "Funding for the hires is in the budget and no headcount is published.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-announces-nyc-public-schools-surpass-state-class-s",
+          "title": "Mayor Mamdani Announces NYC Public Schools Surpass State Class Size Compliance Target"
+        },
+        "setOn": "2026-11-13"
+      }
     },
     {
       "id": "promise-3k-more-districts",
@@ -3754,7 +4848,20 @@
         ]
       },
       "plainTitle": "More 3-K seats in over half of school districts",
-      "forYou": "Over 1,000 3-K seats were announced to open in the fall, but they are not yet confirmed as open."
+      "forYou": "Over 1,000 3-K seats were announced to open in the fall, but they are not yet confirmed as open.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City reports new 3-K seats open in more than half of the 32 school districts.",
+        "in_progress": "New seats are announced and the City has not reported them open.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news",
+          "title": "Office of the Mayor: official releases and executive orders"
+        },
+        "setOn": "2026-03-10"
+      }
     },
     {
       "id": "grocery-store-every-borough",
@@ -3801,7 +4908,20 @@
         ]
       },
       "plainTitle": "Open a city grocery store in every borough by end of first term",
-      "forYou": "Two of five sites have been named and a request for an operator has been issued, but no store is open yet and the first is set to open in late 2027."
+      "forYou": "Two of five sites have been named and a request for an operator has been issued, but no store is open yet and the first is set to open in late 2027.",
+      "rule": {
+        "kind": "target",
+        "kept": "A City-owned grocery store is open in each of the five boroughs by December 31, 2029.",
+        "in_progress": "Sites are named or stores are being built in some boroughs.",
+        "stalled": "The reported number has not moved for 12 months, or a stated deadline passed with the target unmet.",
+        "broken": "The target is lowered or dropped in an official statement.",
+        "not_started": "No plan or count has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-unveils-30--discount---including-all-produce--all-",
+          "title": "Mayor Mamdani Unveils 30% Discount — Including All Produce, All Meat and Key Pantry Staples — at New Municipal Grocery Stores"
+        },
+        "setOn": "2026-07-27"
+      }
     },
     {
       "id": "grocery-30-percent-discount",
@@ -3836,7 +4956,20 @@
         ]
       },
       "plainTitle": "30% lower prices on basic groceries at city stores",
-      "forYou": "The city says a basket of fresh produce, meat, seafood and about 20 staple categories will cost 30% less at its stores for all shoppers, but the stores are not open yet."
+      "forYou": "The city says a basket of fresh produce, meat, seafood and about 20 staple categories will cost 30% less at its stores for all shoppers, but the stores are not open yet.",
+      "rule": {
+        "kind": "programme",
+        "kept": "A City-owned store is open and publishes basket prices 30% under a stated benchmark.",
+        "in_progress": "A store is open and no price comparison is published.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No store is open, so no price can be compared.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-unveils-30--discount---including-all-produce--all-",
+          "title": "Mayor Mamdani Unveils 30% Discount — Including All Produce, All Meat and Key Pantry Staples — at New Municipal Grocery Stores"
+        },
+        "setOn": "2026-07-27"
+      }
     },
     {
       "id": "all-in-pricing-rule",
@@ -3849,15 +4982,20 @@
       "status": "in_progress",
       "dates": {
         "promised": "2026-07-10",
-        "lastUpdated": "2026-07-10"
+        "lastUpdated": "2026-12-21"
       },
-      "rationale": "Rule proposed Jul 10, 2026; no final adoption found in the official releases reviewed.",
+      "rationale": "Rule proposed July 8, 2026, hearing held August 7. The City’s rules site still listed it as Proposed on December 21, 2026.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-announces-landmark--click-to-cancel--consumer-prot",
           "title": "Mayor Mamdani Announces Landmark \"Click-To-Cancel\" Consumer Protection Rules to Ban Subscription Traps and Junk Fees",
           "publisher": "Office of the Mayor of New York City",
           "date": "2026-07-10"
+        },
+        {
+          "url": "https://rules.cityofnewyork.us/rule/junk-fees/",
+          "title": "Junk Fees (rule page)",
+          "publisher": "NYC Rules"
         }
       ],
       "relatedTo": [
@@ -3871,29 +5009,59 @@
         ]
       },
       "plainTitle": "Rule requiring all-in prices with no hidden fees",
-      "forYou": "A rule requiring all-in prices and banning hidden junk fees was proposed in July 2026, but no final adoption has been found."
+      "forYou": "A rule requiring all-in prices and banning hidden junk fees was proposed in July 2026, but no final adoption has been found.",
+      "rule": {
+        "kind": "order",
+        "kept": "The citywide all-in pricing rule is adopted. The City’s rules site lists its status as Adopted.",
+        "in_progress": "The rule is proposed. The rules site lists its status as Proposed.",
+        "stalled": "It was announced or proposed and no final order or rule has followed within 12 months.",
+        "broken": "The order or rule is revoked, or the pledge is dropped in an official statement.",
+        "not_started": "No order or proposed rule on this has been published.",
+        "source": {
+          "url": "https://rules.cityofnewyork.us/rule/junk-fees/",
+          "title": "NYC Rules: Junk Fees rule page"
+        },
+        "setOn": "2026-12-21"
+      },
+      "criteria": {
+        "metric": "rule-status-proposed",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "whenFound": "in_progress",
+        "params": {
+          "phrase": "Rule status : Proposed"
+        },
+        "evidenceUrl": "https://rules.cityofnewyork.us/rule/junk-fees/",
+        "cadence": "monthly"
+      }
     },
     {
       "id": "power-act",
       "section": "promise",
       "title": "Introduce the POWER Act letting New Yorkers sue predatory companies",
-      "summary": "The mayor announced plans to introduce the POWER Act, a bill to let workers, consumers, small businesses and nonprofits sue companies for unfair practices rather than relying only on City agencies.",
+      "summary": "The mayor said he would introduce the POWER Act, a bill to let workers, consumers, small businesses and nonprofits sue companies for unfair practices. It was introduced in the Council on October 8, 2026.",
       "topics": [
         "consumer-protection",
         "labor"
       ],
-      "status": "not_started",
+      "status": "kept",
       "dates": {
         "promised": "2026-10-06",
-        "lastUpdated": "2026-10-06"
+        "lastUpdated": "2026-12-21"
       },
-      "rationale": "Planned introduction announced Oct 6, 2026; no introduced bill found in the official releases reviewed.",
+      "rationale": "The POWER Act was introduced in the City Council as Int 1105-2026 on October 8, 2026. It is in committee; passing it is a separate matter.",
       "sources": [
         {
           "url": "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-to-introduce-power-act-allowing-new-yorkers-to-sue",
           "title": "Mayor Mamdani to Introduce POWER Act Allowing New Yorkers to Sue Predatory Corporations for Unfair Business Practices",
           "publisher": "Office of the Mayor of New York City",
           "date": "2026-10-06"
+        },
+        {
+          "url": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=8281387&GUID=0ED7DA7E-2B4A-4223-B0AF-BB232C59035C",
+          "title": "Int 1105-2026",
+          "publisher": "New York City Council",
+          "date": "2026-10-08"
         }
       ],
       "relatedTo": [
@@ -3907,7 +5075,30 @@
         ]
       },
       "plainTitle": "Let New Yorkers sue companies for unfair practices",
-      "forYou": "The mayor announced plans for a bill letting workers, consumers, small businesses and nonprofits sue companies for unfair practices, but no bill has been introduced yet."
+      "forYou": "The mayor announced plans for a bill letting workers, consumers, small businesses and nonprofits sue companies for unfair practices, but no bill has been introduced yet.",
+      "rule": {
+        "kind": "law",
+        "kept": "The POWER Act is introduced in the City Council and has a bill number.",
+        "in_progress": "The bill is announced and not yet introduced.",
+        "stalled": "It was announced and no bill was introduced within 12 months.",
+        "broken": "The mayor vetoes the bill, or says in an official statement that the pledge is dropped.",
+        "not_started": "No bill has been announced.",
+        "source": {
+          "url": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=8281387&GUID=0ED7DA7E-2B4A-4223-B0AF-BB232C59035C",
+          "title": "NYC Council: Int 1105-2026"
+        },
+        "setOn": "2026-12-21"
+      },
+      "criteria": {
+        "metric": "bill-introduced",
+        "source": "nycgov-page",
+        "kind": "exists",
+        "params": {
+          "phrase": "Int 1105-2026"
+        },
+        "evidenceUrl": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=8281387&GUID=0ED7DA7E-2B4A-4223-B0AF-BB232C59035C",
+        "cadence": "yearly"
+      }
     },
     {
       "id": "open-small-business-reforms",
@@ -3955,7 +5146,20 @@
         ]
       },
       "plainTitle": "Carry out 50+ reforms to cut small business red tape",
-      "forYou": "More than 50 reforms to cut outdated permits, paperwork and fines for small businesses were announced, and an executive order put some in place at once."
+      "forYou": "More than 50 reforms to cut outdated permits, paperwork and fines for small businesses were announced, and an executive order put some in place at once.",
+      "rule": {
+        "kind": "programme",
+        "kept": "The City reports all of the 50-plus OPEN for Small Business reforms in effect.",
+        "in_progress": "Some reforms are in effect by order and the rest are pending.",
+        "stalled": "A plan or first step was published and nothing further has been published for 12 months, or a stated deadline passed with no record that it was met.",
+        "broken": "The program is cancelled, or the pledge is dropped or reversed in an official statement.",
+        "not_started": "No plan, funding or launch has been published.",
+        "source": {
+          "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-takes-aim-at-red-tape--delivers-one-on-one-support",
+          "title": "Mayor Mamdani Takes Aim at Red Tape, Delivers One-on-One Support for More Than 3,000 Small Businesses"
+        },
+        "setOn": "2026-11-05"
+      }
     },
     {
       "id": "executive-order-03-tenant-office",
