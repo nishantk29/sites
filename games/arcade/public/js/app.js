@@ -1,0 +1,321 @@
+// Arcade shell: the home grid, one setup step per game, the play screen, and the offline status line.
+// Games live in js/games/<id>.js and are listed once in js/registry.js. Everything is saved on this device only.
+import { homeHtml } from './home.js';
+import { savedGame, backStack, guardLeave, mountMenu } from './play.js';
+import { GAMES, byId } from './registry.js';
+import { db, makeAudio, createLoop, calmMotion, levelProgress, LEVELS, W, H } from './engine.js';
+
+const app = document.getElementById('app');
+const saved = savedGame({ key: 'arcade', version: 1, maxAgeMs: 365 * 24 * 3600 * 1000 });
+const audio = makeAudio();
+const fmt = (n) => Number(n).toLocaleString('en-US');
+
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat().filter((x) => x != null));
+  return el;
+};
+const svg = (html) => { const s = document.createElement('span'); s.className = 'ar-emblem__svg'; s.innerHTML = html; return s; };
+
+let run = null; // { def, mod, g, loop, opts, state: 'ready' | 'playing' | 'paused' | 'over', canvas, ctx, overlay }
+let updateWaiting = null;
+
+const stack = backStack({ onBack: () => { leaveRun(); show('home'); } });
+const toHome = () => { leaveRun(); stack.reset(); show('home'); };
+guardLeave({ inProgress: () => !!run && (run.state === 'playing' || run.state === 'paused'), goHome: toHome });
+const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { home: 'Arcade home', newRound: 'Restart', end: 'Quit game' } };
+
+function leaveRun() {
+  if (run) { run.loop?.stop(); removeEventListener('keydown', run.onKey); removeEventListener('keyup', run.onKeyUp); }
+  run = null;
+  document.documentElement.classList.remove('is-playing');
+}
+
+function home() {
+  const last = saved.load()?.last;
+  const status = h('p', { class: 'ar-status', id: 'ar-status', role: 'status' }, 'Checking what is saved on this device…');
+  const grid = h('ul', { class: 'ar-grid' }, ...GAMES.map((d) => {
+    const best = db.best(d.id);
+    const lp = d.levels ? levelProgress(db, d.id) : null;
+    const stars = lp ? Object.values(lp.get().stars).reduce((a, b) => a + b, 0) : 0;
+    return h('li', { class: 'ar-tile', style: `--tile:${d.accent}` },
+      h('div', { class: 'ar-tile__top' }, h('span', { class: 'ar-emblem', 'aria-hidden': 'true' }, svg(d.emblem)),
+        h('div', {}, h('h2', { class: 'ar-tile__name' }, d.name), h('p', { class: 'ar-tile__tag' }, d.tag))),
+      h('p', { class: 'ar-tile__best' }, lp ? (stars ? `Level ${lp.unlocked()} of ${LEVELS} · ${stars} stars` : `${LEVELS} levels`) : best ? `Best ${fmt(best)}` : 'No score yet', last === d.id ? ' · Last played' : ''),
+      h('button', { type: 'button', class: 'f-btn f-btn--primary', 'data-play': d.id, onclick: () => openGame(d.id) }, `Play ${d.name}`),
+      h('details', { class: 'ar-how' }, h('summary', {}, 'How to play'), h('div', { 'data-how': d.id })));
+  }));
+  const lastDef = byId(last) || GAMES[0];
+  const hero = document.adoptNode(new DOMParser().parseFromString(homeHtml({
+    title: 'Arcade',
+    tagline: 'Original arcade games. Saved on this device, so they play with no signal.',
+    players: '',
+    primary: { label: `${last ? 'Continue with' : 'Play'} ${lastDef.name}`, act: 'continue' },
+  }), 'text/html').body.firstElementChild);
+  hero.querySelector('[data-act="continue"]').addEventListener('click', () => openGame(lastDef.id));
+  hero.querySelector('.f-home__actions').after(status, h('div', { class: 'ar-update', id: 'ar-update', hidden: true }));
+  const main = h('div', { class: 'ar-home' }, hero, grid);
+  main.querySelectorAll('details.ar-how').forEach((d) => d.addEventListener('toggle', async () => {
+    const box = d.querySelector('[data-how]');
+    if (!d.open || box.childElementCount) return;
+    const mod = await byId(box.dataset.how).load();
+    box.append(h('ol', { class: 'f-rules' }, ...mod.meta.how.map((t) => h('li', {}, t))));
+  }));
+  return main;
+}
+
+async function openGame(id) {
+  const def = byId(id);
+  if (!def) return show('home');
+  let mod;
+  try { mod = await def.load(); } catch { alert('This game is not saved on this device yet. Connect once to save it.'); return; }
+  leaveRun();
+  const opts = {};
+  for (const o of mod.meta.options || []) opts[o.key] = db.get(`opt:${id}:${o.key}`, o.def);
+  run = { def, mod, opts, state: 'ready', g: null, loop: null };
+  if (mod.meta.levels) { run.prog = levelProgress(db, id); run.level = run.prog.last(); }
+  stack.push('game');
+  saved.save({ last: id });
+  draw();
+}
+const keyFor = (r) => (r.mod.meta.scoreKey ? r.mod.meta.scoreKey(r.opts) : r.def.id);
+// home shows the best across a game's modes
+const bestAny = (d) => db.best(d.id);
+
+function draw() {
+  const { def, mod } = run;
+  document.documentElement.classList.add('is-playing');
+  const stats = h('p', { class: 'ar-stats' }, h('span', { id: 'ar-score' }, 'Score 0'), h('span', { id: 'ar-best' }, ''), h('span', { id: 'ar-info' }, ''));
+  const canvas = h('canvas', { class: 'ar-canvas', width: W, height: H, 'aria-label': `${def.name} playfield` });
+  const overlay = h('div', { class: 'ar-overlay' });
+  const stage = h('div', { class: 'ar-stage' }, canvas, overlay);
+  const bar = h('div', { class: 'ar-bar f-playbar' },
+    h('button', { type: 'button', class: 'f-btn f-btn--secondary ar-mini', id: 'ar-pause', onclick: () => pause() }, 'Pause'),
+    h('button', { type: 'button', class: 'f-btn f-btn--secondary ar-mini', id: 'ar-sound', 'aria-pressed': String(audio.on), onclick: (e) => { const on = audio.toggle(); e.currentTarget.setAttribute('aria-pressed', String(on)); e.currentTarget.textContent = on ? 'Sound on' : 'Sound off'; } }, audio.on ? 'Sound on' : 'Sound off'));
+  const pad = h('div', { class: 'ar-pad', style: `--n:${(mod.meta.buttons.length > 4 ? 3 : mod.meta.buttons.length)}` },
+    ...mod.meta.buttons.map((b) => {
+      const el = h('button', { type: 'button', class: 'f-btn f-btn--secondary ar-key', 'data-act': b.act }, b.label);
+      const press = (down) => (e) => { e.preventDefault(); if (run?.state === 'playing') run.g.act(b.act, down); };
+      el.addEventListener('pointerdown', press(true)); el.addEventListener('pointerup', press(false));
+      el.addEventListener('pointercancel', press(false)); el.addEventListener('pointerleave', press(false));
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+      return el;
+    }));
+  app.replaceChildren(h('main', { class: 'ar-game', id: 'main', style: `--tile:${def.accent}` }, stats, stage, pad, bar));
+  mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: run?.state === 'playing' || run?.state === 'paused', roundOver: true }),
+    on: { home: toHome, newRound: () => begin(), help: () => pause(), end: toHome } });
+  bar.querySelector('.f-menu-btn')?.addEventListener('click', () => pause());
+  Object.assign(run, { canvas, ctx: canvas.getContext('2d'), overlay });
+  fit();
+  bindInput(canvas);
+  ready();
+}
+
+function fit() {
+  const stage = run?.canvas?.parentElement;
+  if (!stage) return;
+  const s = Math.min(stage.clientWidth / W, stage.clientHeight / H);
+  if (!(s > 0)) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  run.canvas.style.width = Math.floor(W * s) + 'px'; run.canvas.style.height = Math.floor(H * s) + 'px';
+  run.canvas.width = Math.round(W * s * dpr); run.canvas.height = Math.round(H * s * dpr);
+  run.ctx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0);
+  paintOnce();
+}
+addEventListener('resize', fit);
+addEventListener('orientationchange', () => setTimeout(fit, 150));
+
+function paintOnce() { if (run?.g) run.g.draw(run.ctx); else if (run) { run.ctx.fillStyle = '#1B1A17'; run.ctx.fillRect(0, 0, W, H); } }
+const panel = (...kids) => h('div', { class: 'ar-panel' }, ...kids);
+function setOverlay(...kids) { run.overlay.replaceChildren(...kids); run.overlay.hidden = kids.length === 0; }
+const howList = () => h('ol', { class: 'f-rules ar-rules' }, ...run.mod.meta.how.map((t) => h('li', {}, t)));
+
+function ready() {
+  const { def, mod } = run;
+  run.state = 'ready';
+  const bestEl = h('p', { class: 'ar-panel__best' });
+  const setBest = () => { const b = db.best(keyFor(run)); bestEl.textContent = b ? `Best ${fmt(b)}` : 'No score yet'; };
+  const rows = (mod.meta.options || []).map((o) => {
+    const group = h('div', { class: 'ar-chips', role: 'radiogroup', 'aria-label': o.label });
+    for (const c of o.choices) {
+      const b = h('button', { type: 'button', role: 'radio', class: 'ar-chip', 'aria-checked': String(run.opts[o.key] === c.v) }, c.label);
+      b.addEventListener('click', () => { run.opts[o.key] = c.v; db.set(`opt:${def.id}:${o.key}`, c.v); group.querySelectorAll('.ar-chip').forEach((x) => x.setAttribute('aria-checked', String(x === b))); setBest(); });
+      group.append(b);
+    }
+    return h('div', { class: 'ar-opt' }, h('p', { class: 'ar-opt__label' }, o.label), group);
+  });
+  setBest();
+  const lv = run.prog;
+  if (lv) bestEl.textContent = `Level ${run.level} of ${LEVELS}${lv.get().best[run.level] ? ` · best ${fmt(lv.get().best[run.level])}` : ''}`;
+  setOverlay(panel(h('h1', { class: 'ar-panel__title' }, def.name), ...rows, bestEl, howList(),
+    h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-start', onclick: begin }, lv ? (lv.get().stars[1] || run.level > 1 ? `Continue: level ${run.level}` : 'Play level 1') : 'Play'),
+    lv ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', id: 'ar-levels', onclick: () => levelSelect(Math.ceil(run.level / 30) - 1) }, 'Choose level') : null));
+  document.getElementById('ar-score').textContent = 'Score 0';
+  document.getElementById('ar-best').textContent = ''; document.getElementById('ar-info').textContent = '';
+  run.g = null; paintOnce();
+}
+
+function begin() {
+  const { mod, def } = run;
+  run.loop?.stop();
+  const key = keyFor(run);
+  run.g = mod.create({ opts: run.opts, level: run.level, sfx: audio, calm: calmMotion(), best: run.prog ? (run.prog.get().best[run.level] || 0) : db.best(key) });
+  if (run.prog) run.prog.setLast(run.level);
+  run.state = 'playing';
+  setOverlay();
+  const g = run.g;
+  const hud = () => {
+    document.getElementById('ar-score').textContent = `Score ${fmt(g.score)}`;
+    document.getElementById('ar-best').textContent = `Best ${fmt(Math.max(g.best, g.score))}`;
+    document.getElementById('ar-info').textContent = g.info ? g.info() : '';
+  };
+  let lastScore = -1, n = 0;
+  run.loop = createLoop({
+    step: () => g.step(),
+    draw: () => { g.draw(run.ctx); if (g.score !== lastScore || ++n % 10 === 0) { lastScore = g.score; hud(); } if (g.over && run.state === 'playing') finish(); },
+  });
+  hud(); run.loop.start(); saved.save({ last: def.id });
+}
+
+function finish() {
+  run.state = 'over'; run.loop.stop();
+  const g = run.g, key = keyFor(run);
+  g.draw(run.ctx);
+  if (run.prog) {
+    const n = run.level, was = run.prog.get().best[n] || 0;
+    if (g.cleared) run.prog.record(n, g.stars, g.score);
+    const stars = '★'.repeat(g.stars || 0) + '☆'.repeat(3 - (g.stars || 0));
+    const next = () => { run.level = Math.min(n + 1, LEVELS); ready(); };
+    setOverlay(panel(h('h2', { class: 'ar-panel__title' }, g.cleared ? `Level ${n} cleared` : `Level ${n} failed`),
+      g.cleared ? h('p', { class: 'ar-panel__stars', 'aria-label': `${g.stars} of 3 stars` }, stars) : null,
+      h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, g.cleared && g.score > was ? 'New best for this level' : `Level best ${fmt(Math.max(was, g.score))}`),
+      g.cleared && n < LEVELS ? h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-next', onclick: next }, `Next level ${n + 1}`) : null,
+      h('button', { type: 'button', class: `f-btn f-btn--${g.cleared ? 'secondary' : 'primary'}`, id: 'ar-again', onclick: begin }, g.cleared ? 'Replay' : 'Try again'),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(Math.floor((n - 1) / 30)) }, 'Choose level'),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Back to the arcade'), updateWaiting ? updateBar() : null));
+    return;
+  }
+  const record = db.submit(key, g.score);
+  const d = run.def; if (g.score > db.best(d.id)) db.set('best:' + d.id, g.score);
+  setOverlay(panel(h('h2', { class: 'ar-panel__title' }, g.won === true ? 'You win' : g.won === false ? 'You lose' : 'Game over'),
+    h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, record ? 'New best score' : `Best ${fmt(db.best(key))}`),
+    h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-again', onclick: ready }, 'Play again'),
+    h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Back to the arcade'), updateWaiting ? updateBar() : null));
+}
+
+// The level map: 30 levels a page in a 5-wide grid. Cleared levels show stars; the next level is open; the rest are locked.
+function levelSelect(page = 0) {
+  const prog = run.prog, p = prog.get(), open = prog.unlocked(), pages = Math.ceil(LEVELS / 30);
+  page = Math.max(0, Math.min(pages - 1, page));
+  const cells = [];
+  for (let n = page * 30 + 1; n <= Math.min(LEVELS, page * 30 + 30); n++) {
+    const locked = n > open, st = p.stars[n] || 0;
+    const b = h('button', { type: 'button', class: 'ar-lv', 'data-level': n, disabled: locked, 'aria-label': locked ? `Level ${n}, locked` : `Level ${n}${st ? `, ${st} stars` : ''}`, 'data-state': locked ? 'locked' : st ? 'done' : 'open' },
+      h('span', { class: 'ar-lv__n' }, String(n)), h('span', { class: 'ar-lv__s', 'aria-hidden': 'true' }, locked ? '·' : '★'.repeat(st) || '–'));
+    b.addEventListener('click', () => { run.level = n; ready(); });
+    cells.push(h('li', {}, b));
+  }
+  setOverlay(panel(h('h2', { class: 'ar-panel__title' }, 'Levels'), h('p', { class: 'ar-panel__best' }, `${Math.min(open, LEVELS)} open of ${LEVELS}`),
+    h('ul', { class: 'ar-lvgrid' }, ...cells),
+    h('div', { class: 'ar-pager' },
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', disabled: page === 0, onclick: () => levelSelect(page - 1) }, 'Back'),
+      h('span', { class: 'ar-pager__n' }, `${page * 30 + 1}-${Math.min(LEVELS, page * 30 + 30)}`),
+      h('button', { type: 'button', class: 'f-btn f-btn--secondary', disabled: page === pages - 1, onclick: () => levelSelect(page + 1) }, 'More')),
+    h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: ready }, `Play level ${run.level}`)));
+}
+
+function pause() {
+  if (!run || run.state !== 'playing') return;
+  run.state = 'paused'; run.loop.stop(); run.g.draw(run.ctx);
+  setOverlay(panel(h('h2', { class: 'ar-panel__title' }, 'Paused'), howList(),
+    h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-resume', onclick: resume }, 'Resume'),
+    h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Quit to the arcade')));
+}
+function resume() { if (run?.state === 'paused') { run.state = 'playing'; setOverlay(); run.loop.start(); } }
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+addEventListener('blur', () => pause());
+
+function bindInput(canvas) {
+  const map = {};
+  for (const [act, keys] of Object.entries(run.mod.meta.keys)) for (const k of keys) map[k.toLowerCase()] = act;
+  run.onKey = (e) => {
+    if (!run) return;
+    if (e.key === 'Escape' || e.key.toLowerCase() === 'p') { if (run.state === 'playing') pause(); else resume(); return; }
+    const act = map[e.key.toLowerCase()];
+    if (!act || run.state !== 'playing' || e.repeat) return;
+    if (e.target.closest?.('button') && e.key === ' ') return;
+    e.preventDefault(); run.g.act(act, true);
+  };
+  run.onKeyUp = (e) => { const act = map[e.key.toLowerCase()]; if (act && run?.state === 'playing') run.g.act(act, false); };
+  addEventListener('keydown', run.onKey); addEventListener('keyup', run.onKeyUp);
+  const pos = (e) => { const r = canvas.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H]; };
+  let down = false;
+  const send = (phase) => (e) => {
+    if (!run || run.state !== 'playing') return;
+    if (phase === 'down') { down = true; canvas.setPointerCapture?.(e.pointerId); } else if (!down) return;
+    if (phase === 'up') down = false;
+    const [x, y] = pos(e); run.g.pointer?.(x, y, phase);
+  };
+  canvas.addEventListener('pointerdown', send('down')); canvas.addEventListener('pointermove', send('move'));
+  canvas.addEventListener('pointerup', send('up')); canvas.addEventListener('pointercancel', send('up'));
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
+function show(name) {
+  if (name === 'home') { leaveRun(); app.replaceChildren(home()); paintUpdate(); polls = 0; refreshStatus(); window.scrollTo(0, 0); }
+}
+
+// Offline status: asks the Cache API what is really saved; never assumes.
+async function readCache() {
+  if (!('serviceWorker' in navigator) || !window.caches) return { unsupported: true };
+  // The shared offline worker (packages/game-kit/sw-core.js) keeps one cache named game-night-<version>; the newest is current.
+  const name = (await caches.keys()).filter((k) => k.startsWith('game-night-')).sort().pop();
+  if (!name) return { total: 0, done: 0 };
+  const cache = await caches.open(name);
+  const need = ['/', ...GAMES.map((d) => `/js/games/${d.id}.js`)];
+  let done = 0, games = 0, bytes = 0;
+  for (const u of need) { if (await cache.match(u)) { done++; if (u !== '/') games++; } }
+  for (const req of await cache.keys()) { const r = await cache.match(req); if (r) bytes += (await r.clone().blob()).size; }
+  return { total: need.length, done, games, gamesTotal: GAMES.length, shellTotal: 1, bytes };
+}
+let polls = 0;
+async function refreshStatus() {
+  const el = document.getElementById('ar-status');
+  if (!el) return;
+  let s;
+  try { s = await readCache(); } catch { s = { unsupported: true }; }
+  if (!document.getElementById('ar-status')) return;
+  if (s.unsupported) { el.textContent = 'This browser cannot save games for offline play.'; return; }
+  if (s.total && s.done === s.total) { el.textContent = `Ready offline, ${Math.max(1, Math.round(s.bytes / 1024))} KB`; el.dataset.state = 'ready'; return; }
+  if (s.total) { el.textContent = s.done - s.games < s.shellTotal ? 'Saving the app…' : `Saving… ${s.games} of ${s.gamesTotal} games`; el.dataset.state = 'saving'; }
+  else { el.textContent = 'Not saved yet. Stay connected a moment.'; el.dataset.state = 'none'; }
+  ++polls;
+  if (polls < 120) setTimeout(refreshStatus, 1000);
+}
+
+function updateBar() {
+  return h('p', { class: 'ar-update__in' }, 'New version ready, reload ', h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => updateWaiting.postMessage({ type: 'skip-waiting' }) }, 'Reload'));
+}
+function paintUpdate() {
+  const el = document.getElementById('ar-update');
+  if (el && updateWaiting) { el.replaceChildren(updateBar()); el.hidden = false; }
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').then((reg) => {
+    const watch = (w) => w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) { updateWaiting = w; if (!run) paintUpdate(); } });
+    if (reg.waiting && navigator.serviceWorker.controller) updateWaiting = reg.waiting;
+    if (reg.installing) watch(reg.installing);
+    reg.addEventListener('updatefound', () => watch(reg.installing));
+    paintUpdate();
+  }).catch(() => {});
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (updateWaiting && !reloading) { reloading = true; location.reload(); } });
+}
+
+show('home');
+const first = location.hash.replace(/^#\/?/, '');
+if (byId(first)) openGame(first);
