@@ -37,8 +37,8 @@
   .card:hover .card__shot img{transform:translateY(-6px)}
   .card:hover .card__arrow{transform:translateX(3px)}
 }
-/* the card "Pick one for me" chose keeps the hover state, so the choice stays visible */
-.card.is-pick{transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}
+/* the card "Pick one for me" chose gets an accent ring, so the choice stays visible */
+.card.is-pick{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .card.is-pick .card__shot img{transform:translateY(-6px)}
 
 /* from 740px each site is one row: number, words, and the preview on the right */
@@ -52,7 +52,7 @@
 }
 @media (prefers-reduced-motion:reduce){
   .card__shot img,.card__arrow{transition:none}
-  .card.is-pick,.card:hover .card__shot img,.card.is-pick .card__shot img,.card:hover .card__arrow{transform:none}
+  .card:hover .card__shot img,.card.is-pick .card__shot img,.card:hover .card__arrow{transform:none}
 }
 
 /* Credits, help and 404 use the shared text page (.nk-textpage in the design system). Credits adds only the groups inside a

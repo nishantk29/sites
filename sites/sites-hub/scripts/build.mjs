@@ -33,12 +33,10 @@ const FACTS = {
     return `${Object.keys(d.cases).length} plant types, costs last checked ${day(d.checked)}`;
   },
   gamenight() {
-    // Games on the Game Night shelf: listed (visible) entries of kind "game". The owner is also unlisting these four in a
-    // separate change; they are excluded here so the count is right before and after it lands (drop this once it has).
-    const UNLISTING = new Set(['quest', 'gilded', 'truths', 'table']);
+    // Games on the Game Night shelf: listed (visible) entries of kind "game".
     const js = fs.readFileSync('../../games/hub/public/games.js', 'utf8');
     const games = [...js.matchAll(/id: "([a-z0-9-]+)", visible: (true|false), kind: "([a-z]+)",[\s\S]*?name: "([^"]+)"/g)]
-      .filter((m) => m[2] === 'true' && m[3] === 'game' && !UNLISTING.has(m[1])).map((m) => m[4]);
+      .filter((m) => m[2] === 'true' && m[3] === 'game').map((m) => m[4]);
     return `${games.length} games, from ${games[0]} to ${games.at(-1)}`;
   },
   };
