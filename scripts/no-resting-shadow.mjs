@@ -3,7 +3,8 @@
 //   scripts/no-resting-shadow.test.mjs   source scan of every app's CSS, inline styles and JS-injected styles (no browser needed)
 //   scripts/no-resting-shadow.e2e.mjs    every route of every app in Chromium and WebKit, computed style of every element
 // Allowed at rest: `none`, an `inset` shadow (the nav-current underline), and a spread-only ring `0 0 0 Npx` (focus ring or a selected-state ring).
-export const STATE = /:(hover|active|focus|focus-visible|focus-within)\b/;
+// `.ct-card--dragging` is the card kit's press state while a card is held by the pointer (packages/card-table/drag.js).
+export const STATE = /:(hover|active|focus|focus-visible|focus-within)\b|\.ct-card--dragging\b/;
 
 // split a value on top-level commas (not inside var(...) or rgb(...))
 export function layersOf(v) {
