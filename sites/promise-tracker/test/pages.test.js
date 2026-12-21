@@ -21,7 +21,7 @@ const people = publicPeople(politicians, checks, TODAY);
 const shown = people.find((p) => p.id === 'zohran-mamdani');
 const hidden = mamdani.items.find((i) => !i.criteria);
 const first = shown.items[0];
-const PAGES = ['/', '/zohran-mamdani/', `/zohran-mamdani/${first.id}/`, '/eric-adams/', '/bill-de-blasio/', '/methodology/', '/settings/', '/credits/'];
+const PAGES = ['/', '/zohran-mamdani/', `/zohran-mamdani/${first.id}/`, '/eric-adams/', '/bill-de-blasio/', '/bill-de-blasio/housing-new-york-200k/', '/methodology/', '/settings/', '/credits/'];
 
 describe('what is shown (owner decision 2026-12-21)', () => {
   it('shows a person only with a checked item or a closed record: three people, not the seven on file', () => {

@@ -315,7 +315,9 @@ export function renderPerson(p) {
 
 // ---------- one item ----------
 
-const sourceList = (item) => `<ol class="rc-sources">${item.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a><span class="rc-sources__by">${esc(s.publisher)}${s.date ? `, ${time(s.date, formatShortDate)}` : ''}</span></li>`).join('')}</ol>`;
+// Source titles are quoted from the publisher; a long dash in one is shown as a colon, the way the rest of the site is written.
+const plainDash = (text) => String(text || '').replace(/\s*[\u2014\u2013]\s*/g, ': ');
+const sourceList = (item) => `<ol class="rc-sources">${item.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(plainDash(s.title))}</a><span class="rc-sources__by">${esc(s.publisher)}${s.date ? `, ${time(s.date, formatShortDate)}` : ''}</span></li>`).join('')}</ol>`;
 
 export function renderItemPage(p, item) {
   const section = SECTIONS.find((s) => s.id === item.section);
@@ -328,7 +330,7 @@ export function renderItemPage(p, item) {
   ];
   const rule = open
     ? `<div class="rc-rule"><h2 class="rc-h3">The rule</h2><p>${esc(ruleText(item.criteria))}</p><p class="rc-fine">Checked against <a href="${esc(item.check.url)}" rel="noopener">${esc(sourceLabel(item.check.url))}</a></p></div>`
-    : `<div class="rc-rule"><h2 class="rc-h3">A closed record</h2><p>This status was set by hand from the sources below when the term ended on ${esc(formatDate(p.termEnd))}. Nothing rechecks it.</p></div>`;
+    : `<div class="rc-rule"><h2 class="rc-h3">A closed record</h2><p>This status was set by hand from the sources listed on this page when the term ended on ${esc(formatDate(p.termEnd))}. Nothing rechecks it.</p></div>`;
   const moves = (item.advancesTitles || []).length
     ? `<h2 class="rc-h3">The promise this moves forward</h2><ul class="rc-plain">${item.advancesTitles.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="rc-fine">That promise has no written rule yet, so it has no status here.</p>` : '';
   const body = `<section class="rc-mast rc-mast--item"><div class="wrap">
