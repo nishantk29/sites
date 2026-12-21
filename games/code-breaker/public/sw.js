@@ -3,7 +3,7 @@
 //   go to the network with a 3 s cap. A new build takes over at the next launch and never reloads an open window.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'ead0c9d10b';
+const VERSION = 'b346c342b0';
 const PREFIX = 'code-breaker-';
 const CACHE = PREFIX + VERSION;
 
