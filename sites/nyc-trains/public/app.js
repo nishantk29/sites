@@ -50,10 +50,6 @@ function fmtDate(yyyymmdd) {
   if (!m) return '';
   return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
-function todayYmd() {
-  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  return p.replaceAll('-', '');
-}
 function ageText(s) {
   if (s < 60) return `${Math.max(0, Math.round(s))} sec`;
   return `${Math.floor(s / 60)} min`;
@@ -80,6 +76,7 @@ function liveTimes(g, base) {
   return (g.times || []).map((s) => base + s).filter((abs) => abs - t > -30).sort((a, b) => a - b).slice(0, 3).map((abs) => abs - t);
 }
 const NO_TIMES = 'Couldn’t get times for this stop. Trying again.';
+const PATH_DOWN = 'PATH live times aren’t available right now. <a href="https://www.panynj.gov/path/en/schedules-maps.html" rel="noopener">See PATH’s own schedules</a>.';
 const UNKNOWN_STOP = 'This stop is no longer in our station list, so it has no times. Remove it, then add the station again.';
 const timeLabel = (rem) => (rem < 60 ? 'Now' : `${Math.floor(rem / 60)} min`);
 
@@ -108,7 +105,7 @@ function rowHtml(g, sys, rem) {
   const sub = branch && branch !== g.headsign ? `<span class="branch">${esc(branch)} Branch</span>` : '';
   return `<li class="row" data-testid="arrival" aria-label="${esc(ariaFor(g, sys, rem))}">
     ${mark}
-    <span class="dest">${esc(g.headsign)}${sub}</span>
+    <span class="dest">${esc(g.headsign).replaceAll('-', '-<wbr>')}${sub}</span>
     <span class="times" aria-hidden="true">${times}</span>
   </li>`;
 }
@@ -145,10 +142,7 @@ function sourceHtml(st, sys) {
   let sub = '';
   if (!live && sys === 'path') {
     const to = fmtDate(st.timetable?.validTo);
-    const old = st.timetable?.validTo && st.timetable.validTo < todayYmd();
-    if (to) sub = old
-      ? `Live times aren’t available, so these come from an older PATH timetable (valid to ${to}).`
-      : `Live times aren’t available, so these come from the PATH timetable (valid to ${to}).`;
+    if (to) sub = `Live times aren’t available, so these come from the PATH timetable (valid to ${to}).`;
     else sub = 'Live times aren’t available, so these come from the PATH timetable.';
   }
   return { word, sub };
@@ -292,7 +286,7 @@ async function refreshRows() {
 function rowTimesHtml(id) {
   const st = rowTimes.payload?.stations?.find((s) => s.id === id);
   if (!st) return rowTimes.failed ? `<p class="unavailable">${NO_TIMES}</p>` : '<p class="loading">Loading arrivals…</p>';
-  if (st.status === 'unavailable') return `<p class="unavailable">${st.reason === 'unknown' ? esc(UNKNOWN_STOP) : NO_TIMES}</p>`;
+  if (st.status === 'unavailable') return `<p class="unavailable">${st.reason === 'unknown' ? esc(UNKNOWN_STOP) : st.reason === 'path' ? PATH_DOWN : NO_TIMES}</p>`;
   const sys = state.stations.get(id)?.sys || id.split(':')[0];
   return groupsHtml(st, sys, rowTimes.payload.now, `row:${id}`);
 }
