@@ -41,7 +41,6 @@ test('all form controls inherit the page font (the browser default for buttons/i
     assert.ok(/input/.test(r[0].sel) && /select/.test(r[0].sel) && /textarea/.test(r[0].sel), f + ' also covers input, select, textarea');
   }
   const stylesCss = css('public/styles.css');
-  assert.match(stylesCss, /\.search input\{[^}]*font:inherit/);
   assert.match(stylesCss, /summary/, 'summary (the credits expander) is covered too');
   assert.match(rd('public/pwa-install.js'), /\.pwa-bar\{[^}]*font:inherit/);
   assert.match(stylesCss, /\.pwa-bar button\{[^}]*font-family:var\(--f-ui-font\)/);
@@ -66,11 +65,9 @@ test('every character the visible UI can print has a glyph in Geist (no per-glyp
   const shelf = loadPage().gnShelf;
   const text = [
     plain(rd('public/index.html')),
-    ...gs.flatMap((g) => [g.name, g.players, g.tag, g.about, ...g.situations.map((s) => shelf.LABEL[s])]),
-    'Search games', 'Pick a game', 'Filter', 'Clear filters', 'Credits', 'Game Night', 'Go to Game Night home', 'See all games',
-    shelf.describe(6, { ...shelf.ANY, n: 5, sit: 'dinner', style: 'one-phone', q: 'night' }), shelf.describe(0, { ...shelf.ANY, n: 12 }), shelf.describe(1, { ...shelf.ANY, n: 12 }),
-    shelf.describe(2, { ...shelf.ANY, n: 4, sit: 'road-trip' }),
-    ...shelf.STYLES.map((s) => s.label), ...shelf.COUNTS.map((c) => (c == null ? 'Any' : c === 12 ? '12+' : String(c))),
+    ...gs.flatMap((g) => [g.name, g.players, g.tag, g.about, g.kicker || '', ...g.situations.map((s) => shelf.LABEL[s]), shelf.details(g).replace(/<[^>]*>/g, ' '), shelf.hero(g).replace(/<[^>]*>/g, ' '), shelf.tile(g).replace(/<[^>]*>/g, ' ')]),
+    ...shelf.PLAYERS.map((p) => p.label), ...shelf.COLLECTIONS.flatMap((c) => [c.title, c.blurb]), 'More games', 'Helpers', "Today's pick", "Tonight's pick",
+    '17 games for 3-4 players', '1 game for 1 player', 'Credits', 'Game Night', 'Go to Game Night home', 'See all games',
     'There’s nothing at this address. It may have moved.', rd('public/error.html').match(/<p class="f-textpage__lede">([^<]*)<\/p>/)[1],
     'Install app', 'Not now', 'Play full screen, even offline.', 'To install, tap Share, then Add to Home Screen.',
   ].join(' ');
