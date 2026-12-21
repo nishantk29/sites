@@ -81,7 +81,7 @@
     const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0004196086 * l - 0.7034186147 * m + 1.707614701 * s];
     return '#' + rgb.map((c) => Math.round(Math.min(1, Math.max(0, gam(Math.min(1, Math.max(0, c))))) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
   }
-  const BAND = { light: { lo: 0.7, hi: 0.8, c: 0.13 }, dark: { lo: 0.5, hi: 0.58, c: 0.11 } };
+  const BAND = { light: { lo: 0.7, hi: 0.78, c: 0.11 }, dark: { lo: 0.5, hi: 0.57, c: 0.1 } };
   function tone(hex, mode) {
     const b = BAND[mode];
     const [L, A, B] = toLab(hex);
@@ -118,7 +118,7 @@
 
   // A shelf: a heading and a list that scrolls sideways on a phone (scroll-snap) and lays out flat on a laptop.
   function shelf(s) {
-    const row = s.id === 'daily';
+    const row = s.id === 'daily' || s.id === 'helpers'; // compact sets: rows, not big covers
     return `<section class="shelf-sec" data-shelf="${esc(s.id)}" aria-labelledby="sh-${esc(s.id)}">` +
       `<div class="shelf-head"><h2 class="shelf-title" id="sh-${esc(s.id)}">${esc(s.title)}</h2>${s.blurb ? `<p class="shelf-blurb">${esc(s.blurb)}</p>` : ''}</div>` +
       `<ul class="shelf${row ? ' shelf--rows' : ''}" aria-labelledby="sh-${esc(s.id)}">${s.games.map((g) => tile(g, row)).join('')}</ul></section>`;
@@ -139,17 +139,17 @@
   // The hero card. The Play link is the page's one filled primary.
   function hero(g, title = "Tonight's pick") {
     return `<div class="pick" data-id="${esc(g.id)}" style="${paint(g)}">` + cover(g, ' cover--hero') +
-      `<div class="pick-body"><p class="pick-kicker" id="pick-kicker">${esc(title)}</p>` +
+      `<div class="pick-body"><div class="pick-top"><p class="pick-kicker" id="pick-kicker">${esc(title)}</p>` +
+      '<button class="f-btn f-btn--secondary pick-next" id="pick-next" type="button" hidden>Another pick</button></div>' +
       `<h2 class="pick-name">${esc(g.name)}</h2><p class="pick-tag">${esc(g.tag)}</p>` +
       `<ul class="facts">${facts(g).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` +
       `<div class="pick-actions"><a class="f-btn f-btn--primary" id="pick-play" href="${esc(g.href)}">Play</a>` +
-      '<button class="f-btn f-btn--secondary" id="pick-info" type="button" hidden>Details</button>' +
-      '<button class="f-btn f-btn--secondary" id="pick-next" type="button" hidden>Another pick</button></div></div></div>';
+      '<button class="f-btn f-btn--secondary" id="pick-info" type="button" hidden>Details</button></div></div></div>';
   }
 
   // The details sheet's body (app.js puts it in the dialog). Play is a link, so it opens the game like the tile did.
   function details(g) {
-    const where = (g.situations || []).map((s) => LABEL[s]).filter(Boolean).join(', ');
+    const where = (g.situations || []).map((s, i) => (i ? LABEL[s].toLowerCase() : LABEL[s])).filter(Boolean).join(', ');
     const rows = [['Players', playersShort(g)], ["How it's played", howPlayed(g)], ['Good for', where], ['Offline', worksOffline(g) ? 'Works offline' : 'Needs a connection']].filter((r) => r[1]);
     return `<div class="sheet-cover" style="${paint(g)}">${cover(g, ' cover--sheet')}</div>` +
       `<h2 class="f-sheet__title" id="sheet-title">${esc(g.name)}</h2>` +

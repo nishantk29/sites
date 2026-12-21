@@ -54,10 +54,12 @@ button:disabled{opacity:.5;cursor:default}
 
 /* Tonight's pick: one bordered card, cover on top on a phone, cover beside the text from 48rem */
 .pick{display:grid;border:2px solid var(--f-ink);border-radius:var(--f-r-inset);overflow:hidden;background:var(--f-bg)}
-.cover--hero{aspect-ratio:2/1;border-bottom:2px solid var(--f-ink)}
+.cover--hero{aspect-ratio:3/1;border-bottom:2px solid var(--f-ink)}
 .cover--hero .mark{width:auto;height:62%}
 .pick-body{padding:var(--f-card-pad);display:flex;flex-direction:column;gap:var(--f-s2);min-width:0}
+.pick-top{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s2)}
 .pick-kicker{font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
+.pick-top .f-btn{min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-small);border-width:2px}
 .pick-name{font-weight:800;font-size:var(--f-fs-h2);line-height:1.05;letter-spacing:-.03em}
 .pick-tag{font-size:var(--f-fs-body);line-height:1.4}
 .facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
@@ -96,7 +98,7 @@ button:disabled{opacity:.5;cursor:default}
    the page colour. No pills, no per-game outline. */
 .box{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--f-bg);color:var(--f-ink);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);
   overflow:hidden;text-decoration:none;touch-action:manipulation;box-shadow:none}
-.box .cover{aspect-ratio:1/1;border-bottom:2px solid var(--f-ink)}
+.box .cover{aspect-ratio:5/4;border-bottom:2px solid var(--f-ink)}
 .box .cap{display:flex;flex-direction:column;gap:2px;padding:var(--f-s3)}
 .box .name{font-weight:700;font-size:var(--f-fs-body);line-height:1.2;letter-spacing:-.01em;overflow-wrap:break-word}
 .box .note,.box .off{font-size:var(--f-fs-small);line-height:1.3;color:var(--muted)}
