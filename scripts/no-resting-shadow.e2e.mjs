@@ -14,6 +14,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { computedAllowed, layersOf } from './no-resting-shadow.mjs';
 import { reporter } from './ci-report.mjs';
+import { sameness } from './design-scope.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pw = createRequire((process.env.PW_DIR || ROOT) + '/')('playwright');
@@ -30,7 +31,8 @@ const all = [...fs.readdirSync(path.join(ROOT, 'games')).map((g) => `games/${g}`
   .filter((a) => fs.existsSync(path.join(ROOT, a, 'wrangler.jsonc')));
 // SHARD=i/n runs every n-th app starting at i (CI runs two shards in parallel)
 const [shardI, shardN] = (process.env.SHARD || '0/1').split('/').map(Number);
-const todo = (apps.length ? apps : all).filter((_, i) => i % shardN === shardI);
+// A style rule of the Game Night family (scripts/design-scope.json): sites are exempt.
+const todo = (apps.length ? apps : all).filter(sameness).filter((_, i) => i % shardN === shardI);
 
 const freePort = () => new Promise((r) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
 async function startApp(app) {

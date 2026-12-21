@@ -16,6 +16,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { reporter } from './ci-report.mjs';
+import { sameness } from './design-scope.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOL = Number(process.env.ALIGN_TOL ?? 1);
@@ -53,7 +54,7 @@ export function measure() {
 }
 
 // Pure: the problems in one page's measurements (unit-testable without a browser).
-export function problems(m, tol = TOL) {
+export function problems(m, tol = TOL, { family = true } = {}) {
   const out = []; const off = (a, b) => Math.abs(a - b) > tol;
   if (!m.hin || !m.logo) return ['no header container or logo found'];
   const L = m.hin.l; const R = m.hin.r;
@@ -67,7 +68,8 @@ export function problems(m, tol = TOL) {
     if (m.content.r > R + tol) out.push(`content right ${m.content.r} runs past ${R}`);
     else if (!m.textPage && off(m.content.r, R)) out.push(`content right ${m.content.r} is not ${R}`);
   }
-  if (Math.abs(m.logo.w - 32) > 0.5 || Math.abs(m.logo.h - 32) > 0.5) out.push(`logo is ${m.logo.w}x${m.logo.h}, not 32x32`);
+  // Sameness (Game Night only, scripts/design-scope.json): one logo tile size across the family.
+  if (family && (Math.abs(m.logo.w - 32) > 0.5 || Math.abs(m.logo.h - 32) > 0.5)) out.push(`logo is ${m.logo.w}x${m.logo.h}, not 32x32`);
   return out;
 }
 
@@ -99,14 +101,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400); return { ctx, page }; };
       const first = await open(1280, '/'); const m0 = await first.page.evaluate(measure); await first.ctx.close();
       // an app whose client is built (Reelmap) serves no styled page from public/ under wrangler dev: nothing to measure here
-      if (!m0.logo || m0.ring !== '2px solid') { console.log(`- ${app}: no styled header served without a build; skipped`); continue; }
+      if (!m0.logo || (sameness(app) && m0.ring !== '2px solid')) { console.log(`- ${app}: no styled header served without a build; skipped`); continue; }
       const pages = { home: '/' }; if (m0.helpHref && !/^https?:/.test(m0.helpHref)) pages.help = m0.helpHref; if (m0.credHref && !/^https?:/.test(m0.credHref)) pages.credits = m0.credHref.split('#')[0];
       for (const [name, route] of Object.entries(pages)) for (const w of WIDTHS) {
         const { ctx, page } = await open(w, route); const m = await page.evaluate(measure);
         if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `align-${app.replace('/', '_')}-${name}-${w}.png`) });
         await ctx.close();
-        for (const p of problems(m)) { failures++; rep.fail(`${app} ${name} (${route}) at ${w}px`, p, cmd(app)); }
-        if (!m.hin) continue;
+        for (const p of problems(m, TOL, { family: sameness(app) })) { failures++; rep.fail(`${app} ${name} (${route}) at ${w}px`, p, cmd(app)); }
+        // Cross-app agreement (one container, one logo treatment) is a sameness rule: only the Game Night family is compared.
+        if (!m.hin || !sameness(app)) continue;
         (seen[w] ??= {})[`${app} ${name}`] = `${m.hin.l.toFixed(1)}..${m.hin.r.toFixed(1)}`;
         if (name === 'home' && w === 1280) (seen.tile ??= {})[app] = [m.ring, m.radius, m.gap?.toFixed(1), m.titleFace].join(' | ');
         rows.push(`${app} ${name} ${w}`);

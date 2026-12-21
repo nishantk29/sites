@@ -4,6 +4,15 @@ One design for every Game Night game and every site. The source of truth is this
 
 `npm test` runs `scripts/design-standard.test.mjs`, which fails when an app adds a violation of this standard. The current violations are listed in `scripts/design-standard-known.json`. Remove an entry once its app is fixed; the test fails until you do.
 
+## Where the rules apply (2026-12-21)
+
+Nishant, 2026-12-21: "We dont need every site to have the same design language cause it looks weird" and "And might be an impediment". So the rules split in two, and `scripts/design-scope.json` is the one list that says which apps get the second half (today: every folder under `games/`).
+
+- **Quality floors, every app (games and sites):** accessibility (44px taps, a visible focus ring, 4.5:1 contrast, axe A/AA), light and dark both work and follow the system, no sideways scroll or clipping from 320 to 1920 wide, no console errors or 404s, the Lighthouse budgets, offline where the app says it works offline, and the header, content and footer sharing one left and one right edge *within* each app (`scripts/header-align.e2e.mjs`, per page). A header light/dark button is not a floor.
+- **Sameness, the Game Night family only (`games/*`):** one container edge shared by every game, the same 32px logo tile with its 2px ring and corners, the same title face, the warm paper ground, Geist and the 2px ink outline on buttons, and no resting shadow (`scripts/no-resting-shadow.test.mjs` and `.e2e.mjs`). Sites are exempt from these and may each have their own look.
+
+Checks that moved to sameness-only: the cross-app container and logo comparison and the 32x32 logo check in `header-align.e2e.mjs`, both no-resting-shadow guards, and the smoke test's Geist, paper-ground, ink-outline and resting-shadow findings. Not yet split (still apply to sites): the shared site top bar and footer (`site-chrome.test.mjs`, the Sites rules in `design-standard-check.mjs`) and the foundation type scale for the sites in `scripts/sites-template.json`; loosening those is a follow-up.
+
 ## Tokens
 
 - **Colour roles.** Apps set only `--f-accent` (the one primary action and hero fill), `--f-on-accent` (text on the accent), `--f-bg` (the paper ground), `--f-ink` (text and outlines) and `--f-display-font`. Every other colour is derived in the kit (`--f-muted`, `--f-wash`, `--f-surface`, `--f-danger-ink`). Dark mode is handled by the kit.
