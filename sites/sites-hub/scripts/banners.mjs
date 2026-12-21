@@ -31,7 +31,7 @@ function receipts() {
 // Wrap text into lines of at most n characters, on spaces.
 const wrap = (s, n) => s.split(' ').reduce((ls, w) => { const l = ls[ls.length - 1]; if (l && (l + ' ' + w).length <= n) ls[ls.length - 1] = l + ' ' + w; else ls.push(w); return ls; }, []);
 
-// NYC Trains: a saved stop as the site shows it: the station card, the live badge and arrival rows with real route colours.
+// NYC Trains: a saved stop as the site shows it: the station card and arrival rows with real route colours.
 // The minutes are not live (the build never fetches the feeds), so the card says Sample times.
 function nyctrains() {
   const routes = read('sites/nyc-trains/public/data/routes.json').routes;
@@ -42,7 +42,7 @@ function nyctrains() {
     const y = 132 + i * 38;
     return `<circle cx="44" cy="${y - 5}" r="12" fill="#${r.color}"/><text x="44" y="${y}" class="b-t b-strong" fill="#${r.text}" text-anchor="middle">${esc(r.short)}</text>${t(66, y, r.name.split(' - ').pop(), 'b-t b-strong')}${t(366, y - 6, mins[i][0], 'b-t b-strong', 'end')}${t(366, y + 12, mins[i][1], 'b-t b-tiny b-muted', 'end')}`;
   }).join('');
-  return frame(`<rect class="b-card" x="16" y="16" width="368" height="218" rx="4"/>${t(32, 46, station.name, 'b-t b-head')}<rect class="b-badge" x="32" y="58" width="40" height="22" rx="3"/>${t(52, 74, 'Live', 'b-t b-small b-strong', 'middle')}${t(82, 74, 'Sample times', 'b-t b-small b-muted')}${t(32, 102, 'Uptown', 'b-t b-small b-strong')}${rows}`);
+  return frame(`<rect class="b-card" x="16" y="16" width="368" height="218" rx="4"/>${t(32, 46, station.name, 'b-t b-head')}${t(32, 74, 'Sample times', 'b-t b-small b-muted')}${t(32, 102, 'Uptown', 'b-t b-small b-strong')}${rows}`);
 }
 
 // Reelmap: the watch sheet's "Step by step" list, in the site's own words: the step strings are read from its
@@ -85,7 +85,7 @@ function gamenight(listed) {
   const tiles = games.map((g, i) => {
     const x = 18 + i * 126;
     const mark = g.mark.replace(/ style="fill:var\(--c\)"/g, ` fill="${g.color}"`);
-    const name = wrap(g.name, 11).slice(0, 2).map((l, j) => `<text x="${x + 14}" y="${150 + j * 21}" class="b-t b-strong" fill="${g.ink}">${esc(l)}</text>`).join('');
+    const name = wrap(g.name, 9).slice(0, 2).map((l, j) => `<text x="${x + 14}" y="${150 + j * 21}" class="b-t b-strong" fill="${g.ink}">${esc(l)}</text>`).join('');
     const pw = 16 + 9 * g.players.length;
     return `<rect x="${x}" y="20" width="114" height="210" rx="4" fill="${g.color}"/><g transform="translate(${x + 14} 36) scale(1.5)" fill="${g.ink}">${mark}</g>${name}<rect x="${x + 14}" y="194" width="${pw}" height="22" rx="3" fill="none" stroke="${g.ink}" stroke-width="1.5"/><text x="${x + 14 + pw / 2}" y="210" class="b-t b-small" fill="${g.ink}" text-anchor="middle">${esc(g.players)}</text>`;
   }).join('');

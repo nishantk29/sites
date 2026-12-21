@@ -40,7 +40,7 @@ test('every card leads with a banner redrawn from its site, built from that site
   assert.match(all, /Step by step/, 'Reelmap steps');
   assert.match(all, / - User manual \(EN\)\.pdf/, 'Manuals file name');
   assert.match(all, /\d+ plant types/, 'Power intro');
-  assert.match(all, /Mafia Night/, 'Game Night covers');
+  assert.match(all, />Mafia<\/text>/, 'Game Night covers (names wrap onto two lines)');
 });
 
 test('every card carries one fact line, read from the site data where it can be, never NaN or undefined', () => {
