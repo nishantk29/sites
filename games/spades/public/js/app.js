@@ -148,7 +148,7 @@ const screens = {
     const at = rec && rec.game && rec.names ? `Hand ${rec.game.hand}: ${esc(teamName(rec.names, 0))} ${rec.game.scores[0]}, ${esc(teamName(rec.names, 1))} ${rec.game.scores[1]}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Spades',
-      tagline: 'Win your bid. Partners count together.',
+      tagline: 'Two teams of two bid how many tricks they will take, and spades beat every other suit.',
       emblem: emblem('spades'),
       facts: ['4 players, 2 teams', 'Computers fill empty seats', `First to ${TARGET}`],
       steps: [{ icon: 'score', text: 'Bid the tricks you will win' }, { icon: 'trick', text: 'Follow suit; spades trump' }, { icon: 'crown', text: 'Make your bid together' }],

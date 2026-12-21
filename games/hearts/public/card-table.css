@@ -72,6 +72,12 @@
 .ct-curtain__go:hover, .ct-curtain__go:active { box-shadow: 4px 4px 0 var(--f-ink); }
 .ct-curtain__go:focus-visible { outline: 3px solid var(--f-accent); outline-offset: 2px; }
 
+/* drag to play (drag.js, opt-in): a card that can be grabbed owns its touches, so a drag never scrolls the page;
+   while held it takes the selected lift, and only while the pointer is down it gets the 4px offset shadow */
+.ct-card--grab { touch-action: none; -webkit-user-select: none; user-select: none; }
+.ct-card--held { translate: 0 -8px; z-index: 60 !important; cursor: grabbing; }
+.ct-card--dragging, .ct-card--dragging:hover { box-shadow: 4px 4px 0 var(--ct-ink); }
+
 /* reduced motion: no sliding or scaling, but a lifted (selected) card keeps its lift as a still state so the choice stays visible */
 @media (prefers-reduced-motion: reduce) {
   .ct-card, .ct-card:active { transition: none; transform: none; }

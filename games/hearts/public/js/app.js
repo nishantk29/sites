@@ -4,6 +4,7 @@
 import { homeHtml } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
+import { makeDraggable } from './card-table/drag.js';
 import { computerMove, computerMoveAsync } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { newGame, apply, legalPlays, publicView, passTarget, InvalidMove, TARGET } from './engine.js';
@@ -153,11 +154,11 @@ const screens = {
     const at = rec && rec.game && rec.names ? `Hand ${rec.game.round}: ${rec.names.map((n, i) => `${esc(n)} ${rec.game.scores[i]}`).join(', ')}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Hearts',
-      tagline: 'Dodge the hearts. Dump the Queen of Spades.',
+      tagline: 'Four players try to take as few hearts as they can, and nobody wants the queen of spades.',
       emblem: emblem('hearts'),
       facts: ['4 players', 'Solo or pass the phone', `Ends at ${TARGET}`],
       steps: [{ icon: 'steal', text: 'Pass three cards' }, { icon: 'trick', text: 'Follow suit, win tricks' }, { icon: 'avoid', text: 'Fewest points wins' }],
-      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start game', act: 'setup' },
+      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
@@ -291,6 +292,13 @@ function handFan(seat, { resting, pick, legal }) {
     },
   }));
   box.append(...nodes);
+  // Drag a card onto the trick to play it: the drop is the Play button's own action, and only legal cards have a target.
+  if (!resting && g.phase === 'play') {
+    nodes.forEach((n) => makeDraggable(n, {
+      targets: () => (ok.has(n.dataset.id) ? [document.querySelector('.ht-board')] : []),
+      onDrop: () => dispatch({ type: 'play', id: n.dataset.id }),
+    }));
+  }
   if (resting) nodes.forEach((n) => n.removeAttribute('aria-pressed'));
   new ResizeObserver(() => placeFan(box, nodes)).observe(box);
   queueMicrotask(() => placeFan(box, nodes));

@@ -130,7 +130,7 @@ const screens = {
     const at = rec && rec.game && rec.names ? `Turn ${rec.game.turns}, ${esc(rec.names[rec.game.turn] ?? 'next player')} to play.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Property Deal',
-      tagline: 'Collect sets, pay rent, steal a set, win with three.',
+      tagline: 'A property card game for two to five players: bank money, charge rent and be the first to finish three sets.',
       emblem: emblem('property-deal'),
       facts: ['2 to 5 players', 'Solo or pass the phone', 'First to three sets'],
       steps: [{ icon: 'draw', text: 'Draw two, play up to three' }, { icon: 'cash', text: 'Bank money and charge rent' }, { icon: 'house', text: 'Complete three sets to win' }],

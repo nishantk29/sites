@@ -126,7 +126,7 @@ const screens = {
     const at = rec && rec.game && rec.names ? `${rec.names.map((n, i) => `${esc(n)} ${rec.game.scores[i]}`).join(', ')}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Eights Wild',
-      tagline: 'Match the suit or the rank. Eights are wild.',
+      tagline: 'Match the top card by suit or rank, play an eight to change the suit, and be the first to run out of cards.',
       emblem: emblem('eights-wild'),
       facts: [`${MIN_PLAYERS} to ${MAX_PLAYERS} players`, 'Solo or pass the phone', `First to ${TARGET}`],
       steps: [{ icon: 'match', text: 'Match the suit or the rank' }, { icon: 'play', text: 'Play an eight to name a suit' }, { icon: 'crown', text: 'First to empty their hand' }],

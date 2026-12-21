@@ -62,6 +62,8 @@ export function plan(pub) {
     out.push([join(root, 'packages/card-table/cards.css'), join(pub, 'card-table.css')]);
     // The search AI is opt-in per game (docs/ai-core.md): only games that ship a computer opponent get it.
     if (AI_GAMES.includes(dirname(pub).split('/').at(-1))) for (const f of CARD_TABLE_AI) out.push([join(root, 'packages/card-table', f), join(pub, 'js/card-table', f)]);
+    // Drag to play (packages/card-table/drag.js) is opt-in per game, so no other game's offline file list changes.
+    if (CARD_DRAG_GAMES.includes(dirname(pub).split('/').at(-1))) out.push([join(root, 'packages/card-table/drag.js'), join(pub, 'js/card-table/drag.js')]);
     // Gin Rummy and Cribbage also ship the arena helpers (docs/ai-core.md).
     if (AI_FULL_GAMES.includes(dirname(pub).split('/').at(-1))) for (const f of CARD_TABLE_AI_FULL) out.push([join(root, 'packages/card-table/ai', f), join(pub, 'js/card-table/ai', f)]);
   }
@@ -73,6 +75,7 @@ export const AI_GAMES = ['hearts', 'spades', 'eights-wild', 'property-deal', 'wa
 export const CARD_TABLE_AI = ['ai/ismcts.js', 'ai/levels.js'];
 export const CARD_TABLE_LOGIC = ['cards.js', 'piles.js', 'machine.js', 'curtain.js', 'scoring.js', 'layout.js', 'index.js'];
 
+export const CARD_DRAG_GAMES = ['hearts'];
 export const AI_FULL_GAMES = ['gin-rummy', 'cribbage'];
 // Games that animate their cards with packages/card-table/motion.js (deal, draw, play, trick sweep, score tally).
 export const CARD_MOTION_GAMES = ['gin-rummy', 'hearts', 'spades', 'eights-wild', 'cribbage'];

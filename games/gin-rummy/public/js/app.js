@@ -139,7 +139,7 @@ const screens = {
     const at = rec && rec.game && rec.names ? `Deal ${rec.game.deals}: ${esc(rec.names[0])} ${rec.game.scores[0]}, ${esc(rec.names[1])} ${rec.game.scores[1]}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Gin Rummy',
-      tagline: 'Make your melds. Knock first.',
+      tagline: 'A two-player rummy game: build runs and sets, then knock when your leftover cards add up to 10 or less.',
       emblem: emblem('gin-rummy'),
       facts: ['2 players', 'Solo or pass the phone', `First to ${TARGET}`],
       steps: [{ icon: 'draw', text: 'Draw from the stock or the discard' }, { icon: 'meld', text: 'Build runs and sets' }, { icon: 'knock', text: `Knock at ${KNOCK_MAX} or less` }],

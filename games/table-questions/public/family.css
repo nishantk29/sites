@@ -229,7 +229,7 @@
 /* type: one scale; headings 900 with tight tracking, body 400, labels 700. Sentence case, never all caps. */
 .f-std h1,.f-std h2,.f-std h3{font-family:var(--f-display-font);font-weight:var(--f-w-bold);line-height:var(--f-lh-heading);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
 .f-h1{font-size:var(--f-fs-2xl)} .f-h2{font-size:var(--f-fs-xl)} .f-h3{font-size:var(--f-fs-lg)}
-.f-lede{font-size:var(--f-fs-lead);line-height:var(--f-lh-body);margin:0;max-width:40ch}
+.f-lede{font-size:var(--f-fs-lead);line-height:var(--f-lh-body);margin:0;max-width:60ch;text-wrap:pretty}
 .f-text{font-size:var(--f-fs-body);line-height:var(--f-lh-body);margin:0}
 .f-muted{font-size:var(--f-fs-sm);line-height:1.45;color:var(--f-muted);margin:0}
 .f-label{display:block;font-size:var(--f-fs-sm);font-weight:700;margin:0 0 var(--f-s2)}
@@ -403,7 +403,7 @@
 .f-home__mascot{width:5rem;height:5rem;margin-bottom:var(--f-s1)}
 .f-home__title{margin:0;font:900 var(--f-fs-display)/1 var(--f-display-font);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:none;text-wrap:balance}
 .f-std .f-home__title{line-height:1}
-.f-home__tagline{margin:0;max-width:34ch;font-size:var(--f-fs-md);font-weight:700;line-height:1.4;text-wrap:pretty}
+.f-home__tagline{margin:0;max-width:52ch;font-size:var(--f-fs-md);font-weight:700;line-height:1.4;text-wrap:pretty}
 .f-home__players{margin:0;font-size:var(--f-fs-sm);font-weight:700;line-height:1.4}
 .f-home__panel{display:grid;gap:var(--f-card-gap);align-content:start;min-width:0}
 .f-home__setup{display:grid;gap:var(--f-card-gap);min-width:0}

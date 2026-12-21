@@ -1,103 +1,165 @@
-// Shelf logic, shared by the page (app.js) and the no-JavaScript prerender (scripts/prerender-games.mjs).
+// Hub logic, shared by the page (app.js) and the no-JavaScript prerender (scripts/prerender-games.mjs).
 // Pure functions only: no DOM, no network. Classic script; tests load it with node:vm.
 (() => {
   'use strict';
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-  // Filter choices. Ids are what games.js uses; labels are what people read.
-  const SITUATIONS = [
-    { id: 'all', label: 'All' },
-    { id: 'living-room', label: 'Living room' },
-    { id: 'road-trip', label: 'Road trip' },
-    { id: 'dinner', label: 'Dinner' },
-    { id: 'big-group', label: 'Big group' },
+  // Words for the ids games.js uses (situations and styles). The sheet prints them; there is no filter on them any more.
+  const LABEL = {
+    'living-room': 'Living room', 'road-trip': 'Road trip', dinner: 'Dinner', 'big-group': 'Big group',
+    'one-phone': 'One phone', 'own-phones': "Everyone's own phone", 'secret-roles': 'Secret roles', 'no-setup': 'No setup',
+  };
+
+  // Collections (owner, 2026-12-21): the hub is shelves, not one long list. Ids only, so a games.js change merges cleanly.
+  // A visible entry that no collection names lands on "More games" (games) or "Helpers" (helper tools), so a newly unlocked
+  // game always shows. test/collections.test.js checks that every visible entry sits on exactly one shelf.
+  const COLLECTIONS = [
+    { id: 'party', title: 'Party games', blurb: "For the whole room, on one phone passed round or everyone's own.", ids: ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter'] },
+    { id: 'cards', title: 'Card table', blurb: 'Play the computer, or pass the phone.', ids: ['gin-rummy', 'hearts', 'spades', 'cribbage', 'eightswild', 'propertydeal'] },
+    { id: 'daily', title: 'Daily puzzles', blurb: 'A new puzzle every day, for one.', ids: ['fourgroups', 'whodunit', 'numberpath', 'wordladder', 'breaker'] },
   ];
-  // null is "Any". The last choice (12) means 12 or more: a game fits when 12 is inside its range.
-  const COUNTS = [null, 1, 2, 3, 4, 5, 6, 8, 10, 12];
-  const STYLES = [
-    { id: 'all', label: 'All' },
-    { id: 'one-phone', label: 'One phone' },
-    { id: 'own-phones', label: "Everyone's own phone" },
-    { id: 'secret-roles', label: 'Secret roles' },
-    { id: 'no-setup', label: 'No setup' },
-  ];
-  const LABEL = {};
-  for (const c of [...SITUATIONS, ...STYLES]) LABEL[c.id] = c.label;
+  // Puzzles with a puzzle of the day; the rest of the daily set (Code Breaker) deals a new code each game.
+  const DAILY = ['fourgroups', 'whodunit', 'numberpath', 'wordladder'];
+  // Games that only run in an online room (a Durable Object), so they need a connection. Both are hidden today.
+  const ROOM_ONLY = ['quest', 'gilded'];
 
-  const ANY = Object.freeze({ sit: 'all', n: null, style: 'all', q: '' });
-
-  // A game fits a group of n when n is inside its player range (max null means no upper limit).
-  function fitsPlayers(g, n) {
-    if (n == null) return true;
-    return n >= g.min && (g.max == null || n <= g.max);
-  }
-
-  // Only games (kind 'game') are ever filtered or picked; helper tools (kind 'helper') sit on their own shelf.
   const isGame = (g) => g.kind === 'game';
   const gamesOf = (list) => list.filter(isGame);
   const helpersOf = (list) => list.filter((g) => g.kind === 'helper');
 
-  // All filters must pass. The search matches the name or an alternate name, case-insensitively.
-  function matches(g, s) {
-    if (!isGame(g)) return false;
-    if (s.sit && s.sit !== 'all' && !g.situations.includes(s.sit)) return false;
-    if (s.style && s.style !== 'all' && !g.styles.includes(s.style)) return false;
-    if (!fitsPlayers(g, s.n)) return false;
-    const q = String(s.q || '').trim().toLowerCase();
-    if (q && ![g.name, ...(g.alt || [])].some((t) => t.toLowerCase().includes(q))) return false;
-    return true;
+  // The quick filter: how many of you are there. A game fits a bucket when its player range overlaps it.
+  const PLAYERS = [
+    { id: 'any', label: 'Any' },
+    { id: '1', label: '1', lo: 1, hi: 1 },
+    { id: '2', label: '2', lo: 2, hi: 2 },
+    { id: '3-4', label: '3-4', lo: 3, hi: 4 },
+    { id: '5+', label: '5+', lo: 5, hi: Infinity },
+  ];
+  function fits(g, bucket) {
+    const b = PLAYERS.find((p) => p.id === bucket);
+    if (!b || b.id === 'any') return true;
+    return g.min <= b.hi && (g.max == null || g.max >= b.lo);
   }
 
-  const filterGames = (games, s) => games.filter((g) => matches(g, s));
-
-  const pick = (list, random = Math.random) => {
-    const games = gamesOf(list);
-    return games.length ? games[Math.floor(random() * games.length)] : null;
-  };
-
-  // Pick over the shelf's boxes (app.js has DOM boxes, not game objects): each box's data-id names its game, so the
-  // pick sees only games, then hands back the box to mark and focus.
-  const pickBox = (els, games, random = Math.random) => {
-    const chosen = pick(els.map((el) => games.find((g) => g.id === el.dataset.id)).filter(Boolean), random);
-    return chosen ? els.find((el) => el.dataset.id === chosen.id) : null;
-  };
-
-  // The live count line. Reads as a sentence: "6 games fit 5 people", "2 games for dinner with one phone". The number is
-  // the number of game cards on the games shelf. With no filter on, a visible helper tool is named too ("11 games, plus 1
-  // helper tool"), so the line never disagrees with the cards on the page (helpers are never filtered, so they are
-  // only mentioned when nothing else is).
-  function describe(shown, s, helpers = 0) {
-    let out = shown === 0 ? 'No games' : `${shown} ${shown === 1 ? 'game' : 'games'}`;
-    if (s.n != null) {
-      const who = s.n === 12 ? '12 or more' : String(s.n);
-      out += `${shown === 1 ? ' fits' : ' fit'} ${who} ${s.n === 1 ? "person" : "people"}`;
-    }
-    if (s.sit && s.sit !== 'all') out += ` for ${LABEL[s.sit].toLowerCase()}`;
-    if (s.style && s.style !== 'all') out += ` with ${LABEL[s.style].toLowerCase()}`;
-    const q = String(s.q || '').trim();
-    if (q) out += ` matching "${q}"`;
-    const unfiltered = (!s.sit || s.sit === 'all') && (!s.style || s.style === 'all') && s.n == null && !q;
-    if (unfiltered && helpers > 0) out += `, plus ${helpers} helper ${helpers === 1 ? 'tool' : 'tools'}`;
-    return out;
+  // The collections with their visible entries, in collection order, then the leftovers. Empty shelves are dropped.
+  function shelves(visible) {
+    const named = new Set(COLLECTIONS.flatMap((c) => c.ids));
+    const byId = Object.fromEntries(visible.map((g) => [g.id, g]));
+    const out = COLLECTIONS.map((c) => ({ id: c.id, title: c.title, blurb: c.blurb, games: c.ids.map((id) => byId[id]).filter((g) => g && isGame(g)) }));
+    out.push({ id: 'more', title: 'More games', blurb: '', games: gamesOf(visible).filter((g) => !named.has(g.id)) });
+    return out.filter((s) => s.games.length);
   }
 
-  // How many columns the last card should span so a shelf of `shown` cards in `cols` columns has no empty slot at the
-  // end of its last row (1 means it already fills its cell).
-  const lastSpan = (shown, cols) => (shown > 0 && cols > 1 ? cols - ((shown - 1) % cols) : 1);
+  // "2-6 players", "5+ players", "1 player": one form for every tile, from the numbers (games.js wording varies).
+  function playersShort(g) {
+    if (g.max == null) return `${g.min}+ players`;
+    if (g.min === g.max) return `${g.min} ${g.min === 1 ? 'player' : 'players'}`;
+    return `${g.min}-${g.max} players`;
+  }
+  function howPlayed(g) {
+    const one = g.styles.includes('one-phone'), own = g.styles.includes('own-phones');
+    if (one && own) return "One phone or everyone's own";
+    return one ? 'One phone' : own ? "Everyone's own phone" : 'Phone and a deck of cards';
+  }
+  const worksOffline = (g) => !ROOM_ONLY.includes(g.id);
+  const isDaily = (g) => DAILY.includes(g.id);
+  const note = (g) => (isDaily(g) ? "Today's puzzle" : g.id === 'breaker' ? 'A new code every game' : playersShort(g));
 
-  // One shelf box, for games and helper tools alike. Every box has the same markup and the same CSS size; colour
-  // arrives as two custom properties. The about line is the link's title. A helper's kicker line says what it is for.
-  function box(g) {
-    const kicker = g.kicker ? `<span class="kicker">${esc(g.kicker)}</span>` : '';
-    const chips = `<span class="chip chip--n">${esc(g.players)}</span>` + g.situations.slice(0, 2).map((x) => `<span class="chip">${esc(LABEL[x].toLowerCase())}</span>`).join('');
-    return `<li class="item"><a class="box" href="${esc(g.href)}" data-id="${esc(g.id)}" title="${esc(g.about)}" style="--c:${esc(g.color)};--t:${esc(g.ink)}">` +
-      `<span class="head"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${g.mark}</svg>` +
-      `<span class="name">${esc(g.name)}</span></span>` +
-      `${kicker}<span class="tag-line">${esc(g.tag)}</span>` +
-      `<span class="meta">${chips}</span>` +
+  // ---- colour: every cover sits in one lightness band, so a bright mint and a deep red read as equals (owner, 2026-12-21:
+  // "orange muddy vs bright mint"). The hue stays the game's own; only lightness and the loudest chroma move. OKLab.
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const gam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+  function toLab(hex) {
+    const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+  }
+  function fromLab([L, A, B]) {
+    const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+    const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0004196086 * l - 0.7034186147 * m + 1.707614701 * s];
+    return '#' + rgb.map((c) => Math.round(Math.min(1, Math.max(0, gam(Math.min(1, Math.max(0, c))))) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+  const BAND = { light: { lo: 0.7, hi: 0.78, c: 0.11 }, dark: { lo: 0.5, hi: 0.57, c: 0.1 } };
+  function tone(hex, mode) {
+    const b = BAND[mode];
+    const [L, A, B] = toLab(hex);
+    const C = Math.hypot(A, B), k = C > b.c ? b.c / C : 1;
+    return fromLab([Math.min(b.hi, Math.max(b.lo, L)), A * k, B * k]);
+  }
+  const lum = (h) => { const c = [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16) / 255)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const INK = '#1B1A17', CREAM = '#FBF6EC';
+  // The mark on a cover is ink in light and cream in dark, the same on every cover; it switches only where that would fall
+  // under 3:1 (the graphics minimum), and then to whichever reads better.
+  const inkOn = (c, mode = 'light') => {
+    const want = mode === 'dark' ? CREAM : INK;
+    if (ratio(c, want) >= 3) return want;
+    return ratio(c, INK) >= ratio(c, CREAM) ? INK : CREAM;
+  };
+  // The four custom properties a cover reads: --cl/--tl in light, --cd/--td in dark (styles.css picks one pair as --c/--t).
+  function paint(g) {
+    const cl = tone(g.color, 'light'), cd = tone(g.color, 'dark');
+    return `--cl:${cl};--tl:${inkOn(cl)};--cd:${cd};--td:${inkOn(cd, 'dark')}`;
+  }
+
+  const cover = (g, cls = '') => `<span class="cover${cls}" aria-hidden="true"><svg class="mark" viewBox="0 0 48 48" focusable="false">${g.mark}</svg></span>`;
+
+  // One tile, for every game and helper tool: a link to the game (so the page works without JavaScript; app.js opens the
+  // details sheet instead), a colour cover with the game's mark, the name, one note and "Works offline".
+  function tile(g, row = false) {
+    const off = worksOffline(g) ? '<span class="off">Works offline</span>' : '';
+    return `<li class="item"><a class="box${row ? ' box--row' : ''}" href="${esc(g.href)}" data-id="${esc(g.id)}" style="${paint(g)}">` +
+      cover(g) +
+      `<span class="cap"><span class="name">${esc(g.name)}</span><span class="note">${esc(g.kicker || note(g))}</span>${off}</span>` +
       '</a></li>';
   }
 
-  const api = { SITUATIONS, COUNTS, STYLES, ANY, LABEL, isGame, gamesOf, helpersOf, fitsPlayers, matches, filterGames, pick, pickBox, describe, lastSpan, box, esc };
+  // A shelf: a heading and a list that scrolls sideways on a phone (scroll-snap) and lays out flat on a laptop.
+  function shelf(s) {
+    const row = s.id === 'daily' || s.id === 'helpers'; // compact sets: rows, not big covers
+    return `<section class="shelf-sec" data-shelf="${esc(s.id)}" aria-labelledby="sh-${esc(s.id)}">` +
+      `<div class="shelf-head"><h2 class="shelf-title" id="sh-${esc(s.id)}">${esc(s.title)}</h2>${s.blurb ? `<p class="shelf-blurb">${esc(s.blurb)}</p>` : ''}</div>` +
+      `<ul class="shelf${row ? ' shelf--rows' : ''}" aria-labelledby="sh-${esc(s.id)}">${s.games.map((g) => tile(g, row)).join('')}</ul></section>`;
+  }
+
+  // Tonight's pick: one game a day, the same for everyone that day, from the games that fit the players chosen. Daily puzzles
+  // only when nothing else fits (one player). `day` is a whole-day number; `turn` steps on with "Another pick".
+  function tonight(visible, bucket, day, turn = 0) {
+    const fit = gamesOf(visible).filter((g) => fits(g, bucket));
+    const social = fit.filter((g) => !COLLECTIONS[2].ids.includes(g.id));
+    const list = social.length ? social : fit;
+    if (!list.length) return null;
+    const i = (((day + turn) % list.length) + list.length) % list.length;
+    return list[i];
+  }
+  const facts = (g) => [playersShort(g), howPlayed(g), worksOffline(g) ? 'Works offline' : 'Needs a connection'];
+
+  // The hero card. The Play link is the page's one filled primary.
+  function hero(g, title = "Tonight's pick") {
+    return `<div class="pick" data-id="${esc(g.id)}" style="${paint(g)}">` + cover(g, ' cover--hero') +
+      `<div class="pick-body"><div class="pick-top"><p class="pick-kicker" id="pick-kicker">${esc(title)}</p>` +
+      '<button class="f-btn f-btn--secondary pick-next" id="pick-next" type="button" hidden>Another pick</button></div>' +
+      `<h2 class="pick-name">${esc(g.name)}</h2><p class="pick-tag">${esc(g.tag)}</p>` +
+      `<ul class="facts">${facts(g).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` +
+      `<div class="pick-actions"><a class="f-btn f-btn--primary" id="pick-play" href="${esc(g.href)}">Play</a>` +
+      '<button class="f-btn f-btn--secondary" id="pick-info" type="button" hidden>Details</button></div></div></div>';
+  }
+
+  // The details sheet's body (app.js puts it in the dialog). Play is a link, so it opens the game like the tile did.
+  function details(g) {
+    const where = (g.situations || []).map((s, i) => (i ? LABEL[s].toLowerCase() : LABEL[s])).filter(Boolean).join(', ');
+    const rows = [['Players', playersShort(g)], ["How it's played", howPlayed(g)], ['Good for', where], ['Offline', worksOffline(g) ? 'Works offline' : 'Needs a connection']].filter((r) => r[1]);
+    return `<div class="sheet-cover" style="${paint(g)}">${cover(g, ' cover--sheet')}</div>` +
+      `<h2 class="f-sheet__title" id="sheet-title">${esc(g.name)}</h2>` +
+      (g.kicker ? `<p class="sheet-kicker">${esc(g.kicker)}</p>` : '') +
+      `<p class="sheet-about">${esc(g.about)}</p>` +
+      `<dl class="sheet-facts">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` +
+      `<div class="sheet-actions"><a class="f-btn f-btn--primary" href="${esc(g.href)}" data-play="${esc(g.id)}">Play</a>` +
+      `<a class="f-btn f-btn--secondary" href="${esc(g.href)}/help">How to play</a></div>`;
+  }
+
+  const api = { LABEL, COLLECTIONS, DAILY, ROOM_ONLY, PLAYERS, isGame, gamesOf, helpersOf, fits, shelves, playersShort, howPlayed, worksOffline, isDaily, note, tone, inkOn, ratio, paint, tile, shelf, tonight, facts, hero, details, esc };
   if (typeof window !== 'undefined') window.gnShelf = api;
 })();

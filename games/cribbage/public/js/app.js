@@ -158,7 +158,7 @@ const screens = {
     const at = rec && rec.game && rec.names ? `${esc(rec.names[0])} ${rec.game.scores[0]}, ${esc(rec.names[1])} ${rec.game.scores[1]} of ${TARGET}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Cribbage',
-      tagline: 'Peg your way round to 121.',
+      tagline: 'A two-player card game where pairs, runs and fifteens move your pegs round the board to 121.',
       emblem: emblem('cribbage'),
       facts: ['2 players', 'Solo or pass the phone', `First to ${TARGET}`],
       steps: [{ icon: 'deal', text: 'Six cards; two go to the crib' }, { icon: 'play', text: 'Play to 15 and 31' }, { icon: 'peg', text: 'Count your hand and peg' }],
