@@ -1,7 +1,7 @@
 /* Imposter Night: the Game Night flat paper look (see ../DESIGN.md). family.css is linked first and brings Geist and the three
    button looks. The five per-game variables are on :root; --f-line is set to ink because the outlined button uses it.
    Dark follows the phone. Every text pair is 4.5:1 or better. The canvas stays light paper in both schemes, like real paper. */
-:root{--f-accent:#F0488C;--f-on-accent:#1B1A17;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17;
+:root{--f-accent:#D81E78;--f-on-accent:#FFFFFF;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17;
   --f-line:#1B1A17;--f-danger:#A4161A;--paper-2:#EAE4D7;--muted:#4D4A42;--wash:rgba(27,26,23,.08);color-scheme:light}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){--f-danger:#FF8F88;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
@@ -37,7 +37,7 @@ a{color:inherit;text-underline-offset:3px}
 .wordmark,.screen-title,h1,h2,h3{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:break-word;hyphens:none}
 .wordmark{font-size:var(--f-fs-display);line-height:.92;letter-spacing:-.045em}
 .screen-title{font-size:var(--f-fs-xl);line-height:1.05;letter-spacing:-.03em}
-.lede{font-size:var(--f-fs-md);line-height:1.5;margin:0;max-width:36ch}
+.lede{font-size:var(--f-fs-md);line-height:1.5;margin:0;max-width:56ch}
 .muted{color:var(--muted);font-size:var(--f-fs-sm);line-height:1.45;margin:0;font-weight:500}
 .error{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;font-weight:700}
 .stack{display:grid;gap:var(--f-s3);align-content:start}

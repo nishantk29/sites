@@ -42,7 +42,7 @@ for (const [name, run] of Object.entries(call)) {
       const res = await run(req('https://gamenight.hatethespurs.com' + p));
       assert.equal(res.status, 200, p);
     }
-    assert.match(await (await run(req('https://gamenight.hatethespurs.com/'))).text(), /<h1>.*Game Night<\/h1>/s);
+    assert.match(await (await run(req('https://gamenight.hatethespurs.com/'))).text(), /<title>Game Night<\/title>[\s\S]*<h1>What are we playing\?<\/h1>/);
   });
   test(`${name}: games.hatethespurs.com keeps its 301 redirect (path and query kept)`, async () => {
     const res = await run(req('https://games.hatethespurs.com/foo/bar?x=1'));

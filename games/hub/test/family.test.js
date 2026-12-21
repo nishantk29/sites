@@ -39,14 +39,14 @@ test('per-site variables are set on :root: paper ground, ink, one ink accent, di
     assert.match(root, /--f-ink:#1B1A17/i, file);
   }
 });
-test('the page has a rail and a shelf under the kit top bar (the headline sits in the rail)', () => {
+test('the page opens on its question under the kit top bar, which names Game Night', () => {
   const idx = rd('public/index.html');
-  assert.match(idx, /<aside class="rail">\s*<div class="rail-title">\s*<h1>Game Night<\/h1>/);
+  assert.match(idx, /<main class="page" id="main">\s*<div class="top">\s*<h1>What are we playing\?<\/h1>/);
   assert.match(idx, /<!-- gk-header \{"name":"Game Night","family":"sites"\} -->/);
 });
-test('hub spacing and type use family tokens (search, notes, box text)', () => {
+test('hub spacing and type use family tokens (notes, tile text, the pick)', () => {
   const css = stripCss(rd('public/styles.css'));
-  for (const sel of ['\\.search input', '\\.noscript', '\\.box \\.tag-line']) {
+  for (const sel of ['\\.noscript', '\\.box \\.name', '\\.pick-name', '\\.shelf-title']) {
     const r = rulesFor(css, new RegExp('^' + sel + '$'));
     assert.ok(r.length && r.some((x) => /var\(--f-fs-/.test(x.body)), sel + ' uses a --f-fs-* type token');
   }

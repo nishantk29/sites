@@ -10,11 +10,11 @@ const js = (d = 'js/') => fs.readdirSync(new URL(d, pub)).filter((f) => f.endsWi
 test('no core-count or memory check gates motion', () => {
   for (const f of js()) assert.doesNotMatch(read(f), /hardwareConcurrency/, `${f} checks core count`);
 });
-test('service worker: HTML fetched with no-cache; open pages reload once on update', () => {
+test('service worker: HTML fetched with no-cache (background revalidate); a new build never reloads open pages', () => {
   const sw = read('sw.js');
-  assert.match(sw, /fetch\(req, \{ cache: 'no-cache' \}\)/);
-  assert.match(sw, /updated[\s\S]*navigate\(c\.url\)/);
-  assert.match(sw, /skipWaiting\(\)/);
+  assert.match(sw, /cache: 'no-cache'/);
+  assert.doesNotMatch(sw.replace(/\/\/.*$/gm, ''), /\.navigate\(/);
+  assert.doesNotMatch(sw, /install[\s\S]{0,900}skipWaiting\(\)[\s\S]*addEventListener\('activate'/);
 });
 test('index.html registers with updateViaCache none and reloads once on controllerchange', () => {
   const idx = read('index.html');

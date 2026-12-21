@@ -12,7 +12,7 @@ export const LINE = { body: 1.5, heading: 1.15, display: 1 };
 // Spacing, 4px base. s1 to s7 were already shared; s8 is 64 in both now (the games' 72 had no users).
 export const SPACE = { s1: 4, s2: 8, s3: 12, s4: 16, s5: 24, s6: 32, s7: 48, s8: 64 };
 export const CONTROL_H = 52; // every input, select, search field and button
-export const BORDER = 3;     // outlines of boxes, buttons and fields
+export const BORDER = 2;     // outlines of boxes, buttons and fields (2px since 2026-12-16, owner ask: thinner boxes; the focus ring stays 3px)
 export const RADIUS = 4;     // every box and control
 export const LOGO = { size: 32, radius: 7, ring: 2 }; // the app's logo tile in the top bar: 32px, 7px corners, a 2px ring in the page ink (cream in dark)
 export const SHADOW_X = 5;   // the card's HOVER/PRESS shadow: 5px 5px 0 ink, never a blur, never at rest, never on a control

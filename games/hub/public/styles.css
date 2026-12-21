@@ -3,13 +3,13 @@
    Dark mode follows the system (prefers-color-scheme) unless the page sets data-theme="light"; data-theme="dark" forces it.
    Every pair stays at 4.5:1 or better (text on paper: ink 15:1, muted 7.7:1 light and 8.6:1 dark). */
 :root{--f-accent:#1B1A17;--f-on-accent:#F4EFE6;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17;--f-line:#1B1A17;
-  --paper-2:#EAE4D7;--muted:#4D4A42;--wash:rgba(27,26,23,.08);--f-ui-font:"Geist",system-ui,sans-serif;color-scheme:light}
+  --paper-2:#EAE4D7;--muted:#4D4A42;--line-soft:rgba(27,26,23,.28);--wash:rgba(27,26,23,.08);--f-ui-font:"Geist",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){--f-accent:#F1EBDF;--f-on-accent:#171613;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;
-    --paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
+    --paper-2:#24221D;--muted:#B9B2A4;--line-soft:rgba(241,235,223,.3);--wash:rgba(241,235,223,.1);color-scheme:dark}
 }
 :root[data-theme="dark"]{--f-accent:#F1EBDF;--f-on-accent:#171613;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;
-  --paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
+  --paper-2:#24221D;--muted:#B9B2A4;--line-soft:rgba(241,235,223,.3);--wash:rgba(241,235,223,.1);color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 button,input,select,textarea,summary{font-family:inherit}
@@ -17,9 +17,9 @@ html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font
 body{min-height:100vh;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* buttons: the three family looks (filled primary, outlined secondary, red danger), with the hub's 3px ink outline and 4px corners.
+/* buttons: the three family looks (filled primary, outlined secondary, red danger), with the paper theme's 2px ink outline and 4px corners.
    Every button and field is the kit's 52px control height. */
-.f-btn{min-height:var(--f-btn-h);border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
+.f-btn{min-height:var(--f-btn-h);border-width:2px;border-radius:var(--f-r-inset);font-weight:700}
 .f-btn--primary{border-color:var(--f-ink)}
 .f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
@@ -27,78 +27,120 @@ body{min-height:100vh;min-height:100svh;background:var(--f-bg);color:var(--f-ink
 .f-btn[aria-pressed="true"]{background:var(--f-accent);border-color:var(--f-accent);color:var(--f-on-accent)}
 button:disabled{opacity:.5;cursor:default}
 
-/* page: one column on phones; from 64rem a left rail (headline, search, filters) beside the shelf. Both start on the
-   same top line, so the first screen shows games. */
+/* page: one column, phone first. The top (question, players chips, count), Tonight's pick, then shelves. On a laptop the pick
+   splits into cover and text, and each shelf lays its tiles out flat instead of scrolling. */
 /* width:100% matters: the kit makes the body a flex column (.f-std:has(> .f-footer--game)), which would shrink the page to its content */
 /* the container is the kit's --f-maxw, as every other app's header, content and footer (scripts/header-align.e2e.mjs) */
 .wrap{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:0}
-.page{display:grid;gap:var(--f-s5);padding-top:var(--f-page-top)}
-/* a laptop: the headline and the search sit in one band over the shelf, so the games start high on the page */
-@media (min-width:64rem){
-  .page{gap:var(--f-section-gap)}
-  .rail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:var(--f-section-gap);align-items:start}
+.page{display:grid;gap:var(--f-s6);padding-top:var(--f-page-top);padding-bottom:var(--f-s7);min-width:0}
+.page>*{min-width:0}
+
+.top h1{font-weight:800;font-size:var(--f-fs-h2);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+@media (min-width:48rem){.top h1{font-size:var(--f-fs-h1)}}
+/* players: the one quick filter, as a row of chips (the family secondary button; pressed takes the primary look) */
+.players{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s2);margin-top:var(--f-s4)}
+.players-label{flex-basis:100%;font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
+@media (min-width:40rem){.players-label{flex-basis:auto;margin-right:var(--f-s1)}}
+.players .f-btn{min-height:var(--f-btn-h);min-width:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-small)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);margin-top:var(--f-s3)}
+.settings-entry{padding:0 var(--f-s4);font-size:var(--f-fs-small)}
+.count{font-size:var(--f-fs-small);font-weight:600;color:var(--muted);line-height:1.4;min-height:1.4em}
+.empty{padding:var(--f-s4);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:700}
+
+/* colour: each cover carries two pairs (light --cl/--tl, dark --cd/--td) from shelf.js, both inside one lightness band, so
+   no game shouts and none sinks. The page picks one pair here; nothing else on the page is per-game. */
+.box,.pick,.sheet-cover{--c:var(--cl);--t:var(--tl)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.box,.pick,.sheet-cover){--c:var(--cd);--t:var(--td)}}
+:root[data-theme="dark"] :is(.box,.pick,.sheet-cover){--c:var(--cd);--t:var(--td)}
+.cover{display:grid;place-items:center;background:var(--c);color:var(--t);overflow:hidden}
+.cover .mark{width:46%;height:auto;fill:currentColor;display:block}
+
+/* Tonight's pick: one bordered card, cover on top on a phone, cover beside the text from 48rem */
+.pick{display:grid;border:2px solid var(--f-ink);border-radius:var(--f-r-inset);overflow:hidden;background:var(--f-bg)}
+.cover--hero{aspect-ratio:3/1;border-bottom:2px solid var(--f-ink)}
+.cover--hero .mark{width:auto;height:62%}
+.pick-body{padding:var(--f-card-pad);display:flex;flex-direction:column;gap:var(--f-s2);min-width:0}
+.pick-top{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s2)}
+.pick-kicker{font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
+.pick-top .f-btn{min-height:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-small)}
+.pick-name{font-weight:800;font-size:var(--f-fs-h2);line-height:1.05;letter-spacing:-.03em}
+.pick-tag{font-size:var(--f-fs-body);line-height:1.4}
+.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.facts li{font-size:var(--f-fs-small);font-weight:600;line-height:1.3;padding:2px var(--f-s2);border:2px solid var(--line-soft);border-radius:var(--f-r-inset)}
+.pick-actions{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin-top:var(--f-s3)}
+.pick-actions .f-btn{flex:1 1 auto;text-decoration:none}
+@media (min-width:48rem){
+  .pick{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .cover--hero{aspect-ratio:auto;min-height:15rem;border-bottom:0;border-right:2px solid var(--f-ink)}
+  .cover--hero .mark{height:auto;width:30%}
+  .pick-body{justify-content:center;padding:var(--f-s6)}
+  .pick-name{font-size:var(--f-fs-h1)}
+  .pick-actions .f-btn{flex:0 0 auto}
 }
-.rail{min-width:0}
-.main{container-type:inline-size;min-width:0}
 
-.rail h1{font-weight:900;font-size:var(--f-fs-h1);line-height:1;letter-spacing:-.035em;overflow-wrap:break-word;text-wrap:balance}
-.intro{margin-top:var(--f-s2);font-size:var(--f-fs-lead);line-height:1.4;max-width:32ch}
-
-.search{margin-top:var(--f-s3)}
-.search input{display:block;width:100%;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:var(--f-fs-md);font-weight:500;line-height:1;-webkit-appearance:none;appearance:none}
-.search input::placeholder{color:var(--muted)}
-.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
-.search input:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
-
-.actions{display:flex;flex-wrap:wrap;gap:var(--f-s3);margin-top:var(--f-s5)}
-.actions .f-btn{min-height:var(--f-btn-h)}
-
-/* filter panel: a bordered panel of pressed buttons; three groups in one column on phones, three across when there is room */
-.filters{margin-top:var(--f-s4);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2)}
-.fgroups{display:grid;gap:var(--f-s4)}
-@media (min-width:40rem){.fgroups{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:64rem){.fgroups{grid-template-columns:1fr}}
-.flabel{font-weight:700;font-size:var(--f-fs-sm);margin-bottom:var(--f-s2)}
-.tags{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.tags .f-btn{min-height:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-sm);font-weight:600}
-
-.count{margin-top:var(--f-s4);font-size:var(--f-fs-md);font-weight:700;color:var(--f-ink);line-height:1.4}
-.empty{margin-top:var(--f-s4);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}
-.empty p{font-size:var(--f-fs-md);font-weight:700;margin-bottom:var(--f-s3)}
-
-/* the shelf: cards size to their content (no fixed height), so text can never touch or cross the border; a grid row is as
-   tall as its tallest card. Columns follow the room the shelf gets (container queries on .main), 1 on phones, 2 on tablets,
-   3 on desktop. The last card spans the leftover cells (app.js sets it for the filtered shelf; the rules below do it for the
-   unfiltered page before JavaScript runs), so there is never an empty slot at the right. */
-.shelf{list-style:none;margin:0;padding:0 var(--f-shadow-x) var(--f-shadow-x) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-card-gap)}
-@container (min-width:34rem){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf:not([data-fit]) .item:last-child:nth-child(odd){grid-column:span 2}}
-@container (min-width:48rem){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.shelf:not([data-fit]) .item:last-child:nth-child(odd){grid-column:auto}
-  .shelf:not([data-fit]) .item:last-child:nth-child(3n+2){grid-column:span 2}.shelf:not([data-fit]) .item:last-child:nth-child(3n+1){grid-column:span 3}}
-.item{min-width:0;display:flex}
+/* shelves: a heading, then a row of tiles. On a phone the row scrolls sideways under the thumb, bleeds to the screen edge and
+   snaps tile by tile, with the next tile peeking in; its 8px of inner room keeps a tile's hover lift, shadow and focus ring
+   unclipped. From 64rem the row lays out flat with overflow visible, aligned to the page edges (scripts/header-align.e2e.mjs). */
+.shelves{display:grid;gap:var(--f-s6)}
+.shelves:empty{display:none}
+.shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--f-s3);margin-bottom:var(--f-s2)}
+.shelf-title{font-weight:800;font-size:var(--f-fs-h3);line-height:var(--f-lh-heading);letter-spacing:-.02em}
+.shelf-blurb{font-size:var(--f-fs-small);color:var(--muted)}
+.shelf{list-style:none;margin:0 calc(-1 * var(--f-margin));padding:var(--f-s2) var(--f-margin) var(--f-s3);display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:var(--f-s3);
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--f-margin);scrollbar-width:thin}
+.shelf>.item{scroll-snap-align:start;min-width:0;display:flex}
 .item>.box{flex:1 1 auto}
-/* the main column ends 48px above the footer; the helper tools shelf sits 48px below the games, its heading 20px above its card */
-.main{padding-bottom:var(--f-s7)}
-.helpers{margin-top:var(--f-s7)}
-.helpers-title{font-weight:900;font-size:var(--f-fs-h2);line-height:var(--f-lh-heading);letter-spacing:-.02em;margin-bottom:var(--f-s5)}
-/* a card: icon and name in one row, one description, then small tags. 16px padding on every side (24 from 740px). */
-.box{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--f-s2);padding:var(--f-card-pad);min-width:0;
-  background:var(--c);color:var(--t);border:var(--f-border-w) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;
-  text-decoration:none;touch-action:manipulation}
+@media (min-width:40rem){.shelf{grid-auto-columns:27%}}
+@media (min-width:64rem){.shelf{margin:0;padding:0;grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;scroll-snap-type:none}}
+/* the daily puzzles are one compact set: a stacked list on a phone, five across on a laptop */
+.shelf--rows{margin:0;padding:0;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none;gap:var(--f-s2)}
+@media (min-width:40rem){.shelf--rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:64rem){.shelf--rows{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* a tile: one border (2px ink, both themes), a square colour cover with the game's mark, then the name and two quiet lines on
+   the page colour. No pills, no per-game outline. */
+.box{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--f-bg);color:var(--f-ink);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);
+  overflow:hidden;text-decoration:none;touch-action:manipulation;box-shadow:none}
+.box .cover{aspect-ratio:5/4;border-bottom:2px solid var(--f-ink)}
+.box .cap{display:flex;flex-direction:column;gap:2px;padding:var(--f-s3)}
+.box .name{font-weight:700;font-size:var(--f-fs-body);line-height:1.2;letter-spacing:-.01em;overflow-wrap:break-word}
+.box .note,.box .off{font-size:var(--f-fs-small);line-height:1.3;color:var(--muted)}
+.box--row{flex-direction:row;align-items:stretch}
+.box--row .cover{aspect-ratio:auto;flex:none;width:4.5rem;border-bottom:0;border-right:2px solid var(--f-ink)}
+.box--row .cover .mark{width:58%}
+.box--row .cap{justify-content:center;padding:var(--f-s3)}
 .box:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
-.box.picked{outline:4px solid var(--f-ink);outline-offset:4px}
-.box .head{display:flex;align-items:center;gap:var(--f-s3);min-width:0}
-.box .mark{flex:none;width:2rem;height:2rem;fill:currentColor}
-.box .name{font-weight:900;font-size:var(--f-fs-h3);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;hyphens:none}
-.box .kicker{font-weight:700;font-size:var(--f-fs-small);line-height:1.35}
-.box .tag-line{font-size:var(--f-fs-body);line-height:1.35;font-weight:400}
-/* the facts are a row of small tags with a gap between them: players first, then one or two places it suits */
-.box .meta{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin-top:auto;padding-top:var(--f-s1)}
-.box .chip{display:inline-block;padding:2px var(--f-s2);border:2px solid currentColor;border-radius:var(--f-r-inset);font-size:var(--f-fs-small);font-weight:700;line-height:1.3;white-space:nowrap}
-.box .chip--n{background:var(--t);color:var(--c)}
-/* dark: the ink is cream, so a cream outline right against a cream shadow reads as one thick double edge. The card keeps one cream
-   hard shadow (the shared anatomy) and its outline takes the card's own colour, so the box and its shadow are one step apart. */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .box{border-color:var(--c)}}
-:root[data-theme="dark"] .box{border-color:var(--c)}
+
+/* the details sheet: the kit's <dialog class="f-sheet">, with the game's cover, the about line, the facts and Play */
+.sheet::backdrop{background:rgba(15,14,12,.6)}
+.sheet-bar{display:flex;justify-content:flex-end;margin-bottom:var(--f-s3)}
+.sheet-bar .f-sheet__close{padding:0 var(--f-s3);font-size:var(--f-fs-small)}
+.sheet-bar--title{justify-content:space-between;align-items:center;gap:var(--f-s3)}
+.setting{padding:var(--f-s4) 0;border-top:2px solid var(--line-soft)}
+.setting-label{font-size:var(--f-fs-body);font-weight:700;margin-bottom:var(--f-s2)}
+.choices{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.choices .f-btn{padding:0 var(--f-s4);font-size:var(--f-fs-small)}
+.setting-note{margin-top:var(--f-s2);font-size:var(--f-fs-small);color:var(--muted);line-height:1.4}
+.sheet-bar .f-sheet__close:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+.sheet-cover{border:2px solid var(--f-ink);border-radius:var(--f-r-inset);overflow:hidden;margin-bottom:var(--f-s4)}
+.cover--sheet{height:7.5rem}
+.cover--sheet .mark{width:auto;height:64%}
+.sheet .f-sheet__title{font-size:var(--f-fs-h2);font-weight:800;letter-spacing:-.03em}
+.sheet-kicker{margin-top:var(--f-s1);font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
+.sheet-about{margin-top:var(--f-s3);font-size:var(--f-fs-body);line-height:1.45}
+.sheet-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3);margin-top:var(--f-s4);padding-top:var(--f-s4);border-top:2px solid var(--line-soft)}
+.sheet-facts dt{font-size:var(--f-fs-small);color:var(--muted)}
+.sheet-facts dd{margin:0;font-size:var(--f-fs-small);font-weight:700;line-height:1.3}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin-top:var(--f-s5)}
+.sheet-actions .f-btn{flex:1 1 10rem;text-decoration:none}
+.sheet[open]{animation:sheet-in var(--f-dur-fast) var(--f-ease) both}
+@keyframes sheet-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sheet[open]{animation:none}}
+/* Settings, Motion: Reduce does on this page what the device setting does */
+:root[data-motion="reduce"] .sheet[open]{animation:none}
+:root[data-motion="reduce"] :is(.box,.f-btn){transition:none}
+:root[data-motion="reduce"] :is(.box,.f-btn):is(:hover,:active){transform:none}
+
 /* motion: the shared interaction states (docs/design-standard.md): hover lifts, press sinks, off under reduced motion */
 .box{--f-ix-rest:5px 5px 0;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
 @media (hover:hover){.box:hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}
@@ -110,11 +152,11 @@ button:disabled{opacity:.5;cursor:default}
 /* install banner (pwa-install.js injects its own style; these win on specificity): paper card, ink outline and
    hard shadow like the boxes; the primary is ink, the secondary outlined */
 :root{--pwa-bg:var(--f-bg);--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
-.pwa-bar{flex-wrap:wrap;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
+.pwa-bar{flex-wrap:wrap;border:2px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 .pwa-bar span{flex:1 1 12rem}
 .pwa-bar button{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:700;white-space:nowrap;border-radius:var(--f-r-inset);min-height:var(--f-btn-h)}
-.pwa-bar button.pwa-go{background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-accent)}
-.pwa-bar button.pwa-x{background:transparent;color:var(--f-ink);border:3px solid var(--f-ink)}
+.pwa-bar button.pwa-go{background:var(--f-accent);color:var(--f-on-accent);border:2px solid var(--f-accent)}
+.pwa-bar button.pwa-x{background:transparent;color:var(--f-ink);border:2px solid var(--f-ink)}
 
 /* reduced motion: the boxes and buttons do not move or ease at all (their hover and press lifts are only set with motion allowed) */
 @media (prefers-reduced-motion:reduce){.box,.f-btn{transition:none}}

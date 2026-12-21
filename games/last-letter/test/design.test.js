@@ -93,7 +93,7 @@ test('no emoji or symbol glyphs as UI; no gradients; only hard offset shadows', 
   assert.match(kit, /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\);/);
   assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);border-radius:var\(--f-r-inset\);/);
   assert.doesNotMatch(kit.match(/\.f-box,\.f-hero\{[^}]*\}/)[0], /box-shadow/); // no shadow at rest
-  assert.match(kit, /--f-border:3px;/);
+  assert.match(kit, /--f-border:2px;/); // thinner boxes, owner ask 2026-12-16
   for (const [sel, cls] of [['the hero', /class: 'f-hero'/], ['the letter card', /class: 'f-box letter-stage'/], ['the lives panel', /class: 'lives f-box'/]]) {
     assert.match(read('public/js/app.js'), cls, sel);
   }
@@ -161,7 +161,7 @@ test('service worker: stamped at build time, FILES lists every served file, mani
   const version = stampAssets('.', { out, name: 'last-letter' });
   assert.match(version, /^last-letter-[0-9a-f]{10}$/);
   assert.ok(read(path.join(out, 'sw.js')).includes(`const VERSION = '${version}';`));
-  const files = [...sw.match(/const FILES = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const files = [...sw.match(/const (?:FILES|PRECACHE) = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   const served = [];
   (function walk(d) {
     for (const e of readdirSync(d)) {
@@ -170,7 +170,8 @@ test('service worker: stamped at build time, FILES lists every served file, mani
       else served.push('/' + path.relative('public', f));
     }
   })('public');
-  const skip = new Set(['/sw.js', '/fonts/LICENSE-geist.txt']);
+  const skip = new Set(['/sw.js']); // licence text files are served but not needed offline
+  for (const f of [...served]) if (f.endsWith('.txt')) skip.add(f);
   for (const f of served.filter((x) => !skip.has(x))) assert.ok(files.includes(f === '/index.html' ? '/' : f), `${f} missing from sw FILES`);
   for (const f of files) assert.ok(f === '/' || existsSync('public' + f), `${f} listed but not served`);
   const man = JSON.parse(read('public/manifest.webmanifest'));

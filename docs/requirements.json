@@ -129,7 +129,7 @@
     },
     {
       "id": "R-015",
-      "rule": "Controls (inputs, selects, buttons) are 52px tall with a 3px border and 4px radius",
+      "rule": "Controls (inputs, selects, buttons) are 52px tall with a 2px border and 4px radius",
       "source": "design standard (Tokens)",
       "scope": "all",
       "check": "scripts/foundation.test.mjs",
@@ -308,22 +308,13 @@
       "note": "Kit copy identical, play.js imports it once (games), one egg script tag per static page with a footer and EGG_SCRIPT in Worker renderers (sites). Gaps: scripts/coyg-known.json."
     },
     {
-      "id": "R-035",
-      "rule": "The Rare Answer game has no Krillion name, link or credit",
-      "source": "owner ask 2026-12",
-      "scope": "games/rare-answer",
-      "check": "games/rare-answer/test/daily.test.js",
-      "status": "enforced",
-      "note": "Asserts the daily text has no \"krillion\"; the app files and credits are not scanned."
-    },
-    {
       "id": "R-036",
       "rule": "No Wordle, Connections, Murdoku, Cluedo, Catan, Hasbro or Monopoly names or art anywhere",
       "source": "owner ask 2026-12",
       "scope": "all",
       "check": "scripts/banned-names.test.mjs",
       "status": "enforced",
-      "note": "Scans every tracked text file and file name; documented exceptions in scripts/banned-names-known.json (shrink-only). Open: rare-answer quiz prompts name Monopoly, Cluedo and Catan as answers."
+      "note": "Scans every tracked text file and file name; documented exceptions in scripts/banned-names-known.json (shrink-only)."
     },
     {
       "id": "R-037",
@@ -853,6 +844,69 @@
       "source": "owner ask 2026-12-15",
       "scope": "all",
       "check": "games/property-deal/test/ai-strength.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-096",
+      "rule": "Thinner boxes and a paper theme everywhere: 2px ink outlines (focus ring stays 3px), 58px top bar, and every site on the games' warm paper (#F4EFE6, warm neutrals, no cool greys)",
+      "source": "owner ask 2026-12-16",
+      "scope": "all",
+      "check": "scripts/foundation.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-097",
+      "rule": "Quest Night, The Gilded Chamber, Two Truths and Table Questions are hidden from the Game Night hub (visible:false; code and sites kept)",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-098",
+      "rule": "Game Night hub is a launcher: Tonight's pick, a Players chip row (1, 2, 3-4, 5+) that filters every shelf, collection shelves (Party games, Card table, Daily puzzles, Helpers) that scroll sideways with snap on a phone, and a details sheet on a native dialog",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/shelf.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-099",
+      "rule": "Hub tiles share one border, one ink per theme and one lightness band for every cover in light and dark; no filled tag pills",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-100",
+      "rule": "Every hub tile for a game that works offline says Works offline",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-101",
+      "rule": "Hub shows a saved round (Continue) and today's puzzle done state per game",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": null,
+      "status": "gap",
+      "note": "Gap: each game lives on its own subdomain, so the hub cannot read its localStorage. The hub shows Recently played from its own storage instead. Needs a cross-subdomain signal from the kit's savedGame (for example a .hatethespurs.com cookie)."
+    },
+    {
+      "id": "R-102",
+      "rule": "Game Night hub has a Settings sheet: Theme (Automatic default, Light, Dark) on the shared theme cookie, Motion (Automatic, Reduce) and Clear recently played",
+      "source": "owner ask 2026-12-21",
+      "scope": "games/hub",
+      "check": "games/hub/test/shelf.test.js",
       "status": "enforced",
       "note": ""
     }

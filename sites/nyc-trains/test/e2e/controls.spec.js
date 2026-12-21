@@ -41,7 +41,7 @@ test('picker: Saved is a tag inside its row, one focus ring, compact LIRR pills,
   await input.focus();
   await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab');
   const ring = await input.evaluate((el) => { const cs = getComputedStyle(el); return { ow: cs.outlineWidth, off: cs.outlineOffset, bw: cs.borderTopWidth }; });
-  expect(ring.ow).toBe('3px'); expect(ring.off).toBe('-3px'); expect(ring.bw).toBe('3px'); // outline sits on the border: one ring
+  expect(ring.ow).toBe('3px'); expect(ring.off).toBe('-3px'); expect(ring.bw).toBe('2px'); // outline sits over the border: one ring
 
   await input.fill('grand central');
   const lirr = picker.locator('.pick-row', { hasText: 'Grand Central' }).filter({ hasText: 'LIRR' }).first();

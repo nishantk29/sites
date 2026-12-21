@@ -1,8 +1,8 @@
 /* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
    do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
 :root{
-  --f-accent:#E8B04B;
-  --f-on-accent:#111113;
+  --f-accent:#8CC63F;
+  --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
   --f-bg:#F4EFE6;
   --f-ink:#1B1A17;
@@ -68,7 +68,7 @@
 .wd-room{position:absolute;box-sizing:border-box;padding:var(--f-s1) var(--f-s1);font-size:15px;font-weight:700;line-height:1.1;letter-spacing:.01em;pointer-events:none;color:var(--f-ink);display:flex;align-items:flex-start;overflow:hidden;z-index:1}
 .wd-room--v{writing-mode:vertical-rl;padding:var(--f-s1) var(--f-s1);align-items:flex-start}
 .wd-mark{display:grid;place-items:center;line-height:1;pointer-events:none}
-.wd-mark--x{font-size:26px;font-weight:700;opacity:.55;margin-bottom:var(--f-s3)}
+.wd-mark--x{font-size:28px;font-weight:700;opacity:.55;margin-bottom:var(--f-s3)}
 .wd-avwrap{display:inline-grid;line-height:0}
 .wd-grid[style*="--n:3"] .wd-room{font-size:17px}
 .wd-notes{display:flex;gap:var(--f-s1);flex-wrap:wrap;justify-content:center;max-width:70%;margin-bottom:var(--f-s2)}
@@ -100,7 +100,7 @@
 .wd-pop{position:absolute;z-index:6;width:min(284px,100%);box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s1);padding:var(--f-s2);background:var(--f-bg);border:2px solid var(--f-ink);border-radius:4px;left:clamp(0px,calc((var(--c) + .5) * 100% / var(--n) - 142px),calc(100% - min(284px,100%)));animation:wd-in .14s ease-out}
 .wd-pop[data-side="below"]{top:calc((var(--r) + 1) * 100% / var(--n) + 4px)}
 .wd-pop[data-side="above"]{bottom:calc((var(--n) - var(--r)) * 100% / var(--n) + 4px)}
-.wd-pop-btn{display:flex;align-items:center;gap:var(--f-s2);min-height:44px;padding:var(--f-s1) var(--f-s2);border:2px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:600 15px/1.1 var(--f-ui-font);cursor:pointer;text-align:left}
+.wd-pop-btn{display:flex;align-items:center;gap:var(--f-s2);min-height:52px;padding:var(--f-s1) var(--f-s2);border:2px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:600 15px/1.1 var(--f-ui-font);cursor:pointer;text-align:left}
 .wd-pop-btn:hover{background:var(--f-ink);color:var(--f-bg)}
 .wd-pop-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 .wd-pop-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}

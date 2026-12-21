@@ -68,14 +68,14 @@ for (const app of process.argv.slice(2)) {
         if (!/Geist/i.test(cs.fontFamily)) out.font = cs.fontFamily;
       }
       out.gradient = [...document.querySelectorAll('main *, section *, article *, button')].filter((e) => /gradient/.test(getComputedStyle(e).backgroundImage) && getComputedStyle(e).position !== 'fixed' && getComputedStyle(e).position !== 'absolute').length;
-      // Family look: the page ground is light paper in the light scheme, buttons carry a 3px ink outline,
+      // Family look: the page ground is light paper in the light scheme, buttons carry a 2px ink outline (owner ask 2026-12-16; was 3px),
       // and no surface has a shadow at rest (the hard offset shadow shows on hover and press only).
       // Any CSS colour (rgb, oklch, color-mix...) through a 1px canvas, so a palette written in oklch reads right.
       const lum = (c) => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 1, 1); const [r, g, b] = x.getImageData(0, 0, 1, 1).data; return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
       let ground = getComputedStyle(document.body).backgroundColor;
       if (/rgba\(.*, 0\)|transparent/.test(ground)) ground = getComputedStyle(document.documentElement).backgroundColor;
       out.groundLum = lum(ground);
-      out.outlined = ctl.some((e) => parseFloat(getComputedStyle(e).borderTopWidth) >= 2.5);
+      out.outlined = ctl.some((e) => parseFloat(getComputedStyle(e).borderTopWidth) >= 2);
       // No box has a shadow at rest (docs/design-standard.md); the offset shadow is the hover and press state only. The full per-route scan is scripts/no-resting-shadow.e2e.mjs.
       out.restShadow = [...document.querySelectorAll('body *')].some((e) => { const sh = getComputedStyle(e).boxShadow; return sh !== 'none' && !/inset|(^|, )rgb[a]?\([^)]*\) 0px 0px 0px [\d.]+px/.test(sh) && /(-?[1-9]\d*(?:\.\d+)?)px (-?[1-9]\d*(?:\.\d+)?)px 0px/.test(sh); });
       return out;
@@ -86,7 +86,7 @@ for (const app of process.argv.slice(2)) {
     if (d.caps.length) dz.push(`all-caps labels (use sentence case): ${d.caps.slice(0, 3).join(' | ')}`);
     if (d.emoji.length) dz.push(`emoji used as UI: ${d.emoji.slice(0, 3).join(' | ')}`);
     if (label === 'light' && d.groundLum < 0.7) dz.push('the page ground is dark in the light scheme (the family is warm paper)');
-    if (!d.outlined) dz.push('no button has the 3px ink outline');
+    if (!d.outlined) dz.push('no button has the 2px ink outline');
     if (d.restShadow) dz.push('a surface has a shadow at rest (the offset shadow is for hover and press only)');
     if (d.gradient) dz.push(`${d.gradient} gradient(s) on content`);
     if (label === 'light' && d.tap) dz.push(`${d.tap} control(s) under 44px`);

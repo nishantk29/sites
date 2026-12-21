@@ -6,7 +6,7 @@
    Motion: transform and opacity only, 400ms or less, one ease, fully off under prefers-reduced-motion and when data-fx is off.
    The one exception that loops is the Dial mascot's blink and needle sway (the page's one animated hero, AGENTS.md). */
 :root{
-  --f-accent:#E0AE52;
+  --f-accent:#FFC20E;
   --f-on-accent:#1B1A17;
   --f-display-font:"Geist",system-ui,sans-serif;
   --f-bg:#F4EFE6;
@@ -37,7 +37,7 @@ b{font-weight:700}
 [tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
 .eyebrow{font-size:var(--f-fs-xs);font-weight:700}
 .muted,.note{color:var(--muted);font-size:var(--f-fs-sm)}
-.lede{font-size:var(--f-fs-md);line-height:1.5;text-wrap:balance}
+.lede{font-size:var(--f-fs-md);line-height:1.5;text-wrap:pretty}
 
 /* buttons: the three family looks with the hub's 3px ink outline and 4px corners; the filled primary is gold */
 .f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
@@ -68,7 +68,7 @@ b{font-weight:700}
 .hero-peg{display:block;flex:0 1 44px;min-width:0;aspect-ratio:1}
 .hero-peg .peg-art{display:block;width:100%;height:100%}
 .hero-title,.result-title{font-weight:900;font-size:clamp(2.75rem,1.6rem + 6vw,4.25rem);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
-.hero .lede{max-width:30ch}
+.hero .lede{max-width:56ch}
 .levels{border:0;margin:0;padding:0;display:grid;gap:var(--f-s3)}
 .levels legend{padding:0;margin-bottom:var(--f-s3);font-weight:700;font-size:var(--f-fs-md)}
 .level{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:64px;padding:var(--f-s3) var(--f-s4);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);cursor:pointer;touch-action:manipulation}

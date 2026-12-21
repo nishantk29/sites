@@ -3,7 +3,7 @@
     {
       "order": 110,
       "id": "truths",
-      "visible": true,
+      "visible": false,
       "kind": "game",
       "name": "Two Truths",
       "href": "https://twotruths.hatethespurs.com",
@@ -21,8 +21,8 @@
       ],
       "tag": "Tell two truths and a lie, then spot the lie.",
       "about": "One phone shows a prompt card, and the storyteller says three things out loud. One of them is a lie. Everyone asks questions, then guesses which one is the lie. Each right guess scores a point, and the storyteller scores a point for each wrong guess. Or play in a room on everyone's own phone and vote in secret.",
-      "color": "#9BD67A",
-      "ink": "#13290B",
+      "color": "#8A9A2A",
+      "ink": "#1B1A17",
       "mark": "<rect x=\"4\" y=\"6\" width=\"26\" height=\"18\" rx=\"5\"/><rect x=\"18\" y=\"24\" width=\"26\" height=\"18\" rx=\"5\" opacity=\".55\"/>"
     }
   ],

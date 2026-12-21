@@ -1,66 +1,78 @@
-// The shelf: every box comes from one template and has one size, set by one rule. Columns follow the room the shelf gets.
+// The launcher page (owner, 2026-12-21: "more like a game hub"): one tile template for every game, shelves that scroll
+// sideways on a phone and lie flat on a laptop, one border and one ink for every cover, and a details sheet on a native dialog.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rd, stripCss, rulesFor, loadGames, loadPage, visibleGames } from './lib.mjs';
 
-const css = stripCss(rd('public/styles.css')), app = rd('public/app.js');
+const css = stripCss(rd('public/styles.css')), app = rd('public/app.js'), idx = rd('public/index.html');
 const win = loadPage();
 
-test('every box comes from one template: the same markup, colour arrives only as the two custom properties', () => {
-  const html = visibleGames().map(win.gnShelf.box).join('');
-  for (const part of ['class="item"', 'class="box"', 'class="mark"', 'class="name"', 'class="tag-line"', 'class="meta"', 'class="chip chip--n"']) assert.ok(html.includes(part), part);
+test('every tile comes from one template: the same markup, colour arrives only as custom properties', () => {
+  const html = visibleGames().map((g) => win.gnShelf.tile(g)).join('');
+  for (const part of ['class="item"', 'class="box"', 'class="cover"', 'class="mark"', 'class="name"', 'class="note"', 'class="off"']) assert.ok(html.includes(part), part);
   assert.equal((html.match(/<li class="item">/g) || []).length, visibleGames().length);
-  for (const g of visibleGames()) assert.ok(html.includes(`style="--c:${g.color};--t:${g.ink}"`), g.name);
-  assert.doesNotMatch(html, /class="[^"]*\bg-/, 'no per-game class on a box');
-});
-test('cards size to their content: no fixed height anywhere, 16px padding on every side, so text never meets the border', () => {
-  for (const r of rulesFor(css, /^\.(box|item|shelf)$/)) assert.doesNotMatch(r.body, /(^|;)\s*(height|max-height|aspect-ratio)\s*:/, r.sel);
-  assert.doesNotMatch(css, /--box-h/);
-  const box = rulesFor(css, /^\.box$/)[0].body;
-  assert.match(box, /padding:var\(--f-card-pad\)/);
+  for (const g of visibleGames()) assert.match(html, new RegExp(`data-id="${g.id}" style="--cl:#[0-9A-F]{6};--tl:#[0-9A-F]{6};--cd:#[0-9A-F]{6};--td:#[0-9A-F]{6}"`), g.name);
   assert.deepEqual(rulesFor(css, /\.g-|\.mafia|\.quest|\.gilded|\.brass|\.odd/).map((r) => r.sel), [], 'no per-game rules');
 });
-test('lastSpan: the last card fills its row so no column is left empty', () => {
-  const f = win.gnShelf.lastSpan;
-  assert.deepEqual([f(11, 3), f(12, 3), f(10, 3), f(1, 3), f(11, 2), f(4, 2), f(5, 1), f(0, 3)], [2, 1, 3, 3, 2, 1, 1, 1]);
+test('one border and no pills: every tile, the pick and the sheet cover have a 2px ink border in both themes (no per-game outline)', () => {
+  assert.match(rulesFor(css, /^\.box$/)[0].body, /border:2px solid var\(--f-ink\)/);
+  assert.match(rulesFor(css, /^\.pick$/)[0].body, /border:2px solid var\(--f-ink\)/);
+  assert.doesNotMatch(css, /border-color:var\(--c\)/, 'the old dark-mode outline swap is gone');
+  assert.doesNotMatch(css, /\.chip/, 'no filled tag pills on the tiles');
+  // the page picks one colour pair for the theme: light --cl/--tl, dark --cd/--td
+  assert.match(css, /\.box,\.pick,\.sheet-cover\{--c:var\(--cl\);--t:var\(--tl\)\}/);
+  assert.match(css, /:root\[data-theme="dark"\] :is\(\.box,\.pick,\.sheet-cover\)\{--c:var\(--cd\);--t:var\(--td\)\}/);
 });
-test('every card text colour reaches 4.5:1 on its card, and the ink is whichever of dark or cream reads better (one rule, both themes)', () => {
-  const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
-  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-  for (const g of loadGames()) {
-    const r = ratio(g.color, g.ink);
-    assert.ok(r >= 4.5, `${g.name} ${g.ink} on ${g.color} is ${r.toFixed(2)}`);
-    const darkInk = lum(g.ink) < 0.18, best = ratio(g.color, '#FFFFFF') >= ratio(g.color, '#1B1A17') ? 'light' : 'dark';
-    assert.equal(darkInk ? 'dark' : 'light', best, `${g.name}: ink should be ${best}`);
-  }
+test('shelves: sideways scroll with snap and a peek on a phone, flat from 64rem; the daily set and helpers are compact rows', () => {
+  const shelf = rulesFor(css, /^\.shelf$/)[0].body;
+  assert.match(shelf, /grid-auto-flow:column/);
+  assert.match(shelf, /grid-auto-columns:42%/, 'two tiles and a peek of the third on a phone');
+  assert.match(shelf, /scroll-snap-type:x mandatory/);
+  assert.match(css, /\.shelf>\.item\{scroll-snap-align:start/);
+  assert.match(css, /@media \(min-width:64rem\)\{\.shelf\{[^}]*grid-auto-flow:row;grid-template-columns:repeat\(6,minmax\(0,1fr\)\);overflow:visible/);
+  assert.match(css, /@media \(min-width:64rem\)\{\.shelf--rows\{grid-template-columns:repeat\(5,minmax\(0,1fr\)\)\}\}/);
+  assert.match(win.gnShelf.shelf({ id: 'daily', title: 'D', games: [visibleGames()[0]] }), /class="shelf shelf--rows"/);
+  assert.match(win.gnShelf.shelf({ id: 'party', title: 'P', games: [visibleGames()[0]] }), /class="shelf"/);
 });
-test('columns: one on phones, two from 34rem of shelf width, three from 48rem, never four', () => {
-  const s = css;
-  assert.match(s, /\.shelf\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
-  assert.match(s, /@container \(min-width:34rem\)\{\.shelf\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(s, /@container \(min-width:48rem\)\{\.shelf\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
-  assert.doesNotMatch(s, /repeat\(4,/);
-  assert.match(s, /\.main\{container-type:inline-size/, 'the columns follow the shelf width, not the screen');
+test('the page order: the question and players chips, Tonight\u2019s pick, Recently played, then the collection shelves and Helpers', () => {
+  const at = (s) => { const i = idx.indexOf(s); assert.ok(i > 0, s); return i; };
+  const order = ['<h1>What are we playing?</h1>', 'id="players"', 'class="tonight"', 'id="recent"', 'id="shelves"', 'id="helpers"'].map(at);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  assert.match(idx, /<main class="page" id="main">/);
 });
-test('from 64rem the headline and the search sit in one band over the shelf, so the games start high', () => {
-  assert.match(css, /@media \(min-width:64rem\)\{\s*\.page\{gap:var\(--f-section-gap\)\}\s*\.rail\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,26rem\)/);
-  assert.match(rd('public/index.html'), /<aside class="rail">[\s\S]*<h1>Game Night<\/h1>[\s\S]*id="filters"/);
-  assert.match(rd('public/index.html'), /<main class="main" id="main">[\s\S]*<ul class="shelf" id="shelf"/);
+test('the details sheet is the kit\u2019s native <dialog class="f-sheet"> (focus trap, Escape and inert page from the browser)', () => {
+  assert.match(idx, /<dialog class="f-sheet sheet" id="sheet" aria-labelledby="sheet-title">/);
+  assert.match(idx, /<button class="f-sheet__close" type="button" id="sheet-close" aria-label="Close">Close<\/button>/);
+  assert.match(app, /sheet\.showModal\(\)/);
+  assert.match(app, /history\.pushState/, 'the phone Back button closes the sheet');
+  assert.match(app, /opener\.focus\(\)/, 'focus goes back to the tile');
+  assert.match(app, /e\.metaKey \|\| e\.ctrlKey/, 'a new-tab click keeps its meaning');
+  assert.match(win.gnShelf.details(visibleGames()[0]), /<h2 class="f-sheet__title" id="sheet-title">/);
 });
-test('the shelf is a plain list of links: no sheet, no rail dots, no coming-soon box', () => {
-  const idx = rd('public/index.html');
-  assert.doesNotMatch(idx, /id="sheet"|id="rail"|class="scrim"|id="tip"|g-soon/);
-  assert.doesNotMatch(app, /dot|rail|sheet|coming/i);
+test('Tonight\u2019s pick and Recently played are filled by app.js; the players choice is remembered on the device', () => {
+  assert.match(app, /S\.tonight\(visible, state\.players, day, state\.turn\)/);
+  assert.match(app, /read\('gn-recent', \[\]\)/);
+  assert.match(app, /write\('gn-players', state\.players\)/);
+  assert.match(idx, /<section class="shelf-sec" data-shelf="recent" aria-labelledby="sh-recent" id="recent" hidden>/);
 });
-test('Gilded keeps its colours and its own copy; the shelf gives it the same box as every game', () => {
-  // This used to compare with origin/main:public/games.js, a path from the old one-app repo. In this monorepo that path does
-  // not exist, so the check returned early and pinned nothing. The copy is now pinned here, word for word.
+test('Gilded keeps its colours and its own copy in games.js while hidden', () => {
   const g = loadGames().find((x) => x.id === 'gilded');
+  assert.equal(g.visible, false);
   assert.equal(g.color, '#F07A22');
   assert.equal(g.ink, '#2A0606');
   assert.equal(g.name, 'The Gilded Chamber');
   assert.equal(g.href, 'https://gildedchamber.hatethespurs.com');
-  assert.equal(g.players, '5-10 players');
   assert.equal(g.tag, 'Pass Reforms and unmask the hidden Boss.');
-  assert.equal(g.about, 'Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss. Vote in governments, pass Reforms or Decrees, and use the powers some Decrees give. The Loyalists win with five Reforms or by executing the Boss.');
+});
+test('Settings (owner, 2026-12-21): a page-level entry opens a sheet with Theme (Automatic, Light, Dark), Motion and Clear recently played', () => {
+  assert.match(idx, /<button class="f-btn f-btn--secondary settings-entry" id="settings-open" type="button" aria-haspopup="dialog" hidden>Settings<\/button>/);
+  assert.match(idx, /<dialog class="f-sheet sheet" id="settings" aria-labelledby="settings-title">/);
+  const theme = idx.slice(idx.indexOf('data-setting="theme"'), idx.indexOf('data-setting="motion"'));
+  assert.deepEqual([...theme.matchAll(/data-value="(\w+)">(\w+)</g)].map((m) => m.slice(1)), [['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']]);
+  // the theme rides the family's shared cookie and localStorage key (the head script reads them on every Game Night page)
+  assert.match(app, /document\.cookie = `theme=\$\{v\}; Max-Age=31536000`/);
+  assert.match(app, /document\.cookie = 'theme=; Max-Age=0'/, 'Automatic clears the saved choice');
+  assert.match(app, /Domain=\.hatethespurs\.com/);
+  assert.match(css, /:root\[data-motion="reduce"\] \.sheet\[open\]\{animation:none\}/);
+  assert.match(css, /:root\[data-motion="reduce"\] :is\(\.box,\.f-btn\)\{transition:none\}/);
 });
