@@ -909,6 +909,33 @@
       "check": "games/hub/test/shelf.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-103",
+      "rule": "Manuals has its own utility look: device fonts with no web font loaded, one plain brand list (no letter grid or accordions), whole-row results, an ink primary button",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-104",
+      "rule": "Manuals follows the device for light and dark; the choice (Automatic, Light, Dark) is on its Settings page, not a header button",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-105",
+      "rule": "Manuals dead links are pruned by a weekly GitHub Action (no model) that opens a pull request; only 404 or 410 links are removed",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/verify.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
