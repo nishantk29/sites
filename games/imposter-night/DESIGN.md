@@ -6,7 +6,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#F0488C` (hot pink; a fill only: the imposter card, the room code card, the timer bar, a picked option) |
+| `--f-accent` | `#D81E78` (magenta, with white text; a fill only: the imposter card, the room code card, the timer bar, a picked option) |
 | `--f-on-accent` | `#1B1A17` (ink on the accent, 5.6:1) |
 | `--f-display-font` | `"Geist"` |
 | `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`. Follows the phone, no toggle |

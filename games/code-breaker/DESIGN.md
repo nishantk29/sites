@@ -6,7 +6,7 @@ Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px cor
 
 | Variable | Light | Dark |
 | --- | --- | --- |
-| `--f-accent` | `#E0AE52` gold | same |
+| `--f-accent` | `#FFC20E` yellow | same |
 | `--f-on-accent` | `#1B1A17` | same |
 | `--f-display-font` | `"Geist"` | same |
 | `--f-bg` | `#F4EFE6` paper | `#171613` |
@@ -20,7 +20,7 @@ Code Breaker follows the shared design standard (`docs/design-standard.md`). Eve
 
 ## Look
 
-- Gold is the accent: the fill of the one primary button and of one hero surface (home hero, case header on the play screen, result hero), always with the 3px ink outline and the 5px hard shadow. Nothing else is gold. The chosen rank takes the hub's pressed-chip look (ink fill, paper text).
+- Yellow is the accent: the fill of the one primary button and of one hero surface (home hero, case header on the play screen, result hero), always with the 3px ink outline and the 5px hard shadow. Nothing else is gold. The chosen rank takes the hub's pressed-chip look (ink fill, paper text).
 - Surfaces (hero, rank cards, board, case file, dossier, rules sheet): 3px ink border, 4px corners, `5px 5px 0 var(--f-ink)`. Rows inside the board and log are separated by 2px ink rules. No blur, no gradients.
 - Buttons: the family's three looks only (filled primary, outlined secondary, red-outlined danger; the game has no danger action), 3px ink outline, weight 700. Labels are sentence case.
 - Focus ring: 3px ink, offset 3px. Taps are 44px or more (slots 44, palette pegs 52x48, rank cards 64, primary 52).
