@@ -32,7 +32,7 @@ test('every card leads with a preview in light and dark, AVIF with WebP fallback
   for (const s of sites) for (const scheme of ['light', 'dark']) for (const ext of ['avif', 'webp']) {
     const f = `public/previews/${s.host}-${scheme}.${ext}`;
     assert.ok(fs.existsSync(f) && fs.statSync(f).size < 40_000, `${f} exists and is under 40 KB`);
-    if (scheme === 'dark') assert.ok(html.includes(`<source type="image/${ext}" media="(prefers-color-scheme: dark)" srcset="/${f.slice(7)}">`), f);
+    if (scheme === 'dark') assert.ok(html.includes(`<source type="image/${ext}" media="(prefers-color-scheme: dark)" data-scheme="dark" srcset="/${f.slice(7)}">`), f);
   }
   assert.match(html, new RegExp(`<link rel="preload" as="image" type="image/avif" href="/previews/${sites[0].host}-light\\.avif" media="\\(prefers-color-scheme: light\\)"`));
 });
@@ -82,14 +82,14 @@ test('the credits page has one section per site in docs/credits.json, and each s
   assert.match(html, /href="https:\/\/sites\.hatethespurs\.com\/credits\/#sites-hub"/);
 });
 
-test('each card has its own colour class and a number key, and the page has a pick button', () => {
+test('each card has its own colour class and an index number, and the page has a pick button', () => {
   assert.equal(new Set(sites.map((s) => s.color)).size, sites.length, 'colours are distinct');
   const css = fs.readFileSync('public/site.css', 'utf8');
   for (const s of sites) {
     assert.ok(css.includes(`.card--${s.color}{`), `${s.color} has a class in site.css`);
     assert.ok(html.includes(`card--${s.color}"`), s.host);
   }
-  sites.forEach((s, i) => assert.ok(html.includes(`aria-keyshortcuts="${i + 1}"`), `${s.host}: key ${i + 1}`));
+  sites.forEach((s, i) => assert.ok(html.includes(`<span class="card__no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`), `${s.host}: number`));
   assert.equal((html.match(/class="card__desc"/g) || []).length, sites.length);
   assert.match(html, /<button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>/);
   assert.ok(fs.statSync('public/pick.js').size < 2000);

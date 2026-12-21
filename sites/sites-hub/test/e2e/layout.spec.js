@@ -87,6 +87,14 @@ test('home: every card shows its preview, description and fact, and Pick one for
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth)).toBe(480);
   }
+  const scheme = await page.evaluate(() => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  expect(await first.evaluate((i) => i.currentSrc)).toContain(`-${scheme}.`);
+  // the previews follow the theme button on every press, not only the first
+  const other = scheme === 'dark' ? 'light' : 'dark';
+  for (const want of [other, scheme, other]) {
+    await page.locator('[data-theme-toggle]').first().click();
+    await expect.poll(() => first.evaluate((i) => i.currentSrc)).toContain(`-${want}.`);
+  }
   await page.locator('#pick').click();
   await expect(page.locator('#pick-out')).toContainText('How about');
   await expect(page.locator('.card.is-pick')).toHaveCount(1);

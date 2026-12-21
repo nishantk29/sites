@@ -1,5 +1,4 @@
 // "Pick one for me" chooses a site at random, marks its card and moves focus there. Without this script the button stays hidden.
-// Keys 1 to 6 (aria-keyshortcuts on each card) open that site, unless a modifier is held or a field has focus.
 const button = document.getElementById('pick');
 const out = document.getElementById('pick-out');
 const cards = [...document.querySelectorAll('.card')];
@@ -17,8 +16,11 @@ button.addEventListener('click', () => {
   card.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
   card.focus({ preventScroll: true });
 });
-document.addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.target.closest('input, textarea, select, [contenteditable]')) return;
-  const card = cards[Number(e.key) - 1];
-  if (card) location.href = card.href;
-});
+
+// Previews follow a hand-picked theme on every toggle. The shared theme script rewrites a source's media to "all" or
+// "not all" the first time, then no longer recognises it, so each dark source carries data-scheme and is set here.
+const shots = [...document.querySelectorAll('.card__shot source[data-scheme]')];
+new MutationObserver(() => {
+  const t = document.documentElement.dataset.theme;
+  if (t) for (const s of shots) s.media = s.dataset.scheme === t ? 'all' : 'not all';
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
