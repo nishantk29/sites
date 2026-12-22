@@ -151,6 +151,24 @@
         "files": [
           "public/austerlitz/ground.webp"
         ]
+      },
+      {
+        "name": "ZCOOL XiaoWei (typeface, Red Cliffs headings, Latin subset)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/googlefonts/zcool-xiaowei",
+        "files": [
+          "public/fonts/zcool-xiaowei-latin.woff2",
+          "public/fonts/zcool-xiaowei-OFL.txt"
+        ]
+      },
+      {
+        "name": "Ma Shan Zheng (typeface, Red Cliffs place names, subset of nine characters)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/googlefonts/mashanzheng",
+        "files": [
+          "public/fonts/ma-shan-zheng-red-cliffs.woff2",
+          "public/fonts/ma-shan-zheng-OFL.txt"
+        ]
       }
     ],
     "note": "Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work."
