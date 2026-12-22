@@ -1,5 +1,7 @@
-// The home page. It lets a visitor narrow the ten battles by age and by place, with a map that moves to the place,
-// and it brings the Cannae mosaic to life in the picture at the top.
+// The home page. It paints each battle's picture, and lets a visitor narrow the ten by strategy, by age and by place,
+// with a map that moves to the place.
+import { mountScenes } from './scenes.js';
+
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -7,7 +9,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const map = $('map'), rows = [...$('battles').children], filters = $('filters');
 const dots = new Map([...map.querySelectorAll('.dot')].map((dot) => [dot.dataset.slug, dot]));
 const world = map.dataset.world.split(' ').map(Number);
-const chosen = { era: '', region: '' };
+const chosen = { plan: '', era: '', region: '' };
 let box = world, from = world, goal = world, began = 0;
 
 // Dots and names keep the same size on screen however far the map is zoomed.
@@ -37,7 +39,7 @@ function glide(now) {
 function show() {
   let any = false;
   for (const row of rows) {
-    const fits = (!chosen.era || row.dataset.era === chosen.era) && (!chosen.region || row.dataset.region === chosen.region);
+    const fits = (!chosen.plan || row.dataset.plan === chosen.plan) && (!chosen.era || row.dataset.era === chosen.era) && (!chosen.region || row.dataset.region === chosen.region);
     row.hidden = !fits;
     any ||= fits;
     const dot = dots.get(row.dataset.slug);
@@ -70,40 +72,8 @@ for (const [type, on] of [['pointerover', true], ['pointerout', false], ['focusi
 new ResizeObserver(dress).observe(map);
 show();
 
-// --- the picture: Cannae's mosaic, alive ----------------------------------------------------------------------------
-// The still photograph stays underneath, so the page is whole before this loads, without WebGL, and under reduced motion.
-async function wake() {
-  const canvas = $('hero'), frame = canvas.parentNode;
-  if (still.matches) return;
-  const [{ view }, { buildArmy }, battle, art] = await Promise.all([
-    import('./engine/camera.js'), import('./engine/timeline.js'), import('./cannae/battle.js'), import('./cannae/mosaic.js'),
-  ]);
-  const scene = art.create(canvas, buildArmy(battle.UNITS));
-  if (!scene) return;
-  let shift = 0, seen = true, last = 0, clock = 0, lean = 0, want = 0;
-  const fit = () => {
-    const r = Math.min(2, devicePixelRatio || 1);
-    canvas.width = Math.round(frame.clientWidth * r); canvas.height = Math.round(frame.clientHeight * r);
-    shift = Number(getComputedStyle(frame).getPropertyValue('--picture-shift')) || 0;
-  };
-  new ResizeObserver(fit).observe(frame);
-  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }).observe(frame);
-  // The view leans a little towards the pointer.
-  frame.parentNode.addEventListener('pointermove', (event) => { want = (event.clientX / innerWidth - 0.5) * -0.3; });
-  fit();
-  function draw(now) {
-    requestAnimationFrame(draw);
-    const dt = Math.min(0.25, (now - last) / 1000 || 0);
-    last = now;
-    if (!seen || document.hidden || still.matches) return;
-    clock += dt;
-    lean += (want - lean) * (1 - Math.exp(-dt * 2));
-    const cam = { x: 0, z: 6, dist: 150, yaw: Math.sin(clock * 0.06) * 0.4 + lean, pitch: 0.62 };
-    const { viewProj, eye } = view(cam, canvas.width / canvas.height);
-    if (shift) for (let i = 0; i < 16; i += 4) viewProj[i] += shift * viewProj[i + 3];
-    scene.draw({ t: 0, clock, viewProj, eye, cam, duration: battle.DURATION });
-    canvas.classList.add('is-live');
-  }
-  requestAnimationFrame(draw);
-}
-wake();
+// The strategies named at the top pick that filter and come down to the list.
+for (const link of document.querySelectorAll('[data-pick]')) link.addEventListener('click', () => {
+  filters.querySelector(`[data-filter="plan"] [data-value="${link.dataset.pick}"]`).click();
+});
+mountScenes();

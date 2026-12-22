@@ -69,7 +69,7 @@ main.battle { padding: 0; }
 /* The footer is a closing scene: the fleet's sails on the river, with the sign-off large over them. */
 body .nk-foot { border: 0; background: url(/art/red-cliffs-foot.svg) center bottom / cover no-repeat #07050a; color: #f6e9d4; margin-top: 0; padding-block: var(--s8) var(--s7); }
 body .nk-foot a { color: #f6e9d4; text-shadow: 0 1px 6px #000; }
-body .nk-foot__in { flex-direction: column-reverse; align-items: flex-start; gap: var(--s3); min-height: 180px; justify-content: flex-end; }
+body .nk-foot__in { min-height: 180px; align-items: flex-end; }
 body .nk-foot .nk-foot__made { font-family: var(--battle-font); font-size: 44px; white-space: normal; }
 body .nk-top__name { font-family: var(--battle-font); font-size: 22px; font-weight: 400; }
 
