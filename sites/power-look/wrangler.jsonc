@@ -1,6 +1,6 @@
 {
   "name": "power-look",
-  "compatibility_date": "2026-11-18",
+  "compatibility_date": "2026-10-01",
   "assets": { "directory": "./public" },
   "workers_dev": false
 }
