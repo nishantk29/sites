@@ -24,3 +24,8 @@
   .theatre .title h1 .han { color: #b2371d; }
   .theatre .chapter { background: rgb(239 230 205 / 0.94); border-top-color: #1a1714; }
 }
+/* The notes beside the reading are taller than most screens here, so they scroll with the page instead of staying put. */
+@media (min-width: 900px) { .prose__side { position: static; } }
+/* The numbers here are two columns of words, not figures, so both columns may wrap and share the width. */
+.prose__side td { white-space: normal; }
+.prose__side tbody th { width: 52%; }
