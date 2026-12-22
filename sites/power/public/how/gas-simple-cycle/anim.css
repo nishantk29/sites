@@ -20,11 +20,11 @@
 .gt.is-flat .gt-flat{display:block}
 .gt.is-flat .gt-stage{position:static;height:auto;min-height:12rem}
 .gt.is-flat .gt-bar,.gt:not(.is-live) .gt-bar{display:none}
-.gt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding:var(--s2) var(--s3);border-top:1px solid var(--stage-line)}
+.gt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3);border-top:1px solid var(--stage-line)}
 .gt-btn{min-height:var(--tap);padding:0 var(--s4);font:inherit;font-size:var(--fs-sub);font-weight:600;color:var(--ink);background:none;border:1px solid var(--ink-3);border-radius:6px;cursor:pointer}
 .gt-btn:focus-visible,.gt-speed input:focus-visible,.gt-term:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .gt-speed{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap);font-size:var(--fs-sub);color:var(--ink-3)}
-.gt-speed input{width:7rem;min-height:var(--tap);accent-color:var(--accent)}
+.gt-speed input{width:5rem;min-height:var(--tap);accent-color:var(--accent)}
 .gt-note{display:none;font-size:var(--fs-sub);color:var(--ink-3)}
 
 .gt-story{display:grid;min-width:0}

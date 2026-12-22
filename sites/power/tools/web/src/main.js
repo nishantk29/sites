@@ -21,10 +21,11 @@ const LOOK = {
   [M.PAINT]: [0x8796a8, 0.6, 0.38], [M.CUT]: [0xd89237, 0.35, 0.45], [M.INNER]: [0x454d58, 0.75, 0.42], [M.CBLADE]: [0xd5dde6, 1, 0.24],
   [M.CVANE]: [0x8f9aa8, 1, 0.38], [M.DRUM]: [0x5d6673, 1, 0.34], [M.SHAFT]: [0xc3cad3, 1, 0.2], [M.TBLADE]: [0xe0a05e, 1, 0.3],
   [M.TVANE]: [0xa4744c, 1, 0.4], [M.LINER]: [0xb29170, 0.95, 0.32], [M.COPPER]: [0xe0854a, 1, 0.28], [M.GENPAINT]: [0x2f6b7a, 0.45, 0.4],
-  [M.CORE]: [0x343a43, 0.85, 0.48], [M.STEEL]: [0x6f7884, 0.85, 0.42], [M.GALV]: [0xaab3bb, 0.9, 0.38], [M.FILTER]: [0xded8ca, 0, 0.85],
+  [M.CORE]: [0x343a43, 0.85, 0.48], [M.STEEL]: [0x6f7884, 0.85, 0.42], [M.GALV]: [0xaab3bb, 0.9, 0.38], [M.FILTER]: [0x9b968a, 0, 0.9],
   [M.YELLOW]: [0xd8a829, 0.25, 0.48], [M.PORCELAIN]: [0x8c4a34, 0.1, 0.22], [M.CONCRETE]: [0x77746c, 0, 0.95], [M.CLAD]: [0xb4bbc2, 0.45, 0.5],
   [M.HOTMETAL]: [0x70503f, 0.75, 0.5], [M.BUS]: [0xcd7a3e, 1, 0.34], [M.TDISC]: [0x756963, 1, 0.34], [M.FUELPIPE]: [0xdcac2c, 0.45, 0.38],
 };
+const accent = new Color(0xffa63d);
 const GROUND = { dark: 0x0c0f14, light: 0xeeebe3 };
 
 const root = document.getElementById('gt');
@@ -124,7 +125,7 @@ function start() {
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new Vector2(256, 256), 0.6, 0.55, 0.82);
+  const bloom = new UnrealBloomPass(new Vector2(256, 256), 0.34, 0.45, 0.92);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
@@ -139,7 +140,7 @@ function start() {
     ground.set(dark ? GROUND.dark : GROUND.light);
     hemi.intensity = dark ? 0.45 : 1.1;
     key.intensity = dark ? 2.6 : 2.2;
-    rim.intensity = dark ? 2.4 : 0.8;
+    rim.intensity = dark ? 1.5 : 0.7;
     floor.material.opacity = dark ? 0.45 : 0.16;
     dotMat.color.set(dark ? 0x41516b : 0xb9b4a6);
     scene.environmentIntensity = dark ? 0.55 : 0.95;
@@ -203,7 +204,8 @@ function start() {
     const dt = clamp((ms - last) / 1000, 0, 0.05); last = ms;
     pick();
     const still = reducedQ.matches;
-    const moving = playing && !still && ms - lastInput < IDLE_AFTER * 1000;
+    const moving = playing && ms - lastInput < IDLE_AFTER * 1000;
+    label(moving);
     const k = still || first ? 1 : 1 - Math.exp(-dt * 3.2);
     first = false;
     // hovering a part inside the closed machine opens it
@@ -217,13 +219,13 @@ function start() {
 
     const focus = hover ? new Set(hover === 'comb' ? ['comb', 'fuel'] : [hover]) : shot.focus && new Set(shot.focus);
     for (const p of pieces) {
-      const want = !focus || focus.has(p.part) ? 0 : p.part === 'shaft' ? 0.35 : 0.72;
+      const want = !focus || focus.has(p.part) ? 0 : p.part === 'shaft' ? 0.35 : hover ? 0.86 : 0.72;
       delta += Math.abs(want - p.dim); p.dim += (want - p.dim) * k;
-      const lit = hover && p.part === hover ? 0.16 : 0;
+      const lit = hover && p.part === hover ? 0.2 : 0;
       for (const c of p.chunks) {
         c.mat.color.copy(c.base).lerp(ground, p.dim);
         c.mat.envMapIntensity = 1 - p.dim * 0.85;
-        c.mat.emissive.copy(c.base).multiplyScalar(lit);
+        c.mat.emissive.copy(accent).multiplyScalar(lit);
       }
       const e = now.apart;
       p.mesh.position.set((APART_X[p.part] || 0) * e, 0, 0);
@@ -244,14 +246,14 @@ function start() {
     const flicker = moving ? 1 + Math.sin(flowT * 17) * 0.05 + Math.sin(flowT * 31) * 0.04 : 1;
     const heat = focus ? (focus.has('comb') ? 1 : 0.25) : 0.8;
     for (const f of flames) {
-      f.material.opacity = burning * heat * (dark ? 0.9 : 0.75);
-      f.scale.setScalar(1.25 * flicker);
+      f.material.opacity = burning * heat * (dark ? 0.5 : 0.55);
+      f.scale.setScalar(0.95 * flicker);
       f.visible = f.material.opacity > 0.02;
     }
-    lamps[0].intensity = burning * heat * 22 * flicker; lamps[1].intensity = burning * heat * 9 * flicker;
+    lamps[0].intensity = burning * heat * 11 * flicker; lamps[1].intensity = burning * heat * 6 * flicker;
     flow.material.opacity = now.flow * (1 - now.apart) * (dark ? 0.95 : 0.9);
     flow.mesh.visible = flow.material.opacity > 0.02;
-    if (flow.mesh.visible) flow.update(flowT, ground, focus, dark ? 1.9 : 1);
+    if (flow.mesh.visible) flow.update(flowT, ground, focus, dark ? 1.35 : 1);
 
     // camera: far enough back that the box fits, turned by the shot plus the reader's drag
     const fov = camera.fov * Math.PI / 180, tanV = Math.tan(fov / 2);
@@ -292,14 +294,17 @@ function start() {
     if (!turn) return;
     e.preventDefault(); yaw += turn[0]; pitch = clamp(pitch + turn[1], -0.6, 0.9); touched();
   });
-  function label() {
-    playBtn.textContent = playing ? 'Pause' : 'Play';
-    playBtn.setAttribute('aria-label', playing ? 'Pause the machine' : 'Run the machine');
+  // the button says what pressing it will do, including after the machine has come to rest by itself
+  let shown = null;
+  function label(running) {
+    if (running === shown) return;
+    shown = running;
+    playBtn.textContent = running ? 'Pause' : 'Play';
+    playBtn.setAttribute('aria-label', running ? 'Pause the machine' : 'Run the machine');
   }
   playBtn.addEventListener('click', () => {
-    // at rest after a long pause, the first press starts it again
-    if (playing && root.dataset.moving === 'no' && !reducedQ.matches) { touched(); return; }
-    playing = !playing; label(); touched();
+    playing = !shown;
+    label(playing); touched();
   });
   speedIn.addEventListener('input', () => { speed = Number(speedIn.value) / 100; touched(); });
   resetBtn.addEventListener('click', () => { yaw = 0; pitch = 0; touched(); });
@@ -310,17 +315,18 @@ function start() {
     t.addEventListener('click', on);
   }
   addEventListener('scroll', touched, { passive: true });
-  addEventListener('pointerdown', touched, { passive: true });
-  addEventListener('keydown', touched);
+  const elsewhere = (e) => { if (e.target !== playBtn) touched(); };
+  addEventListener('pointerdown', elsewhere, { passive: true });
+  addEventListener('keydown', elsewhere);
   new ResizeObserver(resize).observe(canvas.parentElement);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(root);
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   darkQ.addEventListener('change', theme);
-  reducedQ.addEventListener('change', () => { playing = !reducedQ.matches; label(); wake(); });
+  reducedQ.addEventListener('change', () => { playing = !reducedQ.matches; wake(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) touched(); });
 
   root.classList.add('is-live');
-  label(); pick(); theme(); resize();
+  pick(); theme(); resize();
   // for the browser checks
   root.gt = { shot: () => name, hover: () => hover, yaw: () => yaw };
 }

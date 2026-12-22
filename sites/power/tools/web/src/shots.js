@@ -4,7 +4,7 @@
 export const SHOTS = {
   whole: { target: [-3.4, 1.9, 0], az: -0.42, el: 0.24, box: [16.2, 7], cover: 0, apart: 0, flow: 0, focus: null,
     label: [['Air inlet', 'inlet', [-6.5, 10.5, 2.3]], ['Turbine casing', 'turb', [2.8, 2.55, 0.6]], ['Generator', 'gen', [-10, 2.1, 1]], ['Stack', 'exhaust', [10.9, 11.5, 2]], ['Transformer', 'grid', [-18.4, 1.3, -0.4]]] },
-  apart: { target: [-3, 1.6, 0], az: -0.2, el: 0.2, box: [20, 8.6], cover: 1, apart: 1, flow: 0, focus: null,
+  apart: { target: [-2.6, 1.6, 0], az: -0.2, el: 0.2, box: [19.2, 7.8], cover: 1, apart: 1, flow: 0, focus: null,
     label: [['Inlet', 'inlet', [-6, 9, 2.3]], ['Generator', 'gen', [-10, 0, 1.9]], ['Compressor', 'comp', [-0.6, 0.6, 0.9]], ['Combustors', 'comb', [2.6, 0, 2.1]], ['Turbine', 'turb', [5.2, 0.8, 1.2]], ['Exhaust', 'exhaust', [8, 1.6, 1]]] },
   air: { target: [-5.6, 4.2, 0], az: -0.5, el: 0.16, box: [6.2, 6.8], cover: 1, apart: 0, flow: 1, focus: ['inlet'],
     label: [['Filters', 'inlet', [-8.9, 8.6, 2.3]], ['Inlet duct', 'inlet', [-3.9, 4, 1.75]], ['Bellmouth', 'comp', [-2.9, 1.4, 0.6]]] },
