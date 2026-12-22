@@ -69,6 +69,16 @@
           "map-data.mjs",
           "scripts/build-map.mjs"
         ]
+      },
+      {
+        "name": "Ibarra Real Nova (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/googlefonts/ibarrareal",
+        "files": [
+          "public/fonts/ibarra-real-nova-latin-700-normal.woff2",
+          "public/fonts/ibarra-real-nova-latin-600-italic.woff2",
+          "public/fonts/ibarra-real-nova-OFL.txt"
+        ]
       }
     ],
     "note": "Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work."
