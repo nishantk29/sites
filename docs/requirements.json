@@ -912,8 +912,8 @@
     },
     {
       "id": "R-103",
-      "rule": "Sites hub cards lead with a real preview of each site (light and dark, AVIF with WebP fallback, lazy below the first) and one fact line read from that site's data",
-      "source": "owner ask 2026-12-21 (make the hub more interesting; leverage existing projects)",
+      "rule": "Sites hub cards lead with a banner that resembles the actual site (a redrawn piece of its real screen in its own colours, light and dark, built from its data) and one fact line read from that site's data",
+      "source": "owner ask 2026-12-21 (make the hub more interesting; leverage existing projects; the banner should resemble the actual site)",
       "scope": "sites/sites-hub",
       "check": "sites/sites-hub/test/build.test.js",
       "status": "enforced",
@@ -921,6 +921,69 @@
     },
     {
       "id": "R-104",
+      "rule": "Card games animate every move (deal, draw, play, discard, trick sweep, score tally) through packages/card-table/motion.js: 150-250ms flights, transform and opacity only, a computer's play leaves its seat, nothing moves under reduced motion",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "packages/card-table/test/motion.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-105",
+      "rule": "Game homes are not boring: a drawn emblem, fact chips, a three-step How a round goes strip and a Continue card with the saved game's state, through the kit's homeHtml()",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "scripts/kit.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-106",
+      "rule": "Setup is one screen that opens as last time (Start, Deal: two taps), seats as chips, optional fields tucked away, Enter starts, Deal visible at 390x700",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "packages/game-kit/play.test.js",
+      "status": "enforced",
+      "note": "The helpers are unit tested; Deal on screen at 390x700 was measured by hand for Gin Rummy, Hearts and Property Deal (the other games are not migrated yet)."
+    },
+    {
+      "id": "R-107",
+      "rule": "Every game with an engine plays seeded full games with bots in its own npm test (50 a run; npm run playthrough -- --games=500 for deep runs): the game ends, a winner or score comes out, no exception, the state stays plain JSON, a save resumes to the same finish, and the game's own invariants hold",
+      "source": "owner ask 2026-12-21",
+      "scope": "games",
+      "check": "packages/playthrough/test/coverage.test.mjs",
+      "status": "enforced",
+      "note": "Adapters in games/<game>/test/playthrough.adapter.js; Quest Night, Council Night, Mafia Night and Brass Wallet keep their own seeded sim-invariants suites"
+    },
+    {
+      "id": "R-108",
+      "rule": "Manuals has its own utility look: device fonts with no web font loaded, one plain brand list (no letter grid or accordions), whole-row results, an ink primary button",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-109",
+      "rule": "Manuals follows the device for light and dark; the choice (Automatic, Light, Dark) is on its Settings page, not a header button",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-110",
+      "rule": "Manuals dead links are pruned by a weekly GitHub Action (no model) that opens a pull request; only 404 or 410 links are removed",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/verify.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-111",
       "rule": "Power has its own look (Source Serif 4 and IBM Plex Sans, thin rules, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -929,7 +992,7 @@
       "note": ""
     },
     {
-      "id": "R-105",
+      "id": "R-112",
       "rule": "Power's light or dark choice is on its Settings page, with no theme button in its header",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -938,7 +1001,7 @@
       "note": ""
     },
     {
-      "id": "R-106",
+      "id": "R-113",
       "rule": "Power states its scope once (public/scope.txt) and uses the same words on the home page, its description, the help page, package.json, app.json and the README; it does not promise price data",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -947,7 +1010,7 @@
       "note": ""
     },
     {
-      "id": "R-107",
+      "id": "R-114",
       "rule": "Power has no empty Prices page, no Lazard figures and no atb.nrel.gov link; the calculator has one sources table with a market switcher and units only in column headings",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -956,7 +1019,7 @@
       "note": ""
     },
     {
-      "id": "R-108",
+      "id": "R-115",
       "rule": "Power's machine-readable figures (NLR ATB, EIA STEO) are refreshed by a yearly GitHub Action with no model, which validates them and opens a pull request; hand-read sources show a last-checked date",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",

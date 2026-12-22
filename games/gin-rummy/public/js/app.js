@@ -2,16 +2,20 @@
 // computer player live in engine.js; this file draws the state and sends moves. The curtain draws no cards, so no hand is on
 // screen while the phone is passed.
 import { homeHtml, startMascot } from './home.js';
+import { emblem } from './emblem.js';
 import { chooseMoveAsync, GAME_KEY } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
-import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
 import {
   newGame, apply, botMove, bestMelds, bestDiscard, discardChoices, layoffOptions, InvalidMove, sum,
   TARGET, KNOCK_MAX, GIN_BONUS, UNDERCUT_BONUS, LINE_BONUS,
 } from './engine.js';
+import { snapshot, play, dealDelays, STAGGER } from './card-table/motion.js';
 
 const app = document.getElementById('app');
+// Player-typed names go into the home's HTML, so they are escaped.
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const saved = savedGame({ key: 'gin-rummy', version: 1 });
 
 // The game in progress: { game, humans, names, shownFor, viewer, selected, message, lastMove }. null on the home screen.
@@ -62,6 +66,7 @@ function startGame(mode, names) {
   saved.clear();
   const m = MODES[mode];
   session = fresh(newGame({ names, seed: `${Date.now()}`, dealer: 1 }), m.humans.slice(), names);
+  session.motion = dealMotion();
   persist();
   go('table');
 }
@@ -93,6 +98,7 @@ function dispatch(move) {
     const text = said(g, move);
     const next = apply(g, move);
     session.game = next;
+    session.motion = motionFor(g, next, move) || {};
     if (text) session.lastMove = text;
     if (move.type === 'nextHand') session.lastMove = '';
     session.message = '';
@@ -129,11 +135,15 @@ const levelBox = () => { const box = h('div', { class: 'gr-level' }); paintLevel
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
+    const rec = resume && saved.load();
+    const at = rec && rec.game && rec.names ? `Deal ${rec.game.deals}: ${esc(rec.names[0])} ${rec.game.scores[0]}, ${esc(rec.names[1])} ${rec.game.scores[1]}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Gin Rummy',
-      tagline: 'Make your melds. Knock first.',
-      players: 'Two players: you against the computer, or pass the phone.',
-      primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
+      tagline: 'A two-player rummy game: build runs and sets, then knock when your leftover cards add up to 10 or less.',
+      emblem: emblem('gin-rummy'),
+      facts: ['2 players', 'Solo or pass the phone', `First to ${TARGET}`],
+      steps: [{ icon: 'draw', text: 'Draw from the stock or the discard' }, { icon: 'meld', text: 'Build runs and sets' }, { icon: 'knock', text: `Knock at ${KNOCK_MAX} or less` }],
+      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
@@ -142,7 +152,10 @@ const screens = {
   },
 
   setup: () => {
-    let mode = 'solo';
+    // Opens as last time (mode and names), so a returning player goes Start, Deal: two taps to the table.
+    const setups = lastSetup('gin-rummy');
+    const last = setups.load();
+    let mode = last && MODES[last.mode] ? last.mode : 'solo';
     const names = h('div', { class: 'gr-names' });
     const note = h('p', { class: 'f-text gr-note' });
     const modeRow = h('div', { class: 'gr-modes', role: 'group', 'aria-label': 'Who is playing' });
@@ -154,22 +167,25 @@ const screens = {
       inputs.length = 0;
       if (mode === 'solo') return;
       MODES[mode].humans.forEach((_, seat) => {
-        const input = h('input', { class: 'gr-input', type: 'text', maxlength: 14, value: MODES[mode].names[seat], 'aria-label': `Name for player ${seat + 1}`, autocomplete: 'off', 'data-seat': seat });
+        const input = h('input', { class: 'gr-input', type: 'text', maxlength: 14, value: (last?.mode === mode && last.names?.[seat]) || MODES[mode].names[seat], 'aria-label': `Name for player ${seat + 1}`, autocomplete: 'off', enterkeyhint: 'go', 'data-seat': seat });
         inputs.push(input);
         names.append(h('label', { class: 'gr-field' }, h('span', { class: 'f-text' }, `Player ${seat + 1}`), input));
       });
+      enterStarts(inputs, deal);
+    };
+    const deal = () => {
+      const list = MODES[mode].names.slice();
+      inputs.forEach((i) => { list[Number(i.dataset.seat)] = i.value.trim() || list[Number(i.dataset.seat)]; });
+      setups.save({ mode, names: list });
+      startGame(mode, list);
     };
     paint();
     return h('main', { class: 'screen gr-setup', id: 'main' },
       h('h1', { class: 'gr-h1' }, 'Set up the game'),
-      h('p', { class: 'f-text' }, `Ten cards each. First to ${TARGET} points wins the game.`),
+      h('p', { class: 'f-text' }, last ? 'Set up as last time. Change anything, or deal.' : `Ten cards each. First to ${TARGET} points wins the game.`),
       modeRow, note, names,
       levelBox(),
-      btn('Deal the cards', () => {
-        const list = MODES[mode].names.slice();
-        inputs.forEach((i) => { list[Number(i.dataset.seat)] = i.value.trim() || list[Number(i.dataset.seat)]; });
-        startGame(mode, list);
-      }));
+      btn('Deal the cards', deal));
   },
 
   table: () => {
@@ -214,6 +230,40 @@ function scheduleBot() {
   }, 20);
 }
 
+// ---------- motion ----------
+// What each move looks like (packages/card-table/motion.js): your own cards glide by id; the computer's draws and discards
+// fly from and to its seat in the strip, and a face-down card goes from the stock to it. Only moves animate: a tap that
+// selects a card, a resume or a lifted curtain gets no hints.
+const seatZone = (seat) => `seat-${seat}`;
+const added = (a, b) => b.filter((c) => !a.some((x) => x.id === c.id)).map((c) => c.id);
+
+function dealMotion() {
+  const other = 1 - (handSeat() ?? 0);
+  const n = 10;
+  return {
+    deal: true,
+    enter: (el) => (el.closest('.gr-hand') ? 'stock' : null),
+    ghosts: dealDelays(n).map((d) => ({ from: 'stock', to: seatZone(other), delay: d + Math.round(STAGGER / 2) })),
+  };
+}
+
+function motionFor(before, after, move) {
+  if (move.type === 'nextHand') return after.phase === 'hand-over' ? null : dealMotion();
+  const seat = before.turn;
+  const shown = seat === handSeat();
+  if (move.type === 'draw' && move.from === 'stock') {
+    if (!shown) return { ghosts: [{ from: 'stock', to: seatZone(seat) }] };
+    const got = added(before.hands[seat], after.hands[seat]);
+    return { enter: (el) => (got.includes(el.dataset.id) && el.closest('.gr-hand') ? 'stock' : null) };
+  }
+  if (!shown && (move.type === 'take' || (move.type === 'draw' && move.from === 'discard'))) {
+    const got = added(before.hands[seat], after.hands[seat]);
+    return { leave: (id) => (got.includes(id) ? seatZone(seat) : null) };
+  }
+  if (!shown && move.type === 'discard') return { enter: (el) => (el.dataset.id === move.id ? seatZone(seat) : null) };
+  return null;
+}
+
 // ---------- cards ----------
 
 function cardNode(card, { selected = false, tint = false, onTap = null, extra = '' } = {}) {
@@ -229,7 +279,7 @@ function cardNode(card, { selected = false, tint = false, onTap = null, extra = 
   return node;
 }
 
-const backNode = (extra = '') => h('div', { class: `ct-card ct-card--back ct-card--static gr-card gr-back${extra}`, role: 'img', 'aria-label': 'Face-down card' });
+const backNode = (extra = '', attrs = {}) => h('div', { class: `ct-card ct-card--back ct-card--static gr-card gr-back${extra}`, role: 'img', 'aria-label': 'Face-down card', ...attrs });
 
 const ROW_GAP = 24; // a lifted (selected) card must clear the row above it
 function placeFan(box, nodes) {
@@ -279,7 +329,7 @@ function seatStrip() {
   return h('ul', { class: 'gr-seats', 'aria-label': 'Players' },
     ...[0, 1].map((seat) => {
       const turn = live() && seat === g.turn;
-      return h('li', { class: `gr-seat${turn ? ' gr-seat--turn' : ''}`, 'aria-current': turn ? 'true' : null },
+      return h('li', { class: `gr-seat${turn ? ' gr-seat--turn' : ''}`, 'aria-current': turn ? 'true' : null, 'data-zone': seatZone(seat) },
         h('span', { class: 'gr-seat__name' }, session.names[seat]),
         h('span', { class: 'gr-seat__meta' }, `${plural(g.hands[seat].length, 'card')}, ${g.scores[seat]} points`),
         h('span', { class: 'gr-seat__meta' }, g.dealer === seat ? 'Dealer' : 'Non-dealer'));
@@ -292,7 +342,7 @@ function scoreboard() {
     h('h2', { class: 'gr-h2' }, `Deal ${g.deals}`),
     h('ul', { class: 'gr-teams' }, ...[0, 1].map((s) => h('li', { class: 'gr-team' },
       h('span', { class: 'gr-team__name' }, session.names[s]),
-      h('span', { class: 'gr-team__score' }, String(g.scores[s])),
+      h('span', { class: 'gr-team__score', 'data-count': `score-${s}` }, String(g.scores[s])),
       h('span', { class: 'gr-team__meta' }, `${plural(g.handsWon[s], 'hand')} won`)))),
     h('p', { class: 'gr-cap' }, `First to ${TARGET} points wins. Knock with ${KNOCK_MAX} or less deadwood.`),
     h('p', { class: 'gr-cap' }, `The stock has ${plural(g.stock.length, 'card')}. At 2 cards the deal is a draw.`));
@@ -304,7 +354,7 @@ function pileArea(mine) {
   const canDraw = mine && g.phase === 'draw';
   const canTake = canDraw && !g.stockOnly && top;
   const stockCol = h('div', { class: 'gr-pile' },
-    backNode(),
+    backNode('', { 'data-zone': 'stock' }),
     h('p', { class: 'gr-cap' }, `Stock, ${g.stock.length} left`),
     canDraw ? btn('Draw from stock', () => dispatch({ type: 'draw', from: 'stock' }), 'primary') : null);
   let discardCol;
@@ -312,7 +362,8 @@ function pileArea(mine) {
     discardCol = h('div', { class: 'gr-pile' }, cardNode(top, { extra: ' gr-pilecard' }), h('p', { class: 'gr-cap' }, 'The first card'),
       mine ? btn(`Take the ${top.rank}${SUIT_GLYPH[top.suit]}`, () => dispatch({ type: 'take' }), 'primary') : null,
       mine ? btn('Pass', () => dispatch({ type: 'pass' }), 'secondary') : null);
-    return h('div', { class: 'gr-piles gr-piles--one', role: 'group', 'aria-label': 'The piles' }, discardCol);
+    // No stock on show during the offer, so the deal comes from the pile itself.
+    return h('div', { class: 'gr-piles gr-piles--one', role: 'group', 'aria-label': 'The piles', 'data-zone': 'stock' }, discardCol);
   }
   discardCol = h('div', { class: 'gr-pile' },
     top ? cardNode(top, { extra: ' gr-pilecard' }) : h('span', { class: 'gr-slot__empty', 'aria-hidden': 'true' }),
@@ -518,10 +569,14 @@ function scoreScreen() {
 function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
   const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
+  const snap = snapshot(app);
   app.replaceChildren(build());
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
   window.scrollTo(0, 0);
+  const hints = session?.motion || null; // only a move animates
+  if (session) session.motion = null;
+  play(app, snap, hints);
 }
 
 function go(name) {

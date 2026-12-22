@@ -62,3 +62,35 @@ test('the kit home template and chrome render the fixed order', async () => {
   assert.match(top, /aria-label="How to play and FAQ"/);
   assert.match(footer(), /href="\/credits">Credits<\/a><a class="f-footer-made" href="https:\/\/sites\.hatethespurs\.com\/">Made by hatethespurs/);
 });
+
+test('the richer home: emblem, fact chips, round strip and the Continue card (owner ask 2026-12-21)', async () => {
+  const { homeHtml, STEP_ICONS } = await import('../packages/game-kit/home.js');
+  const { emblem, EMBLEM_GAMES } = await import('../packages/game-kit/emblem.js');
+  const steps = [{ icon: 'deal', text: 'One' }, { icon: 'trick', text: 'Two' }, { icon: 'crown', text: 'Three' }];
+  const fresh = homeHtml({ title: 'T', tagline: 'L', emblem: emblem('hearts'), facts: ['4 players', 'First to 100'], steps, primary: { label: 'Start', act: 'setup' } });
+  const order = ['f-home__hero', 'f-home__emblem', 'f-home__title', 'f-home__tagline', 'f-home__facts', 'f-home__panel', 'f-home__round', 'f-btn--primary'];
+  const at = order.map((c) => fresh.indexOf(c));
+  assert.ok(at.every((i, k) => i > 0 && (k === 0 || i > at[k - 1])), at.join(','));
+  assert.equal((fresh.match(/class="f-home__step"/g) || []).length, 3);
+  assert.equal((fresh.match(/f-btn--primary/g) || []).length, 1, 'one primary button');
+  for (const s of steps) assert.ok(STEP_ICONS[s.icon], s.icon);
+  // a saved game: the Continue card shows its state, New game is the one primary, the steps strip steps aside
+  const back = homeHtml({ title: 'T', tagline: 'L', steps, primary: { label: 'Resume game', act: 'resume', detail: 'Deal 3: You 42, Computer 31.' }, secondary: [{ label: 'New game', act: 'setup' }] });
+  assert.match(back, /<button type="button" class="f-home__continue f-tap" data-act="resume"><span class="f-home__continue-label">Resume game<\/span><span class="f-home__continue-detail">Deal 3: You 42, Computer 31\.<\/span><\/button>/);
+  assert.match(back, /class="f-btn f-btn--primary" data-act="setup">New game/);
+  assert.doesNotMatch(back, /f-home__round/);
+  // without a detail, Resume stays the plain button every other game's tests expect
+  assert.match(homeHtml({ title: 'T', tagline: 'L', primary: { label: 'Resume game', act: 'resume' } }), /class="f-btn f-btn--primary" data-act="resume">Resume game/);
+  // emblems are drawn line art: no images, no scripts, light paper even in dark mode, and the tap wiggle hook
+  for (const g of EMBLEM_GAMES) {
+    const svg = emblem(g);
+    assert.match(svg, /^<svg [^>]*viewBox="0 0 240 140"/, g);
+    assert.doesNotMatch(svg, /<image|<script|href=/, g);
+    assert.match(svg, /class="f-mascot__body"/, g);
+  }
+  assert.equal(emblem('no-such-game'), '');
+  const css = readFileSync(new URL('../packages/game-kit/family.css', import.meta.url), 'utf8');
+  const chip = css.match(/\.f-home__fact\{[^}]*\}/)[0];
+  assert.match(chip, /border-radius:var\(--f-r-inset\)/, 'chips are square labels, never pills');
+  assert.doesNotMatch(css.match(/\.f-home__continue\{[^}]*\}/)[0], /box-shadow/, 'no resting shadow on the Continue card');
+});

@@ -14,6 +14,15 @@ One design for every Game Night game and every site. The source of truth is this
 - **Type.** Geist (`--f-ui-font`) for text and controls; `--f-display-font` for titles. Scale: `--f-fs-sm`, `--f-fs-md`, `--f-fs-lg`, plus the `.f-h1` to `.f-h3` and `.f-lede` classes. Sentence case everywhere, never all caps.
 - **Layout.** `--f-frame` 76rem is the widest content frame, `--f-col` 40rem the phone column, `--f-frame-pad` the side padding that lines content up with the frame. Breakpoints: 48rem (two columns), 60rem (two panes), and a phone held sideways.
 - **Motion.** One ease, 150 to 250ms. Motion turns off under `prefers-reduced-motion`. Ambient backgrounds may loop (see `CLAUDE.md`).
+- **Card motion** (owner ask 2026-12-21: "animations would make it easier to follow"). Card games animate every move through one
+  helper, `packages/card-table/motion.js` (opt-in per game in `scripts/sync-kit.mjs`, `CARD_MOTION_GAMES`): before a redraw
+  `snapshot(app)`, after it `play(app, snap, hints)`. Cards are keyed by `data-id` and glide from where they were (the FLIP
+  technique, on the Web Animations API, no library); a card that is new comes from a `data-zone` (`stock`, `deck`, `seat-N`),
+  so a computer's play visibly leaves its seat; a vanished card flies to a zone as a ghost (a trick sweeping to the winner); a
+  deal is staggered and ends within 900ms; `data-count` numbers count up. Each flight is 230ms with the kit ease, transform and
+  opacity only, and a new move finishes the last one at once. Only moves animate (hints come from `dispatch`), never a
+  select tap, a resume or a lifted curtain; nothing moves under reduced motion or `data-fx="off"`. Rules, AI and turn timing
+  are unchanged.
 
 ## Page shell
 
@@ -56,8 +65,16 @@ The 4px scale `--f-s1` to `--f-s7` matches `--s1` to `--s7`. Spacing is always o
 One template for every game, built by `homeHtml()` from `packages/game-kit/home.js` (synced to each game's `public/js/home.js`):
 
 ```js
-homeHtml({ title, tagline, players, mascot, setup, primary, secondary: [] })
+homeHtml({ title, tagline, players, mascot, emblem, facts, steps, setup, primary, secondary: [] })
 ```
+
+Owner ask 2026-12-21 ("the main pages look too boring"): the home may also carry, in fixed places and all optional, a larger
+**emblem** (an original line drawing of the game from `packages/game-kit/emblem.js`, in the mascot's place, paper and ink on
+the accent), short **fact chips** (`facts`: player count, how to play it, how long; square 2px labels, never pills or
+controls), a three-step **How a round goes** strip (`steps: [{ icon, text }]`, icons from `STEP_ICONS`; a glance, not the rules)
+at the top of the action panel, and a **Continue card** when a game is saved (`primary: { act: 'resume', detail }`: a tappable
+card with the saved game's state, New game then becomes the one primary button, and the steps strip steps aside). Start stays in
+the first screen at 390 by 844.
 
 - **Hero** (the page's one accent surface): mascot (or the game's icon), title, a one-line tagline, the player count, always in that order and place, and as tall as its content (never stretched, title never pinned to the bottom).
 - **Action panel**: the primary action (Start game), then the other ways to play. Each action may have a one-line note under it. **No settings form on the home screen**, however short (no `setup`, inputs, selects or textareas): Start game opens the setup step. The `home-form` foundation rule fails a game whose `homeHtml()` call passes `setup:`.
@@ -150,6 +167,7 @@ One scale for every game and site (owner decision, 2026-12-10). The source is `p
 
 `packages/game-kit/play.js` (copied to each template game as `public/js/play.js`; never edit a copy). A game imports what it needs; the template's `app.js` shows all of it wired.
 
+- **Setup step** (owner ask 2026-12-21: setup "super optimised"): `lastSetup(key)` keeps the mode, seats and names the game last started with, so setup opens as last time and a returning player goes Start, Deal: two taps. Seat counts are chips, not a select; optional fields (names, skins) sit under one `<details class="f-more">`; `enterStarts(inputs, start)` makes Enter (a phone's Go key) start; Deal is on screen at 390 by 700 without scrolling.
 - **`savedGame({ key, version })`** returns `{ save, load, clear, has }`. Versioned `localStorage` (a save of another version, or older than 12 hours, is dropped), safe when storage is blocked. Call `save(state)` after every move. `resumeAction(saved)` gives the "Resume game" primary action for `homeHtml()` when a save exists; New game calls `clear()` first.
 - **`backStack({ onBack })`** returns `{ push, layer, reset, depth }`. `push(screen)` on every in-game screen, so the browser's Back returns to the previous screen (and to home with Resume at the start); `layer(close)` for every sheet, so Back closes the sheet first.
 - **`guardLeave({ inProgress, isHost, goHome, endForAll, saves })`**: the header logo goes to the game's home screen (the game registers `goHome`; the click is always prevented, so it works when the page is already at `/` and when the route is a hash). While a game or room is in progress it asks first: the Host "End the game for everyone?" (then `endForAll`), a player "Leave this game?", cancel button "Resume". The Game Night link leaves to the hub with the same question. `scripts/logo-home.e2e.mjs` proves it per game in WebKit at 390 and 1280.

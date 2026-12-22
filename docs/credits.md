@@ -16,6 +16,20 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/table-questions`
 - `sites/nyc-trains`
 
+## Arcade
+
+`games/arcade`
+
+Inspired by:
+
+- Classic arcade genres: brick breaker, snake-like, falling-block stacker, vertical shooter, paddle duel (game)
+
+Reused code, fonts and data:
+
+- None.
+
+Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored.
+
 ## Bluff Dice
 
 `games/bluff-dice`
@@ -450,7 +464,7 @@ Reused code, fonts and data:
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
-Manuals are the makers' own PDFs, linked or fetched from the makers' sites and not redistributed. The design-system copy in public/ds is first-party.
+Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party.
 
 ## NYC Trains
 
@@ -539,4 +553,4 @@ Reused code, fonts and data:
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
-The card previews are captures of our own sites (scripts/previews.mjs). The design-system copy in public/ds is first-party.
+The card banners are redrawn from our own sites (scripts/banners.mjs). The design-system copy in public/ds is first-party.

@@ -1,0 +1,54 @@
+# Manuals: weekly dead-link check (owner ask 2026-12-21: remove what is hard to maintain; makers move their PDFs).
+# Runs sites/manuals/scripts/verify.mjs --prune-dead: every catalog link is fetched the way the download route fetches
+# it, and a link the maker answers 404 or 410 for (twice) is removed. Nothing else changes. If any were removed, the
+# catalog is rebuilt, the unit tests run, and the change goes up as a pull request for a person to read. No model, no
+# secret beyond the run's own token, no deploy, and never a push to main.
+# The repository setting "Allow GitHub Actions to create and approve pull requests" must be on for the last step.
+name: Manuals dead links
+
+on:
+  schedule:
+    - cron: '17 9 * * 1' # Mondays, 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: manuals-links
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check every link
+        working-directory: sites/manuals
+        run: node scripts/verify.mjs --prune-dead --report "$RUNNER_TEMP/report.md"
+      - name: Summary
+        if: always()
+        run: '[ ! -f "$RUNNER_TEMP/report.md" ] || cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"'
+      - name: Open a pull request if links were removed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- sites/manuals/data; then echo "No dead links."; exit 0; fi
+          open=$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("manuals-dead-links-"))] | length')
+          if [ "$open" != "0" ]; then echo "::notice title=Manuals dead links::An earlier dead-link pull request is still open; not opening another."; exit 0; fi
+          (cd sites/manuals && node scripts/build-catalog.mjs)
+          if (cd sites/manuals && node --test test/*.test.mjs) > "$RUNNER_TEMP/tests.log" 2>&1; then tests="Unit tests pass (sites/manuals)."; else tests="Unit tests FAIL (sites/manuals); a test may name a model this removes. See the run log."; tail -40 "$RUNNER_TEMP/tests.log"; fi
+          branch="manuals-dead-links-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add sites/manuals/data sites/manuals/src/generated
+          git commit -m "Manuals: remove dead manual links"
+          git push origin "$branch"
+          { echo "The weekly link check found manuals the maker no longer serves. This removes them from the catalog; nothing else changes."; echo; cat "$RUNNER_TEMP/report.md"; echo; echo "$tests"; echo; echo "Opened by .github/workflows/manuals-links.yml. CI does not start on its own for this pull request: close and reopen it to run the checks."; } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "$branch" --title "Manuals: remove dead manual links" --body-file "$RUNNER_TEMP/body.md"

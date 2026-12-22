@@ -68,7 +68,9 @@ export function randomPath(size, rand) {
       path.push(cell);
       used[cell] = true;
       if (path.length === n) return true;
-      if (--budget < 0) return false;
+      // Out of budget: take this cell back off the path before giving up, or the search goes on from a stale tip and
+      // can "finish" a path with a diagonal jump in it (a puzzle nobody can solve).
+      if (--budget < 0) { path.pop(); used[cell] = false; return false; }
       for (const j of shuffle(neighbors(cell, size).filter((k) => !used[k]), rand)) {
         if (dfs(j)) return true;
       }

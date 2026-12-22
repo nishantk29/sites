@@ -2,11 +2,12 @@
 // The only route that touches another site is /dl/<brand>/<model>/<doc>. It is keyed on the catalog,
 // never on a URL from the request, so it cannot be used as an open proxy.
 import catalog from './generated/catalog.js';
-import { prepare, search, suggest } from './lib/search.js';
+import { prepare, search, suggest, exactModel, matchBrands } from './lib/search.js';
 import { contentDisposition } from './lib/names.js';
 import { fetchPdf } from './lib/pdf.js';
 import { findElsewhere } from './lib/notice.js';
 import * as pages from './render.js';
+import { themeCookie, THEME_COOKIE, THEME_DOMAIN } from '../../../packages/foundation/theme.mjs';
 
 const prepared = prepare(catalog);
 const byKey = new Map(catalog.map((e) => [`${e.brandSlug}/${e.modelSlug}`, e]));
@@ -14,7 +15,7 @@ const brands = [...catalog.reduce((m, e) => m.set(e.brandSlug, { slug: e.brandSl
   .sort((a, b) => a.name.localeCompare(b.name));
 
 const SECURITY = {
-  'content-security-policy': "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' 'sha256-LaPaXAXJboHhPNymSWcCLV6DEes6uOAUS3MjhOEK6WE=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  'content-security-policy': "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'permissions-policy': 'camera=(), microphone=(), geolocation=()',
@@ -27,8 +28,37 @@ function secure(res) {
   return out;
 }
 
-function html(markup, status = 200) {
-  return secure(new Response(markup, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } }));
+// The light/dark choice is the family's `theme` cookie (packages/foundation/theme.mjs). This site has no header button
+// and no inline script: the Worker reads the cookie and writes data-theme on <html>, so there is no flash and no CSP hash.
+function themeOf(request) {
+  return /(?:^|;\s*)theme=(light|dark)(?:;|$)/.exec(request.headers.get('cookie') ?? '')?.[1] ?? null;
+}
+
+// The Set-Cookie value for a choice: light or dark for a year, or (automatic) the cookie removed. On the live host it is
+// the cookie every hatethespurs site shares; anywhere else it belongs to that host alone.
+function themeSetCookie(value, url) {
+  const secureFlag = url.protocol === 'https:';
+  if (value === 'light' || value === 'dark') return themeCookie(value, url.hostname, secureFlag);
+  const dom = /(^|\.)hatethespurs\.com$/.test(url.hostname) ? `; Domain=${THEME_DOMAIN}` : '';
+  return `${THEME_COOKIE}=${dom}; Path=/; Max-Age=0; SameSite=Lax${secureFlag ? '; Secure' : ''}`;
+}
+
+// Old brand slug -> the slug it is filed under now. Add a line whenever a brand in data/catalog is renamed.
+const MOVED_BRANDS = { rekordbox: 'alphatheta' };
+
+function redirect(location, headers = {}) {
+  return secure(new Response(null, { status: 303, headers: { location, 'cache-control': 'no-store', ...headers } }));
+}
+
+async function saveSettings(request, url) {
+  let choice = '';
+  try {
+    choice = String((await request.formData()).get('theme') ?? '');
+  } catch {
+    // Not a form: fall through to the 400 below.
+  }
+  if (!['auto', 'light', 'dark'].includes(choice)) return new Response('Pick Automatic, Light or Dark.', { status: 400 });
+  return redirect('/settings?saved=1', { 'set-cookie': themeSetCookie(choice, url) });
 }
 
 function segments(pathname) {
@@ -60,10 +90,14 @@ async function serve(request, entry, doc, inline) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === 'POST' && url.pathname === '/settings') return saveSettings(request, url);
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     }
-    const url = new URL(request.url);
+    const theme = themeOf(request);
+    // Pages differ by the theme cookie, so a shared cache must not hand one visitor's theme to another.
+    const html = (spec, status = 200) => secure(new Response(pages.page(spec, theme), { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', vary: 'Cookie' } }));
     const parts = segments(url.pathname);
     if (!parts) return html(pages.notFound(), 404);
     const [a, b, c, d] = parts;
@@ -71,15 +105,26 @@ export default {
     if (!a) return html(pages.home({ entries: catalog, brands }));
     if (a === 'search' && parts.length === 1) {
       const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100);
+      // A query that is exactly one model, or exactly one brand, goes straight to its page.
+      const one = exactModel(prepared, q);
+      if (one) return redirect(`/m/${one.brandSlug}/${one.modelSlug}`);
+      const named = matchBrands(brands, q);
+      if (named.length === 1 && named[0].exact) return redirect(`/b/${named[0].slug}`);
       const hits = search(prepared, q);
-      const elsewhere = hits.length ? [] : await findElsewhere(q);
-      return html(pages.results({ q, hits, suggestions: hits.length ? [] : suggest(prepared, q), elsewhere }));
+      const found = hits.length || named.length;
+      const elsewhere = found ? [] : await findElsewhere(q);
+      return html(pages.results({ q, hits, brands: named, suggestions: found ? [] : suggest(prepared, q), elsewhere }));
     }
     if (a === 'help' && parts.length === 1) return html(pages.help());
+    if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, saved: url.searchParams.has('saved') }));
     if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands }));
+    // A brand that was renamed keeps its old links: brand, model, download and view paths all move for good.
+    if (['b', 'm', 'dl', 'v'].includes(a) && MOVED_BRANDS[b]) {
+      return secure(new Response(null, { status: 301, headers: { location: `/${[a, MOVED_BRANDS[b], ...parts.slice(2)].join('/')}${url.search}` } }));
+    }
     if (a === 'b' && b && parts.length === 2) {
       const models = catalog.filter((e) => e.brandSlug === b);
-      return models.length ? html(pages.brandPage({ name: models[0].brand, slug: b, models })) : html(pages.notFound(), 404);
+      return models.length ? html(pages.brandPage({ name: models[0].brand, models })) : html(pages.notFound(), 404);
     }
     if (a === 'm' && b && c && parts.length === 3) {
       const entry = byKey.get(`${b}/${c}`);
