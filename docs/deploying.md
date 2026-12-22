@@ -88,6 +88,18 @@ It fails closed. The build stops, and so does the deploy, when `public/sw.js` ha
 
 **Still committed (not migrated yet).** Mafia Night, Council Night, Quest Night, Code Breaker, Odd Card and Brass Wallet still commit their stamp: after a change in `public/`, restamp as the game's README says (or `npm run precheck -- --fix-stamps`). Their `build-embedded.mjs` / `build-deploy.mjs` inline `public/` into one worker file, and each has its own stamp script (some hash only the precached files in PRECACHE order) and tests that pin that hash, so moving them is a separate change.
 
+## Generated files: `npm run regen`
+
+Many committed files are generated: the kit, design-system and foundation copies, every `public/sw.js` (shared core and precache list), logo copies, the registry lists (`games.js`, `hosts.js`, credits, the template list, the games README table), `docs/requirements.md` and the six committed stamps. They change on unrelated merges, so a branch often conflicts in them.
+
+- `npm run regen` rewrites all of them in dependency order (foundation, kit, design system, service workers, logos, registry, requirements, committed stamps) in a few seconds. `npm run regen -- --check` (`npm run check-generated`) changes nothing and fails when one is stale.
+- After `git merge origin/main` stops on conflicts, run `npm run regen -- --resolve`. It settles every conflict in a generated file (pure copies and registry lists are rebuilt from the merged sources; a committed `VERSION` line is merged as if it were the placeholder and then restamped; `docs/requirements.json` keeps both sides' new entries and edits and renumbers this branch's new ids after main's; the same field edited on both sides is left to you), regenerates, stages what it settled, and lists only the conflicts that are real source edits. Fix those by hand, `git add` them, run it again, then `git commit --no-edit`.
+- Why not a `.gitattributes` merge driver: GitHub's mergeability check and merge button ignore merge drivers, so a PR would still show as conflicting. The conflict has to be settled on a checkout, and `--resolve` makes that one command. Removing a file from git entirely (build-time generation) is the only way to stop GitHub reporting it; that is done for the plain games' `VERSION` (below) and is the next step for the six committed stamps.
+
+## Ready to push: `npm run ready`
+
+`npm run ready` runs what CI runs for the apps you changed, cheapest first, and stops at the first failure with the command that fixes it: generated files current, the quick checks (`precheck`), the repo tests when a shared file changed, then basics and the design source scan for the changed apps. `npm run ready -- --browser` adds the browser guards for those apps (smoke, header edges, no resting shadow). CI's result table (the `test` job summary) names the same commands for each failing job, and the browser guards list each failure as app, page and width, problem, and the command to reproduce it (`scripts/ci-report.mjs`).
+
 ## Precheck: run the quick checks before you push
 
 `npm run precheck` runs exactly what CI's `quick` job runs, for the apps you changed against `origin/main` (commits, staged, unstaged and new files), in a few seconds:
@@ -150,3 +162,5 @@ Two workflows run entirely on GitHub, so nothing depends on anyone's computer.
 - Every game with rooms then gets a room check (`scripts/room-smoke.mjs`): it makes a room and seats a host and a guest on each of the game's addresses, old ones included. The deployed game's check fails its own deploy, and a last step checks every game with rooms, so a room that broke anywhere turns the run red. Mafia Night's workflow runs the same check. To run it by hand: `node scripts/room-smoke.mjs --all`.
 
 To work from a phone: have Claude open a pull request (Claude Code on the web does this without the laptop), wait for the green CI check, and merge it in the GitHub mobile app. The deploy starts by itself. Turning on auto-merge for pull requests (Settings > General, "Allow auto-merge") lets a green PR merge without even that tap, but it is Nishant's call.
+
+The repo's own **Automerge** workflow merges a PR labelled `automerge` when CI finishes green, and also when the label is added to a PR whose latest CI run for its current head commit already finished green (`pull_request_target`, `labeled`), so labelling a green PR no longer needs a CI rerun. It never checks out PR code and keeps the draft, base, head-commit and same-repo guards.

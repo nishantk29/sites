@@ -34,7 +34,7 @@ jobs:
       - name: Install the browser
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
-          npm i playwright >/dev/null
+          npm i playwright@1.65.2 >/dev/null
           npx playwright install chromium >/dev/null
           npx playwright install-deps chromium >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed on this runner image; using the image's own libraries"
       - name: Start the app

@@ -2,32 +2,53 @@
 # so an unlabelled PR still waits for a person). Same-repo branches only. A merge made with the workflow token does
 # not start the push-triggered deploy, so this workflow starts Deploy on merge itself, from the commit main was on
 # before the merge. No laptop involved. Repo secrets are not used here.
+#
+# Two ways in, one set of guards:
+#  - CI finished green on a PR (workflow_run): merge if the label is already there.
+#  - The label was added to a PR (pull_request_target, labeled): merge if the latest CI run for the PR's current head
+#    commit already finished green, so labelling a green PR merges it without re-running CI. If CI is still running
+#    or red, nothing happens here; the workflow_run path merges it when CI goes green.
+# pull_request_target runs this file as it is on main and never checks out the PR's code, so it is safe for the label path.
 name: Automerge
 
 on:
   workflow_run:
     workflows: [CI]
     types: [completed]
+  pull_request_target:
+    types: [labeled]
 
 permissions:
   contents: write
   pull-requests: write
   actions: write
 
+concurrency:
+  group: automerge-${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   merge:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    if: >-
+      ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)
+      || (github.event_name == 'pull_request_target' && github.event.label.name == 'automerge' && github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      PR: ${{ github.event.workflow_run.pull_requests[0].number }}
-      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      PR: ${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+      VIA_LABEL: ${{ github.event_name == 'pull_request_target' }}
     steps:
-      - name: Merge when labelled, ready and unchanged since CI ran
+      - name: Merge when labelled, ready, green and unchanged since CI ran
         run: |
           [ -n "$PR" ] || { echo "No pull request on this run."; exit 0; }
+          if [ "$VIA_LABEL" = true ]; then
+            # The newest CI run for this exact head commit must have finished green (the same test the workflow_run path uses).
+            run=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=1" --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"')
+            [ "$run" = "completed success" ] || { echo "CI for $HEAD_SHA is not green yet ($run); the CI-finished path will merge it."; exit 0; }
+          fi
           info=$(gh pr view "$PR" --repo "$REPO" --json labels,isDraft,state,headRefOid,baseRefName)
           [ "$(echo "$info" | jq -r .state)" = OPEN ] || { echo "PR is not open."; exit 0; }
           [ "$(echo "$info" | jq -r .baseRefName)" = main ] || { echo "Not aimed at main."; exit 0; }
