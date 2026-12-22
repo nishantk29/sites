@@ -1,6 +1,7 @@
-// The air and gas moving through the machine, drawn as short streaks: blue while cold, amber once squeezed, orange
-// after burning, dull red up the stack. u runs from 0 (outside air) to 1 (top of the stack).
+// The air and gas moving through the machine, drawn as short streaks with a soft bright head: blue while cold, amber
+// once squeezed, orange after burning, dull red up the stack. u runs from 0 (outside air) to 1 (top of the stack).
 import { BufferAttribute, BufferGeometry, Color, LineBasicMaterial, LineSegments } from 'three';
+import { specks } from './air.js';
 import { CAN, COMP, NCAN, TAU, canTh, hubR, tipR } from '../../film/src/scene.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -52,11 +53,13 @@ export function makeFlow(count) {
   const mat = new LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false });
   const mesh = new LineSegments(g, mat);
   mesh.frustumCulled = false;
+  const heads = specks(count, 46);
 
   const cold = new Color(0x3f8fe8), warm = new Color(0xf2b13c), hot = new Color(0xff6a1a), glow = new Color(0xffc56e), spent = new Color(0x9a5a50);
   const c = new Color(), a = [0, 0, 0], b = [0, 0, 0];
   // t: seconds of flow so far; bg: the stage colour (streaks fade into it); focus: Set of parts to keep bright, or null
   function update(t, bg, focus, gain) {
+    const hp = heads.pos, ht = heads.tint;
     for (let i = 0; i < count; i++) {
       const s = seeds[i], u = (s.u + t * 0.085 * s.v) % 1;
       place(u, s, a); place(Math.max(0, u - 0.008), s, b);
@@ -69,13 +72,18 @@ export function makeFlow(count) {
       else c.copy(hot).lerp(spent, Math.min(1, (u - 0.82) / 0.08));
       let k = Math.min(1, u / 0.03, (1 - u) / 0.1); // fade in from outside air, out at the top
       if (focus && !focus.has(stageOf(u))) k *= 0.18;
+      const boost = u > 0.5 && u < 0.82 ? gain : 1, hi = i * 3;
+      hp[hi] = a[0]; hp[hi + 1] = a[1]; hp[hi + 2] = a[2];
+      ht[hi] = c.r * boost; ht[hi + 1] = c.g * boost; ht[hi + 2] = c.b * boost;
+      heads.size[i] = (u > 0.5 && u < 0.82 ? 0.17 : u < 0.2 || u > 0.82 ? 0.16 : 0.12) * (0.7 + s.j * 0.6);
+      heads.alpha[i] = k * (u < 0.2 ? 0.45 : 0.7);
       c.lerp(bg, 1 - k);
-      const boost = u > 0.5 && u < 0.82 ? gain : 1;
       col[o] = c.r * boost; col[o + 1] = c.g * boost; col[o + 2] = c.b * boost;
       col[o + 3] = c.r * 0.55 + bg.r * 0.45; col[o + 4] = c.g * 0.55 + bg.g * 0.45; col[o + 5] = c.b * 0.55 + bg.b * 0.45;
     }
     g.attributes.position.needsUpdate = true;
     g.attributes.color.needsUpdate = true;
+    heads.changed();
   }
-  return { mesh, material: mat, update };
+  return { mesh, material: mat, heads, update };
 }

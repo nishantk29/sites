@@ -46,6 +46,15 @@
         ]
       },
       {
+        "name": "three.js (3D drawing library; built into the gas turbine page's script)",
+        "licence": "MIT",
+        "url": "https://github.com/mrdoob/three.js",
+        "files": [
+          "public/how/gas-simple-cycle/scene.js",
+          "public/how/gas-simple-cycle/three-LICENSE.txt"
+        ]
+      },
+      {
         "name": "Anatomy (isometric drawing kit; the plant drawings were built with it, and its drawing styles and camera maths are in the plant pages)",
         "licence": "MIT",
         "url": "https://github.com/wheresryan22/anatomy",

@@ -10,6 +10,7 @@ The site has no price data, so it cannot say what power goes for today. The empt
 
 - `/` is the overview: one chart of the breakeven price for seven plant types in PJM and ERCOT, built up one cost at a time (`public/js/home.js`, `public/js/chart.js`).
 - `/cost/` is the calculator: inputs, the answer with its four parts, a summary table, one sources table switched between the two markets, and folds for net CONE, reported deals and the method (`public/js/app.js`).
+- `/how/gas-simple-cycle/` is a live 3D gas turbine (see "The 3D gas turbine" below). The other six plant pages have not been rebuilt this way yet.
 - `/how/` lists the plant types. Each one lives in `public/how/<slug>/` with its own `index.html`, `anim.js` and `anim.css`. The drawings are static SVG made with the anatomy isometric kit (MIT, https://github.com/wheresryan22/anatomy); the scripts only move parts of them, once, and not at all under Reduce Motion.
 - `/settings/` holds the light or dark choice (`public/js/settings.js`). This site has no theme button in its header; `scripts/site-identity.json` at the repo root records that, and the shared theme test checks the settings page instead.
 - `/help/` and `404.html`.
@@ -19,6 +20,33 @@ Every page opens with the same row of section links (`.pw-sections`) and ends wi
 ## Look
 
 Power has its own look (owner direction, 2026-12-21): Source Serif 4 for headings and prose, IBM Plex Sans for tables, labels and inputs, thin rules instead of boxes, tabular numerals, four fixed colours for the four parts of a price. All of it is in `public/site.css`. Sizes stay on the shared type scale and spacing on the shared tokens, so the repo's foundation checks still apply. The two typefaces are self-hosted in `public/fonts/` with their licence texts. The shared header and footer blocks are filled by `npm run sync-ds` at the repo root.
+
+## The 3D gas turbine
+
+`/how/gas-simple-cycle/` shows one machine, drawn live with three.js (MIT, built into `scene.js`, licence beside it). The picture stays on screen while the story scrolls: the camera moves to each part, the cover lifts, and the machine comes apart. A word with a dotted underline lights its part. Dragging turns the machine, pointing at a part names it, and pressing a part goes to its step.
+
+| File | What it holds |
+|---|---|
+| `tools/film/src/scene.js`, `geom.js` | the machine itself, in metres, built from code (no model files) |
+| `tools/web/src/main.js` | the stage, lamps, materials, camera, labels and input |
+| `tools/web/src/shots.js` | one camera position per step, and where each part goes when the machine comes apart |
+| `tools/web/src/flow.js`, `air.js` | the air and gas streaks, the flames' glow, dust, the heat above the stack, the sky |
+| `tools/web/src/parts.js` | sorts the triangles into the pieces that move on their own |
+| `tools/web/build.mjs` | bundles all of it into `public/how/gas-simple-cycle/scene.js` |
+| `tools/web/poster.mjs` | makes the four still pictures (`poster-*.jpg`) |
+
+Build after any change: `(cd tools/film && npm ci)`, then `node tools/web/build.mjs`. If the look changed, serve `public/` and run `node tools/web/poster.mjs http://localhost:<port>` so the still pictures match.
+
+How it behaves:
+
+- A wide screen (or a phone on its side) puts the story over the left of a full-window picture; the picture fades into the stage colour under the words. A phone held upright keeps the picture at the top and the story below it.
+- Light and dark each have their own stage, lamps and reflections. The glow round hot parts is drawn in dark only.
+- Reduce Motion: nothing moves by itself. The camera jumps to each step instead of gliding, and Play is there for anyone who wants to run it.
+- It comes to rest after 30 seconds without a scroll, press or key, and Play starts it again.
+- If frames come slowly it draws fewer pixels, then drops the glow, then halves the streaks and hides the dust. Adding `?quality=high` to the address turns that off, for screenshots.
+- No 3D graphics, or no scripts: a still picture takes the machine's place and the steps still read in order.
+
+`tools/film/` also holds an unfinished offline renderer from an earlier plan to ship a film. Only its `scene.js`, `geom.js` and its three.js install are used.
 
 ## Data
 
