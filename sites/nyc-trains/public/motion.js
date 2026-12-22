@@ -5,7 +5,7 @@
 // that place directly: stepTrain() drives it along the track towards the target, speeding up or slowing down like a
 // train, so a new answer changes its speed and not its place. It never rolls backwards. When the answer says it is
 // further back than drawn, or that it is held, it slows to a stop and waits.
-// Tuned on every line's feed recorded for 15 minutes on 2026-12-22: the feeds' time at a stop is nearer to when the
+// Tuned on every line's feed recorded for 14 minutes on 2026-12-22: the feeds' time at a stop is nearer to when the
 // train leaves, and it pulls in about this long before.
 const DWELL_S = 45;
 const LEAVES_S = 20;       // a train reported at a platform has usually been there a while, so it is let go this early
