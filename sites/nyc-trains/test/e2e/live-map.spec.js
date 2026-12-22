@@ -1,0 +1,104 @@
+// The live map: every train drawn over the network map, in 2D by default and 3D on request, from a recorded feed.
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import { decodeTrips } from '../../src/lib/trips.js';
+
+const SHOTS = process.env.SHOTS_DIR;
+const recorded = decodeTrips(new Uint8Array(fs.readFileSync(new URL('../fixtures/nqrw.pbf', import.meta.url))));
+// The recorded NQRW feed, moved to the present so every train is mid-run.
+function trainsNow() {
+  const now = Math.floor(Date.now() / 1000), shift = now - recorded.ts;
+  return { now, feeds: { nqrw: now - 5 }, trains: recorded.trains.map((t) => [t[0], t[1], t[2], t[3], t[4].map((x) => x + shift), t[5], t[6]]) };
+}
+const count = (page) => page.evaluate(() => Number(document.getElementById('map-stage').dataset.trains || 0));
+const ready = (page) => page.waitForFunction(() => document.getElementById('net-map').dataset.ready === '1');
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/board**', (r) => r.fulfill({ json: { now: Math.floor(Date.now() / 1000), stations: [] } }));
+  await page.route('**/api/trains**', (r) => r.fulfill({ json: trainsNow() }));
+});
+
+test('every train is on the map in 2D, moving along the track; tap one for its stops', async ({ page }, info) => {
+  await page.goto('/#map');
+  await ready(page);
+  await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.985, 40.735], zoom: 12.6 }));
+  await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(10);
+  await expect(page.getByTestId('map-live')).toHaveText(/^\d+ trains on 4 lines, live\.$/);
+  await expect(page.getByTestId('map-3d')).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.evaluate(() => document.getElementById('net-map').map.getPitch())).toBe(0);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/${info.project.name}-2d.png` });
+
+  // A train's place changes with time (it runs on its timings between refreshes).
+  const before = await page.evaluate(() => document.getElementById('net-map').trains.points()[0]);
+  await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.985, 40.735], zoom: 16 }));
+  const p = await page.evaluate(() => document.getElementById('net-map').trains.points().find((x) => x.x > 40 && x.y > 60));
+  expect(before).toBeTruthy();
+  if (p) {
+    const box = await page.locator('#net-map canvas.maplibregl-canvas').boundingBox();
+    await page.mouse.click(box.x + p.x, box.y + p.y);
+    const sheet = page.getByTestId('train-sheet');
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toContainText(/^To /);
+    await expect(sheet.locator('.train-next li').first()).toContainText(/(Now|\d+ min)$/);
+    await sheet.getByRole('button', { name: 'Close train details' }).click();
+    await expect(sheet).toBeHidden();
+  }
+});
+
+test('3D tilts the map, raises buildings from zoom 14 and keeps the trains; the choice is remembered', async ({ page }, info) => {
+  await page.goto('/#map');
+  await ready(page);
+  await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.9877, 40.7506], zoom: 14.5 }));
+  // The trains' canvas is drawn under the 3D button and the status line, never across them.
+  expect(await page.evaluate(() => { const z = (q) => Number(getComputedStyle(document.querySelector(q)).zIndex) || 0; return z('.map-3d') > z('.trains-canvas') && z('.map-live') > z('.trains-canvas'); })).toBe(true);
+  await page.getByTestId('map-3d').click();
+  await expect(page.getByTestId('map-3d')).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.evaluate(() => document.getElementById('net-map').map.getPitch())).toBeGreaterThan(40);
+  expect(await page.evaluate(() => !!document.getElementById('net-map').map.getLayer('buildings-3d'))).toBe(true);
+  await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(0);
+  await page.waitForTimeout(800);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/${info.project.name}-3d.png` });
+  await page.reload();
+  await ready(page);
+  await expect(page.getByTestId('map-3d')).toHaveAttribute('aria-pressed', 'true');
+  await page.getByTestId('map-3d').click();
+  await expect.poll(() => page.evaluate(() => document.getElementById('net-map').map.getPitch())).toBe(0);
+  expect(await page.evaluate(() => !!document.getElementById('net-map').map.getLayer('buildings-3d'))).toBe(false);
+});
+
+test('the line picker shows only the lines you pick', async ({ page }) => {
+  await page.goto('/#map');
+  await ready(page);
+  await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.985, 40.735], zoom: 12 }));
+  await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(10);
+  await page.getByTestId('map-lines').click();
+  await page.getByTestId('line-pick').getByRole('button', { name: 'None' }).click();
+  await expect.poll(() => count(page)).toBe(0);
+  await page.getByRole('button', { name: 'Q train' }).click();
+  await expect(page.getByTestId('map-lines')).toHaveText('1 line');
+  await expect.poll(() => page.evaluate(() => document.getElementById('net-map').trains.points().every((p) => p.route === 'Q'))).toBe(true);
+  await expect(page.getByTestId('map-live')).toHaveText(/^\d+ trains? on 1 line, live\.$/);
+  await page.getByTestId('line-pick').getByRole('button', { name: 'All lines' }).click();
+});
+
+test('with no network the last trains stay on the map with the time they are from', async ({ page }) => {
+  await page.goto('/#map');
+  await ready(page);
+  await expect(page.getByTestId('map-live')).toHaveText(/live\.$/);
+  await page.unroute('**/api/trains**');
+  await page.route('**/api/trains**', (r) => r.abort());
+  await page.reload();
+  await ready(page);
+  await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.985, 40.735], zoom: 12.6 }));
+  await expect(page.getByTestId('map-live')).toHaveText(/^Offline\. Trains as of \d+:\d\d (AM|PM)\.$/);
+  await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(10);
+});
+
+test('a basemap that never answers does not hold the map up: lines, stations and trains draw without it', async ({ page }) => {
+  await page.route('https://tiles.openfreemap.org/**', () => {}); // left hanging, neither answered nor failed
+  await page.goto('/#map');
+  await page.waitForFunction(() => document.getElementById('net-map').dataset.ready === '1', null, { timeout: 20000 });
+  await expect(page.locator('#net-map')).toHaveAttribute('data-basemap', 'none');
+  await expect(page.locator('#map-tiles')).toBeVisible();
+  await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(10);
+});

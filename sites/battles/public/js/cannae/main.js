@@ -5,7 +5,7 @@ import * as art from './mosaic.js';
 
 // Where the camera stands in each chapter, one shot per chapter.
 const shots = [
-  { x: -2, z: 5, dist: 188, yaw: 0, pitch: 0.92 },
+  { x: 0, z: 8, dist: 205, yaw: 0, pitch: 0.98 },
   { x: -28, z: -8, dist: 128, yaw: -0.3, pitch: 0.78 },
   { x: 0, z: 0, dist: 122, yaw: 0.06, pitch: 0.86 },
   { x: 0, z: 2, dist: 118, yaw: 0.24, pitch: 0.95 },
