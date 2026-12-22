@@ -1,4 +1,19 @@
 {
+  "https://amsterdamnews.com/news/2026/01/29/will-mamdani-hit-his-target-on-gun-violence-prevention": {
+    "title": "Will Mamdani hit his target on gun violence prevention?",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://bushwickdaily.com/politics/mamdanis-rikers-plan-promises-144-bed-jail-unit-at-woodhull-hospital-by-2028-as-the-hospital-system-still-says-2029": {
+    "title": "Mamdani’s Rikers plan promises 144-bed jail unit at Woodhull Hospital by 2028 as the hospital system still says 2029",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://businessnewsnyc.com/nycs-50-small-business-reforms-face-a-measurement-test/": {
+    "title": "NYC’s 50 Small Business Reforms Face a Measurement Test",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://childrensdefense.org/wonderful-new-york-city-mayor-david-dinkins/": {
     "title": "Wonderful New York City Mayor David Dinkins",
     "fetched_at": "2026-12-13T12:00:00-0500",
@@ -29,6 +44,126 @@
     "fetched_at": "2026-12-13T13:00:00-0500",
     "http_status": 200
   },
+  "https://closerikers.nyc.gov/the-strategic-plan": {
+    "title": "Close Rikers Strategic Plan",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://comptroller.nyc.gov/reports/comments-on-new-york-citys-fiscal-year-2027-adopted-budget": {
+    "title": "Comments on New York City’s Fiscal Year 2027 Adopted Budget",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2026/03/Department-of-Small-Business-Services-2.pdf": {
+    "title": "Fiscal 2027 Preliminary Plan: Department of Small Business Services",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2026/03/Mayors-Office-of-Criminal-Justice.pdf": {
+    "title": "Fiscal 2027 Preliminary Plan: Mayor’s Office of Criminal Justice",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2026/06/Health-and-Hospitals.pdf": {
+    "title": "Fiscal 2027 Executive Plan: Health and Hospitals",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://council.nyc.gov/press/2026/02/24/3076": {
+    "title": "Building on Procurement Reforms, NYC Council Passes Landmark Legislation Limiting Emergency Contract Terms",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://council.nyc.gov/press/2026/09/28/3264": {
+    "title": "New York City Council and CUNY Announce Launch of New Pilot Program Giving Free, Unlimited OMNY Cards to Students",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://council.nyc.gov/press/2026/12/17/3448/": {
+    "title": "New York City Council Passes Delivery Protection Act, Becoming First City in the Nation to License and Regulate Delivery Companies Such as Amazon",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://csa-nyc.org/wp-content/uploads/2026/12/Nov-2026-CSA-News25.pdf": {
+    "title": "CSA News, November 2026",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://databook.nyc/finances/budget/agency/170010866": {
+    "title": "Department of Consumer and Worker Protection: expense budget",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://databook.nyc/o/170010226-commission-on-human-rights/budget": {
+    "title": "City Commission on Human Rights: budget",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://dps.ny.gov/news/psc-adopts-three-year-rate-plan-con-ed-steam-customers": {
+    "title": "PSC Adopts Three-Year Rate Plan for Con Ed Steam Customers",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://edc.nyc/program/nyc-groceries": {
+    "title": "N.Y.C. Groceries",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://gothamist.com/news/nyc-moves-to-spend-nearly-9m-of-gender-affirming-care-fund-for-minors": {
+    "title": "NYC moves to spend nearly $9M of gender-affirming care fund for minors",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://hearinghearings.nyc/hearings/committee-on-housing-and-buildings-block-by-block-mamdanis-housing-plan-2026-09-09": {
+    "title": "Committee on Housing and Buildings: Block by Block, Mamdani’s Housing Plan",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://hearinghearings.nyc/hearings/committee-on-immigration-examining-the-current-state-of-immigration-enforcement-activity-in-new-2026-11-20": {
+    "title": "Committee on Immigration: Examining the Current State of Immigration Enforcement Activity in New York City",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://hearinghearings.nyc/hearings/committee-on-public-safety-the-office-of-community-safety-and-non-police-solutions-to-reducing-2026-10-30": {
+    "title": "Committee on Public Safety: The Office of Community Safety and Non-Police Solutions to Reducing Violence",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://home4.nyc.gov/assets/dcas/downloads/pdf/fleet/2026/mmr-dcas-fy26.pdf": {
+    "title": "Mayor’s Management Report, fiscal 2026: Department of Citywide Administrative Services",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://infohub.nyced.org/docs/default-source/default-document-library/annual-report-on-implementation.pdf": {
+    "title": "November 15, 2026 Annual Report on Implementation of New York State’s Class Size Caps",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://legalaidnyc.org/wp-content/uploads/2026/11/2026-11-24-Status-Report.pdf": {
+    "title": "Status Report by the Nunez Independent Monitor",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://legistar.council.nyc.gov/LegislationDetail.aspx?From=RSS&GUID=8C05880F-FD53-402A-8755-B85479A59125&ID=7927464": {
+    "title": "Int 0710-2026: Prohibiting non-disclosure agreements relating to city development projects",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://legistar.council.nyc.gov/LegislationDetail.aspx?GUID=581BD3EC-8D53-47E2-86FC-51E9C64A0CF9&ID=7862991": {
+    "title": "Int 0452-2026: Establishing wage requirements for city-contracted human services workers",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://legistar.council.nyc.gov/LegislationDetail.aspx?GUID=A550DFC7-A3AA-400B-9AE4-F09E90ADE62C&ID=7862707": {
+    "title": "Int 0403-2026: Creating a department of community safety",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://legistar.council.nyc.gov/LegislationDetail.aspx?GUID=EA786ABB-37E9-4966-8B67-FF930626E259&ID=7861687": {
+    "title": "Int 0115-2026: Prohibition of non-compete agreements",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=7944787&GUID=8A9D75D7-55AE-4F9A-B411-69904826532F&Options=ID|Text|&Search=": {
     "title": "Int 0757-2026 — A Local Law to amend the administrative code of the city of New York, in relation to the establishment of the minimum wage",
     "fetched_at": "2026-11-22T12:02:13-0500",
@@ -37,6 +172,16 @@
   "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=8281387&GUID=0ED7DA7E-2B4A-4223-B0AF-BB232C59035C": {
     "title": "The New York City Council - File #: Int 1105-2026",
     "fetched_at": "2026-12-21T14:55:52-0500",
+    "http_status": 200
+  },
+  "https://newyorkeatshere.com/p/dcwp-42-broadway-junk-fee-crackdown": {
+    "title": "11 Months and 181 New Positions Later, Mamdani’s Junk Fee Crackdown Has Named Zero Restaurants",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://ny1.com/nyc/all-boroughs/news/2025/10/14/newborns-at-four-city-hospitals-to-start-getting-baby-boxes-this-month": {
+    "title": "Newborns at four NYC hospitals to start getting ‘baby boxes’",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://nytimes.com/1995/06/14/nyregion/new-york-city-s-budget-overview-council-leaders-mayor-reach-accord-budget.html": {
@@ -60,8 +205,18 @@
     "http_status": 200
   },
   "https://rules.cityofnewyork.us/rule/junk-fees/": {
-    "title": "Junk Fees – NYC Rules",
-    "fetched_at": "2026-12-21T14:55:52-0500",
+    "title": "Junk Fees (rule page)",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://therealdeal.com/policy-pro/new-york/2026/10/nyc-council-presses-city-planning-on-housing-goals": {
+    "title": "NYC Council Presses City Planning on Housing Goals",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://therealdeal.com/policy-pro/new-york/2026/11/digital-building-registrations-get-council-approval/": {
+    "title": "Digital Building Registrations Get Council Approval",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://web.archive.org/web/20071012003808/http://nyc.gov/html/nyc100/html/classroom/hist_info/mayors.html": {
@@ -149,6 +304,11 @@
     "fetched_at": "2026-12-21T14:55:53-0500",
     "http_status": 200
   },
+  "https://www.amny.com/politics/mamdanis-rent-freeze-survives-landlord": {
+    "title": "Mamdani’s rent freeze survives landlord lawsuit, but judge rebukes mayor over ‘reckless and irresponsible’ campaign promise",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.archives.nyc/dinkins-gallery": {
     "title": "David N. Dinkins, 106th Mayor of the City of New York",
     "fetched_at": "2026-12-13T12:00:00-0500",
@@ -159,6 +319,11 @@
     "fetched_at": "2026-12-13T12:00:00-0500",
     "http_status": 200
   },
+  "https://www.bloomberg.com/news/articles/2026-12-14/new-york-is-waiting-on-mamdani-s-first-supermarket-and-its-price-tag": {
+    "title": "New York Is Waiting on Mamdani’s First Supermarket, and Its Price Tag",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.cbsnews.com/newyork/news/zohran-mamdani-free-child-care-3k-nyc/": {
     "title": "More than 1,000 new 3-K seats opening for NYC residents, Mayor Mamdani announces",
     "fetched_at": "2026-11-22T12:02:14-0500",
@@ -167,6 +332,31 @@
   "https://www.centernyc.org/publications-collection/david-dinkins-unfinished-work-just-and-effective-policing": {
     "title": "David Dinkins' Unfinished Work: Just and Effective Policing",
     "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.cityandstateny.com/opinion/2026/11/opinion-nypds-force-review-must-go-deeper-and-srg-must-go/417173": {
+    "title": "Opinion: NYPD’s force review must go deeper",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.cityandstateny.com/policy/2026/07/whats-not-new-york-city-budget/414581": {
+    "title": "What’s NOT in the New York City budget?",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.cityandstateny.com/policy/2026/12/hochul-will-tax-rich-less-mamdani-wants/417648/": {
+    "title": "Hochul will tax the rich, but by less than Mamdani wants",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.cityandstateny.com/policy/2026/12/mamdani-faces-pressure-further-boost-subway-cops-after-liang-killing/417684": {
+    "title": "Mamdani faces pressure to further boost subway cops after Liang killing",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.cuny.edu/main/wp-content/uploads/sites/4/page-assets/about/administration/offices/budget-and-finance/2026-The-City-University-of-New-York-FS-Final.pdf": {
+    "title": "The City University of New York financial statements, 2026",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://www.dnainfo.com/new-york/20151120/concourse/bette-midler-bloomberg-de-blasio-team-up-plant-1-millionth-tree": {
@@ -219,6 +409,11 @@
     "fetched_at": "2026-12-13T12:00:00-0500",
     "http_status": 200
   },
+  "https://www.mta.info/document/228881": {
+    "title": "New York City Transit Committee materials, December 2026",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.nbcnews.com/id/wbna24016172": {
     "title": "Idea of N.Y. City traffic fee runs into dead end",
     "fetched_at": "2026-12-13T13:00:00-0500",
@@ -227,6 +422,16 @@
   "https://www.nyc.gov/assets/charter/downloads/pdf/1989_final_post-election_report.pdf": {
     "title": "Final Report of the New York City Charter Revision Commission",
     "fetched_at": "2026-12-13T12:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/assets/climate/downloads/pdfs/ejnyc_all_in_draft_plan.pdf": {
+    "title": "EJNYC All In: draft environmental justice plan",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/assets/finance/downloads/pdf/26pdf/commissioner-lee-fy2027-executive-budget-testimony.pdf": {
+    "title": "Testimony of Commissioner Richard Lee on the FY 2027 Executive Budget",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://www.nyc.gov/assets/home/downloads/pdf/press-releases/2022/the-blueprint-to-end-gun-violence.pdf": {
@@ -244,6 +449,16 @@
     "fetched_at": "2026-11-23T10:44:18-0500",
     "http_status": 200
   },
+  "https://www.nyc.gov/assets/nycha/downloads/pdf/annual-plan/2027/fy2027-annual-plan-exec-summary.pdf": {
+    "title": "Executive Summary: NYCHA’s Final Agency Plan for FY 2027",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/assets/omb/downloads/pdf/adopt26/erc6-26.pdf": {
+    "title": "Expense, Revenue, Contract Budget: fiscal 2027 adopted",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.nyc.gov/assets/operations/downloads/pdf/mmr/0901_reengineering.pdf": {
     "title": "Reengineering Municipal Services 1994-2001, Mayor's Management Report Fiscal 2001 Supplement",
     "fetched_at": "2026-12-13T12:00:00-0500",
@@ -259,14 +474,39 @@
     "fetched_at": "2026-11-23T10:43:28-0500",
     "http_status": 200
   },
+  "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hpd.pdf": {
+    "title": "Mayor’s Management Report, fiscal 2026: Department of Housing Preservation and Development",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.nyc.gov/assets/records/pdf/mayoral-collections/rudolph-w-giuliani-records-1994-2001.pdf": {
     "title": "Rudolph W. Giuliani, 107th Mayor of New York City: Finding Aid 1994-2001",
     "fetched_at": "2026-12-13T12:00:00-0500",
     "http_status": 200
   },
+  "https://www.nyc.gov/assets/tenantprotection/downloads/pdf/rental-ripoffs-hearing-report-072026.pdf": {
+    "title": "Rental Ripoff Hearings report",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/content/dam/nycgov/mayors-office/downloads/pdf/executive-orders/2026/eo-17.pdf": {
+    "title": "Executive Order 17",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.nyc.gov/content/planning/pages/our-work/plans/citywide/city-of-yes-housing-opportunity": {
     "title": "City of Yes for Housing Opportunity",
     "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/en/mayors-office/news/2026/12/no-more--housefishing---mamdani-administration-cracks-down-on-fa": {
+    "title": "No More “Housefishing”: Mamdani Administration Cracks Down on Fake Apartment Photos",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/html/dot/downloads/pdf/nyc-streets-plan.pdf": {
+    "title": "2027-2031 NYC Streets Plan",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://www.nyc.gov/html/dycd/downloads/pdf/2012/Beacon_CP_10-09-12.pdf": {
@@ -457,6 +697,11 @@
   "https://www.nyc.gov/mayors-office/news/2026/02/mayor-mamdani-releases-balanced-fiscal-year-2027-preliminary-bud": {
     "title": "Mayor Mamdani Releases Balanced Fiscal Year 2027 Preliminary Budget",
     "fetched_at": "2026-11-22T12:01:42-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/03/executive-order-no--14.html": {
+    "title": "Executive Order No. 14",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://www.nyc.gov/mayors-office/news/2026/03/executive-order-no--15": {
@@ -791,7 +1036,7 @@
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/95--of-large-buildings-meet-climate-emissions-limits-as-mamdani-": {
     "title": "95% of Large Buildings Meet Climate Emissions Limits as Mamdani Accelerates Climate Action",
-    "fetched_at": "2026-11-22T12:00:52-0500",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://www.nyc.gov/mayors-office/news/2026/09/fast-buses--mayor-mamdani-completes-the-bronx-s-first-busway-on-": {
@@ -869,6 +1114,11 @@
     "fetched_at": "2026-11-23T10:23:58-0500",
     "http_status": 200
   },
+  "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-launches-outreach-team-to-help-new-yorkers-keep-me": {
+    "title": "Mayor Mamdani Launches Outreach Team to Help New Yorkers Keep Medicaid as Federal Cuts Threaten Coverage",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-leads-more-than-100-elected-officials-in-calling-o": {
     "title": "Mayor Mamdani Leads More Than 100 Elected Officials in Calling on Parking Garage Owners and Operators to Keep ICE Off Their Property",
     "fetched_at": "2026-11-22T12:00:47-0500",
@@ -892,6 +1142,11 @@
   "https://www.nyc.gov/mayors-office/news/2026/10/statement-from-mayor-mamdani-on-federal-court-dismissal-of-lawsu": {
     "title": "Statement From Mayor Mamdani on Federal Court Dismissal of Lawsuit Against New York City’s Sanctuary Laws",
     "fetched_at": "2026-11-22T12:00:47-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/10/transcript--mayor-mamdani-expands-community-based-violence-preve": {
+    "title": "Transcript: Mayor Mamdani Expands Community-Based Violence Prevention to Bushwick, Harlem, and Washington Heights/Inwood",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://www.nyc.gov/mayors-office/news/2026/11/mamdani-administration-takes-notoriously-noncompliant-landlord-t": {
@@ -944,9 +1199,39 @@
     "fetched_at": "2026-12-21T14:55:53-0500",
     "http_status": 200
   },
+  "https://www.nyc.gov/mayors-office/news/2026/12/fast-buses--mayor-mamdani-completes-long-delayed-fordham-road-of": {
+    "title": "Fast Buses: Mayor Mamdani Completes Long-Delayed Fordham Road Offset Bus Lane Redesign",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/12/mamdani-administration-announces-debt-demolisher-has-saved-new-y": {
+    "title": "Mamdani Administration Announces Debt Demolisher Savings",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-calls-to-tax-the-rich-to-cut-our-costs--": {
     "title": "Mayor Mamdani Calls to Tax The Rich to Cut Our Costs - NYC Mayor's Office",
     "fetched_at": "2026-12-21T14:55:53-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/12/no-more-buses-at-a-walking-pace--mayor-mamdani-delivers-faster-s": {
+    "title": "No More Buses at a Walking Pace: Mayor Mamdani Delivers Faster Service on 116th Street",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/12/promises-made--promises-kept--mayor-mamdani-delivers-free-2-k--f": {
+    "title": "Promises Made, Promises Kept: Mayor Mamdani Delivers Free 2-K, Fast Buses and Historic Housing Investments in First Year",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/12/transcript--mayor-mamdani-launches-first-in-the-nation-program-t.html": {
+    "title": "Transcript: Mayor Mamdani Launches First-in-the-Nation Program to Put Free Lawyers in the Corner of Small Businesses Facing Eviction",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/mayors-office/news/2026/12/transcript--mayor-mamdani-unveils-comprehensive-plan-to-bring-ho.html": {
+    "title": "Transcript: Mayor Mamdani Unveils Comprehensive Plan To Bring Homeless New Yorkers Inside",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://www.nyc.gov/site/ccrb/about/history.page": {
@@ -969,6 +1254,11 @@
     "fetched_at": "2026-12-13T12:00:00-0500",
     "http_status": 200
   },
+  "https://www.nyc.gov/site/dep/news/093026/testimony-beth-defalco-deputy-commissioner-new-york-city-department-environmental": {
+    "title": "Testimony of Beth DeFalco on Coastal Resilience",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.nyc.gov/site/dsny/collection/containerization/bk2-bins.page": {
     "title": "BK2 Containerization - DSNY",
     "fetched_at": "2026-11-23T10:23:58-0500",
@@ -989,9 +1279,19 @@
     "fetched_at": "2026-12-13T12:00:00-0500",
     "http_status": 200
   },
+  "https://www.nyc.gov/site/finance/property/deed-fraud-protection.page": {
+    "title": "Mayor’s Office of Deed Theft Prevention",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.nyc.gov/site/housing/about/our-plan.page": {
     "title": "Our Plan — Housing New York: A Five-Borough, Ten-Year Plan",
     "fetched_at": "2026-11-23T10:44:18-0500",
+    "http_status": 200
+  },
+  "https://www.nyc.gov/site/hpd/services-and-information/emergency-repair-program-erp.page": {
+    "title": "Emergency Repair Program",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://www.nyc.gov/site/idnyc/about/about.page": {
@@ -1014,6 +1314,21 @@
     "fetched_at": "2026-11-23T10:44:18-0500",
     "http_status": 200
   },
+  "https://www.nycenet.edu/offices/finance_schools/budget/DSBPO/allocationmemo/fy26_27/fy27_docs/fy2027_sam052.htm": {
+    "title": "School Allocation Memorandum No. 52, FY 2027",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nychealthandhospitals.org/pressrelease/first-nyc-health-hospitals-outposted-therapeutic-housing-unit-earns-leed-gold-certification": {
+    "title": "First NYC Health + Hospitals Outposted Therapeutic Housing Unit Earns LEED Gold Certification",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.nydailynews.com/2026/08/11/nyc-expands-mamdani-program-students-homeless-shelters-more-schools": {
+    "title": "NYC expands Mamdani-backed program for students in homeless shelters to more schools",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.nytimes.com/1993/11/19/nyregion/giuliani-s-labor-puzzle-no-debts-but-little-room.html": {
     "title": "Giuliani's Labor Puzzle: No Debts but Little Room",
     "fetched_at": "2026-12-13T12:00:00-0500",
@@ -1024,14 +1339,44 @@
     "fetched_at": "2026-12-13T12:00:00-0500",
     "http_status": 200
   },
+  "https://www.nytimes.com/2026/11/12/nyregion/mamdani-universal-child-care-workers.html": {
+    "title": "The Workers on the Front Lines of Mamdani’s Free Child Care Plan",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.osc.ny.gov/files/reports/osdc/2026/pdf/nyc-nov-fin-plan-osc-review-final.pdf": {
+    "title": "Review of the Financial Plan of the City of New York, Report 17-2027",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.thecityreporter.nyc/2026/08/13/medicare-advantage-ny-city-council-menin-mamdani": {
+    "title": "New Council Push to Save Traditional Medicare for Retirees",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.thecityreporter.nyc/2026/09/15/building-emissions-carbon-local-law-97-fines": {
+    "title": "Compliance High on NYC Emission Rules So Far, With Much Tougher Goals to Come",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
+  "https://www.thecityreporter.nyc/2026/10/26/minimum-wage-employment-prices-inflation-kathy-hochul": {
+    "title": "Minimum Wage Freeze Hits NYC Workers Amid Rising Inflation",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.thecityreporter.nyc/2026/11/09/foreclosure-water-sewer-tax-debt-cea-weaver": {
     "title": "Veering From Campaign Pledge, Mamdani Brings Back NYC Property Lien Sale for 2027 | The City Reporter — NYC News",
     "fetched_at": "2026-12-21T14:55:53-0500",
     "http_status": 200
   },
+  "https://www.thecityreporter.nyc/2026/12/17/amazon-council-mamdani-delivery-protection-act": {
+    "title": "City Council Passes Delivery Protection Act",
+    "fetched_at": "2026-12-22T02:00:00-0500",
+    "http_status": 200
+  },
   "https://www.thecityreporter.nyc/2026/12/21/mamdani-report-card-buses-rent-taxes-rikers-nypd-budget": {
-    "title": "How’s He Doing? Mamdani’s First-Year Report Card | The City Reporter — NYC News",
-    "fetched_at": "2026-12-21T14:55:54-0500",
+    "title": "How’s He Doing? Mamdani’s First-Year Report Card",
+    "fetched_at": "2026-12-22T02:00:00-0500",
     "http_status": 200
   },
   "https://www.urban.org/sites/default/files/publication/60521/410542-Work-and-Welfare-Reform-in-New-York-City-During-the-Giuliani-Administration.PDF": {

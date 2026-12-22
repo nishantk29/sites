@@ -83,7 +83,7 @@ h1.rc-who__name { font-size: var(--fs-title1); line-height: var(--lh-title1); le
 .rc-status[data-s="in_progress"] { color: var(--st-working-text); }
 .rc-status[data-s="stalled"] { color: var(--st-stuck-text); }
 .rc-status[data-s="broken"] { color: var(--st-broken-text); }
-.rc-status[data-s="not_started"] { color: var(--st-none-text); }
+.rc-status[data-s="not_started"], .rc-status[data-s="unknown"] { color: var(--st-none-text); }
 
 /* Ledger: one ruled line per item */
 .rc-ledger, .rc-entries { list-style: none; margin: 0; padding: 0; }

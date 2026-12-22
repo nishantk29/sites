@@ -5,14 +5,14 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createApp } from '../src/app.js';
-import { countPhrase, ruleText, termLine } from '../src/render.js';
+import { UNKNOWN_RULE, countPhrase, ruleText, termLine } from '../src/render.js';
 import { MIN_RULED, ruleScore } from '../src/score.js';
 import { CLOSED_RECORDS, itemBasis, itemShown, publicPeople, publicPerson } from '../src/visible.js';
 import { politicians } from '../src/generated/registry.js';
 import checks from '../data/checks.json';
 import { ROOT } from './helpers.js';
 
-const TODAY = '2026-12-21';
+const TODAY = '2026-12-22';
 const app = createApp(politicians, { checks, today: () => TODAY });
 const get = async (path) => {
   const res = await app.fetch(new Request(`https://receipts.example${path}`));
@@ -129,7 +129,8 @@ describe('nothing hidden leaks', () => {
 
   it('the score is the plain formula over promises with a rule, and is withheld below the minimum', async () => {
     const s = ruleScore(shown.items);
-    expect(s.counted).toBe(promises.length);
+    expect(s.counts.unknown).toBeGreaterThan(0);
+    expect(s.counted).toBe(promises.length - s.counts.unknown);
     expect(s.score).toBe(Math.round(((s.counts.kept + s.counts.in_progress / 2) / s.counted) * 100) / 10);
     for (const path of ['/', '/zohran-mamdani/']) expect((await get(path)).html, path).toContain(`<dt>Score</dt><dd><span class="num">${s.score.toFixed(1)}</span> out of 10</dd>`);
     const methods = (await get('/methodology/')).html;
@@ -138,7 +139,7 @@ describe('nothing hidden leaks', () => {
     // Actions never count, and too few promises means no score at all.
     expect(ruleScore(shown.items.filter((i) => i.section === 'action')).score).toBe(null);
     expect(ruleScore(promises.slice(0, MIN_RULED - 1)).score).toBe(null);
-    expect(ruleScore(promises.slice(0, MIN_RULED)).score).not.toBe(null);
+    expect(ruleScore(promises.filter((i) => i.status !== 'unknown').slice(0, MIN_RULED)).score).not.toBe(null);
     const few = createApp([{ ...mamdani, items: mamdani.items.filter((i) => i.section === 'action' || i.id === 'freeze-the-rent') }], { checks, today: () => TODAY });
     expect(await (await few.fetch(new Request('https://receipts.example/zohran-mamdani/'))).text()).not.toMatch(/out of 10|<dt>Score<\/dt>/);
   });
@@ -186,7 +187,7 @@ describe('dates and claims', () => {
     expect(html).toContain(`${countPhrase(shown.items)} by Zohran Mamdani`);
     expect(html).toContain(`<dd>${shown.heldBack} with no written rule yet</dd>`);
     const s = ruleScore(shown.items);
-    for (const st of ['kept', 'in_progress', 'stalled', 'broken', 'not_started']) expect(html, st).toContain(`<a href="/zohran-mamdani/#s-${st}">${s.counts[st]}</a>`);
+    for (const st of ['kept', 'in_progress', 'stalled', 'broken', 'not_started', 'unknown']) expect(html, st).toContain(`<a href="/zohran-mamdani/#s-${st}">${s.counts[st]}</a>`);
     expect(Object.values(s.counts).reduce((a, b) => a + b, 0)).toBe(promises.length);
     const rows = html.match(/class="rc-row"/g).length;
     expect(rows).toBe(shown.featured.length);
@@ -202,6 +203,7 @@ describe('dates and claims', () => {
     }
     const page = (await get(`/zohran-mamdani/${byHand.id}/`)).html;
     for (const st of ['kept', 'in_progress', 'stalled', 'broken', 'not_started']) expect(page, st).toContain(`<dd>${byHand.rule[st]}</dd>`);
+    expect(page).toContain(`<dd>${UNKNOWN_RULE}</dd>`);
     expect(page).toContain(`href="${byHand.rule.source.url}"`);
     expect(page).toContain(byHand.rule.needsState);
     expect(ruleText({ kind: 'exists', source: 'nycgov-page', params: { phrase: 'Executive Order 03' } })).toBe('Done while the City’s page for it on nyc.gov is live and names “Executive Order 03”. If the page goes away or stops naming it, this item comes off the site until a person looks.');

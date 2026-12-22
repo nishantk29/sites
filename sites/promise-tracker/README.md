@@ -106,7 +106,7 @@ Item fields:
 | `section` | `platform` \| `promise` \| `action` |
 | `title`, `summary` | summary is 1 to 2 sentences in our own words |
 | `topics` | at least 1, ids from `topics` |
-| `status` | `kept` \| `in_progress` \| `stalled` \| `broken` \| `not_started` |
+| `status` | `kept` \| `in_progress` \| `stalled` \| `broken` \| `not_started` \| `unknown` |
 | `dates` | `lastUpdated` (required), `promised`, `taken` (ISO dates) |
 | `rationale` | one line tied to the evidence |
 | `sources` | at least 1 `{ url (https), title, publisher, date? }` |
@@ -125,9 +125,10 @@ Item fields:
 |---|---|---|
 | `kept` | Done | evidence the promise is **fully** delivered |
 | `in_progress` | Working on it | real but partial progress |
-| `stalled` | Stuck | started, then stopped |
+| `stalled` | Stuck | a record names something blocking it |
 | `broken` | Broken | only with an explicit reversal or abandonment on record |
-| `not_started` | Not started | no evidence yet (the default) |
+| `not_started` | Not started | a record shows it has not begun |
+| `unknown` | Unknown | no record settles it; left out of the score |
 
 When the evidence is partial, use the lower status. The full text is on `/methodology/`. `data.json` keeps the stored values.
 
@@ -265,7 +266,7 @@ Worked example. **This is fictional.** The person, the city and the URLs below d
 
 - **Never add an item without a fetched source.** Every cited URL must be in the fetch log and therefore in `data/sources-log.json`. Never invent items, dates, quotes or URLs.
 - **Primary sources first.** Use official sites, press releases, executive orders and legislative records (Legistar, Congress.gov). Cite campaign platforms from archived copies. Use major news outlets only when no primary source exists, or to add context.
-- **Be conservative on status.** Use `kept` only with evidence of full delivery. Partial delivery is `in_progress`. No evidence is `not_started`. Use `broken` only with an explicit reversal or abandonment on record.
+- **Be conservative on status.** Use `kept` only with evidence of full delivery. Partial delivery is `in_progress`. No evidence is `unknown`. `stalled` and `not_started` each need a record that says so. Use `broken` only with an explicit reversal or abandonment on record.
 - Write summaries and rationales in your own words. The rationale is one line that points at the evidence.
 
 ## Corrections

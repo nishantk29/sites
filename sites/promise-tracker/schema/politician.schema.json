@@ -285,7 +285,8 @@
         "in_progress",
         "stalled",
         "broken",
-        "not_started"
+        "not_started",
+        "unknown"
       ]
     },
     "source": {

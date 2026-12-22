@@ -6,7 +6,7 @@ import { ROOT } from './helpers.js';
 
 const files = loadPoliticianFiles();
 const sourcesLog = JSON.parse(readFileSync(join(ROOT, 'data', 'sources-log.json'), 'utf8'));
-const STATUSES = ['kept', 'in_progress', 'stalled', 'broken', 'not_started'];
+const STATUSES = ['kept', 'in_progress', 'stalled', 'broken', 'not_started', 'unknown'];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 describe('politician data files', () => {

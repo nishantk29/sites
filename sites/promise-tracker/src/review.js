@@ -216,7 +216,7 @@ export function checkProposalApproval(input, { rec, politicians, today }) {
   if (!person) return fail('unknown politician');
   const item = (person.items || []).find((i) => i.id === rec.itemId);
   if (!item) return fail('unknown item');
-  if (!STATUS_ORDER.includes(input.status)) return fail('Pick one of the five statuses.');
+  if (!STATUS_ORDER.includes(input.status)) return fail('Pick one of the listed statuses.');
   const parsed = DAY_RE.test(input.date) ? new Date(`${input.date}T00:00:00Z`) : null;
   if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== input.date) return fail('Enter a real date.');
   if (input.date > today) return fail('The date can’t be in the future. Pick today or earlier.');

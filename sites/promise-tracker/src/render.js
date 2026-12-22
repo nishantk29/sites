@@ -23,7 +23,11 @@ const GLYPH = {
   stalled: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 6h4" stroke="currentColor" stroke-width="1.6"/></svg>',
   broken: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.5" fill="currentColor"/><path class="gl-cut" d="m4 4 4 4M8 4 4 8" stroke-width="1.6"/></svg>',
   not_started: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+  unknown: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 1.6"/><path d="M4.6 4.9a1.4 1.4 0 1 1 2 1.3c-.4.2-.6.4-.6.8" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="6" cy="8.4" r=".7" fill="currentColor"/></svg>',
 };
+
+/** Unknown reads the same on every promise, so it is written once here and not in each rule. */
+export const UNKNOWN_RULE = 'We looked and found no public record that settles it either way.';
 
 /** Status as glyph and word (never colour alone). */
 export const statusMark = (status) =>
@@ -380,7 +384,7 @@ export function renderItemPage(p, item) {
     ? `<div class="rc-rule"><h2 class="rc-h3">A closed record</h2><p>This status was set by hand from the sources listed on this page when the term ended on ${esc(formatDate(p.termEnd))}. Nothing rechecks it.</p></div>`
     : item.rule
       ? `<div class="rc-rule"><h2 class="rc-h3">The rule</h2>
-      <dl class="rc-rulelist">${STATUS_ORDER.map((st) => `<div${st === item.status ? ' class="is-now"' : ''}><dt>${statusMark(st)}${st === item.status ? '<span class="rc-now">Where it stands</span>' : ''}</dt><dd>${esc(item.rule[st])}</dd></div>`).join('')}</dl>
+      <dl class="rc-rulelist">${STATUS_ORDER.map((st) => `<div${st === item.status ? ' class="is-now"' : ''}><dt>${statusMark(st)}${st === item.status ? '<span class="rc-now">Where it stands</span>' : ''}</dt><dd>${esc(st === 'unknown' ? UNKNOWN_RULE : item.rule[st])}</dd></div>`).join('')}</dl>
       ${item.rule.needsState ? `<p class="rc-rule__state">${esc(item.rule.needsState)}</p>` : ''}
       <p class="rc-fine">The record that decides it: <a href="${esc(item.rule.source.url)}" rel="noopener">${esc(plainDash(item.rule.source.title))}</a></p>
       ${hand ? `<p class="rc-fine">A person read that record and set this status by hand on ${time(item.rule.setOn)}. No program rechecks it.</p>` : checkedBy}</div>`
@@ -444,16 +448,17 @@ export function renderMethodology(people) {
 
   <h2 id="hand">Set by hand</h2>
   <p>Most rules need a person to read the record: whether a budget line went up, whether a bill is still in committee, whether a program opened. For these a person read the record the rule names, set the status, and wrote down the date. The page says “Set by hand on” with that date, and no program rechecks it.</p>
-  <p>A hand-set status can be out of date. The date tells you how old the reading is. Some were last read months ago.</p>
+  <p>A hand-set status can be out of date. The date tells you how old the reading is.</p>
 
   <h2 id="statuses">Statuses</h2>
   <p>Each rule spells these out for its own promise. In general:</p>
   <ul class="nk-links score-table">
     ${def('kept', 'The record shows the promise was delivered in full.')}
     ${def('in_progress', 'The record shows a real step, and the promise is not yet delivered.')}
-    ${def('stalled', 'A step was taken and then nothing followed for 12 months, a deadline passed, or the State said no.')}
+    ${def('stalled', 'A record names something blocking the promise, such as the State saying no. Finding no news is not enough.')}
     ${def('broken', 'The record shows the opposite was done, or the pledge was dropped.')}
-    ${def('not_started', 'No step is on the record.')}
+    ${def('not_started', 'A record shows the work has not begun.')}
+    ${def('unknown', 'We looked and found no record that settles it either way.')}
   </ul>
 
   <h2 id="score">The score</h2>
@@ -464,8 +469,9 @@ export function renderMethodology(people) {
     ${credit('stalled', '0')}
     ${credit('broken', '0')}
     ${credit('not_started', '0')}
+    ${credit('unknown', 'Left out')}
   </ul>
-  <p>Add the points, divide by the number of promises that have a rule, and multiply by 10. Every promise counts the same. No score is shown until at least ${MIN_RULED} promises have a rule.</p>
+  <p>Add the points, divide by the number of promises counted, and multiply by 10. Every promise counts the same, except that one marked Unknown is left out. No score is shown until at least ${MIN_RULED} promises have a rule.</p>
   ${scores.filter(([, sc]) => sc.score != null).map(([p, sc]) => `<p>For ${esc(p.name)} today: ${STATUS_ORDER.map((st) => `${num(sc.counts[st])} ${esc(statusLabel(st).toLowerCase())}`).join(', ')}. That is ${num(sc.counts.kept)} plus half of ${num(sc.counts.in_progress)}, over ${num(sc.counted)} promises, times 10, which gives <b class="num">${sc.score.toFixed(1)}</b>.</p>`).join('')}
   <p>The score includes statuses set by hand, so it is only as current as those readings. A promise that is half done and one that has barely started both earn half a point.</p>
 
