@@ -25,14 +25,15 @@ document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&
 var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync()});
 })();</script><!-- /nk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cost to build - Power</title>
-<meta name="description" content="Capital cost, running cost and breakeven price for new gas, solar and battery plants in PJM and ERCOT.">
+<title>Calculator - Power</title>
+<meta name="description" content="Change the build cost, gas price or cost of capital and see the price a new power plant needs to break even in eight US power markets.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4efe6">
-<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-latin-wdth112-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
@@ -42,34 +43,48 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<!-- nk-header {"name":"Power","home":"/","help":{"href":"/help/","label":"Help and FAQ"}} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Power</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span class="nk-family-link__label">All sites</span></a><button type="button" class="nk-theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="nk-theme-toggle__moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6z"/></svg><svg class="nk-theme-toggle__sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg></button><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg></a></div></header><!-- /nk-header -->
+<!-- nk-header {"name":"Power","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"theme":false} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Power</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span class="nk-family-link__label">All sites</span></a><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg></a></div></header><!-- /nk-header -->
 <div class="page">
 <main id="main" class="dash">
-<nav class="pw-sections" aria-label="Power sections"><ul class="nk-filters"><li><a href="/cost/" aria-current="page">Cost to build</a></li><li><a href="/how/">How it works</a></li><li><a href="/prices/">Prices</a></li></ul></nav>
-<div class="dash__head"><h1 class="dash__title">What it costs to build new generation</h1>
-<p class="dash__lede">Gas, solar, wind, nuclear and battery plants in the US power markets: PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast. Change the inputs and the breakeven price updates.</p></div>
-<noscript><p class="note">This page needs JavaScript to calculate. The sources are listed in the data file at /data/inputs.json.</p></noscript>
-<section class="block" aria-labelledby="inputs-title">
-  <h2 id="inputs-title">Your inputs</h2>
+<nav class="pw-sections" aria-label="Power sections"><ul><li><a href="/">Overview</a></li><li><a href="/cost/" aria-current="page">Calculator</a></li><li><a href="/how/">Plant types</a></li></ul></nav>
+<div class="dash__head"><h1 class="dash__title">Breakeven calculator</h1>
+<p class="dash__lede">Pick a plant, then change any number. The price updates as you type.</p></div>
+<noscript><p class="note">This page needs JavaScript to calculate. Every figure, with its source and date, is in <a href="/data/inputs.json">the data file</a>.</p></noscript>
+<section class="calc" data-tint="ccgt" aria-labelledby="inputs-title">
+  <h2 class="visually-hidden" id="inputs-title">Inputs and result</h2>
+  <fieldset class="picker" id="picker"></fieldset>
+  <div class="shown"><div class="shown__pic" id="plate"></div>
+  <div class="answer" id="answer" aria-live="polite"></div></div>
   <div class="inputs" id="inputs"></div>
-  <div class="result" id="result" aria-live="polite"></div>
 </section>
-<section class="block" aria-labelledby="sum-title"><h2 id="sum-title">Breakeven price by market</h2><div id="summary"></div></section>
+<section class="block" aria-labelledby="sum-title"><h2 id="sum-title">Every plant type in every market</h2><div id="summary"></div></section>
+<section class="block" aria-labelledby="mk-title"><h2 id="mk-title">Inputs and sources</h2>
+<div class="tabs" id="tabs" role="group" aria-label="Market"></div>
+<p class="note units-note">Build cost is in $ per kW, fixed O&amp;M in $ per kW a year, variable O&amp;M and breakeven in $ per MWh, heat rate in MMBtu per MWh and capacity factor in percent.</p>
+<div id="market-table"></div></section>
+<section class="block" aria-labelledby="more-title"><h2 id="more-title">More detail</h2>
 <div class="folds">
-<div id="markets"></div>
-<details class="fold" id="fold-cone"><summary><h2>Net CONE and the capacity price</h2></summary><div id="cone"></div></details>
-<details class="fold" id="fold-reality"><summary><h2>Reality check</h2></summary><div id="reality"></div></details>
-<details class="fold method" id="fold-method"><summary><h2>Method</h2></summary>
-<p>Capital recovery factor = r(1+r)^n / ((1+r)^n - 1), where r is the cost of capital and n the asset life.</p>
-  <p>Revenue needed, $/kW-year = capital recovery factor x overnight capital cost + fixed O&amp;M.</p>
-  <p>Breakeven, $/MWh = revenue needed / (8.76 x capacity factor) + variable O&amp;M + heat rate x gas price. Solar and batteries have no fuel term. Battery breakeven is per MWh discharged and leaves out the cost of charging.</p>
-  <p>Gross CONE, $/MW-day = revenue needed x 1,000 / 365, on a nameplate (ICAP) basis. It has no tax, no financing during construction and no revenue offset, so it will differ from the published studies, which are after tax. Net CONE is gross CONE minus expected energy and ancillary revenue. Only PJM publishes it, and only for its simple cycle reference plant; the auction price and net CONE are in accredited (UCAP) terms. Elsewhere the page says not found.</p>
-  <p>Capital cost midpoint = (lowest + highest) / 2 of the sources listed, a calculation by this site. Dollar years differ between sources (2025, 2026 and nominal 2028 dollars) and are not adjusted. Fixed O&amp;M midpoints are made the same way. Variable O&amp;M, heat rate and capacity factor come from one source each. Capacity factors are United States fleet averages for 2025, not PJM or ERCOT values.</p>
-  <p>Capital cost is market-specific where EIA AEO 2026 Table 4 lists a regional figure for that market (2025 dollars per kW, including the regional multiplier). For PJM and ERCOT the combined cycle figure is the EIA multi-shaft plant; for every other market it is the EIA single-shaft plant, and the variable O&amp;M follows the same configuration. The simple cycle figure is the EIA industrial frame turbine. PJM and ERCOT also list the Brattle and Sargent and Lundy studies and, for ERCOT, Modo Energy, which use different dollar years and plant designs, so the lowest-to-highest range and its midpoint mix bases; the Details line of each row says which. Where a market has no regional figure, the cell says No sourced figure and the breakeven is left blank. Fixed O&amp;M, variable O&amp;M, heat rate and capacity factor are US national figures used for every market, and the page says so. Lazard LCOE+ v19.0 (July 2026) supplies the national fixed O&amp;M ranges for markets without a market study, and the wind and nuclear capacity factors (midpoints of its ranges, a calculation by this site); its capital cost ranges are checked but not used. EIA AEO 2026 gives heat rate, variable O&amp;M and lead times. Capacity factors for gas and solar are EIA Electric Power Monthly fleet averages for 2025; the battery figure is an estimate. Local interconnection adders are shown beside a market but are not in the breakeven; only MISO has a sourced adder (Berkeley Lab, 2022). Every published figure is re-checked against a recorded source value by the test suite (test/source-values.json). Coal is not shown: no current source gives a new-build figure for it.</p>
-  <p>Federal tax credits, as of 13 December 2026. A wind or solar project gets the clean electricity credit only if construction began by 4 July 2026, or it is placed in service by 31 December 2027 (26 U.S.C. 45Y(d)(4) and 48E(e)(4), <a href="https://uscode.house.gov/us/usc/119-120/t26/s45Y" rel="noopener">45Y text</a>). Storage is not subject to that cutoff. The breakeven prices here do not include any credit. Guidance: <a href="https://www.irs.gov/instructions/i7211" rel="noopener">IRS Form 7211 instructions (December 2025)</a>.</p>
-  <p>Each number is tagged published (copied from the source), my calculation, or est. (an estimate, with its basis in the data file and never presented as published). Not found means no source was found. The default cost of capital of 8 percent and the 20-year life are choices, not published values. All figures are in <a href="/data/inputs.json">/data/inputs.json</a> with their dates.</p>
+<details class="fold" id="fold-cone"><summary><h3>Net CONE and the capacity price</h3></summary><div id="cone"></div></details>
+<details class="fold" id="fold-reality"><summary><h3>Reported deals and projects</h3></summary><div id="reality"></div></details>
+<details class="fold method" id="fold-method"><summary><h3>Method</h3></summary>
+<ul>
+<li>Capital recovery factor = r(1+r)^n / ((1+r)^n - 1), where r is the cost of capital and n the asset life.</li>
+<li>Revenue needed, $/kW-year = capital recovery factor x build cost + fixed O&amp;M.</li>
+<li>Breakeven, $/MWh = revenue needed / (8.76 x capacity factor) + variable O&amp;M + heat rate x gas price.</li>
+<li>Gross CONE, $/MW-day = revenue needed x 1,000 / 365, on nameplate capacity.</li>
+<li>Where sources give different build costs, the page uses the midpoint of the lowest and highest. Dollar years differ between sources (2023, 2025, 2026 and nominal 2028 dollars) and are not adjusted.</li>
+<li>The combined cycle build cost is the EIA multi-shaft plant and the simple cycle figure is the EIA industrial frame turbine. Gas and solar capacity factors are US fleet averages for 2025. Wind and nuclear use the representative plant in the NLR Annual Technology Baseline. The battery figure is an estimate of one cycle a day.</li>
+<li>Left out: taxes and tax credits, financing during construction, the cost of charging a battery, nuclear fuel and grid connection costs.</li>
+<li>Federal tax credits, as of 13 December 2026: a wind or solar project gets the clean electricity credit only if construction began by 4 July 2026 or it is placed in service by 31 December 2027 (<a href="https://uscode.house.gov/us/usc/119-120/t26/s45Y" rel="noopener">26 U.S.C. 45Y</a>; <a href="https://www.irs.gov/instructions/i7211" rel="noopener">IRS Form 7211 instructions</a>). Storage is not subject to that cutoff.</li>
+<li>The 8 percent cost of capital is this site's choice. The 20-year life is the one PJM uses. A figure marked est. is an estimate from a stated assumption and is never shown as published.</li>
+</ul>
 </details>
-</div>
+</div></section>
+<section class="block" aria-labelledby="sources-title">
+<h2 id="sources-title">Sources</h2>
+<div id="sources"></div>
+</section>
+<p class="pw-end"><a href="/settings/">Settings</a><a href="/help/">Help</a><a href="/data/inputs.json">Data file</a></p>
 </main>
 </div>
 <!-- nk-footer {"credits":"power"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#power">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->

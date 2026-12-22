@@ -26,37 +26,123 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 })();</script><!-- /nk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Power</title>
-<meta name="description" content="What it costs to build new power plants in PJM and ERCOT, with a source for every number.">
+<meta name="description" content="What it costs to build a new power plant in PJM and ERCOT, and the price its power has to sell for to pay that back.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4efe6">
-<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-latin-wdth112-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/site.css">
+<script type="module" src="/js/home.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<!-- nk-header {"name":"Power","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"current":"/"} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/" aria-current="page"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Power</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span class="nk-family-link__label">All sites</span></a><button type="button" class="nk-theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="nk-theme-toggle__moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6z"/></svg><svg class="nk-theme-toggle__sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg></button><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg></a></div></header><!-- /nk-header -->
+<!-- nk-header {"name":"Power","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"theme":false,"current":"/"} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/" aria-current="page"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Power</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span class="nk-family-link__label">All sites</span></a><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg></a></div></header><!-- /nk-header -->
 <div class="page">
-<main id="main">
-<nav class="pw-sections" aria-label="Power sections"><ul class="nk-filters"><li><a href="/cost/">Cost to build</a></li><li><a href="/how/">How it works</a></li><li><a href="/prices/">Prices</a></li></ul></nav>
-<div class="hero">
-  <h1 class="hero__title">Power</h1>
-  <p class="hero__lede">What new power plants cost to build in PJM and ERCOT, with a source for every number.</p>
+<main id="main" class="dash home">
+<nav class="pw-sections" aria-label="Power sections"><ul><li><a href="/" aria-current="page">Overview</a></li><li><a href="/cost/">Calculator</a></li><li><a href="/how/">Plant types</a></li></ul></nav>
+<div class="dash__head">
+<h1 class="dash__title">What a new power plant has to charge</h1>
+<p class="dash__lede">What it costs to build a new power plant in PJM and ERCOT, and the price its power has to sell for to pay that back.</p>
+<p class="dash__meta">Cheapest first. PJM runs the grid across the mid-Atlantic and part of the Midwest; ERCOT runs most of the grid in Texas.</p>
+<p class="legend"><span><i class="key key--capital"></i>Build cost</span><span><i class="key key--fixed"></i>Fixed running cost</span><span><i class="key key--variable"></i>Variable running cost</span><span><i class="key key--fuel"></i>Fuel</span></p>
 </div>
-<section aria-labelledby="sections-title">
-  <h2 class="visually-hidden" id="sections-title">Sections</h2>
-  <ul class="cards">
-    <li><a class="card" href="/cost/"><h3 class="card__name">Cost to build</h3><span class="card__desc">Capital cost, running cost and the price a new plant needs to break even, for gas, solar and batteries.</span><span class="card__host">Ready</span><svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-    <li><a class="card" href="/how/"><h3 class="card__name">How it works</h3><span class="card__desc">Animated diagrams of how gas, solar, wind, battery, nuclear and hydro plants turn fuel, sun, wind or water into grid power.</span><span class="card__host">New</span><svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-    <li><a class="card" href="/prices/"><h3 class="card__name">Prices</h3><span class="card__desc">A price tracker for both markets. It is coming, and the page says what it can and cannot show.</span><span class="card__host">Coming</span><svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-  </ul>
+<noscript><p class="note">The prices need JavaScript. Every figure, with its source and date, is in <a href="/data/inputs.json">the data file</a>.</p></noscript>
+<div class="run">
+<ol class="plants bars" id="bars">
+<li class="plant" data-plant="ccgt" data-tint="ccgt">
+<div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-combined-cycle-dark.webp"><img src="/plates/gas-combined-cycle-light.webp" alt="A gas turbine joined to a heat recovery boiler, a steam turbine and two generators" width="941" height="513"></picture></div>
+<div class="plant__words">
+<h2 class="plant__name">Combined-cycle gas</h2>
+<p class="plant__what">A gas turbine, then a second turbine run on its leftover heat.</p>
+<dl class="prices"><div class="bar quote" data-market="pjm"><dt>PJM</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div><div class="bar quote" data-market="ercot"><dt>ERCOT</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div></dl>
+<p class="plant__go"><a href="/how/gas-combined-cycle/">See how it works</a><a href="/cost/?plant=ccgt">Change the numbers</a></p>
+</div>
+</li>
+<li class="plant" data-plant="wind_on" data-tint="wind">
+<div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/wind-dark.webp"><img src="/plates/wind-light.webp" alt="Wind turbines and a power pylon" width="779" height="537" loading="lazy"></picture></div>
+<div class="plant__words">
+<h2 class="plant__name">Wind</h2>
+<p class="plant__what">Onshore. The blades turn a generator at the top of the tower.</p>
+<dl class="prices"><div class="bar quote" data-market="pjm"><dt>PJM</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div><div class="bar quote" data-market="ercot"><dt>ERCOT</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div></dl>
+<p class="plant__also" hidden></p>
+<p class="plant__go"><a href="/how/wind/">See how it works</a><a href="/cost/?plant=wind_on">Change the numbers</a></p>
+</div>
+</li>
+<li class="plant" data-plant="solar" data-tint="solar">
+<div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/solar-dark.webp"><img src="/plates/solar-light.webp" alt="Rows of solar panels, an inverter and a power pylon" width="1115" height="667" loading="lazy"></picture></div>
+<div class="plant__words">
+<h2 class="plant__name">Solar</h2>
+<p class="plant__what">Rows of panels that turn to follow the sun.</p>
+<dl class="prices"><div class="bar quote" data-market="pjm"><dt>PJM</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div><div class="bar quote" data-market="ercot"><dt>ERCOT</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div></dl>
+<p class="plant__go"><a href="/how/solar/">See how it works</a><a href="/cost/?plant=solar">Change the numbers</a></p>
+</div>
+</li>
+<li class="plant" data-plant="nuclear" data-tint="nuclear">
+<div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/nuclear-dark.webp"><img src="/plates/nuclear-light.webp" alt="A reactor building cut open, a steam turbine and a cooling tower" width="735" height="381" loading="lazy"></picture></div>
+<div class="plant__words">
+<h2 class="plant__name">Nuclear</h2>
+<p class="plant__what">Split uranium atoms boil water to spin a steam turbine.</p>
+<dl class="prices"><div class="bar quote" data-market="pjm"><dt>PJM</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div><div class="bar quote" data-market="ercot"><dt>ERCOT</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div></dl>
+<p class="plant__go"><a href="/how/nuclear/">See how it works</a><a href="/cost/?plant=nuclear">Change the numbers</a></p>
+</div>
+</li>
+<li class="plant" data-plant="ct" data-tint="ct">
+<div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-simple-cycle-dark.webp"><img src="/plates/gas-simple-cycle-light.webp" alt="A gas turbine cut open beside its generator, air inlet and stack" width="1120" height="544" loading="lazy"></picture></div>
+<div class="plant__words">
+<h2 class="plant__name">Gas peaker</h2>
+<p class="plant__what">One gas turbine that starts quickly and runs at the busiest hours.</p>
+<dl class="prices"><div class="bar quote" data-market="pjm"><dt>PJM</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div><div class="bar quote" data-market="ercot"><dt>ERCOT</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div></dl>
+<p class="plant__go"><a href="/how/gas-simple-cycle/">See how it works</a><a href="/cost/?plant=ct">Change the numbers</a></p>
+</div>
+</li>
+<li class="plant" data-plant="bess" data-tint="bess">
+<div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/battery-dark.webp"><img src="/plates/battery-light.webp" alt="Rows of battery containers fed by solar panels, with a city behind" width="1120" height="399" loading="lazy"></picture></div>
+<div class="plant__words">
+<h2 class="plant__name">Battery storage</h2>
+<p class="plant__what">Four hours of storage: charge when power is plentiful, send it back later.</p>
+<dl class="prices"><div class="bar quote" data-market="pjm"><dt>PJM</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div><div class="bar quote" data-market="ercot"><dt>ERCOT</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div></dl>
+<p class="plant__go"><a href="/how/battery/">See how it works</a><a href="/cost/?plant=bess">Change the numbers</a></p>
+</div>
+</li>
+<li class="plant" data-tint="hydro">
+<div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/hydro-dark.webp"><img src="/plates/hydro-light.webp" alt="A dam cut open, with water falling through a turbine" width="1120" height="361" loading="lazy"></picture></div>
+<div class="plant__words">
+<h2 class="plant__name">Hydro</h2>
+<p class="plant__what">Water behind a dam falls through a turbine. This site has no price for a new hydro plant.</p>
+<p class="plant__go"><a href="/how/hydro/">See how it works</a></p>
+</div>
+</li>
+</ol>
+<p class="fig__src">Sources: EIA, NLR, PJM and the cost studies for PJM and ERCOT, <a href="#sources-title">listed below</a>. No tax credits are included. <span id="checked"></span></p>
+</div>
+<div class="story">
+<section class="prose" aria-labelledby="read-title">
+<h2 id="read-title">How to read it</h2>
+<p id="reading"></p>
+<p>The bars show what a plant needs to earn. They say nothing about what power will actually sell for, and this site has no price data yet.</p>
+<p>A gas peaker and a battery look expensive per megawatt-hour because they run for a small share of the year, so their build cost is spread over few hours. They are built to be there at the busiest hours, and in PJM much of their income comes from the capacity market.</p>
+<h2 id="out-title">What the price leaves out</h2>
+<ul>
+<li>Federal tax credits, taxes and interest during construction.</li>
+<li>The cost of charging a battery. Its bar is per megawatt-hour discharged at one full cycle a day, which is an estimate.</li>
+<li>Nuclear fuel, and the cost of connecting any plant to the grid.</li>
+<li>Differences inside a market. Only the build cost is specific to PJM or ERCOT; running costs and capacity factors are US figures.</li>
+</ul>
 </section>
+</div>
+<nav class="more" aria-label="More on this site"><ul class="onward">
+<li data-tint="solar"><a href="/cost/"><span class="onward__t">Calculator</span><span class="onward__d">Change the build cost, gas price or cost of capital and watch the price move. Every input links to its source.</span><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/solar-dark.webp"><img src="/plates/solar-light.webp" alt="" width="1115" height="667" loading="lazy"></picture></a></li>
+<li data-tint="wind"><a href="/how/"><span class="onward__t">Plant types</span><span class="onward__d">How each kind of plant makes electricity, step by step.</span><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/wind-dark.webp"><img src="/plates/wind-light.webp" alt="" width="779" height="537" loading="lazy"></picture></a></li>
+</ul></nav>
+<div class="folds"><details class="fold"><summary><h2 id="sources-title">Sources</h2></summary><div id="sources"></div></details></div>
+<p class="pw-end"><a href="/settings/">Settings</a><a href="/help/">Help</a><a href="/data/inputs.json">Data file</a></p>
 </main>
 </div>
 <!-- nk-footer {"credits":"power"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#power">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->
