@@ -107,6 +107,8 @@ test('the dock card sits in the details panel: whole, never over the map, ringed
     expect(await card.evaluate((e) => { for (let n = e; n && n !== document.body; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && getComputedStyle(n).overflowY !== 'visible') return n.id || n.className; return ''; }), `no inner scrolling at ${width}`).toBe('');
     expect(await page.evaluate(() => document.getElementById('net-map').map.getFilter('bike-sel')[2])).toBe('6001.01');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    // The trains' canvas is drawn under the buttons, never across them.
+    expect(await page.evaluate(() => { const z = (q) => Number(getComputedStyle(document.querySelector(q)).zIndex) || 0; return z('.mapzoom') > z('.trains-canvas') && z('.map-live') > z('.trains-canvas'); })).toBe(true);
     if (width >= 1280) { expect(m.width).toBeGreaterThan(width === 1280 ? 780 : 1250); expect(m.height).toBeGreaterThan(height * 0.55); }
     await card.getByRole('button', { name: 'Close dock details' }).click();
     await expect(card).toHaveCount(0);
