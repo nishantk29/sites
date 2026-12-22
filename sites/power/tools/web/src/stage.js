@@ -5,7 +5,7 @@ import {
   ACESFilmicToneMapping, AdditiveBlending, BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture,
   CircleGeometry, Color, DirectionalLight, Fog, HalfFloatType, HemisphereLight, Mesh, MeshBasicMaterial,
   MeshPhysicalMaterial, MeshStandardMaterial, NormalBlending, PCFSoftShadowMap, PMREMGenerator, PerspectiveCamera,
-  PointLight, Points, PointsMaterial, Raycaster, Scene, SpotLight, Sprite, SpriteMaterial, Vector2, Vector3,
+  PointLight, Points, PointsMaterial, Raycaster, Scene, ShadowMaterial, SpotLight, Sprite, SpriteMaterial, Vector2, Vector3,
   WebGLRenderTarget, WebGLRenderer, Group } from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -69,13 +69,17 @@ const darkQ = window.matchMedia('(prefers-color-scheme: dark)');
 // the same test as the wide layout in anim.css: a laptop, or a phone on its side
 const wideQ = window.matchMedia('(min-width: 900px), (orientation: landscape) and (min-width: 640px) and (max-height: 560px)');
 const steady = new URLSearchParams(location.search).get('quality') === 'high'; // for screenshots: never lower the quality
+// ?plate=<shot> is for tools/web/plates.mjs only: one view of the machine on a clear background, with its shadow
+const plate = new URLSearchParams(location.search).get('plate');
+const plateFar = +new URLSearchParams(location.search).get('far') || 1.4;
 const IDLE_AFTER = 30; // seconds without a scroll, tap or key before the machine comes to rest by itself
 
 function start(m) {
   const { look: LOOK, names: NAMES, stepOf: STEP_OF, shots: SHOTS } = m;
   const lit0 = m.light || {};
   const small = window.matchMedia('(max-width: 759px)').matches;
-  const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+  const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: !!plate, powerPreference: 'high-performance' });
+  if (plate) renderer.setClearColor(0x000000, 0);
   let ratio = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
   renderer.setPixelRatio(ratio);
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -193,10 +197,10 @@ function start(m) {
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
   const finish = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, vignette: { value: 0.3 }, grain: { value: 0.03 }, shade: { value: 0 }, paper: { value: new Color() } },
+    uniforms: { tDiffuse: { value: null }, vignette: { value: 0.3 }, grain: { value: 0.03 }, shade: { value: 0 }, paper: { value: new Color() }, cut: { value: plate ? 1 : 0 } },
     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `
-      uniform sampler2D tDiffuse; uniform float vignette; uniform float grain; uniform float shade; uniform vec3 paper;
+      uniform sampler2D tDiffuse; uniform float vignette; uniform float grain; uniform float shade; uniform vec3 paper; uniform float cut;
       varying vec2 vUv;
       void main() {
         vec4 c = texture2D(tDiffuse, vUv);
@@ -205,7 +209,7 @@ function start(m) {
         float edge = smoothstep(0.35, 0.95, length((vUv - 0.5) * vec2(1.25, 1.5)));
         c.rgb *= 1.0 - vignette * edge;
         float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
-        gl_FragColor = vec4(c.rgb + n * grain, 1.0);
+        gl_FragColor = vec4(c.rgb + n * grain, mix(1.0, c.a, cut));
       }`,
   });
   composer.addPass(finish);
@@ -262,7 +266,7 @@ function start(m) {
       for (const s of sections) if (s.getBoundingClientRect().top < lineY) best = s;
     }
     if (best.dataset.shot === name) return;
-    name = best.dataset.shot; shot = SHOTS[name];
+    name = plate || best.dataset.shot; shot = SHOTS[name];
     for (const s of sections) s.classList.toggle('is-on', s === best);
     yaw = 0; pitch = 0;
     buildLabels();
@@ -434,7 +438,7 @@ function start(m) {
     // the reader's drag and (a little) by where the pointer is
     const fov = camera.fov * Math.PI / 180, tanV = Math.tan(fov / 2);
     const freeW = (w - leftInset) / w, freeH = (h - bottomInset) / h;
-    const dist = Math.max(now.hh / (tanV * freeH), now.hw / (tanV * camera.aspect * freeW)) * 1.02 + 2.5;
+    const dist = (Math.max(now.hh / (tanV * freeH), now.hw / (tanV * camera.aspect * freeW)) * 1.02 + 2.5) * (plate ? plateFar : 1); // a still needs the whole plant in frame
     lookX += (wantX - lookX) * k; lookY += (wantY - lookY) * k;
     delta += Math.abs(wantX - lookX) + Math.abs(wantY - lookY);
     const sway = moving ? Math.sin(flowT * 0.21) * 0.022 : 0;
@@ -463,6 +467,15 @@ function start(m) {
     }
     if (dust.mesh.visible) { dust.update(flowT, dark); dust.material.uniforms.scale.value = scale; }
 
+    if (plate) {
+      // nothing behind or around the machine: no sky, floor, dots, fog, glow or moving air, only the shadow it casts
+      sky.mesh.visible = dotGrid.visible = dust.mesh.visible = false; bloom.enabled = false; scene.fog.near = 1e5; scene.fog.far = 2e5;
+      finish.uniforms.vignette.value = finish.uniforms.grain.value = finish.uniforms.shade.value = 0;
+      if (!floor.material.isShadowMaterial) floor.material = new ShadowMaterial({ opacity: dark ? 0.5 : 0.16 });
+      for (const f of flows) f.mesh.visible = f.heads.mesh.visible = false;
+      if (plume) plume.mesh.visible = false;
+      if (sunDisc) sunDisc.visible = false;
+    }
     composer.render();
     placeLabels();
     root.dataset.moving = moving ? 'yes' : 'no';
@@ -477,7 +490,7 @@ function start(m) {
     renderer.setSize(w, h, false); composer.setSize(w, h);
     camera.aspect = w / h;
     // on a wide screen the story lies over the left of the picture and the controls over its foot
-    const over = wideQ.matches && story;
+    const over = wideQ.matches && story && !plate;
     leftInset = over ? clamp(sections[1].getBoundingClientRect().right - r.left + 24, 0, w * 0.5) : 0;
     finish.uniforms.shade.value = leftInset / w;
     bottomInset = over ? 76 : 0;

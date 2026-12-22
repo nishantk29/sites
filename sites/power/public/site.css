@@ -85,38 +85,45 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .fig__src{font-size:var(--fs-sub);color:var(--ink-3)}
 .fig__step{font-family:var(--font);font-size:var(--fs-body);color:var(--ink);max-width:var(--measure);min-height:calc(2 * var(--lh-body) * 1em)}
 
-/* The legend is also the stepper: each key shows the price built up to that cost. */
-.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
-@media (min-width:740px){.steps{grid-template-columns:repeat(4,minmax(0,1fr));max-width:52rem}}
-.steps button{display:flex;align-items:center;gap:var(--s2);min-height:var(--control-h);padding:0 var(--s3);background:none;border:1px solid var(--rule);border-radius:var(--r-control);font-size:var(--fs-sub);line-height:var(--lh-title3);text-align:left;color:var(--ink-3);cursor:pointer}
-.steps button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
-.steps button[aria-current="step"]{background:var(--bg-alt)}
 .key{flex:none;width:var(--s3);height:var(--s3);border-radius:2px;background:var(--ink-3)}
-.steps button:not([aria-pressed="true"]) .key{opacity:.35}
 .key--capital,.seg--capital{background:var(--c-capital)}
 .key--fixed,.seg--fixed{background:var(--c-fixed)}
 .key--variable,.seg--variable{background:var(--c-variable)}
 .key--fuel,.seg--fuel{background:var(--c-fuel)}
 
-.panels{display:grid;gap:var(--s6)}
-@media (min-width:900px){.panels{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7)}}
-.panel{display:grid;gap:var(--s2);min-width:0}
-.panel__name{font-family:var(--font);font-size:var(--fs-body);font-weight:700}
-.panel__unit{font-weight:400;color:var(--ink-3);font-size:var(--fs-sub)}
 .bars{list-style:none;margin:0;padding:0;display:grid}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:center;padding:var(--s2) 0;border-top:1px solid var(--rule)}
-.bar__name{font-size:var(--fs-sub);color:var(--ink)}
-.bar__val{font-size:var(--fs-sub);font-weight:700;text-align:right;min-width:4ch}
-.bar__val small{font-size:inherit;font-weight:400;color:var(--ink-3)}
-.bar__track{grid-column:1/-1;display:flex;height:var(--s4)}
+.bar__track{display:flex;height:var(--s2)}
 .seg+.seg{box-sizing:border-box;border-left:1px solid var(--bg)}
 .seg{flex:0 0 auto;width:0;height:100%}
 .seg:first-child{border-radius:2px 0 0 2px}
 @media (prefers-reduced-motion:no-preference){.seg{transition:width var(--dur-reveal) var(--ease)}}
-@media (min-width:600px){
-  .bar{grid-template-columns:11rem minmax(0,1fr) auto}
-  .bar__track{grid-column:2;grid-row:1}
-  .bar__val{grid-column:3}
+/* The home page: one plant after another, the picture doing the work. Space separates them, not boxes or rules; on a
+   wide screen the picture changes sides each time. */
+.run{display:grid;gap:var(--s6);min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:0;font-size:var(--fs-sub);color:var(--ink-3)}
+.legend span{display:inline-flex;align-items:center;gap:var(--s2)}
+.plants{gap:var(--s10)}
+.plant{display:grid;gap:var(--s4);align-items:center;min-width:0}
+.plant__pic img{display:block;width:100%;height:auto;max-height:28rem;object-fit:contain}
+.plant__words{display:grid;gap:var(--s3);min-width:0}
+.plant__name{font-size:var(--fs-title2);line-height:var(--lh-title2)}
+.plant__what,.plant__also{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);text-wrap:pretty}
+.plant__also{font-size:var(--fs-sub);color:var(--ink-3)}
+.prices{display:grid;gap:var(--s3);margin:0}
+.price{display:grid;grid-template-columns:4.5rem minmax(0,1fr);align-items:baseline;column-gap:var(--s3);row-gap:var(--s1)}
+.price dt{font-size:var(--fs-sub);color:var(--ink-3)}
+.price dd{margin:0}
+.price .num{font-family:var(--font-display);font-size:var(--fs-title1);line-height:var(--lh-title1);font-weight:700;letter-spacing:var(--tr-title1)}
+.price__unit{font-size:var(--fs-sub);color:var(--ink-3)}
+.price .est{margin-left:var(--s2)}
+.price__bar{grid-column:1/-1}
+.plant__go{display:flex;flex-wrap:wrap;gap:0 var(--s5);margin:0}
+.plant__go a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media (min-width:900px){
+  .plant{grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:var(--s8)}
+  .plant:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+  .plant:nth-child(even) .plant__pic{order:2}
+  .plant__name{font-size:var(--fs-title1);line-height:var(--lh-title1)}
 }
 
 /* The calculator: inputs beside the answer on a wide screen, above it on a phone. */

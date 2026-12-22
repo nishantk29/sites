@@ -1,28 +1,38 @@
-// The overview page: one chart of the breakeven price for every plant type in PJM and ERCOT, built up one cost at a time.
-// The calculator covers six more markets; the chart keeps to these two so the bars stay readable on a phone.
+// The overview page: each kind of plant, its picture, and the price it has to charge in PJM and ERCOT, cheapest first.
+// The words and pictures are in the page; this fills in the prices and the bars, so they change when the data does.
 import { loadModel, total, fmt, longDate, sourcesHtml } from './data.js';
-import { barsFigure, stepper } from './chart.js';
+import { track, sizeTrack } from './chart.js';
 
 const m = await loadModel();
 const { data } = m;
-const s = m.base();
-const order = Object.keys(data.cases).sort((a, b) => (total(m.parts(a, 'pjm')) ?? 1e9) - (total(m.parts(b, 'pjm')) ?? 1e9));
-const panels = ['pjm', 'ercot'].map((mk) => [mk, m.markets[mk]]).map(([mk, name]) => ({
-  name, rows: order.map((plant) => ({ name: data.cases[plant].name, parts: m.parts(plant, mk), est: m.estimated(plant, mk) })),
-}));
+const rows = [...document.querySelectorAll('.plant[data-plant]')];
+const markets = ['pjm', 'ercot'];
+// one scale for every bar, so any two can be compared by eye
+const scale = Math.max(...rows.flatMap((li) => markets.map((mk) => total(m.parts(li.dataset.plant, mk)) ?? 0)));
 
-const STEP = [
-  `Build cost: the money to build the plant, paid back over ${s.life} years at ${s.rate} percent a year and spread across the power it makes. A plant that runs few hours, like a gas peaker or a battery, spreads it thinly.`,
-  'Fixed running cost: staff, insurance and upkeep, owed whether the plant runs or not.',
-  'Variable running cost: wear and supplies that rise with each hour of running.',
-  `Fuel: gas at $${fmt(s.gas, 2)} per MMBtu, the EIA projection for next year. Only the gas plants have a fuel bar. The model leaves out nuclear fuel.`,
-];
-const fig = barsFigure(document.getElementById('bars'), panels);
-const cap = document.getElementById('step-text');
-stepper(document.getElementById('steps'), (k) => { fig.setStep(k); cap.textContent = STEP[k - 1]; });
+for (const li of rows) {
+  const plant = li.dataset.plant;
+  for (const mk of markets) {
+    const row = li.querySelector(`[data-market="${mk}"]`);
+    const parts = m.parts(plant, mk);
+    row.querySelector('.num').textContent = parts ? fmt(total(parts), 0) : 'no figure';
+    row.querySelector('.est').hidden = !(parts && m.estimated(plant, mk));
+    row.querySelector('.price__bar').innerHTML = track();
+    sizeTrack(row, parts, scale);
+  }
+}
+const price = (plant, mk) => total(m.parts(plant, mk));
+const list = document.getElementById('bars');
+const hydro = list.querySelector('.plant:not([data-plant])');
+rows.sort((a, b) => (price(a.dataset.plant, 'pjm') ?? 1e9) - (price(b.dataset.plant, 'pjm') ?? 1e9)).forEach((li) => list.insertBefore(li, hydro));
+
+// Offshore wind has a price but no picture of its own, so it is a line under wind.
+const also = document.querySelector('.plant__also');
+also.textContent = `Offshore wind needs $${fmt(price('wind_off', 'pjm'), 0)} in PJM and $${fmt(price('wind_off', 'ercot'), 0)} in ERCOT.`;
+also.hidden = false;
 
 // Two sentences read straight from the model, so they change when the data does.
-const be = (plant, mk) => fmt(total(m.parts(plant, mk)), 0);
+const be = (plant, mk) => fmt(price(plant, mk), 0);
 document.getElementById('reading').textContent = `At these inputs a combined cycle gas plant needs about $${be('ccgt', 'pjm')} per MWh in PJM and $${be('ccgt', 'ercot')} in ERCOT. Utility solar needs about $${be('solar', 'pjm')} and $${be('solar', 'ercot')}.`;
 document.getElementById('checked').textContent = `Figures last checked ${longDate(Object.values(data.sources).map((x) => x.checked).sort().pop())}.`;
 document.getElementById('sources').innerHTML = sourcesHtml(data);
