@@ -44,3 +44,9 @@
 - Art: Hasui made four war prints in 1937, https://www.emprivategallery.com/en/guide/hasui-life ; print stages and bokashi,
   http://mercury.lcs.mit.edu/~jnc/prints/process.html ; naval battle prints of 1894,
   https://www.history.navy.mil/browse-by-topic/exploration-and-innovation/steam-navy/sino-japanese-war/sino-japanese-prints.html
+
+## Checks on PR 354 (looked at 2026-12-21)
+Two root checks fail, and both already fail on the base branch: the dark favicon link (`build.mjs`, shared, for the Cannae
+thread) and the design standard
+(own fonts, and spacing in `site.css`). `css/midway.css` adds four own-font entries to the second, the same kind as Cannae's;
+they clear when the owner's one-font rule is limited to games (PR 331).
