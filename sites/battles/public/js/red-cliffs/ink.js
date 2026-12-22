@@ -189,7 +189,7 @@ export function create(canvas, army) {
     raw[o + 6] = flip ? cell[2] : cell[0]; raw[o + 7] = cell[1]; raw[o + 8] = flip ? cell[0] : cell[2]; raw[o + 9] = cell[3];
     raw[o + 10] = dark; raw[o + 11] = dark; raw[o + 12] = dark; raw[o + 13] = alpha;
   };
-  const pick = (name, i) => cells[name][i % cells[name].length];
+  const pick = (name, i) => { const list = cells[name], k = Math.floor(i) % list.length; return list[k < 0 ? k + list.length : k]; };
 
   // Fire on one burning thing: tongues of flame that flicker with the clock, and smoke carried off by the wind.
   function burn(x, z, since, lasts, size, f, i, smoky) {
