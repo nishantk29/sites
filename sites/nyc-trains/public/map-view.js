@@ -3,12 +3,17 @@
 // What goes on the map and where it opens lives in mapgeo.js (tested); this file wires it to MapLibre and the page.
 import { loadJson, esc } from './shared.js';
 import { loadShapes } from './map.js';
+import { initTrainLayer, LINES } from './train-layer.js';
+import { bulletOf } from './trains.js';
+import { readableOn } from './contrast.js';
 import { STYLES, RANKS, stationFeatures, shapeFeatures, openBounds, cityBounds, matchStations, nearestPx, isDark } from './mapgeo.js';
 
 const VENDOR = '/vendor/maplibre-gl/';
 const PAD = { top: 36, left: 36, bottom: 36, right: 100 }; // wider on the right, where the zoom buttons sit
 const FONT = ['Noto Sans Bold'];
 const GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
+const THREE_KEY = 'nyc-trains:map3d', LINES_KEY = 'nyc-trains:lines';
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let lib = null;
 const loadLib = () => lib ??= Promise.all([
   import(`${VENDOR}maplibre-gl.mjs`),
@@ -36,7 +41,7 @@ function shapeImage(kind) {
 export function initMapView(ctx) {
   const $ = (id) => document.getElementById(id);
   const stage = $('map-stage'), status = $('map-status'), find = $('map-search'), found = $('map-found'), box = $('net-map'), tiles = $('map-tiles');
-  const S = { map: null, shapes: null, ready: false, styleDark: null, mode: 'open', tilesFailed: false, blank: false };
+  const S = { map: null, shapes: null, ready: false, styleDark: null, mode: 'open', tilesFailed: false, blank: false, trains: null, three: store.get(THREE_KEY) === '1', train: null };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const say = (t) => { status.textContent = t; status.hidden = !t; };
   const theme = () => isDark(document.documentElement.dataset.theme, matchMedia('(prefers-color-scheme: dark)').matches);
@@ -60,6 +65,7 @@ export function initMapView(ctx) {
     m.addSource('tracks', { type: 'geojson', data: shapeFeatures(S.shapes || []) });
     m.addSource('stations', { type: 'geojson', data: stationData() });
     m.addSource('you', { type: 'geojson', data: youFeatures() });
+    if (S.three) addBuildings();
     const w = (a, b, c) => ['interpolate', ['linear'], ['zoom'], 8, a, 12, b, 16, c];
     m.addLayer({ id: 'tracks-casing', type: 'line', source: 'tracks', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': bg, 'line-opacity': 0.9, 'line-width': w(3, 6, 10) } });
     m.addLayer({ id: 'tracks', type: 'line', source: 'tracks', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': w(1.4, 3.2, 6) } });
@@ -90,6 +96,48 @@ export function initMapView(ctx) {
     m.addLayer({ id: 'you', type: 'circle', source: 'you', paint: { 'circle-radius': 7, 'circle-color': accent, 'circle-stroke-color': ink, 'circle-stroke-width': 2.5 } });
   }
 
+  // 3D: buildings rise from the basemap's own vector tiles, from zoom 14 only, so a phone never extrudes the whole city.
+  function addBuildings() {
+    const m = S.map;
+    if (S.blank || m.getLayer('buildings-3d')) return;
+    const src = Object.entries(m.getStyle().sources || {}).find(([, v]) => v.type === 'vector')?.[0];
+    if (!src) return;
+    const dark = theme();
+    m.addLayer({
+      id: 'buildings-3d', type: 'fill-extrusion', source: src, 'source-layer': 'building', minzoom: 14,
+      filter: ['!=', ['get', 'hide_3d'], true],
+      paint: {
+        'fill-extrusion-color': dark ? '#34312b' : '#e2d9c8',
+        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, ['coalesce', ['get', 'render_height'], 8]],
+        'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+        'fill-extrusion-opacity': 0.85,
+      },
+    }, m.getLayer('tracks-casing') ? 'tracks-casing' : undefined); // under our lines, stations and names
+  }
+
+  function set3d(on, animate = true) {
+    S.three = on;
+    store.set(THREE_KEY, on ? '1' : '0');
+    const b = $('map-3d');
+    b.setAttribute('aria-pressed', String(on));
+    box.dataset.view = on ? '3d' : '2d';
+    const m = S.map;
+    if (!m) return;
+    m.setPixelRatio(Math.min(devicePixelRatio || 1, on ? 1.5 : 2));
+    S.trains?.set3d(on);
+    const d = animate && !reduce.matches ? 600 : 0;
+    if (on) {
+      m.dragRotate.enable(); m.touchPitch.enable(); m.touchZoomRotate.enableRotation();
+      if (S.ready) addBuildings();
+      S.mode = null;
+      m.easeTo({ pitch: 55, bearing: -17, zoom: Math.max(m.getZoom(), 14.2), duration: d });
+    } else {
+      m.dragRotate.disable(); m.touchPitch.disable(); m.touchZoomRotate.disableRotation();
+      if (m.getLayer('buildings-3d')) m.removeLayer('buildings-3d');
+      m.easeTo({ pitch: 0, bearing: 0, duration: d });
+    }
+  }
+
   const stationData = () => stationFeatures(stationsNow(), { saved: ctx.saved, selected: ctx.selected(), color: ctx.routeColor });
   const dotLayers = () => RANKS.map((r) => `dot-${r.rank}`).filter((id) => S.map.getLayer(id));
 
@@ -102,18 +150,30 @@ export function initMapView(ctx) {
   // A style of our own with no basemap, used when OpenFreeMap cannot be reached: stations and lines still draw.
   const blankStyle = () => ({ version: 8, glyphs: GLYPHS, sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': css('--bg') } }] });
 
+  // A basemap host that hangs never raises an error, so stop waiting after 10 seconds and draw our own lines and stations.
+  const STYLE_WAIT_MS = 10_000;
+  function watchStyle() {
+    clearTimeout(S.styleTimer);
+    S.styleTimer = setTimeout(() => { if (!S.ready && !S.blank) { warn(true); loadStyle(true); } }, STYLE_WAIT_MS);
+  }
   function loadStyle(blank) {
     S.ready = false; S.blank = blank; S.styleDark = theme();
     S.map.setStyle(blank ? blankStyle() : STYLES[S.styleDark ? 'dark' : 'light'], { diff: false });
+    watchStyle();
   }
 
   function create(maplibregl) {
     const m = S.map = new maplibregl.Map({
       container: box, style: STYLES[theme() ? 'dark' : 'light'], bounds: bounds() || undefined, fitBoundsOptions: fitOptions(),
-      attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxZoom: 17, minZoom: 6, fadeDuration: 0,
+      attributionControl: false, dragRotate: false, pitchWithRotate: true, touchPitch: false, maxZoom: 17, minZoom: 6, fadeDuration: 0, maxPitch: 65,
+      pixelRatio: Math.min(devicePixelRatio || 1, S.three ? 1.5 : 2),
       maxBounds: [[-75.6, 39.7], [-71.5, 41.8]], cooperativeGestures: false,
     });
     m.touchZoomRotate.disableRotation();
+    box.trains = S.trains = initTrainLayer({
+      map: m, stage, loadJson, reduce,
+      onStatus: (text, state) => { live.textContent = text; live.dataset.state = state; },
+    });
     m.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
     // MapLibre opens the compact credit until the first drag; start it closed so it never covers station names (the credit stays one tap away).
     const closeCredit = () => { const c = box.querySelector('.maplibregl-ctrl-attrib'); if (c) { c.classList.remove('maplibregl-compact-show'); c.removeAttribute('open'); } };
@@ -124,6 +184,8 @@ export function initMapView(ctx) {
     cv.setAttribute('role', 'application'); cv.setAttribute('aria-roledescription', 'map');
     cv.setAttribute('aria-label', 'Map of every subway, LIRR and PATH station. Arrow keys move the map, plus and minus zoom, Enter opens the station nearest the middle.');
 
+    watchStyle();
+    addEventListener('online', () => { if (S.blank) loadStyle(false); });
     m.on('style.load', () => { addOurs(); S.ready = true; if (S.mode) refit(); /* the first fit can run before the stations load */ box.dataset.ready = '1'; box.dataset.basemap = S.blank ? 'none' : 'tiles'; if (S.blank) warn(true); });
     m.on('error', (e) => {
       const failedStyle = !S.ready && !S.blank;
@@ -134,6 +196,8 @@ export function initMapView(ctx) {
     m.on('zoomend', () => { box.dataset.zoom = m.getZoom().toFixed(2); });
     m.on('movestart', (e) => { if (e.originalEvent) S.mode = null; });
     m.on('click', (e) => {
+      const t = S.trains?.hit(e.point);
+      if (t) { pickTrain(t[0]); return; }
       const r = 22; // a finger is wider than a dot
       const hits = m.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: dotLayers() });
       const pts = hits.map((f) => ({ id: f.properties.id, ...m.project(f.geometry.coordinates), rank: f.properties.rank }));
@@ -160,7 +224,64 @@ export function initMapView(ctx) {
   // The theme toggle and the system setting both swap the basemap and our colours.
   function restyle() { if (S.map && theme() !== S.styleDark) loadStyle(S.blank); else if (S.map && S.blank) loadStyle(true); }
 
+  // ---------- a train's card: line, where it is going, its next stops ----------
+  const sheet = $('train-sheet'), live = $('map-live');
+  const stopNames = () => S.stopNames ??= new Map(stationsNow().filter((s) => s.sys === 'subway').flatMap((s) => (s.stopIds || []).map((id) => [id, s.name])));
+  const mins = (t, now) => { const m = Math.round((t - now) / 60); return m <= 0 ? 'Now' : `${m} min`; };
+  function pickTrain(id) {
+    S.train = id; S.trains.select(id);
+    if (id) { ctx.select(null); say(''); }
+    renderTrain();
+  }
+  function renderTrain() {
+    const t = S.train && S.trains?.train(S.train);
+    if (!t) { sheet.hidden = true; sheet.innerHTML = ''; S.trains?.select(null); S.train = null; return; }
+    const [, route, , stops, times, dest] = t;
+    const now = S.trains.now(), names = stopNames();
+    const color = ctx.routeColorOf(route);
+    const fg = readableOn(color.bg, color.fg);
+    const ahead = stops.map((s, i) => [s, times[i]]).filter(([, tt]) => tt >= now - 30).slice(0, 4);
+    const info = S.trains.info();
+    sheet.hidden = false;
+    sheet.innerHTML = `<div class="train-head"><span class="bullet tb" style="background:#${esc(color.bg)};color:#${esc(fg)}">${esc(bulletOf(route))}</span>`
+      + `<p class="train-dest"><strong>To ${esc(names.get(dest) || dest)}</strong><span>${esc(lineWord(route))}</span></p>`
+      + '<button type="button" class="nk-btn nk-btn--secondary icon-only" data-train-close aria-label="Close train details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
+      + (ahead.length ? `<ol class="train-next">${ahead.map(([s, tt]) => `<li><span>${esc(names.get(s) || s)}</span><span>${mins(tt, now)}</span></li>`).join('')}</ol>` : '<p class="train-note">At the end of its run.</p>')
+      + `<p class="train-note">${info.offline ? 'Offline: times as of the last update.' : 'Place estimated from the next arrival times.'}</p>`;
+  }
+  const lineWord = (route) => (route.endsWith('X') ? `${bulletOf(route)} express` : bulletOf(route) === 'S' ? 'Shuttle' : `${route} train`);
+  sheet.addEventListener('click', (e) => { if (e.target.closest('[data-train-close]')) pickTrain(null); });
+  setInterval(() => { if (S.train && !document.hidden) renderTrain(); }, 15000);
+
+  // ---------- 3D and the line picker ----------
+  $('map-3d').addEventListener('click', () => set3d(!S.three));
+  const pick = $('line-pick'), linesBtn = $('map-lines');
+  let lines = (store.get(LINES_KEY) || '').split(',').filter((l) => LINES.includes(l));
+  if (!lines.length) lines = [...LINES];
+  function renderLines() {
+    pick.innerHTML = `<div class="line-pick-all"><button type="button" class="nk-btn nk-btn--secondary" data-lines="all">All lines</button><button type="button" class="nk-btn nk-btn--secondary" data-lines="none">None</button></div>`
+      + `<div class="line-pick-grid">${LINES.map((l) => { const c = ctx.routeColorOf(l === 'S' ? 'GS' : l); return `<button type="button" class="line-chip" data-pick-line="${l}" aria-pressed="${lines.includes(l)}" aria-label="${l === 'S' ? 'Shuttles' : l === 'SI' ? 'Staten Island Railway' : `${l} train`}"><span class="bullet tb" style="background:#${c.bg};color:#${readableOn(c.bg, c.fg)}">${l}</span></button>`; }).join('')}</div>`;
+    linesBtn.querySelector('span').textContent = lines.length === LINES.length ? 'Lines' : lines.length ? `${lines.length} line${lines.length === 1 ? '' : 's'}` : 'No lines';
+  }
+  function setLines(next) {
+    lines = next;
+    store.set(LINES_KEY, lines.join(','));
+    renderLines();
+    S.trains?.setLines(lines);
+  }
+  linesBtn.addEventListener('click', () => { const open = pick.hidden; pick.hidden = !open; linesBtn.setAttribute('aria-expanded', String(open)); });
+  pick.addEventListener('click', (e) => {
+    const all = e.target.closest('[data-lines]');
+    if (all) { setLines(all.dataset.lines === 'all' ? [...LINES] : []); return; }
+    const b = e.target.closest('[data-pick-line]');
+    if (!b) return;
+    const l = b.dataset.pickLine;
+    setLines(lines.includes(l) ? lines.filter((x) => x !== l) : LINES.filter((x) => x === l || lines.includes(x)));
+  });
+  renderLines();
+
   function choose(id) {
+    if (id && S.train) pickTrain(null);
     ctx.select(id);
     if (innerWidth < 900) $('map-detail').scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
   }
@@ -173,9 +294,11 @@ export function initMapView(ctx) {
   // ---------- find a station, and near me ----------
   function focusOn(id) {
     const s = stationsNow().find((x) => x.id === id);
-    if (!s || !S.map) return;
+    if (!s) return;
     S.mode = null;
-    S.map.easeTo({ center: [s.lon, s.lat], zoom: Math.max(S.map.getZoom(), 14), duration: reduce.matches ? 0 : 400 });
+    // Picked before the map has started: open the station now and move the camera once the map is ready.
+    if (S.map) S.map.easeTo({ center: [s.lon, s.lat], zoom: Math.max(S.map.getZoom(), 14), duration: reduce.matches ? 0 : 400 });
+    else S.pending = [s.lon, s.lat];
     choose(id);
   }
   function renderFound() {
@@ -216,13 +339,16 @@ export function initMapView(ctx) {
   return {
     show() {
       if (!S.map && !starting) {
-        starting = Promise.all([loadLib(), loadShapes(loadJson)]).then(([maplibregl, shapes]) => { S.shapes = shapes; create(maplibregl); })
+        starting = Promise.all([loadLib(), loadShapes(loadJson)]).then(([maplibregl, shapes]) => { S.shapes = shapes; create(maplibregl); if (S.pending) { S.map.jumpTo({ center: S.pending, zoom: 14 }); S.pending = null; } })
+          .then(() => { S.trains.setLines(lines); set3d(S.three, false); })
           .catch(() => { starting = null; say('The map could not start. Check your connection and reopen the map.'); });
       }
+      starting?.then(() => S.trains?.show());
       renderFound();
       starting?.then(() => { S.map?.resize(); if (S.mode) refit(); });
       if (S.shapes === null && S.map) loadTracks();
     },
     refresh() { paintData(); },
+    hide() { S.trains?.hide(); },
   };
 }
