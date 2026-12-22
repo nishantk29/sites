@@ -540,3 +540,20 @@ main .nk-search__input:focus-visible { outline: 3px solid var(--accent); outline
 main .nk-filters button, main .nk-filters button:hover { border-color: transparent; }
 main .nk-filters button:not([aria-pressed="true"]):not([aria-selected="true"]) { background: var(--fill); }
 .views[data-tab="map"] .maplegend { border: 0; }
+
+/* Header and footer in the same look (docs/redesign-direction.md): the header is the colour of the field under it, the footer closes on a train. */
+:root { --sky-deep: #00266b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky-deep: #061a45; } }
+:root[data-theme="dark"] { --sky-deep: #061a45; }
+.nk-top { border-bottom-color: transparent; background: var(--bg); }
+.nk-top__name { font: 700 var(--fs-title1)/1.1 var(--font-display); }
+body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: var(--sky); color: var(--sky-ink); }
+body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-toggle { background: transparent; border-color: transparent; color: var(--sky-ink); }
+.nk-top .nk-theme-toggle:focus-visible, .nk-top a:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+@media (max-width: 479.98px) { .nk-top .nk-family-link__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+.nk-foot { border: 0; background: var(--sky-deep); color: var(--sky-ink); }
+.nk-foot::before { content: ""; display: block; height: clamp(48px, 12vw, 88px); background: url("/art/train.svg") left bottom / auto 100% repeat-x; }
+.nk-foot__in { flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s6) 0; }
+.nk-foot .nk-foot__made { order: -1; font: 700 var(--fs-title1)/var(--lh-title1) var(--font-display); }
+.nk-foot .nk-foot__credit-link { color: var(--sky-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.nk-foot a:focus-visible { outline: 3px solid var(--sky-ink); outline-offset: 2px; }
