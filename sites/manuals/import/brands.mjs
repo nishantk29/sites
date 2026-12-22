@@ -1,4 +1,5 @@
-// Brands that go in first, in priority order. An archive item is kept only when its title names one of these, which is
+// Tech brands that go in first, in priority order (the owner keeps tech and furniture on the site; furniture comes from
+// makers' own pages through data/catalog, and other fields are sent elsewhere: src/lib/elsewhere.js). An archive item is kept only when its title names one of these, which is
 // also what keeps scrapes and junk out. "Name|Other spelling" lists other ways titles write the brand.
 const LIST = `
 Samsung
@@ -87,36 +88,15 @@ Honeywell
 Carrier
 Lennox
 Rheem
-DeWalt
-Makita
-Milwaukee
-Ryobi
-Craftsman
-Husqvarna
-Toro
-Briggs & Stratton|Briggs and Stratton
-John Deere
-Stihl
-Singer
 Kohler
 Datamax
 Lenoxx|Lenoxx Electronics
-Fisher-Price|Fisher Price
-Graco
 Casio
 Seiko
 Timex
 Fitbit
-Schwinn
 Uniden
-VTech
 RadioShack|Radio Shack
-Toyota
-Honda
-Ford
-Chevrolet|Chevy
-Nissan
-BMW
 `;
 
 export const BRANDS = LIST.trim().split('\n').map((line, priority) => {

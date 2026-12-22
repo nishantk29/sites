@@ -4,7 +4,7 @@ import { clean } from '../import/clean.mjs';
 import { group } from '../import/group.mjs';
 import { items, query } from '../import/adapters/internet-archive.mjs';
 import { BRANDS } from '../import/brands.mjs';
-import { elsewhere } from '../src/lib/elsewhere.js';
+import { elsewhere, bestPlace } from '../src/lib/elsewhere.js';
 
 const read = (title) => {
   const c = clean({ title });
@@ -22,7 +22,7 @@ test('real titles give brand, model, device type and kind', () => {
     'Yamaha Corporation Yamaha XMAX 400 User Manual': ['Yamaha', 'XMAX 400', 'Everything else', 'user-manual'],
     'Sony Radio Cassette Corder CFS W 404 User Manual': null,
     'Samsung DV330AEW Tech Sheet': ['Samsung', 'DV330AEW', 'Everything else', 'service-manual'],
-    'HONDA HS521 OWNER\'S MANUAL': ['Honda', 'HS521', 'Everything else', 'user-manual'],
+    'HONDA HS521 OWNER\'S MANUAL': null,
     'Husqvarna Viking Optima 600 Series - Spare parts list': null,
     'Shure SM58 Microphone User Guide': ['Shure', 'SM58', 'Audio and DJ', 'user-manual'],
   };
@@ -68,4 +68,10 @@ test('links to other archives are always there, and carry the search where they 
   assert.ok(elsewhere().every((s) => !s.carriesSearch));
   const ia = elsewhere('sony wh-1000xm5 & co')[0];
   assert.equal(ia.url, 'https://archive.org/search?query=sony%20wh-1000xm5%20%26%20co');
+});
+
+test('a field we do not index is sent to the best place for it', () => {
+  assert.equal(bestPlace('2019 chevrolet cobalt').url, 'https://www.chevrolet.com/support/vehicle/manuals-guides');
+  assert.equal(bestPlace('lego 42100').name, 'LEGO building instructions');
+  assert.equal(bestPlace('sony wh-1000xm5'), null);
 });

@@ -39,9 +39,9 @@ npm run e2e         # browser layout checks: start `npm run dev` first (BASE_URL
 
 ## The bigger library (in progress)
 
-`import/` turns free archive listings into one entry per product, with its manuals together. Each source is one adapter in `import/adapters/`; `import/clean.mjs` reads brand, model, device type and kind from a title and drops what it cannot place; `import/group.mjs` merges copies and takes the brands in `import/brands.mjs` order. We link to each archive and copy nothing. `src/lib/elsewhere.js` lists the other places to search.
+`import/` turns free archive listings into one entry per product, with its manuals together. Each source is one adapter in `import/adapters/`; `import/clean.mjs` reads brand, model, device type and kind from a title and drops what it cannot place; `import/group.mjs` merges copies and takes the brands in `import/brands.mjs` order. We link to each archive and copy nothing. Tech is indexed here and furniture comes from makers through `data/catalog` (none added yet); cars, tools and toys are sent to the best place for them (`bestPlace` in `src/lib/elsewhere.js`). `src/lib/elsewhere.js` lists the other places to search.
 
-Not done: the Internet Archive adapter has not run against the live API, accuracy has not been measured on a real sample, cars have no adapter, nothing writes to a database yet, and no page uses any of this.
+Not done: the Internet Archive adapter has not run against the live API, accuracy has not been measured on a real sample, nothing writes to a database yet, and no page uses any of this.
 
 ## Not done yet
 

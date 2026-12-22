@@ -14,3 +14,41 @@ export function elsewhere(q = '') {
   const words = encodeURIComponent(String(q).trim().slice(0, 100));
   return SITES.map((s) => ({ name: s.name, url: words && s.search ? s.search(words) : s.home, carriesSearch: Boolean(words && s.search) }));
 }
+
+// Fields we do not index: the search leads to the best place for them instead. Carmaker addresses come from
+// third-party lists and have not been opened from the build environment.
+const gm = (brand) => `https://www.${brand}.com/support/vehicle/manuals-guides`;
+const MOPAR = 'https://www.mopar.com/en-us/care/owners-manual.html';
+const CAR_MAKERS = {
+  Acura: 'https://mygarage.honda.com/s/manuals-search?brand=acura',
+  Audi: 'https://ownersmanual.audiusa.com/',
+  BMW: 'https://www.bmwusa.com/owners-manuals.html',
+  Buick: gm('buick'),
+  Cadillac: gm('cadillac'),
+  Chevrolet: gm('chevrolet'),
+  GMC: gm('gmc'),
+  Chrysler: MOPAR,
+  Dodge: MOPAR,
+  Fiat: MOPAR,
+  Jeep: MOPAR,
+  Genesis: 'https://owners.genesis.com/us/en/resources/manuals-warranties.html',
+  Honda: 'https://owners.honda.com/',
+  Hyundai: 'https://owners.hyundaiusa.com/content/myhyundai/us/en/resources/manuals-warranties.html',
+  Kia: 'https://owners.kia.com/content/owners/en/manuals.html',
+  Lexus: 'https://www.lexus.com/My-Lexus/resources',
+  Volkswagen: 'https://www.vw.com/en/owners-and-services/about-my-vehicle/owners-manuals.html',
+};
+const OTHER_FIELDS = [
+  { words: /\blego\b/i, name: 'LEGO building instructions', url: 'https://www.lego.com/en-us/service/building-instructions' },
+  { words: /\b(car|truck|motorcycle|toyota|ford|nissan|mazda|subaru|tesla)\b/i, name: 'Car manuals at the Internet Archive', url: 'https://archive.org/details/manuals' },
+  { words: /\b(mower|chainsaw|tractor|drill|saw|sewing)\b/i, name: 'Tool and yard manuals on ManualsLib', url: 'https://www.manualslib.com/' },
+];
+
+// The one place to send a search that belongs to a field we do not index, or null.
+export function bestPlace(q = '') {
+  const text = String(q);
+  const make = Object.keys(CAR_MAKERS).find((m) => new RegExp(`\\b${m}\\b`, 'i').test(text));
+  if (make) return { name: `${make} owner's manuals`, url: CAR_MAKERS[make] };
+  const field = OTHER_FIELDS.find((f) => f.words.test(text));
+  return field ? { name: field.name, url: field.url } : null;
+}

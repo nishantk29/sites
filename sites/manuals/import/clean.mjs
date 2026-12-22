@@ -4,7 +4,6 @@ import { BRANDS } from './brands.mjs';
 
 // First match wins, so the narrower words come first ("microwave oven" before "oven").
 const TYPES = [
-  ['Cars and motorcycles', /\b(corvette|cobalt|avensis|camry|civic|sedan|motorcycle|scooter)\b/i],
   ['Phones and tablets', /\b(cell ?phone|smartphones?|phone|telephone|tablet|pda|pdas)\b/i],
   ['Computers and printers', /\b(laptop|notebook|computer|desktop|printer|scanner|router|switch|modem|keyboard|server|network)\b/i],
   ['TVs and video', /\b(tv|television|projector|monitor|dvd|blu[- ]?ray|vcr)\b/i],
@@ -12,10 +11,12 @@ const TYPES = [
   ['Kitchen and laundry', /\b(washer|dryer|refrigerator|freezer|dishwasher|microwave|oven|range|cooktop|blender|mixer grinder|coffee|toaster)\b/i],
   ['Heating, cooling and cleaning', /\b(vacuum|air conditioner|furnace|heater|thermostat|humidifier|purifier|fan)\b/i],
   ['Audio and DJ', /\b(headphones?|speakers?|amplifier|receiver|stereo|radio|cassette|microphone|mixer|turntable|synthesizer|drums?|keyboard amplifier|soundbar|audio|mp3)\b/i],
-  ['Tools and yard', /\b(drill|saw|mower|trimmer|chainsaw|generator|tiller|tractor|blower|sewing)\b/i],
-  ['Games and toys', /\b(game|games|console|toy)\b/i],
+  ['Games consoles', /\b(game|games|console)\b/i],
   ['Health, fitness and watches', /\b(watch|fitness|treadmill|monitor band|scale)\b/i],
 ];
+
+// Fields where a good archive already exists: we send people there instead of indexing them.
+const LINKED_OUT = /\b(car|truck|sedan|vehicle|motorcycle|scooter|corvette|cobalt|avensis|camry|civic|drill|saw|mower|trimmer|chainsaw|generator|tiller|tractor|blower|sewing|toy)\b/i;
 
 const KINDS = [
   ['service-manual', /\b(service (manual|notes?|guide)|repair (manual|guide)|workshop manual|tech(nical)? sheet)\b/i],
@@ -52,6 +53,8 @@ export function clean(raw) {
   let title = String(raw.title ?? '').replace(/_/g, ' ');
   for (let prev = ''; prev !== title; ) { prev = title; title = title.replace(/\([^()]*\)|\[[^[\]]*\]/g, ' '); }
   title = title.replace(/\s+/g, ' ').trim();
+
+  if (LINKED_OUT.test(title)) return null;
 
   const hit = SPELLINGS.find((s) => { s.re.lastIndex = 0; return s.re.test(title); });
   if (!hit) return null;
