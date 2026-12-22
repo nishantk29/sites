@@ -1038,6 +1038,15 @@
     },
     {
       "id": "R-117",
+      "rule": "Every Arcade game has 300 seeded levels: difficulty ramp, new mechanics unlocking, level map, stars and best saved locally, Continue; a test generates levels 1-300 per game and checks they are fair",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "games/arcade/test/levels.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-118",
       "rule": "Hearts can be played by up to four people on their own phones: the server deals and checks every move, no phone is ever sent another hand or the seed, computers play empty seats, and someone who drops out keeps their seat while a computer plays for them after 20 seconds",
       "source": "owner decision 2026-12-21",
       "scope": "games/hearts",

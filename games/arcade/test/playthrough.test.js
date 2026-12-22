@@ -12,12 +12,14 @@ const KEYS = ['left', 'right', 'up', 'down', 'rotate', 'drop', 'hold', 'launch',
 const hash = (s) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
 
 function play(mod, seed, level) {
+  // the shared inputs, plus any this game adds (Tilefit's next and place)
+  const keys = [...new Set([...KEYS, ...Object.keys(mod.meta.keys)])];
   const bot = rng(hash(`${seed}/bot`));
   const g = mod.create({ level, best: 0, opts: {}, rand: rng(hash(seed)) });
   let last = 0, step = 0;
   for (; step < STEPS && !g.over && !g.cleared; step++) {
     if (step % 6 === 0) {
-      const key = KEYS[Math.floor(bot() * KEYS.length)];
+      const key = keys[Math.floor(bot() * keys.length)];
       g.act?.(key, true);
       if (bot() < 0.7) g.act?.(key, false);
       if (bot() < 0.4) g.pointer?.(bot() * W, bot() * H, 'move');

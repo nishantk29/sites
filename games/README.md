@@ -8,7 +8,7 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 
 | Folder | Status |
 | --- | --- |
-| `arcade` | Built, not live yet (five offline arcade games; hub entry hidden until approved) |
+| `arcade` | Built, not live yet (nine offline arcade games, 300 levels each; hub entry hidden until approved) |
 | `bluff-dice` | Live |
 | `brass-wallet` | Live |
 | `clue-board` | Live |
