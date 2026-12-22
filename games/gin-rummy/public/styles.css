@@ -11,13 +11,13 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --f-bg:#0A2A20;
-    --f-ink:#FBF8F1;
+    --f-ink:#F1F9F5;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --f-bg:#0A2A20;
-  --f-ink:#FBF8F1;
+  --f-ink:#F1F9F5;
   color-scheme:dark;
 }
 
@@ -60,14 +60,14 @@
 .gr-pile .ct-card{position:relative;width:var(--gr-tw);height:calc(var(--gr-tw) * 1.5)}
 .gr-pile .gr-pip{display:block;position:absolute;right:var(--f-s1);bottom:var(--f-s1);font-size:22px}
 .gr-slot__empty{display:block;width:var(--gr-tw);height:calc(var(--gr-tw) * 1.5);border:2px dashed color-mix(in srgb,var(--f-ink) 45%,transparent);border-radius:var(--f-r-card);box-sizing:border-box}
-.ct-card.gr-card.gr-back{background:#12684E;border:5px solid #FBF8F1;outline:1px solid #CFC8B8}
+.ct-card.gr-card.gr-back{background:#12684E;border:5px solid #FFFFFF;outline:1px solid #BCCEC4}
 
 /* cards: the index sits in the top-left strip that stays exposed in the fan; the centre pip shows on a card that is fully visible */
 .gr-card .ct-card__corner--bottom{display:none}
 .gr-card{overflow:hidden}
 .ct-card .ct-card__rank{font-size:22px;line-height:1}
-/* cards are cards: paper face and dark ink on the felt, in both shades */
-.ct-card.gr-card{--ct-face:#FBF8F1;--ct-ink:#1B1A17;--ct-red:#B3161F;border:1px solid #CFC8B8;border-radius:6px}
+/* cards are cards: white face and dark ink on the felt, in both shades */
+.ct-card.gr-card{--ct-face:#FFFFFF;--ct-ink:#1B1A17;--ct-red:#B3161F;border:1px solid #BCCEC4;border-radius:6px}
 .ct-card.gr-card:hover,.ct-card.gr-card:active{box-shadow:none;border-color:var(--f-accent)}
 .ct-card .ct-card__suit{font-size:22px;line-height:1.1}
 .gr-pip{display:none;position:absolute;right:var(--f-s2);bottom:var(--f-s2);font-size:28px;line-height:1}

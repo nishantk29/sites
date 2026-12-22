@@ -13,7 +13,7 @@ function pip(c, suit, x, y, s, flip) {
 }
 const LAY = { A: [[0.5, 0.5]], 7: [[0.32, 0.22], [0.68, 0.22], [0.5, 0.36], [0.32, 0.5], [0.68, 0.5], [0.32, 0.78], [0.68, 0.78]], 8: [[0.32, 0.22], [0.68, 0.22], [0.5, 0.36], [0.32, 0.5], [0.68, 0.5], [0.5, 0.64], [0.32, 0.78], [0.68, 0.78]], 9: [[0.32, 0.2], [0.68, 0.2], [0.32, 0.4], [0.68, 0.4], [0.5, 0.5], [0.32, 0.6], [0.68, 0.6], [0.32, 0.8], [0.68, 0.8]], 5: [[0.32, 0.22], [0.68, 0.22], [0.5, 0.5], [0.32, 0.78], [0.68, 0.78]] };
 const face = (rank, suit) => canvasTexture(720, Math.round(720 * CH / CW), (c, w, h) => {
-  c.fillStyle = '#fffdf6'; c.fillRect(0, 0, w, h); c.fillStyle = suit === 'h' || suit === 'd' ? '#c1121f' : '#17161a';
+  c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = suit === 'h' || suit === 'd' ? '#c1121f' : '#17161a';
   for (const [x, y] of LAY[rank]) pip(c, suit, x * w, y * h, rank === 'A' ? 3.4 : 1.5, y > 0.5);
   for (const f of [0, 1]) { c.save(); if (f) { c.translate(w, h); c.rotate(Math.PI); } c.font = '400 118px "Young Serif", Georgia, serif'; c.textAlign = 'center'; c.fillText(rank, 78, 128); pip(c, suit, 78, 190, 0.82); c.restore(); }
 });
@@ -21,12 +21,12 @@ export function games() {
   const g = new THREE.Group(), hand = new THREE.Group();
   const shape = new THREE.ShapeGeometry(roundedRect(CW, CH, 0.07), 10), uv = shape.attributes.uv, p = shape.attributes.position;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / CW + 0.5, p.getY(i) / CH + 0.5);
-  const back = canvasTexture(512, 724, (c, w, h) => { c.fillStyle = '#fffdf6'; c.fillRect(0, 0, w, h); c.fillStyle = '#1c2b6b'; c.fillRect(32, 32, w - 64, h - 64); c.strokeStyle = '#fffdf6'; c.lineWidth = 3; for (let i = -h; i < w + h; i += 34) { c.beginPath(); c.moveTo(i, 32); c.lineTo(i + h, h + 32); c.moveTo(i, 32); c.lineTo(i - h, h + 32); c.stroke(); } c.lineWidth = 32; c.strokeStyle = '#fffdf6'; c.strokeRect(16, 16, w - 32, h - 32); });
-  const bm = new THREE.MeshPhysicalMaterial({ map: back, roughness: 0.4, clearcoat: 0.3, side: THREE.FrontSide }), rim = std('#efe9da');
+  const back = canvasTexture(512, 724, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#1c2b6b'; c.fillRect(32, 32, w - 64, h - 64); c.strokeStyle = '#ffffff'; c.lineWidth = 3; for (let i = -h; i < w + h; i += 34) { c.beginPath(); c.moveTo(i, 32); c.lineTo(i + h, h + 32); c.moveTo(i, 32); c.lineTo(i - h, h + 32); c.stroke(); } c.lineWidth = 32; c.strokeStyle = '#ffffff'; c.strokeRect(16, 16, w - 32, h - 32); });
+  const bm = new THREE.MeshPhysicalMaterial({ map: back, roughness: 0.4, clearcoat: 0.3, side: THREE.FrontSide }), rim = std('#e4e8ee');
   const cards = [['9', 'c'], ['7', 'd'], ['5', 's'], ['8', 'h'], ['A', 's']].map(([r, s], i) => {
     const pivot = new THREE.Group(), k = new THREE.Group();
     const core = mesh(new THREE.ExtrudeGeometry(roundedRect(CW, CH, 0.07), { depth: 0.012, bevelEnabled: false, curveSegments: 10 }), rim, 0, 0, -0.006);
-    const f = mesh(shape, new THREE.MeshStandardMaterial({ map: face(r, s), color: '#e4e2dc', roughness: 0.75, envMapIntensity: 0.6 }), 0, 0, 0.0075), b = mesh(shape, bm, 0, 0, -0.0075); b.rotation.y = Math.PI; f.castShadow = b.castShadow = false;
+    const f = mesh(shape, new THREE.MeshStandardMaterial({ map: face(r, s), color: '#e0e3e8', roughness: 0.75, envMapIntensity: 0.6 }), 0, 0, 0.0075), b = mesh(shape, bm, 0, 0, -0.0075); b.rotation.y = Math.PI; f.castShadow = b.castShadow = false;
     k.add(core, f, b); k.position.set(0, CH / 2 + 0.36, i * 0.03); pivot.add(k); hand.add(pivot); return pivot;
   });
   hand.position.set(0.05, 0.02, -0.25); hand.rotation.x = -0.16; g.add(hand);
@@ -41,11 +41,11 @@ export function games() {
     for (const [n, a] of sides) { const nrm = new THREE.Vector3(...a), qn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), nrm); for (const [x, y] of P[n]) { const m = mesh(dg, dm); m.scale.z = 0.28; m.position.set(x * s * 0.255, y * s * 0.255, s / 2).applyQuaternion(qn); m.quaternion.copy(qn); m.castShadow = false; d.add(m); } }
     return d;
   };
-  const d1 = die(0.44, '#c1121f', '#fff8ea'), d2 = die(0.44, '#f6efdc', '#17161a');
+  const d1 = die(0.44, '#c1121f', '#ffffff'), d2 = die(0.44, '#eef1f5', '#17161a');
   g.add(d1, d2);
   // chips
-  const chipTop = (c1) => canvasTexture(256, 256, (c, w) => { c.fillStyle = c1; c.fillRect(0, 0, w, w); c.translate(w / 2, w / 2); c.fillStyle = '#fff6e4'; for (let i = 0; i < 8; i++) { c.rotate(Math.PI / 4); c.fillRect(-14, 88, 28, 44); } c.lineWidth = 5; c.strokeStyle = '#fff6e4'; c.beginPath(); c.arc(0, 0, 70, 0, 7); c.stroke(); });
-  const edge = (c1) => canvasTexture(1024, 32, (c, w, h) => { c.fillStyle = c1; c.fillRect(0, 0, w, h); c.fillStyle = '#fff6e4'; for (let i = 0; i < 8; i++) c.fillRect(i * 128 + 38, 0, 52, h); });
+  const chipTop = (c1) => canvasTexture(256, 256, (c, w) => { c.fillStyle = c1; c.fillRect(0, 0, w, w); c.translate(w / 2, w / 2); c.fillStyle = '#ffffff'; for (let i = 0; i < 8; i++) { c.rotate(Math.PI / 4); c.fillRect(-14, 88, 28, 44); } c.lineWidth = 5; c.strokeStyle = '#ffffff'; c.beginPath(); c.arc(0, 0, 70, 0, 7); c.stroke(); });
+  const edge = (c1) => canvasTexture(1024, 32, (c, w, h) => { c.fillStyle = c1; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; for (let i = 0; i < 8; i++) c.fillRect(i * 128 + 38, 0, 52, h); });
   const stack = (x, z, list) => list.forEach((col, i) => { const top = std('#fff', { map: chipTop(col), roughness: 0.45 }), m = mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.062, 64), [std('#fff', { map: edge(col), roughness: 0.45 }), top, top], x + Math.sin(i * 2.4) * 0.012, 0.031 + i * 0.064, z); m.rotation.y = i * 1.3; g.add(m); });
   stack(-0.98, 0.55, ['#1c2b6b', '#1c2b6b', '#14603f', '#1c2b6b', '#14603f']); stack(-0.5, 0.86, ['#14603f', '#1c2b6b']);
   const act = (t) => {

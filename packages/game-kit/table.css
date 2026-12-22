@@ -1,9 +1,22 @@
 /* The table: the next Game Night look, opt-in (a game links /table.css after family.css; sync-kit copies it).
    One colour per game fills the page (the game's --f-bg and --f-ink: pale in light mode, deep in dark), its own pieces are the art,
    and nothing sits in a box: space, type and the pieces do the work. */
-.f-std .f-header{background:var(--f-bg);border-bottom:0}
-.f-std .f-footer{border-top:0}
+/* The top and the foot are one deep shade of the game's colour; inside them the ink is light in both modes. */
+.f-std{--f-band:color-mix(in srgb,var(--f-accent) 16%,#020c08)}
+.f-std .f-header,.f-std .f-footer--game,.f-std .f-home__hero{--f-ink:#F1F9F5;--f-bg:var(--f-band);color:#F1F9F5}
+.f-std .f-header{background:var(--f-band);border-bottom:0}
 .f-std .f-header-logo{outline:0}
+.f-std .f-header .f-theme-toggle{margin-inline:var(--f-s1)}
+.f-std .f-theme-toggle,.f-std .f-header-help{border:0;border-radius:50%;background:color-mix(in srgb,#F1F9F5 14%,transparent);color:#F1F9F5}
+
+/* the closing scene: the game's cards spread wide, then the sign-off in the game's own type */
+.f-std .f-footer--game{border-top:0;margin-top:var(--f-s7);padding-top:calc(min(100vw,60rem) * .275);
+  background:var(--f-band) url(/art/spread.webp) center top / min(100%,60rem) auto no-repeat}
+.f-std .f-footer--game .f-footer__in{flex-direction:column;justify-content:center;gap:var(--f-s2);padding-block:var(--f-s4) var(--f-s6)}
+.f-std .f-footer-made{order:-1;font-family:var(--f-ui-font);font-weight:var(--f-w-bold);font-size:var(--f-fs-h2);text-align:center;min-height:44px;display:inline-flex;align-items:center}
+.f-std .f-footer-made,.f-std .f-footer-credits{color:#F1F9F5}
+.f-std .f-footer--game a:focus-visible{outline-color:#F1F9F5}
+.f-std details{border:0;background:none}
 
 /* one solid button, the rest are words */
 .f-std .f-btn{border:0;border-radius:var(--f-r-card);font-weight:var(--f-w-bold)}
@@ -13,9 +26,9 @@
 .f-std .f-btn--primary:hover{transform:translateY(-2px)}
 .f-std .f-btn--secondary:hover{text-decoration-thickness:4px}
 
-/* the front of a game: its pieces on the table, its name large, one way in */
-.f-std .f-home{gap:var(--f-s6)}
-.f-std .f-home__hero{background:none;border:0;box-shadow:none;padding:0;color:var(--f-ink);justify-items:center;text-align:center;gap:var(--f-s3)}
+/* the front of a game: the top bar runs straight into its picture and name, on one deep field the width of the screen */
+.f-std .f-home{gap:var(--f-s6);padding-top:0}
+.f-std .f-home__hero{background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);padding:0 0 var(--f-s6);justify-items:center;text-align:center;gap:var(--f-s3)}
 .f-std .f-home__emblem{width:100%;max-width:34rem;height:auto;aspect-ratio:6 / 5;margin:0;background:url(/art/table.webp) center / contain no-repeat}
 .f-std .f-home__emblem > *{display:none}
 .f-std .f-home__tagline{font-weight:var(--f-w-regular);max-width:34ch}
@@ -31,9 +44,14 @@
 .f-std .f-home__round{order:2}
 
 @media (min-width:60rem){
-  .f-std .f-home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:var(--f-s7)}
-  .f-std .f-home__hero{justify-items:start;text-align:left}
-  .f-std .f-home__emblem{grid-row:1;justify-self:center}
-  .f-std .f-home__facts{justify-content:flex-start}
+  .f-std .f-home{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .f-std .f-home__hero{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-items:start;align-content:center;align-items:center;text-align:left;column-gap:var(--f-s7)}
+  .f-std .f-home__hero{grid-template-rows:1fr auto auto auto 1fr}
+  .f-std .f-home__emblem{grid-column:1;grid-row:1 / -1;justify-self:center}
+  .f-std .f-home__hero > :not(.f-home__emblem){grid-column:2}
+  .f-std .f-home__hero > :nth-child(2){grid-row:2}
+  .f-std .f-home__hero > :nth-child(3){grid-row:3}
+  .f-std .f-home__hero > :nth-child(4){grid-row:4}
+  .f-std .f-home__panel{width:min(100%,32rem)}
 }
 @media (prefers-reduced-motion:reduce){.f-std .f-btn--primary:hover{transform:none}}

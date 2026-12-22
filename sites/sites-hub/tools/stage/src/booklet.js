@@ -18,7 +18,7 @@ function drawing(c, w, h) {
 }
 function page(right) {
   return canvasTexture(1024, Math.round(1024 * PH / PW), (c, w, h) => {
-    c.fillStyle = '#fdfcf8'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h);
     c.fillStyle = '#161616'; c.textBaseline = 'alphabetic';
     if (right) {
       c.font = '700 74px "Familjen Grotesk", sans-serif'; c.fillText('Parts', 90, 150);
@@ -37,16 +37,16 @@ function page(right) {
 }
 export function booklet() {
   const g = new THREE.Group(), book = new THREE.Group();
-  const paper = (map) => new THREE.MeshStandardMaterial({ map, color: '#e9e6de', roughness: 0.85 }), L = paper(page(false)), Rr = paper(page(true));
+  const paper = (map) => new THREE.MeshStandardMaterial({ map, color: '#e6e9ec', roughness: 0.85 }), L = paper(page(false)), Rr = paper(page(true));
   const cover = std('#16171a', { roughness: 0.55 });
   // each half is a stack of leaves that swells near the fold; edges stay flat
   const lift = (u) => 0.13 * Math.sin(Math.PI * Math.min(1, u * 1.15 + 0.06)) ** 0.8 * (1 - u * 0.55);
-  const half = (sx, mat, lower = 0, m2 = std('#f3f0e8')) => {
+  const half = (sx, mat, lower = 0, m2 = std('#eef1f4')) => {
     const s = sheet(26, 2, sx > 0 ? mat : mat, m2, 0.004);
     s.bend((u, v) => { const d = sx > 0 ? u : 1 - u; return [sx * d * PW, lift(d) - lower * (1 - d * 0.2), (0.5 - v) * PH]; });
     return s;
   };
-  for (let i = 5; i >= 0; i--) for (const sx of [-1, 1]) { const s = half(sx, i ? std('#f7f4ec') : sx < 0 ? L : Rr, i * 0.013); s.scale.set(1 + i * 0.003, 1, 1); book.add(s); }
+  for (let i = 5; i >= 0; i--) for (const sx of [-1, 1]) { const s = half(sx, i ? std('#f6f8fa') : sx < 0 ? L : Rr, i * 0.013); s.scale.set(1 + i * 0.003, 1, 1); book.add(s); }
   const cv = sheet(40, 2, cover, cover, 0.012); cv.bend((u, v) => { const x = (u - 0.5) * 2 * (PW + 0.03); return [x, lift(Math.abs(x) / (PW + 0.03)) - 0.09, (0.5 - v) * (PH + 0.05)]; }); book.add(cv);
   const st = metal('#c9ced4', 0.25); for (const z of [-0.5, 0.5]) { const s = mesh(new THREE.CapsuleGeometry(0.011, 0.16, 4, 10), st, 0, 0.055, z); s.rotation.x = Math.PI / 2; book.add(s); }
   // the leaf in the air

@@ -18,12 +18,12 @@ const LAY = { 5: [[0.3, 0.2], [0.7, 0.2], [0.5, 0.5], [0.3, 0.8], [0.7, 0.8]], 6
   9: [[0.3, 0.2], [0.7, 0.2], [0.3, 0.4], [0.7, 0.4], [0.5, 0.5], [0.3, 0.6], [0.7, 0.6], [0.3, 0.8], [0.7, 0.8]] };
 const texture = (draw) => { const c = document.createElement('canvas'); c.width = 644; c.height = 910; draw(c.getContext('2d'), 644, 910); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 const face = (rank, suit) => texture((c, w, h) => {
-  c.fillStyle = '#fbf8f1'; c.fillRect(0, 0, w, h); c.fillStyle = suit === 'h' || suit === 'd' ? '#b3161f' : '#1b1a17';
+  c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = suit === 'h' || suit === 'd' ? '#b3161f' : '#1b1a17';
   for (const [x, y] of LAY[rank]) pip(c, suit, w * (0.14 + x * 0.72), y * h, 1.15, y > 0.5);
   for (const f of [0, 1]) { c.save(); if (f) { c.translate(w, h); c.rotate(Math.PI); } c.font = '700 112px Geist'; c.textAlign = 'center'; c.fillText(rank, 74, 118); pip(c, suit, 74, 176, 0.72); c.restore(); }
 });
 const back = () => texture((c, w, h) => {
-  c.fillStyle = '#fbf8f1'; c.fillRect(0, 0, w, h); c.fillStyle = '#12684e'; c.fillRect(34, 34, w - 68, h - 68);
+  c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#12684e'; c.fillRect(34, 34, w - 68, h - 68);
   c.save(); c.beginPath(); c.rect(34, 34, w - 68, h - 68); c.clip(); c.strokeStyle = '#2dc08d'; c.lineWidth = 6;
   for (let i = -h; i < w + h; i += 58) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + h, h); c.moveTo(i, 0); c.lineTo(i - h, h); c.stroke(); } c.restore();
 });
@@ -41,7 +41,7 @@ window.shoot = async () => {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.34 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const geo = new THREE.ShapeGeometry(shape(), 10), p = geo.attributes.position, uv = geo.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / W + 0.5, p.getY(i) / H + 0.5);
-  const rim = new THREE.MeshStandardMaterial({ color: '#d8d2c2' });
+  const rim = new THREE.MeshStandardMaterial({ color: '#c9d3ce' });
   const card = (map, x, y, z, turn, tip = 0) => {
     const g = new THREE.Group();
     const core = new THREE.Mesh(new THREE.ExtrudeGeometry(shape(), { depth: 0.014, bevelEnabled: false }), rim); core.castShadow = true;
@@ -59,4 +59,18 @@ window.shoot = async () => {
   const cam = new THREE.PerspectiveCamera(30, 1.2, 0.1, 100); cam.position.set(0, 6.4, 4.9); cam.lookAt(0, 0, -0.05);
   renderer.render(scene, cam);
   return canvas.toDataURL('image/webp', 0.88);
+};
+
+// The closing picture: a hand spread wide in an arc, flat, for the foot of every page.
+window.shootSpread = async () => {
+  await document.fonts.load('700 100px Geist');
+  const c = document.createElement('canvas'); c.width = 1600; c.height = 440;
+  const x = c.getContext('2d'), w = 190, h = 268, R = 1350, N = 19;
+  const suits = ['s', 'h', 'c', 'd'], ranks = ['5', '6', '7', '9'];
+  x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 26; x.shadowOffsetY = 10;
+  for (let i = 0; i < N; i++) {
+    x.save(); x.translate(800, R + 40); x.rotate((i / (N - 1) - 0.5) * 1.02);
+    x.drawImage(face(ranks[(i >> 2) % 4], suits[i % 4]).image, -w / 2, -R, w, h); x.restore();
+  }
+  return c.toDataURL('image/webp', 0.86);
 };

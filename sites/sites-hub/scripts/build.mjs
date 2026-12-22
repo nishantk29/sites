@@ -59,7 +59,11 @@ const top = ({ h1 = false, current = '' } = {}) => {
   const brand = `<a class="nk-top__brand" href="/"><span class="nk-top__name">Hate the Spurs</span></a>`;
   return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}<span class="mast__tools">${themeButton('nk-')}<a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help/' ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}</a></span></div></header>`;
 };
+// The closing scene: the six things from the walk standing together on the hub's red, each a way into its site.
+const SHELF = `<ul class="shelf">${sites.map((s) => `<li><a class="shelf__one" href="${url(s.host)}"><img src="/art/${s.host}.webp" width="1200" height="900" alt="" loading="lazy"><span>${esc(s.name)}</span></a></li>`).join('')}</ul>`;
 const FOOT = `<footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a></div></footer>` + EGG_SCRIPT;
+// Only the front page carries the shelf: the other pages' bars never name the games (test/e2e/layout.spec.js).
+const HOME_FOOT = FOOT.replace('<div class="nk-foot__in">', `<div class="nk-foot__in">${SHELF}`);
 
 const head = ({ title, description, extra = '' }) => `<!doctype html>
 <html lang="en">
@@ -69,8 +73,8 @@ ${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f3f0">
-<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -84,7 +88,7 @@ ${extra}</head>`;
 
 // What each thing on the stage is, for the still picture's description.
 const ART = {
-  receipts: 'A till receipt curling off its roll, printed with the promise scorecard.',
+  receipts: 'A wall of small blocks, one for each promise, coloured by where it stands.',
   nyctrains: 'A stainless steel 7 train car on a length of track, lights on.',
   reelmap: 'A globe on a brass stand with a loop of film around it.',
   manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
@@ -92,6 +96,8 @@ const ART = {
   gamenight: 'A fanned hand of cards with two dice and stacks of chips.',
 };
 const printed = (s) => { if (s.host !== 'receipts') return ''; try { const { who, total, rows } = scorecard(); return ` data-print="${esc(JSON.stringify({ who, total, rows }))}"`; } catch { return ''; } };
+// The words that go with the wall of blocks: a count and a colour for each status (site.css .key).
+const key = (s) => { if (s.host !== 'receipts') return ''; try { return `<ul class="key">${scorecard().rows.map(([label, n]) => `<li>${n} ${esc(label.toLowerCase())}</li>`).join('')}</ul>\n    `; } catch { return ''; } };
 const section = (s, i) => {
   const f = fact(s);
   return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name"${printed(s)}>
@@ -99,7 +105,7 @@ const section = (s, i) => {
   <div class="site__words">
     <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
     <p class="site__desc">${esc(s.desc)}</p>
-    ${f ? `<p class="site__fact">${esc(f)}</p>\n    ` : ''}<a class="go" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">Open ${esc(s.name)}</a>
+    ${f ? `<p class="site__fact">${esc(f)}</p>\n    ` : ''}${key(s)}<a class="go" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">Open ${esc(s.name)}</a>
   </div>
 </section>`;
 };
@@ -112,7 +118,7 @@ ${top({ h1: true })}
 <main id="main">
 <div class="intro">
   <p class="intro__line">Small websites I built: ${jumps.slice(0, -1).join(', ')} and ${jumps.at(-1)}.</p>
-  <div class="pick"><button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
+  <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
 </div>
 <div class="walk" id="sites">
 <div class="walk__stage" aria-hidden="true"><canvas id="stage"></canvas></div>
@@ -121,7 +127,7 @@ ${sites.map(section).join('\n')}
 </div>
 </div>
 </main>
-${FOOT}
+${HOME_FOOT}
 <script src="/pick.js" defer></script>
 </body>
 </html>

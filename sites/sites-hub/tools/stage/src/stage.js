@@ -2,7 +2,7 @@
 // Built into public/stage.js (tools/stage/build.mjs). The page is complete without it: each section has a still picture.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { receipt } from './receipt.js';
+import { tally } from './tally.js';
 import { train } from './train.js';
 import { globe } from './globe.js';
 import { booklet } from './booklet.js';
@@ -10,7 +10,7 @@ import { rotor } from './rotor.js';
 import { games } from './games.js';
 import { clamp, smooth } from './kit.js';
 
-const MAKE = { receipts: receipt, nyctrains: train, reelmap: globe, manuals: booklet, power: rotor, gamenight: games };
+const MAKE = { receipts: tally, nyctrains: train, reelmap: globe, manuals: booklet, power: rotor, gamenight: games };
 const GAP = 14;
 
 export async function mount(canvas, sections, { still = false, only = null } = {}) {
@@ -22,7 +22,7 @@ export async function mount(canvas, sections, { still = false, only = null } = {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 80);
-  const sun = new THREE.DirectionalLight('#fff6e8', 2.6), rim = new THREE.DirectionalLight('#bcd4ff', 1.1), sky = new THREE.HemisphereLight('#ffffff', '#6a5a48', 0.5);
+  const sun = new THREE.DirectionalLight('#ffffff', 2.6), rim = new THREE.DirectionalLight('#bcd4ff', 1.1), sky = new THREE.HemisphereLight('#ffffff', '#4a5160', 0.5);
   sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 7; sun.shadow.blurSamples = 12; sun.shadow.bias = -0.0004;
   Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 20 });
   scene.add(sun, sun.target, rim, sky);
@@ -83,7 +83,14 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     sun.target.position.set(near, 0, 0); sun.position.set(near - 3.5, 7, 4.5); rim.position.set(4, 3, -5);
   };
 
-  const draw = (at) => { aim(at); renderer.render(scene, camera); };
+  // On the first screen of a wide window the words above push the canvas down, so its foot is below the fold. Draw the
+  // thing higher by half that, which centres it in the part you can see.
+  const hidden = () => (wide && !still ? Math.round(Math.max(0, canvas.getBoundingClientRect().top) / 2) : 0);
+  const draw = (at) => {
+    const off = hidden();
+    if (off) camera.setViewOffset(W, H, 0, off, W, H); else camera.clearViewOffset();
+    aim(at); renderer.render(scene, camera);
+  };
 
   // used by tools/stage/stills.mjs to photograph one object for the fallback pictures and the other sites
   if (still) {
@@ -101,13 +108,15 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     return c.length - 1;
   };
 
-  let at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
+  let lastOff = -1, at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
   let drag = null, vel = 0, dirty = true;
   const tick = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (seen && !lost && !document.hidden) {
       const target = where();
       let moving = dirty;
+      const off = hidden();
+      if (off !== lastOff) { lastOff = off; moving = true; }
       if (Math.abs(target - at) > 0.0005) { at += (target - at) * Math.min(1, dt * 7); moving = true; } else at = target;
       const i = Math.round(at), it = items[i];
       if (it.age < 1) { it.age = Math.min(1, it.age + dt / 2.1); it.thing.act(it.age); moving = true; }
@@ -119,8 +128,10 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     requestAnimationFrame(tick);
   };
 
-  resize(); theme(); at = where();
-  addEventListener('resize', () => { resize(); dirty = true; });
+  // the first section is only as tall as the room left under the words (site.css)
+  const room = () => document.documentElement.style.setProperty('--above', `${Math.round(sections[0].getBoundingClientRect().top + scrollY)}px`);
+  resize(); theme(); room(); at = where();
+  addEventListener('resize', () => { resize(); room(); dirty = true; });
   new MutationObserver(() => { theme(); dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); dirty = true; });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; dirty = true; }).observe(canvas);

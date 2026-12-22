@@ -16,5 +16,5 @@ Choices made on purpose (read before changing the UI):
 
 The first game on the next family look (`packages/game-kit/table.css`, linked after `family.css`): one deep colour fills
 the page (pale baize green in light mode, deep felt in dark), the game's own pieces are the picture (`node tools/art.mjs` draws
-`public/art/table.webp`), and nothing sits in a box. One solid button; other ways in are words. Cards are paper in both
+`public/art/table.webp`), and nothing sits in a box. One solid button; other ways in are words. Cards are white in both
 shades. Owner, 2026-12-22: games stay one family, with a new and less boxy shared look.

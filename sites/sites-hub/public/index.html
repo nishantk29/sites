@@ -28,8 +28,8 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <title>Hate the Spurs</title>
 <meta name="description" content="Small websites I built: Policy Receipts, NYC Trains, Reelmap, Manuals, Power and Game Night.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f3f0">
-<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,17 +47,18 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <main id="main">
 <div class="intro">
   <p class="intro__line">Small websites I built: <a class="jump jump--receipts" href="#receipts">Policy Receipts</a>, <a class="jump jump--nyctrains" href="#nyctrains">NYC Trains</a>, <a class="jump jump--reelmap" href="#reelmap">Reelmap</a>, <a class="jump jump--manuals" href="#manuals">Manuals</a>, <a class="jump jump--power" href="#power">Power</a> and <a class="jump jump--gamenight" href="#gamenight">Game Night</a>.</p>
-  <div class="pick"><button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
+  <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
 </div>
 <div class="walk" id="sites">
 <div class="walk__stage" aria-hidden="true"><canvas id="stage"></canvas></div>
 <div class="walk__sites">
 <section class="site site--receipts" id="receipts" data-site="receipts" aria-labelledby="receipts-name" data-print="{&quot;who&quot;:&quot;Zohran Mamdani, Mayor&quot;,&quot;total&quot;:&quot;83&quot;,&quot;rows&quot;:[[&quot;Done&quot;,4],[&quot;Working on it&quot;,55],[&quot;Stuck&quot;,2],[&quot;Broken&quot;,1],[&quot;Not started&quot;,21]]}">
-  <img class="site__art" src="/art/receipts.webp" width="1200" height="900" alt="A till receipt curling off its roll, printed with the promise scorecard.">
+  <img class="site__art" src="/art/receipts.webp" width="1200" height="900" alt="A wall of small blocks, one for each promise, coloured by where it stands.">
   <div class="site__words">
     <h2 class="site__name" id="receipts-name">Policy Receipts</h2>
     <p class="site__desc">Tracks the promises New York mayors made and what came of each one. Every entry links to its sources.</p>
     <p class="site__fact">83 promises tracked for Zohran Mamdani, last checked 23 Nov 2026</p>
+    <ul class="key"><li>4 done</li><li>55 working on it</li><li>2 stuck</li><li>1 broken</li><li>21 not started</li></ul>
     <a class="go" href="https://receipts.hatethespurs.com/" data-name="Policy Receipts" data-desc="Tracks the promises New York mayors made and what came of each one. Every entry links to its sources.">Open Policy Receipts</a>
   </div>
 </section>
@@ -108,7 +109,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 </div>
 </div>
 </main>
-<footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a></div></footer><script type="module" src="/ds/js/egg.js"></script>
+<footer class="nk-foot"><div class="nk-foot__in"><ul class="shelf"><li><a class="shelf__one" href="https://receipts.hatethespurs.com/"><img src="/art/receipts.webp" width="1200" height="900" alt="" loading="lazy"><span>Policy Receipts</span></a></li><li><a class="shelf__one" href="https://nyctrains.hatethespurs.com/"><img src="/art/nyctrains.webp" width="1200" height="900" alt="" loading="lazy"><span>NYC Trains</span></a></li><li><a class="shelf__one" href="https://reelmap.hatethespurs.com/"><img src="/art/reelmap.webp" width="1200" height="900" alt="" loading="lazy"><span>Reelmap</span></a></li><li><a class="shelf__one" href="https://manuals.hatethespurs.com/"><img src="/art/manuals.webp" width="1200" height="900" alt="" loading="lazy"><span>Manuals</span></a></li><li><a class="shelf__one" href="https://power.hatethespurs.com/"><img src="/art/power.webp" width="1200" height="900" alt="" loading="lazy"><span>Power</span></a></li><li><a class="shelf__one" href="https://gamenight.hatethespurs.com/"><img src="/art/gamenight.webp" width="1200" height="900" alt="" loading="lazy"><span>Game Night</span></a></li></ul><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a></div></footer><script type="module" src="/ds/js/egg.js"></script>
 <script src="/pick.js" defer></script>
 </body>
 </html>

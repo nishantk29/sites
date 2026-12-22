@@ -16,8 +16,8 @@ export function globe() {
     c.fillStyle = '#1f4f7a'; c.fillRect(0, 0, w, h);
     c.strokeStyle = 'rgba(255,255,255,.13)'; c.lineWidth = 2;
     for (let i = 0; i <= 24; i++) { c.beginPath(); c.moveTo(i * w / 24, 0); c.lineTo(i * w / 24, h); c.stroke(); if (i < 12) { c.beginPath(); c.moveTo(0, i * h / 12); c.lineTo(w, i * h / 12); c.stroke(); } }
-    c.fillStyle = '#f0dcb4'; c.beginPath(); for (const f of land.features ?? [land]) trace(c, f.geometry, w, h); c.fill('evenodd');
-    c.strokeStyle = '#a9743c'; c.lineWidth = 2.4; c.lineJoin = 'round';
+    c.fillStyle = '#8fdcc0'; c.beginPath(); for (const f of land.features ?? [land]) trace(c, f.geometry, w, h); c.fill('evenodd');
+    c.strokeStyle = '#1f6f5c'; c.lineWidth = 2.4; c.lineJoin = 'round';
     for (const f of nations.features) { c.beginPath(); trace(c, f.geometry, w, h); c.stroke(); }
   });
   const relief = canvasTexture(2048, 1024, (c, w, h) => { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.beginPath(); for (const f of land.features ?? [land]) trace(c, f.geometry, w, h); c.fill('evenodd'); }, { srgb: false });

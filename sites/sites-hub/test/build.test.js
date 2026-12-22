@@ -97,7 +97,7 @@ test('the credits page has one section per site in docs/credits.json, and each s
 });
 
 test('the page has a pick button that stays hidden without JavaScript', () => {
-  assert.match(html, /<button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>/);
+  assert.match(html, /<button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>/);
   assert.ok(fs.statSync('public/pick.js').size < 2000);
 });
 

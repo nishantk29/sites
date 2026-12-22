@@ -10,21 +10,30 @@ h1,h2,.nk-textpage h1,.nk-textpage h2{font-weight:var(--w-regular)}
 h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 
 /* Ground, ink, and one tint and one mark colour per site. */
-:root{--bg:#f4f3f0;--bg-alt:#ebe9e5;--surface:#fbfaf8;--ink:#161514;--ink-2:#34322f;--ink-3:#54514c;--rule:#d9d6d0;--link:#161514;--stage-dark:0;
-  --t-receipts:#efe9dc;--m-receipts:#b0151f;--t-nyctrains:#dfe5f1;--m-nyctrains:#0039a6;--t-reelmap:#dbeaea;--m-reelmap:#0b6b72;
-  --t-manuals:#f4ebc2;--m-manuals:#8a6500;--t-power:#dce8e2;--m-power:#0f6b57;--t-gamenight:#ebe0ee;--m-gamenight:#6d2a8c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131312;--bg-alt:#1d1c1b;--surface:#181817;--ink:#efedea;--ink-2:#d2cfca;--ink-3:#b0ada7;--rule:#33312e;--link:#efedea;--stage-dark:1;
-  --t-receipts:#1f1b15;--m-receipts:#ff8a80;--t-nyctrains:#111a2e;--m-nyctrains:#8fb4ff;--t-reelmap:#0d2024;--m-reelmap:#74d4da;
-  --t-manuals:#211d0c;--m-manuals:#ffdf3d;--t-power:#0e1f1a;--m-power:#74d3b4;--t-gamenight:#1f1426;--m-gamenight:#d6a6f0}}
-:root[data-theme="dark"]{--bg:#131312;--bg-alt:#1d1c1b;--surface:#181817;--ink:#efedea;--ink-2:#d2cfca;--ink-3:#b0ada7;--rule:#33312e;--link:#efedea;--stage-dark:1;
-  --t-receipts:#1f1b15;--m-receipts:#ff8a80;--t-nyctrains:#111a2e;--m-nyctrains:#8fb4ff;--t-reelmap:#0d2024;--m-reelmap:#74d4da;
-  --t-manuals:#211d0c;--m-manuals:#ffdf3d;--t-power:#0e1f1a;--m-power:#74d3b4;--t-gamenight:#1f1426;--m-gamenight:#d6a6f0}
+:root{--bg:#ffffff;--bg-alt:#eef0f4;--surface:#ffffff;--ink:#0d0f13;--ink-2:#2a2e36;--ink-3:#474d58;--rule:#d5d9e0;--link:#0d0f13;--stage-dark:0;
+  --t-receipts:#ffdde2;--m-receipts:#b0001f;--t-nyctrains:#d6e2ff;--m-nyctrains:#0039a6;--t-reelmap:#c9eef2;--m-reelmap:#006570;
+  --t-manuals:#ffe35c;--m-manuals:#5c4300;--t-power:#c8efd9;--m-power:#00664c;--t-gamenight:#ecd9fb;--m-gamenight:#6a1f94}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
+  --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
+  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff}}
+:root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
+  --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
+  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff}
 .site--receipts,.jump--receipts,:root[data-showing="receipts"] .walk{--tint:var(--t-receipts);--mark:var(--m-receipts)}
 .site--nyctrains,.jump--nyctrains,:root[data-showing="nyctrains"] .walk{--tint:var(--t-nyctrains);--mark:var(--m-nyctrains)}
 .site--reelmap,.jump--reelmap,:root[data-showing="reelmap"] .walk{--tint:var(--t-reelmap);--mark:var(--m-reelmap)}
 .site--manuals,.jump--manuals,:root[data-showing="manuals"] .walk{--tint:var(--t-manuals);--mark:var(--m-manuals)}
 .site--power,.jump--power,:root[data-showing="power"] .walk{--tint:var(--t-power);--mark:var(--m-power)}
 .site--gamenight,.jump--gamenight,:root[data-showing="gamenight"] .walk{--tint:var(--t-gamenight);--mark:var(--m-gamenight)}
+
+/* What the colours of the Policy Receipts blocks mean, in the same order (tools/stage/src/tally.js). */
+.key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:0;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:var(--s2)}
+.key li::before{content:"";width:.75em;height:.75em;background:#14955a}
+.key li:nth-child(2)::before{background:#2563d9}
+.key li:nth-child(3)::before{background:#eb9500}
+.key li:nth-child(4)::before{background:#d81e3a}
+.key li:nth-child(5)::before{background:#68707d}
 
 .intro,.site__words{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
 .site{box-sizing:border-box}
@@ -58,7 +67,7 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .site__words{display:grid;gap:var(--s3);justify-items:start;align-content:center}
 .site__name{margin:0;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
 .site__desc{margin:0;max-width:30ch;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2)}
-.site__fact{margin:0;max-width:40ch;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.site__fact{margin:0;max-width:40ch;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .go{display:inline-flex;align-items:center;min-height:var(--control-h);margin-top:var(--s2);font-size:var(--fs-title3);font-weight:var(--w-strong);color:var(--ink);
   text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.18em;text-underline-offset:.3em}
 .go:hover{color:var(--ink);text-decoration-thickness:.34em}
@@ -84,17 +93,28 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
   .has-stage .site__words{grid-column:1;pointer-events:none}
   .has-stage .site__words>*{pointer-events:auto;max-width:min(24rem,100%)}
   .has-stage .site__name{max-width:min(34rem,100%)}
+  .has-stage .site:first-child{min-height:calc(100svh - var(--above,16rem));padding-block:var(--s5)}
 }
 @media (prefers-reduced-motion:reduce){.walk{transition:none}}
 
-/* The end: the sign-off as large as the name at the top. */
-.nk-foot{border:0;margin-top:0;background:var(--bg)}
-.nk-foot__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s4);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s8) 0 var(--s6)}
-.nk-foot .nk-foot__made{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);min-height:var(--control-h);display:inline-flex;align-items:center}
-@media (min-width:60rem){.nk-foot .nk-foot__made{font-size:var(--fs-title1);line-height:var(--lh-title1)}}
+/* The name, the first words and the first picture are one field of colour, with no bar above it. */
+.home .nk-top{background:var(--t-receipts)}
+.home .intro{width:100%;padding-inline:max(var(--margin),calc((100% - var(--maxw)) / 2));background:var(--t-receipts)}
 
-/* Credits: one quiet section per site with its groups and plain lists. */
-.credit .credit__group{display:grid;gap:var(--s2);margin-top:var(--s2)}
-.credit h3{margin:0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2)}
-.credit ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2)}
-.credit li{color:var(--ink-2);overflow-wrap:anywhere}
+/* The end: every site standing together on the hub's red, then the sign-off as large as the name at the top. */
+:root{--foot:#a8001e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--foot:#4c0310}}
+:root[data-theme="dark"]{--foot:#4c0310}
+.nk-foot{border:0;margin-top:0;background:var(--foot);color:#fff}
+.nk-foot__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s4);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0 var(--s6)}
+.shelf{flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) var(--s2);margin:0 0 var(--s6);padding:0;list-style:none}
+.shelf__one{display:grid;justify-items:center;gap:var(--s2);min-height:var(--control-h);color:#fff;text-decoration:none;text-align:center;font-size:var(--fs-sub)}
+.shelf__one img{width:100%;height:auto}
+.shelf__one:hover span{text-decoration:underline}
+@media (min-width:60rem){.shelf{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.nk-foot a{color:#fff}
+.nk-foot .shelf__one:focus-visible,.nk-foot a:focus-visible{outline:var(--nk-ix-ring) #fff}
+body.home{--page-bottom:0px}
+.home main{padding-bottom:0}
+.nk-foot .nk-foot__made{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);min-height:var(--control-h);display:inline-flex;align-items:center}
+@media (min-width:60rem){.nk-foot .nk-foot__made{font-size:var(--fs-display);line-height:var(--lh-display)}}
