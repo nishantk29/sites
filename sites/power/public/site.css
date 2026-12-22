@@ -34,9 +34,7 @@
 .nk-top__name{font-family:"Geist",system-ui,sans-serif;font-weight:700}
 /* One gap above the footer (the body's), not the page's, the footer's and the body's stacked up. */
 .nk-textpage{padding-bottom:0}
-.nk-foot{margin-top:0;border-top-color:var(--rule)}
 /* The sign-off in the site's own face here (the games keep the serif). */
-.nk-foot .nk-foot__made{font-family:var(--font);font-size:var(--fs-sub);font-weight:600}
 
 .page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--s4)}
 .page>main{display:grid;gap:var(--section-gap);min-width:0}
@@ -140,6 +138,14 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
   .plant:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
   .plant:nth-child(even) .plant__pic{order:2}
   .plant__name{font-size:var(--fs-display);line-height:var(--lh-display)}
+}
+
+@media (min-width:900px){
+  .dash.home>.dash__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);align-content:end}
+  .home .dash__head>*{grid-column:2;max-width:none}
+  .home .dash__head>.dash__title{grid-column:1;grid-row:1/span 3;align-self:center}
+  .home .plant:first-child{min-height:0;padding-block:var(--s5)}
+  .home .plant:first-child .plant__pic img{max-height:max(14rem,calc(100svh - 27rem))}
 }
 
 /* The calculator: pick a plant by its picture, see it with its price, then change the numbers underneath. */
@@ -302,10 +308,21 @@ main .wnd-chart,main .sol-svg{background:none;border:0;border-radius:0}
 :root[data-theme="dark"]{--brand:#0a2a22}
 
 /* top and foot */
-.nk-top,.nk-foot{background:var(--brand);color:var(--on-brand);--ink:#fff;--ink-2:#e6f3ee;--ink-3:#c4e4d9;--nk-ground-ink:#fff;--link:#fff;--bg:var(--brand)}
+.nk-top,.nk-foot,.dash>.pw-end,.gtp .pw-end{background:var(--brand);color:var(--on-brand);--ink:#fff;--ink-2:#e6f3ee;--ink-3:#c4e4d9;--nk-ground-ink:#fff;--link:#fff;--bg:var(--brand)}
+/* the top is one piece with what is under it: the same colour, no strip and no line, the name large */
 .nk-top{border:0;backdrop-filter:none}
+.nk-top .nk-top__name{font-family:var(--font-display);font-size:var(--fs-title2);font-weight:800}
+body[data-tint] .nk-top{background:var(--tint);color:#0f141b;--ink:#0f141b;--ink-2:#36404d;--ink-3:#576070;--nk-ground-ink:#0f141b;--link:#0f141b;--bg:var(--tint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body[data-tint] .nk-top{color:#eceef1;--ink:#eceef1;--ink-2:#c9ced6;--ink-3:#aab1bc;--nk-ground-ink:#eceef1;--link:#eceef1}}
+:root[data-theme="dark"] body[data-tint] .nk-top{color:#eceef1;--ink:#eceef1;--ink-2:#c9ced6;--ink-3:#aab1bc;--nk-ground-ink:#eceef1;--link:#eceef1}
+/* the close: the seven plants, then the signature large */
 .nk-foot{border:0;margin:0}
+.nk-foot::before{content:"";display:block;width:min(var(--maxw),100% - 2 * var(--margin));margin:var(--s6) auto 0;aspect-ratio:960/300;background:url("/plates/shelf-narrow.webp") center/contain no-repeat}
+@media (min-width:740px){.nk-foot::before{aspect-ratio:1680/150;background-image:url("/plates/shelf-wide.webp")}}
+.nk-foot .nk-foot__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s5);padding-top:var(--s5);padding-bottom:var(--s7)}
 .nk-foot a{color:var(--on-brand)}
+.nk-foot .nk-foot__made{order:-1;flex-basis:100%;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:800}
+@media (min-width:740px){.nk-foot .nk-foot__made{font-size:var(--fs-display);line-height:var(--lh-display)}}
 body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 
 /* pages run edge to edge, so colour can; words keep to the measure */
