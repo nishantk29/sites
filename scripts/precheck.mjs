@@ -47,10 +47,11 @@ const DRIFT = [
   ['meta hostnames (canonical, og:url, og:image)', ['scripts/check-meta-hosts.mjs'], 'point the page\'s canonical, og:url, og:image and twitter:image at the host in its app.json'],
   ['deploy names (unique Worker name and route per app)', ['scripts/check-deploy-names.mjs'], 'give each app its own Worker name and route in wrangler.jsonc; never copy another app\'s'],
   ['requirements ledger (docs/requirements.json)', ['scripts/requirements.mjs', '--check'], 'npm run build-requirements (and fix any problem it lists)'],
-  ['kit copies', ['scripts/sync-kit.mjs', '--check'], 'npm run sync-kit'],
-  ['design-system copies', ['scripts/sync-ds.mjs', '--check'], 'npm run sync-ds'],
-  ['foundation copies', ['scripts/sync-foundation.mjs', '--check'], 'npm run sync-foundation && npm run sync-kit && npm run sync-ds'],
-  ['logo copies', ['scripts/logos.mjs', '--check'], 'npm run sync-logos'],
+  ['kit copies', ['scripts/sync-kit.mjs', '--check'], 'npm run regen   (runs sync-kit and the rest in order)'],
+  ['design-system copies', ['scripts/sync-ds.mjs', '--check'], 'npm run regen   (runs sync-ds and the rest in order)'],
+  ['foundation copies', ['scripts/sync-foundation.mjs', '--check'], 'npm run regen   (foundation, then kit and ds copies)'],
+  ['service workers (shared core and precache lists)', ['scripts/sync-sw.mjs', '--check'], 'npm run regen   (runs sync-sw)'],
+  ['logo copies', ['scripts/logos.mjs', '--check'], 'npm run regen   (runs sync-logos)'],
 ];
 
 function changedFiles(base) {
@@ -116,7 +117,7 @@ async function stamps(apps) {
     if (fixStamps) { console.log(`restamped ${app}/public/sw.js`); continue; }
     writeFileSync(sw, before);
     console.log(`STALE ${app}/public/sw.js`);
-    fail(`${app}: public/sw.js VERSION is stale`, 'npm run precheck -- --fix-stamps   (or npm run sync-kit when a kit copy changed), then commit public/sw.js');
+    fail(`${app}: public/sw.js VERSION is stale`, 'npm run regen   (restamps it; or npm run precheck -- --fix-stamps), then commit public/sw.js');
   }
 }
 

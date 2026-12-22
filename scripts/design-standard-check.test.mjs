@@ -1,7 +1,8 @@
 // Unit tests of the design-standard checker and its exceptions file.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as C from './design-standard-check.mjs';
 
@@ -87,4 +88,15 @@ test('template rules apply only to the games listed in scripts/games-template.js
   const listed = new Set(C.templateGames());
   for (const v of C.checkAll()) if (C.TEMPLATE_RULES.includes(v.rule)) assert.ok(listed.has(v.app), `${v.app} ${v.rule}`);
   for (const app of listed) assert.match(app, /^games\//);
+});
+
+test('sameness rules cover games only: a site may ship its own fonts and root variables, but not load them from Google', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'scope-'));
+  mkdirSync(join(dir, 'public'));
+  writeFileSync(join(dir, 'public', 'a.css'), '@font-face{font-family:"X";src:url(/x.woff2)}\n:root{--mine:1px}\nh1{font-family:"X"}\n');
+  const rules = (app) => C.scanApp(app, join(dir, 'public')).map((v) => v.rule).filter((r) => C.SAMENESS_RULES.includes(r));
+  assert.deepEqual(rules('games/a'), ['own-font', 'forbidden-root-var']);
+  assert.deepEqual(rules('sites/a'), []);
+  writeFileSync(join(dir, 'public', 'index.html'), '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=X">');
+  assert.deepEqual(rules('sites/a'), ['own-font']);
 });
