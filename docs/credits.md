@@ -468,7 +468,7 @@ Reused code, fonts and data:
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 - [Natural Earth 1:110m land (home page map)](https://www.naturalearthdata.com/), Public domain. Files: `map-data.mjs`, `scripts/build-map.mjs`
 
-Historical figures are from the ancient and modern sources linked on each battle page. The mosaic and movements are the site's own work.
+Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work.
 
 ## Manuals
 

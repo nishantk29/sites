@@ -4,7 +4,7 @@ The owner's words: bring history to life, make it fun to learn from, make it bea
 
 ## The picture leads
 
-- The picture fills the first screen, edge to edge. From 900px wide the title and the telling sit over its left side on two plates, and the picture slides right from under them (`--picture-shift` on the stage, read by the player). On a phone the title sits above the picture and the buttons, slider and telling below it, all on the first screen.
+- The picture fills the first screen, edge to edge. From 900px wide the title and the telling sit over its left side on two plates, and the picture slides right from under them (`--picture-shift` on the stage, read by the player). On a phone the title sits above the picture and the buttons, slider and telling below it, all on the first screen. On a phone held sideways the picture takes the left of the screen at full height and stays put, and the title, buttons and telling sit in a column beside it.
 - Everything around the picture is quiet: paper ground, ink text, hairline rules, no cards, no gradients, no shadows on the page. The page's own colours are the shared tokens (`var(--ink)`, `var(--bg)`, `var(--accent)`); only the picture and its plates carry the battle's palette.
 - One standout moment per page: the battle itself. The home page's is the same mosaic, live, swaying slowly and leaning a little towards the pointer. It is scenery, not feedback, and it is a still picture under reduced motion.
 - One primary button per page: "Play the battle" on a battle, "Watch Cannae, 216 BC" on the home page.
@@ -27,7 +27,7 @@ The owner's words: bring history to life, make it fun to learn from, make it bea
 ## Controls
 
 - Buttons and the slider are 52px tall. Play is the only filled button. "Names" and "Follow the action" show their state by turning ink; that is the pressed look, not a second primary.
-- The picture answers to drag (turn), pinch or Ctrl and wheel (zoom), arrow keys, plus and minus, and space. A plain wheel or a one-finger swipe up and down still scrolls the page.
+- The picture answers to drag (turn and tip), pinch or Ctrl and wheel (zoom), arrow keys, plus and minus, and space. It never traps the page: a plain wheel scrolls, and on a phone a swipe up or down the picture scrolls the page while a swipe across turns it.
 - Name tags are small paper labels with a side-coloured edge. Each chapter shows only the units it is about, and tags slide out from under the plates.
 
 ## Home page
