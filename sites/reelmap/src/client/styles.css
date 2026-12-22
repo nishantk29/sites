@@ -56,7 +56,6 @@
   --glass: #f5f6f8;
   --glass-line: #dde1e7;
   --chevron: url('/img/chevron.svg');
-  --sheet-shadow: 0 -8px 40px rgb(20 23 28 / 0.18);
   /* shape and motion */
   --nk-radius: 12px;
   --nk-border-w: 1px;
@@ -88,7 +87,6 @@
     --glass: #0d0f13;
     --glass-line: #252a32;
     --chevron: url('/img/chevron-light.svg');
-    --sheet-shadow: 0 -8px 40px rgb(0 0 0 / 0.5);
   }
 }
 :root[data-theme='dark'] {
@@ -108,7 +106,6 @@
   --glass: #0d0f13;
   --glass-line: #252a32;
   --chevron: url('/img/chevron-light.svg');
-  --sheet-shadow: 0 -8px 40px rgb(0 0 0 / 0.5);
 }
 
 /* ---------- base ---------- */
@@ -445,7 +442,6 @@ kbd {
   border: 1px solid var(--hairline);
   border-radius: var(--r-panel);
   background: var(--surface);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
   animation: settle 160ms var(--ease-out) both;
 }
 .results {
@@ -1258,7 +1254,8 @@ dialog.sheet {
   border-radius: 20px 20px 0 0;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: var(--sheet-shadow);
+  /* no drop shadow anywhere (family rule): the dimmed backdrop and a hairline ring set the sheet apart */
+  box-shadow: 0 0 0 1px var(--hairline);
   overflow: auto;
   overscroll-behavior: contain;
   animation: sheet-up 240ms ease-out both;
