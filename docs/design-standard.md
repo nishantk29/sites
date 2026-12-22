@@ -112,20 +112,20 @@ Every app's logo is a full-bleed tile in the app's own colour (the app's `favico
 
 ## Game colours (transit palette, 2026-12-15)
 
-Each game has one signature colour, picked like a transit map's line colours: bold, flat, saturated, and easy to tell from its neighbours on the hub at one, two and three columns (no two games within four places of each other in hub order share a hue family). The set is our own, not any agency's. One colour sets the hub card (`color` in `app.json`), the logo tile (`favicon.svg`, its `favicon-dark.svg` and PNGs) and `--f-accent` in the game's `styles.css`; change them together, then run `npm run build-registry`, `node scripts/prerender-games.mjs` (in `games/hub`), `npm run sync-logos` and `scripts/make-app-icons.mjs`. The text colour on it (`ink` in `app.json`, `--f-on-accent`) is white or near-black, whichever passes WCAG AA (4.5:1). The colour stays the same in dark mode; every colour stands off the dark ground #1B1A17 by 1.4:1 or more, and on the paper ground the 3px ink outline carries the edge.
+Each game has one signature colour, picked like a transit map's line colours: bold, flat, saturated, and easy to tell from its neighbours on the hub at one, two and three columns (no two games within four places of each other in hub order share a hue family). The set is our own, not any agency's. One colour sets the hub card (`color` in `app.json`), the logo tile (`favicon.svg`, its `favicon-dark.svg` and PNGs) and `--f-accent` in the game's `styles.css`; the hub tile is the source of truth: edit `color`, `ink` and `mark` in `app.json`, then run `npm run build-registry`, `node scripts/prerender-games.mjs` (in `games/hub`), `npm run sync-logos` (writes the favicons, the app-icon SVGs and `--f-accent` / `--f-on-accent`) and `node scripts/make-app-icons.mjs <game>` (the PNGs). `scripts/logo-sync.test.mjs` fails when a game drifts from its tile. A tile too dark to stand off the dark ground is lifted toward white for the dark favicon only (one rule, `darkTile` in `scripts/logos.mjs`); a mark under 3:1 on the tile switches to ink or cream. Text, icons and 2px lines drawn in the accent use `--f-accent-text` (the kit's accent mixed 55% with the ink, 4.5:1 on the page ground); fills use `--f-accent` with `--f-on-accent` on top. The text colour on it (`ink` in `app.json`, `--f-on-accent`) is white or near-black, whichever passes WCAG AA (4.5:1). The colour stays the same in dark mode (a tile under 1.4:1 is lifted for the dark favicon); every colour stands off the dark ground #1B1A17 by 1.4:1 or more, and on the paper ground the 3px ink outline carries the edge.
 
 | Game | Colour | Text on it | Notes |
 |---|---|---|---|
-| Mafia Night | `#A3101D` crimson | white | unchanged; dark-by-design page keeps its gold accent |
-| Quest Night | `#17317E` navy | white | unchanged; in-game gold accent kept |
-| The Gilded Chamber | `#F07A22` orange | `#2A0606` | unchanged; in-game amber `#E39A01` kept |
+| Mafia Night | `#A3101D` crimson | `#FFF4E6` | dark-by-design page; fills are crimson, text/icons/lines use `--f-accent-text` |
+| Quest Night | `#17317E` navy | white | logo synced; in-game gold accent kept (the page ground is the navy), listed in `scripts/logo-sync-known.json` |
+| The Gilded Chamber | `#F07A22` orange | `#2A0606` | synced |
 | The Odd Card | `#0E7C7B` teal | `#FFF7E6` | accent only; table felt keeps its green |
 | Clue Board | `#4F6D8F` steel blue | white |  |
-| Code Breaker | `#FFC20E` yellow | `#1B1A17` | walnut logo tile; only the ring takes the colour |
+| Code Breaker | `#FFC20E` yellow | `#1B1A17` | |
 | Bluff Dice | `#9A5A2B` brown | white | |
 | Last Letter | `#3CC8E6` aqua | `#1B1A17` | |
 | Two Truths | `#8A9A2A` olive | `#1B1A17` |  |
-| Table Questions | `#A77BF0` lavender | `#1B1A17` | dark logo tile; the card on it takes the colour |
+| Table Questions | `#A77BF0` lavender | `#1B1A17` | |
 | Imposter Night | `#D81E78` magenta | white | |
 | Property Deal | `#FF6B4A` coral | `#1B1A17` | |
 | Eights Wild | `#3F36A8` indigo | white |  |
