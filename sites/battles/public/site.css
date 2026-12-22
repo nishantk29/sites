@@ -59,7 +59,8 @@
   .controls > * { margin: 0; }
   .controls__row:first-child { display: flex; }
   .controls__row:first-child .nk-btn { min-width: 5em; padding-inline: var(--s4); }
-  .controls__row:first-child   .stage { --picture-shift: 0.24; }
+  .controls__row:first-child #play { min-width: 9.5em; }
+  .stage { --picture-shift: 0.24; }
 }
 @media (max-height: 559px) { .stage { height: 86svh; min-height: 240px; } }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
