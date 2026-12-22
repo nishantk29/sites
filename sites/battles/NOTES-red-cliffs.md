@@ -33,7 +33,7 @@ The battle of the Red Cliffs (winter of 208) as a moving ink painting, in seven 
 
 ## Checked
 
-- `npm test` in `sites/battles`: 22 pass (12 of them Red Cliffs').
+- `npm test` in `sites/battles`: 26 pass (16 of them Red Cliffs': 12 on the battle's data, 4 that read the built page and hold it to what it must say: the novel's scenes named as fiction, the art note, the uncertain points, eight linked sources).
 - `npm run precheck` at the repo root passes.
 - `test/e2e/red-cliffs.mjs` passes in light and dark: every control at 1280x800 and 390x844, the battle played from
   start to finish, reduced motion (nothing moves while paused), and a browser without WebGL (the chapters still read).
