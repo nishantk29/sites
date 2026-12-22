@@ -1056,7 +1056,7 @@
     },
     {
       "id": "R-119",
-      "rule": "Power has its own look (Source Serif 4 and IBM Plex Sans, thin rules, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
+      "rule": "Power has its own look (Archivo headings and IBM Plex Sans text, thin rules, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
       "check": "sites/power/test/spacing.test.mjs",
