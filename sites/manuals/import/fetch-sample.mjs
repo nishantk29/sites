@@ -10,14 +10,13 @@ const dir = new URL('./sample/', import.meta.url);
 mkdirSync(dir, { recursive: true });
 const save = (name, rows) => writeFileSync(new URL(name, dir), `[\n${rows.map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);
 
-// TEMPORARY: the first run gave every brand the same 30 results. Print what each way of asking returns.
-const base = 'collection:manuals AND -subject:manualzilla';
-for (const q of [`${base} AND title:("Sony")`, `${base} AND title:(Sony)`, `${base} AND title:("Yamaha" OR "Yamaha Corporation")`, ia.query(BRANDS.find((b) => b.name === 'Sony'))]) {
-  for (const sorts of ['downloads desc', '']) {
-    const p = new URLSearchParams({ q, fields: 'identifier,title', count: '100', ...(sorts && { sorts }) });
-    const d = await (await fetch(`https://archive.org/services/search/v1/scrape?${p}`)).json();
-    console.log('DIAG', sorts || '(no sort)', q, '| total', d.total, '|', (d.items ?? []).slice(0, 3).map((x) => x.title).join(' ; '), d.error ?? '');
-  }
+// TEMPORARY: the scrape API gave every brand the same 30 results. Compare it with the other search address.
+for (const who of ['Sony', 'Yamaha']) {
+  const q = `collection:manuals AND title:(${who}) AND -subject:manualzilla`;
+  const scrape = await (await fetch(`https://archive.org/services/search/v1/scrape?${new URLSearchParams({ q, fields: 'identifier,title', count: '1000' })}`)).json();
+  console.log('DIAG scrape1000', who, scrape.total, (scrape.items ?? []).slice(0, 3).map((x) => x.title).join(' ; '));
+  const adv = await (await fetch(`https://archive.org/advancedsearch.php?${new URLSearchParams([['q', q], ['fl[]', 'identifier'], ['fl[]', 'title'], ['sort[]', 'downloads desc'], ['rows', '100'], ['page', '1'], ['output', 'json']])}`)).json();
+  console.log('DIAG advanced', who, adv.response?.numFound, (adv.response?.docs ?? []).slice(0, 3).map((x) => x.title).join(' ; '));
 }
 
 const out = [];
