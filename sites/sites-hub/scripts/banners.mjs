@@ -49,9 +49,12 @@ function nyctrains() {
 // src/shared/watch.ts (manualSteps) and filled in for Netflix in the United Kingdom, any VPN.
 function reelmap() {
   const src = fs.readFileSync('../../sites/reelmap/src/shared/watch.ts', 'utf8');
-  const body = src.slice(src.indexOf('export function manualSteps'), src.indexOf('];', src.indexOf('export function manualSteps')));
+  // The last list manualSteps returns is the normal path: connect, check, then search (the reopen step in between is too long to fit).
+  const body = src.slice(src.indexOf('export function manualSteps'), src.indexOf('export const SYSTEM_VPN_STEPS'));
   const fill = (s) => s.replace(/\$\{app\}/g, 'your VPN app').replace(/\$\{countryName\}/g, 'the UK').replace(/\$\{serviceName\}/g, 'Netflix');
-  const steps = [...body.matchAll(/`([^`]+)`/g)].map((m) => fill(m[1])).filter((s) => !s.includes('${'));
+  const texts = (from) => [...from.matchAll(/`([^`]+)`/g)].map((m) => fill(m[1])).filter((s) => !s.includes('${'));
+  const open = texts(body.match(/const open = .*/)?.[0] ?? '');
+  const steps = [...texts(body.slice(body.lastIndexOf('return ['))), ...open];
   if (steps.length < 3) throw new Error('reelmap steps not found');
   let y = 100;
   const list = steps.slice(0, 3).map((s, i) => {
