@@ -410,6 +410,11 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 /* Trains are drawn on their own canvas; the buttons and the status line stay above it. */
 .mapzoom, .map-live { z-index: 3; }
 .mapzoom { position: absolute; top: var(--s2); right: var(--s2); display: grid; gap: var(--s2); }
+/* A phone on its side: the map is too short for four buttons in a column, so they pair up. */
+@media (max-height: 500px) {
+  .mapzoom { grid-template-columns: repeat(2, auto); }
+  .map-live { right: calc(2 * var(--control-h) + var(--s6)); }
+}
 
 /* ---------- bike share and "Open in…" ---------- */
 .dock-mark { background: var(--st-working); color: var(--accent-ink); }
