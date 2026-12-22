@@ -1134,6 +1134,15 @@
       "check": "sites/battles/test/worker.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-128",
+      "rule": "The Arcade home has a compact head (title, one line, offline badge) instead of the kit hero card, so games show on the first phone screen",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "games/arcade/test/layout.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

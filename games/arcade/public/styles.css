@@ -28,14 +28,18 @@
 .big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
 
 /* ---- Arcade. Phone first: 390px portrait, thumb-reachable controls at the bottom, safe-area insets, dvh. ---- */
-.ar-home{width:100%;margin:0;padding:0 0 var(--f-s7);box-sizing:border-box;display:grid;gap:var(--f-s5)}
-/* the game cards follow the hero directly, so it drops the space the kit keeps above a footer */
-.ar-hero.ar-hero{padding-bottom:0}
+.ar-home{width:100%;margin:0;padding:var(--f-page-top) 0 var(--f-s7);box-sizing:border-box;display:grid;gap:var(--f-s5)}
+.ar-home:focus{outline:none}
+/* the head shares the grid's width, so its title and badge line up with the cards */
+.ar-head,.ar-grid{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto}
+.ar-head{display:grid;justify-items:start;gap:var(--f-s2)}
+.ar-head__title{margin:0;font:700 var(--f-fs-h1)/1.05 var(--f-display-font)}
+.ar-head__tag{margin:0;font-size:var(--f-fs-body);color:var(--f-muted)}
 .ar-status{margin:0;font-size:15px;font-weight:600;padding:var(--f-s2) var(--f-s3);border:2px solid var(--f-ink);border-radius:4px;justify-self:start}
 .ar-status[data-state="ready"]{background:var(--f-accent);color:var(--f-on-accent)}
 .ar-status[data-state="saving"],.ar-status[data-state="none"]{border-style:dashed}
 .ar-update__in{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:var(--f-s2);align-items:center}
-.ar-grid{list-style:none;box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:0;display:grid;gap:var(--f-s4);grid-template-columns:1fr}
+.ar-grid{list-style:none;padding:0;display:grid;gap:var(--f-s4);grid-template-columns:1fr}
 .ar-tile{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:2px solid var(--f-ink);border-radius:4px;background:var(--f-bg);align-content:start}
 .ar-tile__top{display:grid;grid-template-columns:auto 1fr;gap:var(--f-s3);align-items:center}
 .ar-emblem{display:grid;place-items:center;width:64px;height:64px;border:2px solid var(--f-ink);border-radius:4px;background:var(--tile);color:#1B1A17}
