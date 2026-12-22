@@ -14,6 +14,9 @@
 /* The picture is an old sheet of paper; it keeps its own colour in both themes, a little dimmer in the dark one. */
 .stage { background: #e9dfc5; }
 .is-flat.stage { background: #1c1713; }
+/* The note for a browser that cannot draw the painting shows only on that dark ground, so it is light only there. */
+.flat-note { color: #1a1714; }
+.is-flat .flat-note { color: #f1e8d2; }
 .tag { background: #efe6cd; color: #1a1714; border-left: 0; border-top: 3px solid #2c4860; }
 .tag--allies { border-top-color: #a26f38; }
 .k--indigo { background: #2c4860; } .k--ochre { background: #a26f38; } .k--cinnabar { background: #b2371d; }
