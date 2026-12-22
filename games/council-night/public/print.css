@@ -1,7 +1,7 @@
 /* The Gilded Chamber print sheets: the card guide and the printable cards. The page around them is the standard shell
    (family.css); the card faces keep their printed colours and use the kit faces (no fonts of their own). */
 /* the five per-game variables (print.html does not load styles.css) */
-:root{--f-accent:#E39A01;--f-on-accent:#1B1A17;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17}
+:root{--f-accent:#F07A22;--f-on-accent:#2A0606;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17}
 @media screen{body.f-std{background:var(--f-bg)}}
 @page{size:letter;margin:6mm 10mm}
 *{box-sizing:border-box}

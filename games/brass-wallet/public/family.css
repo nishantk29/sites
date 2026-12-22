@@ -28,6 +28,7 @@
   --f-wash:color-mix(in srgb,var(--f-ink) 8%,transparent);
   --f-surface:color-mix(in srgb,var(--f-ink) 5%,var(--f-bg));
   --f-danger-ink:color-mix(in srgb,var(--f-danger) 62%,var(--f-ink));
+  --f-accent-text:color-mix(in srgb,var(--f-accent) 55%,var(--f-ink)); /* the accent as text, an icon or a 2px line on the page ground: pulled toward the ink so a dark accent on a dark page (or a pale one on paper) keeps 4.5:1; fills keep --f-accent with --f-on-accent on top */
 
   /* spacing, 4px base */
   --f-s1:4px; --f-s2:8px; --f-s3:12px; --f-s4:16px; --f-s5:24px; --f-s6:32px; --f-s7:48px; --f-s8:64px; /* = the foundation's --f-space-s1 to s8 */

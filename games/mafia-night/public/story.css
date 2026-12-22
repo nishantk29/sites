@@ -45,29 +45,29 @@
 .st-line.is-next .st-dot{background:var(--f-bg);border:3px solid var(--f-muted);box-shadow:0 0 0 3px var(--f-bg)}
 .st-tick{display:inline-flex}.st-tick .ui-ico{width:18px;height:18px}
 .st-rail .st-card{position:relative;list-style:none;margin:var(--f-s2) 0 var(--f-s5);padding:var(--f-s2) 0 0;border:0;background:none;box-shadow:none}
-.st-card .st-dot.is-now{left:-39px;top:2px;margin-top:0;width:24px;height:24px;background:var(--f-accent);box-shadow:0 0 0 3px var(--f-bg),0 0 0 6px var(--f-accent)}
+.st-card .st-dot.is-now{left:-39px;top:2px;margin-top:0;width:24px;height:24px;background:var(--f-accent-text);box-shadow:0 0 0 3px var(--f-bg),0 0 0 6px var(--f-accent-text)}
 /* the thin line between the current step and what comes next (decorative) */
 .st-rail .st-card + .st-line.is-next{margin-top:var(--f-s2)}
 .st-rail .st-card + .st-line.is-next::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * var(--f-s3));border-top:1px solid var(--f-line)}
-.st-kicker{margin:0 0 var(--f-s2);color:var(--f-accent);font:600 1.0625rem/1.2 var(--f-ui-font)}
+.st-kicker{margin:0 0 var(--f-s2);color:var(--f-accent-text);font:600 1.0625rem/1.2 var(--f-ui-font)}
 .st-say{margin:0 0 var(--f-s4);font-family:var(--f-display-font);font-weight:400;font-size:clamp(1.65rem,8.2vw,2.25rem);line-height:1.12;letter-spacing:.01em;color:var(--f-ink);text-transform:none;text-wrap:balance}
 .st-say b{font:inherit;font-weight:400}
 .st-todo{margin:0 0 var(--f-s2);font-size:1.0625rem;color:var(--f-ink)}
 .st-dead,.st-then{margin:0 0 var(--f-s3);font-size:1rem;color:var(--f-muted)}
 .st-then{margin-top:var(--f-s4)}
 .st-card .meta{margin:var(--f-s2) 0 0}
-.st-peek{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--f-s2);color:var(--f-accent)}
+.st-peek{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--f-s2);color:var(--f-accent-text)}
 .story-prep{margin:var(--f-s2) 0 var(--f-s3)}
 
 /* player tokens: stamped discs, name below */
 .st-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--f-s3) var(--f-s2);margin:var(--f-s3) 0 0}
 .st-tok{display:grid;justify-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--f-ink);font:400 1rem/1.2 var(--f-ui-font)}
-.st-tok:focus-visible{outline:2px solid var(--f-accent);outline-offset:2px;border-radius:var(--f-r-inset)}
+.st-tok:focus-visible{outline:2px solid var(--f-accent-text);outline-offset:2px;border-radius:var(--f-r-inset)}
 .st-disc{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:var(--f-r-round);background:#2a221b;box-shadow:inset 0 0 0 2px #5a4b3a,inset 0 -2px 0 rgba(0,0,0,.3);font-weight:600;font-size:1.0625rem}
 .st-disc::before{content:attr(data-i)}
 .st-disc.is-x{background:none}.st-disc.is-x::before{content:none}.st-disc .ui-ico{width:22px;height:22px}
-.st-tok[aria-pressed="true"] .st-disc{box-shadow:inset 0 0 0 3px var(--f-accent)}
-.st-tok[aria-pressed="true"] .st-disc::after{content:"";position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:var(--f-r-round);background:var(--f-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.8' fill='none' stroke='%231B1410' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.st-tok[aria-pressed="true"] .st-disc{box-shadow:inset 0 0 0 3px var(--f-accent-text)}
+.st-tok[aria-pressed="true"] .st-disc::after{content:"";position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:var(--f-r-round);background:var(--f-accent-text) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.8' fill='none' stroke='%231B1410' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
 .st-nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st-tok.is-none .st-nm{color:var(--f-muted)}
 @media (max-width:360px){.st-pick{grid-template-columns:repeat(3,1fr)}}

@@ -409,7 +409,7 @@ html[data-screen="1"] .round{width:min(100%,620px)}
    --f-wash, --f-danger-ink). Dark follows the system scheme unless the sun/moon icon in the top bar set it by hand
    (html[data-theme="light" | "dark"], shared script). Every text pair is at least 4.5:1 in both (scripts/contrast.mjs). */
 :root{
-  --f-accent:#E39A01; --f-on-accent:#1B1A17; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#F4EFE6; --f-ink:#1B1A17;
+  --f-accent:#F07A22; --f-on-accent:#2A0606; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#F4EFE6; --f-ink:#1B1A17;
 }
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){
