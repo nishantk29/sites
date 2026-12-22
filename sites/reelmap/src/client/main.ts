@@ -3,50 +3,16 @@ import { getMode, init, onModeChange } from './api';
 import { clear, h } from './dom';
 import { icon } from './icons';
 import { parse, start, type Route } from './router';
-import { openServicesSheet } from './services-sheet';
-import { openSettingsSheet } from './settings-sheet';
-import type { Sheet } from './sheet';
-import { hideTooltip } from './tooltip';
 import { renderHome } from './views/home';
 import { renderTitle } from './views/title';
 import { renderNotFound } from './views/notfound';
 import { renderAbout } from './views/about';
+import { renderSettings } from './views/settings';
 
 const main = document.getElementById('main')!;
-const masthead = document.getElementById('masthead')!;
 const banner = document.getElementById('banner')!;
 
 let cleanup: (() => void) | void;
-
-/* ---------- shell ---------- */
-
-/** A preferences button (in the bar under the shared top bar) that opens a sheet and reports it with aria-expanded while the sheet is open. */
-function sheetButton(testid: string, iconName: 'list' | 'sliders', label: string, open: () => Sheet): HTMLButtonElement {
-  const btn = h(
-    'button',
-    { class: 'nk-btn nk-btn--secondary nav-btn', type: 'button', 'data-testid': testid, 'aria-haspopup': 'dialog', 'aria-expanded': 'false' },
-    icon(iconName),
-    h('span', { class: 'nav-label' }, label),
-  );
-  btn.addEventListener('click', () => {
-    btn.setAttribute('aria-expanded', 'true');
-    open().el.addEventListener('close', () => btn.setAttribute('aria-expanded', 'false'));
-  });
-  return btn;
-}
-
-function renderMasthead(): void {
-  const nav = h(
-    'nav',
-    { class: 'masthead-nav', 'aria-label': 'Preferences' },
-    sheetButton('open-services', 'list', 'My services', () => openServicesSheet()),
-    sheetButton('open-settings', 'sliders', 'My VPN', () => openSettingsSheet()),
-  );
-  clear(
-    masthead,
-    h('div', { class: 'wrap prefs-row' }, nav),
-  );
-}
 
 function renderBanner(): void {
   if (getMode() !== 'preview') {
@@ -68,25 +34,32 @@ function renderBanner(): void {
 /* ---------- routing ---------- */
 
 const TITLES: Record<Route['name'], string> = {
-  home: 'Reelmap: where is it streaming?',
+  home: 'Reelmap: watch any show with your own subscription',
   search: 'Search results · Reelmap',
   title: 'Reelmap',
   about: 'How it works · Reelmap',
+  settings: 'Settings · Reelmap',
   notfound: 'Page not found · Reelmap',
 };
+
+const CURRENT: Partial<Record<Route['name'], string>> = { about: '/about', settings: '/settings' };
 
 let firstRender = true;
 function render(): void {
   cleanup?.();
-  hideTooltip();
   const route = parse(location);
   document.title = TITLES[route.name];
   document.body.dataset.route = route.name;
+  for (const a of document.querySelectorAll('.nk-top__icon-link')) {
+    if (a.getAttribute('href') === CURRENT[route.name]) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
   main.replaceChildren();
   main.className = '';
   if (route.name === 'title') cleanup = renderTitle(main, route.type, route.id);
   else if (route.name === 'notfound') cleanup = renderNotFound(main);
   else if (route.name === 'about') cleanup = renderAbout(main);
+  else if (route.name === 'settings') cleanup = renderSettings(main);
   else cleanup = renderHome(main, route);
   if (!firstRender) {
     window.scrollTo(0, 0);
@@ -111,7 +84,6 @@ document.addEventListener('keydown', (e) => {
 
 /* ---------- boot ---------- */
 
-renderMasthead();
 onModeChange(renderBanner);
 void init().then(() => {
   renderBanner();

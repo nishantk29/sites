@@ -2,7 +2,7 @@
   "name": "reelmap",
   "version": "1.0.0",
   "private": true,
-  "description": "Find which countries and streaming services carry any movie or show.",
+  "description": "Watch any show with the subscriptions and VPN you already have.",
   "license": "MIT",
   "author": "Hate the Spurs",
   "type": "module",
@@ -13,12 +13,13 @@
     "serve": "node scripts/serve.mjs",
     "test": "vitest run",
     "e2e": "playwright test",
-    "screenshots": "playwright test --config playwright.screenshots.config.ts",
+    "screenshots": "npm run -s build && node scripts/shots.mjs docs/screenshots 390,1280",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
     "lint": "npm run typecheck && node scripts/lint.mjs",
     "test:quick": "npm run lint && vitest run",
     "test:e2e": "playwright test",
     "check": "node scripts/guard.mjs",
+    "check:links": "node scripts/check-service-links.mjs",
     "fuzz": "vitest run --sequence.shuffle"
   },
   "devDependencies": {

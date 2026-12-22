@@ -1,0 +1,8 @@
+{
+  "name": "battles",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ten famous battles as moving works of art, each drawn in the art of its own place and time.",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
