@@ -16,7 +16,7 @@ export const CHAPTERS = [
   { t: 46, title: 'Huang Gai sets out', focus: ['fireShips', 'caoFleet'], text: 'Huang Gai fills ten warships with dry reeds and firewood, pours oil over them and hides the load under cloths and banners. A strong wind is blowing from the south-east. In the middle of the river the ships raise sail, and Cao Cao’s men come out to watch, pointing and saying that Huang Gai is surrendering.' },
   { t: 60, title: 'Fire on the water', focus: ['fireShips', 'caoFleet', 'caoArmy'], text: 'Close to the north bank the crews set the ships alight and get away in small boats tied behind. The wind drives the burning ships into the moored fleet. The fire spreads along it and on into the camps on shore.' },
   { t: 74, title: 'Zhou Yu crosses', focus: ['zhouFleet', 'caoArmy'], text: 'Zhou Yu follows with his light troops, drums beating, and Cao Cao’s army breaks. Men and horses burn or drown in great numbers. Cao Cao burns the ships he has left and orders a retreat.' },
-  { t: 87, title: 'The road to Huarong', focus: ['caoArmy', 'caoHorse', 'liuBei', 'zhouFleet'], text: 'Cao Cao’s men walk west through marshland towards Jiangling. The weakest are made to carry bundles of grass to fill the mud so the horsemen can pass, and many are trampled. Liu Bei and Zhou Yu follow by land and water. Sun Quan’s biography says more than half of Cao Cao’s soldiers died of hunger and sickness.' },
+  { t: 87, title: 'The road to Huarong', focus: ['caoArmy', 'liuBei', 'zhouFleet'], text: 'Cao Cao’s men walk west through marshland towards Jiangling. The weakest are made to carry bundles of grass to fill the mud so the horsemen can pass, and many are trampled. Liu Bei and Zhou Yu follow by land and water. Sun Quan’s biography says more than half of Cao Cao’s soldiers died of hunger and sickness.' },
 ];
 
 // side: cao | allies. kind picks how the art draws a figure.
@@ -28,15 +28,15 @@ export const UNITS = [
   { id: 'caoArmy', side: 'cao', kind: 'foot', figures: 90, label: 'Cao Cao’s army', who: 'Cao Cao', tag: [0, -9], keys: [
     { t: 0, x: -40, z: -27, w: 34, d: 10 }, { t: 20, x: -22, z: -26, w: 50, d: 11 }, { t: 30, x: -2, z: -26, w: 92, d: 12 },
     { t: 64 }, { t: 72, wild: 0.8, alive: 0.88 }, { t: 80, x: -20, z: -34, w: 64, d: 16, wild: 1, alive: 0.74 },
-    { t: 90, x: -44, z: -48, w: 34, d: 12, alive: 0.58 }, { t: 100, x: -58, z: -60, w: 20, d: 10, alive: 0.46 } ] },
+    { t: 90, x: -40, z: -46, w: 36, d: 9, a: 18, wild: 0.6, alive: 0.58 }, { t: 100, x: -49, z: -54.5, w: 36, d: 3, a: 37, b: 2.5, wild: 0.12, alive: 0.46 } ] },
   { id: 'caoHorse', side: 'cao', kind: 'horse', figures: 20, label: 'Northern horsemen', tag: [8, -6], keys: [
     { t: 0, x: -48, z: -42, w: 14, d: 8 }, { t: 20, x: -8, z: -42, w: 18, d: 8 }, { t: 30, x: 26, z: -42, w: 24, d: 7 },
     { t: 66 }, { t: 76, x: 4, z: -45, wild: 0.7, alive: 0.9 }, { t: 88, x: -40, z: -56, w: 20, d: 8, alive: 0.75 },
-    { t: 100, x: -62, z: -66, w: 14, d: 6, alive: 0.7 } ] },
+    { t: 100, x: -66, z: -67, w: 10, d: 3, a: 37, wild: 0.2, alive: 0.7 } ] },
   { id: 'zhouFleet', side: 'allies', kind: 'warship', figures: 30, label: 'Zhou Yu’s fleet', who: 'Zhou Yu and Cheng Pu', tag: [10, 5], keys: [
     { t: 0, x: 42, z: 3, w: 22, d: 11 }, { t: 14, x: 20, z: 3, w: 26, d: 11 }, { t: 20, x: 9, z: 2, wild: 0.4, alive: 0.98 },
     { t: 30, x: 16, z: 10.5, w: 46, d: 3.6, wild: 0, alive: 0.97 }, { t: 66 }, { t: 75, x: 8, z: -2, w: 48, d: 6, wild: 0.2 },
-    { t: 83, x: 0, z: -8.5, w: 60, d: 4, alive: 0.94 }, { t: 100, x: -12, z: -9, wild: 0 } ] },
+    { t: 83, x: 0, z: -8.5, w: 60, d: 4, alive: 0.94 }, { t: 100, x: -30, z: -9, w: 50, wild: 0 } ] },
   { id: 'fireShips', side: 'allies', kind: 'fireship', figures: 10, label: 'Fire ships', who: 'Huang Gai', tag: [-8, 5], keys: [
     { t: 0, x: 38, z: 9, w: 10, d: 3 }, { t: 14, x: 12, z: 9 }, { t: 30, x: -16, z: 10.8, w: 18, d: 2.4 }, { t: 46 },
     { t: 53, x: -12, z: 2, w: 22, d: 3 }, { t: 60, x: -8, z: -4, w: 26 }, { t: 64, x: -6, z: -7.6, w: 34, d: 2 },
@@ -44,5 +44,5 @@ export const UNITS = [
   { id: 'liuBei', side: 'allies', kind: 'foot', figures: 20, label: 'Liu Bei’s troops', who: 'Liu Bei and Liu Qi', tag: [-1, -1], keys: [
     { t: 0, x: 50, z: 17.2, w: 14, d: 2.6 }, { t: 72 },
     { t: 80, x: 40, z: 3, w: 20, d: 7 }, { t: 86, x: 26, z: -18, w: 22, d: 7 }, { t: 93, x: -4, z: -30, w: 26, d: 8, alive: 0.97 },
-    { t: 100, x: -30, z: -42 } ] },
+    { t: 100, x: -23, z: -37.5, w: 20, d: 6, a: 30 } ] },
 ];

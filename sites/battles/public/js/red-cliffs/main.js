@@ -15,4 +15,12 @@ const shots = [
 ];
 const whole = { x: 0, z: -4, dist: 232, yaw: 0, pitch: 1.05 };
 
+// A phone shows a picture about as tall as it is wide. The last shot there looks up the road to Huarong from over
+// the river, so the fleet, the smoking bank, the column and the far ranges stand one above the other on the sheet.
+const wideEnd = shots[6], tallEnd = { x: -48, z: -44, dist: 118, yaw: 0.45, pitch: 0.55 };
+const field = document.getElementById('field');
+const fit = () => { shots[6] = field.clientWidth < field.clientHeight * 1.3 ? tallEnd : wideEnd; };
+fit();
+addEventListener('resize', fit);
+
 window.battle = mountPlayer({ battle, art, shots, whole, seed: 208 });

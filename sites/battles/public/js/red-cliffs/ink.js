@@ -126,6 +126,9 @@ function layScenery(cells) {
   const tree = (x, z, kinds, big = 1) => { const tall = (4.6 + rand() * 2.4) * big; add('tree', x, z, tall * 0.873, tall, 0.8 + rand() * 0.2, { v: kinds[Math.floor(rand() * kinds.length)] }); };
   for (let i = 0; i < 7; i++) add('farHill', -120 + i * 40 + rand() * 14, -92 - rand() * 12, 62, 17.7, 0.8);
   for (let i = 0; i < 4; i++) add('hill', -84 + i * 52 + rand() * 20, -76 - rand() * 6, 26, 15.5, 0.6);
+  // The ranges carry on to the west, where the road to Huarong leads. Laid with their own numbers so nothing else moves.
+  [[-168, -84], [-212, -66], [-150, -40], [-196, -22]].forEach(([x, z], i) => out.push({ cell: cells.farHill[i % cells.farHill.length], x, z, w: 62, h: 17.7, alpha: 0.8, flip: i % 2 === 0 }));
+  [[-112, -66], [-128, -38]].forEach(([x, z], i) => out.push({ cell: cells.hill[i % cells.hill.length], x, z, w: 26, h: 15.5, alpha: 0.6, flip: i % 2 === 1 }));
   // The south bank: the Red Cliffs on the water, and behind them range after range.
   for (let i = 0; i < 6; i++) add('cliff', -16 + i * 9.6 + rand() * 2, 22.5 + (i % 2) * 2.2 + rand(), 19 + rand() * 3, 9.6 + rand() * 1.2);
   // Ground kept clear for the title written on the painting.
@@ -156,7 +159,14 @@ function layScenery(cells) {
     const col = i % 20, row = Math.floor(i / 20), x = -47 + col * 4.9 + rand() * 2.4, z = -20 - row * 8.5 - rand() * 3.4;
     add('tent', x, z, 4.3, 3.45, 1, { tent: 67 + Math.abs(x + 6) * 0.16 + row * 4.5 + rand() * 4, luck: rand(), phase: rand() * 6.283 });
   }
-  return out;
+  // The road to Huarong is kept clear of trees, so the column that ends the battle on it can be seen.
+  // Taken out afterwards, so that everything else stays where it was.
+  const road = [-32, -42, -72, -71], rx = road[2] - road[0], rz = road[3] - road[1];
+  const onRoad = (s) => {
+    const u = Math.min(1, Math.max(0, ((s.x - road[0]) * rx + (s.z - road[1]) * rz) / (rx * rx + rz * rz)));
+    return Math.hypot(s.x - road[0] - rx * u, s.z - road[1] - rz * u) < 5.5;
+  };
+  return out.filter((s) => !(cells.tree.includes(s.cell) && onRoad(s)));
 }
 
 export function create(canvas, army) {
@@ -229,6 +239,16 @@ export function create(canvas, army) {
     put(cells.ember[0], x + WIND[0] * spark * 9 + Math.sin(f.phase * 9 + spark * 9), 3 + spark * 8, z + WIND[1] * spark * 9, 0.5, 0.5, (1 - spark) * strength, 0, false, glow);
   }
 
+  // Long after the flames a wreck still smoulders: a thin thread of smoke that leans with the wind.
+  function smoulder(x, z, since, f, i) {
+    const strength = smooth(Math.min(1, Math.max(0, since / 6)));
+    if (strength <= 0) return;
+    for (let k = 0; k < 3; k++) {
+      const age = (clockNow * 0.05 + f.luck + k / 3) % 1, reach = age * 18;
+      put(pick('smoke', i + k), x + WIND[0] * reach + Math.sin(f.phase + age * 4) * 0.8, 2 + age * 9, z + WIND[1] * reach, 3 + age * 9, 3 + age * 9, Math.sin(Math.PI * age) * 0.3 * strength, f.phase + age, false, 1, 1);
+    }
+  }
+
   // By lamplight everything on the sheet is dimmer except the fire, which keeps its own light.
   let clockNow = 0, glow = 1;
   const SHIPS = { caoShip: [6.7, 5.45], caoBoat: [4.7, 2.9], alliedShip: [5, 5.2], alliedBoat: [4.3, 2.75], fireShip: [5.1, 4.95], fireShipSail: [5.1, 4.95] };
@@ -273,8 +293,9 @@ export function create(canvas, army) {
             const whole = 1 - smooth(Math.min(1, gone * 2.4)), lean = f.jx > 0 ? 1 : -1;
             put(cells[name][v], x, lift, z, w * big, h * big, whole * tone, gone * 0.5 * lean, faceLeft, 1 - gone * 0.6);
             // The wreck stays a while as dry strokes, then thins away.
-            put(pick('hulk', i), x, lift * 0.6, z, w * 0.95, w * 0.56, (1 - whole) * (0.9 - gone * 0.5) * (1 - 0.8 * smooth(Math.min(1, Math.max(0, (t - f.falls - 9) / 30)))), lean * 0.1, faceLeft);
+            put(pick('hulk', i), x, lift * 0.6, z, w * 0.95, w * 0.56, (1 - whole) * (0.9 - gone * 0.4) * (1 - 0.45 * smooth(Math.min(1, Math.max(0, (t - f.falls - 9) / 30)))), lean * 0.1, faceLeft);
             if (t > LIT) burn(x, z, t - f.falls + 2.5, unit.kind === 'fireship' ? 7 : 11, h * 1.35 + 1.5, f, i, i % 2 === 0);
+            if (i % 7 === 0) smoulder(x, z, t - f.falls - 8, f, i);
             return;
           }
           put(cells[name][v], x, lift, z, w * big, h * big, tone, rock * 0.028, unit.kind === 'fireship' && t > LOADED ? false : faceLeft);

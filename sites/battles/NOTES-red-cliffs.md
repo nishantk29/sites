@@ -30,10 +30,15 @@ The battle of the Red Cliffs (winter of 208) as a moving ink painting, in seven 
   page and the names on the painting. Its file holds nine characters. It has simplified forms only, and the page says so.
 - The side notes are taller than most screens, so on this page they scroll with the reading instead of staying put.
 - Liu Bei's place before the fire is a guess (the page says so). He stands on the south shore, downstream of Zhou Yu.
+- The ending: Cao Cao's men form a long column on the road to Huarong (kept clear of trees), Liu Bei follows by land
+  and Zhou Yu's fleet moves upstream along the burnt bank, where a few wrecks still smoulder. A picture about as tall as
+  it is wide (a phone, a tablet held upright) gets its own last shot (`tallEnd` in `main.js`): it looks up the road from
+  over the river, so fleet, bank, column and far ranges stand one above the other. Wide pictures keep the shot that
+  shows the Huarong name. The order of march is not recorded; the column is a picture of the retreat, not a record.
 
 ## Checked
 
-- `npm test` in `sites/battles`: 26 pass (16 of them Red Cliffs': 12 on the battle's data, 4 that read the built page and hold it to what it must say: the novel's scenes named as fiction, the art note, the uncertain points, eight linked sources).
+- `npm test` in `sites/battles`: 28 pass (17 of them Red Cliffs': 13 on the battle's data, 4 that read the built page and hold it to what it must say: the novel's scenes named as fiction, the art note, the points historians disagree about, eight linked sources).
 - `npm run precheck` at the repo root passes.
 - `test/e2e/red-cliffs.mjs` passes in light and dark: every control at 1280x800 and 390x844, the battle played from
   start to finish, reduced motion (nothing moves while paused), and a browser without WebGL (the chapters still read).

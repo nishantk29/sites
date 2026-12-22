@@ -96,6 +96,13 @@ test('the retreat ends in the north-west, towards Huarong, with the allies behin
   assert.ok(liu.z > army1.z && liu.z < north(liu.x), 'Liu Bei follows on the north bank');
 });
 
+test('the battle closes on a column marching up the road to Huarong, with the allied fleet following upstream', () => {
+  const army = at('caoArmy', DURATION), fleet = at('zhouFleet', DURATION), crossed = at('zhouFleet', 83);
+  assert.ok(army.w > army.d * 8 && army.a > 20 && army.a < 60, 'a long thin column, turned to the north-west');
+  assert.ok(army.wild < 0.3, 'marching, no longer scattered');
+  assert.ok(fleet.x < crossed.x - 20 && fleet.z < RIVER.mid(fleet.x), 'the fleet has moved upstream along the north bank');
+});
+
 test('the same moment always looks the same', () => {
   assert.deepEqual(buildArmy(UNITS, 208), buildArmy(UNITS, 208));
 });
@@ -120,7 +127,7 @@ test('the page says the ink style is far later than the battle', () => {
 });
 
 test('the page says what is uncertain, marks its guess, and links its sources', () => {
-  const doubt = section('What is uncertain');
+  const doubt = section('What historians disagree about');
   for (const point of ['Where it happened', 'What decided it', 'How many fire ships', 'The dead']) assert.ok(doubt.includes(point), point);
   assert.match(doubt, /is a guess/);
   const links = section('Sources').match(/<a href="https:\/\/[^"]+"/g) || [];
