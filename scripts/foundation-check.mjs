@@ -225,7 +225,7 @@ function walk(dir, out = []) {
 }
 
 // public/vendor/ holds third-party libraries shipped as they are (MapLibre); they are not checked against our type or control rules.
-const KIT_COPY = /^(public\/)?(family\.css|signature\.css|ds\/|rooms\/|vendor\/|fonts\/|js\/home\.js|js\/play\.js)/;
+const KIT_COPY = /^(public\/)?(family\.css|signature\.css|table\.css|ds\/|rooms\/|vendor\/|fonts\/|js\/home\.js|js\/play\.js)/;
 
 // Every foundation violation in one app, as [{ app, rule, note: file }] (one entry per file and rule).
 export function scanFoundation(app, root = ROOT) {

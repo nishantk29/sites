@@ -11,3 +11,10 @@ Choices made on purpose (read before changing the UI):
 - Pass the phone: a curtain appears before every human turn and shows no cards.
 - Every pane and button sits inside the screen's 16px side inset on phones.
 - Controls 52px, taps 44px, type 15/17/20/22/28/40/64, no resting shadow, one primary button per screen.
+
+## The table look (draft, 2026-12-22)
+
+The first game on the next family look (`packages/game-kit/table.css`, linked after `family.css`): one deep colour fills
+the page (felt green, darker in dark mode), the game's own pieces are the picture (`node tools/art.mjs` draws
+`public/art/table.webp`), and nothing sits in a box. One solid button; other ways in are words. Cards are paper in both
+shades. Owner, 2026-12-22: games stay one family, with a new and less boxy shared look.
