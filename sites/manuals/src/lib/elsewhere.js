@@ -8,6 +8,7 @@ const SITES = [
   { name: 'ManualsLib', home: 'https://www.manualslib.com/' },
   { name: 'HiFi Engine', home: 'https://www.hifiengine.com/library.shtml' },
   { name: 'Notice Facile', home: 'https://www.notice-facile.com/en' },
+  { name: 'RepairWiki', home: 'https://repair.wiki/' },
 ];
 
 export function elsewhere(q = '') {
