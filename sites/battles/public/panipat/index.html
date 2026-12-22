@@ -52,27 +52,28 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <p class="flat-note">This browser cannot draw the moving painting. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 7</p>
   <h2 id="title">A wall of carts</h2>
+  <p class="chapter__count" id="phase">1 of 7</p>
   <p id="text">Babur has waited here for a week. The town of Panipat guards his right. In front, about 700 carts are tied together with rawhide ropes.</p>
 </section>
 <div class="controls">
   <div class="controls__row">
-    <button type="button" class="nk-btn" id="prev">Back</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="prev">Back</button>
     <button type="button" class="nk-btn nk-btn--primary" id="play">Play the battle</button>
-    <button type="button" class="nk-btn" id="next">Next</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="next">Next</button>
   </div>
   <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="100" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
     <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
-    <button type="button" class="nk-btn" id="follow" aria-pressed="true">Follow the action</button>
-    <button type="button" class="nk-btn" id="closer">Closer</button>
-    <button type="button" class="nk-btn" id="farther">Farther</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="farther">Farther</button>
   </div>
 </div>
 </div>
 <div class="prose">
+<aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">100</span> soldiers. North is at the top of the page, so Babur starts above, behind his carts, and the Sultan comes up from below. A figure lying on its side, left in grey ink without its colours, has fallen. The fallen stay where they fell.</p>
 <ul class="key">
@@ -94,6 +95,11 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   </tbody>
 </table></div>
 <p>The picture shows about 13,000 men for Babur and about 43,000 for the Sultan, and nearly 20,000 of the Sultan’s men dead.</p>
+</aside>
+<div class="prose__main">
+<h2>What happened next</h2>
+<p>Babur was in Delhi three days later and in Agra within two weeks. He did not treat the campaign as a raid and go home to Kabul. He stayed, and the kingdom he founded is the one now called the Mughal Empire.</p>
+<p>It was not yet safe. In 1527 he beat a league of Rajput rulers led by Rana Sanga of Mewar at Khanua, and in 1529 the Afghans and the Sultan of Bengal on the river Ghaghara. He died in 1530. His son Humayun lost the kingdom to the Afghan leader Sher Shah in 1540 and won it back in 1555. Under Babur’s grandson Akbar it became one of the great states of its age, and it lasted, at least in name, until 1857.</p>
 <h2>Whose story this is</h2>
 <p>Nearly everything known about the day comes from one man: Babur, who won it and wrote it down in his memoir. He is an unusually frank writer. He records a night raid that failed and admits that his own men were afraid. But it is still the winner’s account. He praises his own plan, calls the young Sultan unskilled, and had every reason to make the army he beat sound large.</p>
 <p>Nothing written at the time survives from the Sultan’s side. The Afghan histories that tell it were written decades later, under the rule of Babur’s descendants. So Ibrahim Lodi’s army is shown here mostly as Babur saw it, from the other side of the carts.</p>
@@ -114,13 +120,14 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <ul>
   <li><a href="https://www.gutenberg.org/ebooks/44608">Babur, the Baburnama, translated by Annette Beveridge (1922)</a>, the events of the year 932. The main source, and one side’s.</li>
   <li>Babur, the Baburnama, translated by Wheeler Thackston (1996). The modern translation, which differs in places.</li>
-  <li><a href="https://www.britannica.com/event/First-Battle-of-Panipat-1526">Encyclopaedia Britannica, First Battle of Panipat</a>.</li>
+  <li><a href="https://www.britannica.com/event/First-Battle-of-Panipat-1526">Encyclopaedia Britannica, First Battle of Panipat</a>, and its life of <a href="https://www.britannica.com/biography/Babur">Babur</a>, for what followed.</li>
   <li><a href="https://panipat.gov.in/first-battle">Panipat district, First Battle of Panipat</a>, for modern estimates of the armies.</li>
   <li><a href="https://www.metmuseum.org/essays/the-art-of-the-mughals-before-1600">The Metropolitan Museum of Art, The Art of the Mughals before 1600</a>.</li>
   <li><a href="https://www.vam.ac.uk/articles/the-arts-of-the-mughal-empire">Victoria and Albert Museum, The arts of the Mughal Empire</a>, on the translation of 1589 and the illustrated copies.</li>
   <li><a href="https://searcharchives.bl.uk/catalog/032-002800042">British Library, manuscript Or 3714</a>, an illustrated copy of the memoir finished about 1590 to 1593.</li>
   <li><a href="https://asia.si.edu/explore-art-culture/collections/collections-areas/southasian-himalayan/discovering-babur/writing-my-truth-the-mughal-emperor-babur/making-the-baburnama">Smithsonian National Museum of Asian Art, Making the Baburnama</a>.</li>
 </ul>
+</div>
 </div>
 </main>
 <script type="module" src="/js/panipat/main.js"></script>

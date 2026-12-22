@@ -14,7 +14,7 @@ export const CHAPTERS = [
   { t: 42, title: 'Round both ends', text: 'Babur’s two flanking parties ride round the ends of the Sultan’s army and shoot arrows into its rear. His wings move out and attack. On the left, a troop with an elephant is driven back by arrows.', focus: ['flankRight', 'flankLeft', 'right', 'left', 'elephants'] },
   { t: 58, title: 'Guns and arrows', text: 'Master Ali Quli fires from in front of the centre and Mustafa from the carts on its left. Arrows come from every side. The Sultan’s wings are pushed in on his centre until, Babur says, his men can neither go forward nor get away.', focus: ['aliQuli', 'mustafa', 'flankRight', 'flankLeft', 'lodiCentre'] },
   { t: 76, title: 'Noon', text: 'By midday the Sultan’s army is broken. Ibrahim does not run. He is killed in the thick of it, and Babur says five or six thousand men died in one place around him.', focus: ['lodiCentre', 'centre'] },
-  { t: 90, title: 'Afterwards', text: 'That afternoon the Sultan’s body is found among the dead. Babur counted 15,000 to 16,000 dead, and later heard in Agra that it may have been 40,000 or more. His own losses are not recorded. Within days he held Delhi and Agra.', focus: ['centre', 'elephants'] },
+  { t: 90, title: 'Afterwards', text: 'That afternoon the Sultan’s body is found among the dead. Babur counted 15,000 to 16,000 dead, and later heard in Agra that it may have been 40,000 or more. His own losses are not recorded. Three days later he was in Delhi.', focus: ['centre', 'elephants'] },
 ];
 
 // side: babur | lodi. kind picks how a figure is painted.

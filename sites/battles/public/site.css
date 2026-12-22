@@ -4,8 +4,19 @@
 @font-face { font-family: Literata; src: url(/fonts/literata-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: Literata; src: url(/fonts/literata-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 .home, .prose { max-width: 1100px; margin: 0 auto; padding: var(--s4); }
+/* Below the picture: the reading, with the key and the numbers in a side panel once there is room for two panes. */
+.prose { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5) var(--s8); padding-block: var(--s6); }
+.prose__main > *, .prose__side > * { max-width: 68ch; }
+.prose p + p, .prose ul + p, .prose .table-wrap + p { margin-top: var(--s3); }
+.prose li + li { margin-top: var(--s2); }
+.prose h2:first-child { margin-top: 0; }
+@media (min-width: 900px) {
+  .prose { grid-template-columns: minmax(0, 1fr) minmax(0, 21em); align-items: start; }
+  .prose__side { order: 2; position: sticky; top: var(--s4); padding: var(--s4); border: 2px solid var(--ink); background: var(--surface); }
+}
 .battle h1, .home h1 { font-family: var(--battle-font, Literata, serif); font-size: 40px; margin: 0; line-height: 1.1; }
-.title p, .prose, .chapter p { font-family: Literata, serif; font-size: 17px; line-height: 1.55; max-width: 68ch; }
+.title p, .prose, .chapter p { font-family: Literata, serif; font-size: 17px; line-height: 1.55; }
+.title p, .chapter p { max-width: 68ch; }
 .title p { margin: var(--s2) 0 0; }
 
 /* The theatre: the picture fills the first screen, edge to edge. On a phone the words sit above and below it;
@@ -35,9 +46,10 @@
 .controls__row:first-child { display: grid; grid-template-columns: 1fr 1.7fr 1fr; }
 .controls__row:first-child .nk-btn { min-width: 0; padding-inline: var(--s2); }
 .chapter { order: 4; padding: var(--s3) var(--s4); min-height: 12em; }
-.chapter h2 { margin: var(--s1, 4px) 0 var(--s2); }
+.chapter h2 { margin: 0; }
 .chapter p { margin: 0; }
-.chapter__count { color: var(--ink-3); }
+.chapter__count { color: var(--ink-3); font-size: 15px; }
+.chapter .chapter__count { margin-bottom: var(--s2); }
 .controls__row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
 .controls__row .nk-btn { height: 52px; box-shadow: none; }
 .controls [aria-pressed="true"] { background: var(--ink); color: var(--bg); }
@@ -74,10 +86,8 @@
 .k--red { background: #9e2b1e; } .k--purple { background: #6d2c55; } .k--teal { background: #1d6a68; }
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; max-width: 560px; }
+td { white-space: nowrap; }
 th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--rule); vertical-align: top; }
-.hero { display: block; margin-top: var(--s4); color: var(--ink); }
-.hero img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
-.hero span { display: block; padding: var(--s3) 0; font-family: var(--battle-font, Literata, serif); font-size: 22px; min-height: 44px; }
 .line { list-style: none; padding: 0; font-family: Literata, serif; font-size: 17px; }
 .line li { display: grid; grid-template-columns: 5.5em 1fr; gap: 0 var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
 .line__year { grid-row: span 2; font-family: var(--battle-font, Literata, serif); }
