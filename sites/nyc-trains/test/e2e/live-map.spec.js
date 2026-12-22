@@ -91,3 +91,12 @@ test('with no network the last trains stay on the map with the time they are fro
   await expect(page.getByTestId('map-live')).toHaveText(/^Offline\. Trains as of \d+:\d\d (AM|PM)\.$/);
   await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(10);
 });
+
+test('a basemap that never answers does not hold the map up: lines, stations and trains draw without it', async ({ page }) => {
+  await page.route('https://tiles.openfreemap.org/**', () => {}); // left hanging, neither answered nor failed
+  await page.goto('/#map');
+  await page.waitForFunction(() => document.getElementById('net-map').dataset.ready === '1', null, { timeout: 20000 });
+  await expect(page.locator('#net-map')).toHaveAttribute('data-basemap', 'none');
+  await expect(page.locator('#map-tiles')).toBeVisible();
+  await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(10);
+});
