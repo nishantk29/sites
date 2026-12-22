@@ -204,8 +204,8 @@ a {
 .nk-foot {
   border: 0;
   margin-top: var(--s8);
-  padding-top: 104px;
-  background: #0b2b2e url('/img/film-strip.svg') repeat-x center top;
+  padding-top: var(--s9);
+  background: #0b2b2e url('/img/film-strip.svg') repeat-x center top / auto var(--s9);
   color: #fff;
 }
 .nk-foot a {
