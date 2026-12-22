@@ -16,14 +16,20 @@ page({
   description: 'Watch fire ships cross the Yangzi and burn Cao Cao’s fleet, as a moving ink painting you can play, pause and turn.',
   script: '/js/red-cliffs/main.js',
   css: '/css/red-cliffs.css',
-  preload: '/fonts/ma-shan-zheng-red-cliffs.woff2',
+  preload: '/fonts/zcool-xiaowei-latin.woff2',
   main: `<main id="main" class="battle">
-<div class="title"><h1>Red Cliffs <span lang="zh-Hans">赤壁</span></h1><p>Winter of 208, on the Yangzi in central China. Cao Cao, master of the north, against Sun Quan and Liu Bei.</p></div>
+<div class="theatre">
+<div class="title"><h1>Red Cliffs <span class="han" lang="zh-Hans">赤壁</span></h1><p>Winter of 208, on the Yangzi in central China. Cao Cao, master of the north, against Sun Quan and Liu Bei.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="An ink painting of a wide river seen from above, with cliffs on the near bank and a camp on the far one. Fleets move across it and one of them burns. The same events are told in words under the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="An ink painting of a wide river seen from above, with cliffs on the near bank and a camp on the far one. Fleets move across it and one of them burns. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving painting. The battle is still told below, step by step.</p>
+  <p class="flat-note">This browser cannot draw the moving painting. The battle is still told here, step by step.</p>
 </div>
+<section class="chapter" aria-live="polite">
+  <p class="chapter__count" id="phase">1 of 7</p>
+  <h2 id="title">Two fleets on the Yangzi</h2>
+  <p id="text">Cao Cao has taken Jing province and its river fleet, and comes down the Yangzi from Jiangling. Zhou Yu and Cheng Pu bring about 30,000 of Sun Quan’s men upstream to join Liu Bei.</p>
+</section>
 <div class="controls">
   <div class="controls__row">
     <button type="button" class="nk-btn" id="prev">Back</button>
@@ -39,11 +45,7 @@ page({
     <button type="button" class="nk-btn" id="farther">Farther</button>
   </div>
 </div>
-<section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 7</p>
-  <h2 id="title">Two fleets on the Yangzi</h2>
-  <p id="text">Cao Cao has taken Jing province and its river fleet, and comes down the Yangzi from Jiangling. Zhou Yu and Cheng Pu bring about 30,000 of Sun Quan’s men upstream to join Liu Bei.</p>
-</section>
+</div>
 <div class="prose">
 <h2>Reading the picture</h2>
 <p>You are looking north-west across the river. Cao Cao’s bank, Wulin, is at the top. The Red Cliffs and the allied fleet are at the bottom. The river runs from left to right, and the south-east wind blows up the picture, from the allies towards Cao Cao.</p>
@@ -53,7 +55,7 @@ page({
   <li><i class="k k--ochre"></i> Ochre sails and banners: Sun Quan’s fleet under Zhou Yu, and Liu Bei’s men</li>
   <li><i class="k k--cinnabar"></i> Red: Huang Gai’s fire ships, and the fire</li>
 </ul>
-<p>The writing on the painting gives the place names: 赤壁 Red Cliffs, 乌林 Wulin, 长江 the Yangzi, and 华容道 the Huarong road.</p>
+<p>The writing on the painting gives the place names: <span class="han" lang="zh-Hans">赤壁</span> Red Cliffs, <span class="han" lang="zh-Hans">乌林</span> Wulin, <span class="han" lang="zh-Hans">长江</span> the Yangzi, and <span class="han" lang="zh-Hans">华容道</span> the Huarong road.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col"></th><th scope="col">Cao Cao</th><th scope="col">Sun Quan and Liu Bei</th></tr></thead>
@@ -86,7 +88,7 @@ page({
 <h2>About the art</h2>
 <p>The painting is our own work in the manner of a Chinese ink handscroll. It is <em>not</em> how anyone in 208 would have painted this battle. Painters of that time worked on tomb walls, lacquer, silk banners and moulded bricks, mostly drawing people in line and flat colour. Landscape in ink came centuries later, with painters of the Tang dynasty in the 700s, and reached its height from the 900s on.</p>
 <p>The Red Cliffs became a subject for painters only after Su Shi wrote his two poems about a boat trip there in 1082. Scrolls such as Wu Yuanzhi’s <cite>Red Cliff</cite>, from about a hundred years after that, show the poet drifting under the cliff. They do not show the battle. So this picture borrows a style about 900 years younger than its subject.</p>
-<p>The painting keeps to a few old habits. Hills, ships and people are drawn from the side even though the land is seen from above, as on Chinese painted maps. The colours are the ones a painter of light-colour landscapes used: black ink, a little indigo and ochre, and cinnabar red, kept here for the seal, the cloths on the fire ships and the fire. The headings use a modern brush hand. The everyday script of 208 was the squarer clerical script, and the characters on the painting are today’s simplified forms.</p>
+<p>The painting keeps to a few old habits. Hills, ships and people are drawn from the side even though the land is seen from above, as on Chinese painted maps. The colours are the ones a painter of light-colour landscapes used: black ink, a little indigo and ochre, and cinnabar red, kept here for the seal, the cloths on the fire ships and the fire. The Chinese characters are in a modern brush hand and in today’s simplified forms. The everyday script of 208 was the squarer clerical script. The headings use a typeface drawn from Chinese printed books, which are also much later than the battle.</p>
 <h2>Sources</h2>
 <ul>
   <li><a href="${GENERALS}">Rafe de Crespigny, Generals of the South, chapter 4</a>. The fullest study in English, with the old texts weighed against each other.</li>

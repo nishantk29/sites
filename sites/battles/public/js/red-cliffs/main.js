@@ -11,7 +11,7 @@ const shots = [
   { x: -12, z: 4, dist: 104, yaw: 0.22, pitch: 0.72 },
   { x: -6, z: -10, dist: 112, yaw: -0.1, pitch: 0.78 },
   { x: 0, z: -14, dist: 150, yaw: 0.12, pitch: 0.88 },
-  { x: -22, z: -30, dist: 170, yaw: -0.08, pitch: 1.0 },
+  { x: -60, z: -42, dist: 156, yaw: -0.06, pitch: 1.0 },
 ];
 const whole = { x: 0, z: -4, dist: 232, yaw: 0, pitch: 1.05 };
 

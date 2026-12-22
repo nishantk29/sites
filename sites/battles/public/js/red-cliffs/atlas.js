@@ -252,7 +252,8 @@ function mountain(c, w, h, rand, v, { tint = null, steep = 0.95, rough = 2.2, to
     const line = peak(rand, p.x, p.top, base, p.half, steep * (0.85 + rand() * 0.4), rough), crest = line[15];
     const k = tone * (0.72 + 0.28 * (order / (count - 1 || 1)));
     c.save(); trace(c, line); c.clip();
-    c.clearRect(0, 0, w, h);
+    // Bare paper first, so a near peak hides the ones behind it.
+    c.clearRect(0, 0, w, h); c.fillStyle = PAPER; c.globalAlpha = 0.93; c.fillRect(0, 0, w, h); c.globalAlpha = 1;
     const g = c.createLinearGradient(0, p.top, 0, base);
     g.addColorStop(0, `rgba(38,40,36,${0.6 * k})`); g.addColorStop(0.45, `rgba(60,62,54,${0.3 * k})`); g.addColorStop(1, 'rgba(70,72,62,0)');
     c.fillStyle = g; c.fillRect(0, 0, w, h);
@@ -377,7 +378,7 @@ const SHEET = [
   ['footCao', 110, 84, (c, w, h, r, v) => foot(c, w, h, r, v, INDIGO), 4, 1, 1.6], ['footAllied', 110, 84, (c, w, h, r, v) => foot(c, w, h, r, v, OCHRE), 3, 1, 1.6],
   ['horse', 110, 90, (c, w, h, r, v) => horse(c, w, h, r, v, INDIGO), 3, 1, 1.6], ['fallen', 72, 36, fallen, 2, 1, 1.6], ['tent', 100, 80, tent, 3, 1, 1.5],
   ['hill', 420, 250, hill, 5, 2, 1], ['cliff', 420, 240, cliff, 3, 2, 1], ['farHill', 420, 120, farHill, 2, 0, 1],
-  ['tree', 104, 130, tree, 6, 1, 1.4], ['reed', 104, 64, reed, 3, 1, 1.4], ['mist', 256, 128, mist, 1, 0, 1],
+  ['tree', 124, 142, tree, 6, 1, 1.3], ['reed', 104, 64, reed, 3, 1, 1.4], ['mist', 256, 128, mist, 1, 0, 1],
   ['flame', 112, 152, flame, 5, 1, 1.4], ['smoke', 256, 256, smoke, 3, 0, 1], ['ember', 20, 20, ember, 1, 0, 1], ['arrow', 40, 10, arrow, 1, 0, 1.5],
 ];
 
@@ -427,7 +428,7 @@ export function paintNames(font, rect, size = 2048) {
   };
   put('赤壁', 52, 22, 9, 0.9);
   put('乌林', 62, -36, 7, 0.82);
-  put('长江', -66, -3.4, 6.4, 0.5);
+  put('长江', 68, -3.4, 6.4, 0.5);
   put('华容道', -71, -54, 4.6, 0.62);
   // The seal under the title: the two characters again, cut in red.
   const sx = (52 - rect.x) * k, sz = (40.5 - rect.z) * k, s = 5.2 * k;

@@ -11,6 +11,8 @@ const NAMES = { x: -80, z: -76, w: 160, d: 152 };
 const STRIDE = 14, MAX = 2600;
 // When the fire ships are lit, and the wind: from the south-east, which is up the screen.
 const LIT = 60, WIND = [-0.22, -1];
+// When Huang Gai's ships have their load of reeds under red cloths; until then they look like the rest of the fleet.
+const LOADED = 40;
 
 const GROUND_VS = `#version 300 es
 layout(location=0) in vec2 p; uniform mat4 vp; out vec2 w;
@@ -27,8 +29,9 @@ void main(){
   vec3 ink=vec3(.115,.1,.085);
   // The paper: uneven tone, and fibres that stay with the screen like the sheet itself.
   vec2 s=gl_FragCoord.xy;
-  float fibre=noise(vec2(s.x*.9,s.y*.06))*.5+noise(vec2(s.x*.05,s.y*.8))*.5;
-  vec3 sheet=paper*(.95+.07*fbm(w*.045+3.))*(.975+.05*fibre);
+  float fibre=noise(vec2(s.x*.7,s.y*.045))*.6+noise(vec2(s.x*.04,s.y*.6))*.4;
+  vec3 sheet=paper*(.95+.08*fbm(w*.04+3.))*(.985+.03*fibre);
+  sheet*=1.-.07*smoothstep(.62,.8,fbm(w*.021+40.));
   float mid=2.5*sin(w.x/28.);
   float d=abs(w.y-mid)-half_+(fbm(w*.16)-.5)*3.4+(noise(w*.9)-.5)*.7;
   float water=smoothstep(.7,-.7,d);
@@ -39,10 +42,10 @@ void main(){
   // Water: left pale, graded darker under each bank, with broken lines running with the current.
   vec3 wat=sheet*vec3(.93,.955,.94);
   wat*=1.-.2*smoothstep(-7.,0.,d);
-  float flow=w.x*.5-clock*.4;
-  float line=sin((w.y-mid)*2.3+sin(flow*.55+w.y*.31)*1.5+fbm(w*.22)*6.);
-  float gap=smoothstep(.5,.72,noise(vec2(flow*.3,w.y*1.9)));
-  wat=mix(wat,ink,.2*smoothstep(.92,1.,line)*gap*water);
+  float across=(w.y-mid)*.42+fbm(vec2(w.x*.1,w.y*.35))*1.3+sin(w.x*.33-clock*.35+floor(w.y*.8)*1.9)*.07;
+  float row=floor(across), line=abs(fract(across)-.5);
+  float gap=smoothstep(.5,.74,noise(vec2(w.x*.1-clock*.06+row*7.3,row*3.1)));
+  wat=mix(wat,ink,.17*smoothstep(.07,.015,line)*gap*water);
   vec3 c=mix(land,wat,water);
   // The shoreline: one dark stroke that runs dry in places.
   float shore=smoothstep(1.5,.1,abs(d-.4))*(.3+.7*smoothstep(.3,.6,noise(w*vec2(.8,2.6))));
@@ -53,6 +56,8 @@ void main(){
   c=mix(c,vec3(.74,.26,.13),fire*band*flick*.36*(.35+.65*water));
   float burnt=smoothstep(-6.,-12.,w.y-mid)*smoothstep(-42.,-24.,w.y)*smoothstep(64.,46.,abs(w.x));
   c*=1.-ash*burnt*(.1+.26*smoothstep(.35,.7,fbm(w*.3+5.)));
+  // Soot drifting downwind dulls the far bank while the fleet burns.
+  c*=1.-fire*.2*smoothstep(-8.,-46.,w.y)*(.6+.4*fbm(w*.05+vec2(0.,clock*.05)));
   // Beyond the scene the painting thins out to bare paper.
   c=mix(c,sheet,.82*smoothstep(72.,128.,length(w*vec2(.8,1.))));
   vec2 uv=(w-rect.xy)/rect.zw;
@@ -64,12 +69,12 @@ void main(){
 const MARK_VS = `#version 300 es
 layout(location=0) in vec2 corner;
 layout(location=1) in vec3 at; layout(location=2) in vec3 size; layout(location=3) in vec4 uv; layout(location=4) in vec4 tint;
-uniform mat4 vp; uniform vec3 right, up;
+uniform mat4 vp; uniform vec3 right, up, lamp;
 out vec2 vUv; out vec4 vTint;
 void main(){
   float c=cos(size.z), s=sin(size.z);
   vec2 q=vec2(corner.x*size.x, corner.y*size.y); q=vec2(q.x*c-q.y*s, q.x*s+q.y*c);
-  vUv=vec2(mix(uv.x,uv.z,corner.x+.5), mix(uv.w,uv.y,corner.y)); vTint=tint;
+  vUv=vec2(mix(uv.x,uv.z,corner.x+.5), mix(uv.w,uv.y,corner.y)); vTint=vec4(tint.rgb*lamp,tint.a);
   gl_Position=vp*vec4(at+right*q.x+up*q.y,1.);
 }`;
 const MARK_FS = `#version 300 es
@@ -113,30 +118,43 @@ function spreadFire(army) {
     .sort((a, b) => a.far - b.far).forEach(({ f }, i) => { f.falls = times[i]; });
 }
 
-// The things that never move: cliffs, hills, trees, reeds and the tents of Cao Cao's camp.
+// The things that never move: cliffs, hills, trees, reeds, banks of mist and the tents of Cao Cao's camp.
+// Hills grow larger towards the viewer, and nothing on the near bank stands tall enough to hide the fleets.
 function layScenery(cells) {
   const rand = rng(1082), out = [];
-  const add = (name, x, z, w, h, alpha = 1, extra = {}) => out.push({ cell: cells[name][Math.floor(rand() * cells[name].length)], x, z, w, h, alpha, flip: rand() < 0.5, ...extra });
-  for (let i = 0; i < 6; i++) add('farHill', -110 + i * 44 + rand() * 12, -96 - rand() * 14, 64, 15, 0.7);
-  for (let i = 0; i < 5; i++) add('farHill', -100 + i * 50 + rand() * 12, 84 + rand() * 8, 64, 15, 0.7);
-  for (let i = 0; i < 13; i++) add('hill', -84 + i * 14 + rand() * 8, 38 + (i % 3) * 11 + rand() * 4, 34 + rand() * 10, 13 + rand() * 3, 0.95);
-  for (const [x, z] of [[-78, 22], [-60, 26], [62, 30], [80, 24], [70, -74], [-20, -78], [30, -80]]) add('hill', x, z, 34, 12, 0.8);
-  for (let i = 0; i < 5; i++) add('cliff', -14 + i * 11.5 + rand() * 2, 22 + (i % 2) * 1.6, 23 + rand() * 4, 9.5 + rand() * 1.5);
-  // Wulin, the "black forest" bank: groves behind the camp and along the shore.
-  for (let i = 0; i < 90; i++) {
-    const x = -74 + rand() * 148, z = -16 - rand() ** 1.6 * 54;
-    if (z > -34 && z < -19 && Math.abs(x) < 50) continue;
-    if (x > 54 && z < -30 && z > -50) continue;
-    add('tree', x, z, 3.6 + rand() * 1.6, 4.8 + rand() * 2);
+  const add = (name, x, z, w, h, alpha = 1, extra = {}) => out.push({ cell: extra.v === undefined ? cells[name][Math.floor(rand() * cells[name].length)] : cells[name][extra.v], x, z, w, h, alpha, flip: rand() < 0.5, ...extra });
+  const tree = (x, z, kinds, big = 1) => { const tall = (4.6 + rand() * 2.4) * big; add('tree', x, z, tall * 0.873, tall, 0.8 + rand() * 0.2, { v: kinds[Math.floor(rand() * kinds.length)] }); };
+  for (let i = 0; i < 7; i++) add('farHill', -120 + i * 40 + rand() * 14, -92 - rand() * 12, 62, 17.7, 0.8);
+  for (let i = 0; i < 4; i++) add('hill', -84 + i * 52 + rand() * 20, -76 - rand() * 6, 26, 15.5, 0.6);
+  // The south bank: the Red Cliffs on the water, and behind them range after range.
+  for (let i = 0; i < 6; i++) add('cliff', -16 + i * 9.6 + rand() * 2, 22.5 + (i % 2) * 2.2 + rand(), 19 + rand() * 3, 9.6 + rand() * 1.2);
+  // Ground kept clear for the title written on the painting.
+  const clear = (x) => x > 40 && x < 64;
+  for (let i = 0; i < 8; i++) { const x = -94 + i * 24 + rand() * 9; if ((x > -30 && x < 40) || clear(x)) continue; add('hill', x, 25 + rand() * 4, 19, 10.5, 0.9); }
+  for (let i = 0; i < 7; i++) { const x = -98 + i * 31 + rand() * 12; if (clear(x)) continue; add('hill', x, 41 + rand() * 6, 25 + rand() * 4, 14 + rand() * 2, 0.95); }
+  for (let i = 0; i < 6; i++) add('hill', -100 + i * 40 + rand() * 14, 62 + rand() * 8, 40 + rand() * 8, 23 + rand() * 4);
+  for (let i = 0; i < 6; i++) add('mist', -80 + i * 32 + rand() * 12, 34 + (i % 3) * 14, 56, 28, 0.85, { drift: rand() * 6.283 });
+  for (let i = 0; i < 3; i++) add('mist', -70 + i * 60 + rand() * 20, -70 - rand() * 8, 60, 26, 0.8, { drift: rand() * 6.283 });
+  // Wulin, the "black forest" bank: winter groves behind the camp and along the shore.
+  const groves = Array.from({ length: 22 }, () => ({ x: -76 + rand() * 152, z: -16 - rand() ** 1.4 * 56, r: 3 + rand() * 7 }));
+  for (const g of groves) for (let i = 0; i < 3 + Math.floor(g.r * 0.9); i++) {
+    const a = rand() * 6.283, d = Math.sqrt(rand()) * g.r, x = g.x + Math.cos(a) * d * 1.5, z = g.z + Math.sin(a) * d;
+    if (z > -35 && z < -18.5 && Math.abs(x) < 51) continue;
+    if (z > -14.5 || (x > 54 && z < -30 && z > -52) || (x < -62 && z < -46)) continue;
+    tree(x, z, [0, 0, 1, 1, 2, 2, 3, 5]);
   }
-  for (let i = 0; i < 26; i++) add('tree', -76 + rand() * 152, 17 + rand() * 46, 3.4 + rand(), 4.6 + rand() * 1.6, 0.9);
+  for (let i = 0; i < 16; i++) { const x = -76 + rand() * 152; if (clear(x)) continue; tree(x, 16 + rand() * 3, [3, 4, 4, 5, 1], 0.9); }
   for (let i = 0; i < 80; i++) {
-    const x = -78 + rand() * 156, north = rand() < 0.6, off = RIVER.half + 0.6 + rand() * 2.4;
-    add('reed', x, RIVER.mid(x) + (north ? -off : off), 3.4, 2.2, 0.9);
+    const x = -78 + rand() * 156, north = rand() < 0.6, off = RIVER.half + 0.4 + rand() * 2.4;
+    add('reed', x, RIVER.mid(x) + (north ? -off : off), 3.6, 2.2, 0.9);
   }
   // The marsh on the way to Huarong.
-  for (let i = 0; i < 40; i++) add('reed', -78 + rand() * 50, -38 - rand() * 32, 3.6, 2.4, 0.85);
-  for (let i = 0; i < 34; i++) add('tent', -46 + (i % 17) * 5.5 + rand() * 1.6, -20.5 - Math.floor(i / 17) * 8 - rand() * 2, 4.2, 3.4, 1, { tent: 67 + Math.abs((i % 17) - 8) * 0.8 + Math.floor(i / 17) * 4 + rand() * 4 });
+  for (let i = 0; i < 46; i++) add('reed', -78 + rand() * 52, -38 - rand() * 32, 3.8, 2.3, 0.85);
+  // The camp: tents in loose rows behind the moored fleet. Each has the moment the fire reaches it.
+  for (let i = 0; i < 40; i++) {
+    const col = i % 20, row = Math.floor(i / 20), x = -47 + col * 4.9 + rand() * 2.4, z = -20 - row * 8.5 - rand() * 3.4;
+    add('tent', x, z, 4.3, 3.45, 1, { tent: 67 + Math.abs(x + 6) * 0.16 + row * 4.5 + rand() * 4, luck: rand(), phase: rand() * 6.283 });
+  }
   return out;
 }
 
@@ -178,12 +196,13 @@ export function create(canvas, army) {
 
   spreadFire(army);
   const scenery = layScenery(cells);
-  const raw = new Float32Array(MAX * STRIDE), sorted = new Float32Array(MAX * STRIDE), depth = new Float32Array(MAX);
+  const raw = new Float32Array(MAX * STRIDE), sorted = new Float32Array(MAX * STRIDE), depth = new Float32Array(MAX), over = new Uint8Array(MAX);
   const order = new Uint16Array(MAX);
   let n = 0;
   // One brush mark: where it stands, how big, which cell, how strong, a tilt, mirrored or not, and a darkening.
-  const put = (cell, x, y, z, w, h, alpha = 1, tilt = 0, flip = false, dark = 1) => {
+  const put = (cell, x, y, z, w, h, alpha = 1, tilt = 0, flip = false, dark = 1, top = 0) => {
     if (n >= MAX || alpha <= 0.004) return;
+    over[n] = top;
     const o = n++ * STRIDE;
     raw[o] = x; raw[o + 1] = y; raw[o + 2] = z; raw[o + 3] = w; raw[o + 4] = h; raw[o + 5] = tilt;
     raw[o + 6] = flip ? cell[2] : cell[0]; raw[o + 7] = cell[1]; raw[o + 8] = flip ? cell[0] : cell[2]; raw[o + 9] = cell[3];
@@ -203,63 +222,68 @@ export function create(canvas, army) {
     if (!smoky) return;
     for (let k = 0; k < 2; k++) {
       const age = (since * 0.16 + clockNow * 0.07 + f.luck + k * 0.5) % 1, reach = age * (20 + f.luck * 12);
-      put(pick('smoke', i + k), x + WIND[0] * reach + Math.sin(f.phase + age * 5) * 1.6, 3 + age * 9, z + WIND[1] * reach, 7 + age * 17, 7 + age * 17, (1 - age) ** 1.4 * 0.5 * strength, f.phase + age, false);
+      put(pick('smoke', i + k), x + WIND[0] * reach + Math.sin(f.phase + age * 5) * 1.6, 3 + age * 9, z + WIND[1] * reach, 7 + age * 17, 7 + age * 17, (1 - age) ** 1.2 * 0.85 * strength, f.phase + age * 0.8, false, 1, 1);
     }
     const spark = (since * 0.5 + clockNow * 0.5 + f.phase) % 1;
     put(cells.ember[0], x + WIND[0] * spark * 9 + Math.sin(f.phase * 9 + spark * 9), 3 + spark * 8, z + WIND[1] * spark * 9, 0.5, 0.5, (1 - spark) * strength);
   }
 
   let clockNow = 0;
+  const SHIPS = { caoShip: [6.7, 5.45], caoBoat: [4.7, 2.9], alliedShip: [5, 5.2], alliedBoat: [4.3, 2.75], fireShip: [5.1, 4.95], fireShipSail: [5.1, 4.95] };
+  // Which ship a figure of a fleet is: a few tall warships among many small covered boats.
+  function shipOf(unit, f, i, t) {
+    const k = (f.phase * 3.1) % 1;
+    if (unit.kind === 'fireship') return [t > 50 ? 'fireShipSail' : t > LOADED ? 'fireShip' : 'alliedShip', t > LOADED ? 0 : i % 4];
+    if (unit.side === 'cao') return k < 0.26 ? ['caoShip', i % 2] : k < 0.46 ? ['caoShip', 2] : ['caoBoat', i % 3];
+    return unit.kind === 'warship' && k < 0.6 ? ['alliedShip', i % 4] : ['alliedBoat', i % 2];
+  }
   function compose(t, clock) {
     n = 0; clockNow = clock;
     const at = [0, 0];
     for (const s of scenery) {
+      if (s.drift !== undefined) { put(s.cell, s.x + Math.sin(clock * 0.05 + s.drift) * 5, 0, s.z, s.w, s.h, s.alpha * (0.8 + 0.2 * Math.sin(clock * 0.08 + s.drift * 2)), 0, s.flip); continue; }
       if (s.tent === undefined) { put(s.cell, s.x, 0, s.z, s.w, s.h, s.alpha, 0, s.flip); continue; }
       // The camp goes up after the first clash; each tent burns when the fire reaches it and leaves a grey mark.
       const up = smooth(Math.min(1, Math.max(0, (t - 24) / 6))), gone = smooth(Math.min(1, Math.max(0, (t - s.tent) / 5)));
-      put(s.cell, s.x, 0, s.z, s.w, s.h * (1 - gone * 0.7), up * (1 - gone * 0.75), 0, s.flip, 1 - gone * 0.5);
-      burn(s.x, s.z, t - s.tent + 1, 9, 4.6, { phase: s.x, luck: (s.x * 0.37) % 1 + 0.5 }, Math.round(s.x), Math.round(s.x) % 3 === 0);
+      put(s.cell, s.x, 0, s.z, s.w, s.h * (1 - gone * 0.7), up * (1 - gone * 0.78), 0, s.flip, 1 - gone * 0.5);
+      burn(s.x, s.z, t - s.tent + 1.5, 9, 4.8, s, Math.round(s.x + 60), s.luck < 0.4);
     }
     army.forEach((unit) => {
       const pose = poseAt(unit.keys, t), before = poseAt(unit.keys, Math.max(0, t - 0.5));
       const dx = pose.x - before.x, dz = pose.z - before.z, pace = Math.min(1, Math.hypot(dx, dz) * 1.4);
-      const cao = unit.side === 'cao';
+      const cao = unit.side === 'cao', ship = unit.kind === 'warship' || unit.kind === 'fireship';
       unit.figures.forEach((f, i) => {
         const fallen = t >= f.falls, p = fallen ? poseAt(unit.keys, f.falls) : pose;
         place(p, f.u, f.v, at);
-        const spread = unit.kind === 'warship' && p.wild < 0.05 ? 0.25 : 0.5 + p.wild * 2.6;
-        let x = at[0] + f.jx * spread * 1.6, z = at[1] + f.jz * spread;
+        // Moored ships keep their ranks; everything else stands loosely, and scatters when the unit breaks.
+        const loose = ship ? (p.wild < 0.05 && p.d < 7 ? 0.5 : 1.5 + p.wild * 2.4) : 1.5 + p.wild * 2.6;
+        let x = at[0] + f.jx * loose * 1.5, z = at[1] + f.jz * loose;
         if (!fallen && p.wild > 0) { x += Math.sin(clock * 1.7 + f.phase) * p.wild * 0.5; z += Math.cos(clock * 1.3 + f.phase * 2) * p.wild * 0.4; }
         const gone = fallen ? Math.min(1, (t - f.falls) / 9) : 0;
-        // Ships and boats ride the water; everyone else walks.
-        const afloat = unit.kind === 'foot' && !fallen && inWater(x, z);
+        const big = 0.9 + f.luck * 0.22, tone = 0.84 + ((f.phase * 7.3) % 1) * 0.16;
         const faceLeft = Math.abs(dx) > 0.05 ? dx < 0 : !cao;
-        if (unit.kind === 'warship' || unit.kind === 'fireship' || afloat) {
+        // Ships ride the water, and soldiers crossing it are shown in boats; everyone else walks.
+        if (ship || (unit.kind === 'foot' && !fallen && inWater(x, z))) {
+          const [name, v] = shipOf(unit, f, i, t), [w, h] = SHIPS[name];
           const rock = fallen ? 0 : Math.sin(clock * 1.2 + f.phase), lift = fallen ? -gone * 0.9 : 0.1 + rock * 0.1;
-          const lit = unit.kind === 'fireship' && t >= LIT;
-          if (fallen && unit.kind !== 'foot') {
+          if (fallen) {
             // A burnt ship settles into the river as a few dry strokes and fades.
-            const whole = 1 - smooth(Math.min(1, gone * 2.2));
-            const name = unit.kind === 'fireship' ? 'fireShipSail' : cao ? 'caoShip' : 'alliedShip';
-            const big = cao ? 6.4 : 5;
-            put(pick(name, i), x, lift, z, big, big * (cao ? 0.77 : 1), whole, gone * 0.5 * (f.jx > 0 ? 1 : -1), faceLeft, 1 - gone * 0.6);
-            put(pick('hulk', i), x, lift * 0.6, z, cao ? 6 : 4.6, cao ? 3.1 : 2.4, (1 - whole) * (0.85 - gone * 0.5), (f.jx > 0 ? 1 : -1) * 0.12, faceLeft);
-            if (t > LIT) burn(x, z, t - f.falls + 2.5, unit.kind === 'fireship' ? 7 : 11, cao ? 7.5 : 5.5, f, i, i % 2 === 0);
-          } else if (unit.kind === 'fireship') {
-            put(cells[t > 50 ? 'fireShipSail' : 'fireShip'][0], x, lift, z, 5, 5, 1, rock * 0.03, t > 46 ? false : faceLeft);
-            if (lit) burn(x, z, t - LIT + 0.4 + f.luck, 40, 5.5, f, i, true);
-          } else if (unit.kind === 'warship') {
-            if (cao) put(pick('caoShip', i), x, lift, z, 6.4, 4.95, 1, rock * 0.025, faceLeft);
-            else put(pick('alliedShip', i), x, lift, z, 5, 5, 1, rock * 0.03, faceLeft);
-          } else {
-            put(pick('alliedShip', i), x, lift, z, 4.4, 4.4, 1, rock * 0.03, faceLeft);
+            const whole = 1 - smooth(Math.min(1, gone * 2.4)), lean = f.jx > 0 ? 1 : -1;
+            put(cells[name][v], x, lift, z, w * big, h * big, whole * tone, gone * 0.5 * lean, faceLeft, 1 - gone * 0.6);
+            // The wreck stays a while as dry strokes, then thins away.
+            put(pick('hulk', i), x, lift * 0.6, z, w * 0.95, w * 0.56, (1 - whole) * (0.9 - gone * 0.5) * (1 - 0.8 * smooth(Math.min(1, Math.max(0, (t - f.falls - 9) / 30)))), lean * 0.1, faceLeft);
+            if (t > LIT) burn(x, z, t - f.falls + 2.5, unit.kind === 'fireship' ? 7 : 11, h * 1.35 + 1.5, f, i, i % 2 === 0);
+            return;
           }
+          put(cells[name][v], x, lift, z, w * big, h * big, tone, rock * 0.028, unit.kind === 'fireship' && t > LOADED ? false : faceLeft);
+          if (unit.kind === 'fireship' && t >= LIT) burn(x, z, t - LIT + 0.4 + f.luck, 40, 6, f, i, true);
+          else if (t > LIT && t > f.falls - 2.5) burn(x, z, t - f.falls + 2.5, 11, h * 1.35 + 1.5, f, i, i % 2 === 0);
           return;
         }
-        if (fallen) { put(pick('fallen', i), x, 0, z, 3, 1.5, 0.7 - gone * 0.32, 0, f.jx > 0); if (cao && f.falls > 62 && f.falls < 84 && i % 3 === 0) burn(x, z, t - f.falls + 1, 6, 3.6, f, i, false); return; }
-        const hop = Math.abs(Math.sin(clock * 6 + f.phase)) * 0.22 * pace;
-        if (unit.kind === 'horse') put(pick('horse', i), x, hop * 1.4, z, 4.3, 3.6, 1, Math.sin(clock * 6 + f.phase) * 0.04 * pace, faceLeft);
-        else put(pick(cao ? 'footCao' : 'footAllied', i), x, hop, z, 4, 3.2, 1, 0, faceLeft);
+        if (fallen) { put(pick('fallen', i), x, 0, z, 3, 1.5, 0.66 - gone * 0.3, 0, f.jx > 0); if (cao && f.falls > 62 && f.falls < 84 && i % 5 === 0) burn(x, z, t - f.falls + 1, 6, 3.6, f, i, false); return; }
+        const hop = Math.abs(Math.sin(clock * 6 + f.phase)) * 0.2 * pace;
+        if (unit.kind === 'horse') put(pick('horse', i + Math.floor(f.luck * 3)), x, hop * 1.4, z, 4.5 * big, 3.7 * big, tone, Math.sin(clock * 6 + f.phase) * 0.04 * pace, faceLeft);
+        else put(pick(cao ? 'footCao' : 'footAllied', i + Math.floor(f.luck * 5)), x, hop, z, 4.2 * big, 3.2 * big, tone, 0, faceLeft);
       });
     });
     // Arrows in the first clash.
@@ -271,13 +295,22 @@ export function create(canvas, army) {
     const ships = army.find((u) => u.id === 'fireShips');
     if (t > LIT && t < 76) {
       const from = poseAt(ships.keys, LIT), u = smooth(Math.min(1, (t - LIT) / 13));
-      ships.figures.forEach((f, i) => { place(from, f.u, f.v, at); put(cells.skiff[0], at[0] + 1.5 - u * 6, 0.1, at[1] + 1 + u * 13 + f.jz, 2.6, 1.7, Math.min(1, (t - LIT) * 2, (76 - t) / 3), 0, false); });
+      ships.figures.forEach((f) => { place(from, f.u, f.v, at); put(cells.skiff[0], at[0] + 1.5 - u * 6, 0.1, at[1] + 1 + u * 13 + f.jz, 2.7, 1.8, Math.min(1, (t - LIT) * 2, (76 - t) / 3), 0, false); });
+    }
+    // One great column of smoke from the burning fleet, carried north-west on the wind across the whole bank.
+    for (let k = 0; k < 5; k++) {
+      const x0 = -40 + k * 18, since = t - (63 + Math.abs(x0 + 6) * 0.2);
+      const power = smooth(Math.min(1, Math.max(0, since / 6))) * (1 - smooth(Math.min(1, Math.max(0, (t - 80) / 12))));
+      if (power > 0) for (let i = 0; i < 9; i++) {
+        const age = (i / 9 + clock * 0.035 + k * 0.23) % 1, reach = 4 + age * 62, wide = 9 + age * 34;
+        put(pick('smoke', i + k), x0 + WIND[0] * reach * 1.6 + Math.sin(k * 3 + age * 7) * 3, 4 + age * 16, -11 + WIND[1] * reach, wide, wide, power * 0.8 * Math.sin(Math.PI * Math.min(1, age * 4)) * (1 - age) ** 0.9, k + i * 1.7 + age, false, 1, 1);
+      }
     }
     // The pall that hangs over Wulin once the fleet is alight, thinning as the fires die.
-    const pall = smooth(Math.min(1, Math.max(0, (t - 64) / 10))) * (1 - 0.55 * smooth(Math.max(0, (t - 86) / 14)));
-    if (pall > 0) for (let i = 0; i < 16; i++) {
+    const pall = smooth(Math.min(1, Math.max(0, (t - 64) / 10))) * (1 - 0.6 * smooth(Math.max(0, (t - 86) / 14)));
+    if (pall > 0) for (let i = 0; i < 18; i++) {
       const drift = (clock * 0.02 + i * 0.37) % 1;
-      put(pick('smoke', i), -52 + i * 6.8 + Math.sin(i * 2.4) * 5 + WIND[0] * drift * 12, 9 + (i % 4) * 2.5, -22 - (i % 5) * 7 + WIND[1] * drift * 10, 30 + (i % 3) * 7, 30 + (i % 3) * 7, pall * 0.34 * Math.sin(Math.PI * drift), i + drift, false);
+      put(pick('smoke', i), -56 + i * 6.4 + Math.sin(i * 2.4) * 5 + WIND[0] * drift * 12, 9 + (i % 4) * 2.5, -24 - (i % 5) * 8 + WIND[1] * drift * 10, 30 + (i % 3) * 8, 30 + (i % 3) * 8, pall * 0.5 * Math.sin(Math.PI * drift), i + drift, false, 1, 1);
     }
   }
 
@@ -285,7 +318,8 @@ export function create(canvas, army) {
     for (let i = 0; i < n; i++) {
       const o = i * STRIDE;
       order[i] = i;
-      depth[i] = (raw[o] - eye[0]) * forward[0] + (raw[o + 1] - eye[1]) * forward[1] + (raw[o + 2] - eye[2]) * forward[2];
+      // Smoke is laid on last, over whatever it drifts across.
+      depth[i] = (raw[o] - eye[0]) * forward[0] + (raw[o + 1] - eye[1]) * forward[1] + (raw[o + 2] - eye[2]) * forward[2] - over[i] * 5000;
     }
     const view = order.subarray(0, n);
     view.sort((a, b) => depth[b] - depth[a]);
@@ -306,7 +340,8 @@ export function create(canvas, army) {
     gl.useProgram(ground.p);
     gl.uniformMatrix4fv(ground.at('vp'), false, viewProj);
     // An old sheet in the light theme; the same sheet seen by lamplight in the dark one.
-    gl.uniform3fv(ground.at('paper'), isDark() ? [0.72, 0.66, 0.54] : [0.925, 0.885, 0.79]);
+    const night = isDark();
+    gl.uniform3fv(ground.at('paper'), night ? [0.722, 0.66, 0.54] : [0.925, 0.885, 0.79]);
     gl.uniform1f(ground.at('clock'), clock); gl.uniform1f(ground.at('fire'), fire);
     gl.uniform1f(ground.at('ash'), smooth(Math.min(1, Math.max(0, (t - 64) / 16)))); gl.uniform1f(ground.at('half_'), RIVER.half);
     gl.uniform4f(ground.at('rect'), NAMES.x, NAMES.z, NAMES.w, NAMES.d); gl.uniform2f(ground.at('res'), canvas.width, canvas.height);
@@ -324,6 +359,7 @@ export function create(canvas, army) {
     gl.useProgram(mark.p);
     gl.uniformMatrix4fv(mark.at('vp'), false, viewProj);
     gl.uniform3fv(mark.at('right'), right); gl.uniform3fv(mark.at('up'), up);
+    gl.uniform3fv(mark.at('lamp'), night ? [0.78, 0.745, 0.685] : [1, 1, 1]);
     gl.uniform1i(mark.at('sheet'), 0);
     gl.bindVertexArray(marks);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);

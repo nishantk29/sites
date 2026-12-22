@@ -1,16 +1,21 @@
-/* Red Cliffs: Ma Shan Zheng, a brush hand, for the battle's name and headings. The file holds only the Latin letters
-   and the few characters written on the painting. */
+/* Red Cliffs: ZCOOL XiaoWei, a light flared serif from the Chinese printed-book tradition, for the battle's name
+   and headings. The brush hand, Ma Shan Zheng, is kept for the Chinese characters, on the page and on the painting.
+   Both files hold only the letters and characters used. */
+@font-face { font-family: "ZCOOL XiaoWei"; src: url(/fonts/zcool-xiaowei-latin.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Ma Shan Zheng"; src: url(/fonts/ma-shan-zheng-red-cliffs.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-:root { --battle-font: "Ma Shan Zheng", Literata, serif; }
-.battle h1 { font-size: 52px; font-weight: 400; }
-.battle h1 span { font-size: 0.7em; margin-left: 0.3em; color: #b5391f; }
-.chapter h2, .prose h2 { font-size: 27px; font-weight: 400; }
-/* The picture sits like a mounted scroll: a thin ink line, then a band of plain silk. */
-.stage { background: #e7dcc0; border: 1px solid #1d1915; outline: 7px solid #cdbf9e; outline-offset: 0; margin: 7px; }
-:root[data-theme="dark"] .stage { background: #b8a98a; outline-color: #4b4335; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stage { background: #b8a98a; outline-color: #4b4335; } }
-.is-flat.stage { background: #2a2520; }
-.tag { background: #f0e7d0; color: #1d1915; border-left: 0; border-top: 3px solid #2f4a63; padding: 3px 7px 2px; }
-.tag--allies { border-top-color: #a8743a; }
-.tag b { font-size: 15px; }
-.k--indigo { background: #2f4a63; } .k--ochre { background: #a8743a; } .k--cinnabar { background: #b5391f; }
+:root { --battle-font: "ZCOOL XiaoWei", Literata, serif; }
+.han { font-family: "Ma Shan Zheng", serif; }
+.battle h1, .chapter h2, .prose h2 { font-weight: 400; }
+.battle h1 .han { margin-left: var(--s2); color: #b2371d; }
+/* The picture is an old sheet of paper; it keeps its own colour in both themes, a little dimmer in the dark one. */
+.stage { background: #e9dfc5; }
+.is-flat.stage { background: #1c1713; }
+.tag { background: #efe6cd; color: #1a1714; border-left: 0; border-top: 3px solid #2c4860; }
+.tag--allies { border-top-color: #a26f38; }
+.k--indigo { background: #2c4860; } .k--ochre { background: #a26f38; } .k--cinnabar { background: #b2371d; }
+@media (min-width: 900px) and (min-height: 560px) {
+  /* The title sits on the painting like the slip of paper pasted on a scroll; the telling like a colophon. */
+  .theatre .title { background: rgb(239 230 205 / 0.9); color: #1a1714; border-left: 4px solid #b2371d; }
+  .theatre .title h1 { letter-spacing: 0; }
+  .theatre .chapter { background: rgb(239 230 205 / 0.94); border-top-color: #1a1714; }
+}
