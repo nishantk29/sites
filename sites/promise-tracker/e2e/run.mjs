@@ -26,7 +26,7 @@ const shown = person.items.filter((i) => (i.criteria ? checks.items[`${person.id
 const hidden = person.items.find((i) => !i.criteria && !i.rule);
 const big = (person.featured || []).filter((id) => shown.some((i) => i.id === id));
 const pick = (status) => shown.find((i) => i.rule && !i.criteria && i.status === status).id;
-const PAGES = { home: '/', person: `/${person.id}/`, item: `/${person.id}/freeze-the-rent/`, working: `/${person.id}/${pick('in_progress')}/`, stuck: `/${person.id}/${pick('stalled')}/`, broken: `/${person.id}/${pick('broken')}/`, methods: '/methodology/', settings: '/settings/', credits: '/credits/' };
+const PAGES = { home: '/', person: `/${person.id}/`, item: `/${person.id}/freeze-the-rent/`, working: `/${person.id}/${pick('in_progress')}/`, stuck: `/${person.id}/${pick('stalled')}/`, broken: `/${person.id}/${pick('broken')}/`, unknown: `/${person.id}/${pick('unknown')}/`, methods: '/methodology/', settings: '/settings/', credits: '/credits/' };
 
 // What a reader would trip over: sideways scroll, small text, small tap targets, unsized images.
 const MEASURE = () => {

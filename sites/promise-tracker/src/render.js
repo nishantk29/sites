@@ -482,7 +482,7 @@ ${closed.length ? `
   <p>${closed.map((p) => `<a href="/${esc(p.id)}/">${esc(p.name)}</a>`).join(' and ')} ${closed.length === 1 ? 'is a closed record' : 'are closed records'}. A closed record covers a term that has ended. Its statuses were set by hand when the term ended, and nothing rechecks them.</p>
 ` : ''}
   <h2 id="sources">Sources</h2>
-  <p>Rules point at official records: nyc.gov, the City Council’s legislation pages, the Rent Guidelines Board, NYC Rules, NYC Open Data, City budget documents and state bill records. Campaign platforms are cited from archived copies so the text cannot change later. News reports are listed as sources on some items and never decide a status alone.</p>
+  <p>Rules point at official records: nyc.gov, the City Council’s legislation pages, the Rent Guidelines Board, NYC Rules, NYC Open Data, City budget documents and state bill records. Campaign platforms are cited from archived copies so the text cannot change later. Where the City has published nothing that settles it, a status can rest on a news report, and the item’s page lists that report.</p>
 
   <h2 id="corrections">Corrections</h2>
   <p>Every item links to its sources. If a status is wrong, the fix is a change to the data file with a new date.</p>
