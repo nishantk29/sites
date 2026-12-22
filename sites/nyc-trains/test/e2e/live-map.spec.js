@@ -55,10 +55,14 @@ test('close in, a train is drawn car by car and its card shows the car the line 
   const id = await centre();
   await expect.poll(() => page.evaluate((i) => document.getElementById('net-map').trains.points().some((p) => p.id === i), id)).toBe(true);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${info.project.name}-cars.png` });
-  const p = await page.evaluate((i) => document.getElementById('net-map').trains.points().find((q) => q.id === i), id);
-  const box = await page.locator('#net-map canvas.maplibregl-canvas').boundingBox();
-  await page.mouse.click(box.x + p.x, box.y + p.y);
   const car = page.getByTestId('train-card').getByTestId('train-car');
+  // The train keeps moving, so on a busy machine a tap can land behind it: look again and tap again.
+  await expect(async () => {
+    const p = await page.evaluate((i) => document.getElementById('net-map').trains.points().find((q) => q.id === i), id);
+    const box = await page.locator('#net-map canvas.maplibregl-canvas').boundingBox();
+    await page.mouse.click(box.x + p.x, box.y + p.y);
+    await expect(car).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10000 });
   await expect(car.getByRole('img', { name: /Side view of an R\d+A? car/ })).toBeVisible();
   await expect(car).toContainText(/cars/);
 });
