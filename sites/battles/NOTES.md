@@ -13,15 +13,55 @@ Working name "Battles". One battle built (Cannae); nothing is deployed and there
   Fraunces, Space Grotesk, Bricolage Grotesque.
 - Finish Cannae and show it to him before building any other battle.
 
-## Layout: how to add a battle
-- public/js/engine/timeline.js: style-free. A battle is UNITS (keyframes: x, z, w, d, a turn, b bow, alive, wild) and
-  CHAPTERS. stateAt is pure, so scrubbing works. `tag` is where a unit's name label sits.
-- public/js/engine/gl.js: draws instanced bevelled tiles (11 floats each). camera.js: orbit camera and projection.
-- public/js/cannae/battle.js: Cannae's data. mosaic.js: all of the mosaic style (floor and figures). main.js: the player.
-- main.js is still Cannae-specific (imports, camera SHOTS). For battle two, move it to engine/player.js and pass in
-  {battle, art, shots}. A non-tile style (ink scroll) will need its own renderer beside gl.js.
-- pages.mjs + build.mjs write the four HTML pages; then `npm run sync-ds` at the root fills header and footer.
-  build.mjs copies the theme script from sites/power/public/help/index.html.
+## How a new battle plugs in (interface fixed 2026-12-22; keep it steady)
+
+A battle is four things of its own plus one line in the registry. `<slug>` is its row in `battles.mjs` (red-cliffs,
+agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy Cannae's files as the worked example.
+
+1. **History**: `public/js/<slug>/battle.js` exports `UNITS`, `CHAPTERS`, `DURATION` and `MEN_PER_FIGURE`.
+   - `CHAPTERS`: `[{ t, title, text }]`, first at `t: 0`, in order of time. The words under the picture.
+   - `UNITS`: `[{ id, side, kind, figures, label?, who?, tag?, keys }]`. `keys` are keyframes `{ t, x, z, w, d, a, b, alive, wild }`;
+     each key states only what changes. x and z are the centre, w and d the width and depth, `a` a turn in degrees,
+     `b` a bow of the middle towards the front, `alive` the share still standing (1 to 0), `wild` disorder (0 to 1).
+     `side` and `kind` are free strings that only your art reads (the label gets class `tag--<side>`).
+     `label` and `who` are the name tag; `tag: [dx, dz]` is where it sits from the unit's centre.
+   - North is -z, east is +x. Keep the field within about 75 by 72 units so the camera limits fit.
+2. **Art and drawing code**: `public/js/<slug>/<style>.js` exports `create(canvas, army)`.
+   - `army` is `buildArmy(UNITS)` from `engine/timeline.js`: each unit with filled `keys` and `figures`
+     (`{ u, v, jx, jz, phase, luck, falls }`; `falls` is the moment that figure dies, or Infinity).
+   - Return `null` if the browser cannot draw it (the page then shows the words only), or a scene `{ draw(frame) }`.
+   - `frame` is `{ t, clock, viewProj, eye, cam, duration }`. `t` is battle time; draw must depend only on `t` and
+     `clock`, so the slider can jump anywhere. `clock` is seconds of real time for idle motion and stands still under
+     reduced motion. `viewProj` is a column-major 4x4 Float32Array, `eye` the camera position.
+   - The art owns its whole look. Tiles can reuse `engine/gl.js` (instanced bevelled blocks, 11 floats each) as
+     `cannae/mosaic.js` does. A style that is not tiles (ink, paint, print) writes its own renderer on the same
+     canvas, WebGL2 or 2D, and uses `project()` from `engine/camera.js` if it draws in 2D.
+   - Helpers in `engine/timeline.js`: `poseAt(keys, t)`, `place(pose, u, v)`, `smooth`, `rng(seed)`.
+3. **Page entry**: `public/js/<slug>/main.js` calls
+   `mountPlayer({ battle, art, shots, whole })` from `engine/player.js`. `shots` is one camera
+   `{ x, z, dist, yaw, pitch }` per chapter; `whole` is the opening view. It returns `{ seek(t), setPlaying(on), t, cam, army }`;
+   Cannae puts that on `window.battle` so browser tests can jump to a moment.
+4. **Page and headline font**: `pages/<slug>.mjs` calls `page({ file: '<slug>/index.html', title, description, script,
+   css: '/css/<slug>.css', preload: '/fonts/<file>.woff2', main })`. The markup must keep the ids the player wires:
+   `stage`, `field` (the canvas), `labels`, `play`, `prev`, `next`, `scrub`, `speed`, `names`, `follow`, `closer`,
+   `farther`, `phase`, `title`, `text`, `scale`. Copy the block from `pages/cannae.mjs` and change the words.
+   `public/css/<slug>.css` declares the headline `@font-face` and sets `:root { --battle-font: ...; }`; it may also
+   restyle `.stage`, `.tag` and `.k` swatches for the battle. Literata stays the reading font everywhere.
+   Font files go in `public/fonts/` with their licence text, and a credit in `app.json`.
+5. **Registry**: set `ready: true` on your own line of `battles.mjs`. The home page reads it.
+6. **Tests**: `test/<slug>.test.mjs`, modelled on `test/battle.test.mjs` (every unit on the field at every second,
+   the key turns of the battle, the losses).
+
+Then run `node pages.mjs` in `sites/battles` and `npm run sync-ds` at the repo root.
+
+Who owns what: a battle's thread edits only its own `js/<slug>/`, `css/<slug>.css`, `pages/<slug>.mjs`, `<slug>/`,
+`test/<slug>.test.mjs`, its fonts, its line in `battles.mjs` and its font credit in `app.json`. The engine
+(`js/engine/`), `build.mjs`, `pages.mjs`, `pages/site.mjs`, `site.css` and the home page belong to the Cannae thread;
+ask there for an engine change instead of editing it.
+
+Files: `engine/timeline.js` (style-free, tested), `engine/camera.js`, `engine/gl.js` (tile renderer, optional),
+`engine/player.js` (clock, camera, controls, name tags). `build.mjs` copies the theme script from
+`sites/power/public/help/index.html`.
 
 ## Half done
 - Root `npm test`: 472 tests, 458 passed, 5 failed on the last full run. After that run I added the credits note and

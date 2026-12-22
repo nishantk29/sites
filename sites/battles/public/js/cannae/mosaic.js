@@ -1,6 +1,6 @@
 // Cannae's art: a floor mosaic in the Roman manner. This file is the only one that knows the style: it lays the
 // floor (land, river, hill, border, lettering) and builds each soldier out of a few stones.
-import { STRIDE } from '../engine/gl.js';
+import { STRIDE, createRenderer } from '../engine/gl.js';
 import { rng, place, poseAt, smooth } from '../engine/timeline.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -199,4 +199,20 @@ export function buildFigures(army) {
     return n;
   }
   return { data, max, frame };
+}
+
+// What the player asks of any battle's art: make a scene on the canvas, or return null if the browser cannot draw it.
+export function create(canvas, army) {
+  const renderer = createRenderer(canvas);
+  if (!renderer) return null;
+  const floor = renderer.floor(layFloor());
+  const figures = buildFigures(army);
+  const troops = renderer.moving(figures.max);
+  return {
+    draw({ t, clock, viewProj, eye }) {
+      renderer.update(troops, figures.data, figures.frame(t, clock));
+      // The light turns towards evening over the second half of the battle.
+      renderer.draw([floor, troops], { viewProj, eye, time: clock, dusk: smooth(Math.min(1, Math.max(0, (t - 55) / 45))) });
+    },
+  };
 }

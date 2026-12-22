@@ -1,10 +1,10 @@
-/* Battles: the pages stay quiet so the art can lead. Shared tokens; Cinzel for battle names, Literata for reading. */
-@font-face { font-family: Cinzel; src: url(/fonts/cinzel-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+/* Battles: the pages stay quiet so the art can lead. Shared tokens; Literata for reading. Each battle's own
+   stylesheet (css/<slug>.css) sets --battle-font, its headline face. */
 @font-face { font-family: Literata; src: url(/fonts/literata-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: Literata; src: url(/fonts/literata-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: Literata; src: url(/fonts/literata-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 .battle, .home { max-width: 1100px; margin: 0 auto; padding: var(--s4); }
-.battle h1, .home h1 { font-family: Cinzel, serif; font-size: 40px; margin: var(--s3) 0 0; line-height: 1.15; }
+.battle h1, .home h1 { font-family: var(--battle-font, Literata, serif); font-size: 40px; margin: var(--s3) 0 0; line-height: 1.15; }
 .title p, .prose, .chapter p { font-family: Literata, serif; font-size: 17px; line-height: 1.55; max-width: 68ch; }
 .title p { margin-top: var(--s2); }
 .stage { position: relative; height: clamp(360px, 68svh, 720px); border: 2px solid var(--ink); background: #33281f; overflow: hidden; }
@@ -32,7 +32,7 @@
 .pick input { width: 24px; height: 24px; accent-color: var(--accent); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .chapter { margin-top: var(--s4); border-top: 2px solid var(--ink); padding-top: var(--s3); min-height: 11em; }
-.chapter h2, .prose h2, .home h2 { font-family: Cinzel, serif; font-size: 22px; margin: var(--s2) 0; }
+.chapter h2, .prose h2, .home h2 { font-family: var(--battle-font, Literata, serif); font-size: 22px; margin: var(--s2) 0; }
 .chapter__count { margin: 0; color: var(--ink-3); }
 .prose h2 { margin-top: var(--s6); }
 .prose a { color: var(--link); }
@@ -44,10 +44,10 @@ table { border-collapse: collapse; width: 100%; max-width: 560px; }
 th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--rule); vertical-align: top; }
 .hero { display: block; margin-top: var(--s4); color: var(--ink); }
 .hero img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
-.hero span { display: block; padding: var(--s3) 0; font-family: Cinzel, serif; font-size: 22px; min-height: 44px; }
+.hero span { display: block; padding: var(--s3) 0; font-family: var(--battle-font, Literata, serif); font-size: 22px; min-height: 44px; }
 .line { list-style: none; padding: 0; font-family: Literata, serif; font-size: 17px; }
 .line li { display: grid; grid-template-columns: 5.5em 1fr; gap: 0 var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
-.line__year { grid-row: span 2; font-family: Cinzel, serif; }
+.line__year { grid-row: span 2; font-family: var(--battle-font, Literata, serif); }
 .line__name, .line li a { font-size: 20px; }
 .line li a { color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }
 .line__place { color: var(--ink-3); }

@@ -1,7 +1,7 @@
 // Writes the static pages from one shared head, so the theme script and links are identical. Run, then npm run sync-ds.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const theme = readFileSync(new URL('../power/public/help/index.html', import.meta.url), 'utf8').match(/<!-- nk-theme \{\} -->[\s\S]*?<!-- \/nk-theme -->/)[0];
-const head = (title, description) => `<!doctype html>
+const head = (title, description, css, preload) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -13,12 +13,11 @@ ${theme}
 <meta name="theme-color" content="#f4efe6">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ds/css/tokens.css">
+${preload ? `<link rel="preload" href="${preload}" as="font" type="font/woff2" crossorigin>\n` : ''}<link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css">${css ? `\n<link rel="stylesheet" href="${css}">` : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>`;
@@ -27,5 +26,6 @@ const foot = `<!-- nk-footer {"credits":"battles"} --><!-- /nk-footer -->
 </body>
 </html>
 `;
-export const page = ({ file, title, description, current, main, script }) => writeFileSync(new URL(`public/${file}`, import.meta.url),
-  `${head(title, description)}\n${chrome(current)}\n${main}\n${script ? `<script type="module" src="${script}"></script>\n` : ''}${foot}`);
+// css: the battle's own stylesheet (its headline font and colours). preload: that font's file.
+export const page = ({ file, title, description, current, main, script, css, preload }) => (mkdirSync(new URL(`public/${file}`.replace(/[^/]+$/, ''), import.meta.url), { recursive: true }), writeFileSync(new URL(`public/${file}`, import.meta.url),
+  `${head(title, description, css, preload)}\n${chrome(current)}\n${main}\n${script ? `<script type="module" src="${script}"></script>\n` : ''}${foot}`));
