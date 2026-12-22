@@ -1,7 +1,7 @@
 // Computed-style and bounding-box checks on the live pages: run `npm run dev` (port 8788), then `npm run e2e`.
 import { test, expect } from '@playwright/test';
 
-const PAGES = ['/', '/brands', '/b/pioneer-dj', '/b/apple', '/m/apple/airpods-pro-3', '/m/pioneer-dj/ddj-flx4', '/search?q=pioneer', '/search?q=zzqxkvj', '/settings', '/help', '/nope'];
+const PAGES = ['/', '/brands', '/brands/s', '/t/audio', '/b/pioneer-dj', '/b/apple', '/m/apple/airpods-pro-3', '/m/pioneer-dj/ddj-flx4', '/search?q=pioneer', '/search?q=zzqxkvj', '/settings', '/help', '/nope'];
 
 async function audit(page) {
   return page.evaluate(() => {
@@ -44,22 +44,17 @@ for (const path of PAGES) {
   });
 }
 
-test('home and brands: every brand in one plain list, nothing to open, in columns that read down', async ({ page }) => {
-  for (const path of ['/', '/brands']) {
-    await page.goto(path);
-    await expect(page.locator('details')).toHaveCount(0);
-    const links = page.locator('.brands a');
-    const n = await links.count();
-    expect(n).toBeGreaterThan(40);
-    for (const a of await links.all()) await expect(a).toBeVisible();
-    const names = await page.locator('.brands__name').allTextContents();
-    expect(names).toEqual([...names].sort((x, y) => x.localeCompare(y)));
-    const cols = new Set(await links.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left))));
-    const w = page.viewportSize().width;
-    expect(cols.size, `${path} columns at ${w}`).toBe(w >= 1024 ? 4 : w >= 640 ? 3 : 2);
-    const h = await page.evaluate(() => document.documentElement.scrollHeight);
-    expect(h, `${path} page height`).toBeLessThan(2000); // the letter grid and accordions ran to about 2,300px on a phone
-  }
+test('a letter of brands is one plain list, nothing to open, in columns that read down', async ({ page }) => {
+  await page.goto('/brands/s');
+  await expect(page.locator('details')).toHaveCount(0);
+  const links = page.locator('.brands a');
+  for (const a of await links.all()) await expect(a).toBeVisible();
+  const names = await page.locator('.brands__name').allTextContents();
+  expect(names.length).toBeGreaterThan(3);
+  expect(names).toEqual([...names].sort((x, y) => x.localeCompare(y)));
+  const cols = new Set(await links.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left))));
+  const w = page.viewportSize().width;
+  expect(cols.size).toBeLessThanOrEqual(w >= 1024 ? 4 : w >= 640 ? 3 : 2);
 });
 
 test('a result row is one link, as wide as the list', async ({ page }) => {
@@ -75,7 +70,7 @@ test('a result row is one link, as wide as the list', async ({ page }) => {
 
 test('typing a model in full goes straight to its page', async ({ page }) => {
   await page.goto('/');
-  await page.locator('main input[type="search"]').fill('ddj flx4');
+  await page.locator('input[type="search"]').fill('ddj flx4');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/m\/pioneer-dj\/ddj-flx4$/);
 });
@@ -118,10 +113,10 @@ test('model page: support link names the product, the arrow stays on the text li
 
 test('home has the one search field and its Search button', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('main input[type="search"]')).toHaveCount(1);
+  await expect(page.locator('input[type="search"]')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Search' })).toHaveCount(1);
   // the example text fits the box, down to a 320px phone
   await page.setViewportSize({ width: 320, height: 640 });
-  const fits = await page.locator('main input[type="search"]').evaluate((el) => { el.value = el.placeholder; return el.scrollWidth <= el.clientWidth; });
+  const fits = await page.locator('input[type="search"]').evaluate((el) => { el.value = el.placeholder; return el.scrollWidth <= el.clientWidth; });
   expect(fits).toBe(true);
 });

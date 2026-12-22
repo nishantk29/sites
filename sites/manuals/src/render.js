@@ -1,11 +1,12 @@
 // Server-rendered pages. Plain HTML: search is a GET form, every download is a link, and the theme is a cookie the
 // Worker reads, so nothing here needs a script.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
-import { header, footer, notFound as siteNotFound, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
+import { notFound as siteNotFound, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 
 const SITE = 'Manuals';
 // The page ground in each theme (site.css --bg), for the browser's own bars.
-const GROUND = { light: '#fbfbfa', dark: '#121315' };
+const GROUND = { light: '#ffd21e', dark: '#e2b70c' };
 
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -28,8 +29,25 @@ function head(theme) {
   return { icon, icons, colors };
 }
 
-// Turns a page ({ title, description, body, noindex, current }) into the full document.
-export function page({ title, description, body, noindex = false, current = '' }, theme = null) {
+const HELP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8"/><path d="M12 17h.01"/></svg>';
+
+// This site's own top bar (scripts/site-identity.json): a safety-yellow band that is the search. On the front page it is
+// the whole first screen; everywhere else it is one row that stays at the top. No theme button: that lives on /settings.
+function header({ current, q = '', hero = '', icon, theme }) {
+  const darkIcon = theme ? icon : '/favicon-dark.svg';
+  const brand = `<a class="nk-top__brand" href="/"${hero ? ' aria-current="page"' : ''}><picture><source media="(prefers-color-scheme: dark)" srcset="${darkIcon}"><img class="nk-top__icon" src="${icon}" alt="" width="32" height="32"></picture><span class="nk-top__name">${SITE}</span></a>`;
+  const help = `<a class="nk-top__icon-link" href="/help" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help' ? ' aria-current="page"' : ''}>${HELP}</a>`;
+  return `<header class="nk-top"><div class="nk-top__in">${brand}${hero ? '' : searchForm({ q, compact: true })}${help}${hero}</div></header>`;
+}
+
+const FOOTER = `<footer class="nk-foot"><div class="nk-foot__in">
+<p class="nk-foot__line">Every file says where it comes from, and is fetched from there when you ask for it.</p>
+<nav class="nk-foot__links" aria-label="About Manuals"><a href="/brands">All brands</a><a href="/settings">Settings</a><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#manuals">Credits</a></nav>
+<a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a>
+</div></footer>`;
+
+// Turns a page ({ title, description, body, noindex, current, q, hero }) into the full document.
+export function page({ title, description, body, noindex = false, current = '', q = '', hero = '' }, theme = null) {
   const { icon, icons, colors } = head(theme);
   return `<!doctype html>
 <html lang="en"${theme ? ` data-theme="${theme}"` : ''}>
@@ -47,29 +65,63 @@ ${icons}
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body${hero ? ' class="home"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
-${header({ name: SITE, help: { href: '/help', label: 'Help and FAQ' }, current, theme: false, ...(theme ? { icon, darkIcon: icon } : {}) })}
+${header({ current, q, hero, icon, theme })}
 ${body.startsWith('<main') ? body : `<main id="main" class="page">\n${body}\n</main>`}
-${footer({ credits: 'manuals', note: '<a href="/settings">Settings</a>' })}${EGG_SCRIPT}
+${FOOTER}${EGG_SCRIPT}
 </body>
 </html>`;
 }
 
 // names: brand and model names offered by the browser as you type (a plain datalist, so it works with scripts off).
-function searchForm({ q = '', names = null, focus = false } = {}) {
+function searchForm({ q = '', names = null, focus = false, compact = false } = {}) {
   const list = names ? `\n  <datalist id="names">${names.map((n) => `<option value="${esc(n)}">`).join('')}</datalist>` : '';
+  const button = compact
+    ? `<button class="find__go" type="submit" aria-label="Search">${MAGNIFIER}</button>`
+    : '<button class="nk-btn nk-btn--primary" type="submit">Search</button>';
   return `<form class="find" action="/search" method="get" role="search">
-  <label class="nk-search"><span class="sr">Brand or model</span>${MAGNIFIER}<input type="search" name="q" value="${esc(q)}" placeholder="DDJ-FLX4 or Sonos" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="100"${names ? ' list="names"' : ''}${focus ? ' autofocus' : ''}></label>
-  <button class="nk-btn nk-btn--primary" type="submit">Search</button>${list}
+  <label class="find__box"><span class="sr">Brand or model</span><input type="search" name="q" value="${esc(q)}" placeholder="${compact ? 'Brand, model' : 'DDJ-FLX4 or Sonos'}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="100"${names ? ' list="names"' : ''}${focus ? ' autofocus' : ''}></label>
+  ${button}${list}
 </form>`;
 }
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-// Every brand in one plain list: the name and how many models it has. The whole row is the link.
+// Other places to look, carrying the current search where the address allows it. The data layer can pass its own list.
+const archivesFor = (q) => {
+  const enc = encodeURIComponent(q);
+  return [
+    { name: q ? 'Internet Archive' : 'Internet Archive manuals', url: q ? `https://archive.org/search?query=${enc}&and%5B%5D=mediatype%3A%22texts%22` : 'https://archive.org/details/manuals' },
+    ...(q ? [{ name: 'The web, for a PDF', url: `https://www.google.com/search?q=${enc}+manual+pdf` }] : []),
+  ];
+};
+
+function searchElsewhere(q = '', archives = archivesFor(q)) {
+  return `<section class="block elsewhere" aria-labelledby="else-h"><h2 id="else-h">Search elsewhere</h2><ul class="links">${archives.map((a) => `<li><a href="${esc(a.url)}" rel="noopener noreferrer">${esc(a.name)} ${ARROW}</a></li>`).join('')}</ul></section>`;
+}
+
+// Brands in a plain list: the name and how many models it has. The whole row is the link.
 export function brandList(brands) {
   return `<ul class="brands">${brands.map((b) => `<li><a href="/b/${b.slug}"><span class="brands__name">${esc(b.name)}</span><span class="count">${b.count}</span></a></li>`).join('')}</ul>`;
+}
+
+// The thumb index down the side of a reference book: every letter, the ones with brands are links.
+function letters(brands, current = '') {
+  const have = new Set(brands.map((b) => letterOf(b.name)));
+  return `<ul class="letters">${LETTERS.map((l) => {
+    const label = l === '0-9' ? '#' : l.toUpperCase();
+    return `<li>${have.has(l) ? `<a href="/brands/${l}"${l === current ? ' aria-current="page"' : ''} aria-label="Brands starting with ${l === '0-9' ? 'a number' : label}">${label}</a>` : `<span aria-hidden="true">${label}</span>`}</li>`;
+  }).join('')}</ul>`;
+}
+
+const art = (slug) => `<span class="art art--${slug}" aria-hidden="true"></span>`;
+
+// The device types as a plate of line drawings.
+function typePlate(entries) {
+  const count = new Map();
+  for (const e of entries) count.set(groupOf(e).slug, (count.get(groupOf(e).slug) ?? 0) + 1);
+  return `<ul class="types">${GROUPS.filter((g) => count.get(g.slug)).map((g) => `<li><a href="/t/${g.slug}">${art(g.slug)}<span class="types__name">${g.name}</span><span class="count">${plural(count.get(g.slug), 'model')}</span></a></li>`).join('')}</ul>`;
 }
 
 // The doc that gets the page's one filled button: English user manual first, then any English doc, then the first doc.
@@ -93,12 +145,16 @@ export function fileNameFor(entry, doc) {
   return manualFilename({ brand: entry.brand, model: entry.model, type: doc.type, lang: doc.lang });
 }
 
+// Where a file comes from, said on every row.
+export const sourceLabel = (entry) => (entry.docs.some((d) => d.source === 'archive') ? 'Internet Archive scan' : "Maker's own");
+
 // One model as a row. The whole row opens the model's page, where the files are.
 function modelRow(entry) {
   return `<li><a class="row" href="/m/${entry.brandSlug}/${entry.modelSlug}">
   <span class="row__name">${esc(entry.brand)} ${esc(entry.model)}</span>
   <span class="row__kind">${esc(entry.category)}</span>
-  <span class="row__docs">${plural(entry.docs.length, 'file')}</span>${CHEVRON}
+  <span class="row__docs">${plural(entry.docs.length, 'file')}</span>
+  <span class="row__from">${sourceLabel(entry)}</span>${CHEVRON}
 </a></li>`;
 }
 
@@ -114,24 +170,59 @@ const rows = (items) => `<ul class="rows">${items.join('')}</ul>`;
 
 export function home({ entries, brands }) {
   const names = [...brands.map((b) => b.name), ...entries.map((e) => `${e.brand} ${e.model}`)];
-  const body = `<section class="top">
-  <h1>Find a manual</h1>
-  <p class="lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
+  const hero = `<div class="hero">
+  <h1>Find the manual</h1>
+  <p class="hero__lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
   ${searchForm({ names, focus: true })}
-  <p class="sub">${entries.length} models from ${brands.length} brands.</p>
+  <p class="hero__count">${entries.length} models from ${brands.length} brands.</p>
+</div>`;
+  const body = `<section class="block" aria-labelledby="types-h">
+  <h2 id="types-h">What is it?</h2>
+  ${typePlate(entries)}
 </section>
 <section class="block" aria-labelledby="brands-h">
-  <h2 id="brands-h">Brands</h2>
-  ${brandList(brands)}
-</section>`;
-  return { title: 'Manuals: the maker\'s PDF, named properly', description: 'Type a brand or model and download the maker\'s own manual as a PDF with a clear file name.', body };
+  <h2 id="brands-h">Who made it?</h2>
+  ${letters(brands)}
+</section>
+${searchElsewhere()}`;
+  return { title: 'Manuals: the maker\'s PDF, named properly', description: 'Type a brand or model and download the maker\'s own manual as a PDF with a clear file name.', body, hero };
 }
 
-export function results({ q, hits, brands = [], suggestions, elsewhere = [] }) {
+export function typePage({ group, entries, brands }) {
+  const body = `<section class="top top--art">
+  <div><h1>${group.name}</h1>
+  <p class="sub">${plural(entries.length, 'model')} from ${plural(brands.length, 'brand')}</p></div>
+  ${art(group.slug)}
+</section>
+<section class="block" aria-labelledby="t-brands"><h2 id="t-brands">Brands</h2>${brandList(brands)}</section>
+<section class="block" aria-labelledby="t-models"><h2 id="t-models">Models</h2>${rows(entries.map(modelRow))}</section>`;
+  return { title: `${group.name} manuals | ${SITE}`, description: `${group.name} manuals as PDFs from their makers.`, body };
+}
+
+// Narrowing a long result: each choice is a link, the chosen one says how to undo it.
+function filterRow(label, key, options, chosen, params) {
+  if (options.length < 2 && !chosen) return '';
+  const href = (value) => {
+    const p = new URLSearchParams(params);
+    if (value) p.set(key, value); else p.delete(key);
+    p.delete('page');
+    return `/search?${esc(p.toString())}`;
+  };
+  const items = options.map((o) => (o.value === chosen
+    ? `<li><a href="${href('')}" aria-current="true" aria-label="Remove filter ${esc(o.name)}">${esc(o.name)} <span aria-hidden="true">×</span></a></li>`
+    : `<li><a href="${href(o.value)}">${esc(o.name)} <span class="count">${o.count}</span></a></li>`));
+  return `<div class="filter"><span class="filter__label">${label}</span><ul>${items.join('')}</ul></div>`;
+}
+
+export function results({ q, hits, brands = [], suggestions, elsewhere = [], filters = {}, chosen = {}, total = hits.length, page: at = 1, pages = 1, understood = '', best = null }) {
   let list;
+  const params = new URLSearchParams({ q, ...(chosen.type ? { type: chosen.type } : {}), ...(chosen.brand ? { brand: chosen.brand } : {}) });
+  const narrow = filterRow('Type', 'type', filters.types ?? [], chosen.type, params) + filterRow('Brand', 'brand', filters.brands ?? [], chosen.brand, params);
+  const step = (n, label) => { const p = new URLSearchParams(params); p.set('page', n); return `<a href="/search?${esc(p.toString())}">${label}</a>`; };
+  const pager = pages > 1 ? `<nav class="pager" aria-label="Pages">${at > 1 ? step(at - 1, 'Previous') : ''}<span>Page ${at} of ${pages}</span>${at < pages ? step(at + 1, 'Next') : ''}</nav>` : '';
   if (hits.length || brands.length) {
-    const found = [brands.length ? plural(brands.length, 'brand') : '', hits.length ? plural(hits.length, 'model') : ''].filter(Boolean).join(' and ');
-    list = `<p class="sub">${found} found.</p>${rows([...brands.map(brandRow), ...hits.map(modelRow)])}`;
+    const found = [brands.length ? plural(brands.length, 'brand') : '', total ? plural(total, 'model') : ''].filter(Boolean).join(' and ');
+    list = `${best ? `<p class="understood">Best place for this: <a href="${esc(best.url)}" rel="noopener noreferrer">${esc(best.name)}</a></p>` : ''}${understood ? `<p class="understood">Showing ${esc(understood)}</p>` : ''}<p class="sub">${found} found.</p>${narrow}${rows([...brands.map(brandRow), ...hits.map(modelRow)])}${pager}`;
   } else {
     const enc = encodeURIComponent(q);
     const sug = suggestions.length
@@ -141,18 +232,14 @@ export function results({ q, hits, brands = [], suggestions, elsewhere = [] }) {
       ? `<section class="block"><h2>Found on Notice Facile</h2><p class="sub">Not checked by us. These open Notice Facile's own pages.</p><ul class="links">${elsewhere.map((e) => `<li><a href="${esc(e.url)}" rel="noopener noreferrer">${esc(e.title)} ${ARROW}</a></li>`).join('')}</ul></section>`
       : '';
     list = `<div class="empty"><p class="lead">No manual for "${esc(q)}" here yet.</p>
-  <p>Check the model number on the label, then try these:</p>
-  <ul class="links">
-    <li><a href="https://archive.org/search?query=${enc}&amp;and%5B%5D=mediatype%3A%22texts%22" rel="noopener noreferrer">Search the Internet Archive ${ARROW}</a></li>
-    <li><a href="https://www.google.com/search?q=${enc}+manual+pdf" rel="noopener noreferrer">Search the web for the PDF ${ARROW}</a></li>
-  </ul></div>${sug}${more}`;
+  <p>Check the model number on the label, or search elsewhere below.</p></div>${sug}${more}`;
   }
   const body = `<section class="top">
   <h1>${q ? `Results for ${esc(q)}` : 'Search'}</h1>
-  ${searchForm({ q })}
 </section>
-<section class="block">${q ? list : '<p class="lead">Type a brand or model above.</p>'}</section>`;
-  return { title: `${q || 'Search'} | ${SITE}`, description: `Manuals matching ${q}.`, body, noindex: true };
+<section class="block">${q ? list : '<p class="lead">Type a brand or model above.</p>'}</section>
+${q ? searchElsewhere(q) : ''}`;
+  return { title: `${q || 'Search'} | ${SITE}`, description: `Manuals matching ${q}.`, body, noindex: true, q };
 }
 
 function docItem(entry, doc, primary) {
@@ -182,16 +269,19 @@ export function model(entry) {
   const support = entry.supportUrl
     ? `<p class="support"><a href="${esc(entry.supportUrl)}" rel="noopener noreferrer"><span>${esc(entry.brand)} support page for ${esc(entry.model)}</span>${ARROW}</a></p>`
     : '';
-  const body = `<section class="top">
-  <p class="crumbs"><a href="/b/${entry.brandSlug}">${esc(entry.brand)}</a></p>
+  const group = groupOf(entry);
+  const body = `<section class="top top--art">
+  <div><p class="crumbs"><a href="/b/${entry.brandSlug}">${esc(entry.brand)}</a> <a href="/t/${group.slug}">${group.name}</a></p>
   <h1>${esc(entry.brand)} ${esc(entry.model)}</h1>
-  ${entry.category ? `<p class="sub">${esc(entry.category)}</p>` : ''}
+  <p class="sub">${esc([entry.category, sourceLabel(entry)].filter(Boolean).join('. '))}</p></div>
+  ${art(group.slug)}
 </section>
 <section class="block">
   <ul class="docs">${items}</ul>
   ${support}
   <p class="sub">Files come from the maker when you ask for them. If the maker's server turns us away, you get the maker's own link instead.</p>
-</section>`;
+</section>
+${searchElsewhere(`${entry.brand} ${entry.model}`)}`;
   return { title: `${entry.brand} ${entry.model} manual | ${SITE}`, description: `Download the ${entry.brand} ${entry.model} manual from ${entry.brand} as a PDF with a clear file name.`, body };
 }
 
@@ -205,13 +295,15 @@ export function brandPage({ name, models }) {
   return { title: `${name} manuals | ${SITE}`, description: `${name} manuals as PDFs, from ${name}'s own site.`, body };
 }
 
-export function brandsPage({ brands }) {
+export function brandsPage({ brands, letter = '' }) {
+  const shown = letter ? brands.filter((b) => letterOf(b.name) === letter) : [];
+  const name = letter === '0-9' ? 'a number' : letter.toUpperCase();
   const body = `<section class="top">
-  <h1>All brands</h1>
-  <p class="sub">${plural(brands.length, 'brand')}</p>
+  <h1>${letter ? `Brands starting with ${name}` : 'All brands'}</h1>
+  <p class="sub">${plural(letter ? shown.length : brands.length, 'brand')}</p>
 </section>
-<section class="block">${brandList(brands)}</section>`;
-  return { title: `All brands | ${SITE}`, description: 'Every brand in the catalog.', body, current: '/brands' };
+<section class="block">${letters(brands, letter)}${letter ? brandList(shown) : ''}</section>`;
+  return { title: `${letter ? `Brands: ${name}` : 'All brands'} | ${SITE}`, description: 'Every brand in the catalog, by first letter.', body, current: letter ? '' : '/brands' };
 }
 
 const THEMES = [

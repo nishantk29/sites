@@ -1,8 +1,12 @@
 {
-  "about": "Sites that keep their own identity instead of the family look (owner direction: sites do not share one design language; 2026-12-22: much better headers and footers, and fewer boxes). A site with \"chrome\": \"own\" draws its own top bar and footer. They stay <header class=\"nk-top\"> and <footer class=\"nk-foot\">, and keep the theme button, the help link, the Credits link and the Made by hatethespurs link. Everything else still applies: the type scale, 52px controls, contrast, reduced motion. Add a site only on an owner ask.",
+  "about": "Sites that keep their own identity instead of the family look (owner direction: sites do not share one design language; 2026-12-22: much better headers and footers, and fewer boxes). A site with \"chrome\": \"own\" draws its own top bar and footer. They stay <header class=\"nk-top\"> and <footer class=\"nk-foot\">, and keep the theme button (or a link to the page named in \"themeOn\"), the help link, the Credits link and the Made by hatethespurs link. Everything else still applies: the type scale, 52px controls, contrast, reduced motion. Add a site only on an owner ask.",
   "sites": {
     "sites/sites-hub": {
       "chrome": "own"
+    },
+    "sites/manuals": {
+      "chrome": "own",
+      "themeOn": "/settings"
     }
   }
 }
