@@ -21,6 +21,9 @@ test('a text page is a reading column: left edge must match, it may be narrower'
 });
 test('footer and logo size', () => {
   assert.match(problems({ ...good, cred: { l: 64 } }).join(), /Credits/);
+  const site = { ...good, cred: { l: good.cred.l + 80 } };
+  assert.deepEqual(problems({ ...site, footFirst: good.cred }, 1, { family: false }), [], 'a Settings link before Credits is fine on a site');
+  assert.match(problems({ ...site, footFirst: { l: good.cred.l + 16 } }, 1, { family: false }).join(), /footer row left/);
   assert.match(problems({ ...good, made: { r: 1200 } }).join(), /Made by/);
   assert.match(problems({ ...good, logo: { l: 48, w: 36, h: 36 } }).join(), /not 32x32/);
 });

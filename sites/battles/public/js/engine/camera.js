@@ -8,7 +8,7 @@ export function view(cam, aspect) {
   const { x, z, dist, yaw, pitch } = cam;
   const fov = 0.56;
   // On a narrow screen step back far enough that the same width of ground stays in view.
-  const d = dist * Math.max(1, 1.35 / aspect);
+  const d = dist * Math.max(1, 1.12 / aspect);
   const eye = [x + Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d, z + Math.cos(yaw) * Math.cos(pitch) * d];
   const f = unit(sub([x, 0, z], eye)), s = unit(cross(f, [0, 1, 0])), u = cross(s, f);
   const t = 1 / Math.tan(fov / 2), near = 2, far = 1200;

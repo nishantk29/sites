@@ -14,10 +14,12 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
   const army = buildArmy(UNITS, seed);
   let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, visible = true;
   let cam = { ...(still.matches ? SHOTS[0] : WHOLE) };
-  let auto = true;
+  let auto = true, shift = 0;
 
   // The art draws the picture. No scene means this browser cannot draw it; the words below still tell the battle.
   const scene = art.create(canvas, army);
+  // Art that finishes loading something after the first frame (a font, a picture) calls scene.onchange to be redrawn.
+  if (scene) scene.onchange = () => { dirty = true; };
   if (!scene) {
     stage.classList.add('is-flat');
   } else {
@@ -39,6 +41,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
       const r = Math.min(2, devicePixelRatio || 1);
       canvas.width = Math.round(stage.clientWidth * r);
       canvas.height = Math.round(stage.clientHeight * r);
+      shift = Number(getComputedStyle(stage).getPropertyValue('--picture-shift')) || 0;
       dirty = true;
     }
     new ResizeObserver(resize).observe(stage);
@@ -64,7 +67,11 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
       }
       if (still.matches && !playing && !dirty) return;
       dirty = false;
-      const { viewProj, eye } = view(cam, canvas.width / canvas.height);
+      // While the camera follows the action it also drifts a little from side to side, so the picture is never quite still.
+      const drift = auto ? Math.sin(clock * 0.17) * 0.035 : 0;
+      const { viewProj, eye } = view(drift ? { ...cam, yaw: cam.yaw + drift } : cam, canvas.width / canvas.height);
+      // A page that lays words over one side of the picture sets --picture-shift, and the view slides out from under them.
+      if (shift) for (let i = 0; i < 16; i += 4) viewProj[i] += shift * viewProj[i + 3];
       scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
       label(viewProj);
     }
@@ -72,16 +79,23 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
     function label(m) {
       const w = stage.clientWidth, h = stage.clientHeight;
       const placed = [];
-      for (const { u, el } of tags) {
+      // Words laid over the picture (the title and the telling) are obstacles: a name slides out from under them.
+      const box = stage.getBoundingClientRect();
+      const plates = [...stage.parentNode.querySelectorAll('.title, .chapter')].map((el) => el.getBoundingClientRect())
+        .filter((r) => r.bottom > box.top && r.top < box.bottom && r.width < box.width * 0.7)
+        .map((r) => ({ x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height }));
+      const focus = CHAPTERS[chapterAt(CHAPTERS, t)].focus;
+    for (const { u, el } of tags) {
         const pose = poseAt(u.keys, t);
         const left = u.figures.filter((f) => f.falls > t).length / u.figures.length;
-        const p = names.checked && left > 0.3 && project(m, pose.x + u.tag[0], 3, pose.z + u.tag[1]);
+        const p = names.checked && left > 0.3 && (!focus || focus.includes(u.id)) && project(m, pose.x + u.tag[0], 3, pose.z + u.tag[1]);
         const shown = p && p[0] > 0.02 && p[0] < 0.98 && p[1] > 0.04 && p[1] < 0.97;
         el.hidden = !shown;
         if (!shown) continue;
         const bw = el.offsetWidth, bh = el.offsetHeight;
-        const x = Math.min(w - bw - 4, Math.max(4, p[0] * w - bw / 2));
+        let x = Math.min(w - bw - 4, Math.max(4, p[0] * w - bw / 2));
         let y = p[1] * h - bh;
+        for (const q of plates) if (x < q.x + q.w + 6 && x + bw > q.x && y < q.y + q.h && y + bh > q.y) x = Math.min(w - bw - 4, q.x + q.w + 6);
         // Step a label down past any it would sit on.
         for (const q of placed) if (x < q.x + q.w && x + bw > q.x && y < q.y + q.h && y + bh > q.y) y = q.y + q.h + 2;
         placed.push({ x, y, w: bw, h: bh });
