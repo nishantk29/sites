@@ -107,11 +107,17 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
     }
 
     // Drag to look around, pinch or scroll with Ctrl to come closer. Taking the camera stops it following.
+    // A finger that sets off up or down the screen scrolls the page (touch-action: pan-y in site.css), so the picture
+    // never traps a phone's scroll; one that sets off sideways turns the view, and may then tip it too.
     const fingers = new Map();
-    let spread = 0;
+    let spread = 0, turning = false, from = [0, 0];
     const own = () => { auto = false; follow.setAttribute('aria-pressed', 'false'); dirty = true; };
     const zoom = (by) => { own(); cam.dist = Math.min(farthest, Math.max(closest, cam.dist * by)); };
-    canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); spread = 0; });
+    canvas.addEventListener('pointerdown', (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      fingers.set(e.pointerId, [e.clientX, e.clientY]);
+      spread = 0; turning = e.pointerType !== 'touch'; from = [e.clientX, e.clientY];
+    });
     for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, (e) => { fingers.delete(e.pointerId); spread = 0; });
     canvas.addEventListener('pointermove', (e) => {
       const was = fingers.get(e.pointerId);
@@ -124,6 +130,11 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
         if (spread) zoom(spread / d);
         spread = d;
       } else {
+        if (!turning) {
+          const across = Math.abs(e.clientX - from[0]);
+          if (across < 8 || across < Math.abs(e.clientY - from[1])) return;
+          turning = true;
+        }
         own();
         cam.yaw -= dx * 0.006;
         cam.pitch = Math.min(highest, Math.max(lowest, cam.pitch + dy * 0.005));

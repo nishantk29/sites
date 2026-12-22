@@ -57,7 +57,8 @@ export function paintDetail() {
   write('ROMA', 12, -57, 9, '#7c2318');
   write('HANNIBAL', -4, 55, 9, '#17474a');
   write('AVFIDVS', -42, 40, 7, '#24525f', -Math.PI / 2);
-  write('CANNAE', 52, 59, 6.5, '#3a2d24');
+  // The town's name sits beside its hill, well inside the floor, so a narrow screen does not cut it off.
+  write('CANNAE', 28, 45, 5.5, '#3a2d24');
   const disc = (x, z, r, colour) => { g.fillStyle = colour; g.beginPath(); g.arc(x, z, r, 0, Math.PI * 2); g.fill(); };
   // Olive trees, drawn side-on as Roman floors show them.
   for (const [x, z, k] of [[44, -60, 1], [61, -51, 1.15], [65, -19, 0.9], [66, 9, 1], [-36, 64, 0.9], [-50, 14, 0.8], [-48, -61, 0.9]]) {
@@ -102,7 +103,7 @@ export function layFloor(detail) {
   write('ROMA', 10, -56, INK_ROME);
   write('HANNIBAL', 0, 52, INK_PUNIC);
   write('AUFIDUS', -30, -56, INK_PUNIC);
-  write('CANNAE', 46, 58, INK);
+  write('CANNAE', 20, 38, INK);
 
   // Patches of scrub, so the plain is not one flat colour.
   const patches = Array.from({ length: 70 }, () => ({ x: (rand() - 0.5) * 140, z: (rand() - 0.5) * 136, r: 2 + rand() * 6 }));
@@ -274,8 +275,8 @@ export function create(canvas, army) {
       renderer.update(troops, figures.data, figures.frame(t, clock));
       // The light turns towards evening over the second half of the battle.
       const dusk = smooth(Math.min(1, Math.max(0, (t - 60) / 40)));
-      const up = 0.62 - 0.3 * dusk, flat = Math.sqrt(1 - up * up);
-      renderer.draw([floor, troops], { viewProj, eye, time: clock, dusk: dusk * 0.85, sun: [-0.8 * flat, up, 0.6 * flat] });
+      const up = 0.62 - 0.2 * dusk, flat = Math.sqrt(1 - up * up);
+      renderer.draw([floor, troops], { viewProj, eye, time: clock, dusk: dusk * 0.7, sun: [-0.8 * flat, up, 0.6 * flat] });
     },
   };
   return scene;

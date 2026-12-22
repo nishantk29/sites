@@ -32,7 +32,8 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   const now = () => page.evaluate(() => window.battle.t);
   const cam = () => page.evaluate(() => ({ ...window.battle.cam }));
   const text = (id) => page.locator(`#${id}`).textContent();
-  const shot = async (name) => { await page.waitForTimeout(2500); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${out}/${size}-${scheme}-${name}.jpg`, type: 'jpeg', quality: 78 }); };
+  const rest = async () => { for (let was = -1, i = 0; i < 60; i++) { const d = (await cam()).dist; if (Math.abs(d - was) < 0.15) return; was = d; await page.waitForTimeout(500); } };
+  const shot = async (name) => { await rest(); await page.waitForTimeout(1200); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${out}/${size}-${scheme}-${name}.jpg`, type: 'jpeg', quality: 78 }); };
   const log = (step) => console.log(`${size}: ${step}`);
 
   assert.equal(await page.locator('#stage.is-flat').count(), 0, 'the picture is drawn');
@@ -130,6 +131,27 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   await page.keyboard.press(' ');
   await page.click('#follow');
   assert.equal(await page.getAttribute('#follow', 'aria-pressed'), 'true');
+  if (size === 'phone') {
+    // One finger: a swipe up the picture scrolls the page and leaves the camera alone; a swipe across turns the view.
+    const touch = await page.context().newCDPSession(page);
+    const swipe = async (dx, dy) => {
+      const at = (k) => [{ x: cx + dx * k, y: cy + dy * k, id: 1 }];
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) });
+      for (const k of [0.2, 0.4, 0.6, 0.8, 1]) { await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(k) }); await page.waitForTimeout(40); }
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.waitForTimeout(400);
+    };
+    await page.evaluate(() => scrollTo(0, 0));
+    await swipe(0, -180);
+    assert.ok(await page.evaluate(() => scrollY) > 60, 'a swipe up the picture scrolls the page');
+    assert.equal(await page.getAttribute('#follow', 'aria-pressed'), 'true', 'a swipe up leaves the camera following');
+    await page.evaluate(() => scrollTo(0, 0));
+    await swipe(-140, 12);
+    assert.equal(await page.getAttribute('#follow', 'aria-pressed'), 'false', 'a swipe across takes the camera');
+    assert.equal(await page.evaluate(() => scrollY), 0, 'a swipe across does not scroll the page');
+    await page.click('#follow');
+    log('one finger: up scrolls the page, across turns the view');
+  }
   log('names, drag, zoom, keyboard and follow');
   await page.locator('#scrub').fill('74');
   await shot('2-encirclement');

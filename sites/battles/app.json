@@ -25,15 +25,6 @@
         ]
       },
       {
-        "name": "Prata (typeface)",
-        "licence": "SIL Open Font License 1.1",
-        "url": "https://github.com/cyrealtype/Prata",
-        "files": [
-          "public/fonts/prata-latin-400-normal.woff2",
-          "public/fonts/prata-OFL.txt"
-        ]
-      },
-      {
         "name": "Geist (typeface, via the nk design system)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/vercel/geist-font",
@@ -52,14 +43,6 @@
         ]
       },
       {
-        "name": "Terrain Tiles (ground heights for Austerlitz: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM courtesy of the U.S. Geological Survey)",
-        "licence": "Open data, attribution required",
-        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-        "files": [
-          "public/austerlitz/ground.webp"
-        ]
-      },
-      {
         "name": "Natural Earth 1:110m land (home page map)",
         "licence": "Public domain",
         "url": "https://www.naturalearthdata.com/",
@@ -67,8 +50,25 @@
           "map-data.mjs",
           "scripts/build-map.mjs"
         ]
+      },
+      {
+        "name": "Prata (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/cyrealtype/Prata",
+        "files": [
+          "public/fonts/prata-latin-400-normal.woff2",
+          "public/fonts/prata-OFL.txt"
+        ]
+      },
+      {
+        "name": "Terrain Tiles (ground heights for Austerlitz: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM courtesy of the U.S. Geological Survey)",
+        "licence": "Open data, attribution required",
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "files": [
+          "public/austerlitz/ground.webp"
+        ]
       }
     ],
-    "note": "Historical figures are from the ancient and modern sources linked on each battle page. The pictures and movements are the site's own work."
+    "note": "Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work."
   }
 }
