@@ -34,7 +34,7 @@ export function searchBox(opts: SearchOpts): HTMLElement {
     spellcheck: 'false',
     enterkeyhint: 'search',
     maxlength: 100,
-    placeholder: 'Search a movie or show',
+    placeholder: 'Search for a show or movie',
     'aria-label': 'Search movies and shows',
   });
   input.value = opts.initial ?? '';

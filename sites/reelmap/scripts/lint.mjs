@@ -8,7 +8,9 @@ const rules = [
   { re: /\bstyle\s*=\s*["']|['"]style['"]\s*:/, msg: 'no inline style attributes (CSP)', in: /^src\/client\/(?!dom\.ts)/ },
   { re: /console\.(log|debug|info)\(/, msg: 'no console logging in shipped code', in: /^src\// },
   { re: /—/, msg: 'no em dashes in copy', in: /^(src|docs|README)/ },
-  { re: /<script>(?!<\/script>)|\son[a-z]+="/, msg: 'no inline scripts or handlers', in: /\.html$/ },
+  // The one inline script allowed is the family theme head that `npm run sync-ds` writes after its marker; the Worker's policy
+  // carries its hash (src/worker/headers.ts) and root scripts/theme-toggle.test.mjs checks the two match.
+  { re: /(?<!<!-- nk-theme \{\} -->)<script>(?!<\/script>)|\son[a-z]+="/, msg: 'no inline scripts or handlers', in: /\.html$/ },
   { re: /TMDB_READ_ACCESS_TOKEN\s*=\s*["'][^"']+/, msg: 'no hard-coded token', in: /./ },
 ];
 
