@@ -19,12 +19,18 @@ page({
   css: '/css/agincourt.css',
   preload: '/fonts/grenze-gotisch-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
+<div class="theatre">
 <div class="title"><h1>Agincourt</h1><p>25 October 1415, northern France. Henry V of England against the army of Charles VI of France.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A page of an illuminated manuscript. Two armies stand up from the painted field and move across it between two woods. The same events are told in words under the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A page of an illuminated manuscript. Two armies stand up from the painted field and move across it between two woods. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving page. The battle is still told below, step by step.</p>
+  <p class="flat-note">This browser cannot draw the moving page. The battle is still told here, step by step.</p>
 </div>
+<section class="chapter" aria-live="polite">
+  <p class="chapter__count" id="phase">1 of 7</p>
+  <h2 id="title">Two armies wait</h2>
+  <p id="text">It has rained all night on newly sown fields. Henry V wants to reach Calais, and a larger French army stands across his road. For hours neither side moves.</p>
+</section>
 <div class="controls">
   <div class="controls__row">
     <button type="button" class="nk-btn" id="prev">Back</button>
@@ -40,18 +46,14 @@ page({
     <button type="button" class="nk-btn" id="farther">Farther</button>
   </div>
 </div>
-<section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 7</p>
-  <h2 id="title">Two armies wait</h2>
-  <p id="text">It has rained all night on newly sown fields. Henry V wants to reach Calais, and a larger French army stands across his road. For hours neither side moves.</p>
-</section>
+</div>
+<div class="prose">
 <fieldset class="readings">
   <legend>How big were the armies? Historians disagree. Pick an estimate to see it on the page.</legend>
   <label><input type="radio" name="reading" value="curry"><span><b>12,000 French</b><span>against 9,000 English. Anne Curry</span></span></label>
   <label><input type="radio" name="reading" value="mortimer" checked><span><b>15,000 French</b><span>against 8,000 English. Ian Mortimer</span></span></label>
   <label><input type="radio" name="reading" value="rogers"><span><b>24,000 French</b><span>against 6,000 English. Clifford Rogers</span></span></label>
 </fieldset>
-<div class="prose">
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">40</span> soldiers. North is at the top, so the French start above and the English below. A figure that falls loses its paint and stays on the page as a pen drawing.</p>
 <ul class="key">
@@ -72,8 +74,8 @@ page({
   <thead><tr><th scope="col">Source</th><th scope="col">French</th><th scope="col">English</th></tr></thead>
   <tbody>
     <tr><th scope="row">The English priest</th><td>three dukes, five counts, more than 90 other lords, over 1,500 knights and 4,000 to 5,000 other nobles</td><td>the Duke of York, the Earl of Suffolk, two new knights and nine or ten others</td></tr>
-    <tr><th scope="row">Monstrelet</th><td>not totalled in the passage used here</td><td>about 1,600</td></tr>
-    <tr><th scope="row">English records</th><td></td><td>at least 112</td></tr>
+    <tr><th scope="row">Monstrelet</th><td>no total in the chapters used here</td><td>about 1,600</td></tr>
+    <tr><th scope="row">English records</th><td>none</td><td>at least 112</td></tr>
   </tbody>
 </table></div>
 <h2>What is uncertain</h2>
@@ -91,12 +93,12 @@ page({
 <ul>
   <li><a href="${GESTA}">The Deeds of Henry the Fifth</a>, by a priest who sat with the English baggage during the battle. New translation, University of Southampton (PDF).</li>
   <li><a href="${MONSTRELET}">Enguerrand de Monstrelet, Chronicles</a>. A French writer of the next generation.</li>
-  <li><a href="${WAVRIN}">Jehan de Wavrin</a>, who was with the French army as a boy.</li>
+  <li><a href="${WAVRIN}">Jehan de Wavrin</a>, who says he was with the French army, aged fifteen. He wrote at least thirty years later and leaned on Monstrelet.</li>
   <li><a href="${CURRY}">Anne Curry on the records of both armies</a>.</li>
   <li><a href="${MORTIMER}">Ian Mortimer, 1415: Henry V’s Year of Glory, on the numbers</a>.</li>
   <li><a href="${ROGERS}">Clifford Rogers’s estimate, in a 2009 report on the debate</a>.</li>
   <li><a href="${HERITAGE}">British Heritage, Battle of Agincourt</a>, on the French order of battle and the English dead.</li>
-  <li><a href="${ARCHAEOLOGY}">The Agincourt Battlefield Archaeology Project</a>.</li>
+  <li><a href="${ARCHAEOLOGY}">The Agincourt Battlefield Archaeology Project</a>, and two papers that question the traditional site: <a href="https://www.tandfonline.com/doi/abs/10.1163/157407705774928935">an alternative location</a> (2005) and <a href="https://www.cambridge.org/core/books/abs/journal-of-medieval-military-history-xxi/battle-is-its-ground-conflict-analysis-and-a-case-study-of-agincourt-1415/441B4B7113BEA8923B97A6D097899E5F">A Battle is Its Ground</a> (2023).</li>
   <li><a href="${CROWD}">A mathematical model of the crowd at Agincourt</a>, on why the front broke into heaps.</li>
   <li><a href="http://employees.oneonta.edu/farberas/arth/marginal_matters/boucicaut_hours.html">Notes on the Boucicaut Hours</a>, for the borders and the marshal’s later life.</li>
 </ul>

@@ -14,13 +14,13 @@ export const ESTIMATES = [
 ];
 
 export const CHAPTERS = [
-  { t: 0, title: 'Two armies wait', text: 'It has rained all night on newly sown fields. Henry V wants to reach Calais, and a larger French army stands across his road. For hours neither side moves.' },
-  { t: 12, title: 'Henry moves first', text: 'The English walk forward to within bowshot, where woods close in on both sides. The archers hammer sharpened stakes into the ground in front of them and begin to shoot.' },
-  { t: 28, title: 'The charge at the archers', text: 'French horsemen on both wings ride at the archers. Fewer come than were ordered. Arrows and stakes stop them, and wounded horses bolt back through their own men.' },
-  { t: 42, title: 'The walk through the mud', text: 'The French vanguard, the greatest lords among them, crosses the churned mud on foot in heavy armour, heads bent against the arrows. It splits into three columns, aims for the English banners and pushes the line back about the length of a lance.' },
-  { t: 63, title: 'The crush', text: 'The ranks behind keep pressing forward, and the men in front have no room to lift their arms. The archers drop their bows and come in from the sides with swords, axes and mallets. Many who fall in the press are never able to get up.' },
-  { t: 86, title: 'The prisoners', text: 'The English are sorting the living from the dead when a cry goes up that the French are gathering again. Prisoners who had already surrendered are killed. The most valuable lords are spared. No one recorded how many died this way.' },
-  { t: 105, title: 'The end of the day', text: 'The last French horsemen leave. Thousands of French dead lie on the field, among them three dukes and the Constable of France. English dead may number a few hundred, among them the Duke of York. Henry marches on to Calais.' },
+  { t: 0, title: 'Two armies wait', focus: ['king', 'archersWest', 'vanCentre', 'main'], text: 'It has rained all night on newly sown fields. Henry V wants to reach Calais, and a larger French army stands across his road. For hours neither side moves.' },
+  { t: 12, title: 'Henry moves first', focus: ['king', 'york', 'archersWest', 'vanCentre'], text: 'The English walk forward to within bowshot, where woods close in on both sides. The archers hammer sharpened stakes into the ground in front of them and begin to shoot.' },
+  { t: 28, title: 'The charge at the archers', focus: ['horseWest', 'archersWest', 'vanCentre'], text: 'French horsemen on both wings ride at the archers. Fewer come than were ordered. Arrows and stakes stop them, and wounded horses bolt back through their own men.' },
+  { t: 42, title: 'The walk through the mud', focus: ['king', 'york', 'vanCentre', 'main'], text: 'The French vanguard, the greatest lords among them, crosses the churned mud on foot in heavy armour, heads bent against the arrows. It splits into three columns, aims for the English banners and pushes the line back about the length of a lance.' },
+  { t: 63, title: 'The crush', focus: ['king', 'york', 'archersWest', 'vanCentre', 'main'], text: 'The ranks behind keep pressing forward, and the men in front have no room to lift their arms. The archers drop their bows and come in from the sides with swords, axes and mallets. Many who fall in the press are never able to get up.' },
+  { t: 86, title: 'The prisoners', focus: ['prisoners', 'raiders', 'rear', 'king'], text: 'The English are sorting the living from the dead when a cry goes up that the French are gathering again. Prisoners who had already surrendered are killed. The most valuable lords are spared. No one recorded how many died this way.' },
+  { t: 105, title: 'The end of the day', focus: ['king', 'prisoners'], text: 'The last French horsemen leave. Thousands of French dead lie on the field, among them three dukes and the Constable of France. English dead may number a few hundred, among them the Duke of York. Henry marches on to Calais.' },
 ];
 
 // The wings are written once, for the east side, and mirrored for the west.
@@ -52,7 +52,7 @@ export const UNITS = [
 
   ...mirrored('horse', { side: 'france', kind: 'knight', figures: 15, counts: [12, 15, 15], label: 'French horsemen', tag: [4, -5], sides: { East: { label: undefined } }, keys: [
     { t: 0, x: 45, z: -25, w: 9, d: 9, a: 180 }, { t: 28 }, { t: 35, x: 37, z: 1, wild: 0.6, alive: 0.8 }, { t: 38, x: 35, z: 7, wild: 1, alive: 0.62 },
-    { t: 41, x: 32, z: 2, a: 270 }, { t: 46, x: 24, z: -20, a: 340, w: 13, d: 13, alive: 0.5 }, { t: 58, x: 34, z: -58, a: 360 }, { t: 120 } ] }),
+    { t: 41, x: 32, z: 2, a: 270 }, { t: 46, x: 24, z: -20, a: 340, w: 13, d: 13, alive: 0.5 }, { t: 58, x: 34, z: -61, a: 360 }, { t: 120 } ] }),
   { id: 'vanWest', side: 'france', kind: 'frenchArms', figures: 40, counts: [32, 40, 40], keys: [
     { t: 0, x: -18, z: -25, w: 18, d: 11, a: 180 }, { t: 38 }, { t: 44, z: -15, wild: 0.6 }, { t: 57, x: -18, z: 9, w: 11, d: 16, wild: 0.2, alive: 0.94 },
     { t: 63, z: 12 }, { t: 74, z: 11, d: 13, alive: 0.55, wild: 0.5 }, { t: 85, z: 8, alive: 0.17, wild: 1 }, { t: 98, x: -24, z: -40, a: 340 }, { t: 105, z: -60 }, { t: 120 } ] },
@@ -63,17 +63,17 @@ export const UNITS = [
     { t: 0, x: 18, z: -25, w: 18, d: 11, a: 180 }, { t: 38 }, { t: 44, z: -15, wild: 0.6 }, { t: 57, x: 18, z: 9, w: 11, d: 16, wild: 0.2, alive: 0.94 },
     { t: 63, z: 12 }, { t: 74, z: 11, d: 13, alive: 0.55, wild: 0.5 }, { t: 85, z: 8, alive: 0.17, wild: 1 }, { t: 98, x: 24, z: -40, a: 380 }, { t: 105, z: -60 }, { t: 120 } ] },
   { id: 'bows', side: 'france', kind: 'crossbow', figures: 125, counts: [100, 125, 100], keys: [
-    { t: 0, x: 0, z: -34.5, w: 74, d: 5, a: 180 }, { t: 50 }, { t: 64, z: -36, wild: 0.3 }, { t: 82 }, { t: 98, z: -52, a: 360, wild: 1 }, { t: 105, z: -60 }, { t: 120 } ] },
+    { t: 0, x: 0, z: -34.5, w: 74, d: 5, a: 180 }, { t: 50 }, { t: 64, z: -36, wild: 0.3 }, { t: 82 }, { t: 98, z: -52, wild: 1 }, { t: 105, z: -60 }, { t: 120 } ] },
   { id: 'main', side: 'france', kind: 'frenchArms', figures: 75, counts: [60, 75, 75], label: 'French main battle', who: 'Alençon and Bar', tag: [12, -4], flags: [['alencon', 0.35, 0.3]], keys: [
     { t: 0, x: 0, z: -42, w: 60, d: 6, a: 180 }, { t: 50 }, { t: 66, z: -9, w: 48, d: 8 }, { t: 74, z: -4, w: 44, alive: 0.92, wild: 0.4 },
-    { t: 86, z: -3, alive: 0.62, wild: 0.9 }, { t: 98, z: -44, a: 360, w: 54 }, { t: 105, z: -60 }, { t: 120 } ] },
+    { t: 86, z: -3, alive: 0.62, wild: 0.9 }, { t: 98, z: -44, w: 54 }, { t: 105, z: -60 }, { t: 120 } ] },
   { id: 'rear', side: 'france', kind: 'rider', figures: 25, counts: [16, 25, 25], label: 'French rearguard', who: 'on horseback', tag: [24, -3], keys: [
-    { t: 0, x: 0, z: -49, w: 66, d: 4, a: 180 }, { t: 84 }, { t: 94, z: -34, w: 40, d: 7, wild: 0.4 }, { t: 100 }, { t: 110, z: -60, a: 360, w: 60 }, { t: 120 } ] },
+    { t: 0, x: 0, z: -49, w: 66, d: 4, a: 180 }, { t: 84 }, { t: 94, z: -34, w: 40, d: 7, wild: 0.4 }, { t: 100 }, { t: 110, z: -60, w: 60 }, { t: 120 } ] },
   // Only the largest reading counts the men-at-arms' armed servants as fighting men.
   { id: 'servants', side: 'france', kind: 'servant', figures: 250, counts: [0, 0, 250], keys: [
-    { t: 0, x: 0, z: -53, w: 76, d: 7, a: 180 }, { t: 84 }, { t: 96, wild: 0.6 }, { t: 108, z: -62, a: 360 }, { t: 120 } ] },
+    { t: 0, x: 0, z: -53, w: 76, d: 7, a: 180 }, { t: 84 }, { t: 96, wild: 0.6 }, { t: 108, z: -62 }, { t: 120 } ] },
   { id: 'raiders', side: 'france', kind: 'servant', figures: 15, counts: [15, 15, 15], from: 70, label: 'Raid on the baggage', tag: [0, 3], keys: [
-    { t: 0, x: -400, z: 40, w: 9, d: 5, a: 120 }, { t: 69.9 }, { t: 70, x: -54 }, { t: 82, x: -14, z: 57, a: 95, wild: 0.6 }, { t: 90 }, { t: 104, x: -58, z: 46, a: -60 }, { t: 120 } ] },
+    { t: 0, x: -400, z: 40, w: 9, d: 5, a: 120 }, { t: 69.9 }, { t: 70, x: -54 }, { t: 82, x: -14, z: 57, a: 95, wild: 0.6 }, { t: 97 }, { t: 106, x: -58, z: 46, a: -60 }, { t: 120 } ] },
   { id: 'prisoners', side: 'france', kind: 'prisoner', figures: 24, counts: [24, 24, 24], from: 80, label: 'Prisoners', tag: [0, 5], keys: [
     { t: 0, x: -400, z: 14, w: 24, d: 5, a: 180 }, { t: 79.9 }, { t: 80, x: 0 }, { t: 90, z: 34, w: 28, d: 6 }, { t: 94 }, { t: 101, alive: 0.3 }, { t: 120 } ] },
 ];

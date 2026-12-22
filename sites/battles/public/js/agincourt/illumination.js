@@ -16,7 +16,7 @@ uniform sampler2D paint,metal; uniform vec3 eye,n,s; uniform float time,dusk; un
 float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
 float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
 void main(){
-  vec3 day=mix(vec3(1.),vec3(.86,.70,.56),dusk);
+  vec3 day=mix(vec3(1.),vec3(.92,.78,.64),dusk);
   if(kind==0){ // the dark table, with the page's shadow
     vec2 a=max(page.xy-w.xz,w.xz-page.zw); float d=length(max(a-vec2(-1.,1.),0.));
     float grain=noise(w.xz*vec2(.25,5.))*.5+noise(w.xz*vec2(.6,17.))*.5;
@@ -44,7 +44,7 @@ const PIECE_FS = `#version 300 es
 precision highp float; in vec2 q; in vec4 k; in vec2 f; uniform sampler2D paint; uniform float dusk,time; uniform vec2 px; out vec4 c;
 void main(){ vec2 t=q; float shade=1.;
   if(k.z>0.){ float a=smoothstep(.08,.5,f.x); t.y+=sin(f.x*8.-time*3.2+k.z)*.016*a*px.y; shade=1.-.13*a*cos(f.x*8.-time*3.2+k.z); }
-  vec4 p=texture(paint,t); c=vec4(p.rgb*mix(vec3(1.),vec3(.88,.71,.57),dusk)*shade*k.w,p.a)*k.y; }`;
+  vec4 p=texture(paint,t); c=vec4(p.rgb*mix(vec3(1.),vec3(.93,.79,.66),dusk)*shade*k.w,p.a)*k.y; }`;
 const FLOATS = 15;
 
 function renderer(canvas) {
@@ -134,7 +134,7 @@ const MAN = 0.06, clamp = (v) => Math.min(1, Math.max(0, v));
 
 function plantWoods() {
   const rand = rng(77), out = [];
-  const clear = [[-56, -2, 9.5, 12], [56, 7, 9.5, 13], [-27, 58, 8, 9]]; // x, z, half width, half depth
+  const clear = [[-56, 2, 10, 16], [56, 9, 10.5, 17], [-27, 58, 8, 9]]; // x, z, half width, half depth
   for (let z = PICTURE.hinge + 1; z < PICTURE.foot - 2; z += 3.3) for (let x = -64; x <= 64; x += 3.7) {
     const px = x + (rand() - 0.5) * 2.6, pz = z + (rand() - 0.5) * 2.4, edge = woodEdge(pz, px < 0 ? 0 : 1);
     if (Math.abs(px) < edge + 1.4 || Math.abs(px) > 64.5 || clear.some(([a, b, r, q]) => Math.hypot((px - a) / r, (pz - b) / q) < 1)) continue;
@@ -183,6 +183,9 @@ export function create(canvas, army) {
       const pose = poseAt(unit.keys, t), before = poseAt(unit.keys, Math.max(0, t - 0.4));
       const pace = Math.hypot(pose.x - before.x, pose.z - before.z), show = clamp((t - (unit.from || -9)) / 2.5) * clamp((pose.z + 60) / 5);
       if (unit.from && t < unit.from) return;
+      // Men who retreat turn round where they stand; the block itself does not wheel.
+      const vx = pose.x - before.x, vz = pose.z - before.z, r = (pose.a * Math.PI) / 180;
+      const about = unit.side === 'france' && pace > 0.05 && vx * Math.sin(r) - vz * Math.cos(r) < 0 ? 180 : 0;
       const fight = t > 57 && t < 90 && pose.wild > 0.05, shoot = unit.kind === 'archer' && unit.side === 'england' && t > 27 && t < 62;
       unit.figures.forEach((f, i) => {
         if (ranks[ui][i] >= unit.counts[reading]) return;
@@ -195,15 +198,15 @@ export function create(canvas, army) {
           put(`fallen/${kind}/${pick % 3}/${pick % 5}`, x, 0, z, MAN, { flip: pick % 2 === 1, alpha: smooth(gone), back: 1.5 });
         }
         if (gone >= 1 || show <= 0) return;
-        const [dir, flip] = facing(p.a + f.jx * (14 + w * 90));
+        const [dir, flip] = facing(p.a + about + f.jx * (14 + w * 90));
         const beat = Math.sin(clock * 5.2 + f.phase) > 0, slow = Math.sin(clock * 1.7 + f.phase * 3) > 0;
         let kind = unit.kind, act = 0;
         if (kind === 'knight' && t > 39 && f.luck < 0.5) kind = 'loose';
         if (pace > 0.05) act = beat ? 1 : 0;
         if (shoot && pace < 0.05) act = slow ? 2 : 0;
-        if (fight) act = kind.endsWith('Arms') || (kind === 'archer' && t > 64) ? (slow ? 3 : 2) : act;
+        if (fight) act = kind.endsWith('Arms') || (kind === 'archer' && t > 64) ? (slow && f.luck < 0.55 ? 3 : 2) : act;
         else if (kind === 'frenchArms' && t > 50 && t < 60 && unit.id !== 'main') act = 2;
-        if (kind === 'archer' && act === 2 && t > 64) act = beat ? 3 : 1;
+        if (kind === 'archer' && act === 2 && t > 64) act = beat ? 1 : 0;
         if (kind === 'knight') act = pace > 0.05 ? 1 : 0;
         act = Math.min(act, POSES[kind] - 1);
         const hop = pace > 0.05 ? Math.abs(Math.sin(clock * 5.2 + f.phase)) * 0.16 : 0;
@@ -220,7 +223,7 @@ export function create(canvas, army) {
   // Volleys: every arrow's place depends only on the moment, so the slider can run them backwards.
   function arrows(t) {
     if (t < 27 || t > 63) return;
-    const many = t < 58 ? 170 : 70, van = poseAt(army.find((u) => u.id === 'vanCentre').keys, t).z, R = [m[0], m[4], m[8]], U = [m[1], m[5], m[9]];
+    const many = t < 48 ? 130 : 44, van = poseAt(army.find((u) => u.id === 'vanCentre').keys, t).z, R = [m[0], m[4], m[8]], U = [m[1], m[5], m[9]];
     const lr = Math.hypot(...R), lu = Math.hypot(...U);
     for (let i = 0; i < many; i++) {
       const turn = t * 0.62 + ((i * 0.6180339) % 1), u = turn % 1, shot = Math.floor(turn), born = t - u / 0.62;

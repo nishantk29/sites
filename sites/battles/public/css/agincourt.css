@@ -3,6 +3,7 @@
 :root { --battle-font: "Grenze Gotisch", serif; }
 .battle h1 { font-size: 44px; }
 .battle .chapter h2, .battle .prose h2 { font-size: 28px; line-height: 1.15; }
+.theatre .title h1 { letter-spacing: 0; }
 .stage { background: #17110f; }
 /* Name tags look like slips of vellum with a painted edge. */
 .tag { background: #efe5cb; color: #2b1a14; border-left-color: #b8301f; }
@@ -17,5 +18,6 @@
 .readings label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .readings input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
 .readings b, .readings span span { display: block; }
-.readings span span { color: var(--ink-2, var(--ink-3)); }
+.readings span span { color: var(--ink-3); }
+@media (min-width: 900px) and (min-height: 560px) { .theatre .chapter { background: #efe5cb; color: #2b1a14; border-top-color: #2447a0; } }
 @media (min-width: 800px) { .readings { grid-template-columns: repeat(3, 1fr); } .readings legend { grid-column: 1 / -1; } }
