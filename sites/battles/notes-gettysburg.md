@@ -6,7 +6,7 @@ State: first draft of the code, only syntax-checked. It has never been run or lo
 - Art: a hand-coloured lithograph, made in the same year as the battle. Models: Currier & Ives, 1863, and John Bachelder's
   bird's-eye "Gettysburg battle-field", c1863 (Union in blue, Confederates in red). Philippoteaux's cyclorama is from 1883-84, so not used.
 - Headline font: Besley (OFL), a revival of Clarendon, 1845. Files and licence are in `public/fonts/`.
-- One figure is 100 men, one cannon about 6 guns. Heights are drawn 5 times too tall; say so on the page.
+- One figure is 100 men, one cannon about 6 guns. Heights are drawn 7 times too tall; say so on the page.
 - The Confederate flag is drawn as plain red cloth. A fallen figure means killed, wounded, captured or missing.
 
 ## Files

@@ -22,14 +22,14 @@ export function paintGround(size) {
   g.fillStyle = PAPER; g.fillRect(-SHEET, -SHEET, SHEET * 2, SHEET * 2);
   g.save();
   g.beginPath(); g.rect(-HALF.x, -HALF.z, HALF.x * 2, HALF.z * 2); g.clip();
-  g.fillStyle = '#d9d3a2'; g.fillRect(-HALF.x, -HALF.z, HALF.x * 2, HALF.z * 2);
+  g.fillStyle = '#cfcd97'; g.fillRect(-HALF.x, -HALF.z, HALF.x * 2, HALF.z * 2);
 
   // Farm lots: the land cut again and again into fields, each with its own wash and a rail fence.
   const washes = ['#c8cc8c', '#b9c47f', '#d6cf94', '#e3d7a0', '#cdc588', '#aebd78', '#dfcf95', '#c3c786', '#e6dcae', '#d5c385'];
   const lots = [];
   const cut = (quad, depth) => {
     const [a, b, c, d] = quad, len = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
-    if (depth > 9 || (Math.max(len(a, b), len(b, c)) < 7 + rand() * 4)) { lots.push(quad); return; }
+    if (depth > 9 || (Math.max(len(a, b), len(b, c)) < 6 + rand() * 11)) { lots.push(quad); return; }
     const mix = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u], u = 0.36 + rand() * 0.28, v = u + (rand() - 0.5) * 0.08;
     if (len(a, b) > len(b, c)) { const m = mix(a, b, u), n = mix(d, c, v); cut([a, m, n, d], depth + 1); cut([m, b, c, n], depth + 1); }
     else { const m = mix(b, c, u), n = mix(a, d, v); cut([a, b, m, n], depth + 1); cut([n, m, c, d], depth + 1); }
@@ -38,8 +38,8 @@ export function paintGround(size) {
   cut([[-R, -R], [R, -R], [R, R], [-R, R]].map(([x, z]) => [x * Math.cos(lean) - z * Math.sin(lean), x * Math.sin(lean) + z * Math.cos(lean)]), 0);
   for (const quad of lots) {
     const wash = washes[Math.floor(rand() * washes.length)];
-    trace(wobble(quad, 0.35), true); g.globalAlpha = 0.85; g.fillStyle = wash; g.fill();
-    g.globalAlpha = 0.35; g.strokeStyle = wash; g.lineWidth = 0.5; g.stroke(); // colour pools at the edge of a wash
+    trace(wobble(quad, 0.35), true); g.globalAlpha = 0.5; g.fillStyle = wash; g.fill();
+    g.globalAlpha = 0.3; g.strokeStyle = wash; g.lineWidth = 0.5; g.stroke(); // colour pools at the edge of a wash
     if (rand() < 0.3) { // ploughed or planted in rows
       g.save(); trace(quad, true); g.clip(); g.globalAlpha = 0.22; g.strokeStyle = '#7a6c3e'; g.lineWidth = 0.09; g.beginPath();
       const [p, q, r, s] = quad;

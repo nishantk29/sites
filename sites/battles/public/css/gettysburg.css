@@ -5,6 +5,6 @@
 .stage { background: #332b25; }
 .tag { background: #f3ead3; border-left-color: #2f5788; }
 .tag--confederate { border-left-color: #a8382a; }
-.hour { position: absolute; left: 8px; bottom: 8px; margin: 0; padding: 2px 8px; background: #f3ead3; color: #1f1914; font-family: Besley, serif; font-weight: 700; font-size: 16px; pointer-events: none; }
+.hour { position: absolute; right: var(--s2); bottom: var(--s2); margin: 0; padding: 0 var(--s2); background: #f3ead3; color: #1f1914; font-family: Besley, serif; font-weight: 700; font-size: 17px; pointer-events: none; }
 .is-flat .hour { display: none; }
 .k--union { background: #2f5788; } .k--confederate { background: #a8382a; } .k--down { background: #8d8778; }

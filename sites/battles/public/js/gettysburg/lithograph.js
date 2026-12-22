@@ -15,14 +15,14 @@ uniform vec3 sun; uniform vec3 wash; uniform float night;
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
-float grain(vec2 w){ float px=max(length(dFdx(w)),length(dFdy(w)))*2.6; float l=log2(1./px), a=floor(l), f=l-a;
+float grain(vec2 w){ float px=sqrt(length(dFdx(w))*length(dFdy(w)))*1.5; float l=log2(1./px), a=floor(l), f=l-a;
   return mix(noise(w*exp2(a)),noise(w*exp2(a+1.)+17.),f); }
-vec3 crayon(vec3 colour, vec3 N, vec2 w){
+vec3 crayon(vec3 colour, vec3 N, vec2 w, float bare){
   float flatLight=max(sun.y,.2), light=dot(N,sun);
-  float dark=clamp(.13+(flatLight-light)*1.5,0.,.95)+night*.12;
+  float dark=(clamp(.12+(flatLight-light)*2.6,0.,.92)+night*.1)*bare;
   float g=grain(w), ink=smoothstep(g-.2,g+.22,dark);
-  vec3 c=mix(colour,vec3(.17,.14,.12),ink*.56);
-  c+=max(light-flatLight,0.)*vec3(.16,.13,.07);
+  vec3 c=mix(colour*(1.-.3*smoothstep(.12,.8,dark)),vec3(.17,.14,.12),ink*.5);
+  c+=max(light-flatLight,0.)*vec3(.3,.26,.17)*bare;
   return c*wash;
 }`;
 
@@ -31,7 +31,8 @@ layout(location=0) in vec3 p; layout(location=1) in vec3 n; uniform mat4 vp; out
 void main(){ vN=n; vW=p; gl_Position=vp*vec4(p,1.); }`;
 const LAND_FS = `#version 300 es
 precision highp float; in vec3 vN; in vec3 vW; uniform sampler2D map; ${CRAYON} out vec4 o;
-void main(){ vec3 c=texture(map,vW.xz/${(SHEET * 2).toFixed(1)}+.5).rgb; o=vec4(crayon(c,normalize(vN),vW.xz),1.); }`;
+void main(){ vec3 c=texture(map,vW.xz/${(SHEET * 2).toFixed(1)}+.5).rgb; float bare=step(max(abs(vW.x)-72.,abs(vW.z)-70.),0.);
+  c*=mix(vec3(1.),mix(vec3(.9,.97,.94),vec3(1.1,1.05,.98),smoothstep(.6,4.6,vW.y)),bare); o=vec4(crayon(c,normalize(vN),vW.xz,max(bare,.35)),1.); }`;
 
 const HOUSE_VS = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 face;
@@ -41,9 +42,9 @@ void main(){ float c=cos(turn), s=sin(turn); mat3 r=mat3(c,0.,s, 0.,1.,0., -s,0.
   vec3 w=r*(p*size)+at; vN=normalize(r*(n/size)); vC=face.z>.5?roof:wall; vF=face; vW=w; gl_Position=vp*vec4(w,1.); }`;
 const HOUSE_FS = `#version 300 es
 precision highp float; in vec3 vN; in vec3 vC; in vec4 vF; in vec3 vW; ${CRAYON} out vec4 o;
-void main(){ vec2 e=min(vF.xy,1.-vF.xy)/fwidth(vF.xy); vec3 c=crayon(vC,normalize(vN),vW.xz+vW.y);
-  if(vF.z<.5&&vF.w>.5){ vec2 q=abs(fract(vF.xy*vec2(4.,2.))-.5); if(q.x<.16&&q.y<.26) c=mix(c,mix(vec3(.2,.17,.15),vec3(1.,.8,.4),night),.75); }
-  float line=1.-smoothstep(.7,1.9,min(e.x,e.y)); o=vec4(mix(c,vec3(.15,.12,.1)*wash,line*.85),1.); }`;
+void main(){ vec2 f=fwidth(vF.xy), e=min(vF.xy,1.-vF.xy)/f; float near=1.-smoothstep(.06,.3,max(f.x,f.y)); vec3 c=crayon(vC,normalize(vN),vW.xz+vW.y,1.);
+  if(vF.z<.5&&vF.w>.5){ vec2 q=abs(fract(vF.xy*vec2(4.,2.))-.5); if(q.x<.16&&q.y<.26) c=mix(c,mix(vec3(.2,.17,.15),vec3(1.,.8,.4),night),.75*near); }
+  float line=1.-smoothstep(.7,1.9,min(e.x,e.y)); o=vec4(mix(c,vec3(.15,.12,.1)*wash,line*(.3+.55*near)),1.); }`;
 
 // Drawings: one quad each, turned to the camera, or lying on the ground when `lie` is 1.
 const DRAWING_VS = `#version 300 es
@@ -127,9 +128,9 @@ export function buildFigures(army) {
           return;
         }
         const turn = (seen + f.jx * 30 + 360) % 360, flip = turn > 180 ? -1 : 1, across = turn > 180 ? 360 - turn : turn; // 0 away .. 180 towards
-        let cell, size = 1.45, foot = 0.06;
-        if (unit.kind === 'gun') { cell = across > 45 && across < 135 ? DRAW.gun : DRAW.gunToward; size = 1.7; foot = 0.08; }
-        else if (unit.kind === 'horse') { cell = DRAW.horse + row * 4 + (across < 40 ? 3 : across > 140 ? 2 : moving ? Math.floor(t * 5 + f.phase) % 2 : 0); size = 1.7; }
+        let cell, size = 1.6, foot = 0.06;
+        if (unit.kind === 'gun') { cell = across > 45 && across < 135 ? DRAW.gun : DRAW.gunToward; size = 1.9; foot = 0.08; }
+        else if (unit.kind === 'horse') { cell = DRAW.horse + row * 4 + (across < 40 ? 3 : across > 140 ? 2 : moving ? Math.floor(t * 5 + f.phase) % 2 : 0); size = 1.9; }
         else if (i === middle || (unit.figures.length > 45 && i === middle >> 1)) { cell = DRAW.colours + row; size = 2.1; }
         else if (moving && !firing) cell = row * 8 + (across < 35 ? DRAW.away : across > 145 ? DRAW.toward : DRAW.march + Math.floor(t * 7 + f.phase * 2) % 4);
         else if (firing) cell = row * 8 + (across < 30 ? DRAW.away : across > 150 ? DRAW.toward : f.luck > 0.35 ? DRAW.fire : DRAW.march + Math.floor(f.phase) % 4);

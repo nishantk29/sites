@@ -5,7 +5,7 @@ import { STREETS, ROADS } from './ways.js';
 import { rng } from '../engine/timeline.js';
 
 export const METRES = 56;
-export const LIFT = 5; // Heights are drawn five times too tall, or the ridges could not be seen.
+export const LIFT = 7; // Heights are drawn seven times too tall, or the ridges could not be seen.
 export const HALF = { x: 72, z: 70 };
 
 // Latitude and longitude to field units.
@@ -84,7 +84,7 @@ export function inside(poly, x, z) {
 
 // Names lettered on the ground: text, latitude, longitude, letter height, turn in degrees, letter spacing.
 export const NAMES = [
-  ['Gettysburg', 39.8352, -77.2305, 3.4, 0, 0.08],
+  ['Gettysburg', 39.8368, -77.2168, 3.4, 0, 0.08],
   ['McPherson’s Ridge', 39.8302, -77.2535, 2, -74, 0.05],
   ['Seminary Ridge', 39.8195, -77.2478, 2.5, -80, 0.3],
   ['Oak Hill', 39.8522, -77.2425, 2.4, 0, 0.05],
