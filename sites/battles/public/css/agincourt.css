@@ -1,7 +1,7 @@
 /* Agincourt: Grenze Gotisch, a modern face between gothic book hand and roman, for the battle's name and headings. */
 @font-face { font-family: "Grenze Gotisch"; src: url(/fonts/grenze-gotisch-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
 :root { --battle-font: "Grenze Gotisch", serif; }
-.battle h1 { font-size: 52px; }
+.battle h1 { font-size: 44px; }
 .battle .chapter h2, .battle .prose h2 { font-size: 28px; line-height: 1.15; }
 .stage { background: #17110f; }
 /* Name tags look like slips of vellum with a painted edge. */

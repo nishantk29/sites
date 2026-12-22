@@ -14,7 +14,9 @@ Work in progress. The page loads in Chromium with no script errors. Nobody has l
 1. Screenshot t = 0, 35, 74, 97, 120 and the whole page; tune the look, camera shots and name tags. Avoid a cartoon feel.
 2. `test/agincourt.test.mjs`, modelled on `battle.test.mjs`. French units end near z = -62 and fade out by design.
 3. Font credit and art note in `app.json`; run the battles tests, then `npm run precheck`.
-4. Play it all in Chromium with every control, at phone and laptop size, light, dark and reduced motion. Check speed on a phone:
+4. CI: `design-standard` (own fonts) and `logo-tiles` (dark favicon link in the shared page head) are red on the base branch too;
+   those files belong to the Cannae thread.
+5. Play it all in Chromium with every control, at phone and laptop size, light, dark and reduced motion. Check speed on a phone:
    there are three large textures. Opening, turning point (t about 74) and end screenshots go to the owner.
 
 ## To check in the text
