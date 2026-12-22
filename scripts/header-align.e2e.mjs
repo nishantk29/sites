@@ -42,10 +42,13 @@ export function measure() {
     if (r.left <= 0.5 && r.right >= vw - 0.5) continue; // a full-bleed band: its content is measured instead
     minL = Math.min(minL, r.left); maxR = Math.max(maxR, r.right);
   }
-  const cred = q('.f-footer-credits, .nk-foot__credit-link'); const made = q('.f-footer-made, .nk-foot__made');
+  const cred = q('.f-footer-credits, .nk-foot__credit-link');
+  // The footer's left edge is its first link: Credits, unless a site puts another link before it (Manuals: Settings).
+  const footLinks = [...document.querySelectorAll('.f-footer__in a, .nk-foot__in a')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); const made = q('.f-footer-made, .nk-foot__made');
   return {
-    hin: rect(q('.f-header__in, .nk-top__in')), logo: rect(logo), help: rect(icons[icons.length - 1]), fin: rect(q('.f-footer__in, .nk-foot__in')), cred: rect(cred), made: rect(made),
+    hin: rect(q('.f-header__in, .nk-top__in')), logo: rect(logo), help: rect(icons[icons.length - 1]), fin: rect(q('.f-footer__in, .nk-foot__in')), cred: rect(cred), footL: footLinks.length ? Math.min(...footLinks.map((r) => r.left)) : null, made: rect(made),
     content: main ? { l: minL, r: maxR } : null, textPage: !!q('.f-textpage, .nk-textpage, .f-page--left'), vw,
+    styled: /flex|grid/.test(q('.f-header__in, .nk-top__in') ? getComputedStyle(q('.f-header__in, .nk-top__in')).display : ''),
     ring: ls && `${ls.outlineWidth} ${ls.outlineStyle}`, radius: ls && ls.borderRadius,
     gap: logo && title ? title.getBoundingClientRect().left - logo.getBoundingClientRect().right : null,
     titleFace: ts && `${ts.fontFamily.split(',')[0]} ${ts.fontSize} ${ts.fontWeight}`,
@@ -61,7 +64,8 @@ export function problems(m, tol = TOL, { family = true } = {}) {
   if (off(m.logo.l, L)) out.push(`logo left ${m.logo.l} is not the header container's ${L}`);
   if (m.help && off(m.help.r, R)) out.push(`help icon right ${m.help.r} is not the container's ${R}`);
   if (m.fin && (off(m.fin.l, L) || off(m.fin.r, R))) out.push(`footer container ${m.fin.l}..${m.fin.r} is not ${L}..${R}`);
-  if (m.cred && off(m.cred.l, L)) out.push(`"Credits" left ${m.cred.l} is not ${L}`);
+  const footL = m.footL ?? m.cred?.l;
+  if (footL != null && off(footL, L)) out.push(`the footer's first link ("Credits" on most apps) starts at ${footL}, not ${L}`);
   if (m.made && off(m.made.r, R)) out.push(`"Made by hatethespurs" right ${m.made.r} is not ${R}`);
   if (m.content && Number.isFinite(m.content.l)) {
     if (off(m.content.l, L)) out.push(`content left ${m.content.l} is not ${L}`);
@@ -95,13 +99,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const rep = reporter('Header, content and footer edges', { docs: 'scripts/header-align.e2e.mjs (the header container sets the edges; content and footer must match it)' });
   const cmd = (app) => `PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs ${app}`;
   for (const app of todo) {
+    const dist = /"directory":\s*"(\.\/dist[^"]*)"/.exec(fs.readFileSync(path.join(ROOT, app, 'wrangler.jsonc'), 'utf8'))?.[1];
+    const unbuilt = !!dist && !fs.existsSync(path.join(ROOT, app, dist, 'index.html'));
     let server;
     try { server = await startApp(app); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
     try {
       const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400); return { ctx, page }; };
       const first = await open(1280, '/'); const m0 = await first.page.evaluate(measure); await first.ctx.close();
-      // an app whose client is built (Reelmap) serves no styled page from public/ under wrangler dev: nothing to measure here
-      if (!m0.logo || (sameness(app) && m0.ring !== '2px solid')) { console.log(`- ${app}: no styled header served without a build; skipped`); continue; }
+      // An app that serves a built client (Reelmap: assets from ./dist, git-ignored) has no styled page until it is built: nothing to
+      // measure. Any other app that comes up without its header styles is broken and must fail below.
+      if (!m0.logo || (unbuilt && !m0.styled) || (sameness(app) && m0.ring !== '2px solid')) { console.log(`- ${app}: no styled header served without a build; skipped`); continue; }
       const pages = { home: '/' }; if (m0.helpHref && !/^https?:/.test(m0.helpHref)) pages.help = m0.helpHref; if (m0.credHref && !/^https?:/.test(m0.credHref)) pages.credits = m0.credHref.split('#')[0];
       for (const [name, route] of Object.entries(pages)) for (const w of WIDTHS) {
         const { ctx, page } = await open(w, route); const m = await page.evaluate(measure);
