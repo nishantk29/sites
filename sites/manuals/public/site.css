@@ -128,7 +128,7 @@ h1,h2{text-wrap:pretty}
 /* Brands: one alphabetical list that reads down each column. */
 .brands{list-style:none;margin:0;padding:0;columns:2;column-gap:var(--s5)}
 .brands li{break-inside:avoid}
-.brands a{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:var(--tap);padding:var(--s2) 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.brands a{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:var(--tap);padding:var(--s2) 0;color:var(--ink);text-decoration:none}
 .brands a:hover .brands__name{text-decoration:underline;text-underline-offset:3px}
 .brands__name{min-width:0;overflow-wrap:anywhere}
 .count{color:var(--ink-3);font-size:var(--fs-sub);font-variant-numeric:tabular-nums}
@@ -148,8 +148,7 @@ h1,h2{text-wrap:pretty}
 
 /* Rows: search results and a brand's models. The whole row is the link. */
 .rows,.docs,.links{list-style:none;margin:0;padding:0}
-.rows{border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"name name name go" "kind docs from go";column-gap:var(--s3);row-gap:var(--s1);align-items:center;min-height:var(--control-h);padding:var(--s3) 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;transition:background-color var(--press) ease-out}
+.row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"name name name go" "kind docs from go";column-gap:var(--s3);row-gap:var(--s1);align-items:center;min-height:var(--control-h);padding:var(--s3) 0;color:var(--ink);text-decoration:none;transition:background-color var(--press) ease-out}
 .row:hover{background:var(--bg-alt);text-decoration:none}
 .row__name{grid-area:name;font-weight:var(--w-strong);font-size:var(--fs-lead);overflow-wrap:anywhere}
 .row__kind,.row__docs,.row__from{color:var(--ink-3);font-size:var(--fs-sub)}
@@ -163,7 +162,6 @@ h1,h2{text-wrap:pretty}
 }
 
 /* A manual: what it is, the name it saves as, and the buttons. */
-.docs{border-top:2px solid var(--ink)}
 .doc{display:grid;gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
 .doc__text{display:grid;gap:var(--s2);min-width:0}
 .doc__name{margin:0;font-size:var(--fs-lead);line-height:var(--lh-title3);letter-spacing:0}
@@ -191,20 +189,30 @@ h1,h2{text-wrap:pretty}
 .settings{display:grid;gap:var(--s4);justify-items:start;max-width:28rem}
 .choices{width:100%;margin:0;padding:0;border:0;min-width:0}
 .choices legend{padding:0;margin-bottom:var(--s2);font-size:var(--fs-lead);font-weight:var(--w-strong)}
-.choice{display:flex;align-items:center;gap:var(--s3);min-height:var(--control-h);border-bottom:1px solid var(--rule);cursor:pointer}
-.choice:first-of-type{border-top:1px solid var(--rule)}
+.choice{display:flex;align-items:center;gap:var(--s3);min-height:var(--control-h);cursor:pointer}
 .choice input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ink)}
 .choice__hint{margin-left:auto;color:var(--ink-3);font-size:var(--fs-sub)}
 
 .nk-textpage .nk-notfound__list{padding:0}
 
 /* The back cover. */
-.nk-foot{border:0;margin-top:0;background:var(--back);color:var(--back-ink)}
-.nk-foot__in{display:grid;gap:var(--s5);justify-items:start;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0 var(--s6)}
+.nk-foot{border:0;margin-top:0;background:var(--mark);color:var(--band-ink)}
+.nk-foot__in{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);justify-items:start;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0 var(--s6)}
+.shelf{justify-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) var(--s3);margin:0 0 var(--s5);padding:0;list-style:none;--ink:var(--band-ink)}
+.shelf .art::before{background:#fff}
+body{--page-bottom:0px}
+.nk-foot .shelf a{display:grid;justify-items:center;align-content:start;gap:var(--s2);text-align:center;text-decoration:none;font-size:var(--fs-sub)}
+.shelf a:hover span:last-child{text-decoration:underline}
+@media (min-width:40rem){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:60rem){.shelf{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .nk-foot__line{margin:0;max-width:28em;font-size:var(--fs-title3);line-height:var(--lh-lead)}
 .nk-foot__links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
-.nk-foot a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--back-ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:5px}
+.nk-foot a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--band-ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 .nk-foot .nk-foot__credit-link{font-size:inherit;font-weight:var(--w-regular);text-decoration-thickness:3px}
-.nk-foot .nk-foot__made{margin:0;font-family:inherit;font-size:var(--fs-title2);font-weight:var(--nk-w-black);letter-spacing:-0.01em;color:var(--mark);text-decoration:none}
-.nk-foot a:focus-visible{outline:var(--nk-ix-ring) var(--back-ink);outline-offset:var(--nk-ix-ring-offset)}
+.nk-foot .nk-foot__made{margin:0;white-space:normal;font-family:inherit;font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--nk-w-black);letter-spacing:-0.01em;color:var(--band-ink);text-decoration:none}
+.nk-foot a:focus-visible{outline:var(--nk-ix-ring) var(--band-ink);outline-offset:var(--nk-ix-ring-offset)}
+/* the picture the front page opens on */
+.hero__art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);--ink:var(--band-ink)}
+.hero__art .art::before{background:#fff}
+@media (min-width:60rem){.hero{position:relative}.hero .find{max-width:38rem}.hero__art{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40%;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.nk-btn,.row,.types .art{transition:none}.nk-btn:active,.types a:hover .art{transform:none}}

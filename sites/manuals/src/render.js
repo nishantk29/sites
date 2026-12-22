@@ -40,7 +40,10 @@ function header({ current, q = '', hero = '', icon, theme }) {
   return `<header class="nk-top"><div class="nk-top__in">${brand}${hero ? '' : searchForm({ q, compact: true })}${help}${hero}</div></header>`;
 }
 
-const FOOTER = `<footer class="nk-foot"><div class="nk-foot__in">
+// The closing scene: every kind of device drawn in a row on the site's yellow, each a way into its list.
+const SHELF = () => `<ul class="shelf">${GROUPS.map((g) => `<li><a href="/t/${g.slug}">${art(g.slug)}<span>${g.name}</span></a></li>`).join('')}</ul>`;
+const footer = () => `<footer class="nk-foot"><div class="nk-foot__in">
+${SHELF()}
 <p class="nk-foot__line">Every file says where it comes from, and is fetched from there when you ask for it.</p>
 <nav class="nk-foot__links" aria-label="About Manuals"><a href="/brands">All brands</a><a href="/settings">Settings</a><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#manuals">Credits</a></nav>
 <a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a>
@@ -69,7 +72,7 @@ ${icons}
 <a class="skip" href="#main">Skip to content</a>
 ${header({ current, q, hero, icon, theme })}
 ${body.startsWith('<main') ? body : `<main id="main" class="page">\n${body}\n</main>`}
-${FOOTER}${EGG_SCRIPT}
+${footer()}${EGG_SCRIPT}
 </body>
 </html>`;
 }
@@ -171,6 +174,7 @@ const rows = (items) => `<ul class="rows">${items.join('')}</ul>`;
 export function home({ entries, brands }) {
   const names = [...brands.map((b) => b.name), ...entries.map((e) => `${e.brand} ${e.model}`)];
   const hero = `<div class="hero">
+  <div class="hero__art" aria-hidden="true">${art('cars')}${art('tv')}${art('phones')}</div>
   <h1>Find the manual</h1>
   <p class="hero__lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
   ${searchForm({ names, focus: true })}
