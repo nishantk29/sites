@@ -53,8 +53,8 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <p class="flat-note">This browser cannot draw the moving print. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 10</p>
   <h2 id="title">A war over slavery</h2>
+  <p class="chapter__count" id="phase">1 of 10</p>
   <p id="text">Eleven slaveholding states have left the Union to protect slavery. In June 1863 Lee takes his army north into Pennsylvania.</p>
 </section>
 <div class="controls">
@@ -74,12 +74,37 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 </div>
 </div>
 <div class="prose">
+<aside class="prose__side">
+<h2>Reading the picture</h2>
+<p>One soldier stands for about <span id="scale">100</span>, and one cannon for about six. A grey figure lying down stands for 100 soldiers killed, wounded, captured or missing. Most were not killed. North is at the top.</p>
+<ul class="key">
+  <li><i class="k k--union"></i> Blue: the Union, the army of the United States, under Meade</li>
+  <li><i class="k k--confederate"></i> Red: the Confederates, under Lee</li>
+  <li><i class="k k--down"></i> Grey: soldiers lost</li>
+</ul>
+<p>The hills are the real ones, from survey measurements, but drawn seven times too tall. In life Cemetery Ridge is a gentle rise, about 60 feet above the fields in front of it. Little Round Top stands about 150 feet above the valley beside it. That was enough to matter to people climbing it under fire.</p>
+<h2>The numbers</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col"></th><th scope="col">Union</th><th scope="col">Confederate</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Soldiers</th><td>83,000 to 94,000</td><td>69,000 to 75,000</td></tr>
+    <tr><th scope="row">Killed</th><td>3,155</td><td>about 4,700</td></tr>
+    <tr><th scope="row">Wounded</th><td>14,531</td><td>about 12,700</td></tr>
+    <tr><th scope="row">Captured or missing</th><td>5,369</td><td>about 5,800</td></tr>
+    <tr><th scope="row">All losses</th><td>23,055</td><td>23,000 to 28,000</td></tr>
+  </tbody>
+</table></div>
+<p>Many of the wounded died later, so the true number of dead is higher. The picture uses the division tables from <a href="https://gettysburg.stonesentinels.com/battle-of-gettysburg-facts/strength-casualties-usa">Stone Sentinels</a>. It leaves out most of the cavalry, including a fight about three miles east of town on 3 July.</p>
+</aside>
 <div class="prose__main">
 <h2>What the war was about</h2>
 <p>Slavery was at the root of this war. When Mississippi left the United States in 1861, its leaders wrote down why: “Our position is <a href="https://www.nps.gov/articles/ms-secession.htm">thoroughly identified with the institution of slavery</a>.” On 1 January 1863 Lincoln’s Emancipation Proclamation declared people enslaved in the rebelling states free. A Union victory now meant the end of slavery there.</p>
 <p>Slavery came north with Lee’s army. Between <a href="https://www.battlefields.org/learn/civil-war/battles/gettysburg">6,000 and 10,000 enslaved people</a> were made to cook, nurse, drive and dig for it. In Pennsylvania its soldiers seized Black people, some who had escaped slavery and some who had always been free, and sent them south. One historian’s careful estimate is <a href="https://emergingcivilwar.com/2020/05/06/the-confederate-slave-hunt-and-the-gettysburg-campaign">at least several hundred</a>. We don’t know what happened to most of them.</p>
 <p>Abraham Brian, a free Black farmer, owned <a href="https://www.nps.gov/places/abraham-brian-farm.htm">12 acres on Cemetery Ridge</a>. He and his family fled before the army came. Part of Pickett’s Charge ended beside his house. He came home to broken windows, ruined crops and soldiers’ graves in his fields, repaired it all, and farmed there for several more years.</p>
-<h2>What is uncertain</h2>
+<h2>What happened next</h2>
+<p>The armies left thousands of wounded men in the town’s homes, churches and barns. Lee got his army back across the Potomac River into Virginia on the night of 13 July. On 4 July, the day after Pickett’s Charge, the Confederates had also <a href="https://www.nps.gov/gett/learn/historyculture/civil-war-timeline.htm">surrendered Vicksburg</a>, and with it the Mississippi River.</p>
+<p>On 19 November Lincoln came to open <a href="https://www.nps.gov/places/soldiers-national-cemetery.htm">a cemetery for the Union dead</a> on Cemetery Hill. He spoke for two minutes and called for “a new birth of freedom”. Lee surrendered on 9 April 1865. That December the <a href="https://www.archives.gov/milestone-documents/13th-amendment">13th Amendment</a> ended slavery across the United States.</p>
+<h2>What historians disagree about</h2>
 <ul>
   <li><strong>Confederate losses.</strong> Many units never sent in a full count. Older books say 28,000. A later count of the records, regiment by regiment, found about 23,000.</li>
   <li><strong>Pickett’s Charge.</strong> Historians <a href="https://encyclopediavirginia.org/entries/numbers-at-picketts-charge">still disagree</a> about how many guns fired, for how long, and how many men walked. Estimates run from 10,500 to 15,000 men. The name is unfair too: more than half of them were not Pickett’s.</li>
@@ -103,28 +128,6 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <li>Heights from the U.S. Geological Survey. Roads and streams © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, keeping only those that were there in 1863.</li>
 </ul>
 </div>
-<aside class="prose__side">
-<h2>Reading the picture</h2>
-<p>One soldier stands for about <span id="scale">100</span>, and one cannon for about six. A grey figure lying down stands for 100 soldiers killed, wounded, captured or missing. Most were not killed. North is at the top.</p>
-<ul class="key">
-  <li><i class="k k--union"></i> Blue: the Union, the army of the United States, under Meade</li>
-  <li><i class="k k--confederate"></i> Red: the Confederates, under Lee</li>
-  <li><i class="k k--down"></i> Grey: soldiers lost</li>
-</ul>
-<p>The hills are the real ones, from survey measurements, but drawn seven times too tall. In life Cemetery Ridge is a gentle rise, about 60 feet above the fields in front of it. Little Round Top stands about 150 feet above the valley beside it. That was enough to matter to people climbing it under fire.</p>
-<h2>The numbers</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th scope="col"></th><th scope="col">Union</th><th scope="col">Confederate</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Soldiers</th><td>83,000 to 94,000</td><td>69,000 to 75,000</td></tr>
-    <tr><th scope="row">Killed</th><td>3,155</td><td>about 4,700</td></tr>
-    <tr><th scope="row">Wounded</th><td>14,531</td><td>about 12,700</td></tr>
-    <tr><th scope="row">Captured or missing</th><td>5,369</td><td>about 5,800</td></tr>
-    <tr><th scope="row">All losses</th><td>23,055</td><td>23,000 to 28,000</td></tr>
-  </tbody>
-</table></div>
-<p>Many of the wounded died later, so the true number of dead is higher. The picture uses the division tables from <a href="https://gettysburg.stonesentinels.com/battle-of-gettysburg-facts/strength-casualties-usa">Stone Sentinels</a>. It leaves out most of the cavalry, including a fight about three miles east of town on 3 July.</p>
-</aside>
 </div>
 </main>
 <script type="module" src="/js/gettysburg/main.js"></script>

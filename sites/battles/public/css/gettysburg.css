@@ -11,4 +11,3 @@
 /* Three columns of ranges have to fit a phone and the side panel, so they may wrap. */
 .prose td, .prose th { white-space: normal; padding-inline: 0 var(--s2); }
 .key li { padding-left: var(--s5); text-indent: calc(-1 * var(--s5)); }
-.chapter h2 { margin-bottom: var(--s2); }
