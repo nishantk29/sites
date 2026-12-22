@@ -1056,6 +1056,87 @@
     },
     {
       "id": "R-119",
+      "rule": "Hearts can be played by up to four people on their own phones: the server deals and checks every move, no phone is ever sent another hand or the seed, computers play empty seats, and someone who drops out keeps their seat while a computer plays for them after 20 seconds",
+      "source": "owner decision 2026-12-21",
+      "scope": "games/hearts",
+      "check": "games/hearts/test/room.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-120",
+      "rule": "Reelmap has no light/dark button in its header: it follows the device, and the manual choice (Automatic, Light, Dark) is on its Settings page, using the shared theme cookie. A settings link sits in the header where the button would be.",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/reelmap",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-121",
+      "rule": "Reelmap shows no VPN command-line commands, and its service search links are checked weekly by a GitHub Action (no AI) that opens a pull request dropping dead ones.",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/reelmap",
+      "check": "sites/reelmap/test/service-links.test.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-122",
+      "rule": "Reelmap sets page headings and poster titles in Big Shoulders and everything else in Instrument Sans, chosen for the site's own character; no narrow text is set small",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/reelmap",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": "The check is Reelmap's own browser suite (npm run test:e2e in sites/reelmap), run by hand; CI does not run it."
+    },
+    {
+      "id": "R-123",
+      "rule": "First Panipat (battles site) is drawn as a Mughal miniature come to life; its page says the painting style is later than the battle and that Babur's memoir, the main source, is one side's account",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/panipat.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-124",
+      "rule": "Battles: art is the focus of the design. Each battle is drawn by the site's own code in the art of its own place and time (Cannae as a Roman floor mosaic) with a headline face to match, and the page says so when a style is later than its battle",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/e2e/play.mjs",
+      "status": "manual",
+      "note": "A person looks at the screenshots the play-through saves; sites/battles/DESIGN.md records the choices"
+    },
+    {
+      "id": "R-125",
+      "rule": "Battles: the home page lets a visitor move between ages and places for all ten battles, and links only the battles that are ready",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/home.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-126",
+      "rule": "Battles: a battle's history is checked against its cited sources, and the page says where the sources or historians disagree",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/battle.test.mjs",
+      "status": "manual",
+      "note": "The test holds the numbers and turns of the battle; reading the sources is a person's job, recorded in sites/battles/NOTES.md"
+    },
+    {
+      "id": "R-127",
+      "rule": "Battles is one site with all ten battles at battles.hatethespurs.com: every answer carries the security headers, and a page loads only the site's own files",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-128",
       "rule": "NYC Trains: close in, each train is drawn car by car as its line's usual subway car, and the train card shows that car, saying so when the line runs more than one",
       "source": "owner ask 2026-12-22",
       "scope": "all",

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- nk-theme {} --><script>(function(){var d=document.documentElement,K='theme',ls=null;try{ls=localStorage}catch(e){}
+function ok(t){return t==='light'||t==='dark'?t:null}
+function saved(){var m=/(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie),t=m&&m[1];if(!t&&ls)try{t=ls.getItem(K)}catch(e){}return ok(t)}
+function save(t){var h=location.hostname,dom=/(^|\.)hatethespurs\.com$/.test(h)?'; Domain=.hatethespurs.com':'';
+document.cookie=K+'='+t+dom+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');if(ls)try{ls.setItem(K,t)}catch(e){}}
+function cur(){return d.getAttribute('data-theme')||d.getAttribute('data-theme-auto')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function apply(t){if(t&&t!==d.getAttribute('data-theme'))d.setAttribute('data-theme',t)}
+function sync(){var c=cur(),o=d.getAttribute('data-theme'),i,n,s=document.querySelectorAll('[data-theme-toggle]');
+for(i=0;i<s.length;i++){n=c==='dark'?'Switch to light mode':'Switch to dark mode';s[i].setAttribute('aria-label',n);s[i].setAttribute('title',n);s[i].setAttribute('aria-pressed',c==='dark'?'true':'false')}
+if(!o)return;
+s=document.querySelectorAll('link[rel~=icon][media],picture source[media]');
+for(i=0;i<s.length;i++){n=s[i].getAttribute('data-scheme');if(!n){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));n=n&&n[1];if(n)s[i].setAttribute('data-scheme',n)}if(n)s[i].setAttribute('media',n===o?'all':'not all')}
+s=document.querySelectorAll('meta[name=theme-color]');var bg=getComputedStyle(d).backgroundColor;
+if(!s.length){var m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);s=[m]}
+for(i=0;i<s.length;i++){s[i].setAttribute('content',bg);s[i].removeAttribute('media')}}
+var t=saved();apply(t);if(t&&ls)try{if(!/(?:^|; )theme=/.test(document.cookie))save(t)}catch(e){}
+document.addEventListener('DOMContentLoaded',sync);
+addEventListener('pageshow',function(e){if(e.persisted){apply(saved());sync()}});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync)}catch(e){}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
+var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync()});
+})();</script><!-- /nk-theme -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayacucho, 1824 - Battles</title>
+<meta name="description" content="Watch the battle that ended Spanish rule in South America, as a carved block of Huamanga stone you can play, pause and turn.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/fonts/ibarra-real-nova-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/base.css">
+<link rel="stylesheet" href="/ds/css/components.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/css/ayacucho.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- nk-header {"name":"Battles","home":"/","help":{"href":"/help/","label":"Help and FAQ"}} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Battles</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span class="nk-family-link__label">All sites</span></a><button type="button" class="nk-theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="nk-theme-toggle__moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6z"/></svg><svg class="nk-theme-toggle__sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg></button><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg></a></div></header><!-- /nk-header -->
+<main id="main" class="battle">
+<div class="theatre">
+<div class="title"><h1>Ayacucho</h1><p>9 December 1824, in the Andes of Peru. Antonio José de Sucre’s patriots against the viceroy’s royal army.</p></div>
+<div class="stage" id="stage">
+  <canvas id="field" tabindex="0" role="img" aria-label="The battlefield carved from a block of white stone, seen from behind the patriot line, with a mountain at the far end. Small carved soldiers move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <p class="flat-note">This browser cannot draw the moving carving. The battle is still told here, step by step.</p>
+</div>
+<section class="chapter" aria-live="polite">
+  <h2 id="title">Morning on the pampa</h2>
+  <p class="chapter__count" id="phase">1 of 7</p>
+  <p id="text">Sucre’s patriots stand on a small plain above the village of Quinua. The viceroy’s army faces them from the slopes of Condorcunca.</p>
+</section>
+<div class="controls">
+  <div class="controls__row">
+    <button type="button" class="nk-btn nk-btn--secondary" id="prev">Back</button>
+    <button type="button" class="nk-btn nk-btn--primary" id="play">Play the battle</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="next">Next</button>
+  </div>
+  <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="100" step="0.1" value="0"></label>
+  <div class="controls__row controls__row--small">
+    <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
+    <label class="pick"><input type="checkbox" id="names" checked> Names</label>
+    <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="farther">Farther</button>
+  </div>
+</div>
+</div>
+<div class="prose">
+<aside class="prose__side">
+<h2>Reading the picture</h2>
+<p>You are looking east from behind Sucre’s line, so north is on your left. One figure stands for about <span id="scale">20</span> soldiers. A figure that lies down and loses its paint has been killed or wounded. Sucre and the viceroy are each shown as one rider in a cocked hat.</p>
+<ul class="key">
+  <li><i class="k k--blue"></i> Blue coats: the patriots. Colombians carry yellow, blue and red; Peruvians carry red and white.</li>
+  <li><i class="k k--carmine"></i> Red coats: the royal army, under the white flag with the red cross of Burgundy.</li>
+  <li><i class="k k--stone"></i> Bare stone: the fallen of both sides.</li>
+</ul>
+<p>The coat colours are chosen so you can tell the sides apart. In 1824 both armies wore mostly blue, grey and undyed cloth, and many soldiers on both sides had no full uniform at all.</p>
+<h2>The numbers</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col"></th><th scope="col">Patriots</th><th scope="col">Royal army</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Soldiers, by Sucre</th><td>5,780</td><td>9,310</td></tr>
+    <tr><th scope="row">Soldiers, by the royal army’s own count</th><td></td><td>6,906</td></tr>
+    <tr><th scope="row">Guns</th><td>1</td><td>11 to 16</td></tr>
+    <tr><th scope="row">Dead</th><td>370</td><td>about 1,800</td></tr>
+    <tr><th scope="row">Wounded</th><td>609</td><td>about 700</td></tr>
+  </tbody>
+</table></div>
+<p>The picture follows the royal army’s own count. The losses are the ones Sucre reported the next day.</p>
+</aside>
+<div class="prose__main">
+<h2>Who fought</h2>
+<p>This was not Spaniards against Americans. Sucre’s army was Colombian, Venezuelan and Peruvian, with men from Chile, the Río de la Plata and Europe. In the viceroy’s army the generals were Spanish, but about 500 of the soldiers were European. The rest, more than nine in ten, were Peruvians and men from Upper Peru, most of them Quechua and Aymara speakers and mestizos. Many of the dead on both sides came from the villages around the field.</p>
+<h2>What happened next</h2>
+<p>Under the terms signed that evening the royal army gave up Peru. Its officers and men could sail for Spain at Peru’s cost or stay and keep their rank. In the south, Pedro Antonio Olañeta refused the terms and was killed at Tumusla in April 1825. Upper Peru then declared itself a new country, soon named Bolivia, and Sucre was soon its president. The fortress of Callao held out under José Ramón Rodil until January 1826.</p>
+<p>Ayacucho was the last large battle of the wars of independence in South America. Spain did not recognise Peru’s independence until 1879. Huamanga was renamed Ayacucho in 1825. For the people who had filled both armies, independence changed less than it promised: the head tax on indigenous Peruvians was brought back in 1826 under a new name.</p>
+<h2>What historians disagree about</h2>
+<ul>
+  <li><strong>How many royalists.</strong> Sucre counted 9,310. A return kept by the royal army lists 5,876 infantry and 1,030 cavalry. The army had lost men to desertion on the march, and historians still use both figures.</li>
+  <li><strong>The dead.</strong> Printings of Sucre’s report give 370 patriot dead; some histories give 310 or 500. For the royal army the counts run from 1,400 to 1,800.</li>
+  <li><strong>Positions and timing.</strong> The people who were there describe the ground, the order of the divisions and the order of events. They give no measured positions and few times. Every place and moment here is an estimate, and heights are raised so you can see them.</li>
+  <li><strong>Which royalist battalion stood where.</strong> Accounts of the left wing under Villalobos do not agree, so its battalions are not named in the picture.</li>
+  <li><strong>Was it arranged?</strong> The Spanish historian Juan Carlos Losada has argued that liberal royalist generals agreed the result beforehand. He says himself that this can only be a guess, since nobody involved ever said so. Most historians reject it: accounts from both sides describe a real attack, real mistakes and heavy losses.</li>
+  <li><strong>Córdova’s words.</strong> The famous order comes from men who were there, written down later, and the wording varies.</li>
+</ul>
+<h2>About the art</h2>
+<p>The carving is our own design in the manner of <em>piedra de Huamanga</em>, a soft white alabaster quarried near the city of Huamanga, about 12 km from the battlefield. Carvers there had worked it since the 1600s, at first for saints and nativity scenes, painted and touched with gold leaf. In the years after the battle they carved soldiers, figures of the new nation, and the vicuña standing over the lion of Spain, and they began to leave more of the stone bare. In 1825 Bolívar renamed the city Ayacucho after the victory.</p>
+<p>The ground is painted the way the figures are: green for the pampa, ochre for the bare slopes, blue in the two ravines, and a carmine and gold border round the block. The mountain is left closer to bare stone. In the dark theme the block is lit as if by a lamp.</p>
+<p>So this style belongs to the place and to the time. What is ours is the idea of a whole battlefield cut from one block: the old carvers made single figures and small groups, not maps. No piece in a museum has been copied. The craft is alive in Ayacucho today, and Peru named it part of the nation’s cultural heritage in 2019.</p>
+<p>The names in the stone are in Spanish, as a carver of the time would have cut them. The lettering is Ibarra Real Nova, a revival of type made in Madrid in the 1770s, of the kind printers in Spanish America still used in the 1820s.</p>
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://revistahistorica.academiahistoria.org.pe/index.php/revista-historica/article/download/4165/1013/997">Academia Nacional de la Historia, Peru, “La batalla de Ayacucho” (1924)</a>. In Spanish. Prints Sucre’s report, the royal army’s return and the capitulation.</li>
+  <li><a href="http://www.elperroylarana.gob.ve/wp-content/uploads/2024/12/La-campa%C3%B1a-de-Jun%C3%ADn-y-Ayacucho-por-Felipe-de-la-Barra.pdf">Felipe de la Barra, <cite>La campaña de Junín y Ayacucho</cite></a>. In Spanish. The ground and the viceroy’s plan, drawing on the royalist general García Camba.</li>
+  <li><a href="https://bibliotecadigital.bnv.gob.ve/wp-content/uploads/2-Campa%C3%B1a-Libertadora-del-Per%C3%BA-por-H%C3%A9ctor-Bencomo-Barrios1.pdf">Héctor Bencomo Barrios, <cite>Campaña Libertadora del Perú</cite></a>. In Spanish. Measurements of the plain.</li>
+  <li><a href="http://penelope.uchicago.edu/Thayer/E/Gazetteer/People/Antonio_Jose_de_Sucre/SHEAJS/10*.html">Guillermo Sherwell, <cite>Antonio José de Sucre</cite>, chapter 10</a>. In English.</li>
+  <li><a href="https://whc.unesco.org/en/tentativelists/6413">UNESCO, Battlefield of Ayacucho</a>. Peru’s description of the site, with O’Leary’s order of battle.</li>
+  <li><a href="https://revista.agn.gob.pe/ojs/index.php/ragn/article/download/18/12">Archivo General de la Nación, Peru, “La batalla de Ayacucho” (2017)</a>. In Spanish. The embrace before the battle.</li>
+  <li><a href="https://elcomercio.pe/ecdata/ayacucho-la-batalla-por-la-libertad-que-consagro-la-independencia-de-un-continente-batalla-de-ayacucho-independencia-del-peru-ejercito-peruano-noticia/">El Comercio, “Ayacucho: la batalla por la libertad” (2024)</a>. In Spanish. The historian Nelson Pereyra on who the soldiers were.</li>
+  <li><a href="https://www.britannica.com/event/Battle-of-Ayacucho">Encyclopaedia Britannica, Battle of Ayacucho</a>.</li>
+  <li><a href="https://www.gob.pe/institucion/cultura/noticias/27802-declaran-patrimonio-cultural-de-la-nacion-a-los-conocimientos-las-tecnicas-y-la-iconografia-asociados-al-tallado-en-piedra-de-huamanga">Ministerio de Cultura del Perú, on the carving of Huamanga stone (2019)</a>. In Spanish.</li>
+  <li><a href="https://extension.uc.cl/wp-content/uploads/2025/09/Catalogo-Alabastro-andino-piedad-en-piedra-huamanga.pdf">Universidad Católica de Chile, <cite>Alabastro andino</cite>, exhibition catalogue (2025)</a>. In Spanish. Huamanga carving before and after independence.</li>
+</ul>
+</div>
+</div>
+</main>
+<script type="module" src="/js/ayacucho/main.js"></script>
+<!-- nk-footer {"credits":"battles"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#battles">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->
+</body>
+</html>

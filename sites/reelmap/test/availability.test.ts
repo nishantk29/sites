@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildGroups, countryMatcher, emptyFilters, groupAvailability, regionSummary } from '../src/shared/availability';
+import { buildGroups, countryMatcher, emptyFilters, groupAvailability } from '../src/shared/availability';
 import type { Provider, RegionOffers } from '../src/shared/types';
 
 const names: Record<string, string> = { DE: 'Germany', FR: 'France', GB: 'United Kingdom', US: 'United States', JP: 'Japan' };
@@ -94,22 +94,6 @@ describe('countryMatcher', () => {
   });
 });
 
-describe('regionSummary', () => {
-  it('lists services for one country, mine first then by type rank', () => {
-    const s = regionSummary(detail, 'gb', new Set([2]));
-    expect(s.link).toBe('l-gb');
-    expect(s.entries.map((e) => [e.provider.name, e.types])).toEqual([
-      ['Apple TV Store', ['rent']],
-      ['Prime Video', ['stream']],
-      ['BBC iPlayer', ['free']],
-    ]);
-  });
-  it('respects type filters and unknown regions', () => {
-    expect(regionSummary(detail, 'US', new Set(), new Set(['ads'])).entries.map((e) => e.provider.id)).toEqual([300]);
-    expect(regionSummary(detail, 'ZZ', new Set())).toEqual({ link: null, entries: [] });
-  });
-});
-
 describe('merged providers and saved ids', () => {
   const merged: Record<string, Provider> = {
     9: { id: 9, name: 'Amazon Prime Video', logo: null, ids: [9, 119] },
@@ -134,6 +118,5 @@ describe('merged providers and saved ids', () => {
     expect(groups.find((g) => g.provider.id === 10)!.mine).toBe(false);
     const r = groupAvailability({ regions: rs, providers: merged }, { ...emptyFilters(countryName), onlyMine: true, mine: new Set([saved]) });
     expect(r.groups.map((g) => g.provider.id)).toEqual([9]);
-    expect(regionSummary({ regions: rs, providers: merged }, 'US', new Set([saved])).entries[0]!.provider.id).toBe(9);
   });
 });

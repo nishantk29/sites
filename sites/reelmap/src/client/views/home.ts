@@ -1,12 +1,54 @@
 import { api, getMode } from '../api';
 import { clear, h } from '../dom';
+import { providerLogo } from '../poster';
 import { navigate, type Route } from '../router';
 import { searchBox } from '../search';
 import { prefs } from '../store';
-import { panes, recentSection, skeletonGrid, titleGrid, titleHref } from './panes';
+import { mergeProviders } from '../../shared/normalize';
+import { isMineProvider } from '../../shared/types';
+import { vpnById } from '../../shared/watch';
+import { recentSection, skeletonGrid, titleGrid, titleHref } from './grid';
+import { renderSetup } from './setup';
+
+const SHOWN_SERVICES = 5;
+
+/** What Reelmap knows about you, under the search: your services and VPN, with the way to change them. */
+function yourSetup(): HTMLElement {
+  const services = h('span', { class: 'setup-services' });
+  const mine = prefs.myServices();
+  if (!mine.size) services.textContent = 'No services picked';
+  else {
+    services.textContent = `${mine.size === 1 ? '1 service' : 'Your services'}`;
+    void api
+      .providers()
+      .then((ps) => {
+        const list = mergeProviders(ps).filter((p) => isMineProvider(p, mine));
+        if (!list.length) return;
+        clear(
+          services,
+          list.slice(0, SHOWN_SERVICES).map((p) => h('span', { class: 'setup-service' }, providerLogo(p.name, p.logo, getMode() === 'live'), h('span', { class: 'sr-only' }, p.name))),
+          list.length > SHOWN_SERVICES ? h('span', { class: 'tnum' }, `+${list.length - SHOWN_SERVICES}`) : null,
+        );
+      })
+      .catch(() => {});
+  }
+  const vpn = vpnById(prefs.vpn());
+  return h(
+    'p',
+    { class: 'your-setup', 'data-testid': 'your-setup' },
+    services,
+    h('span', { class: 'setup-vpn' }, vpn.id === 'other' ? 'No VPN picked' : vpn.name),
+    h('a', { href: '/settings' }, 'Change'),
+  );
+}
 
 export function renderHome(main: HTMLElement, route: Route): () => void {
   const q = route.name === 'search' ? route.q : '';
+  // The two first-run questions come before the home search only: a shared link to a title or a search still opens.
+  if (!q && !prefs.setupDone()) {
+    renderSetup(main, () => navigate('/', true));
+    return () => {};
+  }
   if (q) document.title = `${q} · Reelmap`;
   const box = searchBox({
     initial: q,
@@ -17,8 +59,7 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
     onSubmit: (text) => navigate(`/search?q=${encodeURIComponent(text)}`),
   });
   const ctrl = new AbortController();
-  const heading = h('h1', { class: 'page-h', tabindex: -1 }, 'Watch any show from anywhere');
-  const side: HTMLElement[] = [];
+  const below: (HTMLElement | null)[] = [];
   let status: HTMLElement | null = null;
 
   if (q) {
@@ -26,7 +67,7 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
     const results = h('section', { class: 'block', 'aria-labelledby': 'results-h' });
     const title = () => h('h2', { id: 'results-h', class: 'section-h' }, `Results for "${q}"`);
     clear(results, title(), skeletonGrid(6));
-    side.push(results);
+    below.push(results);
     api
       .search(q, ctrl.signal)
       .then((items) => {
@@ -43,30 +84,30 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
         clear(results, title(), h('p', { class: 'empty' }, "Search isn't working right now. Try again in a moment."));
       });
   } else {
-    const recent = recentSection();
-    if (recent) side.push(recent);
+    below.push(recentSection());
     if (getMode() === 'preview') {
       const sample = h('section', { class: 'block', 'aria-labelledby': 'sample-h' });
       const title = () => h('h2', { id: 'sample-h', class: 'section-h' }, 'Sample titles');
       clear(sample, title(), skeletonGrid(8));
-      side.push(sample);
+      below.push(sample);
       void api.featured?.().then((items) => clear(sample, title(), h('p', { class: 'section-note' }, 'These titles are made up, so you can try every feature.'), titleGrid(items, 'featured-grid')));
     }
   }
 
-  // With nothing to show beside the search (no recent titles yet), the page is one column rather than an empty pane.
   main.append(
-    panes(
-      [
-        heading,
-        q ? null : h('p', { class: 'lede' }, 'Find where any show or movie is streaming, in any country. Use the VPN and subscriptions you already have to watch it.'),
-        q ? null : h('ol', { class: 'home-steps', 'aria-label': 'How it works' }, h('li', null, 'Search for a title.'), h('li', null, 'Pick your country.'), h('li', null, 'Watch it with your VPN.')),
+    h(
+      'div',
+      { class: ['wrap', 'home', q && 'home-results'] },
+      h(
+        'div',
+        { class: 'home-lead' },
+        h('h1', { class: 'page-h', tabindex: -1 }, q ? 'Search' : 'Watch any show from anywhere'),
+        q ? null : h('p', { class: 'lede' }, 'Pick a show. We find a country where a service you already pay for has it, and tell you how to switch your VPN there.'),
         box,
         status,
-        q ? null : h('p', { class: 'home-help' }, 'New here? ', h('a', { href: '/about' }, 'See how it works'), '.'),
-      ],
-      side,
-      side.length ? undefined : 'panes-single',
+        q ? null : yourSetup(),
+      ),
+      below,
     ),
   );
   return () => ctrl.abort();

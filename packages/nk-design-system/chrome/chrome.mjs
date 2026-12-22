@@ -25,9 +25,14 @@ const FAMILY = {
 // help: { href, label } for the app's FAQ and instructions ("Help and FAQ" on sites, "How to play" on games).
 // family: 'sites' (default), 'games', or 'none' (the sites hub itself, which would link to itself).
 // current: the path of the page shown.
-// theme: false leaves the sun/moon button out, for a site that follows the system and keeps the choice on its own
-// Settings page (Manuals; owner ask 2026-12-21). Every other site keeps the default.
-export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\.svg$/, '-dark.svg'), home = '/', help, family = 'sites', current = '', theme = true }) {
+// settings: { href, label } for a site that keeps the light/dark choice on its own settings page (owner, 2026-12-21:
+// automatic by default, the manual choice on a Settings page, not a header button). The gear link takes the button's place;
+// the page still carries the head script, so a choice made anywhere in the family applies before first paint.
+// theme: false leaves the sun/moon button out with nothing in its place, for a site whose Worker applies the choice
+// itself (Manuals; owner ask 2026-12-21). Every other site keeps the default.
+const GEAR = '<path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/><circle cx="15" cy="7.5" r="2.5"/><circle cx="9" cy="16.5" r="2.5"/>';
+const gearIcon = (cls) => `<svg class="${cls}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${GEAR}</svg>`;
+export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\.svg$/, '-dark.svg'), home = '/', help, family = 'sites', current = '', settings = null, theme = true }) {
   if (!help?.href) throw new Error('the top bar needs a help link to the app\'s FAQ and instructions');
   const fam = family === 'none' ? null : FAMILY[family];
   if (fam === undefined) throw new Error(`unknown family "${family}"`);
@@ -35,7 +40,9 @@ export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\
   return `<header class="nk-top"><div class="nk-top__in">`
     + `<a class="nk-top__brand" href="${esc(home)}"${current === home ? ' aria-current="page"' : ''}><picture><source media="(prefers-color-scheme: dark)" srcset="${esc(darkIcon)}"><img class="nk-top__icon" src="${esc(icon)}" alt="" width="32" height="32"></picture><span class="nk-top__name">${esc(name)}</span></a>`
     + (fam ? `<a class="nk-top__family-link nk-family-link" href="${fam.href}" title="${fam.title}">${homeIcon('nk-family-link__icon')}<span class="nk-family-link__label">${fam.label}</span></a>` : '')
-    + (theme ? themeButton('nk-') : '')
+    + (settings?.href
+      ? `<a class="nk-top__icon-link nk-top__settings" href="${esc(settings.href)}" aria-label="${esc(settings.label || 'Settings')}" title="${esc(settings.label || 'Settings')}"${current === settings.href ? ' aria-current="page"' : ''}>${gearIcon('nk-settings-link__icon')}</a>`
+      : theme ? themeButton('nk-') : '')
     + `<a class="nk-top__icon-link" href="${esc(help.href)}" aria-label="${esc(label)}" title="${esc(label)}"${current === help.href ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}</a>`
     + `</div></header>`;
 }
