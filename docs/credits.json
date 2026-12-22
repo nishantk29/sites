@@ -839,6 +839,60 @@
       "public/fonts/noto-nastaliq-urdu-panipat.woff2",
       "public/fonts/noto-nastaliq-urdu-OFL.txt"
      ]
+    },
+    {
+     "name": "Abyssinica SIL (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://software.sil.org/abyssinica/",
+     "files": [
+      "public/fonts/abyssinica-sil-latin-400-normal.woff2",
+      "public/fonts/abyssinica-sil-ethiopic-400-normal.woff2",
+      "public/fonts/abyssinica-sil-OFL.txt"
+     ]
+    },
+    {
+     "name": "Della Respira (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/google/fonts/tree/main/ofl/dellarespira",
+     "files": [
+      "public/fonts/della-respira-latin-400-normal.woff2",
+      "public/fonts/della-respira-OFL.txt"
+     ]
+    },
+    {
+     "name": "Prata (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/cyrealtype/Prata",
+     "files": [
+      "public/fonts/prata-latin-400-normal.woff2",
+      "public/fonts/prata-OFL.txt"
+     ]
+    },
+    {
+     "name": "Terrain Tiles (ground heights for Austerlitz: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM courtesy of the U.S. Geological Survey)",
+     "licence": "Open data, attribution required",
+     "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+     "files": [
+      "public/austerlitz/ground.webp"
+     ]
+    },
+    {
+     "name": "ZCOOL XiaoWei (typeface, Red Cliffs headings, Latin subset)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/zcool-xiaowei",
+     "files": [
+      "public/fonts/zcool-xiaowei-latin.woff2",
+      "public/fonts/zcool-xiaowei-OFL.txt"
+     ]
+    },
+    {
+     "name": "Ma Shan Zheng (typeface, Red Cliffs place names, subset of nine characters)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/mashanzheng",
+     "files": [
+      "public/fonts/ma-shan-zheng-red-cliffs.woff2",
+      "public/fonts/ma-shan-zheng-OFL.txt"
+     ]
     }
    ],
    "note": "Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work."

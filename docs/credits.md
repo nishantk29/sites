@@ -473,6 +473,12 @@ Reused code, fonts and data:
 - [Ibarra Real Nova (typeface)](https://github.com/googlefonts/ibarrareal), SIL Open Font License 1.1. Files: `public/fonts/ibarra-real-nova-latin-700-normal.woff2`, `public/fonts/ibarra-real-nova-latin-600-italic.woff2`, `public/fonts/ibarra-real-nova-OFL.txt`
 - [Aref Ruqaa (typeface, First Panipat's headings)](https://github.com/alif-type/aref-ruqaa), SIL Open Font License 1.1. Files: `public/fonts/aref-ruqaa-latin-700-normal.woff2`, `public/fonts/aref-ruqaa-OFL.txt`
 - [Noto Nastaliq Urdu (typeface, cut down to the few words written in First Panipat's picture)](https://github.com/notofonts/nastaliq), SIL Open Font License 1.1. Files: `public/fonts/noto-nastaliq-urdu-panipat.woff2`, `public/fonts/noto-nastaliq-urdu-OFL.txt`
+- [Abyssinica SIL (typeface)](https://software.sil.org/abyssinica/), SIL Open Font License 1.1. Files: `public/fonts/abyssinica-sil-latin-400-normal.woff2`, `public/fonts/abyssinica-sil-ethiopic-400-normal.woff2`, `public/fonts/abyssinica-sil-OFL.txt`
+- [Della Respira (typeface)](https://github.com/google/fonts/tree/main/ofl/dellarespira), SIL Open Font License 1.1. Files: `public/fonts/della-respira-latin-400-normal.woff2`, `public/fonts/della-respira-OFL.txt`
+- [Prata (typeface)](https://github.com/cyrealtype/Prata), SIL Open Font License 1.1. Files: `public/fonts/prata-latin-400-normal.woff2`, `public/fonts/prata-OFL.txt`
+- [Terrain Tiles (ground heights for Austerlitz: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM courtesy of the U.S. Geological Survey)](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), Open data, attribution required. Files: `public/austerlitz/ground.webp`
+- [ZCOOL XiaoWei (typeface, Red Cliffs headings, Latin subset)](https://github.com/googlefonts/zcool-xiaowei), SIL Open Font License 1.1. Files: `public/fonts/zcool-xiaowei-latin.woff2`, `public/fonts/zcool-xiaowei-OFL.txt`
+- [Ma Shan Zheng (typeface, Red Cliffs place names, subset of nine characters)](https://github.com/googlefonts/mashanzheng), SIL Open Font License 1.1. Files: `public/fonts/ma-shan-zheng-red-cliffs.woff2`, `public/fonts/ma-shan-zheng-OFL.txt`
 
 Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work.
 
