@@ -12,19 +12,19 @@ const PAPER = [0.945, 0.910, 0.830];
 // Metres above the sea to units of height. Hills are drawn five times taller than they are, and the far ones held down.
 export const lift = (m) => ((m < 330 ? m : 330 + (m - 330) * 0.4) - 225) * 0.05;
 
-// The light through the day: hour, sunlit tint, shade tint, haze, upper sky, how much direct sun.
+// The light through the day: hour, sunlit tint, shade tint, haze, upper sky, how much direct sun, and how brightly the air glows towards it.
 const LIGHT = [
-  [7, [0.98, 0.90, 0.88], [0.66, 0.67, 0.80], [0.93, 0.87, 0.85], [0.70, 0.76, 0.86], 0.45],
-  [7.7, [1.10, 0.96, 0.85], [0.61, 0.61, 0.76], [0.95, 0.85, 0.77], [0.66, 0.74, 0.84], 0.75],
-  [8.8, [1.13, 1.04, 0.96], [0.60, 0.61, 0.76], [0.95, 0.89, 0.80], [0.64, 0.75, 0.86], 1],
-  [11, [1.11, 1.07, 1.02], [0.64, 0.66, 0.78], [0.90, 0.90, 0.88], [0.60, 0.74, 0.86], 1],
-  [14, [1.12, 1.04, 0.95], [0.62, 0.63, 0.75], [0.91, 0.88, 0.83], [0.62, 0.73, 0.83], 1],
-  [15.2, [1.10, 0.92, 0.74], [0.56, 0.55, 0.69], [0.93, 0.80, 0.70], [0.62, 0.66, 0.76], 0.9],
-  [16, [1.02, 0.80, 0.68], [0.55, 0.54, 0.69], [0.88, 0.72, 0.68], [0.50, 0.53, 0.66], 0.6],
-  [16.6, [0.84, 0.76, 0.82], [0.60, 0.61, 0.76], [0.90, 0.72, 0.68], [0.50, 0.55, 0.70], 0.15],
+  [7, [0.98, 0.90, 0.88], [0.66, 0.67, 0.80], [0.93, 0.87, 0.85], [0.70, 0.76, 0.86], 0.45, 0.1],
+  [7.7, [1.10, 0.96, 0.85], [0.61, 0.61, 0.76], [0.95, 0.85, 0.77], [0.66, 0.74, 0.84], 0.75, 0.9],
+  [8.8, [1.13, 1.04, 0.96], [0.60, 0.61, 0.76], [0.95, 0.89, 0.80], [0.64, 0.75, 0.86], 1, 1.1],
+  [11, [1.11, 1.07, 1.02], [0.64, 0.66, 0.78], [0.90, 0.90, 0.88], [0.60, 0.74, 0.86], 1, 0.5],
+  [14, [1.12, 1.04, 0.95], [0.62, 0.63, 0.75], [0.91, 0.88, 0.83], [0.62, 0.73, 0.83], 1, 0.55],
+  [15.2, [1.10, 0.92, 0.74], [0.56, 0.55, 0.69], [0.93, 0.80, 0.70], [0.62, 0.66, 0.76], 0.9, 0.95],
+  [16, [1.02, 0.80, 0.68], [0.55, 0.54, 0.69], [0.88, 0.72, 0.68], [0.50, 0.53, 0.66], 0.6, 0.9],
+  [16.6, [0.84, 0.76, 0.82], [0.60, 0.61, 0.76], [0.90, 0.72, 0.68], [0.50, 0.55, 0.70], 0.15, 0.35],
 ];
 // The top of the mist in metres, and its thickness. It fills the valleys at dawn and is gone by eleven.
-const MIST = [[7, 246, 0.8], [8.6, 244, 0.85], [9.05, 238, 0.8], [9.5, 226, 0.6], [10.2, 212, 0.4], [11, 198, 0], [15.6, 192, 0], [16.6, 200, 0.4]];
+const MIST = [[7, 246, 0.8], [8.6, 244, 0.5], [9.05, 238, 0.8], [9.5, 226, 0.6], [10.2, 212, 0.4], [11, 198, 0], [15.6, 192, 0], [16.6, 200, 0.4]];
 const mixAt = (table, h) => {
   let i = 0;
   while (i < table.length - 2 && table[i + 1][0] <= h) i++;
@@ -39,6 +39,9 @@ function sunAt(h) {
   const y = 0.17 + 0.42 * Math.sin(Math.PI * k), r = Math.hypot(1, y);
   return [Math.sin(az) / r, y / r, -Math.cos(az) / r];
 }
+
+const lowSun = ([x, y, z]) => { const h = Math.max(0.03, y * 0.165), k = Math.sqrt(1 - h * h) / Math.hypot(x, z); return [x * k, h, z * k]; };
+const GLOW = [1, 0.78, 0.46];
 
 export function create(canvas, army) {
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
@@ -271,7 +274,7 @@ function build(gl, canvas, army, img, redraw) {
   }
 
   // Where each man fell or was taken, worked out once. `out` is what became of him.
-  const TALL = { foot: 1.5, light: 1.5, guardFoot: 1.6, horse: 1.95, heavy: 2, guardHorse: 2, gun: 1.7, staff: 2.3 };
+  const TALL = { foot: 1.75, light: 1.75, guardFoot: 1.85, horse: 2.25, heavy: 2.3, guardHorse: 2.3, gun: 1.95, staff: 2.7 };
   const spot = (u, f, pose, out) => {
     const loose = 0.4 + pose.wild * 2.1;
     place(pose, f.u, f.v, out); out[0] += f.jx * loose; out[1] += f.jz * loose;
@@ -343,10 +346,11 @@ function build(gl, canvas, army, img, redraw) {
     for (const el of canvas.closest('.theatre').querySelectorAll('.title, .chapter')) { const r = el.getBoundingClientRect(); boxes.push([r.left - at0.left, r.top - at0.top, r.width, r.height / 0.7]); }
     return boxes.map((b) => b.map((v) => v * nameRatio));
   }
-  function letter(m) {
+  function letter(m, eye, away) {
     // Names keep one size on the screen. Where two would touch, the later one in the list waits. The armies' tags come first.
     words.n = 0; const kept = tagBoxes(), size = (canvas.clientWidth < 600 ? 0.46 : 0.54) * nameRatio;
     for (const l of labels) {
+      if (Math.hypot(l.x - eye[0], l.z - eye[2]) > away * 2.1) continue; // far places go unnamed
       const p = project(m, l.x, l.y, l.z); if (!p) continue;
       const w = l.w * size, h = 56 * size, x = p[0] * FW - w / 2, y = p[1] * FH - h;
       if (x < 12 * nameRatio || x + w > FW - 12 * nameRatio || y < 12 * nameRatio || y + h > FH - 12 * nameRatio) continue;
@@ -369,19 +373,23 @@ function build(gl, canvas, army, img, redraw) {
   }
 
   function draw({ t, clock, viewProj, eye, cam }) {
+    const away = eye[1] / Math.sin(cam.pitch);
     pace(clock); resize();
-    const hour = hourAt(t), sun = sunAt(hour), [sunTint, shadeTint, haze, skyTop, day] = mixAt(LIGHT, hour), [top, mistThick] = mixAt(MIST, hour);
+    const hour = hourAt(t), sun = sunAt(hour), [sunTint, shadeTint, haze, skyTop, day, glare] = mixAt(LIGHT, hour), [top, mistThick] = mixAt(MIST, hour);
     const f = [viewProj[3], viewProj[7], viewProj[11]], fl = Math.hypot(...f); for (let i = 0; i < 3; i++) f[i] /= fl;
     const rl = Math.hypot(f[0], f[2]) || 1, right = [-f[2] / rl, 0, f[0] / rl], up = [-right[2] * f[1], right[2] * f[0] - right[0] * f[2], right[0] * f[1]];
     const theme = document.documentElement.dataset.theme, dim = theme === 'dark' || (theme !== 'light' && night.matches) ? 0.84 : 1;
     const holes = new Float32Array(28); HOLES.forEach(([h, x, z, r], i) => holes.set([x, z, r * Math.min(1, Math.max(0, (hour - h) / 0.12)), 0], i * 4));
     const patchy = Math.max(0, 1 - Math.abs(hour - 9.02) / 0.22);
     const all = { chance, vp: viewProj, eye, sun, sunTint, shadeTint, haze, skyTop, day, paper: PAPER, land, ground, high, shade: shadeTex, art, right, up, sheet: [COLS, ROWS], holes, crack: Math.min(1, Math.max(0, (hour - 15.1) / 0.6)),
-      mistTop: lift(top), mistThick, patchy, drift: clock * 0.012 + t * 0.006, mistLight: haze.map((v, i) => Math.min(1.02, v * 0.72 + sunTint[i] * 0.28)), mistShade: shadeTint.map((v, i) => v * 0.55 + haze[i] * 0.42), horizon: Math.tan(cam.pitch) / Math.tan(0.28), yaw: cam.yaw, pitch: cam.pitch, aspect: W / H, casts: 0,
+      mistTop: lift(top), mistThick, patchy, drift: clock * 0.012 + t * 0.006, mistLight: haze.map((v, i) => Math.min(1.02, v * 0.72 + sunTint[i] * 0.28)), mistShade: shadeTint.map((v, i) => v * 0.55 + haze[i] * 0.42), aspect: W / H, ahead: f,
+      // The drawn sun is lower than the one that casts the shadows: about where it stood.
+      toSun: lowSun(sun), glow: GLOW.map((v) => v * glare), reach: Math.min(150, Math.max(58, away * 1.05)), cloudy: 0.85,
+      slide: (viewProj[0] * f[0] + viewProj[4] * f[1] + viewProj[8] * f[2]) / fl, casts: 0,
       sunSide: [sun[0] * right[0] + sun[2] * right[2], 0.75], scene: sheet, size: [FW, FH], ratio: nameRatio, dim, words: nameSheet };
 
     if (Math.abs(hour - shadeHour) > 0.01) { shadeHour = hour; gl.bindFramebuffer(gl.FRAMEBUFFER, shadeTo); gl.viewport(0, 0, 256, 256); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); P.shade.set(all); cover(); }
-    muster(t, clock, right); fill(t, f); letter(viewProj);
+    muster(t, clock, right); fill(t, f); letter(viewProj, eye, away);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, rough); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);

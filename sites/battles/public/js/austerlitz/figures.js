@@ -3,7 +3,8 @@
 // green with tall shakos, Austrians in white with crested helmets.
 import { rng } from '../engine/timeline.js';
 
-export const CELL = 96, COLS = 15, ROWS = 6;
+// Drawn on a grid of 96 to a cell, at twice that size so they stay crisp when the camera comes close.
+export const CELL = 96, COLS = 15, ROWS = 6, FINE = 2;
 export const POSES = { walk: 0, step: 1, fire: 2, fallen: 3, captive: 4 };
 const INK = 'rgba(46,34,28,';
 
@@ -26,8 +27,9 @@ export const TREES = KINDS.length * 5, TREE_KINDS = 6;
 
 export function paintSheet() {
   const cv = document.createElement('canvas');
-  cv.width = CELL * COLS; cv.height = CELL * ROWS;
+  cv.width = CELL * COLS * FINE; cv.height = CELL * ROWS * FINE;
   const c = cv.getContext('2d');
+  c.scale(FINE, FINE);
   c.lineCap = 'round'; c.lineJoin = 'round';
   const rand = rng(1805);
   const wob = (n = 1) => (rand() - 0.5) * n;
@@ -117,7 +119,11 @@ export function paintSheet() {
     c.save();
     c.beginPath(); c.rect((n % COLS) * CELL + 1, Math.floor(n / COLS) * CELL + 1, CELL - 2, CELL - 2); c.clip();
     c.translate((n % COLS) * CELL, Math.floor(n / COLS) * CELL);
-    draw(); c.restore();
+    draw();
+    // Loose washes over the whole figure, so no colour lies flat.
+    c.globalCompositeOperation = 'source-atop';
+    for (let k = 0; k < 16; k++) dab(rand() * CELL, 20 + rand() * 76, 5 + rand() * 11, 4 + rand() * 8, k % 2 ? 'rgba(255,244,218,.15)' : 'rgba(44,38,66,.13)', rand() * 3);
+    c.restore();
   };
 
   KINDS.forEach(([side, kind, extra], i) => {

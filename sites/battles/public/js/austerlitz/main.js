@@ -16,17 +16,18 @@ const art = {
   },
 };
 
-// Where the camera stands in each chapter, one shot per chapter.
+// Where the camera stands in each chapter. At the great moments it comes down among the men and looks where they looked:
+// up at the heights with the rising sun behind them, and south over the ice into the setting one.
 const shots = [
-  { x: -12, z: 8, dist: 128, yaw: -0.12, pitch: 0.52 },
-  { x: -38, z: 33, dist: 74, yaw: 0.5, pitch: 0.5 },
-  { x: -10, z: -2, dist: 84, yaw: -0.55, pitch: 0.46 },
-  { x: -3, z: 4, dist: 76, yaw: 0.25, pitch: 0.5 },
-  { x: 13, z: -24, dist: 112, yaw: -0.2, pitch: 0.54 },
-  { x: -22, z: 22, dist: 100, yaw: 0.15, pitch: 0.52 },
-  { x: -32, z: 48, dist: 76, yaw: 0.35, pitch: 0.5 },
-  { x: -4, z: 14, dist: 132, yaw: 0.06, pitch: 0.5 },
+  { x: -8, z: 16, dist: 86, yaw: -0.25, pitch: 0.31 },
+  { x: -37, z: 36, dist: 44, yaw: 0.55, pitch: 0.34 },
+  { x: -7, z: 3, dist: 46, yaw: -2.42, pitch: 0.17 },
+  { x: 0, z: 7, dist: 32, yaw: -1.15, pitch: 0.29 },
+  { x: 10, z: -13, dist: 44, yaw: -0.9, pitch: 0.28 },
+  { x: -26, z: 33, dist: 58, yaw: -2.9, pitch: 0.28 },
+  { x: -29, z: 53, dist: 36, yaw: -3.9, pitch: 0.2 },
+  { x: -18, z: 34, dist: 78, yaw: -3.9, pitch: 0.225 },
 ];
-const whole = { x: -4, z: 0, dist: 215, yaw: 0, pitch: 0.72 };
+const whole = { x: -4, z: 0, dist: 180, yaw: 0, pitch: 0.6 };
 
-window.battle = mountPlayer({ battle, art, shots, whole });
+window.battle = mountPlayer({ battle, art, shots, whole, closest: 30, lowest: 0.17 });

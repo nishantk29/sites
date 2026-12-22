@@ -11,7 +11,9 @@ float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<4;i++){ s+=a*noise(p); p=mat2
 `;
 const AIR = `
 uniform vec3 eye; uniform float mistTop; uniform float mistThick; uniform float drift; uniform vec3 mistLight; uniform vec3 mistShade; uniform float patchy;
-uniform vec3 haze;
+uniform vec3 haze; uniform vec3 toSun; uniform vec3 glow; uniform float reach;
+// Looking towards a low sun, the air itself lights up.
+vec3 aglow(vec3 air, vec3 w){ float k=max(dot(normalize(w-eye),toSun),0.); float s=dot(glow,vec3(.446)); return mix(air,vec3(1.03,.86,.60)*mix(air,vec3(1.),.5),min(1.,s*(pow(k,5.)*.5+pow(k,60.)*.35))); }
 vec4 mist(vec3 w){
   if(w.y>mistTop+2.6||mistThick<=.001&&patchy<=.001) return vec4(0.);
   vec3 V=normalize(eye-w);
@@ -22,11 +24,11 @@ vec4 mist(vec3 w){
   float len=deep/max(V.y,.28);
   vec2 skin=(w+V*len).xz;
   float n=fbm(skin*.085+vec2(drift,-drift*.4));
-  float lit=smoothstep(-.10,.12,fbm(skin*.085+vec2(drift+.22,-drift*.4+.16))-n+.02);
+  float sunny=smoothstep(-.10,.12,fbm(skin*.085+vec2(drift+.22,-drift*.4+.16))-n+.02);
   float a=1.-exp(-len*(.35+1.1*n)*max(mistThick,local*.8));
-  return vec4(mix(mistShade,mistLight,lit*.75+n*.35),clamp(a,0.,.965));
+  return vec4(aglow(mix(mistShade,mistLight,sunny*.75+n*.35),w),clamp(a,0.,.965));
 }
-vec3 far(vec3 c, vec3 w){ float d=length(eye-w); return mix(c,haze,clamp((d-150.)/330.,0.,.72)); }
+vec3 far(vec3 c, vec3 w){ float d=length(eye-w); return mix(c,aglow(haze,w),clamp((d-reach)/(reach*2.2),0.,.78)); }
 `;
 
 export const QUAD_VS = `#version 300 es
@@ -111,6 +113,7 @@ void main(){
     vec3 V=normalize(eye-w); float sheen=pow(1.-V.y,2.);
     float streak=noise(vec2(w.x*.35+w.z*.12,w.z*1.5))*.6+noise(w.xz*3.)*.25;
     vec3 ice=mix(vec3(.66,.74,.77),vec3(.92,.92,.90),streak)*mix(shadeTint,sunTint,.55+.35*sheen)*mix(.75,1.,day);
+    vec2 look=normalize(w.xz-eye.xz); float path=pow(max(dot(look,normalize(toSun.xz)),0.),26.)*(.35+.9*streak); ice+=glow*path*.6;
     float near=exp(-pow(length((w.xz-vec2(-30.,51.))*vec2(.085,.13)),2.))*crack;
     if(near>.01){ vec2 cp=w.xz*.42+vec2(noise(w.xz*.7),noise(w.xz*.7+7.))*1.1;
     ice=mix(ice,vec3(.25,.32,.36),near*smoothstep(.25,.6,noise(w.xz*.35+2.))*(1.-smoothstep(.0,.035,cracks(cp)))); }
@@ -122,23 +125,27 @@ void main(){
   vec4 m=mist(w); c=mix(c,m.rgb,m.a);
   // The sheet was never painted to its corners: the washes stop at a ragged edge. Far off they melt into the sky instead.
   float r=max(abs(w.x)*.98,abs(w.z)); float rag=r>70.?(fbm(w.xz*.22)-.5)*15.+(noise(w.xz*1.4)-.5)*3.:0.;
-  float gone=smoothstep(86.,90.,r+rag); float away=smoothstep(150.,230.,length(eye-w));
+  float gone=smoothstep(86.,90.,r+rag); float away=smoothstep(reach,reach*1.55,length(eye-w));
   float pool=smoothstep(80.,87.,r+rag)*(1.-gone); c*=1.-.14*pool*(1.-away);
-  c=mix(c,mix(paper,haze,away),max(gone,smoothstep(93.,99.,r)));
+  c=mix(c,mix(paper,aglow(haze,w),away),max(gone,smoothstep(93.,99.,r)));
   o=vec4(c,1.);
 }`;
 
 export const SKY_FS = `#version 300 es
-precision highp float; in vec2 uv; out vec4 o; uniform vec3 paper; uniform vec3 haze; uniform vec3 skyTop; uniform float horizon; uniform float yaw; uniform float aspect; uniform float pitch; uniform vec3 eye;
-${NOISE}
+precision highp float; in vec2 uv; out vec4 o; uniform vec3 paper; uniform vec3 skyTop; uniform vec3 ahead; uniform vec3 right; uniform vec3 up; uniform float aspect; uniform float slide; uniform float cloudy;
+${NOISE}${AIR}
 void main(){
-  float up=uv.y*2.-1.-horizon; vec2 p=vec2((uv.x*2.-1.)*aspect-yaw*3.4,up);
-  float cloud=fbm(p*vec2(1.1,3.2)+4.); float band=fbm(p*vec2(2.6,9.)+11.);
-  vec3 c=mix(haze,skyTop,smoothstep(-1.1,.1,up)*.9);
-  c=mix(c,paper*1.02,smoothstep(.42,.72,cloud*.75+band*.3)*.75);
+  vec2 p=uv*2.-1.; p.x-=slide; vec3 r=normalize(ahead+right*p.x*.2875*aspect+up*p.y*.2875);
+  float turn=atan(r.x,-r.z), rise=r.y; vec2 q=vec2(turn*4.5,rise*24.);
+  vec3 c=mix(haze,skyTop,smoothstep(-.02,.24,rise)*.95);
+  // Wet bands of cloud, left as bare paper on their sunny side.
+  float n=fbm(q*vec2(1.2,1.9)+3.), m=fbm(q*vec2(1.2,1.9)+3.+vec2(.10,.16));
+  float bank=smoothstep(.46,.66,n)*smoothstep(-.02,.06,rise);
+  c=mix(c,mix(skyTop*vec3(.86,.84,.88),paper*1.03,smoothstep(-.06,.08,n-m)),bank*cloudy);
+  c=aglow(c,eye+r);
+  float disc=smoothstep(.99935,.99958,dot(r,toSun)); c=mix(c,vec3(1.,.97,.88),disc*smoothstep(1.,1.6,dot(glow,vec3(1.)))); 
   // Beyond the painted ground but nearer than the haze there is only bare paper.
-  float down=sin(pitch)-(uv.y*2.-1.)*.2875*cos(pitch); float len=down>.002?eye.y/down:9999.;
-  c=mix(paper,c,smoothstep(150.,230.,len)); o=vec4(c,1.);
+  float len=r.y<-.002?eye.y/-r.y:9999.; c=mix(paper,c,smoothstep(reach,reach*1.55,len)); o=vec4(min(c,vec3(1.04)),1.);
 }`;
 
 // Figures and trees: upright cut-outs from the painted sheet that turn to face the eye. The same data draws their shadows.
@@ -161,13 +168,14 @@ void main(){
 }`;
 export const FIGURE_FS = `#version 300 es
 precision highp float; in vec2 uv; in vec4 fog; in float light; in float fade; in vec3 pos; out vec4 o;
-uniform sampler2D art; uniform vec3 sunTint; uniform vec3 shadeTint; uniform float casts; uniform vec3 eye; uniform vec3 haze;
+${NOISE}${AIR}
+uniform sampler2D art; uniform vec3 sunTint; uniform vec3 shadeTint; uniform float casts;
 void main(){
   vec4 t=texture(art,uv);
   if(casts>.5){ float a=t.a*.34*light*fade*(1.-fog.a); if(a<.01) discard; o=vec4(vec3(.23,.22,.33),a); return; }
   if(t.a<.22) discard;
   vec3 c=t.rgb/t.a; c=mix(c,vec3(.93,.87,.74),.08); c*=mix(shadeTint*1.1,sunTint*1.04,.35+.65*light);
-  c=mix(c,haze,clamp((length(eye-pos)-150.)/330.,0.,.72)); c=mix(vec3(.80,.74,.62),c,fade);
+  c*=1.-.34*pow(max(dot(normalize(pos-eye),toSun),0.),3.)*light; c=far(c,pos); c=mix(vec3(.80,.74,.62),c,fade);
   c=mix(c,fog.rgb,fog.a*.94); o=vec4(c,clamp((t.a-.22)*2.2,0.,1.));
 }`;
 
@@ -183,17 +191,18 @@ void main(){
   pos=r*q+at.xyz; N=normalize(r*(n/size.xyz)); B=b; C=(p.y>1.01||n.y>.2)?roof:vec3(.93,.90,.82); sh=texture(shade,at.xz/200.+.5).r; fog=mist(pos); gl_Position=vp*vec4(pos,1.);
 }`;
 export const HOUSE_FS = `#version 300 es
-precision highp float; in vec3 N; in vec3 B; in vec3 C; in vec4 fog; in float sh; in vec3 pos; out vec4 o; uniform vec3 sun; uniform vec3 sunTint; uniform vec3 shadeTint; uniform vec3 eye; uniform vec3 haze; uniform float day;
+precision highp float; in vec3 N; in vec3 B; in vec3 C; in vec4 fog; in float sh; in vec3 pos; out vec4 o; uniform vec3 sun; uniform vec3 sunTint; uniform vec3 shadeTint; uniform float day;
+${NOISE}${AIR}
 void main(){
   float d=max(dot(normalize(N),sun),0.)*sh*day; vec3 c=C*mix(shadeTint*1.05,sunTint*1.08,smoothstep(.05,.6,d));
   vec3 w=fwidth(B); vec3 e=smoothstep(vec3(0.),w*1.3,B); float line=1.-min(e.x,min(e.y,e.z)); c=mix(c,vec3(.24,.19,.17),line*.6*(1.-smoothstep(130.,260.,length(eye-pos))));
-  c=mix(c,haze,clamp((length(eye-pos)-150.)/330.,0.,.72)); o=vec4(mix(c,fog.rgb,fog.a*.94),1.);
+  c=far(c,pos); o=vec4(mix(c,fog.rgb,fog.a*.94),1.);
 }`;
 
 // Powder smoke: soft, lit from the sun's side, thinning as it drifts.
 export const SMOKE_VS = `#version 300 es
-layout(location=0) in vec2 q; layout(location=1) in vec4 at; layout(location=2) in vec4 how; uniform mat4 vp; uniform vec3 right; uniform vec3 up; out vec2 uv; out vec4 k;
-void main(){ uv=q*vec2(2.,2.)-vec2(0.,1.); k=how; vec3 p=at.xyz+right*uv.x*at.w+up*(uv.y*.8+.5)*at.w; gl_Position=vp*vec4(p,1.); gl_Position.z-=.02*gl_Position.w; }`;
+layout(location=0) in vec2 q; layout(location=1) in vec4 at; layout(location=2) in vec4 how; uniform mat4 vp; uniform vec3 right; uniform vec3 up; uniform vec3 eye; out vec2 uv; out vec4 k;
+void main(){ uv=q*vec2(2.,2.)-vec2(0.,1.); k=how; k.y*=mix(.25,1.,smoothstep(14.,34.,length(eye-at.xyz))); vec3 p=at.xyz+right*uv.x*at.w+up*(uv.y*.8+.5)*at.w; gl_Position=vp*vec4(p,1.); gl_Position.z-=.02*gl_Position.w; }`;
 export const SMOKE_FS = `#version 300 es
 precision highp float; in vec2 uv; in vec4 k; out vec4 o; uniform vec3 sunTint; uniform vec3 shadeTint; uniform vec2 sunSide;
 ${NOISE}
