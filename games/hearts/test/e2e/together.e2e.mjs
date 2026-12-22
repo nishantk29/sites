@@ -19,6 +19,8 @@ const NAMES = ['Nia', 'Ben', 'Cleo', 'Dev'];
 
 async function phone(look, url = BASE) {
   const ctx = await browser.newContext({ viewport: { width: look.width, height: look.height }, colorScheme: look.scheme, serviceWorkers: 'block' });
+  // Keeps hold of the page's sockets, so a test can cut one the way a tunnel would.
+  await ctx.addInitScript(() => { const W = window.WebSocket; window.sockets = []; window.WebSocket = class extends W { constructor(...a) { super(...a); window.sockets.push(this); } }; });
   const page = await ctx.newPage();
   page.look = look; page.errors = [];
   page.on('pageerror', (e) => page.errors.push(String(e)));
@@ -138,13 +140,17 @@ for (let i = 0; i < 60 && seen.size < 4; i += 1) {
 step('losing the network shows a small line, and the card tapped meanwhile is played when it comes back');
 await until(turn, 'a turn');
 up = await turn();
-// setOffline does not cut an open WebSocket in every engine, so the socket is closed the way a tunnel would.
+// setOffline does not cut an open WebSocket in every engine, so the socket is closed by hand.
 await up.context().setOffline(true);
-await up.evaluate(() => dispatchEvent(new Event('offline')));
+await up.evaluate(() => window.sockets.at(-1).close());
+await up.getByText('Your seat is kept.', { exact: false }).waitFor();
+await shot(up, '10b-offline');
 const left = (await handIds(up)).length;
 await act(up);
 assert.equal((await handIds(up)).length, left - 1, 'the card moves at once');
+await up.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); // the phone is locked and unlocked meanwhile
 await up.waitForTimeout(500);
+assert.equal((await handIds(up)).length, left - 1, 'and stays on the table while there is no connection');
 await up.context().setOffline(false);
 await until(async () => (await turn()) && (await turn()) !== up || (await h1(up)) === 'Your turn', 'the game goes on', 30000);
 assert.equal((await handIds(up)).length, left - 1, 'played once');
