@@ -6,8 +6,7 @@ import {
   CircleGeometry, Color, DirectionalLight, Fog, HalfFloatType, HemisphereLight, Mesh, MeshBasicMaterial,
   MeshPhysicalMaterial, MeshStandardMaterial, NormalBlending, PCFSoftShadowMap, PMREMGenerator, PerspectiveCamera,
   PointLight, Points, PointsMaterial, Raycaster, Scene, SpotLight, Sprite, SpriteMaterial, Vector2, Vector3,
-  WebGLRenderTarget, WebGLRenderer,
-} from 'three';
+  WebGLRenderTarget, WebGLRenderer, Group } from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -158,6 +157,14 @@ function start(m) {
     x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
     return new CanvasTexture(c);
   })();
+  // a machine with a sun moves it through its day: the key lamp and the panels follow (m.sun(t) → { at, lamp, tilt })
+  let sunDisc = null, sunTilt = 9;
+  if (m.sun) {
+    const ball = (color, size) => { const s = new Sprite(new SpriteMaterial({ map: glowTex, color, transparent: true, depthWrite: false, blending: AdditiveBlending, fog: false })); s.scale.setScalar(size); return s; };
+    sunDisc = new Group(); // a hot middle in a wide warm halo
+    sunDisc.add(ball(0xffa63d, 20), ball(0xffe7b0, 7), ball(0xffffff, 4));
+    scene.add(sunDisc);
+  }
   const flames = (m.flames || []).map((f) => {
     const s = new Sprite(new SpriteMaterial({ map: glowTex, color: f.hex, transparent: true, depthWrite: false, blending: AdditiveBlending, fog: false }));
     s.position.set(...f.at);
@@ -378,6 +385,12 @@ function start(m) {
     const focus = hover ? new Set((m.together && m.together[hover]) || [hover]) : shot.focus && new Set(shot.focus);
     const burning = now.cover * (1 - now.apart);
     const heat = m.heatOf(focus), running = 1 - now.apart;
+    if (sunDisc) {
+      const s = m.sun(flowT);
+      sunDisc.position.set(...s.at);
+      key.position.set(...s.lamp);
+      if (Math.abs(s.tilt - sunTilt) > 0.008) { sunTilt = s.tilt; renderer.shadowMap.needsUpdate = true; }
+    }
     for (const p of pieces) {
       let want = !focus || focus.has(p.part) ? 0 : p.part === 'shaft' ? 0.35 : hover ? 0.86 : 0.72;
       if (pointed && !hover && p.part !== pointed) want = Math.max(want, 0.3);
@@ -396,7 +409,9 @@ function start(m) {
         const o = clamp(1 - now.cover * (p.fades ? 1 : 1 - e) * 1.25, 0, 1);
         for (const c of p.chunks) { c.mat.opacity = o; c.mat.depthWrite = o > 0.98; }
         p.mesh.visible = o > 0.02; p.mesh.castShadow = o > 0.6;
-      } else if (p.layer === 'rotor') p.mesh.rotation[p.axis || 'x'] = angle * (p.spin || 1);
+      } else if (p.tracks) p.mesh.rotation.z = sunTilt > 8 ? 0 : sunTilt;
+      else if (p.lean) p.mesh.rotation.x = p.lean;
+      else if (p.layer === 'rotor') p.mesh.rotation[p.axis || 'x'] = angle * (p.spin || 1);
     }
     // the floor goes down with the base when the machine comes apart
     floor.position.y = m.floor - 0.01 + m.floorDrop * now.apart;

@@ -23,7 +23,7 @@ Power has its own look (owner direction, 2026-12-21): Archivo (wide, bold) for h
 
 ## The 3D machine pages
 
-`/how/gas-simple-cycle/`, `/how/gas-combined-cycle/`, `/how/nuclear/`, `/how/hydro/` and `/how/wind/` each show a plant, drawn live with three.js (MIT, built into `public/3d/`, licence beside it). The picture stays on screen while the story scrolls: the camera moves to each part, covers lift, and the machine comes apart. A word with a dotted underline lights its part. Dragging turns the machine, pointing at a part names it, and pressing a part goes to its step.
+`/how/gas-simple-cycle/`, `/how/gas-combined-cycle/`, `/how/nuclear/`, `/how/hydro/`, `/how/wind/` and `/how/solar/` each show a plant, drawn live with three.js (MIT, built into `public/3d/`, licence beside it). The picture stays on screen while the story scrolls: the camera moves to each part, covers lift, and the machine comes apart. A word with a dotted underline lights its part. Dragging turns the machine, pointing at a part names it, and pressing a part goes to its step.
 
 | File | What it holds |
 |---|---|
@@ -34,6 +34,7 @@ Power has its own look (owner direction, 2026-12-21): Archivo (wide, bold) for h
 | `tools/web/src/nuclear.js`, `nu-scene.js`, `nu-shots.js` | the nuclear plant: containment, reactor, steam generator, cooling tower. It shares the steam turbine set with the combined cycle |
 | `tools/web/src/hydro.js`, `hy-scene.js`, `hy-shots.js` | the hydro plant: lake, dam, penstock, turbine and generator; the last view runs the water backwards, as pumped storage does |
 | `tools/web/src/wind.js`, `wd-scene.js`, `wd-shots.js` | the wind turbine: blades, nacelle, gearbox, generator, tower and the farm behind (its power curve is `public/how/wind/curve.js`) |
+| `tools/web/src/solar.js`, `sl-scene.js`, `sl-shots.js` | the solar plant: rows that follow a moving sun, one panel opened, the inverter and line out (its day curve is `public/how/solar/day.js`) |
 | `tools/web/src/flow.js`, `air.js` | the streaks of gas and water, dust, the plume, the sky |
 | `tools/web/src/parts.js` | sorts the gas turbine's triangles into the pieces that move on their own |
 | `tools/web/build.mjs` | builds one small `public/how/<page>/scene.js` per page, with what they share in `public/3d/` |
