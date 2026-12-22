@@ -46,6 +46,7 @@
   .f-std .f-home{grid-template-columns:minmax(0,1fr);justify-items:center}
   .f-std .f-home__hero{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-items:start;align-content:center;align-items:center;text-align:left;column-gap:var(--f-s7)}
   .f-std .f-home__hero{grid-template-rows:1fr auto auto auto 1fr}
+  .f-std .f-home__facts{justify-content:flex-start}
   .f-std .f-home__emblem{grid-column:1;grid-row:1 / -1;justify-self:center}
   .f-std .f-home__hero > :not(.f-home__emblem){grid-column:2}
   .f-std .f-home__hero > :nth-child(2){grid-row:2}
