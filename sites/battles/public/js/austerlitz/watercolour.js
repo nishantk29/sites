@@ -141,6 +141,10 @@ function build(gl, canvas, army, img, redraw) {
   buffer(tris, gl.ELEMENT_ARRAY_BUFFER);
   gl.bindVertexArray(null);
 
+  const dots = new Uint8Array(256 * 256 * 4), toss = rng(212);
+  for (let i = 0; i < dots.length; i += 4) dots[i] = toss() * 256;
+  const chance = texture(256, 256, dots, { wrap: gl.REPEAT });
+
   // Pen and brush work: roads, streams, woods and the trodden ground of villages. Then the washes go over it, once.
   const small = Math.min(screen.width || 1200, screen.height || 900) < 600;
   const SIZE = Math.min(small ? 2048 : 3072, gl.getParameter(gl.MAX_TEXTURE_SIZE));
@@ -190,7 +194,7 @@ function build(gl, canvas, army, img, redraw) {
 
     const drawn = texture(0, 0, pen, { mip: true });
     const paint = program(S.QUAD_VS, S.GROUND_FS), f = target(ground);
-    gl.viewport(0, 0, SIZE, SIZE); gl.disable(gl.DEPTH_TEST); paint.set({ land, drawn }); cover();
+    gl.viewport(0, 0, SIZE, SIZE); gl.disable(gl.DEPTH_TEST); paint.set({ land, drawn, chance }); cover();
     gl.bindTexture(gl.TEXTURE_2D, ground); gl.generateMipmap(gl.TEXTURE_2D);
     const sharp = gl.getExtension('EXT_texture_filter_anisotropic');
     if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
@@ -327,8 +331,16 @@ function build(gl, canvas, army, img, redraw) {
     list.sort((a, b) => (b[0] - a[0]) * forward[0] + (b[2] - a[2]) * forward[2]);
     smoke.n = 0; for (const s of list) smoke.add(...s); smoke.send();
   }
-  // Where the player's name tags stand, so place names can keep clear of them.
-  const tagBoxes = () => [...canvas.parentNode.querySelectorAll('.tag:not([hidden])')].map((el) => { const [x, y] = el.style.transform.match(/[\d.]+/g).map(Number); return [x - 4, y - 10, el.offsetWidth + 8, (el.offsetHeight + 16) / 0.7].map((v) => v * nameRatio); });
+  // Where the player's name tags stand, so place names can keep clear of them and of the hour.
+  const hourPlate = document.getElementById('hour');
+  function tagBoxes() {
+    const boxes = [...canvas.parentNode.querySelectorAll('.tag:not([hidden])')].map((el) => {
+      const [x, y] = el.style.transform.match(/[\d.]+/g).map(Number);
+      return [x - 4, y - 10, el.offsetWidth + 8, (el.offsetHeight + 16) / 0.7];
+    });
+    boxes.push([hourPlate.offsetLeft, hourPlate.offsetTop, hourPlate.offsetWidth, hourPlate.offsetHeight / 0.7]);
+    return boxes.map((b) => b.map((v) => v * nameRatio));
+  }
   function letter(m) {
     // Names keep one size on the screen. Where two would touch, the later one in the list waits. The armies' tags come first.
     words.n = 0; const kept = tagBoxes(), size = (canvas.clientWidth < 600 ? 0.46 : 0.54) * nameRatio;
@@ -362,7 +374,7 @@ function build(gl, canvas, army, img, redraw) {
     const theme = document.documentElement.dataset.theme, dim = theme === 'dark' || (theme !== 'light' && night.matches) ? 0.84 : 1;
     const holes = new Float32Array(28); HOLES.forEach(([h, x, z, r], i) => holes.set([x, z, r * Math.min(1, Math.max(0, (hour - h) / 0.12)), 0], i * 4));
     const patchy = Math.max(0, 1 - Math.abs(hour - 9.02) / 0.22);
-    const all = { vp: viewProj, eye, sun, sunTint, shadeTint, haze, skyTop, day, paper: PAPER, land, ground, high, shade: shadeTex, art, right, up, sheet: [COLS, ROWS], holes, crack: Math.min(1, Math.max(0, (hour - 15.1) / 0.6)),
+    const all = { chance, vp: viewProj, eye, sun, sunTint, shadeTint, haze, skyTop, day, paper: PAPER, land, ground, high, shade: shadeTex, art, right, up, sheet: [COLS, ROWS], holes, crack: Math.min(1, Math.max(0, (hour - 15.1) / 0.6)),
       mistTop: lift(top), mistThick, patchy, drift: clock * 0.012 + t * 0.006, mistLight: haze.map((v, i) => Math.min(1.02, v * 0.72 + sunTint[i] * 0.28)), mistShade: shadeTint.map((v, i) => v * 0.55 + haze[i] * 0.42), horizon: Math.tan(cam.pitch) / Math.tan(0.28), yaw: cam.yaw, pitch: cam.pitch, aspect: W / H, casts: 0,
       sunSide: [sun[0] * right[0] + sun[2] * right[2], 0.75], scene: sheet, size: [FW, FH], ratio: nameRatio, dim, words: nameSheet };
 

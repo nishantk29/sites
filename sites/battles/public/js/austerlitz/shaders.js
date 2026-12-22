@@ -2,10 +2,11 @@
 
 // Shared: soft noise, and the mist. Mist fills the ground below `mistTop`; how thick it looks depends on how much of it
 // lies between a point and the eye, so summits stand clear and valleys disappear, as they did that morning.
+// `chance` is a small sheet of random dots; reading it is far quicker than working the numbers out at every point.
 const NOISE = `
+uniform sampler2D chance;
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
-  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+float noise(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(chance,(i+f+.5)/256.,0.).r; }
 float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<4;i++){ s+=a*noise(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return s; }
 `;
 const AIR = `

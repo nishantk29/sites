@@ -142,7 +142,7 @@ await calm.goto(url);
 await calm.waitForTimeout(4000);
 for (const [t, name] of [[0, '1-opening'], [66, '2-heights'], [141, '3-ice'], [160, '4-end']]) {
   await calm.locator('#scrub').fill(String(t));
-  await calm.evaluate(() => scrollTo(0, 0));
+  await calm.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
   await calm.waitForTimeout(3000);
   await calm.screenshot({ path: `${out}/${size}-${scheme}-${name}.jpg`, type: 'jpeg', quality: 86 });
 }
