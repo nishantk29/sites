@@ -3,8 +3,10 @@
 // tall, for an upright picture (a phone held upright).
 // label: [words, part, point on the assembled machine]
 export const SHOTS = {
-  intro: { target: [-5.2, 3.6, 0], az: -0.62, el: 0.08, box: [18.6, 7.6], cover: 0, apart: 0, flow: 1, plume: 1, focus: null, label: [] },
+  intro: { target: [-5.2, 3.6, 0], az: -0.62, el: 0.08, box: [18.6, 7.6], cover: 0, apart: 0, flow: 1, plume: 1, focus: null, label: [],
+    tall: { target: [-4.2, 3.4, 0], az: -0.98, el: 0.1, box: [11.8, 7.8] } },
   whole: { target: [-3.4, 1.9, 0], az: -0.42, el: 0.24, box: [16.2, 7], cover: 0, apart: 0, flow: 1, plume: 1, focus: null,
+    tall: { target: [-4, 2.6, 0], az: -0.95, el: 0.26, box: [12.2, 7.6] },
     label: [['Air inlet', 'inlet', [-6.5, 10.5, 2.3]], ['Turbine casing', 'turb', [2.8, 2.55, 0.6]], ['Generator', 'gen', [-10, 2.1, 1]], ['Stack', 'exhaust', [10.9, 11.5, 2]], ['Transformer', 'grid', [-18.4, 1.3, -0.4]]] },
   apart: { target: [-1.2, 0.6, 0], az: -0.62, el: 0.32, box: [20.5, 9.4], cover: 1, apart: 1, flow: 0, focus: null,
     tall: { target: [-0.6, 0.6, 0], az: -0.86, el: 0.34, box: [14.6, 9.4] },

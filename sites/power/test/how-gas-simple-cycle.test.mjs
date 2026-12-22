@@ -69,7 +69,9 @@ test('it draws less when frames come slowly', () => {
 test('the controls exist, are labelled and big enough to tap', () => {
   for (const id of ['gt-play', 'gt-reset']) assert.match(html, new RegExp(`id="${id}" aria-label="[^"]+"`), id);
   assert.match(html, /Speed <input type="range" id="gt-speed"/);
-  for (const sel of ['\\.gt-btn', '\\.gt-speed input']) assert.match(css, new RegExp(`${sel}\\{[^}]*min-height:var\\(--tap\\)`), sel);
+  for (const id of ['gt-play', 'gt-reset']) assert.match(html, new RegExp(`class="nk-btn nk-btn--(primary|secondary)" id="${id}"`), `${id} is a shared button, 52px tall`);
+  assert.equal((html.match(/nk-btn--primary/g) || []).length, 1, 'one primary button');
+  assert.match(css, /\.gt-speed input\{[^}]*min-height:var\(--control-h\)/);
 });
 
 test('motion respects reduced motion and never runs forever', () => {

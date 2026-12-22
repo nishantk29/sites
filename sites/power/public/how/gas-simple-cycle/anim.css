@@ -2,7 +2,7 @@
 .gtp{--stage:#eeebe3;--stage-line:#d6d3c9;--top:57px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gtp{--stage:#0b0e14;--stage-line:#262c37}}
 :root[data-theme="dark"] .gtp{--stage:#0b0e14;--stage-line:#262c37}
-.gt{display:grid;min-width:0;background:var(--stage);border-bottom:1px solid var(--stage-line)}
+.gt{display:grid;min-width:0}
 .gt-stage{margin:0;min-width:0;position:sticky;top:var(--top);z-index:2;display:grid;grid-template-rows:minmax(0,1fr) auto;height:56svh;background:var(--stage);border-bottom:1px solid var(--stage-line)}
 .gt-view{position:relative;min-height:0;overflow:hidden}
 .gt-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
@@ -24,10 +24,10 @@
 .gt:not(.is-live) canvas{display:none}
 .gt:not(.is-live) .gt-bar{display:none}
 .gt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3);border-top:1px solid var(--stage-line)}
-.gt-btn{min-height:var(--tap);padding:0 var(--s4);font:inherit;font-size:var(--fs-sub);font-weight:600;color:var(--ink);background:var(--stage);border:1px solid var(--ink-3);border-radius:6px;cursor:pointer}
-.gt-btn:focus-visible,.gt-speed input:focus-visible,.gt-term:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.gt-speed{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap);font-size:var(--fs-sub);color:var(--ink-2)}
-.gt-speed input{width:5rem;min-height:var(--tap);accent-color:var(--accent)}
+.gt-bar .nk-btn{padding:0 var(--s4)}
+.gt-speed input:focus-visible,.gt-term:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.gt-speed{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--control-h);font-size:var(--fs-sub);color:var(--ink-2)}
+.gt-speed input{width:5rem;height:var(--control-h);min-height:var(--control-h);accent-color:var(--accent)}
 .gt-note{display:none;font-size:var(--fs-sub);color:var(--ink-2);background:var(--stage);padding:0 var(--s2)}
 
 .gt-story{display:grid;min-width:0;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
