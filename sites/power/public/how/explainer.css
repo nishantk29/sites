@@ -3,7 +3,7 @@
 .sol-fig,.sol-svg,.sol-day,.sol-nums,.wnd-fig,.wnd-svg,.wnd-curve,.wnd-nums,.sc-fig,.sc-now,.cc-fig,.cc-now,.how__fig,.nums,.how__chart,.sc-kn,.cc-kn{border-color:var(--rule)}
 .sol-fig,.wnd-fig{padding:0;border:0;background:none}
 .sol-steps button,.wnd-steps button,.sc-step,.cc-step,.how__steps button{border-color:var(--rule);background:none}
-.sol-steps button[aria-current],.wnd-steps button[aria-current],.sc-step[aria-current],.cc-step[aria-current],.how__steps button[aria-current="step"]{border-color:var(--ink);background:var(--bg-alt)}
+.sol-steps button[aria-current],.wnd-steps button[aria-current],.sc-step[aria-current],.cc-step[aria-current],.how__steps button[aria-current="step"]{border-color:var(--ink);background:var(--bg-alt);color:var(--ink)}
 .nums__row,.sol-num,.wnd-num,.sc-kn__row,.cc-kn__row{border-color:var(--rule)}
 .how__cap{background:none;color:var(--ink);border:0;border-top:1px solid var(--ink);border-radius:0;padding:var(--s4) 0 0}
 .how__title,.how__cap h2,.how__nums h2{font-weight:600}

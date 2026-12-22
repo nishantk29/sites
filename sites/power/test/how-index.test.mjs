@@ -124,3 +124,13 @@ test('no page carries an inline style attribute, which the content policy would 
     ...fs.readdirSync(path.join(PUBLIC, 'how'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `how/${d.name}/index.html`)];
   for (const p of pages) assert.equal((read(p).match(/\sstyle="/g) || []).length, 0, `${p} has an inline style attribute`);
 });
+
+test('the current step keeps the page ink on its quiet background, so it can be read', () => {
+  const shared = fs.readFileSync(path.join(PUBLIC, 'how/explainer.css'), 'utf8');
+  const rule = shared.match(/\.sol-steps button\[aria-current\][^{]*\{([^}]*)\}/);
+  assert.ok(rule, 'the shared rule for the current step is there');
+  assert.match(rule[0], /\.wnd-steps button\[aria-current\]/);
+  assert.match(rule[1], /background:var\(--bg-alt\)/);
+  assert.match(rule[1], /color:var\(--ink\)/, 'solar and wind set a light-on-accent colour of their own, which this must undo');
+});
+

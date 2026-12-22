@@ -281,13 +281,17 @@ function start(m) {
       l.el.classList.toggle('is-on', on); l.path.classList.toggle('is-on', on); l.dot.classList.toggle('is-on', on);
       if (on) items.push({ l, x, y: py, left: x < mid });
     }
+    // Labels are placed from the top down, and each one drops below any label it would cover: on a phone the two sides
+    // meet in the middle, so a label is checked against every label placed before it, not only those on its own side.
+    const placed = [];
     for (const side of [true, false]) {
-      let floorY = 6;
       for (const it of items.filter((i) => i.left === side).sort((a, b) => a.y - b.y)) {
         const lw = it.l.el.offsetWidth, lh = it.l.el.offsetHeight, reach = narrow ? 18 : 46;
-        const ty = Math.min(h - lh - 6, Math.max(floorY, it.y - lh - (narrow ? 8 : 22)));
         const tx = Math.min(w - lw - 6, Math.max(leftInset + 6, side ? it.x - reach - lw : it.x + reach));
-        floorY = ty + lh + 4;
+        let ty = Math.max(6, it.y - lh - (narrow ? 8 : 22));
+        for (let tries = 0, hit; tries < 12 && (hit = placed.find((r) => tx < r.x + r.w + 4 && tx + lw + 4 > r.x && ty < r.y + r.h + 4 && ty + lh + 4 > r.y)); tries++) ty = hit.y + hit.h + 4;
+        ty = Math.min(h - lh - 6, ty);
+        placed.push({ x: tx, y: ty, w: lw, h: lh });
         it.l.el.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
         const ex = side ? tx + lw + 2 : tx - 2, ey = ty + lh / 2;
         it.l.path.setAttribute('d', `M${ex.toFixed(1)} ${ey.toFixed(1)}L${it.x.toFixed(1)} ${it.y.toFixed(1)}`);
