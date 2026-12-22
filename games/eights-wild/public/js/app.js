@@ -3,12 +3,16 @@
 // id or face is on screen while the phone is passed.
 import { homeHtml } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
+import { emblem } from './emblem.js';
+import { snapshot, play } from './card-table/motion.js';
 import { fanLayout, SUIT_GLYPH, cardName, SUITS } from './card-table/index.js';
 import { computerMoveAsync } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { newGame, apply, legalMoves, publicView, playableCards, InvalidMove, TARGET, MIN_PLAYERS, MAX_PLAYERS } from './engine.js';
 
 const app = document.getElementById('app');
+// Player-typed names go into the home's HTML, so they are escaped.
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const saved = savedGame({ key: 'eights-wild', version: 1 });
 
 // The game in progress: { game, mode, names, shownFor, selected, message }. game is null on the home screen.
@@ -44,6 +48,7 @@ function startGame(mode, names) {
   saved.clear();
   const list = mode === 'bot' ? ['You', ...names] : names;
   session = { game: newGame({ names: list, seed: `${Date.now()}` }), mode, names: list, shownFor: null, selected: null, message: '', lastMove: '' };
+  session.motion = dealMotion();
   persist();
   go('table');
 }
@@ -60,7 +65,9 @@ function dispatch(move) {
   try {
     const who = session.names[session.game.turn];
     const playedCard = move.type === 'play' ? session.game.hands[session.game.turn].find((c) => c.id === move.id) : null;
+    const before = session.game;
     session.game = apply(session.game, move);
+    session.motion = motionFor(before, session.game, move) || {};
     session.lastMove = move.type === 'play'
       ? `${who} played the ${cardName(playedCard)}${playedCard.rank === '8' ? ` and named ${SUIT_WORD[move.suit]}` : ''}.`
       : move.type === 'draw' ? `${who} drew a card.` : move.type === 'pass' ? `${who} passed.` : '';
@@ -74,6 +81,24 @@ function dispatch(move) {
   }
   persist();
   draw();
+}
+
+// ---------- motion ----------
+// Your cards glide by id (hand to the top card); a drawn card comes off the stock; a computer's play flies in from its
+// row in the player list and its draw goes from the stock to that row, face down. Select taps get no hints.
+const seatZone = (seat) => `seat-${seat}`;
+const dealMotion = () => ({ deal: true, enter: (el) => (el.closest('.ew-hand') ? 'stock' : null) });
+function motionFor(before, after, move) {
+  if (move.type === 'nextRound') return dealMotion();
+  const seat = before.turn;
+  const shown = session.mode === 'bot' && seat === 0;
+  if (move.type === 'draw') {
+    if (!shown) return { ghosts: [{ from: 'stock', to: seatZone(seat) }] };
+    const had = new Set(before.hands[seat].map((c) => c.id));
+    return { enter: (el) => (!had.has(el.dataset.id) && el.closest('.ew-hand') ? 'stock' : null) };
+  }
+  if (move.type === 'play' && !shown) return { enter: (el) => (el.dataset.id === move.id ? seatZone(seat) : null) };
+  return null;
 }
 
 // The seat whose hand is on screen, and whether the phone must be passed to them first.
@@ -97,11 +122,15 @@ const levelBox = () => { const box = h('div', { class: 'ew-level' }); paintLevel
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
+    const rec = resume && saved.load();
+    const at = rec && rec.game && rec.names ? `${rec.names.map((n, i) => `${esc(n)} ${rec.game.scores[i]}`).join(', ')}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Eights Wild',
-      tagline: 'Match the suit or the rank. Eights are wild.',
-      players: `For ${MIN_PLAYERS} to ${MAX_PLAYERS} players, or you and the computer`,
-      primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
+      tagline: 'Match the top card by suit or rank, play an eight to change the suit, and be the first to run out of cards.',
+      emblem: emblem('eights-wild'),
+      facts: [`${MIN_PLAYERS} to ${MAX_PLAYERS} players`, 'Solo or pass the phone', `First to ${TARGET}`],
+      steps: [{ icon: 'match', text: 'Match the suit or the rank' }, { icon: 'play', text: 'Play an eight to name a suit' }, { icon: 'crown', text: 'First to empty their hand' }],
+      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
@@ -245,7 +274,7 @@ function suitBadge(suit) {
 function board() {
   const g = session.game;
   const top = publicView(g).top;
-  const stockCard = h('div', { class: 'ct-card ct-card--back ct-card--static ew-card ew-back', role: 'img', 'aria-label': `Stock, ${plural(g.stock.length, 'card')}` },
+  const stockCard = h('div', { class: 'ct-card ct-card--back ct-card--static ew-card ew-back', role: 'img', 'aria-label': `Stock, ${plural(g.stock.length, 'card')}`, 'data-zone': 'stock' },
     h('span', { class: 'ew-back__n' }, String(g.stock.length)));
   return h('div', { class: 'ew-board' },
     h('div', { class: 'ew-pile' }, stockCard, h('p', { class: 'ew-cap' }, `Stock, ${plural(g.stock.length, 'card')}`)),
@@ -257,10 +286,10 @@ function playerRow() {
   const g = session.game;
   const v = publicView(g);
   return h('ul', { class: 'ew-players', 'aria-label': 'Players' },
-    ...session.names.map((name, seat) => h('li', { class: `ew-player${seat === g.turn ? ' ew-player--turn' : ''}`, 'aria-current': seat === g.turn ? 'true' : null },
+    ...session.names.map((name, seat) => h('li', { class: `ew-player${seat === g.turn ? ' ew-player--turn' : ''}`, 'aria-current': seat === g.turn ? 'true' : null, 'data-zone': seatZone(seat) },
       h('span', { class: 'ew-player__name' }, name),
       h('span', { class: 'ew-player__meta' }, `${plural(v.counts[seat], 'card')} in hand`),
-      h('span', { class: 'ew-player__meta' }, plural(g.scores[seat], 'point')))));
+      h('span', { class: 'ew-player__meta', 'data-count': `score-${seat}` }, plural(g.scores[seat], 'point')))));
 }
 
 function tableScreen() {
@@ -360,9 +389,13 @@ function resultScreen() {
 function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
   const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
+  const hints = session?.motion || null; // only a move animates
+  if (session) session.motion = null;
+  const snap = snapshot(app);
   app.replaceChildren(build());
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
+  play(app, snap, hints);
 }
 
 // show() draws a screen; go() also adds a history entry, so Back returns to the screen before it.

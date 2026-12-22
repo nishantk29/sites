@@ -18,7 +18,7 @@ function sync(){var c=cur(),o=d.getAttribute('data-theme'),i,n,s=document.queryS
 for(i=0;i<s.length;i++){n=c==='dark'?'Switch to light mode':'Switch to dark mode';s[i].setAttribute('aria-label',n);s[i].setAttribute('title',n);s[i].setAttribute('aria-pressed',c==='dark'?'true':'false')}
 if(!o)return;
 s=document.querySelectorAll('link[rel~=icon][media],picture source[media]');
-for(i=0;i<s.length;i++){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));if(n)s[i].setAttribute('media',n[1]===o?'all':'not all')}
+for(i=0;i<s.length;i++){n=s[i].getAttribute('data-scheme');if(!n){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));n=n&&n[1];if(n)s[i].setAttribute('data-scheme',n)}if(n)s[i].setAttribute('media',n===o?'all':'not all')}
 s=document.querySelectorAll('meta[name=theme-color]');var bg=getComputedStyle(d).backgroundColor;
 if(!s.length){var m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);s=[m]}
 for(i=0;i<s.length;i++){s[i].setAttribute('content',bg);s[i].removeAttribute('media')}}

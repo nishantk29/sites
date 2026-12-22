@@ -77,23 +77,18 @@ test('the hub is the family itself: its chrome never says "Game Night" or links 
   }
 });
 
-test('home: every card shows its preview, description and fact, and Pick one for me moves focus to a card', async ({ page }) => {
+test('home: every card shows its banner, description and fact, and Pick one for me moves focus to a card', async ({ page }) => {
   await page.goto(`${ORIGIN}/`);
   await expect(page.locator('.card__desc')).toHaveCount(6);
   await expect(page.locator('.card__fact')).toHaveCount(JSON.parse(fs.readFileSync('data/sites.json', 'utf8')).filter((s) => s.fact).length);
-  const first = page.locator('.card__shot img').first();
-  await expect.poll(() => first.evaluate((i) => i.complete && i.naturalWidth)).toBe(480);
-  for (const img of await page.locator('.card__shot img').all()) {
-    await img.scrollIntoViewIfNeeded();
-    await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth)).toBe(480);
-  }
-  const scheme = await page.evaluate(() => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-  expect(await first.evaluate((i) => i.currentSrc)).toContain(`-${scheme}.`);
-  // the previews follow the theme button on every press, not only the first
-  const other = scheme === 'dark' ? 'light' : 'dark';
-  for (const want of [other, scheme, other]) {
+  await expect(page.locator('.card__banner svg')).toHaveCount(6);
+  // the banners follow the theme button on every press, not only the first
+  const frame = page.locator('.card__banner').first();
+  const ink = () => frame.evaluate((el) => getComputedStyle(el).getPropertyValue('--b-ink').trim());
+  const start = await ink();
+  for (const want of [false, true, false]) {
     await page.locator('[data-theme-toggle]').first().click();
-    await expect.poll(() => first.evaluate((i) => i.currentSrc)).toContain(`-${want}.`);
+    await expect.poll(async () => (await ink()) === start).toBe(want);
   }
   await page.locator('#pick').click();
   await expect(page.locator('#pick-out')).toContainText('How about');
