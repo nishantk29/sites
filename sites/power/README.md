@@ -21,21 +21,23 @@ Every page opens with the same row of section links (`.pw-sections`) and ends wi
 
 Power has its own look (owner direction, 2026-12-21): Archivo (wide, bold) for headings, IBM Plex Sans for text, tables, labels and inputs, thin rules instead of boxes, tabular numerals, four fixed colours for the four parts of a price. All of it is in `public/site.css`. Sizes stay on the shared type scale and spacing on the shared tokens, so the repo's foundation checks still apply. The two typefaces are self-hosted in `public/fonts/` with their licence texts. The shared header and footer blocks are filled by `npm run sync-ds` at the repo root.
 
-## The 3D gas turbine
+## The 3D machine pages
 
-`/how/gas-simple-cycle/` shows one machine, drawn live with three.js (MIT, built into `scene.js`, licence beside it). The picture stays on screen while the story scrolls: the camera moves to each part, the cover lifts, and the machine comes apart. A word with a dotted underline lights its part. Dragging turns the machine, pointing at a part names it, and pressing a part goes to its step.
+`/how/gas-simple-cycle/`, `/how/gas-combined-cycle/` and `/how/nuclear/` each show a plant, drawn live with three.js (MIT, built into `public/3d/`, licence beside it). The picture stays on screen while the story scrolls: the camera moves to each part, covers lift, and the machine comes apart. A word with a dotted underline lights its part. Dragging turns the machine, pointing at a part names it, and pressing a part goes to its step.
 
 | File | What it holds |
 |---|---|
-| `tools/film/src/scene.js`, `geom.js` | the machine itself, in metres, built from code (no model files) |
-| `tools/web/src/main.js` | the stage, lamps, materials, camera, labels and input |
-| `tools/web/src/shots.js` | one camera position per step, and where each part goes when the machine comes apart |
-| `tools/web/src/flow.js`, `air.js` | the air and gas streaks, the flames' glow, dust, the heat above the stack, the sky |
-| `tools/web/src/parts.js` | sorts the triangles into the pieces that move on their own |
-| `tools/web/build.mjs` | bundles all of it into `public/how/gas-simple-cycle/scene.js` |
-| `tools/web/poster.mjs` | makes the four still pictures (`poster-*.jpg`) |
+| `tools/film/src/scene.js`, `geom.js` | the gas turbine, in metres, built from code (no model files), and the shapes every machine is made of |
+| `tools/web/src/stage.js` | the shared stage: lamps, materials, camera, labels and input. `run(machine)` takes one machine's description |
+| `tools/web/src/main.js`, `shots.js`, `gas.js` | the gas turbine page: its parts, views, lights and flows |
+| `tools/web/src/combined.js`, `cc-scene.js`, `cc-shots.js` | the combined cycle plant: boiler, stack, steam turbine, condenser |
+| `tools/web/src/nuclear.js`, `nu-scene.js`, `nu-shots.js` | the nuclear plant: containment, reactor, steam generator, cooling tower. It shares the steam turbine set with the combined cycle |
+| `tools/web/src/flow.js`, `air.js` | the streaks of gas and water, dust, the plume, the sky |
+| `tools/web/src/parts.js` | sorts the gas turbine's triangles into the pieces that move on their own |
+| `tools/web/build.mjs` | builds one small `public/how/<page>/scene.js` per page, with what they share in `public/3d/` |
+| `tools/web/poster.mjs` | makes a page's four still pictures (`poster-*.jpg`) |
 
-Build after any change: `(cd tools/film && npm ci)`, then `node tools/web/build.mjs`. If the look changed, serve `public/` and run `node tools/web/poster.mjs http://localhost:<port>` so the still pictures match.
+Build after any change: `(cd tools/film && npm ci)`, then `node tools/web/build.mjs`. If the look changed, serve `public/` and run `node tools/web/poster.mjs <page> http://localhost:<port>` so the still pictures match. To add a machine, write its entry, geometry and views, and add it to `PAGES` in `build.mjs`.
 
 How it behaves:
 

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 
-const PAGES = { 'gas-simple-cycle': 'main.js', 'gas-combined-cycle': 'combined.js' };
+const PAGES = { 'gas-simple-cycle': 'main.js', 'gas-combined-cycle': 'combined.js', nuclear: 'nuclear.js' };
 const shared = at('../../public/3d');
 fs.rmSync(shared, { recursive: true, force: true });
 await build({

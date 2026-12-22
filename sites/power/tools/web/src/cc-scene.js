@@ -7,6 +7,12 @@ import { M, TAU, C0, C1, FLOOR } from '../../film/src/scene.js';
 // materials this plant adds
 export const N = { TUBEHOT: 40, TUBEWARM: 41, TUBE: 42, LAG: 43, WATER: 44, BRASS: 45, STBLADE: 46, STVANE: 47, STPAINT: 48, LINEHOT: 49 };
 
+// how those materials look: [colour, metalness, roughness]. The nuclear page's steam side uses them too.
+export const PLANT_LOOK = {
+  [N.TUBEHOT]: [0x8a6a58, 0.85, 0.42], [N.TUBEWARM]: [0x7d7772, 0.85, 0.42], [N.TUBE]: [0x6c7681, 0.85, 0.42], [N.LAG]: [0xd3d8dd, 0.5, 0.46],
+  [N.WATER]: [0x2f77b5, 0.4, 0.4], [N.BRASS]: [0xb59a5a, 1, 0.34], [N.STBLADE]: [0xcfd8e2, 1, 0.26], [N.STVANE]: [0x8793a3, 1, 0.4],
+  [N.STPAINT]: [0x596a80, 0.55, 0.42], [N.LINEHOT]: [0x70503f, 0.75, 0.5],
+};
 export const HR = { x0: 13.5, x1: 25.5, y0: -2.3, y1: 9.6, z: 3, open: 7.3 }; // the boiler casing; open: how high the cut goes
 export const MODS = [[14.5, N.TUBEHOT], [15.7, N.TUBEHOT], [17.3, N.TUBEWARM], [18.5, N.TUBEWARM], [19.7, N.TUBEWARM], [21.5, N.TUBE], [22.7, N.TUBE], [23.9, N.TUBE]];
 export const TUBE = { y0: -1.7, y1: 8.3, z: 2.55, gap: 0.3, row: 0.27 };
@@ -18,7 +24,6 @@ export const CROSS = [pol(20.3, 1.1, -35 * DEG), pol(20.3, 1.9, -35 * DEG), pol(
 export const STEAM_PIPE = spline([[14.9, 9.98, 2.4], [14.9, 10.3, 3.3], [15.3, 9.0, 3.75], [16.5, 8.4, 3.75], [22.4, 8.4, 3.75], [23.5, 7.7, 4.2], [24.0, 4.6, 5.6], [24.0, 3.2, 6.25], stw(ST.inlet)], 6);
 export const PUMP = [25.4, 10.0];
 export const WATER_PIPE = spline([[26.9, -2.5, 9.15], [26.6, -2.45, 9.8], [PUMP[0], -2.45, PUMP[1]], [25.0, -2.45, 9.4], [25.0, -2.45, 5.0], [24.5, -2.45, 4.3], [23.9, -2.3, 3.6], [23.9, -1.85, 2.9]], 6);
-const FL = FLOOR - ST.at[1]; // the floor, seen from the steam turbine's shaft
 
 const inCut = (th) => { const t = ((th - C0) % TAU + TAU) % TAU; return t < C1 - C0; };
 const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => lerp(a, b, i / n));
@@ -127,10 +132,25 @@ export function buildPlant() {
     s.bb(H.x1 + t, 27.1, 6, 6 + t, 1.4, 1.414, M.CUT, 0.004); s.bb(H.x1 + t, 27.1, 0.4 - t, 0.4, 1.4, 1.414, M.CUT, 0.004);
   }
 
+  steamSet(make, ST.at);
+  // ---- the pump and the pipe that take the water back to the boiler
+  {
+    const p = make('water');
+    p.tube(WATER_PIPE, 0.13, N.WATER, 12);
+    const f = (h, r, a) => [PUMP[0] + r * Math.cos(a), h, PUMP[1] + r * Math.sin(a)];
+    p.lathe([[-2.6, 0], [-2.6, 0.42], [-2.2, 0.42], [-2.15, 0.26], [-1.95, 0.26], [-1.95, 0.34], [-1.0, 0.34], [-0.95, 0.24], [-0.85, 0.24], [-0.85, 0]], 0, TAU, [M.STEEL, N.WATER, N.WATER, M.STEEL, M.STEEL, M.GENPAINT, M.GENPAINT, M.GENPAINT, M.GENPAINT, M.GENPAINT], -1, 40, f);
+  }
+  return out;
+}
+
+// The steam turbine, its generator, the concrete table and the condenser under it, set down with the shaft origin at
+// `at`. The nuclear plant uses the same set.
+export function steamSet(make, at) {
+  const FL = FLOOR - at[1];
   // ---- the steam turbine, round its own shaft: a small high pressure section, then a large low pressure one that the
   // steam enters in the middle and leaves at both ends. The cover lifts off like the gas turbine's.
   {
-    const at = ST.at, fix = make('st', 'core', { at }), cov = make('st', 'cover', { at }), rot = make('st', 'rotor', { at });
+    const fix = make('st', 'core', { at }), cov = make('st', 'cover', { at }), rot = make('st', 'rotor', { at });
     const casing = (pts, m, seg = 120) => { fix.lathe(pts, C1, C0 + TAU, m, M.CUT, seg); cov.lathe(pts, C0, C1, m, M.CUT, seg); };
     rot.lathe([[17.0, 0], [17.0, 0.26], [18.6, 0.26], [18.7, 0.5], [20.7, 0.5], [20.8, 0.3], [21.2, 0.3], [21.3, 0.55], [24.3, 0.55], [24.4, 0.28], [24.95, 0.28], [24.95, 0]], 0, TAU, M.SHAFT, -1, 96);
     for (let i = 0; i < 12; i++) { const p = pol(17.62, 0.36, i / 12 * TAU); rot.cyl(p, add(p, [0.3, 0, 0]), 0.03, M.STEEL, 8); }
@@ -158,7 +178,7 @@ export function buildPlant() {
   }
   // ---- the second generator, closed, with its leads going down to the cable trench
   {
-    const g = make('gen2', 'core', { at: ST.at }), R = 1.3, x0 = 13.7, x1 = 17.1;
+    const g = make('gen2', 'core', { at: at }), R = 1.3, x0 = 13.7, x1 = 17.1;
     const o = [[x0, 0], [x0, 1.0], [x0 + 0.12, 1.2], [x0 + 0.28, R]];
     for (let k = 1; k < 5; k++) { const x = lerp(x0, x1, k / 5); o.push([x - 0.05, R], [x - 0.05, R + 0.06], [x + 0.05, R + 0.06], [x + 0.05, R]); }
     o.push([x1 - 0.28, R], [x1 - 0.12, 1.2], [x1, 1.0], [x1, 0]);
@@ -170,7 +190,7 @@ export function buildPlant() {
   }
   // ---- the concrete table they stand on, open under the low pressure section
   {
-    const b = make('base2', 'core', { at: ST.at });
+    const b = make('base2', 'core', { at: at });
     b.bb(13.3, 21.05, -2.3, -1.75, -2.2, 2.2, M.CONCRETE, 0.04);
     for (const s of [-1, 1]) b.bb(21.05, 25.2, -2.3, -1.75, s * 1.9 - 0.3, s * 1.9 + 0.3, M.CONCRETE, 0.04);
     b.bb(24.5, 25.2, -2.3, -1.75, -1.6, 1.6, M.CONCRETE, 0.04);
@@ -179,7 +199,7 @@ export function buildPlant() {
   }
   // ---- the condenser under the low pressure section: a box of cold water tubes, cut open on our side
   {
-    const c = make('cond', 'core', { at: ST.at }), x0 = 21.35, x1 = 24.25, y0 = FL + 0.5, y1 = -2.35, z = 1.5, w = 0.1;
+    const c = make('cond', 'core', { at: at }), x0 = 21.35, x1 = 24.25, y0 = FL + 0.5, y1 = -2.35, z = 1.5, w = 0.1;
     c.bb(21.6, 24.0, y1, -1.72, -1.2, 1.2, M.PAINT, 0.03); // neck up to the turbine
     c.bb(x0, x1, y0, y1, -z - w, -z, M.PAINT, 0.02); c.bb(x0, x1, y1, y1 + w, -z - w, z, M.PAINT, 0.02); c.bb(x0, x1, y0 - w, y0, -z - w, z, M.PAINT, 0.02);
     c.bb(x0 - w, x0, y0 - w, y1 + w, -z - w, z, M.PAINT, 0.02); c.bb(x1, x1 + w, y0 - w, y1 + w, -z - w, z, M.PAINT, 0.02);
@@ -191,12 +211,4 @@ export function buildPlant() {
     for (const k of [-0.7, 0.7]) c.tube(spline([[x1 + w + 0.4, y0 + 0.75, k], [x1 + 1.5, y0 + 0.75, k], [x1 + 2.0, y0 + 0.5, k], [x1 + 2.15, FL - 0.1, k]], 6), 0.3, N.WATER, 16);
     for (const s of [-1, 1]) c.bb(x0 + 0.3, x1 - 0.3, FL + 0.2, y0 - w, s * 1.1 - 0.15, s * 1.1 + 0.15, M.STEEL, 0.02);
   }
-  // ---- the pump and the pipe that take the water back to the boiler
-  {
-    const p = make('water');
-    p.tube(WATER_PIPE, 0.13, N.WATER, 12);
-    const f = (h, r, a) => [PUMP[0] + r * Math.cos(a), h, PUMP[1] + r * Math.sin(a)];
-    p.lathe([[-2.6, 0], [-2.6, 0.42], [-2.2, 0.42], [-2.15, 0.26], [-1.95, 0.26], [-1.95, 0.34], [-1.0, 0.34], [-0.95, 0.24], [-0.85, 0.24], [-0.85, 0]], 0, TAU, [M.STEEL, N.WATER, N.WATER, M.STEEL, M.STEEL, M.GENPAINT, M.GENPAINT, M.GENPAINT, M.GENPAINT, M.GENPAINT], -1, 40, f);
-  }
-  return out;
 }

@@ -6,7 +6,7 @@ import { run } from './stage.js';
 import { buildParts } from './parts.js';
 import { makeFlow, gasPath, place, stageOf } from './flow.js';
 import { LOOK, COATED, HEAT, canFlames } from './gas.js';
-import { N, HR, MODS, TUBE, CHIM, ST, CROSS, STEAM_PIPE, WATER_PIPE, buildPlant } from './cc-scene.js';
+import { N, HR, MODS, TUBE, CHIM, ST, CROSS, STEAM_PIPE, WATER_PIPE, PLANT_LOOK, buildPlant } from './cc-scene.js';
 import { SHOTS } from './cc-shots.js';
 
 // what a part is called when you point at it, and the step that explains it
@@ -119,9 +119,7 @@ function pieces() {
 run({
   look: {
     ...LOOK,
-    [N.TUBEHOT]: [0x8a6a58, 0.85, 0.42], [N.TUBEWARM]: [0x7d7772, 0.85, 0.42], [N.TUBE]: [0x6c7681, 0.85, 0.42], [N.LAG]: [0xd3d8dd, 0.5, 0.46],
-    [N.WATER]: [0x2f77b5, 0.4, 0.4], [N.BRASS]: [0xb59a5a, 1, 0.34], [N.STBLADE]: [0xcfd8e2, 1, 0.26], [N.STVANE]: [0x8793a3, 1, 0.4],
-    [N.STPAINT]: [0x596a80, 0.55, 0.42], [N.LINEHOT]: [0x70503f, 0.75, 0.5],
+    ...PLANT_LOOK,
   },
   coated: new Set([...COATED, N.WATER, N.STPAINT]),
   heat: { ...HEAT, [N.TUBEHOT]: 0.3, [N.TUBEWARM]: 0.07, [N.LINEHOT]: 0.16 },

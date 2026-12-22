@@ -137,7 +137,7 @@ function start(m) {
         : new MeshStandardMaterial({ color: hex, metalness, roughness });
       if (c.layer === 'cover') mat.transparent = true;
       if (!small) uneven(mat);
-      mats.push(mat); chunks.push({ mat, base: new Color(hex), heat: m.heat[id] || 0, always: !!(m.glows && m.glows.has(id)) });
+      mats.push(mat); chunks.push({ mat, base: new Color(hex), heat: m.heat[id] || 0, glow: m.glow && m.glow[id] !== undefined ? new Color(m.glow[id]) : null, always: !!(m.glows && m.glows.has(id)) });
       at += n;
     }
     g.setAttribute('position', new BufferAttribute(pos, 3));
@@ -386,7 +386,7 @@ function start(m) {
         c.mat.color.copy(c.base).lerp(ground, p.dim);
         c.mat.envMapIntensity = 1 - p.dim * 0.85;
         c.mat.emissive.copy(accent).multiplyScalar(mark);
-        if (c.heat) c.mat.emissive.add(tint.copy(hotMetal).multiplyScalar(c.heat * (c.always ? running * 0.8 : burning * heat) * burnGain * (1 - p.dim * 0.6)));
+        if (c.heat) c.mat.emissive.add(tint.copy(c.glow || hotMetal).multiplyScalar(c.heat * (c.always ? running * 0.8 : burning * heat) * burnGain * (1 - p.dim * 0.6)));
       }
       const e = now.apart;
       p.mesh.position.set(p.at[0] + p.move[0] * e, p.at[1] + p.move[1] * e, p.at[2] + p.move[2] * e);
