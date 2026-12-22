@@ -119,23 +119,26 @@ export function layFloor() {
 const C = Object.fromEntries(Object.entries({
   outline: '#2a201b', skin: '#c48a60', red: '#9e2b1e', darkRed: '#6c1c14', bronze: '#b98b3d', cream: '#eee3c6',
   purple: '#6d2c55', ochre: '#c2862e', teal: '#1d6a68', darkTeal: '#10393b', tan: '#9b6b3f', brown: '#4d3022',
-  bay: '#6e3b24', sand: '#d9b777', steel: '#8d8d85',
+  bay: '#6e3b24', sand: '#d9b777', steel: '#8d8d85', wood: '#5a4030',
 }).map(([k, v]) => [k, rgb(v)]));
 
-const foot = (tunic, shield, helmet, head = C.skin) => [
-  [0, 0, -0.05, 1.3, 0.34, 1.3, C.outline], [0, 0.34, -0.12, 0.82, 0.8, 0.55, tunic],
+const foot = (tunic, shield, helmet, { head = C.skin, crest, spear = C.wood } = {}) => [
+  [0, 0, -0.05, 1.3, 0.3, 1.3, C.outline], [0, 0.3, -0.12, 0.82, 0.84, 0.55, tunic],
   [0, 1.14, -0.1, 0.46, 0.4, 0.44, head], [0, 1.54, -0.1, 0.56, 0.24, 0.56, helmet],
   [0.05, 0.4, 0.36, 0.7, 0.98, 0.24, shield],
+  ...(crest ? [[0, 1.78, -0.1, 0.16, 0.22, 0.6, crest]] : []),
+  ...(spear ? [[-0.5, 0.3, 0.05, 0.1, 2.3, 0.1, spear]] : []),
 ];
-const horse = (coat, rider, shield) => [
-  [0, 0, 0, 1.15, 0.3, 2.45, C.outline], [0, 0.5, -0.1, 0.72, 0.62, 1.7, coat], [0, 0.85, 0.9, 0.36, 0.78, 0.46, coat],
-  [0, 1.12, -0.2, 0.56, 0.7, 0.45, rider], [0, 1.82, -0.2, 0.4, 0.36, 0.4, C.skin], [0.42, 1.1, -0.1, 0.18, 0.66, 0.66, shield],
+const horse = (coat, rider, shield, mane = C.outline) => [
+  [0, 0, 0, 1.15, 0.26, 2.5, C.outline], [0, 0.26, 0.7, 0.5, 0.5, 0.34, mane], [0, 0.26, -0.75, 0.5, 0.5, 0.34, mane],
+  [0, 0.72, -0.05, 0.74, 0.6, 1.85, coat], [0, 1.2, 0.78, 0.36, 0.62, 0.44, coat], [0, 1.62, 1.02, 0.3, 0.3, 0.62, coat],
+  [0, 1.32, -0.2, 0.56, 0.7, 0.45, rider], [0, 2.02, -0.2, 0.4, 0.36, 0.4, C.skin], [0.42, 1.25, -0.1, 0.18, 0.66, 0.66, shield],
 ];
 // Polybius (3.114) describes the look of Hannibal's men: Celts bare to the waist, Spaniards in linen tunics with
 // purple borders, the companies alternating; Africans carrying captured Roman arms.
 const LOOKS = {
-  legion: (f) => foot(f.u * 14 % 2 < 1 ? C.bronze : C.cream, C.red, C.darkRed),
-  light: (f, u) => (u.side === 'rome' ? foot(C.cream, C.ochre, C.brown) : foot(C.tan, C.teal, C.darkTeal)),
+  legion: (f) => foot(f.u * 14 % 2 < 1 ? C.bronze : C.cream, C.red, C.bronze, { crest: C.darkRed }),
+  light: (f, u) => (u.side === 'rome' ? foot(C.cream, C.ochre, C.brown, { spear: null }) : foot(C.tan, C.teal, C.darkTeal, { spear: null })),
   gaul: (f) => (Math.floor(f.u * 10) % 2 ? foot(C.skin, C.ochre, C.ochre) : foot(C.cream, C.purple, C.purple)),
   african: () => foot(C.steel, C.teal, C.bronze),
   horse: (f, u) => (u.side === 'rome' ? horse(C.bay, C.red, C.bronze) : horse(C.brown, C.teal, C.ochre)),
@@ -146,7 +149,7 @@ const SCALE = 1.2;
 
 export function buildFigures(army) {
   const looks = army.map((u) => u.figures.map((f) => LOOKS[u.kind](f, u)));
-  const max = army.reduce((n, u) => n + u.figures.length * 6, 0) + 200;
+  const max = army.reduce((n, u) => n + u.figures.length * 9, 0) + 200;
   const data = new Float32Array(max * STRIDE);
   const at = [0, 0];
   let n = 0;
@@ -212,7 +215,9 @@ export function create(canvas, army) {
     draw({ t, clock, viewProj, eye }) {
       renderer.update(troops, figures.data, figures.frame(t, clock));
       // The light turns towards evening over the second half of the battle.
-      renderer.draw([floor, troops], { viewProj, eye, time: clock, dusk: smooth(Math.min(1, Math.max(0, (t - 55) / 45))) });
+      const dusk = smooth(Math.min(1, Math.max(0, (t - 60) / 40)));
+      const up = 0.62 - 0.3 * dusk, flat = Math.sqrt(1 - up * up);
+      renderer.draw([floor, troops], { viewProj, eye, time: clock, dusk, sun: [-0.8 * flat, up, 0.6 * flat] });
     },
   };
 }

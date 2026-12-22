@@ -13,6 +13,7 @@ ${theme}
 <meta name="theme-color" content="#f4efe6">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 ${preload ? `<link rel="preload" href="${preload}" as="font" type="font/woff2" crossorigin>\n` : ''}<link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
