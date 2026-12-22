@@ -1,11 +1,13 @@
 // One entry per section of the story, in page order. The camera frames a box (half width, half height) round a target,
-// from a direction given as turn (az) and height (el), so it fits any screen shape.
+// from a direction given as turn (az) and height (el), so it fits any screen shape. A shot can carry a second framing,
+// tall, for an upright picture (a phone held upright).
 // label: [words, part, point on the assembled machine]
 export const SHOTS = {
   intro: { target: [-5.2, 3.6, 0], az: -0.62, el: 0.08, box: [18.6, 7.6], cover: 0, apart: 0, flow: 1, plume: 1, focus: null, label: [] },
   whole: { target: [-3.4, 1.9, 0], az: -0.42, el: 0.24, box: [16.2, 7], cover: 0, apart: 0, flow: 1, plume: 1, focus: null,
     label: [['Air inlet', 'inlet', [-6.5, 10.5, 2.3]], ['Turbine casing', 'turb', [2.8, 2.55, 0.6]], ['Generator', 'gen', [-10, 2.1, 1]], ['Stack', 'exhaust', [10.9, 11.5, 2]], ['Transformer', 'grid', [-18.4, 1.3, -0.4]]] },
-  apart: { target: [-3.6, 1.6, 0], az: -0.2, el: 0.2, box: [23.4, 7.8], cover: 1, apart: 1, flow: 0, focus: null,
+  apart: { target: [-1.2, 0.6, 0], az: -0.62, el: 0.32, box: [20.5, 9.4], cover: 1, apart: 1, flow: 0, focus: null,
+    tall: { target: [-0.6, 0.6, 0], az: -0.86, el: 0.34, box: [14.6, 9.4] },
     label: [['Inlet', 'inlet', [-6, 9, 2.3]], ['Generator', 'gen', [-10, 0, 1.9]], ['Compressor', 'comp', [-0.6, 0.6, 0.9]], ['Combustors', 'comb', [2.6, 0, 2.1]], ['Turbine', 'turb', [5.2, 0.8, 1.2]], ['Exhaust', 'exhaust', [8, 1.6, 1]]] },
   air: { target: [-5.6, 4.2, 0], az: -0.5, el: 0.16, box: [6.2, 6.8], cover: 1, apart: 0, flow: 1, focus: ['inlet'],
     label: [['Filters', 'inlet', [-8.9, 8.6, 2.3]], ['Inlet duct', 'inlet', [-3.9, 4, 1.75]], ['Bellmouth', 'comp', [-2.9, 1.4, 0.6]]] },
@@ -22,6 +24,6 @@ export const SHOTS = {
 };
 
 // Where each part goes when the machine comes apart (metres). Casings drop, the cover lifts, sections slide along the shaft.
-export const APART_X = { grid: -3.4, gen: -3.0, shaft: -0.6, inlet: -1.4, comp: 0, fuel: 1.7, comb: 1.7, turb: 3.4, exhaust: 5.2, base: 0 };
-export const APART_Y = { core: { inlet: 2.0, fuel: -2.4, base: -3.4 }, case: -2.3, cover: 4.0, rotor: {}, can: {} };
+export const APART_X = { grid: -5, gen: -4.6, shaft: -1.2, inlet: -2.4, comp: 0, fuel: 2.6, comb: 2.6, turb: 5.6, exhaust: 8.6, base: 0 };
+export const APART_Y = { core: { inlet: 3.2, fuel: -3.4, base: -5 }, case: -3.2, cover: 4.6, rotor: {}, can: {} };
 export const CAN_OUT = 1.0;

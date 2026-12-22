@@ -16,7 +16,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { M, NCAN, CAN, canTh, FLOOR } from '../../film/src/scene.js';
 import { buildParts } from './parts.js';
 import { makeFlow } from './flow.js';
-import { makeBeam, makeDust, makePlume, makeSky } from './air.js';
+import { makeDust, makePlume, makeSky } from './air.js';
 import { SHOTS, APART_X, APART_Y, CAN_OUT } from './shots.js';
 
 // colour, metalness, roughness
@@ -41,6 +41,26 @@ const STAGE = {
 const NAMES = { inlet: 'Air inlet', comp: 'Compressor', comb: 'Combustors', fuel: 'Fuel pipe', turb: 'Turbine', shaft: 'Shaft', gen: 'Generator', grid: 'Transformer', exhaust: 'Exhaust and stack' };
 const STEP_OF = { inlet: 'air', comp: 'squeeze', comb: 'burn', fuel: 'burn', turb: 'spin', shaft: 'spin', gen: 'power', grid: 'power', exhaust: 'exhaust' };
 
+// Real surfaces are never perfectly even. This gives each one slow, soft changes in sheen and shade, fixed to the part
+// (so they turn with the rotor), which keeps wide flat faces from looking like plastic.
+const UNEVEN = `
+float gtHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float gtNoise(vec3 x) {
+  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(gtHash(i), gtHash(i + vec3(1, 0, 0)), f.x), mix(gtHash(i + vec3(0, 1, 0)), gtHash(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(gtHash(i + vec3(0, 0, 1)), gtHash(i + vec3(1, 0, 1)), f.x), mix(gtHash(i + vec3(0, 1, 1)), gtHash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}`;
+function uneven(mat, much = 1) {
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt;' + UNEVEN)
+      .replace('#include <color_fragment>', `#include <color_fragment>\ndiffuseColor.rgb *= 1.0 + ${(0.14 * much).toFixed(3)} * (gtNoise(vAt * 0.8) - 0.5);`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor * (1.0 + ${(0.44 * much).toFixed(3)} * (gtNoise(vAt * 1.1) * 0.6 + gtNoise(vAt * 4.3) * 0.4 - 0.5)), 0.05, 1.0);`);
+  };
+  mat.customProgramCacheKey = () => 'uneven' + much;
+  return mat;
+}
+
 // The room the metal reflects: a dark hall with a few long lamps, so shafts and blades pick up clean streaks of light.
 function studio(wall) {
   const s = new Scene();
@@ -49,7 +69,7 @@ function studio(wall) {
     const m = new Mesh(new BoxGeometry(w, h, d), new MeshBasicMaterial({ color: new Color(hex).multiplyScalar(power) }));
     m.position.set(x, y, z); s.add(m);
   };
-  lamp(34, 0.5, 12, -2, 24, 6, 0xe6eeff, 11); // overhead
+  lamp(34, 0.5, 12, -2, 24, 6, 0xe6eeff, 8); // overhead
   lamp(0.5, 12, 34, -39, 6, 2, 0xffd3a1, 7); // warm, from the generator end
   lamp(40, 6, 0.5, 6, 2, -39, 0x6c9bff, 6); // cool, from behind
   lamp(0.5, 4, 22, 39, 1, 8, 0xffffff, 2.5);
@@ -105,11 +125,10 @@ function start() {
   const rim = new DirectionalLight(0x8db4ff, 2.2);
   rim.position.set(18, 9, -20);
   scene.add(hemi, key, key.target, rim);
-  const beam = makeBeam(key.position, new Vector3(-2.5, FLOOR, 0), 11);
-  scene.add(beam.mesh);
 
   const floor = new Mesh(new CircleGeometry(420, 96), new MeshStandardMaterial({ color: STAGE.dark.floor, roughness: 0.8, metalness: 0, envMapIntensity: 0.25 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+  if (!small) uneven(floor.material, 0.3);
   scene.add(floor);
   const dots = [];
   for (let x = -60; x <= 52; x += 2) for (let z = -40; z <= 34; z += 2) dots.push(x, 0.02, z);
@@ -135,6 +154,7 @@ function start() {
         ? new MeshPhysicalMaterial({ color: hex, metalness, roughness, clearcoat: 0.7, clearcoatRoughness: 0.22 })
         : new MeshStandardMaterial({ color: hex, metalness, roughness });
       if (c.layer === 'cover') mat.transparent = true;
+      if (!small) uneven(mat);
       mats.push(mat); chunks.push({ mat, base: new Color(hex), heat: HEAT[m] || 0 });
       at += n;
     }
@@ -179,7 +199,7 @@ function start() {
   const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: small ? 2 : 4 }));
   composer.setPixelRatio(ratio);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new Vector2(256, 256), 0.42, 0.55, 0.96);
+  const bloom = new UnrealBloomPass(new Vector2(256, 256), 0.34, 0.55, 0.97);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
   const finish = new ShaderPass({
@@ -225,7 +245,6 @@ function start() {
     exposure = dark ? 1.05 : 1;
     burnGain = dark ? 1 : 0.55;
     bloom.enabled = dark && !lean.bloom;
-    beam.mesh.visible = dark;
     finish.uniforms.vignette.value = dark ? 0.42 : 0.07;
     finish.uniforms.grain.value = dark ? 0.035 : 0.012;
     flow.material.blending = dark ? AdditiveBlending : NormalBlending;
@@ -349,8 +368,10 @@ function start() {
     const k = still ? 1 : 1 - Math.exp(-dt * 3.2);
     // hovering a word for a part inside the closed machine opens it
     const inside = hover && hover !== 'exhaust' && hover !== 'grid' && hover !== 'inlet';
-    const goal = { cover: inside ? Math.max(1, shot.cover) : shot.cover, apart: shot.apart, flow: shot.flow, plume: shot.plume || 0, az: shot.az, el: shot.el, hw: shot.box[0], hh: shot.box[1] };
-    v.fromArray(shot.target);
+    // a shot may frame itself differently for an upright picture
+    const view = shot.tall && w < h * 1.15 ? shot.tall : shot;
+    const goal = { cover: inside ? Math.max(1, shot.cover) : shot.cover, apart: shot.apart, flow: shot.flow, plume: shot.plume || 0, az: view.az, el: view.el, hw: view.box[0], hh: view.box[1] };
+    v.fromArray(view.target);
     if (first) {
       // the first frame: everything in place, except that the camera starts a little wide and to one side and settles
       first = false;
@@ -361,7 +382,7 @@ function start() {
     for (const key2 in goal) { delta += Math.abs(goal[key2] - now[key2]); now[key2] += (goal[key2] - now[key2]) * k; }
     delta += now.target.distanceTo(v); now.target.lerp(v, k);
     if (lightUp < 1) { lightUp = Math.min(1, lightUp + dt / 1.6); delta += 1; }
-    renderer.toneMappingExposure = exposure * lightUp * lightUp * (3 - 2 * lightUp);
+    renderer.toneMappingExposure = exposure * (1 + 0.12 * now.apart) * lightUp * lightUp * (3 - 2 * lightUp);
     // parts are moving, so their shadows need drawing again
     if (Math.abs(goal.apart - now.apart) + Math.abs(goal.cover - now.cover) > 0.002 || lightUp < 1) renderer.shadowMap.needsUpdate = true;
 
@@ -436,7 +457,6 @@ function start() {
     plume.mesh.visible = plumeOn > 0.02;
     if (plume.mesh.visible) { plume.update(flowT, dark, plumeOn); plume.material.uniforms.scale.value = scale; }
     if (dust.mesh.visible) { dust.update(flowT, dark); dust.material.uniforms.scale.value = scale; }
-    beam.material.uniforms.strength.value = 0.03;
 
     composer.render();
     placeLabels();
@@ -529,7 +549,7 @@ function start() {
   root.classList.add('is-live');
   pick(); theme(); resize();
   // for the browser checks
-  root.gt = { shot: () => name, hover: () => hover, pointed: () => pointed, yaw: () => yaw, quality: () => ({ ratio, ...lean }) };
+  root.gt = { shot: () => name, hover: () => hover, pointed: () => pointed, yaw: () => yaw, quality: () => ({ ratio, ...lean }), shots: SHOTS, apart: { APART_X, APART_Y }, wake };
 }
 
 if (root && canvas) {

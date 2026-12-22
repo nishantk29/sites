@@ -1,8 +1,8 @@
 // What hangs in the air round the machine: soft round specks drawn as points (the heads of the flow streaks, dust
-// in the light, the heat above the stack), the lamp's beam, and the sky the stage fades into.
+// in the light, the heat above the stack), and the sky the stage fades into.
 import {
-  AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, CylinderGeometry, DoubleSide, Mesh, NormalBlending,
-  Points, ShaderMaterial, SphereGeometry, Vector3,
+  AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, Mesh, NormalBlending, Points, ShaderMaterial,
+  SphereGeometry,
 } from 'three';
 import { FLOOR, STACK } from '../../film/src/scene.js';
 
@@ -97,38 +97,6 @@ export function makePlume(n) {
     s.changed();
   }
   return { ...s, update };
-}
-
-// The lamp's beam: a cone that is brightest where you look along its side and fades towards the floor.
-export function makeBeam(from, to, radius) {
-  const dir = new Vector3().subVectors(to, from), len = dir.length();
-  const g = new CylinderGeometry(0.6, radius, len, 48, 1, true);
-  g.translate(0, -len / 2, 0); // the narrow end sits at the lamp
-  const material = new ShaderMaterial({
-    uniforms: { tint: { value: new Color(0xffe6c4) }, strength: { value: 0.1 }, len: { value: len } },
-    vertexShader: `
-      varying vec3 vN; varying vec3 vV; varying float vDown;
-      uniform float len;
-      void main() {
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vDown = -position.y / len;
-        gl_Position = projectionMatrix * mv;
-      }`,
-    fragmentShader: `
-      uniform vec3 tint; uniform float strength;
-      varying vec3 vN; varying vec3 vV; varying float vDown;
-      void main() {
-        float side = pow(abs(dot(normalize(vN), normalize(vV))), 2.2);
-        float along = smoothstep(0.0, 0.2, vDown) * (1.0 - smoothstep(0.35, 0.98, vDown));
-        gl_FragColor = vec4(tint, side * along * strength);
-      }`,
-    transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending, fog: false,
-  });
-  const mesh = new Mesh(g, material);
-  mesh.position.copy(from);
-  mesh.quaternion.setFromUnitVectors(new Vector3(0, -1, 0), dir.normalize());
-  mesh.renderOrder = 2;
-  return { mesh, material };
 }
 
 // The sky: darker overhead, a band of haze where it meets the floor.
