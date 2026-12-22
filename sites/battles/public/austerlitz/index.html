@@ -53,8 +53,8 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <p class="flat-note">This browser cannot draw the moving watercolour. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 8</p>
   <h2 id="title">Seven in the morning: down from the heights</h2>
+  <p class="chapter__count" id="phase">1 of 8</p>
   <p id="text">Mist fills the valleys. The Russians and Austrians march down from the Pratzen heights to turn Napoleon’s right.</p>
 </section>
 <div class="controls">
@@ -74,6 +74,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 </div>
 </div>
 <div class="prose">
+<aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>One painted group stands for about <span id="scale">50</span> soldiers. Those lying down have been killed or wounded. Those standing apart without weapons were taken prisoner. The view starts facing north, with the French on the left.</p>
 <ul class="key">
@@ -93,7 +94,11 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   </tbody>
 </table></div>
 <p>The Allied losses are usually put at about 27,000. Some counts go up to 36,000. The picture shows about 70,000 French and 66,000 Allies, without gun crews.</p>
-<h2>What is uncertain</h2>
+</aside>
+<div class="prose__main">
+<h2>What happened next</h2>
+<p>Austria signed an armistice on 6 December, and the Russian army went home. By the Treaty of Pressburg, on 26 December, Austria gave up Venice, the Tyrol and other lands. In August 1806 Francis of Austria laid down the crown of the Holy Roman Empire, which had lasted about a thousand years.</p>
+<h2>What historians disagree about</h2>
 <ul>
   <li><strong>The frozen ponds.</strong> Napoleon’s bulletin claimed 20,000 Russians drowned. The ponds were drained within days and only two or three bodies were found, with about 150 horses and some 30 guns. A modern historian of the battle, Ian Castle, puts the drowned at about 200. An Austrian general who was there wrote that many died on the ice. The picture shows a few dozen groups crossing and most getting over.</li>
   <li><strong>The hours.</strong> Reports differ by half an hour or more. Soult’s climb is said to have begun at 8, at 8:30 or at 9. The picture uses about 8:45.</li>
@@ -111,8 +116,10 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <li><a href="https://warhistory.org/article/battle-of-austerlitz-2-december-1805-part-ii">WarHistory.org, Battle of Austerlitz</a>, for the hours.</li>
   <li><a href="https://www.austerlitz.org/en/history-trail-of-the-austerlitz-battlefield-list-of-locations/">Austerlitz.org, places on the battlefield today</a>.</li>
   <li><a href="https://collections.louvre.fr/en/ark:/53355/cl020009499">Louvre, a battle view by Giuseppe Bagetti</a>, painted for Napoleon.</li>
+  <li><a href="https://www.britannica.com/event/Treaty-of-Pressburg-1805">Encyclopaedia Britannica, Treaty of Pressburg</a>, and <a href="https://napoleon.org/en/history-of-the-two-empires/timelines/creation-of-the-confederation-of-the-rhine-12-july-1806">Fondation Napoléon, the end of the Holy Roman Empire</a>, on what followed.</li>
   <li>Ground heights: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>, from Copernicus EU-DEM and NASA and USGS SRTM data.</li>
 </ul>
+</div>
 </div>
 </main>
 <script type="module" src="/js/austerlitz/main.js"></script>
