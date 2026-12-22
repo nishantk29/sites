@@ -404,6 +404,14 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .train-dest { margin: 0; display: grid; }
 .train-dest span, .train-note { color: var(--ink-2); font-size: var(--fs-sub); }
 .train-note { margin: 0; }
+.train-car { margin: 0; display: grid; gap: var(--s1); }
+.train-car figcaption { color: var(--ink-2); font-size: var(--fs-sub); }
+.car-side { width: 100%; max-width: 15rem; height: auto; }
+.car-body { fill: #C9CDD2; stroke: #22262B; stroke-width: 0.6; }
+.car-glass, .car-end { fill: #22262B; }
+.car-wheel { fill: var(--ink-2); }
+.car-door { fill: none; stroke: #22262B; stroke-width: 0.5; }
+.car-rib { stroke: #7C848D; stroke-width: 0.5; }
 .train-next { list-style: none; margin: 0; padding: 0; display: grid; }
 .train-next li { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s1) 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .train-next li:first-child { border-top: 0; font-weight: var(--w-medium); }
