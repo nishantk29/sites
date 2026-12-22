@@ -10,10 +10,12 @@ const SITES = [
   { name: 'Notice Facile', home: 'https://www.notice-facile.com/en' },
   { name: 'RepairWiki', home: 'https://repair.wiki/' },
 ];
+// Not about manuals, so it is listed only where there is no search: never as somewhere to go after finding nothing.
+const DIRECTORY = { name: 'FMHY, a general link directory', home: 'https://fmhy.net/' };
 
 export function elsewhere(q = '') {
   const words = encodeURIComponent(String(q).trim().slice(0, 100));
-  return SITES.map((s) => ({ name: s.name, url: words && s.search ? s.search(words) : s.home, carriesSearch: Boolean(words && s.search) }));
+  return (words ? SITES : [...SITES, DIRECTORY]).map((s) => ({ name: s.name, url: words && s.search ? s.search(words) : s.home, carriesSearch: Boolean(words && s.search) }));
 }
 
 // Fields we do not index: the search leads to the best place for them instead. Carmaker addresses come from

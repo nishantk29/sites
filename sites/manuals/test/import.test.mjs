@@ -77,6 +77,8 @@ test('the Internet Archive adapter pages through the results and stops at the li
 test('links to other archives are always there, and carry the search where they can', () => {
   assert.ok(elsewhere().length >= 6);
   assert.ok(elsewhere().every((s) => !s.carriesSearch));
+  assert.equal(elsewhere().at(-1).url, 'https://fmhy.net/');
+  assert.ok(!elsewhere('sony wh-1000xm5').some((s) => s.url.includes('fmhy')), 'not offered for a search');
   const ia = elsewhere('sony wh-1000xm5 & co')[0];
   assert.equal(ia.url, 'https://archive.org/search?query=sony%20wh-1000xm5%20%26%20co');
 });
