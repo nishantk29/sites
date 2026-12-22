@@ -39,7 +39,9 @@ npm run e2e         # browser layout checks: start `npm run dev` first (BASE_URL
 
 ## The bigger library (in progress)
 
-`import/` turns free archive listings into one entry per product, with its manuals together. Each source is one adapter in `import/adapters/`; `import/clean.mjs` reads brand, model, device type and kind from a title and drops what it cannot place; `import/group.mjs` merges copies and takes the brands in `import/brands.mjs` order. We link to each archive and copy nothing. Tech is indexed here and furniture comes from makers through `data/catalog` (none added yet); cars, tools and toys are sent to the best place for them (`bestPlace` in `src/lib/elsewhere.js`). `src/lib/elsewhere.js` lists the other places to search.
+`import/` turns free archive listings into one entry per product, with its manuals together. Each source is one adapter in `import/adapters/`; `import/clean.mjs` reads brand, model, device type and kind from a title and drops what it cannot place; `import/group.mjs` merges copies and takes the brands in `import/brands.mjs` order. We link to each archive and copy nothing. Tech is indexed here and furniture comes from makers through `data/catalog` (none added yet); cars, tools and toys are sent to the best place for them (`bestPlace` in `src/lib/elsewhere.js`). `src/lib/elsewhere.js` lists the other places to search, and sends IKEA searches to archives that hold its instructions.
+
+Timed on 2026-12-22 (`import/sample/reading-time.json`): the Internet Archive reader showed a first page in about 10 seconds on a phone slowed to 1.6 Mbit/s, for files from 1 MB to 60 MB; one scan with very large pages took 20 seconds.
 
 `src/lib/ai-search.js` (sentence to brand and type on Workers AI, capped, with plain search as the fallback), `src/lib/reader.js` (what the reading page needs) and `src/lib/live.js` (real Internet Archive results for fields we do not index) are tested with stand-ins only: no AI binding or shared usage counter is set up.
 
