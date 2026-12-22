@@ -1,0 +1,24 @@
+# Temporary, for building the Manuals importer (allowed by the owner on 2026-12-22): fetches a small sample from the
+# Internet Archive and commits it to the draft branch, because the build environment cannot reach it. Removed before the
+# pull request is marked ready.
+name: Manuals import sample
+on:
+  push:
+    branches: [claude/project-thread-rq4h8e]
+    paths: [sites/manuals/import/fetch-sample.mjs, .github/workflows/manuals-import-sample.yml]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node sites/manuals/import/fetch-sample.mjs
+      - run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add sites/manuals/import/sample
+          git diff --cached --quiet || git commit -m "Manuals: sample from the Internet Archive"
+          git push
