@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power: whole site preview</title>
+<meta name="claude:search" content="A preview of the redesigned Power site, about what new power plants cost to build in PJM and ERCOT. It has a home page with a breakeven price chart, a calculator, seven plant pages that show how each kind of plant works, a help page and a settings page. The gas turbine page is a 3D machine that comes apart as you scroll. Headings are in Archivo.">
+<style>html,body{margin:0;height:100%;background:#f8f7f3}@media (prefers-color-scheme:dark){html,body{background:#14161a}}
+iframe{display:block;border:0;width:100%;height:100%}</style></head>
+<body><iframe id="view" title="Power" src="home.html"></iframe>
+<script>
+// One page at a time. Each page can be bookmarked by its name after the #; anything else is the home page.
+var pages = { 'home': 'home.html', 'cost': 'cost/index.html', 'help': 'help/index.html', 'plants': 'how/index.html', 'battery': 'how/battery/index.html', 'gas-combined-cycle': 'how/gas-combined-cycle/index.html', 'gas-simple-cycle': 'how/gas-simple-cycle/index.html', 'hydro': 'how/hydro/index.html', 'nuclear': 'how/nuclear/index.html', 'solar': 'how/solar/index.html', 'wind': 'how/wind/index.html', 'appearance': 'settings/index.html' };
+var view = document.getElementById('view'), shown = 'home';
+function show(at) { var name = location.hash.slice(1); if (!Object.hasOwn(pages, name)) name = 'home'; if (name !== shown) { shown = name; view.src = pages[name] + (at ? '#' + at : ''); } }
+addEventListener('message', function (e) {
+  var go = e.data && e.data.go;
+  if (e.source !== view.contentWindow || typeof go !== 'string' || !Object.hasOwn(pages, go) || go === shown) return;
+  location.hash = go; show(/^[a-z-]*$/.test(e.data.at) ? e.data.at : '');
+});
+addEventListener('hashchange', function () { show(''); });
+show('');
+</script></body></html>

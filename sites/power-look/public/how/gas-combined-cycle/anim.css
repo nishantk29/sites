@@ -1,0 +1,118 @@
+/* How a combined cycle plant works: the diagram, its controls and the key numbers. Self-contained: nothing here is shared with
+   another technology's page. Flat colour, 3px ink strokes (non-scaling, so they stay 3px at any size), no resting shadow. */
+.cc{
+  --cc-air:var(--c-capital); --cc-hot:var(--c-fuel); --cc-flame:var(--c-variable); --cc-fuel:var(--c-fixed); --cc-power:var(--ink);
+  --cc-hl:color-mix(in srgb,var(--accent) 24%,var(--surface));
+}
+:root[data-theme="dark"] .cc{--cc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc{--cc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}}
+
+.cc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cc-crumb{font-size:var(--fs-sub)}
+.cc-crumb a,.cc-a,.cc-kn__s a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cc-crumb a{display:inline-flex;align-items:center;min-height:var(--tap)}
+
+/* the stage: diagram on top on phones, diagram and steps side by side from 960px */
+.cc-stage{display:grid;gap:var(--card-gap)}
+.cc-fig{margin:0;padding:var(--s3);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.cc-svg{display:block;width:100%;height:auto;max-height:70vh}
+.cc-side{display:grid;gap:var(--card-gap);align-content:start}
+@media (min-width:960px){
+  .cc-stage{grid-template-columns:minmax(0,1.7fr) minmax(18rem,1fr);align-items:start}
+}
+
+/* the isometric figure (drawn with the anatomy kit): faces shade from the page's own surface and ink, so it follows light and dark */
+.cc-fig{--gx-base:var(--surface);--gx-ink:var(--ink)}
+.cc-svg{overflow:visible}
+.cc-svg .iso-fill,.cc-svg .iso-top{fill:var(--gx-base)}
+.cc-svg .iso-shade[data-shade="3"]{fill:color-mix(in srgb,var(--gx-ink) 6%,var(--gx-base))}
+.cc-svg .iso-shade[data-shade="2"]{fill:color-mix(in srgb,var(--gx-ink) 12%,var(--gx-base))}
+.cc-svg .iso-shade[data-shade="1"]{fill:color-mix(in srgb,var(--gx-ink) 19%,var(--gx-base))}
+.cc-svg .iso-shade[data-shade="0"]{fill:color-mix(in srgb,var(--gx-ink) 27%,var(--gx-base))}
+.cc-svg .iso-solid[data-seamless]>.iso-shade,.cc-svg .iso-solid[data-seamless]>.iso-top{stroke:none}
+.cc-svg [data-seamless] path.iso-top,.cc-svg [data-seamless] path.iso-shade{stroke-width:.6px;stroke:currentColor}
+.cc-svg [data-seamless] path.iso-top{color:var(--gx-base)}
+.cc-svg [data-seamless] path.iso-shade[data-shade="3"]{color:color-mix(in srgb,var(--gx-ink) 6%,var(--gx-base))}
+.cc-svg [data-seamless] path.iso-shade[data-shade="2"]{color:color-mix(in srgb,var(--gx-ink) 12%,var(--gx-base))}
+.cc-svg [data-seamless] path.iso-shade[data-shade="1"]{color:color-mix(in srgb,var(--gx-ink) 19%,var(--gx-base))}
+.cc-svg [data-seamless] path.iso-shade[data-shade="0"]{color:color-mix(in srgb,var(--gx-ink) 27%,var(--gx-base))}
+.cc-svg .iso-line{fill:none;stroke:color-mix(in srgb,var(--gx-ink) 30%,transparent);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cc-svg .iso-line[data-tone="hi"]{stroke:var(--gx-ink);stroke-width:1.5px}
+.cc-svg .iso-line[data-tone="mid"]{stroke:color-mix(in srgb,var(--gx-ink) 55%,transparent)}
+.cc-svg .iso-line[data-tone="faint"]{stroke:color-mix(in srgb,var(--gx-ink) 18%,transparent)}
+.cc-svg .iso-line.gx-pipe{stroke-width:5px}
+.cc-svg .iso-wire-end{fill:var(--gx-base);stroke:var(--gx-ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.cc-svg .iso-dots circle{fill:var(--gx-ink);opacity:.7}
+.cc-svg .gx-part.cc-on{--gx-base:color-mix(in srgb,var(--accent) 30%,var(--surface))}
+.cc-svg .gx-label{fill:var(--ink);font-family:inherit;font-size:22px;font-weight:500;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.cc-svg .gx-label.cc-on{font-weight:800}
+.cc-svg .gx-blade{stroke:var(--gx-ink);stroke-width:2.4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cc-svg .gx-blade.cc-back{stroke:color-mix(in srgb,var(--gx-ink) 35%,transparent)}
+.cc-svg .gx-blade.cc-on{stroke:var(--accent)}
+.cc-svg .gx-pole{stroke:var(--gx-ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.cc-svg .gx-pole--n{fill:var(--cc-hot)}
+.cc-svg .gx-pole--s{fill:var(--cc-air)}
+.cc-svg .gx-flame{fill:var(--cc-flame);stroke:var(--ink);stroke-width:1.2px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cc-svg .gx-flame--core{fill:var(--cc-hot)}
+.cc-svg .cc-dot{stroke:var(--ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.cc-svg .cc-dot--air{fill:var(--cc-air)}
+.cc-svg .cc-dot--hot{fill:var(--cc-hot)}
+.cc-svg .cc-dot--fuel{fill:var(--cc-fuel)}
+.cc-svg .cc-dot--power{fill:var(--cc-power)}
+
+/* what is happening now */
+.cc-now{display:grid;gap:var(--s2);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.cc-now__n{font-size:var(--fs-sub);color:var(--ink-2)}
+.cc-now__t{font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:var(--w-heavy)}
+.cc-now__c{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
+
+/* controls */
+.cc-ctrl{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.cc-ctrl[hidden]{display:none}
+.cc-ctrl .nk-btn{min-width:var(--tap)}
+.cc-ib{padding-inline:var(--s3)}
+.cc-ib svg{width:var(--s5);height:var(--s5);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cc-play{flex:1 1 7rem}
+.cc-reduced .cc-play{display:none}
+
+/* the list of steps: each one jumps the diagram there */
+.cc-steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);counter-reset:sc}
+.cc-step{counter-increment:sc;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s3);width:100%;min-height:var(--tap);
+  padding:var(--s2) var(--s3);text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control);cursor:pointer}
+.cc-step::before{content:counter(sc);grid-row:1 / span 2;display:inline-grid;place-items:center;width:var(--s6);height:var(--s6);border:var(--line) solid var(--ink);border-radius:var(--r-control);font-weight:var(--w-heavy)}
+.cc-step:disabled{cursor:default}
+.cc-step__t{font-weight:var(--w-heavy)}
+.cc-step__c{display:none;font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink-2)}
+.cc-step:disabled .cc-step__c{display:block} /* no script: the list is the whole explanation */
+.cc-step[aria-current="step"]{background:var(--cc-hl)}
+.cc-step[aria-current="step"]::before{background:var(--ink);color:var(--surface)}
+.cc-step:focus-visible,.cc-ctrl .nk-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (hover:hover){.cc-step:not(:disabled):not([aria-current="step"]):hover{background:var(--bg-alt)}}
+
+/* the efficiency bar */
+.cc-meter{display:grid;gap:var(--s2);max-width:var(--measure)}
+.cc-meter__bar{height:var(--s6);background:var(--bg-alt);border:var(--line) solid var(--ink);border-radius:var(--r-control);overflow:hidden}
+.cc-meter__fill{display:block;height:100%;background:var(--cc-power);border-right:var(--line) solid var(--ink)}
+.cc-meter__k{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s4);font-size:var(--fs-sub);color:var(--ink-2)}
+.cc-meter__k strong{color:var(--ink);font-size:var(--fs-body)}
+
+/* key numbers: a list of rows, value on the left, what it is and where it came from on the right */
+.cc-kn{list-style:none;margin:0;padding:0;display:grid;border-top:var(--line) solid var(--ink)}
+.cc-kn__row{display:grid;gap:var(--s2) var(--s5);padding:var(--s4) 0;border-bottom:var(--line) solid var(--ink)}
+.cc-kn__v{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy);font-variant-numeric:tabular-nums}
+.cc-kn__u{font-size:var(--fs-sub);font-weight:var(--w-regular);color:var(--ink-2)}
+.cc-kn__l{font-weight:var(--w-heavy)}
+.cc-kn__s{margin-top:var(--s1);font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
+@media (min-width:740px){.cc-kn__row{grid-template-columns:16rem minmax(0,1fr)}}
+
+/* combined cycle only: the boiler's inspection opening, its tube banks, and the steam and water loop */
+.cc{--cc-steam:var(--ink-3);--cc-water:color-mix(in srgb,var(--c-capital) 60%,var(--surface))}
+.cc-svg .gx-recess{fill:color-mix(in srgb,var(--gx-ink) 32%,var(--gx-base))}
+.cc-svg .gx-tubes{fill:none;stroke:var(--cc-hot);stroke-width:3px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cc-svg .iso-line.gx-pipe--water{stroke:var(--cc-water)}
+.cc-svg .iso-line.gx-pipe--steam{stroke:var(--cc-steam)}
+.cc-svg .cc-dot--steam{fill:#f4f6fa}
+.cc-svg .cc-dot--water{fill:var(--cc-water)}
+.cc-svg .cc-dot--warm{fill:var(--cc-flame)}
+.cc-meter__row{display:grid;gap:var(--s1)}
+.cc-meter__name{font-size:var(--fs-sub);font-weight:var(--w-heavy)}

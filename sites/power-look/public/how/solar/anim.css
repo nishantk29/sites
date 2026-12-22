@@ -1,0 +1,126 @@
+/* Solar explainer: the flow diagram, the day curve and the key numbers. Self-contained for this page only.
+   Flat colours, 3px ink outlines, no resting shadows, no gradients. Motion is driven by anim.js and stops after one pass. */
+.sol{--sol-sun:var(--c-variable);--sol-panel:var(--c-capital);--sol-dc:var(--c-fuel);--sol-ac:var(--c-fixed);--sol-hv:var(--ink);--sol-panel-side:color-mix(in srgb,var(--c-capital) 70%,var(--ink));--sol-cell:color-mix(in srgb,var(--c-capital) 35%,var(--surface));--sol-dim:.28}
+
+.sol__crumb{font-size:var(--fs-sub);color:var(--ink-2)}
+.sol__crumb a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:var(--tap)}
+
+/* the diagram card */
+.sol-fig{margin:0;display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.sol-svg{display:block;width:100%;height:auto;background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.sol-svg text{font-family:var(--font)}
+.sol-day .sol-svg text{fill:var(--ink)}
+.sol-day .sol-svg .sun{fill:var(--sol-sun)}
+.sol-day .sol-svg .ink{stroke:var(--ink);stroke-width:3}
+/* the isometric drawing: the anatomy kit's tone ramp, set on the site's surface in light and dark */
+.sol-svg.iso{--anatomy-paper:var(--surface);--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#d3d6dc;--anatomy-shade-1:#dfe2e7;--anatomy-shade-2:#e9ebef;--anatomy-shade-3:#f3f4f6;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#1f2329;--anatomy-mid:#5b616b;--anatomy-lo:#9aa0aa;--anatomy-faint:#c9cdd3;--anatomy-dot:#2b3038;--anatomy-weight:1px}
+:root[data-theme="dark"] .sol-svg.iso{--anatomy-face:#2a2925;--anatomy-top:#33322d;
+  --anatomy-shade-0:#1d1c19;--anatomy-shade-1:#22211d;--anatomy-shade-2:#272622;--anatomy-shade-3:#2c2b27;
+  --anatomy-lit-top:#3a3934;--anatomy-lit-shade:#2c2b27;
+  --anatomy-hi:#ecebe7;--anatomy-mid:#a3a29c;--anatomy-lo:#6f6e69;--anatomy-faint:#4a4945;--anatomy-dot:#ecebe7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sol-svg.iso{--anatomy-face:#2a2925;--anatomy-top:#33322d;
+  --anatomy-shade-0:#1d1c19;--anatomy-shade-1:#22211d;--anatomy-shade-2:#272622;--anatomy-shade-3:#2c2b27;
+  --anatomy-lit-top:#3a3934;--anatomy-lit-shade:#2c2b27;
+  --anatomy-hi:#ecebe7;--anatomy-mid:#a3a29c;--anatomy-lo:#6f6e69;--anatomy-faint:#4a4945;--anatomy-dot:#ecebe7}}
+.sol-svg .iso-fill{fill:var(--anatomy-paper);stroke:none}
+.sol-svg .iso-shade,.sol-svg .iso-top{stroke:none}
+.sol-svg .iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.sol-svg .iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.sol-svg .iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.sol-svg .iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.sol-svg .iso-top{fill:var(--anatomy-top)}
+.sol-svg .iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.sol-svg .iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.sol-svg .iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.sol-svg .iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.sol-svg .iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.sol-svg .iso-dots circle{fill:var(--anatomy-dot);opacity:.4}
+.sol-svg .iso-dots[data-tone="hi"] circle{opacity:.9}
+/* the subject: solar modules are the one coloured solid */
+.sol-svg .pv .iso-top,.sol-svg .pv .iso-shade{fill:var(--sol-panel)}
+.sol-svg .pv .iso-shade[data-shade="0"],.sol-svg .pv .iso-shade[data-shade="1"]{fill:var(--sol-panel-side)}
+.sol-svg .pv-cells{fill:none;stroke:var(--sol-cell);stroke-width:1;vector-effect:non-scaling-stroke}
+.sol-svg .flow{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sol-svg .flow--dc{stroke:var(--sol-dc)}
+.sol-svg .flow--ac{stroke:var(--sol-ac)}
+.sol-svg .flow--hv{stroke:var(--sol-hv);stroke-width:2}
+.sol-svg .sun-disc{fill:var(--sol-sun);stroke:var(--ink);stroke-width:3}
+.sol-svg .sun-ray{stroke:var(--sol-sun);stroke-width:5;stroke-linecap:round}
+.sol-svg .photon{fill:var(--sol-sun);stroke:var(--ink);stroke-width:1.5}
+.sol-svg .electron{fill:var(--sol-dc);stroke:var(--ink);stroke-width:1.5}
+.sol-svg .acdot{fill:var(--sol-ac);stroke:var(--ink);stroke-width:1.5}
+.sol-svg .pulse{fill:var(--sol-hv);stroke:var(--ink);stroke-width:1.5}
+.sol-svg .mk circle{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.sol-svg .mk text{fill:var(--ink);font-size:15px;font-weight:var(--w-heavy);text-anchor:middle;dominant-baseline:central}
+.sol-svg .mk.is-on circle{fill:var(--accent)}
+.sol-svg .mk.is-on text{fill:var(--accent-ink)}
+/* parts of later steps sit back until their step comes up (only once the script runs) */
+.sol.is-live .part.is-later{opacity:var(--sol-dim)}
+.sol .part{transition:opacity var(--dur-ui) var(--ease)}
+
+/* the caption under the diagram */
+.sol-cap{display:grid;gap:var(--s2);min-height:5.5em}
+.sol-cap__n{font-size:var(--fs-sub);color:var(--ink-2);font-weight:var(--w-heavy)}
+.sol-cap__t{font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:var(--w-heavy)}
+.sol-cap__d{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
+
+.sol-ctl{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.sol-ctl .nk-btn{min-width:7.5rem}
+.sol-ctl [hidden]{display:none}
+
+/* the list of steps: every step is a button that jumps to it */
+.sol-steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);counter-reset:solstep}
+.sol-steps button{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:var(--s3);width:100%;min-height:var(--control-h);padding:var(--s3);text-align:left;
+  font:inherit;color:var(--ink);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control);cursor:pointer}
+.sol-steps button[aria-current="step"]{background:var(--accent);color:var(--accent-ink)}
+.sol-steps button:focus-visible,.sol-ctl .nk-btn:focus-visible,.sol-day input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sol-steps__n{display:inline-grid;place-items:center;width:2rem;height:2rem;border:var(--line) solid currentColor;border-radius:50%;font-weight:var(--w-heavy)}
+.sol-steps__t{font-weight:var(--w-heavy);display:block}
+.sol-steps__d{display:block;font-size:var(--fs-sub);line-height:var(--lh-body)}
+@media (min-width:900px){.sol-steps{grid-template-columns:repeat(5,minmax(0,1fr))}.sol-steps button{grid-template-columns:1fr;height:100%}}
+
+/* the day curve */
+.sol-day{margin:0;display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.sol-day .sol-svg .axis{stroke:var(--ink);stroke-width:3;fill:none}
+.sol-day .sol-svg .grid{stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:4 6}
+.sol-day .sol-svg .clear{fill:none;stroke:var(--ink-3);stroke-width:3;stroke-dasharray:8 8}
+.sol-day .sol-svg .area{fill:var(--sol-sun)}
+.sol-day .sol-svg .curve{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.sol-day .sol-svg .dot{fill:var(--sol-panel);stroke:var(--ink);stroke-width:3}
+.sol-day .sol-svg .cloud{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.sol-day .sol-svg .tick{font-size:17px}
+.sol-day .sol-svg .axl{font-size:17px;font-weight:var(--w-heavy)}
+.sol-day__row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
+.sol-day__range{display:grid;gap:var(--s1);flex:1 1 16rem;font-weight:var(--w-heavy)}
+.sol-day__range input{width:100%;min-height:var(--tap);accent-color:var(--accent)}
+.sol-day__check{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap);font-weight:var(--w-heavy);cursor:pointer}
+.sol-day__check input{width:24px;height:24px;accent-color:var(--accent)}
+.sol-day__out{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
+.sol-day__out strong{color:var(--ink)}
+
+/* key numbers */
+/* one panel with a row per number (not a grid of equal cards) */
+.sol-nums{display:grid;margin:0;background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.sol-num{display:grid;align-content:start;gap:var(--s2);padding:var(--card-pad)}
+.sol-num+.sol-num{border-top:var(--line) solid var(--ink)}
+@media (min-width:740px){
+  .sol-num{grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);column-gap:var(--s6);align-items:start}
+  .sol-num dt{grid-column:1}
+  .sol-num dd{grid-column:1}
+  .sol-num .sol-num__d{grid-column:2;grid-row:1 / span 3}
+}
+.sol-num dt{font-size:var(--fs-body);font-weight:var(--w-heavy)}
+.sol-num dd{margin:0}
+.sol-num__v{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
+.sol-num__d{font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink-2)}
+.sol-num__d a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sol-bar{display:block;height:16px;border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--bg-alt);overflow:hidden}
+.sol-bar__fill{display:block;height:100%;width:24%;background:var(--sol-sun);border-right:var(--line) solid var(--ink)}
+
+@media (prefers-reduced-motion:reduce){.sol .part{transition:none}}
+
+/* phones: the drawing takes the full card width and the step markers grow so they stay readable */
+@media (max-width:600px){.sol-fig{padding:var(--s3)}.sol-svg .mk circle{r:24px}.sol-svg .mk text{font-size:28px}}
