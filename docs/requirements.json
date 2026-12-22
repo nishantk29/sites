@@ -944,7 +944,7 @@
       "scope": "sites/promise-tracker",
       "check": "scripts/theme-toggle.test.mjs",
       "status": "enforced",
-      "note": "This site only. Exceptions for own-font and forbidden-root-var are in scripts/design-standard-exceptions.json."
+      "note": "This site only. The own-font and forbidden-root-var rules cover games/* only by the same owner decision; the scope is in scripts/design-scope.json (PR 331)."
     }
   ]
 }
