@@ -10,6 +10,16 @@ const dir = new URL('./sample/', import.meta.url);
 mkdirSync(dir, { recursive: true });
 const save = (name, rows) => writeFileSync(new URL(name, dir), `[\n${rows.map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);
 
+// TEMPORARY: the first run gave every brand the same 30 results. Print what each way of asking returns.
+const base = 'collection:manuals AND -subject:manualzilla';
+for (const q of [`${base} AND title:("Sony")`, `${base} AND title:(Sony)`, `${base} AND title:("Yamaha" OR "Yamaha Corporation")`, ia.query(BRANDS.find((b) => b.name === 'Sony'))]) {
+  for (const sorts of ['downloads desc', '']) {
+    const p = new URLSearchParams({ q, fields: 'identifier,title', count: '100', ...(sorts && { sorts }) });
+    const d = await (await fetch(`https://archive.org/services/search/v1/scrape?${p}`)).json();
+    console.log('DIAG', sorts || '(no sort)', q, '| total', d.total, '|', (d.items ?? []).slice(0, 3).map((x) => x.title).join(' ; '), d.error ?? '');
+  }
+}
+
 const out = [];
 for (const brand of BRANDS.filter((b) => PICK.includes(b.name))) {
   for await (const { title, url } of ia.items(brand, { limit: 30 })) out.push({ source: ia.id, title, url });

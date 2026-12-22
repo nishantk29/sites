@@ -6,9 +6,9 @@ import { BRANDS } from './brands.mjs';
 const TYPES = [
   ['Phones and tablets', /\b(cell ?phone|smartphones?|phone|telephone|tablet|pda|pdas)\b/i],
   ['Computers and printers', /\b(laptop|notebook|computer|desktop|printer|scanner|router|switch|modem|keyboard|server|network)\b/i],
-  ['TVs and video', /\b(tv|television|projector|monitor|dvd|blu[- ]?ray|vcr)\b/i],
+  ['TVs and video', /\b(led|lcd|dlp|plasma|tv|television|projector|monitor|dvd|blu[- ]?ray|vcr)\b/i],
   ['Cameras', /\b(camera|camcorder|lens)\b/i],
-  ['Kitchen and laundry', /\b(washer|dryer|refrigerator|freezer|dishwasher|microwave|oven|range|cooktop|blender|mixer grinder|coffee|toaster)\b/i],
+  ['Kitchen and laundry', /\b(washing machine|washtower|washer|dryer|refrigerator|freezer|dishwasher|microwave|oven|range|cooktop|blender|mixer grinder|coffee|toaster)\b/i],
   ['Heating, cooling and cleaning', /\b(vacuum|air conditioner|furnace|heater|thermostat|humidifier|purifier|fan)\b/i],
   ['Audio and DJ', /\b(headphones?|speakers?|amplifier|receiver|stereo|radio|cassette|microphone|mixer|turntable|synthesizer|drums?|keyboard amplifier|soundbar|audio|mp3)\b/i],
   ['Games consoles', /\b(game|games|console)\b/i],
@@ -43,7 +43,8 @@ const SPELLINGS = BRANDS.flatMap((b) => [b.name, ...b.also].map((s) => ({ brand:
 
 // A model number: letters and digits with dashes or slashes, holding at least one digit. Years and sizes are not models.
 const MODEL = /^(?=.*\d)[a-z0-9][a-z0-9/.+-]{1,29}$/i;
-const NOT_MODEL = /^(19|20)\d\d$|^\d+(\.\d+)?(in|inch|mm|cm|v|w|hz|gb|tb|mb)$/i;
+// Also part and print numbers ("3828ER3052K", "MFL31245109"): they name the paper, not the product.
+const NOT_MODEL = /^(19|20)\d\d$|^\d{4}[a-z]{2}\d{4}[a-z]?$|^mfl\d+$|^\d+(\.\d+)?(in|inch|mm|cm|v|w|hz|gb|tb|mb)$/i;
 // Words before a model number that belong to it ("DRI 1804" style lines such as "XMAX 400" or "SM 58").
 const PREFIX = /^[A-Z]{2,5}$/;
 const NOT_PREFIX = new Set(['TV', 'PDA', 'PDAS', 'DVD', 'VCR', 'USB', 'LCD', 'LED', 'HD', 'DJ', 'MP', 'PC', 'AC', 'DC', 'THE', 'FOR']);
@@ -51,8 +52,10 @@ const NOT_PREFIX = new Set(['TV', 'PDA', 'PDAS', 'DVD', 'VCR', 'USB', 'LCD', 'LE
 export function clean(raw) {
   // "Toyota Avensis owner's manual (AVENSIS_EE (OM20B44E))": bracketed codes are print numbers, not models.
   let title = String(raw.title ?? '').replace(/_/g, ' ');
-  for (let prev = ''; prev !== title; ) { prev = title; title = title.replace(/\([^()]*\)|\[[^[\]]*\]/g, ' '); }
-  title = title.replace(/\s+/g, ' ').trim();
+  // Inside a model number they go without splitting it: "WD(M)-10220(5)FD" is WD-10220FD.
+  for (let prev = ''; prev !== title; ) { prev = title; title = title.replace(/(?<=\S)\([^()]{0,8}\)(?![a-z]{3})/g, '').replace(/\([^()]*\)|\[[^[\]]*\]/g, ' '); }
+  // Some uploads lose the space: "washing machineWD-A1226ED".
+  title = title.replace(/(machine|washer|dryer)(?=[A-Z]{2})/g, '$1 ').replace(/\s+/g, ' ').trim();
 
   if (LINKED_OUT.test(title)) return null;
 
@@ -66,9 +69,19 @@ export function clean(raw) {
   let rest = title;
   for (const s of SPELLINGS.filter((x) => x.brand === brand)) rest = rest.replace(s.re, '$1');
   for (const [, re] of KINDS) rest = rest.replace(new RegExp(re.source, 'gi'), ' ');
-  const words = rest.replace(/[,:;'"’]| - /g, ' ').split(/\s+/).filter(Boolean);
+  // "A/B/C" lists several models; "WM2233H*" stands for every finish of WM2233H.
+  const words = rest.replace(/\*+[A-Z]{0,3}/g, ' ').replace(/[,:;'"’]| - /g, ' ').split(/\s+/).filter(Boolean)
+    .flatMap((w) => {
+      const parts = w.split('/');
+      // "WD-S8010/N8010": the later ones leave off the letters they share.
+      const lead = parts[0].match(/^[a-z]+-(?=[a-z])/i)?.[0] ?? '';
+      const whole = parts.filter((x) => /^([a-z]+-)?[a-z]+-?\d[a-z0-9-]{2,}$/i.test(x))
+        .map((x) => (lead && !x.includes('-') ? lead + x : x));
+      return whole.length > 1 ? whole : [parts.length > 1 && parts.at(-1).length < 3 ? parts[0] : w];
+    });
 
-  const at = words.findIndex((w) => MODEL.test(w) && !NOT_MODEL.test(w));
+  const isModel = (w) => MODEL.test(w) && !NOT_MODEL.test(w);
+  const at = words.findIndex(isModel);
   if (at < 0) return null;
   let model = words[at];
   const before = words[at - 1];
@@ -79,7 +92,10 @@ export function clean(raw) {
   } else if (before && /^[A-Z]{2,4}$/.test(before) && !NOT_PREFIX.has(before)) {
     model = `${before} ${model}`;
   }
+  // Model numbers listed one after another share the manual ("WM2277H WM2077CW WM2177H").
+  const models = [model];
+  for (let i = at + 1; i < words.length && /^([a-z]+-)?[a-z]+-?\d[a-z0-9-]{2,}$/i.test(words[i]) && isModel(words[i]); i += 1) models.push(words[i]);
 
   const type = TYPES.find(([, re]) => re.test(title))?.[0] ?? 'Everything else';
-  return { brand: brand.name, priority: brand.priority, model: model.toUpperCase(), type, kind };
+  return { brand: brand.name, priority: brand.priority, model: model.toUpperCase(), models: [...new Set(models.map((m) => m.toUpperCase()))], type, kind };
 }

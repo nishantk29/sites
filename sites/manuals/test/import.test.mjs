@@ -22,11 +22,21 @@ test('real titles give brand, model, device type and kind', () => {
     'Yamaha Corporation Yamaha XMAX 400 User Manual': ['Yamaha', 'XMAX 400', 'Everything else', 'user-manual'],
     'Sony Radio Cassette Corder CFS W 404 User Manual': null,
     'Samsung DV330AEW Tech Sheet': ['Samsung', 'DV330AEW', 'Everything else', 'service-manual'],
+    'LG WD-S8010(0~9)/N8010(0~9)/T8010(0~9)washing machine Manual': ['LG', 'WD-S8010', 'Kitchen and laundry', 'user-manual'],
+    'LG washing machineWD-A1226ED Manual': ['LG', 'WD-A1226ED', 'Kitchen and laundry', 'user-manual'],
+    'LG Electronics LG Washing Machine WD(M)-10220(5)FD user manual': ['LG', 'WD-10220FD', 'Kitchen and laundry', 'user-manual'],
+    'LG Electronics WM2688H*MA user manual': ['LG', 'WM2688H', 'Everything else', 'user-manual'],
+    'LG Electronics Washer 3828ER3052K User Guide': null,
     'HONDA HS521 OWNER\'S MANUAL': null,
     'Husqvarna Viking Optima 600 Series - Spare parts list': null,
     'Shure SM58 Microphone User Guide': ['Shure', 'SM58', 'Audio and DJ', 'user-manual'],
   };
   for (const [title, want] of Object.entries(cases)) assert.deepEqual(read(title), want, title);
+});
+
+test('a manual that names several models is listed under each', () => {
+  const { products } = group([{ source: 'internet-archive', title: 'LG washing machine XQB50-W3MT XQB60-W3TT XQB70-W3TT Manual', url: 'https://a/1' }]);
+  assert.deepEqual(products.map((p) => p.model), ['XQB50-W3MT', 'XQB60-W3TT', 'XQB70-W3TT']);
 });
 
 test('junk and titles we cannot place are dropped', () => {
