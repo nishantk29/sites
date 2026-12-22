@@ -8,7 +8,7 @@ export const FIELD = { x: 75, z: 72 };
 const hill = (place, rx, rz, h) => ({ x: place[0], z: place[1], rx, rz, h });
 export const HILLS = [
   hill(PLACES.abbaGarima, 12, 9, 11), hill(PLACES.shelloda, 9, 10, 9), hill([-31, 8], 6, 6, 4),
-  hill(PLACES.semayata, 15, 12, 12), hill(PLACES.raio, 7, 8, 9), hill(PLACES.belah, 6, 7, 7.4),
+  hill(PLACES.semayata, 13, 10, 12), hill(PLACES.raio, 7, 8, 9), hill(PLACES.belah, 6, 7, 7.4),
   hill(PLACES.belahSpur, 5, 5, 4.5), hill(PLACES.eshasho, 13, 11, 10), hill([-22, -12], 7, 7, 6),
   hill([-6, -24], 6, 5, 5), hill([-8, -62], 22, 7, 8), hill([48, -46], 8, 7, 6), hill([58, 22], 9, 7, 6),
   hill([56, 56], 12, 8, 7), hill([-66, 58], 9, 7, 6), hill([-66, -58], 10, 8, 7),

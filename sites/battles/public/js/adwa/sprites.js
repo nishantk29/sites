@@ -304,7 +304,7 @@ export function paintSheet(canvas, captions, font) {
   const arc = (r, colour) => { c.beginPath(); c.ellipse(256, 316, r, r * 1.2, 0, Math.PI, 0); c.closePath(); fill(colour, 4); };
   arc(250, RED); arc(228, YELLOW); arc(206, GREEN); arc(184, '#f2e6c4');
   c.save(); c.beginPath(); c.ellipse(256, 316, 182, 218, 0, Math.PI, 0); c.clip();
-  c.translate(388, 96); c.scale(-1.26, 1.26);
+  c.translate(356, 38); c.scale(-1.5, 1.5);
   // Halo, flying cloak, then the white horse and its rider, facing east.
   oval(65, 42, 27, 27, YELLOW, 3); c.beginPath(); c.arc(65, 42, 21, 0, Math.PI * 2); line(1.6, RED);
   c.beginPath(); c.moveTo(80, 70); c.quadraticCurveTo(118, 56, 138, 84); c.quadraticCurveTo(112, 84, 100, 104); c.lineTo(84, 110); c.closePath(); fill(RED);
