@@ -507,6 +507,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
+- [NYC bike share system data (GBFS station information and status)](https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json), NYC Bike Share Data License Agreement (citibikenyc.com/data-sharing-policy): in-product use; not redistributed as a dataset. Files: `src/lib/bikes.js`
 - [pbf (protobuf decoder)](https://github.com/mapbox/pbf), BSD-3-Clause. Files: `src/lib/gtfs-realtime.gen.js`
 - [GTFS-realtime protocol (google/transit)](https://github.com/google/transit), Apache License 2.0. Files: `src/lib/gtfs-realtime.gen.js`
 - [MTA subway and LIRR GTFS and GTFS-realtime feeds (data)](https://api.mta.info), MTA data terms; redistributed as obtained, no MTA endorsement. Files: `public/data/routes.json`

@@ -927,9 +927,17 @@
   {
    "app": "sites/nyc-trains",
    "title": "NYC Trains",
-   "attribution": "Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY & NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ. The nearby map is drawn from the same MTA and PANYNJ line data with no map tiles. The network map draws those lines and stations over map tiles from OpenFreeMap, with every subway train placed along the track from the MTA's arrival times (an estimate, not a GPS position). Your location is worked out on your device and never sent to us or anyone else.",
+   "attribution": "Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY & NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ. The nearby map is drawn from the same MTA and PANYNJ line data with no map tiles. The network map draws those lines and stations over map tiles from OpenFreeMap, with every subway train placed along the track from the MTA's arrival times (an estimate, not a GPS position). Bike share dock counts come from the NYC bike share system's public GBFS feed, operated by Lyft Bikes and Scooters, LLC, used under its data licence; not affiliated with or endorsed by the operator or its sponsor. \"Open in\" links open other apps' own directions pages. Your location is worked out on your device and never sent to us or anyone else.",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "NYC bike share system data (GBFS station information and status)",
+     "licence": "NYC Bike Share Data License Agreement (citibikenyc.com/data-sharing-policy): in-product use; not redistributed as a dataset",
+     "url": "https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json",
+     "files": [
+      "src/lib/bikes.js"
+     ]
+    },
     {
      "name": "pbf (protobuf decoder)",
      "licence": "BSD-3-Clause",
