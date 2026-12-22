@@ -91,6 +91,8 @@ Files: `engine/timeline.js` (style-free, tested), `engine/camera.js`, `engine/gl
 - The live picture is Cannae's mosaic at the opening moment, drawn by the same engine and art file as the battle page.
   `public/cannae.jpg` is the still under it (shown first, and alone under reduced motion or without WebGL2).
   Remake it with `test/e2e/hero.mjs` after the mosaic changes.
+  Each ready battle's row in the list shows `public/stills/<slug>.webp` when that file exists. `test/e2e/stills.mjs` takes
+  them (640 by 400, at the moment `STILL_AT` in `battles.mjs` names, 0.6 of the way through without a line there).
 - The map: `scripts/build-map.mjs` turns Natural Earth's 110m land file into one SVG path in `map-data.mjs`
   (cut at 30 degrees west, 72 north to 58 south, 1000 by 361). Rerun it only to change the cut or the detail.
 - `test/home.test.mjs` checks the tables against each other and the built page.

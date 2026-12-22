@@ -1,4 +1,5 @@
 // The pages every battle shares: home, help and not found.
+import { existsSync } from 'node:fs';
 import { page } from '../build.mjs';
 import { BATTLES, ERAS, REGIONS, WHERE, PIECES } from '../battles.mjs';
 import { MAP, LAND } from '../map-data.mjs';
@@ -11,9 +12,12 @@ const dots = BATTLES.map(({ slug, name, year, ready }) => {
   const { lon, lat, label = 'right' } = WHERE[slug];
   return `<g class="dot${ready ? ' is-open' : ''}" data-slug="${slug}" data-label="${label}" transform="translate(${mx(lon).toFixed(1)} ${my(lat).toFixed(1)})"><circle r="5"/><text>${name}, ${year}</text></g>`;
 }).join('\n    ');
+// A ready battle shows a still of its picture beside its name, once test/e2e/stills.mjs has taken one. The name beside it
+// says what it is, so the picture carries no words of its own, and the row's one link covers the picture too.
+const pictured = (slug) => existsSync(new URL(`../public/stills/${slug}.webp`, import.meta.url));
 const row = ({ slug, name, year, place, art, ready }) => {
-  const { era, region } = WHERE[slug];
-  return `  <li class="${ready ? 'is-open' : ''}" data-slug="${slug}" data-era="${era}" data-region="${region}"><span class="line__year">${year}</span> ${ready ? `<a href="/${slug}/">${name}</a>` : `<span class="line__name">${name}</span>`} <span class="line__place">${place}${art ? `. ${art}` : ''}${ready ? '' : '. Not ready yet'}</span></li>`;
+  const { era, region } = WHERE[slug], still = ready && pictured(slug);
+  return `  <li class="${[ready && 'is-open', still && 'has-still'].filter(Boolean).join(' ')}" data-slug="${slug}" data-era="${era}" data-region="${region}">${still ? `<img class="line__still" src="/stills/${slug}.webp" alt="" width="640" height="400" loading="lazy" decoding="async">` : ''}<span class="line__year">${year}</span> ${ready ? `<a href="/${slug}/">${name}</a>` : `<span class="line__name">${name}</span>`} <span class="line__place">${place}${art ? `. ${art}` : ''}${ready ? '' : '. Not ready yet'}</span></li>`;
 };
 const chips = (group, label, all, items) => `<div class="chips" role="group" aria-label="${label}" data-filter="${group}">
     <button type="button" class="nk-btn nk-btn--secondary" aria-pressed="true" data-value="">${all}</button>

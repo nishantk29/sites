@@ -37,6 +37,10 @@ export const WHERE = {
   midway: { era: 'c20', region: 'pacific', lon: -177.37, lat: 28.2 },
 };
 
+// The moment each battle's still picture is taken at for the home page, as a share of its length (test/e2e/stills.mjs).
+// A battle without a line here is taken at 0.6.
+export const STILL_AT = { cannae: 0.62 };
+
 // Short pieces on how things worked. `ready` opens one on the home page, as for a battle.
 export const PIECES = [
   { slug: 'legion', name: 'How a Roman legion fought' },
