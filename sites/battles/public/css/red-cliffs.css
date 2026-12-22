@@ -1,0 +1,16 @@
+/* Red Cliffs: Ma Shan Zheng, a brush hand, for the battle's name and headings. The file holds only the Latin letters
+   and the few characters written on the painting. */
+@font-face { font-family: "Ma Shan Zheng"; src: url(/fonts/ma-shan-zheng-red-cliffs.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+:root { --battle-font: "Ma Shan Zheng", Literata, serif; }
+.battle h1 { font-size: 52px; font-weight: 400; }
+.battle h1 span { font-size: 0.7em; margin-left: 0.3em; color: #b5391f; }
+.chapter h2, .prose h2 { font-size: 27px; font-weight: 400; }
+/* The picture sits like a mounted scroll: a thin ink line, then a band of plain silk. */
+.stage { background: #e7dcc0; border: 1px solid #1d1915; outline: 7px solid #cdbf9e; outline-offset: 0; margin: 7px; }
+:root[data-theme="dark"] .stage { background: #b8a98a; outline-color: #4b4335; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stage { background: #b8a98a; outline-color: #4b4335; } }
+.is-flat.stage { background: #2a2520; }
+.tag { background: #f0e7d0; color: #1d1915; border-left: 0; border-top: 3px solid #2f4a63; padding: 3px 7px 2px; }
+.tag--allies { border-top-color: #a8743a; }
+.tag b { font-size: 15px; }
+.k--indigo { background: #2f4a63; } .k--ochre { background: #a8743a; } .k--cinnabar { background: #b5391f; }
