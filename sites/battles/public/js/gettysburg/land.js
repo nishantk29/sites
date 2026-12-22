@@ -90,11 +90,11 @@ export const NAMES = [
   ['Oak Hill', 39.8522, -77.2425, 2.4, 0, 0.05],
   ['Barlow’s Knoll', 39.8482, -77.2262, 1.8, 0, 0.03],
   ['Cemetery Hill', 39.8240, -77.2272, 2.1, 0, 0.02],
-  ['Cemetery Ridge', 39.8085, -77.2338, 2.4, 87, 0.22],
-  ['Culp’s Hill', 39.8172, -77.2132, 2.4, 0, 0.04],
+  ['Cemetery Ridge', 39.8080, -77.2305, 2, -88, 0.16],
+  ['Culp’s Hill', 39.8200, -77.2120, 1.9, 0, 0.04],
   ['Benner’s Hill', 39.8300, -77.2090, 1.8, 0, 0.03],
-  ['Little Round Top', 39.7928, -77.2296, 2.3, 0, 0.02],
-  ['Big Round Top', 39.7856, -77.2316, 2.1, 0, 0.02],
+  ['Little Round Top', 39.7932, -77.2262, 2, 0, 0.02],
+  ['Big Round Top', 39.7862, -77.2275, 1.9, 0, 0.02],
   ['Devil’s Den', 39.7896, -77.2462, 1.8, 0, 0.02],
   ['The Wheatfield', 39.7986, -77.2436, 1.5, 0, 0.02],
   ['The Peach Orchard', 39.8022, -77.2545, 1.7, 0, 0.02],
@@ -152,9 +152,9 @@ export const TREES = (() => {
   const clear = (x, z) => BUILDINGS.every((b) => Math.hypot(b[0] - x, b[1] - z) > 1.3);
   for (const poly of WOODS) {
     const [x0, z0, x1, z1] = box(poly);
-    for (let z = z0; z < z1; z += 0.95) for (let x = x0; x < x1; x += 0.95) {
+    for (let z = z0; z < z1; z += 1.15) for (let x = x0; x < x1; x += 1.15) {
       const px = x + (rand() - 0.5) * 0.9, pz = z + (rand() - 0.5) * 0.9;
-      if (inside(poly, px, pz) && clear(px, pz) && Math.abs(px) < HALF.x - 2 && Math.abs(pz) < HALF.z - 2) out.push([px, pz, 1.5 + rand() * 0.8, Math.floor(rand() * 3)]);
+      if (inside(poly, px, pz) && clear(px, pz) && Math.abs(px) < HALF.x - 2 && Math.abs(pz) < HALF.z - 2) out.push([px, pz, 1.3 + rand() * 0.6, Math.floor(rand() * 3)]);
     }
   }
   for (const poly of ORCHARDS) {

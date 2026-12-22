@@ -6,8 +6,6 @@ import { FIRES, hourAt } from './battle.js';
 import { SHEET, CELLS, DRAW, paintGround, letterGround, paintDrawings } from './paint.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-let lettersDone;
-export const lettered = new Promise((done) => { lettersDone = done; });
 
 // The crayon: a stone's grain that stays the same size on screen however near the camera is. Shared by land and houses.
 const CRAYON = `
@@ -19,7 +17,7 @@ float grain(vec2 w){ float px=sqrt(length(dFdx(w))*length(dFdy(w)))*1.5; float l
   return mix(noise(w*exp2(a)),noise(w*exp2(a+1.)+17.),f); }
 vec3 crayon(vec3 colour, vec3 N, vec2 w, float bare){
   float flatLight=max(sun.y,.2), light=dot(N,sun);
-  float dark=(clamp(.12+(flatLight-light)*2.6,0.,.92)+night*.1)*bare;
+  float dark=(clamp(.12+(flatLight-light)*2.1,0.,.92)+night*.1)*bare;
   float g=grain(w), ink=smoothstep(g-.2,g+.22,dark);
   vec3 c=mix(colour*(1.-.3*smoothstep(.12,.8,dark)),vec3(.17,.14,.12),ink*.5);
   c+=max(light-flatLight,0.)*vec3(.3,.26,.17)*bare;
@@ -49,11 +47,11 @@ void main(){ vec2 f=fwidth(vF.xy), e=min(vF.xy,1.-vF.xy)/f; float near=1.-smooth
 // Drawings: one quad each, turned to the camera, or lying on the ground when `lie` is 1.
 const DRAWING_VS = `#version 300 es
 layout(location=0) in vec2 q; layout(location=1) in vec4 at; layout(location=2) in vec4 look; layout(location=3) in vec4 tint;
-uniform mat4 vp; uniform vec3 right; uniform vec3 up; uniform vec3 eye; uniform float lie; out vec2 uv; out vec4 vT;
+uniform mat4 vp; uniform vec3 right; uniform vec3 up; uniform vec3 eye; uniform float lie; uniform float pull; out vec2 uv; out vec4 vT;
 void main(){ float w=at.w*look.y, h=at.w*look.z; vec3 a=lie>.5?vec3(1.,0.,0.):right, b=lie>.5?vec3(0.,0.,-1.):up;
   vec3 p=at.xyz+a*(q.x-.5)*w+b*(lie>.5?q.y-.5:q.y-look.w)*h;
   vec2 c=vec2(mod(look.x,${CELLS}.),floor(look.x/${CELLS}.)); uv=(c+vec2(q.x,1.-q.y))/${CELLS}.; vT=tint;
-  gl_Position=vp*vec4(p,1.); vec4 near=vp*vec4(p+normalize(eye-p)*(lie>.5?.5:.9),1.); gl_Position.z=near.z/near.w*gl_Position.w; }`;
+  gl_Position=vp*vec4(p,1.); vec4 near=vp*vec4(p+normalize(eye-p)*pull,1.); gl_Position.z=near.z/near.w*gl_Position.w; }`;
 const DRAWING_FS = `#version 300 es
 precision highp float; in vec2 uv; in vec4 vT; uniform sampler2D map; uniform vec3 wash; uniform float cut; out vec4 o;
 void main(){ vec4 c=texture(map,uv); if(cut>.5){ float a=(c.a-.45)/max(fwidth(c.a),.0001)+.5; if(a<=0.) discard; o=vec4(c.rgb/max(c.a,.01)*vT.rgb*wash,clamp(a,0.,1.)); }
@@ -169,7 +167,7 @@ export function buildFigures(army) {
 
 export function create(canvas, army) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
-  if (!gl) { lettersDone(); return null; }
+  if (!gl) return null;
   const program = (vs, fs) => {
     const p = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
@@ -179,7 +177,7 @@ export function create(canvas, army) {
     }
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    const at = {}; for (const n of ['vp', 'sun', 'wash', 'night', 'map', 'right', 'up', 'eye', 'lie', 'cut']) at[n] = gl.getUniformLocation(p, n);
+    const at = {}; for (const n of ['vp', 'sun', 'wash', 'night', 'map', 'right', 'up', 'eye', 'lie', 'pull', 'cut']) at[n] = gl.getUniformLocation(p, n);
     return { p, at };
   };
   const land = program(LAND_VS, LAND_FS), house = program(HOUSE_VS, HOUSE_FS), drawing = program(DRAWING_VS, DRAWING_FS);
@@ -222,13 +220,13 @@ export function create(canvas, army) {
   const ground = paintGround(small ? 2048 : 4096);
   let map = texture(ground);
   const sheet = texture(paintDrawings(128));
-  const letter = () => { letterGround(ground); gl.deleteTexture(map); map = texture(ground); ground.width = ground.height = 1; lettersDone(); };
+  const letter = () => { letterGround(ground); gl.deleteTexture(map); map = texture(ground); ground.width = ground.height = 1; scene.onchange?.(); };
   Promise.all([document.fonts.load('700 40px Besley'), document.fonts.load('italic 600 40px Besley')]).then(letter, letter);
 
   const light = (prog, { sun, wash, night }) => { gl.uniform3fv(prog.at.sun, sun); gl.uniform3fv(prog.at.wash, wash); gl.uniform1f(prog.at.night, night); };
   const send = ({ vao, buf }, data, n) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, n * FLOATS); gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); };
 
-  return {
+  const scene = {
     draw({ t, clock, viewProj, eye, cam }) {
       const now = lightAt(hourAt(t).hour);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -248,14 +246,16 @@ export function create(canvas, army) {
       const [men, marks] = figures.men(t, clock, cam.yaw), puffs = figures.fire(t, eye);
 
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-      gl.uniform1f(drawing.at.lie, 1); gl.uniform1f(drawing.at.cut, 0); send(dabs, figures.dabs, marks);
+      gl.uniform1f(drawing.at.lie, 1); gl.uniform1f(drawing.at.pull, 0.5); gl.uniform1f(drawing.at.cut, 0); send(dabs, figures.dabs, marks);
       gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
       gl.uniform1f(drawing.at.lie, 0); gl.uniform1f(drawing.at.cut, 1);
-      gl.bindVertexArray(trees.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, TREES.length);
+      gl.uniform1f(drawing.at.pull, 0.6); gl.bindVertexArray(trees.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, TREES.length);
+      gl.uniform1f(drawing.at.pull, 3); // soldiers in a wood show in front of the trees nearest them
       send(troops, figures.troops, men);
       gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.enable(gl.BLEND); gl.depthMask(false);
       gl.uniform1f(drawing.at.cut, 0); send(smoke, figures.smoke, puffs);
       gl.depthMask(true); gl.disable(gl.BLEND);
     },
   };
+  return scene;
 }

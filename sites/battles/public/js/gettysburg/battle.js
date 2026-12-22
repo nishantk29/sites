@@ -10,7 +10,7 @@ export const CHAPTERS = [
   { t: 0, title: 'A war over slavery', text: 'Eleven slaveholding states have left the Union to protect slavery, and Lincoln has declared their slaves free. In June 1863 Lee takes his army north into Pennsylvania. His men seize free Black people there and send them south into slavery. On 1 July the armies meet near Gettysburg, by chance.' },
   { t: 14, focus: ['buford', 'first', 'heth'], title: '1 July, morning: the first ridges', text: 'Buford’s Union cavalry get down from their horses and hold the ridges west of town while help comes. Heth’s Confederates press in along the Chambersburg road. Reynolds brings up the Union First Corps, stops them, and is shot dead in Herbst’s woods.' },
   { t: 33, focus: ['first', 'eleventh', 'heth', 'rodes', 'early'], title: '1 July, afternoon: the line breaks', text: 'More Confederates arrive from the north. Rodes attacks from Oak Hill, and Early strikes the end of the Union line at Barlow’s Knoll. Outnumbered on two sides, the Union troops fall back through the streets. Thousands are captured. The rest rally on Cemetery Hill.' },
-  { t: 54, focus: ['twelfth', 'hays', 'birney', 'pender', 'johnson'], title: 'Night: the high ground', text: 'Both armies march all night to get here. Meade’s Union line takes the shape of a fishhook: Culp’s Hill is the barb, Cemetery Hill the bend, Cemetery Ridge the shank. Lee’s army lies around the outside, on Seminary Ridge, so his line is longer and his messages are slower.' },
+  { t: 54, focus: ['twelfth', 'hays', 'birney', 'pender', 'johnson'], title: 'Overnight: the high ground', text: 'Both armies march all night to get here. Meade’s Union line takes the shape of a fishhook: Culp’s Hill is the barb, Cemetery Hill the bend, Cemetery Ridge the shank. Lee’s army lies around the outside, on Seminary Ridge, so his line is longer and his messages are slower.' },
   { t: 70, focus: ['birney', 'caldwell', 'hood', 'mclaws'], title: '2 July, afternoon: the Peach Orchard', text: 'Without orders, Sickles moves the Union Third Corps forward to higher ground at the Peach Orchard, leaving a gap behind him. Longstreet’s Confederates hit it at about 4 o’clock. The Wheatfield changes hands again and again.' },
   { t: 87, focus: ['vincent', 'fifth', 'birney', 'hood', 'mclaws'], title: '2 July, evening: Little Round Top', text: 'The hill at the end of the Union line is almost empty. Vincent’s brigade gets there just before Hood’s Texans and Alabamians climb it, and holds. Sickles’s line gives way, but fresh Union troops plug one gap after another along Cemetery Ridge.' },
   { t: 104, focus: ['greene', 'eleventh', 'johnson', 'early'], title: '2 July, dusk: Culp’s Hill', text: 'Most defenders of Culp’s Hill have been sent to help the other end of the line. Greene’s New Yorkers, about 1,400 men behind log walls, hold off Johnson’s whole division in the dark. Early’s men reach the guns on Cemetery Hill and are thrown back.' },
@@ -43,10 +43,10 @@ const PIKE = { x: -68, z: -58, a: 28 }, HARRISBURG = { x: 33, z: -68, a: 120 }, 
 // `a` is the way a unit faces: 0 north, 90 east, 180 south, 270 west. side: union | confederate.
 export const UNITS = [
   // --- Union -----------------------------------------------------------------------------------------------------
-  { id: 'buford', side: 'union', kind: 'horse', figures: 28, label: 'Buford’s cavalry', tag: [2, -5], keys: [
+  { id: 'buford', side: 'union', kind: 'horse', figures: 28, label: 'Buford’s cavalry', tag: [6, -6], keys: [
     { t: 0, x: -26, z: -41, w: 26, d: 1.6, a: 285 }, { t: 14 }, { t: 21, x: -22, z: -39, alive: 0.96 }, { t: 27, x: -13, z: -22, w: 14, a: 270 },
     { t: 46, x: -9, z: -16 }, { t: 54, x: -2, z: 14 }, { t: 70, x: -3, z: 34 }, { t: 76, x: 6, z: 52, a: 270 }, { t: 82, x: 8, z: 68 }, { t: 82.01, x: 0, z: 900 } ] },
-  { id: 'first', side: 'union', kind: 'foot', figures: 71, label: 'First Corps', who: 'Reynolds, then Doubleday', tag: [3, -3], keys: [
+  { id: 'first', side: 'union', kind: 'foot', figures: 71, label: 'First Corps', who: 'Reynolds, then Doubleday', tag: [6, 1], keys: [
     away({ w: 18, d: 1.8, a: 300 }), ...enter(5, EMMITSBURG), { t: 11, x: -20, z: 35 }, { t: 16, x: -9, z: 2, a: 285 },
     { t: 21, x: -20, z: -37.5, w: 20 }, { t: 28, x: -21, alive: 0.88, wild: 0.3 }, { t: 36 }, { t: 42, x: -16, z: -34, alive: 0.62, wild: 0.6 },
     { t: 46, x: -11.5, z: -28, w: 16, alive: 0.52 }, { t: 50, x: 4, z: -20, w: 9, d: 7, alive: 0.48, wild: 1 },
@@ -66,7 +66,7 @@ export const UNITS = [
     { t: 103, x: 6, z: 24, a: 40 }, { t: 108 }, { t: 116, x: 24.5, z: 8, w: 13, a: 65 }, { t: 121, wild: 0.4 }, { t: 128, x: 27.5, z: 4, alive: 0.91 }, { t: 131, wild: 0 } ] },
   { id: 'greene', side: 'union', kind: 'foot', figures: 14, label: 'Greene’s brigade', tag: [-2, -3], keys: [
     away({ w: 7, d: 1.4, a: 220 }), ...enter(51, BALTIMORE), { t: 59, x: 30, z: 6 }, { t: 63, x: 26.6, z: -4.6, a: 60 }, { t: 104 }, { t: 112, alive: 0.83 }, { t: 128, alive: 0.79 } ] },
-  { id: 'hays', side: 'union', kind: 'foot', figures: 38, label: 'Second Corps', who: 'Hancock', tag: [4, 0], keys: [
+  { id: 'hays', side: 'union', kind: 'foot', figures: 38, label: 'Second Corps', who: 'Hancock', tag: [6, -1], keys: [
     away({ w: 7, d: 2, a: 270 }), ...enter(55, TANEYTOWN), { t: 64, x: 3, z: 6 }, { t: 135, alive: 0.88 }, { t: 146, alive: 0.68, wild: 0.3 }, { t: 151, alive: 0.65, wild: 0 } ] },
   { id: 'gibbon', side: 'union', kind: 'foot', figures: 38, keys: [
     away({ w: 7, d: 2, a: 270 }), ...enter(57, TANEYTOWN), { t: 65, x: 2.4, z: 13 }, { t: 93 }, { t: 100, alive: 0.84 }, { t: 135, alive: 0.8 },
@@ -74,7 +74,7 @@ export const UNITS = [
   { id: 'caldwell', side: 'union', kind: 'foot', figures: 32, keys: [
     away({ w: 7, d: 2, a: 270 }), ...enter(59, TANEYTOWN), { t: 66, x: 2.4, z: 20.5 }, { t: 84 }, { t: 89, x: -7, z: 42, w: 8, a: 250, wild: 0.6 },
     { t: 95, x: -9, z: 44, alive: 0.62, wild: 1 }, { t: 101, x: 4, z: 28, a: 270, wild: 0 }, { t: 150, alive: 0.6 } ] },
-  { id: 'stannard', side: 'union', kind: 'foot', figures: 19, label: 'Vermonters', who: 'Stannard', tag: [1, 4], keys: [
+  { id: 'stannard', side: 'union', kind: 'foot', figures: 19, label: 'Vermonters', who: 'Stannard', tag: [5, 5], keys: [
     away({ w: 5, d: 1.6, a: 270 }), ...enter(61, TANEYTOWN), { t: 68, x: 7, z: 12 }, { t: 98 }, { t: 103, x: 1.6, z: 19.5 }, { t: 141 },
     { t: 145, x: -3.4, z: 16.5, a: 355, wild: 0.2 }, { t: 150, alive: 0.82 }, { t: 156, x: 1.6, z: 19, a: 270 } ] },
   { id: 'birney', side: 'union', kind: 'foot', figures: 54, label: 'Third Corps', who: 'Sickles', tag: [4, 1], keys: [
@@ -96,7 +96,7 @@ export const UNITS = [
   { id: 'farnsworth', side: 'union', kind: 'horse', figures: 19, label: 'Farnsworth’s cavalry', tag: [0, 4], keys: [
     away({ w: 6, d: 3, a: 270 }), ...enter(138, TANEYTOWN), { t: 146, x: -15, z: 65, a: 350 }, { t: 151 }, { t: 154, x: -13, z: 57, a: 380, wild: 0.8, alive: 0.97 }, { t: 158, x: -16, z: 65, alive: 0.94, a: 350, wild: 0 } ] },
   // --- Confederate -----------------------------------------------------------------------------------------------
-  { id: 'heth', side: 'confederate', kind: 'foot', figures: 83, label: 'Heth, then Pettigrew', tag: [-4, -3], keys: [
+  { id: 'heth', side: 'confederate', kind: 'foot', figures: 83, label: 'Heth, then Pettigrew', tag: [-6, -5], keys: [
     { t: 0, x: -58, z: -53, w: 18, d: 1.9, a: 28 }, { t: 9, x: -48, z: -48 }, { t: 13, x: -44, z: -46, w: 22, a: 105 }, { t: 20, x: -30, z: -41.5, wild: 0.3 },
     { t: 25, x: -28, alive: 0.91, wild: 0.6 }, { t: 29, x: -38, z: -44, wild: 0.2 }, { t: 35 }, { t: 41, x: -24, z: -38, alive: 0.76, wild: 0.6 }, { t: 45, x: -21, alive: 0.72, wild: 0 },
     { t: 55, x: -31, z: -30, a: 100 }, { t: 70, x: -28, z: -12 }, { t: 112 }, { t: 122, x: -21, z: -3.5, w: 15, a: 97 }, { t: 135 }, { t: 141, x: -9.5, z: 1.5, alive: 0.7 },
@@ -129,7 +129,7 @@ export const UNITS = [
   { id: 'mclaws', side: 'confederate', kind: 'foot', figures: 69, label: 'McLaws', who: 'Longstreet’s Corps', tag: [-6, 0], keys: [
     away({ w: 20, d: 1.8, a: 60 }), ...enter(61, { x: -70, z: -18 }), { t: 71, x: -52, z: 6, a: 65 }, { t: 78, x: -29, z: 33, w: 18, a: 85 }, { t: 85 },
     { t: 91, x: -17, z: 37, alive: 0.88, wild: 0.5 }, { t: 97, x: -8.5, z: 38, alive: 0.74, wild: 0.9 }, { t: 105, x: -18, z: 37, w: 16, alive: 0.69, wild: 0 }, { t: 152 }, { t: 162, x: -28, z: 30, alive: 0.68 } ] },
-  { id: 'pickett', side: 'confederate', kind: 'foot', figures: 55, label: 'Pickett', tag: [-4, 3], keys: [
+  { id: 'pickett', side: 'confederate', kind: 'foot', figures: 55, label: 'Pickett', tag: [-8, 3], keys: [
     away({ w: 14, d: 1.8, a: 28 }), ...enter(100, PIKE), { t: 112, x: -40, z: -30, a: 60 }, { t: 122, x: -20.5, z: 12.5, w: 13, a: 88 }, { t: 135 }, { t: 141, x: -8.5, z: 15, alive: 0.84 },
     { t: 146, x: -0.6, z: 12.2, w: 8, d: 3.4, alive: 0.62, wild: 1 }, { t: 149, x: 0.2, alive: 0.5 }, { t: 157, x: -21, z: 12, w: 11, alive: 0.47, wild: 0.3 } ] },
   // --- Cannon: one stands for about six guns ----------------------------------------------------------------------
@@ -154,7 +154,7 @@ export const FIRES = [
   { from: 96, to: 103, x: 0, z: 22, w: 20, a: 270, n: 14 }, { from: 76, to: 86, x: 37, z: -18.5, w: 5, a: 235, n: 4, big: 1 },
   { from: 105, to: 115, x: 27.6, z: -3.5, w: 9, a: 60, n: 13 }, { from: 106, to: 115, x: 31.5, z: -1, w: 12, a: 245, n: 11 }, { from: 107, to: 113, x: 15.8, z: -9, w: 8, a: 20, n: 11 },
   { from: 118, to: 129, x: 28, z: 3, w: 14, a: 65, n: 18 }, { from: 118, to: 129, x: 31.5, z: 0, w: 13, a: 245, n: 14 },
-  { from: 130, to: 136, x: -17, z: 15.5, w: 40, a: 97, n: 34, big: 1 }, { from: 130.5, to: 148, x: 0.6, z: 16, w: 32, a: 270, n: 16, big: 1 }, { from: 130.5, to: 148, x: 12, z: -7, w: 7, a: 300, n: 5, big: 1 },
-  { from: 142, to: 150, x: 1.4, z: 9.5, w: 14, a: 270, n: 24 }, { from: 145, to: 150, x: -3.2, z: 15.5, w: 5, a: 355, n: 6 }, { from: 145, to: 150, x: -1.6, z: 8, w: 13, a: 90, n: 10 },
+  { from: 130, to: 136, x: -17, z: 15.5, w: 40, a: 97, n: 34, big: 1 }, { from: 130.5, to: 139, x: 0.6, z: 16, w: 32, a: 270, n: 16, big: 1 }, { from: 139, to: 148, x: 0.6, z: 23, w: 16, a: 270, n: 5, big: 1 }, { from: 130.5, to: 148, x: 12, z: -7, w: 7, a: 300, n: 5, big: 1 },
+  { from: 142, to: 150, x: 1.4, z: 9.5, w: 16, a: 270, n: 13 }, { from: 145, to: 150, x: -3.2, z: 15.5, w: 5, a: 355, n: 6 }, { from: 145, to: 150, x: -1.6, z: 8, w: 13, a: 90, n: 5 },
   { from: 152, to: 156, x: -12, z: 55, w: 8, a: 180, n: 6 },
 ];
