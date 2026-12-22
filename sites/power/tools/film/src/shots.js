@@ -50,7 +50,7 @@ export function state(t) {
   return {
     cover: lift, open: ss(0.05, 0.5, lift),
     flame: ss(8.5, 9.6, t), heat: ss(9.4, 11.6, t), power: ss(15.6, 17.0, t),
-    front: t < 4 ? 0.2 + 2.1 * ss(-0.5, 4.2, t) : t < 8 ? 2.3 + 0.85 * ss(4, 6.4, t) : t < 9.5 ? 3.15 + 1.6 * ss(8, 9.5, t) : 4.75 + 3.5 * ss(9.5, 12.5, t),
+    front: t < 4 ? 0.95 + 1.35 * ss(-0.4, 3.8, t) : t < 8 ? 2.3 + 0.85 * ss(4, 6.4, t) : t < 9.5 ? 3.15 + 1.6 * ss(8, 9.5, t) : 4.75 + 3.5 * ss(9.5, 12.5, t),
     flowAmp: 1,
   };
 }
@@ -58,12 +58,12 @@ export function state(t) {
 const RATE = 1.45, SLOW = 0.5; // radians a second
 export function angle(t) { const n = 200; let a = 0; for (let i = 0; i < n; i++) { const x = t * (i + 0.5) / n; a += (SLOW + (RATE - SLOW) * ss(3.5, 6, x)) * t / n; } return a; }
 
-// label anchors in the machine's space, per step
+// label anchors in the machine's space, per step: [name, point, view if only one cut shows it]
 export const LABELS = [
-  [['Filter house', [-7.0, 10.6, 2.3]], ['Air duct', [-3.0, 4.3, 1.75]]],
-  [['Compressor', [-0.8, 1.35, 0.5]], ['Shaft', [-3.6, 0.3, 0.4]]],
-  [['Combustor', [2.5, 1.95, 1.1]], ['Gas pipe', [1.02, 2.0, 1.45]]],
-  [['Turbine', [5.2, 1.3, 0.9]], ['Shaft', [2.9, 0.4, 0.45]]],
-  [['Generator', [-9.9, 1.3, 1.4]], ['Copper coils', [-7.7, 1.0, 0.95]], ['To the grid', [-14.5, 3.3, -1.35]]],
-  [['Stack', [12.4, 8.6, 2.1]], ['Turbine', [5.2, 1.6, 0.9]], ['Generator', [-9.9, 1.8, 1.2]]],
+  [['Filter house', [-6.3, 8.9, 2.3]], ['Air duct', [-3.9, 4.6, 1.75]], ['Turbine', [5.0, 1.6, 1.4], 'wide']],
+  [['Long blades', [-2.2, 0.95, 0.75]], ['Short blades', [1.05, 0.72, 0.7]], ['Shaft', [1.95, 0.25, 0.5], 'wide']],
+  [['Gas in', [1.42, 0.98, 1.98]], ['Combustor', [2.75, 1.42, 0.98]], ['Turbine', [4.46, 1.1, 0.55]]],
+  [['Hot gas', [3.7, 0.85, 0.8]], ['Turbine', [6.02, 1.4, 0.75]]],
+  [['Generator', [-9.9, 0.75, 0.4]], ['Copper coils', [-7.7, 1.0, 0.95]], ['To the grid', [-15.2, 3.3, -1.35]]],
+  [['Air in', [-9.0, 9.0, 2.3], 'wide'], ['Generator', [-9.9, 1.8, 1.2]], ['Turbine', [5.2, 1.6, 0.9]], ['Stack', [11.0, 8.4, 2.1]]],
 ];

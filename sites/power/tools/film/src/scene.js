@@ -225,9 +225,9 @@ export function buildScene() {
   // ---- inlet: filter house over the generator, elbow, silencer, plenum. The side facing us is cut open.
   {
     const H = HOUSE, D = DUCT, t = 0.09, cutEdge = (x0, x1, y0, y1, z) => fix.bb(x0, x1, y0, y1, z - 0.02, z + 0.012, M.CUT, 0.004);
-    fix.bb(H.x0, H.x1, H.y1, H.y1 + t, -H.z, H.z, M.CLAD, 0.02); cutEdge(H.x0, H.x1, H.y1, H.y1 + t, H.z);
+    fix.bb(H.x0, H.x1 + 0.03, H.y1 - 0.02, H.y1 + t, -H.z, H.z, M.CLAD, 0.01); cutEdge(H.x0, H.x1, H.y1, H.y1 + t, H.z);
     fix.bb(H.x0, D.x0, H.y0 - t, H.y0, -H.z, H.z, M.CLAD, 0.02); cutEdge(H.x0, D.x0, H.y0 - t, H.y0, H.z);
-    fix.bb(H.x0, H.x1, H.y0, H.y1, -H.z - t, -H.z, M.CLAD, 0.02);
+    fix.bb(H.x0, H.x1 + t, H.y0 - t, H.y1 + t, -H.z - t, -H.z + 0.03, M.CLAD, 0.01);
     fix.bb(H.x1, H.x1 + t, H.y0 - t, H.y1 + t, -H.z, H.z, M.CLAD, 0.02); cutEdge(H.x1, H.x1 + t, H.y0, H.y1, H.z);
     // turning fillet inside the elbow
     fix.box([H.x1 - 0.5, H.y1 - 0.55, 0], [0.9, 0.02, H.z - 0.02], M.GALV, [norm([1, -1, 0]), norm([1, 1, 0]), [0, 0, 1]], 0.005);
@@ -242,7 +242,7 @@ export function buildScene() {
       fix.lathe([[0.78, 0.0], [0.78, 0.25], [0.83, 0.25], [0.83, 0.1], [0.8, 0.0]], 0, TAU, M.GALV, -1, 28, (x, r, a) => [fx + x, y + r * Math.cos(a), z + r * Math.sin(a)]);
     }
     // duct and plenum walls
-    const duct = (y0, y1) => { fix.bb(D.x0 - t, D.x0, y0, y1, -D.z, D.z, M.CLAD, 0.02); fix.bb(D.x1, D.x1 + t, y0, y1, -D.z, D.z, M.CLAD, 0.02); fix.bb(D.x0 - t, D.x1 + t, y0, y1, -D.z - t, -D.z, M.CLAD, 0.02); cutEdge(D.x0 - t, D.x0, y0, y1, D.z); cutEdge(D.x1, D.x1 + t, y0, y1, D.z); };
+    const duct = (y0, y1) => { fix.bb(D.x0 - t, D.x0, y0, y1, -D.z, D.z, M.CLAD, 0.02); fix.bb(D.x1, D.x1 + t, y0, y1, -D.z, D.z, M.CLAD, 0.02); fix.bb(D.x0 - t, D.x1 + t, y0, y1 + 0.05, -D.z - t, -D.z + 0.03, M.CLAD, 0.01); cutEdge(D.x0 - t, D.x0, y0, y1, D.z); cutEdge(D.x1, D.x1 + t, y0, y1, D.z); };
     duct(1.95, H.y0);
     for (let k = 0; k < 4; k++) { const x = D.x0 + 0.32 + k * 0.52; fix.bb(x - 0.07, x + 0.07, 3.3, 5.6, -D.z + 0.02, D.z - 0.05, M.GALV, 0.06); }
     for (const y of [2.3, 6.05]) for (const x of [D.x0 - t - 0.05, D.x1 + t + 0.05]) fix.bb(x - 0.06, x + 0.06, y - 0.06, y + 0.06, -D.z - 0.1, D.z, M.STEEL, 0.01);

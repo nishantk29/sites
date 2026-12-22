@@ -3,7 +3,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '../../../..');
 const { webkit } = createRequire(path.join(root, 'package.json'))('playwright');
-export const SIZE = { wide: [1600, 900], tall: [896, 1120] };
+export const SIZE = { wide: [1440, 810], tall: [896, 1120] };
 const FF = process.env.FFMPEG || 'ffmpeg', TYPES = { '.html': 'text/html', '.js': 'text/javascript' };
 let sink = null;
 const srv = http.createServer((q, r) => {
@@ -25,7 +25,7 @@ if (mode === 'still') {
   for (const t of ts.split(',').map(Number)) { const name = `${out}${t}.png`; sink = async (d) => { const f = ff(['-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${F.w}x${F.h}`, '-i', '-', '-vf', 'vflip', '-frames:v', '1', '-pix_fmt', 'rgb24', name]); f.stdin.end(d); await f.done; }; const ms = await F.frame(t, +spp, JSON.parse(process.env.OPT || '{}')); console.log(name, Math.round(ms), 'ms'); }
   await F.close();
 } else if (mode === 'film') {
-  const [spp, dir, from, to] = a, F = await open(view); fs.mkdirSync(dir, { recursive: true }); const { DUR, FPS } = await F.p.evaluate(() => ({ DUR: window.film.shots.DUR, FPS: window.film.shots.FPS })); const t0 = Date.now();
+  const [spp, dir, from, to] = a, F = await open(view, +process.env.SCALE || 1); fs.mkdirSync(dir, { recursive: true }); const { DUR, FPS } = await F.p.evaluate(() => ({ DUR: window.film.shots.DUR, FPS: window.film.shots.FPS })); const t0 = Date.now();
   for (let s = +from || 0; s < (+to || DUR); s++) { // a chunk per second, so a stop half way loses little
     const name = path.join(dir, `${view}-${String(s).padStart(2, '0')}.mkv`); if (fs.existsSync(name)) continue; const f = ff(['-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${F.w}x${F.h}`, '-r', String(FPS), '-i', '-', '-vf', 'vflip', '-c:v', 'libx264', '-preset', 'veryfast', '-qp', '6', '-pix_fmt', 'yuv444p', '-f', 'matroska', name + '.part']);
     sink = (d) => new Promise((r) => f.stdin.write(d, r)); for (let i = 0; i < FPS; i++) await F.frame(s + i / FPS, +spp); f.stdin.end(); await f.done; fs.renameSync(name + '.part', name); console.log(name, ((Date.now() - t0) / 60000).toFixed(1), 'min');

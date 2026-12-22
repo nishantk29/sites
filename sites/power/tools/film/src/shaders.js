@@ -93,7 +93,7 @@ Mat material(int id, vec3 p, vec3 n, float dist){ // p, n in the body's own fram
   float r = length(p.yz), th = atan(p.z, p.y); float g = fbm(p*1.7), fine = noise(p*38.), lod = exp(-dist*.05);
   float ring = noise(vec3(p.x*150., r*150., th*3.)), axial = noise(vec3(p.x*4., th*r*170., r*40.));
   if(id==1){ m.alb = vec3(.50,.53,.52)*(.86+.22*g); m.rough = .34+.16*g; m.coat = 1.; float streak = smoothstep(.62,.8,noise(vec3(p.x*7., th*1.2, 3.)))*.12; m.alb *= 1.-streak; }
-  else if(id==2){ m.alb = vec3(.30,.024,.016)*(.78+.42*g)*(.9+.2*fine); m.rough = .38; m.coat = 1.; }
+  else if(id==2){ m.alb = vec3(.24,.022,.016)*(.78+.42*g)*(.9+.2*fine); m.rough = .38; m.coat = 1.; }
   else if(id==3){ m.alb = vec3(.55,.55,.54)*(.8+.3*ring*lod); m.metal = 1.; m.rough = .34+.1*g; }
   else if(id==4){ m.alb = vec3(.70,.72,.74); m.metal = 1.; m.rough = .20+.10*axial*lod+.06*g; }
   else if(id==5){ m.alb = vec3(.56,.58,.60); m.metal = 1.; m.rough = .30+.08*g; }
@@ -112,7 +112,7 @@ Mat material(int id, vec3 p, vec3 n, float dist){ // p, n in the body's own fram
   else if(id==18){ m.alb = vec3(.20,.085,.055); m.rough = .16; m.coat = 1.; }
   else if(id==19){ m.alb = vec3(.36,.355,.34)*(.7+.5*fbm(p*2.3)); m.rough = .85; }
   else if(id==20){ float c = abs(n.x)>.5? p.z : p.x; float w = sin(c*TAU*3.6); m.alb = vec3(.42,.45,.46)*(.88+.18*g); m.rough = .42; m.coat = .7; if(abs(n.y)<.3){ vec3 t = abs(n.x)>.5? vec3(0,0,1):vec3(1,0,0); m.n = normalize(n + t*w*.34*lod); } }
-  else if(id==21){ m.alb = mix(vec3(.42,.36,.31), vec3(.30,.27,.33), smoothstep(.4,.7,noise(p*2.1))); m.metal = 1.; m.rough = .42+.14*g; float T = uHeat*(.36 - .03*max(p.x-6.4,0.) - .05*max(p.y-1.5,0.)); if(p.x<6.4) T = uHeat*(.62-(p.x-4.)*.16); m.emi = heatCol(clamp(T,0.,1.))*.45; }
+  else if(id==21){ m.alb = mix(vec3(.30,.25,.21), vec3(.22,.19,.21), smoothstep(.4,.7,noise(p*2.1))); m.metal = 1.; m.rough = .42+.14*g; float T = uHeat*(.36 - .03*max(p.x-6.4,0.) - .05*max(p.y-1.5,0.)); if(p.x<6.4) T = uHeat*(.62-(p.x-4.)*.16); m.emi = heatCol(clamp(T,0.,1.))*.45; }
   else if(id==22){ m.alb = vec3(.05); m.rough = .5; }
   else if(id==23){ m.alb = vec3(.09,.10,.11); m.rough = .5; }
   else if(id==24){ m.alb = vec3(.70,.44,.05)*(.9+.15*g); m.rough = .34; m.coat = 1.; }
@@ -141,7 +141,7 @@ vec3 fireAt(vec3 p){
 vec3 marchFire(vec3 ro, vec3 rd, float tmax, float j){
   if(uHeat<=0. && uFlame<=0. && uAir<=2.) return vec3(0.); vec3 inv = 1./(rd+1e-7), e = vec3(0.);
   // the ring of cans and the annulus
-  { vec3 a = (vec3(-2.7,-2.3,-2.3)-ro)*inv, b = (vec3(9.5,2.3,2.3)-ro)*inv, mn = min(a,b), mx = max(a,b); float t0 = max(max(mn.x,mn.y),max(mn.z,0.)), t1 = min(min(mx.x,mx.y),min(mx.z,tmax)); if(t1>t0){ const int N = 11; float dt = (t1-t0)/float(N); for(int i=0;i<N;i++) e += fireAt(ro+rd*(t0+dt*(float(i)+j)))*dt; } }
+  { vec3 a = (uFlame<=0.&&uHeat<=0. ? vec3(-2.7,-1.34,-1.34)-ro : vec3(-2.7,-2.3,-2.3)-ro)*inv, b = (uFlame<=0.&&uHeat<=0. ? vec3(1.55,1.34,1.34)-ro : vec3(9.5,2.3,2.3)-ro)*inv, mn = min(a,b), mx = max(a,b); float t0 = max(max(mn.x,mn.y),max(mn.z,0.)), t1 = min(min(mx.x,mx.y),min(mx.z,tmax)); if(t1>t0){ const int N = 9; float dt = (t1-t0)/float(N); for(int i=0;i<N;i++) e += fireAt(ro+rd*(t0+dt*(float(i)+j)))*dt; } }
   { vec3 a = (vec3(9.5,-2.2,-2.)-ro)*inv, b = (vec3(12.3,12.9,2.)-ro)*inv, mn = min(a,b), mx = max(a,b); float t0 = max(max(mn.x,mn.y),max(mn.z,0.)), t1 = min(min(mx.x,mx.y),min(mx.z,tmax)); if(t1>t0){ const int N = 5; float dt = (t1-t0)/float(N); for(int i=0;i<N;i++) e += fireAt(ro+rd*(t0+dt*(float(i)+j)))*dt; } }
   return e; }
 
@@ -175,14 +175,14 @@ void main(){
   vec2 ndc = (gl_FragCoord.xy + jit)/res*2.-1.; vec3 rd = normalize(camZ + camX*ndc.x + camY*ndc.y), ro = camP;
   vec4 g0 = texelFetch(gPos, px, 0), g1 = texelFetch(gNor, px, 0); int id = int(g0.w+.5); float T; vec3 col; bool surf = true; vec3 P, N; Mat m; int body = 0;
   if(id>0){ P = g0.xyz; vec3 dv = P-ro; T = length(dv); rd = dv/T; N = g1.xyz; body = int(g1.w+.5); vec3 p = P, n = N; if(body==1){ p = toRot(P); n = toRot(N); } else if(body==2) p = P-covOff; m = material(id, p, n, T); N = body==1? fromRot(m.n) : m.n; if(dot(N,rd)>0.) N = -N; }
-  else if(rd.y<-.0005 && (T=(FLOORY-ro.y)/rd.y)<44./max(-rd.z,.05)*1.0 && ro.z+rd.z*T>-46.){ P = ro+rd*T; N = vec3(0,1,0); m.alb = ground(P); m.metal = 0.; m.rough = mix(.72,.50,smoothstep(.52,.7,fbm(vec3(P.xz*.33,5.)))); m.emi = vec3(0.); m.coat = 0.; m.n = N; }
+  else if(rd.y<-.0005 && (T=(FLOORY-ro.y)/rd.y)<44./max(-rd.z,.05)*1.0 && ro.z+rd.z*T>-46.){ P = ro+rd*T; N = vec3(0,1,0); m.alb = ground(P); m.metal = 0.; m.rough = mix(.86,.70,smoothstep(.52,.7,fbm(vec3(P.xz*.33,5.)))); m.emi = vec3(0.); m.coat = 0.; m.n = N; }
   else { surf = false; T = 400.; }
 
   if(surf){
     vec3 V = -rd, F0 = mix(vec3(.04), m.alb, m.metal); float NoV = max(dot(N,V),.02), a = max(m.rough*m.rough,.004); vec3 Po = P + N*(.0025+T*.00012);
     col = m.emi;
     // one light per sample: the big soft key, the low sun, or the fire
-    float w = rnd(0); bool hotNear = uFlame>0. && P.x>-3. && P.x<14.; float pk = hotNear? .55 : .72, ps = hotNear? .2 : .28; vec3 diff = m.alb*(1.-m.metal)/PI; float metDiff = m.metal*.0; vec3 L; vec3 Li = vec3(0.); float md = 80.;
+    float w = rnd(0); bool hotNear = uHeat+uFlame>0. && P.x>.8 && P.x<9.6 && length(P.yz)<3.4; float sunny = dot(N,sunDir); float pk = sunny>0. ? .5 : 1., ps = 1.-pk; if(dot(N,keyDir)<-.42){ pk = sunny>0.? .06 : 1.; ps = 1.-pk; } if(hotNear){ pk *= .68; ps *= .68; } vec3 diff = m.alb*(1.-m.metal)/PI; float metDiff = m.metal*.0; vec3 L; vec3 Li = vec3(0.); float md = 80.;
     bool specToo = false;
     if(w<pk){ vec2 u = vec2(rnd(1),rnd(2)); float ph = u.x*TAU, s = sqrt(u.y)*.42; L = normalize(keyDir + onb(keyDir, vec3(cos(ph)*s, sin(ph)*s, 0.))); Li = KEY*PI*.62/pk; }
     else if(w<pk+ps){ vec2 u = vec2(rnd(1),rnd(2)); float ph = u.x*TAU, s = sqrt(u.y)*.035; L = normalize(sunDir + onb(sunDir, vec3(cos(ph)*s, sin(ph)*s, 0.))); Li = SUN*PI*.8/ps; specToo = true; }
@@ -236,5 +236,5 @@ vec3 agx(vec3 v){ const mat3 A = mat3(.842479062253094,.0423282422610123,.042375
   v = A*v; v = clamp(log2(max(v,1e-6)), -12.47393, 4.026069); v = (v+12.47393)/(4.026069+12.47393); vec3 x2=v*v, x4=x2*x2; v = 15.5*x4*x2 - 40.14*x4*v + 31.96*x4 - 6.868*x2*v + .4298*x2 + .1191*v - .00232;
   float l = dot(v, vec3(.2126,.7152,.0722)); v = pow(max(v,0.), vec3(1.38)); l = dot(v, vec3(.2126,.7152,.0722)); v = l + 1.22*(v-l); const mat3 B = mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116); return clamp(B*v,0.,1.); }
 void main(){ vec2 uv = gl_FragCoord.xy/res; // heat shimmer above the stack mouth
-  vec2 d = vec2(0.); if(uHeat>0.){ vec4 a = vp*vec4(10.9,12.9,0.,1.), b = vp*vec4(12.6,19.,0.,1.); if(a.w>0.&&b.w>0.){ vec2 p = a.xy/a.w*.5+.5, q = b.xy/b.w*.5+.5; vec2 e = q-p; float h = clamp(dot(uv-p,e)/max(dot(e,e),1e-5),0.,1.4); float w = .10/ max(a.w*.05,.3); float m = smoothstep(w*(1.+h), 0., length((uv-p-e*h)*vec2(res.x/res.y,1.)))*smoothstep(0.,.08,h)*smoothstep(1.4,.5,h); vec2 k = uv*vec2(res.x/res.y,1.)*a.w*1.6; d = (vec2(noise(k*vec2(1.6,1.)-vec2(0.,time*5.)), noise(k*vec2(1.6,1.)+vec2(9.,-time*5.)))-.5)*m*.011*uHeat; } }
+  vec2 d = vec2(0.); if(uHeat>0.){ vec4 a = vp*vec4(11.2,14.1,0.,1.), b = vp*vec4(12.9,20.,0.,1.); if(a.w>0.&&b.w>0.){ vec2 p = a.xy/a.w*.5+.5, q = b.xy/b.w*.5+.5; vec2 e = q-p; float h = clamp(dot(uv-p,e)/max(dot(e,e),1e-5),0.,1.4); float w = .10/ max(a.w*.05,.3); float m = smoothstep(w*(1.+h), 0., length((uv-p-e*h)*vec2(res.x/res.y,1.)))*smoothstep(0.,.08,h)*smoothstep(1.4,.5,h); vec2 k = uv*vec2(res.x/res.y,1.)*a.w*1.6; d = (vec2(noise(k*vec2(1.6,1.)-vec2(0.,time*5.)), noise(k*vec2(1.6,1.)+vec2(9.,-time*5.)))-.5)*m*.011*uHeat; } }
   vec3 c = texture(t, uv+d).rgb; c += texture(bl, uv+d).rgb*.075; vec2 q = uv-.5; c *= 1.-vig*dot(q,q)*1.5; c = agx(c*expo); c = pow(c, vec3(1.0)); c += (hash(gl_FragCoord.xy+time)-.5)/255.; o = vec4(c,1.); }`;

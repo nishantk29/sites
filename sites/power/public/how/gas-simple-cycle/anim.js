@@ -1,225 +1,128 @@
-// How a gas peaker works: steps the isometric figure through air in, squeeze, burn, spin, power and exhaust.
-// The static art was drawn with the anatomy kit; this script only moves things: blade rows, the generator's field,
-// the flame and the particles, all projected with the figure's own camera (the JSON beside the SVG).
-// Self-contained on purpose (each technology page owns its own script). Plays through once on load, then stops;
-// under prefers-reduced-motion nothing moves and the step buttons change the figure instead.
+// How a gas peaker works: plays the film of the machine, six steps in one shot.
+// The film is rendered offline (sites/power/tools/film). This script picks the wide or the phone cut, keeps the caption,
+// the step buttons and the part names in time with it, and stops at the end. Someone who asked for less motion or less
+// data gets one still per step from the same buttons, and nothing plays or downloads until they press Play.
 (function () {
   'use strict';
-  var NS = 'http://www.w3.org/2000/svg';
-  var STEP_MS = 4500, HOLD_MS = 5000, SPIN = 5;
-
-  var svg = document.getElementById('sc-svg');
-  var geomEl = document.getElementById('sc-geom');
-  if (!svg || !geomEl || !window.JSON) return;
-  var G = JSON.parse(geomEl.textContent);
-  var steps = [].slice.call(document.querySelectorAll('#sc-steps > li'));
+  var DIR = '/how/gas-simple-cycle/film/';
+  var video = document.getElementById('sc-video'), still = document.getElementById('sc-still'), layer = document.getElementById('sc-labels');
+  if (!video || !still || !layer) return;
+  var steps = [].slice.call(document.querySelectorAll('#sc-steps > li')), N = steps.length;
   var buttons = steps.map(function (li) { return li.querySelector('button'); });
-  var nowN = document.getElementById('sc-now-n'), nowT = document.getElementById('sc-now-t'), nowC = document.getElementById('sc-now-c');
-  var live = document.getElementById('sc-now');
+  var nowN = document.getElementById('sc-now-n'), nowT = document.getElementById('sc-now-t'), nowC = document.getElementById('sc-now-c'), live = document.getElementById('sc-now');
   var playBtn = document.getElementById('sc-play');
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var N = steps.length;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saver = !!(navigator.connection && navigator.connection.saveData) || window.matchMedia('(prefers-reduced-data: reduce)').matches;
+  var phone = window.matchMedia('(max-width: 700px)');
+  var quiet = reduced || saver;
 
-  // the camera: the projection is affine, so a world point is o + x*ex + y*ey + z*ez on screen
-  var B = G.basis, o = B.o;
-  var ex = [B.ex[0] - o[0], B.ex[1] - o[1]], ey = [B.ey[0] - o[0], B.ey[1] - o[1]], ez = [B.ez[0] - o[0], B.ez[1] - o[1]];
-  function at(x, y, z) { return [o[0] + x * ex[0] + y * ey[0] + z * ez[0], o[1] + x * ex[1] + y * ey[1] + z * ez[1]]; }
-  function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); parent.appendChild(e); return e; }
-  function f1(v) { return Math.round(v * 10) / 10; }
-  var AX = G.AX;
-
-  // Flows: world polylines resampled every 3 units. reach[k] is the knot the particles get to by step k.
-  function resample(knots) {
-    var pts = [];
-    for (var i = 0; i < knots.length - 1; i++) {
-      var a = knots[i].p, b = knots[i + 1].p;
-      var len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(1, Math.round(len / 3));
-      for (var j = 0; j < n; j++) {
-        var t = j / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, z = a[2] + (b[2] - a[2]) * t;
-        pts.push({ x: x, s: at(x, y, z), knot: i, hide: knots[i].h });
-      }
-    }
-    var e = knots[knots.length - 1].p;
-    pts.push({ x: e[0], s: at(e[0], e[1], e[2]), knot: knots.length - 1, hide: knots[knots.length - 1].h });
-    return pts;
+  var step = 1, playing = false, stopAt = 0, raf = 0, showing = 'still', track = null, labels = [];
+  var LEN = 4, STOP = [2.6, 7.4, 11.2, 14.6, 19.4, 23.9]; // seconds a step lasts, and the moment in each that shows it best
+  function cut() { return phone.matches ? 'tall' : 'wide'; }
+  function load() { // the video's own controls and sources are for people without script
+    if (video.dataset.cut === cut()) return;
+    var t = video.currentTime || 0;
+    video.dataset.cut = cut(); video.src = DIR + cut() + '.mp4'; video.poster = DIR + cut() + '-1.jpg';
+    if (t) video.currentTime = t;
   }
-  var flows = [
-    { knots: G.flows.air, count: 34, from: 1, reach: { 1: 3, 2: 4, 3: 5, 4: 99 }, speed: 60,
-      pace: function (p) { return p.x < -150 ? 1 : p.x < -40 ? 0.55 : p.x < 20 ? 0.6 : 1.5; },
-      cls: function (p) { return step >= 3 && p.x > -24 ? 'hot' : 'air'; } },
-    { knots: G.flows.fuel, count: 8, from: 3, reach: { 3: 99 }, speed: 40, pace: function () { return 1; }, cls: function () { return 'fuel'; } }
-  ];
-  G.flows.power.forEach(function (w) { flows.push({ knots: w, count: 5, from: 5, reach: { 5: 99 }, speed: 70, pace: function () { return 1; }, cls: function () { return 'power'; } }); });
-  var dotsLayer = document.getElementById('sc-dots');
-  flows.forEach(function (f) {
-    f.pts = resample(f.knots);
-    f.dots = [];
-    for (var i = 0; i < f.count; i++) f.dots.push({ el: el('circle', 'sc-dot', dotsLayer), d: 0, cls: '' });
-    f.dots.forEach(function (d) { d.el.setAttribute('r', '4.5'); });
-  });
-  function reachIndex(f) {
-    var r = 0;
-    for (var k = step; k >= 1; k--) if (f.reach[k]) { r = f.reach[k]; break; }
-    if (r >= 99) return f.pts.length - 1;
-    for (var i = 0; i < f.pts.length; i++) if (f.pts[i].knot >= r) return i;
-    return f.pts.length - 1;
-  }
+  function show(what) { showing = what; still.hidden = what !== 'still'; video.hidden = what === 'still'; }
 
-  // Blade rows, seen through the open top: each blade is a radial line in the plane x = row.x.
-  var BLADES = 10;
-  var bladeLayer = document.getElementById('sc-blades');
-  var rows = G.rows.map(function (row) {
-    var lines = [];
-    for (var i = 0; i < BLADES; i++) lines.push(el('line', 'gx-blade', bladeLayer));
-    return { row: row, lines: lines, phase: row.x * 0.07 };
-  });
-  // the generator's field: two poles turning in the end window
-  var field = document.getElementById('sc-field');
-  var poleN = el('path', 'gx-pole gx-pole--n', field), poleS = el('path', 'gx-pole gx-pole--s', field);
-  // the flame: tongues in the open combustor
-  var flameLayer = document.getElementById('sc-flames');
-  var flames = G.flames.map(function (fl, i) { return { fl: fl, outer: el('path', 'gx-flame', flameLayer), core: el('path', 'gx-flame gx-flame--core', flameLayer), seed: i * 1.7 }; });
-  var parts = [].slice.call(svg.querySelectorAll('[data-part]'));
-
-  var step = N, angle = 0.3, omega = 0, playing = false, last = 0, stepAt = 0, raf = 0, clock = 0;
-
-  function ringPoint(x, r, a) { return at(x, r * Math.cos(a), AX + r * Math.sin(a)); }
-  function drawRotors() {
-    rows.forEach(function (R) {
-      var on = R.row.part && onParts.indexOf(R.row.part) >= 0;
-      R.lines.forEach(function (l, i) {
-        var a = angle + R.phase + i * 2 * Math.PI / BLADES;
-        var s = Math.sin(a);
-        if (s < -0.15) { l.style.display = 'none'; return; }
-        l.style.display = '';
-        var p = ringPoint(R.row.x, R.row.hub, a), q = ringPoint(R.row.x, R.row.tip, a);
-        l.setAttribute('x1', f1(p[0])); l.setAttribute('y1', f1(p[1])); l.setAttribute('x2', f1(q[0])); l.setAttribute('y2', f1(q[1]));
-        l.setAttribute('class', 'gx-blade' + (Math.cos(a) < 0 ? ' sc-back' : '') + (on ? ' sc-on' : ''));
-      });
-    });
-    var g = G.gen, r = g.r;
-    function lobe(a0) {
-      var pts = [];
-      for (var i = 0; i <= 8; i++) { var a = a0 - 0.55 + 1.1 * i / 8; pts.push(ringPoint(g.x, r * 0.92, a)); }
-      pts.push(ringPoint(g.x, 3, a0 + 0.9)); pts.push(ringPoint(g.x, 3, a0 - 0.9));
-      return 'M' + pts.map(function (p) { return f1(p[0]) + ' ' + f1(p[1]); }).join('L') + 'Z';
-    }
-    poleN.setAttribute('d', lobe(angle));
-    poleS.setAttribute('d', lobe(angle + Math.PI));
-  }
-
-  function drawFlames(burning) {
-    flames.forEach(function (F) {
-      // the flame grows from nothing when the burners light and breathes slowly while they burn
-      F.lit = F.lit || 0;
-      F.lit = reduced || !playing ? (burning ? 1 : 0) : F.lit + ((burning ? 1 : 0) - F.lit) * 0.06;
-      if (F.lit < 0.03) { F.outer.style.display = F.core.style.display = 'none'; return; }
-      F.outer.style.display = F.core.style.display = '';
-      var flick = F.lit * (reduced ? 1 : 0.92 + 0.08 * Math.sin(clock * 5.3 + F.seed) * Math.sin(clock * 2.1 + F.seed));
-      function tongue(scale) {
-        var x = F.fl.x, base = AX + F.fl.r - 6, h = 26 * scale * flick, w = 7 * scale;
-        var p = [at(x - w, 0, base), at(x - w * 0.8, 0, base + h * 0.55), at(x + w * 0.2, 0, base + h), at(x + w * 0.6, 0, base + h * 0.4), at(x + w, 0, base)];
-        return 'M' + f1(p[0][0]) + ' ' + f1(p[0][1]) + 'Q' + f1(p[1][0]) + ' ' + f1(p[1][1]) + ' ' + f1(p[2][0]) + ' ' + f1(p[2][1]) +
-          'Q' + f1(p[3][0]) + ' ' + f1(p[3][1]) + ' ' + f1(p[4][0]) + ' ' + f1(p[4][1]) + 'Z';
-      }
-      F.outer.setAttribute('d', tongue(1));
-      F.core.setAttribute('d', tongue(0.5));
-    });
-  }
-
-  function placeDot(f, dot, idx) {
-    var p = f.pts[Math.max(0, Math.min(f.pts.length - 1, idx))];
-    if (p.hide) { dot.el.style.display = 'none'; return; }
-    dot.el.style.display = '';
-    dot.el.setAttribute('cx', f1(p.s[0])); dot.el.setAttribute('cy', f1(p.s[1]));
-    var c = f.cls(p);
-    if (c !== dot.cls) { dot.cls = c; dot.el.setAttribute('class', 'sc-dot sc-dot--' + c); }
-  }
-  function spreadDots() {
-    flows.forEach(function (f) {
-      var on = step >= f.from, end = reachIndex(f);
-      f.dots.forEach(function (dot, i) {
-        dot.d = end * (i + 0.5) / f.count;
-        if (!on) { dot.el.style.display = 'none'; return; }
-        placeDot(f, dot, Math.round(dot.d));
-      });
-    });
-  }
-  function moveDots(dt) {
-    flows.forEach(function (f) {
-      if (step < f.from) return;
-      var end = reachIndex(f);
-      f.dots.forEach(function (dot) {
-        var p = f.pts[Math.min(f.pts.length - 1, Math.round(dot.d))];
-        dot.d += f.speed * f.pace(p) * dt / 3 * 3;
-        if (dot.d > end) dot.d -= end;
-        placeDot(f, dot, Math.round(dot.d));
-      });
-    });
-  }
-
-  var onParts = [];
-  function show(k, announce) {
-    step = Math.max(1, Math.min(N, k));
-    var li = steps[step - 1];
-    onParts = (li.getAttribute('data-parts') || '').split(' ');
-    parts.forEach(function (e) { e.classList.toggle('sc-on', onParts.indexOf(e.getAttribute('data-part')) >= 0); });
-    buttons.forEach(function (b, i) { if (i === step - 1) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  function caption(k, announce) {
+    step = k;
+    var li = steps[k - 1];
+    buttons.forEach(function (b, i) { if (i === k - 1) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     live.setAttribute('aria-live', announce ? 'polite' : 'off');
-    nowN.textContent = 'Step ' + step + ' of ' + N;
+    nowN.textContent = 'Step ' + k + ' of ' + N;
     nowT.textContent = li.querySelector('.sc-step__t').textContent;
     nowC.textContent = li.querySelector('.sc-step__c').textContent;
-    spreadDots();
-    drawRotors();
-    drawFlames(step >= 3);
+  }
+  function progress(t) { buttons.forEach(function (b, i) { b.style.setProperty('--p', Math.max(0, Math.min(1, t / LEN - i)).toFixed(3)); }); }
+
+  // part names: each has a list of positions, ten a second, in thousandths of the frame
+  function build() {
+    layer.textContent = ''; labels = [];
+    if (!track) return;
+    track[cut()].forEach(function (l) {
+      var el = document.createElement('div'), s = document.createElement('span');
+      el.className = 'sc-label'; s.textContent = l.name; el.appendChild(s); layer.appendChild(el); labels.push({ el: el, l: l });
+    });
+  }
+  function place(t) {
+    var w = layer.clientWidth, h = layer.clientHeight;
+    labels.forEach(function (o) {
+      var l = o.l, f = (t - l.t0) * 10, i = Math.floor(f), n = l.at.length / 2, on = f >= 0 && f <= n - 1 + 0.5;
+      if (on) {
+        i = Math.max(0, Math.min(n - 2, i)); f = Math.max(0, Math.min(1, f - i));
+        var x = l.at[i * 2] + (l.at[i * 2 + 2] - l.at[i * 2]) * f, y = l.at[i * 2 + 1] + (l.at[i * 2 + 3] - l.at[i * 2 + 1]) * f;
+        on = x > 25 && x < 975 && y > 90 && y < 985;
+        o.el.classList.toggle('is-left', x > 720);
+        o.el.style.transform = 'translate(' + (x * w / 1000).toFixed(1) + 'px,' + (y * h / 1000).toFixed(1) + 'px)';
+      }
+      o.el.classList.toggle('is-on', on);
+    });
   }
 
   function setPlaying(on) {
     playing = on;
     playBtn.textContent = on ? 'Pause' : 'Play';
-    playBtn.setAttribute('aria-label', on ? 'Pause animation' : 'Play animation');
-    if (on) { last = 0; stepAt = 0; if (!raf) raf = requestAnimationFrame(frame); }
+    playBtn.setAttribute('aria-label', on ? 'Pause the film' : 'Play the film');
+    if (!on) { video.pause(); return; }
+    load(); show('video');
+    var p = video.play(); if (p) p.catch(function () { if (playing) setPlaying(false); });
+    if (!raf) raf = requestAnimationFrame(tick);
   }
-
-  function frame(t) {
+  function tick() {
     raf = 0;
-    if (!playing) return;
-    var dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
-    last = t; clock += dt; stepAt += dt * 1000;
-    if (stepAt >= (step === N ? HOLD_MS : STEP_MS)) {
-      stepAt = 0;
-      if (step === N) { setPlaying(false); return; }
-      show(step + 1, false);
+    var t = video.currentTime;
+    if (showing === 'video') {
+      var k = Math.min(N, Math.floor(t / LEN + 0.001) + 1);
+      if (k !== step && !video.seeking) caption(k, false);
+      progress(t); place(t);
     }
-    var target = step >= 2 ? SPIN : 0.5; // the shaft barely turns until the compressor step
-    omega += (target - omega) * Math.min(1, dt * 1.5);
-    angle += omega * dt;
-    drawRotors();
-    drawFlames(step >= 3);
-    moveDots(dt);
-    raf = requestAnimationFrame(frame);
+    if (!playing) return;
+    if (video.ended || (stopAt && t >= stopAt && !video.seeking)) { stopAt = 0; setPlaying(false); return; } // it stops by itself
+    raf = requestAnimationFrame(tick);
   }
+  function go(k) { // jump to a step: play its part of the film and stop on it, or show its still
+    k = Math.max(1, Math.min(N, k));
+    caption(k, true);
+    if (quiet) { setPlaying(false); show('still'); still.src = DIR + cut() + '-' + k + '.jpg'; progress(k * LEN); place(STOP[k - 1]); return; }
+    load(); show('video'); stopAt = STOP[k - 1]; video.currentTime = (k - 1) * LEN + 0.02; setPlaying(true);
+  }
+  function fromStart() { stopAt = 0; caption(1, false); load(); show('video'); video.currentTime = 0; setPlaying(true); }
 
+  video.controls = false; video.removeAttribute('controls');
+  while (video.firstChild) video.removeChild(video.firstChild);
   document.getElementById('sc-ctrl').hidden = false;
-  buttons.forEach(function (b, i) {
-    b.disabled = false;
-    b.addEventListener('click', function () { setPlaying(false); show(i + 1, true); });
-  });
-  document.getElementById('sc-prev').addEventListener('click', function () { setPlaying(false); show(step - 1, true); });
-  document.getElementById('sc-next').addEventListener('click', function () { setPlaying(false); show(step + 1, true); });
-  document.getElementById('sc-replay').addEventListener('click', function () { show(1, reduced); if (!reduced) setPlaying(true); });
-  playBtn.addEventListener('click', function () {
+  buttons.forEach(function (b, i) { b.disabled = false; b.addEventListener('click', function () { go(i + 1); }); });
+  document.getElementById('sc-prev').addEventListener('click', function () { go(step - 1); });
+  document.getElementById('sc-next').addEventListener('click', function () { go(step + 1); });
+  document.getElementById('sc-replay').addEventListener('click', fromStart);
+  function toggle() {
     if (playing) { setPlaying(false); return; }
-    if (step === N) show(1, false);
+    stopAt = 0;
+    if (showing === 'still') { load(); video.currentTime = step === N ? 0 : (step - 1) * LEN; }
+    else if (video.ended || video.currentTime > LEN * N - 0.2) { fromStart(); return; }
     setPlaying(true);
+  }
+  playBtn.addEventListener('click', toggle);
+  video.addEventListener('click', toggle);
+  video.addEventListener('seeked', function () { if (!raf) raf = requestAnimationFrame(tick); });
+  document.querySelector('.sc-stage').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(step + 1); else if (e.key === 'ArrowLeft') go(step - 1);
   });
-  svg.closest('.sc-stage').addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { setPlaying(false); show(step + 1, true); }
-    else if (e.key === 'ArrowLeft') { setPlaying(false); show(step - 1, true); }
-  });
-  // stop when the figure scrolls out of view, so a long page does not keep a loop running
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!es[0].isIntersecting && playing) setPlaying(false); }).observe(svg);
+  phone.addEventListener('change', function () { build(); if (showing === 'still') { still.src = DIR + cut() + '-' + step + '.jpg'; place(STOP[step - 1]); } else { var was = playing; load(); if (was) setPlaying(true); } });
+  addEventListener('resize', function () { place(showing === 'still' ? STOP[step - 1] : video.currentTime); });
 
-  if (reduced) { document.querySelector('.sc').classList.add('sc-reduced'); show(N, false); }
-  else { show(1, false); setPlaying(true); }
+  fetch(DIR + 'labels.json').then(function (r) { return r.json(); }).then(function (d) { track = d; build(); place(showing === 'still' ? STOP[step - 1] : video.currentTime); }).catch(function () {});
+
+  caption(1, false); show('still'); still.src = DIR + cut() + '-1.jpg'; setPlaying(false);
+  if (quiet) { progress(LEN); return; }
+  // play once when the film is on screen, and pause when it is scrolled away
+  var started = false;
+  if (!('IntersectionObserver' in window)) { fromStart(); return; }
+  new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { if (!started) { started = true; fromStart(); } }
+    else if (playing) setPlaying(false);
+  }, { threshold: 0.35 }).observe(document.getElementById('sc-film'));
 })();
