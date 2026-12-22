@@ -7,6 +7,8 @@
 - Real ground from elevation data, hills about five times their true height (say so on the page). The mist fills the real valleys and drops with
   the hour: top about 245 m at 7:00, 240 at 9:00, 228 at 9:15, 212 at 10:00, gone by 11:00, with a thick patch at Telnitz around 9:00.
   Soult's men start under it at Puntowitz and climb out of it.
+- The art leads: at each chapter the camera is low and close, and looks into the low sun wherever the ground allows (the shots are in `main.js`).
+  The sun is painted lower and bolder than it stood, and figures are many times life size, so the ranks read as troops and not as map marks.
 - Headline font: Prata (OFL, in `public/fonts`), one weight. Literata for reading.
 
 ## How it fits together
@@ -38,3 +40,5 @@ A real phone, Safari, Firefox, and the frame rate on a real graphics chip.
 - Art: https://collections.louvre.fr/en/ark:/53355/cl020009499 (Bagetti, for Napoleon), https://collections.louvre.fr/en/ark:/53355/cl020212309 (Fort,
   Austerlitz at four in the evening), and the French defence ministry's page on how the views were made:
   https://www.memoiredeshommes.defense.gouv.fr/musees-collections-mecenat-2/collection-du-ministre/technique-de-realisation--regles-et-instructions
+- Added for the longer text: Britannica's battle article, J. Holland Rose's Life of Napoleon I (Gutenberg 14290), Weyrother at napoleon.org, and
+  Achilles Rose on Borodino (Gutenberg 7973). Links are on the page.

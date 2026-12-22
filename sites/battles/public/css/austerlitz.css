@@ -6,7 +6,7 @@
 .tag { background: rgb(247 240 224 / 0.94); color: var(--ink-brown); border-left-color: var(--french); }
 .tag--russia { border-left-color: var(--russian); }
 .tag--austria { border-left-color: var(--austrian); }
-.is-flat .flat-note { color: var(--ink-brown); }
+.flat-note { color: var(--ink-brown); }
 /* The hour, written on the picture. */
 #hour { position: absolute; top: var(--s4); right: var(--s4); margin: 0; font-family: var(--battle-font); font-size: 22px; line-height: 1; color: var(--ink-brown); background: rgb(247 240 224 / 0.9); padding: var(--s2) var(--s3); }
 .is-flat #hour { display: none; }

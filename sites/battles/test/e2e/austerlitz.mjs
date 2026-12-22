@@ -96,8 +96,8 @@ await page.keyboard.down('Control'); await page.mouse.wheel(0, -40); await page.
 const c4 = await cam();
 assert.ok(c4.dist < c3.dist, 'Ctrl and wheel zooms');
 if (size === 'phone') {
-  // The nearest view is 45 units away; the wheel must leave room to come closer.
-  assert.ok(c4.dist > 46);
+  // The nearest view is 30 units away; the wheel must leave room to come closer.
+  assert.ok(c4.dist > 31);
   const touch = await page.context().newCDPSession(page);
   const fingers = (gap) => [{ x: x - gap, y, id: 1 }, { x: x + gap, y, id: 2 }];
   await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: fingers(30) });
