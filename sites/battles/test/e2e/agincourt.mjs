@@ -115,13 +115,16 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   assert.ok(c4.dist < c3.dist, 'Ctrl and wheel zooms');
   if (size === 'phone') {
     // Two fingers moving apart come closer; this is how a phone zooms.
+    // The crush is already seen from close by, so step back first: there is a limit to how near the camera goes.
+    await page.click('#farther'); await page.click('#farther'); await page.evaluate(() => scrollTo(0, 0));
+    const wide = await cam();
     const touch = await page.context().newCDPSession(page);
     const fingers = (gap) => [{ x: cx - gap, y: cy, id: 1 }, { x: cx + gap, y: cy, id: 2 }];
     await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: fingers(30) });
     for (const gap of [40, 55, 70, 90]) await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: fingers(gap) });
     await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     const pinched = await cam();
-    assert.ok(pinched.dist < c4.dist, `pinching out comes closer (${c4.dist} to ${pinched.dist})`);
+    assert.ok(pinched.dist < wide.dist, `pinching out comes closer (${wide.dist} to ${pinched.dist})`);
     await page.click('#farther');
     await page.evaluate(() => scrollTo(0, 0));
   }
