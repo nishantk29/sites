@@ -21,8 +21,15 @@ export const test = base.extend<{ consoleGuard: void; allowConsole: RegExp | nul
           }
         });
       }
+      // WebKit logs this one warning on every page that is not cross-origin isolated (it wants a Cross-Origin-Embedder-Policy
+      // header this site has no reason to send). It says nothing about the app, so allow exactly that message, in WebKit only.
+      // Every other warning and error still fails the test.
+      const webkitIsolationWarning = /^This document is not cross-origin isolated because the Cross-Origin-Embedder-Policy header is missing \(it must be 'require-corp'\)\. window\.crossOriginIsolated is false and SharedArrayBuffer is unavailable\.$/;
       page.on('console', (m) => {
-        if ((m.type() === 'error' || m.type() === 'warning') && !(allowConsole && allowConsole.test(m.text()))) problems.push(`${m.type()}: ${m.text()}`);
+        if (m.type() !== 'error' && m.type() !== 'warning') return;
+        if (allowConsole && allowConsole.test(m.text())) return;
+        if (browserName === 'webkit' && m.type() === 'warning' && webkitIsolationWarning.test(m.text())) return;
+        problems.push(`${m.type()}: ${m.text()}`);
       });
       page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
       await use();

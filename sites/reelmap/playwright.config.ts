@@ -6,7 +6,7 @@ import { defineConfig } from '@playwright/test';
  * Set BASE_URL to run the same suite against a deployed site instead.
  */
 const remote = process.env.BASE_URL;
-// CI uses the runner's Chrome. PW_BROWSER=webkit runs the same suite in Playwright's WebKit (the phone browser).
+// CI uses the runner's Chrome; PW_CHROMIUM points a Mac at another Chromium (for example Brave). PW_BROWSER=webkit runs the same suite in Playwright's WebKit (the phone browser).
 const webkit = process.env.PW_BROWSER === 'webkit';
 const PREVIEW = 'http://localhost:8788';
 const LIVE_MOCK = 'http://localhost:8789';
@@ -25,7 +25,7 @@ export default defineConfig({
     baseURL: remote ?? PREVIEW,
     ...(webkit
       ? { browserName: 'webkit' as const }
-      : { launchOptions: { executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }, permissions: ['clipboard-read', 'clipboard-write'] }),
+      : { launchOptions: { executablePath: process.env.PW_CHROMIUM ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] }, permissions: ['clipboard-read', 'clipboard-write'] }),
     trace: 'off',
   },
   projects: [

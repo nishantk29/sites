@@ -31,7 +31,7 @@ test.describe('first run', () => {
     await expect(page.getByRole('combobox')).toHaveCount(0);
 
     await setup.getByRole('checkbox', { name: 'Netflix' }).check({ force: true });
-    await expect(setup.getByTestId('services-count')).toHaveText('1 selected');
+    await expect(setup.getByTestId('services-count')).toHaveText('1 picked');
     await setup.getByTestId('services-search').fill('disney');
     await setup.getByRole('checkbox', { name: 'Disney Plus' }).check({ force: true });
     await setup.getByTestId('services-search').fill('');
@@ -96,6 +96,7 @@ test('the TMDB notice and logo sit on the About page, not the footer', async ({ 
 // the placeholder never run under the icon. Catches the icon dropping onto its own line when the kit CSS is missing or stale.
 const iconInsideField = async (page: Page, where: string) => {
   const fields = page.locator('label.nk-search__field:visible');
+  await expect(fields.first(), `${where}: a search field is on the page`).toBeVisible();
   const count = await fields.count();
   expect(count, `${where}: a search field is on the page`).toBeGreaterThan(0);
   const boxes = await fields.evaluateAll((els) =>
@@ -354,6 +355,8 @@ test.describe('title page', () => {
     await page.goto(TITLE);
     await openEverything(page);
     await page.getByTestId('country-filter').fill('germ');
+    // the filter applies after a short pause: click only once the first chip is the filtered one
+    await expect(page.locator('.service[data-provider="8"] .cc').first()).toHaveAttribute('aria-label', /Germany/);
     await page.locator('.service[data-provider="8"] .cc').first().click();
     const sheet = page.getByTestId('watch-sheet');
     await expect(sheet.getByTestId('watch-country')).toHaveValue('DE');
@@ -427,7 +430,7 @@ test.describe('settings', () => {
     const sheet = page.getByTestId('services-sheet');
     await sheet.getByTestId('services-search').fill('disney');
     await sheet.getByRole('checkbox', { name: 'Disney Plus' }).check({ force: true });
-    await expect(sheet.getByRole('status')).toHaveText('1 selected');
+    await expect(sheet.getByRole('status')).toHaveText('1 picked');
     await sheet.getByRole('button', { name: 'Done' }).click();
     await expect(page.getByTestId('my-services')).toContainText('Disney Plus');
     await page.getByTestId('vpn-options').getByRole('radio', { name: 'Surfshark' }).check({ force: true });
@@ -464,6 +467,9 @@ test('security headers and input validation', async ({ request }) => {
 test.describe('look and layout', () => {
   test.use({ allowConsole: /404/ }); // the not-found page's own status
   test.skip(!preview, 'uses sample titles');
+  // The Worker allows 120 API calls a minute per address, and every page load makes one. The layout sweep loads 48 pages, so
+  // it counts as its own address and cannot be rate limited by the tests that ran before it.
+  test.use({ extraHTTPHeaders: { 'CF-Connecting-IP': '203.0.113.7' } });
   const pages = ['/', '/search?q=the', TITLE, '/settings', '/about', '/nowhere'];
   const widths = [320, 360, 390, 430, 768, 1024, 1280, 1920];
 
