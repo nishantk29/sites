@@ -98,9 +98,14 @@ const ARCHERS = [['flankRight', 48, 86], ['flankLeft', 48, 86], ['right', 52, 86
 const TARGETS = ['lodiVan', 'lodiCentre', 'lodiFoot', 'lodiLeft', 'lodiRight', 'elephants'];
 const frac = (x) => x - Math.floor(x);
 
+// A browser that cannot draw the page (no WebGL2, or a shader or texture it refuses) gets the words alone.
 export function create(canvas, army) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
   if (!gl) return null;
+  try { return paint(canvas, gl, army); } catch { return null; }
+}
+
+function paint(canvas, gl, army) {
   const rand = rng(1526);
   const sheet = paintSheet(rand);
   const sprite = sheet.at;

@@ -20,7 +20,7 @@ export const CHAPTERS = [
 // side: babur | lodi. kind picks how a figure is painted.
 export const UNITS = [
   // --- Babur -------------------------------------------------------------------------------------------------
-  { id: 'matchlocks', side: 'babur', kind: 'matchlock', figures: 14, label: 'Matchlock men', tag: [-20, -5], keys: [
+  { id: 'matchlocks', side: 'babur', kind: 'matchlock', figures: 14, label: 'Matchlock men', tag: [-22, 5], keys: [
     { t: 0, x: 0, z: -14.6, w: 62, d: 1.2 }, { t: 100, alive: 0.97 } ] },
   { id: 'aliQuli', side: 'babur', kind: 'gun', figures: 2, label: 'Ali Quli’s guns', tag: [0, -1], keys: [
     { t: 0, x: 0, z: -12.5, w: 5, d: 1 }, { t: 100 } ] },

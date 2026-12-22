@@ -42,7 +42,8 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
       await page.waitForTimeout(500);
     }
   };
-  const shot = async (name) => { await settle(); await page.waitForTimeout(800); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${out}/${size}-${scheme}-${name}.jpg`, type: 'jpeg', quality: 78 }); };
+  // The picture stops drawing while it is scrolled out of sight, so come back to the top before waiting for the camera.
+  const shot = async (name) => { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); await settle(); await page.waitForTimeout(800); await page.screenshot({ path: `${out}/${size}-${scheme}-${name}.jpg`, type: 'jpeg', quality: 78 }); };
   const log = (step) => console.log(`${size}: ${step}`);
 
   assert.equal(await page.locator('#stage.is-flat').count(), 0, 'the picture is drawn');
@@ -176,6 +177,56 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   assert.deepEqual(errors, [], 'no console errors');
   await page.close();
 }
+
+// With motion turned down the picture stands still: no glide in, and each chapter's view appears at once.
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(`${base}/panipat/`);
+  const cam = () => page.evaluate(() => ({ ...window.battle.cam }));
+  await page.waitForTimeout(1200);
+  const first = await cam();
+  await page.waitForTimeout(1200);
+  assert.deepEqual(await cam(), first, 'nothing glides while the page rests');
+  await page.click('#next');
+  assert.equal(await page.locator('#phase').textContent(), '2 of 7');
+  await page.waitForTimeout(600);
+  const second = await cam();
+  assert.notDeepEqual(second, first, 'the next chapter has its own view');
+  await page.waitForTimeout(800);
+  assert.deepEqual(await cam(), second, 'and it arrived at once');
+  await page.screenshot({ path: `${out}/still-${scheme}.jpg`, type: 'jpeg', quality: 78 });
+  assert.deepEqual(errors, [], 'no console errors with motion turned down');
+  await page.close();
+  console.log('reduced motion: the picture stands still and follows the buttons');
+}
+
+// A browser without WebGL2 gets the note and the words, and the buttons still step through the battle.
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme: scheme });
+  const errors = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.addInitScript(() => {
+    const real = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return kind === 'webgl2' ? null : real.call(this, kind, ...rest); };
+  });
+  await page.goto(`${base}/panipat/`);
+  assert.equal(await page.locator('#stage.is-flat').count(), 1, 'the page knows it cannot draw');
+  assert.ok(await page.locator('.flat-note').isVisible(), 'and says so');
+  const seen = [await page.locator('#title').textContent()];
+  for (let i = 0; i < 6; i++) { await page.click('#next'); seen.push(await page.locator('#title').textContent()); }
+  assert.equal(new Set(seen).size, 7, 'all seven chapters can still be read');
+  assert.ok((await page.locator('#text').textContent()).length > 80, 'with their words');
+  await page.screenshot({ path: `${out}/no-webgl-${scheme}.jpg`, type: 'jpeg', quality: 78 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'no sideways scrolling');
+  assert.deepEqual(errors, [], 'no console errors without WebGL');
+  await page.close();
+  console.log('no WebGL: the battle is told in words');
+}
+
 await browser.close();
 server.close();
 console.log(`ok: screenshots in ${out}`);
