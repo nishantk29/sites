@@ -51,7 +51,7 @@ test('every card carries one fact line, read from the site data where it can be,
   assert.ok(facts.some((f) => /^\d+ games/.test(f)), 'Game Night game count');
 });
 
-// The six banners are inline SVG (about 10 KB raw), which replaced about 60 KB of preview images, so the page has no
+// The banners are inline SVG (about 12 KB raw), which replaced about 60 KB of preview images, so the page has no
 // images at all; the budget counts them with the HTML and holds the whole first view to under 10 KB on the wire.
 test('the page weighs little: HTML (banners included), site CSS and pick.js under 32 KB raw and 10 KB gzipped', async () => {
   const { gzipSync } = await import('node:zlib');

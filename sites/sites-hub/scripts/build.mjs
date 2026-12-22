@@ -3,6 +3,7 @@
 // so a lost visitor is one tap from any site.
 import fs from 'node:fs';
 import { banners } from './banners.mjs';
+import { BATTLES } from '../../battles/battles.mjs';
 import { header, footer, notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -32,6 +33,10 @@ const FACTS = {
   power() {
     const d = read('sites/power/public/data/inputs.json');
     return `${Object.keys(d.cases).length} plant types, costs last checked ${day(d.checked)}`;
+  },
+  battles() {
+    const ready = BATTLES.filter((b) => b.ready);
+    return `${ready.length} battles, from ${ready[0].year} to ${ready.at(-1).year}`;
   },
   gamenight() {
     // Games on the Game Night shelf: listed (visible) entries of kind "game".
@@ -104,7 +109,7 @@ fs.writeFileSync('public/index.html', page({
   title: 'Hate the Spurs',
   description: `Small websites I built: ${list}.`,
   h1: 'Hate the Spurs',
-  lede: 'Small websites I built for New York politics, subway times, streaming, manuals, power plant costs and party games.',
+  lede: 'Small websites I built for New York politics, subway times, streaming, manuals, power plant costs, party games and famous battles.',
 }));
 fs.writeFileSync('public/404.html', `<!doctype html>
 <html lang="en">
