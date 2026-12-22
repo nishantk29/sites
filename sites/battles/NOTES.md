@@ -42,7 +42,9 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    - Helpers in `engine/timeline.js`: `poseAt(keys, t)`, `place(pose, u, v)`, `smooth`, `rng(seed)`.
 3. **Page entry**: `public/js/<slug>/main.js` calls
    `mountPlayer({ battle, art, shots, whole })` from `engine/player.js`. `shots` is one camera
-   `{ x, z, dist, yaw, pitch }` per chapter; `whole` is the opening view. It returns `{ seek(t), setPlaying(on), t, cam, army }`;
+   `{ x, z, dist, yaw, pitch }` per chapter; `whole` is the opening view.
+   Optional limits for the visitor's own zooming and tilting: `closest` (45), `farthest` (290), `lowest` (0.4) and
+   `highest` (1.5); pass smaller ones if your own shots go nearer or lower. It returns `{ seek(t), setPlaying(on), t, cam, army }`;
    Cannae puts that on `window.battle` so browser tests can jump to a moment.
 4. **Page and headline font**: `pages/<slug>.mjs` calls `page({ file: '<slug>/index.html', title, description, script,
    css: '/css/<slug>.css', preload: '/fonts/<file>.woff2', main })`. The markup must keep the ids the player wires:
