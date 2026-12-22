@@ -9,13 +9,19 @@ page({
   css: '/css/midway.css',
   preload: '/fonts/zen-antique-subset-400-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="title"><h1>Midway</h1><p>4 June 1942, Pacific Ocean. The carriers of the Japanese navy against those of the United States.</p></div>
+<div class="theatre">
+<div class="title"><h1>Midway</h1><p>4 June 1942, Pacific Ocean. The carriers of Japan against those of the United States.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A woodblock print of the open sea, with two fleets and their aircraft moving across it from before sunrise to night. The same events are told in words under the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A woodblock print of the open sea. Two fleets and their aircraft move across it from before sunrise to night. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="hour" id="hour" aria-hidden="true">4:30 am</p>
-  <p class="flat-note">This browser cannot draw the moving print. The battle is still told below, step by step.</p>
+  <p class="flat-note">This browser cannot draw the moving print. The battle is still told here, step by step.</p>
 </div>
+<section class="chapter" aria-live="polite">
+  <p class="chapter__count" id="phase">1 of 10</p>
+  <h2 id="title">Launch before sunrise</h2>
+  <p id="text">Nagumo’s four carriers launch 108 aircraft to bomb the American base on Midway.</p>
+</section>
 <div class="controls">
   <div class="controls__row">
     <button type="button" class="nk-btn" id="prev">Back</button>
@@ -31,11 +37,59 @@ page({
     <button type="button" class="nk-btn" id="farther">Farther</button>
   </div>
 </div>
-<section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 10</p>
-  <h2 id="title">Launch before sunrise</h2>
-  <p id="text">Nagumo’s four carriers launch 108 aircraft to bomb the American base on Midway.</p>
-</section>
-<div class="prose"><span id="scale">1</span></div>
+</div>
+<div class="prose">
+<h2>Reading the picture</h2>
+<p>Each aircraft in the picture stands for <span id="scale">1</span> that flew. When one falls into the sea, one was lost, shot down or out of fuel. The clock shows the time at Midway, and the light follows it. The minutes around 10:20 are slowed down and the long flights are sped up.</p>
+<p>The map is about 250 nautical miles across. At that scale even a carrier would be too small to see, so ships and aircraft are drawn many times larger than the sea around them, and the ships of each fleet are spread apart.</p>
+<ul class="key">
+  <li><i class="k k--red"></i> Red discs: Japanese aircraft and the wooden decks of the Japanese carriers</li>
+  <li><i class="k k--blue"></i> Blue discs with a white star: American aircraft</li>
+  <li><i class="k k--foam"></i> Thin white lines running at a ship: torpedoes</li>
+</ul>
+<h2>The numbers</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col"></th><th scope="col">Japan</th><th scope="col">United States</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Carriers in the fight</th><td>4</td><td>3, and Midway’s airfield</td></tr>
+    <tr><th scope="row">Warships that met on 4 June</th><td>20</td><td>25</td></tr>
+    <tr><th scope="row">Aircraft</th><td>264</td><td>306</td></tr>
+    <tr><th scope="row">Ships sunk, 4 to 7 June</th><td>4 carriers, 1 heavy cruiser</td><td>1 carrier, 1 destroyer</td></tr>
+    <tr><th scope="row">Aircraft lost</th><td>248 from the carriers</td><td>about 150</td></tr>
+    <tr><th scope="row">Dead</th><td>3,057</td><td>307</td></tr>
+  </tbody>
+</table></div>
+<p>The dead aboard the Japanese carriers were 811 in Kaga, 711 in Sōryū, 392 in Hiryū and 267 in Akagi. Another 700 or so died when the cruiser Mikuma was sunk on 6 June. Three American airmen were pulled from the sea by Japanese destroyers, questioned and then killed: Wesley Osmus, Frank O’Flaherty and Bruno Gaido.</p>
+<h2>What older accounts got wrong</h2>
+<p>For fifty years most books said the Japanese carriers were caught with their decks full of planes, five minutes from launching. That came from a memoir by Fuchida Mitsuo, who was aboard Akagi. Japanese air records and the official Japanese history show something else. Akagi was landing patrol fighters at 10:10, which needs an empty deck, and the attack planes were still below. So the only strike you see lined up on the decks here is the one before sunrise.</p>
+<p>The battle is also often told as a few Americans beating a far larger fleet. Japan’s whole fleet was larger, but most of it was hundreds of miles away. The forces that met on 4 June were close to even.</p>
+<h2>What is uncertain</h2>
+<ul>
+  <li><strong>Where the ships were.</strong> The early positions come from a US Naval War College study made in 1948 with Japanese records. After about 9:17 the tracks here are estimates between a few reported fixes, and the places of ships within a fleet are arranged for clarity.</li>
+  <li><strong>How close Nagumo was to launching.</strong> Historians now agree the strike was not on deck. They still differ on how far the rearming had got, and on whether he should have sent a smaller strike at once.</li>
+  <li><strong>What the torpedo squadrons achieved.</strong> They were long said to have drawn the Japanese fighters down to sea level and so cleared the way for the dive bombers. Jonathan Parshall argues that this holds poorly for the first two attacks, which ended well before 10:20. All three did help to keep the decks busy.</li>
+  <li><strong>Where Hornet’s bombers went.</strong> They never found the enemy. Their report says they flew south-west, but many historians think they flew nearly due west. The picture shows the western course.</li>
+  <li><strong>Who hit Akagi.</strong> The bomb is usually credited to Lieutenant Richard Best, though some accounts give it to one of his two wingmen.</li>
+  <li><strong>Midway’s fighters.</strong> Sources give between 24 and 28 in the air. The picture shows 25.</li>
+</ul>
+<p>The picture leaves out Enterprise’s fighters, which followed the wrong squadron, Hornet’s afternoon strike, the later raids by B-17s and most scouting flights. It ends on the night of 4 June.</p>
+<h2>About the art</h2>
+<p>The scene is our own design in the manner of <em>shin-hanga</em>, the Japanese colour woodblock landscapes of the 1910s to 1950s. Printers such as those who worked for the artist Kawase Hasui built a picture from flat inks, one carved block for each, with a dark key line. They wiped the ink by hand so that sky and water faded from deep to pale, a method called <em>bokashi</em>. Many of these prints are studies of one hour: dawn, noon, dusk or night. This battle lasted one long day, so the sheet changes colour with it.</p>
+<p>The style belongs to the time, and there was an older habit of printing sea battles this way: Kobayashi Kiyochika made prints of the war with China in 1894. But this is <em>not</em> a picture from 1942. In Japan the navy announced a victory at Midway and hid the loss of its carriers. It is an American victory shown in a Japanese art, and it follows both sides through the day.</p>
+<p>The headings are set in Zen Antique, a modern typeface based on old Japanese printing types. The carriers’ names mean Red Castle (Akagi), Blue Dragon (Sōryū) and Flying Dragon (Hiryū). Kaga is an old province.</p>
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://digital-commons.usnwc.edu/cgi/viewcontent.cgi?article=2464&amp;context=nwc-review">Parshall, Dickson and Tully, Doctrine Matters: Why the Japanese Lost at Midway</a>. Naval War College Review, 2001, on what was on the Japanese decks.</li>
+  <li><a href="https://www.usni.org/magazines/naval-history/2022/june/timeless-battle-evolving-interpretations">Jonathan Parshall, Timeless Battle, Evolving Interpretations</a>. Naval History, 2022, on how the story has changed, with the totals used above.</li>
+  <li><a href="https://digital-commons.usnwc.edu/cgi/viewcontent.cgi?article=1601&amp;context=nwc-review">Jonathan Parshall, Reflecting on Fuchida</a>. Naval War College Review, on the memoir’s errors.</li>
+  <li><a href="https://digital-commons.usnwc.edu/cgi/viewcontent.cgi?article=2466&amp;context=nwc-review">Dallas Isom, In My View</a>. A different reading of the rearming.</li>
+  <li><a href="https://www.usni.org/magazines/naval-history-magazine/2017/june/sinking-carriers">Jonathan Parshall, Sinking the Carriers</a>. The size, losses and hits of the dive bomber attacks.</li>
+  <li><a href="https://www.history.navy.mil/content/dam/nhhc/about-us/leadership/hgram_pdfs/H-Gram_006.pdf">Samuel Cox, H-Gram 006</a>. US Naval History and Heritage Command, for the order of events and squadron losses.</li>
+  <li><a href="http://midway1942.ru/docs/usn_doc_25.shtml">Richard Bates, The Battle of Midway: Strategical and Tactical Analysis</a>. US Naval War College, 1948, for positions and courses.</li>
+  <li><a href="https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-068/h-068-2.html">Naval History and Heritage Command, Bruno Gaido</a>, on the captured airmen.</li>
+  <li><a href="http://mercury.lcs.mit.edu/~jnc/prints/process.html">Production of Japanese Woodblock Prints</a>, on blocks, key lines and bokashi.</li>
+  <li><a href="https://www.history.navy.mil/browse-by-topic/exploration-and-innovation/steam-navy/sino-japanese-war/sino-japanese-prints.html">Sino-Japanese War Woodblock Prints</a>. US Navy Art Collection, for Kiyochika’s naval prints.</li>
+</ul>
+</div>
 </main>`,
 });

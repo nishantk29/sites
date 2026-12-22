@@ -21,7 +21,17 @@
           "public/fonts/literata-latin-400-normal.woff2",
           "public/fonts/literata-latin-400-italic.woff2",
           "public/fonts/literata-latin-600-normal.woff2",
+          "public/fonts/literata-macron-400-normal.woff2",
           "public/fonts/literata-OFL.txt"
+        ]
+      },
+      {
+        "name": "Zen Antique (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/googlefonts/zen-antique",
+        "files": [
+          "public/fonts/zen-antique-subset-400-normal.woff2",
+          "public/fonts/zen-antique-OFL.txt"
         ]
       },
       {
