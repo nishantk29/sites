@@ -50,6 +50,25 @@ export function search(prepared, q, limit = 40) {
     .map((r) => r.p.entry);
 }
 
+// The one model a query names exactly (its model number, with or without the brand, or an alias), or null. The search
+// page sends the visitor straight there instead of showing a list of one.
+export function exactModel(prepared, q) {
+  const nq = queryTokens(q).join('');
+  if (!nq) return null;
+  const hits = prepared.filter((p) => p.model === nq || p.full === nq || p.aliases.includes(nq));
+  return hits.length === 1 ? hits[0].entry : null;
+}
+
+// Brands whose name holds the query. `exact` marks a brand the query names in full.
+export function matchBrands(brands, q) {
+  const nq = queryTokens(q).join('');
+  if (nq.length < 2) return [];
+  return brands
+    .map((b) => ({ ...b, n: normalize(b.name) }))
+    .filter((b) => b.n.includes(nq))
+    .map(({ n, ...b }) => ({ ...b, exact: n === nq }));
+}
+
 function bigrams(s) {
   const out = new Map();
   for (let i = 0; i < s.length - 1; i++) {

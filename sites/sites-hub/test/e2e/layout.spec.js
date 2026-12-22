@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve('public');
 const ORIGIN = 'http://hub.test';
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain', '.js': 'text/javascript', '.avif': 'image/avif', '.webp': 'image/webp' };
 const PAGES = ['/', '/help/', '/credits/', '/nope'];
 
 test.beforeEach(async ({ page }) => {
@@ -75,4 +75,23 @@ test('the hub is the family itself: its chrome never says "Game Night" or links 
     await expect(page.locator('.nk-family-link')).toHaveCount(0);
     expect((await page.locator('header.nk-top').innerText()) + (await page.locator('footer.nk-foot').innerText())).not.toMatch(/Game Night/);
   }
+});
+
+test('home: every card shows its banner, description and fact, and Pick one for me moves focus to a card', async ({ page }) => {
+  await page.goto(`${ORIGIN}/`);
+  await expect(page.locator('.card__desc')).toHaveCount(6);
+  await expect(page.locator('.card__fact')).toHaveCount(JSON.parse(fs.readFileSync('data/sites.json', 'utf8')).filter((s) => s.fact).length);
+  await expect(page.locator('.card__banner svg')).toHaveCount(6);
+  // the banners follow the theme button on every press, not only the first
+  const frame = page.locator('.card__banner').first();
+  const ink = () => frame.evaluate((el) => getComputedStyle(el).getPropertyValue('--b-ink').trim());
+  const start = await ink();
+  for (const want of [false, true, false]) {
+    await page.locator('[data-theme-toggle]').first().click();
+    await expect.poll(async () => (await ink()) === start).toBe(want);
+  }
+  await page.locator('#pick').click();
+  await expect(page.locator('#pick-out')).toContainText('How about');
+  await expect(page.locator('.card.is-pick')).toHaveCount(1);
+  expect(await page.evaluate(() => document.activeElement.classList.contains('card'))).toBe(true);
 });

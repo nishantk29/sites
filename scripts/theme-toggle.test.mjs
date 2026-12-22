@@ -36,9 +36,21 @@ test('the head script is the one place that reads the choice: cookie first, loca
 });
 
 test('the Workers whose Content-Security-Policy allows only hashed inline scripts carry the current hash', () => {
-  for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/src/worker.js', 'sites/manuals/src/worker.js', 'sites/front-page/src/worker.js']) {
+  for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/src/worker.js']) {
     assert.ok(read(f).includes(THEME_SCRIPT_HASH), `${f} needs ${THEME_SCRIPT_HASH} in script-src (packages/foundation/theme-hash.mjs)`);
   }
+});
+
+// Manuals follows the system and keeps the choice on its own Settings page (owner ask 2026-12-21): no header button and
+// no inline script, so no hash. Its Worker reads the same cookie and writes data-theme on <html>; sites/manuals/test/
+// worker.test.mjs covers the page and the cookie, and the browser part below checks the result in both engines.
+const NO_BUTTON = new Set(['sites/manuals']);
+test('Manuals has no header button: its Worker reads the family cookie and carries no inline-script hash', () => {
+  const worker = read('sites/manuals/src/worker.js'), render = read('sites/manuals/src/render.js');
+  assert.ok(!worker.includes('sha256-'), 'no script hash in the policy');
+  assert.match(worker, /themeCookie/, 'saves through the shared cookie');
+  assert.match(render, /theme: false/, 'asks the shared header for no button');
+  assert.doesNotMatch(render, /THEME_HEAD/);
 });
 
 const PAGE_DIRS = ['games', 'sites'];
@@ -154,12 +166,49 @@ async function newCtx(browser, opts) {
 }
 const OPTS = (colorScheme, width = 390, height = 844) => ({ viewport: { width, height }, colorScheme, serviceWorkers: 'block' });
 
+// A site with no header button (Manuals): the system decides until Settings saves a choice; the saved choice is on <html>
+// before the body exists, survives a reload, matches the system look, and Automatic hands control back to the system.
+async function settingsChoice(browser, app, pagePath, where) {
+  const sys = {};
+  for (const scheme of ['light', 'dark']) {
+    const c = await newCtx(browser, OPTS(scheme)); const p = await c.newPage(); await p.goto(app.base + pagePath, { waitUntil: 'load' });
+    sys[scheme] = await p.evaluate(INSPECT); await c.close();
+    assert.ok(!sys[scheme].has, `${where}: no header button`);
+    assert.equal(sys[scheme].dataTheme, null, `${where}: ${scheme} system, no data-theme`);
+  }
+  assert.ok(lum(sys.light.bg) > 0.6 && lum(sys.dark.bg) < 0.08, `${where}: system light ${sys.light.bg} dark ${sys.dark.bg}`);
+  // A plain context: newCtx's route (for Reelmap's policy) answers a form post with the page after the redirect, which hides the 303.
+  const ctx = await browser.newContext(OPTS('light'));
+  await ctx.addInitScript(FLASH);
+  const page = await ctx.newPage();
+  const pick = async (label) => { await page.goto(app.base + '/settings', { waitUntil: 'load' }); await page.getByLabel(label, { exact: false }).first().check(); await page.getByRole('button', { name: 'Save' }).click(); await page.waitForURL(/\/settings\?saved=1/); };
+  await pick('Dark');
+  const ck = (await ctx.cookies()).find((c) => c.name === 'theme');
+  assert.equal(ck?.value, 'dark', `${where}: Settings writes the cookie`);
+  assert.ok(ck.expires > Date.now() / 1000 + 150 * 86400, `${where}: kept for months`);
+  await page.goto(app.base + pagePath, { waitUntil: 'load' });
+  const d = await page.evaluate(INSPECT);
+  assert.equal(d.dataTheme, 'dark', `${where}: the saved choice is on <html>`);
+  assert.equal(d.seen, 'dark', `${where}: set before the body was parsed (no flash)`);
+  near(sys.dark.bg, d.bg, `${where}: explicit dark ground = system dark ground`);
+  near(sys.dark.ink, d.ink, `${where}: explicit dark ink = system dark ink`);
+  sameAccents(sys.light.accents, d.accents, where);
+  await pick('Automatic');
+  assert.ok(!(await ctx.cookies()).some((c) => c.name === 'theme'), `${where}: Automatic removes the cookie`);
+  await page.goto(app.base + pagePath, { waitUntil: 'load' });
+  const a = await page.evaluate(INSPECT);
+  assert.equal(a.dataTheme, null, `${where}: back to the system`);
+  near(sys.light.bg, a.bg, `${where}: light again on a light device`);
+  await ctx.close();
+}
+
 for (const [engine, browser] of launched) {
   test(`${engine}: every app's button, tap, reload, second app, no flash, accents (390x844)`, async (t) => {
     const hub = byId['games/hub'];
     for (const app of apps) {
       for (const pagePath of app.pages) {
         const where = `${engine} ${app.id}${pagePath}`;
+        if (NO_BUTTON.has(app.id)) { await settingsChoice(browser, app, pagePath, where); continue; }
         const ctx = await newCtx(browser, OPTS('light'));
         await ctx.addInitScript(FLASH);
         const page = await ctx.newPage();
@@ -169,7 +218,7 @@ for (const [engine, browser] of launched) {
         assert.ok(s0.has, `${where}: the button exists`);
         assert.ok(s0.w >= 51.5 && s0.h >= 51.5, `${where}: 52px target, got ${s0.w}x${s0.h}`);
         assert.equal(s0.text, '', `${where}: icon only`);
-        assert.deepEqual(s0.order, [app.id === 'games/hub' || app.id === 'sites/sites-hub' || app.id === 'sites/front-page' ? s0.order[0] : 'fam<btn', 'btn<help'], `${where}: between the family link and help`);
+        assert.deepEqual(s0.order, [app.id === 'games/hub' || app.id === 'sites/sites-hub' ? s0.order[0] : 'fam<btn', 'btn<help'], `${where}: between the family link and help`);
         const startDark = AUTO_DARK.has(app.id);
         assert.equal(s0.pressed, String(startDark), `${where}: aria-pressed at rest`);
         assert.equal(s0.label, startDark ? 'Switch to light mode' : 'Switch to dark mode', `${where}: label at rest`);
@@ -254,6 +303,27 @@ for (const [engine, browser] of launched) {
         await ctx.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {}); await ctx.close();
       }
     }
+  });
+}
+
+// The dark logo and favicon must follow every press, not just the first: the script rewrites each <source>/<link> media to
+// all / not all, so it has to remember which scheme each one was for (found 2026-12-21: a second press stopped switching).
+for (const [engine, browser] of launched) {
+  test(`${engine}: the dark logo and favicon switch back and forth on every press`, async () => {
+    const page = await browser.newPage();
+    const html = `<!doctype html><html><head><script>${THEME_SCRIPT}</script>
+      <link rel="icon" href="/l.svg" media="(prefers-color-scheme: light)"><link rel="icon" href="/d.svg" media="(prefers-color-scheme: dark)"></head>
+      <body><picture><source id="sd" media="(prefers-color-scheme: dark)" srcset="/d.svg"><img src="/l.svg" alt=""></picture>
+      <button data-theme-toggle>t</button></body></html>`;
+    // a real-looking origin (served by the test, never fetched), so the cookie and localStorage work as on the live sites
+    await page.route('https://toggle-test.hatethespurs.com/**', (r) => r.fulfill({ contentType: 'text/html', body: html }));
+    await page.goto('https://toggle-test.hatethespurs.com/');
+    const media = () => page.evaluate(() => [document.documentElement.getAttribute('data-theme'), document.getElementById('sd').getAttribute('media')]);
+    const seen = [];
+    for (let i = 0; i < 4; i++) { await page.click('[data-theme-toggle]'); seen.push(await media()); }
+    for (const [theme, m] of seen) assert.equal(m, theme === 'dark' ? 'all' : 'not all', JSON.stringify(seen));
+    assert.deepEqual(new Set(seen.map((x) => x[0])), new Set(['light', 'dark']), JSON.stringify(seen));
+    await page.close();
   });
 }
 

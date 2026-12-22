@@ -26,6 +26,6 @@
         ]
       }
     ],
-    "note": "The layout follows Last Letter, which is first-party. The design-system copy in public/ds is first-party."
+    "note": "The card banners are redrawn from our own sites (scripts/banners.mjs). The design-system copy in public/ds is first-party."
   }
 }

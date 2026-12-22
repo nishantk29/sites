@@ -229,7 +229,7 @@
 /* type: one scale; headings 900 with tight tracking, body 400, labels 700. Sentence case, never all caps. */
 .f-std h1,.f-std h2,.f-std h3{font-family:var(--f-display-font);font-weight:var(--f-w-bold);line-height:var(--f-lh-heading);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
 .f-h1{font-size:var(--f-fs-2xl)} .f-h2{font-size:var(--f-fs-xl)} .f-h3{font-size:var(--f-fs-lg)}
-.f-lede{font-size:var(--f-fs-lead);line-height:var(--f-lh-body);margin:0;max-width:40ch}
+.f-lede{font-size:var(--f-fs-lead);line-height:var(--f-lh-body);margin:0;max-width:60ch;text-wrap:pretty}
 .f-text{font-size:var(--f-fs-body);line-height:var(--f-lh-body);margin:0}
 .f-muted{font-size:var(--f-fs-sm);line-height:1.45;color:var(--f-muted);margin:0}
 .f-label{display:block;font-size:var(--f-fs-sm);font-weight:700;margin:0 0 var(--f-s2)}
@@ -340,6 +340,13 @@
 
 /* rules and FAQ page template: one narrow column, short grouped lists, one <details> per question. */
 .f-faq{display:grid;gap:var(--f-s3)}
+/* setup: optional fields (names, skins) tucked under one disclosure so the common case fits a phone without scrolling */
+.f-more{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset)}
+.f-more > summary{display:flex;align-items:center;gap:var(--f-s2);min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);font-weight:700;cursor:pointer;list-style:none}
+.f-more > summary::-webkit-details-marker{display:none}
+.f-more > summary::after{content:"+";margin-left:auto;font-size:var(--f-fs-lg);line-height:1}
+.f-more[open] > summary::after{content:"\2212"}
+.f-more > :not(summary){margin:0;padding:0 var(--f-s4) var(--f-s4)}
 .f-faq details{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg)}
 .f-faq summary{display:flex;align-items:center;min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);font-weight:700;cursor:pointer}
 .f-faq details > :not(summary){margin:0;padding:0 var(--f-s4) var(--f-s4);font-size:var(--f-fs-body);line-height:var(--f-lh-body)}
@@ -396,7 +403,7 @@
 .f-home__mascot{width:5rem;height:5rem;margin-bottom:var(--f-s1)}
 .f-home__title{margin:0;font:900 var(--f-fs-display)/1 var(--f-display-font);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:none;text-wrap:balance}
 .f-std .f-home__title{line-height:1}
-.f-home__tagline{margin:0;max-width:34ch;font-size:var(--f-fs-md);font-weight:700;line-height:1.4;text-wrap:pretty}
+.f-home__tagline{margin:0;max-width:52ch;font-size:var(--f-fs-md);font-weight:700;line-height:1.4;text-wrap:pretty}
 .f-home__players{margin:0;font-size:var(--f-fs-sm);font-weight:700;line-height:1.4}
 .f-home__panel{display:grid;gap:var(--f-card-gap);align-content:start;min-width:0}
 .f-home__setup{display:grid;gap:var(--f-card-gap);min-width:0}
@@ -404,6 +411,27 @@
 .f-home__action{display:grid;gap:var(--f-s2);min-width:0}
 .f-home__action > .f-btn{width:100%;min-height:var(--f-btn-h);margin-right:0}
 .f-home__note{margin:0;font-size:var(--f-fs-sm);line-height:1.4;color:var(--f-muted);text-wrap:pretty}
+/* richer home (owner ask 2026-12-21: "the main pages look too boring"): a larger emblem drawing in the hero, short fact
+   chips (square display labels, never pills or controls), a three-step "How a round goes" strip and a Continue card that
+   shows the saved game. All optional; a game that passes none of them looks as before. */
+.f-home__mascot.f-home__emblem{width:min(15rem,100%);height:auto;aspect-ratio:12/7;margin-bottom:0}
+.f-home__emblem > svg{display:block;width:100%;height:100%;overflow:visible}
+.f-home__facts{justify-self:stretch;display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;padding:0;list-style:none}
+.f-home__fact{margin:0;padding:var(--f-s1) var(--f-s2);border:var(--f-border) solid currentColor;border-radius:var(--f-r-inset);
+  font-size:var(--f-fs-sm);font-weight:700;line-height:1.3}
+.f-home__round{display:grid;gap:var(--f-s2);min-width:0;padding:var(--f-card-pad);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-surface)}
+.f-home__round-title{margin:0;font-size:var(--f-fs-sm);font-weight:700;line-height:1.3;color:var(--f-muted)}
+.f-home__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3);margin:0;padding:0;list-style:none;counter-reset:f-step}
+.f-home__step{display:grid;justify-items:start;align-content:start;gap:var(--f-s1);min-width:0;font-size:var(--f-fs-sm);font-weight:700;line-height:1.3;text-wrap:balance}
+.f-home__step-icon{width:1.75rem;height:1.75rem;color:var(--f-ink)}
+.f-home__continue{display:grid;gap:var(--f-s1);width:100%;min-height:var(--f-btn-h);padding:var(--f-card-pad);text-align:left;font:inherit;
+  border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-surface);color:var(--f-ink)}
+.f-home__continue-label{font-size:var(--f-fs-lg);font-weight:700;line-height:1.15}
+.f-home__continue-label::after{content:" \2192"}
+.f-home__continue-detail{font-size:var(--f-fs-sm);line-height:1.4;color:var(--f-muted)}
+.f-home__continue:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
+@media (min-width:60rem){.f-home__mascot.f-home__emblem{width:min(22rem,100%);height:auto}}
+@media (orientation:landscape) and (max-height:36rem){.f-home__mascot.f-home__emblem{width:9rem;height:auto}}
 /* inputs and buttons share one height, so their labels sit on one baseline */
 .f-home .f-input,.f-home .f-select,.f-home .f-btn{min-height:var(--f-btn-h)}
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){

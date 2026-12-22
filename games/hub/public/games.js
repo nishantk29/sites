@@ -18,7 +18,7 @@ window.GAMES = [
     mark: '<path d="M24 3L29 27H19Z"/><rect x="14" y="27" width="20" height="4" rx="2"/><rect x="21" y="31" width="6" height="14" rx="3"/>'
   },
   {
-    id: "quest", visible: true, kind: "game",
+    id: "quest", visible: false, kind: "game",
     name: "Quest Night",
     href: "https://questnight.hatethespurs.com",
     players: "5-10 players", min: 5, max: 10,
@@ -30,7 +30,7 @@ window.GAMES = [
     mark: '<rect x="9" y="5" width="4" height="38" rx="2"/><path d="M13 7H38L31 16L38 25H13Z"/>'
   },
   {
-    id: "gilded", visible: true, kind: "game",
+    id: "gilded", visible: false, kind: "game",
     name: "The Gilded Chamber",
     href: "https://gildedchamber.hatethespurs.com",
     players: "5-10 players", min: 5, max: 10,
@@ -122,7 +122,7 @@ window.GAMES = [
     mark: '<path d="M6 8H42V32H22L12 41V32H6Z"/>'
   },
   {
-    id: "truths", visible: true, kind: "game",
+    id: "truths", visible: false, kind: "game",
     name: "Two Truths",
     href: "https://twotruths.hatethespurs.com",
     players: "3-10 players", min: 3, max: 10,
@@ -133,7 +133,7 @@ window.GAMES = [
     mark: '<rect x="4" y="6" width="26" height="18" rx="5"/><rect x="18" y="24" width="26" height="18" rx="5" opacity=".55"/>'
   },
   {
-    id: "table", visible: true, kind: "game",
+    id: "table", visible: false, kind: "game",
     name: "Table Questions",
     href: "https://tablequestions.hatethespurs.com",
     players: "2-12 players", min: 2, max: 12,
@@ -275,5 +275,16 @@ window.GAMES = [
     about: "A quick resource-trading card game for three or four. Pass one phone, or play the computers. Original cards and art.",
     color: "#8CC084", ink: "#111113",
     mark: '<path d="M16 41 18 11 24 5 30 11 32 41Z"/><rect x="10" y="40" width="28" height="4" rx="2"/>'
+  },
+  {
+    id: "arcade", visible: false, kind: "game",
+    name: "Arcade",
+    href: "https://arcade.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
+    tag: "Original arcade games that play offline.",
+    about: "Original arcade games saved on your phone. They work with no signal, on a car trip or a plane.",
+    color: "#EFCB6A", ink: "#111113",
+    mark: '<rect x="8" y="10" width="10" height="6"/><rect x="19" y="10" width="10" height="6"/><rect x="30" y="10" width="10" height="6"/><circle cx="24" cy="26" r="3.500"/><rect x="14" y="38" width="20" height="5" rx="2"/>'
   }
 ];
