@@ -340,7 +340,7 @@ function board() {
       c ? cardNode(c) : h('div', { class: 'ht-slot__empty', 'aria-hidden': 'true' }, ''),
       h('span', { class: `ht-slot__who${seat === g.turn && g.phase === 'play' ? ' ht-slot__who--turn' : ''}`, 'data-zone': seatZone(seat) },
         h('strong', {}, name), h('span', {}, `${g.scores[seat]} pts`), h('span', { 'data-count': `taken-${seat}` }, `+${taken[seat]} now`),
-        session.tags?.[seat] ? h('span', {}, session.tags[seat]) : null));
+        session.tags?.[seat] === 'away' ? h('span', {}, 'away') : null));
   });
   const caption = showLast
     ? `Last trick: ${nameOf(g.lastTrick.winner)} took it${g.lastTrick.points ? `, ${plural(g.lastTrick.points, 'point')}` : ''}.`
@@ -352,8 +352,10 @@ function board() {
 }
 
 const computersLine = () => {
-  const lvl = session.mode === 'bot' ? level() : session.tags?.includes('computer') ? session.view.level : null;
-  return lvl ? ` Computers: ${LEVEL_WORD[lvl]}.` : '';
+  if (session.mode === 'bot') return ` Computers: ${LEVEL_WORD[level()]}.`;
+  // In a room some of the names are people, so say which are not.
+  const names = session.names.filter((_, seat) => session.tags?.[seat] === 'computer');
+  return names.length ? ` ${listNames(names)} ${names.length === 1 ? 'is a computer' : 'are computers'} (${LEVEL_WORD[session.view.level]}).` : '';
 };
 
 function menuBar() {

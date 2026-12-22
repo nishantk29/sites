@@ -119,7 +119,7 @@
 .ht-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
 .ht-level__row .ht-btn{padding:0 var(--f-s2)}
 
-/* Rooms: a slot says who a computer is playing for, so the four name boxes share one height */
+/* Rooms: a slot can also say "away", so the four name boxes share one height */
 .ht-bar{align-items:center;gap:var(--f-s3)}
 .ht-trick{align-items:stretch}
 .ht-slot{grid-template-rows:auto 1fr}

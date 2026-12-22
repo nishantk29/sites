@@ -19,7 +19,7 @@ faces with the kit's `.ct-card` classes, placed by `fanLayout`. The curtain draw
 ## Rooms
 
 The same table, with you always in the first slot. "Your turn" is a filled accent band; anyone else's turn is a plain heading. A slot
-says "computer" or "away" when nobody is holding a phone for that seat. On a phone, Play and Pass stick to the bottom edge.
+says "away" when that phone has dropped out, and the line under the trick names the computers. On a phone, Play and Pass stick to the bottom edge.
 
 ## Exceptions
 
