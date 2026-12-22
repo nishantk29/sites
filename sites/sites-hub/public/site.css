@@ -27,6 +27,7 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .site--gamenight,.jump--gamenight,:root[data-showing="gamenight"] .walk{--tint:var(--t-gamenight);--mark:var(--m-gamenight)}
 
 .intro,.site__words{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
+.site{box-sizing:border-box}
 
 /* The masthead: the name, large, with the two tools at its right. No bar and no rule. */
 .nk-top{position:static;border:0;background:transparent}
@@ -51,8 +52,9 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 /* One screen per site. Without the stage: its still picture and its words on its own tint. */
 .walk{position:relative;background:var(--tint,var(--bg));transition:background-color .5s ease}
 .walk__stage{display:none}
-.site{display:grid;gap:var(--s4);align-content:center;background:var(--tint);padding:var(--s7) 0;scroll-margin-top:0}
-.site__art{display:block;width:min(34rem,100% - 2 * var(--margin));height:auto;margin-inline:auto}
+.site{display:grid;gap:var(--s4);align-content:center;background:var(--tint);padding:var(--s7) var(--margin);scroll-margin-top:0}
+.site__words{width:min(var(--maxw),100%)}
+.site__art{display:block;width:min(34rem,100%);height:auto;margin-inline:auto}
 .site__words{display:grid;gap:var(--s3);justify-items:start;align-content:center}
 .site__name{margin:0;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
 .site__desc{margin:0;max-width:30ch;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2)}
@@ -62,23 +64,24 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .go:hover{color:var(--ink);text-decoration-thickness:.34em}
 .go:focus-visible,.jump:focus-visible,.nk-top__brand:focus-visible,.nk-foot a:focus-visible,.pick__go:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
 @media (min-width:60rem){
-  .site{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;min-height:32rem}
+  .site{grid-template-columns:repeat(2,minmax(0,calc(var(--maxw) / 2)));justify-content:center;align-items:center;min-height:32rem}
   .site__art{grid-column:2;grid-row:1}
-  .site__words{grid-column:1;grid-row:1;width:auto;margin:0 0 0 max(var(--margin),(100% - var(--maxw)) / 2 * 2)}
+  .site__words{grid-column:1;grid-row:1}
 }
 
 /* With the stage: one canvas stays put behind the screens and the things pass across it as you scroll. */
-.has-stage .walk__stage{display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.has-stage .walk{display:grid}
+.has-stage .walk__stage{grid-area:1/1;align-self:start;display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .has-stage #stage{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .has-stage #stage:active{cursor:grabbing}
-.has-stage .walk__sites{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.has-stage .walk__sites{grid-area:1/1;position:relative;min-width:0;pointer-events:none}
 .has-stage .site{box-sizing:border-box;min-height:100vh;min-height:100svh;align-content:end;background:transparent}
 .has-stage .site__art{display:none}
-@media (max-width:59.99rem){:root.has-stage{scroll-snap-type:y proximity}.has-stage .site{scroll-snap-align:start;padding-bottom:var(--s5)}}
+@media (max-width:59.99rem){:root.has-stage{scroll-snap-type:y proximity}.has-stage .site{scroll-snap-align:start;padding-bottom:var(--s5)}.has-stage .nk-foot{scroll-snap-align:end}}
 .has-stage .site__words{pointer-events:auto}
 @media (min-width:60rem){
-  .has-stage .site{grid-template-columns:minmax(0,1fr);align-content:center}
-  .has-stage .site__words{grid-column:1;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;pointer-events:none}
+  .has-stage .site{grid-template-columns:minmax(0,calc(var(--maxw)));align-content:center}
+  .has-stage .site__words{grid-column:1;pointer-events:none}
   .has-stage .site__words>*{pointer-events:auto;max-width:min(24rem,100%)}
   .has-stage .site__name{max-width:min(34rem,100%)}
 }
@@ -87,7 +90,8 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 /* The end: the sign-off as large as the name at the top. */
 .nk-foot{border:0;margin-top:0;background:var(--bg)}
 .nk-foot__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s4);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s8) 0 var(--s6)}
-.nk-foot .nk-foot__made{font-family:var(--font-display);font-size:var(--fs-title1);line-height:var(--lh-title1);min-height:var(--control-h);display:inline-flex;align-items:center}
+.nk-foot .nk-foot__made{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);min-height:var(--control-h);display:inline-flex;align-items:center}
+@media (min-width:60rem){.nk-foot .nk-foot__made{font-size:var(--fs-title1);line-height:var(--lh-title1)}}
 
 /* Credits: one quiet section per site with its groups and plain lists. */
 .credit .credit__group{display:grid;gap:var(--s2);margin-top:var(--s2)}
