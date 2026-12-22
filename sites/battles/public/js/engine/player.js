@@ -14,7 +14,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
   const army = buildArmy(UNITS, seed);
   let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, visible = true;
   let cam = { ...(still.matches ? SHOTS[0] : WHOLE) };
-  let auto = true;
+  let auto = true, shift = 0;
 
   // The art draws the picture. No scene means this browser cannot draw it; the words below still tell the battle.
   const scene = art.create(canvas, army);
@@ -39,6 +39,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
       const r = Math.min(2, devicePixelRatio || 1);
       canvas.width = Math.round(stage.clientWidth * r);
       canvas.height = Math.round(stage.clientHeight * r);
+      shift = Number(getComputedStyle(stage).getPropertyValue('--picture-shift')) || 0;
       dirty = true;
     }
     new ResizeObserver(resize).observe(stage);
@@ -65,6 +66,8 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
       if (still.matches && !playing && !dirty) return;
       dirty = false;
       const { viewProj, eye } = view(cam, canvas.width / canvas.height);
+      // A page that lays words over one side of the picture sets --picture-shift, and the view slides out from under them.
+      if (shift) for (let i = 0; i < 16; i += 4) viewProj[i] += shift * viewProj[i + 3];
       scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
       label(viewProj);
     }
@@ -72,10 +75,11 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
     function label(m) {
       const w = stage.clientWidth, h = stage.clientHeight;
       const placed = [];
-      for (const { u, el } of tags) {
+      const focus = CHAPTERS[chapterAt(CHAPTERS, t)].focus;
+    for (const { u, el } of tags) {
         const pose = poseAt(u.keys, t);
         const left = u.figures.filter((f) => f.falls > t).length / u.figures.length;
-        const p = names.checked && left > 0.3 && project(m, pose.x + u.tag[0], 3, pose.z + u.tag[1]);
+        const p = names.checked && left > 0.3 && (!focus || focus.includes(u.id)) && project(m, pose.x + u.tag[0], 3, pose.z + u.tag[1]);
         const shown = p && p[0] > 0.02 && p[0] < 0.98 && p[1] > 0.04 && p[1] < 0.97;
         el.hidden = !shown;
         if (!shown) continue;
