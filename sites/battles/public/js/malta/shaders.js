@@ -201,9 +201,32 @@ export const WALL_V = `${HEAD}
 layout(location=0) in vec2 aAt; out vec2 vUv;
 void main() { vUv = aAt * 0.5 + 0.5; gl_Position = vec4(aAt, 0.0, 1.0); }`;
 
+// The plaster never moves, so it is worked out once for each size of the picture and kept.
+export const PLASTER_F = `${HEAD}${NOISE}
+in vec2 vUv; out vec4 oOld; uniform vec2 uWall;
+void main() {
+  vec2 s = vUv * uWall; // the wall itself, in screen points
+  float bloom = fbm(s * 0.008 + 2.0);
+  float grain = (0.965 + 0.07 * noise(vec2(s.x * 0.03 + s.y * 0.02, s.y * 0.32))) * (0.95 + 0.10 * hash(floor(s * 1.3)));
+  float crack = 1.0;
+  for (int i = 0; i < 2; i++) {
+    vec2 q = s * (i == 0 ? 0.0042 : 0.0075) + vec2(float(i) * 13.0, 5.0);
+    q += (vec2(noise(q * 7.0), noise(q * 7.0 + 9.0)) - 0.5) * 0.13;
+    vec2 cell = floor(q), fr = fract(q); float a = 9.0, b = 9.0;
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+      vec2 n = vec2(float(x), float(y)), h = vec2(hash(cell + n), hash(cell + n + 31.7));
+      float r = length(n + h - fr); if (r < a) { b = a; a = r; } else b = min(b, r);
+    }
+    float keep = 0.75 * smoothstep(0.60, 0.80, noise(s * 0.006 + float(i) * 21.0));
+    crack = min(crack, 1.0 - keep * smoothstep(0.0075, 0.0, b - a));
+  }
+  float loss = smoothstep(0.90, 0.915, noise(s * 0.045 + 71.0) * 0.76 + noise(s * 0.2) * 0.24);
+  oOld = vec4(0.05 + 0.13 * smoothstep(0.45, 0.8, bloom), (grain - 0.85) / 0.25, crack, loss);
+}`;
+
 export const WALL_F = `${HEAD}${NOISE}
 in vec2 vUv; out vec4 oColour;
-uniform sampler2D uColour, uForm, uDepth; uniform vec2 uPx; uniform float uUnit, uNight;
+uniform sampler2D uColour, uForm, uDepth, uPlaster; uniform vec2 uPx; uniform float uUnit, uNight;
 float dist(vec2 uv) { float z = texture(uDepth, uv).r * 2.0 - 1.0; return 2.0 * 2.0 * 1200.0 / (1202.0 - z * 1198.0); }
 void main() {
   vec2 s = vUv / uPx / uUnit; // the wall itself, in screen points
@@ -226,26 +249,12 @@ void main() {
   line *= (0.62 + 0.5 * noise(s * 0.09 + 3.0)) * mix(1.0, 0.45, smoothstep(70.0, 260.0, d)); // lighter lines far off
   c = mix(c, vec3(0.25, 0.14, 0.10) * mix(1.0, 0.5, uNight), clamp(line, 0.0, 0.85));
 
-  // Plaster: lime bloom, trowel marks, grain, hairline cracks, and a few small losses.
-  float bloom = fbm(s * 0.008 + 2.0);
-  c = mix(c, vec3(0.90, 0.85, 0.74) * mix(1.0, 0.45, uNight), 0.05 + 0.13 * smoothstep(0.45, 0.8, bloom));
-  c *= 0.965 + 0.07 * noise(vec2(s.x * 0.03 + s.y * 0.02, s.y * 0.32));
-  c *= 0.95 + 0.10 * hash(floor(s * 1.3));
-  float crack = 1.0;
-  for (int i = 0; i < 2; i++) {
-    vec2 q = s * (i == 0 ? 0.0042 : 0.0075) + vec2(float(i) * 13.0, 5.0);
-    q += (vec2(noise(q * 7.0), noise(q * 7.0 + 9.0)) - 0.5) * 0.13;
-    vec2 cell = floor(q), fr = fract(q); float a = 9.0, b = 9.0;
-    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-      vec2 n = vec2(float(x), float(y)), h = vec2(hash(cell + n), hash(cell + n + 31.7));
-      float r = length(n + h - fr); if (r < a) { b = a; a = r; } else b = min(b, r);
-    }
-    float keep = 0.75 * smoothstep(0.60, 0.80, noise(s * 0.006 + float(i) * 21.0));
-    crack = min(crack, 1.0 - keep * smoothstep(0.0075, 0.0, b - a));
-  }
-  c = mix(c * 0.55, c, crack);
-  float loss = smoothstep(0.90, 0.915, noise(s * 0.045 + 71.0) * 0.76 + noise(s * 0.2) * 0.24);
-  c = mix(c, vec3(0.87, 0.81, 0.69) * mix(1.0, 0.5, uNight), loss * 0.8);
+  // Old plaster: how much lime bloom, grain, crack and loss there is at this spot of the wall.
+  vec4 old = texture(uPlaster, vUv);
+  c = mix(c, vec3(0.90, 0.85, 0.74) * mix(1.0, 0.45, uNight), old.r);
+  c *= 0.85 + 0.25 * old.g;
+  c = mix(c * 0.55, c, old.b);
+  c = mix(c, vec3(0.87, 0.81, 0.69) * mix(1.0, 0.5, uNight), old.a * 0.8);
   vec2 v = vUv - 0.5;
   c *= 1.0 - dot(v, v) * 0.30;
   oColour = vec4(c, 1.0);

@@ -44,8 +44,8 @@ export function create(canvas, army) {
     for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); at[n] = gl.getUniformLocation(p, n); }
     return { p, at };
   };
-  const land = program(S.LAND_V, S.LAND_F), solid = program(S.SOLID_V, S.SOLID_F), puff = program(S.PUFF_V, S.PUFF_F), wall = program(S.WALL_V, S.WALL_F);
-  if (!land || !solid || !puff || !wall) return null;
+  const land = program(S.LAND_V, S.LAND_F), solid = program(S.SOLID_V, S.SOLID_F), puff = program(S.PUFF_V, S.PUFF_F), wall = program(S.WALL_V, S.WALL_F), plaster = program(S.WALL_V, S.PLASTER_F);
+  if (!land || !solid || !puff || !wall || !plaster) return null;
 
   // ---- Surfaces ----
   const texture = (filter, wrap = gl.CLAMP_TO_EDGE) => {
@@ -295,9 +295,29 @@ export function create(canvas, army) {
 
   // ---- The canvas behind the wall ----
   const colour = texture(gl.LINEAR), form = texture(gl.LINEAR), depth = texture(gl.NEAREST), target = gl.createFramebuffer();
-  let tw = 0, th = 0, unit = 1;
+  const old = texture(gl.LINEAR), oldTarget = gl.createFramebuffer();
+  let tw = 0, th = 0, unit = 1, pw = 0, ph = 0, oldFor = 0;
+  // The scene is drawn at the screen's own size, and at less on a device that cannot keep up. The plaster stays sharp.
+  let share = 1, slow = 0, before = 0;
+  function pace() {
+    const at = performance.now(), gap = at - before;
+    before = at;
+    slow = gap > 40 && gap < 400 ? slow + 1 : Math.max(0, slow - 2);
+    if (slow > 30 && share > 0.5) { share -= 0.25; slow = 0; }
+  }
+  function age() {
+    const wide = canvas.clientWidth;
+    if (canvas.width === pw && canvas.height === ph && wide === oldFor) return;
+    pw = canvas.width; ph = canvas.height; oldFor = wide;
+    gl.bindTexture(gl.TEXTURE_2D, old); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, pw, ph, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, oldTarget);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, old, 0);
+    gl.viewport(0, 0, pw, ph); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    gl.useProgram(plaster.p); gl.uniform2f(plaster.at.uWall, wide, (wide * ph) / pw);
+    gl.bindVertexArray(wallVao); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
   function size() {
-    const point = canvas.width / Math.max(1, canvas.clientWidth), boost = point < 1.5 ? 1.5 : 1;
+    const point = canvas.width / Math.max(1, canvas.clientWidth), boost = (point < 1.5 ? 1.5 : 1) * share;
     const w = Math.round(canvas.width * boost), h = Math.round(canvas.height * boost);
     if (w === tw && h === th) return;
     tw = w; th = h; unit = point * boost;
@@ -322,7 +342,7 @@ export function create(canvas, army) {
   function draw({ t, clock: now, viewProj, eye }) {
     if (gl.isContextLost()) return;
     clock = now;
-    size();
+    pace(); size(); age();
     const night = nightAt(t);
     clouds = []; fires = [];
     for (const k in kit) kit[k].n = 0;
@@ -375,7 +395,7 @@ export function create(canvas, army) {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.disable(gl.DEPTH_TEST);
     gl.useProgram(wall.p);
-    bind(0, colour, wall.at.uColour); bind(1, form, wall.at.uForm); bind(2, depth, wall.at.uDepth);
+    bind(0, colour, wall.at.uColour); bind(1, form, wall.at.uForm); bind(2, depth, wall.at.uDepth); bind(3, old, wall.at.uPlaster);
     gl.uniform2f(wall.at.uPx, 1 / tw, 1 / th); gl.uniform1f(wall.at.uUnit, unit); gl.uniform1f(wall.at.uNight, night);
     gl.bindVertexArray(wallVao);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
