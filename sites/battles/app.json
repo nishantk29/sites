@@ -125,6 +125,15 @@
           "public/fonts/abyssinica-sil-ethiopic-400-normal.woff2",
           "public/fonts/abyssinica-sil-OFL.txt"
         ]
+      },
+      {
+        "name": "Della Respira (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/google/fonts/tree/main/ofl/dellarespira",
+        "files": [
+          "public/fonts/della-respira-latin-400-normal.woff2",
+          "public/fonts/della-respira-OFL.txt"
+        ]
       }
     ],
     "note": "Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work."

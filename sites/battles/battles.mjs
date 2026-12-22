@@ -5,7 +5,7 @@ export const BATTLES = [
   { slug: 'red-cliffs', name: 'Red Cliffs', year: '208', place: 'China', art: 'Ink scroll' },
   { slug: 'agincourt', name: 'Agincourt', year: '1415', place: 'France', art: 'Illuminated manuscript', ready: true },
   { slug: 'panipat', name: 'First Panipat', year: '1526', place: 'India', art: 'Mughal miniature', ready: true },
-  { slug: 'malta', name: 'Siege of Malta', year: '1565', place: 'Malta' },
+  { slug: 'malta', name: 'Siege of Malta', year: '1565', place: 'Malta', art: 'Painted siege frescoes', ready: true },
   { slug: 'austerlitz', name: 'Austerlitz', year: '1805', place: 'Moravia' },
   { slug: 'ayacucho', name: 'Ayacucho', year: '1824', place: 'Peru', art: 'Carved Huamanga stone', ready: true },
   { slug: 'gettysburg', name: 'Gettysburg', year: '1863', place: 'United States', art: 'Hand-coloured lithograph', ready: true },
