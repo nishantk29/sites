@@ -1,6 +1,7 @@
 // Review screenshots of the main screens at every width, light and dark, in WebKit (the phone browser).
+// PW_BROWSER=chromium uses Chromium instead, at PW_CHROMIUM when set, for a machine without WebKit.
 //   node scripts/shots.mjs <out dir> [width,width]     needs `npm run build` first; starts its own server
-import { webkit } from '@playwright/test';
+import { chromium, webkit } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -19,7 +20,9 @@ for (let i = 0; i < 50; i++) {
   await new Promise((r) => setTimeout(r, 200));
 }
 
-const browser = await webkit.launch();
+const browser = process.env.PW_BROWSER === 'chromium'
+  ? await chromium.launch({ executablePath: process.env.PW_CHROMIUM, args: ['--no-sandbox'] })
+  : await webkit.launch();
 try {
   for (const width of widths) {
     for (const theme of ['light', 'dark']) {
