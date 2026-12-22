@@ -6,6 +6,7 @@ import { parseRidepath } from './lib/path.js';
 import { buildBoard, pathRowUsable } from './lib/board.js';
 import { FEEDS, SUBWAY_FEEDS } from './lib/feeds.js';
 import { decodeTrips, mergeTrains } from './lib/trips.js';
+import { GBFS, compactInfo, compactStatus } from './lib/bikes.js';
 import stationsFile from '../public/data/stations.json';
 import linesFile from '../public/data/lines.json';
 import names from './data/stop-names.json';
@@ -17,6 +18,8 @@ const LINE_KEYS = new Set(linesFile.lines.map((l) => l.key));
 const FEED_TTL_S = 20;
 const BOARD_TTL_S = 10;
 const TRAINS_TTL_S = 15;
+const DOCKS_TTL_S = 3600; // dock names and places
+const BIKES_TTL_S = 30; // bikes and free docks; the feed itself refreshes every 60 s
 const MAX_IDS = 8;
 const UPSTREAM_TIMEOUT_MS = 5000;
 const CACHE_ORIGIN = 'https://cache.nyc-trains.internal';
@@ -54,6 +57,8 @@ function route(request, env, ctx) {
   const url = new URL(request.url);
   if (url.pathname === '/api/board') return board(request, url, env, ctx);
   if (url.pathname === '/api/trains') return trains(url, ctx);
+  if (url.pathname === '/api/bikes/docks') return bikeDocks(ctx);
+  if (url.pathname === '/api/bikes') return bikes(ctx);
   if (url.pathname === '/api/health') return json({ ok: true, now: Math.floor(Date.now() / 1000) }, 0);
   if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 0, 404);
   if (url.pathname.startsWith('/line/')) return linePage(request, url, env);
@@ -122,6 +127,44 @@ async function trains(url, ctx) {
   const res = json({ now, feeds, trains: mergeTrains(ok, now) }, ok.length ? TRAINS_TTL_S : 0, ok.length ? 200 : 502);
   if (ok.length) ctx.waitUntil(cache.put(key, res.clone()));
   return withHeader(res, 'x-trains-cache', 'miss');
+}
+
+// Bike share: the dock list (an hour) and the counts (30 s) are separate answers, so a phone re-downloads only numbers.
+async function bikeDocks(ctx) {
+  const r = await settle(getBikeInfo(caches.default, ctx));
+  if (!r.ok) return json({ error: 'bike share docks could not load' }, 0, 502);
+  return json({ v: r.data.v, docks: r.data.docks }, DOCKS_TTL_S);
+}
+
+async function bikes(ctx) {
+  const cache = caches.default;
+  const key = new Request(`${CACHE_ORIGIN}/bikes`);
+  const hit = await cache.match(key);
+  if (hit) return withHeader(hit, 'x-bikes-cache', 'hit');
+  const info = await settle(getBikeInfo(cache, ctx));
+  if (!info.ok) return json({ error: 'bike share could not load' }, 0, 502);
+  const r = await settle(fetchJson(GBFS.status));
+  if (!r.ok) return json({ error: 'bike share could not load' }, 0, 502);
+  const res = json({ now: Math.floor(Date.now() / 1000), ...compactStatus(r.data, info.data) }, BIKES_TTL_S);
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return withHeader(res, 'x-bikes-cache', 'miss');
+}
+
+async function getBikeInfo(cache, ctx) {
+  const m = mem.get('bike-info');
+  if (m && Date.now() - m.at < DOCKS_TTL_S * 1000) return m.data;
+  const key = new Request(`${CACHE_ORIGIN}/feed/bike-info`);
+  const hit = await cache.match(key);
+  const data = hit ? await hit.json() : compactInfo(await fetchJson(GBFS.info));
+  if (!hit) ctx.waitUntil(cache.put(key, new Response(JSON.stringify(data), { headers: { 'content-type': 'application/json', 'cache-control': `s-maxage=${DOCKS_TTL_S}` } })));
+  mem.set('bike-info', { at: Date.now(), data });
+  return data;
+}
+
+async function fetchJson(u) {
+  const r = await fetch(u, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS), headers: { accept: 'application/json' } });
+  if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
+  return r.json();
 }
 
 async function getFeed(feedKey, cache, ctx, kind = 'arrivals') {
