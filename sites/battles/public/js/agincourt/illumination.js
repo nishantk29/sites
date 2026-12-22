@@ -130,15 +130,15 @@ function paintAtlas(q, wide) {
 let reading = 1; // which of the three modern estimates is on the field
 export const setReading = (i) => { reading = Math.max(0, Math.min(ESTIMATES.length - 1, i)); };
 
-const MAN = 0.043, clamp = (v) => Math.min(1, Math.max(0, v));
+const MAN = 0.06, clamp = (v) => Math.min(1, Math.max(0, v));
 
 function plantWoods() {
   const rand = rng(77), out = [];
-  const clear = [[-56, -8, 9.5], [56, 0, 9.5], [-27, 57, 7]];
+  const clear = [[-56, -2, 9.5, 12], [56, 7, 9.5, 13], [-27, 58, 8, 9]]; // x, z, half width, half depth
   for (let z = PICTURE.hinge + 1; z < PICTURE.foot - 2; z += 3.3) for (let x = -64; x <= 64; x += 3.7) {
     const px = x + (rand() - 0.5) * 2.6, pz = z + (rand() - 0.5) * 2.4, edge = woodEdge(pz, px < 0 ? 0 : 1);
-    if (Math.abs(px) < edge + 1.4 || Math.abs(px) > 64.5 || clear.some(([a, b, r]) => Math.hypot(px - a, pz - b) < r)) continue;
-    out.push(['tree/' + Math.floor(rand() * 5), px, pz, 0.036 + rand() * 0.014, rand() < 0.5]);
+    if (Math.abs(px) < edge + 1.4 || Math.abs(px) > 64.5 || clear.some(([a, b, r, q]) => Math.hypot((px - a) / r, (pz - b) / q) < 1)) continue;
+    out.push(['tree/' + Math.floor(rand() * 5), px, pz, 0.042 + rand() * 0.016, rand() < 0.5]);
   }
   out.push(['castle/0', -56, -6, 0.056], ['church/0', 57, 1, 0.056], ['house/0', 50.5, 4.5, 0.05], ['house/1', 61, 6, 0.05, true],
     ['house/1', -31, 57, 0.05], ['house/0', -23.5, 58.5, 0.05, true], ['cart/0', -7, 58, 0.045], ['cart/1', 0, 59.5, 0.045], ['cart/0', 7, 57.6, 0.045, true]);
@@ -212,7 +212,7 @@ export function create(canvas, army) {
       (unit.flags || []).forEach(([name, u, v], k) => {
         const fall = unit.side === 'france' ? smooth(clamp((0.62 - pose.alive) / 0.2)) : 0;
         place(pose, u, v, at);
-        put(`flag/${name}`, at[0], 0, at[1], 0.052, { turn: -fall * 1.35, alpha: show * (1 - clamp((fall - 0.8) * 5)), wave: 1 + ui + k });
+        put(`flag/${name}`, at[0], 0, at[1], 0.066, { turn: -fall * 1.35, alpha: show * (1 - clamp((fall - 0.8) * 5)), wave: 1 + ui + k });
       });
     });
   }
@@ -231,7 +231,7 @@ export function create(canvas, army) {
       const P = (q) => [ax + (bx - ax) * q, 3 + 4 * top * q * (1 - q) - 2.6 * q, az + (bz - az) * q], a = P(u), b = P(u + 0.02);
       const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
       const sx = (d[0] * R[0] + d[1] * R[1] + d[2] * R[2]) / lr, sy = (d[0] * U[0] + d[1] * U[1] + d[2] * U[2]) / lu;
-      put('arrow/0', a[0], a[1], a[2], 0.034, { turn: Math.atan2(sy, sx), alpha: clamp(u * 12) * clamp((1 - u) * 14), back: -3 });
+      put('arrow/0', a[0], a[1], a[2], 0.042, { turn: Math.atan2(sy, sx), alpha: clamp(u * 12) * clamp((1 - u) * 14), back: -3 });
     }
   }
 
@@ -251,7 +251,7 @@ export function create(canvas, army) {
       ], light);
       for (const [key, x, z, size, flip] of woods) put(key, x, 0, z, size, { flip });
       const planted = smooth(clamp((t - 24.5) / 2.5));
-      if (planted) for (const [x, z, v] of stakes) put(`stake/${v}`, x, 0, z, 0.034 * planted, {});
+      if (planted) for (const [x, z, v] of stakes) put(`stake/${v}`, x, 0, z, 0.046 * planted, {});
       people(t, clock, cam.yaw);
       arrows(t);
       order.length = n; for (let i = 0; i < n; i++) order[i] = i;

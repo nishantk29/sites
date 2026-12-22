@@ -20,7 +20,7 @@ function pens(c, scale, ox, oz) {
   const [g, metal] = both;
   metal.fillStyle = '#000'; metal.save(); metal.setTransform(1, 0, 0, 1, 0, 0); metal.fillRect(0, 0, m.width, m.height); metal.restore();
   const shape = (path, colour, line = 0.18) => { g.fillStyle = colour; g.fill(path); if (line) { g.lineWidth = line; g.strokeStyle = INK; g.stroke(path); } metal.fillStyle = colour === C.gold ? '#fff' : '#000'; metal.fill(path); };
-  return { g, shape, m };
+  return { g, shape, m, dull: (path) => { metal.fillStyle = '#000'; metal.fill(path); } };
 }
 const poly = (points) => { const p = new Path2D(); points.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); return p; };
 const box = (x, y, w, h) => { const p = new Path2D(); p.rect(x, y, w, h); return p; };
@@ -149,11 +149,11 @@ export function paintField(scale) {
 
 // The sky panel: distant blue hills under a sky that deepens to ultramarine, in a gold frame with an arched top.
 export function paintSky(scale) {
-  const X = 70, c = board(X * 2 * scale, SKY * scale), { g, shape, m } = pens(c, scale, X, SKY), rand = rng(1410);
+  const X = 70, c = board(X * 2 * scale, SKY * scale), { g, shape, m, dull } = pens(c, scale, X, SKY), rand = rng(1410);
   const arch = (r, y0) => { const p = new Path2D(); p.moveTo(-r, 0); p.lineTo(-r, -20); p.lineTo(-r + 14, -20); p.bezierCurveTo(-r + 14, y0 + 3, -26, y0, 0, y0); p.bezierCurveTo(26, y0, r - 14, y0 + 3, r - 14, -20); p.lineTo(r, -20); p.lineTo(r, 0); p.closePath(); return p; };
   shape(arch(70, -SKY + 0.2), C.gold, 0.3); shape(arch(69.2, -SKY + 1), '#b4545f', 0.2); shape(arch(67.6, -SKY + 2.4), C.gold, 0.2);
   const view = arch(66.6, -SKY + 3.2);
-  g.save(); g.clip(view);
+  dull(view); g.save(); g.clip(view);
   const sky = g.createLinearGradient(0, -SKY + 3, 0, -4);
   for (const [k, col] of [[0, '#142a78'], [0.4, '#3a63b4'], [0.72, '#9dbbd8'], [1, '#f1ead2']]) sky.addColorStop(k, col);
   g.fillStyle = sky; g.fillRect(-X, -SKY, X * 2, SKY);

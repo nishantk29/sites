@@ -1,6 +1,7 @@
 # Agincourt: where it stands (paused 2026-12-21, about 11 PM ET)
 
-Work in progress. The page loads in Chromium with no script errors. Nobody has looked at the rendered page yet.
+Work in progress. Loads in Chromium with no script errors. Looked at once at laptop size, seven moments (0, 20, 35, 55, 74, 97, 120):
+the look works. Not yet looked at: phone, dark mode, the page under the picture.
 
 ## Built
 - `public/js/agincourt/battle.js`: seven chapters, 120 seconds, 40 men per figure. `ESTIMATES` and each unit's `counts`
@@ -11,7 +12,9 @@ Work in progress. The page loads in Chromium with no script errors. Nobody has l
 - `main.js`, `css/agincourt.css`, `pages/agincourt.mjs` (text and sources), Grenze Gotisch font, registry line.
 
 ## Next step
-1. Screenshot t = 0, 35, 74, 97, 120 and the whole page; tune the look, camera shots and name tags. Avoid a cartoon feel.
+1. Fix what the first look showed: units that have left keep their name tags (move them far off the page at the end); woods hide part of
+   "Azincourt" and "Tramecourt"; arrows at t = 55 clump into a dark tangle; too many mallets in the air at t = 74; tags overlap at t = 35;
+   the raid at t = 97 hides behind the houses. Then check the whole-page view.
 2. `test/agincourt.test.mjs`, modelled on `battle.test.mjs`. French units end near z = -62 and fade out by design.
 3. Font credit and art note in `app.json`; run the battles tests, then `npm run precheck`.
 4. CI: `design-standard` (own fonts) and `logo-tiles` (dark favicon link in the shared page head) are red on the base branch too;

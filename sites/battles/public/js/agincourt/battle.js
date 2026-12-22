@@ -31,12 +31,13 @@ const mirrored = (id, unit) => [['West', -1], ['East', 1]].map(([name, s]) => {
 });
 
 // side: england | france. kind picks the painting. counts: figures on the field in each reading, front rank first.
-// `from` is the moment a unit first appears; `flags` are banners as [arms, across, front to back].
+// `from` is the moment a unit first appears; it waits far off the page until then.
+// `flags` are banners as [arms, across, front to back].
 export const UNITS = [
   { id: 'king', side: 'england', kind: 'englishArms', figures: 12, counts: [12, 12, 8], label: 'King Henry V', who: 'centre', tag: [0, 6], flags: [['england', 0.36, 0.6], ['george', 0.68, 0.7]], keys: [
     { t: 0, x: 0, z: 48, w: 10, d: 3.4 }, { t: 12 }, { t: 25, z: 22 }, { t: 57 }, { t: 61, z: 24.5, wild: 0.3 }, { t: 68, z: 22 },
     { t: 84, z: 17, wild: 0.5, alive: 0.94 }, { t: 98, z: 22, wild: 0.1 }, { t: 120 } ] },
-  { id: 'camoys', side: 'england', kind: 'englishArms', figures: 12, counts: [12, 12, 8], label: 'Lord Camoys', who: 'left', tag: [-3, 7], flags: [['camoys', 0.5, 0.6]], keys: [
+  { id: 'camoys', side: 'england', kind: 'englishArms', figures: 12, counts: [12, 12, 8], flags: [['camoys', 0.5, 0.6]], keys: [
     { t: 0, x: -18, z: 48, w: 10, d: 3.4 }, { t: 12 }, { t: 25, z: 22 }, { t: 57 }, { t: 61, z: 24, wild: 0.3 }, { t: 68, z: 22 },
     { t: 84, z: 17, wild: 0.5 }, { t: 98, z: 22, wild: 0.1 }, { t: 120 } ] },
   { id: 'york', side: 'england', kind: 'englishArms', figures: 12, counts: [12, 12, 8], label: 'Duke of York', who: 'right', tag: [3, 7], flags: [['york', 0.5, 0.6]], keys: [
@@ -45,7 +46,7 @@ export const UNITS = [
   ...mirrored('wedge', { side: 'england', kind: 'archer', figures: 22, counts: [22, 20, 15], keys: [
     { t: 0, x: 9, z: 47, w: 7, d: 7 }, { t: 12 }, { t: 25, z: 20 }, { t: 60 }, { t: 72, z: 16, wild: 0.5 },
     { t: 84, z: 13, wild: 0.8 }, { t: 98, z: 20, wild: 0.2 }, { t: 120 } ] }),
-  ...mirrored('archers', { side: 'england', kind: 'archer', figures: 72, counts: [72, 62, 48], label: 'Archers', tag: [4, 9], keys: [
+  ...mirrored('archers', { side: 'england', kind: 'archer', figures: 72, counts: [72, 62, 48], label: 'Archers', tag: [4, 9], sides: { East: { label: undefined } }, keys: [
     { t: 0, x: 31, z: 46, w: 16, d: 11 }, { t: 12 }, { t: 25, x: 32, z: 19, a: -8 }, { t: 60 }, { t: 71, x: 27, z: 12, a: -50, wild: 0.6 },
     { t: 84, x: 21, z: 8, a: -62, w: 18, d: 9, wild: 1, alive: 0.985 }, { t: 99, x: 28, z: 20, a: -6, w: 16, d: 11, wild: 0.3 }, { t: 120 } ] }),
 
@@ -61,7 +62,7 @@ export const UNITS = [
   { id: 'vanEast', side: 'france', kind: 'frenchArms', figures: 40, counts: [32, 40, 40], flags: [['orleans', 0.5, 0.3]], keys: [
     { t: 0, x: 18, z: -25, w: 18, d: 11, a: 180 }, { t: 38 }, { t: 44, z: -15, wild: 0.6 }, { t: 57, x: 18, z: 9, w: 11, d: 16, wild: 0.2, alive: 0.94 },
     { t: 63, z: 12 }, { t: 74, z: 11, d: 13, alive: 0.55, wild: 0.5 }, { t: 85, z: 8, alive: 0.17, wild: 1 }, { t: 98, x: 24, z: -40, a: 380 }, { t: 105, z: -60 }, { t: 120 } ] },
-  { id: 'bows', side: 'france', kind: 'crossbow', figures: 125, counts: [100, 125, 100], label: 'Crossbowmen and archers', tag: [-22, 0], keys: [
+  { id: 'bows', side: 'france', kind: 'crossbow', figures: 125, counts: [100, 125, 100], keys: [
     { t: 0, x: 0, z: -34.5, w: 74, d: 5, a: 180 }, { t: 50 }, { t: 64, z: -36, wild: 0.3 }, { t: 82 }, { t: 98, z: -52, a: 360, wild: 1 }, { t: 105, z: -60 }, { t: 120 } ] },
   { id: 'main', side: 'france', kind: 'frenchArms', figures: 75, counts: [60, 75, 75], label: 'French main battle', who: 'Alençon and Bar', tag: [12, -4], flags: [['alencon', 0.35, 0.3]], keys: [
     { t: 0, x: 0, z: -42, w: 60, d: 6, a: 180 }, { t: 50 }, { t: 66, z: -9, w: 48, d: 8 }, { t: 74, z: -4, w: 44, alive: 0.92, wild: 0.4 },
@@ -72,7 +73,7 @@ export const UNITS = [
   { id: 'servants', side: 'france', kind: 'servant', figures: 250, counts: [0, 0, 250], keys: [
     { t: 0, x: 0, z: -53, w: 76, d: 7, a: 180 }, { t: 84 }, { t: 96, wild: 0.6 }, { t: 108, z: -62, a: 360 }, { t: 120 } ] },
   { id: 'raiders', side: 'france', kind: 'servant', figures: 15, counts: [15, 15, 15], from: 70, label: 'Raid on the baggage', tag: [0, 3], keys: [
-    { t: 0, x: -54, z: 40, w: 9, d: 5, a: 120 }, { t: 70 }, { t: 82, x: -14, z: 57, a: 95, wild: 0.6 }, { t: 90 }, { t: 104, x: -58, z: 46, a: -60 }, { t: 120 } ] },
+    { t: 0, x: -400, z: 40, w: 9, d: 5, a: 120 }, { t: 69.9 }, { t: 70, x: -54 }, { t: 82, x: -14, z: 57, a: 95, wild: 0.6 }, { t: 90 }, { t: 104, x: -58, z: 46, a: -60 }, { t: 120 } ] },
   { id: 'prisoners', side: 'france', kind: 'prisoner', figures: 24, counts: [24, 24, 24], from: 80, label: 'Prisoners', tag: [0, 5], keys: [
-    { t: 0, x: 0, z: 14, w: 24, d: 5, a: 180 }, { t: 80 }, { t: 90, z: 34, w: 28, d: 6 }, { t: 94 }, { t: 101, alive: 0.3 }, { t: 120 } ] },
+    { t: 0, x: -400, z: 14, w: 24, d: 5, a: 180 }, { t: 79.9 }, { t: 80, x: 0 }, { t: 90, z: 34, w: 28, d: 6 }, { t: 94 }, { t: 101, alive: 0.3 }, { t: 120 } ] },
 ];
