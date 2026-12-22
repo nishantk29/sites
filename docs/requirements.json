@@ -999,6 +999,15 @@
       "check": "sites/reelmap/test/service-links.test.ts",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-113",
+      "rule": "Reelmap sets page headings and poster titles in Big Shoulders and everything else in Instrument Sans, chosen for the site's own character; no narrow text is set small",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/reelmap",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": "The check is Reelmap's own browser suite (npm run test:e2e in sites/reelmap), run by hand; CI does not run it."
     }
   ]
 }
