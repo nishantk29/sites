@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { contrast } from '../packages/nk-design-system/scripts/palettes.mjs';
-import { ROOT, DARK_GROUND, MIN_DARK_STANDOFF, hex, resolve, hubGames, brand, faviconSvg, iconSvgs, accentFiles, syncKnown, darkSvg, darkFile } from './logos.mjs';
+import { ROOT, DARK_GROUND, MIN_DARK_STANDOFF, hex, resolve, hubGames, brand, markFor, faviconSvg, iconSvgs, accentFiles, syncKnown, darkSvg, darkFile } from './logos.mjs';
 
 const rd = (f) => fs.readFileSync(f, 'utf8');
 const mix = (a, b, p) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * p + parseInt(b.slice(i, i + 2), 16) * (1 - p)).toString(16).padStart(2, '0')).join('');
@@ -44,12 +44,12 @@ for (const g of hubGames()) {
   test(`${g.name}: the logo is the hub tile's (colour ${h.color}, ink ${h.ink}, mark)`, () => {
     const fav = rd(path.join(pub, 'icons/favicon.svg'));
     assert.equal(fav, faviconSvg(h), `${g.name}: favicon.svg differs from the hub tile (npm run sync-logos)`);
-    assert.ok(fav.includes(h.mark), `${g.name}: favicon.svg does not carry hub.mark`);
+    assert.ok(fav.includes(markFor(h)), `${g.name}: favicon.svg does not carry hub.mark`);
     const b = brand(h);
     for (const mode of ['light', 'dark']) {
       const s = resolve(fav, mode);
       assert.equal(hex(s[0].fill), b[mode].tile, `${g.name} (${mode}): tile`);
-      assert.equal(hex(s[1].fill), b[mode].glyph, `${g.name} (${mode}): mark colour`);
+      assert.ok(s.slice(1).some((x) => hex(x.fill) === b[mode].glyph), `${g.name} (${mode}): mark colour is ${b[mode].glyph}`);
       assert.ok(contrast(b[mode].glyph, b[mode].tile) >= 3, `${g.name} (${mode}): the mark keeps 3:1 on the tile`);
     }
     assert.equal(b.light.tile, hex(h.color), `${g.name}: the light tile is hub.color`);

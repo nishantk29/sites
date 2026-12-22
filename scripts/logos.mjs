@@ -108,17 +108,23 @@ export function brand(h) {
   const lt = hex(h.color), dt = darkTile(h.color);
   return { light: { tile: lt, glyph: glyphOn(lt, h.ink) }, dark: { tile: dt, glyph: glyphOn(dt, h.ink) } };
 }
-export const markSvg = (h, fill) => `<g class="g" fill="${fill}" transform="translate(6.4 6.4) scale(.8)">${h.mark}</g>`;
+// A hub mark may cut out in the cover colour with var(--c) (dice pips, a stroke). In a logo that colour is the tile's, written as the
+// classes k (fill) and s (stroke) so the dark variant can change it with the tile.
+export const usesCut = (h) => h.mark.includes('var(--c)');
+export const markFor = (h) => h.mark.replace(/style="fill:var\(--c\)"/g, 'class="k"')
+  .replace(/<(\w+) ([^>]*?)style="([^"]*?)stroke:var\(--c\);?([^"]*)"/g, '<$1 $2class="s" style="$3$4"');
+export const markSvg = (h, fill) => `<g class="g" fill="${fill}" transform="translate(6.4 6.4) scale(.8)">${markFor(h)}</g>`;
 
 export function faviconSvg(h) {
-  const b = brand(h), same = b.light.tile === b.dark.tile && b.light.glyph === b.dark.glyph;
-  const style = same ? '' : `<style>.t{fill:${b.light.tile}}.g{fill:${b.light.glyph}}@media (prefers-color-scheme:dark){.t{fill:${b.dark.tile}}.g{fill:${b.dark.glyph}}}</style>`;
+  const b = brand(h), cut = usesCut(h), same = !cut && b.light.tile === b.dark.tile && b.light.glyph === b.dark.glyph;
+  const k = (m) => (cut ? `.k{fill:${b[m].tile}}.s{stroke:${b[m].tile}}` : '');
+  const style = same ? '' : `<style>.t{fill:${b.light.tile}}.g{fill:${b.light.glyph}}${k('light')}@media (prefers-color-scheme:dark){.t{fill:${b.dark.tile}}.g{fill:${b.dark.glyph}}${k('dark')}}</style>`;
   const tile = same ? `<rect width="64" height="64" rx="14" fill="${b.light.tile}"/>` : '<rect class="t" width="64" height="64" rx="14"/>';
   const g = same ? markSvg(h, b.light.glyph).replace(' class="g"', '') : markSvg(h, b.light.glyph).replace(/ fill="[^"]*"/, '');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${style}${tile}${g}</svg>\n`;
 }
 // App-icon SVG copies some games keep (Mafia Night): the purpose-any tile, the maskable full bleed and the bare mark for the PWA tool.
-const big = (h, size, scale, pad) => `<g fill="${brand(h).light.glyph}" transform="translate(${pad} ${pad}) scale(${scale})">${h.mark}</g>`;
+const big = (h, size, scale, pad) => `<g fill="${brand(h).light.glyph}" transform="translate(${pad} ${pad}) scale(${scale})">${h.mark.replaceAll('var(--c)', brand(h).light.tile)}</g>`;
 export function iconSvgs(h) {
   const t = brand(h).light.tile;
   return {
