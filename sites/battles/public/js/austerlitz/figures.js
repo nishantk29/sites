@@ -3,7 +3,7 @@
 // green with tall shakos, Austrians in white with crested helmets.
 import { rng } from '../engine/timeline.js';
 
-export const CELL = 96, COLS = 15, ROWS = 8;
+export const CELL = 96, COLS = 15, ROWS = 6;
 export const POSES = { walk: 0, step: 1, fire: 2, fallen: 3, captive: 4 };
 const INK = 'rgba(46,34,28,';
 

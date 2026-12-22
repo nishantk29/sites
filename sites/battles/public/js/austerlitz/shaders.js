@@ -1,0 +1,225 @@
+// The painting's shaders. Everything the picture is made of (washes, brush strokes, mist, ice, paper) is worked out here.
+
+// Shared: soft noise, and the mist. Mist fills the ground below `mistTop`; how thick it looks depends on how much of it
+// lies between a point and the eye, so summits stand clear and valleys disappear, as they did that morning.
+const NOISE = `
+float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<4;i++){ s+=a*noise(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return s; }
+`;
+const AIR = `
+uniform vec3 eye; uniform float mistTop; uniform float mistThick; uniform float drift; uniform vec3 mistLight; uniform vec3 mistShade; uniform float patchy;
+uniform vec3 haze;
+vec4 mist(vec3 w){
+  vec3 V=normalize(eye-w);
+  float local=patchy*exp(-dot(w.xz-vec2(-42.,42.),w.xz-vec2(-42.,42.))/150.);
+  float top=mistTop+local*1.7+(fbm(w.xz*.05+drift*.3)-.5)*1.5;
+  float deep=top-w.y;
+  if(deep<=0.||mistThick<=.001) return vec4(0.);
+  float len=deep/max(V.y,.28);
+  vec2 skin=(w+V*len).xz;
+  float n=fbm(skin*.085+vec2(drift,-drift*.4));
+  float lit=smoothstep(-.10,.12,fbm(skin*.085+vec2(drift+.22,-drift*.4+.16))-n+.02);
+  float a=1.-exp(-len*(.35+1.1*n)*max(mistThick,local*.8));
+  return vec4(mix(mistShade,mistLight,lit*.75+n*.35),clamp(a,0.,.965));
+}
+vec3 far(vec3 c, vec3 w){ float d=length(eye-w); return mix(c,haze,clamp((d-150.)/330.,0.,.72)); }
+`;
+
+export const QUAD_VS = `#version 300 es
+out vec2 uv; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); uv=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;
+
+// Painted once: the ground seen from straight above. `land` holds normals (rg), height (b) and ponds (a); `drawn` holds the
+// pen and brush work done on a canvas (roads, streams, village ground, woods).
+export const GROUND_FS = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D land; uniform sampler2D drawn;
+${NOISE}
+void main(){
+  vec2 p=uv*200.-100.;
+  vec4 l=texture(land,uv); vec2 slope=(l.rg-.5)*2.; float h=l.b;
+  // Fields: long narrow strips, turned a different way in each parish.
+  vec2 w=p+vec2(fbm(p*.07)-.5,fbm(p*.07+9.)-.5)*9.;
+  vec2 parish=floor(w/17.); float turn=(hash(parish)-.5)*2.4+.5;
+  vec2 q=mat2(cos(turn),-sin(turn),sin(turn),cos(turn))*w;
+  vec2 size=vec2(1.5+hash(parish+3.)*1.6,7.+hash(parish+7.)*6.);
+  vec2 id=floor(q/size), f=fract(q/size); float k=hash(id+parish*13.), k2=hash(id*1.7+parish);
+  vec3 stubble=vec3(.87,.77,.55), plough=vec3(.66,.52,.40), winter=vec3(.66,.70,.50), fallow=vec3(.80,.74,.60), frost=vec3(.90,.89,.83);
+  vec3 c=k<.30?stubble:k<.52?plough:k<.72?winter:fallow;
+  c=mix(c,frost,.18+.42*k2*k2);
+  float furrow=sin(q.x*14.+noise(q*2.)*2.); c*=1.+(k<.52?.055:.02)*furrow;
+  float edge=min(min(f.x,1.-f.x)*size.x,min(f.y,1.-f.y)*size.y);
+  c*=1.-.20*smoothstep(.16,.0,edge)*(.4+.6*noise(q*1.3));
+  // Strokes: noise dragged down the slope, so the brush follows the shape of the hills.
+  vec2 dir=normalize(slope+vec2(.02,.031)); float s=0.,s2=0.;
+  for(int i=-7;i<8;i++){ vec2 a=p+dir*float(i)*.26; s+=noise(a*2.6); s2+=noise(a*5.5+40.); }
+  s/=15.; s2/=15.;
+  float steep=smoothstep(.03,.30,length(slope));
+  vec3 bank=mix(vec3(.70,.66,.47),vec3(.60,.56,.44),noise(p*.2));
+  c=mix(c,bank,steep*.62);
+  c*=.80+.42*s+.10*s2*(1.+steep);
+  // Low wet ground is cooler; high ground carries more frost, put on with a dry brush.
+  c=mix(c,c*vec3(.86,.95,.92),smoothstep(.16,.04,h)*.7);
+  float dry=smoothstep(.56,.72,s2*.6+noise(p*.9)*.5); c=mix(c,vec3(.95,.94,.90),dry*(.22+.34*smoothstep(.2,.5,h)));
+  // The wooded hills to the north.
+  float wood=smoothstep(.50,.62,h+(fbm(p*.12)-.5)*.22)*smoothstep(-48.,-66.,p.y);
+  vec3 trees=mix(vec3(.38,.46,.42),vec3(.56,.52,.42),fbm(p*.5)); trees*=.72+.5*noise(p*2.3);
+  c=mix(c,trees,wood*.85);
+  c*=.93+.14*fbm(p*.035+3.);
+  vec4 d=texture(drawn,uv); c=mix(c,d.rgb/max(d.a,.001),d.a);
+  float pond=smoothstep(.42,.58,l.a+(noise(p*1.7)-.5)*.12);
+  o=vec4(c,pond);
+}`;
+
+// Where hills throw shade, worked out for the sun's place in the sky at this hour. Drawn small and read back softly.
+export const SHADE_FS = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D high; uniform vec3 sun;
+float H(vec2 p){ vec4 t=texture(high,p); return (t.r*65280.+t.g*255.)/65535.*22.-3.; }
+void main(){
+  float h=H(uv), s=1.; vec2 d=sun.xz/200.; 
+  for(int i=1;i<26;i++){ float k=.7*float(i)+.03*float(i*i); vec2 p=uv+d*k; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.) break;
+    s=min(s,1.-smoothstep(-.02,.05,(H(p)-h-sun.y*k)/k)); }
+  o=vec4(s,0.,0.,1.);
+}`;
+
+export const LAND_VS = `#version 300 es
+layout(location=0) in vec3 p; uniform mat4 vp; out vec3 w; void main(){ w=p; gl_Position=vp*vec4(p,1.); }`;
+export const LAND_FS = `#version 300 es
+precision highp float; in vec3 w; out vec4 o;
+uniform sampler2D ground; uniform sampler2D land; uniform sampler2D shade; uniform vec3 sun; uniform vec3 sunTint; uniform vec3 shadeTint; uniform vec3 paper; uniform float day;
+uniform vec4 holes[7]; uniform float crack;
+${NOISE}${AIR}
+float cracks(vec2 p){ // distance to the edge between scattered cells
+  vec2 i=floor(p), f=fract(p); float a=9.,b=9.;
+  for(int y=-1;y<2;y++) for(int x=-1;x<2;x++){ vec2 g=vec2(x,y); vec2 r=g+vec2(hash(i+g),hash(i+g+31.))-f; float d=dot(r,r); if(d<a){b=a;a=d;} else if(d<b) b=d; }
+  return sqrt(b)-sqrt(a);
+}
+void main(){
+  vec2 uv=w.xz/200.+.5; vec4 g=texture(ground,uv); vec4 l=texture(land,uv);
+  vec2 s=(l.rg-.5)*2.; vec3 N=normalize(vec3(-s.x,.62,-s.y));
+  float sh=texture(shade,uv).r;
+  float d=max(dot(N,sun),0.)/max(sun.y,.25);
+  float lit=clamp(d*.62,0.,1.25)*mix(.0,1.,sh)*day;
+  // Washes go on in a few steps, each with a soft edge.
+  float step3=(floor(lit*3.5)+smoothstep(.3,.7,fract(lit*3.5)))/3.5; lit=mix(lit,step3,.45);
+  vec3 c=g.rgb*mix(shadeTint,sunTint,clamp(lit,0.,1.15));
+  // Frozen ponds: the sky lying on grey ice, with a darker shore. Near the dyke the ice breaks.
+  if(g.a>.01){
+    float shore=smoothstep(.25,.75,g.a)*(1.-smoothstep(.75,.995,g.a));
+    vec3 V=normalize(eye-w); float sheen=pow(1.-V.y,2.);
+    float streak=noise(vec2(w.x*.35+w.z*.12,w.z*1.5))*.6+noise(w.xz*3.)*.25;
+    vec3 ice=mix(vec3(.66,.74,.77),vec3(.92,.92,.90),streak)*mix(shadeTint,sunTint,.55+.35*sheen)*mix(.75,1.,day);
+    float near=exp(-pow(length((w.xz-vec2(-30.,51.))*vec2(.085,.13)),2.))*crack;
+    vec2 cp=w.xz*.95+vec2(noise(w.xz*2.),noise(w.xz*2.+7.))*.3;
+    ice=mix(ice,vec3(.25,.32,.36),near*(1.-smoothstep(.0,.07,cracks(cp))));
+    for(int i=0;i<7;i++){ vec2 r=(w.xz-holes[i].xy); float R=holes[i].z; if(R>.01){
+      float e=length(r)+(noise(r*2.2+float(i)*5.)-.5)*.9; ice=mix(ice,vec3(.95,.96,.95),smoothstep(R+.5,R+.1,e)*.8); ice=mix(ice,vec3(.13,.19,.23)+.10*noise(r*4.+drift*6.),smoothstep(R+.05,R-.15,e)); } }
+    c=mix(c,ice,smoothstep(.4,.6,g.a)); c=mix(c,vec3(.33,.33,.30),shore*.55);
+  }
+  c=far(c,w);
+  vec4 m=mist(w); c=mix(c,m.rgb,m.a);
+  // The sheet was never painted to its corners: the washes stop at a ragged edge. Far off they melt into the sky instead.
+  float r=max(abs(w.x)*.98,abs(w.z)); float rag=(fbm(w.xz*.22)-.5)*15.+(noise(w.xz*1.4)-.5)*3.;
+  float gone=smoothstep(86.,90.,r+rag); float away=smoothstep(150.,230.,length(eye-w));
+  float pool=smoothstep(80.,87.,r+rag)*(1.-gone); c*=1.-.14*pool*(1.-away);
+  c=mix(c,mix(paper,haze,away),max(gone,smoothstep(93.,99.,r)));
+  o=vec4(c,1.);
+}`;
+
+export const SKY_FS = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform vec3 paper; uniform vec3 haze; uniform vec3 skyTop; uniform float horizon; uniform float yaw; uniform float aspect;
+${NOISE}
+void main(){
+  float up=uv.y*2.-1.-horizon; vec2 p=vec2((uv.x*2.-1.)*aspect-yaw*3.4,up);
+  float cloud=fbm(p*vec2(1.1,3.2)+4.); float band=fbm(p*vec2(2.6,9.)+11.);
+  vec3 c=mix(haze,skyTop,smoothstep(-1.1,.1,up)*.9);
+  c=mix(c,paper*1.02,smoothstep(.42,.72,cloud*.75+band*.3)*.75);
+  o=vec4(c,1.);
+}`;
+
+// Figures and trees: upright cut-outs from the painted sheet that turn to face the eye. The same data draws their shadows.
+export const FIGURE_VS = `#version 300 es
+layout(location=0) in vec2 q; layout(location=1) in vec4 at; layout(location=2) in vec4 how;
+uniform mat4 vp; uniform vec3 right; uniform vec3 up; uniform vec2 sheet; uniform vec3 sun; uniform float casts; uniform sampler2D shade; uniform float day;
+${AIR.replace('vec4 mist', NOISE + 'vec4 mist')}
+out vec2 uv; out vec4 fog; out float light; out float fade; out vec3 pos;
+void main(){
+  // at: x, y, z, height. how: cell, facing (1 or -1), strength, height over width (unused by flat things).
+  float col=mod(how.x,sheet.x), row=floor(how.x/sheet.x);
+  uv=(vec2(col+(how.y>0.?q.x+.5:.5-q.x)*.97+.015,row+1.-q.y*.97-.015))/sheet;
+  vec3 p;
+  if(casts>.5){ vec2 away=-normalize(sun.xz+1e-4); float len=min(2.6,.62/max(sun.y,.18));
+    p=at.xyz+vec3(right.x,0.,right.z)*q.x*at.w*.9+vec3(away.x,0.,away.y)*q.y*at.w*len; p.y+=.07; }
+  else p=at.xyz+right*q.x*at.w+up*(q.y-.03)*at.w;
+  vec2 g=at.xz/200.+.5; light=mix(.35,1.,texture(shade,g).r)*day; fade=how.z; pos=p;
+  fog=mist(at.xyz+vec3(0.,q.y*at.w,0.));
+  gl_Position=vp*vec4(p,1.); gl_Position.z-=(casts>.5?.004:.012)*gl_Position.w;
+}`;
+export const FIGURE_FS = `#version 300 es
+precision highp float; in vec2 uv; in vec4 fog; in float light; in float fade; in vec3 pos; out vec4 o;
+uniform sampler2D art; uniform vec3 sunTint; uniform vec3 shadeTint; uniform float casts; uniform vec3 eye; uniform vec3 haze;
+void main(){
+  vec4 t=texture(art,uv);
+  if(casts>.5){ float a=t.a*.34*light*fade*(1.-fog.a); if(a<.01) discard; o=vec4(vec3(.23,.22,.33),a); return; }
+  if(t.a<.22) discard;
+  vec3 c=t.rgb/t.a; c=mix(c,vec3(.93,.87,.74),.08); c*=mix(shadeTint*1.1,sunTint*1.04,.35+.65*light);
+  c=mix(c,haze,clamp((length(eye-pos)-150.)/330.,0.,.72)); c=mix(vec3(.80,.74,.62),c,fade);
+  c=mix(c,fog.rgb,fog.a*.94); o=vec4(c,clamp((t.a-.22)*2.2,0.,1.));
+}`;
+
+// Houses: white walls, dark roofs, and an ink line on every edge.
+export const HOUSE_VS = `#version 300 es
+layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 b; layout(location=3) in vec4 at; layout(location=4) in vec4 size; layout(location=5) in vec3 roof;
+uniform mat4 vp; uniform sampler2D shade;
+${AIR.replace('vec4 mist', NOISE + 'vec4 mist')}
+out vec3 N; out vec3 B; out vec3 C; out vec4 fog; out float sh; out vec3 pos;
+void main(){
+  float c=cos(at.w), s=sin(at.w); vec3 q=p; if(p.y>1.01) q.z*=size.w; // a ridge, or a point for a steeple
+  q.y=p.y>1.01?1.+(p.y-1.)*(size.w<.5?3.2:1.):p.y; q*=size.xyz; mat3 r=mat3(c,0.,-s,0.,1.,0.,s,0.,c);
+  pos=r*q+at.xyz; N=normalize(r*(n/size.xyz)); B=b; C=(p.y>1.01||n.y>.2)?roof:vec3(.93,.90,.82); sh=texture(shade,at.xz/200.+.5).r; fog=mist(pos); gl_Position=vp*vec4(pos,1.);
+}`;
+export const HOUSE_FS = `#version 300 es
+precision highp float; in vec3 N; in vec3 B; in vec3 C; in vec4 fog; in float sh; in vec3 pos; out vec4 o; uniform vec3 sun; uniform vec3 sunTint; uniform vec3 shadeTint; uniform vec3 eye; uniform vec3 haze; uniform float day;
+void main(){
+  float d=max(dot(normalize(N),sun),0.)*sh*day; vec3 c=C*mix(shadeTint*1.05,sunTint*1.08,smoothstep(.05,.6,d));
+  vec3 w=fwidth(B); vec3 e=smoothstep(vec3(0.),w*1.3,B); float line=1.-min(e.x,min(e.y,e.z)); c=mix(c,vec3(.24,.19,.17),line*.6*(1.-smoothstep(130.,260.,length(eye-pos))));
+  c=mix(c,haze,clamp((length(eye-pos)-150.)/330.,0.,.72)); o=vec4(mix(c,fog.rgb,fog.a*.94),1.);
+}`;
+
+// Powder smoke: soft, lit from the sun's side, thinning as it drifts.
+export const SMOKE_VS = `#version 300 es
+layout(location=0) in vec2 q; layout(location=1) in vec4 at; layout(location=2) in vec4 how; uniform mat4 vp; uniform vec3 right; uniform vec3 up; out vec2 uv; out vec4 k;
+void main(){ uv=q*vec2(2.,2.)-vec2(0.,1.); k=how; vec3 p=at.xyz+right*uv.x*at.w+up*(uv.y*.8+.5)*at.w; gl_Position=vp*vec4(p,1.); gl_Position.z-=.02*gl_Position.w; }`;
+export const SMOKE_FS = `#version 300 es
+precision highp float; in vec2 uv; in vec4 k; out vec4 o; uniform vec3 sunTint; uniform vec3 shadeTint; uniform vec2 sunSide;
+${NOISE}
+void main(){
+  // k: seed, strength, age (0 to 1), flash.
+  float n=fbm(uv*1.5+k.x*17.+k.z*.6), r=length(uv)+(n-.5)*.95; float a=smoothstep(.95,.25,r)*k.y; if(a<.004) discard;
+  float lit=smoothstep(-.5,.7,dot(uv,sunSide)+(n-.5)*1.6); vec3 c=mix(vec3(.62,.60,.63)*shadeTint*1.25,vec3(.97,.95,.90)*sunTint,lit);
+  c=mix(c,vec3(1.,.70,.32),k.w*smoothstep(.5,.0,length(uv+vec2(0.,.35)))); o=vec4(c,max(a,k.w*smoothstep(.35,.0,length(uv+vec2(0.,.35)))));
+}`;
+
+// Last: the paper. Pigment gathers at the edges of a wash and in the grain, and the margin is left bare.
+export const PAPER_FS = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D scene; uniform vec2 size; uniform float ratio; uniform vec3 paper; uniform float dim;
+${NOISE}
+void main(){
+  vec2 px=uv*size/ratio; vec2 one=ratio/size;
+  vec2 wob=(vec2(noise(px*.045),noise(px*.045+31.))-.5)*2.2+(vec2(noise(px*.22),noise(px*.22+17.))-.5)*1.;
+  vec2 q=uv+wob*one; vec3 c=texture(scene,q).rgb;
+  vec3 l=texture(scene,q-vec2(one.x*1.6,0.)).rgb, r=texture(scene,q+vec2(one.x*1.6,0.)).rgb, u=texture(scene,q+vec2(0.,one.y*1.6)).rgb, d=texture(scene,q-vec2(0.,one.y*1.6)).rgb;
+  vec3 soft=(l+r+u+d)*.25; const vec3 Y=vec3(.3,.59,.11);
+  float edge=clamp(dot(soft-c,Y),-.2,.2); c=mix(c,soft,.12); c*=1.-clamp(edge,0.,.2)*1.15;
+  float tone=dot(c,Y); float grain=(noise(px*.9)-.5)*.6+(noise(px*.42+5.)-.5)*.5+(hash(floor(px*1.6))-.5)*.25;
+  c+=grain*(.028+.085*(1.-tone)); 
+  c=mix(c,c*c*(3.-2.*c),.22); c=mix(vec3(dot(c,Y)),c,1.10);
+  vec2 e=min(px,size/ratio-px); float m=min(e.x,e.y); float rag=(fbm(px*.03)-.5)*15.+(noise(px*.3)-.5)*3.;
+  vec3 bare=paper*(1.+grain*.05); float in_=smoothstep(8.,10.,m+rag); c*=1.-.16*smoothstep(14.,9.5,m+rag)*in_; c=mix(bare,c,in_);
+  o=vec4(c*dim,1.);
+}`;
+
+export const NAME_VS = `#version 300 es
+layout(location=0) in vec2 q; layout(location=1) in vec4 box; layout(location=2) in vec4 part; out vec2 uv; void main(){ vec2 k=q+vec2(.5,0.); uv=vec2(part.x+k.x*part.z,part.y+(1.-k.y)*part.w); gl_Position=vec4(box.xy+k*box.zw,0.,1.); }`;
+export const NAME_FS = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D words; uniform float dim; void main(){ vec4 t=texture(words,uv); o=vec4(t.rgb*dim,t.a); }`;
