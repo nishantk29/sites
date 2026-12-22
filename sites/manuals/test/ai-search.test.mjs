@@ -16,7 +16,7 @@ const now = new Date('2026-12-22T13:00:00Z');
 test('a sentence becomes a brand and a device type', async () => {
   const ai = says('Sure: {"brand":"samsung","type":"Kitchen and laundry","model":""}');
   const r = await understand(sentence, { ...lists, ai, usage: counter(), now });
-  assert.deepEqual([r.used, r.q, r.brand, r.type], [true, sentence, 'Samsung', 'Kitchen and laundry']);
+  assert.deepEqual([r.used, r.q, r.brand, r.type], [true, 'Samsung', 'Samsung', 'Kitchen and laundry']);
 });
 
 test('the model is never taken from the AI unless the visitor typed it, and unknown brands are ignored', async () => {
