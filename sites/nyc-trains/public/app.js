@@ -166,7 +166,7 @@ function cardInner(id, o) {
   // The station's head is a full area of its first line's colour.
   const line = routeFor(sys, station?.routes?.[0]);
   const head = (extra = '') => `<div class="card-head" data-bg="${esc(line?.color || '0039A6')}" data-fg="${esc(line?.text || 'FFFFFF')}"><h2>${esc(name)}</h2>
-      ${o.actions ?? removeBtn}</div>${extra}`;
+      ${o.actions ?? removeBtn}<div class="sign-lines">${sys === 'path' || sys === 'lirr' ? '' : (station?.routes || []).map((r) => lineBullet(sys, r)).join('')}</div></div>${extra}`;
   const open = (status, source) => `<section class="card" data-testid="${o.testid || 'card'}" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
 
   if (!st) {
