@@ -65,7 +65,7 @@ export function create({ opts = {}, level: n = 1, rand = rng(Date.now()), sfx = 
   let ball, serveT = 60, aim = W / 2, tick = 0, held = {}, flash = 0, toward = 1, trail = [];
   const serve = (dir) => { toward = dir; ball = { x: W / 2, y: H / 2 + (post ? dir * -40 : 0), vx: (rand() - 0.5) * 2, vy: dir * spec.serve, r: 7 }; serveT = 50; trail = []; };
   serve(-1);
-  g.info = () => `Level ${n}  You ${g.me}  Computer ${g.cpu}  to ${TGT}`;
+  g.info = () => `Level ${n}  You ${g.me}/${TGT}  Computer ${g.cpu}/${TGT}`;
   g.act = (name, down) => { held[name] = down; };
   g.pointer = (x, y, phase) => { if (phase !== 'up') me.x = clamp(x, PW / 2, W - PW / 2); };
   const point = (byMe) => {

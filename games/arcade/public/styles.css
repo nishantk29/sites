@@ -28,15 +28,14 @@
 .big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
 
 /* ---- Arcade. Phone first: 390px portrait, thumb-reachable controls at the bottom, safe-area insets, dvh. ---- */
-.ar-home{width:100%;margin:0;padding:var(--f-s5) 0 var(--f-s7);box-sizing:border-box;display:grid;gap:var(--f-s5)}
-.ar-hero{display:grid;gap:var(--f-s2)}
-.ar-h1{margin:0;font-size:40px;line-height:1.05;font-weight:700}
-.ar-lede{margin:0;font-size:17px;line-height:1.4}
+.ar-home{width:100%;margin:0;padding:0 0 var(--f-s7);box-sizing:border-box;display:grid;gap:var(--f-s5)}
+/* the game cards follow the hero directly, so it drops the space the kit keeps above a footer */
+.ar-hero.ar-hero{padding-bottom:0}
 .ar-status{margin:0;font-size:15px;font-weight:600;padding:var(--f-s2) var(--f-s3);border:2px solid var(--f-ink);border-radius:4px;justify-self:start}
 .ar-status[data-state="ready"]{background:var(--f-accent);color:var(--f-on-accent)}
 .ar-status[data-state="saving"],.ar-status[data-state="none"]{border-style:dashed}
 .ar-update__in{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:var(--f-s2);align-items:center}
-.ar-grid{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s4);grid-template-columns:1fr}
+.ar-grid{list-style:none;box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:0;display:grid;gap:var(--f-s4);grid-template-columns:1fr}
 .ar-tile{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:2px solid var(--f-ink);border-radius:4px;background:var(--f-bg);align-content:start}
 .ar-tile__top{display:grid;grid-template-columns:auto 1fr;gap:var(--f-s3);align-items:center}
 .ar-emblem{display:grid;place-items:center;width:64px;height:64px;border:2px solid var(--f-ink);border-radius:4px;background:var(--tile);color:#1B1A17}
@@ -54,7 +53,10 @@
 /* play: the page never scrolls; the stage takes what the stats, pad and bar leave */
 html.is-playing,html.is-playing body{overflow:hidden;overscroll-behavior:none}
 .ar-game{display:flex;flex-direction:column;gap:var(--f-s2);height:calc(100dvh - var(--f-header-h) - var(--f-foot-h) - 2 * var(--f-border));max-width:30rem;margin:0 auto;box-sizing:border-box;padding:var(--f-s2) var(--f-s3) max(var(--f-s2),env(safe-area-inset-bottom));padding-left:max(var(--f-s3),env(safe-area-inset-left));padding-right:max(var(--f-s3),env(safe-area-inset-right))}
-.ar-stats{margin:0;display:flex;gap:var(--f-s4);align-items:baseline;font-size:17px;font-weight:700;min-height:28px;flex-wrap:wrap}
+.ar-stats{margin:0;display:flex;gap:0 var(--f-s4);align-items:baseline;font-size:17px;line-height:1.4;font-weight:700;flex-wrap:wrap}
+/* the game's own numbers keep a line of their own, so the playfield never moves when a number grows */
+.ar-stats #ar-info{flex:1 0 100%;display:flex;gap:var(--f-s4);min-height:1.4em}
+.ar-stats #ar-info span{white-space:nowrap}
 .ar-stats #ar-best,.ar-stats #ar-info{font-size:15px;font-weight:600}
 .ar-stage{position:relative;flex:1 1 0;min-height:0;display:grid;place-items:center}
 .ar-canvas{display:block;border:2px solid var(--f-ink);border-radius:4px;background:#1B1A17;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -71,11 +73,18 @@ html.is-playing,html.is-playing body{overflow:hidden;overscroll-behavior:none}
 .ar-chip{flex:1;min-height:52px;border:2px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 .ar-chip[aria-checked="true"]{background:var(--tile);color:#1B1A17}
 .ar-pad{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--f-s2)}
+/* five buttons: the last one, the main action, takes the spare place */
+.ar-key:nth-child(5):last-child{grid-column:span 2}
+.ar-pad--dirs{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:". up ." "left down right"}
+.ar-pad--dirs [data-act="up"]{grid-area:up}.ar-pad--dirs [data-act="left"]{grid-area:left}.ar-pad--dirs [data-act="down"]{grid-area:down}.ar-pad--dirs [data-act="right"]{grid-area:right}
 .ar-key{min-width:0;padding-inline:0;min-height:52px;touch-action:none;user-select:none;-webkit-user-select:none}
 .ar-key:active{background:var(--tile);color:#1B1A17}
 .ar-bar{display:flex;gap:var(--f-s2)}
-.ar-bar>*{flex:1;min-height:44px}
-.ar-mini{min-height:44px;padding:0 var(--f-s3)}
+.ar-bar>*{flex:1 1 auto;min-width:0;min-height:44px}
+.ar-bar .f-btn{padding-inline:var(--f-s2)}
+.ar-mini{min-height:44px}
+/* a short phone: 44px controls, so the playfield keeps the height */
+@media (orientation:portrait) and (max-height:42rem){.ar-key.ar-key,.ar-bar .f-btn{min-height:44px;height:44px;padding-block:0}}
 @media (orientation:landscape) and (max-height:32rem){
   .ar-game{max-width:none;display:grid;grid-template-columns:1fr minmax(10rem,14rem);grid-template-rows:auto 1fr auto;gap:var(--f-s2) var(--f-s3)}
   .ar-stage{grid-column:1;grid-row:1 / 4}.ar-stats{grid-column:2;grid-row:1}.ar-pad{grid-column:2;grid-row:2;align-self:end}.ar-bar{grid-column:2;grid-row:3}

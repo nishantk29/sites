@@ -56,6 +56,7 @@ function home() {
     players: '',
     primary: { label: `${last ? 'Continue with' : 'Play'} ${lastDef.name}`, act: 'continue' },
   }), 'text/html').body.firstElementChild);
+  hero.classList.add('ar-hero');
   hero.querySelector('[data-act="continue"]').addEventListener('click', () => openGame(lastDef.id));
   hero.querySelector('.f-home__actions').after(status, h('div', { class: 'ar-update', id: 'ar-update', hidden: true }));
   const main = h('div', { class: 'ar-home' }, hero, grid);
@@ -96,7 +97,9 @@ function draw() {
   const bar = h('div', { class: 'ar-bar f-playbar' },
     h('button', { type: 'button', class: 'f-btn f-btn--secondary ar-mini', id: 'ar-pause', onclick: () => pause() }, 'Pause'),
     h('button', { type: 'button', class: 'f-btn f-btn--secondary ar-mini', id: 'ar-sound', 'aria-pressed': String(audio.on), onclick: (e) => { const on = audio.toggle(); e.currentTarget.setAttribute('aria-pressed', String(on)); e.currentTarget.textContent = on ? 'Sound on' : 'Sound off'; } }, audio.on ? 'Sound on' : 'Sound off'));
-  const pad = h('div', { class: 'ar-pad', style: `--n:${(mod.meta.buttons.length > 4 ? 3 : mod.meta.buttons.length)}` },
+  // Four directions are laid out as a pad (up above; left, down, right below); any other set is a row, or rows of three.
+  const dirs = ['left', 'up', 'down', 'right'].every((a) => mod.meta.buttons.some((b) => b.act === a));
+  const pad = h('div', { class: dirs ? 'ar-pad ar-pad--dirs' : 'ar-pad', style: `--n:${Math.min(3, mod.meta.buttons.length)}` },
     ...mod.meta.buttons.map((b) => {
       const el = h('button', { type: 'button', class: 'f-btn f-btn--secondary ar-key', 'data-act': b.act }, b.label);
       const press = (down) => (e) => { e.preventDefault(); if (run?.state === 'playing') run.g.act(b.act, down); };
@@ -155,8 +158,17 @@ function ready() {
     h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-start', onclick: begin }, lv ? (lv.get().stars[1] || run.level > 1 ? `Continue: level ${run.level}` : 'Play level 1') : 'Play'),
     lv ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', id: 'ar-levels', onclick: () => levelSelect(Math.ceil(run.level / 30) - 1) }, 'Choose level') : null));
   document.getElementById('ar-score').textContent = 'Score 0';
-  document.getElementById('ar-best').textContent = ''; document.getElementById('ar-info').textContent = '';
+  document.getElementById('ar-best').textContent = ''; paintInfo('');
   run.g = null; paintOnce();
+}
+
+// A game's info() parts are separated by two spaces; each part gets its own box so they read apart.
+let infoText = null;
+function paintInfo(text) {
+  const el = document.getElementById('ar-info');
+  if (text === infoText && el.childElementCount) return;
+  infoText = text;
+  el.replaceChildren(...text.split(/ {2,}/).filter(Boolean).map((part) => h('span', {}, part)));
 }
 
 function begin() {
@@ -171,7 +183,7 @@ function begin() {
   const hud = () => {
     document.getElementById('ar-score').textContent = `Score ${fmt(g.score)}`;
     document.getElementById('ar-best').textContent = `Best ${fmt(Math.max(g.best, g.score))}`;
-    document.getElementById('ar-info').textContent = g.info ? g.info() : '';
+    paintInfo(g.info ? g.info() : '');
   };
   let lastScore = -1, n = 0;
   run.loop = createLoop({
