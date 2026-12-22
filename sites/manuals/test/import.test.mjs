@@ -1,0 +1,71 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { clean } from '../import/clean.mjs';
+import { group } from '../import/group.mjs';
+import { items, query } from '../import/adapters/internet-archive.mjs';
+import { BRANDS } from '../import/brands.mjs';
+import { elsewhere } from '../src/lib/elsewhere.js';
+
+const read = (title) => {
+  const c = clean({ title });
+  return c && [c.brand, c.model, c.type, c.kind];
+};
+
+// Titles seen in the Internet Archive's Manual Library on 2026-12-22.
+test('real titles give brand, model, device type and kind', () => {
+  const cases = {
+    'Roland Drums TR-808 user manual': ['Roland', 'TR-808', 'Audio and DJ', 'user-manual'],
+    'Roland: Roland TR 808 Service Manual': ['Roland', 'TR 808', 'Everything else', 'service-manual'],
+    'Cisco Systems Switch SFS 3012 User Guide': ['Cisco', 'SFS 3012', 'Computers and printers', 'user-manual'],
+    'Radio Shack PDAs & Smartphones 96K User Guide': ['RadioShack', '96K', 'Phones and tablets', 'user-manual'],
+    'Lenoxx Electronics Clock Radio CR-776 User Guide': ['Lenoxx', 'CR-776', 'Audio and DJ', 'user-manual'],
+    'Yamaha Corporation Yamaha XMAX 400 User Manual': ['Yamaha', 'XMAX 400', 'Everything else', 'user-manual'],
+    'Sony Radio Cassette Corder CFS W 404 User Manual': null,
+    'Samsung DV330AEW Tech Sheet': ['Samsung', 'DV330AEW', 'Everything else', 'service-manual'],
+    'HONDA HS521 OWNER\'S MANUAL': ['Honda', 'HS521', 'Everything else', 'user-manual'],
+    'Husqvarna Viking Optima 600 Series - Spare parts list': null,
+    'Shure SM58 Microphone User Guide': ['Shure', 'SM58', 'Audio and DJ', 'user-manual'],
+  };
+  for (const [title, want] of Object.entries(cases)) assert.deepEqual(read(title), want, title);
+});
+
+test('junk and titles we cannot place are dropped', () => {
+  for (const title of ['How To Get The Women You Desire In To Bed', 'How to use', "1950 Chevrolet Cars Owner's Manual (English)", 'kohler_108799-2-A', 'Anche le formiche nel loro piccolo si incazzano'])
+    assert.equal(clean({ title }), null, title);
+});
+
+test('one entry per product, its manuals together, without copies', () => {
+  const doc = (title, url) => ({ source: 'internet-archive', title, url });
+  const { products, dropped } = group([
+    doc('Roland TR-808 Service Notes', 'https://a/1'),
+    doc("Roland TR-808 Owner's Manual", 'https://a/2'),
+    doc('Roland Drums TR-808 User Guide', 'https://a/3'),
+    doc('How to use', 'https://a/4'),
+  ]);
+  assert.equal(dropped, 1);
+  assert.equal(products.length, 1);
+  assert.equal(products[0].type, 'Audio and DJ');
+  assert.deepEqual(products[0].docs.map((d) => d.url), ['https://a/2', 'https://a/1']);
+});
+
+test('the Internet Archive adapter follows the cursor and stops at the limit', async () => {
+  const pages = [
+    { items: [{ identifier: 'a b', title: 'Sony X1 manual' }], cursor: 'c' },
+    { items: [{ identifier: 'd', title: 'Sony X2 manual' }, { identifier: 'e', title: 'Sony X3 manual' }] },
+  ];
+  const asked = [];
+  const fetchFn = async (url) => { asked.push(url); return { ok: true, json: async () => pages[asked.length - 1] }; };
+  const out = [];
+  for await (const item of items(BRANDS[2], { limit: 2, fetchFn })) out.push(item);
+  assert.equal(out.length, 2);
+  assert.equal(out[0].embed, 'https://archive.org/embed/a%20b');
+  assert.match(asked[1], /cursor=c/);
+  assert.match(query(BRANDS[2]), /-subject:manualzilla/);
+});
+
+test('links to other archives are always there, and carry the search where they can', () => {
+  assert.ok(elsewhere().length >= 6);
+  assert.ok(elsewhere().every((s) => !s.carriesSearch));
+  const ia = elsewhere('sony wh-1000xm5 & co')[0];
+  assert.equal(ia.url, 'https://archive.org/search?query=sony%20wh-1000xm5%20%26%20co');
+});

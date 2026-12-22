@@ -37,6 +37,12 @@ npm run verify      # network: check every catalog link
 npm run e2e         # browser layout checks: start `npm run dev` first (BASE_URL and CHROME_PATH override the defaults)
 ```
 
+## The bigger library (in progress)
+
+`import/` turns free archive listings into one entry per product, with its manuals together. Each source is one adapter in `import/adapters/`; `import/clean.mjs` reads brand, model, device type and kind from a title and drops what it cannot place; `import/group.mjs` merges copies and takes the brands in `import/brands.mjs` order. We link to each archive and copy nothing. `src/lib/elsewhere.js` lists the other places to search.
+
+Not done: the Internet Archive adapter has not run against the live API, accuracy has not been measured on a real sample, cars have no adapter, nothing writes to a database yet, and no page uses any of this.
+
 ## Not done yet
 
 - Coverage is a seed catalog, not "every device". Models the catalog doesn't have link out to an Internet Archive search and a web search.

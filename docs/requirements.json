@@ -1053,6 +1053,42 @@
       "check": "sites/nyc-trains/test/unit/motion.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-119",
+      "rule": "Manuals indexes free archives and links to them; it does not host their files",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-120",
+      "rule": "Manuals: links to other manual archives are easy to find at any time, carrying the search where the site allows",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-121",
+      "rule": "Manuals: a PDF is quick to open and read on a phone, one tap from a result",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-122",
+      "rule": "Manuals: AI search is free, has a hard daily limit and falls back to plain search",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
     }
   ]
 }
