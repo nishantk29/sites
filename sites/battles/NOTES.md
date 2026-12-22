@@ -1,4 +1,4 @@
-# Battles: handoff notes (stopped 2026-12-21, about 10:45 PM ET)
+# Battles: working notes (first handoff 2026-12-21; carried on in the cloud from 2026-12-22)
 
 Working name "Battles". One battle built (Cannae); nothing is deployed and there is no wrangler config, so a merge cannot deploy it.
 
@@ -19,7 +19,8 @@ A battle is four things of its own plus one line in the registry. `<slug>` is it
 agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy Cannae's files as the worked example.
 
 1. **History**: `public/js/<slug>/battle.js` exports `UNITS`, `CHAPTERS`, `DURATION` and `MEN_PER_FIGURE`.
-   - `CHAPTERS`: `[{ t, title, text }]`, first at `t: 0`, in order of time. The words under the picture.
+   - `CHAPTERS`: `[{ t, title, text, focus? }]`, first at `t: 0`, in order of time. The words beside the picture.
+     `focus` is an optional list of unit ids whose name tags show during that chapter (all show when it is left out).
    - `UNITS`: `[{ id, side, kind, figures, label?, who?, tag?, keys }]`. `keys` are keyframes `{ t, x, z, w, d, a, b, alive, wild }`;
      each key states only what changes. x and z are the centre, w and d the width and depth, `a` a turn in degrees,
      `b` a bow of the middle towards the front, `alive` the share still standing (1 to 0), `wild` disorder (0 to 1).
@@ -33,6 +34,8 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    - `frame` is `{ t, clock, viewProj, eye, cam, duration }`. `t` is battle time; draw must depend only on `t` and
      `clock`, so the slider can jump anywhere. `clock` is seconds of real time for idle motion and stands still under
      reduced motion. `viewProj` is a column-major 4x4 Float32Array, `eye` the camera position.
+   - `engine/gl.js` `draw(batches, { viewProj, eye, time, dusk, sun, reach })` casts shadows from `sun` (a unit vector
+     towards the sun); `dusk` (0 to 1) warms and dims the light. Both are optional.
    - The art owns its whole look. Tiles can reuse `engine/gl.js` (instanced bevelled blocks, 11 floats each) as
      `cannae/mosaic.js` does. A style that is not tiles (ink, paint, print) writes its own renderer on the same
      canvas, WebGL2 or 2D, and uses `project()` from `engine/camera.js` if it draws in 2D.
@@ -45,6 +48,10 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    css: '/css/<slug>.css', preload: '/fonts/<file>.woff2', main })`. The markup must keep the ids the player wires:
    `stage`, `field` (the canvas), `labels`, `play`, `prev`, `next`, `scrub`, `speed`, `names`, `follow`, `closer`,
    `farther`, `phase`, `title`, `text`, `scale`. Copy the block from `pages/cannae.mjs` and change the words.
+   Keep its shape: `<main class="battle">` holds `<div class="theatre">` (in order: `.title`, `.stage`, `.chapter`,
+   `.controls`) and then `<div class="prose">`. `site.css` lays the theatre out: the picture fills the first screen
+   edge to edge; from 900px wide the title and the telling sit over its left side on plates and the picture slides
+   right from under them (`--picture-shift` on `.stage`, read by the player); on a phone they sit above and below.
    `public/css/<slug>.css` declares the headline `@font-face` and sets `:root { --battle-font: ...; }`; it may also
    restyle `.stage`, `.tag` and `.k` swatches for the battle. Literata stays the reading font everywhere.
    Font files go in `public/fonts/` with their licence text, and a credit in `app.json`.
@@ -63,7 +70,14 @@ Files: `engine/timeline.js` (style-free, tested), `engine/camera.js`, `engine/gl
 `engine/player.js` (clock, camera, controls, name tags). `build.mjs` copies the theme script from
 `sites/power/public/help/index.html`.
 
-## Half done
+## Checks (2026-12-22)
+- `npm run precheck` at the repo root passes on this branch (after merging main with #331, which limits the one-font
+  rule to games). Font sizes must be on the shared scale (15, 17, 20, 22, 28, 40, 44/64) and spacing must use the
+  `--s1` to `--s10` tokens, in a battle's own stylesheet too. A page that links `/favicon.svg` must link the dark one.
+- `test/e2e/play.mjs` plays the whole battle in Chromium with every control and saves screenshots. It needs
+  `PW_DIR=<folder with playwright>`; `QUICK=1` skips the full play.
+
+## Half done (from the first handoff; being worked through)
 - Root `npm test`: 472 tests, 458 passed, 5 failed on the last full run. After that run I added the credits note and
   favicon-dark.svg (not re-run). Still expected to fail:
   - design-standard: own-font and site-spacing in site.css (Cinzel and Literata break the one-font rule; the owner's

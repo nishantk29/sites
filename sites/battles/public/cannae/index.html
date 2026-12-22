@@ -31,6 +31,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <meta name="theme-color" content="#f4efe6">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
@@ -43,12 +44,18 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <a class="skip" href="#main">Skip to content</a>
 <!-- nk-header {"name":"Battles","home":"/","help":{"href":"/help/","label":"Help and FAQ"}} --><!-- /nk-header -->
 <main id="main" class="battle">
+<div class="theatre">
 <div class="title"><h1>Cannae</h1><p>2 August 216 BC, southern Italy. Hannibal of Carthage against the army of Rome.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield seen from above. Two armies move across it. The same events are told in words under the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving mosaic. The battle is still told below, step by step.</p>
+  <p class="flat-note">This browser cannot draw the moving mosaic. The battle is still told here, step by step.</p>
 </div>
+<section class="chapter" aria-live="polite">
+  <p class="chapter__count" id="phase">1 of 6</p>
+  <h2 id="title">Two armies</h2>
+  <p id="text">Rome packs its infantry into a deep block. Hannibal pushes the middle of his line forward in a curve.</p>
+</section>
 <div class="controls">
   <div class="controls__row">
     <button type="button" class="nk-btn" id="prev">Back</button>
@@ -64,11 +71,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     <button type="button" class="nk-btn" id="farther">Farther</button>
   </div>
 </div>
-<section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 6</p>
-  <h2 id="title">Two armies</h2>
-  <p id="text">Rome packs its infantry into a deep block. Hannibal pushes the middle of his line forward in a curve.</p>
-</section>
+</div>
 <div class="prose">
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">200</span> soldiers. A figure that breaks into loose grey stones has fallen. North is at the top, so Rome starts above, facing south, and Hannibal starts below.</p>

@@ -12,12 +12,18 @@ page({
   css: '/css/cannae.css',
   preload: '/fonts/cinzel-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
-<header-block></header-block>
+<div class="theatre">
+<div class="title"><h1>Cannae</h1><p>2 August 216 BC, southern Italy. Hannibal of Carthage against the army of Rome.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield seen from above. Two armies move across it. The same events are told in words under the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving mosaic. The battle is still told below, step by step.</p>
+  <p class="flat-note">This browser cannot draw the moving mosaic. The battle is still told here, step by step.</p>
 </div>
+<section class="chapter" aria-live="polite">
+  <p class="chapter__count" id="phase">1 of 6</p>
+  <h2 id="title">Two armies</h2>
+  <p id="text">Rome packs its infantry into a deep block. Hannibal pushes the middle of his line forward in a curve.</p>
+</section>
 <div class="controls">
   <div class="controls__row">
     <button type="button" class="nk-btn" id="prev">Back</button>
@@ -33,11 +39,7 @@ page({
     <button type="button" class="nk-btn" id="farther">Farther</button>
   </div>
 </div>
-<section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 6</p>
-  <h2 id="title">Two armies</h2>
-  <p id="text">Rome packs its infantry into a deep block. Hannibal pushes the middle of his line forward in a curve.</p>
-</section>
+</div>
 <div class="prose">
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">200</span> soldiers. A figure that breaks into loose grey stones has fallen. North is at the top, so Rome starts above, facing south, and Hannibal starts below.</p>
@@ -76,5 +78,5 @@ page({
   <li><a href="https://www.getty.edu/publications/romanmosaics/catalogue/italy/">J. Paul Getty Museum, Roman Mosaics: Italy</a>, on when mosaics reached Italy.</li>
 </ul>
 </div>
-</main>`.replace('<header-block></header-block>', `<div class="title"><h1>Cannae</h1><p>2 August 216 BC, southern Italy. Hannibal of Carthage against the army of Rome.</p></div>`),
+</main>`,
 });
