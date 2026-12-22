@@ -1,33 +1,27 @@
-# Siege of Malta: working notes (paused 2026-12-22, at the coordinator's request to spread out usage)
-
-Work in progress. Nothing has been drawn on screen yet: the shaders have never been compiled or looked at.
+# Siege of Malta: working notes
 
 ## Decided
-- Art: the siege frescoes Matteo Perez d'Aleccio painted in the Grand Master's palace, Valletta, 1576 to 1581 (about 12
-  years after; say so on the page). Original work in that manner: brown outlines, ochre, green earth and smalt, cracked
+- Art: the siege frescoes Matteo Perez d'Aleccio painted in the Grand Master's palace, Valletta, 1576 to 1581 (11 to 16
+  years after; the page says so). Original work in that manner: brown outlines, ochre, green earth and smalt, cracked
   plaster, and bare plaster with red chalk underdrawing past the edge. Not a copy of any scene.
 - Headline font: Della Respira (OFL, files in public/fonts). Its letterforms follow Florentine Renaissance lettering.
 - Real terrain: AWS Terrain Tiles (Mapzen), 28 m a unit, hills about 2.5 times too tall. Credit it in app.json.
-- 166 seconds, 10 stages; `dayAt`/`dateAt` in battle.js give the date. The page should show date and day of 119.
+- 166 seconds, 10 stages; `dayAt`/`dateAt` in battle.js give the date. The page shows the date and day of 119.
 - Beside the picture: a small map of the whole island (path in island.path, viewBox 0 0 320 303) for what happens off the
   picture: fleet route, Marsaxlokk landing, Mdina, 7 September landing in the north, last fight near Naxxar.
   Points on it: Marsaxlokk 264,230; Mdina 110,163; Mellieha 64,46; Cirkewwa 32,30; St Paul's Bay 107,76; Naxxar 149,121;
   harbour 229,154; Marsa 208,173; Gnejna 46,117.
 
-## Done (public/js/malta)
-harbour.js (terrain and shore helpers), battle.js (units, batteries, camps, ruins, nights), shapes.js (all meshes),
-paint.js (ground and place-name canvases), shaders.js (land and sea, solids, puffs, plaster wall pass).
-
-## Next step
-1. Write fresco.js: `create(canvas, army)`. WebGL2 or return null. Draw into a framebuffer with two colour targets and a
-   depth texture (scale up when the pixel ratio is 1), then the WALL pass. uGround is R16F from `GROUND`; land mesh is a
-   1-unit grid. Units: honour `show` (fade at the ends; park x/z far off outside it so the engine hides the name tag),
-   `keepTo` land or water, `ferry` men in skiffs, face the way they move. Batteries, smoke, shot, tents, burning, trenches,
-   tower, mine, stakes, flags and night all come from battle.js and must depend only on t and clock.
-2. main.js (wait for the font, then mountPlayer; one shot per stage), island.js, pages/malta.mjs, css/malta.css,
-   a still picture for browsers without WebGL2, test/malta.test.mjs, app.json credits, `ready: true` in battles.mjs.
-3. Look at it early and tune. Then play it through with every control, phone and laptop, light and dark, reduced motion.
-4. Draft PR against the `battles` branch with pictures of the opening, the turning point and the end.
+## How it is built (public/js/malta)
+- battle.js: units, batteries, camps, ruins, nights and the calendar. A unit with `show` is parked far away outside those
+  times, so the shared player hides its name too. The fleet's line must never sweep across Manoel Island; the test checks.
+- harbour.js: baked terrain and `keepTo`, which slides men onto land and ships onto water.
+- shapes.js, paint.js, shaders.js, fresco.js: meshes, painted ground and lettering, programs, and the drawing itself. The
+  scene goes to an off-screen buffer, then the WALL pass adds brush outlines, wavering, plaster grain and cracks.
+- island.js: the date plate and the small map of the whole island.
+- css/malta.css sets `--picture-shift: 0.15`, because this page also has a plate on the right.
+- malta.jpg is a still for browsers without WebGL2: t = 96, camera x 14, z 10, dist 120, yaw -0.45, pitch 0.66.
+- To play it through, copy test/e2e/play.mjs with this page's path, 10 stages and 166 seconds.
 
 Scripts here made the terrain (paths point at /tmp; dem.py needs zoom 15 tiles x 17701-17708, y 12876-12882).
 

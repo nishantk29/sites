@@ -2,7 +2,7 @@
 @font-face { font-family: "Della Respira"; src: url(/fonts/della-respira-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 :root { --battle-font: "Della Respira", serif; --plaster: #efe5cd; --umber: #2b1a13; --chalk: #98402b; }
 .battle h1, .battle h2 { font-weight: 400; }
-.stage { background: #d9ccae; }
+.prose td { white-space: normal; }
 .tag { background: var(--plaster); color: var(--umber); border-left-color: #a6402c; }
 .tag--ottoman { border-left-color: #3f667e; }
 .k--red { background: #ad3d2b; } .k--blue { background: #5b7c93; } .k--gold { background: #cf9b41; } .k--plum { background: #7d4b56; } .k--linen { background: #e2d3b0; }
@@ -11,7 +11,8 @@
 
 /* The date and the whole island: a plate in the picture's corner, or a strip under it on a phone. */
 .siege { order: 3; display: grid; grid-template-columns: 5em 1fr; gap: 0 var(--s4); align-items: center; padding: var(--s2) var(--s4) 0; }
-.siege svg { grid-row: span 2; display: block; width: 100%; height: auto; border: 1px solid var(--umber); background: #a9bbaf; }
+.siege svg { grid-row: span 2; display: block; width: 100%; height: auto; }
+#island .sea { fill: #a9bbaf; stroke: var(--umber); stroke-width: 4; }
 .siege p { margin: 0; font-family: Literata, serif; font-size: 15px; line-height: 1.4; }
 .siege #date { align-self: end; font-family: var(--battle-font); font-size: 22px; line-height: 1.2; }
 .siege #day { display: none; }

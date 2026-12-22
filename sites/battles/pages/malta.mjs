@@ -21,6 +21,7 @@ page({
 </div>
 <div class="siege">
   <svg id="island" viewBox="0 0 320 303" role="img" aria-label="Map of the whole island of Malta. A red frame marks the harbour shown in the picture.">
+    <rect class="sea" width="320" height="303"/>
     <path class="land" d="${ISLAND}"/>
     <rect class="window" x="201" y="124" width="57" height="58"/>
     <circle class="dot" cx="110" cy="163" r="5"/><text x="58" y="192">Mdina</text>
@@ -30,8 +31,8 @@ page({
   <p id="news">The fleet rounds the island</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 10</p>
   <h2 id="title">The fleet arrives</h2>
+  <p class="chapter__count" id="phase">1 of 10</p>
   <p id="text">About 190 Ottoman ships are sighted on 18 May.</p>
 </section>
 <div class="controls">
@@ -51,6 +52,7 @@ page({
 </div>
 </div>
 <div class="prose">
+<aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">50</span> men, one galley for about five ships, and one small boat for about four. A few small groups, such as the riders from Mdina, are drawn with extra figures so you can see them. Men, ships and walls are drawn much larger than life, and the hills about two and a half times too steep. North is at the top.</p>
 <ul class="key">
@@ -61,8 +63,6 @@ page({
   <li><i class="k k--red"></i> Red or black with a white cross: the Order’s side. Most were not knights but Spanish, Italian and Maltese soldiers</li>
 </ul>
 <p>The siege took nearly four months and the picture takes under three minutes, so time does not run evenly. The assaults get longer than the weeks of digging and shelling between them. The date beside the picture tells you where you are.</p>
-<h2>Why it was fought</h2>
-<p>The Knights of St John had held Malta since 1530. Their galleys raided Ottoman shipping, and took Muslim captives as slaves, just as corsairs such as Dragut raided Christian coasts and took slaves there. Malta also sits in the narrow part of the Mediterranean between Sicily and Africa. Sultan Suleiman, who had driven the Order out of Rhodes in 1522, sent his army and fleet to take it.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col"></th><th scope="col">Besiegers</th><th scope="col">Defenders</th></tr></thead>
@@ -74,7 +74,13 @@ page({
   </tbody>
 </table></div>
 <p>The picture shows about 23,000 besiegers, of whom about 11,000 fall, and about 8,500 defenders. Many of the dead on both sides died of disease, which it cannot show. The townspeople, who carried stone, powder and the wounded all summer, are not shown either.</p>
-<h2>What is uncertain</h2>
+</aside>
+<div class="prose__main">
+<h2>Why it was fought</h2>
+<p>The Knights of St John had held Malta since 1530. Their galleys raided Ottoman shipping, and took Muslim captives as slaves, just as corsairs such as Dragut raided Christian coasts and took slaves there. Malta also sits in the narrow part of the Mediterranean between Sicily and Africa. Sultan Suleiman, who had driven the Order out of Rhodes in 1522, sent his army and fleet to take it.</p>
+<h2>What happened next</h2>
+<p>The Ottomans never besieged Malta again, though a fleet raided the south of the island in 1614. With help from the Pope and the King of Spain, the Order laid the first stone of Valletta on Mount Sciberras on 28 March 1566. Birgu became known as Vittoriosa, the victorious city. The Ottoman navy stayed strong, and took Cyprus from Venice in 1570 and 1571.</p>
+<h2>What historians disagree about</h2>
 <ul>
   <li><strong>Ottoman numbers.</strong> The higher figures come from the winning side. A captain writing during the siege put the enemy at 22,000; de Valette later wrote 40,000.</li>
   <li><strong>How Dragut died.</strong> The usual story is a splinter of rock thrown up by a cannon shot. Recent research suggests that one of his own guns burst.</li>
@@ -94,8 +100,10 @@ page({
   <li><a href="https://univ-cotedazur.hal.science/hal-03597274/document">A Mediterranean strategy: the Great Siege of Malta</a>, on the wider war.</li>
   <li><a href="https://islamansiklopedisi.org.tr/piyale-pasa">Piyale Pasha</a>, TDV Encyclopaedia of Islam (in Turkish), and <a href="${TIMES}/the-great-siege-as-seen-from-the-turkish-perspective.665815">The Great Siege as seen from the Turkish perspective</a>, on Arnold Cassola’s work in the Istanbul archives.</li>
   <li><a href="https://www.um.edu.mt/library/oar/bitstream/123456789/146849/1/Change_and_continuity.pdf">Change and continuity</a>, University of Malta, on the wall paintings, and <a href="https://www.rct.uk/collection/721033/the-siege-of-malta-1565-malta-independent-political-entity-35-5500-n-14-2600-e">the prints made from them in 1582</a>, Royal Collection Trust.</li>
+  <li><a href="https://www.centralbankmalta.org/en/450-anniv-valletta">The foundation of Valletta</a>, Central Bank of Malta, <a href="https://www.britannica.com/place/Vittoriosa">Vittoriosa</a>, Encyclopaedia Britannica, and <a href="https://wirtizzejtun.com/the-turkish-raid-of-1614/">The raid of 1614</a>, Wirt iż-Żejtun, on what came after.</li>
   <li>Shoreline and hills: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>, open elevation data gathered by Mapzen.</li>
 </ul>
+</div>
 </div>
 </main>`,
 });
