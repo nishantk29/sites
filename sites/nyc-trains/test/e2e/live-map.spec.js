@@ -36,7 +36,7 @@ test('every train is on the map in 2D, moving along the track; tap one for its s
   if (p) {
     const box = await page.locator('#net-map canvas.maplibregl-canvas').boundingBox();
     await page.mouse.click(box.x + p.x, box.y + p.y);
-    const sheet = page.getByTestId('train-sheet');
+    const sheet = page.getByTestId('train-card');
     await expect(sheet).toBeVisible();
     await expect(sheet).toContainText(/^To /);
     await expect(sheet.locator('.train-next li').first()).toContainText(/(Now|\d+ min)$/);
@@ -49,8 +49,8 @@ test('3D tilts the map, raises buildings from zoom 14 and keeps the trains; the 
   await page.goto('/#map');
   await ready(page);
   await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.9877, 40.7506], zoom: 14.5 }));
-  // The trains' canvas is drawn under the 3D button and the status line, never across them.
-  expect(await page.evaluate(() => { const z = (q) => Number(getComputedStyle(document.querySelector(q)).zIndex) || 0; return z('.map-3d') > z('.trains-canvas') && z('.map-live') > z('.trains-canvas'); })).toBe(true);
+  // The trains' canvas is drawn under the map buttons (3D and zoom) and the status line, never across them.
+  expect(await page.evaluate(() => { const z = (q) => Number(getComputedStyle(document.querySelector(q)).zIndex) || 0; return z('.mapzoom') > z('.trains-canvas') && z('.map-live') > z('.trains-canvas'); })).toBe(true);
   await page.getByTestId('map-3d').click();
   await expect(page.getByTestId('map-3d')).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => page.evaluate(() => document.getElementById('net-map').map.getPitch())).toBeGreaterThan(40);
