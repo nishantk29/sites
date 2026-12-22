@@ -87,8 +87,8 @@ export function makeFlow(count, path = gasPath, seed = 7) {
       const boost = path.hot(u) ? gain : 1, hi = i * 3;
       hp[hi] = a[0]; hp[hi + 1] = a[1]; hp[hi + 2] = a[2];
       ht[hi] = c.r * boost; ht[hi + 1] = c.g * boost; ht[hi + 2] = c.b * boost;
-      heads.size[i] = path.size(u) * (0.7 + s.j * 0.6);
-      heads.alpha[i] = k * path.alpha(u);
+      heads.size[i] = path.size(u) * (0.7 + s.j * 0.6) * (dark ? 1 : path.day || 1); // a path may want bigger specks by day
+      heads.alpha[i] = Math.min(1, k * path.alpha(u) * (dark ? 1 : path.day || 1));
       c.lerp(bg, 1 - k);
       col[o] = c.r * boost; col[o + 1] = c.g * boost; col[o + 2] = c.b * boost;
       col[o + 3] = c.r * 0.55 + bg.r * 0.45; col[o + 4] = c.g * 0.55 + bg.g * 0.45; col[o + 5] = c.b * 0.55 + bg.b * 0.45;

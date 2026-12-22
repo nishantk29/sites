@@ -26,7 +26,7 @@ const dcs = DC.map(track), onAc = track(AC);
 const gold = new Color(0xffc24d), white = new Color(0xfff4d6), blue = new Color(0x4fc8ff), amber = new Color(0xff9d3c);
 // sunlight: streaks falling along the sun's direction onto the rows and the standing panel
 const light = {
-  speed: 0.34, tail: 0.05, reach: 3,
+  speed: 0.34, tail: 0.05, reach: 3, day: 2,
   place(u, s, out, t) {
     const d = sunAt(t).dir, far = (1 - u) * 17;
     let p;
@@ -34,7 +34,7 @@ const light = {
     else p = [ROWS[Math.floor((s.f - 0.2) / 0.8 * ROWS.length)] + (s.j - 0.5) * 3, AXIS + 0.15, lerp(Z0, Z1, s.a / Math.PI / 2)];
     for (let n = 0; n < 3; n++) out[n] = p[n] + d[n] * far;
   },
-  tint(u, c) { c.copy(gold).lerp(white, u); },
+  tint(u, c, dark) { c.copy(gold); if (dark) c.lerp(white, u); else c.multiplyScalar(0.7); },
   stage: () => 'rows',
   hot: () => true,
   size: () => 0.08,
@@ -43,7 +43,7 @@ const light = {
 const direct = {
   speed: 0.09, tail: 0.008,
   place(u, s, out) { dcs[Math.floor(s.f * DC.length)](u, out); },
-  tint(u, c) { c.copy(blue); },
+  tint(u, c, dark) { c.copy(blue); if (!dark) c.multiplyScalar(0.45); },
   stage: () => 'cable',
   hot: () => true,
   size: () => 0.3,
@@ -53,7 +53,7 @@ const direct = {
 const swing = {
   speed: 0.012, tail: 0.012, loop: true,
   place(u, s, out, t) { onAc(u + Math.sin(t * 9) * 0.045, out); },
-  tint(u, c) { c.copy(amber); },
+  tint(u, c, dark) { c.copy(amber); if (!dark) c.multiplyScalar(0.6); },
   stage: () => 'cable',
   hot: () => true,
   size: () => 0.4,
@@ -83,6 +83,7 @@ run({
   opens: (part) => part === 'inverter',
   together: { panel: ['panel', 'glass', 'film', 'cells', 'back'], cells: ['cells', 'panel'], glass: ['glass', 'panel'], back: ['back', 'panel'], film: ['film', 'panel'], rows: ['rows', 'ground'], cable: ['cable', 'rows', 'inverter'], inverter: ['inverter', 'cable'], grid: ['grid', 'cable'] },
   heatOf: () => 0,
+  solid: true,
   flames: [],
   lamps: [{ at: [17.5, 2.5, 3], hex: 0xffd9ad, reach: 9, power: 6, always: true }],
   flows: (small) => [makeFlow(small ? 500 : 1300, light), makeFlow(small ? 110 : 200, direct, 11), makeFlow(14, swing, 13)],

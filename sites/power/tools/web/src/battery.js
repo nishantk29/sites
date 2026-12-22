@@ -26,7 +26,7 @@ const into = track(IN), feeds = FEED.map(track), away = track(OUT);
 const green = new Color(0x3ee6a0), gold = new Color(0xffc24d), white = new Color(0xf2fff8);
 const path = (place, color, speed) => ({
   speed, tail: 0.01, place,
-  tint(u, c) { c.copy(color).lerp(white, 0.25); },
+  tint(u, c, dark) { c.copy(color); if (dark) c.lerp(white, 0.25); else c.multiplyScalar(0.55); },
   stage: () => 'cable', hot: () => true, size: () => 0.34, alpha: () => 0.95,
 });
 // in: from the solar farm to the inverter, then on to each row; out: back from the rows, then up to the line
@@ -62,6 +62,7 @@ run({
   opens: (part) => part === 'cells' || part === 'racks',
   together: { cells: ['cells', 'racks'], racks: ['racks', 'cells', 'cooling'], cooling: ['cooling', 'racks'], solar: ['solar', 'cable'], cable: ['cable', 'cells', 'inverter'], inverter: ['inverter', 'cable'], grid: ['grid', 'cable', 'town'], town: ['town', 'grid'] },
   heatOf: () => 0,
+  solid: true,
   flames: [],
   lamps: [{ at: [0, 3, 6], hex: 0xdfe6ff, reach: 12, power: 3, always: true }, { at: [13, 3, 4], hex: 0xffc58a, reach: 9, power: 5, always: true }],
   flows: (small) => [Object.assign(makeFlow(small ? 110 : 190, charging), { when: 'charge' }), Object.assign(makeFlow(small ? 110 : 190, sending, 11), { when: 'send' })],

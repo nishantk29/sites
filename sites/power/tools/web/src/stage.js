@@ -241,6 +241,8 @@ function start(m) {
     dust.glow(dark);
     if (plume) plume.glow(dark);
     for (const f of flames) { f.material.blending = dark ? AdditiveBlending : NormalBlending; f.material.needsUpdate = true; }
+    // light added to a pale sky does not show, so by day the sun is painted on instead
+    if (sunDisc) for (const [i, s] of sunDisc.children.entries()) { s.material.blending = dark ? AdditiveBlending : NormalBlending; s.material.color.set((dark ? [0xffa63d, 0xffe7b0, 0xffffff] : [0xf2a21c, 0xee8c00, 0xf59b00])[i]); s.scale.setScalar((dark ? [20, 7, 4] : [18, 9, 6])[i]); s.material.needsUpdate = true; }
     renderer.shadowMap.needsUpdate = true;
     wake();
   }
@@ -450,7 +452,7 @@ function start(m) {
     for (const f of flows) {
       const on = f.when ? flowOn * now[f.when] : flowOn;
       f.material.opacity = on * (dark ? 0.9 : 0.85);
-      f.heads.material.uniforms.opacity.value = on * (dark ? 1 : 0.6);
+      f.heads.material.uniforms.opacity.value = on * (dark || m.solid ? 1 : 0.6); // thin streaks need their full strength on a pale sky
       f.mesh.visible = f.heads.mesh.visible = on > 0.02;
       if (f.mesh.visible) { f.update(flowT, ground, focus, dark ? 1.35 : 1, dark); f.heads.material.uniforms.scale.value = scale; }
     }

@@ -19,18 +19,18 @@ const TURN = 1.15 * SPIN, CARRY = 9;
 const along = (u) => lerp(-30, 36, u);
 const at = (out, x, r, a) => { out[0] = x; out[1] = Math.max(FLOOR + 0.3, AXIS + r * Math.cos(a)); out[2] = r * Math.sin(a); };
 const wind = {
-  speed: 0.075, tail: 0.045, reach: 6,
+  speed: 0.075, tail: 0.045, reach: 6, day: 2.4,
   place(u, s, out) { const x = along(u), past = Math.max(0, x + 4.2); at(out, x, Math.sqrt(s.j) * 17 * (1 + Math.min(0.2, past * 0.012)), s.a + past * 0.05); },
-  tint(u, c) { const x = along(u); if (x < -4.2) c.copy(pale); else c.copy(pale).lerp(still, Math.min(1, (x + 4.2) / 14)); },
+  tint(u, c, dark) { const x = along(u); if (x < -4.2) c.copy(pale); else c.copy(pale).lerp(still, Math.min(1, (x + 4.2) / 14)); if (!dark) c.multiplyScalar(0.42); },
   stage: () => 'blades',
   hot: () => false,
   size: () => 0.05,
   alpha: () => 0.3,
 };
 const tips = {
-  speed: 0.075, tail: 0.006,
+  speed: 0.075, tail: 0.006, day: 1.4,
   place(u, s, out, t) { const x = lerp(-4.2, 30, u), past = x + 4.2; at(out, x, BLADE * (1 + Math.min(0.14, past * 0.006)) + (s.j - 0.5) * 0.35, TURN * (t - past / CARRY) + Math.floor(s.f * 3) * Math.PI * 2 / 3 + (s.j - 0.5) * 0.04); },
-  tint(u, c) { c.copy(tip).lerp(still, u); },
+  tint(u, c, dark) { c.copy(tip).lerp(still, u); if (!dark) c.copy(still).multiplyScalar(0.55); },
   stage: () => 'blades',
   hot: () => false,
   size: () => 0.2,
@@ -75,6 +75,7 @@ run({
   opens: (part) => ['shaft', 'gear', 'gen', 'cable'].includes(part),
   together: { blades: ['blades'], shaft: ['shaft', 'blades'], gear: ['gear', 'shaft'], gen: ['gen', 'gear'], tower: ['tower', 'cable'], cable: ['cable', 'grid', 'tower'], grid: ['grid', 'cable', 'farm'], farm: ['farm'] },
   heatOf: () => 0,
+  solid: true,
   flames: [],
   lamps: [{ at: [1, 20, 5], hex: 0xffd9ad, reach: 14, power: 8, always: true }, { at: [6, 2, 2], hex: 0xffb545, reach: 14, power: 7, always: true }],
   flows: (small) => [makeFlow(small ? 260 : 600, wind), makeFlow(small ? 500 : 1100, tips, 5), makeFlow(small ? 90 : 160, power, 11)],
