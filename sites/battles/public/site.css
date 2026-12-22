@@ -73,6 +73,8 @@
   .theatre .title h1 { font-size: 64px; letter-spacing: 0.04em; }
   .theatre .chapter { align-self: end; width: 26em; min-height: 0; padding: var(--s3) var(--s4) var(--s4); background: #f1e8d2; color: #1b1a17; border-top: 4px solid #8e2a1d; }
   .theatre .chapter .chapter__count { color: #54483c; }
+  /* The note for a browser that cannot draw the picture starts clear of the title, which lies over the top left. */
+  .is-flat .flat-note { margin-left: 34em; }
   .controls { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: center; padding: var(--s3) var(--s4); border-bottom: 2px solid var(--ink); }
   .controls > * { margin: 0; }
   .controls__row:first-child { display: flex; }
