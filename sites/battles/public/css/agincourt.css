@@ -11,7 +11,7 @@
 .k--england { background: #f0e7d3; border: 4px solid #c4341f; }
 .k--france { background: #2447a0; }
 .k--fallen { background: #e6d8b8; }
-.readings { border: 0; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s2); }
+.readings { border: 0; margin: 0 0 var(--s5); padding: 0; min-width: 0; display: grid; gap: var(--s2); }
 .readings legend { font-weight: 600; padding: 0; margin-bottom: var(--s2); }
 .readings label { display: flex; align-items: center; gap: var(--s3); min-height: 52px; padding: var(--s2) var(--s3); border: 2px solid var(--rule); cursor: pointer; }
 .readings label:has(:checked) { border-color: var(--ink); }
@@ -20,4 +20,5 @@
 .readings b, .readings span span { display: block; }
 .readings span span { color: var(--ink-3); }
 @media (min-width: 900px) and (min-height: 560px) { .theatre .chapter { background: #efe5cb; color: #2b1a14; border-top-color: #2447a0; } }
-@media (min-width: 800px) { .readings { grid-template-columns: repeat(3, 1fr); } .readings legend { grid-column: 1 / -1; } }
+/* The table of the dead holds sentences, so its cells wrap. */
+.battle td { white-space: normal; }

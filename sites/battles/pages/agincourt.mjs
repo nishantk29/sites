@@ -48,6 +48,7 @@ page({
 </div>
 </div>
 <div class="prose">
+<aside class="prose__side">
 <fieldset class="readings">
   <legend>How big were the armies? Historians disagree. Pick an estimate to see it on the page.</legend>
   <label><input type="radio" name="reading" value="curry"><span><b>12,000 French</b><span>against 9,000 English. Anne Curry</span></span></label>
@@ -61,6 +62,11 @@ page({
   <li><i class="k k--france"></i> Blue, rose and green over steel: the French</li>
   <li><i class="k k--fallen"></i> Bare vellum: the dead</li>
 </ul>
+</aside>
+<div class="prose__main">
+<h2>What happened next</h2>
+<p>Henry marched on to Calais and sailed home. He came back, took Normandy, and in 1420 the Treaty of Troyes made him heir to the French throne and husband of Charles VI’s daughter Catherine. The king’s own son was cut out.</p>
+<p>Henry never wore that crown. He died in August 1422, seven weeks before Charles. The war went on for another thirty years, and by 1453 the English had lost everything in France except Calais.</p>
 <h2>Why the numbers differ</h2>
 <p>The English priest who watched from the baggage counted more than 60,000 French against 6,000 English. No modern historian accepts the first figure. The argument now is about which records to trust.</p>
 <ul>
@@ -75,7 +81,7 @@ page({
   <tbody>
     <tr><th scope="row">The English priest</th><td>three dukes, five counts, more than 90 other lords, over 1,500 knights and 4,000 to 5,000 other nobles</td><td>the Duke of York, the Earl of Suffolk, two new knights and nine or ten others</td></tr>
     <tr><th scope="row">Monstrelet</th><td>no total in the chapters used here</td><td>about 1,600</td></tr>
-    <tr><th scope="row">English records</th><td>none</td><td>at least 112</td></tr>
+    <tr><th scope="row">English records</th><td>no count</td><td>at least 112</td></tr>
   </tbody>
 </table></div>
 <h2>What is uncertain</h2>
@@ -99,9 +105,11 @@ page({
   <li><a href="${ROGERS}">Clifford Rogers’s estimate, in a 2009 report on the debate</a>.</li>
   <li><a href="${HERITAGE}">British Heritage, Battle of Agincourt</a>, on the French order of battle and the English dead.</li>
   <li><a href="${ARCHAEOLOGY}">The Agincourt Battlefield Archaeology Project</a>, and two papers that question the traditional site: <a href="https://www.tandfonline.com/doi/abs/10.1163/157407705774928935">an alternative location</a> (2005) and <a href="https://www.cambridge.org/core/books/abs/journal-of-medieval-military-history-xxi/battle-is-its-ground-conflict-analysis-and-a-case-study-of-agincourt-1415/441B4B7113BEA8923B97A6D097899E5F">A Battle is Its Ground</a> (2023).</li>
+  <li><a href="https://www.britannica.com/event/Hundred-Years-War/From-the-Treaty-of-Bretigny-to-the-accession-of-Henry-V-1360-1413">Britannica, Hundred Years’ War</a>, on the treaty and what followed.</li>
   <li><a href="${CROWD}">A mathematical model of the crowd at Agincourt</a>, on why the front broke into heaps.</li>
   <li><a href="http://employees.oneonta.edu/farberas/arth/marginal_matters/boucicaut_hours.html">Notes on the Boucicaut Hours</a>, for the borders and the marshal’s later life.</li>
 </ul>
+</div>
 </div>
 </main>`,
 });
