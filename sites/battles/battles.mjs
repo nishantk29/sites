@@ -2,7 +2,7 @@
 // `art` is the style the owner chose or that is proposed; `x, y` place it on the home page's map (percent of width, height).
 export const BATTLES = [
   { slug: 'cannae', name: 'Cannae', year: '216 BC', place: 'Italy', art: 'Roman floor mosaic', ready: true },
-  { slug: 'red-cliffs', name: 'Red Cliffs', year: '208', place: 'China', art: 'Ink scroll' },
+  { slug: 'red-cliffs', name: 'Red Cliffs', year: '208', place: 'China', art: 'Ink scroll', ready: true },
   { slug: 'agincourt', name: 'Agincourt', year: '1415', place: 'France' },
   { slug: 'panipat', name: 'First Panipat', year: '1526', place: 'India', art: 'Mughal miniature' },
   { slug: 'malta', name: 'Siege of Malta', year: '1565', place: 'Malta' },
