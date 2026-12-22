@@ -40,6 +40,9 @@ const CAR_MAKERS = {
   Volkswagen: 'https://www.vw.com/en/owners-and-services/about-my-vehicle/owners-manuals.html',
 };
 const OTHER_FIELDS = [
+  // IKEA forbids links deep into its own site, so IKEA searches go to archives that hold its instructions.
+  { words: /\bikea\b.*\bbilly\b|\bbilly\b.*\bikea\b/i, name: 'IKEA BILLY manuals on ManualsLib', url: 'https://www.manualslib.com/products/Ikea-Billy-8705628.html' },
+  { words: /\bikea\b/i, name: 'IKEA manuals on ManualsLib', url: 'https://www.manualslib.com/brand/ikea/' },
   { words: /\blego\b/i, name: 'LEGO building instructions', url: 'https://www.lego.com/en-us/service/building-instructions' },
   { words: /\b(car|truck|motorcycle|toyota|ford|nissan|mazda|subaru|tesla)\b/i, name: 'Car manuals at the Internet Archive', url: 'https://archive.org/details/manuals' },
   { words: /\b(mower|chainsaw|tractor|drill|saw|sewing)\b/i, name: 'Tool and yard manuals on ManualsLib', url: 'https://www.manualslib.com/' },

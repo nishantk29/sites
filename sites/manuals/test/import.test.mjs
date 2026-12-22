@@ -58,18 +58,19 @@ test('one entry per product, its manuals together, without copies', () => {
   assert.deepEqual(products[0].docs.map((d) => d.url), ['https://a/2', 'https://a/1']);
 });
 
-test('the Internet Archive adapter follows the cursor and stops at the limit', async () => {
-  const pages = [
-    { items: [{ identifier: 'a b', title: 'Sony X1 manual' }], cursor: 'c' },
-    { items: [{ identifier: 'd', title: 'Sony X2 manual' }, { identifier: 'e', title: 'Sony X3 manual' }] },
-  ];
+test('the Internet Archive adapter pages through the results and stops at the limit', async () => {
+  const doc = (i) => ({ identifier: i === 0 ? 'a b' : `d${i}`, title: `Sony X${i} manual` });
   const asked = [];
-  const fetchFn = async (url) => { asked.push(url); return { ok: true, json: async () => pages[asked.length - 1] }; };
+  const fetchFn = async (url) => {
+    asked.push(new URL(url));
+    const start = (asked.length - 1) * 1000;
+    return { ok: true, json: async () => ({ response: { docs: Array.from({ length: 1000 }, (_, i) => doc(start + i)) } }) };
+  };
   const out = [];
-  for await (const item of items(BRANDS[2], { limit: 2, fetchFn })) out.push(item);
-  assert.equal(out.length, 2);
+  for await (const item of items(BRANDS[2], { limit: 1001, fetchFn })) out.push(item);
+  assert.equal(out.length, 1001);
   assert.equal(out[0].embed, 'https://archive.org/embed/a%20b');
-  assert.match(asked[1], /cursor=c/);
+  assert.deepEqual(asked.map((u) => u.searchParams.get('page')), ['1', '2']);
   assert.match(query(BRANDS[2]), /-subject:manualzilla/);
 });
 
@@ -83,5 +84,7 @@ test('links to other archives are always there, and carry the search where they 
 test('a field we do not index is sent to the best place for it', () => {
   assert.equal(bestPlace('2019 chevrolet cobalt').url, 'https://www.chevrolet.com/support/vehicle/manuals-guides');
   assert.equal(bestPlace('lego 42100').name, 'LEGO building instructions');
+  assert.equal(bestPlace('ikea kallax').url, 'https://www.manualslib.com/brand/ikea/');
+  assert.equal(bestPlace('IKEA Billy bookcase').url, 'https://www.manualslib.com/products/Ikea-Billy-8705628.html');
   assert.equal(bestPlace('sony wh-1000xm5'), null);
 });

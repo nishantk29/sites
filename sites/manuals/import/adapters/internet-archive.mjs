@@ -1,10 +1,13 @@
 // Internet Archive's Manual Library. We read titles through its search API and link to each item's page; no file is
 // copied. The "manualzilla" upload is a bulk scrape full of junk, so it is never asked for.
-// Not yet run against the live API: the build environment cannot reach archive.org.
+// Uses advancedsearch.php: on 2026-12-22 the scrape API, asked for 100 at a time, returned the same items whatever
+// title was asked for. advancedsearch stops at 10,000 results a query, which is enough for one brand's share.
 export const id = 'internet-archive';
 export const label = 'Internet Archive';
 
-const ENDPOINT = 'https://archive.org/services/search/v1/scrape';
+const ENDPOINT = 'https://archive.org/advancedsearch.php';
+const ROWS = 1000;
+const MOST = 10_000;
 const AGENT = 'manuals-import/1.0 (+https://manuals.hatethespurs.com)';
 const OTHER_LANGUAGES = 'ger OR fre OR ita OR spa OR dut OR por OR rus OR jpn OR chi';
 
@@ -18,20 +21,18 @@ export const embedUrl = (identifier) => `https://archive.org/embed/${encodeURICo
 
 // Most-downloaded first, so a capped import keeps what people look for.
 export async function* items(brand, { limit = 100, fetchFn = fetch } = {}) {
-  let cursor;
+  const want = Math.min(limit, MOST);
   let sent = 0;
-  while (sent < limit) {
-    const params = new URLSearchParams({ q: query(brand), fields: 'identifier,title', sorts: 'downloads desc', count: '100' });
-    if (cursor) params.set('cursor', cursor);
+  for (let page = 1; sent < want; page += 1) {
+    const params = new URLSearchParams([['q', query(brand)], ['fl[]', 'identifier'], ['fl[]', 'title'], ['sort[]', 'downloads desc'], ['rows', String(ROWS)], ['page', String(page)], ['output', 'json']]);
     const res = await fetchFn(`${ENDPOINT}?${params}`, { headers: { 'user-agent': AGENT } });
     if (!res.ok) throw new Error(`internet-archive: HTTP ${res.status} for ${brand.name}`);
-    const data = await res.json();
-    for (const d of data.items ?? []) {
-      if (sent >= limit) return;
+    const docs = (await res.json()).response?.docs ?? [];
+    for (const d of docs) {
+      if (sent >= want) return;
       sent += 1;
       yield { source: id, title: String(d.title ?? ''), url: pageUrl(d.identifier), embed: embedUrl(d.identifier) };
     }
-    cursor = data.cursor;
-    if (!cursor) return;
+    if (docs.length < ROWS) return;
   }
 }
