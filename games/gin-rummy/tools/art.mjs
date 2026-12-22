@@ -16,6 +16,4 @@ await tab.addScriptTag({ content: js });
 const url = await tab.evaluate(() => window.shoot());
 fs.mkdirSync(at('../public/art'), { recursive: true });
 fs.writeFileSync(at('../public/art/table.webp'), Buffer.from(url.split(',')[1], 'base64'));
-const spread = await tab.evaluate(() => window.shootSpread());
-fs.writeFileSync(at('../public/art/spread.webp'), Buffer.from(spread.split(',')[1], 'base64'));
 await browser.close();

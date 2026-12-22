@@ -60,17 +60,3 @@ window.shoot = async () => {
   renderer.render(scene, cam);
   return canvas.toDataURL('image/webp', 0.88);
 };
-
-// The closing picture: a hand spread wide in an arc, flat, for the foot of every page.
-window.shootSpread = async () => {
-  await document.fonts.load('700 100px Geist');
-  const c = document.createElement('canvas'); c.width = 1600; c.height = 440;
-  const x = c.getContext('2d'), w = 190, h = 268, R = 1350, N = 19;
-  const suits = ['s', 'h', 'c', 'd'], ranks = ['5', '6', '7', '9'];
-  x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 26; x.shadowOffsetY = 10;
-  for (let i = 0; i < N; i++) {
-    x.save(); x.translate(800, R + 40); x.rotate((i / (N - 1) - 0.5) * 1.02);
-    x.drawImage(face(ranks[(i >> 2) % 4], suits[i % 4]).image, -w / 2, -R, w, h); x.restore();
-  }
-  return c.toDataURL('image/webp', 0.86);
-};

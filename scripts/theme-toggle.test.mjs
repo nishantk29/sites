@@ -49,7 +49,7 @@ test('Manuals has no header button: its Worker reads the family cookie and carri
   const worker = read('sites/manuals/src/worker.js'), render = read('sites/manuals/src/render.js');
   assert.ok(!worker.includes('sha256-'), 'no script hash in the policy');
   assert.match(worker, /themeCookie/, 'saves through the shared cookie');
-  assert.doesNotMatch(render, /data-theme-toggle|themeButton/, 'its own top bar has no theme button');
+  assert.match(render, /theme: false/, 'asks the shared header for no button');
   assert.doesNotMatch(render, /THEME_HEAD/);
 });
 // Reelmap also keeps the choice off the header (owner, 2026-12-21: it follows the device, and the manual choice lives on its

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { themeButton } from '../../../packages/foundation/theme.mjs';
 import { helpIcon } from '../../../packages/foundation/components.mjs';
+import { BATTLES } from '../../battles/battles.mjs';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
@@ -38,6 +39,10 @@ const FACTS = {
     const d = read('sites/power/public/data/inputs.json');
     return `${Object.keys(d.cases).length} plant types, costs last checked ${day(d.checked)}`;
   },
+  battles() {
+    const ready = BATTLES.filter((b) => b.ready);
+    return `${ready.length} battles, from ${ready[0].year} to ${ready.at(-1).year}`;
+  },
   gamenight() {
     // Games on the Game Night shelf: listed (visible) entries of kind "game".
     const js = fs.readFileSync('../../games/hub/public/games.js', 'utf8');
@@ -59,11 +64,7 @@ const top = ({ h1 = false, current = '' } = {}) => {
   const brand = `<a class="nk-top__brand" href="/"><span class="nk-top__name">Hate the Spurs</span></a>`;
   return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}<span class="mast__tools">${themeButton('nk-')}<a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help/' ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}</a></span></div></header>`;
 };
-// The closing scene: the six things from the walk standing together on the hub's red, each a way into its site.
-const SHELF = `<ul class="shelf">${sites.map((s) => `<li><a class="shelf__one" href="${url(s.host)}"><img src="/art/${s.host}.webp" width="1200" height="900" alt="" loading="lazy"><span>${esc(s.name)}</span></a></li>`).join('')}</ul>`;
 const FOOT = `<footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a></div></footer>` + EGG_SCRIPT;
-// Only the front page carries the shelf: the other pages' bars never name the games (test/e2e/layout.spec.js).
-const HOME_FOOT = FOOT.replace('<div class="nk-foot__in">', `<div class="nk-foot__in">${SHELF}`);
 
 const head = ({ title, description, extra = '' }) => `<!doctype html>
 <html lang="en">
@@ -94,6 +95,7 @@ const ART = {
   manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
   power: 'The rotor of a gas turbine on two bearings, with rows of steel and copper blades.',
   gamenight: 'A fanned hand of cards with two dice and stacks of chips.',
+  battles: 'Two armies of small pieces, one closing round the other in a crescent.',
 };
 const printed = (s) => { if (s.host !== 'receipts') return ''; try { const { who, total, rows } = scorecard(); return ` data-print="${esc(JSON.stringify({ who, total, rows }))}"`; } catch { return ''; } };
 // The words that go with the wall of blocks: a count and a colour for each status (site.css .key).
@@ -127,7 +129,7 @@ ${sites.map(section).join('\n')}
 </div>
 </div>
 </main>
-${HOME_FOOT}
+${FOOT}
 <script src="/pick.js" defer></script>
 </body>
 </html>

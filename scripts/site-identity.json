@@ -3,10 +3,6 @@
   "sites": {
     "sites/sites-hub": {
       "chrome": "own"
-    },
-    "sites/manuals": {
-      "chrome": "own",
-      "themeOn": "/settings"
     }
   }
 }

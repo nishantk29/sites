@@ -8,9 +8,10 @@ import { globe } from './globe.js';
 import { booklet } from './booklet.js';
 import { rotor } from './rotor.js';
 import { games } from './games.js';
+import { battle } from './battle.js';
 import { clamp, smooth } from './kit.js';
 
-const MAKE = { receipts: tally, nyctrains: train, reelmap: globe, manuals: booklet, power: rotor, gamenight: games };
+const MAKE = { receipts: tally, nyctrains: train, reelmap: globe, manuals: booklet, power: rotor, gamenight: games, battles: battle };
 const GAP = 14;
 
 export async function mount(canvas, sections, { still = false, only = null } = {}) {

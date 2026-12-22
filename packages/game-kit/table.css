@@ -9,11 +9,10 @@
 .f-std .f-header .f-theme-toggle{margin-inline:var(--f-s1)}
 .f-std .f-theme-toggle,.f-std .f-header-help{border:0;border-radius:50%;background:color-mix(in srgb,#F1F9F5 14%,transparent);color:#F1F9F5}
 
-/* the closing scene: the game's cards spread wide, then the sign-off in the game's own type */
-.f-std .f-footer--game{border-top:0;margin-top:var(--f-s7);padding-top:calc(min(100vw,60rem) * .275);
-  background:var(--f-band) url(/art/spread.webp) center top / min(100%,60rem) auto no-repeat}
-.f-std .f-footer--game .f-footer__in{flex-direction:column;justify-content:center;gap:var(--f-s2);padding-block:var(--f-s4) var(--f-s6)}
-.f-std .f-footer-made{order:-1;font-family:var(--f-ui-font);font-weight:var(--f-w-bold);font-size:var(--f-fs-h2);text-align:center;min-height:44px;display:inline-flex;align-items:center}
+/* the end: one calm band, a small sign-off and Credits */
+.f-std .f-footer--game{border-top:0;margin-top:var(--f-s6);background:var(--f-band)}
+.f-std .f-footer--game .f-footer__in{padding-block:var(--f-s3)}
+.f-std .f-footer-made{order:-1;font-family:var(--f-ui-font);font-weight:var(--f-w-bold);font-size:var(--f-fs-body);min-height:44px;display:inline-flex;align-items:center}
 .f-std .f-footer-made,.f-std .f-footer-credits{color:#F1F9F5}
 .f-std .f-footer--game a:focus-visible{outline-color:#F1F9F5}
 .f-std details{border:0;background:none}

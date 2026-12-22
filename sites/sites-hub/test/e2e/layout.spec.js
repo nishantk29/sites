@@ -66,8 +66,8 @@ test('the hub is the family itself: its chrome never says "Game Night" or links 
 
 test('home: every site shows its picture or the 3D scene, and Pick one for me moves focus to its link', async ({ page }) => {
   await page.goto(`${ORIGIN}/`);
-  await expect(page.locator('.site__desc')).toHaveCount(6);
-  await expect(page.locator('.site__art')).toHaveCount(6);
+  await expect(page.locator('.site__desc')).toHaveCount(7);
+  await expect(page.locator('.site__art')).toHaveCount(7);
   await page.locator('#pick').click();
   await expect(page.locator('#pick-out')).toContainText('How about');
   await expect(page.locator('.go:focus')).toHaveCount(1);

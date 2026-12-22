@@ -12,19 +12,20 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 /* Ground, ink, and one tint and one mark colour per site. */
 :root{--bg:#ffffff;--bg-alt:#eef0f4;--surface:#ffffff;--ink:#0d0f13;--ink-2:#2a2e36;--ink-3:#474d58;--rule:#d5d9e0;--link:#0d0f13;--stage-dark:0;
   --t-receipts:#ffdde2;--m-receipts:#b0001f;--t-nyctrains:#d6e2ff;--m-nyctrains:#0039a6;--t-reelmap:#c9eef2;--m-reelmap:#006570;
-  --t-manuals:#ffe35c;--m-manuals:#5c4300;--t-power:#c8efd9;--m-power:#00664c;--t-gamenight:#ecd9fb;--m-gamenight:#6a1f94}
+  --t-manuals:#ffe35c;--m-manuals:#5c4300;--t-power:#c8efd9;--m-power:#00664c;--t-gamenight:#ecd9fb;--m-gamenight:#6a1f94;--t-battles:#ffd3b8;--m-battles:#8a2f00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
   --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
-  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff}}
+  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}}
 :root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
   --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
-  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff}
+  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}
 .site--receipts,.jump--receipts,:root[data-showing="receipts"] .walk{--tint:var(--t-receipts);--mark:var(--m-receipts)}
 .site--nyctrains,.jump--nyctrains,:root[data-showing="nyctrains"] .walk{--tint:var(--t-nyctrains);--mark:var(--m-nyctrains)}
 .site--reelmap,.jump--reelmap,:root[data-showing="reelmap"] .walk{--tint:var(--t-reelmap);--mark:var(--m-reelmap)}
 .site--manuals,.jump--manuals,:root[data-showing="manuals"] .walk{--tint:var(--t-manuals);--mark:var(--m-manuals)}
 .site--power,.jump--power,:root[data-showing="power"] .walk{--tint:var(--t-power);--mark:var(--m-power)}
 .site--gamenight,.jump--gamenight,:root[data-showing="gamenight"] .walk{--tint:var(--t-gamenight);--mark:var(--m-gamenight)}
+.site--battles,.jump--battles,:root[data-showing="battles"] .walk{--tint:var(--t-battles);--mark:var(--m-battles)}
 
 /* What the colours of the Policy Receipts blocks mean, in the same order (tools/stage/src/tally.js). */
 .key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:0;padding:0;list-style:none}
@@ -101,20 +102,9 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .home .nk-top{background:var(--t-receipts)}
 .home .intro{width:100%;padding-inline:max(var(--margin),calc((100% - var(--maxw)) / 2));background:var(--t-receipts)}
 
-/* The end: every site standing together on the hub's red, then the sign-off as large as the name at the top. */
-:root{--foot:#a8001e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--foot:#4c0310}}
-:root[data-theme="dark"]{--foot:#4c0310}
-.nk-foot{border:0;margin-top:0;background:var(--foot);color:#fff}
-.nk-foot__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s4);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0 var(--s6)}
-.shelf{flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) var(--s2);margin:0 0 var(--s6);padding:0;list-style:none}
-.shelf__one{display:grid;justify-items:center;gap:var(--s2);min-height:var(--control-h);color:#fff;text-decoration:none;text-align:center;font-size:var(--fs-sub)}
-.shelf__one img{width:100%;height:auto}
-.shelf__one:hover span{text-decoration:underline}
-@media (min-width:60rem){.shelf{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.nk-foot a{color:#fff}
-.nk-foot .shelf__one:focus-visible,.nk-foot a:focus-visible{outline:var(--nk-ix-ring) #fff}
+/* The end: one calm band, a small sign-off and Credits. */
+.nk-foot{border:0;margin-top:0;background:var(--bg-alt)}
+.nk-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s5);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s5) 0}
+.nk-foot .nk-foot__made{font-family:var(--font-display);font-size:var(--fs-body);min-height:var(--control-h);display:inline-flex;align-items:center}
 body.home{--page-bottom:0px}
 .home main{padding-bottom:0}
-.nk-foot .nk-foot__made{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);min-height:var(--control-h);display:inline-flex;align-items:center}
-@media (min-width:60rem){.nk-foot .nk-foot__made{font-size:var(--fs-display);line-height:var(--lh-display)}}

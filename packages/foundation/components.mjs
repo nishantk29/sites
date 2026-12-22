@@ -16,6 +16,7 @@ export const SITES = [
   { name: 'Reelmap', url: 'https://reelmap.hatethespurs.com/' },
   { name: 'Manuals', url: 'https://manuals.hatethespurs.com/' },
   { name: 'Power', url: 'https://power.hatethespurs.com/' },
+  { name: 'Battles', url: 'https://battles.hatethespurs.com/' },
   { name: 'Game Night', url: GAMES_URL },
 ];
 

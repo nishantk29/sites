@@ -11,7 +11,6 @@ const SHELL = '/';
 const PRECACHE = [
   '/',
   '/404.html',
-  '/art/spread.webp',
   '/art/table.webp',
   '/card-table.css',
   '/credits.html',

@@ -117,37 +117,19 @@ test('HEAD on a download returns headers and no body', async () => {
   assert.equal(await res.text(), '');
 });
 
-test('home is the search, then device types and a letter index; it never lists every brand', async () => {
+test('home is the search form, then every brand in one plain list with no groups to open', async () => {
   const res = await get('/');
   assert.equal(res.status, 200);
   const text = await res.text();
   assert.match(text, /<form class="find" action="\/search" method="get" role="search">/);
-  assert.doesNotMatch(text, /<details|class="jump"|href="\/b\//);
-  assert.match(text, /<a href="\/t\/dj">/);
-  assert.match(text, /<a href="\/brands\/s" aria-label="Brands starting with S">S<\/a>/);
+  assert.doesNotMatch(text, /<details|class="jump"/);
+  const brandSlugs = new Set(catalog.map((e) => e.brandSlug));
+  for (const slug of brandSlugs) assert.match(text, new RegExp(`<a href="/b/${slug}">`), slug);
+  assert.equal((text.match(/<ul class="brands">/g) || []).length, 1);
   // the browser offers brand and model names as you type, with no script
   assert.match(text, /<input type="search" name="q"[^>]* list="names"/);
   assert.match(text, new RegExp(`<option value="${entry.brand.replace(/&/g, '&amp;')}">`));
-  assert.match(text, new RegExp(`${catalog.length} models from ${new Set(catalog.map((e) => e.brandSlug)).size} brands\\.`));
-});
-
-test('every brand is reachable from its letter, and every model from its device type', async () => {
-  const home = await (await get('/')).text();
-  const pagesAt = async (re) => Promise.all([...home.matchAll(re)].map(async (m) => (await get(m[1])).text()));
-  const byLetter = (await pagesAt(/href="(\/brands\/[^"]+)"/g)).join('');
-  for (const e of catalog) assert.match(byLetter, new RegExp(`<a href="/b/${e.brandSlug}">`), e.brandSlug);
-  const byType = (await pagesAt(/href="(\/t\/[^"]+)"/g)).join('');
-  for (const e of catalog) assert.ok(byType.includes(`href="/m/${e.brandSlug}/${e.modelSlug}"`), `${e.brand} ${e.model}`);
-  assert.equal((await get('/brands/q1')).status, 404);
-  assert.equal((await get('/t/nothing')).status, 404);
-});
-
-test('a result list can be narrowed by type and brand, and says where each file comes from', async () => {
-  const all = await (await get('/search?q=pioneer')).text();
-  assert.match(all, /<span class="row__from">Maker's own<\/span>/);
-  const some = await (await get('/search?q=pioneer&type=dj')).text();
-  assert.match(some, /aria-current="true" aria-label="Remove filter DJ and music"/);
-  assert.match(all, /Search elsewhere/);
+  assert.match(text, new RegExp(`${catalog.length} models from ${brandSlugs.size} brands\\.`));
 });
 
 test('results are whole-row links to the model page; model, brand and brands pages render', async () => {

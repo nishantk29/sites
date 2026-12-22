@@ -12,12 +12,13 @@ The two worked examples are the sites front page (`sites/sites-hub`) and Gin Rum
 - The picture sits directly on the colour, with no frame. It must be fully visible on the first screen of a laptop and not cut off on a phone.
 
 ## Header
-- No strip, no rule. The header is the same colour as the field under it, so name, tools and picture read as one piece.
-- Name large. Light or dark switch and help stay at the top right as round or bare buttons, 44px or bigger. Links a person needs stay reachable on a phone.
+- One quiet row, the same colour as the field under it, so it reads as part of the picture.
+- Coming next, after the first release: on phones the name at a modest size on the left and one menu button on the right (home, light or dark, help), with generous space around it.
+- One headline per page. Never repeat the name as a second title. Leave clear room before the picture, and put only what is needed on the first screen.
 
 ## Footer
-- A closing scene, not a line: a full-width field in the site's own deep colour, with its own art.
-- "Made by hatethespurs" large, in the site's own type, then Credits and any links. No thin rules, no boxes.
+- Short and calm: one band with a small "Made by hatethespurs" in the site's own type, Credits, and one link to the other sites.
+- No picture grids, no art strips, no oversized lines, no thin rules or boxes.
 
 ## Type
 - The site's own display face for names and headings (games: Geist). The same face signs the footer.
