@@ -1,0 +1,44 @@
+/** First visit: two questions on one screen, then search. Answers are kept in this browser. */
+import { h } from '../dom';
+import { servicePicker, vpnPicker } from '../pickers';
+import { prefs } from '../store';
+import type { VpnId } from '../../shared/watch';
+
+export function renderSetup(main: HTMLElement, done: () => void): void {
+  const picker = servicePicker(prefs.myServices());
+  let vpn: VpnId | null = null;
+  const finish = (save: boolean) => {
+    if (save) {
+      prefs.setMyServices(picker.ids());
+      if (vpn) prefs.setVpn(vpn);
+    }
+    prefs.setSetupDone();
+    done();
+  };
+  main.append(
+    h(
+      'div',
+      { class: 'wrap setup', 'data-testid': 'setup' },
+      h('p', { class: 'setup-intro' }, 'Reelmap finds a country where a service you already pay for has the show, then tells you how to switch your VPN there.'),
+      h(
+        'section',
+        { class: 'setup-q', 'aria-labelledby': 'setup-services-h' },
+        h('h1', { id: 'setup-services-h', class: 'page-h', tabindex: -1 }, 'Which services do you pay for?'),
+        picker.el,
+      ),
+      h(
+        'section',
+        { class: 'setup-q', 'aria-labelledby': 'setup-vpn-h' },
+        h('h2', { id: 'setup-vpn-h', class: 'section-h' }, 'Which VPN do you use?'),
+        vpnPicker(null, (id) => (vpn = id)),
+      ),
+      h(
+        'div',
+        { class: 'setup-actions' },
+        h('button', { class: 'nk-btn nk-btn--primary', type: 'button', 'data-testid': 'setup-done', onclick: () => finish(true) }, 'Start searching'),
+        h('button', { class: 'nk-btn nk-btn--secondary', type: 'button', 'data-testid': 'setup-skip', onclick: () => finish(false) }, 'Skip for now'),
+      ),
+      h('p', { class: 'small' }, 'Your answers stay in this browser. Change them any time in ', h('a', { href: '/settings' }, 'Settings'), '.'),
+    ),
+  );
+}

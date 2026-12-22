@@ -124,8 +124,13 @@ export function controls(file, text) {
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const attr = (html, re) => { const m = re.exec(html); return m ? unesc(m[1]) : undefined; };
 
+// The one app whose top bar may carry a settings link where the sun/moon button would be (owner, 2026-12-21: Reelmap follows the
+// device and keeps the manual light/dark choice on its Settings page). Every other app's header must still be exactly the
+// default one, button included. Add an app here only on an owner decision.
+const SETTINGS_LINK_APPS = new Set(['sites/reelmap']);
+
 // Re-renders a header or footer from the arguments it shows; shared markup is exactly what chrome.mjs writes for them.
-export function isSharedChrome(el) {
+export function isSharedChrome(el, app = '') {
   try {
     if (el.startsWith('<header class="f-header f-header--game">')) {
       const args = { name: attr(el, /<span class="f-header-title">([^<]*)<\/span>/), logo: attr(el, /<img class="f-header-logo" src="([^"]*)"/), family: el.includes('f-family-link') ? (attr(el, /class="f-header-gn f-family-link" href="([^"]*)"/) === sites.SITES_URL ? 'sites' : true) : false };
@@ -139,7 +144,10 @@ export function isSharedChrome(el) {
       const help = { href: attr(el, /<a class="nk-top__icon-link" href="([^"]*)"/), label: attr(el, /<a class="nk-top__icon-link" href="[^"]*" aria-label="([^"]*)"/) };
       const home = attr(el, /<a class="nk-top__brand" href="([^"]*)"/);
       const current = /nk-top__brand" href="[^"]*" aria-current/.test(el) ? home : /aria-current="page">/.test(el) ? help.href : '';
-      const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), icon: attr(el, /<img class="nk-top__icon" src="([^"]*)"/), home, help, current,
+      // an app in SETTINGS_LINK_APPS links to its settings page where the button would be (chrome.mjs, header({ settings }))
+      const sHref = !SETTINGS_LINK_APPS.has(app) ? undefined : attr(el, /<a class="nk-top__icon-link nk-top__settings" href="([^"]*)"/);
+      const settings = sHref ? { href: sHref, label: attr(el, /<a class="nk-top__icon-link nk-top__settings" href="[^"]*" aria-label="([^"]*)"/) } : null;
+      const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), icon: attr(el, /<img class="nk-top__icon" src="([^"]*)"/), home, help, current, settings,
         family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none' };
       return sites.header(args) === el;
     }
@@ -152,11 +160,11 @@ export function isSharedChrome(el) {
   return false;
 }
 
-export function chromeMarkup(file, text) {
+export function chromeMarkup(file, text, app = '') {
   if (!/\.(html|js|mjs|ts)$/.test(file)) return 0;
   let n = 0;
   if (file.endsWith('.html')) {
-    for (const m of text.matchAll(/<(header|footer)\b[\s\S]*?<\/\1>/gi)) if (!isSharedChrome(m[0])) n++;
+    for (const m of text.matchAll(/<(header|footer)\b[\s\S]*?<\/\1>/gi)) if (!isSharedChrome(m[0], app)) n++;
     return n;
   }
   // Scripts and server templates: a header or footer written as a string. The chrome modules' own output is fine.
@@ -229,7 +237,7 @@ export function scanFoundation(app, root = ROOT) {
       if (KIT_COPY.test(note.replace(/^public\//, ''))) continue;
       const text = readFileSync(f, 'utf8');
       if (d === 'public' && /\.js$/.test(f)) js.push({ rel, text });
-      const counts = { ...fontSizes(note, text), ...controls(note, text), 'chrome-markup': (d === 'public' || note.endsWith('.html')) ? chromeMarkup(note, text) : 0 };
+      const counts = { ...fontSizes(note, text), ...controls(note, text), 'chrome-markup': (d === 'public' || note.endsWith('.html')) ? chromeMarkup(note, text, app) : 0 };
       for (const [rule, n] of Object.entries(counts)) if (n > 0) out.push({ app, rule, note });
     }
   }

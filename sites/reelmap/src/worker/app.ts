@@ -13,6 +13,7 @@ export function isAppRoute(pathname: string): boolean {
     pathname === '/' ||
     pathname === '/index.html' ||
     pathname === '/about' ||
+    pathname === '/settings' ||
     pathname === '/search' ||
     /^\/title\/(movie|tv)\/[1-9]\d{0,9}$/.test(pathname)
   );

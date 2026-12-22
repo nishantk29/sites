@@ -1,0 +1,48 @@
+# Reelmap: weekly check of the service search links (sites/reelmap/src/shared/service-search.json). No AI, plain HTTP.
+# A link that answers 404 or 410 twice, or whose host no longer exists, is removed on a new branch and a pull request
+# is opened for a person to merge; it never pushes to main and deploys nothing. Bot walls and outages remove nothing.
+# The rules are in sites/reelmap/scripts/check-service-links.mjs. Start it by hand from the Actions tab to try it.
+name: Reelmap service links
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: reelmap-service-links
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the links
+        id: links
+        run: node sites/reelmap/scripts/check-service-links.mjs --prune
+      - name: Open a pull request for the dead ones
+        if: steps.links.outputs.dropped != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DROPPED: ${{ steps.links.outputs.dropped }}
+        run: |
+          git diff --quiet -- sites/reelmap/src/shared/service-search.json && exit 0
+          BRANCH="reelmap-links-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add sites/reelmap/src/shared/service-search.json
+          git commit -m "Reelmap: drop dead service search links ($DROPPED)"
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Reelmap: drop dead service search links ($DROPPED)" \
+            --body "The weekly link check found these service search pages gone (404, 410 or no such host, twice): $DROPPED. Without an entry the watch sheet links to the TMDB watch page for that service instead. Check the service has not just moved its search page before merging."

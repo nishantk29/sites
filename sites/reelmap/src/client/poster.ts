@@ -1,7 +1,7 @@
 /**
  * Posters. Live mode uses TMDB images with srcset. Preview mode (and titles
  * with no artwork) get a generated typographic poster: flat duotone, one
- * seeded shape, the title set in Geist bold. No gradients.
+ * seeded shape, the title set in the typeface bold. No gradients.
  */
 import { h, s } from './dom';
 import type { MediaType } from '../shared/types';
@@ -90,9 +90,9 @@ export function artPoster(title: string, year: string | null, type: MediaType, l
   const [bg, ink, fill] = PALETTES[seed % PALETTES.length]!;
   const W = 200;
   const H = 300;
-  // Geist bold runs about 0.6em a letter, so 11 letters at 22px fit the 175px text column.
-  const lines = wrap(title, 11, 4);
-  const size = lines.some((l) => l.length > 8) ? 22 : 26;
+  // the marquee face in bold runs about 0.42em a letter, so 14 letters at 28px fit the 175px text column.
+  const lines = wrap(title, 14, 4);
+  const size = lines.some((l) => l.length > 11) ? 28 : 32;
   const startY = H - 26 - (lines.length - 1) * size * 1.05;
   return s(
     'svg',
