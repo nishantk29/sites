@@ -197,7 +197,7 @@ function build(gl, canvas, army, img, redraw) {
     gl.viewport(0, 0, SIZE, SIZE); gl.disable(gl.DEPTH_TEST); paint.set({ land, drawn, chance }); cover();
     gl.bindTexture(gl.TEXTURE_2D, ground); gl.generateMipmap(gl.TEXTURE_2D);
     const sharp = gl.getExtension('EXT_texture_filter_anisotropic');
-    if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
     gl.deleteFramebuffer(f); gl.deleteTexture(drawn);
   }
 

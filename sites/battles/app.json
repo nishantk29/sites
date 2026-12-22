@@ -1,7 +1,7 @@
 {
   "credits": {
     "title": "Battles",
-    "attribution": "Each battle page lists its historical sources. The art of each battle is drawn by the site's own code.",
+    "attribution": "Each battle page lists its historical sources. The art on each battle page is drawn by the site's own code. The home page map uses Natural Earth's public-domain coastlines.",
     "inspiredBy": [],
     "reusedCode": [
       {
@@ -57,6 +57,15 @@
         "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
         "files": [
           "public/austerlitz/ground.webp"
+        ]
+      },
+      {
+        "name": "Natural Earth 1:110m land (home page map)",
+        "licence": "Public domain",
+        "url": "https://www.naturalearthdata.com/",
+        "files": [
+          "map-data.mjs",
+          "scripts/build-map.mjs"
         ]
       }
     ],

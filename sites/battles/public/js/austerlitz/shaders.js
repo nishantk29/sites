@@ -13,11 +13,12 @@ const AIR = `
 uniform vec3 eye; uniform float mistTop; uniform float mistThick; uniform float drift; uniform vec3 mistLight; uniform vec3 mistShade; uniform float patchy;
 uniform vec3 haze;
 vec4 mist(vec3 w){
+  if(w.y>mistTop+2.6||mistThick<=.001&&patchy<=.001) return vec4(0.);
   vec3 V=normalize(eye-w);
   float local=patchy*exp(-dot(w.xz-vec2(-42.,42.),w.xz-vec2(-42.,42.))/150.);
   float top=mistTop+local*1.7+(fbm(w.xz*.05+drift*.3)-.5)*1.5;
   float deep=top-w.y;
-  if(deep<=0.||mistThick<=.001) return vec4(0.);
+  if(deep<=0.) return vec4(0.);
   float len=deep/max(V.y,.28);
   vec2 skin=(w+V*len).xz;
   float n=fbm(skin*.085+vec2(drift,-drift*.4));
@@ -111,8 +112,8 @@ void main(){
     float streak=noise(vec2(w.x*.35+w.z*.12,w.z*1.5))*.6+noise(w.xz*3.)*.25;
     vec3 ice=mix(vec3(.66,.74,.77),vec3(.92,.92,.90),streak)*mix(shadeTint,sunTint,.55+.35*sheen)*mix(.75,1.,day);
     float near=exp(-pow(length((w.xz-vec2(-30.,51.))*vec2(.085,.13)),2.))*crack;
-    vec2 cp=w.xz*.42+vec2(noise(w.xz*.7),noise(w.xz*.7+7.))*1.1;
-    ice=mix(ice,vec3(.25,.32,.36),near*smoothstep(.25,.6,noise(w.xz*.35+2.))*(1.-smoothstep(.0,.035,cracks(cp))));
+    if(near>.01){ vec2 cp=w.xz*.42+vec2(noise(w.xz*.7),noise(w.xz*.7+7.))*1.1;
+    ice=mix(ice,vec3(.25,.32,.36),near*smoothstep(.25,.6,noise(w.xz*.35+2.))*(1.-smoothstep(.0,.035,cracks(cp)))); }
     for(int i=0;i<7;i++){ vec2 r=(w.xz-holes[i].xy); float R=holes[i].z; if(R>.01){
       float e=length(r)+(noise(r*2.2+float(i)*5.)-.5)*.9; ice=mix(ice,vec3(.95,.96,.95),smoothstep(R+.5,R+.1,e)*.8); ice=mix(ice,vec3(.13,.19,.23)+.10*noise(r*4.+drift*6.),smoothstep(R+.05,R-.15,e)); } }
     c=mix(c,ice,smoothstep(.4,.6,g.a)); c=mix(c,vec3(.33,.33,.30),shore*.55);
@@ -120,7 +121,7 @@ void main(){
   c=far(c,w);
   vec4 m=mist(w); c=mix(c,m.rgb,m.a);
   // The sheet was never painted to its corners: the washes stop at a ragged edge. Far off they melt into the sky instead.
-  float r=max(abs(w.x)*.98,abs(w.z)); float rag=(fbm(w.xz*.22)-.5)*15.+(noise(w.xz*1.4)-.5)*3.;
+  float r=max(abs(w.x)*.98,abs(w.z)); float rag=r>70.?(fbm(w.xz*.22)-.5)*15.+(noise(w.xz*1.4)-.5)*3.:0.;
   float gone=smoothstep(86.,90.,r+rag); float away=smoothstep(150.,230.,length(eye-w));
   float pool=smoothstep(80.,87.,r+rag)*(1.-gone); c*=1.-.14*pool*(1.-away);
   c=mix(c,mix(paper,haze,away),max(gone,smoothstep(93.,99.,r)));

@@ -467,6 +467,7 @@ Reused code, fonts and data:
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 - [Terrain Tiles (ground heights for Austerlitz: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM courtesy of the U.S. Geological Survey)](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), Open data, attribution required. Files: `public/austerlitz/ground.webp`
+- [Natural Earth 1:110m land (home page map)](https://www.naturalearthdata.com/), Public domain. Files: `map-data.mjs`, `scripts/build-map.mjs`
 
 Historical figures are from the ancient and modern sources linked on each battle page. The pictures and movements are the site's own work.
 
