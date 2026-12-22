@@ -98,11 +98,12 @@ export const CELLS = (() => {
 export const PLACEMENTS = CELLS.length / 5;
 
 // Clue types. Level 1 is about one suspect, level 2 compares two, level 3 counts a room.
-export const LEVEL = { in: 1, notin: 1, row: 1, col: 1, wall: 1, nowall: 1, same: 2, diff: 2, next: 2, apart: 2, left: 2, above: 2, count: 3 };
+export const LEVEL = { at: 1, in: 1, notin: 1, row: 1, col: 1, wall: 1, nowall: 1, same: 2, diff: 2, next: 2, apart: 2, left: 2, above: 2, count: 3 };
 
 export function holds(c, arr, off, rooms, adj) {
   const ca = arr[off + c.a], cb = c.b != null ? arr[off + c.b] : -1;
   switch (c.t) {
+    case 'at': return ca === c.v;
     case 'in': return rooms[ca] === c.v;
     case 'notin': return rooms[ca] !== c.v;
     case 'row': return ((ca / SIZE) | 0) === c.v;
@@ -160,16 +161,27 @@ export function rate(clues, rooms) {
 }
 
 // Build one puzzle from a seed string. Same seed, same puzzle, always.
-export function generate(seedStr) {
+// level: 'hard' (every clue kind, the original generator and the daily puzzle), 'medium' (no room counts) or
+// 'easy' (one-suspect clues only, and two suspects are already placed for you as 'at' clues).
+export const LEVELS = ['easy', 'medium', 'hard'];
+export function generate(seedStr, level = 'hard') {
+  const maxLevel = level === 'easy' ? 1 : level === 'medium' ? 2 : 3;
   const rng = rngFrom(hashSeed(seedStr));
   for (let tries = 0; tries < 200; tries++) {
     const rooms = makeRooms(rng);
     const adj = adjacency(rooms);
     const sol = Math.floor(rng() * PLACEMENTS);
-    const pool = shuffle(trueClues(rooms, adj, sol), rng);
+    let pool = shuffle(trueClues(rooms, adj, sol), rng);
+    if (maxLevel < 3) pool = pool.filter((c) => LEVEL[c.t] <= maxLevel);
     const all = [...Array(PLACEMENTS).keys()];
     let cur = all;
     const kept = [];
+    if (level === 'easy') {
+      // Two suspects start on the board, so the player only has to find the other three.
+      for (const s of [0, 1]) kept.push({ t: 'at', a: s, v: CELLS[sol * 5 + s] });
+      cur = filterAll(cur, kept, rooms, adj);
+    }
+    const given = kept.length;
     for (const c of pool) {
       if (cur.length === 1) break;
       const next = filterAll(cur, [c], rooms, adj);
@@ -177,7 +189,7 @@ export function generate(seedStr) {
     }
     if (cur.length !== 1) continue;
     // Drop any clue the rest already make redundant.
-    for (let i = kept.length - 1; i >= 0; i--) {
+    for (let i = kept.length - 1; i >= given; i--) {
       const others = kept.filter((_, j) => j !== i);
       if (filterAll(all, others, rooms, adj).length === 1) kept.splice(i, 1);
     }
@@ -194,6 +206,7 @@ export function generate(seedStr) {
       names,
       clues: kept,
       solution: Array.from(CELLS.subarray(sol * 5, sol * 5 + 5)),
+      level,
       difficulty: rate(kept, rooms),
       text: kept.map((c) => clueText(c, names, roomNames)),
     };
@@ -204,6 +217,7 @@ export function generate(seedStr) {
 export function clueText(c, names, roomNames) {
   const a = names[c.a], b = c.b != null ? names[c.b] : '';
   switch (c.t) {
+    case 'at': return `${a} starts in row ${((c.v / SIZE) | 0) + 1}, column ${(c.v % SIZE) + 1}.`;
     case 'in': return `${a} is in the ${roomNames[c.v]}.`;
     case 'notin': return `${a} is not in the ${roomNames[c.v]}.`;
     case 'row': return `${a} is in row ${c.v + 1}, counting from the top.`;
@@ -260,9 +274,9 @@ export function isSolved(puzzle, marks) {
   return placed.every((cell, s) => cell === puzzle.solution[s]);
 }
 
-export function shareText({ date, mode, difficulty, seconds, checks, streak }) {
+export function shareText({ date, mode, difficulty, seconds, checks, streak, hints = 0 }) {
   const mm = Math.floor(seconds / 60), ss = String(seconds % 60).padStart(2, '0');
-  const lines = [`Whodunit grid ${date}${mode === 'daily' ? '' : ' (practice)'}`, `${DIFFICULTY_LABEL[difficulty]} · ${mm}:${ss} · ${checks} ${checks === 1 ? 'check' : 'checks'}`];
+  const lines = [`Whodunit grid ${date}${mode === 'daily' ? '' : ' (practice)'}`, `${DIFFICULTY_LABEL[difficulty]} · ${mm}:${ss} · ${checks} ${checks === 1 ? 'check' : 'checks'}${hints ? ` · ${hints} ${hints === 1 ? 'hint' : 'hints'}` : ''}`];
   if (mode === 'daily') lines.push(`Streak: ${streak} ${streak === 1 ? 'day' : 'days'}`);
   return lines.join('\n');
 }

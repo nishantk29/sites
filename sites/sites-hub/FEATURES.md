@@ -14,10 +14,10 @@ Read this before a change, then open only the files listed for the feature.
 
 | Feature (user's view) | Files | Tests |
 |---|---|---|
-| Site list (short intro, then one card per site: preview, name, purpose, one fact line; stacked on phones, one row per site from 740px) | `data/sites.json` (order, purpose, fallback fact, preview crop), `scripts/build.mjs` → `public/index.html`, `public/site.css` | `test/build.test.js`, `test/e2e/layout.spec.js` |
-| Card previews (390px captures of each live site, light and dark, AVIF + WebP, 480px wide) | `scripts/previews.mjs` (run by hand: `PW_DIR=<folder with playwright and sharp> node scripts/previews.mjs [host ...]`) → `public/previews/` | `test/build.test.js` |
+| Site list (short intro, then one card per site: banner, name, purpose, one fact line; stacked on phones, one row per site from 740px) | `data/sites.json` (order, purpose, fallback fact), `scripts/build.mjs` → `public/index.html`, `public/site.css` | `test/build.test.js`, `test/e2e/layout.spec.js` |
+| Card banners (a small redrawn piece of each site's real screen, inline SVG built from that site's data, its own colours, light and dark) | `scripts/banners.mjs` (one function per site) → `public/index.html`; colours in `public/site.css` (`.card__banner`) | `test/build.test.js`, `test/e2e/layout.spec.js` |
 | Fact line (read at build time from each site's data in this repo; falls back to `fact` in `data/sites.json`) | `FACTS` in `scripts/build.mjs` | `test/build.test.js` |
-| Pick one for me; previews follow the theme toggle | `public/pick.js` | `test/e2e/layout.spec.js` |
+| Pick one for me | `public/pick.js` | `test/e2e/layout.spec.js` |
 | 404 (same hero and cards, so every site is one tap away) | `scripts/build.mjs` → `public/404.html` | `test/build.test.js` |
 | Look and fonts (the hub sets its own neutral ground and ink in `site.css`; type and controls come from the design system) | `public/site.css`, `public/ds/` (pinned design-system copy, don't edit) | n/a |
 | robots, favicon | `public/robots.txt`, `public/favicon.svg` | n/a |

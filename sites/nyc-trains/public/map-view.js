@@ -154,9 +154,16 @@ export function initMapView(ctx) {
   // A style of our own with no basemap, used when OpenFreeMap cannot be reached: stations and lines still draw.
   const blankStyle = () => ({ version: 8, glyphs: GLYPHS, sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': css('--bg') } }] });
 
+  // A basemap host that hangs never raises an error, so stop waiting after 10 seconds and draw our own lines and stations.
+  const STYLE_WAIT_MS = 10_000;
+  function watchStyle() {
+    clearTimeout(S.styleTimer);
+    S.styleTimer = setTimeout(() => { if (!S.ready && !S.blank) { warn(true); loadStyle(true); } }, STYLE_WAIT_MS);
+  }
   function loadStyle(blank) {
     S.ready = false; S.blank = blank; S.styleDark = theme();
     S.map.setStyle(blank ? blankStyle() : STYLES[S.styleDark ? 'dark' : 'light'], { diff: false });
+    watchStyle();
   }
 
   function create(maplibregl) {
@@ -183,6 +190,8 @@ export function initMapView(ctx) {
     cv.setAttribute('role', 'application'); cv.setAttribute('aria-roledescription', 'map');
     cv.setAttribute('aria-label', 'Map of every subway, LIRR and PATH station. Arrow keys move the map, plus and minus zoom, Enter opens the station nearest the middle.');
 
+    watchStyle();
+    addEventListener('online', () => { if (S.blank) loadStyle(false); });
     m.on('style.load', () => { addOurs(); S.ready = true; if (S.mode) refit(); /* the first fit can run before the stations load */ box.dataset.ready = '1'; box.dataset.basemap = S.blank ? 'none' : 'tiles'; if (S.blank) warn(true); });
     m.on('error', (e) => {
       const failedStyle = !S.ready && !S.blank;
