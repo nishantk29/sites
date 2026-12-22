@@ -1146,7 +1146,7 @@
     },
     {
       "id": "R-129",
-      "rule": "Power has its own look (Archivo headings and IBM Plex Sans text, thin rules, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
+      "rule": "Power has its own look (Archivo headings and IBM Plex Sans text, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
       "check": "sites/power/test/spacing.test.mjs",
@@ -1237,6 +1237,15 @@
     {
       "id": "R-139",
       "rule": "Power has no paper look: each kind of plant has a full area of colour that its picture fills, with no ruled lines on off-white, and headers and footers at the same level",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-140",
+      "rule": "Power's footer sign-off, Made by hatethespurs, stays in Power's heading font rather than Instrument Serif",
       "source": "owner ask 2026-12-22",
       "scope": "all",
       "check": "sites/power/test/how-index.test.mjs",

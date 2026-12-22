@@ -149,3 +149,8 @@ test('the old Prices address goes to the home page, where the prices are now', a
   }
   assert.equal((await worker.fetch(new Request('https://power.hatethespurs.com/pricesx'), env)).status, 200);
 });
+
+// The sign-off is set in Power's heading face here, not the serif the other footers use (owner's choice).
+test('the footer signature uses the heading font', () => {
+  assert.match(css, /\.nk-foot \.nk-foot__made\{[^}]*font-family:var\(--font-display\)/);
+});
