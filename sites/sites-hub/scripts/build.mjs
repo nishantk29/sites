@@ -1,7 +1,8 @@
 // Builds public/index.html and public/404.html from data/sites.json: one hero card, then one card per site, in the order of the file.
-// A quiet index: a short intro, then one card per site with a preview of the site itself, its name, purpose and one fact. The 404 lists the same cards,
+// A quiet index: a short intro, then one card per site with a banner redrawn from that site's screen, its name, purpose and one fact. The 404 lists the same cards,
 // so a lost visitor is one tap from any site.
 import fs from 'node:fs';
+import { banners } from './banners.mjs';
 import { header, footer, notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -14,7 +15,7 @@ const num = (n) => n.toLocaleString('en-US');
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const FACTS = {
   receipts() {
-    // The site's scorecard, which the card preview shows, counts the current mayor's platform pledges and promises
+    // The site's scorecard, which the card banner shows, counts the current mayor's platform pledges and promises
     // (recorded actions are not promises), so the fact line counts the same thing.
     const dir = '../../sites/promise-tracker/data/politicians';
     const people = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => read(`sites/promise-tracker/data/politicians/${f}`));
@@ -44,19 +45,12 @@ const fact = (s) => {
   try { const f = FACTS[s.host]?.(); if (f && !/NaN|undefined|Invalid/.test(f)) return f; } catch { /* fall through to the static line */ }
   return s.fact || '';
 };
-// Previews: phone-size captures of each live site (scripts/previews.mjs), AVIF with a WebP fallback, light and dark.
-// The shared theme script flips the dark <source> media on the first hand-picked theme; pick.js keeps it right on later toggles.
-const PREVIEW = { w: 480, h: 517 };
-const hasPreview = (h) => ['light', 'dark'].every((m) => ['avif', 'webp'].every((x) => fs.existsSync(`public/previews/${h}-${m}.${x}`)));
-const preview = (s, i) => {
-  if (!hasPreview(s.host)) return '<span class="card__shot" aria-hidden="true"></span>';
-  const src = (m, x) => `/previews/${s.host}-${m}.${x}`;
-  const lazy = i === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
-  return `<span class="card__shot"><picture><source type="image/avif" media="(prefers-color-scheme: dark)" data-scheme="dark" srcset="${src('dark', 'avif')}"><source type="image/webp" media="(prefers-color-scheme: dark)" data-scheme="dark" srcset="${src('dark', 'webp')}"><source type="image/avif" srcset="${src('light', 'avif')}"><img src="${src('light', 'webp')}" width="${PREVIEW.w}" height="${PREVIEW.h}" alt="" decoding="async" ${lazy}></picture></span>`;
-};
+// Banners: a redrawn piece of each site's real screen, built from its data (scripts/banners.mjs).
+const BANNERS = await banners();
+const banner = (s) => `<span class="card__banner">${BANNERS[s.host] || ''}</span>`;
 const card = (s, i) => {
   const f = fact(s);
-  return `<li><a class="card nk-tap" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">${preview(s, i)}<span class="card__no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3 class="card__name">${esc(s.name)}</h3><span class="card__desc">${esc(s.desc)}</span>${f ? `<span class="card__fact">${esc(f)}</span>` : ''}<span class="card__host">${s.host}.hatethespurs.com${arrow}</span></a></li>`;
+  return `<li><a class="card nk-tap" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">${banner(s)}<span class="card__no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3 class="card__name">${esc(s.name)}</h3><span class="card__desc">${esc(s.desc)}</span>${f ? `<span class="card__fact">${esc(f)}</span>` : ''}<span class="card__host">${s.host}.hatethespurs.com${arrow}</span></a></li>`;
 };
 const names = sites.map((s) => s.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('');
@@ -82,7 +76,6 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/site.css">
-${hasPreview(sites[0].host) ? `<link rel="preload" as="image" type="image/avif" href="/previews/${sites[0].host}-light.avif" media="(prefers-color-scheme: light)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" href="/previews/${sites[0].host}-dark.avif" media="(prefers-color-scheme: dark)" fetchpriority="high">` : ''}
 </head>
 <body data-impeccable-ignore="hard-offset-shadow">
 <a class="skip" href="#sites">Skip to the sites</a>

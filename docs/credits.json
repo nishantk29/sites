@@ -982,7 +982,7 @@
      ]
     }
    ],
-   "note": "The card previews are captures of our own sites (scripts/previews.mjs). The design-system copy in public/ds is first-party."
+   "note": "The card banners are redrawn from our own sites (scripts/banners.mjs). The design-system copy in public/ds is first-party."
   }
  ]
 }
