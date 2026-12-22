@@ -120,14 +120,20 @@ export function buildNuclear() {
     for (let i = 0; i < 28; i++) { const a = i / 28 * TAU, b = (i + 0.5) / 28 * TAU; for (const c of [a, (i + 1) / 28 * TAU]) t.cyl(f(FLOOR, rad(0.2) + 0.35, c), f(0.3, rad(0.3) - 0.1, b), 0.13, M.CONCRETE, 8); }
     t.lathe([[FLOOR, 0], [FLOOR, rad(0.2) + 0.9], [FLOOR + 0.45, rad(0.2) + 0.9], [FLOOR + 0.45, rad(0.2) + 0.5], [FLOOR + 0.12, rad(0.2) + 0.5], [FLOOR + 0.12, 0]], 0, TAU, [M.CONCRETE, M.CONCRETE, M.CONCRETE, M.CONCRETE, NU.CWATER, NU.CWATER], -1, 96, f);
   }
+  lineOut(make, 14.2, -7.2, [[AT[0] + 14.2, -1.2, -1.72], [14.2, -1.9, -3.5], [14.2, -1.2, -6.4]]);
+  return out;
+}
+
+// A transformer standing at (x, z), fed by the cables along `bus`, and a pylon behind it carrying the wires away.
+export function lineOut(make, x, z, bus) {
   // ---- the transformer beside the generator, and a pylon carrying the wires away
   {
-    const g = make('grid'), x = 14.2, z = -7.2;
+    const g = make('grid');
     g.bb(x - 1.5, x + 1.5, FLOOR, FLOOR + 0.25, z - 1.2, z + 1.2, M.CONCRETE, 0.04);
     g.bb(x - 1.0, x + 1.0, FLOOR + 0.25, 0.3, z - 0.7, z + 0.7, M.GENPAINT, 0.08);
     for (let i = -5; i <= 5; i++) for (const s of [-1, 1]) g.bb(x + i * 0.16 - 0.025, x + i * 0.16 + 0.025, FLOOR + 0.5, -0.1, z + s * 0.72, z + s * 0.98, M.GENPAINT, 0.01);
     for (const dx of [-0.6, 0, 0.6]) { g.cyl([x + dx, 0.3, z], [x + dx, 1.5, z], 0.07, M.INNER, 10); for (let y = 0.55; y < 1.4; y += 0.17) g.cyl([x + dx, y, z], [x + dx, y + 0.06, z], 0.17, M.INNER, 12); g.tube(spline([[x + dx, 1.5, z], [x + dx * 2, 4.6, z - 3.5], [x + dx * 3.2, 9.4, z - 7.6]], 8), 0.035, M.STEEL, 6); }
-    g.tube(spline([[AT[0] + 14.2, -1.2, -1.72], [14.2, -1.9, -3.5], [14.2, -1.2, -6.4]], 6), 0.12, M.BUS, 10);
+    g.tube(spline(bus, 6), 0.12, M.BUS, 10);
     const q = make('grid'), pz = z - 8, top = 12.5, w = (y) => lerp(1.5, 0.35, (y - FLOOR) / (top - FLOOR));
     const leg = (sx, sz, y) => [x + sx * w(y), y, pz + sz * w(y)];
     const levels = range(FLOOR, top, 7), corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
@@ -136,5 +142,4 @@ export function buildNuclear() {
     for (const [y, half] of [[9.4, 3.0], [11.2, 2.2]]) { q.cyl([x - half, y, pz], [x + half, y, pz], 0.06, M.GALV, 8); for (const s of [-1, 1]) q.cyl([x + s * half, y, pz], [x + s * half, y - 0.6, pz], 0.05, M.INNER, 8); }
     for (const dx of [-2.2, 0, 2.2]) q.tube(spline([[x + dx, 8.8, pz], [x + dx * 1.1, 7.6, pz - 7], [x + dx * 1.2, 8.6, pz - 15]], 8), 0.03, M.STEEL, 6);
   }
-  return out;
 }

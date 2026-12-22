@@ -136,6 +136,7 @@ function start(m) {
         ? new MeshPhysicalMaterial({ color: hex, metalness, roughness, clearcoat: 0.7, clearcoatRoughness: 0.22 })
         : new MeshStandardMaterial({ color: hex, metalness, roughness });
       if (c.layer === 'cover') mat.transparent = true;
+      if (m.clear && m.clear[id] !== undefined) { mat.transparent = true; mat.opacity = m.clear[id]; mat.depthWrite = false; }
       if (!small) uneven(mat);
       mats.push(mat); chunks.push({ mat, base: new Color(hex), heat: m.heat[id] || 0, glow: m.glow && m.glow[id] !== undefined ? new Color(m.glow[id]) : null, always: !!(m.glows && m.glows.has(id)) });
       at += n;
@@ -371,7 +372,7 @@ function start(m) {
     // parts are moving, so their shadows need drawing again
     if (Math.abs(goal.apart - now.apart) + Math.abs(goal.cover - now.cover) > 0.002 || lightUp < 1) renderer.shadowMap.needsUpdate = true;
 
-    if (moving) { angle += dt * 1.15 * speed; flowT += dt * speed; }
+    if (moving) { const way = shot.back ? -1 : 1; angle += dt * 1.15 * speed * way; flowT += dt * speed * way; }
 
     const lit = hover || pointed;
     const focus = hover ? new Set((m.together && m.together[hover]) || [hover]) : shot.focus && new Set(shot.focus);
@@ -395,7 +396,7 @@ function start(m) {
         const o = clamp(1 - now.cover * (1 - e) * 1.25, 0, 1);
         for (const c of p.chunks) { c.mat.opacity = o; c.mat.depthWrite = o > 0.98; }
         p.mesh.visible = o > 0.02; p.mesh.castShadow = o > 0.6;
-      } else if (p.layer === 'rotor') p.mesh.rotation.x = angle * (p.spin || 1);
+      } else if (p.layer === 'rotor') p.mesh.rotation[p.axis || 'x'] = angle * (p.spin || 1);
     }
     // the floor goes down with the base when the machine comes apart
     floor.position.y = m.floor - 0.01 + m.floorDrop * now.apart;

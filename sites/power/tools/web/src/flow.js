@@ -76,7 +76,7 @@ export function makeFlow(count, path = gasPath, seed = 7) {
   function update(t, bg, focus, gain, dark) {
     const hp = heads.pos, ht = heads.tint;
     for (let i = 0; i < count; i++) {
-      const s = seeds[i], u = (s.u + t * path.speed * s.v) % 1;
+      const s = seeds[i], u = (((s.u + t * path.speed * s.v) % 1) + 1) % 1;
       path.place(u, s, a); path.place(Math.max(0, u - path.tail), s, b);
       if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) > 1.5) { b[0] = a[0]; b[1] = a[1]; b[2] = a[2]; } // a streak never spans a jump in the path
       const o = i * 6;
