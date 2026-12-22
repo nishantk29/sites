@@ -56,7 +56,13 @@ export function create(canvas, army) {
     return t;
   };
   const groundTex = texture(gl.LINEAR);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, SIZE.w, SIZE.h, 0, gl.RED, gl.FLOAT, GROUND);
+  // Height, and how the ground slopes east and south, worked out once here instead of at every dot of the picture.
+  const lie = new Float32Array(SIZE.w * SIZE.h * 4);
+  for (let j = 0, k = 0; j < SIZE.h; j++) for (let i = 0; i < SIZE.w; i++, k += 4) {
+    const at = j * SIZE.w + i, w = i ? 1 : 0, e = i < SIZE.w - 1 ? 1 : 0, n = j ? SIZE.w : 0, s = j < SIZE.h - 1 ? SIZE.w : 0;
+    lie[k] = GROUND[at]; lie[k + 1] = (GROUND[at + e] - GROUND[at - w]) * 1.4; lie[k + 2] = (GROUND[at + s] - GROUND[at - n]) * 1.4;
+  }
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, SIZE.w, SIZE.h, 0, gl.RGBA, gl.FLOAT, lie);
   const small = Math.min(screen.width, screen.height) < 600, detail = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), small ? 1536 : 2048);
   const paintTex = texture(gl.LINEAR_MIPMAP_LINEAR);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paintGround(detail));
@@ -298,12 +304,12 @@ export function create(canvas, army) {
   const old = texture(gl.LINEAR), oldTarget = gl.createFramebuffer();
   let tw = 0, th = 0, unit = 1, pw = 0, ph = 0, oldFor = 0;
   // The scene is drawn at the screen's own size, and at less on a device that cannot keep up. The plaster stays sharp.
-  let share = 1, slow = 0, before = 0;
+  let share = 1, slow = 0, before = 0, least = 0.5;
   function pace() {
     const at = performance.now(), gap = at - before;
     before = at;
-    slow = gap > 40 && gap < 400 ? slow + 1 : Math.max(0, slow - 2);
-    if (slow > 30 && share > 0.5) { share -= 0.25; slow = 0; }
+    slow = gap > 40 && gap < 1500 ? slow + Math.min(gap, 200) : Math.max(0, slow - 80);
+    if (slow > 1200) { share = Math.max(least, share - 0.25); slow = 0; }
   }
   function age() {
     const wide = canvas.clientWidth;
@@ -317,7 +323,8 @@ export function create(canvas, army) {
     gl.bindVertexArray(wallVao); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function size() {
-    const point = canvas.width / Math.max(1, canvas.clientWidth), boost = (point < 1.5 ? 1.5 : 1) * share;
+    const point = canvas.width / Math.max(1, canvas.clientWidth), over = point < 1.5 ? 1.5 : 1, boost = over * share;
+    least = Math.min(1, Math.max(0.5, 1 / (point * over))); // never less than one dot for each screen point
     const w = Math.round(canvas.width * boost), h = Math.round(canvas.height * boost);
     if (w === tw && h === th) return;
     tw = w; th = h; unit = point * boost;
@@ -358,7 +365,7 @@ export function create(canvas, army) {
     const pale = 1 - night * 0.228; // the bare plaster, a little dimmer by night
     gl.clearBufferfv(gl.COLOR, 0, [0.885 * pale, 0.835 * pale, 0.725 * pale, 0]); gl.clearBufferfv(gl.COLOR, 1, [0.5, 0.5, 0, 0]); gl.clearBufferfi(gl.DEPTH_STENCIL, 0, 1, 0);
 
-    const light = (at) => { gl.uniform1f(at.uNight, night); gl.uniform4fv(at.uFire, fireData); };
+    const light = (at) => { gl.uniform1f(at.uNight, night); gl.uniform4fv(at.uFire, fireData); gl.uniform1i(at.uFires, Math.min(10, fires.length)); };
     gl.useProgram(land.p);
     gl.uniformMatrix4fv(land.at.uView, false, viewProj); gl.uniform2f(land.at.uEdge, EDGE.x, EDGE.z); gl.uniform2f(land.at.uPainted, PAINTED.x, PAINTED.z); gl.uniform1f(land.at.uClock, clock);
     light(land.at);

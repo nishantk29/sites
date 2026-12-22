@@ -16,12 +16,12 @@ float fbm(vec2 p) { return noise(p) * 0.55 + noise(p * 2.03 + 7.1) * 0.29 + nois
 // Night turns the pigments towards blue-green; fires and guns light what is near them.
 const LIGHT = `
 uniform float uNight;
-uniform vec4 uFire[10];
+uniform vec4 uFire[10]; uniform int uFires;
 vec3 lit(vec3 c, vec3 p) {
   float l = dot(c, vec3(0.3, 0.55, 0.15));
   vec3 dark = mix(vec3(l), c, 0.35) * vec3(0.27, 0.40, 0.47) + vec3(0.02, 0.035, 0.05);
   vec3 o = mix(c, dark, uNight);
-  for (int i = 0; i < 10; i++) {
+  for (int i = 0; i < uFires; i++) {
     vec3 d = p - vec3(uFire[i].x, 1.0, uFire[i].y);
     float k = uFire[i].z * exp(-dot(d, d) / (uFire[i].w * uFire[i].w));
     o += (c * vec3(1.15, 0.62, 0.25) + vec3(0.10, 0.03, 0.0)) * k * mix(0.12, 1.0, uNight);
@@ -47,8 +47,6 @@ export const LAND_F = `${HEAD}${NOISE}${LIGHT}
 in vec3 vP;
 uniform sampler2D uGround, uPaint, uNames; uniform vec2 uEdge, uPainted; uniform float uClock;
 layout(location=0) out vec4 oColour; layout(location=1) out vec4 oForm;
-float ground(vec2 p) { return texture(uGround, (p + uEdge) / (2.0 * uEdge)).r; }
-
 // The sea: smalt and green earth in long flat strokes, with short curved crests that drift slowly.
 vec3 sea(vec2 p, float shore) {
   float deep = smoothstep(0.0, 13.0, shore);
@@ -66,6 +64,7 @@ vec3 sea(vec2 p, float shore) {
   c = mix(c, vec3(0.80, 0.84, 0.74), crest * 0.62);
   c = mix(c, vec3(0.12, 0.25, 0.33), under * 0.5);
   // Strokes that follow the shore, and the foam at its foot.
+  if (shore > 4.2) return c;
   float ring = abs(fract(shore * 0.72 - uClock * 0.05 + noise(p * 0.7) * 0.5) - 0.5);
   c = mix(c, vec3(0.82, 0.86, 0.76), smoothstep(0.13, 0.03, ring) * smoothstep(4.2, 0.4, shore) * smoothstep(0.35, 0.6, noise(p * 1.3 + 4.0)) * 0.7);
   c = mix(c, vec3(0.90, 0.88, 0.76), smoothstep(0.4, 0.12, shore + noise(p * 2.1) * 0.2));
@@ -74,36 +73,49 @@ vec3 sea(vec2 p, float shore) {
 
 void main() {
   vec2 p = vP.xz;
-  float g = ground(p), wet = step(g, 0.0);
-  vec2 uv = (p + uPainted) / (2.0 * uPainted);
+  vec3 lie = texture(uGround, (p + uEdge) / (2.0 * uEdge)).rgb; // height, and how it slopes east and south
+  float g = lie.x, wet = step(g, 0.0);
+  vec2 uv = (p + uPainted) / (2.0 * uPainted), wide = fwidth(p);
+  // How far past the edge of the finished work this is. Each part below is worked out only where it can be seen.
+  vec2 q = abs(p) - vec2(76.0, 73.0);
+  float edge = max(q.x, q.y);
+  if (edge > -8.0 && edge < 8.0) edge += (fbm(p * 0.16) - 0.5) * 9.0 + (noise(vec2(p.x * 0.4, p.y * 2.6)) - 0.5) * 3.4;
+  float bare = smoothstep(-0.7, 0.9, edge);
+  vec2 slope = lie.yz;
+  vec3 c = vec3(0.0);
+  // Mipmapped pictures are read outside the branches, where the hardware can still tell how far away they are.
   vec3 land = texture(uPaint, uv).rgb;
+  float name = texture(uNames, uv).r;
+  if (bare < 1.0) {
+  if (wet > 0.5) c = sea(p, -g);
+  else {
   // Fine hatching with the tip of the brush, so the paint holds up close to.
-  vec2 e = vec2(0.35, 0.0);
-  vec2 slope = vec2(ground(p + e.xy) - ground(p - e.xy), ground(p + e.yx) - ground(p - e.yx));
   float shade = clamp((-slope.x * 0.75 - slope.y * 0.45) * 0.45, 0.0, 1.0);
   vec2 lean = p + (vec2(noise(p * 0.22), noise(p * 0.22 + 8.0)) - 0.5) * 5.0; // the strokes bend, as an arm does
   float hatch = smoothstep(0.52, 0.9, noise(vec2(dot(lean, vec2(0.8, -0.6)) * 5.6, dot(lean, vec2(0.6, 0.8)) * 1.3)));
   land = mix(land, land * vec3(0.62, 0.52, 0.46), hatch * (0.12 + 0.3 * shade));
   land *= 0.93 + 0.14 * noise(p * 5.0);
   land = mix(land, vec3(0.36, 0.25, 0.18), smoothstep(0.55, 0.0, g) * 0.55); // the dark foot of the rocks
-  vec3 c = wet > 0.5 ? sea(p, -g) : land;
-  float name = texture(uNames, uv).r * step(abs(p.x), uPainted.x) * step(abs(p.y), uPainted.y);
+  c = land;
+  }
+  name *= step(abs(p.x), uPainted.x) * step(abs(p.y), uPainted.y);
   c = mix(c, wet > 0.5 ? vec3(0.95, 0.91, 0.78) : vec3(0.30, 0.17, 0.12), name * (wet > 0.5 ? 0.85 : 0.78));
 
+  c = lit(c, vP);
+  }
+
   // Past the edge of the finished work: bare plaster with the red chalk underdrawing and the squaring lines.
-  vec2 q = abs(p) - vec2(76.0, 73.0);
-  float edge = max(q.x, q.y) + (fbm(p * 0.16) - 0.5) * 9.0 + (noise(vec2(p.x * 0.4, p.y * 2.6)) - 0.5) * 3.4;
-  float bare = smoothstep(-0.7, 0.9, edge);
+  if (bare > 0.0) {
   vec3 plaster = vec3(0.885, 0.835, 0.725) * mix(0.95 + 0.08 * fbm(p * 0.35), 1.0, smoothstep(20.0, 30.0, edge));
-  vec2 w = fwidth(p);
+  vec2 w = wide;
   vec2 sq = abs(fract(p / 20.0) - 0.5) * 20.0;
   float lines = max(smoothstep(0.10 + w.x, 0.05, 10.0 - sq.x), smoothstep(0.10 + w.y, 0.05, 10.0 - sq.y)) * 0.35;
   float coast = smoothstep(0.28, 0.08, abs(g + 0.1) / max(0.6, length(slope)) * 0.7);
   float hill = smoothstep(0.16, 0.03, abs(fract(g / 11.0) - 0.5) * 11.0 / max(0.5, length(slope)) * 0.6) * step(3.0, g) * 0.55;
   float chalk = max(max(lines, coast * 0.95), hill) * (0.45 + 0.7 * noise(p * 1.7)) * smoothstep(28.0, 6.0, edge);
   plaster = mix(plaster, vec3(0.62, 0.27, 0.18), clamp(chalk, 0.0, 0.85));
-  c = lit(c, vP);
   c = mix(c, plaster * mix(1.0, 0.62, uNight * 0.6), bare);
+  }
   oColour = vec4(c, 1.0 - bare);
   vec3 n = normalize(vec3(-slope.x * 0.12, 1.0, -slope.y * 0.12));
   oForm = vec4(n.xz * 0.5 + 0.5, wet > 0.5 || bare > 0.5 ? 0.0 : 0.25, 0.0);
