@@ -4,17 +4,21 @@
   --f-accent:#2DC08D;
   --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#0E5C45;
-  --f-ink:#FBF8F1;
-  color-scheme:dark;
+  --f-bg:#DCEBE2;
+  --f-ink:#0E3527;
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --f-bg:#0A2A20;
+    --f-ink:#FBF8F1;
+    color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --f-bg:#0A2A20;
+  --f-ink:#FBF8F1;
+  color-scheme:dark;
 }
 
 /* game-only layout, using kit tokens */
@@ -44,7 +48,7 @@
 /* the two players: name, cards and points; whose turn it is gets the accent with ink text */
 .gr-seats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
 .gr-seat{display:grid;gap:0;align-content:start;min-height:44px;padding:var(--f-s2) 0;border-bottom:4px solid transparent;min-width:0}
-.gr-seat--turn{border-bottom-color:var(--f-accent)}
+.gr-seat--turn{border-bottom-color:var(--f-ink)}
 .gr-seat__name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gr-seat__meta{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 

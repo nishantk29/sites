@@ -1,7 +1,6 @@
 /* The table: the next Game Night look, opt-in (a game links /table.css after family.css; sync-kit copies it).
-   One deep colour per game fills the page (the game's --f-bg, with a light --f-ink), its own pieces are the art,
+   One colour per game fills the page (the game's --f-bg and --f-ink: pale in light mode, deep in dark), its own pieces are the art,
    and nothing sits in a box: space, type and the pieces do the work. */
-.f-std{color-scheme:dark}
 .f-std .f-header{background:var(--f-bg);border-bottom:0}
 .f-std .f-footer{border-top:0}
 .f-std .f-header-logo{outline:0}

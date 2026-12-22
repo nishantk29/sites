@@ -33,7 +33,7 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .nk-top{position:static;border:0;background:transparent}
 .nk-top__in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s4) 0 0}
 .nk-top__brand{display:inline-flex;align-items:center;min-height:var(--control-h);min-width:0;font-family:var(--font-display)}
-.nk-top__name{font-size:var(--fs-title2);line-height:var(--lh-title2)}
+.nk-top__name{font-size:var(--fs-title2);line-height:var(--lh-title2);min-width:0;overflow-wrap:anywhere}
 .mast{margin:0;min-width:0}
 .home .nk-top__name{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);font-weight:var(--w-regular)}
 .mast__tools{display:flex;align-items:center;gap:var(--s2);flex:none}
