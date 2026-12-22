@@ -9,7 +9,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.join(here, '../public/how/gas-simple-cycle');
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(dir, 'anim.css'), 'utf8');
-const js = ['main.js', 'flow.js', 'air.js', 'shots.js', 'parts.js'].map((f) => fs.readFileSync(path.join(here, '../tools/web/src', f), 'utf8')).join('\n');
+const js = ['main.js', 'stage.js', 'gas.js', 'flow.js', 'air.js', 'shots.js', 'parts.js'].map((f) => fs.readFileSync(path.join(here, '../tools/web/src', f), 'utf8')).join('\n');
 const built = fs.readFileSync(path.join(dir, 'scene.js'), 'utf8');
 const data = JSON.parse(fs.readFileSync(path.join(here, '../public/data/inputs.json'), 'utf8'));
 const val = (id) => data.figures[id].value;

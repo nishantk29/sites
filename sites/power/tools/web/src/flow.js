@@ -42,9 +42,25 @@ export function place(u, s, out) {
   out[0] = x; out[1] = y; out[2] = z;
 }
 
-export function makeFlow(count) {
+const cold = new Color(0x3f8fe8), warm = new Color(0xf2b13c), hot = new Color(0xff6a1a), glow = new Color(0xffc56e), spent = new Color(0x9a5a50);
+// A path says where a streak is at u (0 to 1), its colour there, which part it is passing, and how big and bright its head is.
+export const gasPath = {
+  place, stage: stageOf, speed: 0.085, tail: 0.008,
+  tint(u, c) {
+    if (u < 0.2) c.copy(cold);
+    else if (u < 0.5) c.copy(cold).lerp(warm, ease((u - 0.2) / 0.3));
+    else if (u < 0.62) c.copy(warm).lerp(hot, Math.min(1, (u - 0.5) / 0.05));
+    else if (u < 0.82) c.copy(glow).lerp(hot, (u - 0.62) / 0.2);
+    else c.copy(hot).lerp(spent, Math.min(1, (u - 0.82) / 0.08));
+  },
+  hot: (u) => u > 0.5 && u < 0.82,
+  size: (u) => (u > 0.5 && u < 0.82 ? 0.17 : u < 0.2 || u > 0.82 ? 0.16 : 0.12),
+  alpha: (u) => (u < 0.2 ? 0.45 : 0.7),
+};
+
+export function makeFlow(count, path = gasPath, seed = 7) {
   const seeds = [], pos = new Float32Array(count * 6), col = new Float32Array(count * 6);
-  let h = 7;
+  let h = seed;
   const rnd = () => (h = (h * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < count; i++) seeds.push({ u: (i + rnd()) / count, a: rnd() * TAU, f: rnd(), j: rnd(), v: 0.85 + rnd() * 0.3 });
   const g = new BufferGeometry();
@@ -55,28 +71,23 @@ export function makeFlow(count) {
   mesh.frustumCulled = false;
   const heads = specks(count, 46);
 
-  const cold = new Color(0x3f8fe8), warm = new Color(0xf2b13c), hot = new Color(0xff6a1a), glow = new Color(0xffc56e), spent = new Color(0x9a5a50);
   const c = new Color(), a = [0, 0, 0], b = [0, 0, 0];
   // t: seconds of flow so far; bg: the stage colour (streaks fade into it); focus: Set of parts to keep bright, or null
-  function update(t, bg, focus, gain) {
+  function update(t, bg, focus, gain, dark) {
     const hp = heads.pos, ht = heads.tint;
     for (let i = 0; i < count; i++) {
-      const s = seeds[i], u = (s.u + t * 0.085 * s.v) % 1;
-      place(u, s, a); place(Math.max(0, u - 0.008), s, b);
+      const s = seeds[i], u = (s.u + t * path.speed * s.v) % 1;
+      path.place(u, s, a); path.place(Math.max(0, u - path.tail), s, b);
       const o = i * 6;
       pos[o] = a[0]; pos[o + 1] = a[1]; pos[o + 2] = a[2]; pos[o + 3] = b[0]; pos[o + 4] = b[1]; pos[o + 5] = b[2];
-      if (u < 0.2) c.copy(cold);
-      else if (u < 0.5) c.copy(cold).lerp(warm, ease((u - 0.2) / 0.3));
-      else if (u < 0.62) c.copy(warm).lerp(hot, Math.min(1, (u - 0.5) / 0.05));
-      else if (u < 0.82) c.copy(glow).lerp(hot, (u - 0.62) / 0.2);
-      else c.copy(hot).lerp(spent, Math.min(1, (u - 0.82) / 0.08));
-      let k = Math.min(1, u / 0.03, (1 - u) / 0.1); // fade in from outside air, out at the top
-      if (focus && !focus.has(stageOf(u))) k *= 0.18;
-      const boost = u > 0.5 && u < 0.82 ? gain : 1, hi = i * 3;
+      path.tint(u, c, dark);
+      let k = path.loop ? 1 : Math.min(1, u / 0.03, (1 - u) / 0.1); // fade in from outside air, out at the top
+      if (focus && !focus.has(path.stage(u))) k *= 0.18;
+      const boost = path.hot(u) ? gain : 1, hi = i * 3;
       hp[hi] = a[0]; hp[hi + 1] = a[1]; hp[hi + 2] = a[2];
       ht[hi] = c.r * boost; ht[hi + 1] = c.g * boost; ht[hi + 2] = c.b * boost;
-      heads.size[i] = (u > 0.5 && u < 0.82 ? 0.17 : u < 0.2 || u > 0.82 ? 0.16 : 0.12) * (0.7 + s.j * 0.6);
-      heads.alpha[i] = k * (u < 0.2 ? 0.45 : 0.7);
+      heads.size[i] = path.size(u) * (0.7 + s.j * 0.6);
+      heads.alpha[i] = k * path.alpha(u);
       c.lerp(bg, 1 - k);
       col[o] = c.r * boost; col[o + 1] = c.g * boost; col[o + 2] = c.b * boost;
       col[o + 3] = c.r * 0.55 + bg.r * 0.45; col[o + 4] = c.g * 0.55 + bg.g * 0.45; col[o + 5] = c.b * 0.55 + bg.b * 0.45;

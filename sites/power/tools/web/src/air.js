@@ -4,7 +4,6 @@ import {
   AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, Mesh, NormalBlending, Points, ShaderMaterial,
   SphereGeometry,
 } from 'three';
-import { FLOOR, STACK } from '../../film/src/scene.js';
 
 const SPECK_VERT = `
 attribute vec3 tint; attribute float size; attribute float alpha;
@@ -52,13 +51,14 @@ function seeded(seed) {
 }
 
 // Dust drifting slowly through the light.
-export function makeDust(n) {
+// span: the machine's reach along x; floor: its floor height
+export function makeDust(n, span, floor) {
   const s = specks(n, 22), rnd = seeded(11), home = [];
   for (let i = 0; i < n; i++) {
-    home.push([-27 + rnd() * 46, FLOOR + 0.4 + rnd() * 15, -9 + rnd() * 22, rnd() * 6.28, 0.5 + rnd()]);
+    home.push([span[0] + rnd() * (span[1] - span[0]), floor + 0.4 + rnd() * 15, -9 + rnd() * 22, rnd() * 6.28, 0.5 + rnd()]);
     s.size[i] = 0.05 + rnd() * 0.09;
   }
-  const c = new Color();
+  const c = new Color(), mid = (span[0] + span[1]) / 2 + 1, reach = (span[1] - span[0]) / 2 + 1;
   function update(t, dark) {
     c.set(dark ? 0xaec4e6 : 0x8f8674);
     for (let i = 0; i < n; i++) {
@@ -68,7 +68,7 @@ export function makeDust(n) {
       s.pos[o + 2] = z + Math.cos(t * 0.09 * v + ph) * 0.9;
       s.tint[o] = c.r; s.tint[o + 1] = c.g; s.tint[o + 2] = c.b;
       // brighter near the middle of the lamp's pool, and each one glints slowly
-      const pool = Math.max(0, 1 - Math.hypot(x + 3, z) / 24);
+      const pool = Math.max(0, 1 - Math.hypot(x - mid, z) / reach);
       s.alpha[i] = (dark ? 0.5 : 0.28) * pool * (0.55 + 0.45 * Math.sin(t * 0.5 * v + ph * 3));
     }
     s.changed();
@@ -77,18 +77,19 @@ export function makeDust(n) {
 }
 
 // The heat leaving the stack: wide, faint puffs that rise, spread and lean with the wind.
-export function makePlume(n) {
+// top: { at: [x, y, z] of the stack's mouth, wide: how broad it starts, pale: true for cooler, wetter exhaust }
+export function makePlume(n, top) {
   const s = specks(n, 420), rnd = seeded(23), seeds = [];
   for (let i = 0; i < n; i++) seeds.push({ u: (i + rnd()) / n, a: rnd(), f: rnd(), v: 0.8 + rnd() * 0.4, ph: rnd() * 6.28 });
   const hot = new Color(), cool = new Color(), c = new Color();
-  const cx = (STACK.x0 + STACK.x1) / 2;
+  const [cx, cy, cz] = top.at, wide = top.wide || 1;
   function update(t, dark, strength) {
-    hot.set(dark ? 0xffa868 : 0xb98a66); cool.set(dark ? 0x4d5f7c : 0xa9a394);
+    hot.set(top.pale ? (dark ? 0x9aa9bd : 0xb9b6ad) : dark ? 0xffa868 : 0xb98a66); cool.set(dark ? 0x4d5f7c : 0xa9a394);
     for (let i = 0; i < n; i++) {
       const q = seeds[i], u = (q.u + t * 0.05 * q.v) % 1, o = i * 3;
-      s.pos[o] = cx + (q.a - 0.5) * 1.5 + u * u * 6 + Math.sin(u * 5 + q.ph) * u * 0.9;
-      s.pos[o + 1] = STACK.y1 - 0.4 + u * 15;
-      s.pos[o + 2] = (q.f - 0.5) * 2.2 * (1 + u * 2.2) + Math.cos(u * 4 + q.ph) * u * 0.8;
+      s.pos[o] = cx + (q.a - 0.5) * 1.5 * wide + u * u * 6 + Math.sin(u * 5 + q.ph) * u * 0.9;
+      s.pos[o + 1] = cy - 0.4 + u * 15;
+      s.pos[o + 2] = cz + (q.f - 0.5) * 2.2 * wide * (1 + u * 2.2) + Math.cos(u * 4 + q.ph) * u * 0.8;
       s.size[i] = 2.4 + u * 7;
       c.copy(hot).lerp(cool, Math.min(1, u * 2.6));
       s.tint[o] = c.r; s.tint[o + 1] = c.g; s.tint[o + 2] = c.b;
