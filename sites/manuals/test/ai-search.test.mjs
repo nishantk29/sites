@@ -46,6 +46,7 @@ test('a repeated question does not call the AI again', async () => {
 
 test('archive documents read inside the site; others keep the view route', () => {
   assert.equal(reading({ title: 'T', url: 'https://archive.org/details/abc-1' }).embedUrl, 'https://archive.org/embed/abc-1');
+  assert.equal(reading({ title: 'T', url: 'https://archive.org/details/abc-1' }).firstPageUrl, 'https://archive.org/download/abc-1/page/n0_w800.jpg');
   const own = reading({ title: 'T', url: 'https://example.com/a.pdf' }, { viewUrl: '/v/a/b/c' });
   assert.deepEqual([own.embedUrl, own.viewUrl], [null, '/v/a/b/c']);
 });
