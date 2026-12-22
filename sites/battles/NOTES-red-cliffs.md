@@ -1,28 +1,55 @@
-# Red Cliffs: where the work stands
+# Red Cliffs: working notes
 
-Written 2026-12-22 at a pause. Draft PR 355, base `claude/project-thread-28cn2n`.
+For whoever picks this battle up next. `NOTES.md` has the shared contract; this file is only about Red Cliffs.
 
-## Done
-- History (`public/js/red-cliffs/battle.js`), brushwork (`atlas.js`), renderer (`ink.js`), shots (`main.js`),
-  page (`pages/red-cliffs.mjs`), stylesheet, two font subsets with their licences and credits in `app.json`.
-- On the shared theatre layout, with a `focus` list on every chapter. `ready: true` is set in `battles.mjs`.
-- `test/red-cliffs.test.mjs`: 12 tests. `npm test` in `sites/battles` passes (18 of 18).
-- Looked at in headless Chromium (software WebGL), light theme, 1280x800: every chapter. 390x844: opening, fire, end.
+## What it is
 
-## Not done yet
-1. Root `npm run precheck` (stylesheet on the shared type sizes and `--s` tokens, Impeccable, site checklist).
-2. The proving check: play the whole battle with every control at phone and laptop size, light and dark, and
-   keep screenshots of the opening, the fire and the end. `test/e2e/play.mjs` is written for Cannae and belongs
-   to the Cannae thread, so use a copy of your own outside the repo or ask that thread to take a slug.
-3. Dark theme, reduced motion and the page without WebGL have not been looked at.
-4. Open every source link on the page. The Wikisource and ANU links were not opened directly.
-   "More than half" (Sun Quan's biography) was quoted from memory.
-5. Speed on a real phone is unknown. About 1,500 to 2,600 brush marks are sorted and drawn each frame.
-6. Update the PR description with the tests run and what was looked at.
+The battle of the Red Cliffs (winter of 208) as a moving ink painting, in seven chapters. Files:
 
-## For the Cannae thread (shared files, not edited here)
-- `app.json` attribution and note still say "the mosaic art"; they should cover more than one style now.
+- `public/js/red-cliffs/battle.js`: the history. Units, keyframes, chapters, and the river's line (`RIVER`).
+- `public/js/red-cliffs/atlas.js`: the brush. Paints every mark (ships, people, hills, trees, flames, smoke) into one
+  sheet when the page opens, with a seeded hair brush on a 2D canvas. Also writes the place names.
+- `public/js/red-cliffs/ink.js`: the renderer. The ground (paper, river, washes, names) is one shader. Everything
+  standing on it is a mark from the sheet, set upright and sorted back to front each frame.
+- `public/js/red-cliffs/main.js`: one camera shot per chapter.
+- `pages/red-cliffs.mjs`, `public/css/red-cliffs.css`, `test/red-cliffs.test.mjs`, `test/e2e/red-cliffs.mjs`.
 
-## How to look at it
-`python3 -m http.server 8765` in `sites/battles/public`, then Chromium with
-`--use-gl=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`. `window.battle` takes `seek(t)`.
+## Choices made on purpose
+
+- The view looks north-west across the river: Cao Cao's bank (Wulin) at the top, the Red Cliffs at the bottom,
+  downstream to the right. The south-east wind therefore blows up the picture, and the smoke goes with it.
+- One mark stands for about 1,000 men, following Zhou Yu's own estimate (220,000 to 240,000). The ten fire ships are
+  drawn one for one. Nobody recorded the number of ships, and the page says so.
+- Only what the histories say is drawn. The novel's scenes (the altar and the east wind, the straw boats, the chained
+  ships, Guan Yu at Huarong) are named on the page as fiction and left out of the picture.
+- Huang Gai's ships look like any allied ship until chapter three, when their red cloths go on (`LOADED` in `ink.js`).
+- Colours are the light-colour landscape palette: ink, a little indigo (Cao Cao) and ochre (the allies), and cinnabar
+  for the seal, the cloths on the fire ships and the fire. In the dark theme the sheet is dimmed as if by lamplight,
+  and the fire alone keeps its brightness.
+- Headings are ZCOOL XiaoWei. The brush hand, Ma Shan Zheng, is used only for Chinese characters: the title on the
+  page and the names on the painting. Its file holds nine characters. It has simplified forms only, and the page says so.
+- The side notes are taller than most screens, so on this page they scroll with the reading instead of staying put.
+- Liu Bei's place before the fire is a guess (the page says so). He stands on the south shore, downstream of Zhou Yu.
+
+## Checked
+
+- `npm test` in `sites/battles`: 22 pass (12 of them Red Cliffs').
+- `npm run precheck` at the repo root passes.
+- `test/e2e/red-cliffs.mjs` passes in light and dark: every control at 1280x800 and 390x844, the battle played from
+  start to finish, reduced motion (nothing moves while paused), and a browser without WebGL (the chapters still read).
+- Every screenshot from those runs was opened and looked at.
+- All eight source links were opened on 2026-12-22 and the page's claims matched against them. The Chinese lines
+  quoted on the page (ten ships, several tens, the south-east wind, two li, more than half) are in the Wikisource
+  text of Sanguozhi 54 and 47.
+
+## Not checked
+
+- A real phone, Safari or Firefox. The cloud machine has no graphics card, so frame rate on real hardware is unknown.
+  In software rendering the phone size keeps up with real time and the laptop size runs at about a third of it.
+- Sima Guang's "ten ships" (Zizhi Tongjian) is from memory; the Jiangbiao zhuan's ten was read directly.
+- The design detector reports the stage's flush picture on both battle pages; that rule is the shared stage's.
+
+## Ideas not done
+
+- A larger brush sheet on big screens, for when the visitor zooms right in.
+- Sound: none, on purpose so far.
