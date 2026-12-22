@@ -24,7 +24,30 @@ const details = (ids) => `<details class="det"><summary>Dates and notes</summary
 )).join('')}</ul></details>`;
 
 const state = { ...m.base(), market: 'pjm', plant: 'ccgt', table: 'pjm' };
+// The home page links here with a plant already chosen: /cost/?plant=solar
+const asked = new URLSearchParams(location.search);
+if (Object.hasOwn(data.cases, asked.get('plant') ?? '')) state.plant = asked.get('plant');
+if (Object.hasOwn(MARKETS, asked.get('market') ?? '')) { state.market = asked.get('market'); state.table = state.market; }
 const scenario = {};
+const PLATES = { ccgt: ['gas-combined-cycle', 'Combined cycle'], ct: ['gas-simple-cycle', 'Gas peaker'], solar: ['solar', 'Solar'], bess: ['battery', 'Battery'],
+  wind_on: ['wind', 'Onshore wind'], wind_off: ['wind', 'Offshore wind'], nuclear: ['nuclear', 'Nuclear'] };
+const plate = (name) => `<picture><source media="(prefers-color-scheme: dark)" srcset="/plates/${name}-dark.webp"><img src="/plates/${name}-light.webp" alt="" decoding="async"></picture>`;
+// a picture added after the page loaded has to follow a light or dark choice made on the settings page
+function followChoice(root) {
+  const chosen = document.documentElement.getAttribute('data-theme');
+  if (chosen) for (const src of root.querySelectorAll('source')) src.media = chosen === 'dark' ? 'all' : 'not all';
+}
+function buildPicker() {
+  $('picker').innerHTML = `<legend class="visually-hidden">Plant type</legend>${Object.keys(data.cases).map((k) => `<label class="pick"><input type="radio" name="plant" value="${k}"${k === state.plant ? ' checked' : ''}>${plate(PLATES[k][0])}<span>${PLATES[k][1]}</span></label>`).join('')}`;
+  followChoice($('picker'));
+}
+function renderPlate() {
+  const name = PLATES[state.plant][0];
+  if ($('plate').dataset.name === name) return;
+  $('plate').dataset.name = name;
+  $('plate').innerHTML = plate(name);
+  followChoice($('plate'));
+}
 const round = (n, d = 0) => (n === null || n === undefined ? null : Math.round(n * 10 ** d) / 10 ** d);
 const pct = (x) => (x === null ? null : x / 100);
 
@@ -37,12 +60,10 @@ const field = (id, label, control, wide = false) => `<div class="nk-field${wide 
 const input = (id, v, step = 'any') => `<input id="${id}" type="number" inputmode="decimal" step="${step}" value="${v === null || v === undefined ? '' : v}">`;
 
 function buildInputs() {
-  const plantOpts = Object.entries(data.cases).map(([k, p]) => `<option value="${k}"${k === state.plant ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
   const mkOpts = Object.entries(MARKETS).map(([k, n]) => `<option value="${k}"${k === state.market ? ' selected' : ''}>${esc(n)}</option>`).join('');
   const refs = ['fin.eia', 'fin.pjm', 'fin.ercot'].map((id) => `${link(fig(id))} ${fmt(val(id), 3).replace(/0+$/, '').replace(/\.$/, '')}`).join(', ');
   $('inputs').innerHTML = [
     field('in-market', 'Market', `<select id="in-market">${mkOpts}</select>`),
-    field('in-plant', 'Plant type', `<select id="in-plant">${plantOpts}</select>`),
     field('in-capex', 'Build cost, $/kW', input('in-capex', round(scenario.capex))),
     field('in-cf', 'Capacity factor, %', input('in-cf', round(scenario.cf, 1))),
     field('in-hr', 'Heat rate, MMBtu/MWh', input('in-hr', scenario.hr)),
@@ -73,6 +94,7 @@ ${track()}
 <p class="answer__note" id="answer-note"></p>`;
 }
 function renderAnswer() {
+  renderPlate();
   const d = defaults(state.plant, state.market);
   const gasPlant = data.cases[state.plant].gas;
   const p = { capex: scenario.capex, fom: d.fom.mid, vom: d.vom, heatRate: gasPlant ? scenario.hr : 0, gas: gasPlant ? state.gas : 0, cf: pct(scenario.cf), r: pct(state.rate), n: state.life };
@@ -163,8 +185,8 @@ function renderTables() {
 }
 
 function onChange(e) {
-  if (e.target.id === 'in-market' || e.target.id === 'in-plant') {
-    state.market = $('in-market').value; state.plant = $('in-plant').value;
+  if (e.target.id === 'in-market' || e.target.name === 'plant') {
+    state.market = $('in-market').value; state.plant = document.querySelector('#picker input:checked').value;
     readInputs(); loadScenario();
     $('in-capex').value = round(scenario.capex);
     $('in-hr').value = data.cases[state.plant].gas ? scenario.hr : '';
@@ -179,6 +201,7 @@ function reset() {
 }
 
 loadScenario();
+buildPicker();
 buildInputs();
 buildAnswer();
 renderAnswer();
@@ -187,5 +210,6 @@ $('reality').innerHTML = realitySection();
 $('sources').innerHTML = sourcesHtml(data);
 $('inputs').addEventListener('input', onChange);
 $('inputs').addEventListener('change', onChange);
+$('picker').addEventListener('change', onChange);
 $('inputs').addEventListener('click', (e) => { if (e.target.id === 'reset') reset(); });
 $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { state.table = b.dataset.mk; renderMarket(); } });

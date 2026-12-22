@@ -48,12 +48,14 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <main id="main" class="dash">
 <nav class="pw-sections" aria-label="Power sections"><ul><li><a href="/">Overview</a></li><li><a href="/cost/" aria-current="page">Calculator</a></li><li><a href="/how/">Plant types</a></li></ul></nav>
 <div class="dash__head"><h1 class="dash__title">Breakeven calculator</h1>
-<p class="dash__lede">Pick a market and a plant type, then change any input. The price updates as you type.</p></div>
+<p class="dash__lede">Pick a plant, then change any number. The price updates as you type.</p></div>
 <noscript><p class="note">This page needs JavaScript to calculate. Every figure, with its source and date, is in <a href="/data/inputs.json">the data file</a>.</p></noscript>
 <section class="calc" aria-labelledby="inputs-title">
   <h2 class="visually-hidden" id="inputs-title">Inputs and result</h2>
+  <fieldset class="picker" id="picker"></fieldset>
+  <div class="shown"><div class="shown__pic" id="plate"></div>
+  <div class="answer" id="answer" aria-live="polite"></div></div>
   <div class="inputs" id="inputs"></div>
-  <div class="answer" id="answer" aria-live="polite"></div>
 </section>
 <section class="block" aria-labelledby="sum-title"><h2 id="sum-title">Every plant type in every market</h2><div id="summary"></div></section>
 <section class="block" aria-labelledby="mk-title"><h2 id="mk-title">Inputs and sources</h2>
