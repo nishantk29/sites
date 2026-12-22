@@ -29,8 +29,9 @@ export function height(x, z) {
   let h = (x > -20 ? 0.05 : 0.03) * (x + 20) + (noise(x * 0.11, z * 0.11) - 0.5) * 0.5;
   const m = mountain(x, z);
   if (m > 0) {
-    const ridge = 1 - Math.abs(2 * noise(x * 0.09 + 7, z * 0.13) - 1);
-    h += 31 * Math.pow(m, 1.25) + m * (ridge * 5 + noise(x * 0.35, z * 0.35) * 1.6);
+    // Crags: folded ridges, small on the lower slopes where the royal army stood and bold towards the crest.
+    const ridge = 1 - Math.abs(2 * noise(x * 0.09 + 7, z * 0.13) - 1), fold = 1 - Math.abs(2 * noise(x * 0.23, z * 0.27 + 3) - 1);
+    h += 31 * Math.pow(m, 1.25) + m * (ridge * 5 + noise(x * 0.35, z * 0.35) * 1.6) + m * m * (ridge * ridge * 9 + fold * 4);
   }
   // Both ravines start on the mountain's flanks and deepen towards the west.
   const grow = 1 - step(34, 72, x);

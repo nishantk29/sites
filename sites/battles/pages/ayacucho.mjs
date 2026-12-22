@@ -1,28 +1,25 @@
-// Cannae's page. Run `node pages.mjs` from sites/battles to write it.
+// Ayacucho's page. Run `node pages.mjs` from sites/battles to write it.
 import { page } from '../build.mjs';
-
-const POLY = 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html';
-const LIVY = 'https://www.johndclare.net/AncientHistory/Hannibal_Sources6.html';
 
 page({
   file: 'ayacucho/index.html',
   title: 'Ayacucho, 1824 - Battles',
-  description: 'Watch Hannibal surround a Roman army, as a moving floor mosaic you can play, pause and turn.',
+  description: 'Watch the battle that ended Spanish rule in South America, as a carved block of Huamanga stone you can play, pause and turn.',
   script: '/js/ayacucho/main.js',
   css: '/css/ayacucho.css',
   preload: '/fonts/ibarra-real-nova-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Cannae</h1><p>2 August 216 BC, southern Italy. Hannibal of Carthage against the army of Rome.</p></div>
+<div class="title"><h1>Ayacucho</h1><p>9 December 1824, in the Andes of Peru. Antonio José de Sucre’s patriots against the viceroy’s royal army.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="The battlefield carved from a block of white stone, seen from behind the patriot line, with a mountain at the far end. Small carved soldiers move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving mosaic. The battle is still told here, step by step.</p>
+  <p class="flat-note">This browser cannot draw the moving carving. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 7</p>
-  <h2 id="title">Two armies</h2>
-  <p id="text">Rome packs its infantry into a deep block. Hannibal pushes the middle of his line forward in a curve.</p>
+  <h2 id="title">Morning on the pampa</h2>
+  <p id="text">Sucre’s patriots stand on a small plain above the village of Quinua. The viceroy’s army faces them from the slopes of Condorcunca.</p>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -42,40 +39,52 @@ page({
 </div>
 <div class="prose">
 <h2>Reading the picture</h2>
-<p>One figure stands for about <span id="scale">200</span> soldiers. A figure that breaks into loose grey stones has fallen. North is at the top, so Rome starts above, facing south, and Hannibal starts below.</p>
+<p>You are looking east from behind Sucre’s line, so north is on your left. One figure stands for about <span id="scale">20</span> soldiers. A figure that lies down and loses its paint has been killed or wounded. Sucre and the viceroy are each shown as one rider in a cocked hat.</p>
 <ul class="key">
-  <li><i class="k k--red"></i> Red shields: Rome and its allies</li>
-  <li><i class="k k--purple"></i> Purple and ochre: Spaniards and Gauls</li>
-  <li><i class="k k--teal"></i> Teal shields: Africans and Carthaginian horsemen</li>
+  <li><i class="k k--blue"></i> Blue coats: the patriots. Colombians carry yellow, blue and red; Peruvians carry red and white.</li>
+  <li><i class="k k--carmine"></i> Red coats: the royal army, under the white flag with the red cross of Burgundy.</li>
+  <li><i class="k k--stone"></i> Bare stone: the fallen of both sides.</li>
 </ul>
+<p>The coat colours are chosen so you can tell the sides apart. In 1824 both armies wore mostly blue, grey and undyed cloth, and many soldiers on both sides had no full uniform at all.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
-  <thead><tr><th scope="col"></th><th scope="col">Rome</th><th scope="col">Hannibal</th></tr></thead>
+  <thead><tr><th scope="col"></th><th scope="col">Patriots</th><th scope="col">Royal army</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Infantry</th><td>about 80,000</td><td>about 40,000</td></tr>
-    <tr><th scope="row">Cavalry</th><td>about 6,000</td><td>about 10,000</td></tr>
-    <tr><th scope="row">Dead, by Polybius</th><td>about 70,000</td><td>about 5,700</td></tr>
-    <tr><th scope="row">Dead, by Livy</th><td>about 48,000</td><td>about 8,000</td></tr>
+    <tr><th scope="row">Soldiers, by Sucre</th><td>5,780</td><td>9,310</td></tr>
+    <tr><th scope="row">Soldiers, by the royal army’s own count</th><td></td><td>6,906</td></tr>
+    <tr><th scope="row">Guns</th><td>1</td><td>11 to 16</td></tr>
+    <tr><th scope="row">Dead</th><td>370</td><td>about 1,800</td></tr>
+    <tr><th scope="row">Wounded</th><td>609</td><td>about 700</td></tr>
   </tbody>
 </table></div>
-<p>About 10,000 of the Roman infantry were left to guard the camp and are not shown.</p>
+<p>The picture follows the royal army’s own count. The losses are the ones Sucre reported the next day.</p>
+<h2>Who fought</h2>
+<p>This was not Spaniards against Americans. Sucre’s army was Colombian, Venezuelan and Peruvian, with men from Chile, the Río de la Plata and Europe. In the viceroy’s army the generals were Spanish, but about 500 of the soldiers were European. The rest, more than nine in ten, were Peruvians and men from Upper Peru, most of them Quechua and Aymara speakers and mestizos. Many of the dead on both sides came from the villages around the field.</p>
 <h2>What is uncertain</h2>
 <ul>
-  <li><strong>Where it happened.</strong> The river Aufidus, now the Ofanto, has moved since. Scholars disagree about which bank the armies fought on. This picture follows the reading in which Rome’s right flank rests on the river.</li>
-  <li><strong>Distances and timing.</strong> The ancient writers give the order of the lines and of events, not measurements or a clock. Every position here is an estimate.</li>
-  <li><strong>The dead.</strong> Ancient totals cannot be checked, and some historians think even Livy’s is too high. The picture follows the heavier account.</li>
-  <li><strong>Who commanded what.</strong> Polybius puts Hanno on Hannibal’s right wing; Livy names Maharbal. Appian gives the Roman commanders different places.</li>
+  <li><strong>How many royalists.</strong> Sucre counted 9,310. A return kept by the royal army lists 5,876 infantry and 1,030 cavalry. The army had lost men to desertion on the march, and historians still use both figures.</li>
+  <li><strong>The dead.</strong> Printings of Sucre’s report give 370 patriot dead; some histories give 310 or 500. For the royal army the counts run from 1,400 to 1,800.</li>
+  <li><strong>Positions and timing.</strong> The people who were there describe the ground, the order of the divisions and the order of events. They give no measured positions and few times. Every place and moment here is an estimate, and heights are raised so you can see them.</li>
+  <li><strong>Which royalist battalion stood where.</strong> Accounts of the left wing under Villalobos do not agree, so its battalions are not named in the picture.</li>
+  <li><strong>Was it arranged?</strong> The Spanish historian Juan Carlos Losada has argued that liberal royalist generals agreed the result beforehand. He says himself that this can only be a guess, since nobody involved ever said so. Most historians reject it: accounts from both sides describe a real attack, real mistakes and heavy losses.</li>
+  <li><strong>Córdova’s words.</strong> The famous order comes from men who were there, written down later, and the wording varies.</li>
 </ul>
 <h2>About the art</h2>
-<p>The mosaic is our own design in the Roman manner. It is <em>not</em> a picture that survives from the battle. Laid-stone floors were only beginning to appear in Italy around that time, and the best-known Roman battle mosaic, the <a href="https://smarthistory.org/alexander-mosaic-from-the-house-of-the-faun-pompeii">Alexander Mosaic from Pompeii</a>, was made about 100 years later. So Hannibal is shown here in the art of the people who eventually beat Carthage.</p>
-<p>The clothing follows Polybius where he describes it: Spaniards in linen with purple borders, Gauls bare to the waist, Africans carrying captured Roman arms. The other colours are chosen so the sides are easy to tell apart.</p>
+<p>The carving is our own design in the manner of <em>piedra de Huamanga</em>, a soft white alabaster quarried near the city of Huamanga, about 12 km from the battlefield. Carvers there had worked it since the 1600s, at first for saints and nativity scenes, painted and touched with gold leaf. In the years after the battle they carved soldiers, figures of the new nation, and the vicuña standing over the lion of Spain, and they began to leave more of the stone bare. In 1825 Bolívar renamed the city Ayacucho after the victory.</p>
+<p>So this style belongs to the place and to the time. What is ours is the idea of a whole battlefield cut from one block: the old carvers made single figures and small groups, not maps. No piece in a museum has been copied. The craft is alive in Ayacucho today, and Peru named it part of the nation’s cultural heritage in 2019.</p>
+<p>The names in the stone are in Spanish, as a carver of the time would have cut them. The lettering is Ibarra Real Nova, a revival of type made in Madrid in the 1770s, of the kind printers in Spanish America still used in the 1820s.</p>
 <h2>Sources</h2>
 <ul>
-  <li><a href="${POLY}">Polybius, Histories, book 3, chapters 107 to 118</a>. A Greek writing about seventy years later, and the fullest account.</li>
-  <li><a href="${LIVY}">Livy, book 22</a>. A Roman writing about two hundred years later.</li>
-  <li><a href="https://www.britannica.com/event/Battle-of-Cannae">Encyclopaedia Britannica, Battle of Cannae</a>.</li>
-  <li><a href="https://warhistory.org/article/ayacucho-216-bc">WarHistory.org, Cannae 216 BC</a>, on where the battlefield was.</li>
-  <li><a href="https://www.getty.edu/publications/romanmosaics/catalogue/italy/">J. Paul Getty Museum, Roman Mosaics: Italy</a>, on when mosaics reached Italy.</li>
+  <li><a href="https://revistahistorica.academiahistoria.org.pe/index.php/revista-historica/article/download/4165/1013/997">Academia Nacional de la Historia, Peru, “La batalla de Ayacucho” (1924)</a>. In Spanish. Prints Sucre’s report, the royal army’s return and the capitulation.</li>
+  <li><a href="http://www.elperroylarana.gob.ve/wp-content/uploads/2024/12/La-campa%C3%B1a-de-Jun%C3%ADn-y-Ayacucho-por-Felipe-de-la-Barra.pdf">Felipe de la Barra, <cite>La campaña de Junín y Ayacucho</cite></a>. In Spanish. The ground and the viceroy’s plan, drawing on the royalist general García Camba.</li>
+  <li><a href="https://bibliotecadigital.bnv.gob.ve/wp-content/uploads/2-Campa%C3%B1a-Libertadora-del-Per%C3%BA-por-H%C3%A9ctor-Bencomo-Barrios1.pdf">Héctor Bencomo Barrios, <cite>Campaña Libertadora del Perú</cite></a>. In Spanish. Measurements of the plain.</li>
+  <li><a href="http://penelope.uchicago.edu/Thayer/E/Gazetteer/People/Antonio_Jose_de_Sucre/SHEAJS/10*.html">Guillermo Sherwell, <cite>Antonio José de Sucre</cite>, chapter 10</a>. In English.</li>
+  <li><a href="https://whc.unesco.org/en/tentativelists/6413">UNESCO, Battlefield of Ayacucho</a>. Peru’s description of the site, with O’Leary’s order of battle.</li>
+  <li><a href="https://revista.agn.gob.pe/ojs/index.php/ragn/article/download/18/12">Archivo General de la Nación, Peru, “La batalla de Ayacucho” (2017)</a>. In Spanish. The embrace before the battle.</li>
+  <li><a href="https://elcomercio.pe/ecdata/ayacucho-la-batalla-por-la-libertad-que-consagro-la-independencia-de-un-continente-batalla-de-ayacucho-independencia-del-peru-ejercito-peruano-noticia/">El Comercio, “Ayacucho: la batalla por la libertad” (2024)</a>. In Spanish. The historian Nelson Pereyra on who the soldiers were.</li>
+  <li><a href="https://www.britannica.com/event/Battle-of-Ayacucho">Encyclopaedia Britannica, Battle of Ayacucho</a>.</li>
+  <li><a href="https://www.gob.pe/institucion/cultura/noticias/27802-declaran-patrimonio-cultural-de-la-nacion-a-los-conocimientos-las-tecnicas-y-la-iconografia-asociados-al-tallado-en-piedra-de-huamanga">Ministerio de Cultura del Perú, on the carving of Huamanga stone (2019)</a>. In Spanish.</li>
+  <li><a href="https://extension.uc.cl/wp-content/uploads/2025/09/Catalogo-Alabastro-andino-piedad-en-piedra-huamanga.pdf">Universidad Católica de Chile, <cite>Alabastro andino</cite>, exhibition catalogue (2025)</a>. In Spanish. Huamanga carving before and after independence.</li>
 </ul>
 </div>
 </main>`,

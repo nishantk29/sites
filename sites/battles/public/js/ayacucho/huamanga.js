@@ -156,7 +156,7 @@ function flagCloth() {
 function layGround() {
   const S = 0.7, nx = Math.round((SLAB.x1 - SLAB.x0) / S), nz = Math.round((SLAB.z1 - SLAB.z0) / S);
   const verts = [], index = [];
-  const GRASS = rgb('#a9a66b'), WATER = rgb('#4f879c'), ROCK = rgb('#8a7c86'), EARTH = rgb('#b98f5e');
+  const GRASS = rgb('#8f9d72'), WATER = rgb('#4f879c'), ROCK = rgb('#8a7c86'), EARTH = rgb('#b98f5e');
   const rand = rng(1824);
   for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
     const x = SLAB.x0 + (i / nx) * (SLAB.x1 - SLAB.x0), z = SLAB.z0 + (j / nz) * (SLAB.z1 - SLAB.z0);
@@ -216,12 +216,12 @@ function writeNames(c2d) {
     if ('letterSpacing' in c2d) c2d.letterSpacing = `${spacing * PX}px`;
     c2d.fillText(text, X(z) + (spacing * PX) / 2, Y(x));
   };
-  word('Condorcunca', 79, 0, 8.5, false, 0.9);
+  word('Condorcunca', 70, 0, 5.6, false, 0.7);
   word('Ayacucho', -52, 0, 9, false, 1.2);
   word('9 de diciembre de 1824', -61.5, 0, 3.6, true, 0.15);
   word('Quinua', -74, -18, 3.4, true, 0.2);
-  word('Jatunhuayco', -8, 46.5, 3.2, true, 0.3);
-  word('Ventamayo', -8, -46, 3.2, true, 0.3);
+  word('Jatunhuayco', -30, 47, 2.6, true, 0.3);
+  word('Ventamayo', -30, -46.5, 2.6, true, 0.3);
   // An arrow down the slope towards the village, and a north point.
   c2d.lineWidth = 0.45 * PX; c2d.lineCap = 'round'; c2d.lineJoin = 'round';
   const line = (...p) => { c2d.beginPath(); p.forEach(([x, z], i) => c2d[i ? 'lineTo' : 'moveTo'](X(z), Y(x))); c2d.stroke(); };
@@ -249,20 +249,22 @@ vec3 lightStone(vec3 colour, vec3 N, vec3 w, float stone, float gold, float holl
   vec3 V=normalize(eye-w); float facing=dot(N,sun), sh=shadowAt(w,facing);
   // Light bleeds a little way round an alabaster form, and where it is blocked the stone glows warm from inside.
   float lit=mix(clamp(facing,0.,1.), clamp((facing+.32)/1.32,0.,1.), .75*stone)*sh;
-  vec3 sky=mix(vec3(.47,.40,.36), vec3(.60,.63,.70), N.y*.5+.5)*(1.-hollow);
-  vec3 c=colour*(sky*.60+vec3(1.,.93,.82)*1.02*lit);
+  vec3 sky=mix(vec3(.50,.44,.40), vec3(.62,.65,.72), N.y*.5+.5)*(1.-hollow);
+  vec3 c=colour*(sky*.62+vec3(1.,.95,.87)*1.25*lit);
   c+=colour*vec3(.95,.55,.32)*stone*(1.-lit)*.15;
   float sp=pow(max(dot(N,normalize(sun+V)),0.), mix(64.,22.,gold))*sh;
   c+=mix(vec3(.9,.88,.84)*.16*stone, vec3(1.,.8,.4)*.85, gold)*sp;
   c+=colour*pow(1.-max(dot(N,V),0.),3.)*.09*stone;
-  return c;
+  // Bright stone rolls off softly instead of burning out to flat white.
+  return 1.-exp(-c*1.4);
 }
 vec3 veined(vec3 base, vec2 at){
   float v=noise(at*.07+noise(at*.19)*2.2), fine=noise(at*.9);
   float vein=smoothstep(.46,.5,v)*smoothstep(.54,.5,v);
-  return base*(.955+.06*fine)*mix(vec3(1.),vec3(.93,.88,.80),vein*.55);
+  float cloud=noise(at*.025+3.);
+  return base*(.93+.05*fine+.06*cloud)*mix(vec3(1.),vec3(.86,.80,.72),vein*.8);
 }`;
-const STONE_COLOUR = 'vec3(.945,.915,.86)';
+const STONE_COLOUR = 'vec3(.96,.93,.875)';
 
 const GROUND_VS = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 wash; layout(location=3) in vec2 more;
@@ -290,8 +292,8 @@ void main(){
   } else {
     c=veined(${STONE_COLOUR}, vW.xz);
     // Chisel marks: short strokes that follow the fall of the ground.
-    float tool=noise(vec2(vW.x*2.6+vW.y*3., vW.z*.9))-.5;
-    N=normalize(N+vec3(tool*.16,0.,(noise(vW.xz*2.2)-.5)*.12));
+    float steep=1.-N.y, tool=noise(vec2(vW.x*2.6+vW.y*3., vW.z*.9))-.5;
+    N=normalize(N+vec3(tool,0.,noise(vW.xz*2.2)-.5)*(.14+steep*.9));
     c=mix(c, vWash.rgb*(.9+.2*noise(vW.xz*.6)), vWash.a);
     vec2 uv=vec2((vW.z-slab.x)/(slab.y-slab.x), (slab.w-vW.x)/(slab.w-slab.z));
     float a=texture(names,uv).r;
@@ -598,9 +600,10 @@ export function create(canvas, army) {
   scene.draw = ({ t, clock, viewProj, eye, cam, duration }) => {
     setFigures(t, clock);
     const smokeCount = setSmoke(t, clock);
-    // The battle ran from mid-morning to about one o'clock: the sun climbs from the north-east towards overhead.
+    // The light is a lamp over a carving more than a sun: it stands to the north-west so the mountain's face is lit,
+    // and climbs a little as the morning goes on (the battle ran from about ten o'clock to one).
     const k = t / duration;
-    let sun = [0.5 - 0.22 * k, 0.6 + 0.24 * k, -0.5 + 0.12 * k]; const l = Math.hypot(...sun); sun = sun.map((x) => x / l);
+    let sun = [-0.22 + 0.1 * k, 0.62 + 0.2 * k, -0.62 + 0.14 * k]; const l = Math.hypot(...sun); sun = sun.map((x) => x / l);
     aimSun(sun);
     const all = [...Object.values(kinds), ...scenery];
 
