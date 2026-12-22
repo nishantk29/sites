@@ -397,7 +397,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .train-next li { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s1) 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .train-next li:first-child { border-top: 0; font-weight: var(--w-medium); }
 .mapctl { flex-wrap: wrap; }
-#map-3d[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+#map-3d[aria-pressed="true"], #map-bikes[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .line-pick { display: grid; gap: var(--s3); padding: var(--s3); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); background: var(--surface); }
 .line-pick[hidden] { display: none; }
 .line-pick-all { display: flex; gap: var(--s2); }

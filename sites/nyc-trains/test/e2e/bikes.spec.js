@@ -25,8 +25,11 @@ test('Bikes shows docks with live counts; a dock can be saved to Your stops', as
   await page.goto('/#map');
   await ready(page);
   await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.9893, 40.7350], zoom: 16 }));
+  const face = () => page.getByTestId('map-bikes').evaluate((b) => getComputedStyle(b).backgroundColor);
+  const off = await face();
   await page.getByTestId('map-bikes').click();
   await expect(page.getByTestId('map-bikes')).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(face, 'the button looks different while Bikes is on').not.toBe(off);
   await expect.poll(() => page.evaluate(() => !!document.getElementById('net-map').map.getLayer('bike-docks'))).toBe(true);
   await page.waitForTimeout(500);
   await openDock(page, 0);
