@@ -13,15 +13,15 @@ page({
   preload: '/fonts/cinzel-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Cannae</h1><p>2 August 216 BC, southern Italy. Hannibal of Carthage against the army of Rome.</p></div>
+<div class="title"><h1>Cannae</h1><p>Southern Italy, summer 216 BC. Hannibal of Carthage against the army of Rome.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving mosaic. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 6</p>
   <h2 id="title">Two armies</h2>
+  <p class="chapter__count" id="phase">1 of 6</p>
   <p id="text">Rome packs its infantry into a deep block. Hannibal pushes the middle of his line forward in a curve.</p>
 </section>
 <div class="controls">
@@ -41,6 +41,7 @@ page({
 </div>
 </div>
 <div class="prose">
+<aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">200</span> soldiers. A figure that breaks into loose grey stones has fallen. North is at the top, so Rome starts above, facing south, and Hannibal starts below.</p>
 <ul class="key">
@@ -48,6 +49,7 @@ page({
   <li><i class="k k--purple"></i> Purple and ochre: Spaniards and Gauls</li>
   <li><i class="k k--teal"></i> Teal shields: Africans and Carthaginian horsemen</li>
 </ul>
+<p>The floor spells the river AVFIDVS because Roman stonecutters wrote U as V.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col"></th><th scope="col">Rome</th><th scope="col">Hannibal</th></tr></thead>
@@ -58,25 +60,36 @@ page({
     <tr><th scope="row">Dead, by Livy</th><td>about 48,000</td><td>about 8,000</td></tr>
   </tbody>
 </table></div>
-<p>About 10,000 of the Roman infantry were left to guard the camp and are not shown.</p>
-<h2>What is uncertain</h2>
+<p>About 10,000 of the Roman infantry were left to guard the camp and are not shown. Polybius says they were taken prisoner afterwards.</p>
+</aside>
+<div class="prose__main">
+<h2>What happened next</h2>
+<p>By Livy’s count Rome lost a consul, 29 military tribunes and about 80 senators or men in line for the senate in one afternoon. Capua and other cities in the south of Italy went over to Hannibal.</p>
+<p>Rome still refused to talk about peace. It raised new legions and stopped meeting Hannibal in open battle in Italy. Fourteen years later it beat him at Zama, in Africa.</p>
+<h2>What historians disagree about</h2>
 <ul>
-  <li><strong>Where it happened.</strong> The river Aufidus, now the Ofanto, has moved since. Scholars disagree about which bank the armies fought on. This picture follows the reading in which Rome’s right flank rests on the river.</li>
+  <li><strong>The date.</strong> A Roman writer puts the battle on 2 August. Rome’s calendar had drifted from the seasons by then, so the real day may have been about a month earlier, near the start of July.</li>
+  <li><strong>Where it happened.</strong> The river Aufidus, now the Ofanto, has changed course since. Most historians now put the fight on its right bank, with Rome’s right wing against the river, as shown here. Others have argued for the left bank.</li>
+  <li><strong>The dead.</strong> Polybius counts about 70,000 Roman dead and Livy about 48,000. Neither can be checked, and some modern historians think both are too high. The picture is closer to Polybius.</li>
+  <li><strong>How much was planned.</strong> Polybius says Hannibal pushed his centre forward on purpose, so that it would give way and draw the legions in. How much of the rest he planned, and how much his officers decided on the day, is still argued over.</li>
+  <li><strong>Who commanded what.</strong> Polybius puts Hanno on Hannibal’s right wing; Livy names Maharbal. Polybius has Atilius and Servilius in the Roman centre; Livy names only Servilius. The Hasdrubal who led the heavy cavalry was one of Hannibal’s officers, not his brother of the same name.</li>
+  <li><strong>The wind.</strong> Livy says a south-east wind, the Volturnus, blew dust into the Romans’ faces. Polybius does not mention it, so the picture leaves it out.</li>
   <li><strong>Distances and timing.</strong> The ancient writers give the order of the lines and of events, not measurements or a clock. Every position here is an estimate.</li>
-  <li><strong>The dead.</strong> Ancient totals cannot be checked, and some historians think even Livy’s is too high. The picture follows the heavier account.</li>
-  <li><strong>Who commanded what.</strong> Polybius puts Hanno on Hannibal’s right wing; Livy names Maharbal. Appian gives the Roman commanders different places.</li>
 </ul>
 <h2>About the art</h2>
 <p>The mosaic is our own design in the Roman manner. It is <em>not</em> a picture that survives from the battle. Laid-stone floors were only beginning to appear in Italy around that time, and the best-known Roman battle mosaic, the <a href="https://smarthistory.org/alexander-mosaic-from-the-house-of-the-faun-pompeii">Alexander Mosaic from Pompeii</a>, was made about 100 years later. So Hannibal is shown here in the art of the people who eventually beat Carthage.</p>
-<p>The clothing follows Polybius where he describes it: Spaniards in linen with purple borders, Gauls bare to the waist, Africans carrying captured Roman arms. The other colours are chosen so the sides are easy to tell apart.</p>
+<p>The clothing follows Polybius where he describes it: Spaniards in linen with purple borders, Gauls bare to the waist, Africans carrying captured Roman arms. The other colours are chosen so the sides are easy to tell apart. The names in the floor use the letter shapes of Roman inscriptions, set in smaller stones the way a mosaic maker set fine detail.</p>
 <h2>Sources</h2>
 <ul>
   <li><a href="${POLY}">Polybius, Histories, book 3, chapters 107 to 118</a>. A Greek writing about seventy years later, and the fullest account.</li>
-  <li><a href="${LIVY}">Livy, book 22</a>. A Roman writing about two hundred years later.</li>
+  <li><a href="${LIVY}">Livy, book 22, chapters 44 to 52</a>, set beside Polybius. A Roman writing about two hundred years later. Chapter 46 is also on <a href="https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0144%3Abook%3D22%3Achapter%3D46">Perseus</a>.</li>
+  <li><a href="https://qart-hadasht.org/sourcecomparisons/cannae">Qart-Hadasht, Cannae across the ancient sources</a>, on where the four ancient accounts differ.</li>
+  <li><a href="https://assets.cambridge.org/97805215/16945/excerpt/9780521516945_excerpt.pdf">Michael Fronda, Between Rome and Carthage (Cambridge University Press, 2010)</a>, introduction, on the date.</li>
+  <li><a href="https://warhistory.org/article/cannae-part-iii">WarHistory.org, Cannae, part 3</a>, on where the battlefield was.</li>
   <li><a href="https://www.britannica.com/event/Battle-of-Cannae">Encyclopaedia Britannica, Battle of Cannae</a>.</li>
-  <li><a href="https://warhistory.org/article/cannae-216-bc">WarHistory.org, Cannae 216 BC</a>, on where the battlefield was.</li>
   <li><a href="https://www.getty.edu/publications/romanmosaics/catalogue/italy/">J. Paul Getty Museum, Roman Mosaics: Italy</a>, on when mosaics reached Italy.</li>
 </ul>
+</div>
 </div>
 </main>`,
 });

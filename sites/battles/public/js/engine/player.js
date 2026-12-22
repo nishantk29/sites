@@ -50,7 +50,8 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
 
     function draw(now) {
       requestAnimationFrame(draw);
-      const dt = Math.min(0.05, (now - last) / 1000 || 0);
+      // Battle time follows the real clock even on a slow device; the cap only covers a tab that was away.
+      const dt = Math.min(0.25, (now - last) / 1000 || 0);
       last = now;
       if (!visible || document.hidden) return;
       const moving = !still.matches;
