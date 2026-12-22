@@ -6,7 +6,7 @@
 .sol-steps button[aria-current],.wnd-steps button[aria-current],.sc-step[aria-current],.cc-step[aria-current],.how__steps button[aria-current="step"]{border-color:var(--ink);background:var(--bg-alt)}
 .nums__row,.sol-num,.wnd-num,.sc-kn__row,.cc-kn__row{border-color:var(--rule)}
 .how__cap{background:none;color:var(--ink);border:0;border-top:1px solid var(--ink);border-radius:0;padding:var(--s4) 0 0}
-.how__title,.how__cap h2,.how__nums h2{font-weight:650}
+.how__title,.how__cap h2,.how__nums h2{font-weight:600}
 .how__lede{font-family:var(--font)}
 .nums dt,.sol-num__v,.wnd-num__v,.sc-kn__v,.cc-kn__v{font-family:var(--font);font-variant-numeric:tabular-nums lining-nums}
 
@@ -40,3 +40,5 @@
 .sc-meter__fill,.cc-meter__fill{background:var(--c-capital)}
 @media (max-width:600px){.sc-svg .gx-label,.cc-svg .gx-label{font-size:var(--fs-title2)}}
 @media (min-width:740px){.how__chart .ch-t{font-size:var(--fs-body)}}
+
+.sol-steps button[aria-current="step"],.wnd-steps button[aria-current="step"]{color:var(--ink)}
