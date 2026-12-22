@@ -17,8 +17,8 @@ page({
   <p class="flat-note">This browser cannot draw the moving carving. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 7</p>
   <h2 id="title">Morning on the pampa</h2>
+  <p class="chapter__count" id="phase">1 of 7</p>
   <p id="text">Sucre’s patriots stand on a small plain above the village of Quinua. The viceroy’s army faces them from the slopes of Condorcunca.</p>
 </section>
 <div class="controls">
@@ -38,6 +38,7 @@ page({
 </div>
 </div>
 <div class="prose">
+<aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>You are looking east from behind Sucre’s line, so north is on your left. One figure stands for about <span id="scale">20</span> soldiers. A figure that lies down and loses its paint has been killed or wounded. Sucre and the viceroy are each shown as one rider in a cocked hat.</p>
 <ul class="key">
@@ -58,9 +59,14 @@ page({
   </tbody>
 </table></div>
 <p>The picture follows the royal army’s own count. The losses are the ones Sucre reported the next day.</p>
+</aside>
+<div class="prose__main">
 <h2>Who fought</h2>
 <p>This was not Spaniards against Americans. Sucre’s army was Colombian, Venezuelan and Peruvian, with men from Chile, the Río de la Plata and Europe. In the viceroy’s army the generals were Spanish, but about 500 of the soldiers were European. The rest, more than nine in ten, were Peruvians and men from Upper Peru, most of them Quechua and Aymara speakers and mestizos. Many of the dead on both sides came from the villages around the field.</p>
-<h2>What is uncertain</h2>
+<h2>What happened next</h2>
+<p>Under the terms signed that evening the royal army gave up Peru. Its officers and men could sail for Spain at Peru’s cost or stay and keep their rank. In the south, Pedro Antonio Olañeta refused the terms and was killed at Tumusla in April 1825. Upper Peru then declared itself a new country, soon named Bolivia, and Sucre was soon its president. The fortress of Callao held out under José Ramón Rodil until January 1826.</p>
+<p>Ayacucho was the last large battle of the wars of independence in South America. Spain did not recognise Peru’s independence until 1879. Huamanga was renamed Ayacucho in 1825. For the people who had filled both armies, independence changed less than it promised: the head tax on indigenous Peruvians was brought back in 1826 under a new name.</p>
+<h2>What historians disagree about</h2>
 <ul>
   <li><strong>How many royalists.</strong> Sucre counted 9,310. A return kept by the royal army lists 5,876 infantry and 1,030 cavalry. The army had lost men to desertion on the march, and historians still use both figures.</li>
   <li><strong>The dead.</strong> Printings of Sucre’s report give 370 patriot dead; some histories give 310 or 500. For the royal army the counts run from 1,400 to 1,800.</li>
@@ -86,6 +92,7 @@ page({
   <li><a href="https://www.gob.pe/institucion/cultura/noticias/27802-declaran-patrimonio-cultural-de-la-nacion-a-los-conocimientos-las-tecnicas-y-la-iconografia-asociados-al-tallado-en-piedra-de-huamanga">Ministerio de Cultura del Perú, on the carving of Huamanga stone (2019)</a>. In Spanish.</li>
   <li><a href="https://extension.uc.cl/wp-content/uploads/2025/09/Catalogo-Alabastro-andino-piedad-en-piedra-huamanga.pdf">Universidad Católica de Chile, <cite>Alabastro andino</cite>, exhibition catalogue (2025)</a>. In Spanish. Huamanga carving before and after independence.</li>
 </ul>
+</div>
 </div>
 </main>`,
 });

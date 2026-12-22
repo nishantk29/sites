@@ -12,8 +12,8 @@ const HEAD = '"Ibarra Real Nova"';
 // Paint on a figure: 0 bare stone, 1 coat, 2 trim, 3 black, 4 gold leaf, 5 wood, 6 roof tile, 7 leaf green.
 const STONE = 0, COAT = 1, TRIM = 2, BLACK = 3, GOLD = 4, WOOD = 5, TILE = 6, LEAF = 7;
 const COLOURS = {
-  patriot: { coat: rgb('#27407d'), colombia: rgb('#d9a531'), peru: rgb('#b5382c') },
-  royalist: { coat: rgb('#9a2d29'), trim: rgb('#d2a23a') },
+  patriot: { coat: rgb('#1d3a8c'), colombia: rgb('#d9a531'), peru: rgb('#b5382c') },
+  royalist: { coat: rgb('#a8231f'), trim: rgb('#d2a23a') },
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -251,13 +251,13 @@ vec3 lightStone(vec3 colour, vec3 N, vec3 w, float stone, float gold, float holl
   // Light bleeds a little way round an alabaster form, and where it is blocked the stone glows warm from inside.
   float lit=mix(clamp(facing,0.,1.), clamp((facing+.32)/1.32,0.,1.), .75*stone)*sh;
   vec3 sky=mix(vec3(.50,.44,.40), vec3(.62,.65,.72), N.y*.5+.5)*(1.-hollow);
-  vec3 c=colour*(sky*.62+vec3(1.,.95,.87)*1.25*lit);
+  vec3 c=colour*(sky*.46+vec3(1.,.95,.87)*1.25*lit);
   c+=colour*vec3(.95,.55,.32)*stone*(1.-lit)*.15;
   float sp=pow(max(dot(N,normalize(sun+V)),0.), mix(64.,22.,gold))*sh;
   c+=mix(vec3(.9,.88,.84)*.16*stone, vec3(1.,.8,.4)*.85, gold)*sp;
   c+=colour*pow(1.-max(dot(N,V),0.),3.)*.09*stone;
   // Bright stone rolls off softly instead of burning out to flat white.
-  return 1.-exp(-c*1.4);
+  return 1.-exp(-c*1.3);
 }
 vec3 veined(vec3 base, vec2 at){
   float v=noise(at*.07+noise(at*.19)*2.2), fine=noise(at*.9);
@@ -265,7 +265,7 @@ vec3 veined(vec3 base, vec2 at){
   float cloud=noise(at*.025+3.);
   return base*(.93+.05*fine+.06*cloud)*mix(vec3(1.),vec3(.86,.80,.72),vein*.8);
 }`;
-const STONE_COLOUR = 'vec3(.96,.93,.875)';
+const STONE_COLOUR = 'vec3(.94,.895,.815)';
 
 const GROUND_VS = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 wash; layout(location=3) in vec2 more;
@@ -545,7 +545,7 @@ export function create(canvas, army) {
       if (run > 0) { fx += (vx / speed - fx) * run; fz += (vz / speed - fz) * run; }
       const turn = Math.atan2(-fx, -fz), marching = Math.min(1, speed * 2);
       const coat = side.coat, trim = unit.side === 'patriot' ? side[unit.flag === 'peru' || unit.division === 'lamar' ? 'peru' : 'colombia'] : side.trim;
-      const size = unit.kind === 'foot' ? 0.8 : unit.kind === 'general' ? 1.12 : unit.kind === 'gun' ? 1.25 : 0.9;
+      const size = unit.kind === 'foot' ? 0.96 : unit.kind === 'general' ? 1.3 : unit.kind === 'gun' ? 1.4 : 1.05;
       let standing = 0;
       for (const f of unit.figures) {
         const fallen = t >= f.falls, p = fallen ? poseAt(unit.keys, f.falls) : pose;

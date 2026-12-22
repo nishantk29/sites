@@ -6,7 +6,7 @@ import * as art from './huamanga.js';
 // The camera stands in the west, behind Sucre's line, and looks east to the mountain (a turn of about -1.57).
 // One shot per chapter.
 const shots = [
-  { x: 14, z: 0, dist: 200, yaw: -1.57, pitch: 0.5 },
+  { x: 21, z: 0, dist: 138, yaw: -1.57, pitch: 0.55 },
   { x: 10, z: -13, dist: 96, yaw: -1.9, pitch: 0.6 },
   { x: 10, z: 16, dist: 86, yaw: -1.25, pitch: 0.62 },
   { x: 24, z: 12, dist: 92, yaw: -1.3, pitch: 0.66 },
