@@ -17,6 +17,9 @@ export const FEEDS = {
   path: 'https://www.panynj.gov/bin/portauthority/ridepath.json',
 };
 
+/** The subway feeds, for the live map of every train. */
+export const SUBWAY_FEEDS = ['1234567', 'ace', 'bdfm', 'g', 'jz', 'l', 'nqrw', 'si'];
+
 export const ALERT_FEEDS = {
   subway: `${MTA_BASE}camsys%2Fsubway-alerts.json`,
   lirr: `${MTA_BASE}camsys%2Flirr-alerts.json`,

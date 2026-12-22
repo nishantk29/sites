@@ -4,7 +4,8 @@
 import { decodeFeed } from './lib/decode.js';
 import { parseRidepath } from './lib/path.js';
 import { buildBoard, pathRowUsable } from './lib/board.js';
-import { FEEDS } from './lib/feeds.js';
+import { FEEDS, SUBWAY_FEEDS } from './lib/feeds.js';
+import { decodeTrips, mergeTrains } from './lib/trips.js';
 import stationsFile from '../public/data/stations.json';
 import linesFile from '../public/data/lines.json';
 import names from './data/stop-names.json';
@@ -15,6 +16,7 @@ const STATIONS = new Map(stationsFile.stations.map((s) => [s.id, s]));
 const LINE_KEYS = new Set(linesFile.lines.map((l) => l.key));
 const FEED_TTL_S = 20;
 const BOARD_TTL_S = 10;
+const TRAINS_TTL_S = 15;
 const MAX_IDS = 8;
 const UPSTREAM_TIMEOUT_MS = 5000;
 const CACHE_ORIGIN = 'https://cache.nyc-trains.internal';
@@ -51,6 +53,7 @@ export default {
 function route(request, env, ctx) {
   const url = new URL(request.url);
   if (url.pathname === '/api/board') return board(request, url, env, ctx);
+  if (url.pathname === '/api/trains') return trains(url, ctx);
   if (url.pathname === '/api/health') return json({ ok: true, now: Math.floor(Date.now() / 1000) }, 0);
   if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 0, 404);
   if (url.pathname.startsWith('/line/')) return linePage(request, url, env);
@@ -102,24 +105,46 @@ async function board(request, url, env, ctx) {
   return withHeader(res, 'x-board-cache', 'miss');
 }
 
-async function getFeed(feedKey, cache, ctx) {
-  const m = mem.get(feedKey);
+// Every subway train for the live map. ?feeds=ace,l picks feeds (default all), so a line filter decodes less.
+// Each feed's train list is cached on its own (decoded once per TRAINS_TTL_S per data centre), then the whole answer.
+async function trains(url, ctx) {
+  const asked = (url.searchParams.get('feeds') || '').split(',').filter(Boolean);
+  const keys = asked.length ? [...new Set(asked)].sort() : SUBWAY_FEEDS;
+  if (keys.some((k) => !SUBWAY_FEEDS.includes(k))) return json({ error: `feeds: ${SUBWAY_FEEDS.join(', ')}` }, 0, 400);
+  const cache = caches.default;
+  const key = new Request(`${CACHE_ORIGIN}/trains?feeds=${keys.join(',')}`);
+  const hit = await cache.match(key);
+  if (hit) return withHeader(hit, 'x-trains-cache', 'hit');
+  const results = await Promise.all(keys.map((k) => settle(getFeed(k, cache, ctx, 'trips'))));
+  const now = Math.floor(Date.now() / 1000);
+  const ok = results.filter((r) => r.ok).map((r) => r.data);
+  const feeds = Object.fromEntries(keys.map((k, i) => [k, results[i].ok ? results[i].data.ts : 0]));
+  const res = json({ now, feeds, trains: mergeTrains(ok, now) }, ok.length ? TRAINS_TTL_S : 0, ok.length ? 200 : 502);
+  if (ok.length) ctx.waitUntil(cache.put(key, res.clone()));
+  return withHeader(res, 'x-trains-cache', 'miss');
+}
+
+async function getFeed(feedKey, cache, ctx, kind = 'arrivals') {
+  const name = kind === 'trips' ? `trips/${feedKey}` : feedKey;
+  const ttl = kind === 'trips' ? TRAINS_TTL_S : FEED_TTL_S;
+  const m = mem.get(name);
   const nowMs = Date.now();
-  if (m && nowMs - m.at < FEED_TTL_S * 1000) return m.data;
-  const key = new Request(`${CACHE_ORIGIN}/feed/${feedKey}`);
+  if (m && nowMs - m.at < ttl * 1000) return m.data;
+  const key = new Request(`${CACHE_ORIGIN}/feed/${name}`);
   const hit = await cache.match(key);
   if (hit) {
     const at = Number(hit.headers.get('x-fetched-at')) || nowMs;
     const data = await hit.json();
-    mem.set(feedKey, { at, data });
+    mem.set(name, { at, data });
     return data;
   }
   const r = await fetch(FEEDS[feedKey], { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
   if (!r.ok) throw new Error(`${feedKey}: HTTP ${r.status}`);
-  const data = decodeFeed(new Uint8Array(await r.arrayBuffer()));
-  mem.set(feedKey, { at: nowMs, data });
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  const data = kind === 'trips' ? decodeTrips(bytes) : decodeFeed(bytes);
+  mem.set(name, { at: nowMs, data });
   ctx.waitUntil(cache.put(key, new Response(JSON.stringify(data), {
-    headers: { 'content-type': 'application/json', 'cache-control': `s-maxage=${FEED_TTL_S}`, 'x-fetched-at': String(nowMs) },
+    headers: { 'content-type': 'application/json', 'cache-control': `s-maxage=${ttl}`, 'x-fetched-at': String(nowMs) },
   })));
   return data;
 }
