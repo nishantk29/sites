@@ -129,15 +129,15 @@ export function create(canvas, army) {
   }
   gl.bindVertexArray(null);
 
-  // The lettering needs its font. When it arrives, paint the page again with the names on it.
-  let last = null;
+  // The lettering needs its font. When it arrives, paint the page again with the names on it and ask to be redrawn.
+  const scene = { draw, onchange: null };
   if (typeof FontFace === 'function') {
     const face = new FontFace('Panipat Nastaliq', 'url(/fonts/noto-nastaliq-urdu-panipat.woff2)');
     face.load().then(() => {
       document.fonts.add(face);
       gl.deleteTexture(pageTex);
       pageTex = texture(gl, paintGround(rng(932), { CARTS, DITCH }, '"Panipat Nastaliq"'), false);
-      if (last) draw(last);
+      if (scene.onchange) scene.onchange();
     }).catch(() => {});
   }
 
@@ -250,7 +250,6 @@ export function create(canvas, army) {
   }
 
   function draw(frame) {
-    last = frame;
     const { t, clock, viewProj, cam } = frame;
     eye = frame.eye;
     const f = [cam.x - eye[0], -eye[1], cam.z - eye[2]], fl = Math.hypot(...f);
@@ -282,5 +281,5 @@ export function create(canvas, army) {
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
     gl.bindVertexArray(null);
   }
-  return { draw };
+  return scene;
 }

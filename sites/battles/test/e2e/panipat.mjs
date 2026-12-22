@@ -25,7 +25,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phone', { width: 390, height: 844 }]]) {
-  const page = await browser.newPage({ viewport, colorScheme: scheme });
+  const page = await browser.newPage({ viewport, colorScheme: scheme, hasTouch: size === 'phone' });
   const errors = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -33,7 +33,16 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   const now = () => page.evaluate(() => window.battle.t);
   const cam = () => page.evaluate(() => ({ ...window.battle.cam }));
   const text = (id) => page.locator(`#${id}`).textContent();
-  const shot = async (name) => { await page.waitForTimeout(2500); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${out}/${size}-${scheme}-${name}.jpg`, type: 'jpeg', quality: 78 }); };
+  // A picture is taken once the camera has finished gliding to its place for that chapter.
+  const settle = async () => {
+    for (let i = 0, was = null; i < 60; i++) {
+      const c = await cam();
+      if (was && Math.abs(c.dist - was.dist) < 0.1 && Math.abs(c.x - was.x) < 0.05 && Math.abs(c.yaw - was.yaw) < 0.002) return;
+      was = c;
+      await page.waitForTimeout(500);
+    }
+  };
+  const shot = async (name) => { await settle(); await page.waitForTimeout(800); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${out}/${size}-${scheme}-${name}.jpg`, type: 'jpeg', quality: 78 }); };
   const log = (step) => console.log(`${size}: ${step}`);
 
   assert.equal(await page.locator('#stage.is-flat').count(), 0, 'the picture is drawn');
@@ -107,10 +116,29 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   await page.keyboard.down('Control'); await page.mouse.wheel(0, -120); await page.keyboard.up('Control');
   const c4 = await cam();
   assert.ok(c4.dist < c3.dist, 'Ctrl and wheel zooms');
+  if (size === 'phone') {
+    // Two fingers moving apart come closer; this is how a phone zooms.
+    // The wheel may have brought the view as close as it goes, so step back first.
+    await page.click('#farther'); await page.click('#farther');
+    await page.evaluate(() => scrollTo(0, 0));
+    const apart = await cam();
+    const mid = await page.locator('#field').boundingBox();
+    const mx = mid.x + mid.width * 0.5, my = mid.y + mid.height * 0.5;
+    const touch = await page.context().newCDPSession(page);
+    const fingers = (gap) => [{ x: mx - gap, y: my, id: 1 }, { x: mx + gap, y: my, id: 2 }];
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: fingers(30) });
+    for (const gap of [40, 55, 70, 90]) await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: fingers(gap) });
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    const pinched = await cam();
+    assert.ok(pinched.dist < apart.dist, `pinching out comes closer (${apart.dist} to ${pinched.dist})`);
+    await page.click('#farther');
+    await page.evaluate(() => scrollTo(0, 0));
+  }
   await page.locator('#field').focus();
+  const c4b = await cam();
   await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowUp'); await page.keyboard.press('-');
   const c5 = await cam();
-  assert.ok(c5.yaw !== c4.yaw && c5.pitch !== c4.pitch && c5.dist > c4.dist, 'arrow keys and minus move the view');
+  assert.ok(c5.yaw !== c4b.yaw && c5.pitch !== c4b.pitch && c5.dist > c4b.dist, 'arrow keys and minus move the view');
   await page.keyboard.press(' ');
   assert.equal(await text('play'), 'Pause', 'space plays');
   await page.keyboard.press(' ');
