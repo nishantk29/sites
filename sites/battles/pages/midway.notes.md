@@ -1,19 +1,12 @@
-# Midway: handoff notes (paused 2026-12-21, about 11 PM ET, half built)
+# Midway: working notes (finished build, 2026-12-22)
 
 ## State
-- Written: history (`public/js/midway/battle.js`), models, flight paths, shaders, renderer, camera, stylesheet, headline font.
-- First screenshots at 0, 9 and 22 seconds were taken: the page loads and the shaders compile with no page errors in
-  Chromium with software drawing. Only the one at 0 seconds has been looked at. Nothing else is checked: not later
-  moments, phone, frame rate, controls, playing through, or tests.
-- `pages/midway.mjs` has the player but not the prose. The line in `battles.mjs` is not `ready`.
-
-## Next steps, in order
-1. Look at 0, 9, 22, 36, 46, 56, 68, 76, 86, 90, 110, 126, 143, 155 and 172 seconds, then fix the art, sizes and camera.
-2. Write the page prose: reading the picture, numbers, what is uncertain, about the art, sources. Keep `id="scale"`.
-3. `test/midway.test.mjs`: on the field every second, clock and chapters in order, losses equal `lost`, three carriers
-   burning by 10:30, Hiryū burning after 5 pm, no strike planes on deck at 10:20.
-4. Font credit in `app.json`. Literata's file may lack the macron letters (ō, ū): check, and add a small subset if so.
-5. `ready: true`, `node pages.mjs`, `npm run sync-ds`, play through at phone and laptop size, screenshots.
+- Built and playable from start to finish; open on the home page (`ready` in `battles.mjs`).
+- `test/midway.test.mjs` checks the history; `test/e2e/play-midway.mjs` plays it in Chromium with every control.
+- `public/midway/still.jpg` is a screenshot of the scene at 93 s, shown where WebGL is missing. Take it again if the art changes.
+- Shots come closer than the visitor's usual limits, so `main.js` passes `closest` and `lowest` to the player.
+- The admirals' names leave the tags of Akagi (10:46) and Yorktown (about 1:15 pm) when they changed ship.
+- Not checked: frame rate on a real phone, Safari.
 
 ## Decisions
 - Art: a shin-hanga colour woodblock print (Japanese landscape prints of the 1920s to 1940s), whose colours follow the
@@ -34,7 +27,10 @@
 - Strike sizes, losses, hits: https://www.usni.org/magazines/naval-history-magazine/2017/june/sinking-carriers
 - Narrative and squadron losses: https://www.history.navy.mil/content/dam/nhhc/about-us/leadership/hgram_pdfs/H-Gram_006.pdf
   Disputed there: the course of Hornet's air group, McClusky's or Best's target mix-up, whose bomb hit Akagi, and how
-  many Marine fighters flew (25 is used here, 16 lost).
+  many Marine fighters flew (25 is used here, 15 lost; 14 to 16 in the sources).
+- Torpedo planes: 41 flew, 35 lost and six back is the usual count (H-Gram 006); two more of VT-3 never landed aboard.
+- Marine fighters: https://www.usni.org/magazines/naval-history/2024/june/marine-airs-dark-day-midway
+- Flag changes: Nagumo 10:46, https://www.usni.org/magazines/proceedings/1955/june/five-fateful-minutes-midway ; Fletcher about 13:13 (Bates).
 - Tracks: Bates 1948, http://midway1942.ru/docs/usn_doc_25.shtml. From Midway: Nagumo 314° 240 nm at 4:30, 315° 170 nm at
   7:00. US force 013° 202 nm at 4:30; TF 16 bore 065° 175 nm from Nagumo at 7:05. Positions after 9:17 are estimates,
   using Hiryū's reported place at 14:30 (31°15'N 179°05'W, from the ONI combat narrative).
@@ -44,9 +40,3 @@
 - Art: Hasui made four war prints in 1937, https://www.emprivategallery.com/en/guide/hasui-life ; print stages and bokashi,
   http://mercury.lcs.mit.edu/~jnc/prints/process.html ; naval battle prints of 1894,
   https://www.history.navy.mil/browse-by-topic/exploration-and-innovation/steam-navy/sino-japanese-war/sino-japanese-prints.html
-
-## Checks on PR 354 (looked at 2026-12-21)
-Two root checks fail, and both already fail on the base branch: the dark favicon link (`build.mjs`, shared, for the Cannae
-thread) and the design standard
-(own fonts, and spacing in `site.css`). `css/midway.css` adds four own-font entries to the second, the same kind as Cannae's;
-they clear when the owner's one-font rule is limited to games (PR 331).
