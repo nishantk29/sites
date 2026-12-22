@@ -80,9 +80,10 @@ void main() {
   // Fine hatching with the tip of the brush, so the paint holds up close to.
   vec2 e = vec2(0.35, 0.0);
   vec2 slope = vec2(ground(p + e.xy) - ground(p - e.xy), ground(p + e.yx) - ground(p - e.yx));
-  float shade = clamp((slope.x * 0.75 + slope.y * 0.45) * 0.45, 0.0, 1.0);
-  float hatch = smoothstep(0.55, 0.85, noise(vec2(dot(p, vec2(0.8, -0.6)) * 7.0, dot(p, vec2(0.6, 0.8)) * 1.1)));
-  land = mix(land, land * vec3(0.62, 0.52, 0.46), hatch * (0.12 + 0.5 * shade));
+  float shade = clamp((-slope.x * 0.75 - slope.y * 0.45) * 0.45, 0.0, 1.0);
+  vec2 lean = p + (vec2(noise(p * 0.22), noise(p * 0.22 + 8.0)) - 0.5) * 5.0; // the strokes bend, as an arm does
+  float hatch = smoothstep(0.52, 0.9, noise(vec2(dot(lean, vec2(0.8, -0.6)) * 5.6, dot(lean, vec2(0.6, 0.8)) * 1.3)));
+  land = mix(land, land * vec3(0.62, 0.52, 0.46), hatch * (0.12 + 0.3 * shade));
   land *= 0.93 + 0.14 * noise(p * 5.0);
   land = mix(land, vec3(0.36, 0.25, 0.18), smoothstep(0.55, 0.0, g) * 0.55); // the dark foot of the rocks
   vec3 c = wet > 0.5 ? sea(p, -g) : land;
@@ -159,6 +160,7 @@ void main() {
   c = mix(c, c * vec3(0.66, 0.54, 0.50), smoothstep(0.24, 0.02, tone));
   c = mix(c, c * vec3(0.58, 0.50, 0.52), smoothstep(-0.18, -0.4, tone) * 0.8);
   c *= 0.94 + 0.12 * noise(vP.xz * 6.0 + vP.y * 3.0);
+  c = mix(c, vec3(dot(c, vec3(0.33, 0.5, 0.17))) * vec3(1.06, 1.0, 0.9), 0.16); // lime dulls every pigment
   oColour = vec4(lit(c, vP), 1.0);
   oForm = vec4(n.xz * 0.5 + 0.5, uWeight * vInk.y, 1.0);
 }`;
@@ -221,7 +223,7 @@ void main() {
     bend = max(bend, length(g.xy - f.xy) * step(0.9, f.w) * step(0.9, g.w));
   }
   float line = clamp(max(jump * w, smoothstep(0.28, 0.7, bend) * 0.42 * w), 0.0, 1.0);
-  line *= 0.62 + 0.5 * noise(s * 0.09 + 3.0);
+  line *= (0.62 + 0.5 * noise(s * 0.09 + 3.0)) * mix(1.0, 0.45, smoothstep(70.0, 260.0, d)); // lighter lines far off
   c = mix(c, vec3(0.25, 0.14, 0.10) * mix(1.0, 0.5, uNight), clamp(line, 0.0, 0.85));
 
   // Plaster: lime bloom, trowel marks, grain, hairline cracks, and a few small losses.
@@ -232,17 +234,17 @@ void main() {
   float crack = 1.0;
   for (int i = 0; i < 2; i++) {
     vec2 q = s * (i == 0 ? 0.0042 : 0.0075) + vec2(float(i) * 13.0, 5.0);
-    q += (vec2(noise(q * 5.0), noise(q * 5.0 + 9.0)) - 0.5) * 0.35;
+    q += (vec2(noise(q * 7.0), noise(q * 7.0 + 9.0)) - 0.5) * 0.13;
     vec2 cell = floor(q), fr = fract(q); float a = 9.0, b = 9.0;
     for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
       vec2 n = vec2(float(x), float(y)), h = vec2(hash(cell + n), hash(cell + n + 31.7));
       float r = length(n + h - fr); if (r < a) { b = a; a = r; } else b = min(b, r);
     }
-    float keep = smoothstep(0.52, 0.72, noise(s * 0.006 + float(i) * 21.0));
+    float keep = 0.75 * smoothstep(0.60, 0.80, noise(s * 0.006 + float(i) * 21.0));
     crack = min(crack, 1.0 - keep * smoothstep(0.0075, 0.0, b - a));
   }
   c = mix(c * 0.55, c, crack);
-  float loss = smoothstep(0.80, 0.815, noise(s * 0.035 + 71.0) * 0.72 + noise(s * 0.16) * 0.28);
+  float loss = smoothstep(0.90, 0.915, noise(s * 0.045 + 71.0) * 0.76 + noise(s * 0.2) * 0.24);
   c = mix(c, vec3(0.87, 0.81, 0.69) * mix(1.0, 0.5, uNight), loss * 0.8);
   vec2 v = vUv - 0.5;
   c *= 1.0 - dot(v, v) * 0.30;

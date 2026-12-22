@@ -16,9 +16,9 @@ const chance = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758
 
 // Coats: the besiegers in blue, saffron, white and plum, the Order's soldiers in red or black with a white cross.
 const COATS = {
-  janissaries: set('#5b7c93', '#5b7c93', '#486a82', '#7393a3'), sipahis: set('#cf9b41', '#c08535', '#7c8c55', '#d8ae5c'),
+  janissaries: set('#648090', '#648090', '#53707f', '#8199a0'), sipahis: set('#cf9b41', '#c08535', '#7c8c55', '#d8ae5c'),
   volunteers: set('#e2d3b0', '#d3bf95', '#a9b08a', '#e9dcbd'), sick: set('#e2d3b0', '#c9b48b'), dragut: set('#7d4b56', '#8b5a5c', '#64677c'),
-  hasan: set('#7d4b56', '#94655a', '#64677c'), boats: set('#7d4b56', '#64677c', '#cf9b41'), tenBoats: set('#5b7c93', '#486a82'),
+  hasan: set('#7d4b56', '#94655a', '#64677c'), boats: set('#7d4b56', '#64677c', '#cf9b41'), tenBoats: set('#648090', '#53707f'),
   order: set('#ad3d2b', '#ad3d2b', '#98352a', '#443a38'), shore: set('#e4d6b5', '#cdb88e', '#a98d63'), mdina: set('#ad3d2b', '#98352a'),
 };
 const SECOND = { foot: set('#a6452f', '#c9a24e', '#5b7c55'), garrison: set('#9aa1a3', '#7f868a'), militia: set('#a6452f', '#8a5a3c'), rider: set('#7a5238', '#5b3c2c', '#a07d55'), galley: set('#a6452f', '#c9a24e') };
@@ -210,8 +210,10 @@ export function create(canvas, army) {
         let turn = turned + (f.jx + f.jz) * (ship ? 0.16 : 0.5) * (1 - go * 0.6);
         turn += Math.atan2(Math.sin(way - turn), Math.cos(way - turn)) * go;
         const coat = coats[Math.floor(f.luck * 97) % coats.length], extra = second[Math.floor(f.luck * 53) % second.length];
+        const inside = 1 - ease((Math.max(Math.abs(x) - 72, Math.abs(z) - 68)) / 8); // nothing leaves the painted part
+        if (inside <= 0) return;
         if (ship || craft) {
-          const sink = alive ? 0 : clamp(dead / 2.4), size = (ship ? GALLEY : BOAT) * (0.92 + f.luck * 0.16) * grow;
+          const sink = alive ? 0 : clamp(dead / 2.4), size = (ship ? GALLEY : BOAT) * (0.92 + f.luck * 0.16) * grow * inside;
           if (sink >= 1) return;
           const bob = wet ? Math.sin(clock * 0.9 + f.phase) * 0.035 : 0;
           add(b, x, (wet ? bob : heightAt(x, z)) - sink * 1.1, z, turn, size, { tilt: sink * 0.7 + (wet ? Math.sin(clock * 0.8 + f.phase) * 0.02 : 0), phase: t * 7 + f.jx, stride: wet ? go : 0, a: ship ? GREEN[i % 3] : coat, b: extra, extra: ship ? sailSet(t, x, z) : 0 });
@@ -222,7 +224,7 @@ export function create(canvas, army) {
         const down = alive ? 0 : ease(dead / 0.5), fade = alive ? 1 : 1 - ease((dead - 7) / 2);
         const afloat = wet && u.ferry, y = afloat ? 0.3 : Math.max(0, heightAt(x, z)) + (afloat ? 0 : onWork(u, x, z));
         const tone = alive ? coat : coat.map((c, k) => c + (EARTH[k] - c) * 0.45);
-        add(b, x, y + down * 0.12, z, turn, TALL * (0.93 + f.luck * 0.14) * grow * fade, { tilt: down * (f.jx > 0 ? 1.45 : -1.45) - (alive ? go * 0.1 : 0), phase: t * 9 + f.phase, stride: alive && !afloat ? Math.max(go, pose.wild * 0.5) : 0, a: tone, b: extra });
+        add(b, x, y + down * 0.12, z, turn, TALL * (0.93 + f.luck * 0.14) * grow * inside * fade, { tilt: down * (f.jx > 0 ? 1.45 : -1.45) - (alive ? go * 0.1 : 0), phase: t * 9 + f.phase, stride: alive && !afloat ? Math.max(go, pose.wild * 0.5) : 0, a: tone, b: extra });
         if (afloat && i % 3 === 0) add(kit.skiff, x, 0, z, turn, 2 * grow, { phase: t * 5 + f.phase, stride: go });
         if (u.side === 'ottoman' && alive && (i === 2 || (i === (u.figures.length >> 1) && u.figures.length > 40))) add(i === 2 ? kit.redFlag : kit.sultanFlag, x + 0.3, y, z, 0.35, 3.1 * grow, { phase: f.phase });
         // Hand guns in the press of an assault.
