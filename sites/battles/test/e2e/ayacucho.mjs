@@ -76,10 +76,10 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   log('slider');
 
   // Names on and off.
-  await page.waitForTimeout(400);
+  await page.waitForFunction(() => document.querySelector('.tag:not([hidden])'), null, { timeout: 20000 });
   assert.ok(await page.locator('.tag:visible').count() > 0, 'names show');
   await page.uncheck('#names');
-  await page.waitForTimeout(400);
+  await page.waitForFunction(() => !document.querySelector('.tag:not([hidden])'), null, { timeout: 20000 });
   assert.equal(await page.locator('.tag:visible').count(), 0, 'names hide');
   await page.check('#names');
 

@@ -42,7 +42,9 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    - Helpers in `engine/timeline.js`: `poseAt(keys, t)`, `place(pose, u, v)`, `smooth`, `rng(seed)`.
 3. **Page entry**: `public/js/<slug>/main.js` calls
    `mountPlayer({ battle, art, shots, whole })` from `engine/player.js`. `shots` is one camera
-   `{ x, z, dist, yaw, pitch }` per chapter; `whole` is the opening view. It returns `{ seek(t), setPlaying(on), t, cam, army }`;
+   `{ x, z, dist, yaw, pitch }` per chapter; `whole` is the opening view.
+   Optional limits for the visitor's own zooming and tilting: `closest` (45), `farthest` (290), `lowest` (0.4) and
+   `highest` (1.5); pass smaller ones if your own shots go nearer or lower. It returns `{ seek(t), setPlaying(on), t, cam, army }`;
    Cannae puts that on `window.battle` so browser tests can jump to a moment.
 4. **Page and headline font**: `pages/<slug>.mjs` calls `page({ file: '<slug>/index.html', title, description, script,
    css: '/css/<slug>.css', preload: '/fonts/<file>.woff2', main })`. The markup must keep the ids the player wires:
@@ -77,30 +79,44 @@ Files: `engine/timeline.js` (style-free, tested), `engine/camera.js`, `engine/gl
 - `test/e2e/play.mjs` plays the whole battle in Chromium with every control and saves screenshots. It needs
   `PW_DIR=<folder with playwright>`; `QUICK=1` skips the full play.
 
-## Half done (from the first handoff; being worked through)
-- Root `npm test`: 472 tests, 458 passed, 5 failed on the last full run. After that run I added the credits note and
-  favicon-dark.svg (not re-run). Still expected to fail:
-  - design-standard: own-font and site-spacing in site.css (Cinzel and Literata break the one-font rule; the owner's
-    newer "own fonts per site" answer needs that rule and its check updated, with a ledger entry. Don't just list it as known).
-  - footer-pin: not diagnosed; probably the same page layout on short pages.
-- `npm run precheck`, CI, Impeccable and the site checklist have not been run. No DESIGN.md, README, service worker,
-  security headers, hub listing or hosts entry yet. docs/requirements.json not updated.
-- Browser: only stepped through with Next in headless Brave on the Mac, no console errors. Not yet done: a full play from
-  start to end, the slider, speed, drag, zoom and keyboard, phone widths, dark mode, reduced motion, the home and help pages
-  (public/cannae.jpg has not been looked at), frame rate, Safari, a real phone.
-- No private preview published yet.
+## The home page and the shared tables (2026-12-22)
+- `battles.mjs` holds `BATTLES` (one line per battle; a battle's thread flips `ready` and sets `art` on its own line only)
+  and the tables the home page owns: `ERAS`, `REGIONS` (a box of west, north, east, south in degrees), `WHERE` (each battle's
+  age, place, longitude and latitude, and which side of its dot the name sits) and `PIECES` (the short "how it worked" pieces).
+- `pages/site.mjs` builds the home page, the help page and the 404 from those tables. `public/js/home.js` runs the filters,
+  moves the map and starts the live picture; `public/css/home.css` styles it.
+- The live picture is Cannae's mosaic at the opening moment, drawn by the same engine and art file as the battle page.
+  `public/cannae.jpg` is the still under it (shown first, and alone under reduced motion or without WebGL2).
+  Remake it with `test/e2e/hero.mjs` after the mosaic changes.
+- The map: `scripts/build-map.mjs` turns Natural Earth's 110m land file into one SVG path in `map-data.mjs`
+  (cut at 30 degrees west, 72 north to 58 south, 1000 by 361). Rerun it only to change the cut or the detail.
+- `test/home.test.mjs` checks the tables against each other and the built page.
+
+## State (2026-12-22)
+Done on this branch: the shared player, Cannae's page with its history rechecked against Polybius and Livy, the home
+page, README and DESIGN.md, the repo's quick checks, and a play-through script that uses every control.
+
+Still open:
+- No `wrangler.jsonc`, service worker, security headers, hub listing or hosts entry. All wait on the owner choosing a
+  name and address. Until then a merge deploys nothing.
+- Not checked: Safari, a real phone, frame rate on real hardware (the cloud has no graphics card).
+- The two "how it worked" pieces (legion, trebuchet) are listed on the home page as planned; neither is built.
+- Livy 22.52 (his count of the dead) was read through secondary sources that quote it, not directly.
 
 ## Ideas for polish
-- At the encirclement the rotated African lines read as separate bars; the AUFIDUS lettering sits under the river bank in
-  some views; names can cover figures on narrow screens.
+- On a phone the opening shows eight name tags over a small field.
+- At the encirclement the turned African lines read as separate bars.
 
 ## Research (checked 2026-12-21)
 - Polybius 3.107-118: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html
   80,000 foot, ~6,000 horse against 40,000 and 10,000. Romans face south, Paullus on the right by the river, Varro on the
   left, Atilius and Servilius centre; Hasdrubal left, Hanno right, Hannibal and Mago centre. About 70,000 foot dead,
   10,000 prisoners, 3,000 escaped; Hannibal lost about 5,700.
-- Livy 22 (excerpted): https://www.johndclare.net/AncientHistory/Hannibal_Sources6.html  48,200 dead; Hannibal about 8,000.
-  "Maharbal on the right" is from memory of Livy 22.46: verify it.
+- Livy 22 (excerpted): https://www.johndclare.net/AncientHistory/Hannibal_Sources6.html  45,500 foot and 2,700 horse dead;
+  Hannibal about 8,000. Livy 22.46 (Perseus) puts Maharbal on the right where Polybius has Hanno, and names only
+  Servilius in the centre. The wind and dust are in Livy only. Varro got away with 70 horsemen (Polybius) or 50 (Livy).
+- Date: 2 August by the Roman calendar of the time, perhaps about 1 July by the sun (Derow, in Fronda 2010).
+  Site: the right bank is the majority view; De Sanctis and Delbrück argued for the left bank.
 - https://www.britannica.com/event/Battle-of-Cannae and https://warhistory.org/article/cannae-216-bc (site disputed;
   Connolly and Goldsworthy put the fight on the right bank). Also https://qart-hadasht.org/sourcecomparisons/cannae/
 - Mosaic dating: https://www.getty.edu/publications/romanmosaics/catalogue/italy/ and
