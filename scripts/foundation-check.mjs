@@ -161,11 +161,22 @@ export function isSharedChrome(el, app = '') {
   return false;
 }
 
-export function chromeMarkup(file, text, app = '') {
+// A site listed in site-identity.json with "chrome": "own" draws its own bar and footer, but must keep what they do.
+export const ownChrome = (app, root = ROOT) => {
+  const f = join(root, 'scripts/site-identity.json');
+  return existsSync(f) && JSON.parse(readFileSync(f, 'utf8')).sites?.[app]?.chrome === 'own';
+};
+export function isOwnChrome(el) {
+  if (el.startsWith('<header class="nk-top">')) return el.includes('data-theme-toggle') && el.includes('href="/help/"');
+  if (el.startsWith('<footer class="nk-foot">')) return /\/credits\/#[a-z-]+"[^>]*>Credits</.test(el) && el.includes('>Made by hatethespurs<');
+  return false;
+}
+
+export function chromeMarkup(file, text, app = '', own = false) {
   if (!/\.(html|js|mjs|ts)$/.test(file)) return 0;
   let n = 0;
   if (file.endsWith('.html')) {
-    for (const m of text.matchAll(/<(header|footer)\b[\s\S]*?<\/\1>/gi)) if (!isSharedChrome(m[0], app)) n++;
+    for (const m of text.matchAll(/<(header|footer)\b[\s\S]*?<\/\1>/gi)) if (!isSharedChrome(m[0], app) && !(own && isOwnChrome(m[0]))) n++;
     return n;
   }
   // Scripts and server templates: a header or footer written as a string. The chrome modules' own output is fine.
@@ -223,7 +234,7 @@ function walk(dir, out = []) {
 }
 
 // public/vendor/ holds third-party libraries shipped as they are (MapLibre); they are not checked against our type or control rules.
-const KIT_COPY = /^(public\/)?(family\.css|signature\.css|ds\/|rooms\/|vendor\/|fonts\/|js\/home\.js|js\/play\.js)/;
+const KIT_COPY = /^(public\/)?(family\.css|signature\.css|table\.css|ds\/|rooms\/|vendor\/|fonts\/|js\/home\.js|js\/play\.js)/;
 
 // Every foundation violation in one app, as [{ app, rule, note: file }] (one entry per file and rule).
 export function scanFoundation(app, root = ROOT) {
@@ -238,7 +249,7 @@ export function scanFoundation(app, root = ROOT) {
       if (KIT_COPY.test(note.replace(/^public\//, ''))) continue;
       const text = readFileSync(f, 'utf8');
       if (d === 'public' && /\.js$/.test(f)) js.push({ rel, text });
-      const counts = { ...fontSizes(note, text), ...controls(note, text), 'chrome-markup': (d === 'public' || note.endsWith('.html')) ? chromeMarkup(note, text, app) : 0 };
+      const counts = { ...fontSizes(note, text), ...controls(note, text), 'chrome-markup': (d === 'public' || note.endsWith('.html')) ? chromeMarkup(note, text, app, ownChrome(app, root)) : 0 };
       for (const [rule, n] of Object.entries(counts)) if (n > 0) out.push({ app, rule, note });
     }
   }

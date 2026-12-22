@@ -17,43 +17,46 @@ test('the built page links every site over https on the main domain', () => {
   for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/[a-z0-9-]+\.hatethespurs\.com\/(credits\/#[a-z-]+)?$/);
 });
 
-test('the page lists every site once, in file order, with only the shared scripts plus pick.js', () => {
-  const links = [...html.matchAll(/class="card nk-tap" href="([^"]+)"/g)].map((m) => m[1]);
+const sections = () => [...html.matchAll(/<section class="site site--([a-z]+)"[\s\S]*?<\/section>/g)];
+
+test('the page lists every site once, in file order, with only the shared scripts plus pick.js and the stage', () => {
+  const links = [...html.matchAll(/<a class="go" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, sites.map((s) => `https://${s.host}.hatethespurs.com/`));
-  // The shared light/dark script and the hidden 'coyg' egg module (the one footer script every site carries) are the only scripts.
-  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>|<script src="\/pick\.js" defer><\/script>/g, ''), /<script/);
+  assert.deepEqual(sections().map((m) => m[1]), sites.map((s) => s.host));
+  // Besides the light/dark script and the footer egg: pick.js, and the small loader that fetches the 3D scene.
+  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>|<script src="\/pick\.js" defer><\/script>|<script type="module" src="\/stage\.js"><\/script>/g, ''), /<script/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
 });
 
-test('every card leads with a banner redrawn from its site, built from that site\'s data, small and with no inline style', () => {
-  const banners = [...html.matchAll(/<span class="card__banner">(<svg class="banner__svg" viewBox="0 0 400 250" aria-hidden="true" focusable="false">[\s\S]*?<\/svg>)<\/span>/g)].map((m) => m[1]);
-  assert.equal(banners.length, sites.length, 'one banner per site');
-  for (const b of banners) {
-    assert.ok(b.length > 400, 'banner is drawn, not an empty frame');
-    assert.ok(b.length < 4000, `banner is small (${b.length} bytes)`);
-    assert.doesNotMatch(b, /style=|<script|<image|NaN|undefined/);
+test('every site has its own picture with words for it, so the page works without the 3D scene', () => {
+  for (const [body, host] of sections()) {
+    const img = body.match(/<img class="site__art" src="\/(art\/[a-z]+\.webp)" width="1200" height="900" alt="([^"]{20,})"/);
+    assert.ok(img, host);
+    assert.ok(fs.statSync(`public/${img[1]}`).size < 200_000, `${img[1]} is small enough to load on a phone`);
   }
-  assert.doesNotMatch(html, /\/previews\//, 'no screenshot previews left');
-  const all = banners.join('');
-  assert.match(all, /Where the \d+ promises stand/, 'Policy Receipts scorecard');
-  assert.match(all, /Times Sq-42 St/, 'NYC Trains station card');
-  assert.match(all, /Step by step/, 'Reelmap steps');
-  assert.match(all, / - User manual \(EN\)\.pdf/, 'Manuals file name');
-  assert.match(all, /\d+ plant types/, 'Power intro');
-  assert.match(all, />Mafia<\/text>/, 'Game Night covers (names wrap onto two lines)');
+  assert.doesNotMatch(html, /style=/, 'no inline styles under the content security policy');
 });
 
-test('every card carries one fact line, read from the site data where it can be, never NaN or undefined', () => {
-  const facts = [...html.matchAll(/<span class="card__fact">([^<]+)<\/span>/g)].map((m) => m[1]);
+test('the 3D scene is fetched only where it can be shown and motion is welcome, and its licences ship with it', () => {
+  const loader = fs.readFileSync('public/stage.js', 'utf8');
+  assert.match(loader, /prefers-reduced-motion: reduce/);
+  assert.match(loader, /webgl2/);
+  assert.match(loader, /import\('\.\/stage-3d\.js'\)/);
+  assert.doesNotMatch(html, /stage-3d/, 'no page asks for the scene up front');
+  assert.match(fs.readFileSync('public/stage-LICENSES.txt', 'utf8'), /three[\s\S]*MIT/i);
+});
+
+test('every site carries one fact line, read from the site data where it can be, never NaN or undefined', () => {
+  const facts = [...html.matchAll(/<p class="site__fact">([^<]+)<\/p>/g)].map((m) => m[1]);
   assert.equal(facts.length, sites.filter((s) => s.fact).length, 'one fact line per site that has a fallback fact');
   for (const f of facts) assert.doesNotMatch(f, /NaN|undefined|Invalid/);
   assert.ok(facts.some((f) => /^\d[\d,]* stations/.test(f)), 'NYC Trains station count');
   assert.ok(facts.some((f) => /^\d+ games/.test(f)), 'Game Night game count');
 });
 
-// The banners are inline SVG (about 12 KB raw), which replaced about 60 KB of preview images, so the page has no
-// images at all; the budget counts them with the HTML and holds the whole first view to under 10 KB on the wire.
-test('the page weighs little: HTML (banners included), site CSS and pick.js under 32 KB raw and 10 KB gzipped', async () => {
+// The budget is for the words and layout. The pictures load lazily after the first, and the 3D scene is a separate
+// download that only capable screens ask for.
+test('the page weighs little: HTML, site CSS and pick.js under 32 KB raw and 10 KB gzipped', async () => {
   const { gzipSync } = await import('node:zlib');
   const all = html + fs.readFileSync('public/site.css', 'utf8') + fs.readFileSync('public/pick.js', 'utf8');
   const kb = Buffer.byteLength(all) / 1024;
@@ -67,10 +70,9 @@ test('the page is up to date with data/sites.json and credits the alias', () => 
   assert.match(html, /Hate the Spurs/);
 });
 
-test('one hero card holds the brand, and each site name is a heading', () => {
-  assert.equal((html.match(/class="hero"/g) || []).length, 1);
-  assert.match(html, /<h1 class="hero__title">Hate the Spurs<\/h1>/);
-  assert.equal((html.match(/<h3 class="card__name">/g) || []).length, sites.length);
+test('the masthead holds the brand, and each site name is a heading', () => {
+  assert.match(html, /<h1 class="mast"><a class="nk-top__brand" href="\/"><span class="nk-top__name">Hate the Spurs<\/span><\/a><\/h1>/);
+  assert.equal((html.match(/<h2 class="site__name"/g) || []).length, sites.length);
 });
 
 test('the not-found page is the shared one: a button home and every site, so a lost visitor is one tap from any of them', () => {
@@ -94,11 +96,8 @@ test('the credits page has one section per site in docs/credits.json, and each s
   assert.match(html, /href="https:\/\/sites\.hatethespurs\.com\/credits\/#sites-hub"/);
 });
 
-test('each card has an index number and the family tap states, and the page has a pick button', () => {
-  sites.forEach((s, i) => assert.ok(html.includes(`<span class="card__no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`), `${s.host}: number`));
-  assert.equal((html.match(/class="card nk-tap"/g) || []).length, sites.length);
-  assert.equal((html.match(/class="card__desc"/g) || []).length, sites.length);
-  assert.match(html, /<button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>/);
+test('the page has a pick button that stays hidden without JavaScript', () => {
+  assert.match(html, /<button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>/);
   assert.ok(fs.statSync('public/pick.js').size < 2000);
 });
 

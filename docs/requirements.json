@@ -1269,6 +1269,24 @@
       "check": "sites/power/test/how-index.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-143",
+      "rule": "Sites get better headers, footers and pages of their own, with fewer boxes; a site listed in scripts/site-identity.json draws its own top bar and footer",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "scripts/foundation-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-144",
+      "rule": "Games stay one family with a new shared look that is not boxy: the table look (packages/game-kit/table.css) is opt-in per game until approved",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "packages/game-kit/table.css",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
