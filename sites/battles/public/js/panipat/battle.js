@@ -50,9 +50,9 @@ export const UNITS = [
 
   // --- Sultan Ibrahim ----------------------------------------------------------------------------------------
   // Babur says elephants came with the army; that they led it is the usual reading, not his words.
-  { id: 'elephants', side: 'lodi', kind: 'elephant', figures: 24, label: 'Elephants', tag: [-16, 3], keys: [
-    { t: 0, x: 0, z: 40, w: 56, d: 3 }, { t: 12 }, { t: 28, x: -6, z: 0, w: 50 }, { t: 34, z: 2, wild: 0.3 }, { t: 46, z: 4, w: 44, wild: 0.6 },
-    { t: 60, x: -3, z: 7, w: 34, d: 5, wild: 1, alive: 0.96 }, { t: 76, z: 10, w: 26, alive: 0.9 }, { t: 100, z: 11, w: 30, wild: 0.6 } ] },
+  { id: 'elephants', side: 'lodi', kind: 'elephant', figures: 16, label: 'Elephants', tag: [-16, 3], keys: [
+    { t: 0, x: 0, z: 40, w: 56, d: 6 }, { t: 12 }, { t: 28, x: -6, z: 0, w: 50 }, { t: 34, z: 2, wild: 0.3 }, { t: 46, z: 4, w: 44, wild: 0.6 },
+    { t: 60, x: -3, z: 7, w: 34, d: 6, wild: 1, alive: 0.96 }, { t: 76, z: 10, w: 26, alive: 0.9 }, { t: 100, z: 11, w: 30, wild: 0.6 } ] },
   { id: 'lodiVan', side: 'lodi', kind: 'afghan', figures: 110, keys: [
     { t: 0, x: 0, z: 47, w: 58, d: 8 }, { t: 12 }, { t: 28, x: -6, z: 8, w: 52 }, { t: 42, z: 9, w: 48, d: 9, wild: 0.4 },
     { t: 58, x: -3, z: 12, w: 38, d: 10, wild: 0.8, alive: 0.9 }, { t: 76, z: 14, w: 28, d: 11, wild: 1, alive: 0.66 },

@@ -173,12 +173,15 @@ function footman(c, { coat, sash = P.gold, legs = P.white, bare, does, hatColour
 // 140 by 150 units, ground at 146. `rank`: war (two fighting men in the howdah) or royal (the Sultan under a canopy).
 function elephant(c, { cloth = P.vermilion, step = 0, rank = 'war' }) {
   const y = 30, g = P.hideGrey, far = P.hideDark;
-  const leg = (x, lift, fill) => { limb(c, [[x, 92 + y], [x + lift * 0.6, 106 + y - lift], [x + lift * 0.2, 114 + y - lift]], 5.4, 5, fill, 0.7); };
-  leg(40 + step * 3, step > 0 ? 3 : 0, far); leg(92 - step * 3, step < 0 ? 3 : 0, far);
+  const leg = (x, lift, fill) => {
+    limb(c, [[x, 74 + y], [x + lift * 0.5, 96 + y - lift * 0.4], [x + lift * 0.9, 111 + y - lift]], 6.2, 5.2, fill, 0.8);
+    shape(c, `M${x + lift * 0.9 - 6.4} ${116 + y - lift} L${x + lift * 0.9 - 5.6} ${109 + y - lift} L${x + lift * 0.9 + 5.6} ${109 + y - lift} L${x + lift * 0.9 + 6.8} ${116 + y - lift} Z`, fill, 0.8);
+    for (const d of [-3, 0.4, 3.8]) stroke(c, `M${x + lift * 0.9 + d} ${115.6 + y - lift} c0.6 -2 2 -2 2.4 0`, '#d9d2c2', 0.8);
+  };
+  leg(41 + step * 3, step > 0 ? 3 : 0, far); leg(92 - step * 3, step < 0 ? 3 : 0, far);
   limb(c, [[21, 50 + y], [16, 64 + y], [17, 82 + y]], 1.5, 0.8, g); dot(c, 17, 84 + y, 1.6, '#2b2622');
   c.beginPath(); c.ellipse(60, 60 + y, 40, 27, 0, 0, 7); c.fillStyle = g; c.fill(); c.lineWidth = 0.9; c.strokeStyle = INK; c.stroke();
-  leg(31 - step * 3, step < 0 ? 3 : 0, g); leg(84 + step * 3, step > 0 ? 3 : 0, g);
-  for (const x of [31 - step * 3, 84 + step * 3]) stroke(c, `M${x - 5} ${109 + y} L${x + 5} ${109 + y}`, P.gilt, 1.2);
+  leg(31 - step * 3, step < 0 ? 3 : 0, g); leg(83 + step * 3, step > 0 ? 3 : 0, g);
   // Head, trunk and tusk.
   limb(c, curve([108, 52 + y], [121, 60 + y], [121, 82 + y], [116, 94 + y]).concat(curve([116, 94 + y], [114, 101 + y], [120, 104 + y], [125, 98 + y], 8)), 8, 2.6, g, 0.8);
   dot(c, 99, 49 + y, 15.4, g, 0.9);
