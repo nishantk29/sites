@@ -1,0 +1,13 @@
+/* Adwa: Abyssinica SIL, drawn from the hand of Ethiopian manuscript scribes, for the battle's name, its headings
+   and every word in Amharic. It has one weight, so headings are not made bold. */
+@font-face { font-family: 'Abyssinica SIL'; src: url(/fonts/abyssinica-sil-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2010-2027; }
+@font-face { font-family: 'Abyssinica SIL'; src: url(/fonts/abyssinica-sil-ethiopic-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F; }
+:root { --battle-font: 'Abyssinica SIL', Literata, serif; }
+.battle h1, .battle h2 { font-weight: 400; word-spacing: -0.14em; }
+.battle h1 span, .am { font-family: 'Abyssinica SIL', serif; }
+.battle h1 span { margin-left: var(--s3); font-size: 28px; letter-spacing: 0; }
+.stage { background: #1c1713; }
+.tag { border-left-color: #2f7a45; }
+.tag--italy { border-left-color: #27508f; }
+.k--shamma { background: #f4ecd8; } .k--khaki { background: #cdb98a; } .k--tarbush { background: #b8291f; }
+@media (min-width: 900px) and (min-height: 560px) { .theatre .chapter { border-top-color: #2f7a45; } }

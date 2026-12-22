@@ -1,0 +1,14 @@
+/* Ayacucho: Ibarra Real Nova, a revival of the type cut in Madrid in the 1770s for Joaquín Ibarra's press, the kind
+   of letter that Spanish American printers still set proclamations in during the 1820s. Used for the battle's name
+   and headings, and for the names cut into the stone. */
+@font-face { font-family: 'Ibarra Real Nova'; src: url(/fonts/ibarra-real-nova-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Ibarra Real Nova'; src: url(/fonts/ibarra-real-nova-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
+:root { --battle-font: 'Ibarra Real Nova', Georgia, serif; }
+.stage { background: #120e0c; }
+.tag { background: #f3ede2; border-left-color: #27407d; }
+.tag--royalist { border-left-color: #9a2d29; }
+.k--blue { background: #27407d; } .k--carmine { background: #9a2d29; } .k--stone { background: #f1e9db; }
+@media (min-width: 900px) and (min-height: 560px) {
+  .theatre .title h1 { letter-spacing: 0.01em; }
+  .theatre .chapter { border-top-color: #b8892f; background: #f3ede2; }
+}
