@@ -1,6 +1,6 @@
-# Gettysburg: working notes (paused 2026-12-21, about 11 PM ET)
+# Gettysburg: working notes
 
-State: first draft of the code, only syntax-checked. It has never been run or looked at in a browser.
+State: finished scene, in review.
 
 ## Chosen
 - Art: a hand-coloured lithograph, made in the same year as the battle. Models: Currier & Ives, 1863, and John Bachelder's
@@ -15,13 +15,12 @@ State: first draft of the code, only syntax-checked. It has never been run or lo
 - `public/css/gettysburg.css`. `tools/gettysburg-*.py` rebuild relief.js and ways.js: run elevation, ways, bake (they use /tmp/w).
 - Woods, orchards and farm lots are from memory and simplified. Hill, road and landmark positions were checked against elevation data.
 
-## Next steps
-1. Write `pages/gettysburg.mjs` (copy Cannae's block; add `<p class="hour" id="hour"></p>` inside the stage), then `node pages.mjs`.
-2. Run it in Chromium. Fix the art, then the ten camera shots, then the unit positions, looking at each chapter at phone and laptop size.
-3. Set `ready: true` on the Gettysburg line of `battles.mjs`. In `app.json` add Besley (OFL) and OpenStreetMap (ODbL 1.0, `ways.js`).
-4. Write `test/gettysburg.test.mjs`: units on the map or waiting at z 900, key turns, losses, hills in the right order of height.
-5. Play the whole battle with every control, reduced motion, dark mode, no WebGL. Screenshots of opening, turning point and end.
-6. Open the draft pull request against `claude/project-thread-28cn2n` (none is open yet).
+## Checking it
+- `npm test` runs `test/gettysburg.test.mjs`: positions, key turns, order of the hills, share of each army lost.
+- `PW_DIR=<folder with playwright> node test/e2e/gettysburg.mjs [folder] [light|dark] [laptop|phone]` plays the battle with every control,
+  then checks reduced motion and a browser without WebGL. Without a graphics card the full play takes many minutes; `QUICK=1` skips it.
+- The design detector reports two things on this page, as on Cannae's: the note for browsers without WebGL (hidden otherwise, light text when
+  shown) and the canvas filling its frame. Neither is visible as a problem.
 
 ## Sources (checked 2026-12-21)
 - Strength and losses by division: https://gettysburg.stonesentinels.com/battle-of-gettysburg-facts/strength-casualties-usa and
@@ -40,6 +39,8 @@ State: first draft of the code, only syntax-checked. It has never been run or lo
 - Ground: https://irma.nps.gov/DataStore/FileSource/Get/661529?filename=gett-eise_gri_rpt_body_print.pdf
 - Art: https://www.metmuseum.org/art/collection/search/420770 , https://www.loc.gov/item/2007630422 , https://www.nps.gov/gett/learn/historyculture/cyclorama.htm
 - Type: https://rrk.finearts.utexas.edu/woodtype/antique
-- Still to source: "Eleven slaveholding states", Lee leaving on the night of 4 July, and the hour of each move in `battle.js`.
+- Eleven states seceded: https://www.nps.gov/gett/learn/historyculture/gettysburg-overview.htm . Lee left on the night of 4 July:
+  https://www.britannica.com/event/Battle-of-Gettysburg . Hours: https://gettysburg.stonesentinels.com/timeline-battle-july-3 and the borough's page.
+- NPS pages disagree on whether Brian sold his farm in 1868 or 1869, so the page says "several more years".
 
 Not shown: the cavalry fight about three miles east, and Stuart's men.
