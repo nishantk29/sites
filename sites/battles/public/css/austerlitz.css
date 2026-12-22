@@ -12,7 +12,7 @@
 .is-flat #hour { display: none; }
 @media (min-width: 900px) and (min-height: 560px) {
   #hour { font-size: 28px; }
-  .is-flat .flat-note { margin: var(--s4) 0 0 min(34em, 45vw); }
+  .is-flat .flat-note { position: absolute; top: 0; right: 0; width: 50%; }
   .prose__side td, .prose__side th { white-space: normal; }
   .theatre .title { background: rgb(247 240 224 / 0.93); color: var(--ink-brown); }
   .theatre .chapter { background: rgb(247 240 224 / 0.96); color: var(--ink-brown); border-top: 2px solid var(--ink-brown); }
