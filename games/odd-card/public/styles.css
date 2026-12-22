@@ -17,15 +17,14 @@
   --bg:var(--f-bg);
   --ease-pop:cubic-bezier(.2,.8,.2,1);
   --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px); /* landscape safe areas (viewport-fit=cover) */
-  --page-max:560px; --centre-gap:max(0px,calc((100vw - var(--page-max)) / 2)); /* a centred column already sits this far from each edge */
+  --page-max:clamp(560px,calc((100vw - 759px) * 999),720px); /* 560px on phones, 720px from 760px up: one centred column that uses the room */
+  --centre-gap:max(0px,calc((100vw - var(--page-max)) / 2)); /* a centred column already sits this far from each edge */
   --inset-l:max(0px,calc(var(--safe-l) - var(--centre-gap))); --inset-r:max(0px,calc(var(--safe-r) - var(--centre-gap))); /* only the part of the inset the centring doesn't clear */
   --margin:16px; --pad-l:calc(var(--margin) + var(--inset-l)); --pad-r:calc(var(--margin) + var(--inset-r));
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --f-bg:#0B0B0D;--f-ink:#FFF7E6;--f-line:rgba(255,247,230,.5);--f-danger:#F26B66;--dim:#CFC9B8;--well:rgba(255,247,230,.08)}}
 :root[data-theme="dark"]{--f-bg:#0B0B0D;--f-ink:#FFF7E6;--f-line:rgba(255,247,230,.5);--f-danger:#F26B66;--dim:#CFC9B8;--well:rgba(255,247,230,.08)}
-/* wider screens: one centred column that uses the room (phones keep the 16px gutter) */
-@media (min-width:760px){:root{--page-max:720px}}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);color:var(--f-ink);font-family:var(--f-ui-font);color-scheme:light dark;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{min-height:100dvh;background:var(--bg);overflow-x:clip}

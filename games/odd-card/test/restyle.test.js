@@ -115,7 +115,12 @@ test('no gradients anywhere in the game styles (flat look)', () => {
 });
 
 test('desktop: one centred column on tablets and laptops', () => {
-  assert.match(CSS, /@media \(min-width:760px\)\{:root\{--page-max:720px\}\}/);
+  // one value for every width: clamp(min, calc((100vw - from) * steep), max) is min below `from` + 1px and max from there up
+  const m = /--page-max:clamp\((\d+)px,calc\(\(100vw - (\d+)px\) \* (\d+)\),(\d+)px\)/.exec(CSS);
+  assert.ok(m, '--page-max is the clamp');
+  const [min, from, steep, max] = m.slice(1).map(Number);
+  const width = (vw) => Math.max(min, Math.min((vw - from) * steep, max));
+  assert.deepEqual([320, 390, 759, 760, 1024, 1920].map(width), [560, 560, 560, 720, 720, 720]);
 });
 
 test('service worker: the precache lists the kit font and stylesheet, and its VERSION matches the files', () => {

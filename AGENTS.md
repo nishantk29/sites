@@ -37,7 +37,9 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Sites use `packages/nk-design-system` tokens (`var(--ink)`, `var(--s6)` and so on), not raw values.
 - Every site page uses the one shared top bar and footer from `packages/nk-design-system/chrome` (rules in `docs/design-standard.md`, "Sites"). Change them there, run `npm run sync-ds`, commit the copies. `npm test` fails if a copy drifts or a site page has its own header or footer.
 - Each page has one accent and one primary button. Buttons come in three looks only: filled primary, outlined secondary, red-outlined danger. Labels are sentence case, never all caps.
-- Type: Geist everywhere, games and sites. The one exception is the shared footer's "Made by hatethespurs" sign-off in Instrument Serif (Nishant, 2026-12-10). Don't add another face. Every control inherits the page font.
+- Type, games: Geist everywhere. The one exception is the shared footer's "Made by hatethespurs" sign-off in Instrument Serif (Nishant, 2026-12-10). Don't add another face.
+- Type and colour, sites: each site may have its own faces and palette (Nishant, 2026-12-21; `scripts/design-scope.json` lists what applies to games only). Ship the font files with the site; never load them from Google. Contrast, light and dark, and tap sizes still apply.
+- Every control inherits the page font.
 - No gradients on content, no pill badges, no emoji as UI, no equal card grids for stats.
 - One standout moment per page (one animated hero or one interactive background), not several.
 - Motion is short, uses one ease, and turns off under reduced motion.

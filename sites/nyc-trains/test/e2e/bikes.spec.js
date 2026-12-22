@@ -134,3 +134,15 @@ for (const width of [1000, 1280, 1680]) {
     expect(p.y).toBeGreaterThanOrEqual(after.y + after.height);
   });
 }
+
+test('on a phone on its side every map button is whole, inside the map', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto('/#map');
+  await ready(page);
+  const m = await page.locator('#map-stage').boundingBox(), live = await page.getByTestId('map-live').boundingBox();
+  for (const id of ['map-3d', 'zoom-in', 'zoom-out', 'zoom-fit']) {
+    const b = await page.locator(`#${id}`).boundingBox();
+    expect(b.y + b.height, id).toBeLessThanOrEqual(m.y + m.height);
+    expect(b.x, id).toBeGreaterThanOrEqual(live.x + live.width);
+  }
+});
