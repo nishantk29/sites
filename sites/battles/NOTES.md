@@ -54,6 +54,9 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    `.controls`) and then `<div class="prose">`. `site.css` lays the theatre out: the picture fills the first screen
    edge to edge; from 900px wide the title and the telling sit over its left side on plates and the picture slides
    right from under them (`--picture-shift` on `.stage`, read by the player); on a phone they sit above and below.
+   A phone on its side gets two panes: the picture on the left, the words and buttons in a column on the right.
+   The canvas is `touch-action: pan-y`, so a swipe up or down the picture scrolls the page and a swipe across turns it;
+   a renderer of your own on the same canvas gets this for free, so do not set `touch-action: none`.
    `public/css/<slug>.css` declares the headline `@font-face` and sets `:root { --battle-font: ...; }`; it may also
    restyle `.stage`, `.tag` and `.k` swatches for the battle. Literata stays the reading font everywhere.
    Font files go in `public/fonts/` with their licence text, and a credit in `app.json`.

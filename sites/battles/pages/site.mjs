@@ -77,7 +77,7 @@ page({
 <h2>How do I watch a battle?</h2>
 <p>Press <b>Play the battle</b>. <b>Back</b> and <b>Next</b> jump between the stages, and the slider takes you to any moment.</p>
 <h2>How do I look around?</h2>
-<p>Drag the picture to turn it. Pinch, or use <b>Closer</b> and <b>Farther</b>. With a keyboard, click the picture and use the arrow keys, plus, minus and the space bar. <b>Follow the action</b> hands the view back.</p>
+<p>Drag the picture to turn and tip it. On a phone, swipe across it; a swipe up or down scrolls the page as usual. To zoom, pinch or use <b>Closer</b> and <b>Farther</b>. With a keyboard, click the picture and use the arrow keys, plus, minus and the space bar. <b>Follow the action</b> hands the view back.</p>
 <h2>Is this exactly what happened?</h2>
 <p>No. The order of events comes from ancient and modern historians, but positions and timing are estimates. Each battle page says what is disputed and lists its sources.</p>
 <h2>Is the art from the time?</h2>
