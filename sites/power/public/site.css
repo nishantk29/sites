@@ -79,7 +79,15 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 @media (min-width:600px){.onward{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .onward li{display:grid;min-width:0;background:var(--tint)}
 .onward a{display:grid;gap:var(--s1);align-content:start;padding:var(--s5) var(--margin) var(--s7);color:var(--ink);text-decoration:none}
-@media (min-width:600px){.onward a{padding-inline:var(--s7)}}
+/* Side by side, the two sit in the same column as the header and footer, and only their colour runs on to the edges. */
+@media (min-width:600px){
+  .onward{padding-inline:var(--side)}
+  .onward li{box-shadow:0 0 0 100vmax var(--tint)}
+  .onward li:first-child{clip-path:inset(0 0 0 -100vmax)}
+  .onward li:last-child{clip-path:inset(0 -100vmax 0 0)}
+  .onward li:first-child a{padding-inline:var(--s3) var(--s6)}
+  .onward li:last-child a{padding-inline:var(--s6) var(--s3)}
+}
 .onward a:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
 .onward picture{order:-1;display:block}
 .onward img{display:block;width:100%;height:clamp(13rem,34vw,22rem);object-fit:contain}
@@ -283,7 +291,13 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .cards>li{display:grid;min-width:0}
 .card{color:var(--ink);text-decoration:none}
 .card--how{display:grid;gap:var(--s2);align-content:start;background:var(--tint);padding:var(--s5) var(--margin) var(--s7)}
-@media (min-width:740px){.card--how{padding-inline:var(--s7)}}
+@media (min-width:740px){
+  .cards{padding-inline:var(--side)}
+  .cards .card--how{box-shadow:0 0 0 100vmax var(--tint)}
+  .cards>li:nth-child(odd) .card--how{clip-path:inset(0 0 0 -100vmax);padding-inline:0 var(--s6)}
+  .cards>li:nth-child(even) .card--how{padding-inline:var(--s6) 0;clip-path:inset(0 -100vmax 0 0)}
+  .cards>li:last-child:nth-child(odd) .card--how{clip-path:inset(0 -100vmax);padding-inline:0}
+}
 .card__pic{display:block;width:100%;height:clamp(13rem,34vw,24rem);object-fit:contain}
 .card__name{font-size:var(--fs-title2);line-height:var(--lh-title2)}
 .card__desc{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);text-wrap:pretty}
@@ -322,7 +336,7 @@ body[data-tint] .nk-top{background:var(--tint);color:#0f141b;--ink:#0f141b;--ink
 .nk-foot .nk-foot__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s5);padding-top:var(--s5);padding-bottom:var(--s7)}
 .nk-foot a{color:var(--on-brand)}
 .nk-foot .nk-foot__made{order:-1;flex-basis:100%;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:800}
-@media (min-width:740px){.nk-foot .nk-foot__made{font-size:var(--fs-display);line-height:var(--lh-display)}}
+@media (min-width:900px){.nk-foot .nk-foot__made{font-size:var(--fs-display);line-height:var(--lh-display)}}
 body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 
 /* pages run edge to edge, so colour can; words keep to the measure */
