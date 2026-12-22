@@ -117,3 +117,20 @@ for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1280, 800],
     await expect(page.getByText('Tap a station on the map')).toBeVisible();
   });
 }
+
+for (const width of [1000, 1280, 1680]) {
+  test(`on a laptop at ${width} the buttons and the key sit on the map, clear of each other`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/#map');
+    await ready(page);
+    const [m, ctl, key, zoom] = await Promise.all(['#map-stage', '#map-view .mapctl', '#map-view .maplegend', '#map-view .mapzoom'].map((q) => page.locator(q).boundingBox()));
+    for (const b of [ctl, key]) expect(b.x >= m.x && b.x + b.width <= m.x + m.width && b.y >= m.y && b.y + b.height <= m.y + m.height).toBe(true);
+    expect(ctl.x + ctl.width).toBeLessThanOrEqual(key.x);
+    expect(zoom.y + zoom.height).toBeLessThanOrEqual(key.y);
+    expect(m.height).toBeGreaterThan(500);
+    await page.getByTestId('map-lines').click();
+    await expect(page.getByTestId('line-pick')).toBeVisible();
+    const p = await page.getByTestId('line-pick').boundingBox(), after = await page.locator('#map-stage').boundingBox();
+    expect(p.y).toBeGreaterThanOrEqual(after.y + after.height);
+  });
+}
