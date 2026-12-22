@@ -876,16 +876,16 @@
      ]
     },
     {
-     "name": "Source Serif 4 (typeface for headings and prose)",
+     "name": "Archivo (typeface for headings; cut down to one width and the weights 500 to 800)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/adobe-fonts/source-serif",
+     "url": "https://github.com/Omnibus-Type/Archivo",
      "files": [
-      "public/fonts/source-serif-4-latin-wght.woff2",
-      "public/fonts/source-serif-4-OFL.txt"
+      "public/fonts/archivo-latin-wdth112-wght.woff2",
+      "public/fonts/archivo-OFL.txt"
      ]
     },
     {
-     "name": "IBM Plex Sans (typeface for tables, labels and inputs)",
+     "name": "IBM Plex Sans (typeface for text, tables, labels and inputs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/IBM/plex",
      "files": [

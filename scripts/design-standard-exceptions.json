@@ -13,7 +13,7 @@
     {
       "app": "sites/power",
       "rule": "own-font",
-      "reason": "Power keeps its own editorial type (Source Serif 4 for headings and prose, IBM Plex Sans for tables, labels and inputs; both SIL OFL, self-hosted). Owner direction 2026-12-21: sites do not share one design language; fonts match the site. Listed in scripts/site-identity.json."
+      "reason": "Power keeps its own editorial type (Archivo for headings, IBM Plex Sans for text, tables, labels and inputs; both SIL OFL, self-hosted). Owner direction 2026-12-21: sites do not share one design language; fonts match the site. Listed in scripts/site-identity.json."
     },
     {
       "app": "sites/power",

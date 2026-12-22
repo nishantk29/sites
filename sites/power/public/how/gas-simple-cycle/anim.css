@@ -37,7 +37,7 @@
 .gt-step__n{font-size:var(--fs-sub);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .gt-title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);text-wrap:balance}
 .gt-step h2{font-size:var(--fs-title2);line-height:var(--lh-title1)}
-.gt-step p:not(.gt-step__n){font-family:var(--font-display);font-size:var(--fs-lead);line-height:1.6;color:var(--ink);max-width:34rem;text-wrap:pretty}
+.gt-step p:not(.gt-step__n){font-family:var(--font);font-size:var(--fs-lead);line-height:1.6;color:var(--ink);max-width:34rem;text-wrap:pretty}
 .gt-step p.gt-hint{font-family:var(--font);font-size:var(--fs-sub);color:var(--ink-2)}
 .gt-term{display:inline;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px dotted var(--ink-2);border-radius:0;padding:0;cursor:pointer}
 .gt-nb{white-space:nowrap}

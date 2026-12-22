@@ -78,7 +78,7 @@ for (const w of [320, 390, 768, 1280, 1920]) {
           assert.equal(new Set(m.sections).size, 1, `${url} sections one gap apart, got ${m.sections}`);
           assert.ok(SCALE.includes(m.sections[0]), `${url} section gap ${m.sections[0]}px is not on the spacing scale`);
           if (m.figures !== null) assert.match(m.figures, /tabular-nums/, `${url} numbers`);
-          assert.match(m.font, /^"?Source Serif 4"?.*\| "?IBM Plex Sans/, `${url} typefaces`);
+          assert.match(m.font, /^"?Archivo"?.*\| "?IBM Plex Sans/, `${url} typefaces`);
           if (url !== '/cost/') continue;
           assert.equal(m.tables, 1, 'one sources table');
           assert.deepEqual(m.tabs, ['PJM:true', 'ERCOT:false']);
