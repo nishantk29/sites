@@ -35,6 +35,17 @@ test('automerge.yml waits for CI, needs the automerge label, skips drafts, and s
   assert.doesNotMatch(am, /CLOUDFLARE|wrangler/);
 });
 
+test('automerge.yml also merges when the label is added to a PR whose CI is already green, without checking out PR code', () => {
+  assert.match(am, /\n\s+pull_request_target:\n\s+types: \[labeled\]/);
+  assert.match(am, /github\.event\.label\.name == 'automerge'/);
+  // The label path re-uses the latest CI run for the PR's current head commit and requires it to be completed and green.
+  assert.match(am, /actions\/workflows\/ci\.yml\/runs\?head_sha=\$HEAD_SHA/);
+  assert.match(am, /"completed success"/);
+  assert.match(am, /--match-head-commit "\$HEAD_SHA"/);
+  // pull_request_target runs with write access: it must never check out or run the PR's code.
+  assert.doesNotMatch(am, /actions\/checkout/);
+});
+
 test('deploy-on-merge.yml live check retries an address that does not resolve yet instead of failing at once', () => {
   // GitHub runs steps with bash -e, so a bare curl that exits non-zero (6: host not found) would end the step on
   // the first try, before a newly attached address has had time to resolve.
