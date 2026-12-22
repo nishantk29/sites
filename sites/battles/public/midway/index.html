@@ -59,17 +59,17 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 </section>
 <div class="controls">
   <div class="controls__row">
-    <button type="button" class="nk-btn" id="prev">Back</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="prev">Back</button>
     <button type="button" class="nk-btn nk-btn--primary" id="play">Play the battle</button>
-    <button type="button" class="nk-btn" id="next">Next</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="next">Next</button>
   </div>
   <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="100" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
     <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
-    <button type="button" class="nk-btn" id="follow" aria-pressed="true">Follow the action</button>
-    <button type="button" class="nk-btn" id="closer">Closer</button>
-    <button type="button" class="nk-btn" id="farther">Farther</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="farther">Farther</button>
   </div>
 </div>
 </div>
