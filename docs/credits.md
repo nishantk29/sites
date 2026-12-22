@@ -464,7 +464,7 @@ Reused code, fonts and data:
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
-Manuals are the makers' own PDFs, linked or fetched from the makers' sites and not redistributed. The design-system copy in public/ds is first-party.
+Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party.
 
 ## NYC Trains
 
@@ -479,7 +479,7 @@ Reused code, fonts and data:
 - [pbf (protobuf decoder)](https://github.com/mapbox/pbf), BSD-3-Clause. Files: `src/lib/gtfs-realtime.gen.js`
 - [GTFS-realtime protocol (google/transit)](https://github.com/google/transit), Apache License 2.0. Files: `src/lib/gtfs-realtime.gen.js`
 - [MTA subway and LIRR GTFS and GTFS-realtime feeds (data)](https://api.mta.info), MTA data terms; redistributed as obtained, no MTA endorsement. Files: `public/data/routes.json`
-- [MTA subway and LIRR static GTFS, and the Port Authority PATH GTFS (RAPID/NationalRTAP, Mobility Database mdb-3696): station order for the line pages (data)](https://rrgtfsfeeds.s3.amazonaws.com), MTA and Port Authority open data terms; redistributed as obtained, no MTA or PANYNJ endorsement. Files: `public/data/lines.json`, `public/data/shapes.json`
+- [MTA subway and LIRR static GTFS, and the Port Authority PATH GTFS (RAPID/NationalRTAP, Mobility Database mdb-3696): station order for the line pages (data)](https://rrgtfsfeeds.s3.amazonaws.com), MTA and Port Authority open data terms; redistributed as obtained, no MTA or PANYNJ endorsement. Files: `public/data/lines.json`, `public/data/shapes.json`, `public/data/segments.json`
 - [PATH GTFS schedule via Mobility Database feed mdb-517 (data)](https://database.mobilitydata.org), To confirm against the feed's own licence. Files: `public/data/path-schedule/`
 - [MapLibre GL JS (map library, shipped from this site's own files)](https://github.com/maplibre/maplibre-gl-js), BSD-3-Clause. Files: `public/vendor/maplibre-gl/`
 - [OpenFreeMap (map style, tiles, fonts and sprites for the network map; free, no key)](https://openfreemap.org), Free service; attribution required (see the OpenFreeMap terms). Files: `public/map-view.js`, `public/mapgeo.js`

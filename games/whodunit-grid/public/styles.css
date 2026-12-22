@@ -28,46 +28,142 @@
 .stack{display:grid;gap:var(--f-s3)}
 .spacer{flex:1}
 .big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
+.wd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Mansion plan. Rooms are told apart by colour, a letter and a pattern, so colour is never the only cue. */
+/* Mansion plan. Rooms are told apart by a soft colour, a pattern, and their name printed inside the room. */
 :root{
-  --wd-r0:#F6E3B4;--wd-r1:#CFE8F5;--wd-r2:#E3D5F2;--wd-r3:#D5EED2;--wd-r4:#F5D5D5;
-  --wd-line:rgba(17,17,19,.35);
+  --wd-r0:#F1E3C0;--wd-r1:#D3E3EC;--wd-r2:#E2D9EC;--wd-r3:#D9E6D3;--wd-r4:#EDD8D4;
+  --wd-line:rgba(27,26,23,.30);--wd-warn:#A3281F;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --wd-r0:#4A3B1A;--wd-r1:#1B3A4A;--wd-r2:#3A2B4D;--wd-r3:#213F24;--wd-r4:#4D2626;
-    --wd-line:rgba(243,244,246,.35);
+    --wd-r0:#43391F;--wd-r1:#1F3542;--wd-r2:#35294A;--wd-r3:#243A26;--wd-r4:#47292A;
+    --wd-line:rgba(244,239,230,.32);--wd-warn:#FF8C84;
   }
 }
 :root[data-theme="dark"]{
-  --wd-r0:#4A3B1A;--wd-r1:#1B3A4A;--wd-r2:#3A2B4D;--wd-r3:#213F24;--wd-r4:#4D2626;
-  --wd-line:rgba(243,244,246,.35);
+  --wd-r0:#43391F;--wd-r1:#1F3542;--wd-r2:#35294A;--wd-r3:#243A26;--wd-r4:#47292A;
+  --wd-line:rgba(244,239,230,.32);--wd-warn:#FF8C84;
 }
 .wd-board{display:grid;gap:var(--f-s4);width:100%}
 .wd-left,.wd-right{display:grid;gap:var(--f-s3);align-content:start;min-width:0}
-@media (min-width:48rem){.wd-board{grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:var(--f-s5);align-items:start}}
-.wd-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:480px;aspect-ratio:1;border:3px solid var(--f-ink);border-radius:4px;overflow:hidden;box-sizing:border-box}
-.wd-cell{position:relative;min-height:52px;min-width:44px;margin:0;padding:0;border:0;border-radius:0;background-color:var(--wd-r0);color:var(--f-ink);font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--wd-line)}
-.wd-cell[data-room="1"]{background-color:var(--wd-r1);background-image:radial-gradient(var(--wd-line) 1.5px,transparent 1.6px);background-size:10px 10px}
-.wd-cell[data-room="2"]{background-color:var(--wd-r2);background-image:repeating-linear-gradient(45deg,var(--wd-line) 0 1px,transparent 1px 8px)}
-.wd-cell[data-room="3"]{background-color:var(--wd-r3);background-image:repeating-linear-gradient(0deg,var(--wd-line) 0 1px,transparent 1px 8px)}
-.wd-cell[data-room="4"]{background-color:var(--wd-r4);background-image:repeating-linear-gradient(-45deg,var(--wd-line) 0 1px,transparent 1px 8px)}
-.wd-cell:disabled{cursor:default}
-.wd-letter{position:absolute;top:4px;left:6px;font-size:15px;font-weight:700;line-height:1}
-.wd-mark{display:grid;place-items:center;height:100%;font-size:28px;font-weight:700;line-height:1}
-.wd-rooms{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s1) var(--f-s3);font-size:15px}
-.wd-rooms li{display:flex;align-items:center;gap:var(--f-s1)}
-.wd-rooms .wd-letter{position:static;display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid currentColor;border-radius:4px;font-size:15px}
-.wd-share{margin:0;padding:var(--f-s3);border:1px solid currentColor;border-radius:4px;white-space:pre-wrap;font:inherit;font-size:15px}
+@media (min-width:48rem){.wd-board{grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:var(--f-s5);align-items:start}}
+.wd-plan{display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:24px auto;width:100%;max-width:520px}
+.wd-cols,.wd-rownums{display:grid;font-size:15px;font-weight:700;color:var(--f-ink)}
+.wd-cols{grid-template-columns:repeat(var(--n),1fr);grid-column:2;grid-row:1}
+.wd-rownums{grid-template-rows:repeat(var(--n),1fr);grid-column:1;grid-row:2}
+.wd-cols span,.wd-rownums span{display:grid;place-items:center;opacity:.65;transition:opacity .15s}
+.wd-cols span.wd-hl,.wd-rownums span.wd-hl{opacity:1;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.wd-gridwrap{position:relative;grid-column:2;grid-row:2}
+.wd-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;aspect-ratio:1;border:2px solid var(--f-ink);border-radius:4px;overflow:hidden;box-sizing:border-box;position:relative;background:var(--f-bg)}
+.wd-cell{position:relative;min-height:44px;min-width:44px;margin:0;padding:0;border:0;border-radius:0;background-color:var(--wd-r0);color:var(--f-ink);font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--wd-line);display:grid;place-items:end center;padding-bottom:var(--f-s1);box-sizing:border-box;touch-action:manipulation}
+.wd-cell[data-room="1"]{background-color:var(--wd-r1);background-image:radial-gradient(var(--wd-line) 1.2px,transparent 1.3px);background-size:10px 10px}
+.wd-cell[data-room="2"]{background-color:var(--wd-r2);background-image:repeating-linear-gradient(45deg,var(--wd-line) 0 1px,transparent 1px 9px)}
+.wd-cell[data-room="3"]{background-color:var(--wd-r3);background-image:repeating-linear-gradient(0deg,var(--wd-line) 0 1px,transparent 1px 9px)}
+.wd-cell[data-room="4"]{background-color:var(--wd-r4);background-image:repeating-linear-gradient(-45deg,var(--wd-line) 0 1px,transparent 1px 9px)}
+.wd-cell:hover:not(:disabled){box-shadow:inset 0 0 0 3px var(--f-ink)}
+.wd-cell:disabled{cursor:default;opacity:1;color:var(--f-ink)}
+.wd-cell:focus-visible{outline:3px solid var(--f-ink);outline-offset:-5px;z-index:2}
+/* A room's boundary: a heavier line where two rooms meet is drawn by the cell inset; the label names the room. */
+.wd-room{position:absolute;box-sizing:border-box;padding:var(--f-s1) var(--f-s1);font-size:15px;font-weight:700;line-height:1.1;letter-spacing:.01em;pointer-events:none;color:var(--f-ink);display:flex;align-items:flex-start;overflow:hidden;z-index:1}
+.wd-room--v{writing-mode:vertical-rl;padding:var(--f-s1) var(--f-s1);align-items:flex-start}
+.wd-mark{display:grid;place-items:center;line-height:1;pointer-events:none}
+.wd-mark--x{font-size:28px;font-weight:700;opacity:.55;margin-bottom:var(--f-s3)}
+.wd-avwrap{display:inline-grid;line-height:0}
+.wd-grid[style*="--n:3"] .wd-room{font-size:17px}
+.wd-notes{display:flex;gap:var(--f-s1);flex-wrap:wrap;justify-content:center;max-width:70%;margin-bottom:var(--f-s2)}
+.wd-notes i{width:9px;height:9px;border:1.5px solid var(--f-ink);border-radius:2px}
+.wd-given{cursor:default}
+.wd-given::before{content:"";position:absolute;right:4px;bottom:4px;width:7px;height:7px;border:1.5px solid var(--f-ink);background:var(--f-ink);transform:rotate(45deg)}
+/* What the chosen clue talks about: an inked inner border on the cells, plus a quick sweep. */
+.wd-cell::after{content:"";position:absolute;inset:0;pointer-events:none;border:0 solid var(--f-ink);background:transparent;transition:background-color .15s,border-width .15s}
+.wd-cell.wd-hl::after{border-width:2px;background:color-mix(in srgb,var(--f-ink) 11%,transparent)}
+.wd-cell.wd-sus::after{border-width:4px}
+.wd-cell.wd-conf::after{border:3px solid var(--wd-warn);background:color-mix(in srgb,var(--wd-warn) 12%,transparent)}
+.wd-cell.wd-force::after{border:3px dashed var(--f-ink);background:color-mix(in srgb,var(--f-accent) 38%,transparent);animation:wd-in .22s ease-out}
+.wd-cell.wd-force--bad::after{border:3px solid var(--wd-warn);background:color-mix(in srgb,var(--wd-warn) 14%,transparent)}
+.wd-cell.wd-ruled .wd-notes,.wd-cell.wd-ruled .wd-mark{opacity:.3}
+.wd-cell.wd-ruled{filter:saturate(.35);transition:filter .22s}
+.wd-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;color:var(--f-ink)}
+.wd-line{color:var(--f-ink);stroke:currentColor;stroke-width:.045;stroke-linecap:round;fill:none;stroke-dasharray:1;stroke-dashoffset:0;animation:wd-draw .26s ease-out}
+/* Suspects settle into their square. */
+.wd-mark--who.is-new{animation:wd-settle .15s ease-out}
+@keyframes wd-settle{from{opacity:0;transform:translateY(-8px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes wd-in{from{opacity:0}to{opacity:1}}
+@keyframes wd-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wd-tick{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wd-pulse{0%{box-shadow:inset 0 0 0 0 var(--wd-warn)}40%{box-shadow:inset 0 0 0 4px var(--wd-warn)}100%{box-shadow:inset 0 0 0 0 var(--wd-warn)}}
+@keyframes wd-sweep{from{transform:translateX(-101%)}to{transform:translateX(0)}}
+.wd-won .wd-cell::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--f-ink) 12%,transparent);transform:translateX(-101%);animation:wd-sweep .3s ease-out forwards;animation-delay:calc(var(--rw,0) * 90ms);pointer-events:none;z-index:0}
+.wd-won .wd-row-0{--rw:0}.wd-won .wd-row-1{--rw:1}.wd-won .wd-row-2{--rw:2}.wd-won .wd-row-3{--rw:3}.wd-won .wd-row-4{--rw:4}
+/* Placement popover */
+.wd-pop{position:absolute;z-index:6;width:min(284px,100%);box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s1);padding:var(--f-s2);background:var(--f-bg);border:2px solid var(--f-ink);border-radius:4px;left:clamp(0px,calc((var(--c) + .5) * 100% / var(--n) - 142px),calc(100% - min(284px,100%)));animation:wd-in .14s ease-out}
+.wd-pop[data-side="below"]{top:calc((var(--r) + 1) * 100% / var(--n) + 4px)}
+.wd-pop[data-side="above"]{bottom:calc((var(--n) - var(--r)) * 100% / var(--n) + 4px)}
+.wd-pop-btn{display:flex;align-items:center;gap:var(--f-s2);min-height:52px;padding:var(--f-s1) var(--f-s2);border:2px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:600 15px/1.1 var(--f-ui-font);cursor:pointer;text-align:left}
+.wd-pop-btn:hover{background:var(--f-ink);color:var(--f-bg)}
+.wd-pop-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+.wd-pop-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
+.wd-pop-x{display:inline-grid;place-items:center;width:28px;font-size:22px;line-height:1}
+.wd-sub{margin:0;font-size:15px;opacity:.8}
 .wd-picks{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.wd-pick{min-height:52px;border-width:3px}
-/* The chosen suspect is filled with ink (like a picked word in Four groups), so it never looks like the focus ring. */
+.wd-pick{min-height:52px;border-width:2px;gap:var(--f-s2);padding-inline:var(--f-s3)}
+.wd-pick[data-placed="true"] .wd-avwrap{opacity:.55}
+/* The chosen suspect is filled with ink, so it never looks like the focus ring. */
 .wd-pick[aria-checked="true"]{background:var(--f-ink);color:var(--f-bg);border-color:var(--f-ink)}
 .wd-h{font-size:22px;margin:0}
-.wd-clues{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s2);font-size:17px}
-.wd-actions{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
-.wd-actions .f-btn{min-height:52px}
-.wd-done{display:grid;gap:var(--f-s3)}
-.wd-done{padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;box-sizing:border-box;background:var(--f-bg)}
+.wd-h1{font-size:28px;margin:0}
+.wd-summary{margin:0;font-size:15px;font-weight:700;display:grid;gap:var(--f-s1)}
+.wd-conflict{color:var(--wd-warn);font-weight:600}
+/* Clues: a state icon, the suspects as portraits, and the reason when one is broken. */
+.wd-clues{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.wd-clue{width:100%;display:grid;grid-template-columns:28px 1fr;gap:var(--f-s3);align-items:start;min-height:44px;padding:var(--f-s2) var(--f-s3);border:2px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:inherit;font-size:17px;line-height:1.35;text-align:left;cursor:pointer;box-sizing:border-box}
+.wd-clue:hover,.wd-clue.is-on,.wd-clue[aria-pressed="true"]{background:color-mix(in srgb,var(--f-ink) 8%,transparent)}
+.wd-clue[aria-pressed="true"]{border-color:var(--f-ink)}
+.wd-clue:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+.wd-clue[data-state="open"]{border-color:var(--wd-line)}
+.wd-clue[data-state="open"] .wd-ico{opacity:.6}
+.wd-clue[data-state="broken"]{border-color:var(--wd-warn)}
+.wd-clue[data-state="broken"] .wd-ico{color:var(--wd-warn)}
+.wd-icowrap{display:inline-grid;line-height:0;padding-top:var(--f-s1)}
+.wd-tick{stroke-dasharray:1}
+.wd-clue.is-ticked .wd-tick{stroke-dashoffset:1;animation:wd-tick .2s ease-out .02s forwards}
+.wd-clue.is-pulse{animation:wd-pulse .3s ease-out}
+.wd-cluebody{display:block;min-width:0}
+.wd-num{display:inline-block;min-width:1.4em;font-weight:700;opacity:.6}
+.wd-nm{display:inline-flex;align-items:center;gap:var(--f-s1);font-weight:700;white-space:nowrap;vertical-align:bottom;margin-inline:var(--f-s1)}
+.wd-avwrap--s{vertical-align:middle}
+.wd-cluetext{word-spacing:0}
+.wd-tag{display:inline-block;margin-left:var(--f-s2);padding:0 var(--f-s2);border:1.5px solid currentColor;border-radius:4px;font-size:15px;font-weight:700}
+.wd-why{display:block;margin-top:var(--f-s1);font-size:15px;font-weight:600;color:var(--wd-warn)}
+.wd-hint{padding:var(--f-s3);border:2px dashed var(--f-ink);border-radius:4px;font-size:17px}
+.wd-hint--wrong{border-color:var(--wd-warn);border-style:solid}
+.wd-feedback{min-height:1.4em;margin:0}
+.wd-actions{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.wd-actions .f-btn{min-height:52px;flex:1 1 auto}
+.wd-actions .f-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
+.wd-coach{padding:var(--f-s3) var(--f-s4);border:2px solid var(--f-ink);border-radius:4px;display:grid;gap:var(--f-s2);justify-items:start}
+.wd-coach p{margin:0}
+.wd-coach-h{font-size:20px;font-weight:700}
+.wd-share{margin:0;padding:var(--f-s3);border:2px solid currentColor;border-radius:4px;white-space:pre-wrap;font:inherit;font-size:15px}
+.wd-done{display:grid;gap:var(--f-s3);padding:var(--f-s3);border:2px solid var(--f-ink);border-radius:4px;box-sizing:border-box;background:var(--f-bg)}
 .wd-result{font-size:20px;font-weight:700;margin:0}
+/* Setup */
+.wd-setup{display:grid;gap:var(--f-s4)}
+.wd-levels{display:grid;gap:var(--f-s2)}
+.wd-level{display:grid;gap:var(--f-s1);text-align:left;min-height:52px;padding:var(--f-s3) var(--f-s4);border:2px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:inherit;cursor:pointer}
+.wd-level:hover{background:color-mix(in srgb,var(--f-ink) 8%,transparent)}
+.wd-level:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+.wd-level[aria-checked="true"]{background:var(--f-ink);color:var(--f-bg)}
+.wd-level-n{font-size:20px;font-weight:700}
+.wd-level-d{font-size:15px}
+/* Reduced motion: no movement; things cross-fade or simply appear. */
+@media (prefers-reduced-motion:reduce){
+  .wd-mark--who.is-new,.wd-pop,.wd-hint{animation:wd-in .12s linear}
+  .wd-cell.wd-hl::after,.wd-cell.wd-force::after{animation:none}
+  .wd-line{animation:none}
+  .wd-clue.is-ticked .wd-tick{animation:none;stroke-dashoffset:0}
+  .wd-clue.is-pulse{animation:none;border-width:3px}
+  .wd-won .wd-cell::before{animation:wd-in .2s linear forwards;transform:none;animation-delay:0s}
+  .wd-cell.wd-ruled{transition:none}
+}

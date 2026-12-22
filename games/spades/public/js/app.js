@@ -5,10 +5,14 @@ import { homeHtml, startMascot } from './home.js';
 import { computerMove, computerMoveAsync } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
+import { emblem } from './emblem.js';
+import { snapshot, play } from './card-table/motion.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
 import { newGame, apply, legalPlays, InvalidMove, TARGET, LOSE_AT, BAG_LIMIT, teamOf, partnerOf, dealerFor, publicView } from './engine.js';
 
 const app = document.getElementById('app');
+// Player-typed names go into the home's HTML, so they are escaped.
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const saved = savedGame({ key: 'spades', version: 1 });
 const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 const level = () => loadLevel('spades');
@@ -60,6 +64,7 @@ function startGame(mode, names) {
   saved.clear();
   const m = MODES[mode];
   session = fresh(newGame({ names, seed: `${Date.now()}` }), m.humans.slice(), names);
+  session.motion = dealMotion();
   persist();
   go('table');
 }
@@ -82,6 +87,7 @@ function dispatch(move) {
     const next = apply(g, move);
     if (move.type === 'play' && next.lastTrick && next.lastTrick !== g.lastTrick) said += ` ${session.names[next.lastTrick.winner]} took the trick.`;
     session.game = next;
+    session.motion = motionFor(g, next, move) || {};
     session.lastMove = said;
     session.message = '';
     session.selected = null;
@@ -94,6 +100,23 @@ function dispatch(move) {
   }
   persist();
   draw();
+}
+
+// ---------- motion ----------
+// Your cards glide by id (hand to trick); another seat's card flies in from its place in the seat strip; a finished trick
+// sweeps to the winner when the next one starts; a new hand is dealt from the middle. Select taps get no hints.
+const seatZone = (seat) => `seat-${seat}`;
+const dealMotion = () => ({ deal: true, enter: (el) => (el.closest('.sp-hand') ? 'deck' : null) });
+function motionFor(before, after, move) {
+  if (move.type === 'nextHand') return dealMotion();
+  if (move.type !== 'play') return null;
+  const shown = solo() && before.turn === session.viewer;
+  const swept = !before.trick.length && before.lastTrick && before.trickNo > 0 ? before.lastTrick : null;
+  const ids = swept ? swept.cards.map((p) => p.card.id) : [];
+  return {
+    enter: (el) => (!shown && el.dataset.id === move.id ? seatZone(before.turn) : null),
+    leave: (id) => (ids.includes(id) ? seatZone(swept.winner) : null),
+  };
 }
 
 const actor = () => session.game.turn;
@@ -121,11 +144,15 @@ const levelBox = () => { const box = h('div', { class: 'sp-level' }); paintLevel
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
+    const rec = resume && saved.load();
+    const at = rec && rec.game && rec.names ? `Hand ${rec.game.hand}: ${esc(teamName(rec.names, 0))} ${rec.game.scores[0]}, ${esc(teamName(rec.names, 1))} ${rec.game.scores[1]}.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Spades',
-      tagline: 'Win your bid. Partners count together.',
-      players: 'You and a partner against two others. The computer fills any empty seat.',
-      primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
+      tagline: 'Two teams of two bid how many tricks they will take, and spades beat every other suit.',
+      emblem: emblem('spades'),
+      facts: ['4 players, 2 teams', 'Computers fill empty seats', `First to ${TARGET}`],
+      steps: [{ icon: 'score', text: 'Bid the tricks you will win' }, { icon: 'trick', text: 'Follow suit; spades trump' }, { icon: 'crown', text: 'Make your bid together' }],
+      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
@@ -256,7 +283,7 @@ function seatStrip(from) {
       const turn = live() && seat === g.turn;
       const bidText = bid === null ? (g.phase === 'bid' ? 'Bid to come' : 'No bid') : bid === 0 ? 'Nil' : `Bid ${bid}`;
       const role = seat === from ? (solo() ? 'You' : 'Seat') : seat === partnerOf(from) ? 'Partner' : 'Opponent';
-      return h('li', { class: `sp-seat${turn ? ' sp-seat--turn' : ''}${teamOf(seat) === teamOf(from) ? ' sp-seat--mine' : ''}`, 'aria-current': turn ? 'true' : null },
+      return h('li', { class: `sp-seat${turn ? ' sp-seat--turn' : ''}${teamOf(seat) === teamOf(from) ? ' sp-seat--mine' : ''}`, 'aria-current': turn ? 'true' : null, 'data-zone': seatZone(seat) },
         h('span', { class: 'sp-seat__name' }, session.names[seat]),
         h('span', { class: 'sp-seat__meta' }, role + (dealerFor(g.hand) === seat ? ', deals' : '')),
         h('span', { class: 'sp-seat__meta' }, bidText),
@@ -278,7 +305,7 @@ function trickArea(from) {
       h('span', { class: 'sp-slot__name' }, session.names[seat]));
   });
   const caption = done ? `${session.names[g.lastTrick.winner]} took the trick` : g.trick.length ? `Trick ${g.trickNo + 1} of 13` : g.phase === 'play' ? `${session.names[g.turn]} leads` : '';
-  return h('div', { class: `sp-trick${done ? ' sp-trick--done' : ''}`, role: 'group', 'aria-label': 'The trick' },
+  return h('div', { class: `sp-trick${done ? ' sp-trick--done' : ''}`, role: 'group', 'aria-label': 'The trick', 'data-zone': 'deck' },
     h('div', { class: 'sp-trick__cards' }, ...slots),
     h('p', { class: 'sp-cap sp-trick__caption', 'aria-live': 'polite' }, caption));
 }
@@ -293,7 +320,7 @@ function scoreboard() {
     const mineTeam = !solo() ? team === teamOf(session.viewer) : team === 0;
     return h('li', { class: `sp-team${mineTeam ? ' sp-team--mine' : ''}` },
       h('span', { class: 'sp-team__name' }, teamName(session.names, team)),
-      h('span', { class: 'sp-team__score' }, String(g.scores[team])),
+      h('span', { class: 'sp-team__score', 'data-count': `score-${team}` }, String(g.scores[team])),
       h('span', { class: 'sp-team__meta' }, `Bags ${g.bags[team]} of ${BAG_LIMIT}`),
       h('span', { class: 'sp-team__meta' }, done ? `This hand: bid ${contract}, won ${won}` : 'This hand: bidding'));
   });
@@ -312,7 +339,7 @@ function bidPanel(seat) {
       type: 'button', class: 'f-btn f-btn--secondary sp-btn sp-bidbtn', 'aria-pressed': String(session.bid === n),
       onclick: () => { session.bid = n; session.message = ''; draw(); },
     }, n === 0 ? 'Nil' : String(n))));
-  return h('section', { class: 'sp-bidpanel', 'aria-label': 'Your bid' },
+  return h('section', { class: 'sp-bidpanel', 'aria-label': 'Your bid', 'data-zone': 'deck' },
     h('h2', { class: 'sp-h2' }, `${session.names[seat]}, how many tricks will you take?`),
     h('p', { class: 'f-text sp-hint' }, partnerBid === null ? 'Your partner bids after you. Your two bids add together.' : `${session.names[partnerOf(seat)]} bid ${partnerBid === 0 ? 'Nil' : partnerBid}. Your two bids add together.`),
     grid,
@@ -345,7 +372,7 @@ function tableScreen() {
   const handBox = showHand ? handFan(seat, mine && g.phase === 'play' ? 'play' : 'show') : null;
 
   let middle;
-  if (g.phase === 'bid') middle = mine ? bidPanel(actor()) : h('section', { class: 'sp-bidpanel', 'aria-label': 'Bidding' }, h('h2', { class: 'sp-h2' }, `${session.names[g.turn]} is bidding`), h('p', { class: 'f-text sp-hint' }, 'Each player bids once. Your two bids add together.'));
+  if (g.phase === 'bid') middle = mine ? bidPanel(actor()) : h('section', { class: 'sp-bidpanel', 'aria-label': 'Bidding', 'data-zone': 'deck' }, h('h2', { class: 'sp-h2' }, `${session.names[g.turn]} is bidding`), h('p', { class: 'f-text sp-hint' }, 'Each player bids once. Your two bids add together.'));
   else middle = trickArea(from);
 
   const actions = over
@@ -412,10 +439,14 @@ function scoreScreen() {
 function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
   const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
+  const snap = snapshot(app);
   app.replaceChildren(build());
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
   window.scrollTo(0, 0);
+  const hints = session?.motion || null; // only a move animates
+  if (session) session.motion = null;
+  play(app, snap, hints);
 }
 
 function go(name) {

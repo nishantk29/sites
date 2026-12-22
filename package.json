@@ -12,7 +12,7 @@
     "sync-sw": "node scripts/sync-sw.mjs",
     "check-kit": "node scripts/sync-kit.mjs --check",
     "new-game": "node scripts/new-game.mjs",
-    "test": "node --test scripts/*.test.mjs packages/rooms/test/*.test.mjs packages/nk-design-system/test/*.test.mjs packages/game-kit/*.test.js packages/card-table/test/*.test.mjs",
+    "test": "node --test scripts/*.test.mjs packages/rooms/test/*.test.mjs packages/nk-design-system/test/*.test.mjs packages/game-kit/*.test.js packages/card-table/test/*.test.mjs packages/playthrough/test/*.test.mjs",
     "sync-ds": "node scripts/sync-ds.mjs",
     "check-ds": "node scripts/sync-ds.mjs --check",
     "sync-foundation": "node scripts/sync-foundation.mjs",
@@ -20,11 +20,15 @@
     "sync-logos": "node scripts/logos.mjs",
     "check-logos": "node scripts/logos.mjs --check",
     "precheck": "node scripts/precheck.mjs",
+    "playthrough": "node scripts/playthrough.mjs",
     "build-registry": "node scripts/registry.mjs",
     "check-meta-hosts": "node scripts/check-meta-hosts.mjs",
     "check-deploy-names": "node scripts/check-deploy-names.mjs",
     "check-registry": "node scripts/registry.mjs --check",
     "build-requirements": "node scripts/requirements.mjs",
-    "check-requirements": "node scripts/requirements.mjs --check"
+    "check-requirements": "node scripts/requirements.mjs --check",
+    "regen": "node scripts/regen.mjs",
+    "check-generated": "node scripts/regen.mjs --check",
+    "ready": "node scripts/ready.mjs"
   }
 }

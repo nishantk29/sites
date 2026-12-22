@@ -725,7 +725,7 @@
   {
    "app": "sites/manuals",
    "title": "Manuals",
-   "attribution": "Every file comes straight from the maker's own site. We keep no copies.",
+   "attribution": "Every file is the maker's own, fetched from the maker's site when you ask for it.",
    "inspiredBy": [],
    "reusedCode": [
     {
@@ -747,12 +747,12 @@
      ]
     }
    ],
-   "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites and not redistributed. The design-system copy in public/ds is first-party."
+   "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party."
   },
   {
    "app": "sites/nyc-trains",
    "title": "NYC Trains",
-   "attribution": "Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY & NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ. The nearby map is drawn from the same MTA and PANYNJ line data with no map tiles. The network map draws those lines and stations over map tiles from OpenFreeMap. Your location is worked out on your device and never sent to us or anyone else.",
+   "attribution": "Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY & NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ. The nearby map is drawn from the same MTA and PANYNJ line data with no map tiles. The network map draws those lines and stations over map tiles from OpenFreeMap, with every subway train placed along the track from the MTA's arrival times (an estimate, not a GPS position). Your location is worked out on your device and never sent to us or anyone else.",
    "inspiredBy": [],
    "reusedCode": [
     {
@@ -785,7 +785,8 @@
      "url": "https://rrgtfsfeeds.s3.amazonaws.com",
      "files": [
       "public/data/lines.json",
-      "public/data/shapes.json"
+      "public/data/shapes.json",
+      "public/data/segments.json"
      ]
     },
     {

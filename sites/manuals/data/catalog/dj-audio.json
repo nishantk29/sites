@@ -716,10 +716,11 @@
     ]
   },
   {
-    "brand": "Rekordbox",
+    "brand": "AlphaTheta",
     "model": "rekordbox",
     "aliases": [
-      "Rekordbox DJ"
+      "Rekordbox DJ",
+      "Pioneer DJ rekordbox"
     ],
     "category": "DJ software",
     "support_url": "https://rekordbox.com/en/support/",

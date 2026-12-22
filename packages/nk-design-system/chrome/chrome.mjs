@@ -25,8 +25,8 @@ const FAMILY = {
 // help: { href, label } for the app's FAQ and instructions ("Help and FAQ" on sites, "How to play" on games).
 // family: 'sites' (default), 'games', or 'none' (the sites hub itself, which would link to itself).
 // current: the path of the page shown.
-// theme: false leaves out the light/dark button, for a site that follows the device and keeps the choice on its own
-// Settings page (Policy Receipts, owner decision 2026-12-21). Every other site keeps the default.
+// theme: false leaves the sun/moon button out, for a site that follows the system and keeps the choice on its own
+// Settings page (Manuals and Policy Receipts; owner asks 2026-12-21). Every other site keeps the default.
 export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\.svg$/, '-dark.svg'), home = '/', help, family = 'sites', current = '', theme = true }) {
   if (!help?.href) throw new Error('the top bar needs a help link to the app\'s FAQ and instructions');
   const fam = family === 'none' ? null : FAMILY[family];

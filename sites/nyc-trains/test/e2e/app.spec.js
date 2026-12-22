@@ -61,7 +61,7 @@ test('partial failure, staleness and PATH fallback are labelled per card', async
     { id: 'lirr:237', status: 'ok', source: 'live', updated: now - 150, fresh: { ageS: 150, state: 'stale', label: 'Updated 2m ago' },
       groups: [{ route: '1', dir: '', dirLabel: '', headsign: 'Babylon', times: [300] }] },
     { id: 'path:HOB', status: 'ok', source: 'scheduled', updated: 0, fresh: { ageS: -1, state: 'scheduled', label: 'Scheduled times' },
-      timetable: { validFrom: '20250522', validTo: '20260601' },
+      timetable: { validFrom: '20250522', validTo: '20990101' },
       groups: [{ route: 'PATH', color: '4D92FB', dir: 'ToNY', dirLabel: 'To New York', headsign: '33rd Street', times: [240] }] },
   ] } }));
   await page.goto('/');
@@ -75,7 +75,7 @@ test('partial failure, staleness and PATH fallback are labelled per card', async
   await expect(page.getByTestId('stale')).toHaveCount(1);
   await expect(hob).toHaveAttribute('data-source', 'scheduled');
   await expect(hob.getByTestId('source')).toHaveText(/Scheduled/);
-  await expect(hob).toContainText('older PATH timetable');
+  await expect(hob).toContainText('these come from the PATH timetable (valid to Jan 1, 2099)');
 });
 
 test('whole-request failure keeps the page and says it is retrying', async ({ page }) => {

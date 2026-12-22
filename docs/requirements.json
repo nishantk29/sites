@@ -408,21 +408,21 @@
     },
     {
       "id": "R-047",
-      "rule": "Apps set only five :root variables and use no own header, button classes or fonts",
+      "rule": "Games set only five :root variables and use no own header, button classes or fonts",
       "source": "design standard (Apps may set only)",
-      "scope": "all",
+      "scope": "games",
       "check": "scripts/design-standard.test.mjs",
       "status": "enforced",
-      "note": "Known violations are listed in design-standard-known.json and can only shrink."
+      "note": "Sites are exempt from the variables and fonts part (R-112). Known violations are listed in design-standard-known.json and can only shrink."
     },
     {
       "id": "R-048",
       "rule": "Geist is the only face besides the footer sign-off",
       "source": "AGENTS.md (Design rules)",
-      "scope": "all",
+      "scope": "games",
       "check": "scripts/design-standard.test.mjs",
       "status": "enforced",
-      "note": "own-font rule."
+      "note": "own-font rule. Sites may ship their own faces (R-112)."
     },
     {
       "id": "R-049",
@@ -921,6 +921,96 @@
     },
     {
       "id": "R-104",
+      "rule": "NYC Trains map shows every subway train live, moving along the track, 2D by default with a remembered 3D option (tilt, buildings from zoom 14), a line picker, and last-known trains with an 'as of' time when offline",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/nyc-trains",
+      "check": "sites/nyc-trains/test/e2e/live-map.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-105",
+      "rule": "Card games animate every move (deal, draw, play, discard, trick sweep, score tally) through packages/card-table/motion.js: 150-250ms flights, transform and opacity only, a computer's play leaves its seat, nothing moves under reduced motion",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "packages/card-table/test/motion.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-106",
+      "rule": "Game homes are not boring: a drawn emblem, fact chips, a three-step How a round goes strip and a Continue card with the saved game's state, through the kit's homeHtml()",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "scripts/kit.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-107",
+      "rule": "Setup is one screen that opens as last time (Start, Deal: two taps), seats as chips, optional fields tucked away, Enter starts, Deal visible at 390x700",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "packages/game-kit/play.test.js",
+      "status": "enforced",
+      "note": "The helpers are unit tested; Deal on screen at 390x700 was measured by hand for Gin Rummy, Hearts and Property Deal (the other games are not migrated yet)."
+    },
+    {
+      "id": "R-108",
+      "rule": "Every game with an engine plays seeded full games with bots in its own npm test (50 a run; npm run playthrough -- --games=500 for deep runs): the game ends, a winner or score comes out, no exception, the state stays plain JSON, a save resumes to the same finish, and the game's own invariants hold",
+      "source": "owner ask 2026-12-21",
+      "scope": "games",
+      "check": "packages/playthrough/test/coverage.test.mjs",
+      "status": "enforced",
+      "note": "Adapters in games/<game>/test/playthrough.adapter.js; Quest Night, Council Night, Mafia Night and Brass Wallet keep their own seeded sim-invariants suites"
+    },
+    {
+      "id": "R-109",
+      "rule": "Manuals has its own utility look: device fonts with no web font loaded, one plain brand list (no letter grid or accordions), whole-row results, an ink primary button",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-110",
+      "rule": "Manuals follows the device for light and dark; the choice (Automatic, Light, Dark) is on its Settings page, not a header button",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-111",
+      "rule": "Manuals dead links are pruned by a weekly GitHub Action (no model) that opens a pull request; only 404 or 410 links are removed",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/manuals/test/verify.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-112",
+      "rule": "Sites need not share the Game Night design language: quality floors (accessibility, light and dark following the system, no overflow, no console errors, perf, offline where claimed, within-app alignment) apply to every app; sameness rules (shared container, logo tile, title face, paper palette, no resting shadow) apply to games only",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "scripts/design-scope.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-113",
+      "rule": "Landing many PRs a day stays cheap: generated files regenerate and settle merge conflicts in one command (npm run regen, --resolve), CI reports each failure with app, page and a local command, and labelling a green PR merges it",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "scripts/regen.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-114",
       "rule": "Policy Receipts shows an item only with a written rule: checked by program with an agreeing check in data/checks.json, or set by hand with a rule that spells out all five statuses, names the deciding record and is dated; nothing held back appears on a page, in data.json or on a share card; people with nothing to show have no page",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -929,7 +1019,7 @@
       "note": ""
     },
     {
-      "id": "R-105",
+      "id": "R-115",
       "rule": "Policy Receipts prints a Last checked date taken only from data/checks.json (written by scripts/check-records.mjs with no AI), never a hard-coded schedule or the clock; a source that cannot be read moves no date; a hand-set item says Set by hand on with its own date and never Last checked",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -938,7 +1028,7 @@
       "note": "Weekly run: .github/workflows/receipts-check.yml opens a pull request. The script's own behaviour is in check-records.test.js."
     },
     {
-      "id": "R-106",
+      "id": "R-116",
       "rule": "Policy Receipts has its own design (Newsreader and Public Sans, own palette); light or dark follows the device and the manual choice is on its Settings page, not a header button",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
