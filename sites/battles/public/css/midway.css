@@ -11,6 +11,10 @@
 .tag b { font-family: var(--battle-font); font-weight: 400; }
 .hour { position: absolute; right: var(--s3); top: var(--s3); margin: 0; padding: var(--s1) var(--s3); background: #b32821; color: #fbf3e2; font-family: var(--battle-font); font-size: 22px; line-height: 1.3; pointer-events: none; }
 .is-flat .hour { display: none; }
+/* Without WebGL the frame holds a still of the turning point, printed from the scene itself. */
+.stage.is-flat { background: #14365a url(/midway/still.jpg) 60% 50% / cover; }
+.flat-note, .is-flat .flat-note { background: #f3ead6; color: #1b1a17; }
+.prose__side td { white-space: normal; }
 .k--red { background: #c22a22; } .k--blue { background: #1f3f73; } .k--foam { background: #f3ead6; }
 @media (min-width: 900px) and (min-height: 560px) {
   .theatre .title { background: #f3ead6; color: #1b1a17; border: 2px solid #1b2036; }

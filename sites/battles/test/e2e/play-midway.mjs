@@ -79,6 +79,8 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   await page.waitForTimeout(400);
   assert.ok(await page.locator('.tag:visible').count() > 0, 'names show');
   await page.uncheck('#names');
+  // On a phone the switch sits below the picture, which rests while it is out of sight.
+  await page.evaluate(() => scrollTo(0, 0));
   await page.waitForFunction(() => [...document.querySelectorAll('.tag')].every((el) => el.hidden), null, { timeout: 10000 });
   await page.check('#names');
 

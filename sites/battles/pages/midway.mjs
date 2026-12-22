@@ -18,8 +18,8 @@ page({
   <p class="flat-note">This browser cannot draw the moving print. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 10</p>
   <h2 id="title">Launch before sunrise</h2>
+  <p class="chapter__count" id="phase">1 of 10</p>
   <p id="text">Nagumo’s four carriers launch 108 aircraft to bomb the American base on Midway.</p>
 </section>
 <div class="controls">
@@ -39,8 +39,9 @@ page({
 </div>
 </div>
 <div class="prose">
+<aside class="prose__side">
 <h2>Reading the picture</h2>
-<p>Each aircraft in the picture stands for <span id="scale">1</span> that flew. When one falls into the sea, one was lost, shot down or out of fuel. The clock shows the time at Midway, and the light follows it. The minutes around 10:20 are slowed down and the long flights are sped up.</p>
+<p>Each aircraft in the picture stands for <span id="scale">1</span> aircraft that flew. When one falls into the sea, one was lost, shot down or out of fuel. The clock shows the time at Midway, and the light follows it. The minutes around 10:20 are slowed down and the long flights are sped up.</p>
 <p>The map is about 250 nautical miles across. At that scale even a carrier would be too small to see, so ships and aircraft are drawn many times larger than the sea around them, and the ships of each fleet are spread apart.</p>
 <ul class="key">
   <li><i class="k k--red"></i> Red discs: Japanese aircraft and the wooden decks of the Japanese carriers</li>
@@ -51,15 +52,18 @@ page({
 <div class="table-wrap"><table>
   <thead><tr><th scope="col"></th><th scope="col">Japan</th><th scope="col">United States</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Carriers in the fight</th><td>4</td><td>3, and Midway’s airfield</td></tr>
-    <tr><th scope="row">Warships that met on 4 June</th><td>20</td><td>25</td></tr>
+    <tr><th scope="row">Carriers</th><td>4</td><td>3</td></tr>
+    <tr><th scope="row">Warships</th><td>20</td><td>25</td></tr>
     <tr><th scope="row">Aircraft</th><td>264</td><td>306</td></tr>
-    <tr><th scope="row">Ships sunk, 4 to 7 June</th><td>4 carriers, 1 heavy cruiser</td><td>1 carrier, 1 destroyer</td></tr>
-    <tr><th scope="row">Aircraft lost</th><td>248 from the carriers</td><td>about 150</td></tr>
+    <tr><th scope="row">Ships sunk</th><td>4 carriers, 1 cruiser</td><td>1 carrier, 1 destroyer</td></tr>
+    <tr><th scope="row">Aircraft lost</th><td>248</td><td>about 150</td></tr>
     <tr><th scope="row">Dead</th><td>3,057</td><td>307</td></tr>
   </tbody>
 </table></div>
+<p>Ships and aircraft are those that met on 4 June, and the American aircraft include Midway’s own. Losses run to 7 June. Japan’s 248 are from the carriers alone.</p>
 <p>The dead aboard the Japanese carriers were 811 in Kaga, 711 in Sōryū, 392 in Hiryū and 267 in Akagi. Another 700 or so died when the cruiser Mikuma was sunk on 6 June. Three American airmen were pulled from the sea by Japanese destroyers, questioned and then killed: Wesley Osmus, Frank O’Flaherty and Bruno Gaido.</p>
+</aside>
+<div class="prose__main">
 <h2>What older accounts got wrong</h2>
 <p>For decades most books said the Japanese carriers were caught with their decks full of planes, five minutes from launching. That came from a memoir by Fuchida Mitsuo, who was aboard Akagi. Japanese air records and the official Japanese history show something else. Akagi was landing patrol fighters at 10:10, which needs an empty deck, and the attack planes were still below. So the only strike you see lined up on the decks here is the one before sunrise.</p>
 <p>The battle is also often told as a few Americans beating a far larger fleet. Japan’s whole fleet was larger, but most of it was hundreds of miles away. The forces that met on 4 June were close to even.</p>
@@ -91,6 +95,7 @@ page({
   <li><a href="http://mercury.lcs.mit.edu/~jnc/prints/process.html">Production of Japanese Woodblock Prints</a>, on blocks, key lines and bokashi.</li>
   <li><a href="https://www.history.navy.mil/browse-by-topic/exploration-and-innovation/steam-navy/sino-japanese-war/sino-japanese-prints.html">Sino-Japanese War Woodblock Prints</a>. US Navy Art Collection, for Kiyochika’s naval prints.</li>
 </ul>
+</div>
 </div>
 </main>`,
 });
