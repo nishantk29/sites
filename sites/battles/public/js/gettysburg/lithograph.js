@@ -17,9 +17,9 @@ float grain(vec2 w){ float px=sqrt(length(dFdx(w))*length(dFdy(w)))*1.5; float l
   return mix(noise(w*exp2(a)),noise(w*exp2(a+1.)+17.),f); }
 vec3 crayon(vec3 colour, vec3 N, vec2 w, float bare){
   float flatLight=max(sun.y,.2), light=dot(N,sun);
-  float dark=(clamp(.12+(flatLight-light)*2.1,0.,.92)+night*.1)*bare;
+  float dark=(clamp(.12+(flatLight-light)*1.75,0.,.92)+night*.1)*bare;
   float g=grain(w), ink=smoothstep(g-.2,g+.22,dark);
-  vec3 c=mix(colour*(1.-.3*smoothstep(.12,.8,dark)),vec3(.17,.14,.12),ink*.5);
+  vec3 c=mix(colour*(1.-.3*smoothstep(.12,.8,dark)),vec3(.17,.14,.12),ink*.42);
   c+=max(light-flatLight,0.)*vec3(.3,.26,.17)*bare;
   return c*wash;
 }`;
@@ -87,7 +87,7 @@ function landMesh() {
 // Sun, colour of the light and depth of night at an hour of the day.
 export function lightAt(hour) {
   const turn = ((hour - 12) * 13 * Math.PI) / 180, day = smooth(Math.min(1, Math.max(0, hour < 12 ? (hour - 3.8) / 2 : (20.8 - hour) / 1.8)));
-  const height = 0.42 + 0.4 * Math.max(0, Math.cos(((hour - 12) / 16) * Math.PI));
+  const height = 0.5 + 0.32 * Math.max(0, Math.cos(((hour - 12) / 16) * Math.PI));
   const low = Math.sqrt(1 - height * height), x = -Math.sin(turn) * low, z = Math.cos(turn) * low;
   const moon = [-0.5, 0.66, 0.56], sun = [x, height, z].map((s, i) => moon[i] + (s - moon[i]) * day), l = Math.hypot(...sun);
   const warm = smooth(Math.min(1, Math.max(0, hour > 12 ? (hour - 16.5) / 3 : (8 - hour) / 3)));
