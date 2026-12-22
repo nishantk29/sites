@@ -39,7 +39,7 @@ export const WHERE = {
 
 // The moment each battle's still picture is taken at for the home page, as a share of its length (test/e2e/stills.mjs).
 // A battle without a line here is taken at 0.6.
-export const STILL_AT = { cannae: 0.62 };
+export const STILL_AT = { cannae: 0.62, ayacucho: 0.4, midway: 0.52 };
 
 // Short pieces on how things worked. `ready` opens one on the home page, as for a battle.
 export const PIECES = [

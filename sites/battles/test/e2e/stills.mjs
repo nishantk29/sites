@@ -1,6 +1,7 @@
 // Takes one still picture of each ready battle for its row on the home page (public/stills/<slug>.webp).
 // Run after a battle's art changes, then rebuild the pages: PW_DIR=<folder with playwright> node test/e2e/stills.mjs [slug ...]
 // Serve public/ first on port 8788 (for example: cd public && python3 -m http.server 8788).
+// To try another moment before writing it in STILL_AT: AT=0.3 node test/e2e/stills.mjs <slug>
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { BATTLES, STILL_AT } from '../../battles.mjs';
@@ -18,7 +19,8 @@ for (const { slug } of BATTLES.filter((b) => b.ready && (!only.length || only.in
   await page.addStyleTag({ content: '#stage { height: 400px !important; min-height: 0 !important; max-height: none !important; aspect-ratio: auto !important; } #stage > :not(canvas) { visibility: hidden !important; }' });
   await page.waitForSelector('#stage:not(.is-flat) canvas');
   const scrub = page.locator('#scrub');
-  await scrub.fill(String(Number(await scrub.getAttribute('max')) * (STILL_AT[slug] ?? 0.6)));
+  // A whole second, since the slider takes only values on its own steps.
+  await scrub.fill(String(Math.round(Number(await scrub.getAttribute('max')) * (Number(process.env.AT) || (STILL_AT[slug] ?? 0.6)))));
   await page.waitForTimeout(6000); // the camera eases to the moment, and software drawing is slow
   const png = await page.locator('#stage canvas').first().screenshot({ type: 'png' });
   // The browser makes the WebP, so the site needs no picture library.
