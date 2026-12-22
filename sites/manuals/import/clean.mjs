@@ -4,14 +4,14 @@ import { BRANDS } from './brands.mjs';
 
 // First match wins, so the narrower words come first ("microwave oven" before "oven").
 const TYPES = [
-  ['Phones and tablets', /\b(cell ?phone|smartphones?|phone|telephone|tablet|pda|pdas)\b/i],
-  ['Computers and printers', /\b(laptop|notebook|computer|desktop|printer|scanner|router|switch|modem|keyboard|server|network)\b/i],
+  ['Phones and tablets', /\b(iphone|ipad|cell ?phone|smartphones?|phone|telephone|tablet|pda|pdas)\b/i],
+  ['Computers and printers', /\b(laserjet|deskjet|officejet|bjc|omnibook|macbook|imac|laptop|notebook|computer|desktop|printer|scanner|router|switch|modem|keyboard|server|network)\b/i],
   ['TVs and video', /\b(led|lcd|dlp|plasma|tv|television|projector|monitor|dvd|blu[- ]?ray|vcr)\b/i],
   ['Cameras', /\b(camera|camcorder|lens)\b/i],
-  ['Kitchen and laundry', /\b(washing machine|washtower|washer|dryer|refrigerator|freezer|dishwasher|microwave|oven|range|cooktop|blender|mixer grinder|coffee|toaster)\b/i],
-  ['Heating, cooling and cleaning', /\b(vacuum|air conditioner|furnace|heater|thermostat|humidifier|purifier|fan)\b/i],
+  ['Kitchen and laundry', /\b(dishwashers|washing machine|washtower|washer|dryer|refrigerator|freezer|dishwasher|microwave|oven|range|cooktop|blender|mixer grinder|coffee|toaster)\b/i],
+  ['Heating, cooling and cleaning', /\b(dehumidifier|vacuum|air conditioner|furnace|heater|thermostat|humidifier|purifier|fan)\b/i],
   ['Audio and DJ', /\b(headphones?|speakers?|amplifier|receiver|stereo|radio|cassette|microphone|mixer|turntable|synthesizer|drums?|keyboard amplifier|soundbar|audio|mp3)\b/i],
-  ['Games consoles', /\b(game|games|console)\b/i],
+  ['Games consoles', /\b(playstation|psp|xbox|game|games|console)\b/i],
   ['Health, fitness and watches', /\b(watch|fitness|treadmill|monitor band|scale)\b/i],
 ];
 
@@ -36,6 +36,9 @@ export const KIND_LABEL = {
   'spec-sheet': 'Spec sheet',
 };
 
+// Brands that make one sort of thing, for titles that don't say which.
+const BRAND_TYPE = { Roland: 'Audio and DJ', Korg: 'Audio and DJ', Shure: 'Audio and DJ', Dyson: 'Heating, cooling and cleaning', Nintendo: 'Games consoles' };
+
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const SPELLINGS = BRANDS.flatMap((b) => [b.name, ...b.also].map((s) => ({ brand: b, re: new RegExp(`(^|[^a-z0-9])${escape(s)}(?![a-z0-9])`, 'gi'), length: s.length })))
   // Longest first, so "Pioneer DJ" is not read as "Pioneer".
@@ -44,7 +47,7 @@ const SPELLINGS = BRANDS.flatMap((b) => [b.name, ...b.also].map((s) => ({ brand:
 // A model number: letters and digits with dashes or slashes, holding at least one digit. Years and sizes are not models.
 const MODEL = /^(?=.*\d)[a-z0-9][a-z0-9/.+-]{1,29}$/i;
 // Also part and print numbers ("3828ER3052K", "MFL31245109"): they name the paper, not the product.
-const NOT_MODEL = /^(19|20)\d\d$|^\d{4}[a-z]{2}\d{4}[a-z]?$|^mfl\d+$|^\d+(\.\d+)?(in|inch|mm|cm|v|w|hz|gb|tb|mb)$/i;
+const NOT_MODEL = /^(19|20)\d\d$|^\d{4}[a-z]{2}\d{4}[a-z]?$|^mfl\d+$|^w1\d{7}$|^\d+(st|nd|rd|th)$|^\d+(\.\d+)?(in|inch|mm|cm|v|w|hz|gb|tb|mb)$/i;
 // Words before a model number that belong to it ("DRI 1804" style lines such as "XMAX 400" or "SM 58").
 const PREFIX = /^[A-Z]{2,5}$/;
 const NOT_PREFIX = new Set(['TV', 'PDA', 'PDAS', 'DVD', 'VCR', 'USB', 'LCD', 'LED', 'HD', 'DJ', 'MP', 'PC', 'AC', 'DC', 'THE', 'FOR']);
@@ -96,6 +99,6 @@ export function clean(raw) {
   const models = [model];
   for (let i = at + 1; i < words.length && /^([a-z]+-)?[a-z]+-?\d[a-z0-9-]{2,}$/i.test(words[i]) && isModel(words[i]); i += 1) models.push(words[i]);
 
-  const type = TYPES.find(([, re]) => re.test(title))?.[0] ?? 'Everything else';
+  const type = TYPES.find(([, re]) => re.test(title))?.[0] ?? BRAND_TYPE[brand.name] ?? 'Everything else';
   return { brand: brand.name, priority: brand.priority, model: model.toUpperCase(), models: [...new Set(models.map((m) => m.toUpperCase()))], type, kind };
 }

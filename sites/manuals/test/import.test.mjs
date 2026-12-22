@@ -15,7 +15,7 @@ const read = (title) => {
 test('real titles give brand, model, device type and kind', () => {
   const cases = {
     'Roland Drums TR-808 user manual': ['Roland', 'TR-808', 'Audio and DJ', 'user-manual'],
-    'Roland: Roland TR 808 Service Manual': ['Roland', 'TR 808', 'Everything else', 'service-manual'],
+    'Roland: Roland TR 808 Service Manual': ['Roland', 'TR 808', 'Audio and DJ', 'service-manual'],
     'Cisco Systems Switch SFS 3012 User Guide': ['Cisco', 'SFS 3012', 'Computers and printers', 'user-manual'],
     'Radio Shack PDAs & Smartphones 96K User Guide': ['RadioShack', '96K', 'Phones and tablets', 'user-manual'],
     'Lenoxx Electronics Clock Radio CR-776 User Guide': ['Lenoxx', 'CR-776', 'Audio and DJ', 'user-manual'],
