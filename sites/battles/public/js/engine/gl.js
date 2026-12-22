@@ -120,6 +120,7 @@ export function createRenderer(canvas) {
 
   return {
     floor: (data) => batch(data, gl.STATIC_DRAW),
+    free(b) { gl.deleteVertexArray(b.vao); gl.deleteBuffer(b.buf); },
     moving: (capacity) => batch(new Float32Array(capacity * STRIDE), gl.DYNAMIC_DRAW),
     update(b, data, count) {
       gl.bindBuffer(gl.ARRAY_BUFFER, b.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, count * STRIDE); b.count = count;

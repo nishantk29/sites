@@ -34,7 +34,53 @@ export const riverX = (z) => -60 + 4.5 * Math.sin(z / 24) + 2 * Math.sin(z / 9 +
 const RIVER = 5.2;
 export const HILL_AT = { x: 57, z: 36, r: 15 };
 
-export function layFloor() {
+// Finer work. A mosaicist sets the detailed parts of a floor in smaller stones, so the lettering and the olive trees
+// are painted on a hidden canvas first, and each small stone takes the colour of the paint beneath it.
+// Returns a function (x, z) -> colour or null, or null when this browser cannot paint.
+const S = 1.05, FINE = S / 2, SS = 4;
+export function paintDetail() {
+  if (typeof document === 'undefined') return null;
+  const ppu = SS / FINE, W = Math.ceil(2 * FIELD.x * ppu), H = Math.ceil(2 * FIELD.z * ppu);
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d', { willReadFrequently: true });
+  if (!g) return null;
+  g.setTransform(ppu, 0, 0, ppu, FIELD.x * ppu, FIELD.z * ppu);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  if ('letterSpacing' in g) g.letterSpacing = '0.9px';
+  const write = (text, x, z, size, colour, turn = 0) => {
+    g.save(); g.translate(x, z); g.rotate(turn);
+    g.font = `700 ${size}px Cinzel, serif`; g.fillStyle = colour; g.fillText(text, 0, 0);
+    g.restore();
+  };
+  // Roman stonecutters had no letter U: the river Aufidus is AVFIDVS.
+  write('ROMA', 12, -57, 9, '#7c2318');
+  write('HANNIBAL', -4, 55, 9, '#17474a');
+  write('AVFIDVS', -42, 40, 7, '#24525f', -Math.PI / 2);
+  write('CANNAE', 52, 59, 6.5, '#3a2d24');
+  const disc = (x, z, r, colour) => { g.fillStyle = colour; g.beginPath(); g.arc(x, z, r, 0, Math.PI * 2); g.fill(); };
+  // Olive trees, drawn side-on as Roman floors show them.
+  for (const [x, z, k] of [[44, -60, 1], [61, -51, 1.15], [65, -19, 0.9], [66, 9, 1], [-36, 64, 0.9], [-50, 14, 0.8], [-48, -61, 0.9]]) {
+    g.fillStyle = '#4d3022'; g.fillRect(x - 0.4 * k, z - 0.6 * k, 0.8 * k, 2.8 * k);
+    disc(x, z - 2.4 * k, 2.9 * k, '#2f3a24'); disc(x, z - 2.4 * k, 2.3 * k, '#6f8052');
+    disc(x - 0.7 * k, z - 3.1 * k, 1.1 * k, '#9aa873');
+  }
+  const px = g.getImageData(0, 0, W, H).data, half = SS >> 1;
+  return (x, z) => {
+    const cx = Math.round((x + FIELD.x) * ppu), cz = Math.round((z + FIELD.z) * ppu);
+    let r = 0, gr = 0, b = 0, a = 0;
+    for (let dz = -half; dz < half; dz++) for (let dx = -half; dx < half; dx++) {
+      const X = cx + dx, Z = cz + dz;
+      if (X < 0 || Z < 0 || X >= W || Z >= H) continue;
+      const o = (Z * W + X) * 4, al = px[o + 3] / 255;
+      r += px[o] * al; gr += px[o + 1] * al; b += px[o + 2] * al; a += al;
+    }
+    return a < SS * SS * 0.4 ? null : [r / a / 255, gr / a / 255, b / a / 255];
+  };
+}
+
+// detail: the painted finer work from paintDetail(), or 'none' for a bare floor, or nothing for plain block lettering.
+export function layFloor(detail) {
   const rand = rng(1831);
   const out = [];
   const pick = (set_) => set_[Math.floor(rand() * set_.length)];
@@ -45,7 +91,6 @@ export function layFloor() {
 
   // Lettering is laid first as a set of stones the field must colour differently.
   const letters = new Map();
-  const S = 1.05;
   const key = (i, j) => i * 1000 + j;
   const write = (text, cx, cz, colour) => {
     const width = text.length * 6 - 1;
@@ -66,9 +111,17 @@ export function layFloor() {
     const x = i * S + (j % 2) * 0.22 + (rand() - 0.5) * 0.1, z = j * S + (rand() - 0.5) * 0.08;
     const dr = Math.abs(x - riverX(z)), dh = Math.hypot(x - HILL_AT.x, z - HILL_AT.z);
     if (dr < RIVER + 2.3 || dh < HILL_AT.r + 0.6) continue;
-    const letter = letters.get(key(i, j));
+    const letter = detail ? null : letters.get(key(i, j));
     const patch = patches.some((p) => Math.hypot(x - p.x, z - p.z) < p.r * (0.6 + rand() * 0.6));
-    tile(x, z, 0.93, 0.93, letter ? 0.62 : 0.45, 0, letter || (patch && rand() < 0.75 ? pick(SCRUB) : pick(LAND)));
+    const ground = () => (patch && rand() < 0.75 ? pick(SCRUB) : pick(LAND));
+    if (typeof detail === 'function') {
+      const q = S / 4, cells = [[-q, -q], [q, -q], [-q, q], [q, q]].map(([dx, dz]) => [x + dx, z + dz, detail(x + dx, z + dz)]);
+      if (cells.some((c) => c[2])) {
+        for (const [fx, fz, colour] of cells) tile(fx, fz, 0.47, 0.47, 0.45, 0, colour || ground());
+        continue;
+      }
+    }
+    tile(x, z, 0.93, 0.93, letter ? 0.62 : 0.45, 0, letter || ground());
   }
 
   // The river: rows of stones that follow its course, as a mosaicist would set them.
@@ -208,16 +261,22 @@ export function buildFigures(army) {
 export function create(canvas, army) {
   const renderer = createRenderer(canvas);
   if (!renderer) return null;
-  const floor = renderer.floor(layFloor());
+  // The lettering needs the page's Roman capitals. Until that font is in, the floor is laid bare; if it never
+  // comes, the names are set in plain block letters instead.
+  const face = '700 40px Cinzel', fonts = typeof document !== 'undefined' && document.fonts;
+  let floor = renderer.floor(layFloor(fonts ? 'none' : undefined));
+  const relay = (detail) => { renderer.free(floor); floor = renderer.floor(layFloor(detail)); scene.onchange?.(); };
+  if (fonts) fonts.load(face).then(() => relay((fonts.check(face) && paintDetail()) || undefined), () => relay());
   const figures = buildFigures(army);
   const troops = renderer.moving(figures.max);
-  return {
+  const scene = {
     draw({ t, clock, viewProj, eye }) {
       renderer.update(troops, figures.data, figures.frame(t, clock));
       // The light turns towards evening over the second half of the battle.
       const dusk = smooth(Math.min(1, Math.max(0, (t - 60) / 40)));
       const up = 0.62 - 0.3 * dusk, flat = Math.sqrt(1 - up * up);
-      renderer.draw([floor, troops], { viewProj, eye, time: clock, dusk, sun: [-0.8 * flat, up, 0.6 * flat] });
+      renderer.draw([floor, troops], { viewProj, eye, time: clock, dusk: dusk * 0.85, sun: [-0.8 * flat, up, 0.6 * flat] });
     },
   };
+  return scene;
 }
