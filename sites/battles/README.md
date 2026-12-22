@@ -36,6 +36,7 @@ npm test                                     # node --test test/*.test.mjs
 - `npm test`: the timeline and Cannae's history (`test/battle.test.mjs`), and the home page (`test/home.test.mjs`: all ten battles listed, only ready ones linked, every map position inside its place's box).
 - `test/e2e/play.mjs`: plays the whole battle in Chromium at laptop and phone size with every control and saves screenshots of the opening, the encirclement and the end. It serves `public/` itself. Run it as `PW_DIR=<folder that holds node_modules/playwright> node test/e2e/play.mjs <screenshot folder> [light|dark]`; `QUICK=1` skips the full play. It takes about twelve minutes without a graphics card.
 - `test/e2e/hero.mjs`: remakes `public/cannae.jpg`, the still shown before the live picture starts and under reduced motion.
+- `test/e2e/stills.mjs`: takes one still of each ready battle (`public/stills/<slug>.webp`) for its row on the home page. Run it after a battle's art changes, then `node pages.mjs`. A ready battle without a still is listed in words only.
 
 ## Not done
 
