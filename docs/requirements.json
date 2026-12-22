@@ -1020,6 +1020,24 @@
     },
     {
       "id": "R-115",
+      "rule": "NYC Trains uses its own typefaces, Barlow Semi Condensed for headings and Barlow for text, served from the site; on a laptop the map fills the height with its buttons and key on the map",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/fonts.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-116",
+      "rule": "The sites hub has its own typefaces, served from the site: Young Serif for headings and Familjen Grotesk for text",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-117",
       "rule": "Every Arcade game has 300 seeded levels: difficulty ramp, new mechanics unlocking, level map, stars and best saved locally, Continue; a test generates levels 1-300 per game and checks they are fair",
       "source": "owner ask 2026-12-21",
       "scope": "all",
